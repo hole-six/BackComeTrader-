@@ -210,6 +210,8 @@ function fillUser(u) {
   $$('[data-u-tierchip]').forEach((e) => { if (u && u.tier) { e.textContent = u.tier; e.hidden = false; } });
   $$('[data-u-uid]').forEach((e) => { e.textContent = u && u.uid ? 'UID ' + u.uid : ''; });
 }
+// in-app navigation (router.js) swaps <main>: its [data-u-*] slots (dashboard greeting name, UID) are filled again
+W.addEventListener('app:navigate', () => { if (currentUser) fillUser(currentUser); });
 function finishBoot() { H.classList.remove('ap-boot'); const s = $('[data-splash]'); if (s) s.remove(); }
 /** Admin / staff accounts get a clear way into the admin panel from anywhere in the user app. */
 function showAdminEntry(u) {

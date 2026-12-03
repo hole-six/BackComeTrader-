@@ -14,6 +14,12 @@ export function checkinState(status, max = 7, nowMs = Date.now()) {
   const s = new Date(nowMs), n = ymd(s), l = ymd(new Date(nowMs - 864e5));
   const r = status && status.last_checkin ? String(status.last_checkin).slice(0, 10) : null;
   const i = Number((status && status.streak) ?? 0);
+  // BackComTrader API: the server's own day (Vietnam time) decides; it sends checked_in_today and the live streak
+  if (status && typeof status.checked_in_today === 'boolean') {
+    if (status.checked_in_today) return { doneToday: true, current: i, done: i };
+    if (i > 0) { const e = i + 1 > max ? 1 : i + 1; return { doneToday: false, current: e, done: e === 1 ? 0 : i }; }
+    return { doneToday: false, current: 1, done: 0 };
+  }
   if (r === n) return { doneToday: true, current: i, done: i };
   if (r === l) { const e = i + 1 > max ? 1 : i + 1; return { doneToday: false, current: e, done: e === 1 ? 0 : i }; }
   return { doneToday: false, current: 1, done: 0 };
@@ -21,9 +27,10 @@ export function checkinState(status, max = 7, nowMs = Date.now()) {
 /** Points for day d: array config (index d-1) or map config ("d"). */
 export const pointsForDay = (cfg, d) => (Array.isArray(cfg) ? cfg[d - 1] ?? 0 : (cfg && cfg[String(d)]) ?? 0);
 /** HH:MM:SS until the next 00:00 UTC (live countdown, L169). */
-export function untilUtcMidnight(nowMs = Date.now()) {
+export function untilUtcMidnight(nowMs = Date.now(), resetAt = null) {
   const a = new Date(nowMs); a.setUTCHours(24, 0, 0, 0);
-  const s = Math.max(0, Math.floor((a.getTime() - nowMs) / 1e3));
+  const at = resetAt && Date.parse(resetAt) > nowMs ? Date.parse(resetAt) : a.getTime();
+  const s = Math.max(0, Math.floor((at - nowMs) / 1e3));
   return `${String(Math.floor(s / 3600)).padStart(2, '0')}:${String(Math.floor(s % 3600 / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 }
 const VOL_TASK = /^([a-z0-9]+)_(\d+(?:\.\d+)?)m_volume$/i;
@@ -183,6 +190,9 @@ async function initTasks(root) {
   const loadCheckin = async () => {
     const [c, s] = await Promise.all([api.get('/api/user/checkin/config'), api.get('/api/user/checkin/status')]);
     renderCheckin(ciRoot, c.ok ? c.data : null, s.ok ? s.data : null);
+    // the server's day boundary (next_reset) when it sends one, else 00:00 UTC (source)
+    const at = s.ok && !s.demo && s.data && s.data.next_reset ? new Date(s.data.next_reset) : null;
+    if (at && !isNaN(at.getTime())) $('[data-rw-ci-hint]', ciRoot).textContent = TK('v2.checkin_hint_at', { time: at.toLocaleTimeString(lang === 'vi' ? 'vi-VN' : 'en-US', { hour: '2-digit', minute: '2-digit' }) });
   };
   // local time of 00:00 UTC (hint)
   const mid = new Date(); mid.setUTCHours(24, 0, 0, 0);
@@ -206,7 +216,7 @@ async function initTasks(root) {
       const k = taskKind(x.event.type);
       items.push({ key: String(x.event.id), ev: x.event, status: st, reason: x.reason || '', ...k });
     }
-    renderTasks(tasksRoot, items.filter((x) => x.kind === 'volume'), { onClaim: claim });
+    renderTasks(tasksRoot, items.filter((x) => x.kind === 'volume'), { onClaim: claim, others: items.filter((x) => x.kind !== 'volume' && x.ev.type !== 'checkin' && x.reason !== 'use_checkin') });
   };
   const claim = async (task) => {
     const r = await api.post(`/api/user/events/${encodeURIComponent(task.key)}/claim`);
@@ -228,8 +238,9 @@ function renderCheckin(root, cfg, status) {
   const act = $('[data-rw-ci-action]', root);
   clearInterval(ciTimer);
   if (has && S.doneToday) {
-    act.innerHTML = `<span class="rw-next-in">${ICON.check}${h(TK('v2.next_in'))} <span class="rw-cd" data-rw-cd>${untilUtcMidnight()}</span></span>`;
-    ciTimer = setInterval(() => { const c = $('[data-rw-cd]', act); if (c) c.textContent = untilUtcMidnight(); }, 1000);
+    const reset = status && status.next_reset;
+    act.innerHTML = `<span class="rw-next-in">${ICON.check}${h(TK('v2.next_in'))} <span class="rw-cd" data-rw-cd>${untilUtcMidnight(Date.now(), reset)}</span></span>`;
+    ciTimer = setInterval(() => { const c = $('[data-rw-cd]', act); if (c) c.textContent = untilUtcMidnight(Date.now(), reset); }, 1000);
   } else if (has) {
     const label = TK('v2.checkin_btn', { points: '\x01' }).split('\x01');
     act.innerHTML = `<button type="button" class="ap-btn is-sm rw-ci-btn" data-rw-checkin-btn>${ICON.check}<span>${h(label[0])}<b>${h(ptsFmt(P(S.current)))}</b>${h(label[1] || '')}</span></button>`;
@@ -252,11 +263,24 @@ const EXN = {
 };
 const usdShort = (e) => `$${ptsShort(Math.round(e))}`; // Z(e) = "$" + FT(round(e))
 
-function renderTasks(root, items, { onClaim }) {
+function otherTasks(list) {
+  if (!list.length) return '';
+  const name = (e) => (lang === 'vi' ? e.title || e.en_title : e.en_title || e.title) || '';
+  const desc = (e) => (lang === 'vi' ? e.description || e.en_description : e.en_description || e.description) || '';
+  const safe = (u) => (/^https:\/\//i.test(String(u || '')) ? String(u) : '');
+  return `<div class="rw-other"><h3 class="rw-other-h">${h(TK('v2.other_title'))}</h3><ul class="pk-list">${list.map((x) => {
+    const link = safe(x.ev.social_link);
+    const act = x.status === 'claimed' ? `<span class="rw-other-done">${ICON.check}${h(TK('claimed'))}</span>`
+      : x.status === 'claimable' ? `${link ? `<a class="ap-btn-ghost is-sm" href="${h(link)}" target="_blank" rel="noopener noreferrer">${h(TK('start'))}</a>` : ''}<button type="button" class="ap-btn is-sm" data-claim="${h(x.key)}">${h(TK('claim'))}</button>`
+        : `<span class="rw-other-lock">${h(TK('v2.locked'))}</span>`;
+    return `<li class="rw-other-row"><span class="pk-icsq is-36">${x.kind === 'social' ? ICON.users : ICON.gift}</span><div class="pk-minw0 rw-other-m"><p class="rw-other-t">${h(name(x.ev))}</p>${desc(x.ev) ? `<p class="rw-other-d">${h(desc(x.ev))}</p>` : ''}</div><span class="rw-other-p">+${h(ptsShort(x.ev.reward_point))}</span><div class="rw-other-a">${act}</div></li>`;
+  }).join('')}</ul></div>`;
+}
+function renderTasks(root, items, { onClaim, others = [] }) {
   const groups = volumeGroups(items);
-  if (!groups.length) { root.innerHTML = `<p class="pk-dash">${h(TK('v2.all_done'))}</p>`; return; }
+  if (!groups.length && !others.length) { root.innerHTML = `<p class="pk-dash">${h(TK('v2.all_done'))}</p>`; return; }
   let busy = null;
-  root.innerHTML = `<div class="rw-vgrid">${groups.map((g) => {
+  root.innerHTML = (groups.length ? '' : otherTasks(others)) + (!groups.length ? '' : `<div class="rw-vgrid">${groups.map((g) => {
     const [name, logo] = EXN[g.ex] || [g.ex.charAt(0).toUpperCase() + g.ex.slice(1), null];
     const target = g.next ? g.next.level : 0;
     const pct = target ? Math.min(100, g.current / target * 100) : 100;
@@ -270,13 +294,13 @@ ${g.next && !g.notConnected ? `<div class="rw-vprog"><div class="rw-vprog-l"><sp
       const inner = `<span class="rw-lv-v">$${x.level}M</span><span class="rw-lv-p">${d ? ICON.check : ''}+${h(ptsShort(x.ev.reward_point))}</span>`;
       return `<li>${c ? `<button type="button" class="rw-lv is-claim" data-claim="${h(x.key)}" title="${h(TK('claim'))}" aria-label="${h(`${TK('claim')} $${x.level}M · ${ptsFmt(x.ev.reward_point)}`)}">${inner}</button>` : `<div class="rw-lv${d ? ' is-done' : ''}" title="${h(d ? TK('claimed') : TK('v2.locked'))}">${inner}</div>`}</li>`;
     }).join('')}</ul></article>`;
-  }).join('')}</div>`;
-  const byKey = new Map(items.map((x) => [x.key, x]));
+  }).join('')}</div>${otherTasks(others)}`);
+  const byKey = new Map([...items, ...others].map((x) => [x.key, x]));
   root.onclick = async (e) => {
     if (busy) return;
     const one = e.target.closest('[data-claim]');
     const all = e.target.closest('[data-claim-all]');
-    if (one) { busy = one; $$('[data-claim],[data-claim-all]', root).forEach((b) => { b.disabled = true; }); one.querySelector('.rw-lv-p').innerHTML = ICON.spin; await onClaim(byKey.get(one.getAttribute('data-claim'))); busy = null; }
+    if (one) { busy = one; $$('[data-claim],[data-claim-all]', root).forEach((b) => { b.disabled = true; }); const sp = one.querySelector('.rw-lv-p'); if (sp) sp.innerHTML = ICON.spin; else one.insertAdjacentHTML('afterbegin', ICON.spin); await onClaim(byKey.get(one.getAttribute('data-claim'))); busy = null; }
     else if (all) {
       busy = all; const g = groups.find((x) => x.ex === all.getAttribute('data-claim-all'));
       $$('[data-claim],[data-claim-all]', root).forEach((b) => { b.disabled = true; }); all.insertAdjacentHTML('afterbegin', ICON.spin);

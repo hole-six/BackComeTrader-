@@ -65,7 +65,9 @@ export function registerAuthRoutes(route, app) {
 
   function sendVerification(user) {
     const token = users.issueToken(user.id, 'verify', VERIFY_TTL_MS);
-    mailer.send('verify', { to: user.email, locale: user.locale, data: { name: user.name, url: links.verify(token), hours: 48 } });
+    // the same mail carries a 6-digit code for the app's verify-email page (POST /api/auth/email/verify-code)
+    const code = app.codes ? app.codes.issue(user.id, 'email_verify', { bound: { email: user.email }, ttlMs: VERIFY_TTL_MS, sentTo: user.email }) : null;
+    mailer.send('verify', { to: user.email, locale: user.locale, data: { name: user.name, url: links.verify(token), hours: 48, code } });
   }
 
   function sendReset(user, reason) {
@@ -261,15 +263,40 @@ export function registerAuthRoutes(route, app) {
     redirect(ctx.res, signedIn && signedIn.user_id === user.id ? `${base}/dashboard?verified=1` : `${base}/login?verified=1`);
   });
 
-  route('POST', '/api/auth/verify/resend', async (ctx) => {
+  // Resend the verification mail (link + 6-digit code). The source app's paths are /api/auth/email/resend (dashboard,
+  // settings, withdraw banners) and /api/auth/email/send-code (verify-email page, signed in): same answer, no
+  // account enumeration. A signed-in unverified user needs no e-mail in the body.
+  const resendVerification = async (ctx) => {
     const b = obj(await readJson(ctx.req));
-    const email = str(b.email).trim().toLowerCase();
+    const me = ctx.user();
+    const email = (str(b.email).trim() || (me && me.email) || '').toLowerCase();
     requireMail();
     if (email && !isReservedEmail(email) && limiter.hit(`resend:${ctx.ip}:${email}`, 3, 60 * MIN).allowed) {
       const u = users.byEmail(email);
-      if (u && !u.email_verified_at && u.password_hash && u.status === 'active') sendVerification(u);
+      if (u && !u.email_verified_at && (u.password_hash || (me && me.id === u.id)) && u.status === 'active') sendVerification(u);
     }
     ok(ctx.res, null, 'verification_sent');
+  };
+  route('POST', '/api/auth/verify/resend', resendVerification);
+  route('POST', '/api/auth/email/resend', resendVerification);
+  route('POST', '/api/auth/email/send-code', resendVerification);
+
+  // Verify with the 6-digit code from the verification mail (verify-email page). Wrong / expired codes answer 422
+  // {code: [invalid|expired|too_many_attempts]}; an unknown address gets the same "invalid" answer.
+  route('POST', '/api/auth/email/verify-code', async (ctx) => {
+    const b = obj(await readJson(ctx.req));
+    limited(ctx, `email-code:${ctx.ip}`, 20, 15 * MIN);
+    const me = ctx.user();
+    const email = (str(b.email).trim() || (me && me.email) || '').toLowerCase();
+    let user = email ? users.byEmail(email) : null;
+    if (!user || user.status !== 'active') return fail(ctx.res, 422, 'invalid_code', { code: ['invalid'] });
+    if (!user.email_verified_at) {
+      app.codes.consume(user.id, 'email_verify', b.code, { bound: { email: user.email }, field: 'code' });
+      users.markVerified(user.id);
+      user = users.byId(user.id);
+      mailer.trySend('welcome', { to: user.email, locale: user.locale, data: { name: user.name, url: links.dashboard } });
+    }
+    ok(ctx.res, { user: me && me.id === user.id ? users.toPublic(user) : null }, 'email_verified');
   });
 
   // ------------------------------------------------------------------------------------------------ login
@@ -303,7 +330,7 @@ export function registerAuthRoutes(route, app) {
   });
 
   // ------------------------------------------------------------------------------------------------ forgot / reset
-  route('POST', '/api/auth/forgot', async (ctx) => {
+  const forgot = async (ctx) => {
     const b = obj(await readJson(ctx.req));
     const email = str(b.email).trim().toLowerCase();
     requireMail();
@@ -314,9 +341,11 @@ export function registerAuthRoutes(route, app) {
       if (u && u.status === 'active') sendReset(u);
     }
     ok(ctx.res, null, 'reset_sent');
-  });
+  };
+  route('POST', '/api/auth/forgot', forgot);
+  route('POST', '/api/password/email', forgot); // the source app's path (forgot-password page)
 
-  route('POST', '/api/auth/reset', async (ctx) => {
+  const reset = async (ctx) => {
     const b = obj(await readJson(ctx.req));
     const password = str(b.password);
     limited(ctx, `reset:${ctx.ip}`, 20, 15 * MIN);
@@ -337,7 +366,9 @@ export function registerAuthRoutes(route, app) {
     sessions.destroyAllForUser(user.id);
     sessions.clearCookie(ctx.res);
     ok(ctx.res, null, 'password_reset');
-  });
+  };
+  route('POST', '/api/auth/reset', reset);
+  route('POST', '/api/password/reset', reset); // the source app's path (reset-password page)
 
   // ------------------------------------------------------------------------------------------------ me / logout
   route('GET', '/api/auth/me', (ctx) => {

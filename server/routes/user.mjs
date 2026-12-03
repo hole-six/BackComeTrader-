@@ -24,7 +24,60 @@ const TICKET_CATEGORIES = ['general', 'account', 'withdraw', 'rebate', 'wallet_v
 const EMAIL_CATEGORIES = ['weekly_report', 'promotions'];
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
+// Exness Turbo program (public page /vi/exness-turbo, app rules card): Vietnam-time months 01/11/2026 - 28/04/2027,
+// +5 % .. +1 % of an order's commission by holding time, paid to the wallet by the 10th, under $1 carried over.
+const TURBO = {
+  start: '2026-10-31T17:00:00Z', end: '2027-04-28T23:59:59Z', min_payout: 1, pay_by_day: 10,
+  tiers: [{ maxSeconds: 60, pct: 5 }, { maxSeconds: 120, pct: 4 }, { maxSeconds: 180, pct: 3 }, { maxSeconds: 240, pct: 2 }, { maxSeconds: 300, pct: 1 }],
+};
+
 export const maskEmail = (e) => String(e).replace(/^(.{2})[^@]*(@.*)$/, (_, a, b) => a + '***' + b);
+
+/**
+ * Forex link detail (GET /api/user/user-forex-exchanges/:id/rebates), the shape the app's rebate page reads:
+ * {supported, syncing, estimate, manual, synced_at, history_from, daily[], monthly[], totals, accounts[], periods[]}.
+ * Built only from what was really credited: each reconciliation run (forex_sync_runs: period "from~to", lots, rebate)
+ * is one point dated at the end of its period. Brokers' reports carry no order count, so `orders` is null (not 0).
+ */
+export function forexRebates(link, runs, now) {
+  const VN = 7 * 3_600_000;
+  const day = (ms) => new Date(ms + VN).toISOString().slice(0, 10);
+  const r2 = (x) => Math.round(x * 100) / 100;
+  const points = runs.map((x) => {
+    const to = /~(\d{4}-\d{2}-\d{2})$/.exec(String(x.period || ''));
+    return { date: to ? to[1] : day(x.synced_at), reward: num(x.rebate_cents || 0), lots: Number(x.lots) || 0, volume: Number(x.volume) || 0 };
+  });
+  const byDay = new Map();
+  for (const p of points) {
+    const d = byDay.get(p.date) || { date: p.date, reward: 0, lots: 0, orders: null };
+    d.reward = r2(d.reward + p.reward); d.lots = r2(d.lots + p.lots); byDay.set(p.date, d);
+  }
+  const daily = [...byDay.values()].sort((a, b) => a.date.localeCompare(b.date));
+  const months = new Map();
+  for (const d of daily) {
+    const k = d.date.slice(0, 7);
+    const m = months.get(k) || { month: k, reward: 0, lots: 0, orders: null };
+    m.reward = r2(m.reward + d.reward); m.lots = r2(m.lots + d.lots); months.set(k, m);
+  }
+  const today = day(now);
+  const cur = today.slice(0, 7);
+  const t = new Date(now + VN);
+  const last = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() - 1, 1)).toISOString().slice(0, 7);
+  const weekFrom = day(now - 7 * 86_400_000);
+  const sum = (f) => r2(daily.filter(f).reduce((a, b) => a + b.reward, 0));
+  const total = num(link.rebate_earned_cents || 0);
+  const lots = Number(link.trading_lots) || 0;
+  const thisMonth = sum((d) => d.date.startsWith(cur)), lastMonth = sum((d) => d.date.startsWith(last));
+  return {
+    supported: true, syncing: false, estimate: false, manual: true,
+    synced_at: iso(runs.length ? Math.max(...runs.map((x) => x.synced_at)) : link.last_sync_at),
+    history_from: link.created_at ? day(link.created_at) : null,
+    daily, monthly: [...months.values()],
+    totals: { total, this_month: thisMonth, last_month: lastMonth, this_week: sum((d) => d.date >= weekFrom && d.date <= today), lots, orders: null, volume: Number(link.trading_volume) || 0 },
+    accounts: [{ account: String(link.account_number || link.uid || ''), type: null, lots, orders: null, this_month: thisMonth, last_month: lastMonth, total, last_trade: null }],
+    periods: runs.map((x) => ({ synced_at: iso(x.synced_at), period: x.period, volume: x.volume, lots: x.lots, rebate: num(x.rebate_cents), source: x.source })),
+  };
+}
 
 export function registerUserRoutes(route, app) {
   const { db, users, ledger, money, rewards, notifier, mailer, codes, settings } = app;
@@ -690,7 +743,13 @@ export function registerUserRoutes(route, app) {
     const u = requireUser(ctx);
     const r = myFx(ctx, u);
     const rows = P('SELECT synced_at, volume, lots, rebate_cents, period, source FROM forex_sync_runs WHERE user_forex_exchange_id = ? ORDER BY synced_at DESC LIMIT 200').all(r.id);
-    ok(ctx.res, rows.map((x) => ({ synced_at: iso(x.synced_at), period: x.period, volume: x.volume, lots: x.lots, rebate: num(x.rebate_cents), source: x.source })));
+    ok(ctx.res, forexRebates(r, rows, app.now()));
+  });
+  // Rebates are credited per reconciliation period (affiliate report import), not streamed per trade: nothing to
+  // re-sync on demand. Same answer as the source when a sync is not due.
+  route('POST', '/api/user/user-forex-exchanges/:id/rebates', (ctx) => {
+    myFx(ctx, requireUser(ctx));
+    ok(ctx.res, { queued: false, manual: true }, 'not_due');
   });
   route('POST', '/api/user/user-forex-exchanges/:id/resend-email', (ctx) => {
     const u = requireUser(ctx);
@@ -776,15 +835,54 @@ export function registerUserRoutes(route, app) {
     limit(app, `redeem:${u.id}`, 10, 10 * MIN);
     ok(ctx.res, rewards.redeem(u, { itemId: b.item_id ?? b.reward_item_id, quantity: b.quantity ?? 1, recipientInfo: b.recipient_info ?? null }), 'redeemed', 201);
   });
+  // Points history (Rewards > Points history): every points_ledger row, newest first, in the source's
+  // {data: [{type, points_earned, points_spent, status, note, event?, inventory?, shipping_address?}], pagination} shape.
+  // type: checkin | event | cash | swag (redemptions, with the item) | refund | admin.
   route('GET', '/api/user/redemption/history', (ctx) => {
     const u = requireUser(ctx);
-    ok(ctx.res, P(`SELECT h.*, i.name, i.en_name, i.thumbnail FROM reward_histories h JOIN reward_items i ON i.id = h.reward_item_id WHERE h.user_id = ? ORDER BY h.id DESC LIMIT 200`).all(u.id)
-      .map((h) => ({ id: h.id, item: { id: h.reward_item_id, name: h.name, en_name: h.en_name, thumbnail: h.thumbnail }, type: h.type, points: h.points, quantity: h.quantity, status: h.status, note: h.note, created_at: iso(h.created_at) })));
+    const q = ctx.url.searchParams;
+    const per = Math.min(100, Math.max(1, int(q.get('per_page')) || 50));
+    const page = Math.max(1, int(q.get('page')) || 1);
+    const total = P('SELECT COUNT(*) AS n FROM points_ledger WHERE user_id = ?').get(u.id).n;
+    const rows = P(`SELECT l.*, e.title AS ev_title, e.en_title AS ev_en_title,
+        h.type AS h_type, h.status AS h_status, h.recipient_info AS h_recipient, i.name AS i_name, i.en_name AS i_en_name, i.cash_amount_cents AS i_cash
+      FROM points_ledger l
+      LEFT JOIN events e ON l.ref_type = 'event' AND e.id = l.ref_id
+      LEFT JOIN reward_histories h ON l.ref_type = 'reward_history' AND h.id = l.ref_id
+      LEFT JOIN reward_items i ON i.id = h.reward_item_id
+      WHERE l.user_id = ? ORDER BY l.created_at DESC, l.id DESC LIMIT ? OFFSET ?`).all(u.id, per, (page - 1) * per);
+    const data = rows.map((l) => {
+      const earned = l.delta > 0 ? l.delta : 0, spent = l.delta < 0 ? -l.delta : 0;
+      const base = { id: l.id, points_earned: earned, points_spent: spent, created_at: iso(l.created_at) };
+      if (l.reason === 'redeem' && l.h_type) {
+        const info = json(l.h_recipient, null);
+        const addr = info && typeof info === 'object' ? [info.name, info.phone, info.address].filter(Boolean).join(', ') : info;
+        return { ...base, type: l.h_type, status: l.h_status, note: l.i_en_name || l.i_name,
+          inventory: { type: l.h_type, cash_amount: l.i_cash == null ? null : num(l.i_cash), name: l.i_name, en_name: l.i_en_name },
+          ...(l.h_type === 'swag' && addr ? { shipping_address: String(addr) } : {}) };
+      }
+      if (l.reason === 'event') return { ...base, type: 'event', status: 'Complete', note: l.ev_en_title || l.ev_title || null, event: { title: l.ev_title, en_title: l.ev_en_title } };
+      return { ...base, type: l.reason, status: 'Complete', note: null };
+    });
+    ok(ctx.res, { data, pagination: { current_page: page, per_page: per, total, total_pages: Math.max(1, Math.ceil(total / per)) } }, 'Success.');
   });
 
+  // Exness Turbo (source /dashboard/exness-turbo): program rules + whether the user's Exness account is connected.
+  // Per-trade holding times are not imported yet, so no period / trade numbers are reported (detail null, never zeros
+  // presented as results); the page then says the period is reconciled monthly.
   route('GET', '/api/user/exness-turbo', (ctx) => {
-    requireUser(ctx);
-    ok(ctx.res, { program: null, connected: false, periods: [], rows: [], note: 'not_enabled' });
+    const u = requireUser(ctx);
+    const now = app.now();
+    const program = { ...TURBO, state: now < Date.parse(TURBO.start) ? 'soon' : now > Date.parse(TURBO.end) ? 'ended' : 'live' };
+    const links = venues.has({ slug: 'exness' }) ? P(`SELECT f.account_number, f.uid, f.status FROM user_forex_exchanges f JOIN exchanges e ON e.id = f.exchange_id
+      WHERE f.user_id = ? AND e.slug = 'exness' ORDER BY f.id`).all(u.id) : [];
+    const approved = links.filter((l) => l.status === 'approved');
+    const paid = P(`SELECT COALESCE(SUM(amount_cents),0) AS c FROM transactions WHERE user_id = ? AND type = 'exness_turbo' AND status IN ('approved','completed')`).get(u.id).c;
+    ok(ctx.res, {
+      program, connected: approved.length > 0, pending_connection: !approved.length && links.some((l) => l.status === 'pending'),
+      accounts: approved.map((l) => ({ account: String(l.account_number || l.uid), type: null })),
+      periods: [], detail: null, paid_total: num(paid), synced_at: null, note: 'not_synced',
+    });
   });
 
   // ============================================================================================== referral

@@ -91,6 +91,7 @@ const q = { lang };
 async function initCatalogue(root) {
   const grid = $('[data-ac-grid]', root);
   const r = await api.get('/api/user/academy/courses', { lang, per_page: 50 });
+  if (noAcademy(r)) return;
   const list = (r.ok && r.data && r.data.courses) || [];
   const f = { scope: 'all', level: 'all', q: '' };
   const draw = () => {
@@ -116,6 +117,7 @@ async function initCourse(root) {
   const slug = root.dataset.slug || location.pathname.replace(/\/+$/, '').split('/').pop();
   const box = $('[data-ac-course]', root);
   const r = await api.get(`/api/user/academy/courses/${encodeURIComponent(slug)}`, { lang });
+  if (noAcademy(r)) return;
   if (!r.ok || !r.data) { box.innerHTML = `<p class="pk-dash">${h(r.message || A('empty'))}</p>`; return; }
   const c = r.data, my = c.my || {};
   const quizByLesson = new Map((c.quizzes || []).map((x) => [x.lesson_id, x]));
@@ -161,6 +163,7 @@ async function initLesson(root) {
   const les = root.dataset.lesson || parts[parts.length - 1];
   const box = $('[data-ac-lesson]', root);
   const r = await api.get(`/api/user/academy/courses/${encodeURIComponent(slug)}/lessons/${encodeURIComponent(les)}`, { lang });
+  if (noAcademy(r)) return;
   if (!r.ok || !r.data) { box.innerHTML = `<p class="pk-dash">${h(r.message || A('empty'))}</p>`; return; }
   const l = r.data;
   let done = !!l.completed;
@@ -189,6 +192,7 @@ async function initQuiz(root) {
   const id = root.dataset.quiz || parts[parts.length - 1];
   const box = $('[data-ac-quiz]', root);
   const r = await api.get(`/api/user/academy/quizzes/${encodeURIComponent(id)}`, { lang });
+  if (noAcademy(r)) return;
   if (!r.ok || !r.data) { box.innerHTML = `<p class="pk-dash">${h(r.message || A('empty'))}</p>`; return; }
   const qz = r.data;
   const choice = qz.questions.filter((x) => x.type === 'choice');
@@ -228,5 +232,12 @@ ${result ? `<div class="ap-card ac-result ${result.passed ? 'is-pass' : 'is-fail
   draw();
 }
 
+// BackComTrader's API has no /api/user/academy (the owner's course lives in Học viện, /app/hoc-vien): an old academy link
+// goes there instead of an error page (app audit 2026-12-03). Demo mode keeps the source catalogue.
+function noAcademy(r) {
+  if (r.ok || r.demo || r.status !== 404) return false;
+  location.replace(appHref('/hoc-vien'));
+  return true;
+}
 const root = $('[data-ac]');
 if (root) ready.then(() => { const k = root.dataset.ac; if (k === 'catalogue') initCatalogue(root); else if (k === 'course') initCourse(root); else if (k === 'lesson') initLesson(root); else initQuiz(root); });

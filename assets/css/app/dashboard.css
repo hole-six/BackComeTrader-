@@ -258,3 +258,8 @@ html[data-theme=light] .dbk-turbo { color: #6E5200; background: #FFF6CC; border-
 .dcm-content p + p { margin-top: .75rem; }
 .dcm-foot { margin-top: 1.5rem; }
 .dcm-foot .ap-btn { width: 100%; }
+
+/* "All events" link next to the campaigns caption (/app/events, app audit 2026-12-03) */
+.dfy-cap-row { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; }
+.dfy-all { font-size: 11px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ap-pt); text-decoration: none; }
+.dfy-all:hover { text-decoration: underline; }

@@ -8,7 +8,9 @@ import { $, $$, h, ok, err, seg, ICON } from './tools.js';
 
 // Ticket URL. The backend rewrites /app/support/<id> to the /support/_ticket template; the static build only has pages for
 // the demo fixtures, so tickets created in demo mode (ids >= 2000, kept in this browser) open the template with ?id=.
-const ticketHref = (id) => appHref(isDemo() && Number(id) >= 2000 ? `/support/_ticket?id=${id}` : `/support/${id}`);
+// Only the demo tickets have their own static page; a real ticket opens the generic page by query (no server rewrite
+// exists for /app/support/<id>, so a path link would 404 on a direct load).
+const ticketHref = (id) => appHref(isDemo() && Number(id) < 2000 ? `/support/${id}` : `/support/ticket?id=${encodeURIComponent(id)}`);
 
 // ============================================================================ pure logic
 /** Ticket relative time (pages_dashboard_support L65): just now / Nm / Nh / Nd ago (< 30 days), VI variants. */

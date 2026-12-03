@@ -417,11 +417,13 @@ const count = (page, sel) => page.$$eval(sel, (l) => l.length).catch(() => 0);
     const tg = await open(c2, '/app/settings/telegram');
     await waitFor(tg, () => document.querySelector('[data-st-tg-body] [data-connect], [data-st-tg-body] [data-unlink]'));
     const tgt = await txt(tg, '[data-st-tg-body]');
-    check('APP-122.telegram', 'Telegram tab: benefits (one-tap login, security alerts, check-in rewards) + Connect', /One-tap login/.test(tgt) && /Security alerts/.test(tgt) && /Check-in/.test(tgt) && (await count(tg, '[data-connect]')) === 1, tgt);
+    // Owner 2026-12-02 (commit 1bedbae, Telegram bot): the benefits list describes the BackComTrader bot (alerts, approvals, commands).
+    check('APP-122.telegram', 'Telegram tab: benefits (rebate/withdrawal alerts, approvals and support replies, bot commands) + Connect', /rebate and withdrawal alerts/i.test(tgt) && /support replies/i.test(tgt) && /\/balance/.test(tgt) && (await count(tg, '[data-connect]')) === 1, tgt);
     check('APP-41', 'Telegram screen renders without errors', tg.__errs.length === 0, tg.__errs);
     await tg.close();
     const sec = await open(c2, '/app/settings/security');
-    check('APP-38', 'Security screen renders (password, email verification, 2FA cards)', (await count(sec, '.st-card')) === 3 && sec.__errs.length === 0, sec.__errs);
+    // Owner 2026-12-02 (commit 5fb7470): a fourth card lists the signed-in devices (GET /api/auth/sessions).
+    check('APP-38', 'Security screen renders (password, email verification, 2FA, signed-in devices cards)', (await count(sec, '.st-card')) === 4 && sec.__errs.length === 0, sec.__errs);
     await sec.close();
     await c2.close();
   });

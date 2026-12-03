@@ -144,3 +144,18 @@ html[data-theme=light] .rw-item { box-shadow: var(--ap-shadow-card); }
 .rw-st.is-complete { background: rgb(var(--ap-p-rgb) / .1); color: var(--ap-pt); }
 .rw-st.is-delivery { background: rgb(var(--ap-sky-rgb) / .1); color: var(--ap-sky); }
 .rw-st.is-pending { background: rgb(var(--ap-amber-rgb) / .1); color: var(--ap-amber); }
+
+/* Other tasks (social / custom / referral events the admin creates), below the per-broker volume tasks */
+.rw-other { margin-top: 1rem; }
+.rw-vgrid + .rw-other { margin-top: 1.25rem; }
+.rw-other:first-child { margin-top: 0; }
+.rw-other-h { margin: 0 0 .5rem; font-size: .8125rem; font-weight: 600; letter-spacing: .02em; color: var(--ap-g500); }
+.rw-other-row { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; padding: .75rem .875rem; }
+.rw-other-m { flex: 1 1 12rem; }
+.rw-other-t { margin: 0; font-size: .875rem; font-weight: 600; color: var(--ap-text); }
+.rw-other-d { margin: .125rem 0 0; font-size: .75rem; color: var(--ap-g500); }
+.rw-other-p { flex-shrink: 0; font-size: .875rem; font-weight: 700; color: var(--ap-pt); font-variant-numeric: tabular-nums; }
+.rw-other-a { display: flex; flex-shrink: 0; align-items: center; gap: .5rem; }
+.rw-other-done, .rw-other-lock { display: inline-flex; align-items: center; gap: .25rem; font-size: .75rem; font-weight: 600; color: var(--ap-g500); }
+.rw-other-done { color: var(--ap-pt); }
+.rw-other-done .ap-ic { width: 14px; height: 14px; }

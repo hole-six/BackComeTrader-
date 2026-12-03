@@ -43,7 +43,8 @@ const CHAIN = {
 };
 function chainLogo(c, size = 28) {
   const r = Math.round(0.26 * size);
-  const key = String(c.image || '').startsWith('mchain:') ? c.image.slice(7) : null;
+  // 'mchain:<key>', or a network we draw ourselves: the API's default images/networks/*.png files are not shipped
+  const key = String(c.image || '').startsWith('mchain:') ? c.image.slice(7) : CHAIN[c.id] ? c.id : /^TRX$/i.test(c.chain || '') ? 'tron' : /^BSC$/i.test(c.chain || '') ? 'bsc' : null;
   if (key && CHAIN[key]) return `<span class="m-chain" style="width:${size}px;height:${size}px;border-radius:${r}px">${CHAIN[key]}</span>`;
   const s = c.image_url || (c.image ? storageUrl(c.image) : '');
   return s ? `<img class="m-chain" src="${esc(s)}" alt="" width="${size}" height="${size}" style="border-radius:${r}px" loading="lazy">` : `<span class="m-chain m-chain--blank" style="width:${size}px;height:${size}px;border-radius:${r}px"></span>`;

@@ -1,5 +1,6 @@
 // /api/2fa/*: optional TOTP two-factor sign-in (RFC 6238), same paths as the source app.
-//   status -> setup {password|email_code} -> enable {code} (returns 10 recovery codes, shown once) -> disable {code|recovery_code}
+//   status -> setup [{password|email_code}] -> enable {code [, password|email_code when not given to setup]} (returns 10
+//   recovery codes, shown once) -> disable {code|recovery_code}
 //   verify {temp_token, code|recovery_code}: the second login step after POST /api/auth/login answered two_factor_required.
 // The secret is AES-GCM sealed in users.two_factor_secret; recovery codes are stored as hashes only.
 import { ok, fail, addCookie, serializeCookie } from '../lib/http.mjs';
@@ -41,6 +42,16 @@ export function registerTwoFactorRoutes(route, app) {
   }
   app.twoFactor = { check, secretOf };
 
+  /** Password (password accounts) or the e-mail code from POST /api/2fa/email-code. Throws 422 otherwise. */
+  async function proveIdentity(u, b) {
+    if (u.password_hash && b.password) {
+      if (!(await verifyPassword(String(b.password), u.password_hash))) throw new HttpError(422, 'invalid_password', { errors: { password: ['invalid'] } });
+      return true;
+    }
+    if (b.email_code) { codes.consume(u.id, 'email_code', b.email_code); return true; }
+    throw new HttpError(422, 'validation_failed', { errors: { password: ['required'] } });
+  }
+
   route('GET', '/api/2fa/status', (ctx) => {
     const u = requireUser(ctx);
     ok(ctx.res, { two_factor_enabled: Boolean(u.two_factor_enabled), two_factor_secret: Boolean(u.two_factor_secret), recovery_codes_left: (json(u.two_factor_recovery, []) || []).length });
@@ -60,16 +71,13 @@ export function registerTwoFactorRoutes(route, app) {
     const b = await body(ctx);
     limit(app, `2fa-setup:${u.id}`, 10, 15 * MIN);
     if (u.two_factor_enabled) throw new HttpError(409, 'already_enabled');
-    if (u.password_hash && b.password) {
-      if (!(await verifyPassword(String(b.password), u.password_hash))) throw new HttpError(422, 'invalid_password', { errors: { password: ['invalid'] } });
-    } else if (b.email_code) {
-      codes.consume(u.id, 'email_code', b.email_code);
-    } else {
-      throw new HttpError(422, 'validation_failed', { errors: { password: ['required'] } });
-    }
+    // Identity (password or e-mail code) may come here, or with POST /enable: the app shows the QR first and asks for
+    // the password on the next step (source order). Nothing is active until /enable succeeds with both.
+    const idv = b.password || b.email_code ? await proveIdentity(u, b) : false;
     const secret = newSecret();
-    P('UPDATE users SET two_factor_secret = ?, updated_at = ? WHERE id = ?').run(seal(key, { s: secret, last: -1 }), app.now(), u.id);
-    ok(ctx.res, { secret, otpauth_url: otpauthUrl({ secret, account: u.email }) }, 'scan_qr');
+    P('UPDATE users SET two_factor_secret = ?, updated_at = ? WHERE id = ?').run(seal(key, { s: secret, last: -1, idv: idv ? 1 : 0 }), app.now(), u.id);
+    const otpauth = otpauthUrl({ secret, account: u.email });
+    ok(ctx.res, { secret, otpauth_url: otpauth, qr_code_url: otpauth }, 'scan_qr');
   });
 
   route('POST', '/api/2fa/enable', async (ctx) => {
@@ -78,6 +86,7 @@ export function registerTwoFactorRoutes(route, app) {
     limit(app, `2fa-enable:${u.id}`, 10, 15 * MIN);
     if (u.two_factor_enabled) throw new HttpError(409, 'already_enabled');
     const s = secretOf(u);
+    if (s && !s.idv) await proveIdentity(u, b); // not proven at /setup: password or e-mail code now
     if (!s || verifyTotp(s.s, b.code, app.now()) < 0) throw new HttpError(422, 'invalid_code', { errors: { code: ['invalid'] } });
     const rc = recoveryCodes();
     P('UPDATE users SET two_factor_enabled = 1, two_factor_recovery = ?, updated_at = ? WHERE id = ?').run(JSON.stringify(rc.map(hashRecovery)), app.now(), u.id);

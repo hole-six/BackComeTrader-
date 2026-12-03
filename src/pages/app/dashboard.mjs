@@ -112,7 +112,7 @@ function page(lang) {
         </div>
         <div class="dfy-dots">${[1, 2].map((n) => `<button type="button" class="dfy-dot${n === 1 ? ' is-on' : ''}" data-dot="${n - 1}" aria-label="Go to banner ${n}"></button>`).join('')}</div>
       </div>
-      <div class="dfy-side"><p class="dfy-cap">${h('home.promo.campaigns')}</p>
+      <div class="dfy-side"><p class="dfy-cap dfy-cap-row"><span>${h('home.promo.campaigns')}</span><a class="dfy-all" href="${appUrl(lang, '/events')}">${esc(t('app:events_view_all'))}</a></p>
       <div data-camps data-empty="${h('home.promo.no_campaigns')}"><div class="dfy-sk">${sk('dfy-sk-row')}${sk('dfy-sk-row')}</div></div></div>
     </div>
   </section>

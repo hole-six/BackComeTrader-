@@ -168,6 +168,9 @@ const qs0 = new URLSearchParams(location.search);
 if (qs0.get('demo') === '1') ss.set('bct_mode', 'demo');
 if (qs0.get('demo') === '0' || qs0.get('live') === '1') { ss.set('bct_mode', 'live'); ss.del('bct_unavail'); }
 const MODE = () => ss.get('bct_mode'); // 'demo' | 'live' | null (auto)
+// The real site always has its API: there a missing endpoint or a network error is an error, never demo numbers (app
+// audit 2026-12-03). Demo answers stay for previews and local builds (auto mode) and for ?demo=1.
+export const PROD = /(^|.)backcomtrader.vn$/i.test(location.hostname);
 const LOG = (W.__bctApiLog = W.__bctApiLog || []);
 
 let demoUsed = false;
@@ -280,11 +283,13 @@ async function request0(method, path, opts = {}) {
   const entry = { method, url, demo: false, status: 0, t: Date.now() };
   LOG.push(entry);
   const mode = MODE();
+  const live = mode === 'live' || (PROD && mode !== 'demo');
   const paths = [path, ...(opts.alt || [])];
+  let lastStatus = 0;
   if (mode !== 'demo') {
     for (const p of paths) {
       const g = groupOf(p);
-      if (mode !== 'live' && isUnavail(g)) continue;
+      if (!live && isUnavail(g)) continue;
       const full = API_BASE + p + (qstr ? (p.includes('?') ? '&' : '?') + qstr : '');
       let res, j = null;
       const send = () => fetch(full, {
@@ -297,16 +302,16 @@ async function request0(method, path, opts = {}) {
         res = await send();
         // expired access token: refresh once (POST /api/auth/refresh rotates the refresh cookie) and retry
         if (res.status === 401 && !NO_REFRESH.test(p) && await refreshSession()) res = await send();
-      } catch (e) { if (mode !== 'live') setUnavail(g); continue; }
+      } catch (e) { if (!live) setUnavail(g); continue; }
       try { j = await res.json(); } catch (e) { j = null; }
       const envelope = j && typeof j === 'object' && ('success' in j || 'data' in j || 'message' in j);
       const missing = (!envelope && [404, 405, 501, 502, 503, 504].includes(res.status)) || (res.status === 404 && j && (j.message === 'not_found' || j.message === 'Not Found'));
-      if (missing) { if (mode !== 'live') setUnavail(g); continue; }
+      if (missing) { lastStatus = res.status; if (!live) setUnavail(g); continue; }
       const r = normalise(res.status, envelope ? j : { success: res.ok, data: j });
       entry.status = res.status;
       return { ...r, demo: false };
     }
-    if (mode === 'live') { entry.status = 0; return { ok: false, status: 0, message: 'backend_unavailable', data: null, errors: null, demo: false }; }
+    if (live) { entry.status = lastStatus; return { ok: false, status: lastStatus, message: lastStatus === 404 ? 'not_found' : 'backend_unavailable', data: null, errors: null, demo: false }; }
   }
   const m = await runMock(method, path, query, opts.body);
   if (m) { entry.demo = true; entry.status = m.status; return m; }

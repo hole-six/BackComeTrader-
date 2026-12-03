@@ -132,7 +132,7 @@ function initGoogle(getRef) {
 }
 
 /** Where to go after sign-in: an explicit callbackUrl wins; otherwise admins land on the admin panel, users on the dashboard. */
-async function nextUrl(user) {
+async function nextUrl(user, cbOverride) {
   // owner rule: the admin accounts (administrator, backcomtrader.vn@gmail.com, any admin) ALWAYS land on the admin panel,
   // from every login form, whatever callbackUrl says. Exceptions: an /admin deep link and a chart callback (the chart
   // requires sign-in, so its login round-trip must come back to it for admins too).
@@ -140,7 +140,7 @@ async function nextUrl(user) {
   if (!u) u = await auth.me(true).catch(() => null);
   const role = u && (u.role || (u.user && u.user.role));
   const isAdmin = role === 'admin' || role === 'staff' || role === 'editor' || (u && (u.is_admin || u.root));
-  const cb = q.get('callbackUrl');
+  const cb = cbOverride || q.get('callbackUrl');
   if (isAdmin) {
     if (cb && /^\/(en\/)?admin(\/|$|\?|#)/.test(cb)) return cb;
     if (cb && CHART_RE.test(cb) && !/\\/.test(cb)) return cb;
@@ -168,6 +168,9 @@ function initLogin() {
   if (q.get('verified') === '1') alertMsg(m.success, 'ok');
   const temp = ss.get('pending_2fa_token');
   if (temp && q.get('2fa') === '1') show2fa(temp);
+  // Google sign-in of a 2FA account: the API keeps the pending sign-in in a short cookie and sends ?two_factor=1
+  // (POST /api/2fa/verify reads that cookie when temp_token is empty)
+  else if (q.get('two_factor') === '1') show2fa(temp || '');
   redirectIfSignedIn();
   email.addEventListener('input', () => setErr('email', '')); pw.addEventListener('input', () => setErr('password', ''));
   form.addEventListener('submit', async (e) => {
@@ -207,7 +210,7 @@ function show2fa(temp) {
     if (rec ? !rules.RECOVERY_RE.test(v) : !rules.OTP_RE.test(v)) { setErr('code', rec ? sp.lRecReq : sp.lCodeReq); return; }
     const btn = $('button[type=submit]', f); busy(btn, true);
     const r = await auth.verify2fa(temp, v, rec); busy(btn, false);
-    if (r.ok) { ss.del('pending_2fa_token'); location.assign(await nextUrl(r.data && r.data.user)); return; }
+    if (r.ok) { ss.del('pending_2fa_token'); const nx = r.data && r.data.next; location.assign(nx && !q.get('callbackUrl') ? await nextUrl(r.data && r.data.user, nx) : await nextUrl(r.data && r.data.user)); return; }
     setErr('code', sp.lInvalid);
   };
   mode(); input.focus();
@@ -217,7 +220,7 @@ function show2fa(temp) {
 function initRegister() {
   initIntro(); showDemoNote();
   const form = $('[data-register]'), m = msgs(), el = form.elements;
-  const ref = q.get('referral_code'); if (ref) el.referralCode.value = ref;
+  const ref = q.get('referral_code') || q.get('ref'); if (ref) el.referralCode.value = ref;
   try { const tg = JSON.parse(ls.get('telegram_user') || 'null'); if (tg && tg.username) el.telegram_username.value = tg.username; } catch (e) {}
   initSuggest(el.email); initGoogle(() => el.referralCode.value.trim());
   redirectIfSignedIn();

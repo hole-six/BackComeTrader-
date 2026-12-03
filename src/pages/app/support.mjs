@@ -49,6 +49,7 @@ export default async (ctx) => {
     ...both((lang) => page(lang, '/support', T(lang)('dashboard/support:title'), listBody(lang))),
     ...both((lang) => page(lang, '/support/new', T(lang)('dashboard/support:create.title'), createBody(lang))),
     ...both((lang) => page(lang, '/support/_ticket', T(lang)('dashboard/support:title'), detailBody(lang, ''))),
+    ...both((lang) => page(lang, '/support/ticket', T(lang)('dashboard/support:title'), detailBody(lang, ''))), // ?id=<n> (real tickets)
   ];
   for (const id of [...ids, '1']) out.push(...both((lang) => page(lang, `/support/${id}`, T(lang)('dashboard/support:title'), detailBody(lang, id))));
   return out;

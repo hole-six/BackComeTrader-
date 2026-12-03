@@ -179,6 +179,7 @@ const BUILD = {
     preheader: 'Bấm nút để kích hoạt tài khoản BackComTrader.',
     paras: ['Cảm ơn bạn đã đăng ký BackComTrader. Bấm nút bên dưới để xác minh email và kích hoạt tài khoản.'],
     button: { label: 'Xác minh email', url: d.url },
+    ...(d.code ? { details: [['Hoặc nhập mã này trên trang xác minh', String(d.code), C.gold]] } : {}),
     note: `Liên kết có hiệu lực trong ${d.hours || 48} giờ và chỉ dùng được một lần. ${T.vi.ignore}`,
   } : {
     subject: 'Verify your email - BackComTrader',
@@ -186,6 +187,7 @@ const BUILD = {
     preheader: 'Click the button to activate your BackComTrader account.',
     paras: ['Thanks for signing up for BackComTrader. Click the button below to verify your email and activate your account.'],
     button: { label: 'Verify email', url: d.url },
+    ...(d.code ? { details: [['Or enter this code on the verification page', String(d.code), C.gold]] } : {}),
     note: `This link is valid for ${d.hours || 48} hours and can be used once. ${T.en.ignore}`,
   }),
 
