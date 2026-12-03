@@ -1060,7 +1060,7 @@ for every page.
 | `Connection timed out` | Firewall/SSH port changed, VPS down | Check `ufw status`, port 22, the VPS provider |
 | Smoke test fails, then automatic rollback | The new release lacks a page or nginx failed | Read the Smoke test log; the site is already back on the previous release |
 
-## Chart hub notifications (Web Push for "Khác → Bật thông báo") [PLANNED]
+## Chart hub notifications (Web Push for "Khác → Bật thông báo") [DONE — no key needed]
 
 **VI:** Mở khoá thông báo đẩy của thanh tab trên `/tools/chart` (tín hiệu, giá, chỉ báo, thanh lý, cá mập, sự kiện) khi
 đã đóng trang. Hôm nay trình duyệt đã lưu lựa chọn trên máy (`bc_hub_notif_v1`); nút Lưu báo "máy chủ thông báo đẩy
@@ -1070,14 +1070,18 @@ chưa được bật" cho tới khi có khoá và backend.
 whales, events) while the page is closed. Today the browser keeps the choices on the device (`bc_hub_notif_v1`); Save
 reports "the push server is not enabled yet" until the keys and the backend exist.
 
-- **Variables:** `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` (already reserved in `.env.example`; one key
-  pair serves both the chart alerts in `src/api/chart.md` §1 and the hub in `src/api/hub.md` §1).
-- **How to get them (free, nothing to buy):** on any machine with Node, run `npx web-push generate-vapid-keys` and copy
+- **Nothing to do (2026-12-03):** the API generates its own VAPID key pair on first start and keeps it in its database
+  (table `hub_kv`, key `vapid`). Back up the database as usual: a new key pair would make every browser subscribe again.
+- **Optional override variables:** `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` (base64url raw P-256), `VAPID_SUBJECT`
+  (default `https://backcomtrader.vn`); one key pair serves the chart alerts (`src/api/chart.md` §1) and the hub (`src/api/hub.md` §1).
+  `HUB_ALERTS=off` stops the alert engine; `HUB_ALERTS_INTERVAL_MS` (default 30000); `HUB_DATA_DIR` (default
+  `/var/lib/backcomtrader/data`) is where it reads the liquidation / whale / GEX files.
+- **Only if you want your own pair:** on any machine with Node, run `npx web-push generate-vapid-keys` and copy
   the two lines. `VAPID_SUBJECT` is `mailto:<the owner's support address>` or `https://backcomtrader.vn`.
 - **Paste safely:** run `node server/setup.mjs` on the VPS (or edit `/etc/backcomtrader/api.env` with `sudo`), never in
   git. The public key is not secret (the browser receives it); the private key is.
-- **Code waiting for them:** `server/integrations/hub-push.mjs` (stub; `status()` lists what is missing). A route,
-  the service worker `/sw-hub.js` and the alert engines still have to be built (see `src/api/hub.md` §1).
+- **Code:** `server/integrations/hub-push.mjs`, `server/lib/hub-alerts.mjs`, `server/lib/webpush.mjs`, routes
+  `server/routes/hub.mjs`, service worker `public/sw-hub.js` (see `src/api/hub.md` §1).
 - **Verify:** `GET /api/hub/push/vapid` returns the public key; in the chart page, Khác → Bật thông báo → tick a symbol →
   Lưu shows "Đã lưu. Thông báo đã bật." and the row turns into "Thông báo".
 - **Cost:** free (browser push services do not charge).

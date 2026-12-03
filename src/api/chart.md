@@ -23,8 +23,15 @@ Client hooks already in place:
 
 ## 1. Background price alerts (Web Push, tab closed): AUTH-10…AUTH-26
 
-Today an alert fires only while a chart tab is open and streaming (toast, sound, `new Notification`). The server
-version keeps the rules and evaluates them against its own price stream.
+**Status: ✅ built 2026-12-03** (`server/routes/hub.mjs`, `server/integrations/hub-push.mjs`, `server/lib/hub-alerts.mjs`,
+client `assets/js/pages/chart-cloud.js`). The chart's local alerts are mirrored to the signed-in account and fire with
+the tab closed (Web Push to every subscribed device + Telegram if linked); the tab still fires them itself while open,
+with the same notification tag (`bc-alert-<id>`), so the screen shows one. Differences from the plan below: rules belong
+to the user (not a device), the payload is the hub's (`{t:"alert", id, type, title, body, url, tag, rep, ts}`), the
+service worker is the shared `/sw-hub.js`, the merge is by id against the last synced list (local edits win, deletions
+stick, a rule the server fired comes back inactive), the client sends `last` (its price) for a new or moved rule, and
+`POST /api/chart/alerts/rule {id, level?, dir?, del?}` moves or deletes a line from the chart (hub price rules are drawn
+as server lines). Before: an alert fired only while a chart tab was open and streaming (toast, sound, `new Notification`).
 
 ### Keys and formatting
 
@@ -63,6 +70,10 @@ Limits: 100 rules per device, 20 per key. Unknown keys → `422 { error: "key" }
 ---
 
 ## 2. Cross-device settings sync: AUTH-27…AUTH-38
+
+**Status: ✅ built 2026-12-03, as account sync** (every chart user is signed in): `GET/PUT /api/hub/sync`,
+`/api/hub/sync/versions`, `/api/hub/sync/restore` — contract in `src/api/hub.md` "Settings / Sync / Feedback". Poll
+every 30 s (no WebSocket), 20 versions per key. The anonymous group design below is kept for reference only.
 
 Anonymous groups: no account. Fixes over the reference: a group needs a **secret** as well as its public code,
 and contact fields are never synced.

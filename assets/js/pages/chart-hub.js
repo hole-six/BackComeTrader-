@@ -106,6 +106,21 @@
   var BUILT_CSS = (bar.dataset.css || '').split(',').filter(Boolean);
   var HAS_DATA = bar.dataset.hubdata === '1';
   var V = bar.dataset.v ? '?v=' + bar.dataset.v : '';
+  // account cloud: background alerts (Web Push) + settings sync for the signed-in user (assets/js/pages/chart-cloud.js)
+  if (!w.BCChartCloud) { var cloudJs = d.createElement('script'); cloudJs.src = '/assets/js/pages/chart-cloud.js' + V; d.head.appendChild(cloudJs); }
+  w.__bcBootUrl = location.href; // chart.js strips one-shot params (?sym, ?wl, …); a sync reload restores them
+  // first visit of this browser (no sync state yet): adopt the account's chart settings BEFORE chart.js reads them, with
+  // one request, so a new device opens with the user's layouts / watchlists / drawings and share-link params still apply
+  (function () {
+    try {
+      if (localStorage.getItem('bc_sync_acct_v1')) return;
+      var x = new XMLHttpRequest(); x.open('GET', '/api/hub/sync?since=0', false); x.setRequestHeader('Accept', 'application/json'); x.send();
+      if (x.status !== 200) return;
+      var data = JSON.parse(x.responseText).data || {}, keys = data.keys || {};
+      Object.keys(keys).forEach(function (k) { if (!/^bc[-_]/.test(k)) return; if (keys[k].del) localStorage.removeItem(k); else if (typeof keys[k].v === 'string') { localStorage.setItem(k, keys[k].v); if (k === 'bc-theme' && /^(light|dark)$/.test(keys[k].v)) de.setAttribute('data-theme', keys[k].v); } });
+      w.__bcSyncBoot = data; // chart-cloud.js records the revision and the hashes
+    } catch (e) { /* storage blocked / offline: chart-cloud.js syncs later */ }
+  })();
   var mq = w.matchMedia ? w.matchMedia('(max-width: 768px)') : { matches: false, addListener: function () {} };
   var IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   var KA_CAP = IOS ? 4 : 7;
@@ -573,6 +588,7 @@
         '<h3 class="hub-sec">' + esc(tt('Giao diện', 'Appearance')) + '</h3>' +
         '<div class="hub-row"><div><b>' + esc(tt('Giao diện sáng', 'Light theme')) + '</b><small>' + esc(tt('Đổi giữa nền sáng và tối', 'Switch between light and dark')) + '</small></div>' +
         '<span class="hub-row-ic" id="hub-theme-ic" aria-hidden="true"></span><button type="button" class="hub-sw" id="hub-theme-sw" role="switch" aria-checked="false" aria-label="' + esc(tt('Giao diện sáng', 'Light theme')) + '"><i></i></button></div>' +
+        '<div id="hub-sync-sec"></div>' +
         '<h3 class="hub-sec">' + esc(tt('Khác', 'More')) + '</h3>' +
         '<button type="button" class="hub-row hub-row-link" id="hub-open-guide"><div><b>' + esc(tt('Hướng dẫn dùng', 'How to use')) + '</b><small>' + esc(tt('Giới thiệu các công cụ & mẹo', 'The tools and tips')) + '</small></div><svg class="hub-ic" aria-hidden="true"><use href="#hubi-chev"/></svg></button>' +
         '<a class="hub-row hub-row-link" href="https://t.me/backcomtradervn" target="_blank" rel="noopener"><div><b>' + esc(tt('Báo lỗi / Góp ý', 'Report a bug / feedback')) + '</b><small>' + esc(tt('Nhắn cho đội ngũ BackComTrader qua Telegram', 'Message the BackComTrader team on Telegram')) + '</small></div><svg class="hub-ic" aria-hidden="true"><use href="#hubi-ext"/></svg></a>' +
@@ -581,6 +597,7 @@
       settingsEl.querySelector('#hub-open-guide').addEventListener('click', openGuide);
     }
     syncSettings();
+    if (w.BCChartCloud) w.BCChartCloud.mountSettings(settingsEl.querySelector('#hub-sync-sec'));
     openOverlay(settingsEl);
   }
   function syncSettings() {
@@ -720,6 +737,12 @@
     refreshNotifState().then(function () { var off = notifEl.querySelector('#hub-noff'); off.hidden = notifState !== 'on'; });
     renderNotif();
     openOverlay(notifEl);
+    if (w.BCChartCloud && notifState === 'on') w.BCChartCloud.prefs().then(function (r) {
+      if (!r.ok || !r.data || !r.data.prefs || !N) return; // nothing on the server yet: keep this device's choices
+      N.price_alerts = (r.data.price_alerts || []).map(function (x) { return { coin: x.coin, level: x.level, dir: x.dir, note: x.note || '', rule_key: x.rule_key || rk() }; });
+      N.indicator_alerts = (r.data.indicator_alerts || []).map(function (x) { return { coin: x.coin, tf: x.tf, kind: x.kind, dir: x.dir, params: x.params || {} }; });
+      if (!notifEl.hidden) renderNotif();
+    }).catch(function () { /* offline */ });
   }
   BCHub.openNotif = openNotif;
   function symOpts(sel) { return NSYMS.map(function (g) { return '<optgroup label="' + esc(g[0]) + '">' + g[1].map(function (s) { return '<option value="' + s[0] + '"' + (s[0] === sel ? ' selected' : '') + '>' + s[0] + '</option>'; }).join('') + '</optgroup>'; }).join(''); }
@@ -761,12 +784,20 @@
         '<label class="hub-card-ck"><input type="checkbox" data-nk="gex"' + (N.more.gex ? ' checked' : '') + '><span><b>' + esc(tt('GEX đổi dấu gamma', 'GEX gamma flip')) + '</b><small>' + esc(tt('Khi giá vượt mức gamma flip của BTC/ETH.', 'When price crosses the BTC/ETH gamma-flip level.')) + '</small></span></label>' +
         '<label class="hub-row"><div><b>' + esc(tt('Nhắc lại tới khi mình xem', 'Repeat until I look')) + '</b><small>' + esc(tt('Gửi lại sau ~1 phút rồi ~3 phút.', 'Re-send after ~1 min, then ~3 min.')) + '</small></div><select class="hub-in hub-in-sm" data-nrep>' + [0, 1, 2].map(function (v) { return '<option value="' + v + '"' + (N.repeat === v ? ' selected' : '') + '>' + v + '</option>'; }).join('') + '</select></label>';
     } else {
-      var hist = ls.get(LS_HIST, []);
-      h = '<p class="hub-ndesc">' + esc(tt('Thông báo đã nhận trên thiết bị này', 'Alerts received on this device')) + '</p>' +
-        (Array.isArray(hist) && hist.length ? '<ul class="hub-nlist">' + hist.slice(0, 100).map(function (x) { return '<li><small>' + esc(new Date(x.t).toLocaleString(LANG)) + '</small><b>' + esc(x.title) + '</b><span>' + esc(x.body || '') + '</span></li>'; }).join('') + '</ul>'
-          : '<p class="hub-nempty">' + esc(tt('Chưa có thông báo nào.', 'No alerts yet.')) + '</p>');
+      h = '<p class="hub-ndesc">' + esc(tt('Thông báo đã nhận trên thiết bị này', 'Alerts received on this device')) + '</p><div id="hub-nhist"></div>';
     }
     b.innerHTML = h;
+    if (nTab === 'hist') fillHist(b.querySelector('#hub-nhist'));
+  }
+  function fillHist(box) {
+    var local = ls.get(LS_HIST, []); local = Array.isArray(local) ? local : [];
+    var paint = function (rows) {
+      rows = rows.concat(local).sort(function (a, b) { return (b.t || 0) - (a.t || 0); }).slice(0, 120);
+      box.innerHTML = rows.length ? '<ul class="hub-nlist">' + rows.map(function (x) { return '<li' + (x.url ? ' data-nurl="' + esc(x.url) + '" tabindex="0" style="cursor:pointer"' : '') + '><small>' + esc(new Date(x.t).toLocaleString(LANG)) + '</small><b>' + esc(x.title) + '</b><span>' + esc(x.body || '') + '</span></li>'; }).join('') + '</ul>'
+        : '<p class="hub-nempty">' + esc(tt('Chưa có thông báo nào.', 'No alerts yet.')) + '</p>';
+    };
+    paint([]);
+    if (w.BCChartCloud) w.BCChartCloud.readHistory().then(function (rows) { if (box.isConnected && rows.length) paint(rows); });
   }
   function filterNotif(q) {
     q = String(q || '').toLowerCase().trim();
@@ -785,6 +816,7 @@
     }
     if (isChange && t.hasAttribute('data-nrep')) { N.repeat = +t.value; return; }
     if (isChange) return;
+    var hl = t.closest('[data-nurl]'); if (hl) { location.href = hl.dataset.nurl; return; }
     var c = t.closest('button'); if (!c) return;
     if (c.dataset.nclear === 'signal') { N.signal = []; renderNotif(); return; }
     if (c.dataset.npdir || c.dataset.nidir) { c.parentNode.querySelectorAll('button').forEach(function (x) { x.classList.toggle('is-on', x === c); }); return; }
@@ -815,7 +847,7 @@
     var done = function (msg, ok) { btn.disabled = false; btn.textContent = tt('Lưu', 'Save'); stat.textContent = msg; stat.className = 'hub-nstat ' + (ok ? 'is-ok' : 'is-err'); };
     btn.disabled = true; btn.textContent = tt('Đang lưu…', 'Saving…');
     if (notifEmpty(N)) {
-      fetch('/api/hub/push/unsubscribe', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: '{}' }).catch(function () { /* stub */ });
+      if (w.BCChartCloud) w.BCChartCloud.disablePush(); else fetch('/api/hub/push/unsubscribe', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: '{}' }).catch(function () { /* offline */ });
       notifState = notifState === 'unsupported' || notifState === 'denied' ? notifState : 'off'; renderNotifItem();
       done(tt('Đã tắt thông báo.', 'Alerts turned off.'), true);
       setTimeout(function () { if (overlayStack.length && overlayStack[overlayStack.length - 1].el === notifEl) history.back(); }, 700);
@@ -824,10 +856,26 @@
     var perm = Notification.permission === 'granted' ? Promise.resolve('granted') : Promise.resolve(Notification.requestPermission());
     perm.then(function (p) {
       if (p !== 'granted') { if (p === 'denied') { notifState = 'denied'; renderNotifItem(); } done(tt('Bạn chưa cấp quyền thông báo.', 'Notification permission was not granted.'), false); return; }
-      return fetch('/api/hub/push/subscribe', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) })
-        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
+      var C = w.BCChartCloud, first = notifState !== 'on';
+      var dev = C ? C.device() : (ls.raw('bc_hub_notif_device') || '');
+      var plain = function () {
+        return fetch('/api/hub/push/subscribe', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify(Object.assign({ device: dev, lang: LANG }, payload)) })
+          .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); });
+      };
+      // push first (VAPID -> /sw-hub.js -> subscription -> POST with the choices); if this device cannot do push, still save
+      // the choices (Telegram copies keep working) and say why push is off here. A server error from the POST is final.
+      var go = !C ? plain() : C.ensurePush(payload).then(function () { return { ok: true, push: true }; }, function (e) {
+        if (e && e.status) return { ok: false, status: e.status, j: { message: e.message } };
+        return plain().then(function (res) { res.pushErr = (e && e.message) || ''; return res; });
+      });
+      return go
         .then(function (res) {
-          if (res.ok) { notifState = 'on'; renderNotifItem(); done(tt('Đã lưu. Thông báo đã bật.', 'Saved. Alerts are on.'), true); return; }
+          if (res.ok && res.push) {
+            notifState = 'on'; renderNotifItem();
+            if (first) fetch('/api/hub/push/test', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ device: dev, lang: LANG }) }).catch(function () { /* optional */ });
+            done(tt('Đã lưu. Thông báo đã bật.', 'Saved. Alerts are on.'), true); return;
+          }
+          if (res.ok) { done(tt('Đã lưu. Thông báo đẩy chưa bật trên thiết bị này', 'Saved. Push is not on for this device') + (res.pushErr ? ': ' + res.pushErr : '') + '.', true); return; }
           var why = (res.j && (res.j.message || res.j.error)) || (res.status === 404 || res.status === 501 ? tt('máy chủ thông báo đẩy chưa được bật', 'the push server is not enabled yet') : 'HTTP ' + res.status);
           done(tt('Không lưu được: ', 'Could not save: ') + why + tt('. Lựa chọn đã được giữ trên máy này.', '. Your choices are kept on this device.'), false);
         });

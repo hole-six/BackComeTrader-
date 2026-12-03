@@ -106,8 +106,9 @@
   try { pendingCode = window.BCPine ? window.BCPine.codeFromHash(location.hash) : null; } catch (e) { console.error('[chart] code from link', e); }
   if (/^#(strat|code)=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
   let saveT = 0;
-  const save = () => { clearTimeout(saveT); saveT = setTimeout(() => LS.set(KEY, S), 200); };
-  const saveNow = () => { clearTimeout(saveT); LS.set(KEY, S); };
+  // chart-cloud.js sets __bcSyncReloading after writing a synced state from another device: never save over it
+  const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { if (!window.__bcSyncReloading) LS.set(KEY, S); }, 200); };
+  const saveNow = () => { clearTimeout(saveT); if (!window.__bcSyncReloading) LS.set(KEY, S); };
   window.addEventListener('pagehide', saveNow);
 
   // ---------- configuration undo/redo (whole-state snapshots, max 40) ----------
@@ -222,9 +223,9 @@
     openSearch: () => openSearch(''), openSettings: (p) => openSettings(p), openIndSettings: (p, uid) => openIndSettings(p, uid),
     openDrawEdit: (p, d) => openDrawEdit(p, d), openDrawCtx: (p, d, x, y) => openDrawCtx(p, d, x, y),
     drawDefaults: (type) => (S.drawDefaults || {})[type] || {}, rememberDraw: (type, st) => { S.drawDefaults[type] = { color: st.color, width: st.width, dash: st.dash }; save(); },
-    alertsFor: (sym) => ALERTS.filter((a) => a.sym === sym), alertsHidden: () => S.alertsHidden, alertsLocked: () => S.alertsLocked,
-    moveAlert: (id, price) => { const a = ALERTS.find((x) => x.id === id); if (a) { a.price = +price; a.active = true; saveAlerts(); toast(T.alertMoved + ' ' + fmtQuote(a.sym, a.price)); } },
-    editAlert: (id) => openAlerts(id), createAlert: (sym, price) => addAlert({ sym, price, cond: 'cross' }),
+    alertsFor: (sym) => ALERTS.filter((a) => a.sym === sym).concat(CLOUD() ? CLOUD().linesFor(sym) : []), alertsHidden: () => S.alertsHidden, alertsLocked: () => S.alertsLocked,
+    moveAlert: (id, price) => { if (isSrv(id)) { if (CLOUD()) CLOUD().moveServer(id, price).then(() => toast(T.alertMoved + ' ' + fmtQuote(activePane().sym.id, +price))); return; } const a = ALERTS.find((x) => x.id === id); if (a) { a.price = +price; a.active = true; saveAlerts(); toast(T.alertMoved + ' ' + fmtQuote(a.sym, a.price)); } },
+    editAlert: (id) => (isSrv(id) && window.BCHub && window.BCHub.open ? window.BCHub.open('notify') : openAlerts(id)), createAlert: (sym, price) => addAlert({ sym, price, cond: 'cross' }),
     openPaneCtx: (p, info) => openPaneCtx(p, info), openLayerSettings: (p, lid) => openLayerSettings(p, lid), openCodeEditor: (p, lid) => openCodeEditor(p, lid),
   };
   let rangeRaf = 0;
@@ -802,7 +803,10 @@
   // ---------- price alerts (local; browser notification + sound; persisted) ----------
   let ALERTS = LS.get(KEY_ALERTS, []); if (!Array.isArray(ALERTS)) ALERTS = [];
   const lastPx = {};
-  function saveAlerts() { LS.set(KEY_ALERTS, ALERTS); panes.forEach((p) => p && p.drawings.redraw()); syncTopbar(); refreshQuoteSubs(); }
+  function saveAlerts() { LS.set(KEY_ALERTS, ALERTS); panes.forEach((p) => p && p.drawings.redraw()); syncTopbar(); refreshQuoteSubs(); if (CLOUD()) CLOUD().alertsChanged(); }
+  // account cloud (chart-cloud.js): alerts mirrored to the server so they fire with the tab closed; "srv:" lines = hub price rules
+  const CLOUD = () => window.BCChartCloud || null;
+  const isSrv = (id) => String(id).startsWith('srv:');
   let audio = null;
   function unlockAudio() { try { if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)(); if (audio.state === 'suspended') audio.resume(); } catch (e) { audio = null; } }
   function beep() {
@@ -1442,7 +1446,7 @@ LIMITS: 8 custom indicators per chart, 8 s per run, no fetch / DOM / storage ins
     html += '<div class="ch-msep"></div>' + mi('themeSync', `🎨 ${esc(T.ctxThemeSync)}`) + mi('settings', `${ic('gear')}${esc(T.chartSettings)}…`);
     openCtxMenu(info ? info.x : 100, info ? info.y : 100, html, (c) => {
       if (c === 'al-add') addAlert({ sym: p.sym.id, price: +(+price).toFixed(p.dp), cond: 'cross' });
-      else if (c.startsWith('al-del:')) { const id = c.slice(7); ALERTS = ALERTS.filter((a) => a.id !== id); saveAlerts(); toast(T.alertDeleted); }
+      else if (c.startsWith('al-del:')) { const id = c.slice(7); if (isSrv(id)) { if (CLOUD()) CLOUD().delServer(id); } else { ALERTS = ALERTS.filter((a) => a.id !== id); saveAlerts(); } toast(T.alertDeleted); }
       else if (c === 'al-manage') openAlerts();
       else if (c === 'al-lock') toggleAct('lockAlerts');
       else if (c === 'autoscale') p.chart.priceScale('right').applyOptions({ autoScale: true });
@@ -1658,7 +1662,7 @@ LIMITS: 8 custom indicators per chart, 8 s per run, no fetch / DOM / storage ins
     get pane() { return activePane(); }, panes, get state() { return S; },
     get layout() { const c = activePane().cell; return { get sym() { return c.sym; }, get tf() { return c.tf; }, get type() { return c.type; }, get indicators() { return c.inds; }, get scale() { return c.s.scale; }, get tz() { return S.tz; } }; },
     load: () => activePane().load(), setSymbol, setTf, setType, setTemplate, addIndicator: (id, params) => activePane().addIndicator(id, params), pickTool,
-    alerts: { list: () => ALERTS, add: addAlert, check: checkAlerts }, undo: undoAny, redo: redoAny, renderGrid, openSearch, openIndicators, openSettings: () => openSettings(activePane()), openAlerts, openWlManager,
+    alerts: { list: () => ALERTS, add: addAlert, check: checkAlerts, save: saveAlerts, redraw: () => panes.forEach((p) => p && p.drawings.redraw()) }, undo: undoAny, redo: redoAny, renderGrid, openSearch, openIndicators, openSettings: () => openSettings(activePane()), openAlerts, openWlManager,
     get layers() { return activePane().layers; }, openCodeEditor: (lid) => openCodeEditor(activePane(), lid), openLayerSettings: (lid) => openLayerSettings(activePane(), lid), openPaneCtx: (info) => openPaneCtx(activePane(), info),
     snapshot, shotCanvas, shareUrl: () => shareUrl(activePane()).url, copyShare: () => copyShare(activePane()), syncThemeAll: () => syncThemeAll(activePane()), get mtf() { return mtfState; }, refreshMtf, runner: LY ? LY.runner : null, codeTemplates: CODE_TEMPLATES,
   };

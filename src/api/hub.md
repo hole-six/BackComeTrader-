@@ -13,9 +13,15 @@ only; we never call its endpoints and never copy its code, text or assets.
 
 ## 1. Hub shell: notifications ("Khác → Bật thông báo") — KHC-3…KHC-6
 
-Stub: `server/integrations/hub-push.mjs` (`normalizePrefs()` validates the body exactly as the client builds it;
-every other call throws `NotConfigured` → answer `501 { error: "not_configured", message }`). Keys: `docs/KEYS.md`
-"Chart hub notifications".
+**Status: ✅ built (2026-12-03).** Server: `server/integrations/hub-push.mjs` (subscriptions, prefs, rules, delivery,
+history, repeat/ack), `server/lib/hub-alerts.mjs` (engine), `server/lib/hub-feeds.mjs` (bars + indicator math),
+`server/lib/webpush.mjs` (VAPID + RFC 8291 aes128gcm with node:crypto, no dependency), routes `server/routes/hub.mjs`,
+tests `server/test/hub-push.test.mjs` (RFC 8291 Appendix A vector, routes, engine rules, sync merge). Client:
+`assets/js/pages/chart-cloud.js` (loaded by chart-hub.js), service worker `public/sw-hub.js`. No keys to paste: the
+VAPID pair is generated on first start and kept in SQLite (`hub_kv`); `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` /
+`VAPID_SUBJECT` in the env override it. Everything belongs to the signed-in account: every subscribed device of the
+user gets every alert in its own language, and a user who linked Telegram also gets it there (`prefs.tg: false` turns
+the Telegram copy off). Endpoints are accepted only on the browsers' push services (FCM, Mozilla, WNS, Apple).
 
 ### Client behaviour already shipped
 
@@ -38,26 +44,39 @@ every other call throws `NotConfigured` → answer `501 { error: "not_configured
 | GET | `/api/hub/push/vapid` | – | `{ publicKey }` (same key as `/api/chart/push/vapid`) |
 | POST | `/api/hub/push/subscribe` | `{ device, subscription: PushSubscriptionJSON, lang, prefs, price_alerts, indicator_alerts }` | `201 { device }` |
 | POST | `/api/hub/push/unsubscribe` | `{ device }` | `204` |
-| GET | `/api/hub/push/history?device=&limit=50` | – | `{ items: [{ t: ms, title, body, url }] }` |
+| GET | `/api/hub/push/history?limit=50&lang=` | – | `{ items: [{ t: ms, title, body, url, type }] }` (the account's last 200) |
+| GET | `/api/hub/push/prefs` | – | `{ prefs, price_alerts, indicator_alerts, devices, telegram }` (server truth; a fired one-shot is gone) |
+| POST | `/api/hub/push/test` | `{ device, lang }` | `{ sent }` — one "alerts are on" push (first enable) |
+| POST | `/api/hub/push/ack` | `{ id }` | `204` — from `/sw-hub.js` on click / close / visible chart tab: stops the repeats |
 
-`device` and `subscription` are added by the client once the service worker exists (today it sends the three data
-fields only). `prefs` carries a type key only when that tab has a selection: `signal: [sym]`, `liq` / `whale:
+All but `vapid` and `ack` need a session (401 otherwise). `subscribe` with `subscription` registers the device; with
+`prefs` (and the two lists) it full-replaces the modal's choices; both may come in one call. `unsubscribe` removes this
+device and clears the choices ("nothing selected"). Symbols the server cannot price → `422` "Mã chưa hỗ trợ cảnh báo".
+
+`prefs` carries a type key only when that tab has a selection: `signal: [sym]`, `liq` / `whale:
 {coin: minUsd}` with minUsd ∈ {100000, 250000, 500000, 1000000, 2000000, 5000000}, `calendar: [ccy] | null` (null = all
 currencies), `radar: null`, `gex: null` (present = on), always with `mtf: bool, repeat: 0..2`. Vector:
 `docs/research/rea/turtle-hub/training-quant-more/test-vectors.json` H-2.
 
-### Engines (server jobs, our own data only)
+### Engines (server jobs, our own data only) — ✅ `server/lib/hub-alerts.mjs`, every 30 s in the API process
 
-- Price alerts: same engine as `src/api/chart.md` §1 (`up` = above, `down` = below), keyed by chart symbol.
+- Price alerts: keyed by chart symbol id (built-ins, `<BASE>USDT` Binance, `HL:`, `VN:`, `US:`, `FUT:`, `FX:`, `M:`;
+  ratios are not alertable), checked against the 1m high/low since the previous pass. Modal rules: `above` fires when
+  price trades at/above the level (also when it already is), one-shot, then consumed. Chart rules: `src/api/chart.md` §1.
 - Indicator alerts: evaluated on closed candles of `tf`; kinds `rsi_level, rsi_wma, price_ema, ema_ema, macd_signal,
   price_band`; `dir` up / down / both.
 - Signal: our own signal engine (see the Signal module's section); `mtf: true` drops signals against the higher
   timeframe.
-- Liquidations / whales: per coin above the threshold. Calendar: about 1 h before high-impact events (our econ
-  calendar), optional currency filter. Radar (leverage overload) and GEX gamma flip come from the Market Structure jobs.
-- Repeat 1–2: re-send after about 1 min, then about 3 min, until the notification is opened.
-- Service worker `/sw-hub.js`: shows the push, stores per-device history (IndexedDB, never synced) for the Lịch sử tab,
-  focuses or opens `/{lang}/tools/chart?tab=<tab>` on click.
+- Liquidations / whales: per coin above the threshold, read from the collector's `/data/hub/liq/<coin>/<day>.json` and
+  `/data/hub/tape/<coin>/recent.json` (missing files = nothing sent; first look starts at "now", no backlog; one push per
+  pass per coin with the biggest row + "and n more"). Calendar: high-impact rows of our econ calendar snapshot about 1 h
+  before (≤ 65 min), optional currency filter, once per event. GEX: `/data/hub/gex/<sym>/today.json`, spot crossing
+  `gamma_flip`. Radar (leverage overload): not sent yet (no overload rule in the positioning file).
+- Repeat 1–2 (price, indicator, signal): re-send after about 1 min, then about 3 min (tag `<tag>#r1`, `#r2`), until acknowledged.
+- Delivery: `410`/`404` from the push service deletes the subscription; at most 60 alerts per user per 10 min.
+- Service worker `/sw-hub.js` (scope `/`, push only, no fetch handler): shows the push, stores per-device history
+  (IndexedDB `bc-hub-push`/`hist`, 120 rows, never synced) for the Lịch sử tab, tells open chart tabs (`{bcAlertFired}`)
+  so a fired line disappears, focuses or opens the alert's `/{lang}/tools/chart?…` url on click.
 
 ---
 
@@ -82,16 +101,28 @@ Behaviour reference: `docs/research/rea/turtle-hub/training-quant-more/LEDGER.md
 | Method | Path | Body | Response | Stub |
 |---|---|---|---|---|
 | POST | `/api/hub/report` | `{ kind: "bug"\|"idea", message: 10..4000, contact?: ≤120, context: { url, tab, lang, vw, vh, theme, ua } }` | `201 {}`; `400 { error }`; `429` | `server/integrations/hub-report.mjs` (`normalizeReport`, `relayText`) |
-| POST | `/api/hub/sync/group` | – | `{ group, code }` | `server/integrations/hub-sync.mjs` |
-| POST | `/api/hub/sync/join` | `{ code }` | `{ group }` | 〃 |
-| GET | `/api/hub/sync?group=` | – | `{ t, k: {key: value} }` | 〃 (`normalizeSnapshot`) |
-| PUT | `/api/hub/sync` | `{ group, t, k }` | `204` (last writer wins by `t`) | 〃 |
-| POST | `/api/hub/sync/leave` | `{ group }` | `204` | 〃 |
+| GET | `/api/hub/sync?since=<rev>` | – | `{ rev, keys: {k: {v, at, rev, dev} \| {del, at, rev}} }` | ✅ `server/integrations/hub-sync.mjs` |
+| PUT | `/api/hub/sync` | `{ dev, keys: {k: {v, at} \| {del: true, at}} }` | `{ rev, applied, conflicts }` (per-key last writer wins by `at`) | ✅ 〃 |
+| GET | `/api/hub/sync/versions?k=` | – | `{ current, versions: [{id, k, rev, at, dev, size, del}] }` (last 20 per key) | ✅ 〃 |
+| POST | `/api/hub/sync/restore` | `{ k, id }` | `{ rev }` (the current value is kept as a version first) | ✅ 〃 |
 
-- Client today: the feedback form falls back to copying the text and opening https://t.me/backcomtradervn on any non-2xx;
-  Sync works offline with a settings code `BCT1.<base64 JSON {v:1,t,k}>` over the allow-list `bc-theme,
+- ✅ **Sync is tied to the account** (2026-12-03): every chart user is signed in, so the anonymous group code
+  (create/join/leave) is replaced by "✅ Đã đồng bộ với tài khoản của bạn" in Khác → Cài đặt (last sync time, "Đồng bộ
+  ngay", "Lịch sử phiên bản" with Khôi phục). Client `assets/js/pages/chart-cloud.js`: pull every 30 s while the chart
+  is open, push on change (5 s dirty check), on hide and on pagehide. Synced keys: `bc-theme`, `bc_chart_v1` (without
+  `cells[].view`, `active`, `maxed`), `bc-chart:draw:<sym>` (drawings), `bc_chart_code_v1`, `bc_chart_indcats`,
+  `bc_hub_notif_v1`, `bc_hub_settings_fab_hidden`, `bc_hub_wiki_reader`, `bc_hub_wiki_tree`, `bc_hub_signal_watchlist`,
+  `bc_hub_analysis_watchlists.v1`, `bc_hub_structure_layers`. Never: the alerts list (its own home: `/api/chart/alerts`),
+  the device id, drafts, caches, the last tab, contact fields. A browser's first visit adopts the account's values before
+  the chart starts (one request in chart-hub.js, so share-link params still apply on top); later, a change made on
+  another device is applied at load (one reload, only before the first click or key) or behind a "Tải lại" bar, so the
+  open chart never saves over it. Writes from this browser (any tab) are never re-applied. Limits:
+  400 KB per value, 4 MB / 600 keys per account, 60 writes a minute.
+
+- Client: the feedback form falls back to copying the text and opening https://t.me/backcomtradervn on any non-2xx.
+  The module `hub-settings.js` (not loaded by the shell) still has the offline settings code `BCT1.<base64 JSON {v:1,t,k}>` over the allow-list `bc-theme,
   bc_hub_settings_fab_hidden, bc_hub_notif_v1, bc_hub_tab, bc_chart_v1, bc_chart_alerts_v1, bc_hub_wiki_reader,
-  bc_hub_wiki_tree`. The server snapshot uses the same allow-list and validation.
+  bc_hub_wiki_tree`.
 - Settings keys: `bc-theme` (light|dark, H-4), `bc_hub_settings_fab_hidden` ("1" = floating MTF button hidden;
   inverted like the reference's AI-button switch, H-5), `bc_hub_settings_report_contact`.
 
