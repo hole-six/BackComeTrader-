@@ -7,6 +7,9 @@
  *   const user = await ready;            // resolves after the guard (never resolves on a redirect)
  */
 import { boot, lang, t, appHref, appPath, api, auth, ls, fmt, isDemo } from './api.js';
+// In-app router (owner 2026-12-03): smooth page swaps with a fixed sidebar; also remembers the app page for the Back
+// button on the chart / blog / library. Evaluated before any page module (they all import this file).
+import './router.js';
 
 const D = document, W = window, H = D.documentElement;
 const $ = (s, r = D) => r.querySelector(s);

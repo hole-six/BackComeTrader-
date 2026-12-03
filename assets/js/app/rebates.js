@@ -7,8 +7,10 @@
 import * as API from '/assets/js/app/api.js';
 
 /* ------------------------------------------------------------------ basics */
-export const ROOT = document.querySelector('[data-m-page]');
-export const PAGE = ROOT ? ROOT.dataset.mPage : '';
+// ROOT / PAGE / the dictionary are re-bound after each in-app navigation (assets/js/app/router.js runs window.__bctPageHooks
+// before the next page's modules), because page modules import this file as a shared singleton.
+export let ROOT = null;
+export let PAGE = '';
 export const LANG = (document.documentElement.lang || 'en').toLowerCase().startsWith('vi') ? 'vi' : 'en';
 export const LOCALE = LANG === 'vi' ? 'vi-VN' : 'en-US';
 export const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -21,8 +23,15 @@ export const reducedMotion = () => !!(window.matchMedia && window.matchMedia('(p
 export const now = () => Date.now();
 
 /* ------------------------------------------------------------------ i18n (shell dictionary #ap-i18n: flat "ns:key.path") */
-const DICT = (() => { try { return JSON.parse(document.getElementById('ap-i18n')?.textContent || '{}'); } catch { return {}; } })();
-const NS_DEFAULT = ROOT?.dataset.mNs || 'dashboard/exchanges';
+const DICT = {};
+let NS_DEFAULT = 'dashboard/exchanges';
+function bindPage() {
+  ROOT = document.querySelector('[data-m-page]'); PAGE = ROOT ? ROOT.dataset.mPage : '';
+  try { Object.assign(DICT, JSON.parse(document.getElementById('ap-i18n')?.textContent || '{}')); } catch { /* no dictionary */ }
+  NS_DEFAULT = ROOT?.dataset.mNs || 'dashboard/exchanges';
+}
+bindPage();
+if (!/[?&]_r=/.test(import.meta.url)) (window.__bctPageHooks = window.__bctPageHooks || []).push(bindPage);
 function lookup(ns, key) {
   const v = DICT[`${ns}:${key}`];
   if (v !== undefined) return v;

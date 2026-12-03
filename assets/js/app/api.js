@@ -260,7 +260,17 @@ export function refreshSession() {
  * request(method, path, {body, query, alt}) — alt: alternative paths tried in order when the first is unavailable
  * (e.g. /api/password/email then /api/auth/forgot for the BackComTrader backend v1).
  */
+/** In-app navigation guard (assets/js/app/router.js): check() is called when a request starts and returns null (not
+ * asked by page code) or alive() -> false once the page that asked was swapped out. A dropped page never sees the answer
+ * (the promise stays pending and is garbage-collected), so a late response cannot paint into the next page. */
+export const pageGuard = { check: null };
 export async function request(method, path, opts = {}) {
+  const alive = pageGuard.check ? pageGuard.check() : null;
+  const r = await request0(method, path, opts);
+  if (alive && !alive()) return new Promise(() => {});
+  return r;
+}
+async function request0(method, path, opts = {}) {
   method = method.toUpperCase();
   const query = opts.query || {};
   const q = new URLSearchParams();

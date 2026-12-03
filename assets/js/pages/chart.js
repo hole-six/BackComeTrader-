@@ -1765,6 +1765,11 @@ LIMITS: 8 custom indicators per chart, 8 s per run, no fetch / DOM / storage ins
   $('#ch-mtf-toggle').setAttribute('aria-pressed', S.mtf);
   panes.forEach((p) => p && p.drawings.setLocked(S.drawLocked));
   DATA.loadUniverse().then(() => { renderWatchlist(); if (pendingSym && DATA.resolve(pendingSym)) setSymbol(DATA.resolve(pendingSym).id); pendingSym = null; });
+  // ?panel=indicators (app sidebar "Chỉ báo", owner 2026-12-03): open the indicator menu once on load, then drop the param
+  if (new URLSearchParams(location.search).get('panel') === 'indicators') {
+    try { const u = new URL(location.href); u.searchParams.delete('panel'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); } catch (e) { /* noop */ }
+    setTimeout(() => { try { openIndicators(); } catch (e) { console.error('[chart] ?panel=indicators', e); } }, 60);
+  }
 
   // public facade (tests + console): the active pane
   window.BCChart = {

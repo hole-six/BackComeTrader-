@@ -1455,3 +1455,33 @@ for (const lang of ['vi', 'en']) {
   const ORDER = ['telegram', 'facebook', 'youtube', 'tiktok'];
   f.socials = [...ORDER.map((k) => SOCIALS.find((so) => so.key === k)).filter(Boolean).map((so) => ({ href: so.href, label: so.label, rel: 'noopener noreferrer', img: so.img })), ...contact];
 }
+
+// ---- Featured five (owner 2026-12-03): Backcom (the app's broker rebates), chart, Signal (chart hub tab), Bot EA (app
+// route) and Indicators (chart with the indicator menu open). Gold row in the header ("Nổi bật" menu) and mobile drawer,
+// same order and targets as the app sidebar (src/pages/app/_shell.mjs NAV_GROUPS overview).
+const FI = (d) => `<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const FEAT_ICON = {
+  backcom: FI('<path d="M20.5 12a8.5 8.5 0 1 1-2.49-6.01"/><path d="M20.5 3.5v3.2h-3.2"/><path d="M14.2 9.3c-.4-.8-1.2-1.3-2.2-1.3-1.4 0-2.4.8-2.4 1.9 0 2.6 4.8 1.4 4.8 4.1 0 1.1-1.1 2-2.5 2-1.1 0-2-.5-2.4-1.4M12 6.5V8M12 16v1.5"/>'),
+  chart: FI('<path d="M7 3.5v3M7 15.5v5M17 3.5v5M17 17.5v3"/><rect x="5" y="6.5" width="4" height="9" rx="1"/><rect x="15" y="8.5" width="4" height="9" rx="1"/>'),
+  signal: FI('<path d="M12 12.5v8"/><circle cx="12" cy="10.5" r="2"/><path d="M8.2 6.8a5.4 5.4 0 0 0 0 7.4M15.8 6.8a5.4 5.4 0 0 1 0 7.4M5.3 4a9.4 9.4 0 0 0 0 13M18.7 4a9.4 9.4 0 0 1 0 13"/>'),
+  botea: FI('<rect x="4.5" y="8" width="15" height="11" rx="3"/><path d="M12 4.5V8M9 13h.01M15 13h.01M9.5 16.5h5M2.5 12.5v3M21.5 12.5v3"/><circle cx="12" cy="3.8" r=".9"/>'),
+  indicators: FI('<path d="M3 12h2.5l2-5 3.5 10 3-8 2 3h5"/>'),
+};
+export const FEATURED = {
+  label: { vi: 'Nổi bật', en: 'Featured' },
+  vi: [
+    { key: 'backcom', title: 'Backcom', desc: 'Hoàn phí sàn Exness, XM, Vantage', href: '/vi/app/rebates/forex' },
+    { key: 'chart', title: 'Biểu đồ', desc: 'Biểu đồ giao dịch miễn phí', href: '/vi/tools/chart?tab=chart' },
+    { key: 'signal', title: 'Signal', desc: 'Bảng tín hiệu theo từng tài sản', href: '/vi/tools/chart?tab=signal' },
+    { key: 'botea', title: 'Bot EA', desc: 'Bot giao dịch tự động', href: '/vi/app/bot-ea' },
+    { key: 'indicators', title: 'Chỉ báo', desc: 'Thêm chỉ báo lên biểu đồ', href: '/vi/tools/chart?tab=chart&panel=indicators' },
+  ],
+  en: [
+    { key: 'backcom', title: 'Backcom', desc: 'Broker rebates: Exness, XM, Vantage', href: '/app/rebates/forex' },
+    { key: 'chart', title: 'Chart', desc: 'Free trading chart', href: '/en/tools/chart?tab=chart' },
+    { key: 'signal', title: 'Signal', desc: 'Per-asset signal board', href: '/en/tools/chart?tab=signal' },
+    { key: 'botea', title: 'Bot EA', desc: 'Automated trading bots', href: '/app/bot-ea' },
+    { key: 'indicators', title: 'Indicators', desc: 'Add indicators to the chart', href: '/en/tools/chart?tab=chart&panel=indicators' },
+  ],
+  icon: FEAT_ICON,
+};

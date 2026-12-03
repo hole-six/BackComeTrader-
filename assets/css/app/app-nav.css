@@ -1,0 +1,88 @@
+/* BackComTrader app — featured nav items + smooth in-app navigation (owner 2026-12-03). Loaded last by the app shell
+ * (src/pages/app/_shell.mjs doc()). Gold items: Backcom, Biểu đồ, Signal, Bot EA, Chỉ báo (sidebar, drawer, bottom tab).
+ * Router (assets/js/app/router.js): top progress bar, content skeleton, swap fade. View Transitions as progressive
+ * enhancement (cross-document opt-in + named shell parts that never animate). */
+
+/* ------------------------------------------------------------------ gold featured items */
+.ap-nav-item.ap-gold, .ap-ditem.ap-gold {
+  --gold-a: #FFE27A; --gold-b: #F2B50C; --gold-c: #B8860B;
+  position: relative; isolation: isolate; color: #FFE9A3;
+  background: linear-gradient(100deg, rgb(255 214 90 / .16), rgb(242 181 12 / .07) 55%, rgb(184 134 11 / .04));
+  box-shadow: inset 0 0 0 1px rgb(255 214 90 / .34), 0 0 0 0 rgb(255 200 40 / 0);
+  animation: ap-gold-glow 3.2s ease-in-out infinite;
+}
+.ap-nav-list > li:has(> .ap-gold) + li:has(> .ap-gold), .ap-dlist > li:has(> .ap-gold) + li:has(> .ap-gold) { margin-top: .25rem; }
+.ap-nav-item.ap-gold .ap-nav-ic, .ap-ditem.ap-gold .ap-ic { color: var(--gold-a) !important; filter: drop-shadow(0 0 6px rgb(255 200 40 / .55)); }
+.ap-nav-item.ap-gold .ap-nav-label, .ap-ditem.ap-gold > span:not(.ap-dsq) {
+  font-weight: 650; background: linear-gradient(90deg, #FFF3C4, var(--gold-a) 45%, var(--gold-b)); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.ap-nav-item.ap-gold::before, .ap-ditem.ap-gold::before {
+  /* moving sheen */
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 236 160 / .16) 48%, transparent 66%) 0 0 / 250% 100%;
+  animation: ap-gold-sheen 4.8s ease-in-out infinite;
+}
+.ap-nav-item.ap-gold:hover, .ap-ditem.ap-gold:hover, .ap-nav-item.ap-gold.lg-item-active {
+  color: #FFF3C4; background: linear-gradient(100deg, rgb(255 214 90 / .26), rgb(242 181 12 / .12) 60%, rgb(184 134 11 / .06));
+  box-shadow: inset 0 0 0 1px rgb(255 214 90 / .55), 0 0 22px -4px rgb(255 196 30 / .55);
+}
+.ap-nav-item.ap-gold.lg-item-active::after { background: var(--gold-a); box-shadow: 0 0 10px rgb(255 214 90 / .9); }
+.ap-nav-item.ap-gold:focus-visible, .ap-ditem.ap-gold:focus-visible { outline: 2px solid var(--gold-a); outline-offset: 2px; }
+.ap-dsq.ap-gold-sq { background: linear-gradient(135deg, rgb(255 226 122 / .3), rgb(242 181 12 / .14)); box-shadow: inset 0 0 0 1px rgb(255 214 90 / .45); }
+@keyframes ap-gold-glow {
+  0%, 100% { box-shadow: inset 0 0 0 1px rgb(255 214 90 / .32), 0 0 10px -6px rgb(255 196 30 / .35); }
+  50% { box-shadow: inset 0 0 0 1px rgb(255 214 90 / .55), 0 0 20px -4px rgb(255 196 30 / .6); }
+}
+@keyframes ap-gold-sheen { 0%, 55% { background-position: 120% 0; } 100% { background-position: -120% 0; } }
+/* light theme (sidebar is keep-dark, but the drawer / any light surface gets a deeper gold so the text keeps contrast) */
+[data-theme="light"] .ap-gold:not(.keep-dark *) {
+  color: #7A5300; background: linear-gradient(100deg, rgb(242 181 12 / .2), rgb(255 226 122 / .12)); box-shadow: inset 0 0 0 1px rgb(184 134 11 / .45);
+}
+[data-theme="light"] .ap-gold:not(.keep-dark *) .ap-nav-label, [data-theme="light"] .ap-gold:not(.keep-dark *) > span:not(.ap-dsq) { background: none; color: #7A5300; -webkit-text-fill-color: #7A5300; }
+[data-theme="light"] .ap-gold:not(.keep-dark *) .ap-ic { color: #9A6A00 !important; filter: none; }
+/* collapsed sidebar: icon-only gold tiles */
+.ap-collapsed .ap-aside .ap-nav-item.ap-gold { justify-content: center; }
+/* bottom tab bar: the chart tab */
+.ap-bnav-item.is-gold .ap-bnav-icw { background: linear-gradient(135deg, rgb(255 226 122 / .26), rgb(242 181 12 / .12)); box-shadow: inset 0 0 0 1px rgb(255 214 90 / .5), 0 0 16px -4px rgb(255 196 30 / .6); animation: ap-gold-glow 3.2s ease-in-out infinite; }
+.ap-bnav-item.is-gold .ap-bnav-ic { color: #FFE27A !important; }
+.ap-bnav-item.is-gold .ap-bnav-l { color: #FFE27A; font-weight: 650; }
+@media (prefers-reduced-motion: reduce) {
+  .ap-nav-item.ap-gold, .ap-ditem.ap-gold, .ap-bnav-item.is-gold .ap-bnav-icw { animation: none; }
+  .ap-nav-item.ap-gold::before, .ap-ditem.ap-gold::before { animation: none; display: none; }
+}
+
+/* ------------------------------------------------------------------ router: progress bar + skeleton + swap */
+.ap-progress { position: fixed; z-index: 100; top: 0; left: 0; right: 0; height: 3px; pointer-events: none; opacity: 0; transition: opacity .2s; }
+.ap-progress.is-on { opacity: 1; }
+.ap-progress > i { display: block; height: 100%; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, #B8860B, #F2B50C 40%, #FFE27A); box-shadow: 0 0 10px rgb(255 200 40 / .7); transition: transform .25s ease-out; }
+.ap-progress.is-done > i { transition-duration: .15s; }
+.ap-routing .ap-main { cursor: progress; }
+.ap-content.is-leaving { opacity: .55; transition: opacity .12s ease-out; }
+.ap-rskel { display: grid; gap: 1rem; padding: 1.5rem 1rem; max-width: 80rem; margin: 0 auto; }
+@media (min-width: 1024px) { .ap-rskel { padding: 2rem 2rem; } }
+.ap-rskel > i { display: block; height: 7.5rem; border-radius: 16px; background: linear-gradient(90deg, rgb(255 255 255 / .04), rgb(255 255 255 / .09), rgb(255 255 255 / .04)) 0 0 / 200% 100%; animation: ap-rskel 1.2s ease-in-out infinite; }
+.ap-rskel > i:first-child { height: 2.25rem; width: 40%; border-radius: 10px; }
+.ap-rskel > i:nth-child(2) { height: 1rem; width: 62%; border-radius: 8px; }
+.ap-rskel > i:nth-child(n+4) { height: 12rem; }
+[data-theme="light"] .ap-rskel > i { background-image: linear-gradient(90deg, rgb(0 0 0 / .04), rgb(0 0 0 / .08), rgb(0 0 0 / .04)); }
+@keyframes ap-rskel { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .ap-rskel > i { animation: none; } .ap-progress > i { transition: none; } }
+
+/* ------------------------------------------------------------------ View Transitions (progressive enhancement) */
+/* the cross-document opt-in (@view-transition { navigation: auto }) is added by the shell's head script for engines where
+   it is known to work (src/pages/app/_shell.mjs HEAD_BOOT); the named shell parts below never animate either way */
+.ap-aside { view-transition-name: ap-aside; }
+.ap-header { view-transition-name: ap-header; }
+.ap-mtop { view-transition-name: ap-mtop; }
+.ap-bnav { view-transition-name: ap-bnav; }
+::view-transition-group(ap-aside), ::view-transition-group(ap-header), ::view-transition-group(ap-mtop), ::view-transition-group(ap-bnav) { animation: none; }
+::view-transition-old(ap-aside), ::view-transition-new(ap-aside), ::view-transition-old(ap-header), ::view-transition-new(ap-header),
+::view-transition-old(ap-mtop), ::view-transition-new(ap-mtop), ::view-transition-old(ap-bnav), ::view-transition-new(ap-bnav) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) { animation: ap-vt-out .14s ease-in both; }
+::view-transition-new(root) { animation: ap-vt-in .2s ease-out both; }
+@keyframes ap-vt-out { to { opacity: 0; } }
+@keyframes ap-vt-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
+.ap-main:focus { outline: none; }

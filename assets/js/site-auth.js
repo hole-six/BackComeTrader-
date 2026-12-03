@@ -220,5 +220,65 @@
     },
   };
   w.BCTSiteAuth = api;
-  user(false).then(render, function () { render(null); });
+
+  /* ---------------- Back to the app (owner 2026-12-03) ----------------
+   * Chart / blog / library opened from the signed-in app (same-origin referrer under /app or /vi/app, or the marker
+   * assets/js/app/router.js writes to sessionStorage 'bct_app_from' when an app link leads here) get a "← Quay lại"
+   * control: in the slim header on the chart, a floating thumb-reachable pill (safe-area aware) on blog / library.
+   * history.back() when the previous history entry is that app page, else a normal navigation to the stored URL.
+   * Any other public page clears the marker, so the button never follows a visitor who left that flow. */
+  var FROM = 'bct_app_from', LAND = 'bct_app_land';
+  var OUT_RE = /^\/(vi|en)\/(tools\/chart|blog|library)(\/|$)/;
+  var APP_RE = /^\/(vi\/)?app(\/|$)/, APP_SKIP = /^\/(vi\/)?app\/(login|register|logout|verify-email|forgot-password|reset-password|auth)(\/|$)/;
+  function ssGet(k) { try { return JSON.parse(sessionStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+  function ssSet(k, v) { try { if (v == null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* ignore */ } }
+  // chart / blog (index, categories, posts at /{lang}/<slug>) / library (hub, books, reader)
+  function inFlow() {
+    var c = d.body ? String(d.body.className) : '';
+    return OUT_RE.test(location.pathname) || /(^|\s)(page-chart|page-blog|page-library[\w-]*)(\s|$)/.test(c);
+  }
+  function appOrigin() {
+    if (!inFlow()) { ssSet(FROM, null); ssSet(LAND, null); return null; }
+    var ref = null;
+    try { var r = d.referrer ? new URL(d.referrer) : null; if (r && r.origin === location.origin && APP_RE.test(r.pathname) && !APP_SKIP.test(r.pathname)) ref = r.pathname + r.search + r.hash; } catch (e) { /* ignore */ }
+    var here = location.pathname + location.search;
+    if (ref) {
+      // landed straight from the app: remember the entry so Back can use history.back() while nothing was pushed since
+      var mk = ssGet(FROM);
+      var url = mk && mk.url && APP_RE.test(mk.url) && mk.url.split('#')[0] === ref.split('#')[0] ? mk.url : ref;
+      ssSet(FROM, { url: url, t: Date.now() });
+      var land = ssGet(LAND);
+      if (!land || land.page !== here || land.from !== url) ssSet(LAND, { page: here, from: url, len: history.length });
+      return url;
+    }
+    var m = ssGet(FROM);
+    return m && m.url && APP_RE.test(m.url) && !APP_SKIP.test(m.url) ? m.url : null;
+  }
+  function goBack(url) {
+    var land = ssGet(LAND);
+    var direct = land && land.from === url && history.length === land.len;
+    if (direct) {
+      // fall back to the stored URL if the browser had nothing to go back to
+      var left = false; w.addEventListener('pagehide', function () { left = true; }, { once: true });
+      history.back();
+      setTimeout(function () { if (!left && !d.hidden) location.assign(url); }, 600);
+    } else location.assign(url);
+  }
+  function backBtn(u) {
+    var url = appOrigin(); // also clears the marker on any other public page
+    var old = d.getElementById('bc-appback'); if (old) old.remove();
+    if (!u || !url) return;
+    var a = el('a', 'bc-appback'); a.id = 'bc-appback'; a.href = url;
+    a.setAttribute('aria-label', EN ? 'Back to the previous app page' : 'Quay lại trang trước trong app');
+    a.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"></path></svg>';
+    a.appendChild(el('span', 'bc-appback-t', EN ? 'Back' : 'Quay lại'));
+    a.addEventListener('click', function (e) {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault(); goBack(url);
+    });
+    var bar = d.querySelector('.bc-header--app .bc-app-bar');
+    if (bar) { a.classList.add('is-bar'); bar.insertBefore(a, bar.firstChild); }
+    else { a.classList.add('is-float'); d.body.appendChild(a); }
+  }
+  user(false).then(function (u) { render(u); backBtn(u); }, function () { render(null); backBtn(null); });
 })();

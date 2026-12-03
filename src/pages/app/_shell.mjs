@@ -38,7 +38,7 @@ const CRYPTO_STR = /\bcrypto|\bokx\b|bybit|binance|bitget|bingx|mexc|kucoin|gate
 // and referral code), never the generic word for a rebate, so the app goes one step past the site-wide brandText
 // heuristic (docs/DECISIONS.md brand wording rule). Lower-case domains (backcom.io) and handles (@BackcomOfficialBot)
 // are not matched. APP_BRAND_KEEP lists keys that must keep the legacy word (the reserved-name rule quotes it).
-const APP_BRAND_KEEP = new Set(['name:reserved']);
+const APP_BRAND_KEEP = new Set(['name:reserved', 'app:nav_backcom']);
 // NO backcom.io anywhere (docs/DECISIONS.md, owner 2026-12-02): the source copy's own host and demo addresses become ours.
 const noLegacy = (b) => b.replace(/demo@backcom\.io/gi, 'demo@example.com').replace(/\b(?:https?:\/\/)?app(?:-v2)?\.backcom\.io\b/gi, 'backcomtrader.vn/app').replace(/\b(?:https?:\/\/)?(?:www\.|go\.)?backcom\.io\b/gi, 'backcomtrader.vn');
 export const appBrand = (s, key) => { const b = brandText(s); return APP_BRAND_KEEP.has(key) || typeof b !== 'string' ? b : noLegacy(b.replace(/\bBackcom\b(?!Trader)/g, 'BackComTrader')); };
@@ -367,6 +367,14 @@ const V2 = {
   },
 };
 for (const l of LANGS) Object.assign(EXTRA[l], V2[l]);
+// Featured sidebar items (owner 2026-12-03): five gold entries right under Overview, then Blog and the library.
+const NAVX = {
+  en: { 'app:nav_backcom': 'Backcom', 'app:nav_chart': 'Chart', 'app:nav_signal': 'Signal', 'app:nav_botea': 'Bot EA', 'app:nav_ind': 'Indicators',
+    'app:nav_blog': 'Blog', 'app:nav_library': 'Library', 'app:nav_guides': 'Guides', 'app:sec_featured': 'Featured', 'app:nav_loading': 'Loading page…' },
+  vi: { 'app:nav_backcom': 'Backcom', 'app:nav_chart': 'Biểu đồ', 'app:nav_signal': 'Signal', 'app:nav_botea': 'Bot EA', 'app:nav_ind': 'Chỉ báo',
+    'app:nav_blog': 'Blog', 'app:nav_library': 'Tài liệu', 'app:nav_guides': 'Hướng dẫn', 'app:sec_featured': 'Nổi bật', 'app:nav_loading': 'Đang tải trang…' },
+};
+for (const l of LANGS) Object.assign(EXTRA[l], NAVX[l]);
 // Withdrawal-wallet strings the captured store lacks (the page showed raw keys): owner-neutral copy, USDT wallets only.
 const WL = {"en":{"title":"Withdrawal Wallets","description":"USDT wallets you own that withdrawals can be sent to.","addresses.title":"Your wallets","addresses.no_addresses":"No wallets yet. Add a USDT wallet below.","addresses.unknown":"Unknown network","addresses.unnamed_address":"Unnamed wallet","add_addresses.title":"Add a wallet","add_addresses.network":"Network","add_addresses.address":"Wallet address","add_addresses.address_placeholder":"Paste your USDT address","add_addresses.label":"Label","add_addresses.address_required":"Please enter a wallet address","add_addresses.label_max":"Label must be 100 characters or fewer","errors.delete_failed":"Could not remove the wallet. Please try again.","errors.email_not_verified":"Verify your email before adding a wallet.","errors.failed_to_send_otp":"Could not send the code. Please try again.","errors.otp_invalid":"Enter the 6-digit code from your email.","errors.verify_failed":"Verification failed. Please try again.","otp_sent":"We sent a 6-digit code to your email.","success":"Wallet added."},"vi":{"title":"Ví Rút Tiền","description":"Các ví USDT của chính bạn mà tiền rút có thể chuyển tới.","addresses.title":"Ví của bạn","addresses.no_addresses":"Chưa có ví nào. Thêm ví USDT ở bên dưới.","addresses.unknown":"Mạng không xác định","addresses.unnamed_address":"Ví chưa đặt tên","add_addresses.title":"Thêm ví","add_addresses.network":"Mạng","add_addresses.address":"Địa chỉ ví","add_addresses.address_placeholder":"Dán địa chỉ USDT của bạn","add_addresses.label":"Nhãn","add_addresses.address_required":"Vui lòng nhập địa chỉ ví","add_addresses.label_max":"Nhãn tối đa 100 ký tự","errors.delete_failed":"Không xoá được ví. Vui lòng thử lại.","errors.email_not_verified":"Hãy xác minh email trước khi thêm ví.","errors.failed_to_send_otp":"Không gửi được mã. Vui lòng thử lại.","errors.otp_invalid":"Nhập mã 6 số trong email của bạn.","errors.verify_failed":"Xác minh thất bại. Vui lòng thử lại.","otp_sent":"Chúng tôi đã gửi mã 6 số tới email của bạn.","success":"Đã thêm ví."}};
 for (const l of LANGS) for (const [k, v] of Object.entries(WL[l])) EXTRA[l]['dashboard/settings:whitelist.' + k] = v;
@@ -526,6 +534,10 @@ const P = {
   check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
   bitcoin: '<path d="M8 5.5h5.5a3 3 0 0 1 0 6H8zM8 11.5h6.5a3 3 0 0 1 0 6H8zM8 4v16M10.5 3.5v2M13 3.5v2M10.5 18.5v2M13 18.5v2"/>',
   chartLine: '<path d="M4 4v16h16"/><path d="m7.5 14.5 3.5-4 3 2.5 4.5-6"/>',
+  candles: '<path d="M7 3.5v3M7 15.5v5M17 3.5v5M17 17.5v3"/><rect x="5" y="6.5" width="4" height="9" rx="1"/><rect x="15" y="8.5" width="4" height="9" rx="1"/>',
+  signal: '<path d="M12 12.5v8"/><circle cx="12" cy="10.5" r="2"/><path d="M8.2 6.8a5.4 5.4 0 0 0 0 7.4M15.8 6.8a5.4 5.4 0 0 1 0 7.4M5.3 4a9.4 9.4 0 0 0 0 13M18.7 4a9.4 9.4 0 0 1 0 13"/>',
+  bot: '<rect x="4.5" y="8" width="15" height="11" rx="3"/><path d="M12 4.5V8M9 13h.01M15 13h.01M9.5 16.5h5M2.5 12.5v3M21.5 12.5v3"/><circle cx="12" cy="3.8" r=".9"/>',
+  wave: '<path d="M3 12h2.5l2-5 3.5 10 3-8 2 3h5"/>',
   history: '<path d="M4.2 13A8 8 0 1 0 6.5 6.4L4 9"/><path d="M4 4.5V9h4.5M12 8v4.5l3 2"/>',
   wallet: '<path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v2.5"/><rect x="4" y="7.5" width="16.5" height="12" rx="2"/><path d="M16 13.5h1.5"/>',
   cash: '<rect x="3" y="6.5" width="18" height="11" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 9.5v5M17.5 9.5v5"/>',
@@ -567,12 +579,22 @@ export function icon(name, cls = '', attrs = '') {
 // Grouped sidebar: Overview · Rebates · Rewards · Learn & tools · Account, then Resources. Only forex-broker features
 // (docs/DECISIONS.md "Supported brokers": Exness, XM, Vantage); the crypto list and exchange-connect entries are gone.
 // ---------------------------------------------------------------------------------------------------------------------
+// Overview (owner 2026-12-03): Tổng Quan, then five gold featured items (Backcom = broker rebates, chart, Signal tab of the
+// chart hub, Bot EA, chart with the indicator menu open), then Blog and the library. `site` items leave the app (same tab;
+// the chart / blog / library pages show a Back button to the app page the user came from, assets/js/site-auth.js).
+const chartHref = (q) => (lang) => `/${lang === 'vi' ? 'vi' : 'en'}/tools/chart${q}`;
 export const NAV_GROUPS = [
   { key: 'overview', label: 'app:sec_overview', items: [
     { key: 'dashboard', label: 'dashboard/navigation:dashboard', href: '/dashboard', icon: 'home' },
+    { key: 'rebates', label: 'app:nav_backcom', href: '/rebates/forex', icon: 'rebate', gold: true, match: ['/rebates/forex', '/rebates/connect'] },
+    { key: 'chart', label: 'app:nav_chart', site: chartHref('?tab=chart'), icon: 'candles', gold: true },
+    { key: 'signal', label: 'app:nav_signal', site: chartHref('?tab=signal'), icon: 'signal', gold: true },
+    { key: 'botea', label: 'app:nav_botea', href: '/bot-ea', icon: 'bot', gold: true, prefix: true },
+    { key: 'indicators', label: 'app:nav_ind', site: chartHref('?tab=chart&panel=indicators'), icon: 'wave', gold: true },
+    { key: 'blog', label: 'app:nav_blog', site: (lang) => `/${lang === 'vi' ? 'vi' : 'en'}/blog`, icon: 'blog' },
+    { key: 'library', label: 'app:nav_library', site: (lang) => `/${lang === 'vi' ? 'vi' : 'en'}/library`, icon: 'book' },
   ] },
   { key: 'rebates', label: 'app:sec_rebates', items: [
-    { key: 'rebates', label: 'app:nav_rebates', href: '/rebates/forex', icon: 'rebate', match: ['/rebates/forex', '/rebates/connect'] },
     { key: 'transactions', label: 'dashboard/navigation:transactions', href: '/rebates/transactions', icon: 'arrows' },
     { key: 'withdraw', label: 'dashboard/navigation:withdraw', href: '/rebates/withdraw', icon: 'wallet' },
     { key: 'turbo', label: 'dashboard/navigation:exness_turbo', href: '/exness-turbo', icon: 'bolt', highlight: 'exness', badge: { text: 'dashboard/navigation:badge_new', cls: 'lg-exness-badge' } },
@@ -592,23 +614,25 @@ export const NAV_GROUPS = [
   ] },
 ];
 export const NAV = NAV_GROUPS.flatMap((g) => g.items);
+// Lower links group: Blog, the library and the chart moved up into Overview (owner 2026-12-03); the app's own help
+// centre (/docs) stays here as "Guides" so the library keeps the "Tài liệu" label alone.
 export const RESOURCES = [
-  { key: 'blog', label: 'dashboard/navigation:menu.blog', href: (lang) => `/${lang}/blog`, icon: 'blog', external: true },
-  { key: 'docs', label: 'dashboard/navigation:menu.documentation', href: '/docs', icon: 'book' },
+  { key: 'docs', label: 'app:nav_guides', href: '/docs', icon: 'list' },
   { key: 'install', label: 'dashboard/navigation:install.menu', href: '/install', icon: 'download' },
-  // Cross-links out of the app (same tab): public site home, the chart, and the admin panel (admin/staff/editor only;
-  // rendered hidden with data-admin-link, shell.js reveals it after /me).
+  // Cross-links out of the app (same tab): public site home and the admin panel (admin/staff/editor only;
+  // rendered hidden with data-admin-link, shell.js reveals it after /me). The chart link is kept for the user menu only.
   { key: 'home', label: 'app:menu_home', href: (lang) => (lang === 'vi' ? '/vi' : '/en'), icon: 'home', site: true },
-  { key: 'chart', label: 'app:menu_chart', href: (lang) => (lang === 'vi' ? '/vi/tools/chart' : '/en/tools/chart'), icon: 'chartLine', site: true },
+  { key: 'chart', label: 'app:menu_chart', href: chartHref('?tab=chart'), icon: 'candles', site: true, menuOnly: true },
   { key: 'admin', label: 'app:menu_admin', href: (lang) => (lang === 'vi' ? '/admin' : '/en/admin'), icon: 'shield', site: true, adminOnly: true },
 ];
 const SITE_LINKS = Object.fromEntries(RESOURCES.filter((r) => r.site).map((r) => [r.key, r]));
-// Mobile bottom navigation: Home · Rebates · [Connect] · History · Rewards (the centre item is the raised gold action).
+// Mobile bottom navigation: Home · Rebates · [Connect] · Chart · Rewards (the centre item is the raised gold action).
 export const BOTTOM = [
   { label: 'app:bn_home', href: '/dashboard', icon: 'home' },
   { label: 'app:bn_rebates', href: '/rebates/forex', icon: 'rebate', match: ['/rebates/forex'] },
   { label: 'app:bn_connect', href: '/rebates/connect?type=forex', icon: 'plus', fab: true, match: ['/rebates/connect'] },
-  { label: 'app:bn_history', href: '/rebates/transactions', icon: 'history' },
+  // the chart is the owner's most important tool (2026-12-03): gold tab in place of History (History stays in the drawer)
+  { label: 'app:nav_chart', site: chartHref('?tab=chart'), icon: 'candles', gold: true },
   { label: 'app:bn_rewards', href: '/rewards/tasks', icon: 'gift', match: ['/rewards/tasks', '/rewards/shop'], badge: true },
 ];
 // Active rule: exact match, the item's own match list (detail pages, connect flow), or a prefix for sections with sub-pages.
@@ -628,14 +652,16 @@ const LANG_NAMES = { en: 'English', vi: 'Tiếng Việt' };
 const BROKER_LOGOS = [['exness', 'Exness'], ['xm', 'XM'], ['vantage', 'Vantage']];
 
 function navItem(lang, path, t, it, kind) {
-  const on = isActive(path, it.href, it.match);
+  const on = !it.site && (isActive(path, it.href, it.match) || (it.prefix && path.startsWith(it.href + '/')));
   const ex = it.highlight === 'exness';
   const base = kind === 'drawer' ? 'lg-item ap-ditem' : 'lg-item ap-nav-item';
-  const cls = ex ? `lg-item-exness${on ? ' is-on' : ''}` : on ? 'lg-item-active' : '';
+  const cls = (ex ? `lg-item-exness${on ? ' is-on' : ''}` : on ? 'lg-item-active' : '') + (it.gold ? ' ap-gold' : '');
   const badge = it.badge && !it.badge.icon ? `<span class="ap-nav-badge ${it.badge.cls}">${esc(t(it.badge.text))}</span>` : '';
   const flame = it.flame ? `<span class="ap-nav-badge is-icon ap-flame" aria-hidden="true">${icon('flame')}</span>` : '';
-  const ic = kind === 'drawer' ? `<span class="ap-dsq${on ? ' is-on' : ''}${ex ? ' lg-exness-chip' : ''}">${icon(it.icon)}</span>` : icon(it.icon, 'ap-nav-ic');
-  return `<li><a href="${appUrl(lang, it.href)}" class="${base} ${cls}"${on ? ' aria-current="page"' : ''}${kind === 'drawer' ? '' : ` title="${esc(t(it.label))}"`}>${ic}<span class="ap-nav-label${ex ? ' lg-exness-text' : ''}">${esc(t(it.label))}</span>${flame}${badge}</a></li>`;
+  const ic = kind === 'drawer' ? `<span class="ap-dsq${on ? ' is-on' : ''}${ex ? ' lg-exness-chip' : ''}${it.gold ? ' ap-gold-sq' : ''}">${icon(it.icon)}</span>` : icon(it.icon, 'ap-nav-ic');
+  // site items leave the app (chart / blog / library): data-app-out lets shell.js remember this app page for the Back button
+  const href = it.site ? it.site(lang) : appUrl(lang, it.href);
+  return `<li><a href="${href}" class="${base} ${cls}"${on ? ' aria-current="page"' : ''}${it.site ? ' data-app-out' : ''} data-nav="${it.key}"${kind === 'drawer' ? '' : ` title="${esc(t(it.label))}"`}>${ic}<span class="ap-nav-label${ex ? ' lg-exness-text' : ''}">${esc(t(it.label))}</span>${flame}${badge}</a></li>`;
 }
 
 function sideCard(lang, t) {
@@ -644,7 +670,7 @@ function sideCard(lang, t) {
 
 function sidebar(lang, path, t) {
   const groups = NAV_GROUPS.map((g) => `<p class="ap-nav-sec" id="ap-sec-${g.key}"><span>${esc(t(g.label))}</span></p><ul role="list" class="ap-nav-list" aria-labelledby="ap-sec-${g.key}">${g.items.map((it) => navItem(lang, path, t, it, 'side')).join('')}</ul>`).join('');
-  const res = RESOURCES.map((r) => {
+  const res = RESOURCES.filter((r) => !r.menuOnly).map((r) => {
     if (r.external) return `<a href="${r.href(lang)}" target="_blank" rel="noopener" class="lg-item ap-nav-item" title="${esc(t(r.label))}">${icon(r.icon, 'ap-nav-ic')}<span class="ap-nav-label">${esc(t(r.label))}</span>${icon('external', 'ap-nav-ext')}</a>`;
     if (r.site) return `<a href="${r.href(lang)}" class="lg-item ap-nav-item" title="${esc(t(r.label))}"${r.adminOnly ? ' data-admin-link hidden' : ''}>${icon(r.icon, 'ap-nav-ic')}<span class="ap-nav-label">${esc(t(r.label))}</span></a>`;
     const on = isActive(path, r.href) || path.startsWith(r.href + '/');
@@ -676,7 +702,7 @@ function avatar(cls) { return `<span class="ap-avatar ${cls}" data-u-avatar><spa
 
 function header(lang, t) {
   const mi = (href, ic, label, extra = '') => `<a role="menuitem" href="${appUrl(lang, href)}" class="ap-menu-item"${extra}>${icon(ic)}${esc(label)}</a>`;
-  const si = (k) => { const r = SITE_LINKS[k]; return `<a role="menuitem" href="${r.href(lang)}" class="ap-menu-item"${r.adminOnly ? ' data-admin-link hidden' : ''}>${icon(r.icon)}${esc(t(r.label))}</a>`; };
+  const si = (k) => { const r = SITE_LINKS[k]; return `<a role="menuitem" href="${r.href(lang)}" class="ap-menu-item"${r.adminOnly ? ' data-admin-link hidden' : ''}${r.key === 'chart' ? ' data-app-out' : ''}>${icon(r.icon)}${esc(t(r.label))}</a>`; };
   return `<header class="ap-header"><div class="ap-header-in">${ticker(t)}
 <span class="ap-demo" data-demo-badge hidden title="${esc(t('app:demo_title'))}">${esc(t('app:demo_badge'))}</span>
 ${langMenu(lang, 'ap-dd-lang', t)}${themeBtn(t)}
@@ -702,15 +728,15 @@ ${themeBtn(t)}<a href="${appUrl(lang, '/notifications')}" class="ap-msq" aria-la
 
 function bottomBar(lang, path, t) {
   return `<div class="keep-dark ap-bnav"><nav class="ap-bnav-in" aria-label="${esc(t('app:menu'))}">${BOTTOM.map((b) => {
-    const on = isActive(path, b.href, b.match);
+    const on = !b.site && isActive(path, b.href, b.match);
     const ic = icon(b.icon, 'ap-bnav-ic');
-    return `<a href="${appUrl(lang, b.href)}" class="ap-bnav-item${b.fab ? ' is-fab' : ''}${on ? ' is-on' : ''}"${on ? ' aria-current="page"' : ''}><span class="ap-bnav-icw">${ic}${b.badge ? `<span class="ap-bnav-flame" aria-hidden="true">${icon('flame')}</span>` : ''}</span><span class="ap-bnav-l">${esc(t(b.label))}</span></a>`;
+    return `<a href="${b.site ? b.site(lang) : appUrl(lang, b.href)}" class="ap-bnav-item${b.fab ? ' is-fab' : ''}${b.gold ? ' is-gold' : ''}${on ? ' is-on' : ''}"${on ? ' aria-current="page"' : ''}${b.site ? ' data-app-out' : ''}><span class="ap-bnav-icw">${ic}${b.badge ? `<span class="ap-bnav-flame" aria-hidden="true">${icon('flame')}</span>` : ''}</span><span class="ap-bnav-l">${esc(t(b.label))}</span></a>`;
   }).join('')}</nav></div>`;
 }
 
 function drawer(lang, path, t) {
   const groups = NAV_GROUPS.map((g) => `<p class="ap-dres">${esc(t(g.label))}</p><ul class="ap-dlist">${g.items.map((it) => navItem(lang, path, t, it, 'drawer')).join('')}</ul>`).join('');
-  const res = RESOURCES.map((r) => {
+  const res = RESOURCES.filter((r) => !r.menuOnly).map((r) => {
     const sq = `<span class="ap-dsq">${icon(r.icon)}</span>`;
     if (r.external) return `<li><a href="${r.href(lang)}" target="_blank" rel="noopener" class="lg-item ap-ditem">${sq}<span>${esc(t(r.label))}</span>${icon('external', 'ap-nav-ext')}</a></li>`;
     if (r.site) return `<li${r.adminOnly ? ' data-admin-link hidden' : ''}><a href="${r.href(lang)}" class="lg-item ap-ditem">${sq}<span>${esc(t(r.label))}</span></a></li>`;
@@ -731,8 +757,10 @@ function splash(t) {
 }
 
 // Inline head script: theme ("theme" = source key, "bc-theme" = site key), skin switch (?skin=source|gold), sidebar
-// collapse is in-memory only (source behaviour) so it is not restored here.
-const HEAD_BOOT = `<script>(function(){var d=document.documentElement,g=function(k){try{return localStorage.getItem(k)}catch(e){return null}},s=function(k,v){try{localStorage.setItem(k,v)}catch(e){}};var t=g('theme')||g('bc-theme');t=t==='light'?'light':'dark';d.setAttribute('data-theme',t);var q=new URLSearchParams(location.search),k=q.get('skin');if(k==='source'||k==='gold')s('bct_skin',k);var sk=g('bct_skin')==='source'?'source':'gold';d.setAttribute('data-skin',sk);d.classList.add('ap-boot')})();</script>`;
+// collapse is in-memory only (source behaviour) so it is not restored here. pagereveal: a cross-document View Transition
+// (opted in here, not in app-nav.css: Chromium 149 never paints the next page of a cross-document transition, so only
+// Chrome/Edge 158+ and non-Chromium engines opt in) that has not finished after 900 ms is skipped.
+const HEAD_BOOT = `<script>(function(){var d=document.documentElement,g=function(k){try{return localStorage.getItem(k)}catch(e){return null}},s=function(k,v){try{localStorage.setItem(k,v)}catch(e){}};var t=g('theme')||g('bc-theme');t=t==='light'?'light':'dark';d.setAttribute('data-theme',t);var q=new URLSearchParams(location.search),k=q.get('skin');if(k==='source'||k==='gold')s('bct_skin',k);var sk=g('bct_skin')==='source'?'source':'gold';d.setAttribute('data-skin',sk);d.classList.add('ap-boot');var cv=navigator.userAgent.match(/Chrom(?:e|ium).(\\d+)/);if(!cv||+cv[1]>=158){var vt=document.createElement('style');vt.textContent='@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}';document.head.appendChild(vt)}addEventListener('pagereveal',function(e){var v=e.viewTransition;if(v)setTimeout(function(){try{v.skipTransition()}catch(x){}},900)})})();</script>`;
 
 // Import map: page modules import './shell.js' / '/assets/js/app/api.js' without the ?v= cache key while the page loads
 // them with it. Without this map the browser would run two instances of shell.js (double click handlers, double polling).
@@ -759,7 +787,7 @@ function doc(ctx, { lang, path, title, description = '', body, css = [], modules
     lang, url, title, description, chrome: 'none', alternates,
     bodyClass: `ap ${bodyClass}`.trim(),
     // app-v2.css is the v2 polish layer: loaded after the page styles so every screen shares the same surfaces, forms, tables and states.
-    css: ['/assets/css/app/app.css?v=' + VERSION, ...css.map((c) => c + (c.includes('?') ? '' : '?v=' + VERSION)), '/assets/css/app/app-v2.css?v=' + VERSION],
+    css: ['/assets/css/app/app.css?v=' + VERSION, ...css.map((c) => c + (c.includes('?') ? '' : '?v=' + VERSION)), '/assets/css/app/app-v2.css?v=' + VERSION, '/assets/css/app/app-nav.css?v=' + VERSION],
     js: [],
     // own og:image (absolute, our domain) so the layout never falls back to a legacy default image URL
     head: `${apiMeta()}\n${importMap()}\n<meta name="robots" content="noindex, nofollow">\n<meta property="og:image" content="${BRAND.origin}/assets/img/brand/og-home-${lang === 'vi' ? 'vi' : 'en'}.jpg">\n${HEAD_BOOT}\n${head}`,

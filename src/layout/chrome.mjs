@@ -10,7 +10,7 @@
 // overlays({ lang, url, chrome })             floating support buttons, risk bar, cookie consent mount (+ disclaimer)
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { NAV, FOOTER } from './nav-data.mjs';
+import { NAV, FOOTER, FEATURED } from './nav-data.mjs';
 import { logoSvg } from './logo.mjs';
 import { SUPPORTED } from '../config/brokers.mjs';
 import { isSupported } from '../config/brokers.mjs';
@@ -128,6 +128,19 @@ function megaSubs(subs) {
   return `<div class="bc-subs bc-lens">${subs.map((s) => `<div class="bc-sub bc-sub-${s.key}"><p class="bc-sub-head">${t(s.heading)}</p>${s.links.length ? `<ul class="bc-sub-grid">${s.links.map((l) => `<li><a class="bc-sub-link" href="${esc(l.href)}"><img src="${esc(l.img)}" alt="" width="22" height="22" loading="lazy" decoding="async">${t(l.label)}</a></li>`).join('')}</ul>` : ''}${s.all ? `<a class="bc-sub-all" href="${esc(s.all.href)}">${t(s.all.label)} ${ARROW}</a>` : ''}${s.notice ? `<div class="bc-sub-notice bc-lens"><span class="bc-sub-notice-ic bc-lens" aria-hidden="true">${s.notice.icon}</span><p class="bc-sub-notice-t">${t(s.notice.title)}</p><p class="bc-sub-notice-d">${t(s.notice.text)}</p><a class="bc-sub-notice-cta" href="${esc(s.notice.cta.href)}">${t(s.notice.cta.label)} ${ARROW}</a></div>` : ''}</div>`).join('')}</div>`;
 }
 
+// ---------- featured five (owner 2026-12-03): gold "Nổi bật" menu (desktop) + gold tile row (mobile drawer) ----------
+const STAR = '<svg aria-hidden="true" class="bc-feat-star" viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2.5l2.4 6.1 6.6.5-5 4.3 1.6 6.4L12 16.3 6.4 19.8 8 13.4 3 9.1l6.6-.5z"/></svg>';
+const featList = (lang) => FEATURED[lang] || FEATURED.vi;
+const featLabel = (lang) => FEATURED.label[lang] || FEATURED.label.vi;
+function featMenu(lang) {
+  const items = featList(lang).map((f) => `<li><a href="${esc(f.href)}" class="bc-feat-it" data-feat="${f.key}"><span class="bc-feat-ic" aria-hidden="true">${FEATURED.icon[f.key]}</span><span class="bc-feat-tx"><b>${t(f.title)}</b><span>${t(f.desc)}</span></span></a></li>`).join('');
+  return `<li class="bc-feat-li"><details data-bcnav data-bcnav-bar data-bc-feat class="bc-sec bc-feat"><summary class="bc-bar-item bc-feat-sum" title="${esc(featList(lang).map((f) => f.title).join(' · '))}">${STAR}<span class="bc-feat-sum-t">${t(featLabel(lang))}</span>${CHEV}</summary><div class="bc-mega bc-glass-menu bc-feat-menu"><ul class="bc-feat-list">${items}</ul></div></details></li>`;
+}
+function featRow(lang) {
+  const items = featList(lang).map((f) => `<li><a href="${esc(f.href)}" class="bc-feat-tile" data-feat="${f.key}"><span class="bc-feat-ic" aria-hidden="true">${FEATURED.icon[f.key]}</span><span class="bc-feat-l">${t(f.title)}</span></a></li>`).join('');
+  return `<nav class="bc-feat-row" aria-label="${esc(featLabel(lang))}"><ul>${items}</ul></nav>`;
+}
+
 function desktopNav(n, lang, url, v3 = false) {
   let mi = 0;
   const li = n.bar.map((b) => {
@@ -138,7 +151,8 @@ function desktopNav(n, lang, url, v3 = false) {
     const inner = feat ? `<div class="bc-mega3">${base}${megaFeat(feat)}</div>` : base;
     return `<li><details data-bcnav data-bcnav-bar class="bc-sec"><summary class="bc-bar-item${v3 && b.items.some((i) => i.href && i.href.split('?')[0] === url) ? ' is-here' : ''}">${t(b.label)}${CHEV}</summary><div class="bc-mega bc-glass-menu">${inner}</div></details></li>`;
   }).join('');
-  return `<nav aria-label="${esc(n.menuLabel)}" class="bc-nav"><ul class="bc-nav-list">${li}</ul></nav>`;
+  const first = li.indexOf('</li>') + 5; // the featured menu goes right after "Trang Chủ"
+  return `<nav aria-label="${esc(n.menuLabel)}" class="bc-nav"><ul class="bc-nav-list">${li.slice(0, first)}${featMenu(lang)}${li.slice(first)}</ul></nav>`;
 }
 
 // ---------- mobile drawer ----------
@@ -156,9 +170,9 @@ function drawerNav(n, lang, url, v3 = false, alternates = {}) {
     const v = V3[lang] || V3.vi; const other = lang === 'vi' ? 'en' : 'vi';
     const langLink = !Object.keys(alternates).length || alternates[other] ? `<a class="bc-sheet-lang" hreflang="${other}" lang="${other}" data-bc-lang-link="${other}" href="${esc(langHref(other, alternates))}">${flag(other)}${other.toUpperCase()}</a>` : '';
     const quick = brokerTicker(lang).map((b) => `<a href="${esc(b.href)}" data-bl="${b.slug}"><img src="${esc(b.logo)}" alt="" width="36" height="36" loading="lazy" decoding="async" data-bl-f="logo"><b data-bl-f="name">${t(b.name)}</b><span data-bl-f="per">${b.est ? '≈' : ''}${money(b.amount)}/lot</span></a>`).join('');
-    return `<details data-bcnav data-bc-drawer class="bc-burger"><summary aria-label="${esc(n.menuLabel)}" class="bc-burger-btn">${BURGER}</summary><div class="bc-glass-menu bc-glass-menu--drawer bc-drawer"><span class="bc-sheet-grip" aria-hidden="true"></span><div class="bc-drawer-in">${quick ? `<div class="bc-sheet-quick">${quick}</div>` : ''}<nav aria-label="${esc(n.menuLabel)}"><ul class="bc-dr-list">${li}</ul></nav></div><div class="bc-sheet-foot"><a class="bc-sheet-cta" href="${esc(v.ctaHref)}">${t(v.cta)} ${ARROW}</a>${acctSlot(`<a class="bc-sheet-login" href="${esc(n.login.href)}">${t(n.login.label)}</a>`, 'list', 'bc-acct-list')}${langLink}${themeBtn(lang, ' bc-drawer-theme')}</div></div></details>`;
+    return `<details data-bcnav data-bc-drawer class="bc-burger"><summary aria-label="${esc(n.menuLabel)}" class="bc-burger-btn">${BURGER}</summary><div class="bc-glass-menu bc-glass-menu--drawer bc-drawer"><span class="bc-sheet-grip" aria-hidden="true"></span><div class="bc-drawer-in">${featRow(lang)}${quick ? `<div class="bc-sheet-quick">${quick}</div>` : ''}<nav aria-label="${esc(n.menuLabel)}"><ul class="bc-dr-list">${li}</ul></nav></div><div class="bc-sheet-foot"><a class="bc-sheet-cta" href="${esc(v.ctaHref)}">${t(v.cta)} ${ARROW}</a>${acctSlot(`<a class="bc-sheet-login" href="${esc(n.login.href)}">${t(n.login.label)}</a>`, 'list', 'bc-acct-list')}${langLink}${themeBtn(lang, ' bc-drawer-theme')}</div></div></details>`;
   }
-  return `<details data-bcnav data-bc-drawer class="bc-burger"><summary aria-label="${esc(n.menuLabel)}" class="bc-burger-btn">${BURGER}</summary><div class="bc-glass-menu bc-glass-menu--drawer bc-drawer"><div class="bc-drawer-in"><nav aria-label="${esc(n.menuLabel)}"><ul class="bc-dr-list">${li}</ul></nav>${acctSlot(`<a class="bc-sheet-login" href="${esc(n.login.href)}">${t(ACCT_SHORT[lang] || ACCT_SHORT.vi)}</a>`, 'list', 'bc-acct-list bc-dr-acct')}</div>${themeBtn(lang, ' bc-drawer-theme')}</div></details>`;
+  return `<details data-bcnav data-bc-drawer class="bc-burger"><summary aria-label="${esc(n.menuLabel)}" class="bc-burger-btn">${BURGER}</summary><div class="bc-glass-menu bc-glass-menu--drawer bc-drawer"><div class="bc-drawer-in">${featRow(lang)}<nav aria-label="${esc(n.menuLabel)}"><ul class="bc-dr-list">${li}</ul></nav>${acctSlot(`<a class="bc-sheet-login" href="${esc(n.login.href)}">${t(ACCT_SHORT[lang] || ACCT_SHORT.vi)}</a>`, 'list', 'bc-acct-list bc-dr-acct')}</div>${themeBtn(lang, ' bc-drawer-theme')}</div></details>`;
 }
 
 // ---------- promo bar (Exness Turbo) ----------
