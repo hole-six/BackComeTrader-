@@ -6,7 +6,8 @@
 //              prefs.mtf drops a signal against the daily regime
 //   liq/whale  every 60 s from the collector's files <HUB_DATA_DIR>/hub/liq/<coin>/<day>.json, tape/<coin>/recent.json
 //              (missing files = nothing to do; the collector is a separate job)
-//   calendar   every 5 min: high-impact events of our econ calendar snapshot, about 1 h before (currency filter)
+//   calendar   every 5 min: high-impact events of the live econ calendar (<HUB_DATA_DIR>/econ/econcal.<lang>.json written by
+//              server/integrations/hub-econ.mjs), about 1 h before (currency filter)
 //   gex        every 2 min: <HUB_DATA_DIR>/hub/gex/<sym>/today.json, spot crossing the gamma flip
 //   repeats    every pass: re-sends of unacknowledged alerts (prefs.repeat 1..2)
 // Semantics (src/api/chart.md §1, hub.md §1):
@@ -273,13 +274,16 @@ export class AlertEngine {
   // ------------------------------------------------------------------------------------------ calendar
   async loadCalendar(lang) {
     if (this.econcalLoader) return this.econcalLoader(lang);
-    const url = (this.env.HUB_ECONCAL_URL || `${this.origin}/{lang}/tools/economic-calendar/econcal.json`).replace('{lang}', lang);
-    try { const r = await this.fetchImpl(url, { headers: { accept: 'application/json' } }); if (r.ok) return await r.json(); } catch { /* fall back to the repo snapshot */ }
-    try { return JSON.parse(await readFile(join(ROOT, `src/data/tools/econcal.${lang}.json`), 'utf8')); } catch { return null; }
+    // 1. the live file the econ job writes next to us; 2. HUB_ECONCAL_URL or the same file over HTTPS; 3. the static fallback
+    if (this.dataDir && !this.env.HUB_ECONCAL_URL) { try { return JSON.parse(await readFile(join(this.dataDir, `econ/econcal.${lang}.json`), 'utf8')); } catch { /* not written yet */ } }
+    for (const u of [this.env.HUB_ECONCAL_URL || `${this.origin}/data/econ/econcal.{lang}.json`, `${this.origin}/{lang}/tools/economic-calendar/econcal.json`]) {
+      try { const r = await this.fetchImpl(u.replace('{lang}', lang), { headers: { accept: 'application/json' } }); if (r.ok) return await r.json(); } catch { /* next */ }
+    }
+    return null;
   }
 
   async calendarRows() {
-    if (this.now() - this.cal.at > 3600_000 || !this.cal.rows.vi.length) {
+    if (this.now() - this.cal.at > 10 * 60_000 || !this.cal.rows.vi.length) {   // live file: re-read every 10 min
       for (const lang of ['vi', 'en']) {
         const snap = await this.loadCalendar(lang);
         const days = snap?.data?.days || snap?.days || [];

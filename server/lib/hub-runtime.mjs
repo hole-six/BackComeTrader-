@@ -155,7 +155,9 @@ export class HubData {
     if (this.stopped) return;
     clearTimeout(j.timer);
     j.timer = setTimeout(() => this.runJob(j.key).finally(() => {
-      const next = j.fails ? Math.min(j.everyMs, 60_000 * 2 ** (j.fails - 1), 3_600_000) : j.everyMs;
+      // job.nextMs(): optional dynamic interval (econ calendar: 1 min around a high-impact release, else everyMs)
+      const every = typeof j.nextMs === 'function' ? Math.max(1000, Number(j.nextMs()) || j.everyMs) : j.everyMs;
+      const next = j.fails ? Math.min(every, 60_000 * 2 ** (j.fails - 1), 3_600_000) : every;
       this.schedule(j, !j.fails && j.alignMs ? this.aligned(j) : Math.max(1000, next - (this.now() - j.startedAt)));
     }), Math.max(0, ms));
     j.timer.unref?.();
