@@ -59,8 +59,9 @@ export function checkPage(html, { file = '', dist, pages } = {}) {
   if (/\/$/.test(canonical)) add('error', 'canonical', `canonical has trailing slash: ${canonical}`);
   const url = canonical.replace(seo.ORIGIN, '');
   const expected = dist && file ? '/' + relative(dist, dirname(file)).replace(/\\/g, '/') : null;
-  const duplicateReader = expected?.startsWith(`/${lang}/library/read/`) && Boolean(url && url !== expected);
-  if (!noindex && url && lang && !url.startsWith(`/${lang}`)) add('error', 'canonical', `canonical ${url} is not under /${lang}`);
+  const readerPrefix = `/${lang}/library/articles/`;
+  const duplicateReader = expected?.startsWith(readerPrefix) && url === `/${lang}/${expected.slice(readerPrefix.length)}`;
+  if (!noindex && url && lang && url !== `/${lang}` && !url.startsWith(`/${lang}/`)) add('error', 'canonical', `canonical ${url} is not under /${lang}`);
   if (url && expected && expected !== url && expected !== '/') {
     if (duplicateReader) {
       const target = pages?.get(url);
@@ -252,6 +253,15 @@ function selfTest() {
     eq(seo.faqPage([{ q: 'Visible question?', a: '<p>&nbsp;</p>' }]), undefined);
     const meta = seo.metaTags({ lang: 'vi', url: '/vi/blog/forex/page/2' }, { full: true });
     ok(!meta.includes('text/markdown'));
+  });
+  t('library readers must canonicalize to an existing, indexable article', () => {
+    const dist = resolve(ROOT, 'dist');
+    const file = join(dist, 'vi', 'library', 'articles', 'guide', 'index.html');
+    const page = '<html lang="vi"><head><title>Vietnamese guide</title><link rel="canonical" href="https://backcomtrader.vn/vi/guide"></head><body><h1>Guide</h1></body></html>';
+    const pages = new Map([['/vi/guide', { url: '/vi/guide', noindex: false, hreflang: {} }]]);
+    const issues = (pages) => checkPage(page, { file, dist, pages }).issues.filter((i) => ['canonical', 'twin'].includes(i.rule));
+    eq(issues(pages), []);
+    ok(issues(new Map()).some((i) => i.rule === 'canonical' && i.level === 'error'));
   });
   console.log(`\n${pass} passed, ${fail} failed`);
   return fail;
