@@ -186,10 +186,10 @@ synthetic fixtures). Stubs: `server/integrations/hub-analysis.mjs`, `hub-news.mj
 | `/data/analysis/vn/<SYM>.json` `{s, n, ex, ind, profile, p, ref, vol, hi, lo, price_ts, years[15], partial, series{rev, np, eps, fcf, mc, gm, icr, roe, roic, eq, sh, de, payout, dy, dso, dio, cr, at}, iv, dcfIn{base, g1, r, gT, netcash, shares, method}, ratios{years, rows[[key, …]]}}` (VN ticker page `a_v=ticker-<SYM>`) | daily | VN financial statements | **licensed** |
 | `/data/analysis/vn-ohlc/<SYM>.json` `{bars:[[t, o, h, l, c, v]]}` 5 years | daily | VNDirect finfo daily (server cache) | check ToS |
 | `/data/analysis/vn-news/<SYM>.json` `{items:[{title, url, source, ts, preview}]}` | 10 min | our RSS aggregator filtered by ticker / company | keyless, server |
-| `/data/news/feed.json` `{items:[{title, url, source, ts, tier, topic}]}` | 10 min | outlet RSS/Atom, YouTube RSS, Reddit RSS (titles + links only) | keyless, server |
-| `/data/news/earnings.json` `{events:[{ts, title, eps_forecast, eps_last, session, mcap}]}` | 15 min | Nasdaq earnings calendar | keyless, server |
+| ✅ `/data/news/feed.json` `{items:[{title, url, source, ts, tier, topic}], updated}` | 10 min | 28 outlet RSS/Atom feeds (VN: VnExpress, CafeF, Tuổi Trẻ, Thanh Niên, VietnamBiz, Vietstock, VnEconomy; intl: CNBC, WSJ, Bloomberg, FT, BBC, CoinDesk, Cointelegraph, The Block, Decrypt, Fed, SEC, ECB, BIS) + 4 YouTube channel feeds; titles + links only, topics by the page's `topicOf`; ≤ 600 items, 7 days (`FEEDS` in `hub-news.mjs`). Reddit is 404/429 from the VPS: no community tier | keyless, LIVE 2026-12-03 |
+| ✅ `/data/news/earnings.json` `{events:[{ts, title, eps_forecast, eps_last, session, mcap}], updated}` | 15 min | Nasdaq earnings calendar, today + 6 days (browser-like headers); ts = 08:00 / 16:00 / 12:00 ET | keyless, LIVE |
 | `/data/news/vn-events.json` `{events:[{ts, title, note}]}` | daily | VN corporate actions | check licence |
-| `/data/news/kalshi.json` `{markets:[{question, category, outcomes:[{label, p, d}], vol24, end, url, key?}]}` | 2 min | Kalshi public API | server (403 to plain requests) |
+| ✅ `/data/news/kalshi.json` `{markets:[{question, category, outcomes:[{label, p, d}], vol24, end, url, key?}], updated}` | 2 min | Kalshi public search (trending, no sports; top 60 by 24 h volume), fallback trade-api v2 events; `p` in %, `d` in points | keyless, LIVE |
 | `/data/news/picks.json` `{items:[{title, url, source, tag, note}]}` | manual | editors | no AI |
 | `/data/bds/summary.json`, `districts.json`, `trend/regions.json`, `trend/<vn\|province>.json`, `province/<slug>.json` (shapes in `server/integrations/hub-bds.mjs`) | monthly | listing-price + rent dataset | **licensed** |
 | `/data/bds/district/<slug>.json` `{tags, sections[{title, body}], as_of, as_of_alt, series[{cat, points[[date, median, min, max, n]]}], series_alt[{cat, points[[date, median]]}]}` (district chart: quarterly resample, dashed second source; our own description text) | monthly | listing-price dataset + a second source | **licensed** |
@@ -230,10 +230,19 @@ Ledger: `docs/research/rea/turtle-hub/signal-structure/LEDGER.md` + `DATA.md`.
 
 | File | Cadence | Source | Kind |
 |---|---|---|---|
-| `/data/hub/signals/bundle.json` `{u, engine, coins:{<id>:{g:[{t,s,p,x}], rh, rf, rd, c, p, sp:{7,30,365}}}}` | 15 min (perps, Binance spot D1/W1); daily for VN/US stocks | our engine over public candles | keyless (VN/US stocks: **licensed** EOD) |
-| `/data/hub/tape/<coin>/recent.json`, `footprint/<coin>/<tf>/<day>.json`, `cvd/<coin>.json`, `liq/<coin>/<day>.json` | continuous, 30-day retention | trade + liquidation collector (public WebSockets) | keyless, server |
-| `/data/hub/gex/<sym>/today.json` + `gex/<sym>/<day>.json` | 1–3 min | Deribit (BTC/ETH/SOL); SPY/QQQ/GLD/SLV/USO need an option chain feed | keyless / **key** |
-| `/data/hub/positioning/grid.json`, `cot/<sym>.json` | 60 s / weekly | venue ratios + funding, CFTC COT (needs a User-Agent), optional OANDA book | keyless (OANDA: key) |
-| `/data/hub/macro/state.json` | hourly | FRED CSV + World Bank, rule-based votes | keyless |
+| ✅ `/data/hub/signals/bundle.json` `{u, engine, coins:{<slug>:{g:[{t,s,p,x}], n, ne, nt, ns, nb, rh, rf, rd, c, p, prevClose, sp:{7,30,365}}}}` | 15 min, on the boundary + 20 s (10 perps; VN30F1M has no source) | our engine (`hub-signal.js` core loaded in Node) over Hyperliquid 1h ×1500 + 1d ×400 | keyless, LIVE 2026-12-03 |
+| ✅ `/data/hub/signals/spot.json` `{u, engine, order:[BASE], rows:{<BASE>:{g (last 6), n, ne, nt, ns, nb, rd, rw, p, sp}}}` | hourly | same engine (look 20) on Binance spot D1/W1, top 324 USDT pairs by volume | keyless, LIVE |
+| VN stocks / VN30F1M / US stocks boards | daily | VN/US EOD bars | **licensed** EOD: not built, board says "needs the server" |
+| ✅ `/data/hub/tape/<coin>/recent.json`, `cvd/<coin>.json`, `liq/<coin>/<day>.json` (BTC, ETH, SOL) | continuous (flush 30 s), liq 30-day retention | collector `server/integrations/hub-collector.mjs`: Binance futures aggTrade + forceOrder, Bybit publicTrade + allLiquidation, OKX trades + liquidation-orders | keyless, LIVE |
+| `footprint/<coin>/<tf>/<day>.json` | – | not built: the footprint stays live-from-page-open (heavy to store) | – |
+| ✅ `/data/hub/gex/<sym>/today.json` + `gex/<sym>/<YYYY-MM-DD>.json` (sym = btc, eth, sol) | 2 min (history row ≥ 170 s apart, 30 days) | Deribit book summaries → `gexSnapshot` (same core) | keyless, LIVE. SPY/QQQ/GLD/SLV/USO: paid chain feed, not built (honest empty state) |
+| ✅ `/data/hub/positioning/grid.json` (keys BTC, ETH, SOL, HYPE, xyz:GOLD, xyz:SILVER, xyz:CL, xyz:SP500, xyz:XYZ100, xyz:JP225) | 60 s | Binance/Bybit ratios, Binance/Bybit/OKX/Hyperliquid funding, alternative.me F&G (same averaging as the page) + `cot` | keyless, LIVE |
+| ✅ `/data/hub/positioning/cot/<SYM>.json` (BTC, ETH, SOL, GOLD, SILVER, WTI, SP500, US100, JP225) `{date, net, oi, index, z, state, lean, rows:[[date, net, oi]]}` | every 12 h (CFTC publishes Fridays) | CFTC legacy futures-only archive `www.cftc.gov/files/dea/history/deacot<year>.zip` (publicreporting.cftc.gov answers 403 to the VPS); non-commercial net, 52-week index + z | keyless, LIVE. OANDA book: key, not built |
+| ✅ `/data/hub/macro/state.json` `{u, state, confidence, votes:{spx, btc, gold, usd, fng, dgs10, vix}, inputs}` | hourly | the page's 5 votes (Hyperliquid daily regimes S&P 500, BTC, gold, EURUSD + F&G) + FRED DGS10 (20-day change ±0.25 pt) and VIXCLS (≤ 15 / ≥ 22); `macroRegime` | keyless, LIVE |
 
 Exact shapes: `SHAPES` in `server/integrations/hub-market.mjs`. Signal-flip push alerts also need `hub-push.mjs`.
+
+Runtime: `server/lib/hub-runtime.mjs` (scheduler, atomic 0644 writes, retries, last good file kept) started by `Jobs.start()`
+through `server/integrations/hub-jobs.mjs`; root `HUB_DATA_DIR` (default `/var/lib/backcomtrader/data`), `HUB_DATA=off` /
+`HUB_COLLECTOR=off` switches; nginx block `# BCT-DATA`. The browser reads every file through `BCHubMarket.srv()` and keeps
+its client path when a file is missing or stale (bundle > 16 min, grid > 3 min, GEX > 6 min, macro > 2 h, tape > 15 min).

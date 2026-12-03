@@ -1,0 +1,302 @@
+{
+ "total_results_count": 11723,
+ "current_page": [
+  {
+   "type": "contract",
+   "recent_volume": 4705544,
+   "series_ticker": "KXONIONACT",
+   "event_ticker": "KXONIONACT-30JAN01",
+   "event_title": "Will the Onion Futures Act be repealed?",
+   "event_subtitle": "Before Jan 1, 2030",
+   "category": "Politics",
+   "product_metadata": {
+    "series_frequency": "one_off"
+   },
+   "total_volume": 5147153,
+   "markets": [
+    {
+     "ticker": "KXONIONACT-30JAN01-30JAN01",
+     "yes_subtitle": "Before 2030",
+     "yes_bid_dollars": "0.2700",
+     "yes_ask_dollars": "0.2800",
+     "last_price_dollars": "0.2800",
+     "previous_price_dollars": "0.3000",
+     "price_delta": -2,
+     "close_ts": "2030-01-01T15:00:00Z",
+     "result": "",
+     "title": "Will the Onion Futures Act be repealed before Jan 1, 2030?",
+     "volume": 107287
+    },
+    {
+     "ticker": "KXONIONACT-30JAN01-29JAN01",
+     "yes_subtitle": "Before 2029",
+     "yes_bid_dollars": "0.1700",
+     "yes_ask_dollars": "0.1800",
+     "last_price_dollars": "0.1700",
+     "previous_price_dollars": "0.2700",
+     "price_delta": -10,
+     "close_ts": "2029-01-01T15:00:00Z",
+     "result": "",
+     "title": "Will the Onion Futures Act be repealed before Jan 1, 2029?",
+     "volume": 239388
+    },
+    {
+     "ticker": "KXONIONACT-30JAN01-28JAN01",
+     "yes_subtitle": "Before 2028",
+     "yes_bid_dollars": "0.0800",
+     "yes_ask_dollars": "0.0900",
+     "last_price_dollars": "0.0800",
+     "previous_price_dollars": "0.1200",
+     "price_delta": -4,
+     "close_ts": "2028-01-01T15:00:00Z",
+     "result": "",
+     "title": "Will the Onion Futures Act be repealed before Jan 1, 2028?",
+     "volume": 25114
+    },
+    {
+     "ticker": "KXONIONACT-30JAN01-27JAN01",
+     "yes_subtitle": "Before 2027",
+     "yes_bid_dollars": "0.0000",
+     "yes_ask_dollars": "0.0100",
+     "last_price_dollars": "0.0100",
+     "previous_price_dollars": "0.0100",
+     "price_delta": 0,
+     "close_ts": "2027-01-01T15:00:00Z",
+     "result": "",
+     "title": "Will the Onion Futures Act be repealed before Jan 1, 2027?",
+     "volume": 9922519
+    }
+   ]
+  },
+  {
+   "type": "contract",
+   "recent_volume": 1195871,
+   "series_ticker": "KXPRESPERSON",
+   "event_ticker": "KXPRESPERSON-28",
+   "event_title": "2028 U.S. Presidential Election winner?",
+   "event_subtitle": "In 2028",
+   "category": "Elections",
+   "product_metadata": {
+    "series_frequency": "custom"
+   },
+   "total_volume": 115747531,
+   "markets": [
+    {
+     "ticker": "KXPRESPERSON-28-JOSS",
+     "yes_subtitle": "Jon Ossoff",
+     "yes_bid_dollars": "0.1600",
+     "yes_ask_dollars": "0.1700",
+     "last_price_dollars": "0.1600",
+     "previous_price_dollars": "0.1700",
+     "price_delta": -1,
+     "close_ts": "2029-11-07T15:00:00Z",
+     "result": "",
+     "title": "Who will win the next presidential election?",
+     "volume": 14128873
+    },
+    {
+     "ticker": "KXPRESPERSON-28-AOCA",
+     "yes_subtitle": "Alexandria Ocasio-Cortez",
+     "yes_bid_dollars": "0.1100",
+     "yes_ask_dollars": "0.1200",
+     "last_price_dollars": "0.1200",
+     "previous_price_dollars": "0.1200",
+     "price_delta": 0,
+     "close_ts": "2029-11-07T15:00:00Z",
+     "result": "",
+     "title": "Who will win the next presidential election?",
+     "volume": 11788718
+    },
+    {
+     "ticker": "KXPRESPERSON-28-JVAN",
+     "yes_subtitle": "J.D. Vance",
+     "yes_bid_dollars": "0.0900",
+     "yes_ask_dollars": "0.0900",
+     "last_price_dollars": "0.0960",
+     "previous_price_dollars": "0.0900",
+     "price_delta": 0,
+     "close_ts": "2029-11-07T15:00:00Z",
+     "result": "",
+     "title": "Who will win the next presidential election?",
+     "volume": 12526558
+    },
+    {
+     "ticker": "KXPRESPERSON-28-MRUB",
+     "yes_subtitle": "Marco Rubio",
+     "yes_bid_dollars": "0.0900",
+     "yes_ask_dollars": "0.0900",
+     "last_price_dollars": "0.0980",
+     "previous_price_dollars": "0.0900",
+     "price_delta": 0,
+     "close_ts": "2029-11-07T15:00:00Z",
+     "result": "",
+     "title": "Who will win the next presidential election?",
+     "volume": 13621281
+    },
+    {
+     "ticker": "KXPRESPERSON-28-GNEWS",
+     "yes_subtitle": "Gavin Newsom",
+     "yes_bid_dollars": "0.0800",
+     "yes_ask_dollars": "0.0800",
+     "last_price_dollars": "0.0880",
+     "previous_price_dollars": "0.0800",
+     "price_delta": 0,
+     "close_ts": "2029-11-07T15:00:00Z",
+     "result": "",
+     "title": "Who will win the next presidential election?",
+     "volume": 11302141
+    },
+    {
+     "ticker": "KXPRESPERSON-28-RDES",
+     "yes_subtitle": "Ron DeSantis",
+     "yes_bid_dollars": "0.0500",
+     "yes_ask_dollars": "0.0500",
+     "last_price_dollars": "0.0530",
+     "previous_price_dollars": "0.0500",
+     "price_delta": 0,
+     "close_ts": "2029-11-07T15:00:00Z",
+     "result": "",
+     "title": "Who will win the next presidential election?",
+     "volume": 8216357
+    }
+   ]
+  },
+  {
+   "type": "contract",
+   "recent_volume": 1130017,
+   "series_ticker": "KXFEDDECISION",
+   "event_ticker": "KXFEDDECISION-26DEC",
+   "event_title": "Fed decision in December?",
+   "event_subtitle": "On Dec 9, 2026",
+   "category": "Economics",
+   "product_metadata": {
+    "series_frequency": "custom"
+   },
+   "total_volume": 35765381,
+   "markets": [
+    {
+     "ticker": "KXFEDDECISION-26DEC-H25",
+     "yes_subtitle": "Hike 25bps",
+     "yes_bid_dollars": "0.9400",
+     "yes_ask_dollars": "0.9500",
+     "last_price_dollars": "0.9400",
+     "previous_price_dollars": "0.9300",
+     "price_delta": 1,
+     "close_ts": "2026-12-09T18:59:00Z",
+     "result": "",
+     "title": "Will the Federal Reserve Hike rates by 25bps at their December 2026 meeting?",
+     "volume": 13233942
+    },
+    {
+     "ticker": "KXFEDDECISION-26DEC-H26",
+     "yes_subtitle": "Hike >25bps",
+     "yes_bid_dollars": "0.0400",
+     "yes_ask_dollars": "0.0500",
+     "last_price_dollars": "0.0500",
+     "previous_price_dollars": "0.0600",
+     "price_delta": -1,
+     "close_ts": "2026-12-09T18:59:00Z",
+     "result": "",
+     "title": "Will the Federal Reserve Hike rates by >25bps at their December 2026 meeting?",
+     "volume": 23072450
+    },
+    {
+     "ticker": "KXFEDDECISION-26DEC-H0",
+     "yes_subtitle": "Fed maintains rate",
+     "yes_bid_dollars": "0.0100",
+     "yes_ask_dollars": "0.0200",
+     "last_price_dollars": "0.0200",
+     "previous_price_dollars": "0.0200",
+     "price_delta": 0,
+     "close_ts": "2026-12-09T18:59:00Z",
+     "result": "",
+     "title": "Will the Federal Reserve Hike rates by 0bps at their December 2026 meeting?",
+     "volume": 29521231
+    },
+    {
+     "ticker": "KXFEDDECISION-26DEC-C25",
+     "yes_subtitle": "Cut 25bps",
+     "yes_bid_dollars": "0.0000",
+     "yes_ask_dollars": "0.0100",
+     "last_price_dollars": "0.0100",
+     "previous_price_dollars": "0.0100",
+     "price_delta": 0,
+     "close_ts": "2026-12-09T18:59:00Z",
+     "result": "",
+     "title": "Will the Federal Reserve Cut rates by 25bps at their December 2026 meeting?",
+     "volume": 3607378
+    },
+    {
+     "ticker": "KXFEDDECISION-26DEC-C26",
+     "yes_subtitle": "Cut >25bps",
+     "yes_bid_dollars": "0.0000",
+     "yes_ask_dollars": "0.0100",
+     "last_price_dollars": "0.0100",
+     "previous_price_dollars": "0.0100",
+     "price_delta": 0,
+     "close_ts": "2026-12-09T18:59:00Z",
+     "result": "",
+     "title": "Will the Federal Reserve Cut rates by >25bps at their December 2026 meeting?",
+     "volume": 2095763
+    }
+   ]
+  },
+  {
+   "type": "contract",
+   "recent_volume": 125913,
+   "series_ticker": "KXGOVTSHUTDOWN",
+   "event_ticker": "KXGOVTSHUTDOWN-26DEC12",
+   "event_title": "Government shutdown on Dec 12, 2026?",
+   "event_subtitle": "Dec 12, 2026",
+   "category": "Politics",
+   "product_metadata": {
+    "series_frequency": "one_off"
+   },
+   "total_volume": 932235,
+   "markets": [
+    {
+     "ticker": "KXGOVTSHUTDOWN-26DEC12",
+     "yes_subtitle": "Yes",
+     "yes_bid_dollars": "0.1700",
+     "yes_ask_dollars": "0.1900",
+     "last_price_dollars": "0.1800",
+     "previous_price_dollars": "0.2100",
+     "price_delta": -3,
+     "close_ts": "2026-12-12T15:00:00Z",
+     "result": "",
+     "title": "Will the US government be shut down on Dec 12, 2026?",
+     "volume": 1864471
+    }
+   ]
+  },
+  {
+   "type": "contract",
+   "recent_volume": 299685,
+   "series_ticker": "KXBTC15M",
+   "event_ticker": "KXBTC15M-26DEC022315",
+   "event_title": "BTC 15 min · $59,281.89 target",
+   "event_subtitle": "Dec 2 - 11:00PM EST to 11:15PM EST",
+   "category": "Crypto",
+   "product_metadata": {
+    "series_frequency": "fifteen_min"
+   },
+   "total_volume": 3628507,
+   "markets": [
+    {
+     "ticker": "KXBTC15M-26DEC022315-15",
+     "yes_subtitle": "Target Price: $59,281.89",
+     "yes_bid_dollars": "0.0500",
+     "yes_ask_dollars": "0.0500",
+     "last_price_dollars": "0.0570",
+     "previous_price_dollars": "0.0000",
+     "price_delta": 5,
+     "close_ts": "2026-12-03T04:15:00Z",
+     "result": "",
+     "title": "BTC price up in next 15 mins?",
+     "volume": 7257015
+    }
+   ]
+  }
+ ],
+ "next_cursor": ""
+}

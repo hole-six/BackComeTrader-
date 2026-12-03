@@ -1,102 +1,314 @@
-// Chart hub "Signal" + "Market Structure" tabs — server data jobs, documented STUB (not wired into jobs.mjs or any route).
-// OWNER: hub module signal-structure. Contract: src/api/hub.md "Signal + Market Structure". Keys: docs/KEYS.md
-// "Chart hub Signal / Market Structure data". Ledger: docs/research/rea/turtle-hub/signal-structure/LEDGER.md + DATA.md.
+// Chart hub "Signal" + "Market Structure" tabs: server data jobs (static JSON under the data root, served at /data/hub/).
+// OWNER: hub module signal-structure. Contract: src/api/hub.md "Signal + Market Structure". Ledger + sources:
+// docs/research/rea/turtle-hub/signal-structure/LEDGER.md + DATA.md. Runtime: server/lib/hub-runtime.mjs (scheduler, atomic
+// writes, retries). Every number is computed by OUR engines (the page's own UMD core, loaded with loadCore) from public
+// keyless inputs; a job that cannot get its inputs throws and the last good file stays in place.
 //
-// What works TODAY without a server (assets/js/pages/hub-signal.js, hub-structure.js), all keyless + CORS open:
-//   - Candles + live prices: Hyperliquid info/WS (crypto perps, HIP-3 xyz proxies for gold/silver/oil/indices) via BCChartData.
-//   - Signal state per asset: OUR engine (BCHubSigCore.engine: 24-bar breakout, stop-and-reverse, 2×ATR(14) initial stop,
-//     3×ATR trailing) + per-TF regime (BCChartCore.mtfTrend) computed in the browser from public candles.
-//   - Large taker trades / Big Tape / footprint / net dollar / CVD (live): Binance spot+perp aggTrade, Bybit publicTrade,
-//     OKX trades, Hyperliquid trades, Coinbase matches — SINCE PAGE OPEN only. Historical CVD from Binance kline taker volume.
-//   - Liquidations (live): Binance forceOrder, Bybit allLiquidation, OKX liquidation-orders — since page open.
-//   - Liquidation zones: OUR model (BCHubSigCore.liqModel) on Binance openInterestHist + futures klines.
-//   - Options GEX (BTC/ETH/SOL): OUR Black-Scholes model (BCHubSigCore.gexSnapshot) on Deribit book summaries.
-//   - Positioning: Binance/Bybit account + top-trader ratios, funding (Binance, Bybit, OKX, Hyperliquid), alternative.me F&G.
-//   - Macro badge: OUR rule-based regime (S&P 500, BTC, gold, EURUSD daily regimes + F&G votes). No LLM.
-//
-// What needs THIS server (static JSON written under OUT_DIR; the browser falls back to the client path or an honest empty
-// state while a file is missing):
-//   1. signals/bundle.json           every 15 min  OUR engine over public candles for the perps + Binance spot (D1/W1);
-//                                                  daily for VN stocks, VN30F1M and US stocks (needs a VN/US EOD source).
-//   2. tape/<coin>/recent.json, footprint/<coin>/<tf>/<day>.json, cvd/<coin>.json, liq/<coin>/<day>.json
-//                                    continuous     trade + liquidation COLLECTOR (WebSocket clients for the venues above),
-//                                                  30-day retention. Removes the "since page open" limit.
-//   3. gex/<sym>/today.json + gex/<sym>/<YYYY-MM-DD>.json
-//                                    every 1–3 min  Deribit (keyless) for BTC/ETH/SOL; SPY/QQQ/GLD/SLV/USO need an options
-//                                                  chain feed (OPTIONS_FEED_PROVIDER + OPTIONS_FEED_API_KEY) — CBOE delayed
-//                                                  quotes have licence terms to check first.
-//   4. positioning/grid.json (60 s) + cot/<sym>.json (weekly, CFTC public reporting, keyless but 403 to plain clients →
-//      send a real User-Agent) + optional OANDA retail book (OANDA_API_TOKEN) for GLD/SLV/FX.
-//   5. macro/state.json (hourly) from FRED series (keyless CSV, FRED_API_KEY optional) + World Bank; news/<slug>.json
-//      (10 min) from the RSS aggregator of the News module (server/integrations/hub-news.mjs).
-// Push alerts for signal flips need the hub push server (server/integrations/hub-push.mjs) + job 1.
-import { createRequire } from 'node:module';
-
-const require = createRequire(import.meta.url);
+//   job               every   file(s)                                         source
+//   hub_signals       15 min  hub/signals/bundle.json                         Hyperliquid candles (1h ×1500, 1d ×400), BCHubSigCore.engine
+//   hub_signals_spot  60 min  hub/signals/spot.json                           Binance spot top-324 USDT pairs, D1/W1 klines, same engine (look 20)
+//   hub_gex            2 min  hub/gex/<sym>/today.json + <YYYY-MM-DD>.json    Deribit public option book summaries (BTC, ETH, SOL), BCHubSigCore.gexSnapshot
+//   hub_positioning   60 s    hub/positioning/grid.json                       Binance/Bybit ratios, Binance/Bybit/OKX/Hyperliquid funding, alternative.me F&G
+//   hub_cot           12 h    hub/positioning/cot/<SYM>.json                  CFTC legacy futures-only annual file (www.cftc.gov, needs a User-Agent)
+//   hub_macro         60 min  hub/macro/state.json                            Hyperliquid daily regimes (same 4 as the page) + F&G + FRED DGS10, VIXCLS (keyless CSV)
+// Not built (no keyless source): TradFi option chains for SPY/QQQ/GLD/SLV/USO (paid feed), OANDA retail book (key), VN30F1M
+// and VN/US stock boards (licensed EOD). The trade/liquidation collector lives in hub-collector.mjs.
+import { inflateRawSync } from 'node:zlib';
+import { loadCore } from '../lib/hub-runtime.mjs';
 
 export const meta = {
   provider: 'hub-market', name: 'Chart hub Signal / Market Structure data jobs', kind: 'market-data', docs: 'src/api/hub.md',
-  env: ['OPTIONS_FEED_PROVIDER', 'OPTIONS_FEED_API_KEY', 'FRED_API_KEY', 'OANDA_API_TOKEN', 'VN_DATA_PROVIDER', 'VN_DATA_API_KEY', 'US_EOD_PROVIDER', 'US_EOD_API_KEY', 'HUB_COLLECTOR_ENABLED'],
+  env: ['HUB_DATA', 'HUB_DATA_DIR', 'OPTIONS_FEED_PROVIDER', 'OPTIONS_FEED_API_KEY', 'OANDA_API_TOKEN'],
 };
 
 export const OUT_DIR = '/data/hub';
-export const PERPS = ['BTC', 'ETH', 'SOL', 'HYPE', 'xyz:GOLD', 'xyz:SILVER', 'xyz:CL', 'xyz:SP500', 'xyz:XYZ100', 'xyz:JP225'];
+// board rows (slug → Hyperliquid coin), same list and order as PERPS in assets/js/pages/hub-signal.js (VN30F1M has no source)
+export const PERPS = [['btc', 'BTC'], ['gold', 'xyz:GOLD'], ['wti', 'xyz:CL'], ['sp500', 'xyz:SP500'], ['eth', 'ETH'], ['sol', 'SOL'], ['hype', 'HYPE'], ['silver', 'xyz:SILVER'], ['us100', 'xyz:XYZ100'], ['jp225', 'xyz:JP225']];
+export const GEX_SYMS = ['BTC', 'ETH', 'SOL'];
 export const MS_SYMBOLS = { BTC: 'deribit', ETH: 'deribit', SOL: 'deribit', SPY: 'feed', QQQ: 'feed', GLD: 'feed', SLV: 'feed', USO: 'feed' };
-export const VENUES = {
-  binance_perp: 'wss://fstream.binance.com/ws/<sym>@aggTrade', binance_spot: 'wss://stream.binance.com:9443/ws/<sym>@aggTrade',
-  bybit: 'wss://stream.bybit.com/v5/public/linear (publicTrade.<SYM>, allLiquidation.<SYM>)', okx: 'wss://ws.okx.com:8443/ws/v5/public (trades, liquidation-orders)',
-  hl: 'wss://api.hyperliquid.xyz/ws (trades)', coinbase_spot: 'wss://ws-feed.exchange.coinbase.com (matches)', binance_liq: 'wss://fstream.binance.com/ws/<sym>@forceOrder',
+// positioning grid keys: crypto base, or the Hyperliquid HIP-3 coin for TradFi (funding only), as the page's positioning(base, hl)
+export const POS_CRYPTO = ['BTC', 'ETH', 'SOL', 'HYPE'];
+export const POS_TRADFI = ['xyz:GOLD', 'xyz:SILVER', 'xyz:CL', 'xyz:SP500', 'xyz:XYZ100', 'xyz:JP225'];
+// CFTC contract market codes (legacy report, non-commercial = "speculators")
+export const COT = {
+  BTC: ['133741', 'BITCOIN - CME'], ETH: ['146021', 'ETHER CASH SETTLED - CME'], SOL: ['177741', 'SOL - CME'],
+  GOLD: ['088691', 'GOLD - COMEX'], SILVER: ['084691', 'SILVER - COMEX'], WTI: ['067651', 'WTI-PHYSICAL - NYMEX'],
+  SP500: ['13874A', 'E-MINI S&P 500 - CME'], US100: ['209742', 'NASDAQ MINI - CME'], JP225: ['240743', 'NIKKEI STOCK AVERAGE YEN DENOM - CME'],
 };
+const OKX_CT = { BTC: 0.01, ETH: 0.1, SOL: 1, HYPE: 0.1 };
+const HL = 'https://api.hyperliquid.xyz/info', FAPI = 'https://fapi.binance.com', SPOT = 'https://api.binance.com/api/v3', DERIBIT = 'https://www.deribit.com/api/v2/public';
 
 // File shapes (same field names the browser already uses, so the client can switch source without code changes)
 export const SHAPES = {
-  'signals/bundle.json': '{u: updatedMs, engine: "bct-sar-v1", coins: {<id>: {g:[{t, s:1|0, p, x}], n, ne, nt, ns, nb, rh, rf, rd, c:{k, rule}, p, sp:{7:[], 30:[], 365:[]}}}}',
-  'tape/<coin>/recent.json': '{u, rows:[{ts, venue, side:"buy"|"sell", px, sz, usd}]}  (≥ $10k, newest last, 3 days)',
-  'footprint/<coin>/<tf>/<day>.json': '{tf, step, bars:[{t, cells:{<price>:[buy, sell]}, src:{<venue>: vol}}]}',
+  'signals/bundle.json': '{u: updatedMs, engine: "bct-sar-v1", coins: {<slug>: {g:[{t, s:1|0, p, x}], n, ne, nt, ns, nb, rh, rf, rd, c:{k, rule}, p, prevClose, sp:{7:[], 30:[], 365:[]}}}}',
+  'signals/spot.json': '{u, engine, rows: {<BASE>: {g (last 6), n, ne, nt, ns, nb, rd, rw, p, sp}}, order: [BASE by 24h quote volume]}',
+  'tape/<coin>/recent.json': '{u, rows:[{ts, venue, side:"buy"|"sell", px, sz, usd}]}  (≥ $10k, newest last)',
   'cvd/<coin>.json': '{step: 300, points:[[t, cumUsdM]]}',
   'liq/<coin>/<day>.json': '{rows:[{ts, venue, side:"long"|"short", px, usd}]}',
   'gex/<sym>/today.json': 'BCHubSigCore.gexSnapshot output: {spot, net_gex, zero_dte_gex, call_gex, put_gex, pc_ratio, vanna, charm, regime, signal, gamma_flip, max_pain, pin_risk, atm_iv, em1, em2, up1, dn1, up2, dn2, horizon_h, nearest_expiry, levels[12], profile[], hvl, ts}',
   'gex/<sym>/<day>.json': '[[ts, spot, flip, maxPain, netGex, [[strike, gex]×12]]]  (the browser recorder writes the same rows to localStorage)',
-  'positioning/grid.json': '{u, rows:{<SYM>: {retail, retailBy, whale, whaleBy, funding, fundingBy, fng:{value, cls}, cot:{z, net, state, lean}}}}',
-  'macro/state.json': '{u, state:"risk_on"|"risk_off"|"neutral", confidence, votes:{spx, btc, gold, usd, fng, dgs10, vix}}',
+  'positioning/grid.json': '{u, rows:{<BTC|ETH|SOL|HYPE|xyz:GOLD…>: {retail, retailBy, whale, whaleBy, funding, fundingBy, fng:{value, cls}, cot:{z, net, index, state, lean, date}}}}',
+  'positioning/cot/<SYM>.json': '{u, sym, code, market, source, date, net, oi, index, z, state, lean, rows:[[date, net, oi]]}',
+  'macro/state.json': '{u, state:"risk_on"|"risk_off"|"neutral", confidence, votes:{spx, btc, gold, usd, fng, dgs10, vix}, inputs:{…}}',
 };
-
-// The pure cores are UMD files shared with the browser, so the server computes exactly what the page shows.
-export function cores() {
-  return { sig: require('../../assets/js/pages/hub-signal.js'), ms: require('../../assets/js/pages/hub-structure.js') };
-}
 
 export class NotConfigured extends Error {
   constructor(what) { super(`${what}: not configured (see docs/KEYS.md "Chart hub Signal / Market Structure data")`); this.code = 'not_configured'; this.status = 501; }
 }
 
-/** Compute one bundle entry from public candles (arrays of {time, open, high, low, close, volume}). */
-export function signalEntry(bars1h, bars1d) {
-  const { sig } = cores();
-  const agg = (bars, sec) => { const out = []; for (const b of bars) { const t = Math.floor(b.time / sec) * sec, l = out[out.length - 1]; if (l && l.time === t) { l.high = Math.max(l.high, b.high); l.low = Math.min(l.low, b.low); l.close = b.close; l.volume += b.volume; } else out.push({ ...b, time: t }); } return out; };
-  const st = sig.engine(bars1h.slice(0, -1));
-  st.rh = sig.regimeCode(bars1h); st.rf = sig.regimeCode(agg(bars1h, 14400)); st.rd = sig.regimeCode(bars1d);
-  st.c = sig.confluence([st.rh, st.rf, st.rd]);
-  const dc = bars1d.map((b) => b.close); st.sp = { 7: dc.slice(-7), 30: dc.slice(-30), 365: sig.downsample(dc.slice(-365), 52) };
+const sig = () => loadCore('hub-signal.js');
+const num = (v) => (v == null || v === '' || !Number.isFinite(+v) ? null : +v);
+const avg = (a) => { const v = a.filter((x) => x != null); return v.length ? v.reduce((s, x) => s + x, 0) / v.length : null; };
+const sleep = (ms) => new Promise((r) => { const t = setTimeout(r, ms); t.unref?.(); });
+const dayKey = (ms) => new Date(ms).toISOString().slice(0, 10);
+
+// ================================================================== signals
+const agg = (bars, sec) => { const out = []; for (const b of bars) { const t = Math.floor(b.time / sec) * sec, l = out[out.length - 1]; if (l && l.time === t) { l.high = Math.max(l.high, b.high); l.low = Math.min(l.low, b.low); l.close = b.close; l.volume += b.volume; } else out.push({ ...b, time: t }); } return out; };
+const hlBar = (c) => ({ time: c.t / 1000, open: +c.o, high: +c.h, low: +c.l, close: +c.c, volume: +c.v });
+
+/** One board entry, computed exactly like loadAsset() in hub-signal.js. Bars: [{time (s), open, high, low, close, volume}]. */
+export function signalEntry(bars1h, bars1d, S = sig()) {
+  const st = S.engine(bars1h.slice(0, -1));
+  st.rh = S.regimeCode(bars1h); st.rf = S.regimeCode(agg(bars1h, 14400)); st.rd = S.regimeCode(bars1d);
+  st.c = S.confluence([st.rh, st.rf, st.rd]); st.p = bars1h.length ? bars1h[bars1h.length - 1].close : null;
+  const dc = bars1d.map((b) => b.close); st.sp = { 7: dc.slice(-7), 30: dc.slice(-30), 365: S.downsample(dc.slice(-365), 52) };
+  st.prevClose = bars1d.length > 1 ? bars1d[bars1d.length - 2].close : null;
   return st;
 }
+/** Spot row (D1/W1), exactly like loadSpotRow() in hub-signal.js; g trimmed to the last 6 signals (the board reads the tail). */
+export function spotEntry(d1, w1, S = sig()) {
+  const st = S.engine(d1.slice(0, -1), { look: 20 }); st.rd = S.regimeCode(d1); st.rw = S.regimeCode(w1); st.p = d1.length ? d1[d1.length - 1].close : null;
+  const dc = d1.map((b) => b.close); st.sp = { 7: dc.slice(-7), 30: dc.slice(-30), 365: S.downsample(dc.slice(-365), 52) };
+  st.g = st.g.slice(-6);
+  return st;
+}
+// Same windows as BCChartData's hyperliquid provider: [now − limit·tf, now].
+async function hlCandles(get, coin, iv, limit, tfSec, now) {
+  const rows = await get(HL, { body: JSON.stringify({ type: 'candleSnapshot', req: { coin, interval: iv, startTime: Math.max(0, now - limit * tfSec * 1000), endTime: now } }), timeoutMs: 20_000 });
+  if (!Array.isArray(rows) || !rows.length) throw new Error(`no ${iv} candles for ${coin}`);
+  return rows.map(hlBar);
+}
+const binanceKlines = async (get, sym, iv, limit) => (await get(`${SPOT}/klines?symbol=${sym}&interval=${iv}&limit=${limit}`, { timeoutMs: 15_000 })).map((k) => ({ time: k[0] / 1000, open: +k[1], high: +k[2], low: +k[3], close: +k[4], volume: +k[5] }));
+// same filter as loadSpotBoard() in hub-signal.js
+export function spotUniverse(tickers, n = 324) {
+  return tickers.filter((t) => /USDT$/.test(t.symbol) && !/(UP|DOWN|BULL|BEAR)USDT$/.test(t.symbol) && !/^(USDC|FDUSD|TUSD|USDP|DAI|EUR|AEUR|BUSD|USD1|XUSD)USDT$/.test(t.symbol) && +t.lastPrice > 0)
+    .sort((a, b) => +b.quoteVolume - +a.quoteVolume).slice(0, n).map((t) => t.symbol.replace(/USDT$/, ''));
+}
 
-export function create({ env = {}, fetchImpl = globalThis.fetch, now = Date.now } = {}) {
+async function runSignals(ctx) {
+  const S = sig(), coins = {}, errs = [];
+  for (const [slug, coin] of PERPS) {
+    try {
+      const now = ctx.now();
+      const b1h = await hlCandles(ctx.get, coin, '1h', 1500, 3600, now);
+      const b1d = await hlCandles(ctx.get, coin, '1d', 400, 86400, now);
+      coins[slug] = signalEntry(b1h, b1d, S);
+    } catch (e) { errs.push(`${slug}: ${e.message}`); }
+    await sleep(800); // Hyperliquid info weight: stay far below 1200/min
+  }
+  if (!Object.keys(coins).length) throw new Error(`no coin computed (${errs.join('; ')})`);
+  const prev = await ctx.read('hub/signals/bundle.json', null);
+  for (const [slug] of PERPS) if (!coins[slug] && prev?.coins?.[slug]) coins[slug] = { ...prev.coins[slug], stale: true }; // keep last good row
+  await ctx.write('hub/signals/bundle.json', { u: ctx.now(), engine: 'bct-sar-v1', coins });
+  return `coins=${Object.keys(coins).length}${errs.length ? ' errors=' + errs.join('; ') : ''}`;
+}
+
+async function runSpot(ctx) {
+  const S = sig();
+  const tk = await ctx.get(`${SPOT}/ticker/24hr?type=MINI`, { timeoutMs: 30_000 });
+  const order = spotUniverse(tk), rows = {}; let fails = 0;
+  for (const base of order) {
+    try { const [d1, w1] = [await binanceKlines(ctx.get, base + 'USDT', '1d', 400), await binanceKlines(ctx.get, base + 'USDT', '1w', 200)]; rows[base] = spotEntry(d1, w1, S); } catch { fails++; }
+    await sleep(250);
+  }
+  if (Object.keys(rows).length < order.length / 2) throw new Error(`only ${Object.keys(rows).length}/${order.length} spot rows`);
+  await ctx.write('hub/signals/spot.json', { u: ctx.now(), engine: 'bct-sar-v1', order: order.filter((b) => rows[b]), rows });
+  return `rows=${Object.keys(rows).length} fails=${fails}`;
+}
+
+// ================================================================== GEX (Deribit, BTC/ETH/SOL)
+/** Deribit summaries → gexSnapshot input rows, like BCHubMarket.options() (SOL options are USDC-settled: SOL_USDC-…). */
+export function optionRows(base, summaries, instruments) {
+  const size = {}; (instruments || []).forEach((i) => { size[i.instrument_name] = i.contract_size; });
+  return (summaries || []).filter((r) => r.instrument_name.indexOf(base + '-') === 0 || r.instrument_name.indexOf(base + '_USDC-') === 0)
+    .map((r) => ({ name: r.instrument_name, oi: +r.open_interest || 0, iv: +r.mark_iv || 0, size: size[r.instrument_name] || 1, under: +r.underlying_price || 0 }));
+}
+/** History row, exactly like recordHistory() in hub-structure.js. */
+export function gexHistRow(s) {
+  return [s.ts, +s.spot.toFixed(2), s.gamma_flip ? +s.gamma_flip.toFixed(2) : null, s.max_pain, Math.round(s.net_gex), s.levels.map((l) => [l.strike, Math.round(l.gex)])];
+}
+const instCache = { at: 0, rows: null };
+let gexPrunedAt = 0;
+async function runGex(ctx) {
+  const S = sig(), out = [];
+  for (const base of GEX_SYMS) {
+    const cur = base === 'SOL' ? 'USDC' : base;
+    const sum = await ctx.get(`${DERIBIT}/get_book_summary_by_currency?currency=${cur}&kind=option`, { timeoutMs: 25_000 });
+    const idx = await ctx.get(`${DERIBIT}/get_index_price?index_name=${base.toLowerCase()}_usd${cur === 'USDC' ? 'c' : ''}`).catch(() => null);
+    let inst = null;
+    if (cur === 'USDC') {
+      if (!instCache.rows || ctx.now() - instCache.at > 3_600_000) { const j = await ctx.get(`${DERIBIT}/get_instruments?currency=USDC&kind=option`, { timeoutMs: 25_000 }); instCache.rows = j.result || []; instCache.at = ctx.now(); }
+      inst = instCache.rows;
+    }
+    const rows = optionRows(base, sum.result, inst);
+    const spot = (idx && idx.result && +idx.result.index_price) || (rows.find((r) => r.under) || {}).under || null;
+    const now = ctx.now(), snap = S.gexSnapshot(rows, spot, now);
+    if (!snap) { out.push(`${base}:empty`); continue; }
+    const dir = `hub/gex/${base.toLowerCase()}`;
+    await ctx.write(`${dir}/today.json`, snap);
+    const dk = `${dir}/${dayKey(now)}.json`, hist = await ctx.read(dk, []), last = hist[hist.length - 1];
+    if (!last || snap.ts - last[0] >= 170_000) { hist.push(gexHistRow(snap)); await ctx.write(dk, hist); }
+    out.push(`${base}:${rows.length}`);
+  }
+  if (ctx.now() - gexPrunedAt > 6 * 3_600_000) { gexPrunedAt = ctx.now(); for (const b of GEX_SYMS) await ctx.store.prune(`hub/gex/${b.toLowerCase()}`, 30, ctx.now()); }
+  if (out.every((x) => x.endsWith(':empty'))) throw new Error('no option snapshot');
+  return out.join(' ');
+}
+
+// ================================================================== positioning grid (60 s) — mirrors BCHubMarket.positioning()
+export async function positioningRow(get, base, hlCoin, ctxs, fng) {
+  const sym = base + 'USDT', o = { retailBy: {}, fundingBy: {}, whaleBy: {} }, tradfi = /^xyz:/.test(hlCoin || '');
+  const q = (u) => get(u, { timeoutMs: 10_000, retries: 1 });
+  const jobs = [];
+  if (!tradfi) jobs.push(
+    q(`${FAPI}/futures/data/globalLongShortAccountRatio?symbol=${sym}&period=1h&limit=1`).then((j) => { o.retailBy.binance = num(j[0] && j[0].longShortRatio); }),
+    q(`https://api.bybit.com/v5/market/account-ratio?category=linear&symbol=${sym}&period=1h&limit=1`).then((j) => { const r = j.result && j.result.list && j.result.list[0]; if (r && +r.sellRatio) o.retailBy.bybit = +r.buyRatio / +r.sellRatio; }),
+    q(`${FAPI}/futures/data/topLongShortPositionRatio?symbol=${sym}&period=1h&limit=1`).then((j) => { o.whaleBy.binance = num(j[0] && j[0].longShortRatio); }),
+    q(`${FAPI}/fapi/v1/premiumIndex?symbol=${sym}`).then((j) => { o.fundingBy.binance = num(j.lastFundingRate); }),
+    q(`https://api.bybit.com/v5/market/tickers?category=linear&symbol=${sym}`).then((j) => { const r = j.result && j.result.list && j.result.list[0]; o.fundingBy.bybit = num(r && r.fundingRate); }),
+    q(`https://www.okx.com/api/v5/public/funding-rate?instId=${base}-USDT-SWAP`).then((j) => { o.fundingBy.okx = num(j.data && j.data[0] && j.data[0].fundingRate); }));
+  await Promise.allSettled(jobs);
+  const c = ctxs && ctxs[hlCoin || base]; if (c) { const f = num(c.funding); o.fundingBy.hl = f == null ? null : f * 8; }
+  for (const k of ['retailBy', 'whaleBy', 'fundingBy']) for (const [v, x] of Object.entries(o[k])) if (x == null) delete o[k][v];
+  o.retail = avg(Object.values(o.retailBy)); o.whale = avg(Object.values(o.whaleBy)); o.funding = avg(Object.values(o.fundingBy));
+  o.fng = fng || null;
+  return o;
+}
+async function hlContexts(get, dex) {
+  const [meta, ctxs] = await get(HL, { body: JSON.stringify(dex ? { type: 'metaAndAssetCtxs', dex } : { type: 'metaAndAssetCtxs' }), timeoutMs: 15_000, retries: 1 });
+  const out = {}; meta.universe.forEach((u, i) => { out[u.name] = ctxs[i]; }); return out;
+}
+const COT_OF = { BTC: 'BTC', ETH: 'ETH', SOL: 'SOL', 'xyz:GOLD': 'GOLD', 'xyz:SILVER': 'SILVER', 'xyz:CL': 'WTI', 'xyz:SP500': 'SP500', 'xyz:XYZ100': 'US100', 'xyz:JP225': 'JP225' };
+async function runPositioning(ctx) {
+  const get = ctx.get;
+  const [fngJ, main, xyz] = await Promise.allSettled([get('https://api.alternative.me/fng/?limit=1', { timeoutMs: 10_000, retries: 1 }), hlContexts(get), hlContexts(get, 'xyz')]);
+  const d = fngJ.status === 'fulfilled' && fngJ.value.data && fngJ.value.data[0];
+  const fng = d ? { value: +d.value, cls: d.value_classification } : null;
+  const ctxs = { ...(main.value || {}), ...(xyz.value || {}) };
+  const rows = {};
+  for (const b of POS_CRYPTO) rows[b] = await positioningRow(get, b, b, ctxs, fng);
+  for (const c of POS_TRADFI) rows[c] = await positioningRow(get, c.slice(4), c, ctxs, fng);
+  for (const [k, sym] of Object.entries(COT_OF)) { const cot = await ctx.read(`hub/positioning/cot/${sym}.json`, null); if (cot && rows[k]) rows[k].cot = { z: cot.z, net: cot.net, index: cot.index, state: cot.state, lean: cot.lean, date: cot.date }; }
+  const filled = Object.values(rows).filter((r) => r.funding != null || r.retail != null).length;
+  if (!filled) throw new Error('every venue failed');
+  await ctx.write('hub/positioning/grid.json', { u: ctx.now(), rows });
+  return `rows=${filled}/${Object.keys(rows).length} fng=${fng ? fng.value : '—'}`;
+}
+
+// ================================================================== COT (CFTC legacy futures-only annual file)
+/** Extract the first file of a ZIP (deflate or stored). Small and strict: enough for the CFTC history archives. */
+export function unzipFirst(buf) {
+  let e = buf.length - 22; while (e >= 0 && buf.readUInt32LE(e) !== 0x06054b50) e--;
+  if (e < 0) throw new Error('zip: no end of central directory');
+  const cd = buf.readUInt32LE(e + 16);
+  if (buf.readUInt32LE(cd) !== 0x02014b50) throw new Error('zip: bad central directory');
+  const method = buf.readUInt16LE(cd + 10), csize = buf.readUInt32LE(cd + 20), lho = buf.readUInt32LE(cd + 42);
+  if (buf.readUInt32LE(lho) !== 0x04034b50) throw new Error('zip: bad local header');
+  const start = lho + 30 + buf.readUInt16LE(lho + 26) + buf.readUInt16LE(lho + 28), data = buf.subarray(start, start + csize);
+  if (method === 0) return data;
+  if (method === 8) return inflateRawSync(data);
+  throw new Error(`zip: method ${method}`);
+}
+function csvLine(l) { const o = []; let c = '', q = false; for (let i = 0; i < l.length; i++) { const ch = l[i]; if (q) { if (ch === '"') { if (l[i + 1] === '"') { c += '"'; i++; } else q = false; } else c += ch; } else if (ch === '"') q = true; else if (ch === ',') { o.push(c); c = ''; } else c += ch; } o.push(c); return o; }
+/** Legacy COT CSV text → {code: [[date, net, oi]]} for the wanted codes (net = non-commercial long − short). */
+export function parseCot(text, codes) {
+  const want = new Set(codes), out = {}; let hdr = null, iD, iC, iOi, iL, iS;
+  for (const line of text.split(/\r?\n/)) {
+    if (!line) continue;
+    if (!hdr) { hdr = csvLine(line).map((h) => h.trim()); iD = hdr.indexOf('As of Date in Form YYYY-MM-DD'); iC = hdr.indexOf('CFTC Contract Market Code'); iOi = hdr.indexOf('Open Interest (All)'); iL = hdr.indexOf('Noncommercial Positions-Long (All)'); iS = hdr.indexOf('Noncommercial Positions-Short (All)'); if ([iD, iC, iOi, iL, iS].some((i) => i < 0)) throw new Error('cot: unexpected header'); continue; }
+    const r = csvLine(line), code = (r[iC] || '').trim(); if (!want.has(code)) continue;
+    (out[code] ||= []).push([r[iD].trim(), +r[iL] - +r[iS], +r[iOi]]);
+  }
+  for (const k of Object.keys(out)) out[k].sort((a, b) => (a[0] < b[0] ? -1 : 1));
+  return out;
+}
+/** COT index (position of net in its 52-week range, 0..100), z-score over the same window, state and contrarian lean. */
+export function cotStats(rows, weeks = 52) {
+  const w = rows.slice(-weeks); if (w.length < 8) return null;
+  const nets = w.map((r) => r[1]), last = w[w.length - 1], lo = Math.min(...nets), hi = Math.max(...nets);
+  const mean = nets.reduce((a, b) => a + b, 0) / nets.length, sd = Math.sqrt(nets.reduce((a, b) => a + (b - mean) ** 2, 0) / nets.length);
+  const index = hi > lo ? Math.round((last[1] - lo) / (hi - lo) * 1000) / 10 : 50, z = sd ? Math.round((last[1] - mean) / sd * 100) / 100 : 0;
+  const state = index >= 80 ? 'crowded_long' : index <= 20 ? 'crowded_short' : last[1] >= 0 ? 'net_long' : 'net_short';
+  return { date: last[0], net: last[1], oi: last[2], index, z, state, lean: index >= 80 ? -1 : index <= 20 ? 1 : 0, weeks: w.length };
+}
+async function cotYear(ctx, year) {
+  const buf = Buffer.from(await ctx.get(`https://www.cftc.gov/files/dea/history/deacot${year}.zip`, { as: 'buffer', timeoutMs: 60_000 }));
+  return parseCot(unzipFirst(buf).toString('latin1'), Object.values(COT).map((c) => c[0]));
+}
+async function runCot(ctx) {
+  const y = new Date(ctx.now()).getUTCFullYear();
+  let cur = {}; try { cur = await cotYear(ctx, y); } catch (e) { if (e.status !== 404) throw e; }
+  const have = await ctx.read('hub/positioning/cot/BTC.json', null);
+  const needPrev = !have || (have.rows || []).length < 60 || !Object.keys(cur).length;
+  const prev = needPrev ? await cotYear(ctx, y - 1) : {};
+  let n = 0, date = '';
+  for (const [sym, [code, market]] of Object.entries(COT)) {
+    const old = (await ctx.read(`hub/positioning/cot/${sym}.json`, null))?.rows || [];
+    const m = new Map(); for (const r of [...old, ...(prev[code] || []), ...(cur[code] || [])]) m.set(r[0], r);
+    const rows = [...m.values()].sort((a, b) => (a[0] < b[0] ? -1 : 1)).slice(-156); // 3 years
+    const st = cotStats(rows); if (!st) continue;
+    await ctx.write(`hub/positioning/cot/${sym}.json`, { u: ctx.now(), sym, code, market, source: 'CFTC Commitments of Traders, legacy futures-only, non-commercial net', ...st, rows });
+    n++; date = st.date > date ? st.date : date;
+  }
+  if (!n) throw new Error('no COT market found');
+  return `markets=${n} latest=${date}`;
+}
+
+// ================================================================== macro badge (hourly)
+/** FRED graph CSV → [[date, value]] (missing "." rows dropped). */
+export function parseFredCsv(text) {
+  const out = []; for (const l of String(text).split(/\r?\n/).slice(1)) { const [d, v] = l.split(','); if (d && v && v !== '.' && Number.isFinite(+v)) out.push([d, +v]); } return out;
+}
+// Our documented rules (no LLM). Each votes +1 risk-on / −1 risk-off / 0. The first five are the page's own loadMacro().
+export function fredVotes(dgs10, vix) {
+  const out = { dgs10: 0, vix: 0, inputs: {} };
+  if (dgs10.length > 21) { const last = dgs10[dgs10.length - 1], ago = dgs10[dgs10.length - 21], chg = +(last[1] - ago[1]).toFixed(2); out.dgs10 = chg >= 0.25 ? -1 : chg <= -0.25 ? 1 : 0; out.inputs.dgs10 = { last: last[1], date: last[0], chg20d: chg, rule: '20-day change ≥ +0.25 pt → −1, ≤ −0.25 pt → +1' }; }
+  if (vix.length) { const last = vix[vix.length - 1]; out.vix = last[1] <= 15 ? 1 : last[1] >= 22 ? -1 : 0; out.inputs.vix = { last: last[1], date: last[0], rule: '≤ 15 → +1, ≥ 22 → −1' }; }
+  return out;
+}
+async function runMacro(ctx) {
+  const S = sig(), now = ctx.now(), since = dayKey(now - 120 * 86_400_000);
+  const code = async (coin) => { try { return S.regimeCode(await hlCandles(ctx.get, coin, '1d', 300, 86400, now)); } catch { return null; } };
+  const spx = await code('xyz:SP500'), btc = await code('BTC'), gold = await code('xyz:GOLD'), eur = await code('xyz:EUR');
+  const fj = await ctx.get('https://api.alternative.me/fng/?limit=1', { timeoutMs: 10_000 }).catch(() => null), f = fj && fj.data && fj.data[0];
+  const fred = async (id) => { try { return parseFredCsv(await ctx.get(`https://fred.stlouisfed.org/graph/fredgraph.csv?id=${id}&cosd=${since}`, { as: 'text', timeoutMs: 30_000 })); } catch { return []; } };
+  const fv = fredVotes(await fred('DGS10'), await fred('VIXCLS'));
+  const v = (c, sign) => (c === 1 ? sign : c === -1 ? -sign : 0);
+  const votes = { spx: v(spx, 1), btc: v(btc, 1), gold: v(gold, -1), usd: v(eur, 1), fng: f ? (+f.value >= 55 ? 1 : +f.value <= 45 ? -1 : 0) : 0, dgs10: fv.dgs10, vix: fv.vix };
+  const got = [spx, btc, gold, eur].filter((x) => x != null).length + (f ? 1 : 0) + Object.keys(fv.inputs).length;
+  if (got < 3) throw new Error('too few macro inputs');
+  const r = S.macroRegime(Object.values(votes));
+  await ctx.write('hub/macro/state.json', { u: now, state: r.state, confidence: Math.round(r.confidence * 100) / 100, votes, inputs: { regimes: { spx, btc, gold, eurusd: eur }, fng: f ? { value: +f.value, cls: f.value_classification } : null, ...fv.inputs }, rules: 'regimes: BCChartCore.mtfTrend on Hyperliquid daily candles (S&P 500, BTC, gold inverted, EURUSD = weaker USD); F&G ≥ 55 → +1, ≤ 45 → −1; FRED DGS10 + VIXCLS rules above; state = BCHubSigCore.macroRegime' });
+  return `${r.state} ${Math.round(r.confidence * 100)}% inputs=${got}`;
+}
+
+/** Scheduler entries for server/lib/hub-runtime.mjs. */
+export function jobs() {
+  return [
+    { key: 'hub_positioning', everyMs: 60_000, timeoutMs: 50_000, file: 'hub/positioning/grid.json', run: runPositioning },
+    { key: 'hub_gex', everyMs: 120_000, timeoutMs: 110_000, file: 'hub/gex/btc/today.json', run: runGex },
+    { key: 'hub_signals', everyMs: 15 * 60_000, alignMs: 15 * 60_000, offsetMs: 20_000, timeoutMs: 5 * 60_000, file: 'hub/signals/bundle.json', run: runSignals },
+    { key: 'hub_macro', everyMs: 60 * 60_000, timeoutMs: 3 * 60_000, file: 'hub/macro/state.json', run: runMacro },
+    { key: 'hub_cot', everyMs: 12 * 3_600_000, timeoutMs: 4 * 60_000, file: 'hub/positioning/cot/BTC.json', run: runCot },
+    { key: 'hub_signals_spot', everyMs: 60 * 60_000, timeoutMs: 15 * 60_000, file: 'hub/signals/spot.json', run: runSpot },
+  ];
+}
+
+export function create({ env = {} } = {}) {
   const has = (k) => Boolean(env[k]);
   return {
     meta,
-    status: () => ({ collector: has('HUB_COLLECTOR_ENABLED'), tradfiOptions: has('OPTIONS_FEED_PROVIDER') && has('OPTIONS_FEED_API_KEY'), fred: true, fredKey: has('FRED_API_KEY'), oanda: has('OANDA_API_TOKEN'), vnStocks: has('VN_DATA_PROVIDER') && has('VN_DATA_API_KEY'), usStocks: has('US_EOD_PROVIDER') }),
-    // job 3, crypto: keyless. Returns the snapshot object written to gex/<sym>/today.json.
-    async gexCrypto(base) {
-      const { sig } = cores(); const cur = base === 'SOL' ? 'USDC' : base;
-      const sum = await (await fetchImpl(`https://www.deribit.com/api/v2/public/get_book_summary_by_currency?currency=${cur}&kind=option`)).json();
-      const idx = await (await fetchImpl(`https://www.deribit.com/api/v2/public/get_index_price?index_name=${base.toLowerCase()}_usd${cur === 'USDC' ? 'c' : ''}`)).json();
-      const rows = (sum.result || []).filter((r) => r.instrument_name.startsWith(base + '-') || r.instrument_name.startsWith(base + '_USDC-')).map((r) => ({ name: r.instrument_name, oi: +r.open_interest || 0, iv: +r.mark_iv || 0, size: 1 }));
-      return sig.gexSnapshot(rows, idx.result && idx.result.index_price, now());
-    },
-    async gexTradfi(sym) { if (!has('OPTIONS_FEED_PROVIDER')) throw new NotConfigured(`TradFi option chain for ${sym}`); throw new NotConfigured(`OPTIONS_FEED_PROVIDER=${env.OPTIONS_FEED_PROVIDER} adapter`); },
-    async collector() { if (!has('HUB_COLLECTOR_ENABLED')) throw new NotConfigured('trade/liquidation collector (HUB_COLLECTOR_ENABLED=1)'); throw new NotConfigured('collector service (to be written: one WebSocket client per VENUES entry)'); },
-    async cot() { throw new NotConfigured('CFTC COT job (keyless; needs a User-Agent and a weekly cron)'); },
-    async vnStocks() { if (!has('VN_DATA_PROVIDER')) throw new NotConfigured('VN stock/VN30F1M EOD bars'); throw new NotConfigured('VN data adapter'); },
+    status: () => ({ enabled: env.HUB_DATA !== 'off', tradfiOptions: has('OPTIONS_FEED_PROVIDER') && has('OPTIONS_FEED_API_KEY'), oanda: has('OANDA_API_TOKEN') }),
+    async gexTradfi(sym) { throw new NotConfigured(`TradFi option chain for ${sym}`); },
   };
 }

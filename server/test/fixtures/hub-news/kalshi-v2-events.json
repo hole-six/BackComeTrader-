@@ -1,0 +1,128 @@
+{
+ "cursor": "",
+ "events": [
+  {
+   "category": "Economics",
+   "event_ticker": "KXGDPYEAR-36",
+   "series_ticker": "KXGDPYEAR",
+   "title": "US real GDP growth in 2036?",
+   "sub_title": "2036",
+   "markets": [
+    {
+     "ticker": "KXGDPYEAR-36-T0.1",
+     "event_ticker": "KXGDPYEAR-36",
+     "yes_sub_title": "0.0% or Below",
+     "title": "GDP growth in 2036?",
+     "status": "active",
+     "result": "",
+     "close_time": "2037-12-31T13:29:00Z",
+     "last_price_dollars": "0.0600",
+     "previous_price_dollars": "0.0600",
+     "yes_bid_dollars": "0.0400",
+     "yes_ask_dollars": "0.0500",
+     "volume_24h_fp": "0.00",
+     "volume_fp": "9437.65"
+    },
+    {
+     "ticker": "KXGDPYEAR-36-B0.3",
+     "event_ticker": "KXGDPYEAR-36",
+     "yes_sub_title": "0.1% to 0.5%",
+     "title": "GDP growth in 2036?",
+     "status": "active",
+     "result": "",
+     "close_time": "2037-12-31T13:29:00Z",
+     "last_price_dollars": "0.0200",
+     "previous_price_dollars": "0.0200",
+     "yes_bid_dollars": "0.0100",
+     "yes_ask_dollars": "0.0200",
+     "volume_24h_fp": "0.00",
+     "volume_fp": "12524.72"
+    },
+    {
+     "ticker": "KXGDPYEAR-36-B0.8",
+     "event_ticker": "KXGDPYEAR-36",
+     "yes_sub_title": "0.6% to 1.0%",
+     "title": "GDP growth in 2036?",
+     "status": "active",
+     "result": "",
+     "close_time": "2037-12-31T13:29:00Z",
+     "last_price_dollars": "0.0200",
+     "previous_price_dollars": "0.0200",
+     "yes_bid_dollars": "0.0300",
+     "yes_ask_dollars": "0.0700",
+     "volume_24h_fp": "0.00",
+     "volume_fp": "8885.96"
+    },
+    {
+     "ticker": "KXGDPYEAR-36-B1.3",
+     "event_ticker": "KXGDPYEAR-36",
+     "yes_sub_title": "1.1% to 1.5%",
+     "title": "GDP growth in 2036?",
+     "status": "active",
+     "result": "",
+     "close_time": "2037-12-31T13:29:00Z",
+     "last_price_dollars": "0.1200",
+     "previous_price_dollars": "0.1200",
+     "yes_bid_dollars": "0.0900",
+     "yes_ask_dollars": "0.1100",
+     "volume_24h_fp": "0.00",
+     "volume_fp": "9507.93"
+    }
+   ]
+  },
+  {
+   "category": "Sports",
+   "event_ticker": "KXWCCAREERGOALS-KMBAPPE",
+   "series_ticker": "KXWCCAREERGOALS",
+   "title": "Kylian Mbappe Total FIFA World Cup Career Goals",
+   "sub_title": "Kylian Mbappe",
+   "markets": [
+    {
+     "ticker": "KXWCCAREERGOALS-KMBAPPE-30",
+     "event_ticker": "KXWCCAREERGOALS-KMBAPPE",
+     "yes_sub_title": "30+ Goals Scored",
+     "title": "Will Kylian Mbappe score at least 30 goals in the World Cup in his career?",
+     "status": "active",
+     "result": "",
+     "close_time": "2043-07-28T14:00:00Z",
+     "last_price_dollars": "0.7600",
+     "previous_price_dollars": "0.4000",
+     "yes_bid_dollars": "0.4300",
+     "yes_ask_dollars": "0.5100",
+     "volume_24h_fp": "1013.61",
+     "volume_fp": "2291.05"
+    },
+    {
+     "ticker": "KXWCCAREERGOALS-KMBAPPE-35",
+     "event_ticker": "KXWCCAREERGOALS-KMBAPPE",
+     "yes_sub_title": "35+ Goals Scored",
+     "title": "Will Kylian Mbappe score at least 35 goals in the World Cup in his career?",
+     "status": "active",
+     "result": "",
+     "close_time": "2043-07-28T14:00:00Z",
+     "last_price_dollars": "0.1600",
+     "previous_price_dollars": "0.1600",
+     "yes_bid_dollars": "0.1600",
+     "yes_ask_dollars": "0.2100",
+     "volume_24h_fp": "0.00",
+     "volume_fp": "3668.14"
+    },
+    {
+     "ticker": "KXWCCAREERGOALS-KMBAPPE-40",
+     "event_ticker": "KXWCCAREERGOALS-KMBAPPE",
+     "yes_sub_title": "40+ Goals Scored",
+     "title": "Will Kylian Mbappe score at least 40 goals in the World Cup in his career?",
+     "status": "active",
+     "result": "",
+     "close_time": "2043-07-28T14:00:00Z",
+     "last_price_dollars": "0.0800",
+     "previous_price_dollars": "0.0800",
+     "yes_bid_dollars": "0.0200",
+     "yes_ask_dollars": "0.0600",
+     "volume_24h_fp": "0.00",
+     "volume_fp": "4418.42"
+    }
+   ]
+  }
+ ]
+}

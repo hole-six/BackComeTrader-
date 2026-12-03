@@ -218,7 +218,7 @@
       funding: 'Funding', retail: 'Retail L/S', whale: 'Whale L/S', cot: 'COT Index', fng: 'Sợ hãi/Tham lam', longHeavy: 'nghiêng long', shortHeavy: 'nghiêng short', balanced: 'cân bằng',
       cLong: 'ngược đám đông: LONG', cShort: 'ngược đám đông: SHORT', crowdMixed: 'đám đông trung tính/lẫn lộn', posLink: 'Định vị chéo tài sản →', cotNa: 'cần máy chủ (CFTC)',
       respect: 'Tôn trọng', held: 'Giữ sau lực lớn', fakeout: 'Phá giả', brk: 'Phá vỡ', tests: 'lần test', levelNote: 'Thống kê 240 nến gần nhất — chỉ mô tả quá khứ.',
-      noGex: 'Chưa có dữ liệu GEX', noFlow: 'Chưa có dữ liệu dòng tiền', updated: 'cập nhật', since: 'từ lúc mở trang', noTape: 'Chưa có lệnh ≥ ngưỡng',
+      noGex: 'Chưa có dữ liệu GEX', noFlow: 'Chưa có dữ liệu dòng tiền', updated: 'cập nhật', since: 'từ lúc mở trang', since3d: '3 ngày gần nhất (máy chủ) + trực tiếp', cotSt: { crowded_long: 'long cực độ', crowded_short: 'short cực độ', net_long: 'net long', net_short: 'net short' }, noTape: 'Chưa có lệnh ≥ ngưỡng',
       changes: 'thay đổi', from: 'từ', recStart: 'Bắt đầu ghi lịch sử GEX trên trình duyệt này…', range24: '24 giờ', rangeD: '{n} ngày', fullTape: 'Danh sách đầy đủ →',
       potential: 'Vùng tiềm năng (mô hình)', happened: 'Đã xảy ra (thực tế)', liqZones: 'Liq Zones', hlLiq: 'HL Liq', paper: 'Papertrade', liqFlow: 'Liq Flow', liqNote: 'Vùng tiềm năng là ước tính của mô hình; Liq Flow là thanh lý đã khớp thật. Hai loại dữ liệu khác nhau.', v1off: 'chưa có ở v1', notRebuilt: 'không xây lại',
       rl: 'Đang tải lại (giới hạn tần suất)…', reconnect: 'Đang kết nối lại…', noData: 'Không có dữ liệu cho {s}', srvErr: 'Lỗi máy chủ (HTTP {n})', tradfiNa: '{s}: chuỗi quyền chọn Mỹ cần nguồn dữ liệu có phí (máy chủ). Nến dùng hợp đồng Hyperliquid {p}.',
@@ -237,7 +237,7 @@
       funding: 'Funding', retail: 'Retail L/S', whale: 'Whale L/S', cot: 'COT Index', fng: 'Fear/Greed', longHeavy: 'long-heavy', shortHeavy: 'short-heavy', balanced: 'balanced',
       cLong: 'contrarian LONG', cShort: 'contrarian SHORT', crowdMixed: 'crowd neutral/mixed', posLink: 'Cross-asset positioning →', cotNa: 'needs the server (CFTC)',
       respect: 'Respect', held: 'Held after heavy flow', fakeout: 'Fakeout', brk: 'Break', tests: 'tests', levelNote: 'Last 240 candles — describes the past only.',
-      noGex: 'No GEX data', noFlow: 'No flow data yet', updated: 'updated', since: 'since page open', noTape: 'No prints at or above the threshold yet',
+      noGex: 'No GEX data', noFlow: 'No flow data yet', updated: 'updated', since: 'since page open', since3d: 'last 3 days (server) + live', cotSt: { crowded_long: 'crowded long', crowded_short: 'crowded short', net_long: 'net long', net_short: 'net short' }, noTape: 'No prints at or above the threshold yet',
       changes: 'changes', from: 'since', recStart: 'Starting to record GEX history in this browser…', range24: '24 hours', rangeD: '{n} days', fullTape: 'Full list →',
       potential: 'Potential zones (model)', happened: 'Already happened (real)', liqZones: 'Liq Zones', hlLiq: 'HL Liq', paper: 'Papertrade', liqFlow: 'Liq Flow', liqNote: 'Potential zones are a model estimate; Liq Flow is liquidations that really filled. They are different data.', v1off: 'not in v1', notRebuilt: 'not rebuilt',
       rl: 'Reloading (rate limit)…', reconnect: 'Reconnecting…', noData: 'No data for {s}', srvErr: 'Server error (HTTP {n})', tradfiNa: '{s}: US option chains need a paid feed (server). Candles use the Hyperliquid {p} contract.',
@@ -337,7 +337,7 @@
     <div class="ms-col">
       <section class="ms-box"><h4>${esc(T.gexProfile)} <small data-k="gpnet"></small></h4><div class="ms-list" data-k="gp"><p class="ms-empty">${esc(T.loading)}</p></div><p class="ms-legend"><span class="is-call">▮ ${esc(T.legendCall)}</span><span class="is-put">▮ ${esc(T.legendPut)}</span></p></section>
       <section class="ms-box"><h4>${esc(T.regime)}</h4><div class="ms-regime" data-k="regime"></div><p class="ms-verdict" data-k="verdict"></p><button type="button" class="ms-link" data-act="poslink">${esc(T.posLink)}</button></section>
-      <section class="ms-box ms-grow"><h4>${esc(T.bigTape)} <small data-k="tapeh"></small></h4><div class="ms-tape" data-k="tapel"></div><p class="ms-meta">${esc(T.since)}</p></section>
+      <section class="ms-box ms-grow"><h4>${esc(T.bigTape)} <small data-k="tapeh"></small></h4><div class="ms-tape" data-k="tapel"></div><p class="ms-meta" data-k="tapes">${esc(T.since)}</p></section>
     </div>
     <div class="ms-col">
       <section class="ms-box"><h4>${esc(T.strikeProfile)} <small data-k="hz"></small></h4><div class="ms-strikes" data-k="strikes"><p class="ms-empty">${esc(T.loading)}</p></div><div class="ms-wh" data-k="wh" hidden></div></section>
@@ -409,7 +409,7 @@
   }
   function closeDD() { root.querySelectorAll('.ms-ddl').forEach((n) => n.remove()); if (R && R.ddClose) { R.ddClose(); R.ddClose = null; } }
   function setSym(sym) { if (sym === S.sym) return; S.sym = sym; forceStockLayers(); loadThresholds(); save(); stopAll(); render(); boot(); }
-  function setTf(tf) { if (tf === S.tf) return; S.tf = tf; save(); q('tfv').textContent = tf; R.token = ++GEN; R.bars = []; R.fp = new Map(); R.liqBars = new Map(); R.cvdBars = null; rebuildChart(); loadCandles(true).then(() => { if (S.on.cvd) loadCvd(); paintAll(); resetView(); }); }
+  function setTf(tf) { if (tf === S.tf) return; S.tf = tf; save(); q('tfv').textContent = tf; R.token = ++GEN; R.bars = []; R.fp = new Map(); R.liqBars = liqBarsOf(R.liqs); R.cvdBars = null; rebuildChart(); loadCandles(true).then(() => { if (S.on.cvd) loadCvd(); paintAll(); resetView(); }); }
   function toggleLayer(k) {
     if (K.STOCKS[S.sym] && STOCK_OFF[k]) return; S.on[k] = !S.on[k]; save(); renderLayers(); renderStatus();
     if (k === 'cvd') { rebuildChart(); if (S.on.cvd) loadCvd(); }
@@ -503,6 +503,7 @@
     if (S.on.liq) loadLiqZones();
     loadPositioning();
     startStreams();
+    loadHistory();
     every(tick1s, 1000); every(loadSnapshot, 45000); every(correctLast, 15000); every(() => { if (S.on.cvd) loadCvd(); if (S.on.liq) loadLiqZones(); loadPositioning(); }, 60000);
     every(() => { if (S.on.fp) { renderLayers(); draw(); } paintNetDollar(); }, 4000);
     every(() => { if (S.on.book || S.on.bookp) pollBooks(); }, 3000);
@@ -570,17 +571,35 @@
     if (t.venue === 'binance_spot' && R.cvd && R.cvdBars && R.cvdBars.length && bt <= lastBar) { const last = R.cvdBars[R.cvdBars.length - 1]; if (bt >= last.time) { const v = (t.side === 'buy' ? 1 : -1) * t.usd / 1e6; if (bt > last.time) R.cvdBars.push({ time: bt, open: last.close, high: last.close, low: last.close, close: last.close }); const b = R.cvdBars[R.cvdBars.length - 1]; b.close += v; b.high = Math.max(b.high, b.close); b.low = Math.min(b.low, b.close); R.cvd.update(b); } }
     if (!R.src.crypto && R.cvd) cvdFromLive();
   }
+  // collector history (server/integrations/hub-collector.mjs, BTC/ETH/SOL): Big Tape prints up to 3 days and realized
+  // liquidations per UTC day (the candle window, ≤ 7 days), merged in front of what the live streams collected so far
+  async function loadHistory() {
+    if (!R || !R.src.crypto) return; const my = R.token, base = R.src.base;
+    const [tape, liq] = await Promise.all([M.tapeHistory ? M.tapeHistory(base) : null, M.liqHistory ? M.liqHistory(base, 7) : null]);
+    if (!R || my !== R.token) return;
+    if (tape && tape.length) {
+      const first = R.trades.length ? R.trades[0].ts : Infinity;
+      R.trades = tape.filter((t) => t.ts < first).slice(-5000).concat(R.trades); R.tapeSeeded = true;
+      const m = q('tapes'); if (m) m.textContent = T.since3d; paintTape(); if (S.on.tape) draw();
+    }
+    if (liq && liq.length) {
+      const first = R.liqs.length ? R.liqs[0].ts : Infinity;
+      R.liqs = liq.filter((l) => l.ts < first).concat(R.liqs).slice(-30000); R.liqBars = liqBarsOf(R.liqs); paintLiqVol(); if (S.on.liqb) draw();
+    }
+  }
+  function liqBarsOf(rows) { const tfSec = K.TF_SEC[S.tf], m = new Map(); (rows || []).forEach((l) => { const bt = Math.floor(l.ts / 1000 / tfSec) * tfSec, v = m.get(bt) || { long: 0, short: 0 }; v[l.side] += l.usd; m.set(bt, v); }); return m; }
   function onLiq(l) {
     if (!R) return; const tfSec = K.TF_SEC[S.tf], bt = Math.floor(l.ts / 1000 / tfSec) * tfSec;
-    R.liqs.push(l); if (R.liqs.length > 4000) R.liqs.splice(0, 500);
+    R.liqs.push(l); if (R.liqs.length > 32000) R.liqs.splice(0, 2000);
     const v = R.liqBars.get(bt) || { long: 0, short: 0 }; v[l.side] += l.usd; R.liqBars.set(bt, v); paintLiqVol();
   }
   async function loadSnapshot() {
     if (!R) return; const src = R.src, my = R.token;
     if (!src.opt) { R.snap = null; banner(T.tradfiNa.replace('{s}', S.sym).replace('{p}', src.proxy)); paintSnapshot(); return; }
     try {
-      const o = await M.options(src.opt); if (!R || my !== R.token) return;
-      const s = SC.gexSnapshot(o.rows, o.spot, Date.now()); if (!s) throw Object.assign(new Error('empty'), { status: 404 });
+      let s = M.serverGex ? await M.serverGex(src.opt) : null; if (!R || my !== R.token) return;
+      if (!s) { const o = await M.options(src.opt); if (!R || my !== R.token) return; s = SC.gexSnapshot(o.rows, o.spot, Date.now()); }
+      if (!s) throw Object.assign(new Error('empty'), { status: 404 });
       R.snap = s; R.snapAt = Date.now(); banner(null); recordHistory(s); computeRatio(); paintSnapshot();
     } catch (e) {
       if (!R) return; const st = e.status;
@@ -641,10 +660,13 @@
     const cut = Date.now() - 30 * 86400000; while (arr.length && (arr[0][0] < cut || arr.length > 1500)) arr.shift();
     ctx.store.set(histKey(), arr); if (S.showwh) paintGexHistory();
   }
+  // server rows first, local rows fill gaps (≥ 60 s apart from any server row)
+  function mergeSnaps(a, b) { const out = (a || []).slice(); if (b && b.length) { const ts = out.map((r) => r[0]); b.forEach((r) => { if (!ts.some((t) => Math.abs(t - r[0]) < 60000)) out.push(r); }); } return out.sort((x, y) => x[0] - y[0]); }
   function paintGexHistory() {
     if (!R || !R.chart) return; const box = q('wh');
     if (!S.showwh) { box.hidden = true; ['cw', 'pw', 'flip'].forEach((k) => R.wh[k].setData([])); return; }
-    const since = Date.now() - S.whdays * 86400000, snaps = ctx.store.get(histKey(), []).filter((s) => s[0] >= since);
+    const since = Date.now() - S.whdays * 86400000, snaps = mergeSnaps(R.srvHist, ctx.store.get(histKey(), [])).filter((s) => s[0] >= since);
+    if (R.src.opt && M.gexHistory && (!R.srvHistAt || Date.now() - R.srvHistAt > 300000 || (R.srvHistDays || 0) < S.whdays)) { const my = R.token, days = S.whdays; R.srvHistAt = Date.now(); R.srvHistDays = days; M.gexHistory(R.src.opt, days).then((rows) => { if (R && my === R.token && rows.length) { R.srvHist = rows; paintGexHistory(); } }).catch(() => {}); }
     box.hidden = false;
     if (snaps.length < 2) { box.innerHTML = `<p class="ms-empty">${esc(T.recStart)}</p>`; ['cw', 'pw', 'flip'].forEach((k) => R.wh[k].setData([])); return; }
     const ev = K.wallHistory(snaps).slice(-80).reverse(), d0 = new Date(snaps[0][0]);
@@ -730,8 +752,8 @@
     const fp = p.funding != null ? K.fundingPos(p.funding) : null, rp = p.retail != null ? K.lsPos(p.retail) : null, wp = p.whale != null ? K.lsPos(p.whale) : null, gv = p.fng ? p.fng.value : null;
     box.innerHTML = cell(T.funding, fp, p.funding != null ? (p.funding * 100).toFixed(3) + '%' : '—', side(fp), by(p.fundingBy))
       + cell(T.retail, rp, p.retail != null ? p.retail.toFixed(2) : '—', side(rp), by(p.retailBy)) + cell(T.whale, wp, p.whale != null ? p.whale.toFixed(2) : '—', side(wp), by(p.whaleBy))
-      + cell(T.cot, null, '—', T.cotNa) + cell(T.fng, gv != null ? gv / 100 : null, gv != null ? String(gv) : '—', p.fng ? String(p.fng.cls).replace('Extreme ', 'x') : '');
-    const v = K.regimeVerdict({ funding: p.funding, retail: p.retail, whale: p.whale, cotLean: null, fng: gv }); const vb = q('verdict');
+      + (p.cot ? cell(T.cot, p.cot.index / 100, String(Math.round(p.cot.index)), (T.cotSt[p.cot.state] || p.cot.state) + ' · z ' + p.cot.z, `CFTC ${p.cot.date} · net ${p.cot.net}`) : cell(T.cot, null, '—', T.cotNa)) + cell(T.fng, gv != null ? gv / 100 : null, gv != null ? String(gv) : '—', p.fng ? String(p.fng.cls).replace('Extreme ', 'x') : '');
+    const v = K.regimeVerdict({ funding: p.funding, retail: p.retail, whale: p.whale, cotLean: p.cot ? p.cot.lean : null, fng: gv }); const vb = q('verdict');
     vb.textContent = v.k === 'long' ? T.cLong : v.k === 'short' ? T.cShort : `${T.crowdMixed} (${v.text})`; vb.className = 'ms-verdict is-' + (v.k === 'mixed' ? 'grey' : 'amber');
   }
   function paintNetDollar() {

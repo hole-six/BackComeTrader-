@@ -433,7 +433,7 @@
     const emit = (venue, side, px, sz, ts) => { const h = H(venue); h.last_received_at = Date.now(); h.last_exchange_at = ts; if (px > 0 && sz > 0) onTrade({ ts, venue, side, px, sz, usd: px * sz }); };
     const want = (v) => spec.venues.includes(v);
     const track = (v, s) => { socks.push(s); H(v).sock = s; };
-    if (want('binance_perp')) track('binance_perp', Sock(`wss://fstream.binance.com/ws/${lo}@aggTrade`, { onMsg: (m) => { if (m.e === 'aggTrade') emit('binance_perp', m.m ? 'sell' : 'buy', +m.p, +m.q, m.T); } }));
+    if (want('binance_perp')) track('binance_perp', Sock(`wss://fstream.binance.com/market/ws/${lo}@aggTrade`, { onMsg: (m) => { if (m.e === 'aggTrade') emit('binance_perp', m.m ? 'sell' : 'buy', +m.p, +m.q, m.T); } }));
     if (want('binance_spot')) track('binance_spot', Sock(`wss://stream.binance.com:9443/ws/${lo}@aggTrade`, { onMsg: (m) => { if (m.e === 'aggTrade') emit('binance_spot', m.m ? 'sell' : 'buy', +m.p, +m.q, m.T); } }));
     if (want('bybit')) track('bybit', Sock('wss://stream.bybit.com/v5/public/linear', { ping: { op: 'ping' }, pingMs: 20000, onOpen: (ws) => ws.send(JSON.stringify({ op: 'subscribe', args: ['publicTrade.' + b + 'USDT'] })), onMsg: (m) => { if (m.topic && m.topic.indexOf('publicTrade') === 0 && Array.isArray(m.data)) m.data.forEach((t) => emit('bybit', t.S === 'Buy' ? 'buy' : 'sell', +t.p, +t.v, t.T)); } }));
     if (want('okx')) track('okx', Sock('wss://ws.okx.com:8443/ws/v5/public', { ping: 'ping', onOpen: (ws) => ws.send(JSON.stringify({ op: 'subscribe', args: [{ channel: 'trades', instId: b + '-USDT-SWAP' }] })), onMsg: (m) => { if (m.arg && m.arg.channel === 'trades' && Array.isArray(m.data)) m.data.forEach((t) => emit('okx', t.side, +t.px, +t.sz * (OKX_CT[b] || 1), +t.ts)); } }));
@@ -448,7 +448,7 @@
   function liquidations(spec, onLiq) {
     const b = spec.base, lo = (b + 'usdt').toLowerCase(), socks = [];
     const emit = (venue, side, px, sz, ts) => { if (px > 0 && sz > 0) onLiq({ ts, venue, side, px, sz, usd: px * sz }); };
-    socks.push(Sock(`wss://fstream.binance.com/ws/${lo}@forceOrder`, { onMsg: (m) => { const o = m.o; if (o) emit('binance', o.S === 'SELL' ? 'long' : 'short', +(o.ap || o.p), +(o.z || o.q), o.T); } }));
+    socks.push(Sock(`wss://fstream.binance.com/market/ws/${lo}@forceOrder`, { onMsg: (m) => { const o = m.o; if (o) emit('binance', o.S === 'SELL' ? 'long' : 'short', +(o.ap || o.p), +(o.z || o.q), o.T); } }));
     socks.push(Sock('wss://stream.bybit.com/v5/public/linear', { ping: { op: 'ping' }, pingMs: 20000, onOpen: (ws) => ws.send(JSON.stringify({ op: 'subscribe', args: ['allLiquidation.' + b + 'USDT'] })), onMsg: (m) => { if (m.topic && m.topic.indexOf('allLiquidation') === 0 && Array.isArray(m.data)) m.data.forEach((t) => emit('bybit', t.S === 'Buy' ? 'long' : 'short', +t.p, +t.v, t.T)); } }));
     socks.push(Sock('wss://ws.okx.com:8443/ws/v5/public', { ping: 'ping', onOpen: (ws) => ws.send(JSON.stringify({ op: 'subscribe', args: [{ channel: 'liquidation-orders', instType: 'SWAP' }] })), onMsg: (m) => { if (m.arg && m.arg.channel === 'liquidation-orders' && Array.isArray(m.data)) m.data.forEach((d) => { if (d.instId !== b + '-USDT-SWAP') return; (d.details || []).forEach((x) => emit('okx', x.side === 'sell' ? 'long' : 'short', +x.bkPx, +x.sz * (OKX_CT[b] || 1), +x.ts)); }); } }));
     return { close: () => socks.forEach((s) => s.close()) };
@@ -471,12 +471,48 @@
   }
 
   // ---------- positioning, funding, OI, F&G ----------
+  // ---------- our server's static JSON (/data/hub/*: server/integrations/hub-market.mjs + hub-collector.mjs) ----------
+  // Same origin, no token bucket. Missing (404), unreachable, or older than maxAgeMs (by its "u"/"ts" field) → null, and
+  // every caller keeps its client-side path, so the page works the same with or without the data server.
+  const SRV = new Map();
+  function fresh(j, maxAgeMs) { if (!j || !maxAgeMs || Array.isArray(j)) return j; const u = j.u || j.ts; return u && Date.now() - u <= maxAgeMs ? j : null; }
+  function srv(path, maxAgeMs, ttl) {
+    let hit = SRV.get(path);
+    if (!hit || Date.now() - hit.at >= (ttl || 30000)) {
+      hit = { at: Date.now(), p: fetch('/data/hub/' + path, { headers: { accept: 'application/json' } }).then((r) => (r.ok ? r.json() : null)).catch(() => null) };
+      SRV.set(path, hit); if (SRV.size > 200) SRV.delete(SRV.keys().next().value);
+    }
+    return hit.p.then((j) => fresh(j, maxAgeMs));
+  }
+  const dayKey = (ms) => new Date(ms).toISOString().slice(0, 10);
+  const lastDays = (n) => Array.from({ length: n }, (_, i) => dayKey(Date.now() - (n - 1 - i) * 86400000));
+  // collector history (BTC/ETH/SOL): large taker prints (≥ $10k, up to 3 days) and realized liquidations per UTC day
+  async function tapeHistory(base) { const j = await srv('tape/' + String(base).toLowerCase() + '/recent.json', 15 * 60000, 60000); return j && Array.isArray(j.rows) ? j.rows : null; }
+  async function liqHistory(base, days) {
+    const files = await Promise.all(lastDays(Math.max(1, Math.min(30, days || 1))).map((d, i, a) => srv('liq/' + String(base).toLowerCase() + '/' + d + '.json', 0, i === a.length - 1 ? 60000 : 3600000)));
+    const out = []; let any = false; files.forEach((f) => { if (f && Array.isArray(f.rows)) { any = true; f.rows.forEach((r) => out.push(r)); } });
+    return any ? out : null;
+  }
+  // options snapshot computed by the server with the same BCHubSigCore.gexSnapshot (Deribit; BTC/ETH/SOL), ≤ 6 min old
+  const serverGex = (base) => srv('gex/' + String(base).toLowerCase() + '/today.json', 6 * 60000, 60000);
+  // GEX history rows [ts, spot, flip, maxPain, netGex, top12] for the last `days` UTC days (server archive, 30 days)
+  async function gexHistory(base, days) {
+    const files = await Promise.all(lastDays(Math.max(1, Math.min(31, (days || 1) + 1))).map((d, i, a) => srv('gex/' + String(base).toLowerCase() + '/' + d + '.json', 0, i === a.length - 1 ? 120000 : 3600000)));
+    const out = []; files.forEach((f) => { if (Array.isArray(f)) f.forEach((r) => out.push(r)); }); return out;
+  }
+  // CFTC Commitments of Traders (weekly) per asset key (crypto base or Hyperliquid HIP-3 coin)
+  const COT_OF = { BTC: 'BTC', ETH: 'ETH', SOL: 'SOL', 'xyz:GOLD': 'GOLD', 'xyz:SILVER': 'SILVER', 'xyz:CL': 'WTI', 'xyz:SP500': 'SP500', 'xyz:XYZ100': 'US100', 'xyz:JP225': 'JP225' };
+  async function cot(key) { const s = COT_OF[key]; if (!s) return null; const c = await srv('positioning/cot/' + s + '.json', 21 * 86400000, 3600000); return c ? { z: c.z, net: c.net, index: c.index, state: c.state, lean: c.lean, date: c.date } : null; }
+
   const num = (v) => (v == null || v === '' || !isFinite(+v) ? null : +v);
   const avg = (a) => { const v = a.filter((x) => x != null); return v.length ? v.reduce((s, x) => s + x, 0) / v.length : null; };
   async function fng() { const j = await getJSON('https://api.alternative.me/fng/?limit=1', { ttl: 600000 }); const d = j && j.data && j.data[0]; return d ? { value: +d.value, cls: d.value_classification } : null; }
   async function positioning(base, hlCoin) {
-    const sym = base + 'USDT', o = { retailBy: {}, fundingBy: {}, whaleBy: {} }, tradfi = /^xyz:/.test(hlCoin || '');
-    const jobs = [fng().then((f) => { o.fng = f; })];
+    const sym = base + 'USDT', o = { retailBy: {}, fundingBy: {}, whaleBy: {} }, tradfi = /^xyz:/.test(hlCoin || ''), key = tradfi ? hlCoin : base;
+    // server grid (60 s, same venues and averaging) first; it also carries the CFTC COT reading
+    const grid = await srv('positioning/grid.json', 180000, 30000);
+    if (grid && grid.rows && grid.rows[key]) return Object.assign({ src: 'server' }, grid.rows[key]);
+    const jobs = [fng().then((f) => { o.fng = f; }), cot(key).then((c) => { o.cot = c; })];
     if (!tradfi) jobs.push(
       getJSON(`${FAPI}/futures/data/globalLongShortAccountRatio?symbol=${sym}&period=1h&limit=1`, { ttl: 60000 }).then((j) => { o.retailBy.binance = num(j[0] && j[0].longShortRatio); }),
       getJSON(`https://api.bybit.com/v5/market/account-ratio?category=linear&symbol=${sym}&period=1h&limit=1`, { ttl: 60000 }).then((j) => { const r = j.result && j.result.list && j.result.list[0]; if (r && +r.sellRatio) o.retailBy.bybit = +r.buyRatio / +r.sellRatio; }),
@@ -517,7 +553,7 @@
   async function spotTickers() { return getJSON(`${SPOT}/ticker/24hr?type=MINI`, { ttl: 600000, timeout: 20000 }); }
   async function binanceKlines(sym, iv, limit) { const rows = await getJSON(`${SPOT}/klines?symbol=${sym}&interval=${iv}&limit=${limit}`, { ttl: 900000 }); return rows.map((k) => ({ time: k[0] / 1000, open: +k[1], high: +k[2], low: +k[3], close: +k[4], volume: +k[5] })); }
 
-  window.BCHubMarket = { getJSON, hlPost, Sock, trades, liquidations, book, fng, positioning, oiRows, options, spotTickers, binanceKlines, OKX_CT, sockets: SOCKS };
+  window.BCHubMarket = { getJSON, hlPost, Sock, trades, liquidations, book, fng, positioning, oiRows, options, spotTickers, binanceKlines, OKX_CT, sockets: SOCKS, srv, tapeHistory, liqHistory, serverGex, gexHistory, cot };
 })();
 
 /* ======================================================================================================================
@@ -534,11 +570,11 @@
     vi: {
       back: 'Về bảng tín hiệu', note: 'Lưu ý', fund: 'Phân tích cơ bản', chart: 'Mở biểu đồ', add: 'Thêm', addSym: 'Thêm vào danh sách', manage: 'Quản lý danh sách',
       mtf: 'Trạng thái đa khung', taker: 'Lệnh taker lớn', macro: 'Trạng thái vĩ mô', liq: 'Áp lực thanh lý', pos: 'Vị thế đám đông', opt: 'Vị thế quyền chọn', news: 'Tin liên quan',
-      strongDown: 'giảm mạnh', strongUp: 'tăng mạnh', orders: 'lệnh', since: 'từ lúc mở trang', noTrades: 'Chưa có lệnh nào ≥ ngưỡng', bigTape: 'Xem Big Tape trong Market Structure →',
+      strongDown: 'giảm mạnh', strongUp: 'tăng mạnh', orders: 'lệnh', since: 'từ lúc mở trang', since24: '24 giờ qua (máy chủ) + trực tiếp', noTrades: 'Chưa có lệnh nào ≥ ngưỡng', bigTape: 'Xem Big Tape trong Market Structure →',
       macroLink: 'Xem bảng vĩ mô →', liqLong: 'Long (dưới giá)', liqShort: 'Short (trên giá)', heavier: 'nặng hơn', liqNone: 'Chưa có dữ liệu vị thế phái sinh cho mã này', liqErr: 'Không tải được dữ liệu thanh lý',
       crowd: 'Đám đông L/S', whale: 'Cá voi L/S', cot: 'COT', fng: 'Sợ hãi/Tham lam', long: 'long', short: 'short', balanced: 'cân bằng', cLong: 'ngược đám đông: LONG', cShort: 'ngược đám đông: SHORT', neutral: 'trung tính',
       posLink: 'Định vị chi tiết trong Market Structure →', netGex: 'Net GEX', flip: 'Gamma flip', maxPain: 'Max Pain', res: 'Kháng cự (call)', sup: 'Hỗ trợ (put)', above: 'giá trên', below: 'giá dưới',
-      optLink: 'Mở Market Structure →', optNone: 'Chưa có dữ liệu quyền chọn công khai cho mã này', serverNeeded: 'cần máy chủ dữ liệu',
+      optLink: 'Mở Market Structure →', optNone: 'Chưa có dữ liệu quyền chọn công khai cho mã này', serverNeeded: 'cần máy chủ dữ liệu', cotSt: { crowded_long: 'đầu cơ long cực độ', crowded_short: 'đầu cơ short cực độ', net_long: 'đầu cơ net long', net_short: 'đầu cơ net short' }, cotIdx: 'chỉ số 52 tuần', noNews: 'Chưa có tin mới cho mã này',
       newsNone: 'Nguồn tin theo mã cần máy chủ tổng hợp RSS của BackComTrader.', newsMore: 'Tìm thêm tin trong tab News →', newsErr: 'Lỗi tải tin',
       openTab: 'Lệnh đang mở', histTab: 'Lịch sử tín hiệu', side: 'Chiều', entry: 'Vào lệnh', price: 'Giá', stop: 'Dừng lỗ', pnlPct: 'Lãi/lỗ %', pnlR: 'Lãi/lỗ R', opened: 'Mở lúc', closed: 'Đóng lúc', exit: 'Thoát', hold: 'Nắm giữ',
       noOpen: 'Không có lệnh đang mở', noHist: 'Chưa có lịch sử tín hiệu', more: 'Xem thêm', collapse: 'Thu gọn', loading: 'Đang tải…', retry: 'Không tải được nến, thử lại sau 3 giây…',
@@ -555,11 +591,11 @@
     en: {
       back: 'Back to the signal board', note: 'Read me', fund: 'Fundamentals', chart: 'Open chart', add: 'Add', addSym: 'Add to watchlist', manage: 'Manage watchlist',
       mtf: 'Multi-timeframe state', taker: 'Large taker trades', macro: 'Macro state', liq: 'Liquidation pressure', pos: 'Crowd positioning', opt: 'Options positioning', news: 'Related news',
-      strongDown: 'strong down', strongUp: 'strong up', orders: 'trades', since: 'since page open', noTrades: 'No trades at or above the threshold yet', bigTape: 'Open Big Tape in Market Structure →',
+      strongDown: 'strong down', strongUp: 'strong up', orders: 'trades', since: 'since page open', since24: 'last 24 h (server) + live', noTrades: 'No trades at or above the threshold yet', bigTape: 'Open Big Tape in Market Structure →',
       macroLink: 'Open the macro board →', liqLong: 'Long (below price)', liqShort: 'Short (above price)', heavier: 'heavier', liqNone: 'No derivatives positioning data for this symbol', liqErr: 'Could not load liquidation data',
       crowd: 'Crowd L/S', whale: 'Whale L/S', cot: 'COT', fng: 'Fear/Greed', long: 'long', short: 'short', balanced: 'balanced', cLong: 'contrarian LONG', cShort: 'contrarian SHORT', neutral: 'neutral',
       posLink: 'Full positioning in Market Structure →', netGex: 'Net GEX', flip: 'Gamma flip', maxPain: 'Max Pain', res: 'Resistance (call)', sup: 'Support (put)', above: 'price above', below: 'price below',
-      optLink: 'Open Market Structure →', optNone: 'No public options data for this symbol', serverNeeded: 'needs the data server',
+      optLink: 'Open Market Structure →', optNone: 'No public options data for this symbol', serverNeeded: 'needs the data server', cotSt: { crowded_long: 'specs crowded long', crowded_short: 'specs crowded short', net_long: 'specs net long', net_short: 'specs net short' }, cotIdx: '52-week index', noNews: 'No recent headlines for this symbol',
       newsNone: 'Per-symbol news needs the BackComTrader RSS server.', newsMore: 'Search more news in the News tab →', newsErr: 'Error loading news',
       openTab: 'Open signal', histTab: 'Signal history', side: 'Side', entry: 'Entry', price: 'Price', stop: 'Stop', pnlPct: 'PnL %', pnlR: 'PnL R', opened: 'Opened', closed: 'Closed', exit: 'Exit', hold: 'Hold',
       noOpen: 'No open signal', noHist: 'No signal history yet', more: 'Show more', collapse: 'Collapse', loading: 'Loading…', retry: 'Could not load candles, retrying in 3 s…',
@@ -641,6 +677,11 @@
   function loadMacro() {
     const hour = Math.floor(Date.now() / 3600000);
     if (MACRO && MACRO.hour === hour) return MACRO.p;
+    const p = M.srv('macro/state.json', 2 * 3600000).then((j) => (j && j.state ? { state: j.state, confidence: j.confidence, src: 'server' } : clientMacro()));
+    MACRO = { hour, p }; p.catch(() => { MACRO = null; });
+    return p;
+  }
+  function clientMacro() {
     const D = window.BCChartData;
     const code = (id) => D.getBars(id, '1d', { limit: 300 }).then((b) => C.regimeCode(b)).catch(() => 0);
     const p = Promise.all([code('US500'), code('BTCUSDT'), code('XAUUSD'), code('EURUSD'), M.fng().catch(() => null)]).then(([spx, btc, gold, eur, f]) => {
@@ -648,7 +689,6 @@
       const votes = [v(spx, 1), v(btc, 1), v(gold, -1), v(eur, 1), f ? (f.value >= 55 ? 1 : f.value <= 45 ? -1 : 0) : 0];
       return C.macroRegime(votes);
     });
-    MACRO = { hour, p }; p.catch(() => { MACRO = null; });
     return p;
   }
 
@@ -748,7 +788,7 @@
       <svg class="sig-gauge" viewBox="0 0 200 112" aria-hidden="true">${[0, 1, 2, 3, 4].map((z) => { const a0 = Math.PI * (1 - z / 5), a1 = Math.PI * (1 - (z + 1) / 5); const p = (a) => `${(100 + 80 * Math.cos(a)).toFixed(2)},${(100 - 80 * Math.sin(a)).toFixed(2)}`; return `<path class="sig-arc z${z}" d="M${p(a0)} A80 80 0 0 1 ${p(a1)}"/>`; }).join('')}<g class="sig-needle" data-k="needle" transform="rotate(0 100 100)"><path d="M97 100 L100 30 L103 100 Z"/><circle cx="100" cy="100" r="6"/></g><text x="22" y="111">${esc(T.strongDown)}</text><text x="178" y="111" text-anchor="end">${esc(T.strongUp)}</text></svg></div></section>
     <section class="sig-sec" data-sec="whale"><h3>${esc(T.taker)} <i class="sig-cnt" data-k="wcnt">—</i></h3>
       <label class="sig-thr"><span data-k="wthr">≥ ${C.whaleLabel(whale.thr)}</span><input type="range" min="0" max="${opts}" step="1" value="${whale.thr}" data-k="wrange" aria-label="${esc(T.taker)}"></label>
-      <div class="sig-wrows" data-k="wrows"><p class="sig-empty">${esc(T.noTrades)}</p></div><p class="sig-meta">${esc(T.since)}</p>
+      <div class="sig-wrows" data-k="wrows"><p class="sig-empty">${esc(T.noTrades)}</p></div><p class="sig-meta" data-k="wsince">${esc(T.since)}</p>
       <button type="button" class="sig-link" data-act="tape">${esc(T.bigTape)}</button></section>
     <section class="sig-sec" data-sec="macro"><h3>${esc(T.macro)} <i class="sig-badge is-flat" data-k="macro">—</i></h3><button type="button" class="sig-link" data-act="macro">${esc(T.macroLink)}</button></section>
     <section class="sig-sec" data-sec="liq"><h3>${esc(T.liq)} <i class="sig-ratio" data-k="liqR"></i></h3><p class="sig-sum" data-k="liqS">${esc(T.loading)}</p>
@@ -1023,13 +1063,18 @@
     const venues = a.venues || (a.tradfi ? ['hl'] : ['binance_perp', 'binance_spot', 'bybit', 'okx', 'hl', 'coinbase_spot']);
     const sock = M.trades({ base: a.base || a.label, hl: a.hl, venues }, (t) => { if (t.usd >= C.WHALE_STEPS[0]) { whale.list.push(t); if (whale.list.length > 600) whale.list.splice(0, whale.list.length - 600); whale.dirty = true; } });
     offs.push(() => sock.close());
+    if (a.crypto && a.base) M.tapeHistory(a.base).then((rows) => {
+      if (A !== a || !rows || !rows.length) return; const from = Date.now() - 86400000, first = whale.list.length ? whale.list[0].ts : Infinity;
+      const old = rows.filter((t) => t.ts >= from && t.ts < first && t.usd >= C.WHALE_STEPS[0]);
+      whale.list = old.concat(whale.list).slice(-3000); whale.dirty = true; const m = q('wsince'); if (m) m.textContent = T.since24;
+    });
     every(() => { if (whale.dirty) { whale.dirty = false; renderWhale(); } }, 1000);
     loadMacro().then(paintMacro).catch(() => paintMacro(null));
     const liq = () => { if (!a.crypto || !a.base) { liqData = null; q('liqS').textContent = T.liqNone; q('liqR').textContent = ''; redrawLiq(); return; } M.oiRows(a.base).then((rows) => { if (A !== a) return; const m = C.liqModel(rows); liqData = m; paintLiq(); }).catch(() => { if (A === a) { q('liqS').textContent = T.liqErr; } }); };
     liq(); every(liq, 300000);
     const pos = () => M.positioning(a.base || a.label, a.hl).then((p) => { if (A === a) paintPos(p); }).catch(() => {});
     pos(); every(pos, 60000);
-    const opt = () => { if (!a.opt) return paintOpt(null); M.options(a.opt).then((o) => { if (A !== a) return; paintOpt(C.gexSnapshot(o.rows, o.spot, Date.now())); }).catch(() => paintOpt(null)); };
+    const opt = () => { if (!a.opt) return paintOpt(null); M.serverGex(a.opt).then((s) => s || M.options(a.opt).then((o) => C.gexSnapshot(o.rows, o.spot, Date.now()))).then((s) => { if (A === a) paintOpt(s); }).catch(() => paintOpt(null)); };
     opt(); every(opt, 180000);
     const news = () => paintNews(); news(); every(news, 600000);
     let rz = 0; const onR = () => { clearTimeout(rz); rz = setTimeout(redrawLiq, 250); }; addEventListener('resize', onR); offs.push(() => removeEventListener('resize', onR));
@@ -1073,10 +1118,11 @@
     kv.innerHTML = [
       [T.crowd, p.retail != null ? `${p.retail.toFixed(2)} · ${side(p.retail)}` : '—', cls(p.retail, false)],
       [T.whale, p.whale != null ? `${p.whale.toFixed(2)} · ${side(p.whale)}` : '—', cls(p.whale, true)],
-      [T.cot, `— (${T.serverNeeded})`, ''],
+      [T.cot, p.cot ? `${C.fmtNum(p.cot.index, 0)} · ${(T.cotSt && T.cotSt[p.cot.state]) || p.cot.state}` : `— (${T.serverNeeded})`, p.cot ? (p.cot.lean > 0 ? 'is-up' : p.cot.lean < 0 ? 'is-down' : '') : ''],
       [T.fng, fv != null ? `${fv} · ${p.fng.cls}` : '—', fv == null ? '' : fv >= 55 ? 'is-up' : fv <= 45 ? 'is-down' : ''],
     ].map(([k, v, c]) => `<div class="sig-kvr"><span>${esc(k)}</span><b class="${c}">${esc(v)}</b></div>`).join('');
-    const r = C.posLeans({ retail: p.retail, whale: p.whale, cot_lean: null, fng: fv }); const b = q('posB');
+    if (p.cot) { const row = kv.children[2]; if (row) row.title = `CFTC ${p.cot.date} · ${T.cotIdx} ${p.cot.index} · z ${p.cot.z} · net ${C.fmtNum(p.cot.net, 0)}`; }
+    const r = C.posLeans({ retail: p.retail, whale: p.whale, cot_lean: p.cot ? p.cot.lean : null, fng: fv }); const b = q('posB');
     b.textContent = r.verdict === 'long' ? T.cLong : r.verdict === 'short' ? T.cShort : T.neutral; b.className = 'sig-tbadge is-' + (r.verdict === 'long' ? 'up' : r.verdict === 'short' ? 'down' : 'flat');
   }
   function paintOpt(s) {
@@ -1094,11 +1140,25 @@
   }
   function paintNews() {
     const box = q('news'); if (!box) return; const N = ctx.data && ctx.data.news;
-    if (!N || typeof N.forSymbol !== 'function') { box.innerHTML = `<p class="sig-empty">${esc(T.newsNone)}</p>`; return; }
-    Promise.resolve(N.forSymbol(A.label, { limit: 5, lang: ctx.lang })).then((items) => {
-      if (!items || !items.length) { box.innerHTML = `<p class="sig-empty">—</p>`; return; }
+    const src = N && typeof N.forSymbol === 'function' ? N.forSymbol(A.label, { limit: 5, lang: ctx.lang }) : feedFor(A);
+    Promise.resolve(src).then((items) => {
+      if (items === null) { box.innerHTML = `<p class="sig-empty">${esc(T.newsNone)}</p>`; return; }
+      if (!items || !items.length) { box.innerHTML = `<p class="sig-empty">${esc(T.noNews)}</p>`; return; }
       box.innerHTML = items.slice(0, 5).map((n) => { const d = new Date(n.ts || n.time || Date.now()); return `<div class="sig-nrow"><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a><span>${esc(n.source || '')} · ${esc(d.toLocaleString(ctx.lang === 'en' ? 'en-GB' : 'vi-VN', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }))}</span></div>`; }).join('');
     }).catch(() => { box.innerHTML = `<p class="sig-empty">${esc(T.newsErr)}</p>`; });
+  }
+
+  // per-asset headlines from our RSS aggregator (server/integrations/hub-news.mjs): title match on the asset's aliases,
+  // newest first, 7 days. null = the feed file is missing (server not enabled).
+  // \b only around ASCII words (JS \b ignores Vietnamese letters, so Vietnamese aliases use plain substrings)
+  const NEWS_ALIAS = { btc: /\b(bitcoin|btc)\b/i, eth: /\b(ethereum|ether|eth)\b/i, sol: /\b(solana|sol)\b/i, hype: /\bhyperliquid\b|\bhype\b/i,
+    gold: /\bgold\b|giá vàng|\bvàng\b/i, silver: /\bsilver\b|giá bạc/i, wti: /\b(oil|crude|opec|wti|brent)\b|giá dầu|dầu thô/i, sp500: /s&p|wall street|\bstocks?\b|\bdow jones\b|chứng khoán mỹ/i,
+    us100: /nasdaq|\btech stocks?\b|\bnvidia\b|\bmicrosoft\b/i, jp225: /nikkei|\bjapan\b|\bboj\b|\byen\b|nhật bản/i, vn30f1m: /vn-?index|vn30|chứng khoán|cổ phiếu/i };
+  let NEWS = null;
+  function feedFor(a) {
+    if (!NEWS || Date.now() - NEWS.at > 600000) NEWS = { at: Date.now(), p: fetch('/data/news/feed.json', { headers: { accept: 'application/json' } }).then((r) => (r.ok ? r.json() : null)).catch(() => null) };
+    const re = NEWS_ALIAS[a.slug] || (a.base ? new RegExp('\\b' + a.base.replace(/[^A-Za-z0-9]/g, '') + '\\b', 'i') : null);
+    return NEWS.p.then((j) => { if (!j) return null; const from = Date.now() / 1000 - 7 * 86400; return (j.items || []).filter((n) => re && re.test(n.title) && (n.ts > 1e12 ? n.ts / 1000 : n.ts) >= from).sort((x, y) => y.ts - x.ts).slice(0, 5).map((n) => Object.assign({}, n, { ts: n.ts > 1e12 ? n.ts : n.ts * 1000 })); });
   }
 
   // ---------- risk note modal ----------
@@ -1141,12 +1201,18 @@
     bb.addEventListener('scroll', () => SS.set('bc_hub_signal_scroll', bb.scrollTop), { passive: true });
     board.rows.coin = PERPS.map((a) => ({ a, st: null, err: a.server }));
     paintTables(); loadBoard(); loadSpotBoard();
-    const now = Date.now(); later(function tickB() { loadBoard(true); later(tickB, 900000); }, Math.ceil((now + 1) / 900000) * 900000 + 5000 - now);
+    // refresh after each 15-min boundary; the server bundle is rebuilt at boundary + ~20 s
+    const now = Date.now(); later(function tickB() { loadBoard(true); later(tickB, 900000); }, Math.ceil((now + 1) / 900000) * 900000 + 60000 - now);
     later(() => { bb.scrollTop = SS.get('bc_hub_signal_scroll', 0); }, 50);
   }
   async function loadBoard(force) {
     const rows = board.rows.coin; let i = 0;
-    const work = async () => { while (i < rows.length) { const r = rows[i++]; if (r.a.server) continue; try { const d = await loadAsset(r.a, force); r.st = d.st; r.err = false; } catch (e) { r.err = true; if (!board.loaded) later(() => loadBoard(), 6000); } paintTables(); } };
+    // server bundle first (same engine on the same public candles, built every 15 min): instant board; any row it lacks
+    // (missing file, stale row) is computed in the browser as before
+    const bundle = await M.srv('signals/bundle.json', 16 * 60000, force ? 1 : 30000); if (!board) return;
+    rows.forEach((r) => { const st = bundle && bundle.coins && bundle.coins[r.a.slug]; r.srv = !!(st && !st.stale); if (r.srv) { r.st = st; r.err = false; } });
+    if (bundle) paintTables();
+    const work = async () => { while (i < rows.length) { const r = rows[i++]; if (r.a.server || r.srv) continue; try { const d = await loadAsset(r.a, force); r.st = d.st; r.err = false; } catch (e) { r.err = true; if (!board.loaded) later(() => loadBoard(), 6000); } paintTables(); } };
     await Promise.all([work(), work(), work()]); board.loaded = true;
     if (!board.live) {
       board.live = true; const D = window.BCChartData;
@@ -1155,10 +1221,15 @@
   }
   async function loadSpotBoard() {
     try {
-      const tk = await M.spotTickers(); if (!board || A) return;
-      const list = tk.filter((t) => /USDT$/.test(t.symbol) && !/(UP|DOWN|BULL|BEAR)USDT$/.test(t.symbol) && !/^(USDC|FDUSD|TUSD|USDP|DAI|EUR|AEUR|BUSD|USD1|XUSD)USDT$/.test(t.symbol) && +t.lastPrice > 0)
-        .sort((a, b) => +b.quoteVolume - +a.quoteVolume).slice(0, 324);
-      board.rows.spot = list.map((t) => ({ a: spotAsset('s:' + t.symbol.replace(/USDT$/, '').toLowerCase()), px: +t.lastPrice, st: null }));
+      // server spot rows (same engine, D1/W1, hourly) fill every row at once; the browser computes only what is missing
+      const [tk, sp] = await Promise.all([M.spotTickers().catch((e) => e), M.srv('signals/spot.json', 3 * 3600000, 600000)]); if (!board || A) return;
+      const srvSt = (base) => (sp && sp.rows && sp.rows[base]) || null;
+      let list;
+      if (Array.isArray(tk)) list = tk.filter((t) => /USDT$/.test(t.symbol) && !/(UP|DOWN|BULL|BEAR)USDT$/.test(t.symbol) && !/^(USDC|FDUSD|TUSD|USDP|DAI|EUR|AEUR|BUSD|USD1|XUSD)USDT$/.test(t.symbol) && +t.lastPrice > 0)
+        .sort((a, b) => +b.quoteVolume - +a.quoteVolume).slice(0, 324).map((t) => [t.symbol.replace(/USDT$/, ''), +t.lastPrice]);
+      else if (sp && Array.isArray(sp.order)) list = sp.order.map((b) => [b, srvSt(b).p]);
+      else throw tk;
+      board.rows.spot = list.map(([base, px]) => ({ a: spotAsset('s:' + base.toLowerCase()), px, st: srvSt(base) }));
       paintTables(); fillSpotRows();
     } catch (e) { const tb = root.querySelector('[data-tbl="spot"] tbody'); if (tb) tb.innerHTML = `<tr><td colspan="11" class="sig-empty">—</td></tr>`; }
   }

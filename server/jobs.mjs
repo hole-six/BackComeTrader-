@@ -4,10 +4,12 @@
 //   uid_autocheck   every 30 min: ask the partner API whether pending UID links are under our affiliate code and store
 //                   the answer on the link (admins still decide; the answer is shown in the queue).
 //   cleanup         hourly: expire unconfirmed withdraw drafts and stale wallet reviews.
+//   (chart hub data: server/integrations/hub-jobs.mjs, started with the jobs but on its own scheduler)
 // Runs are logged in job_runs; jobs can be disabled from /api/admin/system/jobs (setting system.jobs).
 // Supported brokers (server/lib/supported.mjs): crypto_weekly is crypto-only, so it is not scheduled at all while no crypto
 // venue is offered (default: Exness, XM, Vantage are forex). uid_autocheck and the API sync skip hidden venues.
 import { iso } from './lib/api.mjs';
+import { startHubData } from './integrations/hub-jobs.mjs';
 
 const VN = 7 * 3_600_000;
 
@@ -41,9 +43,10 @@ export class Jobs {
     if (this.timer) return;
     this.timer = setInterval(() => this.tick().catch((e) => this.app.log.error?.('[jobs]', e.message)), 60_000);
     this.timer.unref?.();
+    this.hub = startHubData(this.app); // chart hub /data/hub + /data/news files (own timers, not in job_runs)
   }
 
-  stop() { clearInterval(this.timer); this.timer = null; }
+  stop() { clearInterval(this.timer); this.timer = null; this.hub?.stop(); this.hub = null; }
 
   enabled(key) {
     const s = this.app.settings.get('system.jobs') || {};
