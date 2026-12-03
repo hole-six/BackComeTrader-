@@ -11,6 +11,38 @@
     "en": "BackComTrader is a Forex trading rebate platform owned by its two co-founders, Nam Anh (CEO) and Hà Vi. Per the owner decision of 2026-12-02, BackComTrader currently supports 3 Forex brokers: Exness, XM and Vantage."
   },
   "fields": {
+    "governing_law": {
+      "value": "Vietnamese law",
+      "source": "https://backcomtrader.vn/vi/term-of-service#tos-14-3",
+      "checked": "2026-12-03"
+    },
+    "terms_published": {
+      "value": { "published": true },
+      "source": "https://backcomtrader.vn/vi/term-of-service",
+      "checked": "2026-12-03"
+    },
+    "transparency": {
+      "value": { "public_rate_tables": true },
+      "source": "https://backcomtrader.vn/vi/so-sanh-hoan-phi-cac-san",
+      "checked": "2026-12-03",
+      "note": "Published amounts are indicative maximums by instrument and depend on the broker and account conditions."
+    },
+    "languages": {
+      "value": ["vi", "en"],
+      "source": "https://backcomtrader.vn/en",
+      "checked": "2026-12-03"
+    },
+    "payout_methods": {
+      "value": ["BackComTrader Wallet", "Broker trading account"],
+      "source": "https://backcomtrader.vn/vi/term-of-service#tos-6-1",
+      "checked": "2026-12-03",
+      "note": "The payout method and timing depend on the broker."
+    },
+    "withdrawal_terms": {
+      "value": "The app displays the minimum withdrawal, transfer fee and available methods before confirmation.",
+      "source": "https://backcomtrader.vn/vi/term-of-service#tos-6-3",
+      "checked": "2026-12-03"
+    },
     "supported_brokers": {
       "value": [
         "Exness",

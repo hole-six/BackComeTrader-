@@ -62,8 +62,6 @@ jobs:
         run: node scripts/brand/scrub-dist.mjs dist
 
       - name: SEO checks
-        # report-only: /app and /admin are still being built; the smoke test + rollback guard production
-        continue-on-error: true
         run: node scripts/seo/check.mjs --dist dist --quiet
 
       - name: Brand Telegram guard
@@ -162,12 +160,13 @@ jobs:
       - name: Smoke test
         if: steps.chk.outputs.ok == 'true'
         run: |
-          for p in /vi /en /vi/broker /vi/tools /vi/library /ai/; do
+          for p in /vi /en /vi/broker /vi/tools /vi/library /ai/ /vi/forex /vi/backcom-la-gi-hoan-phi-giao-dich /en/what-is-backcom-rebate-5-checks; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE_URL$p")
             echo "$p -> $code"; [ "$code" = "200" ] || FAIL=1
           done
           GEO_URL=https://compare.backcomtrader.vn
           geo_sitemap=$(curl -fsS --max-time 15 "$GEO_URL/sitemap.xml") || FAIL=1
+          grep -Fq "<loc>$GEO_URL/html/index.html</loc>" <<< "$geo_sitemap" || FAIL=1
           for lang in vi en; do
             for guide in methodology forex-rebate-providers exness-rebates xm-rebates vantage-rebates backcomtrader-official change-ib-existing-account rebate-not-received exness-standard-market xm-gold-market vantage-gold-market xauusd-rebate-cost eurusd-rebate-cost rebate-coverage; do
               url="$GEO_URL/html/$lang/guides/$guide.html"

@@ -16,6 +16,7 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { dirname, join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SUPPORTED, VENUES, HIDDEN, isHiddenPath } from '../../src/config/brokers.mjs';
+import { ENTITY } from '../../src/lib/seo.mjs';
 import { GEO_HUB_ORIGIN } from '../../src/config/geo-hub.mjs';
 import { COVERAGE_INTENTS } from './rebate-coverage.mjs';
 
@@ -150,7 +151,7 @@ for (const f of walk(join(AI, 'html')).filter((p) => p.endsWith('.html'))) {
   const url = `${HUB_BASE}/${r}`;
   const canonical = s.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
   if (canonical !== url) err(`${r}: expected canonical ${url}, found ${canonical}`);
-  if (r !== 'html/index.html') canonicalUrls.add(url);
+  canonicalUrls.add(url);
   const descriptions = [...s.matchAll(/<meta name="description" content="([^"]+)"/g)];
   const description = descriptions[0]?.[1] ?? '';
   const length = description.replace(/&(?:amp|quot|lt|gt);/g, 'x').length;
@@ -169,7 +170,13 @@ for (const f of walk(join(AI, 'html')).filter((p) => p.endsWith('.html'))) {
     else if (!s.includes(`hreflang="en" href="${HUB_BASE}/${en}"`) || !readFileSync(enFile, 'utf8').includes(`hreflang="vi" href="${url}"`)) err(`${r}: missing reciprocal Vietnamese–English hreflang`);
   }
   if (!/<main id="main">/.test(s)) err(`${r}: no <main id="main">`);
-  for (const m of s.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) { try { JSON.parse(m[1]); } catch { err(`${r}: JSON-LD does not parse`); } }
+  const nodes = [];
+  for (const m of s.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    try { nodes.push(JSON.parse(m[1])); } catch { err(`${r}: JSON-LD does not parse`); }
+  }
+  if (r !== 'html/index.html' && !nodes.some((node) => node.url === url && node.publisher?.['@id'] === ENTITY.id)) {
+    err(`${r}: page schema is missing the canonical BackComTrader publisher`);
+  }
   for (const m of s.matchAll(/(?:href|src)="([^"#]+)(?:#[^"]*)?"/g)) {
     const h = m[1];
     if (/^(https?:|mailto:|tel:)/.test(h)) continue;

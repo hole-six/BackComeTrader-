@@ -14,7 +14,7 @@
 //                                               rate table that turns into cards on phones
 //   compare (/{vi,en}/so-sanh-hoan-phi-cac-san) centred hero + triptych from the page's own snapshot, matrix panel, rail
 //                                               article, related-tools bento strip at the end
-import { BACKCOM_EXPLAINER, geoComparisonUrl, geoGuideUrl } from '../../config/geo-hub.mjs';
+import { BACKCOM_EXPLAINER, geoComparisonUrl, geoGuideUrl, geoHubIndex } from '../../config/geo-hub.mjs';
 
 export default async () => [];
 
@@ -341,6 +341,7 @@ export function compareV3(body, { lang, rows, brokers, licOf }) {
   b = b.replace(/<img class="bct-guide-shot"[^>]*>/g, '');
   // the article below the matrix is section 02 of the page
   b = b.replace(/<div class="bct-below ([^"]*)">/, (m, c) => `<div class="bct-below ${c} bkv-rail">`);
-  b = b.replace(/(<section class="bct-guide">)/, `$1${kicker(2, lang === 'vi' ? 'Hướng dẫn' : 'Guide')}`);
+  const research = lang === 'vi' ? 'Xem phương pháp, nguồn và bảng đối chiếu các sàn Forex' : 'See the methodology, sources and Forex broker comparisons';
+  b = b.replace(/(<section class="bct-guide">)/, `$1${kicker(2, lang === 'vi' ? 'Hướng dẫn' : 'Guide')}<p><a class="v3-link" href="${geoHubIndex(lang)}">${research}</a></p>`);
   return b;
 }

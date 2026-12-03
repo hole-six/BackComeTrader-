@@ -68,7 +68,7 @@ export function gridCard(blog, p, cls = '', noCat = false, filterable = false) {
 function featCard(blog, p, pill) {
   const s = S[blog.lang];
   return `<a href="/${blog.lang}/${esc(p.slug)}" class="bcb-feat bc-spot">
-<span class="bcb-feat-img"><img ${coverAttrs(p, '(max-width:639px) calc(100vw - 52px), (max-width:1023px) calc(100vw - 72px), (max-width:1439px) 54vw, 760px')} alt="${esc(p.coverAlt || p.title)}" width="1920" height="1080" loading="eager" fetchpriority="high" decoding="async"></span>
+<span class="bcb-feat-img"><img ${coverAttrs(p, '(max-width:639px) calc(100vw - 52px), (max-width:1023px) calc(100vw - 72px), (max-width:1439px) 54vw, 760px')} alt="${esc(p.coverAlt || p.title)}" width="1920" height="1080" loading="lazy" decoding="async"></span>
 <span class="bcb-feat-body"><span class="bcb-feat-meta"><span class="bcb-pill">${t2h(pill)}</span><span>${fmtDot(p.published)}</span><span aria-hidden="true">•</span><span>${p.listMinutes} ${esc(s.minRead)}</span></span>
 <h3 class="bcb-feat-title">${t2h(p.title)}</h3>
 <p class="bcb-feat-ex">${t2h(excerptOf(p, 24))}</p>
@@ -127,7 +127,7 @@ function chips(blog, ctx) {
   const market = cats.filter((c) => c.group === 'market');
   const topic = cats.filter((c) => c.group === 'topic');
   const broker = cats.filter((c) => c.group === 'broker');
-  const chip = ({ href, label, n, dot, current, nofollow, data = '' }) => `<a href="${esc(href)}"${current ? ' aria-current="page"' : ''}${nofollow ? ' rel="nofollow"' : ''} class="bcb-chip${current ? ' is-cur' : ''}"${data}>${dot ? `<span aria-hidden="true" class="bcx-dot" style="background:${esc(dot)}"></span>` : ''}${t2h(label)}<span class="bcb-chip-n">${n}</span></a>`;
+  const chip = ({ href, label, n, dot, current, nofollow, data = '' }) => `<a href="${esc(href)}"${current ? ' aria-current="page"' : ''}${nofollow ? ' rel="nofollow"' : ''} class="bcb-chip${current ? ' is-cur' : ''}"${data}>${dot ? `<span aria-hidden="true" class="bcx-dot" style="background:${esc(dot)}"></span>` : ''}${t2h(label)}${n == null ? '' : `<span class="bcb-chip-n">${n}</span>`}</a>`;
   const mp = S[lang].mktParam;
   const inter = (a, b) => blog.catPosts(a).filter((p) => blog.inCat(p, b)).length;
   if (!cur || cur.group === 'broker') {
@@ -180,8 +180,9 @@ function topicsSection(blog, extraTopics) {
 
 // hero backdrop: gold wash + dot field + a low-contrast Muse scene with pointer parallax (blog.js, [data-v3-parallax])
 function scene(main = 'bc-hero-library', a = 'bc-ic-blog', b = 'bc-ic-academy') {
+  const responsive = main === 'bc-hero-library' ? ` srcset="/assets/img/icons3d/bc-hero-library-1024.webp 1024w, ${M3(main, 512)} 1536w" sizes="(max-width: 1023.98px) 92vw, min(640px, 46vw)"` : '';
   return `<div aria-hidden="true" class="bcb-scene" data-v3-parallax><span class="bcb-scene-glow"></span><span class="bcb-scene-dots"></span>
-<img src="${M3(main, 512)}" alt="" width="1536" height="1024" decoding="async" class="bcb-scene-main" data-v3-depth="0.6">
+<img src="${M3(main, 512)}"${responsive} alt="" width="1536" height="1024" fetchpriority="high" decoding="async" class="bcb-scene-main" data-v3-depth="0.6">
 <img src="${M3(a)}" alt="" width="256" height="256" decoding="async" class="bcb-scene-a" data-v3-depth="1.2">
 <img src="${M3(b)}" alt="" width="256" height="256" decoding="async" class="bcb-scene-b" data-v3-depth="1.6"></div>`;
 }

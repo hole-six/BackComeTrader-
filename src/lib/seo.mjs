@@ -43,7 +43,7 @@ export const ENTITY = {
   sameAs: [...SAME_AS], // src/config/brand.mjs SOCIALS: the owner's accounts (docs/DECISIONS.md "Socials")
   description: {
     vi: 'BackComTrader là nền tảng hoàn phí giao dịch (rebate) cho trader. Trader mở tài khoản sàn qua mã đối tác của BackComTrader và được hoàn lại một phần hoa hồng IB mà sàn trả cho đối tác.',
-    en: 'BackComTrader is a trading rebate service. Traders open a broker or exchange account under the BackComTrader partner code and receive part of the IB commission back.',
+    en: 'BackComTrader is a Forex rebate service. Eligible traders receive part of the introducing broker (IB) commission on trades made through a supported broker account.',
   },
   nonCustodial: {
     vi: 'BackComTrader không giữ tiền, không nhận lệnh và không quản lý tài khoản của khách.',
@@ -137,7 +137,7 @@ export function metaEntries(o = {}) {
   E.push({ key: 'canonical', html: `<link rel="canonical" href="${esc(url)}">` });
   for (const [l, h] of Object.entries(alts)) E.push({ key: `hreflang:${l}`, html: `<link rel="alternate" hreflang="${l}" href="${esc(abs(h))}">` });
   m('robots', robots, 'name');
-  if (o.markdownTwin !== false && !/noindex/.test(robots)) E.push({ key: 'markdown', html: `<link rel="alternate" type="text/markdown" href="${esc(abs(twinPath(o.url || `/${lang}`)))}" title="Markdown">` });
+  if (o.markdownTwin !== false && !/noindex/.test(robots) && !isPaginated(o.url)) E.push({ key: 'markdown', html: `<link rel="alternate" type="text/markdown" href="${esc(abs(twinPath(o.url || `/${lang}`)))}" title="Markdown">` });
   m('og:type', type); m('og:site_name', o.siteName || ENTITY.name); m('og:locale', OG_LOCALE[lang]);
   for (const l of LANGS) if (l !== lang && alts[l]) m('og:locale:alternate', OG_LOCALE[l]);
   m('og:url', url); m('og:title', title); m('og:description', desc);
@@ -198,6 +198,8 @@ export function applySeo(html, page) {
 }
 
 /** '/vi/broker/exness' -> '/vi/broker/exness.md' (mirrors geo.mjs twinUrl; kept here so seo.mjs has no imports). */
+export const isPaginated = (url) => /\/page\/\d+\/?$/.test(String(url));
+
 export function twinPath(url) {
   const p = String(url || '/').replace(/\/+$/, '') || '/';
   return p === '/' ? '/index.md' : `${p}.md`;
@@ -239,8 +241,12 @@ export function organization(lang = 'vi') {
     image: ref(ENTITY.logoId), email: ENTITY.email,
     description: `${ENTITY.description[lang]} ${ENTITY.nonCustodial[lang]}`,
     sameAs: ENTITY.sameAs,
-    // owners (docs/DECISIONS.md "Owners"): the two co-founders, roles only
-    founder: FOUNDERS.map((f) => ({ '@type': 'Person', name: f.name, jobTitle: f.role[lang] || f.role.en })),
+    founder: FOUNDERS.map((f) => ({
+      ...(f.authorSlug ? person({ name: f.name, slug: f.authorSlug }, lang) : {
+        '@type': 'Person', '@id': `${ORIGIN}/vi/about-us#${f.aboutAnchor}`, name: f.name, url: `${ORIGIN}/${lang}/about-us#${f.aboutAnchor}`,
+      }),
+      jobTitle: f.role[lang] || f.role.en,
+    })),
     contactPoint: [{ '@type': 'ContactPoint', email: ENTITY.email, telephone: CONTACT.telephone, contactType: 'customer support', availableLanguage: ['Vietnamese', 'English'] }],
   };
 }
@@ -390,11 +396,13 @@ export const blogPosting = (o) => article({ ...o, type: 'BlogPosting' });
 
 /** FAQPage from [{ q, a }] (a may contain HTML; it is reduced to text plus <a>/<p>/<ul>/<li>/<strong>, which Google accepts). */
 export function faqPage(items = [], { url } = {}) {
-  if (!items.length) return undefined;
   const keep = (h) => String(h).replace(/<(?!\/?(a|p|br|ul|ol|li|b|strong|i|em|h[2-6])\b)[^>]+>/gi, '').replace(/\s+/g, ' ').trim();
+  const mainEntity = items.filter(({ q, a }) => stripTags(q) && stripTags(a).length >= 2)
+    .map(({ q, a }) => ({ '@type': 'Question', name: stripTags(q), acceptedAnswer: { '@type': 'Answer', text: keep(a) } }));
+  if (!mainEntity.length) return undefined;
   return {
     '@type': 'FAQPage', '@id': url ? `${abs(url)}#faq` : undefined,
-    mainEntity: items.map(({ q, a }) => ({ '@type': 'Question', name: stripTags(q), acceptedAnswer: { '@type': 'Answer', text: keep(a) } })),
+    mainEntity,
   };
 }
 
@@ -650,7 +658,7 @@ export const AI_BOTS = {
  */
 export function robotsTxt(o = {}) {
   const dis = o.disallow || ['/api/'];
-  const lines = ['# BackComTrader robots.txt', '# Markdown twins: append .md to any page URL. Index for LLMs: /llms.txt', '', 'User-agent: *', ...dis.map((d) => `Disallow: ${d}`), 'Allow: /', ''];
+  const lines = ['# BackComTrader robots.txt', '# Selected Markdown pages: /llms.txt', '', 'User-agent: *', ...dis.map((d) => `Disallow: ${d}`), 'Allow: /', ''];
   lines.push('# AI answer engines (live retrieval, cite pages)', ...AI_BOTS.answer.map((b) => `User-agent: ${b}`), ...dis.map((d) => `Disallow: ${d}`), 'Allow: /', '');
   lines.push('# AI training crawlers', ...AI_BOTS.training.map((b) => `User-agent: ${b}`), ...(o.training === 'disallow' ? ['Disallow: /'] : [...dis.map((d) => `Disallow: ${d}`), 'Allow: /']), '');
   if (o.blockBots?.length) lines.push(...o.blockBots.map((b) => `User-agent: ${b}`), 'Disallow: /', '');

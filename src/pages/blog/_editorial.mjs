@@ -154,7 +154,11 @@ export function renderEditorial(blog, editorial) {
       breadcrumbs: [blogCrumb, from(url, title)],
       body: renderEditorialArchive(blog, {
         title, description: c.newsDesc, posts, pageLabel: c.page(n),
-        pagination: pager(n, pages, pageLink), extraTopics: [{ ...news, current: true }],
+        pagination: pager(n, pages, pageLink),
+        extraTopics: [
+          { ...news, current: true },
+          ...(lang === 'vi' ? [{ label: 'Sự kiện sàn Forex', href: '/vi/su-kien-san' }] : []),
+        ],
       }),
     });
   }

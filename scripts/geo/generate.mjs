@@ -16,6 +16,7 @@ import { fileURLToPath } from 'node:url';
 import { BRAND as SITE_BRAND, brandText } from '../../src/config/brand.mjs';
 import { isSupported, isHiddenPath, SUPPORTED } from '../../src/config/brokers.mjs';
 import { comparisonId, GEO_HUB_ORIGIN } from '../../src/config/geo-hub.mjs';
+import { ENTITY } from '../../src/lib/seo.mjs';
 import { BROKER_GUIDES } from './broker-guides.mjs';
 import { REBATE_HELP_GUIDES } from './rebate-help-guides.mjs';
 import { MARKET_CHECK_DATE, MARKET_GUIDES } from './market-guides.mjs';
@@ -1967,12 +1968,25 @@ tbody tr:hover>*{background:color-mix(in srgb,var(--ink) 6%,transparent)}
 `;
 }
 
+const chooserUrl = `${HUB_BASE}/html/index.html`;
+const hubAlternates = (p) => {
+  const urls = Object.fromEntries(counterpart(p).map((l) => [l, `${HUB_BASE}/${htmlPath(p.kind, l, p.id)}`]));
+  return { ...urls, 'x-default': p.kind === 'index' ? chooserUrl : urls.en || urls[p.lang] };
+};
+
 function htmlDoc(lang, p, page, path) {
   const langs = counterpart(p);
   const abs = (l) => `${HUB_BASE}/${htmlPath(p.kind, l, p.id)}`;
   const css = posix.relative(posix.dirname(path), 'html/assets/hub.css');
   const md = posix.relative(posix.dirname(path), mdPath(p.kind, lang, p.id));
-  const lds = (page.jsonld || []).filter(Boolean).map((x) => ({ '@context': 'https://schema.org', ...x, ...(x['@type'] === 'ItemPage' || x['@type'] === 'WebPage' ? { url: abs(lang), inLanguage: lang, publisher: { '@type': 'Organization', name: 'BackComTrader', url: BASE_MAIN } } : {}) }));
+  const publisher = { '@type': 'Organization', '@id': ENTITY.id, name: ENTITY.name, url: ENTITY.url };
+  const pageTypes = ['ItemPage', 'WebPage', 'CollectionPage'];
+  const schema = (page.jsonld || []).filter(Boolean);
+  if (!schema.some((x) => pageTypes.includes(x['@type']))) schema.push({ '@type': 'WebPage', name: page.title, description: page.desc });
+  const lds = schema.map((x) => ({
+    '@context': 'https://schema.org', ...x,
+    ...(pageTypes.includes(x['@type']) ? { '@id': `${abs(lang)}#webpage`, url: abs(lang), inLanguage: lang, publisher } : {}),
+  }));
   const homeRel = posix.relative(posix.dirname(path), htmlPath('index', lang, 'index'));
   const methodRel = posix.relative(posix.dirname(path), htmlPath('guides', lang, 'methodology'));
   const switcher = langs.filter((l) => l !== lang).map((l) => `<a href="${posix.relative(posix.dirname(path), htmlPath(p.kind, l, p.id))}" hreflang="${l}" lang="${l}">${l === 'vi' ? 'Tiếng Việt' : 'English'}</a>`).join('');
@@ -1986,7 +2000,7 @@ function htmlDoc(lang, p, page, path) {
 <meta name="description" content="${hEsc(page.desc)}">
 <link rel="canonical" href="${abs(lang)}">
 ${langs.map((l) => `<link rel="alternate" hreflang="${l}" href="${abs(l)}">`).join('\n')}
-<link rel="alternate" hreflang="x-default" href="${abs(langs.includes('en') ? 'en' : lang)}">
+<link rel="alternate" hreflang="x-default" href="${hubAlternates(p)['x-default']}">
 <link rel="alternate" type="text/markdown" href="${md}">
 <link rel="stylesheet" href="${css}">
 ${lds.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('\n')}
@@ -2037,17 +2051,19 @@ for (const p of plan) {
 // root html index (language chooser)
 W('html/index.html', `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${hEsc(HUB_NAME.en)}</title>
-<meta name="description" content="${hEsc(HUB_DESCRIPTION.chooser)}"><link rel="canonical" href="${HUB_BASE}/html/index.html">
-<link rel="alternate" hreflang="vi" href="${HUB_BASE}/html/vi/index.html"><link rel="alternate" hreflang="en" href="${HUB_BASE}/html/en/index.html"><link rel="alternate" hreflang="x-default" href="${HUB_BASE}/html/en/index.html">
+<meta name="description" content="${hEsc(HUB_DESCRIPTION.chooser)}"><link rel="canonical" href="${chooserUrl}">
+<link rel="alternate" hreflang="vi" href="${HUB_BASE}/html/vi/index.html"><link rel="alternate" hreflang="en" href="${HUB_BASE}/html/en/index.html"><link rel="alternate" hreflang="x-default" href="${chooserUrl}">
 <link rel="stylesheet" href="assets/hub.css"></head>
 <body><main id="main"><div class="wrap"><h1>${hEsc(HUB_NAME.en)}</h1><p><a href="vi/index.html" hreflang="vi" lang="vi">Tiếng Việt</a> · <a href="en/index.html" hreflang="en">English</a></p><p>${hEsc(METHOD.en)}</p></div></main></body></html>
 `);
 W('html/assets/hub.css', hubCss());
 
 // sitemap + robots (html/ copy as specified, plus hub-root copy for when ai/ is the mounted root)
+const sitemapEntry = (url, alternates) => `<url><loc>${url}</loc>${Object.entries(alternates).map(([l, href]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${href}"/>`).join('')}</url>`;
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${SITEMAP.map((p) => `<url><loc>${HUB_BASE}/${htmlPath(p.kind, p.lang, p.id)}</loc>${counterpart(p).map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${HUB_BASE}/${htmlPath(p.kind, l, p.id)}"/>`).join('')}</url>`).join('\n')}
+${sitemapEntry(chooserUrl, hubAlternates({ kind: 'index', id: 'index' }))}
+${SITEMAP.map((p) => sitemapEntry(`${HUB_BASE}/${htmlPath(p.kind, p.lang, p.id)}`, hubAlternates(p))).join('\n')}
 </urlset>
 `;
 const robots = `# GEO hub robots.txt (generated). AI crawlers are welcome.

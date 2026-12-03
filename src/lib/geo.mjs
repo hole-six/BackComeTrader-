@@ -10,9 +10,10 @@
 //   B. per module: return { url: twinUrl(url), html: markdownTwin({...}) } next to the page
 //      (needs build.mjs to write `.md` urls as raw files — one-word change, see INTEGRATION.md).
 
-import { ENTITY, ORIGIN } from './seo.mjs';
+import { ENTITY, ORIGIN, isPaginated } from './seo.mjs';
 import { isHiddenPath, kindSupported, SUPPORTED, VENUES } from '../config/brokers.mjs';
-export { ORIGIN };
+import { BACKCOM_EXPLAINER, geoHubIndex } from '../config/geo-hub.mjs';
+export { ORIGIN, isPaginated };
 
 // llms.txt header. Same entity wording as seo.mjs ENTITY (and the live backcom.io llms.txt), so AI engines see one story.
 export const SITE = {
@@ -257,7 +258,6 @@ export function factsToMarkdown(entity, lang = 'vi') {
 
 // ---------------------------------------------------------------- twins
 /** Paginated listing pages (/blog/forex/page/2) get no twin and no llms.txt entry: page 1 already lists the hub. */
-export const isPaginated = (url) => /\/page\/\d+\/?$/.test(String(url));
 
 /** '/vi/broker/exness' -> '/vi/broker/exness.md' (style 'md') or '/vi/broker/exness/index.md' (style 'index'). */
 export function twinUrl(url, style = 'md') {
@@ -362,11 +362,11 @@ export function sectionFor(path, sections = LLMS_SECTIONS) {
 /**
  * Build llms.txt (llmstxt.org format).
  * opts: { routes:[{path,lang}], meta: Map|object path -> {title, description}, langs:['vi','en'],
- *         site:{ name, summary:{vi,en}, about:{vi,en} }, origin, twins=true (link .md twins), maxPerSection=Infinity }
+ *         site:{ name, summary:{vi,en}, about:{vi,en} }, origin, twins=true, maxPerSection=12, includeIndexes=false }
  * Pages without metadata or marked noindex are skipped.
  */
 export function buildLlmsTxt(opts) {
-  const { routes = [], langs = ['vi', 'en'], origin = ORIGIN, twins = true, maxPerSection = Infinity, sections = LLMS_SECTIONS } = opts;
+  const { routes = [], langs = ['vi', 'en'], origin = ORIGIN, twins = true, maxPerSection = 12, sections = LLMS_SECTIONS, includeIndexes = false } = opts;
   const site = { ...SITE, ...(opts.site || {}) };
   const get = (p) => (opts.meta instanceof Map ? opts.meta.get(p) : opts.meta?.[p]);
   const primary = langs[0];
@@ -374,14 +374,24 @@ export function buildLlmsTxt(opts) {
   if (site.summary) out.push(`> ${site.summary[primary] || site.summary.en || ''}`, '');
   for (const l of langs) if (site.about?.[l]) out.push(site.about[l], '');
   if (twins) out.push(primary === 'vi'
-    ? `Mỗi trang có bản Markdown: thêm \`.md\` vào cuối URL (ví dụ ${origin}/vi/broker/exness.md). Số liệu hoàn phí lấy từ bảng công khai trên từng trang sàn, kèm ngày cập nhật.`
-    : `Every page has a Markdown twin: append \`.md\` to the URL (e.g. ${origin}/en/broker/exness.md). Rebate figures come from the public rate table on each broker page, with an update date.`, '');
+    ? 'Các liên kết .md trong mục lục dẫn tới bản Markdown của những trang được chọn. Số liệu hoàn phí lấy từ bảng công khai trên từng trang sàn.'
+    : 'The .md links in this index lead to Markdown versions of selected pages. Rebate figures come from the public rate tables on the broker pages.', '');
+  if (includeIndexes) {
+    out.push(primary === 'vi' ? '## Mục lục và nguồn đối chiếu' : '## Indexes and comparison sources', '');
+    for (const l of langs) {
+      out.push(`- [Sitemap (${l.toUpperCase()})](${origin}/sitemap-${l}.xml)`);
+      out.push(`- [${l === 'vi' ? 'Nguồn so sánh' : 'Comparison hub'}](${geoHubIndex(l)})`);
+    }
+    out.push(`- [${primary === 'vi' ? 'Tập hợp Markdown mở rộng' : 'Extended Markdown collection'}](${origin}/llms-full.txt)`, '');
+  }
   const optional = [];
   for (const lang of langs) {
     for (const sec of sections) {
       const items = routes.filter((r) => r.lang === lang && sectionFor(r.path, sections) === sec)
-        .map((r) => ({ r, m: get(r.path) })).filter(({ r, m }) => m && m.title && !isPaginated(r.path) && !/noindex/i.test(m.robots || ''));
-      if (!items.length) continue;
+        .map((r) => ({ r, m: get(r.path) })).filter(({ r, m }) => m && m.title && !isPaginated(r.path) && !isBulk(r.path) && !/noindex/i.test(m.robots || ''))
+        .sort((a, b) => Number(b.r.path === BACKCOM_EXPLAINER[lang]) - Number(a.r.path === BACKCOM_EXPLAINER[lang])
+          || a.r.path.split('/').length - b.r.path.split('/').length || a.r.path.localeCompare(b.r.path));
+      if (!items.length || maxPerSection === 0) continue;
       // Optional sections list titles only, to keep llms.txt short enough for one context window.
       const lines = items.slice(0, maxPerSection).map(({ r, m }) => `- [${linkText(m.title)}](${origin}${twins ? twinUrl(r.path) : r.path})${m.description && !sec.optional ? `: ${m.description.replace(/\s+/g, ' ').trim()}` : ''}`);
       const block = [`## ${sec[lang] || sec.en} (${lang.toUpperCase()})`, '', ...lines, ''];
@@ -419,7 +429,7 @@ export function buildLlmsFullTxt(opts) {
     if (size + n > maxBytes) { skipped++; continue; }
     parts.push(chunk); size += n;
   }
-  if (skipped) parts.push(`\n\n<!-- ${skipped} page(s) omitted for size; see llms.txt for the full index -->`);
+  if (skipped) parts.push(`\n\n<!-- ${skipped} page(s) omitted for size; see the sitemaps for all canonical URLs -->`);
   return parts.join('').trim() + '\n';
 }
 
@@ -474,11 +484,12 @@ async function cli() {
   for (const [p, m] of meta) if (!known.has(p)) routes.push({ path: p, lang: m.lang || p.split('/')[1] });
   const site = SITE;
   const write = (p, s) => { if (existsSync(join(root, 'public', relative(dist, p)))) console.warn(`geo: overwriting ${relative(dist, p).replace(/\\/g, '/')} that came from public/ (see docs/seo/INTEGRATION.md)`); writeFileSync(p, s); };
-  write(join(dist, 'llms.txt'), buildLlmsTxt({ routes, meta, site }));
+  const includeIndexes = args.includes('--sitemaps');
+  write(join(dist, 'llms.txt'), buildLlmsTxt({ routes, meta, site, includeIndexes }));
   write(join(dist, 'llms-full.txt'), buildLlmsFullTxt({ routes, meta, twins, site }));
   for (const l of ['vi', 'en']) {
     mkdirSync(join(dist, l), { recursive: true });
-    writeFileSync(join(dist, l, 'llms.txt'), buildLlmsTxt({ routes, meta, site, langs: [l] }));
+    writeFileSync(join(dist, l, 'llms.txt'), buildLlmsTxt({ routes, meta, site, langs: [l], includeIndexes }));
   }
   console.log(`geo: llms.txt, llms-full.txt, vi/llms.txt, en/llms.txt written (${meta.size} indexed pages)`);
   if (args.includes('--sitemaps')) {

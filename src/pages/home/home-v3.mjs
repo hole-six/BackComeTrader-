@@ -20,7 +20,7 @@ const T = {
   vi: {
     chips: ['Trả hoàn phí hằng ngày', 'Đối tác IB chính thức'],
     h1a: 'Hiểu Giao Dịch.', h1b: 'Rõ Chi Phí.', tag: 'Kiến thức trading / Backcom minh bạch', // owner slogan 2026-12-02
-    lead: 'Mở tài khoản qua mã đối tác BackComTrader và nhận lại tới 100% hoa hồng IB trên từng lot — tự động, minh bạch, không giới hạn thời gian.',
+    lead: 'Xem mức hoàn phí Forex tại Exness, XM và Vantage. BackComTrader chia lại hoa hồng IB trên các giao dịch đủ điều kiện theo từng loại tài khoản.',
     term: { sub: 'Exness · XM · Vantage — cùng một khối lượng, ba mức hoàn', acct: 'Loại tài khoản', code: 'Mã đối tác', month: 'Hoàn mỗi tháng', year: 'Mỗi năm', presets: 'Chọn nhanh số lot', pick: 'Chọn', foot: 'Mức hoàn tính trên vàng (XAUUSD), theo bảng hoàn của từng sàn. Số thực tế tùy cặp tiền và loại tài khoản.', ofIb: 'hoa hồng IB' },
     ticker: 'Mức hoàn hiện tại', turbo: 'Exness Turbo: +5% hoa hồng lệnh ≤ 5 phút',
     hub: { k: 'Hệ sinh thái', h2: 'Trung Tâm Giao Dịch BackComTrader', sub: 'Ngoài hoàn phí, BackComTrader có biểu đồ, thư viện, công cụ tính toán và trung tâm dữ liệu để mỗi lệnh bắt đầu bằng một kế hoạch.', open: 'Mở',
@@ -45,7 +45,7 @@ const T = {
   en: {
     chips: ['Rebates paid daily', 'Official IB partner'],
     h1a: 'Understand Your Trades.', h1b: 'Know Your Costs.', tag: 'Trading knowledge / Transparent rebates', // owner slogan 2026-12-02
-    lead: 'Open your account with a BackComTrader partner code and get up to 100% of the IB commission back on every lot — automatic, transparent, no expiry.',
+    lead: 'See Forex rebate rates for Exness, XM and Vantage. BackComTrader shares IB commission on eligible trades, with rates that vary by account type.',
     term: { sub: 'Exness · XM · Vantage — one volume, three rebates', acct: 'Account type', code: 'Partner code', month: 'Rebate / month', year: 'Per year', presets: 'Quick lot presets', pick: 'Select', foot: 'Rebates are quoted on gold (XAUUSD) from each broker’s rebate table. Actual amount depends on symbol and account type.', ofIb: 'of IB commission' },
     ticker: 'Current rebates', turbo: 'Exness Turbo: +5% on trades ≤ 5 min',
     hub: { k: 'Ecosystem', h2: 'The BackComTrader Trading Hub', sub: 'Beyond rebates, BackComTrader gives you a chart, a library, trading calculators and a sourced data hub so every trade starts with a plan.', open: 'Open',
@@ -195,6 +195,9 @@ function ecoTile(d, lang) {
 function how(d, lang, list) {
   const w = d.what; const st = d.steps; const t = T[lang].how; const ui = d.calcUi;
   const icons = ['bc-ic-step-register', 'bc-ic-step-link', 'bc-ic-step-receive'];
+  const rates = lang === 'vi'
+    ? { url: '/vi/forex', text: 'Xem mức hoàn phí Forex và cách đăng ký' }
+    : { url: '/en/so-sanh-hoan-phi-cac-san', text: 'Compare Forex rebate rates' };
   const cta = (a, i) => `<a href="${esc(a.href)}" class="v3-btn ${i === 0 ? 'v3-btn--gold' : 'v3-btn--line'}">${esc(a.text)}${i === 0 ? ARROW() : ''}</a>`;
   const b = list[0]; const lots = 50;
   const slip = b ? `<aside class="h3-slip" data-rv="rise" aria-label="${esc(t.rx)}" data-bl="${esc(b.slug)}">
@@ -207,7 +210,7 @@ function how(d, lang, list) {
   return `<section class="v3-sec v3-band h3-how" aria-labelledby="h3-how-t">
     <div class="v3-wrap h3-how__top">
       <div class="h3-how__intro">${kick(2, t.k)}<h2 id="h3-how-t" class="v3-h2" data-rv>${esc(w.h2)}</h2><div class="v3-lead h3-how__lead" data-rv>${w.p.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
-        <div class="h3-how__ctas" data-md-skip>${w.ctas.map(cta).join('')}</div>${w.read?.href ? `<p class="h3-how__read">${esc(w.readLabel)} <a href="${esc(w.read.href)}">${esc(w.read.text)}</a></p>` : ''}</div>
+        <div class="h3-how__ctas" data-md-skip>${w.ctas.map(cta).join('')}</div><p class="h3-how__read">${w.read?.href ? `${esc(w.readLabel)} <a href="${esc(w.read.href)}">${esc(w.read.text)}</a> · ` : ''}<a href="${rates.url}">${rates.text}</a></p></div>
       ${slip}
     </div>
     <div class="v3-wrap h3-tl-wrap">

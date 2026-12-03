@@ -41,7 +41,7 @@ export function checkPage(html, { file = '', dist, pages } = {}) {
   else if (title.length > 60) add('warn', 'title', `title ${title.length} chars > 60: "${title}"`);
   else if (title.length < 15) add('warn', 'title', `title ${title.length} chars < 15`);
   const descs = metaV('description');
-  if (descs.length !== 1) add('error', 'description', `${descs.length} meta descriptions`);
+  if (descs.length > 1 || (!noindex && !descs.length)) add('error', 'description', `${descs.length} meta descriptions`);
   const desc = descs[0] || '';
   if (!desc && !noindex) add('error', 'description', 'empty meta description');
   else if (desc.length > 160) add('warn', 'description', `description ${desc.length} chars > 160`);
@@ -52,15 +52,20 @@ export function checkPage(html, { file = '', dist, pages } = {}) {
 
   // canonical
   const canon = all((n) => n.tag === 'link' && n.attrs.rel === 'canonical', head).map((n) => n.attrs.href);
-  if (canon.length !== 1) add('error', 'canonical', `${canon.length} canonical links`);
+  if (canon.length > 1 || (!noindex && !canon.length)) add('error', 'canonical', `${canon.length} canonical links`);
   const canonical = canon[0] || '';
+  if (canon.length && !canonical) add('error', 'canonical', 'empty canonical URL');
   if (canonical && !canonical.startsWith(seo.ORIGIN + '/')) add('error', 'canonical', `canonical not on ${seo.ORIGIN}: ${canonical}`);
   if (/\/$/.test(canonical)) add('error', 'canonical', `canonical has trailing slash: ${canonical}`);
   const url = canonical.replace(seo.ORIGIN, '');
-  if (url && lang && !url.startsWith(`/${lang}`)) add('error', 'canonical', `canonical ${url} is not under /${lang}`);
-  if (dist && file) {
-    const expected = '/' + relative(dist, dirname(file)).replace(/\\/g, '/');
-    if (url && expected !== url && expected !== '/') add('warn', 'canonical', `canonical ${url} differs from file location ${expected}`);
+  const expected = dist && file ? '/' + relative(dist, dirname(file)).replace(/\\/g, '/') : null;
+  const duplicateReader = expected?.startsWith(`/${lang}/library/read/`) && Boolean(url && url !== expected);
+  if (!noindex && url && lang && !url.startsWith(`/${lang}`)) add('error', 'canonical', `canonical ${url} is not under /${lang}`);
+  if (url && expected && expected !== url && expected !== '/') {
+    if (duplicateReader) {
+      const target = pages?.get(url);
+      if (pages && (!target || target.noindex || target.url !== url)) add('error', 'canonical', `reader canonical is not an indexable page: ${url}`);
+    } else add('warn', 'canonical', `canonical ${url} differs from file location ${expected}`);
   }
 
   // hreflang
@@ -136,13 +141,13 @@ export function checkPage(html, { file = '', dist, pages } = {}) {
   }
 
   // Markdown twin
-  if (dist && url && !noindex && !geo.isPaginated(url)) {
+  if (dist && url && !noindex && !duplicateReader && !geo.isPaginated(url)) {
     const twin = join(dist, geo.twinUrl(url));
     if (!existsSync(twin)) add('warn', 'twin', `no Markdown twin ${geo.twinUrl(url)} (run node src/lib/geo.mjs)`);
     const link = all((n) => n.tag === 'link' && n.attrs.rel === 'alternate' && n.attrs.type === 'text/markdown', head)[0];
     if (!link) add('warn', 'twin', 'no <link rel="alternate" type="text/markdown">');
   }
-  return { url, lang, title, hreflang: hl, issues: out };
+  return { url, lang, title, noindex, hreflang: hl, issues: out };
 }
 
 // ------------------------------------------------------------------ self-test
@@ -237,6 +242,17 @@ function selfTest() {
     const rules = checkPage(bad).issues.filter((i) => i.level === 'error').map((i) => i.rule + ':' + i.msg).join(' | ');
     for (const k of ['canonical:2', 'hreflang ko', 'not allowed', 'without alt']) ok(rules.includes(k), `missing ${k} in ${rules}`);
   });
+  t('noindex may omit marketing metadata, and indexable pages require it', () => {
+    const shell = '<html lang="vi"><head><title>Vietnamese app shell</title><meta name="robots" content="noindex"></head><body><h1>App</h1></body></html>';
+    const missing = (html) => checkPage(html).issues.filter((i) => i.level === 'error' && ['description', 'canonical'].includes(i.rule));
+    eq(missing(shell).length, 0);
+    ok(missing(shell.replace('noindex', 'index')).length > 0);
+  });
+  t('empty FAQ answers and paginated Markdown links are omitted', () => {
+    eq(seo.faqPage([{ q: 'Visible question?', a: '<p>&nbsp;</p>' }]), undefined);
+    const meta = seo.metaTags({ lang: 'vi', url: '/vi/blog/forex/page/2' }, { full: true });
+    ok(!meta.includes('text/markdown'));
+  });
   console.log(`\n${pass} passed, ${fail} failed`);
   return fail;
 }
@@ -275,15 +291,24 @@ async function main() {
   const results = [];
   const pages = new Map();
   const parsed = list.map((f) => ({ f, html: readFileSync(f, 'utf8') }));
-  if (distMode) for (const { f, html } of parsed) { const r = checkPage(html, { file: f, dist }); pages.set(r.url, r); }
+  if (distMode) for (const { f, html } of parsed) {
+    const path = '/' + relative(dist, dirname(f)).replace(/\\/g, '/');
+    pages.set(path, checkPage(html, { file: f, dist }));
+  }
   for (const { f, html } of parsed) {
     const r = checkPage(html, { file: f, dist, pages: distMode ? pages : null });
     if (only && !r.url.includes(only)) continue;
     results.push({ file: relative(process.cwd(), f).replace(/\\/g, '/'), ...r });
   }
   // cross-page entity checks: duplicate titles / descriptions
-  const dupe = (k) => { const m = new Map(); for (const r of results) { const v = k === 'title' ? r.title : null; if (v) m.set(v, [...(m.get(v) || []), r.url]); } return [...m].filter(([, u]) => u.length > 1); };
-  const dupes = dupe('title');
+  const titles = new Map();
+  for (const r of results) {
+    if (r.noindex || !r.title || !r.url) continue;
+    const urls = titles.get(r.title) || new Set();
+    urls.add(r.url);
+    titles.set(r.title, urls);
+  }
+  const dupes = [...titles].filter(([, urls]) => urls.size > 1).map(([title, urls]) => [title, [...urls]]);
   if (flag('json')) { console.log(JSON.stringify({ results, duplicateTitles: dupes }, null, 1)); }
   else {
     for (const r of results) {

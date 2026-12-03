@@ -60,8 +60,8 @@ export const SAME_AS = Object.freeze(SOCIALS.map((s) => s.href));
 // Owners (docs/DECISIONS.md "Owners", 2026-12-02): BackComTrader's co-founders. Roles only: no invented bios or photos.
 // Read by the Organization JSON-LD founder (src/lib/seo.mjs) and the about page team cards.
 export const FOUNDERS = Object.freeze([
-  Object.freeze({ name: 'Nam Anh', initials: 'NA', role: { vi: 'Đồng sáng lập & CEO', en: 'Co-founder & CEO' }, avatar: '/assets/img/home/brand/team/nam-anh.svg' }),
-  Object.freeze({ name: 'Hà Vi', initials: 'HV', role: { vi: 'Đồng sáng lập', en: 'Co-founder' }, avatar: '/assets/img/home/brand/team/ha-vi.svg' }),
+  Object.freeze({ name: 'Nam Anh', authorSlug: 'jack', initials: 'NA', role: { vi: 'Đồng sáng lập & CEO', en: 'Co-founder & CEO' }, avatar: '/assets/img/home/brand/team/nam-anh.svg' }),
+  Object.freeze({ name: 'Hà Vi', aboutAnchor: 'ha-vi', initials: 'HV', role: { vi: 'Đồng sáng lập', en: 'Co-founder' }, avatar: '/assets/img/home/brand/team/ha-vi.svg' }),
 ]);
 // NO backcom.io anywhere (docs/DECISIONS.md, owner 2026-12-02). Broker signup links used to go through backcom.io's
 // redirector (go.backcom.io/<broker>); they now go through our own /{lang}/go/<broker> pages, which open these targets.
