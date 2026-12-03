@@ -206,6 +206,12 @@ body.page-library { background: var(--color-page); color: var(--color-ink); font
 .lib-about h2 .ic { color: var(--color-accent); }
 .lib-about p { font-size: var(--text-small); line-height: 1.6; color: var(--color-ink-4); }
 .lib-about a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 2px; }
+.lib-source-books { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; }
+.lib-source-books a { display: flex; flex-direction: column; justify-content: center; gap: 4px; height: 100%; padding: 10px 12px; border: 1px solid var(--color-hairline); border-radius: var(--radius-md); color: var(--color-ink-2); text-decoration: none; }
+.lib-source-books a:hover, .lib-source-books a:focus-visible { border-color: var(--color-accent); }
+.lib-source-books a:hover .lib-source-books__title { text-decoration: underline; }
+.lib-source-books__title { font-size: var(--text-small); font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+.lib-source-books small { color: var(--color-ink-dim); font-size: var(--text-caption); }
 .lib-keys { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px !important; font-size: var(--text-caption); color: var(--color-ink-4); }
 .lib-keys kbd { margin-right: 4px; }
 
