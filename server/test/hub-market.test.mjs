@@ -209,8 +209,8 @@ describe('hub-market jobs', () => {
     assert.equal(inWindow(at(9), STOCKS.vn.win), true); assert.equal(inWindow(at(3), STOCKS.vn.win), false);
     assert.equal(inWindow(at(23), STOCKS.us.win), true); assert.equal(inWindow(at(2), STOCKS.us.win), true); assert.equal(inWindow(at(12), STOCKS.us.win), false);
     const codes = Array.from({ length: 300 }, (_, i) => 'S' + i), rows = {}, skip = { S250: at(1) };
-    codes.slice(0, 200).forEach((c, i) => { rows[c] = { at: at(-30) + i }; }); // yesterday: stale
-    rows.S5 = { at: at(2) }; // fresh
+    codes.slice(0, 200).forEach((c, i) => { rows[c] = { at: at(-30) + i, lq: 1 }; }); // yesterday: stale
+    rows.S5 = { at: at(2), lq: 1 }; // fresh
     const cfg = { chunk: 120, win: [8.5, 16.5] };
     const outside = stockQueue(codes, { rows, skip }, at(4), cfg);
     assert.deepEqual(outside, codes.slice(200).filter((c) => c !== 'S250')); // outside the window: only the missing codes (S250 parked)
