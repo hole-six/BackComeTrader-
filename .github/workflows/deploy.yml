@@ -168,6 +168,8 @@ jobs:
           geo_sitemap=$(curl -fsS --max-time 15 "$GEO_URL/sitemap.xml") || FAIL=1
           grep -Fq "<loc>$GEO_URL/html/index.html</loc>" <<< "$geo_sitemap" || FAIL=1
           for lang in vi en; do
+            comparison=$(curl -fsS --max-time 15 "$SITE_URL/$lang/so-sanh-hoan-phi-cac-san") || FAIL=1
+            grep -Fq "href=\"$GEO_URL/html/$lang/index.html\"" <<< "$comparison" || FAIL=1
             for guide in methodology forex-rebate-providers exness-rebates xm-rebates vantage-rebates backcomtrader-official change-ib-existing-account rebate-not-received exness-standard-market xm-gold-market vantage-gold-market xauusd-rebate-cost eurusd-rebate-cost rebate-coverage; do
               url="$GEO_URL/html/$lang/guides/$guide.html"
               grep -Fq "<loc>$url</loc>" <<< "$geo_sitemap" || FAIL=1

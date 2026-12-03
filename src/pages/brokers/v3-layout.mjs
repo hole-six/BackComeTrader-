@@ -342,6 +342,6 @@ export function compareV3(body, { lang, rows, brokers, licOf }) {
   // the article below the matrix is section 02 of the page
   b = b.replace(/<div class="bct-below ([^"]*)">/, (m, c) => `<div class="bct-below ${c} bkv-rail">`);
   const research = lang === 'vi' ? 'Xem phương pháp, nguồn và bảng đối chiếu các sàn Forex' : 'See the methodology, sources and Forex broker comparisons';
-  b = b.replace(/(<section class="bct-guide">)/, `$1${kicker(2, lang === 'vi' ? 'Hướng dẫn' : 'Guide')}<p><a class="v3-link" href="${geoHubIndex(lang)}">${research}</a></p>`);
+  b = b.replace(/(<section class="bct-guide"[^>]*>)/, `$1${kicker(2, lang === 'vi' ? 'Hướng dẫn' : 'Guide')}<p><a class="v3-link" href="${geoHubIndex(lang)}">${research}</a></p>`);
   return b;
 }
