@@ -88,8 +88,8 @@ async function phaseBrowser() {
     p.on('console', (m) => { if (m.type() === 'error' && !/favicon/.test(m.text())) errs.push(`[${tag}] console: ${m.text()}`); });
   };
   const ctx = await newCtx(); const p = await ctx.newPage(); watch(p, 'desktop');
-  const waitPane = (i = null, ms = 30000) => p.waitForFunction((k) => { const ps = k == null ? [BCChart.pane] : [BCChart.panes[k]]; return ps.every((q) => q && q.bars.length > 5 && q.el.querySelector('.ch-state').hidden); }, i, { timeout: ms });
-  const waitAll = (ms = 60000) => p.waitForFunction(() => BCChart.panes.filter(Boolean).every((q) => q.bars.length > 5 && q.el.querySelector('.ch-state').hidden), null, { timeout: ms });
+  const waitPane = (i = null, ms = 30000) => p.waitForFunction((k) => { const ps = k == null ? [BCChart.pane] : [BCChart.panes[k]]; return ps.every((q) => q && q.bars.length > 5 && q.loadedSym && q.el.querySelector('.ch-state').hidden); }, i, { timeout: ms });
+  const waitAll = (ms = 60000) => p.waitForFunction(() => BCChart.panes.filter(Boolean).every((q) => q.bars.length > 5 && q.loadedSym && q.el.querySelector('.ch-state').hidden), null, { timeout: ms });
   const S = () => p.evaluate(() => ({ sym: BCChart.layout.sym, tf: BCChart.layout.tf, type: BCChart.layout.type, bars: BCChart.bars.length, draws: BCChart.drawings.list.length }));
   const chartBox = async () => p.evaluate(() => { const r = BCChart.pane.chartEl.getBoundingClientRect(); const ts = BCChart.chart.timeScale(); return { x: r.left, y: r.top, w: ts.width(), h: BCChart.chart.panes()[0].getHeight() }; });
   const step = async (name, fn) => { if (!want(name)) return; try { await fn(); } catch (e) { check(`${name}: exception`, false, e.message.split('\n').slice(0, 14).join(' | ')); await p.screenshot({ path: path.join(OUT, `fail-${name}.png`) }).catch(() => {}); } };
@@ -466,6 +466,8 @@ async function phaseBrowser() {
     await p.fill('#cc-code', 'Here is the code:\n```js\n' + rsiTpl + '```\nNot converted: alertcondition'); await p.fill('#cc-name', 'RSI test'); await p.focus('#cc-code');
     await p.keyboard.press('Control+Enter');
     await p.waitForFunction(() => /is-ok/.test(document.getElementById('cc-status').className), null, { timeout: 30000 });
+    // the layer's own pane comes with the worker's answer for the added layer, a moment after the editor's status
+    await p.waitForFunction(() => BCChart.chart.panes().length >= 2, null, { timeout: 5000 }).catch(() => {});
     const ok1 = await p.evaluate(() => ({ st: document.getElementById('cc-status').textContent, code: document.getElementById('cc-code').value, n: BCChart.layers.codeCount(), panes: BCChart.chart.panes().length, rm: !document.getElementById('cc-remove').hidden }));
     check('Ctrl+Enter runs; a pasted AI answer is fence-stripped; the layer is added with its own pane and a summary (AUTH-70/80/83)', /^✓ Vẽ 3 đường: RSI \[khung 1\]/.test(ok1.st) && !/```/.test(ok1.code) && ok1.n === 1 && ok1.panes >= 2 && ok1.rm, ok1);
     await p.keyboard.press('Escape');

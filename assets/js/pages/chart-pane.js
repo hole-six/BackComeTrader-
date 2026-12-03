@@ -7,6 +7,17 @@
 (function () {
   'use strict';
   const NON_TIME = { renko: 1, pnf: 1, kagi: 1, linebreak: 1 };
+  // Main-thread pressure (Chromium long-task API): while tasks run long (thousands of visible bars, many indicators, a
+  // trade-by-trade feed) live ticks are applied at most every busyGap ms (3 × the longest recent task, 150 ms…1 s) instead
+  // of every frame, so streaming never piles up long tasks and pan / zoom stay smooth; at rest every tick is drawn in the
+  // next frame. Browsers without the API keep the fast path.
+  let busyUntil = 0, busyGap = 0;
+  try {
+    new PerformanceObserver((l) => {
+      const now = performance.now();
+      for (const e of l.getEntries()) if (e.duration > 50) { busyGap = Math.min(1000, Math.max(150, now < busyUntil ? Math.max(busyGap, 3 * e.duration) : 3 * e.duration)); busyUntil = now + 3000; }
+    }).observe({ type: 'longtask' });
+  } catch (e) { /* no long-task API */ }
 
   function create(ctx, i) {
     const { LWC, DATA, IND, CORE, T, LANG } = ctx;
@@ -22,6 +33,8 @@
 
     let TH = ctx.theme(cell().s);
     let SYM = DATA.resolve(cell().sym) || DATA.resolve('XAUUSD'), DP = 2;
+    let shownId = '';
+    const BOOT = window.BCChartBoot || null;
     let bars = [], disp = [], calcB = [], mainSeries = null, markersApi = null, wm = null, hasMore = true, loadingMore = false, token = 0, unLive = null, lastShown = null, daily = null, crossY = null;
     let tvBox = null; // TradingView widget overlay (toggleTv)
     let mainKind = '', lastIndAt = 0, indTimer = 0, destroyed = false, viewReady = false, viewT = 0, loadedId = '';
@@ -230,13 +243,18 @@
       else if (t === 'kagi') disp = CORE.kagi(bars, box).map((k) => ({ time: k.time, open: k.value, high: k.value, low: k.value, close: k.value, value: k.value, yang: k.yang, volume: 0 }));
       calcB = disp;
     }
+    // one main-series point (live ticks build only the last one or two instead of mapping every bar)
+    function mainPoint(k, t) {
+      const b = disp[k];
+      if (t === 'line' || t === 'area' || t === 'baseline') return { time: b.time, value: b.close };
+      if (t === 'kagi') return { time: b.time, value: b.value, color: b.yang ? TH.up : TH.down };
+      if (t === 'hollow') { const pc = k ? disp[k - 1].close : null; const up = pc == null || b.close >= pc; const col = up ? TH.up : TH.down; return { time: b.time, open: b.open, high: b.high, low: b.low, close: b.close, color: b.close >= b.open ? 'rgba(0,0,0,0)' : col, borderColor: col, wickColor: col }; }
+      return { time: b.time, open: b.open, high: b.high, low: b.low, close: b.close };
+    }
     function mainData() {
-      const t = cell().type;
-      if (t === 'line' || t === 'area' || t === 'baseline') return disp.map((b) => ({ time: b.time, value: b.close }));
-      if (t === 'kagi') return disp.map((b) => ({ time: b.time, value: b.value, color: b.yang ? TH.up : TH.down }));
-      if (t === 'pnf') return disp.map((b) => ({ time: b.time, open: b.open, high: b.high, low: b.low, close: b.close }));
-      if (t === 'hollow') return disp.map((b, k) => { const pc = k ? disp[k - 1].close : null; const up = pc == null || b.close >= pc; const col = up ? TH.up : TH.down; return { time: b.time, open: b.open, high: b.high, low: b.low, close: b.close, color: b.close >= b.open ? 'rgba(0,0,0,0)' : col, borderColor: col, wickColor: col }; });
-      return disp.map((b) => ({ time: b.time, open: b.open, high: b.high, low: b.low, close: b.close }));
+      const t = cell().type; const n = disp.length; const out = new Array(n);
+      for (let k = 0; k < n; k++) out[k] = mainPoint(k, t);
+      return out;
     }
     function mainSpec() {
       const s = cell().s; const up = TH.up, dn = TH.down;
@@ -365,13 +383,22 @@
       out.sort((a, b) => a.time - b.time);
       try { markersApi.setMarkers(out); } catch (e) { /* noop */ }
     }
+    // same values (NaN-safe) in two indicator output arrays of the same length
+    const sameArr = (a, b) => { if (a === b) return true; if (!a || !b || a.length !== b.length) return false; for (let k = a.length - 1; k >= 0; k--) { const x = a[k], y = b[k]; if (x !== y && !(x !== x && y !== y)) return false; } return true; };
+    let indCost = 0; // ms of the last tick-time recompute: live ticks recompute at most every max(250 ms, 8 × cost)
     function recomputeIndicators(full) {
+      const t0 = performance.now();
       for (const rt of ind.values()) {
         if (!rt.vis) continue;
+        const prev = rt.out;
         rt.out = safeCalc(rt.def, calcB, rt.inst.params);
         for (const p of rt.def.plots) {
           const s = rt.series[p.k]; if (!s) continue;
-          if (full || p.t === 'sparse' || rt.def.id === 'LINREG' || rt.def.id === 'ICHIMOKU' || rt.def.id === 'ALLIGATOR') { s.setData(pointsFor(rt, p)); continue; }
+          if (full || p.t === 'sparse' || rt.def.id === 'LINREG' || rt.def.id === 'ICHIMOKU' || rt.def.id === 'ALLIGATOR') {
+            // repainting plots: re-set only when something changed (a live tick rarely moves a zigzag / regression line)
+            if (!full && prev && p.t !== 'candles' && sameArr(prev[p.k], rt.out[p.k]) && sameArr(prev[p.k + 'Color'], rt.out[p.k + 'Color'])) continue;
+            s.setData(pointsFor(rt, p)); continue;
+          }
           const n = calcB.length; const arr = rt.out[p.k] || []; const cols = rt.out[p.k + 'Color'];
           for (let k = Math.max(0, n - 2); k < n; k++) {
             const v = arr[k], time = calcB[k].time;
@@ -384,6 +411,7 @@
       }
       if (full) for (const rt of ind.values()) if (rt.vis && rt.own && ((rt.out && rt.out.div) || rt.divX)) attachDiv(rt);
       applyMarkers(); overlay.update();
+      if (!full) indCost = performance.now() - t0;
     }
     function addIndicator(id, params) {
       const def = IND.BY_ID[id]; if (!def) return null;
@@ -457,8 +485,9 @@
       }
     }
     function layoutPaneLegends() {
+      const nodes = paneLegEl.querySelectorAll('.ch-plg'); if (!nodes.length) return; // no sub-pane legend: no layout read
       const panes = chart.panes(); const base = chartEl.getBoundingClientRect();
-      for (const node of paneLegEl.querySelectorAll('.ch-plg')) {
+      for (const node of nodes) {
         const p = panes[+node.dataset.pane]; if (!p) continue;
         let top = 0; const h = p.getHTMLElement && p.getHTMLElement();
         if (h) top = h.getBoundingClientRect().top - base.top; else for (let k = 0; k < +node.dataset.pane; k++) top += panes[k].getHeight() + 1;
@@ -515,32 +544,62 @@
       if (eff !== cell().tf) { cell().tf = eff; if (want !== eff) ctx.toast(T.tfFallback.replace('{tf}', CORE.tfLabel(want))); }
       DP = SYM.dp != null ? SYM.dp : 2;
       ctx.onSymbol(api);
-      setState('loading'); hasMore = true; lastShown = null; daily = null; viewReady = false; loadedId = '';
+      setState('loading'); hasMore = true; lastShown = null; daily = null; viewReady = false; loadedId = ''; shownId = '';
       if (layers) { layers.detach(); layers.load(); }
       drawings.load(ctx.loadDraw(SYM.id)); drawings.setHidden(!!cell().drawsHidden);
       try {
-        const limit = opts.limit || (tfSec() < 3600 ? 1500 : 1000);
-        const data = await DATA.getBars(SYM.id, tf(), { limit });
+        // first page: one request for every provider (older pages load on scroll); chart-boot.js may already have it in flight
+        const limit = opts.limit || (BOOT ? BOOT.FIRST : tfSec() < 3600 ? 1500 : 1000);
+        const freshP = DATA.getBars(SYM.id, tf(), { limit });
+        let early = false;
+        if (BOOT && !opts.limit) {
+          // cached-first: the last bars of this symbol · TF (IndexedDB) are drawn at once unless the fresh ones are already here
+          let settled = false; freshP.then(() => { settled = true; }, () => { settled = true; });
+          const c = await BOOT.cached(SYM.id, tf());
+          if (c) await yieldTask();
+          if (my !== token || destroyed) return;
+          if (c && c.length && !settled) { early = true; showBars(c); }
+        }
+        const data = await freshP;
         if (my !== token || destroyed) return;
-        bars = data;
-        if (!bars.length) throw new Error('empty');
+        if (!data.length) throw new Error('empty');
+        if (early) swapBars(data); else showBars(data);
         loadedId = SYM.id;
-        DP = precision();
-        chart.applyOptions(options());
-        buildMain(); rebuildIndicators();
-        const n = disp.length;
-        if (!restoreView()) chart.timeScale().setVisibleLogicalRange({ from: Math.max(0, n - (ctx.isMobile() ? 70 : 160)), to: n + 8 });
         setTimeout(() => { if (my === token) viewReady = true; }, 600);
-        setState(null); renderLegend(); drawings.redraw();
         startLive(); ctx.onLoaded(api);
         if (layers) layers.runAll();
+        if (BOOT) BOOT.storeSoon(SYM.id, tf(), bars);
         if (tfSec() < 86400 && SYM.provider !== 'ratio' && DATA.supports(SYM, '1d')) DATA.getBars(SYM.id, '1d', { limit: 400 }).then((d) => { if (my === token) daily = d; }).catch(() => {});
       } catch (e) {
         if (my !== token || destroyed) return;
-        console.warn('chart load', SYM.id, tf(), e && e.message); bars = []; disp = []; calcB = []; if (mainSeries) mainSeries.setData([]);
+        console.warn('chart load', SYM.id, tf(), e && e.message); bars = []; disp = []; calcB = []; shownId = ''; if (mainSeries) mainSeries.setData([]);
         setState('error');
       }
     }
+    const yieldTask = () => new Promise((r) => { const ch = new MessageChannel(); ch.port1.onmessage = () => r(); ch.port2.postMessage(0); });
+    function showBars(data) {
+      bars = data; shownId = SYM.id;
+      DP = precision();
+      chart.applyOptions(options());
+      buildMain(); rebuildIndicators();
+      const n = disp.length;
+      if (!restoreView()) chart.timeScale().setVisibleLogicalRange({ from: Math.max(0, n - (ctx.isMobile() ? 70 : 160)), to: n + 8 });
+      setState(null); renderLegend(); drawings.redraw();
+      if (ctx.onShown) ctx.onShown(api);
+    }
+    // fresh bars replace the cached ones drawn first: same series, view kept at the same distance from the last bar
+    function swapBars(data) {
+      const ts = chart.timeScale(); const r = ts.getVisibleLogicalRange(); const before = disp.length;
+      const dp = DP; bars = data; DP = precision();
+      if (DP !== dp) { chart.applyOptions(options()); buildMain(); rebuildIndicators(); } else {
+        transform(); mainSeries.setData(mainData());
+        for (const rt of ind.values()) if (rt.vis) { rt.out = safeCalc(rt.def, calcB, rt.inst.params); setSeriesData(rt); }
+        applyMarkers(); overlay.update();
+      }
+      if (r) { const off = before - 1 - r.to; const to = disp.length - 1 - off; ts.setVisibleLogicalRange({ from: to - (r.to - r.from), to }); }
+      renderLegend(); drawings.redraw();
+    }
+    function persistBars() { if (BOOT && loadedId === SYM.id && bars.length) BOOT.store(SYM.id, tf(), bars); }
     function startLive() {
       stopLive();
       if (!bars.length || ctx.hidden()) return;
@@ -548,33 +607,59 @@
       unLive = DATA.subscribeBars(SYM.id, tf(), onLive);
     }
     function stopLive() { if (unLive) { unLive(); unLive = null; } }
-    let liveQ = [], liveRaf = 0;
-    function onLive(bar) { liveQ.push(bar); if (!liveRaf) liveRaf = requestAnimationFrame(flushLive); }
+    // Live ticks: the main series gets each tick at once (lightweight-charts paints it in its next frame); everything
+    // else (watchlist / alert hook, indicators, legend, layers) runs once per animation frame for all ticks of that frame.
+    // The first tick of a frame is applied at once; further ticks in the same frame (bursts of trades) are folded into one
+    // update at the frame (flushLive), so a busy feed never costs more than two series updates per frame.
+    let liveRaf = 0, liveAppended = false, liveFull = false, livePending = false, liveDidNow = false, liveNewBar = false, indIdle = 0, liveAt = 0, liveT = 0;
+    // while the user wheels / drags / pinches this pane, ticks wait until the gesture pauses (250 ms): pan and zoom frames
+    // only redraw the view, never a data update on top of it
+    let interactUntil = 0;
+    const markInteract = (e) => { if (e.type !== 'pointermove' || e.buttons) interactUntil = performance.now() + 250; };
+    for (const ev of ['wheel', 'pointermove', 'touchmove']) chartEl.addEventListener(ev, markInteract, { passive: true, capture: true });
+    const liveGap = () => { const now = performance.now(); return Math.max(now < busyUntil ? busyGap : 0, interactUntil > now ? interactUntil - now + (now - liveAt) : 0); };
+    function applyMain() {
+      livePending = false; liveAt = performance.now();
+      if (liveFull) return;
+      const prevLen = disp.length; transform(); const n = disp.length; const t = cell().type;
+      if (n < prevLen) { liveFull = true; return; }
+      const nb = liveNewBar; liveNewBar = false; // (for candles disp is bars itself, so its length already counts the new bar)
+      try { if ((nb || n > prevLen) && n > 1) mainSeries.update(mainPoint(n - 2, t)); mainSeries.update(mainPoint(n - 1, t)); } catch (e) { liveFull = true; }
+    }
+    function onLive(bar) {
+      if (destroyed || !bars.length || !mainSeries) return;
+      const last = bars[bars.length - 1];
+      if (bar.time > last.time) { bars.push(bar); liveAppended = true; liveNewBar = true; } else if (bar.time === last.time) bars[bars.length - 1] = bar; else return;
+      if (isNonTime() || cell().s.closedOnly) liveFull = true;
+      else if (!liveDidNow && performance.now() - liveAt >= liveGap()) { liveDidNow = true; applyMain(); } else livePending = true;
+      if (liveRaf || liveT) return;
+      const wait = liveGap() - (performance.now() - liveAt);
+      if (livePending && wait > 16) liveT = setTimeout(() => { liveT = 0; if (!liveRaf) liveRaf = requestAnimationFrame(flushLive); }, wait);
+      else liveRaf = requestAnimationFrame(flushLive);
+    }
     function flushLive() {
-      liveRaf = 0; if (destroyed || !bars.length || !mainSeries) { liveQ = []; return; }
-      let appended = false;
-      for (const bar of liveQ) {
-        const last = bars[bars.length - 1];
-        if (bar.time > last.time) { bars.push(bar); appended = true; } else if (bar.time === last.time) bars[bars.length - 1] = bar;
-      }
-      liveQ = [];
+      liveRaf = 0; liveDidNow = false; if (destroyed || !bars.length || !mainSeries) { liveAppended = liveFull = livePending = false; return; }
+      const hold = interactUntil - performance.now();
+      if (hold > 0) { if (!liveT) liveT = setTimeout(() => { liveT = 0; if (!liveRaf) liveRaf = requestAnimationFrame(flushLive); }, hold + 5); return; }
+      if (livePending) applyMain();
+      const appended = liveAppended, full = liveFull; liveAppended = liveFull = false;
       const last = bars[bars.length - 1];
       ctx.onTick(SYM.id, last.close);
-      const nonTime = isNonTime();
-      const prevLen = disp.length;
-      transform();
-      const data = mainData(); const n = data.length;
-      if (nonTime || cell().s.closedOnly || disp.length < prevLen) mainSeries.setData(data);
-      else { try { if ((appended || n > prevLen) && n > 1) mainSeries.update(data[n - 2]); mainSeries.update(data[n - 1]); } catch (e) { mainSeries.setData(data); } }
+      if (full) { transform(); mainSeries.setData(mainData()); }
       const now = performance.now();
-      if (appended || nonTime) { clearTimeout(indTimer); recomputeIndicators(true); lastIndAt = now; }
-      else if (now - lastIndAt > 250) { recomputeIndicators(false); lastIndAt = now; }
-      else if (!indTimer) indTimer = setTimeout(() => { indTimer = 0; if (!destroyed) { recomputeIndicators(false); lastIndAt = performance.now(); } }, 260);
+      if (full) { clearTimeout(indTimer); indTimer = 0; recomputeIndicators(true); lastIndAt = now; }
+      else if (appended) {
+        // new bar: last points now, the full re-set (repainting indicators, divergences) when the main thread is idle
+        clearTimeout(indTimer); indTimer = 0; recomputeIndicators(false); lastIndAt = now;
+        if (!indIdle) indIdle = idleCb(() => { indIdle = 0; if (!destroyed && bars.length) recomputeIndicators(true); });
+      } else if (now - lastIndAt > Math.max(250, 8 * indCost)) { recomputeIndicators(false); lastIndAt = now; }
+      else if (!indTimer) indTimer = setTimeout(() => { indTimer = 0; if (!destroyed) { recomputeIndicators(false); lastIndAt = performance.now(); } }, Math.max(260, 8 * indCost + 10));
       if (lastShown == null) updateLegend(null);
       if (layers) layers.onTick();
     }
+    const idleCb = (fn) => (window.requestIdleCallback ? window.requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 200));
     async function loadMore() {
-      if (!bars.length) return;
+      if (!bars.length || loadedId !== SYM.id) return;
       loadingMore = true; const my = token;
       try {
         const older = (await DATA.getBars(SYM.id, tf(), { endSec: bars[0].time, limit: 1000 })).filter((b) => b.time < bars[0].time);
@@ -719,7 +804,7 @@
 
     const api = {
       i, el, chart, drawings, chartEl,
-      get bars() { return bars; }, get disp() { return disp; }, get calcBars() { return calcB; }, get series() { return mainSeries; }, get sym() { return SYM; }, get cell() { return cell(); }, get dp() { return DP; }, get ind() { return ind; }, get loadedSym() { return loadedId; },
+      get bars() { return bars; }, get disp() { return disp; }, get calcBars() { return calcB; }, get series() { return mainSeries; }, get sym() { return SYM; }, get cell() { return cell(); }, get dp() { return DP; }, get ind() { return ind; }, get loadedSym() { return loadedId; }, get shownSym() { return shownId; }, persistBars,
       fmt, load, buildMain: () => { if (!bars.length) return; const before = disp.length; buildMain(); rebuildIndicators(); if (disp.length !== before) { const n = disp.length; chart.timeScale().setVisibleLogicalRange({ from: Math.max(0, n - (ctx.isMobile() ? 70 : 160)), to: n + 8 }); } if (layers) layers.runAll(); },
       layers, snapshotBare, sessionKind, sessionLive, saveView, restoreView, relayout, rebuildIndicators, addIndicator, removeIndicator, toggleIndicator, indTitle, applyTheme, applySettings, renderLegend, layoutPaneLegends,
       tick, setCrosshair, clearCrosshair, getRange, setRange, startLive, stopLive, snapshotCanvas, destroy, allowed, tfSec, overlay,

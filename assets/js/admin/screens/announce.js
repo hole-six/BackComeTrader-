@@ -28,7 +28,7 @@ function loadBanner() {
   if (bannerReady) return bannerReady;
   bannerReady = new Promise((res) => {
     if (!document.querySelector('link[data-bca-css]')) {
-      const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/assets/css/announce.css?v=1'; l.setAttribute('data-bca-css', ''); document.head.appendChild(l);
+      const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/assets/css/announce.css?v=2'; l.setAttribute('data-bca-css', ''); document.head.appendChild(l);
     }
     if (window.BCAnnounce) return res(window.BCAnnounce);
     const s = document.createElement('script'); s.src = '/assets/js/announce.js'; s.setAttribute('data-no-auto', '');

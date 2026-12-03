@@ -21,6 +21,28 @@ import { header, footer, overlays } from './chrome.mjs';
 import { applyRedirects } from './redirects.mjs';
 import { BRAND, brandHtml, brandText, brandTitle } from '../config/brand.mjs';
 import { stripHiddenLinks, supportedScript } from '../config/brokers.mjs';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+// Content-hash version on our own CSS / JS URLs (/assets/x.js -> /assets/x.js?h=<8 hex of the file>): nginx serves an
+// ?h= asset with a one-year immutable Cache-Control (deploy/nginx-backcomtrader.vn.conf), so a repeat visit loads
+// scripts and styles from the browser cache without a single revalidation round trip, and a changed file gets a new URL.
+const ASSET_ROOT = fileURLToPath(new URL('../../', import.meta.url));
+const assetVer = new Map();
+// CI rewrites shipped JS/CSS after the build (scripts/brand/scrub-dist.mjs, deploy/guards/*.pl): their source is part of
+// every version, so a changed rewrite rule also gives every asset a new URL
+const POST_BUILD = ['scripts/brand/scrub-dist.mjs', 'deploy/guards/socials.pl', 'deploy/guards/applinks.pl'].map((p) => { try { return readFileSync(ASSET_ROOT + p); } catch { return ''; } });
+function versioned(html) {
+  return html.replace(/((?:src|href)=")(\/assets\/[\w./-]+\.(?:css|js|mjs))(")/g, (m, a, p, z) => {
+    let v = assetVer.get(p);
+    if (v === undefined) {
+      try { const h = createHash('sha1').update(readFileSync(ASSET_ROOT + p.slice(1))); for (const x of POST_BUILD) h.update(x); v = h.digest('hex').slice(0, 8); } catch { v = ''; }
+      assetVer.set(p, v);
+    }
+    return v ? a + p + '?h=' + v + z : m;
+  });
+}
 
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -45,7 +67,7 @@ export function renderPage(o) {
   // Brand wording rule (src/config/brand.mjs): "Backcom.io"/products -> BackComTrader, the generic word "Backcom" stays;
   // URLs, e-mails, codes, handles and channel names untouched. One site suffix in the title.
   const T = brandTitle(title); const D = brandText(description);
-  return `<!doctype html>
+  return versioned(`<!doctype html>
 <html lang="${lang === 'vi' ? 'vi-VN' : 'en'}" data-theme="dark" data-scroll-behavior="smooth">
 <head>
 <meta charset="utf-8">
@@ -88,7 +110,7 @@ ${overlays({ lang, url, chrome })}`))}
 <script src="/assets/js/core.js" defer></script>
 ${chrome === 'none' ? '' : '<script src="/assets/js/site-auth.js" defer></script>\n'}${js.map((s) => `<script src="${s}" defer></script>`).join('\n')}
 ${chrome === 'full' ? '<script src="/assets/js/broker-live.js" defer></script>\n' : ''}${chrome === 'none' ? '' : '<script src="/assets/js/announce.js" defer></script>\n'}</body>
-</html>`;
+</html>`);
 }
 
 export { esc };

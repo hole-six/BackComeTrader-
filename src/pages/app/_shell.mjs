@@ -50,7 +50,7 @@ export const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&
 export const LANGS = ['en', 'vi'];
 export const both = (fn) => LANGS.map((l) => fn(l));
 export const appUrl = (lang, path = '') => (lang === 'vi' ? '/vi/app' : '/app') + (path === '/' ? '' : path);
-export const VERSION = '2';
+export const VERSION = '3'; // '2' was served with a one-year immutable cache for ~2.5 h on 2026-12-03 (nginx ?v= rule, now ?h=): new URLs
 // Partner links + codes shown in the app (docs/DECISIONS.md "Exness partner codes", docs/PARTNER-CODES.md). Exness = the
 // owner's rebate link and code bc1000. XM and Vantage: pending owner, so the official site (src/config/brand.mjs PARTNER_GO)
 // and the current codes stay until the owner sends ours. The client reads them from #ap-boot (boot.partners).

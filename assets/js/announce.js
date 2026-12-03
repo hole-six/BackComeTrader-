@@ -22,7 +22,7 @@
   'use strict';
   var w = window, d = document, de = d.documentElement;
   if (w.BCAnnounce) return;
-  var CSS = '/assets/css/announce.css?v=1';
+  var CSS = '/assets/css/announce.css?v=2';
   var VKEY = 'bc_ann_seen';
   var UKEY = 'ann_seen_user:';
   var TZ = 'Asia/Ho_Chi_Minh';

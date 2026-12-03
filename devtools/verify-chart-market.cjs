@@ -47,7 +47,7 @@ const rec = (name, ok, info = '') => { results.push({ name, ok: !!ok, info }); c
     await p.evaluate(([s, t]) => { BCChart.setSymbol(s); BCChart.setTf(t); }, [sym, tf]);
     let ok = false, info = '';
     try {
-      await p.waitForFunction((s) => BCChart.layout.sym === s && BCChart.bars.length > 5 && BCChart.pane.el.querySelector('.ch-state').hidden, sym, { timeout: 30000 });
+      await p.waitForFunction((s) => BCChart.layout.sym === s && BCChart.pane.loadedSym === s && BCChart.bars.length > 5 && BCChart.pane.el.querySelector('.ch-state').hidden, sym, { timeout: 30000 });
       const r = await p.evaluate(() => ({ n: BCChart.bars.length, last: BCChart.bars[BCChart.bars.length - 1], tf: BCChart.layout.tf, legend: document.querySelector('.ch-lsym').textContent, src: document.querySelector('.ch-lsrc').textContent }));
       ok = true; info = `${r.n} bars @${r.tf}, last ${new Date(r.last.time * 1000).toISOString().slice(0, 16)} close ${r.last.close} · legend ${r.legend} · ${r.src}`;
     } catch (e) { info = await p.evaluate(() => (BCChart.pane.el.querySelector('.ch-state') || {}).textContent || '').catch(() => e.message); }

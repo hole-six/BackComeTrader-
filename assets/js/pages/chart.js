@@ -30,6 +30,7 @@
   function toHex(c) { const m = rgba(c || '#888888', 1).match(/\d+(\.\d+)?/g); if (!m) return '#888888'; return '#' + m.slice(0, 3).map((x) => Math.round(+x).toString(16).padStart(2, '0')).join(''); }
 
   // ---------- state (one namespaced localStorage key) ----------
+  let bootWl = true; // see afterFirstCandle (boot)
   const KEY = 'bc_chart_v1', KEY_ALERTS = 'bc_chart_alerts_v1', KEY_DRAW = (s) => 'bc-chart:draw:' + s, KEY_INDCATS = 'bc_chart_indcats';
   const DEF_SETTINGS = { bg: '', text: '', up: '', down: '', border: false, borderUp: '', borderDown: '', wick: true, wickUp: '', wickDown: '', scale: 'normal', gridV: true, gridH: true, gridColor: '', scaleBorder: '', invert: false, volume: true, legend: true, lastLine: true, watermark: false, wmOpacity: 13, follow: true, closedOnly: false, crosshair: 'normal', countdown: true, boxMode: 'atr', boxValue: 1, pnfRev: 3, lbLines: 3, volUp: '', volDown: '', macro: false, sessions: true };
   const volInst = () => ({ uid: 'vol' + Math.random().toString(36).slice(2, 6), id: 'VOL', params: IND.defaults('VOL'), visible: true, colors: {}, widths: {}, styles: {}, opac: {} });
@@ -550,7 +551,8 @@
     favEl.hidden = !f.visible;
     favEl.innerHTML = `<span class="ch-fav-drag" title="${esc(T.dragMove)}">${ic('drag')}</span><span class="ch-fav-tools">${f.favorites.map((t) => `<button type="button" class="ch-tool" data-tool="${t}" title="${esc(toolName(t))}">${ic(t === 'cursor' ? 'cursor' : t === 'alert' ? 'bell' : 't-' + t)}</button>`).join('')}</span>
       <button type="button" class="ch-tool" data-favpick title="${esc(T.favPick)}">${ic('star')}</button><button type="button" class="ch-tool" data-favhide title="${esc(T.hide)}">${ic('x')}</button>`;
-    placeFavBar(); syncRail();
+    if (bootWl) requestAnimationFrame(placeFavBar); else placeFavBar(); // boot: measure in the first frame, not mid-script
+    syncRail();
   }
   function placeFavBar() {
     const st = $('#ch-stage').getBoundingClientRect(); const w = favEl.offsetWidth || 300, h = favEl.offsetHeight || 40;
@@ -597,6 +599,7 @@
     return out;
   }
   function renderWatchlist() {
+    if (bootWl) return; // built right after the first candles (afterFirstCandle)
     const sel = $('#ch-wl-pick'); sel.innerHTML = S.watchlists.map((l, k) => `<option value="${k}"${k === S.activeWl ? ' selected' : ''}>${esc(l.name)}</option>`).join('');
     const scroll = $('#ch-wl').scrollTop;
     const cur = activePane() ? activePane().cell.sym : '';
@@ -629,11 +632,13 @@
     const b = baseline[id]; if (b && b.open) return CORE.pctChange(q.last, b.open).pct;
     return q.chgPct != null && !isNaN(q.chgPct) ? q.chgPct : null;
   }
-  function paintQuote(id, prevLast) {
+  // rows / flash: from the 1-s repaint below — one DOM query for all symbols, and the up/down flash is restarted in the
+  // next frame for every row at once instead of a forced reflow (offsetWidth) per row
+  function paintQuote(id, prevLast, rows, flash) {
     const q = quotes[id]; if (!q) return; const pct = pctOf(id);
-    for (const li of $$(`[data-sym="${CSS.escape(id)}"]`, app)) {
+    for (const li of rows ? rows.get(id) || [] : $$(`[data-sym="${CSS.escape(id)}"]`, app)) {
       const p = $('[data-q=last]', li), c = $('[data-q=chg]', li);
-      if (p) { p.textContent = fmtQuote(id, q.last); if (prevLast != null && q.last !== prevLast) { p.classList.remove('flash-up', 'flash-dn'); void p.offsetWidth; p.classList.add(q.last > prevLast ? 'flash-up' : 'flash-dn'); } }
+      if (p) { p.textContent = fmtQuote(id, q.last); if (prevLast != null && q.last !== prevLast) { p.classList.remove('flash-up', 'flash-dn'); const k = q.last > prevLast ? 'flash-up' : 'flash-dn'; if (flash) flash.push([p, k]); else { void p.offsetWidth; p.classList.add(k); } } }
       if (c) { if (pct != null) { const r = CORE.pctChange(100 + pct, 100); c.textContent = r.text; c.className = 'ch-wlc ' + (pct >= 0 ? 'up' : 'dn'); } else { c.textContent = ''; } }
     }
   }
@@ -645,7 +650,10 @@
   }
   setInterval(() => { // paint dirty rows at most once per second
     if (!dirty.size) return; const prevs = dirty.prevs || {};
-    for (const id of dirty) { paintQuote(id, prevs[id]); if (activePane() && id === activePane().cell.sym) renderInfo(); }
+    const rows = new Map(); for (const li of $$('[data-sym]', app)) { const k = li.dataset.sym; if (!rows.has(k)) rows.set(k, []); rows.get(k).push(li); }
+    const flash = [];
+    for (const id of dirty) { paintQuote(id, prevs[id], rows, flash); if (activePane() && id === activePane().cell.sym) renderInfo(); }
+    if (flash.length) requestAnimationFrame(() => flash.forEach(([p, k]) => p.classList.add(k)));
     dirty.clear(); dirty.prevs = {};
   }, 1000);
   let unQuotes = null, quoteTimer = 0, quoteSig = '';
@@ -1756,15 +1764,25 @@ LIMITS: 8 custom indicators per chart, 8 s per run, no fetch / DOM / storage ins
   // ---------- page visibility: stop sockets and polls while hidden ----------
   document.addEventListener('visibilitychange', () => {
     hiddenPage = document.hidden;
-    if (hiddenPage) { panes.forEach((p) => p && p.stopLive()); if (unQuotes) { unQuotes(); unQuotes = null; } clearInterval(quoteTimer); DATA.pause(); }
+    if (hiddenPage) { panes.forEach((p) => { if (p) { p.stopLive(); if (p.persistBars) p.persistBars(); } }); if (unQuotes) { unQuotes(); unQuotes = null; } clearInterval(quoteTimer); DATA.pause(); }
     else { DATA.resume(); panes.forEach((p) => p && p.startLive()); refreshQuoteSubs(true); window.dispatchEvent(new Event('resize')); }
   });
 
   // ---------- boot ----------
-  renderRail(); renderFavBar(); renderGrid(); renderWatchlist(); syncAll(); requestAnimationFrame(ovfAll); refreshQuoteSubs(true); refreshMtf(); save(); syncClock();
+  // Fast start (docs/research/chart-perf/RESULT.md): the panes are built first; the watchlist, quote feeds, MTF card and the
+  // symbol-universe refresh start once the first candles are on screen (ctx.onShown) or after 2.5 s, whichever comes first.
+  renderRail(); renderFavBar(); renderGrid(); syncAll(); requestAnimationFrame(ovfAll); save(); syncClock();
   $('#ch-mtf-toggle').setAttribute('aria-pressed', S.mtf);
   panes.forEach((p) => p && p.drawings.setLocked(S.drawLocked));
-  DATA.loadUniverse().then(() => { renderWatchlist(); if (pendingSym && DATA.resolve(pendingSym)) setSymbol(DATA.resolve(pendingSym).id); pendingSym = null; });
+  const loadUniv = () => DATA.loadUniverse().then(() => { renderWatchlist(); if (pendingSym && DATA.resolve(pendingSym)) setSymbol(DATA.resolve(pendingSym).id); pendingSym = null; });
+  if (pendingSym) loadUniv();
+  function afterFirstCandle() {
+    if (!bootWl) return;
+    bootWl = false; clearTimeout(bootT);
+    requestAnimationFrame(() => setTimeout(() => { renderWatchlist(); refreshQuoteSubs(true); refreshMtf(); if (!pendingSym) loadUniv(); }, 0));
+  }
+  ctx.onShown = afterFirstCandle;
+  const bootT = setTimeout(afterFirstCandle, 2500);
   // ?panel=indicators (app sidebar "Chỉ báo", owner 2026-12-03): open the indicator menu once on load, then drop the param
   if (new URLSearchParams(location.search).get('panel') === 'indicators') {
     try { const u = new URL(location.href); u.searchParams.delete('panel'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); } catch (e) { /* noop */ }

@@ -20,7 +20,7 @@ const NAV = navFor({ crypto: kindSupported('crypto') });
 const { icon } = await import(pathToFileURL(join(ROOT, 'assets/js/admin/icons.js')).href);
 
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const V = '20261202b';
+const V = '20261203a'; // bumped: the previous tag was briefly served immutable (nginx ?v= rule, now ?h=)
 const href = (lang, p) => (lang === 'en' ? '/en' : '') + p;
 const placeholder = (p) => p.replace(/:(\w+)/g, '_');
 const L = (lang, vi, en) => (lang === 'en' ? en : vi);
