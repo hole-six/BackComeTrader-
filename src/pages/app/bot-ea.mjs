@@ -15,14 +15,12 @@ const BROKERS = SUPPORTED.filter((s) => VENUES[s] && VENUES[s].kind === 'forex')
 const S = {
   vi: {
     title: 'Bot EA',
-    eyebrow: `${EA_NAME} · MT5 cho Windows`,
+    eyebrow: 'Bot EA · dành cho đối tác',
     h1a: 'Bot EA miễn phí', h1b: 'dành cho đối tác',
-    lead: 'Theo dõi hoàn phí, vào lệnh, chạy bot và đặt phanh rủi ro cho MT5, tất cả trong một app Windows. Miễn phí cho khách là đối tác của BackComTrader.',
-    points: ['Hoàn phí tháng này và hoàn phí đang bỏ lỡ', 'Lệnh đặt trong app vào thẳng MT5 của bạn', '5 bot: lưới vàng, phá kênh Keltner, copy, copy ngược, scalp Heikin Ashi', 'Năm phanh rủi ro chạy ngay trong MT5'],
-    meta: 'Windows 10/11 64-bit · cần MT5 · dùng được trên tài khoản demo',
+    lead: 'Kết nối tài khoản sàn qua link của BackComTrader hoặc đăng ký IB. Khi được duyệt, bạn vào nhóm Telegram của BackComTrader để tải bot miễn phí.',
     locked: 'Chưa mở khoá', unlocked: 'Đã mở khoá', checking: 'Đang kiểm tra…',
     ctaOn: 'Tham gia nhóm Telegram tải Bot EA', ctaOff: 'Cần trở thành đối tác',
-    ctaHintOn: 'Bot được tải miễn phí trong nhóm Telegram dành riêng cho đối tác.',
+    ctaHintOn: 'Bot được tải miễn phí trong nhóm Telegram của BackComTrader.',
     ctaHintOff: 'Hoàn thành 1 trong 2 cách bên dưới để mở khoá.',
     statusTitle: 'Trạng thái của bạn', statusSub: 'Chỉ cần đạt 1 trong 2 điều kiện.',
     condBroker: 'Tài khoản sàn đối tác đã được duyệt', condBrokerNone: 'Chưa có tài khoản Exness, XM hoặc Vantage nào được duyệt',
@@ -47,22 +45,17 @@ const S = {
     fPendingT: 'Yêu cầu đang chờ duyệt', fPendingD: 'Đã gửi {date} · IB {account}',
     fRejectedT: 'Yêu cầu trước chưa được duyệt', fRejectedD: 'Lý do: {reason}. Bạn có thể kiểm tra lại và gửi yêu cầu mới.',
     fApprovedT: 'Đăng ký IB đã được duyệt', fApprovedD: 'IB {account}',
-    featTitle: 'Bạn nhận được gì',
-    feats: [['bc-ic-rebate', 'Theo dõi hoàn phí', 'Hoàn phí tháng này và phần đang bỏ lỡ trên từng tài khoản.'], ['bc-ic-platform', 'Vào lệnh nhanh', 'Đặt lệnh trong app, lệnh vào thẳng MT5 của bạn.'], ['bc-ic-ea-bot', '5 bot giao dịch', 'Lưới vàng, phá kênh Keltner, copy, copy ngược và scalp Heikin Ashi.'], ['bc-ic-risk', 'Phanh rủi ro', 'Năm phanh rủi ro chạy ngay trong MT5 để giữ tài khoản an toàn.']],
-    more: `Xem chi tiết ${EA_NAME}`,
     risk: 'Giao dịch CFD và forex có đòn bẩy, rủi ro mất vốn cao. Bot EA là công cụ hỗ trợ, không đảm bảo lợi nhuận. Hãy chạy thử trên tài khoản demo trước.',
     err: 'Không tải được trạng thái. Thử lại sau.', retry: 'Thử lại',
   },
   en: {
     title: 'Bot EA',
-    eyebrow: `${EA_NAME} · MT5 for Windows`,
+    eyebrow: 'Bot EA · for partners',
     h1a: 'Free Bot EA', h1b: 'for partners',
-    lead: 'Track your rebates, place trades, run bots and set risk brakes for MT5, all in one Windows app. Free for customers who are BackComTrader partners.',
-    points: ['This month’s rebates and the ones you’re missing', 'Trades placed in the app go straight into your MT5', '5 bots: gold grid, Keltner breakout, copy, reverse copy, Heikin Ashi scalp', 'Five risk brakes that run inside MT5'],
-    meta: 'Windows 10/11 64-bit · requires MT5 · works on a demo account',
+    lead: 'Link a broker account opened with the BackComTrader link, or register as an IB. Once approved, join the BackComTrader Telegram group to download the bot for free.',
     locked: 'Locked', unlocked: 'Unlocked', checking: 'Checking…',
     ctaOn: 'Join the Telegram group to get the Bot EA', ctaOff: 'Become a partner first',
-    ctaHintOn: 'The bot is downloaded free in the partners-only Telegram group.',
+    ctaHintOn: 'The bot is downloaded free in the BackComTrader Telegram group.',
     ctaHintOff: 'Complete one of the two ways below to unlock it.',
     statusTitle: 'Your status', statusSub: 'You only need one of the two.',
     condBroker: 'Partner broker account approved', condBrokerNone: 'No approved Exness, XM or Vantage account yet',
@@ -87,9 +80,6 @@ const S = {
     fPendingT: 'Request awaiting review', fPendingD: 'Sent {date} · IB {account}',
     fRejectedT: 'Your last request was not approved', fRejectedD: 'Reason: {reason}. You can check and send a new request.',
     fApprovedT: 'IB registration approved', fApprovedD: 'IB {account}',
-    featTitle: 'What you get',
-    feats: [['bc-ic-rebate', 'Rebate tracking', 'This month’s rebates and what you are missing, per account.'], ['bc-ic-platform', 'Fast entries', 'Place trades in the app; they go straight into your MT5.'], ['bc-ic-ea-bot', '5 trading bots', 'Gold grid, Keltner breakout, copy, reverse copy and Heikin Ashi scalp.'], ['bc-ic-risk', 'Risk brakes', 'Five risk brakes that run inside MT5 to keep the account safe.']],
-    more: `${EA_NAME} details`,
     risk: 'CFD and forex trading is leveraged and carries a high risk of losing money. The Bot EA is a tool and does not guarantee profit. Try it on a demo account first.',
     err: 'Could not load your status. Try again later.', retry: 'Retry',
   },
@@ -101,14 +91,13 @@ const CLIENT_KEYS = ['locked', 'unlocked', 'checking', 'ctaOn', 'ctaOff', 'ctaHi
 function body(lang) {
   const s = S[lang];
   const L = lang === 'vi' ? 'vi' : 'en';
-  const shot = `/assets/img/promos/lamboea/lamboea-home-${L}-960.webp`;
   const step = (n, t, d, extra = '') => `<li class="be-step"><span class="be-step-n">${n}</span><div class="be-step-b"><p class="be-step-t">${esc(t)}</p><p class="be-step-d">${esc(d)}</p>${extra}</div></li>`;
   const brokerBtns = `<div class="be-brokers">${BROKERS.map((b) => `<a class="be-broker" href="/${L}/go/${b.slug}" target="_blank" rel="noopener" data-track="cta_click" data-track-id="botea_open_${b.slug}"><img src="/assets/img/brand/brokers/${b.slug}.webp" alt="" width="22" height="22" loading="lazy" decoding="async"><span>${esc(b.name)}</span><span class="be-sr">${esc(s.openAt)}</span>${icon('external', 'be-ext')}</a>`).join('')}</div>`;
   const cond = (key) => `<li class="be-cond" data-cond="${key}" data-state="wait"><span class="be-tick" aria-hidden="true">${icon('check')}</span><div class="be-cond-b"><p class="be-cond-t">${esc(key === 'broker' ? s.condBroker : s.condIb)}</p><p class="be-cond-d" data-cond-d>${esc(s.checking)}</p></div></li>`;
   const i18n = Object.fromEntries(CLIENT_KEYS.map((k) => [k, s[k]]));
   return `<div class="ap-page be" data-botea data-state="loading">
 <script type="application/json" data-botea-i18n>${JSON.stringify(i18n).replace(/</g, '\\u003c')}</script>
-<section class="be-hero keep-dark" aria-labelledby="be-h1">
+<section class="be-hero be-hero--solo keep-dark" aria-labelledby="be-h1">
   <span class="be-hero-glow" aria-hidden="true"></span>
   <div class="be-hero-main">
     <p class="be-eyebrow"><img src="/assets/img/brand/logo-mark.svg" alt="" width="16" height="16">${esc(s.eyebrow)}</p>
@@ -119,10 +108,7 @@ function body(lang) {
       <a class="be-cta" data-botea-cta role="link" aria-disabled="true" tabindex="-1" target="_blank" rel="noopener">${icon('lock', 'be-cta-ic is-lock')}${icon('telegram', 'be-cta-ic is-tg')}<span data-botea-cta-t>${esc(s.ctaOff)}</span></a>
       <p class="be-cta-hint" data-botea-hint>${esc(s.ctaHintOff)}</p>
     </div>
-    <ul class="be-points">${s.points.map((p) => `<li>${icon('checkCircle')}<span>${esc(p)}</span></li>`).join('')}</ul>
-    <p class="be-meta">${esc(s.meta)}</p>
   </div>
-  <figure class="be-hero-shot"><img src="${shot}" alt="${esc(EA_NAME)}" width="960" height="600" decoding="async" fetchpriority="high"></figure>
 </section>
 
 <section class="ap-card be-status" aria-labelledby="be-st-h">
@@ -164,11 +150,7 @@ function body(lang) {
   </div>
 </section>
 
-<section class="be-feats-wrap" aria-labelledby="be-ft-h">
-  <header class="be-sec-h"><h2 id="be-ft-h" class="be-h2">${esc(s.featTitle)}</h2></header>
-  <ul class="be-feats">${s.feats.map(([ic, t, d]) => `<li class="ap-card be-feat">${muse(ic, 40)}<p class="be-feat-t">${esc(t)}</p><p class="be-feat-d">${esc(d)}</p></li>`).join('')}</ul>
-  <p class="be-risk">${icon('alert')}<span>${esc(s.risk)} <a href="/${L}/lamboea">${esc(s.more)}</a></span></p>
-</section>
+<p class="be-risk">${icon('alert')}<span>${esc(s.risk)}</span></p>
 </div>`;
 }
 

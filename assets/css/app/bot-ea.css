@@ -126,3 +126,7 @@
 html[data-theme=light] .be-cond[data-state=ok] .be-cond-d, html[data-theme=light] .be-form-t, html[data-theme=light] .be-tag, html[data-theme=light] .be-step-n, html[data-theme=light] .be-risk a { color: #8A6400; }
 html[data-theme=light] .be[data-state=unlocked] .be-result { color: #8A6400; }
 .be-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* owner 2026-12-03: no app screenshot / feature list — single-column hero */
+@media (min-width: 1024px) { .be-hero.be-hero--solo { grid-template-columns: minmax(0, 1fr); max-width: none; } }
+.be-hero--solo .be-hero-main { max-width: 46rem; }
