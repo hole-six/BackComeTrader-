@@ -322,6 +322,8 @@ async function runStocks(ctx, kind) {
     const sym = r[0].slice(3);
     try {
       const j = await ctx.market.bars(r[0], '1d', { limit: 1000 });
+      // one pass over ~2 300 symbols: drop the relay's in-memory copy right away (it would hold every series until its sweep)
+      if (ctx.market.mem) for (const k of [...ctx.market.mem.keys()]) if (k.startsWith(`b|${r[0]}|`)) ctx.market.mem.delete(k);
       const d1 = j.bars.map((b) => ({ time: b.t, open: b.o, high: b.h, low: b.l, close: b.c, volume: b.v }));
       if (d1.length < 60 || ctx.now() / 1000 - d1[d1.length - 1].time > 10 * 86400) continue; // too short or not trading
       rows[sym] = spotEntry(d1.slice(-400), weekly(d1).slice(-200), S); liq[sym] = liquidity(d1); names[sym] = r[1];

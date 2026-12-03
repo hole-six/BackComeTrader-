@@ -34,6 +34,10 @@ const shot = async (p, n) => { if (SHOTS) await p.screenshot({ path: path.join(S
   await p.waitForTimeout(1500);
   const spotRows = await p.evaluate(() => [...document.querySelectorAll('[data-tbl="spot"] tbody tr')].filter((tr) => /LONG|FLAT/.test(tr.innerText)).length);
   rec('board: spot rows filled from /data/hub/signals/spot.json', spotRows >= 5 && got(/signals\/spot\.json$/).length, `${spotRows} visible rows`);
+  const stock = await p.evaluate(() => ["vn", "us"].map((k) => [...document.querySelectorAll('[data-tbl="' + k + '"] tbody tr')].filter((tr) => /LONG|FLAT/.test(tr.innerText)).length));
+  rec('board: VN + US stock tables from signals/vn.json + us.json', stock[0] >= 5 && stock[1] >= 5 && got(/signals.vn.json$/).length && got(/signals.us.json$/).length, 'VN ' + stock[0] + ', US ' + stock[1] + ' visible rows');
+  const vn30 = await p.evaluate(() => { const tr = document.querySelector('[data-tbl="coin"] tr[data-row="vn30f1m"]'); return tr ? tr.innerText.replace(/\s+/g, ' ') : ''; });
+  rec('board: VN30F1M row computed by the server', /LONG|SHORT|FLAT/.test(vn30), vn30.slice(0, 90));
   await shot(p, 'signal-board');
 
   // ---- Signal asset page (BTC)
@@ -68,6 +72,13 @@ const shot = async (p, n) => { if (SHOTS) await p.screenshot({ path: path.join(S
   rec('realized liquidations loaded from liq/btc/<day>.json', got(/liq\/btc\/\d{4}-\d{2}-\d{2}\.json$/).length > 0, got(/liq\/btc\//).join(', '));
   rec('GEX snapshot from the server', got(/gex\/btc\/today\.json$/).length > 0);
   await shot(p, 'structure-btc');
+
+  // ---- Market Structure (SPY): free delayed ETF chain → GEX + strikes
+  await p.goto(`${BASE}/vi/tools/chart?tab=structure&ms=SPY&mtf=1h`, { waitUntil: 'load', timeout: 60000 });
+  await p.waitForTimeout(8000);
+  const ban = await p.evaluate(() => { const b = document.querySelector('[data-k="banner"]'); return b && !b.hidden ? b.textContent : ''; });
+  rec('SPY: GEX from /data/hub/gex/spy/today.json (no paid-feed banner)', got(/gex.spy.today.json$/).length && !/paid feed|trả phí|cần/.test(ban), ban || 'no banner');
+  await shot(p, 'structure-spy');
 
   // ---- News tab
   await p.goto(`${BASE}/vi/tools/chart?tab=news&n_s=news`, { waitUntil: 'load', timeout: 60000 });
