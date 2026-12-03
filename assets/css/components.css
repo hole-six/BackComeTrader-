@@ -1158,6 +1158,16 @@ html[data-theme=light] .bc-gate-box { background: var(--color-white); }
 [data-theme="light"] .bc-feat-sum, [data-theme="light"] .bc-feat-it, [data-theme="light"] .bc-feat-tile { background: linear-gradient(100deg, rgb(242 181 12 / .16), rgb(255 226 122 / .12)); box-shadow: inset 0 0 0 1px rgb(184 134 11 / .4); }
 [data-theme="light"] .bc-feat-tx span { color: #5f5a50; }
 @media (prefers-reduced-motion: reduce) { .bc-feat-sum, .bc-feat-tile { animation: none; } }
+/* Bot EA group children (Tặng EA · Thuê VPS · Trade quỹ): chips under the menu item and a chip line under the mobile tiles */
+.bc-feat-subs { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 2px .75rem; padding: 0; list-style: none; }
+.bc-feat-sub { display: inline-flex; align-items: center; min-height: 26px; padding: 2px 8px; border-radius: 999px; font-size: .72rem; font-weight: 650; color: #FFE27A !important;
+  background: rgb(255 214 90 / .08); box-shadow: inset 0 0 0 1px rgb(255 214 90 / .3); text-decoration: none; white-space: nowrap; }
+.bc-feat-sub:hover, .bc-feat-sub:focus-visible { background: rgb(255 214 90 / .2); box-shadow: inset 0 0 0 1px rgb(255 214 90 / .6); }
+.bc-feat-subrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0 0; font-size: .75rem; }
+.bc-feat-subrow-t { font-weight: 700; color: rgb(255 226 122 / .8); margin-right: 2px; }
+.bc-feat-subrow .bc-feat-sub { min-height: 30px; }
+[data-theme="light"] .bc-feat-sub { color: #8A5D00 !important; background: rgb(242 181 12 / .12); box-shadow: inset 0 0 0 1px rgb(184 134 11 / .4); }
+[data-theme="light"] .bc-feat-subrow-t { color: #8A5D00; }
 
 /* Back to the app */
 .bc-appback { display: inline-flex; flex: none; align-items: center; gap: .375rem; height: 2.25rem; padding: 0 .875rem 0 .625rem; border-radius: 999px;

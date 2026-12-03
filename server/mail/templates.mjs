@@ -301,7 +301,7 @@ const BUILD = {
     preheader: `${d.name} · ${d.phone} · ${d.exchange || ''}`,
     paras: ['Một khách vừa gửi biểu mẫu tư vấn / đăng ký hoàn phí trên website.'],
     details: [['Tên', d.name], ['Email', d.email], ['Điện thoại', d.phone], ['Telegram', d.telegram], ['Sàn', d.exchange],
-      ['Ngôn ngữ', d.locale], ['Nguồn', d.source], ['Trang', d.page], ['Thời điểm', d.time], ['IP', d.ip], ['Mã lead', d.id != null ? '#' + d.id : '']],
+      ['Ngôn ngữ', d.locale], ['Nguồn', d.source], ['Trang', d.page], ['Nội dung', d.note], ['Thời điểm', d.time], ['IP', d.ip], ['Mã lead', d.id != null ? '#' + d.id : '']],
     after: ['Bấm "Trả lời" trong hộp thư để trả lời thẳng cho khách (Reply-To là email của khách).'],
   }),
 

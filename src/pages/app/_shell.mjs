@@ -370,9 +370,11 @@ for (const l of LANGS) Object.assign(EXTRA[l], V2[l]);
 // Featured sidebar items (owner 2026-12-03): five gold entries right under Overview, then Blog and the library.
 const NAVX = {
   en: { 'app:nav_backcom': 'Backcom', 'app:nav_chart': 'Chart', 'app:nav_signal': 'Signal', 'app:nav_botea': 'Bot EA', 'app:nav_ind': 'Indicators',
-    'app:nav_blog': 'Blog', 'app:nav_library': 'Library', 'app:nav_guides': 'Guides', 'app:sec_featured': 'Featured', 'app:nav_loading': 'Loading page…' },
+    'app:nav_blog': 'Blog', 'app:nav_library': 'Library', 'app:nav_guides': 'Guides', 'app:sec_featured': 'Featured', 'app:nav_loading': 'Loading page…',
+    'app:nav_ea_free': 'Free EA', 'app:nav_vps': 'VPS rental', 'app:nav_fund': 'Funded trading' },
   vi: { 'app:nav_backcom': 'Backcom', 'app:nav_chart': 'Biểu đồ', 'app:nav_signal': 'Signal', 'app:nav_botea': 'Bot EA', 'app:nav_ind': 'Chỉ báo',
-    'app:nav_blog': 'Blog', 'app:nav_library': 'Tài liệu', 'app:nav_guides': 'Hướng dẫn', 'app:sec_featured': 'Nổi bật', 'app:nav_loading': 'Đang tải trang…' },
+    'app:nav_blog': 'Blog', 'app:nav_library': 'Tài liệu', 'app:nav_guides': 'Hướng dẫn', 'app:sec_featured': 'Nổi bật', 'app:nav_loading': 'Đang tải trang…',
+    'app:nav_ea_free': 'Tặng EA', 'app:nav_vps': 'Thuê VPS', 'app:nav_fund': 'Trade quỹ' },
 };
 for (const l of LANGS) Object.assign(EXTRA[l], NAVX[l]);
 // Withdrawal-wallet strings the captured store lacks (the page showed raw keys): owner-neutral copy, USDT wallets only.
@@ -536,6 +538,8 @@ const P = {
   chartLine: '<path d="M4 4v16h16"/><path d="m7.5 14.5 3.5-4 3 2.5 4.5-6"/>',
   candles: '<path d="M7 3.5v3M7 15.5v5M17 3.5v5M17 17.5v3"/><rect x="5" y="6.5" width="4" height="9" rx="1"/><rect x="15" y="8.5" width="4" height="9" rx="1"/>',
   signal: '<path d="M12 12.5v8"/><circle cx="12" cy="10.5" r="2"/><path d="M8.2 6.8a5.4 5.4 0 0 0 0 7.4M15.8 6.8a5.4 5.4 0 0 1 0 7.4M5.3 4a9.4 9.4 0 0 0 0 13M18.7 4a9.4 9.4 0 0 1 0 13"/>',
+  server: '<rect x="3.5" y="4" width="17" height="7" rx="2"/><rect x="3.5" y="13" width="17" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/>',
+  trophy: '<path d="M8 4.5h8v5a4 4 0 0 1-8 0z"/><path d="M8 6.5H5.5a2.5 2.5 0 0 0 3 3.6M16 6.5h2.5a2.5 2.5 0 0 1-3 3.6M12 13.5V17M9 20.5h6M10 17h4v3.5h-4z"/>',
   bot: '<rect x="4.5" y="8" width="15" height="11" rx="3"/><path d="M12 4.5V8M9 13h.01M15 13h.01M9.5 16.5h5M2.5 12.5v3M21.5 12.5v3"/><circle cx="12" cy="3.8" r=".9"/>',
   wave: '<path d="M3 12h2.5l2-5 3.5 10 3-8 2 3h5"/>',
   history: '<path d="M4.2 13A8 8 0 1 0 6.5 6.4L4 9"/><path d="M4 4.5V9h4.5M12 8v4.5l3 2"/>',
@@ -589,7 +593,13 @@ export const NAV_GROUPS = [
     { key: 'rebates', label: 'app:nav_backcom', href: '/rebates/forex', icon: 'rebate', gold: true, match: ['/rebates/forex', '/rebates/connect'] },
     { key: 'chart', label: 'app:nav_chart', site: chartHref('?tab=chart'), icon: 'candles', gold: true },
     { key: 'signal', label: 'app:nav_signal', site: chartHref('?tab=signal'), icon: 'signal', gold: true },
-    { key: 'botea', label: 'app:nav_botea', href: '/bot-ea', icon: 'bot', gold: true, prefix: true },
+    // Bot EA group (owner 2026-12-03): expandable gold row (navGroup) with Tặng EA (the partner-gated free EA page),
+    // Thuê VPS and Trade quỹ. Same slugs in both languages, like every other app route.
+    { key: 'botea', label: 'app:nav_botea', icon: 'bot', gold: true, children: [
+      { key: 'botea-free', label: 'app:nav_ea_free', href: '/bot-ea', icon: 'gift', prefix: true },
+      { key: 'vps', label: 'app:nav_vps', href: '/vps', icon: 'server' },
+      { key: 'fund', label: 'app:nav_fund', href: '/trade-quy', icon: 'trophy' },
+    ] },
     { key: 'indicators', label: 'app:nav_ind', site: chartHref('?tab=chart&panel=indicators'), icon: 'wave', gold: true },
     { key: 'blog', label: 'app:nav_blog', site: (lang) => `/${lang === 'vi' ? 'vi' : 'en'}/blog`, icon: 'blog' },
     { key: 'library', label: 'app:nav_library', site: (lang) => `/${lang === 'vi' ? 'vi' : 'en'}/library`, icon: 'book' },
@@ -613,7 +623,7 @@ export const NAV_GROUPS = [
     { key: 'settings', label: 'dashboard/navigation:settings', href: '/settings', icon: 'settings', prefix: true },
   ] },
 ];
-export const NAV = NAV_GROUPS.flatMap((g) => g.items);
+export const NAV = NAV_GROUPS.flatMap((g) => g.items.flatMap((it) => it.children || [it]));
 // Lower links group: Blog, the library and the chart moved up into Overview (owner 2026-12-03); the app's own help
 // centre (/docs) stays here as "Guides" so the library keeps the "Tài liệu" label alone.
 export const RESOURCES = [
@@ -651,8 +661,26 @@ const FLAG = (code) => `/assets/img/brand/lang/${code === 'vi' ? 'vi' : 'en'}.sv
 const LANG_NAMES = { en: 'English', vi: 'Tiếng Việt' };
 const BROKER_LOGOS = [['exness', 'Exness'], ['xm', 'XM'], ['vantage', 'Vantage']];
 
+const itemOn = (path, it) => !it.site && (isActive(path, it.href, it.match) || (it.prefix && path.startsWith(it.href + '/')));
+// Expandable group (Bot EA): a <button aria-expanded aria-controls> row + an indented child list. Rendered open when the
+// current page is one of the children; assets/js/app/shell.js restores the remembered state (localStorage), animates it,
+// re-syncs it after in-app router swaps (the router only syncs <a> classes) and turns it into a flyout on the collapsed rail.
+function navGroup(lang, path, t, it, kind) {
+  const drawer = kind === 'drawer';
+  const on = it.children.some((c) => itemOn(path, c));
+  const id = `ap-grp-${it.key}-${drawer ? 'd' : 's'}`;
+  const label = esc(t(it.label));
+  const ic = drawer ? `<span class="ap-dsq${on ? ' is-on' : ''}${it.gold ? ' ap-gold-sq' : ''}">${icon(it.icon)}</span>` : icon(it.icon, 'ap-nav-ic');
+  const kids = it.children.map((c) => {
+    const con = itemOn(path, c);
+    return `<li><a href="${appUrl(lang, c.href)}" class="lg-item ${drawer ? 'ap-ditem' : 'ap-nav-item'} ap-grp-item${con ? ' lg-item-active' : ''}"${con ? ' aria-current="page"' : ''} data-nav="${c.key}">${icon(c.icon, 'ap-grp-ic')}<span class="ap-nav-label">${esc(t(c.label))}</span></a></li>`;
+  }).join('');
+  return `<li class="ap-grp${on ? ' has-active' : ''}" data-navgrp="${it.key}"><button type="button" class="lg-item ${drawer ? 'ap-ditem' : 'ap-nav-item'} ap-grp-btn${it.gold ? ' ap-gold' : ''}${on ? ' is-current' : ''}" aria-expanded="${on}" aria-controls="${id}" data-grp-btn${drawer ? '' : ` title="${label}"`}>${ic}<span class="ap-nav-label">${label}</span>${icon('chevronDown', 'ap-grp-chev')}</button><div class="ap-grp-panel" id="${id}" role="group" aria-label="${label}"><ul role="list" class="ap-grp-list">${kids}</ul></div></li>`;
+}
+
 function navItem(lang, path, t, it, kind) {
-  const on = !it.site && (isActive(path, it.href, it.match) || (it.prefix && path.startsWith(it.href + '/')));
+  if (it.children) return navGroup(lang, path, t, it, kind);
+  const on = itemOn(path, it);
   const ex = it.highlight === 'exness';
   const base = kind === 'drawer' ? 'lg-item ap-ditem' : 'lg-item ap-nav-item';
   const cls = (ex ? `lg-item-exness${on ? ' is-on' : ''}` : on ? 'lg-item-active' : '') + (it.gold ? ' ap-gold' : '');

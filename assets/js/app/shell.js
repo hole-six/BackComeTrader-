@@ -87,7 +87,87 @@ function syncCollapse() {
   const c = H.classList.contains('ap-collapsed');
   $$('[data-collapse]').forEach((b) => b.setAttribute('aria-pressed', String(c)));
 }
-D.addEventListener('click', (e) => { if (e.target.closest('[data-collapse]')) { H.classList.toggle('ap-collapsed'); syncCollapse(); } });
+D.addEventListener('click', (e) => { if (e.target.closest('[data-collapse]')) { H.classList.toggle('ap-collapsed'); syncCollapse(); syncGroups(); } });
+
+// ----------------------------------------------------------------------------------------------- expandable nav groups (Bot EA)
+// Markup: src/pages/app/_shell.mjs navGroup() (sidebar + drawer). Open state per group key, remembered in localStorage
+// ("bct_navgrp_<key>" = 1 / 0); a group whose child is the current page is always open. On the collapsed desktop rail the
+// children show in a flyout next to the icon (hover, focus or tap) instead of the inline list.
+const GRP_KEY = (k) => 'bct_navgrp_' + k;
+const grpStore = { get(k) { try { return localStorage.getItem(GRP_KEY(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(GRP_KEY(k), v ? '1' : '0'); } catch (e) { /* storage blocked */ } } };
+const grpOpen = {}; // key -> boolean (inline open state)
+const railCollapsed = (li) => H.classList.contains('ap-collapsed') && !!li.closest('.ap-aside') && W.matchMedia('(min-width: 1024px)').matches;
+function grpActive(li) { return !!li.querySelector('.ap-grp-panel a[aria-current="page"]'); }
+function paintGroup(li) {
+  const key = li.dataset.navgrp, btn = $('[data-grp-btn]', li); if (!btn) return;
+  const act = grpActive(li);
+  li.classList.toggle('has-active', act); btn.classList.toggle('is-current', act);
+  const sq = $('.ap-dsq', btn); if (sq) sq.classList.toggle('is-on', act);
+  const open = railCollapsed(li) ? li.classList.contains('is-fly') : !!grpOpen[key];
+  btn.setAttribute('aria-expanded', String(open));
+}
+function syncGroups(fromRouter) {
+  $$('[data-navgrp]').forEach((li) => {
+    const key = li.dataset.navgrp;
+    if (!(key in grpOpen)) { const s = grpStore.get(key); grpOpen[key] = s === '1'; }
+    if (grpActive(li) && (fromRouter || !grpOpen.__init)) grpOpen[key] = true; // auto-expand on a child page
+    if (!railCollapsed(li)) closeFly(li);
+    paintGroup(li);
+  });
+  grpOpen.__init = true;
+}
+function toggleGroup(li) {
+  const key = li.dataset.navgrp; const open = !grpOpen[key];
+  grpOpen[key] = open; grpStore.set(key, open);
+  $$(`[data-navgrp="${key}"]`).forEach(paintGroup);
+}
+// flyout (collapsed rail): the panel is position:fixed next to the button (escapes the rail's overflow clip)
+let flyTimer = 0;
+function openFly(li) {
+  $$('[data-navgrp].is-fly').forEach((x) => { if (x !== li) closeFly(x); });
+  clearTimeout(flyTimer);
+  const btn = $('[data-grp-btn]', li), panel = $('.ap-grp-panel', li); if (!btn || !panel) return;
+  const r = btn.getBoundingClientRect();
+  panel.style.setProperty('--fly-top', Math.max(8, Math.min(r.top - 6, W.innerHeight - 200)) + 'px');
+  panel.style.setProperty('--fly-left', (r.right + 10) + 'px');
+  li.classList.add('is-fly'); paintGroup(li);
+}
+function closeFly(li) { if (!li.classList.contains('is-fly')) return; li.classList.remove('is-fly'); paintGroup(li); }
+D.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-grp-btn]');
+  if (btn) {
+    const li = btn.closest('[data-navgrp]'); if (!li) return;
+    if (railCollapsed(li)) { if (li.classList.contains('is-fly')) closeFly(li); else openFly(li); }
+    else toggleGroup(li);
+    return;
+  }
+  const fly = e.target.closest('[data-navgrp].is-fly');
+  if (fly && e.target.closest('a')) { closeFly(fly); return; }
+  if (!fly) $$('[data-navgrp].is-fly').forEach(closeFly);
+});
+D.addEventListener('mouseover', (e) => {
+  const li = e.target.closest && e.target.closest('.ap-aside [data-navgrp]');
+  if (li && railCollapsed(li)) { clearTimeout(flyTimer); if (!li.classList.contains('is-fly')) openFly(li); }
+});
+D.addEventListener('mouseout', (e) => {
+  const li = e.target.closest && e.target.closest('.ap-aside [data-navgrp].is-fly'); if (!li) return;
+  if (e.relatedTarget && li.contains(e.relatedTarget)) return;
+  clearTimeout(flyTimer); flyTimer = setTimeout(() => closeFly(li), 220);
+});
+D.addEventListener('focusin', (e) => {
+  const li = e.target.closest && e.target.closest('.ap-aside [data-navgrp]');
+  $$('[data-navgrp].is-fly').forEach((x) => { if (x !== li) closeFly(x); });
+});
+D.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  const li = $('[data-navgrp].is-fly'); if (!li) return;
+  closeFly(li); const b = $('[data-grp-btn]', li); if (b) b.focus();
+});
+D.addEventListener('scroll', () => $$('[data-navgrp].is-fly').forEach(closeFly), { passive: true, capture: true }); // page or rail scroll
+W.addEventListener('resize', () => syncGroups());
+W.addEventListener('app:navigate', () => syncGroups(true));
+syncGroups();
+requestAnimationFrame(() => requestAnimationFrame(() => H.classList.add('ap-grp-ready'))); // animate user toggles only
 
 // ----------------------------------------------------------------------------------------------- drawer + mobile top bar (APP-56)
 let lastFocus = null;

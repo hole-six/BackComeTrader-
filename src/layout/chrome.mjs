@@ -133,12 +133,14 @@ const STAR = '<svg aria-hidden="true" class="bc-feat-star" viewBox="0 0 24 24" w
 const featList = (lang) => FEATURED[lang] || FEATURED.vi;
 const featLabel = (lang) => FEATURED.label[lang] || FEATURED.label.vi;
 function featMenu(lang) {
-  const items = featList(lang).map((f) => `<li><a href="${esc(f.href)}" class="bc-feat-it" data-feat="${f.key}"><span class="bc-feat-ic" aria-hidden="true">${FEATURED.icon[f.key]}</span><span class="bc-feat-tx"><b>${t(f.title)}</b><span>${t(f.desc)}</span></span></a></li>`).join('');
+  const subs = (f) => (f.children ? `<ul class="bc-feat-subs" aria-label="${esc(f.title)}">${f.children.map((c) => `<li><a href="${esc(c.href)}" class="bc-feat-sub">${t(c.title)}</a></li>`).join('')}</ul>` : '');
+  const items = featList(lang).map((f) => `<li${f.children ? ' class="bc-feat-has-subs"' : ''}><a href="${esc(f.href)}" class="bc-feat-it" data-feat="${f.key}"><span class="bc-feat-ic" aria-hidden="true">${FEATURED.icon[f.key]}</span><span class="bc-feat-tx"><b>${t(f.title)}</b><span>${t(f.desc)}</span></span></a>${subs(f)}</li>`).join('');
   return `<li class="bc-feat-li"><details data-bcnav data-bcnav-bar data-bc-feat class="bc-sec bc-feat"><summary class="bc-bar-item bc-feat-sum" title="${esc(featList(lang).map((f) => f.title).join(' · '))}">${STAR}<span class="bc-feat-sum-t">${t(featLabel(lang))}</span>${CHEV}</summary><div class="bc-mega bc-glass-menu bc-feat-menu"><ul class="bc-feat-list">${items}</ul></div></details></li>`;
 }
 function featRow(lang) {
   const items = featList(lang).map((f) => `<li><a href="${esc(f.href)}" class="bc-feat-tile" data-feat="${f.key}"><span class="bc-feat-ic" aria-hidden="true">${FEATURED.icon[f.key]}</span><span class="bc-feat-l">${t(f.title)}</span></a></li>`).join('');
-  return `<nav class="bc-feat-row" aria-label="${esc(featLabel(lang))}"><ul>${items}</ul></nav>`;
+  const groups = featList(lang).filter((f) => f.children).map((f) => `<p class="bc-feat-subrow"><span class="bc-feat-subrow-t">${t(f.title)}</span>${f.children.map((c) => `<a href="${esc(c.href)}" class="bc-feat-sub">${t(c.title)}</a>`).join('')}</p>`).join('');
+  return `<nav class="bc-feat-row" aria-label="${esc(featLabel(lang))}"><ul>${items}</ul>${groups}</nav>`;
 }
 
 function desktopNav(n, lang, url, v3 = false) {

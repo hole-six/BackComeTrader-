@@ -2,7 +2,7 @@ import { test, describe, before, after, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { startApp } from './helpers.mjs';
+import { startApp, linkFrom, ORIGIN } from './helpers.mjs';
 
 const VECTORS = JSON.parse(readFileSync(fileURLToPath(new URL('../../docs/research/rea/home-static/test-vectors.json', import.meta.url)), 'utf8'))
   .vectors.filter((v) => /^TV-CF-\d+$/.test(v.id));
@@ -89,6 +89,37 @@ describe('POST /api/consult (contract src/api/home-static.md)', () => {
   test('partner form exchange "Đối tác · <type>" accepted', async () => {
     const r = await post(payload({ name: 'Partner Co', email: 'p@x.co', phone: '+84 912 345 678', telegram: '', exchange: 'Đối tác · IB' }));
     assert.equal(r.status, 201);
+  });
+
+  test('app service forms: source vps / trade-quy and the request note are stored, mailed and shown to admins', async () => {
+    const n = (await t.mails()).length;
+    const note = 'Gói quan tâm: Tiêu chuẩn\nGhi chú: cần VPS gần máy chủ Exness';
+    const r = await post(payload({ name: 'Vps User', email: 'vps@x.co', phone: '0912345678', telegram: '@vps', exchange: 'Exness' }, { source: 'vps', page: '/vi/app/vps', note }));
+    assert.equal(r.status, 201);
+    const row = leads().at(-1);
+    assert.deepEqual([row.source, row.page, row.note, row.exchange], ['vps', '/vi/app/vps', note, 'Exness']);
+    const sent = (await t.mails()).slice(n);
+    assert.ok(sent.length >= 1);
+    assert.match(sent[0].text, /cần VPS gần máy chủ Exness/);
+    assert.match(sent[0].text, /vps/);
+    const fund = await post(payload({ name: 'Fund User', email: 'fund@x.co', phone: '0912345679', telegram: '', exchange: '' }, { source: 'trade-quy', page: '/app/trade-quy', locale: 'en', note: 'x'.repeat(1500) }));
+    assert.equal(fund.status, 201);
+    const f = leads().at(-1);
+    assert.equal(f.source, 'trade-quy');
+    assert.equal(f.note.length, 1000, 'note capped at 1000 characters');
+    // unknown source values still fall back to "page"; no note stays NULL
+    await post(payload({ name: 'Other', email: 'o@x.co', phone: '0912345670', telegram: '', exchange: '' }, { source: 'evil<script>' }));
+    assert.deepEqual([leads().at(-1).source, leads().at(-1).note], ['page', null]);
+    // admin list (Admin → Đăng Ký Tư Vấn) returns the source and the note
+    const PW = 'Secret123';
+    await t.client().post('/api/auth/register', { name: 'admin', email: 'admin@example.com', password: PW });
+    await t.client().get(linkFrom((await t.mails()).at(-1), '/api/auth/verify?token=').replace(ORIGIN, ''));
+    const admin = t.client();
+    assert.equal((await admin.post('/api/auth/login', { email: 'admin@example.com', password: PW })).status, 200);
+    const list = await admin.get('/api/admin/consult?q=vps@x.co');
+    assert.equal(list.status, 200);
+    const item = list.body.data.items.find((x) => x.email === 'vps@x.co');
+    assert.deepEqual([item.source, item.page, item.note], ['vps', '/vi/app/vps', note]);
   });
 
   test('honeypot: 200 and nothing stored', async () => {

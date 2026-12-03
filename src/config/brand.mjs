@@ -72,6 +72,12 @@ export const PARTNER_GO = Object.freeze({
   xm: Object.freeze({ name: 'XM', href: 'https://www.xm.com/' }),
   vantage: Object.freeze({ name: 'Vantage', href: 'https://www.vantagemarkets.com/' }),
 });
+// Forex VPS partner (owner 2026-12-03): HostingViet affiliate link, the primary CTA of the app's Thuê VPS page
+// (src/pages/app/vps.mjs). Change it here only; it is not a broker, so it stays out of PARTNER_GO.
+export const VPS_PARTNER = Object.freeze({
+  name: 'HostingViet',
+  href: 'https://hostingviet.vn/vps-forex-gia-re?htvclid=dWlkPTI0MDIxNzEwNTQ0ODE5JmFmZl9pZD0yNDA5MTAwNzA4NDE0ODY3&eid=vananh',
+});
 export const EA_NAME = 'Nam Anh EA';
 // Owner 2026-12-03: hide the Nam Anh EA entry from the header menu, mobile drawer and footer. true = show again.
 export const SHOW_EA = false;

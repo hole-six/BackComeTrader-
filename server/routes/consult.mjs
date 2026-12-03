@@ -14,6 +14,11 @@ export const INVALID_MESSAGE = {
   ko: '등록 정보가 올바르지 않습니다.',
 };
 const OK_MESSAGE = { vi: 'Đăng ký thành công.', en: 'Registration received.', ko: '등록이 완료되었습니다.' };
+// App service request forms (src/pages/app/vps.mjs, trade-quy.mjs): their own source value and a free-text request
+// summary (plan, broker, experience, account size, the customer's note) stored in the lead's note column.
+export const SOURCES = ['popup', 'page', 'vps', 'trade-quy'];
+const SOURCE_LABEL = { vps: 'Thuê VPS', 'trade-quy': 'Trade quỹ' };
+export const NOTE_MAX = 1000;
 
 /** Server-side validation (mirrors the client's validateConsult). Returns {field: ['invalid'|'too_fast']}. */
 export function validateConsult(v) {
@@ -30,8 +35,8 @@ export function validateConsult(v) {
 
 export function registerConsultRoutes(route, app) {
   const { db, mailer, limiter, config, log } = app;
-  const insert = db.prepare(`INSERT INTO consult_leads (name, email, phone, telegram, exchange, locale, source, page, fill_ms, ip, user_agent, created_at)
-                             VALUES (?,?,?,?,?,?,?,?,?,?,?,?)`);
+  const insert = db.prepare(`INSERT INTO consult_leads (name, email, phone, telegram, exchange, locale, source, page, note, fill_ms, ip, user_agent, created_at)
+                             VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)`);
 
   route('POST', '/api/consult', async (ctx) => {
     const rl = limiter.hit(`consult:${ctx.ip}`, RATE_LIMIT, RATE_WINDOW_MS);
@@ -44,8 +49,9 @@ export function registerConsultRoutes(route, app) {
       name: s('name'), email: s('email'), phone: s('phone'), telegram: s('telegram'),
       exchange: s('exchange').slice(0, 64), website: s('website'),
       locale: ['vi', 'en', 'ko'].includes(b.locale) ? b.locale : 'vi',
-      source: b.source === 'popup' ? 'popup' : 'page',
+      source: SOURCES.includes(b.source) ? b.source : 'page',
       page: s('page').slice(0, 300),
+      note: s('note').slice(0, NOTE_MAX),
       fillMs: typeof b.fillMs === 'number' ? b.fillMs : Number(b.fillMs),
     };
     if (!v.name || !v.email || !v.phone) return fail(ctx.res, 400, 'badBody');
@@ -57,10 +63,11 @@ export function registerConsultRoutes(route, app) {
     if (Object.keys(errors).length) return fail(ctx.res, 422, INVALID_MESSAGE[v.locale], errors);
 
     const t = app.now();
-    const r = insert.run(v.name, v.email, v.phone, v.telegram || null, v.exchange || null, v.locale, v.source, v.page || null,
+    const r = insert.run(v.name, v.email, v.phone, v.telegram || null, v.exchange || null, v.locale, v.source, v.page || null, v.note || null,
       Math.round(v.fillMs), ctx.ip, String(ctx.ua || '').slice(0, 300), t);
     const id = Number(r.lastInsertRowid);
-    app.notifier?.admin(`Lead tư vấn mới #${id}: ${v.name} · ${v.phone}${v.exchange ? ' · ' + v.exchange : ''}${v.telegram ? ' · TG ' + v.telegram : ''} (${v.source === 'popup' ? 'popup' : v.page || 'form'})`);
+    const tag = SOURCE_LABEL[v.source] ? `[${SOURCE_LABEL[v.source]}] ` : '';
+    app.notifier?.admin(`${tag}Lead tư vấn mới #${id}: ${v.name} · ${v.phone}${v.exchange ? ' · ' + v.exchange : ''}${v.telegram ? ' · TG ' + v.telegram : ''} (${v.source === 'popup' ? 'popup' : v.page || 'form'})${v.note ? '\n' + v.note.slice(0, 400) : ''}`);
     if (config.adminEmails.length && mailer.configured) {
       for (const to of config.adminEmails) {
         mailer.trySend('consult-lead', {
