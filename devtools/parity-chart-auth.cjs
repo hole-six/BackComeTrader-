@@ -27,7 +27,7 @@ function runAuthVectors(X, I, C, V) {
     [/^OBS-V7$/, 'valuation legend (needs the P/E feed, src/api/chart.md §6)'],
     [/^OBS-V5$/, 'reference POSTs strategies to its server; BackComTrader computes its own built-ins in the browser (never calls that endpoint)'],
     [/^OBS-V6$/, 'Hyperliquid socket protocol — data layer outside this task (chart-data.js live stream, exercised by the live browser steps)'],
-    [/^REG-V([3-9]|1[0-4])$|^SMC-V/, 'volume-profile / regime / SMC formulas — other ledger rows (DELTA #16, #19), not in this task'],
+    [/^REG-V([5-9]|1[0-4])$/, 'regime-strip formulas (reference regime registry; BackComTrader ships its own regime set)'],
   ];
   for (const v of V) {
     const x = v.input, e = v.expected;
@@ -137,6 +137,23 @@ function runAuthVectors(X, I, C, V) {
         }
         case 'REG-V15': { const g = x.syms.map((s) => ({ sym: s, ccys: X.econCcys(s) })); ok(v, same(g, e), g); break; }
         case 'REG-V16': { const g = X.econGroups(x.events, x.barTimes, C.tfSecs(x.tf), x.sym).map((q) => ({ l: q.l, ccy: q.ccy, titles: q.titles })); ok(v, same(g, e), g); break; }
+        case 'REG-V3': { const b = x.bars.map((q) => ({ open: q.o, high: q.h, low: q.l, close: q.c, volume: q.v })); const r = I.vpBin(b, 0, b.length - 1, x.rows); const g = { min: r.min, max: r.max, rowH: r.rowH, sums: r.sums, up: r.up, poc: r.poc, vaLo: r.vaLo, vaHi: r.vaHi, pocPrice: r.pocPrice, vah: r.vah, val: r.val }; ok(v, same(g, e), g); break; }
+        case 'REG-V4': { const b = [0, 1].map(() => ({ open: 5, high: 5, low: 5, close: 5, volume: 10 })); const r = I.vpBin(b, 0, 1, x.rows); const g = { min: r.min, max: r.max, sums: r.sums, poc: r.poc, vaLo: r.vaLo, vaHi: r.vaHi }; ok(v, same(g, e), g); break; }
+        case 'SMC-V1': case 'SMC-V2': case 'SMC-V3': {
+          let bars;
+          if (v.id === 'SMC-V3') { // synth(400, 12345) exactly as the ledger fixture generator describes
+            let sd = 12345; const rnd = () => { sd = (Math.imul(1664525, sd) + 1013904223) >>> 0; return sd / 4294967296; }; const r4 = (q) => Math.round(q * 1e4) / 1e4;
+            bars = []; let px = 100;
+            for (let i = 0; i < 400; i++) { const dr = i < 150 ? 0.25 : i < 250 ? 0 : -0.25; const o = px; const c = r4(px + dr + (rnd() - 0.5) * 1.2); const h = r4(Math.max(o, c) + rnd() * 0.6); const l = r4(Math.min(o, c) - rnd() * 0.6); const vol = Math.round(1000 + rnd() * 1000 + (i % 37 === 0 ? 3000 : 0)); bars.push({ time: 1767225600 + i * 3600, open: o, high: h, low: l, close: c, volume: vol }); px = c; }
+          } else bars = V.find((q) => q.id === 'SMC-V1').input.bars.map((q, i) => ({ time: i, open: q.o, high: q.h, low: q.l, close: q.c }));
+          const r = I.smcCompute(bars, v.input.params);
+          const z = (a, extra) => a.map((q) => Object.assign({ i: q.i1, endI: q.i2, top: q.top, bottom: q.bottom, bull: q.bull }, extra ? { active: q.active } : {}));
+          let g, want = e;
+          if (v.id === 'SMC-V1') g = { swings: r.swings.map((q) => ({ i: q.i, price: q.price, label: q.label })), struct: r.struct.map((q) => ({ fromI: q.i1, breakI: q.i2, price: q.price, bull: q.bull, choch: q.choch })), ob: z(r.ob, 1), fvg: z(r.fvg, 1), ifvg: z(r.ifvg, 1), liq: r.liq, pdz: r.pdz.map((q) => ({ i: q.i1, top: q.top, bottom: q.bottom, prem: q.prem })) };
+          else if (v.id === 'SMC-V2') { g = { fvg: z(r.fvg), ifvg: z(r.ifvg), ob: r.ob.map((q) => ({ i: q.i1, top: q.top, bottom: q.bottom, bull: q.bull })), pdz: r.pdz.map((q) => ({ top: q.top, bottom: q.bottom, prem: q.prem })) }; }
+          else g = { swings: r.swings.length, bos: r.struct.filter((q) => !q.choch).length, choch: r.struct.filter((q) => q.choch).length, liq: r.liq.length, zonesShown: { fvg: r.fvg.length, ifvg: r.ifvg.length, ob: r.ob.length }, pdz: r.pdz.length / 2 };
+          ok(v, same(g, want), g); break;
+        }
         default: skip(v, 'no BackComTrader counterpart');
       }
     } catch (er) { out.push({ id: v.id, pass: false, got: 'threw: ' + er.message }); }

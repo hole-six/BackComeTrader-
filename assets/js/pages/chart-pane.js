@@ -108,6 +108,52 @@
         }
       }
     }
+    // user colour / opacity for keyed geometry (SMC zones, lines, labels): inst.colors[ck] over the default, × inst.opac[ck] %
+    function ckCol(rt, o, a) { const col = (rt.inst.colors && rt.inst.colors[o.ck]) || o.color; const op = rt.inst.opac && rt.inst.opac[o.ck]; return tok(col, a * (op != null ? op / 100 : 1)); }
+    // ---------- volume profile (AUTH-121/122): bins the bars of the VISIBLE time range (right-anchored) or of each of the
+    // last N sessions (anchored at the session start; VN symbols bucket by the ICT day, others by the UTC day), POC + 70 % VA.
+    // Re-binned only when the range / bar count / last close changes (cache on the runtime), so pan and zoom stay cheap.
+    function drawVP(c, size, rt) {
+      const p = rt.inst.params; const B = calcB; if (B.length < 2 || !mainSeries) return;
+      const ts = chart.timeScale(); let vis = null; try { vis = ts.getVisibleRange(); } catch (e) { /* no data */ } if (!vis) return;
+      const rows = Math.max(5, Math.min(100, Math.round(p.rows) || 24)), wp = Math.max(10, Math.min(60, p.widthPct || 30)) / 100;
+      const last = B[B.length - 1]; const C = rt.vpc || (rt.vpc = { key: '', bins: [] }); const profs = [];
+      if (p.mode === 'session') {
+        const vn = sessionKind() === 'vn' || SYM.src === 'VN'; const sk = (t) => Math.floor((t + (vn ? 25200 : 0)) / 86400);
+        const nS = Math.max(1, Math.min(15, Math.round(p.sessions) || 5)); const ranges = []; let end = B.length - 1;
+        while (end >= 0 && ranges.length < nS) { const k = sk(B[end].time); let st = end; while (st > 0 && sk(B[st - 1].time) === k) st--; ranges.unshift([st, end]); end = st - 1; }
+        const key = 's:' + ranges.length + ':' + (ranges.length ? ranges[0][0] : 0) + ':' + B.length + ':' + last.time + ':' + last.close + ':' + rows;
+        if (C.key !== key) { C.key = key; C.bins = ranges.map((g) => ({ bin: IND.vpBin(B, g[0], g[1], rows), i0: g[0], i1: g[1] })); }
+        for (const g of C.bins) {
+          if (!g.bin || B[g.i1].time < vis.from || B[g.i0].time > vis.to) continue;
+          let xa = ts.timeToCoordinate(B[g.i0].time); const xb = ts.timeToCoordinate(B[g.i1].time); if (xb == null) continue; if (xa == null) xa = 0;
+          profs.push({ bin: g.bin, right: false, x0: xa, wMax: Math.max(8, Math.max(10, xb - xa) * wp) });
+        }
+      } else {
+        let i0 = 0, i1 = B.length - 1; while (i0 < i1 && B[i0].time < vis.from) i0++; while (i1 > i0 && B[i1].time > vis.to) i1--;
+        if (i1 - i0 < 1) return;
+        const key = 'v:' + i0 + ':' + i1 + ':' + B.length + ':' + last.time + ':' + last.close + ':' + rows;
+        if (C.key !== key) { C.key = key; C.bins = [{ bin: IND.vpBin(B, i0, i1, rows), i0, i1 }]; }
+        if (C.bins[0].bin) profs.push({ bin: C.bins[0].bin, right: true, x0: size.width, wMax: size.width * wp });
+      }
+      if (!profs.length) return;
+      const op = Math.max(5, Math.min(100, p.fillOp || 45)) / 100; const col = (k, d) => (rt.inst.colors && rt.inst.colors[k]) || d;
+      const upC = col('upC', TH.up), dnC = col('dnC', TH.down), lnC = col('pocC', '#ff9800');
+      for (const P of profs) {
+        const q = P.bin; const dir = P.right ? -1 : 1;
+        for (let r = 0; r < q.sums.length; r++) {
+          if (!q.sums[r]) continue; const y0 = Y(q.min + (r + 1) * q.rowH), y1 = Y(q.min + r * q.rowH); if (y0 == null || y1 == null) continue;
+          const w = q.sums[r] / q.maxV * P.wMax, wUp = w * (q.up[r] / q.sums[r]), wDn = w - wUp; const inVa = r >= q.vaLo && r <= q.vaHi;
+          const y = Math.min(y0, y1), h = Math.max(1, Math.abs(y1 - y0) - 1);
+          c.fillStyle = rgba(TH.css(upC), inVa ? op : op * 0.45); if (wUp > 0) c.fillRect(dir < 0 ? P.x0 - wUp : P.x0, y, wUp, h);
+          c.fillStyle = rgba(TH.css(dnC), inVa ? op : op * 0.45); if (wDn > 0) c.fillRect(dir < 0 ? P.x0 - wUp - wDn : P.x0 + wUp, y, wDn, h);
+        }
+        const xs = dir < 0 ? P.x0 - P.wMax : P.x0, xe = dir < 0 ? P.x0 : P.x0 + P.wMax;
+        const hl = (price, dash) => { const y = Y(price); if (y == null) return; c.beginPath(); c.setLineDash(dash); c.lineWidth = 1; c.strokeStyle = TH.css(lnC); c.moveTo(xs, y); c.lineTo(xe, y); c.stroke(); c.setLineDash([]); };
+        if (p.poc !== false) hl(q.pocPrice, []);
+        if (p.vaLines !== false) { hl(q.vah, [3, 3]); hl(q.val, [3, 3]); }
+      }
+    }
     function drawFg(c, size) {
       const r = visRange(); if (!r || !mainSeries) return;
       for (const rt of ind.values()) {
@@ -128,15 +174,16 @@
         for (const z of o.boxes || []) {
           const x1 = X(z.i1), x2 = X(z.i2 + 0.5); const y1 = Y(z.p1), y2 = Y(z.p2); if (x1 == null || x2 == null || y1 == null || y2 == null) continue;
           if (z.i2 < r.a - 2 || z.i1 > r.b + 2) continue;
-          c.fillStyle = tok(z.color, z.alpha || 0.1); c.fillRect(Math.min(x1, x2), Math.min(y1, y2), Math.abs(x2 - x1), Math.abs(y2 - y1));
+          c.fillStyle = z.ck ? ckCol(rt, z, z.alpha || 0.1) : tok(z.color, z.alpha || 0.1); c.fillRect(Math.min(x1, x2), Math.min(y1, y2), Math.abs(x2 - x1), Math.abs(y2 - y1));
           if (z.kind === 'htf') { c.strokeStyle = tok(z.color, 0.55); c.lineWidth = 1; c.strokeRect(Math.min(x1, x2), Math.min(y1, y2), Math.abs(x2 - x1), Math.abs(y2 - y1)); if (z.body) { const b1 = Y(z.body[0]), b2 = Y(z.body[1]); c.fillStyle = tok(z.color, 0.16); c.fillRect(Math.min(x1, x2), Math.min(b1, b2), Math.abs(x2 - x1), Math.max(1, Math.abs(b2 - b1))); } }
           if (z.text) { c.font = `600 10px ${TH.font}`; c.fillStyle = tok(z.color, 0.9); c.textBaseline = 'top'; c.fillText(z.text, Math.min(x1, x2) + 3, Math.min(y1, y2) + 2); }
         }
         for (const s of o.segs || []) {
           const x1 = X(s.i1), x2 = X(s.i2), y = Y(s.p1), y2 = Y(s.p2); if (x1 == null || x2 == null || y == null) continue;
-          c.strokeStyle = tok(s.color); c.lineWidth = 1; c.setLineDash(s.dash ? [4, 3] : []); c.beginPath(); c.moveTo(x1, y); c.lineTo(x2, y2); c.stroke(); c.setLineDash([]);
+          c.strokeStyle = s.ck ? ckCol(rt, s, 1) : tok(s.color); c.lineWidth = 1; c.setLineDash(Array.isArray(s.dash) ? s.dash : s.dash ? [4, 3] : []); c.beginPath(); c.moveTo(x1, y); c.lineTo(x2, y2); c.stroke(); c.setLineDash([]);
           if (s.text) { c.font = `600 10px ${TH.font}`; c.fillStyle = tok(s.color); c.textAlign = 'center'; c.textBaseline = 'bottom'; c.fillText(s.text, (x1 + x2) / 2, y - 2); c.textAlign = 'left'; }
         }
+        if (o.vp) drawVP(c, size, rt);
         if (o.profile) {
           const P = o.profile; const max = Math.max(...P.rows.map((q) => q.vol)) || 1; const span = size.width * 0.22; const right = size.width - 2;
           for (const q of P.rows) {
@@ -310,7 +357,7 @@
         if (!rt.vis || rt.inst.visible === false || !rt.out || !rt.out.markers) continue;
         for (const m of rt.out.markers) {
           const b = calcB[m.i]; if (!b) continue;
-          out.push({ time: b.time, position: m.pos === 'above' ? 'aboveBar' : m.pos === 'below' ? 'belowBar' : 'inBar', shape: m.shape === 'up' ? 'arrowUp' : m.shape === 'down' ? 'arrowDown' : 'circle', color: tok(m.color), text: m.text || '', size: m.shape === 'none' ? 0 : 1 });
+          out.push({ time: b.time, position: m.pos === 'above' ? 'aboveBar' : m.pos === 'below' ? 'belowBar' : 'inBar', shape: m.shape === 'up' ? 'arrowUp' : m.shape === 'down' ? 'arrowDown' : 'circle', color: m.ck ? ckCol(rt, m, 1) : tok(m.color), text: m.text || '', size: m.shape === 'none' ? 0 : 1 });
         }
       }
       out.sort((a, b) => a.time - b.time);
@@ -351,6 +398,8 @@
     }
     function indTitle(inst) {
       const def = IND.BY_ID[inst.id]; if (!def) return inst.id;
+      if (inst.id === 'SMC') return `SMC(${inst.params.swing}, ${T.smcZones || 'vùng'} ${inst.params.maxBoxes})`;
+      if (inst.id === 'VPROFILE') return inst.params.mode === 'session' ? `VP ${T.vpSess || 'Phiên'}(${inst.params.sessions})` : `VP ${T.vpVis || 'Visible'}`;
       const NT = { ob: 1, mid: 1, os: 1, fill: 1, maxBoxes: 1, look: 1, th: 1, rows: 1, va: 1, divLook: 1 };
       const vals = def.inputs.filter((x) => (x.t === 'int' || x.t === 'float') && !NT[x.k] && !(x.k === 'nbars' && inst.params.anchor !== 'nbars')).map((x) => inst.params[x.k]);
       const s = def.inputs.find((x) => x.k === 'source'); if (s && inst.params.source !== s.d) vals.push(inst.params.source);

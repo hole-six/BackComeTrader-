@@ -281,6 +281,7 @@
   const FLT = (k, vi, en, d, min = 0, max = 100, step = 0.1) => ({ t: 'float', k, l: T(vi, en), d, min, max, step });
   const SEL = (k, vi, en, d, o) => ({ t: 'select', k, l: T(vi, en), d, o });
   const BOOL = (k, vi, en, d) => ({ t: 'bool', k, l: T(vi, en), d });
+  const SMC_COL = { fvgUp: '#26a69a', fvgDn: '#ef5350', ifvgUp: '#00bfa5', ifvgDn: '#ff5252', obUp: '#2962ff', obDn: '#ff6d00', struct: '#facc15', choch: '#ff6d00', swing: '#787b86', eqh: '#ab47bc', eql: '#ab47bc', prem: '#ef5350', disc: '#26a69a' };
   const P = (k, l, c, extra) => Object.assign({ k, l, c, w: 2 }, extra || {});
   const regime = (id, short, vi, en, inputs, f) => ({ id, short, name: T(vi, en), pane: 'main', cat: 'regime', inputs, plots: [{ k: 'bg', l: 'Regime', c: 'up', t: 'bg' }], calc: f });
 
@@ -367,14 +368,27 @@
     { id: 'AD', short: 'A/D', name: T('Tích lũy/Phân phối (A/D)', 'Accumulation/Distribution'), pane: 'own', cat: 'volume', syn: 'tich luy phan phoi', inputs: [], plots: [P('ad', 'A/D', '--color-warn')], calc: (b) => { let s = 0; return { ad: b.map((x) => { const r = x.high - x.low; s += r ? ((x.close - x.low) - (x.high - x.close)) / r * (x.volume || 0) : 0; return s; }) }; } },
     { id: 'CMF', short: 'CMF', name: T('Dòng tiền Chaikin (CMF)', 'Chaikin Money Flow'), pane: 'own', cat: 'volume', inputs: [LEN(20)], plots: [P('cmf', 'CMF', '--color-info')], levels: () => [0], calc: (b, p) => { const mfv = b.map((x) => { const r = x.high - x.low; return r ? ((x.close - x.low) - (x.high - x.close)) / r * (x.volume || 0) : 0; }); const out = N(b.length); for (let i = p.length - 1; i < b.length; i++) { let a = 0, v = 0; for (let j = i - p.length + 1; j <= i; j++) { a += mfv[j]; v += b[j].volume || 0; } out[i] = v ? a / v : 0; } return { cmf: out }; } },
     { id: 'DELTA', short: 'Delta', name: T('Delta khối lượng (ước tính mua − bán)', 'Volume Delta (estimated)'), pane: 'own', cat: 'volume', inputs: [BOOL('cum', 'Hiện delta tích lũy', 'Show cumulative delta', true)], plots: [P('delta', 'Delta', 'up', { t: 'hist' }), P('cvd', 'CVD', '--color-warn', { w: 1, when: (p) => p.cum, scale: 'cvd' })], levels: () => [0], calc: (b, p) => { const d = b.map((x) => { const r = x.high - x.low; return r ? (x.volume || 0) * (2 * x.close - x.high - x.low) / r : 0; }); let s = 0; return { delta: d, deltaColor: d.map((x) => (x >= 0 ? 'up' : 'down')), cvd: p.cum ? d.map((x) => (s += x)) : [] }; } },
-    { id: 'VPROFILE', short: 'VP', name: T('Hồ sơ khối lượng (vùng nhìn thấy)', 'Volume Profile (visible range)'), pane: 'main', cat: 'volume', syn: 'volume profile poc', inputs: [INT('bars', 'Số nến gần nhất', 'Last bars', 300, 20, 5000), INT('rows', 'Số hàng', 'Rows', 24, 6, 120), INT('va', 'Value area %', 'Value area %', 70, 10, 100)], plots: [], calc: (b, p) => ({ profile: volumeProfile(b, Math.max(0, b.length - p.bars), b.length - 1, p.rows, p.va) }) },
+    { id: 'VPROFILE', short: 'VP', name: T('Hồ sơ khối lượng (vùng nhìn thấy / phiên)', 'Volume Profile (visible range / sessions)'), pane: 'main', cat: 'volume', syn: 'volume profile poc vah val value area vpvr phien',
+      inputs: [SEL('mode', 'Chế độ', 'Mode', 'visible', ['visible', 'session']), INT('rows', 'Số hàng giá', 'Price rows', 24, 5, 100), INT('widthPct', 'Độ rộng (%)', 'Width (%)', 30, 10, 60), INT('sessions', 'Số phiên (chế độ phiên)', 'Sessions (session mode)', 5, 1, 15),
+        BOOL('poc', 'POC', 'POC', true), BOOL('vaLines', 'Value Area 70% (VAH/VAL)', 'Value Area 70% (VAH/VAL)', true), INT('fillOp', 'Độ đậm cột (%)', 'Row opacity (%)', 45, 5, 100)],
+      // colour pickers only; the pane bins the bars of the VISIBLE range (or each session) on every pan/zoom (vpBin)
+      plots: [P('upC', 'Up', 'up', { t: 'hist', when: () => false }), P('dnC', 'Down', 'down', { t: 'hist', when: () => false }), P('pocC', 'POC / VA', '#ff9800', { t: 'hist', when: () => false })],
+      calc: (b, p) => ({ vp: { mode: p.mode === 'session' ? 'session' : 'visible' } }) },
 
     // ----- Structure -----
     { id: 'PIVOTHL', short: 'Pivot HL', name: T('Đỉnh/đáy Pivot', 'Pivot Points High/Low'), pane: 'main', cat: 'structure', syn: 'dinh day swing', inputs: [INT('left', 'Trái', 'Left bars', 5), INT('right', 'Phải', 'Right bars', 5)], plots: [], calc: (b, p) => { const r = pivots(b, p.left, p.right); const markers = []; r.ph.forEach((v, i) => { if (v != null) markers.push({ i, pos: 'above', shape: 'down', color: 'down', text: String(+v.toPrecision(6)) }); }); r.pl.forEach((v, i) => { if (v != null) markers.push({ i, pos: 'below', shape: 'up', color: 'up', text: String(+v.toPrecision(6)) }); }); return { markers }; } },
     { id: 'PIVOTS', short: 'Pivots', name: T('Pivot MT4 + CPR (ngày)', 'Pivot Points MT4 + CPR (daily)'), pane: 'main', cat: 'structure', syn: 'cpr pivot', inputs: [SEL('period', 'Chu kỳ', 'Period', 'session', ['session', 'week', 'month']), BOOL('cpr', 'Hiện CPR', 'Show CPR', true)], plots: [P('r3', 'R3', 'down', { w: 1, t: 'step' }), P('r2', 'R2', 'down', { w: 1, t: 'step' }), P('r1', 'R1', 'down', { w: 1, t: 'step' }), P('p', 'P', '--color-warn', { w: 1, t: 'step' }), P('s1', 'S1', 'up', { w: 1, t: 'step' }), P('s2', 'S2', 'up', { w: 1, t: 'step' }), P('s3', 'S3', 'up', { w: 1, t: 'step' }), P('tc', 'TC', '--color-info', { w: 1, t: 'step', when: (q) => q.cpr }), P('bc', 'BC', '--color-info', { w: 1, t: 'step', when: (q) => q.cpr })], fills: [['tc', 'bc', '--color-info', 0.1]], calc: (b, p) => { const keys = ['r3', 'r2', 'r1', 'p', 's1', 's2', 's3', 'tc', 'bc']; const out = Object.fromEntries(keys.map((k) => [k, N(b.length)])); let key = null, cur = null, prev = null; for (let i = 0; i < b.length; i++) { const k = anchorKey(b[i].time, p.period); if (k !== key) { if (cur) prev = cur; key = k; cur = { h: b[i].high, l: b[i].low, c: b[i].close }; } else { cur.h = Math.max(cur.h, b[i].high); cur.l = Math.min(cur.l, b[i].low); cur.c = b[i].close; } if (!prev) continue; const { h, l, c } = prev; const pp = (h + l + c) / 3; const bc = (h + l) / 2; const tc = 2 * pp - bc; const v = { p: pp, r1: 2 * pp - l, s1: 2 * pp - h, r2: pp + (h - l), s2: pp - (h - l), r3: h + 2 * (pp - l), s3: l - 2 * (h - pp), tc: Math.max(tc, bc), bc: Math.min(tc, bc) }; for (const kk of keys) out[kk][i] = v[kk]; } return out; } },
     { id: 'ZIGZAG', short: 'ZigZag', name: T('ZigZag', 'ZigZag'), pane: 'main', cat: 'structure', syn: 'zig zag song', inputs: [FLT('dev', 'Độ lệch %', 'Deviation %', 5, 0.05, 50, 0.05), INT('depth', 'Độ sâu', 'Depth', 10, 1, 200), BOOL('labels', 'Nhãn HH/HL/LH/LL', 'HH/HL/LH/LL labels', true)], plots: [P('zz', 'ZigZag', '--color-warn', { t: 'sparse' })], calc: (b, p) => { const r = zigzagCalc(b, p.dev, p.depth); const markers = []; if (p.labels) { let lh = null, ll = null; r.pivots.forEach((q) => { if (q.live) return; if (q.hi) { markers.push({ i: q.i, pos: 'above', shape: 'none', color: 'down', text: lh == null ? 'H' : q.p > lh ? 'HH' : 'LH' }); lh = q.p; } else { markers.push({ i: q.i, pos: 'below', shape: 'none', color: 'up', text: ll == null ? 'L' : q.p < ll ? 'LL' : 'HL' }); ll = q.p; } }); } return { zz: r.zz, markers }; } },
     { id: 'FRACTAL', short: 'Fractal', name: T('Fractal Williams', 'Williams Fractals'), pane: 'main', cat: 'structure', inputs: [INT('n', 'Số nến mỗi bên', 'Bars each side', 2, 1, 20)], plots: [], calc: (b, p) => { const r = pivots(b, p.n, p.n); const markers = []; r.ph.forEach((v, i) => { if (v != null) markers.push({ i, pos: 'above', shape: 'down', color: 'down' }); }); r.pl.forEach((v, i) => { if (v != null) markers.push({ i, pos: 'below', shape: 'up', color: 'up' }); }); return { markers }; } },
-    { id: 'SMC', short: 'SMC', name: T('Smart Money Concepts (BOS/CHoCH, OB, FVG)', 'Smart Money Concepts (BOS/CHoCH, OB, FVG)'), pane: 'main', cat: 'structure', syn: 'smart money bos choch order block fvg', inputs: [INT('swing', 'Độ dài swing', 'Swing length', 10, 2, 100), BOOL('ob', 'Order block', 'Order blocks', true), BOOL('fvg', 'Khoảng trống giá (FVG)', 'Fair value gaps', true), INT('maxBoxes', 'Số vùng tối đa', 'Max zones', 6, 1, 50)], plots: [], calc: (b, p) => smcCalc(b, p) },
+    { id: 'SMC', short: 'SMC', name: T('Smart Money Concepts (BOS/CHoCH, OB, FVG)', 'Smart Money Concepts (BOS/CHoCH, OB, FVG)'), pane: 'main', cat: 'structure', syn: 'smart money bos choch order block fvg ifvg inversion eqh eql liquidity thanh khoan premium discount',
+      inputs: [INT('swing', 'Độ dài swing', 'Swing length', 5, 2, 50), INT('maxBoxes', 'Tối đa vùng đang hiện', 'Max active zones shown', 5, 1, 30),
+        BOOL('bos', 'BOS (phá cấu trúc)', 'BOS (break of structure)', true), BOOL('choch', 'CHoCH (đảo cấu trúc)', 'CHoCH (change of character)', true), BOOL('swings', 'Swing HH/HL/LH/LL', 'Swing HH/HL/LH/LL', true),
+        BOOL('fvg', 'Fair Value Gap', 'Fair Value Gap', true), BOOL('ifvg', 'Inversion FVG', 'Inversion FVG', true), BOOL('ob', 'Order Block', 'Order Block', true),
+        BOOL('eqh', 'Thanh khoản đỉnh (EQH)', 'Equal highs liquidity (EQH)', true), BOOL('eql', 'Thanh khoản đáy (EQL)', 'Equal lows liquidity (EQL)', true), BOOL('pdz', 'Premium/Discount', 'Premium/Discount', false),
+        INT('fillOp', 'Độ đậm nền vùng (%)', 'Zone fill opacity (%)', 14, 1, 100)],
+      // colour pickers only (no series): the pane reads inst.colors[ck] / inst.opac[ck] when it draws the SMC geometry
+      plots: [['fvgUp', 'FVG ↑'], ['fvgDn', 'FVG ↓'], ['ifvgUp', 'IFVG ↑'], ['ifvgDn', 'IFVG ↓'], ['obUp', 'OB ↑'], ['obDn', 'OB ↓'], ['struct', 'BOS'], ['choch', 'CHoCH'], ['swing', 'Swing'], ['eqh', 'EQH'], ['eql', 'EQL'], ['prem', 'Premium'], ['disc', 'Discount']].map(([k, l]) => P(k, l, SMC_COL[k], { t: 'hist', when: () => false })),
+      calc: (b, p) => smcCalc(b, p) },
     { id: 'HTF', short: 'HTF', name: T('Nến khung lớn (HTF)', 'Higher-timeframe candles'), pane: 'main', cat: 'structure', syn: 'khung lon htf', inputs: [SEL('tf', 'Khung', 'Timeframe', '1d', ['1h', '4h', '1d', '1w', '1M']), INT('count', 'Số nến', 'Candles', 20, 1, 200)], plots: [], calc: (b, p) => htfCalc(b, p) },
 
     // ----- Regimes (background shading on the price pane) -----
@@ -392,49 +406,133 @@
     regime('RG_RVOL', 'RVOL Regime', 'Khối lượng tương đối (RVOL)', 'Relative volume regime', [LEN(20), FLT('th', 'Ngưỡng', 'Threshold', 1.5, 1, 10)], (b, p) => { const v = b.map((x) => x.volume || 0); const m = sma(v, p.length); return { bg: bgOf(m, (x, i) => (x && v[i] / x >= p.th ? (b[i].close >= b[i].open ? 'up' : 'down') : null)) }; }),
   ];
 
-  function volumeProfile(b, i1, i2, rows, vaPct) {
-    if (i2 < i1 || !b.length) return null;
-    let hi = -Infinity, lo = Infinity;
-    for (let i = i1; i <= i2; i++) { hi = Math.max(hi, b[i].high); lo = Math.min(lo, b[i].low); }
-    if (!(hi > lo)) return null;
-    const step = (hi - lo) / rows; const R = Array.from({ length: rows }, (_, k) => ({ lo: lo + k * step, hi: lo + (k + 1) * step, vol: 0, buy: 0 }));
-    for (let i = i1; i <= i2; i++) {
-      const x = b[i]; const v = x.volume || 0; if (!v) continue; const span = Math.max(x.high - x.low, 1e-12);
-      const a = Math.max(0, Math.floor((x.low - lo) / step)), z = Math.min(rows - 1, Math.floor((x.high - lo) / step));
-      for (let k = a; k <= z; k++) { const ov = Math.max(0, Math.min(R[k].hi, x.high) - Math.max(R[k].lo, x.low)); const share = x.high === x.low ? v / (z - a + 1) : v * ov / span; R[k].vol += share; if (x.close >= x.open) R[k].buy += share; }
+  // Volume Profile binning (ledger AUTH-121): rows over [min low, max high] of bars i0..i1, each bar's volume spread over
+  // the rows its range overlaps (a zero-span bar evenly), up when close ≥ open; POC = first max row; VA grows from the POC
+  // toward the larger neighbour (ties up, an exhausted side counts −1) until ≥ 70 %. Returns null when there is no volume.
+  function vpBin(bars, i0, i1, rows) {
+    rows = Math.max(1, Math.round(rows) || 24); let min = Infinity, max = -Infinity;
+    for (let i = i0; i <= i1; i++) { const b = bars[i]; if (b.low < min) min = b.low; if (b.high > max) max = b.high; }
+    if (!isFinite(min) || !isFinite(max)) return null;
+    if (!(max > min)) max = min + Math.abs(min || 1) * 1e-4;
+    const rowH = (max - min) / rows, up = new Array(rows).fill(0), dn = new Array(rows).fill(0); let total = 0;
+    for (let i = i0; i <= i1; i++) {
+      const b = bars[i]; const v = b.volume || 0; if (!v) continue;
+      const lo = b.low, hi = b.high, isUp = b.close >= b.open, span = hi - lo;
+      const r0 = Math.max(0, Math.min(rows - 1, Math.floor((lo - min) / rowH))), r1 = Math.max(0, Math.min(rows - 1, Math.floor((hi - min) / rowH - 1e-9)));
+      for (let r = r0; r <= r1; r++) { const part = span > 0 ? (Math.min(hi, min + (r + 1) * rowH) - Math.max(lo, min + r * rowH)) / span : 1 / (r1 - r0 + 1); if (part <= 0) continue; const dv = v * part; if (isUp) up[r] += dv; else dn[r] += dv; total += dv; }
     }
-    let poc = 0; R.forEach((r, k) => { if (r.vol > R[poc].vol) poc = k; });
-    const total = R.reduce((s, r) => s + r.vol, 0); let acc = R[poc].vol, up = poc, dn = poc;
-    while (acc < total * vaPct / 100 && (up < rows - 1 || dn > 0)) { const nu = up < rows - 1 ? R[up + 1].vol : -1, nd = dn > 0 ? R[dn - 1].vol : -1; if (nu >= nd) { up++; acc += nu; } else { dn--; acc += nd; } }
-    return { rows: R, poc: (R[poc].lo + R[poc].hi) / 2, vah: R[up].hi, val: R[dn].lo, i1, i2, total };
+    if (total <= 0) return null;
+    const sums = up.map((u, k) => u + dn[k]); let poc = 0, maxV = 0;
+    for (let k = 0; k < rows; k++) if (sums[k] > maxV) { maxV = sums[k]; poc = k; }
+    let vaLo = poc, vaHi = poc, acc = sums[poc];
+    while (acc < total * 0.7 && (vaLo > 0 || vaHi < rows - 1)) { const d = vaLo > 0 ? sums[vaLo - 1] : -1, u = vaHi < rows - 1 ? sums[vaHi + 1] : -1; if (u >= d) { vaHi++; acc += sums[vaHi]; } else { vaLo--; acc += sums[vaLo]; } }
+    return { min, max, rowH, up, dn, sums, maxV, total, poc, vaLo, vaHi, pocPrice: min + (poc + 0.5) * rowH, vah: min + (vaHi + 1) * rowH, val: min + vaLo * rowH };
   }
-  function smcCalc(b, p) {
-    const { ph, pl } = pivots(b, p.swing, p.swing); const markers = [], segs = [], boxes = [];
-    let lastH = null, lastL = null, trend = 0;
-    for (let i = 0; i < b.length; i++) {
-      const c = i - p.swing; // pivot confirmed at i for index c
-      if (c >= 0 && ph[c] != null) lastH = { i: c, p: ph[c], used: false };
-      if (c >= 0 && pl[c] != null) lastL = { i: c, p: pl[c], used: false };
-      if (lastH && !lastH.used && b[i].close > lastH.p) {
-        const kind = trend < 0 ? 'CHoCH' : 'BOS'; trend = 1; lastH.used = true;
-        segs.push({ i1: lastH.i, p1: lastH.p, i2: i, p2: lastH.p, color: 'up', dash: true, text: kind });
-        if (p.ob) { for (let j = i - 1; j >= Math.max(0, lastH.i - p.swing); j--) if (b[j].close < b[j].open) { boxes.push({ i1: j, i2: b.length - 1, p1: b[j].high, p2: b[j].low, color: 'up', alpha: 0.12, text: 'OB', kind: 'ob' }); break; } }
-      }
-      if (lastL && !lastL.used && b[i].close < lastL.p) {
-        const kind = trend > 0 ? 'CHoCH' : 'BOS'; trend = -1; lastL.used = true;
-        segs.push({ i1: lastL.i, p1: lastL.p, i2: i, p2: lastL.p, color: 'down', dash: true, text: kind });
-        if (p.ob) { for (let j = i - 1; j >= Math.max(0, lastL.i - p.swing); j--) if (b[j].close > b[j].open) { boxes.push({ i1: j, i2: b.length - 1, p1: b[j].high, p2: b[j].low, color: 'down', alpha: 0.12, text: 'OB', kind: 'ob' }); break; } }
-      }
-      if (p.fvg && i >= 2) {
-        if (b[i].low > b[i - 2].high) boxes.push({ i1: i - 1, i2: b.length - 1, p1: b[i].low, p2: b[i - 2].high, color: 'up', alpha: 0.08, text: 'FVG', kind: 'fvg' });
-        if (b[i].high < b[i - 2].low) boxes.push({ i1: i - 1, i2: b.length - 1, p1: b[i - 2].low, p2: b[i].high, color: 'down', alpha: 0.08, text: 'FVG', kind: 'fvg' });
+  // fixed-range profile (drawing tool + legacy callers): same binning / POC / 70 % VA rules as vpBin, row objects for drawing
+  function volumeProfile(b, i1, i2, rows) {
+    if (i2 < i1 || !b.length) return null;
+    const q = vpBin(b, i1, i2, rows); if (!q) return null;
+    const R = q.sums.map((v, k) => ({ lo: q.min + k * q.rowH, hi: q.min + (k + 1) * q.rowH, vol: v, buy: q.up[k] }));
+    return { rows: R, poc: q.pocPrice, vah: q.vah, val: q.val, i1, i2, total: q.total };
+  }
+  // ----- SMC (ledger AUTH-132…138): swings, BOS/CHoCH, order blocks, FVG + inversion FVG, equal highs/lows,
+  // premium/discount, and the "nearest active zones" budget with one reserved slot per kind. Index-based (i = bar index).
+  function smcCompute(bars, p) {
+    const n = bars.length, L = Math.max(2, Math.round(p.swingLen || p.swing || 5));
+    let fvg = [], ifvg = [], ob = [], struct = [], liq = [], swings = []; const pdz = [];
+    const empty = { fvg, ifvg, ob, pdz, struct, liq, swings };
+    if (n < L * 2 + 3) return empty;
+    const ext = n - 1; const phs = [], pls = [];
+    for (let i = L; i < n - L; i++) {
+      const hi = bars[i].high, lo = bars[i].low; let isH = true, isL = true;
+      for (let j = i - L; j <= i + L; j++) { if (j === i) continue; if (bars[j].high >= hi) isH = false; if (bars[j].low <= lo) isL = false; }
+      if (isH) phs.push({ idx: i, price: hi }); if (isL) pls.push({ idx: i, price: lo });
+    }
+    for (let a = 1; a < phs.length; a++) swings.push({ i: phs[a].idx, price: phs[a].price, label: phs[a].price > phs[a - 1].price ? 'HH' : 'LH', high: true });
+    for (let a = 1; a < pls.length; a++) swings.push({ i: pls[a].idx, price: pls[a].price, label: pls[a].price < pls[a - 1].price ? 'LL' : 'HL', high: false });
+    swings.sort((x, y) => x.i - y.i); if (swings.length > 150) swings = swings.slice(-150);
+    let rs = 0; for (let k = 1; k < n; k++) rs += bars[k].high - bars[k].low; const tol = (n > 1 ? rs / (n - 1) : 0) * 0.25;
+    for (let e = 1; e < phs.length; e++) if (Math.abs(phs[e].price - phs[e - 1].price) <= tol) { const lv = Math.max(phs[e].price, phs[e - 1].price); let te = ext; for (let z = phs[e].idx + 1; z < n; z++) if (bars[z].high > lv) { te = z; break; } liq.push({ i1: phs[e - 1].idx, i2: te, price: lv, bull: false }); }
+    for (let f = 1; f < pls.length; f++) if (Math.abs(pls[f].price - pls[f - 1].price) <= tol) { const lv = Math.min(pls[f].price, pls[f - 1].price); let te = ext; for (let z = pls[f].idx + 1; z < n; z++) if (bars[z].low < lv) { te = z; break; } liq.push({ i1: pls[f - 1].idx, i2: te, price: lv, bull: true }); }
+    if (liq.length > 60) liq = liq.slice(-60);
+    let trend = 0, lph = null, lpl = null, hp = 0, lp = 0;
+    for (let i = 0; i < n; i++) {
+      while (hp < phs.length && phs[hp].idx + L <= i) { lph = { idx: phs[hp].idx, price: phs[hp].price, broken: false }; hp++; }
+      while (lp < pls.length && pls[lp].idx + L <= i) { lpl = { idx: pls[lp].idx, price: pls[lp].price, broken: false }; lp++; }
+      const c = bars[i].close;
+      if (lph && !lph.broken && c > lph.price) {
+        struct.push({ i1: lph.idx, i2: i, price: lph.price, bull: true, choch: trend === -1 }); lph.broken = true;
+        let oi = -1; for (let g = i - 1; g >= lph.idx; g--) if (bars[g].close < bars[g].open) { oi = g; break; }
+        if (oi >= 0) { let end = ext, act = true; for (let z = i + 1; z < n; z++) if (bars[z].low <= bars[oi].low) { end = z; act = false; break; } ob.push({ i1: oi, i2: end, top: bars[oi].high, bottom: bars[oi].low, bull: true, active: act }); }
+        trend = 1;
+      } else if (lpl && !lpl.broken && c < lpl.price) {
+        struct.push({ i1: lpl.idx, i2: i, price: lpl.price, bull: false, choch: trend === 1 }); lpl.broken = true;
+        let oi = -1; for (let g = i - 1; g >= lpl.idx; g--) if (bars[g].close > bars[g].open) { oi = g; break; }
+        if (oi >= 0) { let end = ext, act = true; for (let z = i + 1; z < n; z++) if (bars[z].high >= bars[oi].high) { end = z; act = false; break; } ob.push({ i1: oi, i2: end, top: bars[oi].high, bottom: bars[oi].low, bull: false, active: act }); }
+        trend = -1;
       }
     }
-    // mitigation: a zone ends when price trades back through it
-    for (const z of boxes) { const top = Math.max(z.p1, z.p2), bot = Math.min(z.p1, z.p2); for (let i = z.i1 + 2; i < b.length; i++) { if ((z.color === 'up' && b[i].low < bot) || (z.color === 'down' && b[i].high > top)) { z.i2 = i; z.mitigated = true; break; } } }
-    const live = boxes.filter((z) => !z.mitigated).slice(-p.maxBoxes);
-    ph.forEach((v, i) => { if (v != null) markers.push({ i, pos: 'above', shape: 'none', color: 'down', text: '' }); });
-    return { markers: markers.filter((m) => m.text), segs: segs.slice(-40), boxes: live };
+    if (struct.length > 80) struct = struct.slice(-80);
+    // FVG: the remaining gap shrinks with wicks; the first CLOSED bar that closes beyond the original far edge creates an
+    // inversion FVG over the original bounds (a wick sweep alone consumes the gap without an IFVG)
+    function trackGap(mid, top, bottom, bull) {
+      let remTop = top, remBottom = bottom, active = true, filledAt = ext, inv = -1;
+      for (let z = mid + 2; z < n; z++) {
+        if (active) { if (bull) remTop = Math.min(remTop, Math.max(bottom, bars[z].low)); else remBottom = Math.max(remBottom, Math.min(top, bars[z].high)); if (remTop <= remBottom) { active = false; filledAt = z; } }
+        if (z < n - 1 && (bull ? bars[z].close < bottom : bars[z].close > top)) { inv = z; break; }
+      }
+      fvg.push({ i1: mid, i2: filledAt, top: remTop, bottom: remBottom, bull, active });
+      if (inv < 0) return;
+      let iT = top, iB = bottom, iA = true, iE = ext;
+      for (let z = inv + 1; z < n; z++) { if (bull) iB = Math.max(iB, Math.min(top, bars[z].high)); else iT = Math.min(iT, Math.max(bottom, bars[z].low)); if (iT <= iB) { iA = false; iE = z; break; } }
+      ifvg.push({ i1: inv, i2: iE, top: iT, bottom: iB, bull: !bull, active: iA });
+    }
+    for (let m = 1; m < n - 1; m++) {
+      if (bars[m - 1].high < bars[m + 1].low) trackGap(m, bars[m + 1].low, bars[m - 1].high, true);
+      else if (bars[m - 1].low > bars[m + 1].high) trackGap(m, bars[m - 1].low, bars[m + 1].high, false);
+    }
+    const maxZ = Math.max(1, Math.round(+(p.maxZones || p.maxBoxes) || 5)), last = bars[n - 1].close, hid = p.hidden || {};
+    const dist = (x) => (last < x.bottom ? x.bottom - last : last > x.top ? last - x.top : 0);
+    let near = [];
+    if (!hid.fvg) fvg.forEach((x) => { if (x.active) near.push({ kind: 'fvg', z: x }); });
+    if (!hid.ifvg) ifvg.forEach((x) => { if (x.active) near.push({ kind: 'ifvg', z: x }); });
+    if (!hid.ob) ob.forEach((x) => { if (x.active) near.push({ kind: 'ob', z: x }); });
+    near.sort((a, b) => dist(a.z) - dist(b.z) || b.z.i1 - a.z.i1);
+    const reps = [], kinds = {};
+    near.forEach((x) => { if (!kinds[x.kind]) { kinds[x.kind] = true; reps.push(x); } });
+    if (reps.length <= maxZ) { near.forEach((x) => { if (reps.length < maxZ && reps.indexOf(x) < 0) reps.push(x); }); near = reps; } else near = near.slice(0, maxZ);
+    const pick = (k) => near.filter((x) => x.kind === k).map((x) => x.z).sort((a, b) => a.i1 - b.i1);
+    fvg = pick('fvg'); ifvg = pick('ifvg'); ob = pick('ob');
+    if (phs.length && pls.length) {
+      const H = phs[phs.length - 1], Lo = pls[pls.length - 1]; const start = Math.min(H.idx, Lo.idx);
+      let valid = H.price > Lo.price && H.idx !== Lo.idx;
+      for (let w = start; valid && w < n; w++) if (bars[w].high > H.price || bars[w].low < Lo.price) valid = false;
+      if (valid) { const eq = (H.price + Lo.price) / 2; pdz.push({ i1: start, i2: ext, top: H.price, bottom: eq, prem: true }); pdz.push({ i1: start, i2: ext, top: eq, bottom: Lo.price, prem: false }); }
+    }
+    return { fvg, ifvg, ob, pdz, struct, liq, swings };
+  }
+  // compute → pane geometry: boxes (fill at fillOp %), dashed segments (BOS/CHoCH [4,3], EQH/EQL [2,2]) and markers.
+  // `ck` names the colour key so the pane applies the user's colour/opacity (inst.colors / inst.opac) at draw time.
+  function smcCalc(b, p) {
+    const on = (k) => p[k] !== false;
+    const hidden = { fvg: !on('fvg'), ifvg: !on('ifvg'), ob: !on('ob') };
+    const r = smcCompute(b, { swingLen: p.swing, maxZones: p.maxBoxes, hidden });
+    const a = Math.max(1, Math.min(100, p.fillOp == null ? 14 : p.fillOp)) / 100;
+    const boxes = [], segs = [], markers = [];
+    const box = (arr, ckUp, ckDn, kind, isUp) => arr.forEach((x) => { const ck = isUp(x) ? ckUp : ckDn; boxes.push({ i1: x.i1, i2: b.length - 1, p1: x.top, p2: x.bottom, color: SMC_COL[ck], ck, alpha: a, kind }); });
+    if (p.pdz === true) box(r.pdz, 'prem', 'disc', 'pdz', (x) => x.prem);
+    if (on('fvg')) box(r.fvg, 'fvgUp', 'fvgDn', 'fvg', (x) => x.bull);
+    if (on('ifvg')) box(r.ifvg, 'ifvgUp', 'ifvgDn', 'ifvg', (x) => x.bull);
+    if (on('ob')) box(r.ob, 'obUp', 'obDn', 'ob', (x) => x.bull);
+    r.struct.forEach((x) => {
+      if (x.choch ? !on('choch') : !on('bos')) return; const ck = x.choch ? 'choch' : 'struct';
+      segs.push({ i1: x.i1, p1: x.price, i2: x.i2, p2: x.price, color: SMC_COL[ck], ck, dash: [4, 3], kind: x.choch ? 'choch' : 'bos' });
+      markers.push({ i: x.i2, pos: x.bull ? 'above' : 'below', shape: x.bull ? 'down' : 'up', color: SMC_COL[ck], ck, text: x.choch ? 'CHoCH' : 'BOS' });
+    });
+    if (on('swings')) r.swings.forEach((x) => markers.push({ i: x.i, pos: x.high ? 'above' : 'below', shape: 'circle', color: SMC_COL.swing, ck: 'swing', text: x.label }));
+    r.liq.forEach((x) => { const eqh = !x.bull; if (eqh ? !on('eqh') : !on('eql')) return; const ck = eqh ? 'eqh' : 'eql'; segs.push({ i1: x.i1, p1: x.price, i2: x.i2, p2: x.price, color: SMC_COL[ck], ck, dash: [2, 2], kind: ck }); });
+    markers.sort((x, y) => x.i - y.i);
+    return { boxes, segs, markers, smc: r };
   }
   function htfCalc(b, p) {
     const sec = { '1h': 3600, '4h': 14400, '1d': 86400, '1w': 604800, '1M': 2592000 }[p.tf] || 86400;
@@ -501,7 +599,7 @@
   }
 
   return {
-    DEFS, BY_ID, CATS, defaults, search, heikinAshi, panePrecision, volumeProfile,
+    DEFS, BY_ID, CATS, defaults, search, heikinAshi, panePrecision, volumeProfile, vpBin, smcCompute,
     sma, ema, rma, wma, hma, vwma, stdev, highest, lowest, trueRange, smaPartial,
     rsiCalc, macdCalc, atrCalc, stochCalc, cciCalc, willrCalc, mfiCalc, obvCalc, vwapCalc, donchianCalc, supertrendCalc, psarCalc, adxCalc, keltnerCalc, zigzagCalc, computeDivergence,
     src,

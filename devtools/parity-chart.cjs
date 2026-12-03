@@ -60,7 +60,7 @@ function phaseNode() {
   for (const d of IND.DEFS) { try { const o = d.calc(bars, IND.defaults(d.id), { tfSec: 3600 }); for (const p of d.plots) if (p.t !== 'bg' && o[p.k] && o[p.k].length && o[p.k].length !== bars.length) badInd.push(d.id + ':' + p.k); } catch (e) { badInd.push(d.id + ' ' + e.message); } }
   check('indicators: all compute on the fixture with arrays aligned to bars', !badInd.length, badInd);
   const zz = IND.zigzagCalc(bars, 2, 3).pivots; check('ZigZag: pivots alternate high/low', zz.length > 2 && zz.every((q, i) => !i || q.hi !== zz[i - 1].hi), zz.map((q) => (q.hi ? 'H' : 'L')).join(''));
-  const smc = IND.BY_ID.SMC.calc(bars, IND.defaults('SMC')); check('SMC: produces BOS/CHoCH segments', (smc.segs || []).some((s) => /BOS|CHoCH/.test(s.text)), (smc.segs || []).length);
+  const smc = IND.BY_ID.SMC.calc(bars, IND.defaults('SMC')); check('SMC: produces BOS/CHoCH segments + labels', (smc.segs || []).some((s) => s.kind === 'bos' || s.kind === 'choch') && (smc.markers || []).some((m) => /BOS|CHoCH/.test(m.text)), (smc.segs || []).length);
   const vp = IND.volumeProfile(bars, 0, bars.length - 1, 24, 70); check('volume profile: POC inside value area, rows sum to total volume', vp && vp.val <= vp.poc && vp.poc <= vp.vah && Math.abs(vp.rows.reduce((s, r) => s + r.vol, 0) - bars.reduce((s, b) => s + b.volume, 0)) < 1e-6, vp && [vp.val, vp.poc, vp.vah]);
 }
 
@@ -164,7 +164,7 @@ async function phaseBrowser() {
     });
     check(`all ${await p.evaluate(() => BCIndicators.DEFS.length)} indicators render together (${all.panes} panes)`, !all.errs.length && !all.bad.length && all.n > 60, all);
     await p.screenshot({ path: path.join(OUT, 'indicators-all.png') });
-    const sm = await p.evaluate(() => { const rt = [...BCChart.pane.ind.values()].find((x) => x.inst.id === 'SMC'); return rt && rt.out && (rt.out.segs || []).length; });
+    const sm = await p.evaluate(() => { const rt = [...BCChart.pane.ind.values()].find((x) => x.inst.id === 'SMC'); return rt && rt.out && (rt.out.segs || []).filter((s) => s.kind === 'bos' || s.kind === 'choch').length; });
     check('SMC draws BOS/CHoCH on live data', sm > 0, sm);
     await p.evaluate(() => { const q = BCChart.pane; q.cell.inds = q.cell.inds.filter((x) => ['VOL', 'RSI'].includes(x.id)); q.rebuildIndicators(); });
     // settings modal via the legend gear

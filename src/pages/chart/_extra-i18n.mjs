@@ -70,6 +70,8 @@ export const EXTRA = {
     mktClosed: 'Thị trường đóng cửa (T6 17:00 → CN 17:00 giờ New York)',
     ccImported: 'Code từ link', ccImportedToast: 'Đã thêm chỉ báo tự viết từ link', ccCopyLink: 'Copy link kèm code này', ccLinkCopied: 'Đã copy link — người mở link sẽ thấy chỉ báo này trên biểu đồ của họ.',
     o_regular: 'Thường (đảo chiều)', o_hidden: 'Ẩn (tiếp diễn)', o_both: 'Cả hai',
+    // SMC / volume profile legend + options (DELTA #16, #19)
+    smcZones: 'vùng', vpVis: 'Visible', vpSess: 'Phiên', o_visible: 'Vùng đang xem',
   },
   en: {
     tabStrat: 'Strategy', ccEntry: 'Custom indicator / Pine', ccEntryTip: 'Write your own indicator in JavaScript, or convert a Pine Script with the AI of your choice',
@@ -119,5 +121,7 @@ export const EXTRA = {
     mktClosed: 'Market closed (Fri 17:00 → Sun 17:00 New York)',
     ccImported: 'Code from link', ccImportedToast: 'Added the custom indicator from the link', ccCopyLink: 'Copy a link with this code', ccLinkCopied: 'Link copied — whoever opens it gets this indicator on their chart.',
     o_regular: 'Regular (reversal)', o_hidden: 'Hidden (continuation)', o_both: 'Both',
+    // SMC / volume profile legend + options (DELTA #16, #19)
+    smcZones: 'zones', vpVis: 'Visible', vpSess: 'Sessions', o_visible: 'Visible range',
   },
 };
