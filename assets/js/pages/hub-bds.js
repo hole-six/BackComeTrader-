@@ -3,8 +3,8 @@
  * no third-party code, text or data. Views (URL param b_v): map (national map + district screener) · trend ·
  * prov-<slug> (province) · dist-<slug> (district).
  * The map is our own tile map of Vietnam's 34 provinces (after the 2025 merger) with the Hoàng Sa and Trường Sa
- * archipelagos labelled as Vietnamese territory. Asking-price data needs a licensed listing dataset, so everything reads
- * our own static JSON (stubs in server/integrations/hub-bds.mjs, contract src/api/hub.md):
+ * archipelagos labelled as Vietnamese territory. Everything reads our own static JSON, written nightly by the server job
+ * server/integrations/hub-bds.mjs (aggregated public asking prices; contract src/api/hub.md):
  *   /data/bds/summary.json · /data/bds/districts.json · /data/bds/trend/<region>.json · /data/bds/province/<slug>.json
  * Without it the map shows grey tiles with the legend and an honest notice.
  */
@@ -140,7 +140,7 @@
       return '<div class="bd-cats">' + CATS.map(function (c) { var dis = avail && !avail[c]; return '<button data-cat="' + c + '"' + (c === active ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + (dis ? ' disabled' : '') + '>' + CATN[c] + (dis ? ' —' : '') + '</button>'; }).join('') + '</div>';
     }
     function emptyNote() {
-      return '<div class="bd-empty"><img src="/assets/img/icons3d/bc-empty-state.webp" alt="" width="64" height="64" loading="lazy" onerror="this.remove()"><p>' + T('Dữ liệu giá rao theo quận/huyện cần một bộ dữ liệu có giấy phép và đang được chuẩn bị. Bản đồ, bảng lọc và biểu đồ xu hướng đã sẵn sàng và sẽ tự hiện khi có dữ liệu.', 'District asking-price data needs a licensed dataset and is being prepared. The map, screener and trend chart are ready and fill in automatically once the data exists.') + '</p></div>';
+      return '<div class="bd-empty"><img src="/assets/img/icons3d/bc-empty-state.webp" alt="" width="64" height="64" loading="lazy" onerror="this.remove()"><p>' + T('Chưa đủ tin rao để tính giá cho mục này. Số liệu (giá rao công khai, tổng hợp theo quận/huyện) được cập nhật mỗi đêm.', 'Not enough listings to price this yet. The figures (public asking prices, aggregated by district) are updated every night.') + '</p></div>';
     }
 
     // ---------- national map + screener ----------
@@ -299,7 +299,7 @@
         var s = '<svg width="' + W + '" height="' + H + '" class="bd-lc">';
         for (var g = 0; g <= 4; g++) { var gv = lo + (hi - lo) * g / 4; s += '<line x1="' + PL + '" x2="' + (W - PR) + '" y1="' + Y(gv) + '" y2="' + Y(gv) + '" class="bd-grid"/><text x="' + (PL - 6) + '" y="' + (Y(gv) + 3) + '" text-anchor="end">' + Math.round(gv) + '</text>'; }
         for (var yr = new Date(t0).getUTCFullYear() + 1; yr <= new Date(t1).getUTCFullYear(); yr++) s += '<text x="' + X(Date.UTC(yr, 0, 1)) + '" y="' + (H - 8) + '" text-anchor="middle">' + yr + '</text>';
-        ss.forEach(function (se, i) { if (hidden[se.name]) return; s += '<path d="' + se.points.map(function (p, j) { return (j ? 'L' : 'M') + X(Date.parse(p[0])).toFixed(1) + ' ' + Y(p[1]).toFixed(1); }).join('') + '" fill="none" stroke="' + LINE_PAL[i % 17] + '" stroke-width="' + lw + '"/>'; });
+        ss.forEach(function (se, i) { if (hidden[se.name]) return; s += '<path d="' + se.points.map(function (p, j) { return (j ? 'L' : 'M') + X(Date.parse(p[0])).toFixed(1) + ' ' + Y(p[1]).toFixed(1); }).join('') + '" fill="none" stroke="' + LINE_PAL[i % 17] + '" stroke-width="' + lw + '"/>'; if (se.points.length === 1) s += '<circle cx="' + X(Date.parse(se.points[0][0])).toFixed(1) + '" cy="' + Y(se.points[0][1]).toFixed(1) + '" r="3.5" fill="' + LINE_PAL[i % 17] + '"/>'; });
         s += '<line class="bd-hl" y1="' + PT + '" y2="' + (H - PB) + '" visibility="hidden"/></svg>';
         var leg = '<div class="bd-tleg' + (mobile ? ' below' : '') + '">' + ss.map(function (se, i) { return '<button data-ln="' + esc(se.name) + '"' + (hidden[se.name] ? ' class="off"' : '') + '><i style="background:' + LINE_PAL[i % 17] + '"></i>' + esc(se.name) + '</button>'; }).join('') + '</div>';
         host.innerHTML = '<div class="bd-lcw">' + s + leg + '</div>';
@@ -390,12 +390,12 @@
       var all = []; ss.forEach(function (x) { x.pts.forEach(function (p) { all.push(p); }); });
       var t0 = Math.min.apply(null, all.map(function (p) { return Date.parse(p[0]); })), t1 = Math.max.apply(null, all.map(function (p) { return Date.parse(p[0]); }));
       var vals = all.map(function (p) { return p[1]; }), lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), pad = (hi - lo) * 0.08 || 1; lo = Math.max(0, lo - pad); hi += pad;
-      var X = function (t) { return PL + (W - PL - PR) * (t - t0) / Math.max(1, t1 - t0); }, Y = function (v) { return PT + (H - PT - PB) * (hi - v) / (hi - lo); };
+      var X = function (t) { return t1 === t0 ? (PL + W - PR) / 2 : PL + (W - PL - PR) * (t - t0) / (t1 - t0); }, Y = function (v) { return PT + (H - PT - PB) * (hi - v) / (hi - lo); };
       var col = { dat: LINE_PAL[0], 'nha-rieng': LINE_PAL[1], 'chung-cu': LINE_PAL[2] };
       var s = '<svg width="' + W + '" height="' + H + '" class="bd-lc bd-dlc">';
       for (var g = 0; g <= 4; g++) { var gv = lo + (hi - lo) * g / 4; s += '<line x1="' + PL + '" x2="' + (W - PR) + '" y1="' + Y(gv) + '" y2="' + Y(gv) + '" class="bd-grid"/><text x="' + (PL - 6) + '" y="' + (Y(gv) + 3) + '" text-anchor="end">' + Math.round(gv) + '</text>'; }
       for (var yr = new Date(t0).getUTCFullYear() + 1; yr <= new Date(t1).getUTCFullYear(); yr++) s += '<text x="' + X(Date.UTC(yr, 0, 1)) + '" y="' + (H - 8) + '" text-anchor="middle">' + yr + '</text>';
-      ss.forEach(function (x) { s += '<path data-dcat="' + x.cat + (x.alt ? '-alt' : '') + '" d="' + x.pts.map(function (p, j) { return (j ? 'L' : 'M') + X(Date.parse(p[0])).toFixed(1) + ' ' + Y(p[1]).toFixed(1); }).join('') + '" fill="none" stroke="' + (col[x.cat] || LINE_PAL[3]) + '" stroke-width="' + (x.alt ? 1.4 : 2) + '"' + (x.alt ? ' stroke-dasharray="5 4"' : '') + '/>'; });
+      ss.forEach(function (x) { s += '<path data-dcat="' + x.cat + (x.alt ? '-alt' : '') + '" d="' + x.pts.map(function (p, j) { return (j ? 'L' : 'M') + X(Date.parse(p[0])).toFixed(1) + ' ' + Y(p[1]).toFixed(1); }).join('') + '" fill="none" stroke="' + (col[x.cat] || LINE_PAL[3]) + '" stroke-width="' + (x.alt ? 1.4 : 2) + '"' + (x.alt ? ' stroke-dasharray="5 4"' : '') + '/>'; if (x.pts.length === 1) s += '<circle cx="' + X(Date.parse(x.pts[0][0])).toFixed(1) + '" cy="' + Y(x.pts[0][1]).toFixed(1) + '" r="' + (x.alt ? 3 : 4) + '"' + (x.alt ? ' fill="none" stroke-width="1.4" stroke="' : ' fill="') + (col[x.cat] || LINE_PAL[3]) + '"/>'; });
       s += '<line class="bd-hl" y1="' + PT + '" y2="' + (H - PB) + '" visibility="hidden"/></svg>';
       var cats = []; ss.forEach(function (x) { if (!x.alt && cats.indexOf(x.cat) < 0) cats.push(x.cat); });
       host.innerHTML = '<div class="bd-lcw">' + s + '<div class="bd-tleg below">' + cats.map(function (c) { return '<span><i style="background:' + (col[c] || LINE_PAL[3]) + '"></i>' + esc(CATN[c] || c) + '</span>'; }).join('') + '</div></div>';

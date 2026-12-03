@@ -217,3 +217,17 @@ describe('hub-jobs runtime adapter', () => {
     } finally { rmSync(dir, { recursive: true, force: true }); }
   });
 });
+
+describe('first-crawl window', () => {
+  test('months older than the one before the first crawl are not published (thin survivor samples)', () => {
+    const db = bds.openDb(':memory:');
+    const ins = db.prepare('INSERT INTO obs (ad_id, ym, deal, cat, area, v) VALUES (?, ?, ?, ?, ?, ?)');
+    let id = 1;
+    for (const ym of ['2026-10', '2026-11', '2026-12']) for (let j = 0; j < 4; j++) ins.run(id++, ym, 's', 'dat', 13102, 100 + j);
+    bds.setState(db, 'first', '2026-12');
+    bds.aggregate(db, NOW);
+    const row = bds.model(db).byArea.get(13102);
+    assert.deepEqual(row.sale.dat.map((p) => p.ym), ['2026-11', '2026-12']);
+    db.close();
+  });
+});

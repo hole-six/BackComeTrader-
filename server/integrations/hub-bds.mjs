@@ -12,8 +12,9 @@
 // a listing (text, photos, names, phones, addresses, ids) is ever written to /data.
 //
 // Monthly statistic = median asking price per m² of the listings posted or renewed that month (de-duplicated per listing),
-// with the 10th–90th percentile range and the count. First crawl: the active stock (≈ 2 months) is bucketed by its last
-// posting month, so the series start about two months before the first run; it grows by one point a month after that.
+// with the 10th–90th percentile range and the count. First crawl: the active stock is bucketed by its last posting month
+// back to the start of the previous month, so the series start one month before the first run (December 2026 → from
+// November 2026); it grows by one point a month after that.
 // Districts are the pre-July-2025 ones (that is how listings are filed), grouped under the 34 post-merger provinces.
 //
 // Files (under the hub data root, served at /data/; shapes as the client assets/js/pages/hub-bds.js reads them):
@@ -140,7 +141,7 @@ export function dbPath(ctx) {
 export function openDb(path) {
   if (path !== ':memory:') mkdirSync(dirname(path), { recursive: true });
   const db = new DatabaseSync(path);
-  db.exec(`PRAGMA journal_mode = WAL; PRAGMA synchronous = NORMAL;
+  db.exec(`PRAGMA busy_timeout = 15000; PRAGMA journal_mode = WAL; PRAGMA synchronous = NORMAL;
     CREATE TABLE IF NOT EXISTS obs (ad_id INTEGER NOT NULL, ym TEXT NOT NULL, deal TEXT NOT NULL, cat TEXT NOT NULL, area INTEGER NOT NULL, v REAL NOT NULL, PRIMARY KEY (ad_id, ym)) WITHOUT ROWID;
     CREATE TABLE IF NOT EXISTS agg (src TEXT NOT NULL, area INTEGER NOT NULL, cat TEXT NOT NULL, deal TEXT NOT NULL, ym TEXT NOT NULL, med REAL, lo REAL, hi REAL, n INTEGER, PRIMARY KEY (src, area, cat, deal, ym)) WITHOUT ROWID;
     CREATE TABLE IF NOT EXISTS state (k TEXT PRIMARY KEY, v TEXT NOT NULL);`);
@@ -157,7 +158,7 @@ function tx(db, fn) { db.exec('BEGIN'); try { const r = fn(); db.exec('COMMIT');
  */
 export async function crawl({ db, net, now = Date.now, sleep, log = console, deadline = Infinity, gapMs = 1100, pagesBackfill = 120, pagesIncr = 150, only = null }) {
   const pause = sleep || ((ms) => new Promise((r) => setTimeout(r, ms)));
-  const horizon = monthStartIct(now(), -2);
+  const horizon = monthStartIct(now(), -1);
   const ins = db.prepare(`INSERT INTO obs (ad_id, ym, deal, cat, area, v) VALUES (?, ?, ?, ?, ?, ?)
     ON CONFLICT(ad_id, ym) DO UPDATE SET v = excluded.v, area = excluded.area, cat = excluded.cat, deal = excluded.deal`);
   let lastReq = 0;
@@ -297,7 +298,11 @@ function cagrOf(points) {
 
 /** Everything the files need, from the aggregates (pure apart from reading the DB). */
 export function model(db) {
-  const series = loadAgg(db);
+  const all = loadAgg(db);
+  // the month before the first crawl is rebuilt from listings still active at that crawl; anything older is a thin,
+  // survivor-only sample and is not published
+  const first = getState(db, 'first'), minYm = first ? ymAdd(first, -1) : '0000-00';
+  const series = (...k) => all(...k).filter((p) => p.ym >= minYm);
   const rows = [], byArea = new Map();
   for (const a of AREA.values()) {
     const info = { area: a, sale: {}, rent: {}, alt: {}, rows: {} };
@@ -499,6 +504,7 @@ export async function run(ctx, opts = {}) {
   const now = ctx.now || Date.now, log = ctx.log || console, env = ctx.env || {};
   const db = openDb(opts.dbPath || dbPath(ctx));
   try {
+    if (!getState(db, 'first')) setState(db, 'first', ymOf(now()));
     const deadline = now() + (opts.budgetMs ?? 3 * H);
     const common = { db, net: ctx.net, now, sleep: opts.sleep, log, deadline, gapMs: opts.gapMs ?? 1100 };
     let crawled = null, mogi = null;

@@ -515,7 +515,7 @@ async function phaseBds(browser) {
   await e.page.goto(BASE + '/vi/tools/chart/?tab=bds', { waitUntil: 'domcontentloaded' });
   await e.page.waitForSelector('.bd-empty', { timeout: 15000 });
   const grey = await e.page.$$eval('.bd-pv rect', (r) => r.every((x) => /inert/.test(x.style.fill)));
-  check('HUB-99 without a licensed dataset: grey map, legend and an honest notice (no invented prices)', grey && /giấy phép/.test(await e.page.textContent('.bd-empty')));
+  check('HUB-99 without data files: grey map, legend and an honest notice (no invented prices)', grey && /Chưa đủ tin rao/.test(await e.page.textContent('.bd-empty')));
   await e.page.goto(BASE + '/vi/tools/chart/?tab=analysis&a_v=vn', { waitUntil: 'domcontentloaded' });
   await e.page.waitForSelector('.an-empty', { timeout: 15000 });
   check('HUB-99 VN screener without data: honest "licensed feed" notice with links to live views', /được cấp phép/.test(await e.page.textContent('.an-empty')) && !!(await e.page.$('.an-empty [data-go="crypto"]')));
