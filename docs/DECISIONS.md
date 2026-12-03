@@ -249,6 +249,16 @@
     5m history is only 60–90 days deep, so we store it monthly from 2026-12-03 on; XAUUSD = COMEX gold futures (spot needs
     a licensed feed). Dukascopy's deep FX/gold history was not used (redistribution licence unclear).
 
+- **Bot EA partner rule (owner 2026-12-03):** the Bot EA (Nam Anh EA, MT5) is free, but only for partners. A customer is
+  eligible when EITHER (a) at least one Exness / XM / Vantage account linked in the app is **approved** by an admin
+  (user_forex_exchanges / user_exchanges status `approved`, i.e. opened under our partner link / code), OR (b) their IB
+  registration under our recruitment link (Exness `doitacsan`, https://one.toexness.com/a/doitacsan) was approved by an
+  admin (request sent from the app's Bot EA page; table `bot_ea_ib_requests`, only the newest request counts; admin can
+  revoke). Eligible users get the Telegram group link where the bot is downloaded: an admin setting (`bot_ea`.telegram_url,
+  default https://t.me/backcomtradervn, /admin/bot-ea) served ONLY by the signed-in GET /api/user/bot-ea to eligible
+  users, never in static HTML/JS. Code: server/routes/bot-ea.mjs, src/pages/app/bot-ea.mjs, assets/js/app/bot-ea.js,
+  assets/js/admin/screens/botea.js; tests server/test/bot-ea.test.mjs. Public /lamboea download CTAs open /{vi/}app/bot-ea.
+
 ## Deferred
 - **Domain and deployment:** the user will buy the domain and set up hosting later. Do not deploy yet.
 - **Subdomain for the AI comparison hub:** the name is still open (candidates: compare., ai., hoi.). Content is built

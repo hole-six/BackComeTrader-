@@ -29,6 +29,7 @@ export const NAV = [
       { name: 'Crypto', href: '/admin/user-exchanges', crypto: true },
       { name: 'Forex', href: '/admin/user-forex-exchanges' },
     ] },
+    { name: 'Bot EA (Đối Tác)', href: '/admin/bot-ea', icon: 'sparkles', added: true },
     { name: 'Giới Thiệu', href: '/admin/referrals', icon: 'share' },
     { name: 'Hỗ Trợ', href: '/admin/tickets', icon: 'lifebuoy' },
   ] },
@@ -118,6 +119,7 @@ export const ROUTES = [
   { path: '/admin/fb-leads', screen: 'fbLeads', mod: 'customers', title: 'Khách Nhóm Facebook' },
   { path: '/admin/user-exchanges', screen: 'userExchanges', mod: 'customers', title: 'Kết Nối Sàn Crypto', crypto: true },
   { path: '/admin/user-forex-exchanges', screen: 'forexExchanges', mod: 'customers', title: 'Forex User Exchanges' },
+  { path: '/admin/bot-ea', screen: 'botEa', mod: 'botea', title: 'Bot EA (Đối Tác)', added: true },
   { path: '/admin/referrals', screen: 'referrals', mod: 'customers', title: 'Referrals Management' },
   { path: '/admin/referrals/:userId', screen: 'referralDetail', mod: 'customers', title: 'Referral Details' },
   { path: '/admin/tickets', screen: 'tickets', mod: 'customers', title: 'Ticket Hỗ Trợ' },
@@ -255,5 +257,6 @@ export const EN = {
   'Trình Soạn Email': 'Email Editor', 'Xem Trước Email': 'Email Preview', 'Danh Mục Academy': 'Academy Categories',
   'Tạo Khoá Học': 'Create Course', 'Sửa Khoá Học': 'Edit Course', 'Hồ Sơ Sàn': 'Exchange Profile', 'Bonus Mới': 'New Bonus',
   'Sửa Bonus': 'Edit Bonus', 'Hiển Thị Trên Website': 'Shown on the Website', 'Bài Viết Mới': 'New Post', 'Sửa Bài Viết': 'Edit Post', 'Hướng Dẫn Lấy Khoá': 'Key Setup Guide',
+  'Bot EA (Đối Tác)': 'Bot EA (Partners)',
 };
 export const navLabel = (s, lang) => (lang === 'en' ? EN[s] || s : s);

@@ -1,0 +1,132 @@
+/* BackComTrader /app — Bot EA (Nam Anh EA) partner page runtime (/app/bot-ea, /vi/app/bot-ea).
+ * Reads GET /api/user/bot-ea (server/routes/bot-ea.mjs): eligibility, the reasons and the IB request. The Telegram group
+ * link only exists in that response for eligible users; it is never in the page HTML or in this file.
+ * Router contract: export init(root?) -> cleanup and cleanup(); the module also runs itself on a direct page load.
+ * init is idempotent per root, so a client router that imports this module and then calls init() does not double-wire.
+ */
+import { api, lang, registerMock } from './api.js';
+import { ready } from './shell.js';
+
+// Demo mode (static host without the API): always the locked state, never a link.
+registerMock('GET', '/api/user/bot-ea', async () => ({ data: { eligible: false, reasons: { broker_approved: [], ib_approved: false }, ib_request: null, brokers: ['exness', 'xm', 'vantage'] } }));
+registerMock('POST', '/api/user/bot-ea/ib-request', async ({ body }) => ({ status: 201, data: { id: 1, ib_account: body.ib_account, note: body.note || null, status: 'pending', reject_reason: null, created_at: new Date().toISOString() } }));
+
+const ACCOUNT_RE = /^[A-Za-z0-9@._+-]{3,64}$/;
+const ICON = {
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>',
+  ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9"/></svg>',
+  x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg>',
+};
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fill = (s, v) => String(s || '').replace(/\{(\w+)\}/g, (m, k) => (v[k] == null ? '' : v[k]));
+const safeUrl = (u) => (typeof u === 'string' && /^https:\/\//i.test(u) ? u : null);
+
+/** Pure view model from the API payload (exported for tests). */
+export function viewModel(d) {
+  const r = (d && d.reasons) || {};
+  const brokers = Array.isArray(r.broker_approved) ? r.broker_approved : [];
+  const ib = (d && d.ib_request) || null;
+  const url = d && d.eligible ? safeUrl(d.telegram_url) : null;
+  return { eligible: Boolean(d && d.eligible && url), url, brokers, ib, ibApproved: Boolean(r.ib_approved) };
+}
+
+let active = null; // { root, abort } of the wired page
+
+export function cleanup() {
+  if (!active) return;
+  active.abort.abort();
+  if (active.root) delete active.root.__botea;
+  active = null;
+}
+
+export async function init(rootArg) {
+  const root = rootArg || document.querySelector('[data-botea]');
+  if (!root) return cleanup;
+  if (root.__botea) return cleanup; // already wired (direct load + router)
+  if (active && active.root !== root) cleanup();
+  const abort = new AbortController();
+  root.__botea = true;
+  active = { root, abort };
+  const on = (el, ev, fn) => el && el.addEventListener(ev, fn, { signal: abort.signal });
+  const $ = (s) => root.querySelector(s);
+  let S = {};
+  try { S = JSON.parse(($('[data-botea-i18n]') || {}).textContent || '{}'); } catch (e) { S = {}; }
+  const dateFmt = (iso) => { try { return new Date(iso).toLocaleDateString(lang === 'vi' ? 'vi-VN' : 'en-GB', { day: '2-digit', month: '2-digit', year: 'numeric' }); } catch (e) { return ''; } };
+
+  const cta = $('[data-botea-cta]');
+  const form = $('[data-botea-form]');
+  const formErr = $('[data-botea-form-err]');
+  const ibState = $('[data-botea-ib-state]');
+
+  function setCond(key, state, text) {
+    const li = root.querySelector(`[data-cond="${key}"]`); if (!li) return;
+    li.dataset.state = state;
+    li.querySelector('[data-cond-d]').textContent = text;
+  }
+
+  function paint(vm) {
+    root.dataset.state = vm.eligible ? 'unlocked' : 'locked';
+    $('[data-botea-pill-t]').textContent = vm.eligible ? S.unlocked : S.locked;
+    $('[data-botea-cta-t]').textContent = vm.eligible ? S.ctaOn : S.ctaOff;
+    $('[data-botea-hint]').textContent = vm.eligible ? S.ctaHintOn : S.ctaHintOff;
+    cta.classList.toggle('is-on', vm.eligible);
+    if (vm.eligible) { cta.href = vm.url; cta.removeAttribute('aria-disabled'); cta.removeAttribute('tabindex'); cta.setAttribute('data-track', 'cta_click'); cta.setAttribute('data-track-id', 'botea_telegram'); }
+    else { cta.removeAttribute('href'); cta.setAttribute('aria-disabled', 'true'); cta.setAttribute('tabindex', '-1'); }
+    // checklist
+    if (vm.brokers.length) setCond('broker', 'ok', vm.brokers.map((b) => `${b.name || b.broker} · ${b.account || ''}`.trim()).join(', '));
+    else setCond('broker', 'wait', S.condBrokerNone);
+    const ib = vm.ib;
+    if (vm.ibApproved) setCond('ib', 'ok', `${S.ibApproved}${ib ? ' · ' + ib.ib_account : ''}`);
+    else if (ib && ib.status === 'pending') setCond('ib', 'pending', S.ibPending);
+    else if (ib && ib.status === 'rejected') setCond('ib', 'rejected', `${S.ibRejected}${ib.reject_reason ? ': ' + ib.reject_reason : ''}`);
+    else setCond('ib', 'wait', S.condIbNone);
+    $('[data-botea-result]').textContent = vm.eligible ? S.resultOn : S.resultOff;
+    // IB request box: form when there is no request or the last one was rejected
+    const showState = (cls, ic, t, d) => { ibState.className = `be-ib-state ${cls}`; ibState.innerHTML = `${ic}<div><p class="be-ib-state-t">${esc(t)}</p><p class="be-ib-state-d">${esc(d)}</p></div>`; ibState.hidden = false; };
+    if (ib && ib.status === 'pending') { showState('is-pending', ICON.clock, S.fPendingT, fill(S.fPendingD, { date: dateFmt(ib.created_at), account: ib.ib_account })); form.hidden = true; }
+    else if (ib && ib.status === 'approved') { showState('is-approved', ICON.ok, S.fApprovedT, fill(S.fApprovedD, { account: ib.ib_account })); form.hidden = true; }
+    else if (ib && ib.status === 'rejected') { showState('is-rejected', ICON.x, S.fRejectedT, fill(S.fRejectedD, { reason: ib.reject_reason || '—' })); form.hidden = false; }
+    else { ibState.hidden = true; form.hidden = vm.eligible; } // already a partner through a broker account: no IB form needed
+  }
+
+  async function load() {
+    $('[data-botea-err]').hidden = true;
+    const r = await api.get('/api/user/bot-ea');
+    if (abort.signal.aborted) return;
+    if (!r.ok || !r.data) {
+      root.dataset.state = 'locked';
+      $('[data-botea-pill-t]').textContent = S.locked;
+      $('[data-botea-err]').hidden = false;
+      return;
+    }
+    paint(viewModel(r.data));
+  }
+
+  on(cta, 'click', (e) => { if (!cta.classList.contains('is-on')) e.preventDefault(); });
+  on($('[data-botea-retry]'), 'click', load);
+  on(form, 'submit', async (e) => {
+    e.preventDefault();
+    const account = form.ib_account.value.trim();
+    const note = form.note.value.trim();
+    formErr.hidden = true;
+    if (!ACCOUNT_RE.test(account)) { formErr.textContent = S.fErrAccount; formErr.hidden = false; form.ib_account.focus(); return; }
+    const btn = form.querySelector('[type=submit]'); const label = btn.querySelector('span');
+    btn.disabled = true; label.textContent = S.fSending;
+    let r;
+    try { r = await api.post('/api/user/bot-ea/ib-request', { ib_account: account, note }); } catch (err) { r = { ok: false }; }
+    if (abort.signal.aborted) return;
+    btn.disabled = false; label.textContent = S.fSubmit;
+    if (!r.ok && r.status !== 409) {
+      formErr.textContent = r.errors && r.errors.ib_account ? S.fErrAccount : S.fErr; formErr.hidden = false; return;
+    }
+    if (r.ok) { form.reset(); if (window.BC && window.BC.toast) window.BC.toast(S.fSent); }
+    await load();
+  });
+
+  await load();
+  return cleanup;
+}
+
+// Direct page load (the server-rendered page carries [data-botea]).
+const direct = document.querySelector('[data-botea]');
+if (direct) ready.then(() => init(direct));

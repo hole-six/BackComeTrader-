@@ -16,6 +16,8 @@ export const DEFAULTS = {
   'crypto.payout': { monday_time: '09:00', modes: {}, commission_divisor: {} },
   'rewards.checkin': { max_streak: 7, points: [1000, 2000, 3000, 4000, 5000, 6000, 10000] },
   'rewards.referral': { reward_per_million: 10, max_volume_millions: 10, min_volume_usd: 1000000 },
+  // Bot EA (server/routes/bot-ea.mjs): the Telegram group eligible partners join to download the bot (served to them only)
+  'bot_ea': { telegram_url: 'https://t.me/backcomtradervn' },
   'general': { app_name: 'BackComTrader', default_locale: 'vi', mail_from_name: 'BackComTrader' },
 };
 

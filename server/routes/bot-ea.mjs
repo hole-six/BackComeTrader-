@@ -1,0 +1,217 @@
+// Bot EA (Nam Anh EA, MT5) for partners only (docs/DECISIONS.md "Bot EA partner rule", owner 2026-12-03).
+// The bot is free, but only for BackComTrader partners. A customer is eligible when EITHER
+//   (a) at least one Exness / XM / Vantage account linked in the app is APPROVED by an admin (user_forex_exchanges /
+//       user_exchanges status 'approved': the account was opened under our partner link / code), OR
+//   (b) their IB registration under our IB recruitment link (Exness "doitacsan") was approved by an admin
+//       (bot_ea_ib_requests, created from the app's Bot EA page).
+// Eligible users get the Telegram group link (where the bot is downloaded). The link is an admin setting ("bot_ea".
+// telegram_url, default https://t.me/backcomtradervn) and is only ever sent by GET /api/user/bot-ea to an eligible user.
+//
+//   GET  /api/user/bot-ea                          { eligible, reasons:{broker_approved:[…], ib_approved}, ib_request, telegram_url? }
+//   POST /api/user/bot-ea/ib-request               { ib_account, note? } -> pending request (admin Telegram + owner mail)
+//   GET  /api/admin/bot-ea/ib-requests             ?status=&search=&page=&per_page= -> { ib_requests, pagination, counts }
+//   PATCH /api/admin/bot-ea/ib-requests/:id/status { status: approved|rejected, reject_reason? } (audit + user notified)
+//   GET  /api/admin/bot-ea/eligible                ?search=&page= -> { users:[{…, reasons}], pagination }
+//   GET|PUT /api/admin/bot-ea/settings             { telegram_url }
+import { ok, fail, HttpError } from '../lib/http.mjs';
+import { requireUser, requireVerified, requireAdmin, body, str, int, idParam, pageParams, pageInfo, limit, iso, likeClause, HOUR } from '../lib/api.mjs';
+
+/** The brokers whose approved accounts make a partner (src/config/brokers.mjs SUPPORTED). */
+export const BOT_EA_BROKERS = Object.freeze(['exness', 'xm', 'vantage']);
+export const BOT_EA_SETTING = 'bot_ea';
+export const DEFAULT_TELEGRAM_URL = 'https://t.me/backcomtradervn';
+export const IB_LINK = 'https://one.toexness.com/a/doitacsan';
+const IB_STATUS = ['pending', 'approved', 'rejected'];
+const TRANSITIONS = { pending: ['approved', 'rejected'], approved: ['rejected'], rejected: ['approved'] };
+const IB_ACCOUNT_RE = /^[A-Za-z0-9@._+-]{3,64}$/;
+const URL_RE = /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(\/[\w\-./?=&%+#~]*)?$/i;
+
+export const validTelegramUrl = (v) => typeof v === 'string' && v.length <= 300 && URL_RE.test(v.trim());
+
+export function registerBotEaRoutes(route, app) {
+  const { db, users, settings, audit, notifier } = app;
+  const origin = app.config.appOrigin;
+  db.exec(`CREATE TABLE IF NOT EXISTS bot_ea_ib_requests (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    ib_account TEXT NOT NULL,
+    note TEXT,
+    status TEXT NOT NULL DEFAULT 'pending',
+    reject_reason TEXT,
+    decided_by INTEGER,
+    decided_at INTEGER,
+    created_at INTEGER NOT NULL,
+    updated_at INTEGER NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS bot_ea_ib_user ON bot_ea_ib_requests(user_id, id);
+  CREATE INDEX IF NOT EXISTS bot_ea_ib_status ON bot_ea_ib_requests(status, created_at);`);
+  const P = (s) => db.prepare(s);
+  const log = (ctx, actor, action, targetId, payload) => audit.log(actor, action, { targetType: 'bot_ea_ib_request', targetId, payload, ip: ctx.ip });
+
+  /** Brokers that count (the fixed partner list, while BackComTrader offers them). Slugs are constants: safe to inline. */
+  const brokerSlugs = () => BOT_EA_BROKERS.filter((s) => app.venues.has(s));
+  const inList = () => { const s = brokerSlugs(); return s.length ? `(${s.map((x) => `'${x}'`).join(',')})` : `('')`; };
+  const BROKER_LINKS = () => `SELECT f.user_id, e.slug, e.name, f.uid, f.account_number, f.decided_at FROM user_forex_exchanges f JOIN exchanges e ON e.id = f.exchange_id
+      WHERE f.status = 'approved' AND e.slug IN ${inList()}
+    UNION ALL SELECT ue.user_id, e.slug, e.name, ue.uid, NULL, ue.decided_at FROM user_exchanges ue JOIN exchanges e ON e.id = ue.exchange_id
+      WHERE ue.status = 'approved' AND e.slug IN ${inList()}`;
+  const latestIb = (userId) => P('SELECT * FROM bot_ea_ib_requests WHERE user_id = ? ORDER BY id DESC LIMIT 1').get(userId);
+  const ibShape = (r, { admin = false } = {}) => (r ? {
+    id: r.id, ib_account: r.ib_account, note: r.note, status: r.status, reject_reason: r.reject_reason,
+    created_at: iso(r.created_at), updated_at: iso(r.updated_at), decided_at: iso(r.decided_at),
+    ...(admin ? { user: { id: r.user_id, name: r.u_name ?? null, email: r.u_email ?? null }, decided_by: r.decided_by } : {}),
+  } : null);
+
+  /** Eligibility of one user. */
+  function eligibility(userId) {
+    const brokers = P(`SELECT * FROM (${BROKER_LINKS()}) WHERE user_id = ?`).all(userId);
+    const ib = latestIb(userId);
+    const ibApproved = Boolean(ib && ib.status === 'approved');
+    const seen = new Set();
+    const brokerApproved = [];
+    for (const b of brokers) {
+      const key = `${b.slug}:${b.uid}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      brokerApproved.push({ broker: b.slug, name: b.name, account: b.account_number || b.uid });
+    }
+    return { eligible: brokerApproved.length > 0 || ibApproved, reasons: { broker_approved: brokerApproved, ib_approved: ibApproved }, ib };
+  }
+  const telegramUrl = () => {
+    const v = settings.get(BOT_EA_SETTING) || {};
+    return validTelegramUrl(v.telegram_url) ? v.telegram_url.trim() : DEFAULT_TELEGRAM_URL;
+  };
+  app.botEa = {
+    eligibility, telegramUrl,
+    pendingCount: () => P(`SELECT COUNT(*) AS n FROM bot_ea_ib_requests WHERE status = 'pending'`).get().n,
+  };
+
+  // ============================================================================================== user
+  route('GET', '/api/user/bot-ea', (ctx) => {
+    const u = requireUser(ctx);
+    const e = eligibility(u.id);
+    const out = {
+      eligible: e.eligible, reasons: e.reasons, ib_request: ibShape(e.ib),
+      brokers: brokerSlugs(), ib_link: IB_LINK, ib_code: 'doitacsan',
+    };
+    // The group link is the reward: only eligible users ever receive it.
+    if (e.eligible) out.telegram_url = telegramUrl();
+    ctx.res.setHeader('Cache-Control', 'no-store');
+    ok(ctx.res, out);
+  });
+
+  route('POST', '/api/user/bot-ea/ib-request', async (ctx) => {
+    const u = requireVerified(ctx);
+    limit(app, 'botea-ib:' + u.id, 5, HOUR);
+    const b = await body(ctx);
+    const account = str(b.ib_account);
+    const note = str(b.note).slice(0, 1000);
+    if (!IB_ACCOUNT_RE.test(account)) throw new HttpError(422, 'validation_failed', { errors: { ib_account: [account ? 'invalid' : 'required'] } });
+    const last = latestIb(u.id);
+    if (last && last.status === 'pending') throw new HttpError(409, 'ib_request_pending', { data: ibShape(last) });
+    if (last && last.status === 'approved') throw new HttpError(409, 'ib_request_approved', { data: ibShape(last) });
+    const t = app.now();
+    const id = Number(P('INSERT INTO bot_ea_ib_requests (user_id, ib_account, note, status, created_at, updated_at) VALUES (?,?,?,?,?,?)')
+      .run(u.id, account, note || null, 'pending', t, t).lastInsertRowid);
+    const who = `${u.name || '—'} · ${u.email}`;
+    notifier.admin(`Yêu cầu Bot EA (IB doitacsan) #${id}: ${who} · IB ${account}${note ? ` · ${note.slice(0, 200)}` : ''}`);
+    notifier.ownerMail(`[BackComTrader] Yêu cầu Bot EA qua IB: ${String(u.name || u.email).slice(0, 60)}`, [
+      'Một khách báo đã đăng ký IB (đối tác Exness) qua link doitacsan và xin mở khoá Bot EA (Nam Anh EA).',
+      `Khách: ${who} (ID ${u.id})`,
+      `Tài khoản / mã đối tác IB: ${account}`,
+      note ? `Ghi chú: ${note}` : '',
+      'Kiểm tra trong khu vực đối tác Exness rồi duyệt hoặc từ chối trong trang quản trị.',
+    ].filter(Boolean).join('\n\n'), { ctaUrl: `${origin}/admin/bot-ea`, ctaLabel: 'Mở trang duyệt Bot EA', replyTo: u.email });
+    ok(ctx.res, ibShape(P('SELECT * FROM bot_ea_ib_requests WHERE id = ?').get(id)), 'created', 201);
+  });
+
+  // ============================================================================================== admin
+  const IB_JOIN = `SELECT r.*, u.name AS u_name, u.email AS u_email FROM bot_ea_ib_requests r JOIN users u ON u.id = r.user_id`;
+  route('GET', '/api/admin/bot-ea/ib-requests', (ctx) => {
+    requireAdmin(app, ctx, 'links.read');
+    const q = ctx.url.searchParams;
+    const where = [];
+    const args = [];
+    if (IB_STATUS.includes(q.get('status'))) { where.push('r.status = ?'); args.push(q.get('status')); }
+    if (int(q.get('user_id'))) { where.push('r.user_id = ?'); args.push(int(q.get('user_id'))); }
+    const s = str(q.get('search'));
+    if (s) { const l = likeClause(['u.email', 'u.name', 'r.ib_account', 'r.note'], s); where.push(l.sql); args.push(...l.args); }
+    const { page, perPage, offset } = pageParams(q, { perPage: 20 });
+    const w = where.length ? 'WHERE ' + where.join(' AND ') : '';
+    const total = P(`SELECT COUNT(*) AS n FROM bot_ea_ib_requests r JOIN users u ON u.id = r.user_id ${w}`).get(...args).n;
+    const rows = P(`${IB_JOIN} ${w} ORDER BY r.id DESC LIMIT ? OFFSET ?`).all(...args, perPage, offset);
+    const counts = Object.fromEntries(IB_STATUS.map((x) => [x, 0]));
+    for (const c of P('SELECT status, COUNT(*) AS n FROM bot_ea_ib_requests GROUP BY status').all()) counts[c.status] = c.n;
+    counts.eligible = eligibleCount();
+    ok(ctx.res, { ib_requests: rows.map((r) => ibShape(r, { admin: true })), pagination: pageInfo(total, page, perPage, rows.length), counts });
+  });
+
+  route('PATCH', '/api/admin/bot-ea/ib-requests/:id/status', async (ctx) => {
+    const me = requireAdmin(app, ctx, 'links.decide');
+    const id = idParam(ctx);
+    const b = await body(ctx);
+    const r = P(`${IB_JOIN} WHERE r.id = ?`).get(id);
+    if (!r) return fail(ctx.res, 404, 'not_found');
+    const reason = str(b.reject_reason).slice(0, 1000);
+    if (!['approved', 'rejected'].includes(b.status)) throw new HttpError(422, 'validation_failed', { errors: { status: ['invalid'] } });
+    if (b.status === 'rejected' && !reason) throw new HttpError(422, 'validation_failed', { errors: { reject_reason: ['required'] } });
+    if (!(TRANSITIONS[r.status] || []).includes(b.status)) throw new HttpError(409, 'invalid_transition', { data: { from: r.status, to: b.status } });
+    // only the newest request of a user can be decided (an older one was superseded)
+    if (latestIb(r.user_id).id !== r.id) throw new HttpError(409, 'superseded');
+    const t = app.now();
+    const upd = P('UPDATE bot_ea_ib_requests SET status = ?, reject_reason = ?, decided_by = ?, decided_at = ?, updated_at = ? WHERE id = ? AND status = ?')
+      .run(b.status, b.status === 'rejected' ? reason : null, me.id, t, t, id, r.status);
+    if (!upd.changes) throw new HttpError(409, 'invalid_transition');
+    log(ctx, me, `bot_ea.ib.${b.status}`, id, { user_id: r.user_id, ib_account: r.ib_account, from: r.status, reason: reason || null });
+    const u = users.byId(r.user_id);
+    if (u) {
+      const en = u.locale === 'en';
+      const approved = b.status === 'approved';
+      const msg = approved
+        ? (en ? `Your IB registration (${r.ib_account}) is approved. Bot EA is unlocked: join the Telegram group to download it.` : `Đăng ký IB (${r.ib_account}) đã được duyệt. Bot EA đã mở khoá: tham gia nhóm Telegram để tải bot.`)
+        : (en ? `Your IB registration (${r.ib_account}) was not approved: ${reason}` : `Đăng ký IB (${r.ib_account}) chưa được duyệt: ${reason}`);
+      const subject = approved ? (en ? 'Bot EA unlocked' : 'Bot EA đã mở khoá') : (en ? 'Bot EA request not approved' : 'Yêu cầu Bot EA chưa được duyệt');
+      notifier.user(u, approved ? 'bot_ea_approved' : 'bot_ea_rejected', msg, {
+        link: '/app/bot-ea', force: true,
+        mail: { template: 'generic', data: { subject, title: subject, body: msg, ctaUrl: `${origin}${en ? '' : '/vi'}/app/bot-ea`, ctaLabel: en ? 'Open Bot EA' : 'Mở trang Bot EA' } },
+      });
+    }
+    ok(ctx.res, ibShape(P(`${IB_JOIN} WHERE r.id = ?`).get(id), { admin: true }), 'updated');
+  });
+
+  // eligible users = approved partner-broker account OR newest IB request approved
+  const ELIGIBLE_IDS = () => `SELECT user_id FROM (${BROKER_LINKS()})
+    UNION SELECT r.user_id FROM bot_ea_ib_requests r WHERE r.status = 'approved' AND r.id = (SELECT MAX(id) FROM bot_ea_ib_requests WHERE user_id = r.user_id)`;
+  const eligibleCount = () => P(`SELECT COUNT(*) AS n FROM (${ELIGIBLE_IDS()})`).get().n;
+  route('GET', '/api/admin/bot-ea/eligible', (ctx) => {
+    requireAdmin(app, ctx, 'links.read');
+    const q = ctx.url.searchParams;
+    const args = [];
+    let w = '';
+    const s = str(q.get('search'));
+    if (s) { const l = likeClause(['u.email', 'u.name'], s); w = 'AND ' + l.sql; args.push(...l.args); }
+    const { page, perPage, offset } = pageParams(q, { perPage: 20 });
+    const total = P(`SELECT COUNT(*) AS n FROM users u WHERE u.id IN (${ELIGIBLE_IDS()}) ${w}`).get(...args).n;
+    const rows = P(`SELECT u.id, u.name, u.email, u.created_at FROM users u WHERE u.id IN (${ELIGIBLE_IDS()}) ${w} ORDER BY u.id DESC LIMIT ? OFFSET ?`).all(...args, perPage, offset);
+    ok(ctx.res, {
+      users: rows.map((x) => { const e = eligibility(x.id); return { id: x.id, name: x.name, email: x.email, created_at: iso(x.created_at), reasons: e.reasons, ib_request: ibShape(e.ib) }; }),
+      pagination: pageInfo(total, page, perPage, rows.length),
+    });
+  });
+
+  route('GET', '/api/admin/bot-ea/settings', (ctx) => {
+    requireAdmin(app, ctx, 'settings.read');
+    ok(ctx.res, { telegram_url: telegramUrl(), default_telegram_url: DEFAULT_TELEGRAM_URL, ib_link: IB_LINK, brokers: brokerSlugs() });
+  });
+  route('PUT', '/api/admin/bot-ea/settings', async (ctx) => {
+    const me = requireAdmin(app, ctx, 'settings.write');
+    const b = await body(ctx);
+    const url = str(b.telegram_url);
+    if (!validTelegramUrl(url)) throw new HttpError(422, 'validation_failed', { errors: { telegram_url: ['invalid'] } });
+    const before = settings.get(BOT_EA_SETTING);
+    const value = { ...(before || {}), telegram_url: url };
+    settings.set(BOT_EA_SETTING, value, me.id);
+    audit.log(me, 'settings.update', { targetType: 'setting', targetId: BOT_EA_SETTING, payload: { before, after: value }, ip: ctx.ip });
+    ok(ctx.res, { telegram_url: telegramUrl(), default_telegram_url: DEFAULT_TELEGRAM_URL }, 'saved');
+  });
+}

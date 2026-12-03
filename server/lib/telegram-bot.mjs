@@ -28,7 +28,7 @@ export const TYPE_CATEGORY = {
   cashback: 'rebate', deposit: 'rebate', deduct: 'rebate', referral_reward: 'rebate',
   withdraw_pending: 'withdraw', transaction_approved: 'withdraw', transaction_rejected: 'withdraw', transaction_completed: 'withdraw',
   exchange_approved: 'account', exchange_rejected: 'account', forex_approved: 'account', forex_rejected: 'account',
-  wallet_verified: 'account', wallet_rejected: 'account',
+  wallet_verified: 'account', wallet_rejected: 'account', bot_ea_approved: 'account', bot_ea_rejected: 'account',
   ticket_reply: 'ticket',
   reward: 'reward',
   announcement: 'announcement',

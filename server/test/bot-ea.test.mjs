@@ -1,0 +1,155 @@
+// Bot EA partner gate (server/routes/bot-ea.mjs, docs/DECISIONS.md "Bot EA partner rule"): eligible = an approved
+// Exness / XM / Vantage account OR an approved IB (doitacsan) request; the Telegram link goes to eligible users only.
+import { test, describe, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { startApp, linkFrom, ORIGIN } from './helpers.mjs';
+
+const PW = 'Secret123';
+async function verified(t, email) {
+  await t.client().post('/api/auth/register', { name: email.split('@')[0], email, password: PW });
+  const link = linkFrom((await t.mails()).at(-1), '/api/auth/verify?token=');
+  await t.client().get(link.replace(ORIGIN, ''));
+}
+async function login(t, email) {
+  const c = t.client();
+  assert.equal((await c.post('/api/auth/login', { email, password: PW })).status, 200);
+  return c;
+}
+
+describe('Bot EA partner gate', () => {
+  let t, admin, alice, bob, carol, exnessId, hfmId;
+  before(async () => {
+    t = await startApp({ google: false, env: { SUPPORTED_VENUES: 'exness,xm,vantage,hfm' } });
+    for (const e of ['admin@example.com', 'alice@example.com', 'bob@example.com', 'carol@example.com']) await verified(t, e);
+    admin = await login(t, 'admin@example.com');
+    alice = await login(t, 'alice@example.com');
+    bob = await login(t, 'bob@example.com');
+    carol = await login(t, 'carol@example.com');
+    const id = (slug) => t.app.db.prepare('SELECT id FROM exchanges WHERE slug = ?').get(slug).id;
+    exnessId = id('exness');
+    hfmId = id('hfm');
+    t.app.db.prepare(`UPDATE exchanges SET status = 'active', allow_connect = 1 WHERE slug = 'hfm'`).run();
+  });
+  after(async () => { await t.close(); });
+
+  test('401 without a session; admin endpoints 403 for a customer', async () => {
+    assert.equal((await t.client().get('/api/user/bot-ea')).status, 401);
+    assert.equal((await t.client().post('/api/user/bot-ea/ib-request', { ib_account: '12345' })).status, 401);
+    for (const p of ['/api/admin/bot-ea/ib-requests', '/api/admin/bot-ea/eligible', '/api/admin/bot-ea/settings']) {
+      assert.equal((await t.client().get(p)).status, 401, p);
+      assert.equal((await alice.get(p)).status, 403, p);
+    }
+  });
+
+  test('no partner account: not eligible and no telegram_url', async () => {
+    const r = await alice.get('/api/user/bot-ea');
+    assert.equal(r.status, 200);
+    assert.equal(r.body.data.eligible, false);
+    assert.deepEqual(r.body.data.reasons, { broker_approved: [], ib_approved: false });
+    assert.equal(r.body.data.ib_request, null);
+    assert.ok(!('telegram_url' in r.body.data));
+    assert.ok(!r.text.includes('t.me'), 'the group link never reaches an ineligible user');
+    assert.equal(r.headers.get('cache-control'), 'no-store');
+  });
+
+  test('a pending or non-partner broker link does not count; an approved Exness account does', async () => {
+    const fx = await alice.post('/api/user/user-forex-exchanges', { exchange_id: exnessId, connection_data: { mt5_account: '7701234' } });
+    assert.equal(fx.status, 201, JSON.stringify(fx.body));
+    assert.equal((await alice.get('/api/user/bot-ea')).body.data.eligible, false, 'pending link');
+    // HFM is offered in this test instance but is not a Bot EA partner broker
+    const h = await alice.post('/api/user/user-forex-exchanges', { exchange_id: hfmId, connection_data: { mt5_account: '9901234' } });
+    assert.equal(h.status, 201, JSON.stringify(h.body));
+    await admin.req('PATCH', `/api/admin/user-forex-exchanges/${h.body.data.id}/status`, { json: { status: 'approved' } });
+    assert.equal((await alice.get('/api/user/bot-ea')).body.data.eligible, false, 'approved HFM');
+    const ap = await admin.req('PATCH', `/api/admin/user-forex-exchanges/${fx.body.data.id}/status`, { json: { status: 'approved' } });
+    assert.equal(ap.status, 200);
+    const r = (await alice.get('/api/user/bot-ea')).body.data;
+    assert.equal(r.eligible, true);
+    assert.equal(r.reasons.broker_approved.length, 1);
+    assert.equal(r.reasons.broker_approved[0].broker, 'exness');
+    assert.equal(r.reasons.broker_approved[0].account, '7701234');
+    assert.equal(r.telegram_url, 'https://t.me/backcomtradervn');
+  });
+
+  test('IB request: validation, pending, admin + owner alerted, approve -> eligible + notified', async () => {
+    assert.equal((await bob.post('/api/user/bot-ea/ib-request', { ib_account: '' })).status, 422);
+    assert.equal((await bob.post('/api/user/bot-ea/ib-request', { ib_account: 'x y <z>' })).status, 422);
+    const n0 = (await t.mails()).length;
+    const c = await bob.post('/api/user/bot-ea/ib-request', { ib_account: 'IB-556677', note: 'Đăng ký qua doitacsan hôm nay' });
+    assert.equal(c.status, 201, JSON.stringify(c.body));
+    assert.equal(c.body.data.status, 'pending');
+    assert.equal((await bob.post('/api/user/bot-ea/ib-request', { ib_account: 'IB-556677' })).status, 409, 'one pending at a time');
+    const owner = (await t.mails()).slice(n0).find((m) => /Bot EA/.test(m.subject));
+    assert.ok(owner, 'owner mail sent');
+    assert.match(owner.text, /IB-556677/);
+    let r = (await bob.get('/api/user/bot-ea')).body.data;
+    assert.equal(r.eligible, false);
+    assert.equal(r.ib_request.status, 'pending');
+    assert.ok(!('telegram_url' in r));
+
+    const list = await admin.get('/api/admin/bot-ea/ib-requests?status=pending');
+    assert.equal(list.status, 200);
+    assert.equal(list.body.data.ib_requests.length, 1);
+    assert.equal(list.body.data.ib_requests[0].user.email, 'bob@example.com');
+    assert.equal(list.body.data.counts.pending, 1);
+    const counts = (await admin.get('/api/admin/notifications')).body.data.counts;
+    assert.equal(counts['/admin/bot-ea'], 1);
+
+    const id = c.body.data.id;
+    assert.equal((await bob.req('PATCH', `/api/admin/bot-ea/ib-requests/${id}/status`, { json: { status: 'approved' } })).status, 403);
+    assert.equal((await admin.req('PATCH', `/api/admin/bot-ea/ib-requests/${id}/status`, { json: { status: 'rejected' } })).status, 422, 'reason required');
+    const n1 = (await t.mails()).length;
+    const ap = await admin.req('PATCH', `/api/admin/bot-ea/ib-requests/${id}/status`, { json: { status: 'approved' } });
+    assert.equal(ap.status, 200, JSON.stringify(ap.body));
+    assert.equal(ap.body.data.status, 'approved');
+    r = (await bob.get('/api/user/bot-ea')).body.data;
+    assert.equal(r.eligible, true);
+    assert.equal(r.reasons.ib_approved, true);
+    assert.deepEqual(r.reasons.broker_approved, []);
+    assert.equal(r.telegram_url, 'https://t.me/backcomtradervn');
+    const notes = (await bob.get('/api/user/notifications')).body.data;
+    assert.equal(notes[0].type, 'bot_ea_approved');
+    const mail = (await t.mails()).slice(n1).find((m) => m.to === 'bob@example.com');
+    assert.ok(mail, 'user mailed on approval');
+    const logged = t.app.db.prepare(`SELECT * FROM audit_log WHERE action = 'bot_ea.ib.approved'`).get();
+    assert.ok(logged, 'audit log row');
+    assert.equal((await bob.post('/api/user/bot-ea/ib-request', { ib_account: 'IB-1' })).status, 409, 'already approved');
+  });
+
+  test('IB request rejected -> not eligible, reason shown, can resubmit', async () => {
+    const c = await carol.post('/api/user/bot-ea/ib-request', { ib_account: '889900' });
+    assert.equal(c.status, 201);
+    const rj = await admin.req('PATCH', `/api/admin/bot-ea/ib-requests/${c.body.data.id}/status`, { json: { status: 'rejected', reject_reason: 'Không thấy IB dưới mã doitacsan' } });
+    assert.equal(rj.status, 200);
+    const r = (await carol.get('/api/user/bot-ea')).body.data;
+    assert.equal(r.eligible, false);
+    assert.equal(r.ib_request.status, 'rejected');
+    assert.match(r.ib_request.reject_reason, /doitacsan/);
+    assert.ok(!('telegram_url' in r));
+    assert.equal((await carol.post('/api/user/bot-ea/ib-request', { ib_account: '889901' })).status, 201, 'resubmit after rejection');
+    // the older request is superseded
+    assert.equal((await admin.req('PATCH', `/api/admin/bot-ea/ib-requests/${c.body.data.id}/status`, { json: { status: 'approved' } })).status, 409);
+  });
+
+  test('eligible list (admin) has both kinds of partner', async () => {
+    const r = await admin.get('/api/admin/bot-ea/eligible');
+    assert.equal(r.status, 200);
+    const emails = r.body.data.users.map((u) => u.email).sort();
+    assert.deepEqual(emails, ['alice@example.com', 'bob@example.com']);
+    const bob1 = r.body.data.users.find((u) => u.email === 'bob@example.com');
+    assert.equal(bob1.reasons.ib_approved, true);
+  });
+
+  test('telegram URL setting: admin-editable, validated, served to eligible users only', async () => {
+    const s = await admin.get('/api/admin/bot-ea/settings');
+    assert.equal(s.body.data.telegram_url, 'https://t.me/backcomtradervn');
+    assert.equal((await admin.req('PUT', '/api/admin/bot-ea/settings', { json: { telegram_url: 'javascript:alert(1)' } })).status, 422);
+    assert.equal((await admin.req('PUT', '/api/admin/bot-ea/settings', { json: { telegram_url: 'http://t.me/x' } })).status, 422);
+    assert.equal((await alice.req('PUT', '/api/admin/bot-ea/settings', { json: { telegram_url: 'https://t.me/+evil' } })).status, 403);
+    const p = await admin.req('PUT', '/api/admin/bot-ea/settings', { json: { telegram_url: 'https://t.me/+NamAnhEA_group' } });
+    assert.equal(p.status, 200, JSON.stringify(p.body));
+    assert.equal((await alice.get('/api/user/bot-ea')).body.data.telegram_url, 'https://t.me/+NamAnhEA_group');
+    assert.ok(!('telegram_url' in (await carol.get('/api/user/bot-ea')).body.data));
+    assert.ok(t.app.db.prepare(`SELECT 1 FROM audit_log WHERE action = 'settings.update' AND target_id = 'bot_ea'`).get());
+  });
+});

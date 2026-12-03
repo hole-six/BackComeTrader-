@@ -36,10 +36,13 @@ const publishedDownload = process.env.NAM_ANH_EA_DOWNLOAD_URL;
 if (publishedDownload && new URL(publishedDownload).protocol !== 'https:') {
   throw new Error('NAM_ANH_EA_DOWNLOAD_URL must use HTTPS.');
 }
+// Unpublished build: the EA is free for partners only (docs/DECISIONS.md "Bot EA partner rule"), so every download CTA
+// opens the app's Bot EA page (/vi/app/bot-ea, /app/bot-ea); signed-out visitors get the app's login redirect.
+const botEaUrl = (lang) => (lang === 'vi' ? '/vi/app/bot-ea' : '/app/bot-ea');
 const dlCta = (c, lang, cls = '', id = '') => {
-  const label = publishedDownload ? c.text : lang === 'vi' ? 'Hỏi về bản Windows' : 'Ask about the Windows build';
-  const trackId = publishedDownload && id ? id : 'nam_anh_ea_contact';
-  return `<a class="tb-cta lb-dl ${cls}" href="${attr(publishedDownload || `/${lang}/contact-us`)}" data-track="cta_click" data-track-id="${trackId}">${ic(publishedDownload ? P.download : P.arrowDown, 'lb-dl__ic', 2.2)}${esc(label)}</a>`;
+  const label = publishedDownload ? c.text : lang === 'vi' ? 'Nhận Bot EA miễn phí cho đối tác' : 'Get the free Bot EA (partners)';
+  const trackId = publishedDownload && id ? id : 'nam_anh_ea_app';
+  return `<a class="tb-cta lb-dl ${cls}" href="${attr(publishedDownload || botEaUrl(lang))}" data-track="cta_click" data-track-id="${trackId}">${ic(P.download, 'lb-dl__ic', 2.2)}${esc(label)}</a>`;
 };
 const riskBox = (r, id) => `<aside class="lb-riskbox" aria-labelledby="${id}"><h2 id="${id}">${ic(P.warn)}${esc(r.h)}</h2>${r.ps.map((p) => `<p>${esc(p)}</p>`).join('')}</aside>`;
 const homeShot = (lang) => ({ src: `/assets/img/promos/lamboea/lamboea-home-${lang}-1440.webp`, srcSet: `/assets/img/promos/lamboea/lamboea-home-${lang}-960.webp 960w, /assets/img/promos/lamboea/lamboea-home-${lang}-1440.webp 1440w`, width: 1440, height: 900 });

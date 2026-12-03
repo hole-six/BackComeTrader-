@@ -21,6 +21,8 @@ const TITLES = {
   reward: { vi: 'Cập nhật đổi thưởng', en: 'Reward update' },
   referral_reward: { vi: 'Thưởng giới thiệu', en: 'Referral reward' },
   announcement: { vi: 'Thông báo', en: 'Announcement' },
+  bot_ea_approved: { vi: 'Bot EA đã mở khoá', en: 'Bot EA unlocked' },
+  bot_ea_rejected: { vi: 'Yêu cầu Bot EA chưa được duyệt', en: 'Bot EA request not approved' },
 };
 
 export class Notifier {

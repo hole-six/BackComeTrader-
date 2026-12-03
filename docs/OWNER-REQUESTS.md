@@ -63,7 +63,8 @@ brokers 73/73, promos 245/245, blog 53/53, chart 173/173, chart hub 77/77.
 
 ## Waiting on owner (raised 2026-12-02)
 - ⏳ XM and Vantage partner links/codes (see "Brokers & partner codes"): they go in PARTNER_GO in src/config/brand.mjs
-- ⏳ Nam Anh EA download: send the Windows build (HTTPS link → NAM_ANH_EA_DOWNLOAD_URL at build time). Until then the download buttons read "Hỏi về bản Windows" / "Ask about the Windows build" and open the contact page
+- ✅ Bot EA (Nam Anh EA) free for partners only (2026-12-03): app page /vi/app/bot-ea (EN /app/bot-ea) with the 2 ways to become a partner (approved Exness/XM/Vantage account linked in the app, or IB via doitacsan + in-app request), live checklist, and for eligible users a gold "Tham gia nhóm Telegram tải Bot EA" button (link from GET /api/user/bot-ea only); admin /admin/bot-ea approves IB requests, lists eligible customers and edits the Telegram link (default t.me/backcomtradervn); /lamboea download buttons now open the app page
+- ⏳ Nam Anh EA download: the bot is downloaded in the partners' Telegram group (link editable at /admin/bot-ea). Optional: an HTTPS build link → NAM_ANH_EA_DOWNLOAD_URL at build time would turn the /lamboea buttons back into direct downloads
 - ⏳ Optional: the owner's Meta Pixel id (GitHub → Actions variable META_PIXEL_ID); without it no pixel loads (the old site's pixel was removed). Own Cloudflare Turnstile key for the account checker (docs/KEYS.md)
 - ⏳ Optional: BackComTrader's own tutorial videos for the broker pages (the old site's video blocks were removed)
 - ✅ Stats (10K+, $8.2M+, 98.6%, 1,250+): owner said leave them as they are (2026-12-02)

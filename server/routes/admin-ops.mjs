@@ -85,6 +85,7 @@ export function registerAdminOpsRoutes(route, app) {
     const tk = P(`SELECT COUNT(*) AS n FROM tickets WHERE status = 'open'`).get().n;
     const leads = P(`SELECT COUNT(*) AS n FROM consult_leads WHERE status = 'new'`).get().n + P(`SELECT COUNT(*) AS n FROM fb_leads WHERE status = 'new'`).get().n;
     const rh = P(`SELECT COUNT(*) AS n FROM reward_histories WHERE status = 'Pending'`).get().n;
+    const be = app.botEa ? app.botEa.pendingCount() : 0;
     const jobs = P('SELECT COUNT(*) AS n FROM job_runs WHERE ok = 0 AND started_at > ?').get(t - DAY).n;
     const items = [];
     const counts = {};
@@ -101,6 +102,7 @@ export function registerAdminOpsRoutes(route, app) {
     add(tk, '/admin/tickets', 'lifebuoy', 'info', `${tk} ticket chờ trả lời`, `${tk} tickets awaiting a reply`);
     add(leads, '/admin/leads', 'inbox', 'info', `${leads} lead mới`, `${leads} new leads`);
     add(rh, '/admin/reward-histories', 'gift', 'info', `${rh} lượt đổi thưởng chờ giao`, `${rh} redemptions to deliver`);
+    add(be, '/admin/bot-ea', 'sparkles', 'info', `${be} yêu cầu Bot EA (IB) chờ duyệt`, `${be} Bot EA (IB) requests to review`);
     add(jobs, '/admin/system', 'alert', 'err', `${jobs} job lỗi trong 24 giờ`, `${jobs} failed jobs in 24 h`);
     ok(ctx.res, { items, counts, total: items.reduce((a, x) => a + x.count, 0) });
   });
