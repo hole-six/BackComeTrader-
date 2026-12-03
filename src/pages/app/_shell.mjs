@@ -788,7 +788,7 @@ function doc(ctx, { lang, path, title, description = '', body, css = [], modules
     bodyClass: `ap ${bodyClass}`.trim(),
     // app-v2.css is the v2 polish layer: loaded after the page styles so every screen shares the same surfaces, forms, tables and states.
     css: ['/assets/css/app/app.css?v=' + VERSION, ...css.map((c) => c + (c.includes('?') ? '' : '?v=' + VERSION)), '/assets/css/app/app-v2.css?v=' + VERSION, '/assets/css/app/app-nav.css?v=' + VERSION],
-    js: [],
+    js: publicPage ? [] : ['/assets/js/announce.js?v=' + VERSION], // admin announcement banner (once per page load)
     // own og:image (absolute, our domain) so the layout never falls back to a legacy default image URL
     head: `${apiMeta()}\n${importMap()}\n<meta name="robots" content="noindex, nofollow">\n<meta property="og:image" content="${BRAND.origin}/assets/img/brand/og-home-${lang === 'vi' ? 'vi' : 'en'}.jpg">\n${HEAD_BOOT}\n${head}`,
     body: `${body}

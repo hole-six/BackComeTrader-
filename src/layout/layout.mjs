@@ -87,7 +87,7 @@ ${chrome === 'full' ? footer({ lang, url }) : ''}
 ${overlays({ lang, url, chrome })}`))}
 <script src="/assets/js/core.js" defer></script>
 ${chrome === 'none' ? '' : '<script src="/assets/js/site-auth.js" defer></script>\n'}${js.map((s) => `<script src="${s}" defer></script>`).join('\n')}
-${chrome === 'full' ? '<script src="/assets/js/broker-live.js" defer></script>\n' : ''}</body>
+${chrome === 'full' ? '<script src="/assets/js/broker-live.js" defer></script>\n' : ''}${chrome === 'none' ? '' : '<script src="/assets/js/announce.js" defer></script>\n'}</body>
 </html>`;
 }
 

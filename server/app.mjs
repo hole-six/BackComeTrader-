@@ -32,6 +32,7 @@ import { Telegram, Turnstile } from './lib/telegram.mjs';
 import { TelegramBot } from './lib/telegram-bot.mjs';
 import { registerTelegramRoutes } from './routes/telegram.mjs';
 import { registerBotEaRoutes } from './routes/bot-ea.mjs';
+import { registerAnnouncementRoutes } from './routes/announcements.mjs';
 import { registerMarketRoutes } from './routes/market.mjs';
 import { registerHubRoutes } from './routes/hub.mjs';
 import { registerHubReplayRoutes } from './routes/hub-replay.mjs';
@@ -179,6 +180,7 @@ export function createApp({ config, mailTransport = null, now = Date.now, fetchI
   registerAdminOpsRoutes(route, app);
   registerTelegramRoutes(route, app);
   registerBotEaRoutes(route, app); // Bot EA for partners (app.botEa)
+  registerAnnouncementRoutes(route, app); // admin announcement banner (GET /api/public/announcement)
   registerMarketRoutes(route, app);
   registerHubRoutes(route, app); // chart hub: push alerts + settings sync (app.hubPush, app.hubSync, app.hubAlerts)
   app.hubdata = createHubData(app); // chart hub data jobs + replay feed (started by index.mjs)

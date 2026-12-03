@@ -55,6 +55,7 @@ export const NAV = [
       { name: 'Hiệu Suất Email', href: '/admin/marketing/performance' },
     ] },
     { name: 'Gửi Email Hàng Loạt', href: '/admin/broadcast', icon: 'send', added: true },
+    { name: 'Thông Báo Tổng', href: '/admin/announcements', icon: 'bell', added: true },
     { name: 'Chiến Dịch Sàn', href: '/admin/campaigns', icon: 'megaphone' },
     { name: 'Link Theo Dõi', icon: 'cursor', children: [
       { name: 'Link Rút Gọn', href: '/admin/short-links' },
@@ -145,6 +146,9 @@ export const ROUTES = [
   { path: '/admin/marketing/performance/:kind/:period', screen: 'mkPerfDetail', mod: 'marketing', title: 'Hiệu Suất Email' },
   { path: '/admin/marketing/subscribers', screen: 'mkSubscribers', mod: 'marketing', title: 'Subscribers' },
   { path: '/admin/broadcast', screen: 'broadcast', mod: 'extra', title: 'Gửi Email Hàng Loạt', added: true },
+  { path: '/admin/announcements', screen: 'announcements', mod: 'announce', title: 'Thông Báo Tổng', added: true },
+  { path: '/admin/announcements/new', screen: 'announcementForm', mod: 'announce', title: 'Thông Báo Mới', added: true },
+  { path: '/admin/announcements/:id', screen: 'announcementForm', mod: 'announce', title: 'Sửa Thông Báo', added: true },
   { path: '/admin/campaigns', screen: 'campaigns', mod: 'rewards', title: 'Campaigns' },
   { path: '/admin/short-links', screen: 'shortLinks', mod: 'marketing', title: 'Link Rút Gọn' },
   { path: '/admin/short-links/:slug', screen: 'shortLinkDetail', mod: 'marketing', title: 'Link Rút Gọn' },
@@ -258,5 +262,6 @@ export const EN = {
   'Tạo Khoá Học': 'Create Course', 'Sửa Khoá Học': 'Edit Course', 'Hồ Sơ Sàn': 'Exchange Profile', 'Bonus Mới': 'New Bonus',
   'Sửa Bonus': 'Edit Bonus', 'Hiển Thị Trên Website': 'Shown on the Website', 'Bài Viết Mới': 'New Post', 'Sửa Bài Viết': 'Edit Post', 'Hướng Dẫn Lấy Khoá': 'Key Setup Guide',
   'Bot EA (Đối Tác)': 'Bot EA (Partners)',
+  'Thông Báo Tổng': 'Announcements', 'Thông Báo Mới': 'New Announcement', 'Sửa Thông Báo': 'Edit Announcement',
 };
 export const navLabel = (s, lang) => (lang === 'en' ? EN[s] || s : s);

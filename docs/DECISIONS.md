@@ -259,6 +259,19 @@
   users, never in static HTML/JS. Code: server/routes/bot-ea.mjs, src/pages/app/bot-ea.mjs, assets/js/app/bot-ea.js,
   assets/js/admin/screens/botea.js; tests server/test/bot-ea.test.mjs. Public /lamboea download CTAs open /{vi/}app/bot-ea.
 
+- **Announcement banner (owner 2026-12-03):** one admin-written programme / promotion notice ("Thông Báo Tổng",
+  /admin/announcements, permission campaigns.write, audit-logged) shown as a centred card (phone: bottom sheet) over a
+  blurred backdrop when people open the site or the app, only between its start and end (Vietnam time in the admin,
+  epoch ms in the DB, window [starts_at, ends_at)). Several may run: the highest priority wins per audience
+  (all / visitors / users). Public GET /api/public/announcement?for=visitor|user (cached 60 s). Closing stores "id:version"
+  in localStorage: signed-out `bc_ann_seen`, signed-in `ann_seen_user:<uid>` (+ the visitor list), so a visitor who
+  closed it is reminded exactly once more after signing in; every admin edit bumps the version (shown again once),
+  on/off does not. Body = plain text with only **bold**, [text](url) and line breaks; links / CTA https:// or
+  site-relative only; image = own upload (jpg/png/webp <= 2 MB, /api/storage-file/announcements/…). Never on /admin or
+  the sign-in pages; waits for the cookie bar, the risk disclaimer and any open modal (chart sign-in gate). Table created at
+  startup (no migration number). Code: server/routes/announcements.mjs, assets/js/announce.js, assets/css/announce.css,
+  assets/js/admin/screens/announce.js; tests server/test/announcements.test.mjs.
+
 ## Deferred
 - **Domain and deployment:** the user will buy the domain and set up hosting later. Do not deploy yet.
 - **Subdomain for the AI comparison hub:** the name is still open (candidates: compare., ai., hoi.). Content is built
