@@ -597,7 +597,7 @@
         '<div id="hub-sync-sec"></div>' +
         '<h3 class="hub-sec">' + esc(tt('Khác', 'More')) + '</h3>' +
         '<button type="button" class="hub-row hub-row-link" id="hub-open-guide"><div><b>' + esc(tt('Hướng dẫn dùng', 'How to use')) + '</b><small>' + esc(tt('Giới thiệu các công cụ & mẹo', 'The tools and tips')) + '</small></div><svg class="hub-ic" aria-hidden="true"><use href="#hubi-chev"/></svg></button>' +
-        '<a class="hub-row hub-row-link" href="https://t.me/backcomtradervn" target="_blank" rel="noopener"><div><b>' + esc(tt('Báo lỗi / Góp ý', 'Report a bug / feedback')) + '</b><small>' + esc(tt('Nhắn cho đội ngũ BackComTrader qua Telegram', 'Message the BackComTrader team on Telegram')) + '</small></div><svg class="hub-ic" aria-hidden="true"><use href="#hubi-ext"/></svg></a>' +
+        '<a class="hub-row hub-row-link" href="https://t.me/backcomtrader16666" target="_blank" rel="noopener"><div><b>' + esc(tt('Báo lỗi / Góp ý', 'Report a bug / feedback')) + '</b><small>' + esc(tt('Nhắn cho đội ngũ BackComTrader qua Telegram', 'Message the BackComTrader team on Telegram')) + '</small></div><svg class="hub-ic" aria-hidden="true"><use href="#hubi-ext"/></svg></a>' +
         '</div>');
       settingsEl.querySelector('#hub-theme-sw').addEventListener('click', function () { setTheme(theme() === 'light' ? 'dark' : 'light'); });
       settingsEl.querySelector('#hub-open-guide').addEventListener('click', openGuide);

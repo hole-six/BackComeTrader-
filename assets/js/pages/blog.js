@@ -21,8 +21,8 @@
   var isObj = function (o) { return typeof o === 'object' && o !== null && !Array.isArray(o); };
   var htmlLang = (d.documentElement.getAttribute('lang') || 'vi').slice(0, 2);
   var SUPPORT = htmlLang === 'en'
-    ? [['https://t.me/backcomtradervn', 'Telegram'], ['https://wa.me/qr/7RCHRXO2AWDYB1', 'WhatsApp'], ['mailto:backcomtrader.vn@gmail.com', 'Email']]
-    : [['https://zalo.me/0826016666', 'Zalo 0826016666'], ['https://t.me/backcomtradervn', 'Telegram'], ['https://wa.me/qr/7RCHRXO2AWDYB1', 'WhatsApp']];
+    ? [['https://t.me/backcomtrader16666', 'Telegram'], ['https://wa.me/qr/7RCHRXO2AWDYB1', 'WhatsApp'], ['mailto:backcomtrader.vn@gmail.com', 'Email']]
+    : [['https://zalo.me/0826016666', 'Zalo 0826016666'], ['https://t.me/backcomtrader16666', 'Telegram'], ['https://wa.me/qr/7RCHRXO2AWDYB1', 'WhatsApp']];
   var OFFLINE = htmlLang === 'en' ? 'The data server cannot be reached right now. Message our support team for a manual check:' : 'Chưa kết nối được máy chủ dữ liệu. Bạn có thể nhắn đội hỗ trợ để được kiểm tra thủ công:';
   function supportHtml() { return '<p class="bcp-ck-off">' + esc(OFFLINE) + '</p><p class="bcp-ck-sup">' + SUPPORT.map(function (s) { return '<a href="' + esc(s[0]) + '" target="_blank" rel="noopener">' + esc(s[1]) + '</a>'; }).join('') + '</p>'; }
 

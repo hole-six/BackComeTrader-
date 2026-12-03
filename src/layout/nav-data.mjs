@@ -987,7 +987,7 @@ export const FOOTER = {
     "links": [
      {
       "label": "BackComTrader VN",
-      "href": "https://t.me/backcomtradervn",
+      "href": "https://t.me/backcomtrader16666",
       "rel": "noopener noreferrer"
      },
      {
@@ -1091,7 +1091,7 @@ export const FOOTER = {
   ],
   "socials": [
    {
-    "href": "https://t.me/backcomtradervn",
+    "href": "https://t.me/backcomtrader16666",
     "label": "Telegram",
     "rel": "noopener noreferrer",
     "img": "/assets/img/brand/support/telegram.svg"
@@ -1237,7 +1237,7 @@ export const FOOTER = {
     "links": [
      {
       "label": "BackComTrader VN",
-      "href": "https://t.me/backcomtradervn",
+      "href": "https://t.me/backcomtrader16666",
       "rel": "noopener noreferrer"
      },
      {
@@ -1341,7 +1341,7 @@ export const FOOTER = {
   ],
   "socials": [
    {
-    "href": "https://t.me/backcomtradervn",
+    "href": "https://t.me/backcomtrader16666",
     "label": "Telegram",
     "rel": "noopener noreferrer",
     "img": "/assets/img/brand/support/telegram.svg"

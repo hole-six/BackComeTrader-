@@ -174,7 +174,7 @@ describe('telegram bot', () => {
     assert.match(en.text, /Chào mừng bạn đến với BackComTrader Bot/);
     assert.equal(en.reply_markup.inline_keyboard[0][0].url, `${ORIGIN}/vi/app/settings/telegram`);
     const sup = await say('/support');
-    for (const s of ['0826.016.666', 'backcomtrader.vn@gmail.com', 't.me/backcomtradervn']) assert.ok(sup.text.includes(s), s);
+    for (const s of ['0826.016.666', 'backcomtrader.vn@gmail.com', 't.me/backcomtrader16666']) assert.ok(sup.text.includes(s), s);
     assert.doesNotMatch(JSON.stringify(tg.calls), /backcom\.io|BackcomOfficialBot/i);
   });
 

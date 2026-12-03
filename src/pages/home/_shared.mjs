@@ -152,7 +152,7 @@ export function supportedText(str) {
 // ---- Socials (docs/DECISIONS.md "Socials", 2026-12-02; src/config/brand.mjs SOCIALS). For the captured static pages:
 // old backcom.io x / instagram cards and icons are dropped (no new account: the slot is hidden), old facebook /
 // youtube / tiktok cards point to our accounts (creators' TikTok channels are hidden) and show our handle, cards that now point to the same account are deduplicated, and
-// the retired Telegram handles shown as text read @backcomtradervn (the channel every Telegram link already opens).
+// the retired Telegram handles shown as text read @backcomtrader16666 (the channel every Telegram link already opens).
 const OLD_TG_HANDLES = /@(?:TM_Backcom|BackcomTradingClub|BackcomGlobal)\b/g;
 export function socialsStatic(html) {
   const firstHref = (h) => (/<a\b[^>]*\bhref="([^"]*)"/.exec(h) || [])[1];
@@ -168,8 +168,8 @@ export function socialsStatic(html) {
       let res = li;
       if (to) {
         res = li.split(`href="${href}"`).join(`href="${to}"`)
-          .replace(/>@backcom\.io</g, to === SOCIAL.tiktok ? '>@backcomtrader.vn<' : '>@backcomtradervn<')
-          .replace(/>@backcom(?:io|vn|global|vietnam)</g, '>@backcomtradervn<')
+          .replace(/>@backcom\.io</g, to === SOCIAL.tiktok ? '>@backcomtrader.vn<' : to.includes("t.me/") ? '>@backcomtrader16666<' : '>@backcomtradervn<')
+          .replace(/>@backcom(?:io|vn|global|vietnam)</g, to.includes("t.me/") ? '>@backcomtrader16666<' : '>@backcomtradervn<')
           .replace(/>(YouTube|TikTok) Backcom\.io</g, '>$1 BackComTrader<').replace(/>backcom\.io</g, '>BackComTrader<');
       }
       const key = firstHref(res);

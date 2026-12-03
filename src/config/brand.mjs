@@ -36,9 +36,9 @@ export const BRAND = Object.freeze({
   telegram: 'TM_Backcom',
   whatsapp: 'backcomio',
   handles: Object.freeze({
-    telegramSupport: 'https://t.me/backcomtradervn',
-    telegramGlobal: 'https://t.me/backcomtradervn',
-    telegramClub: 'https://t.me/backcomtradervn',
+    telegramSupport: 'https://t.me/backcomtrader16666',
+    telegramGlobal: 'https://t.me/backcomtrader16666',
+    telegramClub: 'https://t.me/backcomtrader16666',
     telegramBot: null, // our bot's username lives on the server (TELEGRAM_BOT_USERNAME); /app reads bot_url from the API
   }),
   colors: Object.freeze({ gold: '#FFC72C', goldText: '#805B00', ink: '#121110', paper: '#F7F6F2', graphite: '#0B0B0C', tile: '#16161A' }),
@@ -52,7 +52,7 @@ export const BRAND = Object.freeze({
 export const SOCIALS = Object.freeze([
   Object.freeze({ key: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/share/1Bhr6mVALj/', img: '/assets/img/brand/support/facebook.svg' }),
   Object.freeze({ key: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@backcomtradervn', img: '/assets/img/brand/support/youtube.svg' }),
-  Object.freeze({ key: 'telegram', label: 'Telegram', href: 'https://t.me/backcomtradervn', img: '/assets/img/brand/support/telegram.svg' }),
+  Object.freeze({ key: 'telegram', label: 'Telegram', href: 'https://t.me/backcomtrader16666', img: '/assets/img/brand/support/telegram.svg' }),
   Object.freeze({ key: 'tiktok', label: 'TikTok', href: 'https://www.tiktok.com/@backcomtrader.vn', img: '/assets/img/brand/support/tiktok.svg' }),
 ]);
 export const SOCIAL = Object.freeze(Object.fromEntries(SOCIALS.map((s) => [s.key, s.href])));
