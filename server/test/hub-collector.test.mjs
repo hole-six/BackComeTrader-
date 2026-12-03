@@ -1,17 +1,17 @@
 // Chart hub trade/liquidation collector (server/integrations/hub-collector.mjs): venue parsers against recorded real
 // messages (fixtures/hub-collector/*.json, captured from the public sockets) and checked row-for-row against the browser's
 // own parsing (BCHubMarket in assets/js/pages/hub-signal.js, run in a vm with a fake WebSocket), CVD buckets + restart
-// continuation, tape thresholds/caps, liquidation day files + rollover, and the service lifecycle with a fake WebSocket
-// (reconnect, watchdog, stop). Nothing leaves the machine.
+// continuation, Hyperliquid replay de-duplication, tape thresholds/caps, liquidation day files + rollover, and the service
+// lifecycle with a fake WebSocket (reconnect, watchdog, stop). Nothing leaves the machine.
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
-import { parse, Collector, trimTape, service, TAPE, LIQ, CVD, OKX_CT } from '../integrations/hub-collector.mjs';
+import { parse, Collector, trimTape, service, TAPE, LIQ, CVD, OKX_CT, HL_COINS } from '../integrations/hub-collector.mjs';
 
 const FIX = new URL('./fixtures/hub-collector/', import.meta.url);
 const fixture = (v) => JSON.parse(readFileSync(new URL(`${v}.json`, FIX), 'utf8')); // array of raw socket frames (strings)
-const WANT = new Set(['BTC', 'ETH', 'SOL']);
+const WANT = new Set(['BTC', 'ETH', 'SOL']), TRADFI = ['SPY', 'QQQ', 'GLD', 'SLV', 'USO']; // TradFi = Hyperliquid xyz perps
 const decode = (s) => { try { return JSON.parse(s); } catch { return null; } };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const rnd = (x, dp) => Math.round(x * 10 ** dp) / 10 ** dp;
@@ -46,7 +46,8 @@ function browserMarket() {
 function browserRows(coin, frames) {
   const { M, socks } = browserMarket();
   const trades = [], liqs = [];
-  const t = M.trades({ base: coin, venues: ['binance_perp', 'bybit', 'okx'] }, (r) => trades.push(r));
+  const hl = HL_COINS[coin] || coin;
+  const t = M.trades({ base: coin, hl, venues: ['binance_perp', 'bybit', 'okx', 'hl'] }, (r) => trades.push(r));
   const l = M.liquidations({ base: coin }, (r) => liqs.push(r));
   const lo = coin.toLowerCase() + 'usdt';
   for (const ws of socks) {
@@ -57,8 +58,9 @@ function browserRows(coin, frames) {
       if (venue === 'binance') {
         if (m.stream === `${lo}@aggTrade` && ws.url.endsWith(`/${lo}@aggTrade`) && ws.url.includes('fstream')) ws.onmessage?.({ data: JSON.stringify(m.data) });
         if (m.data?.e === 'forceOrder' && m.data.o?.s === coin + 'USDT' && ws.url.endsWith(`/${lo}@forceOrder`)) ws.onmessage?.({ data: JSON.stringify(m.data) });
-      } else if (ws.url.includes(venue)) {
+      } else if (ws.url.includes(venue === 'hl' ? 'hyperliquid' : venue)) {
         if (venue === 'bybit' && m.topic && !m.topic.endsWith(`.${coin}USDT`)) continue;
+        if (venue === 'hl' && m.channel === 'trades' && m.data?.[0]?.coin !== hl) continue;
         if (venue === 'okx' && m.arg?.instId && m.arg.instId !== `${coin}-USDT-SWAP`) continue;
         ws.onmessage?.({ data: raw });
       }
@@ -72,7 +74,7 @@ function browserRows(coin, frames) {
   };
 }
 
-const allFrames = () => ['binance', 'bybit', 'okx'].flatMap((v) => fixture(v).map((raw) => [v, raw]));
+const allFrames = () => ['binance', 'bybit', 'okx', 'hl'].flatMap((v) => fixture(v).map((raw) => [v, raw]));
 
 describe('venue parsers (recorded frames)', () => {
   test('rows identical to the browser BCHubMarket.trades / liquidations, per coin', () => {
@@ -85,7 +87,7 @@ describe('venue parsers (recorded frames)', () => {
       if (m?.topic?.startsWith('allLiquidation.')) extra.add(m.topic.slice(15, -4));
       if (m?.arg?.channel === 'liquidation-orders') for (const d of m.data || []) if (d.instId.endsWith('-USDT-SWAP')) extra.add(d.instId.slice(0, -10));
     }
-    const want = new Set([...WANT, ...extra]);
+    const want = new Set([...WANT, ...TRADFI, ...extra]);
     let nT = 0, nL = 0;
     for (const coin of want) {
       const ours = { trades: [], liqs: [] };
@@ -97,7 +99,8 @@ describe('venue parsers (recorded frames)', () => {
       assert.deepEqual(sort(ours.liqs), sort(ref.liqs), `${coin} liquidations`);
       nT += ours.trades.length; nL += ours.liqs.length;
     }
-    assert.ok(nT >= 20 && nL >= 1, `fixtures exercise the parsers (${nT} trades, ${nL} liqs)`);
+    for (const c of TRADFI) assert.ok(frames.some(([v, raw]) => v === 'hl' && parse(v, decode(raw), want).some((e) => e.coin === c)), `${c} recorded`);
+    assert.ok(nT >= 40 && nL >= 1, `fixtures exercise the parsers (${nT} trades, ${nL} liqs)`);
   });
 
   test('every venue yields trades with the right venue id, side and OKX contract size', () => {
@@ -107,7 +110,9 @@ describe('venue parsers (recorded frames)', () => {
       assert.ok(e.row.px > 0 && e.row.usd >= 0 && Number.isInteger(e.row.usd));
       if (e.k === 't') assert.ok(['buy', 'sell'].includes(e.row.side)); else assert.ok(['long', 'short'].includes(e.row.side));
     }
-    for (const k of ['t:binance_perp', 't:bybit', 't:okx']) assert.ok(seen.has(k), k);
+    for (const k of ['t:binance_perp', 't:bybit', 't:okx', 't:hl']) assert.ok(seen.has(k), k);
+    const hl = { channel: 'trades', data: [{ coin: 'xyz:GOLD', side: 'A', px: '4000.5', sz: '3', time: 1796272992269, tid: 7 }] };
+    assert.deepEqual(parse('hl', hl, new Set(['GLD'])), [{ k: 't', coin: 'GLD', row: { ts: 1796272992269, venue: 'hl', side: 'sell', px: 4000.5, sz: 3, usd: 12002 }, tid: 7 }]);
     const okx = { arg: { channel: 'trades', instId: 'ETH-USDT-SWAP' }, data: [{ instId: 'ETH-USDT-SWAP', px: '2000', sz: '50', side: 'buy', ts: '1796270763207' }] };
     assert.deepEqual(parse('okx', okx, WANT)[0].row, { ts: 1796270763207, venue: 'okx', side: 'buy', px: 2000, sz: 50 * OKX_CT.ETH, usd: 10000 });
   });
@@ -155,6 +160,25 @@ describe('Collector state', () => {
     b.addTrade('BTC', T((b0 + 3600) * 1000, 'sell', 1_000_000)); // back one hour later
     await b.flush(ctx);
     assert.deepEqual(ctx.files.get('hub/cvd/btc.json').points, [[b0, 3], [b0 + 3600, 2]]);
+  });
+
+  test('Hyperliquid replays (every subscribe re-sends recent trades) are counted once; nothing before start', () => {
+    const frames = fixture('hl').map(decode).filter((m) => m?.channel === 'trades');
+    const t0 = Math.min(...frames.flatMap((m) => m.data.map((x) => x.time)));
+    const c = new Collector(['BTC', ...TRADFI], { since: t0 + 1 });
+    for (const m of frames) c.ingest('hl', m);
+    const sum = () => Object.values(c.cvd).flat().reduce((a, p) => a + Math.abs(p[1]), 0), once = sum(), rows = c.tape.BTC.length;
+    assert.ok(once > 0);
+    for (const m of frames) c.ingest('hl', m); // reconnect: the same trades again
+    assert.equal(sum(), once); assert.equal(c.tape.BTC.length, rows);
+    // same millisecond, new tid → a new trade; same tid → a replay; before `since` → ignored
+    const last = frames.filter((m) => m.data[0].coin === 'BTC').flatMap((m) => m.data).reduce((a, x) => (x.time > a.time ? x : a));
+    const one = (tid, time = last.time) => ({ channel: 'trades', data: [{ ...last, tid, time, px: '50000', sz: '1', side: 'B' }] });
+    c.ingest('hl', one(last.tid)); assert.equal(c.tape.BTC.length, rows);
+    c.ingest('hl', one(123)); assert.equal(c.tape.BTC.length, rows + 1);
+    const d = new Collector(['BTC'], { since: last.time + 1 });
+    d.ingest('hl', one(5)); assert.equal(d.cvd.BTC.length, 0);
+    assert.deepEqual(d.liqCoins, ['BTC']);
   });
 
   test('tape thresholds: ≥ $10k kept 2 h, big ones (BTC $250k / ETH $100k / SOL $50k) 3 days, cap 8000', () => {
@@ -244,19 +268,24 @@ describe('service', () => {
   test('subscribes, collects recorded frames, reconnects, watchdog, flushes and stops cleanly', async () => {
     FakeWS.all = [];
     const ctx = fakeCtx();
-    const svc = service({ WebSocketImpl: FakeWS, flushMs: 40, watchdogMs: 150, backoff: [5, 20], pingMs: { bybit: 15, okx: 15 } });
+    const svc = service({ WebSocketImpl: FakeWS, flushMs: 40, watchdogMs: 150, backoff: [5, 20], pingMs: { bybit: 15, okx: 15, hl: 15 } });
     assert.equal(svc.key, 'collector');
     await svc.start(ctx);
     try {
-      assert.equal(FakeWS.all.length, 3);
-      const [bn, by, ok] = ['fstream.binance.com/market/stream', 'bybit', 'okx'].map((v) => FakeWS.live(v)[0]);
+      assert.equal(FakeWS.all.length, 4);
+      const [bn, by, ok, hl] = ['fstream.binance.com/market/stream', 'bybit', 'okx', 'hyperliquid'].map((v) => FakeWS.live(v)[0]);
       assert.match(bn.url, /streams=btcusdt@aggTrade\/btcusdt@forceOrder\/ethusdt@aggTrade\/ethusdt@forceOrder\/solusdt@aggTrade\/solusdt@forceOrder$/);
-      for (const w of [bn, by, ok]) w.open();
+      for (const w of [bn, by, ok, hl]) w.open();
+      assert.deepEqual(hl.sent.map((x) => JSON.parse(x).subscription.coin), ['BTC', 'ETH', 'SOL', 'xyz:SP500', 'xyz:XYZ100', 'xyz:GOLD', 'xyz:SILVER', 'xyz:CL']);
       assert.deepEqual(JSON.parse(by.sent[0]).args, ['publicTrade.BTCUSDT', 'allLiquidation.BTCUSDT', 'publicTrade.ETHUSDT', 'allLiquidation.ETHUSDT', 'publicTrade.SOLUSDT', 'allLiquidation.SOLUSDT']);
       assert.deepEqual(JSON.parse(ok.sent[0]).args.at(-1), { channel: 'liquidation-orders', instType: 'SWAP' });
-      for (const [v, raw] of allFrames()) ({ binance: bn, bybit: by, okx: ok })[v].msg(raw);
+      for (const [v, raw] of allFrames()) ({ binance: bn, bybit: by, okx: ok, hl })[v].msg(raw);
       await sleep(60);
-      assert.ok(by.sent.includes('{"op":"ping"}') && ok.sent.includes('ping'), 'keep-alive pings');
+      assert.ok(by.sent.includes('{"op":"ping"}') && ok.sent.includes('ping') && hl.sent.includes('{"method":"ping"}'), 'keep-alive pings');
+      for (const c of TRADFI) assert.ok(ctx.files.has(`hub/cvd/${c.toLowerCase()}.json`), `${c} cvd`);
+      assert.ok(ctx.files.get('hub/tape/spy/recent.json').rows.every((r) => r.venue === 'hl' && r.usd >= TAPE.min));
+      assert.ok(ctx.files.get('hub/tape/btc/recent.json').rows.some((r) => r.venue === 'hl'), 'hl is an extra crypto venue');
+      assert.ok(![...ctx.files.keys()].some((k) => /^hub\/liq\/(spy|qqq|gld|slv|uso)\//.test(k)), 'no liquidation files for HL-only coins');
       for (const f of ['hub/cvd/btc.json', 'hub/cvd/eth.json', 'hub/cvd/sol.json', 'hub/tape/btc/recent.json', 'hub/collector/status.json']) assert.ok(ctx.files.has(f), f);
       assert.ok([...ctx.files.keys()].some((k) => k.startsWith('hub/liq/')), 'a liquidation day file');
       const st = ctx.files.get('hub/collector/status.json');
@@ -271,7 +300,7 @@ describe('service', () => {
       by.msg('{"success":true,"ret_msg":"pong","op":"ping"}'); ok.msg('pong');
       await waitFor(() => by.closed && ok.closed);
       await waitFor(() => FakeWS.all.filter((w) => w.url.includes('okx')).length > 1 && FakeWS.all.filter((w) => w.url.includes('bybit')).length > 1);
-      for (const v of ['binance', 'bybit', 'okx']) assert.ok(FakeWS.live(v).length <= 1, `never two ${v} sockets at once`);
+      for (const v of ['binance', 'bybit', 'okx', 'hyperliquid']) assert.ok(FakeWS.live(v).length <= 1, `never two ${v} sockets at once`);
       assert.ok(ctx.logs.some((m) => m.startsWith('[collector] binance reconnect: closed 1006')));
 
       // a socket error + a throwing constructor never escape (retried with backoff)
@@ -293,6 +322,7 @@ describe('service', () => {
       assert.equal(ctx.writes, w, 'no flush after stop');
       assert.equal(svc.status().running, false);
       assert.ok(ctx.pruned.some(([dir, days]) => dir === 'hub/liq/btc' && days === 30));
+      assert.ok(!ctx.pruned.some(([dir]) => dir === 'hub/liq/spy'));
     } finally { FakeWS.fail = false; await svc.stop(); }
   });
 

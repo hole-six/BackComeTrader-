@@ -286,8 +286,9 @@
   function gexSnapshot(opts, spot, now, cfg) {
     cfg = cfg || {}; var rows = [];
     (opts || []).forEach(function (o) {
-      var p = parseInstrument(o.name); if (!p || !(o.oi > 0) || !(o.iv > 0) || p.expiry <= now) return;
-      rows.push({ K: p.strike, call: p.call, exp: p.expiry, oi: o.oi * (o.size || 1), iv: o.iv / 100 });
+      // o.exp (ms) overrides the name-derived expiry (Deribit 08:00 UTC): US-listed options expire at 16:00 New York
+      var p = parseInstrument(o.name), exp = p && (isNum(o.exp) ? o.exp : p.expiry); if (!p || !(o.oi > 0) || !(o.iv > 0) || exp <= now) return;
+      rows.push({ K: p.strike, call: p.call, exp: exp, oi: o.oi * (o.size || 1), iv: o.iv / 100 });
     });
     if (!rows.length || !isNum(spot)) return null;
     var minT = 3600000 / YEAR_MS;
@@ -494,7 +495,8 @@
     return any ? out : null;
   }
   // options snapshot computed by the server with the same BCHubSigCore.gexSnapshot (Deribit; BTC/ETH/SOL), ≤ 6 min old
-  const serverGex = (base) => srv('gex/' + String(base).toLowerCase() + '/today.json', 6 * 60000, 60000);
+  // (US ETFs SPY/QQQ/GLD/SLV/USO: delayed Yahoo chains every 10 min → pass a longer maxAgeMs)
+  const serverGex = (base, maxAgeMs) => srv('gex/' + String(base).toLowerCase() + '/today.json', maxAgeMs || 6 * 60000, 60000);
   // GEX history rows [ts, spot, flip, maxPain, netGex, top12] for the last `days` UTC days (server archive, 30 days)
   async function gexHistory(base, days) {
     const files = await Promise.all(lastDays(Math.max(1, Math.min(31, (days || 1) + 1))).map((d, i, a) => srv('gex/' + String(base).toLowerCase() + '/' + d + '.json', 0, i === a.length - 1 ? 120000 : 3600000)));
@@ -943,7 +945,13 @@
   let rendered = false;
   async function boot(force) {
     const a = A, g = runGen; const msg = q('msg');
-    if (a.server) { msg.textContent = T.fut; msg.hidden = false; paintMtf(null); paintPanel(); return; }
+    if (a.server) {
+      const b = await M.srv('signals/bundle.json', 26 * 3600000), st = b && b.coins && b.coins[a.slug]; if (A !== a || g !== runGen || !root.isConnected) return;
+      if (!st || !st.bars) { msg.textContent = T.fut; msg.hidden = false; paintMtf(null); paintPanel(); return; }
+      const bars1h = st.bars.map((x) => ({ time: x[0], open: x[1], high: x[2], low: x[3], close: x[4], volume: x[5] }));
+      data = { bars1h, bars4h: [], bars1d: [], st }; rendered = true; msg.hidden = true; live.px = st.p; live.prev = st.prevClose;
+      paintChartData(); if (!force) fitInitial(); paintHead(); paintMtf(st); paintPanel(); paintChip(); return;
+    }
     try {
       const d = await loadAsset(a, force); if (A !== a || g !== runGen || !root.isConnected) return; // hidden / re-routed meanwhile: the chart is gone
       data = d; rendered = true; msg.hidden = true;
@@ -1063,7 +1071,8 @@
     const venues = a.venues || (a.tradfi ? ['hl'] : ['binance_perp', 'binance_spot', 'bybit', 'okx', 'hl', 'coinbase_spot']);
     const sock = M.trades({ base: a.base || a.label, hl: a.hl, venues }, (t) => { if (t.usd >= C.WHALE_STEPS[0]) { whale.list.push(t); if (whale.list.length > 600) whale.list.splice(0, whale.list.length - 600); whale.dirty = true; } });
     offs.push(() => sock.close());
-    if (a.crypto && a.base) M.tapeHistory(a.base).then((rows) => {
+    const tapeKey = a.crypto ? a.base : { sp500: 'SPY', us100: 'QQQ', gold: 'GLD', silver: 'SLV', wti: 'USO' }[a.slug]; // collector keys (HIP-3 proxies under the ETF name)
+    if (tapeKey) M.tapeHistory(tapeKey).then((rows) => {
       if (A !== a || !rows || !rows.length) return; const from = Date.now() - 86400000, first = whale.list.length ? whale.list[0].ts : Infinity;
       const old = rows.filter((t) => t.ts >= from && t.ts < first && t.usd >= C.WHALE_STEPS[0]);
       whale.list = old.concat(whale.list).slice(-3000); whale.dirty = true; const m = q('wsince'); if (m) m.textContent = T.since24;
@@ -1176,7 +1185,7 @@
   let board = null;
   function renderBoard() {
     A = null; const range = ctx.store.get(SPARK_KEY, '30');
-    board = { range, expand: SS.get('bc_hub_signal_expand', {}), sort: SS.get('bc_hub_signal_sort', {}), q: '', rows: { coin: [], spot: [] } };
+    board = { range, expand: SS.get('bc_hub_signal_expand', {}), sort: SS.get('bc_hub_signal_sort', {}), q: '', rows: { coin: [], spot: [], vn: [], us: [] } };
     const head = (cols, tb) => `<thead><tr>${cols.map((c, i) => c === 'spark' ? `<th class="sig-th-spark"><select data-range aria-label="range">${[['7', '7D'], ['30', '30D'], ['365', '1Y']].map(([v, l]) => `<option value="${v}"${v === range ? ' selected' : ''}>${l}</option>`).join('')}</select></th>` : `<th data-col="${i}" data-tb="${tb}" class="${i >= 2 && i <= 6 ? 'r' : ''}">${esc(c)}</th>`).join('')}</tr></thead>`;
     const coinCols = [T.sym, T.state, T.price, T.entry, T.stop, T.unreal, T.prevR, '1H', '4H', '1D', T.label, 'spark'];
     const spotCols = [T.sym, T.state, T.price, T.entry, T.stop, T.unreal, T.prevLongR, 'D1', 'W1', T.label, 'spark'];
@@ -1187,9 +1196,9 @@
     <button type="button" class="sig-risklink" data-act="risk">${esc(T.bRisk)}</button>
     <label class="sig-search">${ICON.search}<input type="search" data-k="bq" placeholder="${esc(T.search)}" aria-label="${esc(T.search)}"></label>
     <section class="sig-bsec" data-sec="coin"><h3>${esc(T.secCoin)}</h3><div class="sig-tw"><table class="sig-btbl" data-tbl="coin">${head(coinCols, 'coin')}<tbody></tbody></table></div><button type="button" class="sig-showmore" data-more="coin" hidden></button></section>
-    <section class="sig-bsec" data-sec="vn"><h3>${esc(T.secVn)}</h3><p class="sig-pending">${esc(T.pending)}</p></section>
+    <section class="sig-bsec" data-sec="vn"><h3>${esc(T.secVn)}</h3><div class="sig-tw"><table class="sig-btbl" data-tbl="vn">${head(spotCols, 'vn')}<tbody><tr><td colspan="11" class="sig-empty">${esc(T.loading)}</td></tr></tbody></table></div><button type="button" class="sig-showmore" data-more="vn" hidden></button></section>
     <section class="sig-bsec" data-sec="spot"><h3>${esc(T.secSpot)}</h3><div class="sig-tw"><table class="sig-btbl" data-tbl="spot">${head(spotCols, 'spot')}<tbody><tr><td colspan="11" class="sig-empty">${esc(T.loading)}</td></tr></tbody></table></div><button type="button" class="sig-showmore" data-more="spot" hidden></button></section>
-    <section class="sig-bsec" data-sec="us"><h3>${esc(T.secUs)}</h3><p class="sig-pending">${esc(T.pending)}</p></section>
+    <section class="sig-bsec" data-sec="us"><h3>${esc(T.secUs)}</h3><div class="sig-tw"><table class="sig-btbl" data-tbl="us">${head(spotCols, 'us')}<tbody><tr><td colspan="11" class="sig-empty">${esc(T.loading)}</td></tr></tbody></table></div><button type="button" class="sig-showmore" data-more="us" hidden></button></section>
     <section class="sig-bsec" data-sec="soon"><h3>${esc(T.secSoon)}</h3><p class="sig-pending">${esc(T.soon)}</p></section>
   </div>
   <footer class="sig-foot">${T.foot}</footer>
@@ -1200,7 +1209,7 @@
     q('bq').addEventListener('input', (e) => { board.q = e.target.value.trim().toLowerCase(); paintTables(); });
     bb.addEventListener('scroll', () => SS.set('bc_hub_signal_scroll', bb.scrollTop), { passive: true });
     board.rows.coin = PERPS.map((a) => ({ a, st: null, err: a.server }));
-    paintTables(); loadBoard(); loadSpotBoard();
+    paintTables(); loadBoard(); loadSpotBoard(); loadStockBoard('vn'); loadStockBoard('us');
     // refresh after each 15-min boundary; the server bundle is rebuilt at boundary + ~20 s
     const now = Date.now(); later(function tickB() { loadBoard(true); later(tickB, 900000); }, Math.ceil((now + 1) / 900000) * 900000 + 60000 - now);
     later(() => { bb.scrollTop = SS.get('bc_hub_signal_scroll', 0); }, 50);
@@ -1232,6 +1241,15 @@
       board.rows.spot = list.map(([base, px]) => ({ a: spotAsset('s:' + base.toLowerCase()), px, st: srvSt(base) }));
       paintTables(); fillSpotRows();
     } catch (e) { const tb = root.querySelector('[data-tbl="spot"] tbody'); if (tb) tb.innerHTML = `<tr><td colspan="11" class="sig-empty">—</td></tr>`; }
+  }
+  // VN / US stocks (D1/W1): computed daily by the server (signals/vn.json, us.json) with the same engine; a row opens the
+  // symbol in the Chart tab (VN:HPG / US:AAPL through the /api/market relay)
+  async function loadStockBoard(kind) {
+    const j = await M.srv('signals/' + kind + '.json', 4 * 86400000, 600000); if (!board || A) return;
+    const tb = root.querySelector(`[data-tbl="${kind}"] tbody`);
+    if (!j || !Array.isArray(j.order) || !j.order.length) { if (tb) tb.innerHTML = `<tr><td colspan="11" class="sig-empty">${esc(T.pending)}</td></tr>`; return; }
+    board.rows[kind] = j.order.map((sym) => { const st = j.rows[sym]; return { a: { slug: kind[0] + ':' + sym.toLowerCase(), label: sym, name: st.nm || sym, cat: kind, chart: (kind === 'vn' ? 'VN:' : 'US:') + sym, stock: true }, px: st.p, st }; });
+    paintTables();
   }
   let spotBusy = false;
   async function fillSpotRows() {
@@ -1273,14 +1291,14 @@
     }
   }
   function rowHtml(tb, r) {
-    const k = rowCalc(tb, r), st = r.st, a = r.a, star = wlLoad().includes(a.slug) ? '★' : '☆';
+    const k = rowCalc(tb, r), st = r.st, a = r.a, star = a.stock ? '' : wlLoad().includes(a.slug) ? '★' : '☆';
     const fmtP = tb === 'coin' ? C.boardPrice : C.rowPrice, empty = a.server ? `<span class="sig-dim" title="${esc(T.pending)}">—</span>` : r.err ? '—' : `<span class="sig-dim">${esc(T.calc)}</span>`;
     const g = (c) => `<span class="sig-g is-${C.REGIME_KEY[c] || 'neutral'}">${c == null ? '·' : C.boardGlyph(c)}</span>`;
     const sp = st && st.sp ? C.spark(st.sp[board.range] || []) : null;
     const lbl = st ? (tb === 'coin' ? chartI18n()['mtfL' + st.c.rule] || st.c.k : d1w1Label(st)) : '';
     const lk = st ? (tb === 'coin' ? st.c.k : C.confColor(lbl)) : 'neutral';
     const cells = tb === 'coin' && st ? [g(st.rh), g(st.rf), g(st.rd)] : tb !== 'coin' && st ? [g(st.rd), g(st.rw)] : (tb === 'coin' ? ['', '', ''] : ['', '']);
-    return `<tr data-row="${esc(a.slug)}" tabindex="0"><td class="sig-tsym"><button type="button" class="sig-star" data-star="${esc(a.slug)}" aria-label="${esc(T.star)}" aria-pressed="${star === '★'}">${star}</button><span><b>${esc(a.label)}</b><small>${esc(nameOf(a))}</small></span></td>
+    return `<tr data-row="${esc(a.slug)}" tabindex="0"><td class="sig-tsym">${star ? `<button type="button" class="sig-star" data-star="${esc(a.slug)}" aria-label="${esc(T.star)}" aria-pressed="${star === '★'}">${star}</button>` : ''}<span><b>${esc(a.label)}</b><small>${esc(nameOf(a))}</small></span></td>
       <td>${k ? `<span class="sig-sbadge is-${k.side.toLowerCase()}">${k.side}</span>` : empty}</td>
       <td class="r" data-cell="px"><span class="sig-pxc">${k ? fmtP(k.px) : r.px ? fmtP(r.px) : '—'}</span></td><td class="r">${k && k.entry != null ? fmtP(k.entry) : '—'}</td><td class="r">${k && k.stop != null ? fmtP(k.stop) : '—'}</td>
       <td class="r ${k && k.pct != null ? (k.pct >= 0 ? 'is-up' : 'is-down') : ''}" data-cell="un">${k ? k.unreal : '—'}</td><td class="r ${k && k.lastR != null ? (k.lastR >= 0 ? 'is-up' : 'is-down') : ''}">${k && k.lastR != null ? C.signed(k.lastR, 2, 'R') : '—'}</td>
@@ -1289,7 +1307,7 @@
   }
   function paintTables() {
     if (!board || A) return;
-    ['coin', 'spot'].forEach((tb) => {
+    ['coin', 'spot', 'vn', 'us'].forEach((tb) => {
       const t = root.querySelector(`[data-tbl="${tb}"]`); if (!t) return; const all = board.rows[tb]; if (!all.length) return;
       const rows = visibleRows(tb); t.querySelector('tbody').innerHTML = rows.map((r) => rowHtml(tb, r)).join('');
       const s = board.sort[tb]; t.querySelectorAll('th[data-col]').forEach((th) => { th.classList.toggle('is-asc', !!s && +th.dataset.col === s.col && s.dir === 1); th.classList.toggle('is-desc', !!s && +th.dataset.col === s.col && s.dir === -1); });
@@ -1313,7 +1331,10 @@
     const bl = e.target.closest('[data-bl]');
     if (bl) { const k = bl.dataset.bl; if (k === 'alerts') { if (window.BCHub && window.BCHub.open) window.BCHub.open('notify'); } else if (k === 'tape') ctx.go('structure', { mlayers: '["tape"]' }); else ctx.go('structure'); return; }
     if (e.target.closest('[data-act="risk"]')) { riskModal(); return; }
-    const tr = e.target.closest('tr[data-row]'); if (tr && !e.target.closest('select')) route(tr.dataset.row);
+    const tr = e.target.closest('tr[data-row]'); if (!tr || e.target.closest('select')) return;
+    const tb = tr.closest('[data-tbl]'), kind = tb && tb.dataset.tbl;
+    if (kind === 'vn' || kind === 'us') { const r = board.rows[kind].find((x) => x.a.slug === tr.dataset.row); if (r) ctx.openChart(r.a.chart, '1d'); return; }
+    route(tr.dataset.row);
   }
 
   // test hooks for devtools/parity-hub-signal-structure.cjs (read-only state + a synthetic live tick)

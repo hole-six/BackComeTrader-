@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { deflateRawSync } from 'node:zlib';
 import { DataStore, HubData, httpGet, loadCore } from '../lib/hub-runtime.mjs';
-import { signalEntry, spotEntry, spotUniverse, optionRows, gexHistRow, positioningRow, unzipFirst, parseCot, cotStats, parseFredCsv, fredVotes, jobs, COT } from '../integrations/hub-market.mjs';
+import { signalEntry, spotEntry, spotUniverse, optionRows, gexHistRow, positioningRow, unzipFirst, parseCot, cotStats, parseFredCsv, fredVotes, jobs, COT, nyClose, yahooRows, weekly, liquidity } from '../integrations/hub-market.mjs';
 import { hubDataRoot } from '../integrations/hub-jobs.mjs';
 
 const FIX = new URL('./fixtures/hub-market/', import.meta.url);
@@ -180,6 +180,28 @@ describe('hub-market jobs', () => {
     const last = v[v.length - 1][1]; assert.equal(fv.vix, last <= 15 ? 1 : last >= 22 ? -1 : 0);
     assert.equal(fredVotes([], [['2026-01-01', 30]]).vix, -1);
     assert.equal(fredVotes([], [['2026-01-01', 12]]).vix, 1);
+  });
+
+  test('ETF GEX: Yahoo contracts → snapshot with the real 16:00 New York expiry and the 100-share multiplier', () => {
+    assert.equal(new Date(nyClose(Date.parse('2026-12-18T00:00:00Z'))).toISOString(), '2026-12-18T21:00:00.000Z'); // EST
+    assert.equal(new Date(nyClose(Date.parse('2026-07-17T00:00:00Z'))).toISOString(), '2026-07-17T20:00:00.000Z'); // EDT
+    const j = JSON.parse(fix('yahoo-spy-options.json')), res = j.optionChain.result[0], o = res.options[0];
+    const rows = [...yahooRows('SPY', o.calls, true), ...yahooRows('SPY', o.puts, false)];
+    assert.ok(rows.length > 10 && rows.every((r) => /^SPY-[0-9]{1,2}[A-Z]{3}[0-9]{2}-[0-9]+(d[0-9]+)?-[CP]$/.test(r.name) && r.size === 100 && r.iv >= 1 && r.oi > 0));
+    assert.ok(rows.every((r) => S.parseInstrument(r.name) && r.exp > S.parseInstrument(r.name).expiry)); // later than Deribit 08:00 UTC
+    assert.equal(yahooRows('SPY', [{ strike: 600.5, expiration: 1797552000, openInterest: 5, impliedVolatility: 0.2 }], true)[0].name.split('-')[2], '600d5');
+    assert.equal(yahooRows('SPY', [{ strike: 600, expiration: 1797552000, openInterest: 5, impliedVolatility: 0.00001 }], true).length, 0); // junk IV dropped
+    const now = rows[0].exp - 3_600_000, s = S.gexSnapshot(rows, res.quote.regularMarketPrice, now);
+    assert.ok(s && Number.isFinite(s.net_gex) && s.levels.length > 0);
+    assert.equal(s.nearest_expiry, rows[0].exp); // still live one hour before the 16:00 close (the 08:00 UTC default would drop it)
+  });
+
+  test('stock boards: weekly bars start Monday 00:00 UTC; liquidity = 20-day average traded value', () => {
+    const d = bars(30, 86400, Date.parse('2026-11-02T00:00:00Z') / 1000); // Monday
+    const w = weekly(d);
+    assert.equal(w.length, 5); assert.equal(new Date(w[0].time * 1000).getUTCDay(), 1);
+    assert.equal(w[0].close, d[6].close); assert.equal(w[0].high, Math.max(...d.slice(0, 7).map((b) => b.high)));
+    assert.equal(liquidity(d), d.slice(-20).reduce((a, b) => a + b.close * b.volume, 0) / 20);
   });
 
   test('job table: cadences and output files', () => {

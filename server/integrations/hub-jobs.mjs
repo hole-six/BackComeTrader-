@@ -16,7 +16,7 @@ export function startHubData(app) {
   const env = app.config.env || {}, log = app.log;
   const root = hubDataRoot(app.config);
   if (env.HUB_DATA === 'off' || !root) { log.info?.(`[hub-data] disabled (${env.HUB_DATA === 'off' ? 'HUB_DATA=off' : 'no data root'})`); return null; }
-  const hub = new HubData({ root, fetchImpl: app.fetchImpl, log });
+  const hub = new HubData({ root, fetchImpl: app.fetchImpl, log, extra: { market: app.market || null } });
   (async () => {
     const jobs = [], services = [];
     for (const [file, pick] of [['./hub-market.mjs', 'jobs'], ['./hub-news.mjs', 'jobs'], ['./hub-bds.mjs', 'jobs'], ['./hub-collector.mjs', 'service']]) {

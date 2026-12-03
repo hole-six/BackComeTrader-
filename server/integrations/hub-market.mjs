@@ -106,9 +106,20 @@ async function runSignals(ctx) {
     } catch (e) { errs.push(`${slug}: ${e.message}`); }
     await sleep(800); // Hyperliquid info weight: stay far below 1200/min
   }
+  // VN30F1M (front-month VN30 futures): VNDirect bars through the /api/market relay; the page has no public source for
+  // it, so the row also carries its last 500 hourly candles for the asset page chart
+  if (ctx.market) {
+    try {
+      const nowS = Math.floor(ctx.now() / 1000), map = (b) => ({ time: b.t, open: b.o, high: b.h, low: b.l, close: b.c, volume: b.v });
+      const h = (await ctx.market.vnBars('VN30F1M', '1h', nowS - 430 * 86400, nowS + 3600)).map(map).slice(-1500);
+      const d = (await ctx.market.vnBars('VN30F1M', '1d', nowS - 600 * 86400, nowS + 86400)).map(map).slice(-400);
+      if (h.length < 100 || d.length < 30) throw new Error(`only ${h.length} 1h / ${d.length} 1d bars`);
+      coins.vn30f1m = { ...signalEntry(h, d, S), bars: h.slice(-500).map((b) => [b.time, b.open, b.high, b.low, b.close, b.volume]) };
+    } catch (e) { errs.push(`vn30f1m: ${e.message}`); }
+  }
   if (!Object.keys(coins).length) throw new Error(`no coin computed (${errs.join('; ')})`);
   const prev = await ctx.read('hub/signals/bundle.json', null);
-  for (const [slug] of PERPS) if (!coins[slug] && prev?.coins?.[slug]) coins[slug] = { ...prev.coins[slug], stale: true }; // keep last good row
+  for (const [slug] of [...PERPS, ['vn30f1m']]) if (!coins[slug] && prev?.coins?.[slug]) coins[slug] = { ...prev.coins[slug], stale: true }; // keep last good row
   await ctx.write('hub/signals/bundle.json', { u: ctx.now(), engine: 'bct-sar-v1', coins });
   return `coins=${Object.keys(coins).length}${errs.length ? ' errors=' + errs.join('; ') : ''}`;
 }
@@ -292,6 +303,105 @@ async function runMacro(ctx) {
   return `${r.state} ${Math.round(r.confidence * 100)}% inputs=${got}`;
 }
 
+// ================================================================== VN + US stock boards (D1/W1, daily)
+// Same engine and row shape as the spot board (spotEntry). Bars come from the /api/market relay (VNDirect for VN,
+// Yahoo for US, cached). VN: every HOSE/HNX/UPCOM stock in the catalog is fetched and the most liquid ones (20-day
+// average traded value) are kept; US: the catalog's US list (market cap ≥ 1 B, by market cap) + its curated ETFs.
+export const BOARD_N = { vn: 300, us: 680 };
+const weekOf = (t) => Math.floor((t - 345600) / 604800) * 604800 + 345600; // Monday 00:00 UTC, like BCChartData.bucketStart
+export function weekly(d1) { const out = []; for (const b of d1) { const t = weekOf(b.time), l = out[out.length - 1]; if (l && l.time === t) { l.high = Math.max(l.high, b.high); l.low = Math.min(l.low, b.low); l.close = b.close; l.volume += b.volume; } else out.push({ ...b, time: t }); } return out; }
+export function liquidity(d1, n = 20) { const w = d1.slice(-n); return w.length ? w.reduce((a, b) => a + b.close * b.volume, 0) / w.length : 0; }
+async function runStocks(ctx, kind) {
+  if (!ctx.market) throw new Error('market relay not available');
+  const S = sig(), cat = ctx.market.cat;
+  const pre = kind === 'vn' ? 'VN:' : 'US:', list = cat.rows.filter((r) => r[0].startsWith(pre) && r[3] === 'stock' && (kind === 'us' || /^(HOSE|HNX|UPCOM)$/.test(r[2])));
+  // US: catalog order is market cap; take the largest stocks (with headroom for gaps) + every curated ETF
+  const want = kind === 'us' ? [...list.filter((r) => r[2] !== 'ETF').slice(0, BOARD_N.us), ...list.filter((r) => r[2] === 'ETF')] : list;
+  const rows = {}, liq = {}, names = {}; let fails = 0;
+  for (const r of want) {
+    const sym = r[0].slice(3);
+    try {
+      const j = await ctx.market.bars(r[0], '1d', { limit: 1000 });
+      const d1 = j.bars.map((b) => ({ time: b.t, open: b.o, high: b.h, low: b.l, close: b.c, volume: b.v }));
+      if (d1.length < 60 || ctx.now() / 1000 - d1[d1.length - 1].time > 10 * 86400) continue; // too short or not trading
+      rows[sym] = spotEntry(d1.slice(-400), weekly(d1).slice(-200), S); liq[sym] = liquidity(d1); names[sym] = r[1];
+    } catch { fails++; }
+    await sleep(kind === 'vn' ? 250 : 400);
+  }
+  const order = Object.keys(rows).sort((a, b) => liq[b] - liq[a]).slice(0, BOARD_N[kind]);
+  if (order.length < 20) throw new Error(`only ${order.length} ${kind} rows (fails ${fails})`);
+  const keep = {}; for (const s of order) keep[s] = { ...rows[s], nm: names[s] };
+  await ctx.write(`hub/signals/${kind}.json`, { u: ctx.now(), engine: 'bct-sar-v1', order, rows: keep });
+  return `rows=${order.length}/${want.length} fails=${fails}`;
+}
+
+// ================================================================== GEX for the US ETFs (SPY, QQQ, GLD, SLV, USO)
+// Free delayed chains: Yahoo Finance options (cookie + crumb, like the browser), open interest + implied volatility per
+// contract, expiries within 45 days. Contracts become Deribit-style names for the same gexSnapshot core, with the real
+// expiry (16:00 New York) passed as o.exp and the 100-share multiplier as size. CBOE's delayed-quotes CDN answers the
+// VPS with a Cloudflare 403, so it is not used.
+export const ETF_GEX = ['SPY', 'QQQ', 'GLD', 'SLV', 'USO'];
+const YQ = 'https://query2.finance.yahoo.com', Y_UA = 'Mozilla/5.0 (compatible; chart-relay/1.0)';
+const MON3 = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+const nyFmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', hourCycle: 'h23' });
+/** 16:00 New York on the UTC calendar day of expiryMidnightMs. */
+export function nyClose(ms) { const off = 12 - Number(nyFmt.format(new Date(ms + 12 * 3_600_000))); return ms + (16 + off) * 3_600_000; }
+/** Yahoo contracts → gexSnapshot rows. */
+export function yahooRows(sym, contracts, call) {
+  const out = [];
+  for (const c of contracts || []) {
+    const iv = +c.impliedVolatility, oi = +c.openInterest, k = +c.strike, e = +c.expiration * 1000;
+    if (!(oi > 0) || !(iv >= 0.01 && iv <= 3) || !(k > 0) || !e) continue;
+    const d = new Date(e), ks = String(k).replace('.', 'd');
+    out.push({ name: `${sym}-${d.getUTCDate()}${MON3[d.getUTCMonth()]}${String(d.getUTCFullYear()).slice(2)}-${ks}-${call ? 'C' : 'P'}`, oi, iv: iv * 100, size: 100, exp: nyClose(e) });
+  }
+  return out;
+}
+const yauth = { cookie: '', crumb: '', at: 0 };
+async function yahooAuth(ctx, force) {
+  if (!force && yauth.crumb && ctx.now() - yauth.at < 6 * 3_600_000) return yauth;
+  const r = await ctx.fetch('https://fc.yahoo.com/', { headers: { 'user-agent': Y_UA }, redirect: 'manual', signal: AbortSignal.timeout(15_000) }).catch(() => null);
+  const cookie = r && r.headers.getSetCookie ? r.headers.getSetCookie().map((c) => c.split(';')[0]).join('; ') : '';
+  const crumb = String(await ctx.get(`${YQ}/v1/test/getcrumb`, { as: 'text', ua: Y_UA, headers: { cookie }, retries: 1 })).trim();
+  if (!crumb || crumb.length > 40 || /[<{]/.test(crumb)) throw new Error('yahoo: no crumb');
+  Object.assign(yauth, { cookie, crumb, at: ctx.now() });
+  return yauth;
+}
+async function yahooChain(ctx, sym, maxDays = 45) {
+  let a = await yahooAuth(ctx);
+  const q = (extra) => ctx.get(`${YQ}/v7/finance/options/${sym}?crumb=${encodeURIComponent(a.crumb)}${extra}`, { ua: Y_UA, headers: { cookie: a.cookie }, retries: 1, timeoutMs: 20_000 });
+  let j; try { j = await q(''); } catch (e) { if (e.status !== 401) throw e; a = await yahooAuth(ctx, true); j = await q(''); }
+  const res = j.optionChain && j.optionChain.result && j.optionChain.result[0]; if (!res) throw new Error(`yahoo: no chain for ${sym}`);
+  const spot = +(res.quote && (res.quote.regularMarketPrice || res.quote.postMarketPrice)) || null;
+  const cut = ctx.now() / 1000 + maxDays * 86400, rows = [];
+  const add = (o) => { if (o) { rows.push(...yahooRows(sym, o.calls, true), ...yahooRows(sym, o.puts, false)); } };
+  add(res.options && res.options[0]);
+  for (const d of (res.expirationDates || []).slice(1).filter((d) => d <= cut).slice(0, 14)) {
+    await sleep(300);
+    try { const x = await q(`&date=${d}`); add(x.optionChain.result[0].options[0]); } catch { /* one expiry missing: keep the rest */ }
+  }
+  return { rows, spot };
+}
+async function runEtfGex(ctx) {
+  const S = sig(), out = [];
+  for (const sym of ETF_GEX) {
+    try {
+      const { rows, spot } = await yahooChain(ctx, sym);
+      const now = ctx.now(), snap = S.gexSnapshot(rows, spot, now);
+      if (!snap) { out.push(`${sym}:empty`); continue; }
+      snap.source = 'Yahoo Finance options (delayed)';
+      const dir = `hub/gex/${sym.toLowerCase()}`;
+      await ctx.write(`${dir}/today.json`, snap);
+      const dk = `${dir}/${dayKey(now)}.json`, hist = await ctx.read(dk, []), last = hist[hist.length - 1];
+      if (!last || snap.ts - last[0] >= 170_000) { hist.push(gexHistRow(snap)); await ctx.write(dk, hist); }
+      out.push(`${sym}:${rows.length}`);
+    } catch (e) { out.push(`${sym}:${e.message}`); }
+  }
+  for (const b of ETF_GEX) await ctx.store.prune(`hub/gex/${b.toLowerCase()}`, 30, ctx.now());
+  if (!out.some((x) => /:\d+$/.test(x))) throw new Error(out.join(' '));
+  return out.join(' ');
+}
+
 /** Scheduler entries for server/lib/hub-runtime.mjs. */
 export function jobs() {
   return [
@@ -301,6 +411,10 @@ export function jobs() {
     { key: 'hub_macro', everyMs: 60 * 60_000, timeoutMs: 3 * 60_000, file: 'hub/macro/state.json', run: runMacro },
     { key: 'hub_cot', everyMs: 12 * 3_600_000, timeoutMs: 4 * 60_000, file: 'hub/positioning/cot/BTC.json', run: runCot },
     { key: 'hub_signals_spot', everyMs: 60 * 60_000, timeoutMs: 15 * 60_000, file: 'hub/signals/spot.json', run: runSpot },
+    { key: 'hub_gex_etf', everyMs: 10 * 60_000, timeoutMs: 8 * 60_000, file: 'hub/gex/spy/today.json', run: runEtfGex },
+    // daily after the close: VN 15:45 ICT (08:45 UTC), US 05:30 ICT (22:30 UTC)
+    { key: 'hub_signals_vn', everyMs: 24 * 3_600_000, alignMs: 24 * 3_600_000, offsetMs: (8 * 60 + 45) * 60_000, timeoutMs: 40 * 60_000, file: 'hub/signals/vn.json', run: (ctx) => runStocks(ctx, 'vn') },
+    { key: 'hub_signals_us', everyMs: 24 * 3_600_000, alignMs: 24 * 3_600_000, offsetMs: (22 * 60 + 30) * 60_000, timeoutMs: 40 * 60_000, file: 'hub/signals/us.json', run: (ctx) => runStocks(ctx, 'us') },
   ];
 }
 

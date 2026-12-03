@@ -574,8 +574,8 @@
   // collector history (server/integrations/hub-collector.mjs, BTC/ETH/SOL): Big Tape prints up to 3 days and realized
   // liquidations per UTC day (the candle window, ≤ 7 days), merged in front of what the live streams collected so far
   async function loadHistory() {
-    if (!R || !R.src.crypto) return; const my = R.token, base = R.src.base;
-    const [tape, liq] = await Promise.all([M.tapeHistory ? M.tapeHistory(base) : null, M.liqHistory ? M.liqHistory(base, 7) : null]);
+    if (!R) return; const my = R.token, base = R.src.base || S.sym; // TradFi: Hyperliquid HIP-3 tape under the ETF name (no public liquidations)
+    const [tape, liq] = await Promise.all([M.tapeHistory ? M.tapeHistory(base) : null, M.liqHistory && R.src.crypto ? M.liqHistory(base, 7) : null]);
     if (!R || my !== R.token) return;
     if (tape && tape.length) {
       const first = R.trades.length ? R.trades[0].ts : Infinity;
@@ -595,7 +595,12 @@
   }
   async function loadSnapshot() {
     if (!R) return; const src = R.src, my = R.token;
-    if (!src.opt) { R.snap = null; banner(T.tradfiNa.replace('{s}', S.sym).replace('{p}', src.proxy)); paintSnapshot(); return; }
+    if (!src.opt) {
+      // US ETFs: the server computes the snapshot from free delayed option chains (Yahoo, every 10 min)
+      const s = M.serverGex ? await M.serverGex(S.sym, 30 * 60000) : null; if (!R || my !== R.token) return;
+      if (s) { R.snap = s; R.snapAt = Date.now(); banner(null); recordHistory(s); computeRatio(); paintSnapshot(); return; }
+      R.snap = null; banner(T.tradfiNa.replace('{s}', S.sym).replace('{p}', src.proxy)); paintSnapshot(); return;
+    }
     try {
       let s = M.serverGex ? await M.serverGex(src.opt) : null; if (!R || my !== R.token) return;
       if (!s) { const o = await M.options(src.opt); if (!R || my !== R.token) return; s = SC.gexSnapshot(o.rows, o.spot, Date.now()); }
@@ -666,7 +671,7 @@
     if (!R || !R.chart) return; const box = q('wh');
     if (!S.showwh) { box.hidden = true; ['cw', 'pw', 'flip'].forEach((k) => R.wh[k].setData([])); return; }
     const since = Date.now() - S.whdays * 86400000, snaps = mergeSnaps(R.srvHist, ctx.store.get(histKey(), [])).filter((s) => s[0] >= since);
-    if (R.src.opt && M.gexHistory && (!R.srvHistAt || Date.now() - R.srvHistAt > 300000 || (R.srvHistDays || 0) < S.whdays)) { const my = R.token, days = S.whdays; R.srvHistAt = Date.now(); R.srvHistDays = days; M.gexHistory(R.src.opt, days).then((rows) => { if (R && my === R.token && rows.length) { R.srvHist = rows; paintGexHistory(); } }).catch(() => {}); }
+    if (M.gexHistory && (!R.srvHistAt || Date.now() - R.srvHistAt > 300000 || (R.srvHistDays || 0) < S.whdays)) { const my = R.token, days = S.whdays; R.srvHistAt = Date.now(); R.srvHistDays = days; M.gexHistory(R.src.opt || S.sym, days).then((rows) => { if (R && my === R.token && rows.length) { R.srvHist = rows; paintGexHistory(); } }).catch(() => {}); }
     box.hidden = false;
     if (snaps.length < 2) { box.innerHTML = `<p class="ms-empty">${esc(T.recStart)}</p>`; ['cw', 'pw', 'flip'].forEach((k) => R.wh[k].setData([])); return; }
     const ev = K.wallHistory(snaps).slice(-80).reverse(), d0 = new Date(snaps[0][0]);

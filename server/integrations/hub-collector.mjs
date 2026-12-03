@@ -7,14 +7,21 @@
 //                                    (side = position liquidated), ≤ 20000 rows, files older than 30 days pruned
 //   hub/cvd/<coin>.json              {step: 300, points:[[t, cumUsdM]]}  t = UNIX s start of the 5-min bucket, cumUsdM =
 //                                    running Σ(buy usd − sell usd)/1e6 over ALL trades of the venues below, 30 days
-//   hub/collector/status.json        {u, venues:{binance|bybit|okx: {connected, last_msg_ms, msgs, reconnects}}}
+//   hub/collector/status.json        {u, venues:{binance|bybit|okx|hl: {connected, last_msg_ms, msgs, reconnects}}}
 //
-// Venues (USDT perps of BTC/ETH/SOL; the row fields match BCHubMarket.trades/liquidations in assets/js/pages/hub-signal.js):
+// Coins: BTC/ETH/SOL (all venues below, tape + CVD + liquidations) and the Market Structure TradFi proxies SPY, QQQ, GLD,
+// SLV, USO = Hyperliquid HIP-3 perps xyz:SP500, xyz:XYZ100, xyz:GOLD, xyz:SILVER, xyz:CL (HL_COINS; tape + CVD only:
+// Hyperliquid has no public liquidation stream, so there are no liq files for them).
+// Venues (the row fields match BCHubMarket.trades/liquidations in assets/js/pages/hub-signal.js):
 //   binance  wss://fstream.binance.com/market/stream?streams=<sym>@aggTrade/<sym>@forceOrder/...  (combined {stream, data};
 //            the legacy /stream and /ws routes still accept the socket but no longer deliver market data)
 //   bybit    wss://stream.bybit.com/v5/public/linear  publicTrade.<SYM>USDT + allLiquidation.<SYM>USDT, {"op":"ping"} / 20 s
 //   okx      wss://ws.okx.com/ws/v5/public  trades <SYM>-USDT-SWAP + liquidation-orders SWAP (filtered), text "ping" / 25 s
 //            (port 443: OKX notices say :8443 is being retired); OKX sizes are contracts → × OKX_CT
+//   hl       wss://api.hyperliquid.xyz/ws  {method:'subscribe', subscription:{type:'trades', coin}} per coin (the 5 xyz
+//            perps + BTC/ETH/SOL as an extra crypto venue), {"method":"ping"} / 30 s, side 'B' = buy. Every subscribe
+//            replays recent trades, so HL trades are de-duplicated per coin (time + tid) and nothing before the service
+//            started is counted.
 //
 // Sockets reconnect with exponential backoff (1 s → 60 s, jitter); a watchdog reconnects after 90 s without a data message
 // (also covers Binance's 24 h disconnect and silent sockets). Nothing is written per trade: state is in memory, bounded,
@@ -25,9 +32,13 @@ export const VENUE_URLS = {
   binance: (coins) => 'wss://fstream.binance.com/market/stream?streams=' + coins.flatMap((c) => [`${c.toLowerCase()}usdt@aggTrade`, `${c.toLowerCase()}usdt@forceOrder`]).join('/'),
   bybit: () => 'wss://stream.bybit.com/v5/public/linear',
   okx: () => 'wss://ws.okx.com/ws/v5/public',
+  hl: () => 'wss://api.hyperliquid.xyz/ws',
 };
+/** Our coin → Hyperliquid coin (assets/js/pages/hub-structure.js SRC). */
+export const HL_COINS = { BTC: 'BTC', ETH: 'ETH', SOL: 'SOL', SPY: 'xyz:SP500', QQQ: 'xyz:XYZ100', GLD: 'xyz:GOLD', SLV: 'xyz:SILVER', USO: 'xyz:CL' };
+const HL_REV = Object.fromEntries(Object.entries(HL_COINS).map(([k, v]) => [v, k]));
 export const OKX_CT = { BTC: 0.01, ETH: 0.1, SOL: 1 };
-export const TAPE = { min: 10_000, allMs: 2 * 3600_000, keepMs: 3 * 86_400_000, big: { BTC: 250_000, ETH: 100_000, SOL: 50_000 }, cap: 8000 };
+export const TAPE = { min: 10_000, allMs: 2 * 3600_000, keepMs: 3 * 86_400_000, big: { BTC: 250_000, ETH: 100_000, SOL: 50_000, SPY: 50_000, QQQ: 50_000, GLD: 50_000, SLV: 50_000, USO: 50_000 }, cap: 8000 };
 export const LIQ = { cap: 20_000, keepDays: 30 };
 export const CVD = { step: 300, keepS: 30 * 86_400 };
 
@@ -47,7 +58,7 @@ function row(kind, venue, side, px, sz, ts) {
  * Side conventions as in the browser: trades = taker side, liquidations = position liquidated.
  */
 export function parse(venue, m, want) {
-  const out = [], add = (k, coin, rw) => { if (rw && want.has(coin)) out.push({ k, coin, row: rw }); };
+  const out = [], add = (k, coin, rw, tid) => { if (rw && want.has(coin)) out.push({ k, coin, row: rw, tid }); };
   if (!m || typeof m !== 'object') return out;
   if (venue === 'binance') {
     const d = m.data;
@@ -67,6 +78,9 @@ export function parse(venue, m, want) {
       if (!want.has(c)) continue;
       for (const x of d.details || []) add('l', c, row('l', 'okx', x.side === 'sell' ? 'long' : 'short', +x.bkPx, +x.sz * (OKX_CT[c] || 1), +x.ts));
     }
+  } else if (venue === 'hl') {
+    if (m.channel !== 'trades' || !Array.isArray(m.data)) return out;
+    for (const t of m.data) add('t', HL_REV[t.coin], row('t', 'hl', t.side === 'B' ? 'buy' : 'sell', +t.px, +t.sz, +t.time), t.tid);
   }
   return out;
 }
@@ -92,13 +106,29 @@ export function trimTape(rows, coin, nowMs) {
 
 /** In-memory state of all coins (pure: no sockets, no disk). Tests drive it directly. */
 export class Collector {
-  constructor(coins = ['BTC', 'ETH', 'SOL']) {
-    this.coins = coins; this.want = new Set(coins);
+  /** liqCoins: coins that have liquidation feeds (day files); since: ms, HL trades before it are ignored (replays). */
+  constructor(coins = ['BTC', 'ETH', 'SOL'], { liqCoins = coins, since = 0 } = {}) {
+    this.coins = coins; this.want = new Set(coins); this.liqCoins = liqCoins.filter((c) => this.want.has(c));
+    this.hlSeen = {}; this.since = since; // per coin {ts, tids:Set of the tids AT ts}: drops HL's replayed trades
     this.tape = {}; this.cvd = {}; this.liq = {}; this.dirty = { tape: new Set(), cvd: new Set() };
     for (const c of coins) { this.tape[c] = []; this.cvd[c] = []; this.liq[c] = new Map(); }
   }
 
-  ingest(venue, msg) { for (const e of parse(venue, msg, this.want)) (e.k === 't' ? this.addTrade(e.coin, e.row) : this.addLiq(e.coin, e.row)); }
+  ingest(venue, msg) {
+    for (const e of parse(venue, msg, this.want)) {
+      if (venue === 'hl' && !this.freshHl(e.coin, e.row.ts, e.tid)) continue;
+      if (e.k === 't') this.addTrade(e.coin, e.row); else this.addLiq(e.coin, e.row);
+    }
+  }
+
+  /** HL trades are replayed on every (re)subscribe: accept only newer than the last seen (same ms: unseen tid). */
+  freshHl(coin, ts, tid) {
+    const s = (this.hlSeen[coin] ||= { ts: this.since, tids: new Set() });
+    if (ts < s.ts || (ts === s.ts && (s.tids.has(tid) || tid == null))) return false;
+    if (ts > s.ts) { s.ts = ts; s.tids.clear(); }
+    s.tids.add(tid);
+    return true;
+  }
 
   addTrade(coin, t) {
     // CVD: points [[t, cumUsd]] in memory (raw USD, unrounded); a late trade for an older bucket updates it and every later point
@@ -133,7 +163,7 @@ export class Collector {
       // CVD continues from the last stored point: new buckets are cum(last) + new flow (sockets open after load)
       const cv = await ctx.read(`hub/cvd/${lc}.json`, null);
       if (cv && Array.isArray(cv.points)) this.cvd[c] = cv.points.filter((p) => Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1])).map((p) => [p[0], p[1] * 1e6]);
-      await this.mergeLiqDay(ctx, c, today);
+      if (this.liqCoins.includes(c)) await this.mergeLiqDay(ctx, c, today);
     }
   }
 
@@ -233,16 +263,20 @@ function conn({ name, url, WebSocketImpl, onOpen, onMsg, ping, pingMs, watchdogM
 }
 
 /**
- * HubData service. Options for tests: flushMs, watchdogMs, backoff [minMs, maxMs], pingMs {bybit, okx}, urls {venue: url}.
+ * HubData service. coins: crypto on binance/bybit/okx (+ hl when hlCrypto); hlCoins: Hyperliquid-only coins (HL_COINS keys).
+ * Options for tests: flushMs, watchdogMs, backoff [minMs, maxMs], pingMs {bybit, okx, hl}, urls {venue: url}.
  * start() resolves once the stored state is loaded and the sockets are opening; stop() resolves after the final flush.
  */
-export function service({ coins = ['BTC', 'ETH', 'SOL'], WebSocketImpl = globalThis.WebSocket, flushMs = 30_000, watchdogMs = 90_000, backoff = [1000, 60_000], pingMs = { bybit: 20_000, okx: 25_000 }, urls = {}, pruneMs = 6 * 3600_000 } = {}) {
-  const col = new Collector(coins), conns = {};
+export function service({ coins = ['BTC', 'ETH', 'SOL'], hlCoins = ['SPY', 'QQQ', 'GLD', 'SLV', 'USO'], hlCrypto = true, WebSocketImpl = globalThis.WebSocket, flushMs = 30_000, watchdogMs = 90_000, backoff = [1000, 60_000], pingMs = {}, urls = {}, pruneMs = 6 * 3600_000 } = {}) {
+  pingMs = { bybit: 20_000, okx: 25_000, hl: 30_000, ...pingMs };
+  const hlSubs = [...(hlCrypto ? coins : []), ...hlCoins].filter((c) => HL_COINS[c]);
+  const all = [...coins, ...hlCoins.filter((c) => !coins.includes(c))];
+  const col = new Collector(all, { liqCoins: coins }), conns = {};
   let ctx = null, flushT = null, flushing = Promise.resolve(), started = null, lastPrune = 0, lastErr = 0;
   const url = (v) => urls[v] || VENUE_URLS[v](coins);
   const handle = (v) => (m) => {
-    if (m.event === 'error' || m.success === false) { ctx.log.warn?.(`[collector] ${v}: ${JSON.stringify(m).slice(0, 200)}`); return false; }
-    const data = v === 'binance' ? !!m.data : v === 'bybit' ? typeof m.topic === 'string' : !!(m.arg && m.data);
+    if (m.event === 'error' || m.success === false || m.channel === 'error') { ctx.log.warn?.(`[collector] ${v}: ${JSON.stringify(m).slice(0, 200)}`); return false; }
+    const data = v === 'binance' ? !!m.data : v === 'bybit' ? typeof m.topic === 'string' : v === 'hl' ? m.channel === 'trades' : !!(m.arg && m.data);
     if (data) col.ingest(v, m);
     return data;
   };
@@ -251,7 +285,7 @@ export function service({ coins = ['BTC', 'ETH', 'SOL'], WebSocketImpl = globalT
     try {
       await col.flush(ctx);
       const venues = {}; for (const [k, c] of Object.entries(conns)) venues[k] = c.status();
-      await ctx.write('hub/collector/status.json', { u: ctx.now(), coins, venues });
+      await ctx.write('hub/collector/status.json', { u: ctx.now(), coins: all, venues });
       if (ctx.now() - lastPrune >= pruneMs) {
         lastPrune = ctx.now();
         for (const c of coins) await ctx.store?.prune?.(`hub/liq/${c.toLowerCase()}`, LIQ.keepDays, ctx.now());
@@ -266,7 +300,7 @@ export function service({ coins = ['BTC', 'ETH', 'SOL'], WebSocketImpl = globalT
     key: 'collector',
     start(c) {
       if (started) return started;
-      ctx = c;
+      ctx = c; col.since = ctx.now(); // HL replays from before this start are not counted (the previous run had them)
       const me = (started = (async () => {
         try { await col.load(ctx); } catch (e) { ctx.log.warn?.(`[collector] load: ${e.message}`); }
         if (started !== me) return; // stopped while loading
@@ -276,8 +310,10 @@ export function service({ coins = ['BTC', 'ETH', 'SOL'], WebSocketImpl = globalT
           onOpen: (send) => send(JSON.stringify({ op: 'subscribe', args: coins.flatMap((s) => [`publicTrade.${s}USDT`, `allLiquidation.${s}USDT`]) })) });
         conns.okx = conn({ ...common, name: 'okx', url: url('okx'), ping: 'ping', pingMs: pingMs.okx, onMsg: handle('okx'),
           onOpen: (send) => send(JSON.stringify({ op: 'subscribe', args: [...coins.map((s) => ({ channel: 'trades', instId: `${s}-USDT-SWAP` })), { channel: 'liquidation-orders', instType: 'SWAP' }] })) });
+        if (hlSubs.length) conns.hl = conn({ ...common, name: 'hl', url: url('hl'), ping: '{"method":"ping"}', pingMs: pingMs.hl, onMsg: handle('hl'),
+          onOpen: (send) => { for (const c of hlSubs) send(JSON.stringify({ method: 'subscribe', subscription: { type: 'trades', coin: HL_COINS[c] } })); } });
         flushT = setInterval(flush, flushMs); flushT.unref?.();
-        ctx.log.info?.(`[collector] started: ${coins.join(',')} on binance, bybit, okx`);
+        ctx.log.info?.(`[collector] started: ${coins.join(',')} on binance, bybit, okx${hlSubs.length ? `; hl: ${hlSubs.join(',')}` : ''}`);
       })());
       return me;
     },

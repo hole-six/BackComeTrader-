@@ -129,6 +129,14 @@ describe('feed merge', () => {
     assert.ok(out.filter((x) => x.source === 'big').length <= 20);
     assert.ok(out.every((x, i) => !i || out[i - 1].ts >= x.ts));
   });
+
+  test("the cap is per source + tier: an outlet's video channel keeps its own quota", () => {
+    const news = Array.from({ length: 70 }, (_, i) => it('FT', i, nowS - i * 60));
+    const vids = Array.from({ length: 5 }, (_, i) => ({ ...it('FT', 100 + i, nowS - 86400 - i), tier: 'video' }));
+    const out = mergeItems([...news, ...vids], nowS);
+    assert.equal(out.filter((x) => x.tier === 'news').length, 60);
+    assert.equal(out.filter((x) => x.tier === 'video').length, 5);
+  });
 });
 
 describe('news_feed job', () => {
@@ -137,17 +145,24 @@ describe('news_feed job', () => {
     { url: 'https://cnbc.test/rss', source: 'CNBC', tier: 'news', topic: 'markets' },
     { url: 'https://down.test/rss', source: 'Down', tier: 'news', topic: 'markets' },
     { url: 'https://html.test/rss', source: 'Html', tier: 'news', topic: 'markets' },
+    { url: 'https://ua.test/rss', source: 'Picky', tier: 'news', topic: 'markets', ua: 'browser', tz: '+07:00' },
   ];
-  test('buildFeed: partial failures reported, topics + tiers set, browser UA not needed', async () => {
-    const ctx = fakeCtx({ 'https://cafef.test/rss': fx('cafef.rss.xml'), 'https://cnbc.test/rss': fx('cnbc.rss.xml'), 'https://down.test/rss': new Error('HTTP 503 down.test'), 'https://html.test/rss': '<!DOCTYPE html><html></html>' });
+  const tuoitre = '<rss><channel><item><title>Chứng khoán</title><link>https://tuoitre.vn/a.htm</link><pubDate>12/3/2026 9:41:00 AM</pubDate></item></channel></rss>';
+  test('buildFeed: partial failures reported, topics + tiers set, browser UA only where a feed asks, ICT for Vietnamese local dates', async () => {
+    const ctx = fakeCtx({ 'https://cafef.test/rss': fx('cafef.rss.xml'), 'https://cnbc.test/rss': fx('cnbc.rss.xml'), 'https://down.test/rss': new Error('HTTP 503 down.test'), 'https://html.test/rss': '<!DOCTYPE html><html></html>', 'https://ua.test/rss': tuoitre.replace('tuoitre.vn', 'ua.test') });
     const r = await buildFeed(ctx, feeds);
-    assert.equal(r.items.length, 10);
+    assert.equal(r.items.length, 11);
     assert.deepEqual(r.failed.map((f) => f.source).sort(), ['Down', 'Html']);
-    assert.equal(r.ok, 2);
+    assert.equal(r.ok, 3);
     const cn = r.items.find((x) => x.source === 'CNBC' && /Megaspeed/.test(x.title));
     assert.equal(cn.topic, 'geopolitics');
     assert.ok(r.items.every((x) => Object.keys(x).join() === 'title,url,source,ts,tier,topic'));
     assert.ok(ctx.calls.every((c) => c.opts.as === 'text'));
+    assert.match(ctx.calls.find((c) => c.url === 'https://ua.test/rss').opts.ua, /^Mozilla\/5\.0/);
+    assert.ok(ctx.calls.filter((c) => c.url !== 'https://ua.test/rss').every((c) => !/Mozilla/.test(c.opts.ua || '')));
+    // a Vietnamese feed without tz: local "12/3/2026 9:41:00 AM" is ICT
+    const vi = await buildFeed(fakeCtx({ 'https://tt.test/rss': tuoitre }), [{ url: 'https://tt.test/rss', source: 'Tuổi Trẻ', tier: 'news', topic: 'vn-biz', lang: 'vi' }]);
+    assert.equal(vi.items[0].ts, S('2026-12-03T02:41:00Z'));
   });
 
   test('job via HubData: writes news/feed.json; when every feed fails it throws and keeps the last good file', async () => {
@@ -163,9 +178,9 @@ describe('news_feed job', () => {
       const hd = new HubData({ root, fetchImpl, now: () => NOW, log: silent, jobs: jobs() });
       const ok = await hd.runJob('news_feed');
       assert.equal(ok.ok, true, ok.error);
-      assert.match(ok.info, /^items=\d+ sources=\d+ feeds=28\/28 failed=0$/);
+      assert.match(ok.info, new RegExp(`^items=\\d+ sources=\\d+ feeds=${FEEDS.length}/${FEEDS.length} failed=0$`));
       const f1 = await hd.store.read('news/feed.json');
-      assert.ok(f1.items.length > 0 && f1.items.length <= 600);
+      assert.ok(f1.items.length > 0 && f1.items.length <= 1200);
       assert.equal(new Set(f1.items.map((x) => x.url.replace(/[?#].*$/, ''))).size, f1.items.length);
       assert.ok(f1.items.some((x) => x.tier === 'video' && x.url.startsWith('https://youtu.be/')));
       down = true;

@@ -110,7 +110,8 @@ export class DataStore {
  * service: { key, start(ctx), stop(), status?() }
  */
 export class HubData {
-  constructor({ root = DEFAULT_ROOT, fetchImpl = globalThis.fetch, now = Date.now, log = console, jobs = [], services = [], staggerMs = 4000 } = {}) {
+  constructor({ root = DEFAULT_ROOT, fetchImpl = globalThis.fetch, now = Date.now, log = console, jobs = [], services = [], staggerMs = 4000, extra = {} } = {}) {
+    this.extra = extra; // shared helpers handed to every job ctx (e.g. market: the /api/market relay)
     this.store = new DataStore(root);
     this.fetchImpl = fetchImpl; this.now = now; this.log = log; this.staggerMs = staggerMs;
     this.jobs = new Map(jobs.map((j) => [j.key, { ...j, timer: null, running: false, fails: 0, last: null }]));
@@ -123,6 +124,8 @@ export class HubData {
     return {
       key, store: this.store, now: this.now, log: this.log,
       get: (url, opt = {}) => httpGet(url, { fetchImpl: self.fetchImpl, ...opt }),
+      fetch: (url, opt) => self.fetchImpl(url, opt),
+      ...self.extra,
       write: (rel, obj) => self.store.write(rel, obj),
       read: (rel, d) => self.store.read(rel, d),
     };

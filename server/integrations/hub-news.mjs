@@ -9,8 +9,8 @@
 //
 // What THIS module writes (outlets send no CORS header or need a User-Agent), keyless:
 //   news/feed.json      every 10 min  RSS/RDF/Atom of the outlets in FEEDS (VN + international, central banks, SEC,
-//                                     YouTube channel RSS as tier video). Titles + link + source + time only, never
-//                                     article bodies. Reddit .rss answers 404/429 from the VPS → no community tier yet.
+//                                     YouTube channel RSS as tier video, Hacker News as community). Titles + link +
+//                                     source + time only, never article bodies.
 //   news/earnings.json  every 15 min  api.nasdaq.com earnings calendar, US-Eastern today + 6 days (browser-like headers).
 //   news/kalshi.json    every 2 min   Kalshi: the public search endpoint kalshi.com itself uses (trending, sports
 //                                     excluded, 24 h volume per event) with the documented trade-api v2 as fallback.
@@ -26,48 +26,153 @@ export const meta = {
 export const OUT_DIR = '/data/news';
 export const TIERS = ['news', 'analysis', 'community', 'video', 'repo'];
 export const TOPICS = ['geopolitics', 'markets', 'crypto', 'tech', 'vn-biz', 'vn-policy', 'vn-society', 'philosophy'];
+// Curated reputable outlets, keyless RSS/RDF/Atom, titles + links only. Every URL answered 200 + valid XML with items
+// from the production VPS (VN, IPv4) on 2026-12-03 and had items inside the 7-day window unless marked "slow" (official
+// feeds that publish weekly). lang 'vi' → dates without an offset are ICT (+07:00) and the "ai" guard in topicFor;
+// ua 'browser' → the outlet only answers a browser-like User-Agent. Probed and left out (reason):
+//   VN: Lao Động (JS cookie wall), Báo Đầu tư (empty channels), VIR (404), Việt Nam News (UTF-16 XML), Saigon Times
+//       (/feed is HTML), SBV (no RSS), NLD (tuoitre.vn/nld/rss frozen since mid-2026), Nhân Dân kinh-te (≥ 9 days stale),
+//       CafeF thi-truong, Thanh Niên chung-khoan / kinh-te-the-gioi, VTV tai-chinh (stale or duplicates).
+//   Intl: Barron's (403), Forbes money (404), Kitco RSS (404/HTML), Yahoo Finance RSS (404), Investing.com (timeout from
+//       the VPS), CryptoSlate (403 Cloudflare), Treasury / IMF / World Bank (no keyless RSS: 403/404), BLS (one static
+//       item), Liberty Street Economics (3 MB per fetch), Blockworks / Calculated Risk / Bruegel / RBA / Real Vision
+//       (months stale), Bloomberg Wealth (empty), Reddit (404/429 and an HTML wall from the VPS), MarketWatch (the
+//       browser reads it itself).
 const YT = 'https://www.youtube.com/feeds/videos.xml?channel_id=';
-// Curated outlets (source, tier, default topic; lang 'vi' = Vietnamese titles, tz for date strings without an offset).
-// Every URL answered 200 + valid XML from the production VPS (VN, IPv4) on 2026-12-03. The browser already reads
-// MarketWatch itself, so it is not repeated here. Nikkei Asia (RDF without dates), Yahoo Finance (404), Reddit (404/429)
-// and Investing.com (TLS errors from some networks) were probed and left out.
+const vn = (url, source, tier = 'news', topic = 'vn-biz') => ({ url, source, tier, topic, lang: 'vi' });
+const en = (url, source, tier = 'news', topic = 'markets', o = {}) => ({ url, source, tier, topic, ...o });
+const yt = (id, source, topic = 'markets', o = {}) => ({ url: YT + id, source, tier: 'video', topic, ...o });
 export const FEEDS = [
-  // Vietnam
-  { url: 'https://vnexpress.net/rss/kinh-doanh.rss', source: 'VnExpress', tier: 'news', topic: 'vn-biz', lang: 'vi' },
-  { url: 'https://cafef.vn/thi-truong-chung-khoan.rss', source: 'CafeF', tier: 'news', topic: 'vn-biz', lang: 'vi' },
-  { url: 'https://cafef.vn/vi-mo-dau-tu.rss', source: 'CafeF', tier: 'news', topic: 'vn-biz', lang: 'vi' },
-  { url: 'https://tuoitre.vn/rss/kinh-doanh.rss', source: 'Tuổi Trẻ', tier: 'news', topic: 'vn-biz', lang: 'vi', tz: '+07:00' },
-  { url: 'https://thanhnien.vn/rss/kinh-te.rss', source: 'Thanh Niên', tier: 'news', topic: 'vn-biz', lang: 'vi' },
-  { url: 'https://vietnambiz.vn/chung-khoan.rss', source: 'VietnamBiz', tier: 'news', topic: 'vn-biz', lang: 'vi' },
-  { url: 'https://vietstock.vn/144/chung-khoan.rss', source: 'Vietstock', tier: 'news', topic: 'vn-biz', lang: 'vi' },
-  { url: 'https://vneconomy.vn/chung-khoan.rss', source: 'VnEconomy', tier: 'news', topic: 'vn-biz', lang: 'vi' },
-  // international markets
-  { url: 'https://www.cnbc.com/id/100003114/device/rss/rss.html', source: 'CNBC', tier: 'news', topic: 'markets' },
-  { url: 'https://www.cnbc.com/id/10000664/device/rss/rss.html', source: 'CNBC', tier: 'news', topic: 'markets' },
-  { url: 'https://feeds.content.dowjones.io/public/rss/RSSMarketsMain', source: 'WSJ', tier: 'news', topic: 'markets' },
-  { url: 'https://www.bloomberg.com/feeds/markets/news.rss', source: 'Bloomberg', tier: 'news', topic: 'markets' },
-  { url: 'https://www.ft.com/markets?format=rss', source: 'Financial Times', tier: 'news', topic: 'markets' },
-  { url: 'https://feeds.bbci.co.uk/news/business/rss.xml', source: 'BBC', tier: 'news', topic: 'markets' },
-  // crypto
-  { url: 'https://www.coindesk.com/arc/outboundfeeds/rss/', source: 'CoinDesk', tier: 'news', topic: 'crypto' },
-  { url: 'https://cointelegraph.com/rss', source: 'Cointelegraph', tier: 'news', topic: 'crypto' },
-  { url: 'https://www.theblock.co/rss.xml', source: 'The Block', tier: 'news', topic: 'crypto' },
-  { url: 'https://decrypt.co/feed', source: 'Decrypt', tier: 'news', topic: 'crypto' },
-  // regulators + central banks
-  { url: 'https://www.federalreserve.gov/feeds/press_all.xml', source: 'Federal Reserve', tier: 'news', topic: 'markets' },
-  { url: 'https://www.sec.gov/news/pressreleases.rss', source: 'SEC', tier: 'news', topic: 'markets' },
-  { url: 'https://www.ecb.europa.eu/rss/press.html', source: 'ECB', tier: 'news', topic: 'markets' },
-  { url: 'https://www.federalreserve.gov/feeds/speeches.xml', source: 'Federal Reserve', tier: 'analysis', topic: 'markets' },
-  { url: 'https://www.ecb.europa.eu/rss/blog.html', source: 'ECB', tier: 'analysis', topic: 'markets' },
-  { url: 'https://www.bis.org/doclist/cbspeeches.rss', source: 'BIS', tier: 'analysis', topic: 'markets' },
-  // video (YouTube channel RSS)
-  { url: YT + 'UCIALMKvObZNtJ6AmdCLP7Lg', source: 'Bloomberg Television', tier: 'video', topic: 'markets' },
-  { url: YT + 'UCrp_UI8XtuYfpiqluWLD7Lw', source: 'CNBC Television', tier: 'video', topic: 'markets' },
-  { url: YT + 'UCEAZeUIeJs0IjQiqTCdVSIg', source: 'Yahoo Finance', tier: 'video', topic: 'markets' },
-  { url: YT + 'UCK7tptUDHh-RYDsdxO1-5QQ', source: 'The Wall Street Journal', tier: 'video', topic: 'markets' },
+  // ---- Vietnam (Vietnamese unless noted)
+  vn('https://vnexpress.net/rss/kinh-doanh.rss', 'VnExpress'),
+  vn('https://vnexpress.net/rss/bat-dong-san.rss', 'VnExpress'),
+  en('https://e.vnexpress.net/rss/business.rss', 'VnExpress International', 'news', 'vn-biz'),
+  vn('https://cafef.vn/thi-truong-chung-khoan.rss', 'CafeF'),
+  vn('https://cafef.vn/vi-mo-dau-tu.rss', 'CafeF'),
+  vn('https://cafef.vn/tai-chinh-ngan-hang.rss', 'CafeF'),
+  vn('https://cafef.vn/bat-dong-san.rss', 'CafeF'),
+  vn('https://cafef.vn/doanh-nghiep.rss', 'CafeF'),
+  vn('https://cafef.vn/tai-chinh-quoc-te.rss', 'CafeF', 'news', 'markets'),
+  vn('https://tuoitre.vn/rss/kinh-doanh.rss', 'Tuổi Trẻ'),
+  vn('https://thanhnien.vn/rss/kinh-te.rss', 'Thanh Niên'),
+  vn('https://thanhnien.vn/rss/kinh-te/ngan-hang.rss', 'Thanh Niên'),
+  vn('https://dantri.com.vn/rss/kinh-doanh.rss', 'Dân trí'),
+  vn('https://dantri.com.vn/rss/bat-dong-san.rss', 'Dân trí'),
+  vn('https://vietnamnet.vn/rss/kinh-doanh.rss', 'VietNamNet'),
+  vn('https://znews.vn/rss/kinh-doanh-tai-chinh.rss', 'Znews'),
+  vn('https://vov.vn/rss/kinh-te.rss', 'VOV'),
+  vn('https://vtv.vn/rss/kinh-te.rss', 'VTV'),
+  vn('https://www.vietnamplus.vn/rss/kinhte-311.rss', 'VietnamPlus'),
+  vn('https://www.tinnhanhchungkhoan.vn/rss/home.rss', 'Đầu tư Chứng khoán'),
+  vn('https://thoibaotaichinhvietnam.vn/rss_feed/tai-chinh', 'Thời báo Tài chính'),
+  vn('https://vietnambiz.vn/chung-khoan.rss', 'VietnamBiz'),
+  vn('https://vietnambiz.vn/tai-chinh.rss', 'VietnamBiz'),
+  vn('https://vietnambiz.vn/doanh-nghiep.rss', 'VietnamBiz'),
+  vn('https://vietnambiz.vn/hang-hoa.rss', 'VietnamBiz', 'news', 'markets'),
+  vn('https://vietstock.vn/144/chung-khoan.rss', 'Vietstock'),
+  vn('https://vietstock.vn/761/kinh-te/vi-mo.rss', 'Vietstock'),
+  vn('https://vietstock.vn/757/tai-chinh/ngan-hang.rss', 'Vietstock'),
+  vn('https://vietstock.vn/763/bat-dong-san.rss', 'Vietstock'),
+  vn('https://vietstock.vn/733/doanh-nghiep.rss', 'Vietstock'),
+  vn('https://vietstock.vn/2/hang-hoa.rss', 'Vietstock', 'news', 'markets'),
+  vn('https://vietstock.vn/772/the-gioi/tai-chinh-quoc-te.rss', 'Vietstock', 'news', 'markets'),
+  vn('https://vietstock.vn/1636/nhan-dinh-phan-tich/nhan-dinh-thi-truong.rss', 'Vietstock', 'analysis'),
+  vn('https://vietstock.vn/145/chung-khoan/y-kien-chuyen-gia.rss', 'Vietstock', 'analysis'),
+  vn('https://vietstock.vn/582/nhan-dinh-phan-tich/phan-tich-co-ban.rss', 'Vietstock', 'analysis'),      // slow
+  vn('https://vneconomy.vn/chung-khoan.rss', 'VnEconomy'),
+  vn('https://vneconomy.vn/tai-chinh.rss', 'VnEconomy'),
+  vn('https://vneconomy.vn/dau-tu.rss', 'VnEconomy'),
+  vn('https://vneconomy.vn/dia-oc.rss', 'VnEconomy'),
+  vn('https://vneconomy.vn/thi-truong.rss', 'VnEconomy'),
+  vn('https://vneconomy.vn/kinh-te-the-gioi.rss', 'VnEconomy', 'news', 'markets'),
+  // ---- international business + markets
+  en('https://www.cnbc.com/id/100003114/device/rss/rss.html', 'CNBC'),
+  en('https://www.cnbc.com/id/100727362/device/rss/rss.html', 'CNBC'),
+  en('https://www.cnbc.com/id/10000664/device/rss/rss.html', 'CNBC'),
+  en('https://www.cnbc.com/id/20910258/device/rss/rss.html', 'CNBC'),
+  en('https://www.cnbc.com/id/15839069/device/rss/rss.html', 'CNBC'),
+  en('https://feeds.content.dowjones.io/public/rss/RSSMarketsMain', 'WSJ'),
+  en('https://feeds.content.dowjones.io/public/rss/WSJcomUSBusiness', 'WSJ'),
+  en('https://feeds.content.dowjones.io/public/rss/socialeconomyfeed', 'WSJ'),
+  en('https://feeds.content.dowjones.io/public/rss/RSSOpinion', 'WSJ', 'analysis'),
+  en('https://www.bloomberg.com/feeds/markets/news.rss', 'Bloomberg'),
+  en('https://feeds.bloomberg.com/economics/news.rss', 'Bloomberg'),
+  en('https://www.ft.com/markets?format=rss', 'Financial Times'),
+  en('https://www.ft.com/companies?format=rss', 'Financial Times'),
+  en('https://www.ft.com/global-economy?format=rss', 'Financial Times'),
+  en('https://www.ft.com/opinion?format=rss', 'Financial Times', 'analysis'),
+  en('https://rss.nytimes.com/services/xml/rss/nyt/Business.xml', 'New York Times'),
+  en('https://rss.nytimes.com/services/xml/rss/nyt/Economy.xml', 'New York Times'),
+  en('https://rss.nytimes.com/services/xml/rss/nyt/Dealbook.xml', 'New York Times'),
+  en('https://www.economist.com/finance-and-economics/rss.xml', 'The Economist', 'analysis'),
+  en('https://www.economist.com/business/rss.xml', 'The Economist', 'analysis'),
+  en('https://feeds.bbci.co.uk/news/business/rss.xml', 'BBC'),
+  en('https://www.theguardian.com/uk/business/rss', 'The Guardian'),
+  en('https://www.theguardian.com/business/economics/rss', 'The Guardian'),
+  en('https://fortune.com/feed/', 'Fortune'),
+  en('https://www.forbes.com/business/feed/', 'Forbes'),
+  en('https://markets.businessinsider.com/rss/news', 'Business Insider'),
+  en('https://feeds.businessinsider.com/custom/all', 'Business Insider'),
+  en('https://www.nasdaq.com/feed/rssoutbound?category=Markets', 'Nasdaq', 'news', 'markets', { ua: 'browser' }),
+  en('https://www.nasdaq.com/feed/rssoutbound?category=Earnings', 'Nasdaq', 'news', 'markets', { ua: 'browser' }),
+  en('https://seekingalpha.com/market_currents.xml', 'Seeking Alpha'),
+  en('https://seekingalpha.com/feed.xml', 'Seeking Alpha', 'analysis'),
+  en('https://oilprice.com/rss/main', 'OilPrice'),
+  en('https://www.scmp.com/rss/92/feed', 'SCMP'),
+  en('https://www.straitstimes.com/news/business/rss.xml', 'The Straits Times'),
+  en('https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6936', 'CNA'),
+  en('https://www.aljazeera.com/xml/rss/all.xml', 'Al Jazeera', 'news', 'geopolitics'),
+  // ---- crypto
+  en('https://www.coindesk.com/arc/outboundfeeds/rss/', 'CoinDesk', 'news', 'crypto'),
+  en('https://cointelegraph.com/rss', 'Cointelegraph', 'news', 'crypto'),
+  en('https://www.theblock.co/rss.xml', 'The Block', 'news', 'crypto'),
+  en('https://decrypt.co/feed', 'Decrypt', 'news', 'crypto'),
+  en('https://bitcoinmagazine.com/feed', 'Bitcoin Magazine', 'news', 'crypto'),
+  en('https://thedefiant.io/feed', 'The Defiant', 'news', 'crypto'),
+  en('https://www.dlnews.com/arc/outboundfeeds/rss/', 'DL News', 'news', 'crypto'),
+  // ---- central banks, regulators, statistics (speeches / notes / blogs = analysis)
+  en('https://www.federalreserve.gov/feeds/press_all.xml', 'Federal Reserve'),
+  en('https://www.federalreserve.gov/feeds/press_monetary.xml', 'Federal Reserve'),                        // slow
+  en('https://www.federalreserve.gov/feeds/speeches.xml', 'Federal Reserve', 'analysis'),                // slow
+  en('https://www.federalreserve.gov/feeds/testimony.xml', 'Federal Reserve', 'analysis'),               // slow
+  en('https://www.federalreserve.gov/feeds/feds_notes.xml', 'Federal Reserve', 'analysis'),              // slow
+  en('https://www.sec.gov/news/pressreleases.rss', 'SEC'),
+  en('https://www.cftc.gov/RSS/RSSGP/rssgp.xml', 'CFTC'),
+  en('https://apps.bea.gov/rss/rss.xml', 'BEA'),
+  en('https://www.ecb.europa.eu/rss/press.html', 'ECB'),
+  en('https://www.ecb.europa.eu/rss/blog.html', 'ECB', 'analysis'),
+  en('https://www.bankofengland.co.uk/rss/news', 'Bank of England'),
+  en('https://www.bankofengland.co.uk/rss/speeches', 'Bank of England', 'analysis'),
+  en('https://www.boj.or.jp/en/rss/whatsnew.xml', 'Bank of Japan'),
+  en('https://www.bankofcanada.ca/content_type/press-releases/feed/', 'Bank of Canada'),
+  en('https://www.bis.org/doclist/all_pressrels.rss', 'BIS'),                                            // slow
+  en('https://www.bis.org/doclist/cbspeeches.rss', 'BIS', 'analysis'),                                   // slow
+  en('https://www.project-syndicate.org/rss', 'Project Syndicate', 'analysis'),
+  en('https://cepr.org/rss/vox-content', 'VoxEU', 'analysis'),
+  // ---- community (Reddit is blocked from the VPS; Hacker News is the one reachable community feed)
+  en('https://news.ycombinator.com/rss', 'Hacker News', 'community', 'tech'),
+  // ---- video (YouTube channel RSS)
+  yt('UCIALMKvObZNtJ6AmdCLP7Lg', 'Bloomberg Television'),
+  yt('UCUMZ7gohGI9HcU9VNsr2FJQ', 'Bloomberg Originals'),
+  yt('UCrp_UI8XtuYfpiqluWLD7Lw', 'CNBC Television'),
+  yt('UCvJJ_dzjViJCoLf5uKUTwoA', 'CNBC'),
+  yt('UCo7a6riBFJ3tkeHjvkXPn1g', 'CNBC International'),
+  yt('UCEAZeUIeJs0IjQiqTCdVSIg', 'Yahoo Finance'),
+  yt('UCK7tptUDHh-RYDsdxO1-5QQ', 'The Wall Street Journal'),
+  yt('UCoUxsWakJucWg46KW5RsvPw', 'Financial Times'),
+  yt('UChqUTb7kYRX8-EiaN3XFrSQ', 'Reuters'),
+  yt('UC0p5jTq6Xx_DosDFxVXnWaQ', 'The Economist'),
+  yt('UCCXoCcu9Rp7NPbTzIvogpZg', 'Fox Business'),
+  yt('UC9ijza42jVR3T6b8bColgvg', 'Kitco News'),
+  yt('UCqK_GSMbpiV8spgD3ZGloSw', 'Coin Bureau', 'crypto'),
+  yt('UCAl9Ld79qaZxp9JzEOwd3aA', 'Bankless', 'crypto'),
+  yt('UCASM0cgfkJxQ1ICmRilfHLw', 'Patrick Boyle'),
+  yt('UCabsTV34JwALXKGMqHpvUiA', 'VTV24', 'vn-society', { lang: 'vi' }),
 ];
+const BROWSER_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 export const HOT = { minSources: 2, windowSec: 6 * 3600 };
-export const LIMITS = { days: 7, futureSec: 3600, perSource: 60, total: 600, concurrency: 6 };
+// ≤ 60 newest per source + tier, ≥ 6 kept per source + tier, ≤ 1200 in the file (see mergeItems); 10 feeds at a time
+export const LIMITS = { days: 7, futureSec: 3600, perSource: 60, floor: 6, total: 1200, concurrency: 10 };
 
 export class NotConfigured extends Error {
   constructor(what) { super(`${what}: not configured (see docs/KEYS.md "Chart hub Analysis / News / Real-estate data")`); this.code = 'not_configured'; this.status = 501; }
@@ -154,9 +259,10 @@ export function toItem(raw, feed, c) {
 
 const urlKey = (u) => u.replace(/[?#].*$/, '');
 /**
- * Window (7 d back, ≤ 1 h ahead), dedupe by URL without query/hash, newest first, ≤ perSource per source, ≤ total.
- * The total cap is shared fairly: every source keeps its newest k items with the largest k ≤ perSource that fits, so a
- * busy outlet cannot push a quiet one (a central bank's two releases this week) out of the file.
+ * Window (7 d back, ≤ 1 h ahead), dedupe by URL without query/hash, ≤ perSource per source + tier (an outlet's YouTube
+ * channel keeps its own quota), ≤ total, newest first. Every source + tier keeps its newest `floor` items whatever their
+ * age (a central bank's two releases this week survive); the remaining slots go to the newest items overall, so the
+ * file is one coherent recent time window across outlets (what the page's ≥ 2-sources-in-6-h "hot" clustering needs).
  */
 export function mergeItems(items, nowSec, lim = LIMITS) {
   const lo = nowSec - lim.days * 86400, hi = nowSec + lim.futureSec, seen = new Set(), by = new Map();
@@ -164,15 +270,14 @@ export function mergeItems(items, nowSec, lim = LIMITS) {
     if (it.ts < lo || it.ts > hi) continue;
     const k = urlKey(it.url); if (seen.has(k)) continue;
     seen.add(k);
-    if (!by.has(it.source)) by.set(it.source, []);
-    by.get(it.source).push(it);
+    const g = `${it.source}|${it.tier}`;
+    if (!by.has(g)) by.set(g, []);
+    if (by.get(g).length < lim.perSource) by.get(g).push(it);
   }
-  const lists = [...by.values()], fit = (k) => lists.reduce((s, l) => s + Math.min(l.length, k), 0);
-  let k = lim.perSource; while (k > 0 && fit(k) > lim.total) k--;
-  const out = lists.flatMap((l) => l.slice(0, k));
-  // leftover slots (k was rounded down): the next-newest item of the sources that still have some
-  const extra = lists.flatMap((l) => l.slice(k, k + 1)).sort((a, b) => b.ts - a.ts).slice(0, Math.max(0, lim.total - out.length));
-  return out.concat(k < lim.perSource ? extra : []).sort((a, b) => b.ts - a.ts);
+  const floor = Math.min(lim.floor ?? 6, lim.perSource), lists = [...by.values()];
+  const kept = lists.flatMap((l) => l.slice(0, floor)).sort((a, b) => b.ts - a.ts).slice(0, lim.total);
+  const rest = lists.flatMap((l) => l.slice(floor)).sort((a, b) => b.ts - a.ts).slice(0, lim.total - kept.length);
+  return kept.concat(rest).sort((a, b) => b.ts - a.ts);
 }
 
 async function pool(list, n, fn) {
@@ -187,8 +292,8 @@ export async function buildFeed(ctx, feeds = FEEDS) {
   const ua = String(process.env.NEWS_USER_AGENT || '').trim() || undefined;
   const parts = await pool(feeds, LIMITS.concurrency, async (f) => {
     try {
-      const xml = await ctx.get(f.url, { as: 'text', timeoutMs: 15_000, retries: 1, ua, headers: { accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.5' } });
-      const rows = parseFeed(xml, { tz: f.tz, base: f.url }).map((r) => toItem(r, f, c)).filter(Boolean);
+      const xml = await ctx.get(f.url, { as: 'text', timeoutMs: 15_000, retries: 1, ua: f.ua === 'browser' ? BROWSER_UA : ua, headers: { accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.5' } });
+      const rows = parseFeed(xml, { tz: f.tz || (f.lang === 'vi' ? '+07:00' : 'Z'), base: f.url }).map((r) => toItem(r, f, c)).filter(Boolean);
       if (!rows.length) throw new Error('no items (not RSS/Atom?)');
       return rows;
     } catch (e) { failed.push({ source: f.source, url: f.url, error: String(e.message || e).slice(0, 120) }); return []; }
@@ -199,7 +304,6 @@ export async function buildFeed(ctx, feeds = FEEDS) {
 // ============================ Nasdaq earnings calendar ============================
 
 export const NASDAQ = 'https://api.nasdaq.com/api/calendar/earnings?date=';
-const BROWSER_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 const NASDAQ_HEADERS = { accept: 'application/json, text/plain, */*', 'accept-language': 'en-US,en;q=0.9', origin: 'https://www.nasdaq.com', referer: 'https://www.nasdaq.com/' };
 const ET = 'America/New_York';
 
