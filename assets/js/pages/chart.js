@@ -1007,6 +1007,7 @@
   function indActiveCount(p) { return p.cell.inds.filter((x) => x.id !== 'VOL').length + (p.layers ? p.layers.list.length : 0) + (p.cell.ov ? Object.keys(p.cell.ov).length : 0); }
   function indTabs(p) {
     const t = [['ind', T.tabInd]];
+    if (typeof OC !== 'undefined' && OC && OC.assetOf(p.sym)) t.push(['oc', T.tabOc]);
     if (typeof VAL !== 'undefined' && VAL) t.push(['val', T.tabVal]);
     if (p.layers && p.layers.cvdAvail()) t.push(['struct', T.tabStruct]);
     t.push(['strat', T.tabStrat]);
@@ -1064,6 +1065,22 @@
       }, 250);
     });
   }
+  // ---- Onchain tab: daily BTC/ETH on-chain series (chart-onchain.js); turning one on switches the pane to D1 ----
+  const OC = window.BCOnchain || null;
+  function ocTabHtml(p) {
+    if (!OC || !p.layers || !p.layers.oc) return `<li class="ch-inote">${ic('info')}<span>${esc(T.ocNA)}</span></li>`;
+    return OC.menuHtml({ cell: p.cell, sym: p.sym, tf: p.cell.tf, nonTime: !!window.BCChartPane.NON_TIME[p.cell.type], T, LANG, esc, ic,
+      rerender: () => { if (!dlg.hidden && box.classList.contains('is-oc') && openIndicators.render) openIndicators.render(); } });
+  }
+  function ocEnable(p, id, on) {
+    const k = OC.key(id);
+    if (!on) { p.layers.setOv(k, false); return; }
+    if (p.cell.tf !== '1d') {
+      if (!p.allowed('1d')) { toast(T.tfDisabled.replace('{tf}', CORE.tfLabel('1d'))); return; }
+      p.layers.setOv(k, true, { defer: true }); p.cell.tf = '1d'; p.cell.wantTf = '1d'; save(); p.load(); syncTopbar(); toast(T.ocForcedD1); return;
+    }
+    p.layers.setOv(k, true);
+  }
   function openIndicators(tab0) {
     const p = activePane(); if (!p) return;
     let tab = tab0 || indTab; const open = LS.get(KEY_INDCATS, {});
@@ -1079,6 +1096,8 @@
       const f = tab === 'ind' ? q.value.trim() : '';
       box.classList.toggle('is-val', tab === 'val');
       if (tab === 'val') { $('#ch-ilist').innerHTML = valTabHtml(p); return; }
+      box.classList.toggle('is-oc', tab === 'oc');
+      if (tab === 'oc') { $('#ch-ilist').innerHTML = ocTabHtml(p); return; }
       if (tab === 'strat') {
         const curS = p.cell.strat && p.cell.strat.builtin;
         $('#ch-ilist').innerHTML = (window.BCChartPane.NON_TIME[p.cell.type] ? `<li class="ch-sempty">${esc(T.stNonTime)}</li>` : window.BCPine.BUILTINS.map((b) => `<li class="ch-iitem${curS === b.id ? ' is-act' : ''}" data-strat="${b.id}"><b>${esc(T['st_' + b.id])}</b><span class="ch-iname">${esc(T['stD_' + b.id])}</span>${ic(curS === b.id ? 'x' : 'plus')}</li>`).join('')
@@ -1088,7 +1107,8 @@
       if (tab === 'active') {
         const lyRows = p.layers ? p.layers.list.map((L) => `<li class="ch-iitem is-act" data-lid="${L.lid}"><span class="ch-lyr-dot" style="background:${L.isCode ? '#22d3ee' : '#a78bfa'}"></span><span class="ch-iname">${esc(p.layers.labelOf(L))}</span>${L.isCode ? `<button type="button" class="ch-icon ch-icon-sm" data-lya="edit" title="${esc(T.ccEdit)}">${ic('pen')}</button>` : ''}<button type="button" class="ch-icon ch-icon-sm" data-lya="set" title="${esc(T.settings)}">${ic('gear')}</button><button type="button" class="ch-icon ch-icon-sm" data-lya="rm" title="${esc(T.remove)}">${ic('trash')}</button></li>`).join('') : '';
         const cvdRow = (p.cell.ov && p.cell.ov.cvd ? `<li class="ch-iitem is-act" data-ovt="cvd"><span class="ch-iname">CVD · ${esc(T.cvdSrc)}</span>${ic('x')}</li>` : '') +
-          (VAL ? ['pe', 'cape'].filter((m) => p.cell.ov && p.cell.ov[m]).map((m) => `<li class="ch-iitem is-act" data-ovt="${m}"><span class="ch-lyr-dot" style="background:${VAL.COLORS[m]}"></span><span class="ch-iname">${m === 'cape' ? 'CAPE' : 'P/E'} · ${esc(T.tabVal)}</span>${ic('x')}</li>`).join('') : '');
+          (VAL ? ['pe', 'cape'].filter((m) => p.cell.ov && p.cell.ov[m]).map((m) => `<li class="ch-iitem is-act" data-ovt="${m}"><span class="ch-lyr-dot" style="background:${VAL.COLORS[m]}"></span><span class="ch-iname">${m === 'cape' ? 'CAPE' : 'P/E'} · ${esc(T.tabVal)}</span>${ic('x')}</li>`).join('') : '') +
+          (OC ? OC.IDS.filter((id) => p.cell.ov && p.cell.ov[OC.key(id)]).map((id) => `<li class="ch-iitem is-act" data-ovt="${OC.key(id)}"><span class="ch-lyr-dot" style="background:${OC.BY_ID[id].color}"></span><span class="ch-iname">${esc(OC.BY_ID[id].short)} · Onchain</span>${ic('x')}</li>`).join('') : '');
         const anyInd = p.cell.inds.some((x) => x.id !== 'VOL');
         $('#ch-ilist').innerHTML = (anyInd ? `<li><button type="button" class="ch-btn ch-btn-ghost" data-hideall>${ic(p.cell.indsHidden ? 'eye' : 'ind-off')}${esc(p.cell.indsHidden ? T.showAllInds : T.hideAllInds)}</button></li>` : '') + ((p.cell.inds.map((inst) => `<li class="ch-iitem is-act" data-uid="${inst.uid}"><span class="ch-iname">${esc(p.indTitle(inst))}</span>
           <button type="button" class="ch-icon ch-icon-sm" data-ia="eye" title="${esc(T.hide)}">${ic('eye')}</button><button type="button" class="ch-icon ch-icon-sm" data-ia="set" title="${esc(T.settings)}">${ic('gear')}</button><button type="button" class="ch-icon ch-icon-sm" data-ia="rm" title="${esc(T.remove)}">${ic('trash')}</button></li>`).join('') + lyRows + cvdRow) || `<li class="ch-sempty">${esc(T.noActivePane || T.noActive)}</li>`);
@@ -1111,6 +1131,8 @@
       const tb = e.target.closest('[data-itab]'); if (tb) { tab = tb.dataset.itab; indTab = tab; render(); return; }
       const vo = e.target.closest('[data-val]'); if (vo) { pushUndo(T.uAddInd); valEnable(p, vo.dataset.val, vo.checked); if (!dlg.hidden) render(); return; }
       const vs = e.target.closest('[data-valsw]'); if (vs) { valSwitch(vs.dataset.valsw); return; }
+      const oo = e.target.closest('[data-oc]'); if (oo && OC) { pushUndo(T.uAddInd); ocEnable(p, oo.dataset.oc, oo.checked); if (!dlg.hidden) render(); return; }
+      const os = e.target.closest('[data-ocsw]'); if (os) { closeDialog(); DATA.loadUniverse().then(() => { if (setSymbol(os.dataset.ocsw)) { syncTopbar(); renderWatchlist(); } }); return; }
       const ct = e.target.closest('[data-icat]'); if (ct) { open[ct.dataset.icat] = open[ct.dataset.icat] ? 0 : 1; if (!open[ct.dataset.icat]) delete open[ct.dataset.icat]; LS.set(KEY_INDCATS, open); render(); return; }
       if (e.target.closest('[data-hideall]')) { p.cell.indsHidden = !p.cell.indsHidden; save(); p.rebuildIndicators(); syncRail(); render(); return; }
       if (e.target.closest('[data-cc-new]')) { closeDialog(); openCodeEditor(p, null); return; }

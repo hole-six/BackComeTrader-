@@ -76,6 +76,11 @@ export const EXTRA = {
     mktClosed: 'Thị trường đóng cửa (T6 17:00 → CN 17:00 giờ New York)',
     ccImported: 'Code từ link', ccImportedToast: 'Đã thêm chỉ báo tự viết từ link', ccCopyLink: 'Copy link kèm code này', ccLinkCopied: 'Đã copy link — người mở link sẽ thấy chỉ báo này trên biểu đồ của họ.',
     o_regular: 'Thường (đảo chiều)', o_hidden: 'Ẩn (tiếp diễn)', o_both: 'Cả hai',
+    // Onchain tab: daily BTC/ETH on-chain series (chart-onchain.js)
+    tabOc: 'Onchain', ocIntro: 'BTC / ETH · số liệu theo ngày từ Coin Metrics (bản cộng đồng), cập nhật mỗi ngày — không phải thời gian thực. Mỗi chỉ số vẽ ở khung D1.',
+    ocNA: 'chỉ có cho BTC và ETH', ocBtcOnly: 'chỉ có cho BTC', ocTfOnly: 'chỉ hiện ở khung D1', ocNoData: 'chưa có dữ liệu', ocOpen: 'Mở',
+    ocForceD1Hint: 'Số liệu on-chain là số liệu ngày — bật lên sẽ chuyển khung này sang D1.', ocForcedD1: 'Đã chuyển sang D1 để hiện số liệu on-chain',
+    ocFail: 'Chưa tải được dữ liệu {name}', ocPreparing: 'Dữ liệu on-chain đang được máy chủ chuẩn bị — thử lại sau ít phút.',
     // SMC / volume profile legend + options (DELTA #16, #19)
     smcZones: 'vùng', vpVis: 'Visible', vpSess: 'Phiên', o_visible: 'Vùng đang xem',
     // Quant strategy in the slot (DELTA #4)
@@ -138,6 +143,10 @@ export const EXTRA = {
     mktClosed: 'Market closed (Fri 17:00 → Sun 17:00 New York)',
     ccImported: 'Code from link', ccImportedToast: 'Added the custom indicator from the link', ccCopyLink: 'Copy a link with this code', ccLinkCopied: 'Link copied — whoever opens it gets this indicator on their chart.',
     o_regular: 'Regular (reversal)', o_hidden: 'Hidden (continuation)', o_both: 'Both',
+    tabOc: 'Onchain', ocIntro: 'BTC / ETH · daily data from Coin Metrics (community tier), refreshed once a day — not real time. Every series draws on D1.',
+    ocNA: 'BTC and ETH only', ocBtcOnly: 'BTC only', ocTfOnly: 'D1 only', ocNoData: 'no data yet', ocOpen: 'Open',
+    ocForceD1Hint: 'On-chain data is daily — turning one on switches this pane to D1.', ocForcedD1: 'Switched to D1 to show on-chain data',
+    ocFail: 'Could not load the {name} data', ocPreparing: 'On-chain data is being prepared by our server — try again in a few minutes.',
     // SMC / volume profile legend + options (DELTA #16, #19)
     smcZones: 'zones', vpVis: 'Visible', vpSess: 'Sessions', o_visible: 'Visible range',
     // Quant strategy in the slot (DELTA #4)
