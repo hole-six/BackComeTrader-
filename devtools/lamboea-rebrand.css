@@ -1,0 +1,244 @@
+/* Nam Anh EA desktop. Gold is for actions and key figures; status colors keep their original meaning. */
+:root {
+  color-scheme: dark;
+  --bct-page: #090b0e;
+  --bct-panel: #11151a;
+  --bct-inset: #0d1115;
+  --bct-raised: #181d24;
+  --bct-line: #c5d2e322;
+  --bct-gold: #ffc72c;
+  --bct-ink: #f4f5f7;
+  --bct-muted: #aeb8c7;
+}
+
+body {
+  color: var(--bct-ink);
+  background-color: var(--bct-page);
+}
+
+.app-bg {
+  background: radial-gradient(ellipse at 76% 0%, #172029 0, transparent 55%), var(--bct-page);
+}
+
+.lg-glass {
+  border-color: var(--bct-line);
+  background: var(--bct-panel);
+  box-shadow: inset 0 1px #ffffff07;
+}
+
+.bct-workspace--docked {
+  gap: 0;
+  background: var(--bct-page);
+}
+
+.bct-workspace--docked > div { gap: 0; }
+
+.bct-sidebar {
+  width: 212px;
+  border-right: 1px solid var(--bct-line);
+  background: linear-gradient(160deg, #161b22 0, var(--bct-inset) 60%);
+}
+
+.bct-dock {
+  padding: 0 12px 12px;
+}
+
+.bct-masthead {
+  gap: 11px;
+  min-height: 76px;
+  margin: 0 0 14px;
+  padding-inline: 7px;
+  border-bottom: 1px solid var(--bct-line);
+}
+
+.bct-dock nav :is(button, a) { border-radius: 6px; }
+.bct-dock nav :is(button, a):hover { background-color: #bfcfe311; }
+
+.bct-topbar {
+  min-height: 58px;
+  padding-inline: 20px 10px;
+  border-bottom: 1px solid var(--bct-line);
+  background: var(--bct-inset);
+}
+
+.bct-content { padding-inline: 22px; padding-top: 20px; }
+.bct-content.h-full { padding: 12px; }
+.bct-content.h-full.gap-0 { padding: 0; }
+
+.bct-home-lead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(280px, 1fr);
+  gap: 16px;
+}
+
+.bct-home-intro {
+  border-color: var(--bct-line);
+  background: linear-gradient(125deg, var(--bct-raised) 0, var(--bct-panel) 75%);
+}
+
+.bct-home-intro h1 {
+  font-size: clamp(1.65rem, 2.1vw, 2.3rem);
+  letter-spacing: -.045em;
+}
+
+.bct-payout {
+  isolation: isolate;
+  border-color: #ffc72c42;
+  background: linear-gradient(140deg, #25251f, #15181d 70%);
+}
+
+.bct-payout > [aria-hidden="true"] { display: none; }
+.bct-payout [class*="text-4xl"] { color: #ffe49c; }
+
+.bct-opportunities {
+  border-color: var(--bct-line);
+  background: var(--bct-panel);
+}
+
+section[aria-labelledby="h-ticket"] {
+  background: var(--bct-panel);
+}
+
+section[aria-labelledby="h-ticket"] > .sticky {
+  background: var(--bct-panel);
+}
+
+.bct-signin {
+  --signin-divider: #d4dbe324;
+  max-width: 1140px;
+  grid-template-columns: minmax(0, 1.22fr) minmax(350px, .9fr);
+  border: 1px solid var(--signin-divider);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 30px 100px #0009;
+}
+
+.bct-signin-story {
+  position: relative;
+  isolation: isolate;
+  gap: 26px;
+  justify-content: center;
+  min-height: 528px;
+  padding: clamp(28px, 5vw, 72px);
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, #1c2430, transparent 62%),
+    radial-gradient(100% 90% at 90% 90%, #282417, transparent 79%),
+    #12171e;
+}
+
+.bct-signin-story::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: .32;
+  background-image: linear-gradient(#c7d9ee16 1px, transparent 1px),
+    linear-gradient(90deg, #c7d9ee16 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: linear-gradient(125deg, transparent 18%, #000 88%);
+}
+
+.bct-signin-story::after {
+  content: "";
+  position: absolute;
+  inset: -12% -32% auto auto;
+  width: 93%;
+  aspect-ratio: 1;
+  z-index: -1;
+  background: url("./backcomtrader-mark.svg") center / contain no-repeat;
+  opacity: .09;
+  transform: rotate(-14deg);
+}
+
+.bct-signin-headline {
+  max-width: 15ch;
+  font-size: clamp(2.4rem, 4.3vw, 3.65rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -.055em;
+}
+
+.bct-signin-story ul { border-top: 1px solid var(--signin-divider); padding-top: 22px; }
+.bct-signin-story .text-gray-400 { color: var(--bct-muted); }
+
+.bct-signin-panel {
+  display: grid;
+  align-content: center;
+  padding: clamp(28px, 4.5vw, 64px);
+  border-left: 1px solid var(--signin-divider);
+  background: var(--bct-panel);
+}
+
+.bct-signin-panel h2 {
+  margin-bottom: 6px;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: -.035em;
+}
+
+.bct-signin-panel :is(input, button[type="submit"]) { min-height: 46px; }
+.bct-signin-panel input { background-color: var(--bct-inset); }
+.bct-signin-panel form > div:first-child { margin-bottom: 8px; }
+
+.btn-primary {
+  color: #17130a;
+  background: linear-gradient(110deg, #ffe192, var(--bct-gold));
+  box-shadow: 0 0 0 1px #ffc72c42, inset 0 1px #fff5;
+}
+
+.btn-primary:disabled {
+  color: #acb2bd;
+  background: #252a33;
+  box-shadow: none;
+}
+
+@media (max-width: 1200px) {
+  .bct-sidebar { width: 186px; }
+  .bct-dock button[class*="h-9"][class*="border-white/10"] { gap: 4px; font-size: 11px; white-space: nowrap; }
+  .bct-content { padding-inline: 16px; }
+  .bct-home-lead { grid-template-columns: minmax(0, 1.4fr) minmax(260px, 1fr); }
+  .bct-home-shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bct-home-shortcuts button { flex-direction: row; align-items: center; padding: 8px; }
+  section[aria-labelledby="h-ticket"] { width: 232px; }
+}
+
+@media (max-height: 760px) {
+  section[aria-labelledby="h-ticket"] { gap: 7px; padding: 10px; }
+  section[aria-labelledby="h-ticket"] > .sticky { position: static; margin: auto 0 0; padding: 4px 0 0; }
+}
+
+@media (max-width: 840px) {
+  .bct-signin { grid-template-columns: 1fr; max-width: 530px; }
+  .bct-signin-story { min-height: 0; gap: 18px; padding: 26px; }
+  .bct-signin-story ul { display: none; }
+  .bct-signin-panel { border-left: 0; border-top: 1px solid var(--signin-divider); }
+}
+
+.bct-mark {
+  flex: none;
+  padding: 5px;
+  border: 1px solid #ffc72c33;
+  border-radius: 25%;
+  background: var(--bct-panel);
+  object-fit: contain;
+}
+
+.bct-wordmark {
+  color: var(--bct-ink);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -.035em;
+}
+
+.bct-wordmark--nav { font-size: 1rem; }
+.bct-wordmark--hero { font-size: 1.65rem; }
+
+:where(button, a, select, textarea, [role="tab"]):focus-visible {
+  outline: 2px solid var(--bct-gold);
+  outline-offset: 2px;
+}
+
+::selection {
+  color: var(--bct-page);
+  background: var(--bct-gold);
+}

@@ -4,6 +4,7 @@
 import { esc, data, meta, PAGES, img, ico, seoPage, hiddenVenue } from './_shared.mjs';
 import { itemList } from '../../lib/seo.mjs';
 import { localize, v3Find, v3Kids, v3AddCls, v3Hero, v3Sec } from './static.mjs';
+import { BACKCOM_EXPLAINER } from '../../config/geo-hub.mjs';
 
 const ICON = {
   copy: '<svg aria-hidden="true" viewBox="0 0 448 512" width="14" height="14" fill="currentColor"><path d="M320 448v40c0 13.255-10.745 24-24 24H24c-13.255 0-24-10.745-24-24V120c0-13.255 10.745-24 24-24h72v296c0 30.879 25.121 56 56 56h168zm0-344V0H152c-13.255 0-24 10.745-24 24v368c0 13.255 10.745 24 24 24h272c13.255 0 24-10.745 24-24V128H344c-13.2 0-24-10.8-24-24zm120.971-31.029L375.029 7.029A24 24 0 0 0 358.059 0H352v96h96v-6.059a24 24 0 0 0-7.029-16.97z"/></svg>',
@@ -56,6 +57,7 @@ export default async function (ctx) {
   const rest = parts.filter((n) => n !== h1 && n !== lead).map((n) => (n.tag === 'ol' ? v3AddCls(n.outer, 'sv3-tl sv3-tl--text') : n.tag === 'ul' && /<strong>/.test(n.outer) ? v3AddCls(n.outer, 'sv3-perks') : n.tag === 'ul' ? v3AddCls(n.outer, 'sv3-fxchips') : n.outer)).join('');
   const list = `<section class="fx-list" aria-labelledby="fx-list-t">
     <div class="fx-list__head"><h2 id="fx-list-t">${esc(d.title)}</h2><div class="fx-list__more">${esc(d.more)}</div></div>
+    <p><a href="${esc(BACKCOM_EXPLAINER.vi)}">Backcom là gì? Xem cách tính chi phí sau hoàn</a></p>
     <div class="fx-car" data-fx-car='${esc(JSON.stringify(s))}' role="region" aria-roledescription="carousel" aria-label="Carousel">
       <div class="fx-track" aria-live="off">${d.cards.map((c, i) => card(c, i, d.cards.length)).join('')}</div>
       <div class="fx-dots" role="tablist" data-md-skip>${d.cards.map((c, i) => `<button type="button" class="fx-dot${i === 0 ? ' is-on' : ''}" aria-label="Go to slide ${i + 1}" data-go="${i}"></button>`).join('')}</div>

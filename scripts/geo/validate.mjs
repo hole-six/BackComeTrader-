@@ -16,10 +16,13 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { dirname, join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SUPPORTED, VENUES, HIDDEN, isHiddenPath } from '../../src/config/brokers.mjs';
+import { GEO_HUB_ORIGIN } from '../../src/config/geo-hub.mjs';
+import { COVERAGE_INTENTS } from './rebate-coverage.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ENT_DIR = join(ROOT, 'src/data/geo/entities');
 const AI = join(ROOT, 'ai');
+const HUB_BASE = (process.env.GEO_HUB_BASE || GEO_HUB_ORIGIN).replace(/\/+$/, '');
 const VI_CRYPTO = process.env.GEO_VI_CRYPTO === '1';
 // Was 10,000 with 19 venues. The owner's supported-brokers decision (docs/DECISIONS.md "Supported brokers", 2026-12-02)
 // leaves 3 broker entities + the rebate platforms, about 7,000 records; the floor guards against a broken run, not a target.
@@ -139,11 +142,32 @@ for (const q of QA) {
 function walk(dir) { return existsSync(dir) ? readdirSync(dir).flatMap((n) => { const p = join(dir, n); return statSync(p).isDirectory() ? walk(p) : [p]; }) : []; }
 const rel = (p) => p.slice(AI.length + 1).replace(/\\/g, '/');
 let htmlFiles = 0, mdFiles = 0, linksChecked = 0;
+const canonicalUrls = new Set();
+const descriptionsByText = new Map();
 for (const f of walk(join(AI, 'html')).filter((p) => p.endsWith('.html'))) {
   htmlFiles++;
   const s = readFileSync(f, 'utf8'), r = rel(f);
-  if (!/<link rel="canonical" href="https?:\/\//.test(s)) err(`${r}: no canonical`);
+  const url = `${HUB_BASE}/${r}`;
+  const canonical = s.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+  if (canonical !== url) err(`${r}: expected canonical ${url}, found ${canonical}`);
+  if (r !== 'html/index.html') canonicalUrls.add(url);
+  const descriptions = [...s.matchAll(/<meta name="description" content="([^"]+)"/g)];
+  const description = descriptions[0]?.[1] ?? '';
+  const length = description.replace(/&(?:amp|quot|lt|gt);/g, 'x').length;
+  const minimum = /^html\/(?:(?:vi|en)\/)?index\.html$/.test(r) ? 80 : 50;
+  if (descriptions.length !== 1 || length < minimum || length > 160) err(`${r}: expected one meta description (${minimum}–160 characters), found ${length} characters`);
+  if (description) {
+    const previous = descriptionsByText.get(description);
+    if (previous) err(`${r}: meta description duplicates ${previous}`);
+    else descriptionsByText.set(description, r);
+  }
   if (!/hreflang="x-default"/.test(s)) err(`${r}: no hreflang x-default`);
+  if (r.startsWith('html/vi/')) {
+    const en = r.replace(/^html\/vi\//, 'html/en/');
+    const enFile = join(AI, en);
+    if (!existsSync(enFile)) err(`${r}: no English counterpart`);
+    else if (!s.includes(`hreflang="en" href="${HUB_BASE}/${en}"`) || !readFileSync(enFile, 'utf8').includes(`hreflang="vi" href="${url}"`)) err(`${r}: missing reciprocal Vietnamese–English hreflang`);
+  }
   if (!/<main id="main">/.test(s)) err(`${r}: no <main id="main">`);
   for (const m of s.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) { try { JSON.parse(m[1]); } catch { err(`${r}: JSON-LD does not parse`); } }
   for (const m of s.matchAll(/(?:href|src)="([^"#]+)(?:#[^"]*)?"/g)) {
@@ -153,6 +177,52 @@ for (const f of walk(join(AI, 'html')).filter((p) => p.endsWith('.html'))) {
     if (!existsSync(join(AI, posix.normalize(posix.join(posix.dirname(r), h))))) err(`${r}: broken link ${h}`);
   }
 }
+const sitemapFile = join(AI, 'sitemap.xml');
+if (existsSync(sitemapFile)) {
+  const locations = [...readFileSync(sitemapFile, 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  if (locations.length !== new Set(locations).size) err('sitemap.xml: duplicate URLs');
+  for (const location of locations) if (!canonicalUrls.delete(location)) err(`sitemap.xml: unexpected URL ${location}`);
+  for (const location of canonicalUrls) err(`sitemap.xml: missing URL ${location}`);
+} else err('missing ai/sitemap.xml');
+const coverageFile = join(AI, 'data', 'coverage.json');
+if (existsSync(coverageFile)) {
+  const { languages, markdown_library: library } = JSON.parse(readFileSync(coverageFile, 'utf8'));
+  const coveredBrokers = SUPPORTED.filter((slug) => E[slug]?.type === 'broker');
+  for (const lang of ['vi', 'en']) {
+    const rows = languages?.[lang] ?? [];
+    if (rows.map((row) => row.intent).join() !== COVERAGE_INTENTS.map(({ id }) => id).join()) err(`coverage.json: incomplete intent list for ${lang}`);
+    for (const row of rows) {
+      if (row.brokers.map(({ broker }) => broker).join() !== coveredBrokers.join()) err(`coverage.json: incomplete broker list for ${lang}/${row.intent}`);
+      for (const { broker, html, markdown } of row.brokers) {
+        if (row.intent === 'published-rates') {
+          const expected = `https://backcomtrader.vn/${lang}/broker/${broker}`;
+          if (html !== expected || markdown !== expected + '.md') err(`coverage.json: unexpected published rates URL for ${lang}/${broker}`);
+        } else {
+          for (const [url, kind] of [[html, 'html'], [markdown, 'md']]) {
+            const prefix = `${HUB_BASE}/${kind}/${lang}/`;
+            if (!url.startsWith(prefix) || !existsSync(join(AI, url.slice(HUB_BASE.length + 1)))) err(`coverage.json: missing ${kind} target ${url}`);
+          }
+        }
+      }
+    }
+    const collection = library?.[lang];
+    const expected = ['rebate-library.md', ...coveredBrokers.map((slug) => `briefs/${slug}.md`), ...COVERAGE_INTENTS.map(({ id }) => `topics/${id}.md`)];
+    const actual = collection ? [collection.index, ...collection.brokers.map(({ url }) => url), ...collection.topics.map(({ url }) => url)] : [];
+    if (actual.join() !== expected.map((path) => `${HUB_BASE}/md/${lang}/${path}`).join()) err(`coverage.json: incomplete Markdown library for ${lang}`);
+    const other = lang === 'vi' ? 'en' : 'vi';
+    for (const path of expected) {
+      const file = join(AI, 'md', lang, path);
+      const translated = `${HUB_BASE}/md/${other}/${path}`;
+      if (!existsSync(file)) err(`missing Markdown library file md/${lang}/${path}`);
+      else if (!readFileSync(file, 'utf8').includes(`(${translated})`)) err(`md/${lang}/${path}: missing counterpart link`);
+    }
+  }
+  for (const broker of coveredBrokers) {
+    const vi = library?.vi?.brokers.find((entry) => entry.broker === broker)?.intents ?? [];
+    const en = library?.en?.brokers.find((entry) => entry.broker === broker)?.intents ?? [];
+    if (!vi.length || [...vi].sort().join() !== [...en].sort().join() || new Set(vi).size !== vi.length) err(`coverage.json: missing or duplicate sourced Q&A pairs for ${broker}`);
+  }
+} else err('missing ai/data/coverage.json');
 for (const f of walk(join(AI, 'md')).filter((p) => p.endsWith('.md')).concat([join(AI, 'index.md'), join(AI, 'llms.txt')])) {
   mdFiles++;
   const s = readFileSync(f, 'utf8'), r = rel(f);
@@ -164,6 +234,24 @@ for (const f of walk(join(AI, 'md')).filter((p) => p.endsWith('.md')).concat([jo
   }
 }
 for (const f of ['data/entities.json', 'data/comparisons.json', 'llms.txt', 'llms-full.txt', 'index.md', 'html/sitemap.xml', 'html/robots.txt', 'html/assets/hub.css']) if (!existsSync(join(AI, f))) err(`missing ai/${f}`);
+for (const lang of ['vi', 'en']) {
+  const dir = join(AI, 'md', lang);
+  const catalog = join(dir, 'comparison-catalog.md');
+  const full = join(dir, 'comparisons-full.md');
+  if (!existsSync(catalog) || !existsSync(full)) { err(`md/${lang}: missing comparison catalog or collection`); continue; }
+  const catalogText = readFileSync(catalog, 'utf8');
+  const fullText = readFileSync(full, 'utf8');
+  for (const kind of ['compare', 'guides']) {
+    for (const file of walk(join(dir, kind)).filter((p) => p.endsWith('.md'))) {
+      const path = rel(file);
+      const htmlUrl = `${HUB_BASE}/${path.replace(/^md\//, 'html/').replace(/\.md$/, '.html')}`;
+      if (!catalogText.includes(`(${htmlUrl})`)) err(`${path}: missing HTML URL in comparison catalog`);
+      if (!fullText.includes(`Markdown: ${HUB_BASE}/${path}\n`)) err(`${path}: missing from full comparison collection`);
+    }
+  }
+  const notes = [...fullText.matchAll(/^\[\^([^\]]+)\]:/gm)].map((m) => m[1]);
+  if (notes.length !== new Set(notes).size) err(`md/${lang}/comparisons-full.md: duplicate footnote ids`);
+}
 const robots = existsSync(join(AI, 'html/robots.txt')) ? readFileSync(join(AI, 'html/robots.txt'), 'utf8') : '';
 for (const bot of ['GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'CCBot']) if (!new RegExp(`User-agent: ${bot}\\s+Allow: /`).test(robots)) err(`robots.txt does not allow ${bot}`);
 

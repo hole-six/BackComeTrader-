@@ -166,6 +166,20 @@ jobs:
             code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE_URL$p")
             echo "$p -> $code"; [ "$code" = "200" ] || FAIL=1
           done
+          GEO_URL=https://compare.backcomtrader.vn
+          geo_sitemap=$(curl -fsS --max-time 15 "$GEO_URL/sitemap.xml") || FAIL=1
+          for lang in vi en; do
+            for guide in methodology forex-rebate-providers exness-rebates xm-rebates vantage-rebates backcomtrader-official change-ib-existing-account rebate-not-received exness-standard-market xm-gold-market vantage-gold-market xauusd-rebate-cost eurusd-rebate-cost rebate-coverage; do
+              url="$GEO_URL/html/$lang/guides/$guide.html"
+              grep -Fq "<loc>$url</loc>" <<< "$geo_sitemap" || FAIL=1
+              page=$(curl -fsS --max-time 15 "$url") || FAIL=1
+              grep -Fq "<link rel=\"canonical\" href=\"$url\">" <<< "$page" || FAIL=1
+            done
+            for markdown in comparison-catalog comparisons-full rebate-library; do
+              curl -fsS --max-time 15 -o /dev/null "$GEO_URL/md/$lang/$markdown.md" || FAIL=1
+            done
+          done
+          curl -fsS --max-time 15 -o /dev/null "$GEO_URL/data/coverage.json" || FAIL=1
           # the chart requires sign-in (nginx auth_request): signed out it is a 302 to the login page with the callback
           chart=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "$SITE_URL/vi/tools/chart?sym=XAUUSD")
           echo "/vi/tools/chart (signed out) -> $chart"

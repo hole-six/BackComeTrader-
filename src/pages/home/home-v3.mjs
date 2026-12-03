@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { esc, img, localizeHtml, ico, BRAND, brandMark } from './_shared.mjs';
 import { SUPPORTED, venueOf } from '../../config/brokers.mjs';
+import { geoHubIndex } from '../../config/geo-hub.mjs';
 
 export default async () => [];
 
@@ -26,7 +27,7 @@ const T = {
       chart: { t: 'Biểu Đồ Giao Dịch', d: 'Nến, chỉ báo và công cụ vẽ ngay trên trình duyệt, cùng các tab Signal, Market Structure, News, Training và Quant.', cta: 'Mở biểu đồ' },
       lib: { t: 'Thư Viện', d: 'Sách và bài đọc về giao dịch, đọc trực tuyến miễn phí.' },
       tools: { t: 'Công Cụ Trader', d: 'Khối lượng vào lệnh, giờ giao dịch, lịch kinh tế, mô hình nến.' },
-      ai: { t: 'So Sánh Bằng AI', d: 'Hỏi đáp và so sánh sàn từ dữ liệu có nguồn và ngày kiểm tra.' },
+      ai: { t: 'So sánh sàn Forex', d: 'Đối chiếu dữ kiện về sàn và dịch vụ hoàn phí, kèm nguồn và ngày kiểm tra.' },
       app: { t: 'BackComTrader App', d: 'Theo dõi hoàn phí theo từng sàn, từng ngày và rút về ví.' },
       cmp: { t: 'So Sánh Hoàn Phí', d: 'Đặt mức hoàn của Exness, XM và Vantage cạnh nhau.' },
       isNew: 'Mới' },
@@ -51,7 +52,7 @@ const T = {
       chart: { t: 'Trading Chart', d: 'Candles, indicators and drawing tools in your browser, plus Signal, Market Structure, News, Training and Quant tabs.', cta: 'Open the chart' },
       lib: { t: 'Library', d: 'Trading books and reading, free to read online.' },
       tools: { t: 'Trader Tools', d: 'Position size, market hours, economic calendar, candlestick patterns.' },
-      ai: { t: 'AI Compare', d: 'Broker Q&A and comparisons built from sourced, dated facts.' },
+      ai: { t: 'Forex Broker Comparisons', d: 'Compare brokers and rebate services using sourced facts and check dates.' },
       app: { t: 'BackComTrader App', d: 'Track rebates by broker and by day, then withdraw to your wallet.' },
       cmp: { t: 'Rebate Comparison', d: 'Exness, XM and Vantage rebates side by side.' },
       isNew: 'New' },
@@ -170,7 +171,7 @@ function bento(lang) {
       </div>
       <a href="${L('/library')}" class="v3-panel h3-tile b-lg h3-tile--lib" data-rv="rise"><span class="h3-tile__body"><span class="h3-tile__t">${esc(h.lib.t)}<em class="v3-new">${esc(h.isNew)}</em></span><span class="h3-tile__d">${esc(h.lib.d)}</span></span><img src="${M('bc-hero-library', 512)}" alt="" width="1536" height="1024" loading="lazy" decoding="async" class="h3-tile__scene"><span class="h3-tile__go" aria-hidden="true">${ARROW(18)}</span></a>
       ${tile('b-md', L('/tools'), 'bc-ic-calculator', h.tools.t, h.tools.d)}
-      ${tile('b-md', '/ai/', 'bc-ic-transparency', h.ai.t, h.ai.d)}
+      ${tile('b-md', geoHubIndex(lang), 'bc-ic-transparency', h.ai.t, h.ai.d)}
       ${tile('b-md', lang === 'vi' ? '/vi/app' : '/app', 'bc-ic-app', h.app.t, h.app.d)}
       <ECO>
       ${tile('b-sm4', L('/so-sanh-hoan-phi-cac-san'), 'bc-ic-compare', h.cmp.t, h.cmp.d)}
