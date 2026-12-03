@@ -306,7 +306,7 @@ export function authorBio(blog, slug, bio) {
 }
 
 // ---------------------------------------------------------------- page
-export function renderArticle(blog, p) {
+export function renderArticle(blog, p, guideLinks = []) {
   // supported brokers only (docs/DECISIONS.md "Supported brokers" 2026-12-02): hidden-venue widgets / CTAs leave the body
   p = supportedPost(p);
   const { lang, t } = blog;
@@ -424,6 +424,9 @@ ${app(' bcp-app--inline')}
 ${side}
 </div>
 </article>
+${guideLinks.length ? `<nav class="bcp-guide-links" aria-label="${lang === 'vi' ? 'Hướng dẫn cùng chủ đề' : 'Guides on this topic'}">
+${guideLinks.map(({ url: href, title }) => `<a class="bcp-rel-all" href="${esc(href)}">${esc(title)}${I.arrowR('bcp-ic16')}</a>`).join('')}
+</nav>` : ''}
 ${related}
 </div>
 </main>`;

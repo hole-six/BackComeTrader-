@@ -1,15 +1,14 @@
 import { isHiddenPath } from '../../config/brokers.mjs';
-import { gridCard, pager } from './_listing.mjs';
-import { dec, esc, I } from './_shared.mjs';
+import { pager, renderEditorialArchive, topicTiles } from './_listing.mjs';
+import { dec, esc } from './_shared.mjs';
 
 const COPY = {
   vi: {
     newsPath: 'tin-tuc', knowledgePath: 'kien-thuc',
     news: 'Tin tức & phân tích', knowledge: 'Trung tâm kiến thức',
     newsDesc: 'Đọc các bài phân tích dữ liệu kinh tế, sự kiện thị trường và chi phí giao dịch từ BackComTrader.',
-    knowledgeDesc: 'Tìm hướng dẫn theo từng việc cần làm, từ mở tài khoản, dùng MT4/MT5 đến kiểm tra hoàn phí và xử lý lỗi.',
-    latest: 'Bài phân tích & cập nhật', topics: 'Tìm theo chủ đề',
-    topicGuide: 'Hướng dẫn trong chủ đề', search: 'Tìm bài trong chủ đề', noMatch: 'Không tìm thấy bài phù hợp.',
+    topics: 'Hướng dẫn theo nhu cầu',
+    search: 'Tìm bài trong chủ đề', noMatch: 'Không tìm thấy bài phù hợp.',
     sort: 'Sắp xếp bài viết', recommended: 'Thứ tự hướng dẫn', newest: 'Mới nhất',
     count: (n) => `${n} bài`, page: (n) => `Trang ${n}`, blog: 'Blog',
   },
@@ -17,9 +16,8 @@ const COPY = {
     newsPath: 'news', knowledgePath: 'knowledge',
     news: 'Market updates & analysis', knowledge: 'Trading knowledge centre',
     newsDesc: 'Read BackComTrader analyses of economic releases, market events and trading costs.',
-    knowledgeDesc: 'Find guides for opening accounts, using MT4 and MT5, checking rebates and troubleshooting common problems.',
-    latest: 'Analysis and updates', topics: 'Browse by topic',
-    topicGuide: 'Guides in this topic', search: 'Find a guide in this topic', noMatch: 'No matching guides.',
+    topics: 'Explore practical guides',
+    search: 'Find a guide in this topic', noMatch: 'No matching guides.',
     sort: 'Sort guides', recommended: 'Reading order', newest: 'Newest first',
     count: (n) => `${n} ${n === 1 ? 'article' : 'articles'}`, page: (n) => `Page ${n}`, blog: 'Blog',
   },
@@ -101,120 +99,81 @@ const TOPICS = [
 
 export default async () => [];
 
-export function editorialLinks(lang) {
-  const c = COPY[lang];
-  return [
-    { url: `/${lang}/${c.newsPath}`, title: c.news, description: c.newsDesc, icon: 'economic-calendar' },
-    { url: `/${lang}/${c.knowledgePath}`, title: c.knowledge, description: c.knowledgeDesc, icon: 'academy' },
-  ];
-}
-
-export function editorialNav(lang) {
-  return `<nav class="bcb-editorial-nav" aria-label="${lang === 'vi' ? 'Khám phá blog' : 'Explore the blog'}">
-  ${editorialLinks(lang).map(({ url, title }) => `<a class="bcb-chip" href="${url}">${esc(title)}${I.arrowR('bcp-ic14')}</a>`).join('')}
-</nav>`;
-}
-
-const articlePath = (p) => `/${p.lang}/${p.slug}`;
-const visible = (p) => p && !isHiddenPath(articlePath(p));
+const baseUrl = (lang, key) => `/${lang}/blog/${COPY[lang][key]}`;
 const publishDate = (p) => p.publishedAt || p.published || '';
+const visible = (p) => p && !isHiddenPath(`/${p.lang}/${p.slug}`);
 
-function topicPosts(topic, blog, viBlog) {
-  return [...new Set(topic.posts.map((slug) => {
-    const localSlug = blog.lang === 'vi' ? slug : viBlog.posts.get(slug)?.alternates.en?.split('/').filter(Boolean).at(-1);
-    return blog.posts.get(localSlug);
-  }).filter(visible))];
-}
-
-function topicUrl(lang, topic) {
-  return `/${lang}/${COPY[lang].knowledgePath}${topic ? '/' + topic.slug[lang] : ''}`;
-}
-
-function topicsMenu(blog, viBlog, current) {
+export function buildEditorial(blog, viBlog) {
   const { lang } = blog;
   const c = COPY[lang];
-  return `<nav class="bcb-editorial-nav" aria-label="${esc(c.topics)}">
-    ${TOPICS.map((topic) => `<a class="bcb-chip${topic === current ? ' is-cur' : ''}" ${topic === current ? 'aria-current="page"' : ''} href="${topicUrl(lang, topic)}">${esc(topic.title[lang])} <small>${esc(c.count(topicPosts(topic, blog, viBlog).length))}</small></a>`).join('')}
+  const localSlug = (slug) => lang === 'vi' ? slug : viBlog.posts.get(slug)?.alternates.en?.split('/').filter(Boolean).at(-1);
+  const knowledge = { url: baseUrl(lang, 'knowledgePath'), title: blog.catOf(c.knowledgePath)?.label || c.knowledge };
+  const topics = TOPICS.map((topic) => {
+    const posts = [...new Set(topic.posts.map((slug) => blog.posts.get(localSlug(slug))).filter(visible))];
+    const url = `${knowledge.url}/${topic.slug[lang]}`;
+    return { url, href: url, title: topic.title[lang], label: topic.title[lang], cardDesc: topic.description[lang], muse: topic.icon, posts, n: posts.length };
+  });
+  const featured = new Set(['so-sanh-exness-va-vantage-phi-hoan-phi', 'cac-loai-tai-khoan-xm-so-sanh-chi-tiet', 'hoan-phi-vang-xauusd-moi-lot-6-san', 'kinh-nghiem-trade-tin-tuc-forex-quy-trinh'].map(localSlug));
+  const newsPosts = blog.all.filter((p) => visible(p) && (blog.inCat(p, lang === 'vi' ? 'phan-tich-co-ban' : 'fundamental-analysis') || featured.has(p.slug)))
+    .sort((a, b) => publishDate(b).localeCompare(publishDate(a)) || a.slug.localeCompare(b.slug));
+  const news = { href: baseUrl(lang, 'newsPath'), label: c.news, cardDesc: c.newsDesc, muse: 'economic-calendar', posts: newsPosts, n: newsPosts.length };
+  return {
+    knowledge, topics, news,
+    guideTiles: topicTiles(blog, c.topics, topics, { guides: true }),
+    linksFor(post) {
+      return topics.filter((topic) => topic.posts.includes(post)).map(({ url, title }) => ({ url, title }));
+    },
+  };
+}
+
+function topicMenu(topics, current, label) {
+  return `<nav class="bcb-editorial-nav" aria-label="${esc(label)}">
+    ${topics.map(({ href, title, n }) => `<a class="bcb-chip${href === current ? ' is-cur' : ''}"${href === current ? ' aria-current="page"' : ''} href="${esc(href)}">${esc(title)} <span class="bcb-chip-n">${n}</span></a>`).join('')}
   </nav>`;
 }
 
-function hero(blog, title, description, parent) {
-  const { lang } = blog;
-  const crumbs = [`<a href="/${lang}/blog">${esc(COPY[lang].blog)}</a>`];
-  if (parent) crumbs.push(`<a href="${parent.url}">${esc(parent.title)}</a>`);
-  return `<header class="bcb-editor-hero"><nav class="bcb-crumb" aria-label="${lang === 'vi' ? 'Đường dẫn' : 'Breadcrumb'}">${crumbs.join('<span aria-hidden="true">›</span>')}</nav>
-    <h1 class="bcb-h1">${esc(title)}</h1><p class="bcb-sub">${esc(description)}</p></header>`;
-}
-
-function grid(blog, posts, filterable = false) {
-  return `<div class="bcb-grid bcb-editor-grid"${filterable ? ' data-editor-results' : ''}>${posts.map((p) => `<div class="bcx-x2"${filterable ? ` data-editor-item data-editor-text="${esc(dec([p.title, p.description, ...p.tags].filter(Boolean).join(' ')))}" data-editor-date="${esc(publishDate(p))}"` : ''}>${gridCard(blog, p)}</div>`).join('')}</div>`;
-}
-
-function wrap(head, content) {
-  return `<main id="main" tabindex="-1" class="bcb-mainwrap bcb-v3"><div class="bcb-wrap bcb-editorial">${head}${content}</div></main>`;
-}
-
-export function renderEditorial(blog, viBlog) {
+export function renderEditorial(blog, editorial) {
   const { lang } = blog;
   const other = lang === 'vi' ? 'en' : 'vi';
   const c = COPY[lang];
-  const [news, knowledge] = editorialLinks(lang);
-  const pageLinks = (url, p) => p === 1 ? url : `${url}/page/${p}`;
+  const { knowledge, topics, news } = editorial;
+  const pageLink = (n) => n === 1 ? news.href : `${news.href}/page/${n}`;
   const from = (url, title) => ({ name: title, url });
   const blogCrumb = from(`/${lang}/blog`, c.blog);
-  const knowledgeCrumb = from(knowledge.url, knowledge.title);
-  const featured = new Set(['so-sanh-exness-va-vantage-phi-hoan-phi', 'cac-loai-tai-khoan-xm-so-sanh-chi-tiet', 'hoan-phi-vang-xauusd-moi-lot-6-san', 'kinh-nghiem-trade-tin-tuc-forex-quy-trinh']);
-  const extra = new Set([...featured].map((s) => lang === 'vi' ? s : viBlog.posts.get(s)?.alternates.en?.split('/').filter(Boolean).at(-1)));
-  const newsPosts = blog.all.filter((p) => visible(p) && (blog.inCat(p, lang === 'vi' ? 'phan-tich-co-ban' : 'fundamental-analysis') || extra.has(p.slug)))
-    .sort((a, b) => publishDate(b).localeCompare(publishDate(a)) || a.slug.localeCompare(b.slug));
+  const knowledgeCrumb = from(knowledge.url, dec(knowledge.title));
   const per = 12;
-  const pages = Math.max(1, Math.ceil(newsPosts.length / per));
+  const pages = Math.max(1, Math.ceil(news.posts.length / per));
   const out = [];
   for (let n = 1; n <= pages; n++) {
-    const url = pageLinks(news.url, n);
-    const title = n === 1 ? news.title : `${news.title} · ${c.page(n)}`;
-    const posts = newsPosts.slice((n - 1) * per, n * per);
+    const url = pageLink(n);
+    const title = n === 1 ? news.label : `${news.label} · ${c.page(n)}`;
+    const posts = news.posts.slice((n - 1) * per, n * per);
     out.push({
-      url, title, description: n === 1 ? news.description : `${news.description} ${c.page(n)}.`, posts,
-      alternates: { [lang]: url, ...(n === 1 ? { [other]: editorialLinks(other)[0].url } : {}) },
+      url, title, description: n === 1 ? c.newsDesc : `${c.newsDesc} ${c.page(n)}.`, posts,
+      alternates: { [lang]: url, ...(n === 1 ? { [other]: baseUrl(other, 'newsPath') } : {}) },
       breadcrumbs: [blogCrumb, from(url, title)],
-      body: wrap(hero(blog, title, news.description), `${editorialNav(lang)}<section class="bcb-editor-section"><h2 class="bcb-h2">${esc(c.latest)}</h2>
-        ${grid(blog, posts)}${pager(n, pages, (i) => pageLinks(news.url, i))}</section>`),
+      body: renderEditorialArchive(blog, {
+        title, description: c.newsDesc, posts, pageLabel: c.page(n),
+        pagination: pager(n, pages, pageLink), extraTopics: [{ ...news, current: true }],
+      }),
     });
   }
 
-  out.push({
-    url: knowledge.url, title: knowledge.title, description: knowledge.description,
-    alternates: { [lang]: knowledge.url, [other]: topicUrl(other) },
-    breadcrumbs: [blogCrumb, knowledgeCrumb],
-    topics: TOPICS.map((topic) => from(topicUrl(lang, topic), topic.title[lang])),
-    body: wrap(hero(blog, knowledge.title, knowledge.description), `${editorialNav(lang)}
-    <section class="bcb-editor-section"><h2 class="bcb-h2">${esc(c.topics)}</h2><div class="bcb-editor-topics">
-      ${TOPICS.map((topic) => `<a class="bcb-editor-topic" href="${topicUrl(lang, topic)}">
-        <img src="/assets/img/icons3d/bc-ic-${topic.icon}-256.webp" alt="" width="52" height="52" loading="lazy">
-        <h3>${esc(topic.title[lang])}</h3><p>${esc(topic.description[lang])}</p><span>${esc(c.count(topicPosts(topic, blog, viBlog).length))}${I.arrowR('bcp-ic14')}</span>
-      </a>`).join('')}
-    </div></section>`),
-  });
-
-  for (const topic of TOPICS) {
-    const url = topicUrl(lang, topic);
-    const title = topic.title[lang];
-    const description = topic.description[lang];
-    const posts = topicPosts(topic, blog, viBlog);
+  const controls = `<div class="bcb-editor-tools" data-editor-controls hidden>
+    <input type="search" data-editor-search aria-label="${esc(c.search)}" placeholder="${esc(c.search)}">
+    <select data-editor-sort aria-label="${esc(c.sort)}"><option value="guide">${esc(c.recommended)}</option><option value="recent">${esc(c.newest)}</option></select>
+  </div>`;
+  for (const [index, topic] of topics.entries()) {
+    const { url, title, cardDesc: description, posts } = topic;
     out.push({
       url, title, description, posts,
-      alternates: { [lang]: url, [other]: topicUrl(other, topic) },
+      alternates: { [lang]: url, [other]: `${baseUrl(other, 'knowledgePath')}/${TOPICS[index].slug[other]}` },
       breadcrumbs: [blogCrumb, knowledgeCrumb, from(url, title)],
-      body: wrap(hero(blog, title, description, knowledge), `${topicsMenu(blog, viBlog, topic)}
-      <section class="bcb-editor-section" data-editor-topic>
-        <h2 class="bcb-h2">${esc(c.topicGuide)}</h2>
-        <div class="bcb-editor-tools" data-editor-controls hidden>
-          <input type="search" data-editor-search aria-label="${esc(c.search)}" placeholder="${esc(c.search)}">
-          <select data-editor-sort aria-label="${esc(c.sort)}"><option value="guide">${esc(c.recommended)}</option><option value="recent">${esc(c.newest)}</option></select>
-        </div>
-        ${grid(blog, posts, true)}<p role="status" data-editor-empty hidden>${esc(c.noMatch)}</p>
-      </section>`),
+      body: renderEditorialArchive(blog, {
+        title, description, posts, parent: knowledge, pageLabel: c.count(posts.length),
+        extraTopics: [news], cat: blog.catOf(c.knowledgePath), topicMenu: topicMenu(topics, url, c.topics),
+        controls, empty: c.noMatch,
+      }),
     });
   }
   return out;

@@ -6,7 +6,7 @@
 import { loadBlog } from './_data.mjs';
 import { renderArticle } from './_article.mjs';
 import { renderIndex, renderCategory, renderAuthor, clientIndex, clientCats, authorSlices, PER } from './_listing.mjs';
-import { editorialNav, renderEditorial } from './_editorial.mjs';
+import { buildEditorial, renderEditorial } from './_editorial.mjs';
 import { S, dec } from './_shared.mjs';
 import { applySeo, article, faqPage, itemList, profilePage } from '../../lib/seo.mjs';
 
@@ -52,34 +52,37 @@ export default async function blogPages(ctx) {
     const otherLang = lang === 'vi' ? 'en' : 'vi';
     const otherTax = loadBlog(ctx.root, otherLang).tax;
     const blogName = dec(blog.t.blogName);
+    const editorial = buildEditorial(blog, loadBlog(ctx.root, 'vi'));
+    const extraTopics = [editorial.news];
     const searchUrl = `/${lang}/blog?q={search_term_string}`;
     const listNodes = (url, posts, name) => [itemList(posts.map((p) => ({ name: dec(p.title), url: `/${lang}/${p.slug}`, image: p.cover })), { url, name: dec(name) })];
 
     // ---- articles
     for (const p of blog.posts.values()) {
-      const r = renderArticle(blog, p);
+      const r = renderArticle(blog, p, editorial.linksFor(p));
       const { article: a, faq, ...seo } = r.seo;
       out.push({ url: r.url, html: page(lang, { url: r.url, title: r.title, description: r.description, body: r.body, head: r.head, alternates: r.alternates, bodyClass: 'page-blog page-post' }, { ...seo, searchUrl, schema: [article(a), faqPage(faq, { url: r.url })] }) });
     }
     if (!blog.posts.size) continue;
 
     // ---- blog index (?pg=N / ?q= are rendered client-side from posts.json + search.json)
-    const idx = renderIndex(blog, 1, editorialNav(lang));
+    const idx = renderIndex(blog, 1, extraTopics);
     const m0 = meta['/blog'] || {};
     const idxTitle = m0.title || blogName;
     out.push({ url: idx.url, html: page(lang, { url: idx.url, title: idxTitle, description: m0.description || blog.t.sub, body: idx.body, alternates: { [lang]: `/${lang}/blog`, [otherLang]: `/${otherLang}/blog` }, bodyClass: 'page-blog page-blog-index' }, { pageType: 'CollectionPage', searchUrl, breadcrumbs: [{ name: blogName, url: idx.url }], schema: listNodes(idx.url, idx.posts, idxTitle) }) });
     // /blog/page/N -> /blog?pg=N (301 on the source)
     for (let i = 1; i <= idx.total; i++) out.push({ url: `/${lang}/blog/page/${i}`, html: redirectStub(lang, `/${lang}/blog/page/${i}`, i === 1 ? `/${lang}/blog` : `/${lang}/blog?pg=${i}`) });
 
-    for (const entry of renderEditorial(blog, loadBlog(ctx.root, 'vi'))) {
+    for (const entry of renderEditorial(blog, editorial)) {
       const { url, title, description, body, alternates, breadcrumbs } = entry;
       const seoTitle = `${title} | BackComTrader`;
-      const schema = entry.topics
-        ? [itemList(entry.topics, { url, name: title })]
-        : listNodes(url, entry.posts, title);
       out.push({ url, html: page(lang, { url, title: seoTitle, description, body, alternates, bodyClass: 'page-blog page-blog-editorial' },
-        { pageType: 'CollectionPage', breadcrumbs, schema }) });
+        { pageType: 'CollectionPage', breadcrumbs, schema: listNodes(url, entry.posts, title) }) });
+      const legacy = url.replace(`/${lang}/blog/`, `/${lang}/`);
+      out.push({ url: legacy, html: redirectStub(lang, legacy, url) });
     }
+    const legacyKnowledge = editorial.knowledge.url.replace(`/${lang}/blog/`, `/${lang}/`);
+    out.push({ url: legacyKnowledge, html: redirectStub(lang, legacyKnowledge, editorial.knowledge.url) });
 
     // ---- categories (+ /page/N)
     for (const slug of tax.order) {
@@ -92,11 +95,14 @@ export default async function blogPages(ctx) {
       const oi = tax.order.indexOf(slug);
       const oslug = otherTax.order[oi] && otherTax.cats[otherTax.order[oi]] && otherTax.cats[otherTax.order[oi]].group === cat.group ? otherTax.order[oi] : (otherTax.cats[slug] ? slug : '');
       for (let i = 1; i <= pages; i++) {
-        const r = renderCategory(blog, cat, i);
+        const guideTiles = i === 1 && `/${lang}/blog/${slug}` === editorial.knowledge.url ? editorial.guideTiles : '';
+        const r = renderCategory(blog, cat, i, { extraTopics, guideTiles });
         const alts = { [lang]: r.url };
         if (oslug && i === 1) alts[otherLang] = `/${otherLang}/blog/${oslug}`;
         const title = (m.title || `${dec(cat.label)} | BackComTrader`) + (i > 1 ? (lang === 'vi' ? ` - Trang ${i}` : ` - Page ${i}`) : '');
-        out.push({ url: r.url, html: page(lang, { url: r.url, title, description: m.description || '', body: r.body, alternates: alts, bodyClass: 'page-blog page-blog-cat' }, { pageType: 'CollectionPage', breadcrumbs: [{ name: blogName, url: `/${lang}/blog` }, { name: dec(cat.h1 || cat.label), url: r.url }], schema: listNodes(r.url, r.posts, cat.h1 || cat.label) }) });
+        const schema = listNodes(r.url, r.posts, cat.h1 || cat.label);
+        if (guideTiles) schema.push(itemList(editorial.topics.map(({ url, title }) => ({ url, name: title })), { url: r.url, id: 'guides' }));
+        out.push({ url: r.url, html: page(lang, { url: r.url, title, description: m.description || '', body: r.body, alternates: alts, bodyClass: 'page-blog page-blog-cat' }, { pageType: 'CollectionPage', breadcrumbs: [{ name: blogName, url: `/${lang}/blog` }, { name: dec(cat.h1 || cat.label), url: r.url }], schema }) });
       }
       out.push({ url: `/${lang}/blog/${slug}/page/1`, html: redirectStub(lang, `/${lang}/blog/${slug}/page/1`, `/${lang}/blog/${slug}`) });
     }

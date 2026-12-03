@@ -50,10 +50,13 @@ const catIcon = (c, svg, px) => (MUSE_CAT[c.slug] ? `<img src="/assets/img/icons
 
 const catChip = (c) => (c ?`<span class="bcx-card-cat"><span aria-hidden="true" class="bcx-dot" style="background:${esc(c.dot || c.color)}"></span>${t2h(c.label)}</span>` : '');
 
-export function gridCard(blog, p, cls = '', noCat = false) {
+export function gridCard(blog, p, cls = '', noCat = false, filterable = false) {
   const s = S[blog.lang];
   const c = noCat ? null : blog.primaryCat(p);
-  return `<a href="/${blog.lang}/${esc(p.slug)}" class="bcx-card bcx-card--grid bc-spot ${cls}">
+  const filterData = filterable
+    ? ` data-editor-item data-editor-text="${esc(dec([p.title, p.description, ...p.tags].filter(Boolean).join(' ')))}" data-editor-date="${esc(p.publishedAt || p.published || '')}"`
+    : '';
+  return `<a href="/${blog.lang}/${esc(p.slug)}" class="bcx-card bcx-card--grid bc-spot ${cls}"${filterData}>
 <img ${coverAttrs(p, 'auto, (max-width:639px) 112px, (max-width:1023px) calc(50vw - 34px), 418px')} alt="${esc(p.coverAlt || p.title)}" width="1920" height="1080" loading="lazy" fetchpriority="low" decoding="async" class="bcx-card-img">
 <span class="bcx-card-body"><span class="bcx-card-meta">${c ? `${catChip(c)}<span aria-hidden="true">·</span>` : ''}<span>${fmtDot(p.published)}</span></span>
 <h3 class="bcx-card-title">${t2h(p.title)}</h3>
@@ -128,7 +131,7 @@ function chips(blog, ctx) {
   const mp = S[lang].mktParam;
   const inter = (a, b) => blog.catPosts(a).filter((p) => blog.inCat(p, b)).length;
   if (!cur || cur.group === 'broker') {
-    groups[0].push(chip({ href: `/${lang}/blog`, label: t.allLabel, n: blog.all.length, current: !cur }));
+    groups[0].push(chip({ href: `/${lang}/blog`, label: t.allLabel, n: blog.all.length, current: !cur && !ctx.extraTopics?.some((entry) => entry.current) }));
     for (const c of market) groups[0].push(chip({ href: `/${lang}/blog/${c.slug}`, label: c.label, n: count(c.slug) }));
     for (const c of topic) groups[1].push(chip({ href: `/${lang}/blog/${c.slug}`, label: c.label, n: count(c.slug), dot: c.dot || c.color }));
   } else if (cur.group === 'topic') {
@@ -140,6 +143,7 @@ function chips(blog, ctx) {
     for (const c of market) groups[0].push(chip({ href: `/${lang}/blog/${c.slug}`, label: c.label, n: count(c.slug), current: c.slug === cur.slug }));
     for (const c of topic) groups[1].push(chip({ href: `/${lang}/blog/${c.slug}?${mp}=${cur.slug}`, label: c.label, n: inter(c.slug, cur.slug), dot: c.dot || c.color, nofollow: true }));
   }
+  for (const entry of ctx.extraTopics || []) groups[1].push(chip(entry));
   for (const c of broker) groups[2].push(chip({ href: `/${lang}/blog/${c.slug}`, label: c.label, n: count(c.slug), current: cur && c.slug === cur.slug }));
   void mk;
   return `<nav aria-label="${esc(t.chipsAria)}" class="bcb-chips">${groups.map((g, i) => `<div class="bcb-chips-g"><span class="bcb-chips-l">${t2h(t.groups[i] || '')}</span><div class="bcb-chips-row">${g.join('')}</div></div>`).join('')}</nav>`;
@@ -152,14 +156,26 @@ function sidebar(blog, trackId) {
 }
 
 // topics as an asymmetric bento: two feature tiles (7/5) over rows of four
-function topicsSection(blog, n = 3) {
+export function topicTiles(blog, title, entries, { extraHead = '', guides = false } = {}) {
+  const { t } = blog;
+  return `<section class="bcb-topics${guides ? ' bcb-topics--guides' : ''}">${extraHead}<h2 class="bcb-h2">${t2h(title)}</h2><div class="bcb-topics-grid">${entries.map((entry, i) => {
+    const size = i < 2 ? 96 : 48;
+    const icon = entry.muse
+      ? `<img src="${M3('bc-ic-' + entry.muse)}" alt="" width="${size}" height="${size}" loading="lazy" decoding="async" class="bcb-muse">`
+      : catIcon(entry, entry.icon, size);
+    return `<a href="${esc(entry.href)}" class="bcb-topic${i < 2 ? ' bcb-topic--lg' : ''}" style="--fc1:${esc(entry.color || 'var(--color-accent)')}">
+<span aria-hidden="true" class="bcb-topic-ic">${icon}</span>
+<span class="bcb-topic-hd"><h3>${t2h(entry.label)}</h3><span>${esc((t.countTpl || '{n}').replace('{n}', entry.n))}</span></span>
+<span class="bcb-topic-d">${t2h(entry.cardDesc || '')}</span>
+<span class="bcb-topic-go">${t2h(t.viewCat)}${I.arrowR('bcp-ic14')}</span></a>`;
+  }).join('')}</div></section>`;
+}
+
+function topicsSection(blog, extraTopics) {
   const { t, tax, lang } = blog;
-  const topic = tax.order.map((s) => tax.cats[s]).filter((c) => c && c.group === 'topic');
-  return `<section class="bcb-topics">${kicker(n, K[lang].topics)}<h2 class="bcb-h2">${t2h(t.topicsTitle)}</h2><div class="bcb-topics-grid">${topic.map((c, i) => `<a href="/${lang}/blog/${c.slug}" class="bcb-topic${i < 2 ? ' bcb-topic--lg' : ''}" style="--fc1:${esc(c.color)}">
-<span aria-hidden="true" class="bcb-topic-ic">${catIcon(c, c.icon, i < 2 ? 96 : 48)}</span>
-<span class="bcb-topic-hd"><h3>${t2h(c.label)}</h3><span>${esc((t.countTpl || '{n}').replace('{n}', blog.catPosts(c.slug).length))}</span></span>
-<span class="bcb-topic-d">${t2h(c.cardDesc || '')}</span>
-<span class="bcb-topic-go">${t2h(t.viewCat)}${I.arrowR('bcp-ic14')}</span></a>`).join('')}</div></section>`;
+  const entries = tax.order.map((s) => tax.cats[s]).filter((c) => c && c.group === 'topic')
+    .map((c) => ({ ...c, href: `/${lang}/blog/${c.slug}`, n: blog.catPosts(c.slug).length }));
+  return topicTiles(blog, t.topicsTitle, [...entries, ...extraTopics], { extraHead: kicker(3, K[lang].topics) });
 }
 
 // hero backdrop: gold wash + dot field + a low-contrast Muse scene with pointer parallax (blog.js, [data-v3-parallax])
@@ -170,10 +186,10 @@ function scene(main = 'bc-hero-library', a = 'bc-ic-blog', b = 'bc-ic-academy') 
 <img src="${M3(b)}" alt="" width="256" height="256" decoding="async" class="bcb-scene-b" data-v3-depth="1.6"></div>`;
 }
 
-function mainList(blog, title, pageLabel, list, pagerHtml, extraHead = '', noCat = false, n = 2) {
+function mainList(blog, title, pageLabel, list, pagerHtml, extraHead = '', noCat = false, n = 2, filterable = false) {
   const sp = spans(list.length);
   return `<div class="bcb-main">${kicker(n, K[blog.lang].feed)}<div class="bcb-main-head"><h2 class="bcb-h2" data-list-title>${t2h(title)}</h2>${pageLabel ? `<span class="bcb-pagelabel" data-page-label>${esc(pageLabel)}</span>` : ''}</div>${extraHead}
-<div class="bcb-grid" data-grid>${list.map((p, i) => gridCard(blog, p, sp[i], noCat)).join('')}</div>
+<div class="bcb-grid" data-grid${filterable ? ' data-editor-results' : ''}>${list.map((p, i) => gridCard(blog, p, sp[i], noCat, filterable)).join('')}</div>
 <div data-pager>${pagerHtml}</div></div>`;
 }
 
@@ -185,11 +201,11 @@ function boot(blog, cfg) {
 }
 
 // ---------------------------------------------------------------- index
-export function renderIndex(blog, page = 1, editorialNavigation = '') {
+export function renderIndex(blog, page = 1, extraTopics = []) {
   const { t, lang, tax } = blog;
   const all = blog.all;
   const total = Math.max(1, Math.ceil(all.length / PER.index));
-  const nTopics = tax.order.filter((s) => tax.cats[s] && tax.cats[s].group === 'topic').length;
+  const nTopics = tax.order.filter((s) => tax.cats[s] && tax.cats[s].group === 'topic').length + extraTopics.length;
   const facts = `<ul class="bcb-facts" data-md-skip><li><b>${esc(String(all.length))}</b> ${esc((t.postsTpl || '{n}').replace('{n}', '').trim())}</li><li>${esc(K[lang].topicsN(nTopics))}</li><li>${esc((t.updatedTpl || '{d}').replace('{d}', fmtDot(maxDate(all))))}</li></ul>`;
   const head = `<header class="bcb-hero bcb-head bcb-head--index">${scene()}<div class="bcb-hero-in">
 <nav class="bcb-crumb" aria-label="Breadcrumb"><a href="/${lang}">${t2h(t.home)}</a><span aria-hidden="true">›</span><span class="bcb-crumb-cur">${t2h(t.blogName)}</span></nav>
@@ -212,17 +228,16 @@ export function renderIndex(blog, page = 1, editorialNavigation = '') {
   }
   const href = (n) => (n === 1 ? `/${lang}/blog` : `/${lang}/blog?pg=${n}`);
   const body = `<main id="main" tabindex="-1" class="bcb-mainwrap bcb-v3">${head}<div class="bcb-wrap bcb-wrap--index" data-blog-list="index">
-${editorialNavigation}
-${chips(blog, {})}
+${chips(blog, { extraTopics })}
 <div data-feat>${feat ? `${kicker(1, K[lang].feat)}${feat}` : ''}</div>
 <div class="bcb-layout">${mainList(blog, title, (t.pageTpl || '').replace('{n}', page).replace('{t}', total), list, pager(page, total, href))}${sidebar(blog, 'blog_archive_ad')}</div>
-${topicsSection(blog)}
+${topicsSection(blog, extraTopics)}
 </div>${boot(blog, { kind: 'index', base: `/${lang}/blog`, per: PER.index, t: { latest: t.latestTitle, all: t.allPostsTitle, pageTpl: t.pageTpl, updated: t.updatedTitle, results: lang === 'vi' ? 'Kết Quả Tìm Kiếm' : 'Search Results', resultsFor: S[lang].results, postsTpl: t.postsTpl, empty: S[lang].noResults, minRead: S[lang].minRead, notFound: S[lang].notFound, read: K[lang].read } })}</main>`;
   return { url: `/${lang}/blog`, body, posts: page === 1 ? all.slice(0, PER.index) : list, total };
 }
 
 // ---------------------------------------------------------------- category
-export function renderCategory(blog, cat, page = 1) {
+export function renderCategory(blog, cat, page = 1, { extraTopics = [], guideTiles = '' } = {}) {
   const { t, lang } = blog;
   const list = blog.catPosts(cat.slug);
   const per = PER.cat;
@@ -241,11 +256,30 @@ export function renderCategory(blog, cat, page = 1) {
   const href = (n) => (n === 1 ? `/${lang}/blog/${cat.slug}` : `/${lang}/blog/${cat.slug}/page/${n}`);
   const url = href(page);
   const body = `<main id="main" tabindex="-1" class="bcb-mainwrap bcb-v3">${head}<div class="bcb-wrap" data-blog-list="cat">
-${chips(blog, { cat })}
+${chips(blog, { cat, extraTopics })}
 <div data-feat>${f ? kicker(1, K[lang].feat) : ''}${featRow(blog, f, rows, { pill, title: t.catUpdatedTitle, date: '', noCat: true })}</div>
+${guideTiles}
 <div class="bcb-layout">${mainList(blog, cat.allTitle, (t.pageTpl || '').replace('{n}', page).replace('{t}', total), grid, pager(page, total, href), '', true)}${sidebar(blog, 'blog_archive_ad')}</div>
 </div>${boot(blog, { kind: 'cat', cat: cat.slug, group: cat.group, base: `/${lang}/blog/${cat.slug}`, page, per, t: { pageTpl: t.pageTpl, latest: LATEST[lang], postsTpl: t.postsTpl, minRead: S[lang].minRead, notFound: S[lang].notFound, read: K[lang].read, feat: K[lang].feat, picks: K[lang].picks } })}</main>`;
   return { url, body, posts: slice, total };
+}
+
+export function renderEditorialArchive(blog, options) {
+  const { lang, t } = blog;
+  const { title, description, parent, posts, pageLabel, pagination = '', extraTopics, topicMenu = '', controls = '', empty = '' } = options;
+  const icon = parent ? 'academy' : 'economic-calendar';
+  const header = `<header class="bcb-hero bcb-hero--cat bcb-head bcb-head--card">${scene(`bc-ic-${icon}`, 'bc-ic-blog', 'bc-ic-coins')}<div class="bcb-hero-in">
+<nav class="bcb-crumb" aria-label="${lang === 'vi' ? 'Đường dẫn' : 'Breadcrumb'}"><a href="/${lang}/blog">${t2h(t.crumbBlog)}</a><span aria-hidden="true">›</span>${parent ? `<a href="${esc(parent.url)}">${t2h(parent.title)}</a><span aria-hidden="true">›</span>` : ''}<span class="bcb-crumb-cur">${t2h(title)}</span></nav>
+<div class="bcb-titlerow"><span class="bcb-cat-ic" aria-hidden="true"><img class="bcb-muse" src="${M3('bc-ic-' + icon)}" alt="" width="96" height="96"></span><h1 class="bcb-h1">${t2h(title)}</h1></div>
+<p class="bcb-sub">${t2h(description)}</p>
+${parent ? '' : `<div class="bcb-searchcard bcb-searchcard--slim">${searchForm(blog)}</div>`}</div></header>`;
+  const heading = parent ? t.allPostsTitle : t.latestTitle;
+  const list = mainList(blog, heading, pageLabel, posts, pagination, controls, false, 1, Boolean(controls));
+  return `<main id="main" tabindex="-1" class="bcb-mainwrap bcb-v3">${header}<div class="bcb-wrap">
+${chips(blog, { cat: options.cat, extraTopics })}
+${topicMenu}
+<div class="bcb-layout">${controls ? `<div data-editor-topic>${list}<p role="status" data-editor-empty hidden>${esc(empty)}</p></div>` : list}${sidebar(blog, 'blog_archive_ad')}</div>
+</div></main>`;
 }
 
 // ---------------------------------------------------------------- author
