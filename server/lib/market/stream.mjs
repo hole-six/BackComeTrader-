@@ -107,7 +107,9 @@ export class MarketStream {
     const out = [];
     for (let i = 0; i < syms.length; i += 20) {
       const chunk = syms.slice(i, i + 20);
-      const url = `${SPARK}?symbols=${chunk.map((s) => encodeURIComponent(s.us)).join(',')}&range=1d&interval=1d`;
+      // Yahoo's edge caches an identical spark URL for minutes (Cache-Control max-age=300): a per-poll query value
+      // makes every poll reach the live quote (measured: fresh USDJPY every 1-3 s instead of one frozen answer)
+      const url = `${SPARK}?symbols=${chunk.map((s) => encodeURIComponent(s.us)).join(',')}&range=1d&interval=1d&_=${this.now()}`;
       this.stats.polls++;
       const j = await this.m.getJson(url);
       const rows = j?.spark?.result;

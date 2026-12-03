@@ -91,6 +91,7 @@ describe('MarketStream (server polls, fan-out)', () => {
     const spark = up.calls.filter((u) => u.pathname === '/v7/finance/spark');
     assert.equal(spark.length, 1);
     assert.deepEqual(spark[0].searchParams.get('symbols').split(',').sort(), ['AAPL', 'EURUSD=X', 'GC=F']);
+    assert.equal(spark[0].searchParams.get('_'), String(clock.t)); // per-poll value: Yahoo's edge caches identical URLs
     const by = Object.fromEntries(got.map((k) => [k.s, k]));
     assert.deepEqual(by['US:AAPL'], { s: 'US:AAPL', p: 350.95, t: 1796245201, pc: 351.19 });
     assert.deepEqual(by['FUT:GC'], { s: 'FUT:GC', p: 3755.4, t: 1796295706, pc: 3679.5 });
