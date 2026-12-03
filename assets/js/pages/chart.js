@@ -1001,18 +1001,30 @@
   }
 
   // ---------- indicators menu ----------
-  const CAT_TAB = { trend: 'ind', osc: 'ind', band: 'ind', vol: 'ind', volume: 'ind', structure: 'struct', regime: 'regime' };
+  // Indicator-menu tab bar (AUTH-102): Indicator · (Onchain: BTC/ETH) · Định giá · (Structure: when CVD is available) · Strategy ·
+  // Đang bật (badge = indicators + overlays + strategy/code layers, hidden at 0). Price-structure and regime indicators are
+  // accordions of the Indicator tab, as in the reference; the tab bar is rebuilt on every render (toggles, pane change).
+  function indActiveCount(p) { return p.cell.inds.filter((x) => x.id !== 'VOL').length + (p.layers ? p.layers.list.length : 0) + (p.cell.ov ? Object.keys(p.cell.ov).length : 0); }
+  function indTabs(p) {
+    const t = [['ind', T.tabInd]];
+    if (p.layers && p.layers.cvdAvail()) t.push(['struct', T.tabStruct]);
+    t.push(['strat', T.tabStrat]);
+    const n = indActiveCount(p); if (n) t.push(['active', T.tabActive, n]);
+    return t;
+  }
   function openIndicators(tab0) {
     const p = activePane(); if (!p) return;
     let tab = tab0 || 'ind'; const open = LS.get(KEY_INDCATS, {});
     openDialog('is-ind', `${head(T.indicators)}
-      <div class="ch-tabs" role="tablist">${[['ind', T.tabInd], ['struct', T.tabStruct], ['regime', T.tabRegime], ['strat', T.tabStrat], ['active', T.tabActive]].map(([k, l]) => `<button type="button" class="ch-tab${k === tab ? ' is-on' : ''}" data-itab="${k}">${esc(l)}</button>`).join('')}</div>
+      <div class="ch-tabs" role="tablist" id="ch-itabs"></div>
       <div class="ch-search-in ch-ind-search">${ic('search')}<input id="ch-iq" type="search" autocomplete="off" placeholder="${esc(T.searchInd)}" autofocus></div>
       <ul class="ch-ilist" id="ch-ilist"></ul>`);
     const q = $('#ch-iq');
     function render() {
-      $$('[data-itab]', box).forEach((b) => b.classList.toggle('is-on', b.dataset.itab === tab));
-      const f = q.value.trim();
+      const tabs = indTabs(p); if (!tabs.some((x) => x[0] === tab)) tab = 'ind'; // remembered tab unavailable here → Indicator
+      $('#ch-itabs').innerHTML = tabs.map(([k, l, n]) => `<button type="button" class="ch-tab${k === tab ? ' is-on' : ''}" data-itab="${k}">${esc(l)}${n ? ` <span class="ch-tab-n">${n}</span>` : ''}</button>`).join('');
+      const sIn = $('.ch-ind-search', box); if (sIn) sIn.hidden = tab !== 'ind';
+      const f = tab === 'ind' ? q.value.trim() : '';
       if (tab === 'strat') {
         const curS = p.cell.strat && p.cell.strat.builtin;
         $('#ch-ilist').innerHTML = (window.BCChartPane.NON_TIME[p.cell.type] ? `<li class="ch-sempty">${esc(T.stNonTime)}</li>` : window.BCPine.BUILTINS.map((b) => `<li class="ch-iitem${curS === b.id ? ' is-act' : ''}" data-strat="${b.id}"><b>${esc(T['st_' + b.id])}</b><span class="ch-iname">${esc(T['stD_' + b.id])}</span>${ic(curS === b.id ? 'x' : 'plus')}</li>`).join('')
@@ -1022,20 +1034,21 @@
       if (tab === 'active') {
         const lyRows = p.layers ? p.layers.list.map((L) => `<li class="ch-iitem is-act" data-lid="${L.lid}"><span class="ch-lyr-dot" style="background:${L.isCode ? '#22d3ee' : '#a78bfa'}"></span><span class="ch-iname">${esc(p.layers.labelOf(L))}</span>${L.isCode ? `<button type="button" class="ch-icon ch-icon-sm" data-lya="edit" title="${esc(T.ccEdit)}">${ic('pen')}</button>` : ''}<button type="button" class="ch-icon ch-icon-sm" data-lya="set" title="${esc(T.settings)}">${ic('gear')}</button><button type="button" class="ch-icon ch-icon-sm" data-lya="rm" title="${esc(T.remove)}">${ic('trash')}</button></li>`).join('') : '';
         const cvdRow = p.cell.ov && p.cell.ov.cvd ? `<li class="ch-iitem is-act" data-ovt="cvd"><span class="ch-iname">CVD · ${esc(T.cvdSrc)}</span>${ic('x')}</li>` : '';
-        $('#ch-ilist').innerHTML = `<li><button type="button" class="ch-btn ch-btn-ghost" data-hideall>${ic(p.cell.indsHidden ? 'eye' : 'ind-off')}${esc(p.cell.indsHidden ? T.showAllInds : T.hideAllInds)}</button></li>` + ((p.cell.inds.map((inst) => `<li class="ch-iitem is-act" data-uid="${inst.uid}"><span class="ch-iname">${esc(p.indTitle(inst))}</span>
-          <button type="button" class="ch-icon ch-icon-sm" data-ia="eye" title="${esc(T.hide)}">${ic('eye')}</button><button type="button" class="ch-icon ch-icon-sm" data-ia="set" title="${esc(T.settings)}">${ic('gear')}</button><button type="button" class="ch-icon ch-icon-sm" data-ia="rm" title="${esc(T.remove)}">${ic('trash')}</button></li>`).join('') + lyRows + cvdRow) || `<li class="ch-sempty">${esc(T.noActive)}</li>`);
+        const anyInd = p.cell.inds.some((x) => x.id !== 'VOL');
+        $('#ch-ilist').innerHTML = (anyInd ? `<li><button type="button" class="ch-btn ch-btn-ghost" data-hideall>${ic(p.cell.indsHidden ? 'eye' : 'ind-off')}${esc(p.cell.indsHidden ? T.showAllInds : T.hideAllInds)}</button></li>` : '') + ((p.cell.inds.map((inst) => `<li class="ch-iitem is-act" data-uid="${inst.uid}"><span class="ch-iname">${esc(p.indTitle(inst))}</span>
+          <button type="button" class="ch-icon ch-icon-sm" data-ia="eye" title="${esc(T.hide)}">${ic('eye')}</button><button type="button" class="ch-icon ch-icon-sm" data-ia="set" title="${esc(T.settings)}">${ic('gear')}</button><button type="button" class="ch-icon ch-icon-sm" data-ia="rm" title="${esc(T.remove)}">${ic('trash')}</button></li>`).join('') + lyRows + cvdRow) || `<li class="ch-sempty">${esc(T.noActivePane || T.noActive)}</li>`);
         return;
       }
-      const defs = f ? IND.search(f, LANG) : IND.DEFS.filter((d) => CAT_TAB[d.cat] === tab);
+      const defs = tab !== 'ind' ? [] : f ? IND.search(f, LANG) : IND.DEFS;
       const cats = IND.CATS.filter((c) => defs.some((d) => d.cat === c));
       const ccRow = !f && tab === 'ind' ? `<li><button type="button" class="ch-cc-entry" data-cc-new title="${esc(T.ccEntryTip)}"><span class="ch-cc-glyph">&lt;/&gt;</span>${esc(T.ccEntry)}</button></li>` : '';
       const cvdOk = p.layers && p.layers.cvdAvail(); const cvdOn = !!(p.cell.ov && p.cell.ov.cvd);
       const ovRow = !f && tab === 'struct' ? `<li class="ch-iitem${cvdOn ? ' is-act' : ''}${cvdOk ? '' : ' is-dis'}" data-ovt="cvd"><b>CVD</b><span class="ch-iname">${esc(T.cvdName)}${cvdOk ? '' : ' — ' + esc(T.cvdNA)}</span>${ic(cvdOn ? 'x' : 'plus')}</li>` : '';
       $('#ch-ilist').innerHTML = ccRow + ovRow + cats.map((c) => {
-        const list = defs.filter((d) => d.cat === c); const isOpen = f || tab !== 'ind' || open[c];
+        const list = defs.filter((d) => d.cat === c); const isOpen = f || open[c];
         return `<li class="ch-icat"><button type="button" class="ch-icat-t" data-icat="${c}" aria-expanded="${!!isOpen}">${ic(isOpen ? 'chev' : 'chev-r')}${esc(T['cat_' + c])} <small>(${list.length})</small></button></li>` +
           (isOpen ? list.map((d) => `<li class="ch-iitem" data-add="${d.id}"><b>${esc(d.short)}</b><span class="ch-iname">${esc(d.name[LANG])}</span>${ic('plus')}</li>`).join('') : '');
-      }).join('') || `<li class="ch-sempty">${esc(T.notFound)}</li>`;
+      }).join('') || (tab === 'ind' ? `<li class="ch-sempty">${esc(T.indNotFound || T.notFound)}</li>` : '');
     }
     render();
     q.addEventListener('input', render);
@@ -1052,7 +1065,7 @@
       const lya = e.target.closest('[data-lya]');
       if (lya) { const lid = lya.closest('[data-lid]').dataset.lid; if (lya.dataset.lya === 'rm') { pushUndo(T.uRemoveInd); p.layers.removeLayer(lid); render(); } else if (lya.dataset.lya === 'edit') { closeDialog(); openCodeEditor(p, lid); } else openLayerSettings(p, lid); return; }
       const add = e.target.closest('[data-add]');
-      if (add) { pushUndo(T.uAddInd); const inst = p.addIndicator(add.dataset.add); toast(`${IND.BY_ID[add.dataset.add].short} ✓`); if (inst) closeDialog(); return; }
+      if (add) { pushUndo(T.uAddInd); const inst = p.addIndicator(add.dataset.add); toast(`${IND.BY_ID[add.dataset.add].short} ✓`); if (inst && isMobile()) closeDialog(); else render(); return; }
       const a = e.target.closest('[data-ia]'); if (!a) return;
       const uid = a.closest('[data-uid]').dataset.uid;
       if (a.dataset.ia === 'rm') { pushUndo(T.uRemoveInd); p.removeIndicator(uid); render(); } else if (a.dataset.ia === 'eye') { p.toggleIndicator(uid); render(); } else openIndSettings(p, uid);

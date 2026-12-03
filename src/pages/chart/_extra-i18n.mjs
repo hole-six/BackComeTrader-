@@ -76,6 +76,8 @@ export const EXTRA = {
     stQuantBtn: '📥 Từ Quant (gần nhất)', stQuantTip: 'Chiến lược gần nhất bạn bấm Apply to Chart bên Quant — mã nguồn chỉ nằm trên máy này', stQuantGone: 'Không còn mã chiến lược trên máy này — bấm Apply to Chart lại từ Quant',
     stQuantMissing: 'mất mã chiến lược trên máy này — bấm Apply to Chart lại từ Quant', stQuantApplied: 'Đã áp chiến lược từ Quant lên biểu đồ',
     stQuantNote: 'Chiến lược từ Quant, chạy ngay trên trình duyệt. Đổi số ở đây = thay giá trị ctx.params.x = <số> trong mã rồi chạy lại; để trống = về mặc định.',
+    // indicator menu empty states (DELTA #17)
+    indNotFound: 'Không tìm thấy indicator nào.', noActivePane: 'Chưa bật gì trên khung này.',
   },
   en: {
     tabStrat: 'Strategy', ccEntry: 'Custom indicator / Pine', ccEntryTip: 'Write your own indicator in JavaScript, or convert a Pine Script with the AI of your choice',
@@ -131,5 +133,7 @@ export const EXTRA = {
     stQuantBtn: '📥 From Quant (latest)', stQuantTip: 'The last strategy you sent with Apply to Chart in Quant — its source stays on this device', stQuantGone: 'The strategy source is no longer on this device — press Apply to Chart in Quant again',
     stQuantMissing: 'strategy source missing on this device — press Apply to Chart in Quant again', stQuantApplied: 'Quant strategy applied to the chart',
     stQuantNote: 'Strategy from Quant, run in your browser. A number here replaces the ctx.params.x = <number> literal in the source and re-runs; leave it empty for the default.',
+    // indicator menu empty states (DELTA #17)
+    indNotFound: 'No indicator found.', noActivePane: 'Nothing is on this chart yet.',
   },
 };
