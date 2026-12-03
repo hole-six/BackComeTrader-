@@ -331,6 +331,8 @@ function booksPage(ctx, M, catalog) {
   const cats = catalog.categories || {};
   const wpm = catalog.wpm.en;
   const url = `/${lang}/library/books`;
+  const externalReading = catalog.externalReading || [];
+  const externalTitle = lang === 'vi' ? 'Nguồn đọc thêm' : 'Further reading';
   const card = (b) => `<article class="lib-book" data-doc="book:${esc(b.slug)}" data-chs="${b.chapters.length}">
   <a class="lib-book__link" href="${bookUrl(lang, b)}" tabindex="-1" aria-hidden="true">${cover(b, lang)}</a>
   <div class="lib-book__body">
@@ -348,6 +350,10 @@ function booksPage(ctx, M, catalog) {
   <div class="lib-continue__list" data-continue-list></div>
 </section>
 <div class="lib-books">${M.books.map(card).join('\n')}</div>
+${externalReading.length ? `<section class="lib-about" aria-labelledby="lib-external-reading">
+  <h2 id="lib-external-reading">${esc(externalTitle)}</h2>
+  <ul>${externalReading.map(({ url, label }) => `<li><a href="${esc(url)}">${esc(label[lang])}</a></li>`).join('')}</ul>
+</section>` : ''}
 <section class="lib-about"><h2>${ICON.info} ${esc(t.aboutTitle)}</h2><p>${t.aboutBody}</p>
   <ul class="lib-keys"><li><kbd>←</kbd><kbd>→</kbd> ${esc(t.keyChapter)}</li><li><kbd>T</kbd> ${esc(t.keyToc)}</li><li><kbd>F</kbd> ${esc(t.keyFocus)}</li><li><kbd>/</kbd> ${esc(t.keySearch)}</li></ul></section>`;
   return hubPage(ctx, M, { kind: 'books', url, current: 'books', main, alternates: { vi: '/vi/library/books', en: '/en/library/books' },
@@ -376,6 +382,16 @@ function contactPage(ctx, M) {
 
 // ---------- book detail (hub layout, "post detail" of the reference + BackComTrader book data) ----------
 const firstSentence = (s, max = 150) => { const m = String(s).match(/^.+?[.!?](\s|$)/); const x = (m ? m[0] : String(s)).trim(); return x.length > max ? x.slice(0, max - 1).replace(/\s+\S*$/, '') + '…' : x; };
+function gutenbergNotice(license, url) {
+  const notice = license.text.match(/This eBook is for the use[\s\S]*?before using this eBook\./)?.[0];
+  if (!notice) return '';
+  const text = esc(notice.replace(/\s+/g, ' ')).replace(
+    'Project Gutenberg License',
+    `<a href="${esc(url)}">Project Gutenberg License</a>`
+  );
+  return `<p lang="en">${text}</p>`;
+}
+
 function bookDetail(ctx, M, b, catalog, license) {
   const { lang, t } = M;
   const cats = catalog.categories || {};
@@ -411,7 +427,7 @@ function bookDetail(ctx, M, b, catalog, license) {
   ${vi ? `<section class="lib-card lib-vi" lang="vi" aria-labelledby="vi-t"><h2 class="lib-card__h" id="vi-t"><span class="lib-vi__badge">${esc(t.hub.viBadge)}</span>${esc(t.hub.viIntroH)}</h2><p>${esc(vi.intro)}</p><p class="lib-vi__note">${esc(t.hub.viNote)}</p></section>` : ''}
   <section class="lib-card" id="toc" aria-labelledby="toc-t">
     <h2 class="lib-card__h" id="toc-t">${ICON.list} ${esc(t.toc)} <span class="lib-sec-head__n">${b.chapters.length}</span></h2>
-    <ol class="lib-toc">${b.chapters.map((c) => `<li data-ch="${c.n}"><a href="${chapterUrl(lang, b, c.n)}"><span class="lib-toc__n">${String(c.n).padStart(2, '0')}</span><span class="lib-toc__t"><span>${esc(c.title)}</span><small${vi ? ' lang="vi"' : ''}>${esc(tocSub(c))}</small></span><span class="lib-toc__m">${fmtDuration(Math.max(1, Math.round(c.words / wpm)), lang)}</span><span class="lib-toc__s" aria-hidden="true"></span></a></li>`).join('')}</ol>
+    <ol class="lib-toc">${b.chapters.map((c) => `<li data-ch="${c.n}"><a href="${chapterUrl(lang, b, c.n)}"><span class="lib-toc__n">${String(c.n).padStart(2, '0')}</span><span class="lib-toc__t"><span lang="en">${esc(c.title)}</span><small lang="${vi?.chapters[c.n] ? 'vi' : 'en'}">${esc(tocSub(c))}</small></span><span class="lib-toc__m">${fmtDuration(Math.max(1, Math.round(c.words / wpm)), lang)}</span><span class="lib-toc__s" aria-hidden="true"></span></a></li>`).join('')}</ol>
   </section>
   <section class="lib-card" data-annots hidden aria-labelledby="ann-t">
     <h2 class="lib-card__h" id="ann-t">${ICON.highlight} ${esc(t.yourNotes)}</h2>
@@ -420,7 +436,9 @@ function bookDetail(ctx, M, b, catalog, license) {
   <section class="lib-card lib-card--license" aria-labelledby="lic-t">
     <h2 class="lib-card__h" id="lic-t">${ICON.info} ${esc(t.sourceLicense)}</h2>
     <p>${t.gutenbergAttr(b)}</p>
-    <details class="lib-license"><summary>${esc(t.fullLicense)}</summary><pre>${esc(license.text)}</pre></details>
+    ${b.source.credits ? `<p lang="en">${esc(b.source.credits)}</p>` : ''}
+    ${b.source.credits ? gutenbergNotice(license, '#gutenberg-license') : ''}
+    <details class="lib-license" id="gutenberg-license"><summary>${esc(t.fullLicense)}</summary><pre>${esc(license.text)}</pre></details>
   </section>
   <section class="lib-related" aria-labelledby="rel-t"><h2 class="lib-related__h" id="rel-t">${esc(t.hub.related)}</h2>
     <div class="lib-cards lib-cards--rel">${related.map((it) => cardHtml(it, lang)).join('\n')}</div>
@@ -570,7 +588,7 @@ ${o.after || ''}
 </div>`;
 }
 
-function chapterPage(ctx, lang, book, ch, catalog) {
+function chapterPage(ctx, lang, book, ch, catalog, license) {
   const t = T[lang];
   const wpm = catalog.wpm.en;
   const idx = book.chapters.indexOf(ch);
@@ -592,7 +610,7 @@ function chapterPage(ctx, lang, book, ch, catalog) {
     next: next && { href: chapterUrl(lang, book, next.n), title: next.title },
     toc: book.chapters.map((c) => ({ key: String(c.n), num: String(c.n).padStart(2, '0'), title: c.title, href: chapterUrl(lang, book, c.n), current: c === ch })),
     kicker: `<a href="${bookUrl(lang, book)}">${esc(book.title)}</a><span>·</span><span>${esc(t.reader.chapterOf(ch.n, book.chapters.length))}</span>`,
-    html: ch.html, before,
+    html: ch.html, before: before + (book.source.credits ? gutenbergNotice(license, bookUrl(lang, book) + '#gutenberg-license') : ''),
     attribution: t.reader.attribBook(book, lang),
   });
   const title = `${ch.title} · ${book.title} | BackComTrader`;
@@ -692,7 +710,7 @@ export default async function library(ctx) {
     pages.push(...homePages(ctx, M, O), ...tagPages(ctx, M, O), ...archivePages(ctx, M, O), booksPage(ctx, M, catalog), contactPage(ctx, M));
     for (const b of books) {
       pages.push(bookDetail(ctx, M, b, catalog, license));
-      for (const c of b.chapters) pages.push(chapterPage(ctx, lang, b, c, catalog));
+      for (const c of b.chapters) pages.push(chapterPage(ctx, lang, b, c, catalog, license));
     }
     // Articles: collections by topic, reading order newest -> oldest.
     const byCat = new Map();
