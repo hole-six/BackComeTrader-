@@ -292,17 +292,74 @@
   }
 
   // ---------- market hours ----------
+  // New York UTC offset in seconds (US DST: 2nd Sunday of March 02:00 EST → 1st Sunday of November 02:00 EDT)
+  function nyOffsetSec(sec) {
+    const y = new Date(sec * 1000).getUTCFullYear();
+    const dow1 = (m) => new Date(Date.UTC(y, m, 1)).getUTCDay();
+    const start = Date.UTC(y, 2, 1 + ((7 - dow1(2)) % 7) + 7, 7) / 1000;
+    const end = Date.UTC(y, 10, 1 + ((7 - dow1(10)) % 7), 6) / 1000;
+    return sec >= start && sec < end ? -14400 : -18000;
+  }
+  // local wall-clock parts of `sec` at a fixed or New York offset: {dow, mins, loc}
+  function localParts(sec, off) { const loc = sec + off; const d = new Date(loc * 1000); return { dow: d.getUTCDay(), mins: d.getUTCHours() * 60 + d.getUTCMinutes(), loc }; }
   function marketLive(kind, nowSec) {
-    const d = new Date(nowSec * 1000); const wd = d.getUTCDay(); const mins = d.getUTCHours() * 60 + d.getUTCMinutes();
     if (kind === 'crypto') return true;
     if (kind === 'macro' || kind === 'ratio' || kind === 'daily') return false;
-    if (kind === 'vn') { const ict = (mins + 420) % 1440; const day = new Date((nowSec + 25200) * 1000).getUTCDay(); return day >= 1 && day <= 5 && ((ict >= 525 && ict < 690) || (ict >= 780 && ict < 900)); }
-    if (kind === 'usstock') return wd >= 1 && wd <= 5 && mins >= 870 && mins < 1260;
-    // forex / metals / indices / CME: closed from Fri 22:00 UTC to Sun 22:00 UTC
-    if (wd === 6) return false;
-    if (wd === 5 && mins >= 1320) return false;
-    if (wd === 0 && mins < 1320) return false;
+    if (kind === 'vn') { const { dow, mins } = localParts(nowSec, 25200); return dow >= 1 && dow <= 5 && ((mins >= 525 && mins < 690) || (mins >= 780 && mins < 900)); }
+    const { dow, mins } = localParts(nowSec, nyOffsetSec(nowSec));
+    if (kind === 'usstock') return dow >= 1 && dow <= 5 && mins >= 570 && mins < 960; // 09:30–16:00 New York
+    // forex / metals / energy / indices / CME (fx, idx): the week runs Sun 17:00 → Fri 17:00 New York (DST-aware)
+    if (dow === 6) return false;
+    if (dow === 5 && mins >= 1020) return false;
+    if (dow === 0 && mins < 1020) return false;
     return true;
+  }
+
+  // ---------- trading sessions: TradingView-style bar boundaries per market ----------
+  // session: 'crypto' (UTC days, Binance/TV crypto) · 'fx'/'idx' (day rolls at 17:00 New York, TV FX/metals/CFD indices)
+  //          'usstock' (09:30 New York open, exchange date) · 'vn' (09:00 ICT open, exchange date)
+  // A daily bar is labelled with its trading date at 00:00 UTC (the FX day Tue 17:00 → Wed 17:00 NY is "Wed").
+  const SESSION_OPEN = { usstock: 570, vn: 540 }; // local open in minutes
+  function sessionOffset(session, t) { return session === 'vn' ? 25200 : session === 'crypto' || !session ? 0 : nyOffsetSec(t); }
+  /** Trading-date label (00:00 UTC of the trading date) of an intraday timestamp. */
+  function tradingDay(t, session) {
+    if (session === 'fx' || session === 'idx') return Math.floor((t + nyOffsetSec(t) + 25200) / 86400) * 86400; // +7 h: 17:00 NY → next day
+    return Math.floor((t + sessionOffset(session, t)) / 86400) * 86400;
+  }
+  /** Start (UTC seconds) of the trading session that `t` belongs to. */
+  function sessionStart(t, session) {
+    const day = tradingDay(t, session);
+    if (session === 'fx' || session === 'idx') { const s = day - 25200; return s - nyOffsetSec(s - 18000); } // previous day 17:00 NY
+    if (SESSION_OPEN[session] != null) { const s = day + SESSION_OPEN[session] * 60; return s - sessionOffset(session, s); }
+    return day;
+  }
+  /**
+   * Bucket start for `tf` under a market session. Intraday buckets are anchored to the session open (TV: US 4h bars start
+   * 09:30 and 13:30, FX 4h bars at 17:00 NY), daily+ buckets use the trading-date label. `labelled` = the input times are
+   * already daily labels (bars from a daily feed), so they are bucketed as dates.
+   */
+  function sessionBucket(t, tf, session, labelled) {
+    const u = tfUnit(tf);
+    if (!session || session === 'crypto' || (labelled && (u === 'd' || u === 'w' || u === 'M'))) return bucketStart(t, tf);
+    if (u === 'd' || u === 'w' || u === 'M') return bucketStart(tradingDay(t, session), tf);
+    const r = tfSecs(tf); const s0 = sessionStart(t, session);
+    if (r > 86400 || 86400 % r === 0 && (s0 % r) === 0) return bucketStart(t, tf); // grid already lines up with the open
+    return s0 + Math.floor((t - s0) / r) * r;
+  }
+  /** aggregate() with session-aware buckets (see sessionBucket). */
+  function aggregateSession(bars, tf, session, labelled) {
+    if (!session || session === 'crypto') return aggregate(bars, tf);
+    const out = [];
+    for (const b of bars) {
+      const t = sessionBucket(b.time, tf, session, labelled); const last = out[out.length - 1];
+      if (last && last.time === t) {
+        if (b.high > last.high) last.high = b.high;
+        if (b.low < last.low) last.low = b.low;
+        last.close = b.close; last.volume += b.volume || 0;
+      } else out.push({ time: t, open: b.open, high: b.high, low: b.low, close: b.close, volume: b.volume || 0 });
+    }
+    out.sort((a, b) => a.time - b.time);
+    return out;
   }
 
   // ---------- multi-pane layout templates ----------
@@ -453,6 +510,7 @@
     TFVIS_LIMITS, tfVisible, tfVisClean, pricePrecision, hudDecimals, fmtHud, fmtVol, fmtDur, fmtCountdown, countdownRemaining,
     pctChange, measure, bgLum, FIB_LEVELS, FIB_EXT_LEVELS, FIB_FAN_LEVELS, FIB_TIME, HARMONIC, harmonicLegValid, GANN_FAN, GANN_BOX, FLAG_COLORS,
     normalizeSymbol, classifySymbol, parseDeepLink, splitTokens, dedupeSyms, applyWatchlistShare, searchFilter, searchRank, marketLive,
+    nyOffsetSec, tradingDay, sessionStart, sessionBucket, aggregateSession,
     TEMPLATES, DEFAULT_CELL_SYMS, tplTree, tplCount, treeLeaves, atrLast, boxSize, renko, lineBreak, kagi, pnf, mtfTrend, dayPct,
   };
 });

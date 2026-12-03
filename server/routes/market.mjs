@@ -2,15 +2,24 @@
 //   GET /api/market/symbols                       catalog rows [id, name, exchange, category(, extra)]
 //   GET /api/market/bars?sym=VN:HPG&tf=5m&limit=1000[&to=<unix s>]   -> {sym, tf, bars:[{t,o,h,l,c,v}], note?}
 //   GET /api/market/quotes?syms=VN:HPG,US:AAPL    -> {<id>: {last, prev, chgPct, t}}
+//   GET /api/market/stream?syms=VN:HPG,FX:EURUSD  -> text/event-stream; each message is a JSON array of ticks
+//       {s, p, t, pc} (lib/market/stream.mjs: server polls only watched symbols, 1-3 s, while their market is open).
+//       Heartbeat comment every 20 s (nginx proxy_read_timeout is 60 s); X-Accel-Buffering: no; ≤ 4 streams per IP.
 // Symbols must match SYM_RE and be in the catalog, so no request parameter reaches an upstream URL unchecked.
 // Per-IP limit on top of the global /api limiter: 240 requests/min (a 16-pane layout polling every 20 s uses ~50).
 import { ok, fail, sendJson } from '../lib/http.mjs';
 import { Market, SYM_RE, TFS, UpstreamError } from '../lib/market/index.mjs';
+import { MarketStream } from '../lib/market/stream.mjs';
 
 const PER_MIN = 240;
+const STREAM_MAX_SYMS = 60;
+const STREAM_PER_IP = 4;
+const STREAM_TOTAL = 400;
 
 export function registerMarketRoutes(route, app) {
   const market = app.market || (app.market = new Market({ db: app.db, fetchImpl: app.fetchImpl, now: app.now, log: app.log }));
+  const stream = app.marketStream || (app.marketStream = new MarketStream(market, { now: app.now, log: app.log }));
+  const streamsByIp = new Map();
   const sweeper = setInterval(() => market.sweep(), 10 * 60_000);
   sweeper.unref?.();
 
@@ -52,6 +61,35 @@ export function registerMarketRoutes(route, app) {
       const hist = to && to < app.now() / 1000 - TFS[tf];
       sendJson(ctx.res, 200, { success: true, message: null, data }, { 'Cache-Control': hist ? 'public, max-age=3600' : 'public, max-age=10' });
     } catch (e) { upstreamFail(ctx, e); }
+  });
+
+  route('GET', '/api/market/stream', (ctx) => {
+    if (limited(ctx)) return;
+    const ids = [...new Set(String(ctx.url.searchParams.get('syms') || '').split(',').map((s) => s.trim()).filter(Boolean))];
+    if (!ids.length || ids.length > STREAM_MAX_SYMS) return fail(ctx.res, 400, 'bad_symbols');
+    if (ids.some((s) => !SYM_RE.test(s))) return fail(ctx.res, 400, 'bad_symbol');
+    const known = ids.filter((s) => market.symbol(s));
+    if (!known.length) return fail(ctx.res, 404, 'unknown_symbol');
+    const mine = streamsByIp.get(ctx.ip) || 0;
+    if (mine >= STREAM_PER_IP || stream.clients.size >= STREAM_TOTAL) return fail(ctx.res, 429, 'too_many_streams', null, { retry_after: 30 }, { 'Retry-After': '30' });
+    streamsByIp.set(ctx.ip, mine + 1);
+    const res = ctx.res;
+    res.writeHead(200, { 'Content-Type': 'text/event-stream; charset=utf-8', 'Cache-Control': 'no-store', 'X-Accel-Buffering': 'no', Connection: 'keep-alive' });
+    const NL2 = '\n\n';
+    res.write('retry: 3000' + NL2);
+    let done = false;
+    let unsub = null;
+    const hb = setInterval(() => { if (!done) res.write(': hb' + NL2); }, 20_000);
+    hb.unref?.();
+    const end = () => {
+      if (done) return; done = true;
+      clearInterval(hb); unsub?.();
+      const n = (streamsByIp.get(ctx.ip) || 1) - 1; if (n > 0) streamsByIp.set(ctx.ip, n); else streamsByIp.delete(ctx.ip);
+      try { res.end(); } catch { /* closed */ }
+    };
+    unsub = stream.subscribe(known, (ticks) => { if (!done) res.write('data: ' + JSON.stringify(ticks) + NL2); }, end); // end: server shutdown
+    ctx.req.on('close', end);
+    res.on('error', end);
   });
 
   route('GET', '/api/market/quotes', async (ctx) => {

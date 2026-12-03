@@ -316,6 +316,7 @@ export function createApp({ config, mailTransport = null, now = Date.now, fetchI
     app.bot?.stopPolling();
     app.jobs?.stop();
     app.hubdata?.stop();
+    app.marketStream?.close(); // ends open /api/market/stream responses so server.close() can finish
     limiter.close();
     await mailer.stop();
     await new Promise((r) => server.close(() => r()));

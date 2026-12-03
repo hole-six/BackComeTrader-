@@ -1,6 +1,7 @@
 // Chart symbol universe check (docs/OWNER-REQUESTS.md, "wider symbol universe"): the search finds Hyperliquid perps,
 // VN stocks (HOSE/HNX/UPCOM), US stocks, CME futures, forex and macro rows, and charts load bars through /api/market.
-// Usage (from devtools/): node verify-chart-market.cjs [--base=http://127.0.0.1:4391] [--shot=file.png]
+// Usage (from devtools/): node verify-chart-market.cjs [--base=http://127.0.0.1:4391] [--shot=file.png] [--fake-user]
+// --fake-user answers /api/auth/me with a dummy user in the test browser (local builds only: the chart is sign-in gated).
 // The live chart is sign-in only: point --base at a local build of src/pages/chart whose /api/market/* is proxied to the
 // live API (any static server + proxy), or at the live site with a signed-in profile.
 const { chromium } = require('playwright');
@@ -16,6 +17,7 @@ const rec = (name, ok, info = '') => { results.push({ name, ok: !!ok, info }); c
   const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
   await p.addInitScript(() => { try { localStorage.setItem('bc_disc_v1', String(Date.now())); } catch (e) { /* noop */ } }); // skip the disclaimer dialog
   p.on('pageerror', (e) => console.log('pageerror', e.message));
+  if (process.argv.includes('--fake-user')) await p.route('**/api/auth/me', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ success: true, message: null, data: { user: { id: 1, name: 'Test', email: 'test@example.com' } } }) }));
   await p.goto(`${BASE}/vi/tools/chart`, { waitUntil: 'load', timeout: 60000 });
   await p.waitForFunction(() => window.BCChart && window.BCChartData, null, { timeout: 30000 });
   await p.evaluate(() => BCChartData.loadUniverse());

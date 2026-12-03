@@ -23,6 +23,7 @@
     let TH = ctx.theme(cell().s);
     let SYM = DATA.resolve(cell().sym) || DATA.resolve('XAUUSD'), DP = 2;
     let bars = [], disp = [], calcB = [], mainSeries = null, markersApi = null, wm = null, hasMore = true, loadingMore = false, token = 0, unLive = null, lastShown = null, daily = null, crossY = null;
+    let tvBox = null; // TradingView widget overlay (toggleTv)
     let mainKind = '', lastIndAt = 0, indTimer = 0, destroyed = false, viewReady = false, viewT = 0, loadedId = '';
     const ind = new Map();
     const fmt = (p) => (p == null || isNaN(p) ? '—' : Number(p).toFixed(DP));
@@ -419,11 +420,12 @@
         <span class="ch-lact"><button type="button" class="leg-eye" data-la="eye" title="${esc(inst.visible === false ? T.show : T.hide)}">${ic('eye')}</button><button type="button" class="leg-gear" data-la="set" title="${esc(T.settings)}">${ic('gear')}</button><button type="button" class="leg-close" data-la="rm" title="${esc(T.remove)}">${ic('x')}</button></span></div>`;
     }
     function renderLegend() {
+      if (tvBox && tvBox.dataset.k !== SYM.id + '|' + tf()) { tvBox.dataset.k = SYM.id + '|' + tf(); if (!DATA.tvWidget(tvBox.firstChild, SYM.id, tf(), { dark: TH.dark !== false, lang: LANG })) { tvBox.remove(); tvBox = null; } } // follow symbol / TF changes
       const f = feed(); const s = cell().s; const many = ctx.tplCount() > 1;
       const srcLbl = SYM.provider === 'ratio' ? T.ratio : f.fallback ? f.label + ' — ' + T.proxy : f.srcLabel || DATA.providers[f.provider].label;
-      legendEl.innerHTML = `<div class="ch-lhead"><span class="ch-pdot"></span><button type="button" class="ch-lsym" data-la="sym">${esc(SYM.provider === 'ratio' ? SYM.short : SYM.disp || SYM.id)}</button><span class="ch-ldot">·</span><span class="ch-ltf">${esc(CORE.tfLabel(tf()))}</span><span class="ch-ldot">·</span><span class="ch-lsrc${f.fallback ? ' is-proxy' : ''}" title="${esc((f.note || {})[LANG] || '')}">${esc(srcLbl)}</span>
+      legendEl.innerHTML = `<div class="ch-lhead"><span class="ch-pdot"></span><button type="button" class="ch-lsym" data-la="sym">${esc(SYM.provider === 'ratio' ? SYM.short : SYM.disp || SYM.id)}</button><span class="ch-ldot">·</span><span class="ch-ltf">${esc(CORE.tfLabel(tf()))}</span><span class="ch-ldot">·</span><span class="ch-lsrc${f.fallback ? ' is-proxy' : ''}" title="${esc((f.note || {})[LANG] || '')}">${esc(srcLbl)}</span><span class="ch-llag" hidden></span>
         ${isNonTime() ? `<span class="ch-ltype">${esc(T['t_' + cell().type] || cell().type)}</span>` : ''}
-        <span class="ch-lhead-act">${many ? `<button type="button" data-la="max" title="${esc(T.maximize)}">${ic(ctx.S.maxed === i ? 'compress' : 'expand')}</button>` : ''}<button type="button" class="p2-gear" data-la="gear" title="${esc(T.chartSettings)}">${ic('gear')}</button></span></div>
+        <span class="ch-lhead-act">${DATA.tvSymbol && DATA.tvSymbol(SYM.id) ? `<button type="button" class="ch-ltv${tvBox ? ' is-on' : ''}" data-la="tv" title="${esc(LANG === 'en' ? 'View on TradingView (official widget)' : 'Xem bằng TradingView (widget chính thức)')}">TV</button>` : ''}${many ? `<button type="button" data-la="max" title="${esc(T.maximize)}">${ic(ctx.S.maxed === i ? 'compress' : 'expand')}</button>` : ''}<button type="button" class="p2-gear" data-la="gear" title="${esc(T.chartSettings)}">${ic('gear')}</button></span></div>
         <div class="ch-ohlc"></div>
         ${s.legend === false ? '' : cell().inds.filter((x) => ind.get(x.uid) && ind.get(x.uid).pane === 0).map(indRowHtml).join('')}${layers ? layers.legendHtml() : ''}`;
       paneLegEl.innerHTML = (s.legend === false ? '' : cell().inds.filter((x) => ind.get(x.uid) && ind.get(x.uid).pane > 0).map((x) => `<div class="ch-plg" data-pane="${ind.get(x.uid).pane}">${indRowHtml(x)}</div>`).join('')) + (layers ? layers.paneLegendHtml() : '');
@@ -473,6 +475,7 @@
       if (la === 'sym') return ctx.openSearch();
       if (la === 'gear') return ctx.openSettings(api);
       if (la === 'max') return ctx.toggleMax(i);
+      if (la === 'tv') return toggleTv();
       const uid = b.closest('[data-uid]').dataset.uid;
       if (la === 'eye') toggleIndicator(uid); else if (la === 'rm') { ctx.pushUndo(T.uRemoveInd); removeIndicator(uid); } else if (la === 'set') ctx.openIndSettings(api, uid);
     }
@@ -632,12 +635,36 @@
 
     // ---------- countdown ----------
     let paneSig = '';
+    // live-feed lag next to the source badge: source event → received (when the source stamps ticks), else the tick age
+    // "Xem bằng TradingView": the same symbol in TradingView's official Advanced Chart widget, over this pane (toggle)
+    function toggleTv(force) {
+      const on = force != null ? force : !tvBox;
+      if (!on) { if (tvBox) { tvBox.remove(); tvBox = null; } renderLegend(); return; }
+      tvBox = document.createElement('div'); tvBox.className = 'ch-tvw';
+      const x = document.createElement('button'); x.type = 'button'; x.className = 'ch-tvw-x'; x.textContent = '×'; x.title = LANG === 'en' ? 'Back to our chart' : 'Quay lại biểu đồ'; x.onclick = () => toggleTv(false);
+      const body = document.createElement('div'); body.className = 'ch-tvw-body';
+      tvBox.appendChild(body); tvBox.appendChild(x); el.appendChild(tvBox); tvBox.dataset.k = SYM.id + '|' + tf();
+      if (!DATA.tvWidget(body, SYM.id, tf(), { dark: TH.dark !== false, lang: LANG })) { tvBox.remove(); tvBox = null; }
+      renderLegend();
+    }
+    function lagTick() {
+      const el = legendEl.querySelector('.ch-llag'); if (!el) return;
+      const li = DATA.liveInfo && SYM.provider !== 'ratio' ? DATA.liveInfo(SYM.id) : null;
+      if (!li || li.age == null || li.age > 120000) { el.hidden = true; return; }
+      const ms = li.lag != null ? li.lag : li.age; const en = LANG === 'en';
+      const sx = (ms / 1000).toFixed(ms < 10000 ? 1 : 0) + ' s';
+      el.textContent = ms < 1000 ? ms + ' ms' : li.lag != null ? (en ? 'lag ~' : 'trễ ~') + sx : '· ' + sx; // tick age when the source has no event time
+      el.title = li.lag != null ? (en ? 'Source event → this screen (last tick ' : 'Từ sự kiện ở nguồn → màn hình này (tick cuối ') + Math.round(li.age / 1000) + ' s)' : (en ? 'Seconds since the last live tick' : 'Thời gian từ tick trực tiếp gần nhất');
+      el.classList.toggle('is-slow', ms >= 5000); el.hidden = false;
+    }
     function tick(nowSec) {
       const s = cell().s;
+      lagTick();
       const sig = chart.panes().map((q) => q.getHeight()).join(','); if (sig !== paneSig) { paneSig = sig; layoutPaneLegends(); if (layers && layers.onPaneResize) layers.onPaneResize(); }
       if (s.countdown === false || !disp.length || !mainSeries || isNonTime() || SYM.daily || SYM.provider === 'ratio' || !sessionLive(nowSec)) { cdEl.hidden = true; return; }
       const last = disp[disp.length - 1];
-      const left = PX && sessionKind() === 'fx' && tfSec() >= 86400 ? PX.fxCountdown(tfSec(), nowSec) : CORE.countdownRemaining(tf(), nowSec);
+      const ses = DATA.sessionOf ? DATA.sessionOf(SYM) : null; // FX 4h bars end on the 17:00 NY grid, US 4h on 09:30 NY
+      const left = PX && sessionKind() === 'fx' && tfSec() >= 86400 ? PX.fxCountdown(tfSec(), nowSec) : ses && CORE.sessionBucket && tfSec() > 3600 && tfSec() < 86400 ? Math.max(0, Math.round(CORE.sessionBucket(nowSec, tf(), ses) + tfSec() - nowSec)) : CORE.countdownRemaining(tf(), nowSec);
       const y = mainSeries.priceToCoordinate(last.close);
       const paneH = chart.panes()[0] ? chart.panes()[0].getHeight() : 0;
       if (y == null || y < 0 || y > paneH - 10 || (crossY != null && Math.abs(crossY - (y + 18)) < 14)) { cdEl.hidden = true; return; }

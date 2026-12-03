@@ -71,6 +71,8 @@ async function phaseBrowser() {
   const errs = [], turtle = [], rl = [];
   const newCtx = async (opts = {}) => {
     const ctx = await browser.newContext(Object.assign({ viewport: { width: 1440, height: 900 }, acceptDownloads: true, permissions: ['clipboard-read', 'clipboard-write'] }, opts));
+    // FAKE_USER=1: the chart is sign-in gated (site-auth.js); local builds answer /api/auth/me with a dummy user
+    if (process.env.FAKE_USER) await ctx.route('**/api/auth/me', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ success: true, message: null, data: { user: { id: 1, name: 'Test', email: 'test@example.com' } } }) }));
     await ctx.addInitScript(() => {
       try { if (!sessionStorage.getItem('pc-init')) { localStorage.clear(); sessionStorage.setItem('pc-init', '1'); } localStorage.setItem('bc_disc_v1', String(Date.now())); } catch (e) { /* noop */ }
       window.__notes = []; window.__beeps = 0;
@@ -140,7 +142,8 @@ async function phaseBrowser() {
     await p.click('[data-dd="tf"]');
     check('▾ menu grouped Minutes/Hours/Days/Weeks/Months with ★ pins', await p.evaluate(() => document.querySelectorAll('#ch-menu-tf .ch-mh').length === 5 && document.querySelectorAll('#ch-menu-tf [data-fav]').length >= 15));
     await p.fill('#ch-tf-n', '7'); await p.selectOption('#ch-tf-u', 'h'); await p.click('#ch-tf-add button[type=submit]'); await waitPane();
-    const r = await p.evaluate(() => ({ tf: BCChart.layout.tf, aligned: BCChart.bars.slice(-50).every((b) => b.time % 25200 === 0), fav: BCChart.state.favTfs.includes('7h'), custom: BCChart.state.customTfs.includes('7h') }));
+    // session symbols (XAUUSD) restart the 7h grid at 17:00 NY like TradingView; crypto stays on the UTC grid
+    const r = await p.evaluate(() => ({ tf: BCChart.layout.tf, aligned: BCChart.bars.slice(-50).every((b) => b.time === BCChartCore.sessionBucket(b.time, '7h', BCChartData.sessionOf(BCChart.pane.sym))), fav: BCChart.state.favTfs.includes('7h'), custom: BCChart.state.customTfs.includes('7h') }));
     check('custom TF "7h" added, pinned and aggregated from 1h bars on 7h buckets (C-TF-3/C-TF-7)', r.tf === '7h' && r.aligned && r.fav && r.custom, r);
     await p.keyboard.press('Escape');
     await p.keyboard.type('4h'); await p.keyboard.press('Enter'); await waitPane();

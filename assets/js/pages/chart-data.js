@@ -20,7 +20,11 @@
  *                Main dex: every perp listed by {"type":"meta"} (ids HL:<COIN>, delisted ones kept for history)
  *   market       our own relay /api/market/* (server/routes/market.mjs) — VN stocks/indices (VNDirect dchart, VPS
  *                fallback), US stocks/ETFs, CME futures, forex and macro series (Yahoo Finance chart API, server-side).
- *                Ids VN:<T>, US:<T>, FUT:<root>, FX:<pair>, M:<series>; bars are polled (no websocket).
+ *                Ids VN:<T>, US:<T>, FUT:<root>, FX:<pair>, M:<series>. Live: one shared Server-Sent Events stream
+ *                (/api/market/stream) carries the server's 1–3 s upstream polls; a slow REST poll reconciles OHLCV.
+ * TradingView parity (docs/research/chart-data/SYNC-AUDIT.md): Binance symbols are Binance SPOT (klines + trade stream),
+ * Hyperliquid symbols are perps (labelled so); FX / metals / CFD-index symbols follow the 17:00 New York day and drop
+ * weekend bars, stocks anchor intraday buckets to the exchange open (CORE.sessionBucket).
  */
 (function () {
   'use strict';
@@ -57,27 +61,33 @@
   const HL_NOTE = { vi: 'Giá hợp đồng vĩnh cửu Hyperliquid (xyz) — giá tham chiếu, có thể lệch nhẹ so với báo giá của sàn.',
     en: 'Hyperliquid (xyz) perpetual price — a reference quote that can differ slightly from your broker.' };
   const FX_NOTE = { vi: 'Tỷ giá forex qua máy chủ BackComTrader (nguồn công khai, có thể trễ vài giây đến vài phút).', en: 'Forex rate through the BackComTrader relay (public source, may lag by seconds to minutes).' };
+  const GOLD_NOTE = { vi: 'Giá gần giao ngay: hợp đồng vĩnh cửu Hyperliquid xyz:GOLD (bám giá oracle vàng giao ngay, cập nhật từng giao dịch). Thường lệch ±0,1% so với OANDA:XAUUSD; nến cuối tuần bị bỏ, nến ngày chốt 17:00 New York như TradingView.',
+    en: 'Near-spot price: Hyperliquid xyz:GOLD perpetual (tracks a spot-gold oracle, tick by tick). Usually within ±0.1% of OANDA:XAUUSD; weekend bars are dropped and daily bars roll at 17:00 New York like TradingView.' };
+  const HLS = { note: HL_NOTE, session: 'fx' }; // HL xyz perps quoted like TradingView CFDs: forex week, 17:00 NY day
+  const US_NOTE = { vi: 'Cổ phiếu Mỹ (dữ liệu sàn qua Yahoo, thời gian thực), phiên chính 09:30–16:00 New York như NASDAQ/NYSE trên TradingView.', en: 'US stock (exchange data via Yahoo, real-time), regular session 09:30–16:00 New York like NASDAQ/NYSE on TradingView.' };
+  const USS = (t, name) => C('US:' + t, name, 'stock', 'market', 'US:' + t, { dp: 2, note: US_NOTE, session: 'usstock', exch: 'US', disp: t });
+  const XYZS = (t, name) => C('XYZ:' + t, name + ' perp', 'stock', 'hyperliquid', 'xyz:' + t, { dp: 2, note: HL_NOTE, disp: t + '.P', short: t + '.P' });
   const SYMBOLS = [
-    C('XAUUSD', 'Gold / US Dollar', 'commodity', 'hyperliquid', 'xyz:GOLD', { dp: 2, vi: 'Vàng / Đô la Mỹ', note: HL_NOTE,
+    C('XAUUSD', 'Gold / US Dollar', 'commodity', 'hyperliquid', 'xyz:GOLD', { dp: 2, vi: 'Vàng / Đô la Mỹ', note: GOLD_NOTE, session: 'fx', proxy: true,
       fallback: { provider: 'binance', ref: 'PAXGUSDT', label: 'PAXG/USDT', note: { vi: 'Đang dùng PAXG/USDT (token vàng trên Binance) làm giá thay thế XAUUSD.', en: 'Using PAXG/USDT (gold token on Binance) as an XAUUSD proxy.' } } }),
-    C('XAGUSD', 'Silver / US Dollar', 'commodity', 'hyperliquid', 'xyz:SILVER', { dp: 3, vi: 'Bạc / Đô la Mỹ', note: HL_NOTE }),
-    C('WTI', 'WTI Crude Oil', 'commodity', 'hyperliquid', 'xyz:CL', { dp: 2, vi: 'Dầu thô WTI', note: HL_NOTE }),
-    C('BRENT', 'Brent Crude Oil', 'commodity', 'hyperliquid', 'xyz:BRENTOIL', { dp: 2, vi: 'Dầu Brent', note: HL_NOTE }),
-    C('COPPER', 'Copper', 'commodity', 'hyperliquid', 'xyz:COPPER', { dp: 4, vi: 'Đồng', note: HL_NOTE }),
-    C('NATGAS', 'Natural Gas', 'commodity', 'hyperliquid', 'xyz:NATGAS', { dp: 3, vi: 'Khí tự nhiên', note: HL_NOTE }),
-    C('EURUSD', 'Euro / US Dollar', 'forex', 'hyperliquid', 'xyz:EUR', { dp: 5, vi: 'Euro / Đô la Mỹ', note: HL_NOTE }),
-    C('GBPUSD', 'British Pound / US Dollar', 'forex', 'hyperliquid', 'xyz:GBP', { dp: 5, vi: 'Bảng Anh / Đô la Mỹ', note: HL_NOTE }),
-    C('USDJPY', 'US Dollar / Japanese Yen', 'forex', 'hyperliquid', 'xyz:JPY', { dp: 3, vi: 'Đô la Mỹ / Yên Nhật', note: HL_NOTE }),
+    C('XAGUSD', 'Silver / US Dollar', 'commodity', 'hyperliquid', 'xyz:SILVER', { dp: 3, vi: 'Bạc / Đô la Mỹ', note: HL_NOTE, session: 'fx', proxy: true }),
+    C('WTI', 'WTI Crude Oil', 'commodity', 'hyperliquid', 'xyz:CL', { dp: 2, vi: 'Dầu thô WTI', ...HLS }),
+    C('BRENT', 'Brent Crude Oil', 'commodity', 'hyperliquid', 'xyz:BRENTOIL', { dp: 2, vi: 'Dầu Brent', ...HLS }),
+    C('COPPER', 'Copper', 'commodity', 'hyperliquid', 'xyz:COPPER', { dp: 4, vi: 'Đồng', ...HLS }),
+    C('NATGAS', 'Natural Gas', 'commodity', 'hyperliquid', 'xyz:NATGAS', { dp: 3, vi: 'Khí tự nhiên', ...HLS }),
+    C('EURUSD', 'Euro / US Dollar', 'forex', 'hyperliquid', 'xyz:EUR', { dp: 5, vi: 'Euro / Đô la Mỹ', ...HLS }),
+    C('GBPUSD', 'British Pound / US Dollar', 'forex', 'hyperliquid', 'xyz:GBP', { dp: 5, vi: 'Bảng Anh / Đô la Mỹ', ...HLS }),
+    C('USDJPY', 'US Dollar / Japanese Yen', 'forex', 'hyperliquid', 'xyz:JPY', { dp: 3, vi: 'Đô la Mỹ / Yên Nhật', ...HLS }),
     // formerly ECB daily reference rates; now intraday through the relay (same ids, so saved layouts keep working)
     C('AUDUSD', 'Australian Dollar / US Dollar', 'forex', 'market', 'FX:AUDUSD', { dp: 5, vi: 'Đô la Úc / Đô la Mỹ', note: FX_NOTE, session: 'fx', exch: 'FX' }),
     C('USDCAD', 'US Dollar / Canadian Dollar', 'forex', 'market', 'FX:USDCAD', { dp: 5, vi: 'Đô la Mỹ / Đô la Canada', note: FX_NOTE, session: 'fx', exch: 'FX' }),
     C('USDCHF', 'US Dollar / Swiss Franc', 'forex', 'market', 'FX:USDCHF', { dp: 5, vi: 'Đô la Mỹ / Franc Thụy Sĩ', note: FX_NOTE, session: 'fx', exch: 'FX' }),
     C('NZDUSD', 'New Zealand Dollar / US Dollar', 'forex', 'market', 'FX:NZDUSD', { dp: 5, vi: 'Đô la New Zealand / Đô la Mỹ', note: FX_NOTE, session: 'fx', exch: 'FX' }),
     C('EURJPY', 'Euro / Japanese Yen', 'forex', 'market', 'FX:EURJPY', { dp: 3, vi: 'Euro / Yên Nhật', note: FX_NOTE, session: 'fx', exch: 'FX' }),
-    C('US500', 'S&P 500 Index', 'index', 'hyperliquid', 'xyz:SP500', { dp: 1, vi: 'Chỉ số S&P 500', note: HL_NOTE }),
-    C('NAS100', 'Nasdaq-100 Index', 'index', 'hyperliquid', 'xyz:XYZ100', { dp: 1, vi: 'Chỉ số Nasdaq-100', note: HL_NOTE }),
-    C('JP225', 'Nikkei 225 Index', 'index', 'hyperliquid', 'xyz:JP225', { dp: 0, vi: 'Chỉ số Nikkei 225', note: HL_NOTE }),
-    C('KR200', 'KOSPI 200 Index', 'index', 'hyperliquid', 'xyz:KR200', { dp: 2, vi: 'Chỉ số KOSPI 200', note: HL_NOTE }),
+    C('US500', 'S&P 500 Index', 'index', 'hyperliquid', 'xyz:SP500', { dp: 1, vi: 'Chỉ số S&P 500', ...HLS }),
+    C('NAS100', 'Nasdaq-100 Index', 'index', 'hyperliquid', 'xyz:XYZ100', { dp: 1, vi: 'Chỉ số Nasdaq-100', ...HLS }),
+    C('JP225', 'Nikkei 225 Index', 'index', 'hyperliquid', 'xyz:JP225', { dp: 0, vi: 'Chỉ số Nikkei 225', ...HLS }),
+    C('KR200', 'KOSPI 200 Index', 'index', 'hyperliquid', 'xyz:KR200', { dp: 2, vi: 'Chỉ số KOSPI 200', ...HLS }),
     C('BTCUSDT', 'Bitcoin / Tether', 'crypto', 'binance', 'BTCUSDT', { short: 'BTC' }),
     C('ETHUSDT', 'Ethereum / Tether', 'crypto', 'binance', 'ETHUSDT', { short: 'ETH' }),
     C('BNBUSDT', 'BNB / Tether', 'crypto', 'binance', 'BNBUSDT', { short: 'BNB' }),
@@ -93,13 +103,9 @@
     C('LTCUSDT', 'Litecoin / Tether', 'crypto', 'binance', 'LTCUSDT', { short: 'LTC' }),
     C('DOTUSDT', 'Polkadot / Tether', 'crypto', 'binance', 'DOTUSDT', { short: 'DOT' }),
     C('PAXGUSDT', 'PAX Gold / Tether', 'crypto', 'binance', 'PAXGUSDT', { short: 'PAXG', vi: 'PAX Gold (token vàng) / Tether' }),
-    C('AAPL', 'Apple Inc.', 'stock', 'hyperliquid', 'xyz:AAPL', { dp: 2, note: HL_NOTE }),
-    C('NVDA', 'NVIDIA Corp.', 'stock', 'hyperliquid', 'xyz:NVDA', { dp: 2, note: HL_NOTE }),
-    C('TSLA', 'Tesla Inc.', 'stock', 'hyperliquid', 'xyz:TSLA', { dp: 2, note: HL_NOTE }),
-    C('MSFT', 'Microsoft Corp.', 'stock', 'hyperliquid', 'xyz:MSFT', { dp: 2, note: HL_NOTE }),
-    C('AMZN', 'Amazon.com Inc.', 'stock', 'hyperliquid', 'xyz:AMZN', { dp: 2, note: HL_NOTE }),
-    C('GOOGL', 'Alphabet Inc.', 'stock', 'hyperliquid', 'xyz:GOOGL', { dp: 2, note: HL_NOTE }),
-    C('META', 'Meta Platforms Inc.', 'stock', 'hyperliquid', 'xyz:META', { dp: 2, note: HL_NOTE }),
+    // bare US tickers chart the exchange (NASDAQ:AAPL on TradingView); the 24/7 Hyperliquid perps stay as AAPL.P (XYZ:AAPL)
+    ...[['AAPL', 'Apple Inc.'], ['NVDA', 'NVIDIA Corp.'], ['TSLA', 'Tesla Inc.'], ['MSFT', 'Microsoft Corp.'], ['AMZN', 'Amazon.com Inc.'], ['GOOGL', 'Alphabet Inc.'], ['META', 'Meta Platforms Inc.']]
+      .flatMap(([t, n]) => [USS(t, n), XYZS(t, n)]),
   ];
   const SYM_BY_ID = Object.fromEntries(SYMBOLS.map((s) => [s.id, s]));
   // src = source chip (HL, BN, VN, US, CME, FX, MACRO); exch = the tag shown on search rows (HL, BN, HOSE, HNX, UPCOM, US…)
@@ -114,6 +120,7 @@
   // bare ticker -> ids of prefixed symbols with that display ticker (HPG -> VN:HPG), in load order
   const BY_DISP = {};
   const dispOf = (s) => (s ? s.disp || s.id : '');
+  SYMBOLS.forEach((s) => { if (s.disp) (BY_DISP[s.disp.toUpperCase()] = BY_DISP[s.disp.toUpperCase()] || []).push(s.id); }); // AAPL.P -> XYZ:AAPL
   const RATIO = {};
   function ratioSym(a, b) {
     const A = resolve(a), B = resolve(b); if (!A || !B || A.id === B.id || A.provider === 'ratio' || B.provider === 'ratio') return null;
@@ -147,8 +154,12 @@
     FX: FX_NOTE,
     MACRO: { vi: 'Chuỗi vĩ mô / chỉ số qua máy chủ BackComTrader (nguồn công khai), có thể trễ.', en: 'Macro series / index through the BackComTrader relay (public source), may be delayed.' },
   };
-  const ALIASES = { GOLD: 'XAUUSD', XAU: 'XAUUSD', SILVER: 'XAGUSD', XAG: 'XAGUSD', SPX: 'US500', SP500: 'US500', NDX: 'NAS100',
-    NASDAQ: 'NAS100', USOIL: 'WTI', UKOIL: 'BRENT', NIKKEI: 'JP225', VANG: 'XAUUSD', BAC: 'XAGUSD' };
+  // TradingView-style names; a list = first id that is loaded (the relay catalog arrives after first paint).
+  // SPX / NDX / DJI are the cash indices (SP:SPX, NASDAQ:NDX, DJ:DJI on TradingView); US500 / NAS100 are the 24 h CFD-style perps.
+  const ALIASES = { GOLD: 'XAUUSD', XAU: 'XAUUSD', SILVER: 'XAGUSD', XAG: 'XAGUSD', SPX: ['M:SPX', 'US500'], SP500: 'US500', NDX: ['M:NDX', 'NAS100'],
+    NASDAQ: 'NAS100', USOIL: 'WTI', UKOIL: 'BRENT', NIKKEI: 'JP225', VANG: 'XAUUSD', BAC: 'XAGUSD', US30: ['M:DJI'], DJI: ['M:DJI'], DJIA: ['M:DJI'],
+    DXY: ['M:DXY'], AAPL: 'US:AAPL', NVDA: 'US:NVDA', TSLA: 'US:TSLA', MSFT: 'US:MSFT', AMZN: 'US:AMZN', GOOGL: 'US:GOOGL', META: 'US:META', VIX: ['M:VIX'], VNINDEX: ['VN:VNINDEX'], VN30F1: ['VN:VN30F1M'], 'VN30F1!': ['VN:VN30F1M'], NAS100USD: 'NAS100', SPX500: 'US500', XAUUSDT: 'XAUUSD' };
+  const alias = (u) => { const a = ALIASES[u]; if (!a) return null; for (const id of [].concat(a)) if (SYM_BY_ID[id]) return SYM_BY_ID[id]; return null; };
   function resolve(id) {
     if (!id) return null;
     if (typeof id === 'object' && id.id) return id;
@@ -170,7 +181,7 @@
     if (REF_TO_ID[raw.toUpperCase()]) return SYM_BY_ID[REF_TO_ID[raw.toUpperCase()]];
     const u = raw.toUpperCase().replace(/[^A-Z0-9.]/g, '');
     if (SYM_BY_ID[u]) return SYM_BY_ID[u];
-    if (ALIASES[u]) return SYM_BY_ID[ALIASES[u]];
+    if (alias(u)) return alias(u);
     if (SYM_BY_ID[u + 'USDT']) return SYM_BY_ID[u + 'USDT'];
     if (BY_DISP[u]) return SYM_BY_ID[BY_DISP[u][0]];
     return null;
@@ -179,7 +190,7 @@
   // ranked search over the whole universe (BCChartCore.searchRank: exact ticker > prefix > contains > name), aliases included
   function search(q, cat, src) {
     const rows = SYMBOLS.map((s) => ({ sym: s.id, disp: s.disp || s.id, name: [s.name, s.vi].filter(Boolean).join(' '), cat: s.cat, src: s.src, exchange: s.exch,
-      alt: [s.short, s.ref].concat(Object.keys(ALIASES).filter((a) => ALIASES[a] === s.id)).filter(Boolean).join(' '), s }));
+      alt: [s.short, s.ref].concat(Object.keys(ALIASES).filter((a) => [].concat(ALIASES[a]).includes(s.id))).filter(Boolean).join(' '), s }));
     const core = window.BCChartCore;
     if (core && core.searchRank) return core.searchRank(rows, q, cat || 'all', src || 'all').map((r) => r.s);
     const f = fold(q).trim();
@@ -219,6 +230,10 @@
     if (sec === 604800) return Math.floor((t - 345600) / 604800) * 604800 + 345600; // weeks start Monday 00:00 UTC
     return Math.floor(t / sec) * sec;
   }
+  // ---------- live-tick telemetry: when the last tick for a feed arrived and, when the source stamps its events, the lag ----------
+  // LIVE[provider:ref] = { at: receive ms, src: source event ms | 0, lag: at - src | null }. The legend reads it (liveInfo).
+  const LIVE = {};
+  function noteTick(key, srcMs) { const at = Date.now(); const o = LIVE[key] || (LIVE[key] = {}); o.at = at; o.src = srcMs || 0; o.lag = srcMs ? Math.max(0, at - srcMs) : null; }
   function aggregate(bars, sec) {
     const out = [];
     for (const b of bars) {
@@ -308,7 +323,7 @@
     batchSub: (keys) => ({ method: 'SUBSCRIBE', params: keys, id: bnId++ }),
     batchUnsub: (keys) => ({ method: 'UNSUBSCRIBE', params: keys, id: bnId++ }),
     route: (m) => {
-      if (m.e === 'kline') return { key: m.s.toLowerCase() + '@kline_' + m.k.i, data: m.k };
+      if (m.e === 'kline') { m.k.E = m.E; return { key: m.s.toLowerCase() + '@kline_' + m.k.i, data: m.k }; }
       if (m.e === '24hrMiniTicker') return { key: m.s.toLowerCase() + '@miniTicker', data: m };
       if (m.e === 'aggTrade') return { key: m.s.toLowerCase() + '@aggTrade', data: m };
       return null;
@@ -331,9 +346,26 @@
       }
       return out;
     },
+    // Spot kline pushes arrive every ~1-2 s; the aggTrade stream is tick-by-tick, so trades between two kline pushes move
+    // the forming candle at once (close/high/low, volume) and open the next candle on the first trade after the boundary.
+    // Every kline push then resets the bar to Binance's own values, so closed candles always equal the REST klines.
     stream(ref, iv, onBar) {
-      return bnHub.add(ref.toLowerCase() + '@kline_' + iv, null, (k) =>
-        onBar({ time: k.t / 1000, open: +k.o, high: +k.h, low: +k.l, close: +k.c, volume: +k.v }));
+      const key = 'binance:' + ref, sec = TF_BY_ID[iv] ? TF_BY_ID[iv].sec : 0, fixed = sec && sec <= 86400;
+      let cur = null, closeT = 0;
+      const offK = bnHub.add(ref.toLowerCase() + '@kline_' + iv, null, (k) => {
+        noteTick(key, k.E);
+        if (cur && k.t / 1000 < cur.time) return; // a late push for a bar the trades already closed
+        cur = { time: k.t / 1000, open: +k.o, high: +k.h, low: +k.l, close: +k.c, volume: +k.v }; closeT = k.T / 1000;
+        onBar(Object.assign({}, cur));
+      });
+      const offT = bnHub.add(ref.toLowerCase() + '@aggTrade', null, (m) => {
+        if (!cur) return;
+        const p = +m.p, q = +m.q, ts = m.T / 1000; noteTick(key, m.T);
+        if (ts > closeT) { if (!fixed) return; const t = Math.floor(ts / sec) * sec; cur = { time: t, open: p, high: p, low: p, close: p, volume: q }; closeT = t + sec - 0.001; }
+        else if (ts >= cur.time) { cur.close = p; if (p > cur.high) cur.high = p; if (p < cur.low) cur.low = p; cur.volume += q; } else return;
+        onBar(Object.assign({}, cur));
+      });
+      return () => { offK(); offT(); };
     },
     async quotes(refs) {
       const rows = await getJSON(BN_REST.map((b) => b + '/ticker/24hr?symbols=' + encodeURIComponent(JSON.stringify(refs))));
@@ -357,6 +389,7 @@
     route: (m) => {
       if (m.channel === 'candle') return { key: 'candle:' + m.data.s + ':' + m.data.i, data: m.data };
       if (m.channel === 'allMids') return { key: 'mids:' + (m.data.dex || ''), data: m.data.mids };
+      if (m.channel === 'trades' && m.data && m.data.length) return { key: 'trades:' + m.data[0].coin, data: m.data };
       return null;
     },
     ping: { method: 'ping' }, rate: 20,
@@ -386,8 +419,29 @@
       const rows = await hlPost({ type: 'candleSnapshot', req: { coin: ref, interval: iv, startTime: Math.max(0, start), endTime: end } });
       return (rows || []).map(hlBar);
     },
+    // candle pushes carry Hyperliquid's own OHLCV; the trades channel moves the forming candle's price on every fill in
+    // between (and opens the next candle on the first fill after the boundary). Volume stays the candle push's value.
     stream(ref, iv, onBar) {
-      return hlHub.add('candle:' + ref + ':' + iv, { type: 'candle', coin: ref, interval: iv }, (c) => onBar(hlBar(c)));
+      const key = 'hyperliquid:' + ref, sec = TF_BY_ID[iv] ? TF_BY_ID[iv].sec : 0, fixed = sec && sec <= 86400;
+      let cur = null, snap = true;
+      const offC = hlHub.add('candle:' + ref + ':' + iv, { type: 'candle', coin: ref, interval: iv }, (c) => {
+        const b = hlBar(c); if (cur && b.time < cur.time) return;
+        if (!LIVE[key] || !LIVE[key].src) noteTick(key, 0);
+        cur = b; onBar(Object.assign({}, b));
+      });
+      const offT = hlHub.add('trades:' + ref, { type: 'trades', coin: ref }, (rows) => {
+        if (snap) { snap = false; return; } // the first message replays recent fills
+        if (!cur) return;
+        let moved = false;
+        for (const t of rows) {
+          const p = +t.px, ts = t.time / 1000; noteTick(key, t.time);
+          if (ts >= cur.time + sec) { if (!fixed) continue; const bt = Math.floor(ts / sec) * sec; cur = { time: bt, open: p, high: p, low: p, close: p, volume: 0 }; }
+          else if (ts >= cur.time) { cur.close = p; if (p > cur.high) cur.high = p; if (p < cur.low) cur.low = p; } else continue;
+          moved = true;
+        }
+        if (moved) onBar(Object.assign({}, cur));
+      });
+      return () => { offC(); offT(); };
     },
     async quotes(refs) {
       const out = {};
@@ -447,19 +501,31 @@
       const d = await mktGet(q);
       return (d.bars || []).map(mktBar);
     },
-    // live candle: poll the latest bars every 20 s intraday (60 s for D+) while the market is open and the tab visible
+    // Live candle: every price the server pushes over SSE (its 1–3 s upstream poll) moves the forming candle in place
+    // (close/high/low; a new bucket opens a new candle), and a REST poll of the latest bars reconciles OHLCV with the source:
+    // every 60 s while the stream is up, every 20 s (60 s for D) when it is not. Market closed / tab hidden: nothing runs.
     stream(ref, iv, onBar) {
-      let stop = false, timer = 0;
-      const every = iv === '1d' ? 60000 : 20000;
+      let stop = false, timer = 0, cur = null;
+      const sym = mktSym(ref), ses = sym && sym.session && sym.session !== 'idx' ? sym.session : null;
+      const bucket = (t) => (CORE && CORE.sessionBucket ? CORE.sessionBucket(t, iv, ses, false) : Math.floor(t / 60) * 60);
+      const emit = (b) => { if (!cur || b.time >= cur.time) cur = Object.assign({}, b); onBar(b); };
       const tick = async () => {
         if (stop) return;
         if (!document.hidden && mktLive(ref)) {
-          try { const d = await mktGet('/bars?sym=' + encodeURIComponent(ref) + '&tf=' + iv + '&limit=3', 1); if (!stop) (d.bars || []).map(mktBar).forEach(onBar); } catch (e) { /* next tick */ }
+          try { const d = await mktGet('/bars?sym=' + encodeURIComponent(ref) + '&tf=' + iv + '&limit=3', 1); if (!stop) (d.bars || []).map(mktBar).forEach(emit); } catch (e) { /* next tick */ }
         }
-        if (!stop) timer = setTimeout(tick, every);
+        if (!stop) timer = setTimeout(tick, SSE.ok ? 60000 : iv === '1d' ? 60000 : 20000);
       };
-      timer = setTimeout(tick, every);
-      return () => { stop = true; clearTimeout(timer); };
+      timer = setTimeout(tick, 1500); // first reconcile soon after the history load, so ticks have a bar to move
+      const off = sseAdd(ref, (k) => {
+        if (stop || !cur || !(k.p > 0)) return;
+        const t = bucket(k.t);
+        if (t < cur.time) return;
+        if (t > cur.time) { if (sym && CORE && !sym.daily && !CORE.marketLive(sym.session || 'fx', k.t)) return; cur = { time: t, open: k.p, high: k.p, low: k.p, close: k.p, volume: 0 }; }
+        else { cur.close = k.p; if (k.p > cur.high) cur.high = k.p; if (k.p < cur.low) cur.low = k.p; }
+        onBar(Object.assign({}, cur));
+      });
+      return () => { stop = true; clearTimeout(timer); off(); };
     },
     // daily-bar snapshot; answers younger than 20 s are reused (chart.js refreshes quotes every 9 s)
     async quotes(refs) {
@@ -471,19 +537,56 @@
       }
       return out;
     },
-    // one shared 30 s poller for every quote subscriber (watchlist, panes, header)
+    // quotes ride the same SSE stream (last price + change vs the previous session close); a shared 30 s poller covers
+    // symbols the stream does not carry (over its symbol cap, or the stream is down)
     streamQuotes(refs, onQuote) {
       const subs = refs.map((r) => { const set = QSUBS.get(r) || new Set(); QSUBS.set(r, set); set.add(onQuote); return [r, set]; });
+      const offs = refs.map((r) => sseAdd(r, (k) => { if (k.p > 0) onQuote(r, { last: k.p, prev: k.pc, chgPct: k.pc ? (k.p - k.pc) / k.pc * 100 : undefined }); }, true));
       if (!qTimer) qTimer = setTimeout(qTick, 30000);
-      return () => subs.forEach(([r, set]) => { set.delete(onQuote); if (!set.size) QSUBS.delete(r); });
+      return () => { offs.forEach((f) => f()); subs.forEach(([r, set]) => { set.delete(onQuote); if (!set.size) QSUBS.delete(r); }); };
     },
   };
+  // ---------- one shared Server-Sent Events stream for every watched relay symbol (/api/market/stream?syms=…) ----------
+  // Messages are JSON arrays of ticks {s: id, p: last, t: source time (s), pc: previous close}. The set of symbols is the
+  // union of live candles (first) and quotes, capped at SSE_MAX; it reconnects (debounced) when the set changes.
+  const SSE_MAX = 60;
+  const SSE = { es: null, key: '', subs: new Map(), t: 0, ok: false, paused: false, set: new Set() }; // subs: ref -> {bars:Set, quotes:Set}
+  function sseAdd(ref, h, quote) {
+    if (typeof EventSource === 'undefined') return () => {};
+    let e = SSE.subs.get(ref); if (!e) { e = { bars: new Set(), quotes: new Set() }; SSE.subs.set(ref, e); }
+    (quote ? e.quotes : e.bars).add(h); sseSync();
+    return () => { (quote ? e.quotes : e.bars).delete(h); if (!e.bars.size && !e.quotes.size && SSE.subs.get(ref) === e) SSE.subs.delete(ref); sseSync(); };
+  }
+  function sseSync() { clearTimeout(SSE.t); SSE.t = setTimeout(sseOpen, 250); }
+  function sseOpen() {
+    const all = [...SSE.subs.entries()].sort((a, b) => (b[1].bars.size ? 1 : 0) - (a[1].bars.size ? 1 : 0)).map((x) => x[0]);
+    const want = SSE.paused || (typeof document !== 'undefined' && document.hidden) ? [] : all.slice(0, SSE_MAX);
+    const key = want.slice().sort().join(',');
+    if (key === SSE.key && (SSE.es || !key)) return;
+    if (SSE.es) { SSE.es.close(); SSE.es = null; SSE.ok = false; }
+    SSE.key = key; SSE.set = new Set(want);
+    if (!key) return;
+    const es = SSE.es = new EventSource(MKT_API + '/stream?syms=' + want.map(encodeURIComponent).join(','));
+    es.onopen = () => { SSE.ok = true; };
+    es.onerror = () => { SSE.ok = false; }; // EventSource retries by itself (server sends retry: 3000)
+    es.onmessage = (ev) => {
+      let arr; try { arr = JSON.parse(ev.data); } catch (er) { return; }
+      SSE.ok = true;
+      for (const k of [].concat(arr)) {
+        const e = SSE.subs.get(k.s); if (!e) continue;
+        noteTick('market:' + k.s, k.t ? k.t * 1000 : 0);
+        e.bars.forEach((h) => { try { h(k); } catch (er) { console.error(er); } });
+        e.quotes.forEach((h) => { try { h(k); } catch (er) { console.error(er); } });
+      }
+    };
+  }
+  HUBS.push({ url: MKT_API + '/stream', pause() { SSE.paused = true; sseOpen(); }, resume() { SSE.paused = false; sseOpen(); }, get open() { return SSE.ok; }, get size() { return SSE.set.size; } });
   const QCACHE = new Map(); // ref -> {at, q}
   const QSUBS = new Map(); // ref -> Set(onQuote)
   let qTimer = 0;
   async function qTick() {
     qTimer = 0;
-    const live = [...QSUBS.keys()].filter(mktLive);
+    const live = [...QSUBS.keys()].filter((r) => mktLive(r) && !(SSE.ok && SSE.set.has(r)));
     if (!document.hidden && live.length) {
       try { const q = await market.quotes(live); for (const r of live) if (q[r]) (QSUBS.get(r) || []).forEach((h) => { try { h(r, q[r]); } catch (e) { console.error(e); } }); } catch (e) { /* next tick */ }
     }
@@ -589,10 +692,37 @@
   // ---------- public API ----------
   // A "feed" is the provider actually used for a symbol (primary, or fallback after a failure).
   const feedState = {}; // symId -> 'fallback'
+  // Source + delay badge, the way TradingView names the exchange and its delay. delay: 0 real-time, n = minutes late
+  // (measured, SYNC-AUDIT.md), -1 near real-time (seconds), null = the source does not say.
+  const EN = typeof document !== 'undefined' && /^en/i.test((document.documentElement && document.documentElement.lang) || '');
+  const DELAY_TXT = (d) => (d === 0 ? (EN ? 'real-time' : 'trực tiếp') : d === -1 ? (EN ? 'near real-time' : 'gần trực tiếp') : d > 0 ? (EN ? 'delayed ' + d + ' min' : 'trễ ' + d + ' phút') : (EN ? 'may be delayed' : 'có thể trễ'));
+  function sourceOf(sym, provider) {
+    if (provider === 'binance') return { name: 'Binance', delay: 0 };
+    if (provider === 'hyperliquid') return { name: sym.proxy ? (EN ? 'Hyperliquid · spot proxy' : 'Hyperliquid · giá gần giao ngay') : 'Hyperliquid perp', delay: 0 };
+    if (provider === 'market') {
+      const src = sym.src, ses = sym.session;
+      if (src === 'VN') return { name: 'VNDirect', delay: 0 };
+      if (src === 'US') return { name: 'Yahoo', delay: 0 };
+      if (src === 'CME') return { name: 'Yahoo · ' + sym.exch, delay: 10 };
+      if (src === 'FX') return { name: 'Yahoo FX', delay: -1 };
+      if (sym.id === 'M:DXY') return { name: 'Yahoo · ICE', delay: 10 };
+      if (ses === 'usstock') return { name: 'Yahoo', delay: 0 };
+      return { name: 'Yahoo', delay: null };
+    }
+    return { name: (PROVIDERS[provider] || {}).label || provider, delay: null };
+  }
   function feedOf(sym) {
-    if (feedState[sym.id] === 'fallback' && sym.fallback) return Object.assign({ fallback: true }, sym.fallback);
-    // srcLabel: what the legend shows as the source (HOSE, US, COMEX, FX… for relay symbols; the provider name otherwise)
-    return { provider: sym.provider, ref: sym.ref, label: PROVIDERS[sym.provider].label + ' · ' + sym.ref, note: sym.note, srcLabel: sym.provider === 'market' ? sym.exch : PROVIDERS[sym.provider].label };
+    if (feedState[sym.id] === 'fallback' && sym.fallback) { const fb = Object.assign({ fallback: true }, sym.fallback); fb.srcLabel = fb.label; fb.delay = 0; return fb; }
+    // srcLabel: the legend badge "<source> · <delay>" (Binance · trực tiếp, Yahoo · COMEX · trễ 10 phút, VNDirect · trực tiếp …)
+    const so = sourceOf(sym, sym.provider);
+    return { provider: sym.provider, ref: sym.ref, label: PROVIDERS[sym.provider].label + ' · ' + sym.ref, note: sym.note, source: so.name, delay: so.delay,
+      srcLabel: sym.provider === 'ratio' ? PROVIDERS.ratio.label : so.name + ' · ' + DELAY_TXT(so.delay) };
+  }
+  /** Live-feed health for the legend: {age: ms since the last tick, lag: source→browser ms (when the source stamps ticks)}. */
+  function liveInfo(symId) {
+    const sym = resolve(symId); if (!sym) return null;
+    const f = feedOf(sym); const o = LIVE[f.provider + ':' + f.ref];
+    return o ? { age: Date.now() - o.at, lag: o.lag, delay: f.delay } : { age: null, lag: null, delay: f.delay };
   }
   function supports(sym, tf) {
     if (sym.provider === 'ratio') return sym.legs.every((l) => supports(resolve(l), tf));
@@ -601,9 +731,22 @@
   // custom timeframes (e.g. 7h, 90m, 2d) are aggregated from the largest native base that divides them (BCChartCore.calcBase)
   const CORE = window.BCChartCore;
   const tfSecOf = (tf) => (TF_BY_ID[tf] ? TF_BY_ID[tf].sec : CORE ? CORE.tfSecs(tf) : 0);
+  // Session alignment (TradingView parity): relay symbols get exchange-anchored buckets; Hyperliquid / Binance bars are on a
+  // UTC grid, so for a session symbol (XAUUSD, EURUSD, US500 … on HL) bars > 1 h are rebuilt from 1 h bars on the 17:00 New
+  // York day and closed-session (weekend) bars are dropped. 'idx' (world indices) keeps the UTC grid.
+  const UTC_NATIVE = { hyperliquid: 1, binance: 1 };
+  const sessionOf = (sym) => (sym && sym.provider !== 'ratio' && sym.session && sym.session !== 'crypto' && sym.session !== 'idx' ? sym.session : null);
   function plan(sym, tf) {
     const feed = feedOf(sym);
     const p = PROVIDERS[feed.provider];
+    const session = sessionOf(sym), filter = !!(session && UTC_NATIVE[feed.provider]);
+    if (filter && CORE && tfSecOf(tf) > 3600) {
+      const sec = tfSecOf(tf), u = CORE.tfUnit(tf), daily = u === 'd' || u === 'w' || u === 'M';
+      const base = daily ? '1h' : ['1h', '30m', '15m', '5m', '1m'].find((b) => typeof p.intervals[b] === 'string' && sec % tfSecOf(b) === 0);
+      if (!base) return null;
+      return { feed, p, iv: p.intervals[base], baseSec: tfSecOf(base), aggSec: sec, aggTf: tf, session, labelled: false, daily, filter };
+    }
+    const S = (o) => Object.assign(o, { session, labelled: o.baseSec >= 86400, filter });
     let iv = p.intervals[tf];
     if (!iv && CORE && CORE.isTf(tf)) {
       const ladder = [CORE.calcBase(tf).base, '1d', '4h', '1h', '15m', '5m', '1m'];
@@ -612,11 +755,29 @@
       iv = { base };
     }
     if (!iv) return null;
-    if (typeof iv === 'object') return { feed, p, iv: p.intervals[iv.base], baseSec: tfSecOf(iv.base), aggSec: tfSecOf(tf), aggTf: tf };
-    return { feed, p, iv, baseSec: tfSecOf(tf), aggSec: 0 };
+    if (typeof iv === 'object') return S({ feed, p, iv: p.intervals[iv.base], baseSec: tfSecOf(iv.base), aggSec: tfSecOf(tf), aggTf: tf });
+    return S({ feed, p, iv, baseSec: tfSecOf(tf), aggSec: 0 });
   }
-  const aggBy = (bars, pl) => (CORE && pl.aggTf ? CORE.aggregate(bars, pl.aggTf) : aggregate(bars, pl.aggSec));
-  const bucketBy = (t, pl) => (CORE && pl.aggTf ? CORE.bucketStart(t, pl.aggTf) : bucketStart(t, pl.aggSec));
+  const aggBy = (bars, pl) => (CORE && pl.aggTf ? (CORE.aggregateSession ? CORE.aggregateSession(bars, pl.aggTf, pl.session, pl.labelled) : CORE.aggregate(bars, pl.aggTf)) : aggregate(bars, pl.aggSec));
+  const bucketBy = (t, pl) => (CORE && pl.aggTf ? (CORE.sessionBucket ? CORE.sessionBucket(t, pl.aggTf, pl.session, pl.labelled) : CORE.bucketStart(t, pl.aggTf)) : bucketStart(t, pl.aggSec));
+  const openOnly = (bars, pl) => (pl.filter && CORE ? bars.filter((b) => CORE.marketLive(pl.session, b.time)) : bars);
+  // Session days for a UTC-grid feed: the 1 h bars the feed still serves (HL: last 5000) folded into 17:00 NY days, older
+  // days from the feed's own UTC daily bars (weekend days dropped). Returns day bars labelled with their trading date.
+  async function sessionDays(pl, ref, endSec, want) {
+    const raw = await pl.p.history(ref, pl.iv, { endSec, limit: Math.min(5000, want * 24 + 48), tfSec: 3600 });
+    let days = CORE.aggregateSession(openOnly(raw, pl), '1d', pl.session, false);
+    if (days.length > 1 && raw.length >= Math.min(5000, want * 24 + 48) - 2) days = days.slice(1); // the oldest day was cut by the page limit
+    if (days.length < want) {
+      const first = days.length ? days[0].time : endSec || Date.now() / 1000;
+      const iv = pl.p.intervals['1d'];
+      if (typeof iv === 'string') {
+        const older = (await pl.p.history(ref, iv, { endSec: first, limit: want - days.length, tfSec: 86400 }).catch(() => []))
+          .filter((b) => b.time < first && new Date(b.time * 1000).getUTCDay() % 6 !== 0);
+        days = older.concat(days);
+      }
+    }
+    return days;
+  }
 
   const BAD = {}; // symbol -> until (ms): history failed with 5xx after retries; memoised 5 min so we never storm an API
   const CACHE = new Map(); // key -> { at, p }
@@ -637,19 +798,22 @@
     if (!pl) throw new Error('Timeframe ' + tf + ' not available for ' + sym.id);
     const ratio = pl.aggSec ? Math.ceil(pl.aggSec / pl.baseSec) : 1;
     const req = { endSec: opt.endSec, limit: (opt.limit || 1000) * ratio, tfSec: pl.baseSec };
+    const dayWant = pl.daily ? Math.min(5000, (opt.limit || 1000) * Math.max(1, Math.round(pl.aggSec / 86400))) : 0;
+    const fetchRaw = (q) => (pl.daily ? sessionDays(pl, pl.feed.ref, q.endSec, dayWant) : pl.p.history(pl.feed.ref, pl.iv, q).then((b) => openOnly(b, pl)));
     let bars;
     try {
-      bars = await pl.p.history(pl.feed.ref, pl.iv, req);
+      bars = await fetchRaw(req);
       if (!bars.length && !opt.endSec) throw new Error('empty');
     } catch (e) {
       if (sym.fallback && !pl.feed.fallback && !opt.endSec) {
         feedState[sym.id] = 'fallback';
         pl = plan(sym, tf);
-        bars = await pl.p.history(pl.feed.ref, pl.iv, { endSec: opt.endSec, limit: req.limit, tfSec: pl.baseSec });
+        bars = await fetchRaw({ endSec: opt.endSec, limit: req.limit, tfSec: pl.baseSec });
       } else throw e;
     }
     bars.sort((a, b) => a.time - b.time);
-    if (pl.aggSec) bars = aggBy(bars, pl);
+    if (pl.daily) bars = pl.aggTf === '1d' ? bars : CORE.aggregateSession(bars, pl.aggTf, pl.session, true);
+    else if (pl.aggSec) bars = aggBy(bars, pl);
     // de-dup
     const out = [];
     for (const b of bars) { if (out.length && out[out.length - 1].time === b.time) out[out.length - 1] = b; else out.push(b); }
@@ -660,14 +824,16 @@
   function subscribeBars(symId, tf, onBar) {
     const sym = resolve(symId); const pl = sym && plan(sym, tf);
     if (!pl) return () => {};
-    if (!pl.aggSec) return pl.p.stream(pl.feed.ref, pl.iv, onBar);
+    const live = (b) => !pl.filter || !CORE || CORE.marketLive(pl.session, b.time); // no weekend ticks on session symbols
+    if (!pl.aggSec) return pl.p.stream(pl.feed.ref, pl.iv, (b) => { if (live(b)) onBar(b); });
     const parts = new Map(); let bucket = 0;
     // seed the current bucket with the base candles that closed before we subscribed
     pl.p.history(pl.feed.ref, pl.iv, { limit: Math.ceil(pl.aggSec / pl.baseSec) + 1, tfSec: pl.baseSec }).then((rows) => {
       const t = bucketBy(Date.now() / 1000, pl);
-      for (const b of rows) if (bucketBy(b.time, pl) === t && !parts.has(b.time)) { bucket = t; parts.set(b.time, b); }
+      for (const b of rows) if (live(b) && bucketBy(b.time, pl) === t && !parts.has(b.time)) { bucket = t; parts.set(b.time, b); }
     }).catch(() => {});
     return pl.p.stream(pl.feed.ref, pl.iv, (b) => {
+      if (!live(b)) return;
       const t = bucketBy(b.time, pl);
       if (t !== bucket) { parts.clear(); bucket = t; }
       parts.set(b.time, b);
@@ -792,6 +958,51 @@
   }
   function streamAggTrades(ref, onTrade) { return bnHub.add(ref.toLowerCase() + '@aggTrade', null, (m) => onTrade({ p: +m.p, q: +m.q, m: !!m.m, T: m.T, a: m.a })); }
 
+  // ---------- TradingView's official free widget ("Advanced Real-Time Chart", tradingview.com/widget-docs) ----------
+  // Opens the same symbol on TradingView's own data, inside their embed (iframe from s3.tradingview.com). Their terms ask
+  // to keep the attribution link, which tvWidget() always renders. tvSymbol() maps our ids to TradingView tickers.
+  const TV_FIXED = { XAUUSD: 'OANDA:XAUUSD', XAGUSD: 'OANDA:XAGUSD', EURUSD: 'FX:EURUSD', GBPUSD: 'FX:GBPUSD', USDJPY: 'FX:USDJPY',
+    WTI: 'TVC:USOIL', BRENT: 'TVC:UKOIL', COPPER: 'CAPITALCOM:COPPER', NATGAS: 'CAPITALCOM:NATURALGAS', US500: 'FOREXCOM:SPXUSD', NAS100: 'FOREXCOM:NSXUSD',
+    JP225: 'TVC:NI225', KR200: 'KRX:KOSPI200', 'M:DXY': 'TVC:DXY', 'M:VIX': 'TVC:VIX', 'M:US10Y': 'TVC:US10Y', 'M:US30Y': 'TVC:US30Y', 'M:US05Y': 'TVC:US05Y',
+    'M:US13W': 'TVC:US03MY', 'M:SPX': 'SP:SPX', 'M:NDX': 'NASDAQ:NDX', 'M:IXIC': 'NASDAQ:IXIC', 'M:DJI': 'DJ:DJI', 'M:RUT': 'TVC:RUT', 'M:SOX': 'NASDAQ:SOX',
+    'M:N225': 'TVC:NI225', 'M:HSI': 'TVC:HSI', 'M:SSEC': 'SSE:000001', 'M:KOSPI': 'TVC:KOSPI', 'M:TWII': 'TWSE:TAIEX', 'M:STI': 'TVC:STI', 'M:NIFTY': 'NSE:NIFTY',
+    'M:ASX200': 'ASX:XJO', 'M:DAX': 'XETR:DAX', 'M:FTSE': 'TVC:UKX', 'M:CAC40': 'EURONEXT:PX1', 'M:STOXX50': 'TVC:SX5E', 'VN:VNINDEX': 'HOSE:VNINDEX',
+    'VN:VN30': 'HOSE:VN30', 'VN:VN100': 'HOSE:VN100', 'VN:HNXINDEX': 'HNX:HNXINDEX', 'VN:HNX30': 'HNX:HNX30', 'VN:UPCOMINDEX': 'UPCOM:UPINDEX',
+    'VN:VN30F1M': 'HNX:VN30F1M', 'VN:VN30F2M': 'HNX:VN30F2M' };
+  const FX_MAJOR = /^(EUR|GBP|AUD|NZD|USD|CAD|CHF|JPY){2}$/;
+  function tvSymbol(symId) {
+    const s = resolve(symId); if (!s || s.provider === 'ratio') return null;
+    if (TV_FIXED[s.id]) return TV_FIXED[s.id];
+    const d = String(s.disp || s.id);
+    if (s.provider === 'binance') return 'BINANCE:' + s.ref;
+    if (s.provider === 'hyperliquid') return /^xyz:/i.test(s.ref) ? String(s.ref).slice(4).toUpperCase() : 'BINANCE:' + String(s.ref).toUpperCase() + 'USDT.P';
+    if (s.provider !== 'market') return null;
+    const src = s.src;
+    if (src === 'VN') return (/^(HOSE|HNX|UPCOM)$/.test(s.exch) ? s.exch : 'HOSE') + ':' + d;
+    if (src === 'US') return d.replace('.', '_');
+    if (src === 'CME') return ({ ICE: 'ICEUS', CBOT: 'CBOT', COMEX: 'COMEX', NYMEX: 'NYMEX' }[s.exch] || 'CME') + ':' + d + '1!';
+    if (src === 'FX') return (FX_MAJOR.test(d) ? 'FX:' : 'FX_IDC:') + d;
+    return d;
+  }
+  const TV_IV = { '1m': '1', '3m': '3', '5m': '5', '15m': '15', '30m': '30', '1h': '60', '2h': '120', '4h': '240', '1d': 'D', '1w': 'W', '1M': 'M' };
+  /** Render TradingView's Advanced Real-Time Chart widget into `box`; returns the TradingView ticker used (or null). */
+  function tvWidget(box, symId, tf, { dark = true, lang = 'vi' } = {}) {
+    const tv = tvSymbol(symId); if (!tv || !box) return null;
+    box.textContent = '';
+    const wrap = document.createElement('div'); wrap.className = 'tradingview-widget-container'; wrap.style.cssText = 'height:100%;width:100%';
+    const w = document.createElement('div'); w.className = 'tradingview-widget-container__widget'; w.style.cssText = 'height:calc(100% - 32px);width:100%';
+    const cp = document.createElement('div'); cp.className = 'tradingview-widget-copyright';
+    const a = document.createElement('a'); a.href = 'https://www.tradingview.com/'; a.rel = 'noopener nofollow'; a.target = '_blank';
+    a.textContent = lang === 'en' ? 'Track all markets on TradingView' : 'Theo dõi mọi thị trường trên TradingView';
+    cp.appendChild(a);
+    const sc = document.createElement('script'); sc.type = 'text/javascript'; sc.async = true;
+    sc.src = 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
+    sc.textContent = JSON.stringify({ autosize: true, symbol: tv, interval: TV_IV[tf] || (CORE && CORE.tfSecs(tf) >= 86400 ? 'D' : '60'), timezone: 'Etc/UTC',
+      theme: dark ? 'dark' : 'light', style: '1', locale: lang === 'en' ? 'en' : 'vi_VN', allow_symbol_change: true, calendar: false, support_host: 'https://www.tradingview.com' });
+    wrap.appendChild(w); wrap.appendChild(cp); wrap.appendChild(sc); box.appendChild(wrap);
+    return tv;
+  }
+
   function autoDp(price) {
     const a = Math.abs(price);
     if (a >= 1000) return 2; if (a >= 10) return 3; if (a >= 1) return 4; if (a >= 0.1) return 5; if (a >= 0.001) return 6; return 8;
@@ -800,6 +1011,6 @@
   window.BCChartData = {
     TF, TF_BY_ID, normTf, tfSecOf, SYMBOLS, resolve, search, getBars, subscribeBars, getQuotes, subscribeQuotes,
     feedOf, supports, registerProvider, providers: PROVIDERS, autoDp, aggregate, bucketStart, sleep, loadUniverse, pause, resume, SRC_TAG, hubs: HUBS,
-    flowRef, takerBars, aggTrades, streamAggTrades, feedSymbols,
+    flowRef, takerBars, aggTrades, streamAggTrades, feedSymbols, liveInfo, sessionOf, tvSymbol, tvWidget,
   };
 })();

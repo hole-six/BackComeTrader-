@@ -59,12 +59,16 @@ const MACRO = [
 const VN_INDICES = [['VNINDEX', 'VN-Index', 'VNINDEX'], ['VN30', 'VN30 Index', 'VN30'], ['VN100', 'VN100 Index', 'VN100'],
   ['HNXINDEX', 'HNX-Index', 'HNX'], ['HNX30', 'HNX30 Index', 'HNX30'], ['UPCOMINDEX', 'UPCoM-Index', 'UPCOM']];
 
+// VN index futures (HNX derivatives; VNDirect's generic front / next month codes, TradingView HNX:VN30F1!): [id, name, upstream]
+const VN_DERIV = [['VN30F1M', 'VN30 Index Futures (front month)', 'VN30F1M'], ['VN30F2M', 'VN30 Index Futures (next month)', 'VN30F2M']];
+
 const SRC_OF = { VN: 'VN', US: 'US', FUT: 'CME', FX: 'FX', M: 'MACRO' };
 
 export function buildCatalog(data = JSON.parse(readFileSync(new URL('./catalog.json', import.meta.url), 'utf8'))) {
   const list = [];
   const add = (pfx, disp, name, exch, cat, up, us, session, daily = false) => list.push({ id: `${pfx}:${disp}`, disp, name, exch, cat, src: SRC_OF[pfx], up, us, session, daily });
   for (const [id, name, us] of VN_INDICES) add('VN', id, name, 'VN', 'index', 'vn', us, 'vn');
+  for (const [id, name, us] of VN_DERIV) add('VN', id, name, 'HNX', 'index', 'vn', us, 'vn');
   for (const [code, name, exch, t] of data.vn || []) add('VN', code, name, exch, 'stock', 'vn', code, 'vn');
   for (const [sym, name, t] of data.us || []) add('US', sym, name, t === 'e' ? 'ETF' : 'US', 'stock', 'yahoo', sym.replace('.', '-'), 'usstock');
   for (const [root, name, exch, cat, f] of FUTURES) add('FUT', root, name + ' Futures', exch, cat, 'yahoo', root + '=F', 'fx', f === 'd');

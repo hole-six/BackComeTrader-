@@ -1,0 +1,97 @@
+{
+ "spark": {
+  "result": [
+   {
+    "symbol": "EURUSD=X",
+    "response": [
+     {
+      "meta": {
+       "symbol": "EURUSD=X",
+       "currency": "USD",
+       "exchangeName": "CCY",
+       "exchangeTimezoneName": "Europe/London",
+       "gmtoffset": 0,
+       "regularMarketTime": 1796296290,
+       "regularMarketPrice": 1.0839,
+       "chartPreviousClose": 1.0844,
+       "priceHint": 4
+      },
+      "timestamp": [
+       1796296290
+      ],
+      "indicators": {
+       "quote": [
+        {
+         "close": [
+          1.0839
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "symbol": "GC=F",
+    "response": [
+     {
+      "meta": {
+       "symbol": "GC=F",
+       "currency": "USD",
+       "exchangeName": "CMX",
+       "exchangeTimezoneName": "America/New_York",
+       "gmtoffset": -18000,
+       "regularMarketTime": 1796295706,
+       "regularMarketPrice": 3755.4,
+       "chartPreviousClose": 3679.5,
+       "priceHint": 2
+      },
+      "timestamp": [
+       1796295706
+      ],
+      "indicators": {
+       "quote": [
+        {
+         "close": [
+          3755.4
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "symbol": "AAPL",
+    "response": [
+     {
+      "meta": {
+       "symbol": "AAPL",
+       "currency": "USD",
+       "exchangeName": "NMS",
+       "exchangeTimezoneName": "America/New_York",
+       "gmtoffset": -18000,
+       "regularMarketTime": 1796245201,
+       "regularMarketPrice": 350.95,
+       "chartPreviousClose": 351.19,
+       "priceHint": 2
+      },
+      "timestamp": [
+       1796221800
+      ],
+      "indicators": {
+       "quote": [
+        {
+         "close": [
+          350.95
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "error": null
+ }
+}

@@ -7,7 +7,11 @@
 // Only symbols listed in the catalog are ever requested (see catalog.mjs), so no request parameter reaches an
 // upstream URL unchecked. Results are cached in memory and, for the slower-changing ones, in SQLite (market_cache),
 // with in-flight de-duplication and a small per-host concurrency cap.
+// Daily forex bars follow TradingView's FX day (17:00 New York roll): they are built from Yahoo's hourly bars (served for
+// ~2 years); older days fall back to Yahoo's own daily bars (London-midnight days). Futures / ICE dailies already follow the
+// exchange session (settlement close), stocks use the exchange date.
 import { buildCatalog, SYM_RE } from './catalog.mjs';
+import { fxDay, marketLive } from './session.mjs';
 
 export { SYM_RE };
 export const TFS = { '1m': 60, '5m': 300, '15m': 900, '30m': 1800, '1h': 3600, '1d': 86400 };
@@ -67,10 +71,17 @@ export class Market {
   }
 
   // ---------- cache ----------
-  async cached(key, ttlMs, persist, fn) {
+  // staleMs > 0: stale-while-revalidate — an entry up to staleMs past its expiry is answered at once (memory, ~1 ms)
+  // while one background request refreshes it, so a popular chart never waits for the upstream after its TTL ran out.
+  async cached(key, ttlMs, persist, fn, staleMs = 0) {
     const t = this.now();
     const m = this.mem.get(key);
     if (m && m.exp > t) { this.stats.memHit++; return m.data; }
+    if (m && staleMs && m.exp + staleMs > t) {
+      this.stats.staleHit = (this.stats.staleHit || 0) + 1;
+      if (!this.inflight.has(key)) this.cached(key, ttlMs, persist, fn).catch((e) => this.log.warn?.('[market] refresh', e.message));
+      return m.data;
+    }
     if (persist && this.qGet) {
       const row = this.qGet.get(key);
       if (row && row.exp > t) {
@@ -145,7 +156,10 @@ export class Market {
     // latest windows: 15 s intraday / 60 s daily, in memory; history pages: 6 h, in memory and on disk
     const key = `b|${id}|${tf}|${bucket}|${latest ? 'L' : end}`;
     const ttl = latest ? (tf === '1d' ? 60_000 : 15_000) : 6 * 3600_000;
-    const all = await this.cached(key, ttl, !latest, () => this.fetchBars(s, tf, bucket, end, nowS));
+    // latest windows of a first page (limit >= 100) may be served up to min(2 bars, 5 min) stale while refreshing: the
+    // chart's live poll / stream (limit 3) covers that span, so no bar is skipped. Small live polls always wait for fresh data.
+    const stale = latest && limit >= 100 ? Math.min(300_000, 2 * TFS[tf] * 1000) : 0;
+    const all = await this.cached(key, ttl, !latest, () => this.fetchBars(s, tf, bucket, end, nowS), stale);
     const bars = all.bars.filter((b) => b.t < end).slice(-limit);
     const out = { sym: id, tf, bars };
     if (all.note) out.note = all.note;
@@ -155,6 +169,7 @@ export class Market {
   async fetchBars(s, tf, n, end, nowS) {
     let { from, to } = this.window(s, tf, n, Math.min(end, nowS + 86400));
     if (s.up === 'vn') return { bars: await this.vnBars(s.us, tf, from, to) };
+    if (tf === '1d' && s.src === 'FX') return { bars: await this.fxDaily(s, from, to, nowS) };
     if (Y_BACK[tf]) {
       const floor = nowS - Y_BACK[tf];
       if (to <= floor) return { bars: [], note: 'intraday_history_limit' };
@@ -164,6 +179,34 @@ export class Market {
     const bars = await this.yahooBars(s.us, tf, from, to);
     if (!bars.length && tf !== '1d' && end > nowS) return { bars, note: 'intraday_unavailable' };
     return { bars };
+  }
+
+  /** FX daily bars on the 17:00 New York day (see the header). Hours older than two trading days are cached for 6 h. */
+  async fxDaily(s, from, to, nowS) {
+    const floor = nowS - Y_BACK['1h'];
+    let days = [];
+    if (to > floor) {
+      const f = Math.max(from - 86400, floor);
+      const pivot = fxDay(nowS) - 2 * 86400; // label of the oldest day that is still re-read live
+      let hours;
+      if (to > pivot && f < pivot - 86400) {
+        const older = await this.cached(`fxd|${s.id}|${Math.floor(f / 86400)}|${pivot}`, 6 * 3600_000, true,
+          async () => aggDays((await this.yahooBars(s.us, '1h', f, pivot)).filter((b) => fxDay(b.t) < pivot)));
+        const recent = aggDays((await this.yahooBars(s.us, '1h', pivot - 86400, to)).filter((b) => fxDay(b.t) >= pivot));
+        days = older.concat(recent);
+      } else {
+        hours = await this.yahooBars(s.us, '1h', f, to);
+        days = aggDays(hours);
+      }
+      if (days.length && f > floor) days = days.filter((d) => d.t > fxDay(f)); // first day was cut by the window
+      days = days.filter((d) => d.t < to);
+    }
+    if (from < (days.length ? days[0].t : to)) {
+      const first = days.length ? days[0].t : to;
+      const old = (await this.yahooBars(s.us, '1d', from, first)).filter((b) => b.t < first);
+      days = old.concat(days);
+    }
+    return days;
   }
 
   async vnBars(sym, tf, from, to) {
@@ -235,6 +278,17 @@ export class Market {
 
 // Yahoo sends float32 values (359.0499877929688): float32 carries ~7 significant digits, keep 7
 const px = (x) => +(+x).toPrecision(7);
+
+/** Hourly FX bars -> 17:00 New York trading days (Sun 17:00+ belongs to Monday; weekend quotes are dropped). */
+function aggDays(hours) {
+  const out = [];
+  for (const b of hours) {
+    if (!marketLive('fx', b.t)) continue; // stray weekend quotes (Fri 17:00 → Sun 17:00 NY)
+    const t = fxDay(b.t); const last = out[out.length - 1];
+    if (last && last.t === t) { last.h = Math.max(last.h, b.h); last.l = Math.min(last.l, b.l); last.c = b.c; last.v += b.v; } else out.push({ t, o: b.o, h: b.h, l: b.l, c: b.c, v: b.v });
+  }
+  return out;
+}
 
 /** Sort by time and merge duplicate times (the live partial point repeats the forming bar). */
 function dedupe(bars) {
