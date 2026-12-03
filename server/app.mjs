@@ -33,6 +33,8 @@ import { TelegramBot } from './lib/telegram-bot.mjs';
 import { registerTelegramRoutes } from './routes/telegram.mjs';
 import { registerMarketRoutes } from './routes/market.mjs';
 import { registerHubRoutes } from './routes/hub.mjs';
+import { registerHubReplayRoutes } from './routes/hub-replay.mjs';
+import { createHubData } from './lib/hubdata/index.mjs';
 import { seedExchanges, hideUnsupported, seedDisplay } from './lib/seed.mjs';
 import { createVenues } from './lib/supported.mjs';
 import { Money } from './services/money.mjs';
@@ -176,6 +178,8 @@ export function createApp({ config, mailTransport = null, now = Date.now, fetchI
   registerTelegramRoutes(route, app);
   registerMarketRoutes(route, app);
   registerHubRoutes(route, app); // chart hub: push alerts + settings sync (app.hubPush, app.hubSync, app.hubAlerts)
+  app.hubdata = createHubData(app); // chart hub data jobs + replay feed (started by index.mjs)
+  registerHubReplayRoutes(route, app);
   app.jobs = new Jobs(app);
 
   async function serveStatic(req, res, pathname) {
@@ -306,6 +310,7 @@ export function createApp({ config, mailTransport = null, now = Date.now, fetchI
     clearInterval(sweeper);
     app.bot?.stopPolling();
     app.jobs?.stop();
+    app.hubdata?.stop();
     limiter.close();
     await mailer.stop();
     await new Promise((r) => server.close(() => r()));

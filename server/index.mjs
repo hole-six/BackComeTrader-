@@ -15,6 +15,7 @@ const app = createApp({ config });
 
 app.mailer.start();
 if (config.jobs) app.jobs.start();
+if (config.jobs) app.hubdata.start(); // chart hub data files (HUB_DATA=off disables)
 if (config.telegram.mode === 'polling') app.bot.startPolling(); // dev fallback: no public webhook URL needed
 app.server.listen(config.port, config.host, () => {
   const ok = (b) => (b ? 'configured' : 'NOT CONFIGURED (503)');

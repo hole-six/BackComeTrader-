@@ -417,7 +417,10 @@ function onBar(bar, ctx) {
       },
     };
     const symList = () => DATA.SYMBOLS.filter((s) => s.provider === 'binance' || s.provider === 'hyperliquid');
-    const symLabel = (s) => `${s.short || s.id} · ${s.provider === 'binance' ? 'Binance' : T('Hyperliquid (5000 nến gần nhất)', 'Hyperliquid (last 5000 bars)')}`;
+    // replay feed (our server: FX, gold, indices, VN, US — Yahoo Finance / VNDirect): 5m since our server stores it, 1h ~2 years, D many years
+    const FEED_SRC = { vn: 'VNDirect' };
+    const symLabel = (s) => (s.provider === 'feed' ? `${s.disp} · ${s.name} · BackComTrader (${FEED_SRC[s.group] || 'Yahoo Finance'})` : `${s.short || s.id} · ${s.provider === 'binance' ? 'Binance' : T('Hyperliquid (5000 nến gần nhất)', 'Hyperliquid (last 5000 bars)')}`);
+    const feedReady = () => (DATA.feedSymbols ? DATA.feedSymbols().catch(() => []) : Promise.resolve([]));
     const tplOpts = () => `<option value="">✎ (${T('bản nháp hiện tại', 'current draft')})</option><optgroup label="${T('Mẫu có sẵn', 'Templates')}">${Object.keys(TEMPLATES).map((k) => `<option value="tpl:${esc(k)}">${esc(k)}</option>`).join('')}</optgroup>`
       + (() => { const s = S.get('strats', {}) || {}; const ks = Object.keys(s); return ks.length ? `<optgroup label="${T('Đã lưu', 'Saved')}">${ks.map((k) => `<option value="mine:${esc(k)}">${esc(k)}</option>`).join('')}</optgroup>` : ''; })();
     el.innerHTML = `<div class="qnt-app">
@@ -459,6 +462,7 @@ function onBar(bar, ctx) {
       <div class="qnt-modal" id="qnt-modal" role="dialog" aria-modal="true" hidden><div class="qnt-dlg" id="qnt-dlg"></div></div>
     </div>`;
     const app = el.firstElementChild; const $ = (s) => app.querySelector(s);
+    feedReady().then((list) => { const dl = $('#qnt-syms'); if (dl && list.length && !(sig && sig.aborted)) dl.insertAdjacentHTML('beforeend', list.map((s) => `<option value="${esc(s.id)}">${esc(symLabel(s))}</option>`).join('')); });
     $('#qnt-fmode').value = st.fundingMode; $('#qnt-fund').disabled = st.fundingMode !== 'flat';
     const status = (msg, cls) => { const n = $('#qnt-status'); n.textContent = msg; n.className = 'qnt-status' + (cls ? ' is-' + cls : ''); };
     const code = $('#qnt-code');
@@ -535,7 +539,7 @@ function onBar(bar, ctx) {
     async function runBacktest(opt = {}) {
       if (st.busy) return; const pre = Q.precheck(code.value, L);
       if (!pre.ok) { status(`❌ Compile FAIL${pre.line ? ` (line ${pre.line})` : ''}: ${pre.msg}`, 'err'); if (pre.line) gotoLine(pre.line); return; }
-      saveTb(); const sym = DATA.resolve(st.sym); if (!sym) return status(T('Không có mã này', 'Unknown symbol') + ': ' + st.sym, 'err');
+      saveTb(); if (/^rp:/i.test(st.sym)) await feedReady(); const sym = DATA.resolve(st.sym); if (!sym) return status(T('Không có mã này', 'Unknown symbol') + ': ' + st.sym, 'err');
       const fromSec = Date.parse(st.from + 'T00:00:00Z') / 1000, toSec = Date.parse(st.to + 'T23:59:59Z') / 1000;
       if (!(toSec > fromSec)) return status(T('Khoảng ngày không hợp lệ', 'Invalid date range'), 'err');
       st.busy = true; setRunBtn(); status(T('Đang tải dữ liệu…', 'Loading data…'));
@@ -838,7 +842,7 @@ function onBar(bar, ctx) { /* ${T('chạy mỗi nến', 'runs on every bar')} */
         case 'latest': { const d = new Date(); $('#qnt-to').value = d.toISOString().slice(0, 10); saveTb(); status(`To = ${$('#qnt-to').value} (last bar)`); break; }
         case 'roundtrip': { const p = Q.ROUNDTRIP_PRESET; $('#qnt-fee').value = p.fee; $('#qnt-slip').value = p.slippage; $('#qnt-fund').value = p.funding; $('#qnt-fmode').value = p.fundingMode; $('#qnt-fund').disabled = true; saveCosts(); break; }
         case 'reset': { const d = Q.DEFAULTS; $('#qnt-tf').value = d.tf; $('#qnt-from').value = d.from; $('#qnt-to').value = d.to; $('#qnt-cash').value = d.initialCash; $('#qnt-slip').value = d.slippagePct; $('#qnt-fee').value = d.feePct; $('#qnt-fmode').value = d.fundingMode; $('#qnt-fund').value = d.fundingPct; $('#qnt-fund').disabled = true; $('#qnt-risk').value = d.riskPct; saveCosts(); saveTb(); break; }
-        case 'replay': { const s = DATA.resolve($('#qnt-sym').value.trim()); const k = s && s.short ? s.short.toLowerCase() : 'btc'; ctx.go('training', { tsym: k === 'paxg' ? 'xauusd' : k }); break; }
+        case 'replay': { const s = DATA.resolve($('#qnt-sym').value.trim()); const k = s && s.short ? s.short.toLowerCase() : 'btc'; ctx.go('training', { tsym: k }); break; }
         default: break;
       }
     });

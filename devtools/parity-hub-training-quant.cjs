@@ -190,6 +190,11 @@ async function routeFeeds(ctxB) {
   await ctxB.route(/https:\/\/(api\.binance\.com|data-api\.binance\.vision)\/api\/v3\/(aggTrades|depth).*/, (r) => json(r, []));
   await ctxB.route(/https:\/\/fapi\.binance\.com\/fapi\/v1\/fundingRate.*/, (r) => { const q = new URL(r.request().url()).searchParams; const a = Math.ceil(+q.get('startTime') / 28800000) * 28800000, b = +q.get('endTime'); const rows = []; for (let t = a; t <= b && rows.length < 1000; t += 28800000) rows.push({ symbol: q.get('symbol'), fundingTime: t, fundingRate: '0.00010000' }); return json(r, rows); });
   await ctxB.route(/https:\/\/api\.hyperliquid\.xyz\/.*/, (r) => json(r, []));
+  // our own API (same origin): the chart sign-in gate, the relay catalog and the replay-feed manifest. The feed is left empty
+  // here so the crypto + PAXG paths stay deterministic (FX / VN / US replay is verified against the live API separately).
+  await ctxB.route(/\/api\/auth\/(me|refresh)$/, (r) => json(r, { success: true, data: { user: { id: 'qa', name: 'QA', email: 'qa@example.invalid', role: 'member' } } }));
+  await ctxB.route(/\/api\/market\/symbols$/, (r) => json(r, { success: true, data: { v: 1, rows: [] } }));
+  await ctxB.route(/\/api\/hub\/replay\/manifest$/, (r) => json(r, { success: true, data: { v: 1, tf: '5m', symbols: {} } }));
   await ctxB.route(/https:\/\/api\.frankfurter\.dev\/.*/, (r) => json(r, {}));
   await ctxB.route(/^https?:\/\/(?!localhost)[^/]+\/.*\.(png|jpg|woff2?)$/, (r) => r.abort());
   if (ctxB.routeWebSocket) {

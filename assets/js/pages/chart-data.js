@@ -161,6 +161,7 @@
       const p = pm[1].toLowerCase(), rest = pm[2].toUpperCase();
       const full = p.toUpperCase() + ':' + rest; // HL:BTC, VN:HPG, US:AAPL, FUT:ES, FX:EURUSD, M:DXY
       if (SYM_BY_ID[full]) return SYM_BY_ID[full];
+      if (FEED_SYMS[full]) return FEED_SYMS[full]; // RP:<KEY> replay-feed symbols (Training / Quant)
       if (REF_TO_ID[full]) return SYM_BY_ID[REF_TO_ID[full]]; // fx:AUDUSD -> AUDUSD
       if (p === 'xyz' && REF_TO_ID['XYZ:' + rest]) return SYM_BY_ID[REF_TO_ID['XYZ:' + rest]];
       if (/^(vn|us|fut|fx|m|hl)$/.test(p)) return null; // relay / HL catalog not loaded yet: chart.js retries after loadUniverse
@@ -514,7 +515,75 @@
     },
     streamQuotes() { return () => {}; },
   };
-  const PROVIDERS = { binance, hyperliquid, market, ratio };
+  // ---------- provider: replay feed (/api/hub/replay/*) — Training + Quant history for FX, gold, indices, VN, US ----------
+  // Same relay sources as "market", plus our server's monthly 5m store so replay history grows past the sources' short
+  // intraday window. Symbols come from the manifest (feedSymbols()); ids RP:<KEY>, kept out of the chart search.
+  // Rows on the wire are [t,o,h,l,c,v]; Demo Live polls the latest bars (no websocket).
+  const FEED_API = '/api/hub/replay';
+  const FEED_SYMS = {}; // 'RP:EURUSD' -> symbol
+  let feedManifestP = null;
+  const feedBar = (r) => ({ time: r[0], open: r[1], high: r[2], low: r[3], close: r[4], volume: r[5] });
+  const feedLive = (ref) => { const s = FEED_SYMS['RP:' + ref]; const core = window.BCChartCore; return !s || !core ? true : core.marketLive(s.session || 'fx', Date.now() / 1000); };
+  async function feedGet(path, tries = 2) {
+    let err;
+    for (let i = 0; i < tries; i++) {
+      try {
+        const r = await limitedFetch(FEED_API + path, { credentials: 'same-origin', headers: { Accept: 'application/json' } });
+        let j = null; try { j = await r.json(); } catch (e) { /* not JSON */ }
+        if (r.ok && j && j.success) return j.data;
+        err = new Error((j && j.message) || 'HTTP ' + r.status); err.status = r.status;
+        if (r.status < 500 && r.status !== 429) break;
+      } catch (e) { err = e; }
+      if (i < tries - 1) await sleep(2000);
+    }
+    throw err;
+  }
+  const feed = {
+    label: 'BackComTrader replay',
+    intervals: { '1m': '1m', '3m': { base: '1m' }, '5m': '5m', '15m': '15m', '30m': '30m', '1h': '1h', '2h': { base: '1h' }, '4h': '4h',
+      '6h': { base: '1h' }, '8h': { base: '1h' }, '12h': { base: '1h' }, '1d': '1d', '3d': { base: '1d' }, '1w': { base: '1d' }, '1M': { base: '1d' } },
+    async history(ref, iv, { endSec, limit }) {
+      const rows = await feedGet('/bars?sym=' + encodeURIComponent(ref) + '&tf=' + iv + '&limit=' + Math.max(1, Math.min(5000, limit || 1000)) + (endSec ? '&end=' + Math.floor(endSec) : ''));
+      return (rows || []).map(feedBar);
+    },
+    stream(ref, iv, onBar) {
+      let stop = false, timer = 0;
+      const every = iv === '1d' ? 60000 : 20000;
+      const tick = async () => {
+        if (stop) return;
+        if (!document.hidden && feedLive(ref)) {
+          try { const rows = await feedGet('/bars?sym=' + encodeURIComponent(ref) + '&tf=' + iv + '&limit=3', 1); if (!stop) rows.map(feedBar).forEach(onBar); } catch (e) { /* next tick */ }
+        }
+        if (!stop) timer = setTimeout(tick, every);
+      };
+      timer = setTimeout(tick, every);
+      return () => { stop = true; clearTimeout(timer); };
+    },
+    async quotes(refs) {
+      const out = {};
+      await Promise.all(refs.map(async (ref) => {
+        try { const r = await feedGet('/bars?sym=' + encodeURIComponent(ref) + '&tf=1d&limit=2', 1); const a = r[r.length - 1], b = r[r.length - 2]; if (a) out[ref] = { last: a[4], prev: b ? b[4] : a[1], chgPct: b && b[4] ? (a[4] - b[4]) / b[4] * 100 : 0 }; } catch (e) { /* skip */ }
+      }));
+      return out;
+    },
+    streamQuotes() { return () => {}; },
+  };
+  const FEED_SESSION = { forex: 'fx', commodity: 'fx', index: 'fx', vn: 'vn', us: 'usstock' };
+  const FEED_CAT = { forex: 'forex', commodity: 'commodity', index: 'index', vn: 'stock', us: 'stock' };
+  /** Replay-feed symbols from the server manifest (cached for the page). Each has .first (first 5m bar, sec), .group, .fx. */
+  function feedSymbols() {
+    if (!feedManifestP) {
+      feedManifestP = feedGet('/manifest').then((m) => Object.entries(m.symbols || {}).map(([key, x]) => {
+        const id = 'RP:' + key;
+        const s = FEED_SYMS[id] || C(id, x.name || key, FEED_CAT[x.group] || 'index', 'feed', key, { disp: key, short: x.label || key, vi: x.vi, dp: x.dp });
+        Object.assign(s, { first: x.first, last: x.last, fx: !!x.fx, group: x.group, srcId: x.src, session: x.src && /^M:/.test(x.src) && x.group === 'index' ? 'idx' : FEED_SESSION[x.group] || 'fx', src: 'RP', exch: 'RP', kind: 'mkt' });
+        FEED_SYMS[id] = s;
+        return s;
+      })).catch((e) => { feedManifestP = null; throw e; });
+    }
+    return feedManifestP;
+  }
+  const PROVIDERS = { binance, hyperliquid, market, ratio, feed };
   function registerProvider(name, impl) { PROVIDERS[name] = impl; }
 
   // ---------- public API ----------
@@ -731,6 +800,6 @@
   window.BCChartData = {
     TF, TF_BY_ID, normTf, tfSecOf, SYMBOLS, resolve, search, getBars, subscribeBars, getQuotes, subscribeQuotes,
     feedOf, supports, registerProvider, providers: PROVIDERS, autoDp, aggregate, bucketStart, sleep, loadUniverse, pause, resume, SRC_TAG, hubs: HUBS,
-    flowRef, takerBars, aggTrades, streamAggTrades,
+    flowRef, takerBars, aggTrades, streamAggTrades, feedSymbols,
   };
 })();

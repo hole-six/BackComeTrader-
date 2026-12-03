@@ -209,15 +209,31 @@
   // =====================================================================================
   const C = CORE;
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  // Symbols we can replay from public keyless data (Binance spot, deep history). Everything else needs a licensed feed.
+  // Symbols we can replay from public keyless data (Binance spot, deep history). FX, gold/silver/oil, indices, VN and US
+  // stocks come from our replay feed (/api/hub/replay, BCChartData.feedSymbols()) and are added when its manifest loads;
+  // XAUUSD then switches from the PAXG/USDT proxy to COMEX gold futures and the proxy stays as "PAXG".
   const SYMS = [
     { k: 'btc', id: 'BTCUSDT', label: 'BTC', g: 'crypto' }, { k: 'eth', id: 'ETHUSDT', label: 'ETH', g: 'crypto' },
     { k: 'sol', id: 'SOLUSDT', label: 'SOL', g: 'crypto' }, { k: 'bnb', id: 'BNBUSDT', label: 'BNB', g: 'crypto' },
     { k: 'xrp', id: 'XRPUSDT', label: 'XRP', g: 'crypto' }, { k: 'doge', id: 'DOGEUSDT', label: 'DOGE', g: 'crypto' },
     { k: 'xauusd', id: 'PAXGUSDT', label: 'XAUUSD', g: 'commodity', proxy: true },
   ];
-  const LOCKED = ['EURUSD', 'GBPUSD', 'USDJPY', 'USDCHF', 'AUDUSD', 'USDCAD', 'NZDUSD', 'EURJPY', 'EURGBP', 'GBPJPY', 'AUDJPY', 'OIL', 'SPX500', 'NAS100', 'DE30', 'JP225', 'VN30F1M'];
+  let LOCKED = ['EURUSD', 'GBPUSD', 'USDJPY', 'USDCHF', 'AUDUSD', 'USDCAD', 'NZDUSD', 'EURJPY', 'EURGBP', 'GBPJPY', 'AUDJPY', 'OIL', 'SPX500', 'NAS100', 'DE30', 'JP225', 'VN30F1M'];
   const SYM_BY_K = Object.fromEntries(SYMS.map((s) => [s.k, s]));
+  const FEED_GROUPS = ['commodity', 'forex', 'index', 'vn', 'us'];
+  /** Add the replay-feed symbols (manifest rows from BCChartData.feedSymbols()); idempotent. */
+  function addFeedSyms(list) {
+    if (!list || !list.length || SYMS.some((s) => s.feed)) return false;
+    const gold = list.find((x) => x.disp === 'XAUUSD');
+    if (gold) { const px = SYM_BY_K.xauusd; delete SYM_BY_K.xauusd; px.k = 'paxg'; px.label = 'PAXG'; SYM_BY_K.paxg = px; }
+    for (const x of list) {
+      if (!FEED_GROUPS.includes(x.group)) continue;
+      const e = { k: x.disp.toLowerCase(), id: x.id, label: x.disp, g: x.group, feed: true, first: x.first, name: x.vi && x.vi !== x.name ? [x.name, x.vi] : [x.name, x.name] };
+      SYMS.push(e); SYM_BY_K[e.k] = e;
+    }
+    const have = new Set(list.map((x) => x.disp)); LOCKED = LOCKED.filter((k) => !have.has(k) && !(k === 'OIL' && have.has('WTI')));
+    return true;
+  }
   function resolveSym(v) {
     if (!v) return null; const u = String(v).trim().toLowerCase();
     if (SYM_BY_K[u]) return u;
@@ -255,9 +271,12 @@
     const tfOpts = (list, sel, prefix) => list.map((m) => `<option value="${m}"${m === sel ? ' selected' : ''}>${prefix && m ? prefix + ' ' : ''}${m ? C.tfLabel(m) : (prefix ? prefix + ' ' : '') + 'Off'}</option>`).join('')
       + (st.customTfs.length ? `<optgroup label="${T('Tuỳ chỉnh', 'Custom')}">${st.customTfs.map((c) => `<option value="${c.minutes}"${c.minutes === sel ? ' selected' : ''}>${prefix ? prefix + ' ' : ''}${esc(c.label)}</option>`).join('')}</optgroup>` : '')
       + `<option value="add">${T('+ Khung tuỳ chỉnh…', '+ Custom timeframe…')}</option>` + (st.customTfs.length ? `<option value="del">${T('✕ Xoá khung tuỳ chỉnh…', '✕ Delete custom timeframe…')}</option>` : '');
+    const GROUP_LABEL = { commodity: T('Hàng hoá', 'Commodities'), forex: 'Forex', index: T('Chỉ số', 'Indices'), vn: T('Cổ phiếu VN', 'VN stocks'), us: T('Cổ phiếu Mỹ', 'US stocks') };
+    const optLabel = (s) => (s.proxy ? (s.label === 'PAXG' ? 'PAXG · ' + T('vàng token', 'gold token') : s.label + ' · PAXG') : s.label);
+    const optTitle = (s) => (s.feed ? ` title="${esc(s.name[L === 'vi' ? 1 : 0])}"` : '');
     const symOpts = () => `<optgroup label="Crypto">${SYMS.filter((s) => s.g === 'crypto').map((s) => `<option value="${s.k}">${s.label}</option>`).join('')}</optgroup>`
-      + `<optgroup label="${T('Hàng hoá', 'Commodities')}">${SYMS.filter((s) => s.g === 'commodity').map((s) => `<option value="${s.k}">${s.label} · PAXG</option>`).join('')}</optgroup>`
-      + `<optgroup label="${T('Cần nguồn dữ liệu bản quyền', 'Needs a licensed feed')}">${LOCKED.map((s) => `<option disabled>${s}</option>`).join('')}</optgroup>`;
+      + ['commodity', 'forex', 'index', 'vn', 'us'].map((g) => { const list = SYMS.filter((s) => s.g === g); return list.length ? `<optgroup label="${GROUP_LABEL[g]}">${list.map((s) => `<option value="${s.k}"${optTitle(s)}>${esc(optLabel(s))}</option>`).join('')}</optgroup>` : ''; }).join('')
+      + (LOCKED.length ? `<optgroup label="${T('Cần nguồn dữ liệu bản quyền', 'Needs a licensed feed')}">${LOCKED.map((s) => `<option disabled>${s}</option>`).join('')}</optgroup>` : '');
     const indOpts = () => IND_TYPES.filter((id) => IND && IND.BY_ID[id]).map((id) => `<option value="${id}">${esc(IND.BY_ID[id].short || id)}</option>`).join('');
     const indBlock = (pane, title, hint) => `<details class="trn-sec" open><summary>${title}</summary>
         <div class="trn-ind-add"><select data-ind-type="${pane}" aria-label="${T('Loại chỉ báo', 'Indicator type')}">${indOpts()}</select><input data-ind-par="${pane}" placeholder="20" aria-label="${T('Tham số', 'Parameters')}"><button type="button" class="trn-btn" data-act="ind-add" data-pane="${pane}">+ ${T('Thêm', 'Add')}</button></div>
@@ -526,7 +545,8 @@ function onBar(bar, ctx) {
     const srcSec = () => srcTf * 60;
     function pickSrcTf() { return [st.mainTf, st.htfTf, st.htf2Tf].some(C.needs1m) ? 1 : 5; }
     async function symRange() {
-      const s = symOf(); const cache = S.get('range-' + s.k, null);
+      const s = symOf(); if (s.feed) return { first: s.first, last: Math.floor(Date.now() / 1000) };
+      const cache = S.get('range-' + s.k, null);
       if (cache && Date.now() - cache.at < 7 * 864e5) return { first: cache.first, last: Math.floor(Date.now() / 1000) };
       const m = await DATA.getBars(s.id, '1M', { limit: 1000 });
       const first = m.length ? m[0].time : Math.floor(Date.now() / 1000) - 365 * 86400; S.set('range-' + s.k, { first, at: Date.now() });
@@ -850,7 +870,7 @@ function onBar(bar, ctx) {
         refreshLists(); renderMarkers(); renderLines(); updateStatus(); if (opt.toast) toast(opt.toast);
       });
     }
-    const defaultTarget = () => { const now = Math.floor(Date.now() / 1000); const y0 = Date.UTC(new Date().getUTCFullYear(), 0, 1) / 1000; return Math.floor((y0 + now) / 2); };
+    const defaultTarget = () => { const now = Math.floor(Date.now() / 1000); const s = symOf(); if (s && s.feed && s.first) return Math.floor(s.first + (now - s.first) * 0.6); const y0 = Date.UTC(new Date().getUTCFullYear(), 0, 1) / 1000; return Math.floor((y0 + now) / 2); };
 
     // ---------------- saved sessions (IndexedDB) ----------------
     function idb() { return new Promise((res, rej) => { try { const r = indexedDB.open('bc-hub-training', 1); r.onupgradeneeded = () => r.result.createObjectStore('sessions', { keyPath: 'id' }); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); } }); }
@@ -918,7 +938,7 @@ function onBar(bar, ctx) {
         <h4>${T('Lệnh', 'Orders')}</h4><p>${T('Market khớp ở giá đóng của nến hiện tại (cộng trượt giá). qty = USD / giá. Limit/Stop khớp ở đúng giá đặt. Chỉ một vị thế: lệnh ngược chiều sẽ đảo vị thế. SL/TP không xét trên nến vào lệnh; nếu cả hai chạm trong một nến thì tính SL. Chuột phải / nhấn giữ biểu đồ để đặt limit/stop hoặc dời SL/TP; kéo đường SL/TP/lệnh chờ để dời. Phím B / S / F.', 'Market fills at the current bar close (plus slippage). qty = USD / price. Limit/Stop fill at their own price. One position only: the opposite side reverses it. SL/TP are never checked on the entry bar; if both are hit in one bar, SL wins. Right-click / long-press the chart for limit/stop or to move SL/TP; drag the SL/TP/pending lines to move them. Keys B / S / F.')}</p>
         <h4>${T('Chỉ báo & HTF', 'Indicators & HTF')}</h4><p>${T('Mỗi pane (chính, HTF, HTF2) có danh sách chỉ báo riêng. Bật HTF/HTF2 ở thanh trên; chọn bố cục 2 dòng / 2 cột / 3 cột.', 'Each pane (main, HTF, HTF2) has its own indicator list. Turn HTF/HTF2 on in the top bar; pick the 2-row / 2-column / 3-column layout.')}</p>
         <h4>${T('Lưu & thống kê', 'Saving & stats')}</h4><p>${T('Phiên tự lưu sau mỗi thay đổi và khôi phục theo thời gian. “Lưu phiên hiện tại” giữ tối đa 15 phiên trên máy này. Stop hiện 14 chỉ số, đường vốn, drawdown và phân phối P&L / R.', 'The session autosaves after every change and is restored by time. “Save current” keeps up to 15 sessions on this device. Stop shows 14 metrics, the equity curve, drawdown and the P&L / R distributions.')}</p>
-        <h4>${T('Dữ liệu', 'Data')}</h4><p>${T('Crypto lấy từ dữ liệu công khai Binance (từ 2017). XAUUSD dùng PAXG/USDT làm giá thay thế. Forex, chỉ số và cổ phiếu VN cần nguồn dữ liệu bản quyền nên chưa có. Demo Live chạy 24/7 cho crypto.', 'Crypto comes from Binance public data (since 2017). XAUUSD uses PAXG/USDT as a proxy. Forex, indices and VN stocks need a licensed feed, so they are not available yet. Demo Live runs 24/7 for crypto.')}</p></div>`, 'trn-helpdlg');
+        <h4>${T('Dữ liệu', 'Data')}</h4><p>${SYMS.some((s) => s.feed) ? T('Crypto lấy từ dữ liệu công khai Binance (từ 2017). Forex, vàng/bạc/dầu (hợp đồng tương lai COMEX/NYMEX kỳ hạn gần), chỉ số, cổ phiếu VN và Mỹ đến từ máy chủ BackComTrader (nguồn công khai Yahoo Finance và VNDirect): nến 5 phút có từ ngày máy chủ bắt đầu lưu (khoảng 2–3 tháng gần nhất, dài thêm mỗi ngày), nến 1 giờ khoảng 2 năm, nến ngày nhiều năm. PAXG là token vàng trên Binance, có lịch sử dài hơn. Demo Live của các mã này cập nhật khoảng 20 giây một lần trong giờ giao dịch.', 'Crypto comes from Binance public data (since 2017). Forex, gold/silver/oil (front-month COMEX/NYMEX futures), indices, VN and US stocks come from the BackComTrader server (public Yahoo Finance and VNDirect sources): 5-minute bars start when our server began storing them (about the last 2–3 months, growing every day), 1-hour bars cover about 2 years, daily bars many years. PAXG is the Binance gold token with a longer history. Demo Live for these symbols refreshes about every 20 seconds during market hours.') : T('Crypto lấy từ dữ liệu công khai Binance (từ 2017). XAUUSD dùng PAXG/USDT làm giá thay thế. Forex, chỉ số và cổ phiếu VN cần nguồn dữ liệu bản quyền nên chưa có. Demo Live chạy 24/7 cho crypto.', 'Crypto comes from Binance public data (since 2017). XAUUSD uses PAXG/USDT as a proxy. Forex, indices and VN stocks need a licensed feed, so they are not available yet. Demo Live runs 24/7 for crypto.')}</p></div>`, 'trn-helpdlg');
     }
     function settings() {
       const p = Object.assign({}, st.prefs); const TH = theme();
@@ -1183,10 +1203,20 @@ function onBar(bar, ctx) {
     panes.main.chart.timeScale().subscribeVisibleLogicalRangeChange((r) => { drawSessions(); if (r && !st.loading) { const n = Math.round(r.to - r.from - C.RIGHT_OFFSET); if (n >= 5 && Math.abs(n - C.VISIBLE_BARS) > 2) S.set('zoom-main', n); } });
     ctx.onTheme(() => applyTheme());
     renderRiskUi(); ['main', 'htf', 'htf2'].forEach((k) => { indHint(k); renderIndList(k); }); renderSessions(); markChip();
-    const liveA = S.get('live-account-v1', null); const deep = resolveSym(ctx.param('tsym'));
-    if (liveA && liveA.liveActive && (!deep || deep === liveA.lastSym) && SYM_BY_K[liveA.lastSym]) { st.sym = liveA.lastSym; $('#trn-sym').value = st.sym; enterLive(); }
-    else if (auto && auto.cursorTime && (!deep || deep === auto.symbol) && SYM_BY_K[auto.symbol]) { st.sym = auto.symbol; $('#trn-sym').value = st.sym; applySnap(auto); }
-    else { st.inds.main = []; addInd('main', 'EMA', '50'); addInd('main', 'EMA', '200'); loadAt(defaultTarget()); }
+    function boot() {
+      if (sig && sig.aborted) return;
+      $('#trn-sym').innerHTML = symOpts();
+      st.sym = resolveSym(ctx.param('tsym') || ctx.param('sym')) || (auto && SYM_BY_K[auto.symbol] ? auto.symbol : null) || (SYM_BY_K[st.sym] ? st.sym : 'btc'); $('#trn-sym').value = st.sym;
+      const liveA = S.get('live-account-v1', null); const deep = resolveSym(ctx.param('tsym'));
+      if (liveA && liveA.liveActive && (!deep || deep === liveA.lastSym) && SYM_BY_K[liveA.lastSym]) { st.sym = liveA.lastSym; $('#trn-sym').value = st.sym; enterLive(); }
+      else if (auto && auto.cursorTime && (!deep || deep === auto.symbol) && SYM_BY_K[auto.symbol]) { st.sym = auto.symbol; $('#trn-sym').value = st.sym; applySnap(auto); }
+      else { st.inds.main = []; addInd('main', 'EMA', '50'); addInd('main', 'EMA', '200'); loadAt(defaultTarget()); }
+    }
+    // replay feed (FX, gold, indices, VN, US): wait up to 4 s for its manifest, then start either way
+    if (DATA.feedSymbols && !SYMS.some((s) => s.feed)) {
+      let done = false; const go = () => { if (!done) { done = true; boot(); } };
+      DATA.feedSymbols().then(addFeedSyms).catch(() => {}).then(go); setTimeout(go, 4000);
+    } else boot();
 
     // test hook (devtools/parity-hub-training-quant.cjs): read-only state + a few drivers
     el._trn = { draws: () => draws, st: () => st, src: () => src, cur: () => cur, panes, step, play, pause, loadAt, placeOrder, flat, stop, enterLive, exitLive, openCtx, settings, saveSession, snapshot };
