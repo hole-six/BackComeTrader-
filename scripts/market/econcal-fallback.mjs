@@ -11,7 +11,7 @@ const r = await fetch(`${origin}/data/econ/calendar.json`, { headers: { accept: 
 if (!r.ok) throw new Error(`HTTP ${r.status}`);
 const cal = await r.json();
 const now = Date.now(), d = new Date(now), mon = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
-const keep = ['id', 'time', 'allDay', 'tentative', 'currency', 'country', 'impact', 'title', 'title_vi', 'actual', 'forecast', 'previous', 'revised', 'unit', 'better'];
+const keep = ['id', 'time', 'allDay', 'tentative', 'currency', 'country', 'impact', 'title', 'title_vi', 'actual', 'forecast', 'previous', 'revised', 'unit', 'better', 'category', 'speech', 'info', 'freq', 'org', 'sk', 'src'];
 const events = cal.events
   .filter((e) => e.impact !== 'low' && Date.parse(e.time) >= mon - 864e5 && Date.parse(e.time) < mon + 7 * 864e5)
   .map((e) => Object.fromEntries(keep.filter((k) => e[k] !== undefined && e[k] !== '' && e[k] !== null).map((k) => [k, e[k]])));

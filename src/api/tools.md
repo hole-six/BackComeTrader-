@@ -21,10 +21,15 @@ The `/api/econcal` routes of the source are **not** implemented: the calendar is
 `server/integrations/hub-econ.mjs` (HubData job `econ_calendar`) and served by nginx at `https://backcomtrader.vn/data/econ/`
 (`Cache-Control: public, max-age=30`). Sources and terms: docs/DECISIONS.md "Economic calendar: live sources".
 
-Cadence: every 5 min; every 1 min while a high-impact event without its actual is within ±15 min. Forex Factory this week ≤ 1 per
-10 min (conditional GET), next week ≤ 1 per hour; Nasdaq today + yesterday (US Eastern) per run, older days once (≤ 35 days back).
+Cadence: every 5 min; every 1 min while a high-impact event without its actual is within ±15 min; every 15 s within ±5 min of it
+(Nasdaq only, one date, no retries; a 15-s run that brings nothing new rewrites `live.json` only, the full set at most once a minute).
+A Nasdaq 429 pauses Nasdaq with an exponential back-off (15 s · 2^n, ≤ 10 min). Forex Factory this week ≤ 1 per 10 min (conditional
+GET), next week ≤ 1 per hour; Nasdaq today + yesterday (US Eastern) per run, older days once (≤ 4 per run, ≤ 190 days back).
 History: every event is kept in a private SQLite file (`/var/lib/backcomtrader/econ.db`), actuals included, so past weeks stay
-browsable through the month files.
+browsable through the month files; every raw Nasdaq row is kept too (table `nq`) for the per-series history.
+Countries: Forex Factory rows carry a currency (EUR → `eu`, or `de fr it es` when the title names the country); Nasdaq rows carry a
+country, mapped by `server/lib/econ-class.mjs` COUNTRIES (52 countries in 4 regions + "Global"; unknown names are skipped). A country only has
+events when a source lists releases for it (Nasdaq: the majors plus e.g. India, Brazil, South Korea, South Africa, Russia, Hong Kong…).
 
 ### 1.1 `GET /data/econ/calendar.json` (Monday of last week → Sunday of next week, UTC dates)
 ```json
@@ -34,25 +39,39 @@ browsable through the month files.
   "events": [ { "id": "f1x2y3z", "time": "2026-12-02T00:30:00.000Z", "currency": "AUD", "country": "au", "impact": "high",
                 "title": "GDP q/q", "title_vi": "Tổng sản phẩm quốc nội (GDP) (quý)", "actual": "0.3%", "forecast": "0.5%",
                 "previous": "0.4%", "revised": "", "unit": "%", "better": "worse", "src": "ff+nasdaq",
-                "released": "2026-12-02T01:10:00.000Z" } ] }
+                "released": "2026-12-02T01:10:00.000Z", "category": "activity", "info": "gdp", "freq": "q", "org": "ABS",
+                "sk": "s1ab2cd" } ] }
 ```
 | Field | Rule |
 |---|---|
 | `id` | stable per event: `f…` schedule (Forex Factory) event, `n…` Nasdaq-only event |
 | `time` | UTC ISO; `allDay: true` / `tentative: true` when the feed gives no clock time (time = 00:00 UTC of that date) |
-| `currency` | `USD EUR GBP JPY AUD NZD CAD CHF CNY` or `ALL` (OPEC etc.) |
-| `country` | flag key: `us eu de fr it es gb jp au nz ca ch cn world` (`/assets/img/tools/flags/<key>.svg`, us/gb/au/ca/ch use `<key>.country.svg`) |
-| `impact` | `low` | `med` | `high` | `hol` (bank holiday); Nasdaq-only events are `low` inside the schedule weeks, guessed from the title before them |
+| `currency` | ISO code (`USD EUR GBP JPY AUD NZD CAD CHF CNY` from Forex Factory, any other from Nasdaq, e.g. `INR BRL KRW ZAR`) or `ALL` (OPEC etc.) |
+| `country` | key of `server/lib/econ-class.mjs` COUNTRIES (`us eu de fr it es gb jp au nz ca ch cn in kr br za ru hk … world`); flag `/assets/img/tools/flags/<key>.svg` (us/gb/au/ca/ch/in/hk use `<key>.country.svg`) |
+| `impact` | `low` | `med` | `high` | `hol` (bank holiday); Nasdaq-only events of the majors are `low` inside the schedule weeks; other countries and older days are guessed from the title (never `high` outside the majors); Nasdaq holiday titles are `hol` |
 | `title_vi` | deterministic dictionary (`server/lib/econ-vi.mjs`), equals `title` when the name is unknown |
 | `actual`, `forecast`, `previous` | display strings as published, `""` when unknown |
 | `revised` | a later, different "previous" from the schedule feed |
 | `unit` | `%`, `K`, `M`, `B`, `T` or `""` |
-| `better` | `better` | `worse` | `same` vs forecast (else vs previous); jobless measures are inverted; `null` for speeches, auctions, inventories… |
+| `better` | `better` | `worse` | `same` vs forecast (else vs previous), by the direction table `direction()` in `server/lib/econ-class.mjs`: lower is better for jobless measures, inflation (CPI, HICP, PPI, PCE, deflators, import prices, ISM prices, inflation expectations) and deficits; higher for the rest (commodity/house/dairy prices, wages, balances included); `null` for speeches, auctions, inventories, rate decisions, reserves… |
 | `released` | when our job first saw the actual (drives "just released") |
+| `category` | `employment` `activity` `inflation` `credit` `cb` (central banks) `confidence` `balance` `bonds` `other`, from the title (`category()`, ordered keyword table, tested) |
+| `speech` | `true` for speeches / testimonies ("Phát biểu" toggle) |
+| `info`, `freq`, `org` | description key (texts VI + EN in `server/lib/econ-info.mjs`), frequency `w m q mt x`, publisher ("BLS", "Eurostat", "HCOB / S&P Global"…); omitted when unknown |
+| `sk` | series key (currency + country + title) into `history.json` |
 
 ### 1.2 `GET /data/econ/<yyyy-mm>.json` and `/data/econ/index.json`
 `{ v, month, generated, events: [Event] }` for every month we hold (UTC month of `time`); `index.json` = `{ v, generated, months: [{ month, count }] }`.
-The page loads month files only for a custom range outside `calendar.json`.
+The page loads month files only for a range outside `calendar.json` ("Tháng này", custom).
+
+### 1.2b `GET /data/econ/live.json` and `/data/econ/history.json`
+`live.json` = `{ v, generated, snapshotAt, hot: { id, time, fast } | null, events: [Event] }` with the events of now − 3 h … now + 6 h,
+rewritten on every run (every 15 s around a high-impact release). The page polls it every 12 s from 5 min before to 10 min after a
+high-impact release that still waits for its actual, and merges it into `calendar.json` by `id`.
+`history.json` = `{ v, generated, series: { <sk>: { h: [[time, actual, forecast, previous], …] newest first (≤ 8), n: next release time | null } } }`
+for the series of `calendar.json` (written on normal runs). Releases come from our own events with the same currency + country +
+title, then older raw Nasdaq rows of the same title tokens followed backwards by value (Nasdaq lists m/m and y/y twins under one name;
+the row whose actual equals the "previous" being followed wins). History starts with what the server has stored (backfill ≤ 190 days).
 
 ### 1.3 Legacy shape `GET /data/econ/econcal.<vi|en>.json` (same as the old build-time snapshot)
 Read by `server/lib/hub-alerts.mjs` (from disk), the chart macro band (`assets/js/pages/chart-layers.js`), hub News "Lịch"
@@ -63,11 +82,18 @@ date (`iso` +00:00). Missing values are `"—"`. Each client falls back to the b
 `/{lang}/tools/economic-calendar/econcal.json` (same shape, made from `src/data/tools/econcal-fallback.json`).
 
 ### 1.4 Page (assets/js/pages/tools-econcal.js)
-Loads `calendar.json` with `cache: no-cache` on open and every 60 s while the tab is visible (at once when it comes back); the
-server-rendered list and the embedded fallback show until it arrives. Views: yesterday / today / tomorrow / this week / next week /
-custom (≤ 62 days); filters: impact chips, "high impact only", currency chips, search (VI + EN names, accent-insensitive); time zone
-selector (default `Asia/Ho_Chi_Minh`); choices persist in `localStorage.bc_econcal_v2`. Days are grouped by the date in the chosen
-zone with sticky headers; the next release has a countdown, the next high-impact release a banner.
+Loads `calendar.json` with `cache: no-cache` on open and every 60 s while the tab is visible (at once when it comes back), and
+`live.json` every 12 s around high-impact releases (status line "Đang cập nhật nhanh"); a row whose actual arrives flashes and keeps a
+"Vừa công bố" tag for 10 min. The server-rendered list and the embedded fallback show until it arrives. Views: yesterday / today /
+tomorrow / this week / next week / this month / custom (≤ 62 days). Quick row: search (VI + EN names, country names, category;
+accent-insensitive), importance chips, currency chips (majors + "Khác"), "Bộ lọc" button with the number of active filters. Filter
+panel (right drawer, bottom sheet ≤ 700 px): countries by region with flags (search, select all / clear), importance 1/2/3 checkboxes,
+the 9 categories, show economic events / holidays / speeches, time zone (≈ 40 IANA zones labelled with their live GMT offset and
+cities, default GMT+7 Hà Nội, + the device zone) and "Giờ còn lại" (time column becomes "còn 1 giờ 12 phút"); "Áp dụng" applies,
+"Mặc định" restores the defaults. Choices persist in `localStorage.bc_econcal_v3` (v2 choices are migrated). Rows: time, country (flag +
+name + currency), 1–3 importance bars, event + category tag, actual (green/red by `better`), forecast, previous; holidays are grey rows
+"Ngày lễ · Thị trường X nghỉ". Clicking a row opens its detail drawer: what it measures, country, currency, category, importance,
+frequency, publisher, data source, next release, the last 6 releases (table + sparkline) from `history.json`.
 
 ## 2. /tools "Market right now" tile
 Reads `/data/econ/econcal.<lang>.json` (fallback: the static copy), picks the first row with `imp === "high"` in the next 7 days;
