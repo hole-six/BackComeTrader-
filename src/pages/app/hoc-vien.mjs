@@ -182,7 +182,9 @@ ${dataBlob(courses, lang)}
 // ------------------------------------------------------------------------------------------------ build
 export default async (ctx) => {
   const idx = read('index.json');
-  const courses = idx.courses;
+  // Owner 2026-12-03: only the first course is published; add slugs here to bring the others back.
+  const SHOW = new Set(['lo-trinh-cfd-co-ban']);
+  const courses = idx.courses.filter((c) => SHOW.has(c.slug));
   const out = [];
   const page = (lang, path, title, body, description = '') => appPage(ctx, { wrap: false, lang, path, title, description, body, css: CSS, modules: JS, bodyClass: 'hv-page' });
   out.push(...both((lang) => page(lang, BASE, `${S[lang].h1}`, home(lang, courses), S[lang].sub)));
