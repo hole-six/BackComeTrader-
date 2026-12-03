@@ -43,7 +43,7 @@ describe('email/password auth', () => {
     assert.deepEqual(r.body, { success: true, message: 'verification_sent', data: { email: 'ann@example.com' } });
 
     const mails = await t.mails();
-    const verifyMail = mails[before];
+    const verifyMail = mails.slice(before).find((m) => m.to === 'ann@example.com');
     assert.equal(verifyMail.to, 'ann@example.com');
     assert.match(verifyMail.subject, /Xác minh email/);
     assert.match(verifyMail.from, /"BackComTrader"/);
@@ -98,7 +98,7 @@ describe('email/password auth', () => {
     assert.deepEqual(badJson.body.errors, { token: ['invalid'] });
 
     await c.post('/api/auth/register', { name: 'Late', email: 'late@example.com', password: PW });
-    const link = linkFrom((await t.mails()).at(-1), '/api/auth/verify?token=');
+    const link = linkFrom((await t.mails()).filter((m) => m.to === 'late@example.com').at(-1), '/api/auth/verify?token=');
     t.advance(49 * 3600 * 1000);
     const exp = await c.get(link.replace(ORIGIN, ''));
     assert.equal(exp.location, '/app/auth/verify-email?error=expired');
@@ -283,5 +283,20 @@ describe('features report "not configured" cleanly', () => {
     const login = await c.post('/api/auth/login', { email: 'ann@example.com', password: PW });
     assert.equal(login.status, 401);
     assert.equal((await c.get('/api/auth/me')).status, 401);
+  });
+});
+
+describe('owner sign-up mail', () => {
+  let t;
+  before(async () => { t = await startApp({ google: false }); });
+  after(async () => { await t.close(); });
+  test('a new sign-up e-mails the owner (backcomtrader.vn@gmail.com) with the customer details', async () => {
+    const before = (await t.mails()).length;
+    const r = await t.client().post('/api/auth/register', { first_name: 'Binh', last_name: 'Le', email: 'binh@example.com', password: PW, password_confirmation: PW, locale: 'vi' });
+    assert.equal(r.status, 201);
+    const owner = (await t.mails()).slice(before).find((m) => m.to === 'backcomtrader.vn@gmail.com');
+    assert.ok(owner, 'owner mail sent');
+    assert.match(owner.subject, /Khách đăng ký mới/);
+    assert.match(owner.text || owner.html, /binh@example\.com/);
   });
 });

@@ -72,8 +72,9 @@ describe('Google OAuth (code + PKCE S256 + nonce)', () => {
     assert.equal(u.has_password, false);
     assert.ok(u.email_verified_at);
     const sent = await t.mails();
-    assert.equal(sent.length, n + 1);
+    assert.ok(sent.length >= n + 2, 'welcome to the customer + new sign-up mail to the owner (and ADMIN_EMAILS)');
     assert.match(sent.at(-1).subject, /Welcome|Chào mừng/);
+    assert.ok(sent.slice(n).some((m) => m.to === 'backcomtrader.vn@gmail.com' && /Khách đăng ký mới/.test(m.subject)));
   });
 
   test('second sign-in finds the user by sub (no duplicate, no welcome)', async () => {

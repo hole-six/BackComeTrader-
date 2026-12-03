@@ -1,6 +1,8 @@
 // User notifications: an in-app row (the bell, GET /api/user/notifications), an optional e-mail through the outbox,
 // a Telegram message to a linked user (server/lib/telegram-bot.mjs, per-category opt-out) and Telegram alerts to the
 // admin chats. All channels are best-effort; the in-app row is the record.
+import { OWNER_EMAIL } from './roles.mjs';
+
 const TITLES = {
   transaction_approved: { vi: 'Giao dịch đã được duyệt', en: 'Transaction approved' },
   transaction_rejected: { vi: 'Giao dịch bị từ chối', en: 'Transaction rejected' },
@@ -50,6 +52,20 @@ export class Notifier {
     if (mail && (force || user.email_notifications)) {
       this.mailer.trySend(mail.template, { to: user.email, locale: user.locale, data: { name: user.name, ...mail.data } });
     }
+  }
+
+  /**
+   * E-mail to the owner (OWNER_EMAIL) + ADMIN_EMAILS, deduplicated: business events the owner asked to receive by mail
+   * (new sign-ups, …). Generic template; fire and forget, never throws.
+   */
+  ownerMail(subject, body, { ctaUrl = null, ctaLabel = null, replyTo = null } = {}) {
+    try {
+      if (!this.mailer?.configured) return;
+      const to = [...new Set([OWNER_EMAIL, ...(this.adminEmails || [])].map((e) => String(e || '').trim().toLowerCase()).filter(Boolean))];
+      for (const addr of to) {
+        this.mailer.trySend('generic', { to: addr, locale: 'vi', replyTo, data: { subject, title: subject, body, ctaUrl, ctaLabel } });
+      }
+    } catch (e) { this.log.warn?.('[owner-mail]', e.message); }
   }
 
   /** Telegram alert to the admin chats (TELEGRAM_BOT_TOKEN + TELEGRAM_ADMIN_CHAT_ID, comma-separated). Fire and forget. */

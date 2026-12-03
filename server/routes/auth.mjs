@@ -94,6 +94,26 @@ export function registerAuthRoutes(route, app) {
 
   app.signIn = signIn;
 
+  /** Owner request 2026-12-03: every new customer sign-up is e-mailed to the owner (+ Telegram admin chats). */
+  function announceSignup(user, { method, ctx, referrer = null }) {
+    try {
+      const when = fmtTime(app.now(), 'vi');
+      const lines = [
+        `Họ tên: ${user.name || '—'}`,
+        `Email: ${user.email}`,
+        `Cách đăng ký: ${method === 'google' ? 'Google' : 'Email + mật khẩu (chờ xác minh email)'}`,
+        `Ngôn ngữ: ${user.locale === 'en' ? 'English' : 'Tiếng Việt'}`,
+        referrer ? `Người giới thiệu: ${referrer.email}` : null,
+        `Thời gian: ${when}`,
+        `IP: ${ctx?.ip || '—'} · Thiết bị: ${describeUa(ctx?.ua)}`,
+      ].filter(Boolean);
+      app.notifier?.ownerMail(`[BackComTrader] Khách đăng ký mới: ${String(user.name || user.email).slice(0, 60)}`, lines.join('\n\n'), {
+        ctaUrl: `${origin}/admin/users`, ctaLabel: 'Mở trang quản trị', replyTo: user.email,
+      });
+      app.notifier?.admin(`Khách đăng ký mới #${user.id}: ${user.name || '—'} · ${user.email} (${method === 'google' ? 'Google' : 'email'})`);
+    } catch (e) { log.warn?.('[signup-alert]', e.message); }
+  }
+
   // ------------------------------------------------------------------------------------------------ providers
   route('GET', '/api/auth/providers', (ctx) => ok(ctx.res, {
     google: config.google.configured,
@@ -170,7 +190,10 @@ export function registerAuthRoutes(route, app) {
       return redirect(ctx.res, '/app/login?two_factor=1');
     }
     signIn(ctx, user, { persistent: st.r !== 0, method: 'google' });
-    if (created) mailer.trySend('welcome', { to: user.email, locale: user.locale, data: { name: user.name, url: links.dashboard } });
+    if (created) {
+      announceSignup(user, { method: 'google', ctx });
+      mailer.trySend('welcome', { to: user.email, locale: user.locale, data: { name: user.name, url: links.dashboard } });
+    }
     // owner rule: admin accounts always land on the admin panel after Google sign-in; an /admin deep link and a chart
     // callback (/vi|en/tools/chart, sign-in required) are kept.
     const nextUrl = safeNext(st.next, origin);
@@ -205,6 +228,7 @@ export function registerAuthRoutes(route, app) {
       const user = users.create({ email, name, firstName: firstName || null, lastName: lastName || null, passwordHash: await hashPassword(password), locale });
       const referrer = users.byReferralCode(b.referral_code || b.ref);
       if (referrer && referrer.id !== user.id) app.db.prepare('UPDATE users SET referred_by = ? WHERE id = ? AND referred_by IS NULL').run(referrer.id, user.id);
+      announceSignup(user, { method: 'password', ctx, referrer: referrer && referrer.id !== user.id ? referrer : null }); // before the verify mail (tests read the last mail)
       sendVerification(user);
     } else if (limiter.hit(`register-mail:${existing.id}`, 3, 60 * MIN).allowed) {
       // Same answer as a new sign-up (no account enumeration); the real owner gets a useful e-mail instead.

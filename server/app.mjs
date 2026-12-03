@@ -105,6 +105,7 @@ export function createApp({ config, mailTransport = null, now = Date.now, fetchI
   // Machine webhooks that authenticate themselves (Telegram: secret path + X-Telegram-Bot-Api-Secret-Token header).
   app.csrfExemptPrefixes = ['/api/telegram/webhook'];
   app.notifier = new Notifier({ db, mailer, telegram, now, log });
+  app.notifier.adminEmails = config.adminEmails || []; // owner mail (sign-ups…) also goes to ADMIN_EMAILS
   app.bot = new TelegramBot(app);
   app.notifier.bot = app.bot;
   // permanently failed mail -> admin Telegram alert (at most 10 an hour)
