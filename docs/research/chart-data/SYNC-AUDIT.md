@@ -58,16 +58,16 @@ of the year; it now follows New York DST. The bar countdown follows the session 
 
 ## 3. Delays and live-update latency
 
-Measured 2026-12-03 from a browser in Vietnam (Playwright, local build, 25 s; "e2e" = source event time → next animation
+Binance / Hyperliquid rows: measured 2026-12-03 from a browser in Vietnam (Playwright, local build, 25 s; "e2e" = source event time → next animation
 frame after our callback, i.e. painted; includes clock skew, ±20 ms). Server poll numbers are the VPS's own.
 
 | Feed | Transport | Source update interval | e2e median / p90 | Legend badge |
 |---|---|---|---|---|
 | Binance spot | browser → `stream.binance.com` WS: kline (pushes every ~2 s) **+ aggTrade (every trade)** | per trade | **41 / 51 ms** (1447 updates in 25 s) | Binance · trực tiếp |
 | Hyperliquid (HL perps, XAUUSD/EURUSD proxies) | browser → `api.hyperliquid.xyz` WS: candle **+ trades** channel | per fill (~1 block) | **347 / 670 ms** (xyz:GOLD); BTC trades median 334 ms | Hyperliquid · spot proxy / perp · trực tiếp |
-| Yahoo FX majors (relay) | server polls v7 *spark* every 2 s (one request per 20 watched symbols) → SSE | USDJPY 2–4 s, EURUSD **60 s**, 4 decimals | USDJPY ≈2.5 s, EURUSD 18–44 s (Yahoo stamps EURUSD per minute) | Yahoo FX · gần trực tiếp |
+| Yahoo FX majors (relay) | server polls v7 *spark* every 2 s (one request per 20 watched symbols) → SSE | USDJPY 1–3 s, EURUSD **60 s**, 4 decimals | live site (backcomtrader.vn, 30 s): USDJPY **1.3 / 2.1 s**; EURUSD ≈17 s (Yahoo stamps EURUSD once a minute) | Yahoo FX · gần trực tiếp |
 | Yahoo US stocks / cash indices (relay) | same | real-time during the session | ≈2–4 s (poll + Yahoo) — measure in session | Yahoo · trực tiếp |
-| Yahoo CME / COMEX / NYMEX / ICE (relay) | same | quotes change every 2–4 s but are **10 min old** (exchange licence) | ≈611 s | Yahoo · COMEX · trễ 10 phút |
+| Yahoo CME / COMEX / NYMEX / ICE (relay) | same | quotes change every 2–4 s but are **10 min old** (exchange licence) | live site: 602 / 604 s | Yahoo · COMEX · trễ 10 phút |
 | VNDirect (relay) | server polls the last 1-minute bar every max(2 s, 0.25 s × symbols) → SSE | VNDirect's chart feed (not measured in session yet) | poll ≤2 s + source | VNDirect · trực tiếp |
 
 Previously relay symbols polled `/api/market/bars` every 20 s per pane (30 s for quotes). Now one EventSource per page
@@ -79,6 +79,11 @@ closed candles still equal the REST klines exactly. Rendering is already coalesc
 
 The legend shows the source + delay badge and, next to it, the live lag: `41 ms`, `trễ ~2.5 s` (source time known) or
 `· 1.4 s` (age of the last tick when the source does not stamp events).
+
+Yahoo's edge caches an identical spark URL for minutes (`Cache-Control: public, max-age=300`): the first deploy saw
+one frozen answer per 5 min, so each poll now carries a per-poll query value (`&_=<ms>`), which brought USDJPY from
+"frozen" to 1.3 s. Node-side check of the same feeds (`verify-chart-sync --latency=30`, live relay): Binance aggTrade
+31 / 39 ms, kline push 29 ms (every ~2 s), Hyperliquid trades BTC 281 / 387 ms, xyz:GOLD 284 / 538 ms.
 
 Server side (`server/lib/market/stream.mjs`): only symbols someone is watching, only while their market is open, only while
 a stream is connected; Yahoo errors / 429 double the poll interval up to 30 s; ≤4 streams per IP, ≤400 in total;
