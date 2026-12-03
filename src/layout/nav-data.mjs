@@ -1,7 +1,7 @@
 // Header + footer data for VI/EN, extracted verbatim from backcom.io (2026-12-01). OWNER: T0-foundation.
 // Icons are the source's inline SVGs. /go/* redirect links are resolved to their real targets.
 import { isHiddenHref, isSupported, venueOf, kindSupported } from '../config/brokers.mjs';
-import { SOCIALS } from '../config/brand.mjs';
+import { SOCIALS, SHOW_EA } from '../config/brand.mjs';
 
 export const NAV = {
  "vi": {
@@ -1419,6 +1419,7 @@ for (const lang of ['vi', 'en']) {
 const hiddenEntry = (e) => {
   if (!e || typeof e !== 'object') return false;
   if (e.href && isHiddenHref(e.href)) return true;
+  if (!SHOW_EA && e.href && /\/lamboea(\/|$)/.test(e.href)) return true; // owner: Nam Anh EA hidden (brand.mjs SHOW_EA)
   const san = String(e.href || '').match(/[?&]san=([\w-]+)/);
   if (san && venueOf(san[1]) && !isSupported(san[1])) return true;
   const name = e.label || e.title;

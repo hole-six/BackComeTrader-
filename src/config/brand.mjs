@@ -73,6 +73,8 @@ export const PARTNER_GO = Object.freeze({
   vantage: Object.freeze({ name: 'Vantage', href: 'https://www.vantagemarkets.com/' }),
 });
 export const EA_NAME = 'Nam Anh EA';
+// Owner 2026-12-03: hide the Nam Anh EA entry from the header menu, mobile drawer and footer. true = show again.
+export const SHOW_EA = false;
 export const CONTACT = Object.freeze({
   phone: '0826.016.666',
   telephone: '+84826016666',
