@@ -1148,8 +1148,9 @@ User-Agent (free).
     `BackComTrader data job <ops e-mail>`. Not a secret, but keep it in the env file.
   - `VN_DATA_PROVIDER` (`fiingroup` | `vietstock` | `ssi`) + `VN_DATA_API_KEY`, or for SSI FastConnect
     `SSI_CONSUMER_ID` + `SSI_CONSUMER_SECRET` — VN screener, live prices (90 s) and the fast tick (15 s in VN hours).
-  - `BDS_DATASET_PROVIDER`, `BDS_DATASET_URL`, `BDS_DATASET_TOKEN` — licensed real-estate export (asking prices + rents
-    per district and type, monthly).
+  - Real estate (Khác → BĐS): **no key** since 2026-12-03 — the nightly job `bds` (`server/integrations/hub-bds.mjs`)
+    aggregates public asking prices from Cho Tot Nhà + Mogi.vn (see docs/DECISIONS.md "Chart hub BĐS data"). Optional:
+    `BDS_CRAWL=off` (rebuild files from stored aggregates only), `BDS_DB_PATH` (default `/var/lib/backcomtrader/bds.db`).
   - Optional: `FRED_API_KEY` (FRED JSON API; the CSV used by default needs no key), `INDEX_PE_PROVIDER` +
     `INDEX_PE_API_KEY` (Nasdaq 100 / DAX P/E; without them those two rows are omitted), `NEWS_USER_AGENT` (identifies our
     RSS fetcher), `KALSHI_API_KEY_ID` + `KALSHI_PRIVATE_KEY_PEM` (only if Kalshi keeps refusing anonymous reads).
@@ -1158,8 +1159,8 @@ User-Agent (free).
   - VN data: contact FiinGroup (FiinPro-X API), VietstockFinance or SSI (FastConnect Data at iboard.ssi.com.vn →
     API service registration) and ask for a licence that allows **public display** on a website; they send the key or
     consumer id/secret.
-  - Real estate: a data licence from a listing portal or research firm (e.g. batdongsan.com.vn market data, DKRA, Savills,
-    CBRE) that allows public display; ask for a monthly CSV/JSON export URL and token. Do not scrape portals.
+  - Real estate: nothing to get. If a portal objects to the aggregate crawl, a licensed export (batdongsan.com.vn market
+    data, DKRA, Savills, CBRE) can replace it behind the same files.
   - FRED: fredaccount.stlouisfed.org → API Keys (free). Kalshi: kalshi.com → Account → API keys (free).
   - Index P/E: an index-data vendor licence (e.g. Nasdaq Data Link, Deutsche Börse/STOXX data) — optional.
 - **Paste safely:** `node server/setup.mjs` on the VPS (or `sudo` edit `/etc/backcomtrader/api.env`), never in git.

@@ -1,5 +1,5 @@
 // Starts the chart hub data jobs (server/lib/hub-runtime.mjs scheduler) from Jobs.start(): market (hub-market.mjs), news
-// (hub-news.mjs) and the trade/liquidation collector (hub-collector.mjs). Output root: HUB_DATA_DIR, default <dir of
+// (hub-news.mjs), real estate (hub-bds.mjs) and the trade/liquidation collector (hub-collector.mjs). Output root: HUB_DATA_DIR, default <dir of
 // DB_PATH>/data (production: /var/lib/backcomtrader/data, served by nginx at /data/). Env switches: HUB_DATA=off (all),
 // HUB_COLLECTOR=off (collector only). Each module is optional: one that fails to load is logged and skipped.
 import { dirname, isAbsolute, join } from 'node:path';
@@ -19,7 +19,7 @@ export function startHubData(app) {
   const hub = new HubData({ root, fetchImpl: app.fetchImpl, log });
   (async () => {
     const jobs = [], services = [];
-    for (const [file, pick] of [['./hub-market.mjs', 'jobs'], ['./hub-news.mjs', 'jobs'], ['./hub-collector.mjs', 'service']]) {
+    for (const [file, pick] of [['./hub-market.mjs', 'jobs'], ['./hub-news.mjs', 'jobs'], ['./hub-bds.mjs', 'jobs'], ['./hub-collector.mjs', 'service']]) {
       try {
         const m = await import(file);
         if (pick === 'jobs' && typeof m.jobs === 'function') jobs.push(...m.jobs());
