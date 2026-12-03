@@ -194,13 +194,10 @@ function pagerHtml(lang, page, total) {
     return `<a href="${hubUrl(lang, p.n)}">${p.n}</a>`;
   }).join('')}</nav>`;
 }
-function sidebarHtml(M, externalReading) {
+function sidebarHtml(M) {
   const { lang, t } = M;
   const h = t.hub;
   const idx = M.items.map((it) => [it.title, it.url]);
-  for (const { books = [] } of externalReading) {
-    idx.push(...books.map(({ title, url }) => [title, url]));
-  }
   return `<aside class="lib-side" aria-label="${esc(h.wFeatured)} · ${esc(h.wTopics)} · ${esc(h.wArchive)}">
   <div class="lib-w lib-w--search" role="search">
     <div class="lib-sbox"><input id="lib-q" type="search" placeholder="${esc(h.searchPh)}" aria-label="${esc(h.searchPh)}" autocomplete="off" data-none="${esc(h.noHits)}" data-fold="${esc(h.foldNote)}"><button type="button" data-lib-sbtn aria-label="${esc(h.searchBtn)}">${ICON.search}</button></div>
@@ -334,17 +331,6 @@ function booksPage(ctx, M, catalog) {
   const cats = catalog.categories || {};
   const wpm = catalog.wpm.en;
   const url = `/${lang}/library/books`;
-  const externalReading = catalog.externalReading || [];
-  const externalTitle = lang === 'vi' ? 'Nguồn đọc thêm' : 'Further reading';
-  const externalBooks = externalReading.reduce((total, { books }) => total + (books?.length || 0), 0);
-  const externalJump = lang === 'vi' ? `Xem ${externalBooks} sách trên AnyFlip` : `Browse ${externalBooks} books on AnyFlip`;
-  const openOnAnyFlip = lang === 'vi' ? 'Các bản đọc mở trên AnyFlip.' : 'These editions open in the AnyFlip reader.';
-  const sourceBooks = (books) => `<ul class="lib-source-books">
-${books.map(({ title, pages, url: href, edition }) => `<li><a href="${esc(href)}">
-    <span class="lib-source-books__title">${esc(title)}</span>
-    <small>${[edition, `${fmtNum(pages, lang)} ${lang === 'vi' ? 'trang' : 'pages'}`].filter(Boolean).map(esc).join(' · ')}</small>
-  </a></li>`).join('\n')}
-</ul>`;
   const card = (b) => `<article class="lib-book" data-doc="book:${esc(b.slug)}" data-chs="${b.chapters.length}">
   <a class="lib-book__link" href="${bookUrl(lang, b)}" tabindex="-1" aria-hidden="true">${cover(b, lang)}</a>
   <div class="lib-book__body">
@@ -357,17 +343,11 @@ ${books.map(({ title, pages, url: href, edition }) => `<li><a href="${esc(href)}
 </article>`;
   const main = `<h1 class="lib-pagetitle">${esc(t.hub.booksH1)}</h1>
 <p class="lib-lead">${esc(t.hub.booksLead)}</p>
-${externalBooks ? `<p class="lib-lead"><a class="lib-link" href="#lib-external-reading">${esc(externalJump)} ${ICON.chevR}</a></p>` : ''}
 <section class="lib-continue" data-continue hidden aria-labelledby="lib-cont-t">
   <div class="lib-sec-head"><h2 id="lib-cont-t">${ICON.clock} ${esc(t.continueReading)}</h2><button type="button" class="lib-link" data-clear-recent>${esc(t.clear)}</button></div>
   <div class="lib-continue__list" data-continue-list></div>
 </section>
 <div class="lib-books">${M.books.map(card).join('\n')}</div>
-${externalReading.length ? `<section class="lib-about" aria-labelledby="lib-external-reading">
-  <h2 id="lib-external-reading">${esc(externalTitle)}</h2>
-  ${externalBooks ? `<p>${esc(openOnAnyFlip)}</p>` : ''}
-  ${externalReading.map(({ url: href, label, books }) => `<p class="lib-source-label"><a href="${esc(href)}">${esc(label[lang])}</a></p>${books?.length ? sourceBooks(books) : ''}`).join('\n')}
-</section>` : ''}
 <section class="lib-about"><h2>${ICON.info} ${esc(t.aboutTitle)}</h2><p>${t.aboutBody}</p>
   <ul class="lib-keys"><li><kbd>←</kbd><kbd>→</kbd> ${esc(t.keyChapter)}</li><li><kbd>T</kbd> ${esc(t.keyToc)}</li><li><kbd>F</kbd> ${esc(t.keyFocus)}</li><li><kbd>/</kbd> ${esc(t.keySearch)}</li></ul></section>`;
   return hubPage(ctx, M, { kind: 'books', url, current: 'books', main, alternates: { vi: '/vi/library/books', en: '/en/library/books' },
@@ -707,7 +687,7 @@ export default async function library(ctx) {
   const models = {};
   for (const lang of ctx.langs) {
     const M = buildModel(lang, books, loadPosts(root, lang), catalog);
-    M.sidebar = sidebarHtml(M, catalog.externalReading || []);
+    M.sidebar = sidebarHtml(M);
     models[lang] = M;
   }
 
