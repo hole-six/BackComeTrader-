@@ -93,6 +93,7 @@ describe('VI names (deterministic dictionary)', () => {
     assert.equal(viTitle('ISM Services PMI'), 'PMI dịch vụ ISM');
     assert.equal(viTitle('Unemployment Claims'), 'Đơn xin trợ cấp thất nghiệp lần đầu');
     assert.equal(viTitle('RatingDog Services PMI'), 'PMI dịch vụ RatingDog');
+    assert.equal(viTitle('S&P Global Manufacturing & Services PMI'), null);
     assert.equal(viTitle('10-y Bond Auction'), 'Đấu giá trái phiếu 10 năm');
     assert.equal(viTitle('Fed Chair Powell Speaks'), 'Chủ tịch Fed Powell phát biểu');
     assert.equal(viTitle('German Buba President Nagel Speaks'), 'Chủ tịch Bundesbank Nagel phát biểu');
@@ -158,6 +159,10 @@ describe('merge: schedule + actuals', () => {
     const ev = [{ id: 'a', ccy: 'EUR', country: 'de', title: 'German Final Services PMI', t: 0, forecast: '54.0', previous: '54.0' }];
     assert.equal(matchRows(ev, [{ ccy: 'EUR', country: 'fr', title: 'HCOB France Services PMI', t: 0, actual: '1', consensus: '54.0', previous: '54.0' }]).pairs.length, 0);
     assert.equal(matchRows(ev, [{ ccy: 'EUR', country: 'de', title: 'HCOB Germany Services PMI', t: 60_000, actual: '54.2', consensus: '54.0', previous: '52.5' }]).pairs.length, 1);
+    // times 31 min apart: paired only when title, forecast and previous all agree
+    const far = 31 * 60_000;
+    assert.equal(matchRows(ev, [{ ccy: 'EUR', country: 'de', title: 'HCOB Germany Services PMI', t: far, actual: '54.2', consensus: '54.0', previous: '54.0' }]).pairs.length, 1);
+    assert.equal(matchRows(ev, [{ ccy: 'EUR', country: 'de', title: 'HCOB Germany Services PMI', t: far, actual: '54.2', consensus: '54.0', previous: '52.5' }]).pairs.length, 0);
   });
 
   test('legacy snapshot shape (consumers: hub alerts, chart band, hub News, /tools tile)', () => {

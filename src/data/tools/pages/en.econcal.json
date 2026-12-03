@@ -35,7 +35,7 @@
     "num": "01",
     "h3": "Pick The Days You Want To See",
     "html": "<p>The calendar opens on <strong>Today</strong>. Press <strong>Yesterday</strong>, <strong>Tomorrow</strong>, <strong>This week</strong> or <strong>Next week</strong> to change the view. Each day is its own block whose date header stays pinned while you scroll, and today is outlined in gold. The gold strip on top is the next high-impact release with a live countdown; tap it to jump to that row.</p>",
-    "img": "/anh/cong-cu/economic-calendar-pick-days-and-weeks-1280.webp",
+    "img": "/anh/cong-cu/economic-calendar-pick-days-and-weeks-v2-1280.webp",
     "alt": "Economic calendar on Today: the next high-impact release strip with its countdown and the Yesterday, Today, Tomorrow, This week, Next week, Custom buttons",
     "w": "1280",
     "h": "800"
@@ -44,7 +44,7 @@
     "num": "02",
     "h3": "Filter By Impact Level",
     "html": "<p>The three bars just before each event name show its expected impact: one grey bar is low, two amber bars are medium, three red bars are high. Use the <strong>High</strong>, <strong>Medium</strong> and <strong>Low</strong> buttons to switch each level on or off, or tick <strong>High impact only</strong> to keep just the market movers such as NFP, CPI and rate decisions.</p>",
-    "img": "/anh/cong-cu/economic-calendar-high-impact-only-filter-1280.webp",
+    "img": "/anh/cong-cu/economic-calendar-high-impact-only-filter-v2-1280.webp",
     "alt": "High impact only ticked: this week’s list keeps only the three-red-bar releases",
     "w": "1280",
     "h": "800"
@@ -53,7 +53,7 @@
     "num": "03",
     "h3": "Choose Currencies And Search",
     "html": "<p>All nine currencies are shown by default: USD, EUR, GBP, JPY, AUD, NZD, CAD, CHF and CNY. Tap a code to hide or show it, or <strong>All</strong> to select or clear them all; for EURUSD keep just USD and EUR. The search box filters by event name, for example CPI or rate. Your choices are remembered for next time.</p>",
-    "img": "/anh/cong-cu/economic-calendar-switch-currency-to-eur-1280.webp",
+    "img": "/anh/cong-cu/economic-calendar-switch-currency-to-eur-v2-1280.webp",
     "alt": "Currency buttons with only USD and EUR selected and CPI typed in the search box",
     "w": "1280",
     "h": "800"
@@ -62,7 +62,7 @@
     "num": "04",
     "h3": "Read Actual Against Forecast",
     "html": "<p><strong>Previous</strong> is the last reading (when it is revised, the new figure appears right under it), <strong>Forecast</strong> is what the market expects, and <strong>Actual</strong> appears once the figure is out. Actual turns green when it is better than the forecast for the currency and red when it is worse; for unemployment and jobless claims a lower number is the better one. With no forecast, the calendar compares against the previous reading. A row that has just received its figure is tagged <strong>Just released</strong>; our guide to <a href=\"/en/what-is-nonfarm-payrolls-how-to-read-nfp\">reading the NFP report</a> walks through a real release.</p>",
-    "img": "/anh/cong-cu/economic-calendar-actual-forecast-previous-columns-1280.webp",
+    "img": "/anh/cong-cu/economic-calendar-actual-forecast-previous-columns-v2-1280.webp",
     "alt": "The Actual, Forecast and Previous columns: actual in green when better than forecast, red when worse",
     "w": "1280",
     "h": "800"
@@ -71,7 +71,7 @@
     "num": "05",
     "h3": "Review A Custom Range",
     "html": "<p>Press <strong>Custom</strong>, pick a start and an end date, then press <strong>Show</strong>. Any span of up to 62 days works, enough to review last month’s NFP and CPI prints, because every week is kept with its actual figures.</p>",
-    "img": "/anh/cong-cu/economic-calendar-custom-date-range-1280.webp",
+    "img": "/anh/cong-cu/economic-calendar-custom-date-range-v2-1280.webp",
     "alt": "Custom mode with the two date fields, the Show button and the time zone selector",
     "w": "1280",
     "h": "800"
@@ -80,7 +80,7 @@
     "num": "06",
     "h3": "Pick Your Time Zone",
     "html": "<p>Times default to Vietnam time (GMT+7). Choose London, New York, Tokyo, your device’s zone or another city in the <strong>Time zone</strong> box; days regroup by the date in that zone and your choice is remembered.</p>",
-    "img": "/anh/cong-cu/economic-calendar-time-zone-line-local-date-1280.webp",
+    "img": "/anh/cong-cu/economic-calendar-time-zone-line-local-date-v2-1280.webp",
     "alt": "Time zone box set to New York, with the day blocks regrouped by New York date",
     "w": "1280",
     "h": "800"

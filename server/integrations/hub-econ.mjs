@@ -172,13 +172,15 @@ export function matchRows(events, rows) {
   rows.forEach((r, ri) => {
     const rt = tokens(r.title);
     for (const e of events) {
-      if (e.ccy !== r.ccy || Math.abs(e.t - r.t) > 5 * MIN) continue;
+      const dt = Math.abs(e.t - r.t);
+      if (e.ccy !== r.ccy || dt > 90 * MIN) continue;
       if (e.ccy === 'EUR' && (e.country || 'eu') !== r.country) continue;
       const tok = jaccard(tokens(e.title), rt);
       const fc = e.forecast && r.consensus ? (numEq(e.forecast, r.consensus) ? 2 : -1.5) : 0;
       const pv = e.previous && r.previous ? (numEq(e.previous, r.previous) ? 1.5 : -0.5) : 0;
       const score = tok * 2 + fc + pv;
-      if (score >= 1 && (tok > 0 || fc > 0)) cand.push([score, e, ri]);
+      if (dt > 5 * MIN && !(fc > 0 && pv > 0 && tok >= 0.5)) continue;   // times disagree: only an exact title + forecast + previous match
+      if (score >= 1 && (tok > 0 || fc > 0)) cand.push([score - (dt > 5 * MIN ? 0.5 : 0), e, ri]);
     }
   });
   cand.sort((a, b) => b[0] - a[0]);

@@ -123,6 +123,7 @@ function base(s) {
   if ((m = /^(.+?)\s+(manufacturing|services|composite|construction|non-manufacturing)\s+pmi$/i.exec(s))) {
     const sec = { manufacturing: 'sản xuất', services: 'dịch vụ', composite: 'tổng hợp', construction: 'xây dựng', 'non-manufacturing': 'phi sản xuất' }[m[2].toLowerCase()];
     const brand = m[1].replace(/\b(?:germany|france|italy|spain|eurozone|india|china|japan|uk|us)\b/ig, '').replace(/\s+/g, ' ').trim();
+    if (/manufacturing|services|composite|&|\band\b/i.test(brand)) return null;   // "X Manufacturing & Services PMI": keep English
     return `PMI ${sec}${brand ? ' ' + brand : ''}`;
   }
   if ((m = /^core\s+(.+)$/i.exec(s)) && BASE[m[1].toLowerCase()]) return `${BASE[m[1].toLowerCase()]} lõi`;

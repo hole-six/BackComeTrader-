@@ -35,7 +35,7 @@
     "num": "01",
     "h3": "Chọn Ngày Hoặc Tuần Cần Xem",
     "html": "<p>Lịch mở sẵn ở <strong>Hôm nay</strong>. Bấm <strong>Hôm qua</strong>, <strong>Ngày mai</strong>, <strong>Tuần này</strong> hoặc <strong>Tuần sau</strong> để đổi khung xem. Mỗi ngày là một khối riêng, tiêu đề ngày bám trên đầu khi bạn cuộn, ngày hôm nay viền vàng. Khung vàng trên cùng là tin tác động cao kế tiếp kèm đồng hồ đếm ngược; bấm vào để cuộn tới đúng dòng đó.</p>",
-    "img": "/anh/cong-cu/lich-kinh-te-chon-ngay-va-tuan-can-xem-1280.webp",
+    "img": "/anh/cong-cu/lich-kinh-te-chon-ngay-va-tuan-can-xem-v2-1280.webp",
     "alt": "Lịch kinh tế ở chế độ Hôm nay: khung tin tác động cao kế tiếp có đồng hồ đếm ngược, hàng nút Hôm qua, Hôm nay, Ngày mai, Tuần này, Tuần sau, Tùy chọn",
     "w": "1280",
     "h": "800"
@@ -44,7 +44,7 @@
     "num": "02",
     "h3": "Lọc Theo Mức Tác Động",
     "html": "<p>Ba vạch ngay trước tên sự kiện cho biết mức tác động: 1 vạch xám là thấp, 2 vạch vàng là trung bình, 3 vạch đỏ là cao. Bấm các nút <strong>Cao</strong>, <strong>Trung bình</strong>, <strong>Thấp</strong> để bật hoặc tắt từng mức, hoặc tích <strong>Chỉ tác động cao</strong> để chỉ giữ những tin như NFP, CPI hay quyết định lãi suất.</p>",
-    "img": "/anh/cong-cu/lich-kinh-te-loc-chi-tin-tac-dong-cao-1280.webp",
+    "img": "/anh/cong-cu/lich-kinh-te-loc-chi-tin-tac-dong-cao-v2-1280.webp",
     "alt": "Ô Chỉ tác động cao đang tích, bảng tuần này chỉ còn các tin ba vạch đỏ",
     "w": "1280",
     "h": "800"
@@ -53,7 +53,7 @@
     "num": "03",
     "h3": "Chọn Đồng Tiền Và Tìm Sự Kiện",
     "html": "<p>Mặc định lịch hiện cả 9 đồng tiền: USD, EUR, GBP, JPY, AUD, NZD, CAD, CHF và CNY. Bấm một mã để ẩn hoặc hiện đồng đó, bấm <strong>Tất cả</strong> để chọn hoặc bỏ chọn hết; với EURUSD chỉ cần giữ USD và EUR. Ô tìm kiếm lọc theo tên tiếng Việt lẫn tiếng Anh, ví dụ gõ CPI hay lãi suất. Lựa chọn của bạn được nhớ cho lần mở sau.</p>",
-    "img": "/anh/cong-cu/lich-kinh-te-doi-dong-tien-sang-eur-1280.webp",
+    "img": "/anh/cong-cu/lich-kinh-te-doi-dong-tien-sang-eur-v2-1280.webp",
     "alt": "Hàng nút đồng tiền chỉ giữ USD và EUR, ô tìm kiếm đang gõ CPI",
     "w": "1280",
     "h": "800"
@@ -62,7 +62,7 @@
     "num": "04",
     "h3": "Đọc Cột Thực Tế, Dự Báo, Kỳ Trước",
     "html": "<p><strong>Trước đó</strong> là số của lần công bố trước (nếu kỳ trước bị điều chỉnh, số mới hiện ngay bên dưới), <strong>Dự báo</strong> là mức thị trường đang chờ, <strong>Thực tế</strong> chỉ có sau giờ công bố. Số thực tế tô xanh khi tốt hơn dự báo cho đồng tiền và tô đỏ khi kém hơn; với tỷ lệ thất nghiệp hay đơn trợ cấp thất nghiệp thì số thấp hơn mới là tốt. Khi chưa có dự báo, lịch so với kỳ trước. Dòng vừa có số được gắn nhãn <strong>Vừa công bố</strong>; cách đọc kỹ một bản tin có ở bài <a href=\"/vi/cpi-my-la-gi\">CPI Mỹ là gì</a>.</p>",
-    "img": "/anh/cong-cu/lich-kinh-te-cot-thuc-te-du-bao-ky-truoc-1280.webp",
+    "img": "/anh/cong-cu/lich-kinh-te-cot-thuc-te-du-bao-ky-truoc-v2-1280.webp",
     "alt": "Ba cột Thực tế, Dự báo, Trước đó: số thực tế tô xanh khi tốt hơn dự báo, tô đỏ khi kém hơn",
     "w": "1280",
     "h": "800"
@@ -71,7 +71,7 @@
     "num": "05",
     "h3": "Xem Lại Một Khoảng Ngày Và Đổi Múi Giờ",
     "html": "<p>Bấm <strong>Tùy chọn</strong>, chọn ngày bắt đầu và ngày kết thúc rồi bấm <strong>Xem</strong>; khoảng chọn dài tối đa 62 ngày, đủ để soát lại kết quả NFP hay CPI của tháng trước vì lịch lưu lại mọi tuần kèm số thực tế. Giờ mặc định là giờ Việt Nam; muốn xem theo giờ London, New York hay Tokyo thì đổi ở ô <strong>Múi giờ</strong>.</p>",
-    "img": "/anh/cong-cu/lich-kinh-te-chon-khoang-ngay-tuy-y-1280.webp",
+    "img": "/anh/cong-cu/lich-kinh-te-chon-khoang-ngay-tuy-y-v2-1280.webp",
     "alt": "Chế độ Tùy chọn với hai ô ngày, nút Xem và ô Múi giờ",
     "w": "1280",
     "h": "800"
@@ -80,8 +80,8 @@
     "num": "06",
     "h3": "Mở Bài Giải Thích Từ Tên Sự Kiện",
     "html": "<p>Tên sự kiện có gạch chân là liên kết sang bài phân tích riêng: các tin PCE, GDP và lãi suất của Mỹ dẫn tới bài về <a href=\"/vi/pce-la-gi-fed-uu-tien-pce-hon-cpi\">PCE</a>, <a href=\"/vi/gdp-la-gi-gdp-my-anh-huong-thi-truong\">GDP Mỹ</a> và <a href=\"/vi/fomc-la-gi-lich-hop-fomc-2026\">lịch họp FOMC</a>. Với bảng lương phi nông nghiệp, xem thêm <a href=\"/vi/nonfarm-la-gi-cach-doc-bang-luong-phi-nong-nghiep-my\">cách đọc tin Nonfarm</a>.</p>",
-    "img": "/anh/cong-cu/lich-kinh-te-ten-su-kien-co-link-bai-pce-gdp-1280.webp",
-    "alt": "Tuần 23–29/11/2026 lọc tin tác động cao: tên Core PCE Price Index và GDP Growth Rate có gạch chân, bấm vào là mở bài giải thích",
+    "img": "/anh/cong-cu/lich-kinh-te-ten-su-kien-co-link-bai-pce-gdp-v2-1280.webp",
+    "alt": "Khoảng ngày 20/11–06/12/2026 chỉ giữ USD và tìm gdp: tên Tổng sản phẩm quốc nội (GDP) và GDPNow có gạch chân, bấm vào là mở bài giải thích",
     "w": "1280",
     "h": "800"
    }
