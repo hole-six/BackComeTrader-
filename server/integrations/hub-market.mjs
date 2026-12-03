@@ -324,7 +324,7 @@ const sig5 = (v) => (Number.isFinite(v) ? +v.toPrecision(5) : v);
 /** Which codes this run should (re)compute: missing first, then rows older than 20 h when inside the window. */
 export function stockQueue(codes, file, nowMs, cfg) {
   const rows = (file && file.rows) || {}, skip = (file && file.skip) || {}, old = nowMs - 20 * 3_600_000, inWin = inWindow(nowMs, cfg.win);
-  const missing = codes.filter((c) => !rows[c] && !(skip[c] > old));
+  const missing = codes.filter((c) => (!rows[c] || rows[c].lq == null) && !(skip[c] > old)); // rows from the old format count as missing
   const stale = inWin ? codes.filter((c) => rows[c] && !(rows[c].at > old)).sort((a, b) => (rows[a].at || 0) - (rows[b].at || 0)) : [];
   return [...missing, ...stale].slice(0, cfg.chunk);
 }
