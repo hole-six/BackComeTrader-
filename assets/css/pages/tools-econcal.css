@@ -41,7 +41,7 @@ html[data-theme=light] .ecx-range input { color-scheme: light; }
 .ecx-fbtn:hover .ecx-badge { background: var(--color-cta-ink, #111); color: var(--color-accent); }
 .ecx-quick { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
 .ecx-fg { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
-.ecx-lbl { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--color-ink-dim); }
+.ecx-lbl { white-space: nowrap; font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--color-ink-dim); }
 .ecx-chips { display: flex; flex-wrap: wrap; gap: 5px; }
 .ecx-chip { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--color-edge-soft); background: var(--color-surface-2); color: var(--color-chart-label); font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; }
 .ecx-chip:hover { border-color: var(--color-accent-edge); color: var(--color-ink); }

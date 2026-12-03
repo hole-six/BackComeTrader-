@@ -94,8 +94,8 @@ const CAT_RULES = [
   ['employment', /\b(?:employment|payrolls?|non-?farm|unemployment|jobless|claims|claimant|jobs?|job openings|job cuts|layoffs|labou?r|earnings|wages?|wage price|hiring|participation rate|caged|productivity|jobs\/applications)\b/i],
   ['credit', /\b(?:credit|lending|loans?|mortgage|money supply|m1|m2|m3|m4|monetary base|deposits|bank lending|consumer credit|borrowing)\b/i],
   ['confidence', /\b(?:confidence|sentiment|optimism|climate|zew|ifo|sentix|tankan|economy watchers|business conditions|barometer|expectations|outlook survey|business outlook|nfib|kof)\b/i],
-  ['balance', /\b(?:trade balance|balance of trade|balance of payments|current account|budget|fiscal|deficit|surplus|exports?|imports?|terms of trade|tic|foreign direct investment|fdi|reserves?|debt|net exports|capital flows|treasury currency)\b/i],
-  ['activity', /\b(?:gdp|gdpnow|pmi|production|output|retail|sales|orders|spending|consumption|housing|home|homes|building|construction|permits|approvals|consents|starts|inventor(?:y|ies)|stocks?|storage|capacity|manufacturing|services|industrial|profits|vehicle|redbook|leading|crude|oil|gas|capex|capital expenditure|activity|income|dairy|milk|hpi|house price|investment|tertiary|machinery|shipments|business index|durables?|weekly statistical|index)\b/i],
+  ['balance', /\b(?:trade balance|balance of trade|balance of payments|current account|budget|fiscal|deficit|surplus|exports?|imports?|terms of trade|tic|foreign direct investment|fdi|reserves?|debt|net exports|capital flows|exchange flows|treasury currency)\b/i],
+  ['activity', /\b(?:gdp|gdpnow|pmi|production|output|retail|sales|orders|spending|consumption|housing|home|homes|building|construction|permits|approvals|consents|starts|inventor(?:y|ies)|stocks?|storage|capacity|manufacturing|services|industrial|profits|vehicle|redbook|leading|crude|oil|gas|capex|capital expenditure|activity|income|dairy|milk|hpi|house price|investment|tertiary|machinery|shipments|business index|durables?|registrations?|weekly statistical|index)\b/i],
 ];
 /** Category key (CATS) for a title; holidays and unknown titles are "other". */
 export function category(title) {
@@ -181,7 +181,7 @@ export const INFO_RULES = [
   ['home_sales', /home sales/i],
   ['hpi', /\bhpi\b|house price/i],
   ['trade_balance', /trade balance|balance of trade|exports|imports|terms of trade|trade index/i],
-  ['vehicle_sales', /vehicle sales|car sales|car registrations/i],
+  ['vehicle_sales', /vehicle sales|car sales|car registrations?|new car|vehicle registrations?/i],
   ['consumer_conf', /consumer (?:confidence|sentiment|climate)|gfk|uom|westpac consumer/i],
   ['investor_conf', /zew|sentix|investor confidence/i],
   ['business_conf', /business (?:confidence|climate|conditions|sentiment)|ifo|tankan|economy watchers|nab business|kof|optimism/i],

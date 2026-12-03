@@ -307,6 +307,9 @@ describe('classification tables (server/lib/econ-class.mjs)', () => {
     };
     for (const [cat, list] of Object.entries(want)) for (const t of list) assert.equal(category(t), cat, t);
     assert.equal(category('Milk Auctions'), 'activity');        // plural "Auctions" of dairy, not a bond
+    assert.equal(category('French Car Registration'), 'activity');
+    assert.equal(infoKey('Italian Car Registration'), 'vehicle_sales');
+    assert.equal(category('Foreign Exchange Flows'), 'balance');
   });
 
   test('direction table: lower is better for jobless, inflation and deficits; none for speeches, auctions, rate decisions', () => {
