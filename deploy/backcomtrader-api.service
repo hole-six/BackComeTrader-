@@ -4,7 +4,9 @@
 # Code lives in /var/www/backcomtrader/api (a copy of the repo's server/ folder incl. node_modules from `npm ci --omit=dev`).
 # Runtime: its own Node 24 in /opt/node24 (the system Node 18 belongs to other sites). bash deploy/deploy-api.sh installs both.
 # Secrets: /etc/backcomtrader/api.env (root:root, mode 600), read by systemd before dropping to User=deploy.
-# Data: /var/lib/backcomtrader (StateDirectory, owned by deploy) holds app.db and uploads/ (UPLOAD_DIR default).
+# Data: /var/lib/backcomtrader (StateDirectory, owned by deploy) holds app.db and uploads/ (UPLOAD_DIR default), plus data/:
+# public JSON written by the data jobs and served by nginx at /data/ (block BCT-DATA). Mode 0751 lets nginx traverse to
+# data/ without listing; app.db and uploads stay private (UMask 0077), data/ files are chmod 0644 by the writer.
 
 [Unit]
 Description=BackComTrader API (auth, rebates, wallets, admin) on 127.0.0.1:4700
@@ -27,8 +29,8 @@ TimeoutStopSec=15
 KillSignal=SIGTERM
 
 # Writable state
-StateDirectory=backcomtrader
-StateDirectoryMode=0750
+StateDirectory=backcomtrader backcomtrader/data
+StateDirectoryMode=0751
 UMask=0077
 
 # Hardening
