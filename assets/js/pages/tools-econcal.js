@@ -1,203 +1,239 @@
-/* T4-tools: Economic calendar — port of backcom.io component 77942.
-   Data: the source server-renders an `initial` payload covering today±30 days. Here that payload is the build-time
-   snapshot (/{lang}/tools/economic-calendar/econcal.json, same shape; contract in src/api/tools.md). Exactly as the source,
-   the client only calls the same-origin API when the requested range is outside `initial` (or initial failed):
-   /api/econcal then /api/econcal/week.json, starting from the endpoint that last succeeded, memoised per "from|to".
-   Offline fallback (static host, no /api): whatever part of the range the snapshot holds, else the source's "empty" copy.
-   Views: day / this week / next week / custom range (≤31 days, ±30 days around today); impact + currency filters;
-   VI shows Vietnam time as published, EN converts to the viewer's time zone (days grouped by UTC date). */
+/* Economic calendar (/vi|en/tools/economic-calendar). Live data: /data/econ/calendar.json (last week → next week) and
+   /data/econ/<yyyy-mm>.json archives, written by server/integrations/hub-econ.mjs (contract: src/api/tools.md §1).
+   Reloads every 60 s while the tab is visible; the next release gets a countdown; rows whose actual just arrived are
+   marked; actual is green/red against the forecast (server "better" flag). Views: yesterday / today / tomorrow / this week /
+   next week / custom range; filters: impact, currencies (majors + CNY), search, "high impact only"; time zone selector
+   (default Asia/Ho_Chi_Minh), all remembered in localStorage. Falls back to the embedded build-time copy when /data fails. */
 (function () {
   'use strict';
-  var CURS = ['AUD', 'CAD', 'CHF', 'CNY', 'EUR', 'GBP', 'JPY', 'NZD', 'USD'];
-  var DOW = ['dowSun', 'dowMon', 'dowTue', 'dowWed', 'dowThu', 'dowFri', 'dowSat'];
-  var IMP = [{ v: 'all', k: 'impAll' }, { v: 'med', k: 'impMed' }, { v: 'high', k: 'impHigh' }];
-  var IMPC = { low: 'l', medium: 'm', high: 'h' };
-  function p2(n) { return n < 10 ? '0' + n : String(n); }
-  function utc(d) { return Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10)); }
-  function add(d, n) { var r = new Date(utc(d) + 864e5 * n); return r.getUTCFullYear() + '-' + p2(r.getUTCMonth() + 1) + '-' + p2(r.getUTCDate()); }
-  function diff(a, b) { return Math.round((utc(b) - utc(a)) / 864e5); }
-  function dow(d) { return new Date(utc(d)).getUTCDay(); }
-  function monday(d) { return add(d, -((dow(d) + 6) % 7)); }
-  function dmy(d) { return d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(0, 4); }
-  function weekOf(today, k) { var f = add(monday(today), 7 * k); return { from: f, to: add(f, 6) }; }
-  function clampRange(a, b, bd) {
-    var lo = a <= b ? a : b, hi = a <= b ? b : a;
-    var f = lo < bd.min ? bd.min : lo > bd.max ? bd.max : lo, t = hi > bd.max ? bd.max : hi < bd.min ? bd.min : hi;
-    return { from: f, to: diff(f, t) > 30 ? add(f, 30) : t };
-  }
+  var KEY = 'bc_econcal_v2';
+  var IMPN = { low: 1, med: 2, high: 3, hol: 0 };
+  var FLAG = { us: 'us.country', gb: 'gb.country', au: 'au.country', ca: 'ca.country', ch: 'ch.country', jp: 'jp', cn: 'cn', de: 'de', eu: 'eu', nz: 'nz', fr: 'fr', it: 'it', es: 'es', world: 'world' };
+  var DAY = 864e5;
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-  function fmt(t, p) { return t.replace(/\{(\w+)\}/g, function (m, k) { return k in p ? String(p[k]) : m; }); }
-  var EP = ['/api/econcal', '/api/econcal/week.json'];
-  window.BCEC = { monday: monday, weekOf: weekOf, clampRange: clampRange, add: add, diff: diff };
-  function dateIn(tz) { return new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+  function p2(n) { return n < 10 ? '0' + n : String(n); }
+  function addDays(k, n) { var d = new Date(Date.parse(k + 'T00:00:00Z') + n * DAY); return d.toISOString().slice(0, 10); }
+  function dowOf(k) { return new Date(k + 'T00:00:00Z').getUTCDay(); }
+  function dmy(k) { return k.slice(8, 10) + '/' + k.slice(5, 7) + '/' + k.slice(0, 4); }
+  function fold(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd'); }
+  function load() { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } }
+  function save(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { /* private mode */ } }
 
   function boot() {
-    var el = document.querySelector('[data-ec-root]');
-    if (!el) return;
-    var cfg = JSON.parse(document.getElementById('ec-config').textContent);
-    var I = cfg.m, T = cfg.t, isVi = cfg.lang === 'vi';
-    var today = isVi ? dateIn('Asia/Ho_Chi_Minh') : new Date().toISOString().slice(0, 10);
-    var bounds = { today: today, min: add(today, -30), max: add(today, 30) };
-    var initial = null, initialP = null, epIndex = 0, cache = new Map(), data = { days: [] }, loading = true;
-    var st = { view: 'week', k: 0, day: today, imp: 'all', cur: 'USD', range: { from: today, to: weekOf(today, 1).to } };
-    var wk = { min: Math.ceil(diff(monday(today), monday(bounds.min)) / 7), max: Math.floor(diff(monday(today), monday(bounds.max)) / 7) };
-    // viewer time zone (EN only)
-    var zone = null, tf = null;
-    if (!isVi) {
-      try {
-        var z = Intl.DateTimeFormat().resolvedOptions().timeZone;
-        if (z) {
-          var off = -new Date().getTimezoneOffset(), a = Math.abs(off), mm = a % 60;
-          zone = { zone: z.replace(/_/g, ' '), offset: 'UTC' + (off >= 0 ? '+' : '-') + Math.floor(a / 60) + (mm ? ':' + (mm < 10 ? '0' : '') + mm : '') };
-          tf = { time: new Intl.DateTimeFormat('en-GB', { timeZone: z, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }),
-            day: new Intl.DateTimeFormat('en-GB', { timeZone: z, weekday: 'short', day: '2-digit', month: 'short' }),
-            key: new Intl.DateTimeFormat('en-CA', { timeZone: z, year: 'numeric', month: '2-digit', day: '2-digit' }) };
-        }
-      } catch (e) { zone = null; tf = null; }
-    }
-    var tzP = el.querySelector('[data-ec=tz]');
-    if (tzP) tzP.textContent = zone ? fmt(I.tzNotice, zone) : '';
+    var root = document.querySelector('[data-ecx]');
+    var cfgEl = document.getElementById('ecx-config');
+    if (!root || !cfgEl) return;
+    var cfg = JSON.parse(cfgEl.textContent), S = cfg.s, vi = cfg.lang === 'vi';
+    var $ = function (k) { return root.querySelector('[data-x="' + k + '"]'); };
+    var saved = load();
+    var tzOk = function (z) { try { new Intl.DateTimeFormat('en', { timeZone: z }); return true; } catch (e) { return false; } };
+    var st = {
+      view: saved.view && S.tabs[saved.view] && saved.view !== 'range' ? saved.view : 'today',
+      imps: Array.isArray(saved.imps) && saved.imps.length ? saved.imps : ['high', 'med', 'low'],
+      ccys: Array.isArray(saved.ccys) ? saved.ccys : cfg.curs.slice(),
+      hi: !!saved.hi, q: '', tz: saved.tz && tzOk(saved.tz) ? saved.tz : 'Asia/Ho_Chi_Minh', from: '', to: '',
+    };
+    // the device zone joins the list when it is not there
+    var tzSel = $('tz');
+    try {
+      var dz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (dz && cfg.tzs.indexOf(dz) < 0) { var o = document.createElement('option'); o.value = dz; o.textContent = S.tzLocal + ' (' + dz.replace(/_/g, ' ') + ')'; tzSel.appendChild(o); }
+      if (st.tz && !tzSel.querySelector('option[value="' + st.tz + '"]')) { var o2 = document.createElement('option'); o2.value = st.tz; o2.textContent = st.tz; tzSel.appendChild(o2); }
+    } catch (e) { /* old browser */ }
+    tzSel.value = st.tz;
+    $('hi').checked = st.hi;
 
-    function current() { return st.view === 'range' ? clampRange(st.range.from, st.range.to, bounds) : weekOf(today, st.k); }
-    function slice(r) {
-      return { from: r.from, to: r.to, days: (initial.days || []).filter(function (d) { return d.key >= r.from && d.key <= r.to; }) };
+    // ---------- time zone helpers
+    var fmtCache = {};
+    function fmt(tz) {
+      if (!fmtCache[tz]) fmtCache[tz] = {
+        day: new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }),
+        hm: new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }),
+      };
+      return fmtCache[tz];
     }
-    function loadInitial() {
-      if (!initialP) {
-        initialP = fetch(cfg.snapshot, { headers: { accept: 'application/json' } }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-          .then(function (j) { var d = j && j.data ? j.data : j; initial = { from: d.from, to: d.to, days: d.days || [], failed: !!d.failed || !d.days }; })
-          .catch(function () { initial = { from: '', to: '', days: [], failed: true }; });
+    function dayKey(ms) { return fmt(st.tz).day.format(new Date(ms)); }
+    function hm(ms) { return fmt(st.tz).hm.format(new Date(ms)); }
+    function todayKey() { return dayKey(Date.now()); }
+    function mondayOf(k) { return addDays(k, -((dowOf(k) + 6) % 7)); }
+    function span() {
+      var t = todayKey();
+      switch (st.view) {
+        case 'yesterday': return { from: addDays(t, -1), to: addDays(t, -1) };
+        case 'tomorrow': return { from: addDays(t, 1), to: addDays(t, 1) };
+        case 'week': return { from: mondayOf(t), to: addDays(mondayOf(t), 6) };
+        case 'week2': return { from: addDays(mondayOf(t), 7), to: addDays(mondayOf(t), 13) };
+        case 'range': return { from: st.from || t, to: st.to || addDays(t, 6) };
+        default: return { from: t, to: t };
       }
-      return initialP;
     }
-    // source M(): same-origin endpoints in order, starting from the index that last succeeded; non-2xx moves on
-    function api(q) {
-      var start = epIndex;
-      function attempt(i) {
-        if (i >= EP.length) return Promise.reject(new Error('econcal: all endpoints failed'));
-        var idx = (start + i) % EP.length;
-        return fetch(EP[idx] + '?' + q, { headers: { accept: 'application/json' } })
-          .then(function (x) { if (!x.ok) throw new Error(x.status); return x.json(); })
-          .then(function (j) { epIndex = idx; return j; }, function () { return attempt(i + 1); });
-      }
-      return attempt(0);
-    }
-    function fetchRange(r) {
-      return loadInitial().then(function () {
-        if (!initial.failed && r.from >= initial.from && r.to <= initial.to) return slice(r);
-        return api('from=' + r.from + '&to=' + r.to + '&locale=' + cfg.lang).catch(function (e) {
-          var part = initial.failed ? null : slice(r);
-          if (part && part.days.length) return part; // offline: the part of the range the snapshot holds
-          throw e;
-        });
+
+    // ---------- data
+    var live = null, liveAt = 0, failed = false, months = {}, seen = {}, fresh = {}, firstLoad = true;
+    function getJson(u) { return fetch(u, { cache: 'no-cache', headers: { accept: 'application/json' } }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+    function track(list) {
+      // an actual that appears between two loads marks the row "just released" for 10 min
+      var now = Date.now();
+      list.forEach(function (e) {
+        if (!firstLoad && e.actual && seen[e.id] === '') fresh[e.id] = now;
+        seen[e.id] = e.actual || '';
       });
     }
     function refresh() {
-      var r = current(), key = r.from + '|' + r.to;
-      if (cache.has(key)) { data = cache.get(key); render(); return; }
-      loading = true; render();
-      fetchRange(r).then(function (d) { cache.set(key, d); data = d; })
-        .catch(function () { data = { from: r.from, to: r.to, days: [], failed: true }; })
-        .then(function () { loading = false; if (current().from + '|' + current().to === key) render(); });
+      return getJson(cfg.live).then(function (j) {
+        if (!j || !Array.isArray(j.events)) throw new Error('bad');
+        live = j; liveAt = Date.now(); failed = false; track(j.events); firstLoad = false;
+      }).catch(function () { failed = true; if (live) live.pending = false; })
+        .then(function () { return needMonths(); }).then(render);
     }
-    function setWeek(k) { if (k < wk.min || k > wk.max) return; st.view = 'week'; st.k = k; refresh(); }
-    function setRange(r) { st.range = clampRange(r.from, r.to, bounds); st.view = 'range'; refresh(); }
-
-    function rowHtml(row, off, dayKey, useTf) {
-      var time = row.time, small = '';
-      if (useTf && tf) {
-        var t = new Date(row.iso);
-        if (!isNaN(t.getTime())) { time = tf.time.format(t); if (tf.key.format(t) !== dayKey) small = '<small>' + esc(tf.day.format(t)) + '</small>'; }
-      }
-      var past = row.iso ? Date.parse(row.iso) < Date.now() : row.past;
-      return '<div class="ec-r' + (past ? ' p' : '') + '"' + (off ? ' hidden' : '') + '><time class="ec-t" datetime="' + esc(row.iso) + '">' + esc(time) + small + '</time>' +
-        '<span class="ec-c"><i>' + esc(row.flag) + '</i>' + esc(row.cur) + '</span>' +
-        '<span class="ec-i ' + IMPC[row.imp] + '" title="' + esc(row.imp) + '"><i></i><i></i><i></i></span>' +
-        '<span class="ec-n">' + (row.href ? '<a href="' + esc(row.href) + '">' + esc(row.name) + '</a>' : esc(row.name)) + '</span>' +
-        '<span class="ec-v a' + (row.trend === 'up' ? ' up' : row.trend === 'down' ? ' dn' : '') + '" data-l="' + esc(T.actual) + '">' + esc(row.actual) + '</span>' +
-        '<span class="ec-v" data-l="' + esc(T.forecast) + '">' + esc(row.forecast) + '</span>' +
-        '<span class="ec-v v3" data-l="' + esc(T.previous) + '">' + esc(row.previous) + '</span></div>';
+    function needMonths() {
+      var r = span();
+      if (live && live.from && r.from >= live.from && r.to <= live.to) return Promise.resolve();
+      var ms = [], m = r.from.slice(0, 7);
+      while (m <= r.to.slice(0, 7) && ms.length < 4) { ms.push(m); var y = +m.slice(0, 4), mo = +m.slice(5, 7); m = mo === 12 ? (y + 1) + '-01' : y + '-' + p2(mo + 1); }
+      return Promise.all(ms.map(function (k) {
+        if (months[k] && Date.now() - months[k].at < 10 * 6e4) return null;
+        return getJson(cfg.month.replace('{m}', k)).then(function (j) { months[k] = { at: Date.now(), events: j.events || [] }; }).catch(function () { months[k] = { at: Date.now(), events: [] }; });
+      }));
+    }
+    function allEvents() {
+      var byId = {}, out = [];
+      Object.keys(months).forEach(function (k) { months[k].events.forEach(function (e) { byId[e.id] = e; }); });
+      ((live && live.events) || []).forEach(function (e) { byId[e.id] = e; });   // live wins over archives
+      Object.keys(byId).forEach(function (id) { out.push(byId[id]); });
+      return out.sort(function (a, b) { return a.time < b.time ? -1 : a.time > b.time ? 1 : (IMPN[b.impact] || 0) - (IMPN[a.impact] || 0); });
     }
 
+    // ---------- filters
+    function pass(e) {
+      if (st.hi) { if (e.impact !== 'high') return false; }
+      else if (e.impact !== 'hol' && st.imps.indexOf(e.impact) < 0) return false;
+      if (e.currency !== 'ALL' && st.ccys.indexOf(e.currency) < 0) return false;
+      if (st.q) { var h = fold(e.title + ' ' + (e.title_vi || '') + ' ' + e.currency); if (st.q.split(/\s+/).some(function (w) { return w && h.indexOf(w) < 0; })) return false; }
+      return true;
+    }
+
+    // ---------- render
+    function flag(c) { return '/assets/img/tools/flags/' + (FLAG[c] || 'world') + '.svg'; }
+    function cd(ms) {
+      if (ms <= 0) return S.now;
+      var s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+      return (d ? d + (vi ? ' ngày ' : 'd ') : '') + p2(h) + ':' + p2(m) + ':' + p2(x);
+    }
+    var nextEv = null, nextHi = null;
+    function rowHtml(e, now) {
+      var t = Date.parse(e.time), n = IMPN[e.impact];
+      var time = e.allDay ? S.allDay : e.tentative ? S.tentative : hm(t);
+      var isNew = fresh[e.id] && now - fresh[e.id] < 10 * 6e4 || (e.actual && e.released && now - Date.parse(e.released) < 30 * 6e4 && now - t < 3 * 36e5);
+      var cls = 'ecx-r imp-' + e.impact + (t <= now && !e.allDay ? ' is-past' : '') + (e === nextEv ? ' is-next' : '') + (isNew ? ' is-fresh' : '') + (e.allDay ? ' is-allday' : '');
+      var bars = e.impact === 'hol' ? '<span class="ecx-i hol" title="' + esc(S.imp.hol) + '">⛱</span>'
+        : '<span class="ecx-i i' + n + '" title="' + esc(S.impact + ': ' + S.imp[e.impact]) + '" aria-label="' + esc(S.impact + ': ' + S.imp[e.impact]) + '"><i></i><i></i><i></i></span>';
+      var name = vi ? (e.title_vi || e.title) : e.title;
+      var link = '';
+      if (e.currency === 'USD') (cfg.links || []).some(function (l) { if (new RegExp(l.re, 'i').test(e.title)) { link = l.href; return true; } return false; });
+      var sub = vi && e.title_vi && e.title_vi !== e.title ? '<small class="ecx-en" lang="en">' + esc(e.title) + '</small>' : '';
+      var tag = '';
+      if (e === nextEv) tag = '<em class="ecx-cd" data-cd="' + t + '">' + esc(S.in) + ' ' + cd(t - now) + '</em>';
+      else if (isNew) tag = '<em class="ecx-new">' + esc(S.released) + '</em>';
+      else if (t <= now && now - t < 2 * 36e5 && !e.actual && e.forecast && e.impact !== 'hol') tag = '<em class="ecx-wait">' + esc(S.waiting) + '</em>';
+      var b = e.better === 'better' ? ' up' : e.better === 'worse' ? ' dn' : e.better === 'same' ? ' eq' : '';
+      var bt = e.better ? ' title="' + esc(S[e.better] || '') + '"' : '';
+      var prev = esc(e.previous || '') + (e.revised ? ' <s class="ecx-rev" title="' + esc(S.revised + ' ' + e.revised) + '">→ ' + esc(e.revised) + '</s>' : '');
+      return '<div class="' + cls + '" data-id="' + esc(e.id) + '"><span class="ecx-t"><time datetime="' + esc(e.time) + '">' + esc(time) + '</time></span>' +
+        '<span class="ecx-c"><img src="' + flag(e.country) + '" alt="" width="20" height="20" loading="lazy" decoding="async">' + esc(e.currency === 'ALL' ? (vi ? 'Toàn cầu' : 'All') : e.currency) + '</span>' + bars +
+        '<span class="ecx-n">' + (link ? '<a class="ecx-nt" href="' + esc(link) + '">' + esc(name) + '</a>' : '<span class="ecx-nt">' + esc(name) + '</span>') + tag + sub + '</span>' +
+        '<span class="ecx-v ecx-a' + b + '"' + bt + ' data-l="' + esc(S.col.actual) + '">' + esc(e.actual || '') + '</span>' +
+        '<span class="ecx-v ecx-f" data-l="' + esc(S.col.forecast) + '">' + esc(e.forecast || '') + '</span>' +
+        '<span class="ecx-v ecx-p" data-l="' + esc(S.col.previous) + '">' + prev + '</span></div>';
+    }
     function render() {
-      var r = current(), days = [];
-      for (var i = 0; i <= diff(r.from, r.to); i++) days.push(add(r.from, i));
-      var byKey = new Map((data.days || []).map(function (d) { return [d.key, d]; }));
-      var sel = new Set(st.view === 'day' ? [st.day] : days);
-      // day strip
-      el.querySelector('[data-ec=prev]').disabled = st.k - 1 < wk.min;
-      el.querySelector('[data-ec=next]').disabled = st.k + 1 > wk.max;
-      el.querySelector('[data-ec=days]').innerHTML = days.map(function (d) {
-        var dd = byKey.get(d), isT = d === today, isPast = d < today, inSel = sel.has(d), on = st.view === 'day' && d === st.day;
-        var cls = 'ec-day tl-press' + (on ? ' is-on' : inSel ? ' is-sel' : '') + (isT && !on ? ' is-today' : '') + (isPast && !inSel && !on ? ' is-past' : '');
-        return '<button type="button" class="' + cls + '" data-day="' + d + '" aria-pressed="' + on + '"><span>' + esc(I[DOW[dow(d)]]) + '</span><b' + (isT || on ? ' class="is-acc"' : '') + '>' + d.slice(8, 10) + '/' + d.slice(5, 7) + '</b>' +
-          (dd && dd.high > 0 ? '<i title="' + esc(fmt(I.highImpact, { count: dd.high })) + '"></i>' : '') + '</button>';
+      var now = Date.now(), r = span(), today = todayKey();
+      // controls
+      root.querySelectorAll('[data-view]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-view') === st.view)); });
+      root.querySelectorAll('[data-imp]').forEach(function (b) { b.setAttribute('aria-pressed', String(!st.hi && st.imps.indexOf(b.getAttribute('data-imp')) >= 0 || st.hi && b.getAttribute('data-imp') === 'high')); b.disabled = st.hi; });
+      root.querySelectorAll('[data-ccy]').forEach(function (b) { var c = b.getAttribute('data-ccy'); b.setAttribute('aria-pressed', String(c === '*' ? st.ccys.length === cfg.curs.length : st.ccys.indexOf(c) >= 0)); });
+      var rg = $('range'); rg.hidden = st.view !== 'range';
+      if (st.view === 'range') { if (document.activeElement !== $('from')) $('from').value = r.from; if (document.activeElement !== $('to')) $('to').value = r.to; }
+      // status line
+      var stx = $('stxt'), stp = $('status');
+      var at = live && (live.snapshotAt || live.generated);
+      stp.classList.toggle('is-off', !(live && live.pending) && (failed || !!(live && live.fallback)));
+      stp.classList.toggle('is-wait', !!(live && live.pending));
+      stx.textContent = live && live.pending ? S.loading : (failed || (live && live.fallback) ? S.offline + ' · ' : S.live + ' · ') + S.updated + ' ' + (at ? hm(Date.parse(at)) + ' ' + dmy(dayKey(Date.parse(at))) : '—');
+      // events in range
+      var all = allEvents();
+      var inRange = all.filter(function (e) { var k = dayKey(Date.parse(e.time)); return k >= r.from && k <= r.to; });
+      var list = inRange.filter(pass);
+      nextEv = all.filter(pass).find(function (e) { return Date.parse(e.time) > now && !e.allDay && !e.tentative; }) || null;
+      nextHi = all.find(function (e) { return e.impact === 'high' && Date.parse(e.time) > now && !e.allDay && !e.tentative && (e.currency === 'ALL' || st.ccys.indexOf(e.currency) >= 0); }) || null;
+      // banner
+      var nb = $('next');
+      if (nextHi) {
+        var nt = Date.parse(nextHi.time);
+        nb.hidden = false;
+        nb.innerHTML = '<span class="ecx-nk">' + esc(S.next) + '</span><span class="ecx-nm"><img src="' + flag(nextHi.country) + '" alt="" width="18" height="18">' + esc(nextHi.currency) + ' · ' + esc(vi ? nextHi.title_vi || nextHi.title : nextHi.title) + '</span>' +
+          '<span class="ecx-nw">' + esc(S.dow[dowOf(dayKey(nt))]) + ' ' + dmy(dayKey(nt)).slice(0, 5) + ' · ' + hm(nt) + '</span><b class="ecx-cd" data-cd="' + nt + '">' + cd(nt - now) + '</b>';
+        nb.setAttribute('data-id', nextHi.id);
+      } else nb.hidden = true;
+      // list grouped by day (sticky day headers)
+      var box = $('list');
+      if (!inRange.length) { box.innerHTML = '<p class="ecx-empty">' + esc(live && live.pending ? S.loading : S.empty) + '</p>'; return; }
+      if (!list.length) { box.innerHTML = '<p class="ecx-empty">' + esc(S.noMatch) + ' <button type="button" class="ecx-go" data-x="reset">' + esc(S.reset) + '</button></p>'; return; }
+      var days = [], by = {};
+      list.forEach(function (e) { var k = dayKey(Date.parse(e.time)); if (!by[k]) { by[k] = []; days.push(k); } by[k].push(e); });
+      box.innerHTML = days.map(function (k) {
+        var hiN = by[k].filter(function (e) { return e.impact === 'high'; }).length;
+        return '<section class="ecx-day' + (k === today ? ' is-today' : k < today ? ' is-pastday' : '') + '"><h3 class="ecx-dh"><b>' + esc(S.dow[dowOf(k)]) + ', ' + dmy(k) + '</b>' + (k === today ? '<em>' + esc(S.today) + '</em>' : '') +
+          '<small>' + by[k].length + ' ' + esc(S.events) + (hiN ? ' · <span class="ecx-hn">' + hiN + ' ' + esc(S.imp.high.toLowerCase()) + '</span>' : '') + '</small></h3>' +
+          by[k].map(function (e) { return rowHtml(e, now); }).join('') + '</section>';
       }).join('');
-      var wl = el.querySelector('[data-ec=weeklabel]');
-      wl.hidden = st.view !== 'week'; wl.textContent = dmy(r.from) + ' → ' + dmy(r.to);
-      var active = st.view === 'day' ? (st.day === today ? 'day' : '') : st.view === 'range' ? 'range' : st.k === 0 ? 'week' : st.k === 1 ? 'week2' : '';
-      el.querySelectorAll('[data-view]').forEach(function (b) { b.classList.toggle('is-on', b.dataset.view === active); });
-      el.querySelectorAll('[data-imp]').forEach(function (b) { b.classList.toggle('is-on', b.dataset.imp === st.imp); });
-      el.querySelectorAll('[data-cur]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.cur === st.cur)); });
-      var rp = el.querySelector('[data-ec=range]');
-      rp.hidden = st.view !== 'range';
-      if (st.view === 'range') {
-        var fi = el.querySelector('[data-ec=from]'), ti = el.querySelector('[data-ec=to]');
-        [fi, ti].forEach(function (x) { x.min = bounds.min; x.max = bounds.max; });
-        if (document.activeElement !== fi) fi.value = st.range.from;
-        if (document.activeElement !== ti) ti.value = st.range.to;
-        el.querySelector('[data-ec=viewing]').innerHTML = esc(I.viewingRange).replace(/&lt;b&gt;(.*?)&lt;\/b&gt;/g, '<b>$1</b>').replace(/\{(\w+)\}/g, function (m, k) {
-          return { from: dmy(r.from), to: dmy(r.to), days: diff(r.from, r.to) + 1 }[k];
-        });
-      }
-      // list
-      var list = el.querySelector('[data-ec=list]');
-      list.classList.toggle('is-busy', loading);
-      list.setAttribute('aria-busy', String(loading));
-      if (data.failed) { list.innerHTML = '<p class="ec-empty">' + esc(I.empty) + '</p>'; return; }
-      var ds = (data.days || []).slice();
-      var order = ds.filter(function (d) { return d.key >= today; }).sort(function (a, b) { return a.key < b.key ? -1 : 1; })
-        .concat(ds.filter(function (d) { return d.key < today; }).sort(function (a, b) { return a.key > b.key ? -1 : 1; }));
-      var any = false;
-      var blocks = order.map(function (d) {
-        var inView = st.view === 'day' ? d.key === st.day : d.key >= r.from && d.key <= r.to, vis = 0;
-        var rows = d.rows.map(function (row) {
-          var off = (st.imp !== 'all' && (st.imp === 'high' ? row.imp !== 'high' : row.imp !== 'high' && row.imp !== 'medium')) || (st.cur !== 'all' && row.cur !== st.cur);
-          if (!off) vis++;
-          return [row, off];
-        });
-        var dOff = !inView || vis === 0;
-        if (!dOff) any = true;
-        var isT = d.key === today, isPast = d.key < today;
-        return '<div class="ec-d' + (isT ? ' t' : '') + '"' + (dOff ? ' hidden' : '') + '><div class="ec-h"><b>' + esc(I[DOW[dow(d.key)]]) + '</b><span>' + dmy(d.key) + '</span>' +
-          (isT ? '<em>' + esc(I.viewDay) + '</em>' : isPast ? '<em>' + esc(I.badgeReleased) + '</em>' : '') + '</div>' +
-          rows.map(function (x) { return rowHtml(x[0], x[1], d.key, !dOff && !x[1]); }).join('') + '</div>';
-      }).join('');
-      list.innerHTML = '<p class="ec-nomatch"' + (any ? ' hidden' : '') + '>' + esc(I.noMatch) + '</p>' +
-        '<div class="ec-hd"' + (any ? '' : ' hidden') + '><span>' + esc(T.time) + '</span><span>' + esc(T.cur) + '</span><span aria-hidden="true"></span><span>' + esc(T.event) + '</span><span class="v">' + esc(T.actual) + '</span><span class="v">' + esc(T.forecast) + '</span><span class="v">' + esc(T.previous) + '</span></div>' + blocks;
     }
+    // countdowns tick every second without re-rendering; a release that passes triggers a render
+    setInterval(function () {
+      var now = Date.now(), again = false;
+      root.querySelectorAll('[data-cd]').forEach(function (el) {
+        var t = +el.getAttribute('data-cd'), txt = cd(t - now);
+        if (t - now < -1000) again = true;
+        el.textContent = el.tagName === 'EM' ? S.in + ' ' + txt : txt;
+      });
+      if (again) render();
+    }, 1000);
 
-    el.addEventListener('click', function (e) {
-      var b = e.target.closest('button');
-      if (!b || !el.contains(b)) return;
-      if (b.dataset.day) { st.day = b.dataset.day; st.k = diff(monday(today), monday(st.day)) / 7; st.view = 'day'; refresh(); }
-      else if (b.dataset.ec === 'prev') setWeek(st.k - 1);
-      else if (b.dataset.ec === 'next') setWeek(st.k + 1);
-      else if (b.dataset.view === 'day') { st.day = today; st.k = 0; st.view = 'day'; refresh(); }
-      else if (b.dataset.view === 'week') setWeek(0);
-      else if (b.dataset.view === 'week2') setWeek(1);
-      else if (b.dataset.view === 'range') setRange(st.range);
-      else if (b.dataset.ec === 'show') setRange(inputs());
-      else if (b.dataset.imp) { st.imp = b.dataset.imp; render(); }
-      else if (b.dataset.cur) { st.cur = b.dataset.cur; render(); }
+    // ---------- events
+    function persist() { save({ view: st.view === 'range' ? 'today' : st.view, imps: st.imps, ccys: st.ccys, hi: st.hi, tz: st.tz }); }
+    function go() { persist(); needMonths().then(render); render(); }
+    root.addEventListener('click', function (ev) {
+      var b = ev.target.closest('button'); if (!b || !root.contains(b)) return;
+      if (b.hasAttribute('data-view')) { st.view = b.getAttribute('data-view'); if (st.view === 'range' && !st.from) { var t = todayKey(); st.from = mondayOf(t); st.to = addDays(mondayOf(t), 13); } go(); }
+      else if (b.hasAttribute('data-imp')) { var k = b.getAttribute('data-imp'), i = st.imps.indexOf(k); if (i >= 0) { if (st.imps.length > 1) st.imps.splice(i, 1); } else st.imps.push(k); go(); }
+      else if (b.hasAttribute('data-ccy')) {
+        var c = b.getAttribute('data-ccy');
+        if (c === '*') st.ccys = st.ccys.length === cfg.curs.length ? [] : cfg.curs.slice();
+        else { var j = st.ccys.indexOf(c); if (j >= 0) st.ccys.splice(j, 1); else st.ccys.push(c); }
+        go();
+      }
+      else if (b.getAttribute('data-x') === 'go') {
+        var f = $('from').value, to = $('to').value;
+        if (f && to) { if (to < f) { var x = f; f = to; to = x; } if ((Date.parse(to) - Date.parse(f)) / DAY > 61) to = addDays(f, 61); st.from = f; st.to = to; st.view = 'range'; go(); }
+      }
+      else if (b.getAttribute('data-x') === 'reset') { st.imps = ['high', 'med', 'low']; st.ccys = cfg.curs.slice(); st.hi = false; st.q = ''; $('q').value = ''; $('hi').checked = false; go(); }
     });
-    // the two date inputs mirror st.range (controlled), so reading both is the source's b(changed, other)
-    function inputs() {
-      var f = el.querySelector('[data-ec=from]').value || st.range.from, tt = el.querySelector('[data-ec=to]').value || st.range.to;
-      return { from: f, to: tt };
-    }
-    el.querySelector('[data-ec=from]').addEventListener('change', function () { setRange(inputs()); });
-    el.querySelector('[data-ec=to]').addEventListener('change', function () { setRange(inputs()); });
+    $('next').addEventListener('click', function () {
+      var id = this.getAttribute('data-id'), row = id && root.querySelector('.ecx-r[data-id="' + id + '"]');
+      if (!row && nextHi) { st.view = 'week'; go(); row = root.querySelector('.ecx-r[data-id="' + id + '"]'); }
+      if (row) row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    var qt = null;
+    $('q').addEventListener('input', function () { var v = this.value; clearTimeout(qt); qt = setTimeout(function () { st.q = fold(v.trim()); render(); }, 120); });
+    $('hi').addEventListener('change', function () { st.hi = this.checked; go(); });
+    tzSel.addEventListener('change', function () { if (tzOk(this.value)) { st.tz = this.value; go(); } });
+    ['from', 'to'].forEach(function (k) { $(k).addEventListener('keydown', function (e) { if (e.key === 'Enter') $('go').click(); }); });
+
+    // ---------- auto refresh: every 60 s while visible, at once when the tab comes back
+    setInterval(function () { if (!document.hidden) refresh(); }, 60000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && Date.now() - liveAt > 60000) refresh(); });
+    live = { events: cfg.fb || [], from: '', to: '', generated: cfg.fbAt, fallback: true, pending: true };
+    render();   // fallback copy first (no flash of an empty list), then the live file
     refresh();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();

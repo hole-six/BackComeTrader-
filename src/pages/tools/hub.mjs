@@ -120,7 +120,7 @@ ${TOP ? `<a href="/${lang}/so-sanh-hoan-phi-cac-san" class="mn-box mn-mini mn-pa
 <ul class="hub3-help__list">${CONTACTS(lang).map((c) => `<li><a href="${esc(c.href)}" target="_blank" rel="noopener" class="hub3-help__row v3-inset"><b>${esc(c.t)}</b><span>${esc(c.s)}</span>${EXT}</a></li>`).join('')}</ul>
 <a href="${u.consultHref}" class="v3-btn v3-btn--gold v3-btn--block">${esc(u.consult)}${ICON.arrowEm}</a></aside></div>
 </div></section>
-</main>${jsonScript('mn-config', { lang, snapshot: `${ROUTES.econcal[lang]}/econcal.json` })}`;
+</main>${jsonScript('mn-config', { lang, live: `/data/econ/econcal.${lang}.json`, snapshot: `${ROUTES.econcal[lang]}/econcal.json` })}`;
     const html = ctx.renderPage({ lang, url, title: d.title, description: d.description, body, css: ['/assets/css/pages/tools.css'],
       js: ['/assets/js/pages/tools-fxcore.js', '/assets/js/pages/tools-hub.js'], bodyClass: 'page-tools page-tools-hub', chrome: 'full', alternates: alts('hub') });
     // SEO (docs/seo/INTEGRATION.md T4 hub): CollectionPage + ItemList of the tool cards shown + the visible FAQ

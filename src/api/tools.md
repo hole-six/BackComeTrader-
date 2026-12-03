@@ -9,89 +9,69 @@ Until that backend exists, each client has an offline fallback (listed per endpo
 
 | Route | Method | Used by | Offline fallback (static host) |
 |---|---|---|---|
-| `/api/econcal` | GET | economic calendar | build-time snapshot `/{lang}/tools/economic-calendar/econcal.json` |
-| `/api/econcal/week.json` | GET | calendar (2nd endpoint), /tools "Market right now" | snapshot, then the source's error copy |
+| `/data/econ/calendar.json` (+ `<yyyy-mm>.json`, `econcal.<lang>.json`) | GET (static, nginx) | economic calendar, /tools "Market right now", chart macro band, hub News, hub alerts | small build-time fallback `/{lang}/tools/economic-calendar/econcal.json` |
 | `/api/account-check` | POST | account checker | `chua-kiem` result card with the support chat channels |
 | `https://api.alternative.me/fng/` | GET | fear & greed (third party, CORS `*`, called directly) | build-time snapshot re-rendered with its stale notice |
 
 ---
 
-## 1. `GET /api/econcal?from=YYYY-MM-DD&to=YYYY-MM-DD&locale=vi|en`
+## 1. Live economic calendar: `/data/econ/*` (static JSON written by the API's data job)
 
-Second endpoint with the same contract: `GET /api/econcal/week.json?…` (same query, same response).
+The `/api/econcal` routes of the source are **not** implemented: the calendar is a set of static files refreshed by
+`server/integrations/hub-econ.mjs` (HubData job `econ_calendar`) and served by nginx at `https://backcomtrader.vn/data/econ/`
+(`Cache-Control: public, max-age=30`). Sources and terms: docs/DECISIONS.md "Economic calendar: live sources".
 
-### Client rules (assets/js/pages/tools-econcal.js, port of module 77942)
-- The page first loads `initial` (see §1.4). It calls the API **only** when the requested range is not inside `[initial.from, initial.to]`
-  or `initial.failed` is true.
-- Endpoints are tried in order `['/api/econcal', '/api/econcal/week.json']`, **starting from the index that last succeeded**. A non-2xx
-  moves to the next one. When all fail and the snapshot holds no day of the range, the UI shows `tools.econcal.empty` (`failed: true`).
-- Responses are memoised per `"from|to"` for the page lifetime. `aria-busy="true"` is set on the list while loading.
-- `locale` is `en` on EN pages and `vi` on VI pages. Request header: `accept: application/json`.
+Cadence: every 5 min; every 1 min while a high-impact event without its actual is within ±15 min. Forex Factory this week ≤ 1 per
+10 min (conditional GET), next week ≤ 1 per hour; Nasdaq today + yesterday (US Eastern) per run, older days once (≤ 35 days back).
+History: every event is kept in a private SQLite file (`/var/lib/backcomtrader/econ.db`), actuals included, so past weeks stay
+browsable through the month files.
 
-### Response 200
+### 1.1 `GET /data/econ/calendar.json` (Monday of last week → Sunday of next week, UTC dates)
 ```json
-{
-  "from": "2026-12-28",
-  "to": "2027-01-03",
-  "days": [
-    {
-      "key": "2026-12-28",
-      "high": 2,
-      "rows": [
-        {
-          "iso": "2026-12-28T13:30:00+00:00",
-          "time": "13:30",
-          "cur": "USD",
-          "flag": "🇺🇸",
-          "imp": "high",
-          "name": "Non Farm Payrolls",
-          "titleEn": "Non Farm Payrolls",
-          "actual": "—",
-          "forecast": "50K",
-          "previous": "64K",
-          "trend": "up",
-          "past": false,
-          "href": "/vi/..."
-        }
-      ]
-    }
-  ]
-}
+{ "v": 1, "generated": "2026-12-03T10:05:23.870Z", "snapshotAt": "2026-12-03T10:05:23.870Z",
+  "sources": { "ff": { "at": 1796291723871, "ok": true }, "nasdaq": { "at": 1796292323870, "ok": true } },
+  "from": "2026-11-23", "to": "2026-12-13", "months": ["2026-11", "2026-12"],
+  "events": [ { "id": "f1x2y3z", "time": "2026-12-02T00:30:00.000Z", "currency": "AUD", "country": "au", "impact": "high",
+                "title": "GDP q/q", "title_vi": "Tổng sản phẩm quốc nội (GDP) (quý)", "actual": "0.3%", "forecast": "0.5%",
+                "previous": "0.4%", "revised": "", "unit": "%", "better": "worse", "src": "ff+nasdaq",
+                "released": "2026-12-02T01:10:00.000Z" } ] }
 ```
 | Field | Rule |
 |---|---|
-| `from`, `to` | the range after server clamping |
-| `days[].key` | `locale=en`: UTC date; `locale=vi` or no locale: Asia/Ho_Chi_Minh date |
-| `days[].high` | count of rows with `imp === "high"` that day (drives the day-strip dot) |
-| `rows[].iso` | ISO 8601 with offset: `+00:00` for en, `+07:00` for vi |
-| `rows[].time` | `HH:MM` in the payload zone (VI shows it as is; EN re-formats `iso` into the viewer zone) |
-| `rows[].imp` | `low` \| `medium` \| `high` |
-| `rows[].name` | localised for vi; `titleEn` (vi / default locale only) is what EN widgets show |
-| `actual`, `forecast`, `previous` | strings, `"—"` when unknown |
-| `trend` | optional `up` \| `down`, colours Actual |
-| `href` | optional internal link (the name renders as `<a>`) |
+| `id` | stable per event: `f…` schedule (Forex Factory) event, `n…` Nasdaq-only event |
+| `time` | UTC ISO; `allDay: true` / `tentative: true` when the feed gives no clock time (time = 00:00 UTC of that date) |
+| `currency` | `USD EUR GBP JPY AUD NZD CAD CHF CNY` or `ALL` (OPEC etc.) |
+| `country` | flag key: `us eu de fr it es gb jp au nz ca ch cn world` (`/assets/img/tools/flags/<key>.svg`, us/gb/au/ca/ch use `<key>.country.svg`) |
+| `impact` | `low` | `med` | `high` | `hol` (bank holiday); Nasdaq-only events are `low` inside the schedule weeks, guessed from the title before them |
+| `title_vi` | deterministic dictionary (`server/lib/econ-vi.mjs`), equals `title` when the name is unknown |
+| `actual`, `forecast`, `previous` | display strings as published, `""` when unknown |
+| `revised` | a later, different "previous" from the schedule feed |
+| `unit` | `%`, `K`, `M`, `B`, `T` or `""` |
+| `better` | `better` | `worse` | `same` vs forecast (else vs previous); jobless measures are inverted; `null` for speeches, auctions, inventories… |
+| `released` | when our job first saw the actual (drives "just released") |
 
-### Server rules (observed)
-- `400 {"error":"from/to phải là ngày YYYY-MM-DD"}` when `from` or `to` is missing or malformed.
-- The range is clamped to `[today-30, today+30]` and to at most 30 days after `from`
-  (`from=2026-11-01&to=2026-12-30` → `2026-11-01..2026-12-01`). A range fully after the window collapses to the last day of the window.
-- A missing locale behaves like `vi`.
-- Headers: `content-type: application/json`, `cache-control: public, s-maxage=3600, stale-while-revalidate=86400`.
+### 1.2 `GET /data/econ/<yyyy-mm>.json` and `/data/econ/index.json`
+`{ v, month, generated, events: [Event] }` for every month we hold (UTC month of `time`); `index.json` = `{ v, generated, months: [{ month, count }] }`.
+The page loads month files only for a custom range outside `calendar.json`.
 
-### 1.4 The `initial` payload (SSR prop on the source, a static file here)
-`GET /{lang}/tools/economic-calendar/econcal.json` (built from `src/data/tools/econcal.{lang}.json`):
-```json
-{ "snapshotAt": "ISO", "source": "api", "bounds": { "today": "2026-11-30", "min": "2026-10-31", "max": "2026-12-30" },
-  "updatedAtLabel": "06:01 30/11/2026 UTC", "data": { "from": "2026-10-31", "to": "2026-12-30", "days": [ /* as above */ ], "failed": false } }
-```
-A backend should serve the same document (fresh, refreshed hourly) or inject it into the page; `data.failed: true` makes the client go
-straight to the API.
+### 1.3 Legacy shape `GET /data/econ/econcal.<vi|en>.json` (same as the old build-time snapshot)
+Read by `server/lib/hub-alerts.mjs` (from disk), the chart macro band (`assets/js/pages/chart-layers.js`), hub News "Lịch"
+(`hub-news.js`) and the /tools "Market right now" tile (`tools-hub.js`):
+`{ snapshotAt, source: "live", updatedAtLabel, data: { from, to, days: [{ key, high, rows: [{ iso, time, cur, flag, imp: low|medium|high,
+name, titleEn, actual, forecast, previous, trend?, past }] }] } }` — VI groups by Vietnam date (`iso` +07:00, `name` = VI title), EN by UTC
+date (`iso` +00:00). Missing values are `"—"`. Each client falls back to the build-time copy at
+`/{lang}/tools/economic-calendar/econcal.json` (same shape, made from `src/data/tools/econcal-fallback.json`).
 
-## 2. `GET /api/econcal/week.json?from=D(now)&to=D(now+7d)` ("Market right now" on /tools)
-- `D(ts) = new Date(ts + 7h).toISOString().slice(0, 10)` (Vietnam date) for both locales; one fetch on mount.
-- Picks the first row with `imp === "high"` and `Date.parse(iso) > Date.now()`; EN shows `titleEn || name`, VI shows `name`.
-- Response: same shape as §1. Non-2xx → the client tries the snapshot; if that fails too it shows
-  "Mở Lịch Kinh Tế để xem tin sắp tới" / "Open the Economic Calendar for upcoming events". No high row → the "none" copy.
+### 1.4 Page (assets/js/pages/tools-econcal.js)
+Loads `calendar.json` with `cache: no-cache` on open and every 60 s while the tab is visible (at once when it comes back); the
+server-rendered list and the embedded fallback show until it arrives. Views: yesterday / today / tomorrow / this week / next week /
+custom (≤ 62 days); filters: impact chips, "high impact only", currency chips, search (VI + EN names, accent-insensitive); time zone
+selector (default `Asia/Ho_Chi_Minh`); choices persist in `localStorage.bc_econcal_v2`. Days are grouped by the date in the chosen
+zone with sticky headers; the next release has a countdown, the next high-impact release a banner.
+
+## 2. /tools "Market right now" tile
+Reads `/data/econ/econcal.<lang>.json` (fallback: the static copy), picks the first row with `imp === "high"` in the next 7 days;
+EN shows `titleEn || name`, VI shows `name`. Nothing found → the "none" copy; both files fail → the error copy.
 
 ## 3. `POST /api/account-check`
 

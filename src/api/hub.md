@@ -191,7 +191,7 @@ synthetic fixtures). Stubs: `server/integrations/hub-analysis.mjs`, `hub-news.mj
   sessionStorage `bct.ls:vn`, `bct.ls:crypto` (list snapshot, 6 h), `bct.news.repos` (10 min).
 - **Browser, keyless (CORS open):** DefiLlama `lite/protocols2` + `overview/fees?dataType=dailyRevenue|dailyHoldersRevenue`,
   CoinGecko `simple/price`, alternative.me Fear & Greed, World Bank indicators, MarketWatch RSS, GitHub search API,
-  Polymarket Gamma + CLOB `prices-history`, our econ-calendar snapshot `/{lang}/tools/economic-calendar/econcal.json`,
+  Polymarket Gamma + CLOB `prices-history`, our live econ calendar `/data/econ/econcal.{lang}.json` (static copy `/{lang}/tools/economic-calendar/econcal.json` as fallback),
   quotes via `BCChartData.getQuotes`. When `window.BCHubData` exposes `json(url, {signal})` / `text(url, {signal, fresh})`
   the modules use it instead of a plain fetch.
 - Every formula runs client-side: index P/E month-end statistics (population σ, midrank percentile, zones 20/80, axis

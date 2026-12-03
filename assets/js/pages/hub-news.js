@@ -6,7 +6,7 @@
  * n_topic=<topic>, search n_q=, page n_page=, source filter n_src=, show-all n_all=1.
  * Data:
  *   browser, keyless (ACAO *): MarketWatch RSS (feeds.content.dowjones.io), GitHub search API (repos), Polymarket Gamma +
- *     CLOB prices-history, our econ-calendar snapshot /{lang}/tools/economic-calendar/econcal.json
+ *     CLOB prices-history, our live econ calendar /data/econ/econcal.{lang}.json (static copy /{lang}/tools/economic-calendar/econcal.json)
  *   our server jobs (static JSON, stubs in server/integrations/hub-news.mjs, contract src/api/hub.md):
  *     /data/news/feed.json (RSS aggregator), /data/news/earnings.json, /data/news/vn-events.json, /data/news/kalshi.json,
  *     /data/news/picks.json (editor-curated)
@@ -340,7 +340,7 @@
     var calEvents = null;
     function loadCal() {
       return Promise.all([
-        getJson('/' + L + '/tools/economic-calendar/econcal.json', true).then(function (j) {
+        getJson('/data/econ/econcal.' + L + '.json', true).catch(function () { return getJson('/' + L + '/tools/economic-calendar/econcal.json', true); }).then(function (j) {
           var d = j && j.data ? j.data : j, out = [];
           (d.days || []).forEach(function (day) { (day.rows || []).forEach(function (r) { if (r.imp !== 'high' && r.imp !== 'medium') return; out.push({ kind: 'macro', ts: Date.parse(r.iso) / 1000, ccy: r.cur, flag: r.flag, title: L === 'en' ? (r.titleEn || r.name) : r.name, actual: r.actual, forecast: r.forecast, previous: r.previous, imp: r.imp }); }); });
           return out;

@@ -68,10 +68,11 @@
     };
   })();
 
-  // ---------- economic events (our own calendar snapshot) ----------
+  // ---------- economic events (our live calendar /data/econ, server/integrations/hub-econ.mjs; static copy as fallback) ----------
   let econP = null;
   function loadEcon(lang) {
-    if (!econP) econP = fetch(`/${lang}/tools/economic-calendar/econcal.json`, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((j) => X.econFromSnapshot(j)).catch(() => []);
+    const get = (u) => fetch(u, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    if (!econP) econP = get(`/data/econ/econcal.${lang}.json`).catch(() => get(`/${lang}/tools/economic-calendar/econcal.json`)).then((j) => X.econFromSnapshot(j)).catch(() => []);
     return econP;
   }
 

@@ -13,8 +13,10 @@
 //             Factory schedule. Rows are matched to schedule events (currency + time ± 5 min + title tokens + equal
 //             forecast/previous); unmatched rows of the majors are kept as their own events (impact guessed from the title).
 // Cadence: one job every 5 min; every 1 min while a high-impact event is within ±15 min (Nasdaq only; the Forex Factory
-// limits above still apply). Nasdaq: today + yesterday (US Eastern) per run, plus ≤ 4 older days per run until the last
-// 35 days are filled once.
+// limits above still apply). Nasdaq: today + yesterday (US Eastern) per run, plus ≤ 3 older days per run until the last
+// 35 days are filled once. Nasdaq answers some dates with "No record found" for a while (seen 2026-12-03 for the two
+// days before yesterday, then back), so an empty answer never deletes what we hold, today and yesterday are asked on
+// every run, and an older day is retried up to 6 times (state nqd:<day> = filled, nqe:<day> = empty answers).
 // History: private SQLite (ECON_DB_PATH, default /var/lib/backcomtrader/econ.db next to data/): every event ever seen,
 // with its actual kept after the week ends.
 // Files (hub data root, served at https://backcomtrader.vn/data/):
@@ -45,7 +47,7 @@ const UA = 'BackComTrader/1.0 (+https://backcomtrader.vn)';
 export const MAJORS = ['USD', 'EUR', 'GBP', 'JPY', 'AUD', 'NZD', 'CAD', 'CHF', 'CNY'];
 const MIN = 60_000, H = 60 * MIN, DAY = 24 * H;
 export const EVERY_MS = 5 * MIN, HOT_MS = MIN, HOT_WINDOW = 15 * MIN;
-const FF_THIS_EVERY = 10 * MIN, FF_NEXT_EVERY = H, BACKFILL_DAYS = 35, BACKFILL_PER_RUN = 4;
+const FF_THIS_EVERY = 10 * MIN, FF_NEXT_EVERY = H, BACKFILL_DAYS = 35, BACKFILL_PER_RUN = 3, EMPTY_TRIES = 6;
 const ET = 'America/New_York';
 const IMPACT = { high: 'high', medium: 'med', low: 'low', holiday: 'hol', 'non-economic': 'low' };
 const CCY_COUNTRY = { USD: 'us', EUR: 'eu', GBP: 'gb', JPY: 'jp', AUD: 'au', NZD: 'nz', CAD: 'ca', CHF: 'ch', CNY: 'cn', ALL: 'world' };
@@ -402,8 +404,8 @@ export async function refresh(ctx, rt) {
       dates = [today, addDays(today, -1)];
       const back = [];
       for (let i = 2; i <= BACKFILL_DAYS && back.length < BACKFILL_PER_RUN; i++) {
-        const d = addDays(today, -i), done = getState(db, 'nq:' + d);
-        if (!done || done < zonedMs(addDays(d, 1), 3, 0, ET)) back.push(d);
+        const d = addDays(today, -i), done = getState(db, 'nqd:' + d);
+        if ((!done || done < zonedMs(addDays(d, 1), 3, 0, ET)) && getState(db, 'nqe:' + d, 0) < EMPTY_TRIES) back.push(d);
       }
       dates.push(...back);
     }
@@ -427,7 +429,7 @@ export async function refresh(ctx, rt) {
         ok++;
         // an empty answer ("No record found") never wipes a day we already hold; old empty days count as done
         if (rows.length) { const s = storeNasdaq(db, rows, d, now, dirty); acts += s.actuals; added += s.added; }
-        if (rows.length || d < addDays(today, -1)) setState(db, 'nq:' + d, now);
+        if (rows.length) setState(db, 'nqd:' + d, now); else setState(db, 'nqe:' + d, getState(db, 'nqe:' + d, 0) + 1);
       } catch (e) { bad++; info.push(`nq ${d} ERR ${String(e.message).slice(0, 60)}`); }
     }
     if (ok) sources.nasdaq = { at: now, ok: true }; else if (bad) sources.nasdaq = { ...(sources.nasdaq || {}), ok: false };

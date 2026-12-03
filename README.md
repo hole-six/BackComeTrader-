@@ -91,7 +91,8 @@ All data was captured from backcom.io on 2026-12-01. The scripts below re-read t
 | Brokers and exchanges | `node T2-extract.cjs`, then `node T2-css.cjs` and **`node reskin-pages-b.cjs`** (re-applies the gold palette to the regenerated CSS) | `src/data/brokers.json`, `assets/css/pages/brokers.css` |
 | Promos | `node T3-extract-turbo.cjs [--live]`, `T3-extract-bonus.cjs`, `T3-extract-lamboea.cjs` | `src/data/promos/*.json` (Turbo rates and leaderboard are dated snapshots) |
 | Tools copy | `node T4-extract.cjs` | `src/data/tools/pages/*.json` |
-| Economic calendar and fear & greed snapshots | `node T4-snapshot.cjs` | `src/data/tools/econcal.*.json`, `feargreed.json` |
+| Economic calendar | live: `server/integrations/hub-econ.mjs` writes `/data/econ/*`; build fallback: `node scripts/market/econcal-fallback.mjs` | `src/data/tools/econcal-fallback.json` |
+| Fear & greed snapshot | `node T4-snapshot.cjs` | `feargreed.json` |
 | Library books (public domain) | `node T7-gutenberg.cjs [cacheDir]` | `src/data/library/books/*.json`, `assets/img/library/` |
 | AI hub facts | edit `src/data/geo/entities/*.json` (schema: `src/data/geo/SCHEMA.md`, every field needs a `source` URL and a `checked` date), then run `generate` + `validate` | `ai/` |
 

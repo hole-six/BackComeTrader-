@@ -1,6 +1,6 @@
 /* T4-tools: "Market right now" card on /tools — port of backcom.io MarketNow (module 42984).
    Sessions from tools-fxcore.js (refresh every 30 s); next high-impact event = first future "high" row of the next 7 days
-   Source: GET /api/econcal/week.json?from&to (same-origin relative URL, as on backcom.io; contract in src/api/tools.md).
+   Source: the live calendar /data/econ/econcal.{lang}.json (server/integrations/hub-econ.mjs; contract in src/api/tools.md), static copy as fallback.
    Offline fallback: the build-time calendar snapshot when no backend answers; the error copy only when both fail. */
 (function () {
   'use strict';
@@ -48,9 +48,9 @@
       news = { kind: 'ok', ev: a ? { ts: Date.parse(a.iso), cur: a.cur || '', name: (vi ? a.name : a.titleEn || a.name) || '', forecast: a.forecast || '—', previous: a.previous || '—' } : null };
       render();
     }
-    var n = Date.now(), q = 'from=' + ymd(n) + '&to=' + ymd(n + 6048e5);
+
     var get = function (u) { return fetch(u, { headers: { accept: 'application/json' } }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); };
-    get('/api/econcal/week.json?' + q).catch(function () { return get(cfg.snapshot); })
+    get(cfg.live || '/data/econ/econcal.' + cfg.lang + '.json').catch(function () { return get(cfg.snapshot); })
       .then(function (j) { pick(j.data && j.data.days ? j.data : j); })
       .catch(function () { news = { kind: 'error' }; render(); });
     render();

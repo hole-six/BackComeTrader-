@@ -160,6 +160,6 @@ intraday timeframe switches the pane to 1D.
 - `GET /api/chart/cvd/{slug}/bundle.json` → `{ step: 300, unit: "$M", rows: [{ t, c }] }` (cross-exchange cumulative
   taker delta) for assets that are not on Binance. The client turns rows into candles with `BCPine.cvdCandles` and
   into per-bar delta with `BCPine.deltaFlow`.
-- `GET /api/econcal` (see `src/api/tools.md`): live calendar. The macro band reads
-  `/{lang}/tools/economic-calendar/econcal.json` today and can switch to this route unchanged (same row shape:
+- Live calendar (see `src/api/tools.md` §1): the macro band reads `/data/econ/econcal.{lang}.json` (refreshed every 5 min by
+  `server/integrations/hub-econ.mjs`), falling back to the static copy `/{lang}/tools/economic-calendar/econcal.json` (same row shape:
   `{ iso, cur, imp, name, actual, forecast, previous }`).

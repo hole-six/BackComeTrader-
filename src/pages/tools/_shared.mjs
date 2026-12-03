@@ -58,8 +58,8 @@ export const FEATURES = {
     en: ['Lot size from balance, risk % and stop loss', 'Stop by pips or by entry and stop price', 'EURUSD, GBPUSD, AUDUSD, NZDUSD, USDJPY, USDCHF, USDCAD, XAUUSD', 'Risk amount, pip value and loss at the stop'],
   },
   econcal: {
-    vi: ['Lịch tin kinh tế 30 ngày trước và 30 ngày tới', 'Lọc theo mức tác động và đồng tiền', 'Xem theo ngày, tuần hoặc khoảng ngày tự chọn', 'Giờ Việt Nam'],
-    en: ['Economic events for the past and next 30 days', 'Filter by impact and currency', 'Day, week or custom date-range views', 'Times converted to your time zone'],
+    vi: ['Lịch tin kinh tế trực tiếp, số thực tế tự cập nhật', 'Đếm ngược tới tin tác động cao kế tiếp', 'Lọc theo mức tác động, đồng tiền và tìm theo tên', 'Xem hôm qua, hôm nay, ngày mai, tuần này, tuần sau hoặc khoảng ngày tự chọn', 'Giờ Việt Nam mặc định, đổi được múi giờ'],
+    en: ['Live economic calendar with actuals that update on their own', 'Countdown to the next high-impact release', 'Filter by impact and currency, search by name', 'Yesterday, today, tomorrow, this week, next week or a custom range', 'Vietnam time by default, any time zone on request'],
   },
   sessions: {
     vi: ['Trạng thái phiên Sydney, Tokyo, London, New York', 'Quy đổi theo múi giờ, tự xử lý giờ mùa hè', 'Thời gian giao nhau giữa các phiên và mức hoạt động theo 15 phút', 'Đếm ngược tới giờ mở và đóng phiên'],

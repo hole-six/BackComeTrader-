@@ -272,6 +272,24 @@
   startup (no migration number). Code: server/routes/announcements.mjs, assets/js/announce.js, assets/css/announce.css,
   assets/js/admin/screens/announce.js; tests server/test/announcements.test.mjs.
 
+- **Economic calendar: live sources (owner request 2026-12-03, reference vn.investing.com/economic-calendar):** the page and every
+  calendar consumer now read live files that `server/integrations/hub-econ.mjs` writes to /data/econ/ every 5 min (1 min within
+  ±15 min of a high-impact release still waiting for its actual). Sources, all public and keyless, server-side only:
+  (1) FairEconomy / Forex Factory weekly feeds nfs.faireconomy.media/ff_calendar_thisweek.xml + ff_calendar_nextweek.xml
+  (schedule, impact, forecast, previous; no actual column): conditional GET (ETag / If-Modified-Since), this week at most once per
+  10 min, next week at most once per hour, because the feed changes about hourly and FairEconomy blocks clients that poll more;
+  (2) Nasdaq economic events api.nasdaq.com/api/calendar/economicevents?date= (the JSON behind nasdaq.com's public calendar, same
+  host and browser-like headers as the earnings job) for actual figures, matched to the schedule by currency + time ± 5 min + title
+  tokens + equal forecast/previous; unmatched rows of the 9 majors are kept as low-impact events. Observed quirks: its `date` is one
+  day ahead of the US-Eastern date of the rows (re-detected every fetch), some dates answer "No record found" for a while, and
+  European actuals can lag the release by an hour or more (US data is faster). No investing.com page, endpoint or widget is used:
+  its official widget (vn.investing.com/webmaster-tools/economic-calendar) generates its embed code only after the site owner
+  accepts Investing.com's terms, so we could not verify the embed URL ourselves; the owner can add it later. Every event is kept in a
+  private SQLite file (/var/lib/backcomtrader/econ.db) so past weeks and actuals stay browsable (month files /data/econ/<yyyy-mm>.json).
+  VI event names come from a deterministic dictionary (server/lib/econ-vi.mjs); unknown names stay English. The build no longer bakes
+  the old snapshot (src/data/tools/econcal.{vi,en}.json removed); it renders a small fallback (src/data/tools/econcal-fallback.json,
+  `node scripts/market/econcal-fallback.mjs`). Contract: src/api/tools.md §1.
+
 ## Deferred
 - **Domain and deployment:** the user will buy the domain and set up hosting later. Do not deploy yet.
 - **Subdomain for the AI comparison hub:** the name is still open (candidates: compare., ai., hoi.). Content is built

@@ -10,7 +10,7 @@ import { T, esc, icon, pageHead, muse, KIT_CSS, KIT_JS, link, ROOT } from './too
 // Index order = source order (5 listed tools; rebate comparison is routed but not listed).
 export const TOOLS = [
   { slug: 'forex-market-hours', cat: 'forex', ic: 'clock', muse: 'bc-ic-market-hours', mod: 'sessions', js: ['/assets/js/pages/tools-fxcore.js', '/assets/js/pages/tools-sessions.js'], pub: { vi: '/vi/tools/gio-giao-dich-forex', en: '/en/tools/forex-market-hours' } },
-  { slug: 'economic-calendar', cat: 'forex', ic: 'calendar', muse: 'bc-ic-economic-calendar', mod: 'econcal', js: ['/assets/js/pages/tools-econcal.js'], pub: { vi: '/vi/tools/economic-calendar', en: '/en/tools/economic-calendar' } },
+  { slug: 'economic-calendar', cat: 'forex', ic: 'calendar', muse: 'bc-ic-economic-calendar', mod: 'econcal', js: ['/assets/js/pages/tools-econcal.js'], css: ['/assets/css/pages/tools-econcal.css'], pub: { vi: '/vi/tools/economic-calendar', en: '/en/tools/economic-calendar' } },
   { slug: 'position-size-calculator', cat: 'forex', ic: 'scale', muse: 'bc-ic-position-size', mod: 'lotsize', js: ['/assets/js/pages/tools-lotsize.js'], pub: { vi: '/vi/tools/position-size-calculator', en: '/en/tools/position-size-calculator' } },
   { slug: 'candlestick-patterns', cat: 'reference', ic: 'bars', muse: 'bc-ic-candlestick', mod: 'candlestick', js: ['/assets/js/pages/tools-candlestick.js'], pub: { vi: '/vi/tools/candlestick-patterns', en: '/en/tools/candlestick-patterns' } },
   { slug: 'fear-greed-index', cat: 'sentiment', ic: 'bolt', muse: 'bc-ic-fear-greed', mod: 'feargreed', js: ['/assets/js/pages/tools-feargreed.js'], pub: { vi: '/vi/tools/chi-so-so-hai-tham-lam', en: '/en/tools/fear-greed-index' } },
@@ -94,7 +94,7 @@ export default async (ctx) => {
       const t = T(lang);
       if (!inner) inner = `<div class="ap-card at-fallback"><p>${esc(t(`dashboard/tools:items.${x.slug}.desc`))}</p><a class="ap-btn" href="${x.pub[lang]}">${esc(t('dashboard/tools:open_tool'))}${icon('arrowRight')}</a></div>`;
       const lead = t(`dashboard/tools/${x.slug}:description`) !== `dashboard/tools/${x.slug}:description` ? t(`dashboard/tools/${x.slug}:description`) : t(`dashboard/tools:items.${x.slug}.desc`);
-      out.push(appPage(ctx, { wrap: false, lang, path: `/tools/${x.slug}`, title: t(`dashboard/tools:items.${x.slug}.title`), body: toolBody(lang, x, inner, lead), css: [KIT_CSS, '/assets/css/pages/tools.css'], modules: [KIT_JS], i18n: NS, head: x.js.map((s) => `<script src="${s}" defer></script>`).join('\n') + '\n<script src="/assets/js/pages/tools-common.js" defer></script>', bodyClass: 'page-tools at-page' }));
+      out.push(appPage(ctx, { wrap: false, lang, path: `/tools/${x.slug}`, title: t(`dashboard/tools:items.${x.slug}.title`), body: toolBody(lang, x, inner, lead), css: [KIT_CSS, '/assets/css/pages/tools.css', ...(x.css || [])], modules: [KIT_JS], i18n: NS, head: x.js.map((s) => `<script src="${s}" defer></script>`).join('\n') + '\n<script src="/assets/js/pages/tools-common.js" defer></script>', bodyClass: 'page-tools at-page' }));
     }
   }
   // Rebate comparison: routed (not listed). Links to the public comparison table.
