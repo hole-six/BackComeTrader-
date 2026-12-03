@@ -552,9 +552,13 @@ function onBar(bar, ctx) {
       const first = m.length ? m[0].time : Math.floor(Date.now() / 1000) - 365 * 86400; S.set('range-' + s.k, { first, at: Date.now() });
       return { first, last: Math.floor(Date.now() / 1000) };
     }
+    // feed symbols trade only part of the day (FX: weekends off; US 6.5 h; VN 3.75 h), so their page asks for a wider
+    // calendar window and keeps the first n bars at or after fromSec (crypto trades 24/7: window = n bars exactly)
+    const FEED_SPAN = { vn: 11, us: 7, index: 3, forex: 3, commodity: 3 };
     async function fetchSrc(fromSec, n) {
-      const s = symOf(); const bars = await DATA.getBars(s.id, srcTf === 1 ? '1m' : '5m', { endSec: fromSec + n * srcSec(), limit: n });
-      return bars.filter((b) => b.time >= fromSec);
+      const s = symOf(); const k = s.feed ? FEED_SPAN[s.g] || 3 : 1;
+      const bars = await DATA.getBars(s.id, srcTf === 1 ? '1m' : '5m', { endSec: fromSec + n * srcSec() * k, limit: Math.min(5000, n * k) });
+      return bars.filter((b) => b.time >= fromSec).slice(0, n);
     }
     // history for one pane: everything strictly before `endSec` at the pane's own timeframe
     async function paneHistory(tf, endSec, limit) {

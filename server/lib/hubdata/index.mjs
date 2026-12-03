@@ -30,7 +30,7 @@ export function hubJobs() {
   return [
     { key: 'index_pe', due: dailyAfterIct(19, 20), heavy: true, run: lazy('./index-pe.mjs', 'build'), timeoutMs: 10 * M, retryMs: 30 * M },
     { key: 'macro', due: dailyAfterIct(6, 30), run: lazy('./macro.mjs', 'build'), timeoutMs: 5 * M, retryMs: 30 * M },
-    { key: 'crypto', due: every(H), heavy: true, run: lazy('./crypto.mjs', 'build'), timeoutMs: 5 * M, retryMs: 15 * M },
+    { key: 'crypto', due: every(H), run: lazy('./crypto.mjs', 'build'), timeoutMs: 5 * M, retryMs: 15 * M },
     { key: 'us_fund', due: dailyAfterIct(2, 0), heavy: true, run: lazy('./us-stocks.mjs', 'buildFundamentals'), timeoutMs: 95 * M, retryMs: 2 * H },
     { key: 'us_stocks', due: dailyAfterIct(6, 0), heavy: true, run: lazy('./us-stocks.mjs', 'build'), timeoutMs: 15 * M, retryMs: 30 * M },
     { key: 'vn_prices', due: (t, lastOk, lastStart) => !lastStart || t - lastStart >= (vnHours(t) ? 90_000 : 30 * M), run: lazy('./vn-prices.mjs', 'buildPrices'), timeoutMs: 60_000, retryMs: 90_000 },

@@ -160,17 +160,18 @@ parity `devtools/parity-hub-training-quant.cjs`. Stub: `server/integrations/hub-
 - Apply to Chart opens `/{lang}/tools/chart#strat=<urlencoded base64(UTF-8 code)>`; the chart's code runner
   (`chart-pine.js` `codeFromHash` + `runProgram`) runs the same `onInit/onBar` file.
 
-### Needs a server + a licensed feed (not keyless)
+### Server feed (built, keyless) ✅
 
-| Need | Planned route | Notes |
+| Need | Route | Status |
 |---|---|---|
-| FX / metals / indices 5m history for Replay and Quant | `GET /api/hub/replay/manifest`, `GET /api/hub/replay/bars?sym=&tf=5m&end=<sec>&limit=1000` → `[[t,o,h,l,c,v]]` ascending, `t < end` | Vendor: OANDA v20 or Twelve Data; cache per symbol/month on disk. FX buckets ≥ 1h anchor to 17:00 New York (TRN-6, already in `BCTrainCore.bucketStart(t, tf, fx=true)`). |
-| Demo Live for FX / gold / indices | `GET /api/hub/replay/live?sym=` (SSE, forming 5m candle) | Same vendor stream. Until then Demo Live is crypto only and gold uses the PAXG proxy. |
-| VN30F1M / VN stocks daily (optional) | same `bars` route | Public VN APIs are keyless but unofficial: owner must clear ToS before we cache them. |
-| Order-flow footprints for Quant (optional) | build job → `/data/hub/orderflow/<sym>-<yyyy-mm>.json` | From Binance `data.binance.vision` aggTrades zips (keyless, heavy). The selector stays on "no footprint" until then. |
+| FX / metals / indices / VN / US history for Replay and Quant | `GET /api/hub/replay/manifest` → `{v, tf:"5m", updated, symbols:{KEY:{first, last, fx, label, name, vi, group, src, dp}}}`; `GET /api/hub/replay/bars?sym=&tf=1m|5m|15m|30m|1h|4h|1d&end=<sec>&limit≤5000` → `[[t,o,h,l,c,v]]` ascending, `t < end` (a future `end` is clamped to the forming bar) | ✅ `server/lib/hubdata/replay.mjs` + `server/routes/hub-replay.mjs` on our market relay (`server/lib/market`: Yahoo for FX, COMEX/NYMEX/CME futures, DAX/Nikkei, US; VNDirect for VN). 64 symbols: 11 FX majors/crosses, XAUUSD = COMEX GC front month, XAGUSD = SI, WTI = CL, SPX500 = ES, NAS100 = NQ, US30 = YM, DE30 = DAX cash, JP225 = Nikkei cash, VN-Index, VN30, 30 VN large caps, 13 US stocks/ETFs. The sources keep 5m for only ~60 days (Yahoo) / ~3 months (VNDirect), so a 6-hourly job copies it into a monthly store (`/var/lib/backcomtrader/replay/<KEY>/<yyyy-mm>.json`, 5 years kept): 5m replay history grows from 2026-12-03; 1h ≈ 2 years (Yahoo) / 3 months (VN); 1d decades. |
+| Demo Live for FX / gold / indices / VN / US | same `bars` route polled every 20 s (`limit=3`) while the market is open | ✅ (SSE not needed) |
+| VN30F1M (optional) | — | VNDirect dchart returns no 5m bars for VN30F1M; not in the replay list. |
+| Order-flow footprints for Quant (optional) | build job → `/data/hub/orderflow/<sym>-<yyyy-mm>.json` | not built (heavy aggTrades zips). The selector stays on "no footprint". |
 
-When the feed exists, register it in the browser with `BCChartData.registerProvider('feed', …)` and add its symbols to the
-Training `SYMS` list / Quant datalist; no other module change is needed.
+Browser: `chart-data.js` registers the `feed` provider (ids `RP:<KEY>`, kept out of the chart search) and exports
+`BCChartData.feedSymbols()` (manifest). Training adds Commodities / Forex / Indices / VN / US groups from it (XAUUSD switches
+from the PAXG proxy to COMEX gold; the proxy stays as "PAXG"); Quant's datalist lists the same symbols (e.g. `RP:AAPL`).
 
 ## Analysis, News, Real estate (module `analysis-news-bds`) — HUB-analysis-news-bds-1…100
 
@@ -204,22 +205,22 @@ synthetic fixtures). Stubs: `server/integrations/hub-analysis.mjs`, `hub-news.mj
 
 | File | Cadence | Source | Kind |
 |---|---|---|---|
-| `/data/analysis/index-pe/summary.json` `{items:[{key, metric pe\|cape, name, source, source_url, basis, proxy, stats{last, last_date, first_date, n_months, mean10, std10, pct10}}]}` | daily after 19:20 ICT, fetched with `?d=<dayKey>` | Shiller ie_data (S&P 500 P/E, CAPE), Nikkei PER archive, VN-Index/VN30 P/E | keyless, server |
-| `/data/analysis/index-pe/<key>.json` `{…header, data:[{time:"YYYY-MM-DD", pe}]}` | daily | as above | keyless, server |
-| `/data/analysis/us-stocks.json` `{updated, rows:[{s, n, sector, moat, p, ps, iv, mc, pe, pb, roe, roa, nm, gm, dy, de, rg, pg, fcf3, dcfIn{base, g1, r, gT, netcash, shares?, method}}]}` | weekly (prices daily) | SEC EDGAR companyfacts + EOD prices | keyless, needs `SEC_USER_AGENT` |
-| `/data/analysis/us-index.json` `{updated, rows:[{s, n, sector, p, iv, mc, pe}]}` (reduced index, used when the full file is missing; no moat filter) | weekly | as above | keyless, needs `SEC_USER_AGENT` |
-| `/data/analysis/us/<SYM>.json` `{s, n, desc, years[4], series{rev, ni, fcf, capex, equity, buyback, gm, om, nm, roe}}` (stock page cards; fetched with 2 retries 2.5 s apart, never on 404) | weekly | SEC EDGAR companyfacts | keyless, needs `SEC_USER_AGENT` |
-| `/data/analysis/macro.json` `{series:[{name, vi, en, value, date, source, for:[slugs]}]}` | daily | FRED CSV | keyless, server |
-| `/data/analysis/crypto.json` `{rows:[{s, n, slug, cat, p, mc, rev, tvl, pe, ry, moat}]}` (M$) | hourly, optional | DefiLlama + CoinGecko cache | keyless |
-| `/data/analysis/vn-stocks.json` `[{s, n, ex, ind, moat, p, iv, mc, pe, pb, ps, ev, roe, roic, roa, nm, dy, yd, vol, de, rg, pg, fcf}]` | per day | VN financial statements | **licensed** |
-| `/data/analysis/vn-prices.json` `{updated_at, prices:{SYM: p}}` | 90 s | VN quotes | **licensed** |
-| `/data/analysis/vn-tick.json` `{t, prices:{SYM: p_in_thousands}}` | 15 s, Mon–Fri 09:00–15:05 ICT | VN intraday | **licensed** |
-| `/data/analysis/vn/<SYM>.json` `{s, n, ex, ind, profile, p, ref, vol, hi, lo, price_ts, years[15], partial, series{rev, np, eps, fcf, mc, gm, icr, roe, roic, eq, sh, de, payout, dy, dso, dio, cr, at}, iv, dcfIn{base, g1, r, gT, netcash, shares, method}, ratios{years, rows[[key, …]]}}` (VN ticker page `a_v=ticker-<SYM>`) | daily | VN financial statements | **licensed** |
-| `/data/analysis/vn-ohlc/<SYM>.json` `{bars:[[t, o, h, l, c, v]]}` 5 years | daily | VNDirect finfo daily (server cache) | check ToS |
-| `/data/analysis/vn-news/<SYM>.json` `{items:[{title, url, source, ts, preview}]}` | 10 min | our RSS aggregator filtered by ticker / company | keyless, server |
+| `/data/analysis/index-pe/summary.json` `{items:[{key, metric pe\|cape, name, source, source_url, basis, proxy, stats{last, last_date, first_date, n_months, mean10, std10, pct10}}]}` | daily after 19:20 ICT, fetched with `?d=<dayKey>` | ✅ VNDirect finfo VN-Index/VN30 P/E (daily since 2017-12); Shiller S&P 500 P/E + CAPE (monthly, CSV mirror of ie_data); Nasdaq-100 P/E computed by us (Σ market cap / Σ FY net income of the current constituents, SEC EDGAR + prices, `proxy:true`, monthly). Nikkei omitted (indexes.nikkei.co.jp answers 403 to our server), DAX omitted (no free series). `server/lib/hubdata/index-pe.mjs` | keyless, server |
+| `/data/analysis/index-pe/<key>.json` `{…header, data:[{time:"YYYY-MM-DD", pe}]}` | daily | ✅ as above (header also has `freq`: daily | monthly) | keyless, server |
+| `/data/analysis/us-stocks.json` `{updated, rows:[{s, n, sector, moat, p, ps, iv, mc, pe, pb, roe, roa, nm, gm, dy, de, rg, pg, fcf3, dcfIn{base, g1, r, gT, netcash, shares?, method}}]}` | daily (fundamentals refreshed ≤ 500 companies/day, each ≤ 7 days old) | ✅ SEC EDGAR companyfacts for every US stock in the relay catalog (~2,450 companies; 20-F/40-F, funds, SPACs skipped) + Nasdaq last sale / relay quotes. `server/lib/hubdata/us-stocks.mjs` | keyless, `SEC_USER_AGENT` optional |
+| `/data/analysis/us-index.json` `{updated, rows:[{s, n, sector, p, iv, mc, pe}]}` (reduced index, used when the full file is missing; no moat filter) | daily | ✅ same job | keyless |
+| `/data/analysis/us/<SYM>.json` `{s, n, desc, years[4], series{rev, ni, fcf, capex, equity, buyback, gm, om, nm, roe}}` (stock page cards; fetched with 2 retries 2.5 s apart, never on 404) | weekly per company | ✅ same job | keyless |
+| `/data/analysis/macro.json` `{series:[{name, vi, en, value, date, source, for:[slugs]}]}` | daily | ✅ FRED CSV, 13 series. `server/lib/hubdata/macro.mjs` | keyless, server |
+| `/data/analysis/crypto.json` `{rows:[{s, n, slug, cat, p, mc, rev, tvl, pe, ry, moat}]}` (M$) | hourly | ✅ DefiLlama + CoinGecko, the page's own formulas. `server/lib/hubdata/crypto.mjs` | keyless |
+| `/data/analysis/vn-stocks.json` `[{s, n, ex, ind, moat, p, iv, mc, pe, pb, ps, ev, roe, roic, roa, nm, dy, yd, vol, de, rg, pg, fcf}]` | daily after 16:00 ICT | ✅ VNDirect finfo statements (all ~1,500 HOSE/HNX/UPCOM stocks, nightly batch ≤ 1 req/s, each ≤ 7 days old) + our ratios/DCF. `server/lib/hubdata/vn-fundamentals.mjs` | public, unofficial (check ToS) |
+| `/data/analysis/vn-prices.json` `{updated_at, prices:{SYM: p}}` | 90 s in VN hours (30 min outside) | ✅ VNDirect finfo bulk stock_prices (one call). `server/lib/hubdata/vn-prices.mjs` | public, unofficial |
+| `/data/analysis/vn-tick.json` `{t, prices:{SYM: p_in_thousands}}` | 15 s, Mon–Fri 09:00–15:05 ICT | ✅ same bulk call | public, unofficial |
+| `/data/analysis/vn/<SYM>.json` `{s, n, ex, ind, profile, p, ref, vol, hi, lo, price_ts, years[15], partial, series{rev, np, eps, fcf, mc, gm, icr, roe, roic, eq, sh, de, payout, dy, dso, dio, cr, at}, iv, dcfIn{base, g1, r, gT, netcash, shares, method}, ratios{years, rows[[key, …]]}}` (VN ticker page `a_v=ticker-<SYM>`) | nightly per symbol | ✅ VNDirect finfo statements (15 years) + our ratios, profile sentence and DCF | public, unofficial (check ToS) |
+| `/data/analysis/vn-ohlc/<SYM>.json` `{bars:[[t, o, h, l, c, v]]}` 5 years | daily after 15:30 ICT | ✅ bulk day bar appended + 5-year backfill via the relay (150 symbols/run) | public, unofficial |
+| `/data/analysis/vn-news/<SYM>.json` `{items:[{title, url, source, ts, preview}]}` | 30 min, round-robin | ✅ VNDirect finfo news/disclosures (titles + links; preview only for issuer disclosures) | public, unofficial |
 | ✅ `/data/news/feed.json` `{items:[{title, url, source, ts, tier, topic}], updated}` | 10 min | 118 RSS/Atom feeds from 65 outlets, VN (VnExpress, CafeF, Tuổi Trẻ, Thanh Niên, Dân trí, VietNamNet, Znews, VOV, VTV, VietnamPlus, ĐTCK, Thời báo Tài chính, VietnamBiz, Vietstock, VnEconomy) + international (CNBC, WSJ, Bloomberg, FT, NYT, Economist, BBC, Guardian, Fortune, Forbes, Business Insider, Nasdaq, Seeking Alpha, OilPrice, SCMP, Straits Times, CNA, Al Jazeera, 7 crypto outlets, Fed, SEC, CFTC, BEA, ECB, BoE, BoJ, BoC, BIS, Project Syndicate, VoxEU) + 16 YouTube channels; titles + links only, topics by the page's `topicOf`; ≤ 1200 items, 7 days, ≤ 60 per source+tier (`FEEDS` in `hub-news.mjs`) | keyless, LIVE 2026-12-03 |
 | ✅ `/data/news/earnings.json` `{events:[{ts, title, eps_forecast, eps_last, session, mcap}], updated}` | 15 min | Nasdaq earnings calendar, today + 6 days (browser-like headers); ts = 08:00 / 16:00 / 12:00 ET | keyless, LIVE |
-| `/data/news/vn-events.json` `{events:[{ts, title, note}]}` | daily | VN corporate actions | check licence |
+| `/data/news/vn-events.json` `{events:[{ts, title, note}]}` | hourly | ✅ VNDirect finfo corporate actions (−7 to +60 days), our own notes | public, unofficial |
 | ✅ `/data/news/kalshi.json` `{markets:[{question, category, outcomes:[{label, p, d}], vol24, end, url, key?}], updated}` | 2 min | Kalshi public search (trending, no sports; top 60 by 24 h volume), fallback trade-api v2 events; `p` in %, `d` in points | keyless, LIVE |
 | `/data/news/picks.json` `{items:[{title, url, source, tag, note}]}` | manual | editors | no AI |
 | ✅ `/data/bds/summary.json`, `districts.json`, `trend/regions.json`, `trend/<vn\|province>.json`, `province/<slug>.json` (shapes in `server/integrations/hub-bds.mjs`; districts = the pre-7/2025 ones grouped under the 34 provinces; province text generated from the numbers) | nightly 02:30 ICT, monthly points | Cho Tot Nhà public listing API (sale + rent asking prices, aggregates only: median, P10–P90, count per district × type × month; ≤ 1 req/s, bounded pages; private SQLite `bds.db`). Job `bds` in `hub-jobs.mjs` | keyless, public data (check ToS), LIVE 2026-12-03 |

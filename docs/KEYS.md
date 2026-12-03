@@ -1108,32 +1108,28 @@ no key.
   arrives in the ops chat.
 - **Cost:** free.
 
-## Chart hub Training/Quant feed (FX, gold, indices intraday) [PLANNED]
+## Chart hub Training/Quant feed (FX, gold, indices intraday) [DONE — no key needed]
 
-**VI:** Tab Training (luyện giao dịch phát lại nến + Demo Live) và Quant (backtest) trên `/tools/chart` hôm nay chạy
-crypto bằng dữ liệu công khai Binance (không cần khoá) và XAUUSD bằng giá thay thế PAXG/USDT. Muốn có Forex, vàng giao
-ngay, dầu, chỉ số (S&P 500, Nasdaq, DAX, Nikkei) theo nến 5 phút nhiều năm và Demo Live cho các mã đó thì cần một nguồn
-dữ liệu có bản quyền.
+**VI:** Training và Quant đã có Forex, vàng/bạc/dầu (hợp đồng tương lai COMEX/NYMEX kỳ hạn gần), chỉ số, cổ phiếu VN và Mỹ
+qua máy chủ của chúng ta (`/api/hub/replay/*`, nguồn công khai Yahoo Finance + VNDirect, không cần khoá). Nến 5 phút có
+từ ngày máy chủ bắt đầu lưu (2026-12-03) và dài thêm mỗi ngày; nến 1 giờ ~2 năm, nến ngày nhiều năm. Chỉ khi muốn có
+nến 5 phút **nhiều năm về trước** hoặc vàng **giao ngay** (không phải hợp đồng tương lai) mới cần nguồn có bản quyền.
 
-**EN:** The Training (bar replay + Demo Live) and Quant (backtester) tabs on `/tools/chart` run crypto on Binance public
-data (no key) and XAUUSD through the PAXG/USDT proxy today. Forex, spot gold, oil and indices at 5-minute bars over many
-years, and Demo Live for them, need a licensed data feed.
+**EN:** Training and Quant now have forex, gold/silver/oil (front-month COMEX/NYMEX futures), indices, VN and US stocks
+through our own server (`/api/hub/replay/*`, public Yahoo Finance + VNDirect sources, no key). 5-minute bars start when
+our server began storing them (2026-12-03) and grow every day; 1-hour bars cover ~2 years, daily bars many years. A
+licensed feed is only needed for **years** of 5-minute history or **spot** gold instead of futures.
 
-- **Variables:** `REPLAY_FEED_PROVIDER` (`oanda` or `twelvedata`), then either `OANDA_API_TOKEN` + `OANDA_ENV`
-  (`practice` or `live`) or `TWELVEDATA_API_KEY`.
-- **How to get them:** OANDA: open a free practice account at oanda.com → My Account → Manage API Access → Generate
-  token (check OANDA's terms allow showing their prices on a public site; a practice token is fine for testing only).
-  Twelve Data: sign up at twelvedata.com → Dashboard → API Keys (the free tier is rate-limited; a paid plan with
-  redistribution rights is needed for public display).
-- **Paste safely:** `node server/setup.mjs` on the VPS (or `sudo` edit `/etc/backcomtrader/api.env`), never in git.
-- **Code waiting for them:** `server/integrations/hub-replay-feed.mjs` (stub; `status()` lists what is missing,
-  `normalizeBarsQuery()` is ready). Routes and the browser provider still have to be built (`src/api/hub.md` "Training +
-  Quant").
-- **Verify:** `GET /api/hub/replay/bars?sym=EURUSD&tf=5m&limit=10` returns 10 rows; Training's symbol list then shows
-  EURUSD without the "needs a licensed feed" label.
-- **Cost:** OANDA practice is free; Twelve Data from about USD 29/month (check the plan that allows redistribution).
+- **Variables:** none. Optional: `HUB_REPLAY_DIR` (default `/var/lib/backcomtrader/replay`), `HUB_DATA=off` stops every
+  hub data job.
+- **Optional later (deep 5m history / spot):** OANDA v20 (`OANDA_API_TOKEN` + `OANDA_ENV`) or Twelve Data
+  (`TWELVEDATA_API_KEY`) with redistribution rights; the stub `server/integrations/hub-replay-feed.mjs` lists them. Not
+  wired: the free path above is live.
+- **Verify:** `curl https://backcomtrader.vn/api/hub/replay/bars?sym=EURUSD&tf=5m&limit=10` returns 10 rows; Training's
+  symbol list shows Forex / Indices / VN / US groups.
+- **Cost:** free.
 
-## Chart hub Analysis / News / Real-estate data [PLANNED]
+## Chart hub Analysis / News / Real-estate data [DONE — no key needed]
 
 **VI:** Các tab Phân tích, News và Khác → BĐS trên `/tools/chart` hôm nay chạy bằng dữ liệu công khai không cần khoá
 (crypto: DefiLlama + CoinGecko; tin: MarketWatch RSS, GitHub; dự đoán: Polymarket; lịch vĩ mô: lịch kinh tế của chúng
@@ -1148,15 +1144,20 @@ prices need licensed data; until then the pages show an honest notice instead of
 User-Agent (free).
 
 - **Variables:**
-  - `SEC_USER_AGENT` — required for US stocks (SEC EDGAR asks every client to identify itself), e.g.
-    `BackComTrader data job <ops e-mail>`. Not a secret, but keep it in the env file.
-  - `VN_DATA_PROVIDER` (`fiingroup` | `vietstock` | `ssi`) + `VN_DATA_API_KEY`, or for SSI FastConnect
-    `SSI_CONSUMER_ID` + `SSI_CONSUMER_SECRET` — VN screener, live prices (90 s) and the fast tick (15 s in VN hours).
+  - **Built 2026-12-03, no key:** the hub data jobs in `server/lib/hubdata/` write every `/data/analysis/*` file
+    (index P/E, macro, crypto, US stocks from SEC EDGAR, VN prices + fundamentals + ticker news + corporate actions from
+    VNDirect finfo's public API — see docs/DECISIONS.md "Chart hub Analysis data").
+  - `SEC_USER_AGENT` — optional. SEC EDGAR asks clients to identify themselves; today it accepts our default
+    `BackComTrader/1.0 (+https://backcomtrader.vn)`. If SEC starts refusing it (HTTP 403 in the `us_fund` job log), set
+    `SEC_USER_AGENT="BackComTrader data job <an ops e-mail you own>"` in `/etc/backcomtrader/api.env`.
+  - `VN_DATA_PROVIDER` + `VN_DATA_API_KEY` (FiinGroup / Vietstock / SSI FastConnect) — optional, only if you want a
+    licensed feed instead of VNDirect's public API (e.g. if VNDirect objects or for official display rights).
   - Real estate (Khác → BĐS): **no key** since 2026-12-03 — the nightly job `bds` (`server/integrations/hub-bds.mjs`)
     aggregates public asking prices from Cho Tot Nhà + Mogi.vn (see docs/DECISIONS.md "Chart hub BĐS data"). Optional:
     `BDS_CRAWL=off` (rebuild files from stored aggregates only), `BDS_DB_PATH` (default `/var/lib/backcomtrader/bds.db`).
   - Optional: `FRED_API_KEY` (FRED JSON API; the CSV used by default needs no key), `INDEX_PE_PROVIDER` +
-    `INDEX_PE_API_KEY` (Nasdaq 100 / DAX P/E; without them those two rows are omitted), `NEWS_USER_AGENT` (identifies our
+    `INDEX_PE_API_KEY` (DAX / Nikkei P/E from a licensed vendor; Nasdaq-100 is computed by us from SEC filings, DAX is
+    omitted and Nikkei's site refuses our server), `NEWS_USER_AGENT` (identifies our
     RSS fetcher), `KALSHI_API_KEY_ID` + `KALSHI_PRIVATE_KEY_PEM` (only if Kalshi keeps refusing anonymous reads).
 - **How to get them:**
   - SEC: nothing to sign up for; write a User-Agent with a real contact address (sec.gov "Accessing EDGAR Data").
@@ -1168,9 +1169,9 @@ User-Agent (free).
   - FRED: fredaccount.stlouisfed.org → API Keys (free). Kalshi: kalshi.com → Account → API keys (free).
   - Index P/E: an index-data vendor licence (e.g. Nasdaq Data Link, Deutsche Börse/STOXX data) — optional.
 - **Paste safely:** `node server/setup.mjs` on the VPS (or `sudo` edit `/etc/backcomtrader/api.env`), never in git.
-- **Code waiting for them:** `server/integrations/hub-analysis.mjs`, `hub-news.mjs`, `hub-bds.mjs` (stubs; `status()`
-  lists what is missing per job; shape validators and formulas are ready). The jobs still have to be built and added to
-  `server/jobs.mjs`; they write the static files listed in `src/api/hub.md` "Analysis, News, Real estate".
+- **Code:** Analysis jobs in `server/lib/hubdata/` (scheduler `index.mjs`: index_pe, macro, crypto, us_fund, us_stocks,
+  vn_prices, vn_tick, vn_ohlc, vn_fund, vn_stocks, vn_news, vn_events, replay_sync); News and BĐS jobs in
+  `server/integrations/hub-news.mjs` / `hub-bds.mjs`. Files are listed in `src/api/hub.md` "Analysis, News, Real estate".
 - **Verify:** `/data/analysis/vn-stocks.json` returns rows → Phân tích → Cổ phiếu shows "N mã" instead of the licence
   notice; `/data/bds/summary.json` exists → Khác → BĐS colours the province map; `/data/analysis/us-stocks.json` →
   Cổ phiếu Mỹ lists stocks with the DCF card.
