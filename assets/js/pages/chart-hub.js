@@ -276,7 +276,9 @@
   }
   function pushHistory(id, prev) {
     var st = { hubTab: id, idx: curIdx };
-    if (prev === null) { try { history.replaceState(st, '', addrFor(id)); } catch (e) { /* noop */ } return; }
+    // first activation (boot, a timer that can run before chart.js has executed on a slow network): the chart tab keeps
+    // its own one-shot query (?sym=&tf=, ?wl=, ?chart2= …) for chart.js, which strips it after reading
+    if (prev === null) { var keep = id === 'chart' ? currentRest() : ''; try { history.replaceState(st, '', keep ? location.pathname + '?' + keep + location.hash : addrFor(id)); } catch (e) { /* noop */ } return; }
     st.idx = curIdx = ++seq;
     try { history.pushState(st, '', addrFor(id)); } catch (e) { /* noop */ }
   }

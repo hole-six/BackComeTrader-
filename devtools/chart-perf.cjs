@@ -29,7 +29,8 @@ const H2 = !!arg('h2', false);
 const API = new URL(arg('api', 'https://backcomtrader.vn'));
 const RUNS = Number(arg('runs', 3));
 const SOAK = Number(arg('soak', 0));
-const TICK = Number(arg('tick', 0)); // seconds of streaming per profile for the tick-to-paint scenario (0 = skip)
+const TICK = Number(arg('tick', 0));
+const TICK_INDS = Number(arg('tickinds', 8)); // indicators added on top of volume for the tick scenario // seconds of streaming per profile for the tick-to-paint scenario (0 = skip)
 const PROFILES = String(arg('profiles', 'desktop,phone')).split(',');
 const OUT = arg('out', '');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'application/javascript', '.mjs': 'application/javascript', '.json': 'application/json',
@@ -235,7 +236,7 @@ const switchTo = (page, kind, v) => page.evaluate(async ([kind, v]) => {
       const vis = p.bars.length && p.el.querySelector('.ch-state').hidden && right;
       // shown: bars of the new symbol / TF on screen (cached or fresh); done: the fresh network bars are in
       if (shown == null && vis && (p.shownSym === want || p.loadedSym === want)) shown = now;
-      if ((vis && p.loadedSym === want) || now - t0 > 30000) res(); else requestAnimationFrame(f);
+      if ((vis && (kind === 'sym' ? p.loadedSym === want : !!p.loadedSym)) || now - t0 > 30000) res(); else requestAnimationFrame(f);
     };
     requestAnimationFrame(f);
   });
@@ -296,7 +297,7 @@ async function runProfile(browser, devices, base, profile) {
     symFirst: mm(res.symCold), symCached: mm(res.symWarm), tf: mm(res.tf), four: { ms: pick(res.four, 'ms'), ltTotal: pick(res.four, 'ltTotal'), ltMax: pick(res.four, 'ltMax') }, raw: res };
 }
 
-// Live ticks with 8 indicators on BTCUSDT 1m: tick-to-paint = candle websocket message -> the animation frame in which
+// Live ticks with --tickinds indicators (default 8) on BTCUSDT 1m: tick-to-paint = candle websocket message -> the animation frame in which
 // the chart draws the updated series (a rAF registered right after the first series update following the message runs
 // in the same frame as the chart's own render callback). Also long tasks while streaming.
 async function tickScenario(browser, devices, base, profile, secs) {
@@ -304,8 +305,10 @@ async function tickScenario(browser, devices, base, profile, secs) {
   const page = await ctx.newPage();
   await throttle(page, ctx, profile);
   await page.goto(`${base}/vi/tools/chart?sym=BTCUSDT&tf=1m`, { waitUntil: 'commit', timeout: 60000 });
-  await page.waitForFunction(() => window.BCChart && BCChart.pane.loadedSym === 'BTCUSDT' && BCChart.bars.length > 50, null, { timeout: 60000 });
-  await page.evaluate(() => { for (const id of ['EMA', 'SMA', 'BB', 'RSI', 'MACD', 'SUPERTREND', 'VWAP', 'STOCH']) { try { BCChart.addIndicator(id); } catch (e) { /* unknown id */ } } });
+  await page.waitForFunction(() => window.BCChart && BCChart.pane.loadedSym && BCChart.bars.length > 50, null, { timeout: 60000 });
+  await page.evaluate(() => { BCChart.setSymbol('BTCUSDT'); BCChart.setTf('1m'); }); // (a deep link can be lost on slow networks before the hub fix)
+  await page.waitForFunction(() => BCChart.pane.loadedSym === 'BTCUSDT' && BCChart.layout.tf === '1m' && BCChart.bars.length > 50, null, { timeout: 60000 });
+  await page.evaluate((k) => { for (const id of ['EMA', 'SMA', 'BB', 'RSI', 'MACD', 'SUPERTREND', 'VWAP', 'STOCH'].slice(0, k)) { try { BCChart.addIndicator(id); } catch (e) { /* unknown id */ } } }, TICK_INDS);
   await sleep(1500);
   await page.evaluate(() => {
     const M = window.__perf; M.tp = []; M.lt = []; M.pend = null;

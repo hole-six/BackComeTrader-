@@ -8,14 +8,14 @@
   'use strict';
   const NON_TIME = { renko: 1, pnf: 1, kagi: 1, linebreak: 1 };
   // Main-thread pressure (Chromium long-task API): while tasks run long (thousands of visible bars, many indicators, a
-  // trade-by-trade feed) live ticks are applied at most every busyGap ms (3 × the longest recent task, 150 ms…1 s) instead
+  // trade-by-trade feed) live ticks are applied at most every busyGap ms (5 × the longest recent task, 100 ms…1 s: at most ~20 % of the main thread) instead
   // of every frame, so streaming never piles up long tasks and pan / zoom stay smooth; at rest every tick is drawn in the
   // next frame. Browsers without the API keep the fast path.
   let busyUntil = 0, busyGap = 0;
   try {
     new PerformanceObserver((l) => {
       const now = performance.now();
-      for (const e of l.getEntries()) if (e.duration > 50) { busyGap = Math.min(1000, Math.max(150, now < busyUntil ? Math.max(busyGap, 3 * e.duration) : 3 * e.duration)); busyUntil = now + 3000; }
+      for (const e of l.getEntries()) if (e.duration > 50) { busyGap = Math.min(1000, Math.max(100, now < busyUntil ? Math.max(busyGap, 5 * e.duration) : 5 * e.duration)); busyUntil = now + 3000; }
     }).observe({ type: 'longtask' });
   } catch (e) { /* no long-task API */ }
 
@@ -399,15 +399,21 @@
             if (!full && prev && p.t !== 'candles' && sameArr(prev[p.k], rt.out[p.k]) && sameArr(prev[p.k + 'Color'], rt.out[p.k + 'Color'])) continue;
             s.setData(pointsFor(rt, p)); continue;
           }
+          // only the points that can change: the last bar, plus the one before it when a bar was appended since the last
+          // pass (updating an older point than the series' last one throws, which used to fall back to a full setData of
+          // every plot on every tick); anything else (prepended history, several new bars) re-sets the plot
           const n = calcB.length; const arr = rt.out[p.k] || []; const cols = rt.out[p.k + 'Color'];
-          for (let k = Math.max(0, n - 2); k < n; k++) {
+          const from = rt.lastN === n ? n - 1 : rt.lastN === n - 1 ? n - 2 : -1;
+          if (from < 0) { s.setData(pointsFor(rt, p)); continue; }
+          for (let k = Math.max(0, from); k < n; k++) {
             const v = arr[k], time = calcB[k].time;
             try {
-              if (p.t === 'candles') { if (v) s.update({ time, open: v.open, high: v.high, low: v.low, close: v.close }); }
-              else if (v != null && !isNaN(v)) { const o = { time, value: v }; if (cols && cols[k]) o.color = colorOf(cols[k]); s.update(o); }
+              if (p.t === 'candles') s.update(v ? { time, open: v.open, high: v.high, low: v.low, close: v.close } : { time });
+              else if (v != null && !isNaN(v)) { const o = { time, value: v }; if (cols && cols[k]) o.color = colorOf(cols[k]); s.update(o); } else s.update({ time });
             } catch (e) { s.setData(pointsFor(rt, p)); break; }
           }
         }
+        rt.lastN = calcB.length;
       }
       if (full) for (const rt of ind.values()) if (rt.vis && rt.own && ((rt.out && rt.out.div) || rt.divX)) attachDiv(rt);
       applyMarkers(); overlay.update();
