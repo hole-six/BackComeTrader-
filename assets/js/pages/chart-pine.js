@@ -650,6 +650,56 @@
     if (o.draws && o.draws.length) q.set('draws', b64urlEnc(JSON.stringify(o.draws.map((d) => ({ t: d.type, p: d.pts.map((p) => [p.t, p.p]), s: d.style, x: d.text || undefined })))));
     return q.toString();
   }
+  // ---- ?chart2= whole-state blob (reference hub format): lz-string "EncodedURIComponent" or raw JSON starting with "{" ----
+  // LZ-based compression (lz-string 1.5 format, MIT, re-implemented): 6 bits per URI-safe character.
+  const LZ_KEY = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-$';
+  function lzCompress(src, bits, toChar) {
+    if (src == null) return '';
+    const dict = new Map(), create = new Set(); let w = '', size = 3, enlarge = 2, nb = 2; const out = []; let val = 0, pos = 0;
+    const put = (v, n) => { for (let i = 0; i < n; i++) { val = (val << 1) | (v & 1); if (pos === bits - 1) { pos = 0; out.push(toChar(val)); val = 0; } else pos++; v >>= 1; } };
+    const grow = () => { if (--enlarge === 0) { enlarge = 2 ** nb; nb++; } };
+    const emit = () => {
+      if (create.has(w)) { const cc = w.charCodeAt(0); if (cc < 256) { put(0, nb); put(cc, 8); } else { put(1, nb); put(cc, 16); } grow(); create.delete(w); }
+      else put(dict.get(w), nb);
+      grow();
+    };
+    for (let k = 0; k < src.length; k++) {
+      const c = src.charAt(k); if (!dict.has(c)) { dict.set(c, size++); create.add(c); }
+      const wc = w + c; if (dict.has(wc)) { w = wc; continue; }
+      emit(); dict.set(wc, size++); w = c;
+    }
+    if (w !== '') emit();
+    put(2, nb);
+    for (;;) { val <<= 1; if (pos === bits - 1) { out.push(toChar(val)); break; } pos++; }
+    return out.join('');
+  }
+  function lzDecompress(length, reset, next) {
+    const dict = [0, 1, 2]; let enlarge = 4, size = 4, nb = 3, w, entry, c; const res = [];
+    const d = { val: next(0), pos: reset, idx: 1 };
+    const read = (n) => { let b = 0, p = 1; const max = 2 ** n; while (p !== max) { const r = d.val & d.pos; d.pos >>= 1; if (d.pos === 0) { d.pos = reset; d.val = next(d.idx++); } b |= (r > 0 ? 1 : 0) * p; p <<= 1; } return b; };
+    const first = read(2);
+    if (first === 0) c = String.fromCharCode(read(8)); else if (first === 1) c = String.fromCharCode(read(16)); else return '';
+    dict[3] = c; w = c; res.push(c);
+    for (;;) {
+      if (d.idx > length) return '';
+      c = read(nb);
+      if (c === 0 || c === 1) { dict[size++] = String.fromCharCode(read(c === 0 ? 8 : 16)); c = size - 1; enlarge--; }
+      else if (c === 2) return res.join('');
+      if (enlarge === 0) { enlarge = 2 ** nb; nb++; }
+      if (dict[c]) entry = dict[c]; else if (c === size) entry = w + w.charAt(0); else return null;
+      res.push(entry); dict[size++] = w + entry.charAt(0); enlarge--; w = entry;
+      if (enlarge === 0) { enlarge = 2 ** nb; nb++; }
+    }
+  }
+  const lzToUri = (s) => (s == null ? '' : lzCompress(String(s), 6, (a) => LZ_KEY.charAt(a)));
+  function lzFromUri(s) { if (s == null) return ''; if (s === '') return null; s = String(s).replace(/ /g, '+'); return lzDecompress(s.length, 32, (i) => LZ_KEY.indexOf(s.charAt(i))); }
+  // returns the decoded state only when it looks like a chart state ({tpl, cells[]}); anything else → null
+  function chart2Decode(v) {
+    if (!v) return null; let o = null;
+    try { o = String(v).charAt(0) === '{' ? JSON.parse(v) : JSON.parse(lzFromUri(v) || 'null'); } catch (e) { return null; }
+    return o && typeof o === 'object' && o.tpl && Array.isArray(o.cells) ? o : null;
+  }
+  const chart2Encode = (state) => lzToUri(JSON.stringify(state));
   function shareDecode(query) {
     const q = new URLSearchParams(String(query || '').replace(/^\?/, '')); const out = {};
     if (q.get('cs')) out.cs = q.get('cs');
@@ -664,6 +714,6 @@
     stratCodeHash, stratParseParams, stratInjectParams, codeRecentAdd, lruPut, codeAdopt,
     fmtAlertPrice, alertPrec, stratSplitLines, stratFillSegs, stratSignalView, stratPnlFmt, stratExitLabel, stratText, tfVisMatch, BUILTINS, BUILTIN_BY_ID, builtinDefaults, builtinStrategy,
     mtfConfluence, mtfZone, mtfChip, MTF_STATE_CODE, econCcys, econGroups, econFromSnapshot, ovBucket, cvdCandles, deltaFlow, cvdFromTaker, tradePath,
-    shotHeaderH, shotName, nyOffsetMin, fxOpen, ny17After, fxNextChange, sessionLive, fxCountdown, b64urlEnc, b64urlDec, shareEncode, shareDecode, codeFromHash, codeToHash,
+    shotHeaderH, shotName, nyOffsetMin, fxOpen, ny17After, fxNextChange, sessionLive, fxCountdown, b64urlEnc, b64urlDec, shareEncode, shareDecode, codeFromHash, codeToHash, lzToUri, lzFromUri, chart2Decode, chart2Encode,
   };
 });

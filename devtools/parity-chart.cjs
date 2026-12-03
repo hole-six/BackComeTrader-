@@ -61,6 +61,7 @@ function phaseNode() {
   check('indicators: all compute on the fixture with arrays aligned to bars', !badInd.length, badInd);
   const zz = IND.zigzagCalc(bars, 2, 3).pivots; check('ZigZag: pivots alternate high/low', zz.length > 2 && zz.every((q, i) => !i || q.hi !== zz[i - 1].hi), zz.map((q) => (q.hi ? 'H' : 'L')).join(''));
   const smc = IND.BY_ID.SMC.calc(bars, IND.defaults('SMC')); check('SMC: produces BOS/CHoCH segments + labels', (smc.segs || []).some((s) => s.kind === 'bos' || s.kind === 'choch') && (smc.markers || []).some((m) => /BOS|CHoCH/.test(m.text)), (smc.segs || []).length);
+  { const st = { tpl: '2v', cells: [{ sym: 'BTCUSDT', tf: '4h' }], note: 'Phân tích ✓' }; const enc = PINE.chart2Encode(st); check('?chart2 share blob: lz-string URI round-trip, raw JSON accepted, junk rejected (#59)', /^[A-Za-z0-9+$-]+$/.test(enc) && JSON.stringify(PINE.chart2Decode(enc)) === JSON.stringify(st) && PINE.chart2Decode(JSON.stringify(st)).tpl === '2v' && PINE.chart2Decode('xyz') === null && PINE.lzToUri('hello') === 'BYUwNmD2Q', enc); }
   const vp = IND.volumeProfile(bars, 0, bars.length - 1, 24, 70); check('volume profile: POC inside value area, rows sum to total volume', vp && vp.val <= vp.poc && vp.poc <= vp.vah && Math.abs(vp.rows.reduce((s, r) => s + r.vol, 0) - bars.reduce((s, b) => s + b.volume, 0)) < 1e-6, vp && [vp.val, vp.poc, vp.vah]);
 }
 

@@ -80,6 +80,15 @@
       ['upColor', 'downColor'].forEach((k, j) => { if (old[k]) c.s[j ? 'down' : 'up'] = old[k]; }); if (old.scale) c.s.scale = old.scale; if (old.grid === false) { c.s.gridV = false; c.s.gridH = false; }
     }
   }
+  // ?chart2=<lz-string | raw JSON>: a whole chart state (layout, panes, watchlists …) wins over this browser's storage when it
+  // has tpl + cells[]. Its codeSrc entries are adopted into the local code store only when their hash matches the source.
+  try {
+    const c2 = new URLSearchParams(location.search).get('chart2'); const st2 = c2 && window.BCPine ? window.BCPine.chart2Decode(c2) : null;
+    if (st2) {
+      if (st2.codeSrc && window.BCLayers) { for (const [h, code] of Object.entries(window.BCPine.codeAdopt(st2.codeSrc))) if (!window.BCLayers.codeStore.get(h)) window.BCLayers.codeStore.put(code); }
+      delete st2.codeSrc; S = sanitize(st2);
+    }
+  } catch (e) { console.error('[chart] ?chart2 restore', e); }
   S = sanitize(S);
   // one-shot URL params: ?sym=&tf= (deep link), ?wl=&wlname= (share), ?chrome=0 (embed), ?hubtheme=light|dark
   const qs = new URLSearchParams(location.search);
@@ -88,7 +97,9 @@
     const dl = CORE.parseDeepLink(location.search); const c = S.cells[S.active];
     if (dl.sym && DATA.resolve(dl.sym)) { c.sym = DATA.resolve(dl.sym).id; } else if (dl.sym) pendingSym = dl.sym; // resolved after loadUniverse
     if (dl.tf) { const t = CORE.normTf(dl.tf) || dl.tf; if (CORE.isTf(t)) { c.tf = t; c.wantTf = t; } }
-    if (qs.get('wl')) { const r = CORE.applyWatchlistShare(location.search, S.watchlists, S.activeWl); S.watchlists = r.lists; S.activeWl = r.activeIndex; }
+    // ?wlt= is the legacy name of ?wlname=
+    const wlSearch = qs.has('wlt') && !qs.has('wlname') ? (() => { const u = new URLSearchParams(location.search); u.set('wlname', u.get('wlt')); return '?' + u; })() : location.search;
+    if (qs.get('wl')) { const r = CORE.applyWatchlistShare(wlSearch, S.watchlists, S.activeWl); S.watchlists = r.lists; S.activeWl = r.activeIndex; }
     const sh = window.BCPine ? window.BCPine.shareDecode(location.search) : {};
     if (sh.cs && ['candles', 'ha', 'hollow', 'bars', 'line', 'area', 'baseline', 'renko', 'pnf', 'kagi', 'linebreak'].includes(sh.cs)) c.type = sh.cs;
     if (sh.inds && sh.inds.length) c.inds = (c.s.volume !== false ? [volInst()] : []).concat(sh.inds.filter((x) => IND.BY_ID[x.id] && x.id !== 'VOL').slice(0, 30).map((x) => ({ uid: Math.random().toString(36).slice(2, 9), id: x.id, params: Object.assign(IND.defaults(x.id), x.p), visible: true, colors: {}, widths: {}, styles: {}, opac: {} })));
@@ -97,9 +108,12 @@
       const have = new Set(list.map(sig));
       LS.set(KEY_DRAW(c.sym), list.concat(sh.draws.slice(0, 200).filter((d) => !have.has(sig(d))).map((d) => ({ id: Math.random().toString(36).slice(2, 10), type: d.type, pts: d.pts, style: d.style || {}, text: d.text }))));
     }
+    // ?favtf=1m,15m,4h → favourite timeframes; ?dd=<b64url JSON | JSON> → drawing default styles per tool
+    const fav = qs.get('favtf'); if (fav) { const l = fav.split(',').map((x) => CORE.normTf(x.trim()) || x.trim()).filter((x) => CORE.isTf(x)); if (l.length) S.favTfs = CORE.sortTfs([...new Set(l)]); }
+    const dd = qs.get('dd'); if (dd && window.BCPine) { try { const o = dd.charAt(0) === '{' ? JSON.parse(dd) : JSON.parse(window.BCPine.b64urlDec(dd)); if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) if (/^[a-z]{2,20}$/i.test(k) && v && typeof v === 'object') S.drawDefaults[k] = { color: v.color, width: v.width, dash: v.dash }; } catch (e) { console.warn('[chart] ?dd', e); } }
     if (qs.get('chrome') === '0') app.classList.add('is-embed');
     const ht = qs.get('hubtheme'); if (ht === 'light' || ht === 'dark') document.documentElement.dataset.theme = ht;
-    const ONE_SHOT = ['sym', 'tf', 'wl', 'wlname', 'cs', 'inds', 'draws'];
+    const ONE_SHOT = ['chart2', 'wl', 'wlname', 'wlt', 'favtf', 'inds', 'cs', 'draws', 'dd', 'sym', 'tf'];
     if (ONE_SHOT.some((k) => qs.has(k))) { ONE_SHOT.forEach((k) => qs.delete(k)); const q = qs.toString(); history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash); }
   }
   let pendingCode = null;
