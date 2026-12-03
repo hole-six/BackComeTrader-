@@ -2,9 +2,11 @@
 // The in-app tool pages reuse the public tool modules built by T4 (src/pages/tools/*.mjs) without forking their logic:
 // each public module is rendered through a capturing ctx and only its tool section (.bct-tool) is embedded here, with
 // the public tool CSS/JS. Rebate comparison links to the public comparison page; the chart app is linked as an extra.
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { isSupported, VENUES } from '../../config/brokers.mjs';
 import { pathToFileURL } from 'node:url';
-import { appPage, both } from './_shell.mjs';
+import { appPage, both, VERSION } from './_shell.mjs';
 import { T, esc, icon, pageHead, muse, KIT_CSS, KIT_JS, link, ROOT } from './tools-kit.mjs';
 
 // Index order = source order (5 listed tools; rebate comparison is routed but not listed).
@@ -73,6 +75,56 @@ async function publicTool(ctx, x, lang) {
   return m ? m[0] : '';
 }
 
+// ---------------------------------------------------------------- rebate comparison table (APP-28)
+// Rows: the public comparison page snapshot (src/data/brokers.json, page /<lang>/so-sanh-hoan-phi-cac-san: type, max
+// rebate, payout, platforms) + each broker's licences (same order of sources as the public page's licOf). Sorted by
+// max rebate, high -> low; tools.js [data-at-sort] re-sorts on a header click.
+const LIC = { en: { col: 'Licences', n: (n) => `${n} licence${n === 1 ? '' : 's'}` }, vi: { col: 'Giấy phép', n: (n) => `${n} giấy phép` } };
+function compareRows(lang) {
+  const data = JSON.parse(readFileSync(join(ROOT, 'src/data/brokers.json'), 'utf8'));
+  const page = data.pages[`/${lang}/so-sanh-hoan-phi-cac-san`];
+  const P = page && (page.islands.SortTable || []).find((x) => x.rows);
+  if (!P) return [];
+  const trs = Object.fromEntries([...page.body.matchAll(/<tr\b[^>]*data-name="([^"]+)"[^>]*>([\s\S]*?)<\/tr>/g)].map((m) => [((m[2].match(/href="\/\w+\/broker\/([\w-]+)"/) || [])[1] || ''), m[2]]));
+  const cells = (tr) => [...(tr || '').matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/g)].map((m) => m[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
+  return P.rows.map((r) => {
+    const slug = String(r.id || '').split('/').pop();
+    if (!isSupported(slug)) return null;
+    const b = data.brokers[slug] || {}; const i = (b.i18n || {})[lang] || (b.i18n || {}).en || {};
+    const hub = ((b.hub || {})[lang] || (b.hub || {}).en || {});
+    const lic = hub.lic && hub.lic.length ? hub.lic.slice() : (i.licenses || []).map((l) => l.code);
+    const c = cells(trs[slug]);
+    return { slug, name: (VENUES[slug] || {}).name || r.name, logo: i.logo || '', type: r.type || c[1] || '', max: Number(r.maxnum) || 0, freq: r.freq || c[4] || '', platforms: c[5] || '', lic };
+  }).filter(Boolean).sort((a, b) => b.max - a.max || a.name.localeCompare(b.name));
+}
+function compareTable(lang) {
+  const t = T(lang); const k = (x, v) => t(`dashboard/tools/rebate-comparison:${x}`, v);
+  const rows = compareRows(lang); if (!rows.length) return '';
+  const L = LIC[lang] || LIC.en;
+  const money = (n) => `$${Number.isInteger(n) ? n : n.toFixed(1)}`;
+  const th = (key, label, cls = '') => `<th scope="col" class="${cls}"${key === 'max' ? ' aria-sort="descending"' : key ? ' aria-sort="none"' : ''}>${key ? `<button type="button" data-k="${key}" title="${esc(k('sortBy', { column: label }))}"><span>${esc(label)}</span><svg class="at-sort-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></svg></button>` : esc(label)}</th>`;
+  const body = rows.map((r) => `<tr data-name="${esc(r.name.toLowerCase())}" data-type="${esc(r.type.toLowerCase())}" data-lic="${r.lic.length}" data-max="${r.max}">
+<th scope="row"><span class="at-cmp-b"><span class="at-cmp-logo">${r.logo ? `<img src="${esc(r.logo)}" alt="" width="36" height="36" loading="lazy" decoding="async">` : ''}</span><a class="at-cmp-name" href="/${lang}/broker/${r.slug}" target="_blank" rel="noopener">${esc(r.name)}</a></span></th>
+<td class="at-cmp-ty">${esc(r.type)}</td>
+<td class="at-cmp-lic"><span class="at-cmp-n">${r.lic.length}</span><span class="at-cmp-ln" title="${esc(L.n(r.lic.length) + ': ' + r.lic.join(', '))}">${esc(r.lic.join(' · '))}</span></td>
+<td class="is-r at-cmp-max">${esc(money(r.max))} / lot</td>
+<td class="at-cmp-opt">${esc(r.freq)}</td>
+<td class="at-cmp-opt">${esc(r.platforms)}</td>
+<td class="is-r at-cmp-v"><a class="ap-btn-ghost is-sm" href="/${lang}/broker/${r.slug}" target="_blank" rel="noopener" aria-label="${esc(k('viewAria', { broker: r.name }))}"><span class="at-cmp-vt">${esc(k('view'))}</span>${icon('external')}</a></td>
+</tr>`).join('');
+  return `<div class="ap-card at-cmp" data-at-sort>
+<div class="at-cmp-w"><table class="at-cmp-t"><caption class="sr-only">${esc(k('caption', { n: rows.length }))}</caption>
+<thead><tr>${th('name', k('broker'))}${th('type', k('type'), 'at-cmp-ty')}${th('lic', L.col)}${th('max', k('maxRebate'), 'is-r')}${th('', k('payout'), 'at-cmp-opt')}${th('', k('platforms'), 'at-cmp-opt')}<th scope="col" class="at-cmp-v"><span class="sr-only">${esc(k('view'))}</span></th></tr></thead>
+<tbody>${body}</tbody></table></div>
+</div>
+<div class="ap-card at-cmp-note">${icon('alert')}<p>${k('note')}</p></div>`;
+}
+
+// The public tool scripts (classic, deferred), with a cache key so a deploy never pairs new markup with a stale script
+// (the app service worker serves /assets/* stale-while-revalidate). The in-app router re-runs /assets/js/pages/*
+// scripts on every visit (assets/js/app/router.js), so a tool initialises on a direct load and after a sidebar swap.
+const toolScripts = (x) => [...x.js, '/assets/js/pages/tools-common.js'].map((s) => `<script src="${s}?v=${VERSION}" defer></script>`).join('\n');
+
 function toolBody(lang, x, inner, lead) {
   const t = T(lang);
   const title = t(`dashboard/tools:items.${x.slug}.title`);
@@ -94,14 +146,17 @@ export default async (ctx) => {
       const t = T(lang);
       if (!inner) inner = `<div class="ap-card at-fallback"><p>${esc(t(`dashboard/tools:items.${x.slug}.desc`))}</p><a class="ap-btn" href="${x.pub[lang]}">${esc(t('dashboard/tools:open_tool'))}${icon('arrowRight')}</a></div>`;
       const lead = t(`dashboard/tools/${x.slug}:description`) !== `dashboard/tools/${x.slug}:description` ? t(`dashboard/tools/${x.slug}:description`) : t(`dashboard/tools:items.${x.slug}.desc`);
-      out.push(appPage(ctx, { wrap: false, lang, path: `/tools/${x.slug}`, title: t(`dashboard/tools:items.${x.slug}.title`), body: toolBody(lang, x, inner, lead), css: [KIT_CSS, '/assets/css/pages/tools.css', ...(x.css || [])], modules: [KIT_JS], i18n: NS, head: x.js.map((s) => `<script src="${s}" defer></script>`).join('\n') + '\n<script src="/assets/js/pages/tools-common.js" defer></script>', bodyClass: 'page-tools at-page' }));
+      out.push(appPage(ctx, { wrap: false, lang, path: `/tools/${x.slug}`, title: t(`dashboard/tools:items.${x.slug}.title`), body: toolBody(lang, x, inner, lead), css: [KIT_CSS, '/assets/css/pages/tools.css', ...(x.css || [])], modules: [KIT_JS], i18n: NS, head: toolScripts(x), bodyClass: 'page-tools at-page' }));
     }
   }
-  // Rebate comparison: routed (not listed). Links to the public comparison table.
+  // Rebate comparison: routed (not listed). The source app showed a sortable table here (APP-28); it is rebuilt from
+  // the public comparison data, supported brokers only, licences instead of self-scored ratings (docs/DECISIONS.md).
   out.push(...both((lang) => {
     const t = T(lang);
-    const inner = `<div class="ap-card at-launch"><span class="at-launch-ic">${muse(COMPARE.muse, 96, '')}</span><div class="pk-minw0"><p class="at-launch-d">${esc(t('dashboard/tools:items.rebate-comparison.desc'))}</p><a class="ap-btn" href="${COMPARE.pub[lang]}">${esc(t('dashboard/tools:open_tool'))}${icon('arrowRight')}</a></div></div>`;
-    return appPage(ctx, { wrap: false, lang, path: '/tools/rebate-comparison', title: t('dashboard/tools:items.rebate-comparison.title'), body: toolBody(lang, COMPARE, inner, t('dashboard/tools:items.rebate-comparison.desc')), css: [KIT_CSS], modules: [KIT_JS], i18n: NS });
+    let inner = '';
+    try { inner = compareTable(lang); } catch (e) { console.warn(`! app tools: rebate-comparison ${lang}: ${e.message}`); }
+    if (!inner) inner = `<div class="ap-card at-launch"><span class="at-launch-ic">${muse(COMPARE.muse, 96, '')}</span><div class="pk-minw0"><p class="at-launch-d">${esc(t('dashboard/tools:items.rebate-comparison.desc'))}</p><a class="ap-btn" href="${COMPARE.pub[lang]}">${esc(t('dashboard/tools:open_tool'))}${icon('arrowRight')}</a></div></div>`;
+    return appPage(ctx, { wrap: false, lang, path: '/tools/rebate-comparison', title: t('dashboard/tools:items.rebate-comparison.title'), body: toolBody(lang, COMPARE, inner, t('dashboard/tools/rebate-comparison:description')), css: [KIT_CSS], modules: [KIT_JS], i18n: NS });
   }));
   return out;
 };

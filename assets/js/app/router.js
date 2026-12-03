@@ -6,7 +6,8 @@
  * (prefetched on hover / touchstart / focus), its <main> content, title, body classes, active nav state, boot data and
  * i18n strings are swapped in, the page's own stylesheets are loaded first (no flash of unstyled content) and its page
  * modules are evaluated again as fresh instances (import with a per-visit ?_r= key), so each page's init runs exactly
- * as on a fresh load. A slim gold progress bar shows at once and a skeleton replaces the content when the fetch is slow.
+ * as on a fresh load. Classic page scripts (/assets/js/pages/*, e.g. the public tool widgets the in-app Tools embed)
+ * are run again the same way, in document order before the modules; other classic scripts the page needs load once. A slim gold progress bar shows at once and a skeleton replaces the content when the fetch is slow.
  *
  * Cleanup (no leaks, no duplicate handlers): while a page is current, every listener it adds to a long-lived target
  * (window, document, <html>, <body>, MediaQueryList, the shell outside <main>), every timer and observer it creates and
@@ -127,7 +128,16 @@ function cleanup() {
   return s;
 }
 let gen = 0;
-pageGuard.check = () => { if (!fromPage()) return null; const g = gen; return () => g === gen; };
+// URLs of page instances already swapped out: a request such code starts afterwards (an async init resuming after the
+// swap, e.g. dashboard.js asking /api/campaigns once its first calls answered) is dropped too.
+let deadUrls = [];
+function fromDeadPage() {
+  if (!deadUrls.length) return false;
+  const s = new Error().stack || '';
+  for (let i = 0; i < deadUrls.length; i++) if (s.indexOf(deadUrls[i] + ':') !== -1) return true;
+  return false;
+}
+pageGuard.check = () => { if (!fromPage()) return fromDeadPage() ? () => false : null; const g = gen; return () => g === gen; };
 
 // ----------------------------------------------------------------------------------------- fetch + prefetch
 const cache = new Map(); // url -> {t, p: Promise<{html, url}>, run}
@@ -153,12 +163,32 @@ function moduleSrcs(doc) {
     .filter((u) => !/\/assets\/js\/app\/shell\.js$/.test(u.pathname));
 }
 const runUrl = (u, run) => { const x = new URL(u.href); x.searchParams.set('_r', String(run)); return x.href; };
+// Classic (non-module) scripts. Pages that embed a public page widget (the in-app Tools reuse the public tool pages)
+// carry classic scripts from /assets/js/pages/: those are page-owned, run again on every visit (fresh ?_r= URL, so
+// their boot() sees the new DOM; document.readyState is 'complete', so they init at once) and their timers/listeners
+// are cleaned up like a module's. Any other classic script the new page needs and the document lacks loads once.
+const PAGE_CLASSIC = /^\/assets\/js\/pages\//;
+function classicSrcs(doc) {
+  return Array.from(doc.querySelectorAll('script[src]')).filter((s) => { const ty = (s.getAttribute('type') || '').trim().toLowerCase(); return !ty || ty === 'text/javascript' || ty === 'application/javascript'; })
+    .map((s) => new URL(s.getAttribute('src'), location.href));
+}
+function loadClassic(href) {
+  return new Promise((res) => {
+    const s = D.createElement('script'); s.src = href; s.async = false; s.setAttribute('data-router-classic', '');
+    s.onload = s.onerror = () => res(); setTimeoutRaw(res, 8000);
+    D.head.appendChild(s);
+  });
+}
 function preloadModules(e) {
   if (e.preloaded) return; e.preloaded = true;
   e.p.then(({ html }) => {
     const doc = new DOMParser().parseFromString(html, 'text/html');
     for (const u of moduleSrcs(doc)) {
       const l = D.createElement('link'); l.rel = 'modulepreload'; l.href = runUrl(u, e.run); l.setAttribute('data-router', ''); D.head.appendChild(l);
+    }
+    for (const u of classicSrcs(doc)) {
+      if (!PAGE_CLASSIC.test(u.pathname)) continue;
+      const l = D.createElement('link'); l.rel = 'preload'; l.as = 'script'; l.href = runUrl(u, e.run); l.setAttribute('data-router', ''); D.head.appendChild(l);
     }
   }).catch(() => {});
 }
@@ -197,6 +227,7 @@ const setTimeoutRaw = (f, ms) => rawST(f, ms);
 function skeleton() {
   const m = mainEl(); if (!m) return;
   const label = boot.lang === 'vi' ? 'Đang tải trang…' : 'Loading page…';
+  gen++; // the old page's DOM is gone from here on: its pending API answers are dropped instead of painting the skeleton
   m.innerHTML = `<div class="ap-content"><div class="ap-rskel" role="status" aria-live="polite" aria-label="${label}"><i></i><i></i><i></i><i></i><i></i></div></div>`;
 }
 
@@ -247,7 +278,8 @@ async function go(u, o = {}) {
 
   const commit = () => {
     // 1. the old page lets go of everything it registered
-    cleanup(); gen++; pageUrls = [];
+    cleanup(); gen++; deadUrls = deadUrls.concat(pageUrls).slice(-60); pageUrls = [];
+    D.querySelectorAll('script[src]').forEach((s) => { let p = ''; try { p = new URL(s.src).pathname; } catch (e) { /* noop */ } if (PAGE_CLASSIC.test(p)) s.remove(); });
     // 2. stylesheets the new page does not use
     const keep = new Set(want);
     D.querySelectorAll('head link[rel="stylesheet"][href]').forEach((l) => { const h = l.getAttribute('href'); if (/\/assets\/css\/app\//.test(h) && !keep.has(h)) l.remove(); else if (/\/assets\/css\/pages\//.test(h) && !keep.has(h)) l.remove(); });
@@ -290,8 +322,16 @@ async function go(u, o = {}) {
 
   // 6. shared modules re-bind their page state (rebates.js ROOT / dictionary), then the page modules run as fresh instances
   for (const f of (W.__bctPageHooks || [])) { try { f(); } catch (err) { console.error('[router] page hook', err); } }
+  // classic scripts first (document order, as on a fresh load: deferred classic scripts in <head> run before modules)
+  const haveClassic = new Set(classicSrcs(D).map((x) => x.pathname + x.search));
+  const classic = [], owned = [];
+  for (const x of classicSrcs(doc)) {
+    if (PAGE_CLASSIC.test(x.pathname)) { const r = runUrl(x, page.run); classic.push(r); owned.push(r); }
+    else if (!haveClassic.has(x.pathname + x.search)) classic.push(x.href);
+  }
   const mods = moduleSrcs(doc).map((x) => runUrl(x, page.run));
-  pageUrls = mods.slice();
+  pageUrls = owned.concat(mods);
+  for (const src of classic) await loadClassic(src);
   for (const src of mods) {
     try { await import(src); } catch (err) { console.error('[router] module', src, err); }
   }
@@ -304,7 +344,7 @@ async function go(u, o = {}) {
 function init() {
   patch();
   // the first page: its module scripts are the ones in the DOM (same URLs the import map resolves to)
-  pageUrls = moduleSrcs(D).map((u) => u.href);
+  pageUrls = moduleSrcs(D).map((u) => u.href).concat(classicSrcs(D).filter((u) => PAGE_CLASSIC.test(u.pathname)).map((u) => u.href));
   try { history.scrollRestoration = 'manual'; } catch (e) { /* noop */ }
   // pages rewrite their own query with replaceState (?tab=, ?period=): keep 'current' in step so popstate compares right
   const rs = history.replaceState;

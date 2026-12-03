@@ -154,6 +154,23 @@ ready.then((u) => {
   const dc = $('[data-dc]'); if (dc) initDocs(dc);
   const ins = $('[data-in]'); if (ins) initInstall(ins);
 });
+// Sortable tables (Tools > rebate comparison): header buttons [data-k] sort tbody rows by data-<k> (numbers high -> low
+// first, text A -> Z first); a second click flips the order. Runs at once (no account data involved).
+$$('[data-at-sort]').forEach((root) => {
+  const table = $('table', root); if (!table || root.dataset.bound) return; root.dataset.bound = '1';
+  const tb = table.tBodies[0];
+  table.tHead.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    const k = b.getAttribute('data-k'), th = b.closest('th');
+    const rows = Array.from(tb.rows);
+    const num = rows.every((r) => r.dataset[k] !== '' && !isNaN(Number(r.dataset[k])));
+    const cur = th.getAttribute('aria-sort');
+    const dir = cur === 'none' || !cur ? (num ? -1 : 1) : cur === 'ascending' ? -1 : 1;
+    rows.sort((x, y) => { const a = x.dataset[k], c = y.dataset[k]; return dir * (num ? Number(a) - Number(c) : String(a).localeCompare(String(c))) || String(x.dataset.name).localeCompare(String(y.dataset.name)); });
+    rows.forEach((r) => tb.appendChild(r));
+    $$('th[aria-sort]', table.tHead).forEach((x) => x.setAttribute('aria-sort', x === th ? (dir === 1 ? 'ascending' : 'descending') : 'none'));
+  });
+});
 
 // ---------------------------------------------------------------- Documentation (APP-123): search + live figures
 // Demo handlers for the public/live figures the docs embed (GET /api/user/networks, /api/user/checkin/config,
