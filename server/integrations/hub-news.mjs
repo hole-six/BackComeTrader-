@@ -9,7 +9,7 @@
 //
 // What THIS module writes (outlets send no CORS header or need a User-Agent), keyless:
 //   news/feed.json      every 10 min  RSS/RDF/Atom of the outlets in FEEDS (VN + international, central banks, SEC,
-//                                     YouTube channel RSS as tier video, Hacker News as community). Titles + link +
+//                                     YouTube channel RSS as tier video; finance only, no community tier). Titles + link +
 //                                     source + time only, never article bodies.
 //   news/earnings.json  every 15 min  api.nasdaq.com earnings calendar, US-Eastern today + 6 days (browser-like headers).
 //   news/kalshi.json    every 2 min   Kalshi: the public search endpoint kalshi.com itself uses (trending, sports
@@ -149,8 +149,7 @@ export const FEEDS = [
   en('https://www.bis.org/doclist/cbspeeches.rss', 'BIS', 'analysis'),                                   // slow
   en('https://www.project-syndicate.org/rss', 'Project Syndicate', 'analysis'),
   en('https://cepr.org/rss/vox-content', 'VoxEU', 'analysis'),
-  // ---- community (Reddit is blocked from the VPS; Hacker News is the one reachable community feed)
-  en('https://news.ycombinator.com/rss', 'Hacker News', 'community', 'tech'),
+  // ---- community: none (finance only; Reddit is blocked from the VPS, Hacker News is not finance)
   // ---- video (YouTube channel RSS)
   yt('UCIALMKvObZNtJ6AmdCLP7Lg', 'Bloomberg Television'),
   yt('UCUMZ7gohGI9HcU9VNsr2FJQ', 'Bloomberg Originals'),

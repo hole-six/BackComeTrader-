@@ -303,38 +303,61 @@ async function runMacro(ctx) {
   return `${r.state} ${Math.round(r.confidence * 100)}% inputs=${got}`;
 }
 
-// ================================================================== VN + US stock boards (D1/W1, daily)
+// ================================================================== VN + US stock boards (D1/W1, every listed code)
 // Same engine and row shape as the spot board (spotEntry). Bars come from the /api/market relay (VNDirect for VN,
-// Yahoo for US, cached). VN: every HOSE/HNX/UPCOM stock in the catalog is fetched and the most liquid ones (20-day
-// average traded value) are kept; US: the catalog's US list (market cap ≥ 1 B, by market cap) + its curated ETFs.
-export const BOARD_N = { vn: 300, us: 680 };
+// Yahoo for US). Universe: EVERY catalog stock — VN = all HOSE/HNX/UPCOM codes (~1 550), US = the whole US list (market
+// cap ≥ 1 B + curated ETFs, ~2 700). To keep the API light the work is batched over the day: each run (every 15 min)
+// streams the next chunk symbol by symbol (fetch → compute → drop the bars and the relay's cached copy), merges the rows
+// into the published file and writes it, so the file grows/refreshes incrementally and memory stays flat. A row is
+// refreshed once per day inside the post-close window (VN 08:30–16:30 UTC = 15:30–23:30 ICT, US 21:15–05:00 UTC);
+// missing rows are filled at any time. Codes with < 60 daily bars or no trade for 10 days are parked for a day ("skip").
+// Rows are ordered by 20-day average traded value (lq).
+export const STOCKS = {
+  vn: { pre: 'VN:', chunk: 200, gap: 200, win: [8.5, 16.5] },
+  us: { pre: 'US:', chunk: 300, gap: 300, win: [21.25, 5] },
+};
 const weekOf = (t) => Math.floor((t - 345600) / 604800) * 604800 + 345600; // Monday 00:00 UTC, like BCChartData.bucketStart
 export function weekly(d1) { const out = []; for (const b of d1) { const t = weekOf(b.time), l = out[out.length - 1]; if (l && l.time === t) { l.high = Math.max(l.high, b.high); l.low = Math.min(l.low, b.low); l.close = b.close; l.volume += b.volume; } else out.push({ ...b, time: t }); } return out; }
 export function liquidity(d1, n = 20) { const w = d1.slice(-n); return w.length ? w.reduce((a, b) => a + b.close * b.volume, 0) / w.length : 0; }
+export const inWindow = (ms, [a, b]) => { const h = (ms % 86_400_000) / 3_600_000; return a <= b ? h >= a && h < b : h >= a || h < b; };
+const sig5 = (v) => (Number.isFinite(v) ? +v.toPrecision(5) : v);
+/** Which codes this run should (re)compute: missing first, then rows older than 20 h when inside the window. */
+export function stockQueue(codes, file, nowMs, cfg) {
+  const rows = (file && file.rows) || {}, skip = (file && file.skip) || {}, old = nowMs - 20 * 3_600_000, inWin = inWindow(nowMs, cfg.win);
+  const missing = codes.filter((c) => !rows[c] && !(skip[c] > old));
+  const stale = inWin ? codes.filter((c) => rows[c] && !(rows[c].at > old)).sort((a, b) => (rows[a].at || 0) - (rows[b].at || 0)) : [];
+  return [...missing, ...stale].slice(0, cfg.chunk);
+}
 async function runStocks(ctx, kind) {
   if (!ctx.market) throw new Error('market relay not available');
-  const S = sig(), cat = ctx.market.cat;
-  const pre = kind === 'vn' ? 'VN:' : 'US:', list = cat.rows.filter((r) => r[0].startsWith(pre) && r[3] === 'stock' && (kind === 'us' || /^(HOSE|HNX|UPCOM)$/.test(r[2])));
-  // US: catalog order is market cap; take the largest stocks (with headroom for gaps) + every curated ETF
-  const want = kind === 'us' ? [...list.filter((r) => r[2] !== 'ETF').slice(0, BOARD_N.us), ...list.filter((r) => r[2] === 'ETF')] : list;
-  const rows = {}, liq = {}, names = {}; let fails = 0;
-  for (const r of want) {
-    const sym = r[0].slice(3);
+  const S = sig(), cfg = STOCKS[kind], file = `hub/signals/${kind}.json`;
+  const cat = ctx.market.cat.rows.filter((r) => r[0].startsWith(cfg.pre) && r[3] === 'stock' && (kind === 'us' || /^(HOSE|HNX|UPCOM)$/.test(r[2])));
+  const names = new Map(cat.map((r) => [r[0].slice(cfg.pre.length), r[1]]));
+  const prev = await ctx.read(file, null);
+  const rows = {}, skip = {};
+  for (const [c, r] of Object.entries((prev && prev.rows) || {})) if (names.has(c)) rows[c] = r;       // delisted codes drop out
+  for (const [c, t] of Object.entries((prev && prev.skip) || {})) if (names.has(c) && t > ctx.now() - 86_400_000) skip[c] = t;
+  const queue = stockQueue([...names.keys()], { rows, skip }, ctx.now(), cfg);
+  if (!queue.length) return `idle rows=${Object.keys(rows).length}/${names.size}`;
+  let done = 0, fails = 0, peak = process.memoryUsage().rss;
+  for (const sym of queue) {
+    const id = cfg.pre + sym;
     try {
-      const j = await ctx.market.bars(r[0], '1d', { limit: 1000 });
-      // one pass over ~2 300 symbols: drop the relay's in-memory copy right away (it would hold every series until its sweep)
-      if (ctx.market.mem) for (const k of [...ctx.market.mem.keys()]) if (k.startsWith(`b|${r[0]}|`)) ctx.market.mem.delete(k);
+      const j = await ctx.market.bars(id, '1d', { limit: 1000 });
+      if (ctx.market.mem) for (const k of [...ctx.market.mem.keys()]) if (k.startsWith(`b|${id}|`)) ctx.market.mem.delete(k);
       const d1 = j.bars.map((b) => ({ time: b.t, open: b.o, high: b.h, low: b.l, close: b.c, volume: b.v }));
-      if (d1.length < 60 || ctx.now() / 1000 - d1[d1.length - 1].time > 10 * 86400) continue; // too short or not trading
-      rows[sym] = spotEntry(d1.slice(-400), weekly(d1).slice(-200), S); liq[sym] = liquidity(d1); names[sym] = r[1];
+      if (d1.length < 60 || ctx.now() / 1000 - d1[d1.length - 1].time > 10 * 86400) { skip[sym] = ctx.now(); delete rows[sym]; continue; }
+      const st = spotEntry(d1.slice(-400), weekly(d1).slice(-200), S);
+      st.sp = { 7: st.sp[7].map(sig5), 30: st.sp[30].map(sig5), 365: st.sp[365].map(sig5) };
+      rows[sym] = { ...st, nm: names.get(sym), lq: Math.round(liquidity(d1)), at: ctx.now() }; done++;
     } catch { fails++; }
-    await sleep(kind === 'vn' ? 250 : 400);
+    peak = Math.max(peak, process.memoryUsage().rss);
+    await sleep(cfg.gap);
   }
-  const order = Object.keys(rows).sort((a, b) => liq[b] - liq[a]).slice(0, BOARD_N[kind]);
-  if (order.length < 20) throw new Error(`only ${order.length} ${kind} rows (fails ${fails})`);
-  const keep = {}; for (const s of order) keep[s] = { ...rows[s], nm: names[s] };
-  await ctx.write(`hub/signals/${kind}.json`, { u: ctx.now(), engine: 'bct-sar-v1', order, rows: keep });
-  return `rows=${order.length}/${want.length} fails=${fails}`;
+  const order = Object.keys(rows).sort((a, b) => (rows[b].lq || 0) - (rows[a].lq || 0));
+  if (!order.length) throw new Error(`no ${kind} rows yet (fails ${fails})`);
+  await ctx.write(file, { u: ctx.now(), engine: 'bct-sar-v1', total: names.size, order, rows, skip });
+  return `rows=${order.length}/${names.size} batch=${done}/${queue.length} skip=${Object.keys(skip).length} fails=${fails} rss_peak=${Math.round(peak / 1048576)}MB`;
 }
 
 // ================================================================== GEX for the US ETFs (SPY, QQQ, GLD, SLV, USO)
@@ -414,9 +437,9 @@ export function jobs() {
     { key: 'hub_cot', everyMs: 12 * 3_600_000, timeoutMs: 4 * 60_000, file: 'hub/positioning/cot/BTC.json', run: runCot },
     { key: 'hub_signals_spot', everyMs: 60 * 60_000, timeoutMs: 15 * 60_000, file: 'hub/signals/spot.json', run: runSpot },
     { key: 'hub_gex_etf', everyMs: 10 * 60_000, timeoutMs: 8 * 60_000, file: 'hub/gex/spy/today.json', run: runEtfGex },
-    // daily after the close: VN 15:45 ICT (08:45 UTC), US 05:30 ICT (22:30 UTC)
-    { key: 'hub_signals_vn', everyMs: 24 * 3_600_000, alignMs: 24 * 3_600_000, offsetMs: (8 * 60 + 45) * 60_000, timeoutMs: 40 * 60_000, file: 'hub/signals/vn.json', run: (ctx) => runStocks(ctx, 'vn') },
-    { key: 'hub_signals_us', everyMs: 24 * 3_600_000, alignMs: 24 * 3_600_000, offsetMs: (22 * 60 + 30) * 60_000, timeoutMs: 40 * 60_000, file: 'hub/signals/us.json', run: (ctx) => runStocks(ctx, 'us') },
+    // every listed VN / US stock, batched: one chunk every 15 min (see STOCKS)
+    { key: 'hub_signals_vn', everyMs: 15 * 60_000, timeoutMs: 10 * 60_000, file: 'hub/signals/vn.json', run: (ctx) => runStocks(ctx, 'vn') },
+    { key: 'hub_signals_us', everyMs: 15 * 60_000, timeoutMs: 12 * 60_000, file: 'hub/signals/us.json', run: (ctx) => runStocks(ctx, 'us') },
   ];
 }
 

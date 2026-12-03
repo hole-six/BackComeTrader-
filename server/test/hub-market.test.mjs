@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { deflateRawSync } from 'node:zlib';
 import { DataStore, HubData, httpGet, loadCore } from '../lib/hub-runtime.mjs';
-import { signalEntry, spotEntry, spotUniverse, optionRows, gexHistRow, positioningRow, unzipFirst, parseCot, cotStats, parseFredCsv, fredVotes, jobs, COT, nyClose, yahooRows, weekly, liquidity } from '../integrations/hub-market.mjs';
+import { signalEntry, spotEntry, spotUniverse, optionRows, gexHistRow, positioningRow, unzipFirst, parseCot, cotStats, parseFredCsv, fredVotes, jobs, COT, nyClose, yahooRows, weekly, liquidity, stockQueue, inWindow, STOCKS } from '../integrations/hub-market.mjs';
 import { hubDataRoot } from '../integrations/hub-jobs.mjs';
 
 const FIX = new URL('./fixtures/hub-market/', import.meta.url);
@@ -202,6 +202,22 @@ describe('hub-market jobs', () => {
     assert.equal(w.length, 5); assert.equal(new Date(w[0].time * 1000).getUTCDay(), 1);
     assert.equal(w[0].close, d[6].close); assert.equal(w[0].high, Math.max(...d.slice(0, 7).map((b) => b.high)));
     assert.equal(liquidity(d), d.slice(-20).reduce((a, b) => a + b.close * b.volume, 0) / 20);
+  });
+
+  test('stock boards: every code, batched — missing rows first, daily refresh only inside the post-close window', () => {
+    const day = Date.parse('2026-12-03T00:00:00Z'), at = (h) => day + h * 3_600_000;
+    assert.equal(inWindow(at(9), STOCKS.vn.win), true); assert.equal(inWindow(at(3), STOCKS.vn.win), false);
+    assert.equal(inWindow(at(23), STOCKS.us.win), true); assert.equal(inWindow(at(2), STOCKS.us.win), true); assert.equal(inWindow(at(12), STOCKS.us.win), false);
+    const codes = Array.from({ length: 300 }, (_, i) => 'S' + i), rows = {}, skip = { S250: at(1) };
+    codes.slice(0, 200).forEach((c, i) => { rows[c] = { at: at(-30) + i }; }); // yesterday: stale
+    rows.S5 = { at: at(2) }; // fresh
+    const cfg = { chunk: 120, win: [8.5, 16.5] };
+    const outside = stockQueue(codes, { rows, skip }, at(4), cfg);
+    assert.deepEqual(outside, codes.slice(200).filter((c) => c !== 'S250')); // outside the window: only the missing codes (S250 parked)
+    const inside = stockQueue(codes, { rows, skip }, at(9), cfg);
+    assert.equal(inside.length, 120); assert.deepEqual(inside.slice(0, 99), outside);
+    assert.ok(!inside.includes('S5') && !inside.includes('S250')); assert.equal(inside[99], 'S0'); // oldest stale next
+    assert.deepEqual(stockQueue(codes, { rows: {}, skip: { S0: at(-30) } }, at(4), cfg)[0], 'S0'); // a day-old skip is retried
   });
 
   test('job table: cadences and output files', () => {
