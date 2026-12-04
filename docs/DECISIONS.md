@@ -52,7 +52,7 @@
   states, mobile ergonomics) that must not break the parity of layout or behaviour.
 
 - **Telegram:** use **https://t.me/SP_BackComTrader** for support (owner, 2026-12-04) and
-  **https://t.me/backcomtrader16666** for the public community. Account linking and alerts use the bot configured on the server.
+  **https://t.me/backcomtrader16666** for the public community group. Account linking and alerts use the bot configured on the server.
 - **Production:** https://trade.wavestore.id.vn on VPS 14.225.255.110 (nginx static, Let's Encrypt). Deploy with
   `bash deploy/deploy.sh`.
 
@@ -110,11 +110,12 @@
     that offers BackComTrader rebates for a hidden broker must be removed or limited to the 3.
   - Implement this with ONE switch, `src/config/brokers.mjs` → `SUPPORTED = ['exness','xm','vantage']`, so it is
     reversible.
-- **Socials (owner, 2026-12-02):**
-  - Facebook https://www.facebook.com/share/1Bhr6mVALj/
+- **Socials (owner, 2026-12-04):**
+  - Facebook https://www.facebook.com/backcomtrader.vn
   - YouTube https://www.youtube.com/@backcomtradervn
-  - Telegram https://t.me/backcomtradervn
-  - TikTok https://www.tiktok.com/@backcomtrader.vn (owner, 2026-12-02; in src/config/brand.mjs SOCIALS)
+  - Telegram https://t.me/SP_BackComTrader
+  - TikTok https://www.tiktok.com/@backcomtrader.vn
+  - X https://x.com/backcomtradervn
   - Email: backcomtrader.vn@gmail.com, replacing support@backcom.io everywhere. It is also the intended Gmail SMTP_USER for notifications (owner supplies the App Password via server/setup.mjs) and an ADMIN_EMAILS entry.
   - Zalo / phone (owner, Nam Anh): 0826016666 (zalo.me/0826016666, shown as 0826.016.666), replacing 0358360365 everywhere incl. /{lang}/go/zalo
   - WhatsApp (owner as contact) https://wa.me/qr/7RCHRXO2AWDYB1, replacing wa.me/backcomio everywhere incl. /{lang}/go/whatsapp

@@ -210,7 +210,7 @@ const V3 = {
       { k: 'Mới', t: 'Biểu đồ BackComTrader', d: 'Nến, chỉ báo, công cụ vẽ cùng các tab Signal, News, Training và Quant.', href: '/vi/tools/chart', img: 'bc-hero-chart', go: 'Mở biểu đồ' },
       { k: 'Cộng đồng', t: 'Telegram BackComTrader', d: 'Hỏi đáp, cập nhật mức hoàn và sự kiện sàn mỗi ngày.', href: 'https://t.me/backcomtrader16666', img: 'bc-spot-users', go: 'Tham gia' },
     ],
-    soc: { Facebook: 'BackComTrader', YouTube: '@backcomtradervn', Telegram: 't.me/backcomtrader16666' } },
+    soc: { Facebook: 'BackComTrader', YouTube: '@backcomtradervn', Telegram: CONTACT.telegram.slice(8) } },
   en: { tick: 'Gold rebate', cta: 'Get Rebates', ctaHref: '/en/rebate-signup', line: ['Every lot', 'pays you back'], contact: 'Contact', contactHref: '/en/contact-us', ib: 'Official IB partner of Exness · XM · Vantage', ibK: 'Official IB partner',
     feat: [
       { k: 'Rebate Terminal', t: 'How much do you get back?', d: 'Drag your lots once and see the Exness, XM and Vantage rebates side by side.', href: '/en#bc-calc', img: 'bc-hero-home', go: 'Calculate' },
@@ -218,7 +218,7 @@ const V3 = {
       { k: 'New', t: 'BackComTrader chart', d: 'Candles, indicators and drawing tools plus Signal, News, Training and Quant tabs.', href: '/en/tools/chart', img: 'bc-hero-chart', go: 'Open the chart' },
       { k: 'Community', t: 'BackComTrader on Telegram', d: 'Q&A, rebate updates and broker events every day.', href: 'https://t.me/backcomtrader16666', img: 'bc-spot-users', go: 'Join' },
     ],
-    soc: { Facebook: 'BackComTrader', YouTube: '@backcomtradervn', Telegram: 't.me/backcomtrader16666' } },
+    soc: { Facebook: 'BackComTrader', YouTube: '@backcomtradervn', Telegram: CONTACT.telegram.slice(8) } },
 };
 const money = (v) => (v == null ? '' : `${v}`);
 function megaFeat(f) {

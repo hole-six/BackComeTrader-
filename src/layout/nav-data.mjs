@@ -1482,7 +1482,7 @@ for (const lang of ['vi', 'en']) {
   // ---- Socials (docs/DECISIONS.md "Socials", 2026-12-02): our accounts from src/config/brand.mjs SOCIALS, then the
   // WhatsApp contact link as before. backcom.io's old facebook / tiktok / x / youtube handles are not ours and go.
   const contact = f.socials.filter((so) => /wa\.me|zalo\.me/.test(so.href));
-  const ORDER = ['telegram', 'facebook', 'youtube', 'tiktok'];
+  const ORDER = ['telegram', 'facebook', 'youtube', 'tiktok', 'x'];
   f.socials = [...ORDER.map((k) => SOCIALS.find((so) => so.key === k)).filter(Boolean).map((so) => ({ href: so.href, label: so.label, rel: 'noopener noreferrer', img: so.img })), ...contact];
 }
 

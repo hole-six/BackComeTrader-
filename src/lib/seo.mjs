@@ -14,7 +14,7 @@
 // @graph before </head>. seoHead() is the alternative for the `head:` argument; it skips the tags renderPage prints
 // today (LAYOUT_OWNS below), so keep LAYOUT_OWNS in sync if T0 changes layout.mjs.
 
-import { BRAND, CONTACT, brandText, brandTitle, SAME_AS, FOUNDERS } from '../config/brand.mjs';
+import { BRAND, CONTACT, brandText, brandTitle, SOCIAL, SAME_AS, FOUNDERS } from '../config/brand.mjs';
 import { filterBrokers, kindSupported } from '../config/brokers.mjs';
 
 export const ORIGIN = 'https://backcomtrader.vn';
@@ -38,8 +38,7 @@ export const ENTITY = {
   // >=112x112, square. Swap for a 1024px tile when T0 ships one (live site: /brand/kit/backcomio-icon-tile-dark.png 1024x1024).
   logo: { url: `${ORIGIN}/assets/img/brand/icon-512.png`, width: 512, height: 512 },
   email: 'backcomtrader.vn@gmail.com',
-  // no X account since the owner's socials decision (docs/DECISIONS.md "Socials", 2026-12-02): no twitter:site tag
-  twitter: undefined,
+  twitter: '@' + SOCIAL.x.split('/').at(-1),
   sameAs: [...SAME_AS], // src/config/brand.mjs SOCIALS: the owner's accounts (docs/DECISIONS.md "Socials")
   description: {
     vi: 'BackComTrader là nền tảng hoàn phí giao dịch (rebate) cho trader. Trader mở tài khoản sàn qua mã đối tác của BackComTrader và được hoàn lại một phần hoa hồng IB mà sàn trả cho đối tác.',

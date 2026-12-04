@@ -71,8 +71,8 @@ jobs:
           ! grep -rqIE 't\.me/(TM_Backcom|BackcomTradingClub|BackcomGlobal)' dist
           # owner WhatsApp contact (docs/DECISIONS.md)
           grep -rlI 'wa\.me/backcomio' dist | xargs -r sed -i 's#wa\.me/backcomio#wa.me/qr/7RCHRXO2AWDYB1#g'
-          # owner socials: FB / YouTube / TikTok are ours, the old X account is removed (docs/DECISIONS.md)
-          grep -rlIE 'facebook.com/backcom|tiktok.com/@backcom.io|youtube.com/@backcom(io|global)|x.com/backcom_io|Website:</span>backcom.io' dist | xargs -r perl -0777 -i -p deploy/guards/socials.pl
+          # Normalize legacy links to the official social profiles (docs/DECISIONS.md).
+          grep -rlIE 'facebook\.com/(backcom\.?io|share/1Bhr6mVALj)|tiktok\.com/@backcom\.io|youtube\.com/@backcom(io|global)|(x|twitter)\.com/backcom_?io|Website:</span>backcom.io' dist | xargs -r perl -0777 -i -p deploy/guards/socials.pl
           # login / app links go to our /app, never app.backcom.io (docs/DECISIONS.md)
           grep -rlI 'app.backcom.io' dist/en 2>/dev/null | xargs -r env APPBASE=/app perl -0777 -i -p deploy/guards/applinks.pl
           grep -rlI 'app.backcom.io' dist | xargs -r env APPBASE=/vi/app perl -0777 -i -p deploy/guards/applinks.pl

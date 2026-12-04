@@ -45,15 +45,13 @@ export const BRAND = Object.freeze({
   themeColor: Object.freeze({ dark: '#0B0B0C', light: '#F6F5F1' }),
 });
 
-// Official socials (owner, docs/DECISIONS.md "Socials" 2026-12-02): the ONE place for them. Footer icons, the community and
-// contact pages, the Organization sameAs (src/lib/seo.mjs) and the AI hub entity read this list. backcom.io's old
-// facebook / youtube / tiktok / x / instagram handles are not ours: they are rewritten to ours (facebook, youtube, tiktok) or unlinked
-// (x, instagram: no account of ours, so the slot is hidden) by socialsHtml(). Zalo / WhatsApp contact links stay.
+// Official social profiles for footer links, contact pages and Organization sameAs.
 export const SOCIALS = Object.freeze([
-  Object.freeze({ key: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/share/1Bhr6mVALj/', img: '/assets/img/brand/support/facebook.svg' }),
+  Object.freeze({ key: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/backcomtrader.vn', img: '/assets/img/brand/support/facebook.svg' }),
   Object.freeze({ key: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@backcomtradervn', img: '/assets/img/brand/support/youtube.svg' }),
-  Object.freeze({ key: 'telegram', label: 'Telegram', href: 'https://t.me/backcomtrader16666', img: '/assets/img/brand/support/telegram.svg' }),
+  Object.freeze({ key: 'telegram', label: 'Telegram', href: BRAND.handles.telegramSupport, img: '/assets/img/brand/support/telegram.svg' }),
   Object.freeze({ key: 'tiktok', label: 'TikTok', href: 'https://www.tiktok.com/@backcomtrader.vn', img: '/assets/img/brand/support/tiktok.svg' }),
+  Object.freeze({ key: 'x', label: 'X', href: 'https://x.com/backcomtradervn', img: '/assets/img/brand/support/x.svg' }),
 ]);
 export const SOCIAL = Object.freeze(Object.fromEntries(SOCIALS.map((s) => [s.key, s.href])));
 export const SAME_AS = Object.freeze(SOCIALS.map((s) => s.href));
@@ -93,7 +91,7 @@ export const CONTACT = Object.freeze({
 });
 export const renameEa = (value) => value.replace(/(?<![\w./@-])LamboEA(?![\w/-]|\.\w)/g, EA_NAME);
 // old backcom.io handles -> replacement (null = no new account: hide the slot / unlink)
-const OLD_SOCIAL_SRC = String.raw`https?:\/\/(?:www\.|m\.)?(?:facebook\.com\/backcom\.?io|youtube\.com\/@backcom(?:io|global|vn|vietnam)|tiktok\.com\/@?backcom(?:\.io|vn|io)|(?:x|twitter)\.com\/backcom_?io|instagram\.com\/backcom(?:\.io|io|vn)?)\/?(?![\w.-])`;
+const OLD_SOCIAL_SRC = String.raw`https?:\/\/(?:www\.|m\.)?(?:facebook\.com\/(?:backcom\.?io|share\/1Bhr6mVALj)|youtube\.com\/@backcom(?:io|global|vn|vietnam)|tiktok\.com\/@?backcom(?:\.io|vn|io)|(?:x|twitter)\.com\/backcom_?io|instagram\.com\/backcom(?:\.io|io|vn)?)\/?(?![\w.-])`;
 export const OLD_SOCIAL_RE = new RegExp(OLD_SOCIAL_SRC, 'gi');
 const OLD_SOCIAL_ONE = new RegExp(`^${OLD_SOCIAL_SRC}`, 'i');
 /** replacement for an old backcom.io social URL: our URL, null (no new account: hide/unlink), undefined (not an old handle). */
@@ -103,9 +101,10 @@ export function socialFor(href) {
   if (/facebook\.com/i.test(h)) return SOCIAL.facebook;
   if (/youtube\.com/i.test(h)) return SOCIAL.youtube;
   if (/tiktok\.com/i.test(h)) return SOCIAL.tiktok;
+  if (/^https?:\/\/(?:www\.|m\.)?(?:x|twitter)\.com\//i.test(h)) return SOCIAL.x;
   return null;
 }
-/** rewrite old facebook / youtube / tiktok handles to ours; unlink anchors to the old x / instagram handles. */
+/** Rewrite legacy social links to BackComTrader profiles and unlink the old Instagram account. */
 export function socialsHtml(html) {
   if (!html || !/backcom/i.test(html)) return html;
   return String(html)

@@ -76,7 +76,7 @@
       "value": [
         {
           "network": "Facebook",
-          "url": "https://www.facebook.com/share/1Bhr6mVALj/"
+          "url": "https://www.facebook.com/backcomtrader.vn"
         },
         {
           "network": "YouTube",
@@ -84,16 +84,20 @@
         },
         {
           "network": "Telegram",
-          "url": "https://t.me/backcomtrader16666"
+          "url": "https://t.me/SP_BackComTrader"
         },
         {
           "network": "TikTok",
           "url": "https://www.tiktok.com/@backcomtrader.vn"
+        },
+        {
+          "network": "X",
+          "url": "https://x.com/backcomtradervn"
         }
       ],
       "source": "https://backcomtrader.vn/vi/cong-dong",
-      "checked": "2026-12-02",
-      "note": "owner decision 2026-12-02 (docs/DECISIONS.md \"Socials\"); same list as src/config/brand.mjs SOCIALS and the Organization sameAs."
+      "checked": "2026-12-04",
+      "note": "Owner-provided official profiles (docs/DECISIONS.md \"Socials\")."
     }
   },
   "unknown": [

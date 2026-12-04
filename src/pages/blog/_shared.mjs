@@ -47,9 +47,8 @@ export const I = {
   copy: (c = '') => sv('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>', { sw: 1.8, cls: c }),
 };
 
-// "Follow us" row of the community box: our socials from src/config/brand.mjs SOCIALS (docs/DECISIONS.md "Socials",
-// 2026-12-02). backcom.io's old facebook / x / tiktok / youtube handles are not ours (X has no new account; this row has no TikTok icon).
-const SOCIAL_ICON = { facebook: 'fb', telegram: 'tg', youtube: 'yt' };
+// Official profiles in the blog Follow us row.
+const SOCIAL_ICON = { facebook: 'fb', telegram: 'tg', youtube: 'yt', tiktok: 'tt', x: 'x' };
 const SOCIAL_ROW = SOCIALS.filter((so) => SOCIAL_ICON[so.key]).map((so) => [so.href, so.label, SOCIAL_ICON[so.key]]);
 
 // ---------------------------------------------------------------- i18n (verbatim source strings)
