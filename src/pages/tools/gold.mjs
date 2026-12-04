@@ -64,7 +64,7 @@ const T = {
     kicker: 'Markets', kickerT: 'Gold price', h1: 'Gold price today in Vietnam',
     lead: 'SJC gold bars, 9999 plain rings and spot gold on one page: buy and sell prices, change since yesterday, the premium over the world price, charts and a converter.',
     loadingStatus: 'Loading prices…',
-    hero: { aria: 'Headline gold prices', sjc: 'SJC gold bar', ring: '9999 plain ring', world: 'Spot gold', worldSub: 'XAU/USD · USD/oz', unitL: '1 tael (lượng)', buy: 'Buy', sell: 'Sell', conv: 'In VND', perLuong: '₫/tael',
+    hero: { aria: 'Headline gold prices', sjc: 'SJC gold bar', ring: '9999 plain ring', world: 'Spot gold', worldSub: 'XAU/USD · USD/oz', unitL: '1 tael', buy: 'Buy', sell: 'Sell', conv: 'In VND', perLuong: '₫/tael',
       spreadSjc: 'SJC premium over world', spreadRing: 'Ring premium over world', fx: 'USD/VND (Vietcombank sell)', vsY: 'vs yesterday' },
     disclaimer: 'Indicative prices; the price at the store may differ. Domestic prices come from the gold brands’ public data, in VND per tael (lượng); the world price is converted at the Vietcombank rate, before taxes and fees.',
     secs: {
