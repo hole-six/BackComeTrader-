@@ -242,7 +242,26 @@
   }
   const IND_TYPES = ['EMA', 'SMA', 'WMA', 'VWMA', 'HMA', 'CCI', 'WILLR', 'MFI', 'ROC', 'MOM', 'ADX', 'AROON', 'TRIX', 'CMF', 'HV', 'VORTEX', 'ELDER', 'DONCHIAN',
     'ATR', 'BB', 'RSI', 'MACD', 'STOCH', 'SUPERTREND', 'ICHIMOKU', 'PSAR', 'KELTNER', 'AO', 'TSI', 'ULT', 'ENVELOPE', 'CHANDELIER', 'LINREG', 'VWAP', 'OBV', 'AD', 'ALLIGATOR'];
-  const DRAW_TOOLS = [['cursor', '↖', 'Con trỏ', 'Cursor'], ['tline', '╱', 'Đường xu hướng', 'Trend line'], ['ray', '↗', 'Tia', 'Ray'], ['hline', '─', 'Đường ngang', 'Horizontal line'], ['hray', '⟶', 'Tia ngang', 'Horizontal ray'], ['rect', '▭', 'Hình chữ nhật', 'Rectangle'], ['fib', 'Fib', 'Fibonacci thoái lui', 'Fib retracement'], ['long', '▲', 'Vị thế Long', 'Long position'], ['short', '▼', 'Vị thế Short', 'Short position'], ['text', 'T', 'Ghi chú', 'Text note'], ['measure', '⟷', 'Thước đo', 'Measure'], ['vprofile', '▥', 'Hồ sơ khối lượng (vùng cố định)', 'Fixed range volume profile'], ['brush', '✎', 'Bút vẽ', 'Brush']];
+  // Drawing toolbar: rail groups in order, the tools of each, our own labels. Engine = chart-drawings.js (BCDrawings).
+  const DRAW_GROUPS = [
+    ['cursor', ['cursor'], 'Con trỏ', 'Cursor'],
+    ['lines', ['tline', 'ray', 'extline', 'hline', 'hray', 'vline', 'crossline', 'arrow', 'infoline', 'channel', 'linreg', 'path'], 'Đường', 'Lines'],
+    ['shapes', ['rect', 'ellipse', 'triangle'], 'Hình', 'Shapes'],
+    ['fib', ['fib', 'fibext', 'fibfan', 'fibtime', 'fibchannel'], 'Fibonacci', 'Fibonacci'],
+    ['patterns', ['pitchfork', 'schiff', 'modschiff', 'insidefork', 'gannfan', 'gannbox', 'xabcd', 'abcd', 'hns', 'elliott', 'elliottabc'], 'Mô hình', 'Patterns'],
+    ['position', ['long', 'short'], 'Vị thế', 'Position'],
+    ['measure', ['measure', 'range', 'vprofile', 'avwap'], 'Đo', 'Measure'],
+    ['notes', ['text', 'callout', 'pricelabel', 'arrowup', 'arrowdown', 'brush'], 'Chú thích', 'Notes'],
+  ];
+  const DRAW_KEYS = { cursor: 'Esc', tline: 'Alt+T', ray: 'Alt+R', hline: 'Alt+H', vline: 'Alt+V', channel: 'Alt+C', path: 'Alt+P', rect: 'Alt+B', ellipse: 'Alt+E', fib: 'Alt+F', long: 'Alt+L', short: 'Alt+S', measure: 'Alt+M', text: 'Alt+X', brush: 'Alt+W' };
+  const DRAW_ALT = Object.fromEntries(Object.entries(DRAW_KEYS).filter(([, k]) => k.startsWith('Alt+')).map(([t, k]) => ['Key' + k.slice(4), t]));
+  const DEF_FAVS = ['cursor', 'tline', 'hline', 'rect', 'fib', 'long', 'short', 'measure', 'text'];
+  // which style controls a drawing type gets: line width/style, extend right, fill, editable text
+  const DT_NOLINE = ['text', 'long', 'short', 'fib', 'fibext', 'fibtime', 'fibfan', 'fibchannel', 'range', 'arrowup', 'arrowdown', 'pricelabel', 'vprofile', 'measure'];
+  const DT_EXT = ['tline', 'rect', 'fib', 'fibext', 'channel'];
+  const DT_FILL = ['rect', 'ellipse', 'triangle', 'channel', 'linreg', 'fib'];
+  const DT_TEXT = ['text', 'callout', 'hline', 'rect', 'arrowup', 'arrowdown'];
+  const DT_SWATCH = ['--color-accent', '--color-nav', '--color-info', '--color-up', '--color-down', '--color-warn', '--color-violet', '--color-ink'];
   const IND_COLORS = ['#FFC72C', '#4C9AFF', '#B07CFF', '#FF8A3D', '#2EC4B6', '#FF5F57', '#33D17A', '#E9E3D0'];
   const PRESETS = {
     site: null,
@@ -281,6 +300,51 @@
     const indBlock = (pane, title, hint) => `<details class="trn-sec" open><summary>${title}</summary>
         <div class="trn-ind-add"><select data-ind-type="${pane}" aria-label="${T('Loại chỉ báo', 'Indicator type')}">${indOpts()}</select><input data-ind-par="${pane}" placeholder="20" aria-label="${T('Tham số', 'Parameters')}"><button type="button" class="trn-btn" data-act="ind-add" data-pane="${pane}">+ ${T('Thêm', 'Add')}</button></div>
         <p class="trn-hint" data-ind-hint="${pane}">${hint || ''}</p><button type="button" class="trn-btn trn-wide trn-code-btn" data-act="code-open" data-pane="${pane}">&lt;/&gt; ${T('Chỉ báo custom / Pine', 'Custom / Pine indicator')}</button><ul class="trn-ind-list" data-ind-list="${pane}"></ul></details>`;
+    // ---- drawing toolbar markup (behaviour in the "drawing tools" section further down) ----
+    const DI18N = (() => { try { return JSON.parse(document.getElementById('ch-i18n').textContent); } catch (e) { return {}; } })();
+    const DP = Object.assign({ magnet: false, hidden: false, locked: false, labels: false, favbar: true, tools: true, favs: DEF_FAVS.slice(), last: {}, style: {} }, S.get('draw-prefs', {}) || {});
+    const saveDP = () => S.set('draw-prefs', DP);
+    const ico = (k) => `<svg class="trn-ic" aria-hidden="true"><use href="#i-${k}"/></svg>`;
+    const toolIc = (t) => ico(t === 'cursor' ? 'cursor' : 't-' + t);
+    const toolName = (t) => DI18N['tool_' + t] || t;
+    const groupOf = (t) => DRAW_GROUPS.find((g) => g[1].includes(t));
+    const lastOf = (g) => (DP.last[g[0]] && g[1].includes(DP.last[g[0]]) ? DP.last[g[0]] : g[1][0]);
+    function toolHint(t) {
+      if (t === 'long' || t === 'short') return T('Bấm giá vào lệnh, rồi giá SL — TP tự đặt 2R; kéo 3 mức để chỉnh, rồi “BUY/SELL theo hình”', 'Click the entry, then the stop — TP starts at 2R; drag the 3 levels, then “BUY/SELL from tool”');
+      if (t === 'measure') return T('Kéo để đo Δ giá, %, số nến, thời gian, volume (hoặc Shift + kéo)', 'Drag to measure Δ price, %, bars, time, volume (or Shift + drag)');
+      if (t === 'cursor') return T('Chọn, kéo, sửa hình vẽ · bấm đúp để sửa chi tiết', 'Select, move and edit drawings · double-click for details');
+      const n = ((root.BCDrawings && root.BCDrawings.TOOLS[t]) || {}).n;
+      if (n === 'free') return T('Giữ và kéo để vẽ tay', 'Hold and drag to draw freehand');
+      if (n === Infinity) return T('Bấm từng điểm; bấm đúp hoặc Enter để xong', 'Click each point; double-click or Enter to finish');
+      if (n === 1) return T('Bấm 1 điểm trên biểu đồ', 'Click one point on the chart');
+      return T(`Bấm ${n} điểm${n === 2 ? ' (hoặc kéo)' : ''}`, `Click ${n} points${n === 2 ? ' (or drag)' : ''}`);
+    }
+    const tipAttrs = (name, key, hint) => `aria-label="${esc(name)}" data-tip="${esc(name)}"${key ? ` data-key="${esc(key)}"` : ''}${hint ? ` data-hint="${esc(hint)}"` : ''}`;
+    // [action, icon, tooltip, shortcut, short label]
+    const DACTS = [
+      ['undo', 'undo', T('Hoàn tác', 'Undo'), 'Ctrl+Z', T('Hoàn tác', 'Undo')], ['redo', 'redo', T('Làm lại', 'Redo'), 'Ctrl+Y', T('Làm lại', 'Redo')], null,
+      ['magnet', 'magnet', T('Nam châm — điểm vẽ bám O/H/L/C của nến (giữ Ctrl để đảo tạm)', 'Magnet — points snap to candle O/H/L/C (hold Ctrl to invert)'), '', T('Nam châm', 'Magnet')],
+      ['lock', 'lock', T('Khoá tất cả hình vẽ (không kéo nhầm)', 'Lock all drawings (no accidental moves)'), '', T('Khoá', 'Lock')],
+      ['hide', 'eye', T('Ẩn / hiện tất cả hình vẽ (không xoá)', 'Hide / show all drawings (kept)'), 'Shift+D', T('Ẩn', 'Hide')],
+      ['clear', 'trash', T('Xoá tất cả hình vẽ của mã này', 'Remove all drawings on this symbol'), '', T('Xoá hết', 'Clear')], null,
+      ['favbar', 'star', T('Thanh công cụ yêu thích (ghim bằng ★ trong danh sách)', 'Favourite tools bar (pin with ★ in the lists)'), '', T('Yêu thích', 'Favs')],
+      ['labels', 'list', T('Hiện / ẩn tên dưới biểu tượng', 'Show / hide names under the icons'), '', T('Tên', 'Labels')],
+    ];
+    function groupHtml(g) {
+      const [id, list, vi, en] = g; const t = lastOf(g); const lbl = T(vi, en);
+      const main = `<button type="button" class="trn-tb${list.length > 1 ? ' is-grp' : ''}" data-tool="${t}" data-g="${id}" aria-pressed="${t === 'cursor'}" ${tipAttrs(toolName(t), DRAW_KEYS[t], toolHint(t))}>${toolIc(t)}<span class="trn-tl">${esc(lbl)}</span></button>`;
+      if (list.length < 2) return `<div class="trn-tg" data-group="${id}">${main}</div>`;
+      return `<div class="trn-tg" data-group="${id}">${main}<button type="button" class="trn-tg-more" data-fly="${id}" aria-haspopup="menu" aria-expanded="false" ${tipAttrs(T(`${lbl} — ${list.length} công cụ`, `${lbl} — ${list.length} tools`), '', T('Bấm để xem tất cả (hoặc chuột phải vào nút)', 'Click for the full list (or right-click the button)'))}>${ico('chev-r')}</button></div>`;
+    }
+    function flyHtml(g) {
+      const [id, list, vi, en] = g;
+      return `<div class="trn-fly" data-flyg="${id}" role="menu" aria-label="${esc(T(vi, en))}" hidden><div class="trn-fly-h"><b>${esc(T(vi, en))}</b><span>${list.length} ${T('công cụ', 'tools')}</span><button type="button" class="trn-fly-x" data-flyclose aria-label="${T('Đóng', 'Close')}">✕</button></div>`
+        + list.map((t) => `<div class="trn-fly-r"><button type="button" role="menuitem" class="trn-fly-pick" data-tool="${t}" aria-pressed="false">${toolIc(t)}<span class="trn-fly-n"><b>${esc(toolName(t))}</b><small>${esc(toolHint(t))}</small></span>${DRAW_KEYS[t] ? `<kbd>${DRAW_KEYS[t]}</kbd>` : ''}</button><button type="button" class="trn-fly-star" data-fav="${t}" aria-pressed="${DP.favs.includes(t)}" aria-label="${T('Ghim vào thanh yêu thích', 'Pin to the favourites bar')}: ${esc(toolName(t))}">★</button></div>`).join('') + '</div>';
+    }
+    const railHtml = () => `<div class="trn-tools" id="trn-rail" role="toolbar" aria-orientation="vertical" aria-label="${T('Công cụ vẽ', 'Drawing tools')}"><div class="trn-tools-in">`
+      + DRAW_GROUPS.map(groupHtml).join('') + '<i class="trn-tsep"></i>'
+      + DACTS.map((a) => (!a ? '<i class="trn-tsep"></i>' : `<button type="button" class="trn-tb trn-ta" data-dact="${a[0]}"${['magnet', 'lock', 'hide', 'favbar', 'labels'].includes(a[0]) ? ' aria-pressed="false"' : ''} ${tipAttrs(a[2], a[3])}>${ico(a[1])}<span class="trn-tl">${esc(a[4])}</span></button>`)).join('')
+      + '</div>' + DRAW_GROUPS.filter((g) => g[1].length > 1).map(flyHtml).join('') + '</div>';
     el.innerHTML = `<div class="trn-app" data-layout="${st.layout}">
       <header class="trn-head">
         <div class="trn-row trn-row1"><b class="trn-title">Training</b>
@@ -294,6 +358,7 @@
           <select class="trn-sel trn-show-m" id="trn-mlayout" aria-label="${T('Bố cục HTF', 'HTF layout')}"><option value="split">${T('2 cột', '2 cols')}</option><option value="rows">${T('3 hàng', '3 rows')}</option></select>
         </div>
         <div class="trn-row trn-row2">
+          <button type="button" class="trn-btn trn-show-m trn-draw-btn" data-act="tools" aria-pressed="false" aria-controls="trn-rail" title="${T('Hiện/ẩn thanh công cụ vẽ', 'Show/hide the drawing toolbar')}">✎ ${T('Vẽ', 'Draw')}</button>
           <button type="button" class="trn-btn" data-act="y" title="${T('Tự co giãn trục giá', 'Auto-fit price scale')}">⛶ Y</button>
           <select class="trn-sel" id="trn-bars" aria-label="${T('Kiểu nến', 'Bar style')}"><option value="candles">🕯️ ${T('Nến', 'Candles')}</option><option value="heikin">📊 Heikin</option><option value="line">📈 Line</option><option value="bars">▏ Bars</option></select>
           <button type="button" class="trn-btn" data-act="sess" aria-pressed="${st.sessLines}" title="${T('Đường mở phiên Á / Âu / Mỹ', 'Asia / Europe / US session opens')}">${T('Phiên', 'Sessions')}</button>
@@ -311,7 +376,7 @@
           <span class="trn-badge" id="trn-badge" hidden></span>
         </div>
       </header>
-      <section class="trn-main"><nav class="trn-rail" id="trn-rail" aria-label="${T('Công cụ vẽ', 'Drawing tools')}">${DRAW_TOOLS.map(([k, g, vi, en]) => `<button type="button" data-tool="${k}" title="${T(vi, en)}" aria-label="${T(vi, en)}" aria-pressed="${k === 'cursor'}">${g}</button>`).join('')}<i></i><button type="button" data-dact="magnet" title="${T('Nam châm O/H/L/C', 'Magnet O/H/L/C')}" aria-pressed="false">⊓</button><button type="button" data-dact="hide" title="${T('Ẩn/hiện hình vẽ', 'Hide/show drawings')}" aria-pressed="false">◐</button><button type="button" data-dact="clear" title="${T('Xoá tất cả hình vẽ', 'Remove all drawings')}">✕</button></nav><div class="trn-chart" id="trn-chart-main"></div><canvas class="trn-sess" id="trn-sess"></canvas><div class="trn-load" id="trn-load" hidden></div><div class="trn-cd" id="trn-cd" hidden></div></section>
+      <section class="trn-main">${railHtml()}<div class="trn-chart" id="trn-chart-main"></div><canvas class="trn-sess" id="trn-sess"></canvas><div class="trn-load" id="trn-load" hidden></div><div class="trn-cd" id="trn-cd" hidden></div><div class="trn-props" id="trn-props" role="toolbar" aria-label="${T('Thuộc tính hình vẽ', 'Drawing properties')}" hidden></div><div class="trn-dhint" id="trn-dhint" role="status" hidden></div><div class="trn-favs" id="trn-favs" role="toolbar" aria-label="${T('Công cụ yêu thích', 'Favourite tools')}" hidden></div></section>
       <div class="trn-colrz" id="trn-colrz" role="separator" aria-orientation="vertical"></div>
       <div class="trn-rz" id="trn-rz" role="separator" aria-orientation="horizontal"><i></i></div>
       <section class="trn-htf" id="trn-htf-row"><div class="trn-hpane" data-pane="htf"><span class="trn-cap"></span><div class="trn-chart" id="trn-chart-htf"></div></div><div class="trn-hpane" data-pane="htf2"><span class="trn-cap"></span><div class="trn-chart" id="trn-chart-htf2"></div></div></section>
@@ -349,6 +414,7 @@
       <div class="trn-ctx" id="trn-ctx" role="menu" hidden></div>
       <div class="trn-modal" id="trn-modal" role="dialog" aria-modal="true" hidden><div class="trn-dlg" id="trn-dlg"></div></div>
       <div class="trn-toast" id="trn-toast" role="status" hidden></div>
+      <div class="trn-tip" id="trn-tip" role="tooltip" hidden></div>
     </div>`;
     const app = el.firstElementChild; const $ = (s) => app.querySelector(s);
     $('#trn-sym').value = st.sym; $('#trn-layout').value = st.layout; $('#trn-bars').value = st.barStyle; $('#trn-mlayout').value = S.get('mobile-htf-layout-v1', 'split');
@@ -728,7 +794,7 @@ function onBar(bar, ctx) {
         box.innerHTML = !p ? `<p>${T('Không có vị thế — chuột phải / nhấn giữ biểu đồ để đặt limit/stop · B/S (hoặc thanh dưới) để vào lệnh market.', 'Flat — right-click / long-press the chart for limit/stop · B/S (or the bottom bar) for market.')}</p>`
           : `<div class="trn-pos-h"><b class="${p.side > 0 ? 'up' : 'dn'}">${p.side > 0 ? 'LONG' : 'SHORT'} ${p.qty.toFixed(4)}</b><span>Entry $${p.entry.toFixed(prec())}</span><span>uPnL <b data-upnl></b></span></div>
             <div class="trn-pos-l">${p.sl != null ? `<span>SL $${p.sl.toFixed(prec())} <button type="button" data-act="clr-sl" aria-label="${T('Bỏ SL', 'Clear SL')}">✕</button></span>` : `<button type="button" data-act="add-sl">+ ${T('Thêm SL', 'Add SL')}</button>`}
-            ${p.tp != null ? `<span>TP $${p.tp.toFixed(prec())} <button type="button" data-act="clr-tp" aria-label="${T('Bỏ TP', 'Clear TP')}">✕</button></span>` : `<button type="button" data-act="add-tp">+ ${T('Thêm TP', 'Add TP')}</button>`}</div>`;
+            ${p.tp != null ? `<span>TP $${p.tp.toFixed(prec())} <button type="button" data-act="clr-tp" aria-label="${T('Bỏ TP', 'Clear TP')}">✕</button></span>` : `<button type="button" data-act="add-tp">+ ${T('Thêm TP', 'Add TP')}</button>`}${p.sl != null && p.tp != null ? `<button type="button" data-act="pos-draw" title="${T('Vẽ vị thế (Long/Short R:R) lên biểu đồ', 'Draw the position (Long/Short R:R) on the chart')}">📐 ${T('Vẽ', 'Draw')}</button>` : ''}</div>`;
       }
       const u = box.querySelector('[data-upnl]'); if (u && p) { const v = C.uPnl(p, lastClose()); u.textContent = C.fmtMoney(v); u.className = v >= 0 ? 'up' : 'dn'; }
     }
@@ -774,6 +840,9 @@ function onBar(bar, ctx) {
         items.push({ t: T('Huỷ lệnh', 'Cancel order'), a: () => { st.acct.pendings.splice(st.acct.pendings.indexOf(near), 1); refreshLists(); renderLines(); toast(T('Đã huỷ lệnh', 'Order cancelled')); } }, { sep: true }); orderRows();
       } else orderRows();
       items.push({ t: T('Đóng menu', 'Cancel'), a: () => {} });
+      showMenu(items, clientX, clientY);
+    }
+    function showMenu(items, clientX, clientY) {
       const m = $('#trn-ctx'); m._items = items;
       m.innerHTML = items.map((it, i) => (it.sep ? '<hr>' : it.head ? `<div class="trn-ctx-h">${esc(it.t)}</div>` : `<button type="button" role="menuitem" data-ci="${i}" class="${it.cls || ''}">${esc(it.t)}</button>`)).join('');
       m.hidden = false; const r = app.getBoundingClientRect(); const mw = m.offsetWidth, mh = m.offsetHeight;
@@ -855,7 +924,7 @@ function onBar(bar, ctx) {
     let saveT = 0;
     function snapshot() {
       return { symbol: st.sym, cursorTime: src[cur] ? src[cur].time : null, startCursorTime: st.startTime || null, closedTrades: st.acct.trades, equity: st.acct.equity, equityCurve: st.acct.curve,
-        activeIndicators: st.inds.main, htfIndicators: st.inds.htf, htf2Indicators: st.inds.htf2, codeLayers: Object.fromEntries(Object.entries(st.code).map(([k, l]) => [k, l.map((x) => ({ uid: x.uid, name: x.name, code: x.code }))])), mainTf: st.mainTf, htfTf: st.htfTf, htf2Tf: st.htf2Tf, customTfs: st.customTfs, savedAt: Date.now() };
+        activeIndicators: st.inds.main, htfIndicators: st.inds.htf, htf2Indicators: st.inds.htf2, codeLayers: Object.fromEntries(Object.entries(st.code).map(([k, l]) => [k, l.map((x) => ({ uid: x.uid, name: x.name, code: x.code }))])), mainTf: st.mainTf, htfTf: st.htfTf, htf2Tf: st.htf2Tf, customTfs: st.customTfs, drawings: draws ? draws.list.map((d) => d) : [], savedAt: Date.now() };
     }
     function saveNow() { clearTimeout(saveT); saveT = 0; if (st.live || st.loading || !src[cur]) return; S.set('autosave', snapshot()); }
     function scheduleSave() { if (st.live || saveT) return; saveT = setTimeout(saveNow, C.AUTOSAVE_MS); }
@@ -871,6 +940,7 @@ function onBar(bar, ctx) {
       ['main', 'htf', 'htf2'].forEach(renderIndList); renderTfSelects();
       return loadAt(s.cursorTime || defaultTarget(), { resetAccount: false }).then(() => {
         st.acct = C.newAccount(); st.acct.trades = s.closedTrades || []; st.acct.equity = s.equity != null ? s.equity : C.INITIAL_EQUITY; st.acct.curve = s.equityCurve || [];
+        if (opt.drawings && draws) { const own = Array.isArray(s.drawings); draws.load(own ? s.drawings : (S.get('draws', {}) || {})[st.sym] || []); if (own) { const all = S.get('draws', {}) || {}; all[st.sym] = s.drawings; S.set('draws', all); } syncDraw(); renderProps(); }
         refreshLists(); renderMarkers(); renderLines(); updateStatus(); if (opt.toast) toast(opt.toast);
       });
     }
@@ -941,6 +1011,7 @@ function onBar(bar, ctx) {
         <h4>Replay</h4><p>${T('Play/Pause (Space), Step (→) đi đúng một nến nguồn. Tốc độ = số nến nguồn mỗi giây (1×–500×). Random nhảy tới một thời điểm ngẫu nhiên trong 10–90% lịch sử; Jump nhảy tới giờ bạn chọn (giờ máy). Stop đóng vị thế và mở bảng thống kê.', 'Play/Pause (Space); Step (→) moves exactly one source bar. Speed = source bars per second (1×–500×). Random jumps to a random point within 10–90% of history; Jump goes to the time you pick (your local time). Stop closes the position and opens the statistics.')}</p>
         <h4>${T('Lệnh', 'Orders')}</h4><p>${T('Market khớp ở giá đóng của nến hiện tại (cộng trượt giá). qty = USD / giá. Limit/Stop khớp ở đúng giá đặt. Chỉ một vị thế: lệnh ngược chiều sẽ đảo vị thế. SL/TP không xét trên nến vào lệnh; nếu cả hai chạm trong một nến thì tính SL. Chuột phải / nhấn giữ biểu đồ để đặt limit/stop hoặc dời SL/TP; kéo đường SL/TP/lệnh chờ để dời. Phím B / S / F.', 'Market fills at the current bar close (plus slippage). qty = USD / price. Limit/Stop fill at their own price. One position only: the opposite side reverses it. SL/TP are never checked on the entry bar; if both are hit in one bar, SL wins. Right-click / long-press the chart for limit/stop or to move SL/TP; drag the SL/TP/pending lines to move them. Keys B / S / F.')}</p>
         <h4>${T('Chỉ báo & HTF', 'Indicators & HTF')}</h4><p>${T('Mỗi pane (chính, HTF, HTF2) có danh sách chỉ báo riêng. Bật HTF/HTF2 ở thanh trên; chọn bố cục 2 dòng / 2 cột / 3 cột.', 'Each pane (main, HTF, HTF2) has its own indicator list. Turn HTF/HTF2 on in the top bar; pick the 2-row / 2-column / 3-column layout.')}</p>
+        <h4>${T('Công cụ vẽ', 'Drawing tools')}</h4><p>${T('Thanh bên trái (trên điện thoại: ✎ Vẽ, thanh dưới biểu đồ) chia nhóm Đường, Hình, Fibonacci, Mô hình, Vị thế, Đo, Chú thích; mũi tên ▸ hoặc chuột phải mở cả nhóm. Chọn hình để đổi màu, độ dày, kiểu nét, khoá, nhân bản, xoá; bấm đúp để sửa chi tiết. Công cụ Long/Short hiện R:R và lời/lỗ theo khối lượng, nút “BUY/SELL theo hình” đặt lệnh giả lập với đúng giá vào, SL, TP. Phím: Alt+T/R/H/V/C/P/B/E/F/L/S/M/X/W chọn công cụ, Ctrl+Z / Ctrl+Y hoàn tác / làm lại, Ctrl+C / Ctrl+V sao chép, Del xoá, Shift+D ẩn hình, Esc thoát. Hình vẽ lưu theo mã và đi kèm phiên đã lưu.', 'The left rail (on phones: ✎ Draw, a strip under the chart) groups Lines, Shapes, Fibonacci, Patterns, Position, Measure, Notes; the ▸ arrow or a right-click opens the whole group. Select a drawing to change colour, width, line style, lock, clone or delete it; double-click for details. The Long/Short tool shows R:R and profit/loss for your size, and “BUY/SELL from tool” places the simulated order with its entry, SL and TP. Keys: Alt+T/R/H/V/C/P/B/E/F/L/S/M/X/W pick a tool, Ctrl+Z / Ctrl+Y undo / redo, Ctrl+C / Ctrl+V copy, Del deletes, Shift+D hides drawings, Esc leaves. Drawings are kept per symbol and inside saved sessions.')}</p>
         <h4>${T('Lưu & thống kê', 'Saving & stats')}</h4><p>${T('Phiên tự lưu sau mỗi thay đổi và khôi phục theo thời gian. “Lưu phiên hiện tại” giữ tối đa 15 phiên trên máy này. Stop hiện 14 chỉ số, đường vốn, drawdown và phân phối P&L / R.', 'The session autosaves after every change and is restored by time. “Save current” keeps up to 15 sessions on this device. Stop shows 14 metrics, the equity curve, drawdown and the P&L / R distributions.')}</p>
         <h4>${T('Dữ liệu', 'Data')}</h4><p>${SYMS.some((s) => s.feed) ? T('Crypto lấy từ dữ liệu công khai Binance (từ 2017). Forex, vàng/bạc/dầu (hợp đồng tương lai COMEX/NYMEX kỳ hạn gần), chỉ số, cổ phiếu VN và Mỹ đến từ máy chủ BackComTrader (nguồn công khai Yahoo Finance và VNDirect): nến 5 phút có từ ngày máy chủ bắt đầu lưu (khoảng 2–3 tháng gần nhất, dài thêm mỗi ngày), nến 1 giờ khoảng 2 năm, nến ngày nhiều năm. PAXG là token vàng trên Binance, có lịch sử dài hơn. Demo Live của các mã này cập nhật khoảng 20 giây một lần trong giờ giao dịch.', 'Crypto comes from Binance public data (since 2017). Forex, gold/silver/oil (front-month COMEX/NYMEX futures), indices, VN and US stocks come from the BackComTrader server (public Yahoo Finance and VNDirect sources): 5-minute bars start when our server began storing them (about the last 2–3 months, growing every day), 1-hour bars cover about 2 years, daily bars many years. PAXG is the Binance gold token with a longer history. Demo Live for these symbols refreshes about every 20 seconds during market hours.') : T('Crypto lấy từ dữ liệu công khai Binance (từ 2017). XAUUSD dùng PAXG/USDT làm giá thay thế. Forex, chỉ số và cổ phiếu VN cần nguồn dữ liệu bản quyền nên chưa có. Demo Live chạy 24/7 cho crypto.', 'Crypto comes from Binance public data (since 2017). XAUUSD uses PAXG/USDT as a proxy. Forex, indices and VN stocks need a licensed feed, so they are not available yet. Demo Live runs 24/7 for crypto.')}</p></div>`, 'trn-helpdlg');
     }
@@ -1086,7 +1157,7 @@ function onBar(bar, ctx) {
     // ---------------- controls ----------------
     async function changeSym(k) {
       if (!SYM_BY_K[k]) return; if (st.live) { saveLive(); exitLive(); st.sym = k; range = null; ctx.setParam('tsym', k); return enterLive(); }
-      st.sym = k; range = null; ctx.setParam('tsym', k); if (draws) draws.load((S.get('draws', {}) || {})[k] || []); await loadAt(defaultTarget());
+      st.sym = k; range = null; ctx.setParam('tsym', k); if (draws) { draws.load((S.get('draws', {}) || {})[k] || []); renderProps(); syncDraw(); } await loadAt(defaultTarget());
     }
     function onTfSelect(sel, which) {
       const v = sel.value;
@@ -1149,6 +1220,8 @@ function onBar(bar, ctx) {
         case 'help': help(); break; case 'settings': settings(); break;
         case 'y': resetScales(); break;
         case 'sess': st.sessLines = !st.sessLines; S.set('sessionlines', st.sessLines ? '1' : '0'); a.setAttribute('aria-pressed', String(st.sessLines)); drawSessions(); break;
+        case 'tools': DP.tools = !DP.tools; saveDP(); app.classList.toggle('is-tools', DP.tools); a.setAttribute('aria-pressed', String(DP.tools)); closeFly(); break;
+        case 'pos-draw': drawFromPosition(); break;
         case 'drawer': app.classList.toggle('is-drawer'); break; case 'drawer-close': app.classList.remove('is-drawer'); break;
         case 'live': if (st.live) leaveLive(); else enterLive(); break;
         case 'live-reset': if (root.confirm(T('Đặt lại tài khoản demo về $10,000?\nToàn bộ lịch sử lệnh demo sẽ bị xoá.', 'Reset the demo account to $10,000?\nAll demo trade history will be deleted.'))) { S.del('live-account-v1'); st.acct = C.newAccount(); refreshLists(); renderMarkers(); renderLines(); updateStatus(); saveLive(); } break;
@@ -1161,15 +1234,32 @@ function onBar(bar, ctx) {
         case 'code-del': { const L2 = st.code[a.dataset.pane]; const i = L2.findIndex((x) => x.uid === a.dataset.uid); if (i >= 0) L2.splice(i, 1); const p = panes[a.dataset.pane]; if (p) renderCode(p, true); renderIndList(a.dataset.pane); scheduleSave(); break; } case 'ind-set': indSettings(a.dataset.pane, a.dataset.uid); break;
         case 'save-sess': saveSession(); break;
         case 'sess-del': idbDo('readwrite', (os) => os.delete(a.dataset.id)).then(renderSessions); break;
-        case 'sess-load': idbDo('readonly', (os) => os.get(a.dataset.id)).then((s) => { if (s) { if (st.live) exitLive(); st.sym = s.symbol; $('#trn-sym').value = s.symbol; range = null; applySnap(s, { toast: T('Đã khôi phục phiên', 'Session restored') }); } }); break;
+        case 'sess-load': idbDo('readonly', (os) => os.get(a.dataset.id)).then((s) => { if (s) { if (st.live) exitLive(); st.sym = s.symbol; $('#trn-sym').value = s.symbol; range = null; applySnap(s, { toast: T('Đã khôi phục phiên', 'Session restored'), drawings: true }); } }); break;
         default: break;
       }
     });
     app.querySelectorAll('[data-ind-type]').forEach((s) => on(s, 'change', () => indHint(s.dataset.indType)));
+    // drawing keys: Ctrl+Z/Y undo/redo, Ctrl+C/V copy/paste, Alt+letter picks a tool, Shift+D hide/show, Enter ends a path
+    function drawKey(e) {
+      if (!draws || !$('#trn-modal').hidden) return false;
+      const mod = e.ctrlKey || e.metaKey; const k = (e.key || '').toLowerCase();
+      if (mod && !e.altKey) {
+        if (k === 'z' && !e.shiftKey) { e.preventDefault(); drawAct('undo'); return true; }
+        if (k === 'y' || (k === 'z' && e.shiftKey)) { e.preventDefault(); drawAct('redo'); return true; }
+        if (k === 'c' && draws.selected) { e.preventDefault(); draws.copy(); toast(DI18N.copied || T('Đã sao chép', 'Copied')); return true; }
+        if (k === 'v' && draws.paste()) { e.preventDefault(); return true; }
+        return false;
+      }
+      if (e.altKey && !mod && !e.shiftKey) { const t = DRAW_ALT[e.code]; if (t) { e.preventDefault(); pickTool(t); return true; } return false; }
+      if (e.shiftKey && !mod && !e.altKey && e.code === 'KeyD') { e.preventDefault(); drawAct('hide'); return true; }
+      if (e.key === 'Enter' && draws.finish()) { e.preventDefault(); return true; }
+      return false;
+    }
     const onKeyFn = (e) => {
-      if (!el.isConnected || (ctx.active ? !ctx.active() : el.offsetParent === null) || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (!el.isConnected || (ctx.active ? !ctx.active() : el.offsetParent === null)) return;
       const tg = e.target; if (tg && (tg.tagName === 'INPUT' || tg.tagName === 'SELECT' || tg.tagName === 'TEXTAREA' || tg.isContentEditable)) return;
-      if (e.key === 'Escape') { hideCtx(); if (!$('#trn-modal').hidden) closeModal(); else if (draws) draws.cancel(); return; }
+      if (drawKey(e) || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === 'Escape') { hideCtx(); hideTip(); if (!$('#trn-modal').hidden) closeModal(); else if (flyG) closeFly(); else if (draws) draws.cancel(); return; }
       if ((e.key === 'Delete' || e.key === 'Backspace') && draws && draws.selected) { e.preventDefault(); draws.deleteSelected(); return; }
       if (!$('#trn-modal').hidden) return;
       const k = e.key.toLowerCase();
@@ -1181,27 +1271,265 @@ function onBar(bar, ctx) {
     // ---------------- boot ----------------
     if (!LWC || !DATA) { el.innerHTML = `<p class="trn-empty">${T('Thiếu thư viện biểu đồ.', 'Chart library missing.')}</p>`; return { destroy() {} }; }
     ['main', 'htf', 'htf2'].forEach(makePane);
-    // drawing tools (chart's own engine, main pane, anchored in time, stored per symbol — survive TF changes)
-    draws = null; const DI18N = (() => { try { return JSON.parse(document.getElementById('ch-i18n').textContent); } catch (e) { return {}; } })();
-    const drawTheme = () => { const TH = theme(); return { accent: TH.accent, up: TH.up, down: TH.down, bg: TH.bg, ink: TH.text, surface: css('--color-surface-2', '#1c1c1f'), info: css('--color-info', '#4C9AFF'), warn: css('--color-warn', '#FF8A3D'), mark: TH.accent, onAccent: css('--color-cta-ink', '#111'), font: css('--font-sans', 'sans-serif'), css: (n) => css(n, TH.accent) }; };
+    // ---------------- drawing tools ----------------
+    // The chart's own engine on the main pane: anchored in time, stored per symbol (survive TF changes) and inside saved
+    // sessions. Our own toolbar: grouped rail with flyouts, tooltips, favourites bar, properties bar, edit dialog, menu.
+    draws = null;
+    const drawTheme = () => { const TH = theme(); return { accent: TH.accent, up: TH.up, down: TH.down, bg: TH.bg, ink: TH.text, surface: css('--color-surface-2', '#1c1c1f'), info: css('--color-info', '#4C9AFF'), warn: css('--color-warn', '#FF8A3D'), mark: TH.accent, onAccent: (c) => (C.luma(toHex(c)) > 0.55 ? '#121110' : '#ffffff'), font: css('--font-sans', 'sans-serif'), css: (n) => css(n, TH.accent) }; };
+    const rail = $('#trn-rail'), propsEl = $('#trn-props'), hintEl = $('#trn-dhint'), favEl = $('#trn-favs'), tipEl = $('#trn-tip');
+    const colorOf = (v) => (v && String(v).startsWith('--') ? css(v, '#888888') : v || css('--color-accent', '#FFC72C'));
+    const toHex = (c) => { c = String(c || '').trim(); if (/^#[0-9a-f]{6}$/i.test(c)) return c; if (/^#[0-9a-f]{8}$/i.test(c)) return c.slice(0, 7); if (/^#[0-9a-f]{3}$/i.test(c)) return '#' + c.slice(1).split('').map((x) => x + x).join(''); const m = c.match(/[\d.]+/g); return m && m.length >= 3 ? '#' + m.slice(0, 3).map((x) => Math.max(0, Math.min(255, Math.round(+x))).toString(16).padStart(2, '0')).join('') : '#ffc72c'; };
+    const lockedToast = () => toast(DI18N.lockedDraw || T('Hình đang khoá — mở khoá trước', 'Drawing is locked — unlock it first'));
+    const VARIANT_TOOL = { schiff: 'schiff', modschiff: 'modschiff', inside: 'insidefork' };
+    const typeTool = (d) => (d.type === 'pitchfork' && VARIANT_TOOL[d.style && d.style.variant]) || d.type;
+    function askText(title, init) {
+      return new Promise((res) => {
+        let done = false; const fin = (v) => { if (!done) { done = true; res(v); } };
+        const dlg = modal(`<form class="trn-askf"><div class="trn-dlg-h"><b>${esc(title)}</b><button type="button" class="trn-btn" data-close aria-label="${T('Đóng', 'Close')}">✕</button></div>
+          <div class="trn-form"><textarea class="trn-ask" rows="3" maxlength="500" aria-label="${esc(title)}">${esc(init || '')}</textarea><p class="trn-hint">${T('Enter để lưu · Shift+Enter xuống dòng', 'Enter saves · Shift+Enter for a new line')}</p></div>
+          <div class="trn-dlg-f"><span class="trn-grow"></span><button type="button" class="trn-btn" data-close>${T('Huỷ', 'Cancel')}</button><button type="submit" class="trn-btn trn-btn-accent">OK</button></div></form>`, 'trn-askdlg');
+        const ta = dlg.querySelector('textarea'); setTimeout(() => { ta.focus(); ta.select(); }, 30);
+        ta.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); dlg.querySelector('form').requestSubmit(); } else if (e.key === 'Escape') { e.preventDefault(); closeModal(); } });
+        dlg.querySelector('form').addEventListener('submit', (e) => { e.preventDefault(); const v = ta.value; fin(v); closeModal(); });
+        const mo = new MutationObserver(() => { if ($('#trn-modal').hidden) { mo.disconnect(); fin(null); } }); mo.observe($('#trn-modal'), { attributes: true, attributeFilter: ['hidden'] });
+      });
+    }
+    function confirmBox(msg, okText) {
+      return new Promise((res) => {
+        let done = false; const fin = (v) => { if (!done) { done = true; res(v); } };
+        const dlg = modal(`<div class="trn-dlg-h"><b>${esc(msg)}</b><button type="button" class="trn-btn" data-close aria-label="${T('Đóng', 'Close')}">✕</button></div>
+          <div class="trn-dlg-f"><span class="trn-grow"></span><button type="button" class="trn-btn" data-close>${T('Huỷ', 'Cancel')}</button><button type="button" class="trn-btn trn-btn-danger" data-ok>${esc(okText || 'OK')}</button></div>`, 'trn-confirm');
+        dlg.querySelector('[data-ok]').addEventListener('click', () => { fin(true); closeModal(); });
+        setTimeout(() => dlg.querySelector('[data-ok]').focus(), 30);
+        const mo = new MutationObserver(() => { if ($('#trn-modal').hidden) { mo.disconnect(); fin(false); } }); mo.observe($('#trn-modal'), { attributes: true, attributeFilter: ['hidden'] });
+      });
+    }
     if (root.BCDrawings) {
       draws = root.BCDrawings.create({
         chart: panes.main.chart, container: panes.main.box, series: () => (panes.main.alt || panes.main.series), bars: () => panes.main.bars, tfSec: () => st.mainTf * 60,
         fmt: (v) => Number(v).toFixed(prec()), fmtTime: (t) => fmtLocal(t), theme: drawTheme, t: (k) => DI18N[k] || k,
-        promptText: (init) => Promise.resolve(root.prompt(DI18N.textPrompt || 'Text', init || '')), toast,
-        onChange: (list) => { const all = S.get('draws', {}) || {}; all[st.sym] = list; S.set('draws', all); },
-        onTool: (tl) => app.querySelectorAll('[data-tool]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tool === tl))),
-        onEdit: () => {}, onContext: () => {}, defaults: () => null,
+        promptText: (init) => askText(DI18N.textPrompt || T('Nội dung ghi chú', 'Note text'), init), toast,
+        onChange: (list) => { const all = S.get('draws', {}) || {}; all[st.sym] = list; S.set('draws', all); syncDraw(); renderProps(); },
+        onTool: (tl) => syncDraw(tl), onSelect: () => renderProps(),
+        onEdit: (d) => editDrawing(d), onContext: (d, x, y) => drawMenu(d, x, y), defaults: (type) => (DP.style && DP.style[type]) || null,
       });
       draws.load((S.get('draws', {}) || {})[st.sym] || []);
+      draws.setMagnet(DP.magnet); draws.setHidden(DP.hidden); draws.setLocked(DP.locked);
     }
-    on($('#trn-rail'), 'click', (e) => {
+    function setGroupTool(g, t) {
+      if (g[1].length < 2) return; DP.last[g[0]] = t; saveDP();
+      const b = rail.querySelector(`.trn-tb[data-g="${g[0]}"]`); if (!b || b.dataset.tool === t) return;
+      b.dataset.tool = t; b.setAttribute('aria-label', toolName(t)); b.dataset.tip = toolName(t); b.dataset.hint = toolHint(t);
+      if (DRAW_KEYS[t]) b.dataset.key = DRAW_KEYS[t]; else delete b.dataset.key;
+      b.querySelector('use').setAttribute('href', '#i-' + (t === 'cursor' ? 'cursor' : 't-' + t));
+    }
+    function syncDraw(tool) {
+      if (!draws) return; const cur = tool || draws.tool;
+      rail.querySelectorAll('.trn-tg').forEach((w) => { const g = DRAW_GROUPS.find((x) => x[0] === w.dataset.group); const on = g[1].includes(cur); if (on) setGroupTool(g, cur); w.querySelector('.trn-tb').setAttribute('aria-pressed', String(on)); });
+      app.querySelectorAll('.trn-fly-pick, #trn-favs [data-tool]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tool === cur)));
+      const set = (a, v) => { const b = rail.querySelector(`[data-dact="${a}"]`); if (b) b.setAttribute('aria-pressed', String(!!v)); };
+      set('magnet', DP.magnet); set('lock', DP.locked); set('hide', DP.hidden); set('favbar', DP.favbar); set('labels', DP.labels);
+      rail.querySelector('[data-dact="undo"]').disabled = !draws.undoTs(); rail.querySelector('[data-dact="redo"]').disabled = !draws.redoTs();
+      if (cur !== 'cursor') { hintEl.innerHTML = `${toolIc(cur)}<span><b>${esc(toolName(cur))}</b> — ${esc(toolHint(cur))}</span><button type="button" data-dcancel aria-label="${T('Thoát công cụ (Esc)', 'Leave the tool (Esc)')}">✕</button>`; hintEl.hidden = false; }
+      else hintEl.hidden = true;
+    }
+    function pickTool(t) {
+      if (!draws) return; const g = groupOf(t); if (g) setGroupTool(g, t);
+      closeFly(); draws.setTool(draws.tool === t && t !== 'cursor' ? 'cursor' : t);
+    }
+    // flyouts: right of the rail on desktop, a bottom sheet over the tool strip on phones
+    let flyG = '';
+    function openFly(id, anchor) {
+      if (flyG === id) { closeFly(); return; }
+      closeFly(); const f = rail.querySelector(`[data-flyg="${id}"]`); if (!f) return; flyG = id; f.hidden = false; hideTip();
+      const more = rail.querySelector(`[data-fly="${id}"]`); if (more) more.setAttribute('aria-expanded', 'true');
+      if (!isPhone()) { const rr = rail.getBoundingClientRect(), ar = (anchor || more).getBoundingClientRect(); f.style.top = Math.max(4, Math.min(rr.height - f.offsetHeight - 4, ar.top - rr.top - 6)) + 'px'; } else f.style.top = '';
+    }
+    function closeFly() { if (!flyG) return; const f = rail.querySelector(`[data-flyg="${flyG}"]`); if (f) f.hidden = true; const m = rail.querySelector(`[data-fly="${flyG}"]`); if (m) m.setAttribute('aria-expanded', 'false'); flyG = ''; }
+    on(document, 'pointerdown', (e) => { if (flyG && !e.target.closest('.trn-fly, .trn-tg')) closeFly(); });
+    function toggleFav(t) { DP.favs = DP.favs.includes(t) ? DP.favs.filter((x) => x !== t) : DP.favs.concat(t); saveDP(); renderFavs(); }
+    function drawAct(a) {
+      if (!draws) return;
+      if (a === 'undo') { if (!draws.undo()) toast(DI18N.nothingUndo || T('Không có gì để hoàn tác', 'Nothing to undo')); }
+      else if (a === 'redo') { if (!draws.redo()) toast(DI18N.nothingRedo || T('Không có gì để làm lại', 'Nothing to redo')); }
+      else if (a === 'magnet') { DP.magnet = !DP.magnet; draws.setMagnet(DP.magnet); toast(DP.magnet ? T('Nam châm: bật — điểm vẽ bám O/H/L/C', 'Magnet on — points snap to O/H/L/C') : T('Nam châm: tắt', 'Magnet off')); }
+      else if (a === 'lock') { DP.locked = !DP.locked; draws.setLocked(DP.locked); toast(DP.locked ? T('Đã khoá tất cả hình vẽ', 'All drawings locked') : T('Đã mở khoá hình vẽ', 'Drawings unlocked')); }
+      else if (a === 'hide') { DP.hidden = !DP.hidden; draws.setHidden(DP.hidden); toast(DP.hidden ? T('Đã ẩn hình vẽ (không xoá)', 'Drawings hidden (not removed)') : T('Đã hiện hình vẽ', 'Drawings shown')); }
+      else if (a === 'clear') {
+        const n = draws.list.length; if (!n) { toast(T('Chưa có hình vẽ nào', 'No drawings yet')); return; }
+        confirmBox(T(`Xoá tất cả ${n} hình vẽ của ${symOf().label}?`, `Remove all ${n} drawings on ${symOf().label}?`), T('Xoá tất cả', 'Remove all')).then((ok) => { if (ok) { draws.clear(); toast(T('Đã xoá — Ctrl+Z để hoàn tác', 'Removed — Ctrl+Z to undo')); } });
+        return;
+      }
+      else if (a === 'favbar') { DP.favbar = !DP.favbar; renderFavs(); }
+      else if (a === 'labels') { DP.labels = !DP.labels; app.classList.toggle('is-dlabels', DP.labels); }
+      saveDP(); syncDraw(); renderProps();
+    }
+    on(rail, 'click', (e) => {
       const b = e.target.closest('button'); if (!b || !draws) return;
-      if (b.dataset.tool) draws.setTool(b.dataset.tool);
-      else if (b.dataset.dact === 'magnet') { const v = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(v)); draws.setMagnet(v); }
-      else if (b.dataset.dact === 'hide') { const v = !draws.hidden; b.setAttribute('aria-pressed', String(v)); draws.setHidden(v); }
-      else if (b.dataset.dact === 'clear' && draws.list.length && root.confirm(DI18N.clearConfirm || T('Xoá tất cả hình vẽ?', 'Remove all drawings?'))) draws.clear();
+      if (b.hasAttribute('data-flyclose')) { closeFly(); return; }
+      if (b.dataset.fly) { openFly(b.dataset.fly, b.closest('.trn-tg')); return; }
+      if (b.dataset.fav) { toggleFav(b.dataset.fav); b.setAttribute('aria-pressed', String(DP.favs.includes(b.dataset.fav))); return; }
+      if (b.dataset.tool) {
+        // phones: a group button opens its sheet (names + how-to) instead of arming the last tool blindly
+        if (b.dataset.g && isPhone() && rail.querySelector(`[data-flyg="${b.dataset.g}"]`)) { openFly(b.dataset.g, b.closest('.trn-tg')); return; }
+        pickTool(b.dataset.tool); return;
+      }
+      if (b.dataset.dact) drawAct(b.dataset.dact);
     });
+    on(rail, 'contextmenu', (e) => { const w = e.target.closest('.trn-tg'); if (w && rail.querySelector(`[data-flyg="${w.dataset.group}"]`)) { e.preventDefault(); openFly(w.dataset.group, w); } });
+    on(hintEl, 'click', (e) => { if (e.target.closest('[data-dcancel]') && draws) { draws.cancel(); if (draws.tool !== 'cursor') draws.setTool('cursor'); } });
+    // favourites bar (desktop)
+    function renderFavs() {
+      const show = DP.favbar && DP.favs.length > 0 && !isPhone(); favEl.hidden = !show; if (!show) return;
+      const cur = draws ? draws.tool : 'cursor';
+      favEl.innerHTML = DP.favs.filter((t) => groupOf(t)).map((t) => `<button type="button" data-tool="${t}" aria-pressed="${cur === t}" ${tipAttrs(toolName(t), DRAW_KEYS[t], toolHint(t))}>${toolIc(t)}</button>`).join('')
+        + `<i class="trn-tsep"></i><button type="button" class="trn-favs-x" data-favhide ${tipAttrs(T('Ẩn thanh yêu thích (bật lại bằng ★ ở thanh bên trái)', 'Hide the favourites bar (★ on the left rail brings it back)'))}>✕</button>`;
+    }
+    on(favEl, 'click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.hasAttribute('data-favhide')) { DP.favbar = false; saveDP(); renderFavs(); syncDraw(); return; } if (b.dataset.tool) pickTool(b.dataset.tool); });
+    on(root, 'resize', () => { renderFavs(); closeFly(); });
+    // tooltips: name, shortcut and how-to; mouse only (touch gets the flyout sheet and the armed-tool hint instead)
+    let tipT = 0, tipFor = null;
+    function showTip(b) {
+      if (!b.isConnected || !b.dataset.tip) return;
+      tipEl.innerHTML = `<b>${esc(b.dataset.tip)}</b>${b.dataset.key ? `<kbd>${esc(b.dataset.key)}</kbd>` : ''}${b.dataset.hint ? `<small>${esc(b.dataset.hint)}</small>` : ''}`;
+      tipEl.hidden = false; const ar = app.getBoundingClientRect(), r = b.getBoundingClientRect(); const w = tipEl.offsetWidth, h = tipEl.offsetHeight;
+      const side = !!b.closest('.trn-tools-in');
+      let x = side ? r.right + 8 : r.left + r.width / 2 - w / 2, y = side ? r.top + r.height / 2 - h / 2 : r.bottom + 8;
+      if (!side && y + h > ar.bottom - 4) y = r.top - h - 8;
+      tipEl.style.left = Math.max(4, Math.min(ar.width - w - 4, x - ar.left)) + 'px'; tipEl.style.top = Math.max(4, Math.min(ar.height - h - 4, y - ar.top)) + 'px';
+    }
+    function hideTip() { clearTimeout(tipT); tipFor = null; tipEl.hidden = true; }
+    on(app, 'pointerover', (e) => { if (e.pointerType !== 'mouse') return; const b = e.target.closest('[data-tip]'); if (b === tipFor) return; hideTip(); if (!b || b.closest('.trn-fly')) return; tipFor = b; tipT = setTimeout(() => showTip(b), 280); });
+    on(app, 'pointerleave', hideTip); on(app, 'pointerdown', hideTip, { capture: true });
+
+    // properties bar of the selected drawing: colour, width, line style, extend, fill, text, R:R + order (position), edit, clone, front, lock, delete
+    function posCalc(d) {
+      const side = d.type === 'long' ? 1 : -1; const entry = d.pts[0].p, sl = d.pts[1].p, tp = d.tp;
+      let size = +$('#trn-size').value || 0;
+      if (st.costs.riskPct > 0) { const base = st.costs.riskBase === 'initial' ? st.acct.initial : st.acct.equity; const r = C.riskSize({ base, pct: st.costs.riskPct, entry, sl }); if (r) size = r.size; }
+      const pv = C.preview({ entry, size, sl, tp }) || {};
+      return { side, entry, sl, tp, size, pv, ok: side > 0 ? sl < entry && tp > entry : sl > entry && tp < entry };
+    }
+    const pb = (attrs, inner, tip, on2) => `<button type="button" class="trn-pb${on2 ? ' is-on' : ''}" ${attrs} ${tipAttrs(tip)}>${inner}</button>`;
+    function renderProps() {
+      const d = draws && draws.selected;
+      if (!d || d.type === 'measure' || DP.hidden) { propsEl.hidden = true; propsEl.innerHTML = ''; return; }
+      const c = d.style.color || ''; const hex = toHex(colorOf(c)); const isPos = d.type === 'long' || d.type === 'short';
+      let h = `<span class="trn-pname">${toolIc(typeTool(d))}<b>${esc(toolName(typeTool(d)))}</b>${d.locked ? ' 🔒' : ''}</span><i class="trn-psep"></i>`;
+      if (!isPos) {
+        h += `<span class="trn-pgrp" role="group" aria-label="${T('Màu', 'Colour')}">${DT_SWATCH.map((v) => `<button type="button" class="trn-sw${c === v ? ' is-on' : ''}" data-pc="${v}" style="--sw:var(${v})" aria-label="${T('Màu', 'Colour')} ${v.slice(8)}"></button>`).join('')}`
+          + `<label class="trn-pcol" ${tipAttrs(T('Màu tuỳ chọn…', 'Custom colour…'))}><input type="color" data-pcol value="${hex}"><span style="background:${hex}"></span></label></span><i class="trn-psep"></i>`;
+      }
+      if (!DT_NOLINE.includes(d.type)) {
+        h += `<select class="trn-psel" data-pw aria-label="${T('Độ dày nét', 'Line width')}">${[1, 2, 3, 4].map((w) => `<option value="${w}"${(d.style.width || 2) === w ? ' selected' : ''}>${w}px</option>`).join('')}</select>`
+          + `<select class="trn-psel" data-pd aria-label="${T('Kiểu nét', 'Line style')}">${[['solid', '━ ' + T('Liền', 'Solid')], ['dashed', '╍ ' + T('Đứt', 'Dashed')], ['dotted', '┅ ' + T('Chấm', 'Dotted')]].map(([v, l]) => `<option value="${v}"${(d.style.dash || 'solid') === v ? ' selected' : ''}>${l}</option>`).join('')}</select>`;
+      }
+      if (DT_EXT.includes(d.type)) h += pb('data-pext', '⟶', T('Kéo dài sang phải', 'Extend right'), d.style.extR);
+      if (DT_FILL.includes(d.type)) h += pb('data-pfill', '▦', T('Tô nền', 'Fill'), d.style.fill !== false);
+      if (DT_TEXT.includes(d.type)) h += pb('data-ptext', '<b>T</b>', T('Sửa chữ', 'Edit text'));
+      if (isPos) {
+        const v = posCalc(d); const pv = v.pv;
+        h += `<span class="trn-prr" data-prr>${pv.rr != null ? `R:R <b>1:${pv.rr.toFixed(2)}</b>` : 'R:R —'}${pv.loss != null ? ` · <span class="dn">−${C.fmtMoney(pv.loss)}</span>` : ''}${pv.profit != null ? ` / <span class="up">+${C.fmtMoney(pv.profit)}</span>` : ''} <small>${T('KL', 'Size')} ${C.fmtMoney(v.size, 0)}</small></span>`
+          + pb('data-pflip', '⇅', T('Đổi chiều Long ↔ Short', 'Flip Long ↔ Short'))
+          + `<button type="button" class="trn-pb trn-porder ${d.type === 'long' ? 'is-buy' : 'is-sell'}" data-porder ${tipAttrs(T('Đặt lệnh giả lập theo hình: giá vào, SL, TP (market nếu sát giá hiện tại, không thì limit/stop)', 'Place a simulated order from the tool: entry, SL, TP (market when at the current price, else limit/stop)'))}>${d.type === 'long' ? 'BUY' : 'SELL'} ${T('theo hình', 'from tool')}</button>`;
+      }
+      h += '<i class="trn-psep"></i>' + pb('data-pedit', ico('pen'), T('Sửa chi tiết… (bấm đúp vào hình)', 'Edit details… (double-click the drawing)')) + pb('data-pclone', ico('copy'), T('Nhân bản', 'Clone'))
+        + pb('data-pfront', '⇡', T('Đưa lên trên', 'Bring to front')) + pb('data-plock', ico('lock'), d.locked ? T('Mở khoá hình này', 'Unlock this drawing') : T('Khoá hình này', 'Lock this drawing'), d.locked)
+        + pb('data-pdel', ico('trash'), T('Xoá (Del)', 'Delete (Del)'));
+      propsEl.innerHTML = h; propsEl.hidden = false; propsEl.classList.toggle('is-locked', !!d.locked);
+    }
+    function patchStyle(d, k, v) {
+      if (d.locked) { lockedToast(); return; }
+      const style = Object.assign({}, d.style, { [k]: v }); draws.update(d, { style });
+      if (['color', 'width', 'dash'].includes(k)) { DP.style = DP.style || {}; DP.style[d.type] = { color: style.color, width: style.width, dash: style.dash }; saveDP(); }
+    }
+    function editText(d) {
+      if (d.locked) { lockedToast(); return; }
+      askText(DI18N.textPrompt || T('Nội dung', 'Text'), d.text || '').then((v) => { if (v == null) return; if (!v.trim() && (d.type === 'text' || d.type === 'callout')) { toast(T('Nội dung trống — giữ nguyên', 'Empty text — kept as is')); return; } draws.update(d, { text: v }); });
+    }
+    function flipPos(d) {
+      if (d.locked) { lockedToast(); return; }
+      const e = d.pts[0].p; draws.update(d, { type: d.type === 'long' ? 'short' : 'long', pts: [d.pts[0], { t: d.pts[1].t, p: 2 * e - d.pts[1].p }], tp: 2 * e - d.tp });
+    }
+    // Long/Short tool → simulated order (same engine as the order ticket: fees, slippage, SL/TP, pending fills)
+    function orderFromDrawing(d) {
+      if (!src[cur] || st.loading) return; const v = posCalc(d);
+      if (!v.ok) { toast(T('SL/TP của hình chưa hợp lệ (Long: SL < vào < TP · Short: ngược lại)', 'The tool’s levels are invalid (Long: SL < entry < TP · Short: the reverse)')); return; }
+      if (!(v.size > 0)) { toast(T('Khối lượng không hợp lệ', 'Size invalid')); return; }
+      const c = lastClose(); const near = Math.abs(v.entry - c) <= Math.abs(c) * 0.0005; const r = (x) => +x.toFixed(prec());
+      const type = near ? 'market' : C.ctxOrderType(v.side > 0 ? 'buy' : 'sell', v.entry < c);
+      const before = st.acct.pos;
+      placeOrder(v.side, { type, price: r(v.entry), sl: r(v.sl), tp: r(v.tp), sizeUsd: v.size, keep: true });
+      if (type === 'market' && st.acct.pos && st.acct.pos !== before) toast(`${v.side > 0 ? 'LONG' : 'SHORT'} market @ ${st.acct.pos.entry.toFixed(prec())} · SL ${r(v.sl)} · TP ${r(v.tp)}`);
+    }
+    // open position → Long/Short tool on the chart (entry, SL, TP), so R:R can be read and adjusted visually
+    function drawFromPosition() {
+      const p = st.acct.pos; if (!p || !draws) return;
+      if (p.sl == null || p.tp == null) { toast(T('Cần đặt cả SL và TP để vẽ vị thế', 'Set both SL and TP to draw the position')); return; }
+      const t0 = p.time || nowTime(); const d = draws.add({ type: p.side > 0 ? 'long' : 'short', pts: [{ t: t0, p: p.entry }, { t: t0 + 20 * st.mainTf * 60, p: p.sl }], tp: p.tp, style: { color: '', width: 2, dash: 'solid' } });
+      draws.select(d); toast(T('Đã vẽ vị thế đang mở lên biểu đồ', 'Open position drawn on the chart'));
+    }
+    on(propsEl, 'click', (e) => {
+      const b = e.target.closest('button'); const d = draws && draws.selected; if (!b || !d) return;
+      if (b.dataset.pc) patchStyle(d, 'color', b.dataset.pc);
+      else if (b.hasAttribute('data-pext')) patchStyle(d, 'extR', !d.style.extR);
+      else if (b.hasAttribute('data-pfill')) patchStyle(d, 'fill', d.style.fill === false);
+      else if (b.hasAttribute('data-ptext')) editText(d);
+      else if (b.hasAttribute('data-pflip')) flipPos(d);
+      else if (b.hasAttribute('data-porder')) orderFromDrawing(d);
+      else if (b.hasAttribute('data-pedit')) editDrawing(d);
+      else if (b.hasAttribute('data-pclone')) { draws.copy(d); draws.paste(); }
+      else if (b.hasAttribute('data-pfront')) draws.toFront(d);
+      else if (b.hasAttribute('data-plock')) draws.update(d, { locked: !d.locked });
+      else if (b.hasAttribute('data-pdel')) draws.remove(d);
+    });
+    on(propsEl, 'change', (e) => {
+      const d = draws && draws.selected; if (!d) return; const t = e.target;
+      if (t.matches('[data-pcol]')) patchStyle(d, 'color', t.value); else if (t.matches('[data-pw]')) patchStyle(d, 'width', +t.value); else if (t.matches('[data-pd]')) patchStyle(d, 'dash', t.value);
+    });
+    // edit dialog (double-click, ✎ in the bar, or the drawing's menu): text, colour, width, style, extend, fill, info, exact prices, lock
+    function editDrawing(d) {
+      if (!d || !draws) return; const isPos = d.type === 'long' || d.type === 'short'; const f = (v) => (+v).toFixed(prec()); const hex = toHex(colorOf(d.style.color));
+      const chk = (k, label, on2) => `<label class="trn-chk"><input type="checkbox" data-e="${k}"${on2 ? ' checked' : ''}> ${label}</label>`;
+      const numRow = (k, label, v) => `<label class="trn-f2"><span>${label}</span><input type="number" step="any" data-e="${k}" value="${f(v)}" inputmode="decimal"></label>`;
+      const priceOne = ['hline', 'hray', 'pricelabel'].includes(d.type);
+      const dlg = modal(`<div class="trn-dlg-h"><b>${T('Sửa hình vẽ', 'Edit drawing')} · ${esc(toolName(typeTool(d)))}</b><button type="button" class="trn-btn" data-close aria-label="${T('Đóng', 'Close')}">✕</button></div><div class="trn-form">
+        ${DT_TEXT.includes(d.type) ? `<label class="trn-f2 trn-f2t"><span>${T('Nội dung', 'Text')}</span><textarea data-e="text" rows="2" maxlength="500">${esc(d.text || '')}</textarea></label>` : ''}
+        ${!isPos ? `<label class="trn-f2"><span>${T('Màu', 'Colour')}</span><input type="color" data-e="color" value="${hex}"></label>` : ''}
+        ${!DT_NOLINE.includes(d.type) ? `<label class="trn-f2"><span>${T('Độ dày', 'Width')}</span><select data-e="width">${[1, 2, 3, 4].map((w) => `<option value="${w}"${(d.style.width || 2) === w ? ' selected' : ''}>${w}px</option>`).join('')}</select></label>
+          <label class="trn-f2"><span>${T('Kiểu nét', 'Line style')}</span><select data-e="dash">${[['solid', T('Liền', 'Solid')], ['dashed', T('Đứt', 'Dashed')], ['dotted', T('Chấm', 'Dotted')]].map(([v, l]) => `<option value="${v}"${(d.style.dash || 'solid') === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label>` : ''}
+        ${d.type === 'text' ? `<label class="trn-f2"><span>${T('Cỡ chữ', 'Font size')}</span><input type="number" min="9" max="40" data-e="size" value="${d.style.size || 14}"></label>` : ''}
+        ${priceOne ? numRow('p0', T('Giá', 'Price'), d.pts[0].p) : ''}
+        ${isPos ? numRow('p0', T('Giá vào', 'Entry'), d.pts[0].p) + numRow('p1', 'Stop loss', d.pts[1].p) + numRow('tp', 'Take profit', d.tp) : ''}
+        ${d.type === 'tline' ? chk('extL', T('Kéo dài sang trái', 'Extend left'), d.style.extL) : ''}${DT_EXT.includes(d.type) ? chk('extR', T('Kéo dài sang phải', 'Extend right'), d.style.extR) : ''}
+        ${d.type === 'tline' ? chk('info', T('Hiện Δ giá, %, số nến', 'Show Δ price, %, bars'), d.style.info) : ''}${DT_FILL.includes(d.type) ? chk('fill', T('Tô nền', 'Fill'), d.style.fill !== false) : ''}
+        ${chk('locked', T('Khoá hình này (không kéo/sửa nhầm)', 'Lock this drawing (no accidental moves)'), d.locked)}</div>
+        <div class="trn-dlg-f"><button type="button" class="trn-btn trn-btn-danger" data-edel>${T('Xoá', 'Delete')}</button><span class="trn-grow"></span><button type="button" class="trn-btn" data-close>${T('Huỷ', 'Cancel')}</button><button type="button" class="trn-btn trn-btn-accent" data-ok>${T('Áp dụng', 'Apply')}</button></div>`, 'trn-editdlg');
+      const val = (k) => { const n = dlg.querySelector(`[data-e="${k}"]`); return n ? (n.type === 'checkbox' ? n.checked : n.value) : undefined; };
+      dlg.querySelector('[data-edel]').addEventListener('click', () => { closeModal(); if (d.locked) draws.update(d, { locked: false }); draws.remove(d); });
+      dlg.querySelector('[data-ok]').addEventListener('click', () => {
+        const style = Object.assign({}, d.style); const patch = { style, locked: !!val('locked') };
+        const col = val('color'); if (col !== undefined && col.toLowerCase() !== hex.toLowerCase()) style.color = col;
+        if (val('width') !== undefined) style.width = +val('width'); if (val('dash') !== undefined) style.dash = val('dash'); if (val('size') !== undefined) style.size = Math.max(9, Math.min(40, +val('size') || 14));
+        ['extL', 'extR', 'info'].forEach((k) => { if (val(k) !== undefined) style[k] = val(k); }); if (val('fill') !== undefined) style.fill = val('fill');
+        if (val('text') !== undefined) patch.text = val('text');
+        const num = (k) => { const v = val(k); return v === undefined || v === '' || !isFinite(+v) ? null : +v; };
+        if (num('p0') != null || num('p1') != null) { const pts = d.pts.map((q) => Object.assign({}, q)); if (num('p0') != null) pts[0].p = num('p0'); if (isPos && num('p1') != null) pts[1].p = num('p1'); patch.pts = pts; }
+        if (isPos && num('tp') != null) patch.tp = num('tp');
+        draws.update(d, patch); closeModal();
+      });
+    }
+    function drawMenu(d, clientX, clientY) {
+      const isPos = d.type === 'long' || d.type === 'short'; const items = [{ t: toolName(typeTool(d)), head: true }, { t: '✎ ' + T('Sửa chi tiết…', 'Edit details…'), a: () => editDrawing(d) }];
+      if (isPos) items.push({ t: `▶ ${d.type === 'long' ? 'BUY' : 'SELL'} ${T('theo hình', 'from tool')}`, cls: d.type === 'long' ? 'up' : 'dn', a: () => orderFromDrawing(d) }, { t: '⇅ ' + T('Đổi chiều Long ↔ Short', 'Flip Long ↔ Short'), a: () => flipPos(d) });
+      if (DT_TEXT.includes(d.type)) items.push({ t: 'T ' + T('Sửa chữ…', 'Edit text…'), a: () => editText(d) });
+      items.push({ t: '⧉ ' + T('Nhân bản', 'Clone'), a: () => { draws.copy(d); draws.paste(); } }, { t: '⇡ ' + T('Đưa lên trên', 'Bring to front'), a: () => draws.toFront(d) },
+        { t: (d.locked ? '🔓 ' + T('Mở khoá', 'Unlock') : '🔒 ' + T('Khoá', 'Lock')), a: () => draws.update(d, { locked: !d.locked }) }, { sep: true }, { t: '✕ ' + T('Xoá', 'Delete'), cls: 'dn', a: () => draws.remove(d) });
+      showMenu(items, clientX, clientY);
+    }
+    app.classList.toggle('is-tools', !!DP.tools); app.classList.toggle('is-dlabels', !!DP.labels);
+    { const tb = $('[data-act="tools"]'); if (tb) tb.setAttribute('aria-pressed', String(!!DP.tools)); }
+    renderFavs(); syncDraw();
     // crosshair sync main → HTF panes, visible-range → session lines + sticky zoom
     panes.main.chart.subscribeCrosshairMove((pr) => { for (const k of ['htf', 'htf2']) { const p = panes[k]; if (!tfOfPane(k) || !p.bars.length) continue; if (!pr || !pr.time) { p.chart.clearCrosshairPosition(); continue; } const t = C.bucketStart(pr.time, tfOfPane(k)); const b = p.bars.find((x) => x.time === t); if (b) p.chart.setCrosshairPosition(b.close, t, p.series); } });
     panes.main.chart.timeScale().subscribeVisibleLogicalRangeChange((r) => { drawSessions(); if (r && !st.loading) { const n = Math.round(r.to - r.from - C.RIGHT_OFFSET); if (n >= 5 && Math.abs(n - C.VISIBLE_BARS) > 2) S.set('zoom-main', n); } });
