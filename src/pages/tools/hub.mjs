@@ -1,4 +1,5 @@
-// T4-tools: /vi/tools + /en/tools (tools hub) — includes cards for the new /{lang}/tools/chart (T6) and /{lang}/library (T7) apps.
+// T4-tools: /vi/tools + /en/tools (tools hub) — includes cards for the new /{lang}/tools/chart (T6), /{lang}/library (T7) and the
+// gold price hub (/vi/gia-vang, /en/gold-price).
 import { readJSON, supportedDeep, esc, crumbs, jsonScript, localImg, ROUTES, alts, ICON, museImg, museFor, kick } from './_shared.mjs';
 import { CONTACT } from '../../config/brand.mjs';
 import { applySeo, itemList, faqPage } from '../../lib/seo.mjs';
@@ -47,9 +48,15 @@ const CONTACTS = (lang) => [
 ];
 const EXT = '<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
 // Bento spans (12 cols ≥ 1024): one XL (chart, live preview), one LG (library scene), then asymmetric rows of MD / SM / WIDE tiles.
-// Desktop rows: chart+library | econcal sessions feargreed | lotsize candlestick compare | account + app (wide): no orphan tile.
-const SPAN = { chart: 'b-xl', library: 'b-lg', app: 'b-wide' };
-const keyOf = (href = '') => (/\/tools\/chart/.test(href) ? 'chart' : /\/library/.test(href) ? 'library' : /register|\/app/.test(href) ? 'app' : 'tool');
+// Desktop rows: chart+library | gold (wide) + econcal | sessions feargreed lotsize | candlestick compare account | app (full
+// width, tools.css .hub3-bento > .hub-app): no orphan tile.
+const SPAN = { chart: 'b-xl', library: 'b-lg', app: 'b-wide', gold: 'b-wide' };
+const keyOf = (href = '') => (/\/tools\/chart/.test(href) ? 'chart' : /\/library/.test(href) ? 'library' : /\/gia-vang|\/gold-price/.test(href) ? 'gold' : /register|\/app/.test(href) ? 'app' : 'tool');
+// Gold price hub (src/pages/tools/gold.mjs): wide tile at the head of the market tools.
+const GOLD = {
+  vi: { title: 'Giá Vàng Hôm Nay', text: 'Giá vàng miếng SJC, nhẫn trơn 9999 của PNJ, Bảo Tín Minh Châu, Phú Quý, Mi Hồng và vàng thế giới quy đổi VND: bảng giá, biểu đồ, chênh lệch và quy đổi lượng, chỉ, gram.' },
+  en: { title: 'Gold Price Today', text: 'SJC gold bars, 9999 rings from PNJ, Bao Tin Minh Chau, Phu Quy and Mi Hong, and spot gold in VND: price tables, charts, the premium over world and a tael, chi, gram converter.' },
+};
 
 function tile(c, group, lang) {
   const k = keyOf(c.href);
@@ -74,8 +81,9 @@ export default async function (ctx) {
     const groups = d.groups.map((g, i) => ({ ...g, cards: g.cards.map((c) => (c.app ? c : { ...c, img: c.img ? localImg(c.img).replace(/\.jpg$/, '.webp') : '' })) }));
     groups[1].cards.push({ href: L('chart'), img: '/assets/img/tools/hub/trading-chart-768x432.svg', alt: CHART[lang].alt, title: CHART[lang].title, text: CHART[lang].text, open: groups[1].cards[0].open });
     groups[1].cards.push({ href: `/${lang}/library`, img: '/assets/img/tools/hub/trading-library-768x432.svg', alt: LIBRARY[lang].alt, title: LIBRARY[lang].title, text: LIBRARY[lang].text, open: groups[1].cards[0].open });
-    const eyebrow = d.eyebrow.replace(/^7\b/, '9');
-    const faqItems = d.faq.items.map((it, i) => (i === 0 ? { ...it, a: it.a.replace(/\b7\b/, '9') } : it));
+    groups[0].cards.unshift({ href: L('gold'), title: GOLD[lang].title, text: GOLD[lang].text, open: groups[0].cards[0].open });
+    const eyebrow = d.eyebrow.replace(/^7\b/, '10');
+    const faqItems = d.faq.items.map((it, i) => (i === 0 ? { ...it, a: it.a.replace(/\b7\b/, '10') } : it));
     const sessionsLink = { label: d.groups[0].cards[1].title };
     // bento order: XL chart + LG library first, then the source order (the link-order obligation filters to the source tools)
     const flat = groups.flatMap((g) => g.cards.map((c) => ({ c, g: g.h3 })));

@@ -26,6 +26,7 @@ export const ROUTES = {
   account: { vi: '/vi/tools/kiem-tra-tai-khoan', en: '/en/tools/account-checker' },
   lotsize: { vi: '/vi/tools/position-size-calculator', en: '/en/tools/position-size-calculator' },
   chart: { vi: '/vi/tools/chart', en: '/en/tools/chart' },
+  gold: { vi: '/vi/gia-vang', en: '/en/gold-price' },
 };
 export const alts = (key) => ({ vi: ROUTES[key].vi, en: ROUTES[key].en });
 
@@ -100,7 +101,7 @@ export function crumbs(items, aria) {
 const MUSE_BY_HREF = [['economic-calendar', 'economic-calendar'], ['gio-giao-dich-forex', 'market-hours'], ['forex-market-hours', 'market-hours'],
   ['position-size-calculator', 'position-size'], ['candlestick-patterns', 'candlestick'], ['so-sanh-hoan-phi', 'compare'], ['compare', 'compare'],
   ['kiem-tra-tai-khoan', 'account-check'], ['account-checker', 'account-check'], ['chi-so-so-hai-tham-lam', 'fear-greed'], ['fear-greed', 'fear-greed'],
-  ['/tools/chart', 'chart-tool'], ['/library', 'library'], ['/app', 'app'], ['/register', 'app']];
+  ['/tools/chart', 'chart-tool'], ['/gia-vang', 'coins'], ['/gold-price', 'coins'], ['/library', 'library'], ['/app', 'app'], ['/register', 'app']];
 export const museFor = (href = '') => { const m = MUSE_BY_HREF.find(([k]) => href.includes(k)); return m ? m[1] : 'calculator'; };
 export const museImg = (name, size = 64, cls = '', eager = false) => `<img class="${cls}" src="/assets/img/icons3d/bc-ic-${name}-256.webp" alt="" width="${size}" height="${size}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
 export const MUSE_KEY = { lotsize: 'position-size', econcal: 'economic-calendar', sessions: 'market-hours', candlestick: 'candlestick', feargreed: 'fear-greed', account: 'account-check' };

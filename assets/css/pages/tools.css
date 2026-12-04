@@ -1152,6 +1152,12 @@ html[data-theme=light] .hub-tile--chart { background: radial-gradient(80% 60% at
 .hub-app-p { max-width: 46ch; font-size: 14.5px; line-height: 1.6; color: var(--color-ink-4); }
 .hub-app-cta { align-self: flex-start; }
 @media (min-width: 640px) { .hub-app.b-wide .hub-app-cta { align-self: center; } }
+/* gold price hub tile (wide, next to the calendar) + the app tile closing the bento on its own full row */
+@media (min-width: 1024px) { .hub3-bento > .hub-app.b-wide { grid-column: span 12; } .hub-tile--gold { min-height: 236px; } }
+.hub-tile--gold { border-color: var(--color-accent-edge); background: radial-gradient(70% 90% at 100% 0%, color-mix(in srgb, var(--gold-500) 16%, transparent), transparent 70%), linear-gradient(180deg, color-mix(in srgb, var(--color-surface-2) 88%, transparent), color-mix(in srgb, var(--color-surface-1) 94%, transparent)); }
+html[data-theme=light] .hub-tile--gold { background: radial-gradient(70% 90% at 100% 0%, color-mix(in srgb, var(--gold-500) 22%, transparent), transparent 70%), var(--color-white); }
+.hub-tile--gold .hub-card-t { font-size: var(--text-h4); }
+.hub-tile--gold .hub-card-p { max-width: 60ch; }
 
 /* 5-step frameless timeline */
 .hub3-tl { position: relative; margin: 0; padding: 0; list-style: none; display: grid; gap: 34px; }
