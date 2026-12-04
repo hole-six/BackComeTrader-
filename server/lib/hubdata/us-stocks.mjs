@@ -111,7 +111,8 @@
 //   iv     (dcf3(base, g1, r, gT) + max(0, netcash)) / shares  — exactly the page's scenarioIv() at g = g1, so the card,
 //          the "Base" scenario and the table agree.
 // Stock page (us/<SYM>.json): {s, n, desc (our own words from EDGAR facts), years (last 4 fiscal years), series{rev, ni,
-//   fcf, capex (−payments, raw sign), equity, buyback (raw sign), gm, om, nm, roe (%, per year)}}.
+//   fcf, capex (−payments, raw sign), equity, buyback (raw sign), gm, om, nm, roe (%, per year), de (×), at (×)},
+//   fin{rev, gp, opInc, ni, assets, equity, debt, cash, ocf, capex, fcf, buyback, div, dilShares} (statement tables)}.
 import { DEFAULT_UA } from './net.mjs';
 
 export const SEC_DEFAULT_UA = DEFAULT_UA;
@@ -479,6 +480,14 @@ export function stockPage(f, name) {
       rev: sl(S.rev), ni: sl(S.ni), fcf: sl(S.fcf), capex: sl(S.capex).map((v) => (v == null ? null : -v)), equity: sl(S.equity),
       buyback: sl(S.buyback), gm: per(S.gp, S.rev), om: per(S.opInc, S.rev), nm: per(S.ni, S.rev),
       roe: sl(S.ni).map((v, i) => { const e = sl(S.equity)[i]; return e != null && e > 0 ? rnd(pct(v, e)) : null; }),
+      // borrowings / equity and revenue / average total assets (opening + closing), per fiscal year
+      de: sl(S.debt).map((v, i) => { const e = sl(S.equity)[i]; return v != null && e != null && e > 0 ? rnd(v / e) : null; }),
+      at: sl(S.rev).map((v, i) => { const k = from + i, a = S.assets[k], a0 = k > 0 ? S.assets[k - 1] : null, avg = a != null && a0 != null ? (a + a0) / 2 : a; return v != null && avg > 0 ? rnd(v / avg) : null; }),
+    },
+    // statement lines for the 4-year tables (USD, raw filer signs except capex / dividends as cash out, positive)
+    fin: {
+      rev: sl(S.rev), gp: sl(S.gp), opInc: sl(S.opInc), ni: sl(S.ni), assets: sl(S.assets), equity: sl(S.equity), debt: sl(S.debt),
+      cash: sl(S.cash), ocf: sl(S.ocf), capex: sl(S.capex), fcf: sl(S.fcf), buyback: sl(S.buyback), div: sl(S.div), dilShares: sl(S.dilShares),
     },
     updated: f.fetched,
   };

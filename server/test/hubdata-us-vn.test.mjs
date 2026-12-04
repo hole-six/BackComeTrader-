@@ -177,6 +177,10 @@ describe('us-stocks: EDGAR extraction and ratios', () => {
     assert.ok(pg.series.buyback.every((v) => v < 0), 'net buybacks raw (the page flips the sign)');
     assert.equal(pg.series.gm[3], 48.79);
     assert.match(pg.desc, /SIC 3571: Electronic Computers/);
+    assert.equal(pg.series.de[3], 0.71, 'borrowings / equity'); // 80.111 / 112.093
+    assert.equal(pg.series.at[3], Math.round(478834 / ((404548 + aapl.series.assets.at(-2) / 1e6) / 2) * 100) / 100);
+    for (const k of ['rev', 'gp', 'opInc', 'ni', 'assets', 'equity', 'debt', 'cash', 'ocf', 'capex', 'fcf', 'buyback', 'div', 'dilShares']) assert.equal(pg.fin[k].length, 4, 'fin.' + k);
+    assert.equal(pg.fin.rev[3], 478834e6);
     assert.match(pg.desc_en, /Fiscal year ends in September/);
   });
 
@@ -268,7 +272,7 @@ describe('us-stocks: jobs', () => {
       assert.equal(hist.cik, '320193'); assert.equal(hist.ni.at(-1).val, 132175e6);
       assert.equal(await US.readCompanyHistory(ctx.cache, 'NOPE'), null);
       const page = await ctx.store.readJson('analysis/us/AAPL.json');
-      assert.deepEqual(Object.keys(page).sort(), ['desc', 'desc_en', 'n', 's', 'series', 'updated', 'years']);
+      assert.deepEqual(Object.keys(page).sort(), ['desc', 'desc_en', 'fin', 'n', 's', 'series', 'updated', 'years']);
       assert.equal(page.n, 'Apple Inc.');
       // fresh cache: a second run fetches nothing
       const n0 = f.calls.length;

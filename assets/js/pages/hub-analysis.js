@@ -1357,8 +1357,45 @@
       ['gm', T('Biên lợi nhuận gộp', 'Gross margin'), 'pct', T('Ổn định hoặc tăng: có sức định giá.', 'Stable or rising: pricing power.')],
       ['om', T('Biên lợi nhuận hoạt động', 'Operating margin'), 'pct', T('Trên 15% là tốt với đa số ngành.', 'Above 15% is good for most sectors.')],
       ['nm', T('Biên lợi nhuận ròng', 'Net margin'), 'pct', T('Trên 10% là tốt.', 'Above 10% is good.')],
-      ['roe', 'ROE', 'pct', T('Trên 15% đều đặn là tốt; xem cùng nợ.', 'Consistently above 15% is good; read with debt.')]
+      ['roe', 'ROE', 'pct', T('Trên 15% đều đặn là tốt; ROE rất cao ở cổ phiếu Mỹ thường do mua lại cổ phiếu làm vốn chủ nhỏ lại.', 'Consistently above 15% is good; very high ROE in US stocks often comes from buybacks shrinking equity.')],
+      ['de', T('Nợ vay / vốn chủ', 'Borrowings / equity'), 'x', T('Nợ vay ngắn + dài hạn / vốn chủ. < 0,5 an toàn · 0,5–1 bình thường · > 2 rủi ro (trừ ngân hàng, tiện ích).', 'Short + long-term borrowings / equity. < 0.5 safe · 0.5–1 normal · > 2 risky (not banks, utilities).')],
+      ['at', T('Vòng quay tài sản', 'Asset turnover'), 'x', T('Doanh thu / tổng tài sản bình quân. > 1 nhẹ vốn · < 0,3 nặng vốn.', 'Revenue / average total assets. > 1 capital-light · < 0.3 capital-heavy.')]
     ];
+    // HUB-40 extra: 4-year statement tables from us/<SYM>.json "fin" (USD); [key, label, sign flip]
+    var US_FIN = [
+      [T('Kết quả kinh doanh', 'Income statement'), [['rev', T('Doanh thu', 'Revenue')], ['gp', T('Lợi nhuận gộp', 'Gross profit')], ['opInc', T('Lợi nhuận hoạt động', 'Operating income')], ['ni', T('Lợi nhuận ròng', 'Net income')], ['dilShares', T('Số cổ phiếu pha loãng bình quân', 'Diluted shares (average)'), 0, 1]]],
+      [T('Cân đối kế toán', 'Balance sheet'), [['assets', T('Tổng tài sản', 'Total assets')], ['equity', T('Vốn chủ sở hữu', 'Equity')], ['debt', T('Nợ vay', 'Borrowings')], ['cash', T('Tiền và đầu tư ngắn hạn', 'Cash and short-term investments')]]],
+      [T('Dòng tiền', 'Cash flow'), [['ocf', T('Dòng tiền kinh doanh', 'Operating cash flow')], ['capex', T('Chi đầu tư (capex)', 'Capital spending')], ['fcf', T('Dòng tiền tự do', 'Free cash flow')], ['buyback', T('Mua lại cổ phiếu ròng', 'Net buybacks'), 1], ['div', T('Cổ tức đã trả', 'Dividends paid')]]]
+    ];
+    function usFinTables(fj) {
+      if (!fj.fin || !fj.years) return '';
+      var yrs = fj.years;
+      return '<section class="an-sec" data-us-fin><h3 class="an-h2b">' + T('Báo cáo tài chính (' + yrs.length + ' năm, USD)', 'Financial statements (' + yrs.length + ' years, USD)') + '</h3>' + US_FIN.map(function (g) {
+        var rows = g[1].filter(function (r) { return (fj.fin[r[0]] || []).some(function (v) { return v != null; }); });
+        if (!rows.length) return '';
+        return '<h4>' + esc(g[0]) + '</h4><div class="an-twrap"><table class="an-t an-rt"><thead><tr><th>' + T('Khoản mục', 'Line') + '</th>' + yrs.map(function (y) { return '<th class="r">' + esc(y) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+          rows.map(function (r) { return '<tr><td>' + esc(r[1]) + '</td>' + (fj.fin[r[0]] || []).map(function (v) { if (v == null) return '<td class="r">—</td>'; var x = r[2] ? -v : v; return '<td class="r">' + (r[3] ? fmtUsdC(x) : usdC(x)) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
+      }).join('') + '</section>';
+    }
+    // HUB-40 extra: KPI tiles from the screener row + the statements file (price tile refreshed by the 1-year bars)
+    function usTiles(r, fj) {
+      var fin = fj && fj.fin, L = fin && fin.rev ? fin.rev.length - 1 : -1, d = r.dcfIn || {};
+      var om = fj && fj.series && fj.series.om ? lastVal(fj.series.om) : null;
+      var sr = (fj && fj.series) || {}, fcfL = L >= 0 ? fin.fcf[L] : lastVal(sr.fcf || []), revL = L >= 0 ? fin.rev[L] : lastVal(sr.rev || []);
+      var fcfM = fcfL != null && revL > 0 ? fcfL / revL * 100 : null;
+      var divPs = L >= 0 && fin.div[L] != null && r.mc && r.p ? fin.div[L] / (r.mc / r.p) : null;
+      var tile = function (k, v, sub, attr) { return '<div class="an-tile"' + (attr || '') + '><span>' + k + '</span><b>' + v + '</b>' + (sub ? '<em class="an-mute">' + sub + '</em>' : '') + '</div>'; };
+      var pc = function (v) { return v == null ? '—' : f1(v) + '%'; }, sg = function (v) { return v == null ? '—' : sgn1(v) + '%'; };
+      return '<div class="an-ttiles an-ustiles" data-us-tiles>' +
+        tile(T('Giá (USD)', 'Price (USD)'), r.p == null ? '—' : '$' + f2(r.p), '', ' data-us-price') + tile(T('Vốn hóa', 'Market cap'), r.mc == null ? '—' : usdC(r.mc)) +
+        tile(T('52 tuần cao', '52-week high'), '<span data-us-hi>—</span>') + tile(T('52 tuần thấp', '52-week low'), '<span data-us-lo>—</span>') +
+        tile('P/E', f1(r.pe), 'P/B ' + f1(r.pb) + ' · P/S ' + f1(r.ps)) + tile('ROE', pc(r.roe), 'ROA ' + pc(r.roa)) +
+        tile(T('Biên LN ròng', 'Net margin'), pc(r.nm), T('Gộp ', 'Gross ') + pc(r.gm) + T(' · HĐ ', ' · Op. ') + pc(om)) +
+        tile(T('Tăng trưởng DT', 'Revenue growth'), sg(r.rg), T('LN ', 'NI ') + sg(r.pg) + T(' (CAGR 3 năm)', ' (3-year CAGR)')) +
+        tile(T('Nợ vay / VCSH', 'Borrowings / equity'), r.de == null ? '—' : f2(r.de), T('Tiền ròng ', 'Net cash ') + (d.netcash == null ? '—' : usdC(d.netcash))) +
+        tile(T('Cổ tức', 'Dividend'), pc(r.dy), divPs == null ? '' : '$' + f2(divPs) + T('/năm', '/year')) +
+        tile(T('Biên FCF', 'FCF margin'), pc(fcfM), T('FCF / doanh thu năm gần nhất', 'FCF / latest revenue')) + '</div>';
+    }
     function fmtAxis(v, kind) { return kind === 'pct' ? f0(v) + '%' : kind === 'm' ? fmtUsdC(v) : f1(v); }
     // shared chart card (US multi-year grid, VN 15-year grid): bars for money, a line for ratios; the partial year is darker
     function seriesCard(n, title, years, vals, kind, help, partial, unit, fmtV) {
@@ -1413,11 +1450,22 @@
           charts = US_CHARTS.map(function (c) {
             var raw = fj.series[c[0]]; if (!raw || !raw.some(function (v) { return v != null; })) return '';
             var vals = raw.map(function (v) { return v == null ? null : c[4] ? c[4](v) : v; });
-            return seriesCard(++k, c[1], fj.years, vals, c[2], c[3], false, c[2] === 'm' ? 'USD' : '%');
+            return seriesCard(++k, c[1], fj.years, vals, c[2], c[3], false, c[2] === 'm' ? 'USD' : c[2] === 'pct' ? '%' : T('lần', '×'));
           }).join('');
           if (charts) charts = '<section class="an-sec" data-us-charts><h3 class="an-h2b">' + T('Phân tích cơ bản ' + fj.years.length + ' năm', fj.years.length + '-year fundamentals') + '</h3><div class="an-scg">' + charts + '</div></section>';
         } else charts = '<p class="an-hint" data-us-nocharts>' + T('Chưa có báo cáo nhiều năm cho mã này.', 'No multi-year statements for this symbol yet.') + '</p>';
-        host.innerHTML = head + charts + (r ? valuationCard(r, true) : '');
+        host.innerHTML = head + (r ? usTiles(r, fj._err == null ? fj : null) : '') + '<section class="an-sec" data-us-price-chart hidden></section>' + charts + (r ? valuationCard(r, true) : '') + (fj._err == null ? usFinTables(fj) : '');
+        // 1-year daily closes from our market relay (Yahoo EOD): price chart + 52-week range; hidden on any error
+        getJson('/api/market/bars?sym=' + encodeURIComponent('US:' + sym) + '&tf=1d&limit=260').then(function (j) {
+          var bars = (j && j.data && j.data.bars) || []; if (!dlg.isConnected || bars.length < 30) return;
+          var pts = bars.filter(function (b) { return b.c > 0; }).map(function (b) { return [b.t * 1000, b.c]; });
+          var hi = Math.max.apply(null, bars.map(function (b) { return b.h || b.c; })), lo = Math.min.apply(null, bars.filter(function (b) { return (b.l || b.c) > 0; }).map(function (b) { return b.l || b.c; }));
+          var eh = host.querySelector('[data-us-hi]'), el = host.querySelector('[data-us-lo]'); if (eh) eh.textContent = '$' + f2(hi); if (el) el.textContent = '$' + f2(lo);
+          var sec = host.querySelector('[data-us-price-chart]'); if (!sec) return; sec.hidden = false;
+          sec.innerHTML = '<h3 class="an-h2b">' + T('Biểu đồ giá (1 năm)', 'Price chart (1 year)') + '</h3>' + lineChart(pts, { sma: 200, fmt: function (v) { return '$' + f0(v); }, label: T('Giá 1 năm', '1-year price') }) +
+            '<p class="an-lg2"><span class="an-k an-k-c"></span>' + T('Giá đóng cửa (USD)', 'Close (USD)') + (pts.length >= 220 ? ' <span class="an-k an-k-m"></span>SMA 200' : '') + ' · <a href="#" data-us-chart>' + T('Xem chart đầy đủ →', 'Open the full chart →') + '</a></p>';
+          sec.querySelector('[data-us-chart]').addEventListener('click', function (e) { e.preventDefault(); ctx.openChart(sym); });
+        }).catch(function () { /* hidden */ });
       });
     }
     // HUB-33/34/35 valuation card

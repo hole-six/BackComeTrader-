@@ -324,3 +324,6 @@ html[data-theme=light] .an-pe-w button.on { color: #1a1406; }
 .an-tnl p { margin: 2px 0 0; color: var(--color-ink-3); font-size: 12.5px; line-height: 1.5; }
 @media (max-width: 640px) { .an-scg, .an-scg2 { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .an-ttiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .an-tsym { font-size: 24px; } }
+/* US stock drawer KPI tiles: values filled later (52-week range) keep the value style */
+.an-ustiles .an-tile b span { font-size: inherit; letter-spacing: 0; text-transform: none; color: inherit; }
+.an-ustiles .an-tile em.an-mute { background: none; padding: 0; font-weight: 400; font-size: 11.5px; }
