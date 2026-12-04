@@ -668,9 +668,10 @@
   // LiqVol (HUB-signal-structure-76): the collector's 15-min long/short sums (14 days, hub/liqagg) + live rows newer than that file
   function liqBarsOf(rows) {
     const tfSec = K.TF_SEC[S.tf], m = new Map(), add = (bt, side, usd) => { const v = m.get(bt) || { long: 0, short: 0 }; v[side] += usd; m.set(bt, v); };
-    const agg = R && R.liqAgg, after = agg ? agg.u : 0;
+    // rows (day files + live) fill what the aggregate does not cover: before its first bucket and after its write time
+    const agg = R && R.liqAgg, after = agg ? agg.u : 0, before = agg && agg.bars.length ? agg.bars[0][0] * 1000 : Infinity;
     if (agg) agg.bars.forEach(([t, lo, sh]) => { const bt = Math.floor(t / tfSec) * tfSec; add(bt, 'long', lo); add(bt, 'short', sh); });
-    (rows || []).forEach((l) => { if (l.ts > after) add(Math.floor(l.ts / 1000 / tfSec) * tfSec, l.side, l.usd); });
+    (rows || []).forEach((l) => { if (l.ts > after || l.ts < before) add(Math.floor(l.ts / 1000 / tfSec) * tfSec, l.side, l.usd); });
     return m;
   }
   async function loadLiqAgg() {
@@ -794,9 +795,9 @@
     const live = K.liveRegime(spot / (K.STOCKS[S.sym] && R.ratio ? R.ratio : 1), s.gamma_flip), above = live === 'positive', diff = live && live !== s.regime;
     const sg = (v) => (v == null ? '' : v < 0 ? 'is-down' : 'is-up');
     const stock = !!K.STOCKS[S.sym], liveTag = !stock || s.spot_src === 'live-proxy' ? '@live' : '@close';
-    const drift = stock && s.spot_close && R.ratio ? Math.abs(spot / R.ratio / s.spot_close - 1) : 0, closeTxt = drift >= 0.0005 ? ` ${T.closeW} ${SC.fmtNum(optPx(s.spot_close), 1)}` : '';
+    const drift = stock && s.spot_close && R.ratio ? Math.abs(spot / R.ratio / s.spot_close - 1) : 0, closeTxt = drift >= 0.0005 ? stat(T.closeW, SC.fmtNum(optPx(s.spot_close), 1)) : '';
     box.innerHTML = `<span class="ms-badge ${above ? 'is-up' : 'is-down'}" title="${esc(T.flipTip + (diff ? ' ' + T.flipDiff : ''))}">${above ? T.aboveFlip : T.belowFlip}${diff ? ' ⚡' : ''}</span><span class="ms-badge ${s.regime === 'negative' ? 'is-down' : 'is-up'}" title="${esc(T.sigTip[s.signal] || '')}">${s.signal}<small>${liveTag}</small></span>`
-      + stat(T.spot, SC.fmtNum(mktPx(spot), 2) + closeTxt) + stat(T.netGex, K.usd(s.net_gex), sg(s.net_gex)) + stat(T.zdte, K.usd(s.zero_dte_gex), sg(s.zero_dte_gex)) + stat(T.callGex, K.usd(s.call_gex), 'is-up') + stat(T.putGex, K.usd(Math.abs(s.put_gex)), 'is-down')
+      + stat(T.spot, SC.fmtNum(mktPx(spot), 2)) + closeTxt + stat(T.netGex, K.usd(s.net_gex), sg(s.net_gex)) + stat(T.zdte, K.usd(s.zero_dte_gex), sg(s.zero_dte_gex)) + stat(T.callGex, K.usd(s.call_gex), 'is-up') + stat(T.putGex, K.usd(Math.abs(s.put_gex)), 'is-down')
       + stat(T.pc, s.pc_ratio != null ? (+s.pc_ratio).toFixed(2) : '—') + stat(T.flip, s.gamma_flip ? SC.fmtNum(optPx(s.gamma_flip), 0) : '—', 'is-flip') + stat(T.maxPain, s.max_pain ? SC.fmtNum(optPx(s.max_pain), 0) : '—', 'is-pain')
       + stat(T.pin, s.pin_risk != null ? (s.pin_risk * 100).toFixed(0) + '%' : '—') + stat(T.atmIv, s.atm_iv != null ? (s.atm_iv * 100).toFixed(1) + '%' : '—') + stat(T.sigma, '±' + SC.fmtNum(optPx(s.em1), 0)) + stat(T.vanna, K.usd(s.vanna), sg(s.vanna)) + stat(T.charm, K.usd(s.charm), sg(s.charm));
     void c;
