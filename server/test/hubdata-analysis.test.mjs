@@ -32,6 +32,13 @@ function fakeNet({ fail = () => false } = {}) {
         if (q.includes('code:VNINDEX~')) return fx('vn-pe-vnindex.json');
         if (q.includes('code:VN30~')) return fx('vn-pe-vn30.json');
       }
+      if (u.host === 'iq.vietcap.com.vn') {
+        const g = u.searchParams.get('comGroupCode');
+        if (g === 'VNINDEX') return fx('vci-pe-vnindex.json');
+        if (g === 'VN30') return fx('vci-pe-vn30.json');
+      }
+      if (u.host === 'worldperatio.com') return fx(u.pathname.includes('nasdaq-100') ? 'wpr-nasdaq-100.html' : 'wpr-germany.html');
+      if (u.host === 'stockanalysis.com') return fx(u.pathname.includes('/qqq/') ? 'sa-qqq.html' : 'sa-ewg.html');
       if (u.host === 'raw.githubusercontent.com') return fx('shiller-sp500.csv');
       if (u.host === 'api.nasdaq.com') return fx('nasdaq100-list.json');
       if (u.host === 'fred.stlouisfed.org') {
@@ -83,7 +90,8 @@ function fakeMarket({ lastDay = '2026-12-02' } = {}) {
       if (d > lastDay) break;
       bars.push({ t: Date.parse(d + 'T00:00:00Z') / 1000, o: 100, h: 100, l: 100, c: 100, v: 1 });
     }
-    bars.push({ t: Date.parse(lastDay + 'T00:00:00Z') / 1000, o: 100, h: 100, l: 100, c: 100, v: 1 });
+    const c = id === 'US500' ? 7404.2 : 100; // S&P 500 close for the index P/E "current" point
+    bars.push({ t: Date.parse(lastDay + 'T00:00:00Z') / 1000, o: c, h: c, l: c, c, v: 1 });
     return { sym: id, tf, bars };
   } };
   return mk;
@@ -91,18 +99,19 @@ function fakeMarket({ lastDay = '2026-12-02' } = {}) {
 const raw = (st, rel) => readFile(st.path(rel), 'utf8');
 
 // ============================== index P/E ==============================
+const KEYS = ['vnindex', 'vn30', 'sp500', 'sp500_cape', 'ndx', 'dax'];
 describe('index-pe job', () => {
   before(() => { store = freshStore('pe'); });
 
   test('writes summary + per-key files in the shape the P/E card and the chart sub-pane read', async () => {
     const net = fakeNet();
     const info = await indexPe.build(ctxFor(store, net));
-    assert.deepEqual(info.written, ['vnindex', 'vn30', 'sp500', 'sp500_cape', 'ndx']);
+    assert.deepEqual(info.written, KEYS);
     const sum = await store.readJson('analysis/index-pe/summary.json');
-    assert.deepEqual(sum.items.map((i) => i.key), ['vnindex', 'vn30', 'sp500', 'sp500_cape', 'ndx']);
+    assert.deepEqual(sum.items.map((i) => i.key), KEYS);
     for (const it of sum.items) {
       for (const k of ['key', 'metric', 'name', 'source', 'source_url', 'basis', 'freq']) assert.equal(typeof it[k], 'string', `${it.key}.${k}`);
-      assert.equal(it.proxy, it.key === 'ndx');
+      assert.equal(it.proxy, it.key === 'ndx' || it.key === 'dax');
       assert.ok(['pe', 'cape'].includes(it.metric));
       for (const k of ['last', 'last_date', 'first_date', 'n_months', 'mean10', 'std10', 'pct10']) assert.ok(it.stats[k] != null, `${it.key}.stats.${k}`);
       assert.ok(it.stats.pct10 >= 0 && it.stats.pct10 <= 100);
@@ -117,25 +126,34 @@ describe('index-pe job', () => {
       }
       assert.deepEqual(it.stats, stats10(s.data), 'summary stats = stats10 over the written series');
     }
-    // VNDirect: daily, same UA as the relay
+    // Vietcap: daily, browser UA; same numbers as the reference card on 2026-12-03 (10.55 on 2026-12-02)
     const vn = sum.items[0];
     assert.equal(vn.freq, 'daily'); assert.equal(vn.metric, 'pe'); assert.equal(vn.stats.last_date, '2026-12-02');
-    assert.ok(vn.stats.last > 5 && vn.stats.last < 30);
-    const vnCall = net.calls.find((c) => c.url.includes('api-finfo.vndirect.com.vn'));
-    assert.equal(vnCall.headers['User-Agent'], 'Mozilla/5.0 (compatible; chart-relay/1.0)');
+    assert.equal(vn.source, 'Vietcap (VCI)'); assert.equal(Math.round(vn.stats.last * 100) / 100, 10.55);
+    const vnCall = net.calls.find((c) => c.url.includes('iq.vietcap.com.vn'));
+    assert.match(vnCall.headers['User-Agent'], /^Mozilla\/5\.0 \(Windows/);
+    assert.ok(!net.calls.some((c) => c.url.includes('api-finfo.vndirect.com.vn')), 'VNDirect only as a fallback');
     assert.ok(!net.calls.some((c) => /multpl|nikkei/.test(c.url)), 'no multpl / nikkei requests');
+    // ETF proxies: worldperatio monthly history + today's stockanalysis P/E as the last point
+    const ndx = await store.readJson('analysis/index-pe/ndx.json'), dax = await store.readJson('analysis/index-pe/dax.json');
+    assert.deepEqual(ndx.data.at(-1), { time: '2026-12-03', pe: 25.7 }); assert.deepEqual(dax.data.at(-1), { time: '2026-12-03', pe: 17.37 });
+    assert.equal(ndx.data.find((r) => r.time === '2017-01-01').pe, 21.87, 'same history point as the reference chart');
+    assert.equal(dax.data.find((r) => r.time === '2021-11-01').pe, 13.8788);
+    assert.match(dax.basis, /not the DAX itself/);
   });
 
   test('Shiller: monthly, first-of-month times, trailing months with empty Earnings skipped for P/E but kept for CAPE', async () => {
     const pe = await store.readJson('analysis/index-pe/sp500.json'), cape = await store.readJson('analysis/index-pe/sp500_cape.json');
     assert.equal(pe.freq, 'monthly'); assert.equal(cape.freq, 'monthly'); assert.equal(cape.metric, 'cape');
-    assert.ok(pe.data.every((r) => r.time.endsWith('-01')));
-    // fixture: 2026-10 and 2026-11 have no Earnings (but a PE10)
-    assert.equal(pe.data.at(-1).time, '2026-09-01');
-    assert.equal(pe.data.at(-1).pe, Math.round((7669.414285714285 / 295.5184) * 1e4) / 1e4);
-    assert.equal(cape.data.at(-1).time, '2026-11-01');
-    assert.equal(cape.data.at(-1).pe, 39.37);
-    assert.equal(pe.data.length, 38); assert.equal(cape.data.length, 40);
+    // fixture: 2026-10 and 2026-11 have no Earnings (but a PE10); then the current point from the latest close (7404.2)
+    assert.ok(pe.data.slice(0, -1).every((r) => r.time.endsWith('-01')));
+    assert.equal(pe.data.at(-2).time, '2026-09-01');
+    assert.equal(pe.data.at(-2).pe, Math.round((7669.414285714285 / 295.5184) * 1e4) / 1e4);
+    assert.deepEqual(pe.data.at(-1), { time: '2026-12-02', pe: Math.round(7404.2 / 295.5184 * 1e4) / 1e4 });
+    assert.equal(cape.data.at(-2).time, '2026-11-01');
+    assert.equal(cape.data.at(-2).pe, 39.37);
+    assert.deepEqual(cape.data.at(-1), { time: '2026-12-02', pe: Math.round(39.37 * 7404.2 / 7619.38 * 1e4) / 1e4 });
+    assert.equal(pe.data.length, 39); assert.equal(cape.data.length, 41);
     assert.match(pe.via, /datasets\/s-and-p-500/);
   });
 
@@ -152,7 +170,7 @@ describe('index-pe job', () => {
 
   test('failing upstream -> throws and every previous file stays untouched', async () => {
     const before = { sum: await raw(store, 'analysis/index-pe/summary.json'), vn: await raw(store, 'analysis/index-pe/vnindex.json') };
-    await assert.rejects(indexPe.build(ctxFor(store, fakeNet({ fail: () => true }), NOW + 3600e3)), /5 of 5 series failed/);
+    await assert.rejects(indexPe.build(ctxFor(store, fakeNet({ fail: () => true }), NOW + 3600e3)), /6 of 6 series failed/);
     assert.equal(await raw(store, 'analysis/index-pe/summary.json'), before.sum, 'summary untouched when nothing is fresh');
     assert.equal(await raw(store, 'analysis/index-pe/vnindex.json'), before.vn);
   });
@@ -161,7 +179,7 @@ describe('index-pe job', () => {
     const st = freshStore('pe-stale');
     await assert.rejects(indexPe.build(ctxFor(st, fakeNet(), Date.parse('2026-12-25T13:00:00Z'))), /vnindex: last point 2026-12-02/);
     const sum = await st.readJson('analysis/index-pe/summary.json');
-    assert.deepEqual(sum.items.map((i) => i.key), ['sp500', 'sp500_cape', 'ndx'], 'fresh Shiller + ndx keys still written');
+    assert.deepEqual(sum.items.map((i) => i.key), ['sp500', 'sp500_cape', 'ndx', 'dax'], 'fresh Shiller + ETF keys still written');
     assert.equal(await st.readJson('analysis/index-pe/vnindex.json'), null);
   });
 
@@ -170,11 +188,11 @@ describe('index-pe job', () => {
     await indexPe.build(ctxFor(st, fakeNet()));
     const prevSum = await st.readJson('analysis/index-pe/summary.json'), prevVn30 = await raw(st, 'analysis/index-pe/vn30.json');
     const later = NOW + 86_400_000;
-    const err = await indexPe.build(ctxFor(st, fakeNet({ fail: (u) => u.includes('code:VN30~') }), later)).catch((e) => e);
-    assert.match(err.message, /1 of 5 series failed \(vn30: /);
-    assert.deepEqual(err.info.written, ['vnindex', 'sp500', 'sp500_cape', 'ndx']); assert.deepEqual(err.info.kept, ['vn30']);
+    const err = await indexPe.build(ctxFor(st, fakeNet({ fail: (u) => /comGroupCode=VN30\b|code:VN30~/.test(u) }), later)).catch((e) => e);
+    assert.match(err.message, /1 of 6 series failed \(vn30: /);
+    assert.deepEqual(err.info.written, ['vnindex', 'sp500', 'sp500_cape', 'ndx', 'dax']); assert.deepEqual(err.info.kept, ['vn30']);
     const sum = await st.readJson('analysis/index-pe/summary.json');
-    assert.deepEqual(sum.items.map((i) => i.key), ['vnindex', 'vn30', 'sp500', 'sp500_cape', 'ndx']);
+    assert.deepEqual(sum.items.map((i) => i.key), KEYS);
     assert.deepEqual(sum.items[1], prevSum.items[1], 'vn30 item carried over');
     assert.equal(sum.updated, new Date(later).toISOString());
     assert.equal(await raw(st, 'analysis/index-pe/vn30.json'), prevVn30, 'vn30.json untouched');
@@ -183,15 +201,14 @@ describe('index-pe job', () => {
 });
 
 // ============================== Nasdaq-100 aggregate ==============================
-describe('index-pe ndx (aggregate P/E from EDGAR cache + month-end closes)', () => {
-  test('ndx.json: proxy, monthly, hand-checked aggregate, coverage, no look-ahead', async () => {
+// Library function only since 2026-12-04 (the scheduled ndx row now follows the QQQ ETF P/E, like the reference card).
+describe('index-pe buildNdx (aggregate P/E from EDGAR cache + month-end closes, not scheduled)', () => {
+  test('rows: hand-checked aggregate, coverage, no look-ahead', async () => {
     const st = freshStore('ndx');
     const market = fakeMarket(), net = fakeNet();
-    const info = await indexPe.build(ctxFor(st, net, NOW, { market }));
-    assert.ok(info.written.includes('ndx'));
-    const j = await st.readJson('analysis/index-pe/ndx.json');
-    assert.equal(j.key, 'ndx'); assert.equal(j.metric, 'pe'); assert.equal(j.proxy, true); assert.equal(j.freq, 'monthly');
-    assert.equal(j.source_url, 'https://www.sec.gov/edgar'); assert.match(j.basis, /survivorship/i);
+    const g = await indexPe.buildNdx(ctxFor(st, net, NOW, { market }));
+    const j = { data: g.rows, coverage: g.extra.coverage };
+    assert.match(indexPe.NDX_HEAD.basis, /survivorship/i);
     const by = Object.fromEntries(j.data.map((r) => [r.time, r]));
     assert.equal(by['2026-02-28'].pe, 20, 'FY2025 10-K not counted before end + 90 days');
     assert.equal(by['2026-03-28'].pe, 20);
@@ -203,8 +220,6 @@ describe('index-pe ndx (aggregate P/E from EDGAR cache + month-end closes)', () 
     assert.deepEqual(j.coverage.missing, [...NO_FUND].sort());
     assert.ok(j.coverage.weight_pct > 0 && j.coverage.weight_pct < 100);
     assert.equal(market.calls, 90, 'prices asked only for companies with fundamentals');
-    const sum = await st.readJson('analysis/index-pe/summary.json');
-    assert.deepEqual(sum.items.find((i) => i.key === 'ndx').stats, stats10(j.data));
     // GOOG and GOOGL are one company: Alphabet is counted once
     assert.ok(!j.coverage.missing.includes('GOOG'));
   });
@@ -225,28 +240,38 @@ describe('index-pe ndx (aggregate P/E from EDGAR cache + month-end closes)', () 
     assert.deepEqual(indexPe.ndxCompanies([{ s: 'GOOGL', mc: 2 }, { s: 'GOOG', mc: 1 }, { s: 'AAPL', mc: 5 }]).map((c) => [c.s, c.classes.join('+'), c.w]), [['GOOGL', 'GOOGL+GOOG', 3], ['AAPL', 'AAPL', 5]]);
   });
 
-  test('EDGAR cache not populated -> ndx skipped (previous item kept), other keys written, no price requests', async () => {
-    const st = freshStore('ndx-empty');
-    await indexPe.build(ctxFor(st, fakeNet()));
-    const prevNdx = await raw(st, 'analysis/index-pe/ndx.json'), prevItem = (await st.readJson('analysis/index-pe/summary.json')).items.find((i) => i.key === 'ndx');
+  test('EDGAR cache not populated -> throws before any price request', async () => {
     const market = fakeMarket();
-    const err = await indexPe.build(ctxFor(st, fakeNet(), NOW + 86_400_000, { cache: fakeCache({ funds: false }), market })).catch((e) => e);
-    assert.match(err.message, /1 of 5 series failed \(ndx: ndx: EDGAR cache \(us-fund\) covers 0\/100/);
+    await assert.rejects(indexPe.buildNdx(ctxFor(freshStore('ndx-empty'), fakeNet(), NOW, { cache: fakeCache({ funds: false }), market })), /EDGAR cache \(us-fund\) covers 0\/100/);
     assert.equal(market.calls, 0);
-    assert.deepEqual(err.info.written, ['vnindex', 'vn30', 'sp500', 'sp500_cape']);
-    const sum = await st.readJson('analysis/index-pe/summary.json');
-    assert.deepEqual(sum.items.find((i) => i.key === 'ndx'), prevItem);
-    assert.equal(await raw(st, 'analysis/index-pe/ndx.json'), prevNdx);
   });
 
   test('constituent list down -> the cached list is used', async () => {
     const st = freshStore('ndx-list'), cache = fakeCache();
-    await indexPe.build(ctxFor(st, fakeNet(), NOW, { cache }));
+    await indexPe.buildNdx(ctxFor(st, fakeNet(), NOW, { cache }));
     assert.ok(cache.m.has('index-pe/ndx-constituents.json'));
-    const info = await indexPe.build(ctxFor(st, fakeNet({ fail: (u) => u.includes('api.nasdaq.com') }), NOW, { cache }));
-    assert.ok(info.written.includes('ndx'));
-    assert.equal((await st.readJson('analysis/index-pe/ndx.json')).coverage.list_cached, true);
+    const g = await indexPe.buildNdx(ctxFor(st, fakeNet({ fail: (u) => u.includes('api.nasdaq.com') }), NOW, { cache }));
+    assert.equal(g.extra.coverage.list_cached, true);
   });
+
+  test('ETF parsers: worldperatio chart array, stockanalysis PE row, current point replaces later rows', () => {
+    const rows = indexPe.parseWpr(fx('wpr-nasdaq-100.html'));
+    assert.equal(rows[0].time, '1990-05-01'); assert.ok(rows.length > 400);
+    assert.equal(indexPe.parseSaPe(fx('sa-qqq.html')), 25.7);
+    assert.throws(() => indexPe.parseSaPe('<td>PE Ratio</td><td>n/a</td>'), /no PE Ratio/);
+    assert.throws(() => indexPe.parseWpr('<html></html>'), /no detailPE_data/);
+    assert.deepEqual(indexPe.withCurrent([{ time: '2026-11-01', pe: 9 }, { time: '2026-12-01', pe: 10 }], '2026-12-01', 11), [{ time: '2026-11-01', pe: 9 }, { time: '2026-12-01', pe: 11 }]);
+    assert.throws(() => indexPe.parseVci({ data: { values: [] } }), /empty/);
+  });
+
+  test('Vietcap down -> VNDirect fallback, source says so', async () => {
+    const st = freshStore('vn-fallback');
+    const info = await indexPe.build(ctxFor(st, fakeNet({ fail: (u) => u.includes('iq.vietcap.com.vn') })));
+    assert.ok(info.written.includes('vnindex'));
+    const j = await st.readJson('analysis/index-pe/vnindex.json');
+    assert.equal(j.source, 'VNDirect (finfo)'); assert.ok(j.data[0].time >= '2017-12-01');
+  });
+
 });
 
 // ============================== macro ==============================

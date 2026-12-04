@@ -132,14 +132,25 @@ describe('us-stocks: EDGAR extraction and ratios', () => {
     assert.equal(r.fcf3, true);
     assert.equal(r.moat, null);
     assert.equal(r.sector, 'Technology');
-    assert.deepEqual(r.dcfIn, { base: 114543333333, g1: 0.077, r: 0.09, gT: 0.025, netcash: 56722e6 - 80111e6, shares: 14532182000, method: 'FCF avg 3y' });
+    // reference hub (2026-12-04): FCF avg 3y 114.5 B, g1 9.3 % (mean of revenue and net income 3-year CAGR), r 10 % (Technology),
+    // net cash −23.4 B, 14.5 B shares
+    assert.deepEqual(r.dcfIn, { base: 114543333333, g1: 0.0928, r: 0.1, gT: 0.025, netcash: 56722e6 - 80111e6, shares: 14532182000, method: 'FCF avg 3y' });
+    assert.equal(US.deriveRow(aapl, 280, 'Apple Inc.', null, 'Utilities').dcfIn.r, 0.075, 'r by Nasdaq sector');
+    assert.equal(US.deriveRow(aapl, 280, 'Apple Inc.', null, 'Utilities').dcfIn.g1, 0.06, 'Utilities cap 6 %');
     const m = US.deriveRow(msft, 480, 'Microsoft Corporation');
     assert.equal(m.dcfIn.g1, 0.15, 'g1 clamped to 15 %');
     assert.ok(m.dcfIn.netcash > 0);
     const j = US.deriveRow(jpm, 300, 'JP Morgan Chase & Co.');
-    assert.equal(j.sector, 'Financials');
+    assert.equal(j.sector, 'Finance', 'our SIC group renamed to the Nasdaq sector name');
     assert.equal(j.gm, null); assert.equal(j.de, null); assert.equal(j.fcf3, null);
-    assert.equal(j.dcfIn, null); assert.equal(j.iv, null);
+    // banks: net-income base (reference JPM: NPAT avg 3y, g1 capped at 10 %, r 9.5 %)
+    assert.equal(j.dcfIn.method, 'NPAT avg 3y'); assert.equal(j.dcfIn.r, 0.095); assert.ok(j.dcfIn.g1 <= 0.1);
+    assert.equal(j.dcfIn.base, Math.round(jpm.series.ni.slice(-3).reduce((a, b) => a + b, 0) / 3));
+    assert.ok(j.iv > 0);
+    // FCF below half of net income in one of the 3 years → unreliable → net-income base (reference: AMZN, KO, TSLA)
+    const lowFcf = { ...aapl, series: { ...aapl.series, fcf: [...aapl.series.fcf.slice(0, -1), aapl.series.ni.at(-1) * 0.4] } };
+    assert.equal(US.dcfBase(lowFcf, 'Technology').method, 'NPAT avg 3y');
+    assert.equal(US.dcfBase(aapl, 'Technology').method, 'FCF avg 3y');
     assert.ok(j.pe > 5 && j.pe < 30 && j.pb > 0 && j.roe > 0);
   });
 
@@ -186,9 +197,9 @@ describe('us-stocks: EDGAR extraction and ratios', () => {
     const epd = X('EPD', '4922'), e = epd.series;
     assert.equal(e.equity.at(-1), 29739e6);
     assert.equal(e.gp.at(-1), 52596e6 - 38566e6);
-    assert.equal(e.debt.at(-1), 32770e6 + 1625e6 + 16e6); // LongTermDebtNoncurrent + LongTermDebtCurrent + FinanceLeaseLiability
+    assert.equal(e.debt.at(-1), 32770e6 + 1625e6); // LongTermDebtNoncurrent + LongTermDebtCurrent (finance leases not added)
     assert.equal(e.div.at(-1), 4678e6);
-    // debt: LongTermDebtAndCapitalLeaseObligations (leases inside: FinanceLeaseLiability not added again) + DebtCurrent
+    // debt: LongTermDebtAndCapitalLeaseObligations (the only long-term concept filed, leases inside) + DebtCurrent
     // (current maturities 6 200 + commercial paper 3 059 + other) (ExxonMobil)
     assert.equal(X('XOM', '2911').series.debt.at(-1), 34241e6 + 9296e6);
     // capex: PaymentsToAcquireOtherPropertyPlantAndEquipment (Eli Lilly)
@@ -205,7 +216,7 @@ describe('us-stocks: EDGAR extraction and ratios', () => {
     assert.equal(sy.ocf.at(-1), 360e6); assert.equal(sy.capex.at(-1), 60e6); assert.equal(sy.fcf.at(-1), 300e6);
     assert.equal(sy.equity.at(-1), 2000e6);
     assert.equal(sy.gp.at(-1), 1331e6 - 300e6 - 200e6);
-    assert.equal(sy.debt.at(-1), 500e6 + 80e6 + 20e6 + 5e6);
+    assert.equal(sy.debt.at(-1), 500e6 + 80e6, 'borrowings only: finance-lease pieces are not added');
   });
 
   test('history block for other jobs: annual net income with end + filed, shares outstanding over time', () => {
@@ -265,7 +276,7 @@ describe('us-stocks: jobs', () => {
       assert.equal(f.calls.length, n0);
 
       const b = await US.build(ctx, FOPTS);
-      assert.deepEqual(b, { rows: 3, priced: 3, bulk: 3, valued: 2 }); // prices from the one Nasdaq screener call
+      assert.deepEqual(b, { rows: 3, priced: 3, bulk: 3, valued: 3 }); // prices from the one Nasdaq screener call
       assert.ok(!f.calls.some((c) => /yahoo/.test(c.host)), 'no per-symbol quotes needed');
       const full = await ctx.store.readJson('analysis/us-stocks.json');
       assert.equal(full.updated, '2026-12-03');

@@ -112,30 +112,33 @@ describe('vn-fundamentals: extraction and ratio math', () => {
 
   test('screener row: hand-checked ratios (HPG, p = 20 050 VND)', () => {
     const meta = { stocks: { HPG: { n: 'Công ty Cổ phần Tập đoàn Hòa Phát', ex: 'HOSE' } }, ind: { HPG: { l2: '1700', l3: 'Kim loại công nghiệp' } } };
-    const r = V.deriveRow(hpg, meta, { p: 20050, vol: 15158200 });
-    const shares = 8442964520, mc = 20050 * shares / 1e9; // 169 281.44 tỷ
-    const sumQ = (m, it) => Q4.reduce((s, d) => s + raw('HPG', 'QUARTER', d, m, it), 0);
-    const np = sumQ(2, 23000), rev = sumQ(2, 21001), pretax = sumQ(2, 23800), ie = sumQ(2, 22510), da = sumQ(3, 22230), div = sumQ(3, 33600);
-    const B = (it) => raw('HPG', 'QUARTER', '2026-09-30', 1, it);
-    const eq = B(14000) - B(14240), debt = B(13110) + B(13340);
+    const yearEnds = { 2025: { date: '2025-12-31', prices: { HPG: 26.4 } } };
+    const r = V.deriveRow(hpg, meta, { p: 20050, vol: 15158200 }, { yearEnds });
+    const shares = 8442964520, mc = 20050 * shares / 1e9; // 169 281.44 tỷ (today's price × today's share count)
     assert.equal(r.mc, Math.round(mc * 10) / 10);
-    assert.equal(r.pe, r2(mc / np)); // mc / NPAT TTM
-    assert.equal(r.pe, 6.17);
-    assert.equal(r.pb, r2(mc / eq)); // mc / parent equity
-    assert.equal(r.ps, r2(mc / rev));
-    assert.equal(r.nm, r2(np / rev * 100));
-    assert.equal(r.roe, r2(np / eq * 100));
-    assert.equal(r.roa, r2(np / B(12700) * 100));
-    assert.equal(r.de, r2(debt / eq));
-    assert.equal(r.ev, r2((mc + debt - B(11100) - B(11200)) / (pretax + ie + da)));
-    assert.equal(r.dy, r2(Math.abs(div) / mc * 100));
-    const t = sumQ(2, 22070) / pretax;
-    assert.equal(r.roic, r2((pretax + ie) * (1 - t) / (B(14000) + debt - B(11100)) * 100));
+    // ratio columns = FY 2025 on the reference hub's convention (year-end close 26 400 VND); reference values in comments
+    const A = (y, m, it) => raw('HPG', 'ANNUAL', y + '-12-31', m, it);
+    const sh25 = A(2025, 1, 14148) * 1e5, sh24 = A(2024, 1, 14148) * 1e5, mcY = 26400 * sh25 / 1e9;
+    const capQ = A(2025, 1, 14148); // the fixture keeps only the 2025-12-31 quarter of FY 2025
+    const eps = A(2025, 2, 23000) * 1e9 / ((sh24 + capQ * 1e5) / 2);
+    assert.equal(r.pe, r2(26400 / eps)); assert.equal(r.pe, 12.02); // ref 11.98
+    assert.equal(r.pb, r2(26400 / (A(2025, 1, 14000) * 1e9 / sh25))); assert.equal(r.pb, 1.54); // ref 1.54 (BVPS 17 096)
+    assert.equal(r.ps, r2(mcY / A(2025, 2, 21001)));
+    assert.equal(r.nm, r2(A(2025, 2, 23003) / A(2025, 2, 21001) * 100)); assert.equal(r.nm, 9.94); // ref 9.94
+    const peq = (y) => A(y, 1, 14000) - A(y, 1, 14240);
+    assert.equal(r.roe, r2(A(2025, 2, 23000) / ((peq(2025) + peq(2024)) / 2) * 100)); // ref 12.57
+    assert.equal(r.roa, r2(A(2025, 2, 23000) / ((A(2025, 1, 12700) + A(2024, 1, 12700)) / 2) * 100)); assert.equal(r.roa, 6.41); // ref 6.41
+    assert.equal(r.de, r2((A(2025, 1, 12700) - A(2025, 1, 14000)) / A(2025, 1, 14000))); assert.equal(r.de, 0.97); // ref 0.97
+    const debt = (y) => A(y, 1, 13110) + A(y, 1, 13340), ebit = A(2025, 2, 23800) + A(2025, 2, 22510);
+    assert.equal(r.ev, r2((mcY + debt(2025) - A(2025, 1, 11100)) / (ebit + A(2025, 3, 22230)))); // ref 9.74
+    assert.equal(r.dy, r2(Math.abs(A(2025, 3, 33600)) / mcY * 100));
+    const t = A(2025, 2, 22070) / A(2025, 2, 23800), ic = (y) => A(y, 1, 14000) + debt(y);
+    assert.equal(r.roic, r2(ebit * (1 - t) / ((ic(2025) + ic(2024)) / 2) * 100)); assert.equal(r.roic, 8.64); // ref 8.6
     const i20 = hpg.fy.years.indexOf(2020), i25 = hpg.fy.years.indexOf(2025);
     assert.equal(r.rg, r2((Math.pow(hpg.fy.v.rev[i25] / hpg.fy.v.rev[i20], 1 / 5) - 1) * 100)); // 5-year CAGR %
     assert.equal(r.pg, r2((Math.pow(hpg.fy.v.np[i25] / hpg.fy.v.np[i20], 1 / 5) - 1) * 100));
     assert.equal(r.vol, 14790292, 'vol = 10-session average (ratios fallback when no OHLC file)');
-    assert.equal(r.yd, 0, 'HPG paid token cash in its stock-dividend years: not a dividend year');
+    assert.equal(r.yd, hpg.fy.v.div.filter((x) => x != null && x !== 0).length, 'years with any cash dividend paid');
     assert.equal(r.fcf, false); // FY 2025 OCF − capex < 0
     assert.equal(r.moat, null);
     assert.equal(r.ind, 'Kim loại công nghiệp');
@@ -157,7 +160,7 @@ describe('vn-fundamentals: extraction and ratio math', () => {
   });
 
   test("iv equals the page's own 3-stage DCF for the published dcfIn (non-finance + bank)", () => {
-    for (const [f, icb2] of [[hpg, '1700'], [vcb, '8300']]) {
+    for (const [f, icb2] of [[hpg, '1700']]) {
       const shares = f.mkt.shares;
       const { dcfIn: d, iv } = V.valuation(f, shares, icb2);
       assert.ok(d && iv > 0);
@@ -181,11 +184,16 @@ describe('vn-fundamentals: extraction and ratio math', () => {
     const g = Math.min(V.cagrN(hpg.fy.v.rev, 3), V.cagrN(hpg.fy.v.np, 3)) / 100;
     assert.equal(h.g1, Math.round(Math.max(0, Math.min(0.15, g)) * 1000) / 1000);
     assert.ok(h.netcash < 0);
-    // bank: always earnings-based, no net cash
-    const b = V.valuation(vcb, vcb.mkt.shares, '8300').dcfIn;
-    assert.equal(b.method, 'NPAT avg 5y');
-    assert.equal(b.netcash, null);
-    assert.equal(b.r, 0.12);
+    // bank: residual income model (reference: VCB BVPS 30 370, ROE 19.0 %, 15 %, ke 10.3 %, g 3.5 %, payout 6 % → 93 925)
+    const bv = V.valuation(vcb, vcb.mkt.shares, '8300'), b = bv.dcfIn;
+    assert.equal(b.method, 'RIM'); assert.equal(b.ke, 0.103); assert.equal(b.roeL, 0.15); assert.equal(b.g, 0.035);
+    assert.ok(Math.abs(b.b0 - 30370) < 50, 'book value per share from the newest balance sheet');
+    assert.ok(Math.abs(b.roe1 - 0.19) < 0.005 && Math.abs(b.payout - 0.06) < 0.005);
+    assert.equal(bv.iv, V.rimValue(b));
+    assert.equal(bv.iv, CORE.rimValue(b), 'server and page compute the same RIM value');
+    assert.ok(Math.abs(bv.iv / 93925 - 1) < 0.02, 'within 2 % of the reference fair value');
+    // hand check of the model on the reference's own published parameters (rounded) → 94 386 (reference 93 925)
+    assert.equal(Math.round(V.rimValue({ b0: 30370, roe1: 0.19, roeL: 0.15, ke: 0.103, g: 0.035, payout: 0.06 })), 94386);
     // no positive base → no valuation and a reason
     const neg = { ...hpg, fy: { ...hpg.fy, v: { ...hpg.fy.v, np: hpg.fy.v.np.map((x) => -Math.abs(x || 1)) } } };
     const nv = V.valuation(neg, hpg.mkt.shares, '1700');
@@ -194,13 +202,14 @@ describe('vn-fundamentals: extraction and ratio math', () => {
 
   test('bank row: meaningless ratios are null, the rest is computed', () => {
     const r = V.deriveRow(vcb, { stocks: {}, ind: { VCB: { l2: '8300', l3: 'Ngân hàng' } } }, { p: 49350 });
-    for (const k of ['ev', 'roic', 'de', 'fcf']) assert.equal(r[k], null, k);
+    for (const k of ['ev', 'roic', 'fcf']) assert.equal(r[k], null, k);
+    assert.equal(r.de, 9.87, 'liabilities / equity (reference 9.87)');
     assert.ok(r.pe > 5 && r.pe < 20 && r.pb > 0.8 && r.pb < 4 && r.roe > 10 && r.roa > 0.5 && r.roa < 3, JSON.stringify(r));
     assert.ok(r.iv > 0);
     const page = V.stockPage(vcb, { stocks: {}, prof: {}, ind: {} }, { p: 49350, ref: 49500, vol: 1205900, ts: 1 }, {}, {});
-    for (const k of ['gm', 'icr', 'roic', 'de', 'fcf', 'dso', 'dio', 'cr', 'at']) assert.equal(page.series[k], undefined, k);
-    assert.equal(page.dcfIn.netcash, null);
-    assert.ok(page.ratios.rows.every((row) => !['ev', 'roic', 'gm', 'de', 'cr', 'icr'].includes(row[0])));
+    for (const k of ['gm', 'icr', 'roic', 'fcf', 'dso', 'dio', 'cr', 'at']) assert.equal(page.series[k], undefined, k);
+    assert.equal(page.dcfIn.method, 'RIM');
+    assert.ok(page.ratios.rows.every((row) => !['ev', 'roic', 'gm', 'cr', 'icr'].includes(row[0])));
   });
 });
 
@@ -233,7 +242,7 @@ describe('vn-fundamentals: jobs', () => {
       assert.equal(p.series.sh[y(2026)], 8442.96);
       assert.ok(p.series.rev[y(2026)] > 150000, 'partial year = 9-month YTD revenue');
       assert.deepEqual(p.ratios.years, [2022, 2023, 2024, 2025]);
-      assert.deepEqual(p.ratios.rows.map((r) => r[0]), ['pe', 'pb', 'ps', 'ev', 'roe', 'roa', 'roic', 'nm', 'gm', 'de', 'cr', 'icr']);
+      assert.deepEqual(p.ratios.rows.map((r) => r[0]), ['pe', 'pb', 'roe', 'roa', 'eps', 'bvps', 'dy', 'ev', 'gm', 'nm', 'ps', 'roic', 'de', 'cr', 'icr']);
       assert.ok(p.ratios.rows.every((r) => r.length === 5));
       assert.equal(p.iv, V.ivOf(p.dcfIn));
       assert.match(p.profile, /^Công ty Cổ phần Tập đoàn Hòa Phát \(mã HPG\) hoạt động trong ngành Kim loại công nghiệp – Thép, niêm yết trên sàn HOSE từ năm 2007\./);
@@ -261,7 +270,7 @@ describe('vn-fundamentals: jobs', () => {
       const KEYS = ['s', 'n', 'ex', 'ind', 'moat', 'p', 'iv', 'mc', 'pe', 'pb', 'ps', 'ev', 'roe', 'roic', 'roa', 'nm', 'dy', 'yd', 'vol', 'de', 'rg', 'pg', 'fcf'];
       for (const r of rows) assert.deepEqual(Object.keys(r), KEYS);
       const h = rows.find((r) => r.s === 'HPG');
-      assert.equal(h.p, 20050); assert.equal(h.mc, 169281.4); assert.equal(h.pe, 6.17);
+      assert.equal(h.p, 20050); assert.equal(h.mc, 169281.4); assert.equal(h.pe, 12.02, 'FY 2025 P/E at the cached year-end close');
       assert.ok(CORE.disc(h.iv, h.p) != null);
       // daily page refresh keeps the valuation and updates the price fields
       const p = await ctx.store.readJson('analysis/vn/VCB.json');

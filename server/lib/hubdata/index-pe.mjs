@@ -8,24 +8,23 @@
 //   analysis/index-pe/<key>.json    { ...same header, updated, data: [{ time: "YYYY-MM-DD", pe }] } ascending, deduped
 //                                   (ndx also carries `coverage` in its header and `cov` = % of constituents per point)
 //
-// Sources (keyless, probed from the VPS 2026-12-03):
-//   vnindex, vn30   VNDirect finfo ratios (PRICE_TO_EARNINGS, daily since 2017-12). Same UA as the market relay.
-//   sp500           Robert Shiller "ie_data" monthly: P/E = price / trailing 12-month reported earnings.
-//   sp500_cape      Shiller CAPE (PE10). Both read from the datasets/s-and-p-500 CSV mirror of ie_data on GitHub
-//                   (www.multpl.com refuses connections from the VPS; the Yale .xls needs an XLS parser).
-//   ndx             no free published Nasdaq-100 P/E series exists, so we COMPUTE an aggregate one (proxy: true), see
-//                   "Nasdaq-100 aggregate P/E" below: constituents from api.nasdaq.com (keyless JSON, needs a browser UA;
-//                   the default UA times out from the VPS), annual net income + share counts from the US EDGAR job's
-//                   private cache (ctx.cache us-fund/<SYM>.json, written by us-stocks.mjs), month-end closes from
-//                   ctx.market (Yahoo via our relay). Skipped (previous item kept) while that cache is not populated.
+// Sources (keyless, probed from the VPS 2026-12-04). Chosen so the numbers line up with the reference hub's index card
+// (GAP-analysis-2026-12-04.md, "numbers" table): same upstream families, our own parsing and statistics.
+//   vnindex, vn30   Vietcap IQ market-watch index valuation (daily trailing P/E since 2009 / 2012; JSON, browser UA,
+//                   gzip). Fallback: VNDirect finfo ratios (PRICE_TO_EARNINGS, daily since 2017-12) when Vietcap fails.
+//   sp500           Robert Shiller "ie_data" monthly: P/E = price / trailing 12-month reported earnings, plus ONE current
+//                   point = latest S&P 500 close (ctx.market US500) / the last trailing earnings in the file.
+//   sp500_cape      Shiller CAPE (PE10), plus one current point = last CAPE × latest close / that month's average price.
+//                   Both read from the datasets/s-and-p-500 CSV mirror of ie_data on GitHub (www.multpl.com refuses
+//                   connections from the VPS and from our office line; the Yale .xls needs an XLS parser).
+//   ndx             worldperatio.com Nasdaq-100 page (monthly P/E of the QQQ ETF since 1990, the `detailPE_data` array of
+//                   its chart) + today's QQQ P/E from stockanalysis.com as the current point. proxy: true (an ETF's P/E).
+//   dax             same pair for Germany: worldperatio "area/germany" (EWG, MSCI Germany) + stockanalysis EWG. proxy: true,
+//                   it is NOT the DAX (basis text says so; the page shows a "proxy" tag).
+//   The former ndx computation from SEC EDGAR filings (buildNdx below) is kept as a library function, not scheduled.
 // Omitted on purpose (the page simply leaves the row out):
-//   jp225           indexes.nikkei.co.jp answers 403 to the VPS IP (rechecked 2026-12-03: PER archive page, the
-//                   historical CSV path and the homepage, browser and plain UAs). Nikkei has no other official index-data
-//                   host (www.nikkei.com is the news site). JPX publishes a monthly "Average PER and PBR" .xlsx for the
-//                   TSE markets (reachable from the VPS), but that is not the Nikkei 225 and needs an XLSX parser.
-//   dax             no genuinely free published DAX P/E series: Deutsche Börse / STOXX (Qontigo) publish P/E only in
-//                   single-date factsheets (PDF) and licensed data; Bundesbank / Destatis / ECB series carry index
-//                   levels, not P/E. Computing it would need non-EDGAR (IFRS) filings, which we do not use.
+//   jp225           indexes.nikkei.co.jp answers 403 to the VPS IP (rechecked 2026-12-04, browser and plain UAs). Nikkei
+//                   has no other official index-data host; worldperatio's "Japan" (EWJ) is a different basket.
 //
 // Failure rules: a key whose upstream fails or fails validation keeps its previous <key>.json and its previous summary
 // item; the others are still written. The job then throws (after writing) so the scheduler logs it and retries.
@@ -36,9 +35,14 @@ const DAY = 86_400_000;
 const VN_UA = 'Mozilla/5.0 (compatible; chart-relay/1.0)';
 const SHILLER_CSV = 'https://raw.githubusercontent.com/datasets/s-and-p-500/main/data/data.csv';
 
+export const vciUrl = (code) => `https://iq.vietcap.com.vn/api/iq-insight-service/v1/market-watch/index-valuation?type=pe&comGroupCode=${code}&timeFrame=ALL`;
+export const WPR_URL = { ndx: 'https://worldperatio.com/index/nasdaq-100/', dax: 'https://worldperatio.com/area/germany/' };
+export const SA_URL = { ndx: 'https://stockanalysis.com/etf/qqq/', dax: 'https://stockanalysis.com/etf/ewg/' };
 const vnUrl = (code) => `https://api-finfo.vndirect.com.vn/v4/ratios?q=code:${code}~ratioCode:PRICE_TO_EARNINGS&sort=reportDate:desc&size=10000&fields=reportDate,value`;
 
-const VN_HEAD = { source: 'VNDirect (finfo)', source_url: 'https://www.vndirect.com.vn/', proxy: false, freq: 'daily' };
+const VN_HEAD = { source: 'Vietcap (VCI)', source_url: 'https://trading.vietcap.com.vn/', proxy: false, freq: 'daily' };
+const VND_HEAD = { source: 'VNDirect (finfo)', source_url: 'https://www.vndirect.com.vn/' };
+const ETF_HEAD = { proxy: true, freq: 'monthly', source: 'worldperatio + stockanalysis' };
 const SHILLER_HEAD = { source: 'Robert Shiller, Online Data (ie_data)', source_url: 'http://www.econ.yale.edu/~shiller/data.htm', proxy: false, freq: 'monthly', via: 'github.com/datasets/s-and-p-500 (CSV mirror of ie_data)' };
 
 const NDX_HEAD = {
@@ -52,14 +56,16 @@ const NDX_HEAD = {
     '20-F/40-F filers) or with missing data that month are skipped; a month needs >= 85 % of the listed constituents. ' +
     'Survivorship bias: past months use the current constituents, not the historical index membership.',
 };
+export { NDX_HEAD };
 
 /** Series definitions, in the page's display order. `group` shares one upstream fetch. maxAgeDays = staleness limit. */
 export const SERIES = [
-  { key: 'vnindex', metric: 'pe', name: 'VN-Index', ...VN_HEAD, basis: 'Trailing 12-month P/E of the VN-Index (VNDirect finfo ratio PRICE_TO_EARNINGS)', group: 'vn:VNINDEX', maxAgeDays: 15 },
-  { key: 'vn30', metric: 'pe', name: 'VN30', ...VN_HEAD, basis: 'Trailing 12-month P/E of the VN30 index (VNDirect finfo ratio PRICE_TO_EARNINGS)', group: 'vn:VN30', maxAgeDays: 15 },
-  { key: 'sp500', metric: 'pe', name: 'S&P 500', ...SHILLER_HEAD, basis: 'Monthly average price / trailing 12-month reported earnings (Shiller ie_data, via the datasets/s-and-p-500 CSV mirror)', group: 'shiller', col: 'pe', maxAgeDays: 270 },
-  { key: 'sp500_cape', metric: 'cape', name: 'S&P 500 CAPE', ...SHILLER_HEAD, basis: 'Cyclically adjusted P/E: real price / 10-year average real earnings (Shiller PE10, via the datasets/s-and-p-500 CSV mirror)', group: 'shiller', col: 'cape', maxAgeDays: 270 },
-  { key: 'ndx', metric: 'pe', name: 'Nasdaq-100', ...NDX_HEAD, group: 'ndx', maxAgeDays: 40 },
+  { key: 'vnindex', metric: 'pe', name: 'VN-Index', ...VN_HEAD, basis: 'Trailing 12-month P/E of the VN-Index (Vietcap index valuation; VNDirect finfo as fallback)', group: 'vn:VNINDEX', maxAgeDays: 15 },
+  { key: 'vn30', metric: 'pe', name: 'VN30', ...VN_HEAD, basis: 'Trailing 12-month P/E of the VN30 index (Vietcap index valuation; VNDirect finfo as fallback)', group: 'vn:VN30', maxAgeDays: 15 },
+  { key: 'sp500', metric: 'pe', name: 'S&P 500', ...SHILLER_HEAD, basis: 'Monthly average price / trailing 12-month reported earnings (Shiller ie_data, via the datasets/s-and-p-500 CSV mirror); last point = latest close / the last trailing earnings in the file', group: 'shiller', col: 'pe', maxAgeDays: 270 },
+  { key: 'sp500_cape', metric: 'cape', name: 'S&P 500 CAPE', ...SHILLER_HEAD, basis: 'Cyclically adjusted P/E: real price / 10-year average real earnings (Shiller PE10, via the datasets/s-and-p-500 CSV mirror); last point scaled by the latest close', group: 'shiller', col: 'cape', maxAgeDays: 270 },
+  { key: 'ndx', metric: 'pe', name: 'Nasdaq 100', ...ETF_HEAD, source_url: SA_URL.ndx, basis: 'P/E of the QQQ ETF (tracks the Nasdaq-100): monthly history from worldperatio.com, latest value from stockanalysis.com', group: 'etf:ndx', maxAgeDays: 40 },
+  { key: 'dax', metric: 'pe', name: 'DAX (proxy)', ...ETF_HEAD, source_url: SA_URL.dax, basis: 'Trailing P/E of the EWG ETF (MSCI Germany) — close to the DAX, not the DAX itself: monthly history from worldperatio.com, latest value from stockanalysis.com', group: 'etf:dax', maxAgeDays: 40 },
 ];
 
 const HEADER_KEYS = ['key', 'metric', 'name', 'source', 'source_url', 'basis', 'proxy', 'freq', 'via'];
@@ -84,6 +90,59 @@ export function parseVn(j) {
   return cleanRows(j.data.map((r) => ({ time: String(r.reportDate || '').slice(0, 10), pe: r.value })));
 }
 
+/** Vietcap IQ index-valuation payload -> rows. Throws on an empty / malformed payload. */
+export function parseVci(j) {
+  const v = j && j.data && j.data.values;
+  if (!Array.isArray(v) || !v.length) throw new Error('Vietcap: empty or malformed payload');
+  return cleanRows(v.map((r) => ({ time: String(r.date || '').slice(0, 10), pe: r.value })));
+}
+
+/** worldperatio page -> monthly rows from its chart array `detailPE_data = [[Date.UTC(y, m0, d), pe], …]`. */
+export function parseWpr(html) {
+  const t = String(html || ''), i = t.search(/detailPE_data\s*=\s*\[/);
+  if (i < 0) throw new Error('worldperatio: no detailPE_data array');
+  const s = t.slice(i, t.indexOf(';', i)), rows = [];
+  for (const m of s.matchAll(/Date\.UTC\((\d{4}),\s*(\d{1,2}),\s*(\d{1,2})\)\s*,\s*(-?[\d.]+)\s*\]/g)) {
+    rows.push({ time: `${m[1]}-${String(+m[2] + 1).padStart(2, '0')}-${m[3].padStart(2, '0')}`, pe: +m[4] });
+  }
+  if (rows.length < 24) throw new Error(`worldperatio: only ${rows.length} points`);
+  return cleanRows(rows);
+}
+
+/** stockanalysis ETF page -> the "PE Ratio" value of its key-data table (number), else throws. */
+export function parseSaPe(html) {
+  const m = /PE Ratio<\/td>\s*<td[^>]*>\s*([\d.,]+)\s*</.exec(String(html || ''));
+  const v = m ? Number(m[1].replace(/,/g, '')) : NaN;
+  if (!(v > 0 && v < 1000)) throw new Error('stockanalysis: no PE Ratio');
+  return v;
+}
+
+/** Append (or replace) the current point; rows stay ascending. */
+export function withCurrent(rows, time, pe) {
+  if (!(pe > 0) || !DATE_RE.test(time)) return rows;
+  return cleanRows([...rows.filter((r) => r.time < time), { time, pe }]);
+}
+
+/** Latest daily close of the S&P 500 (ctx.market US500): {date, c} or null. */
+async function spClose(ctx) {
+  if (!ctx.market || typeof ctx.market.bars !== 'function') return null;
+  try {
+    const r = await ctx.market.bars('US500', '1d', { limit: 5 });
+    const b = r && r.bars && r.bars.filter((x) => x.c > 0).pop();
+    return b ? { date: new Date(b.t * 1000).toISOString().slice(0, 10), c: b.c } : null;
+  } catch { return null; }
+}
+
+/** Shiller rows + the current point from the latest close (see the header). Pure. */
+export function shillerCurrent(sh, close) {
+  if (!close || !(close.c > 0)) return sh;
+  const out = { ...sh };
+  const lp = sh.lastPe, lc = sh.lastCape;
+  if (lp && lp.e > 0 && close.date > lp.time) out.pe = withCurrent(sh.pe, close.date, close.c / lp.e);
+  if (lc && lc.p > 0 && close.date > lc.time) out.cape = withCurrent(sh.cape, close.date, lc.pe * close.c / lc.p);
+  return out;
+}
+
 /** Simple CSV line split (the Shiller mirror has no quoted fields; quotes are stripped anyway). */
 function splitCsv(line) { return line.split(',').map((c) => c.trim().replace(/^"|"$/g, '')); }
 
@@ -95,15 +154,16 @@ export function parseShiller(text) {
   const iD = head.indexOf('date'), iP = head.indexOf('sp500'), iE = head.indexOf('earnings'), iC = head.indexOf('pe10');
   if (iD < 0 || iP < 0 || iE < 0 || iC < 0) throw new Error('Shiller CSV: unexpected header ' + lines[0].slice(0, 120));
   const pe = [], cape = [];
+  let lastPe = null, lastCape = null;
   for (let i = 1; i < lines.length; i++) {
     const c = splitCsv(lines[i]);
     const m = /^(\d{4})[-./](\d{1,2})/.exec(c[iD] || ''); if (!m) continue;
     const time = `${m[1]}-${m[2].padStart(2, '0')}-01`;
     const p = c[iP] === '' ? NaN : Number(c[iP]), e = c[iE] === '' ? NaN : Number(c[iE]), k = c[iC] === '' ? NaN : Number(c[iC]);
-    if (Number.isFinite(p) && Number.isFinite(e) && e > 0) pe.push({ time, pe: p / e });
-    if (Number.isFinite(k)) cape.push({ time, pe: k });
+    if (Number.isFinite(p) && Number.isFinite(e) && e > 0) { pe.push({ time, pe: p / e }); lastPe = { time, e }; }
+    if (Number.isFinite(k)) { cape.push({ time, pe: k }); if (k > 0 && p > 0) lastCape = { time, pe: k, p }; }
   }
-  return { pe: cleanRows(pe), cape: cleanRows(cape) };
+  return { pe: cleanRows(pe), cape: cleanRows(cape), lastPe, lastCape };
 }
 
 /** Throws unless the series spans >= 24 months and its last point is fresh enough. */
@@ -117,10 +177,24 @@ export function checkSeries(s, rows, nowMs) {
 
 async function fetchGroup(ctx, group) {
   if (group.startsWith('vn:')) {
-    const j = await ctx.net.json(vnUrl(group.slice(3)), { timeoutMs: 30000, headers: { 'User-Agent': VN_UA, Accept: 'application/json' } });
-    return { rows: parseVn(j) };
+    const code = group.slice(3);
+    try {
+      return { rows: parseVci(await ctx.net.json(vciUrl(code), { timeoutMs: 30000, headers: { 'User-Agent': BROWSER_UA, Accept: 'application/json' } })) };
+    } catch (e) {
+      (ctx.log || console).warn?.(`[hubdata] index-pe ${code}: Vietcap failed (${e.message}); VNDirect fallback`);
+      const j = await ctx.net.json(vnUrl(code), { timeoutMs: 30000, headers: { 'User-Agent': VN_UA, Accept: 'application/json' } });
+      return { rows: parseVn(j), extra: VND_HEAD };
+    }
   }
-  if (group === 'shiller') return parseShiller(await ctx.net.text(SHILLER_CSV, { timeoutMs: 30000 }));
+  if (group === 'shiller') return shillerCurrent(parseShiller(await ctx.net.text(SHILLER_CSV, { timeoutMs: 30000 })), await spClose(ctx));
+  if (group.startsWith('etf:')) {
+    const k = group.slice(4), h = { 'User-Agent': BROWSER_UA, Accept: 'text/html' };
+    const rows = parseWpr(await ctx.net.text(WPR_URL[k], { timeoutMs: 30000, headers: h }));
+    let cur = null;
+    try { cur = parseSaPe(await ctx.net.text(SA_URL[k], { timeoutMs: 30000, headers: h })); } catch (e) { (ctx.log || console).warn?.(`[hubdata] index-pe ${k}: current P/E unavailable (${e.message})`); }
+    const now = ctx.now ? ctx.now() : Date.now();
+    return { rows: cur ? withCurrent(rows, new Date(now).toISOString().slice(0, 10), cur) : rows };
+  }
   if (group === 'ndx') return buildNdx(ctx);
   throw new Error('unknown group ' + group);
 }

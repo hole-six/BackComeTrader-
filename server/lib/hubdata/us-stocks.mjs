@@ -75,9 +75,8 @@
 //             (LongTermDebtNoncurrent | LongTermDebtAndCapitalLeaseObligations | LongTermNotesPayable) + current (DebtCurrent,
 //             which already holds short-term borrowings, else LongTermDebtCurrent | …AndCapitalLeaseObligationsCurrent, +
 //             ShortTermBorrowings | CommercialPaper; short-term alone is not used: it would understate a bank's debt);
-//             else DebtLongtermAndShorttermCombinedAmount. Finance-lease liabilities
-//             (FinanceLeaseLiability, else …Noncurrent + …Current) are added unless the …AndCapitalLeaseObligations concepts
-//             (which include them) were used. null only without any debt fact.
+//             else DebtLongtermAndShorttermCombinedAmount. Finance-lease liabilities are not added (borrowings only, like the
+//             reference hub's D/E and net cash). null only without any debt fact.
 //     cash    CashCashEquivalentsAndShortTermInvestments, else CashAndCashEquivalentsAtCarryingValue (or the restricted-cash
 //             total) + ShortTermInvestments | MarketableSecuritiesCurrent | AvailableForSaleSecuritiesDebtSecuritiesCurrent
 //     buyback net buybacks, raw cash-flow sign: −PaymentsForRepurchaseOfCommonStock (|…OfEquity) + ProceedsFromIssuanceOfCommonStock
@@ -102,13 +101,13 @@
 //   moat   null (moat analysis is AI text: out of scope; the page shows "—")
 //   dcfIn  {base, g1, r, gT, netcash, shares, method} — the page's 3-stage DCF (dcf3 in hub-analysis.js: 5 years at g1,
 //          5 years fading linearly to gT, Gordon terminal value, all discounted at r):
-//            base    = mean FCF of the last 3 fiscal years (all 3 known, mean > 0)
-//            g1      = rg / 100 clamped to [0, 15 %]
-//            r       = 9 %, gT = 2.5 % (flat for every company)
+//            base    = mean FCF of the last 3 fiscal years, or mean net income when FCF is unreliable (dcfBase)
+//            g1      = mean of rg and pg (whichever exist) / 100, clamped to [0, sector cap]   (US_SECTOR_PARAMS)
+//            r       = by Nasdaq sector (US_SECTOR_PARAMS), gT = 2.5 %
 //            netcash = cash_L − debt_L (null when debt is unknown; the page adds it only when positive)
 //            shares  = the share count used for mc
-//          not produced (dcfIn = null, iv = null) for banks, brokers, exchanges and insurers (SIC 6000–6411: FCF is not a
-//          meaningful valuation base) or when an input is missing.
+//          banks, brokers, exchanges and insurers are valued on the net-income base; not produced when an input is missing.
+//   sector the Nasdaq screener's sector of the listing (same names as the reference hub), else our SIC grouping renamed.
 //   iv     (dcf3(base, g1, r, gT) + max(0, netcash)) / shares  — exactly the page's scenarioIv() at g = g1, so the card,
 //          the "Base" scenario and the table agree.
 // Stock page (us/<SYM>.json): {s, n, desc (our own words from EDGAR facts), years (last 4 fiscal years), series{rev, ni,
@@ -116,7 +115,22 @@
 import { DEFAULT_UA } from './net.mjs';
 
 export const SEC_DEFAULT_UA = DEFAULT_UA;
-export const DCF = { r: 0.09, gT: 0.025, g1Min: 0, g1Max: 0.15, method: 'FCF avg 3y' };
+export const DCF = { r: 0.09, gT: 0.025, g1Min: 0, g1Max: 0.15, method: 'FCF avg 3y', npatMethod: 'NPAT avg 3y', fcfMinShare: 0.5 };
+/**
+ * Discount rate and growth cap by Nasdaq screener sector (the sector names the reference hub shows). Values read off the
+ * reference's stock pages on 2026-12-04 (r: Technology 10 %, Consumer Discretionary / Finance / Energy / Basic Materials
+ * 9.5 %, Health Care / Industrials / Telecommunications 9 %, Real Estate 8.5 %, Consumer Staples 8 %, Utilities 7.5 %;
+ * cap: Finance 10 %, Utilities 6 %, else 15 %). Unknown sector → DCF.r / DCF.g1Max.
+ */
+export const US_SECTOR_PARAMS = {
+  Technology: { r: 0.10, cap: 0.15 }, 'Consumer Discretionary': { r: 0.095, cap: 0.15 }, Finance: { r: 0.095, cap: 0.10 },
+  Energy: { r: 0.095, cap: 0.15 }, 'Basic Materials': { r: 0.095, cap: 0.15 }, 'Health Care': { r: 0.09, cap: 0.15 },
+  Industrials: { r: 0.09, cap: 0.15 }, Telecommunications: { r: 0.09, cap: 0.15 }, 'Real Estate': { r: 0.085, cap: 0.15 },
+  'Consumer Staples': { r: 0.08, cap: 0.15 }, Utilities: { r: 0.075, cap: 0.06 },
+};
+/** Our SIC grouping → the Nasdaq sector name (only used when the screener has no sector for the listing). */
+const SIC_TO_NASDAQ = { Financials: 'Finance', Materials: 'Basic Materials', Communication: 'Telecommunications' };
+export const nasdaqSector = (ours) => SIC_TO_NASDAQ[ours] || ours || null;
 export const LIMITS = { maxAgeDays: 7, perRun: 500, budgetMin: 80, secGapMs: 220, metaDays: 30, maxFactsMB: 60, minYears: 3 };
 const KEEP_YEARS = 11; // the stock page shows the last 4; the index P/E job reads all of them
 const DAYMS = 86_400_000;
@@ -275,7 +289,6 @@ export function extractFundamentals(facts, sub, sym, nowMs) {
   const ltd = I('LongTermDebt'), ltdN = I('LongTermDebtNoncurrent'), ltdC = I('LongTermDebtCurrent'), ltlN = I('LongTermDebtAndCapitalLeaseObligations');
   const ltlC = I('LongTermDebtAndCapitalLeaseObligationsCurrent'), notes = I('LongTermNotesPayable'), dCur = I('DebtCurrent');
   const stb = I('ShortTermBorrowings'), cp = I('CommercialPaper'), debtAll = I('DebtLongtermAndShorttermCombinedAmount');
-  const fl = I('FinanceLeaseLiability'), flN = I('FinanceLeaseLiabilityNoncurrent'), flC = I('FinanceLeaseLiabilityCurrent');
   const cashSti = I('CashCashEquivalentsAndShortTermInvestments'), cash = first(M(CASH, 'USD', true)), sti = first(M(STI, 'USD', true));
   const div = first(M(DIV)), repo = first(M(REPO)), iss = one('ProceedsFromIssuanceOfCommonStock'), dil = one('WeightedAverageNumberOfDilutedSharesOutstanding', 'shares');
   const fin = isFinancialSic(sub && sub.sic);
@@ -300,21 +313,21 @@ export function extractFundamentals(facts, sub, sym, nowMs) {
     S.gp.push(g); S.opInc.push(opInc(e));
     // debt
     const st = stb(e) ?? cp(e);
-    let debt = null, leaseIn = false;
+    let debt = null;
     if (ltd(e) != null) debt = ltd(e) + (st || 0);
     else {
-      const ncL = ltdN(e) == null && ltlN(e) != null, nc = ltdN(e) ?? ltlN(e) ?? notes(e);
-      const cuL = ltdC(e) == null && ltlC(e) != null, cu = ltdC(e) ?? ltlC(e);
+      const nc = ltdN(e) ?? ltlN(e) ?? notes(e), cu = ltdC(e) ?? ltlC(e);
       if (nc != null || cu != null || dCur(e) != null) {
         debt = (nc || 0) + (dCur(e) != null ? dCur(e) : (cu || 0) + (st || 0));
-        leaseIn = ncL || (cuL && dCur(e) == null);
       } else if (debtAll(e) != null) debt = debtAll(e);
     }
-    const lease = fl(e) ?? (flN(e) != null || flC(e) != null ? (flN(e) || 0) + (flC(e) || 0) : null);
-    if (lease != null && !leaseIn) debt = (debt || 0) + lease;
+    // finance-lease liabilities are NOT added (2026-12-04: the reference hub's D/E and net cash use borrowings only, e.g.
+    // MSFT D/E 0.09, AMZN 0.16); lease-inclusive concepts still count when they are the only debt facts filed
     S.debt.push(debt);
-    const cs = cashSti(e);
-    S.cash.push(cs != null ? cs : cash(e) != null ? cash(e) + (sti(e) || 0) : null);
+    // cash: the larger of the combined concept and cash + short-term investments (some filers drop the combined line
+    // in a later year, e.g. NVDA FY2026, which would otherwise lose its marketable securities)
+    const cs = cashSti(e), cc = cash(e) != null ? cash(e) + (sti(e) || 0) : null;
+    S.cash.push(cs != null && cc != null ? Math.max(cs, cc) : cs != null ? cs : cc);
     const rp = repo(e), is = iss(e);
     S.buyback.push(rp == null && is == null ? null : -(rp || 0) + (is || 0));
     S.div.push(div(e)); S.dilShares.push(dil(e));
@@ -386,8 +399,23 @@ export function cleanName(catName, f) {
   return n || (f && (f.name || f.entity)) || '';
 }
 
+/**
+ * DCF base: mean FCF of the last 3 fiscal years, unless free cash flow is "unreliable" — any of those years missing,
+ * ≤ 0, or below half of that year's (positive) net income, or a bank / insurer / Finance-sector company — then the mean
+ * net income of the same 3 years ("NPAT avg 3y"). null when the chosen mean is not positive or a year is missing.
+ */
+export function dcfBase(f, sector) {
+  const S = f.series, fcf = S.fcf.slice(-3), ni = S.ni.slice(-3);
+  const mean = (a) => (a.length === 3 && a.every((v) => v != null) ? a.reduce((x, y) => x + y, 0) / 3 : null);
+  const finCo = f.fin || sector === 'Finance';
+  const fcfOk = !finCo && fcf.length === 3 && fcf.every((v, i) => v != null && v > 0 && !(ni[i] > 0 && v < DCF.fcfMinShare * ni[i]));
+  if (fcfOk) { const m = mean(fcf); if (m > 0) return { base: m, method: DCF.method }; }
+  const m = mean(ni);
+  return m > 0 ? { base: m, method: DCF.npatMethod } : null;
+}
+
 /** One screener row (us-stocks.json) from cached fundamentals + a price (+ optional share count override). */
-export function deriveRow(f, price, name, sharesOverride = null) {
+export function deriveRow(f, price, name, sharesOverride = null, sector = null) {
   const S = f.series, L = S.rev.length - 1;
   const p = price != null && price > 0 ? price : null;
   const sh = sharesOverride > 0 ? sharesOverride : f.shares > 0 ? f.shares : null;
@@ -397,21 +425,23 @@ export function deriveRow(f, price, name, sharesOverride = null) {
   const rg = cagr3(S.rev), pg = cagr3(S.ni);
   const last3 = S.fcf.slice(-3);
   const fcf3 = last3.length === 3 && last3.every((v) => v != null) ? last3.every((v) => v > 0) : null;
+  const sec = sector || nasdaqSector(sectorOf(f));
   let dcfIn = null, iv = null;
-  if (!f.fin && sh && p && fcf3 !== null) {
-    const base = last3.reduce((a, b) => a + b, 0) / 3;
-    if (base > 0 && rg != null) {
-      const cash = at(S.cash, L);
-      dcfIn = {
-        base: Math.round(base), g1: rnd(Math.min(DCF.g1Max, Math.max(DCF.g1Min, rg / 100)), 4), r: DCF.r, gT: DCF.gT,
-        netcash: cash != null && debt != null ? cash - debt : null, shares: sh, method: DCF.method,
-      };
-      iv = ivFromDcf(dcfIn);
-      if (!(iv > 0) || !Number.isFinite(iv)) { iv = null; dcfIn = null; }
-    }
+  const b = dcfBase(f, sec);
+  if (b && sh && p) {
+    const prm = US_SECTOR_PARAMS[sec] || { r: DCF.r, cap: DCF.g1Max };
+    const gs = [rg, pg].filter((x) => x != null);
+    const g = gs.length ? gs.reduce((a, x) => a + x, 0) / gs.length / 100 : 0;
+    const cash = at(S.cash, L);
+    dcfIn = {
+      base: Math.round(b.base), g1: rnd(Math.min(prm.cap, Math.max(DCF.g1Min, g)), 4), r: prm.r, gT: DCF.gT,
+      netcash: cash != null && debt != null ? cash - debt : null, shares: sh, method: b.method,
+    };
+    iv = ivFromDcf(dcfIn);
+    if (!(iv > 0) || !Number.isFinite(iv)) { iv = null; dcfIn = null; }
   }
   return {
-    s: f.s, n: name || f.name || f.s, sector: sectorOf(f), moat: null,
+    s: f.s, n: name || f.name || f.s, sector: sec, moat: null,
     p, ps: mc != null && rev > 0 ? rnd(mc / rev) : null, iv, mc: mc != null ? Math.round(mc) : null,
     pe: mc != null && ni > 0 ? rnd(mc / ni) : null, pb: mc != null && eqPos ? rnd(mc / eq) : null,
     roe: eqPos ? rnd(pct(ni, eq)) : null, roa: rnd(pct(ni, assets)), nm: rnd(pct(ni, rev)), gm: rnd(pct(at(S.gp, L), rev)),
@@ -654,7 +684,8 @@ export async function nasdaqPrices(ctx, { minRows = 500 } = {}) {
     const s = String(r.symbol || '').trim().replace('/', '.');
     const p = parseFloat(String(r.lastsale || '').replace(/[$,]/g, ''));
     const mc = parseFloat(String(r.marketCap || '').replace(/,/g, ''));
-    if (s && p > 0) out[s] = { p, sh: mc > 0 ? mc / p : null };
+    const sec = String(r.sector || '').trim();
+    if (s && p > 0) out[s] = { p, sh: mc > 0 ? mc / p : null, sector: sec && sec !== 'N/A' ? sec : null };
   }
   if (Object.keys(out).length < minRows) throw new Error('nasdaq screener: too few rows');
   return out;
@@ -697,7 +728,7 @@ export async function build(ctx, opts = {}) {
     const b = bulk[f.s];
     // unequal share classes: the screener's class-equivalent count when ours is far off
     const over = b && b.sh && f.shares && Math.abs(b.sh / f.shares - 1) > 0.35 ? b.sh : null;
-    return deriveRow(f, priceOf(f.s), cleanName(names.get(f.s), f), over);
+    return deriveRow(f, priceOf(f.s), cleanName(names.get(f.s), f), over, b && b.sector);
   }).sort((a, b) => (b.mc ?? -1) - (a.mc ?? -1));
   const updated = new Date(ctx.now()).toISOString().slice(0, 10);
   await ctx.store.writeJson('analysis/us-stocks.json', { updated, rows }, { validate: validateStocks });

@@ -292,6 +292,18 @@
     var sh = shares || impliedShares(d, netcash);
     return (dcf3(d.base, g, r, d.gT) + Math.max(0, netcash || 0)) / sh;
   }
+  // Residual income model for banks / securities firms / insurers (server vn-fundamentals rimValuation, same arithmetic):
+  // ROE_1 for 5 years, fading linearly to the long-run ROE over years 6–10; book value grows by ROE × (1 − payout);
+  // terminal = year-10 residual income as a perpetuity growing at g. Value per share = B0 + Σ PV(RI) + PV(terminal).
+  function rimValue(d) {
+    var B = d.b0, v = d.b0, t, roe;
+    for (t = 1; t <= 10; t++) {
+      roe = t <= 5 ? d.roe1 : d.roe1 + (d.roeL - d.roe1) * (t - 5) / 5;
+      v += (roe - d.ke) * B / Math.pow(1 + d.ke, t);
+      B *= 1 + roe * (1 - d.payout);
+    }
+    return v + (d.roeL - d.ke) * B / (d.ke - d.g) / Math.pow(1 + d.ke, 10);
+  }
   // HUB-53 regime labels (only used if a regime is ever shown): [label, tone]
   var REGIMES = {
     'risk-on': ['Ưa rủi ro', 'Risk-on', 'up'], 'strong-risk-on': ['Ưa rủi ro mạnh', 'Strong risk-on', 'up'], neutral: ['Trung tính', 'Neutral', 'flat'],
@@ -305,7 +317,7 @@
 
   var CORE = {
     cagr: cagr, lastVal: lastVal, sma: sma, newsAge: newsAge, cut: cut, priceStale: priceStale, chgLabel: chgLabel, vnScenarios: vnScenarios,
-    scenarioIvR: scenarioIvR, regimeLabel: regimeLabel, shouldRetry: shouldRetry,
+    scenarioIvR: scenarioIvR, rimValue: rimValue, regimeLabel: regimeLabel, shouldRetry: shouldRetry,
     zone: zone, quantile: quantile, monthEnd: monthEnd, windowRows: windowRows, windowStats: windowStats, dayKey: dayKey,
     yAxis: yAxis, xStep: xStep, chartH: chartH, disc: disc, inRange: inRange, vnHours: vnHours, sortRows: sortRows, sortUs: sortUs,
     PRESETS: PRESETS, dcf3: dcf3, dcfSchedule: dcfSchedule, impliedShares: impliedShares, scenarioIv: scenarioIv, verdict: verdict,
@@ -857,11 +869,11 @@
       ['mc', T('Vốn hóa', 'Market cap'), 'm', T('Tỷ đồng', 'VND bn'), T('So với lợi nhuận để thấy thị trường trả giá bao nhiêu.', 'Compare with profit to see what the market pays.')],
       ['gm', T('Biên lợi nhuận gộp', 'Gross margin'), 'pct', '%', T('Ổn định qua chu kỳ cho thấy lợi thế cạnh tranh.', 'Stable through the cycle hints at an edge.')],
       ['icr', T('Khả năng trả lãi', 'Interest cover'), 'x', T('lần', '×'), T('> 5 lần an toàn · 2–5 theo dõi · < 2 rủi ro.', '> 5× safe · 2–5 watch · < 2 risky.')],
-      ['roe', 'ROE', 'pct', '%', T('> 15% tốt · 10–15% trung bình · < 10% yếu.', '> 15 % good · 10–15 % average · < 10 % weak.')],
-      ['roic', 'ROIC', 'pct', '%', T('Cao hơn chi phí vốn (~10–12%) là tạo giá trị.', 'Above the cost of capital (~10–12 %) creates value.')],
-      ['eq', T('Vốn chủ sở hữu', 'Equity'), 'm', T('Tỷ đồng', 'VND bn'), T('Tăng dần nhờ lợi nhuận giữ lại là tốt.', 'Growing from retained profit is good.')],
+      ['roe', 'ROE', 'pct', '%', T('Lợi nhuận / vốn chủ cuối năm. > 15% tốt · 10–15% trung bình · < 10% yếu.', 'Profit / closing equity. > 15 % good · 10–15 % average · < 10 % weak.')],
+      ['roic', 'ROIC', 'pct', '%', T('Lợi nhuận hoạt động sau thuế / (vốn chủ + vay) bình quân. Cao hơn chi phí vốn (~10–12%) là tạo giá trị.', 'After-tax operating profit / average (equity + borrowings). Above the cost of capital (~10–12 %) creates value.')],
+      ['eq', T('Vốn chủ sở hữu (gồm cổ đông thiểu số)', 'Equity (incl. minorities)'), 'm', T('Tỷ đồng', 'VND bn'), T('Tăng dần nhờ lợi nhuận giữ lại là tốt.', 'Growing from retained profit is good.')],
       ['sh', T('Số cổ phiếu lưu hành', 'Shares outstanding'), 'x', T('triệu', 'million'), T('Tăng nhanh nghĩa là bị pha loãng.', 'Fast growth means dilution.')],
-      ['de', T('Nợ / vốn chủ', 'Debt / equity'), 'x', T('lần', '×'), T('< 1 an toàn với đa số ngành (trừ ngân hàng).', '< 1 is safe for most sectors (not banks).')],
+      ['de', T('Nợ phải trả / vốn chủ (D/E)', 'Liabilities / equity (D/E)'), 'x', T('lần', '×'), T('Tổng nợ phải trả / vốn chủ. < 0,5 an toàn · 0,5–1 bình thường · > 2 rủi ro (trừ ngân hàng).', 'Total liabilities / equity. < 0.5 safe · 0.5–1 normal · > 2 risky (not banks).')],
       ['payout', T('Tỷ lệ chi trả cổ tức', 'Payout ratio'), 'pct', '%', T('30–70% cân bằng giữa chia và giữ lại.', '30–70 % balances paying and keeping.')],
       ['dy', T('Tỷ suất cổ tức', 'Dividend yield'), 'pct', '%', T('So với lãi tiết kiệm.', 'Compare with deposit rates.')],
       ['dso', T('Số ngày thu tiền', 'Days sales outstanding'), 'x', T('ngày', 'days'), T('Tăng dần là dấu hiệu khó thu tiền.', 'Rising means slower collection.')],
@@ -928,27 +940,31 @@
           var valHost = body.querySelector('[data-tval]');
           function paintVal() {
             if (!t.iv || !live.p) { valHost.innerHTML = valuationCard({ s: sym, n: t.n, p: live.p, iv: t.iv, noValReason: t.noValReason }, true); return; }
-            var d = t.dcfIn || {}, v = verdict(live.p, t.iv, L);
+            var d = t.dcfIn || {}, v = verdict(live.p, t.iv, L), rim = d.method === 'RIM';
             var bandTxt = { expensive: T('Trên giá trị nội tại', 'Above intrinsic value'), fair: T('Trong vùng định giá', 'Within the valuation range'), cheap: T('Dưới biên an toàn', 'Below the margin of safety') }[v.band];
+            var pc = function (x) { return x != null ? nf1.format(x * 100) + '%' : '—'; };
             var sh = d.shares || (d.base ? impliedShares({ base: d.base, g1: d.g1, r: d.r, gT: d.gT, iv: t.iv }, d.netcash) : null);
             var NAMES = { good: T('Tốt — tăng trưởng giữ nguyên', 'Good — growth held'), medium: T('Trung bình — tăng trưởng giảm 30%', 'Medium — growth −30 %'), bad: T('Xấu — tăng trưởng giảm 50%, chiết khấu cao hơn', 'Bad — growth −50 %, higher discount') };
-            valHost.innerHTML = '<div class="an-card an-val"><h3>' + T('Định giá (DCF 3 giai đoạn)', 'Valuation (3-stage DCF)') + '</h3>' +
+            valHost.innerHTML = '<div class="an-card an-val"><h3>' + (rim ? T('Định giá (RIM — thu nhập thặng dư)', 'Valuation (RIM — residual income)') : T('Định giá (DCF 3 giai đoạn)', 'Valuation (3-stage DCF)')) + '</h3>' +
+              (rim ? '<p class="an-mute" data-tmethod>' + T('Ngân hàng, chứng khoán, bảo hiểm: dòng tiền tự do không phản ánh hoạt động (tiền gửi, cho vay chạy qua dòng tiền kinh doanh), nên định giá theo giá trị sổ sách cộng phần lợi nhuận vượt chi phí vốn chủ.', 'Banks, brokers and insurers: free cash flow does not describe the business (deposits and loans run through operating cash flow), so the value is book value plus the profit earned above the cost of equity.') + '</p>' : '') +
               '<div class="an-tiles"><div><span>' + T('Giá hợp lý', 'Fair value') + '</span><b>' + f0(t.iv) + '</b></div><div><span>' + T('Giá mua an toàn (−30%)', 'Safe price (−30%)') + '</span><b>' + f0(v.ivSafe) + '</b></div><div><span>' + T('Giá thị trường', 'Market price') + '</span><b>' + f0(live.p) + '</b><em class="' + (v.margin > 0 ? 'up' : 'dn') + '">' + esc(v.badge) + '</em></div></div>' +
               '<div class="an-verdict an-v-' + v.band + '" data-tverdict>' + T('Giá thị trường ', 'Market price ') + f0(live.p) + (live.p > t.iv ? ' > ' : ' ≤ ') + T('giá trị nội tại ', 'intrinsic value ') + f0(t.iv) + ' → <b>' + bandTxt + '</b><small>' + T('Quan sát dữ liệu, không phải khuyến nghị giao dịch.', 'A data observation, not a trading recommendation.') + '</small></div>' +
-              (d.base && sh ? '<h4>' + T('Kịch bản — độ nhạy theo tăng trưởng', 'Scenarios — growth sensitivity') + '</h4><div class="an-scen" data-tscen>' + vnScenarios(d).map(function (sc) {
+              (!rim && d.base && sh ? '<h4>' + T('Kịch bản — độ nhạy theo tăng trưởng', 'Scenarios — growth sensitivity') + '</h4><div class="an-scen" data-tscen>' + vnScenarios(d).map(function (sc) {
                 var siv = scenarioIvR({ base: d.base, g1: d.g1, r: d.r, gT: d.gT, iv: t.iv }, d.netcash, sc[1], sc[2], sh), dv = (siv - live.p) / live.p * 100;
                 return '<div class="an-card"><span>' + NAMES[sc[0]] + ' · g ' + nf1.format(sc[1] * 100) + '%</span><b>' + f0(siv) + '</b><em class="' + (dv >= 0 ? 'up' : 'dn') + '">' + sgn1(dv) + '% ' + T('so với giá', 'vs price') + '</em></div>';
               }).join('') + '</div>' : '') +
-              '<ul class="an-params"><li>' + T('Cơ sở', 'Base') + ': ' + (d.base ? f0(d.base) + T(' tỷ', ' bn') + ' (' + esc(d.method || T('FCF bình quân 5 năm', '5-year average FCF')) + ')' : '—') + '</li><li>g1: ' + (d.g1 != null ? nf1.format(d.g1 * 100) + '%' : '—') + '</li><li>gT: ' + (d.gT != null ? nf1.format(d.gT * 100) + '%' : '—') + '</li><li>' + T('Lãi suất chiết khấu (theo ngành)', 'Discount rate (by industry)') + ': ' + (d.r != null ? nf1.format(d.r * 100) + '%' : '—') + '</li><li>' + T('Số cổ phiếu (từ vốn điều lệ)', 'Shares (from charter capital)') + ': ' + (sh ? f0(sh * 1000) + T(' triệu', ' million') : '—') + '</li><li>' + T('Tiền mặt ròng (chỉ cộng khi dương)', 'Net cash (added only when positive)') + ': ' + (d.netcash != null ? f0(d.netcash) : '—') + '</li><li>' + T('Biên an toàn', 'Margin of safety') + ': 30%</li></ul></div>';
+              (rim ? '<ul class="an-params" data-trim><li>' + T('Giá trị sổ sách mỗi cổ phiếu (BVPS, báo cáo gần nhất)', 'Book value per share (BVPS, latest report)') + ': ' + f0(d.b0) + '</li><li>' + T('ROE giai đoạn đầu (bình quân 3 năm)', 'Initial ROE (3-year average)') + ': ' + pc(d.roe1) + '</li><li>' + T('ROE dài hạn', 'Long-run ROE') + ': ' + pc(d.roeL) + '</li><li>' + T('Lãi suất kỳ vọng (chi phí vốn chủ)', 'Cost of equity') + ': ' + pc(d.ke) + '</li><li>' + T('Tăng trưởng dài hạn', 'Long-run growth') + ': ' + pc(d.g) + '</li><li>' + T('Tỷ lệ trả cổ tức tiền mặt (bình quân 5 năm)', 'Cash payout ratio (5-year average)') + ': ' + pc(d.payout) + '</li><li>' + T('Biên an toàn', 'Margin of safety') + ': 30%</li></ul></div>' :
+              '<ul class="an-params"><li>' + T('Cơ sở', 'Base') + ': ' + (d.base ? f0(d.base) + T(' tỷ', ' bn') + ' (' + esc(d.method || T('FCF bình quân 5 năm', '5-year average FCF')) + ')' : '—') + '</li><li>g1: ' + (d.g1 != null ? nf1.format(d.g1 * 100) + '%' : '—') + '</li><li>gT: ' + (d.gT != null ? nf1.format(d.gT * 100) + '%' : '—') + '</li><li>' + T('Lãi suất chiết khấu (theo ngành)', 'Discount rate (by industry)') + ': ' + (d.r != null ? nf1.format(d.r * 100) + '%' : '—') + '</li><li>' + T('Số cổ phiếu (từ vốn điều lệ)', 'Shares (from charter capital)') + ': ' + (sh ? f0(sh * 1000) + T(' triệu', ' million') : '—') + '</li><li>' + T('Tiền mặt ròng (chỉ cộng khi dương)', 'Net cash (added only when positive)') + ': ' + (d.netcash != null ? f0(d.netcash) : '—') + '</li><li>' + T('Biên an toàn', 'Margin of safety') + ': 30%</li></ul></div>');
           }
           paintVal();
           // HUB-50 ratios for the last 4 fiscal years (scrolls horizontally on mobile)
           var rt = t.ratios, rh = body.querySelector('[data-tratios]');
           if (rt && rt.years && rt.rows && rt.rows.length) {
-            var RN = {}; VN_CHARTS.forEach(function (c) { RN[c[0]] = c[1]; }); RN.pe = 'P/E'; RN.pb = 'P/B'; RN.ps = 'P/S'; RN.ev = 'EV/EBITDA'; RN.nm = T('Biên LN ròng', 'Net margin'); RN.roa = 'ROA';
+            var RN = {}; VN_CHARTS.forEach(function (c) { RN[c[0]] = c[1]; }); RN.pe = 'P/E'; RN.pb = 'P/B'; RN.ps = 'P/S'; RN.ev = 'EV/EBITDA'; RN.nm = T('Biên LN ròng', 'Net margin'); RN.roa = T('ROA (tài sản bình quân)', 'ROA (average assets)');
+            RN.roe = T('ROE (vốn chủ bình quân)', 'ROE (average equity)'); RN.eps = T('EPS 4 quý (VND)', 'EPS, 4 quarters (VND)'); RN.bvps = T('Giá trị sổ sách / CP (VND)', 'Book value per share (VND)'); RN.dy = T('Tỷ suất cổ tức (%)', 'Dividend yield (%)'); RN.de = T('Nợ phải trả / Vốn chủ', 'Liabilities / equity');
             var yrs = rt.years.slice(-4);
-            rh.innerHTML = '<h2 class="an-h2b">' + T('Chỉ số tài chính', 'Key ratios') + '</h2><div class="an-twrap"><table class="an-t an-rt" data-rt><thead><tr><th>' + T('Chỉ số', 'Ratio') + '</th>' + yrs.map(function (y) { return '<th class="r">' + esc(y) + '</th>'; }).join('') + '</tr></thead><tbody>' +
-              rt.rows.map(function (r) { return '<tr><td>' + esc(RN[r[0]] || r[0]) + '</td>' + r.slice(1).slice(-4).map(function (v) { return '<td class="r">' + f2(num(v)) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
+            rh.innerHTML = '<h2 class="an-h2b">' + T('Chỉ số tài chính (4 năm gần nhất)', 'Key ratios (last 4 fiscal years)') + '</h2><p class="an-mute">' + T('P/E, P/B theo giá đóng cửa cuối năm; ROE, ROA theo vốn và tài sản bình quân đầu–cuối năm.', 'P/E and P/B at the year-end close; ROE and ROA on average opening/closing equity and assets.') + '</p><div class="an-twrap"><table class="an-t an-rt" data-rt><thead><tr><th>' + T('Chỉ số', 'Ratio') + '</th>' + yrs.map(function (y) { return '<th class="r">' + esc(y) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+              rt.rows.map(function (r) { var fm = r[0] === 'eps' || r[0] === 'bvps' ? f0 : f2; return '<tr><td>' + esc(RN[r[0]] || r[0]) + '</td>' + r.slice(1).slice(-4).map(function (v) { return '<td class="r">' + fm(num(v)) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
           } else rh.remove();
           // HUB-48 5-year technical chart: hidden on 404, error or < 30 bars
           getJson(DATA + 'vn-ohlc/' + encodeURIComponent(sym) + '.json').then(function (j) {
@@ -1273,7 +1289,9 @@
       var bandTxt = { expensive: T('Trên giá trị nội tại', 'Above intrinsic value'), fair: T('Trong vùng định giá', 'Within the valuation range'), cheap: T('Dưới biên an toàn', 'Below the margin of safety') }[v.band];
       var sched = d.base ? dcfSchedule(d.base, d.g1, d.r, d.gT) : [];
       var maxCf = Math.max.apply(null, sched.map(function (x) { return x.cf; }).concat([1]));
+      var npat = /^NPAT/.test(d.method || ''), mLbl = npat ? T('Lợi nhuận sau thuế bình quân 3 năm', '3-year average net income') : T('Dòng tiền tự do (FCF) bình quân 3 năm', '3-year average free cash flow');
       return (noHead ? '' : '<h2>' + esc(r.s) + ' <span class="an-mute">— ' + esc(r.n) + '</span></h2>') + '<section class="an-card an-val"><h3>' + T('Định giá (DCF 3 giai đoạn)', 'Valuation (3-stage DCF)') + '</h3>' +
+        '<p class="an-mute" data-umethod>' + (npat ? T('Chiết khấu lợi nhuận sau thuế: dòng tiền tự do 3 năm qua không ổn định (có năm âm hoặc thấp hơn một nửa lợi nhuận), hoặc là ngân hàng / bảo hiểm.', 'Discounting net income: free cash flow over the last 3 years was unreliable (a negative year or below half of net income), or the company is a bank / insurer.') : T('Chiết khấu dòng tiền tự do. Tăng trưởng giai đoạn đầu = bình quân CAGR 3 năm của doanh thu và lợi nhuận, có trần theo ngành.', 'Discounting free cash flow. Early growth = average of the 3-year revenue and net income CAGR, capped by sector.')) + '</p>' +
         '<div class="an-tiles"><div><span>' + T('Giá hợp lý', 'Fair value') + '</span><b>' + f2(iv) + '</b></div><div><span>' + T('Giá mua an toàn (−30%)', 'Safe price (−30%)') + '</span><b>' + f2(v.ivSafe) + '</b></div><div><span>' + T('Giá thị trường', 'Market price') + '</span><b>' + f2(price) + '</b><em class="' + (v.margin > 0 ? 'up' : 'dn') + '">' + esc(v.badge) + '</em></div></div>' +
         '<div class="an-verdict an-v-' + v.band + '">' + T('Giá thị trường ', 'Market price ') + f2(price) + (price > iv ? ' > ' : ' ≤ ') + T('giá trị nội tại ', 'intrinsic value ') + f2(iv) + ' → <b>' + bandTxt + '</b><small>' + T('Quan sát dữ liệu, không phải khuyến nghị giao dịch.', 'A data observation, not a trading recommendation.') + '</small></div>' +
         (v.warn ? '<p class="an-warn">' + (v.warn === 'iv-abnormally-high' ? T('Giá hợp lý cao bất thường — kiểm tra lại giả định.', 'Fair value is abnormally high — check the assumptions.') : T('Giá gấp nhiều lần giá hợp lý.', 'The price is many times the fair value.')) + '</p>' : '') +
@@ -1285,7 +1303,7 @@
           var w = 14, x0 = 10 + i * 39, h1 = x.cf / maxCf * 110, h2 = x.pv / maxCf * 110;
           return '<rect x="' + x0 + '" y="' + (120 - h1) + '" width="' + w + '" height="' + h1 + '" class="an-ph' + x.phase + '"/><rect x="' + (x0 + w + 2) + '" y="' + (120 - h2) + '" width="' + w + '" height="' + h2 + '" class="an-ppv"/><text x="' + (x0 + w) + '" y="134" text-anchor="middle">' + x.t + '</text>';
         }).join('') + '</svg>' : '') +
-        '<ul class="an-params"><li>' + T('Cơ sở', 'Base') + ': ' + (d.base ? f0(d.base / 1e6) + ' M (' + esc(d.method || 'FCF') + ')' : '—') + '</li><li>g1: ' + (d.g1 != null ? nf1.format(d.g1 * 100) + '%' : '—') + '</li><li>gT: ' + (d.gT != null ? nf1.format(d.gT * 100) + '%' : '—') + '</li><li>' + T('Lãi suất chiết khấu', 'Discount rate') + ': ' + (d.r != null ? nf1.format(d.r * 100) + '%' : '—') + '</li><li>' + T('Số cổ phiếu', 'Shares') + ': ' + (sh ? f0(sh) : '—') + '</li><li>' + T('Tiền mặt ròng (chỉ cộng khi dương)', 'Net cash (added only when positive)') + ': ' + (d.netcash != null ? fmtUsdC(d.netcash) : '—') + '</li><li>' + T('Biên an toàn', 'Margin of safety') + ': 30%</li></ul>' +
+        '<ul class="an-params"><li>' + T('Cơ sở', 'Base') + ': ' + (d.base ? fmtUsdC(d.base) + ' USD (' + mLbl + ')' : '—') + '</li><li>g1: ' + (d.g1 != null ? nf1.format(d.g1 * 100) + '%' : '—') + '</li><li>gT: ' + (d.gT != null ? nf1.format(d.gT * 100) + '%' : '—') + '</li><li>' + T('Lãi suất chiết khấu (theo ngành)', 'Discount rate (by sector)') + ': ' + (d.r != null ? nf1.format(d.r * 100) + '%' : '—') + '</li><li>' + T('Số cổ phiếu', 'Shares') + ': ' + (sh ? fmtUsdC(sh) : '—') + '</li><li>' + T('Tiền mặt ròng (chỉ cộng khi dương)', 'Net cash (added only when positive)') + ': ' + (d.netcash != null ? fmtUsdC(d.netcash) : '—') + '</li><li>' + T('Biên an toàn', 'Margin of safety') + ': 30%</li></ul>' +
         '<p class="an-hint">' + T('Chỉ để tham khảo.', 'Reference only.') + '</p></section>';
     }
 

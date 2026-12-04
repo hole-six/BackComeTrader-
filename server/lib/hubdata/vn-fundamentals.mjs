@@ -137,7 +137,7 @@ async function vnd(ctx, path, opts = {}) {
 // key -> candidates [modelType, itemCode] (first non-null wins). Money in VND upstream, stored in tỷ (÷ 1e9).
 const NF = {
   rev: [[2, 21001]], cogs: [[2, 22100]], gp: [[2, 23100]], pretax: [[2, 23800]], intExp: [[2, 22510]], tax: [[2, 22070]],
-  np: [[2, 23000], [2, 23003]], da: [[3, 22230]], ocf: [[3, 32000]], capex: [[3, 32100]], div: [[3, 33600]],
+  np: [[2, 23000], [2, 23003]], npAll: [[2, 23003]], epsR: [[2, 23001]], da: [[3, 22230]], ocf: [[3, 32000]], capex: [[3, 32100]], div: [[3, 33600]],
   cash: [[1, 11100]], stInv: [[1, 11200]], recv: [[1, 11310]], inv: [[1, 11400]], ca: [[1, 11000]], cl: [[1, 13100]],
   ta: [[1, 12700]], eqTot: [[1, 14000]], nci: [[1, 14240]], cap: [[1, 14148], [1, 14110]], debtS: [[1, 13110]], debtL: [[1, 13340]],
 };
@@ -151,26 +151,28 @@ export const FORMS = {
   NON_FINANCE: { models: [1, 2, 3], map: NF },
   // 421701 total operating income · 23800 · 22070 · 23000 · 32000 · 32100 · 33600 · 12700 · 14000 · 14240 · 14110
   BANK: { models: [101, 102, 103], fin: true, map: {
-    rev: [[102, 421701]], pretax: [[102, 23800]], tax: [[102, 22070]], np: [[102, 23000], [102, 23003]],
+    rev: [[102, 421701]], pretax: [[102, 23800]], tax: [[102, 22070]], np: [[102, 23000], [102, 23003]], npAll: [[102, 23003]], epsR: [[102, 23001]], nii: [[102, 421900]],
     ocf: [[103, 32000]], capex: [[103, 32100]], div: [[103, 33600]], ta: [[101, 12700]], eqTot: [[101, 14000]],
     nci: [[101, 14240]], cap: [[101, 14110]],
   } },
   // 21001 operating revenue · 22509 interest expense · 610006 purchases of fixed assets · rest as NON_FINANCE
   SECURITIES: { models: [89, 90, 91], fin: true, map: {
-    rev: [[90, 21001]], pretax: [[90, 23800]], intExp: [[90, 22509]], tax: [[90, 22070]], np: [[90, 23000], [90, 23003]],
+    rev: [[90, 21001]], pretax: [[90, 23800]], intExp: [[90, 22509]], tax: [[90, 22070]], np: [[90, 23000], [90, 23003]], npAll: [[90, 23003]], epsR: [[90, 23001]],
     da: [[91, 22230]], ocf: [[91, 32000]], capex: [[91, 610006]], div: [[91, 33600]], cash: [[89, 11100]], ca: [[89, 11000]],
     cl: [[89, 13100]], ta: [[89, 12700]], eqTot: [[89, 14000]], nci: [[89, 14240]], cap: [[89, 14110]],
     debtS: [[89, 13110]], debtL: [[89, 13340]],
   } },
   // 21001 net revenue · 600118 purchases of fixed assets · 600142 dividends paid · 13111 short-term loans · rest as above
   INSURANCE: { models: [411, 412, 413], fin: true, map: {
-    rev: [[412, 21001]], pretax: [[412, 23800]], tax: [[412, 22070]], np: [[412, 23000], [412, 23003]], da: [[413, 22230]],
+    rev: [[412, 21001]], pretax: [[412, 23800]], tax: [[412, 22070]], np: [[412, 23000], [412, 23003]], npAll: [[412, 23003]], epsR: [[412, 23001]], da: [[413, 22230]],
     ocf: [[413, 32000]], capex: [[413, 600118]], div: [[413, 600142], [413, 33600]], cash: [[411, 11100]], stInv: [[411, 11200]],
     recv: [[411, 11310]], ca: [[411, 11000]], cl: [[411, 13100]], ta: [[411, 12700]], eqTot: [[411, 14000]], nci: [[411, 14240]],
     cap: [[411, 14110]], debtS: [[411, 13111], [411, 13110]], debtL: [[411, 13340]],
   } },
 };
-const FLOW_KEYS = new Set(['rev', 'cogs', 'gp', 'pretax', 'intExp', 'tax', 'np', 'da', 'ocf', 'capex', 'div']);
+const FLOW_KEYS = new Set(['rev', 'cogs', 'gp', 'pretax', 'intExp', 'tax', 'np', 'npAll', 'nii', 'da', 'ocf', 'capex', 'div']);
+/** Bump when the extracted keys change: cached symbols of an older version are re-fetched first (≤ 400 per run). */
+export const EXTRACT_V = 2;
 export const MODELS = [...new Set(Object.values(FORMS).flatMap((f) => f.models))].sort((a, b) => a - b);
 export const ITEMS = [...new Set(Object.values(FORMS).flatMap((f) => Object.values(f.map).flat().map((c) => c[1])))].sort((a, b) => a - b);
 const FORM_OF_MODEL = new Map(Object.entries(FORMS).flatMap(([k, f]) => f.models.map((m) => [m, k])));
@@ -212,7 +214,7 @@ export function extractStatements(rows) {
     for (const [k, cands] of Object.entries(map)) {
       let v = null;
       for (const [m, it] of cands) { const x = val.get(`${rt}|${date}|${m}|${it}`); if (isNum(x)) { v = x; break; } }
-      o[k] = v == null ? null : rnd(ty(v), 4);
+      o[k] = v == null ? null : k === 'epsR' ? rnd(v, 0) : rnd(ty(v), 4);
     }
     return o;
   };
@@ -327,6 +329,7 @@ export function industryParams(icb2) {
  */
 export function valuation(f, shares, icb2) {
   const fin = !!FORMS[f.form]?.fin, n = f.fy.years.length;
+  if (fin) return rimValuation(f, shares);
   const last5 = (k) => { const out = []; for (let i = Math.max(0, n - 5); i < n; i++) out.push(k === 'fcf' ? fcfOf(at(f.fy.v, i)) : f.fy.v[k][i]); return out; };
   const meanOf = (arr) => { const v = arr.filter(isNum); return v.length >= 3 ? { m: v.reduce((s, x) => s + x, 0) / v.length, n: v.length } : null; };
   let base = null, method = null;
@@ -345,6 +348,86 @@ export function valuation(f, shares, icb2) {
   return { dcfIn, iv, noValReason: null };
 }
 
+/**
+ * Last-fiscal-year ratios on the reference hub's convention (GAP-analysis-2026-12-04.md "numbers"): what a VN screener
+ * row and the ratios table show. i = FY index, ye = that year-end close (thousands of VND) or null.
+ *   shares      FY-end charter capital / 10 000 VND;   epsAvg = parent NPAT / average of the share counts at the previous
+ *               FY end and the FY's quarter ends (bonus shares issued during the year weigh in like a 4-quarter EPS)
+ *   pe          year-end close / epsAvg               pb  year-end close / BVPS, BVPS = total equity (incl. minorities) / shares
+ *   roe, roa    parent NPAT / average parent equity, / average total assets (opening + closing)
+ *   nm          total NPAT (incl. minorities) / revenue    de  total liabilities (assets − equity) / total equity
+ *   roic        EBIT × (1 − tax rate) / average (total equity + borrowings)      dy  cash dividends paid / year-end cap
+ *   ev          (year-end cap + borrowings − cash) / EBITDA      ps  year-end cap / revenue
+ */
+export function fyRatios(f, i, ye) {
+  if (i < 0 || i >= f.fy.years.length) return null;
+  const fin = !!FORMS[f.form]?.fin, bank = f.form === 'BANK';
+  const o = at(f.fy.v, i), p = i > 0 ? at(f.fy.v, i - 1) : {};
+  const sh = isNum(o.cap) && o.cap > 0 ? o.cap * 1e5 : null; // shares
+  const end = f.fy.ends[i], start = i > 0 ? f.fy.ends[i - 1] : null;
+  const caps = [];
+  if (isNum(p.cap) && p.cap > 0) caps.push(p.cap);
+  f.q.ends.forEach((d, k) => { const c = f.q.v.cap && f.q.v.cap[k]; if (start && d > start && d <= end && isNum(c) && c > 0) caps.push(c); });
+  if (!caps.length && sh) caps.push(o.cap);
+  const shAvg = caps.length ? caps.reduce((s, x) => s + x, 0) / caps.length * 1e5 : null;
+  const px = isNum(ye) && ye > 0 ? ye * 1000 : null; // VND
+  const mc = px && sh ? px * sh / 1e9 : null; // tỷ
+  const eps = isNum(o.np) && shAvg ? o.np * 1e9 / shAvg : null;
+  const bvps = isNum(o.eqTot) && o.eqTot > 0 && sh ? o.eqTot * 1e9 / sh : null;
+  const eqA = avg2(eqOf(o), i > 0 ? eqOf(p) : null), taA = avg2(o.ta, i > 0 ? p.ta : null);
+  const debt = debtOf(o), ebit = ebitOf(o);
+  const ebitda = !fin && isNum(ebit) && isNum(o.da) ? ebit + o.da : null;
+  const icA = avg2(add0(o.eqTot, debt), i > 0 ? add0(p.eqTot, debtOf(p)) : null);
+  const npAll = isNum(o.npAll) ? o.npAll : o.np;
+  return {
+    year: f.fy.years[i], sh, mc, eps, bvps,
+    pe: px && eps > 0 ? px / eps : null, pb: px && bvps > 0 ? px / bvps : null, ps: mc && o.rev > 0 ? mc / o.rev : null,
+    ev: mc && ebitda > 0 ? (mc + (debt || 0) - (o.cash || 0)) / ebitda : null,
+    roe: isNum(o.np) && eqA > 0 ? o.np / eqA * 100 : null, roa: isNum(o.np) && taA > 0 ? o.np / taA * 100 : null,
+    nm: isNum(npAll) && (bank && o.nii > 0 ? o.nii : o.rev) > 0 ? npAll / (bank && o.nii > 0 ? o.nii : o.rev) * 100 : null, // banks: / net interest income
+    gm: fin || pos(o.gp, o.rev) == null ? null : o.gp / o.rev * 100,
+    de: isNum(o.ta) && o.eqTot > 0 ? (o.ta - o.eqTot) / o.eqTot : null,
+    roic: !fin && isNum(ebit) && icA > 0 ? ebit * (1 - taxRate(o)) / icA * 100 : null,
+    dy: isNum(o.div) && mc > 0 ? Math.abs(o.div) / mc * 100 : null,
+    cr: bank ? null : pos(o.ca, o.cl), icr: fin ? null : isNum(o.intExp) && o.intExp > 0 && isNum(ebit) ? ebit / o.intExp : null,
+  };
+}
+
+// ---------------- residual income model (banks, securities firms, insurers) ----------------
+// Same structure as the reference hub's financial-company valuation (observed parameters for VCB / ACB, 2026-12-04):
+// book value per share B0 (newest balance sheet), ROE_1 held 5 years, fading linearly to the long-run ROE over years
+// 6–10, cost of equity ke, long-run growth g, book value growing by ROE × (1 − payout); terminal value of the year-10
+// residual income as a growing perpetuity. Value = B0 + Σ PV(residual income) + PV(terminal).
+export const RIM = { roeL: 0.15, ke: 0.103, g: 0.035, roeMax: 0.3 };
+export function rimValue(d) {
+  let B = d.b0, v = d.b0;
+  for (let t = 1; t <= 10; t++) {
+    const roe = t <= 5 ? d.roe1 : d.roe1 + (d.roeL - d.roe1) * (t - 5) / 5;
+    v += (roe - d.ke) * B / Math.pow(1 + d.ke, t);
+    B *= 1 + roe * (1 - d.payout);
+  }
+  return v + (d.roeL - d.ke) * B / (d.ke - d.g) / Math.pow(1 + d.ke, 10);
+}
+
+/** RIM inputs + value for a financial company: {dcfIn: {method: 'RIM', …}, iv, noValReason}. */
+export function rimValuation(f, shares) {
+  const n = f.fy.years.length;
+  if (n < 3) return { dcfIn: null, iv: null, noValReason: 'Chưa đủ 3 năm báo cáo tài chính.' };
+  if (!(shares > 0)) return { dcfIn: null, iv: null, noValReason: 'Thiếu số cổ phiếu lưu hành.' };
+  const eq = eqOf(current(f).bal);
+  if (!(eq > 0)) return { dcfIn: null, iv: null, noValReason: 'Vốn chủ sở hữu không dương: không định giá RIM.' };
+  const roes = [], pays = [];
+  for (let i = Math.max(1, n - 3); i < n; i++) { const r = fyRatios(f, i, null); if (r && isNum(r.roe)) roes.push(r.roe / 100); }
+  for (let i = Math.max(0, n - 5); i < n; i++) { const o = at(f.fy.v, i); if (isNum(o.div) && o.np > 0) pays.push(Math.min(0.9, Math.abs(o.div) / o.np)); else if (o.np > 0) pays.push(0); }
+  if (!roes.length) return { dcfIn: null, iv: null, noValReason: 'Thiếu ROE lịch sử: không định giá RIM.' };
+  const roe1 = rnd(Math.min(RIM.roeMax, roes.reduce((s, x) => s + x, 0) / roes.length), 4);
+  const payout = rnd(pays.length ? pays.reduce((s, x) => s + x, 0) / pays.length : 0, 4);
+  const d = { method: 'RIM', b0: Math.round(eq * 1e9 / shares), roe1, roeL: RIM.roeL, ke: RIM.ke, g: RIM.g, payout, shares: rnd(shares / 1e9, 6) };
+  const iv = rimValue(d);
+  if (!(iv > 0) || !Number.isFinite(iv)) return { dcfIn: null, iv: null, noValReason: 'Giá trị RIM không dương.' };
+  return { dcfIn: d, iv, noValReason: null };
+}
+
 /** Year-end close (thousands) for each FY from the cached bulk closes. */
 const yeClose = (yearEnds, sym, year) => { const y = yearEnds && yearEnds[year]; const v = y && y.prices && y.prices[sym]; return isNum(v) && v > 0 ? v : null; };
 
@@ -352,36 +435,35 @@ const yeClose = (yearEnds, sym, year) => { const y = yearEnds && yearEnds[year];
 function yearMetrics(f, i, ye) {
   const fin = !!FORMS[f.form]?.fin, bank = f.form === 'BANK';
   const o = at(f.fy.v, i), p = i > 0 ? at(f.fy.v, i - 1) : {};
-  const eq = eqOf(o), eqP = i > 0 ? eqOf(p) : null, debt = debtOf(o), fcf = fcfOf(o), ebit = ebitOf(o);
+  const eq = eqOf(o), fcf = fcfOf(o), ebit = ebitOf(o);
   const shM = isNum(o.cap) && o.cap > 0 ? o.cap * 0.1 : null; // million shares = charter capital (tỷ) × 1e9 / 10 000 / 1e6
   const mc = isNum(ye) && isNum(o.cap) && o.cap > 0 ? ye * o.cap * 0.1 : null; // close (thousands) × 1000 × cap×1e5 / 1e9
-  const ebitda = !fin && isNum(ebit) && isNum(o.da) ? ebit + o.da : null;
+  const R = fyRatios(f, i, ye) || {};
   const m = {
-    rev: o.rev, np: o.np, eps: isNum(o.np) && shM ? o.np / o.cap * 1e4 : null, fcf: fin ? null : fcf, mc,
+    rev: o.rev, np: o.np, eps: isNum(o.epsR) && o.epsR !== 0 ? o.epsR : isNum(o.np) && shM ? o.np / o.cap * 1e4 : null, fcf: fin ? null : fcf, mc,
     gm: fin || pos(o.gp, o.rev) == null ? null : o.gp / o.rev * 100,
     icr: fin ? null : isNum(o.intExp) && o.intExp > 0 && isNum(ebit) ? ebit / o.intExp : null,
-    roe: isNum(o.np) && avg2(eq, eqP) > 0 ? o.np / avg2(eq, eqP) * 100 : null,
-    roic: null, eq, sh: shM,
-    de: bank ? null : eq > 0 && debt != null ? debt / eq : null,
+    // chart convention (reference 15-year grid): ROE on closing total equity, equity incl. minorities, D/E = liabilities / equity
+    roe: isNum(o.np) && o.eqTot > 0 ? o.np / o.eqTot * 100 : null,
+    roic: R.roic ?? null, eq: isNum(o.eqTot) ? o.eqTot : eq, sh: shM,
+    de: R.de ?? null,
     payout: isNum(o.div) && isNum(o.np) && o.np > 0 ? Math.abs(o.div) / o.np * 100 : null,
     dy: isNum(o.div) && mc > 0 ? Math.abs(o.div) / mc * 100 : null,
     dso: fin ? null : isNum(o.recv) && o.rev > 0 ? o.recv / o.rev * 365 : null,
     dio: fin ? null : isNum(o.inv) && isNum(o.cogs) && Math.abs(o.cogs) > 0 ? o.inv / Math.abs(o.cogs) * 365 : null,
     cr: bank ? null : pos(o.ca, o.cl),
     at: fin ? null : pos(o.rev, avg2(o.ta, i > 0 ? p.ta : null)),
-    // ratios-table extras
-    pe: isNum(mc) && o.np > 0 ? mc / o.np : null, pb: isNum(mc) && eq > 0 ? mc / eq : null, ps: isNum(mc) && o.rev > 0 ? mc / o.rev : null,
-    ev: isNum(mc) && ebitda > 0 ? (mc + (debt || 0) - (o.cash || 0) - (o.stInv || 0)) / ebitda : null,
-    roa: isNum(o.np) && avg2(o.ta, i > 0 ? p.ta : null) > 0 ? o.np / avg2(o.ta, i > 0 ? p.ta : null) * 100 : null,
-    nm: isNum(o.np) && o.rev > 0 ? o.np / o.rev * 100 : null,
+    // ratios table (fyRatios: the screener's last-FY convention, per year)
+    pe: R.pe ?? null, pb: R.pb ?? null, ps: R.ps ?? null, ev: fin ? null : R.ev ?? null, roeA: R.roe ?? null, roa: R.roa ?? null,
+    nm: R.nm ?? null, epsA: R.eps ?? null, bvps: R.bvps ?? null, dyA: R.dy ?? null, deA: R.de ?? null,
   };
-  if (!fin && isNum(ebit)) { const ic = add0(o.eqTot, debt) != null ? add0(o.eqTot, debt) - (o.cash || 0) : null; if (ic > 0) m.roic = ebit * (1 - taxRate(o)) / ic * 100; }
   return m;
 }
 
 const SERIES_KEYS = ['rev', 'np', 'eps', 'fcf', 'mc', 'gm', 'icr', 'roe', 'roic', 'eq', 'sh', 'de', 'payout', 'dy', 'dso', 'dio', 'cr', 'at'];
 const SERIES_DP = { rev: 1, np: 1, eps: 0, fcf: 1, mc: 1, gm: 2, icr: 2, roe: 2, roic: 2, eq: 1, sh: 2, de: 2, payout: 2, dy: 2, dso: 1, dio: 1, cr: 2, at: 2 };
-const RATIO_ROWS = ['pe', 'pb', 'ps', 'ev', 'roe', 'roa', 'roic', 'nm', 'gm', 'de', 'cr', 'icr'];
+// ratios table rows: [key in the page file, key in yearMetrics]
+const RATIO_ROWS = [['pe', 'pe'], ['pb', 'pb'], ['roe', 'roeA'], ['roa', 'roa'], ['eps', 'epsA'], ['bvps', 'bvps'], ['dy', 'dyA'], ['ev', 'ev'], ['gm', 'gm'], ['nm', 'nm'], ['ps', 'ps'], ['roic', 'roic'], ['de', 'deA'], ['cr', 'cr'], ['icr', 'icr']];
 
 /** Partial current year: YTD flows of the quarters after a December FY, newest balance sheet, today's mc. */
 function partialYear(f, pNow, sharesCur) {
@@ -438,29 +520,24 @@ export function deriveRow(f, meta, px, extra = {}) {
   if (years3 < 3 || !px || !(px.p > 0)) return null;
   const fin = !!FORMS[f.form]?.fin, bank = f.form === 'BANK';
   const st = (meta.stocks || {})[sym] || {}, ind = (meta.ind || {})[sym] || {};
-  const { flows: L, bal: B } = current(f);
+  const { bal: B } = current(f);
   const shares = sharesNow(f, B);
   const mc = shares ? px.p * shares / 1e9 : null;
-  const eq = eqOf(B), debt = debtOf(B), ebit = ebitOf(L);
-  const ebitda = !fin && isNum(ebit) && isNum(L.da) ? ebit + L.da : null;
-  let roic = null;
-  if (!fin && isNum(ebit)) { const ic = add0(B.eqTot, debt) != null ? add0(B.eqTot, debt) - (B.cash || 0) : null; if (ic > 0) roic = ebit * (1 - taxRate(L)) / ic * 100; }
-  let yd = 0;
-  for (let i = n - 1; i >= 0; i--) if (paidDividend(at(f.fy.v, i))) yd++; else break;
+  // ratio columns: last fiscal year on the reference's convention (fyRatios); without a year-end close, today's price
+  const yeK = yeClose(extra.yearEnds, sym, f.fy.years[n - 1]) ?? px.p / 1000;
+  const R = fyRatios(f, n - 1, yeK) || {};
+  // dividend years: fiscal years with any dividend paid in cash (cash-flow statement), over the whole history on file
+  const yd = (f.fy.v.div || []).filter((x) => isNum(x) && x !== 0).length;
   const lastFcf = n ? fcfOf(at(f.fy.v, n - 1)) : null;
   const val = valuation(f, shares, ind.l2);
   return {
     s: sym, n: st.n || '', ex: st.ex || px.ex || '', ind: ind.l3 || '', moat: null,
     p: px.p, iv: val.iv, mc: rnd(mc, 1),
-    pe: rnd(isNum(mc) && L.np > 0 ? mc / L.np : null, 2), pb: rnd(isNum(mc) && eq > 0 ? mc / eq : null, 2),
-    ps: rnd(isNum(mc) && L.rev > 0 ? mc / L.rev : null, 2),
-    ev: rnd(isNum(mc) && ebitda > 0 ? (mc + (debt || 0) - (B.cash || 0) - (B.stInv || 0)) / ebitda : null, 2),
-    roe: rnd(isNum(L.np) && eq > 0 ? L.np / eq * 100 : null, 2), roic: rnd(roic, 2),
-    roa: rnd(isNum(L.np) && B.ta > 0 ? L.np / B.ta * 100 : null, 2), nm: rnd(isNum(L.np) && L.rev > 0 ? L.np / L.rev * 100 : null, 2),
-    dy: rnd(isNum(L.div) && mc > 0 ? Math.abs(L.div) / mc * 100 : null, 2), yd,
+    pe: rnd(R.pe, 2), pb: rnd(R.pb, 2), ps: rnd(R.ps, 2), ev: rnd(fin ? null : R.ev, 2),
+    roe: rnd(R.roe, 2), roic: rnd(fin ? null : R.roic, 2), roa: rnd(R.roa, 2), nm: rnd(R.nm, 2), dy: rnd(R.dy, 2), yd,
     vol: isNum(extra.vol10) ? Math.round(extra.vol10) : isNum(f.mkt && f.mkt.vol10) ? Math.round(f.mkt.vol10) : isNum(px.vol) ? px.vol : null,
-    de: rnd(bank ? null : eq > 0 && debt != null ? debt / eq : null, 2),
-    rg: rnd(cagrN(f.fy.v.rev, 5), 2), pg: rnd(cagrN(f.fy.v.np, 5), 2),
+    de: rnd(R.de, 2),
+    rg: rnd(cagrN(bank && (f.fy.v.nii || []).some(isNum) ? f.fy.v.nii : f.fy.v.rev, 5), 2), pg: rnd(cagrN(f.fy.v.np, 5), 2),
     fcf: fin || lastFcf == null ? null : lastFcf > 0,
   };
 }
@@ -483,7 +560,7 @@ export function stockPage(f, meta, px, yearEnds, hl = {}) {
   if (part) { years.push(part.year); for (const k of SERIES_KEYS) series[k].push(rnd(part.m[k], SERIES_DP[k])); }
   for (const k of SERIES_KEYS) if (series[k].every((v) => v == null)) delete series[k];
   const last4 = metrics.slice(-4);
-  const rows = RATIO_ROWS.map((k) => [k, ...last4.map(([, m]) => rnd(m[k], 2))]).filter((r) => r.slice(1).some((v) => v != null));
+  const rows = RATIO_ROWS.map(([k, mk]) => [k, ...last4.map(([, m]) => rnd(m[mk], k === 'eps' || k === 'bvps' ? 0 : 2))]).filter((r) => r.slice(1).some((v) => v != null));
   const val = valuation(f, shares, ind.l2);
   return {
     s: sym, n: st.n || '', ex: st.ex || (px && px.ex) || '', ind: ind.l3 || '', profile: profileText(sym, meta, f),
@@ -514,7 +591,8 @@ export function validatePage(j) {
   for (const [k, v] of Object.entries(j.series)) {
     if (!SERIES_KEYS.includes(k) || !Array.isArray(v) || v.length !== j.years.length || !v.every(nOrNull)) throw new Error('bad series ' + k);
   }
-  if (j.iv != null && !(j.iv > 0 && j.dcfIn && j.dcfIn.shares > 0 && j.dcfIn.base > 0 && j.dcfIn.r > j.dcfIn.gT)) throw new Error('bad valuation');
+  const d = j.dcfIn;
+  if (j.iv != null && !(j.iv > 0 && d && d.shares > 0 && (d.method === 'RIM' ? d.b0 > 0 && d.ke > d.g : d.base > 0 && d.r > d.gT))) throw new Error('bad valuation');
   if (!j.ratios || !Array.isArray(j.ratios.years) || !Array.isArray(j.ratios.rows)) throw new Error('bad ratios');
   return true;
 }
@@ -636,7 +714,7 @@ export async function fetchSymbol(ctx, sym, opts = {}) {
   const prev = await ctx.cache.readJson(symRel(sym));
   let mkt = prev && prev.mkt ? prev.mkt : null;
   try { mkt = { ...extractMarket(await vnd(ctx, marketPath(sym), opts)), at: new Date(ctx.now()).toISOString() }; } catch (e) { ctx.log?.warn?.(`[vn-fund] ${sym} market: ${e.message}`); }
-  const rec = { s: sym, form: ex.form, at: new Date(ctx.now()).toISOString(), fy: ex.fy, q: ex.q, mkt };
+  const rec = { s: sym, v: EXTRACT_V, form: ex.form, at: new Date(ctx.now()).toISOString(), fy: ex.fy, q: ex.q, mkt };
   await ctx.cache.writeJson(symRel(sym), rec);
   return rec;
 }
@@ -663,7 +741,8 @@ export async function buildFundamentals(ctx, opts = {}) {
     const failAt = state.fails[s] ? Date.parse(state.fails[s]) : 0;
     if (!opts.symbols && failAt && now - failAt < DAY_MS) continue;
     const last = state.fetched[s] ? Date.parse(state.fetched[s]) : 0;
-    if (!last) fresh.push(s); else if (opts.symbols || now - last >= refreshMs) due.push([s, last]);
+    const old = !state.ver || state.ver[s] !== EXTRACT_V; // fetched before the current extraction version
+    if (!last) fresh.push(s); else if (opts.symbols || old || now - last >= refreshMs) due.push([s, old ? 0 : last]);
   }
   fresh.sort((a, b) => valueOf(b) - valueOf(a) || (a < b ? -1 : 1));
   due.sort((a, b) => a[1] - b[1]);
@@ -676,7 +755,7 @@ export async function buildFundamentals(ctx, opts = {}) {
     if (consecutive >= (opts.maxConsecutiveFails ?? 10)) { stopped = 'failures'; break; }
     try {
       const rec = await fetchSymbol(ctx, s, opts);
-      state.fetched[s] = rec.at; delete state.fails[s];
+      state.fetched[s] = rec.at; delete state.fails[s]; (state.ver ||= {})[s] = EXTRACT_V;
       done++; consecutive = 0;
       const px = prices.get(s);
       if (await writePage(ctx, rec, meta, px, yearEnds)) pages++;
@@ -716,7 +795,7 @@ export async function build(ctx, opts = {}) {
   for (const f of funds) {
     const px = prices.get(f.s);
     const hl = await ohlcStats(ctx, f.s);
-    const r = deriveRow(f, meta, px, { vol10: hl.vol10 });
+    const r = deriveRow(f, meta, px, { vol10: hl.vol10, yearEnds });
     if (r) rows.push(r);
     if (opts.pages !== false && px) {
       try { await ctx.store.writeJson(`analysis/vn/${f.s}.json`, stockPage(f, meta, px, yearEnds, hl), { validate: validatePage }); pages++; } catch (e) { ctx.log?.warn?.(`[vn-stocks] ${f.s}: ${e.message}`); }
