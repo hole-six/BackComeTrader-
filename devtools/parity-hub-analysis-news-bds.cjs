@@ -81,6 +81,33 @@ function runVector(v) {
   if (id === 'WL-slug') return A.wlSlug(i.name) === e;
   return undefined;
 }
+// Reference values read off app.turtletrading.vn (Phân tích) on 2026-12-04; our formulas on the reference's own inputs
+// (or on the same public upstream, recorded under server/test/fixtures/hubdata/) must land on the same numbers.
+function phaseNumbers() {
+  const near = (a, b, tol) => a != null && Math.abs(a - b) <= tol;
+  // RIM (banks): VCB BVPS 30 370, ROE 19.0 %, 15 %, ke 10.3 %, g 3.5 %, payout 6 % → 93 925; ACB 17 920, 20.8 %, payout 14 % → 57 012
+  const vcb = A.rimValue({ b0: 30370, roe1: 0.19, roeL: 0.15, ke: 0.103, g: 0.035, payout: 0.06 });
+  const acb = A.rimValue({ b0: 17920, roe1: 0.208, roeL: 0.15, ke: 0.103, g: 0.035, payout: 0.14 });
+  check('NUM VN banks: residual income model on the reference parameters lands within 1 % (VCB 93 925, ACB 57 012)', near(vcb / 93925, 1, 0.01) && near(acb / 57012, 1, 0.01), { vcb: Math.round(vcb), acb: Math.round(acb) });
+  // US 3-stage DCF: AAPL FCF avg 114.5 B, g1 9.3 %, r 10 %, 14.5 B shares (net cash < 0 not added) → 156.37;
+  // JPM NPAT avg 55.0 B, g1 10 %, r 9.5 %, 2.6556 B shares → 460.05; AMZN NPAT avg 55.8 B, 11.7 %, 9.5 %, net cash 57.4 B, 10.8 B → 131.25
+  const iv = (b, g, r, nc, sh) => (A.dcf3(b, g, r, 0.025) + Math.max(0, nc)) / sh;
+  const aapl = iv(114543333333, 0.0928, 0.10, -23.4e9, 14532182000), jpm = iv(55023666667, 0.10, 0.095, -478.6e9, 2655609509), amzn = iv(55781e6, 0.1173, 0.095, 57.4e9, 10813138306);
+  check('NUM US DCF: AAPL 156.37, JPM 460.05, AMZN 131.25 within 0.5 % (sector discount rate, mean of revenue + net income CAGR, NPAT base)', near(aapl / 156.37, 1, 0.005) && near(jpm / 460.05, 1, 0.005) && near(amzn / 131.25, 1, 0.005), { aapl: aapl.toFixed(2), jpm: jpm.toFixed(2), amzn: amzn.toFixed(2) });
+  // Index P/E, 10-year window, on the recorded upstream payloads
+  const FX = path.join(ROOT, 'server/test/fixtures/hubdata/');
+  const vci = JSON.parse(fs.readFileSync(FX + 'vci-pe-vnindex.json', 'utf8')).data.values.map((v) => ({ time: v.date, pe: v.value }));
+  const sv = A.windowStats(vci, 10);
+  check('NUM VN-Index P/E (Vietcap): 10.55 · mean 15.1 · ±1σ 12.7–17.5 · percentile ≈ 3 % (reference card)', near(sv.last, 10.55, 0.005) && near(sv.mean, 15.1, 0.05) && near(sv.mean - sv.std, 12.7, 0.06) && near(sv.mean + sv.std, 17.5, 0.06) && near(sv.pct, 3, 1.5), sv);
+  const wpr = fs.readFileSync(FX + 'wpr-nasdaq-100.html', 'utf8'), rows = [];
+  for (const m of wpr.matchAll(/Date\.UTC\((\d{4}),\s*(\d{1,2}),\s*(\d{1,2})\)\s*,\s*(-?[\d.]+)\s*\]/g)) rows.push({ time: m[1] + '-' + String(+m[2] + 1).padStart(2, '0') + '-' + m[3].padStart(2, '0'), pe: +m[4] });
+  rows.push({ time: '2026-12-02', pe: 25.68 });
+  const sn = A.windowStats(rows, 10);
+  check('NUM Nasdaq 100 P/E (QQQ: worldperatio history + current): mean 27.6 · ±1σ 22.8–32.3 · percentile ≈ 42 %', near(sn.mean, 27.6, 0.05) && near(sn.mean - sn.std, 22.8, 0.1) && near(sn.mean + sn.std, 32.3, 0.1) && near(sn.pct, 42, 2), sn);
+  // crypto project page helpers
+  const day = 864e5, pts = Array.from({ length: 400 }, (_, i) => [Date.UTC(2025, 10, 1) + i * day, 10]);
+  check('Crypto page: 1-year fee total, calendar-month sums, 30-day change', A.sum365(pts) === 3650 && A.monthSums(pts.slice(0, 31)).map((x) => x.m + ':' + x.v).join() === '2025-11:300,2025-12:10' && Math.round(A.chgOver([[0, 100], [30 * day, 125]], 30)) === 25);
+}
 function phaseNode() {
   const comp = TV.vectors.filter((v) => !v.observed), fails = [], unknown = [];
   comp.forEach((v) => { let r; try { r = runVector(v); } catch (err) { r = false; } if (r === undefined) unknown.push(v.id); else if (!r) fails.push(v.id); });
@@ -94,6 +121,7 @@ function phaseNode() {
   check('HUB-63 relative time labels (phút / giờ / ngày / ISO date)', N.relTime(t - 300, t) === '5 phút' && N.relTime(t - 7200, t) === '2 giờ' && N.relTime(t - 3 * 86400, t) === '3 ngày' && /^\d{4}-\d\d-\d\d$/.test(N.relTime(t - 90 * 86400, t)));
   check('HUB-55 topic rules (crypto / geopolitics / tech / markets)', N.topicOf('Bitcoin tops $100k') === 'crypto' && N.topicOf('New tariffs on China imports') === 'geopolitics' && N.topicOf('Nvidia unveils new chip') === 'tech' && N.topicOf('Stocks close higher') === 'markets');
   check('HUB-91 province scale bucketBy uses its own breaks', B.bucketBy(10, [12, 30, 61, 199, 365]) === 0 && B.bucketBy(400, [12, 30, 61, 199, 365]) === 5 && B.bucketBy(null, [1]) === -1);
+  phaseNumbers();
   check('HUB-34 US scenarios: conservative floors growth at 0', A.scenarioIv({ base: 1e9, g1: 0.02, r: 0.09, gT: 0.025, iv: 10 }, 0, Math.max(0, 0.02 - 0.03)) > 0);
   // HUB-97 refresh-interval summary (behaviour of each is exercised in the browser phases: HUB-20, 45, 58, 70)
   const srcA = fs.readFileSync(path.join(ROOT, 'assets/js/pages/hub-analysis.js'), 'utf8'), srcN = fs.readFileSync(path.join(ROOT, 'assets/js/pages/hub-news.js'), 'utf8');
@@ -125,7 +153,7 @@ const SYMS = 'ALP BRV CTX DMN EKO FAL GRN HXT ITV JLA KRM LTS MVX NPO OQA PRT QS
 const vnRows = SYMS.map((s, k) => ({ s, n: 'Công ty mẫu ' + s, ex: ['HOSE', 'HNX', 'UPCOM'][k % 3], ind: IND[k % 5], moat: ['wide', 'narrow', 'none', 'eroding', null][k % 5],
   p: 10000 + k * 1500, iv: k % 7 === 3 ? null : 9000 + ((k * 3700) % 40000), mc: 50000 - k * 1000, pe: k % 9 === 4 ? null : 4 + (k % 15), pb: 0.5 + (k % 6) * 0.4, ps: 1 + (k % 5), ev: 3 + (k % 10),
   roe: 5 + (k % 20), roic: 4 + (k % 18), roa: 1 + (k % 9), nm: 3 + (k % 22), dy: k % 8, yd: k % 10, vol: 100000 + k * 5000, de: 0.2 + (k % 8) * 0.3, rg: -5 + (k % 30), pg: -10 + (k % 40), fcf: k % 2 === 0 }));
-const cryptoRows = ['AAVE', 'UNI', 'LDO', 'MKR', 'CRV', 'GMX', 'PENDLE', 'JUP'].map((s, k) => ({ s, n: s + ' Protocol', slug: s.toLowerCase(), cat: ['Lending', 'Dexs', 'Liquid Staking', 'CDP'][k % 4], p: 1 + k * 7.5, mc: 500 + k * 400, rev: k === 6 ? null : 20 + k * 15, tvl: 1000 + k * 300, pe: k === 6 ? null : (500 + k * 400) / (20 + k * 15), ry: k % 3 ? 2 + k : null, moat: null }));
+const cryptoRows = ['AAVE', 'UNI', 'LDO', 'MKR', 'CRV', 'GMX', 'PENDLE', 'JUP'].map((s, k) => ({ s, n: s + ' Protocol', slug: s.toLowerCase(), gecko: s.toLowerCase(), cat: ['Lending', 'Dexs', 'Liquid Staking', 'CDP'][k % 4], p: 1 + k * 7.5, mc: 500 + k * 400, rev: k === 6 ? null : 20 + k * 15, tvl: 1000 + k * 300, pe: k === 6 ? null : (500 + k * 400) / (20 + k * 15), ry: k % 3 ? 2 + k : null, moat: null }));
 function peSeries(base, amp, spike) {
   const data = []; let d = Date.UTC(2009, 0, 2), k = 0;
   while (d < NOW - 3 * 86400e3) { data.push({ time: iso(d).slice(0, 10), pe: +(base + amp * Math.sin(k / 40) + (k % 13) * 0.05).toFixed(2) }); d += 7 * 86400e3; k++; }
@@ -181,6 +209,16 @@ const vnFpt = { s: 'FPT', n: 'Công ty mẫu FPT', ex: 'HOSE', ind: 'Phần mề
   iv: 44202.4, dcfIn: { base: 8000, g1: 0.105, r: 0.107, gT: 0.035, netcash: 12231, method: 'FCF' },
   ratios: { years: [2021, 2022, 2023, 2024, 2025], rows: [['pe', 20, 18, 16, 15.2, 14.1], ['roe', 25, 26, 27, 28, 29]] } };
 const vnGrn = { s: 'GRN', years: [2023, 2024], series: { rev: [100, 120] }, iv: null };
+const vnBnk = { s: 'BNK', n: 'Ngân hàng mẫu', ex: 'HOSE', ind: 'Ngân hàng', p: 49300, ref: 49200, vol: 1000, years: [2023, 2024, 2025], partial: false, series: { rev: [50, 60, 70], np: [20, 25, 30] }, form: 'BANK',
+  iv: 94386.2, dcfIn: { method: 'RIM', b0: 30370, roe1: 0.19, roeL: 0.15, ke: 0.103, g: 0.035, payout: 0.06, shares: 8.355675 }, ratios: { years: [2024, 2025], rows: [['pe', 15.07, 12.66], ['eps', 6053, 4542], ['bvps', 35106, 26875]] } };
+usAcme.fin = { rev: [100e9, 120e9, 150e9, 180e9], gp: [40e9, 50e9, 64e9, 81e9], opInc: [20e9, 25e9, 33e9, 41e9], ni: [10e9, 12e9, null, 20e9], assets: [300e9, 320e9, 340e9, 360e9], equity: [100e9, 110e9, 120e9, 130e9],
+  debt: [50e9, 50e9, 60e9, 65e9], cash: [20e9, 25e9, 30e9, 40e9], ocf: [15e9, 18e9, 22e9, 30e9], capex: [5e9, 6e9, 7e9, 8e9], fcf: [10e9, 12e9, 15e9, 22e9], buyback: [-1e9, -2e9, 0, -3e9], div: [1e9, 1e9, 1.2e9, 1.5e9], dilShares: [1e9, 1e9, 1e9, 1e9] };
+const usBars = { success: true, data: { sym: 'US:ACME', tf: '1d', bars: Array.from({ length: 260 }, (_, i) => ({ t: Math.floor(Date.UTC(2025, 11, 1) / 1000) + i * 86400, o: 90, h: 100 + (i === 77 ? 50 : 0), l: 80 - (i === 12 ? 30 : 0), c: 90 + (i % 10), v: 1 })) } };
+const llDay = (v) => Array.from({ length: 420 }, (_, i) => [Math.floor(Date.UTC(2025, 9, 10) / 1000) + i * 86400, v]);
+const coinUp = { fees: { totalDataChart: llDay(10) }, rev: { totalDataChart: llDay(4) },
+  tvl: { tvl: Array.from({ length: 420 }, (_, i) => ({ date: Math.floor(Date.UTC(2025, 9, 10) / 1000) + i * 86400, totalLiquidityUSD: i < 390 ? 1000 : 1250 })) },
+  klines: Array.from({ length: 365 }, (_, i) => [Date.UTC(2025, 11, 4) + i * 864e5, '1', '1', '1', String(80 + (i % 30)), '1']),
+  markets: [{ id: 'aave', current_price: 95.5, price_change_percentage_24h: -2.5, market_cap: 1.46e9, circulating_supply: 15.3e6, fully_diluted_valuation: 1.53e9 }] };
 const ohlc = { bars: Array.from({ length: 300 }, (_, i) => { const c = 40000 + Math.sin(i / 20) * 3000 + i * 10; return [Math.floor(Date.UTC(2021, 0, 4) / 1000) + i * 5 * 86400, c - 100, c + 200, c - 300, c, 100000 + (i % 7) * 20000]; }) };
 const vnNews = { items: [{ title: 'Tin mẫu hôm nay', url: 'https://example.org/n0', source: 'Nguồn A', ts: nowS - 600, preview: 'x '.repeat(200) },
   { title: 'Tin mẫu hôm qua', url: 'https://example.org/n1', source: 'Nguồn B', ts: nowS - 86400, preview: 'ngắn' },
@@ -207,7 +245,7 @@ function makeRouter(state) {
         '/data/analysis/us-stocks.json': { updated: '2026-12-01', rows: usRows }, '/data/analysis/index-pe/summary.json': IPE_SUM,
         '/data/news/feed.json': feedJson(), '/data/news/earnings.json': earnings, '/data/news/vn-events.json': vnEvents, '/data/news/kalshi.json': kalshi,
         '/data/bds/summary.json': bdsSummary, '/data/bds/districts.json': bdsDistricts, '/data/bds/trend/regions.json': bdsRegions, '/data/bds/trend/vn.json': bdsTrend.vn, '/data/bds/trend/ha-noi.json': bdsTrend['ha-noi'], '/data/bds/province/ha-noi.json': bdsProv,
-        '/data/analysis/us/ACME.json': usAcme, '/data/analysis/vn/FPT.json': vnFpt, '/data/analysis/vn/GRN.json': vnGrn, '/data/analysis/vn-ohlc/FPT.json': ohlc, '/data/analysis/vn-news/FPT.json': vnNews, '/data/bds/district/cau-giay.json': distCg,
+        '/data/analysis/us/ACME.json': usAcme, '/data/analysis/vn/FPT.json': vnFpt, '/data/analysis/vn/GRN.json': vnGrn, '/data/analysis/vn/BNK.json': vnBnk, '/api/market/bars': usBars, '/data/analysis/vn-ohlc/FPT.json': ohlc, '/data/analysis/vn-news/FPT.json': vnNews, '/data/bds/district/cau-giay.json': distCg,
         '/vi/tools/economic-calendar/econcal.json': econcal(), '/en/tools/economic-calendar/econcal.json': econcal()
       };
       const m = /^\/data\/analysis\/index-pe\/([a-z0-9_]+)\.json$/.exec(p);
@@ -220,6 +258,12 @@ function makeRouter(state) {
     if (u.hostname === 'api.github.com') return json(route, gh);
     if (u.hostname === 'gamma-api.polymarket.com') return json(route, gamma);
     if (u.hostname === 'clob.polymarket.com') return json(route, history);
+    if (u.hostname === 'api.llama.fi') {
+      if (/^\/summary\/fees\//.test(u.pathname)) return json(route, u.searchParams.get('dataType') === 'dailyRevenue' ? coinUp.rev : coinUp.fees);
+      if (/^\/protocol\//.test(u.pathname)) return json(route, coinUp.tvl);
+    }
+    if (u.hostname === 'api.binance.com' && u.pathname === '/api/v3/klines') return json(route, coinUp.klines);
+    if (u.hostname === 'api.coingecko.com' && u.pathname === '/api/v3/coins/markets') return json(route, coinUp.markets);
     if (u.hostname === 'api.alternative.me') return json(route, { data: [{ value: '62', value_classification: 'Greed' }] });
     if (u.hostname === 'api.worldbank.org') return json(route, [{}, [{ date: '2025', value: 6.8 }]]);
     if (/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) return route.continue();
@@ -554,6 +598,12 @@ async function phaseExtra(browser) {
   check('HUB-40 latest value + CAGR label (+21,6% over 3 years); capex absolute, buybacks sign-flipped', /Tăng trưởng bình quân 4 năm: \+21,6%/.test(usc.foot) && !/-/.test(usc.cap.find((c) => /capex/.test(c)) || '-') , usc.foot);
   const capexLatest = await page.$$eval('[data-us-charts] .an-sc', (f) => f.map((x) => x.querySelector('.an-scf b').textContent));
   check('HUB-40 capex shown as absolute value, net buybacks sign flipped (positive)', capexLatest[2] === '8.0B' && capexLatest[3] === '3.0B', capexLatest);
+  // US stock page extras: KPI tiles (52-week range from our market relay), 1-year price chart, 4-year statement tables
+  await page.waitForSelector('[data-us-tiles]'); await page.waitForFunction(() => { const e = document.querySelector('[data-us-hi]'); return e && e.textContent !== '—'; }, null, { timeout: 8000 }).catch(() => {});
+  const ust = await page.evaluate(() => ({ hi: document.querySelector('[data-us-hi]').textContent, lo: document.querySelector('[data-us-lo]').textContent, price: !document.querySelector('[data-us-price-chart]').hidden,
+    fin: [...document.querySelectorAll('[data-us-fin] h4')].map((h) => h.textContent), cells: [...document.querySelectorAll('[data-us-fin] tbody tr')].length, tiles: document.querySelectorAll('[data-us-tiles] .an-tile').length,
+    buy: ([...document.querySelectorAll('[data-us-fin] tbody tr')].find((r) => /Mua lại/.test(r.textContent)) || {}).textContent || '' }));
+  check('US stock page: 11 KPI tiles, 52-week high/low from the 1-year bars, price chart, 3 statement tables (buybacks shown as cash returned)', ust.tiles === 11 && ust.hi === '$150,00' && ust.lo === '$50,00' && ust.price && ust.fin.length === 3 && ust.cells === 14 && /\$3\.0B/.test(ust.buy), ust);
   await page.screenshot({ path: path.join(SHOTS, 'analysis-us-stock-1440-dark.png') });
   await page.click('.an-drawer [data-x]');
   // ---- HUB-39 retries and 404 ----
@@ -655,6 +705,20 @@ async function phaseExtra(browser) {
   await page.waitForSelector('.bd-pv[data-slug="ha-noi"]', { timeout: 20000 });
   await page.hover('.bd-pv[data-slug="ha-noi"]'); await sleep(60);
   check('HUB-81 province summary drives the map tooltip (median price + districts with data for the type)', /Hà Nội\s*140,0 tr\/m² · 12 quận\/huyện/.test(await txt('.bd-tip')), await txt('.bd-tip'));
+  // VN bank ticker: residual income valuation card (no growth scenarios), EPS / BVPS rows in VND
+  await page.goto(BASE + '/vi/tools/chart/?tab=analysis&a_v=ticker-BNK', { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('[data-trim]', { timeout: 15000 }).catch(() => {});
+  const rim = await page.evaluate(() => ({ h: (document.querySelector('[data-tval] h3') || {}).textContent, p: [...document.querySelectorAll('[data-trim] li')].map((l) => l.textContent), sc: !!document.querySelector('[data-tscen]'), eps: ([...document.querySelectorAll('[data-rt] tbody tr')].find((r) => /EPS/.test(r.textContent)) || {}).textContent || '' }));
+  check('VN bank: RIM card (BVPS, ROE 19,0 %, long-run 15,0 %, ke 10,3 %, g 3,5 %, payout 6,0 %), no growth scenarios, EPS in VND', /RIM/.test(rim.h || '') && rim.p.length === 7 && /30\.370/.test(rim.p[0]) && /19,0%/.test(rim.p[1]) && /10,3%/.test(rim.p[3]) && !rim.sc && /4\.542/.test(rim.eps), rim);
+  // Crypto project page: symbol link → coin-<slug>; tiles, price chart (SMA 200), monthly fees/revenue bars, TVL change
+  await page.goto(BASE + '/vi/tools/chart/?tab=analysis&a_v=crypto', { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('[data-coin="aave"]', { timeout: 15000 }); await page.click('[data-coin="aave"]');
+  await page.waitForSelector('[data-coin-page="aave"]'); await page.waitForFunction(() => { const s = document.querySelector('[data-ctvl]'); return s && !s.hidden; }, null, { timeout: 8000 }).catch(() => {});
+  const coin = await page.evaluate(() => ({ url: location.search, nav: document.querySelector('.an-head [data-go="crypto"]').getAttribute('aria-current'), p: document.querySelector('[data-cp]').textContent, sup: document.querySelector('[data-csup]').textContent,
+    fees: document.querySelector('[data-cfees]').textContent, sma: !!document.querySelector('[data-cprice] [data-sma]'), bars: document.querySelectorAll('[data-cbars] rect').length, tvl: (document.querySelector('[data-ctvl] .an-scf') || {}).textContent || '', noval: !!document.querySelector('[data-cnoval]') }));
+  check('Crypto project page: URL a_v=coin-aave, Crypto nav active, CoinGecko tiles, 1-year fees $3.6K, SMA 200 on 365 daily closes, 15 monthly bar pairs, TVL +25 % over 30 days, no invented fair value',
+    /a_v=coin-aave/.test(coin.url) && coin.nav === 'page' && coin.p === '$95.50' && coin.sup === '15.3M' && coin.fees === '$3.6K' && coin.sma && coin.bars === 30 && /30 ngày: \+25,0%/.test(coin.tvl) && coin.noval, coin);
+  await page.screenshot({ path: path.join(SHOTS, 'analysis-coin-1440-dark.png') });
   check('extra: no page errors', !state.errors.length, state.errors);
   await ctx.close();
   // ---- HUB-39 reduced index fallback ----

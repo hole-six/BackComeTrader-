@@ -1122,12 +1122,14 @@
             if (m.circulating_supply) host.querySelector('[data-csup]').textContent = fmtUsdC(m.circulating_supply);
             if (m.fully_diluted_valuation) host.querySelector('[data-cfdv]').textContent = usdC(m.fully_diluted_valuation);
           }).catch(function () { /* the tiles keep the screener values */ });
-          // daily closes: Binance spot <SYM>USDT (keyless, generous limits), else CoinGecko market_chart
+        }
+        {
+          // daily closes: Binance spot <SYM>USDT (keyless, generous limits), else CoinGecko market_chart (needs the id)
           getJson('https://api.binance.com/api/v3/klines?symbol=' + encodeURIComponent(r.s + 'USDT') + '&interval=1d&limit=365').then(function (k) {
             var pts = (Array.isArray(k) ? k : []).map(function (x) { return [+x[0], +x[4]]; }).filter(function (p) { return p[1] > 0; });
             if (pts.length < 30) throw new Error('short');
             return { prices: pts };
-          }).catch(function () { return getJson(GK + 'coins/' + encodeURIComponent(r.gecko) + '/market_chart?vs_currency=usd&days=365&interval=daily'); }).then(function (j) {
+          }).catch(function () { return r.gecko ? getJson(GK + 'coins/' + encodeURIComponent(r.gecko) + '/market_chart?vs_currency=usd&days=365&interval=daily') : null; }).then(function (j) {
             var pts = ((j && j.prices) || []).filter(function (p) { return p && p[1] > 0; }); if (!alive || pts.length < 30) return;
             var sec = host.querySelector('[data-cprice]'); sec.hidden = false;
             sec.innerHTML = '<h2 class="an-h2b">' + T('Biểu đồ giá (1 năm)', 'Price chart (1 year)') + '</h2>' + lineChart(pts, { sma: 200, label: T('Giá 1 năm', '1-year price') }) +
