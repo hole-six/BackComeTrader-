@@ -19,6 +19,23 @@ const SAMPLE = {
   test: { time: 'now', smtp: 'smtp.gmail.com:465', from: 'x@gmail.com' },
   'uid-link-status': { name: 'Ann', exchange: 'OKX', uid: '123456', status: 'rejected', reason: 'UID not under our code', url: ORIGIN + '/app/accounts' },
   'security-code': { name: 'Ann', code: '123456', minutes: 10, action: 'confirm a withdrawal', summary: '50.00 USDT to TRC20' },
+  // customer e-mail system (server/mail/lifecycle.mjs, campaigns.mjs)
+  'verify-reminder': { name: 'Ann', step: 2, url: ORIGIN + '/api/auth/verify?token=abc', code: '123456', hours: 48 },
+  'onboarding-1': { name: 'Ann' },
+  'onboarding-2': { name: 'Ann' },
+  'onboarding-3': { name: 'Ann' },
+  'onboarding-4': { name: 'Ann' },
+  'pending-check': { name: 'Ann', broker: 'Exness', uid: '12345678' },
+  'no-rebate-tips': { name: 'Ann', broker: 'Exness', uid: '12345678' },
+  'first-rebate': { name: 'Ann', amount: 12.4, currency: 'USDT', broker: 'Exness', balance: 12.4, min: 10 },
+  'withdraw-reminder': { name: 'Ann', balance: 48.2, currency: 'USDT', min: 10 },
+  'monthly-summary': { name: 'Ann', month: '11/2026', brokers: [{ name: 'Exness', amount: 31.5 }], total: 31.5, balance: 52.1, referrals: { count: 2, amount: 1.5 } },
+  inactive: { name: 'Ann', days: 35, promos: [{ title: 'Exness Turbo', url: ORIGIN + '/vi/exness-turbo' }] },
+  'referral-signup': { name: 'Ann', friend: 'Minh T.', count: 3 },
+  'referral-first-rebate': { name: 'Ann', friend: 'Minh T.' },
+  'bot-ea-request': { name: 'Ann', account: 'IB12345' },
+  'bot-ea-unlocked': { name: 'Ann', broker: 'Exness', uid: '12345678' },
+  campaign: { name: 'Ann', subject: 'Khuyến mãi tháng 12', body: 'Nhận **thưởng 20%**. [Xem](/vi/promos)\n\n- Một\n- Hai', ctaUrl: ORIGIN + '/vi/promos', ctaLabel: 'Xem ngay' },
 };
 
 describe('mail templates', () => {

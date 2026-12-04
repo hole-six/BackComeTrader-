@@ -47,6 +47,11 @@ import { Affiliate } from './services/affiliate.mjs';
 import { Rewards } from './services/rewards.mjs';
 import { createIntegrations } from './integrations/index.mjs';
 import { Jobs } from './jobs.mjs';
+import { Pacer, pacingDefaults } from './mail/pacing.mjs';
+import { ensurePrefsSchema, allowed as mailAllowed } from './mail/prefs.mjs';
+import { Lifecycle } from './mail/lifecycle.mjs';
+import { Campaigns } from './mail/campaigns.mjs';
+import { registerEmailRoutes } from './routes/email.mjs';
 
 export const VERSION = '2.0.0';
 
@@ -80,6 +85,7 @@ export function createApp({ config, mailTransport = null, now = Date.now, fetchI
     totp: deriveKey(secret, 'totp'),
     viewAs: deriveKey(secret, 'view-as'),
     access: deriveKey(secret, 'access'),
+    unsub: deriveKey(secret, 'unsub'),
   };
   const limiter = new RateLimiter({ now });
   const sessions = new Sessions({ db, key: keys.session, accessKey: keys.access, secure: config.secureCookies, now, accessTtlMs: config.accessTtlMs, log });
@@ -116,6 +122,29 @@ export function createApp({ config, mailTransport = null, now = Date.now, fetchI
   // permanently failed mail -> admin Telegram alert (at most 10 an hour)
   mailer.onFailed = (row, msg) => {
     if (limiter.hit('tg-alert:mail', 10, 3600_000).allowed) app.notifier.admin(`Mail #${row.id} gửi thất bại (${row.template || 'mail'} → ${String(row.to_addr).replace(/^(.{2})[^@]*/, '$1***')}): ${String(msg).slice(0, 200)}`);
+  };
+  // Customer e-mail system (server/mail/*): pacing of non-transactional mail, lifecycle automations, campaigns.
+  ensurePrefsSchema(db);
+  mailer.pacer = new Pacer({
+    db, now,
+    config: () => ({ ...pacingDefaults(config.mail), ...(app.settings.get('email.pacing') || {}) }),
+    onPause: ({ until, reason, detail, hours }) => {
+      const msg = `Email marketing/tự động TẠM DỪNG ${hours} giờ (${reason}${detail ? ': ' + detail : ''}) đến ${new Date(until).toISOString()}. Email giao dịch vẫn gửi chậm. Xem Admin → Chiến Dịch Email.`;
+      app.notifier.admin(msg);
+      app.notifier.ownerMail('[BackComTrader] Tạm dừng gửi email hàng loạt', msg, { ctaUrl: `${config.appOrigin}/admin/marketing/campaigns`, ctaLabel: 'Mở trang Email' });
+    },
+  });
+  app.lifecycle = new Lifecycle(app);
+  app.campaigns = new Campaigns(app);
+  // last check before a bulk row leaves the outbox: still active, still opted in, trigger condition still true
+  mailer.beforeSend = (row) => {
+    if (!row.user_id) return true;
+    const u = users.byId(row.user_id);
+    if (!u) return false;
+    if (row.category && row.category !== 'transactional' && !mailAllowed(u, row.category)) return false;
+    if (row.automation) return app.lifecycle.stillValid(row.automation, u);
+    if (row.campaign_id) return app.db.prepare(`SELECT status FROM email_campaigns WHERE id = ?`).get(row.campaign_id)?.status === 'sending';
+    return true;
   };
   app.money = new Money(app);
   app.affiliate = new Affiliate(app);
@@ -186,6 +215,7 @@ export function createApp({ config, mailTransport = null, now = Date.now, fetchI
   registerBotEaRoutes(route, app); // Bot EA for partners (app.botEa)
   registerPartnerTrainingRoutes(route, app);
   registerAnnouncementRoutes(route, app); // admin announcement banner (GET /api/public/announcement)
+  registerEmailRoutes(route, app); // e-mail automations, campaigns, pacing, one-click unsubscribe (/api/admin/email/*, /api/mail/*)
   registerMarketRoutes(route, app);
   registerHubRoutes(route, app); // chart hub: push alerts + settings sync (app.hubPush, app.hubSync, app.hubAlerts)
   registerPwaPushRoutes(route, app);

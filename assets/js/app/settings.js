@@ -66,7 +66,10 @@ registerMock('PUT', '/api/user/profile', async ({ body }) => {
 });
 registerMock('POST', '/api/user/avatar', async ({ body }) => { setProf({ avatar: body.avatar || body.library || null }); return { message: 'Avatar updated', data: { avatar: prof().avatar } }; });
 registerMock('DELETE', '/api/user/avatar', async () => { setProf({ avatar: null }); return { message: 'Avatar removed', data: {} }; });
-registerMock('GET', '/api/user/email-preferences', async () => ({ data: demoDb.get('st_email_prefs', null) || (await md('GET /user/email-preferences')) }));
+// e-mail topics (server/mail): weekly_report was replaced by monthly_report; the demo maps saved / fixture prefs onto the current keys
+const EMAIL_CATS = ['onboarding', 'activity', 'monthly_report', 'promotions'];
+const emailPrefsDemo = (p) => ({ email_notifications: !p || p.email_notifications !== false, categories: EMAIL_CATS.map((key) => { const c = p && (p.categories || []).find((x) => x.key === key); return { key, enabled: c ? !!c.enabled : true }; }) });
+registerMock('GET', '/api/user/email-preferences', async () => ({ data: emailPrefsDemo(demoDb.get('st_email_prefs', null) || (await md('GET /user/email-preferences'))) }));
 registerMock('PUT', '/api/user/email-preferences', async ({ body }) => { demoDb.set('st_email_prefs', { email_notifications: !!body.email_notifications, categories: body.categories || [] }); return { message: 'Saved', data: demoDb.get('st_email_prefs') }; });
 const tfa = () => demoDb.get('st_2fa', { enabled: false, codes: [] });
 registerMock('GET', '/api/2fa/status', async () => ({ data: { two_factor_enabled: tfa().enabled, two_factor_secret: tfa().enabled } }));
@@ -616,7 +619,8 @@ function initTelegram(root) {
 async function initEmails(root) {
   const E = (k) => ST(`emails.${k}`);
   const master = $('[data-st-master]', root), list = $('[data-st-cats-list]', root);
-  const ICONS = { weekly_report: '<path d="M5 20V12M10 20V8M15 20v-5M20 20V5M3.5 20.5h17"/>', promotions: '<path d="M4 11h16v9.5H4zM3 7.5h18V11H3zM12 7.5v13"/><path d="M12 7.5S10.8 3 8.2 3.5C6.4 3.9 6.6 6.6 8.6 7.5M12 7.5s1.2-4.5 3.8-4c1.8.4 1.6 3.1-.4 4"/>', activity: '<path d="M6 16.5V11a6 6 0 1 1 12 0v5.5l1.5 2h-15z"/>', market: '<rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16"/>', onboarding: '<path d="M13 2.5 4.5 13.5H12l-1 8 8.5-11H12z"/>' };
+  const CHART = '<path d="M5 20V12M10 20V8M15 20v-5M20 20V5M3.5 20.5h17"/>';
+  const ICONS = { monthly_report: CHART, weekly_report: CHART, promotions: '<path d="M4 11h16v9.5H4zM3 7.5h18V11H3zM12 7.5v13"/><path d="M12 7.5S10.8 3 8.2 3.5C6.4 3.9 6.6 6.6 8.6 7.5M12 7.5s1.2-4.5 3.8-4c1.8.4 1.6 3.1-.4 4"/>', activity: '<path d="M6 16.5V11a6 6 0 1 1 12 0v5.5l1.5 2h-15z"/>', market: '<rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16"/>', onboarding: '<path d="M13 2.5 4.5 13.5H12l-1 8 8.5-11H12z"/>' };
   const r = await api.get('/api/user/email-preferences');
   if (!r.ok || !r.data) { list.innerHTML = `<p class="pk-dash">${h(E('load_error'))}</p>`; return; }
   let prefs = JSON.parse(JSON.stringify(r.data));
@@ -624,7 +628,11 @@ async function initEmails(root) {
     sw(master, prefs.email_notifications); master.disabled = false;
     list.innerHTML = `${prefs.email_notifications ? '' : `<p class="st-note">${h(E('master_off_note'))}</p>`}${prefs.categories.map((c) => `<div class="st-cat${prefs.email_notifications ? '' : ' is-off'}"><span class="pk-icsq is-40 is-accent"><svg class="ap-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[c.key] || ICONS.activity}</svg></span><div class="pk-minw0"><p class="st-cat-t">${h(ST(`emails.categories.${c.key}.title`))}</p><p class="st-cat-d">${h(ST(`emails.categories.${c.key}.description`))}</p></div><button type="button" class="pk-switch" role="switch" aria-checked="${c.enabled}" aria-label="${h(ST(`emails.categories.${c.key}.title`))}" data-cat="${h(c.key)}"${prefs.email_notifications ? '' : ' disabled'}><span></span></button></div>`).join('')}`;
     $$('[data-cat]', list).forEach((b) => sw(b, b.getAttribute('aria-checked') === 'true'));
+    // ?unsub=<category> (link from an e-mail footer): highlight that topic so it is easy to turn off
+    const hl = unsub && $(`[data-cat="${CSS.escape(unsub)}"]`, list);
+    if (hl) { const row = hl.closest('.st-cat'); row.style.outline = '2px solid #FFC72C'; row.style.outlineOffset = '4px'; row.style.borderRadius = '12px'; }
   };
+  const unsub = new URLSearchParams(location.search).get('unsub');
   const save = async (next) => {
     const prev = prefs; prefs = next; draw();
     const res = await api.put('/api/user/email-preferences', prefs);
@@ -633,6 +641,7 @@ async function initEmails(root) {
   master.addEventListener('click', () => save({ ...prefs, email_notifications: !prefs.email_notifications }));
   list.addEventListener('click', (e) => { const b = e.target.closest('[data-cat]'); if (!b || b.disabled) return; save({ ...prefs, categories: prefs.categories.map((c) => (c.key === b.dataset.cat ? { ...c, enabled: !c.enabled } : c)) }); });
   draw();
+  if (unsub) { const row = $(`[data-cat="${CSS.escape(unsub)}"]`, list); if (row && row.scrollIntoView) row.closest('.st-cat').scrollIntoView({ block: 'center', behavior: 'smooth' }); }
 }
 
 // ============================================================================ boot

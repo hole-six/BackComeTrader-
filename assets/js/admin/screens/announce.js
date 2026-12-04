@@ -63,6 +63,12 @@ const STYLE = `
 `;
 function style() { if (!document.getElementById('ad-ann-css')) { const s = document.createElement('style'); s.id = 'ad-ann-css'; s.textContent = STYLE; document.head.appendChild(s); } }
 
+/** 'Gửi email': e-mail one saved announcement to a group (dialog lives in screens/email.js, loaded on demand). */
+async function emailDialog(ctx, ann) {
+  let m; try { m = await import('./email.js'); } catch (e) { return toast(L('Không tải được màn hình gửi email.', 'Could not load the e-mail screen.'), 'err'); }
+  return m.announcementEmailDialog(ctx, ann);
+}
+
 // ------------------------------------------------------------------------------------------------ list
 export async function announcements(ctx) {
   const { el } = ctx; style();
@@ -100,12 +106,13 @@ export async function announcements(ctx) {
         const s = x.push_stats;
         return `<span class="ad-sm">${esc(PUSH[x.push_mode] || PUSH.off)}</span>${s ? `<br><small class="ad-muted">${s.sent} ${L('đã nhận', 'accepted')} · ${s.queued} ${L('chờ', 'queued')} · ${s.failed} ${L('lỗi', 'failed')}</small>` : ''}`;
       } },
-      { key: 'actions', label: '', cls: 'c-act', nohide: true, render: (x) => `<div class="ad-acts"><button type="button" class="ad-act" data-act="toggle" title="${x.active ? L('Tắt', 'Turn off') : L('Bật', 'Turn on')}">${icon(x.active ? 'eye' : 'lock')}</button><button type="button" class="ad-act" data-act="edit" title="${L('Sửa', 'Edit')}">${icon('pencil')}</button><button type="button" class="ad-act" data-act="dup" title="${L('Nhân bản', 'Duplicate')}">${icon('copy')}</button><button type="button" class="ad-act err" data-act="del" title="${L('Xoá', 'Delete')}">${icon('trash')}</button></div>` },
+      { key: 'actions', label: '', cls: 'c-act', nohide: true, render: (x) => `<div class="ad-acts"><button type="button" class="ad-act" data-act="toggle" title="${x.active ? L('Tắt', 'Turn off') : L('Bật', 'Turn on')}">${icon(x.active ? 'eye' : 'lock')}</button><button type="button" class="ad-act" data-act="edit" title="${L('Sửa', 'Edit')}">${icon('pencil')}</button><button type="button" class="ad-act" data-act="email" title="${L('Gửi email', 'Send e-mail')}">${icon('mail')}</button><button type="button" class="ad-act" data-act="dup" title="${L('Nhân bản', 'Duplicate')}">${icon('copy')}</button><button type="button" class="ad-act err" data-act="del" title="${L('Xoá', 'Delete')}">${icon('trash')}</button></div>` },
     ],
     rowClick: (x) => ctx.nav(`/admin/announcements/${x.id}`),
     onAction: {
       edit: (x) => ctx.nav(`/admin/announcements/${x.id}`),
       toggle: async (x) => { const r = await api.patch(`/api/admin/announcements/${x.id}/active`, { active: !x.active }); if (!r.ok) return toastErr(r); toast(x.active ? L('Đã tắt thông báo', 'Announcement off') : L('Đã bật thông báo', 'Announcement on')); table.reload(); },
+      email: (x) => emailDialog(ctx, x),
       dup: async (x) => { const r = await api.post(`/api/admin/announcements/${x.id}/duplicate`, {}); if (!r.ok) return toastErr(r); toast(L('Đã nhân bản (đang tắt)', 'Duplicated (off)')); ctx.nav(`/admin/announcements/${r.data.id}`); },
       del: async (x) => { if (await confirm({ title: L('Xoá thông báo?', 'Delete announcement?'), desc: L(`Xoá <b>${esc(x.title)}</b>? Không hoàn tác được.`, `Delete <b>${esc(x.title)}</b>? This cannot be undone.`), tone: 'danger', confirmLabel: L('Xoá', 'Delete'), run: () => api.del(`/api/admin/announcements/${x.id}`) })) { toast(L('Đã xoá', 'Deleted')); table.reload(); } },
     },
@@ -132,7 +139,7 @@ export async function announcementForm(ctx) {
   const B = await loadBanner();
   if (!ctx.alive()) return;
   const f = (o) => fieldHtml(o, o.value);
-  el.innerHTML = `${pageHeader({ title: id ? `${title} #${id}` : title, crumb, desc: id ? L(`Phiên bản ${v.version}. Lưu thay đổi sẽ hiện lại thông báo một lần cho cả người đã đóng.`, `Version ${v.version}. Saving shows it again once, also to people who closed it.`) : L('Bật “Đang bật” và chọn thời gian: thông báo tự hiện trong khoảng đó.', 'Keep it on and choose the dates: it shows by itself in that window.') })}
+  el.innerHTML = `${pageHeader({ title: id ? `${title} #${id}` : title, crumb, actions: id ? `<button type="button" class="ad-btn-2 is-sm" data-ann-email>${icon('mail')}${L('Gửi email', 'Send e-mail')}</button>` : '', desc: id ? L(`Phiên bản ${v.version}. Lưu thay đổi sẽ hiện lại thông báo một lần cho cả người đã đóng.`, `Version ${v.version}. Saving shows it again once, also to people who closed it.`) : L('Bật “Đang bật” và chọn thời gian: thông báo tự hiện trong khoảng đó.', 'Keep it on and choose the dates: it shows by itself in that window.') })}
   <div class="ad-ann-grid"><form class="ad-form" novalidate data-f>
     <section class="ad-fsec"><h3>${L('Nội dung', 'Content')}</h3><div class="ad-fgrid">
       ${f({ name: 'title', label: L('Tiêu đề', 'Title'), required: true, maxLen: 120, value: v.title, span: 2, placeholder: L('VD: Hoàn phí x2 cho tài khoản Exness mới', 'e.g. Double rebates for new Exness accounts') })}
@@ -173,6 +180,7 @@ export async function announcementForm(ctx) {
   </div></aside></div>`;
 
   const form = $('[data-f]', el); wireFields(form);
+  const em = $('[data-ann-email]', el); if (em) em.onclick = () => emailDialog(ctx, { ...v, id });
   let theme = 'dark'; let plang = lang === 'en' ? 'en' : 'vi';
   const data = () => ({
     title: form.title.value.trim(), body: form.body.value, image: form.image_url.value || null,

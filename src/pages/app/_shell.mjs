@@ -470,6 +470,20 @@ const TG = {
   },
 };
 for (const l of LANGS) Object.assign(EXTRA[l], TG[l]);
+// E-mail topics (server/mail): the weekly report became a monthly one; activity reminders were widened.
+const EMAILCAT = {
+  en: {
+    'dashboard/settings:emails.categories.monthly_report.title': 'Monthly Rebate Report',
+    'dashboard/settings:emails.categories.monthly_report.description': "On the 1st: last month's rebates by broker, balance and referrals.",
+    'dashboard/settings:emails.categories.activity.description': 'First rebate, withdrawal reminders, accounts awaiting approval, tips when no rebate yet, referrals.',
+  },
+  vi: {
+    'dashboard/settings:emails.categories.monthly_report.title': 'Báo Cáo Hoàn Phí Hằng Tháng',
+    'dashboard/settings:emails.categories.monthly_report.description': 'Ngày 1 mỗi tháng: hoàn phí tháng trước theo từng sàn, số dư và giới thiệu.',
+    'dashboard/settings:emails.categories.activity.description': 'Hoàn phí đầu tiên, nhắc rút tiền, tài khoản đang chờ duyệt, mẹo khi chưa có hoàn phí, giới thiệu bạn bè.',
+  },
+};
+for (const l of LANGS) Object.assign(EXTRA[l], EMAILCAT[l]);
 
 function lookup(lang, key) {
   if (EXTRA[lang] && key in EXTRA[lang]) return EXTRA[lang][key];

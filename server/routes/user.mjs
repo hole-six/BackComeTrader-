@@ -17,11 +17,13 @@ import { txShape, userExchangeShape, forexShape, exchangeShape, UE_JOIN, FX_JOIN
 import { URL_RE } from '../lib/users.mjs';
 import { passwordErrors } from './auth.mjs';
 import { effectiveNetworks } from '../lib/settings.mjs';
+import { CATEGORIES } from '../mail/prefs.mjs';
 
 const UID_RE = /^[A-Za-z0-9_.@-]{3,64}$/;
 const ADDRESS_RE = /^[A-Za-z0-9:_-]{3,128}$/;
 const TICKET_CATEGORIES = ['general', 'account', 'withdraw', 'rebate', 'wallet_verification'];
-const EMAIL_CATEGORIES = ['weekly_report', 'promotions'];
+// e-mail categories a customer can switch off (server/mail/prefs.mjs); transactional mail ignores them
+const EMAIL_CATEGORIES = CATEGORIES;
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 // Exness Turbo program (public page /vi/exness-turbo, app rules card): Vietnam-time months 01/11/2026 - 28/04/2027,

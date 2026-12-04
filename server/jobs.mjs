@@ -4,6 +4,9 @@
 //   uid_autocheck   every 30 min: ask the partner API whether pending UID links are under our affiliate code and store
 //                   the answer on the link (admins still decide; the answer is shown in the queue).
 //   cleanup         hourly: expire unconfirmed withdraw drafts and stale wallet reviews.
+//   email_lifecycle every 15 min (08:00-21:00 ICT): lifecycle e-mail automations (server/mail/lifecycle.mjs); each
+//                   automation is OFF until the owner turns it on in Admin -> Email Tự Động.
+//   email_campaigns every minute: start scheduled e-mail campaigns, close finished ones (server/mail/campaigns.mjs).
 //   (chart hub data: server/integrations/hub-jobs.mjs, started with the jobs but on its own scheduler)
 // Runs are logged in job_runs; jobs can be disabled from /api/admin/system/jobs (setting system.jobs).
 // Supported brokers (server/lib/supported.mjs): crypto_weekly is crypto-only, so it is not scheduled at all while no crypto
@@ -35,6 +38,8 @@ export class Jobs {
         return d.getUTCDay() === 1 && (d.getUTCHours() > h || (d.getUTCHours() === h && d.getUTCMinutes() >= m)) && (!last || t - last > 20 * 3_600_000);
       }, run: () => this.cryptoWeekly() } } : {}),
       uid_autocheck: { name: 'UID auto-check', schedule: 'every 30 min', desc: 'Every 30 min: check pending UID links against partner APIs', due: (t, last) => !last || t - last >= 30 * 60_000, run: () => this.uidAutocheck() },
+      email_lifecycle: { name: 'Email automations', schedule: 'every 15 min (08-21 ICT)', desc: 'Every 15 min: queue lifecycle e-mails (reminders, onboarding, care, monthly report) for the automations the owner turned on', due: (t, last) => !last || t - last >= 15 * 60_000, run: () => this.app.lifecycle?.run() },
+      email_campaigns: { name: 'Email campaigns', schedule: 'every minute', desc: 'Every minute: start scheduled e-mail campaigns and close finished ones', due: (t, last) => !last || t - last >= 55_000, run: () => this.app.campaigns?.tick() },
       cleanup: { name: 'Cleanup', schedule: 'hourly', desc: 'Hourly: expire old withdraw drafts and abandoned wallet reviews', due: (t, last) => !last || t - last >= 3_600_000, run: () => this.cleanup() },
       pwa_push: { name: 'PWA push notifications', schedule: 'every minute', desc: 'Send queued device notifications and scan for due Signal, gold and admin notices', due: (t, last) => !last || t - last >= 60_000, run: () => app.pwaPush.run() },
     };
@@ -93,6 +98,8 @@ export class Jobs {
     if (key === 'uid_autocheck') return lastAt ? Math.max(t, lastAt + 30 * 60_000) : t + 60_000;
     if (key === 'cleanup') return lastAt ? Math.max(t, lastAt + 3_600_000) : t + 60_000;
     if (key === 'pwa_push') return lastAt ? Math.max(t, lastAt + 60_000) : t + 60_000;
+    if (key === 'email_lifecycle') return lastAt ? Math.max(t, lastAt + 15 * 60_000) : t + 60_000;
+    if (key === 'email_campaigns') return lastAt ? Math.max(t, lastAt + 60_000) : t + 60_000;
     if (key === 'crypto_weekly') {
       const [h, m] = String(this.app.settings.get('crypto.payout').monday_time || '09:00').split(':').map(Number);
       const d = new Date(t + VN);

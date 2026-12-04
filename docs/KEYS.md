@@ -184,6 +184,27 @@ sudo /opt/node24/bin/node /var/www/backcomtrader/api/mail/test.mjs ban@gmail.com
 Lỗi `535 Username and Password not accepted`: dán nhầm mật khẩu thường, hoặc App Password đã bị thu hồi. Lỗi timeout:
 nhà cung cấp VPS chặn cổng ra 465 → mở ticket nhờ mở cổng SMTP (hoặc thử `SMTP_PORT=587`).
 
+**Nhịp gửi email hàng loạt (không để Gmail khoá tài khoản):** email tự động + chiến dịch được gửi từng thư một, chỉ
+08:00–21:00 giờ VN, cách nhau ngẫu nhiên 60–180 giây, tối đa 30 thư/giờ, mỗi khách tối đa 1 thư/48 giờ và 3 thư/tuần.
+Giới hạn ngày khởi động ở 100 thư rồi tăng 25/ngày (ngày nào gửi không lỗi) tới `MAIL_DAILY_LIMIT` trừ phần để dành
+cho email giao dịch. Gmail báo "chậm lại" (421/450/451/452/454, 5.4.5, rate/quota) hoặc nhiều địa chỉ bị trả về → tự
+tạm dừng 6 giờ, rồi 12 giờ, 24 giờ, báo owner qua Telegram + email; email giao dịch vẫn đi (chậm). Biến (tuỳ chọn,
+Admin → Chiến Dịch Email → "Cài đặt nhịp gửi" chỉnh được mà không cần sửa file): `MAIL_DAILY_LIMIT=300` (tổng/ngày, gồm
+giao dịch), `MAIL_TRANSACTIONAL_RESERVE=100`, `MAIL_HOURLY_CAP=30`, `MAIL_WARMUP_START=100`, `MAIL_WARMUP_STEP=25`.
+
+**Khi lượng mail lớn: chuyển sang dịch vụ gửi mail giao dịch (chỉ đổi biến môi trường, không sửa code).** Tạo tài khoản,
+xác minh tên miền backcomtrader.vn (bản ghi SPF/DKIM/DMARC họ đưa), lấy thông tin SMTP rồi đặt trong
+`/etc/backcomtrader/api.env` và khởi động lại API:
+
+| Dịch vụ | `SMTP_HOST` | `SMTP_PORT` | `SMTP_USER` | `SMTP_APP_PASSWORD` |
+|---|---|---|---|---|
+| Brevo | `smtp-relay.brevo.com` | `587` | login SMTP Brevo | SMTP key (SECRET) |
+| Amazon SES | `email-smtp.<region>.amazonaws.com` | `465` | SMTP username (AKIA…) | SMTP password (SECRET) |
+| Resend | `smtp.resend.com` | `465` | `resend` | API key (SECRET) |
+
+Đặt thêm `MAIL_FROM=no-reply@backcomtrader.vn` (địa chỉ gửi đã xác minh; với Gmail để trống = `SMTP_USER`) và nâng
+`MAIL_DAILY_LIMIT` / `MAIL_HOURLY_CAP` theo gói (VD 2000 / 300). Port 587 tự dùng STARTTLS; ép TLS bằng `SMTP_SECURE=true`.
+
 ---
 
 ## 3. Cloudflare Turnstile (captcha) [PLANNED]
@@ -768,6 +789,27 @@ sudo /opt/node24/bin/node /var/www/backcomtrader/api/mail/test.mjs you@gmail.com
 
 `535 Username and Password not accepted`: the normal password was pasted, or the App Password was revoked. Timeout: the
 VPS host blocks outbound 465 → ask the provider to open SMTP (or try `SMTP_PORT=587`).
+
+**Pacing of bulk mail (so Gmail never blocks the account):** automations and campaigns go out one message at a time,
+08:00–21:00 ICT only, 60–180 s random gap, at most 30/hour, and at most 1 mail per customer per 48 h and 3 per week.
+The daily cap warms up from 100 (+25 per clean sending day) to `MAIL_DAILY_LIMIT` minus the transactional reserve.
+A throttling answer (421/450/451/452/454, 5.4.5, rate/quota) or a bounce spike pauses bulk sending 6 h, then 12 h, then
+24 h and alerts the owner (Telegram + mail); transactional mail keeps going, slowly. Optional variables (also editable in
+Admin → Email Campaigns → pacing settings): `MAIL_DAILY_LIMIT=300` (total/day incl. transactional),
+`MAIL_TRANSACTIONAL_RESERVE=100`, `MAIL_HOURLY_CAP=30`, `MAIL_WARMUP_START=100`, `MAIL_WARMUP_STEP=25`.
+
+**When volume grows: switch to a transactional provider (environment only, no code change).** Create an account, verify
+backcomtrader.vn (the SPF/DKIM/DMARC records they give you), then set in `/etc/backcomtrader/api.env` and restart the API:
+
+| Provider | `SMTP_HOST` | `SMTP_PORT` | `SMTP_USER` | `SMTP_APP_PASSWORD` |
+|---|---|---|---|---|
+| Brevo | `smtp-relay.brevo.com` | `587` | Brevo SMTP login | SMTP key (SECRET) |
+| Amazon SES | `email-smtp.<region>.amazonaws.com` | `465` | SMTP username (AKIA…) | SMTP password (SECRET) |
+| Resend | `smtp.resend.com` | `465` | `resend` | API key (SECRET) |
+
+Also set `MAIL_FROM=no-reply@backcomtrader.vn` (the verified sender; empty = `SMTP_USER`, right for Gmail) and raise
+`MAIL_DAILY_LIMIT` / `MAIL_HOURLY_CAP` to the plan (e.g. 2000 / 300). Port 587 uses STARTTLS; force TLS with
+`SMTP_SECURE=true`.
 
 ## 3. Cloudflare Turnstile (captcha) [PLANNED]
 

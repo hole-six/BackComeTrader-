@@ -176,7 +176,7 @@ describe('supported brokers: API', () => {
   });
 
   test('crypto-only jobs are not scheduled; admin lists the 3 and cannot switch a hidden venue on', async () => {
-    assert.deepEqual((await root.get('/api/admin/system/jobs')).body.data.map((j) => j.key).sort(), ['cleanup', 'uid_autocheck']);
+    assert.deepEqual((await root.get('/api/admin/system/jobs')).body.data.map((j) => j.key).sort(), ['cleanup', 'email_campaigns', 'email_lifecycle', 'pwa_push', 'uid_autocheck']);
     assert.deepEqual((await root.get('/api/admin/features')).body.data, { supported: ['exness', 'xm', 'vantage'], crypto: false, forex: true });
     assert.equal((await root.get('/api/admin/me')).body.data.features.crypto, false);
     assert.deepEqual((await root.get('/api/admin/exchanges?paginate=false')).body.data.map((e) => e.slug), ['exness', 'xm', 'vantage']);

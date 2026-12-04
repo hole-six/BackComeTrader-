@@ -47,9 +47,10 @@ export const NAV = [
   ] },
   { id: 'marketing', title: 'Marketing', items: [
     { name: 'Email Marketing', icon: 'mail', children: [
+      { name: 'Chiến Dịch Email', href: '/admin/marketing/campaigns', added: true },
       { name: 'Soạn Email', href: '/admin/marketing/email' },
       { name: 'Mẫu Email', href: '/admin/marketing/templates' },
-      { name: 'Automations', href: '/admin/marketing/automations' },
+      { name: 'Email Tự Động', href: '/admin/marketing/automations' },
       { name: 'Danh Bạ', href: '/admin/marketing/audience' },
       { name: 'Phân Nhóm', href: '/admin/marketing/segments' },
       { name: 'Xem Trước', href: '/admin/marketing/preview' },
@@ -134,10 +135,13 @@ export const ROUTES = [
   { path: '/admin/affiliate-import', screen: 'affiliateImport', mod: 'finance', title: 'Affiliate Import' },
   { path: '/admin/affiliate-data', screen: 'affiliateData', mod: 'finance', title: 'Affiliate Data' },
   // 4. Marketing
+  { path: '/admin/marketing/campaigns', screen: 'emailCampaigns', mod: 'email', title: 'Chiến Dịch Email', added: true },
+  { path: '/admin/marketing/campaigns/new', screen: 'emailCompose', mod: 'email', title: 'Chiến Dịch Mới', added: true },
+  { path: '/admin/marketing/campaigns/:id', screen: 'emailCompose', mod: 'email', title: 'Sửa Chiến Dịch', added: true },
   { path: '/admin/marketing/email', screen: 'mkEmail', mod: 'marketing', title: 'Soạn Email' },
   { path: '/admin/marketing/email/editor', screen: 'mkEditor', mod: 'marketing', title: 'Trình Soạn Email' },
   { path: '/admin/marketing/templates', screen: 'mkTemplates', mod: 'marketing', title: 'Mẫu Email' },
-  { path: '/admin/marketing/automations', screen: 'mkAutomations', mod: 'marketing', title: 'Automations' },
+  { path: '/admin/marketing/automations', screen: 'emailAutomations', mod: 'email', title: 'Email Tự Động' },
   { path: '/admin/marketing/audience', screen: 'mkAudience', mod: 'marketing', title: 'Danh Bạ' },
   { path: '/admin/marketing/segments', screen: 'mkSegments', mod: 'marketing', title: 'Phân Nhóm' },
   { path: '/admin/marketing/preview', screen: 'mkPreview', mod: 'marketing', title: 'Xem Trước Email' },
@@ -263,5 +267,6 @@ export const EN = {
   'Bot EA (Đối Tác)': 'Bot EA (Partners)',
   'Đào tạo đối tác': 'Partner training',
   'Thông Báo Tổng': 'Announcements', 'Thông Báo Mới': 'New Announcement', 'Sửa Thông Báo': 'Edit Announcement',
+  'Chiến Dịch Email': 'Email Campaigns', 'Chiến Dịch Mới': 'New Campaign', 'Sửa Chiến Dịch': 'Edit Campaign', 'Email Tự Động': 'Automated Emails',
 };
 export const navLabel = (s, lang) => (lang === 'en' ? EN[s] || s : s);

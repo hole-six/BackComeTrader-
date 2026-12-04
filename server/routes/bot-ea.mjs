@@ -122,6 +122,8 @@ export function registerBotEaRoutes(route, app) {
       note ? `Ghi chú: ${note}` : '',
       'Kiểm tra trong khu vực đối tác Exness rồi duyệt hoặc từ chối trong trang quản trị.',
     ].filter(Boolean).join('\n\n'), { ctaUrl: `${origin}/admin/bot-ea`, ctaLabel: 'Mở trang duyệt Bot EA', replyTo: u.email });
+    // acknowledgement to the customer (transactional: the answer to their own request)
+    app.mailer.trySend('bot-ea-request', { to: u.email, locale: u.locale, data: { name: u.name, account } });
     ok(ctx.res, ibShape(P('SELECT * FROM bot_ea_ib_requests WHERE id = ?').get(id)), 'created', 201);
   });
 

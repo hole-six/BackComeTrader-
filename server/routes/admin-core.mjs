@@ -12,6 +12,7 @@ import {
   requireAdmin, requireUser, body, assertValid, str, optStr, bool, int, idParam, pageParams, pageInfo, limit, iso, likeClause, json, MIN, DAY,
 } from '../lib/api.mjs';
 import { txShape, TX_JOIN } from '../lib/shapes.mjs';
+import { allowed as mailAllowed, bulkMeta } from '../mail/prefs.mjs';
 
 const BAN_PRESETS = ['Giả Mạo BackComTrader', 'Lừa Đảo Khách', 'Spam / Quảng Cáo', 'Gian Lận Hoàn Phí', 'Nick Ảo / Nick Trùng'];
 const LEAD_STATUS = ['new', 'contacted', 'done', 'spam'];
@@ -592,7 +593,11 @@ export function registerAdminCoreRoutes(route, app) {
     limit(app, `broadcast:${me.id}`, 5, 60 * MIN);
     for (const u of targets) {
       if (bool(b.in_app) || bool(b.in_app_only)) notifier.inApp(u, 'announcement', text.slice(0, 500), { title: subject, link: b.ctaUrl || null });
-      if (!bool(b.in_app_only)) mailer.send('generic', { to: u.email, locale: u.locale, data: { name: u.name, subject, body: text, ctaUrl: b.ctaUrl, ctaLabel: b.ctaLabel } });
+      // a group mail is a broadcast: opt-out respected, paced by the outbox (priority 2), one-click unsubscribe
+      if (!bool(b.in_app_only) && mailAllowed(u, 'promotions')) {
+        mailer.send('generic', { to: u.email, locale: u.locale, data: { name: u.name, subject, body: text, ctaUrl: b.ctaUrl, ctaLabel: b.ctaLabel, _category: 'promotions' },
+          priority: 2, userId: u.id, category: 'promotions', ...bulkMeta(app, u, 'promotions') });
+      }
     }
     const id = Number(P('INSERT INTO broadcasts (subject, body, audience, recipients, actor_id, created_at) VALUES (?,?,?,?,?,?)').run(subject, text, audience, targets.length, me.id, app.now()).lastInsertRowid);
     log(ctx, me, 'broadcast.send', 'broadcast', id, { audience, recipients: targets.length, subject });

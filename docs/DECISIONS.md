@@ -331,6 +331,19 @@
   `TELEGRAM_GOLD_CHAT_ID` is set (`server/gold-telegram-setup.mjs`). Telegram button URL = admin setting "gold"
   (Admin → Cài Đặt → Giá vàng; default https://t.me/backcomtrader16666), public via GET /api/public/gold-config.
 
+- **Customer e-mail system (owner request 2026-12-04):** lifecycle automations + broadcast campaigns go through the
+  same Gmail SMTP outbox, paced so the consumer Gmail account is never blocked (server/mail/pacing.mjs): non-transactional
+  mail is sent one at a time 08:00–21:00 ICT, 60–180 s random gap, ≤ 30/h, ≤ 1 per customer per 48 h and 3 per week,
+  daily cap warming up 100 → +25/clean day → `MAIL_DAILY_LIMIT` (300 incl. transactional) − 100 reserve; throttling
+  answers or bounce spikes auto-pause bulk 6/12/24 h and alert the owner. Transactional mail (verification, security,
+  money, status decisions) is never budgeted or opted out. Every automation is OFF until the owner switches it on
+  (Admin → Email Tự Động); every non-transactional mail has a signed one-click unsubscribe (List-Unsubscribe +
+  List-Unsubscribe-Post) and the customer picks categories in Settings → Email (onboarding / activity / monthly_report /
+  promotions; `weekly_report` retired). Only verified addresses get anything except verification reminders. New tables
+  are created at startup (user_emails, email_campaigns, email_campaign_recipients, email_unsubscribes, mail_state; new
+  mail_outbox columns), no migration number. Onboarding contact Telegram = t.me/backcomtrader16666 (as asked); the
+  mail footer keeps the brand Telegram t.me/backcomtradervn. Moving to Brevo / SES / Resend = env only (docs/KEYS.md §2).
+
 ## Deferred
 - **Domain and deployment:** the user will buy the domain and set up hosting later. Do not deploy yet.
 - **Subdomain for the AI comparison hub:** the name is still open (candidates: compare., ai., hoi.). Content is built

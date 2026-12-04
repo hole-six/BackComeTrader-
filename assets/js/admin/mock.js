@@ -742,6 +742,85 @@ const INTEGRATIONS = [
   { key: 'wallet_reviewers', name: 'Người duyệt ví', desc: 'Danh sách email được mở trang Duyệt Ví.', configured: true, env: [{ name: 'WALLET_REVIEWERS', set: true }], doc: ['google drive', 'tóm tắt', 'summary'], used_by: ['/admin/wallet-reviews'] },
 ];
 
+// customer e-mail system (screens/email.js): pacing + queue, automations, campaigns. Small, in memory, fixed numbers.
+const EM = { seq: 3, cfg: { daily_limit: 500, transactional_reserve: 50, warmup_start: 50, warmup_step: 25, hourly_cap: 60, gap_min_s: 20, gap_max_s: 90, user_gap_hours: 48, user_week_max: 3, send_start_hour: 8, send_end_hour: 21 }, st: { bulk_cap_today: 150, sent_today: { transactional: 12, bulk: 96 }, sent_last_hour_bulk: 18, paused_until: null, pause_reason: null, pause_level: 0 }, autos: null, camps: null };
+const emAuto = (key, category, name, trigger, subject, n) => ({ key, category, name, trigger, enabled: category === 'transactional', subject: { vi: '', en: '' }, intro: { vi: '', en: '' }, defaults: { subject, intro: { vi: 'Xin chào {{name}},', en: 'Hi {{name}},' } }, counts: { sent_total: n * 9, sent_7d: n, sent_30d: n * 4, queued: category === 'transactional' ? 0 : n % 5, failed: n % 3, unsubscribed: n % 4 } });
+function emInit() {
+  if (EM.autos) return;
+  EM.autos = [
+    emAuto('verify_email', 'transactional', { vi: 'Xác minh email', en: 'Verify e-mail' }, { vi: 'Ngay khi khách đăng ký', en: 'Right after sign-up' }, { vi: 'Xác minh email BackComTrader', en: 'Verify your BackComTrader e-mail' }, 41),
+    emAuto('welcome_1', 'onboarding', { vi: 'Chào mừng #1: liên kết sàn', en: 'Welcome #1: link a broker' }, { vi: '1 ngày sau khi xác minh, nếu chưa liên kết sàn', en: '1 day after verifying, if no broker is linked' }, { vi: 'Bắt đầu nhận hoàn phí trong 3 bước', en: 'Start earning rebates in 3 steps' }, 22),
+    emAuto('welcome_2', 'onboarding', { vi: 'Chào mừng #2: video hướng dẫn', en: 'Welcome #2: guide video' }, { vi: '4 ngày sau, nếu vẫn chưa liên kết', en: '4 days later, if still not linked' }, { vi: 'Xem cách mở tài khoản Exness nhận hoàn phí', en: 'How to open an Exness account with rebates' }, 15),
+    emAuto('first_rebate', 'activity', { vi: 'Hoàn phí đầu tiên', en: 'First rebate' }, { vi: 'Khi khách nhận hoàn phí lần đầu', en: 'When a customer gets a first rebate' }, { vi: 'Bạn vừa nhận hoàn phí đầu tiên', en: 'Your first rebate is here' }, 9),
+    emAuto('withdraw_reminder', 'activity', { vi: 'Nhắc rút tiền', en: 'Withdrawal reminder' }, { vi: 'Số dư đủ rút mà 14 ngày chưa rút', en: 'Balance can be withdrawn but untouched for 14 days' }, { vi: 'Bạn có tiền hoàn phí chờ rút', en: 'You have rebates ready to withdraw' }, 6),
+    emAuto('pending_account', 'activity', { vi: 'Tài khoản đang chờ duyệt', en: 'Account awaiting approval' }, { vi: 'Tài khoản sàn chờ duyệt quá 3 ngày', en: 'A broker account pending for over 3 days' }, { vi: 'Tài khoản sàn của bạn đang được kiểm tra', en: 'Your broker account is being checked' }, 4),
+    emAuto('monthly_report', 'monthly_report', { vi: 'Báo cáo hoàn phí tháng', en: 'Monthly rebate report' }, { vi: 'Ngày 1 mỗi tháng, 09:00', en: 'The 1st of each month, 09:00' }, { vi: 'Hoàn phí tháng {{month}} của bạn', en: 'Your rebates for {{month}}' }, 130),
+    emAuto('promotions', 'promotions', { vi: 'Ưu đãi mới', en: 'New promotions' }, { vi: 'Khi có chương trình ưu đãi mới', en: 'When a new promotion starts' }, { vi: 'Ưu đãi mới từ BackComTrader', en: 'New offers from BackComTrader' }, 0),
+  ];
+  const iso = (ms) => new Date(Date.now() + ms).toISOString();
+  const camp = (id, status, name, subject, seg, counts, extra = {}) => ({ id, name, subject, status, segment: seg, locale: '', body: 'Xin chào,\n\nĐây là **email demo**. [Xem chi tiết](/vi/khuyen-mai)\n\n- Ý thứ nhất\n- Ý thứ hai', image_url: '', cta_label: 'Mở App', cta_url: '/vi/app', created_at: iso(-3 * DAY), scheduled_at: null, started_at: null, finished_at: null, announcement_id: null, counts: { recipients: 0, queued: 0, sent: 0, failed: 0, skipped: 0, unsubscribed: 0, ...counts }, eta_at: null, ...extra });
+  EM.camps = [
+    camp(3, 'sending', 'Demo: Exness hoàn phí x2', 'Hoàn phí x2 cho tài khoản Exness mới', { type: 'not_backcom' }, { recipients: 412, queued: 268, sent: 140, failed: 2, skipped: 2, unsubscribed: 1 }, { started_at: iso(-DAY), eta_at: iso(2 * DAY) }),
+    camp(2, 'done', 'Demo: Báo lịch nghỉ lễ', 'Lịch nghỉ lễ và thời gian xử lý rút tiền', { type: 'all' }, { recipients: 380, sent: 371, failed: 3, skipped: 6, unsubscribed: 4 }, { started_at: iso(-9 * DAY), finished_at: iso(-7 * DAY) }),
+    camp(1, 'draft', '', 'Demo: Hướng dẫn rút tiền về ví', { type: 'active' }, {}),
+  ];
+}
+const emPacing = () => {
+  emInit();
+  const h = new Date(Date.now() + 7 * 3600e3).getUTCHours(); const quiet = h < EM.cfg.send_start_hour || h >= EM.cfg.send_end_hour;
+  const broadcast = EM.camps.filter((c) => c.status === 'sending').reduce((a, c) => a + c.counts.queued, 0);
+  const queue = { transactional: 0, lifecycle: 14, broadcast, total_bulk: 14 + broadcast };
+  return { config: { ...EM.cfg }, state: { ...EM.st, quiet_now: quiet, next_bulk_at: quiet ? null : new Date(Date.now() + 45e3).toISOString() }, queue, eta_at: queue.total_bulk ? new Date(Date.now() + Math.ceil(queue.total_bulk / 150) * DAY).toISOString() : null };
+};
+function emPool(seg, locale) {
+  const s = seg || { type: 'all' };
+  let rows = DB.users.filter((u) => u.email_verified_at && u.status === 'active');
+  if (locale) rows = rows.filter((u) => (u.country === 'VN' ? 'vi' : 'en') === locale);
+  let unmatched = [];
+  if (s.type === 'not_backcom') rows = rows.filter((u) => !(u.exchanges_count + u.forex_connections));
+  else if (s.type === 'active') rows = rows.filter((u) => u.total_backcom_cashback_amount_cents > 0 || u.id % 3 === 0);
+  else if (s.type === 'broker') { const i = ['exness', 'xm', 'vantage'].indexOf(s.broker); rows = rows.filter((u) => u.id % 3 === Math.max(0, i)); }
+  else if (s.type === 'inactive') rows = rows.filter((u) => !u.last_login_at || Date.parse(u.last_login_at) < Date.now() - (+s.days || 30) * DAY);
+  else if (s.type === 'emails') { const want = (s.emails || []).map((e) => String(e).toLowerCase()); rows = rows.filter((u) => want.includes(u.email)); unmatched = want.filter((e) => !rows.some((u) => u.email === e)); }
+  const recipients = rows.filter((u) => u.email_notifications).length;
+  return { recipients, opted_out: rows.length - recipients, unmatched, eta_at: recipients ? new Date(Date.now() + Math.ceil(recipients / 150) * DAY).toISOString() : null };
+}
+const emEsc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+function emHtml({ subject, body, image_url, cta_label, cta_url, locale }) {
+  const inline = (t) => emEsc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2" style="color:#b8860b">$1</a>');
+  const blocks = String(body || '').split(/\n{2,}/).map((p) => p.trim()).filter(Boolean).map((p) => {
+    const img = p.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/); if (img) return `<p><img src="${emEsc(img[2])}" alt="${emEsc(img[1])}" style="max-width:100%;border-radius:8px"></p>`;
+    const lines = p.split('\n'); if (lines.every((l) => l.startsWith('- '))) return `<ul>${lines.map((l) => `<li>${inline(l.slice(2))}</li>`).join('')}</ul>`;
+    return `<p>${lines.map(inline).join('<br>')}</p>`;
+  }).join('');
+  const hi = locale === 'en' ? 'Hi Demo,' : 'Xin chào Demo,';
+  const html = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${emEsc(subject)}</title></head><body style="margin:0;background:#f6f5f1;font-family:Arial,sans-serif;color:#121110"><div style="max-width:600px;margin:0 auto;padding:16px"><div style="background:#121110;color:#FFC72C;padding:16px 20px;border-radius:8px 8px 0 0;font-weight:700">BackComTrader <span style="color:#999;font-weight:400;font-size:12px">DEMO</span></div>${image_url ? `<img src="${emEsc(image_url)}" alt="" style="display:block;width:100%">` : ''}<div style="background:#fff;padding:20px;font-size:15px;line-height:1.6"><p>${hi}</p>${blocks}${cta_label && cta_url ? `<p><a href="${emEsc(cta_url)}" style="display:inline-block;background:#FFC72C;color:#121110;padding:10px 18px;border-radius:8px;font-weight:700;text-decoration:none">${emEsc(cta_label)}</a></p>` : ''}</div><p style="font-size:12px;color:#777;text-align:center">${locale === 'en' ? 'Unsubscribe' : 'Huỷ nhận email'} · BackComTrader</p></div></body></html>`;
+  return { subject, html, size_bytes: new Blob([html]).size };
+}
+const emCamp = (id) => { emInit(); return EM.camps.find((c) => c.id === +id); };
+const emCheck = (b) => { const e = {}; if (!b.subject) e.subject = ['required']; if (b.send && b.send !== 'draft' && !String(b.body || '').trim()) e.body = ['required']; if (b.cta_url && !/^(https?:\/\/|\/)\S*$/.test(b.cta_url)) e.cta_url = ['invalid_link']; if (b.send === 'schedule' && !(Date.parse(b.scheduled_at) > Date.now())) e.scheduled_at = ['in_past']; return Object.keys(e).length ? fail(422, 'validation_failed', e) : null; };
+const emStart = (c, when) => { const n = emPool(c.segment, c.locale).recipients; c.counts = { recipients: n, queued: n, sent: 0, failed: 0, skipped: 0, unsubscribed: 0 }; if (when === 'now') { c.status = 'sending'; c.started_at = new Date().toISOString(); c.eta_at = new Date(Date.now() + Math.ceil(n / 150) * DAY).toISOString(); } else { c.status = 'scheduled'; c.scheduled_at = when; } };
+const emFields = (b) => ({ name: b.name || '', subject: b.subject, body: b.body || '', image_url: b.image_url || '', cta_label: b.cta_label || '', cta_url: b.cta_url || '', segment: b.segment || { type: 'all' }, locale: b.locale || '' });
+on('GET', '/api/admin/email/overview', () => ok({ smtp: { configured: true, host: 'smtp.gmail.com' }, pacing: emPacing() }));
+on('PUT', '/api/admin/email/pacing', ({ b }) => { for (const k of Object.keys(EM.cfg)) if (b[k] !== undefined) EM.cfg[k] = +b[k]; return ok(emPacing()); });
+on('POST', '/api/admin/email/pacing/resume', () => { EM.st.paused_until = null; EM.st.pause_reason = null; return ok(emPacing()); });
+on('GET', '/api/admin/email/automations', () => { emInit(); return ok({ automations: EM.autos, job: { last_run_at: new Date(Date.now() - 6 * 60e3).toISOString(), next_at: new Date(Date.now() + 9 * 60e3).toISOString() } }); });
+on('PUT', '/api/admin/email/automations/{key}', ({ p, b }) => { emInit(); const a = EM.autos.find((x) => x.key === p.key); if (!a) return fail(404, 'not_found'); if (b.enabled !== undefined) a.enabled = !!b.enabled; for (const l of ['vi', 'en']) { if (b['subject_' + l] !== undefined) a.subject[l] = b['subject_' + l]; if (b['intro_' + l] !== undefined) a.intro[l] = b['intro_' + l]; } return ok(a); });
+on('GET', '/api/admin/email/automations/{key}/preview', ({ p, q }) => { emInit(); const a = EM.autos.find((x) => x.key === p.key); const l = q.locale === 'en' ? 'en' : 'vi'; return a ? ok(emHtml({ subject: a.subject[l] || a.defaults.subject[l], body: `${a.intro[l] || a.defaults.intro[l]}\n\n**${a.name[l]}**: ${a.trigger[l]}.`, cta_label: l === 'en' ? 'Open the app' : 'Mở App', cta_url: '/vi/app', locale: l })) : fail(404, 'not_found'); });
+on('POST', '/api/admin/email/automations/{key}/test', () => ok({ to: 'root@demo.invalid' }));
+on('GET', '/api/admin/email/campaigns', () => { emInit(); return ok({ campaigns: EM.camps.map(({ body, image_url, cta_label, cta_url, ...c }) => c) }); });
+on('GET', '/api/admin/email/campaigns/{id}', ({ p }) => { const c = emCamp(p.id); return c ? ok(c) : fail(404, 'not_found'); });
+on('POST', '/api/admin/email/campaigns', ({ b }) => { emInit(); const bad = emCheck(b); if (bad) return bad; const c = { id: ++EM.seq, status: 'draft', created_at: new Date().toISOString(), scheduled_at: null, started_at: null, finished_at: null, announcement_id: null, eta_at: null, counts: { recipients: 0, queued: 0, sent: 0, failed: 0, skipped: 0, unsubscribed: 0 }, ...emFields(b) }; if (b.send === 'now') emStart(c, 'now'); else if (b.send === 'schedule') emStart(c, b.scheduled_at); EM.camps.unshift(c); return { status: 201, data: c, message: 'created' }; });
+on('PUT', '/api/admin/email/campaigns/{id}', ({ p, b }) => { const c = emCamp(p.id); if (!c) return fail(404, 'not_found'); if (!['draft', 'scheduled'].includes(c.status)) return fail(422, 'invalid_transition'); const bad = emCheck({ ...b, send: 'draft' }); if (bad) return bad; Object.assign(c, emFields(b)); return ok(c); });
+on('POST', '/api/admin/email/campaigns/{id}/send', ({ p, b }) => { const c = emCamp(p.id); if (!c || !['draft', 'scheduled'].includes(c.status)) return fail(422, 'invalid_transition'); emStart(c, b.when === 'now' ? 'now' : b.when); return ok(c); });
+on('POST', '/api/admin/email/campaigns/{id}/cancel', ({ p }) => { const c = emCamp(p.id); if (!c || !['sending', 'scheduled'].includes(c.status)) return fail(422, 'invalid_transition'); c.status = 'cancelled'; c.counts.queued = 0; c.finished_at = new Date().toISOString(); c.eta_at = null; return ok(c); });
+on('DELETE', '/api/admin/email/campaigns/{id}', ({ p }) => { const c = emCamp(p.id); if (!c || !['draft', 'cancelled'].includes(c.status)) return fail(422, 'invalid_transition'); EM.camps = EM.camps.filter((x) => x !== c); return ok(null, 'deleted'); });
+on('POST', '/api/admin/email/segment-count', ({ b }) => ok(emPool(b.segment, b.locale)));
+on('POST', '/api/admin/email/preview', ({ b }) => ok(emHtml(b)));
+on('POST', '/api/admin/email/test', ({ b }) => (b.subject ? ok({ to: 'root@demo.invalid' }) : fail(422, 'validation_failed', { subject: ['required'] })));
+on('POST', '/api/admin/announcements/image', ({ b }) => ok({ url: b.file && W.Blob && b.file instanceof W.Blob ? URL.createObjectURL(b.file) : '/assets/img/brand/brokers/exness.webp' }));
+on('POST', '/api/admin/announcements/{id}/email', ({ p, b }) => { emInit(); const c = { id: ++EM.seq, status: 'draft', created_at: new Date().toISOString(), scheduled_at: null, started_at: null, finished_at: null, announcement_id: +p.id, eta_at: null, counts: {}, ...emFields({ name: `Thông báo #${p.id}`, subject: `Demo: thông báo #${p.id}`, body: 'Nội dung thông báo (demo).', segment: b.segment, locale: b.locale }) }; emStart(c, 'now'); EM.camps.unshift(c); return { status: 201, data: { campaign: c }, message: 'created' }; });
+
 // ------------------------------------------------------------------------------------------------ entry
 export async function handle(method, path, q = {}, b = {}) {
   load();

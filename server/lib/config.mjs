@@ -126,6 +126,16 @@ export function buildConfig(vars = {}) {
       // Google shows app passwords as "abcd efgh ijkl mnop"; the spaces are not part of the secret.
       pass: String(vars.SMTP_APP_PASSWORD || '').replace(/\s+/g, ''),
       fromName: vars.MAIL_FROM_NAME || 'BackComTrader',
+      // sender address when the SMTP login is not an address (Brevo / Amazon SES / Resend: docs/KEYS.md); default SMTP_USER
+      from: String(vars.MAIL_FROM || '').trim(),
+    },
+    // outbox pacing for non-transactional mail (server/mail/pacing.mjs); the admin can override in Admin -> Email
+    mail: {
+      dailyLimit: Number(vars.MAIL_DAILY_LIMIT) > 0 ? Number(vars.MAIL_DAILY_LIMIT) : 300,
+      transactionalReserve: Number(vars.MAIL_TRANSACTIONAL_RESERVE) >= 0 && vars.MAIL_TRANSACTIONAL_RESERVE !== undefined && vars.MAIL_TRANSACTIONAL_RESERVE !== '' ? Number(vars.MAIL_TRANSACTIONAL_RESERVE) : 100,
+      hourlyCap: Number(vars.MAIL_HOURLY_CAP) > 0 ? Number(vars.MAIL_HOURLY_CAP) : 30,
+      warmupStart: Number(vars.MAIL_WARMUP_START) > 0 ? Number(vars.MAIL_WARMUP_START) : 100,
+      warmupStep: Number(vars.MAIL_WARMUP_STEP) >= 0 && vars.MAIL_WARMUP_STEP ? Number(vars.MAIL_WARMUP_STEP) : 25,
     },
     dbPath: resolveDbPath(vars.DB_PATH),
     adminEmails: list(vars.ADMIN_EMAILS),
