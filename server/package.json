@@ -16,6 +16,7 @@
     "seed:build": "node db/seed/build.mjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "1.10.0",
     "nodemailer": "10.5.0"
   }
 }

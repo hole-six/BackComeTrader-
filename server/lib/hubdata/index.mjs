@@ -13,6 +13,7 @@
 //   vn_stocks      every 2 h (no per-symbol calls)           analysis/vn-stocks.json
 //   vn_news        every 30 min (round-robin, ≤1 req/s)      analysis/vn-news/<SYM>.json
 //   vn_events      hourly                                    news/vn-events.json
+//   outlook        checks every 5 min; runs after 08:00 + 15:30 ICT and after high-impact US releases   analysis/outlook/<asset>.json + index.json (+ outlook.db)
 //   replay_sync    every 6 h                                <HUB_REPLAY_DIR>/<KEY>/<yyyy-mm>.json (private, served by /api/hub/replay/bars)
 // Jobs marked heavy (large upstream payloads) never run at the same time, to keep the service under its memory cap.
 // Started from index.mjs when JOBS is on and HUB_DATA is not "off". Job modules load lazily, so a broken module only
@@ -40,6 +41,7 @@ export function hubJobs() {
     { key: 'vn_stocks', due: every(2 * H), run: lazy('./vn-fundamentals.mjs', 'build'), timeoutMs: 10 * M, retryMs: 30 * M },
     { key: 'vn_news', due: every(30 * M), run: lazy('./vn-fundamentals.mjs', 'buildNews'), timeoutMs: 10 * M, retryMs: 30 * M },
     { key: 'vn_events', due: every(H), run: lazy('./vn-fundamentals.mjs', 'buildEvents'), timeoutMs: 5 * M, retryMs: 30 * M },
+    { key: 'outlook', due: every(5 * M), run: lazy('./outlook.mjs', 'build'), timeoutMs: 10 * M, retryMs: 10 * M },
     { key: 'replay_sync', due: every(6 * H), run: (ctx) => ctx.replay.syncAll(), timeoutMs: 20 * M, retryMs: H },
   ];
 }

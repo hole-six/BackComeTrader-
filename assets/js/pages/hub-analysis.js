@@ -2,14 +2,14 @@
  * Behaviour rebuilt from docs/research/rea/turtle-hub/analysis-news-bds/LEDGER.md (HUB-analysis-news-bds-1…54, 95–100);
  * no third-party code, text or data. Views (URL param a_v): vn (VN stock screener) · crypto (crypto fundamentals) ·
  * us (US stocks + stock page: charts + DCF card) · compare · pe (index valuation P/E + CAPE) · macro-<slug> (vn30, us500,
- * crypto, gold, wti) · ticker-<SYM> (VN ticker page: tiles, 15-year charts, valuation, technical chart, ratios, news).
+ * crypto, gold, wti, usd: outlook card + data panel) · ticker-<SYM> (VN ticker page: tiles, 15-year charts, valuation, technical chart, ratios, news).
  * Data (our own, never the reference backend):
  *   browser, keyless: DefiLlama lite/protocols2 + overview/fees (revenue, holders revenue), CoinGecko simple/price,
  *                     alternative.me Fear & Greed, World Bank indicators, BCChartData quotes (Hyperliquid/Binance)
  *   our server jobs (static JSON, stubs in server/integrations/hub-analysis.mjs, contract src/api/hub.md):
  *                     /data/analysis/vn-stocks.json, vn-prices.json, vn-tick.json, us-stocks.json (| us-index.json), us/<SYM>.json,
  *                     vn/<SYM>.json, vn-ohlc/<SYM>.json, vn-news/<SYM>.json, crypto.json,
- *                     index-pe/summary.json + index-pe/<key>.json, macro.json
+ *                     index-pe/summary.json + index-pe/<key>.json, macro.json, outlook/<asset>.json + outlook/index.json
  * The pure core (formulas + vectors) is exported for devtools/parity-hub-analysis-news-bds.cjs.
  */
 (function () {
@@ -335,6 +335,31 @@
   // HUB-39 retry plan: 2 retries spaced 2.5 s, never on 404
   function shouldRetry(status, attempt) { return status !== 404 && attempt < 2; }
 
+  // Macro outlook cards (/data/analysis/outlook/<asset>.json, server/lib/hubdata/outlook.mjs): macro page slug → asset key
+  var OUTLOOK_KEY = { vn30: 'vn', us500: 'us', crypto: 'crypto', gold: 'gold', wti: 'oil', usd: 'usd' };
+  function olTone(v) { return v === 'pos' ? 'up' : v === 'neg' ? 'dn' : 'flat'; }
+  // "dd/mm hh:mm" in Vietnam time (the server writes UTC ISO times)
+  function olTime(iso) {
+    var t = Date.parse(iso); if (!isFinite(t)) return '—';
+    var d = new Date(t + 7 * 36e5), p = function (n) { return ('0' + n).slice(-2); };
+    return p(d.getUTCDate()) + '/' + p(d.getUTCMonth() + 1) + ' ' + p(d.getUTCHours()) + ':' + p(d.getUTCMinutes());
+  }
+  // the one-line header: "Nhận định vĩ mô: Tiêu cực 1–3 tháng · trạng thái Risk-off · độ tự tin 68% · cập nhật 04/12 15:30"
+  function outlookLine(o, lang) {
+    var L = lang === 'en' ? 'en' : 'vi';
+    if (!o || !o.verdict) return L === 'en' ? 'Macro outlook: —' : 'Nhận định vĩ mô: —';
+    return (L === 'en' ? 'Macro outlook: ' : 'Nhận định vĩ mô: ') + o.verdict[L] + ' ' + o.horizon[L] + ' · ' + (L === 'en' ? 'state ' : 'trạng thái ') + o.state[L] +
+      ' · ' + (L === 'en' ? 'confidence ' : 'độ tự tin ') + o.confidence + '% · ' + (L === 'en' ? 'updated ' : 'cập nhật ') + olTime(o.updated);
+  }
+  // why the server ran: "slot 08:00 ICT" | "release: <title>" | "init" | "manual"
+  function olReason(r, lang) {
+    var en = lang === 'en', m = /^slot (\d\d:\d\d)/.exec(r || '');
+    if (m) return (en ? 'Scheduled ' : 'Định kỳ ') + m[1];
+    if (/^release: /.test(r || '')) return (en ? 'After: ' : 'Sau tin: ') + r.slice(9);
+    if (r === 'init') return en ? 'First run' : 'Bản đầu tiên';
+    return en ? 'Manual run' : 'Chạy thủ công';
+  }
+
   var CORE = {
     cagr: cagr, lastVal: lastVal, sma: sma, newsAge: newsAge, cut: cut, priceStale: priceStale, chgLabel: chgLabel, vnScenarios: vnScenarios,
     scenarioIvR: scenarioIvR, rimValue: rimValue, monthSums: monthSums, sum365: sum365, chgOver: chgOver, regimeLabel: regimeLabel, shouldRetry: shouldRetry,
@@ -342,7 +367,8 @@
     yAxis: yAxis, xStep: xStep, chartH: chartH, disc: disc, inRange: inRange, vnHours: vnHours, sortRows: sortRows, sortUs: sortUs,
     PRESETS: PRESETS, dcf3: dcf3, dcfSchedule: dcfSchedule, impliedShares: impliedShares, scenarioIv: scenarioIv, verdict: verdict,
     fmtUSD: fmtUSD, fmtUsdC: fmtUsdC, searchScore: searchScore, searchRank: searchRank, cmpBest: cmpBest, cmpYRange: cmpYRange,
-    overlay: overlay, lsNorm: lsNorm, lsParams: lsParams, wlCsv: wlCsv, wlSlug: wlSlug, csvParse: csvParse, wlImport: wlImport
+    overlay: overlay, lsNorm: lsNorm, lsParams: lsParams, wlCsv: wlCsv, wlSlug: wlSlug, csvParse: csvParse, wlImport: wlImport,
+    OUTLOOK_KEY: OUTLOOK_KEY, outlookLine: outlookLine, olTime: olTime, olTone: olTone, olReason: olReason
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = CORE;
   if (typeof window === 'undefined') return;
@@ -358,7 +384,8 @@
     { slug: 'us500', vi: 'S&P 500', en: 'S&P 500', pe: 'sp500', quotes: ['US500', 'NAS100'], wb: 'US' },
     { slug: 'crypto', vi: 'Crypto', en: 'Crypto', quotes: ['BTCUSDT', 'ETHUSDT', 'SOLUSDT'], fng: true },
     { slug: 'gold', vi: 'Vàng', en: 'Gold', quotes: ['XAUUSD', 'XAGUSD'] },
-    { slug: 'wti', vi: 'Dầu WTI', en: 'WTI oil', quotes: ['WTI', 'BRENT'] }
+    { slug: 'wti', vi: 'Dầu WTI', en: 'WTI oil', quotes: ['WTI', 'BRENT'] },
+    { slug: 'usd', vi: 'USD / Tỷ giá', en: 'USD / FX', quotes: [], chart: 'M:DXY', fred: ['DFF', 'DGS2', 'DGS10', 'T10Y2Y', 'DTWEXBGS', 'CPIAUCSL'] }
   ];
   var MOAT = { wide: ['Rộng', 'Wide'], narrow: ['Hẹp', 'Narrow'], none: ['Không', 'None'], eroding: ['Xói mòn', 'Eroding'] };
   var ICON = {
@@ -1702,16 +1729,84 @@
       });
     }
 
-    // =================== Macro pages (HUB-51…53) — data panel, no AI text ===================
+    // =================== Macro outlook card (rules engine on the server; optional AI summary, labelled) ===================
+    function outlookCard(el, o) {
+      var tone = olTone(o.verdict.key), ai = o.headline && o.headline.by === 'ai';
+      var li = function (items, cls) { return '<ul class="' + cls + '">' + items.join('') + '</ul>'; };
+      var why = (o.why || []).map(function (b) {
+        return '<li' + (b.against ? ' class="an-ol-against"' : '') + '>' + (b.against ? '<em>' + T('Ngược chiều', 'Against') + '</em> ' : '') + esc(b[L]) +
+          '<small>' + esc(b.src || '') + (b.at ? ' · ' + esc(b.at.slice(8, 10) + '/' + b.at.slice(5, 7)) : '') + '</small></li>';
+      });
+      var wrong = (o.wrong_if || []).map(function (w) { return '<li>' + esc(w[L]) + '</li>'; });
+      var sect = (o.sectors || []).map(function (s) {
+        var c = s.effect === 'benefit' ? 'up' : s.effect === 'hurt' ? 'dn' : 'flat';
+        return '<li><b class="an-ol-eff ' + c + '">' + (s.effect === 'benefit' ? T('Hưởng lợi', 'Benefits') : s.effect === 'hurt' ? T('Bất lợi', 'Hurt') : T('Trái chiều', 'Mixed')) + '</b><span><strong>' + esc(s.sector[L]) + '</strong> — ' + esc(s.why[L]) + '</span></li>';
+      });
+      var hist = (o.history || []).map(function (h) {
+        var v = { pos: [T('Tích cực', 'Positive'), 'up'], neu: [T('Trung tính', 'Neutral'), 'flat'], neg: [T('Tiêu cực', 'Negative'), 'dn'] }[h.verdict] || ['—', 'flat'];
+        return '<li class="an-ol-h-' + v[1] + '"><time>' + esc(olTime(h.at)) + '</time><b class="' + v[1] + '">' + esc(v[0]) + '</b><span>' + h.prob + '% · ' + T('tự tin ', 'conf. ') + h.confidence + '%</span><small>' + esc(olReason(h.reason, L)) + (h.by === 'ai' ? ' · AI' : '') + '</small></li>';
+      });
+      var news = ai && o.ai && o.ai.news && o.ai.news.length ? '<details class="an-ol-news"><summary>' + T('Tin đã đưa cho AI (' + o.ai.news.length + ')', 'Headlines given to the AI (' + o.ai.news.length + ')') + '</summary><ul>' +
+        o.ai.news.map(function (n) { return '<li><a href="' + esc(n.url) + '" target="_blank" rel="noopener nofollow">' + esc(n.title) + '</a> <small>' + esc(n.source || '') + '</small></li>'; }).join('') + '</ul></details>' : '';
+      el.innerHTML = '<details class="an-card an-ol an-ol-' + tone + '" open data-ol>' +
+        '<summary class="an-ol-line"><span>' + T('Nhận định vĩ mô', 'Macro outlook') + ':</span> <b class="' + tone + '">' + esc(o.verdict[L]) + '</b> ' + esc(o.horizon[L]) +
+          ' <i>·</i> ' + T('trạng thái', 'state') + ' <b>' + esc(o.state[L]) + '</b> <i>·</i> ' + T('độ tự tin', 'confidence') + ' <b>' + o.confidence + '%</b> <i>·</i> ' + T('cập nhật', 'updated') + ' ' + esc(olTime(o.updated)) + '</summary>' +
+        '<div class="an-ol-body">' +
+          '<div class="an-ol-tiles">' +
+            '<div class="an-ol-v ' + tone + '"><span>' + T('Nhận định', 'Verdict') + '</span><b>' + esc(o.verdict[L]) + '</b><small>' + esc(o.long[L]) + '</small></div>' +
+            '<div><span>' + T('Kỳ hạn', 'Horizon') + '</span><b>' + esc(o.horizon[L]) + '</b><small>' + T('Điểm tổng hợp', 'Composite score') + ' ' + (o.score > 0 ? '+' : '') + String(o.score.toFixed(2)).replace('.', L === 'vi' ? ',' : '.') + '</small></div>' +
+            '<div><span>' + T('Độ tự tin', 'Confidence') + '</span><b>' + o.confidence + '%</b><i class="an-ol-meter"><i style="width:' + o.confidence + '%"></i></i></div>' +
+            '<div><span>' + T('Xác suất kịch bản chính', 'Main-scenario probability') + '</span><b>' + o.prob + '%</b><small>' + esc(o.scenario[L]) + '</small></div>' +
+          '</div>' +
+          '<h3 class="an-ol-head">' + esc(o.headline[L]) + '</h3>' +
+          (ai ? '<p class="an-ol-ai">' + esc(o.ai && o.ai.label ? o.ai.label[L] : T('Tóm tắt do AI viết từ dữ liệu', 'Summary written by AI from the data')) + (o.ai && o.ai.model ? ' · ' + esc(o.ai.model) : '') + '</p>' : '') +
+          '<p class="an-ol-sum">' + esc(o.summary[L]) + '</p>' +
+          '<div class="an-ol-cols">' +
+            '<section><h4>' + T('Vì sao', 'Why') + '</h4>' + li(why, 'an-ol-why') + '</section>' +
+            '<section><h4>' + T('Nhận định sai nếu', 'Wrong if') + '</h4>' + li(wrong, 'an-ol-wrong') + '</section>' +
+          '</div>' +
+          (sect.length ? '<section><h4>' + T('Ngành', 'Sectors') + '</h4>' + li(sect, 'an-ol-sect') + '</section>' : '') +
+          '<section class="an-ol-chg"><h4>' + T('Thay đổi so với các lần trước', 'Changes vs earlier updates') + '</h4><p>' + esc(o.changes[L]) + '</p></section>' +
+          news +
+          '<div class="an-ol-foot"><button type="button" class="an-btn an-btn-sm" data-ol-hist aria-expanded="false"><span>' + T('Xem lịch sử nhận định', 'Show outlook history') + '</span> (' + hist.length + ')</button>' +
+            '<small>' + T('Nguồn: ', 'Sources: ') + esc((o.sources || []).join(' · ')) + '</small></div>' +
+          '<ol class="an-ol-hist" hidden>' + hist.join('') + '</ol>' +
+          '<p class="an-ol-disc">' + esc(o.disclaimer ? o.disclaimer[L] : T('Không phải lời khuyên đầu tư.', 'Not investment advice.')) + ' ' +
+            T('Nhận định được tính tự động bằng quy tắc minh bạch trên số liệu thật (08:00, 15:30 và sau tin quan trọng của Mỹ).', 'Computed automatically by transparent rules on real data (08:00, 15:30 ICT and after major US releases).') + '</p>' +
+        '</div></details>';
+      var hb = el.querySelector('[data-ol-hist]'), hl = el.querySelector('.an-ol-hist');
+      hb.addEventListener('click', function () { hl.hidden = !hl.hidden; hb.setAttribute('aria-expanded', String(!hl.hidden)); hb.firstElementChild.textContent = hl.hidden ? T('Xem lịch sử nhận định', 'Show outlook history') : T('Ẩn lịch sử nhận định', 'Hide outlook history'); });
+      var det = el.querySelector('[data-ol]');
+      if (ctx.store.get('ol-closed', false)) det.open = false;
+      det.addEventListener('toggle', function () { ctx.store.set('ol-closed', !det.open); });
+    }
+    function outlookStrip(el, idx, cur) {
+      var names = {}; MACROS.forEach(function (m) { if (OUTLOOK_KEY[m.slug]) names[OUTLOOK_KEY[m.slug]] = m; });
+      el.innerHTML = '<nav class="an-ol-strip" aria-label="' + T('Nhận định các thị trường', 'Outlook by market') + '">' + (idx.assets || []).map(function (a) {
+        var m = names[a.asset]; if (!m) return '';
+        var tone = olTone(a.verdict), v = { pos: T('Tích cực', 'Positive'), neu: T('Trung tính', 'Neutral'), neg: T('Tiêu cực', 'Negative') }[a.verdict];
+        return '<button type="button" data-go="macro-' + m.slug + '"' + (a.asset === cur ? ' class="on" aria-current="page"' : '') + '><span>' + esc(m[L]) + '</span><b class="' + tone + '">' + esc(v) + ' ' + a.prob + '%</b></button>';
+      }).join('') + '</nav>';
+    }
+
+    // =================== Macro pages (HUB-51…53) — outlook card + data panel ===================
     function viewMacro(slug) {
       var m = MACROS.find(function (x) { return x.slug === slug; }) || MACROS[0];
+      var okey = OUTLOOK_KEY[m.slug];
       main.innerHTML = '<section class="an-detail"><h1 class="an-mh1">' + esc(m[L]) + ' <span class="an-mute">— ' + T('bối cảnh vĩ mô', 'macro context') + '</span></h1>' +
-        '<p class="an-mute">' + T('Số liệu thực tế từ nguồn công khai; không có nhận định do AI viết.', 'Factual figures from public sources; no AI-written calls.') + ' · <a href="#" data-chart-link>' + T('Xem biểu đồ kỹ thuật →', 'Open the technical chart →') + '</a></p>' +
+        '<p class="an-mute">' + T('Nhận định tính bằng quy tắc trên số liệu thật, có nguồn và thời điểm cho từng con số.', 'Outlook computed by rules on real data, with a source and a date for every number.') + ' · <a href="#" data-chart-link>' + T('Xem biểu đồ kỹ thuật →', 'Open the technical chart →') + '</a></p>' +
+        '<div data-ol-strip></div><div data-outlook><div class="an-card an-ol-skel"><span class="an-skel"></span></div></div>' +
         '<details class="an-card an-macro" open><summary>' + T('Bảng số liệu vĩ mô', 'Macro data panel') + '</summary><div class="an-mgrid" data-mgrid><span class="an-skel"></span></div></details>' +
         (m.pe ? '<div data-pe></div><p><a href="#" data-go-pe>' + T('Xem P/E của tất cả chỉ số →', 'See the P/E of every index →') + '</a></p>' : '') +
         '<p class="an-info">' + T('Chỉ để tham khảo, không phải khuyến nghị đầu tư.', 'Reference only, not investment advice.') + '</p></section>';
-      main.querySelector('[data-chart-link]').addEventListener('click', function (e) { e.preventDefault(); ctx.openChart(m.quotes[0] || (m.slug === 'vn30' ? 'US500' : 'XAUUSD')); });
+      main.querySelector('[data-chart-link]').addEventListener('click', function (e) { e.preventDefault(); ctx.openChart(m.chart || m.quotes[0] || (m.slug === 'vn30' ? 'US500' : 'XAUUSD')); });
       var gp = main.querySelector('[data-go-pe]'); if (gp) gp.addEventListener('click', function (e) { e.preventDefault(); show('pe'); });
+      var olEl = main.querySelector('[data-outlook]'), stripEl = main.querySelector('[data-ol-strip]');
+      getJson(DATA + 'outlook/' + okey + '.json', { fresh: true }).then(function (o) { if (olEl.isConnected) outlookCard(olEl, o); }).catch(function () {
+        olEl.innerHTML = '<div class="an-card an-ol-empty"><p class="an-mute">' + T('Nhận định vĩ mô đang được máy chủ chuẩn bị (cập nhật 08:00 và 15:30 hằng ngày).', 'The macro outlook is being prepared by our server (updated 08:00 and 15:30 ICT daily).') + '</p></div>';
+      });
+      getJson(DATA + 'outlook/index.json', { fresh: true }).then(function (idx) { if (stripEl.isConnected) outlookStrip(stripEl, idx, okey); }).catch(function () {});
+      stripEl.addEventListener('click', function (e) { var b = e.target.closest('[data-go]'); if (b) { e.preventDefault(); show(b.getAttribute('data-go')); } });
       if (m.pe) peCard(main.querySelector('[data-pe]'), m.pe, T('Định giá P/E so với lịch sử', 'P/E valuation vs history'));
       var grid = main.querySelector('[data-mgrid]'), tiles = [];
       function paint() { grid.innerHTML = tiles.length ? tiles.map(function (t) { return '<div class="an-mt"><span>' + esc(t[0]) + '</span><b class="' + (t[2] || '') + '">' + esc(t[1]) + '</b><small>' + esc(t[3] || '') + '</small></div>'; }).join('') : '<p class="an-mute">' + T('Chưa có số liệu.', 'No figures yet.') + '</p>'; }
@@ -1728,7 +1823,7 @@
           }).catch(function () {}));
         });
       }
-      jobs.push(getJson(DATA + 'macro.json').then(function (j) { (j.series || []).filter(function (s) { return !s.for || s.for.indexOf(m.slug) >= 0; }).forEach(function (s) { tiles.push([s[L] || s.name, s.value, '', (s.date || '') + ' · ' + (s.source || 'FRED')]); }); }).catch(function () {}));
+      jobs.push(getJson(DATA + 'macro.json').then(function (j) { (j.series || []).filter(function (s) { return m.fred ? m.fred.indexOf(s.id) >= 0 : !s.for || s.for.indexOf(m.slug) >= 0; }).forEach(function (s) { tiles.push([s[L] || s.name, s.value, '', (s.date || '') + ' · ' + (s.source || 'FRED')]); }); }).catch(function () {}));
       // paint as each source answers (a slow third-party API must not hold back our own figures), and once more at the end
       jobs.forEach(function (j) { j.then(function () { if (tiles.length) paint(); }); });
       Promise.all(jobs).then(paint);

@@ -994,7 +994,7 @@
       <div class="sig-mtf is-neutral" data-k="mtf"><div class="sig-mtf-l"><i>●</i> <span data-k="mtfL">${esc(T.loading)}</span></div><div class="sig-mtf-d" data-k="mtfD"></div><div class="sig-chips" data-k="chips"></div>
       <svg class="sig-gauge" viewBox="0 0 200 112" aria-hidden="true">${[0, 1, 2, 3, 4].map((z) => { const a0 = Math.PI * (1 - z / 5), a1 = Math.PI * (1 - (z + 1) / 5); const p = (a) => `${(100 + 80 * Math.cos(a)).toFixed(2)},${(100 - 80 * Math.sin(a)).toFixed(2)}`; return `<path class="sig-arc z${z}" d="M${p(a0)} A80 80 0 0 1 ${p(a1)}"/>`; }).join('')}<g class="sig-needle" data-k="needle" transform="rotate(0 100 100)"><path d="M97 100 L100 30 L103 100 Z"/><circle cx="100" cy="100" r="6"/></g><text x="22" y="111">${esc(T.strongDown)}</text><text x="178" y="111" text-anchor="end">${esc(T.strongUp)}</text></svg></div></section>`;
   }
-  const macroHtml = () => `<section class="sig-sec" data-sec="macro"><h3>${esc(T.macro)} <i class="sig-badge is-flat" data-k="macro">—</i></h3><button type="button" class="sig-link" data-act="macro">${esc(T.macroLink)}</button></section>`;
+  const macroHtml = () => `<section class="sig-sec" data-sec="macro"><h3>${esc(T.macro)} <i class="sig-badge is-flat" data-k="macro">—</i></h3><p class="sig-sum sig-ol" data-k="ol" hidden></p><button type="button" class="sig-link" data-act="macro">${esc(T.macroLink)}</button></section>`;
   const newsHtml = () => `<section class="sig-sec" data-sec="news"><h3>${esc(T.news)}</h3><div class="sig-news" data-k="news"><p class="sig-empty">${esc(T.newsNone)}</p></div><button type="button" class="sig-link" data-act="news">${esc(T.newsMore)}</button></section>`;
   // spot coins: derivatives positioning of the same coin's USDT perp + trading hours; stocks: liquidity + trading hours
   function dailySidebarHtml(a) {
@@ -1038,7 +1038,7 @@
     else if (act === 'fund') ctx.go('analysis', { sym: a.label });
     else if (act === 'tape') ctx.go('structure', { ms: msSym(a), mlayers: '["tape"]' });
     else if (act === 'pos' || act === 'opt') ctx.go('structure', { ms: msSym(a) });
-    else if (act === 'macro') ctx.go('analysis', { view: 'macro' });
+    else if (act === 'macro') ctx.go('analysis', { a_v: 'macro-' + (OL_PAGE[olKey(a)] || 'vn30') });
     else if (act === 'news') ctx.go('news', { q: a.label });
     else if (act === 'wladd') { const o = wlLoad(); if (!o.includes(a.slug)) { o.push(a.slug); wlSave(o); renderWl(); } }
     else if (act === 'wlpick') openPicker(b, false);
@@ -1324,7 +1324,7 @@
       whale.list = old.concat(whale.list).slice(-3000); whale.dirty = true; const m = q('wsince'); if (m) m.textContent = T.since24;
     });
     every(() => { if (whale.dirty) { whale.dirty = false; renderWhale(); } }, 1000);
-    loadMacro().then(paintMacro).catch(() => paintMacro(null));
+    loadMacro().then(paintMacro).catch(() => paintMacro(null)); paintOutlook(a);
     const liq = () => { if (!a.crypto || !a.base) { liqData = null; q('liqS').textContent = T.liqNone; q('liqR').textContent = ''; redrawLiq(); return; } M.oiRows(a.base).then((rows) => { if (A !== a) return; const m = C.liqModel(rows); liqData = m; paintLiq(); }).catch(() => { if (A === a) { q('liqS').textContent = T.liqErr; } }); };
     liq(); every(liq, 300000);
     const pos = () => M.positioning(a.base || a.label, a.hl).then((p) => { if (A === a) paintPos(p); }).catch(() => {});
@@ -1335,7 +1335,7 @@
     let rz = 0; const onR = () => { clearTimeout(rz); rz = setTimeout(redrawLiq, 250); }; addEventListener('resize', onR); offs.push(() => removeEventListener('resize', onR));
   }
   function startDailyCards(a) {
-    loadMacro().then(paintMacro).catch(() => paintMacro(null));
+    loadMacro().then(paintMacro).catch(() => paintMacro(null)); paintOutlook(a);
     const news = () => paintNews(); news(); every(news, 600000);
     if (a.spot) { const drv = () => M.spotDeriv(a.base).then((d) => { if (A === a) paintDeriv(d); }).catch(() => { if (A === a) paintDeriv(null); }); drv(); every(drv, 60000); }
     if (a.stock) paintLiqd(a);
@@ -1361,6 +1361,19 @@
     q('wcnt').textContent = rows.length ? rows.length + ' ' + T.orders : '—';
     const last = rows.slice(-5).reverse(); const box = q('wrows');
     box.innerHTML = last.length ? last.map((t) => `<div class="sig-wrow"><span class="sig-wt">${C.fmtHMS(t.ts)}</span><span class="sig-venue">${esc(C.venueLabel(t.venue))}</span><span class="${t.side === 'buy' ? 'is-up' : 'is-down'}">${t.side === 'buy' ? '▲' : '▼'}</span><b class="r ${t.side === 'buy' ? 'is-up' : 'is-down'}">${C.fmtUsdShort(t.usd)}</b></div>`).join('') : `<p class="sig-empty">${esc(T.noTrades)}</p>`;
+  }
+  // macro outlook line for this asset (/data/analysis/outlook/<key>.json, server/lib/hubdata/outlook.mjs; full card in Phân tích → Vĩ mô)
+  const OL_PAGE = { vn: 'vn30', us: 'us500', gold: 'gold', oil: 'wti', crypto: 'crypto', usd: 'usd' };
+  const olKey = (a) => (a.crypto || a.spot ? 'crypto' : a.stock === 'vn' || a.stock === 'us' ? a.stock : { gold: 'gold', silver: 'gold', wti: 'oil', vn30f1m: 'vn', sp500: 'us', us100: 'us' }[a.slug] || null);
+  function paintOutlook(a) {
+    const el = q('ol'), k = olKey(a); if (!el || !k) return;
+    fetch('/data/analysis/outlook/' + k + '.json', { headers: { accept: 'application/json' } }).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((o) => {
+      if (A !== a || !o || !o.verdict || !el.isConnected) return;
+      const en = ctx.lang === 'en', lg = en ? 'en' : 'vi', tone = o.verdict.key === 'pos' ? 'up' : o.verdict.key === 'neg' ? 'down' : 'flat';
+      const d = new Date(Date.parse(o.updated) + 7 * 3600000), p2 = (n) => String(n).padStart(2, '0');
+      el.innerHTML = `${en ? 'Macro outlook' : 'Nhận định vĩ mô'}: <b class="is-${tone}">${esc(o.verdict[lg])}</b> ${esc(o.horizon[lg])} · ${en ? 'state' : 'trạng thái'} ${esc(o.state[lg])} · ${en ? 'confidence' : 'độ tự tin'} ${o.confidence}% · ${p2(d.getUTCDate())}/${p2(d.getUTCMonth() + 1)} ${p2(d.getUTCHours())}:${p2(d.getUTCMinutes())}<br><span>${esc(o.headline[lg])}</span>`;
+      el.hidden = false;
+    });
   }
   function paintMacro(r) { const b = q('macro'); if (!b) return; const m = r ? C.macroBadge(r.state, r.confidence, ctx.lang) : { text: '—', cls: 'flat' }; b.textContent = m.text; b.className = 'sig-badge is-' + m.cls; }
   function paintLiq() {

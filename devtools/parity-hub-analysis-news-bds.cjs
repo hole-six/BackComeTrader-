@@ -141,6 +141,10 @@ function phaseNode() {
   check('HUB-34/47 VN scenarios: good = g1 (= fair value), medium = g1 × 0.7, bad = g1 × 0.5 with discount × 1.1, decreasing', close(A.scenarioIvR(d0, 12231, sc[0][1], sc[0][2]), 44202, 1e-9) && close(sc[1][1], 0.0735, 1e-9) && close(sc[2][2], 0.1177, 1e-9) &&
     A.scenarioIvR(d0, 12231, sc[1][1], sc[1][2]) < 44202 && A.scenarioIvR(d0, 12231, sc[2][1], sc[2][2]) < A.scenarioIvR(d0, 12231, sc[1][1], sc[1][2]));
   check('HUB-53 regime labels: equity risk-on/off (+ strong), metals safe-haven, oil bull/bear; unknown key → raw key, neutral', A.regimeLabel('risk-on')[1] === 'up' && A.regimeLabel('strong-risk-off', 'en')[0] === 'Strong risk-off' && A.regimeLabel('safe-haven-up')[1] === 'up' && A.regimeLabel('bearish')[1] === 'dn' && A.regimeLabel('weird').join() === 'weird,flat');
+  check('OUTLOOK header line: verdict, horizon, state, confidence, update time in ICT; reasons; every macro page has an outlook key',
+    A.outlookLine({ verdict: { vi: 'Tiêu cực', en: 'Negative' }, horizon: { vi: '1–3 tháng', en: '1–3 months' }, state: { vi: 'Risk-off', en: 'Risk-off' }, confidence: 68, updated: '2026-12-04T08:30:00Z' }, 'vi') === 'Nhận định vĩ mô: Tiêu cực 1–3 tháng · trạng thái Risk-off · độ tự tin 68% · cập nhật 04/12 15:30' &&
+    A.outlookLine(null, 'en') === 'Macro outlook: —' && A.olReason('slot 15:30 ICT') === 'Định kỳ 15:30' && A.olReason('release: CPI m/m', 'en') === 'After: CPI m/m' && A.olTone('pos') === 'up' &&
+    Object.keys(A.OUTLOOK_KEY).join() === 'vn30,us500,crypto,gold,wti,usd');
   check('HUB-39 retry plan: 2 retries on errors, never on 404', A.shouldRetry(500, 0) && A.shouldRetry(0, 1) && !A.shouldRetry(500, 2) && !A.shouldRetry(404, 0));
   check('HUB-92 quarterly resample: mean of medians, min of mins, max of maxes, sum of counts', JSON.stringify(B.quarterly([['2024-01-01', 10, 8, 12, 5], ['2024-02-01', 12, 9, 14, 3], ['2024-04-01', 20, null, null, 1]])) === JSON.stringify([['2024-01-01', 11, 8, 14, 8], ['2024-04-01', 20, null, null, 1]]));
 }
@@ -229,12 +233,28 @@ const distCg = { tags: ['Nội thành', 'Mẫu'], as_of: '2026-11', as_of_alt: '
   sections: ['Vị trí', 'Dân số', 'Hạ tầng', 'Quy hoạch và dự án', 'Đặc điểm thị trường', 'Góc nhìn đầu tư'].map((t) => ({ title: t, body: 'Nội dung mẫu do BackComTrader viết.' })),
   series: [{ cat: 'chung-cu', points: mpts(60) }, { cat: 'nha-rieng', points: mpts(200) }], series_alt: [{ cat: 'chung-cu', points: mpts(55).map((p) => [p[0], p[1]]) }] };
 
+// macro outlook card (server/lib/hubdata/outlook.mjs shape; synthetic text and numbers)
+const olHist = Array.from({ length: 5 }, (_, k) => ({ at: iso(NOW - k * 12 * 3600e3), verdict: k < 3 ? 'neg' : 'neu', prob: 70 - k, confidence: 66 - k, score: -0.4 + k * 0.05, reason: k === 1 ? 'release: Non-Farm Employment Change' : 'slot 08:00 ICT', by: 'rules' }));
+const outlookCrypto = { v: 1, engine: 'bct-outlook-1', asset: 'crypto', name: { vi: 'Bitcoin', en: 'Bitcoin' }, long: { vi: 'Crypto (mẫu)', en: 'Crypto (sample)' }, updated: iso(NOW - 3600e3),
+  horizon: { vi: '1–3 tháng', en: '1–3 months' }, verdict: { key: 'neg', vi: 'Tiêu cực', en: 'Negative', sign: -1 }, state: { key: 'risk_off', vi: 'Risk-off', en: 'Risk-off' },
+  score: -0.42, prob: 69, confidence: 66, coverage: 1,
+  headline: { vi: 'Bitcoin tiêu cực 1–3 tháng: tiêu đề mẫu', en: 'Bitcoin negative over 1–3 months: sample headline', by: 'rules' },
+  summary: { vi: 'Đoạn tóm tắt mẫu do BackComTrader viết.', en: 'Sample summary written by BackComTrader.', by: 'rules' },
+  scenario: { vi: 'Kịch bản mẫu', en: 'Sample scenario' },
+  why: [1, 2, 3].map((k) => ({ id: 'f' + k, pts: -0.1 * k, against: false, vi: 'Bằng chứng mẫu ' + k, en: 'Sample evidence ' + k, src: 'Nguồn mẫu', at: '2026-12-0' + k })).concat([{ id: 'f4', pts: 0.05, against: true, vi: 'Yếu tố ngược mẫu', en: 'Sample opposing factor', src: 'Nguồn mẫu', at: '2026-12-01' }]),
+  wrong_if: [1, 2, 3].map((k) => ({ vi: 'Điều kiện mẫu ' + k, en: 'Sample condition ' + k })),
+  sectors: [{ sector: { vi: 'Ngành A', en: 'Sector A' }, effect: 'benefit', why: { vi: 'lý do mẫu', en: 'sample reason' } }, { sector: { vi: 'Ngành B', en: 'Sector B' }, effect: 'hurt', why: { vi: 'lý do mẫu', en: 'sample reason' } }],
+  changes: { vi: 'Giữ nhận định Tiêu cực (mẫu).', en: 'Negative call kept (sample).' }, factors: [], sources: ['Nguồn mẫu'], disclaimer: { vi: 'Không phải lời khuyên đầu tư.', en: 'Not investment advice.' }, history: olHist };
+const outlookIndex = { v: 1, updated: iso(NOW - 3600e3), state: { key: 'risk_off' }, assets: ['vn', 'us', 'gold', 'usd', 'oil', 'crypto'].map((a, k) => ({ asset: a, verdict: ['pos', 'neu', 'neg'][k % 3], prob: 60 + k, confidence: 50, headline: { vi: 'x', en: 'x' }, updated: iso(NOW) })) };
+
 const json = (route, body) => route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(body) });
 function makeRouter(state) {
   return async (route) => {
     const u = new URL(route.request().url()), p = u.pathname;
     if (/turtletrading\.vn$/i.test(u.hostname)) { state.turtle.push(u.href); return route.abort(); }
     if (u.hostname === 'localhost') {
+      // the chart is sign-in gated (site-auth.js; nginx auth_request live): a fake signed-in member, as devtools/chart-mobile-serve.cjs
+      if (p === '/api/auth/me' || p === '/api/auth/refresh') return json(route, { success: true, message: null, data: { user: { id: 'qa-parity', name: 'QA Parity', email: 'qa@example.invalid', role: 'member' } } });
       if (p.startsWith('/data/') || /econcal\.json$/.test(p)) { state.hits[p] = (state.hits[p] || 0) + 1; state.urls.push(u.href); }
       if (state.no && p.startsWith('/data/')) return route.fulfill({ status: 404, body: 'nf' });
       if (state.usReduced && p === '/data/analysis/us-stocks.json') return route.fulfill({ status: 404, body: 'nf' });
@@ -245,7 +265,7 @@ function makeRouter(state) {
         '/data/analysis/us-stocks.json': { updated: '2026-12-01', rows: usRows }, '/data/analysis/index-pe/summary.json': IPE_SUM,
         '/data/news/feed.json': feedJson(), '/data/news/earnings.json': earnings, '/data/news/vn-events.json': vnEvents, '/data/news/kalshi.json': kalshi,
         '/data/bds/summary.json': bdsSummary, '/data/bds/districts.json': bdsDistricts, '/data/bds/trend/regions.json': bdsRegions, '/data/bds/trend/vn.json': bdsTrend.vn, '/data/bds/trend/ha-noi.json': bdsTrend['ha-noi'], '/data/bds/province/ha-noi.json': bdsProv,
-        '/data/analysis/us/ACME.json': usAcme, '/data/analysis/vn/FPT.json': vnFpt, '/data/analysis/vn/GRN.json': vnGrn, '/data/analysis/vn/BNK.json': vnBnk, '/api/market/bars': usBars, '/data/analysis/vn-ohlc/FPT.json': ohlc, '/data/analysis/vn-news/FPT.json': vnNews, '/data/bds/district/cau-giay.json': distCg,
+        '/data/analysis/us/ACME.json': usAcme, '/data/analysis/vn/FPT.json': vnFpt, '/data/analysis/vn/GRN.json': vnGrn, '/data/analysis/vn/BNK.json': vnBnk, '/api/market/bars': usBars, '/data/analysis/vn-ohlc/FPT.json': ohlc, '/data/analysis/vn-news/FPT.json': vnNews, '/data/bds/district/cau-giay.json': distCg, '/data/analysis/outlook/crypto.json': outlookCrypto, '/data/analysis/outlook/index.json': outlookIndex,
         '/vi/tools/economic-calendar/econcal.json': econcal(), '/en/tools/economic-calendar/econcal.json': econcal()
       };
       const m = /^\/data\/analysis\/index-pe\/([a-z0-9_]+)\.json$/.exec(p);
@@ -404,6 +424,16 @@ async function phaseAnalysis(browser) {
   // macro
   await page.click('.an-head [data-dd]'); await page.click('.an-ddm [data-go="macro-crypto"]'); await page.waitForSelector('.an-mt');
   check('HUB-52 macro data panel (factual tiles, no AI text) — Fear & Greed from alternative.me', /Fear & Greed/.test(await page.textContent('[data-mgrid]')));
+  await page.waitForSelector('[data-ol] .an-ol-why li');
+  const ol = await page.evaluate(() => { const c = document.querySelector('[data-ol]'); return { line: c.querySelector('.an-ol-line').textContent.replace(/\s+/g, ' ').trim(), tiles: c.querySelectorAll('.an-ol-tiles > div').length, why: c.querySelectorAll('.an-ol-why li').length, against: c.querySelectorAll('.an-ol-why .an-ol-against').length, wrong: c.querySelectorAll('.an-ol-wrong li').length, sect: c.querySelectorAll('.an-ol-sect li').length, chg: c.querySelector('.an-ol-chg p').textContent, disc: c.querySelector('.an-ol-disc').textContent, ai: !!c.querySelector('.an-ol-ai'), strip: document.querySelectorAll('.an-ol-strip button').length, on: (document.querySelector('.an-ol-strip button.on') || {}).textContent }; });
+  check('OUTLOOK card: header line, 4 verdict tiles, why (3 + 1 against), wrong-if 3, sectors, change log, disclaimer, no AI label for rule text, market strip',
+    ol.line.startsWith('Nhận định vĩ mô: Tiêu cực 1–3 tháng · trạng thái Risk-off · độ tự tin 66% · cập nhật ') && ol.tiles === 4 && ol.why === 4 && ol.against === 1 && ol.wrong === 3 && ol.sect === 2 && /Giữ nhận định/.test(ol.chg) && /Không phải lời khuyên đầu tư/.test(ol.disc) && !ol.ai && ol.strip === 6 && /Crypto/.test(ol.on), ol);
+  await page.click('[data-ol-hist]');
+  const hi = await page.evaluate(() => ({ n: document.querySelectorAll('.an-ol-hist li:not([hidden])').length, vis: !document.querySelector('.an-ol-hist').hidden, first: document.querySelector('.an-ol-hist li').textContent, btn: document.querySelector('[data-ol-hist]').getAttribute('aria-expanded') }));
+  check('OUTLOOK "Xem lịch sử nhận định" opens the timeline of past verdicts (time, verdict, probability, reason)', hi.vis && hi.n === 5 && /Tiêu cực/.test(hi.first) && /70%/.test(hi.first) && /Định kỳ 08:00/.test(hi.first) && hi.btn === 'true', hi);
+  await page.screenshot({ path: path.join(SHOTS, 'analysis-macro-outlook-1440.png'), fullPage: false });
+  await page.click('.an-ol-strip [data-go="macro-usd"]'); await page.waitForSelector('.an-ol-empty');
+  check('OUTLOOK missing file → honest empty state; USD page listed in the macro menu', /đang được máy chủ chuẩn bị/.test(await page.textContent('.an-ol-empty')) && /a_v=macro-usd/.test(await qs(page)));
   await page.click('.an-head [data-dd]'); await page.click('.an-ddm [data-go="macro-vn30"]'); await page.waitForSelector('tr[data-k]');
   const mk = await page.$$eval('tr[data-k]', (t) => t.map((x) => x.getAttribute('data-k')));
   check('HUB-10/51 macro VN30 embeds the P/E card with VN-Index + VN30 only', mk.join() === 'vnindex,vn30' && /World Bank/.test(await page.textContent('[data-mgrid]')), mk);
@@ -746,6 +776,11 @@ async function phaseMobile(browser) {
     const mob = await page.evaluate(() => ({ sd: getComputedStyle(document.querySelector('.an-pet th.an-sd')).display, zs: getComputedStyle(document.querySelector('.an-zone .zs')).display, zl: getComputedStyle(document.querySelector('.an-zone .zl')).display, sw: document.documentElement.scrollWidth }));
     if (theme === 'dark') check('HUB-9 ≤560 px: ±1σ hidden, short zone label shown, no page-level horizontal scroll', mob.sd === 'none' && mob.zs === 'inline' && mob.zl === 'none' && mob.sw <= 390, mob);
     await page.screenshot({ path: path.join(SHOTS, `analysis-pe-390-${theme}.png`) });
+    await page.goto(BASE + '/vi/tools/chart/?tab=analysis&a_v=macro-crypto', { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('[data-ol] .an-ol-why li', { timeout: 20000 });
+    const om = await page.evaluate(() => ({ tiles: getComputedStyle(document.querySelector('.an-ol-tiles')).gridTemplateColumns.split(' ').length, cols: getComputedStyle(document.querySelector('.an-ol-cols')).gridTemplateColumns.split(' ').length, sw: document.documentElement.scrollWidth, cw: document.querySelector('[data-ol]').getBoundingClientRect().width }));
+    if (theme === 'dark') check('OUTLOOK 390 px: tiles 2×2, why / wrong-if stacked, card fits, no page-level horizontal scroll', om.tiles === 2 && om.cols === 1 && om.sw <= 390 && om.cw <= 390, om);
+    await page.screenshot({ path: path.join(SHOTS, `analysis-macro-outlook-390-${theme}.png`), fullPage: true });
     await page.goto(BASE + '/vi/tools/chart/?tab=analysis&a_v=vn', { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('.an [data-side]');
     if (theme === 'dark') check('HUB-23 ≤720 px: filters collapse into a closed "Bộ lọc" details', !(await page.$eval('.an [data-side]', (d) => d.open)) && (await page.$eval('.an-side > summary', (s) => getComputedStyle(s).display)) !== 'none');

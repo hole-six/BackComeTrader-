@@ -27,6 +27,7 @@ Site production: `https://backcomtrader.vn`, VPS `14.225.255.110`. API chạy b�
 | 3 | Cloudflare Turnstile | Captcha cho kiểm tra tài khoản, đánh giá sàn, tạo nhóm sync chart | `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Khi các tính năng đó chạy [PLANNED] | Miễn phí |
 | 4 | Telegram bot | Khách liên kết Telegram, lệnh /balance /rebates..., thông báo hoàn phí/rút tiền, cảnh báo admin | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_ADMIN_CHAT_ID` (`TELEGRAM_BOT_USERNAME`, `TELEGRAM_WEBHOOK_SECRET` do lệnh cài đặt tự điền) | Khi muốn dùng bot [v1] | Miễn phí |
 | 4b | OANDA (chart gold/FX) | Giá XAUUSD, XAGUSD, FX (và CFD OANDA) trên /vi/tools/chart khớp mã OANDA:* của TradingView | `OANDA_API_TOKEN`, `OANDA_ACCOUNT_ID`, `OANDA_ENV` (lệnh cài đặt tự điền 2 biến sau) | Tuỳ chọn [v1] | Miễn phí (tài khoản Practice/demo) |
+| 4c | Claude API (tóm tắt vĩ mô bằng AI) | Tiêu đề + đoạn tóm tắt do AI viết trên thẻ "Nhận định vĩ mô" (Phân tích → Vĩ mô); không có khoá thì vẫn chạy bằng văn bản quy tắc | `ANTHROPIC_API_KEY` (`OUTLOOK_AI_MODEL`, `OUTLOOK_AI_BUDGET_USD` do lệnh cài đặt điền) | Tuỳ chọn | ≈ 6–7 USD/tháng (Sonnet 5.5), trần mặc định 10 USD |
 | 5 | Cổng IB/partner các sàn forex | Đồng bộ/nhập hoa hồng để hoàn phí cho khách | `EXNESS_PARTNER_API_KEY`, `EXNESS_PARTNER_API_SECRET` (các sàn khác: nhập file) | [PLANNED] | Miễn phí |
 | 6 | Affiliate API các sàn crypto | Đồng bộ UID được mời + hoa hồng | `OKX_AFF_*`, `BYBIT_AFF_*`, `BINANCE_AFF_*`, `BITGET_AFF_*`, `BINGX_AFF_*`, `MEXC_AFF_*`, `GATE_AFF_*`, `KUCOIN_AFF_*` | [PLANNED] | Miễn phí |
 | 7 | Phương thức chi trả rút tiền | Chi trả rút tiền cho khách | `PAYOUT_MODE` (+ `PAYOUT_*` nếu tự động) | [PLANNED] | Phí mạng/sàn |
@@ -401,6 +402,34 @@ phép; đây là quyết định của chủ site (xem docs/DECISIONS.md).
 
 ---
 
+## 4c. Claude API — tóm tắt vĩ mô bằng AI [tuỳ chọn]
+
+**Mở khoá:** thẻ "Nhận định vĩ mô" (Phân tích → Vĩ mô và dòng vĩ mô ở Signal) có tiêu đề + đoạn tóm tắt do AI viết, gắn
+nhãn **"Tóm tắt do AI viết từ dữ liệu"**. AI chỉ viết lại 2 phần đó từ số liệu của bộ quy tắc (và tối đa 8 tiêu đề tin gần
+nhất trong nguồn tin của mình); phần "Vì sao", "Nhận định sai nếu", "Ngành", lịch sử thay đổi luôn là của bộ quy tắc. Máy chủ
+kiểm tra câu trả lời (độ dài, tiếng Việt có dấu, có đúng nhãn nhận định, **không có con số nào ngoài dữ liệu đã đưa**); sai
+một điều là dùng lại văn bản quy tắc. **Chưa có khoá thì mọi thứ vẫn chạy**, chỉ là không có đoạn do AI viết.
+
+1. Đăng nhập https://console.anthropic.com → **Settings → Billing**: nạp tiền (ví dụ 10–20 USD) → **Settings → API keys →
+   Create key**. Khoá có dạng `sk-ant-…`. **Không** dán khoá vào chat, e-mail hay file trong repo (mục 0).
+2. SSH vào VPS rồi chạy:
+
+```bash
+sudo /opt/node24/bin/node /var/www/backcomtrader/api/ai-setup.mjs
+```
+
+   Lệnh hỏi khoá (gõ ẩn, hiện `*`), model (Enter = `claude-sonnet-5-5`) và trần chi tiêu mỗi tháng (Enter = 10 USD),
+   kiểm tra khoá bằng một yêu cầu miễn phí (`GET /v1/models/<model>`, không tính token), in một dòng `ok: key …abcd works …`
+   kèm ước tính chi phí, ghi 3 biến vào `/etc/backcomtrader/api.env` (mode 600) rồi khởi động lại `backcomtrader-api`.
+3. Lần chạy kế tiếp (08:00, 15:30 hoặc sau tin quan trọng của Mỹ) sẽ có đoạn AI. Kiểm tra:
+   `curl -s https://backcomtrader.vn/data/analysis/outlook/index.json` → `"ai":{"model":…,"ok":6,…}`.
+
+**Chi phí:** tối đa 1 lần gọi cho mỗi tài sản mỗi lần chạy (6 tài sản × ~2,5 lần/ngày ≈ 450 lần/tháng; ≈ 3 000 token vào +
+800 token ra mỗi lần) ≈ **6–7 USD/tháng** với Sonnet 5.5 (2 USD / 10 USD mỗi triệu token vào/ra). Máy chủ cộng chi phí thật
+theo số token API trả về và **dừng gọi** trong tháng khi chạm trần `OUTLOOK_AI_BUDGET_USD`.
+**Tắt:** đặt `OUTLOOK_AI=off` (hoặc xoá `ANTHROPIC_API_KEY`) trong `/etc/backcomtrader/api.env` rồi
+`sudo systemctl restart backcomtrader-api`. Lộ khoá: Console → API keys → **Delete**, tạo khoá mới, chạy lại lệnh trên.
+
 ## 5. Cổng IB/partner của các sàn forex [PLANNED]
 
 **Mở khoá:** đối soát hoa hồng IB của từng tài khoản khách để cộng hoàn phí vào ví (nguồn `api_batch` hoặc
@@ -642,6 +671,7 @@ Production: `https://backcomtrader.vn`, VPS `14.225.255.110`. The API runs on it
 | 3 | Cloudflare Turnstile | Captcha for account checker, broker reviews, chart sync groups | `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | When those ship [PLANNED] | Free |
 | 4 | Telegram bot | Customer Telegram linking, /balance /rebates... commands, rebate/withdrawal notifications, admin alerts | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_ADMIN_CHAT_ID` (`TELEGRAM_BOT_USERNAME`, `TELEGRAM_WEBHOOK_SECRET` filled by the setup command) | When you want the bot [v1] | Free |
 | 4b | OANDA (chart gold/FX) | XAUUSD, XAGUSD, FX (and OANDA CFDs) on /vi/tools/chart priced like TradingView's OANDA:* symbols | `OANDA_API_TOKEN`, `OANDA_ACCOUNT_ID`, `OANDA_ENV` (the last two filled by the setup command) | Optional [v1] | Free (Practice/demo account) |
+| 4c | Claude API (AI macro summary) | AI-written headline + summary on the "Macro outlook" card (Analysis → Macro); without a key the rule-based text is shown | `ANTHROPIC_API_KEY` (`OUTLOOK_AI_MODEL`, `OUTLOOK_AI_BUDGET_USD` filled by the setup command) | Optional | ≈ 6–7 USD/month (Sonnet 5.5), default cap 10 USD |
 | 5 | Forex broker IB portals | Commission sync/import for rebates | `EXNESS_PARTNER_API_KEY`, `EXNESS_PARTNER_API_SECRET` (others: file import) | [PLANNED] | Free |
 | 6 | Crypto affiliate APIs | Invitee UIDs + commissions sync | `OKX_AFF_*`, `BYBIT_AFF_*`, `BINANCE_AFF_*`, `BITGET_AFF_*`, `BINGX_AFF_*`, `MEXC_AFF_*`, `GATE_AFF_*`, `KUCOIN_AFF_*` | [PLANNED] | Free |
 | 7 | Payout method | Paying out withdrawals | `PAYOUT_MODE` (+ `PAYOUT_*` if automatic) | [PLANNED] | Network/exchange fees |
@@ -1002,6 +1032,26 @@ The token is **never** printed. `--help` lists the options (`--env=practice|live
 permission; that is the owner's decision (see docs/DECISIONS.md).
 
 ---
+
+## 4c. Claude API — AI macro summary [optional]
+
+**Unlocks:** an AI-written headline + summary on the "Macro outlook" card (Analysis → Macro, and the macro line in Signal),
+labelled **"Tóm tắt do AI viết từ dữ liệu"**. The model only rewrites those two parts from the rule engine's numbers (plus at
+most 8 recent headlines from our own feed); "why", "wrong if", sectors and the change log always stay rule-based. The server
+validates every answer (length, Vietnamese diacritics, the verdict label, **no number that is not in the facts given**) and
+falls back to the rule text on any failure. **Everything works without a key**, just without the AI paragraph.
+
+1. Sign in at https://console.anthropic.com → **Settings → Billing**: add credit (e.g. 10–20 USD) → **Settings → API keys →
+   Create key** (`sk-ant-…`). Never paste it into chat, e-mail or the repo (section 0).
+2. On the VPS: `sudo /opt/node24/bin/node /var/www/backcomtrader/api/ai-setup.mjs` — asks for the key (hidden), the model
+   (Enter = `claude-sonnet-5-5`) and a monthly cap (Enter = 10 USD), checks the key with a free call, writes the three
+   variables to `/etc/backcomtrader/api.env` (mode 600) and restarts the API.
+3. The next run (08:00, 15:30 ICT or after a major US release) carries the AI text; `/data/analysis/outlook/index.json`
+   then shows `"ai":{"model":…,"ok":6,…}`.
+
+**Cost:** ≤ 1 call per asset per run (≈ 450 calls/month, ≈ 3,000 input + 800 output tokens each) ≈ **6–7 USD/month** on
+Sonnet 5.5; real spend is tracked from the API's token counts and calls stop for the month at `OUTLOOK_AI_BUDGET_USD`.
+**Off:** `OUTLOOK_AI=off` (or remove `ANTHROPIC_API_KEY`) and restart.
 
 ## 5. Forex broker IB / partner portals [PLANNED]
 

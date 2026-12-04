@@ -343,6 +343,18 @@
   mail_outbox columns), no migration number. Onboarding contact Telegram = t.me/backcomtrader16666 (as asked); the
   mail footer keeps the brand Telegram t.me/backcomtradervn. Moving to Brevo / SES / Resend = env only (docs/KEYS.md §2).
 
+- **Macro outlook: deterministic engine + optional AI summary (owner-approved 2026-12-04; replaces "no AI text" for this
+  card only):** server job `outlook` (server/lib/hubdata/outlook.mjs, rules in server/lib/outlook/engine.mjs) scores 6 asset
+  classes (VN, US, gold, USD, oil, crypto) from transparent factor rules on our own collected data (relay daily bars, FRED,
+  econ calendar surprises, index P/E percentiles, CFTC COT, funding, F&G), maps the score to Tích cực / Trung tính / Tiêu cực
+  (±0.15), probability and confidence by fixed formulas, and fills every text from templates with the real numbers, sources
+  and dates; never invents a figure. Runs after 08:00 + 15:30 ICT and after high-impact US releases; history in SQLite
+  (`outlook.db`). Layer 2 is OFF without `ANTHROPIC_API_KEY`: with it, ≤ 1 Claude Messages API call per asset per run
+  (default model claude-sonnet-5-5, official SDK, server-side refusal fallback, structured JSON output) rewrites only the
+  headline + summary from the facts, is validated (no number outside the facts, verdict word present, length, language) and
+  falls back to the rule text on any failure; monthly cap `OUTLOOK_AI_BUDGET_USD` (default 10). AI text is always labelled
+  "Tóm tắt do AI viết từ dữ liệu". No text from the reference app is used.
+
 ## Deferred
 - **Domain and deployment:** the user will buy the domain and set up hosting later. Do not deploy yet.
 - **Subdomain for the AI comparison hub:** the name is still open (candidates: compare., ai., hoi.). Content is built
