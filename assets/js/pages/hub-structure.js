@@ -297,7 +297,7 @@
       rl: 'Đang tải lại (giới hạn tần suất)…', reconnect: 'Đang kết nối lại…', noData: 'Không có dữ liệu cho {s}', srvErr: 'Lỗi máy chủ (HTTP {n})', tradfiNa: '{s}: chuỗi quyền chọn Mỹ cần nguồn dữ liệu có phí (máy chủ). Nến dùng hợp đồng Hyperliquid {p}.',
       focus: 'Chế độ tập trung', fit: 'Fit', stale: 'Sổ lệnh cũ — không vẽ', venues: 'Sàn', loading: 'Đang tải…',
       guideT: 'Cách đọc Market Structure', guideBody: '<h3>Dữ liệu gộp từ đâu</h3><p>Nến lấy từ hợp đồng vĩnh cửu Hyperliquid (cổ phiếu/ETF dùng hợp đồng HIP-3 tương ứng). Lệnh khớp và thanh lý được gộp trực tiếp từ Binance (spot + perp), Bybit, OKX, Hyperliquid và Coinbase kể từ lúc bạn mở trang.</p><h3>Khối lượng đã khớp và lệnh chờ</h3><p>Footprint, CVD, Big Tape và Liq Flow là giao dịch <b>đã xảy ra</b>. OB Spot/OB Perp là lệnh <b>đang chờ</b> trên sổ lệnh — có thể bị rút bất cứ lúc nào.</p><h3>Lớp mô hình</h3><p>Mức GEX, gamma flip, max pain, xác suất chạm và pin là <b>kết quả mô hình</b> của BackComTrader trên dữ liệu quyền chọn Deribit công khai (Black-Scholes). Liq Zones là ước tính từ lịch sử open interest. Đây không phải dữ liệu vị thế thật của dealer.</p><h3>Cách đọc nhanh</h3><p>Giá trên flip: thị trường thường hồi về các mức GEX lớn. Giá dưới flip: biến động mạnh hơn, dễ phá mức. Kết hợp với dòng tiền (CVD, Big Tape) và định vị đám đông trước khi ra quyết định.</p>',
-      perpSrc: 'nguồn: OI perp {p}', close: 'Đóng', closeW: 'đóng cửa', ndWin: 'cửa sổ {h}',
+      perpSrc: 'nguồn: OI perp {p}', perpRatio: 'perp Binance', close: 'Đóng', closeW: 'đóng cửa', ndWin: 'cửa sổ {h}',
       sigTip: { POS_GEX: 'Net GEX dương: dealer long gamma, biến động thường bị nén.', NEG_GEX: 'Net GEX âm: dealer short gamma, giá dễ chạy mạnh.', POS_GEX_PIN: 'Net GEX dương mạnh (≥ 25% tổng gamma): giá dễ bị "ghim" quanh các strike lớn.', ELEVATED_NEG_GEX: 'Net GEX âm mạnh (≥ 25% tổng gamma): rủi ro biến động cao.' },
     },
     en: {
@@ -317,7 +317,7 @@
       rl: 'Reloading (rate limit)…', reconnect: 'Reconnecting…', noData: 'No data for {s}', srvErr: 'Server error (HTTP {n})', tradfiNa: '{s}: US option chains need a paid feed (server). Candles use the Hyperliquid {p} contract.',
       focus: 'Focus mode', fit: 'Fit', stale: 'Stale book — not drawn', venues: 'Venues', loading: 'Loading…',
       guideT: 'How to read Market Structure', guideBody: '<h3>Where the data comes from</h3><p>Candles come from Hyperliquid perpetuals (stocks/ETFs use the matching HIP-3 contracts). Trades and liquidations are merged live from Binance (spot + perp), Bybit, OKX, Hyperliquid and Coinbase from the moment you open the page.</p><h3>Executed volume vs resting orders</h3><p>Footprint, CVD, Big Tape and Liq Flow are trades that <b>happened</b>. OB Spot/OB Perp are <b>resting</b> orders on the book and can be pulled at any time.</p><h3>Model layers</h3><p>GEX levels, the gamma flip, max pain, touch and pin probabilities are <b>model outputs</b> by BackComTrader on public Deribit option data (Black-Scholes). Liq Zones are an estimate from open-interest history. None of this is real dealer positioning.</p><h3>Quick read</h3><p>Above the flip, price tends to revert to large GEX levels. Below it, moves are larger and levels break more easily. Combine with flow (CVD, Big Tape) and crowd positioning before deciding.</p>',
-      perpSrc: 'source: {p} perp OI', close: 'Close', closeW: 'close', ndWin: '{h} window',
+      perpSrc: 'source: {p} perp OI', perpRatio: 'Binance perp', close: 'Close', closeW: 'close', ndWin: '{h} window',
       sigTip: { POS_GEX: 'Positive net GEX: dealers long gamma, moves tend to be damped.', NEG_GEX: 'Negative net GEX: dealers short gamma, moves can extend.', POS_GEX_PIN: 'Strongly positive net GEX (≥ 25% of gross gamma): price tends to pin near big strikes.', ELEVATED_NEG_GEX: 'Strongly negative net GEX (≥ 25% of gross gamma): elevated volatility risk.' },
     },
   };
@@ -862,7 +862,7 @@
     const c = p.cot, cotPos = c ? (c.ratio > 0 ? K.lsPos(c.ratio) : c.net >= 0 ? 0.75 : 0.25) : null;
     const cotCell = c ? cell(T.cot, cotPos, `${c.z > 0 ? '+' : ''}${(+c.z).toFixed(1)}σ`, `net ${c.state} ${(Math.abs(c.net) / 1000).toFixed(1)}K`, `CFTC ${c.date}${c.market ? ' · ' + c.market : ''} · index ${c.index} · L/S ${c.ratio}`) : cell(T.cot, null, '—', T.cotNa);
     box.innerHTML = cell(T.funding, fp, fPct != null ? pct(p.funding) : '—', side(fp), byPct(p.fundingBy))
-      + (p.retail != null || !stock ? cell(T.retail, rp, p.retail != null ? p.retail.toFixed(2) : '—', side(rp), by(p.retailBy)) : '')
+      + (p.retail != null || !stock ? cell(T.retail, rp, p.retail != null ? p.retail.toFixed(2) : '—', side(rp) + (stock && p.retailSrc ? ' · ' + (p.retailSrc === 'oanda' ? 'OANDA' : T.perpRatio) : ''), by(p.retailBy)) : '')
       + (stock ? '' : cell(T.whale, wp, p.whale != null ? p.whale.toFixed(2) : '—', side(wp), by(p.whaleBy)))
       + cotCell + (stock ? '' : cell(T.fng, gv != null ? gv / 100 : null, gv != null ? String(gv) : '—', p.fng ? String(p.fng.cls).replace('Extreme ', 'x') : ''));
     const v = K.regimeVerdict({ funding: fPct, retail: p.retail, whale: p.whale, cotLean: c ? c.lean : null, fng: gv }); const vb = q('verdict');

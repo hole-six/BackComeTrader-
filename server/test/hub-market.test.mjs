@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { deflateRawSync } from 'node:zlib';
 import { DataStore, HubData, httpGet, loadCore } from '../lib/hub-runtime.mjs';
-import { signalEntry, spotEntry, refineDaily, spotUniverse, optionRows, gexHistRow, positioningRow, oiChange, unzipFirst, parseCot, cotStats, parseFredCsv, fredVotes, jobs, COT, nyClose, yahooRows, weekly, liquidity, stockQueue, inWindow, STOCKS, netDollar, etfSnapshot, ETF_HORIZON_H } from '../integrations/hub-market.mjs';
+import { signalEntry, spotEntry, refineDaily, spotUniverse, optionRows, gexHistRow, positioningRow, oiChange, oandaRatio, unzipFirst, parseCot, cotStats, parseFredCsv, fredVotes, jobs, COT, nyClose, yahooRows, weekly, liquidity, stockQueue, inWindow, STOCKS, netDollar, etfSnapshot, ETF_HORIZON_H } from '../integrations/hub-market.mjs';
 import { hubDataRoot } from '../integrations/hub-jobs.mjs';
 
 const FIX = new URL('./fixtures/hub-market/', import.meta.url);
@@ -188,6 +188,20 @@ describe('hub-market jobs', () => {
     const c1 = oiChange([[H - 24 * 3600, 100], [H - 30 * 3600, 1]], 110, t0);
     assert.equal(c1.chg, 10); assert.deepEqual(c1.hist, [[H - 24 * 3600, 100], [H, 110]]);
     assert.equal(oiChange([], 5, t0).chg, null);
+  });
+
+  test('TradFi retail L/S: Binance perp account ratio (indices, oil); metals from the OANDA position book when a token exists', async () => {
+    assert.deepEqual(oandaRatio({ positionBook: { buckets: [{ longCountPercent: '40.0', shortCountPercent: '20.0' }, { longCountPercent: '23.9', shortCountPercent: '15.9' }] } }), { long: 63.9, short: 35.9, ratio: 1.78 });
+    assert.equal(oandaRatio({ positionBook: { buckets: [] } }), null);
+    const calls = [];
+    const get = async (u, o) => { calls.push([u, o && o.headers]); if (/positionBook/.test(u)) return { positionBook: { buckets: [{ longCountPercent: '57', shortCountPercent: '43' }] } }; if (/globalLongShort/.test(u)) return [{ longShortRatio: '4.85' }]; if (u.includes('openInterest?')) return { openInterest: '1' }; if (/premiumIndex/.test(u)) return { markPrice: '1' }; if (u.includes('market/tickers')) return { result: { list: [{ openInterestValue: '1' }] } }; throw new Error(u); };
+    const proxy = await positioningRow(get, 'SILVER', 'xyz:SILVER', {}, null, {});
+    assert.equal(proxy.retail, 4.85); assert.equal(proxy.retailSrc, 'proxy'); assert.ok(!calls.some(([u]) => /oanda/.test(u)));
+    const ob = await positioningRow(get, 'SILVER', 'xyz:SILVER', {}, null, { OANDA_API_TOKEN: 't' });
+    assert.equal(ob.retailSrc, 'oanda'); assert.equal(ob.retail, 1.326); assert.deepEqual(ob.retailBy, { oanda: 1.326 });
+    assert.match(calls.find(([u]) => /positionBook/.test(u))[0], /api-fxpractice\.oanda\.com\/v3\/instruments\/XAG_USD\/positionBook/); assert.equal(calls.find(([u]) => /positionBook/.test(u))[1].authorization, 'Bearer t');
+    const spx = await positioningRow(get, 'SP500', 'xyz:SP500', {}, null, { OANDA_API_TOKEN: 't' });
+    assert.equal(spx.retailSrc, 'proxy'); assert.equal(spx.retail, 4.85); // indices stay on the Binance perp even with a token
   });
 
   test('COT: zip → TFF / Disaggregated CSV → speculator net, 152-week z, index = Φ(z), lean 90/10', () => {

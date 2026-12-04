@@ -226,7 +226,21 @@ async function runGex(ctx) {
 // TradFi rows (Hyperliquid HIP-3 coins): Hyperliquid funding + the Binance/Bybit TradFi perp of the same market for the
 // account L/S ratio (Binance) and open interest (Binance + Bybit).
 export const TRADFI_PERP = { 'xyz:SP500': 'SPYUSDT', 'xyz:XYZ100': 'QQQUSDT', 'xyz:GOLD': 'XAUUSDT', 'xyz:SILVER': 'XAGUSDT', 'xyz:CL': 'CLUSDT' };
-export async function positioningRow(get, base, hlCoin, ctxs, fng) {
+// Retail L/S source per TradFi row, as the reference grid (retail_src): indices + oil = the Binance TradFi perp's global
+// account ratio ("proxy"); gold + silver = OANDA's retail position book (long % / short %), which needs OANDA_API_TOKEN —
+// without it the metals keep the Binance perp ratio, tagged retailSrc 'proxy' (a different crowd: compare with care).
+export const OANDA_BOOK = { 'xyz:GOLD': 'XAU_USD', 'xyz:SILVER': 'XAG_USD' };
+/** OANDA position book → {long, short, ratio} from the bucket percentages (long % / short % of open positions). */
+export function oandaRatio(book) {
+  const b = book && book.positionBook && Array.isArray(book.positionBook.buckets) ? book.positionBook.buckets : null; if (!b || !b.length) return null;
+  let L = 0, S = 0; for (const x of b) { L += +x.longCountPercent || 0; S += +x.shortCountPercent || 0; }
+  return S > 0 ? { long: Math.round(L * 10) / 10, short: Math.round(S * 10) / 10, ratio: Math.round(L / S * 1000) / 1000 } : null;
+}
+async function oandaBook(get, env, ins) {
+  const host = /^(live|fxtrade)$/i.test(env.OANDA_ENV || '') ? 'https://api-fxtrade.oanda.com' : 'https://api-fxpractice.oanda.com';
+  return oandaRatio(await get(`${host}/v3/instruments/${ins}/positionBook`, { timeoutMs: 10_000, retries: 1, headers: { authorization: `Bearer ${env.OANDA_API_TOKEN}` } }));
+}
+export async function positioningRow(get, base, hlCoin, ctxs, fng, env = {}) {
   const tradfi = /^xyz:/.test(hlCoin || ''), sym = tradfi ? TRADFI_PERP[hlCoin] : base + 'USDT';
   const o = { retailBy: {}, fundingBy: {}, whaleBy: {}, takerBy: {}, oiBy: {} };
   const q = (u) => get(u, { timeoutMs: 10_000, retries: 1 });
@@ -256,6 +270,10 @@ export async function positioningRow(get, base, hlCoin, ctxs, fng) {
   o.retail = avg(Object.values(o.retailBy)); o.whale = avg(Object.values(o.whaleBy)); o.funding = avg(Object.values(o.fundingBy)); o.taker = avg(Object.values(o.takerBy));
   const oiv = Object.values(o.oiBy); o.oi = oiv.length ? Math.round(oiv.reduce((a, b2) => a + b2, 0)) : null;
   for (const k of Object.keys(o.oiBy)) o.oiBy[k] = Math.round(o.oiBy[k]);
+  o.retailSrc = tradfi ? 'proxy' : 'crypto';
+  if (tradfi && OANDA_BOOK[hlCoin] && env.OANDA_API_TOKEN) {
+    try { const ob = await oandaBook(get, env, OANDA_BOOK[hlCoin]); if (ob) { o.retailBy = { oanda: ob.ratio }; o.retail = ob.ratio; o.retailSrc = 'oanda'; o.oanda = ob; } } catch { /* keep the perp ratio */ }
+  }
   o.fng = tradfi ? null : fng || null;
   return o;
 }
@@ -279,7 +297,7 @@ async function runPositioning(ctx) {
   const ctxs = { ...(main.value || {}), ...(xyz.value || {}) };
   const rows = {};
   for (const b of POS_CRYPTO) rows[b] = await positioningRow(get, b, b, ctxs, fng);
-  for (const c of POS_TRADFI) rows[c] = await positioningRow(get, c.slice(4), c, ctxs, fng);
+  for (const c of POS_TRADFI) rows[c] = await positioningRow(get, c.slice(4), c, ctxs, fng, ctx.env || {});
   for (const [k, sym] of Object.entries(COT_OF)) { const cot = await ctx.read(`hub/positioning/cot/${sym}.json`, null); if (cot && rows[k] && cot.ratio !== undefined) rows[k].cot = { z: cot.z, net: cot.net, long: cot.long, short: cot.short, ratio: cot.ratio, index: cot.index, state: cot.state, lean: cot.lean, date: cot.date, market: cot.market }; }
   const prev = await ctx.read('hub/positioning/grid.json', null);
   for (const [k, r] of Object.entries(rows)) { const c = oiChange(prev && prev.rows && prev.rows[k] && prev.rows[k].oiHist, r.oi, ctx.now()); r.oiHist = c.hist; r.oi_chg_24h = c.chg; }

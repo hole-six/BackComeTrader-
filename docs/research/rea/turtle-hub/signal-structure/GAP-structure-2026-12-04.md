@@ -508,3 +508,13 @@ Status: **done** = present and matching, **fixed** = was missing/different and c
   (15-min long/short, 14 d); bounded maps, flow written ≤ every 2 min.
 - Tests: `server/test/hub-market.test.mjs`, `hub-collector.test.mjs`, `devtools/parity-hub-signal-structure.cjs` (MS-NUM +
   updated MS checks), evidence `server/test/fixtures/hub-market/ms-numbers-2026-12-04.json`.
+
+## Follow-up 2026-12-04 ~09:00 UTC: TradFi crowd L/S (Signal side-by-side)
+
+The reference grid tags each TradFi row's retail source: S&P 500, Nasdaq-100 and WTI = `proxy` = the Binance TradFi perp's
+global account L/S, last closed hour (reference 1.08 / 1.34 / 2.07 vs Binance SPYUSDT 1.0846, QQQUSDT 1.3386, CLUSDT 2.0694 at
+08:54 UTC — ours identical; the earlier S&P 1.227 was a different hour of the same hourly series). Gold and silver = `oanda` =
+OANDA's retail position book (long % / short %: GLD 1.679, SLV 1.33), which needs an OANDA API token. Our job now reads that
+book for XAU_USD / XAG_USD whenever `OANDA_API_TOKEN` (+ `OANDA_ENV`) is set on the API; without it the metals keep the Binance
+XAU/XAG perp ratio (4.85 for silver — a crypto-venue crowd, labelled "perp Binance" on the page). JP225 has no row in the
+reference grid and no TradFi perp here: retail stays empty.
