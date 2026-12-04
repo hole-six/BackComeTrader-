@@ -48,6 +48,12 @@ export const URLS = {
   phuquy: 'https://phuquygroup.vn/',
   mihong: 'https://www.mihong.vn/gia-vang-trong-nuoc',
   sjc: 'https://sjc.com.vn/GoldPrice/Services/PriceService.ashx',
+  // public JSON feeds behind the gold widgets of Tuổi Trẻ (cnnd), VnExpress and Dân Trí (they republish SJC / DOJI / BTMH)
+  cnnd: 'https://eth.cnnd.vn/api-gold.htm?m=get_current_price&query=company%3D&active=1',
+  vne: 'https://gw.vnexpress.net/cr/?name=tygia_vangv202206',
+  dantri: 'https://webapi.dantri.com.vn/gia-vang',
+  btmh: 'https://baotinmanhhai.vn/bang-gia-vang',
+  ngoctham: 'https://ngoctham.com/bang-gia-vang/',
   vcb: 'https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx',
   sq: SQ_BASE + 'XAU/USD',
   hl: 'https://api.hyperliquid.xyz/info',
@@ -58,8 +64,19 @@ export const BRANDS = {
   btmc: { name: 'Bảo Tín Minh Châu', site: 'https://btmc.vn' },
   phuquy: { name: 'Phú Quý', site: 'https://phuquygroup.vn' },
   mihong: { name: 'Mi Hồng', site: 'https://www.mihong.vn' },
+  doji: { name: 'DOJI', site: 'https://doji.vn' },
+  btmh: { name: 'Bảo Tín Mạnh Hải', site: 'https://baotinmanhhai.vn' },
+  ngoctham: { name: 'Ngọc Thẩm', site: 'https://ngoctham.com' },
 };
-export const REGIONS = { HCM: 'TP.HCM', HN: 'Hà Nội', DN: 'Đà Nẵng', MT: 'Miền Tây', TN: 'Tây Nguyên', DNB: 'Đông Nam Bộ', '': 'Toàn quốc' };
+/** Where a republished price comes from (shown next to the brand: "theo Tuổi Trẻ"). */
+export const VIA = {
+  direct: null,
+  cnnd: { name: 'Tuổi Trẻ', site: 'https://tuoitre.vn/gia-vang-hom-nay.html' },
+  vne: { name: 'VnExpress', site: 'https://vnexpress.net/chu-de/gia-vang-1403' },
+  dantri: { name: 'Dân Trí', site: 'https://dantri.com.vn/gia-vang.htm' },
+};
+export const REGIONS = { HCM: 'TP.HCM', HN: 'Hà Nội', DN: 'Đà Nẵng', MT: 'Miền Tây', TN: 'Tây Nguyên', DNB: 'Đông Nam Bộ', MB: 'Miền Bắc', MTR: 'Miền Trung', '': 'Toàn quốc' };
+export const CROSS_TOL = 0.01, CROSS_MAX_GAP_S = 2 * 3600;           // two sources of the same price differing by more than 1% are logged
 const MIN = 60_000, H = 60 * MIN, DAY = 24 * H, ICT = 7 * H;
 export const BUSY_MS = 5 * MIN, QUIET_MS = H, VCB_EVERY_MS = 30 * MIN, SJC_RETRY_MS = 6 * H;
 export const BACKFILL_DAYS = 730, BACKFILL_PER_RUN = 10;
@@ -78,8 +95,10 @@ const ictUnix = (y, mo, d, h = 0, mi = 0, s = 0) => Math.floor((Date.UTC(y, mo -
 /** "04/12/2026 09:01:57", "04/12/2026 08:36", "10:07 04/12/2026" (ICT) -> unix s, or null. */
 export function vnTime(str) {
   const s = String(str || '');
-  let m = /(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{1,2}):(\d{2})(?::(\d{2}))?/.exec(s);
-  if (m) return ictUnix(+m[3], +m[2], +m[1], +m[4], +m[5], +(m[6] || 0));
+  let m = /(\d{4})-(\d{2})-(\d{2})[T ](\d{1,2}):(\d{2})(?::(\d{2}))?/.exec(s);   // 2026-12-04 10:32:53.0 / 2026-12-04T09:18:00 (ICT)
+  if (m) return ictUnix(+m[1], +m[2], +m[3], +m[4], +m[5], +(m[6] || 0));
+  m = /(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?/i.exec(s);
+  if (m) { let h = +m[4]; if (m[7]) h = (h % 12) + (/pm/i.test(m[7]) ? 12 : 0); return ictUnix(+m[3], +m[2], +m[1], h, +m[5], +(m[6] || 0)); }
   m = /(\d{1,2}):(\d{2})(?::(\d{2}))?\s+(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(s);
   if (m) return ictUnix(+m[6], +m[5], +m[4], +m[1], +m[2], +(m[3] || 0));
   m = /(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(s);
@@ -128,10 +147,11 @@ export function slugify(s) {
 /** kind + stable slug of a product name; null for products we do not list (silver, 0.1-chỉ coins). */
 export function classify(name, purity = '') {
   const n = String(name).toLowerCase();
-  if (/bạc|silver/.test(n) || /đồng xu|xu vrtl|0\.1\b/.test(n)) return null;
-  if (/miếng sjc|^sjc$|vàng sjc/.test(n)) return { kind: 'bar', slug: 'sjc' };
+  if (/bạc|silver|ngân gia bảo/.test(n) || /đồng xu|xu vrtl|0\.1\b|tiểu kim cát/.test(n)) return null;
   const slug = slugify(purity && !String(name).includes(purity) ? `${name} ${purity}` : name);
   if (/nhẫn/.test(n)) return { kind: 'ring', slug };
+  if (/miếng sjc|^sjc$|^vàng sjc( 1l|$)|^sjc 1l/.test(n)) return { kind: 'bar', slug: 'sjc' };
+  if (/sjc/.test(n) && /\d\s*(chỉ|c\b|phân)/.test(n)) return { kind: 'bar', slug };
   if (/nguyên liệu|hệ thống|phi sjc|mua ngoài/.test(n)) return { kind: 'raw', slug };
   if (/trang sức|nữ trang|\b\d{1,2}k\b|\(\d{1,2}(\.\d)?k\)|^\d{2,3}$/.test(n)) return { kind: 'jewelry', slug };
   return { kind: 'bar', slug };
@@ -259,6 +279,106 @@ export function parseSjc(j) {
   return { t, items };
 }
 
+// ---------------------------------------------------------------- republished feeds (news sites' gold widgets)
+const ZONE = { 'hồ chí minh': 'HCM', 'hà nội': 'HN', 'miền bắc': 'MB', 'miền trung': 'MTR', 'miền tây': 'MT', 'đà nẵng': 'DN', 'tây nguyên': 'TN', 'đông nam bộ': 'DNB', 'toàn quốc': '' };
+const brandKey = (company) => ({ SJC: 'sjc', DOJI: 'doji', PNJ: 'pnj', BTMC: 'btmc', BTMH: 'btmh', 'PHÚ QUÝ': 'phuquy', 'MI HỒNG': 'mihong' }[String(company || '').toUpperCase().trim()] || null);
+
+/**
+ * Tuổi Trẻ gold widget JSON (eth.cnnd.vn api-gold): {data: [{company, name: "<product>/<zone>", zone, buy, sell (đồng per
+ * lượng), date (ICT)}]} -> { <brand>: { t, items } } for every company it carries (SJC, DOJI, PNJ, BTMC, BTMH).
+ */
+export function parseCnnd(j) {
+  const out = {};
+  for (const r of Array.isArray(j?.data) ? j.data : []) {
+    const b = brandKey(r.company);
+    if (!b || r.active === 0) continue;
+    const region = ZONE[String(r.zone || '').toLowerCase().trim()];
+    if (region === undefined) continue;
+    const zone = String(r.zone || '').trim();
+    const name = String(r.name || '').replace(zone && String(r.name || '').endsWith('/' + zone) ? '/' + zone : /$^/, '').trim();
+    const t = vnTime(r.date);
+    const o = (out[b] ||= { t: null, items: [] });
+    const it = mkItem(b, region, b === 'btmc' || b === 'doji' ? titleCase(name) : name, null, num(r.buy), num(r.sell), t);
+    if (it && !o.items.some((x) => x.id === it.id)) { o.items.push(it); if (t && (!o.t || t > o.t)) o.t = t; }
+  }
+  return out;
+}
+
+/** VnExpress gold widget JSON: SJC company prices (sjc_1l_10l, sjc_5c, sjc_2c_1c_5_phan, nu_trang_*), thousand đồng per lượng, daily. */
+const VNE_SJC = { sjc_1l_10l: 'Vàng SJC 1L, 10L, 1KG', sjc_5c: 'Vàng SJC 5 chỉ', sjc_2c_1c_5_phan: 'Vàng SJC 0.5 chỉ, 1 chỉ, 2 chỉ', 'nu_trang_99.99percent': 'Nữ trang 99,99%', nu_trang_99percent: 'Nữ trang 99%' };
+export function parseVne(j) {
+  const g = j?.data?.data?.gold?.new || {};
+  const items = []; let t = null;
+  for (const [k, name] of Object.entries(VNE_SJC)) {
+    const r = g[k]; if (!r) continue;
+    const ti = vnTime(r.date_label);
+    if (ti && (!t || ti > t)) t = ti;
+    const it = mkItem('sjc', 'HCM', name, null, num(r.buy) != null ? num(r.buy) * 1000 : null, num(r.sell) != null ? num(r.sell) * 1000 : null, ti);
+    if (it) items.push(it);
+  }
+  return { t, items, daily: true };
+}
+
+/** VnExpress's 30-day chart of the same SJC series -> { <item id>: [[day, buy, sell]] } (days before `today` only). */
+export function vneHistory(j, today) {
+  const ch = j?.data?.data?.chart || {}, out = {};
+  for (const [k, name] of Object.entries(VNE_SJC)) {
+    const c = classify(name); if (!c) continue;
+    const id = `sjc-${c.slug}-hcm`;
+    for (const r of Array.isArray(ch[k]) ? ch[k] : []) {
+      const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(String(r?.date_label || '')); if (!m) continue;
+      const day = `${m[3]}-${m[2]}-${m[1]}`;
+      const b = plausible(num(r.buy) * 1000), s = plausible(num(r.sell) * 1000);
+      if (day < today && (b != null || s != null)) (out[id] ||= []).push([day, b, s]);
+    }
+  }
+  return out;
+}
+
+/** Dân Trí gold JSON: [{source: 'sjc'|'doji'|…, last: {prices: [{type, buyPrice, sellPrice}], sourceUpdatedAt (UTC)}}] -> one source. */
+export function parseDantri(j, source) {
+  const s = (Array.isArray(j) ? j : []).find((x) => x?.source === source);
+  if (!s?.last) return { t: null, items: [] };
+  const t = Math.floor(Date.parse(s.last.sourceUpdatedAt || s.last.updatedAt) / 1000) || null;
+  const items = [];
+  for (const p of s.last.prices || []) {
+    const it = mkItem(source, '', titleCase(String(p.type || '').trim()), null, num(p.buyPrice), num(p.sellPrice) || null, t);
+    if (it && !items.some((x) => x.id === it.id)) items.push(it);
+  }
+  return { t, items };
+}
+
+/** Bảo Tín Mạnh Hải /bang-gia-vang: role="row" grid, thousand đồng per chỉ ("13.350"), silver rows skipped. */
+export function parseBtmh(html) {
+  const s = String(html);
+  const t = vnTime((/Cập nhật lúc\s*([\d-]+ [\d:.]+)/.exec(text(s)) || [])[1]);
+  const items = [];
+  for (const row of s.split(/role="row"/).slice(1)) {
+    const spans = [...row.split(/role="row"/)[0].matchAll(/<span\b[^>]*>([^<]*)<\/span>/g)].map((m) => decode(m[1]).trim());
+    if (spans.length < 3 || !/[a-zà-ỹ]/i.test(spans[0]) || !/^\d{2,3}(\.\d{1,2})?$/.test(spans[1] || '')) continue;
+    const k = 10_000; // thousand đồng per chỉ
+    const b = num(spans[2]), sl = /^\d{1,3}(\.\d{3})*$/.test(spans[3] || '') ? num(spans[3]) : null;
+    const it = mkItem('btmh', 'HN', spans[0], null, b != null ? b * k : null, sl != null ? sl * k : null, t);
+    if (it && !items.some((x) => x.id === it.id)) { it.purity = spans[1]; items.push(it); }
+  }
+  return { t, items };
+}
+
+/** Ngọc Thẩm /bang-gia-vang: table in đồng per chỉ, "Cập nhật ngày 04/12/2026 10:32 AM" (TP.HCM). */
+export function parseNgocTham(html) {
+  const s = String(html);
+  const t = vnTime(text((/Cập nhật ngày[\s\S]{0,80}?<\/p>/i.exec(s) || [''])[0]));
+  const perChi = /VND\/Chỉ/i.test(s);
+  const items = [];
+  for (const cells of tableRows(s)) {
+    if (cells.length < 3 || /loại vàng/i.test(cells[0])) continue;
+    const k = perChi ? 10 : 1, b = num(cells[1]), sl = num(cells[2]);
+    const it = mkItem('ngoctham', 'HCM', cells[0], null, b != null ? b * k : null, sl != null ? sl * k : null, t);
+    if (it) items.push(it);
+  }
+  return { t, items };
+}
+
 /** Vietcombank exchange-rate XML -> { buy, transfer, sell, t } for USD. */
 export function parseVcb(xml) {
   const s = String(xml);
@@ -274,7 +394,7 @@ export function parseVcb(xml) {
 
 function titleCase(s) {
   return String(s).toLowerCase().replace(/(^|[\s(])(\p{L})/gu, (m, p, c) => p + c.toUpperCase())
-    .replace(/\bSjc\b/g, 'SJC').replace(/\bVrtl\b/g, 'VRTL');
+    .replace(/\b(Sjc|Vrtl|Tt|Avpl|Pnj|Btmc|Btmh|Doji)\b/gi, (w) => w.toUpperCase());
 }
 
 // ---------------------------------------------------------------- storage
@@ -368,18 +488,81 @@ async function getJson(ctx, rt, url, opt = {}) {
   return ctx.get(url, { retries: 1, timeoutMs: 15_000, ua: UA, ...opt });
 }
 
-const SOURCES = {
-  pnj: async (ctx, rt) => parsePnj(await getJson(ctx, rt, URLS.pnj)),
-  btmc: async (ctx, rt) => parseBtmc(await getText(ctx, rt, URLS.btmc)),
-  phuquy: async (ctx, rt) => parsePhuQuy(await getText(ctx, rt, URLS.phuquy)),
-  mihong: async (ctx, rt) => parseMiHong(await getText(ctx, rt, URLS.mihong)),
-  sjc: async (ctx, rt) => {
-    await rt.pace(URLS.sjc);
-    const body = await ctx.get(URLS.sjc, { method: 'POST', body: 'method=GetCurrentGoldPricesByBranch&BranchId=1', headers: { 'content-type': 'application/x-www-form-urlencoded; charset=UTF-8' }, retries: 0, timeoutMs: 15_000, ua: UA });
-    return parseSjc(body);
-  },
+/** A shared feed fetched at most once per run (the news widgets carry several brands). */
+function feed(ctx, rt, key) {
+  rt.feeds ||= {};
+  return (rt.feeds[key] ||= getJson(ctx, rt, URLS[key]));
+}
+const FRESH_S = 36 * 3600;  // a republished price older than this is not used (Dân Trí's feed lags a day at times)
+function fresh(ctx, r) {
+  if (!r.items.length) throw new Error('no prices parsed');
+  if (r.t && ctx.now() / 1000 - r.t > FRESH_S) throw new Error(`stale (${new Date(r.t * 1000).toISOString().slice(0, 16)}Z)`);
+  return r;
+}
+/** Per brand: providers tried in order; the first that answers wins. via = null (the dealer's own board) or a VIA key. */
+export const SOURCES = {
+  sjc: [
+    { via: 'direct', gate: 'sjc_next', fn: async (ctx, rt) => {
+      await rt.pace(URLS.sjc);
+      const body = await ctx.get(URLS.sjc, { method: 'POST', body: 'method=GetCurrentGoldPricesByBranch&BranchId=1', headers: { 'content-type': 'application/x-www-form-urlencoded; charset=UTF-8' }, retries: 0, timeoutMs: 15_000, ua: UA });
+      return parseSjc(body);
+    } },
+    { via: 'cnnd', fn: async (ctx, rt) => fresh(ctx, parseCnnd(await feed(ctx, rt, 'cnnd')).sjc || { t: null, items: [] }) },
+    { via: 'vne', fn: async (ctx, rt) => fresh(ctx, parseVne(await feed(ctx, rt, 'vne'))) },
+  ],
+  doji: [
+    { via: 'cnnd', fn: async (ctx, rt) => fresh(ctx, parseCnnd(await feed(ctx, rt, 'cnnd')).doji || { t: null, items: [] }) },
+    { via: 'dantri', fn: async (ctx, rt) => fresh(ctx, parseDantri(await feed(ctx, rt, 'dantri'), 'doji')) },
+  ],
+  pnj: [{ via: 'direct', fn: async (ctx, rt) => parsePnj(await getJson(ctx, rt, URLS.pnj)) }],
+  btmc: [{ via: 'direct', fn: async (ctx, rt) => parseBtmc(await getText(ctx, rt, URLS.btmc)) }],
+  btmh: [
+    { via: 'direct', fn: async (ctx, rt) => parseBtmh(await getText(ctx, rt, URLS.btmh)) },
+    { via: 'cnnd', fn: async (ctx, rt) => fresh(ctx, parseCnnd(await feed(ctx, rt, 'cnnd')).btmh || { t: null, items: [] }) },
+  ],
+  phuquy: [{ via: 'direct', fn: async (ctx, rt) => parsePhuQuy(await getText(ctx, rt, URLS.phuquy)) }],
+  mihong: [{ via: 'direct', fn: async (ctx, rt) => parseMiHong(await getText(ctx, rt, URLS.mihong)) }],
+  ngoctham: [{ via: 'direct', fn: async (ctx, rt) => parseNgocTham(await getText(ctx, rt, URLS.ngoctham)) }],
 };
-export const BRAND_ORDER = ['sjc', 'pnj', 'btmc', 'phuquy', 'mihong'];
+export const BRAND_ORDER = ['sjc', 'doji', 'pnj', 'btmc', 'btmh', 'phuquy', 'mihong', 'ngoctham'];
+
+/** Fetch one brand through its providers. Returns { r, via, errors }. */
+async function fetchBrand(ctx, rt, db, b, nowMs) {
+  const errors = [];
+  for (const p of SOURCES[b]) {
+    if (p.gate && kvGet(db, p.gate, 0) > nowMs) { errors.push(`${p.via}: blocked (Cloudflare challenge), next try later`); continue; }
+    try {
+      const r = await p.fn(ctx, rt);
+      if (!r.items.length) throw new Error('no prices parsed');
+      if (p.gate) kvSet(db, p.gate, 0);
+      return { r, via: p.via, errors };
+    } catch (e) {
+      errors.push(`${p.via}: ${String(e.message || e).slice(0, 120)}`);
+      if (p.gate) kvSet(db, p.gate, nowMs + SJC_RETRY_MS);
+    }
+  }
+  return { r: null, via: null, errors };
+}
+
+/**
+ * Cross-checks of the same price from two sources (dealer board vs a newspaper's copy, or two newspapers): the sell price of
+ * each item id present in both. Returns [{ id, a, b, av, bv, diffPct }] for pairs that differ by more than CROSS_TOL.
+ */
+export function crossCheck(pairs) {
+  const out = [];
+  for (const { a, b, itemsA, itemsB, tA, tB } of pairs) {
+    if (tA && tB && Math.abs(tA - tB) > CROSS_MAX_GAP_S) continue; // copies taken hours apart may differ legitimately
+    const key = (x) => x.id.replace(/-[a-z]+$/, ''); // regions differ between copies ("Toàn quốc" vs the dealer's city)
+    const byId = new Map((itemsB || []).map((x) => [key(x), x]));
+    for (const x of itemsA || []) {
+      const y = byId.get(key(x));
+      if (!y || !x.sell || !y.sell) continue;
+      const d = Math.abs(x.sell - y.sell) / Math.min(x.sell, y.sell);
+      if (d > CROSS_TOL) out.push({ id: x.id, a, b, av: x.sell, bv: y.sell, diffPct: +(d * 100).toFixed(2) });
+    }
+  }
+  return out;
+}
 
 async function worldPrice(ctx, rt) {
   const errs = [];
@@ -457,7 +640,7 @@ export async function backfillWorld(ctx, db) {
 }
 
 const HERO_PICK = {
-  sjc: [['sjc', 'sjc-sjc-hcm'], ['pnj', 'pnj-sjc-hcm'], ['btmc', 'btmc-sjc-hn'], ['phuquy', 'phuquy-sjc-hn'], ['mihong', 'mihong-sjc-hcm']],
+  sjc: [['sjc', 'sjc-sjc-hcm'], ['doji', 'doji-sjc-vn'], ['pnj', 'pnj-sjc-hcm'], ['btmc', 'btmc-sjc-hn'], ['phuquy', 'phuquy-sjc-hn'], ['mihong', 'mihong-sjc-hcm']],
   ring: [['pnj', 'pnj-ring-hcm']],       // else the first ring of BRAND_ORDER
 };
 
@@ -467,7 +650,7 @@ function withChange(db, it, today) {
 }
 
 /** Everything the page shows, from the database + this run's source states. */
-export function buildLatest(db, { nowMs, states, world, fx, summary }) {
+export function buildLatest(db, { nowMs, states, world, fx, summary, checks = null }) {
   const today = ictDay(nowMs);
   const brands = [];
   const all = new Map();
@@ -476,14 +659,16 @@ export function buildLatest(db, { nowMs, states, world, fx, summary }) {
     const items = itemsFromDb(db, b).map((it) => withChange(db, it, today));
     for (const it of items) { it.hist = true; delete it.code; all.set(it.id, it); }
     if (!items.length && !st.ok) continue;
-    brands.push({ id: b, name: BRANDS[b].name, site: BRANDS[b].site, ok: !!st.ok, stale: !st.ok, error: st.ok ? null : st.error || null, t: items.reduce((m, x) => Math.max(m, x.t || 0), 0) || null, fetched: st.at || null, items });
+    const via = VIA[st.via] || null;
+    brands.push({ id: b, name: BRANDS[b].name, site: BRANDS[b].site, via: via ? via.name : null, viaUrl: via ? via.site : null, ok: !!st.ok, stale: !st.ok, error: st.ok ? null : st.error || null, t: items.reduce((m, x) => Math.max(m, x.t || 0), 0) || null, fetched: st.at || null, items });
   }
   const pick = (list) => {
-    for (const [b, id] of list) { const it = all.get(id); if (it && it.sell != null) return { buy: it.buy, sell: it.sell, chgBuy: it.chgBuy, chgSell: it.chgSell, src: b, srcName: BRANDS[b].name, id, t: it.t }; }
+    for (const [b, id] of list) { const it = all.get(id); if (it && it.sell != null) return { buy: it.buy, sell: it.sell, chgBuy: it.chgBuy, chgSell: it.chgSell, src: b, srcName: srcName(b), via: viaOf(b), id, t: it.t }; }
     return null;
   };
+  const srcName = (b) => BRANDS[b].name, viaOf = (b) => VIA[states[b]?.via]?.name || null;
   const sjc = pick(HERO_PICK.sjc);
-  const ring = pick(HERO_PICK.ring) || (() => { for (const it of all.values()) if (it.kind === 'ring' && it.sell != null) return { buy: it.buy, sell: it.sell, chgBuy: it.chgBuy, chgSell: it.chgSell, src: it.brand, srcName: BRANDS[it.brand].name, id: it.id, t: it.t }; return null; })();
+  const ring = pick(HERO_PICK.ring) || (() => { for (const it of all.values()) if (it.kind === 'ring' && it.sell != null) return { buy: it.buy, sell: it.sell, chgBuy: it.chgBuy, chgSell: it.chgSell, src: it.brand, srcName: srcName(it.brand), via: viaOf(it.brand), id: it.id, t: it.t }; return null; })();
   let w = null;
   if (world) {
     const prev = db.prepare('SELECT c FROM world_day WHERE day < ? ORDER BY day DESC LIMIT 1').get(today);
@@ -493,14 +678,13 @@ export function buildLatest(db, { nowMs, states, world, fx, summary }) {
   const sp = (x) => (x && w?.vnd ? { abs: x.sell - w.vnd, pct: +((x.sell - w.vnd) / w.vnd * 100).toFixed(2) } : null);
   const s1 = sp(sjc), s2 = sp(ring);
   const spread = s1 || s2 ? { sjc: s1?.abs ?? null, sjcPct: s1?.pct ?? null, ring: s2?.abs ?? null, ringPct: s2?.pct ?? null } : null;
-  const sources = [...BRAND_ORDER.map((b) => ({ id: b, name: BRANDS[b].name, ok: !!states[b]?.ok, error: states[b]?.ok ? null : states[b]?.error || null, at: states[b]?.at || null })),
-    { id: 'doji', name: 'DOJI', ok: false, error: 'no public plain feed (encrypted board): not used', at: null },
+  const sources = [...BRAND_ORDER.map((b) => ({ id: b, name: BRANDS[b].name, via: VIA[states[b]?.via]?.name || null, ok: !!states[b]?.ok, error: states[b]?.ok ? null : states[b]?.error || null, note: states[b]?.note || null, at: states[b]?.at || null })),
     { id: 'vcb', name: 'Vietcombank', ok: !!fx, error: fx ? null : states.vcb?.error || 'no rate', at: fx?.fetched || null },
     { id: 'world', name: world ? ({ oanda: 'OANDA', swissquote: 'Swissquote', 'hyperliquid-paxg': 'Hyperliquid (PAXG)' }[world.src] || world.src) : 'XAU/USD', ok: !!world, error: world ? null : states.world?.error || null, at: world?.t || null }];
   return {
     v: 1, generated: new Date(nowMs).toISOString(), updated: Math.floor(nowMs / 1000), unit: 'VND/luong', next: Math.floor((nowMs + nextDelay(nowMs)) / 1000),
     hero: { sjc, ring, world: w, fx: fx ? { usdvnd: fx.sell, buy: fx.buy, transfer: fx.transfer, t: fx.t, src: 'vcb' } : null, spread },
-    brands, sources, summary: summary || null,
+    brands, sources, checks, summary: summary || null,
   };
 }
 
@@ -533,20 +717,40 @@ export async function refresh(ctx, rt) {
   const db = rt.db, dirty = new Set(), states = rt.states ||= {};
   const at = Math.floor(nowMs / 1000);
   let okBrands = 0;
+  rt.feeds = {};
+  const got = {};
   for (const b of BRAND_ORDER) {
-    if (b === 'sjc' && (kvGet(db, 'sjc_next', 0) > nowMs)) { states.sjc ||= { ok: false, error: 'blocked (Cloudflare challenge), retry later', at: null }; continue; }
-    try {
-      const r = await SOURCES[b](ctx, rt);
-      if (!r.items.length) throw new Error('no prices parsed');
+    const { r, via, errors } = await fetchBrand(ctx, rt, db, b, nowMs);
+    if (r) {
+      // a brand that switched provider keeps only the products this provider lists (others would freeze as stale rows)
+      const prevVia = kvGet(db, 'via:' + b, null);
+      if (prevVia && prevVia !== via) db.prepare('DELETE FROM item WHERE brand = ? AND id NOT IN (' + r.items.map(() => '?').join(',') + ')').run(b, ...r.items.map((x) => x.id));
+      kvSet(db, 'via:' + b, via);
       r.items.forEach((it, i) => { if (storeQuote(db, it, nowMs, i)) dirty.add(it.id); });
-      states[b] = { ok: true, at, n: r.items.length };
+      states[b] = { ok: true, at, n: r.items.length, via, note: errors.length ? errors.join('; ').slice(0, 200) : null };
+      got[b] = r.items;
       okBrands++;
-      if (b === 'sjc') kvSet(db, 'sjc_next', 0);
-    } catch (e) {
-      states[b] = { ok: false, error: String(e.message || e).slice(0, 160), at };
-      if (b === 'sjc') kvSet(db, 'sjc_next', nowMs + SJC_RETRY_MS);
-    }
+    } else states[b] = { ok: false, error: errors.join('; ').slice(0, 240) || 'no provider', at, via: kvGet(db, 'via:' + b, null) };
   }
+  // cross-checks: the same prices from a second source
+  const opt = async (key, parse) => { try { return parse(await feed(ctx, rt, key)); } catch { return null; } };
+  const cn = await opt('cnnd', parseCnnd), vn = await opt('vne', parseVne), dt = await opt('dantri', (j) => parseDantri(j, 'doji'));
+  const ok36 = (x) => x && x.items.length && (!x.t || nowMs / 1000 - x.t <= FRESH_S);
+  const pairs = [];
+  if (ok36(cn?.sjc) && ok36(vn)) pairs.push({ a: 'SJC·Tuổi Trẻ', b: 'SJC·VnExpress', itemsA: cn.sjc.items, itemsB: vn.items }); // VnExpress is daily: no time gap check
+  if (ok36(cn?.doji) && ok36(dt)) pairs.push({ a: 'DOJI·Tuổi Trẻ', b: 'DOJI·Dân Trí', itemsA: cn.doji.items, itemsB: dt.items, tA: cn.doji.t, tB: dt.t });
+  for (const b of ['pnj', 'btmc', 'btmh']) if (got[b] && states[b].via === 'direct' && ok36(cn?.[b])) pairs.push({ a: BRANDS[b].name, b: BRANDS[b].name + '·Tuổi Trẻ', itemsA: got[b], itemsB: cn[b].items, tA: Math.max(...got[b].map((x) => x.t || 0)) || null, tB: cn[b].t });
+  // SJC company history: VnExpress's 30-day chart fills days we do not hold yet (one price per day)
+  try {
+    const held = new Set(db.prepare("SELECT id FROM item WHERE brand = 'sjc'").all().map((x) => x.id));
+    for (const [id, days] of Object.entries(vneHistory(await feed(ctx, rt, 'vne'), ictDay(nowMs)))) {
+      if (!held.has(id)) continue;
+      for (const [day, b, s] of days) if (storeHistoryDay(db, id, day, [[Date.parse(day + 'T05:00:00Z') / 1000, b, s]])) dirty.add(id);
+    }
+  } catch { /* VnExpress down: history waits for the next run */ }
+  const checks = crossCheck(pairs);
+  for (const c of checks) ctx.log.warn?.(`[hub-data] gold cross-check: ${c.id} sell ${c.a}=${c.av} vs ${c.b}=${c.bv} (${c.diffPct}% apart)`);
+  rt.checks = { at, pairs: pairs.length, mismatches: checks };
   // USD/VND (Vietcombank asks for ≤ 1 request / 5 min)
   let fx = kvGet(db, 'vcb', null);
   if (!fx || nowMs - (fx.fetchedMs || 0) >= VCB_EVERY_MS) {
@@ -564,11 +768,12 @@ export async function refresh(ctx, rt) {
   for (const id of ids) await ctx.write(`gold/history/${id}.json`, historyFile(db, id));
   await ctx.write('gold/history/world-xau.json', worldFile(db));
   await ctx.write('gold/history/index.json', historyIndex(db, nowMs));
-  const latest = buildLatest(db, { nowMs, states, world, fx, summary: kvGet(db, 'summary', null) });
+  const latest = buildLatest(db, { nowMs, states, world, fx, summary: kvGet(db, 'summary', null), checks: rt.checks });
   await ctx.write('gold/latest.json', latest);
   rt.wrote = true; rt.latest = latest;
   const fail = BRAND_ORDER.filter((b) => !states[b]?.ok);
-  return `brands=${okBrands}/${BRAND_ORDER.length}${fail.length ? ' failed=[' + fail.join(',') + ']' : ''} world=${world ? world.src + ' ' + world.usd : 'FAIL'} usdvnd=${fx?.sell ?? '-'} files=${ids.length + 3} backfill=${bf}d${wbf ? ' world+' + wbf : ''}`;
+  const vias = BRAND_ORDER.filter((b) => states[b]?.ok && states[b].via !== 'direct').map((b) => `${b}<${states[b].via}`);
+  return `brands=${okBrands}/${BRAND_ORDER.length}${fail.length ? ' failed=[' + fail.join(',') + ']' : ''}${vias.length ? ' via=[' + vias.join(',') + ']' : ''} checks=${rt.checks.pairs}${rt.checks.mismatches.length ? ' MISMATCH=' + rt.checks.mismatches.length : ''} world=${world ? world.src + ' ' + world.usd : 'FAIL'} usdvnd=${fx?.sell ?? '-'} files=${ids.length + 3} backfill=${bf}d${wbf ? ' world+' + wbf : ''}`;
 }
 
 // ---------------------------------------------------------------- daily summary (no AI)
@@ -586,12 +791,12 @@ export function summaryText(latest, slot, nowMs) {
   const vi = [`Giá vàng ${slot === 'am' ? 'sáng' : 'chiều'} ${dd} (${hm})`];
   const en = [`Gold prices, ${slot === 'am' ? 'morning' : 'afternoon'} ${dd} (${hm} ICT)`];
   if (h.sjc) {
-    vi.push(`• Vàng miếng SJC (${h.sjc.srcName}): mua ${vnM(h.sjc.buy)} – bán ${vnM(h.sjc.sell)} triệu đồng/lượng${chgVi(h.sjc.chgSell)}`);
-    en.push(`• SJC gold bar (${h.sjc.srcName}): buy ${enM(h.sjc.buy)} – sell ${enM(h.sjc.sell)} million VND/tael${chgEn(h.sjc.chgSell)}`);
+    vi.push(`• Vàng miếng SJC (${h.sjc.srcName}${h.sjc.via ? ', theo ' + h.sjc.via : ''}): mua ${vnM(h.sjc.buy)} – bán ${vnM(h.sjc.sell)} triệu đồng/lượng${chgVi(h.sjc.chgSell)}`);
+    en.push(`• SJC gold bar (${h.sjc.srcName}${h.sjc.via ? ', via ' + h.sjc.via : ''}): buy ${enM(h.sjc.buy)} – sell ${enM(h.sjc.sell)} million VND/tael${chgEn(h.sjc.chgSell)}`);
   }
   if (h.ring) {
-    vi.push(`• Nhẫn trơn 9999 (${h.ring.srcName}): mua ${vnM(h.ring.buy)} – bán ${vnM(h.ring.sell)} triệu đồng/lượng${chgVi(h.ring.chgSell)}`);
-    en.push(`• Plain 9999 ring (${h.ring.srcName}): buy ${enM(h.ring.buy)} – sell ${enM(h.ring.sell)} million VND/tael${chgEn(h.ring.chgSell)}`);
+    vi.push(`• Nhẫn trơn 9999 (${h.ring.srcName}${h.ring.via ? ', theo ' + h.ring.via : ''}): mua ${vnM(h.ring.buy)} – bán ${vnM(h.ring.sell)} triệu đồng/lượng${chgVi(h.ring.chgSell)}`);
+    en.push(`• Plain 9999 ring (${h.ring.srcName}${h.ring.via ? ', via ' + h.ring.via : ''}): buy ${enM(h.ring.buy)} – sell ${enM(h.ring.sell)} million VND/tael${chgEn(h.ring.chgSell)}`);
   }
   if (h.world) {
     const pct = h.world.chgPct == null ? '' : ` (${h.world.chgPct > 0 ? '+' : ''}${String(h.world.chgPct).replace('.', ',')}%)`;

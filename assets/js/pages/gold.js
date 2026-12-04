@@ -70,7 +70,7 @@
       setText(q(k + '-sell'), C.fmtInt(o.sell, lang));
       chgHtml(q(k + '-chgBuy'), o.chgBuy);
       chgHtml(q(k + '-chgSell'), o.chgSell);
-      setText(q(k + '-src'), o.srcName ? M.srcBy + ': ' + o.srcName + (num(o.t) ? ' · ' + C.fmtTime(o.t, lang) : '') : (S.latest ? '' : M.updatingShort + '…'));
+      setText(q(k + '-src'), o.srcName ? M.srcBy + ': ' + o.srcName + (o.via ? (lang === 'en' ? ' via ' : ' theo ') + o.via : '') + (num(o.t) ? ' · ' + C.fmtTime(o.t, lang) : '') : (S.latest ? '' : M.updatingShort + '…'));
       var card = root.querySelector('[data-gd-card="' + k + '"]');
       if (card) card.classList.toggle('is-empty', !num(o.buy) && !num(o.sell));
     });
@@ -200,6 +200,8 @@
       shown += items.length;
       var meta = (num(b.t) ? '<time class="gd-brand__t num">' + esc(M.updated + ' ' + C.fmtTime(b.t, lang)) + '</time>' : '') +
         (b.stale || b.ok === false ? '<span class="gd-badge gd-badge--stale">' + esc(M.stale) + '</span>' : '') +
+        // republished price (the dealer's own board is not reachable): name the newspaper whose public widget we read
+        (b.via ? (/^https:\/\//.test(b.viaUrl || '') ? '<a class="gd-brand__site gd-brand__via" href="' + esc(b.viaUrl) + '" target="_blank" rel="noopener nofollow">' : '<span class="gd-brand__site gd-brand__via">') + esc((lang === 'en' ? 'via ' : 'theo ') + b.via) + (/^https:\/\//.test(b.viaUrl || '') ? '</a>' : '</span>') : '') +
         (/^https:\/\//.test(b.site || '') ? '<a class="gd-brand__site" href="' + esc(b.site) + '" target="_blank" rel="noopener nofollow" aria-label="' + esc(M.site + ' ' + (b.name || b.id)) + '">' + esc(String(b.site).replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')) + '</a>' : '');
       out += '<section class="gd-brand"><header class="gd-brand__h"><h3 class="gd-brand__n">' + esc(b.name || b.id) + '</h3><span class="gd-brand__u">' + esc(unitLbl) + '</span><span class="gd-brand__meta">' + meta + '</span></header>' +
         '<div class="gd-tbl-wrap"><table class="gd-tbl"><caption class="gd-sr">' + esc((b.name || b.id) + ' · ' + unitLbl) + '</caption>' + head() + '<tbody>' +

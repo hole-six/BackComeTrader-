@@ -12,10 +12,14 @@ import { applySeo, faqPage, ENTITY, ORIGIN } from '../../lib/seo.mjs';
 const TG_DEFAULT = 'https://t.me/backcomtrader16666';
 const LW_SRC = '/assets/vendor/lightweight-charts/lightweight-charts.standalone.production.js';
 const SOURCES = [
+  { name: 'SJC', url: 'https://sjc.com.vn', what: { vi: 'giá công bố, theo Tuổi Trẻ / VnExpress', en: 'published prices, via Tuổi Trẻ / VnExpress' } },
+  { name: 'DOJI', url: 'https://doji.vn', what: { vi: 'theo Tuổi Trẻ', en: 'via Tuổi Trẻ' } },
   { name: 'PNJ', url: 'https://www.pnj.com.vn' },
   { name: 'Bảo Tín Minh Châu', url: 'https://btmc.vn' },
   { name: 'Phú Quý', url: 'https://phuquygroup.vn' },
+  { name: 'Bảo Tín Mạnh Hải', url: 'https://baotinmanhhai.vn' },
   { name: 'Mi Hồng', url: 'https://www.mihong.vn' },
+  { name: 'Ngọc Thẩm', url: 'https://ngoctham.com' },
   { name: 'Vietcombank', url: 'https://www.vietcombank.com.vn', what: { vi: 'tỷ giá USD/VND', en: 'USD/VND rate' } },
   { name: 'Swissquote', url: 'https://www.swissquote.com', what: { vi: 'giá XAU/USD', en: 'XAU/USD price' } },
 ];
@@ -23,7 +27,7 @@ const SOURCES = [
 const T = {
   vi: {
     title: 'Giá vàng hôm nay: SJC, nhẫn 9999, vàng thế giới trực tiếp | BackComTrader',
-    description: 'Giá vàng hôm nay: vàng miếng SJC, nhẫn trơn 9999 của PNJ, Bảo Tín Minh Châu, Phú Quý, Mi Hồng; vàng thế giới quy đổi VND, biểu đồ và quy đổi lượng, chỉ, gram.',
+    description: 'Giá vàng hôm nay: vàng miếng SJC, nhẫn trơn 9999 của SJC, DOJI, PNJ, Bảo Tín Minh Châu, Bảo Tín Mạnh Hải, Phú Quý, Mi Hồng, Ngọc Thẩm; vàng thế giới quy đổi VND, biểu đồ và quy đổi lượng, chỉ, gram.',
     crumbs: [{ label: 'Trang chủ', href: '/vi' }, { label: 'Công cụ', href: '/vi/tools' }, { label: 'Giá vàng hôm nay' }], crumbAria: 'Đường dẫn',
     kicker: 'Thị trường', kickerT: 'Giá vàng', h1: 'Giá vàng hôm nay',
     lead: 'Vàng miếng SJC, nhẫn trơn 9999 và vàng thế giới trên một trang: giá mua vào, bán ra, thay đổi so với hôm qua, chênh lệch với thế giới, biểu đồ và công cụ quy đổi.',
@@ -49,7 +53,7 @@ const T = {
     tg: { k: 'Cộng đồng', h: 'Nhóm tư vấn giá vàng', p: 'Trao đổi diễn biến giá vàng trong nước và thế giới cùng đội BackComTrader và các nhà đầu tư khác trên Telegram, miễn phí.', cta: 'Tham gia nhóm Telegram' },
     sourcesH: 'Nguồn dữ liệu', sourcesP: 'Dữ liệu công khai từ', sourcesNote: 'BackComTrader không mua bán vàng. Giá trên trang chỉ để tham khảo; hãy hỏi lại giá tại cửa hàng trước khi giao dịch.',
     faq: [
-      { q: 'Giá vàng SJC hôm nay bao nhiêu một lượng?', a: 'Giá vàng miếng SJC mua vào và bán ra (VND/lượng) hiển thị ở đầu trang và trong bảng giá theo từng thương hiệu, kèm mức tăng giảm so với hôm qua. Trang lấy dữ liệu công khai của PNJ, Bảo Tín Minh Châu, Phú Quý, Mi Hồng và tự làm mới mỗi phút. Đây là giá tham khảo, có thể khác tại cửa hàng.' },
+      { q: 'Giá vàng SJC hôm nay bao nhiêu một lượng?', a: 'Giá vàng miếng SJC mua vào và bán ra (VND/lượng) hiển thị ở đầu trang và trong bảng giá theo từng thương hiệu, kèm mức tăng giảm so với hôm qua. Trang lấy dữ liệu công khai của SJC và DOJI (theo bảng giá vàng của báo Tuổi Trẻ, VnExpress), PNJ, Bảo Tín Minh Châu, Bảo Tín Mạnh Hải, Phú Quý, Mi Hồng, Ngọc Thẩm và tự làm mới mỗi phút. Đây là giá tham khảo, có thể khác tại cửa hàng.' },
       { q: '1 lượng vàng bằng bao nhiêu chỉ, bao nhiêu gram?', a: '1 lượng (còn gọi là 1 cây) bằng 10 chỉ, tức 37,5 gram, khoảng 1,20565 ounce. 1 chỉ bằng 3,75 gram. 1 ounce (troy) bằng 31,1035 gram, khoảng 0,8294 lượng.' },
       { q: 'Giá vàng thế giới quy đổi ra VND/lượng được tính thế nào?', a: 'Lấy giá XAU/USD (USD cho 1 ounce) nhân tỷ giá USD/VND bán ra của Vietcombank, rồi nhân 1,20565 (số ounce trong 1 lượng). Con số này chưa gồm thuế, phí nhập khẩu và chi phí gia công.' },
       { q: 'Vì sao giá vàng trong nước cao hơn giá thế giới?', a: 'Nguồn cung vàng miếng trong nước có hạn và việc nhập khẩu vàng nguyên liệu được quản lý chặt, nên giá trong nước không đi theo kịp giá thế giới. Khoảng chênh này thay đổi từng ngày; trang hiển thị chênh lệch SJC − thế giới và nhẫn − thế giới theo VND và phần trăm.' },
@@ -59,7 +63,7 @@ const T = {
   },
   en: {
     title: 'Gold Price Today in Vietnam: SJC, 9999 Ring, Spot Gold | BackComTrader',
-    description: 'Vietnam gold price today: SJC bars and 9999 rings from PNJ, Bao Tin Minh Chau, Phu Quy and Mi Hong, spot gold in VND, charts and a tael, chi and gram converter.',
+    description: 'Vietnam gold price today: SJC bars and 9999 rings from SJC, DOJI, PNJ, Bao Tin Minh Chau, Bao Tin Manh Hai, Phu Quy, Mi Hong and Ngoc Tham, spot gold in VND, charts and a tael, chi and gram converter.',
     crumbs: [{ label: 'Home', href: '/en' }, { label: 'Tools', href: '/en/tools' }, { label: 'Gold price today' }], crumbAria: 'Breadcrumb',
     kicker: 'Markets', kickerT: 'Gold price', h1: 'Gold price today in Vietnam',
     lead: 'SJC gold bars, 9999 plain rings and spot gold on one page: buy and sell prices, change since yesterday, the premium over the world price, charts and a converter.',
@@ -85,7 +89,7 @@ const T = {
     tg: { k: 'Community', h: 'Gold price advisory group', p: 'Talk through domestic and world gold moves with the BackComTrader team and other investors on Telegram, free of charge.', cta: 'Join the Telegram group' },
     sourcesH: 'Data sources', sourcesP: 'Public data from', sourcesNote: 'BackComTrader does not buy or sell gold. Prices here are for reference only; confirm the price at the store before you trade.',
     faq: [
-      { q: 'What is the SJC gold price today?', a: 'The SJC gold bar buy and sell prices (VND per tael) are shown at the top of this page and in the price table by brand, with the change since yesterday. The page uses public data from PNJ, Bao Tin Minh Chau, Phu Quy and Mi Hong and refreshes every minute. Prices are indicative and may differ at the store.' },
+      { q: 'What is the SJC gold price today?', a: 'The SJC gold bar buy and sell prices (VND per tael) are shown at the top of this page and in the price table by brand, with the change since yesterday. The page uses public data from SJC and DOJI (via the gold boards of Tuoi Tre and VnExpress), PNJ, Bao Tin Minh Chau, Bao Tin Manh Hai, Phu Quy, Mi Hong and Ngoc Tham and refreshes every minute. Prices are indicative and may differ at the store.' },
       { q: 'How many grams are in a tael (lượng) and a chi?', a: 'One tael (lượng, also called cây) is 10 chi, or 37.5 grams, about 1.20565 troy ounces. One chi is 3.75 grams. One troy ounce is 31.1035 grams, about 0.8294 tael.' },
       { q: 'How is the world gold price converted to VND per tael?', a: 'Take XAU/USD (US dollars per troy ounce), multiply by the Vietcombank USD/VND selling rate, then by 1.20565 (troy ounces in one tael). The result excludes import taxes, fees and making charges.' },
       { q: 'Why is gold in Vietnam more expensive than the world price?', a: 'Domestic gold bar supply is limited and imports of raw gold are tightly managed, so local prices do not follow the world price one for one. The gap changes daily; this page shows the SJC and ring premiums over the world price in VND and percent.' },

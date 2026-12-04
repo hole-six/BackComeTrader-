@@ -193,6 +193,11 @@ function fakeFetch(over = {}) {
     if (url === URLS.mihong) return [200, raw('mihong.html')];
     if (url === URLS.sjc) return [403, '<title>Just a moment...</title>'];
     if (url === URLS.vcb) return [200, raw('vcb.xml')];
+    if (url === URLS.cnnd) return [200, raw('cnnd.json')];
+    if (url === URLS.vne) return [200, raw('vnexpress.json')];
+    if (url === URLS.dantri) return [200, raw('dantri.json')];
+    if (url === URLS.btmh) return [200, raw('btmh.html')];
+    if (url === URLS.ngoctham) return [200, raw('ngoctham.html')];
     if (url === URLS.sq) return [200, raw('sq-xau.json')];
     return [404, 'no'];
   };
@@ -212,19 +217,26 @@ describe('job runs', () => {
       hub.jobs.set(prices.key, { ...prices, timer: null, running: false, fails: 0, last: null });
       const r = await hub.runJob('gold_prices');
       assert.equal(r.ok, true, r.error);
-      assert.match(r.info, /brands=4\/5 failed=\[sjc\] world=swissquote/);
+      assert.match(r.info, /brands=8\/8 via=\[sjc<cnnd,doji<cnnd\] checks=5 world=swissquote/);
       const L = JSON.parse(readFileSync(join(dir, 'data/gold/latest.json'), 'utf8'));
-      assert.deepEqual(L.brands.map((b) => b.id), ['pnj', 'btmc', 'phuquy', 'mihong']); // sjc: failed and never had items
-      assert.equal(L.hero.sjc.src, 'pnj');
-      assert.equal(L.hero.sjc.sell, 137_500_000);
+      assert.deepEqual(L.brands.map((b) => b.id), ['sjc', 'doji', 'pnj', 'btmc', 'btmh', 'phuquy', 'mihong', 'ngoctham']);
+      // SJC's own site is Cloudflare-challenged: its published prices come from Tuổi Trẻ's gold board, labelled as such
+      const sjcB = L.brands[0];
+      assert.deepEqual([sjcB.via, sjcB.viaUrl, sjcB.ok], ['Tuổi Trẻ', 'https://tuoitre.vn/gia-vang-hom-nay.html', true]);
+      assert.match(L.sources.find((x) => x.id === 'sjc').note, /^direct: HTTP 403/);
+      assert.deepEqual([L.hero.sjc.src, L.hero.sjc.srcName, L.hero.sjc.via, L.hero.sjc.id, L.hero.sjc.sell], ['sjc', 'SJC', 'Tuổi Trẻ', 'sjc-sjc-hcm', 137_500_000]);
+      assert.equal(L.brands[1].items.find((i) => i.id === 'doji-nhan-tron-9999-hung-thinh-vuong-vn').sell, 136_200_000);
+      assert.equal(L.brands.find((b) => b.id === 'btmh').via, null);
+      assert.equal(L.brands.find((b) => b.id === 'ngoctham').items.find((i) => i.id === 'ngoctham-sjc-hcm').sell, 136_000_000);
+      assert.deepEqual(L.checks.mismatches, []);
       assert.equal(L.hero.ring.id, 'pnj-ring-hcm');
       assert.equal(L.hero.fx.usdvnd, 26490);
       assert.ok(Math.abs(L.hero.world.usd - 3703.045) < 0.01);
       assert.equal(L.hero.world.vnd, Math.round(L.hero.world.usd * 26490 * LUONG_OZ));
-      assert.equal(L.sources.find((s) => s.id === 'sjc').ok, false);
       // backfill: BACKFILL_PER_RUN days, 2026-12-03 has data → yesterday's close gives today's change
       assert.equal(fetchImpl.calls.filter((u) => u.startsWith(URLS.pnjHist)).length, BACKFILL_PER_RUN);
-      assert.equal(L.hero.sjc.chgSell, 137_500_000 - 136_000_000);
+      assert.equal(L.brands[2].items.find((i) => i.id === 'pnj-sjc-hcm').chgSell, 137_500_000 - 136_000_000);
+      assert.equal(fetchImpl.calls.filter((u) => u === URLS.cnnd).length, 1); // one shared fetch for SJC, DOJI and the checks
       const h = JSON.parse(readFileSync(join(dir, 'data/gold/history/pnj-sjc-hcm.json'), 'utf8'));
       assert.deepEqual(h.days.map((d) => d[0]), ['2026-12-03', '2026-12-04']);
       const idx = JSON.parse(readFileSync(join(dir, 'data/gold/history/index.json'), 'utf8'));
@@ -320,5 +332,114 @@ describe('gold-telegram-setup.mjs', () => {
     assert.equal(a, '# keys\nTELEGRAM_BOT_TOKEN=x\nTELEGRAM_GOLD_CHAT_ID=-1001234567890\n');
     assert.equal(setEnvKey(a, KEY, '-100999'), '# keys\nTELEGRAM_BOT_TOKEN=x\nTELEGRAM_GOLD_CHAT_ID=-100999\n');
     assert.equal(setEnvKey(a, KEY, null), '# keys\nTELEGRAM_BOT_TOKEN=x\n');
+  });
+});
+
+// Republished feeds captured 2026-12-04 ~11:17 ICT from the VPS: Tuổi Trẻ's gold widget JSON (eth.cnnd.vn), VnExpress's
+// (gw.vnexpress.net), Dân Trí's (webapi.dantri.com.vn), plus trimmed copies of the Bảo Tín Mạnh Hải and Ngọc Thẩm boards.
+describe('SJC / DOJI / BTMH / Ngọc Thẩm sources', async () => {
+  const g = await import('../integrations/hub-gold.mjs');
+  test('Tuổi Trẻ feed: SJC company prices by zone, DOJI, BTMH; zone suffix stripped, per-lượng đồng', () => {
+    const c = g.parseCnnd(fxj('cnnd.json'));
+    assert.deepEqual(Object.keys(c).sort(), ['btmc', 'btmh', 'doji', 'pnj', 'sjc']);
+    assert.equal(c.sjc.t, vnTime('04/12/2026 09:18'));
+    const sjc = Object.fromEntries(c.sjc.items.map((i) => [i.id, i]));
+    assert.deepEqual([sjc['sjc-sjc-hcm'].buy, sjc['sjc-sjc-hcm'].sell, sjc['sjc-sjc-hcm'].product], [133_500_000, 137_500_000, 'Vàng SJC 1L, 10L, 1KG']);
+    assert.equal(sjc['sjc-sjc-mb'].regionName, 'Miền Bắc');
+    assert.equal(sjc['sjc-vang-sjc-5-chi-hcm'].sell, 137_520_000);
+    assert.equal(sjc['sjc-vang-nhan-sjc-99-99-1-chi-2-chi-5-chi-hcm'].kind, 'ring');
+    assert.deepEqual(c.doji.items.map((i) => i.id), ['doji-sjc-vn', 'doji-kim-tt-avpl-vn', 'doji-nhan-tron-9999-hung-thinh-vuong-vn', 'doji-nu-trang-9999-vn', 'doji-nu-trang-999-vn', 'doji-nu-trang-99-vn']);
+    assert.equal(c.doji.items[1].product, 'Kim TT/AVPL');
+    assert.ok(!c.btmh.items.some((i) => /tiểu kim cát/i.test(i.product))); // a 1-chỉ product listed per piece
+  });
+  test('VnExpress feed: SJC company prices, thousand đồng per lượng, daily', () => {
+    const v = g.parseVne(fxj('vnexpress.json'));
+    assert.equal(v.t, vnTime('04/12/2026'));
+    assert.deepEqual(v.items.find((i) => i.id === 'sjc-sjc-hcm').sell, 137_500_000);
+    assert.equal(v.items.find((i) => i.id === 'sjc-nu-trang-99-hcm').buy, 128_446_000);
+  });
+  test('Dân Trí feed: one source, UTC time', () => {
+    const d = g.parseDantri(fxj('dantri.json'), 'doji');
+    assert.equal(d.t, Date.UTC(2026, 11, 3, 13, 59, 55) / 1000 | 0);
+    assert.equal(d.items.find((i) => i.id === 'doji-sjc-vn').sell, 136_000_000);
+    assert.deepEqual(g.parseDantri([], 'doji'), { t: null, items: [] });
+  });
+  test('Bảo Tín Mạnh Hải board: thousand đồng per chỉ, silver skipped, purity kept', () => {
+    const b = g.parseBtmh(raw('btmh.html'));
+    assert.equal(b.t, vnTime('2026-12-04 10:32:53'));
+    const sjc = b.items.find((i) => i.id === 'btmh-sjc-hn');
+    assert.deepEqual([sjc.buy, sjc.sell, sjc.purity], [133_500_000, 137_500_000, '99.99']);
+    assert.equal(b.items.find((i) => i.id === 'btmh-kim-gia-bao-24k-hn').sell, 136_200_000);
+    assert.ok(!b.items.some((i) => /bạc|ngân/i.test(i.product)));
+    assert.equal(b.items.length, 8);
+  });
+  test('Ngọc Thẩm board: đồng per chỉ, AM/PM time', () => {
+    const n = g.parseNgocTham(raw('ngoctham.html'));
+    assert.equal(n.t, vnTime('04/12/2026 10:32'));
+    assert.equal(vnTime('04/12/2026 02:05 PM'), vnTime('04/12/2026 14:05'));
+    assert.deepEqual(n.items.map((i) => [i.id, i.sell]).at(-1), ['ngoctham-sjc-hcm', 136_000_000]);
+    assert.equal(n.items[0].kind, 'ring');
+  });
+  test('cross-check: same price from two sources > 1% apart (ids matched without the region), copies hours apart skipped', () => {
+    const a = [{ id: 'btmh-sjc-hn', sell: 137_500_000 }, { id: 'btmh-x-hn', sell: 100 }];
+    const b = [{ id: 'btmh-sjc-vn', sell: 135_000_000 }, { id: 'btmh-x-vn', sell: 100.5 }];
+    assert.deepEqual(g.crossCheck([{ a: 'BTMH', b: 'BTMH·Tuổi Trẻ', itemsA: a, itemsB: b }]), [{ id: 'btmh-sjc-hn', a: 'BTMH', b: 'BTMH·Tuổi Trẻ', av: 137_500_000, bv: 135_000_000, diffPct: 1.85 }]);
+    assert.deepEqual(g.crossCheck([{ a: 'x', b: 'y', itemsA: a, itemsB: b, tA: 0 + 1, tB: 3 * 3600 + 2 }]), []);
+  });
+  test('fallbacks: Tuổi Trẻ down → SJC from VnExpress, DOJI from Dân Trí; a stale copy is refused; mismatches logged', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'gold-'));
+    try {
+      const warns = [];
+      const log = { info() {}, error() {}, warn: (m) => warns.push(String(m)) };
+      const fetchImpl = fakeFetch({ [URLS.cnnd]: [503, 'down'], [URLS.btmh]: [200, raw('btmh.html').replace(/13\.750/g, '13.950')] });
+      const hub = new HubData({ root: join(dir, 'data'), fetchImpl, now: () => NOW, log, extra: { env: { GOLD_DB_PATH: ':memory:' } } });
+      const [prices] = jobs({ paceMs: 0 });
+      hub.jobs.set(prices.key, { ...prices, timer: null, running: false, fails: 0, last: null });
+      const r = await hub.runJob('gold_prices');
+      assert.equal(r.ok, true, r.error);
+      assert.match(r.info, /via=\[sjc<vne,doji<dantri\]/);
+      const L = JSON.parse(readFileSync(join(dir, 'data/gold/latest.json'), 'utf8'));
+      assert.deepEqual([L.brands[0].via, L.brands[1].via], ['VnExpress', 'Dân Trí']);
+      assert.equal(L.hero.sjc.via, 'VnExpress');
+      // a fresh BTMH board vs no Tuổi Trẻ copy: no check; then Dân Trí 3 days old is refused
+      const later = Date.UTC(2026, 11, 6, 3, 0);
+      const hub2 = new HubData({ root: join(dir, 'data2'), fetchImpl: fakeFetch({ [URLS.cnnd]: [503, 'down'] }), now: () => later, log, extra: { env: { GOLD_DB_PATH: ':memory:' } } });
+      const [p2] = jobs({ paceMs: 0 });
+      hub2.jobs.set(p2.key, { ...p2, timer: null, running: false, fails: 0, last: null });
+      const r2 = await hub2.runJob('gold_prices');
+      const L2 = JSON.parse(readFileSync(join(dir, 'data2/gold/latest.json'), 'utf8'));
+      assert.equal(L2.sources.find((x) => x.id === 'doji').ok, false, r2.info);
+      assert.match(L2.sources.find((x) => x.id === 'doji').error, /dantri: stale/);
+      // mismatch: BTMH board says 139.5 M for SJC bars while Tuổi Trẻ's copy says 137.5 M
+      const f3 = fakeFetch({ [URLS.btmh]: [200, raw('btmh.html').replace(/13\.750/g, '13.950')] });
+      const hub3 = new HubData({ root: join(dir, 'data3'), fetchImpl: f3, now: () => NOW, log, extra: { env: { GOLD_DB_PATH: ':memory:' } } });
+      const [p3] = jobs({ paceMs: 0 });
+      hub3.jobs.set(p3.key, { ...p3, timer: null, running: false, fails: 0, last: null });
+      const r3 = await hub3.runJob('gold_prices');
+      assert.match(r3.info, /MISMATCH=1/);
+      assert.ok(warns.some((w) => /gold cross-check: btmh-sjc-hn sell Bảo Tín Mạnh Hải=139500000 vs Bảo Tín Mạnh Hải·Tuổi Trẻ=137500000 \(1\.45% apart\)/.test(w)), warns.join('\n'));
+      assert.equal(JSON.parse(readFileSync(join(dir, 'data3/gold/latest.json'), 'utf8')).checks.mismatches[0].id, 'btmh-sjc-hn');
+    } finally { rmSync(dir, { recursive: true, force: true }); }
+  });
+});
+
+describe('SJC history from VnExpress', () => {
+  test('30-day chart fills earlier days of the SJC company series → yesterday-based change for the hero', async () => {
+    const g = await import('../integrations/hub-gold.mjs');
+    const h = g.vneHistory(fxj('vnexpress.json'), '2026-12-04');
+    assert.deepEqual(h['sjc-sjc-hcm'][0], ['2026-12-03', 132_000_000, 136_000_000]);
+    assert.ok(!h['sjc-sjc-hcm'].some((d) => d[0] === '2026-12-04'));
+    const dir = mkdtempSync(join(tmpdir(), 'gold-'));
+    try {
+      const hub = new HubData({ root: join(dir, 'data'), fetchImpl: fakeFetch(), now: () => NOW, log: silent, extra: { env: { GOLD_DB_PATH: ':memory:' } } });
+      const [p] = jobs({ paceMs: 0 });
+      hub.jobs.set(p.key, { ...p, timer: null, running: false, fails: 0, last: null });
+      assert.equal((await hub.runJob('gold_prices')).ok, true);
+      const L = JSON.parse(readFileSync(join(dir, 'data/gold/latest.json'), 'utf8'));
+      assert.equal(L.hero.sjc.chgSell, 1_500_000);
+      const f = JSON.parse(readFileSync(join(dir, 'data/gold/history/sjc-sjc-hcm.json'), 'utf8'));
+      assert.ok(f.days.length >= 20, String(f.days.length));
+      assert.equal(f.days.at(-1)[0], '2026-12-04');
+    } finally { rmSync(dir, { recursive: true, force: true }); }
   });
 });

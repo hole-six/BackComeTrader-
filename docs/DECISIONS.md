@@ -306,14 +306,26 @@
   Domestic sources = the price boards the dealers publish themselves, read server-side, keyless: **PNJ** (edge-api.pnj.io
   get-gold-price, the JSON behind pnj.com.vn's board, plus get-gold-price-history per day → up to 2 years of backfill, 10 days
   per run), **Bảo Tín Minh Châu** (btmc.vn/Home/BGiaVang fragment), **Phú Quý** (phuquygroup.vn table), **Mi Hồng**
-  (mihong.vn/gia-vang-trong-nuoc). **SJC** (sjc.com.vn PriceService) answers the VPS with a Cloudflare browser challenge:
-  tried every 6 h, never worked around; SJC bar prices are shown as listed by PNJ (else BTMC / Phú Quý / Mi Hồng), labelled
-  with the dealer's name. **DOJI** serves its board only encrypted (banggia.doji.vn): not used. World: XAU/USD from OANDA
+  (mihong.vn/gia-vang-trong-nuoc), **Bảo Tín Mạnh Hải** (baotinmanhhai.vn/bang-gia-vang), **Ngọc Thẩm**
+  (ngoctham.com/bang-gia-vang). **SJC** company prices: every sjc.com.vn host/path tried (PriceService, /xml/tygiavang.xml,
+  www/api/app/cdn/mobile/giavang subdomains) answers the VPS with a Cloudflare browser challenge — tried every 6 h, never
+  worked around. Since 2026-12-04 SJC's published prices come from the public JSON behind **Tuổi Trẻ**'s gold board
+  (eth.cnnd.vn api-gold, company=SJC: "Vàng SJC 1L, 10L, 1KG", 5 chỉ, nhẫn SJC, by zone, with SJC's update time), else
+  **VnExpress**'s gold widget JSON (gw.vnexpress.net tygia_vangv202206, SJC 1L/5c/2c-1c-5 phân, nữ trang; daily). **DOJI**
+  serves its own board only encrypted (banggia.doji.vn; the old update.giavang.doji.vn feed and giavang.doji.vn/api are
+  gone/offline): DOJI prices come from the same Tuổi Trẻ JSON (company=DOJI), else **Dân Trí**'s gold JSON
+  (webapi.dantri.com.vn/gia-vang), used only when ≤ 36 h old. Republished brands are labelled "theo Tuổi Trẻ / VnExpress /
+  Dân Trí" on the page (brand.via, hero.*.via) and in the summary. Not used: CafeF (apiweb.cafef.vn needs an API key),
+  24h.com.vn (HTML copy of giavang.net, an aggregator). **Cross-checks:** each run compares the same sell price from two
+  sources (SJC: Tuổi Trẻ vs VnExpress; DOJI: Tuổi Trẻ vs Dân Trí when both are < 2 h apart; PNJ / BTMC / BTMH boards vs
+  Tuổi Trẻ's copies) and logs `[hub-data] gold cross-check: …` when they differ by more than 1% (also latest.json `checks`).
+  World: XAU/USD from OANDA
   when configured, else Swissquote public quotes, else Hyperliquid PAXG (last resort); USD/VND = Vietcombank's public rate
   XML (sell; ≤ 1 request / 30 min, the feed asks ≤ 1 / 5 min). Converted world price = XAU/USD × USD/VND (VCB sell) ×
   1.20565. World history before our own polls = COMEX GC front-month daily (Yahoo via the market relay), noted in the file.
-  **Terms:** all are public data published for display; none has a published API licence — check each dealer's ToS before
-  any commercial redistribution, keep the "giá tham khảo, có thể khác tại cửa hàng" disclaimer and the source names. The
+  **Terms:** all are public data published for display; none has a published API licence — check each dealer's and
+  newspaper's ToS (Tuổi Trẻ, VnExpress, Dân Trí republish the dealers' prices in their own widgets) before any commercial
+  redistribution; prices are facts, but credit the source by name and link, keep the "giá tham khảo, có thể khác tại cửa hàng" disclaimer and the source names. The
   feature list was inspired by giavangvietnam.com (third party): nothing copied, no data taken from it.
   Summary: deterministic VI/EN text (no AI) at 08:30 and 15:30 ICT → page, Telegram admin chats, and the gold group when
   `TELEGRAM_GOLD_CHAT_ID` is set (`server/gold-telegram-setup.mjs`). Telegram button URL = admin setting "gold"
