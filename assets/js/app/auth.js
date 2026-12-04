@@ -84,7 +84,8 @@ function initIntro() {
   const intro = $('[data-intro]'); if (!intro) return;
   const back = $('[data-intro-back]');
   const show = (on) => { root.classList.toggle('is-intro', on); if (back) back.hidden = on || W.innerWidth >= 1024; };
-  const skip = q.get('skipIntro') === 'true' || W.innerWidth >= 1024;
+  const returning = q.has('google_error') || q.has('error') || q.get('two_factor') === '1' || q.get('2fa') === '1';
+  const skip = returning || q.get('skipIntro') === 'true' || W.innerWidth >= 1024;
   show(!skip);
   $('[data-intro-go]').addEventListener('click', () => { show(false); const f = $('[data-panel] input'); if (f) f.focus(); });
   if (back) back.addEventListener('click', () => show(true));

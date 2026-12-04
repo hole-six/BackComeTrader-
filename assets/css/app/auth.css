@@ -176,7 +176,15 @@ html[data-skin=source] .au-btns .ap-btn:disabled { background: #4d8a06; }
   .au-intro-btn { margin-top: 2.5rem; width: 100%; max-width: 22rem; height: 3rem; border-radius: .75rem; font-size: 1rem; box-shadow: 0 10px 30px -12px rgb(var(--ap-p-rgb) / .8); }
   .au-intro .au-alt { margin-top: 1.25rem; }
 }
-.au-page .bc-ck-bar { z-index: 1200; }
+/* The consent choices must stay reachable without covering the mobile sign-in form. */
+@media (max-width: 639px) {
+  .au-page .bc-ck-bar {
+    position: relative;
+    inset: auto;
+    margin: 0 1rem max(1rem, env(safe-area-inset-bottom, 0px));
+  }
+  .au-page:has(.bc-ck-bar) .au-wrap { min-height: auto; padding-bottom: 1rem; }
+}
 
 /* busy pages (google callback, logout, root) */
 .au-busy { display: flex; flex-direction: column; align-items: center; gap: 1rem; color: var(--ap-g300); font-size: .9375rem; }
