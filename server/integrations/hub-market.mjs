@@ -434,6 +434,7 @@ export function stockQueue(codes, file, nowMs, cfg) {
   const rows = (file && file.rows) || {}, skip = (file && file.skip) || {}, old = nowMs - 20 * 3_600_000, inWin = inWindow(nowMs, cfg.win);
   // rows from the old format or an older engine count as missing (recomputed first, any time of day)
   const missing = codes.filter((c) => (!rows[c] || rows[c].lq == null || rows[c].engine !== ENGINE) && !(skip[c] > old));
+  missing.sort((a, b) => ((rows[b] && rows[b].lq) || 0) - ((rows[a] && rows[a].lq) || 0)); // most liquid (top of the board) first
   const stale = inWin ? codes.filter((c) => rows[c] && !(rows[c].at > old)).sort((a, b) => (rows[a].at || 0) - (rows[b].at || 0)) : [];
   return [...missing, ...stale].slice(0, cfg.chunk);
 }

@@ -288,6 +288,7 @@ describe('hub-market jobs', () => {
     assert.ok(!inside.includes('S5') && !inside.includes('S250')); assert.equal(inside[99], 'S0'); // oldest stale next
     assert.deepEqual(stockQueue(codes, { rows: {}, skip: { S0: at(-30) } }, at(4), cfg)[0], 'S0'); // a day-old skip is retried
     assert.deepEqual(stockQueue(['A', 'B'], { rows: { A: { at: at(2), lq: 1, engine: 'bct-sar-v1' }, B: { at: at(2), lq: 1, engine: E } }, skip: {} }, at(4), cfg), ['A']); // older engine → recomputed now
+    assert.deepEqual(stockQueue(['A', 'B', 'C'], { rows: { A: { lq: 1, engine: 'x' }, B: { lq: 9, engine: 'x' } }, skip: {} }, at(4), cfg), ['B', 'A', 'C']); // most liquid first, new codes last
   });
 
   test('job table: cadences and output files', () => {
