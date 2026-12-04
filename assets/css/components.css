@@ -928,16 +928,25 @@ html[data-theme=light] .bc-hd3-glass::before { background: linear-gradient(180de
 .bc-hd3-cta:hover { background: var(--color-cta-hover); }
 .bc-hd3-cta .bc-arrow { width: 15px; height: 15px; }
 @media (max-width: 1439.98px) { .bc-hd3 .bc-login { width: 40px; padding: 0; } .bc-hd3 .bc-login .bc-login-t { display: none; } .bc-hd3 .bc-login .bc-login-ic { display: block; } }
-/* 1024-1279: the three islands need ~1170px at full size, so tighten the nav pills and make the CTA an icon pill (label kept
-   for screen readers) so the header fits the wrap without a horizontal scroll (parity-blog blog.resp.breakpoints 1024/1025) */
+/* Keep all navigation groups visible at the smaller desktop widths. */
 @media (min-width: 1024px) and (max-width: 1279.98px) {
   .bc-hd3-main { gap: 10px; }
   .bc-hd3 .bc-logo-link { padding: 0 12px 0 10px; }
   .bc-hd3-pill { padding: 0 4px; }
-  .bc-hd3 .bc-bar-item { padding-inline: 10px; font-size: 13.5px; }
+  .bc-hd3 .bc-bar-item { padding-inline: 8px; font-size: 13.5px; }
   .bc-hd3-actions { padding: 0 6px; gap: 4px; }
+}
+@media (min-width: 1024px) and (max-width: 1535.98px) {
   .bc-hd3-cta { width: 40px; padding: 0; justify-content: center; }
   .bc-hd3-cta-t { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (min-width: 1024px) and (max-width: 1099.98px) {
+  .bc-hd3-main { gap: 8px; }
+  .bc-hd3 .bc-logo-link { padding-inline: 8px; }
+  .bc-hd3 .bc-logo-link .bc-logo-svg { height: 21px; }
+  .bc-hd3 .bc-bar-item { padding-inline: 6px; }
+  .bc-hd3-actions { padding-inline: 4px; }
+  .bc-hd3 .bc-lang-name { display: none; }
 }
 @media (max-width: 1023.98px) { .bc-hd3 .bc-login { display: none; } .bc-hd3-actions { margin-left: auto; } }
 @media (max-width: 639.98px) { .bc-hd3 .bc-lang { display: none; } }

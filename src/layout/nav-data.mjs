@@ -1394,9 +1394,11 @@ export const ICON_CHART = `<svg viewBox="0 0 24 24" width="22" height="22"><path
 export const ICON_LIBRARY = `<svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 6.5C10.3 5.2 7.9 4.5 4 4.5v13c3.9 0 6.3.7 8 2 1.7-1.3 4.1-2 8-2v-13c-3.9 0-6.3.7-8 2Z" ${S} stroke="currentColor"></path><path d="M12 6.5c1.7-1.3 4.1-2 8-2v13c-3.9 0-6.3.7-8 2v-13Z" ${AF} ${S} ${A}></path></svg>`;
 // Học viện (Academy): free CFD courses inside the signed-in app (src/pages/app/hoc-vien.mjs); logged-out visitors get the app login.
 export const ICON_ACADEMY = `<svg viewBox="0 0 24 24" width="22" height="22"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z" ${S} stroke="currentColor"></path><path d="M6.5 11v5c1.6 1.6 3.4 2.4 5.5 2.4s3.9-.8 5.5-2.4v-5" ${AF} ${S} ${A}></path><path d="M21.5 9v5.5" ${S} ${A}></path></svg>`;
+// Giá vàng hôm nay (gold price hub, src/pages/tools/gold.mjs): stacked gold bars.
+export const ICON_GOLD = `<svg viewBox="0 0 24 24" width="22" height="22"><path d="M3 20h18M4.5 20l1.6-5.5h5.3L13 20" ${S} stroke="currentColor"></path><path d="M11 20l1.6-5.5h5.3L19.5 20" ${AF} ${S} ${A}></path><path d="M7.7 14.5l1.6-5.5h5.4l1.6 5.5" ${AF} ${S} ${A}></path><path d="M12 3.5v2M8.2 5l1 1.2M15.8 5l-1 1.2" ${S} ${A}></path></svg>`;
 const EXTRA_TOOLS = {
-  vi: [{ kind: 'mi', href: '/vi/tools/chart', icon: ICON_CHART, title: 'Biểu Đồ Giao Dịch', isNew: true }, { kind: 'mi', href: '/vi/library', icon: ICON_LIBRARY, title: 'Thư Viện', isNew: true }, { kind: 'mi', href: '/vi/app/hoc-vien', icon: ICON_ACADEMY, title: 'Học Viện', isNew: true }],
-  en: [{ kind: 'mi', href: '/en/tools/chart', icon: ICON_CHART, title: 'Trading Chart', isNew: true }, { kind: 'mi', href: '/en/library', icon: ICON_LIBRARY, title: 'Library', isNew: true }, { kind: 'mi', href: '/app/hoc-vien', icon: ICON_ACADEMY, title: 'Academy', isNew: true }],
+  vi: [{ kind: 'mi', href: '/vi/gia-vang', icon: ICON_GOLD, title: 'Giá Vàng Hôm Nay', isNew: true }, { kind: 'mi', href: '/vi/tools/chart', icon: ICON_CHART, title: 'Biểu Đồ Giao Dịch', isNew: true }, { kind: 'mi', href: '/vi/library', icon: ICON_LIBRARY, title: 'Thư Viện', isNew: true }, { kind: 'mi', href: '/vi/app/hoc-vien', icon: ICON_ACADEMY, title: 'Học Viện', isNew: true }],
+  en: [{ kind: 'mi', href: '/en/gold-price', icon: ICON_GOLD, title: 'Gold Price Today', isNew: true }, { kind: 'mi', href: '/en/tools/chart', icon: ICON_CHART, title: 'Trading Chart', isNew: true }, { kind: 'mi', href: '/en/library', icon: ICON_LIBRARY, title: 'Library', isNew: true }, { kind: 'mi', href: '/app/hoc-vien', icon: ICON_ACADEMY, title: 'Academy', isNew: true }],
 };
 for (const lang of ['vi', 'en']) {
   const toolsBar = NAV[lang].bar.find((b) => b.items && b.items.some((i) => /\/tools\//.test(i.href || '')));
@@ -1441,6 +1443,34 @@ for (const lang of ['vi', 'en']) {
     if (!s.items) continue;
     s.items = keep(s.items);
     for (const i of s.items) if (i.chips) i.chips = keep(i.chips);
+  }
+  const nav = NAV[lang];
+  const rebateIndex = nav.bar.findIndex((item) => item.subs?.some((sub) => sub.key === 'forex'));
+  const rebates = nav.bar[rebateIndex];
+  const forex = rebates?.subs.find((sub) => sub.key === 'forex');
+  if (forex) {
+    const vi = lang === 'vi';
+    const label = vi ? 'Đối tác' : 'Partners';
+    const training = {
+      kind: 'mi', href: vi ? '/vi/app/partner-training' : '/app/partner-training', icon: ICON_ACADEMY,
+      title: vi ? 'Đào tạo đối tác' : 'Partner training',
+      desc: vi ? 'Video hướng dẫn dành cho đối tác đã được duyệt' : 'Video lessons for approved partners',
+    };
+    const join = {
+      kind: 'mi', href: `/${lang}/partner`, title: vi ? 'Trở thành đối tác' : 'Become a partner',
+      desc: vi ? 'Tìm hiểu chương trình hợp tác BackComTrader' : 'Explore the BackComTrader partnership programme',
+    };
+    nav.bar.splice(rebateIndex + 1, 0, {
+      type: 'mega', label,
+      items: [rebates.items.find((item) => item.sub === 'forex'), training, join],
+      subs: [{ ...forex, heading: vi ? 'Sàn đối tác Forex' : 'Forex broker partners' }],
+      feature: { k: label, t: training.title, d: training.desc, href: training.href, img: 'bc-hero-library', go: vi ? 'Mở đào tạo' : 'Open training' },
+    });
+    const drawerIndex = nav.drawer.findIndex((item) => item.label === rebates.label);
+    nav.drawer.splice(drawerIndex + 1, 0, {
+      type: 'mega', label,
+      items: [training, ...forex.links.map(({ label, href }) => ({ title: label, href })), join],
+    });
   }
   const f = FOOTER[lang];
   f.cols = f.cols.map((c) => ({ ...c, links: keep(c.links) })).filter((c) => c.links.length);

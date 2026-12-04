@@ -1,0 +1,29 @@
+.ptn { display: grid; gap: 1.75rem; }
+.ptn h1, .ptn h2, .ptn h3, .ptn p { margin: 0; }
+.ptn h2 { font-size: clamp(1.15rem, 2.2vw, 1.5rem); margin-bottom: .75rem; }
+.ptn-hero { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: clamp(1.1rem, 3vw, 2rem); background: radial-gradient(ellipse at 93% 25%, color-mix(in srgb, var(--color-accent) 15%, transparent), transparent 55%); }
+.ptn-hero h1 { font-size: clamp(1.6rem, 4vw, 2.5rem); line-height: 1.12; }
+.ptn-hero p { margin-top: .55rem; color: var(--color-ink-3); }
+.ptn-hero img { width: clamp(64px, 15vw, 120px); height: auto; flex-shrink: 0; }
+.ptn-brokers, .ptn-lessons { list-style: none; margin: 0; padding: 0; }
+.ptn-brokers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: .65rem; }
+.ptn-broker, .ptn-broker span { display: flex; align-items: center; gap: .7rem; }
+.ptn-broker { justify-content: space-between; padding: .7rem; transition: border-color .15s; }
+.ptn-broker:hover { border-color: var(--color-accent); }
+.ptn-broker img { border-radius: .5rem; }
+.ptn-broker svg { width: 16px; height: 16px; }
+.ptn-filters { display: flex; flex-wrap: wrap; gap: .6rem 1rem; margin-bottom: .75rem; }
+.ptn-filters label { display: grid; gap: .3rem; color: var(--color-ink-3); font-size: .84rem; }
+.ptn-filters select { font: inherit; color: var(--color-ink); background: var(--color-surface-1); border: 1px solid var(--color-hairline); padding: .45rem .6rem; border-radius: .5rem; }
+.ptn-grid { display: grid; gap: .85rem; align-items: start; }
+@media (min-width: 1050px) { .ptn-grid { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); } }
+.ptn-player { overflow: hidden; }
+.ptn-player video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #111; }
+.ptn-detail { display: grid; gap: .4rem; padding: .85rem 1rem; }
+.ptn-detail p { color: var(--color-ink-3); white-space: pre-wrap; overflow-wrap: anywhere; }
+.ptn-lessons { display: grid; gap: .4rem; }
+.ptn-lessons button { display: grid; gap: .3rem; width: 100%; text-align: start; color: var(--color-ink); padding: .7rem .8rem; background: var(--color-surface-1); border: 1px solid var(--color-hairline); border-radius: .65rem; cursor: pointer; overflow-wrap: anywhere; }
+.ptn-lessons button:hover, .ptn-lessons button[aria-pressed="true"] { border-color: var(--color-accent); }
+.ptn-lessons span, .ptn [data-pt-status] { color: var(--color-ink-3); font-size: .875rem; }
+.ptn [data-pt-status] { margin-bottom: .75rem; }
+.ptn [hidden] { display: none; }

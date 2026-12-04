@@ -110,7 +110,7 @@ function langSwitcher(lang, alternates, url) {
 const MUSE_NAV = [[/\/exchange$/, 'crypto'], [/\/broker$/, 'forex'], [/\/vip$/, 'vip'], [/\/bonus$/, 'promo'], [/\/copy-trading$/, 'copy-trade'], [/\/lamboea$/, 'ea-bot'],
   [/kiem-tra-tai-khoan$/, 'account-check'], [/gio-giao-dich-forex$/, 'market-hours'], [/position-size-calculator$/, 'position-size'], [/economic-calendar$/, 'economic-calendar'],
   [/candlestick-patterns$/, 'candlestick'], [/chi-so-so-hai-tham-lam$/, 'fear-greed'], [/so-sanh-hoan-phi-cac-san$/, 'compare'], [/\/tools\/chart$/, 'chart-tool'], [/\/library$/, 'library'], [/\/app\/hoc-vien$/, 'academy'],
-  [/\/contact-us$/, 'contact'], [/\/partner$/, 'partner']];
+  [/\/contact-us$/, 'contact'], [/\/partner$/, 'partner'], [/\/partner-training$/, 'academy']];
 const MUSE_NAV_MG = [[/^Check /, 'account-check'], [/App\b/, 'app']]; // 'mg' groups have no href: match on the title
 const navIcon = (i) => {
   const m = i.href ? MUSE_NAV.find(([re]) => re.test(i.href.split('?')[0])) : MUSE_NAV_MG.find(([re]) => re.test(String(i.title || '')));
@@ -149,7 +149,7 @@ function desktopNav(n, lang, url, v3 = false) {
     if (b.type === 'link') return `<li><a href="${esc(b.href)}" class="bc-bar-item"${cur(b.href, url)}>${t(b.label)}</a></li>`;
     const list = `<ul class="bc-mega-list${b.cols === 2 ? ' is-2col' : ''}${b.subs ? ' is-stack' : ''}">${b.items.map((i) => megaItem(i, lang, url)).join('')}</ul>`;
     const base = b.subs ? `<div class="bc-mega-split">${list}${megaSubs(b.subs)}</div>` : list;
-    const feat = v3 ? (V3[lang] || V3.vi).feat[mi++] : null;
+    const feat = v3 ? (b.feature || (V3[lang] || V3.vi).feat[mi++]) : null;
     const inner = feat ? `<div class="bc-mega3">${base}${megaFeat(feat)}</div>` : base;
     return `<li><details data-bcnav data-bcnav-bar class="bc-sec"><summary class="bc-bar-item${v3 && b.items.some((i) => i.href && i.href.split('?')[0] === url) ? ' is-here' : ''}">${t(b.label)}${CHEV}</summary><div class="bc-mega bc-glass-menu">${inner}</div></details></li>`;
   }).join('');
