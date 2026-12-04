@@ -3,6 +3,12 @@
 // admin chats. All channels are best-effort; the in-app row is the record.
 import { OWNER_EMAIL } from './roles.mjs';
 
+const DEVICE_EVENTS = new Set([
+  'transaction_approved', 'transaction_rejected', 'transaction_completed', 'withdraw_pending',
+  'forex_approved', 'forex_rejected', 'exchange_approved', 'exchange_rejected', 'wallet_verified',
+  'ticket_reply', 'bot_ea_approved', 'bot_ea_rejected',
+]);
+
 const TITLES = {
   transaction_approved: { vi: 'Giao dịch đã được duyệt', en: 'Transaction approved' },
   transaction_rejected: { vi: 'Giao dịch bị từ chối', en: 'Transaction rejected' },
@@ -44,7 +50,16 @@ export class Notifier {
 
   /** In-app notification. */
   inApp(user, type, message, { link = null, exchangeId = null, title = null } = {}) {
-    this.q.ins.run(user.id, type, title || this.title(type, user.locale), String(message).slice(0, 1000), link, exchangeId, this.now());
+    const { lastInsertRowid } = this.q.ins.run(user.id, type, title || this.title(type, user.locale), String(message).slice(0, 1000), link, exchangeId, this.now());
+    if (DEVICE_EVENTS.has(type)) {
+      try {
+        this.pwaPush?.personal(user.id, 'account', 'account:' + lastInsertRowid, lang => ({
+          title: lang === 'en' ? 'BackComTrader account update' : 'Cập nhật tài khoản BackComTrader',
+          body: lang === 'en' ? 'Open the app to read your new notification.' : 'Mở ứng dụng để đọc thông báo mới.',
+          url: lang === 'en' ? '/app/notifications' : '/vi/app/notifications',
+        }));
+      } catch (e) { this.log.warn?.('[pwa-push] account queue:', e.message); }
+    }
   }
 
   /** In-app + e-mail (only when the user keeps e-mail notifications on, or `force` for security/money mails). */

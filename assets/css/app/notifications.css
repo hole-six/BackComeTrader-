@@ -34,3 +34,9 @@
 .nf-404-act { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 2.5rem; }
 .nf-404-act .ap-btn, .nf-404-act .ap-btn-ghost { height: 2.875rem; padding: 0 1.75rem; }
 .nf-404-ghost { color: var(--ap-text); border-color: rgb(var(--ap-p-rgb) / .35); }
+.nf-head .ap-push-links { display: flex; flex-wrap: wrap; gap: .5rem; }
+.nf-notice { gap: .625rem; margin-bottom: 1rem; padding: 1rem; }
+.nf-notice[hidden], .nf-notice a[hidden] { display: none; }
+.nf-notice h2 { font-size: 1.15rem; font-weight: 750; }
+.nf-notice p { white-space: pre-wrap; color: var(--ap-g300); }
+.nf-notice a { align-self: flex-start; }

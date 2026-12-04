@@ -296,6 +296,10 @@ export class HubPush {
     const sent = await this.pushTo(subs, (lang) => this.payload(id, type, build(lang), 0), ttl);
     let tg = 0;
     if (telegram && prefs.tg !== false) tg = this.telegram(user, build) ? 1 : 0;
+    if (type === 'price' || type === 'indicator') {
+      try { this.pwaPush?.personal(userId, 'chart', 'chart:' + id, build); }
+      catch (e) { this.log.warn?.('[pwa-push] chart queue:', e.message); }
+    }
     this.db.prepare('UPDATE hub_push_log SET sent = ?, tg = ? WHERE id = ?').run(sent, tg, id);
     this.trimLog(userId);
     return { id, sent, tg };

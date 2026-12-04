@@ -34,6 +34,7 @@ import { registerTelegramRoutes } from './routes/telegram.mjs';
 import { registerBotEaRoutes } from './routes/bot-ea.mjs';
 import { registerPartnerTrainingRoutes } from './routes/partner-training.mjs';
 import { registerAnnouncementRoutes } from './routes/announcements.mjs';
+import { registerPwaPushRoutes } from './routes/pwa-push.mjs';
 import { registerMarketRoutes } from './routes/market.mjs';
 import { registerHubRoutes } from './routes/hub.mjs';
 import { registerHubReplayRoutes } from './routes/hub-replay.mjs';
@@ -187,6 +188,7 @@ export function createApp({ config, mailTransport = null, now = Date.now, fetchI
   registerAnnouncementRoutes(route, app); // admin announcement banner (GET /api/public/announcement)
   registerMarketRoutes(route, app);
   registerHubRoutes(route, app); // chart hub: push alerts + settings sync (app.hubPush, app.hubSync, app.hubAlerts)
+  registerPwaPushRoutes(route, app);
   app.hubdata = createHubData(app); // chart hub data jobs + replay feed (started by index.mjs)
   registerHubReplayRoutes(route, app);
   registerHubListRoutes(route, app); // paged board queries over the hub's big static files (/api/hub/list/*)

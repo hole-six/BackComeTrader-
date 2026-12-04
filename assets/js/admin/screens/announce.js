@@ -15,6 +15,8 @@ const ST = {
   ended: [L('Đã hết', 'Ended'), 'muted'], off: [L('Tắt', 'Off'), 'warn'],
 };
 const AUD = { all: L('Tất cả mọi người', 'Everyone'), visitors: L('Khách chưa đăng nhập', 'Signed-out visitors'), users: L('Thành viên đã đăng nhập', 'Signed-in members') };
+const PUSH = { off: L('Tắt push', 'Push off'), once: L('Một lần', 'Once'), daily: L('Hằng ngày', 'Daily'), weekly: L('Hằng tuần', 'Weekly') };
+const PUSH_TOPIC = { announcement: L('Thông báo tổng', 'Announcements'), partner: L('Cơ hội đối tác', 'Partner opportunities') };
 const ERR = {
   required: L('Bắt buộc', 'Required'), too_long: L('Quá dài', 'Too long'), invalid: L('Không hợp lệ', 'Invalid'),
   invalid_link: L('Có link không hợp lệ: chỉ dùng https://… hoặc đường dẫn bắt đầu bằng /', 'A link is invalid: use https://… or a path starting with /'),
@@ -94,6 +96,10 @@ export async function announcements(ctx) {
       { key: 'audience', label: L('Ai thấy', 'Audience'), render: (x) => `<span class="ad-sm">${esc(AUD[x.audience] || x.audience)}</span>` },
       { key: 'window', label: L('Thời gian (giờ VN)', 'Window (VN time)'), render: (x) => `<span class="ad-xs ad-nowrap">${dateTime(x.starts_at)}<br>→ ${dateTime(x.ends_at)}</span>` },
       { key: 'priority', label: L('Ưu tiên', 'Priority'), render: (x) => `<span class="ad-num">${x.priority}</span>` },
+      { key: 'push_mode', label: L('Push PWA', 'PWA push'), render: (x) => {
+        const s = x.push_stats;
+        return `<span class="ad-sm">${esc(PUSH[x.push_mode] || PUSH.off)}</span>${s ? `<br><small class="ad-muted">${s.sent} ${L('đã nhận', 'accepted')} · ${s.queued} ${L('chờ', 'queued')} · ${s.failed} ${L('lỗi', 'failed')}</small>` : ''}`;
+      } },
       { key: 'actions', label: '', cls: 'c-act', nohide: true, render: (x) => `<div class="ad-acts"><button type="button" class="ad-act" data-act="toggle" title="${x.active ? L('Tắt', 'Turn off') : L('Bật', 'Turn on')}">${icon(x.active ? 'eye' : 'lock')}</button><button type="button" class="ad-act" data-act="edit" title="${L('Sửa', 'Edit')}">${icon('pencil')}</button><button type="button" class="ad-act" data-act="dup" title="${L('Nhân bản', 'Duplicate')}">${icon('copy')}</button><button type="button" class="ad-act err" data-act="del" title="${L('Xoá', 'Delete')}">${icon('trash')}</button></div>` },
     ],
     rowClick: (x) => ctx.nav(`/admin/announcements/${x.id}`),
@@ -113,7 +119,7 @@ export async function announcementForm(ctx) {
   const crumb = { href: adminHref('/admin/announcements'), label: L('Thông Báo Tổng', 'Announcements') };
   const title = id ? L('Sửa thông báo', 'Edit announcement') : L('Thông báo mới', 'New announcement');
   el.innerHTML = `${pageHeader({ title, crumb })}<div class="ad-card pad"><span class="ad-spin"></span></div>`;
-  let v = { title: '', body: '', image: null, cta_label: '', cta_url: '', audience: 'all', active: true, priority: 0 };
+  let v = { title: '', body: '', image: null, cta_label: '', cta_url: '', audience: 'all', active: true, priority: 0, push_mode: 'off', push_topic: 'announcement' };
   const t0 = new Date(Date.now() + TZ_MS);
   v.starts_at = Date.now();
   v.ends_at = Date.UTC(t0.getUTCFullYear(), t0.getUTCMonth(), t0.getUTCDate() + 7, 23, 59) - TZ_MS;
@@ -150,6 +156,13 @@ export async function announcementForm(ctx) {
       ${f({ name: 'priority', type: 'number', label: L('Ưu tiên', 'Priority'), value: v.priority ?? 0, min: -1000, max: 1000, step: 1, hint: L('Nhiều thông báo cùng chạy: số lớn hơn được hiện.', 'Several running at once: the higher number shows.') })}
       ${f({ name: 'active', type: 'switch', label: L('Đang bật', 'On'), value: v.active !== false, span: 2, hint: L('Tắt để tạm ẩn mà không xoá.', 'Turn off to hide it without deleting.') })}
     </div></section>
+    <section class="ad-fsec"><h3>${L('Gửi tới ứng dụng PWA', 'Send to the PWA')}</h3><div class="ad-fgrid">
+      ${f({ name: 'push_mode', type: 'select', label: L('Lịch push', 'Push schedule'), value: v.push_mode || 'off', options: Object.entries(PUSH),
+        hint: L('Giờ gửi theo thời gian bắt đầu (giờ Việt Nam). Lịch lặp dừng ở thời gian kết thúc.', 'The start date sets the send time in Vietnam time. Recurrence stops at the end date.') })}
+      ${f({ name: 'push_topic', type: 'select', label: L('Loại thông báo', 'Notification category'), value: v.push_topic || 'announcement', options: Object.entries(PUSH_TOPIC),
+        hint: L('Chỉ gửi đến thiết bị của thành viên đã bật nhận loại này.', 'Only members who enabled this category on their device receive it.') })}
+      <div class="ad-field span2"><button type="button" class="ad-btn-2 is-sm" data-partner-template>${icon('share')}${L('Dùng mẫu mời đối tác', 'Use partner invitation template')}</button></div>
+    </div></section>
     <div class="ad-factions"><a class="ad-btn-2" href="${esc(crumb.href)}" data-nav>${L('Huỷ', 'Cancel')}</a><button type="submit" class="ad-btn" data-save>${icon('check')}${id ? L('Lưu thay đổi', 'Save changes') : L('Tạo thông báo', 'Create')}</button></div>
   </form>
   <aside class="ad-ann-side"><div class="ad-card pad"><div class="ad-row" style="justify-content:space-between;gap:.5rem;flex-wrap:wrap;margin-bottom:.75rem"><b>${L('Xem trước', 'Preview')}</b>
@@ -180,6 +193,14 @@ export async function announcementForm(ctx) {
   };
   let raf = 0; const repaint = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(paint); };
   form.addEventListener('input', repaint); form.addEventListener('change', repaint);
+  $('[data-partner-template]', el).onclick = () => {
+    if (!form.title.value.trim()) form.title.value = L('Bạn muốn trở thành đối tác BackComTrader?', 'Want to become a BackComTrader partner?');
+    if (!form.body.value.trim()) form.body.value = L('Tìm hiểu cách tham gia chương trình đối tác và các tài liệu hỗ trợ dành cho bạn.', 'Learn how to join the partner programme and discover the resources available to you.');
+    if (!form.cta_label.value.trim()) form.cta_label.value = L('Tìm hiểu chương trình', 'Explore the programme');
+    if (!form.cta_url.value.trim()) form.cta_url.value = lang === 'en' ? '/en/partner' : '/vi/partner';
+    form.push_topic.value = 'partner';
+    repaint();
+  };
   $$('[data-th]', el).forEach((b) => b.addEventListener('click', () => { theme = b.dataset.th; $$('[data-th]', el).forEach((x) => x.setAttribute('aria-pressed', String(x === b))); repaint(); }));
   $$('[data-pl]', el).forEach((b) => b.addEventListener('click', () => { plang = b.dataset.pl; $$('[data-pl]', el).forEach((x) => x.setAttribute('aria-pressed', String(x === b))); repaint(); }));
   if (window.ResizeObserver) { const ro = new ResizeObserver(repaint); $$('[data-fr]', el).forEach((x) => ro.observe(x)); ctx.onCleanup(() => ro.disconnect()); }
@@ -221,11 +242,13 @@ export async function announcementForm(ctx) {
       title: d0.title, body: form.body.value, image_url: d0.image, cta_label: d0.cta_label || null, cta_url: d0.cta_url || null,
       audience: form.audience.value, starts_at: fromLocal(form.starts_at.value), ends_at: d0.ends_at,
       priority: form.priority.value === '' ? 0 : Number(form.priority.value), active: form.active.checked,
+      push_mode: form.push_mode.value, push_topic: form.push_topic.value,
     };
     const local = {};
     if (!b.title) local.title = [ERR.required];
     if (!b.starts_at) local.starts_at = [ERR.required];
     if (!b.ends_at) local.ends_at = [ERR.required]; else if (b.starts_at && b.ends_at <= b.starts_at) local.ends_at = [ERR.before_start];
+    if (b.audience === 'visitors' && b.push_mode !== 'off') local.push_mode = [L('Chọn đối tượng có thành viên để gửi push.', 'Choose an audience that includes members to send push.')];
     if (Object.keys(local).length) { showErrors(form, local); return; }
     showErrors(form, {});
     const btn = $('[data-save]', el); btn.disabled = true;

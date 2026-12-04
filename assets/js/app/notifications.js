@@ -3,8 +3,35 @@
 // 'app:notifications' on every repaint), so the page, the bell dropdown and the badge always agree.
 // Full list with the message line; "Mark all as read" is disabled when nothing is unread (source behaviour).
 import { ready, notifications, notifItemHtml } from './shell.js';
+import { lang } from './api.js';
 
 const D = document;
+async function loadNotice(root) {
+  const id = new URLSearchParams(location.search).get('notice');
+  if (!/^\d{1,15}$/.test(id || '')) return;
+  const panel = root.querySelector('[data-nf-notice]');
+  const title = panel.querySelector('h2');
+  const text = panel.querySelector('p');
+  try {
+    const res = await fetch('/api/user/push/notice/' + id, { credentials: 'same-origin', cache: 'no-store' });
+    if (!res.ok) throw new Error(String(res.status));
+    const { data } = await res.json();
+    title.textContent = data.title;
+    text.textContent = String(data.body || '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\*\*/g, '');
+    if (data.cta_url && data.cta_label) {
+      const target = new URL(data.cta_url, location.origin);
+      if (target.origin === location.origin || target.protocol === 'https:') {
+        const link = panel.querySelector('a');
+        link.href = /^\/(vi|en)\/partner$/.test(target.pathname) && target.origin === location.origin ? '/' + lang + '/partner' : target.href;
+        link.textContent = data.cta_label;
+        link.hidden = false;
+      }
+    }
+  } catch {
+    title.textContent = lang === 'en' ? 'This announcement is unavailable.' : 'Thông báo này hiện không còn hiển thị.';
+  }
+  panel.hidden = false;
+}
 const root = D.querySelector('[data-nf]');
 if (root) {
   const list = root.querySelector('[data-nf-list]');
@@ -22,5 +49,5 @@ if (root) {
   };
   window.addEventListener('app:notifications', paint);
   all.addEventListener('click', () => { if (notifications.markAllRead) notifications.markAllRead(); });
-  ready.then(() => { paint(); if (!notifications.loaded && notifications.refresh) notifications.refresh(); });
+  ready.then(user => { paint(); if (!notifications.loaded && notifications.refresh) notifications.refresh(); if (user) loadNotice(root); });
 }

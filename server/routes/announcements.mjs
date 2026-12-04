@@ -65,6 +65,9 @@ export function registerAnnouncementRoutes(route, app) {
     updated_at INTEGER NOT NULL
   );
   CREATE INDEX IF NOT EXISTS announcements_window ON announcements(active, starts_at, ends_at);`);
+  const columns = new Set(db.prepare('PRAGMA table_info(announcements)').all().map(column => column.name));
+  if (!columns.has('push_mode')) db.exec("ALTER TABLE announcements ADD COLUMN push_mode TEXT NOT NULL DEFAULT 'off'");
+  if (!columns.has('push_topic')) db.exec("ALTER TABLE announcements ADD COLUMN push_topic TEXT NOT NULL DEFAULT 'announcement'");
   const P = (s) => db.prepare(s);
   const log = (ctx, me, action, id, payload) => audit.log(me, action, { targetType: 'announcement', targetId: id, payload, ip: ctx.ip });
   const get = (id) => P('SELECT * FROM announcements WHERE id = ?').get(id);
@@ -76,6 +79,7 @@ export function registerAnnouncementRoutes(route, app) {
   });
   const adminShape = (a) => ({
     ...publicShape(a), active: Boolean(a.active), priority: a.priority, status: statusOf(a, app.now()),
+    push_mode: a.push_mode, push_topic: a.push_topic, push_stats: app.pwaPush?.stats(a.id) || null,
     created_by: a.created_by, updated_by: a.updated_by, created_at: iso(a.created_at), updated_at: iso(a.updated_at),
   });
 
@@ -101,6 +105,10 @@ export function registerAnnouncementRoutes(route, app) {
     if (ctaLabel && ctaLabel.length > LIMITS.cta_label) e.cta_label = ['too_long'];
     const audience = str(pick('audience', 'all')) || 'all';
     if (!AUDIENCES.includes(audience)) e.audience = ['invalid'];
+    const pushMode = pick('push_mode', 'off');
+    const pushTopic = pick('push_topic', 'announcement');
+    if (!['off', 'once', 'daily', 'weekly'].includes(pushMode) || (audience === 'visitors' && pushMode !== 'off')) e.push_mode = ['invalid'];
+    if (!['announcement', 'partner'].includes(pushTopic)) e.push_topic = ['invalid'];
     const startsAt = toMs(pick('starts_at', null));
     const endsAt = toMs(pick('ends_at', null));
     if (startsAt == null) e.starts_at = ['required'];
@@ -112,7 +120,7 @@ export function registerAnnouncementRoutes(route, app) {
     if (Object.keys(e).length) throw new HttpError(422, 'validation_failed', { errors: e });
     return {
       title, body: text, image_url: image, cta_label: ctaUrl ? ctaLabel : null, cta_url: ctaUrl, audience,
-      starts_at: startsAt, ends_at: endsAt, active: bool(pick('active', true)) ? 1 : 0, priority,
+      starts_at: startsAt, ends_at: endsAt, active: bool(pick('active', true)) ? 1 : 0, priority, pushMode, pushTopic,
     };
   }
 
@@ -164,9 +172,9 @@ export function registerAnnouncementRoutes(route, app) {
     const me = requireAdmin(app, ctx, PERM);
     const v = clean(await body(ctx));
     const t = app.now();
-    const id = Number(P(`INSERT INTO announcements (title, body, image_url, cta_label, cta_url, audience, starts_at, ends_at, active, priority, version, created_by, updated_by, created_at, updated_at)
-      VALUES (?,?,?,?,?,?,?,?,?,?,1,?,?,?,?)`).run(v.title, v.body, v.image_url, v.cta_label, v.cta_url, v.audience, v.starts_at, v.ends_at, v.active, v.priority, me.id, me.id, t, t).lastInsertRowid);
-    log(ctx, me, 'announcement.create', id, { title: v.title, audience: v.audience, starts_at: v.starts_at, ends_at: v.ends_at, active: Boolean(v.active) });
+    const id = Number(P(`INSERT INTO announcements (title, body, image_url, cta_label, cta_url, audience, starts_at, ends_at, active, priority, push_mode, push_topic, version, created_by, updated_by, created_at, updated_at)
+      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,1,?,?,?,?)`).run(v.title, v.body, v.image_url, v.cta_label, v.cta_url, v.audience, v.starts_at, v.ends_at, v.active, v.priority, v.pushMode, v.pushTopic, me.id, me.id, t, t).lastInsertRowid);
+    log(ctx, me, 'announcement.create', id, { title: v.title, audience: v.audience, starts_at: v.starts_at, ends_at: v.ends_at, active: Boolean(v.active), push_mode: v.pushMode, push_topic: v.pushTopic });
     ok(ctx.res, adminShape(get(id)), 'created', 201);
   });
 
@@ -177,8 +185,8 @@ export function registerAnnouncementRoutes(route, app) {
     if (!prev) return fail(ctx.res, 404, 'not_found');
     const v = clean(await body(ctx), prev);
     P(`UPDATE announcements SET title = ?, body = ?, image_url = ?, cta_label = ?, cta_url = ?, audience = ?, starts_at = ?, ends_at = ?, active = ?, priority = ?,
-      version = version + 1, updated_by = ?, updated_at = ? WHERE id = ?`).run(v.title, v.body, v.image_url, v.cta_label, v.cta_url, v.audience, v.starts_at, v.ends_at, v.active, v.priority, me.id, app.now(), id);
-    log(ctx, me, 'announcement.update', id, { title: v.title, version: prev.version + 1, audience: v.audience, starts_at: v.starts_at, ends_at: v.ends_at, active: Boolean(v.active) });
+      push_mode = ?, push_topic = ?, version = version + 1, updated_by = ?, updated_at = ? WHERE id = ?`).run(v.title, v.body, v.image_url, v.cta_label, v.cta_url, v.audience, v.starts_at, v.ends_at, v.active, v.priority, v.pushMode, v.pushTopic, me.id, app.now(), id);
+    log(ctx, me, 'announcement.update', id, { title: v.title, version: prev.version + 1, audience: v.audience, starts_at: v.starts_at, ends_at: v.ends_at, active: Boolean(v.active), push_mode: v.pushMode, push_topic: v.pushTopic });
     ok(ctx.res, adminShape(get(id)), 'updated');
   });
 

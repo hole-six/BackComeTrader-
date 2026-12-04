@@ -36,6 +36,7 @@ export class Jobs {
       }, run: () => this.cryptoWeekly() } } : {}),
       uid_autocheck: { name: 'UID auto-check', schedule: 'every 30 min', desc: 'Every 30 min: check pending UID links against partner APIs', due: (t, last) => !last || t - last >= 30 * 60_000, run: () => this.uidAutocheck() },
       cleanup: { name: 'Cleanup', schedule: 'hourly', desc: 'Hourly: expire old withdraw drafts and abandoned wallet reviews', due: (t, last) => !last || t - last >= 3_600_000, run: () => this.cleanup() },
+      pwa_push: { name: 'PWA push notifications', schedule: 'every minute', desc: 'Send queued device notifications and scan for due Signal, gold and admin notices', due: (t, last) => !last || t - last >= 60_000, run: () => app.pwaPush.run() },
     };
   }
 
@@ -91,6 +92,7 @@ export class Jobs {
     const t = this.app.now();
     if (key === 'uid_autocheck') return lastAt ? Math.max(t, lastAt + 30 * 60_000) : t + 60_000;
     if (key === 'cleanup') return lastAt ? Math.max(t, lastAt + 3_600_000) : t + 60_000;
+    if (key === 'pwa_push') return lastAt ? Math.max(t, lastAt + 60_000) : t + 60_000;
     if (key === 'crypto_weekly') {
       const [h, m] = String(this.app.settings.get('crypto.payout').monday_time || '09:00').split(':').map(Number);
       const d = new Date(t + VN);

@@ -645,6 +645,6 @@ if (root) {
   ready.then((u) => {
     USER = u || {};
     const k = root.dataset.st;
-    ({ profile: initProfile, security: initSecurity, wallets: initWallets, telegram: initTelegram, emails: initEmails })[k](root);
+    ({ profile: initProfile, security: initSecurity, wallets: initWallets, telegram: initTelegram, emails: initEmails })[k]?.(root);
   });
 }

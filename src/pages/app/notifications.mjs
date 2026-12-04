@@ -9,7 +9,9 @@ function notificationsBody(lang) {
   const n = (k) => esc(t(`dashboard/notifications:page.${k}`));
   return `<div class="ap-page nf" data-nf>
 <header class="nf-head"><div class="nf-head-l"><h1 class="nf-h1">${n('title')}</h1><p class="nf-sub">${n('description')}</p></div>
-<button type="button" class="ap-btn-ghost is-sm nf-all" data-nf-readall disabled>${icon('check')}<span>${n('mark_all_read')}</span></button></header>
+<div class="ap-push-links"><a class="ap-btn-ghost is-sm" href="${appUrl(lang, '/settings/push')}">${icon('bell')}${lang === 'vi' ? 'Thông báo trên thiết bị' : 'Device notifications'}</a>
+<button type="button" class="ap-btn-ghost is-sm nf-all" data-nf-readall disabled>${icon('check')}<span>${n('mark_all_read')}</span></button></div></header>
+<article class="ap-card nf-notice" data-nf-notice hidden aria-live="polite"><h2></h2><p></p><a class="ap-btn is-sm" hidden></a></article>
 <section class="nf-box" data-nf-list aria-live="polite" data-empty="${n('no_notifications')}"><p class="nf-loading">${n('loading')}</p></section>
 </div>`;
 }

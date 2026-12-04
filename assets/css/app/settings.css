@@ -156,3 +156,15 @@
 /* ----- light theme touches */
 html[data-theme=light] .st-tab.is-on { background: var(--ap-w5); }
 html[data-theme=light] .st-qr img { box-shadow: 0 0 0 1px var(--ap-line); }
+.ap-push-choice { justify-content: flex-start; cursor: pointer; }
+.ap-push-choice input, .ap-push-symbols input { accent-color: var(--ap-p); flex-shrink: 0; }
+.ap-push-choice strong, .ap-push-choice small { display: block; }
+.ap-push-choice small { color: var(--ap-g300); }
+[data-push-options] { min-width: 0; margin-top: 1rem; border: 0; padding: 0; }
+.ap-push-symbols { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0; }
+.ap-push-symbols label { display: inline-flex; align-items: center; gap: .5rem; min-height: 38px; padding: .25rem .65rem; border: 1px solid var(--ap-line); border-radius: .65rem; cursor: pointer; }
+.ap-push-symbols label:has(input:checked) { border-color: var(--ap-p); }
+.ap-push-actions, .ap-push-links { display: flex; flex-wrap: wrap; gap: .75rem; }
+.ap-push-links { margin-top: .875rem; color: var(--ap-pt); }
+.ap-push-links a { text-decoration: underline; text-underline-offset: .18em; }
+[data-push] [hidden] { display: none !important; }

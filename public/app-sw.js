@@ -4,7 +4,7 @@
  *  - static assets (/assets/*): stale-while-revalidate;
  *  - /api/* and cross-origin requests are never cached (account data stays live).
  */
-const VERSION = 'bct-app-v4';
+const VERSION = 'bct-app-v5';
 const SHELL = ['/assets/css/tokens.css', '/assets/css/app/app.css', '/assets/js/app/api.js', '/assets/js/app/shell.js', '/assets/img/brand/logo-mark.svg', '/assets/img/brand/icon-192.png'];
 const OFFLINE = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline | BackComTrader</title>
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0B0B0C;color:#F7F6F2;font:16px/1.5 system-ui,sans-serif;text-align:center;padding:24px}b{color:#FFC72C}</style>
@@ -12,6 +12,44 @@ const OFFLINE = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL).catch(() => {})).then(() => self.skipWaiting()));
+});
+
+function notificationUrl(raw) {
+  const fallback = new URL('notifications', self.registration.scope);
+  try {
+    const url = new URL(raw, location.origin);
+    return url.origin === location.origin && !/^\/(?:api|admin|en\/admin)(?:\/|$)/.test(url.pathname) ? url : fallback;
+  } catch { return fallback; }
+}
+
+self.addEventListener('push', (e) => {
+  let data;
+  try { data = e.data?.json(); } catch { return; }
+  if (data?.kind !== 'bct-app' || !data.title) return;
+  const url = notificationUrl(data.url);
+  e.waitUntil(self.registration.showNotification(data.title, {
+    body: data.body || '', icon: '/assets/img/brand/icon-192.png', badge: '/assets/img/brand/icon-192.png',
+    tag: data.tag, data: { url: url.href },
+  }));
+});
+
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  const target = notificationUrl(e.notification.data?.url);
+  e.waitUntil((async () => {
+    const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    const same = windows.find(client => client.url === target.href);
+    if (same) { await same.focus(); return; }
+    const scope = self.registration.scope;
+    const app = target.href.startsWith(scope) && windows.find(client => client.url.startsWith(scope));
+    if (app) {
+      try {
+        const moved = await app.navigate(target.href);
+        if (moved) { await moved.focus(); return; }
+      } catch { /* Open the destination when the existing window cannot navigate. */ }
+    }
+    await self.clients.openWindow(target.href);
+  })());
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('bct-app-') && k !== VERSION).map((k) => caches.delete(k)))).then(() => self.clients.claim()));

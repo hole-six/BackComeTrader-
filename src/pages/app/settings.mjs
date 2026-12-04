@@ -3,6 +3,7 @@
 // Demo only until the backend exists; every form validates with the source rules (assets/js/app/settings.js).
 import { appPage, both } from './_shell.mjs';
 import { T, esc, icon, skel, KIT_CSS, KIT_JS, link, refCodeCard } from './tools-kit.mjs';
+import { pushBody, pushTitle } from './_push.mjs';
 
 const NS = ['dashboard/settings', 'dashboard/referral', 'auth/register'];
 const TABS = [
@@ -10,6 +11,7 @@ const TABS = [
   { key: 'security', ic: 'shield' },
   { key: 'wallets', ic: 'wallet' },
   { key: 'telegram', ic: 'send' },
+  { key: 'push', ic: 'bell' },
   { key: 'emails', ic: 'mail' },
 ];
 
@@ -17,7 +19,9 @@ function nav(lang, t, active) {
   const n = (k) => t(`dashboard/settings:nav.${k}`);
   const items = TABS.map((x) => {
     const on = x.key === active;
-    return `<a class="st-tab${on ? ' is-on' : ''}" href="${link(lang, `/settings/${x.key}`)}"${on ? ' aria-current="page"' : ''}>${icon(x.ic, 'st-tab-ic')}<span class="st-tab-txt"><span class="st-tab-t">${esc(n(x.key))}</span><span class="st-tab-d">${esc(n(`${x.key}_desc`))}</span></span></a>`;
+    const title = x.key === 'push' ? pushTitle(lang) : n(x.key);
+    const desc = x.key === 'push' ? (lang === 'vi' ? 'Signal, giá vàng và thông báo tổng' : 'Signals, gold and announcements') : n(`${x.key}_desc`);
+    return `<a class="st-tab${on ? ' is-on' : ''}" href="${link(lang, `/settings/${x.key}`)}"${on ? ' aria-current="page"' : ''}>${icon(x.ic, 'st-tab-ic')}<span class="st-tab-txt"><span class="st-tab-t">${esc(title)}</span><span class="st-tab-d">${esc(desc)}</span></span></a>`;
   }).join('');
   const cookie = `<button type="button" class="st-tab is-cookie" data-cookie-settings data-st-cookie>${icon('chartLine', 'st-tab-ic')}<span class="st-tab-txt"><span class="st-tab-t">${esc(n('cookies'))}</span><span class="st-tab-d">${esc(n('cookies_desc'))}</span></span></button>`;
   return `<nav class="st-nav" aria-label="${esc(t('dashboard/settings:title'))}"><p class="st-nav-h">${esc(t('dashboard/settings:title'))}</p><div class="st-tabs" data-st-tabs>${items}<span class="st-sep" aria-hidden="true"></span>${cookie}</div></nav>`;
@@ -89,12 +93,12 @@ const TITLE = {
 
 function body(lang, tab) {
   const t = T(lang);
-  return `<div class="ap-page st" data-st="${tab}">${nav(lang, t, tab)}<div class="st-main">${RENDER[tab](lang, t)}</div></div>`;
+  return `<div class="ap-page st" data-st="${tab}">${nav(lang, t, tab)}<div class="st-main">${tab === 'push' ? pushBody(lang) : RENDER[tab](lang, t)}</div></div>`;
 }
 
 export default async (ctx) => {
   const out = [];
-  const page = (lang, path, tab) => appPage(ctx, { wrap: false, lang, path, title: TITLE[tab](T(lang)), body: body(lang, tab), css: [KIT_CSS, '/assets/css/app/settings.css'], modules: [KIT_JS, '/assets/js/app/settings.js'], i18n: NS });
+  const page = (lang, path, tab) => appPage(ctx, { wrap: false, lang, path, title: tab === 'push' ? pushTitle(lang) : TITLE[tab](T(lang)), body: body(lang, tab), css: [KIT_CSS, '/assets/css/app/settings.css'], modules: [KIT_JS, '/assets/js/app/settings.js', ...(tab === 'push' ? ['/assets/js/app/pwa-push.js'] : [])], i18n: NS });
   out.push(...both((lang) => page(lang, '/settings', 'profile')));
   for (const x of TABS) out.push(...both((lang) => page(lang, `/settings/${x.key}`, x.key)));
   return out;
