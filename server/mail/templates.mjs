@@ -16,7 +16,7 @@ const C = {
 };
 const FONT = "'Be Vietnam Pro','Segoe UI',Roboto,Helvetica,Arial,sans-serif";
 // BackComTrader contacts (docs/DECISIONS.md "Socials"); the brokers it offers: Exness, XM, Vantage (server/lib/supported.mjs).
-const TELEGRAM = 'https://t.me/backcomtradervn';
+const TELEGRAM = 'https://t.me/backcomtrader16666';
 const EMAIL = 'backcomtrader.vn@gmail.com';
 const ZALO = 'https://zalo.me/0826016666';
 
@@ -170,7 +170,7 @@ function layout(m) {
       ${m.note ? `<p style="margin:22px 0 0;padding-top:18px;border-top:1px solid ${C.edge};font-family:${FONT};font-size:13px;line-height:20px;color:${C.ink3};">${esc(m.note)}</p>` : ''}
     </td></tr>
     <tr><td style="padding:22px 8px 0;font-family:${FONT};font-size:12px;line-height:19px;color:${C.ink3};text-align:center;">
-      ${esc(t.support)}: <a href="${TELEGRAM}" style="color:${C.gold};text-decoration:none;">t.me/backcomtradervn</a> · Zalo <a href="${ZALO}" style="color:${C.gold};text-decoration:none;">0826.016.666</a> · ${esc(t.contact)} <a href="mailto:${EMAIL}" style="color:${C.gold};text-decoration:none;">${EMAIL}</a><br>
+      ${esc(t.support)}: <a href="${TELEGRAM}" style="color:${C.gold};text-decoration:none;">t.me/backcomtrader16666</a> · Zalo <a href="${ZALO}" style="color:${C.gold};text-decoration:none;">0826.016.666</a> · ${esc(t.contact)} <a href="mailto:${EMAIL}" style="color:${C.gold};text-decoration:none;">${EMAIL}</a><br>
       ${esc(t.footer)}<br>
       ${m.unsub && safeUrl(m.unsub.url) ? `${esc(m.unsub.label)} · <a href="${esc(m.unsub.url)}" style="color:${C.ink3};">${esc(t.unsub)}</a>${safeUrl(m.unsub.prefs) ? ` · <a href="${esc(m.unsub.prefs)}" style="color:${C.ink3};">${esc(t.prefs)}</a>` : ''}<br>` : ''}
       &copy; ${new Date().getFullYear()} ${esc(t.rights)} · <a href="${esc(origin)}" style="color:${C.ink3};">${esc(origin.replace(/^https?:\/\//, ''))}</a>

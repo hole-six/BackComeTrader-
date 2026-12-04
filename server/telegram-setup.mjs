@@ -32,11 +32,11 @@ export const TOKEN_RE = /^\d{5,15}:[A-Za-z0-9_-]{30,64}$/;
 export const DESCRIPTIONS = {
   vi: {
     short: 'BackComTrader: thông báo hoàn phí, rút tiền và tài khoản sàn Exness, XM, Vantage.',
-    long: 'Bot chính thức của BackComTrader (backcomtrader.vn).\n\n• Thông báo hoàn phí, trạng thái rút tiền, duyệt tài khoản sàn\n• Xem nhanh số dư, hoàn phí 7/30 ngày, link giới thiệu\n\nLiên kết: App → Cài đặt → Telegram. Hỗ trợ: Zalo 0826.016.666 · t.me/backcomtradervn',
+    long: 'Bot chính thức của BackComTrader (backcomtrader.vn).\n\n• Thông báo hoàn phí, trạng thái rút tiền, duyệt tài khoản sàn\n• Xem nhanh số dư, hoàn phí 7/30 ngày, link giới thiệu\n\nLiên kết: App → Cài đặt → Telegram. Hỗ trợ: Zalo 0826.016.666 · t.me/backcomtrader16666',
   },
   en: {
     short: 'BackComTrader: rebate, withdrawal and broker-account updates for Exness, XM and Vantage.',
-    long: 'The official BackComTrader bot (backcomtrader.vn).\n\n• Rebate, withdrawal and broker-account notifications\n• Your balance, 7/30-day rebates and referral link at a glance\n\nLink it in App → Settings → Telegram. Support: Zalo 0826.016.666 · t.me/backcomtradervn',
+    long: 'The official BackComTrader bot (backcomtrader.vn).\n\n• Rebate, withdrawal and broker-account notifications\n• Your balance, 7/30-day rebates and referral link at a glance\n\nLink it in App → Settings → Telegram. Support: Zalo 0826.016.666 · t.me/backcomtrader16666',
   },
 };
 
