@@ -23,7 +23,7 @@ const CHART_RE = /^\/(vi|en)\/tools\/chart(\/|$|\?|#)/;
 export function safeCallback(cb) {
   const v = String(cb || '');
   if (!/^\/(?!\/)/.test(v) || /\\/.test(v) || /^\/api\//.test(v)) return appHref('/dashboard');
-  if (/^\/(vi\/)?(app|admin)(\/|$|\?|#)/.test(v)) return v; // /admin: the panel's guard sends admins here to sign in
+  if (/^\/(?:vi\/)?app(\/|$|\?|#)/.test(v) || /^\/(?:vi\/|en\/)?admin(\/|$|\?|#)/.test(v)) return v;
   if (CHART_RE.test(v)) return v; // the chart requires sign-in: nginx sends visitors here with ?callbackUrl=/vi/tools/chart…
   if (/^\/dashboard/.test(v)) return appHref(v.replace(/^\/dashboard/, '') || '/dashboard'); // source-style paths
   return appHref('/dashboard');
@@ -117,18 +117,27 @@ function initSuggest(input) {
   if (clear) clear.addEventListener('click', () => { input.value = ''; clear.hidden = true; input.focus(); input.dispatchEvent(new Event('input')); });
 }
 
-// Google OAuth start (APP-129): full-page navigation to /api/auth/google/start; demo mode signs in the demo user.
-function initGoogle(getRef) {
-  const b = $('[data-google]'); if (!b) return;
-  const url = () => auth.googleStartUrl({ remember: !!($('[data-remember]') || { checked: true }).checked || !$('[data-remember]'), ref: getRef ? getRef() : '' });
-  b.dataset.href = url();
-  b.addEventListener('click', async () => {
-    const href = url(); b.dataset.href = href; b.disabled = true;
-    let live = false;
-    if (!isDemo()) { try { const r = await fetch(href, { method: 'GET', redirect: 'manual', credentials: 'same-origin' }); live = r.type === 'opaqueredirect' || (r.status >= 300 && r.status < 400); } catch (e) { live = false; } }
-    if (live) { location.assign(href); return; }
-    location.assign(appHref('/auth/google') + '?demo=1' + (q.get('callbackUrl') ? '&callbackUrl=' + encodeURIComponent(q.get('callbackUrl')) : ''));
-  });
+// Keep OAuth as a user-initiated navigation, including in the installed web app.
+function initGoogle({ remember, referral } = {}) {
+  const link = $('[data-google]');
+  const callback = q.get('callbackUrl');
+  function updateLink() {
+    if (q.get('demo') === '1' || ss.get('bct_mode') === 'demo') {
+      const params = new URLSearchParams({ demo: '1' });
+      if (callback) params.set('callbackUrl', safeCallback(callback));
+      link.href = appHref('/auth/google') + '?' + params;
+      return;
+    }
+    link.href = auth.googleStartUrl({
+      remember: remember?.checked ?? true,
+      ref: referral?.value.trim(),
+      next: callback ? safeCallback(callback) : '',
+    });
+  }
+  updateLink();
+  remember?.addEventListener('change', updateLink);
+  referral?.addEventListener('input', updateLink);
+  link.addEventListener('click', updateLink);
 }
 
 /** Where to go after sign-in: an explicit callbackUrl wins; otherwise admins land on the admin panel, users on the dashboard. */
@@ -160,8 +169,8 @@ function initLogin() {
   const form = $('[data-login]'), m = msgs();
   const email = form.elements.email, pw = form.elements.password, remember = $('[data-remember]');
   remember.checked = ls.get('rememberMe') !== 'false'; // "Ghi nhớ đăng nhập" defaults to ON (365-day refresh token)
-  remember.addEventListener('change', () => { ls.set('rememberMe', String(remember.checked)); $('[data-google]').dataset.href = auth.googleStartUrl({ remember: remember.checked }); });
-  initSuggest(email); initGoogle();
+  remember.addEventListener('change', () => { ls.set('rememberMe', String(remember.checked)); });
+  initSuggest(email); initGoogle({ remember });
   // ?google_error (source) and ?error (backend v1) messages, ?verified=1
   const ge = q.get('google_error') || ({ google_access_denied: 'cancelled', google_state: 'failed', google_failed: 'failed', google_email_unverified: 'unverified', account_disabled: 'suspended', too_many_requests: 'throttled' })[q.get('error') || ''];
   if (ge) alertMsg(m['g' + ge[0].toUpperCase() + ge.slice(1)] || m.gFailed);
@@ -222,7 +231,7 @@ function initRegister() {
   const form = $('[data-register]'), m = msgs(), el = form.elements;
   const ref = q.get('referral_code') || q.get('ref'); if (ref) el.referralCode.value = ref;
   try { const tg = JSON.parse(ls.get('telegram_user') || 'null'); if (tg && tg.username) el.telegram_username.value = tg.username; } catch (e) {}
-  initSuggest(el.email); initGoogle(() => el.referralCode.value.trim());
+  initSuggest(el.email); initGoogle({ referral: el.referralCode });
   redirectIfSignedIn();
   const cc = $('[data-cc]'), phone = D.getElementById('phone');
   const syncCc = () => { const o = cc.selectedOptions[0]; $('[data-cc-dial]').textContent = '+' + o.dataset.dial; $('[data-cc-flag]').textContent = cc.value; };

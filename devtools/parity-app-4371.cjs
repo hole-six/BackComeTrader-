@@ -372,7 +372,7 @@ const dashReady = (page) => page.waitForFunction(() => document.documentElement.
     const ctx = await ctxOf(browser, { login: false, noWs: true });
     let page = await open(ctx, '/app/login');
     await page.waitForTimeout(400);
-    const h = await page.evaluate(() => ({ h1: document.querySelector('[data-step-login] .au-title').textContent, sub: document.querySelector('[data-step-login] .au-sub').textContent, title: document.title, g: document.querySelector('[data-google]').dataset.href }));
+    const h = await page.evaluate(() => ({ h1: document.querySelector('[data-step-login] .au-title').textContent, sub: document.querySelector('[data-step-login] .au-sub').textContent, title: document.title }));
     check('APP-1', 'login screen: "Sign In", "Welcome back! Please enter your details", title', h.h1 === 'Sign In' && h.sub === 'Welcome back! Please enter your details' && /^Sign In \| BackComTrader$/.test(h.title), h);
     await page.click('[data-login] button[type=submit]'); await page.waitForTimeout(200);
     const errs = await page.evaluate(() => [...document.querySelectorAll('[data-login] .ap-err')].filter((p) => !p.hidden).map((p) => p.textContent));
@@ -383,11 +383,15 @@ const dashReady = (page) => page.waitForFunction(() => document.documentElement.
     await page.fill('#email', 'bad@email'); await page.fill('#password', 'x'); await page.click('[data-login] button[type=submit]'); await page.waitForTimeout(150);
     const inv = await page.evaluate(() => document.querySelector('[data-err=email]').textContent);
     check('APP-126.invalid', 'invalid email message', inv === 'Please enter a valid email address', inv);
-    check('APP-V274 / APP-129', 'Google start URL /api/auth/google/start?locale=en&remember=0|1', /^\/api\/auth\/google\/start\?locale=en&remember=[01]$/.test(h.g), h.g);
-    await page.click('.au-switch'); await page.waitForTimeout(100);
-    const g2 = await page.evaluate(() => [document.querySelector('[data-google]').dataset.href, localStorage.getItem('rememberMe')]);
+    const live = await open(ctx, '/app/login?live=1', false);
+    const google = live.locator('a[data-google]');
+    const g1 = await google.getAttribute('href');
+    check('APP-V274 / APP-129', 'the Google link starts inside the installed app scope', g1 === '/app/auth/google/start?locale=en&remember=1', g1);
+    await live.click('.au-switch');
+    const g2 = [await google.getAttribute('href'), await live.evaluate(() => localStorage.getItem('rememberMe'))];
     // Owner 2026-12-02 (commit 5fb7470, persistent sessions): "Remember me" defaults to ON, so the click turns it off.
-    check('APP-V274.remember', 'Remember me (default ON) -> click -> remember=0 and localStorage rememberMe=false', /remember=1$/.test(h.g) && g2[0] === '/api/auth/google/start?locale=en&remember=0' && g2[1] === 'false', { before: h.g, g2 });
+    check('APP-V274.remember', 'Remember me (default ON) -> click -> remember=0 and localStorage rememberMe=false', /remember=1$/.test(g1) && g2[0] === '/app/auth/google/start?locale=en&remember=0' && g2[1] === 'false', { before: g1, g2 });
+    await live.close();
     // 2FA path
     await page.fill('#email', '2fa@example.com'); await page.fill('#password', 'Secret123'); await page.click('[data-login] button[type=submit]');
     await page.waitForSelector('[data-2fa]:not([hidden])', { timeout: 5000 }).catch(() => {});
@@ -423,8 +427,11 @@ const dashReady = (page) => page.waitForFunction(() => document.documentElement.
     const ctx = await ctxOf(browser, { login: false, noWs: true });
     const page = await open(ctx, '/app/register?skipIntro=true&referral_code=FRIEND1');
     await page.waitForTimeout(400);
-    const s0 = await page.evaluate(() => ({ h: document.querySelector('.au-title').textContent, next: document.querySelector('[data-next]').disabled, ref: document.querySelector('#referralCode').value, cc: document.querySelector('[data-cc-dial]').textContent, g: document.querySelector('[data-google]').dataset.href }));
-    check('APP-2', 'register: "Sign Up", Continue disabled until filled, referral prefill, +84 default, Google start carries ref', s0.h === 'Sign Up' && s0.next && s0.ref === 'FRIEND1' && s0.cc === '+84' && /ref=FRIEND1/.test(s0.g), s0);
+    const s0 = await page.evaluate(() => ({ h: document.querySelector('.au-title').textContent, next: document.querySelector('[data-next]').disabled, ref: document.querySelector('#referralCode').value, cc: document.querySelector('[data-cc-dial]').textContent }));
+    const reg = await open(ctx, '/app/register?skipIntro=true&referral_code=FRIEND1&live=1', false);
+    const g = await reg.locator('a[data-google]').getAttribute('href');
+    check('APP-2', 'register: "Sign Up", Continue disabled until filled, referral prefill, +84 default, Google start carries ref', s0.h === 'Sign Up' && s0.next && s0.ref === 'FRIEND1' && s0.cc === '+84' && /[?&]ref=FRIEND1(?:&|$)/.test(g), { ...s0, g });
+    await reg.close();
     await page.fill('#firstName', 'Backcom'); await page.fill('#lastName', 'Support'); await page.fill('#email', 'new@example.com'); await page.waitForTimeout(100);
     const en = await page.evaluate(() => !document.querySelector('[data-next]').disabled);
     await page.click('[data-next]'); await page.waitForTimeout(150);

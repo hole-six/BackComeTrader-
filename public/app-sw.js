@@ -4,7 +4,7 @@
  *  - static assets (/assets/*): stale-while-revalidate;
  *  - /api/* and cross-origin requests are never cached (account data stays live).
  */
-const VERSION = 'bct-app-v1';
+const VERSION = 'bct-app-v2';
 const SHELL = ['/assets/css/tokens.css', '/assets/css/app/app.css', '/assets/js/app/api.js', '/assets/js/app/shell.js', '/assets/img/brand/logo-mark.svg', '/assets/img/brand/icon-192.png'];
 const OFFLINE = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline | BackComTrader</title>
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0B0B0C;color:#F7F6F2;font:16px/1.5 system-ui,sans-serif;text-align:center;padding:24px}b{color:#FFC72C}</style>
@@ -21,6 +21,7 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin || url.pathname.startsWith('/api/')) return;
+  if (/^\/(?:vi\/)?app\/auth\/google\/start$/.test(url.pathname)) return;
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req).then((res) => {
       if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); }

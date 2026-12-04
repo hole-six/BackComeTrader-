@@ -127,8 +127,8 @@ export function registerAuthRoutes(route, app) {
   function googleStart(ctx) {
     if (!config.google.configured) return fail(ctx.res, 503, 'google_not_configured');
     const q = ctx.url.searchParams;
-    const next = safeNext(q.get('next') || q.get('callbackUrl'), origin);
     const locale = q.get('locale') === 'en' ? 'en' : q.get('locale') === 'vi' ? 'vi' : null;
+    const next = safeNext(q.get('next') || q.get('callbackUrl'), origin, locale === 'vi' ? '/vi/app/dashboard' : '/app/dashboard');
     const state = randomId(24);
     const nonce = randomId(24);
     const { verifier, challenge } = pkcePair();
@@ -144,11 +144,12 @@ export function registerAuthRoutes(route, app) {
   route('GET', '/api/auth/google/callback', async (ctx) => {
     if (!config.google.configured) return fail(ctx.res, 503, 'google_not_configured');
     const q = ctx.url.searchParams;
-    const back = (code) => redirect(ctx.res, `/app/login?error=${encodeURIComponent(code)}`);
     const raw = ctx.cookies[oauthCookie];
+    const st = raw ? unseal(app.keys.oauth, raw) : null;
+    const login = st?.l === 'vi' ? '/vi/app/login' : '/app/login';
+    const back = (code) => redirect(ctx.res, `${login}?error=${encodeURIComponent(code)}`);
     addCookie(ctx.res, serializeCookie(oauthCookie, '', { maxAge: 0, secure: config.secureCookies, path: '/' }));
     if (q.get('error')) return back(q.get('error') === 'access_denied' ? 'google_access_denied' : 'google_failed');
-    const st = raw ? unseal(app.keys.oauth, raw) : null;
     if (!st || st.exp < app.now() || !q.get('state') || !safeEqual(st.s, q.get('state')) || !q.get('code')) return back('google_state');
 
     let claims;
@@ -189,7 +190,7 @@ export function registerAuthRoutes(route, app) {
       addCookie(ctx.res, serializeCookie(app.twoFactorCookie, app.twoFactorTempToken(user, { persistent: st.r !== 0, method: 'google', next: safeNext(st.next, origin) }), {
         maxAge: 300, secure: config.secureCookies, sameSite: 'Lax', path: '/',
       }));
-      return redirect(ctx.res, '/app/login?two_factor=1');
+      return redirect(ctx.res, `${login}?two_factor=1`);
     }
     signIn(ctx, user, { persistent: st.r !== 0, method: 'google' });
     if (created) {

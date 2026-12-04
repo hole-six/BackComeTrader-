@@ -135,6 +135,15 @@ describe('Google OAuth (code + PKCE S256 + nonce)', () => {
     assert.equal(r.location, '/app/login?error=google_access_denied');
   });
 
+  test('Vietnamese sign-in returns to the installed Vietnamese app on success and cancellation', async () => {
+    const c = t.client();
+    const result = await signInWithGoogle(t, c, { query: 'locale=vi&remember=0' });
+    assert.equal(result.location, '/vi/app/dashboard');
+    const { url } = await start(c, 'locale=vi');
+    const cancellation = await c.get('/api/auth/google/callback?error=access_denied&state=' + url.searchParams.get('state'));
+    assert.equal(cancellation.location, '/vi/app/login?error=google_access_denied');
+  });
+
   test('wrong PKCE verifier fails at the token endpoint', async () => {
     const c = t.client();
     const { url } = await start(c);

@@ -55,7 +55,7 @@ const bg = '<div class="au-bg" aria-hidden="true"><i></i><i></i><i></i></div>';
 const err = (name) => `<p class="ap-err" data-err="${name}" hidden></p>`;
 const alertBox = '<div class="au-alert" data-alert hidden role="alert"><span class="au-alert-ic"></span><p data-alert-text></p><button type="button" class="au-alert-act" data-alert-act hidden></button></div>';
 const demoNote = (t) => `<p class="au-demo" data-demo-note hidden>${esc(t('auth/demo:hint'))}</p>`;
-const googleBtn = (label) => `<button type="button" class="au-google" data-google>${icon('google', 'au-g-ic')}<span>${esc(label)}</span></button>`;
+const googleLink = (lang, label) => `<a class="au-google" data-google data-no-router href="${appUrl(lang, '/auth/google/start')}?locale=${lang}&amp;remember=1">${icon('google', 'au-g-ic')}<span>${esc(label)}</span></a>`;
 const pwField = (id, name, label, ph, auto) => `<div class="au-f"><label class="ap-label" for="${id}">${esc(label)}</label><div class="au-pw"><input class="ap-input au-in" id="${id}" name="${name}" type="password" autocomplete="${auto}" placeholder="${esc(ph)}"><button type="button" class="au-eye" data-eye-for="${id}" aria-label="Show password">${icon('eye', 'au-eye-on')}${icon('eyeOff', 'au-eye-off')}</button></div>${err(name)}</div>`;
 
 // ------------------------------------------------------------------------------------------------- pages
@@ -75,7 +75,7 @@ function loginPage(lang) {
   <div class="au-row"><label class="au-switch"><input type="checkbox" name="remember" data-remember checked><span class="au-switch-t" aria-hidden="true"></span><span>${L('form.remember')}</span></label><a href="${appUrl(lang, '/forgot-password')}" class="au-link">${L('form.forgot_password')}</a></div>
   <button type="submit" class="ap-btn au-submit" data-l-busy="${L('form.submitting')}">${esc(t('common:buttons.signIn'))}</button>
   <div class="au-or"><span>${L('google.or')}</span></div>
-  ${googleBtn(t('auth/login:google.continue'))}
+  ${googleLink(lang, t('auth/login:google.continue'))}
   <p class="au-alt">${L('footer.no_account')} <a href="${appUrl(lang, '/register')}?skipIntro=true">${L('footer.sign_up')}</a></p>
   <span data-msgs data-email-required="${L('errors.email_required')}" data-email-invalid="${L('errors.email_invalid')}" data-password-required="${L('errors.password_required')}" data-invalid="${L('errors.invalid_credentials')}" data-unverified="${L('errors.email_not_verified')}" data-verify-now="${L('actions.verify_now')}" data-network="${L('errors.network_error')}" data-g-admin="${L('google.err_admin')}" data-g-cancelled="${L('google.err_cancelled')}" data-g-suspended="${L('google.err_suspended')}" data-g-throttled="${L('google.err_throttled')}" data-g-unverified="${L('google.err_unverified')}" data-g-failed="${L('google.failed')}" data-success="${L('success.login_successful')}" hidden></span>
 </form>`;
@@ -112,7 +112,7 @@ function registerPage(lang) {
 </form>`;
   return `${bg}${top(lang, t, true)}<main id="main" class="au-wrap"><div class="au-card is-split" data-auth="register">
 <section class="au-side">${intro(lang, t, 'register')}<div class="au-panel" data-panel>${brand(lang)}<h1 class="au-title">${R('title')}</h1><p class="au-sub">${R('subtitle')}</p>${alertBox}${demoNote(t)}
-${googleBtn(t('auth/register:google.continue'))}<div class="au-or is-text"><span>${R('google.or')}</span></div>${form}</div></section>
+${googleLink(lang, t('auth/register:google.continue'))}<div class="au-or is-text"><span>${R('google.or')}</span></div>${form}</div></section>
 ${hero(t)}</div></main>`;
 }
 

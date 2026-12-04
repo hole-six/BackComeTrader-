@@ -345,10 +345,12 @@ export function me(force) {
   }
   return meCache;
 }
-export function googleStartUrl({ remember = true, ref = '' } = {}) {
+export function googleStartUrl({ remember = true, ref = '', next = '' } = {}) {
   const q = new URLSearchParams({ locale: lang, remember: remember ? '1' : '0' });
   if (ref) q.set('ref', ref);
-  return `${API_BASE}/api/auth/google/start?${q}`;
+  if (next) q.set('next', next);
+  const path = API_BASE ? API_BASE + '/api/auth/google/start' : appHref('/auth/google/start');
+  return `${path}?${q}`;
 }
 export const auth = {
   me,

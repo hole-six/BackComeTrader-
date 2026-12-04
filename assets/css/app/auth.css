@@ -74,6 +74,7 @@ html[data-theme=light] .au-switch-t { background: #D2D0C8; } html[data-theme=lig
 .au-or.is-text { margin: 1.25rem 0 0; }
 .au-google { display: flex; height: 2.75rem; width: 100%; align-items: center; justify-content: center; gap: .75rem; border-radius: .5rem; border: 1px solid rgb(0 0 0 / .08); background: #F5F5F2; font-size: .9375rem; font-weight: 500; color: #1f1f1f; transition: background .15s; cursor: pointer; }
 .au-google:hover { background: #fff; }
+.au-google, .au-google:hover { text-decoration: none; }
 .au-g-ic { width: 18px !important; height: 18px !important; }
 [data-auth=register] .au-google { margin-top: 2rem; }
 .au-alt { text-align: center; font-size: .9375rem; color: var(--ap-g400); }
