@@ -535,6 +535,8 @@ const P = {
   book: '<path d="M3.5 5.5c2.8-1 5.6-1 8.5.8v13c-2.9-1.8-5.7-1.8-8.5-.8zM20.5 5.5c-2.8-1-5.6-1-8.5.8v13c2.9-1.8 5.7-1.8 8.5-.8z"/>',
   download: '<path d="M12 4v11M7 10.5l5 5 5-5M4.5 19.5h15"/>',
   chevronDown: '<path d="m6 9 6 6 6-6"/>',
+  phone: '<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+  monitor: '<rect x="3" y="4.5" width="18" height="13" rx="2"/><path d="M12 17.5V21M9 21h6"/>',
   chevronLeft: '<path d="m15 6-6 6 6 6"/>',
   chevronRight: '<path d="m9 6 6 6-6 6"/>',
   external: '<path d="M14 4.5h5.5V10M19.5 4.5 11 13M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/>',
@@ -623,16 +625,12 @@ export const NAV_GROUPS = [
     { key: 'withdraw', label: 'dashboard/navigation:withdraw', href: '/rebates/withdraw', icon: 'wallet' },
     { key: 'turbo', label: 'dashboard/navigation:exness_turbo', href: '/exness-turbo', icon: 'bolt', highlight: 'exness', badge: { text: 'dashboard/navigation:badge_new', cls: 'lg-exness-badge' } },
   ] },
-  { key: 'rewards', label: 'app:sec_rewards', items: [
-    { key: 'tasks', label: 'app:nav_tasks', href: '/rewards/tasks', icon: 'gift', flame: true },
-    { key: 'shop', label: 'app:nav_shop', href: '/rewards/shop', icon: 'ticket' },
-    { key: 'referral', label: 'dashboard/navigation:referral', href: '/referral', icon: 'users' },
-  ] },
   { key: 'learn', label: 'app:sec_learn', items: [
     { key: 'academy', label: 'dashboard/navigation:academy', href: '/hoc-vien', icon: 'academy', prefix: true, match: ['/academy'] }, // Học viện (src/pages/app/hoc-vien.mjs)
     { key: 'tools', label: 'dashboard/navigation:tools', href: '/tools', icon: 'tools', prefix: true },
   ] },
   { key: 'account', label: 'app:sec_account', items: [
+    { key: 'referral', label: 'dashboard/navigation:referral', href: '/referral', icon: 'users' },
     { key: 'support', label: 'dashboard/navigation:support', href: '/support', icon: 'support', prefix: true },
     { key: 'settings', label: 'dashboard/navigation:settings', href: '/settings', icon: 'settings', prefix: true },
   ] },
@@ -650,14 +648,14 @@ export const RESOURCES = [
   { key: 'admin', label: 'app:menu_admin', href: (lang) => (lang === 'vi' ? '/admin' : '/en/admin'), icon: 'shield', site: true, adminOnly: true },
 ];
 const SITE_LINKS = Object.fromEntries(RESOURCES.filter((r) => r.site).map((r) => [r.key, r]));
-// Mobile bottom navigation: Home · Rebates · [Connect] · Chart · Rewards (the centre item is the raised gold action).
+// Mobile bottom navigation: Home · Rebates · [Connect] · Chart · Settings.
 export const BOTTOM = [
   { label: 'app:bn_home', href: '/dashboard', icon: 'home' },
   { label: 'app:bn_rebates', href: '/rebates/forex', icon: 'rebate', match: ['/rebates/forex'] },
   { label: 'app:bn_connect', href: '/rebates/connect?type=forex', icon: 'plus', fab: true, match: ['/rebates/connect'] },
   // the chart is the owner's most important tool (2026-12-03): gold tab in place of History (History stays in the drawer)
   { label: 'app:nav_chart', site: chartHref('?tab=chart'), icon: 'candles', gold: true },
-  { label: 'app:bn_rewards', href: '/rewards/tasks', icon: 'gift', match: ['/rewards/tasks', '/rewards/shop'], badge: true },
+  { label: 'dashboard/navigation:settings', href: '/settings', icon: 'settings' },
 ];
 // Active rule: exact match, the item's own match list (detail pages, connect flow), or a prefix for sections with sub-pages.
 const PREFIX_ACTIVE = new Set(['/settings', '/docs', '/tools', '/academy', '/hoc-vien', '/support']);
@@ -819,14 +817,14 @@ function apiMeta() {
 }
 
 /** Shared document builder used by appPage and authPage. */
-function doc(ctx, { lang, path, title, description = '', body, css = [], modules = [], i18n = [], bodyClass = '', head = '', publicPage = false }) {
+function doc(ctx, { lang, path, title, description = '', body, css = [], modules = [], i18n = [], bodyClass = '', head = '', manifest, publicPage = false }) {
   const url = appUrl(lang, path);
   const alternates = { en: appUrl('en', path), vi: appUrl('vi', path) };
   const namespaces = Array.from(new Set(['common', 'dashboard/navigation', ...i18n]));
   const boot = { lang, path, prefix: appUrl(lang, ''), alt: alternates, public: !!publicPage, v: VERSION, partners: PARTNERS, support: { email: BRAND.email, telegram: BRAND.handles.telegramSupport } };
   const mods = ['/assets/js/app/shell.js', ...modules].map((m) => `<script type="module" src="${m}?v=${VERSION}"></script>`).join('\n');
   const html = ctx.renderPage({
-    lang, url, title, description, chrome: 'none', alternates,
+    lang, url, title, description, chrome: 'none', alternates, manifest,
     bodyClass: `ap ${bodyClass}`.trim(),
     // app-v2.css is the v2 polish layer: loaded after the page styles so every screen shares the same surfaces, forms, tables and states.
     css: ['/assets/css/app/app.css?v=' + VERSION, ...css.map((c) => c + (c.includes('?') ? '' : '?v=' + VERSION)), '/assets/css/app/app-v2.css?v=' + VERSION, '/assets/css/app/app-nav.css?v=' + VERSION],

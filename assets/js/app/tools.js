@@ -6,7 +6,7 @@
  * controls. Page runtimes: [data-at] tools index, [data-dc] documentation (search + live figures), [data-in] install.
  * Data only through api.js (the single data layer); demo handlers for docs live figures reuse mock/settings.json.
  */
-import { api, t, lang, appHref, registerMock, loadMock, fmt, ls, addStrings } from './api.js';
+import { api, t, lang, appHref, registerMock, loadMock, fmt, addStrings } from './api.js';
 import { ready, toast } from './shell.js';
 
 export const $ = (s, r = document) => r.querySelector(s);
@@ -152,7 +152,6 @@ try { const el = document.getElementById('pk-i18n'); if (el) addStrings(JSON.par
 ready.then((u) => {
   fillRefCards(u);
   const dc = $('[data-dc]'); if (dc) initDocs(dc);
-  const ins = $('[data-in]'); if (ins) initInstall(ins);
 });
 // Sortable tables (Tools > rebate comparison): header buttons [data-k] sort tbody rows by data-<k> (numbers high -> low
 // first, text A -> Z first); a second click flips the order. Runs at once (no account data involved).
@@ -232,70 +231,100 @@ async function fillLive(el, kind) {
   } catch (e) { body.innerHTML = ''; }
 }
 
-// ---------------------------------------------------------------- Install App (APP-124): device detection + install prompt
-let deferred = null;
-const promptListeners = new Set();
-window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; promptListeners.forEach((f) => f()); });
-window.addEventListener('appinstalled', () => { deferred = null; ls.set('bct_app_installed', '1'); promptListeners.forEach((f) => f()); });
-/** Device detection, exact port of the source hook Fy() (pretty/1584 L1284). */
-export function detectDevice(ua = navigator.userAgent, touch = navigator.maxTouchPoints || 0, standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true) {
+// Install guidance is public and can be read before signing in.
+export function detectDevice(ua = navigator.userAgent, touch = navigator.maxTouchPoints || 0, standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true) {
   const ipad = /iPad/.test(ua) || (/Macintosh/.test(ua) && touch > 1);
   const ios = ipad || /iPhone|iPod/.test(ua);
   const android = /Android/.test(ua);
-  return { ios, ipad, android, standalone: !!standalone, inApp: /FBAN|FBAV|FB_IAB|Instagram|Zalo|Line\/|musical_ly|TikTok|Messenger/i.test(ua), mobile: ios || android };
+  const mac = !ios && /Macintosh|Mac OS X/.test(ua);
+  return { ios, ipad, android, mac, standalone: !!standalone, inApp: /FBAN|FBAV|FB_IAB|Instagram|Zalo|Line\/|TikTok|Messenger/i.test(ua), mobile: ios || android };
 }
+
+const INSTALL_TEXT = {
+  vi: {
+    computer: 'Máy tính', installed: 'Đang mở trong ứng dụng đã cài', added: 'Đã cài. Hãy mở biểu tượng BackComTrader trên thiết bị.',
+    inApp: 'Sao chép liên kết rồi mở bằng trình duyệt của thiết bị để cài đặt.',
+    copied: 'Đã sao chép liên kết.', copyFailed: 'Hãy sao chép địa chỉ trang từ menu của trình duyệt.',
+    retry: 'Hãy dùng các bước bên dưới để cài đặt.',
+  },
+  en: {
+    computer: 'Computer', installed: 'Open in the installed app', added: 'Installed. Open the BackComTrader icon on your device.',
+    inApp: 'Copy the link and open it in your device’s browser to install the app.',
+    copied: 'Link copied.', copyFailed: 'Copy this page’s address from your browser menu.',
+    retry: 'Use the steps below to install the app.',
+  },
+};
+
 function initInstall(root) {
-  const N = (k, v) => t(`dashboard/navigation:install.${k}`, v);
-  $$('[data-in-host]', root).forEach((e) => { e.textContent = location.host + (lang === 'vi' ? '/vi/app' : '/app'); });
   const dev = detectDevice();
-  const name = dev.ipad ? 'iPad' : dev.ios ? 'iPhone' : dev.android ? 'Android' : N('dev_desktop');
-  // order of the guide cards: android first on Android, desktop first on computers, iOS first otherwise
-  const cards = { ios: $('[data-in-card=ios]', root), android: $('[data-in-card=android]', root), desktop: $('[data-in-card=desktop]', root) };
-  const order = dev.android ? ['android', 'ios', 'desktop'] : !dev.mobile ? ['desktop', 'ios', 'android'] : ['ios', 'android', 'desktop'];
-  const host = $('[data-in-cards]', root);
-  order.forEach((k) => { if (cards[k]) host.appendChild(cards[k]); });
-  const mine = dev.ios ? 'ios' : dev.android ? 'android' : 'desktop';
-  $$('[data-in-badge]', root).forEach((b) => { b.hidden = b.getAttribute('data-in-badge') !== mine; });
-  const head = $('[data-in-device]', root);
-  head.innerHTML = `<span class="in-dev">${h(name)}</span><span class="in-dot">·</span><span class="${dev.standalone ? 't-primary' : 't-g400'}">${h(dev.standalone ? N('mode_installed') : N('mode_browser'))}</span>`;
+  const labels = INSTALL_TEXT[lang];
+  const key = dev.ios ? 'ios' : dev.android ? 'android' : dev.mac ? 'mac' : 'desktop';
+  const device = $('[data-in-device]', root);
+  const install = $('[data-in-install]', root);
+  const how = $('[data-in-how]', root);
   const status = $('[data-in-status]', root);
-  const render = () => {
-    if (dev.standalone || ls.get('bct_app_installed') === '1' && !deferred) status.innerHTML = `<p class="in-ok">${ICON.check}${h(N('installed_note'))}</p>`;
-    else if (deferred) {
-      status.innerHTML = `<p class="in-txt">${h(N('prompt_ready'))}</p><button type="button" class="ap-btn" data-in-install>${ICON.download}${h(N('install_now'))}</button>`;
-      $('[data-in-install]', status).addEventListener('click', async () => {
-        const e = deferred; if (!e) return; deferred = null;
-        try { await e.prompt(); const c = await e.userChoice; if (c && c.outcome === 'accepted') ls.set('bct_app_installed', '1'); } catch (x) {}
-        render();
-      });
-    } else if (dev.inApp) {
-      status.innerHTML = `<p class="in-txt">${h(N('inapp_warn'))}</p><button type="button" class="ap-btn-ghost" data-in-copy>${ICON.copy}${h(N('copy_link'))}</button>`;
-      $('[data-in-copy]', status).addEventListener('click', async (e) => { const b = e.currentTarget; if (await copy(location.href)) { b.lastChild.textContent = N('copied'); setTimeout(() => render(), 2000); } });
-    } else if (dev.ios) {
-      status.innerHTML = `<p class="in-txt">${h(N('ios_status'))}</p><button type="button" class="ap-btn" data-in-how>${h(N('how_to'))}</button>`;
-      $('[data-in-how]', status).addEventListener('click', () => { const c = cards.ios; if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-    } else status.innerHTML = `<p class="in-txt">${h(N('manual_status'))}</p>`;
-  };
-  promptListeners.add(render);
-  render();
-  // iPhone 4-step stepper
-  const st = $('[data-in-steps]', root);
-  if (st) {
-    let i = 0;
-    const steps = $$('[data-in-step]', st);
-    const dots = $$('[data-in-dot]', st);
-    const show = () => {
-      steps.forEach((s, k) => { s.hidden = k !== i; });
-      dots.forEach((d, k) => { d.classList.toggle('is-on', k === i); d.classList.toggle('is-done', k < i); d.setAttribute('aria-current', k === i ? 'step' : 'false'); });
-      $('[data-in-of]', st).textContent = N('step_of', { n: i + 1, total: steps.length }).toUpperCase();
-      $('[data-in-back]', st).disabled = i === 0;
-      $('[data-in-next]', st).textContent = i === steps.length - 1 ? N('restart') : N('next');
-    };
-    st.addEventListener('click', (e) => {
-      if (e.target.closest('[data-in-back]') && i > 0) { i -= 1; show(); }
-      else if (e.target.closest('[data-in-next]')) { i = i === steps.length - 1 ? 0 : i + 1; show(); }
-      else { const d = e.target.closest('[data-in-dot]'); if (d) { i = Number(d.getAttribute('data-in-dot')); show(); } }
-    });
-    show();
+  const copyLink = $('[data-in-copy]', root);
+  const cards = $$('[data-in-card]', root);
+  const mine = cards.find(card => card.dataset.inCard === key);
+  const selected = cards.find(card => '#' + card.id === location.hash) || mine;
+  let prompt = null;
+  let installed = dev.standalone;
+
+  function setStatus(text) {
+    status.textContent = text;
+    status.hidden = !text;
   }
+
+  device.hidden = false;
+  device.textContent = dev.ipad ? 'iPad' : dev.ios ? 'iPhone' : dev.android ? 'Android' : dev.mac ? 'Mac' : labels.computer;
+  mine.querySelector('[data-in-badge]').hidden = false;
+  const host = $('[data-in-cards]', root);
+  if (host.firstElementChild !== mine) host.prepend(mine);
+  cards.forEach(card => { card.open = card === selected; });
+  how.href = '#' + mine.id;
+  how.addEventListener('click', () => { mine.open = true; });
+
+  if (installed) setStatus(labels.installed);
+  else if (dev.inApp) setStatus(labels.inApp);
+  copyLink.hidden = installed || !dev.inApp;
+  copyLink.addEventListener('click', async () => {
+    const url = new URL(copyLink.dataset.url, location.origin).href;
+    setStatus(await copy(url) ? labels.copied : labels.copyFailed);
+  });
+
+  window.addEventListener('beforeinstallprompt', e => {
+    if (installed || dev.ios || dev.inApp) return;
+    e.preventDefault();
+    prompt = e;
+    install.hidden = false;
+  });
+  window.addEventListener('appinstalled', () => {
+    installed = true;
+    prompt = null;
+    install.hidden = true;
+    copyLink.hidden = true;
+    setStatus(labels.added);
+  });
+  install.addEventListener('click', async () => {
+    const pending = prompt;
+    if (!pending) return;
+    prompt = null;
+    install.disabled = true;
+    try {
+      await pending.prompt();
+      const choice = await pending.userChoice;
+      if (!installed && choice?.outcome === 'accepted') {
+        installed = true;
+        setStatus(labels.added);
+      } else if (!installed) setStatus(labels.retry);
+    } catch (error) {
+      if (!installed) setStatus(labels.retry);
+    } finally {
+      install.disabled = false;
+      install.hidden = installed || !prompt;
+    }
+  });
 }
+
+const installPage = $('[data-in]');
+if (installPage) initInstall(installPage);

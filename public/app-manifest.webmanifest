@@ -2,7 +2,7 @@
   "id": "/app/",
   "name": "BackComTrader App",
   "short_name": "BackComTrader",
-  "description": "BackComTrader: your Forex & crypto trading rebates, rewards and withdrawals in one app.",
+  "description": "BackComTrader: Forex rebates, broker accounts and withdrawals in one app.",
   "lang": "en",
   "start_url": "/app/dashboard?source=pwa",
   "scope": "/app/",
@@ -19,7 +19,6 @@
   ],
   "shortcuts": [
     { "name": "Dashboard", "url": "/app/dashboard?source=pwa" },
-    { "name": "Withdraw", "url": "/app/rebates/withdraw?source=pwa" },
-    { "name": "Rewards Hub", "url": "/app/rewards/tasks?source=pwa" }
+    { "name": "Withdraw", "url": "/app/rebates/withdraw?source=pwa" }
   ]
 }

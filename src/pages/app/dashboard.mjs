@@ -28,7 +28,6 @@ function page(lang) {
     ['/rebates/connect?type=forex', 'plus', a('qa_connect')],
     ['/rebates/withdraw', 'download', h('home.actions.withdraw')],
     ['/rebates/transactions', 'history', h('home.actions.history')],
-    ['/rewards/tasks', 'gift', h('home.actions.earn')],
     ['/referral', 'users', h('home.actions.referral')],
     ['/exness-turbo', 'bolt', a('qa_turbo')],
   ];

@@ -58,7 +58,7 @@ const CONSENT_DEFAULTS = "<script>(function(){window.dataLayer=window.dataLayer|
 export function renderPage(o) {
   const {
     lang = 'vi', url = '/', title = BRAND.name, description = '', body = '',
-    css = [], js = [], bodyClass = '', chrome = 'full', alternates = {}, head = '',
+    css = [], js = [], bodyClass = '', chrome = 'full', alternates = {}, head = '', manifest = '/site.webmanifest',
   } = o;
   const alt = Object.entries(alternates)
     .map(([l, href]) => `<link rel="alternate" hreflang="${l}" href="https://backcomtrader.vn${href}">`).join('\n');
@@ -89,7 +89,7 @@ ${PIXEL ? `<meta name="bc-meta-pixel" content="${PIXEL}">
 ` : ''}<link rel="icon" href="/assets/img/brand/favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/img/brand/apple-icon.png" sizes="180x180">
-<link rel="manifest" href="/site.webmanifest">
+<link rel="manifest" href="${esc(manifest)}">
 <script>(function(){var d=document.documentElement,s=null;try{s=localStorage.getItem('bc-theme')}catch(e){}var t=s==='light'?'light':'dark';d.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'${BRAND.themeColor.light}':'${BRAND.themeColor.dark}')})();</script>
 ${chrome === 'none' ? '' : CONSENT_DEFAULTS}
 ${supportedScript()}

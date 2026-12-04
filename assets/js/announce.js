@@ -25,10 +25,11 @@
   var CSS = '/assets/css/announce.css?v=2';
   var VKEY = 'bc_ann_seen';
   var UKEY = 'ann_seen_user:';
+  var HKEY = 'bc_ann_header_seen';
   var TZ = 'Asia/Ho_Chi_Minh';
   var STR = {
-    vi: { kicker: 'Thông báo', close: 'Đóng thông báo', ok: 'Đã hiểu', until: 'Đến hết ', region: 'Thông báo từ BackComTrader' },
-    en: { kicker: 'Announcement', close: 'Close announcement', ok: 'Got it', until: 'Until ', region: 'Announcement from BackComTrader' },
+    vi: { kicker: 'Thông báo', close: 'Đóng thông báo', details: 'Xem chi tiết', ok: 'Đã hiểu', until: 'Đến hết ', region: 'Thông báo từ BackComTrader' },
+    en: { kicker: 'Announcement', close: 'Close announcement', details: 'View details', ok: 'Got it', until: 'Until ', region: 'Announcement from BackComTrader' },
   };
   var langOf = function () { return (de.lang || '').slice(0, 2) === 'en' ? 'en' : 'vi'; };
 
@@ -102,6 +103,32 @@
   function readList(k) { try { var v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
   function addTo(k, key) {
     try { var l = readList(k).filter(function (x) { return x !== key; }); l.push(key); localStorage.setItem(k, JSON.stringify(l.slice(-20))); } catch (e) { /* storage blocked */ }
+  }
+
+  function showInHeader(a, key, remember) {
+    var bar = d.getElementById('ldtb');
+    if (!bar) return;
+    if (readList(HKEY).indexOf(key) >= 0) {
+      de.classList.add('ldtb-off');
+      return;
+    }
+    var s = STR[langOf()];
+    bar.classList.add('ldtb--announcement');
+    bar.setAttribute('aria-label', s.region);
+    bar.innerHTML = '<button type="button" class="ldtb-link" aria-haspopup="dialog">'
+      + '<span class="ldtb-ico" aria-hidden="true">' + MEGA + '</span>'
+      + '<span class="ldtb-title" title="' + esc(a.title) + '">' + esc(a.title) + '</span>'
+      + '<span class="ldtb-go">' + esc(s.details) + ARROW + '</span></button>'
+      + '<button type="button" class="ldtb-x" aria-label="' + esc(s.close) + '">×</button>';
+    bar.querySelector('.ldtb-link').addEventListener('click', function () {
+      loadCss().then(function () { show(a, remember); });
+    });
+    bar.querySelector('.ldtb-x').addEventListener('click', function () {
+      addTo(HKEY, key);
+      remember();
+      de.classList.add('ldtb-off');
+    });
+    de.classList.remove('ldtb-off');
   }
 
   /* ---------------- show ---------------- */
@@ -209,13 +236,16 @@
           if (a.audience === 'users' && !signed) return;
           var key = a.key || (a.id + ':' + a.version);
           var mine = signed ? UKEY + uid : VKEY;
+          var dismissed = false;
+          var remember = function () { dismissed = true; addTo(mine, key); if (signed) addTo(VKEY, key); };
+          showInHeader(a, key, remember);
           if (readList(mine).indexOf(key) >= 0) return;
           return Promise.all([loadCss(), preload(a.image)]).then(function (r) {
             if (!r[1]) a = Object.assign({}, a, { image: null });
             whenFree(function () {
               // the session may have changed while waiting (signed in from another tab): re-check the list
-              if (readList(mine).indexOf(key) >= 0) return;
-              show(a, function () { addTo(mine, key); if (signed) addTo(VKEY, key); });
+              if (dismissed || readList(mine).indexOf(key) >= 0) return;
+              show(a, remember);
             });
           });
         });

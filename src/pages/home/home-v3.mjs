@@ -438,7 +438,6 @@ function hero(ctx, d, lang, list) {
     </div>
     <div class="v3-wrap h3-hero__head">
       <ul class="h3-chips">
-        <li class="hm-badge v3-chip v3-chip--glass"><span class="hm-badge__av">${h.avatars.map((a) => `<span style="background-image:url(${img(a)})"></span>`).join('')}</span><span class="nw"><span class="hm-badge__n">${esc(h.badgeCount)}</span> ${esc(h.badgeText)}</span></li>
         ${t.chips.map((c) => `<li class="v3-chip v3-chip--glass"><span class="v3-chip__dot" aria-hidden="true"></span>${esc(c)}</li>`).join('')}
       </ul>
       <h1 class="h3-h1"><span class="v3-gold">${esc(t.h1a)}</span> <span class="h3-h1__b">${esc(t.h1b)}</span></h1>${t.tag ? `<p class="h3-tag">${esc(t.tag)}</p>` : ''}

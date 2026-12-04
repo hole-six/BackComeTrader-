@@ -64,7 +64,7 @@ function style() { if (!document.getElementById('ad-ann-css')) { const s = docum
 // ------------------------------------------------------------------------------------------------ list
 export async function announcements(ctx) {
   const { el } = ctx; style();
-  el.innerHTML = `${pageHeader({ title: L('Thông Báo Tổng', 'Announcements'), desc: L('Thông báo lớn hiện khi khách mở website hoặc App (chương trình, khuyến mãi…), trong khoảng thời gian bạn chọn. Khách bấm đóng là không thấy lại; sau khi đăng nhập được nhắc thêm một lần. Mỗi lần sửa, thông báo hiện lại một lần.', 'A large notice shown when people open the website or the app (programmes, promotions…) between the dates you choose. Closed once, it stays closed; after signing in people are reminded once more. Every edit shows it again once.'), actions: `<a class="ad-btn" href="${esc(adminHref('/admin/announcements/new'))}" data-nav>${icon('plus')}${L('Tạo thông báo', 'New announcement')}</a>` })}
+  el.innerHTML = `${pageHeader({ title: L('Thông Báo Tổng', 'Announcements'), desc: L('Tiêu đề thông báo đang chạy sẽ hiện trên thanh đầu website. Khách có thể bấm để xem nội dung và nút hành động. Lịch và đối tượng hiển thị dùng theo thiết lập bên dưới.', 'The active announcement title appears at the top of the website. Visitors can open it to read the full notice and use its action button. The schedule and audience follow your settings.'), actions: `<a class="ad-btn" href="${esc(adminHref('/admin/announcements/new'))}" data-nav>${icon('plus')}${L('Tạo thông báo', 'New announcement')}</a>` })}
   <div class="ad-stack"><div class="ad-grid ad-g4 keep2" data-k></div><div class="ad-card pad ad-ann-now" data-now hidden></div><div data-t></div></div>`;
   let all = [];
   let meta = {};

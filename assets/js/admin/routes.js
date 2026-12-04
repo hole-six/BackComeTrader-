@@ -62,12 +62,9 @@ export const NAV = [
       { name: 'Link Rút Gọn', href: '/admin/short-links' },
       { name: 'Link Bio', href: '/admin/bio' },
     ] },
-    { name: 'Sự Kiện & Thưởng', icon: 'gift', children: [
+    { name: 'Sự Kiện', icon: 'calendar', children: [
       { name: 'Sự Kiện', href: '/admin/events' },
       { name: 'Thống Kê Sự Kiện', href: '/admin/events/statistics' },
-      { name: 'Vật Phẩm', href: '/admin/inventory' },
-      { name: 'Thống Kê Vật Phẩm', href: '/admin/inventory/statistics' },
-      { name: 'Lịch Sử Thưởng', href: '/admin/reward-histories' },
     ] },
   ] },
   { id: 'content', title: 'Nội Dung', items: [

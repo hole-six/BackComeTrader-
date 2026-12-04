@@ -896,6 +896,11 @@ html[data-theme=light] .v3-panel--gold { background: radial-gradient(120% 70% at
 .bc-hd3-util .ldtb-ico { width: 18px; height: 18px; }
 .bc-hd3-util .ldtb-go { padding: 1px 9px 1px 11px; font-size: 11.5px; }
 .bc-hd3-util .ldtb-x { right: 4px; top: 50%; width: 20px; height: 20px; transform: translateY(-50%); }
+.bc-hd3-util #ldtb.ldtb--announcement { max-width: min(100%, 38rem); flex-shrink: 1; }
+.ldtb--announcement .ldtb-link { width: 100%; border: 0; background: transparent; cursor: pointer; font: inherit; }
+.ldtb--announcement .ldtb-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 650; }
+.ldtb--announcement .ldtb-ico svg { width: 13px; height: 13px; }
+.ldtb--announcement .ldtb-link:focus-visible { outline: 2px solid #ffc72c; border-radius: 999px; }
 html.ldtb-off .bc-hd3-util #ldtb { display: none; }
 @media (max-width: 639.98px) { .bc-hd3-tick { display: none; } html:not(.ldtb-off) .bc-hd3-tick-list { display: none; } .bc-hd3-util #ldtb { margin-inline: auto; } .bc-hd3-util-in { height: 34px; justify-content: center; } }
 

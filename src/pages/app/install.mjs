@@ -1,44 +1,131 @@
-// BackComTrader /app — Install App (source /dashboard/install-app). Ledger APP-47, APP-124.
-// Device detection + install prompt run in /assets/js/app/tools.js ([data-in]). The source app shipped no manifest or
-// service worker (404), so BackComTrader ships its own: /app-manifest.webmanifest (EN, scope /app/), /vi/app/manifest.json
-// (VI, scope /vi/app/) and /app-sw.js (registered by tools.js on app pages for both scopes).
-import { appPage, both } from './_shell.mjs';
-import { T, esc, icon, muse, KIT_CSS, KIT_JS, readJSON } from './tools-kit.mjs';
+// Public installation guide for the two localized BackComTrader PWAs.
+import { appUrl, authPage, both, esc, icon } from './_shell.mjs';
+import { KIT_JS, readJSON } from './tools-kit.mjs';
 
-function steps(items) {
-  return `<ol class="in-steps">${items.map((x, i) => `<li class="in-step"><span class="pk-num">${i + 1}</span><div class="pk-minw0"><p class="in-step-t">${esc(x.t)}</p><p class="in-step-d">${esc(x.d)}</p></div></li>`).join('')}</ol>`;
-}
-const card = (key, title, badge, inner) => `<section class="ap-card in-card" data-in-card="${key}"><header class="in-card-h"><h2 class="pk-h2">${esc(title)}</h2><span class="in-badge" data-in-badge="${key}" hidden>${esc(badge)}</span></header><div class="in-card-b">${inner}</div></section>`;
+const GUIDES = {
+  vi: {
+    title: 'Cài BackComTrader',
+    intro: 'Thêm BackComTrader dưới dạng ứng dụng web (PWA) để mở nhanh từ màn hình chính hoặc thanh Dock.',
+    open: 'Mở BackComTrader', language: 'English', guideTitle: 'Hướng dẫn theo thiết bị', current: 'Thiết bị của bạn',
+    help: 'Không thấy nút cài đặt?',
+    answer: 'Nếu đang mở trong Zalo, Facebook hoặc Messenger, hãy sao chép liên kết rồi mở bằng Safari trên iPhone/iPad hoặc Chrome trên Android. Trên máy tính, dùng Chrome, Edge hoặc Safari trên macOS Sonoma 14 trở lên.',
+    helpLogin: 'Sau khi cài, mở biểu tượng BackComTrader và đăng nhập ngay trong ứng dụng.',
+    steps: {
+      ios: [
+        ['Mở bằng Safari', 'Truy cập trang này trong Safari trên iPhone hoặc iPad.'],
+        ['Bấm Chia sẻ', 'Tìm biểu tượng hình vuông có mũi tên lên. Nếu thanh địa chỉ ẩn nút này, bấm dấu ba chấm để mở menu.'],
+        ['Thêm vào màn hình chính', 'Cuộn danh sách tác vụ rồi chọn Thêm vào màn hình chính (Add to Home Screen). Nếu mục này bị ẩn, cuộn xuống Sửa tác vụ để thêm.'],
+        ['Bật Mở dưới dạng ứng dụng web', 'Nếu Safari hiện tùy chọn này, hãy bật nó rồi bấm Thêm. Mở biểu tượng BackComTrader từ màn hình chính.'],
+      ],
+      android: [
+        ['Mở bằng Chrome', 'Truy cập trang này trong Chrome trên điện thoại hoặc máy tính bảng Android.'],
+        ['Mở menu ⋮', 'Chọn Cài đặt và tạo lối tắt (Install and create shortcut) hoặc Thêm vào màn hình chính.'],
+        ['Chọn Cài đặt', 'Xác nhận Cài đặt ứng dụng rồi mở BackComTrader từ màn hình chính hoặc danh sách ứng dụng.'],
+      ],
+      desktop: [
+        ['Chrome', 'Bấm biểu tượng Cài đặt ở thanh địa chỉ. Nếu biểu tượng chưa hiện, mở ⋮ → Truyền, lưu và chia sẻ → Cài đặt trang dưới dạng ứng dụng.'],
+        ['Microsoft Edge', 'Mở ⋯ → Công cụ khác → Ứng dụng → Cài đặt trang web này dưới dạng ứng dụng.'],
+        ['Xác nhận cài đặt', 'Sau khi cài, mở BackComTrader từ Start, trình khởi chạy hoặc biểu tượng ứng dụng mà trình duyệt tạo.'],
+      ],
+      mac: [
+        ['Mở bằng Safari', 'Truy cập trang này trong Safari trên macOS Sonoma 14 trở lên.'],
+        ['Chọn Thêm vào Dock', 'Mở Tệp → Thêm vào Dock, hoặc bấm Chia sẻ → Thêm vào Dock.'],
+        ['Bấm Thêm', 'Mở BackComTrader từ Dock, thư mục Ứng dụng hoặc Spotlight. Nếu dùng Chrome hoặc Edge, làm theo hướng dẫn máy tính bên dưới.'],
+      ],
+    },
+  },
+  en: {
+    title: 'Install BackComTrader',
+    intro: 'Add BackComTrader as a web app (PWA) and open it directly from your Home Screen, launcher, or Dock.',
+    open: 'Open BackComTrader', language: 'Tiếng Việt', guideTitle: 'Choose your device', current: 'Your device',
+    help: 'Can’t find the install option?',
+    answer: 'If you opened this page in Zalo, Facebook, or Messenger, copy the link and open it in Safari on iPhone or iPad, or Chrome on Android. On a computer, use Chrome, Edge, or Safari on macOS Sonoma 14 or later.',
+    helpLogin: 'After installing, open the BackComTrader icon and sign in from within the app.',
+    steps: {
+      ios: [
+        ['Open in Safari', 'Visit this page in Safari on your iPhone or iPad.'],
+        ['Tap Share', 'Look for the square with an upward arrow. If the toolbar hides it, open the More menu.'],
+        ['Select Add to Home Screen', 'Scroll through the actions. If the action is missing, scroll down to Edit Actions and add it.'],
+        ['Turn on Open as Web App', 'If Safari shows this option, turn it on, then tap Add. Open BackComTrader from your Home Screen.'],
+      ],
+      android: [
+        ['Open in Chrome', 'Visit this page in Chrome on your Android phone or tablet.'],
+        ['Open the ⋮ menu', 'Choose Install and create shortcut or Add to Home screen.'],
+        ['Choose Install', 'Confirm the installation, then open BackComTrader from your Home screen or app list.'],
+      ],
+      desktop: [
+        ['Chrome', 'Select the Install icon in the address bar, or open ⋮ → Cast, save, and share → Install page as app.'],
+        ['Microsoft Edge', 'Open ⋯ → More tools → Apps → Install this site as an app.'],
+        ['Confirm installation', 'Open BackComTrader from Start, your launcher, or the app shortcut created by the browser.'],
+      ],
+      mac: [
+        ['Open in Safari', 'Visit this page in Safari on macOS Sonoma 14 or later.'],
+        ['Choose Add to Dock', 'Use File → Add to Dock or Share → Add to Dock.'],
+        ['Click Add', 'Open BackComTrader from the Dock, Applications, or Spotlight. For Chrome or Edge, follow the computer guide below.'],
+      ],
+    },
+  },
+};
+
+const DEVICES = [
+  { key: 'ios', title: 'iPhone / iPad', browser: 'Safari', iconName: 'phone' },
+  { key: 'android', title: 'Android', browser: 'Chrome', iconName: 'phone' },
+  { key: 'mac', title: 'Mac', browser: 'Safari', iconName: 'monitor' },
+  { key: 'desktop', title: 'Windows / Linux / ChromeOS', browser: 'Chrome / Edge', iconName: 'monitor' },
+];
+
+const steps = (items) => `<ol class="in-steps">${items.map(([title, text]) => `<li><strong>${esc(title)}</strong><p>${esc(text)}</p></li>`).join('')}</ol>`;
 
 function body(lang) {
-  const t = T(lang);
-  // The source copy names its own host (app.backcom.io); show this app's real host instead (filled by tools.js [data-in-host]).
-  const N = (k, v) => t(`dashboard/navigation:install.${k}`, v).split('app.backcom.io').join('HOSTTOKEN').split('backcomtrader.vn/app').join('HOSTTOKEN');
-  const badge = N('this_device');
-  const ios = [1, 2, 3, 4].map((n) => ({ t: N(`ios_s${n}_t`), d: N(`ios_s${n}_d`), img: N(`img${n}`) }));
-  const stepper = `<div class="in-ios" data-in-steps>
-<ol class="in-dots" role="list">${ios.map((_, i) => `<li><button type="button" class="in-dotb${i === 0 ? ' is-on' : ''}" data-in-dot="${i}" aria-label="${esc(N('step_of', { n: i + 1, total: 4 }))}">${i + 1}</button></li>`).join('<li class="in-line" aria-hidden="true"></li>')}</ol>
-<div class="in-ios-body"><div class="in-phone" aria-hidden="true"><div class="in-phone-scr">${muse('bc-hero-app', 160, '', 'in-phone-art')}<div class="in-phone-bar"><span></span></div></div></div>
-<div class="in-ios-steps">${ios.map((s, i) => `<div class="in-ios-step" data-in-step${i ? ' hidden' : ''}><p class="pk-eyebrow is-muted is-xs" data-in-of>${esc(N('step_of', { n: 1, total: 4 }).toUpperCase())}</p><h3 class="in-ios-t">${esc(s.t)}</h3><p class="in-ios-d">${esc(s.d)}</p><p class="sr-only">${esc(s.img)}</p></div>`).join('')}
-<div class="in-ios-nav"><button type="button" class="ap-btn-ghost" data-in-back disabled>${esc(N('back'))}</button><button type="button" class="ap-btn" data-in-next>${esc(N('next'))}</button></div></div></div>
-<p class="in-note">${icon('alert')}<span>${esc(N('ios_note'))}</span></p></div>`;
-  const out = `<div class="ap-page in" data-in>
-<header class="pk-head"><div class="pk-head-l"><h1 class="pk-h1">${esc(N('page_title'))}</h1><p class="pk-sub is-wide">${esc(N('page_sub'))}</p></div></header>
-<section class="ap-card in-card in-this"><header class="in-card-h"><h2 class="pk-h2">${esc(badge)}</h2></header><div class="in-card-b"><p class="in-devline" data-in-device>&nbsp;</p><div class="in-status" data-in-status><p class="in-txt">${esc(N('checking'))}</p></div></div></section>
-<div class="in-cards" data-in-cards>
-${card('desktop', N('dev_desktop'), badge, steps([{ t: N('desk_s1_t'), d: N('desk_s1_d') }, { t: N('desk_s2_t'), d: N('desk_s2_d') }]))}
-${card('ios', 'iPhone / iPad', badge, stepper)}
-${card('android', 'Android', badge, steps([1, 2, 3].map((n) => ({ t: N(`and_s${n}_t`), d: N(`and_s${n}_d`) }))))}
-</div>
-</div>`;
-  return out.split('HOSTTOKEN').join('<span data-in-host>BackComTrader</span>');
+  const copy = GUIDES[lang];
+  const other = lang === 'vi' ? 'en' : 'vi';
+  const installUrl = appUrl(lang, '/install');
+  const cards = DEVICES.map(({ key, title, browser, iconName }) => `<details class="in-guide ap-card" id="guide-${key}" name="bct-pwa-device" data-in-card="${key}"${key === 'ios' ? ' open' : ''}>
+    <summary><span class="in-guide-ic">${icon(iconName)}</span><span><strong>${title}</strong><small>${browser}</small></span><span class="in-badge" data-in-badge="${key}" hidden>${esc(copy.current)}</span>${icon('chevronDown', 'in-guide-chevron')}</summary>
+    ${steps(copy.steps[key])}
+  </details>`).join('');
+  return `<main id="main" class="in" data-in>
+<header class="in-top"><a href="${appUrl(lang, '/dashboard')}" class="in-brand"><img src="/assets/img/brand/icon-192.png" width="32" height="32" alt="">BackComTrader</a><a class="in-lang" href="${appUrl(other, '/install')}" lang="${other}" hreflang="${other}">${esc(copy.language)}</a></header>
+<section class="in-hero ap-card" aria-labelledby="in-title">
+  <div class="in-copy">
+    <h1 id="in-title">${esc(copy.title)}</h1>
+    <p class="in-lead">${esc(copy.intro)}</p>
+    <p class="in-device" data-in-device hidden></p>
+    <div class="in-actions">
+      <button type="button" class="ap-btn" data-in-install hidden>${icon('download')}${esc(copy.title)}</button>
+      <a class="ap-btn" href="#in-guides" data-in-how>${esc(copy.guideTitle)} ${icon('arrowRight')}</a>
+      <a class="in-open" href="${appUrl(lang, '/dashboard')}">${esc(copy.open)}</a>
+    </div>
+    <div class="in-assist">
+      <button type="button" class="ap-btn-ghost" data-in-copy data-url="${installUrl}" hidden>${esc(lang === 'vi' ? 'Sao chép liên kết' : 'Copy link')}</button>
+      <p data-in-status role="status" hidden></p>
+    </div>
+  </div>
+  <div class="in-art" aria-hidden="true"><div class="in-orbit"></div><img src="/assets/img/brand/icon-512.png" width="144" height="144" alt=""></div>
+</section>
+<section id="in-guides" class="in-guides" aria-labelledby="in-guides-title">
+  <h2 id="in-guides-title">${esc(copy.guideTitle)}</h2>
+  <div class="in-cards" data-in-cards>${cards}</div>
+  <p class="in-after">${esc(copy.helpLogin)}</p>
+  <details class="in-help ap-card"><summary>${esc(copy.help)}${icon('chevronDown')}</summary><p>${esc(copy.answer)}</p></details>
+</section>
+</main>`;
 }
 
 export default async (ctx) => {
   const base = readJSON('public/app-manifest.webmanifest');
-  const vi = { ...base, id: '/vi/app/', lang: 'vi', name: 'BackComTrader App', description: 'BackComTrader: hoàn phí Exness, XM, Vantage, thưởng và rút tiền trong một ứng dụng.', start_url: '/vi/app/dashboard?source=pwa', scope: '/vi/app/', shortcuts: [{ name: 'Tổng quan', url: '/vi/app/dashboard?source=pwa' }, { name: 'Rút tiền', url: '/vi/app/rebates/withdraw?source=pwa' }, { name: 'Trung tâm thưởng', url: '/vi/app/rewards/tasks?source=pwa' }] };
+  const vi = {
+    ...base, id: '/vi/app/', lang: 'vi',
+    description: 'BackComTrader: hoàn phí Exness, XM, Vantage và rút tiền.',
+    start_url: '/vi/app/dashboard?source=pwa', scope: '/vi/app/',
+    shortcuts: [{ name: 'Tổng quan', url: '/vi/app/dashboard?source=pwa' }, { name: 'Rút tiền', url: '/vi/app/rebates/withdraw?source=pwa' }],
+  };
   return [
-    ...both((lang) => appPage(ctx, { wrap: false, lang, path: '/install', title: T(lang)('dashboard/navigation:install.page_title'), body: body(lang), css: [KIT_CSS], modules: [KIT_JS], head: `<link rel="manifest" href="${lang === 'vi' ? '/vi/app/manifest.json' : '/app-manifest.webmanifest'}" data-app-manifest>` })),
+    ...both((lang) => authPage(ctx, {
+      lang, path: '/install', title: GUIDES[lang].title, description: GUIDES[lang].intro, body: body(lang),
+      css: ['/assets/css/app/install.css'], modules: [KIT_JS], bodyClass: 'in-page',
+      manifest: lang === 'vi' ? '/vi/app/manifest.json' : '/app-manifest.webmanifest',
+    })),
     { url: '/vi/app/manifest.json', html: JSON.stringify(vi, null, 2) },
   ];
 };

@@ -14,13 +14,11 @@ const museImg = (name, size, cls) => `<img src="${ICON(name)}" alt="" width="${s
 // Hero copy in BackComTrader's voice. h1html keeps the gradient span + block span structure (.bc-grad-text / .hm-h1__b).
 export const HERO_V2 = {
   vi: {
-    badgeText: 'trader chọn BackComTrader',
     h1a: 'Hoàn Phí Forex', h1b: 'Mỗi Lot Đều Quay Về Ví Bạn',
     h1html: '<span class="bc-grad-text">Hoàn Phí Forex</span> <span class="hm-h1__b">Mỗi Lot Đều Quay Về Ví Bạn</span>',
     sub: 'Mở tài khoản qua mã đối tác BackComTrader và nhận lại tới 100% hoa hồng IB trên từng lot — tự động, minh bạch, không giới hạn thời gian.',
   },
   en: {
-    badgeText: 'traders choose BackComTrader',
     h1a: 'Trading Rebates', h1b: 'Paid Back On Every Lot',
     h1html: '<span class="bc-grad-text">Trading Rebates</span> <span class="hm-h1__b">Paid Back On Every Lot</span>',
     // crypto fees are offered only while an exchange is supported (docs/DECISIONS.md "Supported brokers", 2026-12-02)
