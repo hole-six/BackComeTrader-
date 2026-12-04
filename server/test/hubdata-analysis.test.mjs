@@ -90,7 +90,7 @@ function fakeMarket({ lastDay = '2026-12-02' } = {}) {
       if (d > lastDay) break;
       bars.push({ t: Date.parse(d + 'T00:00:00Z') / 1000, o: 100, h: 100, l: 100, c: 100, v: 1 });
     }
-    const c = id === 'US500' ? 7404.2 : 100; // S&P 500 close for the index P/E "current" point
+    const c = id === 'M:SPX' ? 7404.2 : 100; // S&P 500 close for the index P/E "current" point
     bars.push({ t: Date.parse(lastDay + 'T00:00:00Z') / 1000, o: c, h: c, l: c, c, v: 1 });
     return { sym: id, tf, bars };
   } };

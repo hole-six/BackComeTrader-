@@ -13,7 +13,7 @@
 //   vnindex, vn30   Vietcap IQ market-watch index valuation (daily trailing P/E since 2009 / 2012; JSON, browser UA,
 //                   gzip). Fallback: VNDirect finfo ratios (PRICE_TO_EARNINGS, daily since 2017-12) when Vietcap fails.
 //   sp500           Robert Shiller "ie_data" monthly: P/E = price / trailing 12-month reported earnings, plus ONE current
-//                   point = latest S&P 500 close (ctx.market US500) / the last trailing earnings in the file.
+//                   point = latest S&P 500 close (ctx.market M:SPX) / the last trailing earnings in the file.
 //   sp500_cape      Shiller CAPE (PE10), plus one current point = last CAPE × latest close / that month's average price.
 //                   Both read from the datasets/s-and-p-500 CSV mirror of ie_data on GitHub (www.multpl.com refuses
 //                   connections from the VPS and from our office line; the Yale .xls needs an XLS parser).
@@ -123,11 +123,11 @@ export function withCurrent(rows, time, pe) {
   return cleanRows([...rows.filter((r) => r.time < time), { time, pe }]);
 }
 
-/** Latest daily close of the S&P 500 (ctx.market US500): {date, c} or null. */
+/** Latest daily close of the S&P 500 (ctx.market M:SPX = ^GSPC): {date, c} or null. */
 async function spClose(ctx) {
   if (!ctx.market || typeof ctx.market.bars !== 'function') return null;
   try {
-    const r = await ctx.market.bars('US500', '1d', { limit: 5 });
+    const r = await ctx.market.bars('M:SPX', '1d', { limit: 5 }); // Yahoo ^GSPC via our relay
     const b = r && r.bars && r.bars.filter((x) => x.c > 0).pop();
     return b ? { date: new Date(b.t * 1000).toISOString().slice(0, 10), c: b.c } : null;
   } catch { return null; }
