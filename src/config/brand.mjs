@@ -62,13 +62,24 @@ export const FOUNDERS = Object.freeze([
   Object.freeze({ name: 'Hà Vi', aboutAnchor: 'ha-vi', initials: 'HV', role: { vi: 'Đồng sáng lập', en: 'Co-founder' }, avatar: '/assets/img/home/brand/team/ha-vi.svg' }),
 ]);
 // NO backcom.io anywhere (docs/DECISIONS.md, owner 2026-12-02). Broker signup links used to go through backcom.io's
-// redirector (go.backcom.io/<broker>); they now go through our own /{lang}/go/<broker> pages, which open these targets.
-// Exness uses the owner's partner link; XM and Vantage open the broker's official site until the owner sends our partner
-// links (docs/PARTNER-CODES.md "Pending owner"): change them here only.
+// redirector (go.backcom.io/<broker>); they now go through our own /{lang}/go/<broker> pages (static fallback pages + real
+// 302s in deploy/nginx-backcomtrader.vn.conf), which open these targets. Owner codes 2026-12-04 (docs/PARTNER-CODES.md):
+//   Exness  client https://one.toexness.com/a/bc1000 (bc1000) · IB https://one.toexness.com/a/doitacsan (doitacsan)
+//   Vantage one link for clients and IB: VANTAGE_LINK below, code backcomtrader
+//   XM      client code BACKCOMTRADER · IB https://affs.click/fd5EX (DOITACSAN)
+// TODO(owner): XM client link: waiting for owner. Until it arrives /{lang}/go/xm opens xm.com without a referral and the
+// pages ask users to enter the code BACKCOMTRADER when they sign up. Change PARTNER_GO.xm.href here (and the nginx 302).
+export const VANTAGE_LINK = 'https://www.vantagemarkets.com/vi/?affid=MzIzNjAxODY=&invitecode=backcomtrader';
 export const PARTNER_GO = Object.freeze({
   exness: Object.freeze({ name: 'Exness', href: 'https://one.toexness.com/a/bc1000' }),
-  xm: Object.freeze({ name: 'XM', href: 'https://www.xm.com/' }),
-  vantage: Object.freeze({ name: 'Vantage', href: 'https://www.vantagemarkets.com/' }),
+  xm: Object.freeze({ name: 'XM', href: 'https://www.xm.com/' }), // TODO(owner): XM client link: waiting for owner
+  vantage: Object.freeze({ name: 'Vantage', href: VANTAGE_LINK }),
+});
+// Partner codes per broker: `code` = the client (rebate) code on copy chips, `ib` / `ibUrl` = IB partner recruitment.
+export const PARTNER_CODES = Object.freeze({
+  exness: Object.freeze({ code: 'bc1000', ib: 'doitacsan', ibUrl: 'https://one.toexness.com/a/doitacsan' }),
+  xm: Object.freeze({ code: 'BACKCOMTRADER', ib: 'DOITACSAN', ibUrl: 'https://affs.click/fd5EX' }),
+  vantage: Object.freeze({ code: 'backcomtrader', ib: 'backcomtrader', ibUrl: VANTAGE_LINK }),
 });
 // Forex VPS partner (owner 2026-12-03): HostingViet affiliate link, the primary CTA of the app's Thuê VPS page
 // (src/pages/app/vps.mjs). Change it here only; it is not a broker, so it stays out of PARTNER_GO.

@@ -28,7 +28,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { brandText, PARTNER_GO, BRAND } from '../../config/brand.mjs';
+import { brandText, PARTNER_GO, PARTNER_CODES, BRAND } from '../../config/brand.mjs';
 import { kindSupported } from '../../config/brokers.mjs';
 
 const CRYPTO_ON = kindSupported('crypto');
@@ -52,12 +52,13 @@ export const both = (fn) => LANGS.map((l) => fn(l));
 export const appUrl = (lang, path = '') => (lang === 'vi' ? '/vi/app' : '/app') + (path === '/' ? '' : path);
 export const VERSION = '3'; // '2' was served with a one-year immutable cache for ~2.5 h on 2026-12-03 (nginx ?v= rule, now ?h=): new URLs
 // Partner links + codes shown in the app (docs/DECISIONS.md "Exness partner codes", docs/PARTNER-CODES.md). Exness = the
-// owner's rebate link and code bc1000. XM and Vantage: pending owner, so the official site (src/config/brand.mjs PARTNER_GO)
-// and the current codes stay until the owner sends ours. The client reads them from #ap-boot (boot.partners).
+// owner's rebate link and code bc1000; Vantage = the owner's link, code backcomtrader; XM = code BACKCOMTRADER, but the XM
+// client link is still pending owner, so XM opens the official site (src/config/brand.mjs PARTNER_GO). The client reads
+// them from #ap-boot (boot.partners).
 export const PARTNERS = Object.freeze({
   exness: { name: 'Exness', href: PARTNER_GO.exness.href, code: BRAND.referralCode, pending: false },
-  xm: { name: 'XM', href: PARTNER_GO.xm.href, code: 'BCGLOBAL', pending: true },
-  vantage: { name: 'Vantage', href: PARTNER_GO.vantage.href, code: 'supervip', pending: true },
+  xm: { name: 'XM', href: PARTNER_GO.xm.href, code: PARTNER_CODES.xm.code, pending: true },
+  vantage: { name: 'Vantage', href: PARTNER_GO.vantage.href, code: PARTNER_CODES.vantage.code, pending: false },
 });
 
 // ---------------------------------------------------------------------------------------------------------------------

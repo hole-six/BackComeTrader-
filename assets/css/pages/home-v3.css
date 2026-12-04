@@ -245,7 +245,7 @@ html[data-theme=light] .h3-tl__n { -webkit-text-stroke-color: var(--gold-700); }
 .h3-plan__k { font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--color-ink-dim); }
 .h3-plan__v { margin-top: 8px; font-family: var(--font-num); font-feature-settings: var(--num-features); font-size: 48px; line-height: 1; letter-spacing: -.04em; font-weight: 600; color: var(--color-ink); }
 .h3-plan.is-featured .h3-plan__v { color: var(--color-accent); }
-.h3-plan__v span { margin-left: 4px; font-size: 16px; letter-spacing: 0; font-weight: 500; color: var(--color-ink-4); }
+.h3-plan__v span { margin-left: 4px; font-size: 16px; letter-spacing: 0; font-weight: 500; color: var(--color-ink-4); text-wrap: balance; }
 .h3-plan__tier { margin-top: 6px; font-size: 13px; color: var(--color-ink-4); }
 .h3-plan__rows { display: grid; }
 .h3-plan__rows > div { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; border-top: 1px solid var(--color-hairline); padding-block: 11px; }
@@ -328,7 +328,7 @@ html[data-theme=light] .h3-duel__side.is-good { background: radial-gradient(110%
 .h3-duel__k { font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--color-ink-dim); }
 .h3 .h3-duel__amt { margin-top: 8px; display: flex; align-items: baseline; gap: 6px; font-family: var(--font-num); font-feature-settings: var(--num-features); font-size: clamp(2.75rem, 1.8rem + 3vw, 4rem); line-height: 1; letter-spacing: -.05em; font-weight: 600; color: var(--color-ink-3); }
 .h3 .is-good .h3-duel__amt { font-size: clamp(3.25rem, 2rem + 4vw, 5.25rem); color: var(--color-accent); }
-.h3 .h3-duel__amt .cmp-sum__per { font-size: 18px; letter-spacing: 0; font-weight: 500; color: var(--color-ink-4); }
+.h3 .h3-duel__amt .cmp-sum__per { font-size: 18px; letter-spacing: 0; font-weight: 500; color: var(--color-ink-4); text-wrap: balance; }
 .h3 .h3-duel .cmp-sum__s { margin-top: 8px; font-size: 14px; color: var(--color-ink-3); }
 .h3 .h3-duel .cmp-sum__s.is-down { color: var(--color-down); }
 .h3-duel__meter { position: relative; height: 44px; overflow: hidden; border-radius: 999px; border: 1px solid var(--color-hairline); background: var(--color-well); }
@@ -548,7 +548,11 @@ html[data-theme=light] .h3-final__img, html[data-theme=light] .h3-final__coin { 
 .h3-spot__text { font-size: clamp(1.5rem, 1rem + 1.5vw, 2.2rem); }
 
 /* owner slogan tagline under the hero h1 (2026-12-02) */
-.h3-tag { margin: 14px auto 0; font-size: clamp(13px, 1.4vw, 16px); font-weight: 600; letter-spacing: .04em; color: var(--color-ink-3); text-transform: none; }
+.h3-tag { margin: 14px auto 0; font-size: clamp(13px, 1.4vw, 16px); font-weight: 600; letter-spacing: .04em; color: var(--color-ink-3); text-transform: none; text-wrap: balance; }
+/* owner hero 2026-12-04: partner-code note + the gold promise line */
+.h3-note { margin: 6px auto 0; max-width: 60ch; font-size: 13px; line-height: 1.5; font-weight: 500; color: var(--color-ink-4); text-wrap: balance; }
+.h3-promise { margin: 16px auto 0; max-width: 100%; padding: 9px 18px; border-radius: 999px; font-size: clamp(15px, .9rem + .45vw, 18px); line-height: 1.45; font-weight: 700; letter-spacing: -.005em; color: var(--color-accent); background: var(--color-accent-wash); border: 1px solid color-mix(in srgb, var(--color-accent) 38%, transparent); box-shadow: 0 0 24px -8px var(--color-accent-glow, transparent); text-wrap: balance; }
+@media (max-width: 639.98px) { .h3-note { font-size: 12px; } .h3-promise { margin-top: 12px; padding: 8px 14px; border-radius: 16px; } }
 
 /* lot slider: the gold fill ends under the thumb centre (WebKit). The thumb (22 px) travels 100% - 22px, so the fill is
    11px + (100% - 22px) x fraction; home-v3.js keeps --pn (0..1) in step with --p. Firefox draws ::-moz-range-progress. */

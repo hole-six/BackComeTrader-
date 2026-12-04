@@ -19,7 +19,8 @@ const kick = (n, t) => `<p class="v3-kicker"><span class="v3-kicker__n num">${St
 const T = {
   vi: {
     chips: ['Trả hoàn phí hằng ngày', 'Đối tác IB chính thức'],
-    h1a: 'Hiểu Giao Dịch.', h1b: 'Rõ Chi Phí.', tag: 'Kiến thức trading / Backcom minh bạch', // owner slogan 2026-12-02
+    h1a: 'Backcom Tự Động', h1b: 'Cho Trader Việt', tag: 'Hoàn đến 100% hoa hồng IB / Công cụ và kiến thức miễn phí', // owner hero 2026-12-04
+    note: '(Áp dụng khi giao dịch qua mã đối tác của BackComTrader.vn)', promise: 'Bạn tập trung giao dịch, việc hoàn phí để chúng tôi lo.',
     lead: 'Xem mức hoàn phí Forex tại Exness, XM và Vantage. BackComTrader chia lại hoa hồng IB trên các giao dịch đủ điều kiện theo từng loại tài khoản.',
     term: { sub: 'Exness · XM · Vantage — cùng một khối lượng, ba mức hoàn', acct: 'Loại tài khoản', code: 'Mã đối tác', month: 'Hoàn mỗi tháng', year: 'Mỗi năm', presets: 'Chọn nhanh số lot', pick: 'Chọn', foot: 'Mức hoàn tính trên vàng (XAUUSD), theo bảng hoàn của từng sàn. Số thực tế tùy cặp tiền và loại tài khoản.', ofIb: 'hoa hồng IB' },
     ticker: 'Mức hoàn hiện tại', turbo: 'Exness Turbo: +5% hoa hồng lệnh ≤ 5 phút',
@@ -44,7 +45,8 @@ const T = {
   },
   en: {
     chips: ['Rebates paid daily', 'Official IB partner'],
-    h1a: 'Understand Your Trades.', h1b: 'Know Your Costs.', tag: 'Trading knowledge / Transparent rebates', // owner slogan 2026-12-02
+    h1a: 'Automatic Backcom', h1b: 'For Vietnamese Traders', tag: 'Up to 100% of the IB commission back / Free tools and knowledge', // owner hero 2026-12-04
+    note: '(Applies when you trade through BackComTrader.vn partner codes)', promise: 'You focus on trading, we take care of your rebates.',
     lead: 'See Forex rebate rates for Exness, XM and Vantage. BackComTrader shares IB commission on eligible trades, with rates that vary by account type.',
     term: { sub: 'Exness · XM · Vantage — one volume, three rebates', acct: 'Account type', code: 'Partner code', month: 'Rebate / month', year: 'Per year', presets: 'Quick lot presets', pick: 'Select', foot: 'Rebates are quoted on gold (XAUUSD) from each broker’s rebate table. Actual amount depends on symbol and account type.', ofIb: 'of IB commission' },
     ticker: 'Current rebates', turbo: 'Exness Turbo: +5% on trades ≤ 5 min',
@@ -440,7 +442,7 @@ function hero(ctx, d, lang, list) {
       <ul class="h3-chips">
         ${t.chips.map((c) => `<li class="v3-chip v3-chip--glass"><span class="v3-chip__dot" aria-hidden="true"></span>${esc(c)}</li>`).join('')}
       </ul>
-      <h1 class="h3-h1"><span class="v3-gold">${esc(t.h1a)}</span> <span class="h3-h1__b">${esc(t.h1b)}</span></h1>${t.tag ? `<p class="h3-tag">${esc(t.tag)}</p>` : ''}
+      <h1 class="h3-h1"><span class="v3-gold">${esc(t.h1a)}</span> <span class="h3-h1__b">${esc(t.h1b)}</span></h1>${t.tag ? `<p class="h3-tag">${esc(t.tag)}</p>` : ''}${t.note ? `<p class="h3-note">${esc(t.note)}</p>` : ''}${t.promise ? `<p class="h3-promise">${esc(t.promise)}</p>` : ''}
       <p class="h3-lead">${esc(t.lead)}</p>
       <div class="hm-ctas h3-ctas" data-md-skip>${h.ctas.map(cta).join('')}</div>
     </div>

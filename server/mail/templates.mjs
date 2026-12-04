@@ -424,6 +424,9 @@ export const CATEGORY_LABEL = {
 
 export const EXNESS_LINK = 'https://one.toexness.com/a/bc1000';
 export const EXNESS_CODE = 'bc1000';
+// XM / Vantage codes (owner 2026-12-04, docs/PARTNER-CODES.md); their links are the site's /{lang}/go/<broker> 302s.
+export const XM_CODE = 'BACKCOMTRADER';
+export const VANTAGE_CODE = 'backcomtrader';
 const appUrl = (L, o, path) => `${o}${L === 'vi' ? '/vi/app' : '/app'}${path}`;
 const goUrl = (L, o, broker) => `${o}/${L}/go/${broker}`;
 export const fill = (s, d = {}) => String(s ?? '').replace(/\{(\w+)\}/g, (m, k) => (d[k] != null && d[k] !== '' ? String(d[k]) : m));
@@ -596,13 +599,13 @@ const MORE = {
     const c = copy('onboarding_3', L, d);
     return L === 'vi' ? {
       subject: c.subject, title: 'Liên kết tài khoản sàn đang có', preheader: 'Chuyển về mã đối tác BackComTrader rồi liên kết trong app.', paras: [c.intro],
-      list: [`Exness: trong khu vực cá nhân, mở một tài khoản giao dịch mới qua link đối tác BackComTrader (mã ${EXNESS_CODE}), hoặc nhắn hỗ trợ Exness đề nghị chuyển đối tác sang mã ${EXNESS_CODE}.`, 'XM / Vantage: đăng ký tài khoản mới qua link BackComTrader bên dưới (mỗi sàn cho phép nhiều tài khoản).', 'Vào ứng dụng BackComTrader → Tài khoản sàn → thêm số tài khoản. Nếu chưa đúng mã đối tác, chúng tôi sẽ báo và hướng dẫn bạn sửa.'],
+      list: [`Exness: trong khu vực cá nhân, mở một tài khoản giao dịch mới qua link đối tác BackComTrader (mã ${EXNESS_CODE}), hoặc nhắn hỗ trợ Exness đề nghị chuyển đối tác sang mã ${EXNESS_CODE}.`, `XM / Vantage: đăng ký tài khoản mới qua link BackComTrader bên dưới (mỗi sàn cho phép nhiều tài khoản); mã đối tác XM ${XM_CODE}, Vantage ${VANTAGE_CODE}.`, 'Vào ứng dụng BackComTrader → Tài khoản sàn → thêm số tài khoản. Nếu chưa đúng mã đối tác, chúng tôi sẽ báo và hướng dẫn bạn sửa.'],
       links: [['Link đối tác Exness', EXNESS_LINK], ['Link XM', goUrl(L, d._o, 'xm')], ['Link Vantage', goUrl(L, d._o, 'vantage')]],
       after: ['Không chắc tài khoản của mình đã đúng đối tác chưa? Gửi số tài khoản qua Zalo hoặc Telegram, chúng tôi kiểm tra giúp.'],
       button: { label: 'Liên kết tài khoản', url: appUrl(L, d._o, '/accounts') },
     } : {
       subject: c.subject, title: 'Link the account you already have', preheader: 'Move it under the BackComTrader partner code, then link it.', paras: [c.intro],
-      list: [`Exness: in your personal area open a new trading account through the BackComTrader partner link (code ${EXNESS_CODE}), or ask Exness support to move your partner to ${EXNESS_CODE}.`, 'XM / Vantage: register a new account through the BackComTrader link below (each broker allows several accounts).', 'In the BackComTrader app go to Broker accounts and add the account number. If the partner code is wrong we will tell you how to fix it.'],
+      list: [`Exness: in your personal area open a new trading account through the BackComTrader partner link (code ${EXNESS_CODE}), or ask Exness support to move your partner to ${EXNESS_CODE}.`, `XM / Vantage: register a new account through the BackComTrader link below (each broker allows several accounts); partner code XM ${XM_CODE}, Vantage ${VANTAGE_CODE}.`, 'In the BackComTrader app go to Broker accounts and add the account number. If the partner code is wrong we will tell you how to fix it.'],
       links: [['Exness partner link', EXNESS_LINK], ['XM link', goUrl(L, d._o, 'xm')], ['Vantage link', goUrl(L, d._o, 'vantage')]],
       after: ['Not sure your account is under the right partner? Send us the account number on Zalo or Telegram and we will check.'],
       button: { label: 'Link an account', url: appUrl(L, d._o, '/accounts') },

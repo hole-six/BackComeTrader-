@@ -8,7 +8,7 @@
 // link or code: those were the old site's partner accounts, and "NO backcom.io anywhere" bans its redirector links.
 // Partner links of supported brokers never point at the old redirector: go.backcom.io/<broker> becomes the site's own
 // target for that broker (src/config/brand.mjs PARTNER_GO; Exness = https://one.toexness.com/a/bc1000, code bc1000;
-// XM and Vantage keep their current codes and the site's current links until the owner sends ours, docs/PARTNER-CODES.md).
+// Vantage = the owner's link, code backcomtrader; XM = code BACKCOMTRADER, xm.com until the owner sends the XM client link).
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -18,7 +18,7 @@ import { SUPPORTED } from '../../lib/supported.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..', '..', '..');
 const src = process.argv[2] || join(root, 'src', 'data', 'brokers.json');
-const { PARTNER_GO, BRAND } = await import(pathToFileURL(join(root, 'src', 'config', 'brand.mjs')).href);
+const { PARTNER_GO, PARTNER_CODES } = await import(pathToFileURL(join(root, 'src', 'config', 'brand.mjs')).href);
 const data = JSON.parse(readFileSync(src, 'utf8'));
 
 const LEGACY = /backcom\.io/i;
@@ -30,9 +30,9 @@ function partnerLink(slug, url) {
   return url;
 }
 
-// IB partner recruitment ("Mã tuyển đối tác IB", docs/DECISIONS.md "Exness partner codes"): only Exness has one so far.
-const IB_CODE = BRAND.partnerCodes?.exnessIb;
-const IB = IB_CODE ? { exness: { code: IB_CODE, url: `https://one.toexness.com/a/${IB_CODE}` } } : {};
+// IB partner recruitment ("Mã tuyển đối tác IB", owner 2026-12-04): Exness doitacsan, XM DOITACSAN (affs.click/fd5EX),
+// Vantage backcomtrader (the same link as clients). src/config/brand.mjs PARTNER_CODES.
+const IB = Object.fromEntries(Object.entries(PARTNER_CODES || {}).filter(([, c]) => c.ib && c.ibUrl).map(([k, c]) => [k, { code: c.ib, url: c.ibUrl }]));
 const pct = (v) => { const s = String(v ?? ''); const n = Number(s.replace(/[^\d.]/g, '')); return s.includes('%') && Number.isFinite(n) ? n : null; };
 /** "Standard · 40% spread" with label "Standard" -> "40% spread" */
 const noteOf = (tier, label) => (tier && label && tier.startsWith(label) ? tier.slice(label.length).replace(/^\s*[·—-]\s*/, '').trim() : '');

@@ -40,7 +40,7 @@ import { registerHubRoutes } from './routes/hub.mjs';
 import { registerHubReplayRoutes } from './routes/hub-replay.mjs';
 import { registerHubListRoutes } from './routes/hub-lists.mjs';
 import { createHubData } from './lib/hubdata/index.mjs';
-import { seedExchanges, hideUnsupported, seedDisplay } from './lib/seed.mjs';
+import { seedExchanges, hideUnsupported, seedDisplay, applyOwnerPartnerCodes } from './lib/seed.mjs';
 import { createVenues } from './lib/supported.mjs';
 import { Money } from './services/money.mjs';
 import { Affiliate } from './services/affiliate.mjs';
@@ -152,6 +152,7 @@ export function createApp({ config, mailTransport = null, now = Date.now, fetchI
   seedExchanges(db, { now, venues: app.venues });
   hideUnsupported(db, { now, venues: app.venues });
   seedDisplay(db, { now }); // broker display fields (migration 0004) for rows that have none yet
+  applyOwnerPartnerCodes(db, { now }); // owner XM / Vantage codes 2026-12-04: replaces only the old known values, once
 
   const routes = new Map(); // exact path -> {METHOD: handler}
   const patterns = []; // [{path, re, keys, methods}] for paths with :params (and a trailing *rest)

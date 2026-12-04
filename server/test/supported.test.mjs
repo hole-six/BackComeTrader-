@@ -65,8 +65,8 @@ describe('supported brokers: seed and migration', () => {
     const ex = seed.exchanges.find((e) => e.slug === 'exness');
     assert.equal(ex.ref_code, 'bc1000');
     assert.equal(ex.auto_link, 'https://one.toexness.com/a/bc1000');
-    assert.equal(seed.exchanges.find((e) => e.slug === 'xm').ref_code, 'BCGLOBAL', 'XM code: pending owner, unchanged');
-    assert.equal(seed.exchanges.find((e) => e.slug === 'vantage').ref_code, 'supervip', 'Vantage code: pending owner, unchanged');
+    assert.equal(seed.exchanges.find((e) => e.slug === 'xm').ref_code, 'BACKCOMTRADER', 'XM code (owner 2026-12-04); the client link is still pending owner');
+    assert.equal(seed.exchanges.find((e) => e.slug === 'vantage').ref_code, 'backcomtrader', 'Vantage code (owner 2026-12-04)');
     assert.doesNotMatch(JSON.stringify(seed), /backcom\.io|backcomio/i);
     for (const e of seed.exchanges.filter((x) => x.status !== 'active')) assert.deepEqual([e.ref_code, e.auto_link, e.partner_codes.length], [null, null, 0], e.slug);
   });

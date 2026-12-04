@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02",
+ "generated": "2026-12-04",
  "source": "src/data/brokers.json",
  "supported": [
   "exness",
@@ -106,7 +106,7 @@
    "website": "https://www.xm.com",
    "order_id": 2,
    "rate_pct": 90,
-   "ref_code": "BCGLOBAL",
+   "ref_code": "BACKCOMTRADER",
    "auto_link": "https://www.xm.com/",
    "tutorial_url": null,
    "rules": {
@@ -117,7 +117,7 @@
    },
    "partner_codes": [
     {
-     "code": "BCGLOBAL",
+     "code": "BACKCOMTRADER",
      "link": "https://www.xm.com/",
      "label": "web-en",
      "is_default": true
@@ -128,8 +128,8 @@
     "payout_cadence": "daily",
     "payout_time": "8–9h (UTC+7)",
     "payout_time_en": "01:00–02:00 UTC",
-    "ib_code": null,
-    "ib_url": null,
+    "ib_code": "DOITACSAN",
+    "ib_url": "https://affs.click/fd5EX",
     "account_types": [
      {
       "key": "standard",
@@ -153,13 +153,17 @@
     "highlight": false,
     "aliases": {
      "codes": [
-      "BCGLOBAL"
+      "BACKCOMTRADER"
      ],
      "links": [
       "https://www.xm.com/"
      ],
-     "ib_codes": [],
-     "ib_links": []
+     "ib_codes": [
+      "DOITACSAN"
+     ],
+     "ib_links": [
+      "https://affs.click/fd5EX"
+     ]
     }
    }
   },
@@ -173,8 +177,8 @@
    "website": "https://www.vantagemarkets.com",
    "order_id": 3,
    "rate_pct": 100,
-   "ref_code": "supervip",
-   "auto_link": "https://www.vantagemarkets.com/",
+   "ref_code": "backcomtrader",
+   "auto_link": "https://www.vantagemarkets.com/vi/?affid=MzIzNjAxODY=&invitecode=backcomtrader",
    "tutorial_url": null,
    "rules": {
     "kind": "forex",
@@ -184,8 +188,8 @@
    },
    "partner_codes": [
     {
-     "code": "supervip",
-     "link": "https://www.vantagemarkets.com/",
+     "code": "backcomtrader",
+     "link": "https://www.vantagemarkets.com/vi/?affid=MzIzNjAxODY=&invitecode=backcomtrader",
      "label": "web-en",
      "is_default": true
     }
@@ -195,8 +199,8 @@
     "payout_cadence": "daily",
     "payout_time": "9–11h (UTC+7)",
     "payout_time_en": "02:00–04:00 UTC",
-    "ib_code": null,
-    "ib_url": null,
+    "ib_code": "backcomtrader",
+    "ib_url": "https://www.vantagemarkets.com/vi/?affid=MzIzNjAxODY=&invitecode=backcomtrader",
     "account_types": [
      {
       "key": "supervip",
@@ -238,13 +242,17 @@
     "highlight": false,
     "aliases": {
      "codes": [
-      "supervip"
+      "backcomtrader"
      ],
      "links": [
-      "https://www.vantagemarkets.com/"
+      "https://www.vantagemarkets.com/vi/?affid=MzIzNjAxODY=&invitecode=backcomtrader"
      ],
-     "ib_codes": [],
-     "ib_links": []
+     "ib_codes": [
+      "backcomtrader"
+     ],
+     "ib_links": [
+      "https://www.vantagemarkets.com/vi/?affid=MzIzNjAxODY=&invitecode=backcomtrader"
+     ]
     }
    }
   },

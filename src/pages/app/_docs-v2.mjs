@@ -14,7 +14,7 @@ export const SECTIONS = {
         { t: 'h', x: 'Five Steps' },
         { t: 'steps', start: 1, items: [
           { h: 'Create your account and verify your email', x: 'Sign up with email or Google, then enter the 6-digit code we send you. Withdrawals and security alerts need a verified email.' },
-          { h: 'Open your broker account through BackComTrader', x: 'Pick Exness, XM or Vantage in [Connect a broker](/dashboard/exchanges/connect?type=forex). For a new account use **Open account** and the partner code shown there (Exness: **bc1000**). Already have an Exness account? Follow the change-partner steps on the same page.' },
+          { h: 'Open your broker account through BackComTrader', x: 'Pick Exness, XM or Vantage in [Connect a broker](/dashboard/exchanges/connect?type=forex). For a new account use **Open account** and the partner code shown there (Exness: **bc1000**, XM: **BACKCOMTRADER**, Vantage: **backcomtrader**). Already have an Exness account? Follow the change-partner steps on the same page.' },
           { h: 'Connect the account', x: 'Enter the email you use with the broker (XM: your MT4/MT5 account number and email). Exness and Vantage send a 6-digit code to confirm the account is yours; the connection then shows **Pending** until it is matched.' },
           { h: 'Trade as usual', x: 'Rebates are counted per lot on every trade. Follow them in [Broker Rebates](/dashboard/forex-exchanges) and on your dashboard.' },
           { h: 'Withdraw in USDT', x: 'Add a USDT wallet you own (TRC20 or BEP20) in [Withdrawal wallets](/dashboard/settings/wallets), then request a withdrawal on [Withdraw](/dashboard/withdraw).' },
@@ -32,7 +32,7 @@ export const SECTIONS = {
         { t: 'p', x: 'When you open an Exness, XM or Vantage account with BackComTrader’s partner link or code, the broker pays us a commission on every lot you trade. We share that commission back with you as a rebate. Your spreads and commissions with the broker do not change.' },
         { t: 'h', x: 'Which Accounts Earn Rebates' },
         { t: 'list', items: [
-          'Accounts opened through BackComTrader’s partner link or code (Exness: **bc1000**).',
+          'Accounts opened through BackComTrader’s partner link or code (Exness: **bc1000**, XM: **BACKCOMTRADER**, Vantage: **backcomtrader**).',
           'Existing Exness accounts moved to BackComTrader with an Exness change-partner request.',
           'Accounts you have connected in the app, so we can match your trading to you.',
         ] },
@@ -55,7 +55,7 @@ export const SECTIONS = {
         { t: 'h', x: 'Connect In Three Steps' },
         { t: 'steps', start: 1, items: [
           { h: 'Pick the broker', x: 'Open [Connect a broker](/dashboard/exchanges/connect?type=forex) and select Exness, XM or Vantage.' },
-          { h: 'Open or move your account', x: `New account: **Open account** opens the broker’s sign-up page; enter the partner code if asked (Exness: **bc1000**). Existing Exness account: open Exness live chat, ask to **change partner** and paste ${EX_LINK} when the form asks for the partner link.` },
+          { h: 'Open or move your account', x: `New account: **Open account** opens the broker’s sign-up page; enter the partner code if asked (Exness: **bc1000**, XM: **BACKCOMTRADER**, Vantage: **backcomtrader**). Existing Exness account: open Exness live chat, ask to **change partner** and paste ${EX_LINK} when the form asks for the partner link.` },
           { h: 'Confirm it is yours', x: 'Exness and Vantage: enter the email of your broker account and the 6-digit code we send. XM: enter your MT4/MT5 account number and email; it is approved on the spot when it matches.' },
         ] },
         { t: 'note', tone: 'info', x: 'Our XM and Vantage partner links are being updated. Until then the buttons open the brokers’ official sites; contact support if you need help linking an account.' },
@@ -73,7 +73,7 @@ export const SECTIONS = {
         { t: 'h', x: 'Năm Bước' },
         { t: 'steps', start: 1, items: [
           { h: 'Tạo tài khoản và xác minh email', x: 'Đăng ký bằng email hoặc Google, rồi nhập mã 6 số chúng tôi gửi. Rút tiền và cảnh báo bảo mật cần email đã xác minh.' },
-          { h: 'Mở tài khoản sàn qua BackComTrader', x: 'Chọn Exness, XM hoặc Vantage ở [Kết nối sàn](/dashboard/exchanges/connect?type=forex). Tài khoản mới: dùng nút **Mở tài khoản** và mã đối tác hiển thị ở đó (Exness: **bc1000**). Đã có tài khoản Exness? Làm theo các bước đổi đối tác trên cùng trang.' },
+          { h: 'Mở tài khoản sàn qua BackComTrader', x: 'Chọn Exness, XM hoặc Vantage ở [Kết nối sàn](/dashboard/exchanges/connect?type=forex). Tài khoản mới: dùng nút **Mở tài khoản** và mã đối tác hiển thị ở đó (Exness: **bc1000**, XM: **BACKCOMTRADER**, Vantage: **backcomtrader**). Đã có tài khoản Exness? Làm theo các bước đổi đối tác trên cùng trang.' },
           { h: 'Kết nối tài khoản', x: 'Nhập email bạn dùng với sàn (XM: số tài khoản MT4/MT5 và email). Exness và Vantage gửi mã 6 số để xác nhận tài khoản là của bạn; sau đó kết nối hiện **Đang chờ** cho tới khi được đối chiếu.' },
           { h: 'Giao dịch như bình thường', x: 'Hoàn phí được tính theo lot trên mọi lệnh. Theo dõi ở [Hoàn Phí Sàn](/dashboard/forex-exchanges) và trên bảng điều khiển.' },
           { h: 'Rút tiền bằng USDT', x: 'Thêm ví USDT của bạn (TRC20 hoặc BEP20) ở [Ví rút tiền](/dashboard/settings/wallets), rồi tạo lệnh rút ở [Rút Tiền](/dashboard/withdraw).' },
@@ -91,7 +91,7 @@ export const SECTIONS = {
         { t: 'p', x: 'Khi bạn mở tài khoản Exness, XM hoặc Vantage bằng link hoặc mã đối tác của BackComTrader, sàn trả cho chúng tôi hoa hồng trên mỗi lot bạn giao dịch. Chúng tôi chia lại hoa hồng đó cho bạn dưới dạng hoàn phí. Spread và phí giao dịch của bạn với sàn không thay đổi.' },
         { t: 'h', x: 'Tài Khoản Nào Được Hoàn Phí' },
         { t: 'list', items: [
-          'Tài khoản mở qua link hoặc mã đối tác của BackComTrader (Exness: **bc1000**).',
+          'Tài khoản mở qua link hoặc mã đối tác của BackComTrader (Exness: **bc1000**, XM: **BACKCOMTRADER**, Vantage: **backcomtrader**).',
           'Tài khoản Exness có sẵn đã chuyển về BackComTrader bằng yêu cầu đổi đối tác với Exness.',
           'Tài khoản bạn đã kết nối trong ứng dụng để chúng tôi đối chiếu giao dịch.',
         ] },
@@ -114,7 +114,7 @@ export const SECTIONS = {
         { t: 'h', x: 'Kết Nối Trong Ba Bước' },
         { t: 'steps', start: 1, items: [
           { h: 'Chọn sàn', x: 'Mở [Kết nối sàn](/dashboard/exchanges/connect?type=forex) và chọn Exness, XM hoặc Vantage.' },
-          { h: 'Mở hoặc chuyển tài khoản', x: `Tài khoản mới: **Mở tài khoản** mở trang đăng ký của sàn; nhập mã đối tác nếu được hỏi (Exness: **bc1000**). Tài khoản Exness có sẵn: mở live chat Exness, yêu cầu **Đổi đối tác** và dán ${EX_LINK} khi biểu mẫu hỏi link đối tác.` },
+          { h: 'Mở hoặc chuyển tài khoản', x: `Tài khoản mới: **Mở tài khoản** mở trang đăng ký của sàn; nhập mã đối tác nếu được hỏi (Exness: **bc1000**, XM: **BACKCOMTRADER**, Vantage: **backcomtrader**). Tài khoản Exness có sẵn: mở live chat Exness, yêu cầu **Đổi đối tác** và dán ${EX_LINK} khi biểu mẫu hỏi link đối tác.` },
           { h: 'Xác nhận tài khoản của bạn', x: 'Exness và Vantage: nhập email tài khoản sàn và mã 6 số chúng tôi gửi. XM: nhập số tài khoản MT4/MT5 và email; được duyệt ngay khi khớp.' },
         ] },
         { t: 'note', tone: 'info', x: 'Link đối tác XM và Vantage của chúng tôi đang được cập nhật. Trong lúc chờ, các nút mở trang chính thức của sàn; liên hệ hỗ trợ nếu bạn cần giúp liên kết tài khoản.' },

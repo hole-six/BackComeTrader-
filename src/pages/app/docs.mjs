@@ -181,7 +181,7 @@ ${grp('crypto', live.crypto_group)}${grp('forex', live.forex_group)}
 function guidePage(lang, x) {
   const t = T(lang);
   const G = x.kind === 'forex' ? { ...D(lang).exchange_guide, ...D(lang).forex_guide } : D(lang).exchange_guide;
-  // owner partner links + codes (docs/PARTNER-CODES.md; Exness bc1000, XM / Vantage pending owner) override the site data
+  // owner partner links + codes (docs/PARTNER-CODES.md; Exness bc1000, XM BACKCOMTRADER (client link pending owner), Vantage backcomtrader) override the site data
   if (PARTNERS[x.slug]) x = { ...x, code: PARTNERS[x.slug].code };
   const v = { exchange: x.name, code: x.code, total: x.rate.replace('%', ''), label: x.slug === 'hfm' ? 'Wallet ID' : x.slug === 'xm' ? 'Client ID' : '' };
   const idFlow = (x.slug === 'hfm' || x.slug === 'xm') ? D(lang).forex_guide.id_flow : null;

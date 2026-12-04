@@ -56,8 +56,8 @@ const seed = () => { try { localStorage.setItem('bc_disc_v1', String(Date.now())
     await p.waitForTimeout(1200);
     const h1 = await p.$eval('h1', (e) => e.textContent.replace(/\s+/g, ' ').trim());
     const tag = await p.$eval('.h3-tag', (e) => e.textContent.trim()).catch(() => '');
-    const expH = lang === 'vi' ? ['Hiểu Giao Dịch. Rõ Chi Phí.', 'Kiến thức trading / Backcom minh bạch'] : ['Understand Your Trades. Know Your Costs.', 'Trading knowledge / Transparent rebates'];
-    rec(`${lang} home: owner slogan h1 + tagline`, h1 === expH[0] && tag === expH[1], `${h1} | ${tag}`);
+    const expH = lang === 'vi' ? ['Backcom Tự Động Cho Trader Việt', 'Hoàn đến 100% hoa hồng IB / Công cụ và kiến thức miễn phí'] : ['Automatic Backcom For Vietnamese Traders', 'Up to 100% of the IB commission back / Free tools and knowledge'];
+    rec(`${lang} home: owner hero h1 + tagline`, h1 === expH[0] && tag === expH[1], `${h1} | ${tag}`);
     const r = await p.$('[data-calc-range]');
     await r.scrollIntoViewIfNeeded(); await p.waitForTimeout(400);
     const read = () => p.evaluate(() => {

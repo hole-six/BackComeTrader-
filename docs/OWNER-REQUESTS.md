@@ -25,7 +25,13 @@ brokers 73/73, promos 245/245, blog 53/53, chart 173/173, chart hub 77/77.
 - ✅ **Only Exness, XM, Vantage** on the public site (live: home, menus, footer, broker hub, compare, tools, promos, blog widgets, AI hub; 27 hidden routes 404); app + admin aligned (99ef572; login/admin HTML clean)
 - ✅ Exness rebate link **one.toexness.com/a/bc1000**, code **bc1000** (every Exness CTA on the audited pages; /{lang}/go/exness → /a/bc1000)
 - ✅ IB recruitment **one.toexness.com/a/doitacsan**, code **doitacsan** (partner page VI + EN)
-- ⏳ XM and Vantage links/codes: owner to send. Today every XM / Vantage CTA goes through /{lang}/go/xm and /{lang}/go/vantage (no go.backcom.io left, also in the source), which open xm.com / vantagemarkets.com WITHOUT referral. **Owner inputs:** XM partner link + code, Vantage partner link (+ "cao" tier link if different) + code, Vantage IB number. The copy chips still show the old site's codes (XM BCGLOBAL, Vantage supervip/standard) until then (docs/PARTNER-CODES.md)
+- ✅ Owner partner codes 2026-12-04 (docs/PARTNER-CODES.md, src/config/brand.mjs PARTNER_GO + PARTNER_CODES): **Vantage** one link for clients and IB https://www.vantagemarkets.com/vi/?affid=MzIzNjAxODY=&invitecode=backcomtrader, code **backcomtrader** (/{lang}/go/vantage 302, every copy chip, broker page, home, posts, app, mails); old codes supervip / standard / bcglobal and IB 32369361 / 32366813 replaced (IB number now **32360186**, the id inside the affid)
+- ✅ **XM** client code **BACKCOMTRADER** (replaces BCGLOBAL on copy chips and "nhập mã BACKCOMTRADER khi đăng ký"); XM IB partner link **https://affs.click/fd5EX**, code **DOITACSAN** (partner page). Old-site XM link affs.click/5fhln removed from posts
+- ✅ Partner page "Mã tuyển đối tác IB": Exness doitacsan, XM DOITACSAN (affs.click/fd5EX), Vantage backcomtrader (one row per broker, VI + EN)
+- ✅ Live DB (Admin → Exchanges → gold eye, GET /api/public/brokers): XM / Vantage rows moved to the new codes, links and IB fields by the start-up migration applyOwnerPartnerCodes (server/lib/seed.mjs; replaces only the old known values, admin edits are kept)
+- ✅ Real nginx 302s for /{lang}/go/exness, /{lang}/go/vantage, /{lang}/go/xm (repo deploy/nginx-backcomtrader.vn.conf + live VPS config)
+- ⏳ **XM client sign-up link: waiting for owner.** Until then /{lang}/go/xm opens xm.com without a referral and the pages ask users to enter BACKCOMTRADER. Change PARTNER_GO.xm in src/config/brand.mjs + the nginx 302 when it arrives
+- ⏳ Vantage rebate tiers: the site still shows the old two-link rates (Standard — "link Backcom Cao" $18/lot, Standard STP "link thường" $10/lot). With one link now, the owner should confirm which rate the backcomtrader link earns (editable in Admin → Exchanges → gold eye)
 - ⏳ Decide whether the menu "Trở thành đối tác" goes to /partner (current) or straight to the doitacsan link
 
 ## Copy rules
@@ -37,6 +43,7 @@ brokers 73/73, promos 245/245, blog 53/53, chart 173/173, chart hub 77/77.
   - hero without the 10-broker tree; broker picker with 3 brokers + bc1000; new comparison; new 3-steps + tools; REMOVE the app-phone section; new "Vì sao chọn" + ecosystem; new testimonials; new mega menus; new footer
 - ✅ Broker, tools, promos, blog and static templates in v3 (live; parity: home 281/281, brokers 73/73, tools 301/301, blog 53/53, library 111/111)
 - ✅ Owner slogan in the home hero: "Hiểu Giao Dịch." (gold) / "Rõ Chi Phí." + "Kiến thức trading / Backcom minh bạch" (EN "Understand Your Trades." / "Know Your Costs." / "Trading knowledge / Transparent rebates") (live)
+- ✅ Home hero 2026-12-04: "Backcom Tự Động" (gold) / "Cho Trader Việt", "Hoàn đến 100% hoa hồng IB / Công cụ và kiến thức miễn phí", note "(Áp dụng khi giao dịch qua mã đối tác của BackComTrader.vn)" and the gold line "Bạn tập trung giao dịch, việc hoàn phí để chúng tôi lo." (EN "Automatic Backcom" / "For Vietnamese Traders" / "Up to 100% of the IB commission back / Free tools and knowledge" / "(Applies when you trade through BackComTrader.vn partner codes)" / "You focus on trading, we take care of your rebates."); replaces the 2026-12-02 slogan above
 - ✅ Home lot slider works again: dragging updates the lot label, the fill and all 3 cards with the ~700 ms skew/blur count; presets 10/50/100/250/500; the gold fill ends under the thumb (scrub URL_TAIL fix + source links on /{lang}/go) (live)
 - 🔄 User app /app redesigned to perfection, 3 brokers only (app-v2 workflow)
 - 🔄 Admin /admin shows only the 3 brokers, polished (app-v2 backend+admin)
@@ -62,7 +69,7 @@ brokers 73/73, promos 245/245, blog 53/53, chart 173/173, chart hub 77/77.
 - ✅ AI comparison hub + GEO/SEO layer (subdomain name still open)
 
 ## Waiting on owner (raised 2026-12-02)
-- ⏳ XM and Vantage partner links/codes (see "Brokers & partner codes"): they go in PARTNER_GO in src/config/brand.mjs
+- ⏳ XM client sign-up link (see "Brokers & partner codes"); Vantage and the XM codes are done (2026-12-04)
 - ✅ Bot EA (Nam Anh EA) free for partners only (2026-12-03): app page /vi/app/bot-ea (EN /app/bot-ea) with the 2 ways to become a partner (approved Exness/XM/Vantage account linked in the app, or IB via doitacsan + in-app request), live checklist, and for eligible users a gold "Tham gia nhóm Telegram tải Bot EA" button (link from GET /api/user/bot-ea only); admin /admin/bot-ea approves IB requests, lists eligible customers and edits the Telegram link (default t.me/backcomtradervn); /lamboea download buttons now open the app page
 - ⏳ Nam Anh EA download: the bot is downloaded in the partners' Telegram group (link editable at /admin/bot-ea). Optional: an HTTPS build link → NAM_ANH_EA_DOWNLOAD_URL at build time would turn the /lamboea buttons back into direct downloads
 - ⏳ Optional: the owner's Meta Pixel id (GitHub → Actions variable META_PIXEL_ID); without it no pixel loads (the old site's pixel was removed). Own Cloudflare Turnstile key for the account checker (docs/KEYS.md)

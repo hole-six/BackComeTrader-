@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { startApp, linkFrom, ORIGIN } from './helpers.mjs';
 import { loadMigrations, migrate } from '../lib/db.mjs';
-import { SEED_FILE, seedExchanges, seedDisplay } from '../lib/seed.mjs';
+import { SEED_FILE, seedExchanges, seedDisplay, applyOwnerPartnerCodes, VANTAGE_LINK } from '../lib/seed.mjs';
 import { displayFields } from '../lib/broker-display.mjs';
 
 const PW = 'Secret123';
@@ -38,11 +38,48 @@ describe('broker display: seed + migration 0004', () => {
     assert.deepEqual([ex.ib_code, ex.ib_url], ['doitacsan', 'https://one.toexness.com/a/doitacsan']);
     assert.deepEqual(by.xm.display.account_types.filter((t) => t.default).map((t) => [t.name, t.per_lot_usd]), [['Standard / Standard Micro', 18]]);
     assert.equal(by.xm.display.ib_share_pct, 90);
-    assert.equal(by.xm.ref_code, 'BCGLOBAL');
-    assert.equal(by.vantage.ref_code, 'supervip');
+    // owner codes 2026-12-04 (docs/PARTNER-CODES.md)
+    assert.equal(by.xm.ref_code, 'BACKCOMTRADER');
+    assert.deepEqual([by.xm.display.ib_code, by.xm.display.ib_url], ['DOITACSAN', 'https://affs.click/fd5EX']);
+    assert.equal(by.vantage.ref_code, 'backcomtrader');
+    assert.equal(by.vantage.auto_link, VANTAGE_LINK);
+    assert.deepEqual([by.vantage.display.ib_code, by.vantage.display.ib_url], ['backcomtrader', VANTAGE_LINK]);
     assert.deepEqual(by.vantage.display.account_types.filter((t) => t.default).map((t) => [t.key, t.name, t.per_lot_usd]), [['supervip', 'Standard — link Backcom Cao', 18]]);
     for (const s of ['xm', 'vantage']) assert.match(by[s].auto_link, /^https:\/\//, `${s}: the seed links to the broker, not to a site path`);
     for (const e of seed.exchanges.filter((x) => x.status !== 'active')) assert.equal(e.display, null, e.slug);
+  });
+
+  test('owner partner codes 2026-12-04: the live XM / Vantage rows move off the old codes once, admin edits survive', () => {
+    const db = new DatabaseSync(':memory:');
+    migrate(db, loadMigrations());
+    seedExchanges(db, { now: () => 1 });
+    seedDisplay(db, { now: () => 1 });
+    // the live rows as they were before the owner sent the codes
+    const id = (s) => db.prepare('SELECT id FROM exchanges WHERE slug = ?').get(s).id;
+    const old = { xm: ['BCGLOBAL', 'https://www.xm.com/'], vantage: ['supervip', 'https://www.vantagemarkets.com/'] };
+    for (const [s, [code, link]] of Object.entries(old)) {
+      db.prepare(`UPDATE exchanges SET ref_code = ?, auto_link = ?, ib_code = NULL, ib_url = NULL, display_aliases = ? WHERE slug = ?`).run(code, link, JSON.stringify({ codes: [code], links: [link], ib_codes: [], ib_links: [] }), s);
+      db.prepare('DELETE FROM partner_codes WHERE exchange_id = ?').run(id(s));
+      db.prepare(`INSERT INTO partner_codes (exchange_id, code, label, link, is_default, status, created_at, updated_at) VALUES (?,?,?,?,1,'active',1,1)`).run(id(s), code, 'web-en', link);
+    }
+    const exBefore = db.prepare(`SELECT ref_code, auto_link, ib_code, ib_url FROM exchanges WHERE slug = 'exness'`).get();
+    assert.equal(applyOwnerPartnerCodes(db, { now: () => 5 }), 2);
+    const row = (s) => db.prepare('SELECT * FROM exchanges WHERE slug = ?').get(s);
+    const xm = row('xm'); const v = row('vantage');
+    assert.deepEqual([xm.ref_code, xm.auto_link, xm.ib_code, xm.ib_url], ['BACKCOMTRADER', 'https://www.xm.com/', 'DOITACSAN', 'https://affs.click/fd5EX']);
+    assert.deepEqual([v.ref_code, v.auto_link, v.ib_code, v.ib_url], ['backcomtrader', VANTAGE_LINK, 'backcomtrader', VANTAGE_LINK]);
+    assert.deepEqual(JSON.parse(xm.display_aliases).codes, ['BCGLOBAL'], 'the old code is announced so the static pages swap it');
+    assert.deepEqual(JSON.parse(v.display_aliases).codes, ['supervip', 'standard']);
+    assert.deepEqual(JSON.parse(v.display_aliases).links, ['https://www.vantagemarkets.com/']);
+    const codes = (s) => db.prepare('SELECT code, link, is_default, status FROM partner_codes WHERE exchange_id = ? ORDER BY id').all(id(s)).map((c) => ({ ...c }));
+    assert.deepEqual(codes('vantage'), [{ code: 'supervip', link: 'https://www.vantagemarkets.com/', is_default: 0, status: 'active' }, { code: 'backcomtrader', link: VANTAGE_LINK, is_default: 1, status: 'active' }]);
+    assert.deepEqual(codes('xm').filter((c) => c.is_default).map((c) => c.code), ['BACKCOMTRADER']);
+    assert.deepEqual(db.prepare(`SELECT ref_code, auto_link, ib_code, ib_url FROM exchanges WHERE slug = 'exness'`).get(), exBefore, 'Exness is not touched');
+    // idempotent, and a later admin edit is never overwritten
+    assert.equal(applyOwnerPartnerCodes(db, { now: () => 6 }), 0);
+    db.prepare(`UPDATE exchanges SET ref_code = 'vnew', ib_code = NULL WHERE slug = 'vantage'`).run();
+    assert.equal(applyOwnerPartnerCodes(db, { now: () => 7 }), 0);
+    assert.deepEqual([row('vantage').ref_code, row('vantage').ib_code], ['vnew', null]);
   });
 
   test('0004 on an already-seeded live database: the start-up backfill fills the 3 brokers, admin edits survive restarts', () => {
@@ -99,7 +136,7 @@ describe('GET /api/public/brokers + admin display edits', () => {
     assert.deepEqual([ex.name, ex.partner_code, ex.signup_url, ex.per_lot_usd, ex.ib_share_pct, ex.payout_cadence], ['Exness', 'bc1000', 'https://one.toexness.com/a/bc1000', 7.96, 100, 'daily']);
     assert.deepEqual([ex.ib_code, ex.ib_url], ['doitacsan', 'https://one.toexness.com/a/doitacsan']);
     assert.equal(ex.account_types.length, 4);
-    assert.deepEqual([list[1].partner_code, list[1].per_lot_usd, list[2].partner_code, list[2].per_lot_usd], ['BCGLOBAL', 18, 'supervip', 18]);
+    assert.deepEqual([list[1].partner_code, list[1].per_lot_usd, list[2].partner_code, list[2].per_lot_usd], ['BACKCOMTRADER', 18, 'backcomtrader', 18]);
     for (const k of ['id', 'rebate_rules', 'api_config', 'auto_rate', 'display_aliases']) assert.ok(!(k in ex), `no internal field ${k}`);
     // conditional request
     const again = await t.client().get('/api/public/brokers', { headers: { 'If-None-Match': r.headers.get('etag') } });
@@ -177,7 +214,7 @@ describe('GET /api/public/brokers + admin display edits', () => {
 
   test('the catalogue PUT accepts the display fields too and refreshes the public list', async () => {
     const xm = (await admin.get('/api/admin/exchanges/xm')).body.data;
-    assert.equal(xm.display.partner_code, 'BCGLOBAL');
+    assert.equal(xm.display.partner_code, 'BACKCOMTRADER');
     const r = await put(admin, `/api/admin/exchanges/${xm.id}`, { name: 'XM', broker_type: 'forex', ib_share_pct: 80 });
     assert.equal(r.status, 200, JSON.stringify(r.body));
     const pub = (await t.client().get('/api/public/brokers')).body.data.brokers.find((b) => b.slug === 'xm');

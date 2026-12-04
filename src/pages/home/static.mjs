@@ -4,6 +4,7 @@
 import { esc, data, meta, PAGES, img, seoPage, stepsFromHtml, linksFromHtml, brokersFromData, socialsStatic, hiddenVenue, isHiddenHref, isHiddenPath, SOCIAL, SOCIALS } from './_shared.mjs';
 import { consultConfig, consultChannels } from '../../layout/chrome.mjs';
 import { howTo, itemList, financialService } from '../../lib/seo.mjs';
+import { PARTNER_CODES, PARTNER_GO } from '../../config/brand.mjs';
 
 const KEYS = ['about', 'brand', 'contact', 'partner', 'community', 'signup', 'signupOk', 'referral', 'vip', 'copy', 'mediakit', 'cryptocodes'];
 
@@ -282,6 +283,15 @@ function v3Contact(html, lang) {
 }
 
 // ---------------------------------------------------------------- partner
+// IB partner recruitment links + codes, one row per supported broker (owner 2026-12-04, src/config/brand.mjs PARTNER_CODES):
+// Exness doitacsan, XM DOITACSAN (affs.click/fd5EX), Vantage backcomtrader (one link for clients and IB).
+function ibRows(lang) {
+  const vi = lang === 'vi';
+  return Object.entries(PARTNER_CODES).filter(([, c]) => c.ib && c.ibUrl).map(([slug, c]) => {
+    const n = PARTNER_GO[slug]?.name || slug;
+    return `<div class="sv3-ibrow" data-ib-broker="${esc(slug)}"><a href="${esc(c.ibUrl)}" target="_blank" rel="noopener sponsored" data-track="cta_click" data-track-id="partner_hero_${esc(slug)}_ib" class="st-btn-1 bc-press">${vi ? `Đăng Ký Đối Tác IB ${esc(n)}` : `Join As ${slug === 'vantage' ? 'A' : 'An'} ${esc(n)} IB`}</a><button type="button" data-copy="${esc(c.ib)}" aria-label="${vi ? `Sao chép mã đối tác IB ${esc(n)} ${esc(c.ib)}` : `Copy ${esc(n)} IB code ${esc(c.ib)}`}" class="st-btn-1 bc-press">${vi ? 'Mã IB' : 'IB code'}: <strong>${esc(c.ib)}</strong></button></div>`;
+  }).join('');
+}
 function v3Partner(html, lang) {
   const h = take(html, 'section.bc-pt-hero');
   const logos = take(html, 'section.st-sec-10');
@@ -290,7 +300,7 @@ function v3Partner(html, lang) {
   const who = by('pt-who'); const get = by('pt-get'); const how = by('pt-how'); const vs = by('pt-vs'); const form = by('pt-form');
   const faq = take(html, 'section.st-sec-11'); const exch = take(html, 'section.st-sec-7');
   const ctas = kids(inner(take(h, '.bc-pt-cta'))).map((n) => n.outer);
-  const instr = panel(`<div class="sv3-deck"><div class="sv3-deck__art v3-inset">${take(h, '.bc-pt-art')}</div><div class="sv3-deck__side"><div class="sv3-deck__code v3-inset"><p class="v3-kicker">${esc(lab(lang, 'partner', 'code'))}</p><div class="sv3-deck__btns">${ctas.slice(2).join('')}</div></div>${addCls(logos, 'sv3-deck__logos')}</div></div>`, 'sv3-instr__panel');
+  const instr = panel(`<div class="sv3-deck"><div class="sv3-deck__art v3-inset">${take(h, '.bc-pt-art')}</div><div class="sv3-deck__side"><div class="sv3-deck__code v3-inset"><p class="v3-kicker">${esc(lab(lang, 'partner', 'code'))}</p><div class="sv3-deck__btns sv3-deck__btns--ib">${ibRows(lang)}</div></div>${addCls(logos, 'sv3-deck__logos')}</div></div>`, 'sv3-instr__panel');
   const training = `<a class="v3-btn v3-btn--line" href="${lang === 'vi' ? '/vi/app' : '/app'}/partner-training">${lang === 'vi' ? 'Đào tạo đối tác' : 'Partner training'}</a>`;
   const top = hero({ key: 'partner', crumb: take(h, 'nav'), chips: chip(take(h, 'p.st-text-1')), h1: take(h, 'h1'), lead: take(h, 'p.bc-pt-lead'), ctas: ctas.slice(0, 2).join('') + training, after: addCls(take(h, 'ul.bc-pt-proof'), 'sv3-proofchips'), instr, scene: 'bc-spot-handshake', attrs: attrsOf(h) });
   const s1 = sec(head(1, lab(lang, 'partner', 'who'), take(who, 'h2'), leadv(opt(who, 'p.st-text-3'))) + addCls(take(who, 'ul'), 'sv3-b4'), { attrs: attrsOf(who), cls: 'sv3-who' });

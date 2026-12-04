@@ -60,3 +60,46 @@ export function seedDisplay(db, { now = Date.now, file = SEED_FILE } = {}) {
   try { data = JSON.parse(readFileSync(file, 'utf8')); } catch { return 0; }
   return backfillDisplay(db, data, { now });
 }
+
+/**
+ * Owner partner codes 2026-12-04 (docs/PARTNER-CODES.md): XM code BCGLOBAL -> BACKCOMTRADER + IB DOITACSAN
+ * (https://affs.click/fd5EX); Vantage supervip/standard -> backcomtrader, one link for clients and IB. Runs at every start
+ * but only touches a row whose partner code is still one of the OLD values, so it applies once and never overwrites a
+ * later admin edit. The old code / link join display_aliases so the static pages swap them live (broker-live.js); the new
+ * code becomes the default partner_codes row and the old one stays as a non-default row (like an admin display save).
+ */
+export const VANTAGE_LINK = 'https://www.vantagemarkets.com/vi/?affid=MzIzNjAxODY=&invitecode=backcomtrader';
+export const OWNER_PARTNER_UPDATES = Object.freeze([
+  Object.freeze({ slug: 'xm', oldCodes: ['BCGLOBAL'], code: 'BACKCOMTRADER', oldLinks: [], link: null, ib_code: 'DOITACSAN', ib_url: 'https://affs.click/fd5EX' }),
+  Object.freeze({ slug: 'vantage', oldCodes: ['supervip', 'standard'], code: 'backcomtrader',
+    oldLinks: ['https://www.vantagemarkets.com/', 'https://www.vantagemarkets.com', 'https://www.vantagemarkets.com/vi/?affid=MzIzNjkzNjE=&invitecode=standard'],
+    link: VANTAGE_LINK, ib_code: 'backcomtrader', ib_url: VANTAGE_LINK }),
+]);
+export function applyOwnerPartnerCodes(db, { now = Date.now, updates = OWNER_PARTNER_UPDATES } = {}) {
+  let n = 0;
+  tx(db, () => {
+    for (const u of updates) {
+      const ex = db.prepare('SELECT id, ref_code, auto_link, ib_code, ib_url, display_aliases FROM exchanges WHERE slug = ?').get(u.slug);
+      if (!ex || !u.oldCodes.includes(ex.ref_code)) continue;
+      const t = now();
+      const link = u.link && (!ex.auto_link || u.oldLinks.includes(ex.auto_link)) ? u.link : ex.auto_link;
+      const ibCode = ex.ib_code || u.ib_code; const ibUrl = ex.ib_url || u.ib_url;
+      let a = {};
+      try { a = JSON.parse(ex.display_aliases || '{}') || {}; } catch { a = {}; }
+      const list = (k) => (Array.isArray(a[k]) ? a[k].filter((x) => typeof x === 'string' && x) : []);
+      const add = (arr, v) => { if (v && !arr.includes(v)) arr.push(v); while (arr.length > 10) arr.shift(); return arr; };
+      const codes = list('codes'); for (const c of [ex.ref_code, ...u.oldCodes]) add(codes, c);
+      const links = list('links'); if (link !== ex.auto_link) add(links, ex.auto_link);
+      const aliases = { codes, links, ib_codes: list('ib_codes'), ib_links: list('ib_links') };
+      db.prepare('UPDATE exchanges SET ref_code = ?, auto_link = ?, ib_code = ?, ib_url = ?, display_aliases = ?, updated_at = ? WHERE id = ?')
+        .run(u.code, link, ibCode, ibUrl, JSON.stringify(aliases), t, ex.id);
+      db.prepare('UPDATE partner_codes SET is_default = 0, updated_at = ? WHERE exchange_id = ? AND is_default <> 0').run(t, ex.id);
+      const row = db.prepare('SELECT id FROM partner_codes WHERE exchange_id = ? AND code = ?').get(ex.id, u.code);
+      if (row) db.prepare(`UPDATE partner_codes SET is_default = 1, status = 'active', link = ?, updated_at = ? WHERE id = ?`).run(link || null, t, row.id);
+      else db.prepare(`INSERT INTO partner_codes (exchange_id, code, label, link, is_default, status, created_at, updated_at) VALUES (?,?,?,?,1,'active',?,?)`)
+        .run(ex.id, u.code, 'owner-2026-12-04', link || null, t, t);
+      n++;
+    }
+  });
+  return n;
+}

@@ -318,6 +318,11 @@ html[data-theme=light] .sv3 .sv3-cta__stage img { filter: drop-shadow(0 24px 30p
 .sv3 .sv3-deck__btns { display: flex; flex-wrap: wrap; gap: 10px; }
 .sv3 .sv3-deck__btns > * { min-height: 52px; }
 .sv3 .sv3-deck__btns [data-copy] strong { font-family: var(--font-mono); color: var(--color-accent); letter-spacing: .04em; }
+.sv3 .sv3-deck__btns--ib { flex-direction: column; flex-wrap: nowrap; }
+.sv3 .sv3-ibrow { display: flex; flex-wrap: wrap; gap: 10px; }
+.sv3 .sv3-ibrow > * { min-height: 52px; }
+.sv3 .sv3-ibrow > a { flex: 1 1 220px; justify-content: center; }
+.sv3 .sv3-ibrow > button { flex: 0 1 auto; }
 .sv3 .sv3-deck__logos { padding: 0; margin: 0; }
 .sv3 .sv3-deck__logos .st-card-7 { height: 100%; border-radius: var(--v3-r-md); background: var(--color-well); box-shadow: none; background-image: none; }
 .sv3 .sv3-proofchips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin-top: 20px; }

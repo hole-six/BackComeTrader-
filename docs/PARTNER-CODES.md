@@ -1,12 +1,40 @@
 # Partner codes inventory
 
-Spec: docs/DECISIONS.md, "Exness partner codes" (owner, 2026-12-02). Supported brokers: Exness, XM and Vantage only
-(src/config/brokers.mjs).
+Spec: docs/DECISIONS.md, "Exness partner codes" (owner, 2026-12-02) + owner message 2026-12-04 (XM / Vantage). Supported
+brokers: Exness, XM and Vantage only (src/config/brokers.mjs). Single source: src/config/brand.mjs `PARTNER_GO` (the
+/{lang}/go/<broker> targets) + `PARTNER_CODES` (client code, IB code, IB link); live values: the exchanges rows (Admin →
+Exchanges → gold eye, GET /api/public/brokers).
 
-| Use | Link | Code shown to users |
-|---|---|---|
-| Exness rebate signup ("Link backcom full 100% tự động") | https://one.toexness.com/a/bc1000 | **bc1000** |
-| Exness IB partner recruitment ("Mã tuyển đối tác IB") | https://one.toexness.com/a/doitacsan | **doitacsan** |
+| Broker | Use | Link | Code shown to users |
+|---|---|---|---|
+| Exness | client rebate signup ("Link backcom full 100% tự động") | https://one.toexness.com/a/bc1000 | **bc1000** |
+| Exness | IB partner recruitment ("Mã tuyển đối tác IB") | https://one.toexness.com/a/doitacsan | **doitacsan** |
+| Vantage | clients AND IB (one link) | https://www.vantagemarkets.com/vi/?affid=MzIzNjAxODY=&invitecode=backcomtrader | **backcomtrader** |
+| XM | client signup | **TODO: XM client link: waiting for owner** (/{lang}/go/xm → https://www.xm.com/ without referral) | **BACKCOMTRADER** ("nhập mã BACKCOMTRADER khi đăng ký") |
+| XM | IB partner recruitment | https://affs.click/fd5EX | **DOITACSAN** |
+
+/{lang}/go/exness|vantage|xm are real nginx 302s (deploy/nginx-backcomtrader.vn.conf, also on the VPS) with the static
+fallback pages built from PARTNER_GO. The Vantage "move my account under IB" e-mail uses IB **32360186** (the number
+inside the new affid, base64 MzIzNjAxODY=).
+
+## 2026-12-04: XM / Vantage codes (owner)
+
+Replaced in the site sources (src/data/brokers.json broker pages + hub, src/data/{vi,en}/static/home.json, forex.json,
+promos/bonus.json + meta.json + xm-lucky-draw.{vi,en}.html, ~40 posts, src/pages/app/*, server/mail/templates.mjs,
+the app / admin mocks):
+
+- XM `BCGLOBAL` → `BACKCOMTRADER` (copy chips, "mã đối tác", headings). Kept: slugs, heading ids and image file names
+  that contain `bcglobal` (the screenshots still show the old code), and Gate.io's own BCGLOBAL (hidden crypto venue:
+  cryptocodes page, gate-io broker data).
+- XM old-site client link `https://affs.click/5fhln` → /{lang}/go/xm.
+- Vantage `supervip`, `standard` (as a code) and the old-site `bcglobal` chips → `backcomtrader`; Vantage affiliate links
+  (`affid=MzIzNjkzNjE=&invitecode=standard`, `affid=MzIzNjY4MTM=&invitecode=supervip`, `affid=MjMxNDk3Mjk=&invitecode=bcglobal`,
+  `vigco.co/la-com-inv/vi/bcglobal`, `?affid=23149729`) → the owner's link; IB `32369361` / `32366813` → `32360186`.
+  Kept: the internal rebate-tier keys `supervip` / `standard` and the two tier rates ($18 "link Backcom Cao", $10 "link
+  thường"), pending the owner's confirmation of the rate for the single link.
+- Live DB: server/lib/seed.mjs `applyOwnerPartnerCodes()` (every start; only rows still on BCGLOBAL / supervip / standard)
+  sets ref_code, auto_link, ib_code, ib_url, adds the old values to display_aliases (broker-live.js swaps them on any
+  stale static page) and makes the new code the default partner_codes row. server/db/seed/exchanges.json rebuilt.
 
 Old values that this replaces (Exness only):
 
@@ -94,7 +122,7 @@ Not changed on purpose:
   (link code bc1000). Keep accepting the old `backcomio` rows only as history if any were imported. IB-recruitment
   sub-partners come through doitacsan and are not rebate clients.
 
-## Pending owner (XM and Vantage): PENDING OWNER, partner links and codes not received yet
+## History: XM and Vantage before 2026-12-04 (superseded, see the top of this file)
 
 **Status 2026-12-02:** no backcom.io link is left for XM or Vantage. Every XM / Vantage signup CTA goes through our own
 redirect pages **/{lang}/go/xm** and **/{lang}/go/vantage**, which open the official broker sites WITHOUT any referral
