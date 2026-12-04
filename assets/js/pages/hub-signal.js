@@ -1311,7 +1311,7 @@
     const a = A;
     every(() => { positionCountdown(); paintOpen(); }, 1000);
     scheduleBoundary();
-    if (a.server) return;
+    if (a.server) return paintOutlook(a); // VN30F1M: no live cards yet, the macro outlook line still applies
     if (a.daily) return startDailyCards(a);
     // large taker trades: live public trade streams (since page open)
     const venues = a.venues || (a.tradfi ? ['hl'] : ['binance_perp', 'binance_spot', 'bybit', 'okx', 'hl', 'coinbase_spot']);
