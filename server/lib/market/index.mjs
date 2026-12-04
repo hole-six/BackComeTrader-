@@ -10,11 +10,17 @@
 // Daily forex bars follow TradingView's FX day (17:00 New York roll): they are built from Yahoo's hourly bars (served for
 // ~2 years); older days fall back to Yahoo's own daily bars (London-midnight days). Futures / ICE dailies already follow the
 // exchange session (settlement close), stocks use the exchange date.
+// OANDA (lib/market/oanda.mjs, optional): when OANDA_API_TOKEN / OANDA_ACCOUNT_ID are set and the account lists the
+// instrument, FX pairs, the hidden spot metals FX:XAUUSD / FX:XAGUSD and the OA:* CFDs are served from OANDA candles (17:00 New
+// York alignment, also 4h and 1w), with Yahoo as the fallback for FX pairs. Without OANDA the spot metals have no relay bars
+// (the chart draws Hyperliquid candles) and only a live price from Swissquote (lib/market/swissquote.mjs, via MarketStream).
 import { buildCatalog, SYM_RE } from './catalog.mjs';
 import { fxDay, marketLive } from './session.mjs';
+import { instrumentOf, OANDA_ONLY_TFS } from './oanda.mjs';
+import { SQ_INSTRUMENTS } from './swissquote.mjs';
 
 export { SYM_RE };
-export const TFS = { '1m': 60, '5m': 300, '15m': 900, '30m': 1800, '1h': 3600, '1d': 86400 };
+export const TFS = { '1m': 60, '5m': 300, '15m': 900, '30m': 1800, '1h': 3600, '4h': 14400, '1d': 86400, '1w': 604800 };
 const VN_RES = { '1m': '1', '5m': '5', '15m': '15', '30m': '30', '1h': '60', '1d': 'D' };
 const Y_INT = { '1m': '1m', '5m': '5m', '15m': '15m', '30m': '30m', '1h': '60m', '1d': '1d' };
 // Yahoo serves intraday only this far back (seconds): 1m for 30 days in <= 7-day windows, 5-30m for 60 days, 1h for 730 days
@@ -36,8 +42,9 @@ export class Market {
    * @param {Function} [o.fetchImpl]  fetch (tests inject a fake)
    * @param {Function} [o.now]        clock in ms
    */
-  constructor({ db = null, fetchImpl = globalThis.fetch, now = Date.now, log = console, timeoutMs = 8000, catalog = null } = {}) {
+  constructor({ db = null, fetchImpl = globalThis.fetch, now = Date.now, log = console, timeoutMs = 8000, catalog = null, oanda = null } = {}) {
     this.db = db;
+    this.oanda = oanda && oanda.configured ? oanda : null; // lib/market/oanda.mjs Oanda client (optional)
     this.fetchImpl = fetchImpl;
     this.now = now;
     this.log = log;
@@ -57,6 +64,24 @@ export class Market {
   }
 
   symbol(id) { return this.cat.byId.get(id) || null; }
+
+  /** OANDA instrument serving this symbol now (configured, account lists it, token not rejected), else null. */
+  oandaInst(s) {
+    if (!this.oanda || !s) return null;
+    const i = instrumentOf(s.id);
+    return this.oanda.serves(i) ? i : null;
+  }
+  /** Which live feed MarketStream uses for a symbol: 'oanda' | 'sq' (Swissquote) | s.up ('yahoo' | 'vn'). */
+  liveUp(s) { return this.oandaInst(s) ? 'oanda' : SQ_INSTRUMENTS[s.id] ? 'sq' : s.up; }
+  /** 4h / 1w bars exist only for OANDA-served symbols. */
+  tfAllowed(s, tf) { return !OANDA_ONLY_TFS.has(tf) || !!this.oandaInst(s); }
+  /** What the client needs to pick feeds: OANDA on/off and the relay ids it serves, plus the spot-price fallbacks. */
+  sources() {
+    const on = !!(this.oanda && this.oanda.ready);
+    const syms = on ? this.cat.items.filter((s) => this.oandaInst(s)).map((s) => s.id) : [];
+    const extra = on ? this.cat.items.filter((s) => s.src === 'OANDA' && this.oandaInst(s)).map((s) => [s.id, s.name, s.exch, s.cat]) : [];
+    return { oanda: { on, env: on ? this.oanda.env : null, syms, extra }, spot: { src: 'swissquote', syms: Object.keys(SQ_INSTRUMENTS) } };
+  }
 
   /** The catalog payload for the client (rows are [id, name, exchange, category(, extra)]). */
   catalog() {
@@ -153,6 +178,21 @@ export class Market {
     const end = latest ? nowS + 86400 : Math.floor(to);
     const bucket = LIMIT_BUCKETS.find((b) => b >= limit) || 5000;
     if (s.daily && tf !== '1d') return { sym: id, tf, bars: [], note: 'daily_only' };
+    const inst = this.oandaInst(s);
+    if (inst) {
+      const key = `o|${id}|${tf}|${bucket}|${latest ? 'L' : end}`;
+      const ttl = latest ? (tf === '1d' || tf === '1w' ? 60_000 : 10_000) : 6 * 3600_000;
+      const stale = latest && limit >= 100 ? Math.min(300_000, 2 * TFS[tf] * 1000) : 0;
+      try {
+        const all = await this.cached(key, ttl, !latest, async () => ({ bars: await this.oanda.candles(inst, tf, { count: bucket, to: latest ? null : end }) }), stale);
+        return { sym: id, tf, bars: all.bars.filter((b) => b.t < end).slice(-limit), src: 'oanda' };
+      } catch (e) {
+        this.log.warn?.('[market] oanda', id, tf, e.message);
+        if (!s.us || OANDA_ONLY_TFS.has(tf)) throw new UpstreamError(e.message, e.status === 404 ? 404 : 502);
+      } // FX pairs fall back to Yahoo below
+    }
+    if (!s.us) return { sym: id, tf, bars: [], note: 'oanda_unavailable' }; // spot metal / OANDA CFD while OANDA is off
+    if (OANDA_ONLY_TFS.has(tf)) return { sym: id, tf, bars: [], note: 'tf_unavailable' };
     // latest windows: 15 s intraday / 60 s daily, in memory; history pages: 6 h, in memory and on disk
     const key = `b|${id}|${tf}|${bucket}|${latest ? 'L' : end}`;
     const ttl = latest ? (tf === '1d' ? 60_000 : 15_000) : 6 * 3600_000;

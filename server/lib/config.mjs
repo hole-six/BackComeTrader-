@@ -147,6 +147,15 @@ export function buildConfig(vars = {}) {
       apiBase: vars.TELEGRAM_API_BASE || 'https://api.telegram.org',
     },
     turnstile: { siteKey: vars.TURNSTILE_SITE_KEY || '', secret: vars.TURNSTILE_SECRET_KEY || '' },
+    // OANDA v20 chart data feed (server/lib/market/oanda.mjs; written by oanda-setup.mjs). env: practice (fxTrade Practice,
+    // default) | live. price: M (mid candles, default) | BA (bid/ask, averaged). Optional: without it the chart keeps its
+    // public sources.
+    oanda: {
+      token: String(vars.OANDA_API_TOKEN || '').trim(),
+      accountId: String(vars.OANDA_ACCOUNT_ID || '').trim(),
+      env: vars.OANDA_ENV === 'live' ? 'live' : 'practice',
+      price: vars.OANDA_PRICE === 'BA' ? 'BA' : 'M',
+    },
     fbLeadsToken: vars.FB_LEADS_INGEST_TOKEN || '',
     jobs: vars.JOBS ? vars.JOBS !== 'false' : true,
     rateLimitPerMin: Number(vars.API_RATE_LIMIT_PER_MIN || 600),
@@ -159,6 +168,7 @@ export function buildConfig(vars = {}) {
   if (!cfg.uploadDir) cfg.uploadDir = cfg.dbPath === ':memory:' ? '' : join(dirname(cfg.dbPath), 'uploads');
   cfg.google.configured = Boolean(cfg.google.clientId && cfg.google.clientSecret && cfg.google.redirectUri);
   cfg.smtp.configured = Boolean(cfg.smtp.host && cfg.smtp.user && cfg.smtp.pass);
+  cfg.oanda.configured = Boolean(cfg.oanda.token && cfg.oanda.accountId);
   return cfg;
 }
 

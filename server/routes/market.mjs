@@ -1,6 +1,9 @@
 // Public market-data relay for the chart (no session, GET only, no secrets):
 //   GET /api/market/symbols                       catalog rows [id, name, exchange, category(, extra)]
-//   GET /api/market/bars?sym=VN:HPG&tf=5m&limit=1000[&to=<unix s>]   -> {sym, tf, bars:[{t,o,h,l,c,v}], note?}
+//   GET /api/market/sources                       {oanda: {on, env, syms: [ids served by OANDA], extra: [OA:* rows]},
+//                                                  spot: {src: 'swissquote', syms}} — which feed the chart should pick (60 s cache)
+//   GET /api/market/bars?sym=VN:HPG&tf=5m&limit=1000[&to=<unix s>]   -> {sym, tf, bars:[{t,o,h,l,c,v}], note?, src?}
+//       tf: 1m 5m 15m 30m 1h 1d, plus 4h 1w for OANDA-served symbols (lib/market/oanda.mjs)
 //   GET /api/market/quotes?syms=VN:HPG,US:AAPL    -> {<id>: {last, prev, chgPct, t}}
 //   GET /api/market/stream?syms=VN:HPG,FX:EURUSD  -> text/event-stream; each message is a JSON array of ticks
 //       {s, p, t, pc} (lib/market/stream.mjs: server polls only watched symbols, 1-3 s, while their market is open).
@@ -10,6 +13,7 @@
 import { ok, fail, sendJson } from '../lib/http.mjs';
 import { Market, SYM_RE, TFS, UpstreamError } from '../lib/market/index.mjs';
 import { MarketStream } from '../lib/market/stream.mjs';
+import { Oanda } from '../lib/market/oanda.mjs';
 
 const PER_MIN = 240;
 const STREAM_MAX_SYMS = 60;
@@ -17,7 +21,11 @@ const STREAM_PER_IP = 4;
 const STREAM_TOTAL = 400;
 
 export function registerMarketRoutes(route, app) {
-  const market = app.market || (app.market = new Market({ db: app.db, fetchImpl: app.fetchImpl, now: app.now, log: app.log }));
+  // OANDA (optional; OANDA_API_TOKEN + OANDA_ACCOUNT_ID): the token stays here, browsers only talk to /api/market/*
+  const oc = app.config?.oanda;
+  if (!app.oanda && oc?.configured) { app.oanda = new Oanda({ ...oc, fetchImpl: app.fetchImpl, now: app.now, log: app.log }); app.oanda.start(); }
+  const market = app.market || (app.market = new Market({ db: app.db, fetchImpl: app.fetchImpl, now: app.now, log: app.log, oanda: app.oanda }));
+  if (app.oanda && !market.oanda) market.oanda = app.oanda;
   const stream = app.marketStream || (app.marketStream = new MarketStream(market, { now: app.now, log: app.log }));
   const streamsByIp = new Map();
   const sweeper = setInterval(() => market.sweep(), 10 * 60_000);
@@ -40,6 +48,11 @@ export function registerMarketRoutes(route, app) {
     sendJson(ctx.res, 200, { success: true, message: null, data: market.catalog() }, { 'Cache-Control': 'public, max-age=86400' });
   });
 
+  route('GET', '/api/market/sources', (ctx) => {
+    if (limited(ctx)) return;
+    sendJson(ctx.res, 200, { success: true, message: null, data: market.sources() }, { 'Cache-Control': 'public, max-age=60' });
+  });
+
   route('GET', '/api/market/bars', async (ctx) => {
     if (limited(ctx)) return;
     const q = ctx.url.searchParams;
@@ -47,7 +60,7 @@ export function registerMarketRoutes(route, app) {
     const tf = String(q.get('tf') || '');
     if (!SYM_RE.test(sym)) return fail(ctx.res, 400, 'bad_symbol');
     if (!market.symbol(sym)) return fail(ctx.res, 404, 'unknown_symbol');
-    if (!Object.hasOwn(TFS, tf)) return fail(ctx.res, 400, 'bad_timeframe', null, { allowed: Object.keys(TFS) });
+    if (!Object.hasOwn(TFS, tf) || !market.tfAllowed(market.symbol(sym), tf)) return fail(ctx.res, 400, 'bad_timeframe', null, { allowed: Object.keys(TFS).filter((k) => market.tfAllowed(market.symbol(sym), k)) });
     const limit = q.has('limit') ? Number(q.get('limit')) : 500;
     if (!Number.isInteger(limit) || limit < 1 || limit > 5000) return fail(ctx.res, 400, 'bad_limit');
     let to = null;

@@ -26,6 +26,7 @@ Site production: `https://backcomtrader.vn`, VPS `14.225.255.110`. API chạy b�
 | 2 | Gmail App Password | Mọi e-mail: xác minh, quên mật khẩu, lead tư vấn, thông báo | `SMTP_USER`, `SMTP_APP_PASSWORD` | Nên có ngay [v1] | Miễn phí (~500 người nhận/ngày) |
 | 3 | Cloudflare Turnstile | Captcha cho kiểm tra tài khoản, đánh giá sàn, tạo nhóm sync chart | `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Khi các tính năng đó chạy [PLANNED] | Miễn phí |
 | 4 | Telegram bot | Khách liên kết Telegram, lệnh /balance /rebates..., thông báo hoàn phí/rút tiền, cảnh báo admin | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_ADMIN_CHAT_ID` (`TELEGRAM_BOT_USERNAME`, `TELEGRAM_WEBHOOK_SECRET` do lệnh cài đặt tự điền) | Khi muốn dùng bot [v1] | Miễn phí |
+| 4b | OANDA (chart gold/FX) | Giá XAUUSD, XAGUSD, FX (và CFD OANDA) trên /vi/tools/chart khớp mã OANDA:* của TradingView | `OANDA_API_TOKEN`, `OANDA_ACCOUNT_ID`, `OANDA_ENV` (lệnh cài đặt tự điền 2 biến sau) | Tuỳ chọn [v1] | Miễn phí (tài khoản Practice/demo) |
 | 5 | Cổng IB/partner các sàn forex | Đồng bộ/nhập hoa hồng để hoàn phí cho khách | `EXNESS_PARTNER_API_KEY`, `EXNESS_PARTNER_API_SECRET` (các sàn khác: nhập file) | [PLANNED] | Miễn phí |
 | 6 | Affiliate API các sàn crypto | Đồng bộ UID được mời + hoa hồng | `OKX_AFF_*`, `BYBIT_AFF_*`, `BINANCE_AFF_*`, `BITGET_AFF_*`, `BINGX_AFF_*`, `MEXC_AFF_*`, `GATE_AFF_*`, `KUCOIN_AFF_*` | [PLANNED] | Miễn phí |
 | 7 | Phương thức chi trả rút tiền | Chi trả rút tiền cho khách | `PAYOUT_MODE` (+ `PAYOUT_*` nếu tự động) | [PLANNED] | Phí mạng/sàn |
@@ -325,6 +326,60 @@ sinh), `TELEGRAM_ADMIN_CHAT_ID` (một hoặc nhiều id, phẩy ngăn cách). T
 
 ---
 
+## 4b. OANDA (chart gold/FX) [v1, tuỳ chọn]
+
+**Mở khoá:** chart `/vi/tools/chart` lấy giá XAUUSD, XAGUSD, các cặp FX (EURUSD, GBPUSD, USDJPY, AUDUSD, …) và CFD OANDA
+(SPX500, NAS100, US30, DE30, JP225, WTI, Brent nếu tài khoản có) từ OANDA v20: cùng nguồn với mã mặc định `OANDA:XAUUSD`
+trên TradingView, nến ngày chốt 17:00 New York, giá trực tiếp qua một luồng giá OANDA duy nhất trên server. Chú thích nguồn
+trên chart đổi thành **"OANDA · trực tiếp"**. Token chỉ nằm trên server; trình duyệt không bao giờ thấy nó.
+
+Chưa có token thì chart vẫn chạy: XAUUSD/XAGUSD lấy giá trực tiếp từ Swissquote (giá giao ngay, thường lệch < 0,05% so với
+OANDA) và nến lịch sử từ Hyperliquid; FX lấy từ Yahoo/Hyperliquid như trước.
+
+### 4b.1 Lấy token (trên máy của bạn)
+
+1. Mở tài khoản **fxTrade Practice** (demo, miễn phí) tại https://www.oanda.com (Đăng ký → Demo/Practice). Tài khoản live
+   cũng dùng được, nhưng demo là đủ cho dữ liệu giá.
+2. Đăng nhập → **My Account** (hoặc **Tools → API**) → **Manage API Access** → **Generate** (tạo personal access token).
+   Token là một chuỗi dài dạng `xxxxxxxx…-xxxxxxxx…`. Token của Practice chỉ dùng cho Practice, của live chỉ cho live.
+3. **Không** dán token vào chat, e-mail, issue hay file trong repo (xem mục 0). Chỉ dán vào lệnh ở 4b.2.
+
+### 4b.2 Chạy lệnh cài đặt trên server
+
+SSH vào VPS rồi chạy:
+
+```bash
+sudo /opt/node24/bin/node /var/www/backcomtrader/api/oanda-setup.mjs
+```
+
+Lệnh sẽ:
+1. hỏi `OANDA_API_TOKEN` (gõ ẩn, hiện dấu `*`; lần sau nhấn Enter để giữ token cũ);
+2. hỏi môi trường: `practice` (mặc định, tài khoản demo) hoặc `live`;
+3. tự tìm số tài khoản (`GET /v3/accounts`; nếu token thấy nhiều tài khoản thì hỏi chọn, chỉ hiện 4 ký tự cuối);
+4. thử lấy giá XAU_USD rồi in đúng một dòng `ok: account …1234 (practice), XAU_USD bid/ask …/…`;
+5. ghi `OANDA_API_TOKEN`, `OANDA_ACCOUNT_ID`, `OANDA_ENV` vào `/etc/backcomtrader/api.env` (mode 600, các biến khác giữ
+   nguyên) và khởi động lại `backcomtrader-api`.
+
+Token **không bao giờ** được in ra. `--help` xem tuỳ chọn (`--env=practice|live`, `--no-restart`, `--file=…`).
+
+**Biến:** `OANDA_API_TOKEN` (SECRET), `OANDA_ACCOUNT_ID` (tự điền), `OANDA_ENV` (`practice` | `live`). Tuỳ chọn:
+`OANDA_PRICE=BA` (mặc định `M` = giá giữa bid/ask). **Chi phí:** miễn phí.
+
+### 4b.3 Kiểm tra
+
+1. `curl -s https://backcomtrader.vn/api/health` → `"oanda":"configured"`.
+2. `curl -s https://backcomtrader.vn/api/market/sources` → `"on":true` và danh sách mã (FX:XAUUSD, FX:EURUSD, …) trong
+   khoảng 1 phút sau khi khởi động lại.
+3. Mở /vi/tools/chart → XAUUSD: chú thích nguồn là **OANDA · trực tiếp**; so với `OANDA:XAUUSD` trên TradingView.
+4. Lộ token: oanda.com → Manage API Access → **Revoke** → tạo token mới → chạy lại lệnh ở 4b.2.
+5. Gỡ: xoá 3 dòng `OANDA_*` trong `/etc/backcomtrader/api.env` rồi `sudo systemctl restart backcomtrader-api`; chart tự
+   quay lại Swissquote/Hyperliquid/Yahoo.
+
+**Điều khoản:** API OANDA cấp cho chính chủ tài khoản. Hiển thị giá OANDA cho khách truy cập website có thể cần OANDA cho
+phép; đây là quyết định của chủ site (xem docs/DECISIONS.md).
+
+---
+
 ## 5. Cổng IB/partner của các sàn forex [PLANNED]
 
 **Mở khoá:** đối soát hoa hồng IB của từng tài khoản khách để cộng hoàn phí vào ví (nguồn `api_batch` hoặc
@@ -565,6 +620,7 @@ Production: `https://backcomtrader.vn`, VPS `14.225.255.110`. The API runs on it
 | 2 | Gmail App Password | All e-mail: verify, reset, consult leads, notices | `SMTP_USER`, `SMTP_APP_PASSWORD` | Now [v1] | Free (~500 recipients/day) |
 | 3 | Cloudflare Turnstile | Captcha for account checker, broker reviews, chart sync groups | `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | When those ship [PLANNED] | Free |
 | 4 | Telegram bot | Customer Telegram linking, /balance /rebates... commands, rebate/withdrawal notifications, admin alerts | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_ADMIN_CHAT_ID` (`TELEGRAM_BOT_USERNAME`, `TELEGRAM_WEBHOOK_SECRET` filled by the setup command) | When you want the bot [v1] | Free |
+| 4b | OANDA (chart gold/FX) | XAUUSD, XAGUSD, FX (and OANDA CFDs) on /vi/tools/chart priced like TradingView's OANDA:* symbols | `OANDA_API_TOKEN`, `OANDA_ACCOUNT_ID`, `OANDA_ENV` (the last two filled by the setup command) | Optional [v1] | Free (Practice/demo account) |
 | 5 | Forex broker IB portals | Commission sync/import for rebates | `EXNESS_PARTNER_API_KEY`, `EXNESS_PARTNER_API_SECRET` (others: file import) | [PLANNED] | Free |
 | 6 | Crypto affiliate APIs | Invitee UIDs + commissions sync | `OKX_AFF_*`, `BYBIT_AFF_*`, `BINANCE_AFF_*`, `BITGET_AFF_*`, `BINGX_AFF_*`, `MEXC_AFF_*`, `GATE_AFF_*`, `KUCOIN_AFF_*` | [PLANNED] | Free |
 | 7 | Payout method | Paying out withdrawals | `PAYOUT_MODE` (+ `PAYOUT_*` if automatic) | [PLANNED] | Network/exchange fees |
@@ -848,6 +904,60 @@ generated), `TELEGRAM_ADMIN_CHAT_ID` (one or more ids, comma-separated). Local d
 3. Sign in to /app with your account → **Settings → Telegram → Link Telegram** → **Open Telegram** → **Start**. The page
    switches to "Connected" by itself. Type `/balance` in the bot.
 4. Token leaked: BotFather → `/revoke` → pick the bot → re-run 4.4 with the new token.
+
+---
+
+## 4b. OANDA (chart gold/FX) [v1, optional]
+
+**Unlocks:** `/vi/tools/chart` prices XAUUSD, XAGUSD, FX pairs (EURUSD, GBPUSD, USDJPY, AUDUSD, …) and OANDA CFDs (SPX500,
+NAS100, US30, DE30, JP225, WTI, Brent when the account has them) from OANDA v20: the same source as TradingView's default
+`OANDA:XAUUSD`, daily bars rolling at 17:00 New York, live prices from one OANDA price stream on the server. The chart's
+source badge becomes **"OANDA · trực tiếp"**. The token stays on the server; browsers never see it.
+
+Without a token the chart still works: XAUUSD/XAGUSD take their live price from Swissquote (spot, usually < 0.05% from
+OANDA) with Hyperliquid history candles; FX keeps Yahoo/Hyperliquid.
+
+### 4b.1 Get the token (on your own computer)
+
+1. Open an **fxTrade Practice** (demo, free) account at https://www.oanda.com (Sign up → Demo/Practice). A live account
+   works too, but demo is enough for price data.
+2. Sign in → **My Account** (or **Tools → API**) → **Manage API Access** → **Generate** (personal access token). It is a
+   long `xxxxxxxx…-xxxxxxxx…` string. A Practice token works only on Practice, a live token only on live.
+3. **Do not** paste the token into chat, e-mail, issues or any repo file (see section 0). Only into the command in 4b.2.
+
+### 4b.2 Run the setup command on the server
+
+SSH to the VPS and run:
+
+```bash
+sudo /opt/node24/bin/node /var/www/backcomtrader/api/oanda-setup.mjs
+```
+
+It:
+1. asks for `OANDA_API_TOKEN` (hidden input shown as `*`; Enter keeps the current token on later runs);
+2. asks for the environment: `practice` (default, demo account) or `live`;
+3. finds the account id (`GET /v3/accounts`; asks which one when the token sees several, showing the last 4 characters);
+4. test-prices XAU_USD and prints one line `ok: account …1234 (practice), XAU_USD bid/ask …/…`;
+5. writes `OANDA_API_TOKEN`, `OANDA_ACCOUNT_ID`, `OANDA_ENV` to `/etc/backcomtrader/api.env` (mode 600, other keys
+   untouched) and restarts `backcomtrader-api`.
+
+The token is **never** printed. `--help` lists the options (`--env=practice|live`, `--no-restart`, `--file=…`).
+
+**Variables:** `OANDA_API_TOKEN` (SECRET), `OANDA_ACCOUNT_ID` (filled in), `OANDA_ENV` (`practice` | `live`). Optional:
+`OANDA_PRICE=BA` (default `M` = bid/ask mid). **Cost:** free.
+
+### 4b.3 Check
+
+1. `curl -s https://backcomtrader.vn/api/health` → `"oanda":"configured"`.
+2. `curl -s https://backcomtrader.vn/api/market/sources` → `"on":true` and the ids (FX:XAUUSD, FX:EURUSD, …) within
+   about a minute of the restart.
+3. Open /vi/tools/chart → XAUUSD: the source badge reads **OANDA · trực tiếp**; compare with `OANDA:XAUUSD` on TradingView.
+4. Token leaked: oanda.com → Manage API Access → **Revoke** → generate a new one → re-run 4b.2.
+5. Remove: delete the three `OANDA_*` lines from `/etc/backcomtrader/api.env` and `sudo systemctl restart backcomtrader-api`;
+   the chart falls back to Swissquote/Hyperliquid/Yahoo by itself.
+
+**Terms:** OANDA's API terms cover the account holder's own use. Showing OANDA prices to site visitors may need OANDA's
+permission; that is the owner's decision (see docs/DECISIONS.md).
 
 ---
 

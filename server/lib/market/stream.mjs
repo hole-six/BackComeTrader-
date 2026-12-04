@@ -6,16 +6,23 @@
 //          every 2 s — Yahoo's own quotes change every ~2-4 s (FX majors, futures) — doubling to 30 s on errors / 429
 //   vn     VNDirect dchart 1-minute history for the last minutes of each symbol (the bars the chart draws), every
 //          max(2 s, 0.25 s per symbol) with the Market's per-host concurrency cap of 4
+//   sq     Swissquote public bid/ask (lib/market/swissquote.mjs) for the spot metals FX:XAUUSD / FX:XAGUSD while OANDA is off:
+//          one request per symbol every ~1 s, mid of the tightest spread profile
+//   oanda  not polled: ONE shared OANDA pricing stream (lib/market/oanda.mjs OandaPriceStream) for every watched
+//          OANDA-served symbol; its prices are coalesced per symbol and pushed every 250 ms
 // A tick is {s: id, p: last price, t: source time (s), pc: previous session close}; only changed ticks are pushed.
 import { marketLive, fxDay } from './session.mjs';
+import { OandaPriceStream } from './oanda.mjs';
+import { parseSwissquote, swissquoteUrl } from './swissquote.mjs';
 
 const SPARK = 'https://query1.finance.yahoo.com/v7/finance/spark';
-const BASE_MS = { yahoo: 2000, vn: 2000 };
+const BASE_MS = { yahoo: 2000, vn: 2000, sq: 1000 };
+const OANDA_FLUSH_MS = 250;
 const MAX_MS = 30_000;
 
 export class MarketStream {
   /** @param {import('./index.mjs').Market} market */
-  constructor(market, { now = Date.now, log = console, timers = { setTimeout, clearTimeout } } = {}) {
+  constructor(market, { now = Date.now, log = console, timers = { setTimeout, clearTimeout }, oandaOpts = {} } = {}) {
     this.m = market;
     this.now = now;
     this.log = log;
@@ -24,8 +31,50 @@ export class MarketStream {
     this.clients = new Set();
     this.last = new Map(); // id -> tick
     this.pc = new Map(); // id -> {day, pc} previous close cache (FX / VN)
-    this.loops = { yahoo: { t: 0, ms: BASE_MS.yahoo, busy: false }, vn: { t: 0, ms: BASE_MS.vn, busy: false } };
+    this.loops = { yahoo: { t: 0, ms: BASE_MS.yahoo, busy: false }, vn: { t: 0, ms: BASE_MS.vn, busy: false }, sq: { t: 0, ms: BASE_MS.sq, busy: false } };
     this.stats = { polls: 0, errors: 0, pushed: 0 };
+    this.oq = new Map(); // OANDA ticks waiting for the next flush: id -> tick
+    this.oT = 0;
+    const o = market.oanda;
+    if (o) {
+      this.ostream = new OandaPriceStream(o, { onPrice: (m) => this.onOanda(m), log, now, ...oandaOpts });
+      this.offReady = o.onReady(() => { this.syncOanda(); this.kick(); }); // instruments arrived: move symbols off Yahoo / Swissquote
+      this.instIds = new Map(); // OANDA instrument -> watched relay ids
+    }
+  }
+
+  /** (Re)point the shared OANDA pricing stream at the instruments of the watched OANDA-served symbols. */
+  syncOanda() {
+    if (!this.ostream) return;
+    const by = new Map();
+    for (const id of this.watch.keys()) {
+      const inst = this.m.oandaInst(this.m.symbol(id));
+      if (!inst) continue;
+      if (!by.has(inst)) by.set(inst, []);
+      by.get(inst).push(id);
+    }
+    this.instIds = by;
+    this.ostream.setInstruments([...by.keys()]);
+  }
+
+  onOanda(m) {
+    const ids = this.instIds?.get(m.instrument);
+    if (!ids || !m.tradeable) return;
+    const nowS = Math.floor(this.now() / 1000);
+    for (const id of ids) this.oq.set(id, { s: id, p: px(m.mid), t: Math.min(m.t || nowS, nowS), pc: this.pcCached(id, nowS) });
+    if (!this.oT) { this.oT = this.timers.setTimeout(() => { this.oT = 0; const ticks = [...this.oq.values()]; this.oq.clear(); this.publish(ticks); }, OANDA_FLUSH_MS); this.oT.unref?.(); }
+  }
+
+  /** Previous close without waiting: the cached value of today's trading day, refreshed in the background. */
+  pcCached(id, nowS) {
+    const s = this.m.symbol(id);
+    const day = fxDay(nowS);
+    const c = this.pc.get(id);
+    if (!c || c.day !== day) {
+      if (!this.pcBusy) this.pcBusy = new Set();
+      if (!this.pcBusy.has(id)) { this.pcBusy.add(id); this.prevClose(s, nowS).finally(() => this.pcBusy.delete(id)); }
+    }
+    return c ? c.pc : undefined;
   }
 
   /**
@@ -39,13 +88,16 @@ export class MarketStream {
     const snap = [...c.ids].map((id) => this.last.get(id)).filter(Boolean);
     if (snap.length) this.safeSend(c, snap);
     this.kick();
+    this.syncOanda();
     return () => {
       this.clients.delete(c);
       for (const id of c.ids) { const w = this.watch.get(id); if (w) { w.delete(c); if (!w.size) this.watch.delete(id); } }
+      this.syncOanda();
     };
   }
 
   close() {
+    this.ostream?.close(); this.offReady?.(); this.timers.clearTimeout(this.oT); this.oT = 0;
     for (const l of Object.values(this.loops)) { this.timers.clearTimeout(l.t); l.t = 0; }
     for (const c of [...this.clients]) { try { c.end?.(); } catch { /* gone */ } }
     this.clients.clear(); this.watch.clear();
@@ -59,7 +111,7 @@ export class MarketStream {
     const out = [];
     for (const id of this.watch.keys()) {
       const s = this.m.symbol(id);
-      if (!s || s.up !== up || s.daily) continue;
+      if (!s || s.daily || (this.m.liveUp ? this.m.liveUp(s) : s.up) !== up) continue;
       if (marketLive(s.session === 'idx' ? 'fx' : s.session, nowS)) out.push(s);
     }
     return out;
@@ -77,19 +129,22 @@ export class MarketStream {
     const l = this.loops[up];
     if (!this.watch.size) { l.ms = BASE_MS[up]; return; } // nobody watching: stop until the next subscribe
     const syms = this.liveIds(up);
+    const t0 = this.now();
     l.busy = true;
     try {
       if (syms.length) {
-        const ticks = up === 'yahoo' ? await this.pollYahoo(syms) : await this.pollVn(syms);
+        const ticks = up === 'yahoo' ? await this.pollYahoo(syms) : up === 'sq' ? await this.pollSq(syms) : await this.pollVn(syms);
         this.publish(ticks);
       }
-      l.ms = up === 'vn' ? Math.max(BASE_MS.vn, syms.length * 250) : BASE_MS.yahoo;
+      l.ms = up === 'vn' ? Math.max(BASE_MS.vn, syms.length * 250) : BASE_MS[up];
     } catch (e) {
       this.stats.errors++;
       l.ms = Math.min(MAX_MS, l.ms * 2);
       this.log.warn?.(`[market-stream] ${up}: ${e.message}; next poll in ${l.ms / 1000}s`);
     } finally { l.busy = false; }
-    this.schedule(up, syms.length ? l.ms : 10_000); // markets closed: look again in 10 s (cheap: no upstream call)
+    // sq: every ~1 s from the start of the last poll (a Swissquote answer takes ~0.5 s); others: l.ms after it finished
+    const wait = up === 'sq' && l.ms === BASE_MS.sq ? Math.max(250, l.ms - (this.now() - t0)) : l.ms;
+    this.schedule(up, syms.length ? wait : 10_000); // markets closed: look again in 10 s (cheap: no upstream call)
   }
 
   publish(ticks) {
@@ -126,6 +181,22 @@ export class MarketStream {
     return out;
   }
 
+  /** Swissquote spot metals: one bboquotes request per symbol; the tick is the mid of the tightest spread profile. */
+  async pollSq(syms) {
+    const nowS = Math.floor(this.now() / 1000);
+    const res = await Promise.all(syms.map(async (s) => {
+      try {
+        this.stats.polls++;
+        const q = parseSwissquote(await this.m.getJson(swissquoteUrl(s.id) + '?_=' + this.now()));
+        if (!q) throw new Error('no price');
+        return { s: s.id, p: px(q.mid), t: Math.min(q.t || nowS, nowS) };
+      } catch { this.stats.errors++; return null; }
+    }));
+    const ok = res.filter(Boolean);
+    if (syms.length && !ok.length) throw new Error('swissquote: every symbol failed');
+    return ok;
+  }
+
   async pollVn(syms) {
     const nowS = Math.floor(this.now() / 1000);
     const res = await Promise.all(syms.map(async (s) => {
@@ -144,7 +215,7 @@ export class MarketStream {
 
   /** Previous session close from the relay's own daily bars, cached per trading day (FX: 17:00 NY day; VN: ICT date). */
   async prevClose(s, nowS) {
-    const day = s.src === 'FX' ? fxDay(nowS) : Math.floor((nowS + 25200) / 86400) * 86400;
+    const day = s.src === 'FX' || s.src === 'OANDA' ? fxDay(nowS) : Math.floor((nowS + 25200) / 86400) * 86400;
     const c = this.pc.get(s.id);
     if (c && c.day === day) return c.pc;
     try {

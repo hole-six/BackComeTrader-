@@ -289,6 +289,16 @@
   VI event names come from a deterministic dictionary (server/lib/econ-vi.mjs); unknown names stay English. The build no longer bakes
   the old snapshot (src/data/tools/econcal.{vi,en}.json removed); it renders a small fallback (src/data/tools/econcal-fallback.json,
   `node scripts/market/econcal-fallback.mjs`). Contract: src/api/tools.md §1.
+- **Chart gold/FX feed: OANDA v20, Swissquote spot fallback (2026-12-04):** the owner wants XAUUSD, XAGUSD and FX on
+  /vi/tools/chart to match TradingView's default `OANDA:*` symbols. With `OANDA_API_TOKEN` / `OANDA_ACCOUNT_ID` /
+  `OANDA_ENV` set (fxTrade Practice account, `server/oanda-setup.mjs`, docs/KEYS.md §4b) the relay serves OANDA candles
+  (price=M, `alignmentTimezone=America/New_York`, `dailyAlignment=17`) and one shared OANDA pricing stream fanned out over
+  `/api/market/stream`; the token never leaves the server. Without it, XAUUSD/XAGUSD keep Hyperliquid xyz history candles
+  but take their live price from Swissquote's public spot quotes (server-polled ~1 s while watched, mid of the "elite"
+  profile). PAXG/USDT (~0.4% below spot) no longer stands in silently: it is only a last-resort XAUUSD fallback when
+  Hyperliquid fails, shown with the warning chip "PAXG proxy, lệch ~0.4%". **Licensing (owner's decision):** OANDA's API
+  terms cover the account holder's own use; displaying OANDA prices to site visitors may require OANDA's permission. The
+  same caution applies to Swissquote's public quote feed. Turning OANDA off = removing the three keys and restarting.
 
 ## Deferred
 - **Domain and deployment:** the user will buy the domain and set up hosting later. Do not deploy yet.

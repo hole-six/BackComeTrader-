@@ -166,6 +166,7 @@ export function createApp({ config, mailTransport = null, now = Date.now, fetchI
       google: config.google.configured ? 'configured' : 'not_configured',
       mail: mailer.configured ? 'configured' : 'not_configured',
       telegram: telegram.configured ? 'configured' : 'not_configured',
+      oanda: config.oanda?.configured ? 'configured' : 'not_configured',
     },
   }));
   registerAuthRoutes(route, app);
@@ -316,7 +317,8 @@ export function createApp({ config, mailTransport = null, now = Date.now, fetchI
     app.bot?.stopPolling();
     app.jobs?.stop();
     app.hubdata?.stop();
-    app.marketStream?.close(); // ends open /api/market/stream responses so server.close() can finish
+    app.marketStream?.close(); // ends open /api/market/stream responses (and the OANDA pricing stream) so server.close() can finish
+    app.oanda?.stop();
     limiter.close();
     await mailer.stop();
     await new Promise((r) => server.close(() => r()));
