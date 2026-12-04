@@ -1444,6 +1444,34 @@ for (const lang of ['vi', 'en']) {
     s.items = keep(s.items);
     for (const i of s.items) if (i.chips) i.chips = keep(i.chips);
   }
+  const nav = NAV[lang];
+  const rebateIndex = nav.bar.findIndex((item) => item.subs?.some((sub) => sub.key === 'forex'));
+  const rebates = nav.bar[rebateIndex];
+  const forex = rebates?.subs.find((sub) => sub.key === 'forex');
+  if (forex) {
+    const vi = lang === 'vi';
+    const label = vi ? 'Đối tác' : 'Partners';
+    const training = {
+      kind: 'mi', href: vi ? '/vi/app/partner-training' : '/app/partner-training', icon: ICON_ACADEMY,
+      title: vi ? 'Đào tạo đối tác' : 'Partner training',
+      desc: vi ? 'Video hướng dẫn dành cho đối tác đã được duyệt' : 'Video lessons for approved partners',
+    };
+    const join = {
+      kind: 'mi', href: `/${lang}/partner`, title: vi ? 'Trở thành đối tác' : 'Become a partner',
+      desc: vi ? 'Tìm hiểu chương trình hợp tác BackComTrader' : 'Explore the BackComTrader partnership programme',
+    };
+    nav.bar.splice(rebateIndex + 1, 0, {
+      type: 'mega', label,
+      items: [rebates.items.find((item) => item.sub === 'forex'), training, join],
+      subs: [{ ...forex, heading: vi ? 'Sàn đối tác Forex' : 'Forex broker partners' }],
+      feature: { k: label, t: training.title, d: training.desc, href: training.href, img: 'bc-hero-library', go: vi ? 'Mở đào tạo' : 'Open training' },
+    });
+    const drawerIndex = nav.drawer.findIndex((item) => item.label === rebates.label);
+    nav.drawer.splice(drawerIndex + 1, 0, {
+      type: 'mega', label,
+      items: [training, ...forex.links.map(({ label, href }) => ({ title: label, href })), join],
+    });
+  }
   const f = FOOTER[lang];
   f.cols = f.cols.map((c) => ({ ...c, links: keep(c.links) })).filter((c) => c.links.length);
   if (!kindSupported('crypto')) {

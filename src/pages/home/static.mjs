@@ -291,7 +291,8 @@ function v3Partner(html, lang) {
   const faq = take(html, 'section.st-sec-11'); const exch = take(html, 'section.st-sec-7');
   const ctas = kids(inner(take(h, '.bc-pt-cta'))).map((n) => n.outer);
   const instr = panel(`<div class="sv3-deck"><div class="sv3-deck__art v3-inset">${take(h, '.bc-pt-art')}</div><div class="sv3-deck__side"><div class="sv3-deck__code v3-inset"><p class="v3-kicker">${esc(lab(lang, 'partner', 'code'))}</p><div class="sv3-deck__btns">${ctas.slice(2).join('')}</div></div>${addCls(logos, 'sv3-deck__logos')}</div></div>`, 'sv3-instr__panel');
-  const top = hero({ key: 'partner', crumb: take(h, 'nav'), chips: chip(take(h, 'p.st-text-1')), h1: take(h, 'h1'), lead: take(h, 'p.bc-pt-lead'), ctas: ctas.slice(0, 2).join(''), after: addCls(take(h, 'ul.bc-pt-proof'), 'sv3-proofchips'), instr, scene: 'bc-spot-handshake', attrs: attrsOf(h) });
+  const training = `<a class="v3-btn v3-btn--line" href="${lang === 'vi' ? '/vi/app' : '/app'}/partner-training">${lang === 'vi' ? 'Đào tạo đối tác' : 'Partner training'}</a>`;
+  const top = hero({ key: 'partner', crumb: take(h, 'nav'), chips: chip(take(h, 'p.st-text-1')), h1: take(h, 'h1'), lead: take(h, 'p.bc-pt-lead'), ctas: ctas.slice(0, 2).join('') + training, after: addCls(take(h, 'ul.bc-pt-proof'), 'sv3-proofchips'), instr, scene: 'bc-spot-handshake', attrs: attrsOf(h) });
   const s1 = sec(head(1, lab(lang, 'partner', 'who'), take(who, 'h2'), leadv(opt(who, 'p.st-text-3'))) + addCls(take(who, 'ul'), 'sv3-b4'), { attrs: attrsOf(who), cls: 'sv3-who' });
   // 02 spec sheet: the revenue-share card sticky left, the four perks as index rows right
   const gk = kids(inner(take(get, '.st-grid-18'))).map((n) => n.outer);

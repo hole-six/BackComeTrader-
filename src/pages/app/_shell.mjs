@@ -371,10 +371,10 @@ for (const l of LANGS) Object.assign(EXTRA[l], V2[l]);
 const NAVX = {
   en: { 'app:nav_backcom': 'Backcom', 'app:nav_chart': 'Chart', 'app:nav_signal': 'Signal', 'app:nav_botea': 'Bot EA', 'app:nav_ind': 'Indicators',
     'app:nav_blog': 'Blog', 'app:nav_library': 'Library', 'app:nav_guides': 'Guides', 'app:sec_featured': 'Featured', 'app:nav_loading': 'Loading page…',
-    'app:nav_ea_free': 'Free EA', 'app:nav_vps': 'VPS rental', 'app:nav_fund': 'Funded trading' },
+    'app:nav_ea_free': 'Free EA', 'app:nav_vps': 'VPS rental', 'app:nav_fund': 'Funded trading', 'app:nav_partner_training': 'Partner training' },
   vi: { 'app:nav_backcom': 'Backcom', 'app:nav_chart': 'Biểu đồ', 'app:nav_signal': 'Signal', 'app:nav_botea': 'Bot EA', 'app:nav_ind': 'Chỉ báo',
     'app:nav_blog': 'Blog', 'app:nav_library': 'Tài liệu', 'app:nav_guides': 'Hướng dẫn', 'app:sec_featured': 'Nổi bật', 'app:nav_loading': 'Đang tải trang…',
-    'app:nav_ea_free': 'Tặng EA', 'app:nav_vps': 'Thuê VPS', 'app:nav_fund': 'Trade quỹ' },
+    'app:nav_ea_free': 'Tặng EA', 'app:nav_vps': 'Thuê VPS', 'app:nav_fund': 'Trade quỹ', 'app:nav_partner_training': 'Đào tạo đối tác' },
 };
 for (const l of LANGS) Object.assign(EXTRA[l], NAVX[l]);
 // App audit 2026-12-03 (docs/research/rea/app/AUDIT-2026-12-03.md): check-in day boundary from the API, admin tasks list,
@@ -604,6 +604,7 @@ export const NAV_GROUPS = [
   { key: 'overview', label: 'app:sec_overview', items: [
     { key: 'dashboard', label: 'dashboard/navigation:dashboard', href: '/dashboard', icon: 'home' },
     { key: 'rebates', label: 'app:nav_backcom', href: '/rebates/forex', icon: 'rebate', gold: true, match: ['/rebates/forex', '/rebates/connect'] },
+    { key: 'partner-training', label: 'app:nav_partner_training', href: '/partner-training', icon: 'book' },
     { key: 'chart', label: 'app:nav_chart', site: chartHref('?tab=chart'), icon: 'candles', gold: true },
     { key: 'signal', label: 'app:nav_signal', site: chartHref('?tab=signal'), icon: 'signal', gold: true },
     // Bot EA group (owner 2026-12-03): expandable gold row (navGroup) with Tặng EA (the partner-gated free EA page),

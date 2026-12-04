@@ -1,8 +1,9 @@
 // Uploaded files on local disk (UPLOAD_DIR, default <db dir>/uploads), served at /api/storage-file/{path}
 // (the source's /storage/* rewrite). Types are checked by magic bytes, not by the client's Content-Type.
-import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
+import { mkdirSync, writeFileSync, readFileSync, existsSync, createReadStream, unlinkSync } from 'node:fs';
 import { join, normalize, sep } from 'node:path';
 import { createHash, randomBytes } from 'node:crypto';
+import { Readable } from 'node:stream';
 import { HttpError } from './http.mjs';
 
 const SNIFF = [
@@ -48,20 +49,49 @@ export class Storage {
       this.mem.set(rel, data);
     }
     const sha = createHash('sha256').update(data).digest('hex');
-    this.db.prepare('INSERT INTO uploads (path, mime, size, sha256, owner_id, visibility, created_at) VALUES (?,?,?,?,?,?,?)')
-      .run(rel, t.mime, data.length, sha, ownerId, visibility, this.now());
+    try {
+      this.db.prepare('INSERT INTO uploads (path, mime, size, sha256, owner_id, visibility, created_at) VALUES (?,?,?,?,?,?,?)')
+        .run(rel, t.mime, data.length, sha, ownerId, visibility, this.now());
+    } catch (error) {
+      this.removeBytes(rel);
+      throw error;
+    }
     return { path: rel, url: `/api/storage-file/${rel}`, mime: t.mime, size: data.length };
   }
 
-  meta(rel) {
-    return this.db.prepare('SELECT * FROM uploads WHERE path = ?').get(rel) || null;
+  meta(rel, visibility) {
+    return this.db.prepare(visibility
+      ? 'SELECT * FROM uploads WHERE path = ? AND visibility = ?'
+      : "SELECT * FROM uploads WHERE path = ? AND visibility IN ('public', 'private')")
+      .get(...(visibility ? [rel, visibility] : [rel])) || null;
+  }
+
+  diskPath(rel) {
+    if (!this.dir) return null;
+    const root = normalize(this.dir);
+    const abs = normalize(join(root, rel));
+    return abs.startsWith(root.endsWith(sep) ? root : root + sep) ? abs : null;
   }
 
   read(rel) {
     if (!this.dir) return this.mem.get(rel) || null;
-    const root = normalize(this.dir);
-    const abs = normalize(join(root, rel));
-    if (!abs.startsWith(root.endsWith(sep) ? root : root + sep) || !existsSync(abs)) return null;
-    return readFileSync(abs);
+    const path = this.diskPath(rel);
+    return path && existsSync(path) ? readFileSync(path) : null;
+  }
+
+  open(rel, start, end) {
+    if (!this.dir) {
+      const data = this.mem.get(rel);
+      return data ? Readable.from([data.subarray(start, end + 1)]) : null;
+    }
+    const path = this.diskPath(rel);
+    return path && existsSync(path) ? createReadStream(path, { start, end }) : null;
+  }
+
+  removeBytes(rel) {
+    if (!this.dir) return this.mem.delete(rel);
+    const path = this.diskPath(rel);
+    if (!path) return;
+    try { unlinkSync(path); } catch (error) { if (error.code !== 'ENOENT') throw error; }
   }
 }
