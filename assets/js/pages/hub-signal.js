@@ -727,7 +727,7 @@
       bAlerts: 'Thông báo', bTape: 'Big Tape', bRadar: 'Radar perp', bStruct: 'Market Structure', bRisk: '⚠ Tín hiệu tự động, có thể sai — đọc lưu ý trước khi dùng', search: 'Tìm mã, tên…',
       secCoin: 'Perp crypto · phái sinh VN · hàng hoá · chỉ số', secVn: 'Cổ phiếu VN thanh khoản cao (D1/W1)', secSpot: 'Coin spot Binance (D1/W1)', secUs: 'Cổ phiếu Mỹ S&P 500 + ETF (D1/W1)', secSoon: 'Sàn Việt Nam',
       soon: 'Sắp ra mắt.', pending: 'Cần máy chủ dữ liệu thị trường của BackComTrader (chưa bật).', sym: 'Mã', unreal: 'Lãi/lỗ mở', prevR: 'R lệnh trước', prevLongR: 'R lệnh mua trước', label: 'Đa khung',
-      showMore: 'Xem thêm {n} ↓', showLess: 'Thu gọn ↑', star: 'Theo dõi', calc: 'đang tính…',
+      showMore: 'Xem thêm {n} ↓', showLess: 'Thu gọn ↑', loadMore: 'Tải thêm {n} ↓', star: 'Theo dõi', calc: 'đang tính…',
       cf: { 1: 'Cả {n} khung tăng', 2: 'Cả {n} khung giảm', 3: 'Nghiêng về tăng', 4: 'Nghiêng về giảm', 5: 'Cả {n} khung đi ngang', 6: 'Trái chiều', 7: 'Đang chuyển trạng thái', 8: 'Chỉ có 1 khung: {s}', 9: 'Chưa đủ dữ liệu' },
       cfD: { 1: 'Mọi khung đang trong xu hướng tăng.', 2: 'Mọi khung đang trong xu hướng giảm.', 3: 'Xu hướng tăng chiếm ưu thế, không khung nào giảm.', 4: 'Xu hướng giảm chiếm ưu thế, không khung nào tăng.', 5: 'Không khung nào có xu hướng rõ.', 6: 'Có khung tăng và có khung giảm cùng lúc.', 7: 'Khung nhanh chưa theo xu hướng của khung lớn.', 8: 'Khung còn lại chưa đủ lịch sử.', 9: 'Chưa đủ nến để xác định trạng thái.' },
       st: { 1: 'tăng', '-1': 'giảm', 2: 'đi ngang', 0: 'trung tính' },
@@ -752,7 +752,7 @@
       bAlerts: 'Alerts', bTape: 'Big Tape', bRadar: 'Perp radar', bStruct: 'Market Structure', bRisk: '⚠ Automated signals that may be wrong — read the note first', search: 'Search symbol, name…',
       secCoin: 'Crypto perps · VN futures · commodities · indices', secVn: 'Liquid VN stocks (D1/W1)', secSpot: 'Binance spot coins (D1/W1)', secUs: 'US S&P 500 + ETFs (D1/W1)', secSoon: 'Vietnamese exchanges',
       soon: 'Coming soon.', pending: 'Needs the BackComTrader market-data server (not enabled yet).', sym: 'Symbol', unreal: 'Open PnL', prevR: 'Prev. trade R', prevLongR: 'Prev. long R', label: 'Multi-TF',
-      showMore: 'Show {n} more ↓', showLess: 'Collapse ↑', star: 'Watch', calc: 'computing…',
+      showMore: 'Show {n} more ↓', showLess: 'Collapse ↑', loadMore: 'Load {n} more ↓', star: 'Watch', calc: 'computing…',
       cf: { 1: 'All {n} timeframes up', 2: 'All {n} timeframes down', 3: 'Leaning up', 4: 'Leaning down', 5: 'All {n} timeframes sideways', 6: 'Mixed', 7: 'Changing state', 8: 'One timeframe only: {s}', 9: 'Not enough data' },
       cfD: { 1: 'Every timeframe is trending up.', 2: 'Every timeframe is trending down.', 3: 'The up trend dominates and no timeframe is down.', 4: 'The down trend dominates and no timeframe is up.', 5: 'No timeframe has a clear trend.', 6: 'Some timeframes are up while others are down.', 7: 'The fast timeframe has not joined the higher-timeframe trend.', 8: 'The other timeframe has too little history.', 9: 'Not enough candles to classify yet.' },
       st: { 1: 'up', '-1': 'down', 2: 'sideways', 0: 'neutral' },
@@ -830,15 +830,28 @@
     return p;
   }
   // spot coin page: D1 engine (long/flat display on the board), 1H chart from Binance
+  // one row of a big board: the list API's item endpoint (a few KB) instead of the whole file (0.5–2.9 MB); the file is
+  // the fallback when the API is unreachable. -> {engine, u, row} | null (symbol not on the board / data too old)
+  const ITEMS = {};
+  function boardItem(kind, sym, maxAgeMs) {
+    const k = kind + ':' + sym, hit = ITEMS[k];
+    if (hit && Date.now() - hit.at < 600000) return hit.p;
+    const file = () => M.srv('signals/' + kind + '.json', maxAgeMs, 600000).then((f) => (f && f.rows && f.rows[sym] ? { engine: f.engine, u: f.u, row: f.rows[sym] } : null));
+    const p = fetch('/api/hub/list/signal-' + kind + '/item/' + encodeURIComponent(sym), { headers: { accept: 'application/json' } })
+      .then((r) => r.json().catch(() => null).then((j) => (r.ok && j && j.data ? j.data : r.status === 404 && j && j.message === 'unknown_symbol' ? null : file())), file)
+      .then((it) => (it && it.u && Date.now() - it.u > maxAgeMs ? null : it));
+    ITEMS[k] = { at: Date.now(), p }; p.catch(() => { delete ITEMS[k]; });
+    return p;
+  }
   async function loadSpotAsset(a) {
-    const [d1, w1, sp] = await Promise.all([M.binanceKlines(a.base + 'USDT', '1d', 1000), M.binanceKlines(a.base + 'USDT', '1w', 400), M.srv('signals/spot.json', 3 * 3600000, 600000)]);
-    const row = sp && sp.engine === ENGINE_V2 && sp.rows && sp.rows[a.base];
+    const [d1, w1, it] = await Promise.all([M.binanceKlines(a.base + 'USDT', '1d', 1000), M.binanceKlines(a.base + 'USDT', '1w', 400), boardItem('spot', a.base, 3 * 3600000).catch(() => null)]);
+    const row = it && it.engine === ENGINE_V2 && it.row;
     return dailyData(row ? Object.assign({ src: 'server' }, row) : spotState(d1, w1), d1);
   }
   async function loadStockAsset(a) {
     const D = window.BCChartData;
-    const [d1, file] = await Promise.all([D.getBars(a.sym, '1d', { limit: 1000 }), M.srv('signals/' + a.stock + '.json', 4 * 86400000, 600000)]);
-    const row = file && file.engine === ENGINE_V2 && file.rows && file.rows[a.label];
+    const [d1, it] = await Promise.all([D.getBars(a.sym, '1d', { limit: 1000 }), boardItem(a.stock, a.label, 4 * 86400000).catch(() => null)]);
+    const row = it && it.engine === ENGINE_V2 && it.row;
     if (row && row.nm) { STOCK_NAMES[a.stock][a.label] = row.nm; a.name = row.nm; }
     let st = row ? Object.assign({ src: 'server' }, row) : null;
     if (!st) { const w1 = await D.getBars(a.sym, '1w', { limit: 400 }).catch(() => []); st = spotState(d1, w1); }
@@ -1057,6 +1070,16 @@
     later(() => { armed = null; renderWl(); }, 2500);
     if (s !== A.slug) route(s);
   }
+  // VN / US symbols + names for the picker (the board pages only bring what is on screen): one small list per kind
+  const NAMES = {};
+  function loadNames(kind) {
+    if (NAMES[kind]) return NAMES[kind];
+    NAMES[kind] = fetch('/api/hub/list/signal-' + kind + '/names', { headers: { accept: 'application/json' } }).then((r) => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))))
+      .then((j) => { (j.data.rows || []).forEach(([sym, nm]) => { STOCK_NAMES[kind][sym] = nm; }); })
+      .catch(() => M.srv('signals/' + kind + '.json', 4 * 86400000, 600000).then((f) => { if (f && Array.isArray(f.order)) f.order.forEach((sym) => { STOCK_NAMES[kind][sym] = (f.rows[sym] && f.rows[sym].nm) || sym; }); }))
+      .catch(() => { delete NAMES[kind]; });
+    return NAMES[kind];
+  }
   function openPicker(anchor, manage) { let offKey = null;
     closeOverlays(); const D = window.BCChartData; if (D && D.loadUniverse) D.loadUniverse();
     const pk = document.createElement('div'); pk.className = 'sig-picker'; pk.setAttribute('role', 'dialog'); document.body.appendChild(pk);
@@ -1102,6 +1125,7 @@
     function close() { pk.remove(); document.removeEventListener('pointerdown', outside, true); (offKey && offKey()); removeEventListener('resize', re); removeEventListener('scroll', re, true); }
     document.addEventListener('pointerdown', outside, true); offKey = keyOn(key); addEventListener('resize', re); addEventListener('scroll', re, true);
     offs.push(close); paint(); const i0 = pk.querySelector('input'); if (i0 && !ctx.isMobile()) i0.focus();
+    Promise.all([loadNames('vn'), loadNames('us')]).then(() => { if (!pk.isConnected) return; const had = document.activeElement && pk.contains(document.activeElement) && document.activeElement.tagName === 'INPUT'; paint(); if (had) { const i2 = pk.querySelector('input'); i2.focus(); i2.setSelectionRange(i2.value.length, i2.value.length); } });
   }
 
   // ---------- 1H chart ----------
@@ -1425,14 +1449,72 @@
   }
 
   // ================================================================== board
+  // Perp table: the server bundle (11 rows) as before. Spot / VN / US tables (≈ 450 / 1 550 / 2 700 rows): one page of
+  // 50 at a time from the list API (/api/hub/list/signal-<kind>, server/lib/hub-lists.mjs: search, sort and paging on the
+  // server, a few KB per page instead of MBs per file); the next page is prefetched when the browser is idle and loaded
+  // when the table is scrolled to its end ("load more" button too); BCHub.vrows keeps only the visible rows in the DOM.
+  // When the API is unreachable a table falls back to its static file (/data/hub/signals/*.json) and the client-side
+  // sort / search below, as before.
   const SPARK_KEY = 'spark-range-v2';
+  const PAGE = 50, LISTS = ['spot', 'vn', 'us'];
+  const SORT_KEYS = ['sym', 'side', 'price', 'entry', 'stop', 'pnl', 'lastr', 'rd', 'rw', 'label']; // daily tables, by column
+  const PAGES = new Map(); // url -> {at, p}: list pages shared by every render and tab switch (5 min)
+  const idle = (fn) => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 2000 }) : setTimeout(fn, 300));
   let board = null;
+  const VR = {}; // table -> {tbody, rows, wl, v}
+  function getPage(url, signal) {
+    const hit = PAGES.get(url);
+    if (hit && Date.now() - hit.at < 300000) return hit.p;
+    const p = fetch(url, { headers: { accept: 'application/json' }, signal }).then((r) => { if (!r.ok) { const e = new Error('HTTP ' + r.status); e.status = r.status; throw e; } return r.json(); }).then((j) => j.data);
+    PAGES.set(url, { at: Date.now(), p }); p.catch(() => { const h = PAGES.get(url); if (h && h.p === p) PAGES.delete(url); });
+    if (PAGES.size > 200) PAGES.delete(PAGES.keys().next().value);
+    return p;
+  }
+  function listUrl(tb, page) {
+    const sp = new URLSearchParams({ page: String(page), size: String(PAGE), range: board.range });
+    const s = board.sort[tb]; if (s && SORT_KEYS[s.col]) { sp.set('sort', SORT_KEYS[s.col]); sp.set('dir', s.dir === 1 ? 'asc' : 'desc'); }
+    if (board.q) sp.set('q', board.q.slice(0, 64));
+    return '/api/hub/list/signal-' + tb + '?' + sp;
+  }
+  // API row [sym, name, n, price, entry, stop, x, lastR, rd, rw, spark] -> the board's {a, px, st} (st.gx / st.lr stand in
+  // for the signal history the full file carries)
+  function apiRow(tb, c) {
+    const s = c[0], nm = c[1];
+    if (tb !== 'spot') STOCK_NAMES[tb][s] = nm;
+    const a = tb === 'spot' ? spotAsset('s:' + s.toLowerCase()) : { slug: tb[0] + ':' + s.toLowerCase(), label: s, name: nm, cat: tb, chart: (tb === 'vn' ? 'VN:' : 'US:') + s, stock: true };
+    return { a, px: c[3], st: { n: c[2], p: c[3], ne: c[4], ns: c[5], gx: c[6], lr: c[7], rd: c[8], rw: c[9], sp: { [board.range]: c[10] || [] } } };
+  }
+  function resetList(tb) {
+    const L = board.lists[tb]; if (L && L.ac) L.ac.abort();
+    board.lists[tb] = { mode: L ? L.mode : 'api', rows: [], total: null, next: 1, busy: false, ac: null };
+  }
+  async function loadPage(tb) {
+    const L = board && board.lists[tb];
+    if (!L || L.mode !== 'api' || L.busy || (L.total != null && L.rows.length >= L.total)) return;
+    const page = L.next; L.busy = true; L.ac = typeof AbortController === 'function' ? new AbortController() : null;
+    try {
+      const d = await getPage(listUrl(tb, page), L.ac && L.ac.signal);
+      if (!board || board.lists[tb] !== L) return;
+      L.rows = L.rows.concat(d.rows.map((c) => apiRow(tb, c))); L.total = d.total; L.all = d.all; L.next = page + 1; L.busy = false; L.ac = null;
+      paintTable(tb, page > 1 ? d.rows.length : 0);
+      if (L.rows.length < L.total) idle(() => { if (board && board.lists[tb] === L && !L.busy && L.rows.length < L.total) getPage(listUrl(tb, L.next)).catch(() => {}); });
+    } catch (e) {
+      if (!board || board.lists[tb] !== L) return;
+      L.busy = false; L.ac = null;
+      if (e && e.name === 'AbortError') return;
+      if (page === 1 && !L.rows.length) { L.mode = 'file'; if (tb === 'spot') loadSpotBoard(); else loadStockBoard(tb); } else { L.err = true; paintTable(tb); }
+    }
+  }
+  // search / sort / range changed: every API table restarts at page 1 (the old rows stay on screen until it arrives)
+  function requery(only) { LISTS.forEach((tb) => { if (only && only !== tb) return; if (board.lists[tb].mode === 'api') { resetList(tb); loadPage(tb); } else paintTable(tb); }); }
   function renderBoard() {
     A = null; const range = ctx.store.get(SPARK_KEY, '7');
-    board = { range, expand: SS.get('bc_hub_signal_expand', {}), sort: SS.get('bc_hub_signal_sort', {}), q: '', rows: { coin: [], spot: [], vn: [], us: [] } };
+    board = { range, expand: SS.get('bc_hub_signal_expand', {}), sort: SS.get('bc_hub_signal_sort', {}), q: '', rows: { coin: [], spot: [], vn: [], us: [] }, lists: {} };
+    LISTS.forEach(resetList);
     const head = (cols, tb) => `<thead><tr>${cols.map((c, i) => c === 'spark' ? `<th class="sig-th-spark"><select data-range aria-label="range">${[['7', '7D'], ['30', '30D'], ['365', '1Y']].map(([v, l]) => `<option value="${v}"${v === range ? ' selected' : ''}>${l}</option>`).join('')}</select></th>` : `<th data-col="${i}" data-tb="${tb}" class="${i >= 2 && i <= 6 ? 'r' : ''}">${esc(c)}</th>`).join('')}</tr></thead>`;
     const coinCols = [T.sym, T.state, T.price, T.entry, T.stop, T.unreal, T.prevR, '1H', '4H', '1D', T.label, 'spark'];
     const spotCols = [T.sym, T.state, T.price, T.entry, T.stop, T.unreal, T.prevLongR, 'D1', 'W1', T.label, 'spark'];
+    const sec = (tb, title) => `<section class="sig-bsec" data-sec="${tb}"><h3>${esc(title)}</h3><div class="sig-tw"><table class="sig-btbl" data-tbl="${tb}">${head(spotCols, tb)}<tbody><tr><td colspan="11" class="sig-empty">${esc(T.loading)}</td></tr></tbody></table></div><button type="button" class="sig-showmore sig-loadmore" data-load="${tb}" hidden></button><button type="button" class="sig-showmore" data-more="${tb}" hidden></button></section>`;
     root.innerHTML = `<div class="sig-root sig-board">
   <header class="sig-bhead"><div><h2>${esc(T.bTitle)}</h2><p>${esc(T.bSub)}</p></div>
     <nav class="sig-blinks"><button type="button" data-bl="alerts">${ICON.bell}<span>${esc(T.bAlerts)}</span></button><button type="button" data-bl="tape">${ICON.tape}<span>${esc(T.bTape)}</span></button><button type="button" data-bl="radar">${ICON.radar}<span>${esc(T.bRadar)}</span></button><button type="button" data-bl="struct">${ICON.layers}<span>${esc(T.bStruct)}</span></button></nav></header>
@@ -1440,20 +1522,22 @@
     <button type="button" class="sig-risklink" data-act="risk">${esc(T.bRisk)}</button>
     <label class="sig-search">${ICON.search}<input type="search" data-k="bq" placeholder="${esc(T.search)}" aria-label="${esc(T.search)}"></label>
     <section class="sig-bsec" data-sec="coin"><h3>${esc(T.secCoin)}</h3><div class="sig-tw"><table class="sig-btbl" data-tbl="coin">${head(coinCols, 'coin')}<tbody></tbody></table></div><button type="button" class="sig-showmore" data-more="coin" hidden></button></section>
-    <section class="sig-bsec" data-sec="vn"><h3>${esc(T.secVn)}</h3><div class="sig-tw"><table class="sig-btbl" data-tbl="vn">${head(spotCols, 'vn')}<tbody><tr><td colspan="11" class="sig-empty">${esc(T.loading)}</td></tr></tbody></table></div><button type="button" class="sig-showmore" data-more="vn" hidden></button></section>
-    <section class="sig-bsec" data-sec="spot"><h3>${esc(T.secSpot)}</h3><div class="sig-tw"><table class="sig-btbl" data-tbl="spot">${head(spotCols, 'spot')}<tbody><tr><td colspan="11" class="sig-empty">${esc(T.loading)}</td></tr></tbody></table></div><button type="button" class="sig-showmore" data-more="spot" hidden></button></section>
-    <section class="sig-bsec" data-sec="us"><h3>${esc(T.secUs)}</h3><div class="sig-tw"><table class="sig-btbl" data-tbl="us">${head(spotCols, 'us')}<tbody><tr><td colspan="11" class="sig-empty">${esc(T.loading)}</td></tr></tbody></table></div><button type="button" class="sig-showmore" data-more="us" hidden></button></section>
+    ${sec('vn', T.secVn)}
+    ${sec('spot', T.secSpot)}
+    ${sec('us', T.secUs)}
     <section class="sig-bsec" data-sec="soon"><h3>${esc(T.secSoon)}</h3><p class="sig-pending">${esc(T.soon)}</p></section>
   </div>
   <footer class="sig-foot">${T.foot}</footer>
 </div>`;
     const bb = q('bbody');
     root.addEventListener('click', onBoardClick, true);
-    root.querySelectorAll('[data-range]').forEach((s) => s.addEventListener('change', () => { board.range = s.value; ctx.store.set(SPARK_KEY, s.value); root.querySelectorAll('[data-range]').forEach((x) => { x.value = s.value; }); paintTables(); }));
-    q('bq').addEventListener('input', (e) => { board.q = e.target.value.trim().toLowerCase(); paintTables(); });
-    bb.addEventListener('scroll', () => SS.set('bc_hub_signal_scroll', bb.scrollTop), { passive: true });
+    root.querySelectorAll('[data-range]').forEach((s) => s.addEventListener('change', () => { board.range = s.value; ctx.store.set(SPARK_KEY, s.value); root.querySelectorAll('[data-range]').forEach((x) => { x.value = s.value; }); paintTable('coin'); requery(); }));
+    // search: the perp table filters at once, the server tables 150 ms after the last keystroke (stale requests aborted)
+    let qT = 0;
+    q('bq').addEventListener('input', (e) => { board.q = e.target.value.trim().toLowerCase(); paintTable('coin'); clearTimeout(qT); qT = setTimeout(() => { if (board) requery(); }, 150); });
+    let sT = 0; bb.addEventListener('scroll', () => { clearTimeout(sT); sT = setTimeout(() => SS.set('bc_hub_signal_scroll', bb.scrollTop), 200); }, { passive: true });
     board.rows.coin = PERPS.map((a) => ({ a, st: null, err: a.server }));
-    paintTables(); loadBoard(); loadSpotBoard(); loadStockBoard('vn'); loadStockBoard('us');
+    paintTable('coin'); loadBoard(); LISTS.forEach((tb) => loadPage(tb));
     // refresh after each 15-min boundary; the server bundle is rebuilt at boundary + ~20 s
     const now = Date.now(); later(function tickB() { loadBoard(true); later(tickB, 900000); }, Math.ceil((now + 1) / 900000) * 900000 + 60000 - now);
     later(() => { bb.scrollTop = SS.get('bc_hub_signal_scroll', 0); }, 50);
@@ -1465,8 +1549,8 @@
     const bundle = await M.srv('signals/bundle.json', 16 * 60000, force ? 1 : 30000); if (!board) return;
     const v2 = bundle && bundle.engine === ENGINE_V2;
     rows.forEach((r) => { const st = bundle && bundle.coins && bundle.coins[r.a.slug]; r.srv = !!(st && !st.stale && (v2 || r.a.server)); if (r.srv) { r.st = st; r.err = false; } });
-    if (bundle) paintTables();
-    const work = async () => { while (i < rows.length) { const r = rows[i++]; if (r.a.server || r.srv) continue; try { const d = await loadAsset(r.a, force, true); r.st = d.st; r.err = false; } catch (e) { r.err = true; if (!board.loaded) later(() => loadBoard(), 6000); } paintTables(); } };
+    if (bundle) paintTable('coin');
+    const work = async () => { while (i < rows.length) { const r = rows[i++]; if (r.a.server || r.srv) continue; try { const d = await loadAsset(r.a, force, true); r.st = d.st; r.err = false; } catch (e) { r.err = true; if (!board.loaded) later(() => loadBoard(), 6000); } paintTable('coin'); } };
     await Promise.all([work(), work(), work()]); board.loaded = true;
     if (!board.live) {
       board.live = true; const byCoin = new Map(rows.filter((r) => r.a.hl).map((r) => [r.a.hl, r])); let pend = new Set(), raf = 0;
@@ -1475,9 +1559,10 @@
       offs.push(() => { s.close(); if (raf) cancelAnimationFrame(raf); });
     }
   }
+  function tbodyMsg(tb, html) { if (VR[tb]) { VR[tb].v.destroy(); delete VR[tb]; } const t = root.querySelector(`[data-tbl="${tb}"] tbody`); if (t) t.innerHTML = html; }
+  // fallback (list API unreachable): the whole spot file + Binance tickers, rows the file lacks computed in the browser
   async function loadSpotBoard() {
     try {
-      // server spot rows (same engine, D1/W1, hourly) fill every row at once; the browser computes only what is missing
       const [tk, sp] = await Promise.all([M.spotTickers().catch((e) => e), M.srv('signals/spot.json', 3 * 3600000, 600000)]); if (!board || A) return;
       const srvSt = (base) => (sp && sp.engine === ENGINE_V2 && sp.rows && sp.rows[base]) || null;
       let list;
@@ -1485,17 +1570,16 @@
       else if (Array.isArray(tk)) list = C.spotUniverse(tk).map((b) => [b, +(tk.find((t) => t.symbol === b + 'USDT') || {}).lastPrice]);
       else throw tk;
       board.rows.spot = list.map(([base, px]) => ({ a: spotAsset('s:' + base.toLowerCase()), px, st: srvSt(base) }));
-      paintTables(); fillSpotRows();
-    } catch (e) { const tb = root.querySelector('[data-tbl="spot"] tbody'); if (tb) tb.innerHTML = `<tr><td colspan="11" class="sig-empty">—</td></tr>`; }
+      paintTable('spot');
+    } catch (e) { tbodyMsg('spot', `<tr><td colspan="11" class="sig-empty">—</td></tr>`); }
   }
-  // VN / US stocks (D1/W1): computed daily by the server (signals/vn.json, us.json) with the same engine; a row opens the
-  // symbol in the Chart tab (VN:HPG / US:AAPL through the /api/market relay)
+  // fallback for VN / US stocks (D1/W1, computed daily by the server: signals/vn.json, us.json); a row opens the symbol
+  // in the Chart tab (VN:HPG / US:AAPL through the /api/market relay)
   async function loadStockBoard(kind) {
     const j = await M.srv('signals/' + kind + '.json', 4 * 86400000, 600000); if (!board || A) return;
-    const tb = root.querySelector(`[data-tbl="${kind}"] tbody`);
-    if (!j || !Array.isArray(j.order) || !j.order.length) { if (tb) tb.innerHTML = `<tr><td colspan="11" class="sig-empty">${esc(T.pending)}</td></tr>`; return; }
+    if (!j || !Array.isArray(j.order) || !j.order.length) { tbodyMsg(kind, `<tr><td colspan="11" class="sig-empty">${esc(T.pending)}</td></tr>`); return; }
     board.rows[kind] = j.order.map((sym) => { const st = j.rows[sym]; STOCK_NAMES[kind][sym] = st.nm || sym; return { a: { slug: kind[0] + ':' + sym.toLowerCase(), label: sym, name: st.nm || sym, cat: kind, chart: (kind === 'vn' ? 'VN:' : 'US:') + sym, stock: true }, px: st.p, st }; });
-    paintTables();
+    paintTable(kind);
   }
   let spotBusy = false;
   async function fillSpotRows() {
@@ -1504,12 +1588,14 @@
       for (;;) {
         const vis = visibleRows('spot').filter((r) => !r.st && !r.err && !r.pending); if (!vis.length) break;
         await Promise.all(vis.slice(0, 3).map(async (r) => { r.pending = true; try { r.st = await loadSpotRow(r.a.base); } catch (e) { r.err = true; } r.pending = false; }));
-        if (!board || A) break; paintTables();
+        if (!board || A) break; paintTable('spot');
       }
     } finally { spotBusy = false; }
   }
+  const apiMode = (tb) => !!(board.lists[tb] && board.lists[tb].mode === 'api');
   function haystack(r) { return (r.a.label + ' ' + nameOf(r.a) + ' ' + r.a.slug).toLowerCase(); }
   function visibleRows(tb) {
+    if (apiMode(tb)) { const L = board.lists[tb]; return board.q || board.expand[tb] ? L.rows : L.rows.slice(0, 5); }
     let rows = board.rows[tb].slice();
     const s = board.sort[tb]; if (s) rows = C.sortRows(rows.map((r) => ({ r, v: C.sortValue(cellText(tb, r, s.col)) })), s.dir).map((x) => x.r);
     if (board.q) return rows.filter((r) => haystack(r).includes(board.q));
@@ -1517,10 +1603,10 @@
   }
   function rowCalc(tb, r) {
     const st = r.st; if (!st) return null; const px = r.live != null ? r.live : (st.p != null ? st.p : r.px);
-    const g = st.g || [], x = g.length ? g[g.length - 1].x : null;
+    const g = st.g || [], x = 'gx' in st ? st.gx : g.length ? g[g.length - 1].x : null;
     if (tb === 'coin') { const pn = C.openPnl(st.n, st.ne, px, x); return { px, side: st.n === 1 ? 'LONG' : st.n === 0 ? 'SHORT' : 'FLAT', entry: st.ne, stop: st.ns, unreal: st.n === 1 || st.n === 0 ? `${pn.pctText} (${pn.rText})` : '—', pct: pn.pct, lastR: C.lastR(g) }; }
     const long = st.n === 1, pn = long ? C.openPnl(1, st.ne, px, x) : null;
-    let lr = null; for (let i = g.length - 2; i >= 0; i--) if (g[i].s === 1) { lr = C.lastR([g[i], g[i + 1]]); break; }
+    let lr = 'lr' in st ? st.lr : null; if (!('lr' in st)) for (let i = g.length - 2; i >= 0; i--) if (g[i].s === 1) { lr = C.lastR([g[i], g[i + 1]]); break; }
     return { px, side: long ? 'LONG' : 'FLAT', entry: long ? st.ne : null, stop: long ? st.ns : null, unreal: long ? `${pn.pctText} (${pn.rText})` : '—', pct: pn ? pn.pct : null, lastR: lr };
   }
   const cfOf = (tb, st) => (tb === 'coin' ? C.confluence2([st.rh, st.rf, st.rd]) : C.confluence2([st.rd, st.rw]));
@@ -1537,8 +1623,8 @@
         return '';
     }
   }
-  function rowHtml(tb, r) {
-    const k = rowCalc(tb, r), st = r.st, a = r.a, star = wlLoad().includes(a.slug) ? '★' : '☆';
+  function rowHtml(tb, r, wl) {
+    const k = rowCalc(tb, r), st = r.st, a = r.a, star = wl.has(a.slug) ? '★' : '☆';
     const fmtP = tb === 'coin' ? C.boardPrice : C.rowPrice, empty = a.server ? `<span class="sig-dim" title="${esc(T.pending)}">—</span>` : r.err ? '—' : `<span class="sig-dim">${esc(T.calc)}</span>`;
     const g = (c) => `<span class="sig-g is-${C.REGIME_KEY[c] || 'neutral'}">${c == null ? '·' : C.boardGlyph(c)}</span>`;
     const sp = st && st.sp ? C.spark(st.sp[board.range] || []) : null;
@@ -1552,39 +1638,54 @@
       ${cells.map((c) => `<td class="c">${c || '—'}</td>`).join('')}<td class="sig-lbl is-${lk}">${lbl ? '● ' + esc(lbl.toUpperCase()) : '—'}</td>
       <td class="sig-spk">${sp && sp.points ? `<svg width="72" height="24" viewBox="0 0 72 24" aria-hidden="true"><polyline points="${sp.points}" class="${sp.up ? 'is-up' : 'is-down'}"/></svg>` : ''}</td></tr>`;
   }
-  function paintTables() {
+  // one table: rows through BCHub.vrows (only the visible part of long bodies is in the DOM)
+  function paintTable(tb, appended) {
     if (!board || A) return;
-    ['coin', 'spot', 'vn', 'us'].forEach((tb) => {
-      const t = root.querySelector(`[data-tbl="${tb}"]`); if (!t) return; const all = board.rows[tb]; if (!all.length) return;
-      const rows = visibleRows(tb); t.querySelector('tbody').innerHTML = rows.map((r) => rowHtml(tb, r)).join('');
-      const s = board.sort[tb]; t.querySelectorAll('th[data-col]').forEach((th) => { th.classList.toggle('is-asc', !!s && +th.dataset.col === s.col && s.dir === 1); th.classList.toggle('is-desc', !!s && +th.dataset.col === s.col && s.dir === -1); });
-      const btn = root.querySelector(`[data-more="${tb}"]`); const n = all.length - 5;
-      btn.hidden = !!board.q || n <= 0; btn.textContent = board.expand[tb] ? T.showLess : T.showMore.replace('{n}', n);
-    });
-    if (board.rows.spot.length) fillSpotRows();
+    const t = root.querySelector(`[data-tbl="${tb}"]`); if (!t) return;
+    const api = apiMode(tb), L = board.lists[tb];
+    const total = api ? L.total : board.rows[tb].length;
+    if (api ? total == null : !total) return; // still loading: keep the "Loading…" row
+    const tbody = t.querySelector('tbody'); let V = VR[tb];
+    if (!V || V.tbody !== tbody) {
+      if (V) V.v.destroy();
+      V = VR[tb] = { tbody, rows: [], wl: null };
+      const html = (i) => rowHtml(tb, V.rows[i], V.wl);
+      V.v = window.BCHub && window.BCHub.vrows ? window.BCHub.vrows(tbody, { cols: tb === 'coin' ? 12 : 11, rowH: 46, threshold: 50, html, onEnd: () => { if (board && apiMode(tb) && (board.expand[tb] || board.q)) loadPage(tb); } })
+        : { update: (n) => { let h = ''; for (let i = 0; i < n; i++) h += html(i); tbody.innerHTML = h; }, destroy() {} };
+    }
+    V.rows = visibleRows(tb); V.wl = new Set(wlLoad());
+    if (appended && V.v.append && V.shown === V.rows.length - appended) V.v.append(V.rows.length); else V.v.update(V.rows.length); // a next page only adds rows
+    V.shown = V.rows.length;
+    const s = board.sort[tb]; t.querySelectorAll('th[data-col]').forEach((th) => { th.classList.toggle('is-asc', !!s && +th.dataset.col === s.col && s.dir === 1); th.classList.toggle('is-desc', !!s && +th.dataset.col === s.col && s.dir === -1); });
+    const btn = root.querySelector(`[data-more="${tb}"]`); const n = (api ? (board.q ? 0 : L.all || total) : total) - 5;
+    btn.hidden = !!board.q || n <= 0; btn.textContent = board.expand[tb] ? T.showLess : T.showMore.replace('{n}', n);
+    const lm = root.querySelector(`[data-load="${tb}"]`);
+    if (lm) { const left = api ? total - L.rows.length : 0; lm.hidden = !(api && (board.expand[tb] || board.q) && left > 0); lm.textContent = (L && L.busy ? T.loading : T.loadMore.replace('{n}', Math.min(PAGE, left))) + ` · ${C.fmtNum(L ? L.rows.length : 0, 0)}/${C.fmtNum(total || 0, 0)}`; }
+    if (tb === 'spot' && !api && board.rows.spot.length) fillSpotRows();
   }
   function paintRowLive(r) {
     const tr = root.querySelector(`[data-tbl="coin"] tr[data-row="${r.a.slug}"]`); if (!tr) return; const k = rowCalc('coin', r);
-    const px = tr.querySelector('[data-cell="px"] .sig-pxc'); px.textContent = C.boardPrice(k.px); if (r.flash) { px.classList.remove('is-up', 'is-down'); void px.offsetWidth; px.classList.add(r.flash); }
+    const px = tr.querySelector('[data-cell="px"] .sig-pxc'); px.textContent = C.boardPrice(k.px); if (r.flash && !px.classList.contains(r.flash)) { px.classList.remove('is-up', 'is-down'); px.classList.add(r.flash); } // no forced reflow per tick
     const un = tr.querySelector('[data-cell="un"]'); un.textContent = k.unreal; un.className = 'r ' + (k.pct != null ? (k.pct >= 0 ? 'is-up' : 'is-down') : '');
   }
   function onBoardClick(e) {
     const st = e.target.closest('[data-star]');
-    if (st) { e.stopPropagation(); e.preventDefault(); const s = st.dataset.star, o = wlLoad(); const i = o.indexOf(s); if (i >= 0) o.splice(i, 1); else o.push(s); wlSave(o); st.textContent = i >= 0 ? '☆' : '★'; st.setAttribute('aria-pressed', i < 0); return; }
+    if (st) { e.stopPropagation(); e.preventDefault(); const s = st.dataset.star, o = wlLoad(); const i = o.indexOf(s); if (i >= 0) o.splice(i, 1); else o.push(s); wlSave(o); st.textContent = i >= 0 ? '☆' : '★'; st.setAttribute('aria-pressed', i < 0); Object.keys(VR).forEach((k) => { if (VR[k].wl) VR[k].wl = new Set(o); }); return; }
     const th = e.target.closest('th[data-col]');
-    if (th) { const tb = th.dataset.tb, col = +th.dataset.col, cur = board.sort[tb]; board.sort[tb] = cur && cur.col === col ? { col, dir: -cur.dir } : { col, dir: 1 }; SS.set('bc_hub_signal_sort', board.sort); paintTables(); return; }
+    if (th) { const tb = th.dataset.tb, col = +th.dataset.col, cur = board.sort[tb]; board.sort[tb] = cur && cur.col === col ? { col, dir: -cur.dir } : { col, dir: 1 }; SS.set('bc_hub_signal_sort', board.sort); if (tb === 'coin') paintTable(tb); else requery(tb); return; }
     const mb = e.target.closest('[data-more]');
-    if (mb) { const tb = mb.dataset.more; board.expand[tb] = !board.expand[tb]; SS.set('bc_hub_signal_expand', board.expand); paintTables(); return; }
+    if (mb) { const tb = mb.dataset.more; board.expand[tb] = !board.expand[tb]; SS.set('bc_hub_signal_expand', board.expand); paintTable(tb); if (!board.expand[tb]) { const s = root.querySelector(`[data-sec="${tb}"]`); if (s && s.getBoundingClientRect().top < 0) s.scrollIntoView({ block: 'start' }); } return; }
+    const lb = e.target.closest('[data-load]');
+    if (lb) { loadPage(lb.dataset.load); paintTable(lb.dataset.load); return; }
     const bl = e.target.closest('[data-bl]');
     if (bl) { const k = bl.dataset.bl; if (k === 'alerts') { if (window.BCHub && window.BCHub.open) window.BCHub.open('notify'); } else if (k === 'tape') ctx.go('structure', { mlayers: '["tape"]' }); else ctx.go('structure'); return; }
     if (e.target.closest('[data-act="risk"]')) { riskModal(); return; }
     const tr = e.target.closest('tr[data-row]'); if (!tr || e.target.closest('select')) return;
-    const tb = tr.closest('[data-tbl]'), kind = tb && tb.dataset.tbl;
     route(tr.dataset.row);
   }
 
   // test hooks for devtools/parity-hub-signal-structure.cjs (read-only state + a synthetic live tick)
-  window.BCHubSigTest = { state: () => ({ view, asset: A && A.slug, data: data && { st: data.st, n1h: data.bars1h.length }, live, whale: { n: whale.list.length, thr: whale.thr }, liq: liqData && liqData.bins.length, board: board && { q: board.q, range: board.range, expand: board.expand, sort: board.sort, coin: board.rows.coin.length, spot: board.rows.spot.length } }), tick: (px) => tick(px, 1), route: (v) => route(v), PERPS };
+  window.BCHubSigTest = { state: () => ({ view, asset: A && A.slug, data: data && { st: data.st, n1h: data.bars1h.length }, live, whale: { n: whale.list.length, thr: whale.thr }, liq: liqData && liqData.bins.length, board: board && { q: board.q, range: board.range, expand: board.expand, sort: board.sort, coin: board.rows.coin.length, spot: (apiMode('spot') ? board.lists.spot.rows : board.rows.spot).length, lists: Object.fromEntries(LISTS.map((tb) => [tb, { mode: board.lists[tb].mode, loaded: board.lists[tb].rows.length, total: board.lists[tb].total }])) } }), tick: (px) => tick(px, 1), route: (v) => route(v), PERPS };
 
   // keep-alive + pausable (HUB-signal-structure-28): hidden → sockets/timers stop; shown → re-render, refetch, reconnect
   const MOD = { id: 'signal', css: true, keepAlive: true, mount, unmount, onHide() { clearAll(); closeOverlays(); }, onShow() { if (view) route(view); } };

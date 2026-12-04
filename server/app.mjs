@@ -37,6 +37,7 @@ import { registerAnnouncementRoutes } from './routes/announcements.mjs';
 import { registerMarketRoutes } from './routes/market.mjs';
 import { registerHubRoutes } from './routes/hub.mjs';
 import { registerHubReplayRoutes } from './routes/hub-replay.mjs';
+import { registerHubListRoutes } from './routes/hub-lists.mjs';
 import { createHubData } from './lib/hubdata/index.mjs';
 import { seedExchanges, hideUnsupported, seedDisplay } from './lib/seed.mjs';
 import { createVenues } from './lib/supported.mjs';
@@ -188,6 +189,7 @@ export function createApp({ config, mailTransport = null, now = Date.now, fetchI
   registerHubRoutes(route, app); // chart hub: push alerts + settings sync (app.hubPush, app.hubSync, app.hubAlerts)
   app.hubdata = createHubData(app); // chart hub data jobs + replay feed (started by index.mjs)
   registerHubReplayRoutes(route, app);
+  registerHubListRoutes(route, app); // paged board queries over the hub's big static files (/api/hub/list/*)
   app.jobs = new Jobs(app);
 
   async function serveStatic(req, res, pathname) {

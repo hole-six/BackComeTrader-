@@ -282,3 +282,19 @@ Runtime: `server/lib/hub-runtime.mjs` (scheduler, atomic 0644 writes, retries, l
 through `server/integrations/hub-jobs.mjs`; root `HUB_DATA_DIR` (default `/var/lib/backcomtrader/data`), `HUB_DATA=off` /
 `HUB_COLLECTOR=off` switches; nginx block `# BCT-DATA`. The browser reads every file through `BCHubMarket.srv()` and keeps
 its client path when a file is missing or stale (bundle > 16 min, grid > 3 min, GEX > 6 min, macro > 2 h, tape > 15 min).
+
+### Board list API ✅ (`server/lib/hub-lists.mjs`, `server/routes/hub-lists.mjs`, owner 2026-12-04 "Signal tab is laggy")
+
+The Signal board's spot / VN / US tables no longer download `signals/{spot,vn,us}.json` (0.5 / 1.4 / 2.9 MB). The API
+keeps a compact in-memory index of each file (rebuilt when its mtime changes, checked at most every 5 s) and serves one
+page at a time; the files stay for SEO, the per-symbol history and as the client's fallback when the API is down.
+
+| Method | Path | Query | Response `data` |
+|---|---|---|---|
+| GET | `/api/hub/list/:board` (`signal-spot`, `signal-vn`, `signal-us`) | `page` (1…), `size` (1…200, default 50), `sort` (`rank` default · `sym` `side` `price` `entry` `stop` `pnl` `lastr` `rd` `rw` `label`), `dir` (`asc`/`desc`), `q` (≤ 64 chars, symbol or name), `side` (`long,flat`), `cf` (`uptrend,downtrend,sideways,neutral`), `rd` / `rw` (`-1,0,1,2`), `syms` (≤ 500, watchlist), `range` (`7`/`30`/`365` sparkline) | `{board, u, engine, all, total, page, size, pages, sort, dir, range, cols, rows: [[s, nm, n, p, ne, ns, x, lr, rd, rw, sp]], facets: {side, cf, rd, rw}}` — `sp` scaled to 0…100 ints; a facet ignores its own filter |
+| GET | `/api/hub/list/:board/item/:sym` | – | `{board, u, engine, sym, row}` (the file row: signal history, sparklines) |
+| GET | `/api/hub/list/:board/names` | – | `{board, u, rows: [[sym, name]]}` in board order (watchlist picker) |
+
+Unknown / repeated / out-of-range parameters → 400 (`no-store`); unknown board or symbol, or a board file not written
+yet → 404. 200s carry `ETag` (304 on `If-None-Match`), `Cache-Control: public, max-age=60`, gzip when accepted.
+240 requests/min per IP. Tests: `server/test/hub-lists.test.mjs`.

@@ -221,15 +221,23 @@
         });
         out = sortRows(out, sort.key, sort.dir);
         box.querySelector('[data-count]').textContent = new Intl.NumberFormat(NF).format(out.length) + T(' chuỗi', ' series');
-        tb.innerHTML = out.length ? out.map(function (r) {
-          var v = VERD[r.verdict];
-          return '<tr><td><a href="#" class="bd-acc" data-v="dist-' + esc(r.slug) + '">' + esc(r.district) + '</a></td><td>' + esc(r.province) + '</td><td><a href="#" class="bd-chip" data-catlink="' + esc(r.cat) + '">' + esc(CATN[r.cat] || r.catLabel) + '</a></td><td class="r">' + f1(r.p) + '</td><td class="r ' + (r.cagr == null ? '' : r.cagr >= 0 ? 'up' : 'dn') + '">' + (r.cagr == null ? '—' : (r.cagr >= 0 ? '+' : '') + f1(r.cagr)) + '</td><td class="r">' + f1(r.y) + '</td><td>' + (v ? '<span class="bd-v bd-v-' + r.verdict + '">' + v[0] + ' ' + v[1] + '</span>' : '—') + '</td></tr>';
-        }).join('') : '<tr><td colspan="7" class="bd-none">' + (rows.length ? T('Không có khu vực nào thỏa tiêu chí.', 'No area matches.') : emptyNote()) + '</td></tr>';
+        // 467 light rows (7 short cells): rendered whole up to 600 rows — measured on a 4× throttled phone, windowing this
+        // table scrolled worse (32 vs 57 fps) and opened no faster; BCHub.vrows takes over if the list grows past that
+        scrOut = out;
+        if (!vb) { var V = window.BCHub && window.BCHub.vrows; vb = V ? V(tb, { cols: 7, rowH: 30, threshold: 600, html: function (i) { return rowHtml(scrOut[i]); } }) : { update: function (n) { tb.innerHTML = scrOut.slice(0, n).map(rowHtml).join(''); }, destroy: function () {} }; onCleanup(function () { vb.destroy(); }); }
+        vb.update(out.length);
+        if (!out.length) tb.innerHTML = '<tr><td colspan="7" class="bd-none">' + (rows.length ? T('Không có khu vực nào thỏa tiêu chí.', 'No area matches.') : emptyNote()) + '</td></tr>';
         box.querySelectorAll('th[data-sort]').forEach(function (th) { var on = th.getAttribute('data-sort') === sort.key; th.classList.toggle('on', on); th.querySelector('i').textContent = on ? (sort.dir === 'asc' ? ' ▲' : ' ▼') : ''; });
         var cur = new URLSearchParams(location.search), drop = []; cur.forEach(function (v, k) { if (/^b_s_/.test(k)) drop.push(k); }); drop.forEach(function (k) { ctx.setParam(k, null); });
         sp().forEach(function (v, k) { ctx.setParam('b_s_' + k, v); });
       }
-      box.addEventListener('input', function (e) { if (e.target.closest('.bd-side')) apply(); });
+      var scrOut = [], vb = null;
+      function rowHtml(r) {
+          var v = VERD[r.verdict];
+          return '<tr><td><a href="#" class="bd-acc" data-v="dist-' + esc(r.slug) + '">' + esc(r.district) + '</a></td><td>' + esc(r.province) + '</td><td><a href="#" class="bd-chip" data-catlink="' + esc(r.cat) + '">' + esc(CATN[r.cat] || r.catLabel) + '</a></td><td class="r">' + f1(r.p) + '</td><td class="r ' + (r.cagr == null ? '' : r.cagr >= 0 ? 'up' : 'dn') + '">' + (r.cagr == null ? '—' : (r.cagr >= 0 ? '+' : '') + f1(r.cagr)) + '</td><td class="r">' + f1(r.y) + '</td><td>' + (v ? '<span class="bd-v bd-v-' + r.verdict + '">' + v[0] + ' ' + v[1] + '</span>' : '—') + '</td></tr>';
+      }
+      var applyT = 0; // text filters: 150 ms after the last keystroke once the list is long
+      box.addEventListener('input', function (e) { if (!e.target.closest('.bd-side')) return; clearTimeout(applyT); if (rows.length > 300 && e.target.tagName === 'INPUT' && /^(text|search|number)$/.test(e.target.type)) applyT = setTimeout(apply, 150); else apply(); });
       box.addEventListener('change', function (e) { var t = e.target; if (t.closest('.bd-side') && !(t.tagName === 'INPUT' && /^(text|search|number)$/.test(t.type))) apply(); });
       box.addEventListener('click', function (e) {
         var th = e.target.closest('th[data-sort]'); if (th) { var k = th.getAttribute('data-sort'); sort = sort.key === k ? { key: k, dir: sort.dir === 'asc' ? 'desc' : 'asc' } : { key: k, dir: 'desc' }; apply(); return; }

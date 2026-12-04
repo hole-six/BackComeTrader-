@@ -86,6 +86,109 @@
     if (typeof BCHub._onRegister === 'function') BCHub._onRegister(def.id);
   };
   BCHub.registered = function (id) { return !!registry[id]; };
+
+  // ---- virtual table body (owner 2026-12-04 "big lists are laggy"): a long <tbody> keeps only the rows near the visible
+  // part of its scroll container in the DOM, between spacer rows that stand in for the rest, so a 2 000-row screener
+  // costs ~60 rows. Bodies with ≤ opts.threshold rows (default 100) are rendered whole, exactly as before.
+  //   var v = BCHub.vrows(tbody, { cols: 11, html: function (i) { return '<tr>…</tr>'; }, onEnd: fn, rowH: 40 });
+  //   v.update(count[, toTop])  re-render (new rows / order); v.append(count) rows added at the end; v.refresh() after a
+  //   layout change; v.destroy()
+  // onEnd fires when the rendered window reaches the last row (or the bottom of a short body comes near the viewport):
+  // infinite loading of the next page. While scrolling, every live body first measures (one layout for all of them),
+  // then writes, and only the rows entering / leaving the window are added / removed (no full re-render per frame).
+  var VR_LIVE = [], vrRaf = 0;
+  function vrFrame() {
+    vrRaf = 0;
+    var plans = VR_LIVE.slice().map(function (x) { return [x, x.plan()]; });
+    plans.forEach(function (p) { if (p[1]) p[0].apply(p[1]); });
+  }
+  function vrSchedule() { if (!vrRaf) vrRaf = requestAnimationFrame(vrFrame); }
+  BCHub.vrows = function (tbody, o) {
+    o = o || {};
+    var TH = o.threshold == null ? 100 : o.threshold, OV = o.overscan || 30, MARGIN = 8;
+    var count = 0, rowH = o.rowH || 34, first = -1, last = -1, clips = null, dead = false, endAt = -1, padded = false;
+    // the top spacer is two rows (the second 0 px high) so :nth-child(even) striping keeps its parity (windows start on even rows)
+    function pad(h) { return '<tr class="hub-vpad" aria-hidden="true" style="background:transparent;cursor:default"><td colspan="' + (o.cols || 1) + '" style="height:' + Math.round(h) + 'px;padding:0;border:0;background:transparent"></td></tr>'; }
+    function rows(a, b) { var h = []; for (var j = a; j < b; j++) h.push(o.html(j)); return h.join(''); }
+    function clipAncestors() {
+      var out = [];
+      for (var n = tbody.parentElement; n && n !== document.body && n !== document.documentElement; n = n.parentElement) {
+        var cs = getComputedStyle(n); if (cs.overflowY !== 'visible' || cs.overflowX !== 'visible') out.push(n);
+      }
+      return out;
+    }
+    function view() {
+      if (!clips) clips = clipAncestors();
+      var top = 0, bot = window.innerHeight || 800;
+      for (var k = 0; k < clips.length; k++) { var r = clips[k].getBoundingClientRect(); if (r.top > top) top = r.top; if (r.bottom < bot) bot = r.bottom; }
+      return [top, bot];
+    }
+    // read phase: the window [a, b) the body should show now (null = nothing to change)
+    function plan(force) {
+      if (dead) return null;
+      if (!tbody.isConnected) { destroy(); return null; }
+      var v = view(), tb = tbody.getBoundingClientRect();
+      if (count <= TH) {
+        var near = o.onEnd && endAt !== count && count && (tb.height || tb.width) && tb.bottom - v[1] < 600;
+        return force || first !== 0 || last !== count || near ? { small: true, near: near, force: force } : null;
+      }
+      if (!tb.height && !tb.width && first >= 0 && !force) return null; // hidden (display:none): keep what is there
+      // row height from what is rendered (rows wrap on phones)
+      if (padded && last > first) {
+        var fr = tbody.children[2], lr = tbody.lastElementChild && tbody.lastElementChild.previousElementSibling;
+        if (fr && lr && fr !== lr.nextElementSibling) { var hh = (lr.getBoundingClientRect().bottom - fr.getBoundingClientRect().top) / (last - first); if (hh > 8) rowH = hh; }
+      }
+      var top = Math.floor((v[0] - tb.top) / rowH), bot = Math.ceil((v[1] - tb.top) / rowH);
+      // hysteresis: keep the window while it still covers the visible rows + MARGIN; every change re-lays out the whole
+      // table, so the window moves in big steps (re-centred with OV rows on each side), not row by row
+      if (!force && padded && last > first && first <= Math.max(0, top - MARGIN) && last >= Math.min(count, Math.max(0, bot) + MARGIN)) return null;
+      var a = top - OV, b = bot + OV;
+      a = Math.max(0, Math.min(count, a)); b = Math.max(a, Math.min(count, b));
+      if (b - a < OV) { if (a > 0) a = Math.max(0, b - OV); else b = Math.min(count, OV); } // scrolled past / still below: keep a few rows
+      a -= a % 2; // even start: the striping parity (see pad)
+      return force || a !== first || b !== last ? { a: a, b: b, force: force } : null;
+    }
+    // write phase
+    function apply(p) {
+      if (dead) return;
+      if (p.small) {
+        if (p.append && !padded && first === 0 && last >= 0 && last < count && tbody.children.length === last) { tbody.insertAdjacentHTML('beforeend', rows(last, count)); last = count; }
+        else if (p.force || first !== 0 || last !== count) { tbody.innerHTML = rows(0, count); first = 0; last = count; padded = false; }
+        if (p.near) { endAt = count; o.onEnd(); }
+        return;
+      }
+      var a = p.a, b = p.b;
+      if (!padded || p.force || b <= first || a >= last) {
+        tbody.innerHTML = pad(a * rowH) + pad(0) + rows(a, b) + pad((count - b) * rowH); padded = true;
+      } else {
+        var bot = tbody.lastElementChild, k;
+        if (a > first) for (k = first; k < a; k++) tbody.removeChild(tbody.children[2]);
+        else if (a < first) tbody.children[1].insertAdjacentHTML('afterend', rows(a, first));
+        if (b < last) for (k = b; k < last; k++) tbody.removeChild(bot.previousElementSibling);
+        else if (b > last) bot.insertAdjacentHTML('beforebegin', rows(last, b));
+        tbody.firstElementChild.firstElementChild.style.height = Math.round(a * rowH) + 'px';
+        bot.firstElementChild.style.height = Math.round((count - b) * rowH) + 'px';
+      }
+      first = a; last = b;
+      if (o.onEnd && b >= count && endAt !== count) { endAt = count; o.onEnd(); }
+    }
+    function destroy() { dead = true; var i = VR_LIVE.indexOf(self); if (i >= 0) VR_LIVE.splice(i, 1); if (!VR_LIVE.length) { document.removeEventListener('scroll', vrSchedule, true); window.removeEventListener('resize', vrSchedule); } }
+    var self = { plan: function () { return plan(false); }, apply: apply };
+    if (!VR_LIVE.length) { document.addEventListener('scroll', vrSchedule, { capture: true, passive: true }); window.addEventListener('resize', vrSchedule, { passive: true }); }
+    VR_LIVE.push(self);
+    function now(force) { var p = plan(force); if (p) apply(p); }
+    return {
+      update: function (n, toTop) { count = n; endAt = -1; if (toTop) first = last = -1; now(true); },
+      // rows were added at the end (next page): only the new rows / the bottom spacer change
+      append: function (n) {
+        count = n; endAt = -1; var p = plan(false);
+        if (p) { p.append = true; apply(p); } else if (padded && tbody.lastElementChild) tbody.lastElementChild.firstElementChild.style.height = Math.round((count - last) * rowH) + 'px';
+      },
+      refresh: function () { clips = null; now(true); },
+      destroy: destroy,
+      range: function () { return [first, last]; },
+    };
+  };
   var q0 = window.BCHubQueue;
   if (Array.isArray(q0)) q0.splice(0).forEach(BCHub.register);
   window.BCHubQueue = { push: BCHub.register };
@@ -158,6 +261,13 @@
     var rest = new URLSearchParams(location.search); rest.delete('tab');
     tabQs[bootTab] = rest.toString();
     try { history.replaceState(history.state, '', location.pathname + '?tab=' + bootTab + location.hash); } catch (e) { /* noop */ }
+    // a ?tab=<module> link: fetch the module's script + CSS now, in parallel with the chart's own scripts, instead of
+    // after DOMContentLoaded (boot) — the tab's first rows arrive one round trip + one download earlier on phones
+    if (BUILT.indexOf(bootTab) >= 0) {
+      [['script', '/assets/js/pages/hub-' + bootTab + '.js' + V]].concat(BUILT_CSS.indexOf(bootTab) >= 0 ? [['style', '/assets/css/pages/hub-' + bootTab + '.css' + V]] : []).forEach(function (x) {
+        var l = d.createElement('link'); l.rel = 'preload'; l.as = x[0]; l.href = x[1]; d.head.appendChild(l);
+      });
+    }
   }
 
   // ---- state

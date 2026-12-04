@@ -497,6 +497,17 @@
       var ro = new ResizeObserver(sync); ro.observe(wrap); onCleanup(function () { ro.disconnect(); });
       return sync;
     }
+    // long tables (owner 2026-12-04 "big lists are laggy"): only the rows near the viewport are in the DOM (BCHub.vrows,
+    // chart-hub.js); a body with ≤ threshold rows (default 100) is rendered whole as before
+    function vbody(tbody, cols, html, rowH, threshold) {
+      var V = window.BCHub && window.BCHub.vrows;
+      var v = V ? V(tbody, { cols: cols, html: html, rowH: rowH, threshold: threshold })
+        : { update: function (n) { var h = []; for (var i = 0; i < n; i++) h.push(html(i)); tbody.innerHTML = h.join(''); }, destroy: function () {} };
+      onCleanup(function () { v.destroy(); });
+      return v;
+    }
+    // typing in a filter of a long list re-filters 150 ms after the last keystroke (short lists: at once)
+    function settle(fn, n) { var t = 0; return function () { clearTimeout(t); if (n() > 300) t = setTimeout(fn, 150); else fn(); }; }
     function moatPill(m) { return m && MOAT[m] ? '<span class="an-moat an-moat-' + m + '">' + MOAT[m][L === 'en' ? 1 : 0] + '</span>' : '<span class="an-mute">—</span>'; }
     function emptyCard(title, body, actions) {
       return '<div class="an-empty"><img src="/assets/img/icons3d/bc-ic-chart-tool-256.webp" alt="" width="72" height="72" loading="lazy" onerror="this.remove()"><h3>' + title + '</h3><p>' + body + '</p>' + (actions || '') + '</div>';
@@ -707,10 +718,12 @@
         var dp = c[2], txt = dp === 2 ? f2(v) : dp === 1 ? f1(v) : f0(v);
         return '<td class="r" data-c="' + k + '">' + txt + '</td>';
       }
+      var vb = null;
       function render() {
         countEl.textContent = nf0.format(filtered.length) + ' ' + T('mã', 'stocks');
-        tb.innerHTML = filtered.length ? filtered.map(function (r) { return '<tr data-s="' + esc(r.s) + '">' + VN_COLS.map(function (c) { return cell(r, c); }).join('') + '</tr>'; }).join('')
-          : '<tr><td colspan="' + VN_COLS.length + '" class="an-none">' + T('Không có mã nào thỏa tiêu chí.', 'No stock matches the criteria.') + '</td></tr>';
+        if (!vb) vb = vbody(tb, VN_COLS.length, function (i) { var r = filtered[i]; return '<tr data-s="' + esc(r.s) + '">' + VN_COLS.map(function (c) { return cell(r, c); }).join('') + '</tr>'; }, 38);
+        vb.update(filtered.length);
+        if (!filtered.length) tb.innerHTML = '<tr><td colspan="' + VN_COLS.length + '" class="an-none">' + T('Không có mã nào thỏa tiêu chí.', 'No stock matches the criteria.') + '</td></tr>';
         main.querySelectorAll('th[data-sort]').forEach(function (th) { var on = th.getAttribute('data-sort') === sort.key; th.classList.toggle('on', on); th.querySelector('i').textContent = on ? (sort.dir === 'asc' ? ' ▲' : ' ▼') : ''; th.setAttribute('aria-sort', on ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none'); });
         var bulk = q('[data-bulk]'); bulk.disabled = !filtered.length; bulk.classList.toggle('on', filtered.some(function (r) { return wlHas(r.s); }));
         syncBar();
@@ -778,7 +791,8 @@
         placePop(btn, node);
       }
 
-      main.addEventListener('input', function (e) { if (e.target.closest('.an-side') && !e.target.matches('[data-wl-file]')) apply(); }, { signal: signal });
+      var applySoon = settle(apply, function () { return rows.length; });
+      main.addEventListener('input', function (e) { if (e.target.closest('.an-side') && !e.target.matches('[data-wl-file]')) { if (textLike(e.target)) applySoon(); else apply(); } }, { signal: signal });
       main.addEventListener('change', function (e) {
         var t = e.target;
         if (t.matches('[data-preset]')) {
@@ -840,7 +854,8 @@
         q('[data-lead]').textContent = nf0.format(rows.length) + T(' mã trên HOSE / HNX / UPCOM. Lọc theo tiêu chí, bấm mã để mở biểu đồ.', ' stocks on HOSE / HNX / UPCOM. Filter by criteria; click a symbol to open its chart.');
         var s0 = snap.read(), qs = lsParams(myParams('s_').toString(), s0, Date.now());
         loadQuery(new URLSearchParams(qs)); wlUi(); apply(); snap.restore(s0, buildQuery().toString());
-        startVnPollers(function () { tb.querySelectorAll('tr[data-s]').forEach(function (tr) { var r = rows.find(function (x) { return x.s === tr.getAttribute('data-s'); }); if (!r) return; ['p', 'disc', 'mc', 'mc_iv', 'pe', 'pb'].forEach(function (k) { var td = tr.querySelector('[data-c="' + k + '"]'); if (!td) return; td.textContent = k === 'disc' ? (r.disc == null ? '—' : sgn1(r.disc) + '%') : (k === 'pe' || k === 'pb') ? f1(r[k]) : f0(r[k]); if (k === 'disc') td.className = 'r ' + (r.disc == null ? '' : r.disc >= 0 ? 'up' : 'dn'); }); }); });
+        var bySym = {}; rows.forEach(function (x) { bySym[x.s] = x; });
+        startVnPollers(function () { tb.querySelectorAll('tr[data-s]').forEach(function (tr) { var r = bySym[tr.getAttribute('data-s')]; if (!r) return; ['p', 'disc', 'mc', 'mc_iv', 'pe', 'pb'].forEach(function (k) { var td = tr.querySelector('[data-c="' + k + '"]'); if (!td) return; td.textContent = k === 'disc' ? (r.disc == null ? '—' : sgn1(r.disc) + '%') : (k === 'pe' || k === 'pb') ? f1(r[k]) : f0(r[k]); if (k === 'disc') td.className = 'r ' + (r.disc == null ? '' : r.disc >= 0 ? 'up' : 'dn'); }); }); });
       }).catch(function (err) {
         countEl.textContent = '0 ' + T('mã', 'stocks'); q('[data-lead]').textContent = '';
         if (err && err.status === 404) {
@@ -1240,14 +1255,21 @@
         });
         out = sortRows(out, sort.key, sort.dir);
         countEl.textContent = nf0.format(out.length) + ' ' + T('dự án', 'projects');
-        tb.innerHTML = out.length ? out.map(function (r) {
-          return '<tr><td class="an-sym"><a href="#" data-coin="' + esc(r.slug || '') + '" title="' + T('Mở trang dự án', 'Open the project page') + '">' + esc(r.s) + '</a></td><td class="an-name">' + esc(r.n) + '</td><td><a href="#" class="an-ind" data-cat-link="' + esc(r.cat) + '">' + esc(r.cat) + '</a></td>' +
-            '<td class="r">' + (r.p == null ? '—' : r.p.toLocaleString('en-US', { minimumFractionDigits: 4, maximumFractionDigits: 4 })) + '</td><td class="r">' + f0(r.mc) + '</td><td class="r">' + f1(r.rev) + '</td><td class="r">' + f0(r.tvl) + '</td><td class="r">' + f1(r.pe) + '</td><td class="r">' + f1(r.ry) + '</td><td>' + moatPill(r.moat) + '</td></tr>';
-        }).join('') : '<tr><td colspan="10" class="an-none">' + T('Không có dự án nào thỏa tiêu chí.', 'No project matches the criteria.') + '</td></tr>';
+        crOut = out;
+        // ≤ 250 light rows: whole (measured: windowing a list this short costs more scroll smoothness than it saves)
+        if (!crVb) crVb = vbody(tb, CR_COLS.length, function (i) { return crRow(crOut[i]); }, 38, 300);
+        crVb.update(out.length);
+        if (!out.length) tb.innerHTML = '<tr><td colspan="10" class="an-none">' + T('Không có dự án nào thỏa tiêu chí.', 'No project matches the criteria.') + '</td></tr>';
         main.querySelectorAll('th[data-sort]').forEach(function (th) { var on = th.getAttribute('data-sort') === sort.key; th.classList.toggle('on', on); th.querySelector('i').textContent = on ? (sort.dir === 'asc' ? ' ▲' : ' ▼') : ''; });
         writeParams('c_', buildQuery()); syncBar();
       }
-      main.addEventListener('input', function (e) { if (e.target.closest('.an-side')) apply(); }, { signal: signal });
+      var crOut = [], crVb = null;
+      function crRow(r) {
+          return '<tr><td class="an-sym"><a href="#" data-coin="' + esc(r.slug || '') + '" title="' + T('Mở trang dự án', 'Open the project page') + '">' + esc(r.s) + '</a></td><td class="an-name">' + esc(r.n) + '</td><td><a href="#" class="an-ind" data-cat-link="' + esc(r.cat) + '">' + esc(r.cat) + '</a></td>' +
+            '<td class="r">' + (r.p == null ? '—' : r.p.toLocaleString('en-US', { minimumFractionDigits: 4, maximumFractionDigits: 4 })) + '</td><td class="r">' + f0(r.mc) + '</td><td class="r">' + f1(r.rev) + '</td><td class="r">' + f0(r.tvl) + '</td><td class="r">' + f1(r.pe) + '</td><td class="r">' + f1(r.ry) + '</td><td>' + moatPill(r.moat) + '</td></tr>';
+      }
+      var applySoon = settle(apply, function () { return rows.length; });
+      main.addEventListener('input', function (e) { if (e.target.closest('.an-side')) { if (textLike(e.target)) applySoon(); else apply(); } }, { signal: signal });
       main.addEventListener('change', function (e) { if (e.target.closest('.an-side') && !textLike(e.target)) apply(); }, { signal: signal });
       main.addEventListener('click', function (e) {
         var th = e.target.closest('th[data-sort]');
@@ -1320,7 +1342,15 @@
         function draw() {
           var out = sortUs(rows.filter(pass), sort.key, sort.asc);
           box.querySelector('[data-count]').textContent = nf0.format(out.length) + T(' mã', ' stocks');
-          tb.innerHTML = out.map(function (r) {
+          usOut = out;
+          if (!usVb) usVb = vbody(tb, US_COLS.length, function (i) { return usRow(usOut[i]); }, 38);
+          usVb.update(out.length);
+          if (!out.length) tb.innerHTML = '<tr><td colspan="16" class="an-none">' + T('Không có mã nào thỏa tiêu chí.', 'No stock matches the criteria.') + '</td></tr>';
+          box.querySelectorAll('th[data-sort]').forEach(function (th) { var on = th.getAttribute('data-sort') === sort.key; th.classList.toggle('on', on); th.querySelector('i').textContent = on ? (sort.asc ? ' ▲' : ' ▼') : ''; });
+          syncBar();
+        }
+        var usOut = [], usVb = null;
+        function usRow(r) {
             return '<tr>' + US_COLS.map(function (c) {
               var k = c[0], v = r[k];
               if (k === 's') return '<td class="an-sym"><a href="#" data-us-sym="' + esc(r.s) + '">' + esc(r.s) + '</a></td>';
@@ -1330,11 +1360,9 @@
               if (c[2] === 's') return '<td class="r ' + (v == null ? '' : v >= 0 ? 'up' : 'dn') + '">' + (v == null ? '—' : sgn1(v) + '%') + '</td>';
               return '<td class="r">' + (c[2] === 2 ? f2(v) : f1(v)) + '</td>';
             }).join('') + '</tr>';
-          }).join('') || '<tr><td colspan="16" class="an-none">' + T('Không có mã nào thỏa tiêu chí.', 'No stock matches the criteria.') + '</td></tr>';
-          box.querySelectorAll('th[data-sort]').forEach(function (th) { var on = th.getAttribute('data-sort') === sort.key; th.classList.toggle('on', on); th.querySelector('i').textContent = on ? (sort.asc ? ' ▲' : ' ▼') : ''; });
-          syncBar();
         }
-        box.addEventListener('input', draw); box.addEventListener('change', function (e) { if (!textLike(e.target)) draw(); });
+        var drawSoon = settle(draw, function () { return rows.length; });
+        box.addEventListener('input', function (e) { if (textLike(e.target)) drawSoon(); else draw(); }); box.addEventListener('change', function (e) { if (!textLike(e.target)) draw(); });
         box.addEventListener('click', function (e) {
           var th = e.target.closest('th[data-sort]');
           if (th) { var k = th.getAttribute('data-sort'); sort = sort.key === k ? { key: k, asc: !sort.asc } : { key: k, asc: k === 's' || k === 'n' || k === 'sector' }; draw(); return; }

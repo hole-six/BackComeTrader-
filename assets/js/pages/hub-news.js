@@ -73,12 +73,22 @@
     return inter / uni;
   }
   // deterministic clustering on normalised title tokens; returns items with .cluster and .hot
+  // token set + size, for jaccard() without rebuilding both sets on every comparison (same value)
+  function tokenSet(tk) { var o = new Set(tk); return { o: o, u: Array.from(o), n: o.size }; }
+  function jaccardSet(a, b) {
+    if (!a.n || !b.n) return 0;
+    var s = a.n <= b.n ? a : b, l = s === a ? b : a, inter = 0;
+    for (var i = 0; i < s.u.length; i++) if (l.o.has(s.u[i])) inter++;
+    return inter / (a.n + b.n - inter);
+  }
   function clusterItems(items) {
-    var sorted = items.slice().sort(function (a, b) { return b.ts - a.ts; }), clusters = [];
+    var sorted = items.slice().sort(function (a, b) { return b.ts - a.ts; }), clusters = [], lo = 0;
     sorted.forEach(function (it) {
-      var tk = tokens(it.title), best = null;
-      for (var i = 0; i < clusters.length; i++) { var c = clusters[i]; if (Math.abs(c.ts - it.ts) <= HOT_WINDOW && jaccard(c.tk, tk) >= 0.5) { best = c; break; } }
-      if (!best) { best = { ts: it.ts, tk: tk, items: [], sources: {} }; clusters.push(best); }
+      var tk = tokens(it.title), ts = tokenSet(tk), best = null;
+      // clusters are created newest first, so the ones within HOT_WINDOW of this (older) item are a tail of the list
+      while (lo < clusters.length && clusters[lo].ts - it.ts > HOT_WINDOW) lo++;
+      for (var i = lo; i < clusters.length; i++) { var c = clusters[i]; if (Math.abs(c.ts - it.ts) <= HOT_WINDOW && jaccardSet(c.set, ts) >= 0.5) { best = c; break; } }
+      if (!best) { best = { ts: it.ts, tk: tk, items: [], sources: {} }; Object.defineProperty(best, 'set', { value: ts, enumerable: false }); clusters.push(best); }
       best.items.push(it); best.sources[it.source] = 1; it.cluster = best;
     });
     clusters.forEach(function (c) { c.n = Object.keys(c.sources).length; c.items.forEach(function (it) { it.hot = c.n >= HOT_MIN_SOURCES; }); });
@@ -157,14 +167,28 @@
       var jobs = RSS_FEEDS.map(function (f) { return getText(MW + f[0], fresh).then(function (x) { return parseRss(x, f[1], f[2]); }).catch(function () { return []; }); });
       jobs.push(getJson(DATA + 'feed.json', fresh).then(function (j) { return (j.items || j).map(function (it) { return { title: it.title, url: it.url, source: it.source, ts: it.ts > 1e12 ? it.ts / 1000 : it.ts, tier: it.tier || 'news', topic: it.topic || topicOf(it.title) }; }); }).catch(function () { return []; }));
       jobs.push(repoItems(fresh));
-      return Promise.all(jobs).then(function (parts) {
+      function merge(parts) {
         var seen = {}, items = [];
-        parts.forEach(function (p) { p.forEach(function (it) { var k = it.url.replace(/[?#].*$/, ''); if (seen[k]) return; seen[k] = 1; items.push(it); }); });
+        parts.forEach(function (p) { (p || []).forEach(function (it) { var k = it.url.replace(/[?#].*$/, ''); if (seen[k]) return; seen[k] = 1; items.push(it); }); });
         items.sort(function (a, b) { return b.ts - a.ts; });
         clusterItems(items);
-        feed = items; return items;
+        return items;
+      }
+      var all = Promise.all(jobs).then(function (parts) { feed = merge(parts); return feed; });
+      if (fresh) return all;
+      // first paint (owner 2026-12-04 "laggy"): our own feed.json (the bulk of the items) plus whatever else answered within
+      // 400 ms of it; the external RSS / GitHub parts that come later are merged in when they arrive (re-rendered in place
+      // while the reader has not scrolled or clicked yet; otherwise they show up on the next view)
+      var got = jobs.map(function (j) { var box = { v: null }; j.then(function (v) { box.v = v; }); return box; });
+      var early = jobs[RSS_FEEDS.length].then(function () { return new Promise(function (r) { setTimeout(r, 400); }); })
+        .then(function () { return { partial: true, items: merge(got.map(function (b) { return b.v; })) }; });
+      return Promise.race([all.then(function (items) { return { items: items }; }), early]).then(function (r) {
+        if (r.partial) { feed = r.items; all.then(function () { if (!touched && st().s !== 'cal' && st().s !== 'pred' && st().s !== 'picks') render(); }); }
+        return r.items;
       });
     }
+    var touched = false;
+    ['scroll', 'click', 'keydown', 'touchstart'].forEach(function (ev) { root.addEventListener(ev, function () { touched = true; }, { passive: true, capture: true, signal: signal }); });
     function repoItems(fresh) {
       var key = 'bct.news.repos';
       try { var c = JSON.parse(sessionStorage.getItem(key) || 'null'); if (c && !fresh && Date.now() - c.t < 10 * 60e3) return Promise.resolve(c.items); } catch (e) { /* storage blocked */ }

@@ -271,18 +271,25 @@
   // Rows: {sym, disp?, name, alt?, exchange?, cat, src}.
   const SRC_PRIO = { HL: 0, VN: 1, US: 2, BN: 3, CME: 4, FX: 5, MACRO: 6 };
   const foldTxt = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/gi, 'd').toLowerCase();
+  function fold(o) {
+    const k = { src: o.disp + '|' + o.sym + '|' + o.alt + '|' + o.name + '|' + o.exchange, d: foldTxt(o.disp || o.sym), s: foldTxt(o.sym), a: foldTxt(o.alt), n: foldTxt(o.name), e: foldTxt(o.exchange) };
+    try { Object.defineProperty(o, '__fold', { value: k, writable: true, configurable: true, enumerable: false }); } catch (e) { /* frozen row */ }
+    return k;
+  }
   function searchRank(universe, q, cat = 'all', src = 'all') {
     const f = foldTxt(q).trim();
     const hits = [];
     (universe || []).forEach((o, i) => {
       if ((cat !== 'all' && o.cat !== cat) || (src !== 'all' && o.src !== src)) return;
-      const d = foldTxt(o.disp || o.sym);
+      // folded keys are memoised on the row (5 000+ rows are ranked on every keystroke; NFD folding is the costly part)
+      const k = o.__fold && o.__fold.src === o.disp + '|' + o.sym + '|' + o.alt + '|' + o.name + '|' + o.exchange ? o.__fold : fold(o);
+      const d = k.d;
       let r = 0;
       if (f) {
         if (d === f) r = 0; else if (d.startsWith(f)) r = 1; else if (d.includes(f)) r = 2;
-        else if (foldTxt(o.sym).includes(f) || foldTxt(o.alt).includes(f)) r = 3;
-        else if (foldTxt(o.name).includes(f)) r = 4;
-        else if (foldTxt(o.exchange) === f) r = 5;
+        else if (k.s.includes(f) || k.a.includes(f)) r = 3;
+        else if (k.n.includes(f)) r = 4;
+        else if (k.e === f) r = 5;
         else return;
       }
       hits.push({ o, r, i, p: SRC_PRIO[o.src] == null ? 9 : SRC_PRIO[o.src], l: d.length });
