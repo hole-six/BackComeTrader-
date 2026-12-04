@@ -18,8 +18,13 @@ export const DEFAULTS = {
   'rewards.referral': { reward_per_million: 10, max_volume_millions: 10, min_volume_usd: 1000000 },
   // Bot EA (server/routes/bot-ea.mjs): the Telegram group eligible partners join to download the bot (served to them only)
   'bot_ea': { telegram_url: 'https://t.me/backcomtradervn' },
+  // Gold price hub (/vi/gia-vang): the "Nhóm tư vấn giá vàng" Telegram button, public via GET /api/public/gold-config
+  'gold': { telegram_url: 'https://t.me/backcomtrader16666' },
   'general': { app_name: 'BackComTrader', default_locale: 'vi', mail_from_name: 'BackComTrader' },
 };
+
+/** Accepted gold Telegram group links (https://t.me/<group> or an invite https://t.me/+<code>). */
+export const GOLD_TG_RE = /^https:\/\/t\.me\/[A-Za-z0-9_+][A-Za-z0-9_+/-]{1,120}$/;
 
 const TTL = 30_000;
 

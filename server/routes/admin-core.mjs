@@ -5,7 +5,7 @@ import { ok, fail, redirect, addCookie, serializeCookie, HttpError } from '../li
 import { readMultipart } from '../lib/multipart.mjs';
 import { tx } from '../lib/db.mjs';
 import { fmt, num } from '../lib/money.mjs';
-import { DEFAULTS } from '../lib/settings.mjs';
+import { DEFAULTS, GOLD_TG_RE } from '../lib/settings.mjs';
 import { EMAIL_RE } from '../lib/users.mjs';
 import { isLocalAdmin, isReservedEmail } from '../lib/roles.mjs';
 import {
@@ -331,6 +331,7 @@ export function registerAdminCoreRoutes(route, app) {
     const key = str(b.key);
     if (!(key in DEFAULTS) && key !== 'system.jobs' && key !== 'treasury.balances') throw new HttpError(422, 'validation_failed', { errors: { key: ['unknown'] } });
     if (!b.value || typeof b.value !== 'object') throw new HttpError(422, 'validation_failed', { errors: { value: ['invalid'] } });
+    if (key === 'gold' && !GOLD_TG_RE.test(String(b.value.telegram_url || ''))) throw new HttpError(422, 'validation_failed', { errors: { telegram_url: ['must_be_t_me_https'] } });
     if (key === 'withdraw.networks') {
       for (const [code, n] of Object.entries(b.value)) {
         if (!/^[a-z0-9_]{2,40}$/.test(code) || !n || typeof n !== 'object') throw new HttpError(422, 'validation_failed', { errors: { [code]: ['invalid'] } });

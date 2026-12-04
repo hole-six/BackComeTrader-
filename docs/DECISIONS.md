@@ -300,6 +300,25 @@
   terms cover the account holder's own use; displaying OANDA prices to site visitors may require OANDA's permission. The
   same caution applies to Swissquote's public quote feed. Turning OANDA off = removing the three keys and restarting.
 
+- **Gold price hub: sources (2026-12-04):** /vi/gia-vang + /en/gold-price read /data/gold/* written by the server job
+  `server/integrations/hub-gold.mjs` (every 5 min 07:30–22:00 ICT, hourly otherwise; ≤ 1 request/s per host; every change
+  kept in SQLite /var/lib/backcomtrader/gold.db; the last good price of a source is served as "stale" when it fails).
+  Domestic sources = the price boards the dealers publish themselves, read server-side, keyless: **PNJ** (edge-api.pnj.io
+  get-gold-price, the JSON behind pnj.com.vn's board, plus get-gold-price-history per day → up to 2 years of backfill, 10 days
+  per run), **Bảo Tín Minh Châu** (btmc.vn/Home/BGiaVang fragment), **Phú Quý** (phuquygroup.vn table), **Mi Hồng**
+  (mihong.vn/gia-vang-trong-nuoc). **SJC** (sjc.com.vn PriceService) answers the VPS with a Cloudflare browser challenge:
+  tried every 6 h, never worked around; SJC bar prices are shown as listed by PNJ (else BTMC / Phú Quý / Mi Hồng), labelled
+  with the dealer's name. **DOJI** serves its board only encrypted (banggia.doji.vn): not used. World: XAU/USD from OANDA
+  when configured, else Swissquote public quotes, else Hyperliquid PAXG (last resort); USD/VND = Vietcombank's public rate
+  XML (sell; ≤ 1 request / 30 min, the feed asks ≤ 1 / 5 min). Converted world price = XAU/USD × USD/VND (VCB sell) ×
+  1.20565. World history before our own polls = COMEX GC front-month daily (Yahoo via the market relay), noted in the file.
+  **Terms:** all are public data published for display; none has a published API licence — check each dealer's ToS before
+  any commercial redistribution, keep the "giá tham khảo, có thể khác tại cửa hàng" disclaimer and the source names. The
+  feature list was inspired by giavangvietnam.com (third party): nothing copied, no data taken from it.
+  Summary: deterministic VI/EN text (no AI) at 08:30 and 15:30 ICT → page, Telegram admin chats, and the gold group when
+  `TELEGRAM_GOLD_CHAT_ID` is set (`server/gold-telegram-setup.mjs`). Telegram button URL = admin setting "gold"
+  (Admin → Cài Đặt → Giá vàng; default https://t.me/backcomtrader16666), public via GET /api/public/gold-config.
+
 ## Deferred
 - **Domain and deployment:** the user will buy the domain and set up hosting later. Do not deploy yet.
 - **Subdomain for the AI comparison hub:** the name is still open (candidates: compare., ai., hoi.). Content is built

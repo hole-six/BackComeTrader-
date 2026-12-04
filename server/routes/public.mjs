@@ -5,6 +5,7 @@ import { exchangeShape } from '../lib/shapes.mjs';
 import { iso, int, pageParams, pageInfo, likeClause } from '../lib/api.mjs';
 import { publicBroker } from '../lib/broker-display.mjs';
 import { createHash } from 'node:crypto';
+import { DEFAULTS, GOLD_TG_RE } from '../lib/settings.mjs';
 
 export const EVENT_TYPES = { checkin: 'Check-in', social: 'Social Media', referral: 'Referral', custom: 'Custom Event' };
 
@@ -130,6 +131,13 @@ export function registerPublicRoutes(route, app) {
     ok(ctx.res, { country: /^[A-Z]{2}$/.test(h) && h !== 'XX' ? h : 'VN' });
   });
   route('GET', '/api/config/event-types', (ctx) => ok(ctx.res, EVENT_TYPES));
+  // GET /api/public/gold-config: the gold page's Telegram group button (admin setting "gold", effective within 30 s)
+  route('GET', '/api/public/gold-config', (ctx) => {
+    const g = app.settings?.get('gold') || {};
+    const url = GOLD_TG_RE.test(String(g.telegram_url || '')) ? g.telegram_url : DEFAULTS.gold.telegram_url;
+    ctx.res.setHeader('Cache-Control', 'public, max-age=60');
+    ok(ctx.res, { telegram_url: url });
+  });
 
   // ---------------------------------------------------------------------------------------------- blog (app posts)
   const cat = (id) => (id ? db.prepare('SELECT * FROM post_categories WHERE id = ?').get(id) : null);
