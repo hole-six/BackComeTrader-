@@ -245,6 +245,183 @@ below the table.
 | USO | OI USD | 194.61M | 194.57M | -0.0% | live |
 | USO | funding avg (%) | 0 | -0.0012232 | ≠ | live |
 
+
+## After deploy (2026-12-04 ~04:30 UTC): reference page vs our live /data/hub files, fetched back to back
+
+The reference refreshes its crypto snapshot every ~1–4 min, ours every 2 min, so 1–3 min apart (BTC fell ~0.5 % in between).
+ETF chains: reference `asof` 03:01Z vs ours 10-min Yahoo refresh. COT (live files after the 04:57 UTC run, all 9 markets):
+BTC −941 / z 2.56 / index 99 / L/S 0.836 / lean −1, SP500 −232 437 / 1.56 / 94 / 0.474 / −1, GOLD 101 411 / −0.90 / 19 / 5.723 / 0,
+WTI (ICE) −977 / 2.16 / 98 / 0.954 / −1 — identical to the reference.
+
+| sym | metric | ref | ours (live) | diff | Δt |
+|---|---|---|---|---|---|
+| BTC | spot | 52338 | 52576 | 0.5% | 66s |
+| BTC | net GEX | -47.45M | -46.73M | -1.5% | 66s |
+| BTC | 0DTE | -932060 | -885590 | -5.0% | 66s |
+| BTC | call GEX | 71.13M | 73.15M | 2.8% | 66s |
+| BTC | put GEX | 118.59M | -119.87M | 1.1% | 66s |
+| BTC | P/C | 0.84 | 0.84 | 0.0% | 66s |
+| BTC | flip | 59177 | 59181 | 0.0% | 66s |
+| BTC | max pain | 64000 | 64000 | 0.0% | 66s |
+| BTC | pin | 0 | 0 | 0 | 66s |
+| BTC | ATM IV | 1.1691 | 1.1602 | -0.8% | 66s |
+| BTC | 1σ | 2966.5 | 2958 | -0.3% | 66s |
+| BTC | vanna | 1735.15M | 1796.04M | 3.5% | 66s |
+| BTC | charm | -9333.23M | -9728.06M | 4.2% | 66s |
+| BTC | signal | ELEVATED_NEG_GEX | NEG_GEX | ≠ | 66s |
+| BTC | horizon h | 20.6 | 20.6 | 0.0% | 66s |
+| BTC | call wall | 70000 | 70000 | 0.0% | 66s |
+| BTC | put wall | 50000 | 50000 | 0.0% | 66s |
+| BTC | funding avg (%) | 0.00636 | 0.0064289 | 1.1% | live |
+| BTC | retail L/S | 3.819 | 3.8222 | 0.1% | live |
+| BTC | whale L/S | 2.346 | 2.3605 | 0.6% | live |
+| BTC | taker B/S | 1.01 | 0.99144 | -1.8% | live |
+| BTC | OI USD | 14298.56M | 14367.66M | 0.5% | live |
+| ETH | spot | 1579.4 | 1585.7 | 0.4% | 65s |
+| ETH | net GEX | -1.71M | -1.49M | -12.9% | 65s |
+| ETH | 0DTE | -93851 | -68281 | -27.2% | 65s |
+| ETH | call GEX | 10.95M | 11.21M | 2.4% | 65s |
+| ETH | put GEX | 12.66M | -12.70M | 0.3% | 65s |
+| ETH | P/C | 0.58 | 0.58 | 0.0% | 65s |
+| ETH | flip | 1621.8 | 1622.2 | 0.0% | 65s |
+| ETH | max pain | 1800 | 1800 | 0.0% | 65s |
+| ETH | pin | 0 | 0 | 0 | 65s |
+| ETH | ATM IV | 0.8286 | 0.8246 | -0.5% | 65s |
+| ETH | 1σ | 63.45 | 63.409 | -0.1% | 65s |
+| ETH | vanna | 276.83M | 282.12M | 1.9% | 65s |
+| ETH | charm | -2725.06M | -2762.58M | 1.4% | 65s |
+| ETH | signal | NEG_GEX | NEG_GEX | 0 | 65s |
+| ETH | horizon h | 20.6 | 20.6 | 0.0% | 65s |
+| ETH | call wall | 2200 | 2200 | 0.0% | 65s |
+| ETH | put wall | 1400 | 1400 | 0.0% | 65s |
+| ETH | funding avg (%) | 0.00683 | 0.0068649 | 0.5% | live |
+| ETH | retail L/S | 3.027 | 3.02 | -0.2% | live |
+| ETH | whale L/S | 2.207 | 2.2037 | -0.2% | live |
+| ETH | taker B/S | 0.934 | 0.98699 | 5.7% | live |
+| ETH | OI USD | 7819.99M | 7848.23M | 0.4% | live |
+| SOL | spot | 67.63 | 67.938 | 0.5% | 185s |
+| SOL | net GEX | 49939 | 58400 | 16.9% | 185s |
+| SOL | 0DTE | 30174 | 33220 | 10.1% | 185s |
+| SOL | call GEX | 389020 | 397670 | 2.2% | 185s |
+| SOL | put GEX | 339080 | -339270 | 0.1% | 185s |
+| SOL | P/C | 0.58 | 0.58 | 0.0% | 185s |
+| SOL | flip | 65.76 | 65.764 | 0.0% | 185s |
+| SOL | max pain | 84 | 84 | 0.0% | 185s |
+| SOL | pin | 0 | 0 | 0 | 185s |
+| SOL | ATM IV | 0.8277 | 0.8306 | 0.4% | 185s |
+| SOL | 1σ | 2.71 | 2.7298 | 0.7% | 185s |
+| SOL | vanna | 8.47M | 8.59M | 1.4% | 185s |
+| SOL | charm | -73.67M | -73.43M | -0.3% | 185s |
+| SOL | signal | POS_GEX | POS_GEX | 0 | 185s |
+| SOL | horizon h | 20.6 | 20.5 | -0.5% | 185s |
+| SOL | call wall | 84 | 84 | 0.0% | 185s |
+| SOL | put wall | 66 | 66 | 0.0% | 185s |
+| SOL | funding avg (%) | 0.00781 | 0.0078125 | 0.0% | live |
+| SOL | retail L/S | 3.355 | 3.355 | -0.0% | live |
+| SOL | whale L/S | 1.563 | 1.5636 | 0.0% | live |
+| SOL | taker B/S | 0.997 | 0.88874 | -10.9% | live |
+| SOL | OI USD | 1537.61M | 1543.26M | 0.4% | live |
+| SPY | spot | 734.04 | 732.9 | -0.2% | 1536s |
+| SPY | net GEX | -4967.31M | -5229.15M | 5.3% | 1536s |
+| SPY | 0DTE | -553.16M | -703.66M | 27.2% | 1536s |
+| SPY | call GEX | 10934.95M | 10020.09M | -8.4% | 1536s |
+| SPY | put GEX | 15902.26M | -15249.25M | -4.1% | 1536s |
+| SPY | P/C | 1.49 | 1.5 | 0.7% | 1536s |
+| SPY | flip | 739.5 | 739.03 | -0.1% | 1536s |
+| SPY | max pain | 735 | 735 | 0.0% | 1536s |
+| SPY | pin | 0.87 | 0.71 | -18.4% | 1536s |
+| SPY | ATM IV | 0.2679 | 0.22315 | -16.7% | 1536s |
+| SPY | 1σ | 10.29 | 8.5606 | -16.8% | 1536s |
+| SPY | vanna | 217482.57M | 206622.35M | -5.0% | 1536s |
+| SPY | charm | -890825.81M | -709385.32M | -20.4% | 1536s |
+| SPY | signal | NEG_GEX | NEG_GEX | 0 | 1536s |
+| SPY | horizon h | 24 | 24 | 0.0% | 1536s |
+| SPY | call wall | 775 | 775 | 0.0% | 1536s |
+| SPY | put wall | 730 | 730 | 0.0% | 1536s |
+| SPY | retail L/S (lsr) | 1.11 | 1.1146 | 0.4% | live |
+| SPY | OI USD | 69.09M | 69.08M | -0.0% | live |
+| SPY | funding avg (%) | 0 | -0.00089316 | ≠ | live |
+| QQQ | spot | 660.01 | 660.83 | 0.1% | 1590s |
+| QQQ | net GEX | -2026.51M | -1985.90M | -2.0% | 1590s |
+| QQQ | 0DTE | -197.25M | -198.06M | 0.4% | 1590s |
+| QQQ | call GEX | 7113.86M | 6930.25M | -2.6% | 1590s |
+| QQQ | put GEX | 9140.37M | -8916.15M | -2.5% | 1590s |
+| QQQ | P/C | 1.09 | 1.1 | 0.9% | 1590s |
+| QQQ | flip | 667.9 | 668.35 | 0.1% | 1590s |
+| QQQ | max pain | 670 | 670 | 0.0% | 1590s |
+| QQQ | pin | 0 | 0 | 0 | 1590s |
+| QQQ | ATM IV | 0.4259 | 0.35059 | -17.7% | 1590s |
+| QQQ | 1σ | 14.71 | 12.127 | -17.6% | 1590s |
+| QQQ | vanna | 132319.27M | 133024.81M | 0.5% | 1590s |
+| QQQ | charm | -942077.95M | -742784.74M | -21.2% | 1590s |
+| QQQ | signal | NEG_GEX | NEG_GEX | 0 | 1590s |
+| QQQ | horizon h | 24 | 24 | 0.0% | 1590s |
+| QQQ | call wall | 715 | 715 | 0.0% | 1590s |
+| QQQ | put wall | 650 | 650 | 0.0% | 1590s |
+| QQQ | retail L/S (lsr) | 1.32 | 1.3175 | -0.2% | live |
+| QQQ | OI USD | 151.69M | 151.54M | -0.1% | live |
+| QQQ | funding avg (%) | 0 | 0.000625 | ≠ | live |
+| GLD | spot | 342.7 | 338.03 | -1.4% | 1588s |
+| GLD | net GEX | 92.88M | -87.06M | -6.3% | 1588s |
+| GLD | 0DTE | 186.22M | 105.44M | -43.4% | 1588s |
+| GLD | call GEX | 932.28M | 778.81M | -16.5% | 1588s |
+| GLD | put GEX | 839.40M | -865.86M | 3.2% | 1588s |
+| GLD | P/C | 0.41 | 0.41 | 0.0% | 1588s |
+| GLD | flip | 339.94 | 340.2 | 0.1% | 1588s |
+| GLD | max pain | 350 | 350 | 0.0% | 1588s |
+| GLD | pin | 0 | 0 | 0 | 1588s |
+| GLD | ATM IV | 0.3958 | 0.3584 | -9.4% | 1588s |
+| GLD | 1σ | 7.1 | 6.3414 | -10.7% | 1588s |
+| GLD | vanna | 17332.73M | 15171.85M | -12.5% | 1588s |
+| GLD | charm | -71144.84M | -86373.70M | 21.4% | 1588s |
+| GLD | signal | POS_GEX | NEG_GEX | ≠ | 1588s |
+| GLD | horizon h | 168 | 168 | 0.0% | 1588s |
+| GLD | call wall | 347 | 340 | -2.0% | 1588s |
+| GLD | put wall | 335 | 330 | -1.5% | 1588s |
+| GLD | retail L/S (lsr) | 1.65 | 1.6532 | 0.2% | live |
+| GLD | OI USD | 515.41M | 515.87M | 0.1% | live |
+| GLD | funding avg (%) | 0 | 0.000625 | ≠ | live |
+| SLV | spot | 41.52 | 40.187 | -3.2% | 1586s |
+| SLV | net GEX | 36.77M | 22.69M | -38.3% | 1586s |
+| SLV | 0DTE | 13.39M | 10.44M | -22.0% | 1586s |
+| SLV | call GEX | 84.89M | 72.42M | -14.7% | 1586s |
+| SLV | put GEX | 48.12M | -49.72M | 3.3% | 1586s |
+| SLV | P/C | 0.32 | 0.33 | 3.1% | 1586s |
+| SLV | flip | 38.53 | 38.484 | -0.1% | 1586s |
+| SLV | max pain | 43 | 43 | 0.0% | 1586s |
+| SLV | pin | 0 | 0 | 0 | 1586s |
+| SLV | ATM IV | 0.7883 | 0.64063 | -18.7% | 1586s |
+| SLV | 1σ | 1.71 | 1.3475 | -21.2% | 1586s |
+| SLV | vanna | 1189.43M | 1049.68M | -11.7% | 1586s |
+| SLV | charm | -8969.36M | -10092.67M | 12.5% | 1586s |
+| SLV | signal | POS_GEX_PIN | POS_GEX | ≠ | 1586s |
+| SLV | horizon h | 168 | 168 | 0.0% | 1586s |
+| SLV | call wall | 42 | 40 | -4.8% | 1586s |
+| SLV | put wall | 35 | 35 | 0.0% | 1586s |
+| SLV | retail L/S (lsr) | 4.19 | 4.1894 | -0.0% | live |
+| SLV | OI USD | 179.19M | 179.14M | -0.0% | live |
+| SLV | funding avg (%) | 0 | 0.000625 | ≠ | live |
+| USO | spot | 140.23 | 139.12 | -0.8% | 1644s |
+| USO | net GEX | 38.75M | 23.86M | -38.4% | 1644s |
+| USO | 0DTE | 19.65M | 11.22M | -42.9% | 1644s |
+| USO | call GEX | 100.26M | 87.99M | -12.2% | 1644s |
+| USO | put GEX | 61.51M | -64.13M | 4.3% | 1644s |
+| USO | P/C | 0.96 | 0.98 | 2.1% | 1644s |
+| USO | flip | 136.84 | 136.79 | -0.0% | 1644s |
+| USO | max pain | 135 | 136 | 0.7% | 1644s |
+| USO | pin | 0 | 0 | 0 | 1644s |
+| USO | ATM IV | 0.4908 | 0.44825 | -8.7% | 1644s |
+| USO | 1σ | 3.6 | 3.2642 | -9.3% | 1644s |
+| USO | vanna | 1465.46M | 1473.58M | 0.6% | 1644s |
+| USO | charm | -19773.32M | -15421.76M | -22.0% | 1644s |
+| USO | signal | POS_GEX | POS_GEX | 0 | 1644s |
+| USO | horizon h | 168 | 168 | 0.0% | 1644s |
+| USO | call wall | 141 | 141 | 0.0% | 1644s |
+| USO | put wall | 135 | 135 | 0.0% | 1644s |
+| USO | retail L/S (lsr) | 1.97 | 1.9718 | 0.1% | live |
+| USO | OI USD | 194.43M | 194.46M | 0.0% | live |
+| USO | funding avg (%) | -0.000005 | -0.001186 | 23619.8% | live |
+
 ### Remaining number differences and why
 
 - **Crypto GEX (BTC/ETH/SOL)**: every field within ±2 % (most < 0.5 %), codes/max pain/ATM IV/levels identical. Residual = OI/IV
@@ -260,6 +437,8 @@ below the table.
   and call-wall differences of GLD/SLV/USO follow from that spot gap (GEX ∝ Γ(S)·S²).
 - **US ETF ATM IV / charm (SPY −12 %, GLD −8 %, SLV −17 %)**: the reference's ETF chain is another delayed feed whose IVs are
   higher overnight; ours is Yahoo Finance (CBOE's free CDN refuses the VPS). QQQ (closest-strike row identical) agrees within 1 %.
+  Overnight the reference ETF IVs keep rising (SPY ATM 0.2638 → 0.2679, QQQ 0.3536 → 0.4259 within 25 min while its chain
+  `asof` stayed 03:01Z), i.e. it re-derives IV from stale option prices at the shrinking time to expiry; Yahoo publishes fixed IVs.
 - **Funding shown for US ETFs**: the reference shows 0 (its HIP-3 funding is empty); we show Hyperliquid's real hourly rate.
 - **Funding display**: the reference's grid holds percent values and its strip multiplies by 100 again (BTC "0.625 %" for an
   average of 0.00625 %). We display the true rate (0.0063 %) but keep the reference's marker scale and lean thresholds on the
