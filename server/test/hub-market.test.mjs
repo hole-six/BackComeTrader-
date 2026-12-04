@@ -114,7 +114,7 @@ describe('hub-market jobs', () => {
     const st = spotEntry(d, w, S);
     const ref = S.engine2(d.slice(0, -1), d.slice(-1), S.PIVOT.daily);
     assert.deepEqual(st.g, ref.g.slice(-8)); assert.equal(st.n, ref.n); assert.equal(st.ns, ref.ns); assert.equal(st.lv, ref.ne);
-    assert.equal(st.ne, st.g[st.g.length - 1].p);
+    assert.equal(st.ne, st.g[st.g.length - 1].p); assert.equal(st.engine, 'bct-pivot-v2');
     assert.equal(st.rd, S.regimeDaily(d)); assert.equal(st.rw, S.regimeDaily(w));
     const last = st.g[st.g.length - 1], t = last.t / 1000;
     const b4 = [{ time: t, open: 1, high: last.s === 1 ? st.lv - 1 : st.lv + 1, low: last.s === 1 ? st.lv - 2 : st.lv + 0.5, close: 1 }, { time: t + 14400, open: 1, high: st.lv + 0.7, low: st.lv - 0.7, close: 1 }];
@@ -264,8 +264,8 @@ describe('hub-market jobs', () => {
     assert.equal(inWindow(at(9), STOCKS.vn.win), true); assert.equal(inWindow(at(3), STOCKS.vn.win), false);
     assert.equal(inWindow(at(23), STOCKS.us.win), true); assert.equal(inWindow(at(2), STOCKS.us.win), true); assert.equal(inWindow(at(12), STOCKS.us.win), false);
     const codes = Array.from({ length: 300 }, (_, i) => 'S' + i), rows = {}, skip = { S250: at(1) };
-    codes.slice(0, 200).forEach((c, i) => { rows[c] = { at: at(-30) + i, lq: 1 }; }); // yesterday: stale
-    rows.S5 = { at: at(2), lq: 1 }; // fresh
+    const E = 'bct-pivot-v2'; codes.slice(0, 200).forEach((c, i) => { rows[c] = { at: at(-30) + i, lq: 1, engine: E }; }); // yesterday: stale
+    rows.S5 = { at: at(2), lq: 1, engine: E }; // fresh
     const cfg = { chunk: 120, win: [8.5, 16.5] };
     const outside = stockQueue(codes, { rows, skip }, at(4), cfg);
     assert.deepEqual(outside, codes.slice(200).filter((c) => c !== 'S250')); // outside the window: only the missing codes (S250 parked)
@@ -273,6 +273,7 @@ describe('hub-market jobs', () => {
     assert.equal(inside.length, 120); assert.deepEqual(inside.slice(0, 99), outside);
     assert.ok(!inside.includes('S5') && !inside.includes('S250')); assert.equal(inside[99], 'S0'); // oldest stale next
     assert.deepEqual(stockQueue(codes, { rows: {}, skip: { S0: at(-30) } }, at(4), cfg)[0], 'S0'); // a day-old skip is retried
+    assert.deepEqual(stockQueue(['A', 'B'], { rows: { A: { at: at(2), lq: 1, engine: 'bct-sar-v1' }, B: { at: at(2), lq: 1, engine: E } }, skip: {} }, at(4), cfg), ['A']); // older engine → recomputed now
   });
 
   test('job table: cadences and output files', () => {

@@ -91,7 +91,7 @@ export function spotEntry(d1, w1, S = sig()) {
   const st = S.engine2(d1.slice(0, -1), d1.slice(-1), S.PIVOT.daily);
   st.lv = st.ne; if (st.n >= 0 && st.g.length) st.ne = st.g[st.g.length - 1].p;
   st.rd = S.regimeDaily(d1); st.rw = S.regimeDaily(w1); st.p = d1.length ? d1[d1.length - 1].close : null;
-  st.sp = sparkOf(d1, S); st.g = st.g.slice(-8); delete st.ph; delete st.pl;
+  st.sp = sparkOf(d1, S); st.g = st.g.slice(-8); st.engine = ENGINE; delete st.ph; delete st.pl;
   return st;
 }
 /** The reference fills a daily breakout at the extreme of the first 4h bar that crossed the level: refine the last signal. */
@@ -414,7 +414,8 @@ const sig5 = (v) => (Number.isFinite(v) ? +v.toPrecision(5) : v);
 /** Which codes this run should (re)compute: missing first, then rows older than 20 h when inside the window. */
 export function stockQueue(codes, file, nowMs, cfg) {
   const rows = (file && file.rows) || {}, skip = (file && file.skip) || {}, old = nowMs - 20 * 3_600_000, inWin = inWindow(nowMs, cfg.win);
-  const missing = codes.filter((c) => (!rows[c] || rows[c].lq == null) && !(skip[c] > old)); // rows from the old format count as missing
+  // rows from the old format or an older engine count as missing (recomputed first, any time of day)
+  const missing = codes.filter((c) => (!rows[c] || rows[c].lq == null || rows[c].engine !== ENGINE) && !(skip[c] > old));
   const stale = inWin ? codes.filter((c) => rows[c] && !(rows[c].at > old)).sort((a, b) => (rows[a].at || 0) - (rows[b].at || 0)) : [];
   return [...missing, ...stale].slice(0, cfg.chunk);
 }
