@@ -355,7 +355,8 @@ export function valuation(f, shares, icb2) {
  *               FY end and the FY's quarter ends (bonus shares issued during the year weigh in like a 4-quarter EPS)
  *   pe          year-end close / epsAvg               pb  year-end close / BVPS, BVPS = total equity (incl. minorities) / shares
  *   roe, roa    parent NPAT / average parent equity, / average total assets (opening + closing)
- *   nm          total NPAT (incl. minorities) / revenue    de  total liabilities (assets − equity) / total equity
+ *   nm          parent NPAT / revenue (nmAll: total NPAT incl. minorities; banks: / net interest income)
+ *   de          total liabilities (assets − equity) / total equity
  *   roic        EBIT × (1 − tax rate) / average (total equity + borrowings)      dy  cash dividends paid / year-end cap
  *   ev          (year-end cap + borrowings − cash) / EBITDA      ps  year-end cap / revenue
  */
@@ -378,13 +379,14 @@ export function fyRatios(f, i, ye) {
   const debt = debtOf(o), ebit = ebitOf(o);
   const ebitda = !fin && isNum(ebit) && isNum(o.da) ? ebit + o.da : null;
   const icA = avg2(add0(o.eqTot, debt), i > 0 ? add0(p.eqTot, debtOf(p)) : null);
-  const npAll = isNum(o.npAll) ? o.npAll : o.np;
+  const npAll = isNum(o.npAll) ? o.npAll : o.np, revN = bank && o.nii > 0 ? o.nii : o.rev;
   return {
     year: f.fy.years[i], sh, mc, eps, bvps,
     pe: px && eps > 0 ? px / eps : null, pb: px && bvps > 0 ? px / bvps : null, ps: mc && o.rev > 0 ? mc / o.rev : null,
     ev: mc && ebitda > 0 ? (mc + (debt || 0) - (o.cash || 0)) / ebitda : null,
     roe: isNum(o.np) && eqA > 0 ? o.np / eqA * 100 : null, roa: isNum(o.np) && taA > 0 ? o.np / taA * 100 : null,
-    nm: isNum(npAll) && (bank && o.nii > 0 ? o.nii : o.rev) > 0 ? npAll / (bank && o.nii > 0 ? o.nii : o.rev) * 100 : null, // banks: / net interest income
+    // net margin: parent NPAT (screener column); nmAll: total NPAT incl. minorities (ratios table). Banks: / net interest income
+    nm: isNum(o.np) && revN > 0 ? o.np / revN * 100 : null, nmAll: isNum(npAll) && revN > 0 ? npAll / revN * 100 : null,
     gm: fin || pos(o.gp, o.rev) == null ? null : o.gp / o.rev * 100,
     de: isNum(o.ta) && o.eqTot > 0 ? (o.ta - o.eqTot) / o.eqTot : null,
     roic: !fin && isNum(ebit) && icA > 0 ? ebit * (1 - taxRate(o)) / icA * 100 : null,
@@ -455,7 +457,7 @@ function yearMetrics(f, i, ye) {
     at: fin ? null : pos(o.rev, avg2(o.ta, i > 0 ? p.ta : null)),
     // ratios table (fyRatios: the screener's last-FY convention, per year)
     pe: R.pe ?? null, pb: R.pb ?? null, ps: R.ps ?? null, ev: fin ? null : R.ev ?? null, roeA: R.roe ?? null, roa: R.roa ?? null,
-    nm: R.nm ?? null, epsA: R.eps ?? null, bvps: R.bvps ?? null, dyA: R.dy ?? null, deA: R.de ?? null,
+    nm: R.nmAll ?? null, epsA: R.eps ?? null, bvps: R.bvps ?? null, dyA: R.dy ?? null, deA: R.de ?? null,
   };
   return m;
 }
@@ -745,7 +747,7 @@ export async function buildFundamentals(ctx, opts = {}) {
     if (!last) fresh.push(s); else if (opts.symbols || old || now - last >= refreshMs) due.push([s, old ? 0 : last]);
   }
   fresh.sort((a, b) => valueOf(b) - valueOf(a) || (a < b ? -1 : 1));
-  due.sort((a, b) => a[1] - b[1]);
+  due.sort((a, b) => a[1] - b[1] || valueOf(b[0]) - valueOf(a[0]));
   const queue = [...fresh, ...due.map((d) => d[0])].slice(0, maxSymbols);
   const lastYear = ictYear(now) - 1;
   const yearEnds = queue.length ? await yearEndCloses(ctx, lastYear, opts) : {};

@@ -124,7 +124,8 @@ describe('vn-fundamentals: extraction and ratio math', () => {
     assert.equal(r.pe, r2(26400 / eps)); assert.equal(r.pe, 12.02); // ref 11.98
     assert.equal(r.pb, r2(26400 / (A(2025, 1, 14000) * 1e9 / sh25))); assert.equal(r.pb, 1.54); // ref 1.54 (BVPS 17 096)
     assert.equal(r.ps, r2(mcY / A(2025, 2, 21001)));
-    assert.equal(r.nm, r2(A(2025, 2, 23003) / A(2025, 2, 21001) * 100)); assert.equal(r.nm, 9.94); // ref 9.94
+    assert.equal(r.nm, r2(A(2025, 2, 23000) / A(2025, 2, 21001) * 100)); assert.equal(r.nm, 9.9); // ref 9.9 (parent NPAT)
+    assert.equal(r2(V.fyRatios(hpg, hpg.fy.years.length - 1, 26.4).nmAll), r2(A(2025, 2, 23003) / A(2025, 2, 21001) * 100)); // ratios table: ref 9.94
     const peq = (y) => A(y, 1, 14000) - A(y, 1, 14240);
     assert.equal(r.roe, r2(A(2025, 2, 23000) / ((peq(2025) + peq(2024)) / 2) * 100)); // ref 12.57
     assert.equal(r.roa, r2(A(2025, 2, 23000) / ((A(2025, 1, 12700) + A(2024, 1, 12700)) / 2) * 100)); assert.equal(r.roa, 6.41); // ref 6.41
