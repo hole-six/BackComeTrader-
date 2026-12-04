@@ -55,6 +55,9 @@
     var oh = off / 60, os = (oh >= 0 ? '+' : '-') + (Math.abs(oh) % 1 ? Math.abs(oh).toFixed(1) : Math.abs(oh));
     return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate()) + ' ' + pad2(d.getUTCHours()) + ':' + pad2(d.getUTCMinutes()) + ' (UTC' + os + ')';
   }
+  // daily pages: local date "YYYY-MM-DD" and whole days held
+  function fmtDay(ms, tzMin) { return fmtLocal(ms, tzMin).slice(0, 10); }
+  function days(ms, lang) { if (!isNum(ms) || ms < 0) return '—'; var d = Math.floor(ms / 86400000); return d + (lang === 'en' ? (d === 1 ? ' day' : ' days') : ' ngày'); }
   function fmtHMS(ms, tzMin) { var off = tzMin == null ? -new Date(ms).getTimezoneOffset() : tzMin; var d = new Date(ms + off * 60000); return pad2(d.getUTCHours()) + ':' + pad2(d.getUTCMinutes()) + ':' + pad2(d.getUTCSeconds()); }
 
   // ---------------------------------------------------------------- multi-TF state (HUB-signal-structure-11/12)
@@ -117,6 +120,109 @@
     }
     if (side >= 0) { st.n = side; st.ne = entry; st.nt = g[g.length - 1].t; st.ns = ns; st.nb = bars.length - 1 - entryIdx; }
     return st;
+  }
+
+  // ---------------------------------------------------------------- BackComTrader signal engine v2 (pivot stop-and-reverse)
+  // Parameters fitted 2026-12-04 so the board numbers line up with what the reference publishes for the same public
+  // candles (docs/research/rea/turtle-hub/signal-structure/GAP-signal-2026-12-04.md §Numeric parity). Our own code.
+  //   Pivot high at bar k (closed bars of the pivot TF) = high strictly above the L bars before and the R bars after it;
+  //   it becomes usable once bar k+R has closed. Same for pivot lows. A finer "trigger" TF (perps: 15m pivots / 5m
+  //   triggers; daily boards: D1 pivots / D1 triggers) is scanned bar by bar: high above the latest pivot high → LONG,
+  //   low below the latest pivot low → SHORT (always in the market, every signal closes the previous one).
+  //   Signal price p = the trigger bar's extreme (high for a long, low for a short); live entry level ne = the pivot that
+  //   was crossed (the bar's open when it gapped through); original stop x = the latest opposite pivot at entry; current
+  //   stop ns = the latest opposite pivot now (the level that would reverse the position).
+  var PIVOT = { perp: { L: 26, R: 10, sec: 900, trigSec: 300 }, daily: { L: 11, R: 6, sec: 86400, trigSec: 86400 } };
+  function rp(v) { return !isNum(v) ? null : Math.abs(v) >= 1 ? Math.round(v * 100) / 100 : +v.toPrecision(6); }
+  function pivotEvents(bars, L, R, sec) {
+    var ev = [];
+    for (var i = L + R; i < bars.length; i++) {
+      var k = i - R, hk = bars[k].high, lk = bars[k].low, H = true, Lo = true;
+      for (var j = k - L; j <= i && (H || Lo); j++) { if (j === k) continue; if (bars[j].high >= hk) H = false; if (bars[j].low <= lk) Lo = false; }
+      var at = bars[i].time + sec; if (H) ev.push({ at: at, t: 'h', v: hk }); if (Lo) ev.push({ at: at, t: 'l', v: lk });
+    }
+    return ev;
+  }
+  // pivotBars: CLOSED bars of the pivot TF; trigBars: finer bars (the forming one may be last). Before trigBars[0] the
+  // closed pivot bars act as triggers, so the history reaches as far back as the pivot data.
+  function engine2(pivotBars, trigBars, opt) {
+    var o = Object.assign({}, PIVOT.perp, opt || {}), g = [];
+    var st = { g: g, n: -1, ne: null, nt: null, ns: null, nb: 0, x: null, ph: null, pl: null, engine: 'bct-pivot-v2' };
+    pivotBars = pivotBars || []; trigBars = trigBars || [];
+    if (pivotBars.length < o.L + o.R + 2) return st;
+    var ev = pivotEvents(pivotBars, o.L, o.R, o.sec), e = 0, ph = null, pl = null, side = -1, ne = null, x = null, entryI = 0;
+    var t0 = trigBars.length ? trigBars[0].time : Infinity, seq = [];
+    for (var i = 0; i < pivotBars.length; i++) if (pivotBars[i].time < t0) seq.push(pivotBars[i]);
+    for (var j = 0; j < trigBars.length; j++) seq.push(trigBars[j]);
+    for (var n = 0; n < seq.length; n++) {
+      var b = seq[n];
+      while (e < ev.length && ev[e].at <= b.time) { if (ev[e].t === 'h') ph = ev[e].v; else pl = ev[e].v; e++; }
+      if (ph != null && side !== 1 && b.high > ph) { side = 1; ne = b.open > ph ? b.open : ph; x = pl; entryI = n; g.push({ t: b.time * 1000, s: 1, p: b.high, x: rp(pl) }); }
+      else if (pl != null && side !== 0 && b.low < pl) { side = 0; ne = b.open < pl ? b.open : pl; x = ph; entryI = n; g.push({ t: b.time * 1000, s: 0, p: b.low, x: rp(ph) }); }
+    }
+    while (e < ev.length) { if (ev[e].t === 'h') ph = ev[e].v; else pl = ev[e].v; e++; } // pivots confirmed by the last closed bar
+    st.ph = ph; st.pl = pl;
+    if (side >= 0) { st.n = side; st.ne = ne; st.nt = g[g.length - 1].t; st.x = rp(x); st.ns = rp(side === 1 ? pl : ph); st.nb = seq.length - 1 - entryI; }
+    st.p = seq.length ? seq[seq.length - 1].close : null;
+    return st;
+  }
+  // Keep the signals of an earlier run that are older than this run's data window (the server keeps growing the history
+  // past the 5 000-bar API window); newer ones always come from the fresh computation.
+  function mergeHistory(oldG, newG, fromMs) {
+    var keep = (oldG || []).filter(function (s) { return s.t < fromMs; });
+    var fresh = (newG || []).filter(function (s) { return s.t >= fromMs; });
+    if (keep.length && fresh.length && keep[keep.length - 1].s === fresh[0].s) keep.pop(); // the side must alternate
+    return keep.concat(fresh);
+  }
+
+  // Regime per timeframe, v2 (fitted the same way). Perp board (1H/4H/1D): share of the last 80 closes above SMA(30)
+  // ≥ 60 % with the close above SMA(200) → up; ≤ 40 % with the close below SMA(200) → down; else sideways; < 200 bars →
+  // neutral. Daily boards (D1/W1): correlation of log close with time over 100 bars, |r| ≥ 0.36 → up/down by sign, else
+  // sideways; < 101 bars → null ("not enough data").
+  function smaAt(bars, n, end) { if (end - n + 1 < 0) return null; var s = 0; for (var i = end - n + 1; i <= end; i++) s += bars[i].close; return s / n; }
+  function regimePerp(bars, o) {
+    o = Object.assign({ sp: 200, sr: 30, sw: 80, lo: 40, hi: 60 }, o || {});
+    if (!bars || bars.length < o.sp) return 0;
+    var n = bars.length - 1, up = 0, cnt = 0;
+    for (var i = n - o.sw + 1; i <= n; i++) { var m = smaAt(bars, o.sr, i); if (m == null) continue; cnt++; if (bars[i].close > m) up++; }
+    var share = cnt ? up / cnt * 100 : 50, sp = smaAt(bars, o.sp, n), last = bars[n].close;
+    return share >= o.hi && last > sp ? 1 : share <= o.lo && last < sp ? -1 : 2;
+  }
+  function trendCorr(bars, n) {
+    var e = bars.length - 1, sx = 0, sy = 0, sxx = 0, sxy = 0, syy = 0;
+    for (var i = 0; i < n; i++) { var y = Math.log(bars[e - n + 1 + i].close); sx += i; sy += y; sxx += i * i; sxy += i * y; syy += y * y; }
+    var d = Math.sqrt((n * sxx - sx * sx) * (n * syy - sy * sy)); return d ? (n * sxy - sx * sy) / d : 0;
+  }
+  function regimeDaily(bars, o) {
+    o = Object.assign({ n: 100, t: 0.36 }, o || {});
+    if (!bars || bars.length < o.n + 1) return null;
+    var r = trendCorr(bars, o.n); return Math.abs(r) >= o.t ? (r > 0 ? 1 : -1) : 2;
+  }
+  // Multi-timeframe label, codes ordered fast → slow (null = timeframe unavailable, 0 = neutral). Rules:
+  //   1 all up · 2 all down · 3 mostly up · 4 mostly down · 5 all sideways · 6 up and down at once · 7 in transition
+  //   8 only one timeframe available · 9 not enough data. "Mostly" = the trend holds a strict majority, or the fastest
+  //   timeframe carries it with no opposite trend; otherwise a lone trend next to sideways frames is a transition.
+  function confluence2(codes) {
+    var c = (codes || []).filter(function (x) { return x != null; });
+    if (!c.length) return { k: 'neutral', rule: 9 };
+    if (c.length === 1) return { k: 'neutral', rule: 8, one: c[0] };
+    var up = 0, dn = 0, sw = 0; c.forEach(function (x) { if (x === 1) up++; else if (x === -1) dn++; else if (x === 2) sw++; });
+    if (up === c.length) return { k: 'uptrend', rule: 1 };
+    if (dn === c.length) return { k: 'downtrend', rule: 2 };
+    if (sw === c.length) return { k: 'sideways', rule: 5 };
+    if (up && dn) return { k: 'sideways', rule: 6 };
+    var d = up ? 1 : dn ? -1 : 0, t = up || dn;
+    if (d && (t * 2 > c.length || c[0] === d)) return d === 1 ? { k: 'uptrend', rule: 3 } : { k: 'downtrend', rule: 4 };
+    return { k: 'neutral', rule: 7 };
+  }
+
+  // Binance spot board universe: every USDT pair with ≥ $200K 24 h quote volume, minus the coins already on the perp
+  // table (BTC, ETH, SOL), stablecoins, wrapped coins, gold tokens and leveraged tokens; by volume, at most 450.
+  var SPOT_SKIP = /^(BTC|ETH|SOL|USDC|FDUSD|TUSD|USDP|DAI|EUR|AEUR|BUSD|USD1|XUSD|BFUSD|RLUSD|RWUSD|USDE|PYUSD|UST|USTC|WBTC|WBETH|BETH|PAXG|XAUT)USDT$/;
+  function spotUniverse(tickers, opt) {
+    var o = Object.assign({ minVol: 2e5, max: 450 }, opt || {});
+    return (tickers || []).filter(function (t) { return /^[A-Z0-9]+USDT$/.test(t.symbol) && !/(UP|DOWN|BULL|BEAR)USDT$/.test(t.symbol) && !SPOT_SKIP.test(t.symbol) && +t.lastPrice > 0 && +t.quoteVolume >= o.minVol; })
+      .sort(function (a, b) { return +b.quoteVolume - +a.quoteVolume; }).slice(0, o.max).map(function (t) { return t.symbol.replace(/USDT$/, ''); });
   }
 
   // ---------------------------------------------------------------- trade panel (HUB-signal-structure-14/15)
@@ -226,6 +332,8 @@
     return { up: v[v.length - 1] >= v[0], points: pts };
   }
   function confColor(label) { var s = String(label || '').toLowerCase(); if (/giảm|down/.test(s)) return 'downtrend'; if (/tăng|up\b|up /.test(s) || / up$/.test(s)) return 'uptrend'; if (/ngang|sideways/.test(s)) return 'sideways'; return 'neutral'; }
+  // perp sparklines: 7D = hourly closes (60 points), 30D = 4-hour closes (48 points), 1Y = daily closes (52 points)
+  function perpSpark(h1, h4, d1) { var c = function (b) { return b.close; }; return { 7: downsample((h1 || []).slice(-168).map(c), 60), 30: downsample((h4 || []).slice(-180).map(c), 48), 365: downsample((d1 || []).slice(-365).map(c), 52) }; }
   function downsample(arr, n) { if (arr.length <= n) return arr.slice(); var out = []; for (var i = 0; i < n; i++) out.push(arr[Math.round(i * (arr.length - 1) / (n - 1))]); return out; }
   function sortValue(text) { var s = String(text == null ? '' : text).replace(/[,$%R×]/g, '').trim(); if (!s || s === '—' || s === '·') return null; var m = s.match(/^[+-]?\d+(\.\d+)?/); return m ? parseFloat(m[0]) : s.toLowerCase(); }
   function sortRows(rows, dir) {
@@ -339,14 +447,15 @@
   function niceStep(x) { if (!(x > 0)) return 1; var e = Math.pow(10, Math.floor(Math.log10(x))), f = x / e; return (f < 1.5 ? 1 : f < 3.5 ? 2 : f < 7.5 ? 5 : 10) * e; }
 
   return {
-    fmtNum: fmtNum, fmtUsdPrice: fmtUsdPrice, signed: signed, fmtUsdShort: fmtUsdShort, duration: duration, fmtLocal: fmtLocal, fmtHMS: fmtHMS,
+    fmtNum: fmtNum, fmtUsdPrice: fmtUsdPrice, signed: signed, fmtUsdShort: fmtUsdShort, duration: duration, fmtLocal: fmtLocal, fmtDay: fmtDay, days: days, fmtHMS: fmtHMS,
     confluence: confluence, gaugeZone: gaugeZone, needle: needle, glyph: glyph, boardGlyph: boardGlyph, chipsText: chipsText, regimeCode: regimeCode, REGIME_KEY: REGIME_KEY, STATE_CODE: STATE_CODE,
-    ENGINE: ENGINE, engine: engine, wilderAtr: wilderAtr, openPnl: openPnl, pairHistory: pairHistory, HIST_VISIBLE: HIST_VISIBLE, lastR: lastR,
+    ENGINE: ENGINE, engine: engine, wilderAtr: wilderAtr, PIVOT: PIVOT, rp: rp, pivotEvents: pivotEvents, engine2: engine2, mergeHistory: mergeHistory,
+    regimePerp: regimePerp, regimeDaily: regimeDaily, trendCorr: trendCorr, confluence2: confluence2, spotUniverse: spotUniverse, openPnl: openPnl, pairHistory: pairHistory, HIST_VISIBLE: HIST_VISIBLE, lastR: lastR,
     livePct: livePct, TF_MS: TF_MS, remainTo: remainTo, countdown: countdown,
     WHALE_STEPS: WHALE_STEPS, whaleLabel: whaleLabel, venueLabel: venueLabel, macroBadge: macroBadge, macroRegime: macroRegime,
     liqSummary: liqSummary, liqPriceLabel: liqPriceLabel, rescaleBins: rescaleBins, ratioSide: ratioSide, posLeans: posLeans, optLevels: optLevels,
     LAYOUT: LAYOUT, clamp: clamp, layoutAfterDrag: layoutAfterDrag, wlCounts: wlCounts, wlParse: wlParse,
-    boardPrice: boardPrice, rowPrice: rowPrice, spark: spark, confColor: confColor, downsample: downsample, sortValue: sortValue, sortRows: sortRows,
+    boardPrice: boardPrice, rowPrice: rowPrice, spark: spark, perpSpark: perpSpark, confColor: confColor, downsample: downsample, sortValue: sortValue, sortRows: sortRows,
     LIQ_TIERS: LIQ_TIERS, liqModel: liqModel, ncdf: ncdf, npdf: npdf, parseInstrument: parseInstrument, bsGreeks: bsGreeks, gexSnapshot: gexSnapshot, touchProb: touchProb, niceStep: niceStep,
   };
 });
@@ -552,10 +661,41 @@
     const spot = (idx && idx.result && +idx.result.index_price) || (rows.find((r) => r.under) || {}).under || null;
     return { rows, spot };
   }
+  // raw Hyperliquid candles (no session filter, no other feed): the signal engine needs the exact public HL bars
+  const HL_SEC = { '5m': 300, '15m': 900, '1h': 3600, '4h': 14400, '1d': 86400 };
+  async function hlCandles(coin, iv, n, opt) {
+    const sec = HL_SEC[iv], end = Date.now(), start = end - Math.min(5000, n || 1500) * sec * 1000;
+    const rows = await hlPost({ type: 'candleSnapshot', req: { coin, interval: iv, startTime: start, endTime: end } }, Object.assign({ ttl: sec <= 300 ? 60000 : 240000, timeout: 20000 }, opt || {}));
+    return (rows || []).map((c) => ({ time: c.t / 1000, open: +c.o, high: +c.h, low: +c.l, close: +c.c, volume: +c.v }));
+  }
+  // one Hyperliquid socket for live trades (+ optional 1h candles) of several coins
+  function hlLive(coins, { onTrade, onCandle, iv }) {
+    return Sock('wss://api.hyperliquid.xyz/ws', {
+      ping: { method: 'ping' }, pingMs: 30000,
+      onOpen: (ws) => coins.forEach((coin) => { ws.send(JSON.stringify({ method: 'subscribe', subscription: { type: 'trades', coin } })); if (onCandle) ws.send(JSON.stringify({ method: 'subscribe', subscription: { type: 'candle', coin, interval: iv || '1h' } })); }),
+      onMsg: (m) => {
+        if (m.channel === 'trades' && Array.isArray(m.data) && onTrade) m.data.forEach((t) => onTrade(t.coin, +t.px, t.time));
+        else if (m.channel === 'candle' && m.data && onCandle) { const c = m.data; onCandle(c.s, { time: c.t / 1000, open: +c.o, high: +c.h, low: +c.l, close: +c.c, volume: +c.v }); }
+      },
+    });
+  }
+  // spot coin → its Binance USDT-M perp (funding, OI in USD, crowd + top-trader L/S); null when no perp exists
+  async function spotDeriv(base) {
+    const sym = base + 'USDT', o = {};
+    const pi = await getJSON(`${FAPI}/fapi/v1/premiumIndex?symbol=${sym}`, { ttl: 60000 }).catch(() => null);
+    if (!pi || pi.symbol !== sym) return null;
+    o.funding = num(pi.lastFundingRate); const mark = num(pi.markPrice);
+    await Promise.allSettled([
+      getJSON(`${FAPI}/fapi/v1/openInterest?symbol=${sym}`, { ttl: 60000 }).then((j) => { const q = num(j.openInterest); o.oiUsd = q != null && mark ? q * mark : null; }),
+      getJSON(`${FAPI}/futures/data/globalLongShortAccountRatio?symbol=${sym}&period=5m&limit=1`, { ttl: 60000 }).then((j) => { o.retail = num(j[0] && j[0].longShortRatio); }),
+      getJSON(`${FAPI}/futures/data/topLongShortPositionRatio?symbol=${sym}&period=5m&limit=1`, { ttl: 60000 }).then((j) => { o.whale = num(j[0] && j[0].longShortRatio); }),
+    ]);
+    return o;
+  }
   async function spotTickers() { return getJSON(`${SPOT}/ticker/24hr?type=MINI`, { ttl: 600000, timeout: 20000 }); }
   async function binanceKlines(sym, iv, limit) { const rows = await getJSON(`${SPOT}/klines?symbol=${sym}&interval=${iv}&limit=${limit}`, { ttl: 900000 }); return rows.map((k) => ({ time: k[0] / 1000, open: +k[1], high: +k[2], low: +k[3], close: +k[4], volume: +k[5] })); }
 
-  window.BCHubMarket = { getJSON, hlPost, Sock, trades, liquidations, book, fng, positioning, oiRows, options, spotTickers, binanceKlines, OKX_CT, sockets: SOCKS, srv, tapeHistory, liqHistory, serverGex, gexHistory, cot };
+  window.BCHubMarket = { getJSON, hlPost, hlCandles, hlLive, spotDeriv, Sock, trades, liquidations, book, fng, positioning, oiRows, options, spotTickers, binanceKlines, OKX_CT, sockets: SOCKS, srv, tapeHistory, liqHistory, serverGex, gexHistory, cot };
 })();
 
 /* ======================================================================================================================
@@ -587,7 +727,11 @@
       bAlerts: 'Thông báo', bTape: 'Big Tape', bRadar: 'Radar perp', bStruct: 'Market Structure', bRisk: '⚠ Tín hiệu tự động, có thể sai — đọc lưu ý trước khi dùng', search: 'Tìm mã, tên…',
       secCoin: 'Perp crypto · phái sinh VN · hàng hoá · chỉ số', secVn: 'Cổ phiếu VN thanh khoản cao (D1/W1)', secSpot: 'Coin spot Binance (D1/W1)', secUs: 'Cổ phiếu Mỹ S&P 500 + ETF (D1/W1)', secSoon: 'Sàn Việt Nam',
       soon: 'Sắp ra mắt.', pending: 'Cần máy chủ dữ liệu thị trường của BackComTrader (chưa bật).', sym: 'Mã', unreal: 'Lãi/lỗ mở', prevR: 'R lệnh trước', prevLongR: 'R lệnh mua trước', label: 'Đa khung',
-      showMore: 'Xem thêm {n} ↓', showLess: 'Thu gọn ↑', star: 'Theo dõi', d1w1Up: 'Cả 2 khung tăng', d1w1Dn: 'Cả 2 khung giảm', d1w1Side: 'Cả 2 khung đi ngang', d1w1Mix: 'Chưa đồng pha', calc: 'đang tính…',
+      showMore: 'Xem thêm {n} ↓', showLess: 'Thu gọn ↑', star: 'Theo dõi', calc: 'đang tính…',
+      cf: { 1: 'Cả {n} khung tăng', 2: 'Cả {n} khung giảm', 3: 'Nghiêng về tăng', 4: 'Nghiêng về giảm', 5: 'Cả {n} khung đi ngang', 6: 'Trái chiều', 7: 'Đang chuyển trạng thái', 8: 'Chỉ có 1 khung: {s}', 9: 'Chưa đủ dữ liệu' },
+      cfD: { 1: 'Mọi khung đang trong xu hướng tăng.', 2: 'Mọi khung đang trong xu hướng giảm.', 3: 'Xu hướng tăng chiếm ưu thế, không khung nào giảm.', 4: 'Xu hướng giảm chiếm ưu thế, không khung nào tăng.', 5: 'Không khung nào có xu hướng rõ.', 6: 'Có khung tăng và có khung giảm cùng lúc.', 7: 'Khung nhanh chưa theo xu hướng của khung lớn.', 8: 'Khung còn lại chưa đủ lịch sử.', 9: 'Chưa đủ nến để xác định trạng thái.' },
+      st: { 1: 'tăng', '-1': 'giảm', 2: 'đi ngang', 0: 'trung tính' },
+      deriv: 'Vị thế phái sinh', liquidity: 'Thanh khoản', hours: 'Giờ giao dịch', h247: '24/7, không nghỉ', hVn: '9:00–11:30 · 13:00–14:45', hUs: '9:30–16:00 (giờ New York)', funding: 'Funding (8 giờ)', oi: 'Open interest', longPays: 'long trả', shortPays: 'short trả', noDeriv: 'Coin này chưa có hợp đồng perp trên Binance', avgValue: 'GTGD TB 20 phiên', bnVnd: 'tỷ/phiên',
       tabPerp: 'Perp', tabFut: 'Phái sinh', tabSpot: 'Spot', tabVn: 'Cổ phiếu VN', tabUs: 'Cổ phiếu Mỹ', noMatch: 'Không có mã phù hợp', allAdded: 'Đã thêm tất cả', pickSearch: 'Tìm mã…', remove: 'Bỏ', fut: 'Dữ liệu phái sinh VN cần máy chủ (chưa bật).',
     },
     en: {
@@ -608,7 +752,11 @@
       bAlerts: 'Alerts', bTape: 'Big Tape', bRadar: 'Perp radar', bStruct: 'Market Structure', bRisk: '⚠ Automated signals that may be wrong — read the note first', search: 'Search symbol, name…',
       secCoin: 'Crypto perps · VN futures · commodities · indices', secVn: 'Liquid VN stocks (D1/W1)', secSpot: 'Binance spot coins (D1/W1)', secUs: 'US S&P 500 + ETFs (D1/W1)', secSoon: 'Vietnamese exchanges',
       soon: 'Coming soon.', pending: 'Needs the BackComTrader market-data server (not enabled yet).', sym: 'Symbol', unreal: 'Open PnL', prevR: 'Prev. trade R', prevLongR: 'Prev. long R', label: 'Multi-TF',
-      showMore: 'Show {n} more ↓', showLess: 'Collapse ↑', star: 'Watch', d1w1Up: 'Both timeframes up', d1w1Dn: 'Both timeframes down', d1w1Side: 'Both timeframes sideways', d1w1Mix: 'Not aligned yet', calc: 'computing…',
+      showMore: 'Show {n} more ↓', showLess: 'Collapse ↑', star: 'Watch', calc: 'computing…',
+      cf: { 1: 'All {n} timeframes up', 2: 'All {n} timeframes down', 3: 'Leaning up', 4: 'Leaning down', 5: 'All {n} timeframes sideways', 6: 'Mixed', 7: 'Changing state', 8: 'One timeframe only: {s}', 9: 'Not enough data' },
+      cfD: { 1: 'Every timeframe is trending up.', 2: 'Every timeframe is trending down.', 3: 'The up trend dominates and no timeframe is down.', 4: 'The down trend dominates and no timeframe is up.', 5: 'No timeframe has a clear trend.', 6: 'Some timeframes are up while others are down.', 7: 'The fast timeframe has not joined the higher-timeframe trend.', 8: 'The other timeframe has too little history.', 9: 'Not enough candles to classify yet.' },
+      st: { 1: 'up', '-1': 'down', 2: 'sideways', 0: 'neutral' },
+      deriv: 'Derivatives positioning', liquidity: 'Liquidity', hours: 'Trading hours', h247: '24/7, no breaks', hVn: '9:00–11:30 · 13:00–14:45', hUs: '9:30–16:00 (New York time)', funding: 'Funding (8 h)', oi: 'Open interest', longPays: 'longs pay', shortPays: 'shorts pay', noDeriv: 'No Binance perp contract for this coin', avgValue: 'Avg traded value, 20 sessions', bnVnd: 'bn VND/session',
       tabPerp: 'Perp', tabFut: 'Futures', tabSpot: 'Spot', tabVn: 'VN stocks', tabUs: 'US stocks', noMatch: 'No matching symbol', allAdded: 'Everything is already added', pickSearch: 'Search symbol…', remove: 'Remove', fut: 'VN futures data needs the server (not enabled yet).',
     },
   };
@@ -632,44 +780,88 @@
   const BY_SLUG = Object.fromEntries(PERPS.map((p) => [p.slug, p]));
   function spotAsset(slug) {
     const base = slug.slice(2).toUpperCase(); const ref = base + 'USDT';
-    return { slug, label: base, name: base + ' / USDT', cat: 'spot', sym: { id: ref, name: base + ' / Tether', cat: 'crypto', provider: 'binance', ref }, chart: ref, base, venues: ['binance_spot'], spot: true };
+    return { slug, label: base, name: base + ' / USDT', cat: 'spot', sym: { id: ref, name: base + ' / Tether', cat: 'crypto', provider: 'binance', ref }, chart: ref, base, venues: ['binance_spot'], spot: true, daily: true };
   }
-  function assetOf(slug) { slug = String(slug || '').toLowerCase(); if (BY_SLUG[slug]) return BY_SLUG[slug]; if (/^s:[a-z0-9]{1,15}$/.test(slug)) return spotAsset(slug); return null; }
+  // VN / US stock pages (v:<code>, u:<code>): D1 engine rows from the server boards, D1 chart through the market relay
+  const STOCK_NAMES = { vn: {}, us: {} };
+  function stockAsset(slug) {
+    const kind = slug[0] === 'v' ? 'vn' : 'us', code = slug.slice(2).toUpperCase(), id = (kind === 'vn' ? 'VN:' : 'US:') + code;
+    return { slug, label: code, name: STOCK_NAMES[kind][code] || code, cat: kind, sym: id, chart: id, stock: kind, daily: true };
+  }
+  function assetOf(slug) { slug = String(slug || '').toLowerCase(); if (BY_SLUG[slug]) return BY_SLUG[slug]; if (/^s:[a-z0-9]{1,15}$/.test(slug)) return spotAsset(slug); if (/^[vu]:[a-z0-9.\-]{1,12}$/.test(slug)) return stockAsset(slug); return null; }
   const spotUniverse = () => { const D = window.BCChartData; return D ? D.SYMBOLS.filter((s) => s.provider === 'binance' && /USDT$/.test(s.id) && s.cat === 'crypto').map((s) => 's:' + s.id.replace(/USDT$/, '').toLowerCase()) : []; };
-  function universe() { return { perp: PERPS.filter((p) => p.cat === 'perp').map((p) => p.slug), fut: ['vn30f1m'], spot: spotUniverse(), vn: [], us: [] }; }
+  function universe() { return { perp: PERPS.filter((p) => p.cat === 'perp').map((p) => p.slug), fut: ['vn30f1m'], spot: spotUniverse(), vn: Object.keys(STOCK_NAMES.vn).map((c) => 'v:' + c.toLowerCase()), us: Object.keys(STOCK_NAMES.us).map((c) => 'u:' + c.toLowerCase()) }; }
   const known = (s) => !!assetOf(s);
 
   // ---------- data: per-asset signal state (shared cache; refreshed at each 15-min boundary) ----------
   const STATE = {}; // slug -> { at, p: Promise<{bars1h,bars4h,bars1d,st}> }
-  function loadAsset(a, force) {
+  // Signal state comes from the server bundle (engine v2, every 15 min, history kept beyond the API window) when it is
+  // fresh; otherwise the page computes the same engine on the raw public candles. Chart candles are always raw
+  // Hyperliquid (perps) or Binance (spot) bars, the same feed the numbers are computed from.
+  const ENGINE_V2 = 'bct-pivot-v2';
+  const sparkOf = (d1) => { const dc = d1.map((b) => b.close); return { 7: dc.slice(-7), 30: dc.slice(-30), 365: C.downsample(dc.slice(-365), 52) }; };
+  // light = the board's fallback: 2 000 × 15m + 1 500 × 5m bars give the same open state (checked on the reference
+  // snapshot, GAP §Numeric parity); the asset page asks for the full 5 000-bar windows (longer history)
+  function loadAsset(a, force, light) {
     const hit = STATE[a.slug];
     if (hit && !force && Date.now() - hit.at < 14 * 60000) return hit.p;
-    const D = window.BCChartData;
     const p = (async () => {
       if (a.server) throw Object.assign(new Error('server'), { server: true });
-      const [b1h, b1d] = await Promise.all([D.getBars(a.sym, '1h', { limit: 1500 }), D.getBars(a.sym, '1d', { limit: 400 })]);
-      const b4h = D.aggregate(b1h, 14400);
-      const closed = b1h.slice(0, -1);
-      const st = C.engine(closed);
-      st.rh = C.regimeCode(b1h); st.rf = C.regimeCode(b4h); st.rd = C.regimeCode(b1d);
-      st.c = C.confluence([st.rh, st.rf, st.rd]); st.p = b1h.length ? b1h[b1h.length - 1].close : null;
-      const dc = b1d.map((b) => b.close); st.sp = { 7: dc.slice(-7), 30: dc.slice(-30), 365: C.downsample(dc.slice(-365), 52) };
-      st.prevClose = b1d.length > 1 ? b1d[b1d.length - 2].close : null;
-      return { bars1h: b1h, bars4h: b4h, bars1d: b1d, st };
+      if (a.spot) return loadSpotAsset(a);
+      if (a.stock) return loadStockAsset(a);
+      const bundle = await M.srv('signals/bundle.json', 20 * 60000, force ? 1 : 30000);
+      const row = bundle && bundle.engine === ENGINE_V2 && bundle.coins && bundle.coins[a.slug];
+      const [b1h, b1d] = await Promise.all([M.hlCandles(a.hl, '1h', 1500), M.hlCandles(a.hl, '1d', 400)]);
+      let st, b4h = null;
+      if (row && !row.stale) st = Object.assign({ src: 'server' }, row);
+      else {
+        let p15, t5; [p15, t5, b4h] = await Promise.all([M.hlCandles(a.hl, '15m', light ? 2000 : 5000), M.hlCandles(a.hl, '5m', light ? 1500 : 5000), M.hlCandles(a.hl, '4h', 400)]);
+        st = C.engine2(p15.slice(0, -1), t5, C.PIVOT.perp);
+        st.rh = C.regimePerp(b1h); st.rf = C.regimePerp(b4h); st.rd = C.regimePerp(b1d); st.src = 'client';
+      }
+      st.c = C.confluence2([st.rh, st.rf, st.rd]);
+      if (!st.sp || st.src === 'client') st.sp = C.perpSpark(b1h, b4h, b1d);
+      st.prevClose = b1d.length > 1 ? b1d[b1d.length - 2].close : st.prevClose;
+      st.p = b1h.length ? b1h[b1h.length - 1].close : st.p;
+      return { bars1h: b1h, bars1d: b1d, st };
     })();
     STATE[a.slug] = { at: Date.now(), p };
     p.catch(() => { if (STATE[a.slug] && STATE[a.slug].p === p) delete STATE[a.slug]; });
     return p;
+  }
+  // spot coin page: D1 engine (long/flat display on the board), 1H chart from Binance
+  async function loadSpotAsset(a) {
+    const [d1, w1, sp] = await Promise.all([M.binanceKlines(a.base + 'USDT', '1d', 1000), M.binanceKlines(a.base + 'USDT', '1w', 400), M.srv('signals/spot.json', 3 * 3600000, 600000)]);
+    const row = sp && sp.engine === ENGINE_V2 && sp.rows && sp.rows[a.base];
+    return dailyData(row ? Object.assign({ src: 'server' }, row) : spotState(d1, w1), d1);
+  }
+  async function loadStockAsset(a) {
+    const D = window.BCChartData;
+    const [d1, file] = await Promise.all([D.getBars(a.sym, '1d', { limit: 1000 }), M.srv('signals/' + a.stock + '.json', 4 * 86400000, 600000)]);
+    const row = file && file.engine === ENGINE_V2 && file.rows && file.rows[a.label];
+    if (row && row.nm) { STOCK_NAMES[a.stock][a.label] = row.nm; a.name = row.nm; }
+    let st = row ? Object.assign({ src: 'server' }, row) : null;
+    if (!st) { const w1 = await D.getBars(a.sym, '1w', { limit: 400 }).catch(() => []); st = spotState(d1, w1); }
+    return dailyData(st, d1);
+  }
+  // daily pages chart the D1 bars (the field keeps its historical name bars1h)
+  function dailyData(st, d1) {
+    st.c = C.confluence2([st.rd, st.rw]); st.prevClose = d1.length > 1 ? d1[d1.length - 2].close : null; st.p = d1.length ? d1[d1.length - 1].close : st.p;
+    if (!st.sp) st.sp = sparkOf(d1);
+    return { bars1h: d1, bars1d: d1, st, daily: true, tf: '1d' };
+  }
+  function spotState(d1, w1) {
+    const st = C.engine2(d1.slice(0, -1), d1.slice(-1), C.PIVOT.daily); st.ne = st.n >= 0 && st.g.length ? st.g[st.g.length - 1].p : st.ne; // daily boards show the signal price as entry
+    st.rd = C.regimeDaily(d1); st.rw = C.regimeDaily(w1); st.p = d1.length ? d1[d1.length - 1].close : null; st.sp = sparkOf(d1);
+    return st;
   }
   // spot rows on the board: D1/W1 from Binance daily/weekly klines (long-only display)
   const SPOT_STATE = {};
   function loadSpotRow(base) {
     if (SPOT_STATE[base] && Date.now() - SPOT_STATE[base].at < 30 * 60000) return SPOT_STATE[base].p;
     const p = (async () => {
-      const [d1, w1] = await Promise.all([M.binanceKlines(base + 'USDT', '1d', 400), M.binanceKlines(base + 'USDT', '1w', 200)]);
-      const st = C.engine(d1.slice(0, -1), { look: 20 }); st.rd = C.regimeCode(d1); st.rw = C.regimeCode(w1); st.p = d1.length ? d1[d1.length - 1].close : null;
-      const dc = d1.map((b) => b.close); st.sp = { 7: dc.slice(-7), 30: dc.slice(-30), 365: C.downsample(dc.slice(-365), 52) };
-      return st;
+      const [d1, w1] = await Promise.all([M.binanceKlines(base + 'USDT', '1d', 1000), M.binanceKlines(base + 'USDT', '1w', 400)]);
+      return spotState(d1, w1);
     })();
     SPOT_STATE[base] = { at: Date.now(), p }; p.catch(() => delete SPOT_STATE[base]);
     return p;
@@ -696,6 +888,7 @@
 
   // ---------- module state ----------
   let ctx = null, root = null, T = L.vi, view = null, timers = [], offs = [], mountOffs = [], chart = null, ro = null, runGen = 0;
+  const cfLabel = (cf, n) => (T.cf[cf.rule] || '').replace('{n}', n).replace('{s}', T.st[cf.one] || '');
   const nameOf = (a) => (typeof a.name === 'object' ? a.name[ctx.lang] || a.name.en : a.name);
   const cssv = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const later = (fn, ms) => { const t = setTimeout(fn, ms); timers.push(t); return t; };
@@ -763,12 +956,12 @@
   <div class="sig-grid">
     <div class="sig-charts">
       <div class="sig-chart" data-k="chart"></div>
-      <div class="sig-chip" data-k="chip">${esc(nameOf(a))} 1H · ${esc(T.state)}: <b class="is-neutral">…</b></div>
+      <div class="sig-chip" data-k="chip">${esc(nameOf(a))} ${a.daily ? 'D1' : '1H'} · ${esc(T.state)}: <b class="is-neutral">…</b></div>
       <div class="sig-cd" data-k="cd" hidden></div>
       <div class="sig-msg" data-k="msg">${esc(T.loading)}</div>
     </div>
     <div class="sig-rx" data-rs="x" role="separator" aria-orientation="vertical"></div>
-    <aside class="sig-side" data-k="side">${sidebarHtml()}</aside>
+    <aside class="sig-side" data-k="side">${a.daily ? dailySidebarHtml(a) : sidebarHtml()}</aside>
     <div class="sig-ry" data-rs="y" role="separator" aria-orientation="horizontal"></div>
     <section class="sig-panel" data-k="panel">
       <div class="sig-tabs" role="tablist">
@@ -783,25 +976,39 @@
     bindAsset(); renderWl(); buildChart(); boot(); startCards();
   }
   const q = (k) => root.querySelector(`[data-k="${k}"]`);
-  function sidebarHtml() {
-    const opts = C.WHALE_STEPS.map((_, i) => i).length - 1;
+  function mtfHtml() {
     return `<section class="sig-sec" data-sec="mtf"><h3>${esc(T.mtf)}</h3>
       <div class="sig-mtf is-neutral" data-k="mtf"><div class="sig-mtf-l"><i>●</i> <span data-k="mtfL">${esc(T.loading)}</span></div><div class="sig-mtf-d" data-k="mtfD"></div><div class="sig-chips" data-k="chips"></div>
-      <svg class="sig-gauge" viewBox="0 0 200 112" aria-hidden="true">${[0, 1, 2, 3, 4].map((z) => { const a0 = Math.PI * (1 - z / 5), a1 = Math.PI * (1 - (z + 1) / 5); const p = (a) => `${(100 + 80 * Math.cos(a)).toFixed(2)},${(100 - 80 * Math.sin(a)).toFixed(2)}`; return `<path class="sig-arc z${z}" d="M${p(a0)} A80 80 0 0 1 ${p(a1)}"/>`; }).join('')}<g class="sig-needle" data-k="needle" transform="rotate(0 100 100)"><path d="M97 100 L100 30 L103 100 Z"/><circle cx="100" cy="100" r="6"/></g><text x="22" y="111">${esc(T.strongDown)}</text><text x="178" y="111" text-anchor="end">${esc(T.strongUp)}</text></svg></div></section>
+      <svg class="sig-gauge" viewBox="0 0 200 112" aria-hidden="true">${[0, 1, 2, 3, 4].map((z) => { const a0 = Math.PI * (1 - z / 5), a1 = Math.PI * (1 - (z + 1) / 5); const p = (a) => `${(100 + 80 * Math.cos(a)).toFixed(2)},${(100 - 80 * Math.sin(a)).toFixed(2)}`; return `<path class="sig-arc z${z}" d="M${p(a0)} A80 80 0 0 1 ${p(a1)}"/>`; }).join('')}<g class="sig-needle" data-k="needle" transform="rotate(0 100 100)"><path d="M97 100 L100 30 L103 100 Z"/><circle cx="100" cy="100" r="6"/></g><text x="22" y="111">${esc(T.strongDown)}</text><text x="178" y="111" text-anchor="end">${esc(T.strongUp)}</text></svg></div></section>`;
+  }
+  const macroHtml = () => `<section class="sig-sec" data-sec="macro"><h3>${esc(T.macro)} <i class="sig-badge is-flat" data-k="macro">—</i></h3><button type="button" class="sig-link" data-act="macro">${esc(T.macroLink)}</button></section>`;
+  const newsHtml = () => `<section class="sig-sec" data-sec="news"><h3>${esc(T.news)}</h3><div class="sig-news" data-k="news"><p class="sig-empty">${esc(T.newsNone)}</p></div><button type="button" class="sig-link" data-act="news">${esc(T.newsMore)}</button></section>`;
+  // spot coins: derivatives positioning of the same coin's USDT perp + trading hours; stocks: liquidity + trading hours
+  function dailySidebarHtml(a) {
+    const kv = (k) => `<div class="sig-kv" data-k="${k}"><p class="sig-empty">${esc(T.loading)}</p></div>`;
+    return mtfHtml() + macroHtml()
+      + (a.spot ? `<section class="sig-sec" data-sec="deriv"><h3>${esc(T.deriv)} <i class="sig-tbadge is-flat" data-k="drvB">—</i></h3>${kv('drvKv')}</section>` : '')
+      + (a.stock ? `<section class="sig-sec" data-sec="liqd"><h3>${esc(T.liquidity)}</h3>${kv('lqKv')}</section>` : '')
+      + `<section class="sig-sec" data-sec="hours"><h3>${esc(T.hours)}</h3><div class="sig-kv"><div class="sig-kvr"><span>${esc(a.spot ? 'Binance spot' : a.stock === 'vn' ? 'HOSE · HNX · UPCOM' : 'NYSE · Nasdaq')}</span><b>${esc(a.spot ? T.h247 : a.stock === 'vn' ? T.hVn : T.hUs)}</b></div></div></section>`
+      + newsHtml();
+  }
+  function sidebarHtml() {
+    const opts = C.WHALE_STEPS.map((_, i) => i).length - 1;
+    return mtfHtml() + `
     <section class="sig-sec" data-sec="whale"><h3>${esc(T.taker)} <i class="sig-cnt" data-k="wcnt">—</i></h3>
       <label class="sig-thr"><span data-k="wthr">≥ ${C.whaleLabel(whale.thr)}</span><input type="range" min="0" max="${opts}" step="1" value="${whale.thr}" data-k="wrange" aria-label="${esc(T.taker)}"></label>
       <div class="sig-wrows" data-k="wrows"><p class="sig-empty">${esc(T.noTrades)}</p></div><p class="sig-meta" data-k="wsince">${esc(T.since)}</p>
       <button type="button" class="sig-link" data-act="tape">${esc(T.bigTape)}</button></section>
-    <section class="sig-sec" data-sec="macro"><h3>${esc(T.macro)} <i class="sig-badge is-flat" data-k="macro">—</i></h3><button type="button" class="sig-link" data-act="macro">${esc(T.macroLink)}</button></section>
+    ${macroHtml()}
     <section class="sig-sec" data-sec="liq"><h3>${esc(T.liq)} <i class="sig-ratio" data-k="liqR"></i></h3><p class="sig-sum" data-k="liqS">${esc(T.loading)}</p>
       <canvas class="sig-liqc" data-k="liqC" height="95"></canvas><p class="sig-legend"><span class="is-down">▮ ${esc(T.liqLong)}</span><span class="is-up">▮ ${esc(T.liqShort)}</span></p></section>
     <section class="sig-sec" data-sec="pos"><h3>${esc(T.pos)} <i class="sig-tbadge is-flat" data-k="posB">—</i></h3><div class="sig-kv" data-k="posKv"></div><button type="button" class="sig-link" data-act="pos">${esc(T.posLink)}</button></section>
     <section class="sig-sec" data-sec="opt"><h3>${esc(T.opt)} <i class="sig-tbadge is-flat" data-k="optB">—</i></h3><div class="sig-kv" data-k="optKv"></div><button type="button" class="sig-link" data-act="opt">${esc(T.optLink)}</button></section>
-    <section class="sig-sec" data-sec="news"><h3>${esc(T.news)}</h3><div class="sig-news" data-k="news"><p class="sig-empty">${esc(T.newsNone)}</p></div><button type="button" class="sig-link" data-act="news">${esc(T.newsMore)}</button></section>`;
+    ${newsHtml()}`;
   }
   function bindAsset() {
     root.addEventListener('click', onAssetClick);
-    q('wrange').addEventListener('input', (e) => { whale.thr = +e.target.value; ctx.store.set('whale-thr', whale.thr); q('wthr').textContent = '≥ ' + C.whaleLabel(whale.thr); renderWhale(); });
+    if (q('wrange')) q('wrange').addEventListener('input', (e) => { whale.thr = +e.target.value; ctx.store.set('whale-thr', whale.thr); q('wthr').textContent = '≥ ' + C.whaleLabel(whale.thr); renderWhale(); });
     root.querySelectorAll('[data-rs]').forEach((h) => h.addEventListener('mousedown', startResize));
   }
   function onAssetClick(e) {
@@ -814,7 +1021,7 @@
     const act = b.dataset.act; const a = A;
     if (act === 'board') route('all');
     else if (act === 'risk') riskModal();
-    else if (act === 'chart') ctx.openChart(a.chart || (a.sym && a.sym.id), '1h');
+    else if (act === 'chart') ctx.openChart(a.chart || (a.sym && a.sym.id), a.daily ? '1d' : '1h');
     else if (act === 'fund') ctx.go('analysis', { sym: a.label });
     else if (act === 'tape') ctx.go('structure', { ms: msSym(a), mlayers: '["tape"]' });
     else if (act === 'pos' || act === 'opt') ctx.go('structure', { ms: msSym(a) });
@@ -957,6 +1164,7 @@
       data = d; rendered = true; msg.hidden = true;
       if (live.px == null) live.px = d.st.p; live.prev = d.st.prevClose;
       paintChartData(); if (!force) fitInitial(); paintHead(); paintMtf(d.st); paintPanel(); paintChip();
+      if (a.stock) { paintLiqd(a); const h2 = root.querySelector('.sig-sym'); if (h2 && a.name !== a.label) h2.title = a.name; }
       if (!force) subscribeLive();
     } catch (e) {
       if (A !== a || g !== runGen) return;
@@ -967,17 +1175,32 @@
     const now = Date.now(), next = Math.ceil((now + 1) / 900000) * 900000 + 5000;
     later(() => { if (!document.hidden) boot(true); scheduleBoundary(); }, next - now);
   }
+  function onLiveBar(b) {
+    if (!data || !series) return; const arr = data.bars1h, last = arr[arr.length - 1];
+    if (last && b.time < last.time) return;
+    if (last && b.time === last.time) arr[arr.length - 1] = b; else arr.push(b);
+    series.update({ time: b.time, open: b.open, high: b.high, low: b.low, close: b.close });
+    vol.update({ time: b.time, value: b.volume, color: rgba(b.close >= b.open ? themeColors().up : themeColors().down, 0.5) });
+    return b;
+  }
+  // Perps: the public Hyperliquid socket (trades move the price, the 1h candle channel moves the forming bar), the same
+  // feed the numbers come from. Spot coins: the chart's Binance stream.
   function subscribeLive() {
-    const D = window.BCChartData; if (!D) return;
-    const off = D.subscribeBars(A.sym, '1h', (b) => {
-      if (!data || !series) return; const arr = data.bars1h, last = arr[arr.length - 1];
-      if (last && b.time < last.time) return;
-      if (last && b.time === last.time) arr[arr.length - 1] = b; else arr.push(b);
-      series.update({ time: b.time, open: b.open, high: b.high, low: b.low, close: b.close });
-      vol.update({ time: b.time, value: b.volume, color: rgba(b.close >= b.open ? themeColors().up : themeColors().down, 0.5) });
-      tick(b.close, b.close >= b.open ? 1 : -1);
-    });
-    offs.push(off);
+    if (A.hl) {
+      const coin = A.hl; let cur = null;
+      const s = M.hlLive([coin], {
+        iv: '1h',
+        onCandle: (c, b) => { if (c !== coin) return; cur = onLiveBar(b) || cur; },
+        onTrade: (c, px) => {
+          if (c !== coin || !(px > 0)) return;
+          if (cur) { cur.close = px; if (px > cur.high) cur.high = px; if (px < cur.low) cur.low = px; onLiveBar(Object.assign({}, cur)); }
+          tick(px, cur ? (cur.close >= cur.open ? 1 : -1) : 1);
+        },
+      });
+      offs.push(() => s.close()); return;
+    }
+    const D = window.BCChartData; if (!D || !A.sym) return;
+    offs.push(D.subscribeBars(A.sym, data && data.daily ? '1d' : '1h', (b) => { if (onLiveBar(b)) tick(b.close, b.close >= b.open ? 1 : -1); }));
   }
   function tick(px, dir) {
     if (!(px > 0)) return; const prev = live.px; live.px = px; live.lastTick = Date.now(); live.dir = dir;
@@ -990,8 +1213,8 @@
     const lp = C.livePct(live.px, live.prev); chg.textContent = lp.text; chg.className = 'sig-chg is-' + lp.cls;
   }
   function paintChip() {
-    const ch = q('chip'); if (!ch || !data) return; const k = C.REGIME_KEY[data.st.rh] || 'neutral';
-    ch.innerHTML = `${esc(nameOf(A))} 1H · ${esc(T.state)}: <b class="is-${k}">${esc(T[k === 'neutral' ? 'neutralS' : k])}</b>`;
+    const ch = q('chip'); if (!ch || !data) return; const k = C.REGIME_KEY[data.daily ? data.st.rd : data.st.rh] || 'neutral';
+    ch.innerHTML = `${esc(nameOf(A))} ${data.daily ? 'D1' : '1H'} · ${esc(T.state)}: <b class="is-${k}">${esc(T[k === 'neutral' ? 'neutralS' : k])}</b>`;
   }
   function positionCountdown() {
     const cd = q('cd'); if (!cd || !series || !chart || !data) return;
@@ -999,7 +1222,7 @@
     const y = live.px != null ? series.priceToCoordinate(live.px) : null;
     if (!fresh || y == null) { cd.hidden = true; return; }
     const ps = chart.priceScale('right').width();
-    cd.hidden = false; cd.textContent = C.countdown(C.remainTo(C.TF_MS['1h'], Date.now()), '1h');
+    const tf = data.daily ? '1d' : '1h'; cd.hidden = false; cd.textContent = C.countdown(C.remainTo(C.TF_MS[tf], Date.now()), tf);
     cd.style.top = (y + 18) + 'px'; cd.style.right = '0px'; cd.style.minWidth = Math.max(40, ps - 4) + 'px';
     cd.classList.toggle('cd-dn', live.dir < 0);
   }
@@ -1008,15 +1231,12 @@
   function paintMtf(st) {
     const card = q('mtf'); if (!card) return;
     if (!st) { card.className = 'sig-mtf is-neutral'; q('mtfL').textContent = '—'; q('mtfD').textContent = A.server ? T.fut : ''; q('chips').innerHTML = ''; q('needle').setAttribute('transform', 'rotate(0 100 100)'); root.querySelectorAll('.sig-arc').forEach((a) => a.classList.remove('is-on')); return; }
-    const codes = [st.rh, st.rf, st.rd], cf = C.confluence(codes), z = C.gaugeZone(codes);
-    const I = (window.BCHubSigI18n || chartI18n());
-    card.className = 'sig-mtf is-' + cf.k; q('mtfL').textContent = I['mtfL' + cf.rule] || cf.k; q('mtfD').textContent = I['mtfD' + cf.rule] || '';
-    q('chips').innerHTML = codes.map((c, i) => `<span class="sig-chipx is-${C.REGIME_KEY[c] || 'neutral'}">${['1H', '4H', '1D'][i]} ${C.glyph(c)}</span>`).join('');
+    const codes = data && data.daily ? [st.rd, st.rw] : [st.rh, st.rf, st.rd], tfs = data && data.daily ? ['D1', 'W1'] : ['1H', '4H', '1D'];
+    const cf = C.confluence2(codes), z = codes.length === 3 ? C.gaugeZone(codes) : ({ 1: 4, 3: 3, 2: 0, 4: 1 })[cf.rule] ?? 2;
+    card.className = 'sig-mtf is-' + cf.k; q('mtfL').textContent = cfLabel(cf, codes.length); q('mtfD').textContent = T.cfD[cf.rule] || '';
+    q('chips').innerHTML = codes.map((c, i) => `<span class="sig-chipx is-${C.REGIME_KEY[c] || 'neutral'}">${tfs[i]} ${c == null ? '·' : C.glyph(c)}</span>`).join('');
     q('needle').setAttribute('transform', C.needle(z)); root.querySelectorAll('.sig-arc').forEach((a, i) => a.classList.toggle('is-on', i === z));
   }
-  // one label table with the chart tool's MTF card (AUTH-127): read from the chart page's i18n block
-  let I18N_CACHE = null;
-  function chartI18n() { if (I18N_CACHE) return I18N_CACHE; try { I18N_CACHE = JSON.parse(document.getElementById('ch-i18n').textContent); } catch (e) { I18N_CACHE = {}; } return I18N_CACHE; }
 
   // ---------- trade panel ----------
   let histOpen = false;
@@ -1027,20 +1247,21 @@
   function paintPanel() { paintOpen(); paintHist(); }
   function paintOpen() {
     const box = root && root.querySelector('[data-pane-b="pos"]'); if (!box) return; const st = data && data.st;
-    const hasOpen = st && (st.n === 1 || st.n === 0) && st.ne != null;
+    const daily = data && data.daily, hasOpen = st && (daily ? st.n === 1 : st.n === 1 || st.n === 0) && st.ne != null;
     q('nOpen').textContent = hasOpen ? '(1)' : '';
     if (!hasOpen) { box.innerHTML = `<p class="sig-empty">${esc(T.noOpen)}</p>`; return; }
     const g = st.g, mark = live.px != null ? live.px : st.p, pn = C.openPnl(st.n, st.ne, mark, g.length ? g[g.length - 1].x : null);
     const cls = (v) => (v == null ? '' : v >= 0 ? 'is-up' : 'is-down');
     box.innerHTML = `<table class="sig-tbl"><thead><tr><th>${esc(T.side)}</th><th class="r">${esc(T.entry)}</th><th class="r">${esc(T.price)}</th><th class="r">${esc(T.stop)}</th><th class="r">${esc(T.pnlPct)}</th><th class="r">${esc(T.pnlR)}</th><th>${esc(T.opened)}</th><th>${esc(T.hold)}</th></tr></thead>
-      <tbody><tr><td class="sig-side-${st.n === 1 ? 'long' : 'short'}">${st.n === 1 ? 'LONG' : 'SHORT'}</td><td class="r">${C.fmtUsdPrice(st.ne)}</td><td class="r" data-k="opx">${C.fmtUsdPrice(mark)}</td><td class="r">${C.fmtUsdPrice(st.ns)}</td><td class="r ${cls(pn.pct)}">${pn.pctText}</td><td class="r ${cls(pn.r)}">${pn.rText}</td><td>${esc(C.fmtLocal(st.nt))}</td><td>${C.duration(Date.now() - st.nt)}</td></tr></tbody></table>`;
+      <tbody><tr><td class="sig-side-${st.n === 1 ? 'long' : 'short'}">${st.n === 1 ? 'LONG' : 'SHORT'}</td><td class="r">${C.fmtUsdPrice(st.ne)}</td><td class="r" data-k="opx">${C.fmtUsdPrice(mark)}</td><td class="r">${C.fmtUsdPrice(daily ? (g.length ? g[g.length - 1].x : st.ns) : st.ns)}</td><td class="r ${cls(pn.pct)}">${pn.pctText}</td><td class="r ${cls(pn.r)}">${pn.rText}</td><td>${esc(daily ? C.fmtDay(st.nt) : C.fmtLocal(st.nt))}</td><td>${daily ? C.days(Date.now() - st.nt, ctx.lang) : C.duration(Date.now() - st.nt)}</td></tr></tbody></table>`;
   }
   function paintHist() {
-    const box = root && root.querySelector('[data-pane-b="hist"]'); if (!box) return; const h = data ? C.pairHistory(data.st.g) : [];
+    const box = root && root.querySelector('[data-pane-b="hist"]'); if (!box) return; const daily = data && data.daily; const h = data ? C.pairHistory(data.st.g).filter((r) => !daily || r.side === 1) : [];
+    const tf = (ms) => esc(daily ? C.fmtDay(ms) : C.fmtLocal(ms)), dur = (ms) => (daily ? C.days(ms, ctx.lang) : C.duration(ms));
     q('nHist').textContent = data ? '(' + h.length + ')' : '';
     if (!h.length) { box.innerHTML = `<p class="sig-empty">${esc(T.noHist)}</p>`; return; }
     const rows = histOpen ? h : h.slice(0, C.HIST_VISIBLE); const cls = (v) => (v == null ? '' : v >= 0 ? 'is-up' : 'is-down');
-    box.innerHTML = `<table class="sig-tbl"><thead><tr><th>${esc(T.side)}</th><th>${esc(T.opened)}</th><th>${esc(T.closed)}</th><th class="r">${esc(T.entry)}</th><th class="r">${esc(T.exit)}</th><th class="r">${esc(T.pnlPct)}</th><th class="r">${esc(T.pnlR)}</th><th>${esc(T.hold)}</th></tr></thead><tbody>${rows.map((r) => `<tr><td class="sig-side-${r.side === 1 ? 'long' : 'short'}">${r.side === 1 ? 'LONG' : 'SHORT'}</td><td>${esc(C.fmtLocal(r.t0))}</td><td>${esc(C.fmtLocal(r.t1))}</td><td class="r">${C.fmtUsdPrice(r.entry)}</td><td class="r">${C.fmtUsdPrice(r.exit)}</td><td class="r ${cls(r.pct)}">${C.signed(r.pct, 2, '%')}</td><td class="r ${cls(r.r)}">${r.r == null ? '—' : C.signed(r.r, 2, 'R')}</td><td>${C.duration(r.dur)}</td></tr>`).join('')}</tbody></table>
+    box.innerHTML = `<table class="sig-tbl"><thead><tr><th>${esc(T.side)}</th><th>${esc(T.opened)}</th><th>${esc(T.closed)}</th><th class="r">${esc(T.entry)}</th><th class="r">${esc(T.exit)}</th><th class="r">${esc(T.pnlPct)}</th><th class="r">${esc(T.pnlR)}</th><th>${esc(T.hold)}</th></tr></thead><tbody>${rows.map((r) => `<tr><td class="sig-side-${r.side === 1 ? 'long' : 'short'}">${r.side === 1 ? 'LONG' : 'SHORT'}</td><td>${tf(r.t0)}</td><td>${tf(r.t1)}</td><td class="r">${C.fmtUsdPrice(r.entry)}</td><td class="r">${C.fmtUsdPrice(r.exit)}</td><td class="r ${cls(r.pct)}">${C.signed(r.pct, 2, '%')}</td><td class="r ${cls(r.r)}">${r.r == null ? '—' : C.signed(r.r, 2, 'R')}</td><td>${dur(r.dur)}</td></tr>`).join('')}</tbody></table>
       ${h.length > C.HIST_VISIBLE ? `<button type="button" class="sig-more-h">${histOpen ? esc(T.collapse) : esc(T.more) + ' (' + (h.length - C.HIST_VISIBLE) + ')'}</button>` : ''}`;
   }
   let phBefore = null;
@@ -1067,6 +1288,7 @@
     every(() => { positionCountdown(); paintOpen(); }, 1000);
     scheduleBoundary();
     if (a.server) return;
+    if (a.daily) return startDailyCards(a);
     // large taker trades: live public trade streams (since page open)
     const venues = a.venues || (a.tradfi ? ['hl'] : ['binance_perp', 'binance_spot', 'bybit', 'okx', 'hl', 'coinbase_spot']);
     const sock = M.trades({ base: a.base || a.label, hl: a.hl, venues }, (t) => { if (t.usd >= C.WHALE_STEPS[0]) { whale.list.push(t); if (whale.list.length > 600) whale.list.splice(0, whale.list.length - 600); whale.dirty = true; } });
@@ -1087,6 +1309,28 @@
     opt(); every(opt, 180000);
     const news = () => paintNews(); news(); every(news, 600000);
     let rz = 0; const onR = () => { clearTimeout(rz); rz = setTimeout(redrawLiq, 250); }; addEventListener('resize', onR); offs.push(() => removeEventListener('resize', onR));
+  }
+  function startDailyCards(a) {
+    loadMacro().then(paintMacro).catch(() => paintMacro(null));
+    const news = () => paintNews(); news(); every(news, 600000);
+    if (a.spot) { const drv = () => M.spotDeriv(a.base).then((d) => { if (A === a) paintDeriv(d); }).catch(() => { if (A === a) paintDeriv(null); }); drv(); every(drv, 60000); }
+    if (a.stock) paintLiqd(a);
+  }
+  // spot coin → its Binance USDT perp: funding (8 h), open interest, crowd and top-trader L/S; badge = crowd lean
+  function paintDeriv(d) {
+    const kv = q('drvKv'), b = q('drvB'); if (!kv) return;
+    if (!d) { kv.innerHTML = `<p class="sig-empty">${esc(T.noDeriv)}</p>`; b.textContent = '—'; b.className = 'sig-tbadge is-flat'; return; }
+    const pct = (v) => (v == null ? '—' : (v * 100).toFixed(4) + '%' + (v > 0 ? ' · ' + T.longPays : v < 0 ? ' · ' + T.shortPays : ''));
+    kv.innerHTML = [[T.funding, pct(d.funding), d.funding > 0 ? 'is-up' : d.funding < 0 ? 'is-down' : ''], [T.oi, d.oiUsd != null ? C.fmtUsdShort(d.oiUsd) : '—', ''],
+      [T.crowd, d.retail != null ? d.retail.toFixed(2) + ' · ' + T[C.ratioSide(d.retail)] : '—', ''], [T.whale, d.whale != null ? d.whale.toFixed(2) + ' · ' + T[C.ratioSide(d.whale)] : '—', '']]
+      .map(([k, v, c]) => `<div class="sig-kvr"><span>${esc(k)}</span><b class="${c}">${esc(v)}</b></div>`).join('');
+    const r = C.posLeans({ retail: d.retail, whale: d.whale }); b.textContent = r.verdict === 'long' ? T.cLong : r.verdict === 'short' ? T.cShort : T.neutral; b.className = 'sig-tbadge is-' + (r.verdict === 'long' ? 'up' : r.verdict === 'short' ? 'down' : 'flat');
+  }
+  // stocks: 20-session average traded value from the server row (VND for VN, USD for US)
+  function paintLiqd(a) {
+    const kv = q('lqKv'); if (!kv) return; const lq = data && data.st && data.st.lq;
+    const v = lq == null ? '—' : a.stock === 'vn' ? C.fmtNum(lq / 1e9, 1) + ' ' + T.bnVnd : C.fmtUsdShort(lq);
+    kv.innerHTML = `<div class="sig-kvr"><span>${esc(T.avgValue)}</span><b>${esc(v)}</b></div>`;
   }
   function renderWhale() {
     const thr = C.WHALE_STEPS[whale.thr]; const rows = whale.list.filter((t) => t.usd >= thr);
@@ -1138,7 +1382,7 @@
     const kv = q('optKv'), b = q('optB'); if (!kv) return;
     if (!s) { kv.innerHTML = `<p class="sig-empty">${esc(A.opt ? T.loading : T.optNone)}</p>`; b.textContent = '—'; b.className = 'sig-tbadge is-flat'; return; }
     const lv = C.optLevels(s.spot, s.levels), px = live.px || s.spot;
-    b.textContent = s.signal === 'NEG_GEX' ? 'NEG γ' : 'POS γ'; b.className = 'sig-tbadge is-' + (s.regime === 'negative' ? 'down' : 'up');
+    b.textContent = s.signal || (s.net_gex < 0 ? 'NEG_GEX' : 'POS_GEX'); b.className = 'sig-tbadge is-' + ((s.net_gex < 0 || s.regime === 'negative') ? 'down' : 'up');
     kv.innerHTML = [
       [T.netGex, C.fmtUsdShort(s.net_gex), s.net_gex < 0 ? 'is-down' : 'is-up'],
       [T.flip, s.gamma_flip ? `${C.fmtNum(s.gamma_flip, 0)} · ${px >= s.gamma_flip ? T.above : T.below}` : '—', 'is-flip'],
@@ -1181,10 +1425,10 @@
   }
 
   // ================================================================== board
-  const SPARK_KEY = 'spark-range';
+  const SPARK_KEY = 'spark-range-v2';
   let board = null;
   function renderBoard() {
-    A = null; const range = ctx.store.get(SPARK_KEY, '30');
+    A = null; const range = ctx.store.get(SPARK_KEY, '7');
     board = { range, expand: SS.get('bc_hub_signal_expand', {}), sort: SS.get('bc_hub_signal_sort', {}), q: '', rows: { coin: [], spot: [], vn: [], us: [] } };
     const head = (cols, tb) => `<thead><tr>${cols.map((c, i) => c === 'spark' ? `<th class="sig-th-spark"><select data-range aria-label="range">${[['7', '7D'], ['30', '30D'], ['365', '1Y']].map(([v, l]) => `<option value="${v}"${v === range ? ' selected' : ''}>${l}</option>`).join('')}</select></th>` : `<th data-col="${i}" data-tb="${tb}" class="${i >= 2 && i <= 6 ? 'r' : ''}">${esc(c)}</th>`).join('')}</tr></thead>`;
     const coinCols = [T.sym, T.state, T.price, T.entry, T.stop, T.unreal, T.prevR, '1H', '4H', '1D', T.label, 'spark'];
@@ -1219,24 +1463,26 @@
     // server bundle first (same engine on the same public candles, built every 15 min): instant board; any row it lacks
     // (missing file, stale row) is computed in the browser as before
     const bundle = await M.srv('signals/bundle.json', 16 * 60000, force ? 1 : 30000); if (!board) return;
-    rows.forEach((r) => { const st = bundle && bundle.coins && bundle.coins[r.a.slug]; r.srv = !!(st && !st.stale); if (r.srv) { r.st = st; r.err = false; } });
+    const v2 = bundle && bundle.engine === ENGINE_V2;
+    rows.forEach((r) => { const st = bundle && bundle.coins && bundle.coins[r.a.slug]; r.srv = !!(st && !st.stale && (v2 || r.a.server)); if (r.srv) { r.st = st; r.err = false; } });
     if (bundle) paintTables();
-    const work = async () => { while (i < rows.length) { const r = rows[i++]; if (r.a.server || r.srv) continue; try { const d = await loadAsset(r.a, force); r.st = d.st; r.err = false; } catch (e) { r.err = true; if (!board.loaded) later(() => loadBoard(), 6000); } paintTables(); } };
+    const work = async () => { while (i < rows.length) { const r = rows[i++]; if (r.a.server || r.srv) continue; try { const d = await loadAsset(r.a, force, true); r.st = d.st; r.err = false; } catch (e) { r.err = true; if (!board.loaded) later(() => loadBoard(), 6000); } paintTables(); } };
     await Promise.all([work(), work(), work()]); board.loaded = true;
     if (!board.live) {
-      board.live = true; const D = window.BCChartData;
-      rows.forEach((r) => { if (r.a.server || !D) return; offs.push(D.subscribeBars(r.a.sym, '1h', (b) => { if (!r.st) return; const prev = r.live; r.live = b.close; r.flash = prev == null || b.close === prev ? '' : b.close > prev ? 'is-up' : 'is-down'; paintRowLive(r); })); });
+      board.live = true; const byCoin = new Map(rows.filter((r) => r.a.hl).map((r) => [r.a.hl, r])); let pend = new Set(), raf = 0;
+      // Hyperliquid trades for every perp row (same feed as the numbers); repaint at most once per frame
+      const s = M.hlLive([...byCoin.keys()], { onTrade: (coin, px) => { const r = byCoin.get(coin); if (!r || !r.st || !(px > 0)) return; const prev = r.live; r.live = px; r.flash = prev == null || px === prev ? r.flash : px > prev ? 'is-up' : 'is-down'; pend.add(r); if (!raf) raf = requestAnimationFrame(() => { raf = 0; const p = pend; pend = new Set(); p.forEach(paintRowLive); }); } });
+      offs.push(() => { s.close(); if (raf) cancelAnimationFrame(raf); });
     }
   }
   async function loadSpotBoard() {
     try {
       // server spot rows (same engine, D1/W1, hourly) fill every row at once; the browser computes only what is missing
       const [tk, sp] = await Promise.all([M.spotTickers().catch((e) => e), M.srv('signals/spot.json', 3 * 3600000, 600000)]); if (!board || A) return;
-      const srvSt = (base) => (sp && sp.rows && sp.rows[base]) || null;
+      const srvSt = (base) => (sp && sp.engine === ENGINE_V2 && sp.rows && sp.rows[base]) || null;
       let list;
-      if (Array.isArray(tk)) list = tk.filter((t) => /USDT$/.test(t.symbol) && !/(UP|DOWN|BULL|BEAR)USDT$/.test(t.symbol) && !/^(USDC|FDUSD|TUSD|USDP|DAI|EUR|AEUR|BUSD|USD1|XUSD)USDT$/.test(t.symbol) && +t.lastPrice > 0)
-        .sort((a, b) => +b.quoteVolume - +a.quoteVolume).slice(0, 324).map((t) => [t.symbol.replace(/USDT$/, ''), +t.lastPrice]);
-      else if (sp && Array.isArray(sp.order)) list = sp.order.map((b) => [b, srvSt(b).p]);
+      if (sp && sp.engine === ENGINE_V2 && Array.isArray(sp.order) && sp.order.length) list = sp.order.map((b) => [b, srvSt(b).p]);
+      else if (Array.isArray(tk)) list = C.spotUniverse(tk).map((b) => [b, +(tk.find((t) => t.symbol === b + 'USDT') || {}).lastPrice]);
       else throw tk;
       board.rows.spot = list.map(([base, px]) => ({ a: spotAsset('s:' + base.toLowerCase()), px, st: srvSt(base) }));
       paintTables(); fillSpotRows();
@@ -1248,7 +1494,7 @@
     const j = await M.srv('signals/' + kind + '.json', 4 * 86400000, 600000); if (!board || A) return;
     const tb = root.querySelector(`[data-tbl="${kind}"] tbody`);
     if (!j || !Array.isArray(j.order) || !j.order.length) { if (tb) tb.innerHTML = `<tr><td colspan="11" class="sig-empty">${esc(T.pending)}</td></tr>`; return; }
-    board.rows[kind] = j.order.map((sym) => { const st = j.rows[sym]; return { a: { slug: kind[0] + ':' + sym.toLowerCase(), label: sym, name: st.nm || sym, cat: kind, chart: (kind === 'vn' ? 'VN:' : 'US:') + sym, stock: true }, px: st.p, st }; });
+    board.rows[kind] = j.order.map((sym) => { const st = j.rows[sym]; STOCK_NAMES[kind][sym] = st.nm || sym; return { a: { slug: kind[0] + ':' + sym.toLowerCase(), label: sym, name: st.nm || sym, cat: kind, chart: (kind === 'vn' ? 'VN:' : 'US:') + sym, stock: true }, px: st.p, st }; });
     paintTables();
   }
   let spotBusy = false;
@@ -1277,7 +1523,8 @@
     let lr = null; for (let i = g.length - 2; i >= 0; i--) if (g[i].s === 1) { lr = C.lastR([g[i], g[i + 1]]); break; }
     return { px, side: long ? 'LONG' : 'FLAT', entry: long ? st.ne : null, stop: long ? st.ns : null, unreal: long ? `${pn.pctText} (${pn.rText})` : '—', pct: pn ? pn.pct : null, lastR: lr };
   }
-  const d1w1Label = (st) => { const a = st.rd, b = st.rw; if (a === 1 && b === 1) return T.d1w1Up; if (a === -1 && b === -1) return T.d1w1Dn; if (a === 2 && b === 2) return T.d1w1Side; return T.d1w1Mix; };
+  const cfOf = (tb, st) => (tb === 'coin' ? C.confluence2([st.rh, st.rf, st.rd]) : C.confluence2([st.rd, st.rw]));
+  const d1w1Label = (st) => cfLabel(C.confluence2([st.rd, st.rw]), 2);
   function cellText(tb, r, col) {
     const k = rowCalc(tb, r), st = r.st; const fmtP = tb === 'coin' ? C.boardPrice : C.rowPrice;
     switch (col) {
@@ -1285,18 +1532,18 @@
       case 3: return k && k.entry != null ? fmtP(k.entry) : ''; case 4: return k && k.stop != null ? fmtP(k.stop) : ''; case 5: return k && k.unreal !== '—' ? k.unreal : '';
       case 6: return k && k.lastR != null ? C.signed(k.lastR, 2, 'R') : '';
       default: if (!st) return '';
-        if (tb === 'coin') { if (col === 7) return String(st.rh); if (col === 8) return String(st.rf); if (col === 9) return String(st.rd); if (col === 10) return chartI18n()['mtfL' + st.c.rule] || ''; }
+        if (tb === 'coin') { if (col === 7) return String(st.rh); if (col === 8) return String(st.rf); if (col === 9) return String(st.rd); if (col === 10) return cfLabel(cfOf(tb, st), 3); }
         else { if (col === 7) return String(st.rd); if (col === 8) return String(st.rw); if (col === 9) return d1w1Label(st); }
         return '';
     }
   }
   function rowHtml(tb, r) {
-    const k = rowCalc(tb, r), st = r.st, a = r.a, star = a.stock ? '' : wlLoad().includes(a.slug) ? '★' : '☆';
+    const k = rowCalc(tb, r), st = r.st, a = r.a, star = wlLoad().includes(a.slug) ? '★' : '☆';
     const fmtP = tb === 'coin' ? C.boardPrice : C.rowPrice, empty = a.server ? `<span class="sig-dim" title="${esc(T.pending)}">—</span>` : r.err ? '—' : `<span class="sig-dim">${esc(T.calc)}</span>`;
     const g = (c) => `<span class="sig-g is-${C.REGIME_KEY[c] || 'neutral'}">${c == null ? '·' : C.boardGlyph(c)}</span>`;
     const sp = st && st.sp ? C.spark(st.sp[board.range] || []) : null;
-    const lbl = st ? (tb === 'coin' ? chartI18n()['mtfL' + st.c.rule] || st.c.k : d1w1Label(st)) : '';
-    const lk = st ? (tb === 'coin' ? st.c.k : C.confColor(lbl)) : 'neutral';
+    const cf = st ? cfOf(tb, st) : null, lbl = cf ? cfLabel(cf, tb === 'coin' ? 3 : 2) : '';
+    const lk = cf ? cf.k : 'neutral';
     const cells = tb === 'coin' && st ? [g(st.rh), g(st.rf), g(st.rd)] : tb !== 'coin' && st ? [g(st.rd), g(st.rw)] : (tb === 'coin' ? ['', '', ''] : ['', '']);
     return `<tr data-row="${esc(a.slug)}" tabindex="0"><td class="sig-tsym">${star ? `<button type="button" class="sig-star" data-star="${esc(a.slug)}" aria-label="${esc(T.star)}" aria-pressed="${star === '★'}">${star}</button>` : ''}<span><b>${esc(a.label)}</b><small>${esc(nameOf(a))}</small></span></td>
       <td>${k ? `<span class="sig-sbadge is-${k.side.toLowerCase()}">${k.side}</span>` : empty}</td>
@@ -1333,7 +1580,6 @@
     if (e.target.closest('[data-act="risk"]')) { riskModal(); return; }
     const tr = e.target.closest('tr[data-row]'); if (!tr || e.target.closest('select')) return;
     const tb = tr.closest('[data-tbl]'), kind = tb && tb.dataset.tbl;
-    if (kind === 'vn' || kind === 'us') { const r = board.rows[kind].find((x) => x.a.slug === tr.dataset.row); if (r) ctx.openChart(r.a.chart, '1d'); return; }
     route(tr.dataset.row);
   }
 

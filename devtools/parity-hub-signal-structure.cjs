@@ -100,6 +100,34 @@ function phaseNode() {
   check('engine: trailing stop never looser than the original stop (x is stored to 10 decimals)', st.n === 1 ? st.ns >= st.g[st.g.length - 1].x - 1e-8 : st.ns <= st.g[st.g.length - 1].x + 1e-8, { n: st.n, ns: st.ns, x: st.g[st.g.length - 1].x });
   check('engine: history = n−1 closed trades newest first (HUB-signal-structure-15)', SIG.pairHistory(st.g).length === st.g.length - 1 && SIG.pairHistory(st.g)[0].t1 === st.g[st.g.length - 1].t);
   check('regime per TF uses the chart tool classifier (one label table, AUTH-127)', [1, -1, 2, 0].includes(SIG.regimeCode(bars)) && SIG.confluence([1, 1, 1]).rule === 1 && SIG.confluence([0, 0, 0]).rule === 7);
+  // ---- SIG-NUM: engine v2 / regimes / labels against the reference's published Signal bundle (GAP-signal-2026-12-04.md
+  // §Numeric parity). Inputs = the public Hyperliquid candles at the snapshot time; outputs must equal the reference
+  // except the rows listed as source/unknown-rule differences there.
+  const SN = require(path.join(ROOT, 'docs/research/rea/turtle-hub/signal-structure/signal-numbers-2026-12-04.json'));
+  const B5 = (a) => a.map(([time, open, high, low, close]) => ({ time, open, high, low, close })), CL = (a) => a.map((close) => ({ close }));
+  const KNOWN = { 'xyz:CL:ns': 1, 'HYPE:ns': 1, 'xyz:SILVER:ne': 1, 'xyz:SILVER:lastR': 1, 'SOL:lastR': 1, 'xyz:JP225:rf': 1, 'xyz:CL:lastR': 1, 'HYPE:lastR': 1 }; // GAP §Numeric parity "left"
+  const numRows = []; let numOk = 0, numAll = 0;
+  for (const [coin, c] of Object.entries(SN.coins)) {
+    const st = SIG.engine2(B5(c.p15), B5(c.t5), SIG.PIVOT.perp), r = c.ref;
+    const ours = { n: st.n, ne: st.ne, ns: st.ns, x: st.x, lastR: +SIG.lastR(st.g).toFixed(2), rh: SIG.regimePerp(CL(c.c1h)), rf: SIG.regimePerp(CL(c.c4h)), rd: SIG.regimePerp(CL(c.c1d)) };
+    ours.k = SIG.confluence2([ours.rh, ours.rf, ours.rd]).k;
+    for (const k of ['n', 'ne', 'ns', 'x', 'lastR', 'rh', 'rf', 'rd', 'k']) {
+      const same = k === 'ne' ? Math.abs(ours.ne - r.ne) / r.ne < 0.0015 : ours[k] === r[k]; // ne: the reference stores the first live trade past the level (≤ 0.15 % away)
+      numAll++; if (same) numOk++; else if (!KNOWN[coin + ':' + k]) numRows.push([coin, k, r[k], ours[k]]);
+    }
+  }
+  check(`SIG-NUM: engine v2 + regimes match the reference bundle on ${numOk}/${numAll} fields (side, entry, stop, original stop, last R, 1H/4H/1D, label colour); the rest are the documented differences`, !numRows.length && numOk >= numAll - Object.keys(KNOWN).length, numRows);
+  check('SIG-NUM: open PnL R uses 1R = |entry − original stop| (reference BTC short 60 050 / 61 495 at 52 309 → +5.36R)', SIG.openPnl(0, 60050, 52309, 61495).rText === '+5.36R');
+  check('SIG-NUM: label rules (reference categories): (−1,2,−1) mostly down · (2,2,−1) transition · (1,2,−1) mixed · D1/W1 (−1,2) mostly down, (2,−1) transition, (1,null) one TF, (null,null) no data',
+    eq([[-1, 2, -1], [2, 2, -1], [1, 2, -1], [-1, -1, -1], [-1, 2], [2, -1], [2, 0], [1, null], [null, null], [2, 2]].map((x) => SIG.confluence2(x).rule), [4, 7, 6, 2, 4, 7, 7, 8, 9, 5]) &&
+    eq([[2, 2, -1], [1, 2, -1]].map((x) => SIG.confluence2(x).k), ['neutral', 'sideways']));
+  const dsyn = synthBars(400, 86400, 60000, 11).map((b, i) => ({ ...b, high: b.high + (i % 7) * 0.37, low: b.low - (i % 5) * 0.29 }));
+  const dst = SIG.engine2(dsyn.slice(0, -1), dsyn.slice(-1), SIG.PIVOT.daily);
+  check('SIG-NUM: daily engine (D1 pivots 11/6) alternates sides; strict pivots (equal neighbours are not pivots); daily regime = corr(log close, 100 bars) ±0.36, < 101 bars → n/a',
+    dst.g.length > 3 && dst.g.every((x, i) => !i || x.s !== dst.g[i - 1].s) && SIG.pivotEvents([5, 6, 6, 5, 4, 5, 6].map((v, i) => ({ time: i, high: v, low: v - 1 })), 1, 1, 1).filter((e) => e.t === 'h').length === 0 &&
+    SIG.regimeDaily(dsyn.slice(0, 100)) === null && [1, -1, 2].includes(SIG.regimeDaily(dsyn)));
+  check('SIG-NUM: spot board universe = USDT pairs ≥ $200K/24h without perp-table coins, stables, wrapped or gold tokens',
+    eq(SIG.spotUniverse([['BTCUSDT', 9e9], ['NEARUSDT', 3e8], ['USDCUSDT', 9e9], ['WBTCUSDT', 1e8], ['PAXGUSDT', 1e8], ['ZECUSDT', 5e8], ['XUPUSDT', 1e8], ['TINYUSDT', 1e5]].map(([symbol, q]) => ({ symbol, quoteVolume: String(q), lastPrice: '1' }))), ['ZEC', 'NEAR']));
   // ---- liquidation model (HUB-signal-structure-19/73)
   const rows = []; let oi = 1e9; for (let i = 0; i < 200; i++) { const c = 60000 + 800 * Math.sin(i / 9); oi += (i % 7 < 4 ? 1 : -0.6) * 4e6; rows.push({ t: i * 3600000, oi, h: c * 1.003, l: c * 0.997, c, buyShare: 0.52 }); }
   const lm = SIG.liqModel(rows, { cols: true });
@@ -261,9 +289,9 @@ async function phaseBrowser() {
       check('SIG-CHART-1/2 (6,7): 1H pane with candles + volume, licence attribution kept, chip "<name> 1H · Trạng thái: <state>"', ch.canvases > 0 && ch.attr && /^Bitcoin 1H · Trạng thái: (TĂNG|GIẢM|ĐI NGANG|TRUNG TÍNH)$/.test(ch.chip.trim()) && marks > 0, ch);
       const vr = await p.evaluate(() => { const c = document.querySelector('.sig-chart'); return c ? c.clientWidth : 0; });
       check('SIG-CHART-1 (6): chart has real width (size watchdog applied the initial 120-bar window)', vr > 400, vr);
-      const codes = [st.data.st.rh, st.data.st.rf, st.data.st.rd], z = SIG.gaugeZone(codes), cf = SIG.confluence(codes);
+      const codes = [st.data.st.rh, st.data.st.rf, st.data.st.rd], z = SIG.gaugeZone(codes), cf = SIG.confluence2(codes);
       const mtf = await p.evaluate(() => ({ cls: document.querySelector('[data-k="mtf"]').className, chips: [...document.querySelectorAll('.sig-chipx')].map((c) => c.textContent).join(' '), needle: document.querySelector('[data-k="needle"]').getAttribute('transform'), on: [...document.querySelectorAll('.sig-arc')].findIndex((a) => a.classList.contains('is-on')), label: document.querySelector('[data-k="mtfL"]').textContent }));
-      check('SIG-MTF-1 (12): card class, chips, gauge zone + needle and active arc follow the 1H/4H/1D codes; label from the chart tool table', mtf.cls.includes('is-' + cf.k) && mtf.chips === SIG.chipsText(codes) && mtf.needle === SIG.needle(z) && mtf.on === z && mtf.label.length > 3, { mtf, codes });
+      check('SIG-MTF-1 (12): card class, chips, gauge zone + needle and active arc follow the 1H/4H/1D codes; label from the v2 rule table (confluence2)', mtf.cls.includes('is-' + cf.k) && mtf.chips === SIG.chipsText(codes) && mtf.needle === SIG.needle(z) && mtf.on === z && mtf.label.length > 3, { mtf, codes });
       check('SIG-REGIME-1 (11): chip state matches the 1H regime code', (await p.evaluate(() => document.querySelector('[data-k="chip"] b').className)) === 'is-' + SIG.REGIME_KEY[st.data.st.rh]);
       // live tick over the (mocked) Hyperliquid WebSocket
       await p.waitForFunction(() => window.BCHubSigTest.state().live.lastTick > 0, null, { timeout: 15000 });
@@ -381,9 +409,13 @@ async function phaseBrowser() {
       check('BOARD-3 (36): VN30F1M row is a documented server stub (no fake data)', await p.evaluate(() => /máy chủ/.test(document.querySelector('[data-tbl="coin"] tr[data-row="vn30f1m"] td:nth-child(2) span').title)));
       const spk = await p.evaluate(() => document.querySelector('[data-tbl="coin"] tr[data-row="btc"] polyline').getAttribute('points'));
       check('BOARD-5 (38): sparkline 72×24 polyline, 2 px padding', /^2\.0,[\d.]+ .* 70\.0,[\d.]+$/.test(spk), spk.slice(0, 60));
+      const rg0 = await p.evaluate(() => ({ all: [...document.querySelectorAll('[data-range]')].map((s) => s.value), pts: document.querySelector('[data-tbl="coin"] tr[data-row="btc"] polyline').getAttribute('points').split(' ').length }));
+      check('BOARD-5 (38): default range 7D like the reference; perp 7D sparkline = 60 hourly points', rg0.all.every((v) => v === '7') && rg0.pts === 60, rg0);
+      await p.selectOption('[data-tbl="coin"] [data-range]', '30');
+      const rg = await p.evaluate(() => ({ all: [...document.querySelectorAll('[data-range]')].map((s) => s.value), stored: localStorage.getItem('bc_hub_signal_spark-range-v2'), pts: document.querySelector('[data-tbl="coin"] tr[data-row="btc"] polyline').getAttribute('points').split(' ').length }));
+      check('BOARD-5 (38): range 7D/30D/1Y synced across tables, persisted, re-renders (30D = 48 four-hour points)', rg.all.every((v) => v === '30') && rg.stored === '"30"' && rg.pts === 48, rg);
       await p.selectOption('[data-tbl="coin"] [data-range]', '7');
-      const rg = await p.evaluate(() => ({ all: [...document.querySelectorAll('[data-range]')].map((s) => s.value), stored: localStorage.getItem('bc_hub_signal_spark-range'), pts: document.querySelector('[data-tbl="coin"] tr[data-row="btc"] polyline').getAttribute('points').split(' ').length }));
-      check('BOARD-5 (38): range 7D/30D/1Y synced across tables, persisted, re-renders (7 points)', rg.all.every((v) => v === '7') && rg.stored === '"7"' && rg.pts === 7, rg);
+      await p.waitForFunction(() => [...document.querySelectorAll('[data-tbl="coin"] tbody tr')].filter((r) => /\d/.test(r.children[2].textContent)).length >= 9, null, { timeout: 60000 }).catch(() => {});
       await p.click('[data-tbl="coin"] th[data-col="2"]'); await sleep(100);
       const asc = await p.evaluate(() => [...document.querySelectorAll('[data-tbl="coin"] tbody tr')].map((r) => r.children[2].textContent.replace(/,/g, '')));
       await p.click('[data-tbl="coin"] th[data-col="2"]'); await sleep(100);
@@ -398,7 +430,7 @@ async function phaseBrowser() {
       check('BOARD-7 (40): clearing restores the views', (await p.evaluate(() => document.querySelectorAll('[data-tbl="coin"] tbody tr').length)) === 11);
       await p.waitForFunction(() => [...document.querySelectorAll('[data-tbl="spot"] tbody tr')].filter((r) => r.querySelector('.sig-sbadge')).length >= 3, null, { timeout: 30000 });
       const spot = await p.evaluate(() => ({ rows: [...document.querySelectorAll('[data-tbl="spot"] tbody tr')].map((r) => [...r.children].map((t) => t.textContent.trim())), more: document.querySelector('[data-more="spot"]').textContent }));
-      check('BOARD-4 (37): Binance spot table from public tickers (top by volume, stablecoins excluded), D1/W1 regimes, LONG/FLAT only, 5 rows + show more', spot.rows.length === 5 && spot.rows.every((r) => /^(LONG|FLAT|đang tính…)$/.test(r[1]) && !/USDC/.test(r[0])) && spot.rows[0][0].replace(/^[☆★]/, '').startsWith('BTC') && /Xem thêm \d+ ↓/.test(spot.more), spot);
+      check('BOARD-4 (37): Binance spot table from public tickers (by volume; stablecoins and the perp-table coins BTC/ETH/SOL excluded like the reference), D1/W1 regimes, LONG/FLAT only, 5 rows + show more', spot.rows.length === 5 && spot.rows.every((r) => /^(LONG|FLAT|đang tính…)$/.test(r[1]) && !/USDC/.test(r[0]) && !/^[☆★]?(BTC|ETH|SOL)[A-Z]/.test(r[0])) && /Xem thêm \d+ ↓/.test(spot.more), spot);
       const flat = spot.rows.filter((r) => r[1] === 'FLAT'); check('BOARD-4 (37): FLAT rows hide entry/stop/unrealized', flat.every((r) => r[3] === '—' && r[4] === '—' && r[5] === '—'), flat.slice(0, 2));
       // star toggles the shared watchlist without navigating
       await p.click('[data-tbl="coin"] tr[data-row="gold"] .sig-star');

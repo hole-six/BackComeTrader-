@@ -5,8 +5,8 @@
 // keyless inputs; a job that cannot get its inputs throws and the last good file stays in place.
 //
 //   job               every   file(s)                                         source
-//   hub_signals       15 min  hub/signals/bundle.json                         Hyperliquid candles (1h ×1500, 1d ×400), BCHubSigCore.engine
-//   hub_signals_spot  60 min  hub/signals/spot.json                           Binance spot top-324 USDT pairs, D1/W1 klines, same engine (look 20)
+//   hub_signals       15 min  hub/signals/bundle.json                         Hyperliquid candles (15m/5m ×5000, 1h, 4h, 1d), BCHubSigCore.engine2 (pivot SAR v2)
+//   hub_signals_spot  60 min  hub/signals/spot.json                           Binance spot USDT pairs ≥ $200K/24h (spotUniverse), D1/W1 klines, engine2 daily
 //   hub_gex            2 min  hub/gex/<sym>/today.json + <YYYY-MM-DD>.json    Deribit public option book summaries (BTC, ETH, SOL), BCHubSigCore.gexSnapshot
 //   hub_positioning   60 s    hub/positioning/grid.json                       Binance/Bybit ratios, Binance/Bybit/OKX/Hyperliquid funding, alternative.me F&G
 //   hub_cot           12 h    hub/positioning/cot/<SYM>.json                  CFTC legacy futures-only annual file (www.cftc.gov, needs a User-Agent)
@@ -42,8 +42,8 @@ const HL = 'https://api.hyperliquid.xyz/info', FAPI = 'https://fapi.binance.com'
 
 // File shapes (same field names the browser already uses, so the client can switch source without code changes)
 export const SHAPES = {
-  'signals/bundle.json': '{u: updatedMs, engine: "bct-sar-v1", coins: {<slug>: {g:[{t, s:1|0, p, x}], n, ne, nt, ns, nb, rh, rf, rd, c:{k, rule}, p, prevClose, sp:{7:[], 30:[], 365:[]}}}}',
-  'signals/spot.json': '{u, engine, rows: {<BASE>: {g (last 6), n, ne, nt, ns, nb, rd, rw, p, sp}}, order: [BASE by 24h quote volume]}',
+  'signals/bundle.json': '{u: updatedMs, engine: "bct-pivot-v2", coins: {<slug>: {g:[{t, s:1|0, p, x}], n, ne, nt, ns, nb, x, rh, rf, rd, c:{k, rule}, p, prevClose, sp:{7:[], 30:[], 365:[]}}}}',
+  'signals/spot.json': '{u, engine: "bct-pivot-v2", rows: {<BASE>: {g (last 8), n, ne, lv, nt, ns, nb, x, rd, rw, p, sp, r4?}}, order: [BASE by 24h quote volume]}',
   'tape/<coin>/recent.json': '{u, rows:[{ts, venue, side:"buy"|"sell", px, sz, usd}]}  (≥ $10k, newest last)',
   'cvd/<coin>.json': '{step: 300, points:[[t, cumUsdM]]}',
   'liq/<coin>/<day>.json': '{rows:[{ts, venue, side:"long"|"short", px, usd}]}',
@@ -69,75 +69,100 @@ const dayKey = (ms) => new Date(ms).toISOString().slice(0, 10);
 const agg = (bars, sec) => { const out = []; for (const b of bars) { const t = Math.floor(b.time / sec) * sec, l = out[out.length - 1]; if (l && l.time === t) { l.high = Math.max(l.high, b.high); l.low = Math.min(l.low, b.low); l.close = b.close; l.volume += b.volume; } else out.push({ ...b, time: t }); } return out; };
 const hlBar = (c) => ({ time: c.t / 1000, open: +c.o, high: +c.h, low: +c.l, close: +c.c, volume: +c.v });
 
-/** One board entry, computed exactly like loadAsset() in hub-signal.js. Bars: [{time (s), open, high, low, close, volume}]. */
-export function signalEntry(bars1h, bars1d, S = sig()) {
-  const st = S.engine(bars1h.slice(0, -1));
-  st.rh = S.regimeCode(bars1h); st.rf = S.regimeCode(agg(bars1h, 14400)); st.rd = S.regimeCode(bars1d);
-  st.c = S.confluence([st.rh, st.rf, st.rd]); st.p = bars1h.length ? bars1h[bars1h.length - 1].close : null;
-  const dc = bars1d.map((b) => b.close); st.sp = { 7: dc.slice(-7), 30: dc.slice(-30), 365: S.downsample(dc.slice(-365), 52) };
-  st.prevClose = bars1d.length > 1 ? bars1d[bars1d.length - 2].close : null;
+export const ENGINE = 'bct-pivot-v2';
+const sparkOf = (d1, S) => { const dc = d1.map((b) => b.close); return { 7: dc.slice(-7), 30: dc.slice(-30), 365: S.downsample(dc.slice(-365), 52) }; };
+const HIST_MAX = 400; // signals kept per perp (the history grows past the 5 000-bar API window, run after run)
+/** Perp board entry (engine v2, same code as the page's loadAsset fallback): 15m pivots + 5m triggers, 1H/4H/1D regimes.
+ *  c = { p15, t5, h1, h4, d1 } bars [{time (s), open, high, low, close, volume}]; prev = the row of the previous run. */
+export function signalEntry(c, S = sig(), prev = null) {
+  const st = S.engine2(c.p15.slice(0, -1), c.t5, S.PIVOT.perp);
+  // older signals than this window (+ 3 days to settle the state) come from the previous run when it used the same engine
+  if (prev && prev.engine === ENGINE && Array.isArray(prev.g) && c.p15.length) st.g = S.mergeHistory(prev.g, st.g, c.p15[0].time * 1000 + 3 * 86_400_000);
+  st.g = st.g.slice(-HIST_MAX);
+  st.rh = S.regimePerp(c.h1); st.rf = S.regimePerp(c.h4); st.rd = S.regimePerp(c.d1);
+  st.c = S.confluence2([st.rh, st.rf, st.rd]); st.p = c.h1.length ? c.h1[c.h1.length - 1].close : st.p;
+  st.sp = S.perpSpark(c.h1, c.h4, c.d1); st.prevClose = c.d1.length > 1 ? c.d1[c.d1.length - 2].close : null;
+  st.engine = ENGINE; delete st.ph; delete st.pl;
   return st;
 }
-/** Spot row (D1/W1), exactly like loadSpotRow() in hub-signal.js; g trimmed to the last 6 signals (the board reads the tail). */
+/** Daily board row (Binance spot, VN and US stocks): D1 pivots, D1/W1 regimes; the board shows the signal price as entry
+ *  (long-only display: a short state reads FLAT). g trimmed to the last 8 signals (the board reads the tail). */
 export function spotEntry(d1, w1, S = sig()) {
-  const st = S.engine(d1.slice(0, -1), { look: 20 }); st.rd = S.regimeCode(d1); st.rw = S.regimeCode(w1); st.p = d1.length ? d1[d1.length - 1].close : null;
-  const dc = d1.map((b) => b.close); st.sp = { 7: dc.slice(-7), 30: dc.slice(-30), 365: S.downsample(dc.slice(-365), 52) };
-  st.g = st.g.slice(-6);
+  const st = S.engine2(d1.slice(0, -1), d1.slice(-1), S.PIVOT.daily);
+  st.lv = st.ne; if (st.n >= 0 && st.g.length) st.ne = st.g[st.g.length - 1].p;
+  st.rd = S.regimeDaily(d1); st.rw = S.regimeDaily(w1); st.p = d1.length ? d1[d1.length - 1].close : null;
+  st.sp = sparkOf(d1, S); st.g = st.g.slice(-8); delete st.ph; delete st.pl;
+  return st;
+}
+/** The reference fills a daily breakout at the extreme of the first 4h bar that crossed the level: refine the last signal. */
+export function refineDaily(st, bars4h) {
+  const last = st.g[st.g.length - 1]; if (!last || st.lv == null) return st;
+  const b = (bars4h || []).find((x) => x.time * 1000 >= last.t && x.time * 1000 < last.t + 86_400_000 && (last.s === 1 ? x.high > st.lv : x.low < st.lv));
+  if (b) { last.p = last.s === 1 ? b.high : b.low; st.ne = last.p; st.r4 = 1; }
   return st;
 }
 // Same windows as BCChartData's hyperliquid provider: [now − limit·tf, now].
 async function hlCandles(get, coin, iv, limit, tfSec, now) {
-  const rows = await get(HL, { body: JSON.stringify({ type: 'candleSnapshot', req: { coin, interval: iv, startTime: Math.max(0, now - limit * tfSec * 1000), endTime: now } }), timeoutMs: 20_000 });
+  const rows = await get(HL, { body: JSON.stringify({ type: 'candleSnapshot', req: { coin, interval: iv, startTime: Math.max(0, now - limit * tfSec * 1000), endTime: now } }), timeoutMs: 30_000 });
   if (!Array.isArray(rows) || !rows.length) throw new Error(`no ${iv} candles for ${coin}`);
   return rows.map(hlBar);
 }
-const binanceKlines = async (get, sym, iv, limit) => (await get(`${SPOT}/klines?symbol=${sym}&interval=${iv}&limit=${limit}`, { timeoutMs: 15_000 })).map((k) => ({ time: k[0] / 1000, open: +k[1], high: +k[2], low: +k[3], close: +k[4], volume: +k[5] }));
-// same filter as loadSpotBoard() in hub-signal.js
-export function spotUniverse(tickers, n = 324) {
-  return tickers.filter((t) => /USDT$/.test(t.symbol) && !/(UP|DOWN|BULL|BEAR)USDT$/.test(t.symbol) && !/^(USDC|FDUSD|TUSD|USDP|DAI|EUR|AEUR|BUSD|USD1|XUSD)USDT$/.test(t.symbol) && +t.lastPrice > 0)
-    .sort((a, b) => +b.quoteVolume - +a.quoteVolume).slice(0, n).map((t) => t.symbol.replace(/USDT$/, ''));
-}
+const binanceKlines = async (get, sym, iv, limit, extra = '') => (await get(`${SPOT}/klines?symbol=${sym}&interval=${iv}&limit=${limit}${extra}`, { timeoutMs: 15_000 })).map((k) => ({ time: k[0] / 1000, open: +k[1], high: +k[2], low: +k[3], close: +k[4], volume: +k[5] }));
+// same universe as loadSpotBoard() in hub-signal.js (BCHubSigCore.spotUniverse)
+export function spotUniverse(tickers, n) { return sig().spotUniverse(tickers, n ? { max: n } : undefined); }
 
 async function runSignals(ctx) {
   const S = sig(), coins = {}, errs = [];
+  const prev = await ctx.read('hub/signals/bundle.json', null);
   for (const [slug, coin] of PERPS) {
     try {
-      const now = ctx.now();
-      const b1h = await hlCandles(ctx.get, coin, '1h', 1500, 3600, now);
-      const b1d = await hlCandles(ctx.get, coin, '1d', 400, 86400, now);
-      coins[slug] = signalEntry(b1h, b1d, S);
+      const now = ctx.now(), c = {};
+      // Hyperliquid info weight: 5 snapshot calls per coin, spaced out to stay far below 1 200/min
+      for (const [k, iv, n, sec] of [['p15', '15m', 5000, 900], ['t5', '5m', 5000, 300], ['h1', '1h', 1500, 3600], ['h4', '4h', 400, 14400], ['d1', '1d', 400, 86400]]) { c[k] = await hlCandles(ctx.get, coin, iv, n, sec, now); await sleep(1500); }
+      coins[slug] = signalEntry(c, S, prev?.engine === ENGINE ? prev.coins?.[slug] : null);
     } catch (e) { errs.push(`${slug}: ${e.message}`); }
-    await sleep(800); // Hyperliquid info weight: stay far below 1200/min
   }
-  // VN30F1M (front-month VN30 futures): VNDirect bars through the /api/market relay; the page has no public source for
-  // it, so the row also carries its last 500 hourly candles for the asset page chart
+  // VN30F1M (front-month VN30 futures): VNDirect bars through the /api/market relay; 15m pivots/triggers when the relay
+  // has 15m bars, else 1h. The row also carries its last 500 hourly candles for the asset page chart.
   if (ctx.market) {
     try {
       const nowS = Math.floor(ctx.now() / 1000), map = (b) => ({ time: b.t, open: b.o, high: b.h, low: b.l, close: b.c, volume: b.v });
       const h = (await ctx.market.vnBars('VN30F1M', '1h', nowS - 430 * 86400, nowS + 3600)).map(map).slice(-1500);
       const d = (await ctx.market.vnBars('VN30F1M', '1d', nowS - 600 * 86400, nowS + 86400)).map(map).slice(-400);
       if (h.length < 100 || d.length < 30) throw new Error(`only ${h.length} 1h / ${d.length} 1d bars`);
-      coins.vn30f1m = { ...signalEntry(h, d, S), bars: h.slice(-500).map((b) => [b.time, b.open, b.high, b.low, b.close, b.volume]) };
+      let m15 = []; try { m15 = (await ctx.market.vnBars('VN30F1M', '15m', nowS - 60 * 86400, nowS + 900)).map(map); } catch { m15 = []; }
+      const piv = m15.length > 200 ? m15 : h, opt = m15.length > 200 ? { ...S.PIVOT.perp, trigSec: 900 } : { ...S.PIVOT.perp, sec: 3600, trigSec: 3600 };
+      const st = S.engine2(piv.slice(0, -1), piv.slice(-1), opt);
+      st.rh = S.regimePerp(h); st.rf = S.regimePerp(agg(h, 14400)); st.rd = S.regimePerp(d); st.c = S.confluence2([st.rh, st.rf, st.rd]);
+      st.p = h[h.length - 1].close; st.sp = sparkOf(d, S); st.prevClose = d.length > 1 ? d[d.length - 2].close : null; st.engine = ENGINE; delete st.ph; delete st.pl;
+      coins.vn30f1m = { ...st, bars: h.slice(-500).map((b) => [b.time, b.open, b.high, b.low, b.close, b.volume]) };
     } catch (e) { errs.push(`vn30f1m: ${e.message}`); }
   }
   if (!Object.keys(coins).length) throw new Error(`no coin computed (${errs.join('; ')})`);
-  const prev = await ctx.read('hub/signals/bundle.json', null);
   for (const [slug] of [...PERPS, ['vn30f1m']]) if (!coins[slug] && prev?.coins?.[slug]) coins[slug] = { ...prev.coins[slug], stale: true }; // keep last good row
-  await ctx.write('hub/signals/bundle.json', { u: ctx.now(), engine: 'bct-sar-v1', coins });
+  await ctx.write('hub/signals/bundle.json', { u: ctx.now(), engine: ENGINE, coins });
   return `coins=${Object.keys(coins).length}${errs.length ? ' errors=' + errs.join('; ') : ''}`;
 }
 
 async function runSpot(ctx) {
   const S = sig();
   const tk = await ctx.get(`${SPOT}/ticker/24hr?type=MINI`, { timeoutMs: 30_000 });
-  const order = spotUniverse(tk), rows = {}; let fails = 0;
+  const prev = await ctx.read('hub/signals/spot.json', null), old = prev?.engine === ENGINE ? prev.rows || {} : {};
+  const order = spotUniverse(tk), rows = {}; let fails = 0, refined = 0;
   for (const base of order) {
-    try { const [d1, w1] = [await binanceKlines(ctx.get, base + 'USDT', '1d', 400), await binanceKlines(ctx.get, base + 'USDT', '1w', 200)]; rows[base] = spotEntry(d1, w1, S); } catch { fails++; }
+    try {
+      const d1 = await binanceKlines(ctx.get, base + 'USDT', '1d', 500), w1 = await binanceKlines(ctx.get, base + 'USDT', '1w', 400);
+      const st = spotEntry(d1, w1, S), last = st.g[st.g.length - 1], was = old[base] && old[base].g && old[base].g[old[base].g.length - 1];
+      // 4h refinement of the newest signal, once per signal (reused from the previous file afterwards)
+      if (last && was && was.t === last.t && was.s === last.s && old[base].r4) { last.p = was.p; st.ne = was.p; st.r4 = 1; }
+      else if (last && Date.now() - last.t < 160 * 86_400_000) { try { refineDaily(st, await binanceKlines(ctx.get, base + 'USDT', '4h', 6, `&startTime=${last.t}`)); refined++; } catch { /* keep the D1 extreme */ } }
+      rows[base] = st;
+    } catch { fails++; }
     await sleep(250);
   }
   if (Object.keys(rows).length < order.length / 2) throw new Error(`only ${Object.keys(rows).length}/${order.length} spot rows`);
-  await ctx.write('hub/signals/spot.json', { u: ctx.now(), engine: 'bct-sar-v1', order: order.filter((b) => rows[b]), rows });
-  return `rows=${Object.keys(rows).length} fails=${fails}`;
+  await ctx.write('hub/signals/spot.json', { u: ctx.now(), engine: ENGINE, order: order.filter((b) => rows[b]), rows });
+  return `rows=${Object.keys(rows).length} fails=${fails} refined=${refined}`;
 }
 
 // ================================================================== GEX (Deribit, BTC/ETH/SOL)
@@ -421,7 +446,7 @@ async function runStocks(ctx, kind) {
   }
   const order = Object.keys(rows).sort((a, b) => (rows[b].lq || 0) - (rows[a].lq || 0));
   if (!order.length) throw new Error(`no ${kind} rows yet (fails ${fails})`);
-  await ctx.write(file, { u: ctx.now(), engine: 'bct-sar-v1', total: names.size, order, rows, skip });
+  await ctx.write(file, { u: ctx.now(), engine: ENGINE, total: names.size, order, rows, skip });
   return `rows=${order.length}/${names.size} batch=${done}/${queue.length} skip=${Object.keys(skip).length} fails=${fails} rss_peak=${Math.round(peak / 1048576)}MB`;
 }
 

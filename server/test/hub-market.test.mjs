@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { deflateRawSync } from 'node:zlib';
 import { DataStore, HubData, httpGet, loadCore } from '../lib/hub-runtime.mjs';
-import { signalEntry, spotEntry, spotUniverse, optionRows, gexHistRow, positioningRow, oiChange, unzipFirst, parseCot, cotStats, parseFredCsv, fredVotes, jobs, COT, nyClose, yahooRows, weekly, liquidity, stockQueue, inWindow, STOCKS, netDollar, etfSnapshot, ETF_HORIZON_H } from '../integrations/hub-market.mjs';
+import { signalEntry, spotEntry, refineDaily, spotUniverse, optionRows, gexHistRow, positioningRow, oiChange, unzipFirst, parseCot, cotStats, parseFredCsv, fredVotes, jobs, COT, nyClose, yahooRows, weekly, liquidity, stockQueue, inWindow, STOCKS, netDollar, etfSnapshot, ETF_HORIZON_H } from '../integrations/hub-market.mjs';
 import { hubDataRoot } from '../integrations/hub-jobs.mjs';
 
 const FIX = new URL('./fixtures/hub-market/', import.meta.url);
@@ -27,6 +27,8 @@ function bars(n, stepSec, start = 1_700_000_000, base = 100) {
   }
   return out;
 }
+// same series with uneven wick lengths: the pivot engine needs strict highs/lows (equal neighbours are not pivots)
+const vbars = (n, stepSec) => bars(n, stepSec).map((b, i) => ({ ...b, high: b.high + 0.013 * (i % 7), low: b.low - 0.011 * (i % 5) }));
 // minimal ZIP writer (one deflated entry) to exercise unzipFirst like the CFTC archives
 function zipOf(name, data) {
   const comp = deflateRawSync(data), nb = Buffer.from(name);
@@ -90,29 +92,39 @@ describe('hubdata runtime', () => {
 });
 
 describe('hub-market jobs', () => {
-  test('signalEntry = the page engine on closed 1h bars + 1h/4h/1d regimes + sparklines', () => {
-    const h = bars(1500, 3600), d = bars(400, 86400);
-    const st = signalEntry(h, d, S);
-    const ref = S.engine(h.slice(0, -1));
-    assert.deepEqual(st.g, ref.g); assert.equal(st.n, ref.n); assert.equal(st.ne, ref.ne); assert.equal(st.nb, ref.nb);
-    assert.ok(st.g.length > 2);
-    assert.equal(st.p, h[h.length - 1].close); assert.equal(st.prevClose, d[d.length - 2].close);
-    assert.deepEqual(st.sp[7], d.slice(-7).map((b) => b.close)); assert.equal(st.sp[365].length, 52);
+  test('signalEntry = engine v2 (15m pivots, 5m triggers) + 1H/4H/1D regimes + sparklines; history kept across runs', () => {
+    const c = { p15: vbars(3000, 900), t5: vbars(3000, 300), h1: vbars(1500, 3600), h4: vbars(400, 14400), d1: vbars(400, 86400) };
+    c.t5 = c.t5.map((b) => ({ ...b, time: b.time + (c.p15[c.p15.length - 1].time - c.t5[c.t5.length - 1].time) })); // same end
+    const st = signalEntry(c, S);
+    const ref = S.engine2(c.p15.slice(0, -1), c.t5, S.PIVOT.perp);
+    assert.deepEqual(st.g, ref.g); assert.equal(st.n, ref.n); assert.equal(st.ne, ref.ne); assert.equal(st.ns, ref.ns); assert.equal(st.engine, 'bct-pivot-v2');
+    assert.ok(st.g.length > 2 && st.g.every((x, i) => !i || x.s !== st.g[i - 1].s), 'sides alternate');
+    assert.equal(st.p, c.h1[c.h1.length - 1].close); assert.equal(st.prevClose, c.d1[c.d1.length - 2].close);
+    assert.deepEqual(st.sp, S.perpSpark(c.h1, c.h4, c.d1)); assert.equal(st.sp[7].length, 60); assert.equal(st.sp[30].length, 48); assert.equal(st.sp[365].length, 52);
     for (const k of ['rh', 'rf', 'rd']) assert.ok([-1, 0, 1, 2].includes(st[k]), `${k}=${st[k]}`);
-    assert.deepEqual(st.c, S.confluence([st.rh, st.rf, st.rd]));
+    assert.deepEqual(st.c, S.confluence2([st.rh, st.rf, st.rd]));
+    const old = [{ t: 1000, s: 1, p: 1, x: 0.5 }, { t: 2000, s: 0, p: 2, x: 3 }];
+    const st2 = signalEntry(c, S, { engine: 'bct-pivot-v2', g: old });
+    assert.deepEqual(st2.g[0], old[0]); assert.ok(st2.g.every((x, i) => !i || x.s !== st2.g[i - 1].s), 'merged history alternates'); // older signals kept
+    assert.deepEqual(signalEntry(c, S, { engine: 'bct-sar-v1', g: old }).g, st.g); // a v1 file is never merged
   });
 
-  test('spotEntry: D1 engine (look 20) + D1/W1 regimes, tail of the signal list only', () => {
-    const d = bars(400, 86400), w = bars(200, 604800);
+  test('spotEntry: D1 engine v2 + D1/W1 regimes (corr 100); entry shown = signal price; 4h refinement of the last fill', () => {
+    const d = vbars(500, 86400), w = vbars(200, 604800);
     const st = spotEntry(d, w, S);
-    const ref = S.engine(d.slice(0, -1), { look: 20 });
-    assert.deepEqual(st.g, ref.g.slice(-6)); assert.equal(st.n, ref.n); assert.equal(st.ns, ref.ns);
-    assert.ok('rw' in st && 'rd' in st);
+    const ref = S.engine2(d.slice(0, -1), d.slice(-1), S.PIVOT.daily);
+    assert.deepEqual(st.g, ref.g.slice(-8)); assert.equal(st.n, ref.n); assert.equal(st.ns, ref.ns); assert.equal(st.lv, ref.ne);
+    assert.equal(st.ne, st.g[st.g.length - 1].p);
+    assert.equal(st.rd, S.regimeDaily(d)); assert.equal(st.rw, S.regimeDaily(w));
+    const last = st.g[st.g.length - 1], t = last.t / 1000;
+    const b4 = [{ time: t, open: 1, high: last.s === 1 ? st.lv - 1 : st.lv + 1, low: last.s === 1 ? st.lv - 2 : st.lv + 0.5, close: 1 }, { time: t + 14400, open: 1, high: st.lv + 0.7, low: st.lv - 0.7, close: 1 }];
+    refineDaily(st, b4);
+    assert.equal(last.p, last.s === 1 ? st.lv + 0.7 : st.lv - 0.7); assert.equal(st.ne, last.p); assert.equal(st.r4, 1);
   });
 
-  test('spotUniverse filters stables/leveraged tokens and sorts by quote volume', () => {
+  test('spotUniverse: ≥ $200K quote volume, no perp-table coins / stables / wrapped / leveraged, by volume', () => {
     const t = (symbol, q, p = 1) => ({ symbol, quoteVolume: String(q), lastPrice: String(p) });
-    assert.deepEqual(spotUniverse([t('BTCUSDT', 5), t('USDCUSDT', 9), t('ETHUSDT', 7), t('BTCUPUSDT', 8), t('ETHBTC', 99), t('DEADUSDT', 3, 0)]), ['ETH', 'BTC']);
+    assert.deepEqual(spotUniverse([t('BTCUSDT', 5e9), t('USDCUSDT', 9e9), t('XRPUSDT', 7e6), t('ADAUSDT', 8e6), t('BTCUPUSDT', 8e6), t('ETHBTC', 99e9), t('DEADUSDT', 3e6, 0), t('TINYUSDT', 1e5), t('WBTCUSDT', 9e6), t('PAXGUSDT', 9e6)]), ['ADA', 'XRP']);
   });
 
   test('GEX: Deribit summaries (API order) → model v2 snapshot + a history row like the browser recorder', () => {
