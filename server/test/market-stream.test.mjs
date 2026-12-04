@@ -1,6 +1,7 @@
 // Live relay ticks (/api/market/stream, lib/market/stream.mjs), the 17:00 New York FX day and the VN index futures.
 // Upstreams are faked with responses recorded from the VPS on 2026-12-03 (fixtures/market/*.json); nothing leaves the machine.
 import { test, describe, before, after, beforeEach } from 'node:test';
+import { STREAM_PER_IP } from '../routes/market.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { startApp, quietLog } from './helpers.mjs';
@@ -204,7 +205,7 @@ describe('GET /api/market/stream', () => {
     assert.equal((await fetch(t.base + '/api/market/stream?syms=VN:ZZZZ9')).status, 404);
     assert.equal((await fetch(t.base + '/api/market/stream?syms=' + Array.from({ length: 61 }, (_, k) => 'VN:A' + k).join(','))).status, 400);
     const opened = [];
-    for (let k = 0; k < 4; k++) opened.push(await open('syms=US:MSFT'));
+    for (let k = 0; k < STREAM_PER_IP; k++) opened.push(await open('syms=US:MSFT'));
     assert.ok(opened.every((o) => o.r.status === 200));
     const fifth = await fetch(t.base + '/api/market/stream?syms=US:MSFT');
     assert.equal(fifth.status, 429);

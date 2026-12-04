@@ -18,7 +18,7 @@ import { Oanda } from '../lib/market/oanda.mjs';
 const PER_MIN = 240;
 const STREAM_MAX_SYMS = 60;
 // many VN users share one public IP (carrier-grade NAT, offices): keep the per-IP cap generous; STREAM_TOTAL bounds the server
-const STREAM_PER_IP = 40;
+export const STREAM_PER_IP = 40;
 const STREAM_TOTAL = 400;
 
 export function registerMarketRoutes(route, app) {
