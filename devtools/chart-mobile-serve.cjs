@@ -13,6 +13,7 @@ const ROOT = path.resolve(__dirname, '..');
 const DIR = path.resolve(arg('dir', path.join(ROOT, 'dist')));
 const PORT = Number(arg('port', 4391));
 const API = new URL(arg('api', 'https://backcomtrader.vn'));
+const DATA_LIVE = process.argv.includes('--data-live');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json',
   '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
 const USER = { id: 'qa-mobile', name: 'QA Mobile', email: 'qa@example.invalid', role: 'member' };
@@ -28,7 +29,8 @@ http.createServer((req, res) => {
   const u = new URL(req.url, 'http://x');
   const p = decodeURIComponent(u.pathname);
   if (p === '/api/auth/me' || p === '/api/auth/refresh') { res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify({ success: true, data: { user: USER } })); return; }
-  if (p.startsWith('/api/')) {
+  // --data-live: the static data under /data/ (hub, news …; nginx on the live site) comes from the live site too
+  if (p.startsWith('/api/') || (DATA_LIVE && p.startsWith('/data/'))) {
     const up = https.request({ host: API.host, path: req.url, method: req.method, headers: { accept: req.headers.accept || '*/*', 'user-agent': 'chart-qa', 'content-type': req.headers['content-type'] || 'application/json' } }, (r) => {
       res.writeHead(r.statusCode, { 'content-type': r.headers['content-type'] || 'application/json' }); r.pipe(res);
     });

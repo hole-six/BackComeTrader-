@@ -97,7 +97,7 @@ function phaseNode() {
   const bars = synthBars(1700, 3600, 60000, 7); const st = SIG.engine(bars.slice(0, -1));
   const alt = st.g.every((s, i) => !i || s.s !== st.g[i - 1].s), stops = st.g.every((s) => (s.s === 1 ? s.x < s.p : s.x > s.p));
   check(`engine: ${st.g.length} signals alternate LONG/SHORT (stop-and-reverse), original stop on the losing side, open trade = last signal`, st.g.length > 10 && alt && stops && st.n === st.g[st.g.length - 1].s && st.ne === st.g[st.g.length - 1].p, { n: st.g.length, alt, stops });
-  check('engine: trailing stop never looser than the original stop', st.n === 1 ? st.ns >= st.g[st.g.length - 1].x : st.ns <= st.g[st.g.length - 1].x, { n: st.n, ns: st.ns, x: st.g[st.g.length - 1].x });
+  check('engine: trailing stop never looser than the original stop (x is stored to 10 decimals)', st.n === 1 ? st.ns >= st.g[st.g.length - 1].x - 1e-8 : st.ns <= st.g[st.g.length - 1].x + 1e-8, { n: st.n, ns: st.ns, x: st.g[st.g.length - 1].x });
   check('engine: history = n−1 closed trades newest first (HUB-signal-structure-15)', SIG.pairHistory(st.g).length === st.g.length - 1 && SIG.pairHistory(st.g)[0].t1 === st.g[st.g.length - 1].t);
   check('regime per TF uses the chart tool classifier (one label table, AUTH-127)', [1, -1, 2, 0].includes(SIG.regimeCode(bars)) && SIG.confluence([1, 1, 1]).rule === 1 && SIG.confluence([0, 0, 0]).rule === 7);
   // ---- liquidation model (HUB-signal-structure-19/73)
@@ -120,6 +120,25 @@ function phaseNode() {
   check('MS-CANDLE-2 (51): gap guard — older bar dropped, same bar replaced, next bar appended, > 1.5 periods → heal unless a refetch succeeded < 30 s ago',
     eq([MS.barAction(900, 0, 900, null), MS.barAction(900, 900, 900, null), MS.barAction(900, 1800, 900, null), MS.barAction(900, 2250, 900, null), MS.barAction(900, 2251, 900, null), MS.barAction(900, 9000, 900, 29000), MS.barAction(900, 9000, 900, 31000)], ['drop', 'replace', 'append', 'append', 'heal', 'append', 'heal']));
   check('watchlist ?wl= parsing keeps known slugs only, de-duplicated (HUB-signal-structure-23)', eq(SIG.wlParse('["btc","zzz","btc","eth"]', (s) => ['btc', 'eth'].includes(s)), ['btc', 'eth']) && SIG.wlParse('nope', () => true) === null);
+  // ---- MS-NUM: number parity with the reference's published snapshots (GAP-structure-2026-12-04.md §Numbers). Inputs =
+  // Deribit rows polled within 5 s of each reference snapshot; tolerance covers that timing (OI/IV drift), not formulas.
+  const NUM = require(path.join(ROOT, 'server/test/fixtures/hub-market/ms-numbers-2026-12-04.json'));
+  for (const [sym, n] of Object.entries(NUM.gex)) {
+    const g = MS.gexModel(n.rows.map(([name, oi, iv, under]) => ({ name, oi, iv, under })), { now: n.now }), r = n.ref, bad = [];
+    const rel = (a, b, tol) => { if (!(Math.abs(Math.abs(b) - Math.abs(a)) <= tol * Math.abs(a) + 1e-9)) bad.push([a, b]); };
+    rel(r.spot, g.spot, 0.001); rel(r.net_gex, g.net_gex, 0.03); rel(r.net_gex_0dte, g.zero_dte_gex, 0.05); rel(r.call_gex, g.call_gex, 0.01); rel(r.put_gex, g.put_gex, 0.01); rel(r.gex_notional, g.gex_notional, 0.01);
+    rel(r.vanna, g.vanna, 0.01); rel(r.charm, g.charm, 0.01); rel(r.gamma_flip, g.gamma_flip, 0.001); rel(r.em1, g.em1, 0.005);
+    if (r.max_pain !== g.max_pain) bad.push(['maxpain', r.max_pain, g.max_pain]); if (r.atm_iv !== +g.atm_iv.toFixed(4)) bad.push(['atm', r.atm_iv, g.atm_iv]);
+    if (r.pc_ratio !== g.pc_ratio || r.pin_risk !== g.pin_risk || r.gex_sig !== g.signal || r.touch_horizon_h !== g.horizon_h || r.nearest_expiry !== g.nearest_label) bad.push(['codes', r.pc_ratio, g.pc_ratio, r.pin_risk, g.pin_risk, r.gex_sig, g.signal, r.touch_horizon_h, g.horizon_h, r.nearest_expiry, g.nearest_label]);
+    if (!eq(r.levels.map((l) => l[0]), g.levels.map((l) => l.strike)) || !g.levels.every((l, i) => Math.abs(l.touch_prob - r.levels[i][1]) < 0.02)) bad.push('levels');
+    check(`MS-NUM ${sym}: GEX snapshot matches the reference (net/0DTE/call/put/vanna/charm/flip/1σ, max pain, ATM IV, P/C, pin, signal, horizon, levels + touch)`, !bad.length, bad);
+  }
+  check('MS-NUM signal codes: |net| ≥ 25 % of gross gamma → POS_GEX_PIN / ELEVATED_NEG_GEX (reference: SLV 0.276 → PIN, USO 0.239 → POS, BTC −0.255 → ELEVATED, SPY −0.20 → NEG)',
+    MS.gexSignal(36.7, 84.9, -48.2) === 'POS_GEX_PIN' && MS.gexSignal(38.6, 100.1, -61.5) === 'POS_GEX' && MS.gexSignal(-48.9, 71.4, -120.4) === 'ELEVATED_NEG_GEX' && MS.gexSignal(-5.37, 10.59, -15.96) === 'NEG_GEX');
+  check('MS-NUM pin risk = max(0, 1 − |spot − max pain| / 1 % of spot) (reference SPY 733.34 vs 735 → 0.77; QQQ 1.5 % away → 0)', MS.pinRisk(733.34, 735) === 0.77 && MS.pinRisk(659.89, 670) === 0);
+  check('MS-NUM COT index = round(100·Φ(z)) with the reference z values (BTC 2.56→99, ETH 1.08→86, SOL 1.01→84, SPY 1.56→94, QQQ 1.16→88, SLV −1.79→4, USO 2.16→98)',
+    eq([2.56, 1.08, 1.01, 1.56, 1.16, -1.79, 2.16].map((z) => Math.round(100 * MS.ncdf(z))), [99, 86, 84, 94, 88, 4, 98]));
+  check('MS-NUM HVL = the net-dollar bucket with the largest buy + sell', MS.hvlOf([{ price: 1, buy: 5, sell: 5 }, { price: 2, buy: 9, sell: 2 }, { price: 3, buy: 1, sell: 1 }]) === 2);
   check('GEX history step: CVD divergence finder returns Bear/H.Bear/Bull/H.Bull classes', (() => { const cvd = [], hi = [], lo = []; for (let i = 0; i < 80; i++) { cvd.push(Math.sin(i / 6) * (i < 40 ? 10 : 6)); hi.push(100 + Math.sin(i / 6) * (i < 40 ? 5 : 7) + 1); lo.push(100 + Math.sin(i / 6) * 5 - 1); } return MS.divergences(cvd, hi, lo).every((d) => ['bear', 'hbear', 'bull', 'hbull'].includes(d.k)); })());
 }
 
@@ -197,8 +216,8 @@ async function installFixtures(ctx, log) {
     let k = 0;
     timer = setInterval(() => {
       k++; const now = Date.now();
-      if (/fstream\.binance\.com\/ws\/(\w+)@aggTrade/.test(url)) { const sym = RegExp.$1.toUpperCase(); const px = pxAt(sym, now / 1000); const usd = k % 3 === 0 ? 6e6 : k % 2 ? 3e5 : 2e4; send({ e: 'aggTrade', s: sym, p: String(px), q: String(usd / px), m: k % 4 === 0, T: now }); }
-      if (/fstream\.binance\.com\/ws\/(\w+)@forceOrder/.test(url)) { const sym = RegExp.$1.toUpperCase(); const px = pxAt(sym, now / 1000); send({ e: 'forceOrder', o: { s: sym, S: k % 2 ? 'SELL' : 'BUY', ap: String(px), q: String(5e5 / px), z: String(5e5 / px), T: now } }); }
+      if (/fstream\.binance\.com\/(?:market\/)?ws\/(\w+)@aggTrade/.test(url)) { const sym = RegExp.$1.toUpperCase(); const px = pxAt(sym, now / 1000); const usd = k % 3 === 0 ? 6e6 : k % 2 ? 3e5 : 2e4; send({ e: 'aggTrade', s: sym, p: String(px), q: String(usd / px), m: k % 4 === 0, T: now }); }
+      if (/fstream\.binance\.com\/(?:market\/)?ws\/(\w+)@forceOrder/.test(url)) { const sym = RegExp.$1.toUpperCase(); const px = pxAt(sym, now / 1000); send({ e: 'forceOrder', o: { s: sym, S: k % 2 ? 'SELL' : 'BUY', ap: String(px), q: String(5e5 / px), z: String(5e5 / px), T: now } }); }
       if (/api\.hyperliquid\.xyz\/ws/.test(url)) subs.forEach((s) => {
         if (s.type === 'candle') { const sec = IVS[s.interval] || 60; const t = Math.floor(now / 1000 / sec) * sec; const b = bar(s.coin, t, sec); send({ channel: 'candle', data: { t: t * 1000, T: t * 1000 + sec * 1000 - 1, s: s.coin, i: s.interval, o: String(b.o), c: String(pxAt(s.coin, now / 1000)), h: String(b.h * 1.001), l: String(b.l), v: String(b.v), n: 5 } }); }
         if (s.type === 'trades') { const px = pxAt(s.coin, now / 1000); send({ channel: 'trades', data: [{ coin: s.coin, side: k % 2 ? 'B' : 'A', px: String(px), sz: String((k % 3 === 0 ? 4e5 : 1.5e4) / px), time: now, hash: 'x', tid: k }] }); }
@@ -288,7 +307,7 @@ async function phaseBrowser() {
       check('SIG-LIQ-1 (19): liquidation pressure "↑/↓ r×", summary Σshort/Σlong, canvas drawn', /^[↑↓] (\d+\.\d\d×|∞)$/.test(cards.liqR) && /(Short|Long) nặng hơn — Σshort \$[\d.]+[BMK]? · Σlong \$[\d.]+[BMK]?/.test(cards.liqS) && cards.ink > 200, { r: cards.liqR, s: cards.liqS, ink: cards.ink });
       const expRetail = (FIX.retail + FIX.retail) / 2, verdict = SIG.posLeans({ retail: expRetail, whale: FIX.whale, cot_lean: null, fng: FIX.fng }).verdict;
       check('SIG-POS-1 (20): crowd 2.45 · long, whale 2.04 · long, COT needs server, F&G 12 · class; contrarian verdict', cards.pos[0].includes('2.45 · long') && cards.pos[1].includes('2.04 · long') && cards.pos[2].includes('máy chủ') && cards.pos[3].includes('12 · Extreme Fear') && cards.posB === { long: 'ngược đám đông: LONG', short: 'ngược đám đông: SHORT', neutral: 'trung tính' }[verdict], cards);
-      check('SIG-OPT-1 (21): options card from Deribit + own GEX model: Net GEX, flip + above/below, max pain, call resistance, put support; NEG/POS γ badge', cards.opt.length === 5 && /^Net GEX-?\$/.test(cards.opt[0]) && /Gamma flip[\d,]+ · giá (trên|dưới)/.test(cards.opt[1]) && /^(NEG|POS) γ$/.test(cards.optB), cards.opt);
+      check('SIG-OPT-1 (21): options card from Deribit + own GEX model: Net GEX, flip + above/below, max pain, call resistance, put support; badge = the snapshot signal code (NEG_GEX / POS_GEX / POS_GEX_PIN / ELEVATED_NEG_GEX)', cards.opt.length === 5 && /^Net GEX-?\$/.test(cards.opt[0]) && /Gamma flip[\d,]+ · giá (trên|dưới)/.test(cards.opt[1]) && /^(NEG_GEX|POS_GEX|POS_GEX_PIN|ELEVATED_NEG_GEX)$/.test(cards.optB), cards.opt);
       check('SIG-NEWS-1 (22): related news shows the server-pending state + link to the News tab (RSS needs our server)', /máy chủ/.test(cards.news), cards.news);
       await p.screenshot({ path: path.join(OUT, 'sig-asset-1440-dark.png') });
       // watchlist
@@ -416,8 +435,8 @@ async function phaseBrowser() {
         const rg = st.range, endOk = rg && rg.to >= st.bars - 1;
         check('MS-BOOT-1 (82): crypto boot = one parallel burst (candles, option snapshot, positioning requested together), then the view is reset to real time', ts.length === 3 && spread < 2500 && endOk, { keys, spread, range: rg, bars: st.bars }); }
       const met = await p.evaluate(() => ({ badges: [...document.querySelectorAll('.ms-metrics .ms-badge')].map((b) => b.textContent), stats: [...document.querySelectorAll('.ms-stat i')].map((i) => i.textContent) }));
-      check('MS-GEX-2 (54): metric bar = live flip badge + signal badge "@live" + 13 stats (Spot … Charm)', met.badges.length === 2 && /^[▲▼] (trên|dưới) flip/.test(met.badges[0]) && /^(POS|NEG)_GEX @live$/.test(met.badges[1]) && eq(met.stats, ['Spot', 'Net GEX', '0DTE', 'Call GEX', 'Put GEX', 'P/C', 'Flip', 'Max Pain', 'Pin', 'ATM IV', '1σ', 'Vanna', 'Charm']), met);
-      check('MS-GEX-3 (55): 12 GEX levels + flip + max pain + ±1σ/±2σ + HVL drawn as price lines', st.levels === 19, st.levels);
+      check('MS-GEX-2 (54): metric bar = live flip badge + signal badge "@live" + 13 stats (Spot … Charm)', met.badges.length === 2 && /^[▲▼] (trên|dưới) flip/.test(met.badges[0]) && /^(POS_GEX|NEG_GEX|POS_GEX_PIN|ELEVATED_NEG_GEX) ?@live$/.test(met.badges[1]) && eq(met.stats, ['Spot', 'Net GEX', '0DTE', 'Call GEX', 'Put GEX', 'P/C', 'Flip', 'Max Pain', 'Pin', 'ATM IV', '1σ', 'Vanna', 'Charm']), met);
+      check('MS-GEX-3 (55): 12 GEX levels + flip + max pain + ±1σ/±2σ drawn as price lines (+ HVL when the server net-dollar buckets exist; none in this offline run)', st.levels === 18, st.levels);
       const ovl = await p.evaluate(() => { const c = document.querySelector('[data-k="ovl"]'); const d = c.getContext('2d').getImageData(0, 0, Math.min(140, c.width), c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) n++; return n; });
       check('MS-GEX-3/4 (55,56): left-edge badges + option-gamma VPVR painted on the overlay', ovl > 300, ovl);
       await p.click('[data-tg="showlv"]'); await sleep(200);
@@ -569,8 +588,8 @@ async function phaseBrowser() {
       await p.waitForFunction(() => window.BCHubMsTest.state().sym === 'SPY' && window.BCHubMsTest.state().bars > 100, null, { timeout: 30000 });
       const spy = await p.evaluate(() => ({ s: window.BCHubMsTest.state(), banner: document.querySelector('[data-k="banner"]').textContent, axis: { hidden: document.querySelector('[data-k="axis"]').hidden, dis: document.querySelector('[data-k="axis"]').disabled }, tape: document.querySelector('[data-k="tapelbl"]').textContent, bp: !!document.querySelector('.ms-lay[data-l="bookp"]') }));
       check('MS-SYM-1 / MS-AXIS-1 (48,62): SPY uses the Hyperliquid S&P 500 proxy; option chain = documented server stub; axis button shown (disabled without ETF data); tape default $200k; single book', /S&P 500/.test(spy.banner) && !spy.axis.hidden && spy.axis.dis && spy.tape === 'Tape ≥$200k' && !spy.bp && !spy.s.snap, spy);
-      await p.click('.ms-liqbtn'); const dis = await p.evaluate(() => document.querySelector('.ms-menu [data-ml="liq"]').disabled); await p.keyboard.press('Escape');
-      check('MS-SYM-1 (48): stocks force HL-only / OI-model layers off (Liq Zones disabled)', dis);
+      await p.click('.ms-liqbtn'); const lm = await p.evaluate(() => ({ liq: document.querySelector('.ms-menu [data-ml="liq"]').disabled, liqr: document.querySelector('.ms-menu [data-ml="liqr"]').disabled, paper: document.querySelector('.ms-menu [data-ml="liqpaper"]').disabled, liqb: document.querySelector('.ms-menu [data-ml="liqb"]').disabled, note: document.querySelector('.ms-menu [data-ml="liq"]').parentNode.textContent })); await p.keyboard.press('Escape');
+      check('MS-SYM-1 (48): stocks keep Liq Zones + Liq Flow (Binance/Bybit TradFi perp SPYUSDT), HL Liq / Papertrade off', !lm.liq && !lm.liqb && lm.liqr && lm.paper && /SPYUSDT/.test(lm.note), lm);
       { await p.evaluate(() => window.BCHubMsTest.injectLiq({ ts: Date.now() - 60000, venue: 'binance', side: 'long', px: 5500, usd: 9e6 })); const lv = await p.evaluate(() => window.BCHubMsTest.liqvol());
         check('MS-LIQ-5 (76): no liquidation volume histogram for stocks', lv.length === 0, lv.length); }
       log.fail.deribit = 404;

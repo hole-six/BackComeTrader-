@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { deflateRawSync } from 'node:zlib';
 import { DataStore, HubData, httpGet, loadCore } from '../lib/hub-runtime.mjs';
-import { signalEntry, spotEntry, spotUniverse, optionRows, gexHistRow, positioningRow, unzipFirst, parseCot, cotStats, parseFredCsv, fredVotes, jobs, COT, nyClose, yahooRows, weekly, liquidity, stockQueue, inWindow, STOCKS } from '../integrations/hub-market.mjs';
+import { signalEntry, spotEntry, spotUniverse, optionRows, gexHistRow, positioningRow, oiChange, unzipFirst, parseCot, cotStats, parseFredCsv, fredVotes, jobs, COT, nyClose, yahooRows, weekly, liquidity, stockQueue, inWindow, STOCKS, netDollar, etfSnapshot, ETF_HORIZON_H } from '../integrations/hub-market.mjs';
 import { hubDataRoot } from '../integrations/hub-jobs.mjs';
 
 const FIX = new URL('./fixtures/hub-market/', import.meta.url);
@@ -15,6 +15,7 @@ const fix = (f, enc = 'utf8') => readFileSync(new URL(f, FIX), enc);
 const quiet = { info() {}, warn() {}, error() {} };
 const tmp = () => mkdtempSync(join(tmpdir(), 'bct-hub-'));
 const S = loadCore('hub-signal.js');
+const MS = loadCore('hub-structure.js');
 
 // deterministic OHLC series (trend + waves) in seconds
 function bars(n, stepSec, start = 1_700_000_000, base = 100) {
@@ -114,59 +115,98 @@ describe('hub-market jobs', () => {
     assert.deepEqual(spotUniverse([t('BTCUSDT', 5), t('USDCUSDT', 9), t('ETHUSDT', 7), t('BTCUPUSDT', 8), t('ETHBTC', 99), t('DEADUSDT', 3, 0)]), ['ETH', 'BTC']);
   });
 
-  test('GEX: Deribit summaries → the page snapshot + a history row like the browser recorder', () => {
-    const sum = JSON.parse(fix('deribit-btc-summary.json')).result;
-    const rows = optionRows('BTC', sum, null);
+  test('GEX: Deribit summaries (API order) → model v2 snapshot + a history row like the browser recorder', () => {
+    const raw = JSON.parse(fix('deribit-btc-summary.json')), sum = raw.result;
+    const rows = optionRows('BTC', sum);
     assert.equal(rows.length, sum.length); assert.ok(rows.every((r) => r.size === 1 && r.name.startsWith('BTC-')));
-    const spot = rows[0].under, now = Date.parse(JSON.parse(fix('deribit-btc-summary.json'))._recorded);
-    const s = S.gexSnapshot(rows, spot, now);
-    assert.ok(s && Number.isFinite(s.net_gex) && s.levels.length > 0 && s.levels.length <= 12);
+    assert.deepEqual(rows.map((r) => r.name), sum.map((r) => r.instrument_name)); // source order kept (ATM pick, default spot)
+    const now = Date.parse(raw._recorded), s = MS.gexModel(rows, { now });
+    assert.ok(s && Number.isFinite(s.net_gex) && s.levels.length > 0 && s.levels.length <= 12 && s.model === 'bct-gex-v2');
+    assert.equal(s.spot, rows[0].under); // default spot = the underlying Deribit reports on its first row
+    assert.ok(Math.abs(s.call_gex + s.put_gex - s.net_gex) < 1e-6 && s.put_gex <= 0 && s.gex_notional === s.call_gex - s.put_gex);
+    assert.deepEqual(s.levels.map((l) => l.strike), s.levels.map((l) => l.strike).slice().sort((x, y) => x - y));
     const h = gexHistRow(s);
     assert.equal(h.length, 6); assert.equal(h[0], s.ts); assert.equal(h[3], s.max_pain); assert.equal(h[5].length, s.levels.length);
-    // SOL options are USDC-settled with a per-instrument contract size
-    const sol = optionRows('SOL', [{ instrument_name: 'SOL_USDC-26DEC26-150-C', open_interest: 10, mark_iv: 80 }, { instrument_name: 'XRP_USDC-26DEC26-2-C', open_interest: 5, mark_iv: 90 }], [{ instrument_name: 'SOL_USDC-26DEC26-150-C', contract_size: 10 }]);
-    assert.deepEqual(sol.map((r) => [r.name, r.size]), [['SOL_USDC-26DEC26-150-C', 10]]);
+    // USDC-settled SOL options: Deribit reports their OI in SOL already — no contract size multiplier
+    const sol = optionRows('SOL', [{ instrument_name: 'SOL_USDC-26DEC26-150-C', open_interest: 10, mark_iv: 80 }, { instrument_name: 'XRP_USDC-26DEC26-2-C', open_interest: 5, mark_iv: 90 }]);
+    assert.deepEqual(sol.map((r) => [r.name, r.size, r.oi]), [['SOL_USDC-26DEC26-150-C', 1, 10]]);
   });
 
-  test('positioningRow averages venues like BCHubMarket.positioning (TradFi: Hyperliquid funding only)', async () => {
+  test('GEX model v2 reproduces the reference snapshots (Deribit rows polled within 5 s, 2026-12-04)', () => {
+    const N = JSON.parse(fix('ms-numbers-2026-12-04.json'));
+    for (const [sym, n] of Object.entries(N.gex)) {
+      const g = MS.gexModel(n.rows.map(([name, oi, iv, under]) => ({ name, oi, iv, under })), { now: n.now }), r = n.ref;
+      const near = (a, b, tol, k) => assert.ok(Math.abs(Math.abs(b) - Math.abs(a)) <= tol * Math.abs(a), `${sym} ${k}: ref ${a} ours ${b}`);
+      near(r.spot, g.spot, 0.001, 'spot'); near(r.net_gex, g.net_gex, 0.03, 'net'); near(r.call_gex, g.call_gex, 0.01, 'call'); near(r.put_gex, g.put_gex, 0.01, 'put');
+      near(r.vanna, g.vanna, 0.01, 'vanna'); near(r.charm, g.charm, 0.01, 'charm'); near(r.gamma_flip, g.gamma_flip, 0.001, 'flip'); near(r.em1, g.em1, 0.005, 'em1');
+      assert.deepEqual([g.max_pain, +g.atm_iv.toFixed(4), g.pc_ratio, g.pin_risk, g.signal, g.horizon_h, g.nearest_label], [r.max_pain, r.atm_iv, r.pc_ratio, r.pin_risk, r.gex_sig, r.touch_horizon_h, r.nearest_expiry], sym);
+      assert.deepEqual(g.levels.map((l) => l.strike), r.levels.map((l) => l[0]), sym);
+    }
+  });
+
+  test('net dollar: collector flow hours → ND_STEP buckets (ETF prices ÷ divisor), window, HVL = busiest bucket', () => {
+    const now = Date.parse('2026-12-04T03:30:00Z'), h = Math.floor(now / 3_600_000) * 3600;
+    const flow = { step: 1, hours: [[h - 30 * 3600, [[7300, 9e9, 9e9]]], [h - 3600, [[7300, 100, 50], [7306, 10, 400]]], [h, [[7301, 5, 5]]]] };
+    const nd = netDollar(flow, 'SPY', now, 10); // 24 h window drops the 30 h old hour; ÷10 → 730.0 / 730.6 / 730.1 → 0.5 buckets
+    assert.deepEqual(nd, [{ price: 730, buy: 105, sell: 55, net: 50 }, { price: 730.5, buy: 10, sell: 400, net: -390 }]);
+    assert.equal(MS.hvlOf(nd), 730.5);
+    const btc = netDollar({ step: 50, hours: [[h, [[1000, 1, 2], [1001, 3, 4]]]] }, 'BTC', now);
+    assert.deepEqual(btc, [{ price: 50000, buy: 1, sell: 2, net: -1 }, { price: 50050, buy: 3, sell: 4, net: -1 }]);
+    assert.deepEqual(netDollar(null, 'BTC', now), []);
+  });
+
+  test('positioningRow: venue set and readings of the reference grid (retail 3 venues, whale 2, settled funding, OI)', async () => {
     const resp = {
-      globalLongShortAccountRatio: [{ longShortRatio: '2.0' }], 'account-ratio': { result: { list: [{ buyRatio: '0.6', sellRatio: '0.4' }] } },
-      topLongShortPositionRatio: [{ longShortRatio: '1.2' }], premiumIndex: { lastFundingRate: '0.0001' }, tickers: { result: { list: [{ fundingRate: '0.0003' }] } }, 'funding-rate': { data: [{ fundingRate: 'x' }] },
+      globalLongShortAccountRatio: [{ longShortRatio: '4.2' }], 'market/account-ratio': { result: { list: [{ buyRatio: '0.75', sellRatio: '0.25' }] } }, 'long-short-account-ratio?ccy': { data: [['1', '3.9']] },
+      topLongShortPositionRatio: [{ longShortRatio: '2.1' }], 'contract-top-trader': { data: [['1', '2.5']] }, takerlongshortRatio: [{ buySellRatio: '0.8' }], 'taker-volume-contract': { data: [['1', '100', '120']] },
+      'fapi/v1/fundingRate': [{ fundingRate: '0.00007848' }], 'funding/history': { result: { list: [{ fundingRate: '0.00007148' }] } }, 'funding-rate?': { data: [{ fundingRate: '0.0000879' }] },
+      'fapi/v1/openInterest': { openInterest: '100' }, premiumIndex: { markPrice: '50000' }, 'market/tickers': { result: { list: [{ openInterestValue: '3000000' }] } }, 'open-interest?': { data: [{ oiUsd: '2000000' }] },
     };
     const get = async (u) => { const k = Object.keys(resp).find((x) => u.includes(x)); if (!k) throw new Error('unexpected ' + u); return resp[k]; };
-    const fng = { value: 13, cls: 'Extreme Fear' };
-    const r = await positioningRow(get, 'BTC', 'BTC', { BTC: { funding: '0.0000125' } }, fng);
-    assert.equal(r.retail, (2 + 1.5) / 2); assert.equal(r.whale, 1.2);
-    assert.deepEqual(r.fundingBy, { binance: 0.0001, bybit: 0.0003, hl: 0.0001 });
-    assert.ok(Math.abs(r.funding - 0.0005 / 3) < 1e-12); assert.equal(r.fng, fng);
-    const g = await positioningRow(async () => { throw new Error('no venue call for TradFi'); }, 'GOLD', 'xyz:GOLD', { 'xyz:GOLD': { funding: '0.00001' } }, null);
-    assert.equal(g.retail, null); assert.deepEqual(g.fundingBy, { hl: 0.00008 });
+    const fng = { value: 6, cls: 'Extreme Fear' };
+    const r = await positioningRow(get, 'BTC', 'BTC', { BTC: { funding: '0.0000125', openInterest: '10', markPx: '50000' } }, fng);
+    assert.deepEqual(r.retailBy, { binance: 4.2, bybit: 3, okx: 3.9 }); assert.ok(Math.abs(r.retail - 11.1 / 3) < 1e-12);
+    assert.deepEqual(r.whaleBy, { binance: 2.1, okx: 2.5 }); assert.equal(r.whale, 2.3);
+    assert.deepEqual(r.fundingBy, { binance: 0.00007848, bybit: 0.00007148, okx: 0.0000879, hl: 0.0000125 }); // HL hourly as published
+    assert.deepEqual(r.takerBy, { binance: 0.8, okx: 1.2 }); assert.deepEqual(r.oiBy, { binance: 5000000, bybit: 3000000, okx: 2000000, hl: 500000 }); assert.equal(r.oi, 10500000);
+    assert.equal(r.fng, fng);
+    const g = await positioningRow(async (u) => { if (/SPYUSDT|XAUUSDT/.test(u) && /globalLongShort/.test(u)) return [{ longShortRatio: '1.11' }]; if (/openInterest\?/.test(u)) return { openInterest: '10' }; if (/premiumIndex/.test(u)) return { markPrice: '700' }; if (/market\/tickers/.test(u)) return { result: { list: [{ openInterestValue: '1000' }] } }; throw new Error('unexpected ' + u); }, 'SP500', 'xyz:SP500', { 'xyz:SP500': { funding: '0.00001' } }, fng);
+    assert.equal(g.retail, 1.11); assert.deepEqual(g.fundingBy, { hl: 0.00001 }); assert.deepEqual(g.oiBy, { binance: 7000, bybit: 1000 }); assert.equal(g.whale, null); assert.equal(g.fng, null);
+    const t0 = Date.parse('2026-12-04T00:10:00Z'), H = Math.floor(t0 / 3_600_000) * 3600;
+    const c1 = oiChange([[H - 24 * 3600, 100], [H - 30 * 3600, 1]], 110, t0);
+    assert.equal(c1.chg, 10); assert.deepEqual(c1.hist, [[H - 24 * 3600, 100], [H, 110]]);
+    assert.equal(oiChange([], 5, t0).chg, null);
   });
 
-  test('COT: zip → legacy CSV → net spec, 52-week index, z-score, contrarian lean', () => {
-    const csv = fix('cot-legacy-sample.txt', 'latin1');
+  test('COT: zip → TFF / Disaggregated CSV → speculator net, 152-week z, index = Φ(z), lean 90/10', () => {
+    const csv = fix('cot-tff-sample.txt', 'latin1');
     assert.equal(unzipFirst(zipOf('annual.txt', Buffer.from(csv, 'latin1'))).toString('latin1'), csv);
-    const by = parseCot(csv, [COT.BTC[0]]), rows = by['133741'];
+    const rows = parseCot(csv, [COT.BTC[0]], 'fin')['133741'];
     assert.equal(rows.length, 30); assert.ok(rows[0][0] < rows[29][0]);
-    assert.ok(rows.every((r) => /^\d{4}-\d{2}-\d{2}$/.test(r[0]) && Number.isInteger(r[1]) && r[2] > 0));
-    const st = cotStats(rows);
-    const nets = rows.map((r) => r[1]), lo = Math.min(...nets), hi = Math.max(...nets);
-    assert.equal(st.net, nets[29]); assert.equal(st.index, Math.round((nets[29] - lo) / (hi - lo) * 1000) / 10);
-    assert.equal(st.lean, st.index >= 80 ? -1 : st.index <= 20 ? 1 : 0);
-    assert.deepEqual(cotStats([['2026-01-06', 10, 1], ['2026-01-13', 20, 1], ['2026-01-20', 30, 1], ['2026-01-27', 40, 1], ['2026-02-03', 50, 1], ['2026-02-10', 60, 1], ['2026-02-17', 70, 1], ['2026-02-24', 100, 1]]).state, 'crowded_long');
+    const last = rows[29]; assert.deepEqual(last, ['2026-11-24', 4787, 5728, 16679, 3467 - 2262]); // leveraged funds L/S, OI, asset-manager net
+    const st = cotStats(rows), nets = rows.map((r) => r[1] - r[2]), m = nets.reduce((a, b) => a + b, 0) / 30, sd = Math.sqrt(nets.reduce((a, b) => a + (b - m) ** 2, 0) / 30);
+    assert.equal(st.net, -941); assert.equal(st.ratio, 0.836); assert.equal(st.state, 'short'); assert.equal(st.chg, 270);
+    assert.equal(st.z, Math.round((-941 - m) / sd * 100) / 100); assert.equal(st.index, Math.round(100 * MS.ncdf((-941 - m) / sd)));
+    assert.equal(st.lean, st.index >= 90 ? -1 : st.index <= 10 ? 1 : 0);
+    const gold = parseCot(fix('cot-disagg-sample.txt', 'latin1'), [COT.GOLD[0]], 'dis')['088691'];
+    assert.deepEqual(gold[gold.length - 1].slice(0, 4), ['2026-11-24', 122882, 21471, 373563]); // managed money
     assert.equal(cotStats(rows.slice(0, 5)), null);
+    // reference values (CFTC 2026-11-24, 152 weeks): BTC z 2.56 → index 99, SLV z −1.79 → 4, GLD z −0.90 → 18–19
+    assert.equal(Math.round(100 * MS.ncdf(2.56)), 99); assert.equal(Math.round(100 * MS.ncdf(-1.79)), 4);
   });
 
-  test('COT job writes one file per market from the CFTC archive (current + previous year on first run)', async () => {
-    const root = tmp(), zip = zipOf('annual.txt', Buffer.from(fix('cot-legacy-sample.txt', 'latin1'), 'latin1')), urls = [];
+  test('COT job: TFF + Disaggregated archives, 3 past years on the first run, one file per market', async () => {
+    const root = tmp(), fin = zipOf('FinFutYY.txt', Buffer.from(fix('cot-tff-sample.txt', 'latin1'), 'latin1')), dis = zipOf('f_year.txt', Buffer.from(fix('cot-disagg-sample.txt', 'latin1'), 'latin1')), urls = [];
     const h = new HubData({ root, log: quiet, now: () => Date.parse('2026-12-03T00:00:00Z'), jobs: jobs().filter((j) => j.key === 'hub_cot'),
-      fetchImpl: async (u, o) => { urls.push(u); assert.match(o.headers['user-agent'], /BackComTrader/); return new Response(zip); } });
+      fetchImpl: async (u, o) => { urls.push(u); assert.match(o.headers['user-agent'], /BackComTrader/); return new Response(/fut_fin/.test(u) ? fin : dis); } });
     const r = await h.runJob('hub_cot');
     assert.equal(r.ok, true, r.error);
-    assert.deepEqual(urls.map((u) => u.split('/').pop()), ['deacot2026.zip', 'deacot2025.zip']);
+    assert.deepEqual(urls.map((u) => u.split('/').pop()), ['fut_fin_txt_2023.zip', 'fut_fin_txt_2024.zip', 'fut_fin_txt_2025.zip', 'fut_fin_txt_2026.zip', 'fut_disagg_txt_2023.zip', 'fut_disagg_txt_2024.zip', 'fut_disagg_txt_2025.zip', 'fut_disagg_txt_2026.zip']);
     const btc = await h.store.read('hub/positioning/cot/BTC.json');
-    assert.equal(btc.code, '133741'); assert.equal(btc.rows.length, 30); assert.ok('index' in btc && 'z' in btc && 'lean' in btc);
-    assert.equal(await h.store.read('hub/positioning/cot/GOLD.json'), null); // not in this fixture
+    assert.equal(btc.code, '133741'); assert.equal(btc.report, 'fin'); assert.equal(btc.other_label, 'inst'); assert.equal(btc.rows.length, 30); assert.equal(btc.net, -941);
+    const gold = await h.store.read('hub/positioning/cot/GOLD.json');
+    assert.equal(gold.report, 'dis'); assert.equal(gold.net, 122882 - 21471); assert.equal(gold.other_label, 'comm');
+    assert.equal(await h.store.read('hub/positioning/cot/SILVER.json'), null); // not in these fixtures
     rmSync(root, { recursive: true, force: true });
   });
 
@@ -191,9 +231,12 @@ describe('hub-market jobs', () => {
     assert.ok(rows.every((r) => S.parseInstrument(r.name) && r.exp > S.parseInstrument(r.name).expiry)); // later than Deribit 08:00 UTC
     assert.equal(yahooRows('SPY', [{ strike: 600.5, expiration: 1797552000, openInterest: 5, impliedVolatility: 0.2 }], true)[0].name.split('-')[2], '600d5');
     assert.equal(yahooRows('SPY', [{ strike: 600, expiration: 1797552000, openInterest: 5, impliedVolatility: 0.00001 }], true).length, 0); // junk IV dropped
-    const now = rows[0].exp - 3_600_000, s = S.gexSnapshot(rows, res.quote.regularMarketPrice, now);
+    const now = rows[0].exp - 3_600_000, chain = { rows: rows.map((r) => ({ name: r.name, oi: r.oi * r.size, iv: r.iv, exp: r.exp })), spot_close: res.quote.regularMarketPrice, divisor: 10, asof: 'x' };
+    const s = etfSnapshot(MS, 'SPY', chain, res.quote.regularMarketPrice * 10 * 1.01, now);
     assert.ok(s && Number.isFinite(s.net_gex) && s.levels.length > 0);
     assert.equal(s.nearest_expiry, rows[0].exp); // still live one hour before the 16:00 close (the 08:00 UTC default would drop it)
+    assert.ok(Math.abs(s.spot - res.quote.regularMarketPrice * 1.01) < 1e-9); assert.equal(s.spot_src, 'live-proxy'); assert.equal(s.horizon_h, ETF_HORIZON_H.SPY);
+    assert.equal(etfSnapshot(MS, 'SPY', chain, NaN, now).spot, res.quote.regularMarketPrice); // no proxy price: the close
   });
 
   test('stock boards: weekly bars start Monday 00:00 UTC; liquidity = 20-day average traded value', () => {

@@ -30,10 +30,12 @@ export const MS_SYMBOLS = { BTC: 'deribit', ETH: 'deribit', SOL: 'deribit', SPY:
 export const POS_CRYPTO = ['BTC', 'ETH', 'SOL', 'HYPE'];
 export const POS_TRADFI = ['xyz:GOLD', 'xyz:SILVER', 'xyz:CL', 'xyz:SP500', 'xyz:XYZ100', 'xyz:JP225'];
 // CFTC contract market codes (legacy report, non-commercial = "speculators")
+// [contract market code, market, report]: 'fin' = Traders in Financial Futures (speculators = leveraged funds, other =
+// asset managers), 'dis' = Disaggregated (speculators = managed money, other = producer/merchant); futures only.
 export const COT = {
-  BTC: ['133741', 'BITCOIN - CME'], ETH: ['146021', 'ETHER CASH SETTLED - CME'], SOL: ['177741', 'SOL - CME'],
-  GOLD: ['088691', 'GOLD - COMEX'], SILVER: ['084691', 'SILVER - COMEX'], WTI: ['067651', 'WTI-PHYSICAL - NYMEX'],
-  SP500: ['13874A', 'E-MINI S&P 500 - CME'], US100: ['209742', 'NASDAQ MINI - CME'], JP225: ['240743', 'NIKKEI STOCK AVERAGE YEN DENOM - CME'],
+  BTC: ['133741', 'BITCOIN - CME', 'fin'], ETH: ['146021', 'ETHER CASH SETTLED - CME', 'fin'], SOL: ['177741', 'SOL - CME', 'fin'],
+  GOLD: ['088691', 'GOLD - COMEX', 'dis'], SILVER: ['084691', 'SILVER - COMEX', 'dis'], WTI: ['067411', 'CRUDE OIL, LIGHT SWEET-WTI - ICE FUTURES EUROPE', 'dis'],
+  SP500: ['13874A', 'E-MINI S&P 500 - CME', 'fin'], US100: ['209742', 'NASDAQ MINI - CME', 'fin'], JP225: ['240743', 'NIKKEI STOCK AVERAGE YEN DENOM - CME', 'fin'],
 };
 const OKX_CT = { BTC: 0.01, ETH: 0.1, SOL: 1, HYPE: 0.1 };
 const HL = 'https://api.hyperliquid.xyz/info', FAPI = 'https://fapi.binance.com', SPOT = 'https://api.binance.com/api/v3', DERIBIT = 'https://www.deribit.com/api/v2/public';
@@ -57,6 +59,7 @@ export class NotConfigured extends Error {
 }
 
 const sig = () => loadCore('hub-signal.js');
+const msCore = () => loadCore('hub-structure.js'); // BCHubMsCore: gexModel (v2), cotRead, hvlOf
 const num = (v) => (v == null || v === '' || !Number.isFinite(+v) ? null : +v);
 const avg = (a) => { const v = a.filter((x) => x != null); return v.length ? v.reduce((s, x) => s + x, 0) / v.length : null; };
 const sleep = (ms) => new Promise((r) => { const t = setTimeout(r, ms); t.unref?.(); });
@@ -142,29 +145,40 @@ async function runSpot(ctx) {
 export function optionRows(base, summaries, instruments) {
   const size = {}; (instruments || []).forEach((i) => { size[i.instrument_name] = i.contract_size; });
   return (summaries || []).filter((r) => r.instrument_name.indexOf(base + '-') === 0 || r.instrument_name.indexOf(base + '_USDC-') === 0)
-    .map((r) => ({ name: r.instrument_name, oi: +r.open_interest || 0, iv: +r.mark_iv || 0, size: size[r.instrument_name] || 1, under: +r.underlying_price || 0 }));
+    .map((r) => ({ name: r.instrument_name, oi: +r.open_interest || 0, iv: +r.mark_iv || 0, size: 1, under: +r.underlying_price || 0 }));
 }
 /** History row, exactly like recordHistory() in hub-structure.js. */
 export function gexHistRow(s) {
   return [s.ts, +s.spot.toFixed(2), s.gamma_flip ? +s.gamma_flip.toFixed(2) : null, s.max_pain, Math.round(s.net_gex), s.levels.map((l) => [l.strike, Math.round(l.gex)])];
 }
-const instCache = { at: 0, rows: null };
+// net-dollar bucket per symbol (in the symbol's own price: ETF prices for the US ETFs) and the flow window
+export const ND_STEP = { BTC: 50, ETH: 5, SOL: 0.1, SPY: 0.5, QQQ: 1, GLD: 0.5, SLV: 0.1, USO: 0.1 };
+export const ND_WINDOW_H = { BTC: 168, ETH: 168, SOL: 168, SPY: 24, QQQ: 24, GLD: 24, SLV: 24, USO: 24 };
+/** Collector flow file (hub/flow/<coin>.json) → net dollar rows by ND_STEP[sym] (prices ÷ divisor), last windowH hours. */
+export function netDollar(flow, sym, nowMs, divisor = 1, windowH = ND_WINDOW_H[sym] || 168) {
+  if (!flow || !Array.isArray(flow.hours) || !(flow.step > 0)) return [];
+  const step = ND_STEP[sym], cut = Math.floor(nowMs / 3600_000) * 3600 - (windowH - 1) * 3600, acc = new Map();
+  for (const [h, rows] of flow.hours) {
+    if (h < cut) continue;
+    for (const [k, buy, sell] of rows) { const p = Math.floor(k * flow.step / divisor / step + 1e-9), a = acc.get(p) || [0, 0]; a[0] += buy; a[1] += sell; acc.set(p, a); }
+  }
+  const dp = step < 1 ? 1 : 0;
+  return [...acc.entries()].sort((x, y) => x[0] - y[0]).map(([p, [buy, sell]]) => ({ price: +(p * step).toFixed(dp), buy, sell, net: buy - sell }));
+}
+async function withFlow(ctx, snap, sym, divisor) {
+  const flow = await ctx.read(`hub/flow/${sym.toLowerCase()}.json`, null);
+  snap.netdollar = netDollar(flow, sym, ctx.now(), divisor); snap.nd_bucket = ND_STEP[sym]; snap.hvl = msCore().hvlOf(snap.netdollar);
+  return snap;
+}
 let gexPrunedAt = 0;
 async function runGex(ctx) {
-  const S = sig(), out = [];
+  const K = msCore(), out = [];
   for (const base of GEX_SYMS) {
     const cur = base === 'SOL' ? 'USDC' : base;
     const sum = await ctx.get(`${DERIBIT}/get_book_summary_by_currency?currency=${cur}&kind=option`, { timeoutMs: 25_000 });
-    const idx = await ctx.get(`${DERIBIT}/get_index_price?index_name=${base.toLowerCase()}_usd${cur === 'USDC' ? 'c' : ''}`).catch(() => null);
-    let inst = null;
-    if (cur === 'USDC') {
-      if (!instCache.rows || ctx.now() - instCache.at > 3_600_000) { const j = await ctx.get(`${DERIBIT}/get_instruments?currency=USDC&kind=option`, { timeoutMs: 25_000 }); instCache.rows = j.result || []; instCache.at = ctx.now(); }
-      inst = instCache.rows;
-    }
-    const rows = optionRows(base, sum.result, inst);
-    const spot = (idx && idx.result && +idx.result.index_price) || (rows.find((r) => r.under) || {}).under || null;
-    const now = ctx.now(), snap = S.gexSnapshot(rows, spot, now);
+    const rows = optionRows(base, sum.result), now = ctx.now(), snap = K.gexModel(rows, { now });
     if (!snap) { out.push(`${base}:empty`); continue; }
+    await withFlow(ctx, snap, base, 1);
     const dir = `hub/gex/${base.toLowerCase()}`;
     await ctx.write(`${dir}/today.json`, snap);
     const dk = `${dir}/${dayKey(now)}.json`, hist = await ctx.read(dk, []), last = hist[hist.length - 1];
@@ -176,24 +190,56 @@ async function runGex(ctx) {
   return out.join(' ');
 }
 
-// ================================================================== positioning grid (60 s) — mirrors BCHubMarket.positioning()
+// ================================================================== positioning grid (60 s) — read by BCHubMarket.positioning()
+// Venues and readings (fitted to the reference's published per-venue numbers, GAP-structure-2026-12-04.md §Numbers):
+//   retail  = mean of Binance global account L/S, Bybit buy/sell account ratio, OKX account L/S (rubik, per coin)
+//   whale   = mean of Binance top-trader POSITION L/S and OKX top-trader account L/S
+//   taker   = mean of Binance taker buy/sell volume ratio and OKX taker buy/sell volume (last closed hour)
+//   funding = mean of Binance and Bybit LAST SETTLED 8 h rates, OKX current-period rate and Hyperliquid's hourly rate
+//             (fractions, e.g. 0.0000785 = 0.00785 %)
+//   oi      = USD open interest per venue (Binance qty × mark, Bybit value, OKX oiUsd, Hyperliquid qty × mark)
+// TradFi rows (Hyperliquid HIP-3 coins): Hyperliquid funding + the Binance/Bybit TradFi perp of the same market for the
+// account L/S ratio (Binance) and open interest (Binance + Bybit).
+export const TRADFI_PERP = { 'xyz:SP500': 'SPYUSDT', 'xyz:XYZ100': 'QQQUSDT', 'xyz:GOLD': 'XAUUSDT', 'xyz:SILVER': 'XAGUSDT', 'xyz:CL': 'CLUSDT' };
 export async function positioningRow(get, base, hlCoin, ctxs, fng) {
-  const sym = base + 'USDT', o = { retailBy: {}, fundingBy: {}, whaleBy: {} }, tradfi = /^xyz:/.test(hlCoin || '');
+  const tradfi = /^xyz:/.test(hlCoin || ''), sym = tradfi ? TRADFI_PERP[hlCoin] : base + 'USDT';
+  const o = { retailBy: {}, fundingBy: {}, whaleBy: {}, takerBy: {}, oiBy: {} };
   const q = (u) => get(u, { timeoutMs: 10_000, retries: 1 });
+  const last = (a) => (Array.isArray(a) && a.length ? a[a.length - 1] : null);
   const jobs = [];
+  if (sym) {
+    jobs.push(
+      q(`${FAPI}/futures/data/globalLongShortAccountRatio?symbol=${sym}&period=1h&limit=1`).then((j) => { o.retailBy.binance = num(last(j) && last(j).longShortRatio); }),
+      Promise.all([q(`${FAPI}/fapi/v1/openInterest?symbol=${sym}`), q(`${FAPI}/fapi/v1/premiumIndex?symbol=${sym}`)]).then(([oi, pi]) => { const v = num(oi.openInterest) * num(pi.markPrice); if (v > 0) o.oiBy.binance = v; }),
+      q(`https://api.bybit.com/v5/market/tickers?category=linear&symbol=${sym}`).then((j) => { const r = j.result && j.result.list && j.result.list[0]; const v = num(r && r.openInterestValue); if (v > 0) o.oiBy.bybit = v; }));
+  }
   if (!tradfi) jobs.push(
-    q(`${FAPI}/futures/data/globalLongShortAccountRatio?symbol=${sym}&period=1h&limit=1`).then((j) => { o.retailBy.binance = num(j[0] && j[0].longShortRatio); }),
     q(`https://api.bybit.com/v5/market/account-ratio?category=linear&symbol=${sym}&period=1h&limit=1`).then((j) => { const r = j.result && j.result.list && j.result.list[0]; if (r && +r.sellRatio) o.retailBy.bybit = +r.buyRatio / +r.sellRatio; }),
-    q(`${FAPI}/futures/data/topLongShortPositionRatio?symbol=${sym}&period=1h&limit=1`).then((j) => { o.whaleBy.binance = num(j[0] && j[0].longShortRatio); }),
-    q(`${FAPI}/fapi/v1/premiumIndex?symbol=${sym}`).then((j) => { o.fundingBy.binance = num(j.lastFundingRate); }),
-    q(`https://api.bybit.com/v5/market/tickers?category=linear&symbol=${sym}`).then((j) => { const r = j.result && j.result.list && j.result.list[0]; o.fundingBy.bybit = num(r && r.fundingRate); }),
-    q(`https://www.okx.com/api/v5/public/funding-rate?instId=${base}-USDT-SWAP`).then((j) => { o.fundingBy.okx = num(j.data && j.data[0] && j.data[0].fundingRate); }));
+    q(`https://www.okx.com/api/v5/rubik/stat/contracts/long-short-account-ratio?ccy=${base}&period=1H`).then((j) => { o.retailBy.okx = num(j.data && j.data[0] && j.data[0][1]); }),
+    q(`${FAPI}/futures/data/topLongShortPositionRatio?symbol=${sym}&period=1h&limit=1`).then((j) => { o.whaleBy.binance = num(last(j) && last(j).longShortRatio); }),
+    q(`https://www.okx.com/api/v5/rubik/stat/contracts/long-short-account-ratio-contract-top-trader?instId=${base}-USDT-SWAP&period=1H&limit=1`).then((j) => { o.whaleBy.okx = num(j.data && j.data[0] && j.data[0][1]); }),
+    q(`${FAPI}/futures/data/takerlongshortRatio?symbol=${sym}&period=1h&limit=1`).then((j) => { o.takerBy.binance = num(last(j) && last(j).buySellRatio); }),
+    q(`https://www.okx.com/api/v5/rubik/stat/taker-volume-contract?instId=${base}-USDT-SWAP&period=1H&limit=1`).then((j) => { const r = j.data && j.data[0]; if (r && +r[1]) o.takerBy.okx = +r[2] / +r[1]; }),
+    q(`${FAPI}/fapi/v1/fundingRate?symbol=${sym}&limit=1`).then((j) => { o.fundingBy.binance = num(last(j) && last(j).fundingRate); }),
+    q(`https://api.bybit.com/v5/market/funding/history?category=linear&symbol=${sym}&limit=1`).then((j) => { o.fundingBy.bybit = num(j.result && j.result.list && j.result.list[0] && j.result.list[0].fundingRate); }),
+    q(`https://www.okx.com/api/v5/public/funding-rate?instId=${base}-USDT-SWAP`).then((j) => { o.fundingBy.okx = num(j.data && j.data[0] && j.data[0].fundingRate); }),
+    q(`https://www.okx.com/api/v5/public/open-interest?instType=SWAP&instId=${base}-USDT-SWAP`).then((j) => { const v = num(j.data && j.data[0] && j.data[0].oiUsd); if (v > 0) o.oiBy.okx = v; }));
   await Promise.allSettled(jobs);
-  const c = ctxs && ctxs[hlCoin || base]; if (c) { const f = num(c.funding); o.fundingBy.hl = f == null ? null : f * 8; }
-  for (const k of ['retailBy', 'whaleBy', 'fundingBy']) for (const [v, x] of Object.entries(o[k])) if (x == null) delete o[k][v];
-  o.retail = avg(Object.values(o.retailBy)); o.whale = avg(Object.values(o.whaleBy)); o.funding = avg(Object.values(o.fundingBy));
-  o.fng = fng || null;
+  const c = ctxs && ctxs[hlCoin || base];
+  if (c) { o.fundingBy.hl = num(c.funding); const v = num(c.openInterest) * num(c.markPx); if (!tradfi && v > 0) o.oiBy.hl = v; }
+  for (const k of ['retailBy', 'whaleBy', 'fundingBy', 'takerBy', 'oiBy']) for (const [v, x] of Object.entries(o[k])) if (x == null || !Number.isFinite(x)) delete o[k][v];
+  o.retail = avg(Object.values(o.retailBy)); o.whale = avg(Object.values(o.whaleBy)); o.funding = avg(Object.values(o.fundingBy)); o.taker = avg(Object.values(o.takerBy));
+  const oiv = Object.values(o.oiBy); o.oi = oiv.length ? Math.round(oiv.reduce((a, b2) => a + b2, 0)) : null;
+  for (const k of Object.keys(o.oiBy)) o.oiBy[k] = Math.round(o.oiBy[k]);
+  o.fng = tradfi ? null : fng || null;
   return o;
+}
+/** Hourly OI points kept in the grid file for the 24 h change (our own record; the first day after a deploy has none). */
+export function oiChange(hist, oi, nowMs) {
+  const h = Math.floor(nowMs / 3600_000) * 3600, out = (hist || []).filter((p) => p[0] >= h - 26 * 3600 && p[0] !== h);
+  if (oi > 0) out.push([h, oi]);
+  const ago = out.find((p) => p[0] === h - 24 * 3600);
+  return { hist: out, chg: ago && oi > 0 ? Math.round((oi / ago[1] - 1) * 10000) / 100 : null };
 }
 async function hlContexts(get, dex) {
   const [meta, ctxs] = await get(HL, { body: JSON.stringify(dex ? { type: 'metaAndAssetCtxs', dex } : { type: 'metaAndAssetCtxs' }), timeoutMs: 15_000, retries: 1 });
@@ -209,7 +255,9 @@ async function runPositioning(ctx) {
   const rows = {};
   for (const b of POS_CRYPTO) rows[b] = await positioningRow(get, b, b, ctxs, fng);
   for (const c of POS_TRADFI) rows[c] = await positioningRow(get, c.slice(4), c, ctxs, fng);
-  for (const [k, sym] of Object.entries(COT_OF)) { const cot = await ctx.read(`hub/positioning/cot/${sym}.json`, null); if (cot && rows[k]) rows[k].cot = { z: cot.z, net: cot.net, index: cot.index, state: cot.state, lean: cot.lean, date: cot.date }; }
+  for (const [k, sym] of Object.entries(COT_OF)) { const cot = await ctx.read(`hub/positioning/cot/${sym}.json`, null); if (cot && rows[k] && cot.ratio !== undefined) rows[k].cot = { z: cot.z, net: cot.net, long: cot.long, short: cot.short, ratio: cot.ratio, index: cot.index, state: cot.state, lean: cot.lean, date: cot.date, market: cot.market }; }
+  const prev = await ctx.read('hub/positioning/grid.json', null);
+  for (const [k, r] of Object.entries(rows)) { const c = oiChange(prev && prev.rows && prev.rows[k] && prev.rows[k].oiHist, r.oi, ctx.now()); r.oiHist = c.hist; r.oi_chg_24h = c.chg; }
   const filled = Object.values(rows).filter((r) => r.funding != null || r.retail != null).length;
   if (!filled) throw new Error('every venue failed');
   await ctx.write('hub/positioning/grid.json', { u: ctx.now(), rows });
@@ -231,45 +279,62 @@ export function unzipFirst(buf) {
   throw new Error(`zip: method ${method}`);
 }
 function csvLine(l) { const o = []; let c = '', q = false; for (let i = 0; i < l.length; i++) { const ch = l[i]; if (q) { if (ch === '"') { if (l[i + 1] === '"') { c += '"'; i++; } else q = false; } else c += ch; } else if (ch === '"') q = true; else if (ch === ',') { o.push(c); c = ''; } else c += ch; } o.push(c); return o; }
-/** Legacy COT CSV text → {code: [[date, net, oi]]} for the wanted codes (net = non-commercial long − short). */
-export function parseCot(text, codes) {
-  const want = new Set(codes), out = {}; let hdr = null, iD, iC, iOi, iL, iS;
-  for (const line of text.split(/\r?\n/)) {
+export const COT_COLS = {
+  fin: { long: 'Lev_Money_Positions_Long_All', short: 'Lev_Money_Positions_Short_All', oL: 'Asset_Mgr_Positions_Long_All', oS: 'Asset_Mgr_Positions_Short_All', other: 'inst', file: (y) => `fut_fin_txt_${y}.zip` },
+  dis: { long: 'M_Money_Positions_Long_All', short: 'M_Money_Positions_Short_All', oL: 'Prod_Merc_Positions_Long_All', oS: 'Prod_Merc_Positions_Short_All', other: 'comm', file: (y) => `fut_disagg_txt_${y}.zip` },
+};
+/** TFF / Disaggregated CSV text → {code: [[date, specLong, specShort, oi, otherNet]]} ascending, for the wanted codes. */
+export function parseCot(text, codes, kind = 'fin') {
+  const want = new Set(codes), out = {}, C = COT_COLS[kind]; let hdr = null, iD, iC, iOi, iL, iS, iOL, iOS;
+  // line by line without splitting the whole text (a disaggregated annual file is ~20 MB)
+  for (let at = 0; at < text.length;) {
+    let nl = text.indexOf('\n', at); if (nl < 0) nl = text.length;
+    const line = text.slice(at, nl).replace(/\r$/, ''); at = nl + 1;
     if (!line) continue;
-    if (!hdr) { hdr = csvLine(line).map((h) => h.trim()); iD = hdr.indexOf('As of Date in Form YYYY-MM-DD'); iC = hdr.indexOf('CFTC Contract Market Code'); iOi = hdr.indexOf('Open Interest (All)'); iL = hdr.indexOf('Noncommercial Positions-Long (All)'); iS = hdr.indexOf('Noncommercial Positions-Short (All)'); if ([iD, iC, iOi, iL, iS].some((i) => i < 0)) throw new Error('cot: unexpected header'); continue; }
+    if (!hdr) {
+      hdr = csvLine(line).map((h) => h.trim()); iD = hdr.indexOf('Report_Date_as_YYYY-MM-DD'); iC = hdr.indexOf('CFTC_Contract_Market_Code'); iOi = hdr.indexOf('Open_Interest_All');
+      iL = hdr.indexOf(C.long); iS = hdr.indexOf(C.short); iOL = hdr.indexOf(C.oL); iOS = hdr.indexOf(C.oS);
+      if ([iD, iC, iOi, iL, iS, iOL, iOS].some((i) => i < 0)) throw new Error('cot: unexpected header'); continue;
+    }
+    let hit = false; for (const c of want) if (line.includes(',' + c + ',')) { hit = true; break; } // cheap pre-filter
+    if (!hit) continue;
     const r = csvLine(line), code = (r[iC] || '').trim(); if (!want.has(code)) continue;
-    (out[code] ||= []).push([r[iD].trim(), +r[iL] - +r[iS], +r[iOi]]);
+    (out[code] ||= []).push([r[iD].trim(), +r[iL], +r[iS], +r[iOi], +r[iOL] - +r[iOS]]);
   }
   for (const k of Object.keys(out)) out[k].sort((a, b) => (a[0] < b[0] ? -1 : 1));
   return out;
 }
-/** COT index (position of net in its 52-week range, 0..100), z-score over the same window, state and contrarian lean. */
-export function cotStats(rows, weeks = 52) {
-  const w = rows.slice(-weeks); if (w.length < 8) return null;
-  const nets = w.map((r) => r[1]), last = w[w.length - 1], lo = Math.min(...nets), hi = Math.max(...nets);
-  const mean = nets.reduce((a, b) => a + b, 0) / nets.length, sd = Math.sqrt(nets.reduce((a, b) => a + (b - mean) ** 2, 0) / nets.length);
-  const index = hi > lo ? Math.round((last[1] - lo) / (hi - lo) * 1000) / 10 : 50, z = sd ? Math.round((last[1] - mean) / sd * 100) / 100 : 0;
-  const state = index >= 80 ? 'crowded_long' : index <= 20 ? 'crowded_short' : last[1] >= 0 ? 'net_long' : 'net_short';
-  return { date: last[0], net: last[1], oi: last[2], index, z, state, lean: index >= 80 ? -1 : index <= 20 ? 1 : 0, weeks: w.length };
+/** COT reading (BCHubMsCore.cotRead): 152-week z-score, index = round(100·Φ(z)), state by net sign, lean at 90/10. */
+export function cotStats(rows, weeks = 152) {
+  const st = msCore().cotRead(rows, weeks); if (!st) return null;
+  const last = rows[rows.length - 1], prev = rows[rows.length - 2];
+  return { ...st, oi: last[3], other_net: last[4], chg: prev ? st.net - (prev[1] - prev[2]) : null };
 }
-async function cotYear(ctx, year) {
-  const buf = Buffer.from(await ctx.get(`https://www.cftc.gov/files/dea/history/deacot${year}.zip`, { as: 'buffer', timeoutMs: 60_000 }));
-  return parseCot(unzipFirst(buf).toString('latin1'), Object.values(COT).map((c) => c[0]));
+async function cotYear(ctx, year, kind) {
+  const buf = Buffer.from(await ctx.get(`https://www.cftc.gov/files/dea/history/${COT_COLS[kind].file(year)}`, { as: 'buffer', timeoutMs: 90_000 }));
+  return parseCot(unzipFirst(buf).toString('latin1'), Object.values(COT).filter((c) => c[2] === kind).map((c) => c[0]), kind);
 }
 async function runCot(ctx) {
   const y = new Date(ctx.now()).getUTCFullYear();
-  let cur = {}; try { cur = await cotYear(ctx, y); } catch (e) { if (e.status !== 404) throw e; }
-  const have = await ctx.read('hub/positioning/cot/BTC.json', null);
-  const needPrev = !have || (have.rows || []).length < 60 || !Object.keys(cur).length;
-  const prev = needPrev ? await cotYear(ctx, y - 1) : {};
   let n = 0, date = '';
-  for (const [sym, [code, market]] of Object.entries(COT)) {
-    const old = (await ctx.read(`hub/positioning/cot/${sym}.json`, null))?.rows || [];
-    const m = new Map(); for (const r of [...old, ...(prev[code] || []), ...(cur[code] || [])]) m.set(r[0], r);
-    const rows = [...m.values()].sort((a, b) => (a[0] < b[0] ? -1 : 1)).slice(-156); // 3 years
-    const st = cotStats(rows); if (!st) continue;
-    await ctx.write(`hub/positioning/cot/${sym}.json`, { u: ctx.now(), sym, code, market, source: 'CFTC Commitments of Traders, legacy futures-only, non-commercial net', ...st, rows });
-    n++; date = st.date > date ? st.date : date;
+  for (const kind of ['fin', 'dis']) {
+    const mk = Object.entries(COT).filter(([, c]) => c[2] === kind);
+    const have = await ctx.read(`hub/positioning/cot/${mk[0][0]}.json`, null);
+    // the first run (or a file from the old legacy format) loads 3 past years for the 152-week window; later runs the current year only
+    const backfill = !have || have.report !== kind || (have.rows || []).length < 150;
+    const by = {};
+    for (const yr of backfill ? [y - 3, y - 2, y - 1, y] : [y]) {
+      let part = {}; try { part = await cotYear(ctx, yr, kind); } catch (e) { if (e.status !== 404) throw e; }
+      for (const [code, rows] of Object.entries(part)) (by[code] ||= []).push(...rows);
+    }
+    for (const [sym, [code, market]] of mk) {
+      const old = !backfill ? (await ctx.read(`hub/positioning/cot/${sym}.json`, null))?.rows || [] : [];
+      const m = new Map(); for (const r of [...old, ...(by[code] || [])]) if (r.length >= 5) m.set(r[0], r);
+      const rows = [...m.values()].sort((a, b) => (a[0] < b[0] ? -1 : 1)).slice(-160);
+      const st = cotStats(rows); if (!st) continue;
+      await ctx.write(`hub/positioning/cot/${sym}.json`, { u: ctx.now(), sym, code, market, report: kind, other_label: COT_COLS[kind].other, source: `CFTC Commitments of Traders, ${kind === 'fin' ? 'Traders in Financial Futures (leveraged funds)' : 'Disaggregated (managed money)'}, futures only`, ...st, rows });
+      n++; date = st.date > date ? st.date : date;
+    }
   }
   if (!n) throw new Error('no COT market found');
   return `markets=${n} latest=${date}`;
@@ -397,7 +462,7 @@ async function yahooChain(ctx, sym, maxDays = 45) {
   const q = (extra) => ctx.get(`${YQ}/v7/finance/options/${sym}?crumb=${encodeURIComponent(a.crumb)}${extra}`, { ua: Y_UA, headers: { cookie: a.cookie }, retries: 1, timeoutMs: 20_000 });
   let j; try { j = await q(''); } catch (e) { if (e.status !== 401) throw e; a = await yahooAuth(ctx, true); j = await q(''); }
   const res = j.optionChain && j.optionChain.result && j.optionChain.result[0]; if (!res) throw new Error(`yahoo: no chain for ${sym}`);
-  const spot = +(res.quote && (res.quote.regularMarketPrice || res.quote.postMarketPrice)) || null;
+  const spot = +(res.quote && (res.quote.regularMarketPrice || res.quote.postMarketPrice)) || null, time = res.quote && +res.quote.regularMarketTime ? res.quote.regularMarketTime * 1000 : null;
   const cut = ctx.now() / 1000 + maxDays * 86400, rows = [];
   const add = (o) => { if (o) { rows.push(...yahooRows(sym, o.calls, true), ...yahooRows(sym, o.puts, false)); } };
   add(res.options && res.options[0]);
@@ -405,25 +470,58 @@ async function yahooChain(ctx, sym, maxDays = 45) {
     await sleep(300);
     try { const x = await q(`&date=${d}`); add(x.optionChain.result[0].options[0]); } catch { /* one expiry missing: keep the rest */ }
   }
-  return { rows, spot };
+  return { rows, spot, time };
+}
+// Live re-pricing (HUB-signal-structure-62): the chain (OI, IV) refreshes every 10 min, but spot follows the Hyperliquid
+// HIP-3 perp of the same market every minute: spot = perp mid ÷ divisor, divisor = perp price at the ETF's last regular
+// trade ÷ that trade price. Touch horizon: 1 day for the index ETFs (daily expiries), 1 week for the commodity ETFs.
+export const ETF_PROXY = { SPY: 'xyz:SP500', QQQ: 'xyz:XYZ100', GLD: 'xyz:GOLD', SLV: 'xyz:SILVER', USO: 'xyz:CL' };
+export const ETF_HORIZON_H = { SPY: 24, QQQ: 24, GLD: 168, SLV: 168, USO: 168 };
+const etfChains = {}; // sym → {rows (model input, OI in shares), spot_close, asof, divisor}; ≈ 5 × 5k small rows
+async function hlPriceAt(ctx, coin, ms) {
+  const k = await ctx.get(HL, { body: JSON.stringify({ type: 'candleSnapshot', req: { coin, interval: '1m', startTime: ms - 5 * 60_000, endTime: ms } }), timeoutMs: 15_000 });
+  const c = Array.isArray(k) ? k.filter((x) => x.t < ms).pop() : null; return c ? +c.c : null;
+}
+async function hlMids(ctx) { return ctx.get(HL, { body: JSON.stringify({ type: 'allMids', dex: 'xyz' }), timeoutMs: 15_000, retries: 1 }); }
+/** Snapshot of one ETF at live spot (null when the chain or the price is missing). */
+export function etfSnapshot(K, sym, chain, mid, nowMs) {
+  if (!chain || !chain.rows.length) return null;
+  const spot = mid > 0 && chain.divisor > 0 ? mid / chain.divisor : chain.spot_close;
+  const snap = K.gexModel(chain.rows, { now: nowMs, spot, horizonH: ETF_HORIZON_H[sym] });
+  if (!snap) return null;
+  snap.levels.forEach((l) => { l.call_oi = Math.round(l.call_oi / 100); l.put_oi = Math.round(l.put_oi / 100); }); // table OI in contracts
+  return Object.assign(snap, { sym, source: 'Yahoo Finance options (delayed)', asof: chain.asof, spot_close: chain.spot_close, spot_src: mid > 0 && chain.divisor > 0 ? 'live-proxy' : 'close', flow_sym: ETF_PROXY[sym], flow_divisor: chain.divisor, live_ts: nowMs });
+}
+async function writeEtf(ctx, sym, snap) {
+  await withFlow(ctx, snap, sym, snap.flow_divisor || 1);
+  const dir = `hub/gex/${sym.toLowerCase()}`;
+  await ctx.write(`${dir}/today.json`, snap);
+  const dk = `${dir}/${dayKey(snap.ts)}.json`, hist = await ctx.read(dk, []), last = hist[hist.length - 1];
+  if (!last || snap.ts - last[0] >= 170_000) { hist.push(gexHistRow(snap)); await ctx.write(dk, hist); }
 }
 async function runEtfGex(ctx) {
-  const S = sig(), out = [];
+  const K = msCore(), out = [];
+  let mids = {}; try { mids = await hlMids(ctx); } catch { /* close price */ }
   for (const sym of ETF_GEX) {
     try {
-      const { rows, spot } = await yahooChain(ctx, sym);
-      const now = ctx.now(), snap = S.gexSnapshot(rows, spot, now);
+      const { rows, spot, time } = await yahooChain(ctx, sym);
+      let divisor = null;
+      if (spot > 0 && time) { const px = ctx.now() - time < 5 * 60_000 ? +mids[ETF_PROXY[sym]] : await hlPriceAt(ctx, ETF_PROXY[sym], time).catch(() => null); if (px > 0) divisor = px / spot; }
+      etfChains[sym] = { rows: rows.map((r) => ({ name: r.name, oi: r.oi * (r.size || 100), iv: r.iv, exp: r.exp })), spot_close: spot, divisor, asof: time ? new Date(time).toISOString().slice(0, 16).replace('T', ' ') + 'Z' : null };
+      const snap = etfSnapshot(K, sym, etfChains[sym], +mids[ETF_PROXY[sym]], ctx.now());
       if (!snap) { out.push(`${sym}:empty`); continue; }
-      snap.source = 'Yahoo Finance options (delayed)';
-      const dir = `hub/gex/${sym.toLowerCase()}`;
-      await ctx.write(`${dir}/today.json`, snap);
-      const dk = `${dir}/${dayKey(now)}.json`, hist = await ctx.read(dk, []), last = hist[hist.length - 1];
-      if (!last || snap.ts - last[0] >= 170_000) { hist.push(gexHistRow(snap)); await ctx.write(dk, hist); }
+      await writeEtf(ctx, sym, snap);
       out.push(`${sym}:${rows.length}`);
     } catch (e) { out.push(`${sym}:${e.message}`); }
   }
   for (const b of ETF_GEX) await ctx.store.prune(`hub/gex/${b.toLowerCase()}`, 30, ctx.now());
   if (!out.some((x) => /:\d+$/.test(x))) throw new Error(out.join(' '));
+  return out.join(' ');
+}
+async function runEtfLive(ctx) {
+  const K = msCore(), have = ETF_GEX.filter((s) => etfChains[s]); if (!have.length) return 'no chain yet';
+  const mids = await hlMids(ctx), out = [];
+  for (const sym of have) { const snap = etfSnapshot(K, sym, etfChains[sym], +mids[ETF_PROXY[sym]], ctx.now()); if (snap) { await writeEtf(ctx, sym, snap); out.push(`${sym}:${snap.spot.toFixed(2)}`); } }
   return out.join(' ');
 }
 
@@ -432,11 +530,12 @@ export function jobs() {
   return [
     { key: 'hub_positioning', everyMs: 60_000, timeoutMs: 50_000, file: 'hub/positioning/grid.json', run: runPositioning },
     { key: 'hub_gex', everyMs: 120_000, timeoutMs: 110_000, file: 'hub/gex/btc/today.json', run: runGex },
-    { key: 'hub_signals', everyMs: 15 * 60_000, alignMs: 15 * 60_000, offsetMs: 20_000, timeoutMs: 5 * 60_000, file: 'hub/signals/bundle.json', run: runSignals },
+    { key: 'hub_signals', everyMs: 15 * 60_000, alignMs: 15 * 60_000, offsetMs: 20_000, timeoutMs: 9 * 60_000, file: 'hub/signals/bundle.json', run: runSignals },
     { key: 'hub_macro', everyMs: 60 * 60_000, timeoutMs: 3 * 60_000, file: 'hub/macro/state.json', run: runMacro },
-    { key: 'hub_cot', everyMs: 12 * 3_600_000, timeoutMs: 4 * 60_000, file: 'hub/positioning/cot/BTC.json', run: runCot },
+    { key: 'hub_cot', everyMs: 12 * 3_600_000, timeoutMs: 10 * 60_000, file: 'hub/positioning/cot/BTC.json', run: runCot },
     { key: 'hub_signals_spot', everyMs: 60 * 60_000, timeoutMs: 15 * 60_000, file: 'hub/signals/spot.json', run: runSpot },
-    { key: 'hub_gex_etf', everyMs: 10 * 60_000, timeoutMs: 8 * 60_000, file: 'hub/gex/spy/today.json', run: runEtfGex },
+    { key: 'hub_gex_etf', everyMs: 10 * 60_000, timeoutMs: 8 * 60_000, run: runEtfGex }, // no file gate: the live job needs the chains in memory after a restart
+    { key: 'hub_gex_etf_live', everyMs: 60_000, timeoutMs: 50_000, run: runEtfLive },
     // every listed VN / US stock, batched: one chunk every 15 min (see STOCKS)
     { key: 'hub_signals_vn', everyMs: 15 * 60_000, timeoutMs: 10 * 60_000, file: 'hub/signals/vn.json', run: (ctx) => runStocks(ctx, 'vn') },
     { key: 'hub_signals_us', everyMs: 15 * 60_000, timeoutMs: 12 * 60_000, file: 'hub/signals/us.json', run: (ctx) => runStocks(ctx, 'us') },

@@ -271,6 +271,10 @@ Ledger: `docs/research/rea/turtle-hub/signal-structure/LEDGER.md` + `DATA.md`.
 | ✅ `/data/hub/positioning/grid.json` (keys BTC, ETH, SOL, HYPE, xyz:GOLD, xyz:SILVER, xyz:CL, xyz:SP500, xyz:XYZ100, xyz:JP225) | 60 s | Binance/Bybit ratios, Binance/Bybit/OKX/Hyperliquid funding, alternative.me F&G (same averaging as the page) + `cot` | keyless, LIVE |
 | ✅ `/data/hub/positioning/cot/<SYM>.json` (BTC, ETH, SOL, GOLD, SILVER, WTI, SP500, US100, JP225) `{date, net, oi, index, z, state, lean, rows:[[date, net, oi]]}` | every 12 h (CFTC publishes Fridays) | CFTC legacy futures-only archive `www.cftc.gov/files/dea/history/deacot<year>.zip` (publicreporting.cftc.gov answers 403 to the VPS); non-commercial net, 52-week index + z | keyless, LIVE. OANDA book: key, not built |
 | ✅ `/data/hub/macro/state.json` `{u, state, confidence, votes:{spx, btc, gold, usd, fng, dgs10, vix}, inputs}` | hourly | the page's 5 votes (Hyperliquid daily regimes S&P 500, BTC, gold, EURUSD + F&G) + FRED DGS10 (20-day change ±0.25 pt) and VIXCLS (≤ 15 / ≥ 22); `macroRegime` | keyless, LIVE |
+| ✅ `/data/hub/flow/<coin>.json` `{u, step, window_h, rows:[{price, buy, sell}], hours:[[hourSec, [[bucket, buy, sell]]]]}` (8 coins; HIP-3 prices for the ETFs) | ≤ 2 min | collector: every taker trade by (UTC hour, price bucket), 7 days; the GEX jobs merge it into `netdollar` / `nd_bucket` / `hvl` of `gex/<sym>/today.json` (crypto 7 d, ETFs 24 h ÷ divisor) | keyless |
+| ✅ `/data/hub/liqagg/<coin>.json` `{u, interval: 900, bars:[[t, longUsd, shortUsd]]}` (btc, eth, sol) | flush 30 s | collector force orders summed per 15 min, 14 days (LiqVol histogram) | keyless |
+
+Market Structure numbers follow the reference conventions fitted on 2026-12-04 (GEX model v2 `BCHubMsCore.gexModel`, positioning venues, COT TFF/Disaggregated 152-week reading, ETF live re-pricing every 60 s by `hub_gex_etf_live`): `docs/research/rea/turtle-hub/signal-structure/GAP-structure-2026-12-04.md` §Numbers.
 
 Exact shapes: `SHAPES` in `server/integrations/hub-market.mjs`. Signal-flip push alerts also need `hub-push.mjs`.
 

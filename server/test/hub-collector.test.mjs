@@ -7,7 +7,7 @@ import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
-import { parse, Collector, trimTape, service, TAPE, LIQ, CVD, OKX_CT, HL_COINS } from '../integrations/hub-collector.mjs';
+import { parse, Collector, trimTape, service, TAPE, LIQ, CVD, OKX_CT, HL_COINS, FLOW, LIQAGG } from '../integrations/hub-collector.mjs';
 
 const FIX = new URL('./fixtures/hub-collector/', import.meta.url);
 const fixture = (v) => JSON.parse(readFileSync(new URL(`${v}.json`, FIX), 'utf8')); // array of raw socket frames (strings)
@@ -219,6 +219,34 @@ describe('Collector state', () => {
     assert.equal(ctx.writes, writes, 'nothing changed → nothing written');
     const d = new Collector(['ETH']); await d.load(ctx);
     assert.equal(d.tape.ETH.length, 2);
+  });
+
+  test('net dollar flow: hourly price buckets for 7 days, written at most every 2 min, restored on load', async () => {
+    const t0 = Date.UTC(2026, 11, 3, 10, 5), ctx = fakeCtx(t0), c = new Collector(['BTC', 'SPY']);
+    const T = (ts, side, px, usd) => ({ ts, venue: 'binance_perp', side, px, sz: usd / px, usd });
+    c.addTrade('BTC', T(t0 - 8 * 86_400_000, 'buy', 52000, 1e6)); // older than 7 days: dropped at flush
+    c.addTrade('BTC', T(t0, 'buy', 52010, 2000)); c.addTrade('BTC', T(t0 + 1, 'sell', 52049.9, 500)); c.addTrade('BTC', T(t0 + 2, 'sell', 52050, 700));
+    c.addTrade('SPY', T(t0, 'buy', 7301.4, 100));
+    await c.flush(ctx);
+    const f = ctx.files.get('hub/flow/btc.json');
+    assert.equal(f.step, FLOW.step.BTC); assert.equal(f.window_h, 168);
+    assert.deepEqual(f.rows, [{ price: 52000, buy: 2000, sell: 500 }, { price: 52050, buy: 0, sell: 700 }]);
+    assert.deepEqual(f.hours.map((h) => h[0]), [Math.floor(t0 / 3_600_000) * 3600]);
+    assert.deepEqual(ctx.files.get('hub/flow/spy.json').rows, [{ price: 7301, buy: 100, sell: 0 }]); // proxy price units
+    const n = ctx.writes; c.addTrade('BTC', T(t0 + 3, 'buy', 52000, 1)); ctx.t = t0 + 60_000; await c.flush(ctx);
+    assert.equal(ctx.files.get('hub/flow/btc.json').rows[0].buy, 2000, 'not rewritten within FLOW.writeMs'); assert.ok(ctx.writes > n);
+    ctx.t = t0 + FLOW.writeMs + 1; await c.flush(ctx); assert.equal(ctx.files.get('hub/flow/btc.json').rows[0].buy, 2001);
+    const d = new Collector(['BTC']); await d.load(ctx); assert.deepEqual(d.flowRows('BTC'), ctx.files.get('hub/flow/btc.json').rows);
+  });
+
+  test('liquidation volume: 15-min long/short sums for 14 days (LiqVol histogram), restored on load', async () => {
+    const t0 = Date.UTC(2026, 11, 3, 10, 7), ctx = fakeCtx(t0), c = new Collector(['ETH']);
+    c.addLiq('ETH', { ts: t0, venue: 'bybit', side: 'long', px: 1600, usd: 1000 }); c.addLiq('ETH', { ts: t0 + 60_000, venue: 'okx', side: 'short', px: 1601, usd: 300 });
+    c.addLiq('ETH', { ts: t0 - 15 * 86_400_000, venue: 'okx', side: 'short', px: 1601, usd: 9 }); // too old
+    await c.flush(ctx);
+    const a = ctx.files.get('hub/liqagg/eth.json');
+    assert.equal(a.interval, LIQAGG.step); assert.deepEqual(a.bars, [[Math.floor(t0 / 900_000) * 900, 1000, 300]]);
+    const d = new Collector(['ETH']); await d.load(ctx); assert.deepEqual([...d.liqAgg.ETH.entries()], [[a.bars[0][0], [1000, 300]]]);
   });
 
   test('liquidations: one file per UTC day, rollover, late rows merged into the stored file, cap', async () => {

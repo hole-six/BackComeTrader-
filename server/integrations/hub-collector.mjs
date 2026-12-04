@@ -41,6 +41,12 @@ export const OKX_CT = { BTC: 0.01, ETH: 0.1, SOL: 1 };
 export const TAPE = { min: 10_000, allMs: 2 * 3600_000, keepMs: 3 * 86_400_000, big: { BTC: 250_000, ETH: 100_000, SOL: 50_000, SPY: 50_000, QQQ: 50_000, GLD: 50_000, SLV: 50_000, USO: 50_000 }, cap: 8000 };
 export const LIQ = { cap: 20_000, keepDays: 30 };
 export const CVD = { step: 300, keepS: 30 * 86_400 };
+// Net taker dollars by price (Market Structure "net dollar" panel + HVL, HUB-signal-structure-59): every trade of every
+// venue above, summed per (UTC hour, price bucket) for a rolling 7 days; bucket sizes in the venue's own price units (HL
+// HIP-3 proxies: the GEX job converts them to ETF prices). Written at most every FLOW.writeMs.
+export const FLOW = { keepH: 168, writeMs: 120_000, step: { BTC: 50, ETH: 5, SOL: 0.1, SPY: 1, QQQ: 2, GLD: 1, SLV: 0.01, USO: 0.01 } };
+// Liquidation volume per 15 min (long/short USD) for 14 days: the chart's LiqVol histogram (HUB-signal-structure-76)
+export const LIQAGG = { step: 900, keepS: 14 * 86_400 };
 
 const r = (x, dp) => { const f = 10 ** dp; return Math.round(x * f) / f; };
 const day = (ms) => new Date(ms).toISOString().slice(0, 10);
@@ -110,8 +116,8 @@ export class Collector {
   constructor(coins = ['BTC', 'ETH', 'SOL'], { liqCoins = coins, since = 0 } = {}) {
     this.coins = coins; this.want = new Set(coins); this.liqCoins = liqCoins.filter((c) => this.want.has(c));
     this.hlSeen = {}; this.since = since; // per coin {ts, tids:Set of the tids AT ts}: drops HL's replayed trades
-    this.tape = {}; this.cvd = {}; this.liq = {}; this.dirty = { tape: new Set(), cvd: new Set() };
-    for (const c of coins) { this.tape[c] = []; this.cvd[c] = []; this.liq[c] = new Map(); }
+    this.tape = {}; this.cvd = {}; this.liq = {}; this.flow = {}; this.liqAgg = {}; this.dirty = { tape: new Set(), cvd: new Set(), flow: new Set(), liqAgg: new Set() }; this.flowAt = {};
+    for (const c of coins) { this.tape[c] = []; this.cvd[c] = []; this.liq[c] = new Map(); this.flow[c] = new Map(); this.liqAgg[c] = new Map(); }
   }
 
   ingest(venue, msg) {
@@ -138,6 +144,7 @@ export class Collector {
     if (i >= 0 && pts[i][0] === b) pts[i][1] += d;
     else pts.splice(i + 1, 0, [b, (i >= 0 ? pts[i][1] : 0) + d]);
     this.dirty.cvd.add(coin);
+    this.addFlow(coin, t);
     if (t.usd >= TAPE.min) {
       const rows = this.tape[coin];
       rows.push(t); this.dirty.tape.add(coin);
@@ -145,7 +152,24 @@ export class Collector {
     }
   }
 
+  /** Net dollar flow: hour → Map(bucket index → [buy usd, sell usd]). */
+  addFlow(coin, t) {
+    const step = FLOW.step[coin]; if (!step) return;
+    const h = Math.floor(t.ts / 3600_000) * 3600, m = this.flow[coin];
+    let hm = m.get(h); if (!hm) { m.set(h, (hm = new Map())); }
+    const k = Math.floor(t.px / step + 1e-9), v = hm.get(k) || [0, 0];
+    v[t.side === 'buy' ? 0 : 1] += t.usd; hm.set(k, v); this.dirty.flow.add(coin);
+  }
+  /** Aggregated flow rows [{price, buy, sell}] ascending (all hours kept). */
+  flowRows(coin) {
+    const step = FLOW.step[coin], acc = new Map();
+    for (const hm of this.flow[coin].values()) for (const [k, v] of hm) { const a = acc.get(k) || [0, 0]; a[0] += v[0]; a[1] += v[1]; acc.set(k, a); }
+    return [...acc.entries()].sort((a, b) => a[0] - b[0]).map(([k, v]) => ({ price: r(k * step, 6), buy: Math.round(v[0]), sell: Math.round(v[1]) }));
+  }
+
   addLiq(coin, l) {
+    const b = Math.floor(l.ts / 1000 / LIQAGG.step) * LIQAGG.step, la = this.liqAgg[coin];
+    if (la) { const v = la.get(b) || [0, 0]; v[l.side === 'long' ? 0 : 1] += l.usd; la.set(b, v); this.dirty.liqAgg.add(coin); }
     const k = day(l.ts), days = this.liq[coin];
     let d = days.get(k);
     if (!d) days.set(k, (d = { rows: [], loaded: false, dirty: false }));
@@ -164,6 +188,10 @@ export class Collector {
       const cv = await ctx.read(`hub/cvd/${lc}.json`, null);
       if (cv && Array.isArray(cv.points)) this.cvd[c] = cv.points.filter((p) => Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1])).map((p) => [p[0], p[1] * 1e6]);
       if (this.liqCoins.includes(c)) await this.mergeLiqDay(ctx, c, today);
+      const fl = await ctx.read(`hub/flow/${lc}.json`, null);
+      if (fl && Array.isArray(fl.hours) && fl.step === FLOW.step[c]) for (const [h, rows] of fl.hours) if (Number.isFinite(h) && Array.isArray(rows)) this.flow[c].set(h, new Map(rows.map(([k, b, s]) => [k, [b, s]])));
+      const la = await ctx.read(`hub/liqagg/${lc}.json`, null);
+      if (la && Array.isArray(la.bars)) for (const [t, l, s] of la.bars) if (Number.isFinite(t)) this.liqAgg[c].set(t, [l, s]);
     }
   }
 
@@ -196,6 +224,19 @@ export class Collector {
         if (i) pts.splice(0, i);
         await ctx.write(`hub/cvd/${lc}.json`, { step: CVD.step, points: pts.map((p) => [p[0], r(p[1] / 1e6, 3)]) }); n++;
         this.dirty.cvd.delete(c);
+      }
+      if (this.dirty.flow.has(c) && !(nowMs - (this.flowAt[c] || 0) < FLOW.writeMs)) {
+        const cutH = Math.floor(nowMs / 3600_000) * 3600 - FLOW.keepH * 3600;
+        for (const h of [...this.flow[c].keys()]) if (h < cutH) this.flow[c].delete(h);
+        const hours = [...this.flow[c].entries()].sort((a, b) => a[0] - b[0]).map(([h, hm]) => [h, [...hm.entries()].map(([k, v]) => [k, Math.round(v[0]), Math.round(v[1])])]);
+        await ctx.write(`hub/flow/${lc}.json`, { u: nowMs, step: FLOW.step[c], window_h: FLOW.keepH, rows: this.flowRows(c), hours }); n++;
+        this.dirty.flow.delete(c); this.flowAt[c] = nowMs;
+      }
+      if (this.dirty.liqAgg.has(c)) {
+        const cutS = Math.floor(nowMs / 1000) - LIQAGG.keepS, la = this.liqAgg[c];
+        for (const t of [...la.keys()]) if (t < cutS) la.delete(t);
+        await ctx.write(`hub/liqagg/${lc}.json`, { u: nowMs, interval: LIQAGG.step, bars: [...la.entries()].sort((a, b) => a[0] - b[0]).map(([t, v]) => [t, Math.round(v[0]), Math.round(v[1])]) }); n++;
+        this.dirty.liqAgg.delete(c);
       }
       for (const [k, d] of [...this.liq[c]]) {
         if (d.dirty) {
