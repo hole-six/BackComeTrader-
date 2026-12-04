@@ -129,3 +129,33 @@ uses a third timeframe we cannot identify (left).
 - `devtools/parity-hub-signal-structure.cjs`: §SIG-NUM (engine v2 / regimes / labels against the reference snapshot, label rules,
   daily engine, spot universe) + updated SIG-MTF-1, BOARD-4/5/8, SIG-OPT-1 checks.
 - `server/test/hub-market.test.mjs`: engine v2 bundle entry, history merge, daily row + 4h refinement, spot universe.
+
+## 4. Re-check 2026-12-04 08:05 UTC (reference snapshot) vs our live server bundle 08:31 UTC
+
+"Entry" on the page and the board is `ne` (the level crossed, ≈ the first live trade). `g[-1].p` in the JSON is the signal
+bar's extreme (high for a long, low for a short) — the reference stores the same two numbers (BTC: `ne` 60 050, `g[-1].p`
+59 794). Reading `g[-1].p` as the entry explains the "59 794 vs 60 050" report; the page shows 60 050 like the reference.
+
+| Row | Reference side · entry · orig. stop · stop · since (UTC) | Ours | Status |
+|---|---|---|---|
+| BTC | SHORT · 60 050 · 61 495 · 60 196 · 12-01 22:35 | same | = |
+| ETH | LONG · 1 625 · 1 480.2 · 1 480.2 · 12-03 21:00 | same | = |
+| SOL | LONG · 69.10 · 62.34 · 62.34 · 12-03 21:15 | 69.104 · same | = (live fill) |
+| HYPE | **SHORT** · 61.929 · 67.01 · 67.01 · 12-04 05:05 | LONG · 66.432 · 57 · 57 | **differs** — the reference trails to the 61.929 swing low (12-03 20:05), which no fixed pivot window accepts together with the BTC/JP225 history (see below) |
+| GOLD | SHORT · 3 725.3 · 3 780 · 3 780 · 12-04 02:05 | 3 725.7 · same | = (live fill) |
+| WTI | SHORT · 86.235 · 87.6 · 87.6 · 12-03 09:00 | 86.343 · 87.6 · 86.08 · 08:35 | **differs** (entry time/level, current stop) |
+| SP500 | SHORT · 7 368 · 7 425.3 · 7 418.4 · 12-02 23:50 | same | = |
+| SILVER | SHORT · 44.157 · 46.84 · 46.84 · 12-04 05:00 | same | = |
+| US100 | SHORT · 26 955 · 27 691 · 27 691 · 12-04 05:30 | same | = |
+| JP225 | SHORT · 60 498 · 62 154 · 62 154 · 12-04 03:30 | 60 544 · same | = (live fill) |
+| VN30F1M | LONG · 1 769 · 1 731 · 1 731 (board) | 1 768.7 · 1 730.6 · 1 741 | entry/orig. stop =, current stop differs |
+
+Rules tried against 3 reference snapshots × 10 perps + 133 historical signals + the VN30F1M payload: fixed pivots on 15m
+(L 18–30 / R 8–13), on 5m (L 20–120 / R 10–60, incl. 65/35 from the published parameter names), asymmetric windows,
+alternating swings, swing-between-fractals, Donchian channels, delayed pivot use, SMA/trend filters on 5m/15m/1h/4h,
+close/body triggers. Best two (15m 26/10 deployed; 5m 61–65/30–35) both reproduce 22/30 snapshot states; each misses a
+different pair (15m: HYPE, WTI; 5m: BTC, WTI). The remaining differences need a rule the reference does not expose.
+
+Positioning (reference 08:41 vs our server 08:53): crowd/whale L/S and COT match for BTC/ETH/SOL/HYPE (e.g. BTC 3.74 / 2.276
+vs 3.753 / 2.262; COT +2.56σ net short 941 identical), US100/WTI retail match; SILVER retail differs (reference 1.33 vs ours
+4.85) and S&P 500 (1.227 vs 1.085) — Market Structure server job, reported to that pass.
