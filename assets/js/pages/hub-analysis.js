@@ -452,7 +452,7 @@
 
     function setNav(v) {
       root.querySelectorAll('.an-head [data-go]').forEach(function (b) {
-        var g = b.getAttribute('data-go'), on = g === v || (g === 'macro' && /^macro/.test(v)) || (g === 'vn' && /^ticker-/.test(v)) || (g === 'crypto' && /^coin-/.test(v));
+        var g = b.getAttribute('data-go'), on = g === v || (g === 'macro' && /^macro/.test(v)) || (g === 'vn' && /^ticker-/.test(v)) || (g === 'crypto' && /^coin-/.test(v)) || (g === 'us' && /^us-/.test(v));
         b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
       });
       ddBtn.classList.toggle('on', /^macro-|^pe$/.test(v));
@@ -469,6 +469,7 @@
       if (v === 'vn') viewVn();
       else if (v === 'crypto') viewCrypto();
       else if (v === 'us') viewUs();
+      else if (/^us-/.test(v)) { viewUs(); usDetail(v.slice(3).toUpperCase()); } // shareable US stock page (a_v=us-<SYM>)
       else if (v === 'compare') viewCompare();
       else if (v === 'pe') viewPe();
       else if (/^macro-/.test(v)) viewMacro(v.slice(6));
@@ -1431,7 +1432,8 @@
       var dlg = document.createElement('div'); dlg.className = 'an-drawer'; dlg.setAttribute('role', 'dialog'); dlg.setAttribute('aria-modal', 'true'); dlg.setAttribute('aria-label', sym);
       dlg.innerHTML = '<div class="an-drawer-in"><button class="an-x" data-x aria-label="×">×</button><div data-usd><p class="an-mute">' + T('Đang tải…', 'Loading…') + '</p></div></div>';
       root.appendChild(dlg);
-      function close() { dlg.remove(); }
+      function close() { if (!dlg.isConnected) return; dlg.remove(); if (view === 'us-' + sym) { view = 'us'; ctx.setParam('a_v', 'us'); ctx.store.set('view', 'us'); } }
+      if (view !== 'us-' + sym) { view = 'us-' + sym; ctx.setParam('a_v', view); }
       dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.closest('[data-x]') || e.target.closest('[data-back]')) { e.preventDefault(); close(); } });
       onEsc(close);
       onCleanup(close);

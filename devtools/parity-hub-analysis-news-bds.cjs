@@ -606,6 +606,13 @@ async function phaseExtra(browser) {
   check('US stock page: 11 KPI tiles, 52-week high/low from the 1-year bars, price chart, 3 statement tables (buybacks shown as cash returned)', ust.tiles === 11 && ust.hi === '$150,00' && ust.lo === '$50,00' && ust.price && ust.fin.length === 3 && ust.cells === 14 && /\$3\.0B/.test(ust.buy), ust);
   await page.screenshot({ path: path.join(SHOTS, 'analysis-us-stock-1440-dark.png') });
   await page.click('.an-drawer [data-x]');
+  // shareable US stock page: a_v=us-<SYM> opens the stock directly; closing it returns to a_v=us
+  await page.goto(BASE + '/vi/tools/chart/?tab=analysis&a_v=us-ACME', { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('.an-drawer [data-us-tiles]', { timeout: 15000 }).catch(() => {});
+  const deep = { open: !!(await page.$('.an-drawer [data-us-tiles]')), nav: await page.getAttribute('.an-head [data-go="us"]', 'aria-current') };
+  if (deep.open) await page.click('.an-drawer [data-x]');
+  deep.after = await page.evaluate(() => location.search);
+  check('US stock page link: a_v=us-ACME opens the stock (US nav active); closing returns to a_v=us', deep.open && deep.nav === 'page' && /a_v=us(&|$)/.test(deep.after), deep);
   // ---- HUB-39 retries and 404 ----
   const t0 = Date.now();
   await page.fill('[data-usbox]', 'BOLT'); await page.press('[data-usbox]', 'Enter');
