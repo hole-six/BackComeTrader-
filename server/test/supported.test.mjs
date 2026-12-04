@@ -242,7 +242,7 @@ describe('supported brokers: mail copy', () => {
       const all = `${m.subject}\n${m.html}\n${m.text}`;
       assert.doesNotMatch(all, /backcom\.io|crypto|binance|okx|bybit/i, `${name}/${locale}`);
       assert.match(all, /backcomtrader\.vn@gmail\.com/);
-      assert.match(all, /t\.me\/backcomtrader16666/);
+      assert.match(all, /t\.me\/SP_BackComTrader/);
     }
   });
 });

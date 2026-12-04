@@ -65,9 +65,9 @@ jobs:
         run: node scripts/seo/check.mjs --dist dist --quiet
 
       - name: Brand Telegram guard
-        # safety net: the brand Telegram is t.me/backcomtrader16666 (docs/DECISIONS.md); never ship the old handles
+        # Keep the legacy support and community aliases pointed at their respective accounts.
         run: |
-          grep -rlIE 't\.me/(TM_Backcom|BackcomTradingClub|BackcomGlobal)' dist | xargs -r sed -i -E 's#t\.me/(TM_Backcom|BackcomTradingClub|BackcomGlobal)\b#t.me/backcomtrader16666#g'
+          grep -rlIE 't\.me/(TM_Backcom|BackcomTradingClub|BackcomGlobal)' dist | xargs -r sed -i -E 's#t\.me/TM_Backcom\b#t.me/SP_BackComTrader#g; s#t\.me/(BackcomTradingClub|BackcomGlobal)\b#t.me/backcomtrader16666#g'
           ! grep -rqIE 't\.me/(TM_Backcom|BackcomTradingClub|BackcomGlobal)' dist
           # owner WhatsApp contact (docs/DECISIONS.md)
           grep -rlI 'wa\.me/backcomio' dist | xargs -r sed -i 's#wa\.me/backcomio#wa.me/qr/7RCHRXO2AWDYB1#g'

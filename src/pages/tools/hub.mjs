@@ -43,7 +43,7 @@ const UI = {
 };
 const CONTACTS = (lang) => [
   { href: `/${lang}/go/zalo`, t: 'Zalo', s: CONTACT.phone },
-  { href: CONTACT.telegram, t: 'Telegram', s: '@backcomtrader16666' },
+  { href: CONTACT.telegram, t: 'Telegram', s: '@' + CONTACT.telegram.split('/').at(-1) },
   { href: `/${lang}/go/whatsapp`, t: 'WhatsApp', s: lang === 'vi' ? 'Nhắn tin trực tiếp' : 'Direct message' },
 ];
 const EXT = '<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';

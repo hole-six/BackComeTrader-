@@ -33,10 +33,10 @@ export const BRAND = Object.freeze({
   // Partner / referral codes and handles stay exactly as registered with the brokers and networks.
   referralCode: 'bc1000', // Exness (owner, docs/DECISIONS.md "Exness partner codes"); IB recruitment code: doitacsan
   partnerCodes: Object.freeze({ default: 'backcom', alt: 'bc1000', exnessIb: 'doitacsan' }),
-  telegram: 'TM_Backcom',
+  telegram: 'SP_BackComTrader',
   whatsapp: 'backcomio',
   handles: Object.freeze({
-    telegramSupport: 'https://t.me/backcomtrader16666',
+    telegramSupport: 'https://t.me/SP_BackComTrader',
     telegramGlobal: 'https://t.me/backcomtrader16666',
     telegramClub: 'https://t.me/backcomtrader16666',
     telegramBot: null, // our bot's username lives on the server (TELEGRAM_BOT_USERNAME); /app reads bot_url from the API
@@ -85,7 +85,7 @@ export const CONTACT = Object.freeze({
   phone: '0826.016.666',
   telephone: '+84826016666',
   zalo: 'https://zalo.me/0826016666',
-  telegram: SOCIAL.telegram,
+  telegram: BRAND.handles.telegramSupport,
   whatsapp: 'https://wa.me/qr/7RCHRXO2AWDYB1',
   facebook: SOCIAL.facebook,
   youtube: SOCIAL.youtube,

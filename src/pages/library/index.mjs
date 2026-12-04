@@ -8,6 +8,7 @@
 // introductions + chapter summaries), src/data/{lang}/posts/*.json (T5a).
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { CONTACT } from '../../config/brand.mjs';
 import { esc } from '../../layout/layout.mjs';
 import { applySeo, abs as absUrl, itemList, book as bookLd, chapter as chapterLd, article as articleLd } from '../../lib/seo.mjs';
 import { supportedPost } from '../blog/_supported.mjs';
@@ -429,7 +430,7 @@ function contactPage(ctx, M) {
 <div class="lib-prose">
   <p>${esc(t.hub.contactLead)}</p>
   <ul class="lib-contact">
-    <li><strong>Telegram:</strong> <a href="https://t.me/backcomtrader16666" rel="noopener" target="_blank">t.me/backcomtrader16666</a></li>
+    <li><strong>Telegram:</strong> <a href="${CONTACT.telegram}" rel="noopener" target="_blank">${CONTACT.telegram.slice(8)}</a></li>
     <li><strong>Zalo:</strong> <a href="https://zalo.me/0826016666" rel="noopener" target="_blank">zalo.me/0826016666</a></li>
     <li><strong>WhatsApp:</strong> <a href="https://wa.me/qr/7RCHRXO2AWDYB1" rel="noopener" target="_blank">wa.me/qr/7RCHRXO2AWDYB1</a></li>
     <li><strong>Email:</strong> <a href="mailto:backcomtrader.vn@gmail.com">backcomtrader.vn@gmail.com</a></li>

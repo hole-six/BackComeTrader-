@@ -19,7 +19,7 @@ const DAY = 86_400_000;
 const TOKEN_RE = /^[A-Za-z0-9_-]{16,64}$/;
 
 // The owner's contacts (docs/DECISIONS.md "Socials").
-export const SUPPORT = { zalo: '0826.016.666', zaloUrl: 'https://zalo.me/0826016666', email: 'backcomtrader.vn@gmail.com', telegram: 'https://t.me/backcomtrader16666' };
+export const SUPPORT = { zalo: '0826.016.666', zaloUrl: 'https://zalo.me/0826016666', email: 'backcomtrader.vn@gmail.com', telegram: 'https://t.me/SP_BackComTrader' };
 
 /** Notification categories a linked user can switch off (Settings > Telegram). Missing = on. */
 export const CATEGORIES = ['rebate', 'withdraw', 'account', 'ticket', 'reward', 'announcement'];

@@ -14,6 +14,7 @@
 //                                               rate table that turns into cards on phones
 //   compare (/{vi,en}/so-sanh-hoan-phi-cac-san) centred hero + triptych from the page's own snapshot, matrix panel, rail
 //                                               article, related-tools bento strip at the end
+import { CONTACT } from '../../config/brand.mjs';
 import { BACKCOM_EXPLAINER, geoComparisonUrl, geoGuideUrl, geoHubIndex } from '../../config/geo-hub.mjs';
 
 export default async () => [];
@@ -123,7 +124,7 @@ function helpPane(lang) {
     ${muse('bc-ic-faq', 96, 'bkv-help__img')}
     <p class="bkv-help__h">${esc(h.h)}</p><p class="bkv-help__p">${esc(h.p)}</p>
     <ul class="bkv-help__rows">
-      <li><a href="https://t.me/backcomtrader16666" target="_blank" rel="noopener" data-track="contact_click" data-track-id="broker_help_telegram"><span class="bkv-help__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M21.6 4.2 2.9 11.4c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.3-1.4ZM9.4 14.6l8.3-7.6c.4-.3-.1-.5-.6-.2L7.3 13.4"/></svg></span><span><b>${esc(h.tg)}</b><span>@backcomtrader16666</span></span></a></li>
+      <li><a href="${CONTACT.telegram}" target="_blank" rel="noopener" data-track="contact_click" data-track-id="broker_help_telegram"><span class="bkv-help__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M21.6 4.2 2.9 11.4c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.3-1.4ZM9.4 14.6l8.3-7.6c.4-.3-.1-.5-.6-.2L7.3 13.4"/></svg></span><span><b>${esc(h.tg)}</b><span>@${CONTACT.telegram.split('/').at(-1)}</span></span></a></li>
       <li><a href="https://zalo.me/0826016666" target="_blank" rel="noopener" data-track="contact_click" data-track-id="broker_help_zalo"><span class="bkv-help__ic bkv-help__ic--zl" aria-hidden="true">Zalo</span><span><b>${esc(h.zl)}</b><span>0826.016.666</span></span></a></li>
     </ul>
     <a href="${h.href}" class="v3-btn v3-btn--gold v3-btn--block" data-track="cta_click" data-track-id="broker_help_consult">${esc(h.consult)} ${ARROW()}</a>

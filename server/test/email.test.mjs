@@ -240,7 +240,7 @@ describe('unsubscribe token, templates', () => {
     }
     assert.match(render('onboarding-2', { locale: 'vi', origin: ORIGIN, data: {} }).html, /one\.toexness\.com\/a\/bc1000/);
     assert.match(render('onboarding-2', { locale: 'en', origin: ORIGIN, data: {} }).html, /backcomtrader\.vn\/en\/go\/vantage/);
-    assert.match(render('onboarding-4', { locale: 'vi', origin: ORIGIN, data: {} }).text, /t\.me\/backcomtrader16666/);
+    assert.match(render('onboarding-4', { locale: 'vi', origin: ORIGIN, data: {} }).text, /t\.me\/SP_BackComTrader/);
     assert.match(render('onboarding-1', { locale: 'en', origin: ORIGIN, data: { subject: 'Custom {name}', name: 'Bo' } }).subject, /^Custom Bo$/);
     assert.ok(!/backcom\.io/i.test(TEMPLATES.map((n) => render(n, { locale: 'vi', origin: ORIGIN, data: {} }).html).join('')));
   });

@@ -16,7 +16,7 @@ const C = {
 };
 const FONT = "'Be Vietnam Pro','Segoe UI',Roboto,Helvetica,Arial,sans-serif";
 // BackComTrader contacts (docs/DECISIONS.md "Socials"); the brokers it offers: Exness, XM, Vantage (server/lib/supported.mjs).
-const TELEGRAM = 'https://t.me/backcomtrader16666';
+const TELEGRAM = 'https://t.me/SP_BackComTrader';
 const EMAIL = 'backcomtrader.vn@gmail.com';
 const ZALO = 'https://zalo.me/0826016666';
 
@@ -170,7 +170,7 @@ function layout(m) {
       ${m.note ? `<p style="margin:22px 0 0;padding-top:18px;border-top:1px solid ${C.edge};font-family:${FONT};font-size:13px;line-height:20px;color:${C.ink3};">${esc(m.note)}</p>` : ''}
     </td></tr>
     <tr><td style="padding:22px 8px 0;font-family:${FONT};font-size:12px;line-height:19px;color:${C.ink3};text-align:center;">
-      ${esc(t.support)}: <a href="${TELEGRAM}" style="color:${C.gold};text-decoration:none;">t.me/backcomtrader16666</a> · Zalo <a href="${ZALO}" style="color:${C.gold};text-decoration:none;">0826.016.666</a> · ${esc(t.contact)} <a href="mailto:${EMAIL}" style="color:${C.gold};text-decoration:none;">${EMAIL}</a><br>
+      ${esc(t.support)}: <a href="${TELEGRAM}" style="color:${C.gold};text-decoration:none;">${TELEGRAM.slice(8)}</a> · Zalo <a href="${ZALO}" style="color:${C.gold};text-decoration:none;">0826.016.666</a> · ${esc(t.contact)} <a href="mailto:${EMAIL}" style="color:${C.gold};text-decoration:none;">${EMAIL}</a><br>
       ${esc(t.footer)}<br>
       ${m.unsub && safeUrl(m.unsub.url) ? `${esc(m.unsub.label)} · <a href="${esc(m.unsub.url)}" style="color:${C.ink3};">${esc(t.unsub)}</a>${safeUrl(m.unsub.prefs) ? ` · <a href="${esc(m.unsub.prefs)}" style="color:${C.ink3};">${esc(t.prefs)}</a>` : ''}<br>` : ''}
       &copy; ${new Date().getFullYear()} ${esc(t.rights)} · <a href="${esc(origin)}" style="color:${C.ink3};">${esc(origin.replace(/^https?:\/\//, ''))}</a>
@@ -424,7 +424,6 @@ export const CATEGORY_LABEL = {
 
 export const EXNESS_LINK = 'https://one.toexness.com/a/bc1000';
 export const EXNESS_CODE = 'bc1000';
-const CARE_TELEGRAM = 'https://t.me/backcomtrader16666';
 const appUrl = (L, o, path) => `${o}${L === 'vi' ? '/vi/app' : '/app'}${path}`;
 const goUrl = (L, o, broker) => `${o}/${L}/go/${broker}`;
 export const fill = (s, d = {}) => String(s ?? '').replace(/\{(\w+)\}/g, (m, k) => (d[k] != null && d[k] !== '' ? String(d[k]) : m));
@@ -505,8 +504,8 @@ const copy = (key, L, d) => {
   const c = (COPY[key] || {})[L] || {};
   return { subject: fill(d.subject || c.subject, d).slice(0, 200), intro: fill(d.intro || c.intro, d) };
 };
-const contactRows = (L) => [['Zalo', '0826.016.666'], ['Telegram', 't.me/backcomtrader16666'], [L === 'vi' ? 'Email' : 'Email', EMAIL]];
-const contactLinks = (L) => [[L === 'vi' ? 'Nhắn Zalo 0826.016.666' : 'Zalo 0826.016.666', ZALO], [L === 'vi' ? 'Nhắn Telegram t.me/backcomtrader16666' : 'Telegram t.me/backcomtrader16666', CARE_TELEGRAM], [`Email ${EMAIL}`, `mailto:${EMAIL}`]];
+const contactRows = (L) => [['Zalo', '0826.016.666'], ['Telegram', TELEGRAM.slice(8)], [L === 'vi' ? 'Email' : 'Email', EMAIL]];
+const contactLinks = (L) => [[L === 'vi' ? 'Nhắn Zalo 0826.016.666' : 'Zalo 0826.016.666', ZALO], [(L === 'vi' ? 'Nhắn Telegram ' : 'Telegram ') + TELEGRAM.slice(8), TELEGRAM], [`Email ${EMAIL}`, `mailto:${EMAIL}`]];
 
 /**
  * Markdown-lite for campaigns: **bold**, [text](https://… or /path), ![alt](image) on its own line, blank line =

@@ -51,10 +51,8 @@
   become the default, followed by a design-perfection pass (alignment, spacing rhythm, contrast, motion, empty
   states, mobile ergonomics) that must not break the parity of layout or behaviour.
 
-- **Telegram (owner, 2026-12-01):** the brand's Telegram is **https://t.me/backcomtradervn**. Every support, contact and
-  community link that pointed to t.me/TM_Backcom, t.me/BackcomTradingClub or t.me/BackcomGlobal now points there.
-  Unchanged: the functional bot (t.me/BackcomOfficialBot), folder/invite links, and factual data in src/data/geo
-  (facts about Backcom.io). Never reintroduce the old handles.
+- **Telegram:** use **https://t.me/SP_BackComTrader** for support (owner, 2026-12-04) and
+  **https://t.me/backcomtrader16666** for the public community. Account linking and alerts use the bot configured on the server.
 - **Production:** https://trade.wavestore.id.vn on VPS 14.225.255.110 (nginx static, Let's Encrypt). Deploy with
   `bash deploy/deploy.sh`.
 

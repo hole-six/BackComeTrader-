@@ -15,7 +15,7 @@ calculator are pure client functions over the data embedded at build time (`<scr
 |---|---|---|
 | `GET /api/post-rating?path=` | star rating, on page load | non-2xx or network error, so the build-time snapshot (`BlogRating.initial`) stays on screen (read-only) |
 | `POST /api/post-rating` | star click | the vote is still stored locally (`bc_rate_{id}`), and the aggregate keeps the snapshot |
-| `POST /api/reviews` | review form `.bk2-rvform` | the verbatim fail message, plus a line linking the support chat (Telegram `t.me/TM_Backcom`, Zalo `zalo.me/0826016666`) |
+| `POST /api/reviews` | review form `.bk2-rvform` | the verbatim fail message, plus a line linking the support chat (Telegram `t.me/SP_BackComTrader`, Zalo `zalo.me/0826016666`) |
 
 ## 1. `GET /api/post-rating?path={encodeURIComponent(id)}`
 

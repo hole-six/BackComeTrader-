@@ -6,7 +6,7 @@
 //   POST /api/hub/report  { kind: "bug"|"idea", message (10..4000 chars), contact (≤120, optional),
 //                           context: { url, tab, lang, vw, vh, theme, ua } }
 //   2xx → "Đã gửi. Cảm ơn bạn!". Any other answer (404/501 today) → the text is copied to the clipboard and our Telegram
-//   https://t.me/backcomtrader16666 opens, so feedback is never lost while this route does not exist.
+//   https://t.me/SP_BackComTrader opens, so feedback is never lost while this route does not exist.
 //   The contact field is remembered on the device (localStorage.bc_hub_settings_report_contact).
 //
 // What a route needs: rate limit per IP (e.g. 5 / 10 min), the validation below, then relay to the ops chat through the

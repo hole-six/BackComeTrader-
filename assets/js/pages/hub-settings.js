@@ -20,7 +20,7 @@
   function SPR(id) { try { return '#' + (document.getElementById('hubi-' + id) ? 'hubi-' : 'hub-') + id; } catch (e) { return '#hubi-' + id; } }
   var KEY_FAB = 'bc_hub_settings_fab_hidden';
   var KEY_CONTACT = 'bc_hub_settings_report_contact';
-  var TELEGRAM = 'https://t.me/backcomtrader16666';
+  var TELEGRAM = 'https://t.me/SP_BackComTrader';
   /** Keys carried by the settings code (Sync thiết bị) with their labels (KHC-8 device-sync labels, our keys). */
   var SYNC_KEYS = [
     ['bc-theme', 'Giao diện sáng/tối', 'Light/dark theme', 'raw'],
