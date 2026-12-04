@@ -111,7 +111,7 @@ describe('index-pe job', () => {
     assert.deepEqual(sum.items.map((i) => i.key), KEYS);
     for (const it of sum.items) {
       for (const k of ['key', 'metric', 'name', 'source', 'source_url', 'basis', 'freq']) assert.equal(typeof it[k], 'string', `${it.key}.${k}`);
-      assert.equal(it.proxy, it.key === 'ndx' || it.key === 'dax');
+      assert.equal(it.proxy, it.key === 'dax', 'only the DAX row is a proxy (EWG, MSCI Germany)');
       assert.ok(['pe', 'cape'].includes(it.metric));
       for (const k of ['last', 'last_date', 'first_date', 'n_months', 'mean10', 'std10', 'pct10']) assert.ok(it.stats[k] != null, `${it.key}.stats.${k}`);
       assert.ok(it.stats.pct10 >= 0 && it.stats.pct10 <= 100);

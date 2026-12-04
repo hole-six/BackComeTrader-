@@ -311,6 +311,10 @@ html[data-theme=light] .an-pe-w button.on { color: #1a1406; }
 .an-lg2 { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 6px 0; font-size: 11.5px; color: var(--color-ink-3); }
 .an-k { display: inline-block; width: 12px; height: 3px; border-radius: 2px; margin-left: 6px; }
 .an-k-c { background: var(--color-accent); } .an-k-m { background: var(--color-ink-3); } .an-k-v { background: var(--color-ink-dim); height: 8px; width: 6px; }
+/* crypto project page: monthly fees (blue) vs revenue kept by the protocol (green); the current month is faded */
+.an-cbf { fill: #6CB4FF; } .an-cbr { fill: #33D17A; } .an-cbf.part, .an-cbr.part { fill-opacity: .45; }
+.an-k-f { background: #6CB4FF; height: 8px; width: 8px; } .an-k-r { background: #33D17A; height: 8px; width: 8px; }
+.an-coin .an-tile em.an-mute { background: none; padding: 0; font-weight: 400; }
 .an-rt { min-width: 420px; }
 .an-rt th { cursor: default; }
 .an-tnl { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 10px; }

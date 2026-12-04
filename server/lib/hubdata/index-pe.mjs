@@ -18,7 +18,8 @@
 //                   Both read from the datasets/s-and-p-500 CSV mirror of ie_data on GitHub (www.multpl.com refuses
 //                   connections from the VPS and from our office line; the Yale .xls needs an XLS parser).
 //   ndx             worldperatio.com Nasdaq-100 page (monthly P/E of the QQQ ETF since 1990, the `detailPE_data` array of
-//                   its chart) + today's QQQ P/E from stockanalysis.com as the current point. proxy: true (an ETF's P/E).
+//                   its chart) + today's QQQ P/E from stockanalysis.com as the current point. QQQ holds exactly the
+//                   Nasdaq-100, so the row is not flagged as a proxy (the basis text names the ETF).
 //   dax             same pair for Germany: worldperatio "area/germany" (EWG, MSCI Germany) + stockanalysis EWG. proxy: true,
 //                   it is NOT the DAX (basis text says so; the page shows a "proxy" tag).
 //   The former ndx computation from SEC EDGAR filings (buildNdx below) is kept as a library function, not scheduled.
@@ -64,8 +65,8 @@ export const SERIES = [
   { key: 'vn30', metric: 'pe', name: 'VN30', ...VN_HEAD, basis: 'Trailing 12-month P/E of the VN30 index (Vietcap index valuation; VNDirect finfo as fallback)', group: 'vn:VN30', maxAgeDays: 15 },
   { key: 'sp500', metric: 'pe', name: 'S&P 500', ...SHILLER_HEAD, basis: 'Monthly average price / trailing 12-month reported earnings (Shiller ie_data, via the datasets/s-and-p-500 CSV mirror); last point = latest close / the last trailing earnings in the file', group: 'shiller', col: 'pe', maxAgeDays: 270 },
   { key: 'sp500_cape', metric: 'cape', name: 'S&P 500 CAPE', ...SHILLER_HEAD, basis: 'Cyclically adjusted P/E: real price / 10-year average real earnings (Shiller PE10, via the datasets/s-and-p-500 CSV mirror); last point scaled by the latest close', group: 'shiller', col: 'cape', maxAgeDays: 270 },
-  { key: 'ndx', metric: 'pe', name: 'Nasdaq 100', ...ETF_HEAD, source_url: SA_URL.ndx, basis: 'P/E of the QQQ ETF (tracks the Nasdaq-100): monthly history from worldperatio.com, latest value from stockanalysis.com', group: 'etf:ndx', maxAgeDays: 40 },
-  { key: 'dax', metric: 'pe', name: 'DAX (proxy)', ...ETF_HEAD, source_url: SA_URL.dax, basis: 'Trailing P/E of the EWG ETF (MSCI Germany) — close to the DAX, not the DAX itself: monthly history from worldperatio.com, latest value from stockanalysis.com', group: 'etf:dax', maxAgeDays: 40 },
+  { key: 'ndx', metric: 'pe', name: 'Nasdaq 100', ...ETF_HEAD, proxy: false, source_url: SA_URL.ndx, basis: 'P/E of the QQQ ETF (tracks the Nasdaq-100): monthly history from worldperatio.com, latest value from stockanalysis.com', group: 'etf:ndx', maxAgeDays: 40 },
+  { key: 'dax', metric: 'pe', name: 'DAX', ...ETF_HEAD, source_url: SA_URL.dax, basis: 'Trailing P/E of the EWG ETF (MSCI Germany) — close to the DAX, not the DAX itself: monthly history from worldperatio.com, latest value from stockanalysis.com', group: 'etf:dax', maxAgeDays: 40 },
 ];
 
 const HEADER_KEYS = ['key', 'metric', 'name', 'source', 'source_url', 'basis', 'proxy', 'freq', 'via'];

@@ -304,6 +304,26 @@
     }
     return v + (d.roeL - d.ke) * B / (d.ke - d.g) / Math.pow(1 + d.ke, 10);
   }
+  // Crypto project page: daily [ms, value] points → calendar-month sums [{m: 'YYYY-MM', v}], oldest first (UTC months)
+  function monthSums(points) {
+    var by = {}, keys = [];
+    (points || []).forEach(function (p) { if (!p || p[1] == null || !isFinite(p[1])) return; var d = new Date(+p[0] < 1e12 ? p[0] * 1000 : +p[0]), k = d.getUTCFullYear() + '-' + ('0' + (d.getUTCMonth() + 1)).slice(-2); if (!(k in by)) { by[k] = 0; keys.push(k); } by[k] += +p[1]; });
+    return keys.sort().map(function (k) { return { m: k, v: by[k] }; });
+  }
+  // sum of the daily values dated within the last 365 days of the series (its own last point as "now")
+  function sum365(points) {
+    var ok = (points || []).filter(function (p) { return p && p[1] != null && isFinite(p[1]); }); if (!ok.length) return null;
+    var ms = function (p) { return +p[0] < 1e12 ? p[0] * 1000 : +p[0]; }, end = ms(ok[ok.length - 1]), s = 0;
+    ok.forEach(function (p) { if (end - ms(p) < 365 * 864e5) s += +p[1]; });
+    return s;
+  }
+  // change over a window of a [ms, v] series: (last / value at or before now − days) − 1, in %
+  function chgOver(points, days) {
+    var ok = (points || []).filter(function (p) { return p && p[1] > 0; }); if (ok.length < 2) return null;
+    var ms = function (p) { return +p[0] < 1e12 ? p[0] * 1000 : +p[0]; }, last = ok[ok.length - 1], cut = ms(last) - days * 864e5, base = null;
+    for (var i = ok.length - 1; i >= 0; i--) if (ms(ok[i]) <= cut) { base = ok[i]; break; }
+    return base ? (last[1] / base[1] - 1) * 100 : null;
+  }
   // HUB-53 regime labels (only used if a regime is ever shown): [label, tone]
   var REGIMES = {
     'risk-on': ['Ưa rủi ro', 'Risk-on', 'up'], 'strong-risk-on': ['Ưa rủi ro mạnh', 'Strong risk-on', 'up'], neutral: ['Trung tính', 'Neutral', 'flat'],
@@ -317,7 +337,7 @@
 
   var CORE = {
     cagr: cagr, lastVal: lastVal, sma: sma, newsAge: newsAge, cut: cut, priceStale: priceStale, chgLabel: chgLabel, vnScenarios: vnScenarios,
-    scenarioIvR: scenarioIvR, rimValue: rimValue, regimeLabel: regimeLabel, shouldRetry: shouldRetry,
+    scenarioIvR: scenarioIvR, rimValue: rimValue, monthSums: monthSums, sum365: sum365, chgOver: chgOver, regimeLabel: regimeLabel, shouldRetry: shouldRetry,
     zone: zone, quantile: quantile, monthEnd: monthEnd, windowRows: windowRows, windowStats: windowStats, dayKey: dayKey,
     yAxis: yAxis, xStep: xStep, chartH: chartH, disc: disc, inRange: inRange, vnHours: vnHours, sortRows: sortRows, sortUs: sortUs,
     PRESETS: PRESETS, dcf3: dcf3, dcfSchedule: dcfSchedule, impliedShares: impliedShares, scenarioIv: scenarioIv, verdict: verdict,
@@ -432,7 +452,7 @@
 
     function setNav(v) {
       root.querySelectorAll('.an-head [data-go]').forEach(function (b) {
-        var g = b.getAttribute('data-go'), on = g === v || (g === 'macro' && /^macro/.test(v)) || (g === 'vn' && /^ticker-/.test(v));
+        var g = b.getAttribute('data-go'), on = g === v || (g === 'macro' && /^macro/.test(v)) || (g === 'vn' && /^ticker-/.test(v)) || (g === 'crypto' && /^coin-/.test(v));
         b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
       });
       ddBtn.classList.toggle('on', /^macro-|^pe$/.test(v));
@@ -453,6 +473,7 @@
       else if (v === 'pe') viewPe();
       else if (/^macro-/.test(v)) viewMacro(v.slice(6));
       else if (/^ticker-/.test(v)) viewTicker(v.slice(7));
+      else if (/^coin-/.test(v)) viewCoin(v.slice(5));
       else viewCrypto();
       main.appendChild(footEl);
     }
@@ -1020,6 +1041,124 @@
       return s + '</svg><p class="an-lg2"><span class="an-k an-k-c"></span>' + T('Giá đóng cửa', 'Close') + (ma ? ' <span class="an-k an-k-m"></span>SMA 200' : '') + ' <span class="an-k an-k-v"></span>' + T('Khối lượng', 'Volume') + '</p>';
     }
 
+    // =================== Crypto project page (our own view; public keyless sources, fetched by the browser) ===================
+    // Row from our crypto.json; CoinGecko coins/markets (price, supply, FDV, 24 h); daily closes from Binance (else CoinGecko);
+    // DefiLlama summary/fees (daily fees + revenue → monthly bars and the 1-year fees total) and TVL history (protocol/<slug>,
+    // or v2/historicalChainTvl/<Chain> for chains). Every block hides itself on error. No fair value: token valuation
+    // models rest on hand-picked constants, and we never invent numbers.
+    var GK = 'https://api.coingecko.com/api/v3/', LL = 'https://api.llama.fi/';
+    function usdC(v) { return v == null || !isFinite(v) ? '—' : (v < 0 ? '−$' : '$') + fmtUsdC(Math.abs(v)); }
+    function lineChart(pts, opt) {
+      opt = opt || {};
+      var W = 760, H = opt.h || 220, pl = 58, pr = 10, pt = 10, pb = 18, n = pts.length;
+      var vals = pts.map(function (p) { return p[1]; }), ma = opt.sma && n >= opt.sma + 20 ? sma(vals, opt.sma) : null;
+      var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals); if (opt.zero) lo = Math.min(0, lo); if (hi === lo) hi = lo + 1;
+      var t0 = pts[0][0], t1 = pts[n - 1][0] || t0 + 1;
+      var x = function (tm) { return pl + (W - pl - pr) * (tm - t0) / Math.max(1, t1 - t0); }, y = function (v) { return pt + (H - pt - pb) * (hi - v) / (hi - lo); };
+      var line = pts.map(function (p) { return x(p[0]).toFixed(1) + ',' + y(p[1]).toFixed(1); }).join(' '), fy = opt.fmt || usdC;
+      var s = '<svg class="an-tech" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(opt.label || '') + '">';
+      [lo, (lo + hi) / 2, hi].forEach(function (g) { s += '<line class="an-gl" x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y(g).toFixed(1) + '" y2="' + y(g).toFixed(1) + '"/><text class="an-yl" x="' + (pl - 4) + '" y="' + (y(g) + 3).toFixed(1) + '" text-anchor="end">' + fy(g) + '</text>'; });
+      s += '<polygon class="an-tarea" points="' + x(t0).toFixed(1) + ',' + (H - pb) + ' ' + line + ' ' + x(t1).toFixed(1) + ',' + (H - pb) + '"/><polyline class="an-tline" points="' + line + '"/>';
+      if (ma) s += '<polyline class="an-tma" data-sma points="' + ma.map(function (v, i) { return v == null ? null : x(pts[i][0]).toFixed(1) + ',' + y(v).toFixed(1); }).filter(Boolean).join(' ') + '"/>';
+      var d0 = new Date(t0), months = Math.max(1, Math.round((t1 - t0) / (30.4 * 864e5))), step = Math.max(1, Math.ceil(months / 8));
+      for (var k = 1; k <= months; k += step) {
+        var dt = Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth() + k, 1); if (dt > t1) break;
+        var dd = new Date(dt);
+        s += '<text class="an-yl" x="' + x(dt).toFixed(1) + '" y="' + (H - 4) + '" text-anchor="middle">' + ('0' + (dd.getUTCMonth() + 1)).slice(-2) + '/' + String(dd.getUTCFullYear()).slice(-2) + '</text>';
+      }
+      return s + '</svg>';
+    }
+    function monthBars(fees, rev) {
+      var W = 760, H = 200, pl = 58, pr = 10, pt = 10, pb = 22, all = {};
+      fees.forEach(function (x) { (all[x.m] = all[x.m] || {}).f = x.v; }); rev.forEach(function (x) { (all[x.m] = all[x.m] || {}).r = x.v; });
+      var ms = Object.keys(all).sort().slice(-24); if (!ms.length) return '';
+      var hi = Math.max.apply(null, ms.map(function (m) { return Math.max(all[m].f || 0, all[m].r || 0); }).concat([1]));
+      var bw = (W - pl - pr) / ms.length, y = function (v) { return pt + (H - pt - pb) * (hi - v) / hi; };
+      var s = '<svg class="an-tech" data-cbars viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + T('Phí và doanh thu theo tháng', 'Monthly fees and revenue') + '">';
+      [0, hi / 2, hi].forEach(function (g) { s += '<line class="an-gl" x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y(g).toFixed(1) + '" y2="' + y(g).toFixed(1) + '"/><text class="an-yl" x="' + (pl - 4) + '" y="' + (y(g) + 3).toFixed(1) + '" text-anchor="end">' + usdC(g) + '</text>'; });
+      ms.forEach(function (m, i) {
+        var a = all[m], x0 = pl + i * bw, last = i === ms.length - 1;
+        if (a.f != null && a.f > 0) s += '<rect class="an-cbf' + (last ? ' part' : '') + '" x="' + (x0 + bw * 0.1).toFixed(1) + '" y="' + y(a.f).toFixed(1) + '" width="' + (bw * 0.38).toFixed(1) + '" height="' + (H - pb - y(a.f)).toFixed(1) + '"><title>' + m + ' · ' + T('phí', 'fees') + ' ' + usdC(a.f) + '</title></rect>';
+        if (a.r != null && a.r > 0) s += '<rect class="an-cbr' + (last ? ' part' : '') + '" x="' + (x0 + bw * 0.5).toFixed(1) + '" y="' + y(a.r).toFixed(1) + '" width="' + (bw * 0.38).toFixed(1) + '" height="' + (H - pb - y(a.r)).toFixed(1) + '"><title>' + m + ' · ' + T('doanh thu', 'revenue') + ' ' + usdC(a.r) + '</title></rect>';
+        if (i % Math.ceil(ms.length / 8) === 0 || last) s += '<text class="an-yl" x="' + (x0 + bw / 2).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle">' + m.slice(5) + '/' + m.slice(2, 4) + '</text>';
+      });
+      return s + '</svg>';
+    }
+    function viewCoin(slug) {
+      main.innerHTML = '<section class="an-detail an-coin" data-coin-page="' + esc(slug) + '"><p><a href="#" class="an-back" data-cback>' + T('← Danh sách crypto', '← Crypto list') + '</a></p><div data-ch><p class="an-mute"><span class="an-skel"></span>' + T('Đang tải…', 'Loading…') + '</p></div></section>';
+      main.querySelector('[data-cback]').addEventListener('click', function (e) { e.preventDefault(); show('crypto'); });
+      var host = main.querySelector('[data-ch]'), alive = true; onCleanup(function () { alive = false; });
+      loadCrypto().then(function (rows) {
+        if (!alive) return;
+        var r = rows.find(function (x) { return x.slug === slug; });
+        if (!r) {
+          host.innerHTML = emptyCard(T('Không tìm thấy dự án ', 'Project not found: ') + esc(slug), T('Dự án này không có trong danh sách crypto hiện tại (cần doanh thu và vốn hóa trên 10 triệu USD).', 'This project is not in the current crypto list (it needs revenue and a market cap above US$10 M).'), '<div class="an-row"><button class="an-btn an-btn-gold" data-cl>' + T('Về danh sách', 'Back to the list') + '</button></div>');
+          host.querySelector('[data-cl]').addEventListener('click', function () { show('crypto'); });
+          return;
+        }
+        var chain = r.cat === 'Chain', usdM = function (v) { return v == null ? '—' : usdC(v * 1e6); };
+        host.innerHTML = '<header class="an-th"><h1><span class="an-tsym">' + esc(r.s) + '</span> <span class="an-tname">— ' + esc(r.n) + '</span></h1>' +
+          '<p class="an-tmeta">' + T('Loại: ', 'Category: ') + esc(r.cat || '—') + ' · ' + T('Mã: ', 'Id: ') + esc(r.slug) + ' · <a href="#" data-cchart>' + T('Xem trên chart →', 'Open on the chart →') + '</a></p></header>' +
+          '<div class="an-ttiles" data-ctiles><div class="an-tile"><span>' + T('Giá', 'Price') + '</span><b data-cp>' + (r.p == null ? '—' : '$' + fmtUSD(r.p)) + '</b><em data-c24 hidden></em></div>' +
+            '<div class="an-tile"><span title="' + T('Giá × cung lưu hành', 'Price × circulating supply') + '">' + T('Vốn hóa', 'Market cap') + ' ⓘ</span><b data-cmc>' + usdM(r.mc) + '</b></div>' +
+            '<div class="an-tile"><span title="' + T('Số token đang lưu hành', 'Tokens in circulation') + '">' + T('Cung lưu hành', 'Circulating supply') + ' ⓘ</span><b data-csup>—</b></div>' +
+            '<div class="an-tile"><span title="' + T('Giá × tổng cung (khi mọi token đã phát hành)', 'Price × total supply (once every token is issued)') + '">' + T('Vốn hóa pha loãng (FDV)', 'Fully diluted value (FDV)') + ' ⓘ</span><b data-cfdv>—</b></div></div>' +
+          '<section class="an-sec"><h2 class="an-h2b">' + T('Hoạt động kinh doanh', 'Business') + '</h2><div class="an-ttiles">' +
+            '<div class="an-tile"><span title="' + T('Tổng phí người dùng trả trong 365 ngày', 'Fees users paid over 365 days') + '">' + T('Phí 1 năm', 'Fees, 1 year') + ' ⓘ</span><b data-cfees>—</b></div>' +
+            '<div class="an-tile"><span title="' + T('Phần phí giữ lại cho giao thức trong 365 ngày', 'Share of fees kept by the protocol over 365 days') + '">' + T('Doanh thu 1 năm', 'Revenue, 1 year') + ' ⓘ</span><b>' + usdM(r.rev) + '</b></div>' +
+            '<div class="an-tile"><span title="' + T('Vốn hóa ÷ doanh thu 1 năm', 'Market cap ÷ 1-year revenue') + '">P/E ⓘ</span><b>' + f1(r.pe) + '</b></div>' +
+            '<div class="an-tile"><span title="' + T('Doanh thu chia cho người nắm giữ token trong 1 năm ÷ vốn hóa', 'Revenue paid to token holders over 1 year ÷ market cap') + '">' + T('Lợi suất thực', 'Real yield') + ' ⓘ</span><b>' + (r.ry == null ? '—' : f1(r.ry) + '%') + '</b><em class="an-mute">' + T('/năm', '/year') + '</em></div></div></section>' +
+          '<section class="an-sec" data-cprice hidden></section><section class="an-sec" data-cfeesec hidden></section><section class="an-sec" data-ctvl hidden></section>' +
+          '<section class="an-sec"><div class="an-card an-tnote" data-cnoval><b>' + T('Định giá', 'Valuation') + '</b><p class="an-mute">' + T('Chúng tôi không đưa ra "giá trị nội tại" cho token: các mô hình định giá token (theo cung tiền, theo TVL, theo hạng dự án) dựa trên hằng số tự chọn, nên trang chỉ hiển thị số liệu đo được: P/E theo doanh thu, lợi suất thực và TVL.', 'We do not publish an "intrinsic value" for tokens: token valuation models (money supply, TVL, project tiers) rest on hand-picked constants, so the page shows measured figures only: revenue P/E, real yield and TVL.') + '</p></div></section>';
+        host.querySelector('[data-cchart]').addEventListener('click', function (e) { e.preventDefault(); ctx.openChart(r.s + 'USDT'); });
+        // CoinGecko snapshot + 1-year chart
+        if (r.gecko) {
+          getJson(GK + 'coins/markets?vs_currency=usd&ids=' + encodeURIComponent(r.gecko)).then(function (j) {
+            var m = j && j[0]; if (!alive || !m) return;
+            if (m.current_price != null) host.querySelector('[data-cp]').textContent = '$' + fmtUSD(m.current_price);
+            var c = num(m.price_change_percentage_24h), e24 = host.querySelector('[data-c24]');
+            if (c != null) { e24.hidden = false; e24.className = c >= 0 ? 'up' : 'dn'; e24.textContent = sgn1(c) + '% 24h'; }
+            if (m.market_cap) host.querySelector('[data-cmc]').textContent = usdC(m.market_cap);
+            if (m.circulating_supply) host.querySelector('[data-csup]').textContent = fmtUsdC(m.circulating_supply);
+            if (m.fully_diluted_valuation) host.querySelector('[data-cfdv]').textContent = usdC(m.fully_diluted_valuation);
+          }).catch(function () { /* the tiles keep the screener values */ });
+          // daily closes: Binance spot <SYM>USDT (keyless, generous limits), else CoinGecko market_chart
+          getJson('https://api.binance.com/api/v3/klines?symbol=' + encodeURIComponent(r.s + 'USDT') + '&interval=1d&limit=365').then(function (k) {
+            var pts = (Array.isArray(k) ? k : []).map(function (x) { return [+x[0], +x[4]]; }).filter(function (p) { return p[1] > 0; });
+            if (pts.length < 30) throw new Error('short');
+            return { prices: pts };
+          }).catch(function () { return getJson(GK + 'coins/' + encodeURIComponent(r.gecko) + '/market_chart?vs_currency=usd&days=365&interval=daily'); }).then(function (j) {
+            var pts = ((j && j.prices) || []).filter(function (p) { return p && p[1] > 0; }); if (!alive || pts.length < 30) return;
+            var sec = host.querySelector('[data-cprice]'); sec.hidden = false;
+            sec.innerHTML = '<h2 class="an-h2b">' + T('Biểu đồ giá (1 năm)', 'Price chart (1 year)') + '</h2>' + lineChart(pts, { sma: 200, label: T('Giá 1 năm', '1-year price') }) +
+              '<p class="an-lg2"><span class="an-k an-k-c"></span>' + T('Giá (USD)', 'Price (USD)') + (pts.length >= 220 ? ' <span class="an-k an-k-m"></span>' + T('SMA 200 (xu hướng dài hạn)', 'SMA 200 (long-term trend)') : '') + '</p>';
+          }).catch(function () { /* hidden */ });
+        }
+        // DefiLlama fees + revenue (daily) → monthly bars and the 1-year fees total
+        if (r.slug) {
+          var fq = function (dt) { return getJson(LL + 'summary/fees/' + encodeURIComponent(r.slug) + '?dataType=' + dt + '&excludeTotalDataChartBreakdown=true').then(function (j) { return (j && j.totalDataChart) || []; }, function () { return []; }); };
+          Promise.all([fq('dailyFees'), fq('dailyRevenue')]).then(function (p) {
+            if (!alive || (!p[0].length && !p[1].length)) return;
+            var f1y = sum365(p[0]); if (f1y != null) host.querySelector('[data-cfees]').textContent = usdC(f1y);
+            var svg = monthBars(monthSums(p[0]), monthSums(p[1])); if (!svg) return;
+            var sec = host.querySelector('[data-cfeesec]'); sec.hidden = false;
+            sec.innerHTML = '<h2 class="an-h2b">' + T('Lịch sử phí và doanh thu', 'Fees and revenue history') + '</h2>' + svg +
+              '<p class="an-lg2"><span class="an-k an-k-f"></span>' + T('Phí người dùng trả', 'Fees paid by users') + ' <span class="an-k an-k-r"></span>' + T('Doanh thu giữ lại cho giao thức', 'Revenue kept by the protocol') + '</p><p class="an-hint">' + T('Mỗi cột là tổng một tháng (USD). Tháng hiện tại chưa đủ ngày nên cột thấp hơn.', 'Each bar is one month (USD). The current month is incomplete, so its bars are lower.') + '</p>';
+          });
+          var tvlUrl = chain ? LL + 'v2/historicalChainTvl/' + encodeURIComponent(r.n) : LL + 'protocol/' + encodeURIComponent(r.slug);
+          getJson(tvlUrl).then(function (j) {
+            var arr = Array.isArray(j) ? j : (j && j.tvl) || [], cut = Date.now() - 2 * 365 * 864e5;
+            var pts = arr.map(function (x) { return [+x.date * 1000, +(x.tvl != null ? x.tvl : x.totalLiquidityUSD)]; }).filter(function (p) { return p[0] >= cut && p[1] > 0; });
+            if (!alive || pts.length < 30) return;
+            var sec = host.querySelector('[data-ctvl]'); sec.hidden = false;
+            var c30 = chgOver(pts, 30), c1y = chgOver(pts, 365), sg = function (v) { return v == null ? '—' : '<b class="' + (v >= 0 ? 'up' : 'dn') + '">' + sgn1(v) + '%</b>'; };
+            sec.innerHTML = '<h2 class="an-h2b">' + T('Lịch sử TVL', 'TVL history') + '</h2>' + lineChart(pts, { zero: true, label: 'TVL' }) +
+              '<p class="an-scf">' + T('30 ngày: ', '30 days: ') + sg(c30) + ' · ' + T('1 năm: ', '1 year: ') + sg(c1y) + ' · ' + T('Hiện tại: ', 'Now: ') + '<b>' + usdC(pts[pts.length - 1][1]) + '</b></p>';
+          }).catch(function () { /* hidden */ });
+        }
+      }).catch(function (e) { if (alive) host.innerHTML = '<p class="an-none">' + T('Không tải được dữ liệu, thử lại sau. ', 'Could not load the data, try again later. ') + esc(e && e.message) + '</p>'; });
+    }
+
     // =================== Crypto fundamentals (HUB-29…31) ===================
     var cryptoData = null;
     function loadCrypto() {
@@ -1099,7 +1238,7 @@
         out = sortRows(out, sort.key, sort.dir);
         countEl.textContent = nf0.format(out.length) + ' ' + T('dự án', 'projects');
         tb.innerHTML = out.length ? out.map(function (r) {
-          return '<tr><td class="an-sym"><a href="#" data-open-chart="' + esc(r.s) + 'USDT">' + esc(r.s) + '</a></td><td class="an-name">' + esc(r.n) + '</td><td><a href="#" class="an-ind" data-cat-link="' + esc(r.cat) + '">' + esc(r.cat) + '</a></td>' +
+          return '<tr><td class="an-sym"><a href="#" data-coin="' + esc(r.slug || '') + '" title="' + T('Mở trang dự án', 'Open the project page') + '">' + esc(r.s) + '</a></td><td class="an-name">' + esc(r.n) + '</td><td><a href="#" class="an-ind" data-cat-link="' + esc(r.cat) + '">' + esc(r.cat) + '</a></td>' +
             '<td class="r">' + (r.p == null ? '—' : r.p.toLocaleString('en-US', { minimumFractionDigits: 4, maximumFractionDigits: 4 })) + '</td><td class="r">' + f0(r.mc) + '</td><td class="r">' + f1(r.rev) + '</td><td class="r">' + f0(r.tvl) + '</td><td class="r">' + f1(r.pe) + '</td><td class="r">' + f1(r.ry) + '</td><td>' + moatPill(r.moat) + '</td></tr>';
         }).join('') : '<tr><td colspan="10" class="an-none">' + T('Không có dự án nào thỏa tiêu chí.', 'No project matches the criteria.') + '</td></tr>';
         main.querySelectorAll('th[data-sort]').forEach(function (th) { var on = th.getAttribute('data-sort') === sort.key; th.classList.toggle('on', on); th.querySelector('i').textContent = on ? (sort.dir === 'asc' ? ' ▲' : ' ▼') : ''; });
@@ -1113,7 +1252,8 @@
         if (e.target.closest('[data-reset]')) { main.querySelectorAll('.an-side input').forEach(function (i) { i.value = ''; }); [].forEach.call(catSel.options, function (o) { o.selected = false; }); sort = { key: 'mc', dir: 'desc' }; apply(); return; }
         var cl = e.target.closest('[data-cat-link]');
         if (cl) { e.preventDefault(); var c = cl.getAttribute('data-cat-link'), sel = [].slice.call(catSel.selectedOptions).map(function (o) { return o.value; }), only = sel.length === 1 && sel[0] === c; [].forEach.call(catSel.options, function (o) { o.selected = !only && o.value === c; }); apply(); return; }
-        var oc = e.target.closest('[data-open-chart]'); if (oc) { e.preventDefault(); ctx.openChart(oc.getAttribute('data-open-chart')); }
+        var oc = e.target.closest('[data-open-chart]'); if (oc) { e.preventDefault(); ctx.openChart(oc.getAttribute('data-open-chart')); return; }
+        var cn = e.target.closest('[data-coin]'); if (cn && cn.getAttribute('data-coin')) { e.preventDefault(); show('coin-' + cn.getAttribute('data-coin')); }
       }, { signal: signal });
       loadCrypto().then(function (data) {
         rows = data;
