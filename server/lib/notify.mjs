@@ -20,7 +20,7 @@ const TITLES = {
   exchange_approved: { vi: 'Kết nối sàn đã được duyệt', en: 'Exchange link approved' },
   exchange_rejected: { vi: 'Kết nối sàn bị từ chối', en: 'Exchange link rejected' },
   forex_approved: { vi: 'Tài khoản forex đã được duyệt', en: 'Forex account approved' },
-  forex_detected: { vi: 'Đã nhận diện tài khoản Exness', en: 'Exness account detected' },
+  forex_detected: { vi: 'Đã nhận diện tài khoản sàn', en: 'Broker account detected' }, // Exness API, XM / Vantage postback (the message names the broker)
   forex_rejected: { vi: 'Tài khoản forex bị từ chối', en: 'Forex account rejected' },
   ticket_reply: { vi: 'Hỗ trợ đã trả lời', en: 'Support replied' },
   wallet_verified: { vi: 'Ví đã được xác minh', en: 'Wallet verified' },

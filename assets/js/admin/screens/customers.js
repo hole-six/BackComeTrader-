@@ -264,7 +264,9 @@ function walletAdjust(x, table) {
 
 // ================================================================================================ /admin/user-forex-exchanges
 /** MT account of a forex link; an e-mail-identified link (Exness / Vantage e-mail flow) shows the broker e-mail and whether the customer verified it. */
-const fxAccount = (x) => (x.account_number ? `MT <span class="ad-mono">${esc(x.account_number)}</span>` : `<span class="ad-mono">${esc(x.uid || '')}</span> · ${x.email_verified ? `<span class="t-ok">${L('email đã xác minh', 'email verified')}</span>` : `<span class="t-warn">${L('email chưa xác minh', 'email not verified')}</span>`}`);
+// "Đã xác minh": the broker itself reported this account under our link (XM / Vantage postback, server/integrations/partner-postback.mjs)
+const brokerVerified = (x) => (x.connection_data && x.connection_data.verified_by === 'broker_postback' ? ` <span class="ad-badge t-success nodot" title="${L('Sàn xác nhận tài khoản đăng ký qua link BackComTrader', 'The broker confirmed this account registered through BackComTrader')}">${L('Đã xác minh', 'Verified')}</span>` : '');
+const fxAccount = (x) => (x.account_number ? `MT <span class="ad-mono">${esc(x.account_number)}</span>${brokerVerified(x)}` : `<span class="ad-mono">${esc(x.uid || '')}</span> · ${x.email_verified ? `<span class="t-ok">${L('email đã xác minh', 'email verified')}</span>` : `<span class="t-warn">${L('email chưa xác minh', 'email not verified')}</span>`}`);
 // Exness Partnership API answer for a link (server/integrations/exness-sync.mjs verifyLink / auto-detection)
 const exApi = (x) => {
   if (!x || !('exness_check' in x)) return '';

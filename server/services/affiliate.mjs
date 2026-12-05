@@ -13,25 +13,36 @@ import { HttpError } from '../lib/http.mjs';
 import { toCents, fmt, num } from '../lib/money.mjs';
 import { computeRebate, parseRules } from '../lib/rebates.mjs';
 
+// Header aliases. XM (Partners Platform → Reports → Lot Rebate Statistics / Trader Transactions) and Vantage (IB Portal →
+// Rebate Report) names are listed too: their exports carry "Login" / "MT4/MT5 ID" / "Account Number" / "Trading Account",
+// "Lots" / "Volume (Lots)" / "Traded Lots", and "Lot Rebate" / "Rebate (USD)" / "Rebate Amount" next to a "Commission"
+// column that can be the CLIENT's trading commission: an earnings column (fee_profit_strong) always wins over a plain
+// "Commission" one (docs/research/broker-apis/XM-VANTAGE.md, fixtures server/test/fixtures/partner-reports/).
+const CUR = '(?:[ _]?\\((?:usd|usdt|us\\$|\\$)\\)|[ _]usdt?)?';
 const ALIASES = {
-  uid: /^(uid|user[ _]?id|client[ _]?(uid|id|account|login)|account([ _]?(no|number|id))?|login|mt[45]?[ _]?(account|login)|trading[ _]?account|invitee[ _]?uid|sub[ _]?uid|customer[ _]?(id|uid)|referral[ _]?uid|trader[ _]?id|tài khoản)$/i,
-  fee_profit: /^(fee[ _]?profit|commission|commissions|my[ _]?commission|ib[ _]?commission|affiliate[ _]?commission|net[ _]?commission|total[ _]?commission|commission[ _]?\(usdt?\)|commission[ _]?usdt?|reward|rewards|rebate|rebates|earnings?|payout|amount[ _]?\(usdt?\)|hoa hồng)$/i,
+  uid: /^(uid|user[ _]?id|client[ _]?(uid|id|account|login)|client[ _]?account[ _]?(no\.?|number|id)|account([ _]?(no\.?|number|id|#))?|login([ _]?id)?|mt[45]?[ _]?(account|login|id)|mt4\/mt5[ _]?(account|login|id)|trading[ _]?account([ _]?(no\.?|number|id))?|real[ _]?account([ _]?(no\.?|number))?|invitee[ _]?uid|sub[ _]?uid|customer[ _]?(id|uid)|referral[ _]?uid|trader[ _]?(id|login)|tài khoản|số tài khoản)$/i,
+  fee_profit_strong: new RegExp(`^((total|net|ib|my|partner|affiliate|lot)[ _]?)?(rebates?|rebate[ _]?amount|lot[ _]?rebates?|earnings?|rewards?|payout|ib[ _]?commission|my[ _]?commission|partner[ _]?commission|affiliate[ _]?commission|commission[ _]?earned|hoa hồng)${CUR}$`, 'i'),
+  fee_profit: /^(fee[ _]?profit|commission|commissions|my[ _]?commission|ib[ _]?commission|affiliate[ _]?commission|net[ _]?commission|total[ _]?commission|commission[ _]?amount|commission[ _]?\((usdt?|\$)\)|commission[ _]?usdt?|reward|rewards|rebate|rebates|earnings?|payout|amount[ _]?\(usdt?\)|hoa hồng)$/i,
   fee_profit_loose: /(commission|reward|rebate|earning|hoa hồng|profit)/i,
   trading_volume: /^(trading[ _]?volume|volume|volume[ _]?\(usdt?\)|volume[ _]?usdt?|turnover|trade[ _]?volume|total[ _]?volume|khối lượng)$/i,
-  lots: /^(lots?|volume[ _]?\(lots?\)|traded[ _]?lots|total[ _]?lots)$/i,
+  lots: /^(lots?|volume[ _]?\(lots?\)|volume[ _]?lots?|traded[ _]?lots|total[ _]?lots|closed[ _]?lots|lots?[ _]?traded|lot[ _]?volume|số lot)$/i,
   acc_fee: /^(acc[ _]?fee|trading[ _]?fees?|fees?[ _]?paid|total[ _]?fees?|fee|fees|phí)$/i,
 };
 
 export function mapHeader(row) {
   const cols = {};
   const cells = row.map((c) => String(c ?? '').trim());
+  // an explicit earnings column first (Vantage / XM exports also have the client's "Commission")
+  const strong = cells.findIndex((c) => ALIASES.fee_profit_strong.test(c));
+  if (strong >= 0) cols.fee_profit = strong;
   cells.forEach((c, i) => {
+    if (i === strong) return;
     for (const k of ['uid', 'fee_profit', 'lots', 'trading_volume', 'acc_fee']) {
       if (cols[k] === undefined && ALIASES[k].test(c)) { cols[k] = i; return; }
     }
   });
   if (cols.fee_profit === undefined) {
-    const i = cells.findIndex((c, idx) => ALIASES.fee_profit_loose.test(c) && !Object.values(cols).includes(idx));
+    const i = cells.findIndex((c, idx) => ALIASES.fee_profit_loose.test(c) && !/(status|type|date|rate|%|tier|level|plan)/i.test(c) && !Object.values(cols).includes(idx));
     if (i >= 0) cols.fee_profit = i;
   }
   return cols;

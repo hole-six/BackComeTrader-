@@ -49,6 +49,9 @@ import { createIntegrations } from './integrations/index.mjs';
 import { Jobs } from './jobs.mjs';
 import { ExnessSync } from './integrations/exness-sync.mjs';
 import { registerAdminExnessRoutes } from './routes/admin-exness.mjs';
+import { PartnerPostbacks } from './integrations/partner-postback.mjs';
+import { ReportInbox } from './integrations/report-inbox.mjs';
+import { registerPartnerReportRoutes } from './routes/partner-reports.mjs';
 import { Pacer, pacingDefaults } from './mail/pacing.mjs';
 import { ensurePrefsSchema, allowed as mailAllowed } from './mail/prefs.mjs';
 import { Lifecycle } from './mail/lifecycle.mjs';
@@ -152,6 +155,8 @@ export function createApp({ config, mailTransport = null, now = Date.now, fetchI
   app.affiliate = new Affiliate(app);
   app.exness = new ExnessSync(app); // Exness Partnership API (dormant until exness-setup.mjs wrote the keys)
   app.rewards = new Rewards(app);
+  app.postbacks = new PartnerPostbacks(app); // XM / Vantage registration postbacks (dormant until <BROKER>_POSTBACK_TOKEN)
+  app.reportInbox = new ReportInbox(app); // XM / Vantage report files by e-mail (dormant until REPORT_INBOX_*)
   seedExchanges(db, { now, venues: app.venues });
   hideUnsupported(db, { now, venues: app.venues });
   seedDisplay(db, { now }); // broker display fields (migration 0004) for rows that have none yet
@@ -217,6 +222,7 @@ export function createApp({ config, mailTransport = null, now = Date.now, fetchI
   registerAdminContentRoutes(route, app);
   registerAdminOpsRoutes(route, app);
   registerAdminExnessRoutes(route, app); // /api/admin/integrations/exness/*
+  registerPartnerReportRoutes(route, app); // /api/partner/postback/*, /api/admin/partner/* (XM, Vantage)
   registerTelegramRoutes(route, app);
   registerBotEaRoutes(route, app); // Bot EA for partners (app.botEa)
   registerPartnerTrainingRoutes(route, app);

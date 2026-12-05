@@ -395,8 +395,9 @@ export async function affiliateImport(ctx) {
   const { el } = ctx;
   const exs = await exOptions();
   const fields = [{ name: 'file', label: L('File dữ liệu', 'Data file'), type: 'file', accept: '.xlsx,.xls,.csv', hint: '.xlsx, .xls, .csv up to 10MB', span: 2, required: true, validate: (f) => (f && f.size > 10 * 1048576 ? L('File tối đa 10MB', 'Max file size is 10MB') : f && !/\.(xlsx|xls|csv)$/i.test(f.name) ? L('Chỉ nhận .xlsx, .xls, .csv', 'Only .xlsx, .xls, .csv') : null) }, { name: 'exchange_id', label: 'Exchange', type: 'select', required: true, options: [['', L('Chọn sàn', 'Select an exchange')], ...exs.map((x) => [x.id, x.name])] }, { name: '_q', type: 'html', html: `<div class="ad-field"><span class="ad-label">Quick Select</span><div class="ad-row"><button type="button" class="ad-chip" data-qs="week">Last Week</button><button type="button" class="ad-chip" data-qs="month">Last Month</button></div></div>` }, { name: 'import_time_from', label: 'Import Time From', type: 'date', required: true }, { name: 'import_time_to', label: 'Import Time To', type: 'date', required: true, validate: (v, a) => (v && a.import_time_from && a.import_time_from >= v ? L('"From" phải trước "To"', '"From" must be before "To"') : null) }];
-  el.innerHTML = `${pageHeader({ title: 'Affiliate Import', desc: L(`Nhập file báo cáo hoa hồng (Excel/CSV) của ${supportedNames().join(', ')} để cộng hoàn phí vào ví khách.`, `Import commission reports (Excel/CSV) from ${supportedNames().join(', ')} to credit customer rebates.`) })}<div class="ad-stack"><section class="ad-fsec"><h3>${L('1. Chọn file & kỳ', '1. File & period')}</h3><form class="ad-fgrid" novalidate data-form>${fieldsHtml(fields)}</form><div class="ad-factions" style="padding:0 1.25rem 1.25rem"><button type="button" class="ad-btn" data-preview>${icon('eye')}Preview Data</button></div></section><div data-preview-box></div><div data-result></div></div>`;
+  el.innerHTML = `${pageHeader({ title: 'Affiliate Import', desc: L(`Nhập file báo cáo hoa hồng (Excel/CSV) của ${supportedNames().join(', ')} để cộng hoàn phí vào ví khách.`, `Import commission reports (Excel/CSV) from ${supportedNames().join(', ')} to credit customer rebates.`) })}<div class="ad-stack"><div data-partner></div><section class="ad-fsec"><h3>${L('1. Chọn file & kỳ', '1. File & period')}</h3><form class="ad-fgrid" novalidate data-form>${fieldsHtml(fields)}</form><div class="ad-factions" style="padding:0 1.25rem 1.25rem"><button type="button" class="ad-btn" data-preview>${icon('eye')}Preview Data</button></div></section><div data-preview-box></div><div data-result></div></div>`;
   const form = $('[data-form]', el); wireFields(form);
+  partnerPanel($('[data-partner]', el), exs); // XM / Vantage report mailbox + postbacks (server/routes/partner-reports.mjs)
   let preview = null; let formVals = null;
   el.addEventListener('click', async (e) => {
     const qs = e.target.closest('[data-qs]');
@@ -439,6 +440,60 @@ export async function affiliateImport(ctx) {
     ${d.not_imported && d.not_imported.length ? `<h3 class="ad-sec-t">Not imported (${d.not_imported.length})</h3><div class="ad-tw"><table class="ad-table is-compact"><thead><tr><th>User</th><th>Wallet Added</th><th>Existing range</th><th>Found on exchange #</th></tr></thead><tbody>${d.not_imported.map((x) => `<tr><td>${esc(x.user)}</td><td class="c-num">${esc(x.wallet_added)}</td><td>${esc(x.existing)}</td><td>${esc(x.found_on)}</td></tr>`).join('')}</tbody></table></div>` : ''}<p class="ad-xs ad-muted">${L('Dòng lỗi đã được hoàn tác (rollback); dòng trùng kỳ được bỏ qua.', 'Failed rows were rolled back; duplicate-period rows were skipped.')}</p></div></section>`;
     toast(L('Import xong', 'Import finished'));
   };
+}
+// XM / Vantage automation (no broker API): reports that arrived in the report mailbox (dry-run preview -> e-mailed root
+// code -> import, same rules as a manual import), new clients from broker postbacks without a website account, and the
+// per-broker auto-approve switch (default OFF). Hidden while nothing is configured and nothing was received.
+async function partnerPanel(box, exs) {
+  if (!box) return;
+  const [st, inbox, un] = await Promise.all([api.get('/api/admin/partner/status'), api.get('/api/admin/partner/inbox'), api.get('/api/admin/partner/postbacks', { status: 'unmatched', limit: 100 })]);
+  if (!st.ok || !st.data || !st.data.inbox) return;
+  const items = inbox.ok && Array.isArray(inbox.data) ? inbox.data : [];
+  const unmatched = un.ok && Array.isArray(un.data) ? un.data : [];
+  const s = st.data; const pb = s.postbacks || {};
+  if (!s.inbox.configured && !items.length && !Object.values(pb).some((x) => x.configured) && !unmatched.length) return;
+  const IST = { preview: [L('Chờ xác nhận', 'Awaiting confirmation'), 'warning'], needs_period: [L('Thiếu kỳ', 'Period missing'), 'warning'], needs_broker: [L('Thiếu sàn', 'Broker missing'), 'warning'], imported: [L('Đã nhập', 'Imported'), 'success'], dismissed: [L('Đã bỏ qua', 'Dismissed'), 'muted'], rejected: [L('Người gửi không hợp lệ', 'Sender refused'), 'danger'], error: [L('Lỗi', 'Error'), 'danger'] };
+  const open = items.filter((i) => ['preview', 'needs_period', 'needs_broker', 'error'].includes(i.status));
+  const exName = (id) => (exs.find((x) => String(x.id) === String(id)) || {}).name || '';
+  box.innerHTML = `<section class="ad-card"><header class="ad-card-h bb"><div><h2 class="ad-card-t">${icon('mail')} ${L('Hộp thư báo cáo XM / Vantage', 'XM / Vantage report mailbox')}</h2><p class="ad-card-s">${s.inbox.configured ? L(`Đọc ${esc(s.inbox.mailbox || '')} mỗi 15 phút. Chế độ thử: chỉ xem, không cộng tiền cho tới khi bạn xác nhận bằng mã e-mail.`, `Reads ${esc(s.inbox.mailbox || '')} every 15 min. Dry run: nothing is credited until you confirm with the e-mailed code.`) : L('Chưa cấu hình (xm-setup.mjs / vantage-setup.mjs, docs/KEYS.md §5.6).', 'Not configured (xm-setup.mjs / vantage-setup.mjs, docs/KEYS.md §5.6).')}${s.inbox.last_error ? ` <span class="t-err">${esc(s.inbox.last_error)}</span>` : ''}</p></div>${s.inbox.configured ? `<button type="button" class="ad-btn-2 is-sm" data-inbox-poll>${icon('refresh')}${L('Đọc hộp thư ngay', 'Check now')}</button>` : ''}</header>
+  <div class="ad-card-b ad-stack g4">${items.length ? `<div class="ad-tw"><table class="ad-table is-compact"><thead><tr><th>${L('Nhận lúc', 'Received')}</th><th>${L('Sàn', 'Broker')}</th><th>File</th><th>${L('Kỳ', 'Period')}</th><th class="c-num">${L('Khớp / dòng', 'Matched / rows')}</th><th class="c-num">USDT</th><th>Status</th><th></th></tr></thead><tbody>${items.slice(0, 30).map((i) => `<tr><td>${dateTime(i.received_at)}<br><span class="ad-xs ad-muted">${esc(i.sender || '')}</span></td><td>${esc(exName(i.exchange_id) || i.broker || '—')}</td><td class="ad-xs">${esc(i.filename || '')}</td><td>${esc(i.period_from || '?')} → ${esc(i.period_to || '?')}</td><td class="c-num">${i.summary ? `${i.summary.valid} / ${i.summary.rows}` : '—'}</td><td class="c-num">${i.summary ? fmt.money(i.summary.cashback_cents) : '—'}</td><td>${badge(i.status, (IST[i.status] || [i.status])[0], (IST[i.status] || [0, 'muted'])[1])}</td><td class="nw">${['preview', 'needs_period', 'needs_broker', 'error'].includes(i.status) && i.has_file ? `<button type="button" class="ad-btn-ok solid is-sm" data-inbox-open="${i.id}">${L('Xem & nhập', 'Review & import')}</button> <button type="button" class="ad-btn-2 is-sm" data-inbox-dismiss="${i.id}">${L('Bỏ qua', 'Dismiss')}</button>` : ''}</td></tr>`).join('')}</tbody></table></div>` : `<p class="ad-sm ad-muted">${L('Chưa có báo cáo nào tới hộp thư.', 'No report has arrived yet.')}</p>`}
+  <div class="ad-row" style="gap:1rem;flex-wrap:wrap">${Object.entries(pb).map(([k, x]) => `<label class="ad-row ad-sm" style="gap:.5rem"><input type="checkbox" data-auto="${k}" ${x.auto_approve ? 'checked' : ''}> ${L(`Tự duyệt tài khoản ${k === 'xm' ? 'XM' : 'Vantage'} nhận diện qua postback`, `Auto-approve ${k === 'xm' ? 'XM' : 'Vantage'} accounts recognised by postback`)} <span class="ad-xs ad-muted">(${x.configured ? L('postback đã bật', 'postback on') : L('postback chưa cấu hình', 'postback not configured')})</span></label>`).join('')}</div>
+  ${unmatched.length ? `<h3 class="ad-sec-t">${L(`Khách mới của sàn chưa có tài khoản BackComTrader (${unmatched.length}) — mời họ đăng ký`, `Broker clients without a BackComTrader account (${unmatched.length}) — invite them`)}</h3><div class="ad-tw"><table class="ad-table is-compact"><thead><tr><th>${L('Ngày', 'Date')}</th><th>${L('Sàn', 'Broker')}</th><th>${L('Sự kiện', 'Event')}</th><th>${L('Tài khoản', 'Account')}</th><th>E-mail</th><th>Sub-ID</th><th>${L('Quốc gia', 'Country')}</th></tr></thead><tbody>${unmatched.map((p) => `<tr><td>${dateTime(p.received_at)}</td><td>${p.broker === 'xm' ? 'XM' : 'Vantage'}</td><td>${esc(p.event)}</td><td class="ad-mono">${esc(p.account || '—')}</td><td>${esc(p.email || '—')}</td><td class="ad-mono">${esc(p.subid || '—')}</td><td>${esc(p.country || '')}</td></tr>`).join('')}</tbody></table></div>` : ''}</div></section>`;
+  box.onclick = async (e) => {
+    const poll = e.target.closest('[data-inbox-poll]');
+    if (poll) { poll.disabled = true; const r = await api.post('/api/admin/partner/inbox/poll', {}); poll.disabled = false; if (!r.ok) return toastErr(r); toast(L(`Đã đọc ${r.data.mails || 0} thư, ${r.data.new_items || 0} báo cáo mới`, `Read ${r.data.mails || 0} mails, ${r.data.new_items || 0} new reports`)); return partnerPanel(box, exs); }
+    const dis = e.target.closest('[data-inbox-dismiss]');
+    if (dis) { if (await confirm({ title: L('Bỏ qua báo cáo này?', 'Dismiss this report?'), desc: L('File được xoá khỏi hộp thư của web, không cộng tiền.', 'The stored file is removed; nothing is credited.'), confirmLabel: L('Bỏ qua', 'Dismiss'), run: () => api.post(`/api/admin/partner/inbox/${dis.dataset.inboxDismiss}/dismiss`, {}) })) partnerPanel(box, exs); return; }
+    const op = e.target.closest('[data-inbox-open]');
+    if (op) return reviewInbox(Number(op.dataset.inboxOpen), items.find((i) => i.id === Number(op.dataset.inboxOpen)), exs, () => partnerPanel(box, exs));
+  };
+  box.onchange = async (e) => {
+    const cb = e.target.closest('[data-auto]'); if (!cb) return;
+    const r = await api.put('/api/admin/partner/settings', { [cb.dataset.auto]: { auto_approve: cb.checked } });
+    if (!r.ok) { cb.checked = !cb.checked; return toastErr(r); }
+    toast(L('Đã lưu', 'Saved'));
+  };
+  const want = Number(new URLSearchParams(location.search).get('inbox'));
+  if (want && open.some((i) => i.id === want) && !box.dataset.autoOpened) { box.dataset.autoOpened = '1'; reviewInbox(want, open.find((i) => i.id === want), exs, () => partnerPanel(box, exs)); }
+}
+async function reviewInbox(id, item, exs, done) {
+  let o = {};
+  if (!item.period_from || !item.exchange_id) {
+    const v = await formDialog({ title: L('Chọn sàn và kỳ báo cáo', 'Broker and report period'), fields: [{ name: 'exchange_id', label: 'Exchange', type: 'select', required: true, options: [['', L('Chọn sàn', 'Select')], ...exs.filter((x) => x.broker_type === 'forex').map((x) => [x.id, x.name])] }, { name: 'from', label: 'From', type: 'date', required: true }, { name: 'to', label: 'To', type: 'date', required: true }], values: { exchange_id: item.exchange_id || '', from: item.period_from || '', to: item.period_to || '' }, onSubmit: async (x) => ({ ok: true, data: x }) });
+    if (!v) return; o = v.data || v;
+  }
+  const q = { ...(o.exchange_id ? { exchange_id: o.exchange_id } : {}), ...(o.from ? { from: o.from, to: o.to } : {}) };
+  const r = await api.get(`/api/admin/partner/inbox/${id}/preview`, q);
+  if (!r.ok) return toastErr(r);
+  const p = r.data; const t = p.totals || {};
+  const rows = (p.rows || []).filter((x) => x.status !== 'zero');
+  const res = await otpDialog({ title: L('Xác nhận nhập báo cáo từ hộp thư', 'Confirm the mailed report'), extra: `<p class="ad-sm" style="margin-bottom:.75rem">${esc(p.exchange.name)} · ${esc(p.period.from)} → ${esc(p.period.to)} · ${esc(item.filename || '')}</p><p class="ad-sm" style="margin-bottom:.75rem">${L(`${t.valid} tài khoản khớp khách, cộng ${fmt.money(t.cashback_cents)} USDT. ${t.issues} dòng có vấn đề (chưa có khách / trùng kỳ) sẽ bỏ qua. Không hoàn tác được.`, `${t.valid} accounts match customers, crediting ${fmt.money(t.cashback_cents)} USDT. ${t.issues} rows with issues (no customer / duplicate period) are skipped. This cannot be undone.`)}</p><div class="ad-tw" style="max-height:14rem;overflow:auto"><table class="ad-table is-compact"><thead><tr><th>UID</th><th class="c-num">${L('Hoa hồng', 'Commission')}</th><th class="c-num">${L('Hoàn', 'Rebate')}</th><th>Status</th></tr></thead><tbody>${rows.slice(0, 200).map((x) => `<tr><td class="ad-mono">${esc(x.uid)}${x.user ? ` <span class="ad-xs ad-muted">${esc(x.user.email)}</span>` : ''}</td><td class="c-num">${esc(x.fee_profit)}</td><td class="c-num">${esc(x.cashback)}</td><td>${esc(x.status)}</td></tr>`).join('')}</tbody></table></div>`, summary: `${t.valid} ${L('dòng', 'rows')} · ${fmt.money(t.cashback_cents)} USDT`,
+    requestCode: () => api.post('/api/admin/affiliate/import-code', { bound: p.bound }),
+    run: (code) => api.post(`/api/admin/partner/inbox/${id}/import`, { email_code: code, ...(o.exchange_id ? { exchange_id: o.exchange_id } : {}), ...(o.from ? { import_time_from: o.from, import_time_to: o.to } : {}) }),
+    confirmLabel: L('Nhập & cộng tiền', 'Import & credit') });
+  if (!res || !res.data) return;
+  toast(L(`Đã nhập: ${res.data.imported} dòng, cộng ${res.data.wallet_credited} USDT`, `Imported ${res.data.imported} rows, credited ${res.data.wallet_credited} USDT`));
+  done();
 }
 // venue pickers (affiliate import / data): only the offered brokers; crypto venues only while crypto is offered
 const exOptions = async (type) => { const r = await api.get('/api/admin/exchanges/filter'); return r.ok ? listOf(r).rows.filter((e) => (!type || e.broker_type === type) && isSupportedVenue(e) && (e.broker_type !== 'crypto' || cryptoOn())) : []; };

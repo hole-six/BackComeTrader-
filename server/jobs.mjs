@@ -13,6 +13,10 @@
 //   exness_detect   every 20 min: Clients report (new clients) + POST /affiliation for verified users without an Exness
 //                   link: a match creates the link (pending, or approved with the owner's auto-approve toggle).
 //   exness_verify   every 30 min: ask the Exness API whether pending Exness links are under our partner codes.
+//   report_inbox    every 15 min when REPORT_INBOX_* is set: XM / Vantage report files mailed to the report mailbox ->
+//                   dry-run preview + owner notification (server/integrations/report-inbox.mjs); never credits by itself.
+//   partner_rematch every 30 min when an XM / Vantage postback token is set: unmatched broker clients -> accounts that
+//                   signed up / verified since (server/integrations/partner-postback.mjs).
 //   (chart hub data: server/integrations/hub-jobs.mjs, started with the jobs but on its own scheduler)
 // Runs are logged in job_runs; jobs can be disabled from /api/admin/system/jobs (setting system.jobs).
 // Supported brokers (server/lib/supported.mjs): crypto_weekly is crypto-only, so it is not scheduled at all while no crypto
@@ -52,6 +56,8 @@ export class Jobs {
         exness_detect: { name: 'Exness auto-detect', schedule: 'every 20 min', desc: 'Exness Partnership API: new clients under our codes -> link them to the BackComTrader user with the same verified e-mail', due: (t, last) => !last || t - last >= 20 * 60_000, run: () => app.exness.autoDetect() },
         exness_verify: { name: 'Exness account check', schedule: 'every 30 min', desc: 'Exness Partnership API: are pending Exness links under bc1000 / doitacsan?', due: (t, last) => !last || t - last >= 30 * 60_000, run: () => app.exness.verifyPending() },
       } : {}),
+      ...(app.reportInbox?.configured ? { report_inbox: { name: 'XM / Vantage report inbox', schedule: 'every 15 min', desc: 'Read XM / Vantage commission reports mailed to the report mailbox and preview them for the owner (nothing is credited without the owner code)', due: (t, last) => app.reportInbox.due(t, last), run: () => app.reportInbox.poll() } } : {}),
+      ...(Object.keys(app.config.env || {}).some((k) => /^(XM|VANTAGE)_POSTBACK_TOKEN$/.test(k) && String(app.config.env[k]).length >= 24) ? { partner_rematch: { name: 'XM / Vantage postback re-match', schedule: 'every 30 min', desc: 'Link broker clients reported by postback to website accounts created or verified since (sub-ID / verified e-mail)', due: (t, last) => !last || t - last >= 30 * 60_000, run: () => app.postbacks.rematch() } } : {}),
       pwa_push: { name: 'PWA push notifications', schedule: 'every minute', desc: 'Send queued device notifications and scan for due Signal, gold and admin notices', due: (t, last) => !last || t - last >= 60_000, run: () => app.pwaPush.run() },
     };
   }
@@ -113,6 +119,8 @@ export class Jobs {
     if (key === 'exness_sync') return this.app.exness.nextAt(t);
     if (key === 'exness_detect') return lastAt ? Math.max(t, lastAt + 20 * 60_000) : t + 60_000;
     if (key === 'exness_verify') return lastAt ? Math.max(t, lastAt + 30 * 60_000) : t + 60_000;
+    if (key === 'partner_rematch') return lastAt ? Math.max(t, lastAt + 30 * 60_000) : t + 60_000;
+    if (key === 'report_inbox') return lastAt ? Math.max(t, lastAt + 15 * 60_000) : t + 60_000;
     if (key === 'email_campaigns') return lastAt ? Math.max(t, lastAt + 60_000) : t + 60_000;
     if (key === 'crypto_weekly') {
       const [h, m] = String(this.app.settings.get('crypto.payout').monday_time || '09:00').split(':').map(Number);

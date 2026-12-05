@@ -583,6 +583,119 @@ uid,trading_volume,fee_profit
 51234568,2.10,10.50
 ```
 
+### 5.4 XM: postback + hộp thư báo cáo (XM không có API công khai)
+
+**Sự thật:** XM không công bố tài liệu API. Trung tâm trợ giúp đối tác của XM ghi "có tích hợp API" và "có tích hợp
+Webhook" nhưng phải xin **Partner Relations Manager** (quản lý đối tác của bạn). XM luôn gửi e-mail cho bạn mỗi khi có
+khách mở tài khoản qua link. Chi tiết + nguồn: docs/research/broker-apis/XM-VANTAGE.md.
+
+**Báo cáo để nhập (hôm nay, không cần gì thêm):** đăng nhập Partners Platform (partners.xm.com) → **Reports** →
+**Lot Rebate Statistics** → chọn khoảng thời gian → **RUN REPORT** → xuất file (Excel/CSV). Theo từng lệnh:
+Reports → **Trader Transactions**. Danh sách khách: Reports → **Trader List**.
+
+**Bước 1 — gửi tin nhắn cho quản lý đối tác XM** (e-mail hoặc chat trong Partners Platform), dán nguyên văn:
+
+> Chào anh/chị, tôi là đối tác XM mã **DOITACSAN**. Website của tôi hoàn phí cho khách nên tôi cần tự động hoá đối soát.
+> Nhờ anh/chị: (1) bật **Webhook** cho tài khoản đối tác này, gửi giúp tôi danh sách sự kiện (đăng ký, nạp lần đầu…)
+> và các trường trong payload (số tài khoản MT4/MT5, e-mail khách, quốc gia), cùng **tham số trên link giới thiệu được
+> gửi lại trong webhook** (ví dụ `sub1`) để tôi gắn mã riêng cho từng khách; (2) cho tôi **tài liệu API** báo cáo
+> lot rebate theo từng tài khoản theo ngày (nếu có) và cách cấp khoá chỉ-đọc; (3) nếu được, gửi **báo cáo Lot Rebate
+> Statistics hằng ngày** qua e-mail (file .xlsx hoặc .csv). Địa chỉ nhận webhook tôi sẽ gửi sau. Cảm ơn anh/chị.
+
+English version (if the manager writes in English):
+
+> Hello, I am XM partner **DOITACSAN**. My website pays rebates to the clients I refer, so I need to automate the
+> reconciliation. Could you please: (1) enable **Webhook integration** for this partner account and send me the list of
+> events (registration, first deposit, …) and the payload fields (MT4/MT5 login, client e-mail, country), plus the
+> **tracking-link parameter that is passed back in the webhook** (for example `sub1`) so I can tag each client;
+> (2) send the **API documentation** for per-account daily lot-rebate reporting, if available, and how to get a
+> read-only key; (3) if possible, e-mail me the **Lot Rebate Statistics report daily** (.xlsx or .csv). I will send the
+> webhook URL separately. Thank you.
+
+**Bước 2 — chạy lệnh cài đặt trên server** (tạo mã bí mật cho địa chỉ webhook + hộp thư báo cáo §5.6):
+
+```bash
+sudo /opt/node24/bin/node /var/www/backcomtrader/api/xm-setup.mjs            # thêm --dry-run để thử, không ghi
+sudo cat /etc/backcomtrader/xm-postback-url.txt                               # địa chỉ webhook để gửi cho XM
+```
+
+Lệnh tự sinh `XM_POSTBACK_TOKEN` (không hiện ra màn hình), hỏi `XM_SUBID_PARAM` (tham số XM trả lời ở bước 1; để
+trống nếu chưa biết), và hỏi hộp thư báo cáo (§5.6). Chỉ gửi địa chỉ trong file `xm-postback-url.txt` cho XM, không
+đăng ở đâu khác. Muốn đổi mã (địa chỉ cũ hết hiệu lực): thêm `--rotate`.
+
+**Khi đã bật:** khách đăng ký XM qua link → XM gọi webhook → web tìm khách theo mã riêng (sub-ID = mã giới thiệu
+của khách) hoặc e-mail đã xác minh → tạo liên kết tài khoản XM **chờ duyệt** có nhãn **"Đã xác minh"**, báo khách +
+admin. Tự duyệt: Admin → Affiliate Import → ô "Tự duyệt tài khoản XM nhận diện qua postback" (mặc định TẮT). Khách
+của XM chưa có tài khoản web hiện trong cùng trang để mời. Postback không cộng tiền; hoa hồng vẫn từ báo cáo.
+
+**Biến:** `XM_POSTBACK_TOKEN` (SECRET, lệnh tự sinh), `XM_SUBID_PARAM`, tuỳ chọn `XM_POSTBACK_ACCOUNT_FIELD` (tên trường
+số tài khoản nếu XM dùng tên lạ). **Chi phí:** miễn phí.
+
+### 5.5 Vantage: IB Portal (không API) + postback Cellxpert + hộp thư báo cáo
+
+**Sự thật:** IB Portal của Vantage (chương trình IB của bạn, IB **32360186**, mã **backcomtrader**) không có API hay
+postback được công bố. Chương trình **CPA / Hybrid** của Vantage dùng nền tảng **Cellxpert**: có postback S2S khi khách
+đăng ký / nạp lần đầu, mang theo mã riêng `afp`, và có API báo cáo khi quản lý bật cho bạn.
+
+**Báo cáo để nhập (hôm nay):** đăng nhập IB Portal (partners.vantagemarkets.com → Login) → **Rebate Report** → chọn
+số tài khoản (hoặc tất cả) và khoảng ngày → **Apply** → xuất file. Danh sách khách: **IB Accounts** / **IB Report**.
+
+**Bước 1 — gửi tin nhắn cho quản lý IB của Vantage** (partnerships@vantagemarkets.com hoặc quản lý riêng):
+
+> Chào anh/chị, tôi là IB Vantage số **32360186** (mã **backcomtrader**). Website của tôi hoàn phí cho khách nên tôi cần
+> tự động hoá: (1) IB Portal có **API hoặc postback/webhook** khi khách đăng ký / nạp tiền qua link của tôi không? Nếu
+> có, nhờ gửi tài liệu, các trường (số tài khoản MT, e-mail, quốc gia) và **tham số trên link được gửi lại** để tôi gắn
+> mã riêng từng khách; (2) nếu IB Portal không có, nhờ chuyển tôi sang **Hybrid** (giữ IB rebate, thêm Cellxpert) và
+> bật **postback S2S** (sự kiện đăng ký + FTD, có macro `[afp]`) và **API Cellxpert**; (3) nếu được, gửi **Rebate
+> Report hằng ngày** qua e-mail (.xlsx/.csv). Địa chỉ nhận postback tôi gửi sau. Cảm ơn anh/chị.
+
+English version:
+
+> Hello, I am Vantage IB **32360186** (code **backcomtrader**). My website pays rebates to my clients, so I need to
+> automate: (1) does the IB Portal offer an **API or a postback/webhook** when a client registers or deposits through
+> my link? If so, please send the documentation, the fields (MT account number, e-mail, country) and the **link
+> parameter that is passed back**, so I can tag each client; (2) if the IB Portal has none, could my account be moved
+> to **Hybrid** (keeping IB rebates, adding Cellxpert) with **S2S postbacks** enabled (registration + FTD, `[afp]`
+> macro) and **Cellxpert API** access; (3) if possible, e-mail me the **Rebate Report daily** (.xlsx/.csv). I will send
+> the postback URL separately. Thank you.
+
+**Bước 2 — chạy lệnh cài đặt:**
+
+```bash
+sudo /opt/node24/bin/node /var/www/backcomtrader/api/vantage-setup.mjs        # --dry-run để thử
+sudo cat /etc/backcomtrader/vantage-postback-url.txt
+```
+
+Với Cellxpert: khi lệnh hỏi tham số sub-ID, gõ `afp`; địa chỉ postback gửi cho Vantage có dạng
+`<nội dung file>?event=registration&afp=[afp]&trader_id=[TraderID]&email=[Email]&country=[IsoCountry]` (macro chính xác
+theo danh sách Cellxpert của Vantage gửi; web nhận cả GET lẫn POST, tên trường linh hoạt). Mỗi khách trên web sẽ có
+link riêng `…&afp=<mã giới thiệu>` (API `GET /api/user/partner/links`).
+
+**Biến:** `VANTAGE_POSTBACK_TOKEN` (SECRET, tự sinh), `VANTAGE_SUBID_PARAM` (Cellxpert: `afp`), tuỳ chọn
+`VANTAGE_POSTBACK_ACCOUNT_FIELD`. **Chi phí:** miễn phí.
+
+### 5.6 Hộp thư báo cáo (XM + Vantage): nhận file qua e-mail, bạn bấm xác nhận
+
+Dùng **một Gmail riêng** chỉ để nhận báo cáo (ví dụ `backcomtrader.reports@gmail.com`), không dùng hộp thư chính.
+
+1. Tạo Gmail mới → bật **Xác minh 2 bước** (myaccount.google.com → Bảo mật) → **Mật khẩu ứng dụng** → tạo một mật khẩu
+   tên "BackComTrader reports" (16 chữ). Gmail mặc định đã bật IMAP.
+2. Chạy `xm-setup.mjs` hoặc `vantage-setup.mjs` (một lần là đủ cho cả hai sàn), trả lời "y" ở mục 2, nhập địa chỉ Gmail
+   đó và dán mật khẩu ứng dụng (ô nhập bị ẩn). Lệnh đăng nhập thử IMAP trước khi ghi.
+3. Gửi báo cáo tới hộp thư này: **chuyển tiếp** e-mail báo cáo của sàn, hoặc tự gửi file vừa xuất. Tiêu đề nên có
+   **[XM]** hoặc **[Vantage]** và **kỳ** dạng `2026-12-01 2026-12-07` (một ngày: `2026-12-03`). Ví dụ:
+   `[XM] Lot Rebate 2026-12-01 2026-12-07`. Nếu sàn đồng ý gửi báo cáo hằng ngày, cho họ địa chỉ này.
+4. Mỗi 15 phút web đọc thư mới: chỉ nhận từ e-mail của bạn, e-mail admin và tên miền XM/Vantage (thêm người gửi khác
+   bằng `REPORT_INBOX_ALLOWED_FROM`), bỏ thư giả mạo (SPF/DKIM/DMARC hỏng). Web xem trước ở **chế độ thử** và nhắn
+   Telegram + e-mail: "Báo cáo XM … : N dòng, M khớp khách, cộng X USDT. Xác nhận: <link>".
+5. Bấm link → Admin → Affiliate Import → "Xem & nhập" → kiểm tra → nhận mã 6 số qua e-mail → **Nhập & cộng tiền**.
+   Cùng quy tắc với nhập tay (chỉ root admin, mã gắn với file + kỳ + số tiền; không bao giờ cộng hai lần cùng kỳ).
+   Thiếu kỳ hoặc sàn thì trang hỏi bạn chọn.
+
+**Biến:** `REPORT_INBOX_USER`, `REPORT_INBOX_APP_PASSWORD` (SECRET), `REPORT_INBOX_HOST` (mặc định `imap.gmail.com`),
+tuỳ chọn `REPORT_INBOX_ALLOWED_FROM`, `REPORT_INBOX_FOLDER`. **Chi phí:** miễn phí. **Kiểm tra:** Admin → Affiliate
+Import hiện thẻ "Hộp thư báo cáo XM / Vantage" với giờ đọc gần nhất; nút "Đọc hộp thư ngay".
+
 ---
 
 ## 6. Chương trình affiliate/broker của các sàn crypto [PLANNED]
@@ -1246,6 +1359,71 @@ uid,trading_volume,fee_profit
 51234567,15.30,76.50
 51234568,2.10,10.50
 ```
+
+### 5.4 XM: postback + report mailbox (XM has no public API)
+
+**Facts:** XM publishes no API documentation. Its partner help centre says API and Webhook integration are available:
+ask your **Partner Relations Manager**. XM e-mails you whenever a client opens an account through your link. Details and
+sources: docs/research/broker-apis/XM-VANTAGE.md.
+
+**Report to import (today):** Partners Platform (partners.xm.com) → **Reports** → **Lot Rebate Statistics** → time
+frame → **RUN REPORT** → export (Excel/CSV). Per trade: Reports → **Trader Transactions**. Clients: Reports → **Trader
+List**.
+
+**Step 1 — message your XM Partner Relations Manager** (ready-to-send text in English and Vietnamese: see the Vietnamese
+§5.4 above).
+
+**Step 2 — run the setup on the server:**
+
+```bash
+sudo /opt/node24/bin/node /var/www/backcomtrader/api/xm-setup.mjs            # --dry-run: test, write nothing
+sudo cat /etc/backcomtrader/xm-postback-url.txt                               # webhook URL to give XM
+```
+
+It generates `XM_POSTBACK_TOKEN` (never printed), asks for `XM_SUBID_PARAM` (from XM's answer; blank if unknown) and
+the report mailbox (§5.6). Give the URL in `xm-postback-url.txt` to XM only. `--rotate` replaces the token.
+
+**Once on:** a client registers at XM through the link → XM calls the webhook → the site finds the user by personal
+sub-ID (= their referral code) or verified e-mail → creates the XM link **pending** with a **"Đã xác minh"** badge and
+notifies the user + admins. Auto-approve: Admin → Affiliate Import → "Auto-approve XM accounts recognised by postback"
+(default OFF). XM clients without a website account are listed on the same page to invite. Postbacks never credit money.
+
+**Variables:** `XM_POSTBACK_TOKEN` (SECRET, generated), `XM_SUBID_PARAM`, optional `XM_POSTBACK_ACCOUNT_FIELD`. **Cost:** free.
+
+### 5.5 Vantage: IB Portal (no API) + Cellxpert postback + report mailbox
+
+**Facts:** Vantage's IB Portal (your program: IB **32360186**, code **backcomtrader**) has no published API or postback.
+Vantage **CPA / Hybrid** partners use **Cellxpert**: S2S postbacks on registration / first deposit carrying the `afp`
+sub-ID, and a reporting API when the manager enables it.
+
+**Report to import (today):** IB Portal → **Rebate Report** → account number(s) + dates → **Apply** → export. Clients:
+**IB Accounts** / **IB Report**.
+
+**Step 1 — message your Vantage IB manager** (partnerships@vantagemarkets.com; text in English and Vietnamese in the
+Vietnamese §5.5 above).
+
+**Step 2 — run** `sudo /opt/node24/bin/node /var/www/backcomtrader/api/vantage-setup.mjs`, then
+`sudo cat /etc/backcomtrader/vantage-postback-url.txt`. For Cellxpert answer `afp` for the sub-ID parameter and give
+Vantage `<URL>?event=registration&afp=[afp]&trader_id=[TraderID]&email=[Email]&country=[IsoCountry]` (use the exact
+macro names Vantage's Cellxpert lists; GET or POST, field names are matched loosely). Each user then gets a personal link
+`…&afp=<referral code>` (`GET /api/user/partner/links`).
+
+**Variables:** `VANTAGE_POSTBACK_TOKEN` (SECRET, generated), `VANTAGE_SUBID_PARAM` (Cellxpert: `afp`), optional
+`VANTAGE_POSTBACK_ACCOUNT_FIELD`. **Cost:** free.
+
+### 5.6 Report mailbox (XM + Vantage): reports by e-mail, you confirm
+
+Use a **separate Gmail** only for reports. (1) Turn on 2-Step Verification → App passwords → create one. (2) Run
+`xm-setup.mjs` or `vantage-setup.mjs` once, answer "y" to part 2, enter the address and paste the app password (hidden);
+the IMAP login is tested before anything is written. (3) Forward the brokers' report mails, or mail the exported file,
+with **[XM]** or **[Vantage]** and the **period** (`2026-12-01 2026-12-07`) in the subject; give the address to the broker
+if they agree to send daily reports. (4) Every 15 min the server reads new mail (only from you, the admins and the XM /
+Vantage domains, plus `REPORT_INBOX_ALLOWED_FROM`; spoofed mail is dropped), previews in **dry-run** and notifies you
+(Telegram + e-mail). (5) Admin → Affiliate Import → "Review & import" → 6-digit e-mailed code → **Import & credit**: the
+same rules as a manual import (root admin, code bound to file + period + amount, never twice for the same period).
+
+**Variables:** `REPORT_INBOX_USER`, `REPORT_INBOX_APP_PASSWORD` (SECRET), `REPORT_INBOX_HOST` (default
+`imap.gmail.com`), optional `REPORT_INBOX_ALLOWED_FROM`, `REPORT_INBOX_FOLDER`. **Cost:** free.
 
 ## 6. Crypto exchange affiliate / broker programs [PLANNED]
 
