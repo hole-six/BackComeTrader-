@@ -31,7 +31,7 @@ export const STR = {
     leadMt4: 'Chỉ báo cho MetaTrader 4 (file .ex4): tải miễn phí, xem video hướng dẫn và cài đặt trong 2 phút.',
     emptyMt4: 'Chỉ báo MT4 đang được cập nhật', emptyMt4D: 'Đội ngũ đang chuẩn bị các bản MT4. Trong lúc chờ, bạn có thể dùng ngay các chỉ báo MT5.',
     emptyMt5: 'Chỉ báo MT5 đang được cập nhật', emptyMt5D: 'Quay lại sớm nhé, các chỉ báo mới đang được chuẩn bị.', seeMt5: 'Xem chỉ báo MT5', seeAll: 'Xem tất cả chỉ báo',
-    fileFor: 'File {pf}',
+    fileFor: 'File {pf}', notesFor: 'Lưu ý cho {pf}',
   },
   en: {
     eyebrow: 'Indicator library · MetaTrader', h1a: 'Exclusive indicators', h1b: 'free for members',
@@ -56,7 +56,7 @@ export const STR = {
     leadMt4: 'Indicators for MetaTrader 4 (.ex4 files): download free, watch the video guide and install in two minutes.',
     emptyMt4: 'MT4 indicators are on the way', emptyMt4D: 'The team is preparing MT4 builds. Meanwhile, the MT5 indicators are ready to use.',
     emptyMt5: 'MT5 indicators are on the way', emptyMt5D: 'Check back soon: new indicators are being prepared.', seeMt5: 'See MT5 indicators', seeAll: 'See all indicators',
-    fileFor: '{pf} file',
+    fileFor: '{pf} file', notesFor: 'Notes for {pf}',
   },
 };
 export const S = (lang) => STR[lang === 'en' ? 'en' : 'vi'];
@@ -126,14 +126,25 @@ export function searchText(item, lang) {
 
 // ------------------------------------------------------------------------------------------------ pieces
 /** Click-to-play YouTube: a poster button; the iframe (youtube-nocookie) is created only on click. */
-export function videoHtml(item, lang, { size = '' } = {}) {
+/** The guide video for a platform page: the platform's own video, else the shared one. On "all": the first platform's. */
+export function videoOf(item, pf) {
+  const v = item.videos || {};
+  if (pf) return v[pf] || item.youtube_id || '';
+  for (const p of platformsOf(item)) if (v[p]) return v[p];
+  return v.MT5 || v.MT4 || item.youtube_id || '';
+}
+/** Current files shown on a page: on /mt4 or /mt5 only that platform's. */
+export const filesFor = (item, pf) => filesOf(item).filter(([p]) => !pf || p === pf);
+
+export function videoHtml(item, lang, { size = '', pf = '' } = {}) {
   const s = S(lang);
-  if (!item.youtube_id) {
+  const yt = videoOf(item, pf);
+  if (!yt) {
     return `<div class="ib-video ib-video--none${size ? ' ib-video--' + size : ''}" aria-hidden="true">${posterArt(item)}</div>`;
   }
-  return `<div class="ib-video${size ? ' ib-video--' + size : ''}" data-ib-video="${esc(item.youtube_id)}" data-ib-title="${esc(item.name)}">
+  return `<div class="ib-video${size ? ' ib-video--' + size : ''}" data-ib-video="${esc(yt)}" data-ib-title="${esc(item.name)}">
   <button type="button" class="ib-video-btn" aria-label="${esc(s.play)}: ${esc(item.name)}">
-    <img src="${ytThumb(item.youtube_id)}" alt="" loading="lazy" decoding="async" width="480" height="360">
+    <img src="${ytThumb(yt)}" alt="" loading="lazy" decoding="async" width="480" height="360">
     <span class="ib-video-shade"></span>
     <span class="ib-play">${icon('play')}</span>
     <span class="ib-video-cap">${icon('spark')}${esc(s.watch)}</span>
@@ -144,9 +155,10 @@ export function videoHtml(item, lang, { size = '' } = {}) {
 function posterArt(item) {
   return `<svg class="ib-art" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="ibg${item.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b1a17"/><stop offset="1" stop-color="#0c0c0e"/></linearGradient></defs><rect width="320" height="180" fill="url(#ibg${item.id})"/><rect x="0" y="28" width="320" height="26" fill="rgb(255 107 99 / .16)"/><rect x="0" y="122" width="320" height="26" fill="rgb(61 220 140 / .14)"/><path d="M10 120 40 96 62 110 92 70 120 88 150 48 182 64 210 40 242 92 272 76 310 120" fill="none" stroke="#FFC72C" stroke-width="3" stroke-linejoin="round"/></svg>`;
 }
-function coverHtml(item) {
+function coverHtml(item, pf) {
+  const yt = videoOf(item, pf);
   if (item.cover_url) return `<img class="ib-cover-img" src="${esc(item.cover_url)}" alt="" loading="lazy" decoding="async">`;
-  if (item.youtube_id) return `<img class="ib-cover-img" src="${ytThumb(item.youtube_id)}" alt="" loading="lazy" decoding="async" width="480" height="360">`;
+  if (yt) return `<img class="ib-cover-img" src="${ytThumb(yt)}" alt="" loading="lazy" decoding="async" width="480" height="360">`;
   return posterArt(item);
 }
 function badges(item, lang, { big = false } = {}) {
@@ -171,7 +183,7 @@ export function ctaHtml(item, ctx, { compact = false } = {}) {
   if (ctx.mode === 'public') {
     btn = `<a class="ib-dl" href="${appHref}" data-track="cta_click" data-track-id="indicator_login_${esc(item.slug)}">${icon('download')}<span>${esc(s.dlLogin)}</span></a>`;
     hint = s.dlLoginHint;
-  } else if (!filesOf(item).length) {
+  } else if (!filesFor(item, ctx.platform).length) {
     btn = `<span class="ib-dl is-off" aria-disabled="true">${icon('download')}<span>${esc(s.dlNoFile)}</span></span>`;
     hint = '';
   } else if (item.locked) {
@@ -181,7 +193,7 @@ export function ctaHtml(item, ctx, { compact = false } = {}) {
     btn = `<a class="ib-dl is-off" href="${ctx.appBase}/verify-email">${icon('mail')}<span>${esc(s.dlVerify)}</span></a>`;
     hint = '';
   } else {
-    const fs = filesOf(item);
+    const fs = filesFor(item, ctx.platform);
     btn = fs.map(([pf, f]) => `<button type="button" class="ib-dl" data-ib-dl="${item.id}" data-ib-pf="${pf}" data-track="cta_click" data-track-id="indicator_download_${esc(item.slug)}_${pf.toLowerCase()}">${icon('download')}<span data-ib-dl-t>${esc(s.dl)}${fs.length > 1 ? ' ' + pf : ''} (${esc(fileExt(f, pf))})</span></button>`).join('');
     hint = s.dlHint;
   }
@@ -219,7 +231,7 @@ export function spotlightHtml(item, ctx) {
   const s = S(ctx.lang);
   const c = contentOf(item, ctx.lang);
   return `<article class="ib-spot" aria-labelledby="ib-spot-${item.id}">
-  <div class="ib-spot-media">${videoHtml(item, ctx.lang)}</div>
+  <div class="ib-spot-media">${videoHtml(item, ctx.lang, { pf: ctx.platform })}</div>
   <div class="ib-spot-body">
     ${item.featured ? `<p class="ib-kicker">${icon('spark')}${esc(s.spotlight)}</p>` : ''}
     ${badges(item, ctx.lang, { big: true })}
@@ -238,7 +250,7 @@ export function cardHtml(item, ctx) {
   const meta = [item.version ? `v${esc(item.version)}` : '', item.file ? fmtSize(item.file.size) : '', `${icon('download')}${fmtNum(item.downloads, ctx.lang)}`].filter(Boolean);
   return `<li class="ib-card" data-ib-card="${esc(item.slug)}">
   <a class="ib-card-a" href="${itemHash(item)}" data-ib-open="${esc(item.slug)}">
-    <span class="ib-card-cover">${coverHtml(item)}${item.youtube_id ? `<span class="ib-card-play">${icon('play')}</span>` : ''}${badges(item, ctx.lang)}</span>
+    <span class="ib-card-cover">${coverHtml(item, ctx.platform)}${videoOf(item, ctx.platform) ? `<span class="ib-card-play">${icon('play')}</span>` : ''}${badges(item, ctx.lang)}</span>
     <span class="ib-card-body">
       <span class="ib-card-t">${esc(item.name)}</span>
       ${c.summary ? `<span class="ib-card-sum">${esc(c.summary)}</span>` : ''}
@@ -300,9 +312,12 @@ export function detailHtml(item, ctx, { h1 = 'h1' } = {}) {
   const L = ctx.lang;
   const steps = (c.steps || []).filter((x) => x && (x.title || x.body));
   const faq = (c.faq || []).filter((x) => x && x.q && x.a);
-  const nav = [['about', s.navAbout, c.about], ['install', s.navInstall, steps.length], ['guide', s.navGuide, c.guide], ['faq', s.navFaq, faq.length], ['versions', s.navLog, (item.changelog || []).length]].filter((x) => x[2]);
+  const log = (item.changelog || []).filter((v) => !ctx.platform || (v.platform || 'MT5') === ctx.platform);
+  const nav = [['about', s.navAbout, c.about], ['install', s.navInstall, steps.length], ['guide', s.navGuide, c.guide], ['faq', s.navFaq, faq.length], ['versions', s.navLog, log.length]].filter((x) => x[2]);
   const id = (k) => `ib-${k}-${item.id}`;
-  const fl = filesOf(item);
+  const fl = filesFor(item, ctx.platform);
+  const vnotes = platformsOf(item).filter((p) => !ctx.platform || p === ctx.platform).map((p) => [p, (item.variants || {})[p] || {}])
+    .map(([p, v]) => [p, L === 'en' ? v.notes_en || v.notes : v.notes]).filter(([, n]) => n);
   const info = fl.map(([pf, f]) => `<dl class="ib-info">${fl.length > 1 ? `<p class="ib-info-h">${esc(fill(s.fileFor, { pf }))}</p>` : ''}
       <div><dt>${esc(s.version)}</dt><dd>v${esc(f.version)}</dd></div>
       <div><dt>${esc(s.size)}</dt><dd>${fmtSize(f.size)}</dd></div>
@@ -314,7 +329,7 @@ export function detailHtml(item, ctx, { h1 = 'h1' } = {}) {
   return `<article class="ib-detail" data-ib-detail="${esc(item.slug)}" aria-labelledby="${id('h1')}">
   <a class="ib-back" href="#" data-ib-back>${icon('back')}${esc(s.back)}</a>
   <header class="ib-dhero keep-dark">
-    <div class="ib-dhero-media">${videoHtml(item, L, { size: 'lg' })}</div>
+    <div class="ib-dhero-media">${videoHtml(item, L, { size: 'lg', pf: ctx.platform })}</div>
     <div class="ib-dhero-body">
       ${badges(item, L, { big: true })}
       <${h1} class="ib-dh1" id="${id('h1')}">${esc(item.name)}</${h1}>
@@ -323,6 +338,7 @@ export function detailHtml(item, ctx, { h1 = 'h1' } = {}) {
       ${c.summary ? `<p class="ib-dsum">${esc(c.summary)}</p>` : ''}
       ${featuresHtml(c)}
       ${ctaHtml(item, ctx)}
+      ${vnotes.map(([p, n]) => `<div class="ib-pnote"><p class="ib-pnote-h">${esc(fill(s.notesFor, { pf: p }))}</p><div class="ib-md">${renderMd(n)}</div></div>`).join('')}
       ${info}
     </div>
   </header>
@@ -344,8 +360,8 @@ export function detailHtml(item, ctx, { h1 = 'h1' } = {}) {
   ${faq.length ? `<section class="ib-sec" id="${id('faq')}" aria-labelledby="${id('faq')}-h"><h2 class="ib-h2" id="${id('faq')}-h">${esc(s.faq)}</h2>
     <div class="ib-faq">${faq.map((q, i) => `<details class="ib-qa"${i === 0 ? ' open' : ''}><summary><span>${esc(q.q)}</span>${icon('chev', 'ib-qa-chev')}</summary><div class="ib-md">${renderMd(q.a)}</div></details>`).join('')}</div>
   </section>` : ''}
-  ${(item.changelog || []).length ? `<section class="ib-sec" id="${id('versions')}" aria-labelledby="${id('versions')}-h"><h2 class="ib-h2" id="${id('versions')}-h">${esc(s.changelog)}</h2>
-    <ol class="ib-log">${item.changelog.map((v, i) => `<li><span class="ib-log-v">${filesOf(item).length > 1 ? esc(v.platform) + ' · ' : ''}v${esc(v.version)}${filesOf(item).some(([, f]) => f.version === v.version && (f.platform || 'MT5') === (v.platform || 'MT5')) ? `<em>${esc(s.current)}</em>` : ''}</span><span class="ib-log-d">${fmtDate(v.date, L)}</span>${(L === 'en' ? v.notes_en || v.notes : v.notes) ? `<span class="ib-log-n">${esc(L === 'en' ? v.notes_en || v.notes : v.notes)}</span>` : ''}</li>`).join('')}</ol>
+  ${log.length ? `<section class="ib-sec" id="${id('versions')}" aria-labelledby="${id('versions')}-h"><h2 class="ib-h2" id="${id('versions')}-h">${esc(s.changelog)}</h2>
+    <ol class="ib-log">${log.map((v) => `<li><span class="ib-log-v">${fl.length > 1 ? esc(v.platform) + ' · ' : ''}v${esc(v.version)}${fl.some(([, f]) => f.version === v.version && (f.platform || 'MT5') === (v.platform || 'MT5')) ? `<em>${esc(s.current)}</em>` : ''}</span><span class="ib-log-d">${fmtDate(v.date, L)}</span>${(L === 'en' ? v.notes_en || v.notes : v.notes) ? `<span class="ib-log-n">${esc(L === 'en' ? v.notes_en || v.notes : v.notes)}</span>` : ''}</li>`).join('')}</ol>
   </section>` : ''}
   ${c.disclaimer ? `<aside class="ib-risk" aria-label="${esc(s.risk)}">${icon('alert')}<div class="ib-md">${renderMd(c.disclaimer)}</div></aside>` : ''}
   <div class="ib-dfoot">${ctaHtml(item, ctx, { compact: true })}</div>

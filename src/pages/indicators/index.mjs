@@ -19,7 +19,9 @@ export function seedItems() {
     const f = { platform: s.platform, version: s.file.version, notes: s.file.notes, notes_en: s.file.notes_en, name: s.file.name, size: s.file.size, sha256: s.file.sha256, updated_at: BUILT, ext: 'ex5' };
     return {
       id: i + 1, slug: s.slug, name: s.name, name_en: s.name_en, author: s.author, platform: s.platform, platforms: [s.platform], symbol: s.symbol,
-      tags: s.tags, youtube_id: s.youtube_id, cover_url: '', featured: s.featured, visibility: s.visibility, partners_only: false, downloads: 0,
+      tags: s.tags, youtube_id: '', cover_url: '',
+      variants: { MT5: { youtube_id: s.platform === 'MT5' ? s.youtube_id : '', notes: '', notes_en: '' }, MT4: { youtube_id: s.platform === 'MT4' ? s.youtube_id : '', notes: '', notes_en: '' } },
+      videos: { MT5: s.platform === 'MT5' ? s.youtube_id : '', MT4: s.platform === 'MT4' ? s.youtube_id : '' }, featured: s.featured, visibility: s.visibility, partners_only: false, downloads: 0,
       is_new: true, version: s.file.version, file: f, files_by_platform: { [s.platform]: f },
       changelog: [{ platform: s.platform, version: s.file.version, notes: s.file.notes, notes_en: s.file.notes_en, date: BUILT }],
       content: { vi: s.content_vi, en: s.content_en },

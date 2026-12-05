@@ -76,55 +76,74 @@ function wireYt(input, box) {
   return () => ytId(input.value);
 }
 /** Drag-and-drop file picker. Returns get() -> File[] (validated by extension and size). */
-function wireDrop(zone, input, list, { multiple = true } = {}) {
-  let files = [];
+/** Extensions a platform block accepts (.zip goes to whichever block it is dropped in). */
+const BLOCK_EXTS = { MT5: ['ex5', 'mq5', 'zip'], MT4: ['ex4', 'zip'] };
+/** Drag-and-drop picker for one file of one platform. get() -> File | null. */
+function wireDrop(zone, input, list, pf) {
+  let file = null;
+  const okExts = BLOCK_EXTS[pf] || EXTS;
+  const bad = (f) => (!okExts.includes(extOf(f.name)) ? (EXTS.includes(extOf(f.name)) ? L(`file này dành cho ${platformOfExt(extOf(f.name))}, không phải ${pf}`, `this file is for ${platformOfExt(extOf(f.name))}, not ${pf}`) : L('định dạng không hỗ trợ', 'unsupported type')) : f.size > MAX ? L('quá 20 MB', 'over 20 MB') : '');
   const paint = () => {
-    list.innerHTML = files.map((f, i) => {
-      const e = extOf(f.name); const pf = platformOfExt(e);
-      const bad = !EXTS.includes(e) ? L('định dạng không hỗ trợ', 'unsupported type') : f.size > MAX ? L('quá 20 MB', 'over 20 MB') : '';
-      return `<li class="ad-ind-file${bad ? ' is-bad' : ''}">${icon(bad ? 'alert' : 'doc')}<span class="ad-trunc">${esc(f.name)}</span><span class="ad-muted ad-xs">${kb(f.size)}${pf ? ' · ' + pf : ''}${bad ? ' · ' + bad : ''}</span><button type="button" class="ad-act" data-rm="${i}" aria-label="${L('Bỏ file', 'Remove file')}">${icon('x')}</button></li>`;
-    }).join('');
+    list.innerHTML = file ? `<li class="ad-ind-file${bad(file) ? ' is-bad' : ''}">${icon(bad(file) ? 'alert' : 'doc')}<span class="ad-trunc">${esc(file.name)}</span><span class="ad-muted ad-xs">${kb(file.size)}${bad(file) ? ' · ' + bad(file) : ''}</span><button type="button" class="ad-act" data-rm aria-label="${L('Bỏ file', 'Remove file')}">${icon('x')}</button></li>` : '';
   };
-  const add = (fl) => {
-    const arr = Array.from(fl || []);
-    files = multiple ? [...files, ...arr].slice(-2) : arr.slice(0, 1);
-    paint();
-  };
+  const add = (fl) => { const f = Array.from(fl || [])[0]; if (f) { file = f; paint(); } };
   zone.addEventListener('click', () => input.click());
   zone.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.click(); } });
   input.addEventListener('change', () => { add(input.files); input.value = ''; });
   ['dragenter', 'dragover'].forEach((ev) => zone.addEventListener(ev, (e) => { e.preventDefault(); zone.classList.add('is-over'); }));
   ['dragleave', 'drop'].forEach((ev) => zone.addEventListener(ev, (e) => { e.preventDefault(); zone.classList.remove('is-over'); }));
   zone.addEventListener('drop', (e) => add(e.dataTransfer && e.dataTransfer.files));
-  list.addEventListener('click', (e) => { const b = e.target.closest('[data-rm]'); if (b) { files.splice(Number(b.dataset.rm), 1); paint(); } });
-  return {
-    get: () => files,
-    problem: () => (files.some((f) => !EXTS.includes(extOf(f.name))) ? L('Có file không đúng định dạng (.ex5, .ex4, .mq5, .zip).', 'A file has an unsupported type (.ex5, .ex4, .mq5, .zip).')
-      : files.some((f) => f.size > MAX) ? L('Có file lớn hơn 20 MB.', 'A file is larger than 20 MB.')
-        : files.length === 2 && platformOfExt(extOf(files[0].name)) && platformOfExt(extOf(files[0].name)) === platformOfExt(extOf(files[1].name)) ? L('Hai file phải khác nền tảng (một .ex5 và một .ex4).', 'Two files must be for different platforms (one .ex5 and one .ex4).') : ''),
-    clear: () => { files = []; paint(); },
-  };
+  list.addEventListener('click', (e) => { if (e.target.closest('[data-rm]')) { file = null; paint(); } });
+  return { get: () => file, problem: () => (file && bad(file) ? `${pf}: ${bad(file)}` : ''), clear: () => { file = null; paint(); } };
 }
-const dropHtml = (id, multiple = true) => `<div class="ad-drop ad-ind-drop" role="button" tabindex="0" data-drop aria-describedby="${id}-h">${icon('upload')}<b>${multiple ? L('Kéo thả file chỉ báo vào đây', 'Drop the indicator file(s) here') : L('Kéo thả file mới vào đây', 'Drop the new file here')}</b><span class="ad-xs" id="${id}-h">${L('hoặc bấm để chọn · .ex5 (MT5), .ex4 (MT4), .mq5, .zip · tối đa 20 MB', 'or click to choose · .ex5 (MT5), .ex4 (MT4), .mq5, .zip · up to 20 MB')}${multiple ? L(' · có thể chọn cả .ex5 và .ex4', ' · an .ex5 and an .ex4 together are fine') : ''}</span></div>
-<input type="file" hidden accept=".ex5,.ex4,.mq5,.zip" ${multiple ? 'multiple' : ''} data-file><ul class="ad-ind-files" data-files></ul>
-<div class="ad-ind-prog" data-prog hidden><span><i data-bar></i></span><b data-pct>0%</b></div>`;
+const dropHtml = (id, pf) => `<div class="ad-drop ad-ind-drop" role="button" tabindex="0" data-drop aria-describedby="${id}-h">${icon('upload')}<b>${L(`Kéo thả file ${pf} vào đây`, `Drop the ${pf} file here`)}</b><span class="ad-xs" id="${id}-h">${L('hoặc bấm để chọn', 'or click to choose')} · ${(BLOCK_EXTS[pf] || EXTS).map((x) => '.' + x).join(', ')} · ${L('tối đa 20 MB', 'up to 20 MB')}</span></div>
+<input type="file" hidden accept="${(BLOCK_EXTS[pf] || EXTS).map((x) => '.' + x).join(',')}" data-file><ul class="ad-ind-files" data-files></ul>`;
+const progHtml = '<div class="ad-ind-prog" data-prog hidden><span><i data-bar></i></span><b data-pct>0%</b></div>';
 const field = (label, input, hint = '') => `<label class="ad-field"><span class="ad-label">${label}</span>${input}${hint ? `<span class="ad-hint ad-xs ad-muted">${hint}</span>` : ''}</label>`;
 const setProg = (root, p) => { const box = $('[data-prog]', root); if (!box) return; box.hidden = p == null; if (p == null) return; $('[data-bar]', box).style.width = Math.round(p * 100) + '%'; $('[data-pct]', box).textContent = Math.round(p * 100) + '%'; };
+
+/**
+ * One platform block (MT5 or MT4): its own YouTube guide (validated, thumbnail preview), its own file (upload or replace)
+ * and version. `item` = the stored indicator when editing (shows the current file and video of that platform).
+ */
+function blockHtml(pf, item = null) {
+  const cur = item?.files_by_platform?.[pf];
+  const yt = item?.variants?.[pf]?.youtube_id || '';
+  const k = pf.toLowerCase();
+  return `<fieldset class="ad-ind-block" data-block="${pf}">
+    <legend><span class="ad-ind-pf">${pf}</span>${pf === 'MT5' ? L('MetaTrader 5 · file .ex5', 'MetaTrader 5 · .ex5 file') : L('MetaTrader 4 · file .ex4', 'MetaTrader 4 · .ex4 file')}</legend>
+    ${cur ? `<p class="ad-xs ad-ind-cur">${icon('checkCircle')}${L('Đang dùng', 'Current')}: <b>v${esc(cur.version)}</b> · ${esc(cur.name)} · ${kb(cur.size)}</p>` : `<p class="ad-xs ad-muted">${L('Chưa có file ' + pf + ' (không bắt buộc).', 'No ' + pf + ' file yet (optional).')}</p>`}
+    ${field(L(`Link YouTube hướng dẫn ${pf}`, `${pf} YouTube guide`), `<input class="ad-input" name="youtube_url_${k}" inputmode="url" placeholder="https://youtu.be/…" value="${yt ? 'https://youtu.be/' + esc(yt) : ''}">`)}<div data-yt></div>
+    <div class="ad-field"><span class="ad-label">${cur ? L(`Thay file ${pf} (phiên bản mới)`, `Replace the ${pf} file (new version)`) : L(`File ${pf}`, `${pf} file`)}</span>${dropHtml(`ind-${k}-${item?.id || 'new'}`, pf)}</div>
+    ${field(L('Phiên bản', 'Version'), `<input class="ad-input" name="version_${k}" maxlength="20" placeholder="${cur ? esc(cur.version) + ' → ' + L('tự tăng', 'auto') : '1.0'}">`, cur ? L('Để trống = tự tăng (VD 3.42 → 3.43)', 'Empty = bump automatically (3.42 → 3.43)') : L('Để trống = 1.0', 'Empty = 1.0'))}
+  </fieldset>`;
+}
+function wireBlock(root, pf) {
+  const b = $(`[data-block="${pf}"]`, root);
+  const k = pf.toLowerCase();
+  return {
+    pf, el: b,
+    yt: wireYt($(`[name=youtube_url_${k}]`, b), $('[data-yt]', b)),
+    drop: wireDrop($('[data-drop]', b), $('[data-file]', b), $('[data-files]', b), pf),
+    version: () => $(`[name=version_${k}]`, b).value.trim(),
+    ytRaw: () => $(`[name=youtube_url_${k}]`, b).value.trim(),
+  };
+}
 
 // ------------------------------------------------------------------------------------------------ list screen
 export async function indicators(ctx) {
   const { el } = ctx;
+  let tab = ['MT5', 'MT4'].includes(String(ctx.query?.get?.('platform') || '').toUpperCase()) ? String(ctx.query.get('platform')).toUpperCase() : '';
   el.innerHTML = pageHeader({
     title: L('Chỉ báo', 'Indicators'),
     desc: L('Thư viện chỉ báo MT4/MT5 cho thành viên tải miễn phí (trang App → Chỉ báo, trang công khai /vi/chi-bao).', 'The MT4/MT5 indicator library members download for free (app → Indicators, public page /en/indicators).'),
     actions: `<a class="ad-btn-2" href="/vi/chi-bao" target="_blank" rel="noopener">${icon('external')}${L('Xem trang công khai', 'View public page')}</a>`,
   }) + `<section class="ad-card ad-ind-quick" aria-labelledby="ind-add-t">
-  <header class="ad-card-h"><div><h2 class="ad-card-t" id="ind-add-t">${icon('plus')} ${L('Thêm chỉ báo', 'Add an indicator')}</h2><p class="ad-card-s">${L('Chỉ cần 3 bước: tên, link YouTube, file. Bấm Lưu là thành viên thấy ngay.', 'Just three steps: name, YouTube link, file. Save and members see it at once.')}</p></div></header>
+  <header class="ad-card-h"><div><h2 class="ad-card-t" id="ind-add-t">${icon('plus')} ${L('Thêm chỉ báo', 'Add an indicator')}</h2><p class="ad-card-s">${L('Nhập tên, rồi điền khối MT5 và / hoặc MT4: mỗi khối có link YouTube và file riêng. Bấm Lưu là thành viên thấy ngay.', 'Enter the name, then fill the MT5 and / or MT4 block: each has its own YouTube link and file. Save and members see it at once.')}</p></div></header>
   <form class="ad-card-b ad-form ad-ind-form" data-add novalidate>
     <div class="ad-ind-steps">
       <div class="ad-ind-step"><span class="ad-ind-n">1</span>${field(L('Tên chỉ báo', 'Indicator name') + ' *', `<input class="ad-input" name="name" maxlength="200" required placeholder="${L('VD: Supply Demand XAUUSD: Chỉ Báo Tự Vẽ Vùng Cung Cầu Đa Khung', 'e.g. Supply Demand XAUUSD: Multi-Timeframe Zones')}">`)}</div>
-      <div class="ad-ind-step"><span class="ad-ind-n">2</span>${field(L('Link video YouTube hướng dẫn', 'YouTube guide link'), `<input class="ad-input" name="youtube_url" inputmode="url" placeholder="https://youtu.be/…">`)}<div data-yt></div></div>
-      <div class="ad-ind-step"><span class="ad-ind-n">3</span><div class="ad-field"><span class="ad-label">${L('File chỉ báo', 'Indicator file')}</span>${dropHtml('ind-add')}</div></div>
+      <div class="ad-ind-step"><span class="ad-ind-n">2</span><div class="ad-ind-blocks">${blockHtml('MT5')}${blockHtml('MT4')}</div></div>
     </div>
     <details class="ad-ind-more"><summary>${icon('chevronDown')}${L('Tuỳ chọn thêm (không bắt buộc): mô tả, ảnh bìa, thẻ, quyền xem', 'More options (optional): description, cover, tags, visibility')}</summary>
       <div class="ad-ind-grid">
@@ -135,23 +154,23 @@ export async function indicators(ctx) {
         ${field(L('Thẻ (cách nhau bởi dấu phẩy)', 'Tags (comma separated)'), '<input class="ad-input" name="tags" placeholder="XAUUSD, Supply & Demand">')}
         ${field(L('Mã tập trung', 'Symbol focus'), '<input class="ad-input" name="symbol" maxlength="20" placeholder="XAUUSD">')}
         ${field(L('Quyền xem', 'Visibility'), `<select class="ad-input" name="visibility">${Object.entries(VIS).map(([k, v]) => `<option value="${k}"${k === 'all' ? ' selected' : ''}>${v}</option>`).join('')}</select>`)}
-        ${field(L('Phiên bản file', 'File version'), '<input class="ad-input" name="version" maxlength="20" placeholder="1.0">', L('Để trống = 1.0', 'Empty = 1.0'))}
-        ${field(L('Ảnh bìa (URL, không bắt buộc)', 'Cover image URL (optional)'), '<input class="ad-input" name="cover_url" placeholder="https://… hoặc tải ảnh trong trang Sửa">', L('Trống = dùng ảnh của video YouTube', 'Empty = the YouTube thumbnail'))}
+        ${field(L('Ảnh bìa (URL, không bắt buộc)', 'Cover image URL (optional)'), '<input class="ad-input" name="cover_url" placeholder="https://…">', L('Trống = dùng ảnh của video YouTube', 'Empty = the YouTube thumbnail'))}
         <label class="ad-field ad-ind-check"><input type="checkbox" name="featured"> <span>${L('Nổi bật (hiện lớn đầu trang)', 'Featured (large, at the top)')}</span></label>
       </div>
-      <p class="ad-xs ad-muted">${L('Hướng dẫn cài đặt, hỏi đáp, cảnh báo rủi ro: sửa sau trong trang “Sửa chi tiết” (có sẵn mẫu 6 bước cài đặt MT5).', 'Install steps, FAQ and the risk note: edit later in “Full editor” (a 6-step MT5 install template is filled in).')}</p>
+      <p class="ad-xs ad-muted">${L('Hướng dẫn cài đặt, hỏi đáp, cảnh báo rủi ro: sửa sau trong trang “Sửa chi tiết” (có sẵn mẫu 6 bước cài đặt).', 'Install steps, FAQ and the risk note: edit later in “Full editor” (a 6-step install template is filled in).')}</p>
     </details>
+    ${progHtml}
     <p class="ad-err" role="alert" data-msg></p>
     <div class="ad-row"><button type="submit" class="ad-btn ad-ind-save">${icon('check')}${L('Lưu chỉ báo', 'Save indicator')}</button></div>
   </form>
 </section>
-<section class="ad-card" aria-labelledby="ind-list-t"><header class="ad-card-h"><div><h2 class="ad-card-t" id="ind-list-t">${L('Danh sách chỉ báo', 'Indicators')}</h2><p class="ad-card-s" data-sum></p></div></header><div class="ad-card-b" data-list aria-live="polite">${L('Đang tải…', 'Loading…')}</div></section>`;
+<section class="ad-card" aria-labelledby="ind-list-t"><header class="ad-card-h"><div><h2 class="ad-card-t" id="ind-list-t">${L('Danh sách chỉ báo', 'Indicators')}</h2><p class="ad-card-s" data-sum></p></div><div data-tabs></div></header><div class="ad-card-b" data-list aria-live="polite">${L('Đang tải…', 'Loading…')}</div></section>`;
 
   const form = $('[data-add]', el);
-  const getYt = wireYt(form.youtube_url, $('[data-yt]', form));
-  const drop = wireDrop($('[data-drop]', form), $('[data-file]', form), $('[data-files]', form));
+  const blocks = ['MT5', 'MT4'].map((pf) => wireBlock(form, pf));
   const msg = $('[data-msg]', form);
   const list = $('[data-list]', el);
+  const tabsBox = $('[data-tabs]', el);
   let items = [];
 
   form.addEventListener('submit', async (e) => {
@@ -159,17 +178,21 @@ export async function indicators(ctx) {
     msg.textContent = '';
     const name = form.name.value.trim();
     if (!name) { msg.textContent = L('Nhập tên chỉ báo.', 'Enter the indicator name.'); form.name.focus(); return; }
-    const yt = getYt();
-    if (yt === null) { msg.textContent = L('Link YouTube chưa đúng.', 'The YouTube link is not valid.'); form.youtube_url.focus(); return; }
-    const problem = drop.problem();
-    if (problem) { msg.textContent = problem; return; }
+    for (const b of blocks) {
+      if (b.yt() === null) { msg.textContent = L(`Link YouTube ${b.pf} chưa đúng.`, `The ${b.pf} YouTube link is not valid.`); return; }
+      if (b.drop.problem()) { msg.textContent = b.drop.problem(); return; }
+    }
     const fd = new FormData();
     fd.set('name', name);
-    if (yt) fd.set('youtube_url', yt);
-    const files = drop.get();
-    files.forEach((f) => fd.append('file', f, f.name));
+    const files = [];
+    for (const b of blocks) {
+      const k = b.pf.toLowerCase();
+      if (b.yt()) fd.set(`youtube_url_${k}`, b.yt());
+      const f = b.drop.get();
+      if (f) { fd.set(`file_${k}`, f, f.name); files.push(f); }
+      if (b.version()) fd.set(`version_${k}`, b.version());
+    }
     const v = (n) => (form[n] ? form[n].value.trim() : '');
-    if (v('version')) fd.set('version', v('version'));
     const extra = {
       name_en: v('name_en'), author: v('author'), symbol: v('symbol'), tags: v('tags'), visibility: form.visibility.value, cover_url: v('cover_url'),
       featured: form.featured.checked, content_vi: template('vi', v('summary_vi'), files), content_en: template('en', v('summary_en'), files),
@@ -182,10 +205,17 @@ export async function indicators(ctx) {
     if (!ctx.alive()) return;
     if (!r.ok) { msg.textContent = errMsg(r); return; }
     toast(L('Đã thêm chỉ báo. Thành viên đã thấy trên trang Chỉ báo.', 'Indicator added. Members can see it now.'));
-    form.reset(); drop.clear(); $('[data-yt]', form).innerHTML = '';
+    form.reset(); blocks.forEach((b) => { b.drop.clear(); $('[data-yt]', b.el).innerHTML = ''; });
     await load();
   });
 
+  const has = (i, pf) => (i.platforms || []).includes(pf);
+  function paintList() {
+    const shown = items.filter((i) => !tab || has(i, tab));
+    const tb = (v, l) => `<button type="button" class="ad-tab" role="tab" data-ptab="${v}" aria-selected="${tab === v}">${l} <span class="cnt">${items.filter((i) => !v || has(i, v)).length}</span></button>`;
+    tabsBox.innerHTML = `<div class="ad-tabs" role="tablist">${tb('', L('Tất cả', 'All'))}${tb('MT5', 'MT5')}${tb('MT4', 'MT4')}</div>`;
+    list.innerHTML = shown.length ? `<ul class="ad-ind-list">${shown.map(row).join('')}</ul>` : `<p class="ad-muted">${tab ? L(`Chưa có chỉ báo ${tab}. Bấm “Sửa” ở một chỉ báo để thêm file ${tab}, hoặc thêm chỉ báo mới ở trên.`, `No ${tab} indicators yet. Use “Edit” on an indicator to add a ${tab} file, or add a new one above.`) : L('Chưa có chỉ báo. Dùng ô “Thêm chỉ báo” ở trên.', 'No indicators yet. Use “Add an indicator” above.')}</p>`;
+  }
   async function load() {
     const r = await api.get(EP);
     if (!ctx.alive()) return;
@@ -193,21 +223,26 @@ export async function indicators(ctx) {
     items = r.data.items;
     const total = items.reduce((a, i) => a + (i.downloads || 0), 0);
     $('[data-sum]', el).textContent = L(`${items.length} chỉ báo · ${num(total)} lượt tải`, `${items.length} indicators · ${num(total)} downloads`);
-    list.innerHTML = items.length ? `<ul class="ad-ind-list">${items.map(row).join('')}</ul>` : `<p class="ad-muted">${L('Chưa có chỉ báo. Dùng ô “Thêm chỉ báo” ở trên.', 'No indicators yet. Use “Add an indicator” above.')}</p>`;
+    paintList();
   }
+  tabsBox.addEventListener('click', (e) => { const b = e.target.closest('[data-ptab]'); if (b) { tab = b.dataset.ptab; paintList(); } });
   const row = (i) => {
-    const fl = Object.entries(i.files_by_platform || {});
-    const thumb = i.cover_url || (i.youtube_id ? `https://i.ytimg.com/vi/${i.youtube_id}/mqdefault.jpg` : '');
+    const vids = i.videos || {};
+    const thumbId = (tab && vids[tab]) || vids.MT5 || vids.MT4 || i.youtube_id;
+    const thumb = i.cover_url || (thumbId ? `https://i.ytimg.com/vi/${thumbId}/mqdefault.jpg` : '');
+    const pfLine = (pf) => {
+      const f = (i.files_by_platform || {})[pf]; const yt = (i.variants || {})[pf]?.youtube_id;
+      return `<p class="ad-xs ad-ind-pfline"><span class="ad-ind-pf">${pf}</span>${f ? `v${esc(f.version)} · ${kb(f.size)}` : `<b class="ad-ind-warn">${L('chưa có file', 'no file')}</b>`} · ${yt ? `${icon('play')} ${esc(yt)}` : vids[pf] ? `${icon('play')} ${esc(vids[pf])} <span class="ad-muted">(${L('video chung', 'shared video')})</span>` : L('chưa có video', 'no video')}</p>`;
+    };
     return `<li class="ad-ind-row" data-id="${i.id}">
       <span class="ad-ind-thumb">${thumb ? `<img src="${esc(thumb)}" alt="" loading="lazy" width="120" height="68">` : icon('chart')}</span>
       <div class="ad-ind-main">
         <a class="ad-ind-name" href="${adminHref('/admin/indicators/' + i.id)}" data-nav>${esc(i.name)}</a>
-        <p class="ad-xs ad-muted">${(i.platforms || []).map((p) => `<span class="ad-tag">${esc(p)}</span>`).join(' ')} ${fl.length ? fl.map(([p, f]) => `${p} v${esc(f.version)} · ${kb(f.size)}`).join(' · ') : `<b class="ad-ind-warn">${L('Chưa có file', 'No file yet')}</b>`} · ${i.youtube_id ? `${icon('play')} ${esc(i.youtube_id)}` : L('chưa có video', 'no video')}</p>
+        ${(tab ? [tab] : ['MT5', 'MT4']).map(pfLine).join('')}
         <p class="ad-xs ad-muted">${icon('download')} ${num(i.downloads)} ${L('lượt tải', 'downloads')} · ${num(i.downloads_7d)} ${L('trong 7 ngày', 'in 7 days')}${i.featured ? ' · ★ ' + L('Nổi bật', 'Featured') : ''}</p>
       </div>
       <div class="ad-ind-acts">${badge(i.visibility, VIS[i.visibility], VIS_TONE[i.visibility])}
-        <button type="button" class="ad-btn-2 is-sm" data-act="edit">${icon('pencil')}${L('Sửa', 'Edit')}</button>
-        <button type="button" class="ad-btn-2 is-sm" data-act="file">${icon('upload')}${fl.length ? L('Thay file', 'Replace file') : L('Tải file', 'Upload file')}</button>
+        <button type="button" class="ad-btn-2 is-sm" data-act="edit">${icon('pencil')}${L('Sửa (tên, MT5, MT4)', 'Edit (name, MT5, MT4)')}</button>
         <a class="ad-btn-2 is-sm" href="${adminHref('/admin/indicators/' + i.id)}" data-nav>${icon('doc')}${L('Sửa chi tiết', 'Full editor')}</a>
         <button type="button" class="ad-btn-2 is-sm" data-act="toggle">${i.visibility === 'hidden' ? icon('eye') + L('Hiện', 'Show') : icon('lock') + L('Ẩn', 'Hide')}</button>
         <button type="button" class="ad-btn-2 is-sm ad-ind-del" data-act="delete" aria-label="${L('Xoá', 'Delete')} ${esc(i.name)}">${icon('trash')}</button>
@@ -220,8 +255,7 @@ export async function indicators(ctx) {
     const b = e.target.closest('[data-act]'); if (!b) return;
     const item = items.find((x) => x.id === Number(b.closest('[data-id]').dataset.id)); if (!item) return;
     const act = b.dataset.act;
-    if (act === 'edit') { if (await quickEdit(ctx, item) && ctx.alive()) await load(); }
-    else if (act === 'file') { if (await fileDialog(ctx, item) && ctx.alive()) await load(); }
+    if (act === 'edit') { if (await quickEdit(ctx, item, tab) && ctx.alive()) await load(); }
     else if (act === 'toggle') {
       b.disabled = true;
       const r = await api.put(`${EP}/${item.id}`, { visibility: item.visibility === 'hidden' ? 'all' : 'hidden' });
@@ -240,6 +274,60 @@ export async function indicators(ctx) {
   });
   await load();
 }
+
+/** Save the MT5 / MT4 blocks of an existing item: links first (one PUT), then each new file (its own upload). */
+async function saveBlocks(id, blocks, extra, root) {
+  for (const b of blocks) {
+    if (b.yt() === null) return { ok: false, message: L(`Link YouTube ${b.pf} chưa đúng.`, `The ${b.pf} YouTube link is not valid.`) };
+    if (b.drop.problem()) return { ok: false, message: b.drop.problem() };
+  }
+  const variants = Object.fromEntries(blocks.map((b) => [b.pf, { youtube_url: b.yt() || '' }]));
+  const r = await api.put(`${EP}/${id}`, { ...extra, variants });
+  if (!r.ok) return { ok: false, message: errMsg(r) };
+  let last = r;
+  for (const b of blocks) {
+    const f = b.drop.get(); if (!f) continue;
+    const fd = new FormData();
+    fd.set('platform', b.pf);
+    fd.set('file', f, f.name);
+    if (b.version()) fd.set('version', b.version());
+    setProg(root, 0);
+    last = await upload(`${EP}/${id}/file`, fd, (p) => setProg(root, p));
+    setProg(root, null);
+    if (!last.ok) return { ok: false, message: `${b.pf}: ${errMsg(last)}` };
+  }
+  return { ok: true, data: last.data };
+}
+
+/** Inline "Sửa": the name and the two platform blocks (link + file + version), each editable on its own. */
+async function quickEdit(ctx, item, focus = '') {
+  const d = openDialog({
+    title: L('Sửa chỉ báo', 'Edit indicator'), size: 'lg',
+    body: `<form class="ad-form" data-q novalidate>
+      ${field(L('Tên chỉ báo', 'Indicator name') + ' *', `<input class="ad-input" name="name" maxlength="200" required value="${esc(item.name)}">`)}
+      ${field(L('Tên tiếng Anh', 'English name'), `<input class="ad-input" name="name_en" maxlength="200" value="${esc(item.name_en)}">`)}
+      <div class="ad-ind-blocks">${(focus === 'MT4' ? ['MT4', 'MT5'] : ['MT5', 'MT4']).map((pf) => blockHtml(pf, item)).join('')}</div>
+      ${progHtml}
+      <p class="ad-err" role="alert" data-msg></p>
+      <div class="ad-row"><button type="submit" class="ad-btn">${icon('check')}${L('Lưu', 'Save')}</button></div></form>`,
+  });
+  ctx.onCleanup(() => d.close(false));
+  const f = $('[data-q]', d.body);
+  const blocks = ['MT5', 'MT4'].map((pf) => wireBlock(f, pf));
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const m = $('[data-msg]', f); m.textContent = '';
+    if (!f.name.value.trim()) { m.textContent = L('Nhập tên chỉ báo.', 'Enter the name.'); return; }
+    const btn = $('button[type=submit]', f); btn.disabled = true;
+    const r = await saveBlocks(item.id, blocks, { name: f.name.value.trim(), name_en: f.name_en.value.trim() }, f);
+    btn.disabled = false;
+    if (!r.ok) { m.textContent = r.message; return; }
+    toast(L('Đã lưu', 'Saved'));
+    d.close(true);
+  });
+  return d.result;
+}
+
 
 /** Default texts for a new item: a 6-step MT5/MT4 install guide, FAQ and risk note the admin can edit later. */
 function template(lang, summary, files) {
@@ -281,43 +369,15 @@ function template(lang, summary, files) {
   };
 }
 
-/** Inline "Sửa": name + YouTube link (+ English name), the two things the owner changes most. */
-async function quickEdit(ctx, item) {
-  const d = openDialog({
-    title: L('Sửa chỉ báo', 'Edit indicator'), size: 'md',
-    body: `<form class="ad-form" data-q novalidate>
-      ${field(L('Tên chỉ báo', 'Indicator name') + ' *', `<input class="ad-input" name="name" maxlength="200" required value="${esc(item.name)}">`)}
-      ${field(L('Link video YouTube', 'YouTube link'), `<input class="ad-input" name="youtube_url" value="${item.youtube_id ? 'https://youtu.be/' + esc(item.youtube_id) : ''}" placeholder="https://youtu.be/…">`)}<div data-yt></div>
-      ${field(L('Tên tiếng Anh', 'English name'), `<input class="ad-input" name="name_en" maxlength="200" value="${esc(item.name_en)}">`)}
-      <p class="ad-err" role="alert" data-msg></p>
-      <div class="ad-row"><button type="submit" class="ad-btn">${L('Lưu', 'Save')}</button></div></form>`,
-  });
-  ctx.onCleanup(() => d.close(false));
-  const f = $('[data-q]', d.body);
-  const getYt = wireYt(f.youtube_url, $('[data-yt]', d.body));
-  f.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const yt = getYt();
-    if (!f.name.value.trim()) { $('[data-msg]', f).textContent = L('Nhập tên chỉ báo.', 'Enter the name.'); return; }
-    if (yt === null) { $('[data-msg]', f).textContent = L('Link YouTube chưa đúng.', 'The YouTube link is not valid.'); return; }
-    const r = await api.put(`${EP}/${item.id}`, { name: f.name.value.trim(), name_en: f.name_en.value.trim(), youtube_url: yt });
-    if (!r.ok) { $('[data-msg]', f).textContent = errMsg(r); return; }
-    toast(L('Đã lưu', 'Saved'));
-    d.close(true);
-  });
-  return d.result;
-}
-
 /** "Thay file": a new version for one platform (older versions are kept for admins). */
-async function fileDialog(ctx, item) {
-  const cur = item.files_by_platform || {};
+async function fileDialog(ctx, item, pf = 'MT5') {
+  const cur = (item.files_by_platform || {})[pf];
   const d = openDialog({
-    title: Object.keys(cur).length ? L('Thay file (phiên bản mới)', 'Replace the file (new version)') : L('Tải file chỉ báo', 'Upload the indicator file'), size: 'md',
-    desc: Object.entries(cur).map(([p, f]) => `${p}: v${esc(f.version)} · ${esc(f.name)}`).join('<br>') || '',
+    title: cur ? L(`Thay file ${pf} (phiên bản mới)`, `Replace the ${pf} file (new version)`) : L(`Tải file ${pf}`, `Upload the ${pf} file`), size: 'md',
+    desc: cur ? `${pf}: v${esc(cur.version)} · ${esc(cur.name)}` : '',
     body: `<form class="ad-form" data-f novalidate>
-      ${dropHtml('ind-rep', false)}
+      ${dropHtml('ind-rep', pf)}${progHtml}
       ${field(L('Phiên bản mới', 'New version'), '<input class="ad-input" name="version" maxlength="20">', L('Để trống = tự tăng (VD 3.42 → 3.43)', 'Empty = bump automatically (e.g. 3.42 → 3.43)'))}
-      ${field(L('Nền tảng cho file .zip', 'Platform for a .zip'), '<select class="ad-input" name="platform"><option value="">—</option><option>MT5</option><option>MT4</option></select>')}
       ${field(L('Ghi chú thay đổi (VI)', 'Changelog (VI)'), '<input class="ad-input" name="notes" maxlength="2000" placeholder="Bản nâng cấp…">')}
       ${field(L('Ghi chú thay đổi (EN)', 'Changelog (EN)'), '<input class="ad-input" name="notes_en" maxlength="2000">')}
       <p class="ad-err" role="alert" data-msg></p>
@@ -325,16 +385,17 @@ async function fileDialog(ctx, item) {
   });
   ctx.onCleanup(() => d.close(false));
   const f = $('[data-f]', d.body);
-  const drop = wireDrop($('[data-drop]', f), $('[data-file]', f), $('[data-files]', f), { multiple: false });
+  const drop = wireDrop($('[data-drop]', f), $('[data-file]', f), $('[data-files]', f), pf);
   f.addEventListener('submit', async (e) => {
     e.preventDefault();
     const m = $('[data-msg]', f);
-    const file = drop.get()[0];
+    const file = drop.get();
     if (!file) { m.textContent = L('Chọn file.', 'Choose a file.'); return; }
     if (drop.problem()) { m.textContent = drop.problem(); return; }
     const fd = new FormData();
     fd.set('file', file, file.name);
-    for (const k of ['version', 'platform', 'notes', 'notes_en']) if (f[k].value.trim()) fd.set(k, f[k].value.trim());
+    fd.set('platform', pf);
+    for (const k of ['version', 'notes', 'notes_en']) if (f[k].value.trim()) fd.set(k, f[k].value.trim());
     const btn = $('button[type=submit]', f); btn.disabled = true;
     const r = await upload(`${EP}/${item.id}/file`, fd, (p) => setProg(f, p));
     btn.disabled = false; setProg(f, null);
@@ -427,7 +488,7 @@ export async function indicatorEdit(ctx) {
     <div class="ad-ind-grid">
       ${field(L('Tên chỉ báo', 'Name') + ' *', `<input class="ad-input" name="name" maxlength="200" required value="${esc(it.name)}">`)}
       ${field(L('Tên tiếng Anh', 'English name'), `<input class="ad-input" name="name_en" maxlength="200" value="${esc(it.name_en)}">`)}
-      <div>${field(L('Link video YouTube', 'YouTube link'), `<input class="ad-input" name="youtube_url" value="${it.youtube_id ? 'https://youtu.be/' + esc(it.youtube_id) : ''}">`)}<div data-yt></div></div>
+      <div>${field(L('Video chung (dự phòng khi MT4 / MT5 chưa có video riêng)', 'Shared video (fallback when MT4 / MT5 has none)'), `<input class="ad-input" name="youtube_url" value="${it.youtube_id ? 'https://youtu.be/' + esc(it.youtube_id) : ''}">`)}<div data-yt></div></div>
       <div>${field(L('Ảnh bìa', 'Cover image'), `<div class="ad-row nw"><input class="ad-input" name="cover_url" value="${esc(it.cover_url)}" placeholder="${L('Trống = ảnh video YouTube', 'Empty = YouTube thumbnail')}"><button type="button" class="ad-btn-2 is-sm" data-cover>${icon('photo')}${L('Tải ảnh', 'Upload')}</button></div>`)}</div>
       ${field(L('Tác giả', 'Author'), `<input class="ad-input" name="author" maxlength="120" value="${esc(it.author)}">`)}
       ${field(L('Tên ngắn (nội bộ)', 'Short name (internal)'), `<input class="ad-input" name="short_name" maxlength="200" value="${esc(it.short_name)}">`)}
@@ -439,6 +500,9 @@ export async function indicatorEdit(ctx) {
       ${field(L('Thứ tự (nhỏ đứng trước)', 'Order (lowest first)'), `<input class="ad-input" type="number" min="0" max="9999" name="sort_order" value="${it.sort_order ?? 0}">`)}
       <label class="ad-field ad-ind-check"><input type="checkbox" name="featured"${it.featured ? ' checked' : ''}> <span>${L('Nổi bật (hiện lớn đầu trang)', 'Featured (large, at the top)')}</span></label>
     </div>
+    <h2 class="ad-card-t">${L('Theo nền tảng: MT5 và MT4', 'Per platform: MT5 and MT4')}</h2>
+    <p class="ad-xs ad-muted">${L('Trang Chỉ báo MT5 dùng video và lưu ý của khối MT5, trang MT4 dùng khối MT4. File của từng nền tảng: khung “File & phiên bản” bên cạnh.', 'The MT5 page uses the MT5 block, the MT4 page the MT4 block. Files per platform: the “Files & versions” panel.')}</p>
+    <div class="ad-ind-blocks">${['MT5', 'MT4'].map((pf) => { const v = it.variants?.[pf] || {}; const k = pf.toLowerCase(); return `<fieldset class="ad-ind-block" data-vblock="${pf}"><legend><span class="ad-ind-pf">${pf}</span>${pf === 'MT5' ? 'MetaTrader 5' : 'MetaTrader 4'}</legend>${field(L(`Link YouTube hướng dẫn ${pf}`, `${pf} YouTube guide`), `<input class="ad-input" name="vyt_${k}" value="${v.youtube_id ? 'https://youtu.be/' + esc(v.youtube_id) : ''}" placeholder="https://youtu.be/…">`)}<div data-vyt></div>${field(L(`Lưu ý riêng cho ${pf} (VI, không bắt buộc)`, `${pf} notes (VI, optional)`), `<textarea class="ad-textarea" name="vnotes_${k}" rows="2" maxlength="4000">${esc(v.notes || '')}</textarea>`)}${field(L(`Lưu ý riêng cho ${pf} (EN)`, `${pf} notes (EN)`), `<textarea class="ad-textarea" name="vnotes_en_${k}" rows="2" maxlength="4000">${esc(v.notes_en || '')}</textarea>`)}</fieldset>`; }).join('')}</div>
     <h2 class="ad-card-t">${L('Nội dung trang', 'Page content')}</h2>
     <div class="ad-tabs" role="tablist"><button type="button" class="ad-tab" role="tab" aria-selected="true" data-lt="vi">Tiếng Việt</button><button type="button" class="ad-tab" role="tab" aria-selected="false" data-lt="en">English</button></div>
     ${langPanel('vi', it.content?.vi)}${langPanel('en', it.content?.en)}
@@ -452,6 +516,7 @@ export async function indicatorEdit(ctx) {
 </div>`;
   const f = $('[data-ed]', el);
   const getYt = wireYt(f.youtube_url, $('[data-yt]', f));
+  const vYt = Object.fromEntries(['MT5', 'MT4'].map((pf) => { const b = $(`[data-vblock="${pf}"]`, f); return [pf, wireYt($(`[name=vyt_${pf.toLowerCase()}]`, b), $('[data-vyt]', b))]; }));
   wireMd(f);
   f.addEventListener('click', async (e) => {
     const t = e.target;
@@ -472,7 +537,10 @@ export async function indicatorEdit(ctx) {
     const m = $('[data-msg]', f); m.textContent = '';
     const yt = getYt();
     if (yt === null) { m.textContent = L('Link YouTube chưa đúng.', 'The YouTube link is not valid.'); return; }
+    for (const pf of ['MT5', 'MT4']) if (vYt[pf]() === null) { m.textContent = L(`Link YouTube ${pf} chưa đúng.`, `The ${pf} YouTube link is not valid.`); return; }
+    const variants = Object.fromEntries(['MT5', 'MT4'].map((pf) => { const k = pf.toLowerCase(); return [pf, { youtube_url: vYt[pf]() || '', notes: f[`vnotes_${k}`].value.trim(), notes_en: f[`vnotes_en_${k}`].value.trim() }]; }));
     const body = {
+      variants,
       name: f.name.value.trim(), name_en: f.name_en.value.trim(), youtube_url: yt, cover_url: f.cover_url.value.trim(), author: f.author.value.trim(),
       short_name: f.short_name.value.trim(), platform: f.platform.value, symbol: f.symbol.value.trim(), tags: f.tags.value, slug: f.slug.value.trim(),
       visibility: f.visibility.value, sort_order: Number(f.sort_order.value || 0), featured: f.featured.checked,
@@ -493,7 +561,7 @@ export async function indicatorEdit(ctx) {
   const statsCard = $('[data-stats-card]', el);
   function paintFiles() {
     const cur = it.files_by_platform || {};
-    filesCard.innerHTML = `<div class="ad-row sb"><h2 class="ad-card-t">${L('File & phiên bản', 'Files & versions')}</h2><button type="button" class="ad-btn-2 is-sm" data-up-file>${icon('upload')}${Object.keys(cur).length ? L('Thay file', 'Replace') : L('Tải file', 'Upload')}</button></div>
+    filesCard.innerHTML = `<div class="ad-row sb"><h2 class="ad-card-t">${L('File & phiên bản', 'Files & versions')}</h2><span class="ad-row nw">${['MT5', 'MT4'].map((pf) => `<button type="button" class="ad-btn-2 is-sm" data-up-file="${pf}">${icon('upload')}${pf}: ${cur[pf] ? L('Thay file', 'Replace') : L('Tải file', 'Upload')}</button>`).join('')}</span></div>
       ${(it.files || []).length ? `<ul class="ad-ind-vers">${it.files.map((v) => `<li class="${v.is_current ? 'is-cur' : ''}">
         <div class="ad-row sb nw"><b>${esc(v.platform)} v${esc(v.version)}</b>${v.is_current ? badge('active', L('Hiện tại', 'Current'), 'success') : `<button type="button" class="ad-link ad-xs" data-cur="${v.id}">${L('Dùng lại bản này', 'Make current')}</button>`}</div>
         <p class="ad-xs ad-muted">${esc(v.name)} · ${kb(v.size)} · ${dateTime(v.updated_at)} · ${num(v.downloads)} ${L('lượt', 'dl')}</p>
@@ -513,7 +581,8 @@ export async function indicatorEdit(ctx) {
   }
   async function reload() { const x = await api.get(`${EP}/${id}`); if (x.ok && ctx.alive()) { it = x.data; paintFiles(); paintStats(); } }
   filesCard.addEventListener('click', async (e) => {
-    if (e.target.closest('[data-up-file]')) { if (await fileDialog(ctx, it)) await reload(); return; }
+    const uf = e.target.closest('[data-up-file]');
+    if (uf) { if (await fileDialog(ctx, it, uf.dataset.upFile)) await reload(); return; }
     const sn = e.target.closest('[data-save-note]');
     if (sn) { const v = $(`[data-note="${sn.dataset.saveNote}"]`, filesCard).value; const x = await api.put(`${EP}/${id}/files/${sn.dataset.saveNote}`, { notes: v }); if (x.ok) { toast(L('Đã lưu ghi chú', 'Note saved')); it = x.data; paintFiles(); } else toastErr(x); return; }
     const cu = e.target.closest('[data-cur]');

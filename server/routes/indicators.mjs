@@ -133,6 +133,7 @@ export function registerIndicatorRoutes(route, app) {
     symbol TEXT NOT NULL DEFAULT '',
     tags TEXT NOT NULL DEFAULT '[]',
     youtube_id TEXT NOT NULL DEFAULT '',
+    variants TEXT NOT NULL DEFAULT '{}',
     cover_url TEXT NOT NULL DEFAULT '',
     content_vi TEXT NOT NULL DEFAULT '{}',
     content_en TEXT NOT NULL DEFAULT '{}',
@@ -182,6 +183,8 @@ export function registerIndicatorRoutes(route, app) {
   /** Current file per platform: { MT5?, MT4? } */
   const currents = (id) => Object.fromEntries(P('SELECT * FROM indicator_files WHERE indicator_id = ? AND is_current = 1').all(id).map((f) => [f.platform, f]));
   const primary = (cur) => cur.MT5 || cur.MT4 || null;
+  /** Per-platform block of an item: { MT5: { youtube_id, notes, notes_en }, MT4: {…} } (always both keys). */
+  const variantsShape = (r) => { const v = json(r.variants, {}); return Object.fromEntries(FILE_PLATFORMS.map((p) => [p, { youtube_id: v[p]?.youtube_id || '', notes: v[p]?.notes || '', notes_en: v[p]?.notes_en || '' }])); };
   const files = (id) => P('SELECT * FROM indicator_files WHERE indicator_id = ? ORDER BY id DESC').all(id);
   const partner = (u) => Boolean(u && app.botEa?.eligibility(u.id).eligible);
 
@@ -202,6 +205,7 @@ export function registerIndicatorRoutes(route, app) {
     return {
       id: r.id, slug: r.slug, name: r.name, name_en: r.name_en, author: r.author, platform: r.platform, platforms, symbol: r.symbol,
       tags: json(r.tags, []), youtube_id: r.youtube_id, cover_url: r.cover_url, featured: Boolean(r.featured),
+      variants: variantsShape(r), videos: Object.fromEntries(FILE_PLATFORMS.map((p) => [p, json(r.variants, {})[p]?.youtube_id || r.youtube_id || ''])),
       visibility: r.visibility, partners_only: r.visibility === 'partners', downloads: r.downloads,
       is_new: Boolean(fresh && app.now() - fresh < NEW_MS),
       version: f?.version || '', file: fileShape(f, admin), files_by_platform: Object.fromEntries(platforms.filter((p) => cur[p]).map((p) => [p, fileShape(cur[p], admin)])), changelog,
@@ -227,9 +231,10 @@ export function registerIndicatorRoutes(route, app) {
       tx(db, () => {
         const t = app.now();
         if (!item) {
-          const id = Number(P(`INSERT INTO indicators (slug, name, name_en, short_name, author, platform, symbol, tags, youtube_id, content_vi, content_en,
-            sort_order, featured, visibility, published_at, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`)
-            .run(s.slug, s.name, s.name_en, s.short_name, s.author, s.platform, s.symbol, JSON.stringify(s.tags), s.youtube_id,
+          const id = Number(P(`INSERT INTO indicators (slug, name, name_en, short_name, author, platform, symbol, tags, youtube_id, variants, content_vi, content_en,
+            sort_order, featured, visibility, published_at, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`)
+            .run(s.slug, s.name, s.name_en, s.short_name, s.author, s.platform, s.symbol, JSON.stringify(s.tags), '',
+              JSON.stringify({ [s.platform]: { youtube_id: s.youtube_id, notes: '', notes_en: '' } }),
               JSON.stringify(s.content_vi), JSON.stringify(s.content_en), s.sort_order, s.featured ? 1 : 0, s.visibility, t, t, t).lastInsertRowid);
           item = find(id);
         }
@@ -344,17 +349,36 @@ export function registerIndicatorRoutes(route, app) {
     const rawTags = 'tags' in input ? input.tags : json(prev?.tags, []);
     const tags = (Array.isArray(rawTags) ? rawTags : String(rawTags || '').split(',')).map((t) => str(t).slice(0, 40)).filter(Boolean).slice(0, 8);
     const featured = 'featured' in input ? input.featured === true || input.featured === 1 || input.featured === 'true' : Boolean(prev?.featured);
+    // per-platform blocks: { variants: { MT4: { youtube_url, notes, notes_en } } } or youtube_url_mt4 / youtube_url_mt5;
+    // a platform that is not sent keeps its stored values (editing MT4 never touches MT5)
+    const variants = json(prev?.variants, {});
+    const vin = input.variants && typeof input.variants === 'object' && !Array.isArray(input.variants) ? input.variants : {};
+    for (const pf of FILE_PLATFORMS) {
+      const k = pf.toLowerCase();
+      const given = { ...(vin[pf] && typeof vin[pf] === 'object' ? vin[pf] : {}) };
+      if (`youtube_url_${k}` in input) given.youtube_url = input[`youtube_url_${k}`];
+      if (`notes_${k}` in input) given.notes = input[`notes_${k}`];
+      if (!Object.keys(given).length) continue;
+      const cur = { youtube_id: '', notes: '', notes_en: '', ...(variants[pf] || {}) };
+      if ('youtube_url' in given || 'youtube_id' in given) {
+        const id = youtubeId('youtube_url' in given ? given.youtube_url : given.youtube_id);
+        if (id === null) errors[`youtube_url_${k}`] = ['invalid']; else cur.youtube_id = id;
+      }
+      if ('notes' in given) cur.notes = str(given.notes).slice(0, 4000);
+      if ('notes_en' in given) cur.notes_en = str(given.notes_en).slice(0, 4000);
+      variants[pf] = cur;
+    }
     const contentVi = 'content_vi' in input ? cleanContent(input.content_vi, errors, 'content_vi') : json(prev?.content_vi, {});
     const contentEn = 'content_en' in input ? cleanContent(input.content_en, errors, 'content_en') : json(prev?.content_en, {});
     assertValid(errors);
     return {
       slug, name, name_en: nameEn, short_name: str(pick('short_name')).slice(0, 200), author: str(pick('author')).slice(0, 120),
       platform, symbol: str(pick('symbol')).toUpperCase().replace(/[^A-Z0-9._-]/g, '').slice(0, 20), tags: JSON.stringify(tags),
-      youtube_id: yt || '', cover_url: cover || '', content_vi: JSON.stringify(contentVi), content_en: JSON.stringify(contentEn),
+      youtube_id: yt || '', variants: JSON.stringify(variants), cover_url: cover || '', content_vi: JSON.stringify(contentVi), content_en: JSON.stringify(contentEn),
       sort_order: sortOrder, featured: featured ? 1 : 0, visibility,
     };
   }
-  const COLS = ['slug', 'name', 'name_en', 'short_name', 'author', 'platform', 'symbol', 'tags', 'youtube_id', 'cover_url', 'content_vi', 'content_en', 'sort_order', 'featured', 'visibility'];
+  const COLS = ['slug', 'name', 'name_en', 'short_name', 'author', 'platform', 'symbol', 'tags', 'youtube_id', 'variants', 'cover_url', 'content_vi', 'content_en', 'sort_order', 'featured', 'visibility'];
 
   function stats(id) {
     const since = app.now() - 30 * DAY;
@@ -387,7 +411,9 @@ export function registerIndicatorRoutes(route, app) {
   /** Validate an uploaded part and work out its platform, version and notes (nothing is written yet). */
   function planFile(itemId, itemPlatform, part, form = {}, taken = new Set()) {
     const ext = checkIndicatorFile(part.filename, part.data);
-    const platform = filePlatform(ext, form.platform, itemPlatform);
+    const asked = String(form.platform || '').toUpperCase();
+    const platform = filePlatform(ext, asked, itemPlatform);
+    if (FILE_PLATFORMS.includes(asked) && asked !== platform) throw new HttpError(422, 'validation_failed', { errors: { file: ['platform_mismatch'] } });
     const prev = itemId ? current(itemId, platform) : null;
     const version = str(form.version) || (prev ? bumpVersion(prev.version) : '1.0');
     if (!VERSION_RE.test(version)) throw new HttpError(422, 'validation_failed', { errors: { version: ['invalid'] } });
@@ -432,7 +458,11 @@ export function registerIndicatorRoutes(route, app) {
       input = await body(ctx, 256 * 1024);
     }
     const taken = new Set();
-    const plans = parts.map((part) => planFile(null, str(input.platform).toUpperCase() || 'MT5', part, { version: input.version }, taken));
+    const plans = parts.map((part) => {
+      const pf = /_mt([45])$/.exec(part.field)?.[1];
+      const k = pf ? `mt${pf}` : '';
+      return planFile(null, str(input.platform).toUpperCase() || 'MT5', part, { platform: pf ? `MT${pf}` : '', version: (k && input[`version_${k}`]) || input.version }, taken);
+    });
     const declared = str(input.platform).toUpperCase();
     const auto = plans.length === 2 ? 'BOTH' : plans[0]?.platform || 'MT5';
     const v = fields({ visibility: 'all', ...input, platform: PLATFORMS.includes(declared) && !plans.length ? declared : auto });

@@ -230,7 +230,8 @@ test('seed: registers the owner file once, only when the bytes match', async (co
   const pub = await t.client().get('/api/public/indicators');
   const item = pub.body.data.items[0];
   assert.equal(item.name, 'Supply Demand XAUUSD: Chỉ Báo Tự Vẽ Vùng Cung Cầu Đa Khung');
-  assert.equal(item.youtube_id, 'elxqRZanh4I');
+  assert.equal(item.videos.MT5, 'elxqRZanh4I', 'the owner video sits in the MT5 block');
+  assert.equal(item.variants.MT5.youtube_id, 'elxqRZanh4I');
   assert.equal(item.version, '3.42');
   assert.equal(item.file.name, 'Supper_Supplydemand_Nam_Anh_Investor.ex5');
   assert.equal(item.changelog[0].notes, 'Bản nâng cấp');
@@ -289,4 +290,56 @@ test('admin quick form: create with name + YouTube link + file in one request, t
   assert.match((await member.get(l4.body.data.url)).headers.get('content-disposition'), /Quick.ex4/);
   const l5 = await member.post(`${USER}/${item.id}/download`, { platform: 'MT5' });
   assert.equal(l5.body.data.sha256, sha(EX5));
+  assert.equal(sha(Buffer.from(await (await fetch(t.base + l4.body.data.url)).arrayBuffer())), sha(EX4), 'the MT4 link serves the .ex4');
+
+  // per-platform videos: MT4 gets its own guide, MT5 keeps the shared one; editing MT4 leaves MT5 alone
+  const v4 = await admin.req('PUT', `${ADMIN}/${item.id}`, { json: { variants: { MT4: { youtube_url: 'https://youtu.be/KNOyneeaOdc', notes: 'Bản MT4' } } } });
+  assert.equal(v4.status, 200, v4.text);
+  assert.equal(v4.body.data.videos.MT4, 'KNOyneeaOdc');
+  assert.equal(v4.body.data.videos.MT5, 'elxqRZanh4I', 'falls back to the shared video');
+  const v5 = await admin.req('PUT', `${ADMIN}/${item.id}`, { json: { youtube_url_mt5: 'https://www.youtube.com/watch?v=abcdefghijk' } });
+  assert.equal(v5.body.data.videos.MT5, 'abcdefghijk');
+  assert.equal(v5.body.data.videos.MT4, 'KNOyneeaOdc', 'MT4 untouched');
+  assert.equal(v5.body.data.variants.MT4.notes, 'Bản MT4');
+  assert.equal((await admin.req('PUT', `${ADMIN}/${item.id}`, { json: { variants: { MT4: { youtube_url: 'nope' } } } })).status, 422);
+  const seen = (await member.get(USER)).body.data.items[0];
+  assert.deepEqual(seen.videos, { MT5: 'abcdefghijk', MT4: 'KNOyneeaOdc' });
+  // replacing the MT4 file does not touch the MT5 one; a .ex5 sent for the MT4 block is refused
+  const wrong = new FormData();
+  wrong.set('platform', 'MT4');
+  wrong.set('file', new Blob([EX5]), 'x.ex5');
+  assert.equal((await admin.req('POST', `${ADMIN}/${item.id}/file`, { body: wrong })).status, 422);
+  const rep4 = new FormData();
+  rep4.set('platform', 'MT4');
+  rep4.set('file', new Blob([Buffer.concat([EX4, Buffer.from('2')])]), 'Quick2.ex4');
+  const r4 = await admin.req('POST', `${ADMIN}/${item.id}/file`, { body: rep4 });
+  assert.equal(r4.status, 201, r4.text);
+  assert.equal(r4.body.data.files_by_platform.MT4.version, '1.1');
+  assert.equal(r4.body.data.files_by_platform.MT5.version, '1.0');
+  assert.equal(r4.body.data.files_by_platform.MT5.sha256, sha(EX5));
+});
+
+test('admin quick form with two blocks: MT5 file + video and MT4 file + video in one request', async (context) => {
+  const t = await startApp({ google: false });
+  context.after(() => t.close());
+  const admin = await login(t, 'admin@example.com');
+  const EX4 = Buffer.concat([Buffer.from([0x01, 0x02, 0x03, 0x04]), Buffer.alloc(80, 3)]);
+  const form = new FormData();
+  form.set('name', 'Two blocks');
+  form.set('youtube_url_mt5', 'https://youtu.be/elxqRZanh4I');
+  form.set('youtube_url_mt4', 'https://youtu.be/KNOyneeaOdc');
+  form.set('version_mt5', '3.42');
+  form.set('version_mt4', '2.0');
+  form.set('file_mt5', new Blob([EX5]), 'Z.ex5');
+  form.set('file_mt4', new Blob([EX4]), 'Z.ex4');
+  const r = await admin.req('POST', ADMIN, { body: form });
+  assert.equal(r.status, 201, r.text);
+  assert.equal(r.body.data.platform, 'BOTH');
+  assert.deepEqual(r.body.data.videos, { MT5: 'elxqRZanh4I', MT4: 'KNOyneeaOdc' });
+  assert.equal(r.body.data.files_by_platform.MT5.version, '3.42');
+  assert.equal(r.body.data.files_by_platform.MT4.version, '2.0');
+  const swapped = new FormData();
+  swapped.set('name', 'Swapped');
+  swapped.set('file_mt4', new Blob([EX5]), 'Z.ex5');
+  assert.equal((await admin.req('POST', ADMIN, { body: swapped })).status, 422, '.ex5 in the MT4 block');
 });
