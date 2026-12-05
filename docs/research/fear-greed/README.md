@@ -57,4 +57,18 @@ CMC payload behind it), CMC's API, our JSON and our rendered page, and saves scr
 Note: Binance caches CMC's answer for ~10 min (payload `status.timestamp` 03:15:54 while CMC already had 03:23:10). Right
 after a CMC recompute Binance can lag one reading behind CMC and us; the record shows both `update_time` values.
 
-Results: see section 5 (filled after the deploy).
+## 5. Result (live, after deploy of 7c2700d)
+
+Record `live/2026-12-05T03-32-01.json`, screenshots `live/2026-12-05T03-32-01-binance.png` and
+`live/2026-12-05T03-32-01-backcomtrader-390.png`, taken at the same moment (03:32:01 UTC = 10:32 Vietnam time):
+
+| | value | label | CMC reading (update_time) |
+|---|---|---|---|
+| Binance, binance.com/vi/price/bitcoin card | **2** | Sợ hãi cực độ | 2026-12-05T03:23:10.019Z (Binance fetched it 03:25:54) |
+| CoinMarketCap API (keyless, official) | **2** | Extreme fear | 2026-12-05T03:23:10.019Z |
+| backcomtrader.vn /data/sentiment/fear-greed.json | **2** | xfear / Extreme fear | 2026-12-05T03:23:10.019Z |
+| backcomtrader.vn /vi/tools/chi-so-so-hai-tham-lam (390 px) | **2** | Cực kỳ sợ hãi | "Cập nhật 10:23 · 05/12/2026 (giờ Việt Nam)" |
+
+**Match: yes, the same CMC reading (identical update_time), same value.** Yesterday 3 / last week 9 / last month 32 /
+1-year high 82 (2026-08-27) / low 3 (2026-12-04) are the values on CoinMarketCap's own index page. Binance's app mini
+program itself cannot be opened outside the app; its web card is the reference here.

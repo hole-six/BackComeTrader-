@@ -45,7 +45,8 @@ const OUT = path.resolve(val('out') || path.join(__dirname, '..', 'docs/research
     const p = await ctx.newPage();
     await p.goto(BASE + '/vi/tools/chi-so-so-hai-tham-lam', { waitUntil: 'networkidle', timeout: 60000 }).catch(() => {});
     await p.waitForTimeout(2500);
-    await p.evaluate(() => document.querySelectorAll('#bcdc').forEach((n) => n.remove()));
+    // hide the cookie dialog and the site-wide fixed risk banner so they do not cover the card in the screenshot
+    await p.evaluate(() => { document.querySelectorAll('#bcdc').forEach((n) => n.remove()); document.querySelectorAll('body *').forEach((n) => { const cs = getComputedStyle(n); if ((cs.position === 'fixed' || cs.position === 'sticky') && /Cảnh báo Rủi ro|Risk Warning/i.test(n.textContent || '') && n.textContent.length < 400) n.style.display = 'none'; }); });
     rec.oursPage = await p.evaluate(() => { const n = document.querySelector('.fg-num'), l = document.querySelector('.fg-lbl'), d = document.querySelector('.fg-date'); return n ? { value: +n.textContent, label: l && l.textContent, updated: d && d.textContent } : null; });
     await p.locator('.fg-card--gauge').screenshot({ path: path.join(OUT, `${stamp}-backcomtrader-390.png`) }).catch(() => {});
     await ctx.close();
