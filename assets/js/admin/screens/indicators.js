@@ -164,7 +164,8 @@ export async function indicators(ctx) {
     <div class="ad-row"><button type="submit" class="ad-btn ad-ind-save">${icon('check')}${L('Lưu chỉ báo', 'Save indicator')}</button></div>
   </form>
 </section>
-<section class="ad-card" aria-labelledby="ind-list-t"><header class="ad-card-h"><div><h2 class="ad-card-t" id="ind-list-t">${L('Danh sách chỉ báo', 'Indicators')}</h2><p class="ad-card-s" data-sum></p></div><div data-tabs></div></header><div class="ad-card-b" data-list aria-live="polite">${L('Đang tải…', 'Loading…')}</div></section>`;
+<section class="ad-card" aria-labelledby="ind-list-t"><header class="ad-card-h"><div><h2 class="ad-card-t" id="ind-list-t">${L('Danh sách chỉ báo', 'Indicators')}</h2><p class="ad-card-s" data-sum></p></div><div data-tabs></div></header><div class="ad-card-b" data-list aria-live="polite">${L('Đang tải…', 'Loading…')}</div></section>
+<section class="ad-card" data-links-card></section>`;
 
   const form = $('[data-add]', el);
   const blocks = ['MT5', 'MT4'].map((pf) => wireBlock(form, pf));
@@ -273,6 +274,7 @@ export async function indicators(ctx) {
     }
   });
   await load();
+  await linksCard(ctx, $('[data-links-card]', el));
 }
 
 /** Save the MT5 / MT4 blocks of an existing item: links first (one PUT), then each new file (its own upload). */
@@ -589,4 +591,45 @@ export async function indicatorEdit(ctx) {
     if (cu) { const x = await api.put(`${EP}/${id}/files/${cu.dataset.cur}`, { is_current: true }); if (x.ok) { toast(L('Đã chuyển phiên bản hiện tại', 'Current version changed')); it = x.data; paintFiles(); } else toastErr(x); }
   });
   paintFiles(); paintStats();
+}
+
+// ------------------------------------------------------------------------------------------------ MetaTrader links
+/** "Link tải MetaTrader & sàn": the download buttons and support contacts on the MT4 / MT5 pages (setting indicators.links). */
+async function linksCard(ctx, box) {
+  const DEV = [['official', L('Trang tải chính thức', 'Official download page')], ['windows', 'Windows'], ['mac', 'macOS'], ['android', 'Android (Google Play)'], ['ios', 'iPhone / iPad (App Store)'], ['web', 'Web Terminal']];
+  const BRK = [['exness', 'Exness'], ['xm', 'XM'], ['vantage', 'Vantage']];
+  async function paint() {
+    const r = await api.get(`${EP}/links`);
+    if (!ctx.alive()) return;
+    if (!r.ok || !r.data?.links) { box.innerHTML = errorBox(L('Chưa tải được link MetaTrader.', 'Could not load the MetaTrader links.'), false); return; }
+    const k = r.data.links;
+    const inp = (name, v) => `<input class="ad-input" name="${name}" value="${esc(v || '')}">`;
+    box.innerHTML = `<details class="ad-ind-more ad-card-b"><summary>${icon('chevronDown')}${L('Link tải MetaTrader 4 / 5, sàn đối tác và kênh hỗ trợ (trang Chỉ báo MT4 / MT5)', 'MetaTrader 4 / 5 downloads, partner brokers and support (MT4 / MT5 indicator pages)')}</summary>
+      <form class="ad-form" data-links novalidate>
+        <p class="ad-xs ad-muted">${L('Link bắt đầu bằng https:// hoặc đường dẫn trong site như /go/exness (tự thêm /vi hoặc /en). Để trống = dùng mặc định.', 'Links start with https:// or a site path such as /go/exness (/vi or /en is added). Empty = default.')}</p>
+        <div class="ad-ind-blocks">${['mt5', 'mt4'].map((pf) => `<fieldset class="ad-ind-block"><legend><span class="ad-ind-pf">${pf.toUpperCase()}</span>MetaTrader ${pf.slice(2)}</legend>${DEV.map(([d, label]) => field(label, inp(`${pf}.${d}`, k[pf][d]))).join('')}${BRK.map(([b, name]) => field(L(`${name}: trang ${pf.toUpperCase()} của sàn`, `${name}: broker ${pf.toUpperCase()} page`), inp(`brokers.${b}.${pf}`, k.brokers[b][pf]))).join('')}</fieldset>`).join('')}</div>
+        <div class="ad-ind-grid">${field('Telegram', inp('support.telegram', k.support.telegram))}${field('Zalo', inp('support.zalo', k.support.zalo))}${field('Email', inp('support.email', k.support.email))}</div>
+        <p class="ad-err" role="alert" data-msg></p>
+        <div class="ad-row"><button type="submit" class="ad-btn">${icon('check')}${L('Lưu link', 'Save links')}</button><button type="button" class="ad-btn-2" data-reset>${icon('refresh')}${L('Về mặc định', 'Reset to defaults')}</button></div>
+      </form></details>`;
+    const f = $('[data-links]', box);
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const links = { mt5: {}, mt4: {}, brokers: { exness: {}, xm: {}, vantage: {} }, support: {} };
+      for (const el of $$('input[name]', f)) {
+        const path = el.name.split('.'); let o = links;
+        for (let i = 0; i < path.length - 1; i++) o = o[path[i]];
+        if (el.value.trim()) o[path[path.length - 1]] = el.value.trim();
+      }
+      const x = await api.put(`${EP}/links`, { links });
+      if (!ctx.alive()) return;
+      if (!x.ok) { $('[data-msg]', f).textContent = L('Có link chưa đúng: ', 'Some links are invalid: ') + Object.keys(x.errors || {}).join(', '); return; }
+      toast(L('Đã lưu link. Trang MT4 / MT5 dùng link mới ngay.', 'Links saved. The MT4 / MT5 pages use them now.'));
+    });
+    $('[data-reset]', f).addEventListener('click', async () => {
+      const ok = await confirm({ title: L('Về link mặc định?', 'Reset to the default links?'), run: () => api.put(`${EP}/links`, { reset: true }) });
+      if (ok && ctx.alive()) { toast(L('Đã về mặc định', 'Defaults restored')); await paint(); }
+    });
+  }
+  await paint();
 }

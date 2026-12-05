@@ -22,6 +22,7 @@ import { tx } from '../lib/db.mjs';
 import { deriveKey, sign, unsign } from '../lib/crypto.mjs';
 import { assertValid, body, idParam, int, iso, json, limit, requireAdmin, requireUser, requireVerified, slugify, str, SLUG_RE, DAY, HOUR, MIN } from '../lib/api.mjs';
 import { INDICATOR_SEEDS, SEED_DIR } from '../lib/indicator-seed.mjs';
+import { LINKS_SETTING, mergeLinks, validateLinks } from '../lib/indicator-links.mjs';
 
 export const MAX_FILE_BYTES = 20 * 1024 * 1024;
 export const FILE_EXTS = ['ex5', 'ex4', 'mq5', 'zip'];
@@ -214,6 +215,8 @@ export function registerIndicatorRoutes(route, app) {
       ...(admin ? { short_name: r.short_name, sort_order: r.sort_order, published_at: iso(r.published_at), created_at: iso(r.created_at), updated_at: iso(r.updated_at) } : {}),
     };
   }
+  /** MetaTrader / broker download links + support contacts (admin-editable, defaults in lib/indicator-links.mjs). */
+  const links = () => mergeLinks(app.settings.get(LINKS_SETTING));
   const listed = () => P(`SELECT * FROM indicators WHERE visibility != 'hidden' ORDER BY featured DESC, sort_order, id DESC`).all();
 
   // -------------------------------------------------------------------------------------------- seed (idempotent)
@@ -276,14 +279,14 @@ export function registerIndicatorRoutes(route, app) {
   // -------------------------------------------------------------------------------------------- public + member
   route('GET', '/api/public/indicators', (ctx) => {
     ctx.res.setHeader('Cache-Control', 'public, max-age=60');
-    ok(ctx.res, { items: listed().map((r) => shape(r)) });
+    ok(ctx.res, { items: listed().map((r) => shape(r)), links: links() });
   });
 
   route('GET', '/api/user/indicators', (ctx) => {
     const u = requireUser(ctx);
     const isPartner = partner(u);
     ctx.res.setHeader('Cache-Control', 'no-store');
-    ok(ctx.res, { partner: isPartner, email_verified: Boolean(u.email_verified_at), items: listed().map((r) => shape(r, { user: u, isPartner })) });
+    ok(ctx.res, { partner: isPartner, email_verified: Boolean(u.email_verified_at), items: listed().map((r) => shape(r, { user: u, isPartner })), links: links() });
   });
 
   route('POST', '/api/user/indicators/:id/download', async (ctx) => {
@@ -403,6 +406,22 @@ export function registerIndicatorRoutes(route, app) {
     requireAdmin(app, ctx, READ);
     const rows = P('SELECT * FROM indicators ORDER BY featured DESC, sort_order, id DESC').all();
     ok(ctx.res, { items: rows.map((r) => adminShape(r)), max_bytes: MAX_FILE_BYTES, exts: FILE_EXTS });
+  });
+  route('GET', '/api/admin/indicators/links', (ctx) => {
+    requireAdmin(app, ctx, READ);
+    ok(ctx.res, { links: links(), stored: app.settings.get(LINKS_SETTING) || null });
+  });
+  route('PUT', '/api/admin/indicators/links', async (ctx) => {
+    const admin = requireAdmin(app, ctx, WRITE);
+    const b = await body(ctx, 32 * 1024);
+    if (b.reset === true) app.settings.reset(LINKS_SETTING);
+    else {
+      const { value, errors } = validateLinks(b.links || b);
+      assertValid(errors);
+      app.settings.set(LINKS_SETTING, value, admin.id);
+    }
+    audit.log(admin, 'indicator.links', { targetType: 'setting', targetId: LINKS_SETTING, payload: { reset: b.reset === true }, ip: ctx.ip });
+    ok(ctx.res, { links: links() });
   });
   route('GET', '/api/admin/indicators/:id', (ctx) => {
     requireAdmin(app, ctx, READ);

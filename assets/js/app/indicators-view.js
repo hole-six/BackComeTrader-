@@ -6,6 +6,7 @@
  * ctx = { lang: 'vi'|'en', mode: 'app'|'public', partner?, emailVerified?, appBase: '/vi/app'|'/app', botEaHref }
  */
 import { renderMd, escHtml as esc, plainMd } from './indicator-md.js';
+import { kitHtml } from './indicators-kit.js';
 
 export const STR = {
   vi: {
@@ -302,6 +303,8 @@ export function libraryHtml(all, ctx) {
   const spot = items.find((i) => i.featured) || items[0];
   return `${heroHtml(items, ctx)}
 ${tabsHtml(all, ctx)}
+${ctx.platform && ctx.links ? kitHtml(ctx.platform, ctx) : ''}
+<span id="ib-list" class="ib-anchor" aria-hidden="true"></span>
 ${spot ? spotlightHtml(spot, ctx) : emptyHtml(ctx)}
 ${items.length > 1 ? `<section class="ib-lib" aria-label="${esc(s.back)}">${toolbarHtml(items, ctx)}<ul class="ib-grid" data-ib-grid>${items.map((i) => cardHtml(i, ctx)).join('')}</ul><p class="ib-empty" data-ib-none hidden>${esc(s.empty)}</p></section>` : ''}`;
 }

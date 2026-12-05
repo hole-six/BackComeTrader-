@@ -343,3 +343,25 @@ test('admin quick form with two blocks: MT5 file + video and MT4 file + video in
   swapped.set('file_mt4', new Blob([EX5]), 'Z.ex5');
   assert.equal((await admin.req('POST', ADMIN, { body: swapped })).status, 422, '.ex5 in the MT4 block');
 });
+
+test('MetaTrader / broker links: defaults, admin edit + validation + reset, served to members and the public', async (context) => {
+  const t = await startApp({ google: false });
+  context.after(() => t.close());
+  const admin = await login(t, 'admin@example.com');
+  const member = await login(t, 'member@example.com');
+  const pub = await t.client().get('/api/public/indicators');
+  assert.equal(pub.body.data.links.mt5.official, 'https://www.metatrader5.com/en/download');
+  assert.equal(pub.body.data.links.mt4.windows, 'https://download.mql5.com/cdn/web/metaquotes.software.corp/mt4/mt4setup.exe');
+  assert.deepEqual(Object.keys(pub.body.data.links.brokers), ['exness', 'xm', 'vantage']);
+  assert.equal((await member.req('PUT', `${ADMIN}/links`, { json: { mt5: { web: 'https://x.example/' } } })).status, 403);
+  assert.equal((await admin.req('PUT', `${ADMIN}/links`, { json: { mt5: { web: 'javascript:alert(1)' } } })).status, 422);
+  assert.equal((await admin.req('PUT', `${ADMIN}/links`, { json: { support: { zalo: 'call me' } } })).status, 422);
+  const put = await admin.req('PUT', `${ADMIN}/links`, { json: { mt5: { web: 'https://web.metatrader.app/terminal?x=1' }, brokers: { xm: { mt4: 'https://www.xm.com/vn/mt4' } } } });
+  assert.equal(put.status, 200, put.text);
+  const seen = (await member.get(USER)).body.data.links;
+  assert.equal(seen.mt5.web, 'https://web.metatrader.app/terminal?x=1');
+  assert.equal(seen.brokers.xm.mt4, 'https://www.xm.com/vn/mt4');
+  assert.equal(seen.mt5.windows, 'https://download.mql5.com/cdn/web/metaquotes.software.corp/mt5/mt5setup.exe', 'other fields keep their defaults');
+  assert.equal((await admin.req('PUT', `${ADMIN}/links`, { json: { reset: true } })).body.data.links.mt5.web, 'https://web.metatrader.app/terminal');
+  assert.ok(t.app.db.prepare(`SELECT COUNT(*) AS n FROM audit_log WHERE action = 'indicator.links'`).get().n >= 2);
+});

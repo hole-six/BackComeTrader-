@@ -39,7 +39,7 @@ export async function init(rootArg) {
       return;
     }
     const ctx = {
-      lang, mode: 'app', platform, partner: Boolean(r.data.partner),
+      lang, mode: 'app', platform, partner: Boolean(r.data.partner), links: r.data.links || null,
       emailVerified: r.data.email_verified !== false && !(user && user.email_verified_at === null),
       appBase: appHref(''), botEaHref: appHref('/bot-ea'),
       hrefs: { all: appHref('/chi-bao'), mt5: appHref('/chi-bao/mt5'), mt4: appHref('/chi-bao/mt4') },

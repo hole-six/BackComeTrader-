@@ -5,8 +5,16 @@
 // assets/js/pages/indicators-public.js then swaps in the live list from GET /api/public/indicators (admin edits).
 import { INDICATOR_SEEDS } from '../../../server/lib/indicator-seed.mjs';
 import { libraryHtml, detailHtml, describe } from '../../../assets/js/app/indicators-view.js';
+import { mergeLinks } from '../../../server/lib/indicator-links.mjs';
 
 const URLS = { vi: '/vi/chi-bao', en: '/en/indicators' };
+// MT4 / MT5 pages (owner 2026-12-05): the same library filtered by platform, with the MetaTrader download block and the
+// "Bắt đầu từ A–Z" guide on top.
+const PAGES = [
+  { pf: '', path: '' },
+  { pf: 'MT5', path: '/mt5', seo: { vi: { title: 'Chỉ báo MT5 miễn phí + tải MetaTrader 5, hướng dẫn A–Z', desc: 'Tải MetaTrader 5 chính thức cho Windows, Mac, điện thoại và chỉ báo MT5 miễn phí cho vàng XAUUSD. Hướng dẫn A–Z: mở tài khoản, đăng nhập, cài chỉ báo.' }, en: { title: 'Free MT5 indicators + MetaTrader 5 download, A–Z guide', desc: 'Official MetaTrader 5 downloads for Windows, Mac and phones plus free MT5 indicators for gold (XAUUSD). A–Z guide: open an account, log in, install.' } } },
+  { pf: 'MT4', path: '/mt4', seo: { vi: { title: 'Chỉ báo MT4 miễn phí + tải MetaTrader 4, hướng dẫn A–Z', desc: 'Tải MetaTrader 4 chính thức cho Windows, Mac, điện thoại và chỉ báo MT4 miễn phí. Hướng dẫn A–Z: mở tài khoản, đăng nhập, cài chỉ báo vào MT4.' }, en: { title: 'Free MT4 indicators + MetaTrader 4 download, A–Z guide', desc: 'Official MetaTrader 4 downloads for Windows, Mac and phones plus free MT4 indicators. A–Z guide: open an account, log in, install indicators in MT4.' } } },
+];
 const SEO = {
   vi: { title: 'Chỉ báo MT5 miễn phí: vùng cung cầu, xu hướng vàng XAUUSD', desc: 'Chỉ báo MT5 miễn phí cho thành viên: vùng cung cầu đa khung, xu hướng, kháng cự, hỗ trợ vàng XAUUSD. Có video và hướng dẫn cài đặt từng bước.' },
   en: { title: 'Free MT5 indicators: supply & demand, gold (XAUUSD) trend', desc: 'Free MT5 indicators for members: multi-timeframe supply and demand zones, trend, resistance and support for gold (XAUUSD). Video guides and install steps.' },
@@ -31,34 +39,44 @@ export function seedItems() {
 
 export default async function (ctx) {
   const items = seedItems();
-  return ctx.langs.map((lang) => {
-    const vctx = { lang, mode: 'public', appBase: lang === 'vi' ? '/vi/app' : '/app' };
+  const links = mergeLinks(null);
+  return PAGES.flatMap((pg) => ctx.langs.map((lang) => {
+    const url = URLS[lang] + pg.path;
+    const seo = pg.seo ? pg.seo[lang] : SEO[lang];
+    const vctx = { lang, mode: 'public', appBase: lang === 'vi' ? '/vi/app' : '/app', platform: pg.pf, links, hrefs: { all: URLS[lang], mt5: URLS[lang] + '/mt5', mt4: URLS[lang] + '/mt4' } };
+    const shown = pg.pf ? items.filter((it) => (it.platforms || [it.platform]).includes(pg.pf)) : items;
     const ld = {
-      '@context': 'https://schema.org', '@type': 'ItemList', name: SEO[lang].title,
-      itemListElement: items.map((it, i) => ({
+      '@context': 'https://schema.org', '@type': 'ItemList', name: seo.title,
+      itemListElement: shown.map((it, i) => ({
         '@type': 'ListItem', position: i + 1,
         item: {
-          '@type': 'SoftwareApplication', name: it.name, applicationCategory: 'FinanceApplication', operatingSystem: 'MetaTrader 5',
-          softwareVersion: it.version, description: describe(it, lang), offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', url: `https://backcomtrader.vn${URLS[lang]}#${it.slug}` },
-          url: `https://backcomtrader.vn${URLS[lang]}#${it.slug}`, author: { '@type': 'Person', name: it.author, ...(it.author === 'Nam Anh Investor' ? { url: 'https://www.youtube.com/@Namanhinvestor' } : {}) },
+          '@type': 'SoftwareApplication', name: it.name, applicationCategory: 'FinanceApplication', operatingSystem: (it.platforms || ['MT5']).map((x) => (x === 'MT4' ? 'MetaTrader 4' : 'MetaTrader 5')).join(', '),
+          softwareVersion: it.version, description: describe(it, lang), offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', url: `https://backcomtrader.vn${url}#${it.slug}` },
+          url: `https://backcomtrader.vn${url}#${it.slug}`, author: { '@type': 'Person', name: it.author, ...(it.author === 'Nam Anh Investor' ? { url: 'https://www.youtube.com/@Namanhinvestor' } : {}) },
         },
       })),
     };
-    const body = `<main id="main" class="ib ib-public" data-ib-public data-lang="${lang}">
-<div class="ib-libview" data-ib-lib>${libraryHtml(items, vctx)}</div>
-<div class="ib-prerendered" hidden>${items.map((it) => detailHtml(it, vctx, { h1: 'h2' })).join('\n')}</div>
-</main>
-<script type="application/json" id="ib-seed">${JSON.stringify(items).replace(/</g, '\\u003c')}</script>`;
     const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'BackComTrader', item: `https://backcomtrader.vn/${lang}` },
       { '@type': 'ListItem', position: 2, name: lang === 'vi' ? 'Chỉ báo' : 'Indicators', item: `https://backcomtrader.vn${URLS[lang]}` },
+      ...(pg.pf ? [{ '@type': 'ListItem', position: 3, name: `${lang === 'vi' ? 'Chỉ báo' : 'Indicators'} ${pg.pf}`, item: `https://backcomtrader.vn${url}` }] : []),
     ] };
+    const safe = (v) => JSON.stringify(v).replace(/</g, '\u003c');
+    const json = (id, v) => `<script type="application/json" id="${id}">${safe(v)}</script>`;
+    const main = `<main id="main" class="ib ib-public" data-ib-public data-lang="${lang}" data-platform="${pg.pf}">
+<div class="ib-libview" data-ib-lib>${libraryHtml(items, vctx)}</div>
+<div class="ib-prerendered" hidden>${shown.map((it) => detailHtml(it, vctx, { h1: 'h2' })).join('\n')}</div>
+</main>
+${json('ib-seed', items)}
+${json('ib-links', links)}`;
     const html = ctx.renderPage({
-      lang, url: URLS[lang], title: SEO[lang].title, description: SEO[lang].desc, body, chrome: 'full', alternates: URLS,
+      lang, url, title: seo.title, description: seo.desc, body: main, chrome: 'full',
+      alternates: { vi: URLS.vi + pg.path, en: URLS.en + pg.path },
       css: ['/assets/css/app/chi-bao.css'],
-      head: `<script type="module" src="/assets/js/pages/indicators-public.js"></script>\n${[ld, crumbs].map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('\n')}
+      head: `<script type="module" src="/assets/js/pages/indicators-public.js"></script>
+${[...(shown.length ? [ld] : []), crumbs].map((x) => `<script type="application/ld+json">${safe(x)}</script>`).join('\n')}
 <meta property="og:type" content="website">`,
     });
-    return { url: URLS[lang], html };
-  });
+    return { url, html };
+  }));
 }
