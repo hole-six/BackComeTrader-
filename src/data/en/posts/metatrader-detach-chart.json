@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-detach-chart",
+ "lang": "en",
+ "url": "/en/metatrader-detach-chart",
+ "title": "How to detach an MT5 chart to a second monitor",
+ "seoTitle": "How to detach an MT5 chart to a second monitor",
+ "description": "Open the chart context menu, turn off Docked where available, and drag the resulting window to your second monitor.",
+ "excerpt": "Open the chart context menu, turn off Docked where available, and drag the resulting window to your second monitor.",
+ "category": "technical-analysis",
+ "categoryName": "Technical Analysis",
+ "categories": [
+  "technical-analysis",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "charts"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 21,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "To bring the chart back, turn Docked on in its menu. Re-dock it before disconnecting the second display to avoid leaving a window off-screen.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-chart-shift",
+  "metatrader-chart-timeframes",
+  "mt4-vs-mt5-differences"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-detach-chart",
+  "vi": "/vi/tach-bieu-do-mt5-sang-man-hinh-thu-hai"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Open the chart context menu, turn off Docked where available, and drag the resulting window to your second monitor.</li><li>Review scaling and symbol names on both windows. If One Click Trading is active, check on demo which chart receives input.</li><li>To bring the chart back, turn Docked on in its menu. Re-dock it before disconnecting the second display to avoid leaving a window off-screen.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>When monitoring one symbol on H1 and M5, use a distinct workspace label or visual cue for each timeframe.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/charts_analysis/charts\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/mt4-vs-mt5-differences\">MT4 vs MT5: Key Differences And Which Platform To Choose</a>.</p>"
+}

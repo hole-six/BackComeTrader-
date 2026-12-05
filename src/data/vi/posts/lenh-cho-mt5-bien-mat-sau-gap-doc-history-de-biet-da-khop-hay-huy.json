@@ -1,0 +1,58 @@
+{
+ "slug": "lenh-cho-mt5-bien-mat-sau-gap-doc-history-de-biet-da-khop-hay-huy",
+ "lang": "vi",
+ "url": "/vi/lenh-cho-mt5-bien-mat-sau-gap-doc-history-de-biet-da-khop-hay-huy",
+ "title": "Lệnh chờ MT5 biến mất sau gap: đọc History để biết đã khớp hay hủy",
+ "seoTitle": "Lệnh chờ MT5 biến mất sau gap: đọc History để biết đã khớp hay hủy",
+ "description": "Ghi ticket cùng thời gian đặt, expiry và symbol. Mở Trade xem exposure đã thay đổi chưa, rồi tìm ticket trong History → Orders.",
+ "excerpt": "Ghi ticket cùng thời gian đặt, expiry và symbol. Mở Trade xem exposure đã thay đổi chưa, rồi tìm ticket trong History → Orders.",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức Cơ Bản",
+ "categories": [
+  "kien-thuc",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "order-management"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 97,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Đối chiếu phía Bid/Ask, kiểu lệnh và giờ mở lại thị trường trước khi hỏi sàn. Ghi ảnh báo giá nếu có, kèm nguồn và timestamp.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "order-deal-va-position-tren-mt5-khac-nhau-the-nao",
+  "nhan-biet-tai-khoan-mt5-dung-netting-hay-hedging",
+  "trailing-stop-la-gi-cach-cai-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/lenh-cho-mt5-bien-mat-sau-gap-doc-history-de-biet-da-khop-hay-huy",
+  "en": "/en/metatrader-pending-missing-after-gap"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Ghi ticket cùng thời gian đặt, expiry và symbol. Mở Trade xem exposure đã thay đổi chưa, rồi tìm ticket trong History → Orders.</li><li>Đọc trạng thái đã khớp, hết hạn, bị từ chối hoặc bị hủy. Nếu đã khớp, tìm Deals tương ứng để biết giá và khối lượng thực tế.</li><li>Đối chiếu phía Bid/Ask, kiểu lệnh và giờ mở lại thị trường trước khi hỏi sàn. Ghi ảnh báo giá nếu có, kèm nguồn và timestamp.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Một Buy Stop qua gap có thể khớp khác giá trigger theo điều kiện thực thi. History cho biết giá thực; vạch chart trước đó chỉ ghi mức yêu cầu.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/general_concept\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/trailing-stop-la-gi-cach-cai-mt5\">Trailing Stop Là Gì? Cách Cài Trên MT4, MT5 Và Vì Sao Cần VPS</a>.</p>"
+}

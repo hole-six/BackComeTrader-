@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-ea-file-mt4",
+ "lang": "en",
+ "url": "/en/metatrader-ea-file-mt4",
+ "title": "How to verify that MT4 recognizes an EX4 Expert Advisor",
+ "seoTitle": "How to verify that MT4 recognizes an EX4 Expert Advisor",
+ "description": "Obtain the EX4 from a trusted source. Use File → Open Data Folder and place the EA under MQL4 → Experts.",
+ "excerpt": "Obtain the EX4 from a trusted source. Use File → Open Data Folder and place the EA under MQL4 → Experts.",
+ "category": "guides",
+ "categoryName": "Guides",
+ "categories": [
+  "guides",
+  "forex"
+ ],
+ "tags": [
+  "MT4",
+  "MetaTrader",
+  "troubleshooting"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 71,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Attach it to a demo chart and read Experts for initialization or dependency errors. Grant only permissions you understand and have verified.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-ea-restart-state",
+  "metatrader-invalid-stops",
+  "mt5-no-connection-invalid-account-6-checks"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-ea-file-mt4",
+  "vi": "/vi/xac-nhan-ea-ex4-duoc-mt4-nhan-truoc-khi-gan-bieu-do"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Obtain the EX4 from a trusted source. Use File → Open Data Folder and place the EA under MQL4 → Experts.</li><li>Refresh Navigator or relaunch the terminal. If still absent, verify the real extension and check for an incorrect folder location.</li><li>Attach it to a demo chart and read Experts for initialization or dependency errors. Grant only permissions you understand and have verified.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>An EX5 in MQL4 does not become an MT4 EA. Ask the developer for the compatible EX4 build.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader4.com/en/trading-platform/help/overview/terminal\">MetaTrader 4 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/mt5-no-connection-invalid-account-6-checks\">MT5 No Connection Or Invalid Account? 6 Checks To Fix MT5 Not Connecting To Your Broker Server</a>.</p>"
+}

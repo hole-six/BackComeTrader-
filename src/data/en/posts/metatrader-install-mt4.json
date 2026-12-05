@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-install-mt4",
+ "lang": "en",
+ "url": "/en/metatrader-install-mt4",
+ "title": "How to install MT4 on Windows and confirm the correct version",
+ "seoTitle": "How to install MT4 on Windows and confirm the correct version",
+ "description": "Check your broker’s downloads to see whether MT4 is offered for your account type. Verify the installer source before running it on Windows.",
+ "excerpt": "Check your broker’s downloads to see whether MT4 is offered for your account type. Verify the installer source before running it on Windows.",
+ "category": "guides",
+ "categoryName": "Guides",
+ "categories": [
+  "guides",
+  "forex"
+ ],
+ "tags": [
+  "MT4",
+  "MetaTrader",
+  "accounts-platforms"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 5,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Connect to a broker-supported MT4 demo. Check that a chart updates in session and give the shortcut a clear name so it is easy to distinguish from MT5.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-multi-instance",
+  "metatrader-web-vs-desktop",
+  "mt4-vs-mt5-differences"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-install-mt4",
+  "vi": "/vi/cai-mt4-tren-windows-va-xac-nhan-dung-phien-ban"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Check your broker’s downloads to see whether MT4 is offered for your account type. Verify the installer source before running it on Windows.</li><li>Use Help → About to confirm MetaTrader 4 and note its build. Open File → Open Data Folder and identify the MQL4 folder belonging to that running instance.</li><li>Connect to a broker-supported MT4 demo. Check that a chart updates in session and give the shortcut a clear name so it is easy to distinguish from MT5.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>If you are looking for an EX4 file and only see MQL5, recheck About and the programme location before moving files.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader4.com/en/trading-platform/help\">MetaTrader 4 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/mt4-vs-mt5-differences\">MT4 vs MT5: Key Differences And Which Platform To Choose</a>.</p>"
+}

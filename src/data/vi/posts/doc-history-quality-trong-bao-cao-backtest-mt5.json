@@ -1,0 +1,58 @@
+{
+ "slug": "doc-history-quality-trong-bao-cao-backtest-mt5",
+ "lang": "vi",
+ "url": "/vi/doc-history-quality-trong-bao-cao-backtest-mt5",
+ "title": "Đọc History Quality trong báo cáo backtest MT5",
+ "seoTitle": "Đọc History Quality trong báo cáo backtest MT5",
+ "description": "Mở Results và đọc phần History Quality cùng biểu đồ thời gian. Chỉ số phản ánh chất lượng dữ liệu M1 dùng trong kiểm thử theo cách MT5 tính.",
+ "excerpt": "Mở Results và đọc phần History Quality cùng biểu đồ thời gian. Chỉ số phản ánh chất lượng dữ liệu M1 dùng trong kiểm thử theo cách MT5 tính.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "strategy-testing"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 84,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Chạy lại thời đoạn tham chiếu đã kiểm tra, giữ nguyên input để thấy mức ảnh hưởng. Chất lượng lịch sử không đo độ bền của chiến lược hay khả năng khớp thật.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "so-sanh-balance-drawdown-va-equity-drawdown-trong-mt5",
+  "profit-factor-trong-backtest-mt5-dang-doc-cung-chi-so-nao",
+  "backtest-la-gi-backtest-ea-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/doc-history-quality-trong-bao-cao-backtest-mt5",
+  "en": "/en/metatrader-tester-history-quality"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Mở Results và đọc phần History Quality cùng biểu đồ thời gian. Chỉ số phản ánh chất lượng dữ liệu M1 dùng trong kiểm thử theo cách MT5 tính.</li><li>Ghi kỳ test, số tick và mô hình, rồi tìm các vùng chất lượng thấp hoặc gãy dữ liệu. So với lịch phiên và dữ liệu máy chủ của mã.</li><li>Chạy lại thời đoạn tham chiếu đã kiểm tra, giữ nguyên input để thấy mức ảnh hưởng. Chất lượng lịch sử không đo độ bền của chiến lược hay khả năng khớp thật.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Một chỉ số chung cao vẫn có thể che khoảng dữ liệu yếu đúng lúc EA vào lệnh. Rà kết quả theo đoạn thời gian thay vì chỉ theo phần trăm tổng.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/algotrading/testing_report\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/backtest-la-gi-backtest-ea-mt5\">Backtest Là Gì? Cách Backtest Chiến Lược Và EA Trên MT5 Strategy Tester</a>.</p>"
+}

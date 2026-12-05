@@ -1,0 +1,58 @@
+{
+ "slug": "xuat-bao-cao-lich-su-mt4-va-kiem-tra-truoc-khi-chia-se",
+ "lang": "vi",
+ "url": "/vi/xuat-bao-cao-lich-su-mt4-va-kiem-tra-truoc-khi-chia-se",
+ "title": "Xuất báo cáo lịch sử MT4 và kiểm tra trước khi chia sẻ",
+ "seoTitle": "Xuất báo cáo lịch sử MT4 và kiểm tra trước khi chia sẻ",
+ "description": "Mở Terminal → Account History, bấm phải và chọn khoảng thời gian cần gửi. Xem đầu và cuối phạm vi trước khi xuất.",
+ "excerpt": "Mở Terminal → Account History, bấm phải và chọn khoảng thời gian cần gửi. Xem đầu và cuối phạm vi trước khi xuất.",
+ "category": "huong-dan",
+ "categoryName": "Hướng Dẫn Sàn",
+ "categories": [
+  "huong-dan",
+  "forex"
+ ],
+ "tags": [
+  "MT4",
+  "MetaTrader",
+  "troubleshooting"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 59,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Giữ bản gốc riêng. Tạo bản chia sẻ đã che số login, tên chủ tài khoản và các thông tin không cần thiết, rồi kiểm tra cả ảnh hoặc tệp đi kèm.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "xac-nhan-ea-ex4-duoc-mt4-nhan-truoc-khi-gan-bieu-do",
+  "kiem-tra-ea-mt4-sau-khi-tat-mo-terminal",
+  "mt5-khong-ket-noi-duoc-no-connection-invalid-account"
+ ],
+ "alternates": {
+  "vi": "/vi/xuat-bao-cao-lich-su-mt4-va-kiem-tra-truoc-khi-chia-se",
+  "en": "/en/metatrader-export-statement-mt4"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Mở Terminal → Account History, bấm phải và chọn khoảng thời gian cần gửi. Xem đầu và cuối phạm vi trước khi xuất.</li><li>Chọn Save as Report hoặc dạng báo cáo chi tiết nếu có. Mở bản lưu ngay trên máy và rà giao dịch đã đóng, khoản tiền nạp/rút và đơn vị tài khoản.</li><li>Giữ bản gốc riêng. Tạo bản chia sẻ đã che số login, tên chủ tài khoản và các thông tin không cần thiết, rồi kiểm tra cả ảnh hoặc tệp đi kèm.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Nếu tệp được đặt tên “tháng 11” nhưng dòng cuối kết thúc ngày 28, cân nhắc chọn lại ngày và đối chiếu máy chủ trước khi sử dụng báo cáo.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader4.com/en/trading-platform/help/overview/terminal\">MetaTrader 4 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/mt5-khong-ket-noi-duoc-no-connection-invalid-account\">MT5 Không Kết Nối Được Với Sàn: Lỗi No Connection, Invalid Account Và 6 Bước Kiểm Tra</a>.</p>"
+}

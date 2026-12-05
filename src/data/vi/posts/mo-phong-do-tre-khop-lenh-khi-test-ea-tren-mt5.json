@@ -1,0 +1,58 @@
+{
+ "slug": "mo-phong-do-tre-khop-lenh-khi-test-ea-tren-mt5",
+ "lang": "vi",
+ "url": "/vi/mo-phong-do-tre-khop-lenh-khi-test-ea-tren-mt5",
+ "title": "Mô phỏng độ trễ khớp lệnh khi test EA trên MT5",
+ "seoTitle": "Mô phỏng độ trễ khớp lệnh khi test EA trên MT5",
+ "description": "Chạy một lượt gốc rồi chọn độ trễ cố định hoặc ngẫu nhiên trong Tester khi phù hợp. Cố định symbol, lịch sử và bộ tham số.",
+ "excerpt": "Chạy một lượt gốc rồi chọn độ trễ cố định hoặc ngẫu nhiên trong Tester khi phù hợp. Cố định symbol, lịch sử và bộ tham số.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "strategy-testing"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 87,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Ghi rõ giả định và đối chiếu demo. Mô phỏng độ trễ kiểm tra độ nhạy, còn điều kiện thực tế phụ thuộc nguồn giá và máy chủ.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "dua-phi-gia-dinh-vao-strategy-tester-mt5-va-so-hai-kich-ban",
+  "dat-start-step-va-stop-khi-toi-uu-tham-so-ea-mt5",
+  "backtest-la-gi-backtest-ea-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/mo-phong-do-tre-khop-lenh-khi-test-ea-tren-mt5",
+  "en": "/en/metatrader-tester-execution-delay"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Chạy một lượt gốc rồi chọn độ trễ cố định hoặc ngẫu nhiên trong Tester khi phù hợp. Cố định symbol, lịch sử và bộ tham số.</li><li>So thời gian, giá và số lần bị từ chối. Nếu dùng ngẫu nhiên, chạy lại để xem mức dao động thay vì kết luận từ một lượt.</li><li>Ghi rõ giả định và đối chiếu demo. Mô phỏng độ trễ kiểm tra độ nhạy, còn điều kiện thực tế phụ thuộc nguồn giá và máy chủ.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Nếu phương pháp chỉ có kỳ vọng dương ở chế độ không trễ, kiểm tra từng lệnh bị đổi điểm khớp trước khi đánh giá thêm.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/algotrading/testing\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/backtest-la-gi-backtest-ea-mt5\">Backtest Là Gì? Cách Backtest Chiến Lược Và EA Trên MT5 Strategy Tester</a>.</p>"
+}

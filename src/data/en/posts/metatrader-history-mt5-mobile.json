@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-history-mt5-mobile",
+ "lang": "en",
+ "url": "/en/metatrader-history-mt5-mobile",
+ "title": "How to filter MT5 mobile account history by date",
+ "seoTitle": "How to filter MT5 mobile account history by date",
+ "description": "Open History, tap the period selector and set dates. Confirm the active account at the top of the application.",
+ "excerpt": "Open History, tap the period selector and set dates. Confirm the active account at the top of the application.",
+ "category": "guides",
+ "categoryName": "Guides",
+ "categories": [
+  "guides",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "accounts-platforms"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 62,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "When comparing with Desktop, record the dates, server time and filter. Redact account numbers before sharing a screenshot.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-mt5-mobile-quotes",
+  "metatrader-mt5-mobile-stop-edit",
+  "mt4-vs-mt5-differences"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-history-mt5-mobile",
+  "vi": "/vi/xem-lich-su-theo-ngay-tren-mt5-dien-thoai"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Open History, tap the period selector and set dates. Confirm the active account at the top of the application.</li><li>Choose Orders, Deals or Positions as available for the record you need. Tap an entry for details where supported.</li><li>When comparing with Desktop, record the dates, server time and filter. Redact account numbers before sharing a screenshot.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>A cancelled order may not produce a deal. When it is absent from Deals, switch to Orders and recheck the range.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/mobile_trading\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/mt4-vs-mt5-differences\">MT4 vs MT5: Key Differences And Which Platform To Choose</a>.</p>"
+}

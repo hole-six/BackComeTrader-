@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-multi-instance",
+ "lang": "en",
+ "url": "/en/metatrader-multi-instance",
+ "title": "How to manage two MT5 installations on one Windows PC",
+ "seoTitle": "How to manage two MT5 installations on one Windows PC",
+ "description": "Use different installation directories if the installer allows it. Name shortcuts by purpose, such as “MT5 Demo – testing” and “MT5 – monitoring”.",
+ "excerpt": "Use different installation directories if the installer allows it. Name shortcuts by purpose, such as “MT5 Demo – testing” and “MT5 – monitoring”.",
+ "category": "guides",
+ "categoryName": "Guides",
+ "categories": [
+  "guides",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "accounts-platforms"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 6,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Use Navigator and Journal to verify each account, server and status. If both instances run EAs, review the configurations for accidental duplicate execution on one account.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-web-vs-desktop",
+  "metatrader-update-build",
+  "mt4-vs-mt5-differences"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-multi-instance",
+  "vi": "/vi/quan-ly-hai-ban-mt5-tren-cung-mot-may-windows"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Use different installation directories if the installer allows it. Name shortcuts by purpose, such as “MT5 Demo – testing” and “MT5 – monitoring”.</li><li>In each running terminal, choose File → Open Data Folder and record the result. Copy indicators, profiles and templates only to the directory confirmed from that instance.</li><li>Use Navigator and Journal to verify each account, server and status. If both instances run EAs, review the configurations for accidental duplicate execution on one account.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>Before updating an EA, pause the intended test instance and confirm its data path. Matching themes are a poor way to distinguish two terminals.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/mt4-vs-mt5-differences\">MT4 vs MT5: Key Differences And Which Platform To Choose</a>.</p>"
+}

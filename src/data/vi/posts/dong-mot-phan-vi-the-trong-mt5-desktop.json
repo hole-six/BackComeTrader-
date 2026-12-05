@@ -1,0 +1,58 @@
+{
+ "slug": "dong-mot-phan-vi-the-trong-mt5-desktop",
+ "lang": "vi",
+ "url": "/vi/dong-mot-phan-vi-the-trong-mt5-desktop",
+ "title": "Đóng một phần vị thế trong MT5 Desktop",
+ "seoTitle": "Đóng một phần vị thế trong MT5 Desktop",
+ "description": "Trong Trade, xác nhận symbol, ticket và volume hiện tại. Mở hộp thoại đóng của đúng vị thế thay vì gửi lệnh đối chiều từ nút Buy/Sell.",
+ "excerpt": "Trong Trade, xác nhận symbol, ticket và volume hiện tại. Mở hộp thoại đóng của đúng vị thế thay vì gửi lệnh đối chiều từ nút Buy/Sell.",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức Cơ Bản",
+ "categories": [
+  "kien-thuc",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "order-management"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 35,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Sau khớp, kiểm tra deal đóng trong History và volume còn trong Trade. Kiểm tra lại mức bảo vệ hiển thị của vị thế còn mở.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "buy-stop-limit-tren-mt5-hoat-dong-theo-hai-muc-gia-nao",
+  "doc-lenh-sell-stop-limit-tren-mt5-khi-gia-giam",
+  "trailing-stop-la-gi-cach-cai-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/dong-mot-phan-vi-the-trong-mt5-desktop",
+  "en": "/en/metatrader-partial-close"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Trong Trade, xác nhận symbol, ticket và volume hiện tại. Mở hộp thoại đóng của đúng vị thế thay vì gửi lệnh đối chiều từ nút Buy/Sell.</li><li>Nhập phần muốn đóng theo bước lot của mã. Đọc lại cả lượng sẽ đóng và khối lượng còn lại, rồi xác nhận trên demo.</li><li>Sau khớp, kiểm tra deal đóng trong History và volume còn trong Trade. Kiểm tra lại mức bảo vệ hiển thị của vị thế còn mở.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Từ 0,30 lot đóng 0,10 thì dự kiến còn 0,20 lot. Nếu kết quả khác, đối chiếu volume đã khớp và toàn bộ deal thay vì gửi lại ngay.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/performing_deals\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/trailing-stop-la-gi-cach-cai-mt5\">Trailing Stop Là Gì? Cách Cài Trên MT4, MT5 Và Vì Sao Cần VPS</a>.</p>"
+}

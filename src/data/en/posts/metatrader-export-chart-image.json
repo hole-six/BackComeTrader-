@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-export-chart-image",
+ "lang": "en",
+ "url": "/en/metatrader-export-chart-image",
+ "title": "How to save an MT5 chart image for a trading journal",
+ "seoTitle": "How to save an MT5 chart image for a trading journal",
+ "description": "Prepare the chart with the symbol, timeframe, price level and timestamps required for the record. Remove irrelevant drawings.",
+ "excerpt": "Prepare the chart with the symbol, timeframe, price level and timestamps required for the record. Remove irrelevant drawings.",
+ "category": "technical-analysis",
+ "categoryName": "Technical Analysis",
+ "categories": [
+  "technical-analysis",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "charts"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 28,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "If using the operating system’s capture tools, review and redact account numbers or names before sharing. Add the server time to your annotation.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-chart-server-time",
+  "metatrader-mt4-history-center",
+  "mt4-vs-mt5-differences"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-export-chart-image",
+  "vi": "/vi/luu-anh-bieu-do-mt5-de-ghi-nhat-ky-giao-dich"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Prepare the chart with the symbol, timeframe, price level and timestamps required for the record. Remove irrelevant drawings.</li><li>Use Save As Picture where available. Choose a capture scope that preserves the price scale and entry marker, then save a local copy.</li><li>If using the operating system’s capture tools, review and redact account numbers or names before sharing. Add the server time to your annotation.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>A name such as EURUSD-H1-2026-12-05-before helps match before/after images with the ticket in your journal.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/charts_analysis/charts\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/mt4-vs-mt5-differences\">MT4 vs MT5: Key Differences And Which Platform To Choose</a>.</p>"
+}

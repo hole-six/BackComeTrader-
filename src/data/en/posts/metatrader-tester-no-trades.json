@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-tester-no-trades",
+ "lang": "en",
+ "url": "/en/metatrader-tester-no-trades",
+ "title": "Why an MT5 backtest can finish with no trades",
+ "seoTitle": "Why an MT5 backtest can finish with no trades",
+ "description": "Read Tester Journal for initialization, data and symbol/timeframe. Check Graph and Results to see whether the run reached the end of the range.",
+ "excerpt": "Read Tester Journal for initialization, data and symbol/timeframe. Check Graph and Results to see whether the run reached the end of the range.",
+ "category": "bots-tools",
+ "categoryName": "Bots & Tools",
+ "categories": [
+  "bots-tools",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "strategy-testing"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 83,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Retest a short interval with a known setup while holding other variables fixed. Separate a genuine no-signal run from rejected requests.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-tester-history-quality",
+  "metatrader-tester-drawdown",
+  "how-to-backtest-an-ea-in-mt5"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-tester-no-trades",
+  "vi": "/vi/strategy-tester-mt5-chay-xong-nhung-khong-co-lenh-cach-tim-nguyen-nhan"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Read Tester Journal for initialization, data and symbol/timeframe. Check Graph and Results to see whether the run reached the end of the range.</li><li>Check inputs, session filters, sizing, test environment and rejected requests. Use Visual Mode to inspect a point where the EA was expected to enter.</li><li>Retest a short interval with a known setup while holding other variables fixed. Separate a genuine no-signal run from rejected requests.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>If the strategy trades only 09:00–11:00, verify the historical server clock rather than using your computer time.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/algotrading/testing\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/how-to-backtest-an-ea-in-mt5\">How To Backtest An EA In MT5: Strategy Tester Guide And Report Reading</a>.</p>"
+}

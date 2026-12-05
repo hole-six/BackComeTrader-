@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-vps-latency",
+ "lang": "en",
+ "url": "/en/metatrader-vps-latency",
+ "title": "How to compare MT5 connection latency before and after VPS migration",
+ "seoTitle": "How to compare MT5 connection latency before and after VPS migration",
+ "description": "Record connection latency, broker server, observation time and location. Use the same account and server for both measurements.",
+ "excerpt": "Record connection latency, broker server, observation time and location. Use the same account and server for both measurements.",
+ "category": "bots-tools",
+ "categoryName": "Bots & Tools",
+ "categories": [
+  "bots-tools",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "virtual-hosting"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 94,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "For execution review, separate network time from prices and broker processing. Demo and live execution conditions can differ.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-vps-stop-exposure",
+  "metatrader-ea-double-instance",
+  "what-is-a-forex-vps-mt4-mt5"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-vps-latency",
+  "vi": "/vi/doc-do-tre-ket-noi-mt5-truoc-va-sau-khi-chuyen-vps"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Record connection latency, broker server, observation time and location. Use the same account and server for both measurements.</li><li>On VPS, observe multiple times during the session rather than selecting the lowest number. Record disconnections or access-point changes separately.</li><li>For execution review, separate network time from prices and broker processing. Demo and live execution conditions can differ.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>A displayed change from 70 ms to 10 ms shows lower measured connection latency. Check actual logs before claiming an equal drop in total fill time.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/virtual_hosting\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/what-is-a-forex-vps-mt4-mt5\">What Is A Forex VPS? How To Use A VPS To Run EAs On MT4 And MT5 24/7</a>.</p>"
+}

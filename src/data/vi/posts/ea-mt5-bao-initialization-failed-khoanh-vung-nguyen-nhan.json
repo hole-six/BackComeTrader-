@@ -1,0 +1,58 @@
+{
+ "slug": "ea-mt5-bao-initialization-failed-khoanh-vung-nguyen-nhan",
+ "lang": "vi",
+ "url": "/vi/ea-mt5-bao-initialization-failed-khoanh-vung-nguyen-nhan",
+ "title": "EA MT5 báo Initialization Failed: khoanh vùng nguyên nhân",
+ "seoTitle": "EA MT5 báo Initialization Failed: khoanh vùng nguyên nhân",
+ "description": "Gắn EA lên chart demo và ghi lỗi đầu tiên trong Experts, cùng symbol, timeframe và file .set đang dùng.",
+ "excerpt": "Gắn EA lên chart demo và ghi lỗi đầu tiên trong Experts, cùng symbol, timeframe và file .set đang dùng.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "strategy-testing"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 74,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Rà chỉ báo đi kèm, dữ liệu lịch sử và build. Gửi đoạn log đã che thông tin cá nhân nếu cần nhà phát triển xác minh thêm.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "chon-every-tick-hay-open-prices-only-khi-backtest-mt5",
+  "bat-visual-mode-trong-strategy-tester-mt5-de-xem-lenh-chay",
+  "backtest-la-gi-backtest-ea-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/ea-mt5-bao-initialization-failed-khoanh-vung-nguyen-nhan",
+  "en": "/en/metatrader-ea-init-failed"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Gắn EA lên chart demo và ghi lỗi đầu tiên trong Experts, cùng symbol, timeframe và file .set đang dùng.</li><li>Thử bộ mặc định trên cùng chart. Nếu chạy, nạp lại từng nhóm tham số để tìm giá trị hoặc tên mã gây lỗi.</li><li>Rà chỉ báo đi kèm, dữ liệu lịch sử và build. Gửi đoạn log đã che thông tin cá nhân nếu cần nhà phát triển xác minh thêm.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>EA gọi XAUUSD trong khi tài khoản chỉ có XAUUSDm là tình huống nên kiểm tra trước khi kết luận tệp chương trình hỏng.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/algotrading/testing\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/backtest-la-gi-backtest-ea-mt5\">Backtest Là Gì? Cách Backtest Chiến Lược Và EA Trên MT5 Strategy Tester</a>.</p>"
+}

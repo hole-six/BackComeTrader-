@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-vps-migration-precheck",
+ "lang": "en",
+ "url": "/en/metatrader-vps-migration-precheck",
+ "title": "What to check before migrating an MT5 EA to Virtual Hosting",
+ "seoTitle": "What to check before migrating an MT5 EA to Virtual Hosting",
+ "description": "Prepare required charts, symbols and inputs; remove trial robots and irrelevant charts. Confirm the selected account and hosting subscription.",
+ "excerpt": "Prepare required charts, symbols and inputs; remove trial robots and irrelevant charts. Confirm the selected account and hosting subscription.",
+ "category": "bots-tools",
+ "categoryName": "Bots & Tools",
+ "categories": [
+  "bots-tools",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "virtual-hosting"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 91,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Practise on demo, select the matching migration mode and inspect VPS logs afterward. Confirm only the intended programmes were moved.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-vps-journal",
+  "metatrader-vps-update-set",
+  "what-is-a-forex-vps-mt4-mt5"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-vps-migration-precheck",
+  "vi": "/vi/checklist-truoc-khi-chuyen-ea-mt5-len-virtual-hosting"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Prepare required charts, symbols and inputs; remove trial robots and irrelevant charts. Confirm the selected account and hosting subscription.</li><li>Check DLL, script and non-standard chart dependencies because migration has restrictions. Virtual Hosting can allow the EA to trade after synchronization even if local Algo Trading was off.</li><li>Practise on demo, select the matching migration mode and inspect VPS logs afterward. Confirm only the intended programmes were moved.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>An experimental EA chart can migrate along with the environment. Inventory attached EAs before starting migration.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/virtual_hosting/virtual_hosting_migration\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/what-is-a-forex-vps-mt4-mt5\">What Is A Forex VPS? How To Use A VPS To Run EAs On MT4 And MT5 24/7</a>.</p>"
+}

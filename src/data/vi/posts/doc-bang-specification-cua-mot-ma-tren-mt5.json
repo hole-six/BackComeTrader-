@@ -1,0 +1,58 @@
+{
+ "slug": "doc-bang-specification-cua-mot-ma-tren-mt5",
+ "lang": "vi",
+ "url": "/vi/doc-bang-specification-cua-mot-ma-tren-mt5",
+ "title": "Đọc bảng Specification của một mã trên MT5",
+ "seoTitle": "Đọc bảng Specification của một mã trên MT5",
+ "description": "Bấm phải đúng mã trong Market Watch và mở Specification. Đọc tên, loại giao dịch và đơn vị tiền liên quan đến hợp đồng.",
+ "excerpt": "Bấm phải đúng mã trong Market Watch và mở Specification. Đọc tên, loại giao dịch và đơn vị tiền liên quan đến hợp đồng.",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức Cơ Bản",
+ "categories": [
+  "kien-thuc",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "instruments"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 14,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Kiểm tra Stops Level, chế độ khớp, phiên giao dịch và swap nếu định giữ qua ngày. Lưu ảnh kèm tên máy chủ và ngày để lần sau còn bối cảnh.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "tick-size-va-point-trong-mt5-khac-nhau-the-nao",
+  "xem-gio-giao-dich-cua-tung-ma-trong-mt5",
+  "su-khac-nhau-giua-mt4-va-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/doc-bang-specification-cua-mot-ma-tren-mt5",
+  "en": "/en/metatrader-specification"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Bấm phải đúng mã trong Market Watch và mở Specification. Đọc tên, loại giao dịch và đơn vị tiền liên quan đến hợp đồng.</li><li>Ghi lại Contract Size, Tick Size và Tick Value rồi đối chiếu Min Volume, Max Volume và Volume Step. Hai công cụ cùng giá tham chiếu vẫn có thể khác cách tính khối lượng.</li><li>Kiểm tra Stops Level, chế độ khớp, phiên giao dịch và swap nếu định giữ qua ngày. Lưu ảnh kèm tên máy chủ và ngày để lần sau còn bối cảnh.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>0,01 lot có thể hợp lệ ở mã A nhưng bị từ chối ở mã B nếu Min Volume của B là 0,10. Kiểm tra bảng trước khi sửa thiết lập EA.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/market_watch\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/su-khac-nhau-giua-mt4-va-mt5\">Sự Khác Nhau Giữa MT4 Và MT5: Trader Nên Chọn Nền Tảng Nào?</a>.</p>"
+}

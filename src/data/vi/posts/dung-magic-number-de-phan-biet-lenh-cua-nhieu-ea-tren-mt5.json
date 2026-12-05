@@ -1,0 +1,58 @@
+{
+ "slug": "dung-magic-number-de-phan-biet-lenh-cua-nhieu-ea-tren-mt5",
+ "lang": "vi",
+ "url": "/vi/dung-magic-number-de-phan-biet-lenh-cua-nhieu-ea-tren-mt5",
+ "title": "Dùng Magic Number để phân biệt lệnh của nhiều EA trên MT5",
+ "seoTitle": "Dùng Magic Number để phân biệt lệnh của nhiều EA trên MT5",
+ "description": "Tìm Magic Number trong Inputs hoặc tài liệu EA. Chọn mã riêng cho từng chiến lược hay instance nếu chương trình hỗ trợ.",
+ "excerpt": "Tìm Magic Number trong Inputs hoặc tài liệu EA. Chọn mã riêng cho từng chiến lược hay instance nếu chương trình hỗ trợ.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "terminal-tools"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 75,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Rà cách EA lọc theo magic và symbol. Trên netting, deal có magic khác nhau vẫn có thể tác động một vị thế chung.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "xu-ly-loi-thieu-chi-bao-phu-thuoc-khi-nap-ea-mt5",
+  "ex4-ex5-mq4-va-mq5-khac-nhau-the-nao",
+  "backtest-la-gi-backtest-ea-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/dung-magic-number-de-phan-biet-lenh-cua-nhieu-ea-tren-mt5",
+  "en": "/en/metatrader-ea-magic-number"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Tìm Magic Number trong Inputs hoặc tài liệu EA. Chọn mã riêng cho từng chiến lược hay instance nếu chương trình hỗ trợ.</li><li>Lưu bảng mapping EA, mã, chart và magic. Ở demo, xác minh log hoặc dữ liệu xuất có gắn số mong đợi ở order hay deal.</li><li>Rà cách EA lọc theo magic và symbol. Trên netting, deal có magic khác nhau vẫn có thể tác động một vị thế chung.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Hai bot dùng 12345 sẽ khó tách. Đặt mã riêng và kiểm tra chương trình có thực sự áp bộ lọc hay không.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.mql5.com/en/docs/constants/tradingconstants/orderproperties\">MQL5 Reference</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/backtest-la-gi-backtest-ea-mt5\">Backtest Là Gì? Cách Backtest Chiến Lược Và EA Trên MT5 Strategy Tester</a>.</p>"
+}

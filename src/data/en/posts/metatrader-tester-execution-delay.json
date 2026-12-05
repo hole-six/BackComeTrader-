@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-tester-execution-delay",
+ "lang": "en",
+ "url": "/en/metatrader-tester-execution-delay",
+ "title": "How to test an MT5 EA with simulated execution delay",
+ "seoTitle": "How to test an MT5 EA with simulated execution delay",
+ "description": "Run a baseline, then choose fixed or random execution delay in Tester where appropriate. Keep symbol, history and inputs constant.",
+ "excerpt": "Run a baseline, then choose fixed or random execution delay in Tester where appropriate. Keep symbol, history and inputs constant.",
+ "category": "bots-tools",
+ "categoryName": "Bots & Tools",
+ "categories": [
+  "bots-tools",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "strategy-testing"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 87,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Document assumptions and compare with demo observations. Delay modelling tests sensitivity; real outcomes depend on the feed and server.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-tester-custom-costs",
+  "metatrader-tester-opt-range",
+  "how-to-backtest-an-ea-in-mt5"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-tester-execution-delay",
+  "vi": "/vi/mo-phong-do-tre-khop-lenh-khi-test-ea-tren-mt5"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Run a baseline, then choose fixed or random execution delay in Tester where appropriate. Keep symbol, history and inputs constant.</li><li>Compare timings, fills and rejection counts. Repeat randomized runs to see the variability instead of drawing conclusions from a single run.</li><li>Document assumptions and compare with demo observations. Delay modelling tests sensitivity; real outcomes depend on the feed and server.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>If a strategy only has positive results without simulated delay, inspect trades whose execution shifts before drawing further conclusions.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/algotrading/testing\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/how-to-backtest-an-ea-in-mt5\">How To Backtest An EA In MT5: Strategy Tester Guide And Report Reading</a>.</p>"
+}

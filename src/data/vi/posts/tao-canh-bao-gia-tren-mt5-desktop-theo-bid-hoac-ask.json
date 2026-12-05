@@ -1,0 +1,58 @@
+{
+ "slug": "tao-canh-bao-gia-tren-mt5-desktop-theo-bid-hoac-ask",
+ "lang": "vi",
+ "url": "/vi/tao-canh-bao-gia-tren-mt5-desktop-theo-bid-hoac-ask",
+ "title": "Tạo cảnh báo giá trên MT5 Desktop theo Bid hoặc Ask",
+ "seoTitle": "Tạo cảnh báo giá trên MT5 Desktop theo Bid hoặc Ask",
+ "description": "Trong Toolbox → Alerts, tạo cảnh báo rồi chọn symbol, Bid hoặc Ask, dấu so sánh và ngưỡng.",
+ "excerpt": "Trong Toolbox → Alerts, tạo cảnh báo rồi chọn symbol, Bid hoặc Ask, dấu so sánh và ngưỡng.",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức Cơ Bản",
+ "categories": [
+  "kien-thuc",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "order-management"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 67,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Thử ngưỡng gần giá, xác nhận đúng phía giá kích hoạt và xóa cảnh báo thử. Cảnh báo theo terminal cần môi trường xử lý hoạt động.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "lenh-cho-mt5-bien-mat-sau-gap-doc-history-de-biet-da-khop-hay-huy",
+  "order-deal-va-position-tren-mt5-khac-nhau-the-nao",
+  "trailing-stop-la-gi-cach-cai-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/tao-canh-bao-gia-tren-mt5-desktop-theo-bid-hoac-ask",
+  "en": "/en/metatrader-price-alert"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Trong Toolbox → Alerts, tạo cảnh báo rồi chọn symbol, Bid hoặc Ask, dấu so sánh và ngưỡng.</li><li>Chọn hành động, hạn và giới hạn lặp. Muốn nhận push, thiết lập MetaQuotes ID và chạy Test trước.</li><li>Thử ngưỡng gần giá, xác nhận đúng phía giá kích hoạt và xóa cảnh báo thử. Cảnh báo theo terminal cần môi trường xử lý hoạt động.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Ask trên 1,10020 có thể kích hoạt khi Bid còn 1,10010. Chọn phía giá theo mốc cần theo dõi.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/performing_deals\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/trailing-stop-la-gi-cach-cai-mt5\">Trailing Stop Là Gì? Cách Cài Trên MT4, MT5 Và Vì Sao Cần VPS</a>.</p>"
+}

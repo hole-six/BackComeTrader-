@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-sell-stop-limit",
+ "lang": "en",
+ "url": "/en/metatrader-sell-stop-limit",
+ "title": "How to read an MT5 Sell Stop Limit during a price decline",
+ "seoTitle": "How to read an MT5 Sell Stop Limit during a price decline",
+ "description": "Open Sell Stop Limit on demo and separate the Stop trigger from Stop Limit Price. When the falling-price condition is met, a Sell Limit is placed at…",
+ "excerpt": "Open Sell Stop Limit on demo and separate the Stop trigger from Stop Limit Price. When the falling-price condition is met, a Sell Limit is placed at the second level.",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "order-management"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 38,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Check Orders to see whether the trigger was processed, then Deals to check execution. Confirm exposure from account records.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-sl-tp-after-fill",
+  "metatrader-disable-one-click",
+  "what-is-a-trailing-stop-mt5"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-sell-stop-limit",
+  "vi": "/vi/doc-lenh-sell-stop-limit-tren-mt5-khi-gia-giam"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Open Sell Stop Limit on demo and separate the Stop trigger from Stop Limit Price. When the falling-price condition is met, a Sell Limit is placed at the second level.</li><li>Check Bid and the pricing constraints in Specification. Review expiration so you know how long the resulting limit may remain active.</li><li>Check Orders to see whether the trigger was processed, then Deals to check execution. Confirm exposure from account records.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>With a Stop at 99 and a Limit at 100, a straight decline can trigger at 99 without returning to a level where the Sell Limit at 100 can fill.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/general_concept\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/what-is-a-trailing-stop-mt5\">What Is A Trailing Stop? MT4, MT5 And VPS Guide</a>.</p>"
+}

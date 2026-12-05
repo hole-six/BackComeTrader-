@@ -1,0 +1,58 @@
+{
+ "slug": "doc-lenh-sell-stop-limit-tren-mt5-khi-gia-giam",
+ "lang": "vi",
+ "url": "/vi/doc-lenh-sell-stop-limit-tren-mt5-khi-gia-giam",
+ "title": "Đọc lệnh Sell Stop Limit trên MT5 khi giá giảm",
+ "seoTitle": "Đọc lệnh Sell Stop Limit trên MT5 khi giá giảm",
+ "description": "Mở loại Sell Stop Limit trên demo và phân biệt giá Stop với Stop Limit Price. Khi điều kiện giảm tới mốc Stop thỏa, platform đặt một Sell Limit theo…",
+ "excerpt": "Mở loại Sell Stop Limit trên demo và phân biệt giá Stop với Stop Limit Price. Khi điều kiện giảm tới mốc Stop thỏa, platform đặt một Sell Limit theo mức thứ hai.",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức Cơ Bản",
+ "categories": [
+  "kien-thuc",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "order-management"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 38,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Đối chiếu Orders để biết trigger đã xử lý chưa, rồi xem Deals để biết có khớp không. Chỉ kết luận có vị thế khi dữ liệu xác nhận.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "them-sl-tp-sau-khi-lenh-mt5-da-khop",
+  "tat-one-click-trading-de-hien-lai-buoc-xac-nhan-tren-mt5",
+  "trailing-stop-la-gi-cach-cai-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/doc-lenh-sell-stop-limit-tren-mt5-khi-gia-giam",
+  "en": "/en/metatrader-sell-stop-limit"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Mở loại Sell Stop Limit trên demo và phân biệt giá Stop với Stop Limit Price. Khi điều kiện giảm tới mốc Stop thỏa, platform đặt một Sell Limit theo mức thứ hai.</li><li>Xem Bid và các giới hạn giá trong Specification. Rà luôn thời hạn để hiểu limit có thể ở lại bao lâu sau khi được kích hoạt.</li><li>Đối chiếu Orders để biết trigger đã xử lý chưa, rồi xem Deals để biết có khớp không. Chỉ kết luận có vị thế khi dữ liệu xác nhận.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Nếu Stop là 99, Limit là 100, giá đi thẳng xuống có thể kích hoạt mốc 99 mà chưa chạm lại vùng để Sell Limit tại 100 khớp.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/general_concept\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/trailing-stop-la-gi-cach-cai-mt5\">Trailing Stop Là Gì? Cách Cài Trên MT4, MT5 Và Vì Sao Cần VPS</a>.</p>"
+}

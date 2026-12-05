@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-data-window",
+ "lang": "en",
+ "url": "/en/metatrader-data-window",
+ "title": "How to read OHLC and indicator values in MT5 Data Window",
+ "seoTitle": "How to read OHLC and indicator values in MT5 Data Window",
+ "description": "Open Data Window from View or Ctrl+D and hover over the bar under review. Read the date, time and OHLC values at the cursor position.",
+ "excerpt": "Open Data Window from View or Ctrl+D and hover over the bar under review. Read the date, time and OHLC values at the cursor position.",
+ "category": "technical-analysis",
+ "categoryName": "Technical Analysis",
+ "categories": [
+  "technical-analysis",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "charts"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 18,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "When comparing two readings, choose the same closed bar and indicator inputs. Values on the current bar can change with each tick.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-save-chart-template",
+  "metatrader-chart-profiles",
+  "mt4-vs-mt5-differences"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-data-window",
+  "vi": "/vi/cach-doc-ohlc-va-chi-bao-bang-data-window-mt5"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Open Data Window from View or Ctrl+D and hover over the bar under review. Read the date, time and OHLC values at the cursor position.</li><li>Record symbol, timeframe and timestamp before copying an indicator value. For a multi-line indicator, identify the specific buffer or line shown rather than copying an isolated number.</li><li>When comparing two readings, choose the same closed bar and indicator inputs. Values on the current bar can change with each tick.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>If H1 RSI reads 52.3 on the 10:00 bar, record the server and whether the bar was closed. An M15 value or a forming bar is a different measurement.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/charts_analysis/charts\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/mt4-vs-mt5-differences\">MT4 vs MT5: Key Differences And Which Platform To Choose</a>.</p>"
+}

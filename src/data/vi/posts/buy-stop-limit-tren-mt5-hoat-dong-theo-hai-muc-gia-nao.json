@@ -1,0 +1,58 @@
+{
+ "slug": "buy-stop-limit-tren-mt5-hoat-dong-theo-hai-muc-gia-nao",
+ "lang": "vi",
+ "url": "/vi/buy-stop-limit-tren-mt5-hoat-dong-theo-hai-muc-gia-nao",
+ "title": "Buy Stop Limit trên MT5 hoạt động theo hai mức giá nào?",
+ "seoTitle": "Buy Stop Limit trên MT5 hoạt động theo hai mức giá nào?",
+ "description": "Trong New Order, chọn Buy Stop Limit và đọc hai trường giá. Giá Stop là mốc kích hoạt yêu cầu; khi đạt điều kiện, hệ thống đặt một Buy Limit tại Stop…",
+ "excerpt": "Trong New Order, chọn Buy Stop Limit và đọc hai trường giá. Giá Stop là mốc kích hoạt yêu cầu; khi đạt điều kiện, hệ thống đặt một Buy Limit tại Stop Limit Price.",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức Cơ Bản",
+ "categories": [
+  "kien-thuc",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "order-management"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 37,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Đọc lại limit sau kích hoạt. Nếu giá không quay về vùng khớp, limit có thể còn chờ theo chính sách thời hạn đã chọn.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "doc-lenh-sell-stop-limit-tren-mt5-khi-gia-giam",
+  "them-sl-tp-sau-khi-lenh-mt5-da-khop",
+  "trailing-stop-la-gi-cach-cai-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/buy-stop-limit-tren-mt5-hoat-dong-theo-hai-muc-gia-nao",
+  "en": "/en/metatrader-buy-stop-limit"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Trong New Order, chọn Buy Stop Limit và đọc hai trường giá. Giá Stop là mốc kích hoạt yêu cầu; khi đạt điều kiện, hệ thống đặt một Buy Limit tại Stop Limit Price.</li><li>Kiểm tra phía Ask, khoảng cách tối thiểu, bước giá và việc symbol có hỗ trợ Stop Limit. Dùng demo để quan sát lệnh chuyển trạng thái trên Trade và History.</li><li>Đọc lại limit sau kích hoạt. Nếu giá không quay về vùng khớp, limit có thể còn chờ theo chính sách thời hạn đã chọn.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Mốc Stop 101 và Limit 100 minh họa hai chức năng khác nhau. Giá vượt 101 kích hoạt limit, còn giá tại vùng 100 mới liên quan tới khả năng khớp mua.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/general_concept\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/trailing-stop-la-gi-cach-cai-mt5\">Trailing Stop Là Gì? Cách Cài Trên MT4, MT5 Và Vì Sao Cần VPS</a>.</p>"
+}

@@ -1,0 +1,58 @@
+{
+ "slug": "luu-va-nap-bo-thong-so-ea-set-trong-mt5",
+ "lang": "vi",
+ "url": "/vi/luu-va-nap-bo-thong-so-ea-set-trong-mt5",
+ "title": "Lưu và nạp bộ thông số EA .set trong MT5",
+ "seoTitle": "Lưu và nạp bộ thông số EA .set trong MT5",
+ "description": "Mở Inputs của EA hoặc Strategy Tester và lưu thành .set. Đặt tên gắn phiên bản EA, mã và khung giờ.",
+ "excerpt": "Mở Inputs của EA hoặc Strategy Tester và lưu thành .set. Đặt tên gắn phiên bản EA, mã và khung giờ.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "strategy-testing"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 72,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Nếu dùng EA phiên bản khác, đối chiếu trường đổi tên và mặc định mới. Thử tester hoặc demo trước khi áp lên tài khoản đang chạy.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "ea-mt5-bao-initialization-failed-khoanh-vung-nguyen-nhan",
+  "chon-every-tick-hay-open-prices-only-khi-backtest-mt5",
+  "backtest-la-gi-backtest-ea-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/luu-va-nap-bo-thong-so-ea-set-trong-mt5",
+  "en": "/en/metatrader-ea-input-set"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Mở Inputs của EA hoặc Strategy Tester và lưu thành .set. Đặt tên gắn phiên bản EA, mã và khung giờ.</li><li>Khi nạp, chọn đúng chương trình, Load rồi rà volume, giới hạn mở lệnh, magic và bộ lọc mã.</li><li>Nếu dùng EA phiên bản khác, đối chiếu trường đổi tên và mặc định mới. Thử tester hoặc demo trước khi áp lên tài khoản đang chạy.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Tệp cho EURUSD M15 không chứa toàn bộ điều kiện máy chủ. Khi nạp sang vàng, kiểm tra lại tham số khoảng cách và khối lượng.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/algotrading/testing\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/backtest-la-gi-backtest-ea-mt5\">Backtest Là Gì? Cách Backtest Chiến Lược Và EA Trên MT5 Strategy Tester</a>.</p>"
+}

@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-tester-agents",
+ "lang": "en",
+ "url": "/en/metatrader-tester-agents",
+ "title": "How to inspect inactive MT5 local tester agents",
+ "seoTitle": "How to inspect inactive MT5 local tester agents",
+ "description": "Open Strategy Tester → Agents and check which local agents are enabled. Confirm whether you selected Visualization or Optimization, since they use…",
+ "excerpt": "Open Strategy Tester → Agents and check which local agents are enabled. Confirm whether you selected Visualization or Optimization, since they use agents differently.",
+ "category": "bots-tools",
+ "categoryName": "Bots & Tools",
+ "categories": [
+  "bots-tools",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "strategy-testing"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 90,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Run a short, single-symbol test with one local agent. Expand agent use or parameter ranges after the basic run succeeds.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-ea-input-set",
+  "metatrader-ea-init-failed",
+  "how-to-backtest-an-ea-in-mt5"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-tester-agents",
+  "vi": "/vi/kiem-tra-vi-sao-local-agent-mt5-khong-chay-backtest"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Open Strategy Tester → Agents and check which local agents are enabled. Confirm whether you selected Visualization or Optimization, since they use agents differently.</li><li>Read Tester Journal around agent startup. Check for missing history, programme dependencies or resource errors before changing settings.</li><li>Run a short, single-symbol test with one local agent. Expand agent use or parameter ranges after the basic run succeeds.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>Several idle agents during a single test can be expected. Check the selected mode and actual processing progress.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/algotrading/metatester\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/how-to-backtest-an-ea-in-mt5\">How To Backtest An EA In MT5: Strategy Tester Guide And Report Reading</a>.</p>"
+}

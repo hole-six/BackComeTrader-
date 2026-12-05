@@ -1,0 +1,58 @@
+{
+ "slug": "doc-do-tre-ket-noi-mt5-truoc-va-sau-khi-chuyen-vps",
+ "lang": "vi",
+ "url": "/vi/doc-do-tre-ket-noi-mt5-truoc-va-sau-khi-chuyen-vps",
+ "title": "Đọc độ trễ kết nối MT5 trước và sau khi chuyển VPS",
+ "seoTitle": "Đọc độ trễ kết nối MT5 trước và sau khi chuyển VPS",
+ "description": "Ghi số đo kết nối trên terminal hiện tại và máy chủ giao dịch, cùng giờ và địa điểm đo. Dùng cùng account/server khi so.",
+ "excerpt": "Ghi số đo kết nối trên terminal hiện tại và máy chủ giao dịch, cùng giờ và địa điểm đo. Dùng cùng account/server khi so.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "virtual-hosting"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 94,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Khi dùng báo cáo khớp, tách thời gian mạng khỏi giá và xử lý phía sàn. Demo có thể cho môi trường thực thi khác tài khoản thật.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "kiem-tra-vi-the-truoc-khi-dung-ea-hoac-vps-mt5",
+  "phat-hien-ea-mt5-chay-hai-noi-va-gui-lenh-trung",
+  "vps-forex-la-gi-cach-dung-vps-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/doc-do-tre-ket-noi-mt5-truoc-va-sau-khi-chuyen-vps",
+  "en": "/en/metatrader-vps-latency"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Ghi số đo kết nối trên terminal hiện tại và máy chủ giao dịch, cùng giờ và địa điểm đo. Dùng cùng account/server khi so.</li><li>Sau khi mở VPS, quan sát qua vài thời điểm trong phiên thay vì chỉ lấy một giá trị thấp nhất. Ghi riêng những lần mất kết nối hoặc chuyển điểm truy cập.</li><li>Khi dùng báo cáo khớp, tách thời gian mạng khỏi giá và xử lý phía sàn. Demo có thể cho môi trường thực thi khác tài khoản thật.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Ping hiển thị giảm từ 70 ms xuống 10 ms nghĩa là số đo kết nối giảm. So nhật ký cụ thể trước khi kết luận toàn bộ thời gian khớp giảm tương ứng.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/virtual_hosting\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/vps-forex-la-gi-cach-dung-vps-mt5\">VPS Forex Là Gì? Cách Dùng VPS Chạy EA Trên MT4, MT5 24/7</a>.</p>"
+}

@@ -1,0 +1,58 @@
+{
+ "slug": "khoi-phuc-mt5-sau-khi-may-tinh-khoi-dong-lai",
+ "lang": "vi",
+ "url": "/vi/khoi-phuc-mt5-sau-khi-may-tinh-khoi-dong-lai",
+ "title": "Khôi phục MT5 sau khi máy tính khởi động lại",
+ "seoTitle": "Khôi phục MT5 sau khi máy tính khởi động lại",
+ "description": "Mở lại đúng shortcut, rà Navigator và Journal để biết terminal đã kết nối với máy chủ nào. Hai biểu đồ giống nhau có thể thuộc hai terminal khác nhau.",
+ "excerpt": "Mở lại đúng shortcut, rà Navigator và Journal để biết terminal đã kết nối với máy chủ nào. Hai biểu đồ giống nhau có thể thuộc hai terminal khác nhau.",
+ "category": "huong-dan",
+ "categoryName": "Hướng Dẫn Sàn",
+ "categories": [
+  "huong-dan",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "accounts-platforms"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 9,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Kiểm tra chart, tham số, quyền Algo Trading và thời gian hoạt động của thị trường. Nếu còn một phiên chạy ở VPS, xác định phiên nào chịu trách nhiệm gửi lệnh.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "tim-dung-may-chu-dang-nhap-mt5-tren-dien-thoai",
+  "dung-crosshair-tren-mt5-dien-thoai-de-doi-chieu-mot-cay-nen",
+  "su-khac-nhau-giua-mt4-va-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/khoi-phuc-mt5-sau-khi-may-tinh-khoi-dong-lai",
+  "en": "/en/metatrader-recover-session"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Mở lại đúng shortcut, rà Navigator và Journal để biết terminal đã kết nối với máy chủ nào. Hai biểu đồ giống nhau có thể thuộc hai terminal khác nhau.</li><li>Đọc Trade và History để đối chiếu vị thế và lệnh chờ với trạng thái trước lúc khởi động lại. Xử lý bất kỳ sai khác nào trước khi cho EA hoạt động tiếp.</li><li>Kiểm tra chart, tham số, quyền Algo Trading và thời gian hoạt động của thị trường. Nếu còn một phiên chạy ở VPS, xác định phiên nào chịu trách nhiệm gửi lệnh.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Có biểu đồ và vị thế trong Trade chỉ xác nhận phần giao diện đã mở. Dòng init trong Experts giúp kiểm tra EA đã khởi tạo hay chưa.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/su-khac-nhau-giua-mt4-va-mt5\">Sự Khác Nhau Giữa MT4 Và MT5: Trader Nên Chọn Nền Tảng Nào?</a>.</p>"
+}

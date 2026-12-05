@@ -1,0 +1,58 @@
+{
+ "slug": "dua-phi-gia-dinh-vao-strategy-tester-mt5-va-so-hai-kich-ban",
+ "lang": "vi",
+ "url": "/vi/dua-phi-gia-dinh-vao-strategy-tester-mt5-va-so-hai-kich-ban",
+ "title": "Đưa phí giả định vào Strategy Tester MT5 và so hai kịch bản",
+ "seoTitle": "Đưa phí giả định vào Strategy Tester MT5 và so hai kịch bản",
+ "description": "Lưu lượt gốc với chính xác symbol, dữ liệu, mô hình và tiền nạp. Ghi commission, swap và điều kiện mã có sẵn trong cấu hình.",
+ "excerpt": "Lưu lượt gốc với chính xác symbol, dữ liệu, mô hình và tiền nạp. Ghi commission, swap và điều kiện mã có sẵn trong cấu hình.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "strategy-testing"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 88,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "So kết quả ròng, số lệnh và drawdown. Nếu phí khác làm EA giảm vốn sớm, so cả chuỗi trade để xem thay đổi đến từ đâu.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "dat-start-step-va-stop-khi-toi-uu-tham-so-ea-mt5",
+  "kiem-tra-vi-sao-local-agent-mt5-khong-chay-backtest",
+  "backtest-la-gi-backtest-ea-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/dua-phi-gia-dinh-vao-strategy-tester-mt5-va-so-hai-kich-ban",
+  "en": "/en/metatrader-tester-custom-costs"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Lưu lượt gốc với chính xác symbol, dữ liệu, mô hình và tiền nạp. Ghi commission, swap và điều kiện mã có sẵn trong cấu hình.</li><li>Dùng tùy chọn symbol hoặc thiết lập thử nghiệm nâng cao để thay một điều kiện chi phí cho một lượt riêng, khi build hỗ trợ. Giữ nguyên phần còn lại.</li><li>So kết quả ròng, số lệnh và drawdown. Nếu phí khác làm EA giảm vốn sớm, so cả chuỗi trade để xem thay đổi đến từ đâu.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Ví dụ kiểm tra cùng bộ luật với hai giả định commission. Ghi rõ giả định là dữ liệu thử chứ không gắn nhãn là biểu phí sàn hiện hành.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/algotrading/strategy_optimization\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/backtest-la-gi-backtest-ea-mt5\">Backtest Là Gì? Cách Backtest Chiến Lược Và EA Trên MT5 Strategy Tester</a>.</p>"
+}

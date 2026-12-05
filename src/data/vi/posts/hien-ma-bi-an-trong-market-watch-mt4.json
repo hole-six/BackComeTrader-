@@ -1,0 +1,58 @@
+{
+ "slug": "hien-ma-bi-an-trong-market-watch-mt4",
+ "lang": "vi",
+ "url": "/vi/hien-ma-bi-an-trong-market-watch-mt4",
+ "title": "Hiện mã bị ẩn trong Market Watch MT4",
+ "seoTitle": "Hiện mã bị ẩn trong Market Watch MT4",
+ "description": "Mở Ctrl+M, bấm phải và chọn Symbols để xem danh sách theo nhóm. Tìm nhóm Forex, Metals hoặc nhóm do sàn đặt tên.",
+ "excerpt": "Mở Ctrl+M, bấm phải và chọn Symbols để xem danh sách theo nhóm. Tìm nhóm Forex, Metals hoặc nhóm do sàn đặt tên.",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức Cơ Bản",
+ "categories": [
+  "kien-thuc",
+  "forex"
+ ],
+ "tags": [
+  "MT4",
+  "MetaTrader",
+  "instruments"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 12,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Nếu mã không có trong Symbols, thử xác nhận đang kết nối đúng máy chủ và tra danh mục của loại tài khoản tại sàn. Show All chỉ mở các mã máy chủ đã cung cấp.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "hau-to-xauusdm-va-eurusd-a-tren-mt5-nghia-la-gi",
+  "doc-bang-specification-cua-mot-ma-tren-mt5",
+  "su-khac-nhau-giua-mt4-va-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/hien-ma-bi-an-trong-market-watch-mt4",
+  "en": "/en/metatrader-show-hidden-symbol"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Mở Ctrl+M, bấm phải và chọn Symbols để xem danh sách theo nhóm. Tìm nhóm Forex, Metals hoặc nhóm do sàn đặt tên.</li><li>Chọn đúng mã, kể cả hậu tố, rồi dùng Show. Mở Chart Window từ hàng vừa thêm và đối chiếu tên mã trên tab chart.</li><li>Nếu mã không có trong Symbols, thử xác nhận đang kết nối đúng máy chủ và tra danh mục của loại tài khoản tại sàn. Show All chỉ mở các mã máy chủ đã cung cấp.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Nếu cùng thấy GOLD và XAUUSD, mở Specification để so kích thước hợp đồng, tick size và thời gian thay vì mặc định hai dòng giống nhau.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader4.com/en/trading-platform/help/overview/market_watch\">MetaTrader 4 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/su-khac-nhau-giua-mt4-va-mt5\">Sự Khác Nhau Giữa MT4 Và MT5: Trader Nên Chọn Nền Tảng Nào?</a>.</p>"
+}

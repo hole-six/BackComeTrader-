@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-disable-one-click",
+ "lang": "en",
+ "url": "/en/metatrader-disable-one-click",
+ "title": "How to turn off MT5 One Click Trading and restore order review",
+ "seoTitle": "How to turn off MT5 One Click Trading and restore order review",
+ "description": "Open Desktop Tools → Options → Trade, find One Click Trading and turn it off. Hiding the visible chart panel is a separate action.",
+ "excerpt": "Open Desktop Tools → Options → Trade, find One Click Trading and turn it off. Hiding the visible chart panel is a separate action.",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "order-management"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 40,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Check other terminals or devices too if you trade from several installations, since interface settings can be device-specific.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-price-alert",
+  "metatrader-pending-missing-after-gap",
+  "what-is-a-trailing-stop-mt5"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-disable-one-click",
+  "vi": "/vi/tat-one-click-trading-de-hien-lai-buoc-xac-nhan-tren-mt5"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Open Desktop Tools → Options → Trade, find One Click Trading and turn it off. Hiding the visible chart panel is a separate action.</li><li>On a demo chart, use the New Order flow and verify that the ticket lets you review the symbol, volume and order type.</li><li>Check other terminals or devices too if you trade from several installations, since interface settings can be device-specific.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>Collapsing the panel can leave One Click Trading enabled. Confirm using Options and a demo order workflow.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/performing_deals\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/what-is-a-trailing-stop-mt5\">What Is A Trailing Stop? MT4, MT5 And VPS Guide</a>.</p>"
+}

@@ -1,0 +1,58 @@
+{
+ "slug": "bat-duong-ask-de-doc-chenh-lech-gia-tren-chart-mt5",
+ "lang": "vi",
+ "url": "/vi/bat-duong-ask-de-doc-chenh-lech-gia-tren-chart-mt5",
+ "title": "Bật đường Ask để đọc chênh lệch giá trên chart MT5",
+ "seoTitle": "Bật đường Ask để đọc chênh lệch giá trên chart MT5",
+ "description": "Mở Chart Properties trên Desktop với F8 hoặc menu chuột phải. Bật Show Ask Price Line trong phần hiển thị của biểu đồ.",
+ "excerpt": "Mở Chart Properties trên Desktop với F8 hoặc menu chuột phải. Bật Show Ask Price Line trong phần hiển thị của biểu đồ.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "charts"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 17,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Quan sát khi spread thay đổi và bật Data Window nếu cần đọc chính xác nến. Trước khi tra lệnh đã khớp, ghi thêm phía giá liên quan và giờ máy chủ.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "cach-doc-ohlc-va-chi-bao-bang-data-window-mt5",
+  "luu-template-mt4-ma-tranh-gan-ea-vao-chart-ngoai-y-muon",
+  "su-khac-nhau-giua-mt4-va-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/bat-duong-ask-de-doc-chenh-lech-gia-tren-chart-mt5",
+  "en": "/en/metatrader-bid-ask-line"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Mở Chart Properties trên Desktop với F8 hoặc menu chuột phải. Bật Show Ask Price Line trong phần hiển thị của biểu đồ.</li><li>So hai đường với Bid và Ask trong Market Watch. Nhiều chart OTC hiển thị nến dựa trên Bid, còn các mã sàn cung cấp có thể dùng kiểu xây dựng khác.</li><li>Quan sát khi spread thay đổi và bật Data Window nếu cần đọc chính xác nến. Trước khi tra lệnh đã khớp, ghi thêm phía giá liên quan và giờ máy chủ.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Ví dụ Bid 1,10000 và Ask 1,10020. Một đường bổ sung có thể giải thích vì sao giá mua nhìn khác đường giá của nến, dù hai giá đến từ cùng một tick.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/charts_analysis/charts\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/su-khac-nhau-giua-mt4-va-mt5\">Sự Khác Nhau Giữa MT4 Và MT5: Trader Nên Chọn Nền Tảng Nào?</a>.</p>"
+}

@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-tester-opt-range",
+ "lang": "en",
+ "url": "/en/metatrader-tester-opt-range",
+ "title": "How to set an MT5 EA optimization range and step",
+ "seoTitle": "How to set an MT5 EA optimization range and step",
+ "description": "In Inputs, select only parameters that need optimization and set valid Start, Step and Stop. Keep risk settings fixed when testing a signal parameter.",
+ "excerpt": "In Inputs, select only parameters that need optimization and set valid Start, Step and Stop. Keep risk settings fixed when testing a signal parameter.",
+ "category": "bots-tools",
+ "categoryName": "Bots & Tools",
+ "categories": [
+  "bots-tools",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "strategy-testing"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 89,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Retain neighbouring results and run forward checks. A single strong peak surrounded by weak settings deserves scrutiny.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-tester-agents",
+  "metatrader-ea-input-set",
+  "how-to-backtest-an-ea-in-mt5"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-tester-opt-range",
+  "vi": "/vi/dat-start-step-va-stop-khi-toi-uu-tham-so-ea-mt5"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>In Inputs, select only parameters that need optimization and set valid Start, Step and Stop. Keep risk settings fixed when testing a signal parameter.</li><li>Estimate exhaustive combinations. Start with coarse steps to find stable ranges, then refine only when justified.</li><li>Retain neighbouring results and run forward checks. A single strong peak surrounded by weak settings deserves scrutiny.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>A 10–30 range with step 5 gives five values. Paired with another five-value input, that makes up to 25 exhaustive combinations.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/algotrading/strategy_optimization\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/how-to-backtest-an-ea-in-mt5\">How To Backtest An EA In MT5: Strategy Tester Guide And Report Reading</a>.</p>"
+}

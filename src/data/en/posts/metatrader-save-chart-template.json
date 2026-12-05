@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-save-chart-template",
+ "lang": "en",
+ "url": "/en/metatrader-save-chart-template",
+ "title": "How to save an MT4 template without carrying an unintended EA",
+ "seoTitle": "How to save an MT4 template without carrying an unintended EA",
+ "description": "Start from a demo or a clean chart. Set colours, chart type and indicators, then check whether an EA is attached before saving.",
+ "excerpt": "Start from a demo or a clean chart. Set colours, chart type and indicators, then check whether an EA is attached before saving.",
+ "category": "technical-analysis",
+ "categoryName": "Technical Analysis",
+ "categories": [
+  "technical-analysis",
+  "forex"
+ ],
+ "tags": [
+  "MT4",
+  "MetaTrader",
+  "charts"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 19,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Load the template on a separate demo chart with AutoTrading off. Inspect the indicator list and EA status before applying it elsewhere.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-chart-profiles",
+  "metatrader-detach-chart",
+  "mt4-vs-mt5-differences"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-save-chart-template",
+  "vi": "/vi/luu-template-mt4-ma-tranh-gan-ea-vao-chart-ngoai-y-muon"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Start from a demo or a clean chart. Set colours, chart type and indicators, then check whether an EA is attached before saving.</li><li>For a visual-only preset, remove the EA first. Use Charts → Template → Save Template and choose a descriptive name such as “Dark layout – RSI”.</li><li>Load the template on a separate demo chart with AutoTrading off. Inspect the indicator list and EA status before applying it elsewhere.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>A TPL can include an EA and its inputs. Check that part before re-enabling AutoTrading after loading an old template on a different symbol.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader4.com/en/trading-platform/help/chart_management/templates\">MetaTrader 4 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/mt4-vs-mt5-differences\">MT4 vs MT5: Key Differences And Which Platform To Choose</a>.</p>"
+}

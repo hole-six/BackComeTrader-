@@ -1,0 +1,58 @@
+{
+ "slug": "sua-loi-invalid-stops-10016-tren-mt5",
+ "lang": "vi",
+ "url": "/vi/sua-loi-invalid-stops-10016-tren-mt5",
+ "title": "Sửa lỗi Invalid Stops 10016 trên MT5",
+ "seoTitle": "Sửa lỗi Invalid Stops 10016 trên MT5",
+ "description": "Đọc dòng lỗi trong Journal hoặc Experts và chép symbol, hướng lệnh, Bid/Ask, giá đặt cùng S/L và T/P ở thời điểm gửi.",
+ "excerpt": "Đọc dòng lỗi trong Journal hoặc Experts và chép symbol, hướng lệnh, Bid/Ask, giá đặt cùng S/L và T/P ở thời điểm gửi.",
+ "category": "huong-dan",
+ "categoryName": "Hướng Dẫn Sàn",
+ "categories": [
+  "huong-dan",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "troubleshooting"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 41,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Tách lỗi đặt lệnh mới với lỗi sửa vị thế. Thử trên demo cùng loại tài khoản và giữ lại giá trị cũ để tránh nới mức chịu lỗ trên lệnh thật chỉ để hết lỗi.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "mt5-bao-invalid-volume-10014-thi-kiem-tra-lot-o-dau",
+  "loi-no-money-10019-tren-mt5-khac-thieu-so-du-the-nao",
+  "mt5-khong-ket-noi-duoc-no-connection-invalid-account"
+ ],
+ "alternates": {
+  "vi": "/vi/sua-loi-invalid-stops-10016-tren-mt5",
+  "en": "/en/metatrader-invalid-stops"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Đọc dòng lỗi trong Journal hoặc Experts và chép symbol, hướng lệnh, Bid/Ask, giá đặt cùng S/L và T/P ở thời điểm gửi.</li><li>Mở Specification để kiểm tra Stops Level, Freeze Level và Tick Size. Xem mức bảo vệ nằm đúng phía của giá liên quan và có nằm trên bước giá hợp lệ.</li><li>Tách lỗi đặt lệnh mới với lỗi sửa vị thế. Thử trên demo cùng loại tài khoản và giữ lại giá trị cũ để tránh nới mức chịu lỗ trên lệnh thật chỉ để hết lỗi.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Nếu giá đổi trước khi máy chủ nhận yêu cầu, khoảng cách tính khi bấm có thể khác khi kiểm tra. Ghi timestamp và tick gần lúc lỗi nhất.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.mql5.com/en/docs/constants/errorswarnings/enum_trade_return_codes\">MQL5 Reference</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/mt5-khong-ket-noi-duoc-no-connection-invalid-account\">MT5 Không Kết Nối Được Với Sàn: Lỗi No Connection, Invalid Account Và 6 Bước Kiểm Tra</a>.</p>"
+}

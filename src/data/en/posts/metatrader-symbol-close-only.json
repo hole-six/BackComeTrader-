@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-symbol-close-only",
+ "lang": "en",
+ "url": "/en/metatrader-symbol-close-only",
+ "title": "How to identify a close-only symbol in MT5",
+ "seoTitle": "How to identify a close-only symbol in MT5",
+ "description": "Open Specification and inspect Trade Mode for the affected symbol. Record the full name because variants can have different modes.",
+ "excerpt": "Open Specification and inspect Trade Mode for the affected symbol. Record the full name because variants can have different modes.",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "instruments"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 96,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Check broker notices for expirations or symbol transitions where relevant. When contacting support include the exact symbol, time and account type.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-market-watch-columns",
+  "metatrader-show-hidden-symbol",
+  "mt4-vs-mt5-differences"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-symbol-close-only",
+  "vi": "/vi/mt5-chi-cho-dong-lenh-o-mot-ma-doc-che-do-close-only"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Open Specification and inspect Trade Mode for the affected symbol. Record the full name because variants can have different modes.</li><li>Compare the request with permitted actions. Close Only can allow reduction or closure of existing exposure under the server’s rules.</li><li>Check broker notices for expirations or symbol transitions where relevant. When contacting support include the exact symbol, time and account type.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>If the expiring symbol becomes close-only while the next contract trades, read the roll notice and review existing orders before using the replacement.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/market_watch\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/mt4-vs-mt5-differences\">MT4 vs MT5: Key Differences And Which Platform To Choose</a>.</p>"
+}

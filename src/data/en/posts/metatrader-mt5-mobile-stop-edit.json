@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-mt5-mobile-stop-edit",
+ "lang": "en",
+ "url": "/en/metatrader-mt5-mobile-stop-edit",
+ "title": "How to verify an MT5 mobile Stop Loss change",
+ "seoTitle": "How to verify an MT5 mobile Stop Loss change",
+ "description": "Open Trade and choose the position’s modify action. Confirm symbol, side and size when several rows look alike.",
+ "excerpt": "Open Trade and choose the position’s modify action. Confirm symbol, side and size when several rows look alike.",
+ "category": "guides",
+ "categoryName": "Guides",
+ "categories": [
+  "guides",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "accounts-platforms"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 66,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Reopen the position. If connectivity dropped during submission, read the server state after reconnecting before deciding to retry.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-windows-demo",
+  "metatrader-demo-real",
+  "mt4-vs-mt5-differences"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-mt5-mobile-stop-edit",
+  "vi": "/vi/sua-stop-loss-tren-mt5-mobile-va-kiem-tra-da-luu"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Open Trade and choose the position’s modify action. Confirm symbol, side and size when several rows look alike.</li><li>Enter an S/L aligned with the broker’s distance and tick increments. Review the price and ticket before submitting.</li><li>Reopen the position. If connectivity dropped during submission, read the server state after reconnecting before deciding to retry.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>Changing 1.08000 to 1.08100 succeeds when the position details show 1.08100 and the request was accepted.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/mobile_trading\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/mt4-vs-mt5-differences\">MT4 vs MT5: Key Differences And Which Platform To Choose</a>.</p>"
+}

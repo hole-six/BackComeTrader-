@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-update-build",
+ "lang": "en",
+ "url": "/en/metatrader-update-build",
+ "title": "How to find the MT5 build number before reporting an issue",
+ "seoTitle": "How to find the MT5 build number before reporting an issue",
+ "description": "Open Help → About in the affected terminal. Record the build, operating system and time of the incident, since one computer can host several terminals.",
+ "excerpt": "Open Help → About in the affected terminal. Record the build, operating system and time of the incident, since one computer can host several terminals.",
+ "category": "guides",
+ "categoryName": "Guides",
+ "categories": [
+  "guides",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "accounts-platforms"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 8,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "If it started after an update, reproduce it on demo with the same symbol, timeframe and inputs. Note whether a second terminal build shows the same symptom.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-recover-session",
+  "metatrader-mobile-server",
+  "mt4-vs-mt5-differences"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-update-build",
+  "vi": "/vi/xem-so-build-mt5-truoc-khi-bao-loi"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Open Help → About in the affected terminal. Record the build, operating system and time of the incident, since one computer can host several terminals.</li><li>Check Journal around startup or the failure. For an indicator or EA, record its version and include only the log excerpt relevant to the issue.</li><li>If it started after an update, reproduce it on demo with the same symbol, timeframe and inputs. Note whether a second terminal build shows the same symptom.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>“The EA does not run” is less actionable than a build number, EA version, H1 timeframe, initialization time and the exact Experts message.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/mt4-vs-mt5-differences\">MT4 vs MT5: Key Differences And Which Platform To Choose</a>.</p>"
+}

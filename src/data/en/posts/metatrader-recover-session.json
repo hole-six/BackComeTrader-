@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-recover-session",
+ "lang": "en",
+ "url": "/en/metatrader-recover-session",
+ "title": "How to verify MT5 after a Windows restart",
+ "seoTitle": "How to verify MT5 after a Windows restart",
+ "description": "Open the intended shortcut and check Navigator and Journal for the server connection. Two identical chart layouts can belong to separate terminals.",
+ "excerpt": "Open the intended shortcut and check Navigator and Journal for the server connection. Two identical chart layouts can belong to separate terminals.",
+ "category": "guides",
+ "categoryName": "Guides",
+ "categories": [
+  "guides",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "accounts-platforms"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 9,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Check charts, inputs, Algo Trading permission and the market session. If a VPS copy is still running, confirm which instance is responsible for placing orders.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-mobile-server",
+  "metatrader-mobile-crosshair",
+  "mt4-vs-mt5-differences"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-recover-session",
+  "vi": "/vi/khoi-phuc-mt5-sau-khi-may-tinh-khoi-dong-lai"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Open the intended shortcut and check Navigator and Journal for the server connection. Two identical chart layouts can belong to separate terminals.</li><li>Compare Trade and History against the state before restart. Investigate any discrepancy before allowing the EA to continue.</li><li>Check charts, inputs, Algo Trading permission and the market session. If a VPS copy is still running, confirm which instance is responsible for placing orders.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>Visible charts and positions establish that the interface is open. The initialization entry in Experts helps establish whether the EA actually started.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/mt4-vs-mt5-differences\">MT4 vs MT5: Key Differences And Which Platform To Choose</a>.</p>"
+}

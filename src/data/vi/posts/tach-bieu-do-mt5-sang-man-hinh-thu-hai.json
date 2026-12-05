@@ -1,0 +1,58 @@
+{
+ "slug": "tach-bieu-do-mt5-sang-man-hinh-thu-hai",
+ "lang": "vi",
+ "url": "/vi/tach-bieu-do-mt5-sang-man-hinh-thu-hai",
+ "title": "Tách biểu đồ MT5 sang màn hình thứ hai",
+ "seoTitle": "Tách biểu đồ MT5 sang màn hình thứ hai",
+ "description": "Mở menu chuột phải trên chart, bỏ Docked nếu có, rồi kéo cửa sổ chart sang màn hình thứ hai.",
+ "excerpt": "Mở menu chuột phải trên chart, bỏ Docked nếu có, rồi kéo cửa sổ chart sang màn hình thứ hai.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "charts"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 21,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Muốn đưa chart về lại, bật Docked trong menu của cửa sổ. Trước khi rút màn hình phụ, ghim lại chart để cửa sổ không nằm ngoài vùng nhìn.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "dung-auto-scroll-va-chart-shift-tren-mt5-dung-luc",
+  "them-m2-m3-va-h2-vao-thanh-khung-thoi-gian-mt5",
+  "su-khac-nhau-giua-mt4-va-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/tach-bieu-do-mt5-sang-man-hinh-thu-hai",
+  "en": "/en/metatrader-detach-chart"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Mở menu chuột phải trên chart, bỏ Docked nếu có, rồi kéo cửa sổ chart sang màn hình thứ hai.</li><li>Kiểm tra tỷ lệ hiển thị và tên symbol trên hai cửa sổ. Nếu bật One Click Trading, thử xác nhận trên demo chart nào đang nhận thao tác.</li><li>Muốn đưa chart về lại, bật Docked trong menu của cửa sổ. Trước khi rút màn hình phụ, ghim lại chart để cửa sổ không nằm ngoài vùng nhìn.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Khi theo dõi cùng mã trên H1 và M5, đặt tên chart hoặc dùng màu viền khác để nhận ra đúng khung đang làm việc.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/charts_analysis/charts\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/su-khac-nhau-giua-mt4-va-mt5\">Sự Khác Nhau Giữa MT4 Và MT5: Trader Nên Chọn Nền Tảng Nào?</a>.</p>"
+}

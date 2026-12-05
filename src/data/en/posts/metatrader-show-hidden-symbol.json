@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-show-hidden-symbol",
+ "lang": "en",
+ "url": "/en/metatrader-show-hidden-symbol",
+ "title": "How to reveal a hidden symbol in MT4 Market Watch",
+ "seoTitle": "How to reveal a hidden symbol in MT4 Market Watch",
+ "description": "Open Ctrl+M, right-click and choose Symbols to browse available groups. Look for Forex, Metals or the broker’s own group labels.",
+ "excerpt": "Open Ctrl+M, right-click and choose Symbols to browse available groups. Look for Forex, Metals or the broker’s own group labels.",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "forex"
+ ],
+ "tags": [
+  "MT4",
+  "MetaTrader",
+  "instruments"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 12,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "When a symbol is absent even from Symbols, check the server and broker catalogue for that account type. Show All reveals only symbols the server makes available.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-symbol-suffix",
+  "metatrader-specification",
+  "mt4-vs-mt5-differences"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-show-hidden-symbol",
+  "vi": "/vi/hien-ma-bi-an-trong-market-watch-mt4"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Open Ctrl+M, right-click and choose Symbols to browse available groups. Look for Forex, Metals or the broker’s own group labels.</li><li>Select the exact symbol, including the suffix, and choose Show. Open its Chart Window and compare the tab name with the selected row.</li><li>When a symbol is absent even from Symbols, check the server and broker catalogue for that account type. Show All reveals only symbols the server makes available.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>If GOLD and XAUUSD both appear, compare contract size, tick size and sessions under Specification before treating them as interchangeable.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader4.com/en/trading-platform/help/overview/market_watch\">MetaTrader 4 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/mt4-vs-mt5-differences\">MT4 vs MT5: Key Differences And Which Platform To Choose</a>.</p>"
+}

@@ -1,0 +1,58 @@
+{
+ "slug": "tinh-ket-qua-rong-theo-deal-mt5-co-phi-va-swap",
+ "lang": "vi",
+ "url": "/vi/tinh-ket-qua-rong-theo-deal-mt5-co-phi-va-swap",
+ "title": "Tính kết quả ròng theo deal MT5 có phí và swap",
+ "seoTitle": "Tính kết quả ròng theo deal MT5 có phí và swap",
+ "description": "Xuất báo cáo đúng kỳ, nhóm deal theo vị thế và ghi dấu của Profit, Commission, Fee, Swap theo currency tài khoản.",
+ "excerpt": "Xuất báo cáo đúng kỳ, nhóm deal theo vị thế và ghi dấu của Profit, Commission, Fee, Swap theo currency tài khoản.",
+ "category": "quan-ly-von",
+ "categoryName": "Quản Lý Vốn & Tâm Lý",
+ "categories": [
+  "quan-ly-von",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "history"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 64,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Loại nạp/rút khỏi phép tính hiệu quả. Kiểm tra khoản phí xuất hiện trên từng deal hay ở dòng hạch toán riêng.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "doc-margin-level-tren-mt5-tu-equity-va-ky-quy",
+  "cach-tach-spread-va-commission-khi-kiem-tra-chi-phi-trong-mt5",
+  "trailing-stop-la-gi-cach-cai-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/tinh-ket-qua-rong-theo-deal-mt5-co-phi-va-swap",
+  "en": "/en/metatrader-net-profit-reconcile"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Xuất báo cáo đúng kỳ, nhóm deal theo vị thế và ghi dấu của Profit, Commission, Fee, Swap theo currency tài khoản.</li><li>Cộng các cột tách riêng theo cách báo cáo ghi. Tránh cộng một khoản phí đã nằm trong tổng ròng.</li><li>Loại nạp/rút khỏi phép tính hiệu quả. Kiểm tra khoản phí xuất hiện trên từng deal hay ở dòng hạch toán riêng.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Nếu profit 50, commission −4 và swap −2 là ba trường riêng, kết quả sau hai phí là 44 trước khoản khác.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading_advanced/history_report\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/trailing-stop-la-gi-cach-cai-mt5\">Trailing Stop Là Gì? Cách Cài Trên MT4, MT5 Và Vì Sao Cần VPS</a>.</p>"
+}

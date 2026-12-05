@@ -53,7 +53,8 @@ export default async function blogPages(ctx) {
     const otherTax = loadBlog(ctx.root, otherLang).tax;
     const blogName = dec(blog.t.blogName);
     const editorial = buildEditorial(blog, loadBlog(ctx.root, 'vi'));
-    const extraTopics = [editorial.news];
+    const metatrader = editorial.topics.find((topic) => topic.url.endsWith('/metatrader'));
+    const extraTopics = metatrader?.n ? [editorial.news, metatrader] : [editorial.news];
     const searchUrl = `/${lang}/blog?q={search_term_string}`;
     const listNodes = (url, posts, name) => [itemList(posts.map((p) => ({ name: dec(p.title), url: `/${lang}/${p.slug}`, image: p.cover })), { url, name: dec(name) })];
 

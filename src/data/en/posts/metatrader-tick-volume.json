@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-tick-volume",
+ "lang": "en",
+ "url": "/en/metatrader-tick-volume",
+ "title": "What does tick volume measure on an MT5 chart?",
+ "seoTitle": "What does tick volume measure on an MT5 chart?",
+ "description": "Open Data Window and inspect tick volume on a closed bar. It measures the tick updates counted for that bar by the terminal’s data source.",
+ "excerpt": "Open Data Window and inspect tick volume on a closed bar. It measures the tick updates counted for that bar by the terminal’s data source.",
+ "category": "technical-analysis",
+ "categoryName": "Technical Analysis",
+ "categories": [
+  "technical-analysis",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "charts"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 26,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Compare sessions on the same server, symbol and timeframe with matching session lengths. Keep the measurement consistent before interpreting changes.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-export-chart-image",
+  "metatrader-chart-server-time",
+  "mt4-vs-mt5-differences"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-tick-volume",
+  "vi": "/vi/tick-volume-tren-chart-mt5-do-dieu-gi"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Open Data Window and inspect tick volume on a closed bar. It measures the tick updates counted for that bar by the terminal’s data source.</li><li>If real volume is available, identify the two fields before recording values. Many OTC instruments have no central exchange volume feed.</li><li>Compare sessions on the same server, symbol and timeframe with matching session lengths. Keep the measurement consistent before interpreting changes.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>If two brokers show 860 and 1,120 ticks on H1, the counts do not establish which one traded more contracts. Check the feed and the field being measured.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/charts_analysis/charts\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/mt4-vs-mt5-differences\">MT4 vs MT5: Key Differences And Which Platform To Choose</a>.</p>"
+}

@@ -1,0 +1,58 @@
+{
+ "slug": "doi-spread-point-sang-pip-trong-mt5-theo-tung-ma",
+ "lang": "vi",
+ "url": "/vi/doi-spread-point-sang-pip-trong-mt5-theo-tung-ma",
+ "title": "Đổi spread point sang pip trong MT5 theo từng mã",
+ "seoTitle": "Đổi spread point sang pip trong MT5 theo từng mã",
+ "description": "Đọc Bid và Ask cùng lúc, rồi tính chênh lệch ở dạng giá. Kết hợp số chữ số hiển thị để biết một point bằng bao nhiêu.",
+ "excerpt": "Đọc Bid và Ask cùng lúc, rồi tính chênh lệch ở dạng giá. Kết hợp số chữ số hiển thị để biết một point bằng bao nhiêu.",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức Cơ Bản",
+ "categories": [
+  "kien-thuc",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "instruments"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 53,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Khi ghi chi phí, tách chênh lệch giá khỏi tiền. Muốn quy đổi sang tiền cần khối lượng, giá trị bước giá và loại tiền tài khoản.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "kiem-tra-ngay-swap-nhieu-lan-va-cach-tinh-qua-dem-tren-mt5",
+  "uoc-tinh-thay-doi-lai-lo-theo-tick-value-tren-mt5",
+  "su-khac-nhau-giua-mt4-va-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/doi-spread-point-sang-pip-trong-mt5-theo-tung-ma",
+  "en": "/en/metatrader-point-to-pip"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Đọc Bid và Ask cùng lúc, rồi tính chênh lệch ở dạng giá. Kết hợp số chữ số hiển thị để biết một point bằng bao nhiêu.</li><li>Với quy ước phổ biến ở EURUSD năm chữ số, một pip là 0,0001 và một point là 0,00001. Kiểm tra quy ước riêng với JPY, vàng hay chỉ số.</li><li>Khi ghi chi phí, tách chênh lệch giá khỏi tiền. Muốn quy đổi sang tiền cần khối lượng, giá trị bước giá và loại tiền tài khoản.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>18 point trên EURUSD năm chữ số tương ứng 1,8 pip theo quy ước trên. Không bê phép chia 10 sang mọi symbol.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/market_watch\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/su-khac-nhau-giua-mt4-va-mt5\">Sự Khác Nhau Giữa MT4 Và MT5: Trader Nên Chọn Nền Tảng Nào?</a>.</p>"
+}

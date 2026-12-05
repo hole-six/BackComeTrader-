@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-point-to-pip",
+ "lang": "en",
+ "url": "/en/metatrader-point-to-pip",
+ "title": "How to convert MT5 spread in points to pips correctly",
+ "seoTitle": "How to convert MT5 spread in points to pips correctly",
+ "description": "Read Bid and Ask simultaneously and calculate the price difference. Determine the size of one point from the displayed quote precision.",
+ "excerpt": "Read Bid and Ask simultaneously and calculate the price difference. Determine the size of one point from the displayed quote precision.",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "instruments"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 53,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "When documenting costs, keep price distance separate from money. A cash conversion needs the position size, tick value and account currency.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-swap-day",
+  "metatrader-tick-value",
+  "mt4-vs-mt5-differences"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-point-to-pip",
+  "vi": "/vi/doi-spread-point-sang-pip-trong-mt5-theo-tung-ma"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Read Bid and Ask simultaneously and calculate the price difference. Determine the size of one point from the displayed quote precision.</li><li>Under the common five-decimal EURUSD convention, one pip is 0.0001 and one point is 0.00001. Check the relevant convention for JPY, gold or indices.</li><li>When documenting costs, keep price distance separate from money. A cash conversion needs the position size, tick value and account currency.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>On a five-decimal EURUSD quote, 18 points are 1.8 pips under that convention. Do not apply the divide-by-ten shortcut indiscriminately.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/market_watch\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/mt4-vs-mt5-differences\">MT4 vs MT5: Key Differences And Which Platform To Choose</a>.</p>"
+}

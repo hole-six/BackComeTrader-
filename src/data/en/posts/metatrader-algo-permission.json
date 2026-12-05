@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-algo-permission",
+ "lang": "en",
+ "url": "/en/metatrader-algo-permission",
+ "title": "Why an MT5 EA can be blocked even with Algo Trading enabled",
+ "seoTitle": "Why an MT5 EA can be blocked even with Algo Trading enabled",
+ "description": "Check terminal-wide Algo Trading and then permission for the EA on the specific chart. The settings can differ.",
+ "excerpt": "Check terminal-wide Algo Trading and then permission for the EA on the specific chart. The settings can differ.",
+ "category": "bots-tools",
+ "categoryName": "Bots & Tools",
+ "categories": [
+  "bots-tools",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "terminal-tools"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 73,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Review options that disable automation on account, profile or chart changes. Test on demo and permit library or URL access only where needed.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-ea-magic-number",
+  "metatrader-ea-library-missing",
+  "how-to-backtest-an-ea-in-mt5"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-algo-permission",
+  "vi": "/vi/mt5-bat-algo-trading-ma-ea-van-khong-gui-lenh-kiem-tra-quyen"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Check terminal-wide Algo Trading and then permission for the EA on the specific chart. The settings can differ.</li><li>Use Experts and Journal to distinguish a rejected request from an unmet entry condition. Record the return code and confirm account permissions.</li><li>Review options that disable automation on account, profile or chart changes. Test on demo and permit library or URL access only where needed.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>Code 10027 points toward client-terminal permissions. If nothing was submitted, inspect logic and inputs first.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/startworking/settings\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/how-to-backtest-an-ea-in-mt5\">How To Backtest An EA In MT5: Strategy Tester Guide And Report Reading</a>.</p>"
+}

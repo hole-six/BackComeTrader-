@@ -1,0 +1,58 @@
+{
+ "slug": "kiem-tra-lo-hong-du-lieu-nen-qua-history-center-mt4",
+ "lang": "vi",
+ "url": "/vi/kiem-tra-lo-hong-du-lieu-nen-qua-history-center-mt4",
+ "title": "Kiểm tra lỗ hổng dữ liệu nến qua History Center MT4",
+ "seoTitle": "Kiểm tra lỗ hổng dữ liệu nến qua History Center MT4",
+ "description": "Mở Tools → History Center, chọn tên mã đầy đủ và khung đang thiếu. Ghi lại đoạn thời gian trống trước khi tải hoặc nhập thêm dữ liệu.",
+ "excerpt": "Mở Tools → History Center, chọn tên mã đầy đủ và khung đang thiếu. Ghi lại đoạn thời gian trống trước khi tải hoặc nhập thêm dữ liệu.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat",
+  "forex"
+ ],
+ "tags": [
+  "MT4",
+  "MetaTrader",
+  "charts"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 30,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Khi chuẩn bị test, xuất hoặc lưu bản dữ liệu hiện tại rồi ghi rõ nguồn nếu bổ sung CSV. So timestamp mẫu và timezone để tránh chồng nến khác nguồn.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "sao-luu-template-profile-va-ea-mt4-truoc-khi-doi-may",
+  "go-chi-bao-khoi-chart-mt4-ma-giu-nguyen-mau-luu",
+  "su-khac-nhau-giua-mt4-va-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/kiem-tra-lo-hong-du-lieu-nen-qua-history-center-mt4",
+  "en": "/en/metatrader-mt4-history-center"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Mở Tools → History Center, chọn tên mã đầy đủ và khung đang thiếu. Ghi lại đoạn thời gian trống trước khi tải hoặc nhập thêm dữ liệu.</li><li>Đối chiếu lịch nghỉ và phiên giao dịch trước. Khoảng trống cuối tuần hoặc thời gian sàn bảo trì có thể là trạng thái dự kiến.</li><li>Khi chuẩn bị test, xuất hoặc lưu bản dữ liệu hiện tại rồi ghi rõ nguồn nếu bổ sung CSV. So timestamp mẫu và timezone để tránh chồng nến khác nguồn.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Gặp thiếu 12 nến M5 giữa phiên đang mở đáng kiểm tra hơn thiếu 12 nến lúc thị trường đóng. Bắt đầu từ khoảng thời gian đã xác nhận có giao dịch.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader4.com/en/trading-platform/help/service/history_center\">MetaTrader 4 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/su-khac-nhau-giua-mt4-va-mt5\">Sự Khác Nhau Giữa MT4 Và MT5: Trader Nên Chọn Nền Tảng Nào?</a>.</p>"
+}

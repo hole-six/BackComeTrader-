@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-web-vs-desktop",
+ "lang": "en",
+ "url": "/en/metatrader-web-vs-desktop",
+ "title": "When to use MT5 Web versus MT5 Desktop",
+ "seoTitle": "When to use MT5 Web versus MT5 Desktop",
+ "description": "Use the broker’s official web entry point when checking an account on a computer without an installation. Verify the domain and server before signing in.",
+ "excerpt": "Use the broker’s official web entry point when checking an account on a computer without an installation. Verify the domain and server before signing in.",
+ "category": "guides",
+ "categoryName": "Guides",
+ "categories": [
+  "guides",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "accounts-platforms"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 7,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Open the same demo on both interfaces and match the symbol and trade history. Distinguish account data from layouts saved to a particular device.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-update-build",
+  "metatrader-recover-session",
+  "mt4-vs-mt5-differences"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-web-vs-desktop",
+  "vi": "/vi/mt5-web-va-mt5-desktop-nen-dung-khi-nao"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Use the broker’s official web entry point when checking an account on a computer without an installation. Verify the domain and server before signing in.</li><li>Use Desktop for MetaEditor, Strategy Tester or locally running MQL5 programmes. Match your task to the features your broker actually provides on Web.</li><li>Open the same demo on both interfaces and match the symbol and trade history. Distinguish account data from layouts saved to a particular device.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>You can inspect an existing position from Web. Loading your own EX5 file calls for a Desktop terminal with an MQL5 data folder.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/trading-platform/web-trading\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/mt4-vs-mt5-differences\">MT4 vs MT5: Key Differences And Which Platform To Choose</a>.</p>"
+}

@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-trade-context-busy",
+ "lang": "en",
+ "url": "/en/metatrader-trade-context-busy",
+ "title": "How to investigate MT4 Trade Context Busy errors",
+ "seoTitle": "How to investigate MT4 Trade Context Busy errors",
+ "description": "Use Terminal → Experts and Journal to identify EAs sending or modifying trades close together. Record symbol and ticket for each entry.",
+ "excerpt": "Use Terminal → Experts and Journal to identify EAs sending or modifying trades close together. Record symbol and ticket for each entry.",
+ "category": "guides",
+ "categoryName": "Guides",
+ "categories": [
+  "guides",
+  "forex"
+ ],
+ "tags": [
+  "MT4",
+  "MetaTrader",
+  "troubleshooting"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 49,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Reconcile order state after each request before allowing the next one. For recurring incidents, include a chart label and EA identifier in logs.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-terminal-journal",
+  "metatrader-export-statement-mt4",
+  "mt5-no-connection-invalid-account-6-checks"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-trade-context-busy",
+  "vi": "/vi/mt4-bao-trade-context-busy-cach-khoanh-vung-ea-gui-trung"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Use Terminal → Experts and Journal to identify EAs sending or modifying trades close together. Record symbol and ticket for each entry.</li><li>On demo, isolate one EA or chart at a time. Check whether the error still appears with only one programme making requests.</li><li>Reconcile order state after each request before allowing the next one. For recurring incidents, include a chart label and EA identifier in logs.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>EAs on EURUSD and gold can still contend for a single terminal’s trade context. Compare send times, not just symbols.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader4.com/en/trading-platform/help/overview/terminal\">MetaTrader 4 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/mt5-no-connection-invalid-account-6-checks\">MT5 No Connection Or Invalid Account? 6 Checks To Fix MT5 Not Connecting To Your Broker Server</a>.</p>"
+}

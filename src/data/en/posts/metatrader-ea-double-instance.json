@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-ea-double-instance",
+ "lang": "en",
+ "url": "/en/metatrader-ea-double-instance",
+ "title": "How to identify duplicate MT5 EA instances",
+ "seoTitle": "How to identify duplicate MT5 EA instances",
+ "description": "Match the burst by symbol, magic and timestamp. Read logs from the local machine, Windows VPS and Virtual Hosting where applicable.",
+ "excerpt": "Match the burst by symbol, magic and timestamp. Read logs from the local machine, Windows VPS and Virtual Hosting where applicable.",
+ "category": "bots-tools",
+ "categoryName": "Bots & Tools",
+ "categories": [
+  "bots-tools",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "virtual-hosting"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 78,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Choose the responsible instance and check other copies before restarts or synchronization. Monitor created tickets in History.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-vps-migration-precheck",
+  "metatrader-vps-journal",
+  "what-is-a-forex-vps-mt4-mt5"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-ea-double-instance",
+  "vi": "/vi/phat-hien-ea-mt5-chay-hai-noi-va-gui-lenh-trung"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Match the burst by symbol, magic and timestamp. Read logs from the local machine, Windows VPS and Virtual Hosting where applicable.</li><li>On demo, stop one instance and watch new requests. Determine the source from logs rather than whichever window is visible.</li><li>Choose the responsible instance and check other copies before restarts or synchronization. Monitor created tickets in History.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>Two nearby deals can fill one order in parts. Match the source ticket before calling it a duplicate.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/virtual_hosting\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/what-is-a-forex-vps-mt4-mt5\">What Is A Forex VPS? How To Use A VPS To Run EAs On MT4 And MT5 24/7</a>.</p>"
+}

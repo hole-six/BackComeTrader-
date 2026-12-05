@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-mt4-history-center",
+ "lang": "en",
+ "url": "/en/metatrader-mt4-history-center",
+ "title": "How to inspect missing bars in MT4 History Center",
+ "seoTitle": "How to inspect missing bars in MT4 History Center",
+ "description": "Open Tools → History Center and choose the exact symbol and timeframe. Record the missing interval before importing or downloading anything.",
+ "excerpt": "Open Tools → History Center and choose the exact symbol and timeframe. Record the missing interval before importing or downloading anything.",
+ "category": "technical-analysis",
+ "categoryName": "Technical Analysis",
+ "categories": [
+  "technical-analysis",
+  "forex"
+ ],
+ "tags": [
+  "MT4",
+  "MetaTrader",
+  "charts"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 30,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "For testing, export or preserve the current dataset before adding a CSV. Record the source and compare sample timestamps and time zones to avoid mixing overlapping bars.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-mt4-file-backup",
+  "metatrader-mt4-remove-indicator",
+  "mt4-vs-mt5-differences"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-mt4-history-center",
+  "vi": "/vi/kiem-tra-lo-hong-du-lieu-nen-qua-history-center-mt4"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Open Tools → History Center and choose the exact symbol and timeframe. Record the missing interval before importing or downloading anything.</li><li>Check holidays and trading sessions first. A weekend or scheduled interruption can explain an expected gap.</li><li>For testing, export or preserve the current dataset before adding a CSV. Record the source and compare sample timestamps and time zones to avoid mixing overlapping bars.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>Twelve missing M5 bars within an open session merit more investigation than twelve during closure. Start with an interval you know should have traded.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader4.com/en/trading-platform/help/service/history_center\">MetaTrader 4 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/mt4-vs-mt5-differences\">MT4 vs MT5: Key Differences And Which Platform To Choose</a>.</p>"
+}

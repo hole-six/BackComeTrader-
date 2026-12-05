@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-volume-step",
+ "lang": "en",
+ "url": "/en/metatrader-volume-step",
+ "title": "Minimum lot versus lot step in MT5",
+ "seoTitle": "Minimum lot versus lot step in MT5",
+ "description": "Open Specification in Market Watch and read Minimum Volume and Volume Step. The minimum is the lowest accepted size, while the step defines permitted…",
+ "excerpt": "Open Specification in Market Watch and read Minimum Volume and Volume Step. The minimum is the lowest accepted size, while the step defines permitted increases.",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "instruments"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 52,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "If sizing returns an invalid value, check whether rounding changes risk up or down. Validate on demo and record the accepted size.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-point-to-pip",
+  "metatrader-swap-day",
+  "mt4-vs-mt5-differences"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-volume-step",
+  "vi": "/vi/lot-toi-thieu-va-buoc-lot-trong-mt5-khac-nhau-o-dau"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Open Specification in Market Watch and read Minimum Volume and Volume Step. The minimum is the lowest accepted size, while the step defines permitted increases.</li><li>Review Maximum Volume and any aggregate volume cap. In an EA, use the symbol’s properties instead of hard-coding a 0.01 lot increment.</li><li>If sizing returns an invalid value, check whether rounding changes risk up or down. Validate on demo and record the accepted size.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>With a 0.10 minimum and 0.05 step, 0.10, 0.15 and 0.20 align. A 0.12 order is off the permitted increment.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/market_watch\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/mt4-vs-mt5-differences\">MT4 vs MT5: Key Differences And Which Platform To Choose</a>.</p>"
+}

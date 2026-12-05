@@ -1,0 +1,58 @@
+{
+ "slug": "cai-mt4-tren-windows-va-xac-nhan-dung-phien-ban",
+ "lang": "vi",
+ "url": "/vi/cai-mt4-tren-windows-va-xac-nhan-dung-phien-ban",
+ "title": "Cài MT4 trên Windows và xác nhận đúng phiên bản",
+ "seoTitle": "Cài MT4 trên Windows và xác nhận đúng phiên bản",
+ "description": "Mở trang tải phần mềm của sàn để xem sàn có còn cung cấp MT4 cho loại tài khoản bạn dùng không. Kiểm tra nguồn bộ cài trước khi chạy trên Windows.",
+ "excerpt": "Mở trang tải phần mềm của sàn để xem sàn có còn cung cấp MT4 cho loại tài khoản bạn dùng không. Kiểm tra nguồn bộ cài trước khi chạy trên Windows.",
+ "category": "huong-dan",
+ "categoryName": "Hướng Dẫn Sàn",
+ "categories": [
+  "huong-dan",
+  "forex"
+ ],
+ "tags": [
+  "MT4",
+  "MetaTrader",
+  "accounts-platforms"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 5,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Thử kết nối vào một tài khoản demo MT4 mà sàn hỗ trợ. Kiểm tra biểu đồ có giá trong phiên và lưu shortcut có tên rõ để phân biệt với MT5.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "quan-ly-hai-ban-mt5-tren-cung-mot-may-windows",
+  "mt5-web-va-mt5-desktop-nen-dung-khi-nao",
+  "su-khac-nhau-giua-mt4-va-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/cai-mt4-tren-windows-va-xac-nhan-dung-phien-ban",
+  "en": "/en/metatrader-install-mt4"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Mở trang tải phần mềm của sàn để xem sàn có còn cung cấp MT4 cho loại tài khoản bạn dùng không. Kiểm tra nguồn bộ cài trước khi chạy trên Windows.</li><li>Sau khi mở terminal, vào Help → About để xác nhận MetaTrader 4 và ghi số build. Khi mở dữ liệu từ File → Open Data Folder, đối chiếu thư mục MQL4 với phiên bản đang chạy.</li><li>Thử kết nối vào một tài khoản demo MT4 mà sàn hỗ trợ. Kiểm tra biểu đồ có giá trong phiên và lưu shortcut có tên rõ để phân biệt với MT5.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Nếu bạn đang tìm tệp EX4 nhưng chỉ thấy MQL5, kiểm tra lại mục About và đường dẫn chương trình trước khi di chuyển tệp.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader4.com/en/trading-platform/help\">MetaTrader 4 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/su-khac-nhau-giua-mt4-va-mt5\">Sự Khác Nhau Giữa MT4 Và MT5: Trader Nên Chọn Nền Tảng Nào?</a>.</p>"
+}

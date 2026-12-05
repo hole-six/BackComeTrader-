@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-objects-list",
+ "lang": "en",
+ "url": "/en/metatrader-objects-list",
+ "title": "How to remove the right MT5 drawing through Objects List",
+ "seoTitle": "How to remove the right MT5 drawing through Objects List",
+ "description": "Open the chart’s Objects List, typically with Ctrl+B, and locate the object by name or type. Use Show when you need to locate it on the chart.",
+ "excerpt": "Open the chart’s Objects List, typically with Ctrl+B, and locate the object by name or type. Use Show when you need to locate it on the chart.",
+ "category": "technical-analysis",
+ "categoryName": "Technical Analysis",
+ "categories": [
+  "technical-analysis",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "charts"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 24,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Delete the selected object only, then reopen the list to verify other drawings remain. Save the template after checking if you need to reuse it.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-indicator-parameters",
+  "metatrader-tick-volume",
+  "mt4-vs-mt5-differences"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-objects-list",
+  "vi": "/vi/tim-va-xoa-dung-duong-ve-tren-mt5-bang-objects-list"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Open the chart’s Objects List, typically with Ctrl+B, and locate the object by name or type. Use Show when you need to locate it on the chart.</li><li>Open Properties to confirm price, time and visibility. Name important drawings so they can be distinguished from temporary marks later.</li><li>Delete the selected object only, then reopen the list to verify other drawings remain. Save the template after checking if you need to reuse it.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>Two yellow trendlines can look identical on a small display. A label such as “W1 high” plus its first timestamp is a better identifier.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/charts_analysis/charts\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/mt4-vs-mt5-differences\">MT4 vs MT5: Key Differences And Which Platform To Choose</a>.</p>"
+}

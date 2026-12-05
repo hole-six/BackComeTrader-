@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-tester-ticks",
+ "lang": "en",
+ "url": "/en/metatrader-tester-ticks",
+ "title": "When to use Every Tick versus Open Prices Only in MT5",
+ "seoTitle": "When to use Every Tick versus Open Prices Only in MT5",
+ "description": "Determine whether the EA acts only at bar open or observes intrabar changes. Tick-sensitive logic, trailing and order handling warrant a more detailed…",
+ "excerpt": "Determine whether the EA acts only at bar open or observes intrabar changes. Tick-sensitive logic, trailing and order handling warrant a more detailed model.",
+ "category": "bots-tools",
+ "categoryName": "Bots & Tools",
+ "categories": [
+  "bots-tools",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "strategy-testing"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 80,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "If execution depends on actual ticks, check the broker data and use real ticks when available. Record the modelling mode so results are reproducible.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-tester-visual-mode",
+  "metatrader-tester-forward",
+  "how-to-backtest-an-ea-in-mt5"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-tester-ticks",
+  "vi": "/vi/chon-every-tick-hay-open-prices-only-khi-backtest-mt5"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Determine whether the EA acts only at bar open or observes intrabar changes. Tick-sensitive logic, trailing and order handling warrant a more detailed model.</li><li>Run both modes on identical dates and settings. Compare trade count, price, timing and equity drawdown before comparing profit.</li><li>If execution depends on actual ticks, check the broker data and use real ticks when available. Record the modelling mode so results are reproducible.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>An EA that updates trailing stops within bars can differ materially under Open Prices Only. Compare stop updates in Visual Mode to pinpoint the change.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/algotrading/testing\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/how-to-backtest-an-ea-in-mt5\">How To Backtest An EA In MT5: Strategy Tester Guide And Report Reading</a>.</p>"
+}

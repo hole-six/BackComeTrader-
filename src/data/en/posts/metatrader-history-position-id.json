@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-history-position-id",
+ "lang": "en",
+ "url": "/en/metatrader-history-position-id",
+ "title": "How to reconcile MT5 fills by Position ID",
+ "seoTitle": "How to reconcile MT5 fills by Position ID",
+ "description": "Locate the position in Trade or History. Record its identifier and symbol, then use Deals to inspect individual increases, reductions and closes.",
+ "excerpt": "Locate the position in Trade or History. Record its identifier and symbol, then use Deals to inspect individual increases, reductions and closes.",
+ "category": "risk-psychology",
+ "categoryName": "Risk & Psychology",
+ "categories": [
+  "risk-psychology",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "history"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 61,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Reconcile direction and volume per fill and calculate remaining exposure. Match costs to executions rather than counting submitted orders.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-deal-time",
+  "metatrader-net-profit-reconcile",
+  "forex-order-types-mt5-guide"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-history-position-id",
+  "vi": "/vi/gom-cac-lan-khop-cung-vi-the-bang-position-id-tren-mt5"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Locate the position in Trade or History. Record its identifier and symbol, then use Deals to inspect individual increases, reductions and closes.</li><li>Group by Position ID when the export includes it. Otherwise, use Positions view or resolve the ticket relationships from the statement.</li><li>Reconcile direction and volume per fill and calculate remaining exposure. Match costs to executions rather than counting submitted orders.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>Opening 0.30 before closing 0.10 and 0.20 can create three deals for one position. Treating them as three independent trades distorts statistics.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading_advanced/history_report\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/forex-order-types-mt5-guide\">Forex Order Types: Market Orders, Pending Orders, Stop Loss And Take Profit</a>.</p>"
+}

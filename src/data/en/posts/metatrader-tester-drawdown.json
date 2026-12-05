@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-tester-drawdown",
+ "lang": "en",
+ "url": "/en/metatrader-tester-drawdown",
+ "title": "Balance versus equity drawdown in an MT5 backtest",
+ "seoTitle": "Balance versus equity drawdown in an MT5 backtest",
+ "description": "Open Results and compare balance and equity measures on the same relative or maximal basis. Balance follows booked changes; equity includes open exposure.",
+ "excerpt": "Open Results and compare balance and equity measures on the same relative or maximal basis. Balance follows booked changes; equity includes open exposure.",
+ "category": "bots-tools",
+ "categoryName": "Bots & Tools",
+ "categories": [
+  "bots-tools",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "strategy-testing"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 85,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Compare tests with the same deposit, leverage, model and period. Absolute values across different currencies or starting deposits are hard to compare directly.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-tester-profit-factor",
+  "metatrader-tester-execution-delay",
+  "how-to-backtest-an-ea-in-mt5"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-tester-drawdown",
+  "vi": "/vi/so-sanh-balance-drawdown-va-equity-drawdown-trong-mt5"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Open Results and compare balance and equity measures on the same relative or maximal basis. Balance follows booked changes; equity includes open exposure.</li><li>Inspect the Graph during the decline and cross-check trades. Look for long-held exposure, recovery time and divergence between the curves.</li><li>Compare tests with the same deposit, leverage, model and period. Absolute values across different currencies or starting deposits are hard to compare directly.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>If balance is 1,000 while equity falls to 700 during open trades, the balance curve alone can miss that unrealized decline.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/algotrading/testing_report\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/how-to-backtest-an-ea-in-mt5\">How To Backtest An EA In MT5: Strategy Tester Guide And Report Reading</a>.</p>"
+}

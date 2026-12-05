@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-tester-history-quality",
+ "lang": "en",
+ "url": "/en/metatrader-tester-history-quality",
+ "title": "How to interpret MT5 backtest History Quality",
+ "seoTitle": "How to interpret MT5 backtest History Quality",
+ "description": "Open Results and inspect History Quality alongside its time band. It describes the quality of the M1 data used by the tester under MT5’s calculation.",
+ "excerpt": "Open Results and inspect History Quality alongside its time band. It describes the quality of the M1 data used by the tester under MT5’s calculation.",
+ "category": "bots-tools",
+ "categoryName": "Bots & Tools",
+ "categories": [
+  "bots-tools",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "strategy-testing"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 84,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Repeat on a verified reference interval with the same inputs to isolate the data effect. History Quality does not measure strategy robustness or future execution.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-tester-drawdown",
+  "metatrader-tester-profit-factor",
+  "how-to-backtest-an-ea-in-mt5"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-tester-history-quality",
+  "vi": "/vi/doc-history-quality-trong-bao-cao-backtest-mt5"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Open Results and inspect History Quality alongside its time band. It describes the quality of the M1 data used by the tester under MT5’s calculation.</li><li>Record date range, ticks and model, then look for low-quality zones or gaps. Compare them with the instrument’s session and server history.</li><li>Repeat on a verified reference interval with the same inputs to isolate the data effect. History Quality does not measure strategy robustness or future execution.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>A high aggregate score can hide a weak segment where the EA traded. Inspect the affected interval rather than only the headline percentage.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/algotrading/testing_report\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/how-to-backtest-an-ea-in-mt5\">How To Backtest An EA In MT5: Strategy Tester Guide And Report Reading</a>.</p>"
+}

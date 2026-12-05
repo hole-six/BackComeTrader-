@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-price-alert",
+ "lang": "en",
+ "url": "/en/metatrader-price-alert",
+ "title": "How to create a Bid or Ask price alert in MT5 Desktop",
+ "seoTitle": "How to create a Bid or Ask price alert in MT5 Desktop",
+ "description": "Under Toolbox → Alerts, create an alert with the symbol, Bid or Ask condition, comparison and threshold.",
+ "excerpt": "Under Toolbox → Alerts, create an alert with the symbol, Bid or Ask condition, comparison and threshold.",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "order-management"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 67,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Try a near-price threshold, confirm the intended price side triggers it, then remove the test alert. Terminal-side alerts require an active environment.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-pending-missing-after-gap",
+  "metatrader-order-deal-position",
+  "what-is-a-trailing-stop-mt5"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-price-alert",
+  "vi": "/vi/tao-canh-bao-gia-tren-mt5-desktop-theo-bid-hoac-ask"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Under Toolbox → Alerts, create an alert with the symbol, Bid or Ask condition, comparison and threshold.</li><li>Set the action, expiry and repeat limit. For push delivery, configure MetaQuotes ID and use Test first.</li><li>Try a near-price threshold, confirm the intended price side triggers it, then remove the test alert. Terminal-side alerts require an active environment.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>An Ask-above-1.10020 alert can fire while Bid is still 1.10010. Choose the price side tied to the event you want.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/performing_deals\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/what-is-a-trailing-stop-mt5\">What Is A Trailing Stop? MT4, MT5 And VPS Guide</a>.</p>"
+}

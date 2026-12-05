@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-invalid-stops",
+ "lang": "en",
+ "url": "/en/metatrader-invalid-stops",
+ "title": "How to investigate MT5 Invalid Stops error 10016",
+ "seoTitle": "How to investigate MT5 Invalid Stops error 10016",
+ "description": "Capture symbol, direction, Bid/Ask, entry and protective prices from Journal or Experts and the quote at request time.",
+ "excerpt": "Capture symbol, direction, Bid/Ask, entry and protective prices from Journal or Experts and the quote at request time.",
+ "category": "guides",
+ "categoryName": "Guides",
+ "categories": [
+  "guides",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "troubleshooting"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 41,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Separate a new order rejection from a position modification rejection. Reproduce on a matching demo while preserving current live protection.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-invalid-volume",
+  "metatrader-no-money",
+  "mt5-no-connection-invalid-account-6-checks"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-invalid-stops",
+  "vi": "/vi/sua-loi-invalid-stops-10016-tren-mt5"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Capture symbol, direction, Bid/Ask, entry and protective prices from Journal or Experts and the quote at request time.</li><li>Inspect Stops Level, Freeze Level and Tick Size in Specification. Check whether the protective price is on the correct side of the relevant quote and on the tick grid.</li><li>Separate a new order rejection from a position modification rejection. Reproduce on a matching demo while preserving current live protection.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>If price moves before the server validates the request, distance can change after submission. Capture the timestamp and closest available quote.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.mql5.com/en/docs/constants/errorswarnings/enum_trade_return_codes\">MQL5 Reference</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/mt5-no-connection-invalid-account-6-checks\">MT5 No Connection Or Invalid Account? 6 Checks To Fix MT5 Not Connecting To Your Broker Server</a>.</p>"
+}

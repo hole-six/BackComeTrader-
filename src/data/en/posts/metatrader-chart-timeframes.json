@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-chart-timeframes",
+ "lang": "en",
+ "url": "/en/metatrader-chart-timeframes",
+ "title": "How to add M2, M3 and H2 to the MT5 timeframe toolbar",
+ "seoTitle": "How to add M2, M3 and H2 to the MT5 timeframe toolbar",
+ "description": "Right-click the Desktop timeframe toolbar and open Customize, or choose a timeframe from the chart’s Periodicity menu.",
+ "excerpt": "Right-click the Desktop timeframe toolbar and open Customize, or choose a timeframe from the chart’s Periodicity menu.",
+ "category": "technical-analysis",
+ "categoryName": "Technical Analysis",
+ "categories": [
+  "technical-analysis",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "charts"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 23,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Check the opening time of a bar in Data Window. On H2, converting broker-server time may be necessary when comparing against another platform.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-objects-list",
+  "metatrader-indicator-parameters",
+  "mt4-vs-mt5-differences"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-chart-timeframes",
+  "vi": "/vi/them-m2-m3-va-h2-vao-thanh-khung-thoi-gian-mt5"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Right-click the Desktop timeframe toolbar and open Customize, or choose a timeframe from the chart’s Periodicity menu.</li><li>Add the intervals you need and group minutes separately from hours. Click a new button and confirm the symbol and timeframe shown in the chart window.</li><li>Check the opening time of a bar in Data Window. On H2, converting broker-server time may be necessary when comparing against another platform.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>Additional Desktop timeframes can differ from the mobile selection. Inspect the target device before relying on a shared chart routine.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/charts_analysis/charts\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/mt4-vs-mt5-differences\">MT4 vs MT5: Key Differences And Which Platform To Choose</a>.</p>"
+}

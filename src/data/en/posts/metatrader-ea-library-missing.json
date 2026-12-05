@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-ea-library-missing",
+ "lang": "en",
+ "url": "/en/metatrader-ea-library-missing",
+ "title": "How to trace a missing indicator dependency in an MT5 EA",
+ "seoTitle": "How to trace a missing indicator dependency in an MT5 EA",
+ "description": "Read Experts for the file name or path. Compare with the official package to locate the Indicators or Libraries dependency.",
+ "excerpt": "Read Experts for the file name or path. Compare with the official package to locate the Indicators or Libraries dependency.",
+ "category": "bots-tools",
+ "categoryName": "Bots & Tools",
+ "categories": [
+  "bots-tools",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "terminal-tools"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 76,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "If the issue persists, check build, symbol and timeframe requirements. Obtain the exact dependency rather than a similarly named third-party file.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-mql4-vs-mql5-files",
+  "metatrader-push-metaquotes-id",
+  "how-to-backtest-an-ea-in-mt5"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-ea-library-missing",
+  "vi": "/vi/xu-ly-loi-thieu-chi-bao-phu-thuoc-khi-nap-ea-mt5"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Read Experts for the file name or path. Compare with the official package to locate the Indicators or Libraries dependency.</li><li>Use the correct Data Folder and check the expected subfolder. Reload on demo and read the first initialization message.</li><li>If the issue persists, check build, symbol and timeframe requirements. Obtain the exact dependency rather than a similarly named third-party file.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>If the EA expects Vendor/Filter.ex5, a copy directly under Indicators may not satisfy the required path.</p>\n<p>Need an indicator compatible with your platform? Check the MT4 or MT5 package and installation notes in the <a href=\"/en/indicators\">BackComTrader indicator library</a>.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/algotrading/trade_robots_indicators\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/how-to-backtest-an-ea-in-mt5\">How To Backtest An EA In MT5: Strategy Tester Guide And Report Reading</a>.</p>"
+}

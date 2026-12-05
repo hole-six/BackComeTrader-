@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-ea-input-set",
+ "lang": "en",
+ "url": "/en/metatrader-ea-input-set",
+ "title": "How to save and load an MT5 EA parameter set",
+ "seoTitle": "How to save and load an MT5 EA parameter set",
+ "description": "Open EA or tester Inputs and save to .set. Include the EA version, instrument and timeframe in its filename.",
+ "excerpt": "Open EA or tester Inputs and save to .set. Include the EA version, instrument and timeframe in its filename.",
+ "category": "bots-tools",
+ "categoryName": "Bots & Tools",
+ "categories": [
+  "bots-tools",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "strategy-testing"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 72,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "For a different EA release, check renamed inputs and changed defaults. Verify in the tester or on demo before applying it to an active account.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-ea-init-failed",
+  "metatrader-tester-ticks",
+  "how-to-backtest-an-ea-in-mt5"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-ea-input-set",
+  "vi": "/vi/luu-va-nap-bo-thong-so-ea-set-trong-mt5"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Open EA or tester Inputs and save to .set. Include the EA version, instrument and timeframe in its filename.</li><li>When loading, select the intended programme and review volume, exposure limits, magic and symbol filters after importing.</li><li>For a different EA release, check renamed inputs and changed defaults. Verify in the tester or on demo before applying it to an active account.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>An EURUSD M15 set does not contain all server conditions. Recheck distance and volume inputs before using it on gold.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/algotrading/testing\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/how-to-backtest-an-ea-in-mt5\">How To Backtest An EA In MT5: Strategy Tester Guide And Report Reading</a>.</p>"
+}

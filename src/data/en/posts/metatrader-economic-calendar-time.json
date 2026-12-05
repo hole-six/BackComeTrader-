@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-economic-calendar-time",
+ "lang": "en",
+ "url": "/en/metatrader-economic-calendar-time",
+ "title": "How to reconcile MT5 Economic Calendar event times",
+ "seoTitle": "How to reconcile MT5 Economic Calendar event times",
+ "description": "Open Calendar in Toolbox and record country, indicator, time and date. The same short label can recur across releases.",
+ "excerpt": "Open Calendar in Toolbox and record country, indicator, time and date. The same short label can recur across releases.",
+ "category": "bots-tools",
+ "categoryName": "Bots & Tools",
+ "categories": [
+  "bots-tools",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "terminal-tools"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 69,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "After release, distinguish Actual, Forecast and Previous. Check for a revision when comparing with an earlier screenshot.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-open-data-folder",
+  "metatrader-algo-permission",
+  "how-to-backtest-an-ea-in-mt5"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-economic-calendar-time",
+  "vi": "/vi/quy-doi-gio-su-kien-cua-lich-kinh-te-mt5-sang-gio-viet-nam"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Open Calendar in Toolbox and record country, indicator, time and date. The same short label can recur across releases.</li><li>Confirm the terminal time reference and convert through UTC to your target. Check the official publisher around daylight-saving transitions.</li><li>After release, distinguish Actual, Forecast and Previous. Check for a revision when comparing with an earlier screenshot.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>A 15:30 release in UTC+2 corresponds to 20:30 in Vietnam. If rescheduled, use the publisher’s notice.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/charts_analysis/fundamental\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/how-to-backtest-an-ea-in-mt5\">How To Backtest An EA In MT5: Strategy Tester Guide And Report Reading</a>.</p>"
+}

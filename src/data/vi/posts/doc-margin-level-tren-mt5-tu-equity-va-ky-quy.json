@@ -1,0 +1,58 @@
+{
+ "slug": "doc-margin-level-tren-mt5-tu-equity-va-ky-quy",
+ "lang": "vi",
+ "url": "/vi/doc-margin-level-tren-mt5-tu-equity-va-ky-quy",
+ "title": "Đọc Margin Level trên MT5 từ equity và ký quỹ",
+ "seoTitle": "Đọc Margin Level trên MT5 từ equity và ký quỹ",
+ "description": "Mở Toolbox → Trade và ghi Equity, Margin cùng Margin Level tại một thời điểm. Equity thay đổi khi lãi/lỗ chưa chốt thay đổi.",
+ "excerpt": "Mở Toolbox → Trade và ghi Equity, Margin cùng Margin Level tại một thời điểm. Equity thay đổi khi lãi/lỗ chưa chốt thay đổi.",
+ "category": "quan-ly-von",
+ "categoryName": "Quản Lý Vốn & Tâm Lý",
+ "categories": [
+  "quan-ly-von",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "history"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 51,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Tra ngưỡng cảnh báo và stop-out trong điều khoản tài khoản của sàn. Một tỷ lệ riêng lẻ chưa xác định được quy trình xử lý nếu chưa biết ngưỡng áp dụng.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "cach-tach-spread-va-commission-khi-kiem-tra-chi-phi-trong-mt5",
+  "balance-va-equity-tren-mt5-chenh-nhau-vi-sao",
+  "trailing-stop-la-gi-cach-cai-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/doc-margin-level-tren-mt5-tu-equity-va-ky-quy",
+  "en": "/en/metatrader-margin-level"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Mở Toolbox → Trade và ghi Equity, Margin cùng Margin Level tại một thời điểm. Equity thay đổi khi lãi/lỗ chưa chốt thay đổi.</li><li>Với cách hiển thị phần trăm, chia Equity cho Margin rồi nhân 100. Khi không có margin đang dùng, terminal có thể để trống hoặc hiển thị khác.</li><li>Tra ngưỡng cảnh báo và stop-out trong điều khoản tài khoản của sàn. Một tỷ lệ riêng lẻ chưa xác định được quy trình xử lý nếu chưa biết ngưỡng áp dụng.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Equity 900 và margin 300 cho mức 300%. Nếu equity xuống 750 còn margin giữ nguyên, mức hiển thị theo công thức là 250%.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading_advanced/history_report\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/trailing-stop-la-gi-cach-cai-mt5\">Trailing Stop Là Gì? Cách Cài Trên MT4, MT5 Và Vì Sao Cần VPS</a>.</p>"
+}

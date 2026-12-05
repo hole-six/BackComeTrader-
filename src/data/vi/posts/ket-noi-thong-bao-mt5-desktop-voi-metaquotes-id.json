@@ -1,0 +1,58 @@
+{
+ "slug": "ket-noi-thong-bao-mt5-desktop-voi-metaquotes-id",
+ "lang": "vi",
+ "url": "/vi/ket-noi-thong-bao-mt5-desktop-voi-metaquotes-id",
+ "title": "Kết nối thông báo MT5 Desktop với MetaQuotes ID",
+ "seoTitle": "Kết nối thông báo MT5 Desktop với MetaQuotes ID",
+ "description": "Trên MT5 mobile, mở phần Messages hoặc cài đặt để tìm MetaQuotes ID của lần cài đặt đang dùng.",
+ "excerpt": "Trên MT5 mobile, mở phần Messages hoặc cài đặt để tìm MetaQuotes ID của lần cài đặt đang dùng.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "terminal-tools"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 68,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Nếu không nhận, rà quyền thông báo của điện thoại, mạng và ID sau khi cài lại. Xác nhận một thông báo kiểm tra trước khi dựa vào cảnh báo thật.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "quy-doi-gio-su-kien-cua-lich-kinh-te-mt5-sang-gio-viet-nam",
+  "tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai",
+  "backtest-la-gi-backtest-ea-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/ket-noi-thong-bao-mt5-desktop-voi-metaquotes-id",
+  "en": "/en/metatrader-push-metaquotes-id"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Trên MT5 mobile, mở phần Messages hoặc cài đặt để tìm MetaQuotes ID của lần cài đặt đang dùng.</li><li>Mở Tools → Options → Notifications ở Desktop, bật push, nhập ID và bấm Test.</li><li>Nếu không nhận, rà quyền thông báo của điện thoại, mạng và ID sau khi cài lại. Xác nhận một thông báo kiểm tra trước khi dựa vào cảnh báo thật.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Hai điện thoại dùng cùng tài khoản giao dịch có thể có ID cài đặt khác nhau. Kiểm tra ID cũ và mới khi chỉ một máy nhận.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/startworking/settings\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/backtest-la-gi-backtest-ea-mt5\">Backtest Là Gì? Cách Backtest Chiến Lược Và EA Trên MT5 Strategy Tester</a>.</p>"
+}

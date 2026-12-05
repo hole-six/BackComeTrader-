@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-chart-server-time",
+ "lang": "en",
+ "url": "/en/metatrader-chart-server-time",
+ "title": "How to reconcile MT5 chart time with local time",
+ "seoTitle": "How to reconcile MT5 chart time with local time",
+ "description": "Read a closed bar’s opening time in Data Window. Confirm the broker’s server-time offset for the date under review.",
+ "excerpt": "Read a closed bar’s opening time in Data Window. Confirm the broker’s server-time offset for the date under review.",
+ "category": "technical-analysis",
+ "categoryName": "Technical Analysis",
+ "categories": [
+  "technical-analysis",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "charts"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 29,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "For D1 comparisons, reconcile both the opening and closing boundary of the bar. Brokers with different daily cut-offs may produce different OHLC values.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-mt4-history-center",
+  "metatrader-mt4-file-backup",
+  "mt4-vs-mt5-differences"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-chart-server-time",
+  "vi": "/vi/gio-tren-nen-mt5-khac-gio-viet-nam-thi-quy-doi-ra-sao"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Read a closed bar’s opening time in Data Window. Confirm the broker’s server-time offset for the date under review.</li><li>Convert through UTC and then to your target zone. Vietnam uses UTC+7. Across different months, use the date-specific server offset for seasonal clock changes.</li><li>For D1 comparisons, reconcile both the opening and closing boundary of the bar. Brokers with different daily cut-offs may produce different OHLC values.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>At UTC+2, a 09:00 server bar starts at 14:00 in Vietnam. At UTC+3 on a different date, the same label converts to 13:00.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/charts_analysis/charts\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/mt4-vs-mt5-differences\">MT4 vs MT5: Key Differences And Which Platform To Choose</a>.</p>"
+}

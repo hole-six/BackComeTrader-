@@ -1,0 +1,58 @@
+{
+ "slug": "dung-crosshair-tren-mt5-dien-thoai-de-doi-chieu-mot-cay-nen",
+ "lang": "vi",
+ "url": "/vi/dung-crosshair-tren-mt5-dien-thoai-de-doi-chieu-mot-cay-nen",
+ "title": "Dùng crosshair trên MT5 điện thoại để đối chiếu một cây nến",
+ "seoTitle": "Dùng crosshair trên MT5 điện thoại để đối chiếu một cây nến",
+ "description": "Vào Charts, bật crosshair qua biểu tượng hoặc menu biểu đồ. Kéo giao điểm đến cây nến cần đọc và quan sát nhãn thời gian, giá ở các trục.",
+ "excerpt": "Vào Charts, bật crosshair qua biểu tượng hoặc menu biểu đồ. Kéo giao điểm đến cây nến cần đọc và quan sát nhãn thời gian, giá ở các trục.",
+ "category": "huong-dan",
+ "categoryName": "Hướng Dẫn Sàn",
+ "categories": [
+  "huong-dan",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "accounts-platforms"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 27,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Khi đối chiếu với Desktop, mở đúng mã và khung trên cùng máy chủ; trục thời gian của hai nguồn sàn khác nhau có thể lệch.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "xem-lich-su-theo-ngay-tren-mt5-dien-thoai",
+  "them-va-sap-xep-ma-trong-quotes-cua-mt5-mobile",
+  "su-khac-nhau-giua-mt4-va-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/dung-crosshair-tren-mt5-dien-thoai-de-doi-chieu-mot-cay-nen",
+  "en": "/en/metatrader-mobile-crosshair"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Vào Charts, bật crosshair qua biểu tượng hoặc menu biểu đồ. Kéo giao điểm đến cây nến cần đọc và quan sát nhãn thời gian, giá ở các trục.</li><li>Phóng to vừa đủ để tách các nến sát nhau. Trước khi chụp màn hình, để khung nhìn chứa symbol, timeframe và điểm crosshair.</li><li>Khi đối chiếu với Desktop, mở đúng mã và khung trên cùng máy chủ; trục thời gian của hai nguồn sàn khác nhau có thể lệch.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Lấy một nến H1 đã đóng rồi đối chiếu cây 10:00 thay vì dựa vào cây thứ ba từ mép phải, vì vị trí thay đổi khi mở thêm nến.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/mobile_trading\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/su-khac-nhau-giua-mt4-va-mt5\">Sự Khác Nhau Giữa MT4 Và MT5: Trader Nên Chọn Nền Tảng Nào?</a>.</p>"
+}

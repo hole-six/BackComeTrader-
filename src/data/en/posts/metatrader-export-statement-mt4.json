@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-export-statement-mt4",
+ "lang": "en",
+ "url": "/en/metatrader-export-statement-mt4",
+ "title": "How to export and review an MT4 account statement",
+ "seoTitle": "How to export and review an MT4 account statement",
+ "description": "Open Terminal → Account History, right-click and set the reporting range. Confirm its start and end before exporting.",
+ "excerpt": "Open Terminal → Account History, right-click and set the reporting range. Confirm its start and end before exporting.",
+ "category": "guides",
+ "categoryName": "Guides",
+ "categories": [
+  "guides",
+  "forex"
+ ],
+ "tags": [
+  "MT4",
+  "MetaTrader",
+  "troubleshooting"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 59,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Keep the original private. Create a shareable copy with login and personal details redacted, including any attached images or files.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-ea-file-mt4",
+  "metatrader-ea-restart-state",
+  "mt5-no-connection-invalid-account-6-checks"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-export-statement-mt4",
+  "vi": "/vi/xuat-bao-cao-lich-su-mt4-va-kiem-tra-truoc-khi-chia-se"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Open Terminal → Account History, right-click and set the reporting range. Confirm its start and end before exporting.</li><li>Choose Save as Report or the detailed report option if offered. Open the saved file locally and review closed trades, cash movements and account currency.</li><li>Keep the original private. Create a shareable copy with login and personal details redacted, including any attached images or files.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>If a file labelled “November” ends on the 28th, review the date filter and server time before using it.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader4.com/en/trading-platform/help/overview/terminal\">MetaTrader 4 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/mt5-no-connection-invalid-account-6-checks\">MT5 No Connection Or Invalid Account? 6 Checks To Fix MT5 Not Connecting To Your Broker Server</a>.</p>"
+}

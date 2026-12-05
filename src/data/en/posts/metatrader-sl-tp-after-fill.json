@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-sl-tp-after-fill",
+ "lang": "en",
+ "url": "/en/metatrader-sl-tp-after-fill",
+ "title": "How to add SL and TP to an already filled MT5 position",
+ "seoTitle": "How to add SL and TP to an already filled MT5 position",
+ "description": "Find the filled ticket and its Buy or Sell direction under Trade. Open Modify Position to edit the levels on that position.",
+ "excerpt": "Find the filled ticket and its Buy or Sell direction under Trade. Open Modify Position to edit the levels on that position.",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "order-management"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 39,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Check the resulting S/L and T/P columns in Trade. If rejected, record the message and current quote so you can diagnose the condition.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-disable-one-click",
+  "metatrader-price-alert",
+  "what-is-a-trailing-stop-mt5"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-sl-tp-after-fill",
+  "vi": "/vi/them-sl-tp-sau-khi-lenh-mt5-da-khop"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Find the filled ticket and its Buy or Sell direction under Trade. Open Modify Position to edit the levels on that position.</li><li>Enter valid prices relative to Bid/Ask, tick increment and server distance. Recheck the volume and symbol before submitting.</li><li>Check the resulting S/L and T/P columns in Trade. If rejected, record the message and current quote so you can diagnose the condition.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>A chart line alone does not establish that the request was accepted. The S/L column in Trade helps confirm the active protection.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/performing_deals\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/what-is-a-trailing-stop-mt5\">What Is A Trailing Stop? MT4, MT5 And VPS Guide</a>.</p>"
+}

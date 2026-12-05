@@ -1,0 +1,58 @@
+{
+ "slug": "phat-hien-ea-mt5-chay-hai-noi-va-gui-lenh-trung",
+ "lang": "vi",
+ "url": "/vi/phat-hien-ea-mt5-chay-hai-noi-va-gui-lenh-trung",
+ "title": "Phát hiện EA MT5 chạy hai nơi và gửi lệnh trùng",
+ "seoTitle": "Phát hiện EA MT5 chạy hai nơi và gửi lệnh trùng",
+ "description": "Đối chiếu đột biến theo symbol, magic, thời gian. Đọc nhật ký từ máy cá nhân, Windows VPS và Virtual Hosting đang sử dụng.",
+ "excerpt": "Đối chiếu đột biến theo symbol, magic, thời gian. Đọc nhật ký từ máy cá nhân, Windows VPS và Virtual Hosting đang sử dụng.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "virtual-hosting"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 78,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Chọn một nơi chịu trách nhiệm, rà các bản sao trước khi restart hoặc đồng bộ. Theo dõi ticket đã tạo qua History.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "checklist-truoc-khi-chuyen-ea-mt5-len-virtual-hosting",
+  "doc-journal-cua-virtual-hosting-mt5-sau-khi-dong-bo",
+  "vps-forex-la-gi-cach-dung-vps-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/phat-hien-ea-mt5-chay-hai-noi-va-gui-lenh-trung",
+  "en": "/en/metatrader-ea-double-instance"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Đối chiếu đột biến theo symbol, magic, thời gian. Đọc nhật ký từ máy cá nhân, Windows VPS và Virtual Hosting đang sử dụng.</li><li>Ở demo, tắt thử một instance rồi quan sát yêu cầu mới. Xác định nơi gửi từ log thay vì cửa sổ đang mở.</li><li>Chọn một nơi chịu trách nhiệm, rà các bản sao trước khi restart hoặc đồng bộ. Theo dõi ticket đã tạo qua History.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Hai deal gần nhau cũng có thể do một order khớp từng phần. Ghép ticket nguồn trước khi kết luận trùng lệnh.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/virtual_hosting\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/vps-forex-la-gi-cach-dung-vps-mt5\">VPS Forex Là Gì? Cách Dùng VPS Chạy EA Trên MT4, MT5 24/7</a>.</p>"
+}

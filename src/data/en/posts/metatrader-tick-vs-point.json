@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-tick-vs-point",
+ "lang": "en",
+ "url": "/en/metatrader-tick-vs-point",
+ "title": "Tick size versus point in MT5: how to tell them apart",
+ "seoTitle": "Tick size versus point in MT5: how to tell them apart",
+ "description": "Point reflects quote precision. Tick Size is the permitted increment for an instrument’s trade-price grid.",
+ "excerpt": "Point reflects quote precision. Tick Size is the permitted increment for an instrument’s trade-price grid.",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "instruments"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 15,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "For an EA, log the price before and after rounding to check that alignment preserves the intended order behaviour. Verify on demo before adjusting live protection.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-session-times",
+  "metatrader-fill-policy",
+  "mt4-vs-mt5-differences"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-tick-vs-point",
+  "vi": "/vi/tick-size-va-point-trong-mt5-khac-nhau-the-nao"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Point reflects quote precision. Tick Size is the permitted increment for an instrument’s trade-price grid.</li><li>Find Tick Size in Specification and check the symbol’s displayed precision. For limit or protective prices, verify both tick-grid alignment and permitted distance.</li><li>For an EA, log the price before and after rounding to check that alignment preserves the intended order behaviour. Verify on demo before adjusting live protection.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>Suppose the display has two decimals and Tick Size is 0.05. A price of 100.03 has the right precision but sits off the 100.00, 100.05, 100.10 grid.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/market_watch\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/mt4-vs-mt5-differences\">MT4 vs MT5: Key Differences And Which Platform To Choose</a>.</p>"
+}

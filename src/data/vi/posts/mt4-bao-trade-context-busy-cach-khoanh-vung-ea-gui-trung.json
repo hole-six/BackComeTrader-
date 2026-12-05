@@ -1,0 +1,58 @@
+{
+ "slug": "mt4-bao-trade-context-busy-cach-khoanh-vung-ea-gui-trung",
+ "lang": "vi",
+ "url": "/vi/mt4-bao-trade-context-busy-cach-khoanh-vung-ea-gui-trung",
+ "title": "MT4 báo Trade Context Busy: cách khoanh vùng EA gửi trùng",
+ "seoTitle": "MT4 báo Trade Context Busy: cách khoanh vùng EA gửi trùng",
+ "description": "Mở Terminal → Experts và Journal để xác định EA nào gửi lệnh hoặc sửa lệnh gần cùng thời điểm. Ghi symbol và ticket của từng dòng.",
+ "excerpt": "Mở Terminal → Experts và Journal để xác định EA nào gửi lệnh hoặc sửa lệnh gần cùng thời điểm. Ghi symbol và ticket của từng dòng.",
+ "category": "huong-dan",
+ "categoryName": "Hướng Dẫn Sàn",
+ "categories": [
+  "huong-dan",
+  "forex"
+ ],
+ "tags": [
+  "MT4",
+  "MetaTrader",
+  "troubleshooting"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 49,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Xác nhận trạng thái lệnh sau mỗi yêu cầu trước khi cho chương trình gửi tiếp. Với lỗi lặp, thêm ghi log tên chart và mã EA để tách các nguồn.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "phan-biet-tab-experts-va-journal-khi-mt4-co-loi",
+  "xuat-bao-cao-lich-su-mt4-va-kiem-tra-truoc-khi-chia-se",
+  "mt5-khong-ket-noi-duoc-no-connection-invalid-account"
+ ],
+ "alternates": {
+  "vi": "/vi/mt4-bao-trade-context-busy-cach-khoanh-vung-ea-gui-trung",
+  "en": "/en/metatrader-trade-context-busy"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Mở Terminal → Experts và Journal để xác định EA nào gửi lệnh hoặc sửa lệnh gần cùng thời điểm. Ghi symbol và ticket của từng dòng.</li><li>Trên bản demo, cô lập từng EA hoặc chart. Kiểm tra lỗi còn xuất hiện khi chỉ giữ một chương trình gửi yêu cầu hay không.</li><li>Xác nhận trạng thái lệnh sau mỗi yêu cầu trước khi cho chương trình gửi tiếp. Với lỗi lặp, thêm ghi log tên chart và mã EA để tách các nguồn.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Hai EA chạy trên EURUSD và vàng vẫn có thể tranh cùng ngữ cảnh giao dịch của một terminal. Phân biệt theo thời gian gửi, không chỉ theo mã.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader4.com/en/trading-platform/help/overview/terminal\">MetaTrader 4 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/mt5-khong-ket-noi-duoc-no-connection-invalid-account\">MT5 Không Kết Nối Được Với Sàn: Lỗi No Connection, Invalid Account Và 6 Bước Kiểm Tra</a>.</p>"
+}

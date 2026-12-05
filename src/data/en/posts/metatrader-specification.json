@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-specification",
+ "lang": "en",
+ "url": "/en/metatrader-specification",
+ "title": "How to read MT5 symbol specifications before trading",
+ "seoTitle": "How to read MT5 symbol specifications before trading",
+ "description": "Right-click the exact Market Watch symbol and open Specification. Read the symbol name, trade mode and the currencies associated with the contract.",
+ "excerpt": "Right-click the exact Market Watch symbol and open Specification. Read the symbol name, trade mode and the currencies associated with the contract.",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "instruments"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 14,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Check Stops Level, execution settings, trading sessions and swap when holding across a session boundary is relevant. Save the server name and date alongside a screenshot.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-tick-vs-point",
+  "metatrader-session-times",
+  "mt4-vs-mt5-differences"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-specification",
+  "vi": "/vi/doc-bang-specification-cua-mot-ma-tren-mt5"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Right-click the exact Market Watch symbol and open Specification. Read the symbol name, trade mode and the currencies associated with the contract.</li><li>Record Contract Size, Tick Size and Tick Value, then check the minimum, maximum and step for volume. Instruments tracking the same price can still differ in how they size orders.</li><li>Check Stops Level, execution settings, trading sessions and swap when holding across a session boundary is relevant. Save the server name and date alongside a screenshot.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>A 0.01-lot order may be valid on symbol A and rejected on symbol B if B has a 0.10 minimum. Check the specification before changing EA settings.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/market_watch\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/mt4-vs-mt5-differences\">MT4 vs MT5: Key Differences And Which Platform To Choose</a>.</p>"
+}

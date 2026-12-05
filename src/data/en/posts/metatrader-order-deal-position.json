@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-order-deal-position",
+ "lang": "en",
+ "url": "/en/metatrader-order-deal-position",
+ "title": "What are orders, deals and positions in MT5?",
+ "seoTitle": "What are orders, deals and positions in MT5?",
+ "description": "An order is an instruction sent to the server. In the Orders view under History, inspect its state, ticket and processing time.",
+ "excerpt": "An order is an instruction sent to the server. In the Orders view under History, inspect its state, ticket and processing time.",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "order-management"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 31,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "A position represents exposure aggregated according to account mode. Use Trade for current exposure and the History Positions view for grouped activity where available.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-netting-hedging",
+  "metatrader-pending-expiry",
+  "what-is-a-trailing-stop-mt5"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-order-deal-position",
+  "vi": "/vi/order-deal-va-position-tren-mt5-khac-nhau-the-nao"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>An order is an instruction sent to the server. In the Orders view under History, inspect its state, ticket and processing time.</li><li>A deal records an execution. One order can produce several deals, so use the Deals view and match associated tickets, prices and filled volume.</li><li>A position represents exposure aggregated according to account mode. Use Trade for current exposure and the History Positions view for grouped activity where available.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>A 1-lot order filled as 0.4 and 0.6 lots is one instruction, two deals and potentially one changed position.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/general_concept\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/what-is-a-trailing-stop-mt5\">What Is A Trailing Stop? MT4, MT5 And VPS Guide</a>.</p>"
+}

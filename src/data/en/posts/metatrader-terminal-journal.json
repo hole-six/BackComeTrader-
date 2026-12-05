@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-terminal-journal",
+ "lang": "en",
+ "url": "/en/metatrader-terminal-journal",
+ "title": "Where to look first in MT4 Experts and Journal",
+ "seoTitle": "Where to look first in MT4 Experts and Journal",
+ "description": "Open Terminal with Ctrl+T. Use Journal for connection, login and terminal responses; check Experts for messages from attached EAs.",
+ "excerpt": "Open Terminal with Ctrl+T. Use Journal for connection, login and terminal responses; check Experts for messages from attached EAs.",
+ "category": "guides",
+ "categoryName": "Guides",
+ "categories": [
+  "guides",
+  "forex"
+ ],
+ "tags": [
+  "MT4",
+  "MetaTrader",
+  "troubleshooting"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 50,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "When sharing a log, take a short window around the issue and redact account identifiers. Preserve error codes, timestamps and useful function names.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-export-statement-mt4",
+  "metatrader-ea-file-mt4",
+  "mt5-no-connection-invalid-account-6-checks"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-terminal-journal",
+  "vi": "/vi/phan-biet-tab-experts-va-journal-khi-mt4-co-loi"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Open Terminal with Ctrl+T. Use Journal for connection, login and terminal responses; check Experts for messages from attached EAs.</li><li>Correlate by timestamp, EA name and symbol. Note the build, demo/live environment, timeframe and action immediately before the error.</li><li>When sharing a log, take a short window around the issue and redact account identifiers. Preserve error codes, timestamps and useful function names.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>Journal can report connection loss while Experts records how an EA handled it. Read both chronologically to identify which event came first.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader4.com/en/trading-platform/help/overview/terminal\">MetaTrader 4 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/mt5-no-connection-invalid-account-6-checks\">MT5 No Connection Or Invalid Account? 6 Checks To Fix MT5 Not Connecting To Your Broker Server</a>.</p>"
+}

@@ -1,0 +1,58 @@
+{
+ "slug": "tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai",
+ "lang": "vi",
+ "url": "/vi/tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai",
+ "title": "Tìm đúng Data Folder của MT5 khi máy có nhiều bản cài",
+ "seoTitle": "Tìm đúng Data Folder của MT5 khi máy có nhiều bản cài",
+ "description": "Tại terminal đang mở chart, chọn File → Open Data Folder. Lấy đường dẫn cửa sổ vừa mở, vì thư mục này có thể khác nơi lưu terminal64.exe.",
+ "excerpt": "Tại terminal đang mở chart, chọn File → Open Data Folder. Lấy đường dẫn cửa sổ vừa mở, vì thư mục này có thể khác nơi lưu terminal64.exe.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "terminal-tools"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 70,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Khi sao chép tệp, xác nhận đích và phiên bản. Làm mới Navigator rồi kiểm tra file xuất hiện ở đúng terminal.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "mt5-bat-algo-trading-ma-ea-van-khong-gui-lenh-kiem-tra-quyen",
+  "dung-magic-number-de-phan-biet-lenh-cua-nhieu-ea-tren-mt5",
+  "backtest-la-gi-backtest-ea-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai",
+  "en": "/en/metatrader-open-data-folder"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Tại terminal đang mở chart, chọn File → Open Data Folder. Lấy đường dẫn cửa sổ vừa mở, vì thư mục này có thể khác nơi lưu terminal64.exe.</li><li>Kiểm tra MQL5 và thư mục con như Experts, Indicators, Logs. Ghi đường dẫn riêng cho các bản cài.</li><li>Khi sao chép tệp, xác nhận đích và phiên bản. Làm mới Navigator rồi kiểm tra file xuất hiện ở đúng terminal.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Hai thư mục MQL5 có thể cùng tên nhưng nằm ở các đường dẫn cha khác nhau. Mở từ menu terminal để nhận diện.</p>\n<p>Nếu đang tìm chỉ báo tương thích, xem gói MT4 hoặc MT5 cùng ghi chú cài đặt trong <a href=\"/vi/chi-bao\">thư viện chỉ báo BackComTrader</a>.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/start_advanced/structure\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/backtest-la-gi-backtest-ea-mt5\">Backtest Là Gì? Cách Backtest Chiến Lược Và EA Trên MT5 Strategy Tester</a>.</p>"
+}

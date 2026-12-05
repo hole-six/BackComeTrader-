@@ -1,0 +1,58 @@
+{
+ "slug": "gom-cac-lan-khop-cung-vi-the-bang-position-id-tren-mt5",
+ "lang": "vi",
+ "url": "/vi/gom-cac-lan-khop-cung-vi-the-bang-position-id-tren-mt5",
+ "title": "Gom các lần khớp cùng vị thế bằng Position ID trên MT5",
+ "seoTitle": "Gom các lần khớp cùng vị thế bằng Position ID trên MT5",
+ "description": "Tìm vị thế trong Trade hoặc History. Lấy mã định danh và symbol rồi chọn Deals để thấy từng lần tăng, giảm hay đóng volume.",
+ "excerpt": "Tìm vị thế trong Trade hoặc History. Lấy mã định danh và symbol rồi chọn Deals để thấy từng lần tăng, giảm hay đóng volume.",
+ "category": "quan-ly-von",
+ "categoryName": "Quản Lý Vốn & Tâm Lý",
+ "categories": [
+  "quan-ly-von",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "history"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 61,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Kiểm tra hướng và lượng từng lượt, sau đó tính phần còn lại. Đối chiếu phí theo lần khớp thay vì theo số lệnh đặt.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "doi-chieu-gio-khop-lenh-mt5-voi-anh-va-nhat-ky",
+  "tinh-ket-qua-rong-theo-deal-mt5-co-phi-va-swap",
+  "trailing-stop-la-gi-cach-cai-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/gom-cac-lan-khop-cung-vi-the-bang-position-id-tren-mt5",
+  "en": "/en/metatrader-history-position-id"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Tìm vị thế trong Trade hoặc History. Lấy mã định danh và symbol rồi chọn Deals để thấy từng lần tăng, giảm hay đóng volume.</li><li>Ghép theo Position ID nếu bản xuất có trường này. Nếu giao diện không hiện, dùng chế độ Positions hoặc dựa trên quan hệ ticket trong báo cáo.</li><li>Kiểm tra hướng và lượng từng lượt, sau đó tính phần còn lại. Đối chiếu phí theo lần khớp thay vì theo số lệnh đặt.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Mở 0,30 rồi đóng 0,10 và 0,20 là ba deal có thể cùng một vị thế. Đếm như ba giao dịch độc lập sẽ méo thống kê.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading_advanced/history_report\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/trailing-stop-la-gi-cach-cai-mt5\">Trailing Stop Là Gì? Cách Cài Trên MT4, MT5 Và Vì Sao Cần VPS</a>.</p>"
+}

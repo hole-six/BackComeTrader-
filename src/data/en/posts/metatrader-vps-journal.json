@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-vps-journal",
+ "lang": "en",
+ "url": "/en/metatrader-vps-journal",
+ "title": "How to read the MT5 Virtual Hosting journal after migration",
+ "seoTitle": "How to read the MT5 Virtual Hosting journal after migration",
+ "description": "Open VPS Journal for the virtual environment rather than Desktop Journal. Select the time range covering migration.",
+ "excerpt": "Open VPS Journal for the virtual environment rather than Desktop Journal. Select the time range covering migration.",
+ "category": "bots-tools",
+ "categoryName": "Bots & Tools",
+ "categories": [
+  "bots-tools",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "virtual-hosting"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 92,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Compare virtual logs with account Trade and History. Record timestamp, account, instance and error before synchronizing again.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-vps-update-set",
+  "metatrader-vps-latency",
+  "what-is-a-forex-vps-mt4-mt5"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-vps-journal",
+  "vi": "/vi/doc-journal-cua-virtual-hosting-mt5-sau-khi-dong-bo"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Open VPS Journal for the virtual environment rather than Desktop Journal. Select the time range covering migration.</li><li>Use Journal Viewer or Request to retrieve log entries where needed. Check migration confirmation, EA name, symbol and initialization status.</li><li>Compare virtual logs with account Trade and History. Record timestamp, account, instance and error before synchronizing again.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>A migration confirmation does not establish tick processing. Look for initialization and relevant activity during the instrument’s session.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/virtual_hosting/virtual_hosting_migration\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/what-is-a-forex-vps-mt4-mt5\">What Is A Forex VPS? How To Use A VPS To Run EAs On MT4 And MT5 24/7</a>.</p>"
+}

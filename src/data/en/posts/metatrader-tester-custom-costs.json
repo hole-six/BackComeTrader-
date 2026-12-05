@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-tester-custom-costs",
+ "lang": "en",
+ "url": "/en/metatrader-tester-custom-costs",
+ "title": "How to compare cost scenarios in the MT5 Strategy Tester",
+ "seoTitle": "How to compare cost scenarios in the MT5 Strategy Tester",
+ "description": "Save a baseline with the exact symbol, data, modelling mode and deposit. Record the existing commission, swap and instrument settings.",
+ "excerpt": "Save a baseline with the exact symbol, data, modelling mode and deposit. Record the existing commission, swap and instrument settings.",
+ "category": "bots-tools",
+ "categoryName": "Bots & Tools",
+ "categories": [
+  "bots-tools",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "strategy-testing"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 88,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Compare net results, trade count and drawdown. If costs reduce capital early, inspect the trade sequence to see where behaviour diverges.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-tester-opt-range",
+  "metatrader-tester-agents",
+  "how-to-backtest-an-ea-in-mt5"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-tester-custom-costs",
+  "vi": "/vi/dua-phi-gia-dinh-vao-strategy-tester-mt5-va-so-hai-kich-ban"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Save a baseline with the exact symbol, data, modelling mode and deposit. Record the existing commission, swap and instrument settings.</li><li>Where your build supports it, use custom symbol or advanced tester settings to change one cost input in a separate run. Keep everything else fixed.</li><li>Compare net results, trade count and drawdown. If costs reduce capital early, inspect the trade sequence to see where behaviour diverges.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>For example, run one ruleset under two commission assumptions. Label them as test inputs rather than current broker prices.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/algotrading/strategy_optimization\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/how-to-backtest-an-ea-in-mt5\">How To Backtest An EA In MT5: Strategy Tester Guide And Report Reading</a>.</p>"
+}

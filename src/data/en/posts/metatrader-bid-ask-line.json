@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-bid-ask-line",
+ "lang": "en",
+ "url": "/en/metatrader-bid-ask-line",
+ "title": "How to show the Ask line on an MT5 chart",
+ "seoTitle": "How to show the Ask line on an MT5 chart",
+ "description": "Open Desktop Chart Properties using F8 or the chart context menu. Enable Show Ask Price Line in the display settings.",
+ "excerpt": "Open Desktop Chart Properties using F8 or the chart context menu. Enable Show Ask Price Line in the display settings.",
+ "category": "technical-analysis",
+ "categoryName": "Technical Analysis",
+ "categories": [
+  "technical-analysis",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "charts"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 17,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Observe how the spread changes and use Data Window to read bar values. For an execution check, record the relevant price side and broker time.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-data-window",
+  "metatrader-save-chart-template",
+  "mt4-vs-mt5-differences"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-bid-ask-line",
+  "vi": "/vi/bat-duong-ask-de-doc-chenh-lech-gia-tren-chart-mt5"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Open Desktop Chart Properties using F8 or the chart context menu. Enable Show Ask Price Line in the display settings.</li><li>Compare the lines with Market Watch Bid and Ask. Many OTC charts use Bid prices for bars, while some broker-supplied instruments use another chart price type.</li><li>Observe how the spread changes and use Data Window to read bar values. For an execution check, record the relevant price side and broker time.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>With Bid 1.10000 and Ask 1.10020, the second line helps explain why a buy price can differ from the candle quote even on the same tick.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/charts_analysis/charts\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/mt4-vs-mt5-differences\">MT4 vs MT5: Key Differences And Which Platform To Choose</a>.</p>"
+}

@@ -1,0 +1,58 @@
+{
+ "slug": "mt5-bao-price-off-10021-kiem-tra-nguon-bao-gia-the-nao",
+ "lang": "vi",
+ "url": "/vi/mt5-bao-price-off-10021-kiem-tra-nguon-bao-gia-the-nao",
+ "title": "MT5 báo Price Off 10021: kiểm tra nguồn báo giá thế nào?",
+ "seoTitle": "MT5 báo Price Off 10021: kiểm tra nguồn báo giá thế nào?",
+ "description": "Tra Journal để biết symbol và thời gian của yêu cầu. Kiểm tra Bid, Ask và giờ tick trong Market Watch của chính mã đó.",
+ "excerpt": "Tra Journal để biết symbol và thời gian của yêu cầu. Kiểm tra Bid, Ask và giờ tick trong Market Watch của chính mã đó.",
+ "category": "huong-dan",
+ "categoryName": "Hướng Dẫn Sàn",
+ "categories": [
+  "huong-dan",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "troubleshooting"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 46,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Sau khi báo giá trở lại, kiểm tra History trước khi gửi lại yêu cầu. Ghi chênh thời gian từ tick cuối đến yêu cầu để trao đổi với sàn nếu lỗi lặp.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "phan-biet-requote-10004-va-price-changed-10020-tren-mt5",
+  "ea-tren-mt5-bao-too-many-requests-10024-thi-ra-gi-truoc",
+  "mt5-khong-ket-noi-duoc-no-connection-invalid-account"
+ ],
+ "alternates": {
+  "vi": "/vi/mt5-bao-price-off-10021-kiem-tra-nguon-bao-gia-the-nao",
+  "en": "/en/metatrader-quotes-off"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Tra Journal để biết symbol và thời gian của yêu cầu. Kiểm tra Bid, Ask và giờ tick trong Market Watch của chính mã đó.</li><li>So với một mã khác đang mở phiên. Một mã im có thể do phiên, nguồn báo giá hoặc cấu hình hợp đồng; nhiều mã im khiến kết nối cần được kiểm tra trước.</li><li>Sau khi báo giá trở lại, kiểm tra History trước khi gửi lại yêu cầu. Ghi chênh thời gian từ tick cuối đến yêu cầu để trao đổi với sàn nếu lỗi lặp.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Nếu chỉ một mã có Bid/Ask trống, ưu tiên kiểm tra phiên và quản lý symbol đó. Việc đổi mật khẩu không giúp xác minh nguồn giá.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.mql5.com/en/docs/constants/errorswarnings/enum_trade_return_codes\">MQL5 Reference</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/mt5-khong-ket-noi-duoc-no-connection-invalid-account\">MT5 Không Kết Nối Được Với Sàn: Lỗi No Connection, Invalid Account Và 6 Bước Kiểm Tra</a>.</p>"
+}

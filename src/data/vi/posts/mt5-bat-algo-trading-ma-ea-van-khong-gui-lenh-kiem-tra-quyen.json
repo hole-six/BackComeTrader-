@@ -1,0 +1,58 @@
+{
+ "slug": "mt5-bat-algo-trading-ma-ea-van-khong-gui-lenh-kiem-tra-quyen",
+ "lang": "vi",
+ "url": "/vi/mt5-bat-algo-trading-ma-ea-van-khong-gui-lenh-kiem-tra-quyen",
+ "title": "MT5 bật Algo Trading mà EA vẫn không gửi lệnh: kiểm tra quyền",
+ "seoTitle": "MT5 bật Algo Trading mà EA vẫn không gửi lệnh: kiểm tra quyền",
+ "description": "Kiểm tra Algo Trading toàn terminal rồi quyền của EA trên chart cụ thể. Hai lớp cấu hình có thể khác.",
+ "excerpt": "Kiểm tra Algo Trading toàn terminal rồi quyền của EA trên chart cụ thể. Hai lớp cấu hình có thể khác.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "terminal-tools"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 73,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Rà tùy chọn tắt tự động khi đổi tài khoản, profile hoặc chart. Kiểm tra quyền ở demo và chỉ mở truy cập thư viện hay URL nếu cần rõ ràng.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "dung-magic-number-de-phan-biet-lenh-cua-nhieu-ea-tren-mt5",
+  "xu-ly-loi-thieu-chi-bao-phu-thuoc-khi-nap-ea-mt5",
+  "backtest-la-gi-backtest-ea-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/mt5-bat-algo-trading-ma-ea-van-khong-gui-lenh-kiem-tra-quyen",
+  "en": "/en/metatrader-algo-permission"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Kiểm tra Algo Trading toàn terminal rồi quyền của EA trên chart cụ thể. Hai lớp cấu hình có thể khác.</li><li>Đọc Experts và Journal để phân biệt có yêu cầu bị bác với điều kiện mở lệnh chưa thỏa. Ghi mã phản hồi và xác nhận tài khoản có quyền giao dịch.</li><li>Rà tùy chọn tắt tự động khi đổi tài khoản, profile hoặc chart. Kiểm tra quyền ở demo và chỉ mở truy cập thư viện hay URL nếu cần rõ ràng.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Mã 10027 hướng đến quyền ở terminal; nếu log không có lượt gửi, kiểm tra logic và dữ liệu đầu vào trước.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/startworking/settings\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/backtest-la-gi-backtest-ea-mt5\">Backtest Là Gì? Cách Backtest Chiến Lược Và EA Trên MT5 Strategy Tester</a>.</p>"
+}

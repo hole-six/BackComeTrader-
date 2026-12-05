@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-too-many-requests",
+ "lang": "en",
+ "url": "/en/metatrader-too-many-requests",
+ "title": "How to investigate MT5 Too Many Requests error 10024",
+ "seoTitle": "How to investigate MT5 Too Many Requests error 10024",
+ "description": "Pause the repeated send or modify loop in a test environment. Count requests over time in Experts and group them by symbol, ticket and action.",
+ "excerpt": "Pause the repeated send or modify loop in a test environment. Count requests over time in Experts and group them by symbol, ticket and action.",
+ "category": "guides",
+ "categoryName": "Guides",
+ "categories": [
+  "guides",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "troubleshooting"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 48,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Separate tick processing from genuine order changes. Reconcile server state before retrying and verify request frequency on demo.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-trade-context-busy",
+  "metatrader-terminal-journal",
+  "mt5-no-connection-invalid-account-6-checks"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-too-many-requests",
+  "vi": "/vi/ea-tren-mt5-bao-too-many-requests-10024-thi-ra-gi-truoc"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Pause the repeated send or modify loop in a test environment. Count requests over time in Experts and group them by symbol, ticket and action.</li><li>Check for two charts, terminals or VPS instances running the same strategy. Compare logs for repeated requests serving the same purpose within a few seconds.</li><li>Separate tick processing from genuine order changes. Reconcile server state before retrying and verify request frequency on demo.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>If an EA modifies the same S/L after every tick, check the accepted server value and send only when the intended level changes.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.mql5.com/en/docs/constants/errorswarnings/enum_trade_return_codes\">MQL5 Reference</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/mt5-no-connection-invalid-account-6-checks\">MT5 No Connection Or Invalid Account? 6 Checks To Fix MT5 Not Connecting To Your Broker Server</a>.</p>"
+}

@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-pending-expiry",
+ "lang": "en",
+ "url": "/en/metatrader-pending-expiry",
+ "title": "How to set an expiration for a pending order in MT5",
+ "seoTitle": "How to set an expiration for a pending order in MT5",
+ "description": "Open New Order on demo, select Pending Order and review the Expiration options supported by the symbol.",
+ "excerpt": "Open New Order on demo, select Pending Order and review the Expiration options supported by the symbol.",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "order-management"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 33,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Confirm the expiration in Trade. After the deadline, check History to see whether the order expired, was cancelled or filled earlier.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-modify-pending",
+  "metatrader-partial-close",
+  "what-is-a-trailing-stop-mt5"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-pending-expiry",
+  "vi": "/vi/dat-ngay-het-han-cho-lenh-cho-mt5"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Open New Order on demo, select Pending Order and review the Expiration options supported by the symbol.</li><li>Choose the appropriate type, such as Good Till Canceled, Today or a specific time if offered. Convert your desired time to server time before submitting.</li><li>Confirm the expiration in Trade. After the deadline, check History to see whether the order expired, was cancelled or filled earlier.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>For a session-specific deadline, record the exact day and time. “Today” can follow the broker’s trading day rather than midnight on your phone.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/performing_deals\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/what-is-a-trailing-stop-mt5\">What Is A Trailing Stop? MT4, MT5 And VPS Guide</a>.</p>"
+}

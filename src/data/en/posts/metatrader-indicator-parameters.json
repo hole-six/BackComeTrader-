@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-indicator-parameters",
+ "lang": "en",
+ "url": "/en/metatrader-indicator-parameters",
+ "title": "How to change MT5 indicator inputs and verify them",
+ "seoTitle": "How to change MT5 indicator inputs and verify them",
+ "description": "Open the chart’s Indicators List, select the intended entry and open Properties. A chart can have two indicators with the same name in separate panes.",
+ "excerpt": "Open the chart’s Indicators List, select the intended entry and open Properties. A chart can have two indicators with the same name in separate panes.",
+ "category": "technical-analysis",
+ "categoryName": "Technical Analysis",
+ "categories": [
+  "technical-analysis",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "charts"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 25,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "If the result is unchanged, check applied price, timeframe and the correct instance before removing the indicator. Save the template once the values match your expectations.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-tick-volume",
+  "metatrader-export-chart-image",
+  "mt4-vs-mt5-differences"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-indicator-parameters",
+  "vi": "/vi/doi-tham-so-chi-bao-mt5-va-kiem-tra-co-ap-dung-chua"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Open the chart’s Indicators List, select the intended entry and open Properties. A chart can have two indicators with the same name in separate panes.</li><li>Change the relevant input, such as Period from 14 to 21. Verify the label or value in Data Window on the same closed bar.</li><li>If the result is unchanged, check applied price, timeframe and the correct instance before removing the indicator. Save the template once the values match your expectations.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>RSI 14 in one pane and RSI 21 in another can agree on one bar. Compare several closed bars rather than one point.</p>\n<p>Need an indicator compatible with your platform? Check the MT4 or MT5 package and installation notes in the <a href=\"/en/indicators\">BackComTrader indicator library</a>.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/charts_analysis/charts\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/mt4-vs-mt5-differences\">MT4 vs MT5: Key Differences And Which Platform To Choose</a>.</p>"
+}

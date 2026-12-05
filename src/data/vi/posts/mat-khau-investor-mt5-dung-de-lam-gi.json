@@ -1,0 +1,58 @@
+{
+ "slug": "mat-khau-investor-mt5-dung-de-lam-gi",
+ "lang": "vi",
+ "url": "/vi/mat-khau-investor-mt5-dung-de-lam-gi",
+ "title": "Mật khẩu investor MT5 dùng để làm gì?",
+ "seoTitle": "Mật khẩu investor MT5 dùng để làm gì?",
+ "description": "Đăng nhập bằng mật khẩu investor cho phép xem tài khoản ở chế độ chỉ đọc. Số login và máy chủ vẫn lấy từ thông tin tài khoản cấp bởi sàn.",
+ "excerpt": "Đăng nhập bằng mật khẩu investor cho phép xem tài khoản ở chế độ chỉ đọc. Số login và máy chủ vẫn lấy từ thông tin tài khoản cấp bởi sàn.",
+ "category": "huong-dan",
+ "categoryName": "Hướng Dẫn Sàn",
+ "categories": [
+  "huong-dan",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "accounts-platforms"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 3,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Khi cần đổi quyền, mở công cụ quản lý mật khẩu của sàn hoặc tùy chọn tài khoản được sàn cho phép. Lưu mật khẩu giao dịch và investor thành hai mục riêng trong trình quản lý mật khẩu.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "doi-tai-khoan-mt5-ma-giu-dung-bieu-do-lam-viec",
+  "cai-mt4-tren-windows-va-xac-nhan-dung-phien-ban",
+  "su-khac-nhau-giua-mt4-va-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/mat-khau-investor-mt5-dung-de-lam-gi",
+  "en": "/en/metatrader-investor-password"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Đăng nhập bằng mật khẩu investor cho phép xem tài khoản ở chế độ chỉ đọc. Số login và máy chủ vẫn lấy từ thông tin tài khoản cấp bởi sàn.</li><li>Đối chiếu mục Trade và History để xem những dữ liệu tài khoản có thể hiển thị. Nếu cần gửi báo cáo cho người khác, hãy cân nhắc tệp thống kê đã ẩn thông tin nhạy cảm thay vì chia sẻ quyền xem trực tiếp.</li><li>Khi cần đổi quyền, mở công cụ quản lý mật khẩu của sàn hoặc tùy chọn tài khoản được sàn cho phép. Lưu mật khẩu giao dịch và investor thành hai mục riêng trong trình quản lý mật khẩu.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Giá cập nhật bình thường nhưng không thể đặt lệnh sau lần đăng nhập mới là dấu hiệu nên xác minh quyền truy cập trước khi sửa cấu hình mạng.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/startworking/authorization\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/su-khac-nhau-giua-mt4-va-mt5\">Sự Khác Nhau Giữa MT4 Và MT5: Trader Nên Chọn Nền Tảng Nào?</a>.</p>"
+}

@@ -1,0 +1,58 @@
+{
+ "slug": "kiem-tra-vi-the-truoc-khi-dung-ea-hoac-vps-mt5",
+ "lang": "vi",
+ "url": "/vi/kiem-tra-vi-the-truoc-khi-dung-ea-hoac-vps-mt5",
+ "title": "Kiểm tra vị thế trước khi dừng EA hoặc VPS MT5",
+ "seoTitle": "Kiểm tra vị thế trước khi dừng EA hoặc VPS MT5",
+ "description": "Xác định terminal hoặc hosting đang chạy EA rồi mở Trade để liệt kê vị thế và lệnh chờ. Ghi ticket và trạng thái SL/TP đã được máy chủ nhận.",
+ "excerpt": "Xác định terminal hoặc hosting đang chạy EA rồi mở Trade để liệt kê vị thế và lệnh chờ. Ghi ticket và trạng thái SL/TP đã được máy chủ nhận.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "virtual-hosting"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 95,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Sau khi dừng, kiểm tra log và mở lại Trade để xác nhận tài khoản vẫn ở trạng thái dự kiến. Chỉ tiếp tục ở môi trường thay thế sau khi biết nó sẽ nhận diện lệnh cũ thế nào.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "phat-hien-ea-mt5-chay-hai-noi-va-gui-lenh-trung",
+  "checklist-truoc-khi-chuyen-ea-mt5-len-virtual-hosting",
+  "vps-forex-la-gi-cach-dung-vps-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/kiem-tra-vi-the-truoc-khi-dung-ea-hoac-vps-mt5",
+  "en": "/en/metatrader-vps-stop-exposure"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Xác định terminal hoặc hosting đang chạy EA rồi mở Trade để liệt kê vị thế và lệnh chờ. Ghi ticket và trạng thái SL/TP đã được máy chủ nhận.</li><li>Rà việc nào EA thực hiện phía terminal, chẳng hạn cập nhật ngưỡng theo tick. Dừng EA hoặc VPS có thể làm ngừng logic quản lý phía thiết bị.</li><li>Sau khi dừng, kiểm tra log và mở lại Trade để xác nhận tài khoản vẫn ở trạng thái dự kiến. Chỉ tiếp tục ở môi trường thay thế sau khi biết nó sẽ nhận diện lệnh cũ thế nào.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Dừng máy ảo không tự tất toán vị thế còn mở. Kiểm tra tài khoản riêng và xử lý theo kế hoạch đã lập.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/virtual_hosting\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/vps-forex-la-gi-cach-dung-vps-mt5\">VPS Forex Là Gì? Cách Dùng VPS Chạy EA Trên MT4, MT5 24/7</a>.</p>"
+}

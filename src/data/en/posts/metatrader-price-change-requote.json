@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-price-change-requote",
+ "lang": "en",
+ "url": "/en/metatrader-price-change-requote",
+ "title": "MT5 Requote 10004 versus Price Changed 10020",
+ "seoTitle": "MT5 Requote 10004 versus Price Changed 10020",
+ "description": "Capture the return code, execution mode, requested price and live quote. A requote proposes a different price; Price Changed reports that the price moved.",
+ "excerpt": "Capture the return code, execution mode, requested price and live quote. A requote proposes a different price; Price Changed reports that the price moved.",
+ "category": "guides",
+ "categoryName": "Guides",
+ "categories": [
+  "guides",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "troubleshooting"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 47,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Inspect Orders and Deals before retrying. EAs should reconcile state before resubmission to avoid duplicate fills when responses are delayed.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-too-many-requests",
+  "metatrader-trade-context-busy",
+  "mt5-no-connection-invalid-account-6-checks"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-price-change-requote",
+  "vi": "/vi/phan-biet-requote-10004-va-price-changed-10020-tren-mt5"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Capture the return code, execution mode, requested price and live quote. A requote proposes a different price; Price Changed reports that the price moved.</li><li>Review Deviation and its point units where this field applies. On demo, capture the send price, response time and session conditions.</li><li>Inspect Orders and Deals before retrying. EAs should reconcile state before resubmission to avoid duplicate fills when responses are delayed.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>A fast move around a release can produce either response depending on symbol and execution mode. The specific log entry determines what to investigate.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.mql5.com/en/docs/constants/errorswarnings/enum_trade_return_codes\">MQL5 Reference</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/mt5-no-connection-invalid-account-6-checks\">MT5 No Connection Or Invalid Account? 6 Checks To Fix MT5 Not Connecting To Your Broker Server</a>.</p>"
+}

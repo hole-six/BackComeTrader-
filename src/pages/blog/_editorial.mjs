@@ -97,6 +97,19 @@ const TOPICS = [
   },
 ];
 
+const sortMetaTrader = (a, b) => a.seriesOrder - b.seriesOrder || a.slug.localeCompare(b.slug);
+const METATRADER = {
+  slug: { vi: 'metatrader', en: 'metatrader' },
+  title: { vi: 'Hướng dẫn MT4 & MT5', en: 'MT4 & MT5 guides' },
+  description: {
+    vi: 'Tra cứu cách dùng MT4 và MT5, từ biểu đồ, lệnh và lịch sử đến sửa lỗi, EA, backtest và đồng bộ VPS.',
+    en: 'Find practical MT4 and MT5 guides on charts, orders, account history, errors, Expert Advisors, backtesting and VPS migration.',
+  },
+  icon: 'candlestick',
+  posts: ['su-khac-nhau-giua-mt4-va-mt5', 'mt5-khong-ket-noi-duoc-no-connection-invalid-account', 'backtest-la-gi-backtest-ea-mt5'],
+  extraPosts: (blog) => blog.all.filter((post) => post.series === 'metatrader').sort(sortMetaTrader),
+};
+
 export default async () => [];
 
 const baseUrl = (lang, key) => `/${lang}/blog/${COPY[lang][key]}`;
@@ -106,12 +119,13 @@ const visible = (p) => p && !isHiddenPath(`/${p.lang}/${p.slug}`);
 export function buildEditorial(blog, viBlog) {
   const { lang } = blog;
   const c = COPY[lang];
-  const localSlug = (slug) => lang === 'vi' ? slug : viBlog.posts.get(slug)?.alternates.en?.split('/').filter(Boolean).at(-1);
+  const localSlug = (slug) => lang === 'vi' ? slug : viBlog.posts.get(slug)?.alternates?.en?.split('/').filter(Boolean).at(-1);
   const knowledge = { url: baseUrl(lang, 'knowledgePath'), title: blog.catOf(c.knowledgePath)?.label || c.knowledge };
-  const topics = TOPICS.map((topic) => {
-    const posts = [...new Set(topic.posts.map((slug) => blog.posts.get(localSlug(slug))).filter(visible))];
+  const topics = [...TOPICS, METATRADER].map((topic) => {
+    const featuredPosts = topic.posts.map((slug) => blog.posts.get(localSlug(slug)));
+    const posts = [...new Set([...featuredPosts, ...(topic.extraPosts?.(blog) || [])].filter(visible))];
     const url = `${knowledge.url}/${topic.slug[lang]}`;
-    return { url, href: url, title: topic.title[lang], label: topic.title[lang], cardDesc: topic.description[lang], muse: topic.icon, posts, n: posts.length };
+    return { url, alternatePath: topic.slug[lang === 'vi' ? 'en' : 'vi'], href: url, title: topic.title[lang], label: topic.title[lang], cardDesc: topic.description[lang], muse: topic.icon, posts, n: posts.length };
   });
   const featured = new Set(['so-sanh-exness-va-vantage-phi-hoan-phi', 'cac-loai-tai-khoan-xm-so-sanh-chi-tiet', 'hoan-phi-vang-xauusd-moi-lot-6-san', 'kinh-nghiem-trade-tin-tuc-forex-quy-trinh'].map(localSlug));
   const newsPosts = blog.all.filter((p) => visible(p) && (blog.inCat(p, lang === 'vi' ? 'phan-tich-co-ban' : 'fundamental-analysis') || featured.has(p.slug)))
@@ -167,11 +181,11 @@ export function renderEditorial(blog, editorial) {
     <input type="search" data-editor-search aria-label="${esc(c.search)}" placeholder="${esc(c.search)}">
     <select data-editor-sort aria-label="${esc(c.sort)}"><option value="guide">${esc(c.recommended)}</option><option value="recent">${esc(c.newest)}</option></select>
   </div>`;
-  for (const [index, topic] of topics.entries()) {
+  for (const topic of topics) {
     const { url, title, cardDesc: description, posts } = topic;
     out.push({
       url, title, description, posts,
-      alternates: { [lang]: url, [other]: `${baseUrl(other, 'knowledgePath')}/${TOPICS[index].slug[other]}` },
+      alternates: { [lang]: url, [other]: `${baseUrl(other, 'knowledgePath')}/${topic.alternatePath}` },
       breadcrumbs: [blogCrumb, knowledgeCrumb, from(url, title)],
       body: renderEditorialArchive(blog, {
         title, description, posts, parent: knowledge, pageLabel: c.count(posts.length),

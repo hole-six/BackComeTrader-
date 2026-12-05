@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-vps-update-set",
+ "lang": "en",
+ "url": "/en/metatrader-vps-update-set",
+ "title": "How to update EA inputs on MT5 Virtual Hosting",
+ "seoTitle": "How to update EA inputs on MT5 Virtual Hosting",
+ "description": "Save the current .set and record open exposure. Edit the intended local chart and review the updated inputs.",
+ "excerpt": "Save the current .set and record open exposure. Edit the intended local chart and review the updated inputs.",
+ "category": "bots-tools",
+ "categoryName": "Bots & Tools",
+ "categories": [
+  "bots-tools",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "virtual-hosting"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 93,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Read VPS logs after synchronization, verify the chart and version, and make sure the local terminal is not competing to place orders.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-vps-latency",
+  "metatrader-vps-stop-exposure",
+  "what-is-a-forex-vps-mt4-mt5"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-vps-update-set",
+  "vi": "/vi/doi-thong-so-ea-dang-chay-tren-virtual-hosting-mt5"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Save the current .set and record open exposure. Edit the intended local chart and review the updated inputs.</li><li>Choose Experts or full synchronization as appropriate; local edits do not automatically reach the virtual terminal. Plan timing around EA-managed positions.</li><li>Read VPS logs after synchronization, verify the chart and version, and make sure the local terminal is not competing to place orders.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>A local input change with no corresponding virtual log is a reason to verify synchronization before relying on the new configuration.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/virtual_hosting/virtual_hosting_migration\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/what-is-a-forex-vps-mt4-mt5\">What Is A Forex VPS? How To Use A VPS To Run EAs On MT4 And MT5 24/7</a>.</p>"
+}

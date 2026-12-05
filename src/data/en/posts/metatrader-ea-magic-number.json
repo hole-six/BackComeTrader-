@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-ea-magic-number",
+ "lang": "en",
+ "url": "/en/metatrader-ea-magic-number",
+ "title": "How MT5 Magic Numbers distinguish trades from different EAs",
+ "seoTitle": "How MT5 Magic Numbers distinguish trades from different EAs",
+ "description": "Find Magic Number in inputs or documentation. Assign a separate ID for each strategy or instance where supported.",
+ "excerpt": "Find Magic Number in inputs or documentation. Assign a separate ID for each strategy or instance where supported.",
+ "category": "bots-tools",
+ "categoryName": "Bots & Tools",
+ "categories": [
+  "bots-tools",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "terminal-tools"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 75,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Review how the EA filters by magic and symbol. On netting, deals with different magic values can still change one shared position.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-ea-library-missing",
+  "metatrader-mql4-vs-mql5-files",
+  "how-to-backtest-an-ea-in-mt5"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-ea-magic-number",
+  "vi": "/vi/dung-magic-number-de-phan-biet-lenh-cua-nhieu-ea-tren-mt5"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Find Magic Number in inputs or documentation. Assign a separate ID for each strategy or instance where supported.</li><li>Record the EA, symbol, chart and magic mapping. On demo, verify logs or exports show the expected ID on the order or deal.</li><li>Review how the EA filters by magic and symbol. On netting, deals with different magic values can still change one shared position.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>Two EAs using 12345 are difficult to distinguish. Give them separate IDs and verify the software actually filters by them.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.mql5.com/en/docs/constants/tradingconstants/orderproperties\">MQL5 Reference</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/how-to-backtest-an-ea-in-mt5\">How To Backtest An EA In MT5: Strategy Tester Guide And Report Reading</a>.</p>"
+}

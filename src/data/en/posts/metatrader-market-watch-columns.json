@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-market-watch-columns",
+ "lang": "en",
+ "url": "/en/metatrader-market-watch-columns",
+ "title": "How to display spread and quote time in MT5 Market Watch",
+ "seoTitle": "How to display spread and quote time in MT5 Market Watch",
+ "description": "Open View → Market Watch or press Ctrl+M on Desktop. Right-click the quote list and enable Spread and Time in the column options where available.",
+ "excerpt": "Open View → Market Watch or press Ctrl+M on Desktop. Right-click the quote list and enable Spread and Time in the column options where available.",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "instruments"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 11,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Watch the tick timestamp during the session to see whether the quote is updating. Check that symbol’s session when other instruments still move.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-show-hidden-symbol",
+  "metatrader-symbol-suffix",
+  "mt4-vs-mt5-differences"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-market-watch-columns",
+  "vi": "/vi/bat-cot-spread-va-thoi-gian-trong-market-watch-mt5"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Open View → Market Watch or press Ctrl+M on Desktop. Right-click the quote list and enable Spread and Time in the column options where available.</li><li>Read Spread in points. Compare Bid and Ask on the same row and check the symbol’s decimal digits before converting units.</li><li>Watch the tick timestamp during the session to see whether the quote is updating. Check that symbol’s session when other instruments still move.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>Bid 1.08420 and Ask 1.08432 on a five-digit pair are 0.00012 apart, or 12 points. Read both values from the same moment.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/market_watch\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/mt4-vs-mt5-differences\">MT4 vs MT5: Key Differences And Which Platform To Choose</a>.</p>"
+}

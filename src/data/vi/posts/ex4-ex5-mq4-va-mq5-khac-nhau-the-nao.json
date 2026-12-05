@@ -1,0 +1,58 @@
+{
+ "slug": "ex4-ex5-mq4-va-mq5-khac-nhau-the-nao",
+ "lang": "vi",
+ "url": "/vi/ex4-ex5-mq4-va-mq5-khac-nhau-the-nao",
+ "title": "EX4, EX5, MQ4 và MQ5 khác nhau thế nào?",
+ "seoTitle": "EX4, EX5, MQ4 và MQ5 khác nhau thế nào?",
+ "description": "Xác định phần mở rộng thật của tệp trong File Explorer. MQ4 và MQ5 là tệp mã nguồn, EX4 và EX5 là kết quả biên dịch cho nền tảng tương ứng.",
+ "excerpt": "Xác định phần mở rộng thật của tệp trong File Explorer. MQ4 và MQ5 là tệp mã nguồn, EX4 và EX5 là kết quả biên dịch cho nền tảng tương ứng.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "terminal-tools"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 98,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Khi chuyển nền tảng, hỏi bản tương thích và kiểm thử lại trên demo. Đổi tên đuôi không đổi môi trường chạy hoặc cách xử lý lệnh.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "ket-noi-thong-bao-mt5-desktop-voi-metaquotes-id",
+  "quy-doi-gio-su-kien-cua-lich-kinh-te-mt5-sang-gio-viet-nam",
+  "backtest-la-gi-backtest-ea-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/ex4-ex5-mq4-va-mq5-khac-nhau-the-nao",
+  "en": "/en/metatrader-mql4-vs-mql5-files"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Xác định phần mở rộng thật của tệp trong File Explorer. MQ4 và MQ5 là tệp mã nguồn, EX4 và EX5 là kết quả biên dịch cho nền tảng tương ứng.</li><li>Chọn đúng MT4 hoặc MT5 và đúng thư mục EA, indicator hay script. Nếu có mã nguồn, dùng MetaEditor tương ứng và xem kết quả biên dịch.</li><li>Khi chuyển nền tảng, hỏi bản tương thích và kiểm thử lại trên demo. Đổi tên đuôi không đổi môi trường chạy hoặc cách xử lý lệnh.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Tên Robot.ex5.ex4 có thể nhìn giống đuôi .ex4 khi Windows ẩn phần mở rộng. Bật hiển thị đầy đủ và kiểm tra nguồn trước khi nạp.</p>\n<p>Nếu đang tìm chỉ báo tương thích, xem gói MT4 hoặc MT5 cùng ghi chú cài đặt trong <a href=\"/vi/chi-bao\">thư viện chỉ báo BackComTrader</a>.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/algotrading/trade_robots_indicators\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/backtest-la-gi-backtest-ea-mt5\">Backtest Là Gì? Cách Backtest Chiến Lược Và EA Trên MT5 Strategy Tester</a>.</p>"
+}

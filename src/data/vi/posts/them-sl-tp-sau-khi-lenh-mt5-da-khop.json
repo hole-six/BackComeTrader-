@@ -1,0 +1,58 @@
+{
+ "slug": "them-sl-tp-sau-khi-lenh-mt5-da-khop",
+ "lang": "vi",
+ "url": "/vi/them-sl-tp-sau-khi-lenh-mt5-da-khop",
+ "title": "Thêm SL/TP sau khi lệnh MT5 đã khớp",
+ "seoTitle": "Thêm SL/TP sau khi lệnh MT5 đã khớp",
+ "description": "Trong Trade, xác định ticket đã khớp và hướng Buy hay Sell. Mở Modify Position để chỉnh mức bảo vệ của vị thế đó.",
+ "excerpt": "Trong Trade, xác định ticket đã khớp và hướng Buy hay Sell. Mở Modify Position để chỉnh mức bảo vệ của vị thế đó.",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức Cơ Bản",
+ "categories": [
+  "kien-thuc",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "order-management"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 39,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Xác nhận các cột S/L, T/P đã có đúng số ở Trade. Nếu máy chủ từ chối, ghi thông báo cùng mức giá hiện tại để kiểm tra nguyên nhân.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "tat-one-click-trading-de-hien-lai-buoc-xac-nhan-tren-mt5",
+  "tao-canh-bao-gia-tren-mt5-desktop-theo-bid-hoac-ask",
+  "trailing-stop-la-gi-cach-cai-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/them-sl-tp-sau-khi-lenh-mt5-da-khop",
+  "en": "/en/metatrader-sl-tp-after-fill"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Trong Trade, xác định ticket đã khớp và hướng Buy hay Sell. Mở Modify Position để chỉnh mức bảo vệ của vị thế đó.</li><li>Nhập các giá phù hợp Bid/Ask, lưới tick và khoảng cách máy chủ. Đọc lại volume và symbol trước khi gửi yêu cầu.</li><li>Xác nhận các cột S/L, T/P đã có đúng số ở Trade. Nếu máy chủ từ chối, ghi thông báo cùng mức giá hiện tại để kiểm tra nguyên nhân.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Một vạch nhìn đúng trên chart chưa xác nhận yêu cầu đã được chấp nhận. Cột S/L trong Trade giúp xác nhận mức bảo vệ còn hiệu lực.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/performing_deals\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/trailing-stop-la-gi-cach-cai-mt5\">Trailing Stop Là Gì? Cách Cài Trên MT4, MT5 Và Vì Sao Cần VPS</a>.</p>"
+}

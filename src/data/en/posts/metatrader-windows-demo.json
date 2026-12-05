@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-windows-demo",
+ "lang": "en",
+ "url": "/en/metatrader-windows-demo",
+ "title": "How to verify a fresh MT5 Windows installation on demo",
+ "seoTitle": "How to verify a fresh MT5 Windows installation on demo",
+ "description": "Download from your broker or MetaQuotes. After installing, use File → Open an Account, locate your broker and select a supported demo server.",
+ "excerpt": "Download from your broker or MetaQuotes. After installing, use File → Open an Account, locate your broker and select a supported demo server.",
+ "category": "guides",
+ "categoryName": "Guides",
+ "categories": [
+  "guides",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "accounts-platforms"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 1,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Check the demo balance in Toolbox → Trade and the connection status before enabling any fast-order controls. Record the server name for future checks.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-demo-real",
+  "metatrader-investor-password",
+  "mt4-vs-mt5-differences"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-windows-demo",
+  "vi": "/vi/cach-kiem-tra-mt5-moi-cai-bang-tai-khoan-demo-windows"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Download from your broker or MetaQuotes. After installing, use File → Open an Account, locate your broker and select a supported demo server.</li><li>Confirm the account number and server in Navigator. Open EURUSD or another demo symbol in Market Watch and look for a changing tick timestamp during its session.</li><li>Check the demo balance in Toolbox → Trade and the connection status before enabling any fast-order controls. Record the server name for future checks.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>If you see a balance but no ticks, open another symbol whose session is active. Two frozen symbols point to a broader connection check than a single frozen feed.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/mt4-vs-mt5-differences\">MT4 vs MT5: Key Differences And Which Platform To Choose</a>.</p>"
+}

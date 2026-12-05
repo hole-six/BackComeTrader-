@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-mt4-offline-chart",
+ "lang": "en",
+ "url": "/en/metatrader-mt4-offline-chart",
+ "title": "What is an MT4 offline chart and when does it stop updating?",
+ "seoTitle": "What is an MT4 offline chart and when does it stop updating?",
+ "description": "Use File → Open Offline to select an existing series. Record the symbol, period and source programme before relying on the chart.",
+ "excerpt": "Use File → Open Offline to select an existing series. Record the symbol, period and source programme before relying on the chart.",
+ "category": "technical-analysis",
+ "categoryName": "Technical Analysis",
+ "categories": [
+  "technical-analysis",
+  "forex"
+ ],
+ "tags": [
+  "MT4",
+  "MetaTrader",
+  "charts"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 100,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Compare the last record time with the source chart. Check how the tool builds bars and record the dataset name when exporting analysis.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-bid-ask-line",
+  "metatrader-data-window",
+  "mt4-vs-mt5-differences"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-mt4-offline-chart",
+  "vi": "/vi/bieu-do-offline-tren-mt4-la-gi-va-khi-nao-no-dung-cap-nhat"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Use File → Open Offline to select an existing series. Record the symbol, period and source programme before relying on the chart.</li><li>If a script or EA updates the series, check its source chart and ticks. Offline chart data does not automatically receive ordinary server updates like a standard chart.</li><li>Compare the last record time with the source chart. Check how the tool builds bars and record the dataset name when exporting analysis.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>A generated M2 chart may stop when its source script or chart closes even while EURUSD still updates in Market Watch.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader4.com/en/trading-platform/help/overview/main_menu/main_menu_file\">MetaTrader 4 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/mt4-vs-mt5-differences\">MT4 vs MT5: Key Differences And Which Platform To Choose</a>.</p>"
+}

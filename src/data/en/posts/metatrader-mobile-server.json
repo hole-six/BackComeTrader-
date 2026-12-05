@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-mobile-server",
+ "lang": "en",
+ "url": "/en/metatrader-mobile-server",
+ "title": "How to find the correct MT5 mobile login server",
+ "seoTitle": "How to find the correct MT5 mobile login server",
+ "description": "Copy the server name from your broker’s account details. Check whether the account is MT5, demo or live, and whether the server name has a suffix.",
+ "excerpt": "Copy the server name from your broker’s account details. Check whether the account is MT5, demo or live, and whether the server name has a suffix.",
+ "category": "guides",
+ "categoryName": "Guides",
+ "categories": [
+  "guides",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "accounts-platforms"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 10,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Enter the trading login and the appropriate password. Once the account appears, confirm its details in the list and inspect an active quote.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-mobile-crosshair",
+  "metatrader-history-mt5-mobile",
+  "mt4-vs-mt5-differences"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-mobile-server",
+  "vi": "/vi/tim-dung-may-chu-dang-nhap-mt5-tren-dien-thoai"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Copy the server name from your broker’s account details. Check whether the account is MT5, demo or live, and whether the server name has a suffix.</li><li>Open account management in MT5 mobile, add an account and search by broker. Select the matching server instead of choosing the first result.</li><li>Enter the trading login and the appropriate password. Once the account appears, confirm its details in the list and inspect an active quote.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>If two mobile search results look alike, use the broker-supplied account information and ask for the exact server name. Avoid trying multiple passwords on each result.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/mobile_trading\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/mt4-vs-mt5-differences\">MT4 vs MT5: Key Differences And Which Platform To Choose</a>.</p>"
+}

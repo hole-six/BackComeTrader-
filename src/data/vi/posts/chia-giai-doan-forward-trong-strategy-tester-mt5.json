@@ -1,0 +1,58 @@
+{
+ "slug": "chia-giai-doan-forward-trong-strategy-tester-mt5",
+ "lang": "vi",
+ "url": "/vi/chia-giai-doan-forward-trong-strategy-tester-mt5",
+ "title": "Chia giai đoạn Forward trong Strategy Tester MT5",
+ "seoTitle": "Chia giai đoạn Forward trong Strategy Tester MT5",
+ "description": "Trong Optimization, đặt tổng khoảng thời gian, sau đó chọn phân đoạn Forward được hỗ trợ hoặc mốc tự chọn. Lưu các ngày ranh giới trước khi chạy.",
+ "excerpt": "Trong Optimization, đặt tổng khoảng thời gian, sau đó chọn phân đoạn Forward được hỗ trợ hoặc mốc tự chọn. Lưu các ngày ranh giới trước khi chạy.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "strategy-testing"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 82,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Giữ thêm một khoảng chưa dùng nếu tiếp tục thay đổi tham số sau khi xem forward. Chạy thêm demo để quan sát mức khác biệt với thử nghiệm lịch sử.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "strategy-tester-mt5-chay-xong-nhung-khong-co-lenh-cach-tim-nguyen-nhan",
+  "doc-history-quality-trong-bao-cao-backtest-mt5",
+  "backtest-la-gi-backtest-ea-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/chia-giai-doan-forward-trong-strategy-tester-mt5",
+  "en": "/en/metatrader-tester-forward"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Trong Optimization, đặt tổng khoảng thời gian, sau đó chọn phân đoạn Forward được hỗ trợ hoặc mốc tự chọn. Lưu các ngày ranh giới trước khi chạy.</li><li>Xem kết quả hiệu chỉnh và phần forward cạnh nhau. So số lệnh, thay đổi drawdown và phí chứ đừng chọn chỉ theo lợi nhuận tối đa ở giai đoạn đầu.</li><li>Giữ thêm một khoảng chưa dùng nếu tiếp tục thay đổi tham số sau khi xem forward. Chạy thêm demo để quan sát mức khác biệt với thử nghiệm lịch sử.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Ví dụ tối ưu trên 18 tháng rồi xem 6 tháng tiếp theo. Nếu đã dùng 6 tháng để sửa chiến lược, coi đó là dữ liệu đã dùng để ra quyết định.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/algotrading/strategy_optimization\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/backtest-la-gi-backtest-ea-mt5\">Backtest Là Gì? Cách Backtest Chiến Lược Và EA Trên MT5 Strategy Tester</a>.</p>"
+}

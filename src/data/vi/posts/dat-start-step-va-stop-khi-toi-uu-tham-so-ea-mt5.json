@@ -1,0 +1,58 @@
+{
+ "slug": "dat-start-step-va-stop-khi-toi-uu-tham-so-ea-mt5",
+ "lang": "vi",
+ "url": "/vi/dat-start-step-va-stop-khi-toi-uu-tham-so-ea-mt5",
+ "title": "Đặt Start, Step và Stop khi tối ưu tham số EA MT5",
+ "seoTitle": "Đặt Start, Step và Stop khi tối ưu tham số EA MT5",
+ "description": "Trong Inputs, chọn các tham số thật sự cần tối ưu rồi đặt Start, Step và Stop theo miền hợp lệ. Giữ giá trị rủi ro cố định nếu đang kiểm tra một tín hiệu.",
+ "excerpt": "Trong Inputs, chọn các tham số thật sự cần tối ưu rồi đặt Start, Step và Stop theo miền hợp lệ. Giữ giá trị rủi ro cố định nếu đang kiểm tra một tín hiệu.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "strategy-testing"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 89,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Giữ kết quả cả các giá trị lân cận và chạy thêm forward. Một đỉnh tốt duy nhất giữa các cấu hình kém cần xem kỹ.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "kiem-tra-vi-sao-local-agent-mt5-khong-chay-backtest",
+  "luu-va-nap-bo-thong-so-ea-set-trong-mt5",
+  "backtest-la-gi-backtest-ea-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/dat-start-step-va-stop-khi-toi-uu-tham-so-ea-mt5",
+  "en": "/en/metatrader-tester-opt-range"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Trong Inputs, chọn các tham số thật sự cần tối ưu rồi đặt Start, Step và Stop theo miền hợp lệ. Giữ giá trị rủi ro cố định nếu đang kiểm tra một tín hiệu.</li><li>Ước tính số tổ hợp trong lượt exhaustive. Thử bước rộng trước để nhận diện vùng kết quả ổn định, rồi thu hẹp khi có lý do.</li><li>Giữ kết quả cả các giá trị lân cận và chạy thêm forward. Một đỉnh tốt duy nhất giữa các cấu hình kém cần xem kỹ.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Range 10 đến 30, step 5 có 5 lựa chọn. Ghép với tham số khác cũng 5 lựa chọn tạo tối đa 25 tổ hợp trong phép quét đầy đủ.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/algotrading/strategy_optimization\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/backtest-la-gi-backtest-ea-mt5\">Backtest Là Gì? Cách Backtest Chiến Lược Và EA Trên MT5 Strategy Tester</a>.</p>"
+}

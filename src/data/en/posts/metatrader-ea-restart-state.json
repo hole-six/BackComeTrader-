@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-ea-restart-state",
+ "lang": "en",
+ "url": "/en/metatrader-ea-restart-state",
+ "title": "How to verify MT4 EA behaviour after restarting the terminal",
+ "seoTitle": "How to verify MT4 EA behaviour after restarting the terminal",
+ "description": "Record demo orders, open positions and inputs. Close normally and reopen the intended shortcut.",
+ "excerpt": "Record demo orders, open positions and inputs. Close normally and reopen the intended shortcut.",
+ "category": "guides",
+ "categoryName": "Guides",
+ "categories": [
+  "guides",
+  "forex"
+ ],
+ "tags": [
+  "MT4",
+  "MetaTrader",
+  "troubleshooting"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 79,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Compare new requests to the pre-shutdown state. If you see a duplicate, inspect how the EA restores context and submits after initialization.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-invalid-stops",
+  "metatrader-invalid-volume",
+  "mt5-no-connection-invalid-account-6-checks"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-ea-restart-state",
+  "vi": "/vi/kiem-tra-ea-mt4-sau-khi-tat-mo-terminal"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Record demo orders, open positions and inputs. Close normally and reopen the intended shortcut.</li><li>Check Experts for reinitialization and recognition of existing trades. Review Journal for connectivity at the same time.</li><li>Compare new requests to the pre-shutdown state. If you see a duplicate, inspect how the EA restores context and submits after initialization.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>The EA chart icon alone does not show that it resumed managing the correct tickets. Verify with both Experts and account state.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader4.com/en/trading-platform/help/overview/terminal\">MetaTrader 4 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/mt5-no-connection-invalid-account-6-checks\">MT5 No Connection Or Invalid Account? 6 Checks To Fix MT5 Not Connecting To Your Broker Server</a>.</p>"
+}

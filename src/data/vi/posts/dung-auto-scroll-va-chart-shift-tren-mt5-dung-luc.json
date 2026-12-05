@@ -1,0 +1,58 @@
+{
+ "slug": "dung-auto-scroll-va-chart-shift-tren-mt5-dung-luc",
+ "lang": "vi",
+ "url": "/vi/dung-auto-scroll-va-chart-shift-tren-mt5-dung-luc",
+ "title": "Dùng Auto Scroll và Chart Shift trên MT5 đúng lúc",
+ "seoTitle": "Dùng Auto Scroll và Chart Shift trên MT5 đúng lúc",
+ "description": "Dùng Auto Scroll khi cần theo dõi giá mới nhất. Tắt nó trước khi kéo biểu đồ lùi để tick mới không kéo bạn về mép phải.",
+ "excerpt": "Dùng Auto Scroll khi cần theo dõi giá mới nhất. Tắt nó trước khi kéo biểu đồ lùi để tick mới không kéo bạn về mép phải.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "charts"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 22,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Xong việc đọc lịch sử, bật Auto Scroll và kiểm tra giờ của nến ngoài cùng. Dấu thời gian giúp xác nhận bạn thực sự đã về dữ liệu mới nhất.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "them-m2-m3-va-h2-vao-thanh-khung-thoi-gian-mt5",
+  "tim-va-xoa-dung-duong-ve-tren-mt5-bang-objects-list",
+  "su-khac-nhau-giua-mt4-va-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/dung-auto-scroll-va-chart-shift-tren-mt5-dung-luc",
+  "en": "/en/metatrader-chart-shift"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Dùng Auto Scroll khi cần theo dõi giá mới nhất. Tắt nó trước khi kéo biểu đồ lùi để tick mới không kéo bạn về mép phải.</li><li>Bật Chart Shift nếu cần khoảng trống bên phải nến. Quan sát ký hiệu dịch chuyển trên chart và điều chỉnh vị trí nếu terminal cho phép.</li><li>Xong việc đọc lịch sử, bật Auto Scroll và kiểm tra giờ của nến ngoài cùng. Dấu thời gian giúp xác nhận bạn thực sự đã về dữ liệu mới nhất.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Nếu giá trong Market Watch đang chạy còn chart có mốc hôm qua, kiểm tra vị trí cuộn trước khi làm mới dữ liệu.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/charts_analysis/charts\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/su-khac-nhau-giua-mt4-va-mt5\">Sự Khác Nhau Giữa MT4 Và MT5: Trader Nên Chọn Nền Tảng Nào?</a>.</p>"
+}

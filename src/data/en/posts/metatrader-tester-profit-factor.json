@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-tester-profit-factor",
+ "lang": "en",
+ "url": "/en/metatrader-tester-profit-factor",
+ "title": "What to read alongside Profit Factor in MT5 backtests",
+ "seoTitle": "What to read alongside Profit Factor in MT5 backtests",
+ "description": "Check Gross Profit, Gross Loss and trade count. Profit Factor is gross profit divided by the magnitude of gross loss as reported.",
+ "excerpt": "Check Gross Profit, Gross Loss and trade count. Profit Factor is gross profit divided by the magnitude of gross loss as reported.",
+ "category": "bots-tools",
+ "categoryName": "Bots & Tools",
+ "categories": [
+  "bots-tools",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "strategy-testing"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 86,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Compare against a forward period with matching costs and look for dependence on a few outliers. Interpret high ratios together with sample size.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-tester-execution-delay",
+  "metatrader-tester-custom-costs",
+  "how-to-backtest-an-ea-in-mt5"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-tester-profit-factor",
+  "vi": "/vi/profit-factor-trong-backtest-mt5-dang-doc-cung-chi-so-nao"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Check Gross Profit, Gross Loss and trade count. Profit Factor is gross profit divided by the magnitude of gross loss as reported.</li><li>Review Max Drawdown, Expected Payoff and performance by period. With very small or zero losses, the ratio can be high or hard to interpret.</li><li>Compare against a forward period with matching costs and look for dependence on a few outliers. Interpret high ratios together with sample size.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>Gross profit 2,000 and gross loss 1,000 yield 2.0. A ratio based on eight trades is different evidence from one based on 800.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/algotrading/testing_report\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/how-to-backtest-an-ea-in-mt5\">How To Backtest An EA In MT5: Strategy Tester Guide And Report Reading</a>.</p>"
+}

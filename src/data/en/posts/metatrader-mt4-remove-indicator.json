@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-mt4-remove-indicator",
+ "lang": "en",
+ "url": "/en/metatrader-mt4-remove-indicator",
+ "title": "How to remove an MT4 indicator while preserving its saved template",
+ "seoTitle": "How to remove an MT4 indicator while preserving its saved template",
+ "description": "Open Indicators List on the chart and select the intended indicator by pane and name. Use Delete to remove it from the current chart.",
+ "excerpt": "Open Indicators List on the chart and select the intended indicator by pane and name. Use Delete to remove it from the current chart.",
+ "category": "technical-analysis",
+ "categoryName": "Technical Analysis",
+ "categories": [
+  "technical-analysis",
+  "forex"
+ ],
+ "tags": [
+  "MT4",
+  "MetaTrader",
+  "charts"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 99,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Load the old template on a separate demo chart and confirm the indicator is still present. Check for any accompanying EA before switching profiles.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-mt4-offline-chart",
+  "metatrader-bid-ask-line",
+  "mt4-vs-mt5-differences"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-mt4-remove-indicator",
+  "vi": "/vi/go-chi-bao-khoi-chart-mt4-ma-giu-nguyen-mau-luu"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Open Indicators List on the chart and select the intended indicator by pane and name. Use Delete to remove it from the current chart.</li><li>Verify related drawings remain intact. To preserve the old setup, avoid overwriting its TPL and save your edited view under a new name.</li><li>Load the old template on a separate demo chart and confirm the indicator is still present. Check for any accompanying EA before switching profiles.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>For a clean chart comparison, save a separate version after removal. Keep the original TPL for like-for-like comparisons or restoration.</p>\n<p>Need an indicator compatible with your platform? Check the MT4 or MT5 package and installation notes in the <a href=\"/en/indicators\">BackComTrader indicator library</a>.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader4.com/en/trading-platform/help/chart_management/templates\">MetaTrader 4 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/mt4-vs-mt5-differences\">MT4 vs MT5: Key Differences And Which Platform To Choose</a>.</p>"
+}

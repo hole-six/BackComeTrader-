@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-modify-pending",
+ "lang": "en",
+ "url": "/en/metatrader-modify-pending",
+ "title": "How to edit the price or SL/TP of an MT5 pending order",
+ "seoTitle": "How to edit the price or SL/TP of an MT5 pending order",
+ "description": "Choose the intended ticket in Toolbox → Trade and open Modify or Delete. Confirm it is pending and matches the intended order type.",
+ "excerpt": "Choose the intended ticket in Toolbox → Trade and open Modify or Delete. Confirm it is pending and matches the intended order type.",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "order-management"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 34,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Submit the edit and reread Trade. If the order disappears, check History and any new position before creating it again.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-partial-close",
+  "metatrader-buy-stop-limit",
+  "what-is-a-trailing-stop-mt5"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-modify-pending",
+  "vi": "/vi/sua-gia-hoac-sl-tp-cua-lenh-cho-mt5"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Choose the intended ticket in Toolbox → Trade and open Modify or Delete. Confirm it is pending and matches the intended order type.</li><li>Enter the new values and review Bid/Ask distance, tick size and expiration. If near activation, check the broker’s freeze-level restrictions.</li><li>Submit the edit and reread Trade. If the order disappears, check History and any new position before creating it again.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>If the chart line moves to 1.08450 but Trade still shows 1.08430, inspect the server response and Journal rather than relying on the visual line alone.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/performing_deals\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/what-is-a-trailing-stop-mt5\">What Is A Trailing Stop? MT4, MT5 And VPS Guide</a>.</p>"
+}

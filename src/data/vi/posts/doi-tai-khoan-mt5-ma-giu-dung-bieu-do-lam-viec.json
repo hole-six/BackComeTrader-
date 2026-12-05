@@ -1,0 +1,58 @@
+{
+ "slug": "doi-tai-khoan-mt5-ma-giu-dung-bieu-do-lam-viec",
+ "lang": "vi",
+ "url": "/vi/doi-tai-khoan-mt5-ma-giu-dung-bieu-do-lam-viec",
+ "title": "Đổi tài khoản MT5 mà giữ đúng biểu đồ làm việc",
+ "seoTitle": "Đổi tài khoản MT5 mà giữ đúng biểu đồ làm việc",
+ "description": "Lưu bố cục hiện tại trong File → Profiles trước khi đổi tài khoản. Ghi lại mã có hậu tố và khung thời gian trên những biểu đồ đang dùng.",
+ "excerpt": "Lưu bố cục hiện tại trong File → Profiles trước khi đổi tài khoản. Ghi lại mã có hậu tố và khung thời gian trên những biểu đồ đang dùng.",
+ "category": "huong-dan",
+ "categoryName": "Hướng Dẫn Sàn",
+ "categories": [
+  "huong-dan",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "accounts-platforms"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 4,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Đối chiếu Market Watch với từng tab. Thay các mã không còn được cung cấp và xem lại EA gắn trên chart trước khi cho phép giao dịch tự động.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "cai-mt4-tren-windows-va-xac-nhan-dung-phien-ban",
+  "quan-ly-hai-ban-mt5-tren-cung-mot-may-windows",
+  "su-khac-nhau-giua-mt4-va-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/doi-tai-khoan-mt5-ma-giu-dung-bieu-do-lam-viec",
+  "en": "/en/metatrader-change-terminal"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Lưu bố cục hiện tại trong File → Profiles trước khi đổi tài khoản. Ghi lại mã có hậu tố và khung thời gian trên những biểu đồ đang dùng.</li><li>Đăng nhập bằng số tài khoản và máy chủ mới. Xác minh kết nối trong Navigator trước khi mở lại biểu đồ để tránh suy đoán từ tab cũ còn thấy trên màn hình.</li><li>Đối chiếu Market Watch với từng tab. Thay các mã không còn được cung cấp và xem lại EA gắn trên chart trước khi cho phép giao dịch tự động.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Ví dụ một tài khoản hiển thị XAUUSDm và tài khoản mới chỉ có XAUUSD. Giữ bố cục giúp bạn nhớ các khung giờ, nhưng dữ liệu phải đến từ đúng mã mới.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/su-khac-nhau-giua-mt4-va-mt5\">Sự Khác Nhau Giữa MT4 Và MT5: Trader Nên Chọn Nền Tảng Nào?</a>.</p>"
+}

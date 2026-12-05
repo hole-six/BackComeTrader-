@@ -1,0 +1,58 @@
+{
+ "slug": "tim-giao-dich-cu-bang-bo-loc-ngay-trong-history-mt5",
+ "lang": "vi",
+ "url": "/vi/tim-giao-dich-cu-bang-bo-loc-ngay-trong-history-mt5",
+ "title": "Tìm giao dịch cũ bằng bộ lọc ngày trong History MT5",
+ "seoTitle": "Tìm giao dịch cũ bằng bộ lọc ngày trong History MT5",
+ "description": "Đăng nhập đúng tài khoản, mở Toolbox → History và chọn khoảng thời gian tùy chỉnh. Tính cả giờ máy chủ ở ngày đầu và cuối.",
+ "excerpt": "Đăng nhập đúng tài khoản, mở Toolbox → History và chọn khoảng thời gian tùy chỉnh. Tính cả giờ máy chủ ở ngày đầu và cuối.",
+ "category": "quan-ly-von",
+ "categoryName": "Quản Lý Vốn & Tâm Lý",
+ "categories": [
+  "quan-ly-von",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "history"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 58,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Đối chiếu loại hoạt động giao dịch với nạp/rút hoặc điều chỉnh. Khi vẫn thiếu, kiểm tra lịch sử trực tiếp ở cổng sàn trước khi kết luận mất dữ liệu.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "xuat-trading-report-mt5-va-doi-chieu-tong-lai-lo",
+  "gom-cac-lan-khop-cung-vi-the-bang-position-id-tren-mt5",
+  "trailing-stop-la-gi-cach-cai-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/tim-giao-dich-cu-bang-bo-loc-ngay-trong-history-mt5",
+  "en": "/en/metatrader-history-date-range"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Đăng nhập đúng tài khoản, mở Toolbox → History và chọn khoảng thời gian tùy chỉnh. Tính cả giờ máy chủ ở ngày đầu và cuối.</li><li>Đổi chế độ Deals hoặc Orders tùy mục tiêu, sau đó tìm ticket và symbol. Nếu chỉ biết thời gian đóng, mở rộng phạm vi để tìm deal mở liên quan.</li><li>Đối chiếu loại hoạt động giao dịch với nạp/rút hoặc điều chỉnh. Khi vẫn thiếu, kiểm tra lịch sử trực tiếp ở cổng sàn trước khi kết luận mất dữ liệu.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Một vị thế mở tháng trước và đóng tháng này có thể cần hai mốc lọc khác nhau để thấy cả vòng giao dịch.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading_advanced/history_report\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/trailing-stop-la-gi-cach-cai-mt5\">Trailing Stop Là Gì? Cách Cài Trên MT4, MT5 Và Vì Sao Cần VPS</a>.</p>"
+}

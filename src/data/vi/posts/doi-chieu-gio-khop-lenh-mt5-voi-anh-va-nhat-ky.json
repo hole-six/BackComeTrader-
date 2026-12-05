@@ -1,0 +1,58 @@
+{
+ "slug": "doi-chieu-gio-khop-lenh-mt5-voi-anh-va-nhat-ky",
+ "lang": "vi",
+ "url": "/vi/doi-chieu-gio-khop-lenh-mt5-voi-anh-va-nhat-ky",
+ "title": "Đối chiếu giờ khớp lệnh MT5 với ảnh và nhật ký",
+ "seoTitle": "Đối chiếu giờ khớp lệnh MT5 với ảnh và nhật ký",
+ "description": "Thu thập ticket, giờ History và mốc Journal. Xác định mỗi nguồn đang dùng giờ server hay giờ thiết bị.",
+ "excerpt": "Thu thập ticket, giờ History và mốc Journal. Xác định mỗi nguồn đang dùng giờ server hay giờ thiết bị.",
+ "category": "quan-ly-von",
+ "categoryName": "Quản Lý Vốn & Tâm Lý",
+ "categories": [
+  "quan-ly-von",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "history"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 63,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Tách thời điểm gửi, khớp và lúc thấy phản hồi. So các mốc trước khi kết luận server hay giao diện chậm.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "tinh-ket-qua-rong-theo-deal-mt5-co-phi-va-swap",
+  "doc-margin-level-tren-mt5-tu-equity-va-ky-quy",
+  "trailing-stop-la-gi-cach-cai-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/doi-chieu-gio-khop-lenh-mt5-voi-anh-va-nhat-ky",
+  "en": "/en/metatrader-deal-time"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Thu thập ticket, giờ History và mốc Journal. Xác định mỗi nguồn đang dùng giờ server hay giờ thiết bị.</li><li>Quy về một múi giờ rồi ghép theo symbol, hướng và volume. Nếu nhiều lần khớp cùng giây, dùng ticket và quan hệ order/deal để phân biệt.</li><li>Tách thời điểm gửi, khớp và lúc thấy phản hồi. So các mốc trước khi kết luận server hay giao diện chậm.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Ảnh điện thoại 14:02 và History 09:02 có thể cùng lúc nếu điện thoại UTC+7 và server UTC+2.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading_advanced/history_report\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/trailing-stop-la-gi-cach-cai-mt5\">Trailing Stop Là Gì? Cách Cài Trên MT4, MT5 Và Vì Sao Cần VPS</a>.</p>"
+}

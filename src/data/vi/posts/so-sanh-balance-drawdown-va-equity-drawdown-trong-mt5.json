@@ -1,0 +1,58 @@
+{
+ "slug": "so-sanh-balance-drawdown-va-equity-drawdown-trong-mt5",
+ "lang": "vi",
+ "url": "/vi/so-sanh-balance-drawdown-va-equity-drawdown-trong-mt5",
+ "title": "So sánh Balance Drawdown và Equity Drawdown trong MT5",
+ "seoTitle": "So sánh Balance Drawdown và Equity Drawdown trong MT5",
+ "description": "Mở Results và chọn các chỉ tiêu balance và equity cùng cách đo tương đối hoặc tối đa. Balance đi theo giao dịch đã hạch toán, equity còn phản ánh vị…",
+ "excerpt": "Mở Results và chọn các chỉ tiêu balance và equity cùng cách đo tương đối hoặc tối đa. Balance đi theo giao dịch đã hạch toán, equity còn phản ánh vị thế đang mở.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "strategy-testing"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 85,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "So hai lần backtest trên cùng tiền nạp, đòn bẩy, mô hình và kỳ. Giá trị tuyệt đối khác currency hoặc vốn gốc gây khó so trực tiếp.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "profit-factor-trong-backtest-mt5-dang-doc-cung-chi-so-nao",
+  "mo-phong-do-tre-khop-lenh-khi-test-ea-tren-mt5",
+  "backtest-la-gi-backtest-ea-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/so-sanh-balance-drawdown-va-equity-drawdown-trong-mt5",
+  "en": "/en/metatrader-tester-drawdown"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Mở Results và chọn các chỉ tiêu balance và equity cùng cách đo tương đối hoặc tối đa. Balance đi theo giao dịch đã hạch toán, equity còn phản ánh vị thế đang mở.</li><li>Đọc Graph tại đoạn giảm sâu và đối chiếu với danh sách giao dịch. Tìm vị thế kéo dài, thời điểm phục hồi và độ lệch giữa hai đường.</li><li>So hai lần backtest trên cùng tiền nạp, đòn bẩy, mô hình và kỳ. Giá trị tuyệt đối khác currency hoặc vốn gốc gây khó so trực tiếp.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Nếu balance 1.000 nhưng equity từng giảm xuống 700 lúc còn lệnh, đường balance riêng có thể bỏ qua phần giảm thả nổi này.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/algotrading/testing_report\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/backtest-la-gi-backtest-ea-mt5\">Backtest Là Gì? Cách Backtest Chiến Lược Và EA Trên MT5 Strategy Tester</a>.</p>"
+}

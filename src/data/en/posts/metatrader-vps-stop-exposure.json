@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-vps-stop-exposure",
+ "lang": "en",
+ "url": "/en/metatrader-vps-stop-exposure",
+ "title": "What to verify before stopping an MT5 EA or VPS",
+ "seoTitle": "What to verify before stopping an MT5 EA or VPS",
+ "description": "Identify the terminal or hosting instance running the EA, then list positions and pending orders in Trade. Record tickets and server-accepted SL/TP levels.",
+ "excerpt": "Identify the terminal or hosting instance running the EA, then list positions and pending orders in Trade. Record tickets and server-accepted SL/TP levels.",
+ "category": "bots-tools",
+ "categoryName": "Bots & Tools",
+ "categories": [
+  "bots-tools",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "virtual-hosting"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 95,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "After stopping, verify the log and reopen Trade. Resume in a replacement environment only after checking how it will recognize existing trades.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-ea-double-instance",
+  "metatrader-vps-migration-precheck",
+  "what-is-a-forex-vps-mt4-mt5"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-vps-stop-exposure",
+  "vi": "/vi/kiem-tra-vi-the-truoc-khi-dung-ea-hoac-vps-mt5"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Identify the terminal or hosting instance running the EA, then list positions and pending orders in Trade. Record tickets and server-accepted SL/TP levels.</li><li>Identify terminal-side work such as tick-driven exit adjustments. Stopping the EA or VPS can halt that management logic.</li><li>After stopping, verify the log and reopen Trade. Resume in a replacement environment only after checking how it will recognize existing trades.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>Stopping virtual hosting does not automatically close open positions. Check the account separately and follow the planned handover.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/virtual_hosting\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/what-is-a-forex-vps-mt4-mt5\">What Is A Forex VPS? How To Use A VPS To Run EAs On MT4 And MT5 24/7</a>.</p>"
+}

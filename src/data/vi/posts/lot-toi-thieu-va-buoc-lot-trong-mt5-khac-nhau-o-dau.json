@@ -1,0 +1,58 @@
+{
+ "slug": "lot-toi-thieu-va-buoc-lot-trong-mt5-khac-nhau-o-dau",
+ "lang": "vi",
+ "url": "/vi/lot-toi-thieu-va-buoc-lot-trong-mt5-khac-nhau-o-dau",
+ "title": "Lot tối thiểu và bước lot trong MT5 khác nhau ở đâu?",
+ "seoTitle": "Lot tối thiểu và bước lot trong MT5 khác nhau ở đâu?",
+ "description": "Trong Market Watch, mở Specification và đọc Minimum Volume cùng Volume Step. Minimum là mức sàn chấp nhận thấp nhất, còn Step quy định khoảng tăng hợp lệ.",
+ "excerpt": "Trong Market Watch, mở Specification và đọc Minimum Volume cùng Volume Step. Minimum là mức sàn chấp nhận thấp nhất, còn Step quy định khoảng tăng hợp lệ.",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức Cơ Bản",
+ "categories": [
+  "kien-thuc",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "instruments"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 52,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Khi tính ra volume không hợp lệ, xem bước làm tròn đang tăng hay giảm rủi ro. Xác nhận trên demo và ghi lại volume chấp nhận.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "doi-spread-point-sang-pip-trong-mt5-theo-tung-ma",
+  "kiem-tra-ngay-swap-nhieu-lan-va-cach-tinh-qua-dem-tren-mt5",
+  "su-khac-nhau-giua-mt4-va-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/lot-toi-thieu-va-buoc-lot-trong-mt5-khac-nhau-o-dau",
+  "en": "/en/metatrader-volume-step"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Trong Market Watch, mở Specification và đọc Minimum Volume cùng Volume Step. Minimum là mức sàn chấp nhận thấp nhất, còn Step quy định khoảng tăng hợp lệ.</li><li>Xem thêm Maximum Volume và giới hạn tổng khối lượng nếu sàn công bố. Khi làm việc với EA, sử dụng đúng thông số của symbol thay vì gắn cứng 0,01.</li><li>Khi tính ra volume không hợp lệ, xem bước làm tròn đang tăng hay giảm rủi ro. Xác nhận trên demo và ghi lại volume chấp nhận.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Với min 0,10 và step 0,05, các mức 0,10, 0,15 và 0,20 hợp lưới, còn 0,12 không khớp bước.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/market_watch\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/su-khac-nhau-giua-mt4-va-mt5\">Sự Khác Nhau Giữa MT4 Và MT5: Trader Nên Chọn Nền Tảng Nào?</a>.</p>"
+}

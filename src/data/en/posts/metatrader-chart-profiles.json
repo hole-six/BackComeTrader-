@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-chart-profiles",
+ "lang": "en",
+ "url": "/en/metatrader-chart-profiles",
+ "title": "How to switch MT4 chart workspaces with profiles",
+ "seoTitle": "How to switch MT4 chart workspaces with profiles",
+ "description": "Arrange charts for one task, such as monitoring EURUSD H1 and XAUUSD M15. Save the group as a clearly named profile through File → Profiles.",
+ "excerpt": "Arrange charts for one task, such as monitoring EURUSD H1 and XAUUSD M15. Save the group as a clearly named profile through File → Profiles.",
+ "category": "technical-analysis",
+ "categoryName": "Technical Analysis",
+ "categories": [
+  "technical-analysis",
+  "forex"
+ ],
+ "tags": [
+  "MT4",
+  "MetaTrader",
+  "charts"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 20,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Review attached EAs and AutoTrading when switching. Try the workflow on demo first if the profiles carry different programme settings.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-detach-chart",
+  "metatrader-chart-shift",
+  "mt4-vs-mt5-differences"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-chart-profiles",
+  "vi": "/vi/dung-profile-mt4-de-doi-bo-bieu-do-theo-phien"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Arrange charts for one task, such as monitoring EURUSD H1 and XAUUSD M15. Save the group as a clearly named profile through File → Profiles.</li><li>Build a separate group for another session and switch using Profiles. Confirm symbol names, timeframes and order of tabs after switching.</li><li>Review attached EAs and AutoTrading when switching. Try the workflow on demo first if the profiles carry different programme settings.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>A template suits one chart’s appearance. A profile suits an entire workspace, such as separate groups for London and New York monitoring.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader4.com/en/trading-platform/help/chart_management/templates\">MetaTrader 4 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/mt4-vs-mt5-differences\">MT4 vs MT5: Key Differences And Which Platform To Choose</a>.</p>"
+}

@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-buy-stop-limit",
+ "lang": "en",
+ "url": "/en/metatrader-buy-stop-limit",
+ "title": "How the two prices in an MT5 Buy Stop Limit work",
+ "seoTitle": "How the two prices in an MT5 Buy Stop Limit work",
+ "description": "Choose Buy Stop Limit in New Order and identify both prices. The Stop price is the activation trigger; on activation the system places a Buy Limit at…",
+ "excerpt": "Choose Buy Stop Limit in New Order and identify both prices. The Stop price is the activation trigger; on activation the system places a Buy Limit at the Stop Limit Price.",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "order-management"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 37,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Inspect the limit after activation. If the price does not return into execution range, it may remain pending under the selected expiration policy.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-sell-stop-limit",
+  "metatrader-sl-tp-after-fill",
+  "what-is-a-trailing-stop-mt5"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-buy-stop-limit",
+  "vi": "/vi/buy-stop-limit-tren-mt5-hoat-dong-theo-hai-muc-gia-nao"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Choose Buy Stop Limit in New Order and identify both prices. The Stop price is the activation trigger; on activation the system places a Buy Limit at the Stop Limit Price.</li><li>Check Ask, minimum distance, tick size and whether Stop Limit is enabled for the symbol. On demo, watch the transition in Trade and History.</li><li>Inspect the limit after activation. If the price does not return into execution range, it may remain pending under the selected expiration policy.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>A Stop at 101 and Limit at 100 illustrate different jobs. Crossing the qualifying 101 trigger activates the limit; prices around 100 determine whether the buy can fill.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/general_concept\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/what-is-a-trailing-stop-mt5\">What Is A Trailing Stop? MT4, MT5 And VPS Guide</a>.</p>"
+}

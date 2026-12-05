@@ -1,0 +1,58 @@
+{
+ "slug": "loi-no-money-10019-tren-mt5-khac-thieu-so-du-the-nao",
+ "lang": "vi",
+ "url": "/vi/loi-no-money-10019-tren-mt5-khac-thieu-so-du-the-nao",
+ "title": "Lỗi No Money 10019 trên MT5 khác thiếu số dư thế nào?",
+ "seoTitle": "Lỗi No Money 10019 trên MT5 khác thiếu số dư thế nào?",
+ "description": "Đọc Free Margin trong Trade cùng số dư và equity. Số dư dương vẫn có thể đi cùng phần ký quỹ còn dùng thấp do vị thế đã mở.",
+ "excerpt": "Đọc Free Margin trong Trade cùng số dư và equity. Số dư dương vẫn có thể đi cùng phần ký quỹ còn dùng thấp do vị thế đã mở.",
+ "category": "huong-dan",
+ "categoryName": "Hướng Dẫn Sàn",
+ "categories": [
+  "huong-dan",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "troubleshooting"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 43,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Ghi lại thời điểm lỗi, yêu cầu lot và mức ký quỹ vào lúc đó. Nếu điều kiện không rõ, hỏi sàn dựa trên tài khoản và mã đã xác minh.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "mt5-bao-market-closed-10018-trong-luc-ma-khac-van-chay",
+  "mt5-bao-trade-disabled-10017-tim-gioi-han-o-tai-khoan-hay-symbol",
+  "mt5-khong-ket-noi-duoc-no-connection-invalid-account"
+ ],
+ "alternates": {
+  "vi": "/vi/loi-no-money-10019-tren-mt5-khac-thieu-so-du-the-nao",
+  "en": "/en/metatrader-no-money"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Đọc Free Margin trong Trade cùng số dư và equity. Số dư dương vẫn có thể đi cùng phần ký quỹ còn dùng thấp do vị thế đã mở.</li><li>Xem đúng symbol, loại tài khoản, volume và thông số ký quỹ. Với cùng lot, hai mã hoặc hai chế độ tài khoản có thể yêu cầu số tiền khác.</li><li>Ghi lại thời điểm lỗi, yêu cầu lot và mức ký quỹ vào lúc đó. Nếu điều kiện không rõ, hỏi sàn dựa trên tài khoản và mã đã xác minh.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Tài khoản có equity 700 và margin 650 chỉ còn free margin khoảng 50 theo cách tính phổ biến. Một yêu cầu cần 100 có thể bị bác dù số dư dương.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.mql5.com/en/docs/constants/errorswarnings/enum_trade_return_codes\">MQL5 Reference</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/mt5-khong-ket-noi-duoc-no-connection-invalid-account\">MT5 Không Kết Nối Được Với Sàn: Lỗi No Connection, Invalid Account Và 6 Bước Kiểm Tra</a>.</p>"
+}

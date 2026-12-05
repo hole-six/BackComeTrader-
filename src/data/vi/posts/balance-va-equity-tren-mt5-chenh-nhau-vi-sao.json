@@ -1,0 +1,58 @@
+{
+ "slug": "balance-va-equity-tren-mt5-chenh-nhau-vi-sao",
+ "lang": "vi",
+ "url": "/vi/balance-va-equity-tren-mt5-chenh-nhau-vi-sao",
+ "title": "Balance và Equity trên MT5 chênh nhau vì sao?",
+ "seoTitle": "Balance và Equity trên MT5 chênh nhau vì sao?",
+ "description": "Mở Trade và ghi Balance, Equity cùng lãi/lỗ thả nổi. Balance phản ánh phần đã hạch toán, còn Equity chịu tác động của vị thế đang mở và cách tính của…",
+ "excerpt": "Mở Trade và ghi Balance, Equity cùng lãi/lỗ thả nổi. Balance phản ánh phần đã hạch toán, còn Equity chịu tác động của vị thế đang mở và cách tính của tài khoản.",
+ "category": "quan-ly-von",
+ "categoryName": "Quản Lý Vốn & Tâm Lý",
+ "categories": [
+  "quan-ly-von",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "history"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 56,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Khi có Credit hoặc khoản phí, ghi cả trường đó trước khi giải thích sai lệch. Tra cách sàn hạch toán nếu dữ liệu chưa khớp.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "tim-giao-dich-cu-bang-bo-loc-ngay-trong-history-mt5",
+  "xuat-trading-report-mt5-va-doi-chieu-tong-lai-lo",
+  "trailing-stop-la-gi-cach-cai-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/balance-va-equity-tren-mt5-chenh-nhau-vi-sao",
+  "en": "/en/metatrader-balance-equity"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Mở Trade và ghi Balance, Equity cùng lãi/lỗ thả nổi. Balance phản ánh phần đã hạch toán, còn Equity chịu tác động của vị thế đang mở và cách tính của tài khoản.</li><li>Dùng History để kiểm tra nạp rút, giao dịch đã đóng và điều chỉnh. So ở cùng một thời điểm để tránh tick mới làm thay đổi equity giữa hai ảnh.</li><li>Khi có Credit hoặc khoản phí, ghi cả trường đó trước khi giải thích sai lệch. Tra cách sàn hạch toán nếu dữ liệu chưa khớp.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Ví dụ đơn giản không có Credit: Balance 1.000 và lỗ thả nổi 80 dẫn tới Equity khoảng 920. Sau khi đóng, số dư và equity cần xét lại theo giá khớp và phí.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading_advanced/history_report\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/trailing-stop-la-gi-cach-cai-mt5\">Trailing Stop Là Gì? Cách Cài Trên MT4, MT5 Và Vì Sao Cần VPS</a>.</p>"
+}

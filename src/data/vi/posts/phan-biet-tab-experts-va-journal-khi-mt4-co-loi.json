@@ -1,0 +1,58 @@
+{
+ "slug": "phan-biet-tab-experts-va-journal-khi-mt4-co-loi",
+ "lang": "vi",
+ "url": "/vi/phan-biet-tab-experts-va-journal-khi-mt4-co-loi",
+ "title": "Phân biệt tab Experts và Journal khi MT4 có lỗi",
+ "seoTitle": "Phân biệt tab Experts và Journal khi MT4 có lỗi",
+ "description": "Mở Terminal bằng Ctrl+T. Tìm Journal khi cần xem kết nối, đăng nhập hoặc phản hồi terminal; mở Experts để đọc thông báo của EA gắn trên chart.",
+ "excerpt": "Mở Terminal bằng Ctrl+T. Tìm Journal khi cần xem kết nối, đăng nhập hoặc phản hồi terminal; mở Experts để đọc thông báo của EA gắn trên chart.",
+ "category": "huong-dan",
+ "categoryName": "Hướng Dẫn Sàn",
+ "categories": [
+  "huong-dan",
+  "forex"
+ ],
+ "tags": [
+  "MT4",
+  "MetaTrader",
+  "troubleshooting"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 50,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Nếu cần gửi log, lấy khoảng ngắn quanh sự cố và che thông tin tài khoản. Giữ mã lỗi, timestamp và tên hàm khi chúng hữu ích cho chẩn đoán.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "xuat-bao-cao-lich-su-mt4-va-kiem-tra-truoc-khi-chia-se",
+  "xac-nhan-ea-ex4-duoc-mt4-nhan-truoc-khi-gan-bieu-do",
+  "mt5-khong-ket-noi-duoc-no-connection-invalid-account"
+ ],
+ "alternates": {
+  "vi": "/vi/phan-biet-tab-experts-va-journal-khi-mt4-co-loi",
+  "en": "/en/metatrader-terminal-journal"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Mở Terminal bằng Ctrl+T. Tìm Journal khi cần xem kết nối, đăng nhập hoặc phản hồi terminal; mở Experts để đọc thông báo của EA gắn trên chart.</li><li>Lọc theo mốc xảy ra vấn đề, tên EA và mã giao dịch. Ghi rõ bối cảnh gồm phiên bản, tài khoản demo hay thật, khung giờ và hành động trước lỗi.</li><li>Nếu cần gửi log, lấy khoảng ngắn quanh sự cố và che thông tin tài khoản. Giữ mã lỗi, timestamp và tên hàm khi chúng hữu ích cho chẩn đoán.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Lỗi “connection lost” có thể xuất hiện trong Journal trong khi EA ghi lỗi xử lý ở Experts. Đọc cả hai theo thứ tự thời gian để biết sự kiện đầu tiên.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader4.com/en/trading-platform/help/overview/terminal\">MetaTrader 4 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/mt5-khong-ket-noi-duoc-no-connection-invalid-account\">MT5 Không Kết Nối Được Với Sàn: Lỗi No Connection, Invalid Account Và 6 Bước Kiểm Tra</a>.</p>"
+}

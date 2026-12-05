@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-balance-equity",
+ "lang": "en",
+ "url": "/en/metatrader-balance-equity",
+ "title": "Why MT5 balance and equity can differ",
+ "seoTitle": "Why MT5 balance and equity can differ",
+ "description": "Read Balance, Equity and floating P/L in Trade. Balance reflects booked transactions; equity responds to open positions and the account’s calculation…",
+ "excerpt": "Read Balance, Equity and floating P/L in Trade. Balance reflects booked transactions; equity responds to open positions and the account’s calculation rules.",
+ "category": "risk-psychology",
+ "categoryName": "Risk & Psychology",
+ "categories": [
+  "risk-psychology",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "history"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 56,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Record credit or fees before explaining discrepancies. Check the broker’s accounting treatment if the figures still do not reconcile.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-history-date-range",
+  "metatrader-export-report-mt5",
+  "forex-order-types-mt5-guide"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-balance-equity",
+  "vi": "/vi/balance-va-equity-tren-mt5-chenh-nhau-vi-sao"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Read Balance, Equity and floating P/L in Trade. Balance reflects booked transactions; equity responds to open positions and the account’s calculation rules.</li><li>Use History to check deposits, withdrawals, closed trades and adjustments. Compare at one timestamp so new ticks do not change equity between captures.</li><li>Record credit or fees before explaining discrepancies. Check the broker’s accounting treatment if the figures still do not reconcile.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>In a simple account without credit, 1,000 balance and an 80 unrealized loss imply about 920 equity. After closing, reconcile the actual fill and charges.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading_advanced/history_report\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/forex-order-types-mt5-guide\">Forex Order Types: Market Orders, Pending Orders, Stop Loss And Take Profit</a>.</p>"
+}

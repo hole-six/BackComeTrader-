@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-ea-init-failed",
+ "lang": "en",
+ "url": "/en/metatrader-ea-init-failed",
+ "title": "How to narrow down an MT5 EA initialization failure",
+ "seoTitle": "How to narrow down an MT5 EA initialization failure",
+ "description": "Attach to a demo chart and record the first Experts error, symbol, timeframe and selected .set.",
+ "excerpt": "Attach to a demo chart and record the first Experts error, symbol, timeframe and selected .set.",
+ "category": "bots-tools",
+ "categoryName": "Bots & Tools",
+ "categories": [
+  "bots-tools",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "strategy-testing"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 74,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Check dependencies, history and build. Share a redacted log excerpt with the developer if needed.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-tester-ticks",
+  "metatrader-tester-visual-mode",
+  "how-to-backtest-an-ea-in-mt5"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-ea-init-failed",
+  "vi": "/vi/ea-mt5-bao-initialization-failed-khoanh-vung-nguyen-nhan"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Attach to a demo chart and record the first Experts error, symbol, timeframe and selected .set.</li><li>Try defaults on the same chart. If they work, restore inputs in groups to identify the problematic value or symbol.</li><li>Check dependencies, history and build. Share a redacted log excerpt with the developer if needed.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>An EA referring to XAUUSD on an account with only XAUUSDm is worth checking before blaming a corrupt binary.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/algotrading/testing\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/how-to-backtest-an-ea-in-mt5\">How To Backtest An EA In MT5: Strategy Tester Guide And Report Reading</a>.</p>"
+}

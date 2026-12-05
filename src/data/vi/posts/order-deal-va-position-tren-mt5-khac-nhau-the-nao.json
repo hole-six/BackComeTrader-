@@ -1,0 +1,58 @@
+{
+ "slug": "order-deal-va-position-tren-mt5-khac-nhau-the-nao",
+ "lang": "vi",
+ "url": "/vi/order-deal-va-position-tren-mt5-khac-nhau-the-nao",
+ "title": "Order, Deal và Position trên MT5 khác nhau thế nào?",
+ "seoTitle": "Order, Deal và Position trên MT5 khác nhau thế nào?",
+ "description": "Order là yêu cầu gửi đến máy chủ. Vào History ở chế độ Orders để thấy trạng thái, số ticket và thời điểm yêu cầu được xử lý.",
+ "excerpt": "Order là yêu cầu gửi đến máy chủ. Vào History ở chế độ Orders để thấy trạng thái, số ticket và thời điểm yêu cầu được xử lý.",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức Cơ Bản",
+ "categories": [
+  "kien-thuc",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "order-management"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 31,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Position thể hiện nghĩa vụ còn mở hoặc đã được tổng hợp theo chế độ tài khoản. Xem Trade cho trạng thái hiện tại và dùng Positions trong History để đọc lịch sử theo vị thế khi khả dụng.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "nhan-biet-tai-khoan-mt5-dung-netting-hay-hedging",
+  "dat-ngay-het-han-cho-lenh-cho-mt5",
+  "trailing-stop-la-gi-cach-cai-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/order-deal-va-position-tren-mt5-khac-nhau-the-nao",
+  "en": "/en/metatrader-order-deal-position"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Order là yêu cầu gửi đến máy chủ. Vào History ở chế độ Orders để thấy trạng thái, số ticket và thời điểm yêu cầu được xử lý.</li><li>Deal là phần khớp đã xảy ra. Một order có thể sinh nhiều deal, vì vậy chuyển sang Deals và so ticket liên quan, giá cùng khối lượng từng phần.</li><li>Position thể hiện nghĩa vụ còn mở hoặc đã được tổng hợp theo chế độ tài khoản. Xem Trade cho trạng thái hiện tại và dùng Positions trong History để đọc lịch sử theo vị thế khi khả dụng.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Một order 1 lot được khớp 0,4 và 0,6 lot có một yêu cầu, hai deal và có thể làm thay đổi một position.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/general_concept\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/trailing-stop-la-gi-cach-cai-mt5\">Trailing Stop Là Gì? Cách Cài Trên MT4, MT5 Và Vì Sao Cần VPS</a>.</p>"
+}

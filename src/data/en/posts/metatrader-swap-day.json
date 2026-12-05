@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-swap-day",
+ "lang": "en",
+ "url": "/en/metatrader-swap-day",
+ "title": "How to inspect multi-day swap and rollover settings in MT5",
+ "seoTitle": "How to inspect multi-day swap and rollover settings in MT5",
+ "description": "Open the exact symbol’s Specification and read Swap Type, Long, Short and day multipliers or the special rollover day, depending on the broker display.",
+ "excerpt": "Open the exact symbol’s Specification and read Swap Type, Long, Short and day multipliers or the special rollover day, depending on the broker display.",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "instruments"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 55,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Match the swap entry in History or Trading Report to the position and holding interval. Record its units before calculating a monetary amount.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-tick-value",
+  "metatrader-symbol-close-only",
+  "mt4-vs-mt5-differences"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-swap-day",
+  "vi": "/vi/kiem-tra-ngay-swap-nhieu-lan-va-cach-tinh-qua-dem-tren-mt5"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Open the exact symbol’s Specification and read Swap Type, Long, Short and day multipliers or the special rollover day, depending on the broker display.</li><li>Check the rollover time, account conditions and holiday notices. Do not assume one weekday applies to every instrument.</li><li>Match the swap entry in History or Trading Report to the position and holding interval. Record its units before calculating a monetary amount.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>Accounts A and B can have different swap terms for the same symbol. Capture Specification from the account that actually incurred the charge.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/market_watch\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/mt4-vs-mt5-differences\">MT4 vs MT5: Key Differences And Which Platform To Choose</a>.</p>"
+}

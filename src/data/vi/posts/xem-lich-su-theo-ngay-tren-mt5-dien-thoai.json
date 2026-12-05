@@ -1,0 +1,58 @@
+{
+ "slug": "xem-lich-su-theo-ngay-tren-mt5-dien-thoai",
+ "lang": "vi",
+ "url": "/vi/xem-lich-su-theo-ngay-tren-mt5-dien-thoai",
+ "title": "Xem lịch sử theo ngày trên MT5 điện thoại",
+ "seoTitle": "Xem lịch sử theo ngày trên MT5 điện thoại",
+ "description": "Mở History, nhấn nút chọn kỳ và đặt khoảng ngày. Kiểm tra đầu màn hình để chắc đang dùng đúng tài khoản.",
+ "excerpt": "Mở History, nhấn nút chọn kỳ và đặt khoảng ngày. Kiểm tra đầu màn hình để chắc đang dùng đúng tài khoản.",
+ "category": "huong-dan",
+ "categoryName": "Hướng Dẫn Sàn",
+ "categories": [
+  "huong-dan",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "accounts-platforms"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 62,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Khi đối chiếu với Desktop, ghi cả ngày, giờ máy chủ và bộ lọc. Che số tài khoản trước khi gửi ảnh cho người khác.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "them-va-sap-xep-ma-trong-quotes-cua-mt5-mobile",
+  "sua-stop-loss-tren-mt5-mobile-va-kiem-tra-da-luu",
+  "su-khac-nhau-giua-mt4-va-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/xem-lich-su-theo-ngay-tren-mt5-dien-thoai",
+  "en": "/en/metatrader-history-mt5-mobile"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Mở History, nhấn nút chọn kỳ và đặt khoảng ngày. Kiểm tra đầu màn hình để chắc đang dùng đúng tài khoản.</li><li>Chọn Orders, Deals hoặc Positions theo các tùy chọn có sẵn và mục đích tra cứu. Chạm một mục để xem thêm chi tiết khi được hỗ trợ.</li><li>Khi đối chiếu với Desktop, ghi cả ngày, giờ máy chủ và bộ lọc. Che số tài khoản trước khi gửi ảnh cho người khác.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Một order hủy có thể không tạo deal. Đổi sang Orders và xem lại phạm vi khi không thấy yêu cầu bị hủy trong Deals.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/mobile_trading\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/su-khac-nhau-giua-mt4-va-mt5\">Sự Khác Nhau Giữa MT4 Và MT5: Trader Nên Chọn Nền Tảng Nào?</a>.</p>"
+}

@@ -1,0 +1,58 @@
+{
+ "slug": "tat-one-click-trading-de-hien-lai-buoc-xac-nhan-tren-mt5",
+ "lang": "vi",
+ "url": "/vi/tat-one-click-trading-de-hien-lai-buoc-xac-nhan-tren-mt5",
+ "title": "Tắt One Click Trading để hiện lại bước xác nhận trên MT5",
+ "seoTitle": "Tắt One Click Trading để hiện lại bước xác nhận trên MT5",
+ "description": "Mở Tools → Options → Trade trên Desktop, tìm One Click Trading và tắt chế độ này. Việc ẩn bảng có nút Buy/Sell trên chart là thao tác riêng.",
+ "excerpt": "Mở Tools → Options → Trade trên Desktop, tìm One Click Trading và tắt chế độ này. Việc ẩn bảng có nút Buy/Sell trên chart là thao tác riêng.",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức Cơ Bản",
+ "categories": [
+  "kien-thuc",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "order-management"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 40,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Lặp lại kiểm tra ở terminal hoặc thiết bị khác nếu thường giao dịch đa máy, vì cài đặt giao diện có thể lưu riêng tại từng nơi.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "tao-canh-bao-gia-tren-mt5-desktop-theo-bid-hoac-ask",
+  "lenh-cho-mt5-bien-mat-sau-gap-doc-history-de-biet-da-khop-hay-huy",
+  "trailing-stop-la-gi-cach-cai-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/tat-one-click-trading-de-hien-lai-buoc-xac-nhan-tren-mt5",
+  "en": "/en/metatrader-disable-one-click"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Mở Tools → Options → Trade trên Desktop, tìm One Click Trading và tắt chế độ này. Việc ẩn bảng có nút Buy/Sell trên chart là thao tác riêng.</li><li>Mở một chart demo, thử thao tác qua luồng New Order và kiểm tra cửa sổ có cho xem lại symbol, volume cùng loại lệnh.</li><li>Lặp lại kiểm tra ở terminal hoặc thiết bị khác nếu thường giao dịch đa máy, vì cài đặt giao diện có thể lưu riêng tại từng nơi.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Một người tắt panel bằng nút thu gọn vẫn có thể để One Click Trading bật. Xác nhận bằng Options và giao diện gửi lệnh ở demo.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/performing_deals\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/trailing-stop-la-gi-cach-cai-mt5\">Trailing Stop Là Gì? Cách Cài Trên MT4, MT5 Và Vì Sao Cần VPS</a>.</p>"
+}

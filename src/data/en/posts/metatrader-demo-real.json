@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-demo-real",
+ "lang": "en",
+ "url": "/en/metatrader-demo-real",
+ "title": "How to tell a demo MT5 account from a live one",
+ "seoTitle": "How to tell a demo MT5 account from a live one",
+ "description": "Open Navigator → Accounts and match the connected login against the broker portal. Demo and live server naming conventions vary by broker.",
+ "excerpt": "Open Navigator → Accounts and match the connected login against the broker portal. Demo and live server naming conventions vary by broker.",
+ "category": "guides",
+ "categoryName": "Guides",
+ "categories": [
+  "guides",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "accounts-platforms"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 2,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Before practising, reopen Navigator after switching accounts. A separate chart workspace helps reduce mistakes, but still verify the login number.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-investor-password",
+  "metatrader-change-terminal",
+  "mt4-vs-mt5-differences"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-demo-real",
+  "vi": "/vi/phan-biet-tai-khoan-demo-va-that-ngay-tren-mt5"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Open Navigator → Accounts and match the connected login against the broker portal. Demo and live server naming conventions vary by broker.</li><li>Check the server in the login dialog and Journal. When the label is ambiguous, confirm the account type in the broker portal rather than inferring it from the balance or your own nickname.</li><li>Before practising, reopen Navigator after switching accounts. A separate chart workspace helps reduce mistakes, but still verify the login number.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>Two accounts can share the same last three digits while belonging to different environments. Check both the full login and the server before opening New Order.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/startworking/authorization\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/mt4-vs-mt5-differences\">MT4 vs MT5: Key Differences And Which Platform To Choose</a>.</p>"
+}

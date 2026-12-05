@@ -1,0 +1,58 @@
+{
+ "slug": "chon-every-tick-hay-open-prices-only-khi-backtest-mt5",
+ "lang": "vi",
+ "url": "/vi/chon-every-tick-hay-open-prices-only-khi-backtest-mt5",
+ "title": "Chọn Every Tick hay Open Prices Only khi backtest MT5?",
+ "seoTitle": "Chọn Every Tick hay Open Prices Only khi backtest MT5?",
+ "description": "Xác định EA quyết định tại giá mở nến hay đọc biến động bên trong nến. Lệnh, trailing hoặc logic phản ứng theo tick cần xem mô hình chi tiết hơn.",
+ "excerpt": "Xác định EA quyết định tại giá mở nến hay đọc biến động bên trong nến. Lệnh, trailing hoặc logic phản ứng theo tick cần xem mô hình chi tiết hơn.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "strategy-testing"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 80,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Nếu điều kiện phụ thuộc tick thực, kiểm tra dữ liệu máy chủ và chọn chế độ real ticks khi có. Lưu mô hình cùng báo cáo để kết quả tái lập được.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "bat-visual-mode-trong-strategy-tester-mt5-de-xem-lenh-chay",
+  "chia-giai-doan-forward-trong-strategy-tester-mt5",
+  "backtest-la-gi-backtest-ea-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/chon-every-tick-hay-open-prices-only-khi-backtest-mt5",
+  "en": "/en/metatrader-tester-ticks"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Xác định EA quyết định tại giá mở nến hay đọc biến động bên trong nến. Lệnh, trailing hoặc logic phản ứng theo tick cần xem mô hình chi tiết hơn.</li><li>Chạy trên cùng dữ liệu và tham số ở hai chế độ. So số lệnh, giá, thời điểm và mức giảm equity trước khi so lợi nhuận.</li><li>Nếu điều kiện phụ thuộc tick thực, kiểm tra dữ liệu máy chủ và chọn chế độ real ticks khi có. Lưu mô hình cùng báo cáo để kết quả tái lập được.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>EA cập nhật trailing trong mỗi nến có thể cho kết quả khác xa ở Open Prices Only. So các lần sửa SL trong Visual Mode để tìm chỗ lệch.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/algotrading/testing\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/backtest-la-gi-backtest-ea-mt5\">Backtest Là Gì? Cách Backtest Chiến Lược Và EA Trên MT5 Strategy Tester</a>.</p>"
+}

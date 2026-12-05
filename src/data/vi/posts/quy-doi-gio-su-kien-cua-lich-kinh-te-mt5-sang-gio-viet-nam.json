@@ -1,0 +1,58 @@
+{
+ "slug": "quy-doi-gio-su-kien-cua-lich-kinh-te-mt5-sang-gio-viet-nam",
+ "lang": "vi",
+ "url": "/vi/quy-doi-gio-su-kien-cua-lich-kinh-te-mt5-sang-gio-viet-nam",
+ "title": "Quy đổi giờ sự kiện của lịch kinh tế MT5 sang giờ Việt Nam",
+ "seoTitle": "Quy đổi giờ sự kiện của lịch kinh tế MT5 sang giờ Việt Nam",
+ "description": "Mở Calendar trong Toolbox và ghi quốc gia, tên chỉ tiêu, giờ và ngày. Các lần công bố khác nhau có thể dùng cùng tên ngắn.",
+ "excerpt": "Mở Calendar trong Toolbox và ghi quốc gia, tên chỉ tiêu, giờ và ngày. Các lần công bố khác nhau có thể dùng cùng tên ngắn.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "terminal-tools"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 69,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Sau công bố, phân biệt Actual, Forecast và Previous nếu có. Kiểm tra chỉ tiêu đã điều chỉnh khi so lại ảnh chụp trước đó.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai",
+  "mt5-bat-algo-trading-ma-ea-van-khong-gui-lenh-kiem-tra-quyen",
+  "backtest-la-gi-backtest-ea-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/quy-doi-gio-su-kien-cua-lich-kinh-te-mt5-sang-gio-viet-nam",
+  "en": "/en/metatrader-economic-calendar-time"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Mở Calendar trong Toolbox và ghi quốc gia, tên chỉ tiêu, giờ và ngày. Các lần công bố khác nhau có thể dùng cùng tên ngắn.</li><li>Xác nhận múi giờ terminal theo tài liệu hoặc cấu hình rồi quy ra UTC và múi giờ đích. Xem lịch nguồn chính thức vào ngày chuyển giờ mùa hè.</li><li>Sau công bố, phân biệt Actual, Forecast và Previous nếu có. Kiểm tra chỉ tiêu đã điều chỉnh khi so lại ảnh chụp trước đó.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Một sự kiện ghi 15:30 theo UTC+2 tương ứng 20:30 Việt Nam. Nếu đổi lịch, lấy thông báo nhà phát hành làm mốc.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/charts_analysis/fundamental\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/backtest-la-gi-backtest-ea-mt5\">Backtest Là Gì? Cách Backtest Chiến Lược Và EA Trên MT5 Strategy Tester</a>.</p>"
+}

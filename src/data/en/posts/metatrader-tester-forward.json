@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-tester-forward",
+ "lang": "en",
+ "url": "/en/metatrader-tester-forward",
+ "title": "How to split an MT5 optimization with a forward period",
+ "seoTitle": "How to split an MT5 optimization with a forward period",
+ "description": "Set the overall date range, then choose a supported Forward fraction or a custom split. Record the boundaries before running.",
+ "excerpt": "Set the overall date range, then choose a supported Forward fraction or a custom split. Record the boundaries before running.",
+ "category": "bots-tools",
+ "categoryName": "Bots & Tools",
+ "categories": [
+  "bots-tools",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "strategy-testing"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 82,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Keep a further untouched period if you tune the strategy after seeing forward results. Observe it on demo to compare with historical behaviour.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-tester-no-trades",
+  "metatrader-tester-history-quality",
+  "how-to-backtest-an-ea-in-mt5"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-tester-forward",
+  "vi": "/vi/chia-giai-doan-forward-trong-strategy-tester-mt5"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Set the overall date range, then choose a supported Forward fraction or a custom split. Record the boundaries before running.</li><li>Review optimized and forward results together. Compare trade counts, drawdown and costs rather than maximizing earlier profit alone.</li><li>Keep a further untouched period if you tune the strategy after seeing forward results. Observe it on demo to compare with historical behaviour.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>For example, optimize on 18 months and inspect the next six. If those six months drive further tuning, they are no longer untouched validation data.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/algotrading/strategy_optimization\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/how-to-backtest-an-ea-in-mt5\">How To Backtest An EA In MT5: Strategy Tester Guide And Report Reading</a>.</p>"
+}

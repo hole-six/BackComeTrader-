@@ -1,0 +1,58 @@
+{
+ "slug": "strategy-tester-mt5-chay-xong-nhung-khong-co-lenh-cach-tim-nguyen-nhan",
+ "lang": "vi",
+ "url": "/vi/strategy-tester-mt5-chay-xong-nhung-khong-co-lenh-cach-tim-nguyen-nhan",
+ "title": "Strategy Tester MT5 chạy xong nhưng không có lệnh: cách tìm nguyên nhân",
+ "seoTitle": "Strategy Tester MT5 chạy xong nhưng không có lệnh: cách tìm nguyên nhân",
+ "description": "Đọc Journal của Tester để xác nhận EA khởi tạo, có dữ liệu và đọc đúng symbol/timeframe. Mở Graph và Results để kiểm tra test đã chạy hết kỳ.",
+ "excerpt": "Đọc Journal của Tester để xác nhận EA khởi tạo, có dữ liệu và đọc đúng symbol/timeframe. Mở Graph và Results để kiểm tra test đã chạy hết kỳ.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "strategy-testing"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 83,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Chạy lại một đoạn ngắn có điều kiện đã biết, giữ nguyên mọi biến khác. Tách tình trạng không có tín hiệu khỏi việc có tín hiệu nhưng yêu cầu không hợp lệ.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "doc-history-quality-trong-bao-cao-backtest-mt5",
+  "so-sanh-balance-drawdown-va-equity-drawdown-trong-mt5",
+  "backtest-la-gi-backtest-ea-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/strategy-tester-mt5-chay-xong-nhung-khong-co-lenh-cach-tim-nguyen-nhan",
+  "en": "/en/metatrader-tester-no-trades"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Đọc Journal của Tester để xác nhận EA khởi tạo, có dữ liệu và đọc đúng symbol/timeframe. Mở Graph và Results để kiểm tra test đã chạy hết kỳ.</li><li>Kiểm tra bộ tham số, điều kiện phiên, volume, quyền thử giao dịch và các dòng gửi lệnh bị từ chối. Dùng Visual Mode để xem điều kiện mà EA dự kiến vào.</li><li>Chạy lại một đoạn ngắn có điều kiện đã biết, giữ nguyên mọi biến khác. Tách tình trạng không có tín hiệu khỏi việc có tín hiệu nhưng yêu cầu không hợp lệ.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Nếu bộ lọc chỉ giao dịch 09:00–11:00, kiểm tra giờ server trong dữ liệu test thay vì dùng giờ trên máy tính.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/algotrading/testing\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/backtest-la-gi-backtest-ea-mt5\">Backtest Là Gì? Cách Backtest Chiến Lược Và EA Trên MT5 Strategy Tester</a>.</p>"
+}

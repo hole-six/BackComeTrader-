@@ -1,0 +1,58 @@
+{
+ "slug": "bat-visual-mode-trong-strategy-tester-mt5-de-xem-lenh-chay",
+ "lang": "vi",
+ "url": "/vi/bat-visual-mode-trong-strategy-tester-mt5-de-xem-lenh-chay",
+ "title": "Bật Visual Mode trong Strategy Tester MT5 để xem lệnh chạy",
+ "seoTitle": "Bật Visual Mode trong Strategy Tester MT5 để xem lệnh chạy",
+ "description": "Chọn một lần test, tắt Optimization và dùng local agent. Bật Visualization trước khi bắt đầu.",
+ "excerpt": "Chọn một lần test, tắt Optimization và dùng local agent. Bật Visualization trước khi bắt đầu.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "strategy-testing"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 81,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Mở History của chế độ visual và Journal của tester để đối chiếu giá khớp. Ghi cả thời gian mô phỏng và logic kỳ vọng.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "chia-giai-doan-forward-trong-strategy-tester-mt5",
+  "strategy-tester-mt5-chay-xong-nhung-khong-co-lenh-cach-tim-nguyen-nhan",
+  "backtest-la-gi-backtest-ea-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/bat-visual-mode-trong-strategy-tester-mt5-de-xem-lenh-chay",
+  "en": "/en/metatrader-tester-visual-mode"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Chọn một lần test, tắt Optimization và dùng local agent. Bật Visualization trước khi bắt đầu.</li><li>Khi chart mô phỏng hiện ra, giảm tốc hoặc tạm dừng quanh giao dịch cần đọc. So symbol, thời gian, chỉ báo và mốc lệnh với quy tắc EA.</li><li>Mở History của chế độ visual và Journal của tester để đối chiếu giá khớp. Ghi cả thời gian mô phỏng và logic kỳ vọng.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Nếu bot mở lệnh ở nến kế tiếp thay vì ngay nến tạo tín hiệu, lưu ảnh hai nến và dòng log để kiểm tra quy tắc dùng nến đã đóng.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/algotrading/visualization\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/backtest-la-gi-backtest-ea-mt5\">Backtest Là Gì? Cách Backtest Chiến Lược Và EA Trên MT5 Strategy Tester</a>.</p>"
+}

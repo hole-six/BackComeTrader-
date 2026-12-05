@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-symbol-suffix",
+ "lang": "en",
+ "url": "/en/metatrader-symbol-suffix",
+ "title": "What do MT5 symbol suffixes such as XAUUSDm or EURUSD.a mean?",
+ "seoTitle": "What do MT5 symbol suffixes such as XAUUSDm or EURUSD.a mean?",
+ "description": "Read the exact trading symbol in the current account’s Market Watch. Broker-defined suffixes can distinguish account groups, product variants or…",
+ "excerpt": "Read the exact trading symbol in the current account’s Market Watch. Broker-defined suffixes can distinguish account groups, product variants or instrument offerings.",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "instruments"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 13,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Enter the full identifier in settings that expect a symbol name. On a rejection or missing history, confirm that the EA is asking for the name offered by the current server.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-specification",
+  "metatrader-tick-vs-point",
+  "mt4-vs-mt5-differences"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-symbol-suffix",
+  "vi": "/vi/hau-to-xauusdm-va-eurusd-a-tren-mt5-nghia-la-gi"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Read the exact trading symbol in the current account’s Market Watch. Broker-defined suffixes can distinguish account groups, product variants or instrument offerings.</li><li>Open each symbol’s Specification and compare Contract Size, Tick Size, Volume Step and sessions. Record the values before copying EA or position-size settings.</li><li>Enter the full identifier in settings that expect a symbol name. On a rejection or missing history, confirm that the EA is asking for the name offered by the current server.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>If a report says XAUUSD while the receiving account lists XAUUSDm, reconcile using tickets and contract properties. The shared prefix is only a starting point.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/market_watch\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/mt4-vs-mt5-differences\">MT4 vs MT5: Key Differences And Which Platform To Choose</a>.</p>"
+}

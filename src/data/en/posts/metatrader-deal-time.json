@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-deal-time",
+ "lang": "en",
+ "url": "/en/metatrader-deal-time",
+ "title": "How to match MT5 execution times to screenshots and logs",
+ "seoTitle": "How to match MT5 execution times to screenshots and logs",
+ "description": "Collect the ticket, History execution time and Journal timestamp. Confirm whether each source shows server or device time.",
+ "excerpt": "Collect the ticket, History execution time and Journal timestamp. Confirm whether each source shows server or device time.",
+ "category": "risk-psychology",
+ "categoryName": "Risk & Psychology",
+ "categories": [
+  "risk-psychology",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "history"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 63,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Separate send, execution and response display times. Compare them before attributing a delay to the server or interface.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-net-profit-reconcile",
+  "metatrader-margin-level",
+  "forex-order-types-mt5-guide"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-deal-time",
+  "vi": "/vi/doi-chieu-gio-khop-lenh-mt5-voi-anh-va-nhat-ky"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Collect the ticket, History execution time and Journal timestamp. Confirm whether each source shows server or device time.</li><li>Convert to one time zone and match symbol, side and size. When executions share a second, distinguish them by ticket and order/deal relationship.</li><li>Separate send, execution and response display times. Compare them before attributing a delay to the server or interface.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>A screenshot at 14:02 and a History entry at 09:02 can show the same instant when the phone is UTC+7 and the server UTC+2.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading_advanced/history_report\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/forex-order-types-mt5-guide\">Forex Order Types: Market Orders, Pending Orders, Stop Loss And Take Profit</a>.</p>"
+}

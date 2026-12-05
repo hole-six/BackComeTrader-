@@ -1,0 +1,58 @@
+{
+ "slug": "kiem-tra-vi-sao-local-agent-mt5-khong-chay-backtest",
+ "lang": "vi",
+ "url": "/vi/kiem-tra-vi-sao-local-agent-mt5-khong-chay-backtest",
+ "title": "Kiểm tra vì sao local agent MT5 không chạy backtest",
+ "seoTitle": "Kiểm tra vì sao local agent MT5 không chạy backtest",
+ "description": "Mở Strategy Tester → Agents và xem local agent được bật chưa. Kiểm tra đang chọn Visualization hay Optimization vì hai chế độ dùng agent khác nhau.",
+ "excerpt": "Mở Strategy Tester → Agents và xem local agent được bật chưa. Kiểm tra đang chọn Visualization hay Optimization vì hai chế độ dùng agent khác nhau.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "strategy-testing"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 90,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Chạy một lượt ngắn, một symbol, với một agent địa phương. Sau khi chạy ổn mới tăng số agent hoặc mở lượt tối ưu nhiều tham số.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "Các bước kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Tài liệu chính thức",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "luu-va-nap-bo-thong-so-ea-set-trong-mt5",
+  "ea-mt5-bao-initialization-failed-khoanh-vung-nguyen-nhan",
+  "backtest-la-gi-backtest-ea-mt5"
+ ],
+ "alternates": {
+  "vi": "/vi/kiem-tra-vi-sao-local-agent-mt5-khong-chay-backtest",
+  "en": "/en/metatrader-tester-agents"
+ },
+ "html": "<h2 id=\"checks\">Các bước kiểm tra</h2>\n<ol><li>Mở Strategy Tester → Agents và xem local agent được bật chưa. Kiểm tra đang chọn Visualization hay Optimization vì hai chế độ dùng agent khác nhau.</li><li>Đọc Tester Journal quanh lúc khởi động agent. Tìm thông tin thiếu lịch sử, phụ thuộc chương trình hoặc lỗi tài nguyên trước khi đổi cấu hình.</li><li>Chạy một lượt ngắn, một symbol, với một agent địa phương. Sau khi chạy ổn mới tăng số agent hoặc mở lượt tối ưu nhiều tham số.</li></ol>\n<h2 id=\"example\">Ví dụ đối chiếu</h2>\n<p>Nhiều agent đứng ở trạng thái chờ trong một lượt test đơn lẻ có thể bình thường. Xem chọn chế độ và tiến trình thực tế.</p>\n<h2 id=\"resources\">Tài liệu chính thức</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/algotrading/metatester\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Hướng dẫn liên quan</strong> <a href=\"/vi/blog/kien-thuc/metatrader\">Hướng dẫn MT4 &amp; MT5</a> · <a href=\"/vi/backtest-la-gi-backtest-ea-mt5\">Backtest Là Gì? Cách Backtest Chiến Lược Và EA Trên MT5 Strategy Tester</a>.</p>"
+}

@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-change-terminal",
+ "lang": "en",
+ "url": "/en/metatrader-change-terminal",
+ "title": "How to switch MT5 accounts without losing your workspace",
+ "seoTitle": "How to switch MT5 accounts without losing your workspace",
+ "description": "Save the current layout using File → Profiles before switching accounts. Record the exact symbols, suffixes and timeframes on open charts.",
+ "excerpt": "Save the current layout using File → Profiles before switching accounts. Record the exact symbols, suffixes and timeframes on open charts.",
+ "category": "guides",
+ "categoryName": "Guides",
+ "categories": [
+  "guides",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "accounts-platforms"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 4,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Compare Market Watch with your chart tabs. Replace symbols the new server does not offer and review attached EAs before enabling automated trading.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-install-mt4",
+  "metatrader-multi-instance",
+  "mt4-vs-mt5-differences"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-change-terminal",
+  "vi": "/vi/doi-tai-khoan-mt5-ma-giu-dung-bieu-do-lam-viec"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Save the current layout using File → Profiles before switching accounts. Record the exact symbols, suffixes and timeframes on open charts.</li><li>Sign in with the new login and server. Confirm the connection in Navigator before relying on charts left open from the old session.</li><li>Compare Market Watch with your chart tabs. Replace symbols the new server does not offer and review attached EAs before enabling automated trading.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>If the old account has XAUUSDm and the new one only lists XAUUSD, a profile can preserve your layout while the charts still need the new server’s instrument.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/mt4-vs-mt5-differences\">MT4 vs MT5: Key Differences And Which Platform To Choose</a>.</p>"
+}

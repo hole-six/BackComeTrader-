@@ -1,0 +1,58 @@
+{
+ "slug": "metatrader-netting-hedging",
+ "lang": "en",
+ "url": "/en/metatrader-netting-hedging",
+ "title": "How to identify an MT5 netting or hedging account",
+ "seoTitle": "How to identify an MT5 netting or hedging account",
+ "description": "Check accounting mode in the broker’s account details. When unclear, ask for confirmation for that login and account type.",
+ "excerpt": "Check accounting mode in the broker’s account details. When unclear, ask for confirmation for that login and account type.",
+ "category": "knowledge",
+ "categoryName": "Trading Basics",
+ "categories": [
+  "knowledge",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "order-management"
+ ],
+ "series": "metatrader",
+ "seriesOrder": 32,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "MetaTrader guide illustration",
+ "summaryLabel": "Summary",
+ "summary": "Pay particular attention to opposing trades and EA moves: an opposite order can reduce or reverse netting exposure, while hedging can open a separate position.",
+ "toc": [
+  {
+   "id": "checks",
+   "text": "What to check",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Worked example",
+   "level": 2
+  },
+  {
+   "id": "resources",
+   "text": "Official documentation",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "metatrader-pending-expiry",
+  "metatrader-modify-pending",
+  "what-is-a-trailing-stop-mt5"
+ ],
+ "alternates": {
+  "en": "/en/metatrader-netting-hedging",
+  "vi": "/vi/nhan-biet-tai-khoan-mt5-dung-netting-hay-hedging"
+ },
+ "html": "<h2 id=\"checks\">What to check</h2>\n<ol><li>Check accounting mode in the broker’s account details. When unclear, ask for confirmation for that login and account type.</li><li>On a matching demo, inspect Trade after creating two positions in one symbol. Netting aggregates to at most one position per symbol; hedging allows multiple position tickets.</li><li>Pay particular attention to opposing trades and EA moves: an opposite order can reduce or reverse netting exposure, while hedging can open a separate position.</li></ol>\n<h2 id=\"example\">Worked example</h2>\n<p>A 0.10 buy and 0.04 sell can leave a 0.06 buy under netting. Under hedging, monitor separate tickets if the sell opened a new position.</p>\n<h2 id=\"resources\">Official documentation</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/general_concept\">MetaTrader 5 Help</a></li></ul>\n<p><strong>Related guides</strong> <a href=\"/en/blog/knowledge/metatrader\">MT4 &amp; MT5 guides</a> · <a href=\"/en/what-is-a-trailing-stop-mt5\">What Is A Trailing Stop? MT4, MT5 And VPS Guide</a>.</p>"
+}
