@@ -59,6 +59,42 @@ export class Storage {
     return { path: rel, url: `/api/storage-file/${rel}`, mime: t.mime, size: data.length };
   }
 
+  /**
+   * Save a buffer whose type the caller has already validated (formats without magic bytes in SNIFF, e.g. MT4/MT5
+   * indicator files). Never public: callers serve these bytes through their own authorised routes.
+   */
+  saveRaw(data, { ext, mime = 'application/octet-stream', maxBytes = 2 * 1024 * 1024, folder = 'misc', ownerId = null, visibility = 'private' } = {}) {
+    if (!data?.length) throw new HttpError(422, 'validation_failed', { errors: { file: ['required'] } });
+    if (data.length > maxBytes) throw new HttpError(413, 'payload_too_large', { errors: { file: ['too_large'] } });
+    if (visibility === 'public' || !/^[a-z0-9]{1,8}$/.test(String(ext))) throw new Error('storage.saveRaw: bad ext or public visibility');
+    const d = new Date(this.now());
+    const rel = `${folder.replace(/[^a-z0-9_-]/gi, '')}/${d.getUTCFullYear()}${String(d.getUTCMonth() + 1).padStart(2, '0')}/${randomBytes(12).toString('hex')}.${ext}`;
+    return this.register(rel, data, { mime, ownerId, visibility, write: true });
+  }
+
+  /** Record bytes at `rel` in the uploads table (write: also store them). Used by saveRaw and by seeds for files already on disk. */
+  register(rel, data, { mime = 'application/octet-stream', ownerId = null, visibility = 'private', write = false } = {}) {
+    if (write) {
+      if (this.dir) {
+        const abs = this.diskPath(rel);
+        if (!abs) throw new Error('storage.register: bad path');
+        mkdirSync(join(abs, '..'), { recursive: true });
+        writeFileSync(abs, data, { mode: 0o640 });
+      } else {
+        this.mem.set(rel, data);
+      }
+    }
+    const sha = createHash('sha256').update(data).digest('hex');
+    try {
+      this.db.prepare('INSERT INTO uploads (path, mime, size, sha256, owner_id, visibility, created_at) VALUES (?,?,?,?,?,?,?)')
+        .run(rel, mime, data.length, sha, ownerId, visibility, this.now());
+    } catch (error) {
+      if (write) this.removeBytes(rel);
+      throw error;
+    }
+    return { path: rel, mime, size: data.length, sha256: sha };
+  }
+
   meta(rel, visibility) {
     return this.db.prepare(visibility
       ? 'SELECT * FROM uploads WHERE path = ? AND visibility = ?'

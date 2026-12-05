@@ -33,6 +33,7 @@ import { TelegramBot } from './lib/telegram-bot.mjs';
 import { registerTelegramRoutes } from './routes/telegram.mjs';
 import { registerBotEaRoutes } from './routes/bot-ea.mjs';
 import { registerPartnerTrainingRoutes } from './routes/partner-training.mjs';
+import { registerIndicatorRoutes } from './routes/indicators.mjs';
 import { registerAnnouncementRoutes } from './routes/announcements.mjs';
 import { registerPwaPushRoutes } from './routes/pwa-push.mjs';
 import { registerMarketRoutes } from './routes/market.mjs';
@@ -226,6 +227,7 @@ export function createApp({ config, mailTransport = null, now = Date.now, fetchI
   registerTelegramRoutes(route, app);
   registerBotEaRoutes(route, app); // Bot EA for partners (app.botEa)
   registerPartnerTrainingRoutes(route, app);
+  registerIndicatorRoutes(route, app); // indicator library (Chỉ báo): /api/public|user|admin/indicators, signed downloads
   registerAnnouncementRoutes(route, app); // admin announcement banner (GET /api/public/announcement)
   registerEmailRoutes(route, app); // e-mail automations, campaigns, pacing, one-click unsubscribe (/api/admin/email/*, /api/mail/*)
   registerMarketRoutes(route, app);

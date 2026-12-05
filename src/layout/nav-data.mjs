@@ -1487,7 +1487,7 @@ for (const lang of ['vi', 'en']) {
 }
 
 // ---- Featured five (owner 2026-12-03): Backcom (the app's broker rebates), chart, Signal (chart hub tab), Bot EA (app
-// route) and Indicators (chart with the indicator menu open). Bot EA carries the app's Bot EA group as `children`
+// route) and Indicators (the indicator library, owner 2026-12-05: /vi/chi-bao, /en/indicators + MT4 / MT5 app pages). Bot EA carries the app's Bot EA group as `children`
 // (Tặng EA, Thuê VPS, Trade quỹ): compact links under it in the menu and a chip line under the mobile tiles. Gold row in the header ("Nổi bật" menu) and mobile drawer,
 // same order and targets as the app sidebar (src/pages/app/_shell.mjs NAV_GROUPS overview).
 const FI = (d) => `<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
@@ -1506,7 +1506,8 @@ export const FEATURED = {
     { key: 'signal', title: 'Signal', desc: 'Bảng tín hiệu theo từng tài sản', href: '/vi/tools/chart?tab=signal' },
     { key: 'botea', title: 'Bot EA', desc: 'Bot giao dịch tự động', href: '/vi/app/bot-ea', children: [
       { title: 'Tặng EA', href: '/vi/app/bot-ea' }, { title: 'Thuê VPS', href: '/vi/app/vps' }, { title: 'Trade quỹ', href: '/vi/app/trade-quy' }] },
-    { key: 'indicators', title: 'Chỉ báo', desc: 'Thêm chỉ báo lên biểu đồ', href: '/vi/tools/chart?tab=chart&panel=indicators' },
+    { key: 'indicators', title: 'Chỉ báo', desc: 'Thư viện chỉ báo MT4, MT5 miễn phí', href: '/vi/chi-bao', children: [
+      { title: 'Chỉ báo MT4', href: '/vi/app/chi-bao/mt4' }, { title: 'Chỉ báo MT5', href: '/vi/app/chi-bao/mt5' }] },
   ],
   en: [
     { key: 'backcom', title: 'Backcom', desc: 'Broker rebates: Exness, XM, Vantage', href: '/app/rebates/forex' },
@@ -1514,7 +1515,8 @@ export const FEATURED = {
     { key: 'signal', title: 'Signal', desc: 'Per-asset signal board', href: '/en/tools/chart?tab=signal' },
     { key: 'botea', title: 'Bot EA', desc: 'Automated trading bots', href: '/app/bot-ea', children: [
       { title: 'Free EA', href: '/app/bot-ea' }, { title: 'VPS rental', href: '/app/vps' }, { title: 'Funded trading', href: '/app/trade-quy' }] },
-    { key: 'indicators', title: 'Indicators', desc: 'Add indicators to the chart', href: '/en/tools/chart?tab=chart&panel=indicators' },
+    { key: 'indicators', title: 'Indicators', desc: 'Free MT4 & MT5 indicator library', href: '/en/indicators', children: [
+      { title: 'MT4 indicators', href: '/app/chi-bao/mt4' }, { title: 'MT5 indicators', href: '/app/chi-bao/mt5' }] },
   ],
   icon: FEAT_ICON,
 };

@@ -372,10 +372,10 @@ for (const l of LANGS) Object.assign(EXTRA[l], V2[l]);
 const NAVX = {
   en: { 'app:nav_backcom': 'Backcom', 'app:nav_chart': 'Chart', 'app:nav_signal': 'Signal', 'app:nav_botea': 'Bot EA', 'app:nav_ind': 'Indicators',
     'app:nav_blog': 'Blog', 'app:nav_library': 'Library', 'app:nav_guides': 'Guides', 'app:sec_featured': 'Featured', 'app:nav_loading': 'Loading page…',
-    'app:nav_ea_free': 'Free EA', 'app:nav_vps': 'VPS rental', 'app:nav_fund': 'Funded trading', 'app:nav_partner_training': 'Partner training' },
+    'app:nav_ind_mt4': 'MT4 indicators', 'app:nav_ind_mt5': 'MT5 indicators', 'app:nav_ea_free': 'Free EA', 'app:nav_vps': 'VPS rental', 'app:nav_fund': 'Funded trading', 'app:nav_partner_training': 'Partner training' },
   vi: { 'app:nav_backcom': 'Backcom', 'app:nav_chart': 'Biểu đồ', 'app:nav_signal': 'Signal', 'app:nav_botea': 'Bot EA', 'app:nav_ind': 'Chỉ báo',
     'app:nav_blog': 'Blog', 'app:nav_library': 'Tài liệu', 'app:nav_guides': 'Hướng dẫn', 'app:sec_featured': 'Nổi bật', 'app:nav_loading': 'Đang tải trang…',
-    'app:nav_ea_free': 'Tặng EA', 'app:nav_vps': 'Thuê VPS', 'app:nav_fund': 'Trade quỹ', 'app:nav_partner_training': 'Đào tạo đối tác' },
+    'app:nav_ind_mt4': 'Chỉ báo MT4', 'app:nav_ind_mt5': 'Chỉ báo MT5', 'app:nav_ea_free': 'Tặng EA', 'app:nav_vps': 'Thuê VPS', 'app:nav_fund': 'Trade quỹ', 'app:nav_partner_training': 'Đào tạo đối tác' },
 };
 for (const l of LANGS) Object.assign(EXTRA[l], NAVX[l]);
 // App audit 2026-12-03 (docs/research/rea/app/AUDIT-2026-12-03.md): check-in day boundary from the API, admin tasks list,
@@ -614,7 +614,7 @@ export function icon(name, cls = '', attrs = '') {
 // (docs/DECISIONS.md "Supported brokers": Exness, XM, Vantage); the crypto list and exchange-connect entries are gone.
 // ---------------------------------------------------------------------------------------------------------------------
 // Overview (owner 2026-12-03): Tổng Quan, then five gold featured items (Backcom = broker rebates, chart, Signal tab of the
-// chart hub, Bot EA, chart with the indicator menu open), then Blog and the library. `site` items leave the app (same tab;
+// chart hub, Bot EA, the indicator library), then Blog and the library. `site` items leave the app (same tab;
 // the chart / blog / library pages show a Back button to the app page the user came from, assets/js/site-auth.js).
 const chartHref = (q) => (lang) => `/${lang === 'vi' ? 'vi' : 'en'}/tools/chart${q}`;
 export const NAV_GROUPS = [
@@ -631,7 +631,12 @@ export const NAV_GROUPS = [
       { key: 'vps', label: 'app:nav_vps', href: '/vps', icon: 'server' },
       { key: 'fund', label: 'app:nav_fund', href: '/trade-quy', icon: 'trophy' },
     ] },
-    { key: 'indicators', label: 'app:nav_ind', site: chartHref('?tab=chart&panel=indicators'), icon: 'wave', gold: true },
+    // Chỉ báo group (owner 2026-12-05): its own section, the indicator library (src/pages/app/chi-bao.mjs), no longer the
+    // chart's indicator menu. Same expandable gold row as Bot EA; /chi-bao itself lists every platform.
+    { key: 'indicators', label: 'app:nav_ind', icon: 'wave', gold: true, children: [
+      { key: 'ind-mt4', label: 'app:nav_ind_mt4', href: '/chi-bao/mt4', icon: 'chartLine' },
+      { key: 'ind-mt5', label: 'app:nav_ind_mt5', href: '/chi-bao/mt5', icon: 'candles' },
+    ] },
     { key: 'blog', label: 'app:nav_blog', site: (lang) => `/${lang === 'vi' ? 'vi' : 'en'}/blog`, icon: 'blog' },
     { key: 'library', label: 'app:nav_library', site: (lang) => `/${lang === 'vi' ? 'vi' : 'en'}/library`, icon: 'book' },
   ] },

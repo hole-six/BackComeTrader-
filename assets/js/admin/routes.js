@@ -73,6 +73,7 @@ export const NAV = [
       { name: 'Khoá Học', href: '/admin/academy' },
       { name: 'Danh Mục', href: '/admin/academy/categories' },
     ] },
+    { name: 'Chỉ Báo', href: '/admin/indicators', icon: 'chart', added: true },
     { name: 'Blog', icon: 'doc', children: [
       { name: 'Bài Viết', href: '/admin/blog' },
       { name: 'Danh Mục', href: '/admin/categories' },
@@ -173,6 +174,8 @@ export const ROUTES = [
   { path: '/admin/academy/categories', screen: 'academyCategories', mod: 'content', title: 'Danh Mục Academy' },
   { path: '/admin/academy/create', screen: 'courseForm', mod: 'content', title: 'Tạo Khoá Học' },
   { path: '/admin/academy/edit/:id', screen: 'courseForm', mod: 'content', title: 'Sửa Khoá Học' },
+  { path: '/admin/indicators', screen: 'indicators', mod: 'indicators', title: 'Chỉ Báo', added: true },
+  { path: '/admin/indicators/:id', screen: 'indicatorEdit', mod: 'indicators', title: 'Sửa Chỉ Báo', added: true },
   { path: '/admin/blog', screen: 'blog', mod: 'content', title: 'Blog Posts' },
   { path: '/admin/blog/create', screen: 'postForm', mod: 'content', title: 'Create Post' },
   { path: '/admin/blog/edit/:id', screen: 'postForm', mod: 'content', title: 'Edit Post' },
@@ -266,6 +269,8 @@ export const EN = {
   'Sửa Bonus': 'Edit Bonus', 'Hiển Thị Trên Website': 'Shown on the Website', 'Bài Viết Mới': 'New Post', 'Sửa Bài Viết': 'Edit Post', 'Hướng Dẫn Lấy Khoá': 'Key Setup Guide',
   'Bot EA (Đối Tác)': 'Bot EA (Partners)',
   'Đào tạo đối tác': 'Partner training',
+  'Chỉ Báo': 'Indicators',
+  'Sửa Chỉ Báo': 'Edit indicator',
   'Thông Báo Tổng': 'Announcements', 'Thông Báo Mới': 'New Announcement', 'Sửa Thông Báo': 'Edit Announcement',
   'Chiến Dịch Email': 'Email Campaigns', 'Chiến Dịch Mới': 'New Campaign', 'Sửa Chiến Dịch': 'Edit Campaign', 'Email Tự Động': 'Automated Emails',
 };
