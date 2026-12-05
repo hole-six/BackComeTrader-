@@ -174,11 +174,118 @@ async function tgAction(ctx, el, e) {
   }
   return false;
 }
+// ------------------------------------------------------------------------------------------------ Exness Partnership API panel
+// GET /api/admin/integrations/exness (+ /test, /dry-run, /sync, /detect, /settings, /clients): server/routes/admin-exness.mjs.
+// The key id is shown as its last 4 characters only; the private key never leaves the server.
+const EXR = { credited: [L('Đã cộng', 'Credited'), 'success'], would_credit: [L('Sẽ cộng', 'Would credit'), 'info'], duplicate: [L('Đã có (nhập tay/API)', 'Already credited'), 'muted'], no_link: [L('Chưa liên kết', 'No link'), 'warn'], zero: ['0', 'muted'], error: [L('Lỗi', 'Error'), 'danger'] };
+function exRows(rows) {
+  if (!rows || !rows.length) return empty(L('Không có dòng nào.', 'No rows.'));
+  return `<div class="ad-tw"><table class="ad-table is-compact"><thead><tr><th>${L('Ngày', 'Day')}</th><th>${L('Tài khoản', 'Account')}</th><th>${L('Khách', 'Customer')}</th><th class="c-num">Lots</th><th class="c-num">${L('Hoa hồng', 'Commission')}</th><th class="c-num">${L('Hoàn', 'Rebate')}</th><th>${L('Trạng thái', 'Status')}</th></tr></thead><tbody>${rows.slice(0, 300).map((r) => `<tr><td class="ad-nowrap">${esc(r.date)}</td><td class="ad-mono">${esc(r.account)}${r.partner_code ? ` <span class="ad-xs ad-dim">${esc(r.partner_code)}</span>` : ''}</td><td>${r.user ? esc(r.user.email) : '<span class="ad-dim">—</span>'}</td><td class="c-num">${esc(r.lots)}</td><td class="c-num">${esc(r.commission)}</td><td class="c-num">${esc(r.cashback)}</td><td>${badge(r.status, (EXR[r.status] || [r.status])[0], (EXR[r.status] || [0, 'muted'])[1])}${r.duplicate_of ? `<br><span class="ad-xs ad-dim">${esc(r.duplicate_of)}</span>` : ''}${r.error ? `<br><span class="ad-xs ad-err">${esc(r.error)}</span>` : ''}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function exSummary(s) {
+  if (!s) return '<span class="ad-muted">—</span>';
+  if (s.error) return `<span class="ad-err">${esc(s.error)}</span> <span class="ad-xs ad-dim">${esc(s.from || '')}~${esc(s.to || '')} · ${rel(s.at)}</span>`;
+  return `${s.dry_run ? badge('dry', L('Chạy thử', 'Dry run'), 'info') + ' ' : ''}${esc(s.from)}${s.to !== s.from ? ' ~ ' + esc(s.to) : ''}: ${s.accounts} ${L('tài khoản', 'accounts')}, ${s.dry_run ? L('sẽ cộng', 'would credit') : L('đã cộng', 'credited')} <b>${esc(s.cashback)}</b> USDT${s.users != null ? ` / ${s.users} ${L('khách', 'customers')}` : ''}${s.no_link ? ` · ${s.no_link} ${L('chưa liên kết', 'unlinked')} (${esc(s.no_link_commission)} USD)` : ''}${s.duplicate ? ` · ${s.duplicate} ${L('đã có', 'already credited')}` : ''}${s.errors ? ` · <span class="ad-err">${s.errors} ${L('lỗi', 'errors')}</span>` : ''} <span class="ad-xs ad-dim">${rel(s.at)}</span>`;
+}
+async function exnessPanel(ctx, box) {
+  if (!box) return;
+  const r = await api.get('/api/admin/integrations/exness'); if (!ctx.alive()) return;
+  if (!r.ok || !r.data) { box.innerHTML = ''; return; }
+  const d = r.data; const st = d.settings || {};
+  const row = (k, v) => `<div class="ad-row nw" style="justify-content:space-between;gap:1rem;padding:.375rem 0;border-bottom:1px solid var(--ad-line)"><span class="ad-sm ad-muted">${k}</span><span class="ad-sm" style="text-align:right">${v}</span></div>`;
+  if (!d.configured) {
+    box.innerHTML = card({ title: `${icon('bolt')} Exness Partnership API`, sub: L('Tự động: kiểm tra tài khoản khách thuộc mã bc1000/doitacsan, nhận diện khách đăng ký qua link, cộng hoàn phí hằng ngày. Chưa có khoá nên chưa chạy gì; nhập file báo cáo vẫn dùng như cũ.', 'Automatic: checks customer accounts against bc1000/doitacsan, detects customers who signed up through our link, credits rebates daily. No key yet, so nothing runs; report imports work as before.'),
+      body: row(L('Trạng thái', 'Status'), badge('missing', L('Chưa cấu hình', 'Not configured'), 'warn')) + `<div class="ad-note" style="margin-top:.75rem">${icon('info')}<p class="ad-xs">${L('Tạo khoá trong Exness (Quan hệ đối tác chỉ đọc, IP 14.225.255.110) rồi chạy trên VPS: sudo /opt/node24/bin/node /var/www/backcomtrader/api/exness-setup.mjs (Hướng Dẫn Lấy Khoá, mục 5.2).', 'Create the key at Exness (Partnership read-only, IP 14.225.255.110), then run on the VPS: sudo /opt/node24/bin/node /var/www/backcomtrader/api/exness-setup.mjs (Key setup guide, 5.2).')}</p></div>` });
+    return;
+  }
+  const t = d.last_test; const det = d.last_detect;
+  const exp = d.key_expires ? `${esc(d.key_expires)}${d.key_days_left != null ? ` (${d.key_days_left} ${L('ngày', 'days')})` : ''}${d.key_expiry_warning ? ' ' + badge('warn', L('Sắp hết hạn: tạo khoá mới', 'Expiring: create a new key'), 'danger') : ''}` : `<span class="ad-muted">${L('chưa nhập', 'not set')}</span>`;
+  box.innerHTML = `<div class="ad-grid ad-g-2-1" style="align-items:start">${card({
+    title: `${icon('bolt')} Exness Partnership API`, sub: L('Đọc báo cáo đối tác bằng khoá chỉ đọc (Ed25519). Hoàn phí dùng cùng khoá chống trùng với nhập file: một kỳ không bao giờ cộng hai lần.', 'Reads partner reports with a read-only key (Ed25519). Rebates use the same anti-duplicate key as file imports: one period is never credited twice.'),
+    actions: `<button type="button" class="ad-btn-2 is-sm" data-ex-test>${icon('refresh')}${L('Kiểm tra kết nối', 'Test connection')}</button><button type="button" class="ad-btn-2 is-sm" data-ex-dry>${icon('eye')}${L('Chạy thử (dry-run)', 'Dry run')}</button><button type="button" class="ad-btn is-sm" data-ex-sync>${icon('send')}${L('Đồng bộ ngay', 'Sync now')}</button>`,
+    body: row(L('Trạng thái', 'Status'), `${badge('configured', L('Đã cấu hình', 'Configured'), 'success')}${st.dry_run ? ' ' + badge('dry', L('Chế độ thử: chỉ xem, không cộng tiền', 'Dry run: view only, no credit'), 'info') : ' ' + badge('live', L('Đang cộng tiền thật', 'Live crediting'), 'warn')}`)
+      + row(L('Khoá', 'Key'), `<span class="ad-mono">${esc(d.key_id || '')}</span> · ${esc(d.base_url || '')}`)
+      + row(L('Hết hạn khoá', 'Key expiry'), exp)
+      + row(L('Kiểm tra kết nối', 'Connection test'), t ? (t.ok ? `${badge('ok', 'OK', 'success')} ${t.clients} ${L('khách', 'clients')}, ${L('hoa hồng gần nhất', 'last reward')} ${esc(t.last_reward_date || '—')} <span class="ad-xs ad-dim">${rel(t.at)}</span>` : `<span class="ad-err">${esc(t.error)}</span> <span class="ad-xs ad-dim">${rel(t.at)}</span>`) : '<span class="ad-muted">—</span>')
+      + row(L('Lần chạy cuối', 'Last run'), exSummary(d.last_run))
+      + row(L('Đồng bộ thật gần nhất', 'Last live sync'), exSummary(d.last_summary))
+      + row(L('Đã đồng bộ tới ngày', 'Synced through'), d.cursor ? esc(d.cursor) : '<span class="ad-muted">—</span>')
+      + row(L('Lần chạy tới', 'Next run'), d.next_run_at ? `${dateTime(d.next_run_at)} <span class="ad-xs ad-dim">(${esc(st.sync_time)} ICT)</span>` : '—')
+      + (d.last_error ? row(L('Lỗi gần nhất', 'Last error'), `<span class="ad-err">${esc(d.last_error)}</span> <span class="ad-xs ad-dim">${rel(d.last_error_at)}${d.fails ? ` · ${d.fails} ${L('lần liên tiếp, thử lại có giãn cách', 'in a row, retrying with backoff')}` : ''}</span>`) : '')
+      + row(L('Nhận diện khách tự động', 'Auto-detection'), `${st.auto_detect ? badge('on', L('Bật', 'On'), 'success') : badge('off', L('Tắt', 'Off'), 'muted')}${det ? ` · ${det.checked} ${L('khách đã hỏi', 'users asked')}, ${det.linked} ${L('liên kết mới', 'new links')}${det.conflicts ? `, ${det.conflicts} ${L('trùng', 'conflicts')}` : ''} <span class="ad-xs ad-dim">${rel(det.at)}</span>` : ''}`),
+  })}${card({
+    title: L('Cài đặt', 'Settings'), sub: L('Chỉ root admin đổi được. Mặc định an toàn: chạy thử, không tự duyệt.', 'Root admin only. Safe defaults: dry run, no auto-approve.'),
+    actions: `<button type="button" class="ad-btn-2 is-sm" data-ex-set>${icon('pencil')}${L('Sửa', 'Edit')}</button>`,
+    body: row(L('Chế độ thử: chỉ xem, không cộng tiền', 'Dry run: view only, no credit'), st.dry_run ? L('Bật', 'On') : `<b class="ad-err">${L('Tắt', 'Off')}</b>`)
+      + row(L('Tự duyệt khi khớp mã', 'Auto-approve on match'), st.auto_approve ? L('Bật', 'On') : L('Tắt', 'Off'))
+      + row(L('Tự nhận diện khách đăng ký qua link', 'Auto-detect sign-ups'), st.auto_detect ? L('Bật', 'On') : L('Tắt', 'Off'))
+      + row(L('Giờ đồng bộ (ICT)', 'Sync time (ICT)'), esc(st.sync_time))
+      + row(L('Bắt đầu cộng từ ngày', 'Credit from day'), st.start_date ? esc(st.start_date) : L('hôm qua (lần đầu)', 'yesterday (first run)'))
+      + row(L('Bù tối đa', 'Catch-up'), `${esc(st.catch_up_days)} ${L('ngày', 'days')}`)
+      + `<div style="margin-top:.75rem" class="ad-row"><button type="button" class="ad-btn-2 is-sm" data-ex-detect>${icon('users')}${L('Nhận diện ngay', 'Detect now')}</button><button type="button" class="ad-btn-2 is-sm" data-ex-clients>${icon('userGroup')}${L('Khách Exness chưa có tài khoản web', 'Exness clients without a web account')} (${d.unmatched_clients || 0})</button></div>`,
+  })}</div>${d.last_preview ? card({ title: L('Bản chạy thử gần nhất', 'Latest dry run'), sub: exSummary(d.last_preview), attrs: 'style="margin-top:1rem"', body: exRows(d.last_preview.rows) }) : ''}`;
+}
+async function exnessAction(ctx, el, e) {
+  const box = $('[data-exness]', el);
+  const busy = async (sel, fn) => { const b = e.target.closest(sel); b.disabled = true; try { return await fn(); } finally { b.disabled = false; } };
+  const range = (title, label) => formDialog({ title, size: 'sm', desc: L('Để trống = các ngày chưa đồng bộ (tới hôm qua, theo ngày UTC của Exness). Tối đa 31 ngày.', 'Empty = the days not synced yet (through yesterday, Exness UTC days). Max 31 days.'), fields: [{ name: 'from', label: L('Từ ngày', 'From'), type: 'date' }, { name: 'to', label: L('Đến ngày', 'To'), type: 'date' }], submitLabel: label });
+  if (e.target.closest('[data-ex-test]')) {
+    const r = await busy('[data-ex-test]', () => api.post('/api/admin/integrations/exness/test', {}));
+    if (!r.ok) return toastErr(r);
+    r.data.ok ? toast(L(`Kết nối OK: ${r.data.clients} khách`, `Connected: ${r.data.clients} clients`)) : toast(r.data.error, 'err');
+    exnessPanel(ctx, box); return true;
+  }
+  if (e.target.closest('[data-ex-dry]')) {
+    const v = await range(L('Chạy thử (dry-run)', 'Dry run'), L('Chạy thử', 'Run')); if (!v) return true;
+    const dlg = openDialog({ title: L('Chạy thử: không cộng tiền', 'Dry run: nothing credited'), size: 'lg', body: loading(5) });
+    const r = await api.post('/api/admin/integrations/exness/dry-run', { from: v.from || undefined, to: v.to || undefined });
+    dlg.body.innerHTML = r.ok ? `<p class="ad-sm" style="margin-bottom:.75rem">${exSummary(r.data)}</p>${exRows(r.data.rows)}` : errorBox(errText(r, L), false);
+    exnessPanel(ctx, box); return true;
+  }
+  if (e.target.closest('[data-ex-sync]')) {
+    const s = await api.get('/api/admin/integrations/exness'); const dry = !s.ok || s.data.settings.dry_run;
+    const v = await range(L('Đồng bộ ngay', 'Sync now'), dry ? L('Chạy (chế độ thử)', 'Run (dry run)') : L('Đồng bộ và cộng tiền', 'Sync and credit')); if (!v) return true;
+    if (!dry && !(await confirm({ title: L('Cộng hoàn phí vào ví khách?', 'Credit rebates to wallets?'), desc: L('Chế độ thử đang TẮT: các dòng khớp sẽ được cộng tiền thật. Dòng đã nhập tay/đã cộng sẽ tự bỏ qua.', 'Dry run is OFF: matching rows are credited for real. Rows already imported/credited are skipped.'), confirmLabel: L('Cộng tiền', 'Credit') }))) return true;
+    const dlg = openDialog({ title: dry ? L('Chạy thử', 'Dry run') : L('Đồng bộ', 'Sync'), size: 'lg', body: loading(5) });
+    const r = await api.post('/api/admin/integrations/exness/sync', { from: v.from || undefined, to: v.to || undefined });
+    dlg.body.innerHTML = r.ok ? `<p class="ad-sm" style="margin-bottom:.75rem">${exSummary(r.data)}</p>${exRows(r.data.rows)}` : errorBox(errText(r, L), false);
+    exnessPanel(ctx, box); return true;
+  }
+  if (e.target.closest('[data-ex-detect]')) {
+    const r = await busy('[data-ex-detect]', () => api.post('/api/admin/integrations/exness/detect', {}));
+    if (!r.ok) return toastErr(r);
+    toast(r.data.skipped ? r.data.skipped : L(`Đã hỏi ${r.data.checked} khách, ${r.data.linked} liên kết mới`, `Asked ${r.data.checked} users, ${r.data.linked} new links`));
+    exnessPanel(ctx, box); return true;
+  }
+  if (e.target.closest('[data-ex-clients]')) {
+    const dlg = openDialog({ title: L('Khách Exness chưa có tài khoản web', 'Exness clients without a web account'), desc: L('Khách đăng ký Exness qua mã của bạn nhưng chưa khớp tài khoản BackComTrader nào. API Exness không trả e-mail khách nên không gửi thư mời tự động được: liên hệ trong khu vực đối tác Exness (Clients, chia sẻ liên hệ) hoặc nhắc khách đăng ký web bằng đúng e-mail Exness.', 'Clients who signed up at Exness with your code but match no BackComTrader account. The Exness API returns no client e-mail, so no automatic invitation: contact them in the Exness partner area (Clients, contact sharing) or ask them to register on the web with their Exness e-mail.'), size: 'lg', body: loading(4) });
+    const r = await api.get('/api/admin/integrations/exness/clients');
+    const items = r.ok ? r.data.items : [];
+    dlg.body.innerHTML = !r.ok ? errorBox(errText(r, L), false) : items.length ? `<div class="ad-tw"><table class="ad-table is-compact"><thead><tr><th>Client UID</th><th>${L('Ngày đăng ký', 'Registered')}</th><th>${L('Quốc gia', 'Country')}</th><th class="c-num">Lots</th><th class="c-num">${L('Hoa hồng', 'Reward')} USD</th><th>KYC / FTD</th></tr></thead><tbody>${items.map((x) => `<tr><td class="ad-mono">${esc(x.client_uid)}</td><td>${esc(x.reg_date || '')}</td><td>${esc(x.country || '')}</td><td class="c-num">${esc(x.volume_lots ?? '')}</td><td class="c-num">${esc(x.reward_usd ?? '')}</td><td>${x.kyc_passed ? '✓' : '—'} / ${x.ftd_received ? '✓' : '—'}</td></tr>`).join('')}</tbody></table></div>` : empty(L('Không có khách nào chưa khớp.', 'No unmatched clients.'));
+    return true;
+  }
+  if (e.target.closest('[data-ex-set]')) {
+    const s = await api.get('/api/admin/integrations/exness'); if (!s.ok) return toastErr(s);
+    const st = s.data.settings;
+    const v = await formDialog({ title: L('Cài đặt Exness API', 'Exness API settings'), size: 'sm', grid: false, values: st, fields: [
+      { name: 'dry_run', label: L('Chế độ thử: chỉ xem, không cộng tiền', 'Dry run: view only, no credit'), type: 'switch', value: st.dry_run },
+      { name: 'auto_approve', label: L('Tự duyệt liên kết khi API xác nhận thuộc mã bc1000/doitacsan (và khách đã chứng minh e-mail)', 'Auto-approve links the API confirms under bc1000/doitacsan (with a proven e-mail)'), type: 'switch', value: st.auto_approve },
+      { name: 'auto_detect', label: L('Tự nhận diện khách đăng ký Exness qua link (tạo liên kết chờ duyệt)', 'Auto-detect Exness sign-ups through our link (creates pending links)'), type: 'switch', value: st.auto_detect },
+      { name: 'sync_time', label: L('Giờ đồng bộ hằng ngày (ICT, HH:MM)', 'Daily sync time (ICT, HH:MM)'), value: st.sync_time, required: true },
+      { name: 'start_date', label: L('Chỉ cộng từ ngày (tuỳ chọn)', 'Credit from day (optional)'), type: 'date', value: st.start_date || '' },
+      { name: 'catch_up_days', label: L('Bù tối đa (ngày, 1-31)', 'Catch-up (days, 1-31)'), type: 'number', min: 1, max: 31, value: st.catch_up_days },
+    ], onSubmit: (x) => api.put('/api/admin/integrations/exness/settings', { ...x, catch_up_days: Number(x.catch_up_days), start_date: x.start_date || null }) });
+    if (v) { toast(L('Đã lưu', 'Saved')); exnessPanel(ctx, box); }
+    return true;
+  }
+  return false;
+}
 export async function integrations(ctx) {
   const { el } = ctx;
-  el.innerHTML = `${pageHeader({ title: L('Tích Hợp & Khoá', 'Integrations & Keys'), desc: L('Trạng thái từng tích hợp và khoá trong /etc/backcomtrader/api.env. Khoá bí mật không bao giờ hiện ở đây — chỉ biết đã có hay còn thiếu. Bấm "Cách lấy" để xem hướng dẫn từng bước.', 'The status of each integration and key in /etc/backcomtrader/api.env. Secrets are never shown here — only whether they are set. Click "How to get it" for step-by-step instructions.'), actions: `<a class="ad-btn-2 is-sm" href="${adminHref('/admin/integrations/keys')}" data-nav>${icon('doc')}${L('Hướng Dẫn Lấy Khoá', 'Key setup guide')}</a><button type="button" class="ad-btn-2 is-sm" data-refresh>${icon('refresh')}${L('Kiểm tra lại', 'Re-check')}</button>` })}<div data-tg style="margin-bottom:1rem"></div><div data-b>${loading(6)}</div>`;
+  el.innerHTML = `${pageHeader({ title: L('Tích Hợp & Khoá', 'Integrations & Keys'), desc: L('Trạng thái từng tích hợp và khoá trong /etc/backcomtrader/api.env. Khoá bí mật không bao giờ hiện ở đây — chỉ biết đã có hay còn thiếu. Bấm "Cách lấy" để xem hướng dẫn từng bước.', 'The status of each integration and key in /etc/backcomtrader/api.env. Secrets are never shown here — only whether they are set. Click "How to get it" for step-by-step instructions.'), actions: `<a class="ad-btn-2 is-sm" href="${adminHref('/admin/integrations/keys')}" data-nav>${icon('doc')}${L('Hướng Dẫn Lấy Khoá', 'Key setup guide')}</a><button type="button" class="ad-btn-2 is-sm" data-refresh>${icon('refresh')}${L('Kiểm tra lại', 'Re-check')}</button>` })}<div data-exness style="margin-bottom:1rem"></div><div data-tg style="margin-bottom:1rem"></div><div data-b>${loading(6)}</div>`;
   const draw = async () => {
     tgPanel(ctx, $('[data-tg]', el));
+    exnessPanel(ctx, $('[data-exness]', el));
     const rows = await loadIntegrations(); if (!ctx.alive()) return;
     const b = $('[data-b]', el);
     if (!rows) { b.innerHTML = `<div class="ad-card">${errorBox(L('Không đọc được trạng thái tích hợp.', 'Could not read the integration status.'))}</div>`; return; }
@@ -187,7 +294,7 @@ export async function integrations(ctx) {
     <div class="ad-grid ad-g3">${rows.map((x) => `<article class="ad-card ad-integ ad-spot ${x.configured ? 'ok' : 'miss'}"><div class="ad-integ-h"><span class="ad-integ-ic">${icon(IC[x.key] || 'key')}</span><div style="min-width:0;flex:1"><h3 class="ad-b ad-trunc" style="color:var(--ad-text)">${esc(x.name)}</h3>${x.configured ? badge('configured', L('Đã cấu hình', 'Configured')) : badge('missing', L('Còn thiếu', 'Missing'))}</div></div><p class="ad-sm ad-muted">${esc(x.desc || '')}</p><div>${(x.env || []).map((e) => `<div class="ad-env ${e.set ? 'ok' : 'miss'}">${icon(e.set ? 'checkCircle' : 'xCircle')}<span>${esc(e.name)}</span></div>`).join('')}</div>${x.used_by && x.used_by.length ? `<p class="ad-xs ad-dim">${L('Dùng cho', 'Used by')}: ${x.used_by.map(esc).join(', ')}</p>` : ''}<a class="ad-btn-2 is-sm" style="align-self:flex-start;margin-top:auto" href="${adminHref('/admin/integrations/keys?k=' + encodeURIComponent(x.key))}" data-nav>${icon('doc')}${x.configured ? L('Xem hướng dẫn', 'View guide') : L('Cách lấy', 'How to get it')}</a></article>`).join('')}</div>
     <div class="ad-note gold">${icon('lock')}<p class="ad-sm">${L('Đổi khoá: SSH vào VPS, sửa /etc/backcomtrader/api.env (hoặc chạy node server/setup.mjs) rồi systemctl restart backcomtrader-api. API chạy bằng Node 24 riêng tại /opt/node24/bin/node.', 'To change a key: SSH to the VPS, edit /etc/backcomtrader/api.env (or run node server/setup.mjs), then systemctl restart backcomtrader-api. The API runs on its own Node 24 at /opt/node24/bin/node.')}</p></div></div>`;
   };
-  el.addEventListener('click', (e) => { if (e.target.closest('[data-refresh]')) draw(); else tgAction(ctx, el, e); });
+  el.addEventListener('click', async (e) => { if (e.target.closest('[data-refresh]')) draw(); else if (!(await exnessAction(ctx, el, e))) tgAction(ctx, el, e); });
   draw();
 }
 export async function keysDoc(ctx) {

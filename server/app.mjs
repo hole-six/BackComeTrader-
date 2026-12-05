@@ -47,6 +47,8 @@ import { Affiliate } from './services/affiliate.mjs';
 import { Rewards } from './services/rewards.mjs';
 import { createIntegrations } from './integrations/index.mjs';
 import { Jobs } from './jobs.mjs';
+import { ExnessSync } from './integrations/exness-sync.mjs';
+import { registerAdminExnessRoutes } from './routes/admin-exness.mjs';
 import { Pacer, pacingDefaults } from './mail/pacing.mjs';
 import { ensurePrefsSchema, allowed as mailAllowed } from './mail/prefs.mjs';
 import { Lifecycle } from './mail/lifecycle.mjs';
@@ -148,6 +150,7 @@ export function createApp({ config, mailTransport = null, now = Date.now, fetchI
   };
   app.money = new Money(app);
   app.affiliate = new Affiliate(app);
+  app.exness = new ExnessSync(app); // Exness Partnership API (dormant until exness-setup.mjs wrote the keys)
   app.rewards = new Rewards(app);
   seedExchanges(db, { now, venues: app.venues });
   hideUnsupported(db, { now, venues: app.venues });
@@ -200,6 +203,7 @@ export function createApp({ config, mailTransport = null, now = Date.now, fetchI
       mail: mailer.configured ? 'configured' : 'not_configured',
       telegram: telegram.configured ? 'configured' : 'not_configured',
       oanda: config.oanda?.configured ? 'configured' : 'not_configured',
+      exness: app.exness?.configured ? 'configured' : 'not_configured',
     },
   }));
   registerAuthRoutes(route, app);
@@ -212,6 +216,7 @@ export function createApp({ config, mailTransport = null, now = Date.now, fetchI
   registerAdminFinanceRoutes(route, app);
   registerAdminContentRoutes(route, app);
   registerAdminOpsRoutes(route, app);
+  registerAdminExnessRoutes(route, app); // /api/admin/integrations/exness/*
   registerTelegramRoutes(route, app);
   registerBotEaRoutes(route, app); // Bot EA for partners (app.botEa)
   registerPartnerTrainingRoutes(route, app);

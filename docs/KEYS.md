@@ -466,7 +466,7 @@ lại xuất báo cáo từ cổng IB rồi nhập ở **/admin → Affiliate Im
 
 | Sàn | Cổng partner/IB (đăng nhập) | API | Báo cáo cần xuất |
 |---|---|---|---|
-| Exness | https://my.exness.com → Partnership (Personal Area của partner) | **Có**: Partnership API (tài liệu trong partner area / exness-api) | Partnership → Reports → Clients report (theo tài khoản, khoảng ngày) |
+| Exness | https://my.exness.com → Partnership (Personal Area của partner) | **Có**: Partnership API (https://www.exness-api.com/, mục 5.2) | Partnership → Reports → Clients report (theo tài khoản, khoảng ngày) |
 | XM | Partner area của XM (www.xm.com → Partners → Login) | Không công khai | Reports → commission/trading theo tài khoản MT |
 | Vantage | IB portal của Vantage (www.vantagemarkets.com → Partners → IB Portal) | Không công khai | IB report → Commission / Rebate report |
 | HFM | myHF (www.hfm.com → Partners → Login) | Không công khai | Partner reports → Commissions by account |
@@ -483,14 +483,81 @@ biến sẽ theo mẫu `<SAN>_PARTNER_API_KEY` / `_SECRET`.
 
 ### 5.2 Exness Partnership API
 
-1. Đăng nhập partner area Exness → **Partnership → API** (hoặc nhờ partner manager bật API nếu chưa thấy).
-2. Tạo API key chỉ để **đọc báo cáo** (không cấp quyền gán rebate/đổi chiến dịch nếu có tuỳ chọn), giới hạn IP
-   `14.225.255.110` nếu có.
-3. Ghi key và secret (nếu Exness cấp dạng cặp). Tài liệu hiện có mô tả request ký bằng API key + chữ ký theo thời gian;
-   nếu Exness chỉ cấp một token, dán vào `EXNESS_PARTNER_API_KEY` và để trống `_SECRET`.
+**Mở khoá:** (1) khách gắn tài khoản Exness → máy chủ hỏi API xem có thuộc mã **bc1000 / doitacsan** không, admin thấy
+ngay "Thuộc mã bc1000 ✓" / "Không thuộc IB ✗" ở màn duyệt; (2) khách đăng ký Exness qua link của bạn và có tài khoản web
+cùng e-mail đã xác minh → **tự tạo liên kết** (chờ duyệt, nhãn "Đã xác minh qua API"); (3) **hoàn phí Exness tự cộng mỗi
+ngày** từ hoa hồng từng tài khoản, không cần nhập file. Tài liệu chính thức: https://www.exness-api.com/ (ghi chú kỹ thuật:
+docs/research/exness-api/README.md). Khi chưa chạy lệnh cài khoá ở bước 3, **không có gì chạy** và nhập file (mục 5.3) vẫn
+dùng như cũ.
 
-**Biến:** `EXNESS_PARTNER_API_KEY`, `EXNESS_PARTNER_API_SECRET` (SECRET). **Chi phí:** miễn phí.
-**Kiểm tra:** sau khi adapter ra mắt, /admin hiện lần đồng bộ cuối và số tài khoản khớp với Clients report trên cổng.
+**1. Tạo khoá trong Exness** (Personal Area của tài khoản đối tác → **Key Management / Khóa API** → **Khóa API mới**):
+
+| Ô trên form | Chọn |
+|---|---|
+| Tên | `backcomtrader` |
+| Giao dịch | để trống (đang bị khoá) |
+| **Quan hệ đối tác** | tick, mở ra chọn **Chỉ đọc** (Read-only = `partnership.all:read`). **Không** chọn "Toàn quyền" (Full access) |
+| Chuyển tiền | **không tick** mục nào (kể cả "Chuyển tiền đối tác") |
+| Ngày hết hạn | lựa chọn **xa nhất** có trong danh sách; ghi lại ngày này |
+| IP được phép | `14.225.255.110` (chỉ một IP này) |
+| Khoá công khai | **Tạo khóa cho tôi** |
+
+Bấm tạo. Exness hiện **API key id** (dạng `exnsk-…`) và **private key** (128 ký tự hex, chỉ hiện/tải **một lần**): lưu cả
+hai vào trình quản lý mật khẩu hoặc tải file khoá về máy. Trong cùng trang, **widget DNS** hiện **host của API** (dạng
+`https://….exness…`): chép lại. **Không** dán key id, private key vào chat, e-mail, Zalo hay file trong repo (mục 0).
+
+**2. (Chỉ khi dùng file tải về)** chép file lên VPS rồi nhớ đường dẫn, ví dụ:
+`scp -i ~/.ssh/backcomtrader_deploy <file-khoa-tai-ve> root@14.225.255.110:/root/exness.key`
+
+**3. Cài khoá trên VPS:**
+
+```bash
+sudo /opt/node24/bin/node /var/www/backcomtrader/api/exness-setup.mjs
+```
+
+Lệnh hỏi (gõ/dán ẩn, chỉ hiện `*`): API key id → private key (dán 128 ký tự hex, **hoặc** dán cả khối PEM, **hoặc** gõ
+đường dẫn file như `/root/exness.key`) → host API (từ widget DNS) → ngày hết hạn `YYYY-MM-DD`. Lệnh gọi thử **chỉ đọc**
+rồi in đúng một dòng `ok: N clients, last reward date …`, ghi `EXNESS_PARTNER_API_KEY`, `EXNESS_PARTNER_API_SECRET`,
+`EXNESS_PARTNER_API_BASE`, `EXNESS_PARTNER_KEY_EXPIRES` vào `/etc/backcomtrader/api.env` (mode 600) và khởi động lại
+`backcomtrader-api`. Gọi thử lỗi thì **không ghi gì** và in gợi ý (sai cặp key id/private key, thiếu quyền Chỉ đọc, IP,
+host, giờ máy chủ). Dùng file thì xoá sau khi xong: `shred -u /root/exness.key`.
+
+**4. Kiểm tra và bật dần** (/admin → **Tích Hợp & Khoá** → thẻ **Exness Partnership API**):
+1. **Kiểm tra kết nối** → "OK: N khách, hoa hồng gần nhất …" (N khớp số khách trong khu vực đối tác).
+2. **Chạy thử (dry-run)** cho hôm qua / vài ngày → bảng từng tài khoản: Sẽ cộng / Chưa liên kết / Đã có (nhập tay) / 0.
+   So vài dòng với báo cáo Rewards trong khu vực đối tác.
+3. Đúng rồi thì **Cài đặt → tắt "Chế độ thử: chỉ xem, không cộng tiền"** (chỉ root admin). Từ đó mỗi ngày sau
+   **09:00 giờ VN** máy chủ cộng hoàn phí của ngày hôm trước (ngày UTC của Exness), tự bù các ngày bị lỡ (tối đa 7 ngày,
+   đổi được), đọc lại 2 ngày trước để bắt dòng báo cáo về muộn. Nút **Đồng bộ ngay** chạy cho khoảng ngày tự chọn.
+4. Tuỳ chọn: bật **"Tự duyệt khi khớp mã"** (mặc định TẮT) để liên kết khớp mã và đã chứng minh e-mail được duyệt luôn.
+
+**Cách hệ thống làm việc:**
+- **Kiểm tra liên kết:** khách nhập số tài khoản MT → tra báo cáo tài khoản (lấy mã link bc1000/doitacsan); khách nhập
+  e-mail Exness → `POST /affiliation` (trả các số tài khoản). Kết quả hiện ở /admin → Forex (nút khiên để kiểm tra lại).
+  Tự duyệt chỉ khi khách đã chứng minh sở hữu (mã xác minh e-mail, hoặc e-mail Exness = e-mail đăng nhập).
+- **Tự nhận diện khách đăng ký qua link** (mỗi 20 phút, bật sẵn, tắt được trong Cài đặt): API Exness **không trả e-mail**
+  khách và **không có sub-ID/click-ID theo từng khách** (tag chỉ có ở báo cáo conversion tổng hợp), nên không làm "link mở
+  tài khoản riêng cho từng người" được. Thay vào đó máy chủ hỏi `POST /affiliation` bằng **e-mail đã xác minh** của khách
+  web chưa có liên kết Exness (khách mới hỏi trước; tối đa 30 khách mỗi lượt, cách nhau 0,65 giây, dưới giới hạn 100 lần/phút).
+  Khớp → tạo liên kết với số tài khoản, báo khách "Đã nhận diện tài khoản Exness …" và báo admin. Tài khoản đã thuộc người
+  khác → không tạo, báo admin kiểm tra. Khách đã có bất kỳ liên kết Exness nào (kể cả bị từ chối) thì không bị đụng lại.
+  Khách Exness mới (báo cáo Clients) không khớp ai → danh sách **"Khách Exness chưa có tài khoản web"** (client UID, ngày
+  đăng ký, KYC/nạp đầu). Không gửi thư mời tự động được vì API không có e-mail: liên hệ qua khu vực đối tác (chia sẻ
+  liên hệ) hoặc nhắc khách đăng ký web bằng đúng e-mail Exness.
+- **Hoàn phí:** hoa hồng (`reward_usd`) mỗi tài khoản mỗi ngày → liên kết đã duyệt (số MT, client UID, hoặc tài khoản API
+  trả cho e-mail) → công thức Exness hiện hành (100% hoa hồng IB) → ví, nguồn `api_batch`, khoá chống trùng
+  **giống hệt nhập file** `aff:{sàn}:{tài khoản}:{từ}:{đến}`. Ngày nào của tài khoản nào đã nhập tay (bất kỳ kỳ nào chồng
+  lên) thì API bỏ qua, và nhập tay một kỳ chứa ngày API đã cộng sẽ bị báo "Duplicate Period" cho tài khoản đó: không bao giờ
+  cộng hai lần. Lưu ý: đã để API cộng ngày nào thì nhập tay cho tài khoản đó phải theo kỳ không chồng (ví dụ theo ngày).
+- **Lỗi:** 429 chờ theo `Retry-After`, lỗi 5xx thử lại 1-2-4 giây; cả lượt lỗi thì lần sau thử lại sau 30 phút, 1 giờ,
+  2 giờ… tối đa 6 giờ, báo Telegram admin. Khoá không bao giờ in ra log, trang admin hay thông báo lỗi.
+- **Hết hạn khoá:** trang admin báo đỏ từ **14 ngày** trước ngày hết hạn đã nhập. Tạo khoá mới theo bước 1 rồi chạy lại bước 3.
+
+**Biến:** `EXNESS_PARTNER_API_KEY`, `EXNESS_PARTNER_API_SECRET` (SECRET), `EXNESS_PARTNER_API_BASE`,
+`EXNESS_PARTNER_KEY_EXPIRES`, tuỳ chọn `EXNESS_PARTNER_CODES` (mặc định `bc1000,doitacsan`). **Chi phí:** miễn phí.
+**Tắt / lộ khoá:** Key Management → xoá (revoke) khoá; xoá 4 dòng `EXNESS_PARTNER_*` trong `/etc/backcomtrader/api.env`
+rồi `sudo systemctl restart backcomtrader-api` (hệ thống quay về nhập file). Lộ khoá: revoke ngay, tạo khoá mới, chạy lại
+bước 3. Khoá chỉ đọc + khoá IP nên kẻ lấy được khoá cũng không chuyển được tiền.
 
 ### 5.3 Định dạng file nhập (Affiliate Import)
 
@@ -1132,14 +1199,28 @@ follow `<BROKER>_PARTNER_API_KEY` / `_SECRET`.
 
 ### 5.2 Exness Partnership API
 
-1. Exness partner area → **Partnership → API** (ask your partner manager to enable it if missing).
-2. Create a key for **reading reports** only (no rebate assignment / campaign changes if the option exists); restrict to IP
-   `14.225.255.110` if offered.
-3. Store the key and the secret (if Exness issues a pair). Current docs describe requests signed with an API key plus a
-   timestamped signature; if Exness issues a single token, put it in `EXNESS_PARTNER_API_KEY` and leave `_SECRET` empty.
+Official docs: https://www.exness-api.com/ (notes: docs/research/exness-api/README.md). Nothing runs until step 3.
 
-**Variables:** `EXNESS_PARTNER_API_KEY`, `EXNESS_PARTNER_API_SECRET` (SECRET). **Cost:** free.
-**Verify:** once the adapter ships, /admin shows the last sync and account counts matching the portal's Clients report.
+1. Partner Personal Area → **Key Management** → **New API key**: name `backcomtrader`; Trading: none (disabled);
+   **Partnership: Read-only** (`partnership.all:read`, never Full access); Transfers: **none**; expiry: the **longest**
+   option (note the date); allowed IP: `14.225.255.110`; public key: **Generate for me**. Save the **API key id**
+   (`exnsk-…`) and the **private key** (128 hex characters, shown/downloadable once), and copy the **API host** from the
+   DNS widget. Never paste them into chat, mail or the repo.
+2. (Downloaded file only) `scp -i ~/.ssh/backcomtrader_deploy <file> root@14.225.255.110:/root/exness.key`.
+3. On the VPS: `sudo /opt/node24/bin/node /var/www/backcomtrader/api/exness-setup.mjs` (hidden prompts: key id, private
+   key as hex / PEM / file path, host, expiry). A read-only test prints `ok: N clients, last reward date …`, then
+   `EXNESS_PARTNER_API_KEY`, `_SECRET`, `_BASE`, `EXNESS_PARTNER_KEY_EXPIRES` go to `/etc/backcomtrader/api.env`
+   (mode 600) and the API restarts. Then `shred -u /root/exness.key`.
+4. /admin → Integrations & Keys → Exness card: **Test connection**, **Dry run**, compare with the partner area, then (root)
+   switch dry run off. Daily after 09:00 ICT the previous UTC day is credited (catch-up up to 7 days, 2-day look-back),
+   with the same idempotency key as file imports (`aff:{exchange}:{account}:{from}:{to}`), so nothing is credited twice.
+   Auto-approve (default off) and auto-detection (default on: verified users' e-mails checked with `POST /affiliation`,
+   a match creates a pending link) are toggles in the same card. The API exposes no client e-mail and no per-client
+   sub-ID, so personal sign-up links and automatic invitation e-mails are not possible.
+
+**Variables:** `EXNESS_PARTNER_API_KEY`, `EXNESS_PARTNER_API_SECRET` (SECRET), `EXNESS_PARTNER_API_BASE`,
+`EXNESS_PARTNER_KEY_EXPIRES`, optional `EXNESS_PARTNER_CODES` (default `bc1000,doitacsan`). **Cost:** free.
+**Revoke:** delete the key in Key Management, remove the `EXNESS_PARTNER_*` lines, restart the API (file import remains).
 
 ### 5.3 Import file format (Affiliate Import)
 

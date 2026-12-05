@@ -16,7 +16,9 @@ export const CSV_ONLY = {
   bingx: { name: 'BingX', kind: 'crypto', env: ['BINGX_PARTNER_API_KEY', 'BINGX_PARTNER_API_SECRET'], note: 'Exchange pays the rebate itself (auto mode): import only for records.' },
   kucoin: { name: 'KuCoin', kind: 'crypto', env: ['KUCOIN_PARTNER_API_KEY', 'KUCOIN_PARTNER_API_SECRET', 'KUCOIN_PARTNER_API_PASSPHRASE'], note: 'Exchange pays the rebate itself (auto mode).' },
   bitunix: { name: 'Bitunix', kind: 'crypto', env: ['BITUNIX_PARTNER_API_KEY', 'BITUNIX_PARTNER_API_SECRET'], note: 'Exchange pays the rebate itself (auto mode).' },
-  exness: { name: 'Exness', kind: 'forex', env: ['EXNESS_PARTNER_API_KEY'], note: 'Partner area > Reports > Clients/Rewards export (CSV/XLSX).' },
+  // Exness has an official Partnership API (integrations/exness-partner.mjs + exness-sync.mjs, panel at /admin/integrations);
+  // the report export stays the manual fallback.
+  exness: { name: 'Exness', kind: 'forex', env: ['EXNESS_PARTNER_API_KEY', 'EXNESS_PARTNER_API_SECRET', 'EXNESS_PARTNER_API_BASE'], note: 'Partnership API (exness-setup.mjs) + fallback: Partner area > Reports export (CSV/XLSX).' },
   xm: { name: 'XM', kind: 'forex', env: ['XM_PARTNER_API_KEY'], note: 'Partners area commission report export.' },
   vantage: { name: 'Vantage', kind: 'forex', env: ['VANTAGE_PARTNER_API_KEY'], note: 'IB portal rebate report export.' },
   hfm: { name: 'HFM', kind: 'forex', env: ['HFM_PARTNER_API_KEY'], note: 'myHF partner area commission report export.' },

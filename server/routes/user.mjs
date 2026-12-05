@@ -717,6 +717,7 @@ export function registerUserRoutes(route, app) {
     // without SMTP the link stays pending with no code, and the admin checks it in the broker's partner area
     const codeSent = byEmail && mailer.configured;
     if (codeSent) sendCode(u, 'fx_email', { bound: { fx: id }, minutes: 10, to: clean.email, action: u.locale === 'en' ? 'confirm your forex account' : 'xác nhận tài khoản forex', summary: `${ex.name} ${uid}` });
+    if (ex.slug === 'exness') app.exness?.verifyLinkSoon(id); // Exness Partnership API: under bc1000 / doitacsan? (no-op without keys)
     ok(ctx.res, forexShape(P(`${FX_JOIN} WHERE f.id = ?`).get(id), { codeSent }), 'created', 201);
   });
   route('GET', '/api/user/user-forex-exchanges/:id', (ctx) => ok(ctx.res, forexShape(myFx(ctx, requireUser(ctx)))));
@@ -732,6 +733,7 @@ export function registerUserRoutes(route, app) {
     const key = FX_KEYS.find((k) => merged[k]);
     if (!key || !UID_RE.test(merged[key])) throw new HttpError(422, 'validation_failed', { errors: { connection_data: ['invalid'] } });
     P(`UPDATE user_forex_exchanges SET uid = ?, connection_data = ?, status = 'pending', reject_reason = NULL, updated_at = ? WHERE id = ?`).run(merged[key], JSON.stringify(merged), app.now(), r.id);
+    if (r.ex_slug === 'exness') app.exness?.verifyLinkSoon(r.id);
     ok(ctx.res, forexShape(P(`${FX_JOIN} WHERE f.id = ?`).get(r.id)));
   });
   route('DELETE', '/api/user/user-forex-exchanges/:id', (ctx) => {
@@ -767,6 +769,7 @@ export function registerUserRoutes(route, app) {
     const b = await body(ctx);
     codes.consume(u.id, 'fx_email', b.code, { bound: { fx: r.id }, field: 'code' });
     P('UPDATE user_forex_exchanges SET email_verified_at = ?, updated_at = ? WHERE id = ?').run(app.now(), app.now(), r.id);
+    if (r.ex_slug === 'exness') app.exness?.verifyLinkSoon(r.id); // ownership now proven: auto-approve may apply
     ok(ctx.res, forexShape(P(`${FX_JOIN} WHERE f.id = ?`).get(r.id)), 'verified');
   });
 

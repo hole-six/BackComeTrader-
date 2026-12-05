@@ -438,7 +438,8 @@ export function registerAdminFinanceRoutes(route, app) {
     const w = where.length ? 'WHERE ' + where.join(' AND ') : '';
     const total = P(`SELECT COUNT(*) AS n FROM user_forex_exchanges f JOIN exchanges e ON e.id = f.exchange_id JOIN users u ON u.id = f.user_id ${w}`).get(...args).n;
     const rows = P(`${FX_JOIN} ${w} ORDER BY f.created_at ${q.get('sort_direction') === 'asc' ? 'ASC' : 'DESC'} LIMIT ? OFFSET ?`).all(...args, perPage, offset);
-    ok(ctx.res, { user_forex_exchanges: rows.map((r) => forexShape(r, { admin: true })), pagination: pageInfo(total, page, perPage, rows.length) });
+    const checks = app.exness ? app.exness.checksFor(rows.filter((r) => r.ex_slug === 'exness').map((r) => r.id)) : new Map();
+    ok(ctx.res, { user_forex_exchanges: rows.map((r) => ({ ...forexShape(r, { admin: true }), ...(r.ex_slug === 'exness' ? { exness_check: checks.get(r.id) || null, exness_api: Boolean(app.exness?.configured) } : {}) })), pagination: pageInfo(total, page, perPage, rows.length) });
   });
   route('POST', '/api/admin/user-forex-exchanges/sync-bulk', (ctx) => {
     requireAdmin(app, ctx, 'links.decide');
@@ -448,7 +449,7 @@ export function registerAdminFinanceRoutes(route, app) {
     requireAdmin(app, ctx, 'links.read');
     const r = P(`${FX_JOIN} WHERE f.id = ?`).get(idParam(ctx));
     if (!r) return fail(ctx.res, 404, 'not_found');
-    ok(ctx.res, forexShape(r, { admin: true }));
+    ok(ctx.res, { ...forexShape(r, { admin: true }), ...(r.ex_slug === 'exness' ? { exness_check: app.exness?.checkFor(r.id) || null, exness_api: Boolean(app.exness?.configured) } : {}) });
   });
   route('PATCH', '/api/admin/user-forex-exchanges/:id/status', async (ctx) => {
     const me = requireAdmin(app, ctx, 'links.decide');
