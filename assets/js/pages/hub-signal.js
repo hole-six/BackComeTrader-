@@ -617,7 +617,19 @@
 
   const num = (v) => (v == null || v === '' || !isFinite(+v) ? null : +v);
   const avg = (a) => { const v = a.filter((x) => x != null); return v.length ? v.reduce((s, x) => s + x, 0) / v.length : null; };
-  async function fng() { const j = await getJSON('https://api.alternative.me/fng/?limit=1', { ttl: 600000 }); const d = j && j.data && j.data[0]; return d ? { value: +d.value, cls: d.value_classification } : null; }
+  // Crypto Fear & Greed: our server file (CoinMarketCap, the index Binance shows; server/integrations/hub-sentiment.mjs),
+  // alternative.me only when that file is missing or older than 6 h. → { value, cls, k, src }
+  let FNG = null;
+  function fng() {
+    if (FNG && Date.now() - FNG.at < 300000) return FNG.p;
+    const p = fetch('/data/sentiment/fear-greed.json', { headers: { accept: 'application/json' } }).then((r) => (r.ok ? r.json() : null)).catch(() => null).then(async (f) => {
+      if (f && f.now && isFinite(f.now.v) && Date.now() - (f.u || 0) < 6 * 3600000) return { value: f.now.v, cls: f.now.cls, k: f.now.k, src: f.src };
+      const j = await getJSON('https://api.alternative.me/fng/?limit=1', { ttl: 600000 }); const d = j && j.data && j.data[0];
+      return d ? { value: +d.value, cls: d.value_classification, src: 'alternative.me' } : null;
+    });
+    FNG = { at: Date.now(), p }; p.catch(() => { FNG = null; });
+    return p;
+  }
   async function positioning(base, hlCoin) {
     const sym = base + 'USDT', o = { retailBy: {}, fundingBy: {}, whaleBy: {} }, tradfi = /^xyz:/.test(hlCoin || ''), key = tradfi ? hlCoin : base;
     // server grid (60 s, same venues and averaging) first; it also carries the CFTC COT reading
@@ -714,7 +726,7 @@
       mtf: 'Trạng thái đa khung', taker: 'Lệnh taker lớn', macro: 'Trạng thái vĩ mô', liq: 'Áp lực thanh lý', pos: 'Vị thế đám đông', opt: 'Vị thế quyền chọn', news: 'Tin liên quan',
       strongDown: 'giảm mạnh', strongUp: 'tăng mạnh', orders: 'lệnh', since: 'từ lúc mở trang', since24: '24 giờ qua (máy chủ) + trực tiếp', noTrades: 'Chưa có lệnh nào ≥ ngưỡng', bigTape: 'Xem Big Tape trong Market Structure →',
       macroLink: 'Xem bảng vĩ mô →', liqLong: 'Long (dưới giá)', liqShort: 'Short (trên giá)', heavier: 'nặng hơn', liqNone: 'Chưa có dữ liệu vị thế phái sinh cho mã này', liqErr: 'Không tải được dữ liệu thanh lý',
-      crowd: 'Đám đông L/S', whale: 'Cá voi L/S', cot: 'COT', fng: 'Sợ hãi/Tham lam', long: 'long', short: 'short', balanced: 'cân bằng', cLong: 'ngược đám đông: LONG', cShort: 'ngược đám đông: SHORT', neutral: 'trung tính',
+      crowd: 'Đám đông L/S', whale: 'Cá voi L/S', cot: 'COT', fng: 'Sợ hãi/Tham lam', fngK: { xfear: 'cực kỳ sợ hãi', fear: 'sợ hãi', neutral: 'trung tính', greed: 'tham lam', xgreed: 'cực kỳ tham lam' },  long: 'long', short: 'short', balanced: 'cân bằng', cLong: 'ngược đám đông: LONG', cShort: 'ngược đám đông: SHORT', neutral: 'trung tính',
       posLink: 'Định vị chi tiết trong Market Structure →', netGex: 'Net GEX', flip: 'Gamma flip', maxPain: 'Max Pain', res: 'Kháng cự (call)', sup: 'Hỗ trợ (put)', above: 'giá trên', below: 'giá dưới',
       optLink: 'Mở Market Structure →', optNone: 'Chưa có dữ liệu quyền chọn công khai cho mã này', serverNeeded: 'cần máy chủ dữ liệu', cotSt: { crowded_long: 'đầu cơ long cực độ', crowded_short: 'đầu cơ short cực độ', net_long: 'đầu cơ net long', net_short: 'đầu cơ net short' }, cotIdx: 'chỉ số 52 tuần', noNews: 'Chưa có tin mới cho mã này',
       newsNone: 'Nguồn tin theo mã cần máy chủ tổng hợp RSS của BackComTrader.', newsMore: 'Tìm thêm tin trong tab News →', newsErr: 'Lỗi tải tin',
@@ -739,7 +751,7 @@
       mtf: 'Multi-timeframe state', taker: 'Large taker trades', macro: 'Macro state', liq: 'Liquidation pressure', pos: 'Crowd positioning', opt: 'Options positioning', news: 'Related news',
       strongDown: 'strong down', strongUp: 'strong up', orders: 'trades', since: 'since page open', since24: 'last 24 h (server) + live', noTrades: 'No trades at or above the threshold yet', bigTape: 'Open Big Tape in Market Structure →',
       macroLink: 'Open the macro board →', liqLong: 'Long (below price)', liqShort: 'Short (above price)', heavier: 'heavier', liqNone: 'No derivatives positioning data for this symbol', liqErr: 'Could not load liquidation data',
-      crowd: 'Crowd L/S', whale: 'Whale L/S', cot: 'COT', fng: 'Fear/Greed', long: 'long', short: 'short', balanced: 'balanced', cLong: 'contrarian LONG', cShort: 'contrarian SHORT', neutral: 'neutral',
+      crowd: 'Crowd L/S', whale: 'Whale L/S', cot: 'COT', fng: 'Fear/Greed', fngK: { xfear: 'extreme fear', fear: 'fear', neutral: 'neutral', greed: 'greed', xgreed: 'extreme greed' },  long: 'long', short: 'short', balanced: 'balanced', cLong: 'contrarian LONG', cShort: 'contrarian SHORT', neutral: 'neutral',
       posLink: 'Full positioning in Market Structure →', netGex: 'Net GEX', flip: 'Gamma flip', maxPain: 'Max Pain', res: 'Resistance (call)', sup: 'Support (put)', above: 'price above', below: 'price below',
       optLink: 'Open Market Structure →', optNone: 'No public options data for this symbol', serverNeeded: 'needs the data server', cotSt: { crowded_long: 'specs crowded long', crowded_short: 'specs crowded short', net_long: 'specs net long', net_short: 'specs net short' }, cotIdx: '52-week index', noNews: 'No recent headlines for this symbol',
       newsNone: 'Per-symbol news needs the BackComTrader RSS server.', newsMore: 'Search more news in the News tab →', newsErr: 'Error loading news',
@@ -1409,7 +1421,7 @@
       [T.crowd, p.retail != null ? `${p.retail.toFixed(2)} · ${side(p.retail)}` : '—', cls(p.retail, false)],
       [T.whale, p.whale != null ? `${p.whale.toFixed(2)} · ${side(p.whale)}` : '—', cls(p.whale, true)],
       [T.cot, p.cot ? `${C.fmtNum(p.cot.index, 0)} · ${(T.cotSt && T.cotSt[p.cot.state]) || p.cot.state}` : `— (${T.serverNeeded})`, p.cot ? (p.cot.lean > 0 ? 'is-up' : p.cot.lean < 0 ? 'is-down' : '') : ''],
-      [T.fng, fv != null ? `${fv} · ${p.fng.cls}` : '—', fv == null ? '' : fv >= 55 ? 'is-up' : fv <= 45 ? 'is-down' : ''],
+      [T.fng, fv != null ? `${fv} · ${(T.fngK && T.fngK[p.fng.k]) || p.fng.cls}` : '—', fv == null ? '' : fv >= 55 ? 'is-up' : fv <= 45 ? 'is-down' : ''],
     ].map(([k, v, c]) => `<div class="sig-kvr"><span>${esc(k)}</span><b class="${c}">${esc(v)}</b></div>`).join('');
     if (p.cot) { const row = kv.children[2]; if (row) row.title = `CFTC ${p.cot.date} · ${T.cotIdx} ${p.cot.index} · z ${p.cot.z} · net ${C.fmtNum(p.cot.net, 0)}`; }
     const r = C.posLeans({ retail: p.retail, whale: p.whale, cot_lean: p.cot ? p.cot.lean : null, fng: fv }); const b = q('posB');

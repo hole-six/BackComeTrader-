@@ -288,7 +288,7 @@
       spot: 'Spot', netGex: 'Net GEX', zdte: '0DTE', callGex: 'Call GEX', putGex: 'Put GEX', pc: 'P/C', flip: 'Flip', maxPain: 'Max Pain', pin: 'Pin', atmIv: 'ATM IV', sigma: '1σ', vanna: 'Vanna', charm: 'Charm',
       gexProfile: 'GEX profile', strikeProfile: 'Strike profile', regime: 'Định vị → chế độ', bigTape: 'Big Tape', levelB: 'Hành vi tại mức GEX', netDollar: 'Dòng tiền ròng (mua − bán)', gexHist: 'Lịch sử GEX',
       legendCall: 'call γ (kháng cự)', legendPut: 'put γ (hỗ trợ)', strike: 'Strike', oiC: 'OI call', oiP: 'OI put', dist: 'Cách', touch: 'Chạm',
-      funding: 'Funding', retail: 'Retail L/S', whale: 'Whale L/S', cot: 'COT Index', fng: 'Sợ hãi/Tham lam', longHeavy: 'nghiêng long', shortHeavy: 'nghiêng short', balanced: 'cân bằng',
+      funding: 'Funding', retail: 'Retail L/S', whale: 'Whale L/S', cot: 'COT Index', fng: 'Sợ hãi/Tham lam', fngK: { xfear: 'cực kỳ sợ hãi', fear: 'sợ hãi', neutral: 'trung tính', greed: 'tham lam', xgreed: 'cực kỳ tham lam' }, longHeavy: 'nghiêng long', shortHeavy: 'nghiêng short', balanced: 'cân bằng',
       cLong: 'ngược đám đông: LONG', cShort: 'ngược đám đông: SHORT', crowdMixed: 'đám đông trung tính/lẫn lộn', posLink: 'Định vị chéo tài sản →', cotNa: 'cần máy chủ (CFTC)',
       respect: 'Tôn trọng', held: 'Giữ sau lực lớn', fakeout: 'Phá giả', brk: 'Phá vỡ', tests: 'lần test', levelNote: 'Thống kê 240 nến gần nhất — chỉ mô tả quá khứ.',
       noGex: 'Chưa có dữ liệu GEX', noFlow: 'Chưa có dữ liệu dòng tiền', updated: 'cập nhật', since: 'từ lúc mở trang', since3d: '3 ngày gần nhất (máy chủ) + trực tiếp', cotSt: { crowded_long: 'long cực độ', crowded_short: 'short cực độ', net_long: 'net long', net_short: 'net short' }, noTape: 'Chưa có lệnh ≥ ngưỡng',
@@ -308,7 +308,7 @@
       spot: 'Spot', netGex: 'Net GEX', zdte: '0DTE', callGex: 'Call GEX', putGex: 'Put GEX', pc: 'P/C', flip: 'Flip', maxPain: 'Max Pain', pin: 'Pin', atmIv: 'ATM IV', sigma: '1σ', vanna: 'Vanna', charm: 'Charm',
       gexProfile: 'GEX profile', strikeProfile: 'Strike profile', regime: 'Positioning → regime', bigTape: 'Big Tape', levelB: 'Behaviour at GEX levels', netDollar: 'Net dollar flow (buy − sell)', gexHist: 'GEX history',
       legendCall: 'call γ (resistance)', legendPut: 'put γ (support)', strike: 'Strike', oiC: 'Call OI', oiP: 'Put OI', dist: 'Dist', touch: 'Touch',
-      funding: 'Funding', retail: 'Retail L/S', whale: 'Whale L/S', cot: 'COT Index', fng: 'Fear/Greed', longHeavy: 'long-heavy', shortHeavy: 'short-heavy', balanced: 'balanced',
+      funding: 'Funding', retail: 'Retail L/S', whale: 'Whale L/S', cot: 'COT Index', fng: 'Fear/Greed', fngK: { xfear: 'extreme fear', fear: 'fear', neutral: 'neutral', greed: 'greed', xgreed: 'extreme greed' }, longHeavy: 'long-heavy', shortHeavy: 'short-heavy', balanced: 'balanced',
       cLong: 'contrarian LONG', cShort: 'contrarian SHORT', crowdMixed: 'crowd neutral/mixed', posLink: 'Cross-asset positioning →', cotNa: 'needs the server (CFTC)',
       respect: 'Respect', held: 'Held after heavy flow', fakeout: 'Fakeout', brk: 'Break', tests: 'tests', levelNote: 'Last 240 candles — describes the past only.',
       noGex: 'No GEX data', noFlow: 'No flow data yet', updated: 'updated', since: 'since page open', since3d: 'last 3 days (server) + live', cotSt: { crowded_long: 'crowded long', crowded_short: 'crowded short', net_long: 'net long', net_short: 'net short' }, noTape: 'No prints at or above the threshold yet',
@@ -864,7 +864,7 @@
     box.innerHTML = cell(T.funding, fp, fPct != null ? pct(p.funding) : '—', side(fp), byPct(p.fundingBy))
       + (p.retail != null || !stock ? cell(T.retail, rp, p.retail != null ? p.retail.toFixed(2) : '—', side(rp) + (stock && p.retailSrc ? ' · ' + (p.retailSrc === 'oanda' ? 'OANDA' : T.perpRatio) : ''), by(p.retailBy)) : '')
       + (stock ? '' : cell(T.whale, wp, p.whale != null ? p.whale.toFixed(2) : '—', side(wp), by(p.whaleBy)))
-      + cotCell + (stock ? '' : cell(T.fng, gv != null ? gv / 100 : null, gv != null ? String(gv) : '—', p.fng ? String(p.fng.cls).replace('Extreme ', 'x') : ''));
+      + cotCell + (stock ? '' : cell(T.fng, gv != null ? gv / 100 : null, gv != null ? String(gv) : '—', p.fng ? (T.fngK && T.fngK[p.fng.k]) || String(p.fng.cls).replace('Extreme ', 'x') : '', p.fng && p.fng.src ? (p.fng.src === 'cmc' ? 'CoinMarketCap' : p.fng.src) : ''));
     const v = K.regimeVerdict({ funding: fPct, retail: p.retail, whale: p.whale, cotLean: c ? c.lean : null, fng: gv }); const vb = q('verdict');
     vb.textContent = v.k === 'long' ? T.cLong : v.k === 'short' ? T.cShort : `${T.crowdMixed} (${v.text})`; vb.className = 'ms-verdict is-' + (v.k === 'mixed' ? 'grey' : 'amber');
   }

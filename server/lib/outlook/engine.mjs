@@ -317,13 +317,14 @@ export function factors(I) {
       inval: null,
     });
   }
-  // crypto sentiment + funding
+  // crypto sentiment + funding (fng: hub-sentiment.mjs → positioning grid; CoinMarketCap, the index Binance shows)
+  const FNG_VI = { xfear: 'cực kỳ sợ hãi', fear: 'sợ hãi', neutral: 'trung tính', greed: 'tham lam', xgreed: 'cực kỳ tham lam' };
   const fng = I.crypto?.fng;
   if (fng && Number.isFinite(+fng.value)) {
     const v = +fng.value, s = v <= 20 ? 0.6 : v >= 80 ? -0.6 : (v - 50) / 50 * 0.4;
     add({
-      id: 'fng', s: r(s, 3), at: I.crypto.at ? new Date(I.crypto.at).toISOString().slice(0, 10) : null, src: 'alternative.me Fear & Greed', val: v,
-      fact: L2(`Chỉ số Fear & Greed crypto ${v} (${fng.cls})${v <= 20 ? ': sợ hãi cực độ, thường là vùng bán tháo cạn' : v >= 80 ? ': tham lam cực độ, dễ điều chỉnh' : ''}.`,
+      id: 'fng', s: r(s, 3), at: I.crypto.at ? new Date(I.crypto.at).toISOString().slice(0, 10) : null, src: `${fng.src === 'cmc' ? 'CoinMarketCap' : 'alternative.me'} Fear & Greed`, val: v,
+      fact: L2(`Chỉ số Fear & Greed crypto ${v} (${FNG_VI[fng.k] || fng.cls})${v <= 20 ? ': sợ hãi cực độ, thường là vùng bán tháo cạn' : v >= 80 ? ': tham lam cực độ, dễ điều chỉnh' : ''}.`,
         `Crypto Fear & Greed ${v} (${fng.cls})${v <= 20 ? ': extreme fear, often a washed-out zone' : v >= 80 ? ': extreme greed, prone to pullbacks' : ''}.`),
       tag: (sg) => (sg > 0 ? L2('tâm lý crypto đã bi quan cực độ', 'washed-out crypto sentiment') : L2('tâm lý crypto hưng phấn', 'euphoric crypto sentiment')),
       inval: null,

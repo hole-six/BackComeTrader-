@@ -8,13 +8,14 @@
 //   hub_signals       15 min  hub/signals/bundle.json                         Hyperliquid candles (15m/5m ×5000, 1h, 4h, 1d), BCHubSigCore.engine2 (pivot SAR v2)
 //   hub_signals_spot  60 min  hub/signals/spot.json                           Binance spot USDT pairs ≥ $200K/24h (spotUniverse), D1/W1 klines, engine2 daily
 //   hub_gex            2 min  hub/gex/<sym>/today.json + <YYYY-MM-DD>.json    Deribit public option book summaries (BTC, ETH, SOL), BCHubSigCore.gexSnapshot
-//   hub_positioning   60 s    hub/positioning/grid.json                       Binance/Bybit ratios, Binance/Bybit/OKX/Hyperliquid funding, alternative.me F&G
+//   hub_positioning   60 s    hub/positioning/grid.json                       Binance/Bybit ratios, Binance/Bybit/OKX/Hyperliquid funding, F&G (sentiment/fear-greed.json)
 //   hub_cot           12 h    hub/positioning/cot/<SYM>.json                  CFTC legacy futures-only annual file (www.cftc.gov, needs a User-Agent)
 //   hub_macro         60 min  hub/macro/state.json                            Hyperliquid daily regimes (same 4 as the page) + F&G + FRED DGS10, VIXCLS (keyless CSV)
 // Not built (no keyless source): TradFi option chains for SPY/QQQ/GLD/SLV/USO (paid feed), OANDA retail book (key), VN30F1M
 // and VN/US stock boards (licensed EOD). The trade/liquidation collector lives in hub-collector.mjs.
 import { inflateRawSync } from 'node:zlib';
 import { loadCore } from '../lib/hub-runtime.mjs';
+import { readFng, zoneKey } from './hub-sentiment.mjs';
 
 export const meta = {
   provider: 'hub-market', name: 'Chart hub Signal / Market Structure data jobs', kind: 'market-data', docs: 'src/api/hub.md',
@@ -288,12 +289,19 @@ async function hlContexts(get, dex) {
   const [meta, ctxs] = await get(HL, { body: JSON.stringify(dex ? { type: 'metaAndAssetCtxs', dex } : { type: 'metaAndAssetCtxs' }), timeoutMs: 15_000, retries: 1 });
   const out = {}; meta.universe.forEach((u, i) => { out[u.name] = ctxs[i]; }); return out;
 }
+// Crypto Fear & Greed: the CoinMarketCap reading written by hub-sentiment.mjs (the index Binance shows); alternative.me
+// only while that file is missing or older than 6 h. → { value, cls, k, src }
+async function fearGreed(ctx) {
+  const f = await readFng(ctx).catch(() => null);
+  if (f) return { value: f.value, cls: f.cls, k: f.k, src: f.src };
+  const j = await ctx.get('https://api.alternative.me/fng/?limit=1', { timeoutMs: 10_000, retries: 1 }), d = j && j.data && j.data[0];
+  return d ? { value: +d.value, cls: d.value_classification, k: zoneKey(+d.value, d.value_classification, 'alternative.me'), src: 'alternative.me' } : null;
+}
 const COT_OF = { BTC: 'BTC', ETH: 'ETH', SOL: 'SOL', 'xyz:GOLD': 'GOLD', 'xyz:SILVER': 'SILVER', 'xyz:CL': 'WTI', 'xyz:SP500': 'SP500', 'xyz:XYZ100': 'US100', 'xyz:JP225': 'JP225' };
 async function runPositioning(ctx) {
   const get = ctx.get;
-  const [fngJ, main, xyz] = await Promise.allSettled([get('https://api.alternative.me/fng/?limit=1', { timeoutMs: 10_000, retries: 1 }), hlContexts(get), hlContexts(get, 'xyz')]);
-  const d = fngJ.status === 'fulfilled' && fngJ.value.data && fngJ.value.data[0];
-  const fng = d ? { value: +d.value, cls: d.value_classification } : null;
+  const [fngR, main, xyz] = await Promise.allSettled([fearGreed(ctx), hlContexts(get), hlContexts(get, 'xyz')]);
+  const fng = fngR.status === 'fulfilled' ? fngR.value : null;
   const ctxs = { ...(main.value || {}), ...(xyz.value || {}) };
   const rows = {};
   for (const b of POS_CRYPTO) rows[b] = await positioningRow(get, b, b, ctxs, fng);
@@ -399,15 +407,15 @@ async function runMacro(ctx) {
   const S = sig(), now = ctx.now(), since = dayKey(now - 120 * 86_400_000);
   const code = async (coin) => { try { return S.regimeCode(await hlCandles(ctx.get, coin, '1d', 300, 86400, now)); } catch { return null; } };
   const spx = await code('xyz:SP500'), btc = await code('BTC'), gold = await code('xyz:GOLD'), eur = await code('xyz:EUR');
-  const fj = await ctx.get('https://api.alternative.me/fng/?limit=1', { timeoutMs: 10_000 }).catch(() => null), f = fj && fj.data && fj.data[0];
+  const f = await fearGreed(ctx).catch(() => null);
   const fred = async (id) => { try { return parseFredCsv(await ctx.get(`https://fred.stlouisfed.org/graph/fredgraph.csv?id=${id}&cosd=${since}`, { as: 'text', timeoutMs: 30_000 })); } catch { return []; } };
   const fv = fredVotes(await fred('DGS10'), await fred('VIXCLS'));
   const v = (c, sign) => (c === 1 ? sign : c === -1 ? -sign : 0);
-  const votes = { spx: v(spx, 1), btc: v(btc, 1), gold: v(gold, -1), usd: v(eur, 1), fng: f ? (+f.value >= 55 ? 1 : +f.value <= 45 ? -1 : 0) : 0, dgs10: fv.dgs10, vix: fv.vix };
+  const votes = { spx: v(spx, 1), btc: v(btc, 1), gold: v(gold, -1), usd: v(eur, 1), fng: f ? (f.value >= 55 ? 1 : f.value <= 45 ? -1 : 0) : 0, dgs10: fv.dgs10, vix: fv.vix };
   const got = [spx, btc, gold, eur].filter((x) => x != null).length + (f ? 1 : 0) + Object.keys(fv.inputs).length;
   if (got < 3) throw new Error('too few macro inputs');
   const r = S.macroRegime(Object.values(votes));
-  await ctx.write('hub/macro/state.json', { u: now, state: r.state, confidence: Math.round(r.confidence * 100) / 100, votes, inputs: { regimes: { spx, btc, gold, eurusd: eur }, fng: f ? { value: +f.value, cls: f.value_classification } : null, ...fv.inputs }, rules: 'regimes: BCChartCore.mtfTrend on Hyperliquid daily candles (S&P 500, BTC, gold inverted, EURUSD = weaker USD); F&G ≥ 55 → +1, ≤ 45 → −1; FRED DGS10 + VIXCLS rules above; state = BCHubSigCore.macroRegime' });
+  await ctx.write('hub/macro/state.json', { u: now, state: r.state, confidence: Math.round(r.confidence * 100) / 100, votes, inputs: { regimes: { spx, btc, gold, eurusd: eur }, fng: f || null, ...fv.inputs }, rules: 'regimes: BCChartCore.mtfTrend on Hyperliquid daily candles (S&P 500, BTC, gold inverted, EURUSD = weaker USD); F&G ≥ 55 → +1, ≤ 45 → −1; FRED DGS10 + VIXCLS rules above; state = BCHubSigCore.macroRegime' });
   return `${r.state} ${Math.round(r.confidence * 100)}% inputs=${got}`;
 }
 

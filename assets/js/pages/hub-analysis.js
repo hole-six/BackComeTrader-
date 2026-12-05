@@ -1815,7 +1815,12 @@
       if (m.quotes.length && CD && CD.getQuotes) jobs.push(CD.getQuotes(m.quotes).then(function (q) {
         m.quotes.forEach(function (id) { var x = q[id]; if (!x) return; var sy = CD.resolve(id); tiles.push([(sy && (L === 'vi' && sy.vi ? sy.vi : sy.name)) || id, fmtUSD(x.last), x.chgPct >= 0 ? 'up' : 'dn', (x.chgPct >= 0 ? '+' : '') + (x.chgPct != null ? x.chgPct.toFixed(2) : '—') + '% 24h']); });
       }).catch(function () {}));
-      if (m.fng) jobs.push(pubJson('https://api.alternative.me/fng/?limit=1').then(function (j) { var d = j.data && j.data[0]; if (d) tiles.push(['Fear & Greed', d.value, +d.value >= 55 ? 'up' : +d.value <= 45 ? 'dn' : '', d.value_classification + ' · alternative.me']); }).catch(function () {}));
+      // Fear & Greed: our server file (CoinMarketCap, the index Binance shows), alternative.me when it is missing
+      var FNGK = { xfear: T('Cực kỳ sợ hãi', 'Extreme fear'), fear: T('Sợ hãi', 'Fear'), neutral: T('Trung tính', 'Neutral'), greed: T('Tham lam', 'Greed'), xgreed: T('Cực kỳ tham lam', 'Extreme greed') };
+      if (m.fng) jobs.push(fetch('/data/sentiment/fear-greed.json', { headers: { accept: 'application/json' } }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (f) {
+        if (f && f.now && isFinite(f.now.v) && Date.now() - (f.u || 0) < 6 * 3600000) { tiles.push(['Fear & Greed', String(f.now.v), f.now.v >= 55 ? 'up' : f.now.v <= 45 ? 'dn' : '', (FNGK[f.now.k] || f.now.cls) + ' · ' + (f.src === 'cmc' ? 'CoinMarketCap' : f.src)]); return; }
+        return pubJson('https://api.alternative.me/fng/?limit=1').then(function (j) { var d = j.data && j.data[0]; if (d) tiles.push(['Fear & Greed', d.value, +d.value >= 55 ? 'up' : +d.value <= 45 ? 'dn' : '', d.value_classification + ' · alternative.me']); });
+      }).catch(function () {}));
       if (m.wb) {
         [['NY.GDP.MKTP.KD.ZG', T('Tăng trưởng GDP', 'GDP growth')], ['FP.CPI.TOTL.ZG', T('Lạm phát CPI', 'CPI inflation')]].forEach(function (ind) {
           jobs.push(pubJson('https://api.worldbank.org/v2/country/' + m.wb + '/indicator/' + ind[0] + '?format=json&per_page=8').then(function (j) {

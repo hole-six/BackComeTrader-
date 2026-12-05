@@ -28,6 +28,7 @@ Site production: `https://backcomtrader.vn`, VPS `14.225.255.110`. API chạy b�
 | 4 | Telegram bot | Khách liên kết Telegram, lệnh /balance /rebates..., thông báo hoàn phí/rút tiền, cảnh báo admin | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_ADMIN_CHAT_ID` (`TELEGRAM_BOT_USERNAME`, `TELEGRAM_WEBHOOK_SECRET` do lệnh cài đặt tự điền) | Khi muốn dùng bot [v1] | Miễn phí |
 | 4b | OANDA (chart gold/FX) | Giá XAUUSD, XAGUSD, FX (và CFD OANDA) trên /vi/tools/chart khớp mã OANDA:* của TradingView | `OANDA_API_TOKEN`, `OANDA_ACCOUNT_ID`, `OANDA_ENV` (lệnh cài đặt tự điền 2 biến sau) | Tuỳ chọn [v1] | Miễn phí (tài khoản Practice/demo) |
 | 4c | Claude API (tóm tắt vĩ mô bằng AI) | Tiêu đề + đoạn tóm tắt do AI viết trên thẻ "Nhận định vĩ mô" (Phân tích → Vĩ mô); không có khoá thì vẫn chạy bằng văn bản quy tắc | `ANTHROPIC_API_KEY` (`OUTLOOK_AI_MODEL`, `OUTLOOK_AI_BUDGET_USD` do lệnh cài đặt điền) | Tuỳ chọn | ≈ 6–7 USD/tháng (Sonnet 5.5), trần mặc định 10 USD |
+| 4d | CoinMarketCap API (Fear & Greed) | Chỉ số Sợ hãi & Tham lam (cùng chỉ số Binance hiển thị) lấy bằng khoá riêng thay vì API công khai không khoá; không có khoá vẫn chạy y hệt | `CMC_API_KEY` | Tuỳ chọn | Miễn phí (gói Basic 10 000 credit/tháng; dùng ≈ 3 000) |
 | 5 | Cổng IB/partner các sàn forex | Đồng bộ/nhập hoa hồng để hoàn phí cho khách | `EXNESS_PARTNER_API_KEY`, `EXNESS_PARTNER_API_SECRET` (các sàn khác: nhập file) | [PLANNED] | Miễn phí |
 | 6 | Affiliate API các sàn crypto | Đồng bộ UID được mời + hoa hồng | `OKX_AFF_*`, `BYBIT_AFF_*`, `BINANCE_AFF_*`, `BITGET_AFF_*`, `BINGX_AFF_*`, `MEXC_AFF_*`, `GATE_AFF_*`, `KUCOIN_AFF_*` | [PLANNED] | Miễn phí |
 | 7 | Phương thức chi trả rút tiền | Chi trả rút tiền cho khách | `PAYOUT_MODE` (+ `PAYOUT_*` nếu tự động) | [PLANNED] | Phí mạng/sàn |
@@ -430,6 +431,31 @@ theo số token API trả về và **dừng gọi** trong tháng khi chạm tr�
 **Tắt:** đặt `OUTLOOK_AI=off` (hoặc xoá `ANTHROPIC_API_KEY`) trong `/etc/backcomtrader/api.env` rồi
 `sudo systemctl restart backcomtrader-api`. Lộ khoá: Console → API keys → **Delete**, tạo khoá mới, chạy lại lệnh trên.
 
+## 4d. CoinMarketCap API — chỉ số Sợ hãi & Tham lam [tuỳ chọn]
+
+**Để làm gì:** công cụ "Chỉ số Sợ hãi và Tham lam" (/vi/tools/chi-so-so-hai-tham-lam, trong app và ô Sợ hãi/Tham lam ở
+Signal) dùng **CMC Crypto Fear and Greed Index** của CoinMarketCap — đúng chỉ số Binance hiển thị. Máy chủ hỏi API chính thức
+của CMC ~15 phút/lần. **Không có khoá vẫn chạy** (API công khai không khoá của CMC, cùng số liệu); khoá riêng chỉ cho giới
+hạn tần suất riêng, không phụ thuộc IP dùng chung. Chi tiết + so khớp với Binance: docs/research/fear-greed/README.md.
+
+1. Đăng ký miễn phí https://pro.coinmarketcap.com/signup (gói **Basic**, không cần thẻ) → Dashboard → **API Key → Copy**.
+   **Không** dán khoá vào chat, e-mail hay file trong repo (mục 0).
+2. SSH vào VPS rồi chạy:
+
+```bash
+sudo /opt/node24/bin/node /var/www/backcomtrader/api/cmc-setup.mjs
+```
+
+   Lệnh hỏi khoá (gõ ẩn, hiện `*`), kiểm tra bằng `GET /v1/key/info` (gói + số credit đã dùng) + một lần lấy chỉ số (1 credit), in
+   `ok: key …abcd, plan 10000 credits/month …, Fear & Greed now N`, ghi `CMC_API_KEY` vào `/etc/backcomtrader/api.env`
+   (mode 600) rồi khởi động lại `backcomtrader-api`.
+3. Kiểm tra sau ≤ 15 phút: `curl -s https://backcomtrader.vn/data/sentiment/fear-greed.json | head -c 200` → `"api":"key"`.
+
+**Chi phí:** 0 đồng. Mỗi lần lấy số mới = 1 credit (≤ 4 lần/giờ ≈ 2 900/tháng) + lịch sử 1 năm mỗi 6 giờ (1 credit/lần ≈
+120/tháng) ≈ 3 000 / 10 000 credit. Khoá hết credit hoặc bị từ chối → máy chủ tự quay về API không khoá, trang không gián đoạn.
+**Tắt / lộ khoá:** xoá `CMC_API_KEY` trong `/etc/backcomtrader/api.env` rồi `sudo systemctl restart backcomtrader-api`;
+lộ khoá thì vào Dashboard → API Key → tạo khoá mới và chạy lại lệnh trên.
+
 ## 5. Cổng IB/partner của các sàn forex [PLANNED]
 
 **Mở khoá:** đối soát hoa hồng IB của từng tài khoản khách để cộng hoàn phí vào ví (nguồn `api_batch` hoặc
@@ -672,6 +698,7 @@ Production: `https://backcomtrader.vn`, VPS `14.225.255.110`. The API runs on it
 | 4 | Telegram bot | Customer Telegram linking, /balance /rebates... commands, rebate/withdrawal notifications, admin alerts | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_ADMIN_CHAT_ID` (`TELEGRAM_BOT_USERNAME`, `TELEGRAM_WEBHOOK_SECRET` filled by the setup command) | When you want the bot [v1] | Free |
 | 4b | OANDA (chart gold/FX) | XAUUSD, XAGUSD, FX (and OANDA CFDs) on /vi/tools/chart priced like TradingView's OANDA:* symbols | `OANDA_API_TOKEN`, `OANDA_ACCOUNT_ID`, `OANDA_ENV` (the last two filled by the setup command) | Optional [v1] | Free (Practice/demo account) |
 | 4c | Claude API (AI macro summary) | AI-written headline + summary on the "Macro outlook" card (Analysis → Macro); without a key the rule-based text is shown | `ANTHROPIC_API_KEY` (`OUTLOOK_AI_MODEL`, `OUTLOOK_AI_BUDGET_USD` filled by the setup command) | Optional | ≈ 6–7 USD/month (Sonnet 5.5), default cap 10 USD |
+| 4d | CoinMarketCap API (Fear & Greed) | The Fear & Greed index (the one Binance shows) fetched with our own key instead of the keyless public API; works the same without a key | `CMC_API_KEY` | Optional | Free (Basic plan 10,000 credits/month; uses ≈ 3,000) |
 | 5 | Forex broker IB portals | Commission sync/import for rebates | `EXNESS_PARTNER_API_KEY`, `EXNESS_PARTNER_API_SECRET` (others: file import) | [PLANNED] | Free |
 | 6 | Crypto affiliate APIs | Invitee UIDs + commissions sync | `OKX_AFF_*`, `BYBIT_AFF_*`, `BINANCE_AFF_*`, `BITGET_AFF_*`, `BINGX_AFF_*`, `MEXC_AFF_*`, `GATE_AFF_*`, `KUCOIN_AFF_*` | [PLANNED] | Free |
 | 7 | Payout method | Paying out withdrawals | `PAYOUT_MODE` (+ `PAYOUT_*` if automatic) | [PLANNED] | Network/exchange fees |
@@ -1052,6 +1079,31 @@ falls back to the rule text on any failure. **Everything works without a key**, 
 **Cost:** ≤ 1 call per asset per run (≈ 450 calls/month, ≈ 3,000 input + 800 output tokens each) ≈ **6–7 USD/month** on
 Sonnet 5.5; real spend is tracked from the API's token counts and calls stop for the month at `OUTLOOK_AI_BUDGET_USD`.
 **Off:** `OUTLOOK_AI=off` (or remove `ANTHROPIC_API_KEY`) and restart.
+
+## 4d. CoinMarketCap API — Fear & Greed index [optional]
+
+**What for:** the "Fear & Greed Index" tool (/en/tools/fear-greed-index, the in-app tool, the Fear/Greed cell in Signal) shows
+CoinMarketCap's **CMC Crypto Fear and Greed Index**, the same index Binance shows, polled from CMC's official API about every
+15 min. **It works without a key** (CMC's keyless public API, same numbers); a key only gives us our own rate limit instead
+of the shared per-IP pool. Details and the Binance match: docs/research/fear-greed/README.md.
+
+1. Free sign-up at https://pro.coinmarketcap.com/signup (**Basic** plan, no card) → Dashboard → **API Key → Copy**. Do
+   **not** paste the key into chat, e-mail or a repo file (section 0).
+2. SSH to the VPS and run:
+
+```bash
+sudo /opt/node24/bin/node /var/www/backcomtrader/api/cmc-setup.mjs
+```
+
+   It asks for the key (hidden, shows `*`), checks it with `GET /v1/key/info` (plan + credits used) and one index request (1 credit),
+   prints `ok: key …abcd, plan 10000 credits/month …, Fear & Greed now N`, writes `CMC_API_KEY` to
+   `/etc/backcomtrader/api.env` (mode 600) and restarts `backcomtrader-api`.
+3. Check after ≤ 15 min: `curl -s https://backcomtrader.vn/data/sentiment/fear-greed.json | head -c 200` → `"api":"key"`.
+
+**Cost:** free. Each new reading = 1 credit (≤ 4 per hour ≈ 2,900/month) + the 1-year history every 6 h (1 credit ≈
+120/month) ≈ 3,000 of 10,000 credits. A rejected or exhausted key falls back to the keyless API automatically.
+**Disable / leaked key:** remove `CMC_API_KEY` from `/etc/backcomtrader/api.env` and `sudo systemctl restart
+backcomtrader-api`; if leaked, create a new key in the Dashboard and run the command again.
 
 ## 5. Forex broker IB / partner portals [PLANNED]
 

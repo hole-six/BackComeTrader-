@@ -71,8 +71,8 @@ export const FEATURES = {
     en: (n) => [n + ' candlestick and chart patterns', 'Search by Vietnamese or English name and aliases', 'Example chart with entry, stop loss and take profit', 'Reliability level and 4 trading steps for each pattern'],
   },
   feargreed: {
-    vi: ['Chỉ số Sợ hãi & Tham lam crypto hôm nay', 'So sánh với hôm qua, 7 ngày và 30 ngày trước', 'Biểu đồ 30 ngày gần nhất', 'Dữ liệu từ alternative.me'],
-    en: ['Crypto Fear & Greed Index today', 'Comparison with yesterday, 7 and 30 days ago', 'Chart of the last 30 days', 'Data from alternative.me'],
+    vi: ['Chỉ số Sợ hãi & Tham lam crypto, cập nhật ~15 phút', 'So sánh với hôm qua, tuần trước và tháng trước', 'Biểu đồ lịch sử 7 ngày, 30 ngày và 1 năm', 'Dữ liệu CoinMarketCap — cùng chỉ số trên Binance'],
+    en: ['Crypto Fear & Greed Index, updated ~every 15 min', 'Comparison with yesterday, last week and last month', 'History chart: 7 days, 30 days and 1 year', 'CoinMarketCap data — the same index Binance shows'],
   },
 };
 

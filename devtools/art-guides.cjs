@@ -75,7 +75,7 @@ add('lotsize', { vi: 'cong-cu-tinh-lot-vi-du-vang-60-pip-0-16-lot', en: 'positio
 add('feargreed', { vi: 'chi-so-so-hai-tham-lam-toan-canh-cong-cu', en: 'fear-greed-index-full-tool-overview' }, { box: '.fg', fit: true });
 add('feargreed', { vi: 'chi-so-so-hai-tham-lam-dong-ho-thang-0-den-100', en: 'fear-greed-index-gauge-0-to-100-scale' }, { box: '.fg-card--gauge' });
 add('feargreed', { vi: 'chi-so-so-hai-tham-lam-doc-con-so-tren-dong-ho', en: 'fear-greed-index-reading-on-the-gauge' }, { box: '.fg-card--gauge', focus: '.fg-read', badge: 1 });
-add('feargreed', { vi: 'chi-so-so-hai-tham-lam-ngay-cua-so-lieu', en: 'fear-greed-index-data-date-line' }, { box: '.fg-card--gauge', focus: '.fg-read > :last-child', badge: 2 });
+add('feargreed', { vi: 'chi-so-so-hai-tham-lam-ngay-cua-so-lieu', en: 'fear-greed-index-data-date-line' }, { box: '.fg-card--gauge', focus: '.fg-meta', badge: 2 });
 add('feargreed', { vi: 'chi-so-so-hai-tham-lam-so-sanh-bon-moc-thoi-gian', en: 'fear-greed-index-four-comparison-points' }, { box: '.fg-card--cmp', focus: '.fg-cmp', badge: 3 });
 add('feargreed', { vi: 'chi-so-so-hai-tham-lam-chu-giai-nam-vung', en: 'fear-greed-index-five-zone-legend' }, { box: '.fg-card--cmp', focus: '.fg-legend', badge: 4 });
 add('feargreed', { vi: 'chi-so-so-hai-tham-lam-xu-huong-bieu-do-30-ngay', en: 'fear-greed-index-30-day-trend-chart' }, { box: '.fg', focus: '.fg-hist', badge: 5, vw: 1000 });
