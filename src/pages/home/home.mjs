@@ -1,5 +1,6 @@
 // T1 — Homepage /vi and /en. Data: src/data/{lang}/static/home.json (extracted from backcom.io SSR + RSC props).
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
+import { OWNER_VIDEOS } from '../../config/brand.mjs';
 import { join } from 'node:path';
 import { esc, img, localizeHtml, data, meta, PAGES, ico, wh, partnerCounts, brokersFromData, BRAND, brandHtml, brandText, brandMark, brandDeep,
   isSupported, isHiddenHref, venueOf, kindSupported, hiddenVenue, supportedNames, joinNames } from './_shared.mjs';
@@ -106,7 +107,7 @@ function exCard(c, i, { lang, ui, note: exNote, crypto }) {
   ];
   const first = (c.links?.length ?? 0) >= 2 ? linkPicker(c, lang, ui, id)
     : `<div class="xp-first xp-first--row">${primary?.href ? `<a href="${esc(primary.href)}" target="_blank" rel="nofollow noopener" class="hm-btn hm-btn--cta hm-btn--sm">${esc(t.signUp)} ${esc(c.name)} ${ico.arrow({ size: 14 })}</a>` : ''}${c.code ? `<div class="xp-first__code"><p>${esc(t.orCode)}</p>${codeChip(c.code.code, c.code.label, ui, lang)}</div>` : ''}</div>`;
-  const vids = c.videos || {};
+  const vids = (OWNER_VIDEOS && OWNER_VIDEOS[c.slug || c.id]) || {}; // owner 2026-12-05: old backcom.io guide videos removed; add own in brand.mjs OWNER_VIDEOS
   const vidBtn = (k) => vids[k] ? `<button type="button" class="xp-vid" data-video="${esc(vids[k].id)}" data-video-title="${esc(vids[k].title)}" data-tab-show="${k}"${k === 'fresh' ? '' : ' hidden'}>${ico.youtube(20)}${esc(t.vid.btn)}</button>` : '';
   const sub = /%/.test(c.cashback.val ?? '') ? (crypto ? t.ofFees : t.ofIb) : hi;
   const needsWhy = JSON.stringify(c.guide || {}).includes(' App') && /Back[cC]om(?:Trader)? App/.test(JSON.stringify(c.guide || {}));

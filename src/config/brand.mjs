@@ -346,3 +346,7 @@ function findTagEnd(html, lt) {
 // aliases kept for modules written against the first draft of this file
 export const rebrand = brandHtml;
 export const rebrandText = brandText;
+
+// Owner's own tutorial videos per broker for the home quick guide: { exness: { fresh: { id: '<youtube id>', title: '…' }, have: {…} }, xm: …, vantage: … }.
+// Empty = no video button (backcom.io's old videos were removed 2026-12-05).
+export const OWNER_VIDEOS = Object.freeze({});

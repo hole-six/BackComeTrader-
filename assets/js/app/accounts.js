@@ -120,7 +120,7 @@ async function connectPage() {
   const forexPanel = (g) => {
     const b = st.guides[norm(g.slug)] ?? null, conns = st.userFx.filter((x) => String(x.exchange?.id ?? x.exchange_id) === g.id && x.status !== 'rejected');
     const Z = conns.filter((x) => x.status === 'approved'), L = conns.find((x) => x.email_verification_required) ?? conns.find((x) => x.status === 'pending') ?? null;
-    const ek = b?.ref_code || g.ref_code, eS = b?.register_url || g.auto_link, eC = (b?.videos ?? []).find((v) => /youtu/.test(v.url))?.url ?? g.tutorialUrl;
+    const ek = b?.ref_code || g.ref_code, eS = b?.register_url || g.auto_link, eC = g.tutorialUrl; // only the admin-set tutorial URL (old backcom.io videos removed)
     const eI = fx.pendingId != null || !!L?.email_verification_required, eA = fx.pendingId ?? L?.id ?? null, eT = fx.pendingEmail || L?.connection_data?.email || '';
     const eZ = !eI && (fx.verified || L?.status === 'pending');
     const eL = g.allow_connect ? Z.length === 0 || fx.adding || eI || eZ : Z.length === 0;
