@@ -31,7 +31,7 @@ export const STR = {
     leadMt4: 'Chỉ báo cho MetaTrader 4 (file .ex4): tải miễn phí, xem video hướng dẫn và cài đặt trong 2 phút.',
     emptyMt4: 'Chỉ báo MT4 đang được cập nhật', emptyMt4D: 'Đội ngũ đang chuẩn bị các bản MT4. Trong lúc chờ, bạn có thể dùng ngay các chỉ báo MT5.',
     emptyMt5: 'Chỉ báo MT5 đang được cập nhật', emptyMt5D: 'Quay lại sớm nhé, các chỉ báo mới đang được chuẩn bị.', seeMt5: 'Xem chỉ báo MT5', seeAll: 'Xem tất cả chỉ báo',
-    fileFor: 'File {pf}', notesFor: 'Lưu ý cho {pf}',
+    fileFor: 'File {pf}', notesFor: 'Lưu ý cho {pf}', videoFor: 'Video {pf}',
   },
   en: {
     eyebrow: 'Indicator library · MetaTrader', h1a: 'Exclusive indicators', h1b: 'free for members',
@@ -56,7 +56,7 @@ export const STR = {
     leadMt4: 'Indicators for MetaTrader 4 (.ex4 files): download free, watch the video guide and install in two minutes.',
     emptyMt4: 'MT4 indicators are on the way', emptyMt4D: 'The team is preparing MT4 builds. Meanwhile, the MT5 indicators are ready to use.',
     emptyMt5: 'MT5 indicators are on the way', emptyMt5D: 'Check back soon: new indicators are being prepared.', seeMt5: 'See MT5 indicators', seeAll: 'See all indicators',
-    fileFor: '{pf} file', notesFor: 'Notes for {pf}',
+    fileFor: '{pf} file', notesFor: 'Notes for {pf}', videoFor: '{pf} video',
   },
 };
 export const S = (lang) => STR[lang === 'en' ? 'en' : 'vi'];
@@ -247,7 +247,8 @@ export function spotlightHtml(item, ctx) {
 export function cardHtml(item, ctx) {
   const s = S(ctx.lang);
   const c = contentOf(item, ctx.lang);
-  const meta = [item.version ? `v${esc(item.version)}` : '', item.file ? fmtSize(item.file.size) : '', `${icon('download')}${fmtNum(item.downloads, ctx.lang)}`].filter(Boolean);
+  const fl = filesFor(item, ctx.platform);
+  const meta = [fl.length > 1 ? fl.map(([p, f]) => `${p} v${esc(f.version)}`).join(' · ') : item.version ? `v${esc(item.version)}` : '', fl.length === 1 ? fmtSize(fl[0][1].size) : '', `${icon('download')}${fmtNum(item.downloads, ctx.lang)}`].filter(Boolean);
   return `<li class="ib-card" data-ib-card="${esc(item.slug)}">
   <a class="ib-card-a" href="${itemHash(item)}" data-ib-open="${esc(item.slug)}">
     <span class="ib-card-cover">${coverHtml(item, ctx.platform)}${videoOf(item, ctx.platform) ? `<span class="ib-card-play">${icon('play')}</span>` : ''}${badges(item, ctx.lang)}</span>
@@ -316,6 +317,9 @@ export function detailHtml(item, ctx, { h1 = 'h1' } = {}) {
   const nav = [['about', s.navAbout, c.about], ['install', s.navInstall, steps.length], ['guide', s.navGuide, c.guide], ['faq', s.navFaq, faq.length], ['versions', s.navLog, log.length]].filter((x) => x[2]);
   const id = (k) => `ib-${k}-${item.id}`;
   const fl = filesFor(item, ctx.platform);
+  // all-platform page: one guide video per platform when they differ (MT5 | MT4 switch above the player)
+  const vids = ctx.platform ? [] : ['MT5', 'MT4'].filter((p) => (item.videos || {})[p] && platformsOf(item).includes(p));
+  const vtabs = vids.length === 2 && item.videos.MT5 !== item.videos.MT4 ? `<div class="ib-vtabs" role="group" aria-label="${esc(s.watch)}">${vids.map((p, i) => `<button type="button" class="ib-vtab" data-ib-vpf="${p}" aria-pressed="${i === 0}">${icon('play')}${esc(fill(s.videoFor, { pf: p }))}</button>`).join('')}</div>` : '';
   const vnotes = platformsOf(item).filter((p) => !ctx.platform || p === ctx.platform).map((p) => [p, (item.variants || {})[p] || {}])
     .map(([p, v]) => [p, L === 'en' ? v.notes_en || v.notes : v.notes]).filter(([, n]) => n);
   const info = fl.map(([pf, f]) => `<dl class="ib-info">${fl.length > 1 ? `<p class="ib-info-h">${esc(fill(s.fileFor, { pf }))}</p>` : ''}
@@ -329,7 +333,7 @@ export function detailHtml(item, ctx, { h1 = 'h1' } = {}) {
   return `<article class="ib-detail" data-ib-detail="${esc(item.slug)}" aria-labelledby="${id('h1')}">
   <a class="ib-back" href="#" data-ib-back>${icon('back')}${esc(s.back)}</a>
   <header class="ib-dhero keep-dark">
-    <div class="ib-dhero-media">${videoHtml(item, L, { size: 'lg', pf: ctx.platform })}</div>
+    <div class="ib-dhero-media">${vtabs}${videoHtml(item, L, { size: 'lg', pf: ctx.platform })}</div>
     <div class="ib-dhero-body">
       ${badges(item, L, { big: true })}
       <${h1} class="ib-dh1" id="${id('h1')}">${esc(item.name)}</${h1}>

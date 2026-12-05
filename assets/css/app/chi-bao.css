@@ -281,3 +281,7 @@ html[data-theme=light] .ib .ib-cta-msg { color: #B3261E; }
 .ib-pnote { padding: .75rem .875rem; border-radius: 12px; border: 1px solid rgb(var(--ap-p-rgb) / .3); background: rgb(var(--ap-p-rgb) / .06); }
 .ib-pnote-h { font-size: .75rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--ap-pt); margin-bottom: .25rem !important; }
 .ib-pnote .ib-md { font-size: .875rem; line-height: 1.375rem; }
+.ib-vtabs { display: flex; gap: .375rem; margin-bottom: .625rem; }
+.ib-vtab { display: inline-flex; align-items: center; gap: .375rem; min-height: 2.5rem; padding: .375rem .875rem; border-radius: 10px; border: 1px solid rgb(255 255 255 / .14); background: rgb(255 255 255 / .04); color: #DAD9D3; font: inherit; font-size: .8125rem; font-weight: 700; cursor: pointer; }
+.ib-vtab .ib-ic { width: .875rem; height: .875rem; }
+.ib-vtab[aria-pressed=true] { color: #141210; background: linear-gradient(135deg, #FFE08A, #FFC72C 48%, #F2B50C); border-color: transparent; }

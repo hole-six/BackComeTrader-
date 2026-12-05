@@ -105,6 +105,7 @@ function paintGroup(li) {
   const sq = $('.ap-dsq', btn); if (sq) sq.classList.toggle('is-on', act);
   const open = railCollapsed(li) ? li.classList.contains('is-fly') : !!grpOpen[key];
   btn.setAttribute('aria-expanded', String(open));
+  li.classList.toggle('is-open', open); // split rows (a parent that is a link + a chevron button): the panel follows the li
 }
 function syncGroups(fromRouter) {
   $$('[data-navgrp]').forEach((li) => {
@@ -127,7 +128,7 @@ function openFly(li) {
   $$('[data-navgrp].is-fly').forEach((x) => { if (x !== li) closeFly(x); });
   clearTimeout(flyTimer);
   const btn = $('[data-grp-btn]', li), panel = $('.ap-grp-panel', li); if (!btn || !panel) return;
-  const r = btn.getBoundingClientRect();
+  const r = ($('.ap-grp-row', li) || btn).getBoundingClientRect();
   panel.style.setProperty('--fly-top', Math.max(8, Math.min(r.top - 6, W.innerHeight - 200)) + 'px');
   panel.style.setProperty('--fly-left', (r.right + 10) + 'px');
   li.classList.add('is-fly'); paintGroup(li);

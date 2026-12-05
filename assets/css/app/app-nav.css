@@ -139,3 +139,17 @@
   .ap-grp-ready .ap-grp-panel, .ap-grp-ready .ap-grp-btn[aria-expanded="true"] + .ap-grp-panel, .ap-grp-chev { transition: none; }
   .ap-collapsed .ap-aside .ap-grp.is-fly .ap-grp-panel { animation: none; }
 }
+
+/* ------------------------------------------------------------------ split group row: Chỉ báo (owner 2026-12-05) */
+/* The label is a link (/chi-bao, every indicator); the chevron is its own button that opens / closes MT4 + MT5. */
+.ap-grp-row { display: flex; align-items: stretch; gap: 2px; min-width: 0; }
+.ap-grp-row > .ap-grp-link { flex: 1 1 auto; min-width: 0; }
+.ap-grp-chevbtn { flex: none; display: grid; place-items: center; min-width: 2.5rem; min-height: 2.5rem; padding: 0; border-radius: 10px; background: transparent; color: #FFE27A; }
+.ap-grp-chevbtn .ap-grp-chev { margin: 0; }
+.ap-grp-chevbtn:hover { background: rgb(255 214 90 / .1); }
+.ap-grp-chevbtn.is-current { background: rgb(255 214 90 / .12); }
+.ap-grp--link.is-open > .ap-grp-panel { grid-template-rows: 1fr; visibility: visible; }
+.ap-grp-ready .ap-grp--link.is-open > .ap-grp-panel { transition: grid-template-rows .26s var(--ap-ease, ease), visibility 0s; }
+.ap-grp--link.has-active > .ap-grp-row > .ap-grp-link:not(.lg-item-active) { color: #FFF3C4; }
+.ap-collapsed .ap-aside .ap-grp-chevbtn { display: none; }
+@media (min-width: 1024px) { .ap-collapsed .ap-aside .ap-grp--link.is-open:not(.is-fly) > .ap-grp-panel { display: none; } }

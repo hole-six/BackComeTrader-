@@ -3,7 +3,7 @@
  * hash), click-to-play YouTube (youtube-nocookie iframe created on click only), search + chips, copy SHA-256, in-page
  * section jumps. Every listener is bound to an AbortSignal, so cleanup() removes them all (app router contract).
  */
-import { libraryHtml, detailHtml, searchText, ytEmbed, S, chartNoteHtml, platformsOf } from './indicators-view.js';
+import { libraryHtml, detailHtml, searchText, ytEmbed, S, chartNoteHtml, platformsOf, videoHtml } from './indicators-view.js';
 
 export function mountLibrary(root, { items, ctx, onDownload = null, chartNote = false }) {
   const abort = new AbortController();
@@ -87,6 +87,13 @@ export function mountLibrary(root, { items, ctx, onDownload = null, chartNote = 
       e.preventDefault();
       const target = document.getElementById(jump.dataset.ibJump);
       if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    const vt = t.closest('[data-ib-vpf]');
+    if (vt) {
+      const det = vt.closest('[data-ib-detail]'); const it = det && bySlug.get(det.dataset.ibDetail); if (!it) return;
+      vt.parentElement.querySelectorAll('[data-ib-vpf]').forEach((b) => b.setAttribute('aria-pressed', String(b === vt)));
+      const box = det.querySelector('.ib-dhero-media .ib-video'); if (box) box.outerHTML = videoHtml(it, ctx.lang, { size: 'lg', pf: vt.dataset.ibVpf });
       return;
     }
     const vid = t.closest('[data-ib-video] .ib-video-btn');

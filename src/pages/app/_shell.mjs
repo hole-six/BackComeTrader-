@@ -372,10 +372,10 @@ for (const l of LANGS) Object.assign(EXTRA[l], V2[l]);
 const NAVX = {
   en: { 'app:nav_backcom': 'Backcom', 'app:nav_chart': 'Chart', 'app:nav_signal': 'Signal', 'app:nav_botea': 'Bot EA', 'app:nav_ind': 'Indicators',
     'app:nav_blog': 'Blog', 'app:nav_library': 'Library', 'app:nav_guides': 'Guides', 'app:sec_featured': 'Featured', 'app:nav_loading': 'Loading page…',
-    'app:nav_ind_mt4': 'MT4 indicators', 'app:nav_ind_mt5': 'MT5 indicators', 'app:nav_ea_free': 'Free EA', 'app:nav_vps': 'VPS rental', 'app:nav_fund': 'Funded trading', 'app:nav_partner_training': 'Partner training' },
+    'app:grp_toggle': 'Show or hide', 'app:nav_ind_mt4': 'MT4 indicators', 'app:nav_ind_mt5': 'MT5 indicators', 'app:nav_ea_free': 'Free EA', 'app:nav_vps': 'VPS rental', 'app:nav_fund': 'Funded trading', 'app:nav_partner_training': 'Partner training' },
   vi: { 'app:nav_backcom': 'Backcom', 'app:nav_chart': 'Biểu đồ', 'app:nav_signal': 'Signal', 'app:nav_botea': 'Bot EA', 'app:nav_ind': 'Chỉ báo',
     'app:nav_blog': 'Blog', 'app:nav_library': 'Tài liệu', 'app:nav_guides': 'Hướng dẫn', 'app:sec_featured': 'Nổi bật', 'app:nav_loading': 'Đang tải trang…',
-    'app:nav_ind_mt4': 'Chỉ báo MT4', 'app:nav_ind_mt5': 'Chỉ báo MT5', 'app:nav_ea_free': 'Tặng EA', 'app:nav_vps': 'Thuê VPS', 'app:nav_fund': 'Trade quỹ', 'app:nav_partner_training': 'Đào tạo đối tác' },
+    'app:grp_toggle': 'Mở hoặc thu gọn', 'app:nav_ind_mt4': 'Chỉ báo MT4', 'app:nav_ind_mt5': 'Chỉ báo MT5', 'app:nav_ea_free': 'Tặng EA', 'app:nav_vps': 'Thuê VPS', 'app:nav_fund': 'Trade quỹ', 'app:nav_partner_training': 'Đào tạo đối tác' },
 };
 for (const l of LANGS) Object.assign(EXTRA[l], NAVX[l]);
 // App audit 2026-12-03 (docs/research/rea/app/AUDIT-2026-12-03.md): check-in day boundary from the API, admin tasks list,
@@ -632,8 +632,8 @@ export const NAV_GROUPS = [
       { key: 'fund', label: 'app:nav_fund', href: '/trade-quy', icon: 'trophy' },
     ] },
     // Chỉ báo group (owner 2026-12-05): its own section, the indicator library (src/pages/app/chi-bao.mjs), no longer the
-    // chart's indicator menu. Same expandable gold row as Bot EA; /chi-bao itself lists every platform.
-    { key: 'indicators', label: 'app:nav_ind', icon: 'wave', gold: true, children: [
+    // chart's indicator menu. The label opens /chi-bao (every platform); the chevron alone opens / closes MT4 + MT5.
+    { key: 'indicators', label: 'app:nav_ind', href: '/chi-bao', icon: 'wave', gold: true, children: [
       { key: 'ind-mt4', label: 'app:nav_ind_mt4', href: '/chi-bao/mt4', icon: 'chartLine' },
       { key: 'ind-mt5', label: 'app:nav_ind_mt5', href: '/chi-bao/mt5', icon: 'candles' },
     ] },
@@ -707,6 +707,14 @@ function navGroup(lang, path, t, it, kind) {
     const con = itemOn(path, c);
     return `<li><a href="${appUrl(lang, c.href)}" class="lg-item ${drawer ? 'ap-ditem' : 'ap-nav-item'} ap-grp-item${con ? ' lg-item-active' : ''}"${con ? ' aria-current="page"' : ''} data-nav="${c.key}">${icon(c.icon, 'ap-grp-ic')}<span class="ap-nav-label">${esc(t(c.label))}</span></a></li>`;
   }).join('');
+  // Parent that is itself a page (Chỉ báo, owner 2026-12-05): the label is a link to the all-items page and the chevron is
+  // its own button (aria-expanded) that only opens / closes the children.
+  if (it.href) {
+    const pon = isActive(path, it.href);
+    const plink = `<a href="${appUrl(lang, it.href)}" class="lg-item ${drawer ? 'ap-ditem' : 'ap-nav-item'} ap-grp-link${it.gold ? ' ap-gold' : ''}${pon ? ' lg-item-active' : ''}"${pon ? ' aria-current="page"' : ''} data-nav="${it.key}"${drawer ? '' : ` title="${label}"`}>${drawer ? `<span class="ap-dsq${pon || on ? ' is-on' : ''}${it.gold ? ' ap-gold-sq' : ''}">${icon(it.icon)}</span>` : icon(it.icon, 'ap-nav-ic')}<span class="ap-nav-label">${label}</span></a>`;
+    const exp = esc(t('app:grp_toggle'));
+    return `<li class="ap-grp ap-grp--link${on ? ' has-active is-open' : ''}" data-navgrp="${it.key}"><div class="ap-grp-row">${plink}<button type="button" class="ap-grp-btn ap-grp-chevbtn${it.gold ? ' ap-gold' : ''}" aria-expanded="${on}" aria-controls="${id}" aria-label="${exp}: ${label}" data-grp-btn>${icon('chevronDown', 'ap-grp-chev')}</button></div><div class="ap-grp-panel" id="${id}" role="group" aria-label="${label}"><ul role="list" class="ap-grp-list">${kids}</ul></div></li>`;
+  }
   return `<li class="ap-grp${on ? ' has-active' : ''}" data-navgrp="${it.key}"><button type="button" class="lg-item ${drawer ? 'ap-ditem' : 'ap-nav-item'} ap-grp-btn${it.gold ? ' ap-gold' : ''}${on ? ' is-current' : ''}" aria-expanded="${on}" aria-controls="${id}" data-grp-btn${drawer ? '' : ` title="${label}"`}>${ic}<span class="ap-nav-label">${label}</span>${icon('chevronDown', 'ap-grp-chev')}</button><div class="ap-grp-panel" id="${id}" role="group" aria-label="${label}"><ul role="list" class="ap-grp-list">${kids}</ul></div></li>`;
 }
 
