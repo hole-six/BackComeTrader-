@@ -1,0 +1,62 @@
+{
+ "slug": "mt5-bao-timeout-10012-kiem-tra-truoc-khi-gui-lai",
+ "lang": "vi",
+ "url": "/vi/mt5-bao-timeout-10012-kiem-tra-truoc-khi-gui-lai",
+ "title": "MT5 báo timeout 10012: kiểm tra trước khi gửi lại",
+ "seoTitle": "MT5 báo timeout 10012: kiểm tra trước khi gửi lại",
+ "description": "MT5 dùng mã 10012 cho yêu cầu bị hủy vì hết thời gian xử lý. Nhật ký lỗi kết nối chung có thể chỉ cho biết terminal mất phản hồi. Cần xác định thông…",
+ "excerpt": "MT5 dùng mã 10012 cho yêu cầu bị hủy vì hết thời gian xử lý. Nhật ký lỗi kết nối chung có thể chỉ cho biết terminal mất phản hồi. Cần xác định thông báo nào đã xuất hiện trước khi kết luận trạng thái giao dịch.",
+ "category": "huong-dan",
+ "categoryName": "Hướng Dẫn Sàn",
+ "categories": [
+  "huong-dan",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Hướng Dẫn Sàn"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "errors",
+ "seriesOrder": 127,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Nếu yêu cầu phát sinh từ EA, đọc nhật ký từng lần thử. Ghi nhận kết quả kiểm tra lại trước khi xem xét bất kỳ lần gửi tiếp theo. Khi cần sàn đối chiếu…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Xác định phạm vi lỗi",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách kiểm tra lại",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống chẩn đoán",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "mt5-bao-fifo-close-tim-vi-the-mo-truoc",
+  "mt5-bao-frozen-10029-khi-sua-hoac-huy-lenh",
+  "mt5-khong-ket-noi-duoc-no-connection-invalid-account"
+ ],
+ "html": "<p>MT5 dùng mã 10012 cho yêu cầu bị hủy vì hết thời gian xử lý. Nhật ký lỗi kết nối chung có thể chỉ cho biết terminal mất phản hồi. Cần xác định thông báo nào đã xuất hiện trước khi kết luận trạng thái giao dịch.</p>\n<h2 id=\"setup\">Xác định phạm vi lỗi</h2><p>Ghi thời gian máy chủ, symbol, phía, loại yêu cầu và volume. Khi có lại kết nối, xem Trade và History → Orders/Deals để tìm bản ghi tương ứng. Dùng ticket nếu có và kiểm tra cả khả năng một thao tác khác đã tạo giao dịch gần cùng thời điểm.</p>\n<h2 id=\"verify\">Cách kiểm tra lại</h2><p>Nếu yêu cầu phát sinh từ EA, đọc nhật ký từng lần thử. Ghi nhận kết quả kiểm tra lại trước khi xem xét bất kỳ lần gửi tiếp theo. Khi cần sàn đối chiếu, gửi mã lỗi và thời gian đã ghi, đồng thời che số tài khoản trong ảnh chia sẻ công khai.</p>\n<h2 id=\"example\">Tình huống chẩn đoán</h2><p>Ví dụ sau mất mạng, History xuất hiện deal Buy 0,20 cùng mã trong phút đó. So ticket, hướng và volume trước khi ghép giao dịch với lần gửi đã lỗi; tránh đếm theo tên mã một mình.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.mql5.com/en/docs/constants/errorswarnings/enum_trade_return_codes\">Tài liệu chính thức MQL5</a></li><li><a href=\"/vi/mt5-khong-ket-noi-duoc-no-connection-invalid-account\">MT5 Không Kết Nối Được Với Sàn: Lỗi No Connection, Invalid Account Và 6 Bước Kiểm Tra</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

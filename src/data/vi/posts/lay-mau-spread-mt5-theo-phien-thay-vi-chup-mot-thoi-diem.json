@@ -1,0 +1,62 @@
+{
+ "slug": "lay-mau-spread-mt5-theo-phien-thay-vi-chup-mot-thoi-diem",
+ "lang": "vi",
+ "url": "/vi/lay-mau-spread-mt5-theo-phien-thay-vi-chup-mot-thoi-diem",
+ "title": "Lấy mẫu spread MT5 theo phiên thay vì chụp một thời điểm",
+ "seoTitle": "Lấy mẫu spread MT5 theo phiên thay vì chụp một thời điểm",
+ "description": "Chọn symbol và máy chủ cụ thể, bật Bid, Ask và thời gian tick. Đặt lịch thu mẫu cách đều cho các khoảng thị trường mở, tách cuối tuần và giờ bảo trì.",
+ "excerpt": "Chọn symbol và máy chủ cụ thể, bật Bid, Ask và thời gian tick. Đặt lịch thu mẫu cách đều cho các khoảng thị trường mở, tách cuối tuần và giờ bảo trì.",
+ "category": "quan-ly-von",
+ "categoryName": "Quản Lý Vốn & Tâm Lý",
+ "categories": [
+  "quan-ly-von",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Quản Lý Vốn & Tâm Lý"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "reports",
+ "seriesOrder": 209,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Khi so hai loại tài khoản, lấy mẫu cùng phút và cùng điều kiện symbol. Ghi chênh lệch commission riêng để không biến kết luận spread thấp thành kết…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Cột dữ liệu cần giữ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Đối chiếu kết quả",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ trong báo cáo",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "doc-growth-va-balance-cua-mot-signal-mt5-khi-co-nap-rut",
+  "do-do-lech-khop-khi-sao-chep-signal-giua-hai-tai-khoan-mt5",
+  "xuat-trading-report-mt5-va-doi-chieu-tong-lai-lo"
+ ],
+ "html": "<p>Chọn symbol và máy chủ cụ thể, bật Bid, Ask và thời gian tick. Đặt lịch thu mẫu cách đều cho các khoảng thị trường mở, tách cuối tuần và giờ bảo trì.</p>\n<h2 id=\"setup\">Cột dữ liệu cần giữ</h2><p>Ghi spread theo cùng đơn vị point. So mỗi phiên với trung vị và vùng giá cao quan sát được, cùng số mẫu để nhận biết cửa sổ có dữ liệu thưa. Tránh trộn giờ địa phương và giờ server.</p>\n<h2 id=\"verify\">Đối chiếu kết quả</h2><p>Khi so hai loại tài khoản, lấy mẫu cùng phút và cùng điều kiện symbol. Ghi chênh lệch commission riêng để không biến kết luận spread thấp thành kết luận tổng phí thấp.</p>\n<h2 id=\"example\">Ví dụ trong báo cáo</h2><p>Ví dụ ba quan sát 9, 10 và 30 point cho trung vị 10, không phải 16,3. Báo thêm giá trị lớn nhất và cỡ mẫu nhỏ để người đọc hiểu phạm vi kiểm tra.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/market_watch\">MetaTrader 5 Help</a></li><li><a href=\"/vi/xuat-trading-report-mt5-va-doi-chieu-tong-lai-lo\">Xuất Trading Report MT5 và đối chiếu tổng lãi lỗ</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

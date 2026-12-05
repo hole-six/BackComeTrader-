@@ -1,0 +1,62 @@
+{
+ "slug": "doi-chieu-giao-dich-dao-chieu-vi-the-tren-mt5",
+ "lang": "vi",
+ "url": "/vi/doi-chieu-giao-dich-dao-chieu-vi-the-tren-mt5",
+ "title": "Đối chiếu giao dịch đảo chiều vị thế trên MT5",
+ "seoTitle": "Đối chiếu giao dịch đảo chiều vị thế trên MT5",
+ "description": "Trong chế độ netting của MT5, một deal ngược phía có thể giảm, đóng hết hoặc đảo chiều vị thế đang mở. Muốn biết điều gì đã xảy ra, so khối lượng đã…",
+ "excerpt": "Trong chế độ netting của MT5, một deal ngược phía có thể giảm, đóng hết hoặc đảo chiều vị thế đang mở. Muốn biết điều gì đã xảy ra, so khối lượng đã khớp với phần vị thế còn lại tại thời điểm gửi yêu cầu.",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức Cơ Bản",
+ "categories": [
+  "kien-thuc",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Kiến Thức Cơ Bản"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "orders",
+ "seriesOrder": 111,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Đối chiếu giá và khối lượng với trạng thái vị thế hiện tại, rồi kiểm tra Journal nếu máy chủ trả lỗi. Cùng một yêu cầu có thể tạo nhiều dòng sự kiện.…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Dữ liệu trước thao tác",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Kiểm tra phản hồi",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống trên demo",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "lap-bang-quy-chieu-ma-giao-dich-mt5-voi-bang-hoan-phi-cua-san",
+  "tach-tick-doi-bid-ask-va-tick-giao-dich-trong-mql5-bang-copyticks",
+  "order-deal-va-position-tren-mt5-khac-nhau-the-nao"
+ ],
+ "html": "<p>Trong chế độ netting của MT5, một deal ngược phía có thể giảm, đóng hết hoặc đảo chiều vị thế đang mở. Muốn biết điều gì đã xảy ra, so khối lượng đã khớp với phần vị thế còn lại tại thời điểm gửi yêu cầu.</p>\n<h2 id=\"setup\">Dữ liệu trước thao tác</h2><p>Mở Trade và ghi mã, phía, khối lượng cùng thời điểm trước khi thao tác trên demo. Sau khi gửi, đọc các deal đã khớp ở History để lấy khối lượng thực tế. Nếu lệnh chỉ khớp một phần, trạng thái sau giao dịch có thể khác ví dụ tính từ khối lượng yêu cầu.</p>\n<h2 id=\"verify\">Kiểm tra phản hồi</h2><p>Đối chiếu giá và khối lượng với trạng thái vị thế hiện tại, rồi kiểm tra Journal nếu máy chủ trả lỗi. Cùng một yêu cầu có thể tạo nhiều dòng sự kiện. Hãy ghi rõ đâu là lệnh gửi, đâu là deal thực hiện và đâu là số dư vị thế trong nhật ký của mình.</p>\n<h2 id=\"example\">Tình huống trên demo</h2><p>Giả sử demo đang Buy 0,35 lot và một yêu cầu Sell 0,50 khớp đủ. Vị thế cuối là Sell 0,15. Nếu mới chỉ khớp Sell 0,20, vị thế vẫn là Buy 0,15 cho đến khi các lần khớp tiếp theo diễn ra.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/performing_deals\">MetaTrader 5 Help</a></li><li><a href=\"/vi/order-deal-va-position-tren-mt5-khac-nhau-the-nao\">Order, Deal và Position trên MT5 khác nhau thế nào?</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

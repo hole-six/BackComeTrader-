@@ -1,0 +1,62 @@
+{
+ "slug": "dung-copybuffer-trong-mql5-de-lay-gia-tri-cua-nen-da-dong",
+ "lang": "vi",
+ "url": "/vi/dung-copybuffer-trong-mql5-de-lay-gia-tri-cua-nen-da-dong",
+ "title": "Dùng CopyBuffer trong MQL5 để lấy giá trị của nến đã đóng",
+ "seoTitle": "Dùng CopyBuffer trong MQL5 để lấy giá trị của nến đã đóng",
+ "description": "Khi gọi CopyBuffer theo vị trí, start_pos bằng 0 chỉ nến hiện tại của symbol và timeframe dùng để tạo handle. Nếu quy trình chỉ chạy sau đóng nến, bắt…",
+ "excerpt": "Khi gọi CopyBuffer theo vị trí, start_pos bằng 0 chỉ nến hiện tại của symbol và timeframe dùng để tạo handle. Nếu quy trình chỉ chạy sau đóng nến, bắt đầu ở vị trí 1 cho trường hợp thông thường. Giá trị của nến đang hình thành có thể thay đổi trong cùng nến, kể cả khi chương trình đọc đúng buffer.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "tools",
+ "seriesOrder": 128,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Ghép giá trị với thời gian của nến theo timeframe của handle. Nếu chỉ báo có đường vẽ dịch về trước, kiểm tra quy tắc dịch của nó trước khi so với mắt…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách kiểm chứng",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thử nghiệm",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "doc-quy-cach-hop-dong-mt5-de-hieu-gia-tri-danh-nghia",
+  "ontick-trong-mql5-co-chay-mot-lan-cho-moi-tick-khong",
+  "tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai"
+ ],
+ "html": "<p>Khi gọi CopyBuffer theo vị trí, start_pos bằng 0 chỉ nến hiện tại của symbol và timeframe dùng để tạo handle. Nếu quy trình chỉ chạy sau đóng nến, bắt đầu ở vị trí 1 cho trường hợp thông thường. Giá trị của nến đang hình thành có thể thay đổi trong cùng nến, kể cả khi chương trình đọc đúng buffer.</p>\n<h2 id=\"setup\">Thiết lập</h2><p>Xác nhận buffer_num bằng tài liệu của chỉ báo hoặc mã nguồn bạn được phép xem. Với một phần tử, kiểm tra hàm trả đúng 1 rồi đọc phần tử duy nhất. Khi sao chép nhiều phần tử, xem cách bố trí mảng và không giả định phần tử đầu luôn là nến mới nhất.</p>\n<h2 id=\"verify\">Cách kiểm chứng</h2><p>Ghép giá trị với thời gian của nến theo timeframe của handle. Nếu chỉ báo có đường vẽ dịch về trước, kiểm tra quy tắc dịch của nó trước khi so với mắt nhìn trên chart. Giữ rõ nến được tính và vị trí được vẽ trong kết quả chẩn đoán.</p>\n<h2 id=\"example\">Tình huống thử nghiệm</h2><p>Thử RSI H1 ở đầu một nến mới. Giá trị shift 1 nên đối chiếu với nến H1 vừa đóng trong Data Window; nếu đem so với RSI nến đang chạy hoặc chart M15, hai số không nhất thiết khớp.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.mql5.com/en/docs/series/copybuffer\">Tài liệu chính thức MQL5</a></li><li><a href=\"/vi/tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai\">Tìm đúng Data Folder của MT5 khi máy có nhiều bản cài</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

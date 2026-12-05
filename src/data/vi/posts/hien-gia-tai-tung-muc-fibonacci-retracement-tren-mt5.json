@@ -1,0 +1,62 @@
+{
+ "slug": "hien-gia-tai-tung-muc-fibonacci-retracement-tren-mt5",
+ "lang": "vi",
+ "url": "/vi/hien-gia-tai-tung-muc-fibonacci-retracement-tren-mt5",
+ "title": "Hiện giá tại từng mức Fibonacci Retracement trên MT5",
+ "seoTitle": "Hiện giá tại từng mức Fibonacci Retracement trên MT5",
+ "description": "Nếu đang chia sẻ ảnh chart MT5, nhãn giá cạnh mức Fibonacci giúp người nhận kiểm tra phép đo mà không phải ước lượng theo trục. Để nhãn có nghĩa, cần…",
+ "excerpt": "Nếu đang chia sẻ ảnh chart MT5, nhãn giá cạnh mức Fibonacci giúp người nhận kiểm tra phép đo mà không phải ước lượng theo trục. Để nhãn có nghĩa, cần lưu cả hai điểm neo và xác định mức 0% đang nằm ở đầu nào của nhịp giá.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Phân Tích Kỹ Thuật"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "charts",
+ "seriesOrder": 138,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Tại Parameters, đọc lại Date và Value của hai điểm. Tính giá bằng giá ở đầu 0% cộng tỷ lệ nhân chênh lệch có dấu tới đầu 100%. Nếu đổi chiều đường neo…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập trên biểu đồ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách đọc và kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống trên chart",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "doc-tung-muc-gia-trong-depth-of-market-cua-mt5",
+  "cach-doc-atr-tren-mt5-theo-gia-point-va-pip",
+  "cach-doc-ohlc-va-chi-bao-bang-data-window-mt5"
+ ],
+ "html": "<p>Nếu đang chia sẻ ảnh chart MT5, nhãn giá cạnh mức Fibonacci giúp người nhận kiểm tra phép đo mà không phải ước lượng theo trục. Để nhãn có nghĩa, cần lưu cả hai điểm neo và xác định mức 0% đang nằm ở đầu nào của nhịp giá.</p>\n<h2 id=\"setup\">Thiết lập trên biểu đồ</h2><p>Chọn công cụ Fibonacci Retracement rồi mở Properties sau khi đặt hai điểm. Trong Levels, giữ tỷ lệ đang khảo sát và thêm ký hiệu %$ vào Description để MT5 chèn giá mức đó. Nếu đã tùy chỉnh nhiều mức, lưu ghi chú về bộ mức hiện dùng trước khi khôi phục mặc định.</p>\n<h2 id=\"verify\">Cách đọc và kiểm tra</h2><p>Tại Parameters, đọc lại Date và Value của hai điểm. Tính giá bằng giá ở đầu 0% cộng tỷ lệ nhân chênh lệch có dấu tới đầu 100%. Nếu đổi chiều đường neo, nhãn giá sẽ đổi theo. Kiểm lại trên một chart sạch để tách lỗi chọn điểm khỏi lỗi đọc nhãn.</p>\n<h2 id=\"example\">Tình huống trên chart</h2><p>Ví dụ đầu 0% là 100 và đầu 100% là 110, mức 38,2% nằm ở 103,82. Lưu ngày và giờ của hai điểm nếu muốn tái tạo phép đo sau này.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/objects/fibo/fibo_retracement\">MetaTrader 5 Help</a></li><li><a href=\"/vi/cach-doc-ohlc-va-chi-bao-bang-data-window-mt5\">Cách đọc OHLC và chỉ báo bằng Data Window MT5</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

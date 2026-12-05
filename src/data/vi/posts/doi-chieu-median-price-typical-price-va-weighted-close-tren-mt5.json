@@ -1,0 +1,62 @@
+{
+ "slug": "doi-chieu-median-price-typical-price-va-weighted-close-tren-mt5",
+ "lang": "vi",
+ "url": "/vi/doi-chieu-median-price-typical-price-va-weighted-close-tren-mt5",
+ "title": "Đối chiếu Median Price, Typical Price và Weighted Close trên MT5",
+ "seoTitle": "Đối chiếu Median Price, Typical Price và Weighted Close trên MT5",
+ "description": "Ô Apply to xác định chuỗi giá đưa vào chỉ báo. Median lấy trung điểm High và Low. Typical thêm giá Close với trọng số bằng nhau. Weighted Close cho giá…",
+ "excerpt": "Ô Apply to xác định chuỗi giá đưa vào chỉ báo. Median lấy trung điểm High và Low. Typical thêm giá Close với trọng số bằng nhau. Weighted Close cho giá Close hai phần. Ghi đầy đủ lựa chọn để người khác tái tạo số liệu từ cùng bộ nến.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Phân Tích Kỹ Thuật"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "charts",
+ "seriesOrder": 266,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Đọc High, Low và Close ở Data Window rồi tính tay ba kết quả. Khi chuyển sang thời kỳ dài hơn, nhớ rằng trung bình dùng cả một chuỗi giá đã biến đổi…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập trên biểu đồ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách đọc và kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống trên chart",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "doc-cci-tren-mt5-khi-doi-nguon-tu-typical-price-sang-close",
+  "cach-doc-atr-tren-mt5-theo-gia-point-va-pip",
+  "cach-doc-ohlc-va-chi-bao-bang-data-window-mt5"
+ ],
+ "html": "<p>Ô Apply to xác định chuỗi giá đưa vào chỉ báo. Median lấy trung điểm High và Low. Typical thêm giá Close với trọng số bằng nhau. Weighted Close cho giá Close hai phần. Ghi đầy đủ lựa chọn để người khác tái tạo số liệu từ cùng bộ nến.</p>\n<h2 id=\"setup\">Thiết lập trên biểu đồ</h2><p>Thêm vài bản Moving Average dùng Simple, chu kỳ 1, Shift bằng 0 vào cùng chart thử. Chọn một nguồn giá khác nhau cho từng bản trong Apply to rồi đặt màu và ghi nhãn. Sử dụng nến đã hoàn tất có giá đóng lệch xa trung điểm để dễ quan sát.</p>\n<h2 id=\"verify\">Cách đọc và kiểm tra</h2><p>Đọc High, Low và Close ở Data Window rồi tính tay ba kết quả. Khi chuyển sang thời kỳ dài hơn, nhớ rằng trung bình dùng cả một chuỗi giá đã biến đổi, vì vậy số hiện tại còn phụ thuộc các nến trước. So cùng timestamp để tránh lẫn nến.</p>\n<h2 id=\"example\">Tình huống trên chart</h2><p>Nếu High là 110, Low là 90 và Close là 106, Median bằng 100, Typical bằng 102 và Weighted Close là 103.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/mobile-trading/android/help/chart/indicators\">MetaTrader 5 Help</a></li><li><a href=\"/vi/cach-doc-ohlc-va-chi-bao-bang-data-window-mt5\">Cách đọc OHLC và chỉ báo bằng Data Window MT5</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

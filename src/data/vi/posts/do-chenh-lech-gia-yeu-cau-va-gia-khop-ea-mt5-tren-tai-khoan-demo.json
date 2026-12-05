@@ -1,0 +1,62 @@
+{
+ "slug": "do-chenh-lech-gia-yeu-cau-va-gia-khop-ea-mt5-tren-tai-khoan-demo",
+ "lang": "vi",
+ "url": "/vi/do-chenh-lech-gia-yeu-cau-va-gia-khop-ea-mt5-tren-tai-khoan-demo",
+ "title": "Đo chênh lệch giá yêu cầu và giá khớp EA MT5 trên tài khoản demo",
+ "seoTitle": "Đo chênh lệch giá yêu cầu và giá khớp EA MT5 trên tài khoản demo",
+ "description": "Để so chênh lệch thực thi, trước tiên ghi giá tham chiếu của EA khi gửi yêu cầu, phía Buy hoặc Sell, symbol, thời gian và mã nhận diện. Sau đó ghép yêu…",
+ "excerpt": "Để so chênh lệch thực thi, trước tiên ghi giá tham chiếu của EA khi gửi yêu cầu, phía Buy hoặc Sell, symbol, thời gian và mã nhận diện. Sau đó ghép yêu cầu với deal đã khớp. Một báo cáo chỉ có giá cuối không cho biết EA đã thấy giá nào khi ra quyết định.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "testing",
+ "seriesOrder": 260,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "So các kịch bản mô phỏng được gắn nhãn, ví dụ giờ giao dịch thường và thời điểm dữ liệu thay đổi nhanh. Môi trường demo có thể có điều kiện khác tài…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Chuẩn bị lượt thử",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Đọc kết quả",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ kiểm thử",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "do-do-lech-khop-khi-sao-chep-signal-giua-hai-tai-khoan-mt5",
+  "do-chenh-gia-tham-chieu-va-gia-khop-tren-mt5",
+  "backtest-la-gi-backtest-ea-mt5"
+ ],
+ "html": "<p>Để so chênh lệch thực thi, trước tiên ghi giá tham chiếu của EA khi gửi yêu cầu, phía Buy hoặc Sell, symbol, thời gian và mã nhận diện. Sau đó ghép yêu cầu với deal đã khớp. Một báo cáo chỉ có giá cuối không cho biết EA đã thấy giá nào khi ra quyết định.</p>\n<h2 id=\"setup\">Chuẩn bị lượt thử</h2><p>Với khớp từng phần, ghi giá và volume của mỗi deal rồi tính giá bình quân theo volume nếu cần một con số cho cả yêu cầu. Đưa các giá về đúng đơn vị trước khi gọi đó là point hay khoảng cách giá. Giữ dấu theo hướng lệnh để biết chênh lệch có lợi hay bất lợi.</p>\n<h2 id=\"verify\">Đọc kết quả</h2><p>So các kịch bản mô phỏng được gắn nhãn, ví dụ giờ giao dịch thường và thời điểm dữ liệu thay đổi nhanh. Môi trường demo có thể có điều kiện khác tài khoản thật; dùng số đo để chẩn đoán quy trình, không suy ra mức trượt giá bảo đảm.</p>\n<h2 id=\"example\">Ví dụ kiểm thử</h2><p>Một yêu cầu giả định mua 0,30 lot được khớp 0,10 tại 100 và 0,20 tại 101. Giá bình quân khoảng 100,67. Ghép đúng ba ID liên quan trước khi so với giá đã ghi lúc gửi.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.mql5.com/en/docs/constants/structures/mqltraderesult\">Tài liệu chính thức MQL5</a></li><li><a href=\"/vi/backtest-la-gi-backtest-ea-mt5\">Backtest Là Gì? Cách Backtest Chiến Lược Và EA Trên MT5 Strategy Tester</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

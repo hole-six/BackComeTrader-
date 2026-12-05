@@ -1,0 +1,62 @@
+{
+ "slug": "ea-mien-phi-cho-mt5-co-duoc-chia-se-lai-khong",
+ "lang": "vi",
+ "url": "/vi/ea-mien-phi-cho-mt5-co-duoc-chia-se-lai-khong",
+ "title": "EA miễn phí cho MT5 có được chia sẻ lại không?",
+ "seoTitle": "EA miễn phí cho MT5 có được chia sẻ lại không?",
+ "description": "Trước khi gửi lại một EA miễn phí, mở trang phân phối gốc và kiểm tra điều khoản về sử dụng, sao chép, phân phối và sửa đổi. Miễn phí tải hoặc cài đặt…",
+ "excerpt": "Trước khi gửi lại một EA miễn phí, mở trang phân phối gốc và kiểm tra điều khoản về sử dụng, sao chép, phân phối và sửa đổi. Miễn phí tải hoặc cài đặt không đồng nghĩa với quyền đưa file lên website khác. Điều này quan trọng với gói EX5 vì nội dung biên dịch thường không kèm giấy phép rõ ràng.",
+ "category": "huong-dan",
+ "categoryName": "Hướng Dẫn Sàn",
+ "categories": [
+  "huong-dan",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Hướng Dẫn Sàn"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "guides",
+ "seriesOrder": 212,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Với chương trình chỉ được phân phối qua Market hoặc một tài khoản có kích hoạt, dùng trang phát hành để người đọc tự lấy theo điều khoản áp dụng. Nếu…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Chuẩn bị",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Thao tác và xác nhận",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thực hành",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "kiem-tra-ea-mt5-mien-phi-co-tang-lot-sau-lenh-thua-hay-khong",
+  "kiem-tra-anh-backtest-ea-mien-phi-mt5-co-du-du-lieu-doi-chieu-khong",
+  "su-khac-nhau-giua-mt4-va-mt5"
+ ],
+ "html": "<p>Trước khi gửi lại một EA miễn phí, mở trang phân phối gốc và kiểm tra điều khoản về sử dụng, sao chép, phân phối và sửa đổi. Miễn phí tải hoặc cài đặt không đồng nghĩa với quyền đưa file lên website khác. Điều này quan trọng với gói EX5 vì nội dung biên dịch thường không kèm giấy phép rõ ràng.</p>\n<h2 id=\"setup\">Chuẩn bị</h2><p>Nếu mã nguồn công khai, đọc LICENSE của đúng bản tải và kiểm tra các thư viện phụ thuộc. Tác giả có thể cấp quyền cho mã nguồn chính mà phần chỉ báo đi kèm có giới hạn riêng. Ghi rõ nhà phát hành, phiên bản và ghi chú kèm theo khi giấy phép yêu cầu.</p>\n<h2 id=\"verify\">Thao tác và xác nhận</h2><p>Với chương trình chỉ được phân phối qua Market hoặc một tài khoản có kích hoạt, dùng trang phát hành để người đọc tự lấy theo điều khoản áp dụng. Nếu tác giả chưa nêu quyền phân phối lại, có thể trích dẫn tên và dẫn link nguồn.</p>\n<h2 id=\"example\">Tình huống thực hành</h2><p>Một EA công bố “free download” không có thông tin phân phối. Bạn có thể đưa link tới trang gốc kèm hướng dẫn kiểm tra trên demo, thay vì đăng lại file sau khi đổi tên.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/market\">MetaTrader 5 Help</a></li><li><a href=\"/vi/app/bot-ea\">Nam Anh EA và điều kiện nhận miễn phí</a></li><li><a href=\"/vi/su-khac-nhau-giua-mt4-va-mt5\">Sự Khác Nhau Giữa MT4 Và MT5: Trader Nên Chọn Nền Tảng Nào?</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

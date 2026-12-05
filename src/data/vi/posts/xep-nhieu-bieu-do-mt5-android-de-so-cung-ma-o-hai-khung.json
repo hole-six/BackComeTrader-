@@ -1,0 +1,62 @@
+{
+ "slug": "xep-nhieu-bieu-do-mt5-android-de-so-cung-ma-o-hai-khung",
+ "lang": "vi",
+ "url": "/vi/xep-nhieu-bieu-do-mt5-android-de-so-cung-ma-o-hai-khung",
+ "title": "Xếp nhiều biểu đồ MT5 Android để so cùng mã ở hai khung",
+ "seoTitle": "Xếp nhiều biểu đồ MT5 Android để so cùng mã ở hai khung",
+ "description": "Chức năng Tile charts trên MT5 Android giúp xem nhiều cửa sổ cùng lúc. Khi muốn so H1 và M15 của một mã, dùng hai chart riêng để giữ bối cảnh. Cách này…",
+ "excerpt": "Chức năng Tile charts trên MT5 Android giúp xem nhiều cửa sổ cùng lúc. Khi muốn so H1 và M15 của một mã, dùng hai chart riêng để giữ bối cảnh. Cách này cũng giúp tránh bị mất vị trí khi liên tục đổi khung trên một chart.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Phân Tích Kỹ Thuật"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "charts",
+ "seriesOrder": 250,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Ghi thời gian máy chủ của một cây H1 đã đóng. Trong ô M15, nhìn nhóm bốn nến thuộc đúng giờ đó nếu dữ liệu đủ. Giữ chỉ báo cần thiết và ẩn bớt đường vẽ…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập trên biểu đồ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách đọc và kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống trên chart",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "cach-doc-atr-tren-mt5-theo-gia-point-va-pip",
+  "so-bollinger-bands-va-envelopes-tren-cung-bieu-do-mt5",
+  "cach-doc-ohlc-va-chi-bao-bang-data-window-mt5"
+ ],
+ "html": "<p>Chức năng Tile charts trên MT5 Android giúp xem nhiều cửa sổ cùng lúc. Khi muốn so H1 và M15 của một mã, dùng hai chart riêng để giữ bối cảnh. Cách này cũng giúp tránh bị mất vị trí khi liên tục đổi khung trên một chart.</p>\n<h2 id=\"setup\">Thiết lập trên biểu đồ</h2><p>Mở Tile windows ở thanh trên nếu bản ứng dụng của bạn có hỗ trợ. Chọn đúng mã cho từng ô, đặt H1 cho ô quan sát rộng và M15 cho ô chi tiết. Đọc tên đầy đủ của symbol ở mỗi chart để chắc mình đã chọn cùng biến thể.</p>\n<h2 id=\"verify\">Cách đọc và kiểm tra</h2><p>Ghi thời gian máy chủ của một cây H1 đã đóng. Trong ô M15, nhìn nhóm bốn nến thuộc đúng giờ đó nếu dữ liệu đủ. Giữ chỉ báo cần thiết và ẩn bớt đường vẽ nếu màn hình quá hẹp. Khi xoay điện thoại, kiểm lại thứ tự các ô thay vì dựa vào vị trí cũ.</p>\n<h2 id=\"example\">Tình huống trên chart</h2><p>Tại 14:00, nến H1 tương ứng các nến M15 mở 14:00, 14:15, 14:30 và 14:45 trong đoạn có đủ báo giá.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/mobile-trading/android/help/chart\">MetaTrader 5 Help</a></li><li><a href=\"/vi/cach-doc-ohlc-va-chi-bao-bang-data-window-mt5\">Cách đọc OHLC và chỉ báo bằng Data Window MT5</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

@@ -1,0 +1,62 @@
+{
+ "slug": "ea-mt5-dung-webrequest-kiem-tra-url-duoc-cap-quyen-va-loi-tester",
+ "lang": "vi",
+ "url": "/vi/ea-mt5-dung-webrequest-kiem-tra-url-duoc-cap-quyen-va-loi-tester",
+ "title": "EA MT5 dùng WebRequest: kiểm tra URL được cấp quyền và lỗi Tester",
+ "seoTitle": "EA MT5 dùng WebRequest: kiểm tra URL được cấp quyền và lỗi Tester",
+ "description": "WebRequest cho EA hoặc script truy cập một HTTP endpoint đã được cho phép. Khi chương trình yêu cầu thêm địa chỉ, đọc vai trò của địa chỉ và loại dữ…",
+ "excerpt": "WebRequest cho EA hoặc script truy cập một HTTP endpoint đã được cho phép. Khi chương trình yêu cầu thêm địa chỉ, đọc vai trò của địa chỉ và loại dữ liệu gửi đi. Dừng ở môi trường thử khi chưa xác định được vì sao nó cần liên hệ dịch vụ đó.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "tools",
+ "seriesOrder": 252,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "WebRequest không hoạt động trong Strategy Tester. Với bài kiểm thử logic phụ thuộc dữ liệu ngoài, dùng tập dữ liệu demo đã lưu và đưa nó qua nhánh nhập…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách kiểm chứng",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thử nghiệm",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "ontick-trong-mql5-co-chay-mot-lan-cho-moi-tick-khong",
+  "lap-lich-ontimer-cho-ea-mt5-va-kiem-tra-lan-chay-bi-bo-qua",
+  "tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai"
+ ],
+ "html": "<p>WebRequest cho EA hoặc script truy cập một HTTP endpoint đã được cho phép. Khi chương trình yêu cầu thêm địa chỉ, đọc vai trò của địa chỉ và loại dữ liệu gửi đi. Dừng ở môi trường thử khi chưa xác định được vì sao nó cần liên hệ dịch vụ đó.</p>\n<h2 id=\"setup\">Thiết lập</h2><p>Trong Tools → Options → Expert Advisors, chỉ thêm những URL cần thiết từ nhà cung cấp xác minh được. Ghi lại timeout, mã HTTP hoặc lỗi runtime. Tránh gửi thông tin tài khoản hay khóa API trong đoạn log chia sẻ với người khác.</p>\n<h2 id=\"verify\">Cách kiểm chứng</h2><p>WebRequest không hoạt động trong Strategy Tester. Với bài kiểm thử logic phụ thuộc dữ liệu ngoài, dùng tập dữ liệu demo đã lưu và đưa nó qua nhánh nhập liệu nội bộ. Phân biệt kết quả kiểm thử thuật toán với phép thử kết nối bằng account demo.</p>\n<h2 id=\"example\">Tình huống thử nghiệm</h2><p>Ví dụ EA tải tệp lịch tin từ một API đã xác nhận. Kiểm tra xử lý bằng một tệp mẫu gồm thành công, tệp trống và dữ liệu sai cấu trúc; kiểm tra riêng kết nối HTTP ngoài Tester.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.mql5.com/en/docs/network/webrequest\">Tài liệu chính thức MQL5</a></li><li><a href=\"/vi/tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai\">Tìm đúng Data Folder của MT5 khi máy có nhiều bản cài</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

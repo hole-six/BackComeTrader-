@@ -1,0 +1,62 @@
+{
+ "slug": "kiem-tra-du-lieu-cuoi-tuan-bat-thuong-tren-custom-symbol-mt5",
+ "lang": "vi",
+ "url": "/vi/kiem-tra-du-lieu-cuoi-tuan-bat-thuong-tren-custom-symbol-mt5",
+ "title": "Kiểm tra dữ liệu cuối tuần bất thường trên Custom Symbol MT5",
+ "seoTitle": "Kiểm tra dữ liệu cuối tuần bất thường trên Custom Symbol MT5",
+ "description": "Lấy ngày giờ của các nến nằm ngoài phiên thường gặp và kiểm tra múi giờ trong file. Tra lịch symbol theo đúng tuần vì phiên nghỉ, dịch giờ và các sản…",
+ "excerpt": "Lấy ngày giờ của các nến nằm ngoài phiên thường gặp và kiểm tra múi giờ trong file. Tra lịch symbol theo đúng tuần vì phiên nghỉ, dịch giờ và các sản phẩm có lịch khác nhau.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "testing",
+ "seriesOrder": 273,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Khi kiểm thử, so một lần với dữ liệu đã xác minh và một lần loại nhóm chưa rõ để nhìn mức độ nhạy. Ghi khác biệt số tick, số giao dịch và phạm vi ngày…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Chuẩn bị lượt thử",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Đọc kết quả",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ kiểm thử",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "kiem-tra-nen-h1-tao-tu-du-lieu-m1-trong-custom-symbol-mt5",
+  "chuan-bi-csv-nen-m1-de-nhap-custom-symbol-mt5",
+  "backtest-la-gi-backtest-ea-mt5"
+ ],
+ "html": "<p>Lấy ngày giờ của các nến nằm ngoài phiên thường gặp và kiểm tra múi giờ trong file. Tra lịch symbol theo đúng tuần vì phiên nghỉ, dịch giờ và các sản phẩm có lịch khác nhau.</p>\n<h2 id=\"setup\">Chuẩn bị lượt thử</h2><p>Tách dữ liệu thành ba nhóm: đúng lịch, khoảng nghỉ dự kiến và điểm cần xác minh. Gắn cờ ở file xử lý thay vì xóa nến trực tiếp mà không lưu bản gốc.</p>\n<h2 id=\"verify\">Đọc kết quả</h2><p>Khi kiểm thử, so một lần với dữ liệu đã xác minh và một lần loại nhóm chưa rõ để nhìn mức độ nhạy. Ghi khác biệt số tick, số giao dịch và phạm vi ngày trong báo cáo.</p>\n<h2 id=\"example\">Ví dụ kiểm thử</h2><p>Một timestamp “Chủ Nhật” ở UTC có thể thuộc giờ mở đầu tuần theo lịch của sàn hoặc theo giờ đã quy đổi. Đối chiếu múi giờ và lịch phiên trước khi xóa.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading_advanced/custom_instruments\">MetaTrader 5 Help</a></li><li><a href=\"/vi/backtest-la-gi-backtest-ea-mt5\">Backtest Là Gì? Cách Backtest Chiến Lược Và EA Trên MT5 Strategy Tester</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

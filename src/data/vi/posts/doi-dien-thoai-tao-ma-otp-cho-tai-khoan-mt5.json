@@ -1,0 +1,62 @@
+{
+ "slug": "doi-dien-thoai-tao-ma-otp-cho-tai-khoan-mt5",
+ "lang": "vi",
+ "url": "/vi/doi-dien-thoai-tao-ma-otp-cho-tai-khoan-mt5",
+ "title": "Đổi điện thoại tạo mã OTP cho tài khoản MT5",
+ "seoTitle": "Đổi điện thoại tạo mã OTP cho tài khoản MT5",
+ "description": "OTP của MT5 là lớp xác thực có thể được sàn bật riêng cho tài khoản giao dịch. Trước khi đổi điện thoại, kiểm tra trong Navigator hoặc mục OTP của ứng…",
+ "excerpt": "OTP của MT5 là lớp xác thực có thể được sàn bật riêng cho tài khoản giao dịch. Trước khi đổi điện thoại, kiểm tra trong Navigator hoặc mục OTP của ứng dụng để biết tài khoản đang gắn với công cụ nào và còn truy cập được công cụ đó hay không.",
+ "category": "huong-dan",
+ "categoryName": "Hướng Dẫn Sàn",
+ "categories": [
+  "huong-dan",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Hướng Dẫn Sàn"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "guides",
+ "seriesOrder": 167,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Xác nhận đăng nhập từ một phiên mới trước khi xóa máy cũ. Nếu đã mất quyền truy cập công cụ tạo mã, dùng kênh hỗ trợ chính thức của sàn để yêu cầu đặt…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Chuẩn bị",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Thao tác và xác nhận",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thực hành",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "mat-dien-thoai-co-mt5-xac-minh-tai-khoan-tu-thiet-bi-tin-cay",
+  "doi-tai-khoan-mt5-ma-giu-dung-bieu-do-lam-viec",
+  "su-khac-nhau-giua-mt4-va-mt5"
+ ],
+ "html": "<p>OTP của MT5 là lớp xác thực có thể được sàn bật riêng cho tài khoản giao dịch. Trước khi đổi điện thoại, kiểm tra trong Navigator hoặc mục OTP của ứng dụng để biết tài khoản đang gắn với công cụ nào và còn truy cập được công cụ đó hay không.</p>\n<h2 id=\"setup\">Chuẩn bị</h2><p>Nếu còn thiết bị cũ, thực hiện quy trình hủy liên kết hoặc tắt 2FA/TOTP theo công cụ đã dùng, rồi liên kết máy mới qua tính năng chính thức của MT5. Có thể cần một mã do máy cũ tạo. Không chụp hoặc lưu QR xác thực trong thư mục dùng chung.</p>\n<h2 id=\"verify\">Thao tác và xác nhận</h2><p>Xác nhận đăng nhập từ một phiên mới trước khi xóa máy cũ. Nếu đã mất quyền truy cập công cụ tạo mã, dùng kênh hỗ trợ chính thức của sàn để yêu cầu đặt lại liên kết. Không chia sẻ mã dùng một lần hoặc mật khẩu với người đề nghị hỗ trợ qua tin nhắn lạ.</p>\n<h2 id=\"example\">Tình huống thực hành</h2><p>Ví dụ trong lần diễn tập với tài khoản demo, máy mới tạo mã nhưng phiên mới vẫn nhắc OTP cũ. Kiểm tra đúng login, tên máy chủ và tài khoản đã liên kết trước khi xử lý tiếp.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/start_advanced/otp\">MetaTrader 5 Help</a></li><li><a href=\"/vi/su-khac-nhau-giua-mt4-va-mt5\">Sự Khác Nhau Giữa MT4 Và MT5: Trader Nên Chọn Nền Tảng Nào?</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

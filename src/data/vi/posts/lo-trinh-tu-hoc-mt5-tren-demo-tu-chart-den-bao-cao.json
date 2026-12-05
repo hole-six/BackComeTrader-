@@ -1,0 +1,62 @@
+{
+ "slug": "lo-trinh-tu-hoc-mt5-tren-demo-tu-chart-den-bao-cao",
+ "lang": "vi",
+ "url": "/vi/lo-trinh-tu-hoc-mt5-tren-demo-tu-chart-den-bao-cao",
+ "title": "Lộ trình tự học MT5 trên demo từ chart đến báo cáo",
+ "seoTitle": "Lộ trình tự học MT5 trên demo từ chart đến báo cáo",
+ "description": "Bắt đầu bằng một symbol và một timeframe. Trong lượt đầu, mở Market Watch, xem Bid/Ask, ghi đơn vị point và chụp một nến đã đóng cùng thời gian máy chủ.",
+ "excerpt": "Bắt đầu bằng một symbol và một timeframe. Trong lượt đầu, mở Market Watch, xem Bid/Ask, ghi đơn vị point và chụp một nến đã đóng cùng thời gian máy chủ.",
+ "category": "huong-dan",
+ "categoryName": "Hướng Dẫn Sàn",
+ "categories": [
+  "huong-dan",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Hướng Dẫn Sàn"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "guides",
+ "seriesOrder": 233,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Tổng kết bằng việc xuất báo cáo của buổi demo và chọn một lỗi hoặc một bước dễ nhầm để luyện lại. Chuyển sang bài về chỉ báo hoặc EA khi đã đọc được…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Chuẩn bị",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Thao tác và xác nhận",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thực hành",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "phan-biet-tai-khoan-mql5-va-tai-khoan-nhan-signal-mt5",
+  "doi-chieu-ma-nguon-va-ma-nhan-khi-sao-chep-signal-mt5",
+  "su-khac-nhau-giua-mt4-va-mt5"
+ ],
+ "html": "<p>Bắt đầu bằng một symbol và một timeframe. Trong lượt đầu, mở Market Watch, xem Bid/Ask, ghi đơn vị point và chụp một nến đã đóng cùng thời gian máy chủ.</p>\n<h2 id=\"setup\">Chuẩn bị</h2><p>Ở lượt tiếp, mở hộp thoại lệnh trên demo rồi rà volume và mức bảo vệ hợp lệ. Thực hành một thao tác duy nhất, ghi trị số trước/sau và đọc History để biết order, deal và vị thế đã thay đổi ra sao.</p>\n<h2 id=\"verify\">Thao tác và xác nhận</h2><p>Tổng kết bằng việc xuất báo cáo của buổi demo và chọn một lỗi hoặc một bước dễ nhầm để luyện lại. Chuyển sang bài về chỉ báo hoặc EA khi đã đọc được log cơ bản.</p>\n<h2 id=\"example\">Tình huống thực hành</h2><p>Một buổi tài liệu tốt có ảnh chart, ticket mẫu và ghi chú lý do trạng thái thay đổi. Số lãi lỗ mô phỏng trong một lần tập không phải mục tiêu của lộ trình.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help\">MetaTrader 5 Help</a></li><li><a href=\"/vi/su-khac-nhau-giua-mt4-va-mt5\">Sự Khác Nhau Giữa MT4 Và MT5: Trader Nên Chọn Nền Tảng Nào?</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

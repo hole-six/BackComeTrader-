@@ -1,0 +1,62 @@
+{
+ "slug": "dung-mot-ban-mac-dinh-va-mot-ban-da-chinh-de-thu-chi-bao-mt5",
+ "lang": "vi",
+ "url": "/vi/dung-mot-ban-mac-dinh-va-mot-ban-da-chinh-de-thu-chi-bao-mt5",
+ "title": "Dùng một bản mặc định và một bản đã chỉnh để thử chỉ báo MT5",
+ "seoTitle": "Dùng một bản mặc định và một bản đã chỉnh để thử chỉ báo MT5",
+ "description": "Để biết tham số nào thực sự đổi đầu ra, chạy bản mặc định và bản đã chỉnh trên hai chart có cùng dữ liệu. So sánh này hữu ích khi bạn mới nhận một bộ…",
+ "excerpt": "Để biết tham số nào thực sự đổi đầu ra, chạy bản mặc định và bản đã chỉnh trên hai chart có cùng dữ liệu. So sánh này hữu ích khi bạn mới nhận một bộ thông số hoặc khi các mục Inputs được đặt tên khó hiểu.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "tools",
+ "seriesOrder": 230,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Đọc cùng vài nến đã đóng, trong đó có một nến gần điểm thay đổi trạng thái của chỉ báo. Với đường có tên trong Data Window, ghi giá trị. Nếu chỉ báo…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách kiểm chứng",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thử nghiệm",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "ontick-trong-mql5-co-chay-mot-lan-cho-moi-tick-khong",
+  "lap-lich-ontimer-cho-ea-mt5-va-kiem-tra-lan-chay-bi-bo-qua",
+  "tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai"
+ ],
+ "html": "<p>Để biết tham số nào thực sự đổi đầu ra, chạy bản mặc định và bản đã chỉnh trên hai chart có cùng dữ liệu. So sánh này hữu ích khi bạn mới nhận một bộ thông số hoặc khi các mục Inputs được đặt tên khó hiểu.</p>\n<h2 id=\"setup\">Thiết lập</h2><p>Mở hai chart cùng mã, khung và nguồn giá. Gắn cùng phiên bản chỉ báo vào cả hai. Trên chart đối chứng, giữ mặc định hoặc nạp lại mặc định nếu phiên bản hỗ trợ. Trên chart thử, chỉ thay đúng một trường rồi ghi giá trị trước và sau vào nhật ký.</p>\n<h2 id=\"verify\">Cách kiểm chứng</h2><p>Đọc cùng vài nến đã đóng, trong đó có một nến gần điểm thay đổi trạng thái của chỉ báo. Với đường có tên trong Data Window, ghi giá trị. Nếu chỉ báo tạo vùng hoặc biểu tượng, ghi tên hoặc tọa độ đối tượng cần đối chiếu và chụp chart.</p>\n<h2 id=\"example\">Tình huống thử nghiệm</h2><p>Nếu đổi chu kỳ từ 14 thành 20 đồng thời với đổi nguồn Close thành Typical Price, kết quả trộn hai tác động. Hoàn tác một trường rồi lặp lại để biết trường nào tạo sai lệch.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/charts_analysis/indicators\">MetaTrader 5 Help</a></li><li><a href=\"/vi/chi-bao\">Thư viện chỉ báo BackComTrader</a></li><li><a href=\"/vi/tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai\">Tìm đúng Data Folder của MT5 khi máy có nhiều bản cài</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

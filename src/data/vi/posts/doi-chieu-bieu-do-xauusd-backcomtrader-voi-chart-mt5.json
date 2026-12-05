@@ -1,0 +1,62 @@
+{
+ "slug": "doi-chieu-bieu-do-xauusd-backcomtrader-voi-chart-mt5",
+ "lang": "vi",
+ "url": "/vi/doi-chieu-bieu-do-xauusd-backcomtrader-voi-chart-mt5",
+ "title": "Đối chiếu biểu đồ XAUUSD BackComTrader với chart MT5",
+ "seoTitle": "Đối chiếu biểu đồ XAUUSD BackComTrader với chart MT5",
+ "description": "Chọn cùng phiên và khung thời gian trên hai giao diện, sau đó ghi rõ mã vàng ở mỗi nơi. XAUUSD trên nguồn tham chiếu có thể khác hậu tố hoặc hợp đồng…",
+ "excerpt": "Chọn cùng phiên và khung thời gian trên hai giao diện, sau đó ghi rõ mã vàng ở mỗi nơi. XAUUSD trên nguồn tham chiếu có thể khác hậu tố hoặc hợp đồng trên tài khoản sàn.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Phân Tích Kỹ Thuật"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "charts",
+ "seriesOrder": 149,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Dùng biểu đồ để tham chiếu xu hướng và ghi chú. Khi đối chiếu một lệnh thật, lấy giá Bid/Ask hoặc giá khớp từ đúng tài khoản MT5, vì biểu đồ tham chiếu…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập trên biểu đồ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách đọc và kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống trên chart",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "doi-chieu-sha-256-tep-chi-bao-mt5-tai-tu-backcomtrader-tren-windows",
+  "dung-profile-mt4-de-doi-bo-bieu-do-theo-phien",
+  "cach-doc-ohlc-va-chi-bao-bang-data-window-mt5"
+ ],
+ "html": "<p>Chọn cùng phiên và khung thời gian trên hai giao diện, sau đó ghi rõ mã vàng ở mỗi nơi. XAUUSD trên nguồn tham chiếu có thể khác hậu tố hoặc hợp đồng trên tài khoản sàn.</p>\n<h2 id=\"setup\">Thiết lập trên biểu đồ</h2><p>Bắt đầu bằng giờ mở và đóng của một nến đã hoàn tất. Quy đổi hai timestamp về UTC, rồi so Open, High, Low và Close. Tách chênh múi giờ khỏi chênh nguồn báo giá trước khi đánh giá giá.</p>\n<h2 id=\"verify\">Cách đọc và kiểm tra</h2><p>Dùng biểu đồ để tham chiếu xu hướng và ghi chú. Khi đối chiếu một lệnh thật, lấy giá Bid/Ask hoặc giá khớp từ đúng tài khoản MT5, vì biểu đồ tham chiếu có thể dùng nguồn hoặc quy ước khác.</p>\n<h2 id=\"example\">Tình huống trên chart</h2><p>Ví dụ chọn nến H1 mở 08:00 UTC. Nếu nền tảng A cho 08:00 và nền tảng B cho 10:00 theo UTC+2, hai mốc cùng thời điểm. Sau đó mới xem sai khác cụ thể trong giá.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/charts_analysis/charts\">MetaTrader 5 Help</a></li><li><a href=\"/vi/tools/chart\">Biểu đồ giao dịch BackComTrader</a></li><li><a href=\"/vi/cach-doc-ohlc-va-chi-bao-bang-data-window-mt5\">Cách đọc OHLC và chỉ báo bằng Data Window MT5</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

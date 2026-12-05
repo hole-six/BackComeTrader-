@@ -1,0 +1,62 @@
+{
+ "slug": "vi-sao-lenh-sell-mt4-dong-sl-du-nen-bid-chua-cham",
+ "lang": "vi",
+ "url": "/vi/vi-sao-lenh-sell-mt4-dong-sl-du-nen-bid-chua-cham",
+ "title": "Vì sao lệnh Sell MT4 đóng SL dù nến Bid chưa chạm?",
+ "seoTitle": "Vì sao lệnh Sell MT4 đóng SL dù nến Bid chưa chạm?",
+ "description": "Trong MT4, biểu đồ lịch sử thông thường dựa trên giá Bid. Tuy nhiên, việc đóng một vị thế Sell dùng giá Ask. Biểu đồ Bid chưa chạm đường ngang có thể…",
+ "excerpt": "Trong MT4, biểu đồ lịch sử thông thường dựa trên giá Bid. Tuy nhiên, việc đóng một vị thế Sell dùng giá Ask. Biểu đồ Bid chưa chạm đường ngang có thể đi kèm báo giá Ask đã tới mức Stop Loss mà vị thế dùng.",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức Cơ Bản",
+ "categories": [
+  "kien-thuc",
+  "forex"
+ ],
+ "tags": [
+  "MT4",
+  "MetaTrader",
+  "Kiến Thức Cơ Bản"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "orders",
+ "seriesOrder": 255,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Sau khi vị thế đóng, lấy giá đóng cùng ticket trong Account History. So chú thích thoát lệnh và mức SL đã đặt. Đừng dùng khoảng cách giá mở với SL thay…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Dữ liệu trước thao tác",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Kiểm tra phản hồi",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống trên demo",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "vi-sao-dong-nhom-lenh-mt5-van-con-vi-the",
+  "cach-doc-giao-dich-close-by-tren-mt5",
+  "order-deal-va-position-tren-mt5-khac-nhau-the-nao"
+ ],
+ "html": "<p>Trong MT4, biểu đồ lịch sử thông thường dựa trên giá Bid. Tuy nhiên, việc đóng một vị thế Sell dùng giá Ask. Biểu đồ Bid chưa chạm đường ngang có thể đi kèm báo giá Ask đã tới mức Stop Loss mà vị thế dùng.</p>\n<h2 id=\"setup\">Dữ liệu trước thao tác</h2><p>Mở đúng symbol và bật đường Ask trong cài đặt chart khi muốn quan sát cả hai phía báo giá. Nhớ rằng đường đang thấy theo giá mới nhất, không tự khôi phục báo giá Ask tại thời điểm cũ. Khi diễn tập trên demo, ghi Bid, Ask và giờ server trước thời điểm cần tra.</p>\n<h2 id=\"verify\">Kiểm tra phản hồi</h2><p>Sau khi vị thế đóng, lấy giá đóng cùng ticket trong Account History. So chú thích thoát lệnh và mức SL đã đặt. Đừng dùng khoảng cách giá mở với SL thay cho spread tại mốc kích hoạt. Nếu thiếu báo giá lịch sử được xác thực, ghi rõ khoảng trống dữ liệu.</p>\n<h2 id=\"example\">Tình huống trên demo</h2><p>Ví dụ trên demo, SL vị thế Sell là 1,08500, Bid lúc quan sát là 1,08491 và Ask là 1,08503. Hai phía khác nhau, nên việc nhìn nến Bid riêng không bác bỏ khả năng Ask đã qua ngưỡng.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader4.com/en/trading-platform/help/positions/positions_control/positions_close\">MetaTrader 4 Help</a></li><li><a href=\"/vi/order-deal-va-position-tren-mt5-khac-nhau-the-nao\">Order, Deal và Position trên MT5 khác nhau thế nào?</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

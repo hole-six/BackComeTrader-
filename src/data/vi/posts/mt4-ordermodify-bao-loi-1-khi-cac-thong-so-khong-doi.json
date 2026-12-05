@@ -1,0 +1,62 @@
+{
+ "slug": "mt4-ordermodify-bao-loi-1-khi-cac-thong-so-khong-doi",
+ "lang": "vi",
+ "url": "/vi/mt4-ordermodify-bao-loi-1-khi-cac-thong-so-khong-doi",
+ "title": "MT4 OrderModify báo lỗi 1 khi các thông số không đổi",
+ "seoTitle": "MT4 OrderModify báo lỗi 1 khi các thông số không đổi",
+ "description": "OrderModify trên MT4 có thể báo ERR_NO_RESULT nếu các tham số gửi lại không thay đổi. Khi gặp lỗi 1 từ một thao tác sửa lệnh, cần so dữ liệu hiện tại…",
+ "excerpt": "OrderModify trên MT4 có thể báo ERR_NO_RESULT nếu các tham số gửi lại không thay đổi. Khi gặp lỗi 1 từ một thao tác sửa lệnh, cần so dữ liệu hiện tại của đúng ticket với yêu cầu đã chuẩn hóa, thay vì coi lỗi là sự cố kết nối.",
+ "category": "huong-dan",
+ "categoryName": "Hướng Dẫn Sàn",
+ "categories": [
+  "huong-dan",
+  "forex"
+ ],
+ "tags": [
+  "MT4",
+  "MetaTrader",
+  "Hướng Dẫn Sàn"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "errors",
+ "seriesOrder": 263,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Nếu mục tiêu là cập nhật theo ngưỡng, rà điều kiện có thực sự tạo thay đổi hay chỉ tạo số chênh lệch quá nhỏ sau làm tròn. Kiểm tra trên demo với một…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Xác định phạm vi lỗi",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách kiểm tra lại",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống chẩn đoán",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "soan-noi-dung-canh-bao-mt5-ma-khong-lo-thong-tin-tai-khoan",
+  "mt5-bao-fifo-close-tim-vi-the-mo-truoc",
+  "mt5-khong-ket-noi-duoc-no-connection-invalid-account"
+ ],
+ "html": "<p>OrderModify trên MT4 có thể báo ERR_NO_RESULT nếu các tham số gửi lại không thay đổi. Khi gặp lỗi 1 từ một thao tác sửa lệnh, cần so dữ liệu hiện tại của đúng ticket với yêu cầu đã chuẩn hóa, thay vì coi lỗi là sự cố kết nối.</p>\n<h2 id=\"setup\">Xác định phạm vi lỗi</h2><p>Mở tab Trade và ghi giá, Stop Loss, Take Profit cùng thời hạn của lệnh. Trong thử nghiệm EA, ghi các giá trị muốn gửi sau khi đã làm tròn theo độ chính xác của mã. Dùng cùng dữ liệu từ thời điểm trước thao tác để so hai bên.</p>\n<h2 id=\"verify\">Cách kiểm tra lại</h2><p>Nếu mục tiêu là cập nhật theo ngưỡng, rà điều kiện có thực sự tạo thay đổi hay chỉ tạo số chênh lệch quá nhỏ sau làm tròn. Kiểm tra trên demo với một trường thay đổi rõ và quan sát Journal. Không lặp yêu cầu nếu không có thay đổi cần thiết.</p>\n<h2 id=\"example\">Tình huống chẩn đoán</h2><p>Ví dụ demo đã có TP 1,09000 và EA tính lại đúng 1,09000. Ghi lỗi không đổi trong báo cáo kiểm thử khác với kết luận rằng TP không lưu hoặc terminal đã mất mạng.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://docs.mql4.com/trading/ordermodify\">Tài liệu chính thức MQL4</a></li><li><a href=\"/vi/mt5-khong-ket-noi-duoc-no-connection-invalid-account\">MT5 Không Kết Nối Được Với Sàn: Lỗi No Connection, Invalid Account Và 6 Bước Kiểm Tra</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

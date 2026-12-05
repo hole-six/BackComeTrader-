@@ -1,0 +1,62 @@
+{
+ "slug": "doc-dung-don-vi-gia-vang-xauusd-tren-mt5-va-cong-cu-gia-vang",
+ "lang": "vi",
+ "url": "/vi/doc-dung-don-vi-gia-vang-xauusd-tren-mt5-va-cong-cu-gia-vang",
+ "title": "Đọc đúng đơn vị giá vàng XAUUSD trên MT5 và công cụ giá vàng",
+ "seoTitle": "Đọc đúng đơn vị giá vàng XAUUSD trên MT5 và công cụ giá vàng",
+ "description": "Ghi đơn vị mỗi nguồn đang dùng trước khi đặt hai con số cạnh nhau. XAUUSD thường tham chiếu giá theo USD trên đơn vị ounce troy, còn bảng giá vàng nội…",
+ "excerpt": "Ghi đơn vị mỗi nguồn đang dùng trước khi đặt hai con số cạnh nhau. XAUUSD thường tham chiếu giá theo USD trên đơn vị ounce troy, còn bảng giá vàng nội địa có thể dùng VND theo lượng, chỉ hoặc đơn vị khác.",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức Cơ Bản",
+ "categories": [
+  "kien-thuc",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Kiến Thức Cơ Bản"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "basics",
+ "seriesOrder": 293,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Chỉ quy đổi ở cùng thời điểm, cùng chiều giá và với tỷ giá được ghi lại. Những nguồn thuộc sản phẩm khác nhau còn có thể chênh do điều kiện thị trường…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thông số cần đọc",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ với dữ liệu giả định",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "doc-tung-muc-gia-trong-depth-of-market-cua-mt5",
+  "tim-hop-dong-dao-han-trong-market-watch-mt5",
+  "doc-bang-specification-cua-mot-ma-tren-mt5"
+ ],
+ "html": "<p>Ghi đơn vị mỗi nguồn đang dùng trước khi đặt hai con số cạnh nhau. XAUUSD thường tham chiếu giá theo USD trên đơn vị ounce troy, còn bảng giá vàng nội địa có thể dùng VND theo lượng, chỉ hoặc đơn vị khác.</p>\n<h2 id=\"setup\">Thông số cần đọc</h2><p>Mở Specification để xác nhận hợp đồng giao dịch và phân biệt giá tham chiếu với số tiền lời lỗ theo lot. Với dữ liệu trong nước, xác định giá mua vào hay bán ra và thương hiệu được niêm yết.</p>\n<h2 id=\"verify\">Cách đối chiếu</h2><p>Chỉ quy đổi ở cùng thời điểm, cùng chiều giá và với tỷ giá được ghi lại. Những nguồn thuộc sản phẩm khác nhau còn có thể chênh do điều kiện thị trường hoặc phương pháp niêm yết.</p>\n<h2 id=\"example\">Ví dụ với dữ liệu giả định</h2><p>Một giá XAUUSD 2.000 và một giá vàng nội địa theo VND/lượng không so trực tiếp được. Đổi tiền và đơn vị trước, rồi mô tả phần chênh còn lại theo bối cảnh.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/market_watch\">MetaTrader 5 Help</a></li><li><a href=\"/vi/doc-bang-specification-cua-mot-ma-tren-mt5\">Đọc bảng Specification của một mã trên MT5</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

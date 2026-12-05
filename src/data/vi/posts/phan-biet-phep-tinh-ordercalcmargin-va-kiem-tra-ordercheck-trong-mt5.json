@@ -1,0 +1,62 @@
+{
+ "slug": "phan-biet-phep-tinh-ordercalcmargin-va-kiem-tra-ordercheck-trong-mt5",
+ "lang": "vi",
+ "url": "/vi/phan-biet-phep-tinh-ordercalcmargin-va-kiem-tra-ordercheck-trong-mt5",
+ "title": "Phân biệt phép tính OrderCalcMargin và kiểm tra OrderCheck trong MT5",
+ "seoTitle": "Phân biệt phép tính OrderCalcMargin và kiểm tra OrderCheck trong MT5",
+ "description": "OrderCalcMargin tính ký quỹ cho một yêu cầu giả định theo thông số lệnh, mã, giá, khối lượng và bối cảnh tài khoản. Tài liệu nêu phép tính không tính…",
+ "excerpt": "OrderCalcMargin tính ký quỹ cho một yêu cầu giả định theo thông số lệnh, mã, giá, khối lượng và bối cảnh tài khoản. Tài liệu nêu phép tính không tính tới các lệnh chờ hoặc vị thế đang mở. Vì vậy số dự kiến dùng để đọc một kịch bản riêng lẻ, chưa thể tự kết luận tài khoản sẽ chấp nhận yêu cầu.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "tools",
+ "seriesOrder": 296,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Khi hai số khác nhau, kiểm tra chế độ tài khoản, vị thế cùng symbol và quy tắc ký quỹ của sàn. Lưu tên máy chủ, thời điểm, thông số hợp đồng và mã trả…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách kiểm chứng",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thử nghiệm",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "ontick-trong-mql5-co-chay-mot-lan-cho-moi-tick-khong",
+  "lap-lich-ontimer-cho-ea-mt5-va-kiem-tra-lan-chay-bi-bo-qua",
+  "tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai"
+ ],
+ "html": "<p>OrderCalcMargin tính ký quỹ cho một yêu cầu giả định theo thông số lệnh, mã, giá, khối lượng và bối cảnh tài khoản. Tài liệu nêu phép tính không tính tới các lệnh chờ hoặc vị thế đang mở. Vì vậy số dự kiến dùng để đọc một kịch bản riêng lẻ, chưa thể tự kết luận tài khoản sẽ chấp nhận yêu cầu.</p>\n<h2 id=\"setup\">Thiết lập</h2><p>Ghi số ký quỹ ước tính và currency. Tiếp theo, dựng yêu cầu mô phỏng đầy đủ và chạy OrderCheck để xem phản hồi preflight, chẳng hạn free margin dự kiến trong bối cảnh hiện có. Cả hai bước có thể dùng mà không gửi lệnh.</p>\n<h2 id=\"verify\">Cách kiểm chứng</h2><p>Khi hai số khác nhau, kiểm tra chế độ tài khoản, vị thế cùng symbol và quy tắc ký quỹ của sàn. Lưu tên máy chủ, thời điểm, thông số hợp đồng và mã trả về của precheck để có căn cứ giải thích.</p>\n<h2 id=\"example\">Tình huống thử nghiệm</h2><p>Trên demo netting, so một yêu cầu Buy khi chưa có vị thế với một yêu cầu cùng loại khi tài khoản đã có Sell trên mã đó. Quan sát cách phép tính riêng lẻ khác với kiểm tra yêu cầu trên trạng thái hiện hữu.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.mql5.com/en/docs/trading/ordercalcmargin\">Tài liệu chính thức MQL5</a></li><li><a href=\"/vi/tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai\">Tìm đúng Data Folder của MT5 khi máy có nhiều bản cài</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

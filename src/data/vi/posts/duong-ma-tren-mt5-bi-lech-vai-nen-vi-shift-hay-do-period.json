@@ -1,0 +1,62 @@
+{
+ "slug": "duong-ma-tren-mt5-bi-lech-vai-nen-vi-shift-hay-do-period",
+ "lang": "vi",
+ "url": "/vi/duong-ma-tren-mt5-bi-lech-vai-nen-vi-shift-hay-do-period",
+ "title": "Đường MA trên MT5 bị lệch vài nến vì Shift hay do Period?",
+ "seoTitle": "Đường MA trên MT5 bị lệch vài nến vì Shift hay do Period?",
+ "description": "Period quy định số nến được dùng để làm mượt, còn Shift di chuyển vị trí hiển thị đường MA theo số nến. Khi hai đường cùng dáng nhưng lệch ngang, hãy…",
+ "excerpt": "Period quy định số nến được dùng để làm mượt, còn Shift di chuyển vị trí hiển thị đường MA theo số nến. Khi hai đường cùng dáng nhưng lệch ngang, hãy kiểm tra Shift trước khi kết luận hai nền tảng tính trung bình khác nhau.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Phân Tích Kỹ Thuật"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "charts",
+ "seriesOrder": 270,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Kiểm bằng giá trị trên nến đã đóng và đối chiếu theo số nến, kể cả khi có đoạn qua cuối tuần. Sau đó đặt Shift về 0 để so giữa các nguồn. Nếu vẫn lệch…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập trên biểu đồ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách đọc và kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống trên chart",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "cach-doc-atr-tren-mt5-theo-gia-point-va-pip",
+  "so-bollinger-bands-va-envelopes-tren-cung-bieu-do-mt5",
+  "cach-doc-ohlc-va-chi-bao-bang-data-window-mt5"
+ ],
+ "html": "<p>Period quy định số nến được dùng để làm mượt, còn Shift di chuyển vị trí hiển thị đường MA theo số nến. Khi hai đường cùng dáng nhưng lệch ngang, hãy kiểm tra Shift trước khi kết luận hai nền tảng tính trung bình khác nhau.</p>\n<h2 id=\"setup\">Thiết lập trên biểu đồ</h2><p>Gắn hai đường Moving Average trên cùng chart, cùng Period, Method và Apply to. Để Shift bằng 0 ở bản đầu và dùng 3 ở bản thứ hai. Đánh dấu một đoạn đường có điểm đổi hướng rõ rồi so vị trí trước và sau khi thay đổi.</p>\n<h2 id=\"verify\">Cách đọc và kiểm tra</h2><p>Kiểm bằng giá trị trên nến đã đóng và đối chiếu theo số nến, kể cả khi có đoạn qua cuối tuần. Sau đó đặt Shift về 0 để so giữa các nguồn. Nếu vẫn lệch số, kiểm tra tiếp phương pháp tính, lịch sử được nạp và cách mỗi nguồn chia phiên.</p>\n<h2 id=\"example\">Tình huống trên chart</h2><p>Khi đường bị dịch 3 cây H1, hãy đối chiếu 3 nến giao dịch kế tiếp trên chart thay vì mặc định cộng đúng ba giờ đồng hồ trong mọi trường hợp.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/indicators/trend_indicators/ma\">MetaTrader 5 Help</a></li><li><a href=\"/vi/cach-doc-ohlc-va-chi-bao-bang-data-window-mt5\">Cách đọc OHLC và chỉ báo bằng Data Window MT5</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

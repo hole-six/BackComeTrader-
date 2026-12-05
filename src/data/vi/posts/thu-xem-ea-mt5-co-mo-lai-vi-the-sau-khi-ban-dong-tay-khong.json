@@ -1,0 +1,62 @@
+{
+ "slug": "thu-xem-ea-mt5-co-mo-lai-vi-the-sau-khi-ban-dong-tay-khong",
+ "lang": "vi",
+ "url": "/vi/thu-xem-ea-mt5-co-mo-lai-vi-the-sau-khi-ban-dong-tay-khong",
+ "title": "Thử xem EA MT5 có mở lại vị thế sau khi bạn đóng tay không",
+ "seoTitle": "Thử xem EA MT5 có mở lại vị thế sau khi bạn đóng tay không",
+ "description": "Một EA có thể coi đóng tay là kết thúc phiên, hoặc xem tài khoản đã trống rồi mở lại nếu tín hiệu cũ còn hiệu lực. Để tránh bất ngờ, tạo bài thử riêng…",
+ "excerpt": "Một EA có thể coi đóng tay là kết thúc phiên, hoặc xem tài khoản đã trống rồi mở lại nếu tín hiệu cũ còn hiệu lực. Để tránh bất ngờ, tạo bài thử riêng trên tài khoản demo và ghi cách chương trình nhận biết một lệnh đóng từ giao diện.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "testing",
+ "seriesOrder": 240,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Lặp lại sau khi thay đổi tham số hoặc nến vừa chuyển. Hỏi nhà phát triển cách dừng hoặc tạm ngưng chiến lược mà không tạo một lượt vào mới, và phân…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Chuẩn bị lượt thử",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Đọc kết quả",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ kiểm thử",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "xem-ly-do-dong-vi-the-mt5-sl-tp-stop-out-hay-thao-tac-tay",
+  "chuan-bi-csv-nen-m1-de-nhap-custom-symbol-mt5",
+  "backtest-la-gi-backtest-ea-mt5"
+ ],
+ "html": "<p>Một EA có thể coi đóng tay là kết thúc phiên, hoặc xem tài khoản đã trống rồi mở lại nếu tín hiệu cũ còn hiệu lực. Để tránh bất ngờ, tạo bài thử riêng trên tài khoản demo và ghi cách chương trình nhận biết một lệnh đóng từ giao diện.</p>\n<h2 id=\"setup\">Chuẩn bị lượt thử</h2><p>Ghi mã, ticket vị thế và định danh EA. Chọn một tình huống khi tín hiệu vẫn còn hiệu lực, đóng vị thế trên demo rồi quan sát OnTradeTransaction hoặc Experts trong các tick tiếp theo. Đọc Trade và History để biết có yêu cầu mới hay chỉ còn thông báo cũ.</p>\n<h2 id=\"verify\">Đọc kết quả</h2><p>Lặp lại sau khi thay đổi tham số hoặc nến vừa chuyển. Hỏi nhà phát triển cách dừng hoặc tạm ngưng chiến lược mà không tạo một lượt vào mới, và phân biệt việc đóng vị thế với việc tắt nguồn gửi lệnh tự động.</p>\n<h2 id=\"example\">Ví dụ kiểm thử</h2><p>Giả sử vị thế số 101 đã đóng lúc 10:02 nhưng lại có deal mở lúc 10:02:03. Ghép deal mới với ticket và log EA để kiểm tra quy tắc vào lại thay vì cho rằng lệnh vừa đóng chưa thành công.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.mql5.com/en/docs/event_handlers/ontradetransaction\">Tài liệu chính thức MQL5</a></li><li><a href=\"/vi/backtest-la-gi-backtest-ea-mt5\">Backtest Là Gì? Cách Backtest Chiến Lược Và EA Trên MT5 Strategy Tester</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

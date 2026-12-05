@@ -1,0 +1,62 @@
+{
+ "slug": "kiem-tra-nen-h1-tao-tu-du-lieu-m1-trong-custom-symbol-mt5",
+ "lang": "vi",
+ "url": "/vi/kiem-tra-nen-h1-tao-tu-du-lieu-m1-trong-custom-symbol-mt5",
+ "title": "Kiểm tra nến H1 tạo từ dữ liệu M1 trong Custom Symbol MT5",
+ "seoTitle": "Kiểm tra nến H1 tạo từ dữ liệu M1 trong Custom Symbol MT5",
+ "description": "Chọn một giờ có phiên mở và lấy đủ dữ liệu phút trong vùng đó. Tính Open từ phút đầu, Close từ phút cuối, High là cực đại và Low là cực tiểu theo cùng…",
+ "excerpt": "Chọn một giờ có phiên mở và lấy đủ dữ liệu phút trong vùng đó. Tính Open từ phút đầu, Close từ phút cuối, High là cực đại và Low là cực tiểu theo cùng biên thời gian.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "testing",
+ "seriesOrder": 269,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Nếu kết quả lệch, so quy tắc chia giờ, dòng khuyết, thứ tự và file đã nhập. Khi dữ liệu chỉ có nến H1, đừng kỳ vọng có đủ M1 để test hành vi từng phút.",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Chuẩn bị lượt thử",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Đọc kết quả",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ kiểm thử",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "chuan-bi-csv-nen-m1-de-nhap-custom-symbol-mt5",
+  "tao-ma-kiem-tra-va-nhap-du-lieu-nen-m1-tu-csv-vao-mt5",
+  "backtest-la-gi-backtest-ea-mt5"
+ ],
+ "html": "<p>Chọn một giờ có phiên mở và lấy đủ dữ liệu phút trong vùng đó. Tính Open từ phút đầu, Close từ phút cuối, High là cực đại và Low là cực tiểu theo cùng biên thời gian.</p>\n<h2 id=\"setup\">Chuẩn bị lượt thử</h2><p>Dùng Data Window đọc nến H1 đã đóng trong MT5 và so bốn giá với bảng phút. Kiểm tra thời gian căn theo giờ của symbol, nhất là khi dữ liệu nguồn mới được dịch múi giờ.</p>\n<h2 id=\"verify\">Đọc kết quả</h2><p>Nếu kết quả lệch, so quy tắc chia giờ, dòng khuyết, thứ tự và file đã nhập. Khi dữ liệu chỉ có nến H1, đừng kỳ vọng có đủ M1 để test hành vi từng phút.</p>\n<h2 id=\"example\">Ví dụ kiểm thử</h2><p>Ví dụ nến 10:00 H1 so theo dải phút 10:00 đến trước 11:00, không tính bản ghi mở 11:00. Một lỗi chọn cả hai đầu có thể thay đổi High/Low.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading_advanced/custom_instruments\">MetaTrader 5 Help</a></li><li><a href=\"/vi/backtest-la-gi-backtest-ea-mt5\">Backtest Là Gì? Cách Backtest Chiến Lược Và EA Trên MT5 Strategy Tester</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

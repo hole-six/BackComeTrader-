@@ -1,0 +1,62 @@
+{
+ "slug": "sua-du-lieu-thoi-han-khi-mt5-bao-invalid-expiration-10022",
+ "lang": "vi",
+ "url": "/vi/sua-du-lieu-thoi-han-khi-mt5-bao-invalid-expiration-10022",
+ "title": "Sửa dữ liệu thời hạn khi MT5 báo Invalid Expiration 10022",
+ "seoTitle": "Sửa dữ liệu thời hạn khi MT5 báo Invalid Expiration 10022",
+ "description": "MT5 trả Invalid Expiration khi thời hạn trong yêu cầu không hợp lệ. Cùng loại lệnh nhưng hai symbol hoặc hai tài khoản có thể hỗ trợ tập chế độ thời…",
+ "excerpt": "MT5 trả Invalid Expiration khi thời hạn trong yêu cầu không hợp lệ. Cùng loại lệnh nhưng hai symbol hoặc hai tài khoản có thể hỗ trợ tập chế độ thời hạn khác nhau. Bắt đầu từ chính mã trong thông báo lỗi thay vì sao chép thiết lập của mã khác.",
+ "category": "huong-dan",
+ "categoryName": "Hướng Dẫn Sàn",
+ "categories": [
+  "huong-dan",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Hướng Dẫn Sàn"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "errors",
+ "seriesOrder": 227,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Thử lại trên demo bằng một chế độ được mã hỗ trợ và mốc còn hiệu lực. Nếu chuẩn bị thời điểm từ bảng tính, kiểm tra cả việc chuyển múi giờ và ngày…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Xác định phạm vi lỗi",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách kiểm tra lại",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống chẩn đoán",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "mt5-bao-fifo-close-tim-vi-the-mo-truoc",
+  "mt5-bao-timeout-10012-kiem-tra-truoc-khi-gui-lai",
+  "mt5-khong-ket-noi-duoc-no-connection-invalid-account"
+ ],
+ "html": "<p>MT5 trả Invalid Expiration khi thời hạn trong yêu cầu không hợp lệ. Cùng loại lệnh nhưng hai symbol hoặc hai tài khoản có thể hỗ trợ tập chế độ thời hạn khác nhau. Bắt đầu từ chính mã trong thông báo lỗi thay vì sao chép thiết lập của mã khác.</p>\n<h2 id=\"setup\">Xác định phạm vi lỗi</h2><p>Mở Specification và kiểm tra các loại expiry được phép. Đọc mốc giờ máy chủ, phiên tính ngày và ngày dự kiến hết hạn. Với EA, ghi type_time và expiration cùng retcode, đồng thời kiểm tra ngày giờ được tạo có đúng quy ước hay chưa.</p>\n<h2 id=\"verify\">Cách kiểm tra lại</h2><p>Thử lại trên demo bằng một chế độ được mã hỗ trợ và mốc còn hiệu lực. Nếu chuẩn bị thời điểm từ bảng tính, kiểm tra cả việc chuyển múi giờ và ngày nghỉ. Tách lỗi cho phép loại thời hạn với lỗi chọn một thời điểm không còn hợp lệ.</p>\n<h2 id=\"example\">Tình huống chẩn đoán</h2><p>Ví dụ một bộ tham số sao chép từ EURUSD dùng thời điểm cụ thể, còn mã demo mục tiêu chỉ cho các chế độ còn lại. Đổi riêng mode trên demo và đọc phản hồi giúp khoanh vùng đúng ảnh hưởng của thời hạn.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.mql5.com/en/book/automation/symbols/symbols_expiration\">Tài liệu chính thức MQL5</a></li><li><a href=\"/vi/mt5-khong-ket-noi-duoc-no-connection-invalid-account\">MT5 Không Kết Nối Được Với Sàn: Lỗi No Connection, Invalid Account Và 6 Bước Kiểm Tra</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

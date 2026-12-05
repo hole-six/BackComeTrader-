@@ -1,0 +1,62 @@
+{
+ "slug": "chan-doan-chi-bao-mt4-da-hien-trong-navigator-nhung-gan-len-chart-bi-loi",
+ "lang": "vi",
+ "url": "/vi/chan-doan-chi-bao-mt4-da-hien-trong-navigator-nhung-gan-len-chart-bi-loi",
+ "title": "Chẩn đoán chỉ báo MT4 đã hiện trong Navigator nhưng gắn lên chart bị lỗi",
+ "seoTitle": "Chẩn đoán chỉ báo MT4 đã hiện trong Navigator nhưng gắn lên chart bị lỗi",
+ "description": "Chỉ báo xuất hiện trong Navigator nghĩa là terminal đã thấy tên chương trình. Việc kéo lên chart còn có bước khởi tạo, đọc tham số và lấy dữ liệu. Vấn…",
+ "excerpt": "Chỉ báo xuất hiện trong Navigator nghĩa là terminal đã thấy tên chương trình. Việc kéo lên chart còn có bước khởi tạo, đọc tham số và lấy dữ liệu. Vấn đề ở bước này cần xem log thay vì chỉ lặp lại thao tác tải tệp.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT4",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "tools",
+ "seriesOrder": 222,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Nếu báo thiếu tệp đi kèm, so đường dẫn tài liệu gói tải với thư mục dữ liệu thực tế của MT4. Nếu báo thiếu nến, cuộn chart để nạp lịch sử và thử trên…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách kiểm chứng",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thử nghiệm",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "ontick-trong-mql5-co-chay-mot-lan-cho-moi-tick-khong",
+  "lap-lich-ontimer-cho-ea-mt5-va-kiem-tra-lan-chay-bi-bo-qua",
+  "tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai"
+ ],
+ "html": "<p>Chỉ báo xuất hiện trong Navigator nghĩa là terminal đã thấy tên chương trình. Việc kéo lên chart còn có bước khởi tạo, đọc tham số và lấy dữ liệu. Vấn đề ở bước này cần xem log thay vì chỉ lặp lại thao tác tải tệp.</p>\n<h2 id=\"setup\">Thiết lập</h2><p>Mở một chart demo không có chương trình khác và ghi giờ máy chủ lúc kéo chỉ báo vào. Kiểm tra Terminal → Experts và Journal quanh mốc đó. Đọc tên chỉ báo, mã, khung thời gian và câu thông báo đầy đủ. Giữ nguyên bộ tham số mặc định ở lần thử đầu.</p>\n<h2 id=\"verify\">Cách kiểm chứng</h2><p>Nếu báo thiếu tệp đi kèm, so đường dẫn tài liệu gói tải với thư mục dữ liệu thực tế của MT4. Nếu báo thiếu nến, cuộn chart để nạp lịch sử và thử trên mã được hỗ trợ. Lưu ảnh thông báo và kết quả sau mỗi thay đổi để tránh sửa nhiều yếu tố cùng lúc.</p>\n<h2 id=\"example\">Tình huống thử nghiệm</h2><p>Nếu một chart đã có chỉ báo cùng tên, thử trên chart sạch với một bản duy nhất. Đối chiếu log với giờ kéo để phân biệt bản vừa cài và bản cũ.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader4.com/en/trading-platform/help/overview/terminal\">MetaTrader 4 Help</a></li><li><a href=\"/vi/chi-bao\">Thư viện chỉ báo BackComTrader</a></li><li><a href=\"/vi/tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai\">Tìm đúng Data Folder của MT5 khi máy có nhiều bản cài</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

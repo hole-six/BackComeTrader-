@@ -1,0 +1,62 @@
+{
+ "slug": "gioi-han-duong-ve-mt5-chi-hien-tren-nhung-khung-chon-truoc",
+ "lang": "vi",
+ "url": "/vi/gioi-han-duong-ve-mt5-chi-hien-tren-nhung-khung-chon-truoc",
+ "title": "Giới hạn đường vẽ MT5 chỉ hiện trên những khung chọn trước",
+ "seoTitle": "Giới hạn đường vẽ MT5 chỉ hiện trên những khung chọn trước",
+ "description": "Nếu cùng một chart chứa ghi chú của M15 và H4, bạn có thể dùng Visualization để mỗi đối tượng chỉ xuất hiện khi cần. Cách này hợp với vùng tạm dùng để…",
+ "excerpt": "Nếu cùng một chart chứa ghi chú của M15 và H4, bạn có thể dùng Visualization để mỗi đối tượng chỉ xuất hiện khi cần. Cách này hợp với vùng tạm dùng để xem một khung cụ thể, trong khi các mốc dài hơn vẫn có thể hiện trên mọi khung.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Phân Tích Kỹ Thuật"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "charts",
+ "seriesOrder": 158,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Nếu đường biến mất, đổi về khung đã bật hoặc mở Object List để kiểm tra. Xem cả vị trí thời gian và giá nếu đối tượng vẫn ở ngoài vùng nhìn. Ghi quy…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập trên biểu đồ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách đọc và kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống trên chart",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "cach-doc-atr-tren-mt5-theo-gia-point-va-pip",
+  "so-bollinger-bands-va-envelopes-tren-cung-bieu-do-mt5",
+  "cach-doc-ohlc-va-chi-bao-bang-data-window-mt5"
+ ],
+ "html": "<p>Nếu cùng một chart chứa ghi chú của M15 và H4, bạn có thể dùng Visualization để mỗi đối tượng chỉ xuất hiện khi cần. Cách này hợp với vùng tạm dùng để xem một khung cụ thể, trong khi các mốc dài hơn vẫn có thể hiện trên mọi khung.</p>\n<h2 id=\"setup\">Thiết lập trên biểu đồ</h2><p>Mở Properties của đối tượng từ chart hoặc Object List. Trong Visualization, bỏ All timeframes rồi chọn từng khung cần hiển thị. Đặt tên rõ như vùng phiên M15 và đường tham chiếu H4. Đổi khung trên chính chart đó để kiểm tra, thay vì mở một cửa sổ chart mới.</p>\n<h2 id=\"verify\">Cách đọc và kiểm tra</h2><p>Nếu đường biến mất, đổi về khung đã bật hoặc mở Object List để kiểm tra. Xem cả vị trí thời gian và giá nếu đối tượng vẫn ở ngoài vùng nhìn. Ghi quy tắc hiển thị trong template để người nhận biết khi thử trên chart khác.</p>\n<h2 id=\"example\">Tình huống trên chart</h2><p>Ví dụ một hình hộp chạy phiên chỉ bật M5 và M15, còn đường giá tham chiếu bật mọi khung. Khi sang H4, hộp ẩn và đường tham chiếu vẫn xuất hiện.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/charts_analysis/objects\">MetaTrader 5 Help</a></li><li><a href=\"/vi/cach-doc-ohlc-va-chi-bao-bang-data-window-mt5\">Cách đọc OHLC và chỉ báo bằng Data Window MT5</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

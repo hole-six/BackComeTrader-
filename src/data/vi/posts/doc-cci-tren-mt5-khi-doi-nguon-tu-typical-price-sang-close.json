@@ -1,0 +1,62 @@
+{
+ "slug": "doc-cci-tren-mt5-khi-doi-nguon-tu-typical-price-sang-close",
+ "lang": "vi",
+ "url": "/vi/doc-cci-tren-mt5-khi-doi-nguon-tu-typical-price-sang-close",
+ "title": "Đọc CCI trên MT5 khi đổi nguồn từ Typical Price sang Close",
+ "seoTitle": "Đọc CCI trên MT5 khi đổi nguồn từ Typical Price sang Close",
+ "description": "CCI cho biết giá áp dụng lệch khỏi trung bình của nó bao nhiêu sau khi chuẩn hóa theo độ lệch bình quân. Để so hai cấu hình trên MT5, giữ nguyên nến và…",
+ "excerpt": "CCI cho biết giá áp dụng lệch khỏi trung bình của nó bao nhiêu sau khi chuẩn hóa theo độ lệch bình quân. Để so hai cấu hình trên MT5, giữ nguyên nến và chu kỳ rồi thay nguồn giá. Những nến đóng gần một đầu biên độ thường dễ cho thấy sự khác biệt hơn.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Phân Tích Kỹ Thuật"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "charts",
+ "seriesOrder": 274,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Khi tính tay với Typical, lấy trung bình High, Low và Close cho từng nến rồi tính trung bình cửa sổ và độ lệch tuyệt đối bình quân. Đối chiếu công thức…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập trên biểu đồ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách đọc và kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống trên chart",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "doi-chieu-median-price-typical-price-va-weighted-close-tren-mt5",
+  "cach-doc-atr-tren-mt5-theo-gia-point-va-pip",
+  "cach-doc-ohlc-va-chi-bao-bang-data-window-mt5"
+ ],
+ "html": "<p>CCI cho biết giá áp dụng lệch khỏi trung bình của nó bao nhiêu sau khi chuẩn hóa theo độ lệch bình quân. Để so hai cấu hình trên MT5, giữ nguyên nến và chu kỳ rồi thay nguồn giá. Những nến đóng gần một đầu biên độ thường dễ cho thấy sự khác biệt hơn.</p>\n<h2 id=\"setup\">Thiết lập trên biểu đồ</h2><p>Thêm hai bản Commodity Channel Index trên cùng chart. Đặt Period giống nhau và dùng hai màu dễ phân biệt. Trong Apply to, chọn Typical Price ở bản đầu và Close ở bản còn lại. Đọc cùng một tập nến đã đóng trong Data Window để tránh chuỗi giá tiếp tục đổi theo tick.</p>\n<h2 id=\"verify\">Cách đọc và kiểm tra</h2><p>Khi tính tay với Typical, lấy trung bình High, Low và Close cho từng nến rồi tính trung bình cửa sổ và độ lệch tuyệt đối bình quân. Đối chiếu công thức tài liệu với điều kiện đầu vào của chỉ báo. Nếu số đã làm tròn, đừng kỳ vọng khớp tuyệt đối ở chữ số cuối.</p>\n<h2 id=\"example\">Tình huống trên chart</h2><p>Nếu High 112, Low 100 và Close 101, Typical là khoảng 104,33 còn Close là 101. Số 3,33 là chênh lệch đầu vào một nến, chưa phải chênh lệch hai giá trị CCI.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/indicators/oscillators/cci\">MetaTrader 5 Help</a></li><li><a href=\"/vi/cach-doc-ohlc-va-chi-bao-bang-data-window-mt5\">Cách đọc OHLC và chỉ báo bằng Data Window MT5</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

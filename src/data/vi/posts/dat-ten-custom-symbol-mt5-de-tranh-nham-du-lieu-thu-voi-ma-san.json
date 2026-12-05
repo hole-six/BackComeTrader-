@@ -1,0 +1,62 @@
+{
+ "slug": "dat-ten-custom-symbol-mt5-de-tranh-nham-du-lieu-thu-voi-ma-san",
+ "lang": "vi",
+ "url": "/vi/dat-ten-custom-symbol-mt5-de-tranh-nham-du-lieu-thu-voi-ma-san",
+ "title": "Đặt tên Custom Symbol MT5 để tránh nhầm dữ liệu thử với mã sàn",
+ "seoTitle": "Đặt tên Custom Symbol MT5 để tránh nhầm dữ liệu thử với mã sàn",
+ "description": "Tạo quy ước tên ghi thị trường, nguồn, múi giờ và phiên bản dữ liệu ở nơi dễ tra. Kiểm tra tên chưa trùng mã thật đang dùng và lưu danh sách nguồn bên…",
+ "excerpt": "Tạo quy ước tên ghi thị trường, nguồn, múi giờ và phiên bản dữ liệu ở nơi dễ tra. Kiểm tra tên chưa trùng mã thật đang dùng và lưu danh sách nguồn bên ngoài tệp cấu hình.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "testing",
+ "seriesOrder": 261,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Trước khi chạy Tester, đọc lại tên đầy đủ và ghi nó vào tên báo cáo. Nếu cần mở chart thật cùng lúc, để symbol thử nằm trong nhóm riêng để nhìn rõ…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Chuẩn bị lượt thử",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Đọc kết quả",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ kiểm thử",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "kiem-tra-nen-h1-tao-tu-du-lieu-m1-trong-custom-symbol-mt5",
+  "chuan-bi-csv-nen-m1-de-nhap-custom-symbol-mt5",
+  "backtest-la-gi-backtest-ea-mt5"
+ ],
+ "html": "<p>Tạo quy ước tên ghi thị trường, nguồn, múi giờ và phiên bản dữ liệu ở nơi dễ tra. Kiểm tra tên chưa trùng mã thật đang dùng và lưu danh sách nguồn bên ngoài tệp cấu hình.</p>\n<h2 id=\"setup\">Chuẩn bị lượt thử</h2><p>Khi lấy thông số từ symbol gốc, rà độ chính xác giá, phương thức xây nến và thời gian phiên. Ghi các trường đã sửa để lần sau so kết quả không lẫn với cấu hình của broker.</p>\n<h2 id=\"verify\">Đọc kết quả</h2><p>Trước khi chạy Tester, đọc lại tên đầy đủ và ghi nó vào tên báo cáo. Nếu cần mở chart thật cùng lúc, để symbol thử nằm trong nhóm riêng để nhìn rõ trạng thái.</p>\n<h2 id=\"example\">Ví dụ kiểm thử</h2><p>Ví dụ dùng tên có từ LAB kèm nguồn dữ liệu và phiên bản. Một tên dễ nhận giúp phát hiện khi chọn nhầm bộ CSV thử thay cho mã mà sàn cấp.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading_advanced/custom_instruments\">MetaTrader 5 Help</a></li><li><a href=\"/vi/backtest-la-gi-backtest-ea-mt5\">Backtest Là Gì? Cách Backtest Chiến Lược Và EA Trên MT5 Strategy Tester</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

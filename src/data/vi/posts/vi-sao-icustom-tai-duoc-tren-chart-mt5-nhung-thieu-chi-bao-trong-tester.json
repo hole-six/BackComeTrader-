@@ -1,0 +1,62 @@
+{
+ "slug": "vi-sao-icustom-tai-duoc-tren-chart-mt5-nhung-thieu-chi-bao-trong-tester",
+ "lang": "vi",
+ "url": "/vi/vi-sao-icustom-tai-duoc-tren-chart-mt5-nhung-thieu-chi-bao-trong-tester",
+ "title": "Vì sao iCustom tải được trên chart MT5 nhưng thiếu chỉ báo trong Tester?",
+ "seoTitle": "Vì sao iCustom tải được trên chart MT5 nhưng thiếu chỉ báo trong Tester?",
+ "description": "iCustom trả handle tới chỉ báo tùy chỉnh nếu terminal tìm được đúng chương trình và khởi tạo được bộ tham số. Khi gọi với tên chỉ báo là chuỗi hằng…",
+ "excerpt": "iCustom trả handle tới chỉ báo tùy chỉnh nếu terminal tìm được đúng chương trình và khởi tạo được bộ tham số. Khi gọi với tên chỉ báo là chuỗi hằng, Tester có thể nhận diện phụ thuộc khi chuẩn bị lượt chạy. Nếu tên được dựng lúc chạy, cần khai báo tester_indicator phù hợp để Tester biết cần đóng gói file EX5 nào.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "testing",
+ "seriesOrder": 136,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Nếu nhận INVALID_HANDLE, ghi tên file thực tế, symbol, timeframe và mã lỗi ngay sau iCustom. Sửa lần theo lỗi đầu trong log Tester. Việc chép EX5 vào…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Chuẩn bị lượt thử",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Đọc kết quả",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ kiểm thử",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "duong-chi-bao-mt4-co-tren-chart-nhung-thieu-so-trong-data-window",
+  "chi-bao-ex5-da-tai-nhung-khong-thay-trong-navigator-mt5-xu-ly-sao",
+  "backtest-la-gi-backtest-ea-mt5"
+ ],
+ "html": "<p>iCustom trả handle tới chỉ báo tùy chỉnh nếu terminal tìm được đúng chương trình và khởi tạo được bộ tham số. Khi gọi với tên chỉ báo là chuỗi hằng, Tester có thể nhận diện phụ thuộc khi chuẩn bị lượt chạy. Nếu tên được dựng lúc chạy, cần khai báo tester_indicator phù hợp để Tester biết cần đóng gói file EX5 nào.</p>\n<h2 id=\"setup\">Chuẩn bị lượt thử</h2><p>Kiểm tra tuyến đường dẫn, thứ tự và kiểu tham số so với Inputs của bản chỉ báo đang dùng. Đặt file trong đường dẫn dành cho indicator đã khai báo, rồi xác nhận bản build khi chạy test. Không cần cấp thêm quyền DLL để giải quyết sai tên hoặc thiếu phụ thuộc thông thường.</p>\n<h2 id=\"verify\">Đọc kết quả</h2><p>Nếu nhận INVALID_HANDLE, ghi tên file thực tế, symbol, timeframe và mã lỗi ngay sau iCustom. Sửa lần theo lỗi đầu trong log Tester. Việc chép EX5 vào một thư mục trên máy đang xem chart chưa xác nhận agent đã nhận phụ thuộc đó.</p>\n<h2 id=\"example\">Ví dụ kiểm thử</h2><p>Thử hai lượt ngắn với một chỉ báo do bạn viết, một lượt dùng tên hằng, một lượt dùng chuỗi từ input đã khai báo tester_indicator. Cả hai nên khởi tạo và đọc được cùng buffer trên cùng kỳ dữ liệu.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.mql5.com/en/docs/indicators/icustom\">Tài liệu chính thức MQL5</a></li><li><a href=\"/vi/backtest-la-gi-backtest-ea-mt5\">Backtest Là Gì? Cách Backtest Chiến Lược Và EA Trên MT5 Strategy Tester</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

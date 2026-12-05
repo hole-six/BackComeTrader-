@@ -1,0 +1,62 @@
+{
+ "slug": "ghep-nen-m15-voi-h1-dung-thoi-gian-bang-ibarshift-tren-mt5",
+ "lang": "vi",
+ "url": "/vi/ghep-nen-m15-voi-h1-dung-thoi-gian-bang-ibarshift-tren-mt5",
+ "title": "Ghép nến M15 với H1 đúng thời gian bằng iBarShift trên MT5",
+ "seoTitle": "Ghép nến M15 với H1 đúng thời gian bằng iBarShift trên MT5",
+ "description": "Số thứ tự nến trên một timeframe không thể chuyển nguyên sang timeframe khác. iBarShift tìm chỉ số theo symbol, timeframe và thời điểm. Chọn chế độ…",
+ "excerpt": "Số thứ tự nến trên một timeframe không thể chuyển nguyên sang timeframe khác. iBarShift tìm chỉ số theo symbol, timeframe và thời điểm. Chọn chế độ exact khi cần trùng giờ mở tuyệt đối; nếu cần tìm nến H1 bao phủ một mốc M15, dùng kết quả gần nhất phù hợp rồi kiểm tra thời gian của nến trả về.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "tools",
+ "seriesOrder": 148,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Với luật chỉ dùng nến đã chốt, tại mốc M15 phải kiểm tra tương ứng nến H1 đã kết thúc hay đang hình thành. Không đọc dữ liệu cuối của H1 khi mô phỏng…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách kiểm chứng",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thử nghiệm",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "do-thoi-gian-ontick-bang-getmicrosecondcount-trong-ea-mt5",
+  "ontick-trong-mql5-co-chay-mot-lan-cho-moi-tick-khong",
+  "tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai"
+ ],
+ "html": "<p>Số thứ tự nến trên một timeframe không thể chuyển nguyên sang timeframe khác. iBarShift tìm chỉ số theo symbol, timeframe và thời điểm. Chọn chế độ exact khi cần trùng giờ mở tuyệt đối; nếu cần tìm nến H1 bao phủ một mốc M15, dùng kết quả gần nhất phù hợp rồi kiểm tra thời gian của nến trả về.</p>\n<h2 id=\"setup\">Thiết lập</h2><p>Khi exact là true, một giờ như 10:15 không phải giờ mở nến H1 chuẩn nên có thể trả -1. Khi exact là false, kết quả có thể là nến trước gần nhất trong dữ liệu. Xác nhận khoảng thời gian và phiên nếu giữa hai mốc có ngày nghỉ hoặc lỗ hổng.</p>\n<h2 id=\"verify\">Cách kiểm chứng</h2><p>Với luật chỉ dùng nến đã chốt, tại mốc M15 phải kiểm tra tương ứng nến H1 đã kết thúc hay đang hình thành. Không đọc dữ liệu cuối của H1 khi mô phỏng một quyết định có thời điểm trước lúc nến đó đóng, vì như vậy dùng thông tin tương lai.</p>\n<h2 id=\"example\">Tình huống thử nghiệm</h2><p>Ví dụ trong phiên liên tục, 10:15 nằm trong nến H1 mở 10:00. Nếu phép thử ở 10:15 chỉ dùng H1 đã đóng, hãy đối chiếu nến 09:00 và ghi thời gian cả hai trước khi lấy chỉ báo.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.mql5.com/en/docs/series/ibarshift\">Tài liệu chính thức MQL5</a></li><li><a href=\"/vi/tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai\">Tìm đúng Data Folder của MT5 khi máy có nhiều bản cài</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

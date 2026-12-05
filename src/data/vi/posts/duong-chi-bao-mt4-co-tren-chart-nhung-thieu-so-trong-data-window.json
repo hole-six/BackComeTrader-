@@ -1,0 +1,62 @@
+{
+ "slug": "duong-chi-bao-mt4-co-tren-chart-nhung-thieu-so-trong-data-window",
+ "lang": "vi",
+ "url": "/vi/duong-chi-bao-mt4-co-tren-chart-nhung-thieu-so-trong-data-window",
+ "title": "Đường chỉ báo MT4 có trên chart nhưng thiếu số trong Data Window",
+ "seoTitle": "Đường chỉ báo MT4 có trên chart nhưng thiếu số trong Data Window",
+ "description": "Chỉ báo có thể vẫn được vẽ dù phần thông tin của nó không hiện trong Data Window. MT4 cho phép điều khiển cách hiển thị này riêng trong thuộc tính.…",
+ "excerpt": "Chỉ báo có thể vẫn được vẽ dù phần thông tin của nó không hiện trong Data Window. MT4 cho phép điều khiển cách hiển thị này riêng trong thuộc tính. Kiểm tra đúng bản đang gắn trước khi thay đổi kết quả tính hoặc cài lại công cụ.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat",
+  "forex"
+ ],
+ "tags": [
+  "MT4",
+  "MetaTrader",
+  "Phân Tích Kỹ Thuật"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "charts",
+ "seriesOrder": 258,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Nếu chỉ một trong nhiều đường xuất hiện, kiểm tên dòng và loại hiển thị. Chỉ báo tùy chỉnh có thể vẽ đối tượng đồ họa thay cho chuỗi giá trị mà Data…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập trên biểu đồ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách đọc và kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống trên chart",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "vi-sao-icustom-tai-duoc-tren-chart-mt5-nhung-thieu-chi-bao-trong-tester",
+  "cach-doc-atr-tren-mt5-theo-gia-point-va-pip",
+  "cach-doc-ohlc-va-chi-bao-bang-data-window-mt5"
+ ],
+ "html": "<p>Chỉ báo có thể vẫn được vẽ dù phần thông tin của nó không hiện trong Data Window. MT4 cho phép điều khiển cách hiển thị này riêng trong thuộc tính. Kiểm tra đúng bản đang gắn trước khi thay đổi kết quả tính hoặc cài lại công cụ.</p>\n<h2 id=\"setup\">Thiết lập trên biểu đồ</h2><p>Mở Indicators List bằng Ctrl+I. Chọn đường đang thiếu số rồi vào Properties → Visualization và kiểm tùy chọn Show in the Data Window nếu chương trình cung cấp. Trở lại chart, mở Data Window rồi rê vào nến đã đóng nằm trong đoạn đường đã có giá trị.</p>\n<h2 id=\"verify\">Cách đọc và kiểm tra</h2><p>Nếu chỉ một trong nhiều đường xuất hiện, kiểm tên dòng và loại hiển thị. Chỉ báo tùy chỉnh có thể vẽ đối tượng đồ họa thay cho chuỗi giá trị mà Data Window đọc được. Đối chiếu tài liệu và đọc tọa độ đối tượng khi đó là loại đầu ra mà gói sử dụng.</p>\n<h2 id=\"example\">Tình huống trên chart</h2><p>Với MA 200, thử ở đoạn có hơn 200 nến dữ liệu. Nếu số hiện ở vùng gần hiện tại nhưng vắng tại mép trái, xem phần dữ liệu cần để tính trước khi đổi màu hay cài đặt.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader4.com/en/trading-platform/help/analytics/tech_indicators\">MetaTrader 4 Help</a></li><li><a href=\"/vi/chi-bao\">Thư viện chỉ báo BackComTrader</a></li><li><a href=\"/vi/cach-doc-ohlc-va-chi-bao-bang-data-window-mt5\">Cách đọc OHLC và chỉ báo bằng Data Window MT5</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

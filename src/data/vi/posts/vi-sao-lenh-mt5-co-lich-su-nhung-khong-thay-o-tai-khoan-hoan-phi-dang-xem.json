@@ -1,0 +1,62 @@
+{
+ "slug": "vi-sao-lenh-mt5-co-lich-su-nhung-khong-thay-o-tai-khoan-hoan-phi-dang-xem",
+ "lang": "vi",
+ "url": "/vi/vi-sao-lenh-mt5-co-lich-su-nhung-khong-thay-o-tai-khoan-hoan-phi-dang-xem",
+ "title": "Vì sao lệnh MT5 có lịch sử nhưng không thấy ở tài khoản hoàn phí đang xem?",
+ "seoTitle": "Vì sao lệnh MT5 có lịch sử nhưng không thấy ở tài khoản hoàn phí đang xem?",
+ "description": "Đối chiếu số login và server của lần khớp trong MT5 với thông tin tài khoản đang chọn trên BackComTrader. Email đăng ký sàn có thể quản lý nhiều tài…",
+ "excerpt": "Đối chiếu số login và server của lần khớp trong MT5 với thông tin tài khoản đang chọn trên BackComTrader. Email đăng ký sàn có thể quản lý nhiều tài khoản giao dịch riêng.",
+ "category": "hoan-phi",
+ "categoryName": "Hoàn Phí & Ưu Đãi",
+ "categories": [
+  "hoan-phi",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Hoàn Phí & Ưu Đãi"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "rebates",
+ "seriesOrder": 197,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Kiểm tra yêu cầu liên kết đã được ghi nhận tại thời điểm nào và điều kiện áp dụng của sàn. Nếu cần trao đổi hỗ trợ, gửi ảnh giới hạn ở symbol, thời…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Dữ liệu từ terminal",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Đối chiếu với kỳ hoàn phí",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ tra soát",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "chi-bao-ex5-da-tai-nhung-khong-thay-trong-navigator-mt5-xu-ly-sao",
+  "lay-ma-tai-khoan-va-ticket-mt5-de-tra-mot-khoan-hoan-phi-forex",
+  "backcom-la-gi-hoan-phi-giao-dich"
+ ],
+ "html": "<p>Đối chiếu số login và server của lần khớp trong MT5 với thông tin tài khoản đang chọn trên BackComTrader. Email đăng ký sàn có thể quản lý nhiều tài khoản giao dịch riêng.</p>\n<h2 id=\"setup\">Dữ liệu từ terminal</h2><p>Lọc ngày theo giờ máy chủ, chọn đúng lịch sử lệnh đã đóng và kiểm tra ứng dụng có đang lọc theo broker khác hay trạng thái khác. Giữ ticket và volume từ trường hợp cụ thể.</p>\n<h2 id=\"verify\">Đối chiếu với kỳ hoàn phí</h2><p>Kiểm tra yêu cầu liên kết đã được ghi nhận tại thời điểm nào và điều kiện áp dụng của sàn. Nếu cần trao đổi hỗ trợ, gửi ảnh giới hạn ở symbol, thời gian và mã cần xác minh.</p>\n<h2 id=\"example\">Ví dụ tra soát</h2><p>Bạn có A và B cùng dùng một email; lệnh thuộc B nhưng đang chọn A trong bộ lọc. Đổi bộ lọc và so số login trước khi kết luận giao dịch chưa được hệ thống nhận.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/start_advanced/account_manage\">MetaTrader 5 Help</a></li><li><a href=\"/vi/app/rebates\">Bảng hoàn phí BackComTrader</a></li><li><a href=\"/vi/backcom-la-gi-hoan-phi-giao-dich\">Backcom là gì? Cách tính hoàn phí Forex và chọn dịch vụ</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

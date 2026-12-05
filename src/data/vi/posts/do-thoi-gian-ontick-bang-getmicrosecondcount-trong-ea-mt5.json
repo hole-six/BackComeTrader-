@@ -1,0 +1,62 @@
+{
+ "slug": "do-thoi-gian-ontick-bang-getmicrosecondcount-trong-ea-mt5",
+ "lang": "vi",
+ "url": "/vi/do-thoi-gian-ontick-bang-getmicrosecondcount-trong-ea-mt5",
+ "title": "Đo thời gian OnTick bằng GetMicrosecondCount trong EA MT5",
+ "seoTitle": "Đo thời gian OnTick bằng GetMicrosecondCount trong EA MT5",
+ "description": "Nếu EA phản hồi chậm, trước hết tách thời gian xử lý chương trình khỏi thời gian thị trường. GetMicrosecondCount cho bộ đếm thời lượng kể từ khi chương…",
+ "excerpt": "Nếu EA phản hồi chậm, trước hết tách thời gian xử lý chương trình khỏi thời gian thị trường. GetMicrosecondCount cho bộ đếm thời lượng kể từ khi chương trình MQL5 bắt đầu. Dùng hai lượt đọc và lấy hiệu để đo một khối tính toán; không xem số đếm là giờ giao dịch.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "tools",
+ "seriesOrder": 188,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Giữ cùng symbol, timeframe, cấu hình và chế độ test khi so hai bản EA. Thêm nhãn phiên bản, vì kết quả trên agent tester và máy thật không nhất thiết…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách kiểm chứng",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thử nghiệm",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "ghep-nen-m15-voi-h1-dung-thoi-gian-bang-ibarshift-tren-mt5",
+  "them-m2-m3-va-h2-vao-thanh-khung-thoi-gian-mt5",
+  "tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai"
+ ],
+ "html": "<p>Nếu EA phản hồi chậm, trước hết tách thời gian xử lý chương trình khỏi thời gian thị trường. GetMicrosecondCount cho bộ đếm thời lượng kể từ khi chương trình MQL5 bắt đầu. Dùng hai lượt đọc và lấy hiệu để đo một khối tính toán; không xem số đếm là giờ giao dịch.</p>\n<h2 id=\"setup\">Thiết lập</h2><p>Đặt điểm đo trước và sau phần đọc dữ liệu, tính chỉ báo hoặc ghi tệp. Chạy thử nhiều lượt rồi xem trung vị và những lượt chậm nhất. Nếu in log sau mọi tick, chính việc in có thể làm thay đổi kết quả; lấy mẫu khi cần.</p>\n<h2 id=\"verify\">Cách kiểm chứng</h2><p>Giữ cùng symbol, timeframe, cấu hình và chế độ test khi so hai bản EA. Thêm nhãn phiên bản, vì kết quả trên agent tester và máy thật không nhất thiết bằng nhau. Độ trễ máy chủ giao dịch cần dữ liệu khác để kiểm tra.</p>\n<h2 id=\"example\">Tình huống thử nghiệm</h2><p>Giả sử xử lý chỉ báo thường mất 400 micro giây nhưng xuất CSV kéo lên 12.000 ở lúc chậm. Đo tách hai khối để xác định phần cần tối ưu trước, rồi thử lại cùng mẫu trên demo.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.mql5.com/en/docs/common/getmicrosecondcount\">Tài liệu chính thức MQL5</a></li><li><a href=\"/vi/tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai\">Tìm đúng Data Folder của MT5 khi máy có nhiều bản cài</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

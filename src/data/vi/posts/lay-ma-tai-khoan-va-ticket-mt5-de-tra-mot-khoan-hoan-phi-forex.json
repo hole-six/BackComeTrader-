@@ -1,0 +1,62 @@
+{
+ "slug": "lay-ma-tai-khoan-va-ticket-mt5-de-tra-mot-khoan-hoan-phi-forex",
+ "lang": "vi",
+ "url": "/vi/lay-ma-tai-khoan-va-ticket-mt5-de-tra-mot-khoan-hoan-phi-forex",
+ "title": "Lấy mã tài khoản và ticket MT5 để tra một khoản hoàn phí Forex",
+ "seoTitle": "Lấy mã tài khoản và ticket MT5 để tra một khoản hoàn phí Forex",
+ "description": "Trước hết xác định đúng tài khoản giao dịch đã liên kết, sàn và máy chủ. Ghi mã giao dịch hoặc Position ID của lần khớp cần so với bảng hoàn phí, trong…",
+ "excerpt": "Trước hết xác định đúng tài khoản giao dịch đã liên kết, sàn và máy chủ. Ghi mã giao dịch hoặc Position ID của lần khớp cần so với bảng hoàn phí, trong cùng khoảng thời gian.",
+ "category": "hoan-phi",
+ "categoryName": "Hoàn Phí & Ưu Đãi",
+ "categories": [
+  "hoan-phi",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Hoàn Phí & Ưu Đãi"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "rebates",
+ "seriesOrder": 173,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "So với danh sách tài khoản và kỳ hoàn của BackComTrader. Dòng phí trong MT5 và khoản hoàn ở nền tảng có chức năng khác nhau; tra điều khoản được áp cho…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Dữ liệu từ terminal",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Đối chiếu với kỳ hoàn phí",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ tra soát",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "cach-chon-bo-cai-mt4-hoac-mt5-mien-phi-dung-tai-khoan",
+  "tach-tai-khoan-demo-khi-so-hai-ea-mien-phi-tren-mt5",
+  "backcom-la-gi-hoan-phi-giao-dich"
+ ],
+ "html": "<p>Trước hết xác định đúng tài khoản giao dịch đã liên kết, sàn và máy chủ. Ghi mã giao dịch hoặc Position ID của lần khớp cần so với bảng hoàn phí, trong cùng khoảng thời gian.</p>\n<h2 id=\"setup\">Dữ liệu từ terminal</h2><p>Xem cả lịch sử lệnh đóng và các deal của vị thế. Ghi rõ symbol, volume, giờ theo server và phía môi trường demo hay thật. Nên chọn một trường hợp đơn lẻ làm mẫu đối chiếu trước.</p>\n<h2 id=\"verify\">Đối chiếu với kỳ hoàn phí</h2><p>So với danh sách tài khoản và kỳ hoàn của BackComTrader. Dòng phí trong MT5 và khoản hoàn ở nền tảng có chức năng khác nhau; tra điều khoản được áp cho tài khoản trước khi tính số dự kiến.</p>\n<h2 id=\"example\">Ví dụ tra soát</h2><p>Nếu app có hai tài khoản cùng sàn và cùng ký hiệu vàng, chỉ đo theo ticket sau khi ghép đúng login. Trong kênh hỗ trợ chia sẻ thông tin tối thiểu, không kèm mật khẩu giao dịch.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading_advanced/history_report\">MetaTrader 5 Help</a></li><li><a href=\"/vi/app/rebates\">Bảng hoàn phí BackComTrader</a></li><li><a href=\"/vi/backcom-la-gi-hoan-phi-giao-dich\">Backcom là gì? Cách tính hoàn phí Forex và chọn dịch vụ</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

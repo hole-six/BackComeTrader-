@@ -1,0 +1,62 @@
+{
+ "slug": "doc-ma-ondeinit-cua-ea-mt5-khi-doi-chart-tai-khoan-hoac-tham-so",
+ "lang": "vi",
+ "url": "/vi/doc-ma-ondeinit-cua-ea-mt5-khi-doi-chart-tai-khoan-hoac-tham-so",
+ "title": "Đọc mã OnDeinit của EA MT5 khi đổi chart, tài khoản hoặc tham số",
+ "seoTitle": "Đọc mã OnDeinit của EA MT5 khi đổi chart, tài khoản hoặc tham số",
+ "description": "OnDeinit nhận mã lý do khi chương trình dừng hoặc chuẩn bị khởi tạo lại. Đổi tham số, thay chart symbol hay timeframe, chuyển tài khoản và đóng…",
+ "excerpt": "OnDeinit nhận mã lý do khi chương trình dừng hoặc chuẩn bị khởi tạo lại. Đổi tham số, thay chart symbol hay timeframe, chuyển tài khoản và đóng terminal đều có thể đi qua cùng một hàm. Ghi tên EA, chart và reason để phân biệt đổi cấu hình chủ động với lỗi khởi tạo.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "tools",
+ "seriesOrder": 112,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Khi OnInit chạy lại, đọc log cũ và mới theo cặp, ghi tài khoản và symbol trước khi dựng lại trạng thái. Nếu chỉ sửa input, vị thế vẫn có thể mở phía…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách kiểm chứng",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thử nghiệm",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "cach-chon-bo-cai-mt4-hoac-mt5-mien-phi-dung-tai-khoan",
+  "doi-tai-khoan-mt5-ma-giu-dung-bieu-do-lam-viec",
+  "tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai"
+ ],
+ "html": "<p>OnDeinit nhận mã lý do khi chương trình dừng hoặc chuẩn bị khởi tạo lại. Đổi tham số, thay chart symbol hay timeframe, chuyển tài khoản và đóng terminal đều có thể đi qua cùng một hàm. Ghi tên EA, chart và reason để phân biệt đổi cấu hình chủ động với lỗi khởi tạo.</p>\n<h2 id=\"setup\">Thiết lập</h2><p>Lưu riêng các dữ liệu cần giữ cho lần chạy sau và các tài nguyên phải dọn ngay, như timer hoặc đối tượng mà chính EA tạo. Tránh xóa toàn bộ đối tượng chart của người dùng; dùng tên có tiền tố riêng từng instance để dọn đúng phạm vi.</p>\n<h2 id=\"verify\">Cách kiểm chứng</h2><p>Khi OnInit chạy lại, đọc log cũ và mới theo cặp, ghi tài khoản và symbol trước khi dựng lại trạng thái. Nếu chỉ sửa input, vị thế vẫn có thể mở phía máy chủ, nên dữ liệu vị thế phải được đối soát khi khởi tạo thay vì mặc định mọi thứ bắt đầu từ số không.</p>\n<h2 id=\"example\">Tình huống thử nghiệm</h2><p>Trên demo, lần lượt đổi H1 sang M15, sửa một input rồi tháo EA. Mỗi thao tác nên có mã tương ứng trong Experts và chỉ xóa thành phần của EA. Nếu cả ba trông như một lần đóng ứng dụng, log chưa đủ chi tiết.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.mql5.com/en/docs/event_handlers/ondeinit\">Tài liệu chính thức MQL5</a></li><li><a href=\"/vi/tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai\">Tìm đúng Data Folder của MT5 khi máy có nhiều bản cài</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

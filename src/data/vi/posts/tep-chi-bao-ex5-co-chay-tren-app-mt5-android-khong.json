@@ -1,0 +1,62 @@
+{
+ "slug": "tep-chi-bao-ex5-co-chay-tren-app-mt5-android-khong",
+ "lang": "vi",
+ "url": "/vi/tep-chi-bao-ex5-co-chay-tren-app-mt5-android-khong",
+ "title": "Tệp chỉ báo EX5 có chạy trên app MT5 Android không?",
+ "seoTitle": "Tệp chỉ báo EX5 có chạy trên app MT5 Android không?",
+ "description": "Ứng dụng MT5 Android cung cấp nhóm chỉ báo tích hợp để xem biểu đồ. Tệp EX5 tải từ thư viện dành cho bản terminal có môi trường chạy chỉ báo tùy chỉnh.…",
+ "excerpt": "Ứng dụng MT5 Android cung cấp nhóm chỉ báo tích hợp để xem biểu đồ. Tệp EX5 tải từ thư viện dành cho bản terminal có môi trường chạy chỉ báo tùy chỉnh. Nếu dùng điện thoại làm màn hình xem nhanh, hãy xác định trước công cụ nào phải mở trên desktop.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "tools",
+ "seriesOrder": 226,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Khi cần đối chiếu một vùng đã đánh dấu, ghi mép giá và mốc giờ từ desktop rồi vẽ bằng công cụ hỗ trợ trong app. Nếu chỉ báo có công thức riêng, dùng…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách kiểm chứng",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thử nghiệm",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "chi-bao-ex5-da-tai-nhung-khong-thay-trong-navigator-mt5-xu-ly-sao",
+  "ontick-trong-mql5-co-chay-mot-lan-cho-moi-tick-khong",
+  "tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai"
+ ],
+ "html": "<p>Ứng dụng MT5 Android cung cấp nhóm chỉ báo tích hợp để xem biểu đồ. Tệp EX5 tải từ thư viện dành cho bản terminal có môi trường chạy chỉ báo tùy chỉnh. Nếu dùng điện thoại làm màn hình xem nhanh, hãy xác định trước công cụ nào phải mở trên desktop.</p>\n<h2 id=\"setup\">Thiết lập</h2><p>Trong app điện thoại, mở chart rồi vào biểu tượng Indicators để xem công cụ tích hợp. Với chỉ báo tùy chỉnh, cài tệp trên desktop tương thích và xác minh kết quả ở đó. Nếu cần quan sát cùng giá, mở đúng mã, máy chủ và khung thời gian trên cả hai thiết bị.</p>\n<h2 id=\"verify\">Cách kiểm chứng</h2><p>Khi cần đối chiếu một vùng đã đánh dấu, ghi mép giá và mốc giờ từ desktop rồi vẽ bằng công cụ hỗ trợ trong app. Nếu chỉ báo có công thức riêng, dùng ảnh chụp và nhật ký để xem lại thay vì gán công cụ tích hợp là bản sao của thuật toán.</p>\n<h2 id=\"example\">Tình huống thử nghiệm</h2><p>Ví dụ lấy hai mép vùng 2.305 và 2.312 từ chart desktop rồi đánh dấu thủ công trong Android. Hãy ghi giờ ghi nhận để biết khi nào cần đối chiếu lại.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/mobile-trading/android\">MetaTrader 5 Help</a></li><li><a href=\"/vi/chi-bao\">Thư viện chỉ báo BackComTrader</a></li><li><a href=\"/vi/tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai\">Tìm đúng Data Folder của MT5 khi máy có nhiều bản cài</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

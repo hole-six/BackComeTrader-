@@ -1,0 +1,62 @@
+{
+ "slug": "vi-sao-dong-nhom-lenh-mt5-van-con-vi-the",
+ "lang": "vi",
+ "url": "/vi/vi-sao-dong-nhom-lenh-mt5-van-con-vi-the",
+ "title": "Vì sao đóng nhóm lệnh MT5 vẫn còn vị thế?",
+ "seoTitle": "Vì sao đóng nhóm lệnh MT5 vẫn còn vị thế?",
+ "description": "Đóng nhóm trong MT5 tạo nhiều yêu cầu tới máy chủ. Một số yêu cầu có thể được xử lý, trong khi yêu cầu khác gặp giá thay đổi hoặc điều kiện mã không…",
+ "excerpt": "Đóng nhóm trong MT5 tạo nhiều yêu cầu tới máy chủ. Một số yêu cầu có thể được xử lý, trong khi yêu cầu khác gặp giá thay đổi hoặc điều kiện mã không còn phù hợp. Vì vậy, hộp xác nhận chỉ cho biết bạn đã bắt đầu thao tác nhóm.",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức Cơ Bản",
+ "categories": [
+  "kien-thuc",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Kiến Thức Cơ Bản"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "orders",
+ "seriesOrder": 115,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Nếu còn vị thế, mở Journal quanh thời điểm thao tác và nối phản hồi lỗi về từng mã hoặc ticket. Giữ terminal mở trong lúc kiểm tra. Việc đóng cửa sổ…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Dữ liệu trước thao tác",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Kiểm tra phản hồi",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống trên demo",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "vi-sao-lenh-sell-mt4-dong-sl-du-nen-bid-chua-cham",
+  "dung-cot-comments-mt4-de-kiem-tra-lenh-da-dong",
+  "order-deal-va-position-tren-mt5-khac-nhau-the-nao"
+ ],
+ "html": "<p>Đóng nhóm trong MT5 tạo nhiều yêu cầu tới máy chủ. Một số yêu cầu có thể được xử lý, trong khi yêu cầu khác gặp giá thay đổi hoặc điều kiện mã không còn phù hợp. Vì vậy, hộp xác nhận chỉ cho biết bạn đã bắt đầu thao tác nhóm.</p>\n<h2 id=\"setup\">Dữ liệu trước thao tác</h2><p>Trước khi thử trên demo, ghi danh sách ticket dự kiến đóng và phạm vi của lệnh nhóm, chẳng hạn tất cả vị thế của một mã. Sau thao tác, mở Trade để kiểm lại từng dòng. Phần lệnh chờ là một nhóm dữ liệu riêng, cần đọc riêng nếu có.</p>\n<h2 id=\"verify\">Kiểm tra phản hồi</h2><p>Nếu còn vị thế, mở Journal quanh thời điểm thao tác và nối phản hồi lỗi về từng mã hoặc ticket. Giữ terminal mở trong lúc kiểm tra. Việc đóng cửa sổ khi quy trình đang chạy có thể khiến những yêu cầu chưa gửi vẫn để nguyên vị thế.</p>\n<h2 id=\"example\">Tình huống trên demo</h2><p>Một lượt đóng nhóm trên demo có ba ticket. History xác nhận hai ticket đã đóng và Trade vẫn còn ticket thứ ba. Hãy lưu lý do trong Journal cùng ảnh hiện trạng, thay vì dựa vào số dòng đã chọn ban đầu.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/performing_deals\">MetaTrader 5 Help</a></li><li><a href=\"/vi/order-deal-va-position-tren-mt5-khac-nhau-the-nao\">Order, Deal và Position trên MT5 khác nhau thế nào?</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

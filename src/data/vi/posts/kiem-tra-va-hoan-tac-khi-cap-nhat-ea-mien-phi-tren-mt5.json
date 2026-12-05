@@ -1,0 +1,62 @@
+{
+ "slug": "kiem-tra-va-hoan-tac-khi-cap-nhat-ea-mien-phi-tren-mt5",
+ "lang": "vi",
+ "url": "/vi/kiem-tra-va-hoan-tac-khi-cap-nhat-ea-mien-phi-tren-mt5",
+ "title": "Kiểm tra và hoàn tác khi cập nhật EA miễn phí trên MT5",
+ "seoTitle": "Kiểm tra và hoàn tác khi cập nhật EA miễn phí trên MT5",
+ "description": "Khi cập nhật EA, ghi phiên bản file, nguồn và bộ Inputs cũ trước khi sao chép. Một bản nâng cấp có thể thêm tham số, đổi tên biến hoặc thay quy tắc…",
+ "excerpt": "Khi cập nhật EA, ghi phiên bản file, nguồn và bộ Inputs cũ trước khi sao chép. Một bản nâng cấp có thể thêm tham số, đổi tên biến hoặc thay quy tắc giao dịch mà giao diện vẫn trông quen thuộc. Chạy bản mới trong một terminal demo riêng để không nhận nhầm phiên.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "tools",
+ "seriesOrder": 248,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Giữ bản cũ ở nơi phù hợp với giấy phép, cùng quy trình cài lại và bộ Inputs tương ứng. Khi hoàn tác, đối chiếu tình trạng lệnh, trạng thái đã lưu và…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách kiểm chứng",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thử nghiệm",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "ea-mien-phi-tren-mt5-doi-bat-dll-kiem-tra-gi-truoc-khi-cap-quyen",
+  "bieu-do-offline-tren-mt4-la-gi-va-khi-nao-no-dung-cap-nhat",
+  "tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai"
+ ],
+ "html": "<p>Khi cập nhật EA, ghi phiên bản file, nguồn và bộ Inputs cũ trước khi sao chép. Một bản nâng cấp có thể thêm tham số, đổi tên biến hoặc thay quy tắc giao dịch mà giao diện vẫn trông quen thuộc. Chạy bản mới trong một terminal demo riêng để không nhận nhầm phiên.</p>\n<h2 id=\"setup\">Thiết lập</h2><p>Dùng một kịch bản có dữ liệu cố định, kiểm tra kết quả với cả hai bản, rồi so nhật ký về symbol, giờ kích hoạt, khối lượng và cách nhận vị thế cũ. Nếu bản mới thay đổi đúng như ghi chú phát hành, lưu chứng cứ dưới dạng báo cáo có thể chạy lại.</p>\n<h2 id=\"verify\">Cách kiểm chứng</h2><p>Giữ bản cũ ở nơi phù hợp với giấy phép, cùng quy trình cài lại và bộ Inputs tương ứng. Khi hoàn tác, đối chiếu tình trạng lệnh, trạng thái đã lưu và phiên bản dữ liệu do bản mới ghi trước khi khởi động lại.</p>\n<h2 id=\"example\">Tình huống thử nghiệm</h2><p>Một file .set cũ nạp được chưa chắc giữ nguyên mọi thông số còn hiệu lực. So trực tiếp các dòng liên quan tới lot, thời gian hoặc quyền rồi chạy thử trường hợp có vị thế đang mở.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/algotrading/trade_robots_indicators\">MetaTrader 5 Help</a></li><li><a href=\"/vi/app/bot-ea\">Nam Anh EA và điều kiện nhận miễn phí</a></li><li><a href=\"/vi/tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai\">Tìm đúng Data Folder của MT5 khi máy có nhiều bản cài</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

@@ -1,0 +1,62 @@
+{
+ "slug": "kiem-tra-sl-va-tp-da-sao-chep-trong-mt5-signals",
+ "lang": "vi",
+ "url": "/vi/kiem-tra-sl-va-tp-da-sao-chep-trong-mt5-signals",
+ "title": "Kiểm tra SL và TP đã sao chép trong MT5 Signals",
+ "seoTitle": "Kiểm tra SL và TP đã sao chép trong MT5 Signals",
+ "description": "Mở cấu hình Signals và đọc trạng thái Copy Stop Loss and Take Profit levels. Ghi lại lựa chọn hiện tại trước khi xem các vị thế nhận để biết hành vi…",
+ "excerpt": "Mở cấu hình Signals và đọc trạng thái Copy Stop Loss and Take Profit levels. Ghi lại lựa chọn hiện tại trước khi xem các vị thế nhận để biết hành vi nào là dự kiến.",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức Cơ Bản",
+ "categories": [
+  "kien-thuc",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Kiến Thức Cơ Bản"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "orders",
+ "seriesOrder": 117,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Đọc phản hồi máy chủ nếu có cập nhật bị từ chối. Việc một mức xuất hiện trên tài khoản nguồn không chứng minh yêu cầu sao chép đã được phía nhận chấp…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Dữ liệu trước thao tác",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Kiểm tra phản hồi",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống trên demo",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "doi-chieu-ma-nguon-va-ma-nhan-khi-sao-chep-signal-mt5",
+  "kiem-tra-vi-the-da-mo-truoc-khi-dong-bo-mt5-signals",
+  "order-deal-va-position-tren-mt5-khac-nhau-the-nao"
+ ],
+ "html": "<p>Mở cấu hình Signals và đọc trạng thái Copy Stop Loss and Take Profit levels. Ghi lại lựa chọn hiện tại trước khi xem các vị thế nhận để biết hành vi nào là dự kiến.</p>\n<h2 id=\"setup\">Dữ liệu trước thao tác</h2><p>Dùng ticket và vị thế của tài khoản nhận để kiểm tra trực tiếp cột S/L và T/P. Lấy thêm tên symbol, bước giá và vùng giờ thị trường khi mức phía nhận khác mốc phía nguồn.</p>\n<h2 id=\"verify\">Kiểm tra phản hồi</h2><p>Đọc phản hồi máy chủ nếu có cập nhật bị từ chối. Việc một mức xuất hiện trên tài khoản nguồn không chứng minh yêu cầu sao chép đã được phía nhận chấp nhận và khớp theo cùng giá.</p>\n<h2 id=\"example\">Tình huống trên demo</h2><p>Nếu nguồn có S/L nhưng bảng Trade phía nhận để trống, lưu trạng thái và kiểm tra cấu hình cùng Journal trước khi thay đổi hoạt động. Khi cần rà rủi ro, đọc vị thế thực tế tại máy chủ nhận.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/startworking/settings\">MetaTrader 5 Help</a></li><li><a href=\"/vi/order-deal-va-position-tren-mt5-khac-nhau-the-nao\">Order, Deal và Position trên MT5 khác nhau thế nào?</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

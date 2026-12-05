@@ -1,0 +1,62 @@
+{
+ "slug": "khi-nao-mui-ten-fractals-tren-mt5-duoc-xac-nhan",
+ "lang": "vi",
+ "url": "/vi/khi-nao-mui-ten-fractals-tren-mt5-duoc-xac-nhan",
+ "title": "Khi nào mũi tên Fractals trên MT5 được xác nhận?",
+ "seoTitle": "Khi nào mũi tên Fractals trên MT5 được xác nhận?",
+ "description": "Mũi tên Fractals được vẽ tại nến trung tâm của cụm giá. Thời điểm nhìn thấy cụm đã đủ dữ kiện có thể muộn hơn vị trí của mũi tên. Phân biệt hai mốc này…",
+ "excerpt": "Mũi tên Fractals được vẽ tại nến trung tâm của cụm giá. Thời điểm nhìn thấy cụm đã đủ dữ kiện có thể muộn hơn vị trí của mũi tên. Phân biệt hai mốc này giúp nhật ký phản ánh điều bạn thực sự biết lúc đó, nhất là khi nhìn lại lịch sử.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Phân Tích Kỹ Thuật"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "charts",
+ "seriesOrder": 130,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Lặp lại với đáy bằng Low. Cụm có mức giá bằng nhau, dữ liệu thiếu hoặc biến thể chỉ báo tùy chỉnh có thể đưa đến cách đánh dấu khác. Để kiểm tra, lưu…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập trên biểu đồ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách đọc và kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống trên chart",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "xac-nhan-ea-ex4-duoc-mt4-nhan-truoc-khi-gan-bieu-do",
+  "cach-doc-atr-tren-mt5-theo-gia-point-va-pip",
+  "cach-doc-ohlc-va-chi-bao-bang-data-window-mt5"
+ ],
+ "html": "<p>Mũi tên Fractals được vẽ tại nến trung tâm của cụm giá. Thời điểm nhìn thấy cụm đã đủ dữ kiện có thể muộn hơn vị trí của mũi tên. Phân biệt hai mốc này giúp nhật ký phản ánh điều bạn thực sự biết lúc đó, nhất là khi nhìn lại lịch sử.</p>\n<h2 id=\"setup\">Thiết lập trên biểu đồ</h2><p>Mở chart demo H1, thêm Fractals trong nhóm Bill Williams rồi đánh dấu năm nến liên tiếp bằng giờ mở. Với một đỉnh điển hình, so mức High của nến giữa với hai nến bên trái và hai nến bên phải. Chờ nến ngoài cùng bên phải đóng trước khi đưa cụm vào mẫu kiểm tra.</p>\n<h2 id=\"verify\">Cách đọc và kiểm tra</h2><p>Lặp lại với đáy bằng Low. Cụm có mức giá bằng nhau, dữ liệu thiếu hoặc biến thể chỉ báo tùy chỉnh có thể đưa đến cách đánh dấu khác. Để kiểm tra, lưu ảnh lần đầu nhìn thấy và ảnh sau khi các nến bên phải đóng trên cùng nguồn dữ liệu.</p>\n<h2 id=\"example\">Tình huống trên chart</h2><p>Nếu giá High lần lượt là 101, 103, 106, 104 và 105, mốc đánh dấu là nến thứ ba. Dòng nhật ký xác nhận được ghi sau khi nến thứ năm hoàn tất.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/indicators/bw_indicators/fractals\">MetaTrader 5 Help</a></li><li><a href=\"/vi/cach-doc-ohlc-va-chi-bao-bang-data-window-mt5\">Cách đọc OHLC và chỉ báo bằng Data Window MT5</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

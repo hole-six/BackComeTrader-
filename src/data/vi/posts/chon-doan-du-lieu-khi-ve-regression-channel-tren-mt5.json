@@ -1,0 +1,62 @@
+{
+ "slug": "chon-doan-du-lieu-khi-ve-regression-channel-tren-mt5",
+ "lang": "vi",
+ "url": "/vi/chon-doan-du-lieu-khi-ve-regression-channel-tren-mt5",
+ "title": "Chọn đoạn dữ liệu khi vẽ Regression Channel trên MT5",
+ "seoTitle": "Chọn đoạn dữ liệu khi vẽ Regression Channel trên MT5",
+ "description": "Regression Channel trên MT5 lấy đoạn nến giữa hai điểm thời gian để dựng đường hồi quy và biên kênh. Dùng nó để mô tả một đoạn giá đã chọn. Thay ngày…",
+ "excerpt": "Regression Channel trên MT5 lấy đoạn nến giữa hai điểm thời gian để dựng đường hồi quy và biên kênh. Dùng nó để mô tả một đoạn giá đã chọn. Thay ngày bắt đầu hoặc kết thúc có thể đổi cả độ dốc lẫn độ rộng, vì khi ấy mẫu quan sát đã đổi.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Phân Tích Kỹ Thuật"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "charts",
+ "seriesOrder": 146,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Tạo bản thứ hai chỉ khác ở mốc bắt đầu. So đường giữa và hai biên tại cùng một giờ. Nếu có nến đóng xa đường giữa trong một mẫu, nó có thể làm biên…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập trên biểu đồ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách đọc và kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống trên chart",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "cach-doc-atr-tren-mt5-theo-gia-point-va-pip",
+  "so-bollinger-bands-va-envelopes-tren-cung-bieu-do-mt5",
+  "cach-doc-ohlc-va-chi-bao-bang-data-window-mt5"
+ ],
+ "html": "<p>Regression Channel trên MT5 lấy đoạn nến giữa hai điểm thời gian để dựng đường hồi quy và biên kênh. Dùng nó để mô tả một đoạn giá đã chọn. Thay ngày bắt đầu hoặc kết thúc có thể đổi cả độ dốc lẫn độ rộng, vì khi ấy mẫu quan sát đã đổi.</p>\n<h2 id=\"setup\">Thiết lập trên biểu đồ</h2><p>Từ Insert → Objects → Channels, chọn Regression Channel. Đặt hai đầu trên các nến đã đóng rồi xem lại hai Date trong Properties. Tắt Ray Right trong lượt đo đầu để dễ phân biệt dữ liệu nằm trong mẫu và phần kéo dài nếu bật sau.</p>\n<h2 id=\"verify\">Cách đọc và kiểm tra</h2><p>Tạo bản thứ hai chỉ khác ở mốc bắt đầu. So đường giữa và hai biên tại cùng một giờ. Nếu có nến đóng xa đường giữa trong một mẫu, nó có thể làm biên rộng hơn. Ghi rõ vì sao chọn mỗi đoạn thay vì đổi mốc chỉ để đường khớp hình mong muốn.</p>\n<h2 id=\"example\">Tình huống trên chart</h2><p>Kênh 20 nến và 60 nến đang trả lời hai câu hỏi khác nhau. Ghi riêng giờ bắt đầu, giờ kết thúc và số nến, rồi đưa cả hai ảnh vào nhật ký so sánh.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/objects/channels/regression_channel\">MetaTrader 5 Help</a></li><li><a href=\"/vi/cach-doc-ohlc-va-chi-bao-bang-data-window-mt5\">Cách đọc OHLC và chỉ báo bằng Data Window MT5</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

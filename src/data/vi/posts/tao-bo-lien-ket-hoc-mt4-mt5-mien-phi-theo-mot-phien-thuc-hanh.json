@@ -1,0 +1,63 @@
+{
+ "slug": "tao-bo-lien-ket-hoc-mt4-mt5-mien-phi-theo-mot-phien-thuc-hanh",
+ "lang": "vi",
+ "url": "/vi/tao-bo-lien-ket-hoc-mt4-mt5-mien-phi-theo-mot-phien-thuc-hanh",
+ "title": "Tạo bộ liên kết học MT4/MT5 miễn phí theo một phiên thực hành",
+ "seoTitle": "Tạo bộ liên kết học MT4/MT5 miễn phí theo một phiên thực hành",
+ "description": "Sắp dấu trang theo thao tác: bộ cài chính thức và thư viện chỉ báo trước; biểu đồ, lịch kinh tế và công cụ tính khối lượng trong phần chuẩn bị; hướng…",
+ "excerpt": "Sắp dấu trang theo thao tác: bộ cài chính thức và thư viện chỉ báo trước; biểu đồ, lịch kinh tế và công cụ tính khối lượng trong phần chuẩn bị; hướng dẫn History và Strategy Tester ở phần đánh giá.",
+ "category": "huong-dan",
+ "categoryName": "Hướng Dẫn Sàn",
+ "categories": [
+  "huong-dan",
+  "forex"
+ ],
+ "tags": [
+  "MT4",
+  "MT5",
+  "MetaTrader",
+  "Hướng Dẫn Sàn"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "guides",
+ "seriesOrder": 297,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Mỗi buổi demo, chọn một mục tiêu như kiểm tra spread hoặc học kéo đường chịu rủi ro. Sau khi kết thúc, lưu một ảnh và một dòng kết quả, rồi ghi bài…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Chuẩn bị",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Thao tác và xác nhận",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thực hành",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "chon-cong-cu-mien-phi-de-hoc-mt4-mt5-chi-bao-va-ea",
+  "phan-biet-tai-khoan-mql5-va-tai-khoan-nhan-signal-mt5",
+  "su-khac-nhau-giua-mt4-va-mt5"
+ ],
+ "html": "<p>Sắp dấu trang theo thao tác: bộ cài chính thức và thư viện chỉ báo trước; biểu đồ, lịch kinh tế và công cụ tính khối lượng trong phần chuẩn bị; hướng dẫn History và Strategy Tester ở phần đánh giá.</p>\n<h2 id=\"setup\">Chuẩn bị</h2><p>Ghi link nào dẫn đến bài công khai và link nào mở tính năng qua tài khoản. Với EA cho đối tác, đọc yêu cầu và bản nền tảng từ trang chính thức trước khi tải hoặc xin tệp.</p>\n<h2 id=\"verify\">Thao tác và xác nhận</h2><p>Mỗi buổi demo, chọn một mục tiêu như kiểm tra spread hoặc học kéo đường chịu rủi ro. Sau khi kết thúc, lưu một ảnh và một dòng kết quả, rồi ghi bài hướng dẫn cần đọc lại.</p>\n<h2 id=\"example\">Tình huống thực hành</h2><p>Nếu buổi học là đối chiếu một mức giá chart, chỉ cần biểu đồ, Data Window và nhật ký. Để tài liệu EA sang buổi khác, sau khi đã xác nhận đúng symbol và giờ máy chủ.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help\">MetaTrader 5 Help</a></li><li><a href=\"/vi/su-khac-nhau-giua-mt4-va-mt5\">Sự Khác Nhau Giữa MT4 Và MT5: Trader Nên Chọn Nền Tảng Nào?</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

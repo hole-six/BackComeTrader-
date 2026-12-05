@@ -1,0 +1,62 @@
+{
+ "slug": "mt4-bao-loi-147-khi-dat-thoi-han-cho-lenh-cho",
+ "lang": "vi",
+ "url": "/vi/mt4-bao-loi-147-khi-dat-thoi-han-cho-lenh-cho",
+ "title": "MT4 báo lỗi 147 khi đặt thời hạn cho lệnh chờ",
+ "seoTitle": "MT4 báo lỗi 147 khi đặt thời hạn cho lệnh chờ",
+ "description": "Trong MQL4, lỗi 147 có thể xuất hiện khi máy chủ không cho dùng thời hạn với lệnh chờ. Đây là phản hồi về tùy chọn hết hạn, khác việc lệnh đã đặt rồi…",
+ "excerpt": "Trong MQL4, lỗi 147 có thể xuất hiện khi máy chủ không cho dùng thời hạn với lệnh chờ. Đây là phản hồi về tùy chọn hết hạn, khác việc lệnh đã đặt rồi tự hết hạn ở một ngày cụ thể.",
+ "category": "huong-dan",
+ "categoryName": "Hướng Dẫn Sàn",
+ "categories": [
+  "huong-dan",
+  "forex"
+ ],
+ "tags": [
+  "MT4",
+  "MetaTrader",
+  "Hướng Dẫn Sàn"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "errors",
+ "seriesOrder": 259,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Khi dùng EA, log lần sửa trước và sau với thời gian server, lưu nguyên nội dung lỗi. Thử lại ở môi trường demo với phương án thời hạn sàn hỗ trợ. Nếu…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Xác định phạm vi lỗi",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách kiểm tra lại",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống chẩn đoán",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "dat-ngay-het-han-cho-lenh-cho-mt5",
+  "mt5-bao-10033-dem-gioi-han-so-lenh-cho-dang-hoat-dong",
+  "mt5-khong-ket-noi-duoc-no-connection-invalid-account"
+ ],
+ "html": "<p>Trong MQL4, lỗi 147 có thể xuất hiện khi máy chủ không cho dùng thời hạn với lệnh chờ. Đây là phản hồi về tùy chọn hết hạn, khác việc lệnh đã đặt rồi tự hết hạn ở một ngày cụ thể.</p>\n<h2 id=\"setup\">Xác định phạm vi lỗi</h2><p>Ghi ticket nếu sửa lệnh hiện có, symbol, kiểu pending và giá trị expiration truyền vào. So quy tắc sàn và khả năng hiển thị của hộp đặt lệnh trên đúng demo. Đừng lấy thiết lập từ tài khoản khác chỉ vì nó cùng chạy MT4.</p>\n<h2 id=\"verify\">Cách kiểm tra lại</h2><p>Khi dùng EA, log lần sửa trước và sau với thời gian server, lưu nguyên nội dung lỗi. Thử lại ở môi trường demo với phương án thời hạn sàn hỗ trợ. Nếu bỏ ngày hết hạn trong thử nghiệm, ghi rõ lệnh có thể tồn tại lâu hơn quy trình mong muốn và kiểm tra hủy thử sau đó.</p>\n<h2 id=\"example\">Tình huống chẩn đoán</h2><p>Ví dụ EA gửi expiry 17:00 nhưng demo báo 147. Đối chiếu việc máy chủ có từ chối mọi giá trị expiry khác 0 hay không, thay vì đổi giờ ngẫu nhiên hoặc cho rằng lỗi nằm ở giá kích hoạt.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://docs.mql4.com/trading/ordermodify\">Tài liệu chính thức MQL4</a></li><li><a href=\"/vi/mt5-khong-ket-noi-duoc-no-connection-invalid-account\">MT5 Không Kết Nối Được Với Sàn: Lỗi No Connection, Invalid Account Và 6 Bước Kiểm Tra</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

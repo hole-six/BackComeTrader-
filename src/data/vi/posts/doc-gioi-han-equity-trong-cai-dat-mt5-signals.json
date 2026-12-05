@@ -1,0 +1,62 @@
+{
+ "slug": "doc-gioi-han-equity-trong-cai-dat-mt5-signals",
+ "lang": "vi",
+ "url": "/vi/doc-gioi-han-equity-trong-cai-dat-mt5-signals",
+ "title": "Đọc giới hạn equity trong cài đặt MT5 Signals",
+ "seoTitle": "Đọc giới hạn equity trong cài đặt MT5 Signals",
+ "description": "Trong tùy chọn Signals, tìm trường giới hạn theo equity nếu terminal đang hiển thị cấu hình đăng ký. Xác nhận đồng tiền tài khoản và đọc thao tác mà…",
+ "excerpt": "Trong tùy chọn Signals, tìm trường giới hạn theo equity nếu terminal đang hiển thị cấu hình đăng ký. Xác nhận đồng tiền tài khoản và đọc thao tác mà tài liệu hiện hành mô tả khi chạm ngưỡng.",
+ "category": "quan-ly-von",
+ "categoryName": "Quản Lý Vốn & Tâm Lý",
+ "categories": [
+  "quan-ly-von",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Quản Lý Vốn & Tâm Lý"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "reports",
+ "seriesOrder": 129,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Ghi điều kiện test và đọc Journal khi kiểm tra trên môi trường mô phỏng. Giá đang biến động và cơ chế thực thi của sàn có thể ảnh hưởng đến giá thực tế…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Cột dữ liệu cần giữ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Đối chiếu kết quả",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ trong báo cáo",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "doc-gioi-han-vi-the-va-khoi-luong-trong-inputs-cua-ea-mien-phi-mt5",
+  "doc-growth-va-balance-cua-mot-signal-mt5-khi-co-nap-rut",
+  "xuat-trading-report-mt5-va-doi-chieu-tong-lai-lo"
+ ],
+ "html": "<p>Trong tùy chọn Signals, tìm trường giới hạn theo equity nếu terminal đang hiển thị cấu hình đăng ký. Xác nhận đồng tiền tài khoản và đọc thao tác mà tài liệu hiện hành mô tả khi chạm ngưỡng.</p>\n<h2 id=\"setup\">Cột dữ liệu cần giữ</h2><p>Đối chiếu giữa ngưỡng theo số tiền và giới hạn tỷ lệ vốn dùng sao chép. Hai trường có mục đích riêng: một trường gắn với giá trị equity, trường kia ảnh hưởng đến phần tài khoản dành cho sao chép.</p>\n<h2 id=\"verify\">Đối chiếu kết quả</h2><p>Ghi điều kiện test và đọc Journal khi kiểm tra trên môi trường mô phỏng. Giá đang biến động và cơ chế thực thi của sàn có thể ảnh hưởng đến giá thực tế của giao dịch khi hệ thống xử lý ngưỡng.</p>\n<h2 id=\"example\">Ví dụ trong báo cáo</h2><p>Trường giá trị 850 trên tài khoản có đơn vị USD là một mốc theo tiền. Nó khác một thiết lập tỷ lệ 50% và không tự đặt cùng ngưỡng cho một tài khoản định danh bằng tiền tệ khác.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/startworking/settings\">MetaTrader 5 Help</a></li><li><a href=\"/vi/xuat-trading-report-mt5-va-doi-chieu-tong-lai-lo\">Xuất Trading Report MT5 và đối chiếu tổng lãi lỗ</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

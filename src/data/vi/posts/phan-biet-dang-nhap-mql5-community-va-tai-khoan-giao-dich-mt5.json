@@ -1,0 +1,62 @@
+{
+ "slug": "phan-biet-dang-nhap-mql5-community-va-tai-khoan-giao-dich-mt5",
+ "lang": "vi",
+ "url": "/vi/phan-biet-dang-nhap-mql5-community-va-tai-khoan-giao-dich-mt5",
+ "title": "Phân biệt đăng nhập MQL5.community và tài khoản giao dịch MT5",
+ "seoTitle": "Phân biệt đăng nhập MQL5.community và tài khoản giao dịch MT5",
+ "description": "MT5 có chỗ nhập tài khoản giao dịch và một chỗ đăng nhập MQL5.community. Một tài khoản dùng với máy chủ của sàn để nhận trạng thái giao dịch; tài khoản…",
+ "excerpt": "MT5 có chỗ nhập tài khoản giao dịch và một chỗ đăng nhập MQL5.community. Một tài khoản dùng với máy chủ của sàn để nhận trạng thái giao dịch; tài khoản kia dùng các dịch vụ cộng đồng được kết nối trong terminal. Hai khu vực có thể hoạt động độc lập.",
+ "category": "huong-dan",
+ "categoryName": "Hướng Dẫn Sàn",
+ "categories": [
+  "huong-dan",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Hướng Dẫn Sàn"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "guides",
+ "seriesOrder": 215,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Nếu Quotes và History của demo vẫn cập nhật mà dịch vụ cộng đồng báo chưa đăng nhập, kiểm tra riêng phần Community. Nếu giao dịch hiện No Connection…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Chuẩn bị",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Thao tác và xác nhận",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thực hành",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "phan-biet-tai-khoan-mql5-va-tai-khoan-nhan-signal-mt5",
+  "tat-tu-dang-nhap-tai-khoan-mt5-tren-may-dung-chung",
+  "su-khac-nhau-giua-mt4-va-mt5"
+ ],
+ "html": "<p>MT5 có chỗ nhập tài khoản giao dịch và một chỗ đăng nhập MQL5.community. Một tài khoản dùng với máy chủ của sàn để nhận trạng thái giao dịch; tài khoản kia dùng các dịch vụ cộng đồng được kết nối trong terminal. Hai khu vực có thể hoạt động độc lập.</p>\n<h2 id=\"setup\">Chuẩn bị</h2><p>Khi MT5 yêu cầu thông tin, đọc tiêu đề hộp thoại. File → Login to Trade Account cần login, mật khẩu giao dịch và tên server. Phần Community nằm trong tùy chọn terminal và dùng thông tin MQL5.community. Đừng thử nhập đi nhập lại cùng mật khẩu ở cả hai nơi.</p>\n<h2 id=\"verify\">Thao tác và xác nhận</h2><p>Nếu Quotes và History của demo vẫn cập nhật mà dịch vụ cộng đồng báo chưa đăng nhập, kiểm tra riêng phần Community. Nếu giao dịch hiện No Connection, kiểm tra login với máy chủ, tình trạng mạng và Journal trước khi xử lý tài khoản MQL5.</p>\n<h2 id=\"example\">Tình huống thực hành</h2><p>Ví dụ một demo đang nhận giá EURUSD nhưng Market yêu cầu đăng nhập. Kiểm tra tên dịch vụ trong hộp thoại; dữ liệu giá còn chạy là bằng chứng kết nối giao dịch đang hoạt động ở thời điểm quan sát.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/startworking/settings\">MetaTrader 5 Help</a></li><li><a href=\"/vi/su-khac-nhau-giua-mt4-va-mt5\">Sự Khác Nhau Giữa MT4 Và MT5: Trader Nên Chọn Nền Tảng Nào?</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

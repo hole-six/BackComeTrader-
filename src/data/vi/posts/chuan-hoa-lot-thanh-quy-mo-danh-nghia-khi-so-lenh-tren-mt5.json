@@ -1,0 +1,62 @@
+{
+ "slug": "chuan-hoa-lot-thanh-quy-mo-danh-nghia-khi-so-lenh-tren-mt5",
+ "lang": "vi",
+ "url": "/vi/chuan-hoa-lot-thanh-quy-mo-danh-nghia-khi-so-lenh-tren-mt5",
+ "title": "Chuẩn hóa lot thành quy mô danh nghĩa khi so lệnh trên MT5",
+ "seoTitle": "Chuẩn hóa lot thành quy mô danh nghĩa khi so lệnh trên MT5",
+ "description": "Ghi lot từ lịch sử và lấy Contract Size của từng mã ở Specification. Lot là đơn vị giao dịch theo hợp đồng và cùng một con số lot có thể biểu thị mức…",
+ "excerpt": "Ghi lot từ lịch sử và lấy Contract Size của từng mã ở Specification. Lot là đơn vị giao dịch theo hợp đồng và cùng một con số lot có thể biểu thị mức tiếp xúc khác nhau.",
+ "category": "quan-ly-von",
+ "categoryName": "Quản Lý Vốn & Tâm Lý",
+ "categories": [
+  "quan-ly-von",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Quản Lý Vốn & Tâm Lý"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "reports",
+ "seriesOrder": 169,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Ghi rõ trường nào là lot, trường nào là đơn vị tài sản và trường nào là giá trị bằng tiền. Tránh cộng trực tiếp lot vàng với lot ngoại tệ để suy ra quy…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Cột dữ liệu cần giữ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Đối chiếu kết quả",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ trong báo cáo",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "doc-growth-va-balance-cua-mot-signal-mt5-khi-co-nap-rut",
+  "do-do-lech-khop-khi-sao-chep-signal-giua-hai-tai-khoan-mt5",
+  "xuat-trading-report-mt5-va-doi-chieu-tong-lai-lo"
+ ],
+ "html": "<p>Ghi lot từ lịch sử và lấy Contract Size của từng mã ở Specification. Lot là đơn vị giao dịch theo hợp đồng và cùng một con số lot có thể biểu thị mức tiếp xúc khác nhau.</p>\n<h2 id=\"setup\">Cột dữ liệu cần giữ</h2><p>Với dạng hợp đồng tuyến tính đơn giản, nhân lot với kích thước hợp đồng để ước tính số đơn vị. Khi cần giá trị danh nghĩa bằng một đồng tiền, thêm giá và bước quy đổi phù hợp với loại tài sản.</p>\n<h2 id=\"verify\">Đối chiếu kết quả</h2><p>Ghi rõ trường nào là lot, trường nào là đơn vị tài sản và trường nào là giá trị bằng tiền. Tránh cộng trực tiếp lot vàng với lot ngoại tệ để suy ra quy mô danh nghĩa chung.</p>\n<h2 id=\"example\">Ví dụ trong báo cáo</h2><p>Ví dụ giả định Contract Size vàng là 100 ounce, 0,10 lot tương ứng 10 ounce; hợp đồng EURUSD 100.000 đơn vị cho 10.000 EUR cùng 0,10 lot. Lấy số thực từ tài khoản của mình.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/market_watch\">MetaTrader 5 Help</a></li><li><a href=\"/vi/xuat-trading-report-mt5-va-doi-chieu-tong-lai-lo\">Xuất Trading Report MT5 và đối chiếu tổng lãi lỗ</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

@@ -1,0 +1,62 @@
+{
+ "slug": "mt5-bao-da-dong-vi-the-hoac-da-co-yeu-cau-dong",
+ "lang": "vi",
+ "url": "/vi/mt5-bao-da-dong-vi-the-hoac-da-co-yeu-cau-dong",
+ "title": "MT5 báo đã đóng vị thế hoặc đã có yêu cầu đóng",
+ "seoTitle": "MT5 báo đã đóng vị thế hoặc đã có yêu cầu đóng",
+ "description": "MT5 có mã riêng khi vị thế cần xử lý đã đóng hoặc đã có lệnh đóng đang chờ. Lỗi có thể xuất hiện lúc một EA quản lý vị thế và người dùng cũng mở hộp…",
+ "excerpt": "MT5 có mã riêng khi vị thế cần xử lý đã đóng hoặc đã có lệnh đóng đang chờ. Lỗi có thể xuất hiện lúc một EA quản lý vị thế và người dùng cũng mở hộp đóng trên điện thoại. Điểm cần xác minh là trạng thái thật theo ticket.",
+ "category": "huong-dan",
+ "categoryName": "Hướng Dẫn Sàn",
+ "categories": [
+  "huong-dan",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Hướng Dẫn Sàn"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "errors",
+ "seriesOrder": 239,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Nếu nhiều thiết bị gửi thao tác, sắp xếp các lần gửi, phản hồi và deal theo thời gian. Không suy ra vị thế còn mở vì lệnh đóng từ một thiết bị báo lỗi.…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Xác định phạm vi lỗi",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách kiểm tra lại",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống chẩn đoán",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "kiem-tra-yeu-cau-lenh-bang-ordercheck-tren-mql5-truoc-khi-gui",
+  "mt5-yeu-cau-chung-chi-khi-doi-may-kiem-tra-gi",
+  "mt5-khong-ket-noi-duoc-no-connection-invalid-account"
+ ],
+ "html": "<p>MT5 có mã riêng khi vị thế cần xử lý đã đóng hoặc đã có lệnh đóng đang chờ. Lỗi có thể xuất hiện lúc một EA quản lý vị thế và người dùng cũng mở hộp đóng trên điện thoại. Điểm cần xác minh là trạng thái thật theo ticket.</p>\n<h2 id=\"setup\">Xác định phạm vi lỗi</h2><p>Ghi ticket vị thế, khối lượng còn lại và giờ gửi ở Trade hoặc nhật ký. Đọc phản hồi chính xác. Mở History theo đúng thời gian, tìm deal giảm hoặc đóng liên quan, đồng thời xem lệnh đóng còn đang xử lý hay không nếu nền tảng hiển thị.</p>\n<h2 id=\"verify\">Cách kiểm tra lại</h2><p>Nếu nhiều thiết bị gửi thao tác, sắp xếp các lần gửi, phản hồi và deal theo thời gian. Không suy ra vị thế còn mở vì lệnh đóng từ một thiết bị báo lỗi. Đối chiếu volume và mã trước khi cân nhắc hành động khác.</p>\n<h2 id=\"example\">Tình huống chẩn đoán</h2><p>Ví dụ demo ban đầu giữ Buy 0,20. EA đã đóng đủ, điện thoại gửi thao tác muộn hơn và báo vị thế đã đóng. History và Trade phải cùng khớp trước khi coi việc đóng đã hoàn tất.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.mql5.com/en/docs/constants/errorswarnings/enum_trade_return_codes\">Tài liệu chính thức MQL5</a></li><li><a href=\"/vi/mt5-khong-ket-noi-duoc-no-connection-invalid-account\">MT5 Không Kết Nối Được Với Sàn: Lỗi No Connection, Invalid Account Và 6 Bước Kiểm Tra</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

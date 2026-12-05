@@ -1,0 +1,62 @@
+{
+ "slug": "an-tam-chi-bao-tren-mt5-android-roi-mo-lai-cung-tham-so",
+ "lang": "vi",
+ "url": "/vi/an-tam-chi-bao-tren-mt5-android-roi-mo-lai-cung-tham-so",
+ "title": "Ẩn tạm chỉ báo trên MT5 Android rồi mở lại cùng tham số",
+ "seoTitle": "Ẩn tạm chỉ báo trên MT5 Android rồi mở lại cùng tham số",
+ "description": "Muốn nhìn nến rõ hơn trong vài phút, hãy dùng chức năng ẩn thay vì xóa chỉ báo trên MT5 Android. Điều này hữu ích khi bạn có nhiều đường màu hoặc cửa…",
+ "excerpt": "Muốn nhìn nến rõ hơn trong vài phút, hãy dùng chức năng ẩn thay vì xóa chỉ báo trên MT5 Android. Điều này hữu ích khi bạn có nhiều đường màu hoặc cửa sổ phụ và muốn đối chiếu chart với cùng cài đặt đã dùng.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Phân Tích Kỹ Thuật"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "charts",
+ "seriesOrder": 246,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Sau khi đọc giá xong, quay lại đúng danh sách để bật hiển thị. Nếu chỉ báo vẫn vắng mặt, xem có giới hạn timeframe trong cài đặt hay bạn đã đổi sang…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập trên biểu đồ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách đọc và kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống trên chart",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "cach-doc-atr-tren-mt5-theo-gia-point-va-pip",
+  "so-bollinger-bands-va-envelopes-tren-cung-bieu-do-mt5",
+  "cach-doc-ohlc-va-chi-bao-bang-data-window-mt5"
+ ],
+ "html": "<p>Muốn nhìn nến rõ hơn trong vài phút, hãy dùng chức năng ẩn thay vì xóa chỉ báo trên MT5 Android. Điều này hữu ích khi bạn có nhiều đường màu hoặc cửa sổ phụ và muốn đối chiếu chart với cùng cài đặt đã dùng.</p>\n<h2 id=\"setup\">Thiết lập trên biểu đồ</h2><p>Mở chart đang phân tích, nhấn biểu tượng Indicators và xem danh sách theo cửa sổ. Dùng Hide All nếu muốn làm sạch toàn bộ, hoặc chọn điều khiển ẩn cạnh một chỉ báo cụ thể khi có. Trước khi ẩn, ghi tên và tham số của công cụ mà bạn sẽ xem lại.</p>\n<h2 id=\"verify\">Cách đọc và kiểm tra</h2><p>Sau khi đọc giá xong, quay lại đúng danh sách để bật hiển thị. Nếu chỉ báo vẫn vắng mặt, xem có giới hạn timeframe trong cài đặt hay bạn đã đổi sang chart khác. Đối chiếu một nến đã đóng để xác nhận kết quả quay lại đúng trạng thái.</p>\n<h2 id=\"example\">Tình huống trên chart</h2><p>Ví dụ ẩn hai đường trung bình để đọc râu nến, sau đó bật lại và kiểm chu kỳ 20 và 50 vẫn còn trong danh sách.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/mobile-trading/android/help/chart/indicators\">MetaTrader 5 Help</a></li><li><a href=\"/vi/chi-bao\">Thư viện chỉ báo BackComTrader</a></li><li><a href=\"/vi/cach-doc-ohlc-va-chi-bao-bang-data-window-mt5\">Cách đọc OHLC và chỉ báo bằng Data Window MT5</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

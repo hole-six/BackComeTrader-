@@ -1,0 +1,62 @@
+{
+ "slug": "dua-cac-lan-khop-lenh-len-chart-mt5-de-doi-chieu-nhat-ky",
+ "lang": "vi",
+ "url": "/vi/dua-cac-lan-khop-lenh-len-chart-mt5-de-doi-chieu-nhat-ky",
+ "title": "Đưa các lần khớp lệnh lên chart MT5 để đối chiếu nhật ký",
+ "seoTitle": "Đưa các lần khớp lệnh lên chart MT5 để đối chiếu nhật ký",
+ "description": "Bạn có thể ghép vị trí khớp lệnh trên chart với deal trong History. Cách này hữu ích khi một yêu cầu được khớp nhiều lần và bạn muốn xem từng mốc giá…",
+ "excerpt": "Bạn có thể ghép vị trí khớp lệnh trên chart với deal trong History. Cách này hữu ích khi một yêu cầu được khớp nhiều lần và bạn muốn xem từng mốc giá hoặc giờ riêng trước khi ghi nhận xét về giao dịch.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Phân Tích Kỹ Thuật"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "charts",
+ "seriesOrder": 194,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Rê chuột qua từng mũi tên, lấy ticket, giá và volume đối chiếu với History. Nếu các dấu quá sát nhau, đổi sang M1 hoặc M5 và kiểm tra giờ máy chủ.…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập trên biểu đồ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách đọc và kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống trên chart",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "doi-chieu-gio-khop-lenh-mt5-voi-anh-va-nhat-ky",
+  "cach-doc-atr-tren-mt5-theo-gia-point-va-pip",
+  "cach-doc-ohlc-va-chi-bao-bang-data-window-mt5"
+ ],
+ "html": "<p>Bạn có thể ghép vị trí khớp lệnh trên chart với deal trong History. Cách này hữu ích khi một yêu cầu được khớp nhiều lần và bạn muốn xem từng mốc giá hoặc giờ riêng trước khi ghi nhận xét về giao dịch.</p>\n<h2 id=\"setup\">Thiết lập trên biểu đồ</h2><p>Mở Toolbox → History và chọn chế độ hiển thị deal, sau đó đặt khoảng ngày. Chọn deal cần xem rồi dùng Show on Chart và Add Deals cho symbol tương ứng nếu xuất hiện. Có thể bật Show trade history trong Properties để xem dấu khớp trên chart đang dùng.</p>\n<h2 id=\"verify\">Cách đọc và kiểm tra</h2><p>Rê chuột qua từng mũi tên, lấy ticket, giá và volume đối chiếu với History. Nếu các dấu quá sát nhau, đổi sang M1 hoặc M5 và kiểm tra giờ máy chủ. Trước khi chia sẻ ảnh, kiểm tra vùng nhìn để tránh lộ ticket hoặc thông tin tài khoản không cần thiết.</p>\n<h2 id=\"example\">Tình huống trên chart</h2><p>Ví dụ order 1 lot khớp thành hai deal 0,4 và 0,6 ở hai giá. Nhật ký cần ghi hai mốc khớp nếu đang hỏi tổng thể việc thực hiện lệnh.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/performing_deals\">MetaTrader 5 Help</a></li><li><a href=\"/vi/cach-doc-ohlc-va-chi-bao-bang-data-window-mt5\">Cách đọc OHLC và chỉ báo bằng Data Window MT5</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

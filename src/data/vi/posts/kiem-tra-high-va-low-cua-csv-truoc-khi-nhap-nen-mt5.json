@@ -1,0 +1,62 @@
+{
+ "slug": "kiem-tra-high-va-low-cua-csv-truoc-khi-nhap-nen-mt5",
+ "lang": "vi",
+ "url": "/vi/kiem-tra-high-va-low-cua-csv-truoc-khi-nhap-nen-mt5",
+ "title": "Kiểm tra High và Low của CSV trước khi nhập nến MT5",
+ "seoTitle": "Kiểm tra High và Low của CSV trước khi nhập nến MT5",
+ "description": "Dùng điều kiện mỗi hàng: High phải bằng hoặc cao hơn Open, Close và Low; Low phải bằng hoặc thấp hơn Open và Close. So cả đơn vị giá và định dạng số…",
+ "excerpt": "Dùng điều kiện mỗi hàng: High phải bằng hoặc cao hơn Open, Close và Low; Low phải bằng hoặc thấp hơn Open và Close. So cả đơn vị giá và định dạng số ngay lúc đọc file.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "testing",
+ "seriesOrder": 265,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Nhập thử một đoạn đạt kiểm tra vào Custom Symbol riêng rồi so chart M1 với file. Với khung lớn hơn, kiểm tra nến tổng hợp từ các phút con để tìm sai…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Chuẩn bị lượt thử",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Đọc kết quả",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ kiểm thử",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "chuan-bi-csv-nen-m1-de-nhap-custom-symbol-mt5",
+  "tao-ma-kiem-tra-va-nhap-du-lieu-nen-m1-tu-csv-vao-mt5",
+  "backtest-la-gi-backtest-ea-mt5"
+ ],
+ "html": "<p>Dùng điều kiện mỗi hàng: High phải bằng hoặc cao hơn Open, Close và Low; Low phải bằng hoặc thấp hơn Open và Close. So cả đơn vị giá và định dạng số ngay lúc đọc file.</p>\n<h2 id=\"setup\">Chuẩn bị lượt thử</h2><p>Ghi lại số hàng lỗi và timestamp đầu tiên. Nếu lỗi xảy ra hàng loạt sau một mốc, kiểm tra hoán đổi cột, dấu thập phân hoặc lỗi ghép hai file trước khi sửa từng dòng.</p>\n<h2 id=\"verify\">Đọc kết quả</h2><p>Nhập thử một đoạn đạt kiểm tra vào Custom Symbol riêng rồi so chart M1 với file. Với khung lớn hơn, kiểm tra nến tổng hợp từ các phút con để tìm sai khác do thiếu bản ghi.</p>\n<h2 id=\"example\">Ví dụ kiểm thử</h2><p>Ví dụ Open 100, High 99, Low 98, Close 100,5 vi phạm điều kiện High. Kiểm tra cột nguồn trước khi quyết định loại bản ghi đó khỏi bộ test.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading_advanced/custom_instruments\">MetaTrader 5 Help</a></li><li><a href=\"/vi/backtest-la-gi-backtest-ea-mt5\">Backtest Là Gì? Cách Backtest Chiến Lược Và EA Trên MT5 Strategy Tester</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

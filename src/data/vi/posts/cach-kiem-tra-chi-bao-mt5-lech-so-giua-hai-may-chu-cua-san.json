@@ -1,0 +1,62 @@
+{
+ "slug": "cach-kiem-tra-chi-bao-mt5-lech-so-giua-hai-may-chu-cua-san",
+ "lang": "vi",
+ "url": "/vi/cach-kiem-tra-chi-bao-mt5-lech-so-giua-hai-may-chu-cua-san",
+ "title": "Cách kiểm tra chỉ báo MT5 lệch số giữa hai máy chủ của sàn",
+ "seoTitle": "Cách kiểm tra chỉ báo MT5 lệch số giữa hai máy chủ của sàn",
+ "description": "Cùng tên chỉ báo và thông số vẫn có thể cho kết quả khác nếu dữ liệu đầu vào không giống. Khi đối chiếu giữa hai máy chủ MT5, hãy so biểu đồ giá đóng…",
+ "excerpt": "Cùng tên chỉ báo và thông số vẫn có thể cho kết quả khác nếu dữ liệu đầu vào không giống. Khi đối chiếu giữa hai máy chủ MT5, hãy so biểu đồ giá đóng và mốc mở nến trước, sau đó mới kiểm riêng phần tính toán của chỉ báo.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Phân Tích Kỹ Thuật"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "charts",
+ "seriesOrder": 294,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Giữ nguyên chu kỳ, phương pháp, Apply to và phiên bản chỉ báo trên hai máy. Nếu đầu vào vẫn lệch, ghi cột riêng cho độ lệch dữ liệu. Nếu đầu vào khớp…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập trên biểu đồ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách đọc và kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống trên chart",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "phan-biet-thong-bao-lenh-tu-may-chu-va-mt5-desktop",
+  "cach-doc-atr-tren-mt5-theo-gia-point-va-pip",
+  "cach-doc-ohlc-va-chi-bao-bang-data-window-mt5"
+ ],
+ "html": "<p>Cùng tên chỉ báo và thông số vẫn có thể cho kết quả khác nếu dữ liệu đầu vào không giống. Khi đối chiếu giữa hai máy chủ MT5, hãy so biểu đồ giá đóng và mốc mở nến trước, sau đó mới kiểm riêng phần tính toán của chỉ báo.</p>\n<h2 id=\"setup\">Thiết lập trên biểu đồ</h2><p>Mở hai chart của đúng biến thể symbol, ghi máy chủ, timeframe, số chữ số, giờ máy chủ và Chart mode. Dùng một thời điểm chung, sau khi đã quy đổi múi giờ, để đọc OHLC của nến hoàn tất. Với chỉ báo nhìn nhiều nến, thu cả chuỗi đủ dài chứ không chỉ một dòng.</p>\n<h2 id=\"verify\">Cách đọc và kiểm tra</h2><p>Giữ nguyên chu kỳ, phương pháp, Apply to và phiên bản chỉ báo trên hai máy. Nếu đầu vào vẫn lệch, ghi cột riêng cho độ lệch dữ liệu. Nếu đầu vào khớp nhưng chỉ báo lệch, thử bổ sung lịch sử trước đoạn đo rồi đối chiếu các giá trị xa vùng bắt đầu.</p>\n<h2 id=\"example\">Tình huống trên chart</h2><p>Hai nến cùng nhãn 09:00 trên hai sàn có thể bắt đầu ở hai thời điểm UTC khác nhau. Chuẩn hóa mốc trước khi dùng các con số để kết luận.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/charts_analysis/charts\">MetaTrader 5 Help</a></li><li><a href=\"/vi/chi-bao\">Thư viện chỉ báo BackComTrader</a></li><li><a href=\"/vi/cach-doc-ohlc-va-chi-bao-bang-data-window-mt5\">Cách đọc OHLC và chỉ báo bằng Data Window MT5</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

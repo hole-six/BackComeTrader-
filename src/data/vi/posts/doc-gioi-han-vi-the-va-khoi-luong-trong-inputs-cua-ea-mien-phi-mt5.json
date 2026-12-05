@@ -1,0 +1,62 @@
+{
+ "slug": "doc-gioi-han-vi-the-va-khoi-luong-trong-inputs-cua-ea-mien-phi-mt5",
+ "lang": "vi",
+ "url": "/vi/doc-gioi-han-vi-the-va-khoi-luong-trong-inputs-cua-ea-mien-phi-mt5",
+ "title": "Đọc giới hạn vị thế và khối lượng trong Inputs của EA miễn phí MT5",
+ "seoTitle": "Đọc giới hạn vị thế và khối lượng trong Inputs của EA miễn phí MT5",
+ "description": "Các trường tên Lot, Max Orders hoặc Multiplier có thể mang nghĩa khác nhau tùy nhà phát triển. Trước khi chạy demo, đọc tài liệu của EA và ghi lại bộ…",
+ "excerpt": "Các trường tên Lot, Max Orders hoặc Multiplier có thể mang nghĩa khác nhau tùy nhà phát triển. Trước khi chạy demo, đọc tài liệu của EA và ghi lại bộ tham số gốc. Xác định trường nào đặt khối lượng ban đầu, trường nào giới hạn tổng vị thế và trường nào thay đổi khối lượng sau kết quả trước.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "testing",
+ "seriesOrder": 220,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Nếu không rõ EA sẽ làm gì khi chạm giới hạn, hỏi nhà phát triển hoặc dùng lượt test không can thiệp vào tài khoản thật. Ghi input thử, kỳ dữ liệu và số…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Chuẩn bị lượt thử",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Đọc kết quả",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ kiểm thử",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "doc-gioi-han-equity-trong-cai-dat-mt5-signals",
+  "chuan-bi-csv-nen-m1-de-nhap-custom-symbol-mt5",
+  "backtest-la-gi-backtest-ea-mt5"
+ ],
+ "html": "<p>Các trường tên Lot, Max Orders hoặc Multiplier có thể mang nghĩa khác nhau tùy nhà phát triển. Trước khi chạy demo, đọc tài liệu của EA và ghi lại bộ tham số gốc. Xác định trường nào đặt khối lượng ban đầu, trường nào giới hạn tổng vị thế và trường nào thay đổi khối lượng sau kết quả trước.</p>\n<h2 id=\"setup\">Chuẩn bị lượt thử</h2><p>So ngay các giá trị với Min Volume và Volume Step của mã trên tài khoản demo. Tạo bài thử ngắn để kiểm tra EA có giữ đúng giới hạn khi gặp nhiều tín hiệu. Tách lệnh chờ, vị thế đã mở và số lần khớp từng phần khi thống kê.</p>\n<h2 id=\"verify\">Đọc kết quả</h2><p>Nếu không rõ EA sẽ làm gì khi chạm giới hạn, hỏi nhà phát triển hoặc dùng lượt test không can thiệp vào tài khoản thật. Ghi input thử, kỳ dữ liệu và số lệnh để người khác có thể chạy lại phép kiểm tra.</p>\n<h2 id=\"example\">Ví dụ kiểm thử</h2><p>Một EA hiển thị Lot 0,01 và Multiplier 2 có thể gửi chuỗi khối lượng tăng dần nếu cấu hình cho phép. Đọc log khối lượng từng yêu cầu thay vì chỉ nhìn cài đặt Lot ban đầu.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/algotrading/trade_robots_indicators\">MetaTrader 5 Help</a></li><li><a href=\"/vi/app/bot-ea\">Nam Anh EA và điều kiện nhận miễn phí</a></li><li><a href=\"/vi/backtest-la-gi-backtest-ea-mt5\">Backtest Là Gì? Cách Backtest Chiến Lược Và EA Trên MT5 Strategy Tester</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

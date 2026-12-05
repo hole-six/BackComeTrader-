@@ -1,0 +1,62 @@
+{
+ "slug": "dat-ten-global-variable-cua-terminal-de-hai-ea-mt5-khong-ghi-de-nhau",
+ "lang": "vi",
+ "url": "/vi/dat-ten-global-variable-cua-terminal-de-hai-ea-mt5-khong-ghi-de-nhau",
+ "title": "Đặt tên Global Variable của terminal để hai EA MT5 không ghi đè nhau",
+ "seoTitle": "Đặt tên Global Variable của terminal để hai EA MT5 không ghi đè nhau",
+ "description": "Global Variables của terminal cho nhiều chương trình MQL5 trong cùng terminal đọc và ghi. Chúng khác biến toàn cục khai báo bên trong một EA. Một tên…",
+ "excerpt": "Global Variables của terminal cho nhiều chương trình MQL5 trong cùng terminal đọc và ghi. Chúng khác biến toàn cục khai báo bên trong một EA. Một tên chung như last_bar có thể khiến chương trình A đọc trạng thái do chương trình B để lại.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "tools",
+ "seriesOrder": 200,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Xác nhận điều kiện khi tạo, cập nhật và xóa từng khóa. Trước khi khôi phục trạng thái, đối soát lịch sử tài khoản để giá trị còn lưu không thay thế…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách kiểm chứng",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thử nghiệm",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "ontick-trong-mql5-co-chay-mot-lan-cho-moi-tick-khong",
+  "lap-lich-ontimer-cho-ea-mt5-va-kiem-tra-lan-chay-bi-bo-qua",
+  "tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai"
+ ],
+ "html": "<p>Global Variables của terminal cho nhiều chương trình MQL5 trong cùng terminal đọc và ghi. Chúng khác biến toàn cục khai báo bên trong một EA. Một tên chung như last_bar có thể khiến chương trình A đọc trạng thái do chương trình B để lại.</p>\n<h2 id=\"setup\">Thiết lập</h2><p>Đặt tiền tố theo tên EA, phiên bản cấu trúc, tài khoản hoặc chế độ demo, symbol, timeframe và vai trò của giá trị. Ghi cách chuyển dữ liệu khi đổi cấu trúc; nếu bản cũ không tương thích, tạo khóa mới thay vì diễn giải theo định dạng khác.</p>\n<h2 id=\"verify\">Cách kiểm chứng</h2><p>Xác nhận điều kiện khi tạo, cập nhật và xóa từng khóa. Trước khi khôi phục trạng thái, đối soát lịch sử tài khoản để giá trị còn lưu không thay thế bằng chứng phía máy chủ. Chỉ xóa khóa của chính chương trình.</p>\n<h2 id=\"example\">Tình huống thử nghiệm</h2><p>Trên demo, mở hai chart EURUSD ở M15 và H1. Lưu mốc nến ở cả hai rồi khởi động lại. Nếu mỗi EA lấy đúng mốc cũ của khung mình, cách phân vùng đã giải quyết tình huống trùng khóa trong thử nghiệm.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.mql5.com/en/docs/globals\">Tài liệu chính thức MQL5</a></li><li><a href=\"/vi/tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai\">Tìm đúng Data Folder của MT5 khi máy có nhiều bản cài</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

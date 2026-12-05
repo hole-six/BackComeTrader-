@@ -1,0 +1,62 @@
+{
+ "slug": "phan-biet-text-va-text-label-khi-ghi-chu-chart-mt5",
+ "lang": "vi",
+ "url": "/vi/phan-biet-text-va-text-label-khi-ghi-chu-chart-mt5",
+ "title": "Phân biệt Text và Text Label khi ghi chú chart MT5",
+ "seoTitle": "Phân biệt Text và Text Label khi ghi chú chart MT5",
+ "description": "Chọn Text khi nội dung cần đi cùng một cây nến hoặc mức giá. Chọn Text Label khi muốn lời nhắc đứng ở góc cửa sổ trong lúc cuộn biểu đồ. Thử cả hai…",
+ "excerpt": "Chọn Text khi nội dung cần đi cùng một cây nến hoặc mức giá. Chọn Text Label khi muốn lời nhắc đứng ở góc cửa sổ trong lúc cuộn biểu đồ. Thử cả hai trên một chart để thấy khác biệt qua cách các tọa độ thay đổi.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Phân Tích Kỹ Thuật"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "charts",
+ "seriesOrder": 182,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Cuộn chart qua vùng lịch sử rồi đổi zoom và thu hẹp cửa sổ. Text tiếp tục gắn với tọa độ nến hoặc giá và có thể ra khỏi màn hình. Text Label cố định…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập trên biểu đồ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách đọc và kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống trên chart",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "phan-biet-thong-bao-lenh-tu-may-chu-va-mt5-desktop",
+  "cach-doc-atr-tren-mt5-theo-gia-point-va-pip",
+  "cach-doc-ohlc-va-chi-bao-bang-data-window-mt5"
+ ],
+ "html": "<p>Chọn Text khi nội dung cần đi cùng một cây nến hoặc mức giá. Chọn Text Label khi muốn lời nhắc đứng ở góc cửa sổ trong lúc cuộn biểu đồ. Thử cả hai trên một chart để thấy khác biệt qua cách các tọa độ thay đổi.</p>\n<h2 id=\"setup\">Thiết lập trên biểu đồ</h2><p>Đặt Text cạnh một nến đã đóng và điền nội dung trong Properties. Tiếp theo thêm Text Label ở một góc, chọn Corner, Anchor và khoảng cách X/Y tính theo pixel. Dùng hai màu hoặc hai tên mô tả khác nhau để tìm nhanh trong Object List.</p>\n<h2 id=\"verify\">Cách đọc và kiểm tra</h2><p>Cuộn chart qua vùng lịch sử rồi đổi zoom và thu hẹp cửa sổ. Text tiếp tục gắn với tọa độ nến hoặc giá và có thể ra khỏi màn hình. Text Label cố định theo góc đã chọn, nên kiểm thêm lúc mở cùng template trên màn hình có kích thước khác.</p>\n<h2 id=\"example\">Tình huống trên chart</h2><p>Chú thích “tin lúc 15:30” hợp với Text gắn vào mốc thời gian. Lời nhắc “giờ máy chủ UTC+2” hợp với Text Label ở góc, miễn là bạn cập nhật khi độ lệch thay đổi.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/objects/graphical_objects\">MetaTrader 5 Help</a></li><li><a href=\"/vi/cach-doc-ohlc-va-chi-bao-bang-data-window-mt5\">Cách đọc OHLC và chỉ báo bằng Data Window MT5</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

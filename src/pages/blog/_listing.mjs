@@ -50,11 +50,22 @@ const catIcon = (c, svg, px) => (MUSE_CAT[c.slug] ? `<img src="/assets/img/icons
 
 const catChip = (c) => (c ?`<span class="bcx-card-cat"><span aria-hidden="true" class="bcx-dot" style="background:${esc(c.dot || c.color)}"></span>${t2h(c.label)}</span>` : '');
 
+function editorGroup(post) {
+ const title = dec(post.title);
+ if (post.seriesGroup === 'rebates' || post.seriesGroup === 'reports' || post.category === 'quan-ly-von') return 'reports';
+ if (/\b(?:EA|MQL[45]|VPS|backtest)\b/i.test(title) || ['testing', 'vps'].includes(post.seriesGroup)) return 'automation';
+ if (/chỉ báo|\bindicator\b/i.test(title)) return 'indicators';
+ if (post.seriesGroup === 'tools') return 'automation';
+ if (post.seriesGroup === 'charts' || post.category === 'phan-tich-ky-thuat') return 'charts';
+ if (['orders', 'basics'].includes(post.seriesGroup) || post.category === 'kien-thuc') return 'orders';
+ return 'setup';
+}
+
 export function gridCard(blog, p, cls = '', noCat = false, filterable = false) {
   const s = S[blog.lang];
   const c = noCat ? null : blog.primaryCat(p);
   const filterData = filterable
-    ? ` data-editor-item data-editor-text="${esc(dec([p.title, p.description, ...p.tags].filter(Boolean).join(' ')))}" data-editor-date="${esc(p.publishedAt || p.published || '')}"`
+    ? ` data-editor-item data-editor-text="${esc(dec([p.title, p.description, ...p.tags].filter(Boolean).join(' ')))}" data-editor-date="${esc(p.publishedAt || p.published || '')}" data-editor-group="${esc(editorGroup(p))}"`
     : '';
   return `<a href="/${blog.lang}/${esc(p.slug)}" class="bcx-card bcx-card--grid bc-spot ${cls}"${filterData}>
 <img ${coverAttrs(p, 'auto, (max-width:639px) 112px, (max-width:1023px) calc(50vw - 34px), 418px')} alt="${esc(p.coverAlt || p.title)}" width="1920" height="1080" loading="lazy" fetchpriority="low" decoding="async" class="bcx-card-img">

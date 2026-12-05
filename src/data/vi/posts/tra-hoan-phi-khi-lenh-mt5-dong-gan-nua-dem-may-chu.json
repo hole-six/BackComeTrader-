@@ -1,0 +1,62 @@
+{
+ "slug": "tra-hoan-phi-khi-lenh-mt5-dong-gan-nua-dem-may-chu",
+ "lang": "vi",
+ "url": "/vi/tra-hoan-phi-khi-lenh-mt5-dong-gan-nua-dem-may-chu",
+ "title": "Tra hoàn phí khi lệnh MT5 đóng gần nửa đêm máy chủ",
+ "seoTitle": "Tra hoàn phí khi lệnh MT5 đóng gần nửa đêm máy chủ",
+ "description": "Lấy thời gian đóng trong History và ghi rõ múi giờ của máy chủ tại ngày đó. Đây là mốc khớp lệnh; ngày ghi nhận hoàn có thể được tính theo kỳ của dịch…",
+ "excerpt": "Lấy thời gian đóng trong History và ghi rõ múi giờ của máy chủ tại ngày đó. Đây là mốc khớp lệnh; ngày ghi nhận hoàn có thể được tính theo kỳ của dịch vụ hoặc của sàn.",
+ "category": "hoan-phi",
+ "categoryName": "Hoàn Phí & Ưu Đãi",
+ "categories": [
+  "hoan-phi",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Hoàn Phí & Ưu Đãi"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "rebates",
+ "seriesOrder": 177,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Giữ cùng một ticket khi xem nhiều báo cáo để tránh đếm lại. Nếu chưa thấy sau kỳ dự kiến, gửi mốc UTC, giờ hiển thị, symbol và volume để hỗ trợ xác…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Dữ liệu từ terminal",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Đối chiếu với kỳ hoàn phí",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ tra soát",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "lay-ma-tai-khoan-va-ticket-mt5-de-tra-mot-khoan-hoan-phi-forex",
+  "doi-chieu-hoan-phi-khi-mot-vi-the-mt5-dong-nhieu-phan",
+  "backcom-la-gi-hoan-phi-giao-dich"
+ ],
+ "html": "<p>Lấy thời gian đóng trong History và ghi rõ múi giờ của máy chủ tại ngày đó. Đây là mốc khớp lệnh; ngày ghi nhận hoàn có thể được tính theo kỳ của dịch vụ hoặc của sàn.</p>\n<h2 id=\"setup\">Dữ liệu từ terminal</h2><p>Đổi thời gian đóng sang múi giờ mà báo cáo đối soát dùng. Đối chiếu kỳ trước và kỳ sau nếu giao dịch nằm sát ranh giới, đồng thời kiểm tra liên kết tài khoản và điều kiện cụ thể.</p>\n<h2 id=\"verify\">Đối chiếu với kỳ hoàn phí</h2><p>Giữ cùng một ticket khi xem nhiều báo cáo để tránh đếm lại. Nếu chưa thấy sau kỳ dự kiến, gửi mốc UTC, giờ hiển thị, symbol và volume để hỗ trợ xác nhận phạm vi xử lý.</p>\n<h2 id=\"example\">Ví dụ tra soát</h2><p>Ví dụ lệnh đóng 23:50 UTC+2 ngày 3 là 04:50 ngày 4 ở Việt Nam. Danh sách lọc theo từng ngày chỉ khớp khi hai phía dùng cùng quy ước ngày.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/performing_deals\">MetaTrader 5 Help</a></li><li><a href=\"/vi/app/rebates\">Bảng hoàn phí BackComTrader</a></li><li><a href=\"/vi/backcom-la-gi-hoan-phi-giao-dich\">Backcom là gì? Cách tính hoàn phí Forex và chọn dịch vụ</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

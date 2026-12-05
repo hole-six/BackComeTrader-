@@ -1,0 +1,62 @@
+{
+ "slug": "ghep-phan-hoi-va-deal-bang-ontradetransaction-trong-ea-mt5",
+ "lang": "vi",
+ "url": "/vi/ghep-phan-hoi-va-deal-bang-ontradetransaction-trong-ea-mt5",
+ "title": "Ghép phản hồi và deal bằng OnTradeTransaction trong EA MT5",
+ "seoTitle": "Ghép phản hồi và deal bằng OnTradeTransaction trong EA MT5",
+ "description": "Một thao tác giao dịch có thể tạo nhiều sự kiện, chẳng hạn tiếp nhận yêu cầu, thêm order, tạo deal rồi cập nhật lịch sử. OnTradeTransaction không đảm…",
+ "excerpt": "Một thao tác giao dịch có thể tạo nhiều sự kiện, chẳng hạn tiếp nhận yêu cầu, thêm order, tạo deal rồi cập nhật lịch sử. OnTradeTransaction không đảm bảo chúng đến theo thứ tự người viết EA hình dung. Xây log theo loại giao dịch và các ID liên quan thay vì diễn giải từng sự kiện là một lệnh đã hoàn tất.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "tools",
+ "seriesOrder": 164,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Giữ handler ngắn, ví dụ lưu thông tin tối thiểu rồi thực hiện tổng hợp ngoài nhánh nhận sự kiện. Hàng đợi có giới hạn và trạng thái tài khoản có thể…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách kiểm chứng",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thử nghiệm",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "ontick-trong-mql5-co-chay-mot-lan-cho-moi-tick-khong",
+  "lap-lich-ontimer-cho-ea-mt5-va-kiem-tra-lan-chay-bi-bo-qua",
+  "tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai"
+ ],
+ "html": "<p>Một thao tác giao dịch có thể tạo nhiều sự kiện, chẳng hạn tiếp nhận yêu cầu, thêm order, tạo deal rồi cập nhật lịch sử. OnTradeTransaction không đảm bảo chúng đến theo thứ tự người viết EA hình dung. Xây log theo loại giao dịch và các ID liên quan thay vì diễn giải từng sự kiện là một lệnh đã hoàn tất.</p>\n<h2 id=\"setup\">Thiết lập</h2><p>Kiểm tra trans.type trước khi đọc các trường phụ thuộc loại. Dùng request và result khi xử lý TRADE_TRANSACTION_REQUEST; với sự kiện liên quan order hoặc deal, đọc ID phù hợp trong trans và đối chiếu lại với tài khoản. Ghi thời gian và chuỗi ID để ghép các lần khớp từng phần.</p>\n<h2 id=\"verify\">Cách kiểm chứng</h2><p>Giữ handler ngắn, ví dụ lưu thông tin tối thiểu rồi thực hiện tổng hợp ngoài nhánh nhận sự kiện. Hàng đợi có giới hạn và trạng thái tài khoản có thể tiếp tục đổi khi một sự kiện đang được xử lý. Xem History để xác nhận trạng thái hiện tại khi nhật ký và ảnh giao diện khác nhau.</p>\n<h2 id=\"example\">Tình huống thử nghiệm</h2><p>Trên demo, tìm một yêu cầu có nhiều giao dịch thành phần hoặc hủy một lệnh chờ rồi ghi trọn chuỗi sự kiện. Kết quả tổng hợp phải dựa vào ticket và trạng thái, không dựa vào giả định sự kiện cuối là một deal.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.mql5.com/en/docs/event_handlers/ontradetransaction\">Tài liệu chính thức MQL5</a></li><li><a href=\"/vi/tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai\">Tìm đúng Data Folder của MT5 khi máy có nhiều bản cài</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

@@ -1,0 +1,62 @@
+{
+ "slug": "xuat-nhat-ky-csv-co-tieng-viet-tu-mql5-ma-mo-bang-tinh-khong-loi-chu",
+ "lang": "vi",
+ "url": "/vi/xuat-nhat-ky-csv-co-tieng-viet-tu-mql5-ma-mo-bang-tinh-khong-loi-chu",
+ "title": "Xuất nhật ký CSV có tiếng Việt từ MQL5 mà mở bảng tính không lỗi chữ",
+ "seoTitle": "Xuất nhật ký CSV có tiếng Việt từ MQL5 mà mở bảng tính không lỗi chữ",
+ "description": "Các file CSV do MQL5 tạo có thể mở sai dấu khi công cụ đọc mặc định dùng bộ mã hoặc dấu phân cách khác. Quy định rõ UTF-8 và delimiter ở bước ghi. Chọn…",
+ "excerpt": "Các file CSV do MQL5 tạo có thể mở sai dấu khi công cụ đọc mặc định dùng bộ mã hoặc dấu phân cách khác. Quy định rõ UTF-8 và delimiter ở bước ghi. Chọn tùy chọn mã hóa phù hợp khi mở file, ví dụ chế độ ANSI với codepage CP_UTF8 theo tham số FileOpen.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "tools",
+ "seriesOrder": 284,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Mở lại file bằng trình soạn thảo có hỗ trợ UTF-8 trước, rồi dùng tính năng Import Text/CSV của bảng tính với đúng encoding và delimiter. Tách cột log…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách kiểm chứng",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thử nghiệm",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "ontick-trong-mql5-co-chay-mot-lan-cho-moi-tick-khong",
+  "lap-lich-ontimer-cho-ea-mt5-va-kiem-tra-lan-chay-bi-bo-qua",
+  "tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai"
+ ],
+ "html": "<p>Các file CSV do MQL5 tạo có thể mở sai dấu khi công cụ đọc mặc định dùng bộ mã hoặc dấu phân cách khác. Quy định rõ UTF-8 và delimiter ở bước ghi. Chọn tùy chọn mã hóa phù hợp khi mở file, ví dụ chế độ ANSI với codepage CP_UTF8 theo tham số FileOpen.</p>\n<h2 id=\"setup\">Thiết lập</h2><p>Ghi một dòng tiêu đề và định dạng cột ổn định cho symbol, timestamp, giá, trạng thái và ghi chú. Chọn dấu phân cách hợp với nơi nhận. Khi phần thập phân và dấu phân cách dễ lẫn, thử tab hoặc cấu hình kiểu nhập để bảo toàn cột số.</p>\n<h2 id=\"verify\">Cách kiểm chứng</h2><p>Mở lại file bằng trình soạn thảo có hỗ trợ UTF-8 trước, rồi dùng tính năng Import Text/CSV của bảng tính với đúng encoding và delimiter. Tách cột log chứa thông tin nhạy cảm khỏi tài liệu chia sẻ.</p>\n<h2 id=\"example\">Tình huống thử nghiệm</h2><p>Tạo một dòng giả lập có chữ “Đã kiểm tra”, giá 1,08420 theo định dạng địa phương và giờ máy chủ. Kiểm tra dấu, số cột và giá đọc lại trước khi xuất nhật ký dài.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.mql5.com/en/docs/files/fileopen\">Tài liệu chính thức MQL5</a></li><li><a href=\"/vi/tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai\">Tìm đúng Data Folder của MT5 khi máy có nhiều bản cài</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

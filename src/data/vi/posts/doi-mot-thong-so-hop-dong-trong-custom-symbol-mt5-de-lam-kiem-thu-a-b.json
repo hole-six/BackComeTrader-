@@ -1,0 +1,62 @@
+{
+ "slug": "doi-mot-thong-so-hop-dong-trong-custom-symbol-mt5-de-lam-kiem-thu-a-b",
+ "lang": "vi",
+ "url": "/vi/doi-mot-thong-so-hop-dong-trong-custom-symbol-mt5-de-lam-kiem-thu-a-b",
+ "title": "Đổi một thông số hợp đồng trong Custom Symbol MT5 để làm kiểm thử A/B",
+ "seoTitle": "Đổi một thông số hợp đồng trong Custom Symbol MT5 để làm kiểm thử A/B",
+ "description": "Sao chép bộ dữ liệu, ghi các thông số gốc và chọn đúng một biến cần đánh giá, chẳng hạn Tick Size hoặc Volume Step. Giữ symbol gốc của broker nguyên…",
+ "excerpt": "Sao chép bộ dữ liệu, ghi các thông số gốc và chọn đúng một biến cần đánh giá, chẳng hạn Tick Size hoặc Volume Step. Giữ symbol gốc của broker nguyên trong phép so sánh.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "testing",
+ "seriesOrder": 277,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Lưu thực thể thử, phiên bản input và đơn vị của biến đã thay đổi. Nếu phép đổi tác động nhiều luồng, kiểm tra từng khác biệt trong Journal để giải thích.",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Chuẩn bị lượt thử",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Đọc kết quả",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ kiểm thử",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "chuan-bi-csv-nen-m1-de-nhap-custom-symbol-mt5",
+  "vi-sao-icustom-tai-duoc-tren-chart-mt5-nhung-thieu-chi-bao-trong-tester",
+  "backtest-la-gi-backtest-ea-mt5"
+ ],
+ "html": "<p>Sao chép bộ dữ liệu, ghi các thông số gốc và chọn đúng một biến cần đánh giá, chẳng hạn Tick Size hoặc Volume Step. Giữ symbol gốc của broker nguyên trong phép so sánh.</p>\n<h2 id=\"setup\">Chuẩn bị lượt thử</h2><p>Tạo hai cấu hình thử có cùng OHLC, kỳ, tiền nạp và EA. Chạy từng cấu hình rồi đối chiếu lệnh bị từ chối, giá làm tròn và volume thực trong báo cáo thay vì chỉ xem lãi lỗ.</p>\n<h2 id=\"verify\">Đọc kết quả</h2><p>Lưu thực thể thử, phiên bản input và đơn vị của biến đã thay đổi. Nếu phép đổi tác động nhiều luồng, kiểm tra từng khác biệt trong Journal để giải thích.</p>\n<h2 id=\"example\">Ví dụ kiểm thử</h2><p>Ví dụ A dùng step 0,01 và B dùng 0,10. Với yêu cầu 0,03, điểm cần xác nhận là A và B chấp nhận, làm tròn hoặc từ chối thế nào trước khi so hiệu quả chung.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading_advanced/custom_instruments\">MetaTrader 5 Help</a></li><li><a href=\"/vi/backtest-la-gi-backtest-ea-mt5\">Backtest Là Gì? Cách Backtest Chiến Lược Và EA Trên MT5 Strategy Tester</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

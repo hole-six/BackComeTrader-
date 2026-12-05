@@ -1,0 +1,62 @@
+{
+ "slug": "doc-lai-orderselect-trong-mt4-truoc-khi-dung-du-lieu-lenh",
+ "lang": "vi",
+ "url": "/vi/doc-lai-orderselect-trong-mt4-truoc-khi-dung-du-lieu-lenh",
+ "title": "Đọc lại OrderSelect trong MT4 trước khi dùng dữ liệu lệnh",
+ "seoTitle": "Đọc lại OrderSelect trong MT4 trước khi dùng dữ liệu lệnh",
+ "description": "OrderSelect sao chép dữ liệu của lệnh được chọn vào vùng đọc của chương trình MQL4. Những hàm như OrderLots, OrderStopLoss và OrderCloseTime sau đó trả…",
+ "excerpt": "OrderSelect sao chép dữ liệu của lệnh được chọn vào vùng đọc của chương trình MQL4. Những hàm như OrderLots, OrderStopLoss và OrderCloseTime sau đó trả thuộc tính của bản sao đã chọn. Trong thời gian xử lý, máy chủ hoặc thao tác tay có thể thay trạng thái của lệnh, làm bản sao trở nên cũ.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT4",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "tools",
+ "seriesOrder": 180,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Khi duyệt nhiều lệnh, ghi symbol và định danh chiến lược của bản ghi bạn chọn. Nếu có thay đổi trong tập lệnh khi duyệt, cần đọc lại tổng số và xác…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách kiểm chứng",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thử nghiệm",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "ontick-trong-mql5-co-chay-mot-lan-cho-moi-tick-khong",
+  "lap-lich-ontimer-cho-ea-mt5-va-kiem-tra-lan-chay-bi-bo-qua",
+  "tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai"
+ ],
+ "html": "<p>OrderSelect sao chép dữ liệu của lệnh được chọn vào vùng đọc của chương trình MQL4. Những hàm như OrderLots, OrderStopLoss và OrderCloseTime sau đó trả thuộc tính của bản sao đã chọn. Trong thời gian xử lý, máy chủ hoặc thao tác tay có thể thay trạng thái của lệnh, làm bản sao trở nên cũ.</p>\n<h2 id=\"setup\">Thiết lập</h2><p>Đối soát ticket và gọi chọn lại ngay trước khi dựa vào thông tin quan trọng. Luôn kiểm tra boolean, và sau khi chọn theo ticket, đọc thời gian đóng để nhận biết bản ghi còn hoạt động hay thuộc lịch sử. Đừng kết luận cùng chỉ mục trong danh sách luôn chỉ cùng ticket.</p>\n<h2 id=\"verify\">Cách kiểm chứng</h2><p>Khi duyệt nhiều lệnh, ghi symbol và định danh chiến lược của bản ghi bạn chọn. Nếu có thay đổi trong tập lệnh khi duyệt, cần đọc lại tổng số và xác nhận từng ticket trước bước tiếp theo. Lỗi quyền hoặc không tìm thấy cũng cần được ghi riêng.</p>\n<h2 id=\"example\">Tình huống thử nghiệm</h2><p>Trên demo, đọc Stop Loss một ticket, sửa nó từ giao diện rồi gọi chọn lại trước khi in. Nếu log trước đó vẫn giữ mức cũ, sự khác biệt cho thấy giá trị getter phụ thuộc bản sao nào được dùng.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://docs.mql4.com/trading/orderselect\">Tài liệu chính thức MQL4</a></li><li><a href=\"/vi/tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai\">Tìm đúng Data Folder của MT5 khi máy có nhiều bản cài</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

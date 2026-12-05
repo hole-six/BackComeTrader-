@@ -1,0 +1,63 @@
+{
+ "slug": "doc-dung-don-vi-cent-trong-mt4-mt5-khi-doi-chieu-hoan-phi",
+ "lang": "vi",
+ "url": "/vi/doc-dung-don-vi-cent-trong-mt4-mt5-khi-doi-chieu-hoan-phi",
+ "title": "Đọc đúng đơn vị cent trong MT4/MT5 khi đối chiếu hoàn phí",
+ "seoTitle": "Đọc đúng đơn vị cent trong MT4/MT5 khi đối chiếu hoàn phí",
+ "description": "Mở báo cáo của đúng tài khoản và tìm Deposit Currency. Tài khoản cent có thể dùng cách ghi riêng theo sàn, vì vậy ghi nguyên mã tiền tệ xuất hiện trước…",
+ "excerpt": "Mở báo cáo của đúng tài khoản và tìm Deposit Currency. Tài khoản cent có thể dùng cách ghi riêng theo sàn, vì vậy ghi nguyên mã tiền tệ xuất hiện trước khi quy đổi.",
+ "category": "hoan-phi",
+ "categoryName": "Hoàn Phí & Ưu Đãi",
+ "categories": [
+  "hoan-phi",
+  "forex"
+ ],
+ "tags": [
+  "MT4",
+  "MT5",
+  "MetaTrader",
+  "Hoàn Phí & Ưu Đãi"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "rebates",
+ "seriesOrder": 185,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Xem Specification trước khi chuẩn hóa lot; không mặc định tài khoản cent và tài khoản chuẩn dùng cùng cỡ hợp đồng. Đối chiếu với một giao dịch mẫu có…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Dữ liệu từ terminal",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Đối chiếu với kỳ hoàn phí",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ tra soát",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "doi-chieu-hoan-phi-khi-mot-vi-the-mt5-dong-nhieu-phan",
+  "lap-bang-quy-chieu-ma-giao-dich-mt5-voi-bang-hoan-phi-cua-san",
+  "backcom-la-gi-hoan-phi-giao-dich"
+ ],
+ "html": "<p>Mở báo cáo của đúng tài khoản và tìm Deposit Currency. Tài khoản cent có thể dùng cách ghi riêng theo sàn, vì vậy ghi nguyên mã tiền tệ xuất hiện trước khi quy đổi.</p>\n<h2 id=\"setup\">Dữ liệu từ terminal</h2><p>Tách đơn vị số dư và phí khỏi đơn vị bảng hoàn tiền. Nếu bảng của sàn ghi số tiền theo cent, hỏi quy tắc quy đổi chính thức của tài khoản và giữ hai cột gốc/quy đổi.</p>\n<h2 id=\"verify\">Đối chiếu với kỳ hoàn phí</h2><p>Xem Specification trước khi chuẩn hóa lot; không mặc định tài khoản cent và tài khoản chuẩn dùng cùng cỡ hợp đồng. Đối chiếu với một giao dịch mẫu có đủ volume và chứng từ.</p>\n<h2 id=\"example\">Ví dụ tra soát</h2><p>Nếu báo cáo ghi 250 đơn vị cent và sàn xác định 100 cent = 1 USD, đó là 2,50 USD. Chỉ dùng phép chia khi tài liệu sàn xác nhận đơn vị gốc.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading_advanced/history_report\">MetaTrader 5 Help</a></li><li><a href=\"/vi/app/rebates\">Bảng hoàn phí BackComTrader</a></li><li><a href=\"/vi/backcom-la-gi-hoan-phi-giao-dich\">Backcom là gì? Cách tính hoàn phí Forex và chọn dịch vụ</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

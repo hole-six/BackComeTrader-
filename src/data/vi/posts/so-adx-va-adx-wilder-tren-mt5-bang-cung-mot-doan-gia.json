@@ -1,0 +1,62 @@
+{
+ "slug": "so-adx-va-adx-wilder-tren-mt5-bang-cung-mot-doan-gia",
+ "lang": "vi",
+ "url": "/vi/so-adx-va-adx-wilder-tren-mt5-bang-cung-mot-doan-gia",
+ "title": "So ADX và ADX Wilder trên MT5 bằng cùng một đoạn giá",
+ "seoTitle": "So ADX và ADX Wilder trên MT5 bằng cùng một đoạn giá",
+ "description": "Khi lập nhật ký trên MT5, ghi đầy đủ tên Average Directional Movement Index hoặc Average Directional Movement Index Wilder. Cả hai đều hiển thị đường…",
+ "excerpt": "Khi lập nhật ký trên MT5, ghi đầy đủ tên Average Directional Movement Index hoặc Average Directional Movement Index Wilder. Cả hai đều hiển thị đường ADX và các đường chỉ hướng, nhưng MT5 cung cấp hai triển khai, trong đó bản Wilder áp dụng thuật toán làm mượt theo tài liệu của Wilder.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Phân Tích Kỹ Thuật"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "charts",
+ "seriesOrder": 122,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Quan sát đoạn có biến động mạnh sau chuỗi nến hẹp, rồi lấy thêm điểm ở giai đoạn tương đối ổn định. Điều này cho thấy chênh lệch thực tế thay vì dựa…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập trên biểu đồ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách đọc và kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống trên chart",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "cach-doc-atr-tren-mt5-theo-gia-point-va-pip",
+  "so-bollinger-bands-va-envelopes-tren-cung-bieu-do-mt5",
+  "cach-doc-ohlc-va-chi-bao-bang-data-window-mt5"
+ ],
+ "html": "<p>Khi lập nhật ký trên MT5, ghi đầy đủ tên Average Directional Movement Index hoặc Average Directional Movement Index Wilder. Cả hai đều hiển thị đường ADX và các đường chỉ hướng, nhưng MT5 cung cấp hai triển khai, trong đó bản Wilder áp dụng thuật toán làm mượt theo tài liệu của Wilder.</p>\n<h2 id=\"setup\">Thiết lập trên biểu đồ</h2><p>Thêm từng chỉ báo vào một ô phụ riêng, chọn cùng chu kỳ 14 và cùng mã H1. Đặt ba nhãn ADX, +DI và −DI trong bảng ghi. Với mỗi mốc, lấy bộ ba từ Data Window trên cùng một nến đã đóng và ghi tên phiên bản bên cạnh.</p>\n<h2 id=\"verify\">Cách đọc và kiểm tra</h2><p>Quan sát đoạn có biến động mạnh sau chuỗi nến hẹp, rồi lấy thêm điểm ở giai đoạn tương đối ổn định. Điều này cho thấy chênh lệch thực tế thay vì dựa vào một ảnh chụp ngay khi thêm chỉ báo. Khi chia sẻ kết quả, kèm số nến quan sát và nguồn lịch sử của mã.</p>\n<h2 id=\"example\">Tình huống trên chart</h2><p>Nếu bạn ghi ADX 28 và −DI lớn hơn +DI, 28 là giá trị của đường đo cường độ. So sánh hai đường DI riêng khi cần mô tả hướng, đồng thời giữ nguyên phiên bản trong toàn bộ nhật ký.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/indicators/trend_indicators/admiw\">MetaTrader 5 Help</a></li><li><a href=\"/vi/cach-doc-ohlc-va-chi-bao-bang-data-window-mt5\">Cách đọc OHLC và chỉ báo bằng Data Window MT5</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

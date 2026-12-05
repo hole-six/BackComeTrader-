@@ -1,0 +1,62 @@
+{
+ "slug": "cach-dat-duong-trung-binh-len-rsi-trong-cua-so-phu-mt4",
+ "lang": "vi",
+ "url": "/vi/cach-dat-duong-trung-binh-len-rsi-trong-cua-so-phu-mt4",
+ "title": "Cách đặt đường trung bình lên RSI trong cửa sổ phụ MT4",
+ "seoTitle": "Cách đặt đường trung bình lên RSI trong cửa sổ phụ MT4",
+ "description": "Một đường trung bình trên RSI phải lấy giá trị của RSI làm đầu vào. Đặt Moving Average trên chart chính thường dẫn tới đường tính từ giá. Trước khi kéo…",
+ "excerpt": "Một đường trung bình trên RSI phải lấy giá trị của RSI làm đầu vào. Đặt Moving Average trên chart chính thường dẫn tới đường tính từ giá. Trước khi kéo chỉ báo, hãy để RSI đứng riêng trong cửa sổ phụ để dễ nhìn lại đường nào đang xử lý chuỗi nào.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat",
+  "forex"
+ ],
+ "tags": [
+  "MT4",
+  "MetaTrader",
+  "Phân Tích Kỹ Thuật"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "charts",
+ "seriesOrder": 110,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Dùng Data Window để ghi năm giá trị RSI trên các nến đã đóng liền nhau. Tính trung bình của chúng rồi so với Moving Average ở nến cuối trong nhóm. Sai…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập trên biểu đồ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách đọc và kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống trên chart",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "cach-doc-atr-tren-mt5-theo-gia-point-va-pip",
+  "so-bollinger-bands-va-envelopes-tren-cung-bieu-do-mt5",
+  "cach-doc-ohlc-va-chi-bao-bang-data-window-mt5"
+ ],
+ "html": "<p>Một đường trung bình trên RSI phải lấy giá trị của RSI làm đầu vào. Đặt Moving Average trên chart chính thường dẫn tới đường tính từ giá. Trước khi kéo chỉ báo, hãy để RSI đứng riêng trong cửa sổ phụ để dễ nhìn lại đường nào đang xử lý chuỗi nào.</p>\n<h2 id=\"setup\">Thiết lập trên biểu đồ</h2><p>Trong Navigator, kéo Moving Average vào đúng ô RSI. Chọn chu kỳ muốn thử, ví dụ 5, phương pháp Simple và Shift bằng 0. Tại Apply to, chọn First Indicator’s Data nếu RSI là chỉ báo đầu tiên của ô. Previous Indicator’s Data phụ thuộc vào thứ tự chỉ báo nên cần kiểm tra nếu ô đã có nhiều đường.</p>\n<h2 id=\"verify\">Cách đọc và kiểm tra</h2><p>Dùng Data Window để ghi năm giá trị RSI trên các nến đã đóng liền nhau. Tính trung bình của chúng rồi so với Moving Average ở nến cuối trong nhóm. Sai lệch rất nhỏ có thể đến từ số lẻ đã được làm tròn trên màn hình.</p>\n<h2 id=\"example\">Tình huống trên chart</h2><p>RSI lần lượt 43, 47, 46, 51 và 53 cho SMA 5 bằng 48. Nếu đường hiển thị quanh mức giá của tài sản, hãy kiểm tra lại Apply to và cửa sổ chứa chỉ báo.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader4.com/en/trading-platform/help/analytics/tech_indicators\">MetaTrader 4 Help</a></li><li><a href=\"/vi/chi-bao\">Thư viện chỉ báo BackComTrader</a></li><li><a href=\"/vi/cach-doc-ohlc-va-chi-bao-bang-data-window-mt5\">Cách đọc OHLC và chỉ báo bằng Data Window MT5</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

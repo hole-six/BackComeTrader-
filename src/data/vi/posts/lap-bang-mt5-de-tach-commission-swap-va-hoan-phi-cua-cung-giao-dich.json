@@ -1,0 +1,62 @@
+{
+ "slug": "lap-bang-mt5-de-tach-commission-swap-va-hoan-phi-cua-cung-giao-dich",
+ "lang": "vi",
+ "url": "/vi/lap-bang-mt5-de-tach-commission-swap-va-hoan-phi-cua-cung-giao-dich",
+ "title": "Lập bảng MT5 để tách commission, swap và hoàn phí của cùng giao dịch",
+ "seoTitle": "Lập bảng MT5 để tách commission, swap và hoàn phí của cùng giao dịch",
+ "description": "Tạo các cột riêng cho Profit, Commission, Fee, Swap từ History, sau đó thêm cột hoàn phí từ tài khoản BackComTrader hoặc bảng đối soát. Đặt ngày thực…",
+ "excerpt": "Tạo các cột riêng cho Profit, Commission, Fee, Swap từ History, sau đó thêm cột hoàn phí từ tài khoản BackComTrader hoặc bảng đối soát. Đặt ngày thực hiện và ngày ghi nhận cạnh nhau.",
+ "category": "hoan-phi",
+ "categoryName": "Hoàn Phí & Ưu Đãi",
+ "categories": [
+  "hoan-phi",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Hoàn Phí & Ưu Đãi"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "rebates",
+ "seriesOrder": 189,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Đối chiếu theo login, symbol và ticket/phạm vi mà bảng ghi. Nếu khoản hoàn chi theo kỳ và không có ticket, ghi độ chi tiết đó thay vì gán một phần cho…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Dữ liệu từ terminal",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Đối chiếu với kỳ hoàn phí",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ tra soát",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "lap-bang-quy-chieu-ma-giao-dich-mt5-voi-bang-hoan-phi-cua-san",
+  "cach-tach-spread-va-commission-khi-kiem-tra-chi-phi-trong-mt5",
+  "backcom-la-gi-hoan-phi-giao-dich"
+ ],
+ "html": "<p>Tạo các cột riêng cho Profit, Commission, Fee, Swap từ History, sau đó thêm cột hoàn phí từ tài khoản BackComTrader hoặc bảng đối soát. Đặt ngày thực hiện và ngày ghi nhận cạnh nhau.</p>\n<h2 id=\"setup\">Dữ liệu từ terminal</h2><p>Chuẩn hóa currency và giữ đúng dấu tiền. Khi báo cáo thực ghi một tổng đã bao gồm phí, chọn hoặc tổng thực hoặc thành phần tách rời để tránh cộng phí hai lần.</p>\n<h2 id=\"verify\">Đối chiếu với kỳ hoàn phí</h2><p>Đối chiếu theo login, symbol và ticket/phạm vi mà bảng ghi. Nếu khoản hoàn chi theo kỳ và không có ticket, ghi độ chi tiết đó thay vì gán một phần cho từng lệnh theo phỏng đoán.</p>\n<h2 id=\"example\">Ví dụ tra soát</h2><p>Nếu kết quả trước phí 50 USD, commission 4 USD, swap 2 USD và khoản hoàn xác nhận 1 USD, kết quả ròng là 45 USD trước khoản khác. Chỉ cộng 1 USD khi khoản hoàn đã có chứng từ.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading_advanced/history_report\">MetaTrader 5 Help</a></li><li><a href=\"/vi/app/rebates\">Bảng hoàn phí BackComTrader</a></li><li><a href=\"/vi/backcom-la-gi-hoan-phi-giao-dich\">Backcom là gì? Cách tính hoàn phí Forex và chọn dịch vụ</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

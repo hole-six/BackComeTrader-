@@ -1,0 +1,62 @@
+{
+ "slug": "huy-lenh-cho-mt4-va-xac-nhan-dung-ticket",
+ "lang": "vi",
+ "url": "/vi/huy-lenh-cho-mt4-va-xac-nhan-dung-ticket",
+ "title": "Hủy lệnh chờ MT4 và xác nhận đúng ticket",
+ "seoTitle": "Hủy lệnh chờ MT4 và xác nhận đúng ticket",
+ "description": "Hủy lệnh chờ MT4 là thao tác với yêu cầu chưa kích hoạt. Trong lúc mở hộp thoại, giá có thể đã chạm mức kích hoạt, nên hãy xác minh ticket và trạng…",
+ "excerpt": "Hủy lệnh chờ MT4 là thao tác với yêu cầu chưa kích hoạt. Trong lúc mở hộp thoại, giá có thể đã chạm mức kích hoạt, nên hãy xác minh ticket và trạng thái trên Trade trước khi tìm nút Delete.",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức Cơ Bản",
+ "categories": [
+  "kien-thuc",
+  "forex"
+ ],
+ "tags": [
+  "MT4",
+  "MetaTrader",
+  "Kiến Thức Cơ Bản"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "orders",
+ "seriesOrder": 123,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Sau khi gửi, xác minh lệnh còn trong Trade hay đã có bản ghi trong Account History. Nếu còn dòng đang hoạt động mang cùng mã, kiểm tra ticket và loại…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Dữ liệu trước thao tác",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Kiểm tra phản hồi",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống trên demo",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "ra-pham-vi-huy-lenh-cho-theo-nhom-trong-mt5",
+  "cach-doc-giao-dich-close-by-tren-mt5",
+  "order-deal-va-position-tren-mt5-khac-nhau-the-nao"
+ ],
+ "html": "<p>Hủy lệnh chờ MT4 là thao tác với yêu cầu chưa kích hoạt. Trong lúc mở hộp thoại, giá có thể đã chạm mức kích hoạt, nên hãy xác minh ticket và trạng thái trên Trade trước khi tìm nút Delete.</p>\n<h2 id=\"setup\">Dữ liệu trước thao tác</h2><p>Tại Terminal → Trade trên demo, chọn đúng dòng có loại lệnh chờ và chọn Modify or Delete Order. Đối chiếu tên mã, mức kích hoạt và volume với ghi chép. Trong hộp quản lý, dùng Delete để gửi yêu cầu hủy đúng dòng đó.</p>\n<h2 id=\"verify\">Kiểm tra phản hồi</h2><p>Sau khi gửi, xác minh lệnh còn trong Trade hay đã có bản ghi trong Account History. Nếu còn dòng đang hoạt động mang cùng mã, kiểm tra ticket và loại trước khi xử lý. Một vị thế vừa mở sau khi lệnh kích hoạt là trạng thái khác với lệnh đã hủy.</p>\n<h2 id=\"example\">Tình huống trên demo</h2><p>Ví dụ trong demo có hai Buy Limit EURUSD cùng 0,10 lot tại 1,0830 và 1,0820. Kiểm tra theo ticket và mức ghi trên yêu cầu; chỉ nhìn mã và kích thước có thể dẫn đến hủy nhầm lệnh.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader4.com/en/trading-platform/help/positions/positions_control/pending_orders_delete\">MetaTrader 4 Help</a></li><li><a href=\"/vi/order-deal-va-position-tren-mt5-khac-nhau-the-nao\">Order, Deal và Position trên MT5 khác nhau thế nào?</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

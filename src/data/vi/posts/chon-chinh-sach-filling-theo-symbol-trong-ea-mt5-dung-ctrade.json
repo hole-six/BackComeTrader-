@@ -1,0 +1,62 @@
+{
+ "slug": "chon-chinh-sach-filling-theo-symbol-trong-ea-mt5-dung-ctrade",
+ "lang": "vi",
+ "url": "/vi/chon-chinh-sach-filling-theo-symbol-trong-ea-mt5-dung-ctrade",
+ "title": "Chọn chính sách filling theo symbol trong EA MT5 dùng CTrade",
+ "seoTitle": "Chọn chính sách filling theo symbol trong EA MT5 dùng CTrade",
+ "description": "Cùng một EA có thể hoạt động trên EURUSD nhưng bị từ chối khi chuyển sang vàng nếu nó giữ cứng filling policy. CTrade có SetTypeFillingBySymbol để xác…",
+ "excerpt": "Cùng một EA có thể hoạt động trên EURUSD nhưng bị từ chối khi chuyển sang vàng nếu nó giữ cứng filling policy. CTrade có SetTypeFillingBySymbol để xác định chế độ theo symbol được chỉ định. Kiểm tra kết quả trả về và giữ rõ symbol đang được cấu hình khi một EA quản lý nhiều mã.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "tools",
+ "seriesOrder": 168,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Trong log, lưu giá trị filling thật sự được gửi và retcode. Khi báo INVALID_FILL, kiểm tra symbol thực tế và policy cũ có bị giữ từ request trước…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách kiểm chứng",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thử nghiệm",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "ontick-trong-mql5-co-chay-mot-lan-cho-moi-tick-khong",
+  "lap-lich-ontimer-cho-ea-mt5-va-kiem-tra-lan-chay-bi-bo-qua",
+  "tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai"
+ ],
+ "html": "<p>Cùng một EA có thể hoạt động trên EURUSD nhưng bị từ chối khi chuyển sang vàng nếu nó giữ cứng filling policy. CTrade có SetTypeFillingBySymbol để xác định chế độ theo symbol được chỉ định. Kiểm tra kết quả trả về và giữ rõ symbol đang được cấu hình khi một EA quản lý nhiều mã.</p>\n<h2 id=\"setup\">Thiết lập</h2><p>Tra Specification và chế độ khớp để đọc giới hạn từ máy chủ. Với yêu cầu được dựng bằng MqlTradeRequest, đặt type_filling phù hợp action và symbol rồi dùng OrderCheck trên demo. Hãy tách trường hợp gửi lệnh thị trường với trường hợp đặt pending order khi thiết kế mặc định.</p>\n<h2 id=\"verify\">Cách kiểm chứng</h2><p>Trong log, lưu giá trị filling thật sự được gửi và retcode. Khi báo INVALID_FILL, kiểm tra symbol thực tế và policy cũ có bị giữ từ request trước không. Không cần gửi lặp nhiều lệnh để dò một cấu hình mà thông tin symbol và kết quả kiểm tra đã xác nhận được.</p>\n<h2 id=\"example\">Tình huống thử nghiệm</h2><p>Khi xen kẽ hai mã có chế độ FOK và IOC khác nhau, thử đặt cấu hình lần lượt cho từng request trong môi trường demo. Log phải chứng minh mỗi request dùng policy của đúng mã, kể cả khi cùng một đối tượng CTrade được tái sử dụng.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.mql5.com/en/docs/standardlibrary/tradeclasses/ctrade/ctradesettypefillingbysymbol\">Tài liệu chính thức MQL5</a></li><li><a href=\"/vi/tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai\">Tìm đúng Data Folder của MT5 khi máy có nhiều bản cài</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

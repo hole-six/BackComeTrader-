@@ -1,0 +1,62 @@
+{
+ "slug": "giai-ma-cot-flags-khi-xuat-lich-su-tick-tu-mt5",
+ "lang": "vi",
+ "url": "/vi/giai-ma-cot-flags-khi-xuat-lich-su-tick-tu-mt5",
+ "title": "Giải mã cột Flags khi xuất lịch sử tick từ MT5",
+ "seoTitle": "Giải mã cột Flags khi xuất lịch sử tick từ MT5",
+ "description": "Một dòng dữ liệu tick có thể chứa Bid, Ask, Last và volume, dù chỉ một số trường vừa thay đổi. Cột Flags giúp phân biệt trường nào đổi ở tick đó. Đọc…",
+ "excerpt": "Một dòng dữ liệu tick có thể chứa Bid, Ask, Last và volume, dù chỉ một số trường vừa thay đổi. Cột Flags giúp phân biệt trường nào đổi ở tick đó. Đọc lần lượt các cờ thay vì đếm mọi dòng thành giao dịch mới.",
+ "category": "quan-ly-von",
+ "categoryName": "Quản Lý Vốn & Tâm Lý",
+ "categories": [
+  "quan-ly-von",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Quản Lý Vốn & Tâm Lý"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "reports",
+ "seriesOrder": 291,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Nếu bài toán là số lần spread thay đổi, chỉ đếm dòng có thay đổi Bid hoặc Ask rồi kiểm tra chênh lệch. Nếu mục tiêu là giá khớp, xem cờ Last và dữ liệu…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Cột dữ liệu cần giữ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Đối chiếu kết quả",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ trong báo cáo",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "doc-growth-va-balance-cua-mot-signal-mt5-khi-co-nap-rut",
+  "do-do-lech-khop-khi-sao-chep-signal-giua-hai-tai-khoan-mt5",
+  "xuat-trading-report-mt5-va-doi-chieu-tong-lai-lo"
+ ],
+ "html": "<p>Một dòng dữ liệu tick có thể chứa Bid, Ask, Last và volume, dù chỉ một số trường vừa thay đổi. Cột Flags giúp phân biệt trường nào đổi ở tick đó. Đọc lần lượt các cờ thay vì đếm mọi dòng thành giao dịch mới.</p>\n<h2 id=\"setup\">Cột dữ liệu cần giữ</h2><p>Trong Market Watch, mở Symbols rồi vào Ticks, chọn mã và khoảng ngắn, chọn Request và Export. Mở CSV gốc, giữ nguyên thời gian và cột Flags. Theo tài liệu MT5, các cờ định nghĩa riêng cho Bid, Ask, Last và volume, giá trị có thể là tổng của nhiều cờ.</p>\n<h2 id=\"verify\">Đối chiếu kết quả</h2><p>Nếu bài toán là số lần spread thay đổi, chỉ đếm dòng có thay đổi Bid hoặc Ask rồi kiểm tra chênh lệch. Nếu mục tiêu là giá khớp, xem cờ Last và dữ liệu volume khi nguồn hỗ trợ. Kiểm tra định dạng dấu phân cách trước khi đọc bằng bảng tính.</p>\n<h2 id=\"example\">Ví dụ trong báo cáo</h2><p>Ví dụ cờ 6 bằng 2 cộng 4, báo cả Bid và Ask thay đổi trên cùng tick. Nó không tự nói là có hai giao dịch. Ghi cách lọc tick trong báo cáo để người đọc tái lập phép đếm.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/market_watch\">MetaTrader 5 Help</a></li><li><a href=\"/vi/xuat-trading-report-mt5-va-doi-chieu-tong-lai-lo\">Xuất Trading Report MT5 và đối chiếu tổng lãi lỗ</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

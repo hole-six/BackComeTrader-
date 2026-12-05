@@ -1,0 +1,62 @@
+{
+ "slug": "dung-cong-cu-gio-forex-roi-xac-nhan-phien-that-cua-ma-mt5",
+ "lang": "vi",
+ "url": "/vi/dung-cong-cu-gio-forex-roi-xac-nhan-phien-that-cua-ma-mt5",
+ "title": "Dùng công cụ giờ Forex rồi xác nhận phiên thật của mã MT5",
+ "seoTitle": "Dùng công cụ giờ Forex rồi xác nhận phiên thật của mã MT5",
+ "description": "Công cụ giờ Forex giúp đặt bối cảnh London hoặc New York theo múi giờ người xem. Sau khi chọn phiên tham chiếu, mở Specification trong MT5 để kiểm tra…",
+ "excerpt": "Công cụ giờ Forex giúp đặt bối cảnh London hoặc New York theo múi giờ người xem. Sau khi chọn phiên tham chiếu, mở Specification trong MT5 để kiểm tra khung giao dịch thực tế của đúng mã.",
+ "category": "huong-dan",
+ "categoryName": "Hướng Dẫn Sàn",
+ "categories": [
+  "huong-dan",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Hướng Dẫn Sàn"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "guides",
+ "seriesOrder": 217,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Dùng công cụ chung để lập lịch quan sát, dùng lịch máy chủ để xác định thời điểm có thể giao dịch. Lưu hai mốc vào nhật ký nếu cần đồng bộ lịch giữa…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Chuẩn bị",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Thao tác và xác nhận",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thực hành",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "cai-mt4-tren-windows-va-xac-nhan-dung-phien-ban",
+  "phan-biet-tai-khoan-mql5-va-tai-khoan-nhan-signal-mt5",
+  "su-khac-nhau-giua-mt4-va-mt5"
+ ],
+ "html": "<p>Công cụ giờ Forex giúp đặt bối cảnh London hoặc New York theo múi giờ người xem. Sau khi chọn phiên tham chiếu, mở Specification trong MT5 để kiểm tra khung giao dịch thực tế của đúng mã.</p>\n<h2 id=\"setup\">Chuẩn bị</h2><p>Ghi giờ bắt đầu và kết thúc theo server, cùng ngày cụ thể. Kiểm tra thông báo khi có ngày lễ, chuyển giờ mùa hè hoặc phiên ngắt giữa ngày, nhất là với vàng và chỉ số.</p>\n<h2 id=\"verify\">Thao tác và xác nhận</h2><p>Dùng công cụ chung để lập lịch quan sát, dùng lịch máy chủ để xác định thời điểm có thể giao dịch. Lưu hai mốc vào nhật ký nếu cần đồng bộ lịch giữa hai thiết bị.</p>\n<h2 id=\"example\">Tình huống thực hành</h2><p>New York mở không đồng nghĩa mọi mã XAUUSD mở liên tục từ thời điểm đó. Kiểm tra giờ báo giá và giờ giao dịch của tài khoản trước khi lập cảnh báo.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/market_watch\">MetaTrader 5 Help</a></li><li><a href=\"/vi/tools/gio-giao-dich-forex\">Công cụ xem giờ giao dịch Forex</a></li><li><a href=\"/vi/su-khac-nhau-giua-mt4-va-mt5\">Sự Khác Nhau Giữa MT4 Và MT5: Trader Nên Chọn Nền Tảng Nào?</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

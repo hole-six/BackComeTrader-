@@ -1,0 +1,62 @@
+{
+ "slug": "lap-bai-kiem-tra-de-so-dieu-kien-demo-va-tai-khoan-that-tren-mt5",
+ "lang": "vi",
+ "url": "/vi/lap-bai-kiem-tra-de-so-dieu-kien-demo-va-tai-khoan-that-tren-mt5",
+ "title": "Lập bài kiểm tra để so điều kiện demo và tài khoản thật trên MT5",
+ "seoTitle": "Lập bài kiểm tra để so điều kiện demo và tài khoản thật trên MT5",
+ "description": "Ghi loại tài khoản, server, symbol, currency và các trường Specification của hai môi trường. So thông số hợp đồng và lịch phiên trước khi diễn giải kết…",
+ "excerpt": "Ghi loại tài khoản, server, symbol, currency và các trường Specification của hai môi trường. So thông số hợp đồng và lịch phiên trước khi diễn giải kết quả từ bản demo.",
+ "category": "huong-dan",
+ "categoryName": "Hướng Dẫn Sàn",
+ "categories": [
+  "huong-dan",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Hướng Dẫn Sàn"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "guides",
+ "seriesOrder": 281,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Trong nhật ký, ghi giới hạn của phép so sánh. Tài khoản demo phù hợp để luyện thao tác và kiểm tra hành vi cơ bản, điều kiện thực thi thật cần bằng…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Chuẩn bị",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Thao tác và xác nhận",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thực hành",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "phan-biet-tai-khoan-demo-va-that-ngay-tren-mt5",
+  "cach-kiem-tra-mt5-moi-cai-bang-tai-khoan-demo-windows",
+  "su-khac-nhau-giua-mt4-va-mt5"
+ ],
+ "html": "<p>Ghi loại tài khoản, server, symbol, currency và các trường Specification của hai môi trường. So thông số hợp đồng và lịch phiên trước khi diễn giải kết quả từ bản demo.</p>\n<h2 id=\"setup\">Chuẩn bị</h2><p>Đối chiếu báo giá và chỉ đo trên tài khoản đang có dữ liệu; không cần mở lệnh thật để nhìn khác biệt về spread hiển thị hoặc volume tối thiểu. Nếu dùng báo cáo cũ, đánh dấu thời điểm và trạng thái thị trường.</p>\n<h2 id=\"verify\">Thao tác và xác nhận</h2><p>Trong nhật ký, ghi giới hạn của phép so sánh. Tài khoản demo phù hợp để luyện thao tác và kiểm tra hành vi cơ bản, điều kiện thực thi thật cần bằng chứng từ đúng tài khoản.</p>\n<h2 id=\"example\">Tình huống thực hành</h2><p>Ví dụ cả hai đều thấy XAUUSD nhưng demo có hậu tố khác hoặc lịch chuyển phiên khác. So mã đầy đủ và quy cách trước khi áp lại bộ tham số.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/start_advanced/account_manage\">MetaTrader 5 Help</a></li><li><a href=\"/vi/su-khac-nhau-giua-mt4-va-mt5\">Sự Khác Nhau Giữa MT4 Và MT5: Trader Nên Chọn Nền Tảng Nào?</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

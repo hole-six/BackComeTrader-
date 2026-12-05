@@ -1,0 +1,62 @@
+{
+ "slug": "ea-mien-phi-tren-mt5-doi-bat-dll-kiem-tra-gi-truoc-khi-cap-quyen",
+ "lang": "vi",
+ "url": "/vi/ea-mien-phi-tren-mt5-doi-bat-dll-kiem-tra-gi-truoc-khi-cap-quyen",
+ "title": "EA miễn phí trên MT5 đòi bật DLL: kiểm tra gì trước khi cấp quyền?",
+ "seoTitle": "EA miễn phí trên MT5 đòi bật DLL: kiểm tra gì trước khi cấp quyền?",
+ "description": "Import DLL cho phép một chương trình gọi thư viện bên ngoài terminal. Khi EA đề nghị bật quyền này, đọc nguyên nhân, tên thư viện và nguồn phân phối…",
+ "excerpt": "Import DLL cho phép một chương trình gọi thư viện bên ngoài terminal. Khi EA đề nghị bật quyền này, đọc nguyên nhân, tên thư viện và nguồn phân phối trước khi thay đổi Options. Bắt đầu với quyền đó tắt, tránh bật cho mọi EA chỉ để xóa một cảnh báo trong Experts.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "tools",
+ "seriesOrder": 216,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Nếu cần thử thư viện đã xác minh, dùng môi trường demo cô lập, chỉ mở quyền cần thiết, rồi quan sát log hành vi. Một lỗi thiếu file, sai phiên bản nền…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách kiểm chứng",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thử nghiệm",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "kiem-tra-va-hoan-tac-khi-cap-nhat-ea-mien-phi-tren-mt5",
+  "kiem-tra-anh-backtest-ea-mien-phi-mt5-co-du-du-lieu-doi-chieu-khong",
+  "tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai"
+ ],
+ "html": "<p>Import DLL cho phép một chương trình gọi thư viện bên ngoài terminal. Khi EA đề nghị bật quyền này, đọc nguyên nhân, tên thư viện và nguồn phân phối trước khi thay đổi Options. Bắt đầu với quyền đó tắt, tránh bật cho mọi EA chỉ để xóa một cảnh báo trong Experts.</p>\n<h2 id=\"setup\">Thiết lập</h2><p>Ghi tên file phụ thuộc và đối chiếu thông tin từ nhà phát hành. Một EX5 cần công cụ bên ngoài có thể không hoạt động trên môi trường khác, đặc biệt khi dự định dùng MetaTrader Virtual Hosting. Xem yêu cầu của hosting trước khi di chuyển.</p>\n<h2 id=\"verify\">Cách kiểm chứng</h2><p>Nếu cần thử thư viện đã xác minh, dùng môi trường demo cô lập, chỉ mở quyền cần thiết, rồi quan sát log hành vi. Một lỗi thiếu file, sai phiên bản nền tảng hoặc sai đường dẫn cần được xử lý theo đúng nguyên nhân thay vì mở thêm quyền.</p>\n<h2 id=\"example\">Tình huống thử nghiệm</h2><p>Ví dụ log nói không tìm được chỉ báo trong MQL5/Indicators nhưng tài liệu tải lại hướng dẫn bật DLL. Kiểm tra đường dẫn chỉ báo trước; cấp quyền DLL không tự sửa lỗi thiếu tệp.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/startworking/settings\">MetaTrader 5 Help</a></li><li><a href=\"/vi/app/bot-ea\">Nam Anh EA và điều kiện nhận miễn phí</a></li><li><a href=\"/vi/tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai\">Tìm đúng Data Folder của MT5 khi máy có nhiều bản cài</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

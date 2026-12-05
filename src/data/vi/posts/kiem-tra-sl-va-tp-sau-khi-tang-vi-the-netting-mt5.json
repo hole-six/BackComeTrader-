@@ -1,0 +1,62 @@
+{
+ "slug": "kiem-tra-sl-va-tp-sau-khi-tang-vi-the-netting-mt5",
+ "lang": "vi",
+ "url": "/vi/kiem-tra-sl-va-tp-sau-khi-tang-vi-the-netting-mt5",
+ "title": "Kiểm tra SL và TP sau khi tăng vị thế netting MT5",
+ "seoTitle": "Kiểm tra SL và TP sau khi tăng vị thế netting MT5",
+ "description": "Trong MT5 netting, một vị thế của mã thể hiện phần khối lượng ròng. Khi deal mới làm tăng hoặc đảo chiều vị thế, mức Stop Loss và Take Profit có thể…",
+ "excerpt": "Trong MT5 netting, một vị thế của mã thể hiện phần khối lượng ròng. Khi deal mới làm tăng hoặc đảo chiều vị thế, mức Stop Loss và Take Profit có thể lấy từ lệnh mới, kể cả khi lệnh đó không đặt mức bảo vệ.",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức Cơ Bản",
+ "categories": [
+  "kien-thuc",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Kiến Thức Cơ Bản"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "orders",
+ "seriesOrder": 143,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Nếu mức biến mất, xem lệnh mới có giá trị SL/TP bằng 0 hay không và phân biệt thao tác tăng với thao tác chỉ đóng một phần. Khi xem nhật ký EA, giữ bản…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Dữ liệu trước thao tác",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Kiểm tra phản hồi",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống trên demo",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "cach-doc-giao-dich-close-by-tren-mt5",
+  "doi-chieu-giao-dich-dao-chieu-vi-the-tren-mt5",
+  "order-deal-va-position-tren-mt5-khac-nhau-the-nao"
+ ],
+ "html": "<p>Trong MT5 netting, một vị thế của mã thể hiện phần khối lượng ròng. Khi deal mới làm tăng hoặc đảo chiều vị thế, mức Stop Loss và Take Profit có thể lấy từ lệnh mới, kể cả khi lệnh đó không đặt mức bảo vệ.</p>\n<h2 id=\"setup\">Dữ liệu trước thao tác</h2><p>Dùng tài khoản demo với chế độ đã xác minh. Trước khi thử, ghi mã, hướng, volume và hai mức đang hiển thị ở Trade. Sau khi deal khớp, đọc lại cột S/L, T/P và khối lượng. Kiểm tra lịch sử để chắc deal thuộc cùng mã và thực sự làm tăng hoặc đảo vị thế.</p>\n<h2 id=\"verify\">Kiểm tra phản hồi</h2><p>Nếu mức biến mất, xem lệnh mới có giá trị SL/TP bằng 0 hay không và phân biệt thao tác tăng với thao tác chỉ đóng một phần. Khi xem nhật ký EA, giữ bản ghi trước và sau; một đường trên biểu đồ chưa đủ để xác nhận mức đang nằm trên máy chủ.</p>\n<h2 id=\"example\">Tình huống trên demo</h2><p>Một demo Buy 0,10 đang có SL 1,0810. Nếu thêm Buy 0,10 bằng lệnh không đặt SL, hãy xác minh cùng lúc hai dữ kiện: vị thế đã thành 0,20 và ô S/L sau khi khớp còn bao nhiêu.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/general_concept\">MetaTrader 5 Help</a></li><li><a href=\"/vi/order-deal-va-position-tren-mt5-khac-nhau-the-nao\">Order, Deal và Position trên MT5 khác nhau thế nào?</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

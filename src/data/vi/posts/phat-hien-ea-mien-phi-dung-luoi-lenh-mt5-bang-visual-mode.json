@@ -1,0 +1,62 @@
+{
+ "slug": "phat-hien-ea-mien-phi-dung-luoi-lenh-mt5-bang-visual-mode",
+ "lang": "vi",
+ "url": "/vi/phat-hien-ea-mien-phi-dung-luoi-lenh-mt5-bang-visual-mode",
+ "title": "Phát hiện EA miễn phí dùng lưới lệnh MT5 bằng Visual Mode",
+ "seoTitle": "Phát hiện EA miễn phí dùng lưới lệnh MT5 bằng Visual Mode",
+ "description": "EA lưới có thể mở vị thế ở nhiều mức giá theo quy tắc khoảng cách. Trong gói miễn phí, hành vi này đôi khi nằm sau các thông số khoảng cách, số lớp…",
+ "excerpt": "EA lưới có thể mở vị thế ở nhiều mức giá theo quy tắc khoảng cách. Trong gói miễn phí, hành vi này đôi khi nằm sau các thông số khoảng cách, số lớp hoặc tên tùy chọn ít rõ nghĩa. Xem thời điểm và giá của từng lệnh thay vì đoán qua tên chiến lược.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "testing",
+ "seriesOrder": 224,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Theo dõi tổng volume và drawdown thả nổi của cả cụm. Một báo cáo có nhiều lượt chốt lời nhỏ vẫn có thể có phơi nhiễm lớn trong đợt chưa đóng, nên đọc…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Chuẩn bị lượt thử",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Đọc kết quả",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ kiểm thử",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "kiem-tra-ea-mt5-mien-phi-co-tang-lot-sau-lenh-thua-hay-khong",
+  "phat-hien-ea-mt5-chay-hai-noi-va-gui-lenh-trung",
+  "backtest-la-gi-backtest-ea-mt5"
+ ],
+ "html": "<p>EA lưới có thể mở vị thế ở nhiều mức giá theo quy tắc khoảng cách. Trong gói miễn phí, hành vi này đôi khi nằm sau các thông số khoảng cách, số lớp hoặc tên tùy chọn ít rõ nghĩa. Xem thời điểm và giá của từng lệnh thay vì đoán qua tên chiến lược.</p>\n<h2 id=\"setup\">Chuẩn bị lượt thử</h2><p>Chạy một lượt tester ở giai đoạn giá đi ngang và một lượt có xu hướng rõ, giữ cùng bộ tham số và chi phí. Mở Visual Mode để ghi vị trí lệnh đầu, mức giá các lệnh tiếp theo và thời điểm cả cụm được đóng. Đếm riêng lệnh chờ và vị thế đang mở.</p>\n<h2 id=\"verify\">Đọc kết quả</h2><p>Theo dõi tổng volume và drawdown thả nổi của cả cụm. Một báo cáo có nhiều lượt chốt lời nhỏ vẫn có thể có phơi nhiễm lớn trong đợt chưa đóng, nên đọc đường equity và lịch sử giao dịch cùng nhau.</p>\n<h2 id=\"example\">Ví dụ kiểm thử</h2><p>Nếu EA tạo lệnh mới mỗi 0,50 đơn vị giá theo một chiều, ghi lại các mức cụ thể và tổng lot tại lớp cao nhất. Dùng dữ liệu đó để mô tả điều bạn quan sát thay vì gọi mọi chuỗi lệnh cùng chiều là lưới.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/algotrading/testing\">MetaTrader 5 Help</a></li><li><a href=\"/vi/app/bot-ea\">Nam Anh EA và điều kiện nhận miễn phí</a></li><li><a href=\"/vi/backtest-la-gi-backtest-ea-mt5\">Backtest Là Gì? Cách Backtest Chiến Lược Và EA Trên MT5 Strategy Tester</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

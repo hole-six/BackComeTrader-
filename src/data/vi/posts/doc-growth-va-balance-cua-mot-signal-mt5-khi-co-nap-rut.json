@@ -1,0 +1,62 @@
+{
+ "slug": "doc-growth-va-balance-cua-mot-signal-mt5-khi-co-nap-rut",
+ "lang": "vi",
+ "url": "/vi/doc-growth-va-balance-cua-mot-signal-mt5-khi-co-nap-rut",
+ "title": "Đọc Growth và Balance của một Signal MT5 khi có nạp rút",
+ "seoTitle": "Đọc Growth và Balance của một Signal MT5 khi có nạp rút",
+ "description": "Trên trang thống kê Signal của MT5, mở các đồ thị Growth, Balance và Equity trong cùng khoảng thời gian. Chọn kỳ đủ để thấy ít nhất một thay đổi lớn và…",
+ "excerpt": "Trên trang thống kê Signal của MT5, mở các đồ thị Growth, Balance và Equity trong cùng khoảng thời gian. Chọn kỳ đủ để thấy ít nhất một thay đổi lớn và ghi rõ ngày bắt đầu so sánh.",
+ "category": "quan-ly-von",
+ "categoryName": "Quản Lý Vốn & Tâm Lý",
+ "categories": [
+  "quan-ly-von",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Quản Lý Vốn & Tâm Lý"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "reports",
+ "seriesOrder": 101,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Đọc Equity để xem phần lãi lỗ chưa chốt tại những ngày biểu đồ Balance đi ngang. Đặt các mốc tăng vốn, lệnh mở và drawdown cạnh nhau khi lập bảng đánh giá.",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Cột dữ liệu cần giữ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Đối chiếu kết quả",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ trong báo cáo",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "doc-duong-growth-mt5-khi-co-nap-va-rut-tien",
+  "do-do-lech-khop-khi-sao-chep-signal-giua-hai-tai-khoan-mt5",
+  "xuat-trading-report-mt5-va-doi-chieu-tong-lai-lo"
+ ],
+ "html": "<p>Trên trang thống kê Signal của MT5, mở các đồ thị Growth, Balance và Equity trong cùng khoảng thời gian. Chọn kỳ đủ để thấy ít nhất một thay đổi lớn và ghi rõ ngày bắt đầu so sánh.</p>\n<h2 id=\"setup\">Cột dữ liệu cần giữ</h2><p>Tìm các mốc nạp rút trong dữ liệu thật nếu là tài khoản của bạn, hoặc ghi nhận khi không có thông tin dòng tiền. Balance tăng theo khoản nạp, nên không thể lấy phần tăng của số dư làm lợi nhuận giao dịch thuần.</p>\n<h2 id=\"verify\">Đối chiếu kết quả</h2><p>Đọc Equity để xem phần lãi lỗ chưa chốt tại những ngày biểu đồ Balance đi ngang. Đặt các mốc tăng vốn, lệnh mở và drawdown cạnh nhau khi lập bảng đánh giá.</p>\n<h2 id=\"example\">Ví dụ trong báo cáo</h2><p>Ví dụ mô phỏng: số dư tăng từ 1.200 lên 1.500 ngay sau một khoản nạp 300. Mốc này chỉ cho thấy dòng tiền vào. Kiểm tra kết quả khớp lệnh và giai đoạn drawdown trước và sau mốc đó để đọc hiệu suất.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/signals\">MetaTrader 5 Help</a></li><li><a href=\"/vi/xuat-trading-report-mt5-va-doi-chieu-tong-lai-lo\">Xuất Trading Report MT5 và đối chiếu tổng lãi lỗ</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

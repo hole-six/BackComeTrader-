@@ -1,0 +1,63 @@
+{
+ "slug": "tim-ban-chi-bao-mien-phi-dung-mt4-hoac-mt5-trong-app-backcomtrader",
+ "lang": "vi",
+ "url": "/vi/tim-ban-chi-bao-mien-phi-dung-mt4-hoac-mt5-trong-app-backcomtrader",
+ "title": "Tìm bản chỉ báo miễn phí đúng MT4 hoặc MT5 trong app BackComTrader",
+ "seoTitle": "Tìm bản chỉ báo miễn phí đúng MT4 hoặc MT5 trong app BackComTrader",
+ "description": "Danh sách chỉ báo BackComTrader có thể hiển thị các mục thuộc nhiều nền tảng. Trước khi tải, xác nhận phiên bản terminal đang chạy bằng Help → About.…",
+ "excerpt": "Danh sách chỉ báo BackComTrader có thể hiển thị các mục thuộc nhiều nền tảng. Trước khi tải, xác nhận phiên bản terminal đang chạy bằng Help → About. Tên sàn giống nhau không đủ để biết bạn mở MT4 hay MT5, nhất là khi có hai bản cài trên cùng máy.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT4",
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "tools",
+ "seriesOrder": 202,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Đuôi EX4 dành cho MT4 và EX5 dành cho MT5. Nếu mục chỉ hiện một bản hoặc tệp chưa có, quay lại danh sách để chọn công cụ phù hợp. Giữ lại đường dẫn…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách kiểm chứng",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thử nghiệm",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "chon-cong-cu-mien-phi-de-hoc-mt4-mt5-chi-bao-va-ea",
+  "chi-bao-mien-phi-tren-mt5-market-va-mql5-code-base-khac-gi",
+  "tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai"
+ ],
+ "html": "<p>Danh sách chỉ báo BackComTrader có thể hiển thị các mục thuộc nhiều nền tảng. Trước khi tải, xác nhận phiên bản terminal đang chạy bằng Help → About. Tên sàn giống nhau không đủ để biết bạn mở MT4 hay MT5, nhất là khi có hai bản cài trên cùng máy.</p>\n<h2 id=\"setup\">Thiết lập</h2><p>Mở Chỉ báo trong app rồi chọn mục MT4 hoặc MT5 tương ứng. Xem tên chỉ báo, nền tảng được hỗ trợ, tài sản và khung thời gian mô tả trên trang chi tiết. Với một mục có cả hai biến thể, chọn đúng thẻ nền tảng rồi đọc ghi chú và tên tệp của chính thẻ đó.</p>\n<h2 id=\"verify\">Cách kiểm chứng</h2><p>Đuôi EX4 dành cho MT4 và EX5 dành cho MT5. Nếu mục chỉ hiện một bản hoặc tệp chưa có, quay lại danh sách để chọn công cụ phù hợp. Giữ lại đường dẫn trang chi tiết và phiên bản đã dùng để khi đổi máy có thể tìm lại đúng sản phẩm.</p>\n<h2 id=\"example\">Tình huống thử nghiệm</h2><p>Nếu muốn thử Supply Demand XAUUSD và trang chỉ cung cấp EX5, hãy mở MT5 desktop cho lần thử. Ghi lại cả hậu tố của mã vàng trên máy chủ trước khi mở biểu đồ.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://backcomtrader.vn/vi/chi-bao\">Tài liệu BackComTrader</a></li><li><a href=\"/vi/tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai\">Tìm đúng Data Folder của MT5 khi máy có nhiều bản cài</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

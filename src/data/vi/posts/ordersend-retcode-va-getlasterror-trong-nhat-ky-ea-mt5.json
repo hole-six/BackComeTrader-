@@ -1,0 +1,62 @@
+{
+ "slug": "ordersend-retcode-va-getlasterror-trong-nhat-ky-ea-mt5",
+ "lang": "vi",
+ "url": "/vi/ordersend-retcode-va-getlasterror-trong-nhat-ky-ea-mt5",
+ "title": "OrderSend, retcode và GetLastError trong nhật ký EA MT5",
+ "seoTitle": "OrderSend, retcode và GetLastError trong nhật ký EA MT5",
+ "description": "Khi một thao tác trong EA thất bại, chỉ in “OrderSend lỗi” không đủ để chẩn đoán. Giá trị boolean mô tả việc yêu cầu qua bước xử lý lời gọi…",
+ "excerpt": "Khi một thao tác trong EA thất bại, chỉ in “OrderSend lỗi” không đủ để chẩn đoán. Giá trị boolean mô tả việc yêu cầu qua bước xử lý lời gọi; MqlTradeResult.retcode mô tả kết quả giao dịch từ hệ thống; GetLastError phản ánh lỗi runtime trong chương trình. Ba thông tin này cần có trường riêng.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "tools",
+ "seriesOrder": 160,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Khi boolean là true, vẫn đối chiếu retcode và History. Một yêu cầu được tiếp nhận có thể chưa tạo deal tại thời điểm hàm trả về. Dùng sự kiện giao dịch…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách kiểm chứng",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thử nghiệm",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "ontick-trong-mql5-co-chay-mot-lan-cho-moi-tick-khong",
+  "lap-lich-ontimer-cho-ea-mt5-va-kiem-tra-lan-chay-bi-bo-qua",
+  "tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai"
+ ],
+ "html": "<p>Khi một thao tác trong EA thất bại, chỉ in “OrderSend lỗi” không đủ để chẩn đoán. Giá trị boolean mô tả việc yêu cầu qua bước xử lý lời gọi; MqlTradeResult.retcode mô tả kết quả giao dịch từ hệ thống; GetLastError phản ánh lỗi runtime trong chương trình. Ba thông tin này cần có trường riêng.</p>\n<h2 id=\"setup\">Thiết lập</h2><p>Xóa trạng thái lỗi cũ bằng ResetLastError trước khối kiểm tra nếu cần thu lỗi runtime, rồi lấy GetLastError ngay sau lời gọi cần chẩn đoán. Ghi retcode, comment và retcode_external khi có, cùng symbol và định danh yêu cầu. Tránh dùng lỗi từ một lời gọi khác để giải thích phản hồi này.</p>\n<h2 id=\"verify\">Cách kiểm chứng</h2><p>Khi boolean là true, vẫn đối chiếu retcode và History. Một yêu cầu được tiếp nhận có thể chưa tạo deal tại thời điểm hàm trả về. Dùng sự kiện giao dịch và trạng thái tài khoản để xác nhận diễn biến trước khi quyết định có cần xử lý tiếp.</p>\n<h2 id=\"example\">Tình huống thử nghiệm</h2><p>Ở demo, ghi kết quả của hai tình huống khác nhau như tham số chưa hợp lệ và lệnh chờ đã được đặt. Kiểm tra nhật ký có thể phân biệt lỗi cục bộ, phản hồi hệ thống và trạng thái khớp lệnh hay chưa.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.mql5.com/en/docs/trading/ordersend\">Tài liệu chính thức MQL5</a></li><li><a href=\"/vi/tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai\">Tìm đúng Data Folder của MT5 khi máy có nhiều bản cài</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

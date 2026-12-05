@@ -1,0 +1,62 @@
+{
+ "slug": "doc-duong-growth-mt5-khi-co-nap-va-rut-tien",
+ "lang": "vi",
+ "url": "/vi/doc-duong-growth-mt5-khi-co-nap-va-rut-tien",
+ "title": "Đọc đường Growth MT5 khi có nạp và rút tiền",
+ "seoTitle": "Đọc đường Growth MT5 khi có nạp và rút tiền",
+ "description": "Trong Trading Report của MT5, đường Balance và chế độ Growth trả lời hai câu hỏi khác nhau. Balance cho thấy số dư theo thời gian. Growth trình bày…",
+ "excerpt": "Trong Trading Report của MT5, đường Balance và chế độ Growth trả lời hai câu hỏi khác nhau. Balance cho thấy số dư theo thời gian. Growth trình bày thay đổi từ kết quả giao dịch với cách tính loại ảnh hưởng trực tiếp của nạp và rút.",
+ "category": "quan-ly-von",
+ "categoryName": "Quản Lý Vốn & Tâm Lý",
+ "categories": [
+  "quan-ly-von",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Quản Lý Vốn & Tâm Lý"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "reports",
+ "seriesOrder": 147,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Nếu tự tổng hợp, tách nhóm dòng tiền ra một cột riêng, rồi ghi phần kết quả đã chốt theo phạm vi. Chênh lệch số dư sau nạp không phải mức sinh lời. Các…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Cột dữ liệu cần giữ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Đối chiếu kết quả",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ trong báo cáo",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "doc-growth-va-balance-cua-mot-signal-mt5-khi-co-nap-rut",
+  "doc-so-profit-trong-mt5-theo-tien-hay-theo-point",
+  "xuat-trading-report-mt5-va-doi-chieu-tong-lai-lo"
+ ],
+ "html": "<p>Trong Trading Report của MT5, đường Balance và chế độ Growth trả lời hai câu hỏi khác nhau. Balance cho thấy số dư theo thời gian. Growth trình bày thay đổi từ kết quả giao dịch với cách tính loại ảnh hưởng trực tiếp của nạp và rút.</p>\n<h2 id=\"setup\">Cột dữ liệu cần giữ</h2><p>Cố định khoảng ngày, tài khoản và tiền tệ báo cáo. Trong phần Summary, nối mốc tăng hoặc giảm lớn với dòng Deposit hoặc Withdrawal. Sau đó đổi sang Growth và so mốc tương ứng. Chụp lại hai biểu đồ với cùng khoảng ngày để người khác tái lập phép kiểm.</p>\n<h2 id=\"verify\">Đối chiếu kết quả</h2><p>Nếu tự tổng hợp, tách nhóm dòng tiền ra một cột riêng, rồi ghi phần kết quả đã chốt theo phạm vi. Chênh lệch số dư sau nạp không phải mức sinh lời. Các khoản điều chỉnh, phí và lãi lỗ đang mở cần được phân loại tùy chỉ tiêu bạn đang so.</p>\n<h2 id=\"example\">Ví dụ trong báo cáo</h2><p>Ví dụ tài khoản demo có số dư 1.000, ghi thêm khoản nạp mô phỏng 500 và chưa có deal mới. Balance tăng lên 1.500; riêng dữ kiện này không có nghĩa chiến lược đã tăng trưởng 50%.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/report\">MetaTrader 5 Help</a></li><li><a href=\"/vi/xuat-trading-report-mt5-va-doi-chieu-tong-lai-lo\">Xuất Trading Report MT5 và đối chiếu tổng lãi lỗ</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

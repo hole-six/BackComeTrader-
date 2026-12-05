@@ -1,0 +1,62 @@
+{
+ "slug": "chon-time-shift-khi-nhap-du-lieu-khac-mui-gio-vao-mt5",
+ "lang": "vi",
+ "url": "/vi/chon-time-shift-khi-nhap-du-lieu-khac-mui-gio-vao-mt5",
+ "title": "Chọn Time Shift khi nhập dữ liệu khác múi giờ vào MT5",
+ "seoTitle": "Chọn Time Shift khi nhập dữ liệu khác múi giờ vào MT5",
+ "description": "Tra múi giờ của file nguồn theo ngày có dữ liệu, không chỉ theo vị trí của sàn. Chọn múi giờ tham chiếu cho Custom Symbol và lấy một timestamp chuẩn để…",
+ "excerpt": "Tra múi giờ của file nguồn theo ngày có dữ liệu, không chỉ theo vị trí của sàn. Chọn múi giờ tham chiếu cho Custom Symbol và lấy một timestamp chuẩn để đối chiếu.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "testing",
+ "seriesOrder": 145,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Với dữ liệu có giờ mùa hè, kiểm tra hai đoạn trước và sau ngày đổi giờ. Nếu độ lệch nguồn thay đổi, xử lý theo từng giai đoạn hoặc chuẩn hóa timestamp…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Chuẩn bị lượt thử",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Đọc kết quả",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ kiểm thử",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "tao-ma-kiem-tra-va-nhap-du-lieu-nen-m1-tu-csv-vao-mt5",
+  "chuan-bi-csv-nen-m1-de-nhap-custom-symbol-mt5",
+  "backtest-la-gi-backtest-ea-mt5"
+ ],
+ "html": "<p>Tra múi giờ của file nguồn theo ngày có dữ liệu, không chỉ theo vị trí của sàn. Chọn múi giờ tham chiếu cho Custom Symbol và lấy một timestamp chuẩn để đối chiếu.</p>\n<h2 id=\"setup\">Chuẩn bị lượt thử</h2><p>Tính chênh lệch nguồn với mốc đích. Nhập thử một ngày vào symbol riêng với tùy chọn Shift, sau đó mở chart và xem vị trí của nến mốc. Không nhập cả năm trước khi kiểm chứng dấu của phép dịch.</p>\n<h2 id=\"verify\">Đọc kết quả</h2><p>Với dữ liệu có giờ mùa hè, kiểm tra hai đoạn trước và sau ngày đổi giờ. Nếu độ lệch nguồn thay đổi, xử lý theo từng giai đoạn hoặc chuẩn hóa timestamp trước khi nhập.</p>\n<h2 id=\"example\">Ví dụ kiểm thử</h2><p>Giờ nguồn 09:00 UTC và mục tiêu 11:00 UTC+2 tạo độ dịch kỳ vọng +2 giờ. Một nến mốc sau khi nhập cho biết trình nhập đã áp đúng chiều hay chưa.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading_advanced/custom_instruments\">MetaTrader 5 Help</a></li><li><a href=\"/vi/backtest-la-gi-backtest-ea-mt5\">Backtest Là Gì? Cách Backtest Chiến Lược Và EA Trên MT5 Strategy Tester</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

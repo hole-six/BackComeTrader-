@@ -1,0 +1,62 @@
+{
+ "slug": "so-ket-qua-cong-cu-tinh-khoi-luong-voi-specification-mt5",
+ "lang": "vi",
+ "url": "/vi/so-ket-qua-cong-cu-tinh-khoi-luong-voi-specification-mt5",
+ "title": "So kết quả công cụ tính khối lượng với Specification MT5",
+ "seoTitle": "So kết quả công cụ tính khối lượng với Specification MT5",
+ "description": "Mở công cụ tính khối lượng và ghi các đầu vào: đơn vị tiền tài khoản, mức chênh giữa điểm tham chiếu và mức bảo vệ, giá trị tick/pip và ngân sách rủi…",
+ "excerpt": "Mở công cụ tính khối lượng và ghi các đầu vào: đơn vị tiền tài khoản, mức chênh giữa điểm tham chiếu và mức bảo vệ, giá trị tick/pip và ngân sách rủi ro mô phỏng.",
+ "category": "quan-ly-von",
+ "categoryName": "Quản Lý Vốn & Tâm Lý",
+ "categories": [
+  "quan-ly-von",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Quản Lý Vốn & Tâm Lý"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "reports",
+ "seriesOrder": 201,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "So khối lượng thô với bước hợp lệ. Khi làm tròn thay đổi mức tiếp xúc, tính lại ước lượng sau làm tròn. Giữ kết quả như tính toán giả định và kiểm tra…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Cột dữ liệu cần giữ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Đối chiếu kết quả",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ trong báo cáo",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "tinh-ket-qua-rong-theo-deal-mt5-co-phi-va-swap",
+  "doc-growth-va-balance-cua-mot-signal-mt5-khi-co-nap-rut",
+  "xuat-trading-report-mt5-va-doi-chieu-tong-lai-lo"
+ ],
+ "html": "<p>Mở công cụ tính khối lượng và ghi các đầu vào: đơn vị tiền tài khoản, mức chênh giữa điểm tham chiếu và mức bảo vệ, giá trị tick/pip và ngân sách rủi ro mô phỏng.</p>\n<h2 id=\"setup\">Cột dữ liệu cần giữ</h2><p>Trong MT5, kiểm tra chính xác symbol trong Specification, gồm Tick Size, Tick Value, Contract Size và Volume Step. Sàn có thể dùng biến thể khác với mã chung trên máy tính.</p>\n<h2 id=\"verify\">Đối chiếu kết quả</h2><p>So khối lượng thô với bước hợp lệ. Khi làm tròn thay đổi mức tiếp xúc, tính lại ước lượng sau làm tròn. Giữ kết quả như tính toán giả định và kiểm tra tại môi trường demo nếu cần.</p>\n<h2 id=\"example\">Ví dụ trong báo cáo</h2><p>Ví dụ công cụ trả 0,037 lot, nhưng step là 0,01. Mức 0,03 và 0,04 cho hai ước lượng rủi ro khác nhau; tính giá trị sau làm tròn trước khi dùng.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/market_watch\">MetaTrader 5 Help</a></li><li><a href=\"/vi/tools/position-size-calculator\">Công cụ tính khối lượng vị thế</a></li><li><a href=\"/vi/xuat-trading-report-mt5-va-doi-chieu-tong-lai-lo\">Xuất Trading Report MT5 và đối chiếu tổng lãi lỗ</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

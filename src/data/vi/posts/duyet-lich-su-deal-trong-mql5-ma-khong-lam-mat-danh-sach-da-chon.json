@@ -1,0 +1,62 @@
+{
+ "slug": "duyet-lich-su-deal-trong-mql5-ma-khong-lam-mat-danh-sach-da-chon",
+ "lang": "vi",
+ "url": "/vi/duyet-lich-su-deal-trong-mql5-ma-khong-lam-mat-danh-sach-da-chon",
+ "title": "Duyệt lịch sử deal trong MQL5 mà không làm mất danh sách đã chọn",
+ "seoTitle": "Duyệt lịch sử deal trong MQL5 mà không làm mất danh sách đã chọn",
+ "description": "HistorySelect lấy danh sách order và deal trong một khoảng thời gian máy chủ để MQL5 truy vấn. Sau đó có thể đếm HistoryDealsTotal và lấy ticket theo…",
+ "excerpt": "HistorySelect lấy danh sách order và deal trong một khoảng thời gian máy chủ để MQL5 truy vấn. Sau đó có thể đếm HistoryDealsTotal và lấy ticket theo index bằng HistoryDealGetTicket. Giữ phạm vi cố định trong một lần đối soát để giải thích kết quả dễ hơn.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "tools",
+ "seriesOrder": 300,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Ghi ngày đầu, ngày cuối và timezone của nguồn. Lọc tiếp theo symbol, magic hoặc Position ID khi bài toán cần. Trong một báo cáo chi phí, tránh gom nạp…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách kiểm chứng",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thử nghiệm",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "ontick-trong-mql5-co-chay-mot-lan-cho-moi-tick-khong",
+  "lap-lich-ontimer-cho-ea-mt5-va-kiem-tra-lan-chay-bi-bo-qua",
+  "tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai"
+ ],
+ "html": "<p>HistorySelect lấy danh sách order và deal trong một khoảng thời gian máy chủ để MQL5 truy vấn. Sau đó có thể đếm HistoryDealsTotal và lấy ticket theo index bằng HistoryDealGetTicket. Giữ phạm vi cố định trong một lần đối soát để giải thích kết quả dễ hơn.</p>\n<h2 id=\"setup\">Thiết lập</h2><p>Đọc thông tin theo ticket đã lấy. Một lần gọi HistoryDealSelect riêng có thể thay danh sách deal bằng chính phần tử mới chọn, khiến vòng lặp dựa trên danh sách trước đó bị sai. Nếu cần xử lý lựa chọn riêng, thu ticket vào cấu trúc riêng trước hoặc chọn lại phạm vi khi thích hợp.</p>\n<h2 id=\"verify\">Cách kiểm chứng</h2><p>Ghi ngày đầu, ngày cuối và timezone của nguồn. Lọc tiếp theo symbol, magic hoặc Position ID khi bài toán cần. Trong một báo cáo chi phí, tránh gom nạp tiền và các điều chỉnh tài khoản cùng loại deal khớp giá.</p>\n<h2 id=\"example\">Tình huống thử nghiệm</h2><p>Ví dụ một khoảng có tám deal nhưng sau khi kiểm tra riêng một ticket, bộ đếm còn một. So luồng gọi hàm trước khi nghĩ dữ liệu sàn bị mất và thử lại với danh sách ticket đã chụp từ đầu.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.mql5.com/en/docs/trading/historyselect\">Tài liệu chính thức MQL5</a></li><li><a href=\"/vi/tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai\">Tìm đúng Data Folder của MT5 khi máy có nhiều bản cài</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

@@ -1,0 +1,62 @@
+{
+ "slug": "mat-dien-thoai-co-mt5-xac-minh-tai-khoan-tu-thiet-bi-tin-cay",
+ "lang": "vi",
+ "url": "/vi/mat-dien-thoai-co-mt5-xac-minh-tai-khoan-tu-thiet-bi-tin-cay",
+ "title": "Mất điện thoại có MT5: xác minh tài khoản từ thiết bị tin cậy",
+ "seoTitle": "Mất điện thoại có MT5: xác minh tài khoản từ thiết bị tin cậy",
+ "description": "Khi điện thoại có tài khoản MT5 bị thất lạc, ưu tiên xác minh trạng thái tài khoản qua một thiết bị do bạn kiểm soát và cổng hỗ trợ chính thức của sàn.…",
+ "excerpt": "Khi điện thoại có tài khoản MT5 bị thất lạc, ưu tiên xác minh trạng thái tài khoản qua một thiết bị do bạn kiểm soát và cổng hỗ trợ chính thức của sàn. Danh sách vị thế, lệnh chờ và lịch sử giúp phát hiện thay đổi cần báo sớm.",
+ "category": "huong-dan",
+ "categoryName": "Hướng Dẫn Sàn",
+ "categories": [
+  "huong-dan",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Hướng Dẫn Sàn"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "guides",
+ "seriesOrder": 219,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Trao đổi với sàn về việc đổi mật khẩu, xác thực và phạm vi quản lý phiên theo quy trình họ hỗ trợ. Với giao dịch lạ, ghi thời gian máy chủ, symbol…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Chuẩn bị",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Thao tác và xác nhận",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thực hành",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "doi-dien-thoai-tao-ma-otp-cho-tai-khoan-mt5",
+  "phan-biet-tai-khoan-mql5-va-tai-khoan-nhan-signal-mt5",
+  "su-khac-nhau-giua-mt4-va-mt5"
+ ],
+ "html": "<p>Khi điện thoại có tài khoản MT5 bị thất lạc, ưu tiên xác minh trạng thái tài khoản qua một thiết bị do bạn kiểm soát và cổng hỗ trợ chính thức của sàn. Danh sách vị thế, lệnh chờ và lịch sử giúp phát hiện thay đổi cần báo sớm.</p>\n<h2 id=\"setup\">Chuẩn bị</h2><p>Trên thiết bị tin cậy, đối chiếu đúng login và máy chủ, rồi ghi lại Trade và History theo thời điểm phát hiện mất máy. Dùng chức năng bảo mật của hệ điều hành để khóa thiết bị nếu có quyền truy cập. Không cung cấp mật khẩu hoặc mã OTP qua tin nhắn nhận bất ngờ.</p>\n<h2 id=\"verify\">Thao tác và xác nhận</h2><p>Trao đổi với sàn về việc đổi mật khẩu, xác thực và phạm vi quản lý phiên theo quy trình họ hỗ trợ. Với giao dịch lạ, ghi thời gian máy chủ, symbol, ticket và tình trạng trước đó. Tên nguồn mobile của một deal không xác định người đã thao tác.</p>\n<h2 id=\"example\">Tình huống thực hành</h2><p>Ví dụ diễn tập bằng demo cho thấy hai điện thoại có cùng tài khoản nhưng chỉ một máy có quyền thao tác. Ghi rõ từng thiết bị và loại đăng nhập giúp tránh nhầm bản chỉ đọc với bản có quyền giao dịch.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/mobile-trading/android/help/settings_accounts\">MetaTrader 5 Help</a></li><li><a href=\"/vi/su-khac-nhau-giua-mt4-va-mt5\">Sự Khác Nhau Giữa MT4 Và MT5: Trader Nên Chọn Nền Tảng Nào?</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

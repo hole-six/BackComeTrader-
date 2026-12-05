@@ -1,0 +1,62 @@
+{
+ "slug": "doi-chieu-hoan-phi-khi-mot-vi-the-mt5-dong-nhieu-phan",
+ "lang": "vi",
+ "url": "/vi/doi-chieu-hoan-phi-khi-mot-vi-the-mt5-dong-nhieu-phan",
+ "title": "Đối chiếu hoàn phí khi một vị thế MT5 đóng nhiều phần",
+ "seoTitle": "Đối chiếu hoàn phí khi một vị thế MT5 đóng nhiều phần",
+ "description": "Trong History, mở Deals và ghép các lần đóng theo Position ID. Ghi thời điểm và volume đóng riêng của từng deal, vì chúng có thể rơi vào các kỳ xử lý…",
+ "excerpt": "Trong History, mở Deals và ghép các lần đóng theo Position ID. Ghi thời điểm và volume đóng riêng của từng deal, vì chúng có thể rơi vào các kỳ xử lý khác nhau.",
+ "category": "hoan-phi",
+ "categoryName": "Hoàn Phí & Ưu Đãi",
+ "categories": [
+  "hoan-phi",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Hoàn Phí & Ưu Đãi"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "rebates",
+ "seriesOrder": 181,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Khi khớp báo cáo, chuẩn hóa đơn vị volume, giờ và ticket; chỉ cộng những dòng đã ghép được. Giữ cột trạng thái riêng cho phần còn chờ, bị loại hoặc…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Dữ liệu từ terminal",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Đối chiếu với kỳ hoàn phí",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ tra soát",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "doc-dung-don-vi-cent-trong-mt4-mt5-khi-doi-chieu-hoan-phi",
+  "lap-bang-quy-chieu-ma-giao-dich-mt5-voi-bang-hoan-phi-cua-san",
+  "backcom-la-gi-hoan-phi-giao-dich"
+ ],
+ "html": "<p>Trong History, mở Deals và ghép các lần đóng theo Position ID. Ghi thời điểm và volume đóng riêng của từng deal, vì chúng có thể rơi vào các kỳ xử lý khác nhau.</p>\n<h2 id=\"setup\">Dữ liệu từ terminal</h2><p>Tra quy tắc từng chương trình trước khi coi lot đóng là lot được hoàn. Các điều kiện có thể phụ thuộc loại tài khoản, symbol hoặc cách nhà môi giới ghi nhận giao dịch hợp lệ.</p>\n<h2 id=\"verify\">Đối chiếu với kỳ hoàn phí</h2><p>Khi khớp báo cáo, chuẩn hóa đơn vị volume, giờ và ticket; chỉ cộng những dòng đã ghép được. Giữ cột trạng thái riêng cho phần còn chờ, bị loại hoặc không đủ dữ liệu.</p>\n<h2 id=\"example\">Ví dụ tra soát</h2><p>Ví dụ vị thế 0,50 lot đóng 0,20 hôm trước và 0,30 hôm sau. Cộng thành 0,50 lot để kiểm tra vòng giao dịch, còn số được hoàn cần xem theo từng kỳ và điều kiện.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/general_concept\">MetaTrader 5 Help</a></li><li><a href=\"/vi/app/rebates\">Bảng hoàn phí BackComTrader</a></li><li><a href=\"/vi/backcom-la-gi-hoan-phi-giao-dich\">Backcom là gì? Cách tính hoàn phí Forex và chọn dịch vụ</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

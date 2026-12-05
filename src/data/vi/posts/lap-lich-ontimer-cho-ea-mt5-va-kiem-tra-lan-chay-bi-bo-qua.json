@@ -1,0 +1,62 @@
+{
+ "slug": "lap-lich-ontimer-cho-ea-mt5-va-kiem-tra-lan-chay-bi-bo-qua",
+ "lang": "vi",
+ "url": "/vi/lap-lich-ontimer-cho-ea-mt5-va-kiem-tra-lan-chay-bi-bo-qua",
+ "title": "Lập lịch OnTimer cho EA MT5 và kiểm tra lần chạy bị bỏ qua",
+ "seoTitle": "Lập lịch OnTimer cho EA MT5 và kiểm tra lần chạy bị bỏ qua",
+ "description": "OnTimer phù hợp với tác vụ định kỳ như ghi bản tóm tắt, kiểm tra độ mới của dữ liệu hoặc làm mới bảng trạng thái. Đặt lịch qua EventSetTimer trong…",
+ "excerpt": "OnTimer phù hợp với tác vụ định kỳ như ghi bản tóm tắt, kiểm tra độ mới của dữ liệu hoặc làm mới bảng trạng thái. Đặt lịch qua EventSetTimer trong OnInit, và ghi lỗi nếu hàm tạo timer trả false. Mỗi chương trình có timer riêng; cài timer mới không tạo thêm luồng chạy đồng thời cho EA.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "tools",
+ "seriesOrder": 108,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Gọi EventKillTimer trong OnDeinit và xác nhận handler không để tệp mở hoặc ghi tiếp sau khi EA bị tháo. Trong Strategy Tester, mô hình thời gian là mô…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách kiểm chứng",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thử nghiệm",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "ontick-trong-mql5-co-chay-mot-lan-cho-moi-tick-khong",
+  "doc-ma-ondeinit-cua-ea-mt5-khi-doi-chart-tai-khoan-hoac-tham-so",
+  "tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai"
+ ],
+ "html": "<p>OnTimer phù hợp với tác vụ định kỳ như ghi bản tóm tắt, kiểm tra độ mới của dữ liệu hoặc làm mới bảng trạng thái. Đặt lịch qua EventSetTimer trong OnInit, và ghi lỗi nếu hàm tạo timer trả false. Mỗi chương trình có timer riêng; cài timer mới không tạo thêm luồng chạy đồng thời cho EA.</p>\n<h2 id=\"setup\">Thiết lập</h2><p>Giữ handler ngắn. Nếu một sự kiện Timer đã ở trong hàng đợi hoặc đang được xử lý, sự kiện Timer mới sẽ không được thêm. Khi cần chạy một tác vụ theo phút, kiểm tra thời gian đã trôi qua thay vì suy ra giờ dựa trên số lượt OnTimer nhận được.</p>\n<h2 id=\"verify\">Cách kiểm chứng</h2><p>Gọi EventKillTimer trong OnDeinit và xác nhận handler không để tệp mở hoặc ghi tiếp sau khi EA bị tháo. Trong Strategy Tester, mô hình thời gian là mô phỏng; timer chạy dày có thể làm lượt test chậm hơn đáng kể, nên ghi cả chu kỳ timer vào thông số kiểm thử.</p>\n<h2 id=\"example\">Tình huống thử nghiệm</h2><p>Ví dụ một timer một giây không nhất thiết ghi đủ 60 dòng cho một phút nếu mỗi lần xử lý tốn vài giây. Ghi thời điểm tác vụ thực sự chạy để có thể nhận diện khoảng trống, rồi kiểm tra việc gỡ EA có tạo đúng dòng dọn dẹp.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.mql5.com/en/docs/event_handlers/ontimer\">Tài liệu chính thức MQL5</a></li><li><a href=\"/vi/tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai\">Tìm đúng Data Folder của MT5 khi máy có nhiều bản cài</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

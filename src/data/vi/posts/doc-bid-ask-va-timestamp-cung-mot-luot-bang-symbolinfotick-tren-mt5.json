@@ -1,0 +1,62 @@
+{
+ "slug": "doc-bid-ask-va-timestamp-cung-mot-luot-bang-symbolinfotick-tren-mt5",
+ "lang": "vi",
+ "url": "/vi/doc-bid-ask-va-timestamp-cung-mot-luot-bang-symbolinfotick-tren-mt5",
+ "title": "Đọc Bid, Ask và timestamp cùng một lượt bằng SymbolInfoTick trên MT5",
+ "seoTitle": "Đọc Bid, Ask và timestamp cùng một lượt bằng SymbolInfoTick trên MT5",
+ "description": "Khi đối chiếu spread trong EA, SymbolInfoTick lấy một cấu trúc MqlTick chứa Bid, Ask và thời gian của cùng bản ghi tick. Cách này hữu ích khi cần nêu…",
+ "excerpt": "Khi đối chiếu spread trong EA, SymbolInfoTick lấy một cấu trúc MqlTick chứa Bid, Ask và thời gian của cùng bản ghi tick. Cách này hữu ích khi cần nêu chính xác ảnh chụp báo giá nào đã dẫn đến quyết định, thay vì lấy từng trường ở các thời điểm xử lý khác nhau.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "tools",
+ "seriesOrder": 120,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Sau khi có một snapshot hợp lệ, lấy Ask trừ Bid để đọc khoảng cách giá. Nếu cần đổi sang point để ghi báo cáo, dùng point của đúng symbol đó. Một báo…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách kiểm chứng",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thử nghiệm",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "khi-nao-ea-mt4-can-refreshrates-truoc-khi-doc-bid-va-ask",
+  "ontick-trong-mql5-co-chay-mot-lan-cho-moi-tick-khong",
+  "tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai"
+ ],
+ "html": "<p>Khi đối chiếu spread trong EA, SymbolInfoTick lấy một cấu trúc MqlTick chứa Bid, Ask và thời gian của cùng bản ghi tick. Cách này hữu ích khi cần nêu chính xác ảnh chụp báo giá nào đã dẫn đến quyết định, thay vì lấy từng trường ở các thời điểm xử lý khác nhau.</p>\n<h2 id=\"setup\">Thiết lập</h2><p>Kiểm tra giá trị trả về trước khi sử dụng cấu trúc, nhất là lúc vừa kết nối hoặc mới mở một symbol trong Market Watch. Ghi mã lỗi khi truy vấn thất bại, và kiểm tra time_msc để đánh giá dữ liệu đã bao lâu. Nếu đọc đa mã, lưu nguồn và timestamp riêng của từng dòng.</p>\n<h2 id=\"verify\">Cách kiểm chứng</h2><p>Sau khi có một snapshot hợp lệ, lấy Ask trừ Bid để đọc khoảng cách giá. Nếu cần đổi sang point để ghi báo cáo, dùng point của đúng symbol đó. Một báo giá cập nhật còn phải được đặt trong bối cảnh của phiên giao dịch và quy tắc về độ mới của ứng dụng.</p>\n<h2 id=\"example\">Tình huống thử nghiệm</h2><p>Trên demo, ghi symbol, time_msc, Bid và Ask mỗi khi spread vượt ngưỡng cảnh báo thử nghiệm. Khi hai dòng khác nhau có cùng tick timestamp, phân biệt lượt chương trình đọc lại với báo giá mới từ máy chủ.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.mql5.com/en/docs/marketinformation/symbolinfotick\">Tài liệu chính thức MQL5</a></li><li><a href=\"/vi/tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai\">Tìm đúng Data Folder của MT5 khi máy có nhiều bản cài</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

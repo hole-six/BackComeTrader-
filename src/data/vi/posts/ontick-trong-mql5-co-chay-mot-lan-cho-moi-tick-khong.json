@@ -1,0 +1,62 @@
+{
+ "slug": "ontick-trong-mql5-co-chay-mot-lan-cho-moi-tick-khong",
+ "lang": "vi",
+ "url": "/vi/ontick-trong-mql5-co-chay-mot-lan-cho-moi-tick-khong",
+ "title": "OnTick trong MQL5 có chạy một lần cho mọi tick không?",
+ "seoTitle": "OnTick trong MQL5 có chạy một lần cho mọi tick không?",
+ "description": "OnTick là bộ xử lý sự kiện NewTick của EA trên symbol của biểu đồ đang gắn. Nếu một NewTick đã nằm trong hàng đợi hoặc OnTick đang xử lý, terminal…",
+ "excerpt": "OnTick là bộ xử lý sự kiện NewTick của EA trên symbol của biểu đồ đang gắn. Nếu một NewTick đã nằm trong hàng đợi hoặc OnTick đang xử lý, terminal không xếp thêm sự kiện cùng loại. Vì vậy số lượt OnTick không phải số tick thị trường, nhất là khi đoạn xử lý chậm hoặc giá cập nhật dồn dập.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "tools",
+ "seriesOrder": 104,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Khi phân tích nhiều mã, ghi rõ OnTick thuộc chart nào. Một thay đổi ở USDJPY không tự gọi OnTick cho EA chỉ gắn ở EURUSD. Dùng lịch đọc bổ sung cho các…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách kiểm chứng",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thử nghiệm",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "lap-lich-ontimer-cho-ea-mt5-va-kiem-tra-lan-chay-bi-bo-qua",
+  "doc-ma-ondeinit-cua-ea-mt5-khi-doi-chart-tai-khoan-hoac-tham-so",
+  "tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai"
+ ],
+ "html": "<p>OnTick là bộ xử lý sự kiện NewTick của EA trên symbol của biểu đồ đang gắn. Nếu một NewTick đã nằm trong hàng đợi hoặc OnTick đang xử lý, terminal không xếp thêm sự kiện cùng loại. Vì vậy số lượt OnTick không phải số tick thị trường, nhất là khi đoạn xử lý chậm hoặc giá cập nhật dồn dập.</p>\n<h2 id=\"setup\">Thiết lập</h2><p>Dùng OnTick cho việc cần phản ứng với báo giá hiện tại. Tách tác vụ lưu tệp hoặc cập nhật giao diện khỏi nhánh chạy mỗi tick, và ghi thời gian của handler để tìm phần làm chậm. Nếu thống kê cần đọc lại từng tick, lấy dữ liệu từ lịch sử tick thay vì tăng một biến đếm sau mỗi OnTick.</p>\n<h2 id=\"verify\">Cách kiểm chứng</h2><p>Khi phân tích nhiều mã, ghi rõ OnTick thuộc chart nào. Một thay đổi ở USDJPY không tự gọi OnTick cho EA chỉ gắn ở EURUSD. Dùng lịch đọc bổ sung cho các mã ngoài chart nếu chiến lược cần dữ liệu đồng thời, rồi kiểm tra dấu thời gian riêng ở từng mã.</p>\n<h2 id=\"example\">Tình huống thử nghiệm</h2><p>Trong tester hoặc demo, ghi timestamp đầu và cuối mỗi lần xử lý trong một khoảng ngắn. So lượt gọi handler với số bản ghi tick được tải trong cùng đoạn. Chênh lệch là dấu hiệu cần xem lại mục đích của phép đếm trước khi kết luận nguồn giá bị thiếu.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.mql5.com/en/docs/event_handlers/ontick\">Tài liệu chính thức MQL5</a></li><li><a href=\"/vi/tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai\">Tìm đúng Data Folder của MT5 khi máy có nhiều bản cài</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

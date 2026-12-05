@@ -658,27 +658,36 @@
   if (editorialTopic) {
     var editorSearch = editorialTopic.querySelector('[data-editor-search]');
     var editorSort = editorialTopic.querySelector('[data-editor-sort]');
+    var editorPlatform = editorialTopic.querySelector('[data-editor-platform]');
+    var editorGroup = editorialTopic.querySelector('select[data-editor-group]');
+    var editorCount = editorialTopic.querySelector('[data-editor-count]');
     var editorResults = editorialTopic.querySelector('[data-editor-results]');
     var editorEmpty = editorialTopic.querySelector('[data-editor-empty]');
     var guides = Array.from(editorResults.querySelectorAll('[data-editor-item]')).map(function (el) {
-      return { el: el, text: fold(el.dataset.editorText), date: el.dataset.editorDate };
+      return { el: el, text: fold(el.dataset.editorText), date: el.dataset.editorDate, group: el.dataset.editorGroup };
     });
     var filterGuides = function () {
       var terms = fold(editorSearch.value).trim().split(/\s+/);
       var ordered = editorSort.value === 'recent'
         ? guides.slice().sort(function (a, b) { return b.date.localeCompare(a.date); })
         : guides;
-      var any = false;
+      var platform = editorPlatform ? editorPlatform.value : '';
+      var group = editorGroup ? editorGroup.value : '';
+      var count = 0;
       ordered.forEach(function (guide) {
-        guide.el.hidden = !terms.every(function (term) { return guide.text.includes(term); });
-        if (!guide.el.hidden) any = true;
+        var matches = (!platform || guide.text.includes(platform)) && (!group || guide.group === group);
+        guide.el.hidden = !matches || !terms.every(function (term) { return guide.text.includes(term); });
+        if (!guide.el.hidden) count++;
         editorResults.appendChild(guide.el);
       });
-      editorEmpty.hidden = any;
+      editorEmpty.hidden = count > 0;
+      if (editorCount) editorCount.textContent = count + ' bài';
     };
     editorialTopic.querySelector('[data-editor-controls]').hidden = false;
     editorSearch.addEventListener('input', filterGuides);
     editorSort.addEventListener('change', filterGuides);
+    if (editorPlatform) editorPlatform.addEventListener('change', filterGuides);
+    if (editorGroup) editorGroup.addEventListener('change', filterGuides);
     filterGuides();
   }
 

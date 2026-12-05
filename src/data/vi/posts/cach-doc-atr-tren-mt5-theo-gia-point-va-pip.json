@@ -1,0 +1,62 @@
+{
+ "slug": "cach-doc-atr-tren-mt5-theo-gia-point-va-pip",
+ "lang": "vi",
+ "url": "/vi/cach-doc-atr-tren-mt5-theo-gia-point-va-pip",
+ "title": "Cách đọc ATR trên MT5 theo giá, point và pip",
+ "seoTitle": "Cách đọc ATR trên MT5 theo giá, point và pip",
+ "description": "ATR cho biết biên độ biến động theo đơn vị giá của mã. Khi thấy 0,00120 trên EURUSD và 3,50 trên XAUUSD, bạn cần đổi về đơn vị phù hợp trước khi đem…",
+ "excerpt": "ATR cho biết biên độ biến động theo đơn vị giá của mã. Khi thấy 0,00120 trên EURUSD và 3,50 trên XAUUSD, bạn cần đổi về đơn vị phù hợp trước khi đem tính khoảng cách. Bắt đầu bằng cách ghi mã, khung thời gian và chu kỳ đang đọc.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Phân Tích Kỹ Thuật"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "charts",
+ "seriesOrder": 102,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Tách phép đo biến động khỏi đặt lệnh. Khi muốn chuyển khoảng cách giá thành tiền, còn cần số lot, bước giá và giá trị tick của đúng tài khoản. Ngày có…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập trên biểu đồ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách đọc và kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống trên chart",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "doc-so-profit-trong-mt5-theo-tien-hay-theo-point",
+  "kiem-tra-bo-loc-spread-cua-ea-mt5-dang-dung-point-hay-pip",
+  "cach-doc-ohlc-va-chi-bao-bang-data-window-mt5"
+ ],
+ "html": "<p>ATR cho biết biên độ biến động theo đơn vị giá của mã. Khi thấy 0,00120 trên EURUSD và 3,50 trên XAUUSD, bạn cần đổi về đơn vị phù hợp trước khi đem tính khoảng cách. Bắt đầu bằng cách ghi mã, khung thời gian và chu kỳ đang đọc.</p>\n<h2 id=\"setup\">Thiết lập trên biểu đồ</h2><p>Trên MT5, thêm Average True Range từ Indicators, rồi đọc một nến đã đóng trong Data Window. Chia ATR cho Point để đổi sang point. Nếu dùng pip, ghi rõ quy ước pip của mã. Với vàng và chỉ số, giữ đơn vị giá hoặc dùng bước giá giao dịch ghi tại Specification.</p>\n<h2 id=\"verify\">Cách đọc và kiểm tra</h2><p>Tách phép đo biến động khỏi đặt lệnh. Khi muốn chuyển khoảng cách giá thành tiền, còn cần số lot, bước giá và giá trị tick của đúng tài khoản. Ngày có gap cũng có thể làm ATR tăng vì True Range xét khoảng cách với giá đóng trước đó.</p>\n<h2 id=\"example\">Tình huống trên chart</h2><p>Ví dụ EURUSD năm chữ số với Point 0,00001 cho 120 point, thường gọi 12 pip nếu quy ước pip là 0,0001. Lưu cả 0,00120 và kết quả đổi để người khác có thể kiểm tra.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/indicators/oscillators/atr\">MetaTrader 5 Help</a></li><li><a href=\"/vi/chi-bao\">Thư viện chỉ báo BackComTrader</a></li><li><a href=\"/vi/cach-doc-ohlc-va-chi-bao-bang-data-window-mt5\">Cách đọc OHLC và chỉ báo bằng Data Window MT5</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

@@ -1,0 +1,62 @@
+{
+ "slug": "do-chenh-gia-tham-chieu-va-gia-khop-tren-mt5",
+ "lang": "vi",
+ "url": "/vi/do-chenh-gia-tham-chieu-va-gia-khop-tren-mt5",
+ "title": "Đo chênh giá tham chiếu và giá khớp trên MT5",
+ "seoTitle": "Đo chênh giá tham chiếu và giá khớp trên MT5",
+ "description": "Để đọc độ lệch giá của một giao dịch MT5, xác định trước giá mốc và đúng phía báo giá. Phép đo từ giá trên màn hình tới deal phản ánh trải nghiệm quan…",
+ "excerpt": "Để đọc độ lệch giá của một giao dịch MT5, xác định trước giá mốc và đúng phía báo giá. Phép đo từ giá trên màn hình tới deal phản ánh trải nghiệm quan sát, có thể khác phép đo từ giá mà EA ghi tại lúc gửi yêu cầu.",
+ "category": "quan-ly-von",
+ "categoryName": "Quản Lý Vốn & Tâm Lý",
+ "categories": [
+  "quan-ly-von",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Quản Lý Vốn & Tâm Lý"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "reports",
+ "seriesOrder": 139,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Nếu cùng order khớp nhiều mức, tính giá bình quân theo khối lượng bằng tổng tích giá nhân lot chia tổng lot. Ghi kết quả theo point và ghi luôn định…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Cột dữ liệu cần giữ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Đối chiếu kết quả",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ trong báo cáo",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "do-chenh-lech-gia-yeu-cau-va-gia-khop-ea-mt5-tren-tai-khoan-demo",
+  "doc-growth-va-balance-cua-mot-signal-mt5-khi-co-nap-rut",
+  "xuat-trading-report-mt5-va-doi-chieu-tong-lai-lo"
+ ],
+ "html": "<p>Để đọc độ lệch giá của một giao dịch MT5, xác định trước giá mốc và đúng phía báo giá. Phép đo từ giá trên màn hình tới deal phản ánh trải nghiệm quan sát, có thể khác phép đo từ giá mà EA ghi tại lúc gửi yêu cầu.</p>\n<h2 id=\"setup\">Cột dữ liệu cần giữ</h2><p>Trên demo, ghi symbol, số chữ số, phía giao dịch, timestamp và Bid/Ask lúc lấy mốc. Đọc giá đã khớp ở Deals. Với Buy, dùng Ask làm mốc giá mua; với Sell, dùng Bid làm mốc bán. Đừng dùng giá nến thay cho báo giá hai phía nếu đang đo chi phí giao dịch.</p>\n<h2 id=\"verify\">Đối chiếu kết quả</h2><p>Nếu cùng order khớp nhiều mức, tính giá bình quân theo khối lượng bằng tổng tích giá nhân lot chia tổng lot. Ghi kết quả theo point và ghi luôn định nghĩa dấu. Mỗi đánh giá cần kèm thời điểm và mẫu dữ liệu của nó.</p>\n<h2 id=\"example\">Ví dụ trong báo cáo</h2><p>Ví dụ Ask demo 1,08400, Buy khớp 0,10 tại 1,08402 và 0,20 tại 1,08405. Giá bình quân là 1,08404, chênh 4 point nếu quy cách là 0,00001 mỗi point. Chênh lệch này chưa nói vì sao giá đổi.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/general_concept\">MetaTrader 5 Help</a></li><li><a href=\"/vi/xuat-trading-report-mt5-va-doi-chieu-tong-lai-lo\">Xuất Trading Report MT5 và đối chiếu tổng lãi lỗ</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

@@ -1,0 +1,62 @@
+{
+ "slug": "sap-xep-tick-theo-thoi-gian-truoc-khi-nhap-vao-mt5",
+ "lang": "vi",
+ "url": "/vi/sap-xep-tick-theo-thoi-gian-truoc-khi-nhap-vao-mt5",
+ "title": "Sắp xếp tick theo thời gian trước khi nhập vào MT5",
+ "seoTitle": "Sắp xếp tick theo thời gian trước khi nhập vào MT5",
+ "description": "Lấy mẫu dữ liệu tick của một khoảng ngắn và giữ đầy đủ phần mili giây nếu nguồn cung cấp. Kiểm tra định dạng Date, Time, Bid, Ask và các trường còn lại…",
+ "excerpt": "Lấy mẫu dữ liệu tick của một khoảng ngắn và giữ đầy đủ phần mili giây nếu nguồn cung cấp. Kiểm tra định dạng Date, Time, Bid, Ask và các trường còn lại theo hướng dẫn nhập tick.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "testing",
+ "seriesOrder": 137,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Trên Custom Symbol thử, kiểm tra số dòng được nhập, tick đầu cuối và thay đổi Bid/Ask. Đối chiếu thêm chart M1 tạo từ dữ liệu để biết tick đã thành nến…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Chuẩn bị lượt thử",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Đọc kết quả",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ kiểm thử",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "them-m2-m3-va-h2-vao-thanh-khung-thoi-gian-mt5",
+  "chuan-bi-csv-nen-m1-de-nhap-custom-symbol-mt5",
+  "backtest-la-gi-backtest-ea-mt5"
+ ],
+ "html": "<p>Lấy mẫu dữ liệu tick của một khoảng ngắn và giữ đầy đủ phần mili giây nếu nguồn cung cấp. Kiểm tra định dạng Date, Time, Bid, Ask và các trường còn lại theo hướng dẫn nhập tick.</p>\n<h2 id=\"setup\">Chuẩn bị lượt thử</h2><p>Sắp theo thời gian từ cũ đến mới. Khi có nhiều tick trùng timestamp, giữ nguyên thứ tự nguồn nếu biết và tránh tự gộp chỉ theo phút. MT5 có thể chấp nhận tick trùng giá trị trong ngữ cảnh nhập tick.</p>\n<h2 id=\"verify\">Đọc kết quả</h2><p>Trên Custom Symbol thử, kiểm tra số dòng được nhập, tick đầu cuối và thay đổi Bid/Ask. Đối chiếu thêm chart M1 tạo từ dữ liệu để biết tick đã thành nến như mong đợi.</p>\n<h2 id=\"example\">Ví dụ kiểm thử</h2><p>Hai bản ghi 10:00:00.125 và 10:00:00.900 thuộc cùng giây nhưng khác thứ tự. Bỏ mili giây trước khi kiểm tra có thể làm mất bằng chứng về biến động trong giây.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading_advanced/custom_instruments\">MetaTrader 5 Help</a></li><li><a href=\"/vi/backtest-la-gi-backtest-ea-mt5\">Backtest Là Gì? Cách Backtest Chiến Lược Và EA Trên MT5 Strategy Tester</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

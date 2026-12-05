@@ -1,0 +1,62 @@
+{
+ "slug": "phan-biet-mt5-khoa-algo-trading-phia-may-chu-va-phia-terminal",
+ "lang": "vi",
+ "url": "/vi/phan-biet-mt5-khoa-algo-trading-phia-may-chu-va-phia-terminal",
+ "title": "Phân biệt MT5 khóa Algo Trading phía máy chủ và phía terminal",
+ "seoTitle": "Phân biệt MT5 khóa Algo Trading phía máy chủ và phía terminal",
+ "description": "Mã 10026 và 10027 của MT5 mô tả hai phía hạn chế giao dịch tự động. Mã 10026 liên quan máy chủ, còn 10027 liên quan ứng dụng phía người dùng. Nhìn nút…",
+ "excerpt": "Mã 10026 và 10027 của MT5 mô tả hai phía hạn chế giao dịch tự động. Mã 10026 liên quan máy chủ, còn 10027 liên quan ứng dụng phía người dùng. Nhìn nút Algo Trading là chưa đủ nếu log đã chỉ ra phía máy chủ.",
+ "category": "huong-dan",
+ "categoryName": "Hướng Dẫn Sàn",
+ "categories": [
+  "huong-dan",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Hướng Dẫn Sàn"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "errors",
+ "seriesOrder": 235,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Dùng cùng một bài kiểm tra trên demo để tách tín hiệu của EA, điều kiện thị trường và quyền tự động. Không thay đổi hàng loạt tùy chọn hoặc cấp thêm…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Xác định phạm vi lỗi",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách kiểm tra lại",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống chẩn đoán",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "phan-biet-thong-bao-lenh-tu-may-chu-va-mt5-desktop",
+  "mt5-bao-fifo-close-tim-vi-the-mo-truoc",
+  "mt5-khong-ket-noi-duoc-no-connection-invalid-account"
+ ],
+ "html": "<p>Mã 10026 và 10027 của MT5 mô tả hai phía hạn chế giao dịch tự động. Mã 10026 liên quan máy chủ, còn 10027 liên quan ứng dụng phía người dùng. Nhìn nút Algo Trading là chưa đủ nếu log đã chỉ ra phía máy chủ.</p>\n<h2 id=\"setup\">Xác định phạm vi lỗi</h2><p>Ghi retcode chính xác trong nhật ký của EA và tài khoản, server, thời điểm. Với hạn chế phía terminal, kiểm tra nút Algo Trading chung và cài đặt riêng của chương trình. Với hạn chế phía máy chủ, tra quyền tài khoản và thông tin chính thức của sàn.</p>\n<h2 id=\"verify\">Cách kiểm tra lại</h2><p>Dùng cùng một bài kiểm tra trên demo để tách tín hiệu của EA, điều kiện thị trường và quyền tự động. Không thay đổi hàng loạt tùy chọn hoặc cấp thêm quyền cho EA chỉ vì thấy giao dịch không chạy. Bảo toàn log gốc trước khi cài lại.</p>\n<h2 id=\"example\">Tình huống chẩn đoán</h2><p>Ví dụ nút Algo Trading đang bật, EA ghi 10026. Dữ kiện đó hỗ trợ hướng kiểm tra quyền máy chủ của tài khoản, còn thử bật tắt lại nút chung không chứng minh đã xử lý.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.mql5.com/en/docs/constants/errorswarnings/enum_trade_return_codes\">Tài liệu chính thức MQL5</a></li><li><a href=\"/vi/mt5-khong-ket-noi-duoc-no-connection-invalid-account\">MT5 Không Kết Nối Được Với Sàn: Lỗi No Connection, Invalid Account Và 6 Bước Kiểm Tra</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

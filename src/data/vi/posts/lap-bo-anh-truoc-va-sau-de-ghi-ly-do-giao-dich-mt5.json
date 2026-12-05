@@ -1,0 +1,62 @@
+{
+ "slug": "lap-bo-anh-truoc-va-sau-de-ghi-ly-do-giao-dich-mt5",
+ "lang": "vi",
+ "url": "/vi/lap-bo-anh-truoc-va-sau-de-ghi-ly-do-giao-dich-mt5",
+ "title": "Lập bộ ảnh trước và sau để ghi lý do giao dịch MT5",
+ "seoTitle": "Lập bộ ảnh trước và sau để ghi lý do giao dịch MT5",
+ "description": "Ảnh trước và sau hữu ích khi cho thấy cùng bối cảnh. Chọn một symbol và khung, rồi ghi mục tiêu quan sát, thời gian của nến và nguồn giá trước khi lưu…",
+ "excerpt": "Ảnh trước và sau hữu ích khi cho thấy cùng bối cảnh. Chọn một symbol và khung, rồi ghi mục tiêu quan sát, thời gian của nến và nguồn giá trước khi lưu ảnh đầu tiên.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Phân Tích Kỹ Thuật"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "charts",
+ "seriesOrder": 153,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Tách phần nhìn thấy trước khi vào khỏi phần chỉ biết sau khi giao dịch kết thúc. So ảnh theo nến đã đóng và ghi thêm khoảng giá Bid/Ask nếu mốc đang…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập trên biểu đồ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách đọc và kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống trên chart",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "luu-anh-bieu-do-mt5-de-ghi-nhat-ky-giao-dich",
+  "lap-bang-quy-chieu-ma-giao-dich-mt5-voi-bang-hoan-phi-cua-san",
+  "cach-doc-ohlc-va-chi-bao-bang-data-window-mt5"
+ ],
+ "html": "<p>Ảnh trước và sau hữu ích khi cho thấy cùng bối cảnh. Chọn một symbol và khung, rồi ghi mục tiêu quan sát, thời gian của nến và nguồn giá trước khi lưu ảnh đầu tiên.</p>\n<h2 id=\"setup\">Thiết lập trên biểu đồ</h2><p>Ở ảnh trước, đánh dấu vùng quan sát, mốc vô hiệu và dữ liệu đang có ở thời điểm đó. Ở ảnh sau, giữ các mốc gốc và thêm ký hiệu mới cho vị trí thoát. Dùng ticket để ghép đúng ảnh với nhật ký.</p>\n<h2 id=\"verify\">Cách đọc và kiểm tra</h2><p>Tách phần nhìn thấy trước khi vào khỏi phần chỉ biết sau khi giao dịch kết thúc. So ảnh theo nến đã đóng và ghi thêm khoảng giá Bid/Ask nếu mốc đang xem liên quan đến khớp lệnh.</p>\n<h2 id=\"example\">Tình huống trên chart</h2><p>Ví dụ tạo cặp EURUSD-H1-0815-before và EURUSD-H1-0815-after. Khi xem lại, bạn có thể nhận ra vùng hỗ trợ được vẽ trước hay bị sửa theo diễn biến đã xảy ra.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/charts_analysis/charts\">MetaTrader 5 Help</a></li><li><a href=\"/vi/cach-doc-ohlc-va-chi-bao-bang-data-window-mt5\">Cách đọc OHLC và chỉ báo bằng Data Window MT5</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

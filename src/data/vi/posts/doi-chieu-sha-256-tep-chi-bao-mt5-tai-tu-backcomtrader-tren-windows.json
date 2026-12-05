@@ -1,0 +1,62 @@
+{
+ "slug": "doi-chieu-sha-256-tep-chi-bao-mt5-tai-tu-backcomtrader-tren-windows",
+ "lang": "vi",
+ "url": "/vi/doi-chieu-sha-256-tep-chi-bao-mt5-tai-tu-backcomtrader-tren-windows",
+ "title": "Đối chiếu SHA-256 tệp chỉ báo MT5 tải từ BackComTrader trên Windows",
+ "seoTitle": "Đối chiếu SHA-256 tệp chỉ báo MT5 tải từ BackComTrader trên Windows",
+ "description": "SHA-256 giúp đối chiếu tệp nhận được với mã băm công bố bên cạnh bản tải. Kiểm tra này hữu ích khi trình duyệt đã tải nhiều tệp trùng tên, khi lấy tệp…",
+ "excerpt": "SHA-256 giúp đối chiếu tệp nhận được với mã băm công bố bên cạnh bản tải. Kiểm tra này hữu ích khi trình duyệt đã tải nhiều tệp trùng tên, khi lấy tệp từ thư mục đồng bộ hoặc khi nhóm dùng chung nhiều phiên bản đã lưu.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "tools",
+ "seriesOrder": 214,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Nếu chuỗi lệch, xác nhận lại tên, dung lượng, phiên bản và có đang băm tệp nén thay cho EX5 không. Tải lại từ trang nguồn bằng lượt tải mới rồi đối…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách kiểm chứng",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thử nghiệm",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "doi-chieu-bieu-do-xauusd-backcomtrader-voi-chart-mt5",
+  "ontick-trong-mql5-co-chay-mot-lan-cho-moi-tick-khong",
+  "tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai"
+ ],
+ "html": "<p>SHA-256 giúp đối chiếu tệp nhận được với mã băm công bố bên cạnh bản tải. Kiểm tra này hữu ích khi trình duyệt đã tải nhiều tệp trùng tên, khi lấy tệp từ thư mục đồng bộ hoặc khi nhóm dùng chung nhiều phiên bản đã lưu.</p>\n<h2 id=\"setup\">Thiết lập</h2><p>Mở trang chính thức của chỉ báo, chọn đúng biến thể đang tải và ghi mã SHA-256 hiển thị nếu có. Trong PowerShell, dùng Get-FileHash với -Algorithm SHA256 và -LiteralPath trỏ đúng tệp EX5 vừa tải. So sánh toàn bộ chuỗi mã băm, chấp nhận khác biệt chữ hoa và chữ thường.</p>\n<h2 id=\"verify\">Cách kiểm chứng</h2><p>Nếu chuỗi lệch, xác nhận lại tên, dung lượng, phiên bản và có đang băm tệp nén thay cho EX5 không. Tải lại từ trang nguồn bằng lượt tải mới rồi đối chiếu một lần nữa. Mã băm giúp xác nhận tệp khớp bản công bố, còn quyền sử dụng và chức năng cần đối chiếu theo mô tả.</p>\n<h2 id=\"example\">Tình huống thử nghiệm</h2><p>Một tệp có hậu tố “(1)” vẫn cho cùng mã băm nếu nội dung giống bản gốc. Hai bản cùng tên có thể cho mã băm khác nếu phiên bản đã thay đổi.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://backcomtrader.vn/vi/chi-bao\">Tài liệu BackComTrader</a></li><li><a href=\"/vi/tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai\">Tìm đúng Data Folder của MT5 khi máy có nhiều bản cài</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

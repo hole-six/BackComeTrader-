@@ -1,0 +1,62 @@
+{
+ "slug": "chinh-magnet-sensitivity-de-dat-diem-neo-chinh-xac-tren-mt5",
+ "lang": "vi",
+ "url": "/vi/chinh-magnet-sensitivity-de-dat-diem-neo-chinh-xac-tren-mt5",
+ "title": "Chỉnh Magnet Sensitivity để đặt điểm neo chính xác trên MT5",
+ "seoTitle": "Chỉnh Magnet Sensitivity để đặt điểm neo chính xác trên MT5",
+ "description": "Khi một đường vẽ nhảy vào High hoặc Low gần chuột, tùy chọn nam châm của đối tượng thường là nguyên nhân. Bạn có thể giữ nam châm để bám OHLC hoặc giảm…",
+ "excerpt": "Khi một đường vẽ nhảy vào High hoặc Low gần chuột, tùy chọn nam châm của đối tượng thường là nguyên nhân. Bạn có thể giữ nam châm để bám OHLC hoặc giảm độ hút khi cần đặt đúng giá và thời gian nhập tay.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Phân Tích Kỹ Thuật"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "charts",
+ "seriesOrder": 198,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Bật Precise time scale nếu cần khảo sát điểm nằm giữa các nến theo cách MT5 hỗ trợ. Khi chuyển khung, tọa độ phút cố định có thể không trùng với cực…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập trên biểu đồ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách đọc và kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống trên chart",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "cach-doc-atr-tren-mt5-theo-gia-point-va-pip",
+  "so-bollinger-bands-va-envelopes-tren-cung-bieu-do-mt5",
+  "cach-doc-ohlc-va-chi-bao-bang-data-window-mt5"
+ ],
+ "html": "<p>Khi một đường vẽ nhảy vào High hoặc Low gần chuột, tùy chọn nam châm của đối tượng thường là nguyên nhân. Bạn có thể giữ nam châm để bám OHLC hoặc giảm độ hút khi cần đặt đúng giá và thời gian nhập tay.</p>\n<h2 id=\"setup\">Thiết lập trên biểu đồ</h2><p>Vào Tools → Options → Charts, xem giá trị Magnet Sensitivity và ghi lại trước khi thử thay đổi. Dùng chart demo để rê một điểm trendline gần râu nến rồi quan sát tọa độ trong Properties → Parameters. Kiểm tra một lần khi có độ hút và một lần với giá trị bằng 0 để thấy khác biệt.</p>\n<h2 id=\"verify\">Cách đọc và kiểm tra</h2><p>Bật Precise time scale nếu cần khảo sát điểm nằm giữa các nến theo cách MT5 hỗ trợ. Khi chuyển khung, tọa độ phút cố định có thể không trùng với cực trị của cây mới. Nhập Date và Value bằng tay cho điểm quan trọng, rồi so với ghi chép gốc.</p>\n<h2 id=\"example\">Tình huống trên chart</h2><p>Nếu muốn đánh dấu giá 2.312,40 nhưng tay kéo bám High 2.313,10, hãy đọc lại Value và chỉnh trực tiếp. Nhắc rõ trong ghi chú điểm đó là giá nhập tay.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/startworking/settings\">MetaTrader 5 Help</a></li><li><a href=\"/vi/cach-doc-ohlc-va-chi-bao-bang-data-window-mt5\">Cách đọc OHLC và chỉ báo bằng Data Window MT5</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

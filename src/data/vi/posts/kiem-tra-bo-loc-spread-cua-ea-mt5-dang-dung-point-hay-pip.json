@@ -1,0 +1,62 @@
+{
+ "slug": "kiem-tra-bo-loc-spread-cua-ea-mt5-dang-dung-point-hay-pip",
+ "lang": "vi",
+ "url": "/vi/kiem-tra-bo-loc-spread-cua-ea-mt5-dang-dung-point-hay-pip",
+ "title": "Kiểm tra bộ lọc spread của EA MT5 đang dùng point hay pip",
+ "seoTitle": "Kiểm tra bộ lọc spread của EA MT5 đang dùng point hay pip",
+ "description": "EA có thể nhận định mức spread qua point, pip hoặc khoảng cách giá. Khi chuyển cùng bộ tham số sang mã khác, số nguyên nhìn giống nhau có thể đại diện…",
+ "excerpt": "EA có thể nhận định mức spread qua point, pip hoặc khoảng cách giá. Khi chuyển cùng bộ tham số sang mã khác, số nguyên nhìn giống nhau có thể đại diện cho ngưỡng xa khác. Xem tài liệu input trước và xác định SYMBOL_POINT của đúng mã nếu thiết kế tính theo point.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "testing",
+ "seriesOrder": 256,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Quan sát thêm những lúc spread bằng đúng ngưỡng, vì điều kiện lớn hơn và lớn hơn hoặc bằng cho khác kết quả. Ghi rõ số thập phân và kiểu hiển thị của…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Chuẩn bị lượt thử",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Đọc kết quả",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ kiểm thử",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "doi-spread-point-sang-pip-trong-mt5-theo-tung-ma",
+  "cach-doc-atr-tren-mt5-theo-gia-point-va-pip",
+  "backtest-la-gi-backtest-ea-mt5"
+ ],
+ "html": "<p>EA có thể nhận định mức spread qua point, pip hoặc khoảng cách giá. Khi chuyển cùng bộ tham số sang mã khác, số nguyên nhìn giống nhau có thể đại diện cho ngưỡng xa khác. Xem tài liệu input trước và xác định SYMBOL_POINT của đúng mã nếu thiết kế tính theo point.</p>\n<h2 id=\"setup\">Chuẩn bị lượt thử</h2><p>Lưu một snapshot Bid và Ask, tính chênh giá và đổi sang đơn vị cấu hình. Chạy hai bài thử ở hai phía của ngưỡng, giữ các bộ lọc thời gian và tín hiệu khác không đổi. Đọc dòng chẩn đoán khi EA bỏ qua hoặc chấp nhận điều kiện.</p>\n<h2 id=\"verify\">Đọc kết quả</h2><p>Quan sát thêm những lúc spread bằng đúng ngưỡng, vì điều kiện lớn hơn và lớn hơn hoặc bằng cho khác kết quả. Ghi rõ số thập phân và kiểu hiển thị của platform trước khi cho rằng EA đã tính sai.</p>\n<h2 id=\"example\">Ví dụ kiểm thử</h2><p>Nếu Ask − Bid là 0,00025 và point bằng 0,00001, phép đo là 25 point. Ngưỡng 20 point sẽ được vượt qua trong ví dụ này, còn ngưỡng ghi bằng pip phải được đối chiếu sau quy đổi.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.mql5.com/en/docs/marketinformation/symbolinfodouble\">Tài liệu chính thức MQL5</a></li><li><a href=\"/vi/backtest-la-gi-backtest-ea-mt5\">Backtest Là Gì? Cách Backtest Chiến Lược Và EA Trên MT5 Strategy Tester</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

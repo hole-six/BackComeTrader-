@@ -1,0 +1,62 @@
+{
+ "slug": "signal-sao-chep-lenh-mt5-khac-canh-bao-gia-nhu-the-nao",
+ "lang": "vi",
+ "url": "/vi/signal-sao-chep-lenh-mt5-khac-canh-bao-gia-nhu-the-nao",
+ "title": "Signal sao chép lệnh MT5 khác cảnh báo giá như thế nào?",
+ "seoTitle": "Signal sao chép lệnh MT5 khác cảnh báo giá như thế nào?",
+ "description": "Xác định mục tiêu: nhận thông báo khi giá vượt mốc hay để dịch vụ gửi thao tác giao dịch từ nhà cung cấp. Trên MT5, hai chức năng được quản lý ở các…",
+ "excerpt": "Xác định mục tiêu: nhận thông báo khi giá vượt mốc hay để dịch vụ gửi thao tác giao dịch từ nhà cung cấp. Trên MT5, hai chức năng được quản lý ở các khu vực khác nhau.",
+ "category": "huong-dan",
+ "categoryName": "Hướng Dẫn Sàn",
+ "categories": [
+  "huong-dan",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Hướng Dẫn Sàn"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "guides",
+ "seriesOrder": 125,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Muốn kiểm tra thông báo, dùng Test hoặc cảnh báo thử, rồi nhìn Messages/Alerts. Muốn kiểm tra nhật ký sao chép, xem riêng Signals, Journal và lịch sử…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Chuẩn bị",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Thao tác và xác nhận",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thực hành",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "doi-chieu-ma-nguon-va-ma-nhan-khi-sao-chep-signal-mt5",
+  "phan-biet-tai-khoan-mql5-va-tai-khoan-nhan-signal-mt5",
+  "su-khac-nhau-giua-mt4-va-mt5"
+ ],
+ "html": "<p>Xác định mục tiêu: nhận thông báo khi giá vượt mốc hay để dịch vụ gửi thao tác giao dịch từ nhà cung cấp. Trên MT5, hai chức năng được quản lý ở các khu vực khác nhau.</p>\n<h2 id=\"setup\">Chuẩn bị</h2><p>Cảnh báo giá cho phép đặt điều kiện, hành động như âm thanh hoặc gửi push. Signal có đăng ký, thiết lập sao chép và khả năng làm thay đổi vị thế của tài khoản nhận khi được bật.</p>\n<h2 id=\"verify\">Thao tác và xác nhận</h2><p>Muốn kiểm tra thông báo, dùng Test hoặc cảnh báo thử, rồi nhìn Messages/Alerts. Muốn kiểm tra nhật ký sao chép, xem riêng Signals, Journal và lịch sử giao dịch của đúng tài khoản.</p>\n<h2 id=\"example\">Tình huống thực hành</h2><p>Nếu điện thoại hiện “Ask vượt 1,1000”, điều đó chỉ xác nhận thông báo đến. Muốn biết có giao dịch nào thực hiện, dùng ticket hoặc deal trong History.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/signals\">MetaTrader 5 Help</a></li><li><a href=\"/vi/su-khac-nhau-giua-mt4-va-mt5\">Sự Khác Nhau Giữa MT4 Và MT5: Trader Nên Chọn Nền Tảng Nào?</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

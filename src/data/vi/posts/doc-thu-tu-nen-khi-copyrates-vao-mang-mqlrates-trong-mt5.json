@@ -1,0 +1,62 @@
+{
+ "slug": "doc-thu-tu-nen-khi-copyrates-vao-mang-mqlrates-trong-mt5",
+ "lang": "vi",
+ "url": "/vi/doc-thu-tu-nen-khi-copyrates-vao-mang-mqlrates-trong-mt5",
+ "title": "Đọc thứ tự nến khi CopyRates vào mảng MqlRates trong MT5",
+ "seoTitle": "Đọc thứ tự nến khi CopyRates vào mảng MqlRates trong MT5",
+ "description": "CopyRates lấy các bản ghi MqlRates chứa thời gian và giá OHLC. Khi chọn theo vị trí, chỉ số 0 là nến hiện tại trong timeseries nguồn. Sau khi sao chép…",
+ "excerpt": "CopyRates lấy các bản ghi MqlRates chứa thời gian và giá OHLC. Khi chọn theo vị trí, chỉ số 0 là nến hiện tại trong timeseries nguồn. Sau khi sao chép vào mảng, cách truy cập bằng chỉ số lại phụ thuộc thuộc tính series của mảng, dù dữ liệu cũ nhất được đặt ở đầu vùng bộ nhớ vật lý.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "tools",
+ "seriesOrder": 152,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Dùng thứ tự cũ đến mới cho phép tính cuốn chiếu nếu thuật toán yêu cầu. Khi so một nến với Data Window, đối chiếu theo timestamp thay vì gắn cứng chỉ…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách kiểm chứng",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thử nghiệm",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "ontick-trong-mql5-co-chay-mot-lan-cho-moi-tick-khong",
+  "lap-lich-ontimer-cho-ea-mt5-va-kiem-tra-lan-chay-bi-bo-qua",
+  "tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai"
+ ],
+ "html": "<p>CopyRates lấy các bản ghi MqlRates chứa thời gian và giá OHLC. Khi chọn theo vị trí, chỉ số 0 là nến hiện tại trong timeseries nguồn. Sau khi sao chép vào mảng, cách truy cập bằng chỉ số lại phụ thuộc thuộc tính series của mảng, dù dữ liệu cũ nhất được đặt ở đầu vùng bộ nhớ vật lý.</p>\n<h2 id=\"setup\">Thiết lập</h2><p>Quy định rõ code sẽ đọc mảng kiểu thường hay kiểu series, và cấu hình cho mảng động nếu dùng ArraySetAsSeries. Kiểm tra số lượng hàm trả về trước khi truy cập. Sau đó ghi index, thời gian vài phần tử đầu và cuối để chứng minh cách vòng lặp đang duyệt.</p>\n<h2 id=\"verify\">Cách kiểm chứng</h2><p>Dùng thứ tự cũ đến mới cho phép tính cuốn chiếu nếu thuật toán yêu cầu. Khi so một nến với Data Window, đối chiếu theo timestamp thay vì gắn cứng chỉ số 0 ở mọi chỗ. Lỗi hướng mảng có thể cho ra con số hợp lệ nhưng sai mốc.</p>\n<h2 id=\"example\">Tình huống thử nghiệm</h2><p>Thử sao chép ba nến H1 đã chốt. In thời gian của ba phần tử rồi đổi thiết lập series để xem thứ tự đọc đổi ra sao. Kết quả nên vẫn chứa cùng ba timestamp, cho dù index đại diện cho từng nến thay đổi.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.mql5.com/en/docs/series/copyrates\">Tài liệu chính thức MQL5</a></li><li><a href=\"/vi/tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai\">Tìm đúng Data Folder của MT5 khi máy có nhiều bản cài</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

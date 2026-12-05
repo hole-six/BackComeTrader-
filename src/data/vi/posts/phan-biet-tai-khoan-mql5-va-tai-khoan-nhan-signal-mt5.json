@@ -1,0 +1,62 @@
+{
+ "slug": "phan-biet-tai-khoan-mql5-va-tai-khoan-nhan-signal-mt5",
+ "lang": "vi",
+ "url": "/vi/phan-biet-tai-khoan-mql5-va-tai-khoan-nhan-signal-mt5",
+ "title": "Phân biệt tài khoản MQL5 và tài khoản nhận Signal MT5",
+ "seoTitle": "Phân biệt tài khoản MQL5 và tài khoản nhận Signal MT5",
+ "description": "Chuẩn bị hai dòng thông tin: tài khoản MQL5.community dùng để quản lý dịch vụ, và số login giao dịch cùng máy chủ sẽ nhận giao dịch sao chép. Kiểm tra…",
+ "excerpt": "Chuẩn bị hai dòng thông tin: tài khoản MQL5.community dùng để quản lý dịch vụ, và số login giao dịch cùng máy chủ sẽ nhận giao dịch sao chép. Kiểm tra chúng riêng trước khi bật bất kỳ đồng bộ nào.",
+ "category": "huong-dan",
+ "categoryName": "Hướng Dẫn Sàn",
+ "categories": [
+  "huong-dan",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Hướng Dẫn Sàn"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "guides",
+ "seriesOrder": 109,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Nếu mở terminal khác hoặc dùng VPS, rà những nơi đang xử lý sao chép. Chỉ xem cấu hình trong chế độ quan sát cho đến khi xác nhận đúng môi trường vận hành.",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Chuẩn bị",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Thao tác và xác nhận",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thực hành",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "nhan-biet-tai-khoan-mt5-dung-netting-hay-hedging",
+  "phan-biet-tai-khoan-demo-va-that-ngay-tren-mt5",
+  "su-khac-nhau-giua-mt4-va-mt5"
+ ],
+ "html": "<p>Chuẩn bị hai dòng thông tin: tài khoản MQL5.community dùng để quản lý dịch vụ, và số login giao dịch cùng máy chủ sẽ nhận giao dịch sao chép. Kiểm tra chúng riêng trước khi bật bất kỳ đồng bộ nào.</p>\n<h2 id=\"setup\">Chuẩn bị</h2><p>Mở thông tin đăng ký Signal và xem tài khoản giao dịch được gắn với đăng ký. Trên Desktop, kiểm tra Navigator để chắc đang kết nối tới đúng máy chủ, môi trường và login đó.</p>\n<h2 id=\"verify\">Thao tác và xác nhận</h2><p>Nếu mở terminal khác hoặc dùng VPS, rà những nơi đang xử lý sao chép. Chỉ xem cấu hình trong chế độ quan sát cho đến khi xác nhận đúng môi trường vận hành.</p>\n<h2 id=\"example\">Tình huống thực hành</h2><p>Cùng một email MQL5 có thể vẫn hiện trong Options sau khi bạn chuyển từ demo sang tài khoản thật. Xem số login và máy chủ trước khi suy ra đích sao chép từ tài khoản cộng đồng.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/signals/signal_subscriber\">MetaTrader 5 Help</a></li><li><a href=\"/vi/su-khac-nhau-giua-mt4-va-mt5\">Sự Khác Nhau Giữa MT4 Và MT5: Trader Nên Chọn Nền Tảng Nào?</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

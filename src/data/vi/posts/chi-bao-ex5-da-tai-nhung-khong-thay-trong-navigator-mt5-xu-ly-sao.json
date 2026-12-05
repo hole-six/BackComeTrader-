@@ -1,0 +1,62 @@
+{
+ "slug": "chi-bao-ex5-da-tai-nhung-khong-thay-trong-navigator-mt5-xu-ly-sao",
+ "lang": "vi",
+ "url": "/vi/chi-bao-ex5-da-tai-nhung-khong-thay-trong-navigator-mt5-xu-ly-sao",
+ "title": "Chỉ báo EX5 đã tải nhưng không thấy trong Navigator MT5 xử lý sao?",
+ "seoTitle": "Chỉ báo EX5 đã tải nhưng không thấy trong Navigator MT5 xử lý sao?",
+ "description": "Navigator đọc chỉ báo từ thư mục dữ liệu của đúng bản MetaTrader đang mở. Nếu mới chép một tệp mà tên chưa xuất hiện, hãy kiểm đường dẫn và loại chương…",
+ "excerpt": "Navigator đọc chỉ báo từ thư mục dữ liệu của đúng bản MetaTrader đang mở. Nếu mới chép một tệp mà tên chưa xuất hiện, hãy kiểm đường dẫn và loại chương trình trước khi cài lại terminal hoặc thay đổi cấu hình tài khoản.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "tools",
+ "seriesOrder": 218,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Trở về Navigator, bấm Refresh ở Indicators nếu có, hoặc khởi động lại terminal. Khi tên xuất hiện, mở chart demo sạch rồi gắn một lần. Nếu gắn thất…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách kiểm chứng",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thử nghiệm",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "vi-sao-lenh-mt5-co-lich-su-nhung-khong-thay-o-tai-khoan-hoan-phi-dang-xem",
+  "vi-sao-icustom-tai-duoc-tren-chart-mt5-nhung-thieu-chi-bao-trong-tester",
+  "tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai"
+ ],
+ "html": "<p>Navigator đọc chỉ báo từ thư mục dữ liệu của đúng bản MetaTrader đang mở. Nếu mới chép một tệp mà tên chưa xuất hiện, hãy kiểm đường dẫn và loại chương trình trước khi cài lại terminal hoặc thay đổi cấu hình tài khoản.</p>\n<h2 id=\"setup\">Thiết lập</h2><p>Trong bản MT5 được dùng để mở chart, chọn File → Open Data Folder. Kiểm tra EX5 nằm ở MQL5 → Indicators hoặc thư mục con của Indicators. Hiện phần mở rộng trong Explorer để nhận ra tệp ZIP chưa giải nén, EX4 của MT4 hoặc tệp mang tên EX5 nhưng có đuôi khác.</p>\n<h2 id=\"verify\">Cách kiểm chứng</h2><p>Trở về Navigator, bấm Refresh ở Indicators nếu có, hoặc khởi động lại terminal. Khi tên xuất hiện, mở chart demo sạch rồi gắn một lần. Nếu gắn thất bại, ghi đường dẫn, tên chương trình và lỗi trong Experts hoặc Journal để đối chiếu với tài liệu gói tải.</p>\n<h2 id=\"example\">Tình huống thử nghiệm</h2><p>Nếu bạn thấy file trong MQL5 → Experts, hãy xác nhận đó có thực sự là chỉ báo trước khi chuyển sang Indicators. Một EA không trở thành chỉ báo khi đổi vị trí thư mục.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/algotrading/trade_robots_indicators\">MetaTrader 5 Help</a></li><li><a href=\"/vi/chi-bao\">Thư viện chỉ báo BackComTrader</a></li><li><a href=\"/vi/tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai\">Tìm đúng Data Folder của MT5 khi máy có nhiều bản cài</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

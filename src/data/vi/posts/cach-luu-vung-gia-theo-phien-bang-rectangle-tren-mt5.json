@@ -1,0 +1,62 @@
+{
+ "slug": "cach-luu-vung-gia-theo-phien-bang-rectangle-tren-mt5",
+ "lang": "vi",
+ "url": "/vi/cach-luu-vung-gia-theo-phien-bang-rectangle-tren-mt5",
+ "title": "Cách lưu vùng giá theo phiên bằng Rectangle trên MT5",
+ "seoTitle": "Cách lưu vùng giá theo phiên bằng Rectangle trên MT5",
+ "description": "Rectangle trên MT5 cho phép lưu một vùng có ranh giới thời gian và mức giá, chẳng hạn khoảng dao động của một phiên đã kết thúc. Thay vì phóng to rồi…",
+ "excerpt": "Rectangle trên MT5 cho phép lưu một vùng có ranh giới thời gian và mức giá, chẳng hạn khoảng dao động của một phiên đã kết thúc. Thay vì phóng to rồi chỉnh bằng mắt, hãy lưu hai mốc Date và Value để dùng lại cùng tiêu chí cho các ngày khác.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Phân Tích Kỹ Thuật"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "charts",
+ "seriesOrder": 150,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Trong Common, đặt tên theo phiên và ngày. Nếu cần tô vùng, dùng Fill hoặc tùy chọn vẽ phía sau phù hợp để nến vẫn đọc được. Với đoạn nằm ngoài giờ có…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập trên biểu đồ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách đọc và kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống trên chart",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "cach-doc-atr-tren-mt5-theo-gia-point-va-pip",
+  "so-bollinger-bands-va-envelopes-tren-cung-bieu-do-mt5",
+  "cach-doc-ohlc-va-chi-bao-bang-data-window-mt5"
+ ],
+ "html": "<p>Rectangle trên MT5 cho phép lưu một vùng có ranh giới thời gian và mức giá, chẳng hạn khoảng dao động của một phiên đã kết thúc. Thay vì phóng to rồi chỉnh bằng mắt, hãy lưu hai mốc Date và Value để dùng lại cùng tiêu chí cho các ngày khác.</p>\n<h2 id=\"setup\">Thiết lập trên biểu đồ</h2><p>Chọn khung đủ nhỏ để hai mốc phiên nằm rõ trên trục. Xác định giờ máy chủ tương ứng, lấy mức cao và thấp đúng trong khoảng, rồi chọn Insert → Objects → Shapes → Rectangle. Đặt hai góc đối diện và sửa tọa độ trong Parameters nếu góc bị hút sang nến khác.</p>\n<h2 id=\"verify\">Cách đọc và kiểm tra</h2><p>Trong Common, đặt tên theo phiên và ngày. Nếu cần tô vùng, dùng Fill hoặc tùy chọn vẽ phía sau phù hợp để nến vẫn đọc được. Với đoạn nằm ngoài giờ có báo giá, ghi rõ dữ liệu bắt đầu từ nến có sẵn đầu tiên và kết thúc ở mốc đã chọn.</p>\n<h2 id=\"example\">Tình huống trên chart</h2><p>Một hộp từ 09:00 đến 12:00, giá 2.300–2.315, chỉ mô tả cửa sổ đã đo. Để so ngày hôm sau, giữ cùng quy tắc thời gian máy chủ và đo lại các biên giá.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/objects/shapes/rectangle\">MetaTrader 5 Help</a></li><li><a href=\"/vi/cach-doc-ohlc-va-chi-bao-bang-data-window-mt5\">Cách đọc OHLC và chỉ báo bằng Data Window MT5</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

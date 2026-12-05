@@ -1,0 +1,63 @@
+{
+ "slug": "cach-chon-bo-cai-mt4-hoac-mt5-mien-phi-dung-tai-khoan",
+ "lang": "vi",
+ "url": "/vi/cach-chon-bo-cai-mt4-hoac-mt5-mien-phi-dung-tai-khoan",
+ "title": "Cách chọn bộ cài MT4 hoặc MT5 miễn phí đúng tài khoản",
+ "seoTitle": "Cách chọn bộ cài MT4 hoặc MT5 miễn phí đúng tài khoản",
+ "description": "Bắt đầu từ loại nền tảng mà sàn cấp cho số login của bạn. Xem khu vực tài khoản giao dịch để đọc chính xác MT4 hay MT5, máy chủ và hệ điều hành được hỗ…",
+ "excerpt": "Bắt đầu từ loại nền tảng mà sàn cấp cho số login của bạn. Xem khu vực tài khoản giao dịch để đọc chính xác MT4 hay MT5, máy chủ và hệ điều hành được hỗ trợ trước khi tải.",
+ "category": "huong-dan",
+ "categoryName": "Hướng Dẫn Sàn",
+ "categories": [
+  "huong-dan",
+  "forex"
+ ],
+ "tags": [
+  "MT4",
+  "MT5",
+  "MetaTrader",
+  "Hướng Dẫn Sàn"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "guides",
+ "seriesOrder": 225,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Nếu chưa có tài khoản dùng để học, chọn môi trường demo được hỗ trợ và kiểm tra báo giá trong phiên. Để việc thử lần đầu dễ theo dõi, ghi lại bộ cài…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Chuẩn bị",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Thao tác và xác nhận",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thực hành",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "tach-tai-khoan-demo-khi-so-hai-ea-mien-phi-tren-mt5",
+  "chon-cong-cu-mien-phi-de-hoc-mt4-mt5-chi-bao-va-ea",
+  "su-khac-nhau-giua-mt4-va-mt5"
+ ],
+ "html": "<p>Bắt đầu từ loại nền tảng mà sàn cấp cho số login của bạn. Xem khu vực tài khoản giao dịch để đọc chính xác MT4 hay MT5, máy chủ và hệ điều hành được hỗ trợ trước khi tải.</p>\n<h2 id=\"setup\">Chuẩn bị</h2><p>Dùng trang tải chính thức của MetaQuotes hoặc đường dẫn từ cổng sàn đã xác minh. Bộ cài miễn phí khác với chi phí giao dịch, phí dữ liệu hay các dịch vụ trả phí tùy sản phẩm. Đọc tên phần mềm trong Help → About sau khi cài.</p>\n<h2 id=\"verify\">Thao tác và xác nhận</h2><p>Nếu chưa có tài khoản dùng để học, chọn môi trường demo được hỗ trợ và kiểm tra báo giá trong phiên. Để việc thử lần đầu dễ theo dõi, ghi lại bộ cài, máy chủ và kiểu tài khoản dùng.</p>\n<h2 id=\"example\">Tình huống thực hành</h2><p>Bạn có login MT4 nhưng lỡ cài MT5. Mở About để xác nhận, sau đó lấy bản MT4 phù hợp. Việc dùng cùng email tự nó không chuyển login hoặc mật khẩu giữa hai nền tảng.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help\">MetaTrader 5 Help</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader#bcb-mt-tools-title\">Tải MT4 và MT5 từ nguồn chính thức</a></li><li><a href=\"/vi/su-khac-nhau-giua-mt4-va-mt5\">Sự Khác Nhau Giữa MT4 Và MT5: Trader Nên Chọn Nền Tảng Nào?</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

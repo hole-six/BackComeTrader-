@@ -1,0 +1,62 @@
+{
+ "slug": "link-tai-chi-bao-mt5-trong-app-het-han-thi-tai-lai-o-dau",
+ "lang": "vi",
+ "url": "/vi/link-tai-chi-bao-mt5-trong-app-het-han-thi-tai-lai-o-dau",
+ "title": "Link tải chỉ báo MT5 trong app hết hạn thì tải lại ở đâu?",
+ "seoTitle": "Link tải chỉ báo MT5 trong app hết hạn thì tải lại ở đâu?",
+ "description": "Trang giới thiệu chỉ báo BackComTrader dẫn người dùng vào app để tải tệp. Liên kết tải được tạo cho từng lượt và có thời hạn, nên một URL đã lưu trong…",
+ "excerpt": "Trang giới thiệu chỉ báo BackComTrader dẫn người dùng vào app để tải tệp. Liên kết tải được tạo cho từng lượt và có thời hạn, nên một URL đã lưu trong tin nhắn hoặc lịch sử trình duyệt có thể hết hiệu lực, ngay cả khi chỉ báo vẫn còn trong thư viện.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "tools",
+ "seriesOrder": 206,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Khi chưa tải được, kiểm tra xem trang có ghi hạn chế quyền cho mục đó hoặc phiên bản chưa có tệp hay không. Nếu cần trợ giúp, gửi tên chỉ báo, nền…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách kiểm chứng",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thử nghiệm",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "ontick-trong-mql5-co-chay-mot-lan-cho-moi-tick-khong",
+  "lap-lich-ontimer-cho-ea-mt5-va-kiem-tra-lan-chay-bi-bo-qua",
+  "tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai"
+ ],
+ "html": "<p>Trang giới thiệu chỉ báo BackComTrader dẫn người dùng vào app để tải tệp. Liên kết tải được tạo cho từng lượt và có thời hạn, nên một URL đã lưu trong tin nhắn hoặc lịch sử trình duyệt có thể hết hiệu lực, ngay cả khi chỉ báo vẫn còn trong thư viện.</p>\n<h2 id=\"setup\">Thiết lập</h2><p>Mở lại trang chi tiết từ Chỉ báo trong app, xác nhận đang đăng nhập đúng tài khoản và hoàn thành bước xác minh nếu màn hình yêu cầu. Chọn nền tảng chính xác rồi bấm tải từ trang hiện tại. Theo dõi cửa sổ Downloads của trình duyệt để biết lượt tải đã bắt đầu hay báo lỗi.</p>\n<h2 id=\"verify\">Cách kiểm chứng</h2><p>Khi chưa tải được, kiểm tra xem trang có ghi hạn chế quyền cho mục đó hoặc phiên bản chưa có tệp hay không. Nếu cần trợ giúp, gửi tên chỉ báo, nền tảng, phiên bản và thông báo đã thấy. Giữ riêng URL tải có chữ ký và thông tin tài khoản.</p>\n<h2 id=\"example\">Tình huống thử nghiệm</h2><p>Nếu bookmark báo hết hạn, bookmark trang chi tiết thay cho địa chỉ tệp. Lần sau vào trang chi tiết để tạo link mới.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://backcomtrader.vn/vi/chi-bao\">Tài liệu BackComTrader</a></li><li><a href=\"/vi/tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai\">Tìm đúng Data Folder của MT5 khi máy có nhiều bản cài</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

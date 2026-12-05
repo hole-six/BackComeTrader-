@@ -1,0 +1,62 @@
+{
+ "slug": "so-hai-muc-step-cua-parabolic-sar-tren-mt5-ma-giu-nguyen-maximum",
+ "lang": "vi",
+ "url": "/vi/so-hai-muc-step-cua-parabolic-sar-tren-mt5-ma-giu-nguyen-maximum",
+ "title": "So hai mức Step của Parabolic SAR trên MT5 mà giữ nguyên Maximum",
+ "seoTitle": "So hai mức Step của Parabolic SAR trên MT5 mà giữ nguyên Maximum",
+ "description": "Step và Maximum là hai tham số riêng khi thử Parabolic SAR trên MT5. Nếu muốn xem ảnh hưởng của Step, giữ Maximum cố định và so ở đúng giai đoạn có một…",
+ "excerpt": "Step và Maximum là hai tham số riêng khi thử Parabolic SAR trên MT5. Nếu muốn xem ảnh hưởng của Step, giữ Maximum cố định và so ở đúng giai đoạn có một chuyển động kéo dài, rồi lấy thêm một mẫu giá dao động hẹp.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Phân Tích Kỹ Thuật"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "charts",
+ "seriesOrder": 282,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Tìm các nến mà dấu chấm chuyển phía so với giá, ghi riêng mốc của mỗi bản. Sau đó lặp lại ở đoạn giá đi ngang để xem mức độ thay đổi. Dùng khung hình…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập trên biểu đồ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách đọc và kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống trên chart",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "cach-doc-atr-tren-mt5-theo-gia-point-va-pip",
+  "so-bollinger-bands-va-envelopes-tren-cung-bieu-do-mt5",
+  "cach-doc-ohlc-va-chi-bao-bang-data-window-mt5"
+ ],
+ "html": "<p>Step và Maximum là hai tham số riêng khi thử Parabolic SAR trên MT5. Nếu muốn xem ảnh hưởng của Step, giữ Maximum cố định và so ở đúng giai đoạn có một chuyển động kéo dài, rồi lấy thêm một mẫu giá dao động hẹp.</p>\n<h2 id=\"setup\">Thiết lập trên biểu đồ</h2><p>Thêm hai bản Parabolic SAR trên cùng chart demo và đổi màu điểm. Ghi cả Step và Maximum ở mỗi bản, chỉ thay Step trong lần thử đầu. Đọc một vài nến đã đóng trong đoạn xu hướng và đo khoảng cách từ giá quan sát đến điểm SAR theo cùng cách.</p>\n<h2 id=\"verify\">Cách đọc và kiểm tra</h2><p>Tìm các nến mà dấu chấm chuyển phía so với giá, ghi riêng mốc của mỗi bản. Sau đó lặp lại ở đoạn giá đi ngang để xem mức độ thay đổi. Dùng khung hình đã chọn trước để tránh chỉ lấy các ví dụ phù hợp với giả thiết đang muốn kiểm.</p>\n<h2 id=\"example\">Tình huống trên chart</h2><p>Nếu điểm SAR của bản A đổi phía lúc 11:00 và bản B lúc 13:00, nhật ký có hai thời điểm khác nhau. Đây là chênh lệch phản ứng theo cấu hình trong mẫu đó.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/indicators/trend_indicators/psar\">MetaTrader 5 Help</a></li><li><a href=\"/vi/cach-doc-ohlc-va-chi-bao-bang-data-window-mt5\">Cách đọc OHLC và chỉ báo bằng Data Window MT5</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

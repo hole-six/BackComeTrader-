@@ -1,0 +1,62 @@
+{
+ "slug": "kiem-tra-ea-mt5-mien-phi-co-tang-lot-sau-lenh-thua-hay-khong",
+ "lang": "vi",
+ "url": "/vi/kiem-tra-ea-mt5-mien-phi-co-tang-lot-sau-lenh-thua-hay-khong",
+ "title": "Kiểm tra EA MT5 miễn phí có tăng lot sau lệnh thua hay không",
+ "seoTitle": "Kiểm tra EA MT5 miễn phí có tăng lot sau lệnh thua hay không",
+ "description": "Một bản EA ghi “khối lượng tự động” có thể điều chỉnh theo quy mô tài khoản, độ biến động hoặc kết quả của lệnh trước. Để phát hiện riêng quy tắc tăng…",
+ "excerpt": "Một bản EA ghi “khối lượng tự động” có thể điều chỉnh theo quy mô tài khoản, độ biến động hoặc kết quả của lệnh trước. Để phát hiện riêng quy tắc tăng sau thua, cần đọc chuỗi giao dịch ở bối cảnh mà số dư và các biến khác đã được ghi lại.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "testing",
+ "seriesOrder": 228,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "So hai đoạn sau chuỗi thắng và sau chuỗi thua. Nếu volume thay đổi, kiểm tra có trùng với bộ lọc symbol, rủi ro theo phần trăm hay thay đổi khoảng cách…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Chuẩn bị lượt thử",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Đọc kết quả",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ kiểm thử",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "ea-mien-phi-cho-mt5-co-duoc-chia-se-lai-khong",
+  "phat-hien-ea-mien-phi-dung-luoi-lenh-mt5-bang-visual-mode",
+  "backtest-la-gi-backtest-ea-mt5"
+ ],
+ "html": "<p>Một bản EA ghi “khối lượng tự động” có thể điều chỉnh theo quy mô tài khoản, độ biến động hoặc kết quả của lệnh trước. Để phát hiện riêng quy tắc tăng sau thua, cần đọc chuỗi giao dịch ở bối cảnh mà số dư và các biến khác đã được ghi lại.</p>\n<h2 id=\"setup\">Chuẩn bị lượt thử</h2><p>Chạy Tester với bộ tham số cố định và xuất thông tin deal. Xếp các vị thế theo thời điểm mở, ghi kết quả lần trước, khối lượng đầu của lần sau và tài khoản còn bao nhiêu equity mô phỏng. Với khớp từng phần, gộp theo lệnh gốc hoặc Position ID trước khi so.</p>\n<h2 id=\"verify\">Đọc kết quả</h2><p>So hai đoạn sau chuỗi thắng và sau chuỗi thua. Nếu volume thay đổi, kiểm tra có trùng với bộ lọc symbol, rủi ro theo phần trăm hay thay đổi khoảng cách SL không. Tìm nhiều lần lặp để chứng minh quy luật trong bài thử.</p>\n<h2 id=\"example\">Ví dụ kiểm thử</h2><p>Ví dụ các lệnh 0,01 rồi 0,02 rồi 0,04 xuất hiện nối nhau sau ba lần lỗ. Kiểm tra sau lần lãi EA có quay lại 0,01 và thử lặp ở đoạn khác trước khi ghi kết luận.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/algotrading/testing_report\">MetaTrader 5 Help</a></li><li><a href=\"/vi/backtest-la-gi-backtest-ea-mt5\">Backtest Là Gì? Cách Backtest Chiến Lược Và EA Trên MT5 Strategy Tester</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

@@ -1,0 +1,62 @@
+{
+ "slug": "chot-bao-cao-mt5-cuoi-thang-khi-con-vi-the-mo",
+ "lang": "vi",
+ "url": "/vi/chot-bao-cao-mt5-cuoi-thang-khi-con-vi-the-mo",
+ "title": "Chốt báo cáo MT5 cuối tháng khi còn vị thế mở",
+ "seoTitle": "Chốt báo cáo MT5 cuối tháng khi còn vị thế mở",
+ "description": "Một báo cáo cuối tháng có thể gồm kết quả đã hạch toán trong kỳ và ảnh chụp vị thế vẫn đang mở. Tách hai phần này khi đối chiếu MT5. Nếu gộp chúng…",
+ "excerpt": "Một báo cáo cuối tháng có thể gồm kết quả đã hạch toán trong kỳ và ảnh chụp vị thế vẫn đang mở. Tách hai phần này khi đối chiếu MT5. Nếu gộp chúng thành một cột, cùng giao dịch có thể bị cộng hai lần ở các tháng khác nhau.",
+ "category": "quan-ly-von",
+ "categoryName": "Quản Lý Vốn & Tâm Lý",
+ "categories": [
+  "quan-ly-von",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Quản Lý Vốn & Tâm Lý"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "reports",
+ "seriesOrder": 151,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Khi sang tháng mới, nối vị thế từ snapshot cũ về các deal phát sinh khi đóng hoặc giảm. Tách lãi lỗ cộng dồn của giao dịch và phần biến động trong…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Cột dữ liệu cần giữ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Đối chiếu kết quả",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ trong báo cáo",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "ra-khoan-lai-lo-ngoai-le-trong-bao-cao-mt5-cuoi-thang",
+  "doc-growth-va-balance-cua-mot-signal-mt5-khi-co-nap-rut",
+  "xuat-trading-report-mt5-va-doi-chieu-tong-lai-lo"
+ ],
+ "html": "<p>Một báo cáo cuối tháng có thể gồm kết quả đã hạch toán trong kỳ và ảnh chụp vị thế vẫn đang mở. Tách hai phần này khi đối chiếu MT5. Nếu gộp chúng thành một cột, cùng giao dịch có thể bị cộng hai lần ở các tháng khác nhau.</p>\n<h2 id=\"setup\">Cột dữ liệu cần giữ</h2><p>Xác định thời điểm chốt theo giờ máy chủ và tiền tệ tài khoản. Lưu báo cáo đúng phạm vi và ghi số dư, equity cùng thời điểm. Ghi riêng từng vị thế mở với ticket, mã, khối lượng và lãi lỗ thả nổi hiển thị tại mốc chốt.</p>\n<h2 id=\"verify\">Đối chiếu kết quả</h2><p>Khi sang tháng mới, nối vị thế từ snapshot cũ về các deal phát sinh khi đóng hoặc giảm. Tách lãi lỗ cộng dồn của giao dịch và phần biến động trong tháng. Nếu không có ảnh hoặc dữ liệu đúng mốc chốt, ghi rõ dùng mốc quan sát nào.</p>\n<h2 id=\"example\">Ví dụ trong báo cáo</h2><p>Giả sử vị thế có lãi nổi 30 ở mốc chốt demo, rồi đóng ở mức lãi 44 tháng sau. Báo cáo tháng trước ghi 30 ở phần vị thế mở; kết quả đã chốt 44 thuộc kỳ đóng. Với phân tích biến động, chênh giữa hai mốc là 14 trước các phí liên quan.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading_advanced/history_report\">MetaTrader 5 Help</a></li><li><a href=\"/vi/xuat-trading-report-mt5-va-doi-chieu-tong-lai-lo\">Xuất Trading Report MT5 và đối chiếu tổng lãi lỗ</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

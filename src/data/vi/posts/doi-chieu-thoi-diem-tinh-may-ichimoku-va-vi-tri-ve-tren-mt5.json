@@ -1,0 +1,62 @@
+{
+ "slug": "doi-chieu-thoi-diem-tinh-may-ichimoku-va-vi-tri-ve-tren-mt5",
+ "lang": "vi",
+ "url": "/vi/doi-chieu-thoi-diem-tinh-may-ichimoku-va-vi-tri-ve-tren-mt5",
+ "title": "Đối chiếu thời điểm tính mây Ichimoku và vị trí vẽ trên MT5",
+ "seoTitle": "Đối chiếu thời điểm tính mây Ichimoku và vị trí vẽ trên MT5",
+ "description": "Mây Ichimoku trên MT5 được vẽ về phía trước. Một điểm mây nằm ngang với một cây nến có thể bắt nguồn từ dữ liệu các nến trước đó. Ghi riêng thời điểm…",
+ "excerpt": "Mây Ichimoku trên MT5 được vẽ về phía trước. Một điểm mây nằm ngang với một cây nến có thể bắt nguồn từ dữ liệu các nến trước đó. Ghi riêng thời điểm giá được dùng để tính và tọa độ mà đường được vẽ để kiểm tra ảnh hoặc xuất dữ liệu.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Phân Tích Kỹ Thuật"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "charts",
+ "seriesOrder": 126,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Đếm nến giữa hai điểm trên đúng chart thay vì cộng số giờ trực tiếp. Khoảng trống cuối tuần hoặc phiên nghỉ có thể làm lệch phép cộng theo đồng hồ. Với…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập trên biểu đồ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách đọc và kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống trên chart",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "cach-doc-atr-tren-mt5-theo-gia-point-va-pip",
+  "so-bollinger-bands-va-envelopes-tren-cung-bieu-do-mt5",
+  "cach-doc-ohlc-va-chi-bao-bang-data-window-mt5"
+ ],
+ "html": "<p>Mây Ichimoku trên MT5 được vẽ về phía trước. Một điểm mây nằm ngang với một cây nến có thể bắt nguồn từ dữ liệu các nến trước đó. Ghi riêng thời điểm giá được dùng để tính và tọa độ mà đường được vẽ để kiểm tra ảnh hoặc xuất dữ liệu.</p>\n<h2 id=\"setup\">Thiết lập trên biểu đồ</h2><p>Thêm Ichimoku trên H1, ghi ba chu kỳ và màu cho Senkou Span A và B. Chọn một nến đã đóng, đọc Tenkan và Kijun, rồi tính trung điểm để đối chiếu Span A. Theo tên thông số tiêu chuẩn, khoảng dịch của các span là chu kỳ Kijun tính theo số nến.</p>\n<h2 id=\"verify\">Cách đọc và kiểm tra</h2><p>Đếm nến giữa hai điểm trên đúng chart thay vì cộng số giờ trực tiếp. Khoảng trống cuối tuần hoặc phiên nghỉ có thể làm lệch phép cộng theo đồng hồ. Với Chikou, ghi riêng rằng giá đóng hiện tại được vẽ lùi, giúp tránh gán mốc nhìn thấy thành thời điểm giá thực sự xuất hiện.</p>\n<h2 id=\"example\">Tình huống trên chart</h2><p>Ví dụ Tenkan là 102 và Kijun là 98, Span A tính ở nến đó là 100. Nếu Kijun là 26, vị trí hiển thị tương ứng nằm về trước 26 nến trên trục thời gian.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/indicators/trend_indicators/ikh\">MetaTrader 5 Help</a></li><li><a href=\"/vi/cach-doc-ohlc-va-chi-bao-bang-data-window-mt5\">Cách đọc OHLC và chỉ báo bằng Data Window MT5</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

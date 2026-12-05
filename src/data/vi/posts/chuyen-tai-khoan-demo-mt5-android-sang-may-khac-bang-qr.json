@@ -1,0 +1,62 @@
+{
+ "slug": "chuyen-tai-khoan-demo-mt5-android-sang-may-khac-bang-qr",
+ "lang": "vi",
+ "url": "/vi/chuyen-tai-khoan-demo-mt5-android-sang-may-khac-bang-qr",
+ "title": "Chuyển tài khoản demo MT5 Android sang máy khác bằng QR",
+ "seoTitle": "Chuyển tài khoản demo MT5 Android sang máy khác bằng QR",
+ "description": "QR kết nối tài khoản trong MT5 dùng để thêm tài khoản trên một thiết bị di động khác. Mã này khác QR để liên kết trình tạo mã OTP. Chỉ hiển thị mã kết…",
+ "excerpt": "QR kết nối tài khoản trong MT5 dùng để thêm tài khoản trên một thiết bị di động khác. Mã này khác QR để liên kết trình tạo mã OTP. Chỉ hiển thị mã kết nối tài khoản khi bạn kiểm soát được cả hai màn hình.",
+ "category": "huong-dan",
+ "categoryName": "Hướng Dẫn Sàn",
+ "categories": [
+  "huong-dan",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Hướng Dẫn Sàn"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "guides",
+ "seriesOrder": 203,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Sau khi quét, xác nhận số tài khoản và máy chủ trên máy mới, mở một mã demo để xem giờ tick và vào History để kiểm tra dữ liệu cùng kỳ. Phần giao dịch…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Chuẩn bị",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Thao tác và xác nhận",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thực hành",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "ordercalcmargin-mt5-khac-ky-quy-thuc-te-cua-tai-khoan-the-nao",
+  "go-tai-khoan-cu-khoi-navigator-mt5-tren-may-ca-nhan",
+  "su-khac-nhau-giua-mt4-va-mt5"
+ ],
+ "html": "<p>QR kết nối tài khoản trong MT5 dùng để thêm tài khoản trên một thiết bị di động khác. Mã này khác QR để liên kết trình tạo mã OTP. Chỉ hiển thị mã kết nối tài khoản khi bạn kiểm soát được cả hai màn hình.</p>\n<h2 id=\"setup\">Chuẩn bị</h2><p>Trên điện thoại đang đăng nhập demo, mở Accounts, chọn tài khoản cần chuyển rồi mở QR của tài khoản nếu ứng dụng có mục đó. Trên máy mới, mở ứng dụng MT5 chính thức và dùng chức năng quét để thêm tài khoản. Đối chiếu tên máy chủ trước khi coi quá trình đã hoàn tất.</p>\n<h2 id=\"verify\">Thao tác và xác nhận</h2><p>Sau khi quét, xác nhận số tài khoản và máy chủ trên máy mới, mở một mã demo để xem giờ tick và vào History để kiểm tra dữ liệu cùng kỳ. Phần giao dịch đã ghi nằm trên tài khoản, còn bố cục biểu đồ hoặc tùy chọn trên ứng dụng có thể khác.</p>\n<h2 id=\"example\">Tình huống thực hành</h2><p>Ví dụ nếu một máy có hai demo khác máy chủ, hãy quét từ đúng dòng Accounts và so tên server ở cả hai máy. Không lưu ảnh mã QR vào album tự đồng bộ hay gửi qua nhóm chat.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/mobile-trading/android/help/settings_accounts\">MetaTrader 5 Help</a></li><li><a href=\"/vi/su-khac-nhau-giua-mt4-va-mt5\">Sự Khác Nhau Giữa MT4 Và MT5: Trader Nên Chọn Nền Tảng Nào?</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

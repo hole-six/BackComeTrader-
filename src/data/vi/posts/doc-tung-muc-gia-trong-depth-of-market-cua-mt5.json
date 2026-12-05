@@ -1,0 +1,62 @@
+{
+ "slug": "doc-tung-muc-gia-trong-depth-of-market-cua-mt5",
+ "lang": "vi",
+ "url": "/vi/doc-tung-muc-gia-trong-depth-of-market-cua-mt5",
+ "title": "Đọc từng mức giá trong Depth of Market của MT5",
+ "seoTitle": "Đọc từng mức giá trong Depth of Market của MT5",
+ "description": "Depth of Market trên MT5 tập hợp các mức giá và khối lượng mà nguồn dữ liệu của mã cung cấp. Cửa sổ có thể phản ánh độ sâu thị trường ở mã giao dịch…",
+ "excerpt": "Depth of Market trên MT5 tập hợp các mức giá và khối lượng mà nguồn dữ liệu của mã cung cấp. Cửa sổ có thể phản ánh độ sâu thị trường ở mã giao dịch qua sở, trong khi mã OTC phụ thuộc cách sàn cung cấp dữ liệu.",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức Cơ Bản",
+ "categories": [
+  "kien-thuc",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Kiến Thức Cơ Bản"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "basics",
+ "seriesOrder": 119,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Đọc khối lượng theo thông số của mã, rồi kiểm tra xem ảnh có thật sự hiển thị lượng chờ ở các mức hay chỉ có báo giá. Không suy rộng độ sâu theo một…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thông số cần đọc",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ với dữ liệu giả định",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "hien-gia-tai-tung-muc-fibonacci-retracement-tren-mt5",
+  "tim-hop-dong-dao-han-trong-market-watch-mt5",
+  "doc-bang-specification-cua-mot-ma-tren-mt5"
+ ],
+ "html": "<p>Depth of Market trên MT5 tập hợp các mức giá và khối lượng mà nguồn dữ liệu của mã cung cấp. Cửa sổ có thể phản ánh độ sâu thị trường ở mã giao dịch qua sở, trong khi mã OTC phụ thuộc cách sàn cung cấp dữ liệu.</p>\n<h2 id=\"setup\">Thông số cần đọc</h2><p>Mở Depth of Market từ Market Watch với đúng mã. Xác định bên mua, bên bán, giá tốt nhất mỗi bên và khoảng cách tới mức kế tiếp. Khi ghi ảnh, giữ tên mã và thời điểm vì từng dòng giá có thể cập nhật sau vài tick.</p>\n<h2 id=\"verify\">Cách đối chiếu</h2><p>Đọc khối lượng theo thông số của mã, rồi kiểm tra xem ảnh có thật sự hiển thị lượng chờ ở các mức hay chỉ có báo giá. Không suy rộng độ sâu theo một nguồn thành toàn bộ thị trường. Khi học thao tác, quan sát ở demo và tránh nút gửi lệnh một chạm.</p>\n<h2 id=\"example\">Ví dụ với dữ liệu giả định</h2><p>Giả sử Ask tốt nhất là 100,10 với lượng 2, hàng tiếp theo là 100,15 với lượng 3. Ảnh cho thấy hai mức đang được hiển thị tại một thời điểm; lượng và thứ tự có thể thay đổi trước khi yêu cầu tới máy chủ.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/depth_of_market\">MetaTrader 5 Help</a></li><li><a href=\"/vi/doc-bang-specification-cua-mot-ma-tren-mt5\">Đọc bảng Specification của một mã trên MT5</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

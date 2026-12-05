@@ -1,0 +1,62 @@
+{
+ "slug": "xu-ly-du-lieu-chi-bao-chua-san-sang-bang-barscalculated-trong-mt5",
+ "lang": "vi",
+ "url": "/vi/xu-ly-du-lieu-chi-bao-chua-san-sang-bang-barscalculated-trong-mt5",
+ "title": "Xử lý dữ liệu chỉ báo chưa sẵn sàng bằng BarsCalculated trong MT5",
+ "seoTitle": "Xử lý dữ liệu chỉ báo chưa sẵn sàng bằng BarsCalculated trong MT5",
+ "description": "Một handle khác INVALID_HANDLE chỉ cho biết chương trình đã lấy được tham chiếu đến chỉ báo. Sau khi vừa tạo handle, lịch sử hoặc buffer có thể chưa…",
+ "excerpt": "Một handle khác INVALID_HANDLE chỉ cho biết chương trình đã lấy được tham chiếu đến chỉ báo. Sau khi vừa tạo handle, lịch sử hoặc buffer có thể chưa được tính đủ. BarsCalculated trả số phần tử đã tính hoặc giá trị lỗi nếu chưa lấy được dữ liệu. Quy trình gọi nên coi thời gian nạp dữ liệu là một trạng thái riêng.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "tools",
+ "seriesOrder": 132,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Kiểm tra cả giá trị rỗng của buffer, đặc biệt với chỉ báo chỉ đánh dấu một vài nến. Số nến đã tính và số điểm có tín hiệu là hai đại lượng khác. Ghi…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách kiểm chứng",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thử nghiệm",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "doi-tham-so-chi-bao-mt5-va-kiem-tra-co-ap-dung-chua",
+  "ontick-trong-mql5-co-chay-mot-lan-cho-moi-tick-khong",
+  "tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai"
+ ],
+ "html": "<p>Một handle khác INVALID_HANDLE chỉ cho biết chương trình đã lấy được tham chiếu đến chỉ báo. Sau khi vừa tạo handle, lịch sử hoặc buffer có thể chưa được tính đủ. BarsCalculated trả số phần tử đã tính hoặc giá trị lỗi nếu chưa lấy được dữ liệu. Quy trình gọi nên coi thời gian nạp dữ liệu là một trạng thái riêng.</p>\n<h2 id=\"setup\">Thiết lập</h2><p>Tạo handle một lần tại bước khởi tạo thích hợp. Trong lần đọc sau, kiểm tra BarsCalculated có đủ độ sâu bạn cần hay chưa, rồi xác nhận CopyBuffer trả đủ số phần tử. Nếu thiếu, giữ trạng thái chờ và thử lại ở sự kiện phù hợp, thay vì quay vòng chặn luồng xử lý.</p>\n<h2 id=\"verify\">Cách kiểm chứng</h2><p>Kiểm tra cả giá trị rỗng của buffer, đặc biệt với chỉ báo chỉ đánh dấu một vài nến. Số nến đã tính và số điểm có tín hiệu là hai đại lượng khác. Ghi symbol, timeframe, số nến yêu cầu và số phần tử nhận được để truy vết.</p>\n<h2 id=\"example\">Tình huống thử nghiệm</h2><p>Ví dụ một EA vừa mở EURUSD H4 cần đọc 40 nến đều. Khi BarsCalculated mới là 12, ghi “đang chờ dữ liệu” và hoãn xử lý. Sau khi đủ 40, vẫn kiểm tra số phần tử thực sự được CopyBuffer trả về trước khi so với chart.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.mql5.com/en/docs/series/barscalculated\">Tài liệu chính thức MQL5</a></li><li><a href=\"/vi/tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai\">Tìm đúng Data Folder của MT5 khi máy có nhiều bản cài</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

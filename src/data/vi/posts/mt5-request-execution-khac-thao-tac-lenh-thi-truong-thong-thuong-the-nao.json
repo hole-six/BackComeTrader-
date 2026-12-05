@@ -1,0 +1,62 @@
+{
+ "slug": "mt5-request-execution-khac-thao-tac-lenh-thi-truong-thong-thuong-the-nao",
+ "lang": "vi",
+ "url": "/vi/mt5-request-execution-khac-thao-tac-lenh-thi-truong-thong-thuong-the-nao",
+ "title": "MT5 Request Execution khác thao tác lệnh thị trường thông thường thế nào?",
+ "seoTitle": "MT5 Request Execution khác thao tác lệnh thị trường thông thường thế nào?",
+ "description": "Request Execution tách bước hỏi giá và bước chấp thuận giá trong vòng xử lý lệnh. Với mã dùng chế độ này, bạn có thể thấy nút Request trong hộp giao…",
+ "excerpt": "Request Execution tách bước hỏi giá và bước chấp thuận giá trong vòng xử lý lệnh. Với mã dùng chế độ này, bạn có thể thấy nút Request trong hộp giao dịch. Giá vừa yêu cầu có thời hạn, nên màn hình xác nhận cần được đọc theo thời điểm.",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức Cơ Bản",
+ "categories": [
+  "kien-thuc",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Kiến Thức Cơ Bản"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "orders",
+ "seriesOrder": 243,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Nếu giá hết hiệu lực, đọc trạng thái mới trước khi thao tác. Đừng so báo giá được trả với giá nến sau vài giây rồi coi một trong hai sai. Khi ghi kết…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Dữ liệu trước thao tác",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Kiểm tra phản hồi",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống trên demo",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "cach-doc-giao-dich-close-by-tren-mt5",
+  "doi-chieu-giao-dich-dao-chieu-vi-the-tren-mt5",
+  "order-deal-va-position-tren-mt5-khac-nhau-the-nao"
+ ],
+ "html": "<p>Request Execution tách bước hỏi giá và bước chấp thuận giá trong vòng xử lý lệnh. Với mã dùng chế độ này, bạn có thể thấy nút Request trong hộp giao dịch. Giá vừa yêu cầu có thời hạn, nên màn hình xác nhận cần được đọc theo thời điểm.</p>\n<h2 id=\"setup\">Dữ liệu trước thao tác</h2><p>Trên demo, mở New Order và đối chiếu đúng mã, volume, chế độ Execution trong Specification. Bấm yêu cầu báo giá khi đang diễn tập. Quan sát giá mua và bán nào được trả và liệu các nút giao dịch chỉ sáng sau khi có báo giá.</p>\n<h2 id=\"verify\">Kiểm tra phản hồi</h2><p>Nếu giá hết hiệu lực, đọc trạng thái mới trước khi thao tác. Đừng so báo giá được trả với giá nến sau vài giây rồi coi một trong hai sai. Khi ghi kết quả, tách mốc yêu cầu, mốc chấp thuận và deal đã khớp.</p>\n<h2 id=\"example\">Tình huống trên demo</h2><p>Ví dụ demo yêu cầu báo giá lúc 09:30:00, người dùng chờ tới khi nút xác nhận khóa lại. Nếu không có order hoặc deal trong History, ghi đây là một lần xem báo giá hết hiệu lực, không tính vào số lệnh đã giao dịch.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/general_concept\">MetaTrader 5 Help</a></li><li><a href=\"/vi/order-deal-va-position-tren-mt5-khac-nhau-the-nao\">Order, Deal và Position trên MT5 khác nhau thế nào?</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

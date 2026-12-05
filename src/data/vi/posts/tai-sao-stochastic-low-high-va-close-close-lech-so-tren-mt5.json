@@ -1,0 +1,62 @@
+{
+ "slug": "tai-sao-stochastic-low-high-va-close-close-lech-so-tren-mt5",
+ "lang": "vi",
+ "url": "/vi/tai-sao-stochastic-low-high-va-close-close-lech-so-tren-mt5",
+ "title": "Tại sao Stochastic Low/High và Close/Close lệch số trên MT5?",
+ "seoTitle": "Tại sao Stochastic Low/High và Close/Close lệch số trên MT5?",
+ "description": "Hai cửa sổ Stochastic cùng ghi 5,3,3 vẫn có thể cho giá trị khác nếu Price Field khác nhau. Low/High xác định khoảng từ các mức thấp và cao của nến.…",
+ "excerpt": "Hai cửa sổ Stochastic cùng ghi 5,3,3 vẫn có thể cho giá trị khác nếu Price Field khác nhau. Low/High xác định khoảng từ các mức thấp và cao của nến. Close/Close dùng khoảng tạo bởi giá đóng. Nến có bóng dài là nơi dễ thấy sự khác biệt nhất khi thực hành.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Phân Tích Kỹ Thuật"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "charts",
+ "seriesOrder": 118,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Khi đọc Data Window, ghi riêng đường chính và tín hiệu. Nếu đang đối chiếu phép tính thô, đặt Slowing bằng 1 để giảm khác biệt do làm mượt. Dùng vài…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập trên biểu đồ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách đọc và kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống trên chart",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "cach-doc-atr-tren-mt5-theo-gia-point-va-pip",
+  "so-bollinger-bands-va-envelopes-tren-cung-bieu-do-mt5",
+  "cach-doc-ohlc-va-chi-bao-bang-data-window-mt5"
+ ],
+ "html": "<p>Hai cửa sổ Stochastic cùng ghi 5,3,3 vẫn có thể cho giá trị khác nếu Price Field khác nhau. Low/High xác định khoảng từ các mức thấp và cao của nến. Close/Close dùng khoảng tạo bởi giá đóng. Nến có bóng dài là nơi dễ thấy sự khác biệt nhất khi thực hành.</p>\n<h2 id=\"setup\">Thiết lập trên biểu đồ</h2><p>Thêm hai bản chỉ báo Stochastic trên cùng mã và khung thời gian. Giữ K Period, D Period, Slowing và MA Method giống nhau. Chỉ đổi Price Field rồi đặt màu hoặc đặt hai cửa sổ riêng để biết đang đọc bản nào. Di chuột đến cùng giờ mở của một nến đã đóng.</p>\n<h2 id=\"verify\">Cách đọc và kiểm tra</h2><p>Khi đọc Data Window, ghi riêng đường chính và tín hiệu. Nếu đang đối chiếu phép tính thô, đặt Slowing bằng 1 để giảm khác biệt do làm mượt. Dùng vài cửa sổ dữ liệu khác nhau và bỏ trường hợp biên độ bằng 0 khỏi ví dụ tính tay.</p>\n<h2 id=\"example\">Tình huống trên chart</h2><p>Giả sử giá đóng gần nhất là 9, khoảng Low/High từ 5 đến 10 và khoảng đóng từ 7 đến 9. Với phép đo K chưa làm mượt, kết quả tương ứng là 80 và 100. Ghi rõ quy tắc trước khi so ngưỡng.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/indicators/oscillators/so\">MetaTrader 5 Help</a></li><li><a href=\"/vi/cach-doc-ohlc-va-chi-bao-bang-data-window-mt5\">Cách đọc OHLC và chỉ báo bằng Data Window MT5</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

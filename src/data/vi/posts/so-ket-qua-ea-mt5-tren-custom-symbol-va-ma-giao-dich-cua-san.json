@@ -1,0 +1,62 @@
+{
+ "slug": "so-ket-qua-ea-mt5-tren-custom-symbol-va-ma-giao-dich-cua-san",
+ "lang": "vi",
+ "url": "/vi/so-ket-qua-ea-mt5-tren-custom-symbol-va-ma-giao-dich-cua-san",
+ "title": "So kết quả EA MT5 trên custom symbol và mã giao dịch của sàn",
+ "seoTitle": "So kết quả EA MT5 trên custom symbol và mã giao dịch của sàn",
+ "description": "Một custom symbol giúp tái hiện bộ tick hoặc dữ liệu nến riêng, phù hợp với bài kiểm tra lặp lại khi bộ dữ liệu được cấp phép sử dụng. Kết quả chạy…",
+ "excerpt": "Một custom symbol giúp tái hiện bộ tick hoặc dữ liệu nến riêng, phù hợp với bài kiểm tra lặp lại khi bộ dữ liệu được cấp phép sử dụng. Kết quả chạy trên nó có thể khác mã sàn vì thông số hợp đồng, nguồn giá và phiên giao dịch không tự khớp nhau.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "testing",
+ "seriesOrder": 272,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Chạy lại ở đoạn ngắn rồi đối chiếu các điểm chênh giữa hai báo cáo bằng timestamp, giá và logic vào lệnh. Nếu thấy lệch ngay nến đầu, kiểm tra dữ liệu…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Chuẩn bị lượt thử",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Đọc kết quả",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ kiểm thử",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "lap-bang-quy-chieu-ma-giao-dich-mt5-voi-bang-hoan-phi-cua-san",
+  "chuan-bi-csv-nen-m1-de-nhap-custom-symbol-mt5",
+  "backtest-la-gi-backtest-ea-mt5"
+ ],
+ "html": "<p>Một custom symbol giúp tái hiện bộ tick hoặc dữ liệu nến riêng, phù hợp với bài kiểm tra lặp lại khi bộ dữ liệu được cấp phép sử dụng. Kết quả chạy trên nó có thể khác mã sàn vì thông số hợp đồng, nguồn giá và phiên giao dịch không tự khớp nhau.</p>\n<h2 id=\"setup\">Chuẩn bị lượt thử</h2><p>Lưu nguồn dữ liệu, cách xây nến Bid hay Last, timezone, tick size, bước lot và giờ phiên. Khi so, chuẩn hóa các tham số có thể kiểm soát. Ghi những giả định buộc phải khác, chẳng hạn kỳ dữ liệu chính xác hoặc cấu hình phí.</p>\n<h2 id=\"verify\">Đọc kết quả</h2><p>Chạy lại ở đoạn ngắn rồi đối chiếu các điểm chênh giữa hai báo cáo bằng timestamp, giá và logic vào lệnh. Nếu thấy lệch ngay nến đầu, kiểm tra dữ liệu và cài đặt trước khi kết luận thuật toán lỗi.</p>\n<h2 id=\"example\">Ví dụ kiểm thử</h2><p>Giả sử custom symbol dùng tick size 0,01 còn mã thật dùng 0,05. Một tín hiệu tại 100,03 có thể đi qua bài mô phỏng đầu nhưng bị từ chối khi dùng quy tắc giá của mã thứ hai.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading_advanced/custom_instruments\">MetaTrader 5 Help</a></li><li><a href=\"/vi/backtest-la-gi-backtest-ea-mt5\">Backtest Là Gì? Cách Backtest Chiến Lược Và EA Trên MT5 Strategy Tester</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

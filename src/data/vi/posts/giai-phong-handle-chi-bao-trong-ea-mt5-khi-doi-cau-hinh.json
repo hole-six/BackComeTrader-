@@ -1,0 +1,62 @@
+{
+ "slug": "giai-phong-handle-chi-bao-trong-ea-mt5-khi-doi-cau-hinh",
+ "lang": "vi",
+ "url": "/vi/giai-phong-handle-chi-bao-trong-ea-mt5-khi-doi-cau-hinh",
+ "title": "Giải phóng handle chỉ báo trong EA MT5 khi đổi cấu hình",
+ "seoTitle": "Giải phóng handle chỉ báo trong EA MT5 khi đổi cấu hình",
+ "description": "Một EA có thể tạo handle cho MA, ATR hoặc chỉ báo tùy biến. Giữ và tái sử dụng chúng khi cấu hình không đổi. Khi chương trình thay thế một handle hoặc…",
+ "excerpt": "Một EA có thể tạo handle cho MA, ATR hoặc chỉ báo tùy biến. Giữ và tái sử dụng chúng khi cấu hình không đổi. Khi chương trình thay thế một handle hoặc không còn cần nó, dùng IndicatorRelease ở môi trường hỗ trợ để báo tài nguyên đó không còn được sử dụng.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "tools",
+ "seriesOrder": 292,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Tester không thực thi IndicatorRelease theo cùng cách terminal. Vì vậy, kiểm tra cả việc tái dùng và dọn handle trên chart demo có thao tác đổi symbol…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách kiểm chứng",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thử nghiệm",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "ontick-trong-mql5-co-chay-mot-lan-cho-moi-tick-khong",
+  "lap-lich-ontimer-cho-ea-mt5-va-kiem-tra-lan-chay-bi-bo-qua",
+  "tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai"
+ ],
+ "html": "<p>Một EA có thể tạo handle cho MA, ATR hoặc chỉ báo tùy biến. Giữ và tái sử dụng chúng khi cấu hình không đổi. Khi chương trình thay thế một handle hoặc không còn cần nó, dùng IndicatorRelease ở môi trường hỗ trợ để báo tài nguyên đó không còn được sử dụng.</p>\n<h2 id=\"setup\">Thiết lập</h2><p>Ghi handle sở hữu riêng, và sau khi giải phóng hãy đưa biến về trạng thái INVALID_HANDLE. Đừng giữ lại tham chiếu đã hủy rồi gọi CopyBuffer. Nếu chỉ báo được dùng bởi thành phần khác, terminal quản lý khối tính theo người dùng còn lại.</p>\n<h2 id=\"verify\">Cách kiểm chứng</h2><p>Tester không thực thi IndicatorRelease theo cùng cách terminal. Vì vậy, kiểm tra cả việc tái dùng và dọn handle trên chart demo có thao tác đổi symbol hoặc timeframe. Nếu chỉ quan sát trong Tester, không suy luận tài nguyên đã được giải phóng trên chart.</p>\n<h2 id=\"example\">Tình huống thử nghiệm</h2><p>Ví dụ đổi bộ lọc từ MA 20 sang MA 50. Giữ hai handle riêng trong thời điểm chuyển đổi, xác nhận MA 50 đọc được, rồi giải phóng handle cũ và kiểm tra log không gọi lại tham chiếu đó.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.mql5.com/en/docs/series/indicatorrelease\">Tài liệu chính thức MQL5</a></li><li><a href=\"/vi/tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai\">Tìm đúng Data Folder của MT5 khi máy có nhiều bản cài</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

@@ -1,0 +1,62 @@
+{
+ "slug": "doc-dong-balance-credit-va-charge-trong-history-mt5",
+ "lang": "vi",
+ "url": "/vi/doc-dong-balance-credit-va-charge-trong-history-mt5",
+ "title": "Đọc dòng Balance, Credit và Charge trong History MT5",
+ "seoTitle": "Đọc dòng Balance, Credit và Charge trong History MT5",
+ "description": "History MT5 có giao dịch mua bán và các bút toán tài khoản. Dòng Balance, Credit hay Charge cần được phân loại trước khi tính số lần giao dịch hoặc lợi…",
+ "excerpt": "History MT5 có giao dịch mua bán và các bút toán tài khoản. Dòng Balance, Credit hay Charge cần được phân loại trước khi tính số lần giao dịch hoặc lợi nhuận theo mã, vì mỗi nhóm phục vụ mục đích hạch toán khác nhau.",
+ "category": "quan-ly-von",
+ "categoryName": "Quản Lý Vốn & Tâm Lý",
+ "categories": [
+  "quan-ly-von",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Quản Lý Vốn & Tâm Lý"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "reports",
+ "seriesOrder": 267,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Tạo hai nhóm trong bản đối chiếu: các deal khớp thuộc vị thế và các dòng tiền hoặc điều chỉnh. Ghi riêng khoản phí liên quan tới giao dịch khi có quan…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Cột dữ liệu cần giữ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Đối chiếu kết quả",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ trong báo cáo",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "doc-growth-va-balance-cua-mot-signal-mt5-khi-co-nap-rut",
+  "do-do-lech-khop-khi-sao-chep-signal-giua-hai-tai-khoan-mt5",
+  "xuat-trading-report-mt5-va-doi-chieu-tong-lai-lo"
+ ],
+ "html": "<p>History MT5 có giao dịch mua bán và các bút toán tài khoản. Dòng Balance, Credit hay Charge cần được phân loại trước khi tính số lần giao dịch hoặc lợi nhuận theo mã, vì mỗi nhóm phục vụ mục đích hạch toán khác nhau.</p>\n<h2 id=\"setup\">Cột dữ liệu cần giữ</h2><p>Chọn kỳ báo cáo và đọc loại deal, ticket, comment cùng số tiền trong tiền tệ tài khoản. Đối chiếu bút toán tài khoản với sao kê từ sàn nếu tên hoặc dấu số chưa rõ. Giữ nguyên dấu của từng dòng ở bảng dữ liệu nguồn.</p>\n<h2 id=\"verify\">Đối chiếu kết quả</h2><p>Tạo hai nhóm trong bản đối chiếu: các deal khớp thuộc vị thế và các dòng tiền hoặc điều chỉnh. Ghi riêng khoản phí liên quan tới giao dịch khi có quan hệ ticket. Tránh phân bổ một khoản Charge cho mã gần nhất nếu không có bằng chứng về quan hệ đó.</p>\n<h2 id=\"example\">Ví dụ trong báo cáo</h2><p>Ví dụ demo có hai Buy/Sell và một khoản nạp mô phỏng 100. Tổng số dòng có thể là ba, nhưng khoản Balance không phải một lần vào lệnh. Khi đối chiếu số dư, vẫn giữ khoản 100 trong nhóm dòng tiền.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.mql5.com/en/docs/constants/tradingconstants/dealproperties\">Tài liệu chính thức MQL5</a></li><li><a href=\"/vi/xuat-trading-report-mt5-va-doi-chieu-tong-lai-lo\">Xuất Trading Report MT5 và đối chiếu tổng lãi lỗ</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

@@ -1,0 +1,62 @@
+{
+ "slug": "xac-dinh-nen-mt5-dung-tu-gia-bid-hay-gia-last",
+ "lang": "vi",
+ "url": "/vi/xac-dinh-nen-mt5-dung-tu-gia-bid-hay-gia-last",
+ "title": "Xác định nến MT5 dựng từ giá Bid hay giá Last",
+ "seoTitle": "Xác định nến MT5 dựng từ giá Bid hay giá Last",
+ "description": "Khi hai hình chart không khớp dù đại diện cho tài sản tương tự, hãy bắt đầu từ cách dựng nến của từng mã. Trong MT5, Chart mode của mã cho biết các nến…",
+ "excerpt": "Khi hai hình chart không khớp dù đại diện cho tài sản tương tự, hãy bắt đầu từ cách dựng nến của từng mã. Trong MT5, Chart mode của mã cho biết các nến dựa trên giá Bid hay giá Last. Hai chuỗi đầu vào có thể tạo OHLC khác nhau.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Phân Tích Kỹ Thuật"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "charts",
+ "seriesOrder": 178,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Với mã dùng Last, xem những tick có giá giao dịch được nguồn báo. Với mã dùng Bid, đọc cập nhật Bid. So trên các nến hoàn tất có cùng ranh giới giờ và…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập trên biểu đồ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách đọc và kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống trên chart",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "dung-ordercalcprofit-trong-mt5-de-kiem-tra-lai-lo-gia-dinh",
+  "cach-doc-atr-tren-mt5-theo-gia-point-va-pip",
+  "cach-doc-ohlc-va-chi-bao-bang-data-window-mt5"
+ ],
+ "html": "<p>Khi hai hình chart không khớp dù đại diện cho tài sản tương tự, hãy bắt đầu từ cách dựng nến của từng mã. Trong MT5, Chart mode của mã cho biết các nến dựa trên giá Bid hay giá Last. Hai chuỗi đầu vào có thể tạo OHLC khác nhau.</p>\n<h2 id=\"setup\">Thiết lập trên biểu đồ</h2><p>Mở Market Watch, chọn đúng symbol, bấm Specification và xem Chart mode. Ghi tên mã kèm hậu tố, máy chủ và giờ mở nến. Từ Symbols → Ticks, yêu cầu một đoạn ngắn qua thời gian cần đối chiếu, rồi đọc cột bên giá tương ứng với chế độ đã ghi.</p>\n<h2 id=\"verify\">Cách đọc và kiểm tra</h2><p>Với mã dùng Last, xem những tick có giá giao dịch được nguồn báo. Với mã dùng Bid, đọc cập nhật Bid. So trên các nến hoàn tất có cùng ranh giới giờ và kiểm xem phạm vi tick có đủ không. Một dòng Last trống hoặc một giá đứng yên cần được giải thích dựa trên dữ liệu mà nhà cung cấp thực sự gửi.</p>\n<h2 id=\"example\">Tình huống trên chart</h2><p>Nếu chart của mã X dùng Last còn mã Y cùng mô tả tài sản dùng Bid, đỉnh 100,05 ở X và 100,02 ở Y chưa phải dấu hiệu dữ liệu lỗi.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/market_watch\">MetaTrader 5 Help</a></li><li><a href=\"/vi/cach-doc-ohlc-va-chi-bao-bang-data-window-mt5\">Cách đọc OHLC và chỉ báo bằng Data Window MT5</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

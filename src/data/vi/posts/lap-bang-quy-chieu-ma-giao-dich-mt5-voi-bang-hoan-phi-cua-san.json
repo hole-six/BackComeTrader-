@@ -1,0 +1,62 @@
+{
+ "slug": "lap-bang-quy-chieu-ma-giao-dich-mt5-voi-bang-hoan-phi-cua-san",
+ "lang": "vi",
+ "url": "/vi/lap-bang-quy-chieu-ma-giao-dich-mt5-voi-bang-hoan-phi-cua-san",
+ "title": "Lập bảng quy chiếu mã giao dịch MT5 với bảng hoàn phí của sàn",
+ "seoTitle": "Lập bảng quy chiếu mã giao dịch MT5 với bảng hoàn phí của sàn",
+ "description": "Xuất danh sách symbol thực tế của giao dịch đã đóng, không bỏ hậu tố. Với mỗi tên, ghi nhóm sản phẩm, loại tài khoản, kỳ giao dịch và thông số hợp đồng…",
+ "excerpt": "Xuất danh sách symbol thực tế của giao dịch đã đóng, không bỏ hậu tố. Với mỗi tên, ghi nhóm sản phẩm, loại tài khoản, kỳ giao dịch và thông số hợp đồng cơ bản.",
+ "category": "hoan-phi",
+ "categoryName": "Hoàn Phí & Ưu Đãi",
+ "categories": [
+  "hoan-phi",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Hoàn Phí & Ưu Đãi"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "rebates",
+ "seriesOrder": 193,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Trong hồ sơ tra soát, ghi tên gốc cạnh tên dùng trong bảng đối tác để tránh mất bằng chứng. Cập nhật ngày kiểm tra mỗi khi sàn thay mã hoặc thay thông…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Dữ liệu từ terminal",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Đối chiếu với kỳ hoàn phí",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ tra soát",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "lap-bang-mt5-de-tach-commission-swap-va-hoan-phi-cua-cung-giao-dich",
+  "doi-chieu-giao-dich-dao-chieu-vi-the-tren-mt5",
+  "backcom-la-gi-hoan-phi-giao-dich"
+ ],
+ "html": "<p>Xuất danh sách symbol thực tế của giao dịch đã đóng, không bỏ hậu tố. Với mỗi tên, ghi nhóm sản phẩm, loại tài khoản, kỳ giao dịch và thông số hợp đồng cơ bản.</p>\n<h2 id=\"setup\">Dữ liệu từ terminal</h2><p>Tìm tên hoặc nhóm tương ứng trong hướng dẫn hoàn của đúng chương trình. Đánh dấu quan hệ rõ, cần xác minh hoặc không đủ điều kiện. Đừng tự coi các tên vàng gần giống là cùng một sản phẩm được hoàn.</p>\n<h2 id=\"verify\">Đối chiếu với kỳ hoàn phí</h2><p>Trong hồ sơ tra soát, ghi tên gốc cạnh tên dùng trong bảng đối tác để tránh mất bằng chứng. Cập nhật ngày kiểm tra mỗi khi sàn thay mã hoặc thay thông số công cụ.</p>\n<h2 id=\"example\">Ví dụ tra soát</h2><p>Ví dụ hai dòng XAUUSDm và GOLD nhìn cùng giá tham chiếu. Dùng báo cáo hợp đồng và danh sách sản phẩm của sàn để xác định cách xếp, trước khi so số tiền hoàn.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/market_watch\">MetaTrader 5 Help</a></li><li><a href=\"/vi/app/rebates\">Bảng hoàn phí BackComTrader</a></li><li><a href=\"/vi/backcom-la-gi-hoan-phi-giao-dich\">Backcom là gì? Cách tính hoàn phí Forex và chọn dịch vụ</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

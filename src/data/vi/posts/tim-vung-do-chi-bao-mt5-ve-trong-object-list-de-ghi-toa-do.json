@@ -1,0 +1,62 @@
+{
+ "slug": "tim-vung-do-chi-bao-mt5-ve-trong-object-list-de-ghi-toa-do",
+ "lang": "vi",
+ "url": "/vi/tim-vung-do-chi-bao-mt5-ve-trong-object-list-de-ghi-toa-do",
+ "title": "Tìm vùng do chỉ báo MT5 vẽ trong Object List để ghi tọa độ",
+ "seoTitle": "Tìm vùng do chỉ báo MT5 vẽ trong Object List để ghi tọa độ",
+ "description": "Một số chỉ báo MT5 vẽ vùng bằng Rectangle, đường ngang hay nhãn thay vì đưa toàn bộ đầu ra vào Data Window. Khi cần ghi hai mép của một vùng để kiểm…",
+ "excerpt": "Một số chỉ báo MT5 vẽ vùng bằng Rectangle, đường ngang hay nhãn thay vì đưa toàn bộ đầu ra vào Data Window. Khi cần ghi hai mép của một vùng để kiểm thử, Object List có thể cho phép đọc chính xác tọa độ mà không phải kéo vùng bằng chuột.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "tools",
+ "seriesOrder": 298,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Mở Properties để đọc Date và Value nếu đối tượng có các trường đó. Giữ nguyên tọa độ vì chỉ báo có thể tự tạo lại hoặc cập nhật chúng. Nếu không thấy…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách kiểm chứng",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thử nghiệm",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "ontick-trong-mql5-co-chay-mot-lan-cho-moi-tick-khong",
+  "lap-lich-ontimer-cho-ea-mt5-va-kiem-tra-lan-chay-bi-bo-qua",
+  "tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai"
+ ],
+ "html": "<p>Một số chỉ báo MT5 vẽ vùng bằng Rectangle, đường ngang hay nhãn thay vì đưa toàn bộ đầu ra vào Data Window. Khi cần ghi hai mép của một vùng để kiểm thử, Object List có thể cho phép đọc chính xác tọa độ mà không phải kéo vùng bằng chuột.</p>\n<h2 id=\"setup\">Thiết lập</h2><p>Mở chart demo chỉ gắn một chỉ báo cần kiểm tra. Chụp ảnh vùng, sau đó nhấn Ctrl+B hoặc chọn Object List. Dùng List all nếu cần xem đối tượng bị đánh dấu ẩn và bản MT5 có tùy chọn này. Chọn đúng nhóm theo tên, loại và cửa sổ.</p>\n<h2 id=\"verify\">Cách kiểm chứng</h2><p>Mở Properties để đọc Date và Value nếu đối tượng có các trường đó. Giữ nguyên tọa độ vì chỉ báo có thể tự tạo lại hoặc cập nhật chúng. Nếu không thấy đối tượng tương ứng, xem tài liệu của chỉ báo vì vùng cũng có thể được hiển thị theo cách khác.</p>\n<h2 id=\"example\">Tình huống thử nghiệm</h2><p>Ví dụ thấy hai Rectangle có màu giống nhau, hãy ghi tên đối tượng và hai mốc thời gian để xác định vùng cần đưa vào nhật ký.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/charts_advanced/charts_objects_list\">MetaTrader 5 Help</a></li><li><a href=\"/vi/chi-bao\">Thư viện chỉ báo BackComTrader</a></li><li><a href=\"/vi/tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai\">Tìm đúng Data Folder của MT5 khi máy có nhiều bản cài</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

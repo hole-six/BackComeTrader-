@@ -1,0 +1,62 @@
+{
+ "slug": "mt5-bao-fifo-close-tim-vi-the-mo-truoc",
+ "lang": "vi",
+ "url": "/vi/mt5-bao-fifo-close-tim-vi-the-mo-truoc",
+ "title": "MT5 báo FIFO close: tìm vị thế mở trước",
+ "seoTitle": "MT5 báo FIFO close: tìm vị thế mở trước",
+ "description": "Chế độ FIFO buộc một số tài khoản đóng vị thế cùng mã theo thứ tự đã mở. Trong MT5, bạn có thể gặp thông báo FIFO khi chọn ticket mới dù tài khoản vẫn…",
+ "excerpt": "Chế độ FIFO buộc một số tài khoản đóng vị thế cùng mã theo thứ tự đã mở. Trong MT5, bạn có thể gặp thông báo FIFO khi chọn ticket mới dù tài khoản vẫn kết nối, mã có giá và nút đóng đang hoạt động.",
+ "category": "huong-dan",
+ "categoryName": "Hướng Dẫn Sàn",
+ "categories": [
+  "huong-dan",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Hướng Dẫn Sàn"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "errors",
+ "seriesOrder": 107,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Đọc lại phản hồi máy chủ và hỏi sàn khi chưa rõ quy tắc áp dụng cho tài khoản. Thay đổi giao diện hoặc cài lại ứng dụng không làm thay đổi quy tắc máy…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Xác định phạm vi lỗi",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách kiểm tra lại",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống chẩn đoán",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "mt5-bao-timeout-10012-kiem-tra-truoc-khi-gui-lai",
+  "mt5-bao-frozen-10029-khi-sua-hoac-huy-lenh",
+  "mt5-khong-ket-noi-duoc-no-connection-invalid-account"
+ ],
+ "html": "<p>Chế độ FIFO buộc một số tài khoản đóng vị thế cùng mã theo thứ tự đã mở. Trong MT5, bạn có thể gặp thông báo FIFO khi chọn ticket mới dù tài khoản vẫn kết nối, mã có giá và nút đóng đang hoạt động.</p>\n<h2 id=\"setup\">Xác định phạm vi lỗi</h2><p>Tại tab Trade, nhóm các vị thế theo đúng tên mã và kiểm tra cột thời gian mở. Đừng dựa vào thứ tự dòng đang thấy vì bảng có thể được sắp theo lãi lỗ, khối lượng hoặc một cột khác. Nếu giờ giống nhau, ghi cả ticket rồi xem lịch sử liên quan.</p>\n<h2 id=\"verify\">Cách kiểm tra lại</h2><p>Đọc lại phản hồi máy chủ và hỏi sàn khi chưa rõ quy tắc áp dụng cho tài khoản. Thay đổi giao diện hoặc cài lại ứng dụng không làm thay đổi quy tắc máy chủ. Giữ thông tin tài khoản ẩn khi gửi ảnh hoặc đoạn nhật ký để nhờ kiểm tra.</p>\n<h2 id=\"example\">Tình huống chẩn đoán</h2><p>Ví dụ một tài khoản demo có hai Buy EURUSD mở 09:02 và 09:15, cùng khối lượng. Nếu yêu cầu đóng vị thế 09:15 bị từ chối theo FIFO, hãy đối chiếu thứ tự mở và lịch sử trước khi gửi yêu cầu khác.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/performing_deals\">MetaTrader 5 Help</a></li><li><a href=\"/vi/mt5-khong-ket-noi-duoc-no-connection-invalid-account\">MT5 Không Kết Nối Được Với Sàn: Lỗi No Connection, Invalid Account Và 6 Bước Kiểm Tra</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

@@ -1,0 +1,62 @@
+{
+ "slug": "doc-ket-qua-ordercheck-cua-ea-tren-mt5",
+ "lang": "vi",
+ "url": "/vi/doc-ket-qua-ordercheck-cua-ea-tren-mt5",
+ "title": "Đọc kết quả OrderCheck của EA trên MT5",
+ "seoTitle": "Đọc kết quả OrderCheck của EA trên MT5",
+ "description": "OrderCheck trong MQL5 kiểm tra yêu cầu giao dịch trước khi gửi. Nó có thể cung cấp giá trị dự kiến cho ký quỹ và số dư khả dụng sau yêu cầu, cùng mã…",
+ "excerpt": "OrderCheck trong MQL5 kiểm tra yêu cầu giao dịch trước khi gửi. Nó có thể cung cấp giá trị dự kiến cho ký quỹ và số dư khả dụng sau yêu cầu, cùng mã phản hồi và nội dung giải thích phục vụ việc kiểm tra.",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức Cơ Bản",
+ "categories": [
+  "kien-thuc",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Kiến Thức Cơ Bản"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "orders",
+ "seriesOrder": 131,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Tách lần kiểm tra khỏi dữ liệu thực thi. Nếu script chỉ gọi OrderCheck, tìm trong History để xác minh không có giao dịch phát sinh từ script đó. Nếu EA…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Dữ liệu trước thao tác",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Kiểm tra phản hồi",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống trên demo",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "doc-do-tre-ket-noi-mt5-truoc-va-sau-khi-chuyen-vps",
+  "cach-doc-giao-dich-close-by-tren-mt5",
+  "order-deal-va-position-tren-mt5-khac-nhau-the-nao"
+ ],
+ "html": "<p>OrderCheck trong MQL5 kiểm tra yêu cầu giao dịch trước khi gửi. Nó có thể cung cấp giá trị dự kiến cho ký quỹ và số dư khả dụng sau yêu cầu, cùng mã phản hồi và nội dung giải thích phục vụ việc kiểm tra.</p>\n<h2 id=\"setup\">Dữ liệu trước thao tác</h2><p>Khi thử một EA trên demo, ghi kết quả kiểm tra cùng symbol, phía và volume ngay trước lần gửi. Đọc các trường retcode, comment và margin_free nếu kết quả có giá trị. Chỉ đọc một biến true hoặc false sẽ bỏ mất lý do cụ thể trong nhật ký.</p>\n<h2 id=\"verify\">Kiểm tra phản hồi</h2><p>Tách lần kiểm tra khỏi dữ liệu thực thi. Nếu script chỉ gọi OrderCheck, tìm trong History để xác minh không có giao dịch phát sinh từ script đó. Nếu EA còn gọi OrderSend, dùng phản hồi gửi và các deal trong History để biết kết quả khớp.</p>\n<h2 id=\"example\">Tình huống trên demo</h2><p>Một báo cáo kiểm tra hợp lệ lúc 10:15:00 vẫn có thể đi trước một yêu cầu bị từ chối lúc 10:15:02 nếu giá hoặc khả năng ký quỹ đổi. Dùng hai timestamp để giải thích chênh lệch.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.mql5.com/en/docs/trading/ordercheck\">Tài liệu chính thức MQL5</a></li><li><a href=\"/vi/order-deal-va-position-tren-mt5-khac-nhau-the-nao\">Order, Deal và Position trên MT5 khác nhau thế nào?</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

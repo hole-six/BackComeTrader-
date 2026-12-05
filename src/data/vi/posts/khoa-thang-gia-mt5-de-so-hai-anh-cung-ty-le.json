@@ -1,0 +1,62 @@
+{
+ "slug": "khoa-thang-gia-mt5-de-so-hai-anh-cung-ty-le",
+ "lang": "vi",
+ "url": "/vi/khoa-thang-gia-mt5-de-so-hai-anh-cung-ty-le",
+ "title": "Khóa thang giá MT5 để so hai ảnh cùng tỷ lệ",
+ "seoTitle": "Khóa thang giá MT5 để so hai ảnh cùng tỷ lệ",
+ "description": "Thang giá tự động thay đổi theo đoạn nến đang hiển thị. Hai mẫu dao động bằng nhau có thể trông lớn nhỏ khác nhau trong ảnh. Nếu cần so trực quan cùng…",
+ "excerpt": "Thang giá tự động thay đổi theo đoạn nến đang hiển thị. Hai mẫu dao động bằng nhau có thể trông lớn nhỏ khác nhau trong ảnh. Nếu cần so trực quan cùng một mã, hãy cố định khoảng giá và giữ cùng số nến trên bề ngang.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Phân Tích Kỹ Thuật"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "charts",
+ "seriesOrder": 186,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Kiểm tra nến hoặc đường nào nằm ngoài giới hạn giá đã khóa. Nếu có phần bị cắt, mở rộng cùng một khoảng cho cả hai ảnh, rồi dùng Data Window để đối…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập trên biểu đồ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách đọc và kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống trên chart",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "cach-doc-atr-tren-mt5-theo-gia-point-va-pip",
+  "so-bollinger-bands-va-envelopes-tren-cung-bieu-do-mt5",
+  "cach-doc-ohlc-va-chi-bao-bang-data-window-mt5"
+ ],
+ "html": "<p>Thang giá tự động thay đổi theo đoạn nến đang hiển thị. Hai mẫu dao động bằng nhau có thể trông lớn nhỏ khác nhau trong ảnh. Nếu cần so trực quan cùng một mã, hãy cố định khoảng giá và giữ cùng số nến trên bề ngang.</p>\n<h2 id=\"setup\">Thiết lập trên biểu đồ</h2><p>Mở Properties của chart, bật Scale fix và đặt Fixed maximum, Fixed minimum. Ghi khung thời gian, zoom, kích cỡ cửa sổ và độ rộng vùng quan sát. Khi chuyển sang mốc thứ hai, chỉnh về cùng số nến hiển thị rồi chụp lại.</p>\n<h2 id=\"verify\">Cách đọc và kiểm tra</h2><p>Kiểm tra nến hoặc đường nào nằm ngoài giới hạn giá đã khóa. Nếu có phần bị cắt, mở rộng cùng một khoảng cho cả hai ảnh, rồi dùng Data Window để đối chiếu các giá thực tế. Sau khi phân tích, bỏ Scale fix nếu muốn chart tự thích nghi với nến mới.</p>\n<h2 id=\"example\">Tình huống trên chart</h2><p>Hai ảnh đều dùng vùng 1.000–1.100 và cùng chiều cao thì đoạn đi từ 1.020 tới 1.040 chiếm một phần năm chiều dọc ở cả hai. Vẫn cần kiểm tra thời lượng tương ứng trên trục ngang.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/charts_advanced/charts_settings\">MetaTrader 5 Help</a></li><li><a href=\"/vi/cach-doc-ohlc-va-chi-bao-bang-data-window-mt5\">Cách đọc OHLC và chỉ báo bằng Data Window MT5</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

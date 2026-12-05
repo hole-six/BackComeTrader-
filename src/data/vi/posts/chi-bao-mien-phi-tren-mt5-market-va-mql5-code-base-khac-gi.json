@@ -1,0 +1,62 @@
+{
+ "slug": "chi-bao-mien-phi-tren-mt5-market-va-mql5-code-base-khac-gi",
+ "lang": "vi",
+ "url": "/vi/chi-bao-mien-phi-tren-mt5-market-va-mql5-code-base-khac-gi",
+ "title": "Chỉ báo miễn phí trên MT5 Market và MQL5 Code Base khác gì?",
+ "seoTitle": "Chỉ báo miễn phí trên MT5 Market và MQL5 Code Base khác gì?",
+ "description": "MetaTrader có hai khu vực dễ nhầm. Market đưa sản phẩm vào luồng tải hoặc kích hoạt của nền tảng. Code Base là thư viện mã nguồn, nơi có thể xem mô tả…",
+ "excerpt": "MetaTrader có hai khu vực dễ nhầm. Market đưa sản phẩm vào luồng tải hoặc kích hoạt của nền tảng. Code Base là thư viện mã nguồn, nơi có thể xem mô tả, các tệp đi kèm và cách phần mềm được biên dịch. Chọn nơi tải theo mức độ cần kiểm tra và mục đích dùng.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "tools",
+ "seriesOrder": 210,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Xem tên tác giả, ngày chỉnh sửa, nền tảng và thư viện cần thêm. Với mã nguồn, giữ bản tải gốc và đọc cách sử dụng trước khi biên dịch. Trên tài khoản…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách kiểm chứng",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thử nghiệm",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "chon-cong-cu-mien-phi-de-hoc-mt4-mt5-chi-bao-va-ea",
+  "tim-ban-chi-bao-mien-phi-dung-mt4-hoac-mt5-trong-app-backcomtrader",
+  "tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai"
+ ],
+ "html": "<p>MetaTrader có hai khu vực dễ nhầm. Market đưa sản phẩm vào luồng tải hoặc kích hoạt của nền tảng. Code Base là thư viện mã nguồn, nơi có thể xem mô tả, các tệp đi kèm và cách phần mềm được biên dịch. Chọn nơi tải theo mức độ cần kiểm tra và mục đích dùng.</p>\n<h2 id=\"setup\">Thiết lập</h2><p>Vào Market nếu đang tìm một sản phẩm được phân phối qua tài khoản MQL5. Đọc rõ mục miễn phí, demo hay trả phí trước khi cài, vì bản demo của một sản phẩm trả phí có thể dành cho Strategy Tester. Vào Code Base khi muốn kiểm tra mã nguồn hoặc ví dụ tham khảo, rồi xác nhận mục có ghi đúng MT5.</p>\n<h2 id=\"verify\">Cách kiểm chứng</h2><p>Xem tên tác giả, ngày chỉnh sửa, nền tảng và thư viện cần thêm. Với mã nguồn, giữ bản tải gốc và đọc cách sử dụng trước khi biên dịch. Trên tài khoản demo, thử chỉ một chỉ báo mỗi lần để dễ xác định nguồn của thông báo trong nhật ký.</p>\n<h2 id=\"example\">Tình huống thử nghiệm</h2><p>Hai kết quả cùng tên “Trend” có thể khác nhà phát triển và chế độ dùng. Đối chiếu URL gốc cùng phiên bản để ghi lại đúng công cụ đã thử.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/algotrading/algotrading_get_ea_indicator\">MetaTrader 5 Help</a></li><li><a href=\"/vi/chi-bao\">Thư viện chỉ báo BackComTrader</a></li><li><a href=\"/vi/tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai\">Tìm đúng Data Folder của MT5 khi máy có nhiều bản cài</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

@@ -1,0 +1,62 @@
+{
+ "slug": "xu-ly-prev-calculated-bang-0-khi-lich-su-mt5-duoc-dong-bo-lai",
+ "lang": "vi",
+ "url": "/vi/xu-ly-prev-calculated-bang-0-khi-lich-su-mt5-duoc-dong-bo-lai",
+ "title": "Xử lý prev_calculated bằng 0 khi lịch sử MT5 được đồng bộ lại",
+ "seoTitle": "Xử lý prev_calculated bằng 0 khi lịch sử MT5 được đồng bộ lại",
+ "description": "OnCalculate nhận rates_total và prev_calculated để chỉ báo có thể cập nhật phần cần thiết. Giá trị prev_calculated đến từ lần gọi trước, nhưng terminal…",
+ "excerpt": "OnCalculate nhận rates_total và prev_calculated để chỉ báo có thể cập nhật phần cần thiết. Giá trị prev_calculated đến từ lần gọi trước, nhưng terminal có thể đặt lại nó về 0 khi lịch sử sâu hơn được tải hoặc có chỗ trống được lấp. Chỉ báo cần xử lý được cả lượt đầu lẫn lúc xây lại dữ liệu.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "tools",
+ "seriesOrder": 140,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Kiểm tra một lượt cập nhật không thêm nến và một lượt vừa tạo nến mới. Với trung bình hoặc phép tính phụ thuộc quá khứ, giữ đủ điểm khởi tạo cho công…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách kiểm chứng",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thử nghiệm",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "kiem-tra-dong-bo-lich-su-nhieu-symbol-bang-series-synchronized-tren-mt5",
+  "ontick-trong-mql5-co-chay-mot-lan-cho-moi-tick-khong",
+  "tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai"
+ ],
+ "html": "<p>OnCalculate nhận rates_total và prev_calculated để chỉ báo có thể cập nhật phần cần thiết. Giá trị prev_calculated đến từ lần gọi trước, nhưng terminal có thể đặt lại nó về 0 khi lịch sử sâu hơn được tải hoặc có chỗ trống được lấp. Chỉ báo cần xử lý được cả lượt đầu lẫn lúc xây lại dữ liệu.</p>\n<h2 id=\"setup\">Thiết lập</h2><p>Xác định số nến tối thiểu theo công thức của chỉ báo rồi khởi tạo vùng buffer phù hợp. Khi prev_calculated bằng 0, tính lại từ mốc hợp lệ. Ở lượt bình thường, tính lại những nến có thể thay đổi, ví dụ nến gần nhất, theo hướng đánh chỉ số mà bạn đã chọn.</p>\n<h2 id=\"verify\">Cách kiểm chứng</h2><p>Kiểm tra một lượt cập nhật không thêm nến và một lượt vừa tạo nến mới. Với trung bình hoặc phép tính phụ thuộc quá khứ, giữ đủ điểm khởi tạo cho công thức. Ghi rates_total và prev_calculated ở các lượt đặc biệt để biết vì sao code đã đi vào nhánh tính lại.</p>\n<h2 id=\"example\">Tình huống thử nghiệm</h2><p>Tải thêm dữ liệu lịch sử vào môi trường thử rồi so đầu ra với một lần mở chart mới trên cùng dữ liệu. Nếu hai chuỗi chỉ báo khác nhau tại các nến đã đóng, rà nhánh reset và điểm bắt đầu tính.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.mql5.com/en/docs/event_handlers/oncalculate\">Tài liệu chính thức MQL5</a></li><li><a href=\"/vi/tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai\">Tìm đúng Data Folder của MT5 khi máy có nhiều bản cài</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

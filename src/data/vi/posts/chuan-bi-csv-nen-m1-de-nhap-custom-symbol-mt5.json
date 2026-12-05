@@ -1,0 +1,62 @@
+{
+ "slug": "chuan-bi-csv-nen-m1-de-nhap-custom-symbol-mt5",
+ "lang": "vi",
+ "url": "/vi/chuan-bi-csv-nen-m1-de-nhap-custom-symbol-mt5",
+ "title": "Chuẩn bị CSV nến M1 để nhập Custom Symbol MT5",
+ "seoTitle": "Chuẩn bị CSV nến M1 để nhập Custom Symbol MT5",
+ "description": "Bắt đầu bằng một file thử có vài dòng M1 tuần tự. Mỗi dòng cần cột ngày, giờ, Open, High, Low, Close và các trường khối lượng/spread theo định dạng…",
+ "excerpt": "Bắt đầu bằng một file thử có vài dòng M1 tuần tự. Mỗi dòng cần cột ngày, giờ, Open, High, Low, Close và các trường khối lượng/spread theo định dạng nhập MT5. Giữ một bản thô riêng để còn so lại.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "testing",
+ "seriesOrder": 133,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Tạo Custom Symbol riêng, nhập đoạn nhỏ ở tab Bars và xem trước bảng cột được ánh xạ. Sau nhập, mở chart M1 và so vài giá OHLC mẫu với file nguồn trước…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Chuẩn bị lượt thử",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Đọc kết quả",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ kiểm thử",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "kiem-tra-high-va-low-cua-csv-truoc-khi-nhap-nen-mt5",
+  "kiem-tra-nen-h1-tao-tu-du-lieu-m1-trong-custom-symbol-mt5",
+  "backtest-la-gi-backtest-ea-mt5"
+ ],
+ "html": "<p>Bắt đầu bằng một file thử có vài dòng M1 tuần tự. Mỗi dòng cần cột ngày, giờ, Open, High, Low, Close và các trường khối lượng/spread theo định dạng nhập MT5. Giữ một bản thô riêng để còn so lại.</p>\n<h2 id=\"setup\">Chuẩn bị lượt thử</h2><p>Trước khi nhập, kiểm tra dấu phân cách và số cột tiêu đề cần bỏ qua. Kiểm tra High không thấp hơn Open/Close, Low không cao hơn Open/Close và không có hai nến cùng phút.</p>\n<h2 id=\"verify\">Đọc kết quả</h2><p>Tạo Custom Symbol riêng, nhập đoạn nhỏ ở tab Bars và xem trước bảng cột được ánh xạ. Sau nhập, mở chart M1 và so vài giá OHLC mẫu với file nguồn trước khi nhập dữ liệu dài hơn.</p>\n<h2 id=\"example\">Ví dụ kiểm thử</h2><p>Một file xuất dùng dấu phẩy cho dấu thập phân cũng như dấu phân cách sẽ làm lệch cột nếu chưa chuẩn hóa. Tách hai quy ước rồi kiểm tra lại preview thay vì sửa số trên biểu đồ.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading_advanced/custom_instruments\">MetaTrader 5 Help</a></li><li><a href=\"/vi/backtest-la-gi-backtest-ea-mt5\">Backtest Là Gì? Cách Backtest Chiến Lược Và EA Trên MT5 Strategy Tester</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

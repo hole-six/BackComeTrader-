@@ -1,0 +1,62 @@
+{
+ "slug": "dung-cot-comments-mt4-de-kiem-tra-lenh-da-dong",
+ "lang": "vi",
+ "url": "/vi/dung-cot-comments-mt4-de-kiem-tra-lenh-da-dong",
+ "title": "Dùng cột Comments MT4 để kiểm tra lệnh đã đóng",
+ "seoTitle": "Dùng cột Comments MT4 để kiểm tra lệnh đã đóng",
+ "description": "Cột Comments trong MT4 Account History giúp nối một giao dịch với ghi chú ban đầu hoặc chú thích do sàn sinh. Khi tra một lệnh đã đóng, so comments với…",
+ "excerpt": "Cột Comments trong MT4 Account History giúp nối một giao dịch với ghi chú ban đầu hoặc chú thích do sàn sinh. Khi tra một lệnh đã đóng, so comments với ticket, giá đóng và trạng thái của mức bảo vệ thay vì dựa vào một câu mô tả.",
+ "category": "quan-ly-von",
+ "categoryName": "Quản Lý Vốn & Tâm Lý",
+ "categories": [
+  "quan-ly-von",
+  "forex"
+ ],
+ "tags": [
+  "MT4",
+  "MetaTrader",
+  "Quản Lý Vốn & Tâm Lý"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "reports",
+ "seriesOrder": 163,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Chú thích như [s/l] hoặc [t/p] có thể giúp nhận ra mức bảo vệ đã kích hoạt. Một cột S/L có giá nhưng không có dấu hiệu kích hoạt có thể chỉ là mức từng…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Cột dữ liệu cần giữ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Đối chiếu kết quả",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ trong báo cáo",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "vi-sao-dong-nhom-lenh-mt5-van-con-vi-the",
+  "doc-growth-va-balance-cua-mot-signal-mt5-khi-co-nap-rut",
+  "xuat-trading-report-mt5-va-doi-chieu-tong-lai-lo"
+ ],
+ "html": "<p>Cột Comments trong MT4 Account History giúp nối một giao dịch với ghi chú ban đầu hoặc chú thích do sàn sinh. Khi tra một lệnh đã đóng, so comments với ticket, giá đóng và trạng thái của mức bảo vệ thay vì dựa vào một câu mô tả.</p>\n<h2 id=\"setup\">Cột dữ liệu cần giữ</h2><p>Mở Terminal → Account History và xác định phạm vi có thời gian đóng cần đọc. Trong menu chuột phải, bật Comments nếu cột đang ẩn. So Order, Type, Symbol và Close Time trước để người đọc biết đang nhìn bản ghi nào.</p>\n<h2 id=\"verify\">Đối chiếu kết quả</h2><p>Chú thích như [s/l] hoặc [t/p] có thể giúp nhận ra mức bảo vệ đã kích hoạt. Một cột S/L có giá nhưng không có dấu hiệu kích hoạt có thể chỉ là mức từng được đặt. Lúc nghi ngờ, mở Journal theo cùng thời gian.</p>\n<h2 id=\"example\">Ví dụ trong báo cáo</h2><p>Ví dụ báo cáo demo có hai giao dịch cùng mã và cùng giá SL, chỉ một dòng kèm [s/l]. Kiểm tra giá đóng, ticket và giờ của cả hai dòng trước khi phân loại lệnh nào đã thoát do SL.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader4.com/en/trading-platform/help/overview/terminal/terminal_account_history\">MetaTrader 4 Help</a></li><li><a href=\"/vi/xuat-trading-report-mt5-va-doi-chieu-tong-lai-lo\">Xuất Trading Report MT5 và đối chiếu tổng lãi lỗ</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

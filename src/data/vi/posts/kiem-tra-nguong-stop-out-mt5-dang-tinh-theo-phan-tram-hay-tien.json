@@ -1,0 +1,62 @@
+{
+ "slug": "kiem-tra-nguong-stop-out-mt5-dang-tinh-theo-phan-tram-hay-tien",
+ "lang": "vi",
+ "url": "/vi/kiem-tra-nguong-stop-out-mt5-dang-tinh-theo-phan-tram-hay-tien",
+ "title": "Kiểm tra ngưỡng Stop Out MT5 đang tính theo phần trăm hay tiền",
+ "seoTitle": "Kiểm tra ngưỡng Stop Out MT5 đang tính theo phần trăm hay tiền",
+ "description": "Thông số Stop Out của tài khoản MT5 có thể biểu diễn bằng phần trăm hoặc theo đơn vị tiền tài khoản, tùy chế độ server. Vì vậy cần ghi giá trị cùng đơn…",
+ "excerpt": "Thông số Stop Out của tài khoản MT5 có thể biểu diễn bằng phần trăm hoặc theo đơn vị tiền tài khoản, tùy chế độ server. Vì vậy cần ghi giá trị cùng đơn vị và quy định sàn, thay vì chép một số riêng rồi so trực tiếp giữa hai tài khoản.",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức Cơ Bản",
+ "categories": [
+  "kien-thuc",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Kiến Thức Cơ Bản"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "basics",
+ "seriesOrder": 295,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Lập bảng giả định cho demo và phân biệt trường nào là ngưỡng máy chủ, trường nào là phép tính do mình lập. Thay đổi yêu cầu ký quỹ hoặc tỷ giá có thể…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thông số cần đọc",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ với dữ liệu giả định",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "doc-tung-muc-gia-trong-depth-of-market-cua-mt5",
+  "tim-hop-dong-dao-han-trong-market-watch-mt5",
+  "doc-bang-specification-cua-mot-ma-tren-mt5"
+ ],
+ "html": "<p>Thông số Stop Out của tài khoản MT5 có thể biểu diễn bằng phần trăm hoặc theo đơn vị tiền tài khoản, tùy chế độ server. Vì vậy cần ghi giá trị cùng đơn vị và quy định sàn, thay vì chép một số riêng rồi so trực tiếp giữa hai tài khoản.</p>\n<h2 id=\"setup\">Thông số cần đọc</h2><p>Tra điều kiện của đúng loại tài khoản và ghi cả ngưỡng Margin Call, Stop Out cùng currency. Nếu đọc từ MQL5, xem ACCOUNT_MARGIN_SO_MODE cùng các trường ngưỡng tương ứng. Khi tài khoản có vị thế, ghi snapshot Equity và Margin tại cùng thời điểm.</p>\n<h2 id=\"verify\">Cách đối chiếu</h2><p>Lập bảng giả định cho demo và phân biệt trường nào là ngưỡng máy chủ, trường nào là phép tính do mình lập. Thay đổi yêu cầu ký quỹ hoặc tỷ giá có thể làm các chỉ số tài khoản thay đổi trong phiên. Dùng tài liệu của sàn để xác nhận cách họ diễn giải tài khoản đó.</p>\n<h2 id=\"example\">Ví dụ với dữ liệu giả định</h2><p>Ví dụ 50 trong chế độ phần trăm và 50 USD trong chế độ tiền là hai thông tin khác nhau. Biên bản kiểm tra cần ghi đủ đơn vị trước khi so ngưỡng.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.mql5.com/en/book/automation/account/account_margin\">Tài liệu chính thức MQL5</a></li><li><a href=\"/vi/doc-bang-specification-cua-mot-ma-tren-mt5\">Đọc bảng Specification của một mã trên MT5</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

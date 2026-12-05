@@ -1,0 +1,62 @@
+{
+ "slug": "cach-doc-giao-dich-close-by-tren-mt5",
+ "lang": "vi",
+ "url": "/vi/cach-doc-giao-dich-close-by-tren-mt5",
+ "title": "Cách đọc giao dịch Close By trên MT5",
+ "seoTitle": "Cách đọc giao dịch Close By trên MT5",
+ "description": "Trong MT5, Close By ghép hai vị thế ngược chiều của cùng một mã trên tài khoản hạch toán hedging. Tính năng này dùng để xử lý các vị thế đã có; màn…",
+ "excerpt": "Trong MT5, Close By ghép hai vị thế ngược chiều của cùng một mã trên tài khoản hạch toán hedging. Tính năng này dùng để xử lý các vị thế đã có; màn hình có thể thiếu lựa chọn nếu mã hoặc máy chủ không hỗ trợ.",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức Cơ Bản",
+ "categories": [
+  "kien-thuc",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Kiến Thức Cơ Bản"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "orders",
+ "seriesOrder": 103,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Trong History, tìm order kiểu Close By và các deal đóng tương ứng. MT5 có thể ghi kết quả lãi lỗ của cặp trong một deal; deal còn lại không nhất thiết…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Dữ liệu trước thao tác",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Kiểm tra phản hồi",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống trên demo",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "doi-chieu-giao-dich-dao-chieu-vi-the-tren-mt5",
+  "lap-bo-anh-truoc-va-sau-de-ghi-ly-do-giao-dich-mt5",
+  "order-deal-va-position-tren-mt5-khac-nhau-the-nao"
+ ],
+ "html": "<p>Trong MT5, Close By ghép hai vị thế ngược chiều của cùng một mã trên tài khoản hạch toán hedging. Tính năng này dùng để xử lý các vị thế đã có; màn hình có thể thiếu lựa chọn nếu mã hoặc máy chủ không hỗ trợ.</p>\n<h2 id=\"setup\">Dữ liệu trước thao tác</h2><p>Trên tài khoản demo, mở hộp đóng vị thế từ tab Trade, chọn Close By ở trường Type rồi đối chiếu ticket của vị thế đối ứng. Ghi cả số lot của hai vị thế. Chọn nhầm vị thế thứ hai sẽ làm sai phần khối lượng còn lại, dù đúng mã và đúng phía.</p>\n<h2 id=\"verify\">Kiểm tra phản hồi</h2><p>Trong History, tìm order kiểu Close By và các deal đóng tương ứng. MT5 có thể ghi kết quả lãi lỗ của cặp trong một deal; deal còn lại không nhất thiết mang thêm một khoản độc lập. Khi đối chiếu báo cáo, dùng hai ticket để nối về đúng cặp.</p>\n<h2 id=\"example\">Tình huống trên demo</h2><p>Ví dụ trên demo có Buy 0,30 và Sell 0,10 cùng mã. Sau Close By thành công, phần 0,10 hai chiều được xử lý và còn Buy 0,20. Kiểm tra tab Trade rồi kiểm tra History theo cùng mã để xác nhận.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/performing_deals\">MetaTrader 5 Help</a></li><li><a href=\"/vi/order-deal-va-position-tren-mt5-khac-nhau-the-nao\">Order, Deal và Position trên MT5 khác nhau thế nào?</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

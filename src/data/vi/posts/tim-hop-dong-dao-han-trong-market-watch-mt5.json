@@ -1,0 +1,62 @@
+{
+ "slug": "tim-hop-dong-dao-han-trong-market-watch-mt5",
+ "lang": "vi",
+ "url": "/vi/tim-hop-dong-dao-han-trong-market-watch-mt5",
+ "title": "Tìm hợp đồng đáo hạn trong Market Watch MT5",
+ "seoTitle": "Tìm hợp đồng đáo hạn trong Market Watch MT5",
+ "description": "Một mã theo tháng có thể biến mất khỏi Market Watch khi hết thời gian giao dịch. MT5 dùng mốc Last trade để phân loại hợp đồng hết hạn và có thể ẩn…",
+ "excerpt": "Một mã theo tháng có thể biến mất khỏi Market Watch khi hết thời gian giao dịch. MT5 dùng mốc Last trade để phân loại hợp đồng hết hạn và có thể ẩn chúng khỏi danh sách thường dùng. Lịch sử giá của hợp đồng cũ vẫn là dữ liệu của đúng mã đã ghi.",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức Cơ Bản",
+ "categories": [
+  "kien-thuc",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Kiến Thức Cơ Bản"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "basics",
+ "seriesOrder": 183,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Khi đối chiếu lệnh cũ, dùng đúng tên mã trong History. Ghi riêng mốc giao dịch cuối trên terminal và quy trình tất toán từ sàn nếu có. Việc một mã tiếp…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thông số cần đọc",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ với dữ liệu giả định",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "hien-ma-bi-an-trong-market-watch-mt4",
+  "doc-tung-muc-gia-trong-depth-of-market-cua-mt5",
+  "doc-bang-specification-cua-mot-ma-tren-mt5"
+ ],
+ "html": "<p>Một mã theo tháng có thể biến mất khỏi Market Watch khi hết thời gian giao dịch. MT5 dùng mốc Last trade để phân loại hợp đồng hết hạn và có thể ẩn chúng khỏi danh sách thường dùng. Lịch sử giá của hợp đồng cũ vẫn là dữ liệu của đúng mã đã ghi.</p>\n<h2 id=\"setup\">Thông số cần đọc</h2><p>Mở Symbols từ Market Watch và dùng Show expired contracts khi lựa chọn này có sẵn. Đọc tên đầy đủ, cột Expiration và mục Last trade trong Specification. Ghi mô tả để tránh nhầm hợp đồng tháng gần nhất với một mã liên tục hoặc một CFD theo dõi tài sản đó.</p>\n<h2 id=\"verify\">Cách đối chiếu</h2><p>Khi đối chiếu lệnh cũ, dùng đúng tên mã trong History. Ghi riêng mốc giao dịch cuối trên terminal và quy trình tất toán từ sàn nếu có. Việc một mã tiếp theo xuất hiện trong Market Watch không tự chứng minh vị thế của mã cũ đã được chuyển.</p>\n<h2 id=\"example\">Ví dụ với dữ liệu giả định</h2><p>Ví dụ ảnh demo tháng 6 và tháng 9 có hậu tố khác nhau. Nếu bảng báo cáo chỉ ghi tên gốc của tài sản, bổ sung tên đầy đủ trước khi nối giá và giao dịch giữa hai kỳ.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/market_watch\">MetaTrader 5 Help</a></li><li><a href=\"/vi/doc-bang-specification-cua-mot-ma-tren-mt5\">Đọc bảng Specification của một mã trên MT5</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

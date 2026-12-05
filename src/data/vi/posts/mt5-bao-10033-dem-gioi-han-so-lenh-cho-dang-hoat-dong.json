@@ -1,0 +1,62 @@
+{
+ "slug": "mt5-bao-10033-dem-gioi-han-so-lenh-cho-dang-hoat-dong",
+ "lang": "vi",
+ "url": "/vi/mt5-bao-10033-dem-gioi-han-so-lenh-cho-dang-hoat-dong",
+ "title": "MT5 báo 10033: đếm giới hạn số lệnh chờ đang hoạt động",
+ "seoTitle": "MT5 báo 10033: đếm giới hạn số lệnh chờ đang hoạt động",
+ "description": "Mã 10033 cho biết đã chạm giới hạn số lệnh chờ của máy chủ. Có thể gặp lỗi dù từng yêu cầu chỉ dùng một lượng lot nhỏ. Đếm lệnh đang hoạt động theo…",
+ "excerpt": "Mã 10033 cho biết đã chạm giới hạn số lệnh chờ của máy chủ. Có thể gặp lỗi dù từng yêu cầu chỉ dùng một lượng lot nhỏ. Đếm lệnh đang hoạt động theo đúng tài khoản, tách khỏi các deal hoàn tất và lịch sử lệnh đã hủy.",
+ "category": "huong-dan",
+ "categoryName": "Hướng Dẫn Sàn",
+ "categories": [
+  "huong-dan",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Hướng Dẫn Sàn"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "errors",
+ "seriesOrder": 231,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Với EA, ghi thời điểm đếm, tài khoản, số pending và retcode trước mỗi lần thử. Log này giúp phân biệt giới hạn số lệnh với giới hạn tổng khối lượng…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Xác định phạm vi lỗi",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách kiểm tra lại",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống chẩn đoán",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "mt4-bao-loi-147-khi-dat-thoi-han-cho-lenh-cho",
+  "mt5-bao-fifo-close-tim-vi-the-mo-truoc",
+  "mt5-khong-ket-noi-duoc-no-connection-invalid-account"
+ ],
+ "html": "<p>Mã 10033 cho biết đã chạm giới hạn số lệnh chờ của máy chủ. Có thể gặp lỗi dù từng yêu cầu chỉ dùng một lượng lot nhỏ. Đếm lệnh đang hoạt động theo đúng tài khoản, tách khỏi các deal hoàn tất và lịch sử lệnh đã hủy.</p>\n<h2 id=\"setup\">Xác định phạm vi lỗi</h2><p>Trong Trade, lập danh sách các ticket pending còn hiệu lực, kể cả những mã không xuất hiện trên chart đang mở. Kiểm tra các EA hoặc thiết bị có thể gửi đồng thời, rồi đối chiếu Account Info hoặc thông báo của sàn về hạn mức áp dụng.</p>\n<h2 id=\"verify\">Cách kiểm tra lại</h2><p>Với EA, ghi thời điểm đếm, tài khoản, số pending và retcode trước mỗi lần thử. Log này giúp phân biệt giới hạn số lệnh với giới hạn tổng khối lượng, hoặc việc một instance khác gửi lệnh trong khoảng giữa hai lần đo.</p>\n<h2 id=\"example\">Tình huống chẩn đoán</h2><p>Ví dụ một demo có 20 lệnh pending phân tán trên nhiều mã dù chart hiện tại chỉ có hai. Muốn giải thích mã 10033, cần dùng danh sách toàn tài khoản ở thời điểm xảy ra, không đếm vạch trên một chart.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.mql5.com/en/docs/constants/errorswarnings/enum_trade_return_codes\">Tài liệu chính thức MQL5</a></li><li><a href=\"/vi/mt5-khong-ket-noi-duoc-no-connection-invalid-account\">MT5 Không Kết Nối Được Với Sàn: Lỗi No Connection, Invalid Account Và 6 Bước Kiểm Tra</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

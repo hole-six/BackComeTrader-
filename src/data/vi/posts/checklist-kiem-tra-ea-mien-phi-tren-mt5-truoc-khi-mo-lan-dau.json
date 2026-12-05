@@ -1,0 +1,62 @@
+{
+ "slug": "checklist-kiem-tra-ea-mien-phi-tren-mt5-truoc-khi-mo-lan-dau",
+ "lang": "vi",
+ "url": "/vi/checklist-kiem-tra-ea-mien-phi-tren-mt5-truoc-khi-mo-lan-dau",
+ "title": "Checklist kiểm tra EA miễn phí trên MT5 trước khi mở lần đầu",
+ "seoTitle": "Checklist kiểm tra EA miễn phí trên MT5 trước khi mở lần đầu",
+ "description": "Từ miễn phí chỉ nói về giá tải, chưa nói EA dùng dữ liệu nào, cần quyền gì hay có tương thích tài khoản không. Trước khi thêm chương trình, lưu trang…",
+ "excerpt": "Từ miễn phí chỉ nói về giá tải, chưa nói EA dùng dữ liệu nào, cần quyền gì hay có tương thích tài khoản không. Trước khi thêm chương trình, lưu trang phát hành, tên nhà phát triển, phiên bản và loại file. Tách bộ cài xác minh được khỏi gói nhận qua nhóm chat hoặc liên kết đổi tên.",
+ "category": "huong-dan",
+ "categoryName": "Hướng Dẫn Sàn",
+ "categories": [
+  "huong-dan",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Hướng Dẫn Sàn"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "guides",
+ "seriesOrder": 204,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Lập bài thử không gửi lệnh bằng Tester hoặc chế độ quan sát nếu EA cung cấp. Sau đó thử demo có kịch bản cụ thể như mở lại chart và thoát terminal. Chỉ…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Chuẩn bị",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Thao tác và xác nhận",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thực hành",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "phan-biet-tai-khoan-mql5-va-tai-khoan-nhan-signal-mt5",
+  "doi-chieu-ma-nguon-va-ma-nhan-khi-sao-chep-signal-mt5",
+  "su-khac-nhau-giua-mt4-va-mt5"
+ ],
+ "html": "<p>Từ miễn phí chỉ nói về giá tải, chưa nói EA dùng dữ liệu nào, cần quyền gì hay có tương thích tài khoản không. Trước khi thêm chương trình, lưu trang phát hành, tên nhà phát triển, phiên bản và loại file. Tách bộ cài xác minh được khỏi gói nhận qua nhóm chat hoặc liên kết đổi tên.</p>\n<h2 id=\"setup\">Chuẩn bị</h2><p>Đọc hướng dẫn để biết mã, khung giờ, quyền truy cập thư viện, mục tiêu của EA và cách tắt. Bắt đầu từ demo riêng với Algo Trading tắt, xem Inputs và nhật ký khởi tạo rồi ghi mọi yêu cầu quyền mà bạn chưa hiểu.</p>\n<h2 id=\"verify\">Thao tác và xác nhận</h2><p>Lập bài thử không gửi lệnh bằng Tester hoặc chế độ quan sát nếu EA cung cấp. Sau đó thử demo có kịch bản cụ thể như mở lại chart và thoát terminal. Chỉ giữ EA khi bạn xác minh được thao tác trong phạm vi mình dự kiến.</p>\n<h2 id=\"example\">Tình huống thực hành</h2><p>Một file tên chuyên nghiệp nhưng không có changelog, hướng dẫn tắt và thông tin bản quyền cần được xem xét cùng nguồn gốc trước khi chạy. Tên hay đánh giá tốt chưa đủ để kiểm chứng quyền mà file thực sự yêu cầu.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/algotrading/trade_robots_indicators\">MetaTrader 5 Help</a></li><li><a href=\"/vi/app/bot-ea\">Nam Anh EA và điều kiện nhận miễn phí</a></li><li><a href=\"/vi/su-khac-nhau-giua-mt4-va-mt5\">Sự Khác Nhau Giữa MT4 Và MT5: Trader Nên Chọn Nền Tảng Nào?</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

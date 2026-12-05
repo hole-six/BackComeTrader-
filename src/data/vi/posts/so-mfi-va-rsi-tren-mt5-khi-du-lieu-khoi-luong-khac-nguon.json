@@ -1,0 +1,62 @@
+{
+ "slug": "so-mfi-va-rsi-tren-mt5-khi-du-lieu-khoi-luong-khac-nguon",
+ "lang": "vi",
+ "url": "/vi/so-mfi-va-rsi-tren-mt5-khi-du-lieu-khoi-luong-khac-nguon",
+ "title": "So MFI và RSI trên MT5 khi dữ liệu khối lượng khác nguồn",
+ "seoTitle": "So MFI và RSI trên MT5 khi dữ liệu khối lượng khác nguồn",
+ "description": "MFI dùng Typical Price và dữ liệu khối lượng, trong khi RSI đo tương quan giữa các phần giá tăng và giảm theo cách tính riêng. Hai chỉ báo cùng phạm vi…",
+ "excerpt": "MFI dùng Typical Price và dữ liệu khối lượng, trong khi RSI đo tương quan giữa các phần giá tăng và giảm theo cách tính riêng. Hai chỉ báo cùng phạm vi 0–100 nhưng có thể phản ứng khác nhau với một nến có nhiều cập nhật giá hoặc không có khối lượng khớp do nguồn cung cấp.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Phân Tích Kỹ Thuật"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "charts",
+ "seriesOrder": 286,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Nếu MFI trống khi dùng Real, kiểm xem mã có báo khối lượng giao dịch trước khi đổi sang Tick. Với ngoại hối có tick volume, diễn giải đó là số lần cập…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập trên biểu đồ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách đọc và kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống trên chart",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "cach-doc-atr-tren-mt5-theo-gia-point-va-pip",
+  "so-bollinger-bands-va-envelopes-tren-cung-bieu-do-mt5",
+  "cach-doc-ohlc-va-chi-bao-bang-data-window-mt5"
+ ],
+ "html": "<p>MFI dùng Typical Price và dữ liệu khối lượng, trong khi RSI đo tương quan giữa các phần giá tăng và giảm theo cách tính riêng. Hai chỉ báo cùng phạm vi 0–100 nhưng có thể phản ứng khác nhau với một nến có nhiều cập nhật giá hoặc không có khối lượng khớp do nguồn cung cấp.</p>\n<h2 id=\"setup\">Thiết lập trên biểu đồ</h2><p>Mở cùng symbol và timeframe, gắn MFI và RSI cùng chu kỳ để dễ chọn mốc so. Ghi loại khối lượng khi cài MFI, rồi lấy High, Low, Close và Tick Volume hoặc Real Volume của một vài nến đã đóng. Giữ riêng thông tin máy chủ nếu so dữ liệu ở hai nơi.</p>\n<h2 id=\"verify\">Cách đọc và kiểm tra</h2><p>Nếu MFI trống khi dùng Real, kiểm xem mã có báo khối lượng giao dịch trước khi đổi sang Tick. Với ngoại hối có tick volume, diễn giải đó là số lần cập nhật theo nguồn. Sau khi đổi đầu vào, lưu kết quả thành một mẫu mới thay vì gộp chung với bản Real.</p>\n<h2 id=\"example\">Tình huống trên chart</h2><p>Cùng nến RSI 58 và MFI 72 có thể phản ánh hai công thức và dữ liệu khác. Dùng nhật ký đầu vào để hiểu chênh lệch trước khi so ngưỡng.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/indicators/volume_indicators/mfi\">MetaTrader 5 Help</a></li><li><a href=\"/vi/chi-bao\">Thư viện chỉ báo BackComTrader</a></li><li><a href=\"/vi/cach-doc-ohlc-va-chi-bao-bang-data-window-mt5\">Cách đọc OHLC và chỉ báo bằng Data Window MT5</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

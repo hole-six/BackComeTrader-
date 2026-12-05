@@ -1,0 +1,62 @@
+{
+ "slug": "go-tai-khoan-cu-khoi-navigator-mt5-tren-may-ca-nhan",
+ "lang": "vi",
+ "url": "/vi/go-tai-khoan-cu-khoi-navigator-mt5-tren-may-ca-nhan",
+ "title": "Gỡ tài khoản cũ khỏi Navigator MT5 trên máy cá nhân",
+ "seoTitle": "Gỡ tài khoản cũ khỏi Navigator MT5 trên máy cá nhân",
+ "description": "Danh sách Accounts trong Navigator quản lý các thông tin tài khoản nhìn thấy từ bản cài hiện tại. Khi dọn thiết bị, phân biệt việc xóa một mục đăng…",
+ "excerpt": "Danh sách Accounts trong Navigator quản lý các thông tin tài khoản nhìn thấy từ bản cài hiện tại. Khi dọn thiết bị, phân biệt việc xóa một mục đăng nhập khỏi terminal và việc yêu cầu sàn đóng tài khoản giao dịch.",
+ "category": "huong-dan",
+ "categoryName": "Hướng Dẫn Sàn",
+ "categories": [
+  "huong-dan",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Hướng Dẫn Sàn"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "guides",
+ "seriesOrder": 211,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Kiểm tra mục đã biến mất khỏi Navigator và thử mở một bản cài khác nếu thiết bị có nhiều terminal. Việc dọn một mục cục bộ không thay cho đổi mật khẩu…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Chuẩn bị",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Thao tác và xác nhận",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thực hành",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "phan-biet-tai-khoan-mql5-va-tai-khoan-nhan-signal-mt5",
+  "nhan-biet-tai-khoan-mt5-dung-netting-hay-hedging",
+  "su-khac-nhau-giua-mt4-va-mt5"
+ ],
+ "html": "<p>Danh sách Accounts trong Navigator quản lý các thông tin tài khoản nhìn thấy từ bản cài hiện tại. Khi dọn thiết bị, phân biệt việc xóa một mục đăng nhập khỏi terminal và việc yêu cầu sàn đóng tài khoản giao dịch.</p>\n<h2 id=\"setup\">Chuẩn bị</h2><p>Mở Navigator và kiểm tra chính xác login, máy chủ cùng tài khoản đang kết nối. Trước khi gỡ mục trong môi trường demo, xem những chart hoặc EA nào gắn với tài khoản đó và ghi trạng thái nếu cần truy lại. Sau đó dùng lệnh xóa tài khoản trong menu của đúng dòng nếu phiên bản hỗ trợ.</p>\n<h2 id=\"verify\">Thao tác và xác nhận</h2><p>Kiểm tra mục đã biến mất khỏi Navigator và thử mở một bản cài khác nếu thiết bị có nhiều terminal. Việc dọn một mục cục bộ không thay cho đổi mật khẩu hoặc xác minh quyền truy cập phía broker khi máy đã được giao cho người khác.</p>\n<h2 id=\"example\">Tình huống thực hành</h2><p>Ví dụ gỡ mục demo A khỏi terminal làm A không còn trong danh sách đó, nhưng số tài khoản có thể vẫn vào được trên điện thoại. Đối chiếu ở thiết bị được phép trước khi kết luận về trạng thái phía sàn.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/start_advanced/account_manage\">MetaTrader 5 Help</a></li><li><a href=\"/vi/su-khac-nhau-giua-mt4-va-mt5\">Sự Khác Nhau Giữa MT4 Và MT5: Trader Nên Chọn Nền Tảng Nào?</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

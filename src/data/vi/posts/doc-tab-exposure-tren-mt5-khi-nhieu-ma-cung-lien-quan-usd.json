@@ -1,0 +1,62 @@
+{
+ "slug": "doc-tab-exposure-tren-mt5-khi-nhieu-ma-cung-lien-quan-usd",
+ "lang": "vi",
+ "url": "/vi/doc-tab-exposure-tren-mt5-khi-nhieu-ma-cung-lien-quan-usd",
+ "title": "Đọc tab Exposure trên MT5 khi nhiều mã cùng liên quan USD",
+ "seoTitle": "Đọc tab Exposure trên MT5 khi nhiều mã cùng liên quan USD",
+ "description": "Tab Exposure trong Toolbox tóm tắt tài sản liên quan đến các vị thế đang mở. Cách trình bày phụ thuộc mô hình quản lý rủi ro của tài khoản. Tab này…",
+ "excerpt": "Tab Exposure trong Toolbox tóm tắt tài sản liên quan đến các vị thế đang mở. Cách trình bày phụ thuộc mô hình quản lý rủi ro của tài khoản. Tab này giúp xem nhiều mã cùng liên quan một đồng tiền mà bảng Trade đang liệt kê thành từng dòng riêng.",
+ "category": "quan-ly-von",
+ "categoryName": "Quản Lý Vốn & Tâm Lý",
+ "categories": [
+  "quan-ly-von",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Quản Lý Vốn & Tâm Lý"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "reports",
+ "seriesOrder": 199,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Dùng một timestamp cho cả hai ảnh. Nếu vị thế giảm sau khi một deal khớp, chụp lại cả hai tab rồi so thay đổi. Bảng tóm tắt này giúp nhận diện phân bổ…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Cột dữ liệu cần giữ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Đối chiếu kết quả",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ trong báo cáo",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "doc-growth-va-balance-cua-mot-signal-mt5-khi-co-nap-rut",
+  "do-do-lech-khop-khi-sao-chep-signal-giua-hai-tai-khoan-mt5",
+  "xuat-trading-report-mt5-va-doi-chieu-tong-lai-lo"
+ ],
+ "html": "<p>Tab Exposure trong Toolbox tóm tắt tài sản liên quan đến các vị thế đang mở. Cách trình bày phụ thuộc mô hình quản lý rủi ro của tài khoản. Tab này giúp xem nhiều mã cùng liên quan một đồng tiền mà bảng Trade đang liệt kê thành từng dòng riêng.</p>\n<h2 id=\"setup\">Cột dữ liệu cần giữ</h2><p>Ở demo, mở Trade và Exposure cạnh nhau. Ghi symbol, phía và quy cách hợp đồng của từng vị thế, sau đó xác định tài sản hoặc đồng tiền cơ sở và phần đối ứng. Đối chiếu đơn vị và số tiền quy đổi ở cột Exposure trước khi cộng giá trị.</p>\n<h2 id=\"verify\">Đối chiếu kết quả</h2><p>Dùng một timestamp cho cả hai ảnh. Nếu vị thế giảm sau khi một deal khớp, chụp lại cả hai tab rồi so thay đổi. Bảng tóm tắt này giúp nhận diện phân bổ theo dữ liệu tài khoản; nó không dự báo mức lỗ tối đa khi các mã đồng thời biến động.</p>\n<h2 id=\"example\">Ví dụ trong báo cáo</h2><p>Trong ví dụ demo, Buy EURUSD và Buy GBPUSD đều mua đồng cơ sở và bán USD. Dù tên mã khác nhau, hãy kiểm tra phần USD ở bản tổng hợp thay vì đánh giá độ phân tán chỉ bằng số mã.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/performing_deals\">MetaTrader 5 Help</a></li><li><a href=\"/vi/xuat-trading-report-mt5-va-doi-chieu-tong-lai-lo\">Xuất Trading Report MT5 và đối chiếu tổng lãi lỗ</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

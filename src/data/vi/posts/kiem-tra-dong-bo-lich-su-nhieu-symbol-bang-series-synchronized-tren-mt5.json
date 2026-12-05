@@ -1,0 +1,62 @@
+{
+ "slug": "kiem-tra-dong-bo-lich-su-nhieu-symbol-bang-series-synchronized-tren-mt5",
+ "lang": "vi",
+ "url": "/vi/kiem-tra-dong-bo-lich-su-nhieu-symbol-bang-series-synchronized-tren-mt5",
+ "title": "Kiểm tra đồng bộ lịch sử nhiều symbol bằng SERIES_SYNCHRONIZED trên MT5",
+ "seoTitle": "Kiểm tra đồng bộ lịch sử nhiều symbol bằng SERIES_SYNCHRONIZED trên MT5",
+ "description": "EA đa mã có thể nhận sự kiện từ chart EURUSD trong lúc lịch sử GBPUSD hoặc XAUUSD chưa sẵn sàng. SERIES_SYNCHRONIZED là một tín hiệu để kiểm tra trạng…",
+ "excerpt": "EA đa mã có thể nhận sự kiện từ chart EURUSD trong lúc lịch sử GBPUSD hoặc XAUUSD chưa sẵn sàng. SERIES_SYNCHRONIZED là một tín hiệu để kiểm tra trạng thái chuỗi thời gian của từng cặp symbol và timeframe. Vẫn phải kiểm tra số bản ghi thực sự đọc được và kiểm tra mốc cập nhật.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "tools",
+ "seriesOrder": 268,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Khi đồng bộ xong, lấy mốc nến cuối của từng chuỗi. Nếu một symbol đã qua nến mới và symbol còn lại chưa, chọn một mốc đã đóng chung hoặc chờ theo quy…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách kiểm chứng",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thử nghiệm",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "xu-ly-prev-calculated-bang-0-khi-lich-su-mt5-duoc-dong-bo-lai",
+  "ontick-trong-mql5-co-chay-mot-lan-cho-moi-tick-khong",
+  "tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai"
+ ],
+ "html": "<p>EA đa mã có thể nhận sự kiện từ chart EURUSD trong lúc lịch sử GBPUSD hoặc XAUUSD chưa sẵn sàng. SERIES_SYNCHRONIZED là một tín hiệu để kiểm tra trạng thái chuỗi thời gian của từng cặp symbol và timeframe. Vẫn phải kiểm tra số bản ghi thực sự đọc được và kiểm tra mốc cập nhật.</p>\n<h2 id=\"setup\">Thiết lập</h2><p>Xây điều kiện khởi tạo có trạng thái cho từng mã. Mã nào thiếu dữ liệu thì ghi đang chờ và bỏ phép tính phụ thuộc nó. Không đưa số 0 thay cho nến chưa có, vì kết quả tính trung bình có thể vẫn chạy nhưng sai hoàn toàn.</p>\n<h2 id=\"verify\">Cách kiểm chứng</h2><p>Khi đồng bộ xong, lấy mốc nến cuối của từng chuỗi. Nếu một symbol đã qua nến mới và symbol còn lại chưa, chọn một mốc đã đóng chung hoặc chờ theo quy tắc công bố. Tránh ràng buộc đơn giản theo index 1 ở hai chuỗi không cùng giờ.</p>\n<h2 id=\"example\">Tình huống thử nghiệm</h2><p>Ví dụ EURUSD H1 có nến đến 10:00 nhưng symbol thứ hai mới đến 09:00. Kiểm tra mốc chung trước khi ghi kết quả tương quan; sự chênh lệch lịch sử không phải tín hiệu giá.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.mql5.com/en/docs/series/seriesinfointeger\">Tài liệu chính thức MQL5</a></li><li><a href=\"/vi/tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai\">Tìm đúng Data Folder của MT5 khi máy có nhiều bản cài</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

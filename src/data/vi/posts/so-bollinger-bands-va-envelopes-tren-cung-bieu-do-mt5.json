@@ -1,0 +1,62 @@
+{
+ "slug": "so-bollinger-bands-va-envelopes-tren-cung-bieu-do-mt5",
+ "lang": "vi",
+ "url": "/vi/so-bollinger-bands-va-envelopes-tren-cung-bieu-do-mt5",
+ "title": "So Bollinger Bands và Envelopes trên cùng biểu đồ MT5",
+ "seoTitle": "So Bollinger Bands và Envelopes trên cùng biểu đồ MT5",
+ "description": "Hai bộ dải có thể trông giống nhau khi nhìn ảnh, nhưng chiều rộng được tính khác nhau. Bollinger Bands dùng độ lệch chuẩn của cửa sổ quan sát.…",
+ "excerpt": "Hai bộ dải có thể trông giống nhau khi nhìn ảnh, nhưng chiều rộng được tính khác nhau. Bollinger Bands dùng độ lệch chuẩn của cửa sổ quan sát. Envelopes dịch đường trung bình lên và xuống một tỷ lệ phần trăm. Hãy đối chiếu hai cách đo trên cùng một mã và cửa sổ giá.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Phân Tích Kỹ Thuật"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "charts",
+ "seriesOrder": 106,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Chọn một nến đóng trong đoạn giá hẹp và một nến đóng sau đoạn biến động. Lấy cận trên, cận dưới và tâm từ Data Window, rồi tính chiều rộng và tỷ lệ…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập trên biểu đồ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách đọc và kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống trên chart",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "cach-doc-atr-tren-mt5-theo-gia-point-va-pip",
+  "cach-dat-duong-trung-binh-len-rsi-trong-cua-so-phu-mt4",
+  "cach-doc-ohlc-va-chi-bao-bang-data-window-mt5"
+ ],
+ "html": "<p>Hai bộ dải có thể trông giống nhau khi nhìn ảnh, nhưng chiều rộng được tính khác nhau. Bollinger Bands dùng độ lệch chuẩn của cửa sổ quan sát. Envelopes dịch đường trung bình lên và xuống một tỷ lệ phần trăm. Hãy đối chiếu hai cách đo trên cùng một mã và cửa sổ giá.</p>\n<h2 id=\"setup\">Thiết lập trên biểu đồ</h2><p>Thêm cả hai chỉ báo trên một chart. Chọn cùng chu kỳ, giá Close, shift bằng 0 và phương pháp Simple ở Envelopes để so trên nền tương thích. Đặt màu rõ cho từng bộ. Ghi riêng Deviations của Bollinger và độ lệch phần trăm của Envelopes, vì hai ô này không cùng đơn vị.</p>\n<h2 id=\"verify\">Cách đọc và kiểm tra</h2><p>Chọn một nến đóng trong đoạn giá hẹp và một nến đóng sau đoạn biến động. Lấy cận trên, cận dưới và tâm từ Data Window, rồi tính chiều rộng và tỷ lệ chiều rộng trên tâm. Giữ tâm cùng đơn vị giá để so được giữa hai mốc.</p>\n<h2 id=\"example\">Tình huống trên chart</h2><p>Nếu tâm Envelopes là 100 và khoảng lệch mỗi bên 1%, chiều rộng là 2. Tâm tăng lên 110 thì chiều rộng là 2,2 dù tỷ lệ vẫn cố định. Tách thay đổi do giá nền khỏi thay đổi do độ phân tán.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/indicators/trend_indicators/bb\">MetaTrader 5 Help</a></li><li><a href=\"/vi/chi-bao\">Thư viện chỉ báo BackComTrader</a></li><li><a href=\"/vi/cach-doc-ohlc-va-chi-bao-bang-data-window-mt5\">Cách đọc OHLC và chỉ báo bằng Data Window MT5</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

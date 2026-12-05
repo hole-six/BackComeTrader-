@@ -1,0 +1,62 @@
+{
+ "slug": "ra-pham-vi-huy-lenh-cho-theo-nhom-trong-mt5",
+ "lang": "vi",
+ "url": "/vi/ra-pham-vi-huy-lenh-cho-theo-nhom-trong-mt5",
+ "title": "Rà phạm vi hủy lệnh chờ theo nhóm trong MT5",
+ "seoTitle": "Rà phạm vi hủy lệnh chờ theo nhóm trong MT5",
+ "description": "Group operations trên MT5 có thể hủy lệnh chờ theo loại, theo mã hoặc toàn bộ, tùy mục người dùng chọn. Khi huấn luyện trên demo, việc ghi trước nhóm…",
+ "excerpt": "Group operations trên MT5 có thể hủy lệnh chờ theo loại, theo mã hoặc toàn bộ, tùy mục người dùng chọn. Khi huấn luyện trên demo, việc ghi trước nhóm ticket giúp xác nhận kết quả và hạn chế nhầm với thao tác đóng vị thế.",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức Cơ Bản",
+ "categories": [
+  "kien-thuc",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Kiến Thức Cơ Bản"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "orders",
+ "seriesOrder": 247,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Sau thao tác demo, kiểm lại Orders trong History và các dòng còn hoạt động. Nếu một lệnh vừa kích hoạt, tra deal của nó và ghi riêng. Kiểm tra vị thế…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Dữ liệu trước thao tác",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Kiểm tra phản hồi",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống trên demo",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "huy-lenh-cho-mt4-va-xac-nhan-dung-ticket",
+  "lenh-cho-mt5-bien-mat-sau-gap-doc-history-de-biet-da-khop-hay-huy",
+  "order-deal-va-position-tren-mt5-khac-nhau-the-nao"
+ ],
+ "html": "<p>Group operations trên MT5 có thể hủy lệnh chờ theo loại, theo mã hoặc toàn bộ, tùy mục người dùng chọn. Khi huấn luyện trên demo, việc ghi trước nhóm ticket giúp xác nhận kết quả và hạn chế nhầm với thao tác đóng vị thế.</p>\n<h2 id=\"setup\">Dữ liệu trước thao tác</h2><p>Tại Toolbox → Trade, chia danh sách pending theo tên mã đầy đủ và loại Limit, Stop hoặc Stop Limit. Đọc menu của dòng được chọn, vì lựa chọn theo mã xuất hiện theo ngữ cảnh. Tài liệu MT5 mô tả nhóm lệnh hủy nhanh cần bật One Click Trading.</p>\n<h2 id=\"verify\">Kiểm tra phản hồi</h2><p>Sau thao tác demo, kiểm lại Orders trong History và các dòng còn hoạt động. Nếu một lệnh vừa kích hoạt, tra deal của nó và ghi riêng. Kiểm tra vị thế vẫn mở để chắc rằng báo cáo không trộn hủy lệnh chưa khớp với đóng giao dịch.</p>\n<h2 id=\"example\">Tình huống trên demo</h2><p>Ví dụ demo có Buy Limit EURUSD, Sell Stop EURUSD và Buy Limit GBPUSD. Một thao tác chỉ hủy Buy Limit của EURUSD phải được đối chiếu theo cả loại và symbol, không chỉ tổng số dòng còn lại.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/performing_deals\">MetaTrader 5 Help</a></li><li><a href=\"/vi/order-deal-va-position-tren-mt5-khac-nhau-the-nao\">Order, Deal và Position trên MT5 khác nhau thế nào?</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

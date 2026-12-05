@@ -1,0 +1,62 @@
+{
+ "slug": "doc-so-profit-trong-mt5-theo-tien-hay-theo-point",
+ "lang": "vi",
+ "url": "/vi/doc-so-profit-trong-mt5-theo-tien-hay-theo-point",
+ "title": "Đọc số Profit trong MT5 theo tiền hay theo point?",
+ "seoTitle": "Đọc số Profit trong MT5 theo tiền hay theo point?",
+ "description": "Trước khi đưa dữ liệu Profit từ tab Trade vào nhật ký, xác định đơn vị đang hiển thị. Khoảng dịch chuyển tính theo point, kết quả bằng tiền tài khoản…",
+ "excerpt": "Trước khi đưa dữ liệu Profit từ tab Trade vào nhật ký, xác định đơn vị đang hiển thị. Khoảng dịch chuyển tính theo point, kết quả bằng tiền tài khoản và tiền lãi lỗ thực nhận sau khi đóng là những đại lượng cần đọc riêng.",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức Cơ Bản",
+ "categories": [
+  "kien-thuc",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Kiến Thức Cơ Bản"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "basics",
+ "seriesOrder": 271,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Sau khi đóng vị thế demo, dùng History để xác minh giá khớp và các trường phí, swap nếu xuất hiện. Không chép số nổi đang chạy thành số tiền đã hạch…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thông số cần đọc",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ với dữ liệu giả định",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "cach-doc-atr-tren-mt5-theo-gia-point-va-pip",
+  "doc-duong-growth-mt5-khi-co-nap-va-rut-tien",
+  "doc-bang-specification-cua-mot-ma-tren-mt5"
+ ],
+ "html": "<p>Trước khi đưa dữ liệu Profit từ tab Trade vào nhật ký, xác định đơn vị đang hiển thị. Khoảng dịch chuyển tính theo point, kết quả bằng tiền tài khoản và tiền lãi lỗ thực nhận sau khi đóng là những đại lượng cần đọc riêng.</p>\n<h2 id=\"setup\">Thông số cần đọc</h2><p>Trong terminal đang dùng, xem tùy chọn hiển thị lợi nhuận và kiểm tra tiền tệ tài khoản. Đọc giá mở, giá hiện tại, phía vị thế, volume cùng thời điểm. Nếu cần quy đổi khoảng cách sang point, lấy đúng kích thước point của mã.</p>\n<h2 id=\"verify\">Cách đối chiếu</h2><p>Sau khi đóng vị thế demo, dùng History để xác minh giá khớp và các trường phí, swap nếu xuất hiện. Không chép số nổi đang chạy thành số tiền đã hạch toán. Khi xuất bảng, ghi cột đơn vị và nguồn thay vì đặt tên chung là P/L.</p>\n<h2 id=\"example\">Ví dụ với dữ liệu giả định</h2><p>Ví dụ một chênh lệch 20 point trên symbol giả định cho biết độ dịch giá theo quy cách mã. Chưa thể biết số tiền nếu thiếu khối lượng và cách định giá hợp đồng. Ghi chúng thành hai trường thay vì cộng chung.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/performing_deals\">MetaTrader 5 Help</a></li><li><a href=\"/vi/doc-bang-specification-cua-mot-ma-tren-mt5\">Đọc bảng Specification của một mã trên MT5</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

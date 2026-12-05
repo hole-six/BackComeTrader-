@@ -1,0 +1,62 @@
+{
+ "slug": "nhap-de-khoang-lich-su-custom-symbol-mt5-ma-giu-ban-goc",
+ "lang": "vi",
+ "url": "/vi/nhap-de-khoang-lich-su-custom-symbol-mt5-ma-giu-ban-goc",
+ "title": "Nhập đè khoảng lịch sử Custom Symbol MT5 mà giữ bản gốc",
+ "seoTitle": "Nhập đè khoảng lịch sử Custom Symbol MT5 mà giữ bản gốc",
+ "description": "Xuất dữ liệu đang có cho symbol nghiên cứu và ghi hai mốc đầu cuối của bản xuất. Tạo một bản sao symbol để thử trước khi thay vào chuỗi dùng cho backtest.",
+ "excerpt": "Xuất dữ liệu đang có cho symbol nghiên cứu và ghi hai mốc đầu cuối của bản xuất. Tạo một bản sao symbol để thử trước khi thay vào chuỗi dùng cho backtest.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "testing",
+ "seriesOrder": 141,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Đối chiếu ba vùng: ngay trước điểm bắt đầu, bên trong khoảng ghi đè, và ngay sau điểm kết thúc. Lưu lại tên file, phiên bản và múi giờ để sau này có…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Chuẩn bị lượt thử",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Đọc kết quả",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ kiểm thử",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "chuan-bi-csv-nen-m1-de-nhap-custom-symbol-mt5",
+  "vi-sao-icustom-tai-duoc-tren-chart-mt5-nhung-thieu-chi-bao-trong-tester",
+  "backtest-la-gi-backtest-ea-mt5"
+ ],
+ "html": "<p>Xuất dữ liệu đang có cho symbol nghiên cứu và ghi hai mốc đầu cuối của bản xuất. Tạo một bản sao symbol để thử trước khi thay vào chuỗi dùng cho backtest.</p>\n<h2 id=\"setup\">Chuẩn bị lượt thử</h2><p>Đọc thời điểm dòng đầu và cuối của file mới. Khi nhập lại, MT5 có thể thay thế cả khoảng thời gian của file chứ không chỉ các timestamp có trùng. Rà số bản ghi và khoảng trống trong cửa sổ đó.</p>\n<h2 id=\"verify\">Đọc kết quả</h2><p>Đối chiếu ba vùng: ngay trước điểm bắt đầu, bên trong khoảng ghi đè, và ngay sau điểm kết thúc. Lưu lại tên file, phiên bản và múi giờ để sau này có thể tái lập lượt test.</p>\n<h2 id=\"example\">Ví dụ kiểm thử</h2><p>File mới chứa từ 10:00 đến 12:00 nhưng thiếu một số phút có thể thay cả phần cũ nằm giữa hai mốc. Thử trên bản sao rồi so count và OHLC trước khi chọn bộ dữ liệu để test.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading_advanced/custom_instruments\">MetaTrader 5 Help</a></li><li><a href=\"/vi/backtest-la-gi-backtest-ea-mt5\">Backtest Là Gì? Cách Backtest Chiến Lược Và EA Trên MT5 Strategy Tester</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

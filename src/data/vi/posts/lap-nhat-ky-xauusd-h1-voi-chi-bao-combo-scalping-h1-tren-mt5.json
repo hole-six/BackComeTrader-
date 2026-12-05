@@ -1,0 +1,62 @@
+{
+ "slug": "lap-nhat-ky-xauusd-h1-voi-chi-bao-combo-scalping-h1-tren-mt5",
+ "lang": "vi",
+ "url": "/vi/lap-nhat-ky-xauusd-h1-voi-chi-bao-combo-scalping-h1-tren-mt5",
+ "title": "Lập nhật ký XAUUSD H1 với chỉ báo COMBO Scalping H1 trên MT5",
+ "seoTitle": "Lập nhật ký XAUUSD H1 với chỉ báo COMBO Scalping H1 trên MT5",
+ "description": "COMBO Scalping H1 trong thư viện BackComTrader trình bày xu hướng, hỗ trợ và kháng cự cho chart vàng H1. Để so đầu ra theo thời gian, cần lưu trạng…",
+ "excerpt": "COMBO Scalping H1 trong thư viện BackComTrader trình bày xu hướng, hỗ trợ và kháng cự cho chart vàng H1. Để so đầu ra theo thời gian, cần lưu trạng thái đã nhìn thấy trên một nến đóng, cùng phiên bản và nguồn giá của chỉ báo.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Phân Tích Kỹ Thuật"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "charts",
+ "seriesOrder": 242,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Lấy thêm một mẫu sau vài nến và so với dải thời gian gốc. Khi chuyển sang khung thấp, dùng nó để quan sát dữ liệu giá trong từng nến H1, còn bản ghi…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập trên biểu đồ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách đọc và kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống trên chart",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "cach-doc-atr-tren-mt5-theo-gia-point-va-pip",
+  "so-bollinger-bands-va-envelopes-tren-cung-bieu-do-mt5",
+  "cach-doc-ohlc-va-chi-bao-bang-data-window-mt5"
+ ],
+ "html": "<p>COMBO Scalping H1 trong thư viện BackComTrader trình bày xu hướng, hỗ trợ và kháng cự cho chart vàng H1. Để so đầu ra theo thời gian, cần lưu trạng thái đã nhìn thấy trên một nến đóng, cùng phiên bản và nguồn giá của chỉ báo.</p>\n<h2 id=\"setup\">Thiết lập trên biểu đồ</h2><p>Mở đúng mã XAUUSD của máy chủ trên khung H1. Gắn phiên bản MT5 được phát hành rồi ghi ba cột riêng cho trạng thái xu hướng, hỗ trợ và kháng cự đang thấy. Lưu giờ mở nến H1 và ảnh tại thời điểm ghi. Nếu một trường không hiện trên chart, để trống thay vì đoán giá trị.</p>\n<h2 id=\"verify\">Cách đọc và kiểm tra</h2><p>Lấy thêm một mẫu sau vài nến và so với dải thời gian gốc. Khi chuyển sang khung thấp, dùng nó để quan sát dữ liệu giá trong từng nến H1, còn bản ghi đầu ra chỉ báo vẫn gắn với chart H1. Không suy luận cách tính các mức từ màu ảnh nếu tác giả chưa mô tả.</p>\n<h2 id=\"example\">Tình huống trên chart</h2><p>Ví dụ nhật ký có dòng 13:00 giờ máy chủ, XAUUSD.a, H1, phiên bản đã đọc và giá hai vùng. Người kiểm tra có thể mở lại cùng mã và mốc để đối chiếu.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://backcomtrader.vn/vi/chi-bao#combo-scalping-h1-xauusd\">Tài liệu BackComTrader</a></li><li><a href=\"/vi/cach-doc-ohlc-va-chi-bao-bang-data-window-mt5\">Cách đọc OHLC và chỉ báo bằng Data Window MT5</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

@@ -1,0 +1,63 @@
+{
+ "slug": "chon-cong-cu-mien-phi-de-hoc-mt4-mt5-chi-bao-va-ea",
+ "lang": "vi",
+ "url": "/vi/chon-cong-cu-mien-phi-de-hoc-mt4-mt5-chi-bao-va-ea",
+ "title": "Chọn công cụ miễn phí để học MT4, MT5, chỉ báo và EA",
+ "seoTitle": "Chọn công cụ miễn phí để học MT4, MT5, chỉ báo và EA",
+ "description": "Nếu cần tập đọc giá, bắt đầu bằng mục Biểu đồ giao dịch hoặc chart trên tài khoản demo. Nếu muốn luyện đo kích thước vị thế, chọn công cụ tính khối…",
+ "excerpt": "Nếu cần tập đọc giá, bắt đầu bằng mục Biểu đồ giao dịch hoặc chart trên tài khoản demo. Nếu muốn luyện đo kích thước vị thế, chọn công cụ tính khối lượng và lấy thông số hợp đồng từ MT4/MT5.",
+ "category": "huong-dan",
+ "categoryName": "Hướng Dẫn Sàn",
+ "categories": [
+  "huong-dan",
+  "forex"
+ ],
+ "tags": [
+  "MT4",
+  "MT5",
+  "MetaTrader",
+  "Hướng Dẫn Sàn"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "guides",
+ "seriesOrder": 229,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Trên BackComTrader, mục thư viện cho xem giới thiệu công khai, tệp chỉ báo tải qua tài khoản. Trang Nam Anh EA ghi điều kiện áp dụng cho đối tác, còn…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Chuẩn bị",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Thao tác và xác nhận",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thực hành",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "chi-bao-mien-phi-tren-mt5-market-va-mql5-code-base-khac-gi",
+  "cach-chon-bo-cai-mt4-hoac-mt5-mien-phi-dung-tai-khoan",
+  "su-khac-nhau-giua-mt4-va-mt5"
+ ],
+ "html": "<p>Nếu cần tập đọc giá, bắt đầu bằng mục Biểu đồ giao dịch hoặc chart trên tài khoản demo. Nếu muốn luyện đo kích thước vị thế, chọn công cụ tính khối lượng và lấy thông số hợp đồng từ MT4/MT5.</p>\n<h2 id=\"setup\">Chuẩn bị</h2><p>Khi muốn thêm chỉ báo, mở thư viện chỉ báo, kiểm tra tên phiên bản và đọc bước cài trước khi tải. Muốn thử tự động hóa, xem yêu cầu của EA và dùng Strategy Tester hoặc demo với dữ liệu phù hợp.</p>\n<h2 id=\"verify\">Thao tác và xác nhận</h2><p>Trên BackComTrader, mục thư viện cho xem giới thiệu công khai, tệp chỉ báo tải qua tài khoản. Trang Nam Anh EA ghi điều kiện áp dụng cho đối tác, còn chart có luồng đăng nhập riêng.</p>\n<h2 id=\"example\">Tình huống thực hành</h2><p>Ví dụ người mới muốn hiểu RSI có thể dùng chỉ báo tích hợp trên chart demo và đọc Data Window. Chưa cần tải tệp EA hoặc mở một lệnh thật để hoàn thành bài thực hành.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help\">MetaTrader 5 Help</a></li><li><a href=\"/vi/su-khac-nhau-giua-mt4-va-mt5\">Sự Khác Nhau Giữa MT4 Và MT5: Trader Nên Chọn Nền Tảng Nào?</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

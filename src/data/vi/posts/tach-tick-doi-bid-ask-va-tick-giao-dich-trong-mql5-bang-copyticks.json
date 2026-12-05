@@ -1,0 +1,62 @@
+{
+ "slug": "tach-tick-doi-bid-ask-va-tick-giao-dich-trong-mql5-bang-copyticks",
+ "lang": "vi",
+ "url": "/vi/tach-tick-doi-bid-ask-va-tick-giao-dich-trong-mql5-bang-copyticks",
+ "title": "Tách tick đổi Bid/Ask và tick giao dịch trong MQL5 bằng CopyTicks",
+ "seoTitle": "Tách tick đổi Bid/Ask và tick giao dịch trong MQL5 bằng CopyTicks",
+ "description": "Một dòng MqlTick có thể chứa cả Bid, Ask, Last và volume, kể cả khi bản ghi mới chỉ cập nhật một phần. Để thống kê đúng loại sự kiện, dùng lựa chọn…",
+ "excerpt": "Một dòng MqlTick có thể chứa cả Bid, Ask, Last và volume, kể cả khi bản ghi mới chỉ cập nhật một phần. Để thống kê đúng loại sự kiện, dùng lựa chọn CopyTicks phù hợp hoặc đọc flags. Việc thấy Last ở mọi dòng không có nghĩa mỗi dòng có một giao dịch mới.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "tools",
+ "seriesOrder": 276,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Mọi nguồn không cung cấp Last và volume theo cùng cách. Đọc dữ liệu sẵn có và kiểm tra kiểu mã trước khi lập biểu đồ phân biệt báo giá với giao dịch.…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách kiểm chứng",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thử nghiệm",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "doi-chieu-giao-dich-dao-chieu-vi-the-tren-mt5",
+  "ontick-trong-mql5-co-chay-mot-lan-cho-moi-tick-khong",
+  "tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai"
+ ],
+ "html": "<p>Một dòng MqlTick có thể chứa cả Bid, Ask, Last và volume, kể cả khi bản ghi mới chỉ cập nhật một phần. Để thống kê đúng loại sự kiện, dùng lựa chọn CopyTicks phù hợp hoặc đọc flags. Việc thấy Last ở mọi dòng không có nghĩa mỗi dòng có một giao dịch mới.</p>\n<h2 id=\"setup\">Thiết lập</h2><p>Chọn COPY_TICKS_INFO cho các thay đổi giá báo hoặc COPY_TICKS_TRADE cho thay đổi theo dữ liệu giao dịch, khi nguồn có dữ liệu này. Khi dùng COPY_TICKS_ALL, dùng cờ của từng phần tử để biết trường nào đã đổi. Giữ thời gian và symbol cho từng thống kê.</p>\n<h2 id=\"verify\">Cách kiểm chứng</h2><p>Mọi nguồn không cung cấp Last và volume theo cùng cách. Đọc dữ liệu sẵn có và kiểm tra kiểu mã trước khi lập biểu đồ phân biệt báo giá với giao dịch. Nếu lấy một phần lịch sử, kiểm tra số tick trả về và phạm vi thời gian.</p>\n<h2 id=\"example\">Tình huống thử nghiệm</h2><p>Thử lấy 100 tick của một mã có dữ liệu giao dịch, đếm tick theo cờ thay đổi Bid/Ask rồi đếm tick theo cờ Last hoặc volume. Hai chỉ tiêu sẽ trả lời hai câu hỏi riêng.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.mql5.com/en/docs/series/copyticks\">Tài liệu chính thức MQL5</a></li><li><a href=\"/vi/tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai\">Tìm đúng Data Folder của MT5 khi máy có nhiều bản cài</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

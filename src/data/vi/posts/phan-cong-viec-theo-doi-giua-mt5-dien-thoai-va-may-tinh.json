@@ -1,0 +1,62 @@
+{
+ "slug": "phan-cong-viec-theo-doi-giua-mt5-dien-thoai-va-may-tinh",
+ "lang": "vi",
+ "url": "/vi/phan-cong-viec-theo-doi-giua-mt5-dien-thoai-va-may-tinh",
+ "title": "Phân công việc theo dõi giữa MT5 điện thoại và máy tính",
+ "seoTitle": "Phân công việc theo dõi giữa MT5 điện thoại và máy tính",
+ "description": "Dùng app điện thoại để đọc báo giá, trạng thái và lịch sử khi rời bàn làm việc. Dùng máy tính nếu công việc cần mở nhiều chart, quản lý tệp chỉ báo hay…",
+ "excerpt": "Dùng app điện thoại để đọc báo giá, trạng thái và lịch sử khi rời bàn làm việc. Dùng máy tính nếu công việc cần mở nhiều chart, quản lý tệp chỉ báo hay dùng Strategy Tester.",
+ "category": "huong-dan",
+ "categoryName": "Hướng Dẫn Sàn",
+ "categories": [
+  "huong-dan",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Hướng Dẫn Sàn"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "guides",
+ "seriesOrder": 237,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Khi ghi hành động trên nhiều thiết bị, đánh dấu giờ và ticket để lần sau truy xuất. Xem lại Trade ở thiết bị thứ hai trước khi gửi lại lệnh do nghi…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Chuẩn bị",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Thao tác và xác nhận",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thực hành",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "phan-biet-tai-khoan-mql5-va-tai-khoan-nhan-signal-mt5",
+  "doi-chieu-ma-nguon-va-ma-nhan-khi-sao-chep-signal-mt5",
+  "su-khac-nhau-giua-mt4-va-mt5"
+ ],
+ "html": "<p>Dùng app điện thoại để đọc báo giá, trạng thái và lịch sử khi rời bàn làm việc. Dùng máy tính nếu công việc cần mở nhiều chart, quản lý tệp chỉ báo hay dùng Strategy Tester.</p>\n<h2 id=\"setup\">Chuẩn bị</h2><p>Đối chiếu login, máy chủ và mã đầy đủ trên cả hai. Ghi quy tắc cho thiết bị nào sẽ gửi yêu cầu, thiết bị nào dùng để xem. Với EA có VPS, theo dõi log của VPS chứ không suy từ chart điện thoại.</p>\n<h2 id=\"verify\">Thao tác và xác nhận</h2><p>Khi ghi hành động trên nhiều thiết bị, đánh dấu giờ và ticket để lần sau truy xuất. Xem lại Trade ở thiết bị thứ hai trước khi gửi lại lệnh do nghi mạng rớt.</p>\n<h2 id=\"example\">Tình huống thực hành</h2><p>Nếu chỉnh mức bảo vệ trên điện thoại khi trình desktop cũng đang mở, kiểm tra giá trị server ở cả hai và rà EA có đang tự điều chỉnh cùng vị thế không.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/mobile_trading\">MetaTrader 5 Help</a></li><li><a href=\"/vi/su-khac-nhau-giua-mt4-va-mt5\">Sự Khác Nhau Giữa MT4 Và MT5: Trader Nên Chọn Nền Tảng Nào?</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

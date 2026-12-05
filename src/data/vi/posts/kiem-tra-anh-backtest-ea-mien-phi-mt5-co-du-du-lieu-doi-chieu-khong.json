@@ -1,0 +1,62 @@
+{
+ "slug": "kiem-tra-anh-backtest-ea-mien-phi-mt5-co-du-du-lieu-doi-chieu-khong",
+ "lang": "vi",
+ "url": "/vi/kiem-tra-anh-backtest-ea-mien-phi-mt5-co-du-du-lieu-doi-chieu-khong",
+ "title": "Kiểm tra ảnh backtest EA miễn phí MT5 có đủ dữ liệu đối chiếu không",
+ "seoTitle": "Kiểm tra ảnh backtest EA miễn phí MT5 có đủ dữ liệu đối chiếu không",
+ "description": "Ảnh lợi nhuận hoặc đường vốn chỉ cho biết một phần của lượt test. Để tự kiểm tra, cần biết phiên bản EA, bộ input, symbol, mô hình tick, ngày bắt đầu…",
+ "excerpt": "Ảnh lợi nhuận hoặc đường vốn chỉ cho biết một phần của lượt test. Để tự kiểm tra, cần biết phiên bản EA, bộ input, symbol, mô hình tick, ngày bắt đầu và kết thúc, tiền tệ tài khoản và giả định chi phí. Nhiều con số đẹp vẫn không cho phép tái lập nếu thiếu các điều kiện này.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "testing",
+ "seriesOrder": 232,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Khi hai kết quả khác nhau, thay một biến mỗi lần để xem yếu tố nào tạo chênh lệch. Ghi rõ thử nghiệm không cùng nguồn giá hoặc phiên bản EA để tránh…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Chuẩn bị lượt thử",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Đọc kết quả",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ kiểm thử",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "doi-chieu-hoan-phi-khi-mot-vi-the-mt5-dong-nhieu-phan",
+  "doc-dung-don-vi-cent-trong-mt4-mt5-khi-doi-chieu-hoan-phi",
+  "backtest-la-gi-backtest-ea-mt5"
+ ],
+ "html": "<p>Ảnh lợi nhuận hoặc đường vốn chỉ cho biết một phần của lượt test. Để tự kiểm tra, cần biết phiên bản EA, bộ input, symbol, mô hình tick, ngày bắt đầu và kết thúc, tiền tệ tài khoản và giả định chi phí. Nhiều con số đẹp vẫn không cho phép tái lập nếu thiếu các điều kiện này.</p>\n<h2 id=\"setup\">Chuẩn bị lượt thử</h2><p>Xin báo cáo đầy đủ hoặc tự chạy một lượt demo từ cấu hình có sẵn, rồi so lãi ròng, số deal và equity drawdown. Kiểm tra mục History Quality ở đúng đoạn có lệnh lớn, đồng thời phân biệt tiền nạp giả định với lợi nhuận giao dịch.</p>\n<h2 id=\"verify\">Đọc kết quả</h2><p>Khi hai kết quả khác nhau, thay một biến mỗi lần để xem yếu tố nào tạo chênh lệch. Ghi rõ thử nghiệm không cùng nguồn giá hoặc phiên bản EA để tránh coi hai ảnh là cùng cấu hình.</p>\n<h2 id=\"example\">Ví dụ kiểm thử</h2><p>Nếu ảnh chỉ có cột Profit và không có mốc ngày, bạn có thể mô tả nó là minh họa chưa đủ tái lập. Một kết quả tự chạy lại nên có dữ liệu nguồn, thiết lập và báo cáo đi kèm.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/algotrading/testing_report\">MetaTrader 5 Help</a></li><li><a href=\"/vi/app/bot-ea\">Nam Anh EA và điều kiện nhận miễn phí</a></li><li><a href=\"/vi/backtest-la-gi-backtest-ea-mt5\">Backtest Là Gì? Cách Backtest Chiến Lược Và EA Trên MT5 Strategy Tester</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

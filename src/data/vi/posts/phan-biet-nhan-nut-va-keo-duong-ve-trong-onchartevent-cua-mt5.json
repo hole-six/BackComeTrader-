@@ -1,0 +1,62 @@
+{
+ "slug": "phan-biet-nhan-nut-va-keo-duong-ve-trong-onchartevent-cua-mt5",
+ "lang": "vi",
+ "url": "/vi/phan-biet-nhan-nut-va-keo-duong-ve-trong-onchartevent-cua-mt5",
+ "title": "Phân biệt nhấn nút và kéo đường vẽ trong OnChartEvent của MT5",
+ "seoTitle": "Phân biệt nhấn nút và kéo đường vẽ trong OnChartEvent của MT5",
+ "description": "OnChartEvent nhận nhiều loại thao tác trên biểu đồ, từ nhấp chuột đến kéo đối tượng. Để một bảng hỗ trợ EA xử lý chính xác, phân loại sự kiện bằng id…",
+ "excerpt": "OnChartEvent nhận nhiều loại thao tác trên biểu đồ, từ nhấp chuột đến kéo đối tượng. Để một bảng hỗ trợ EA xử lý chính xác, phân loại sự kiện bằng id rồi đọc tham số phù hợp. Với thao tác lên một đối tượng, sparam cho biết tên đối tượng để định tuyến theo đúng phần tử.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "tools",
+ "seriesOrder": 116,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Tách phần thao tác giao diện và phần giao dịch. Với công cụ dùng để thử nghiệm, lần nhấp chỉ nên cập nhật trạng thái hoặc ghi log một yêu cầu giả lập.…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách kiểm chứng",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thử nghiệm",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "phan-biet-tai-khoan-mql5-va-tai-khoan-nhan-signal-mt5",
+  "ontick-trong-mql5-co-chay-mot-lan-cho-moi-tick-khong",
+  "tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai"
+ ],
+ "html": "<p>OnChartEvent nhận nhiều loại thao tác trên biểu đồ, từ nhấp chuột đến kéo đối tượng. Để một bảng hỗ trợ EA xử lý chính xác, phân loại sự kiện bằng id rồi đọc tham số phù hợp. Với thao tác lên một đối tượng, sparam cho biết tên đối tượng để định tuyến theo đúng phần tử.</p>\n<h2 id=\"setup\">Thiết lập</h2><p>Đặt tiền tố riêng cho đối tượng chương trình tạo, chẳng hạn một tên nút làm mới và một tên đường cảnh báo. Chỉ nhận CHARTEVENT_OBJECT_CLICK và CHARTEVENT_OBJECT_DRAG ở nhánh tương ứng. Với đường vừa kéo, đọc giá đã cập nhật từ thuộc tính đối tượng thay vì lấy tọa độ pixel làm giá.</p>\n<h2 id=\"verify\">Cách kiểm chứng</h2><p>Tách phần thao tác giao diện và phần giao dịch. Với công cụ dùng để thử nghiệm, lần nhấp chỉ nên cập nhật trạng thái hoặc ghi log một yêu cầu giả lập. Những chart có cùng bố cục vẫn cần định danh rõ đối tượng của từng instance khi bạn chạy nhiều bản sao.</p>\n<h2 id=\"example\">Tình huống thử nghiệm</h2><p>Ở demo, tạo một nút và một đường ngang. Kéo đường qua hai mức, sau đó nhấn nút. Log nên có các dòng đúng tên và giá mới của đường, còn thao tác nhấn chỉ cập nhật phần bảng thử nghiệm.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.mql5.com/en/docs/event_handlers/onchartevent\">Tài liệu chính thức MQL5</a></li><li><a href=\"/vi/tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai\">Tìm đúng Data Folder của MT5 khi máy có nhiều bản cài</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

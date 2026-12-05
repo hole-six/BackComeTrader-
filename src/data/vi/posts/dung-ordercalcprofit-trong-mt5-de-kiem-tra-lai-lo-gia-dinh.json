@@ -1,0 +1,62 @@
+{
+ "slug": "dung-ordercalcprofit-trong-mt5-de-kiem-tra-lai-lo-gia-dinh",
+ "lang": "vi",
+ "url": "/vi/dung-ordercalcprofit-trong-mt5-de-kiem-tra-lai-lo-gia-dinh",
+ "title": "Dùng OrderCalcProfit trong MT5 để kiểm tra lãi lỗ giả định",
+ "seoTitle": "Dùng OrderCalcProfit trong MT5 để kiểm tra lãi lỗ giả định",
+ "description": "OrderCalcProfit ước tính kết quả bằng tiền tài khoản cho hướng Buy hoặc Sell, mã, khối lượng, giá mở và giá đóng. Đây là phép tính kịch bản, có thể gọi…",
+ "excerpt": "OrderCalcProfit ước tính kết quả bằng tiền tài khoản cho hướng Buy hoặc Sell, mã, khối lượng, giá mở và giá đóng. Đây là phép tính kịch bản, có thể gọi mà không mở lệnh. Hãy lấy đúng mã của môi trường cần kiểm tra, kể cả hậu tố nếu máy chủ dùng các biến thể hợp đồng.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "testing",
+ "seriesOrder": 172,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Tách kết quả giả định khỏi số thực sau khi khớp. Trượt giá và giá đóng thực tế có thể thay đổi cả khoản lời hoặc lỗ, còn commission, swap và phí khác…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Chuẩn bị lượt thử",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Đọc kết quả",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ kiểm thử",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "xac-dinh-nen-mt5-dung-tu-gia-bid-hay-gia-last",
+  "chuan-bi-csv-nen-m1-de-nhap-custom-symbol-mt5",
+  "backtest-la-gi-backtest-ea-mt5"
+ ],
+ "html": "<p>OrderCalcProfit ước tính kết quả bằng tiền tài khoản cho hướng Buy hoặc Sell, mã, khối lượng, giá mở và giá đóng. Đây là phép tính kịch bản, có thể gọi mà không mở lệnh. Hãy lấy đúng mã của môi trường cần kiểm tra, kể cả hậu tố nếu máy chủ dùng các biến thể hợp đồng.</p>\n<h2 id=\"setup\">Chuẩn bị lượt thử</h2><p>Ghi rõ cặp giá đã nhập, đơn vị khối lượng, currency trả về và chiều giao dịch. Kiểm tra boolean của hàm trước khi đọc kết quả. Khi một tham số không hợp lệ hoặc dữ liệu mã không sẵn sàng, lưu mã lỗi thay vì thay ngầm giá trị đầu ra bằng 0.</p>\n<h2 id=\"verify\">Đọc kết quả</h2><p>Tách kết quả giả định khỏi số thực sau khi khớp. Trượt giá và giá đóng thực tế có thể thay đổi cả khoản lời hoặc lỗ, còn commission, swap và phí khác cần dự toán riêng nếu không có trong phép tính đang chạy.</p>\n<h2 id=\"example\">Ví dụ kiểm thử</h2><p>Ở demo, giữ nguyên symbol và volume rồi cho giá đóng cao hơn giá mở. Chạy một kịch bản Buy và một kịch bản Sell với các giá giả định giống nhau. Kiểm tra dấu của hai kết quả và ghi cả đơn vị tiền trước khi so độ lớn.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.mql5.com/en/docs/trading/ordercalcprofit\">Tài liệu chính thức MQL5</a></li><li><a href=\"/vi/backtest-la-gi-backtest-ea-mt5\">Backtest Là Gì? Cách Backtest Chiến Lược Và EA Trên MT5 Strategy Tester</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

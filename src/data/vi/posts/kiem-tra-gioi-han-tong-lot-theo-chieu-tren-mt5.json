@@ -1,0 +1,62 @@
+{
+ "slug": "kiem-tra-gioi-han-tong-lot-theo-chieu-tren-mt5",
+ "lang": "vi",
+ "url": "/vi/kiem-tra-gioi-han-tong-lot-theo-chieu-tren-mt5",
+ "title": "Kiểm tra giới hạn tổng lot theo chiều trên MT5",
+ "seoTitle": "Kiểm tra giới hạn tổng lot theo chiều trên MT5",
+ "description": "MT5 có thể áp giới hạn tổng volume theo chiều Buy hoặc Sell của một mã. Trường SYMBOL_VOLUME_LIMIT tính cả vị thế mở và lệnh chờ cùng chiều. Điều này…",
+ "excerpt": "MT5 có thể áp giới hạn tổng volume theo chiều Buy hoặc Sell của một mã. Trường SYMBOL_VOLUME_LIMIT tính cả vị thế mở và lệnh chờ cùng chiều. Điều này khác volume tối đa của một yêu cầu và khác bước tăng lot.",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức Cơ Bản",
+ "categories": [
+  "kien-thuc",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Kiến Thức Cơ Bản"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "orders",
+ "seriesOrder": 187,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Nếu một yêu cầu demo có lot hợp lệ nhưng bị từ chối, đối chiếu lại nhóm đúng phía, sau đó đọc retcode và quy tắc sàn áp dụng. Không kết luận lỗi hạn…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Dữ liệu trước thao tác",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Kiểm tra phản hồi",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống trên demo",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "cach-doc-giao-dich-close-by-tren-mt5",
+  "doi-chieu-giao-dich-dao-chieu-vi-the-tren-mt5",
+  "order-deal-va-position-tren-mt5-khac-nhau-the-nao"
+ ],
+ "html": "<p>MT5 có thể áp giới hạn tổng volume theo chiều Buy hoặc Sell của một mã. Trường SYMBOL_VOLUME_LIMIT tính cả vị thế mở và lệnh chờ cùng chiều. Điều này khác volume tối đa của một yêu cầu và khác bước tăng lot.</p>\n<h2 id=\"setup\">Dữ liệu trước thao tác</h2><p>Ghi tên đầy đủ của symbol, giới hạn từ Specification hoặc dữ liệu EA và khối lượng từng dòng trong Trade. Lập hai nhóm Buy và Sell, cộng riêng lệnh chờ liên quan cho từng nhóm. Đừng lấy chênh ròng giữa hai phía để thay cho số tổng cùng chiều.</p>\n<h2 id=\"verify\">Kiểm tra phản hồi</h2><p>Nếu một yêu cầu demo có lot hợp lệ nhưng bị từ chối, đối chiếu lại nhóm đúng phía, sau đó đọc retcode và quy tắc sàn áp dụng. Không kết luận lỗi hạn mức chỉ từ tổng tự tính khi còn yêu cầu ghép vị thế hoặc khác biệt về chế độ tài khoản.</p>\n<h2 id=\"example\">Tình huống trên demo</h2><p>Ví dụ demo giới hạn 2 lot phía Buy. Một vị thế Buy 0,80 và lệnh Buy Limit 0,90 đã chiếm 1,70. Thêm Buy Stop 0,40 sẽ thành 2,10 theo phép cộng cùng chiều.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.mql5.com/en/docs/constants/environment_state/marketinfoconstants\">Tài liệu chính thức MQL5</a></li><li><a href=\"/vi/order-deal-va-position-tren-mt5-khac-nhau-the-nao\">Order, Deal và Position trên MT5 khác nhau thế nào?</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

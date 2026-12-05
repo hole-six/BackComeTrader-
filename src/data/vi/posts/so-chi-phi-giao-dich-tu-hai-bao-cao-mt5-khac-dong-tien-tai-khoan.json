@@ -1,0 +1,62 @@
+{
+ "slug": "so-chi-phi-giao-dich-tu-hai-bao-cao-mt5-khac-dong-tien-tai-khoan",
+ "lang": "vi",
+ "url": "/vi/so-chi-phi-giao-dich-tu-hai-bao-cao-mt5-khac-dong-tien-tai-khoan",
+ "title": "So chi phí giao dịch từ hai báo cáo MT5 khác đồng tiền tài khoản",
+ "seoTitle": "So chi phí giao dịch từ hai báo cáo MT5 khác đồng tiền tài khoản",
+ "description": "Ghi Deposit Currency trong tiêu đề mỗi báo cáo và chọn cùng khoảng đánh giá. Giữ số gốc ở bảng riêng trước khi lập cột số đã quy đổi.",
+ "excerpt": "Ghi Deposit Currency trong tiêu đề mỗi báo cáo và chọn cùng khoảng đánh giá. Giữ số gốc ở bảng riêng trước khi lập cột số đã quy đổi.",
+ "category": "quan-ly-von",
+ "categoryName": "Quản Lý Vốn & Tâm Lý",
+ "categories": [
+  "quan-ly-von",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Quản Lý Vốn & Tâm Lý"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "reports",
+ "seriesOrder": 205,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "So các khoản phí cùng loại, cùng cỡ tiếp xúc và cùng phương pháp tổng hợp. Nếu một báo cáo đã gồm commission trong net, tránh cộng tiếp commission khi…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Cột dữ liệu cần giữ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Đối chiếu kết quả",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ trong báo cáo",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "tach-tai-khoan-demo-khi-so-hai-ea-mien-phi-tren-mt5",
+  "phan-biet-dang-nhap-mql5-community-va-tai-khoan-giao-dich-mt5",
+  "xuat-trading-report-mt5-va-doi-chieu-tong-lai-lo"
+ ],
+ "html": "<p>Ghi Deposit Currency trong tiêu đề mỗi báo cáo và chọn cùng khoảng đánh giá. Giữ số gốc ở bảng riêng trước khi lập cột số đã quy đổi.</p>\n<h2 id=\"setup\">Cột dữ liệu cần giữ</h2><p>Chọn nguồn tỷ giá và thời điểm quy đổi phù hợp với mục đích so sánh, ví dụ ngày hạch toán. Ghi mức tỷ giá đang dùng và chiều quy đổi để có thể tính lại.</p>\n<h2 id=\"verify\">Đối chiếu kết quả</h2><p>So các khoản phí cùng loại, cùng cỡ tiếp xúc và cùng phương pháp tổng hợp. Nếu một báo cáo đã gồm commission trong net, tránh cộng tiếp commission khi quy sang tiền chung.</p>\n<h2 id=\"example\">Ví dụ trong báo cáo</h2><p>Nếu một bên báo 10 EUR phí và bên kia 11 USD, chưa thể nói chi phí bằng nhau bằng số trên màn hình. Thêm tỷ giá và điều kiện volume trước khi kết luận.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading_advanced/history_report\">MetaTrader 5 Help</a></li><li><a href=\"/vi/xuat-trading-report-mt5-va-doi-chieu-tong-lai-lo\">Xuất Trading Report MT5 và đối chiếu tổng lãi lỗ</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

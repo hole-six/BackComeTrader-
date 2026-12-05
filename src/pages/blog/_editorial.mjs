@@ -102,13 +102,81 @@ const METATRADER = {
   slug: { vi: 'metatrader', en: 'metatrader' },
   title: { vi: 'Hướng dẫn MT4 & MT5', en: 'MT4 & MT5 guides' },
   description: {
-    vi: 'Tra cứu cách dùng MT4 và MT5, từ biểu đồ, lệnh và lịch sử đến sửa lỗi, EA, backtest và đồng bộ VPS.',
+    vi: 'Hướng dẫn MT4, MT5, chỉ báo, EA và biểu đồ cho trader Việt. Tra cứu thao tác, thử nghiệm trên demo và mở công cụ miễn phí của BackComTrader.',
     en: 'Find practical MT4 and MT5 guides on charts, orders, account history, errors, Expert Advisors, backtesting and VPS migration.',
   },
   icon: 'candlestick',
   posts: ['su-khac-nhau-giua-mt4-va-mt5', 'mt5-khong-ket-noi-duoc-no-connection-invalid-account', 'backtest-la-gi-backtest-ea-mt5'],
   extraPosts: (blog) => blog.all.filter((post) => post.series === 'metatrader').sort(sortMetaTrader),
 };
+
+const MT_RESOURCES = [
+  [
+    "https://www.metatrader4.com/en/download",
+    "Tải MT4",
+    "Bộ cài chính thức của MetaQuotes"
+  ],
+  [
+    "https://www.metatrader5.com/en/download",
+    "Tải MT5",
+    "Bộ cài chính thức của MetaQuotes"
+  ],
+  [
+    "/vi/chi-bao",
+    "Thư viện chỉ báo",
+    "Xem danh mục và video công khai. Đăng nhập để tải tệp."
+  ],
+  [
+    "/vi/app/bot-ea",
+    "Nam Anh EA",
+    "Bản MT5 miễn phí cho đối tác đủ điều kiện."
+  ],
+  [
+    "/vi/tools/chart",
+    "Biểu đồ giao dịch",
+    "Công cụ BackComTrader miễn phí. Đăng nhập để mở biểu đồ."
+  ]
+];
+const MT_GROUPS = [
+  [
+    "indicators",
+    "Chỉ báo"
+  ],
+  [
+    "charts",
+    "Biểu đồ"
+  ],
+  [
+    "automation",
+    "EA và backtest"
+  ],
+  [
+    "orders",
+    "Lệnh và giao dịch"
+  ],
+  [
+    "reports",
+    "Nhật ký và hoàn phí"
+  ],
+  [
+    "setup",
+    "Cài đặt và sửa lỗi"
+  ]
+];
+
+function metaTraderResources() {
+  return `<section class="bcb-mt-tools" aria-labelledby="bcb-mt-tools-title">
+<h2 class="bcb-h2" id="bcb-mt-tools-title">Công cụ MetaTrader miễn phí</h2>
+<ul class="bcb-mt-tools-list">${MT_RESOURCES.map(([href, title, description]) => `<li><a class="bcb-mt-tool" href="${esc(href)}"><strong>${esc(title)}</strong><span>${esc(description)}</span></a></li>`).join('')}</ul>
+</section>`;
+}
+
+function metaTraderControls() {
+  return `
+<select data-editor-platform aria-label="Nền tảng"><option value="">MT4 và MT5</option><option value="mt4">MT4</option><option value="mt5">MT5</option></select>
+<select data-editor-group aria-label="Nhóm bài viết"><option value="">Tất cả nhóm</option>${MT_GROUPS.map(([value, label]) => `<option value="${esc(value)}">${esc(label)}</option>`).join('')}</select>
+<output class="bcb-mt-count" data-editor-count aria-live="polite"></output>`;
+}
 
 export default async () => [];
 
@@ -177,20 +245,22 @@ export function renderEditorial(blog, editorial) {
     });
   }
 
-  const controls = `<div class="bcb-editor-tools" data-editor-controls hidden>
+  const controls = (metaTrader) => `<div class="bcb-editor-tools" data-editor-controls hidden>
     <input type="search" data-editor-search aria-label="${esc(c.search)}" placeholder="${esc(c.search)}">
     <select data-editor-sort aria-label="${esc(c.sort)}"><option value="guide">${esc(c.recommended)}</option><option value="recent">${esc(c.newest)}</option></select>
+    ${metaTrader ? metaTraderControls() : ''}
   </div>`;
   for (const topic of topics) {
     const { url, title, cardDesc: description, posts } = topic;
+    const metaTrader = lang === 'vi' && topic.alternatePath === METATRADER.slug.en;
     out.push({
       url, title, description, posts,
       alternates: { [lang]: url, [other]: `${baseUrl(other, 'knowledgePath')}/${topic.alternatePath}` },
       breadcrumbs: [blogCrumb, knowledgeCrumb, from(url, title)],
       body: renderEditorialArchive(blog, {
         title, description, posts, parent: knowledge, pageLabel: c.count(posts.length),
-        extraTopics: [news], cat: blog.catOf(c.knowledgePath), topicMenu: topicMenu(topics, url, c.topics),
-        controls, empty: c.noMatch,
+        extraTopics: [news], cat: blog.catOf(c.knowledgePath), topicMenu: topicMenu(topics, url, c.topics) + (metaTrader ? metaTraderResources() : ''),
+        controls: controls(metaTrader), empty: c.noMatch,
       }),
     });
   }

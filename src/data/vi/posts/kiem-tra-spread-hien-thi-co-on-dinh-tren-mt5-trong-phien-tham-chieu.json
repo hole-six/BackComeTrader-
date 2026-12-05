@@ -1,0 +1,62 @@
+{
+ "slug": "kiem-tra-spread-hien-thi-co-on-dinh-tren-mt5-trong-phien-tham-chieu",
+ "lang": "vi",
+ "url": "/vi/kiem-tra-spread-hien-thi-co-on-dinh-tren-mt5-trong-phien-tham-chieu",
+ "title": "Kiểm tra spread hiển thị có ổn định trên MT5 trong phiên tham chiếu",
+ "seoTitle": "Kiểm tra spread hiển thị có ổn định trên MT5 trong phiên tham chiếu",
+ "description": "Mở đúng mã và bật cột Bid, Ask, Spread. Ghi thời gian server rồi chọn một cửa sổ quan sát, chẳng hạn 20 phút lúc có tick đều, thay vì chỉ chụp một ảnh.",
+ "excerpt": "Mở đúng mã và bật cột Bid, Ask, Spread. Ghi thời gian server rồi chọn một cửa sổ quan sát, chẳng hạn 20 phút lúc có tick đều, thay vì chỉ chụp một ảnh.",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức Cơ Bản",
+ "categories": [
+  "kien-thuc",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Kiến Thức Cơ Bản"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "basics",
+ "seriesOrder": 285,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Lưu chênh Bid–Ask thô, đơn vị point, điều kiện phiên và tick gần nhất. Nếu một mức hiện đứng lâu, kiểm tra giá vẫn cập nhật trước khi gọi nó là spread…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thông số cần đọc",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ với dữ liệu giả định",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "doc-tung-muc-gia-trong-depth-of-market-cua-mt5",
+  "tim-hop-dong-dao-han-trong-market-watch-mt5",
+  "doc-bang-specification-cua-mot-ma-tren-mt5"
+ ],
+ "html": "<p>Mở đúng mã và bật cột Bid, Ask, Spread. Ghi thời gian server rồi chọn một cửa sổ quan sát, chẳng hạn 20 phút lúc có tick đều, thay vì chỉ chụp một ảnh.</p>\n<h2 id=\"setup\">Thông số cần đọc</h2><p>Xem Spread trong Specification và đọc mô tả từ broker cho loại tài khoản. Dữ liệu nhìn thấy ở một giờ cho thấy đặc điểm tại giờ đó; mẫu ở ngày và phiên khác mới giúp đối chiếu mức dao động.</p>\n<h2 id=\"verify\">Cách đối chiếu</h2><p>Lưu chênh Bid–Ask thô, đơn vị point, điều kiện phiên và tick gần nhất. Nếu một mức hiện đứng lâu, kiểm tra giá vẫn cập nhật trước khi gọi nó là spread cố định.</p>\n<h2 id=\"example\">Ví dụ với dữ liệu giả định</h2><p>Ví dụ cả Bid và Ask giữ nguyên do symbol đang nghỉ. Mức 12 point khi đó có thể là giá cuối phiên, chưa phản ánh độ ổn định trong phiên hoạt động.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/market_watch\">MetaTrader 5 Help</a></li><li><a href=\"/vi/doc-bang-specification-cua-mot-ma-tren-mt5\">Đọc bảng Specification của một mã trên MT5</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

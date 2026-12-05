@@ -1,0 +1,62 @@
+{
+ "slug": "mt5-yeu-cau-chung-chi-khi-doi-may-kiem-tra-gi",
+ "lang": "vi",
+ "url": "/vi/mt5-yeu-cau-chung-chi-khi-doi-may-kiem-tra-gi",
+ "title": "MT5 yêu cầu chứng chỉ khi đổi máy: kiểm tra gì?",
+ "seoTitle": "MT5 yêu cầu chứng chỉ khi đổi máy: kiểm tra gì?",
+ "description": "Một số tài khoản MT5 dùng xác thực mở rộng bằng chứng chỉ do máy chủ áp dụng. Khi chuyển máy, đúng login và mật khẩu vẫn có thể chưa đủ. Ghi lại thông…",
+ "excerpt": "Một số tài khoản MT5 dùng xác thực mở rộng bằng chứng chỉ do máy chủ áp dụng. Khi chuyển máy, đúng login và mật khẩu vẫn có thể chưa đủ. Ghi lại thông báo cụ thể để phân biệt yêu cầu chứng chỉ với lời nhắc nhập mã OTP.",
+ "category": "huong-dan",
+ "categoryName": "Hướng Dẫn Sàn",
+ "categories": [
+  "huong-dan",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Hướng Dẫn Sàn"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "guides",
+ "seriesOrder": 171,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Nếu chứng chỉ chưa xác nhận thì một số tài khoản chỉ kết nối ở chế độ xem. Xem thông báo trong Toolbox → Mailbox nếu đã kết nối được. Nếu không còn máy…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Chuẩn bị",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Thao tác và xác nhận",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thực hành",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "mt5-yeu-cau-doi-master-password-kiem-tra-cac-phien-sau-do",
+  "kiem-tra-yeu-cau-lenh-bang-ordercheck-tren-mql5-truoc-khi-gui",
+  "su-khac-nhau-giua-mt4-va-mt5"
+ ],
+ "html": "<p>Một số tài khoản MT5 dùng xác thực mở rộng bằng chứng chỉ do máy chủ áp dụng. Khi chuyển máy, đúng login và mật khẩu vẫn có thể chưa đủ. Ghi lại thông báo cụ thể để phân biệt yêu cầu chứng chỉ với lời nhắc nhập mã OTP.</p>\n<h2 id=\"setup\">Chuẩn bị</h2><p>Kiểm tra xem máy cũ còn truy cập được không và chứng chỉ có được xác nhận hay chưa. Thực hiện chuyển chứng chỉ theo tùy chọn chính thức của nền tảng và hướng dẫn sàn. Xử lý tệp chứng chỉ và mật khẩu chứng chỉ như dữ liệu đăng nhập nhạy cảm.</p>\n<h2 id=\"verify\">Thao tác và xác nhận</h2><p>Nếu chứng chỉ chưa xác nhận thì một số tài khoản chỉ kết nối ở chế độ xem. Xem thông báo trong Toolbox → Mailbox nếu đã kết nối được. Nếu không còn máy cũ hoặc không rõ trạng thái, hỏi sàn qua cổng chính thức về quy trình xác minh lại.</p>\n<h2 id=\"example\">Tình huống thực hành</h2><p>Ví dụ khi diễn tập trên máy demo, thiết bị cũ vào được còn thiết bị mới hiện yêu cầu certificate. Kiểm tra trạng thái chứng chỉ trước khi thử đổi mật khẩu nhiều lần.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/start_advanced/extended_authorization\">MetaTrader 5 Help</a></li><li><a href=\"/vi/su-khac-nhau-giua-mt4-va-mt5\">Sự Khác Nhau Giữa MT4 Và MT5: Trader Nên Chọn Nền Tảng Nào?</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

@@ -1,0 +1,62 @@
+{
+ "slug": "doc-thoi-gian-giu-lenh-trong-trading-report-mt5",
+ "lang": "vi",
+ "url": "/vi/doc-thoi-gian-giu-lenh-trong-trading-report-mt5",
+ "title": "Đọc thời gian giữ lệnh trong Trading Report MT5",
+ "seoTitle": "Đọc thời gian giữ lệnh trong Trading Report MT5",
+ "description": "Thời gian giữ vị thế trả lời một câu hỏi khác với thời điểm gửi lệnh. Khi dùng MT5 Trading Report để so các phiên, ghi rõ mình đo từ lần vào đầu tiên…",
+ "excerpt": "Thời gian giữ vị thế trả lời một câu hỏi khác với thời điểm gửi lệnh. Khi dùng MT5 Trading Report để so các phiên, ghi rõ mình đo từ lần vào đầu tiên đến lần thoát cuối hay tính riêng theo những phần khối lượng đóng ở các mốc khác nhau.",
+ "category": "quan-ly-von",
+ "categoryName": "Quản Lý Vốn & Tâm Lý",
+ "categories": [
+  "quan-ly-von",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Quản Lý Vốn & Tâm Lý"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "reports",
+ "seriesOrder": 155,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Nếu đóng từng phần, có thể ghi cả thời gian cho phần đóng sớm và thời gian đến lúc cả vị thế về 0. Chọn cùng quy ước cho hai báo cáo cần so và lưu nó…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Cột dữ liệu cần giữ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Đối chiếu kết quả",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ trong báo cáo",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "doc-growth-va-balance-cua-mot-signal-mt5-khi-co-nap-rut",
+  "do-do-lech-khop-khi-sao-chep-signal-giua-hai-tai-khoan-mt5",
+  "xuat-trading-report-mt5-va-doi-chieu-tong-lai-lo"
+ ],
+ "html": "<p>Thời gian giữ vị thế trả lời một câu hỏi khác với thời điểm gửi lệnh. Khi dùng MT5 Trading Report để so các phiên, ghi rõ mình đo từ lần vào đầu tiên đến lần thoát cuối hay tính riêng theo những phần khối lượng đóng ở các mốc khác nhau.</p>\n<h2 id=\"setup\">Cột dữ liệu cần giữ</h2><p>Trong History, tìm nhóm deal liên quan đến cùng vị thế. Đọc giờ từng lần khớp tăng và giảm, dùng cùng múi giờ. Một lệnh đặt từ hôm trước có thể mới khớp sáng nay. Lấy giờ đặt làm giờ bắt đầu sẽ làm sai thời gian tiếp xúc thị trường.</p>\n<h2 id=\"verify\">Đối chiếu kết quả</h2><p>Nếu đóng từng phần, có thể ghi cả thời gian cho phần đóng sớm và thời gian đến lúc cả vị thế về 0. Chọn cùng quy ước cho hai báo cáo cần so và lưu nó cùng bảng. Tránh bình quân thời gian của order chưa khớp vào nhóm giao dịch đã thực hiện.</p>\n<h2 id=\"example\">Ví dụ trong báo cáo</h2><p>Ví dụ demo mua 0,30 lúc 09:00, thoát 0,10 lúc 10:00 và 0,20 lúc 12:00. Thời gian đến khi thoát hết là 3 giờ. Nếu cân theo hai phần đóng từ lần vào đầu, thời gian bình quân là 2 giờ 20 phút.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/report\">MetaTrader 5 Help</a></li><li><a href=\"/vi/xuat-trading-report-mt5-va-doi-chieu-tong-lai-lo\">Xuất Trading Report MT5 và đối chiếu tổng lãi lỗ</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

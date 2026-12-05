@@ -1,0 +1,62 @@
+{
+ "slug": "keo-dai-trendline-mt5-bang-ray-right-ma-giu-nguyen-diem-neo",
+ "lang": "vi",
+ "url": "/vi/keo-dai-trendline-mt5-bang-ray-right-ma-giu-nguyen-diem-neo",
+ "title": "Kéo dài Trendline MT5 bằng Ray Right mà giữ nguyên điểm neo",
+ "seoTitle": "Kéo dài Trendline MT5 bằng Ray Right mà giữ nguyên điểm neo",
+ "description": "Dùng Ray Right khi cần theo dõi phần kéo dài của đường trendline sau điểm thứ hai. Việc kéo tay một đầu đường dễ làm đổi độ dốc và làm mất khả năng tái…",
+ "excerpt": "Dùng Ray Right khi cần theo dõi phần kéo dài của đường trendline sau điểm thứ hai. Việc kéo tay một đầu đường dễ làm đổi độ dốc và làm mất khả năng tái tạo. Bài thực hành này giữ nguyên hai nến gốc rồi kiểm tra phần hiển thị kéo dài.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Phân Tích Kỹ Thuật"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "charts",
+ "seriesOrder": 142,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Đặt tên có mã và khung thời gian. Khi cần so nhiều bản, lưu ảnh trước và sau ở cùng mức zoom hoặc dùng hai điểm giá–thời gian làm chuẩn. Độ dốc nhìn…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập trên biểu đồ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách đọc và kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống trên chart",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "cach-doc-atr-tren-mt5-theo-gia-point-va-pip",
+  "so-bollinger-bands-va-envelopes-tren-cung-bieu-do-mt5",
+  "cach-doc-ohlc-va-chi-bao-bang-data-window-mt5"
+ ],
+ "html": "<p>Dùng Ray Right khi cần theo dõi phần kéo dài của đường trendline sau điểm thứ hai. Việc kéo tay một đầu đường dễ làm đổi độ dốc và làm mất khả năng tái tạo. Bài thực hành này giữ nguyên hai nến gốc rồi kiểm tra phần hiển thị kéo dài.</p>\n<h2 id=\"setup\">Thiết lập trên biểu đồ</h2><p>Vẽ Trendline trên chart thử nghiệm và mở Properties. Ghi Date và Value của từng đầu trong Parameters. Bật Ray Right và giữ Ray Left tắt nếu chỉ cần phần bên phải. Cuộn qua điểm cuối, sau đó mở lại Properties để xác nhận cả hai tọa độ còn nguyên.</p>\n<h2 id=\"verify\">Cách đọc và kiểm tra</h2><p>Đặt tên có mã và khung thời gian. Khi cần so nhiều bản, lưu ảnh trước và sau ở cùng mức zoom hoặc dùng hai điểm giá–thời gian làm chuẩn. Độ dốc nhìn theo pixel có thể đổi khi co trục mà phép đo vẫn giữ nguyên.</p>\n<h2 id=\"example\">Tình huống trên chart</h2><p>Ví dụ đường nối giá 100 và 104 cách nhau bốn nến có độ dốc theo giá là 1 đơn vị mỗi nến trong đoạn đó. Hãy kiểm tra bằng các tọa độ, rồi chỉ dùng Ray như phần ngoại suy.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/objects/lines/trend_line\">MetaTrader 5 Help</a></li><li><a href=\"/vi/cach-doc-ohlc-va-chi-bao-bang-data-window-mt5\">Cách đọc OHLC và chỉ báo bằng Data Window MT5</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

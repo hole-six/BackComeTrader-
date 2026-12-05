@@ -1,0 +1,62 @@
+{
+ "slug": "chay-mot-chi-bao-rieng-trong-strategy-tester-mt5-de-xem-no-cap-nhat",
+ "lang": "vi",
+ "url": "/vi/chay-mot-chi-bao-rieng-trong-strategy-tester-mt5-de-xem-no-cap-nhat",
+ "title": "Chạy một chỉ báo riêng trong Strategy Tester MT5 để xem nó cập nhật",
+ "seoTitle": "Chạy một chỉ báo riêng trong Strategy Tester MT5 để xem nó cập nhật",
+ "description": "Strategy Tester của MT5 có thể phát lại dữ liệu để quan sát chỉ báo mà không cần chọn một EA giao dịch. Đây là cách thử thời điểm một đường xuất hiện…",
+ "excerpt": "Strategy Tester của MT5 có thể phát lại dữ liệu để quan sát chỉ báo mà không cần chọn một EA giao dịch. Đây là cách thử thời điểm một đường xuất hiện, cách màu cập nhật hoặc vùng vẽ nới rộng khi dữ liệu tiếp tục chạy.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "tools",
+ "seriesOrder": 262,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Trong lượt xem lại, phân biệt bước hoạt động trong lúc nến còn chạy và kết quả khi nến hoàn tất. Lấy thêm một mốc sau vài nến rồi so với ảnh đầu. Nếu…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách kiểm chứng",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thử nghiệm",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "bat-visual-mode-trong-strategy-tester-mt5-de-xem-lenh-chay",
+  "cap-nhat-chi-bao-mt5-ma-van-giu-duoc-ban-cu-de-kiem-tra",
+  "tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai"
+ ],
+ "html": "<p>Strategy Tester của MT5 có thể phát lại dữ liệu để quan sát chỉ báo mà không cần chọn một EA giao dịch. Đây là cách thử thời điểm một đường xuất hiện, cách màu cập nhật hoặc vùng vẽ nới rộng khi dữ liệu tiếp tục chạy.</p>\n<h2 id=\"setup\">Thiết lập</h2><p>Mở Strategy Tester, chọn loại chương trình Indicators, rồi chọn chỉ báo và mã. Ghi timeframe, khoảng ngày, phương pháp mô phỏng và bộ tham số. Chạy trên tác nhân cục bộ nếu Visual mode yêu cầu. Dùng nút tạm dừng ở những mốc đã chọn trước để lưu ảnh.</p>\n<h2 id=\"verify\">Cách kiểm chứng</h2><p>Trong lượt xem lại, phân biệt bước hoạt động trong lúc nến còn chạy và kết quả khi nến hoàn tất. Lấy thêm một mốc sau vài nến rồi so với ảnh đầu. Nếu đang thử sản phẩm demo của Market, kiểm tài liệu về giới hạn sử dụng và phạm vi dữ liệu có sẵn.</p>\n<h2 id=\"example\">Tình huống thử nghiệm</h2><p>Cùng một vùng vẽ có thể xuất hiện giữa nến rồi đổi trước lúc đóng. Ảnh tạm dừng giúp xác định điều đó thay vì chỉ nhìn biểu đồ lịch sử cuối bài thử.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/algotrading/testing\">MetaTrader 5 Help</a></li><li><a href=\"/vi/chi-bao\">Thư viện chỉ báo BackComTrader</a></li><li><a href=\"/vi/tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai\">Tìm đúng Data Folder của MT5 khi máy có nhiều bản cài</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

@@ -1,0 +1,62 @@
+{
+ "slug": "soan-noi-dung-canh-bao-mt5-ma-khong-lo-thong-tin-tai-khoan",
+ "lang": "vi",
+ "url": "/vi/soan-noi-dung-canh-bao-mt5-ma-khong-lo-thong-tin-tai-khoan",
+ "title": "Soạn nội dung cảnh báo MT5 mà không lộ thông tin tài khoản",
+ "seoTitle": "Soạn nội dung cảnh báo MT5 mà không lộ thông tin tài khoản",
+ "description": "Ghi rõ mã, điều kiện, giá và giờ cần có trong cảnh báo. Loại những trường không giúp người nhận biết sự kiện, như mật khẩu, tên tài khoản đầy đủ hay dữ…",
+ "excerpt": "Ghi rõ mã, điều kiện, giá và giờ cần có trong cảnh báo. Loại những trường không giúp người nhận biết sự kiện, như mật khẩu, tên tài khoản đầy đủ hay dữ liệu thanh toán.",
+ "category": "huong-dan",
+ "categoryName": "Hướng Dẫn Sàn",
+ "categories": [
+  "huong-dan",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Hướng Dẫn Sàn"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "guides",
+ "seriesOrder": 253,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Trong biểu mẫu nội bộ để điều tra lỗi, giữ timestamp và dữ liệu gốc trong môi trường riêng. Bản chia sẻ có thể dùng mã rút gọn để người đọc đối chiếu…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Chuẩn bị",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Thao tác và xác nhận",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thực hành",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "mt4-ordermodify-bao-loi-1-khi-cac-thong-so-khong-doi",
+  "phan-biet-tai-khoan-mql5-va-tai-khoan-nhan-signal-mt5",
+  "su-khac-nhau-giua-mt4-va-mt5"
+ ],
+ "html": "<p>Ghi rõ mã, điều kiện, giá và giờ cần có trong cảnh báo. Loại những trường không giúp người nhận biết sự kiện, như mật khẩu, tên tài khoản đầy đủ hay dữ liệu thanh toán.</p>\n<h2 id=\"setup\">Chuẩn bị</h2><p>Dùng nút Test và một mẫu sự kiện demo để kiểm tra cách hệ điều hành hiển thị trên màn hình khóa. Nếu tài liệu hướng dẫn cần ảnh, chỉ chụp phần tin phù hợp mục đích.</p>\n<h2 id=\"verify\">Thao tác và xác nhận</h2><p>Trong biểu mẫu nội bộ để điều tra lỗi, giữ timestamp và dữ liệu gốc trong môi trường riêng. Bản chia sẻ có thể dùng mã rút gọn để người đọc đối chiếu mà không lộ login đầy đủ.</p>\n<h2 id=\"example\">Tình huống thực hành</h2><p>Thông báo “EURUSD M15 – Ask vượt 1,10020 – 10:02 giờ server” đã đủ để quay lại chart. Tài khoản giao dịch và tên khách hàng có thể giữ ở nhật ký riêng.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/startworking/settings\">MetaTrader 5 Help</a></li><li><a href=\"/vi/su-khac-nhau-giua-mt4-va-mt5\">Sự Khác Nhau Giữa MT4 Và MT5: Trader Nên Chọn Nền Tảng Nào?</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

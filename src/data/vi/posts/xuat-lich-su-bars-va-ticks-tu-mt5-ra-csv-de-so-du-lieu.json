@@ -1,0 +1,62 @@
+{
+ "slug": "xuat-lich-su-bars-va-ticks-tu-mt5-ra-csv-de-so-du-lieu",
+ "lang": "vi",
+ "url": "/vi/xuat-lich-su-bars-va-ticks-tu-mt5-ra-csv-de-so-du-lieu",
+ "title": "Xuất lịch sử Bars và Ticks từ MT5 ra CSV để so dữ liệu",
+ "seoTitle": "Xuất lịch sử Bars và Ticks từ MT5 ra CSV để so dữ liệu",
+ "description": "Hai tệp xuất có độ chi tiết khác nhau. Bars lưu dữ liệu đã tổng hợp theo khung thời gian, còn Ticks lưu từng cập nhật có sẵn từ nguồn. Chọn loại tệp…",
+ "excerpt": "Hai tệp xuất có độ chi tiết khác nhau. Bars lưu dữ liệu đã tổng hợp theo khung thời gian, còn Ticks lưu từng cập nhật có sẵn từ nguồn. Chọn loại tệp theo câu hỏi bạn cần trả lời, trước khi tạo bảng tính.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "tools",
+ "seriesOrder": 166,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Chọn vài dòng đầu và cuối để đối chiếu với terminal. Tệp Bars thích hợp đọc OHLC theo nến. khi cần biết Bid hay Ask đổi trong cùng một phút, tệp Ticks…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách kiểm chứng",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thử nghiệm",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "ontick-trong-mql5-co-chay-mot-lan-cho-moi-tick-khong",
+  "lap-lich-ontimer-cho-ea-mt5-va-kiem-tra-lan-chay-bi-bo-qua",
+  "tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai"
+ ],
+ "html": "<p>Hai tệp xuất có độ chi tiết khác nhau. Bars lưu dữ liệu đã tổng hợp theo khung thời gian, còn Ticks lưu từng cập nhật có sẵn từ nguồn. Chọn loại tệp theo câu hỏi bạn cần trả lời, trước khi tạo bảng tính.</p>\n<h2 id=\"setup\">Thiết lập</h2><p>Trong Market Watch, mở Symbols từ menu chuột phải. Chọn mã và vào tab Bars hoặc Ticks. Đặt khoảng ngày, chọn khung nếu đang dùng Bars, rồi bấm Request và Export. Lưu tên tệp kèm mã đầy đủ, máy chủ, khung và hai mốc thời gian. Một số bảng tính tự đổi định dạng ngày nên nên nhập cột thời gian với kiểu rõ ràng.</p>\n<h2 id=\"verify\">Cách kiểm chứng</h2><p>Chọn vài dòng đầu và cuối để đối chiếu với terminal. Tệp Bars thích hợp đọc OHLC theo nến. khi cần biết Bid hay Ask đổi trong cùng một phút, tệp Ticks phù hợp hơn. Chỉ xem trường Last và khối lượng nếu nguồn cung cấp dữ liệu tương ứng.</p>\n<h2 id=\"example\">Tình huống thử nghiệm</h2><p>Nếu hai tick có cùng giờ đến giây nhưng khác mili giây, hãy giữ cả hai và kiểm tra độ chính xác của cột thời gian trước khi sắp xếp.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/market_watch\">MetaTrader 5 Help</a></li><li><a href=\"/vi/tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai\">Tìm đúng Data Folder của MT5 khi máy có nhiều bản cài</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

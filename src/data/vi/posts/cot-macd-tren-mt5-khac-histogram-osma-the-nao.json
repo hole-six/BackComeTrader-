@@ -1,0 +1,62 @@
+{
+ "slug": "cot-macd-tren-mt5-khac-histogram-osma-the-nao",
+ "lang": "vi",
+ "url": "/vi/cot-macd-tren-mt5-khac-histogram-osma-the-nao",
+ "title": "Cột MACD trên MT5 khác histogram OsMA thế nào?",
+ "seoTitle": "Cột MACD trên MT5 khác histogram OsMA thế nào?",
+ "description": "Cột trong chỉ báo MACD tích hợp của MT5 biểu diễn đường chính từ hai EMA. Một số giao diện gọi phần chênh lệch giữa đường chính và đường tín hiệu là…",
+ "excerpt": "Cột trong chỉ báo MACD tích hợp của MT5 biểu diễn đường chính từ hai EMA. Một số giao diện gọi phần chênh lệch giữa đường chính và đường tín hiệu là histogram. Để đối chiếu số liệu, hãy xác định đang đọc đại lượng nào ngay cả khi hai màn hình dùng tên giống nhau.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Phân Tích Kỹ Thuật"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "charts",
+ "seriesOrder": 114,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Nếu hai nền tảng vẫn lệch, kiểm tra cách làm mượt đường tín hiệu, nguồn giá và thời điểm mở nến. So thêm vài nến liên tiếp, nhất là quanh điểm hai…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập trên biểu đồ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách đọc và kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống trên chart",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "cach-doc-atr-tren-mt5-theo-gia-point-va-pip",
+  "so-bollinger-bands-va-envelopes-tren-cung-bieu-do-mt5",
+  "cach-doc-ohlc-va-chi-bao-bang-data-window-mt5"
+ ],
+ "html": "<p>Cột trong chỉ báo MACD tích hợp của MT5 biểu diễn đường chính từ hai EMA. Một số giao diện gọi phần chênh lệch giữa đường chính và đường tín hiệu là histogram. Để đối chiếu số liệu, hãy xác định đang đọc đại lượng nào ngay cả khi hai màn hình dùng tên giống nhau.</p>\n<h2 id=\"setup\">Thiết lập trên biểu đồ</h2><p>Thêm MACD và Moving Average of Oscillator lên cùng một chart. Dùng cùng chu kỳ nhanh, chậm, tín hiệu và cùng nguồn giá nếu các trường tương ứng có sẵn. Mở Data Window trên một nến đã đóng, ghi MACD chính và tín hiệu, rồi trừ hai giá trị theo thứ tự.</p>\n<h2 id=\"verify\">Cách đọc và kiểm tra</h2><p>Nếu hai nền tảng vẫn lệch, kiểm tra cách làm mượt đường tín hiệu, nguồn giá và thời điểm mở nến. So thêm vài nến liên tiếp, nhất là quanh điểm hai đường giao nhau. OsMA quanh 0 khi hai đường gần nhau, trong khi cột MACD chính có thể vẫn khá cao.</p>\n<h2 id=\"example\">Tình huống trên chart</h2><p>MACD chính 0,00120 và tín hiệu 0,00100 cho chênh lệch 0,00020. Cột đang hiển thị 0,00120 là đại lượng chính, còn 0,00020 là khoảng cách giữa hai đường.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/indicators/oscillators/macd\">MetaTrader 5 Help</a></li><li><a href=\"/vi/chi-bao\">Thư viện chỉ báo BackComTrader</a></li><li><a href=\"/vi/cach-doc-ohlc-va-chi-bao-bang-data-window-mt5\">Cách đọc OHLC và chỉ báo bằng Data Window MT5</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

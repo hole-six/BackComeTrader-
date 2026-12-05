@@ -1,0 +1,62 @@
+{
+ "slug": "kiem-tra-yeu-cau-lenh-bang-ordercheck-tren-mql5-truoc-khi-gui",
+ "lang": "vi",
+ "url": "/vi/kiem-tra-yeu-cau-lenh-bang-ordercheck-tren-mql5-truoc-khi-gui",
+ "title": "Kiểm tra yêu cầu lệnh bằng OrderCheck trên MQL5 trước khi gửi",
+ "seoTitle": "Kiểm tra yêu cầu lệnh bằng OrderCheck trên MQL5 trước khi gửi",
+ "description": "OrderCheck nhận MqlTradeRequest và ghi kết quả vào MqlTradeCheckResult. Dùng nó trong môi trường thử để xem yêu cầu hợp lệ ở thời điểm kiểm tra hay bị…",
+ "excerpt": "OrderCheck nhận MqlTradeRequest và ghi kết quả vào MqlTradeCheckResult. Dùng nó trong môi trường thử để xem yêu cầu hợp lệ ở thời điểm kiểm tra hay bị vướng thông số, tài khoản hoặc phần ký quỹ. Một lần kiểm tra thành công không đảm bảo thao tác sau đó sẽ khớp, vì giá và trạng thái tài khoản có thể đổi.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "tools",
+ "seriesOrder": 156,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "So Free Margin và Margin dự kiến trong kết quả cùng thông số tài khoản. Nếu yêu cầu cần sửa, tạo lại thông số và chạy check mới; không âm thầm tăng lot…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách kiểm chứng",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thử nghiệm",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "mt5-yeu-cau-chung-chi-khi-doi-may-kiem-tra-gi",
+  "mt5-bao-da-dong-vi-the-hoac-da-co-yeu-cau-dong",
+  "tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai"
+ ],
+ "html": "<p>OrderCheck nhận MqlTradeRequest và ghi kết quả vào MqlTradeCheckResult. Dùng nó trong môi trường thử để xem yêu cầu hợp lệ ở thời điểm kiểm tra hay bị vướng thông số, tài khoản hoặc phần ký quỹ. Một lần kiểm tra thành công không đảm bảo thao tác sau đó sẽ khớp, vì giá và trạng thái tài khoản có thể đổi.</p>\n<h2 id=\"setup\">Thiết lập</h2><p>Khi xây log, ghi boolean của OrderCheck, retcode và comment cùng symbol, loại lệnh và khối lượng. Dùng GetLastError cho lỗi runtime từ lệnh gọi khi thích hợp. Giữ riêng mã lỗi runtime với trường retcode để người đọc không tra nhầm bảng mã.</p>\n<h2 id=\"verify\">Cách kiểm chứng</h2><p>So Free Margin và Margin dự kiến trong kết quả cùng thông số tài khoản. Nếu yêu cầu cần sửa, tạo lại thông số và chạy check mới; không âm thầm tăng lot để phù hợp giới hạn tối thiểu. Môi trường demo dùng cho đối chiếu trước khi đưa quy trình vào hoạt động.</p>\n<h2 id=\"example\">Tình huống thử nghiệm</h2><p>Tạo một yêu cầu kiểm tra với volume không đúng bước đã lấy từ Specification, rồi một yêu cầu đúng bước trên cùng demo. Đối chiếu kết quả và lý do từ chối mà không gọi OrderSend trong bài thử này.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.mql5.com/en/docs/trading/ordercheck\">Tài liệu chính thức MQL5</a></li><li><a href=\"/vi/tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai\">Tìm đúng Data Folder của MT5 khi máy có nhiều bản cài</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

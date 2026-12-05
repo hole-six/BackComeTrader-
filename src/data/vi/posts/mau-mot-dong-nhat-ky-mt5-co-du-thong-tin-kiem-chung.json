@@ -1,0 +1,62 @@
+{
+ "slug": "mau-mot-dong-nhat-ky-mt5-co-du-thong-tin-kiem-chung",
+ "lang": "vi",
+ "url": "/vi/mau-mot-dong-nhat-ky-mt5-co-du-thong-tin-kiem-chung",
+ "title": "Mẫu một dòng nhật ký MT5 có đủ thông tin kiểm chứng",
+ "seoTitle": "Mẫu một dòng nhật ký MT5 có đủ thông tin kiểm chứng",
+ "description": "Một dòng nhật ký tốt có mã giao dịch, hướng, volume, thời gian vào–ra, căn cứ thao tác và mã ticket. Dùng số từ History để tránh ghi giá dự kiến như…",
+ "excerpt": "Một dòng nhật ký tốt có mã giao dịch, hướng, volume, thời gian vào–ra, căn cứ thao tác và mã ticket. Dùng số từ History để tránh ghi giá dự kiến như giá đã khớp.",
+ "category": "quan-ly-von",
+ "categoryName": "Quản Lý Vốn & Tâm Lý",
+ "categories": [
+  "quan-ly-von",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Quản Lý Vốn & Tâm Lý"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "reports",
+ "seriesOrder": 157,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Dùng cột nhận xét để ghi điều đáng kiểm tra ở lần sau và một liên kết tới ảnh hoặc đoạn log. Chốt ngay sau sự kiện, rồi chỉnh có ghi ngày nếu phát hiện…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Cột dữ liệu cần giữ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Đối chiếu kết quả",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ trong báo cáo",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "doc-growth-va-balance-cua-mot-signal-mt5-khi-co-nap-rut",
+  "do-do-lech-khop-khi-sao-chep-signal-giua-hai-tai-khoan-mt5",
+  "xuat-trading-report-mt5-va-doi-chieu-tong-lai-lo"
+ ],
+ "html": "<p>Một dòng nhật ký tốt có mã giao dịch, hướng, volume, thời gian vào–ra, căn cứ thao tác và mã ticket. Dùng số từ History để tránh ghi giá dự kiến như giá đã khớp.</p>\n<h2 id=\"setup\">Cột dữ liệu cần giữ</h2><p>Thêm cột đơn vị tài khoản, mức bảo vệ được chấp nhận và lý do thoát. Nếu lệnh chia nhiều lần, lưu mã Position ID và một bảng phụ gồm từng deal thay vì dồn mọi giá vào một ô.</p>\n<h2 id=\"verify\">Đối chiếu kết quả</h2><p>Dùng cột nhận xét để ghi điều đáng kiểm tra ở lần sau và một liên kết tới ảnh hoặc đoạn log. Chốt ngay sau sự kiện, rồi chỉnh có ghi ngày nếu phát hiện báo cáo thay đổi.</p>\n<h2 id=\"example\">Ví dụ trong báo cáo</h2><p>Dòng thử “EURUSD · Buy · 0,20 · ticket demo 101 · giờ server 10:03 · thoát theo kế hoạch” còn thiếu giá khớp và chi phí. Bổ sung hai nhóm dữ liệu đó trước khi tổng hợp tháng.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading_advanced/history_report\">MetaTrader 5 Help</a></li><li><a href=\"/vi/xuat-trading-report-mt5-va-doi-chieu-tong-lai-lo\">Xuất Trading Report MT5 và đối chiếu tổng lãi lỗ</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

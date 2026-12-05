@@ -1,0 +1,62 @@
+{
+ "slug": "ordercalcmargin-mt5-khac-ky-quy-thuc-te-cua-tai-khoan-the-nao",
+ "lang": "vi",
+ "url": "/vi/ordercalcmargin-mt5-khac-ky-quy-thuc-te-cua-tai-khoan-the-nao",
+ "title": "OrderCalcMargin MT5 khác ký quỹ thực tế của tài khoản thế nào?",
+ "seoTitle": "OrderCalcMargin MT5 khác ký quỹ thực tế của tài khoản thế nào?",
+ "description": "OrderCalcMargin trên MT5 ước tính ký quỹ cho một yêu cầu giả định trong điều kiện hiện tại, theo tiền tệ tài khoản. Phép tính này không đưa các vị thế…",
+ "excerpt": "OrderCalcMargin trên MT5 ước tính ký quỹ cho một yêu cầu giả định trong điều kiện hiện tại, theo tiền tệ tài khoản. Phép tính này không đưa các vị thế và lệnh chờ hiện có vào cùng một phép tổng. Vì vậy, nó có phạm vi khác giá trị Margin ở tab Trade.",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức Cơ Bản",
+ "categories": [
+  "kien-thuc",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Kiến Thức Cơ Bản"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "basics",
+ "seriesOrder": 195,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Tách ký quỹ cho một lệnh đơn lẻ khỏi phần thay đổi của toàn tài khoản. Chênh lệch có thể phụ thuộc chế độ hạch toán, vị thế đang có, báo giá và thông…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thông số cần đọc",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ với dữ liệu giả định",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "chuyen-tai-khoan-demo-mt5-android-sang-may-khac-bang-qr",
+  "doc-tung-muc-gia-trong-depth-of-market-cua-mt5",
+  "doc-bang-specification-cua-mot-ma-tren-mt5"
+ ],
+ "html": "<p>OrderCalcMargin trên MT5 ước tính ký quỹ cho một yêu cầu giả định trong điều kiện hiện tại, theo tiền tệ tài khoản. Phép tính này không đưa các vị thế và lệnh chờ hiện có vào cùng một phép tổng. Vì vậy, nó có phạm vi khác giá trị Margin ở tab Trade.</p>\n<h2 id=\"setup\">Thông số cần đọc</h2><p>Khi thử công cụ trên demo, lưu symbol, phía, lot, giá nhập và giờ báo giá. Đọc kết quả cùng trạng thái thành công của hàm. So với trường ký quỹ dự kiến trong OrderCheck nếu mục tiêu là hiểu được yêu cầu mới trong trạng thái tài khoản đó.</p>\n<h2 id=\"verify\">Cách đối chiếu</h2><p>Tách ký quỹ cho một lệnh đơn lẻ khỏi phần thay đổi của toàn tài khoản. Chênh lệch có thể phụ thuộc chế độ hạch toán, vị thế đang có, báo giá và thông số máy chủ. Luôn lưu tên máy chủ khi tái lập phép kiểm.</p>\n<h2 id=\"example\">Ví dụ với dữ liệu giả định</h2><p>Một hàm trả 120 USD cho yêu cầu demo không có nghĩa Margin sẽ tăng chính xác 120 USD khi khớp. So ước tính, kết quả kiểm tra và chênh lệch Margin trước/sau trong ba cột riêng.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.mql5.com/en/docs/trading/ordercalcmargin\">Tài liệu chính thức MQL5</a></li><li><a href=\"/vi/doc-bang-specification-cua-mot-ma-tren-mt5\">Đọc bảng Specification của một mã trên MT5</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

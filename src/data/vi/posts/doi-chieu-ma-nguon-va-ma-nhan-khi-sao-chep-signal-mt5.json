@@ -1,0 +1,62 @@
+{
+ "slug": "doi-chieu-ma-nguon-va-ma-nhan-khi-sao-chep-signal-mt5",
+ "lang": "vi",
+ "url": "/vi/doi-chieu-ma-nguon-va-ma-nhan-khi-sao-chep-signal-mt5",
+ "title": "Đối chiếu mã nguồn và mã nhận khi sao chép Signal MT5",
+ "seoTitle": "Đối chiếu mã nguồn và mã nhận khi sao chép Signal MT5",
+ "description": "Lập danh sách symbol phía nguồn từ lịch sử Signal. Với mỗi mã, ghi tên thực tế phía nhận, hậu tố và thông số hợp đồng. Dùng dữ liệu của đúng máy chủ…",
+ "excerpt": "Lập danh sách symbol phía nguồn từ lịch sử Signal. Với mỗi mã, ghi tên thực tế phía nhận, hậu tố và thông số hợp đồng. Dùng dữ liệu của đúng máy chủ thay vì suy từ cách viết tên trong quảng cáo.",
+ "category": "huong-dan",
+ "categoryName": "Hướng Dẫn Sàn",
+ "categories": [
+  "huong-dan",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Hướng Dẫn Sàn"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "guides",
+ "seriesOrder": 113,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Với giao dịch không được sao chép, xem log để tìm bằng chứng về symbol và kiểm tra riêng điều kiện phiên, thể tích tối thiểu và quyền giao dịch. Cách…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Chuẩn bị",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Thao tác và xác nhận",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thực hành",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "kiem-tra-sl-va-tp-da-sao-chep-trong-mt5-signals",
+  "signal-sao-chep-lenh-mt5-khac-canh-bao-gia-nhu-the-nao",
+  "su-khac-nhau-giua-mt4-va-mt5"
+ ],
+ "html": "<p>Lập danh sách symbol phía nguồn từ lịch sử Signal. Với mỗi mã, ghi tên thực tế phía nhận, hậu tố và thông số hợp đồng. Dùng dữ liệu của đúng máy chủ thay vì suy từ cách viết tên trong quảng cáo.</p>\n<h2 id=\"setup\">Chuẩn bị</h2><p>So tiền tệ báo giá, contract size, bước volume và phiên giao dịch trong Specification. Khi thông tin thiếu, đánh dấu cần xác minh trước khi bật sao chép. Cùng tài sản cơ sở chưa đủ để khẳng định hai hợp đồng tương đương.</p>\n<h2 id=\"verify\">Thao tác và xác nhận</h2><p>Với giao dịch không được sao chép, xem log để tìm bằng chứng về symbol và kiểm tra riêng điều kiện phiên, thể tích tối thiểu và quyền giao dịch. Cách này giúp tránh quy mọi trường hợp về hậu tố.</p>\n<h2 id=\"example\">Tình huống thực hành</h2><p>Nguồn có XAUUSD nhưng bên nhận có hai mã GOLD và XAUUSDm. Lập bảng các thông số trước để biết mã nào cần xác minh với nhà cung cấp hoặc sàn.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/signals/signal_subscriber\">MetaTrader 5 Help</a></li><li><a href=\"/vi/su-khac-nhau-giua-mt4-va-mt5\">Sự Khác Nhau Giữa MT4 Và MT5: Trader Nên Chọn Nền Tảng Nào?</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

@@ -1,0 +1,62 @@
+{
+ "slug": "do-do-lech-khop-khi-sao-chep-signal-giua-hai-tai-khoan-mt5",
+ "lang": "vi",
+ "url": "/vi/do-do-lech-khop-khi-sao-chep-signal-giua-hai-tai-khoan-mt5",
+ "title": "Đo độ lệch khớp khi sao chép Signal giữa hai tài khoản MT5",
+ "seoTitle": "Đo độ lệch khớp khi sao chép Signal giữa hai tài khoản MT5",
+ "description": "Chọn một lần sao chép có đủ thời gian, hướng, biểu tượng mã và giá khớp của phía nguồn lẫn phía nhận. Chỉ ghép các lần khớp tương ứng cùng hành động…",
+ "excerpt": "Chọn một lần sao chép có đủ thời gian, hướng, biểu tượng mã và giá khớp của phía nguồn lẫn phía nhận. Chỉ ghép các lần khớp tương ứng cùng hành động, ví dụ mở Buy với mở Buy.",
+ "category": "quan-ly-von",
+ "categoryName": "Quản Lý Vốn & Tâm Lý",
+ "categories": [
+  "quan-ly-von",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Quản Lý Vốn & Tâm Lý"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "reports",
+ "seriesOrder": 105,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Tính chênh lệch có dấu theo hướng lệnh và lưu giá trị theo tick hoặc point đã ghi rõ. Xem nhiều lần khớp trong cùng phiên để tránh kết luận từ một giao…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Cột dữ liệu cần giữ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Đối chiếu kết quả",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ trong báo cáo",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "do-chenh-lech-gia-yeu-cau-va-gia-khop-ea-mt5-tren-tai-khoan-demo",
+  "phan-biet-tai-khoan-mql5-va-tai-khoan-nhan-signal-mt5",
+  "xuat-trading-report-mt5-va-doi-chieu-tong-lai-lo"
+ ],
+ "html": "<p>Chọn một lần sao chép có đủ thời gian, hướng, biểu tượng mã và giá khớp của phía nguồn lẫn phía nhận. Chỉ ghép các lần khớp tương ứng cùng hành động, ví dụ mở Buy với mở Buy.</p>\n<h2 id=\"setup\">Cột dữ liệu cần giữ</h2><p>Đưa hai giờ về cùng múi giờ. Nếu tên mã có hậu tố khác, kiểm tra hợp đồng và đơn vị trước khi lấy hiệu giá. Giữ riêng độ lệch giữa giá khớp và độ trễ giữa hai thời điểm.</p>\n<h2 id=\"verify\">Đối chiếu kết quả</h2><p>Tính chênh lệch có dấu theo hướng lệnh và lưu giá trị theo tick hoặc point đã ghi rõ. Xem nhiều lần khớp trong cùng phiên để tránh kết luận từ một giao dịch bất thường.</p>\n<h2 id=\"example\">Ví dụ trong báo cáo</h2><p>Nếu Buy nguồn khớp 1,10000 và Buy nhận khớp 1,10008 trên cùng quy ước EURUSD năm chữ số, giá nhận cao hơn 8 point. Chỉ đổi thành tiền sau khi có volume và thông số tick phía nhận.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/signals/signal_subscriber\">MetaTrader 5 Help</a></li><li><a href=\"/vi/xuat-trading-report-mt5-va-doi-chieu-tong-lai-lo\">Xuất Trading Report MT5 và đối chiếu tổng lãi lỗ</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

@@ -1,0 +1,62 @@
+{
+ "slug": "ghi-lai-vung-da-khung-cua-supply-demand-xauusd-tren-mt5",
+ "lang": "vi",
+ "url": "/vi/ghi-lai-vung-da-khung-cua-supply-demand-xauusd-tren-mt5",
+ "title": "Ghi lại vùng đa khung của Supply Demand XAUUSD trên MT5",
+ "seoTitle": "Ghi lại vùng đa khung của Supply Demand XAUUSD trên MT5",
+ "description": "Supply Demand XAUUSD trong thư viện BackComTrader trình bày vùng cung cầu đa khung trên biểu đồ vàng. Để đọc nhất quán, nhật ký nên phân biệt khung của…",
+ "excerpt": "Supply Demand XAUUSD trong thư viện BackComTrader trình bày vùng cung cầu đa khung trên biểu đồ vàng. Để đọc nhất quán, nhật ký nên phân biệt khung của vùng, khung đang mở trên chart và thời điểm bạn thực sự quan sát vùng xuất hiện.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Phân Tích Kỹ Thuật"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "charts",
+ "seriesOrder": 238,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Đổi sang khung thấp hơn để quan sát các nến tiếp xúc vùng. Giữ ảnh đầu làm chuẩn và ghi riêng những thay đổi về vị trí hoặc thời điểm. Nếu một khung có…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập trên biểu đồ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách đọc và kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống trên chart",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "cach-doc-atr-tren-mt5-theo-gia-point-va-pip",
+  "so-bollinger-bands-va-envelopes-tren-cung-bieu-do-mt5",
+  "cach-doc-ohlc-va-chi-bao-bang-data-window-mt5"
+ ],
+ "html": "<p>Supply Demand XAUUSD trong thư viện BackComTrader trình bày vùng cung cầu đa khung trên biểu đồ vàng. Để đọc nhất quán, nhật ký nên phân biệt khung của vùng, khung đang mở trên chart và thời điểm bạn thực sự quan sát vùng xuất hiện.</p>\n<h2 id=\"setup\">Thiết lập trên biểu đồ</h2><p>Trên MT5 desktop, mở đúng biến thể XAUUSD có dữ liệu. Gắn bản chỉ báo phù hợp và bắt đầu bằng mặc định theo hướng dẫn của tác giả. Chụp lại chart ở một nến đã đóng. Với một vùng đang xem, ghi mép trên, mép dưới, tên khung nếu được hiển thị và thời điểm đọc.</p>\n<h2 id=\"verify\">Cách đọc và kiểm tra</h2><p>Đổi sang khung thấp hơn để quan sát các nến tiếp xúc vùng. Giữ ảnh đầu làm chuẩn và ghi riêng những thay đổi về vị trí hoặc thời điểm. Nếu một khung có lịch sử ngắn hoặc cách chia giờ khác nguồn bạn tham khảo, xác nhận dữ liệu trước khi so hai ảnh.</p>\n<h2 id=\"example\">Tình huống trên chart</h2><p>Ví dụ ghi “vùng H4, xem trên M15, 2.310–2.315, quan sát sau nến M15 đóng”. Ghi chép có thể kiểm tra lại ngay cả khi hình vẽ thay đổi sau đó.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://backcomtrader.vn/vi/chi-bao#supply-demand-xauusd\">Tài liệu BackComTrader</a></li><li><a href=\"/vi/cach-doc-ohlc-va-chi-bao-bang-data-window-mt5\">Cách đọc OHLC và chỉ báo bằng Data Window MT5</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

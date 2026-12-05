@@ -1,0 +1,62 @@
+{
+ "slug": "phan-biet-tien-co-so-tien-lai-va-tien-ky-quy-cua-ma-mt5",
+ "lang": "vi",
+ "url": "/vi/phan-biet-tien-co-so-tien-lai-va-tien-ky-quy-cua-ma-mt5",
+ "title": "Phân biệt tiền cơ sở, tiền lãi và tiền ký quỹ của mã MT5",
+ "seoTitle": "Phân biệt tiền cơ sở, tiền lãi và tiền ký quỹ của mã MT5",
+ "description": "Thông số của một mã MT5 có thể phân biệt tiền cơ sở, tiền tính lãi lỗ và tiền tính ký quỹ. Đây là ba thuộc tính của mã; tiền tệ tài khoản là một thông…",
+ "excerpt": "Thông số của một mã MT5 có thể phân biệt tiền cơ sở, tiền tính lãi lỗ và tiền tính ký quỹ. Đây là ba thuộc tính của mã; tiền tệ tài khoản là một thông tin khác. Đọc chúng trước khi ghép báo giá với báo cáo tài khoản.",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức Cơ Bản",
+ "categories": [
+  "kien-thuc",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Kiến Thức Cơ Bản"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "basics",
+ "seriesOrder": 191,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Khi kiểm tra một phép quy đổi, đánh dấu rõ số nào tính tại tiền của mã, số nào đã quy đổi ra tiền tài khoản. Giữ tỷ giá và thời điểm giả định riêng.…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thông số cần đọc",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ với dữ liệu giả định",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "phan-biet-awesome-oscillator-voi-accelerator-oscillator-tren-mt5",
+  "doc-tung-muc-gia-trong-depth-of-market-cua-mt5",
+  "doc-bang-specification-cua-mot-ma-tren-mt5"
+ ],
+ "html": "<p>Thông số của một mã MT5 có thể phân biệt tiền cơ sở, tiền tính lãi lỗ và tiền tính ký quỹ. Đây là ba thuộc tính của mã; tiền tệ tài khoản là một thông tin khác. Đọc chúng trước khi ghép báo giá với báo cáo tài khoản.</p>\n<h2 id=\"setup\">Thông số cần đọc</h2><p>Mở Specification của đúng mã hoặc tra các thuộc tính SYMBOL_CURRENCY_BASE, SYMBOL_CURRENCY_PROFIT và SYMBOL_CURRENCY_MARGIN nếu đọc từ MQL5. Ghi thêm đơn vị tài khoản, mode tính và quy cách hợp đồng. Hai mã có tên gần giống có thể được thiết lập khác nhau.</p>\n<h2 id=\"verify\">Cách đối chiếu</h2><p>Khi kiểm tra một phép quy đổi, đánh dấu rõ số nào tính tại tiền của mã, số nào đã quy đổi ra tiền tài khoản. Giữ tỷ giá và thời điểm giả định riêng. Tránh quy đổi lần nữa nếu kết quả lấy từ hàm đã trả tiền tài khoản.</p>\n<h2 id=\"example\">Ví dụ với dữ liệu giả định</h2><p>Ví dụ mã demo ghi Profit currency là JPY nhưng tài khoản dùng USD. Một khoản 150 JPY không thể nhập thẳng thành 150 USD; cần xác minh dòng dữ liệu là số trước hay sau quy đổi.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.mql5.com/en/docs/constants/environment_state/marketinfoconstants\">Tài liệu chính thức MQL5</a></li><li><a href=\"/vi/doc-bang-specification-cua-mot-ma-tren-mt5\">Đọc bảng Specification của một mã trên MT5</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

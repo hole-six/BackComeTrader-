@@ -1,0 +1,62 @@
+{
+ "slug": "doc-time-sales-mt5-de-phan-biet-giao-dich-khop-va-bao-gia",
+ "lang": "vi",
+ "url": "/vi/doc-time-sales-mt5-de-phan-biet-giao-dich-khop-va-bao-gia",
+ "title": "Đọc Time & Sales MT5 để phân biệt giao dịch khớp và báo giá",
+ "seoTitle": "Đọc Time & Sales MT5 để phân biệt giao dịch khớp và báo giá",
+ "description": "Time & Sales trong MT5 có thể hiển thị các giao dịch đã khớp của mã qua sở khi nguồn dữ liệu hỗ trợ. Một bản ghi ở đây khác với mức giá đang được báo…",
+ "excerpt": "Time & Sales trong MT5 có thể hiển thị các giao dịch đã khớp của mã qua sở khi nguồn dữ liệu hỗ trợ. Một bản ghi ở đây khác với mức giá đang được báo trong Market Depth. Nó cũng không xác nhận lệnh tài khoản cá nhân đã được khớp.",
+ "category": "quan-ly-von",
+ "categoryName": "Quản Lý Vốn & Tâm Lý",
+ "categories": [
+  "quan-ly-von",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Quản Lý Vốn & Tâm Lý"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "reports",
+ "seriesOrder": 287,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Nếu xuất CSV, giữ timestamp gốc và các cột Bid, Ask cùng Last. Khi đối chiếu lệnh của tài khoản, dùng History → Deals và ticket để xác nhận; không gộp…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Cột dữ liệu cần giữ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Đối chiếu kết quả",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ trong báo cáo",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "cach-doc-giao-dich-close-by-tren-mt5",
+  "phan-biet-dang-nhap-mql5-community-va-tai-khoan-giao-dich-mt5",
+  "xuat-trading-report-mt5-va-doi-chieu-tong-lai-lo"
+ ],
+ "html": "<p>Time &amp; Sales trong MT5 có thể hiển thị các giao dịch đã khớp của mã qua sở khi nguồn dữ liệu hỗ trợ. Một bản ghi ở đây khác với mức giá đang được báo trong Market Depth. Nó cũng không xác nhận lệnh tài khoản cá nhân đã được khớp.</p>\n<h2 id=\"setup\">Cột dữ liệu cần giữ</h2><p>Mở Depth of Market của mã demo có dữ liệu, bật Time &amp; Sales và quan sát Time, Last, Volume và hướng nếu có. Kiểm tra có bộ lọc volume đang ẩn giao dịch nhỏ hay không. Ghi tên mã, phiên và cách xác định chiều trước khi đưa số liệu vào báo cáo.</p>\n<h2 id=\"verify\">Đối chiếu kết quả</h2><p>Nếu xuất CSV, giữ timestamp gốc và các cột Bid, Ask cùng Last. Khi đối chiếu lệnh của tài khoản, dùng History → Deals và ticket để xác nhận; không gộp các dòng tape bên ngoài thành giao dịch của mình.</p>\n<h2 id=\"example\">Ví dụ trong báo cáo</h2><p>Ví dụ tape cho thấy hai lần khớp cùng giá 100,20 trong một giây. Điều đó mô tả hoạt động được nguồn ghi nhận; History của tài khoản demo vẫn cần có deal riêng mới kết luận lệnh đó đã khớp.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/depth_of_market\">MetaTrader 5 Help</a></li><li><a href=\"/vi/xuat-trading-report-mt5-va-doi-chieu-tong-lai-lo\">Xuất Trading Report MT5 và đối chiếu tổng lãi lỗ</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

@@ -1,0 +1,62 @@
+{
+ "slug": "xem-ly-do-dong-vi-the-mt5-sl-tp-stop-out-hay-thao-tac-tay",
+ "lang": "vi",
+ "url": "/vi/xem-ly-do-dong-vi-the-mt5-sl-tp-stop-out-hay-thao-tac-tay",
+ "title": "Xem lý do đóng vị thế MT5: SL, TP, Stop Out hay thao tác tay",
+ "seoTitle": "Xem lý do đóng vị thế MT5: SL, TP, Stop Out hay thao tác tay",
+ "description": "Khi vị thế biến mất khỏi Trade, giá đóng giống một mức bạn từng đặt chưa chứng minh lý do đóng. Với MT5, hãy đọc dữ liệu của deal thoát và đối chiếu mã…",
+ "excerpt": "Khi vị thế biến mất khỏi Trade, giá đóng giống một mức bạn từng đặt chưa chứng minh lý do đóng. Với MT5, hãy đọc dữ liệu của deal thoát và đối chiếu mã lý do nếu bạn có bản xuất hoặc công cụ đọc DEAL_REASON.",
+ "category": "quan-ly-von",
+ "categoryName": "Quản Lý Vốn & Tâm Lý",
+ "categories": [
+  "quan-ly-von",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Quản Lý Vốn & Tâm Lý"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "reports",
+ "seriesOrder": 159,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Ghi giá đã khớp và giá mức kích hoạt thành hai trường riêng. Nếu giao diện chỉ có comment và giá, dùng Journal hoặc hỏi bộ phận hỗ trợ để xác minh mã…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Cột dữ liệu cần giữ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Đối chiếu kết quả",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ trong báo cáo",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "thu-xem-ea-mt5-co-mo-lai-vi-the-sau-khi-ban-dong-tay-khong",
+  "doc-growth-va-balance-cua-mot-signal-mt5-khi-co-nap-rut",
+  "xuat-trading-report-mt5-va-doi-chieu-tong-lai-lo"
+ ],
+ "html": "<p>Khi vị thế biến mất khỏi Trade, giá đóng giống một mức bạn từng đặt chưa chứng minh lý do đóng. Với MT5, hãy đọc dữ liệu của deal thoát và đối chiếu mã lý do nếu bạn có bản xuất hoặc công cụ đọc DEAL_REASON.</p>\n<h2 id=\"setup\">Cột dữ liệu cần giữ</h2><p>Vào History, tìm deal thoát theo mã, thời gian và quan hệ vị thế. Phân loại các nguyên nhân MT5 hỗ trợ, chẳng hạn Stop Loss, Take Profit hoặc Stop Out. Nếu dữ liệu ghi hành động từ client, mobile, web hoặc Expert, giữ nhãn nguồn đó thay vì suy diễn người nào thao tác.</p>\n<h2 id=\"verify\">Đối chiếu kết quả</h2><p>Ghi giá đã khớp và giá mức kích hoạt thành hai trường riêng. Nếu giao diện chỉ có comment và giá, dùng Journal hoặc hỏi bộ phận hỗ trợ để xác minh mã lý do. Một comment do hệ thống thêm có thể hữu ích nhưng vẫn cần khớp đúng ticket.</p>\n<h2 id=\"example\">Ví dụ trong báo cáo</h2><p>Trong một giả lập, lệnh mua đóng dưới mức Stop Loss đã ghi từ trước. Không kết luận người dùng tự đóng chỉ vì khác giá. Nếu deal ghi lý do SL, lưu điều đó kèm giá kích hoạt, giá khớp và giờ máy chủ.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.mql5.com/en/docs/constants/tradingconstants/dealproperties\">Tài liệu chính thức MQL5</a></li><li><a href=\"/vi/xuat-trading-report-mt5-va-doi-chieu-tong-lai-lo\">Xuất Trading Report MT5 và đối chiếu tổng lãi lỗ</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

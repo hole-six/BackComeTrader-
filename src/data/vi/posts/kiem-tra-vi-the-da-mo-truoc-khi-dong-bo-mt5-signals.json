@@ -1,0 +1,62 @@
+{
+ "slug": "kiem-tra-vi-the-da-mo-truoc-khi-dong-bo-mt5-signals",
+ "lang": "vi",
+ "url": "/vi/kiem-tra-vi-the-da-mo-truoc-khi-dong-bo-mt5-signals",
+ "title": "Kiểm tra vị thế đã mở trước khi đồng bộ MT5 Signals",
+ "seoTitle": "Kiểm tra vị thế đã mở trước khi đồng bộ MT5 Signals",
+ "description": "Trước khi khởi động hoặc nối lại sao chép, mở Trade và lưu danh sách symbol, hướng, volume cùng ticket đang có. Tách lệnh tay, lệnh EA và lệnh đã sao…",
+ "excerpt": "Trước khi khởi động hoặc nối lại sao chép, mở Trade và lưu danh sách symbol, hướng, volume cùng ticket đang có. Tách lệnh tay, lệnh EA và lệnh đã sao chép bằng thông tin bạn có.",
+ "category": "huong-dan",
+ "categoryName": "Hướng Dẫn Sàn",
+ "categories": [
+  "huong-dan",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Hướng Dẫn Sàn"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "guides",
+ "seriesOrder": 121,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Ghi snapshot trước và sau trong môi trường thử phù hợp. Nếu có chênh lệch, theo History và Journal để xác định nó đến từ khớp mới, sửa vị thế hay thao…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Chuẩn bị",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Thao tác và xác nhận",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thực hành",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "kiem-tra-sl-va-tp-da-sao-chep-trong-mt5-signals",
+  "dong-mot-phan-vi-the-trong-mt5-desktop",
+  "su-khac-nhau-giua-mt4-va-mt5"
+ ],
+ "html": "<p>Trước khi khởi động hoặc nối lại sao chép, mở Trade và lưu danh sách symbol, hướng, volume cùng ticket đang có. Tách lệnh tay, lệnh EA và lệnh đã sao chép bằng thông tin bạn có.</p>\n<h2 id=\"setup\">Chuẩn bị</h2><p>Đọc trạng thái tài khoản nguồn ở thời điểm dự định đồng bộ. Xem tùy chọn yêu cầu xác nhận trước khi đồng bộ và các thông báo terminal hiện, vì vị thế mở sẵn có thể khiến quy trình cần quyết định thêm.</p>\n<h2 id=\"verify\">Thao tác và xác nhận</h2><p>Ghi snapshot trước và sau trong môi trường thử phù hợp. Nếu có chênh lệch, theo History và Journal để xác định nó đến từ khớp mới, sửa vị thế hay thao tác ngoài Signal.</p>\n<h2 id=\"example\">Tình huống thực hành</h2><p>Ví dụ tài khoản nhận đã có Buy vàng từ lệnh tay, còn nguồn đang Sell vàng. Rà chế độ tài khoản và trạng thái xử lý đồng bộ trước khi cho phép một giao dịch đồng bộ thực sự diễn ra.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/startworking/settings\">MetaTrader 5 Help</a></li><li><a href=\"/vi/su-khac-nhau-giua-mt4-va-mt5\">Sự Khác Nhau Giữa MT4 Và MT5: Trader Nên Chọn Nền Tảng Nào?</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

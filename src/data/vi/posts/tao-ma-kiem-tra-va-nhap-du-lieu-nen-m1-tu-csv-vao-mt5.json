@@ -1,0 +1,62 @@
+{
+ "slug": "tao-ma-kiem-tra-va-nhap-du-lieu-nen-m1-tu-csv-vao-mt5",
+ "lang": "vi",
+ "url": "/vi/tao-ma-kiem-tra-va-nhap-du-lieu-nen-m1-tu-csv-vao-mt5",
+ "title": "Tạo mã kiểm tra và nhập dữ liệu nến M1 từ CSV vào MT5",
+ "seoTitle": "Tạo mã kiểm tra và nhập dữ liệu nến M1 từ CSV vào MT5",
+ "description": "Dùng Custom Symbol khi muốn mở một bộ nến tự lưu trên chart MT5 mà vẫn giữ riêng dữ liệu mã do sàn cung cấp. Hãy chọn một đoạn đã có bản gốc và đặt tên…",
+ "excerpt": "Dùng Custom Symbol khi muốn mở một bộ nến tự lưu trên chart MT5 mà vẫn giữ riêng dữ liệu mã do sàn cung cấp. Hãy chọn một đoạn đã có bản gốc và đặt tên mã thử nghiệm dễ nhận ra, ví dụ EURUSD_lab_2026.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "tools",
+ "seriesOrder": 162,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Nhập thử vài chục nến M1 trước. Sắp thời gian tăng dần, chỉ giữ một dòng cho mỗi phút và kiểm tra High không thấp hơn Open, Close hoặc Low. Ghi giờ gốc…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách kiểm chứng",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thử nghiệm",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "kiem-tra-high-va-low-cua-csv-truoc-khi-nhap-nen-mt5",
+  "kiem-tra-nen-h1-tao-tu-du-lieu-m1-trong-custom-symbol-mt5",
+  "tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai"
+ ],
+ "html": "<p>Dùng Custom Symbol khi muốn mở một bộ nến tự lưu trên chart MT5 mà vẫn giữ riêng dữ liệu mã do sàn cung cấp. Hãy chọn một đoạn đã có bản gốc và đặt tên mã thử nghiệm dễ nhận ra, ví dụ EURUSD_lab_2026.</p>\n<h2 id=\"setup\">Thiết lập</h2><p>Mở Market Watch → Symbols → Create Custom Symbol. Chọn bộ thông số tham chiếu phù hợp rồi đọc lại digits, tick size và Chart mode. Trong Bars của mã tự tạo, chọn Import Bars, trỏ đến CSV và kiểm tra dấu phân cách, cột thời gian và ánh xạ OHLC trong bản xem trước.</p>\n<h2 id=\"verify\">Cách kiểm chứng</h2><p>Nhập thử vài chục nến M1 trước. Sắp thời gian tăng dần, chỉ giữ một dòng cho mỗi phút và kiểm tra High không thấp hơn Open, Close hoặc Low. Ghi giờ gốc của CSV và phép chuyển giờ nếu có. Sau khi áp dụng, mở chart M1 rồi đổi sang M5 để so theo đúng nhóm phút.</p>\n<h2 id=\"example\">Tình huống thử nghiệm</h2><p>Nếu CSV ghi 13:00 UTC còn bạn gắn nhãn dữ liệu là 15:00 giờ máy chủ, phải lưu độ lệch và ngày áp dụng để lần sau nhập lại được đúng mốc.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading_advanced/custom_instruments\">MetaTrader 5 Help</a></li><li><a href=\"/vi/tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai\">Tìm đúng Data Folder của MT5 khi máy có nhiều bản cài</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

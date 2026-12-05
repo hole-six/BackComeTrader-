@@ -1,0 +1,62 @@
+{
+ "slug": "phan-biet-awesome-oscillator-voi-accelerator-oscillator-tren-mt5",
+ "lang": "vi",
+ "url": "/vi/phan-biet-awesome-oscillator-voi-accelerator-oscillator-tren-mt5",
+ "title": "Phân biệt Awesome Oscillator với Accelerator Oscillator trên MT5",
+ "seoTitle": "Phân biệt Awesome Oscillator với Accelerator Oscillator trên MT5",
+ "description": "Awesome Oscillator, viết tắt AO, dùng chênh lệch giữa hai đường trung bình của giá giữa High và Low. Accelerator Oscillator, viết tắt AC, so AO với…",
+ "excerpt": "Awesome Oscillator, viết tắt AO, dùng chênh lệch giữa hai đường trung bình của giá giữa High và Low. Accelerator Oscillator, viết tắt AC, so AO với đường trung bình ngắn của chính AO. Khi chạy cả hai trên MT5, hãy ghi cả độ cao, dấu và thay đổi so với nến trước.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Phân Tích Kỹ Thuật"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "charts",
+ "seriesOrder": 290,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Ghi màu cột tách khỏi dấu của cột. Cột có thể đổi màu khi giá trị thay đổi so với nến trước dù vẫn nằm cùng phía của đường 0. So ít nhất hai nến đóng…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập trên biểu đồ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách đọc và kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống trên chart",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "phan-biet-tien-co-so-tien-lai-va-tien-ky-quy-cua-ma-mt5",
+  "cach-doc-atr-tren-mt5-theo-gia-point-va-pip",
+  "cach-doc-ohlc-va-chi-bao-bang-data-window-mt5"
+ ],
+ "html": "<p>Awesome Oscillator, viết tắt AO, dùng chênh lệch giữa hai đường trung bình của giá giữa High và Low. Accelerator Oscillator, viết tắt AC, so AO với đường trung bình ngắn của chính AO. Khi chạy cả hai trên MT5, hãy ghi cả độ cao, dấu và thay đổi so với nến trước.</p>\n<h2 id=\"setup\">Thiết lập trên biểu đồ</h2><p>Thêm AO và AC từ nhóm Bill Williams lên cùng mã, mỗi chỉ báo một ô phụ. Tại một nến đóng, lấy giá trị AO hiện tại và bốn giá trị liền trước để tính trung bình 5 nến của AO. Lấy AO hiện tại trừ trung bình này để đối chiếu giá trị AC.</p>\n<h2 id=\"verify\">Cách đọc và kiểm tra</h2><p>Ghi màu cột tách khỏi dấu của cột. Cột có thể đổi màu khi giá trị thay đổi so với nến trước dù vẫn nằm cùng phía của đường 0. So ít nhất hai nến đóng liên tiếp và tránh ghi màu trên nến vẫn đang chạy.</p>\n<h2 id=\"example\">Tình huống trên chart</h2><p>Nếu AO là 0,30 còn trung bình 5 điểm AO là 0,45 thì AC bằng −0,15. Trường hợp AO dương và AC âm không mâu thuẫn.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/indicators/bw_indicators/ao\">MetaTrader 5 Help</a></li><li><a href=\"/vi/cach-doc-ohlc-va-chi-bao-bang-data-window-mt5\">Cách đọc OHLC và chỉ báo bằng Data Window MT5</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

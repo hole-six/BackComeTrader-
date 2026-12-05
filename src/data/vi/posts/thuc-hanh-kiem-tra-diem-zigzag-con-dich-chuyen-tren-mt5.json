@@ -1,0 +1,62 @@
+{
+ "slug": "thuc-hanh-kiem-tra-diem-zigzag-con-dich-chuyen-tren-mt5",
+ "lang": "vi",
+ "url": "/vi/thuc-hanh-kiem-tra-diem-zigzag-con-dich-chuyen-tren-mt5",
+ "title": "Thực hành kiểm tra điểm ZigZag còn dịch chuyển trên MT5",
+ "seoTitle": "Thực hành kiểm tra điểm ZigZag còn dịch chuyển trên MT5",
+ "description": "ZigZag giúp nhìn lại các nhịp giá nhưng điểm ở đoạn cuối có thể tiếp tục thay đổi khi có dữ liệu mới. Để kiểm tra, hãy lưu hai trạng thái liên tiếp của…",
+ "excerpt": "ZigZag giúp nhìn lại các nhịp giá nhưng điểm ở đoạn cuối có thể tiếp tục thay đổi khi có dữ liệu mới. Để kiểm tra, hãy lưu hai trạng thái liên tiếp của cùng biểu đồ và chỉ so các mốc đã ghi từ trước.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Phân Tích Kỹ Thuật"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "charts",
+ "seriesOrder": 174,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Khi vài nến tiếp theo đóng, mở lại đúng symbol và timeframe, điền tọa độ mới vào hai cột riêng rồi đối chiếu ảnh. Kiểm tra nguồn giá có bổ sung hoặc…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập trên biểu đồ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách đọc và kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống trên chart",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "cach-doc-atr-tren-mt5-theo-gia-point-va-pip",
+  "so-bollinger-bands-va-envelopes-tren-cung-bieu-do-mt5",
+  "cach-doc-ohlc-va-chi-bao-bang-data-window-mt5"
+ ],
+ "html": "<p>ZigZag giúp nhìn lại các nhịp giá nhưng điểm ở đoạn cuối có thể tiếp tục thay đổi khi có dữ liệu mới. Để kiểm tra, hãy lưu hai trạng thái liên tiếp của cùng biểu đồ và chỉ so các mốc đã ghi từ trước.</p>\n<h2 id=\"setup\">Thiết lập trên biểu đồ</h2><p>Trên demo, gắn ZigZag rồi lưu phiên bản và các thông số như Depth, Deviation, Backstep nếu gói cung cấp. Ghi một điểm cách xa mép phải và một điểm gần hai nến mới nhất, kèm giờ mở nến, tọa độ giá và thời gian bạn quan sát. Dùng mã đầy đủ để tránh so lẫn biến thể của sàn.</p>\n<h2 id=\"verify\">Cách đọc và kiểm tra</h2><p>Khi vài nến tiếp theo đóng, mở lại đúng symbol và timeframe, điền tọa độ mới vào hai cột riêng rồi đối chiếu ảnh. Kiểm tra nguồn giá có bổ sung hoặc sửa dữ liệu quá khứ không. Nếu chỉ muốn đánh giá cách xác nhận theo thời gian thực, chỉ đưa vào mẫu những gì bạn đã quan sát tại thời điểm đó.</p>\n<h2 id=\"example\">Tình huống trên chart</h2><p>Điểm gần mép phải dời từ nến 10:15 sang 10:30 là thông tin về quá trình cập nhật của mẫu. Ảnh chụp cuối phiên không tái hiện được điểm bạn từng thấy lúc 10:15.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.mql5.com/en/code/56\">Tài liệu chính thức MQL5</a></li><li><a href=\"/vi/cach-doc-ohlc-va-chi-bao-bang-data-window-mt5\">Cách đọc OHLC và chỉ báo bằng Data Window MT5</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

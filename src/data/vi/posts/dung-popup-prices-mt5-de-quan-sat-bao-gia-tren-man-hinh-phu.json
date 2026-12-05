@@ -1,0 +1,62 @@
+{
+ "slug": "dung-popup-prices-mt5-de-quan-sat-bao-gia-tren-man-hinh-phu",
+ "lang": "vi",
+ "url": "/vi/dung-popup-prices-mt5-de-quan-sat-bao-gia-tren-man-hinh-phu",
+ "title": "Dùng Popup Prices MT5 để quan sát báo giá trên màn hình phụ",
+ "seoTitle": "Dùng Popup Prices MT5 để quan sát báo giá trên màn hình phụ",
+ "description": "Popup Prices mở một cửa sổ báo giá dựa trên danh sách mã và thứ tự cột của Market Watch. Cách dùng này hữu ích khi muốn nhìn rõ giờ báo giá và spread…",
+ "excerpt": "Popup Prices mở một cửa sổ báo giá dựa trên danh sách mã và thứ tự cột của Market Watch. Cách dùng này hữu ích khi muốn nhìn rõ giờ báo giá và spread trên màn hình khác mà không phải mở nhiều chart.",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức Cơ Bản",
+ "categories": [
+  "kien-thuc",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Kiến Thức Cơ Bản"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "basics",
+ "seriesOrder": 283,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Khi so giờ báo giá giữa các mã, phân biệt đồng hồ máy chủ với giờ hệ điều hành. Một mã có giờ tick cũ trong khi mã khác đang cập nhật có thể phản ánh…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thông số cần đọc",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Ví dụ với dữ liệu giả định",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "doc-tung-muc-gia-trong-depth-of-market-cua-mt5",
+  "tim-hop-dong-dao-han-trong-market-watch-mt5",
+  "doc-bang-specification-cua-mot-ma-tren-mt5"
+ ],
+ "html": "<p>Popup Prices mở một cửa sổ báo giá dựa trên danh sách mã và thứ tự cột của Market Watch. Cách dùng này hữu ích khi muốn nhìn rõ giờ báo giá và spread trên màn hình khác mà không phải mở nhiều chart.</p>\n<h2 id=\"setup\">Thông số cần đọc</h2><p>Mở Market Watch, thu gọn các mã cần xem, bật cột giờ và chọn Popup Prices từ menu chuột phải. Tùy bản, menu cửa sổ mới có thể cho phép đổi cỡ hiển thị, chọn cột hoặc bật chế độ luôn nằm trên cửa sổ khác. Kiểm tra cả tên symbol và độ chính xác báo giá.</p>\n<h2 id=\"verify\">Cách đối chiếu</h2><p>Khi so giờ báo giá giữa các mã, phân biệt đồng hồ máy chủ với giờ hệ điều hành. Một mã có giờ tick cũ trong khi mã khác đang cập nhật có thể phản ánh lịch phiên hoặc nguồn giá riêng, nên ghi tình trạng trước khi dùng làm dữ liệu kiểm thử.</p>\n<h2 id=\"example\">Ví dụ với dữ liệu giả định</h2><p>Ví dụ trên demo, đặt Bid, Ask và Time cạnh nhau, rồi đối chiếu một mã đã hết phiên với mã còn mở. Hai dòng cùng hiện trên màn hình không có nghĩa là cả hai đang nhận giá mới.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/trading/market_watch\">MetaTrader 5 Help</a></li><li><a href=\"/vi/doc-bang-specification-cua-mot-ma-tren-mt5\">Đọc bảng Specification của một mã trên MT5</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

@@ -1,0 +1,62 @@
+{
+ "slug": "kiem-tra-obv-tren-mt5-dang-dung-tick-volume-hay-khoi-luong-khop",
+ "lang": "vi",
+ "url": "/vi/kiem-tra-obv-tren-mt5-dang-dung-tick-volume-hay-khoi-luong-khop",
+ "title": "Kiểm tra OBV trên MT5 đang dùng tick volume hay khối lượng khớp",
+ "seoTitle": "Kiểm tra OBV trên MT5 đang dùng tick volume hay khối lượng khớp",
+ "description": "OBV cộng hoặc trừ khối lượng theo hướng thay đổi của giá đóng. Vì là phép cộng dồn, con số tuyệt đối còn phụ thuộc đoạn lịch sử được tính và loại dữ…",
+ "excerpt": "OBV cộng hoặc trừ khối lượng theo hướng thay đổi của giá đóng. Vì là phép cộng dồn, con số tuyệt đối còn phụ thuộc đoạn lịch sử được tính và loại dữ liệu khối lượng. Hai đường OBV khác độ cao vẫn có thể thay đổi cùng cách theo từng nến.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat",
+  "forex"
+ ],
+ "tags": [
+  "MT5",
+  "MetaTrader",
+  "Phân Tích Kỹ Thuật"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "charts",
+ "seriesOrder": 134,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Lấy OBV nến hiện tại trừ OBV nến trước. So độ lớn chênh lệch với volume của nến sau khi xác định Close tăng, giảm hay giữ nguyên. Khi thuê hoặc đổi…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập trên biểu đồ",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách đọc và kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống trên chart",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "cach-doc-atr-tren-mt5-theo-gia-point-va-pip",
+  "so-bollinger-bands-va-envelopes-tren-cung-bieu-do-mt5",
+  "cach-doc-ohlc-va-chi-bao-bang-data-window-mt5"
+ ],
+ "html": "<p>OBV cộng hoặc trừ khối lượng theo hướng thay đổi của giá đóng. Vì là phép cộng dồn, con số tuyệt đối còn phụ thuộc đoạn lịch sử được tính và loại dữ liệu khối lượng. Hai đường OBV khác độ cao vẫn có thể thay đổi cùng cách theo từng nến.</p>\n<h2 id=\"setup\">Thiết lập trên biểu đồ</h2><p>Thêm OBV và Volumes cho cùng mã. Nếu có ô chọn nguồn, dùng Tick cho sản phẩm chỉ có số lần cập nhật hoặc Real ở mã có khối lượng khớp do nguồn giá cung cấp. Đọc ba nến đóng liên tiếp và ghi Close, nguồn volume, giá trị OBV.</p>\n<h2 id=\"verify\">Cách đọc và kiểm tra</h2><p>Lấy OBV nến hiện tại trừ OBV nến trước. So độ lớn chênh lệch với volume của nến sau khi xác định Close tăng, giảm hay giữ nguyên. Khi thuê hoặc đổi luồng dữ liệu, đối chiếu kiểu volume và phiên giao dịch trước khi giải thích chênh lệch.</p>\n<h2 id=\"example\">Tình huống trên chart</h2><p>Nếu OBV trước bằng 15.000, Close tăng và Tick Volume bằng 600, giá trị kỳ vọng tiếp theo là 15.600. Con số 600 ở đây đếm cập nhật giá theo feed, nên ghi nhãn trước khi dùng trong thống kê.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://www.metatrader5.com/en/terminal/help/indicators/volume_indicators/obv\">MetaTrader 5 Help</a></li><li><a href=\"/vi/cach-doc-ohlc-va-chi-bao-bang-data-window-mt5\">Cách đọc OHLC và chỉ báo bằng Data Window MT5</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}

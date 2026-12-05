@@ -1,0 +1,62 @@
+{
+ "slug": "khi-nao-ea-mt4-can-refreshrates-truoc-khi-doc-bid-va-ask",
+ "lang": "vi",
+ "url": "/vi/khi-nao-ea-mt4-can-refreshrates-truoc-khi-doc-bid-va-ask",
+ "title": "Khi nào EA MT4 cần RefreshRates trước khi đọc Bid và Ask?",
+ "seoTitle": "Khi nào EA MT4 cần RefreshRates trước khi đọc Bid và Ask?",
+ "description": "Trong MQL4, EA hoặc script có bản dữ liệu giá riêng dùng trong lúc thực thi. Nếu chương trình xử lý lâu, bản sao của các biến có sẵn như Bid và Ask có…",
+ "excerpt": "Trong MQL4, EA hoặc script có bản dữ liệu giá riêng dùng trong lúc thực thi. Nếu chương trình xử lý lâu, bản sao của các biến có sẵn như Bid và Ask có thể cũ hơn báo giá terminal đã nhận. RefreshRates dùng để làm mới dữ liệu hiện tại của chart trong quy trình như vậy.",
+ "category": "bot-cong-cu",
+ "categoryName": "Bot & Công Cụ",
+ "categories": [
+  "bot-cong-cu",
+  "forex"
+ ],
+ "tags": [
+  "MT4",
+  "MetaTrader",
+  "Bot & Công Cụ"
+ ],
+ "series": "metatrader",
+ "seriesGroup": "tools",
+ "seriesOrder": 176,
+ "author": "backcom",
+ "published": "2026-12-05",
+ "updated": "2026-12-05",
+ "publishedAt": "2026-12-05T10:03:39.966Z",
+ "updatedAt": "2026-12-05T10:03:39.966Z",
+ "cover": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-app.webp",
+ "coverAlt": "Minh họa hướng dẫn MetaTrader",
+ "summaryLabel": "Tóm tắt",
+ "summary": "Sau khi refresh, tính lại những điều kiện phụ thuộc giá đã đổi. Một số tham số như khoảng cách mức bảo vệ cần được đánh giá tại snapshot mới. Trong…",
+ "toc": [
+  {
+   "id": "setup",
+   "text": "Thiết lập",
+   "level": 2
+  },
+  {
+   "id": "verify",
+   "text": "Cách kiểm chứng",
+   "level": 2
+  },
+  {
+   "id": "example",
+   "text": "Tình huống thử nghiệm",
+   "level": 2
+  },
+  {
+   "id": "sources",
+   "text": "Nguồn và bài đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "doc-bid-ask-va-timestamp-cung-mot-luot-bang-symbolinfotick-tren-mt5",
+  "ontick-trong-mql5-co-chay-mot-lan-cho-moi-tick-khong",
+  "tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai"
+ ],
+ "html": "<p>Trong MQL4, EA hoặc script có bản dữ liệu giá riêng dùng trong lúc thực thi. Nếu chương trình xử lý lâu, bản sao của các biến có sẵn như Bid và Ask có thể cũ hơn báo giá terminal đã nhận. RefreshRates dùng để làm mới dữ liệu hiện tại của chart trong quy trình như vậy.</p>\n<h2 id=\"setup\">Thiết lập</h2><p>Đọc mức giá ngay trước bước kiểm tra cần báo giá mới. RefreshRates có thể trả false khi dữ liệu đã ở bản hiện tại, nên tránh coi mọi false là lỗi mất kết nối. Nếu chương trình phân tích mã khác, truy vấn dữ liệu cho đúng mã thay vì dùng Bid hoặc Ask của chart hiện tại.</p>\n<h2 id=\"verify\">Cách kiểm chứng</h2><p>Sau khi refresh, tính lại những điều kiện phụ thuộc giá đã đổi. Một số tham số như khoảng cách mức bảo vệ cần được đánh giá tại snapshot mới. Trong kiểm thử, ghi cả symbol và nguồn của từng giá để phát hiện việc lẫn mã khi EA chạy đa biểu đồ.</p>\n<h2 id=\"example\">Tình huống thử nghiệm</h2><p>Trên demo, ghi Bid và Ask trước và sau một khối tính toán thử nghiệm bằng dữ liệu thật. Khi có tick mới, hai snapshot có thể khác. Khi chưa có tick, giữ trạng thái “giá không đổi” thay vì kết luận RefreshRates bị hỏng.</p>\n<h2 id=\"sources\">Nguồn và bài đọc tiếp</h2>\n<ul><li><a href=\"https://docs.mql4.com/series/refreshrates\">Tài liệu chính thức MQL4</a></li><li><a href=\"/vi/tim-dung-data-folder-cua-mt5-khi-may-co-nhieu-ban-cai\">Tìm đúng Data Folder của MT5 khi máy có nhiều bản cài</a></li><li><a href=\"/vi/blog/kien-thuc/metatrader\">Toàn bộ hướng dẫn MT4, MT5, chỉ báo và EA</a></li></ul>"
+}
