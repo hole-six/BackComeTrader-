@@ -1,12 +1,13 @@
 // Home v3 "Gold Vault" (docs/brand/LAYOUT-V3.md, docs/DECISIONS.md "Layout redesign v3"). Not a page module: the default
 // export returns no pages. home.mjs keeps the page shell (data prep, SEO, JSON-LD) and renders homeV3Body() instead of
 // the backcom.io composition. Behaviour hooks stay: #bc-hero[data-loop], #bc-calc, #bc-calc-lots, [data-chip],
-// [data-calc-*] (now per terminal card), #san + the exchange picker, .cmp, .tw-wall, .fq-item, [data-sticky-cta].
-// The broker network tree of the old calculator is gone on purpose (backcom.io's signature visual).
+// [data-calc-*] (now per broker row), #san + the exchange picker, .cmp, .tw-wall, .fq-item, [data-sticky-cta].
+// Owner 2026-12-05: three sections are diagrams again, in our own style (not backcom.io's circuit board / orbit): the
+// rebate network calculator, the rebate cycle in "Backcom là gì?" and the ecosystem constellation.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { esc, img, localizeHtml, ico, BRAND, brandMark } from './_shared.mjs';
-import { SUPPORTED, venueOf } from '../../config/brokers.mjs';
+import { SUPPORTED, VENUES, venueOf } from '../../config/brokers.mjs';
 import { geoHubIndex } from '../../config/geo-hub.mjs';
 
 export default async () => [];
@@ -22,16 +23,24 @@ const T = {
     h1a: 'Backcom Tự Động', h1b: 'Cho Trader Việt', tag: 'Hoàn đến 100% hoa hồng IB / Công cụ và kiến thức miễn phí', // owner hero 2026-12-04
     note: '(Áp dụng khi giao dịch qua mã đối tác của BackComTrader.vn)', promise: 'Bạn tập trung giao dịch, việc hoàn phí để chúng tôi lo.',
     lead: 'BackComTrader chia lại hoa hồng IB trên các giao dịch đủ điều kiện theo từng loại tài khoản.',
-    term: { sub: 'Exness · XM · Vantage — cùng một khối lượng, ba mức hoàn', acct: 'Loại tài khoản', code: 'Mã đối tác', month: 'Hoàn mỗi tháng', year: 'Mỗi năm', presets: 'Chọn nhanh số lot', pick: 'Chọn', foot: 'Mức hoàn tính trên vàng (XAUUSD), theo bảng hoàn của từng sàn. Số thực tế tùy cặp tiền và loại tài khoản.', ofIb: 'hoa hồng IB' },
+    term: { sub: 'Exness · XM · Vantage — tất cả nối về một tài khoản BackComTrader', hint: 'Giao dịch nhiều sàn? Kéo số lot cho từng sàn, tổng hoàn cộng ở giữa.', acct: 'Loại tài khoản', code: 'Mã đối tác', month: 'Hoàn mỗi tháng', year: 'Mỗi năm', pick: 'Chọn', pickAria: 'Sàn đối tác', soon: 'Sắp mở', soonAria: 'Sàn đối tác sắp mở', rateK: 'Mức hoàn ví dụ (USD/lot)', total: 'mỗi tháng', totalSr: 'Tổng hoàn mỗi tháng', yearTot: (v) => `≈ ${v} mỗi năm`, profAria: 'Mức giao dịch mỗi tháng', profiles: ['Giao dịch ít', 'Vừa phải', 'Khối lượng lớn'], foot: 'Mức hoàn tính trên vàng (XAUUSD), theo bảng hoàn của từng sàn. Số thực tế tùy cặp tiền và loại tài khoản.', ofIb: 'hoa hồng IB' },
     ticker: 'Mức hoàn hiện tại', turbo: 'Exness Turbo: +5% hoa hồng lệnh ≤ 5 phút',
-    hub: { k: 'Hệ sinh thái', h2: 'Trung Tâm Giao Dịch BackComTrader', sub: 'Ngoài hoàn phí, BackComTrader có biểu đồ, thư viện, công cụ tính toán và trung tâm dữ liệu để mỗi lệnh bắt đầu bằng một kế hoạch.', open: 'Mở',
-      chart: { t: 'Biểu Đồ Giao Dịch', d: 'Nến, chỉ báo và công cụ vẽ ngay trên trình duyệt, cùng các tab Signal, Market Structure, News, Training và Quant.', cta: 'Mở biểu đồ' },
+    hub: { k: 'Hệ sinh thái', h2: 'Hệ Sinh Thái BackComTrader', sub: 'Hoàn phí, biểu đồ, signal, bot EA, học viện và công cụ: mười hai dịch vụ nối về cùng một tài khoản BackComTrader.', core: 'Một tài khoản · 12 dịch vụ', colA: 'Giao dịch', colB: 'Học và công cụ', isNew: 'Mới',
+      rebate: { t: 'Hoàn Phí (Backcom)', d: 'Hoàn đến 100% hoa hồng IB trên Exness, XM, Vantage, trả hằng ngày.' },
+      chart: { t: 'Biểu Đồ', d: 'Giao diện kiểu TradingView: nến, chỉ báo, công cụ vẽ ngay trên trình duyệt.', isNew: true },
+      signal: { t: 'Signal', d: 'Tín hiệu đa khung với giá vào, dừng lỗ và R cho vàng, forex, crypto.' },
+      ea: { t: 'Bot EA', d: 'Nhận EA giao dịch tự động, kèm gợi ý VPS để chạy 24/7.' },
+      fund: { t: 'Trade Quỹ', d: 'Giao dịch tài khoản quỹ: luật chơi, rủi ro và tư vấn chọn quỹ.', isNew: true },
+      gold: { t: 'Giá Vàng', d: 'Giá vàng SJC, PNJ, DOJI và thế giới, cập nhật mỗi 5 phút.', isNew: true },
+      academy: { t: 'Học Viện', d: 'Lộ trình CFD cơ bản và trung cấp, có bài kiểm tra, lưu tiến độ.' },
       lib: { t: 'Thư Viện', d: 'Sách và bài đọc về giao dịch, đọc trực tuyến miễn phí.' },
       tools: { t: 'Công Cụ Trader', d: 'Khối lượng vào lệnh, giờ giao dịch, lịch kinh tế, mô hình nến.' },
-      ai: { t: 'So sánh sàn Forex', d: 'Đối chiếu dữ kiện về sàn và dịch vụ hoàn phí, kèm nguồn và ngày kiểm tra.' },
-      app: { t: 'BackComTrader App', d: 'Theo dõi hoàn phí theo từng sàn, từng ngày và rút về ví.' },
-      cmp: { t: 'So Sánh Hoàn Phí', d: 'Đặt mức hoàn của Exness, XM và Vantage cạnh nhau.' },
-      isNew: 'Mới' },
+      ai: { t: 'So Sánh Sàn Forex', d: 'Đối chiếu dữ kiện về sàn và dịch vụ hoàn phí, kèm nguồn.' },
+      cmp: { t: 'So Sánh Hoàn Phí', d: 'Mức hoàn của Exness, XM và Vantage đặt cạnh nhau.' },
+      app: { t: 'BackComTrader App', d: 'Theo dõi hoàn phí theo sàn, theo ngày và rút về ví.' } },
+    cyc: { aria: 'Vòng hoàn phí: sàn trả hoa hồng IB cho BackComTrader, BackComTrader hoàn đến 100% cho bạn, bạn giao dịch và trả phí cho sàn', k: 'Bạn nhận lại', per: '/tháng', cap: (n, b) => `ví dụ ${n} lot trên ${b}`,
+      broker: ['Sàn giao dịch', 'Exness · XM · Vantage'], bct: ['BackComTrader', 'IB chính thức'], you: ['Bạn', 'Đăng ký bằng mã đối tác BackComTrader'],
+      e1: 'Sàn trả hoa hồng IB', e2: 'Hoàn đến 100% cho bạn', e3: 'Bạn giao dịch, trả phí' },
     how: { k: 'Cách hoạt động', youGet: 'Bạn nhận lại', vol: 'Khối lượng', rate: 'Mức hoàn', rx: 'Phiếu hoàn phí mẫu', paid: 'Trả về tài khoản mỗi ngày' },
     san: { k: 'Chọn sàn', price: 'Hoàn vàng (XAUUSD)', max: 'Hoàn tối đa', pay: 'Chu kỳ trả', to: 'Nhận vào', plat: 'Nền tảng', min: 'Nạp tối thiểu', sign: 'Đăng Ký', guide: 'Xem hướng dẫn chi tiết', featured: 'Đối Tác Ưu Tiên', guideH: 'Hướng dẫn mở tài khoản từng sàn', guideSub: 'Chọn sàn để xem các bước, mã đối tác và video hướng dẫn.' },
     cmp: { k: 'So sánh', back: 'Quay về ví bạn', lost: 'Mất vào phí', vs: 'VS' },
@@ -48,16 +57,24 @@ const T = {
     h1a: 'Automatic Backcom', h1b: 'For Vietnamese Traders', tag: 'Up to 100% of the IB commission back / Free tools and knowledge', // owner hero 2026-12-04
     note: '(Applies when you trade through BackComTrader.vn partner codes)', promise: 'You focus on trading, we take care of your rebates.',
     lead: 'BackComTrader shares IB commission on eligible trades, with rates that vary by account type.',
-    term: { sub: 'Exness · XM · Vantage — one volume, three rebates', acct: 'Account type', code: 'Partner code', month: 'Rebate / month', year: 'Per year', presets: 'Quick lot presets', pick: 'Select', foot: 'Rebates are quoted on gold (XAUUSD) from each broker’s rebate table. Actual amount depends on symbol and account type.', ofIb: 'of IB commission' },
+    term: { sub: 'Exness · XM · Vantage — all wired into one BackComTrader account', hint: 'Trade on several brokers? Set the lots for each one; the total adds up in the middle.', acct: 'Account type', code: 'Partner code', month: 'Rebate / month', year: 'Per year', pick: 'Select', pickAria: 'Partner brokers', soon: 'Soon', soonAria: 'Partner brokers coming soon', rateK: 'Sample rebate (USD/lot)', total: 'per month', totalSr: 'Total rebate per month', yearTot: (v) => `≈ ${v} per year`, profAria: 'Monthly trading volume', profiles: ['Light trading', 'Moderate', 'High volume'], foot: 'Rebates are quoted on gold (XAUUSD) from each broker’s rebate table. Actual amount depends on symbol and account type.', ofIb: 'of IB commission' },
     ticker: 'Current rebates', turbo: 'Exness Turbo: +5% on trades ≤ 5 min',
-    hub: { k: 'Ecosystem', h2: 'The BackComTrader Trading Hub', sub: 'Beyond rebates, BackComTrader gives you a chart, a library, trading calculators and a sourced data hub so every trade starts with a plan.', open: 'Open',
-      chart: { t: 'Trading Chart', d: 'Candles, indicators and drawing tools in your browser, plus Signal, Market Structure, News, Training and Quant tabs.', cta: 'Open the chart' },
+    hub: { k: 'Ecosystem', h2: 'The BackComTrader Ecosystem', sub: 'Rebates, charts, signals, EA bots, an academy and trading tools: twelve services wired into one BackComTrader account.', core: 'One account · 12 services', colA: 'Trading', colB: 'Learning and tools', isNew: 'New',
+      rebate: { t: 'Rebates (Backcom)', d: 'Up to 100% of the IB commission on Exness, XM and Vantage, paid daily.' },
+      chart: { t: 'Chart', d: 'A TradingView-style chart: candles, indicators and drawing tools in your browser.', isNew: true },
+      signal: { t: 'Signal', d: 'Multi-timeframe signals with entry, stop loss and R for gold, forex and crypto.' },
+      ea: { t: 'EA Bot', d: 'Get an automated trading EA, with VPS suggestions to run it 24/7.' },
+      fund: { t: 'Funded Trading', d: 'Trading a funded account: the rules, the risks and help choosing a program.', isNew: true },
+      gold: { t: 'Gold Price', d: 'SJC, PNJ, DOJI and world gold prices, refreshed every 5 minutes.', isNew: true },
+      academy: { t: 'Academy', d: 'Beginner and intermediate CFD courses with quizzes and saved progress.' },
       lib: { t: 'Library', d: 'Trading books and reading, free to read online.' },
       tools: { t: 'Trader Tools', d: 'Position size, market hours, economic calendar, candlestick patterns.' },
-      ai: { t: 'Forex Broker Comparisons', d: 'Compare brokers and rebate services using sourced facts and check dates.' },
-      app: { t: 'BackComTrader App', d: 'Track rebates by broker and by day, then withdraw to your wallet.' },
+      ai: { t: 'Forex Broker Comparisons', d: 'Compare brokers and rebate services using sourced facts.' },
       cmp: { t: 'Rebate Comparison', d: 'Exness, XM and Vantage rebates side by side.' },
-      isNew: 'New' },
+      app: { t: 'BackComTrader App', d: 'Track rebates by broker and by day, then withdraw to your wallet.' } },
+    cyc: { aria: 'The rebate cycle: the broker pays the IB commission to BackComTrader, BackComTrader returns up to 100% to you, you trade and pay fees to the broker', k: 'You get back', per: '/month', cap: (n, b) => `e.g. ${n} lots on ${b}`,
+      broker: ['Broker', 'Exness · XM · Vantage'], bct: ['BackComTrader', 'Official IB'], you: ['You', 'Signed up with a BackComTrader partner code'],
+      e1: 'Broker pays the IB commission', e2: 'Up to 100% back to you', e3: 'You trade and pay fees' },
     how: { k: 'How it works', youGet: 'You get back', vol: 'Volume', rate: 'Rebate rate', rx: 'Sample rebate slip', paid: 'Paid to your account daily' },
     san: { k: 'Pick a broker', price: 'Gold rebate (XAUUSD)', max: 'Max rebate', pay: 'Payout', to: 'Paid to', plat: 'Platforms', min: 'Minimum deposit', sign: 'Sign Up', guide: 'Read the full guide', featured: 'Priority Partner', guideH: 'Account guide for each broker', guideSub: 'Pick a broker to see the steps, the partner code and the video guide.' },
     cmp: { k: 'Compare', back: 'Back to your wallet', lost: 'Lost to fees', vs: 'VS' },
@@ -71,7 +88,6 @@ const T = {
   },
 };
 
-const HUB_TABS = [['chart', 'Chart'], ['signal', 'Signal'], ['structure', 'Market Structure'], ['analysis', { vi: 'Phân tích', en: 'Analysis' }], ['news', 'News'], ['training', 'Training'], ['quant', 'Quant']];
 const ARROW = (s = 16) => ico.arrow({ size: s });
 
 // ---------- data: the 3 supported brokers with their account types (XAUUSD rebate per lot from src/data/brokers.json) ----------
@@ -108,112 +124,187 @@ function codeChip(code, label, ui, copied) {
   return `<button type="button" data-md-skip data-track="copy_code" data-track-code="${esc(code)}" class="xp-code v3-code" data-copy-code="${esc(code)}" data-copied="${esc(copied)}" data-copy-label="${esc(ui.copy)}" aria-label="${esc(`${label} ${code}`)}"><span class="xp-code__lbl">${esc(label)}</span><span class="xp-code__val">${esc(code)}</span><span class="xp-code__btn"><span class="xp-code__ic">${ico.copy()}</span><span class="xp-code__ok">${ico.check({ size: 12, sw: 2.4 })}</span><span aria-live="polite" class="xp-code__txt">${esc(ui.copy)}</span></span></button>`;
 }
 
-// ---------- Rebate Terminal: 3 broker cards, one shared lots slider (formula: lots × $/lot of the chosen account type) ----------
+// ---------- Rebate network (owner 2026-12-05, co-owner mockup "Backcom thong minh"): a data-driven broker diagram ----------
+// Top: "Sắp mở" slots for future brokers (CALC_SLOTS minus the supported ones). Then one node per supported broker
+// (src/config/brokers.mjs SUPPORTED + VENUES[slug].color), each wired with an animated current in its brand colour into the
+// BackComTrader donut: segments = each broker's share of the total, centre = total per month (sum of all brokers).
+// Under it: trading profiles (set every broker's lots at once) and one row per broker with its own lots slider, account
+// type (live $/lot), partner code, year figure and CTA (/{lang}/go/<broker>). Formula per broker unchanged from the source
+// RebateCalc: month = lots × $/lot, year = 12 × month, rounded to $1. Adding a broker = adding its slug + data.
+// Hooks kept for assets/js/broker-live.js: [data-terminal] cfg.brokers[i].name, [data-calc-card] (the row) with .bct-name,
+// .bct-logo img, .bct-meta and select[data-acct] (options carry data-per); nodes are data-bl scopes (name / logo).
+const CALC_SLOTS = 10; // diagram capacity: SUPPORTED brokers + "Sắp mở" placeholders (never fewer than 3 placeholders)
+const CALC_WEIGHT = { exness: 6, xm: 3, vantage: 1 }; // share of a profile's lots per broker (mockup 30 / 15 / 5); others 1
+const CALC_PROFILES = [10, 50, 250]; // total lots per month: light / medium / heavy trader (default: medium)
+const GOLD = '#FFC72C';
+function calcSplit(list, total) {
+  const w = list.map((b) => CALC_WEIGHT[b.slug] || 1); const sum = w.reduce((a, x) => a + x, 0) || 1;
+  return w.map((x) => Math.round((total * x) / sum));
+}
 function terminal(ctx, d, lang, list) {
-  const t = T[lang].term; const ui = d.calcUi; const c = d.calc; const lots = 50;
+  const t = T[lang].term; const ui = d.calcUi; const c = d.calc;
   const estF = (e) => (lang === 'vi' ? `Ước tính theo mức hoàn ${e}. Số thực tế tùy cặp tiền và loại tài khoản.` : `Estimate at ${e}. Actual amount depends on symbol and account type.`);
   const ctaWith = (v, n) => (lang === 'vi' ? `Nhận ~${v}/tháng với ${n}` : `Get ~${v}/month with ${n}`);
   const pay = (O) => Math.max(0.5, Math.min(1.6, 1.6 - 0.32 * Math.log10(1 + O))).toFixed(2) + 's';
   const per = (v) => `$${v}${ui.perLot}`;
-  const cfg = { lang, perLotSuffix: ui.perLot, suffixForex: c.suffixForex, calcCta: ui.calcCta, t: { estF: estF('{x}'), cta: ctaWith('{v}', '{n}') },
-    brokers: list.map((b) => ({ name: b.name, perLot: b.perLot, url: b.url })) };
+  const prof = CALC_PROFILES.map((tot) => calcSplit(list, tot)); const lots0 = prof[1];
+  const go = (b) => `/${lang}/go/${b.slug}`;
+  const color = (b) => VENUES[b.slug]?.color || GOLD;
+  const logo = (b) => b.logo || `/assets/img/brand/brokers/${b.slug}.webp`;
+  const months = list.map((b, i) => lots0[i] * b.perLot); const total = months.reduce((a, x) => a + x, 0);
+  const cfg = { lang, perLotSuffix: ui.perLot, suffixForex: c.suffixForex, calcCta: ui.calcCta, t: { estF: estF('{x}'), cta: ctaWith('{v}', '{n}'), year: t.yearTot('{v}') },
+    brokers: list.map((b) => ({ name: b.name, slug: b.slug, perLot: b.perLot, url: go(b) })) };
   const copied = lang === 'vi' ? 'Đã Sao Chép' : 'Copied';
-  const card = (b, i) => {
-    const O = lots * b.perLot; const sel = i === 0;
+  const slots = Math.max(3, CALC_SLOTS - list.length);
+  const node = (b, i) => `<li><button type="button" class="bdx-node${i === 0 ? ' is-sel' : ''}" data-chip="${i}" data-bl="${esc(b.slug)}" aria-pressed="${i === 0}" aria-controls="bdx-row-${esc(b.slug)}" aria-label="${esc(`${t.pick} ${b.name}`)}" style="--bc:${color(b)}">
+      <span class="bdx-node__logo"><img src="${esc(logo(b))}" alt="" width="40" height="40" decoding="async" data-bl-f="logo"></span>
+      <span class="bdx-node__name" data-bl-f="name">${esc(b.name)}</span>
+      <span class="bdx-node__amt num" data-node-month>${fmtInt(months[i], lang)}</span>
+      <span class="bdx-node__lots num" data-node-lots>${lots0[i]} ${esc(c.suffixForex)}</span>
+      <span class="bdx-node__port" aria-hidden="true"></span>
+    </button></li>`;
+  const row = (b, i) => {
+    const L = lots0[i]; const O = L * b.perLot; const sel = i === 0; const id = `bc-calc-lots-${b.slug}`;
     const cb = b.card?.cashback?.val; const payout = b.card?.facts?.payout;
     const meta = [cb ? `${cb} ${t.ofIb}` : '', payout || ''].filter(Boolean).join(' · ');
-    return `<article class="bct-card${sel ? ' is-sel' : ''}" data-calc-card="${i}" aria-current="${sel}" style="--i:${i}">
-      <span aria-hidden="true" class="bct-card__ring"></span>
-      <header class="bct-head">
-        <button type="button" class="bct-pick" data-chip="${i}" aria-pressed="${sel}" aria-label="${esc(`${t.pick} ${b.name}`)}"><span class="bct-logo">${b.logo ? `<img src="${esc(b.logo)}" alt="" width="44" height="44" loading="eager" decoding="async">` : ''}</span><span class="bct-name">${esc(b.name)}</span></button>
-        <span class="bct-rate num" data-calc-rate>${esc(per(b.perLot))}</span>
-      </header>
-      ${meta ? `<p class="bct-meta">${esc(meta)}</p>` : ''}
-      <label class="bct-acct"><span class="bct-k">${esc(t.acct)}</span><span class="bct-sel"><select data-acct aria-label="${esc(`${t.acct} ${b.name}`)}">${b.tiers.map((x) => `<option value="${esc(x.key)}" data-per="${x.perLot}"${x.key === b.tier ? ' selected' : ''}>${esc(x.label)} · $${x.perLot}</option>`).join('')}</select>${ico.chev({ size: 14 })}</span></label>
-      <div class="bct-res">
-        <span aria-hidden="true" class="bct-pay" data-calc-pay style="--pay:${pay(O)}"></span>
-        <div><p class="bct-k">${esc(t.month)}</p><p class="bct-month num"><span aria-hidden="true" data-calc-month>${fmtInt(O, lang)}</span><span class="sr-only" aria-live="${sel ? 'polite' : 'off'}" data-calc-month-sr>${fmtInt(O, lang)}</span></p></div>
-        <div class="r"><p class="bct-k">${esc(t.year)}</p><p class="bct-year num"><span aria-hidden="true" data-calc-year>${fmtInt(12 * O, lang)}</span><span class="sr-only" aria-live="${sel ? 'polite' : 'off'}" data-calc-year-sr>${fmtInt(12 * O, lang)}</span></p></div>
+    return `<li class="bct-card bdx-row${sel ? ' is-sel' : ''}" id="bdx-row-${esc(b.slug)}" data-calc-card="${i}" aria-current="${sel}" style="--bc:${color(b)}">
+      <div class="bdx-row__head">
+        <button type="button" class="bct-pick" data-row-pick aria-expanded="${sel}"><span class="bct-logo"><img src="${esc(logo(b))}" alt="" width="44" height="44" decoding="async"></span><span class="bct-name">${esc(b.name)}</span></button>
+        <p class="bdx-row__val"><span class="num" data-calc-qty>${L} ${esc(c.suffixForex)}</span><span aria-hidden="true">·</span><b class="num"><span aria-hidden="true" data-calc-month>${fmtInt(O, lang)}</span><span class="sr-only" aria-live="${sel ? 'polite' : 'off'}" data-calc-month-sr>${fmtInt(O, lang)}</span></b></p>
       </div>
-      <p class="bct-est" data-calc-est>${esc(estF(per(b.perLot)))}</p>
-      ${b.code ? `<div class="bct-code">${codeChip(b.code, t.code, ui, copied)}</div>` : ''}
-      <a href="${esc(b.url)}" target="_blank" rel="nofollow noopener" data-track="broker_signup" data-track-broker="${esc(b.name)}" data-track-lots="${lots}" class="v3-btn ${sel ? 'v3-btn--gold' : 'v3-btn--line'} v3-btn--block bct-cta" data-calc-cta><span data-calc-cta-t>${esc(ctaWith(fmtInt(O, lang), b.name))}</span>${ARROW()}</a>
-    </article>`;
+      <label for="${id}" class="bcx-lbl bdx-lbl"><span class="bcx-lbl__t">${esc(c.labelForex)}</span></label>
+      <input id="${id}" type="range" min="0" max="500" step="1" value="${L}" class="bc-range bct-range bdx-range" style="--p:${(L / 500) * 100}%;--pn:${L / 500}" data-calc-range aria-valuetext="${L} ${esc(c.suffixForex)}">
+      <div class="bdx-row__rate"><span class="bct-k">${esc(t.rateK)}</span><span class="bct-rate num" data-calc-rate>${esc(per(b.perLot))}</span>
+        <span class="bct-sel"><select data-acct aria-label="${esc(`${t.acct} ${b.name}`)}">${b.tiers.map((x) => `<option value="${esc(x.key)}" data-per="${x.perLot}"${x.key === b.tier ? ' selected' : ''}>${esc(x.label)} · $${x.perLot}</option>`).join('')}</select>${ico.chev({ size: 14 })}</span></div>
+      <div class="bdx-row__more" data-row-more>
+        <div class="bdx-row__sum">
+          <span aria-hidden="true" class="bct-pay" data-calc-pay style="--pay:${pay(O)}"></span>
+          <div><p class="bct-k">${esc(t.year)}</p><p class="bct-year num"><span aria-hidden="true" data-calc-year>${fmtInt(12 * O, lang)}</span><span class="sr-only" aria-live="${sel ? 'polite' : 'off'}" data-calc-year-sr>${fmtInt(12 * O, lang)}</span></p></div>
+          ${meta ? `<p class="bct-meta">${esc(meta)}</p>` : ''}
+        </div>
+        <p class="bct-est" data-calc-est>${esc(estF(per(b.perLot)))}</p>
+        ${b.code ? `<div class="bct-code">${codeChip(b.code, t.code, ui, copied)}</div>` : ''}
+        <a href="${esc(go(b))}" target="_blank" rel="nofollow noopener" data-track="broker_signup" data-track-broker="${esc(b.name)}" data-track-lots="${L}" class="v3-btn v3-btn--gold v3-btn--block bct-cta" data-calc-cta><span data-calc-cta-t>${esc(ctaWith(fmtInt(O, lang), b.name))}</span>${ARROW()}</a>
+      </div>
+    </li>`;
   };
-  const presets = [10, 50, 100, 250, 500];
-  return `<div class="bct" data-terminal='${esc(JSON.stringify(cfg))}' data-md-skip>
-    <div class="bct-top">
+  const R = 84; const C = 2 * Math.PI * R;
+  return `<div class="bct bdx" data-terminal='${esc(JSON.stringify(cfg))}' data-md-skip>
+    <div class="bdx-head">
       <div class="bct-title"><p class="bct-title__t"><span aria-hidden="true" class="bct-live"></span>${esc(d.hero.calcTitle)}</p><p class="bct-title__s">${esc(t.sub)}</p></div>
-      <div class="bct-ctrl">
-        <label for="bc-calc-lots" class="bcx-lbl bct-lbl"><span class="bcx-lbl__t">${esc(c.labelForex)}</span><span class="bcx-lbl__v num" data-calc-qty>${lots} ${esc(c.suffixForex)}</span></label>
-        <input id="bc-calc-lots" type="range" min="1" max="500" step="1" value="${lots}" class="bc-range bct-range" style="--p:${((lots - 1) / 499) * 100}%;--pn:${(lots - 1) / 499}" data-calc-range>
-        <div class="bct-presets" role="group" aria-label="${esc(t.presets)}">${presets.map((v) => `<button type="button" data-preset="${v}" aria-pressed="${v === lots}">${v}</button>`).join('')}</div>
+      <p class="bdx-hint">${esc(t.hint)}</p>
+    </div>
+    <div class="bdx-grid">
+      <div class="bdx-net" data-net>
+        <ul class="bdx-soon" aria-label="${esc(t.soonAria)}">${Array.from({ length: slots }, () => `<li class="bdx-soon__chip"><span class="bdx-soon__dot" aria-hidden="true"></span>${esc(t.soon)}</li>`).join('')}</ul>
+        <ul class="bdx-nodes" style="--n:${list.length}" aria-label="${esc(t.pickAria)}">${list.map(node).join('')}</ul>
+        <svg class="bdx-wires" aria-hidden="true" data-wires></svg>
+        <div class="bdx-core" data-core>
+          <span class="bdx-core__halo" aria-hidden="true"></span>
+          <svg class="bdx-donut" viewBox="0 0 200 200" aria-hidden="true"><circle class="bdx-donut__track" cx="100" cy="100" r="${R}"/>${list.map((b, i) => `<circle class="bdx-seg" data-seg="${i}" cx="100" cy="100" r="${R}" stroke="${color(b)}" stroke-dasharray="0 ${C.toFixed(2)}"/>`).join('')}<circle class="bdx-donut__inner" cx="100" cy="100" r="70"/></svg>
+          <div class="bdx-core__txt">
+            <p class="bdx-core__brand">${brandMark(18)}<span>${esc(BRAND.name)}</span></p>
+            <p class="bdx-core__total num"><span aria-hidden="true" data-calc-total>${fmtInt(total, lang)}</span><span class="sr-only" aria-live="polite" data-calc-total-sr>${esc(`${t.totalSr} ${fmtInt(total, lang)}`)}</span></p>
+            <p class="bdx-core__per">${esc(t.total)}</p>
+            <p class="bdx-core__yr num" data-calc-total-year>${esc(t.yearTot(fmtInt(12 * total, lang)))}</p>
+          </div>
+        </div>
+      </div>
+      <div class="bdx-ctrl">
+        <div class="bdx-prof" role="group" aria-label="${esc(t.profAria)}">${t.profiles.map((p, k) => `<button type="button" data-profile="${prof[k].join(',')}" aria-pressed="${k === 1}"><span>${esc(p)}</span><small class="num">~${CALC_PROFILES[k]} ${esc(c.suffixForex)}</small></button>`).join('')}</div>
+        <ol class="bdx-rows">${list.map(row).join('')}</ol>
       </div>
     </div>
-    <div class="bct-cards">${list.map(card).join('')}</div>
     <p class="bct-foot">${esc(t.foot)}</p>
   </div>`;
 }
 
-// ---------- 01 hub bento ----------
-function bento(lang) {
-  const h = T[lang].hub; const L = (p) => `/${lang}${p}`;
-  const tab = ([id, label]) => `<li><a href="${L('/tools/chart')}${id === 'chart' ? '' : `?tab=${id}`}" class="h3-tab">${esc(typeof label === 'string' ? label : label[lang])}</a></li>`;
-  const candles = [[18, 46, 30, 40], [30, 60, 38, 52], [44, 70, 50, 64], [40, 66, 44, 48], [34, 52, 36, 42], [38, 64, 42, 60], [52, 82, 58, 78], [64, 92, 70, 72], [58, 80, 62, 74], [66, 98, 72, 94], [80, 108, 86, 90], [76, 104, 82, 100]];
-  const chart = `<svg class="h3-spark" viewBox="0 0 360 140" preserveAspectRatio="none" aria-hidden="true"><g class="h3-spark__grid">${[28, 56, 84, 112].map((y) => `<line x1="0" x2="360" y1="${y}" y2="${y}"/>`).join('')}</g>${candles.map(([lo, hi, o, c], k) => { const x = 14 + k * 28; const up = c >= o; const y = (v) => 130 - v; return `<g class="${up ? 'up' : 'dn'}"><line x1="${x}" x2="${x}" y1="${y(hi)}" y2="${y(lo)}"/><rect x="${x - 7}" y="${y(Math.max(o, c))}" width="14" height="${Math.max(3, Math.abs(c - o))}" rx="2"/></g>`; }).join('')}<path class="h3-spark__ma" d="M14 96 L42 84 L70 74 L98 78 L126 86 L154 72 L182 58 L210 52 L238 56 L266 44 L294 36 L322 32"/></svg>`;
-  const tile = (cls, href, icon, t, dsc, extra = '', isNew = false) => `<a href="${esc(href)}" class="v3-panel h3-tile ${cls}" data-rv="rise">${icon ? `<span class="h3-tile__ic">${muse(icon, 64, 'h3-tile__img')}</span>` : ''}<span class="h3-tile__body"><span class="h3-tile__t">${esc(t)}${isNew ? `<em class="v3-new">${esc(h.isNew)}</em>` : ''}</span><span class="h3-tile__d">${esc(dsc)}</span></span>${extra}<span class="h3-tile__go" aria-hidden="true">${ARROW(18)}</span></a>`;
-  return `<section class="v3-sec h3-hub" aria-labelledby="h3-hub-t">
+// ---------- 01 ecosystem constellation (owner 2026-12-05): BackComTrader core, 12 service nodes wired into it ----------
+// Desktop: two columns of nodes flank the core; assets/js/pages/home-v3.js draws a gold curve from each node to the core
+// (dash particles flow while in view; hover / focus lights the node's wire). Phones: core on top, a 2-column node grid on
+// a gold bus line. Copy Trade is gone on purpose (owner); the tools row keeps the trader-tool links.
+function ecoNodes(lang) {
+  const h = T[lang].hub; const L = (p) => `/${lang}${p}`; const app = (p) => (lang === 'vi' ? `/vi/app${p}` : `/app${p}`);
+  return [
+    ['rebate', `/${lang}/broker`, 'bc-ic-rebate'], ['chart', L('/tools/chart'), 'bc-ic-chart-tool'], ['signal', L('/tools/chart?tab=signal'), 'bc-ic-forex'],
+    ['ea', app('/bot-ea'), 'bc-ic-ea-bot'], ['fund', app('/trade-quy'), 'bc-ic-trophy'], ['gold', lang === 'vi' ? '/vi/gia-vang' : '/en/gold-price', 'bc-ic-coins'],
+    ['academy', app('/hoc-vien'), 'bc-ic-academy'], ['lib', L('/library'), 'bc-ic-library'], ['tools', L('/tools'), 'bc-ic-calculator'],
+    ['ai', geoHubIndex(lang), 'bc-ic-brokers'], ['cmp', L('/so-sanh-hoan-phi-cac-san'), 'bc-ic-compare'], ['app', app(''), 'bc-ic-app'],
+  ].map(([k, href, icon]) => ({ k, href, icon, ...h[k] }));
+}
+function ecoSection(d, lang) {
+  const h = T[lang].hub; const tl = d.tools; const nodes = ecoNodes(lang); const half = Math.ceil(nodes.length / 2);
+  const node = (n, i) => `<li><a href="${esc(n.href)}" class="hxe-node" data-eco-i="${i}" style="--i:${i % half}">
+      <span class="hxe-node__ic">${muse(n.icon, 56, 'hxe-node__img')}</span>
+      <span class="hxe-node__body"><span class="hxe-node__t">${esc(n.t)}${n.isNew ? `<em class="v3-new">${esc(h.isNew)}</em>` : ''}</span><span class="hxe-node__d">${esc(n.d)}</span></span>
+      <span class="hxe-node__port" aria-hidden="true"></span>
+    </a></li>`;
+  return `<section class="v3-sec h3-eco" aria-labelledby="h3-hub-t">
     <div class="v3-wrap v3-head">${kick(1, h.k)}<div class="v3-head__row"><h2 id="h3-hub-t" class="v3-h2" data-rv>${esc(h.h2)}</h2><p class="v3-lead" data-rv>${esc(h.sub)}</p></div></div>
-    <div class="v3-wrap--wide v3-bento">
-      <div class="v3-panel h3-tile b-xl h3-tile--chart" data-rv="rise">
-        <div class="h3-chart__top"><span class="h3-tile__ic">${muse('bc-ic-chart-tool', 64, 'h3-tile__img')}</span><div class="h3-tile__body"><h3 class="h3-tile__t">${esc(h.chart.t)}<em class="v3-new">${esc(h.isNew)}</em></h3><p class="h3-tile__d">${esc(h.chart.d)}</p></div></div>
-        <div class="v3-inset h3-chart__view"><div class="h3-chart__bar"><span class="num">XAUUSD</span><span class="h3-chart__tf">H1</span><span class="h3-chart__chg num">+0.42%</span></div>${chart}</div>
-        <ul class="h3-tabs" aria-label="${esc(h.chart.t)}">${HUB_TABS.map(tab).join('')}</ul>
-        <a href="${L('/tools/chart')}" class="v3-btn v3-btn--gold h3-chart__cta">${esc(h.chart.cta)} ${ARROW()}</a>
+    <div class="v3-wrap--wide hxe" data-eco>
+      <svg class="hxe-wires" aria-hidden="true" data-eco-wires></svg>
+      <div class="hxe-core" data-eco-core>
+        <span class="hxe-core__ring" aria-hidden="true"></span><span class="hxe-core__ring hxe-core__ring--2" aria-hidden="true"></span>
+        <span class="hxe-core__mark">${brandMark(56)}</span>
+        <p class="hxe-core__name">${esc(BRAND.name)}</p>
+        <p class="hxe-core__k">${esc(h.core)}</p>
       </div>
-      <a href="${L('/library')}" class="v3-panel h3-tile b-lg h3-tile--lib" data-rv="rise"><span class="h3-tile__body"><span class="h3-tile__t">${esc(h.lib.t)}<em class="v3-new">${esc(h.isNew)}</em></span><span class="h3-tile__d">${esc(h.lib.d)}</span></span><img src="${M('bc-hero-library', 512)}" alt="" width="1536" height="1024" loading="lazy" decoding="async" class="h3-tile__scene"><span class="h3-tile__go" aria-hidden="true">${ARROW(18)}</span></a>
-      ${tile('b-md', L('/tools'), 'bc-ic-calculator', h.tools.t, h.tools.d)}
-      ${tile('b-md', geoHubIndex(lang), 'bc-ic-transparency', h.ai.t, h.ai.d)}
-      ${tile('b-md', lang === 'vi' ? '/vi/app' : '/app', 'bc-ic-app', h.app.t, h.app.d)}
-      <ECO>
-      ${tile('b-sm4', L('/so-sanh-hoan-phi-cac-san'), 'bc-ic-compare', h.cmp.t, h.cmp.d)}
+      <ul class="hxe-col hxe-col--l" aria-label="${esc(h.colA)}">${nodes.slice(0, half).map((n, i) => node(n, i)).join('')}</ul>
+      <ul class="hxe-col hxe-col--r" aria-label="${esc(h.colB)}">${nodes.slice(half).map((n, i) => node(n, i + half)).join('')}</ul>
     </div>
+    ${tl?.items?.length ? `<nav class="v3-wrap hxe-tools" aria-label="${esc(tl.h2)}"><p class="hxe-tools__t">${esc(tl.h2)}</p><ul>${tl.items.map((x) => `<li><a href="${esc(x.href)}">${esc(x.text.split(/\s[—:]\s/)[0])}</a></li>`).join('')}<li><a href="${esc(tl.more.href)}" class="is-more">${esc(tl.more.text)} ${ARROW(14)}</a></li></ul></nav>` : ''}
   </section>`;
 }
-function ecoTile(d, lang) {
-  const eco = d.eco; const tl = d.tools;
-  if (!eco) return '';
-  const icons = ['bc-eco-rebates', 'bc-eco-tools', 'bc-eco-ea', 'bc-eco-copy', 'bc-eco-club', 'bc-eco-academy'];
-  return `<div class="v3-panel h3-tile b-wide h3-tile--eco" data-rv="rise">
-    <div class="h3-eco__copy"><h3 class="h3-tile__t">${esc(eco.h2a)} ${esc(eco.h2b)}</h3><p class="h3-tile__d">${esc(eco.p)}</p></div>
-    <ul class="h3-eco__nodes">${eco.nodes.map((n, k) => `<li><span class="h3-eco__ic">${muse(icons[k] || 'bc-ic-rebate', 48, '')}</span><span>${esc(n.name)}</span></li>`).join('')}</ul>
-    ${tl?.items?.length ? `<nav class="h3-eco__tools" aria-label="${esc(tl.h2)}"><p class="h3-eco__tools-t">${esc(tl.h2)}</p><ul>${tl.items.map((x) => `<li><a href="${esc(x.href)}">${esc(x.text.split(/\s[—:]\s/)[0])}</a></li>`).join('')}<li><a href="${esc(tl.more.href)}" class="is-more">${esc(tl.more.text)} ${ARROW(14)}</a></li></ul></nav>` : ''}
-  </div>`;
+
+// ---------- 02 "Backcom là gì?": intro + the rebate cycle diagram, frameless timeline below ----------
+// The cycle (owner 2026-12-05): Broker → (pays the IB commission) → BackComTrader → (up to 100% back) → You → (you trade,
+// pay fees) → Broker, three nodes on a gold orbit with moving dots; centre = 50 lot × the live Exness $/lot (home-v3.js
+// recomputes it on 'brokers:live'). Phones: the same list stacked vertically on a rail with a loop-back line.
+function cycle(d, lang, list) {
+  const t = T[lang].cyc; const b = list[0]; const lots = 50;
+  const amt = b ? fmtInt(lots * b.perLot, lang) : (d.what.amount || '').replace(/^\+/, '');
+  const S = 520; const c = S / 2; const R = 190; const rad = (a) => (a * Math.PI) / 180;
+  const pt = (a, r = R) => [c + r * Math.cos(rad(a)), c + r * Math.sin(rad(a))];
+  const pct = (a) => { const [x, y] = pt(a); return `--x:${((x / S) * 100).toFixed(2)}%;--y:${((y / S) * 100).toFixed(2)}%`; };
+  // nodes at -90 / 30 / 150 deg; arcs between them leave a 24 deg gap around each node; arrows point clockwise
+  const arc = (a0, a1) => { const [x0, y0] = pt(a0 + 24); const [x1, y1] = pt(a1 - 24); return `M${x0.toFixed(1)} ${y0.toFixed(1)} A${R} ${R} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`; };
+  const arcs = [[-90, 30], [30, 150], [150, 270]].map(([a0, a1]) => arc(a0, a1));
+  const icon = (k) => (k === 'bct' ? `<span class="cy-node__ic cy-node__ic--brand">${brandMark(40)}</span>` : `<span class="cy-node__ic">${muse(k === 'broker' ? 'bc-ic-brokers' : 'bc-ic-step-register', 56, 'cy-node__img')}</span>`);
+  const items = [
+    ['node', -90, 'broker', t.broker], ['edge', -30, '', t.e1], ['node', 30, 'bct', t.bct],
+    ['edge', 90, '', t.e2], ['node', 150, 'you', t.you], ['edge', 210, '', t.e3],
+  ];
+  return `<figure class="cy" data-cycle data-cy-slug="${esc(b?.slug || '')}" data-cy-lots="${lots}" data-rv="rise" aria-label="${esc(t.aria)}">
+      <div class="cy-stage">
+        <svg class="cy-ring" viewBox="0 0 ${S} ${S}" aria-hidden="true">
+          <defs><marker id="cy-arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+          <circle class="cy-orbit" cx="${c}" cy="${c}" r="${R + 34}"/><circle class="cy-orbit cy-orbit--in" cx="${c}" cy="${c}" r="${R - 58}"/>
+          ${arcs.map((p, i) => `<path id="cy-arc-${i}" class="cy-arc" d="${p}"/><path class="cy-arc__glow" d="${p}"/><path class="cy-arc__run" d="${p}" marker-end="url(#cy-arrow)"/>`).join('')}
+          ${arcs.map((_, i) => `<circle class="cy-dot" r="4.5"><animateMotion dur="3.2s" begin="${(i * 0.45).toFixed(2)}s" repeatCount="indefinite" rotate="auto"><mpath href="#cy-arc-${i}"/></animateMotion></circle>`).join('')}
+        </svg>
+        <div class="cy-center"><p class="cy-center__k">${esc(t.k)}</p><p class="cy-center__amt num"><span data-cy-amt data-countup="+${esc(amt)}">+${esc(amt)}</span><span class="cy-center__per">${esc(t.per)}</span></p><p class="cy-center__cap">${esc(t.cap(lots, b?.name || 'Exness'))}</p></div>
+        <ol class="cy-list">${items.map(([kind, a, k, x]) => (kind === 'node'
+          ? `<li class="cy-node cy-node--${k}" style="${pct(a)}">${icon(k)}<span class="cy-node__t">${esc(x[0])}</span><span class="cy-node__s">${esc(x[1])}</span></li>`
+          : `<li class="cy-edge" style="${pct(a)}"><span class="cy-edge__arrow" aria-hidden="true">${ARROW(12)}</span>${esc(x)}</li>`)).join('')}</ol>
+      </div>
+    </figure>`;
 }
 
-// ---------- 02 how it works: intro + sample rebate slip on top, frameless horizontal timeline below ----------
-// v3 (owner feedback 2026-12-02 #4): no step cards. Each step is a big outlined numeral on a gold rail with its Muse icon;
-// the "you get back" figure moves into a rebate slip computed from the terminal data (50 lot × the first broker's $/lot).
+// ---------- 02 how it works: intro + the rebate cycle diagram on top, frameless horizontal timeline below ----------
+// v3 (owner feedback 2026-12-02 #4): no step cards. Each step is a big outlined numeral on a gold rail with its Muse icon.
+// Owner 2026-12-05: the sample rebate slip became the rebate cycle diagram (cycle() above).
 function how(d, lang, list) {
-  const w = d.what; const st = d.steps; const t = T[lang].how; const ui = d.calcUi;
+  const w = d.what; const st = d.steps; const t = T[lang].how;
   const icons = ['bc-ic-step-register', 'bc-ic-step-link', 'bc-ic-step-receive'];
   const rates = lang === 'vi'
     ? { url: '/vi/forex', text: 'Xem mức hoàn phí Forex và cách đăng ký' }
     : { url: '/en/so-sanh-hoan-phi-cac-san', text: 'Compare Forex rebate rates' };
   const cta = (a, i) => `<a href="${esc(a.href)}" class="v3-btn ${i === 0 ? 'v3-btn--gold' : 'v3-btn--line'}">${esc(a.text)}${i === 0 ? ARROW() : ''}</a>`;
-  const b = list[0]; const lots = 50;
-  const slip = b ? `<aside class="h3-slip" data-rv="rise" aria-label="${esc(t.rx)}" data-bl="${esc(b.slug)}">
-        <span class="h3-slip__glow" aria-hidden="true"></span>
-        <div class="h3-slip__top">${muse('bc-ic-coins', 64, 'h3-slip__img')}<div><p class="h3-slip__k">${esc(t.rx)}</p><p class="h3-slip__who">${b.logo ? `<img src="${esc(b.logo)}" alt="" width="20" height="20" loading="lazy">` : ''}${esc(b.name)}</p></div></div>
-        <dl class="h3-slip__rows"><div><dt>${esc(t.vol)}</dt><dd class="num">${lots} lot</dd></div><div><dt>${esc(t.rate)}</dt><dd class="num" data-bl-f="per">$${b.perLot}${esc(ui.perLot)}</dd></div></dl>
-        <div class="h3-slip__total"><p class="h3-slip__k">${esc(t.youGet)}</p><p class="h3-slip__amt num"><span data-countup="${esc(w.amount)}">${esc(w.amount)}</span></p><p class="h3-slip__cap">${esc(w.caption)}</p></div>
-        <p class="h3-slip__foot"><span class="h3-slip__dot" aria-hidden="true"></span>${esc(t.paid)}</p>
-      </aside>` : '';
   return `<section class="v3-sec v3-band h3-how" aria-labelledby="h3-how-t">
     <div class="v3-wrap h3-how__top">
       <div class="h3-how__intro">${kick(2, t.k)}<h2 id="h3-how-t" class="v3-h2" data-rv>${esc(w.h2)}</h2><div class="v3-lead h3-how__lead" data-rv>${w.p.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
         <div class="h3-how__ctas" data-md-skip>${w.ctas.map(cta).join('')}</div><p class="h3-how__read">${w.read?.href ? `${esc(w.readLabel)} <a href="${esc(w.read.href)}">${esc(w.read.text)}</a> · ` : ''}<a href="${rates.url}">${rates.text}</a></p></div>
-      ${slip}
+      ${cycle(d, lang, list)}
     </div>
     <div class="v3-wrap h3-tl-wrap">
       <div class="h3-tl__head"><h3 class="h3-tl__h" data-rv>${esc(st.h2)}</h3>${st.foot ? `<p class="h3-tl__foot" data-rv><span class="h3-tl__foot-ic">${ico.check({ size: 11 })}</span>${esc(st.foot[0])} — <b>${esc(st.foot[1])}</b></p>` : ''}</div>
@@ -458,7 +549,7 @@ export function homeV3Body(ctx, d, lang, parts) {
   return `<div class="hm h3" data-home>
   <div aria-hidden="true" class="hm-sticky" data-sticky-cta data-md-skip><a href="#san" tabindex="-1" class="hm-btn hm-btn--cta hm-btn--block hm-sticky__a">${esc(d.hero.sticky)} ${ico.arrow()}</a></div>
   ${hero(ctx, d, lang, list)}
-  ${bento(lang).replace('<ECO>', ecoTile(d, lang))}
+  ${ecoSection(d, lang)}
   ${how(d, lang, list)}
   ${san(d, lang, list, exchangeSection)}
   ${cmpSection(d, lang)}

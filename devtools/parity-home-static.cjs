@@ -9,15 +9,21 @@
 //    CTAs, stats and the computed partner count are still asserted as before.
 // Layout v3 (2026-12-02, docs/brand/LAYOUT-V3.md, docs/DECISIONS.md "Layout redesign v3"): composition changed, behaviour
 // kept. Only selectors/expectations tied to removed markup changed, each marked "v3:":
-//  - the hero calculator is now the Rebate Terminal: one shared #bc-calc-lots drives 3 broker cards ([data-calc-card]);
+//  - the hero calculator was the Rebate Terminal (one shared slider, 3 broker cards [data-calc-card]; see "v4" below);
 //    the [data-chip] of a card selects it, and the [data-calc-*] readouts are read from the SELECTED card (calcRead).
 //    Formulas, rounding, labels, CTA text/href/tracking and the spin are unchanged, so the vectors run through it as before;
 //  - the broker network tree (wires .bcx-lines) is removed on purpose (backcom.io's signature visual): HS-035 checks
 //    the per-card payout pulse (--pay) and data-paused instead of the wires;
-//  - HS-042 section order: the v3 order is hub bento, "Backcom Là Gì?" (timeline), "Chọn Sàn Của Bạn";
+//  - HS-042 section order: the v3 order is hub (ecosystem diagram since 2026-12-05), "Backcom Là Gì?" (cycle + timeline), "Chọn Sàn Của Bạn";
 //  - owner feedback 2026-12-02: HS-036 reads the duel compare ([data-cmp-kol], [data-cmp-est], 4 rows per panel);
 //    HS-038 expects the horizontal broker tab row;
 //  - HS-057: v3 mega menus are large panels (<= min(980px, 100vw - 48px)) instead of 720px.
+// Rebate network (owner 2026-12-05, co-owner mockup): the calculator is a diagram again, in our own style. Each broker row
+// has its OWN lots slider (0-500, default profile 30 / 15 / 5 lots), the broker nodes ([data-chip], logo 40 px) select a
+// row, the donut adds the brokers up and the CTA is our /{lang}/go/<broker> page. calcSet/calcRead drive the slider of the
+// selected row (RANGE); the formulas, rounding, labels, estimate and CTA text are unchanged, so the vectors still run.
+// Changed expectations, each marked "v4:": default lots 30, slider min 0 (fill = lots / 500), CTA href /{lang}/go/<slug>,
+// payout pulse at the $239 default, data-track lots '30'.
 // DECISIONS "NO backcom.io anywhere" (owner 2026-12-02): the site origin in canonical / hreflang / feed expectations is https://backcomtrader.vn
 'use strict';
 const { chromium } = require('playwright');
@@ -556,7 +562,7 @@ async function consultForm() {
     await page.evaluate(() => { window.dataLayer.length = 0; });
     await page.click('[data-calc-cta]', { modifiers: [] }).catch(() => {});
     const ev = await page.evaluate(() => window.dataLayer.find((x) => x.event === 'broker_signup'));
-    rec('HS-020 data-track click pushes dataLayer event with params + section + page', ev && ev.broker === 'Exness' && ev.lots === '50' && ev.page === '/vi' && typeof ev.section === 'string', JSON.stringify(ev));
+    rec('HS-020 data-track click pushes dataLayer event with params + section + page', ev && ev.broker === 'Exness' && ev.lots === '30' && ev.page === '/vi' && typeof ev.section === 'string', JSON.stringify(ev));
     await ctx.close();
   });
 }
@@ -647,17 +653,20 @@ async function effects() {
 }
 
 // ================================================================== homepage widgets
+// v4: the slider of the selected broker row; broker nodes are matched by their name line
+const RANGE = '[data-calc-card][aria-current="true"] [data-calc-range]';
+const goHref = (lang, name) => `/${lang}/go/${String(name).toLowerCase().replace(/[^a-z0-9]/g, '')}`;
 async function calcSet(page, { broker, lots, sliderM }) {
-  if (broker) await page.locator('[data-chip]', { hasText: new RegExp(`^\\s*${broker.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*$`) }).first().click();
+  if (broker) await page.evaluate((b) => { const c = [...document.querySelectorAll('[data-chip]')].find((x) => (x.querySelector('.bdx-node__name') || x).textContent.trim() === b); if (c) c.click(); else throw new Error('no chip ' + b); }, broker);
   const val = lots != null ? lots : sliderM;
-  await page.$eval('#bc-calc-lots', (r, v) => { r.value = String(v); r.dispatchEvent(new Event('input', { bubbles: true })); }, val);
+  await page.$eval(RANGE, (r, v) => { r.value = String(v); r.dispatchEvent(new Event('input', { bubbles: true })); }, val);
 }
 async function calcRead(page) {
   return page.evaluate(() => {
     // v3: per-card readouts are read from the selected terminal card; the slider and its label stay page-level
     const card = document.querySelector('[data-calc-card][aria-current="true"]') || document;
     const q = (s) => card.querySelector(s) || document.querySelector(s); const cta = q('[data-calc-cta]');
-    return { monthSr: q('[data-calc-month-sr]').textContent, yearSr: q('[data-calc-year-sr]').textContent, month: q('[data-calc-month]').textContent, year: q('[data-calc-year]').textContent, badge: q('[data-calc-rate]').textContent, lbl: q('.bcx-lbl__t').textContent.trim(), qty: q('[data-calc-qty]').textContent, est: q('[data-calc-est]').textContent, cta: q('[data-calc-cta-t]').textContent, href: cta.getAttribute('href'), aria: q('#bc-calc-lots').getAttribute('aria-valuetext'), p: q('#bc-calc-lots').style.getPropertyValue('--p'), pay: q('[data-calc-pay]').style.getPropertyValue('--pay'), track: [cta.dataset.track, cta.dataset.trackBroker, cta.dataset.trackLots, cta.rel, cta.target] };
+    return { monthSr: q('[data-calc-month-sr]').textContent, yearSr: q('[data-calc-year-sr]').textContent, month: q('[data-calc-month]').textContent, year: q('[data-calc-year]').textContent, badge: q('[data-calc-rate]').textContent, lbl: q('.bcx-lbl__t').textContent.trim(), qty: q('[data-calc-qty]').textContent, est: q('[data-calc-est]').textContent, cta: q('[data-calc-cta-t]').textContent, href: cta.getAttribute('href'), aria: q('[data-calc-range]').getAttribute('aria-valuetext'), p: q('[data-calc-range]').style.getPropertyValue('--p'), pay: q('[data-calc-pay]').style.getPropertyValue('--pay'), track: [cta.dataset.track, cta.dataset.trackBroker, cta.dataset.trackLots, cta.rel, cta.target] };
   });
 }
 async function home() {
@@ -666,10 +675,11 @@ async function home() {
     for (const lang of ['vi', 'en']) {
       const { ctx, page } = await ctxOpen();
       await go(page, `/${lang}`);
-      const r = await page.evaluate(() => { const r = document.getElementById('bc-calc-lots'); const chips = [...document.querySelectorAll('[data-chip]')]; return { chips: chips.map((c) => c.textContent.trim()), pressed: chips.findIndex((c) => c.getAttribute('aria-pressed') === 'true'), min: +r.min, max: +r.max, step: +r.step, value: +r.value, logos: chips.every((c) => c.querySelector('img') && c.querySelector('img').width === 44) }; }); // v3: card logo 44px (was a 22px chip)
+      const r = await page.evaluate((sel) => { const r = document.querySelector(sel); const chips = [...document.querySelectorAll('[data-chip]')]; return { chips: chips.map((c) => (c.querySelector('.bdx-node__name') || c).textContent.trim()), pressed: chips.findIndex((c) => c.getAttribute('aria-pressed') === 'true'), min: +r.min, max: +r.max, step: +r.step, value: +r.value, logos: chips.every((c) => c.querySelector('img') && c.querySelector('img').width === 40) }; }, RANGE); // v4: node logo 40px, per-row slider
       // DECISIONS "Supported brokers" (2026-12-02): only supported chips; without an exchange the EN calculator is forex mode
       const fx = lang === 'vi' || !CRYPTO_ON; const e = lang === 'en' && !CRYPTO_ON ? v.expected.vi : v.expected[lang];
-      eq(`HS-030/TV-CALC-DEFAULTS ${lang}`, r, { chips: e.chips.filter(offered), pressed: e.brokerIndex, min: e.sliderMin, max: e.sliderMax, step: e.step, value: fx ? e.lots : e.sliderM, logos: true });
+      // v4: per-broker slider 0-500 (a broker you do not trade on can be 0), default profile 30 lots on Exness
+      eq(`HS-030/TV-CALC-DEFAULTS ${lang}`, r, { chips: e.chips.filter(offered), pressed: e.brokerIndex, min: 0, max: e.sliderMax, step: e.step, value: fx ? 30 : e.sliderM, logos: true });
       await ctx.close();
     }
   });
@@ -683,18 +693,19 @@ async function home() {
       if (!offered(v.inputs.broker)) { rec(`HS-031/${id}`, true, `${v.inputs.broker} is not a supported broker (src/config/brokers.mjs): no calculator chip`); await ctx.close(); continue; }
       await calcSet(page, v.inputs); await wait(800);
       const r = await calcRead(page); const e = v.expected; const [lt, lq] = e.label.split(' → ');
-      const ok = r.monthSr === e.monthText && r.yearSr === e.yearText && r.month === e.monthText && r.year === e.yearText && r.badge === e.badge && r.lbl === lt && r.qty === lq && r.est === e.estimate && r.cta === e.ctaText && r.href === e.ctaHref && r.p === `${((v.inputs.lots - 1) / 499) * 100}%`;
+      const ok = r.monthSr === e.monthText && r.yearSr === e.yearText && r.month === e.monthText && r.year === e.yearText && r.badge === e.badge && r.lbl === lt && r.qty === lq && r.est === e.estimate && r.cta === e.ctaText && r.href === goHref('vi', v.inputs.broker) && r.p === `${(v.inputs.lots / 500) * 100}%`; // v4: /vi/go/<broker>, fill = lots / 500
       rec(`HS-031/${id}`, ok, ok ? `${r.month} ${r.year} ${r.cta}` : JSON.stringify(r) + ' EXP ' + JSON.stringify(e));
       await ctx.close();
     }
     const { ctx, page } = await ctxOpen();
-    await go(page, '/vi'); await page.focus('#bc-calc-lots');
-    await page.keyboard.press('End'); const end = await page.$eval('#bc-calc-lots', (r) => +r.value);
-    await page.keyboard.press('PageDown'); const pd = await page.$eval('#bc-calc-lots', (r) => +r.value);
-    await page.keyboard.press('Home'); const home = await page.$eval('#bc-calc-lots', (r) => +r.value);
-    await page.keyboard.press('ArrowRight'); const ar = await page.$eval('#bc-calc-lots', (r) => +r.value); await wait(800);
+    await go(page, '/vi'); await page.focus(RANGE);
+    await page.keyboard.press('End'); const end = await page.$eval(RANGE, (r) => +r.value);
+    await page.keyboard.press('PageDown'); const pd = await page.$eval(RANGE, (r) => +r.value);
+    await page.keyboard.press('Home'); const home = await page.$eval(RANGE, (r) => +r.value);
+    await page.keyboard.press('ArrowRight'); const ar = await page.$eval(RANGE, (r) => +r.value); await wait(800);
     const r = await calcRead(page);
-    rec('HS-031 native range keys (End 500, PageDown 450, Home 1, ArrowRight 2) update the result', end === 500 && pd === 450 && home === 1 && ar === 2 && r.monthSr === '$16', JSON.stringify({ end, pd, home, ar, m: r.monthSr }));
+    // v4: min 0, so Home = 0 and ArrowRight = 1 lot ($7.96 -> $8)
+    rec('HS-031 native range keys (End 500, PageDown 450, Home 0, ArrowRight 1) update the result', end === 500 && pd === 450 && home === 0 && ar === 1 && r.monthSr === '$8', JSON.stringify({ end, pd, home, ar, m: r.monthSr }));
     await ctx.close();
   });
   await run('HS-032', async () => {
@@ -720,16 +731,16 @@ async function home() {
   await run('HS-033', async () => {
     const { ctx, page } = await ctxOpen();
     await go(page, '/vi'); let r = await calcRead(page);
-    eq('HS-033 VI CTA attributes', r.track, ['broker_signup', 'Exness', '50', 'nofollow noopener', '_blank']);
-    rec('HS-033 VI CTA = owner Exness link (docs/DECISIONS.md "Exness partner codes")', r.href === EXNESS_SIGNUP, r.href);
+    eq('HS-033 VI CTA attributes', r.track, ['broker_signup', 'Exness', '30', 'nofollow noopener', '_blank']); // v4: default 30 lots
+    rec('HS-033 VI CTA = /vi/go/exness (302 -> owner Exness link, docs/DECISIONS.md "Exness partner codes")', r.href === '/vi/go/exness', r.href);
     await go(page, '/en'); r = await calcRead(page);
     // DECISIONS "Supported brokers" (2026-12-02): without a supported exchange the EN default broker is Exness (forex, 50 lots)
     if (CRYPTO_ON) {
       eq('HS-033 EN CTA attributes (vol:<round(L)>)', r.track, ['broker_signup', 'OKX', 'vol:1000000', 'nofollow noopener', '_blank']);
       rec('HS-033 EN CTA utm query kept', /utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-okx/.test(r.href), r.href);
     } else {
-      eq('HS-033 EN CTA attributes (forex default)', r.track, ['broker_signup', 'Exness', '50', 'nofollow noopener', '_blank']);
-      rec('HS-033 EN CTA = owner Exness link (docs/DECISIONS.md "Exness partner codes")', r.href === EXNESS_SIGNUP, r.href);
+      eq('HS-033 EN CTA attributes (forex default)', r.track, ['broker_signup', 'Exness', '30', 'nofollow noopener', '_blank']); // v4: default 30 lots
+      rec('HS-033 EN CTA = /en/go/exness (302 -> owner Exness link)', r.href === '/en/go/exness', r.href);
     }
     await ctx.close();
   });
@@ -753,8 +764,9 @@ async function home() {
     const { ctx, page } = await ctxOpen();
     await go(page, '/vi'); await wait(300);
     const r = await page.evaluate(() => ({ cards: document.querySelectorAll('[data-calc-card]').length, chips: document.querySelectorAll('[data-chip]').length, sel: document.querySelectorAll('[data-calc-card][aria-current="true"]').length, live: [...document.querySelectorAll('[data-calc-month-sr]')].filter((e) => e.getAttribute('aria-live') === 'polite').length, wires: !!document.querySelector('.bcx-lines'), pay: document.querySelector('[data-calc-card][aria-current="true"] [data-calc-pay]').style.getPropertyValue('--pay') }));
-    rec('HS-035 v3: one card per chip, one selected card owns the live region, no wire tree', r.cards === r.chips && r.sel === 1 && r.live === 1 && !r.wires, JSON.stringify(r));
-    eq('HS-035 payout pulse at $398 = 0.77s', r.pay, '0.77s');
+    // v4: the wires are our own animated network (.bdx-w), not backcom.io's .bcx-lines circuit tree
+    rec('HS-035 v4: one row per chip, one selected row owns the live region, no backcom.io wire tree', r.cards === r.chips && r.sel === 1 && r.live === 1 && !r.wires, JSON.stringify(r));
+    eq('HS-035 payout pulse at the $239 default (30 lots) = 0.84s', r.pay, '0.84s');
     await calcSet(page, { lots: 450 }); await wait(50);
     eq('HS-035 payout pulse at $3,582 = 0.50s', await page.$eval('[data-calc-card][aria-current="true"] [data-calc-pay]', (e) => e.style.getPropertyValue('--pay')), '0.50s');
     await page.evaluate(() => window.__sto(document.body.scrollHeight)); await wait(700);

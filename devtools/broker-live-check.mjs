@@ -1,7 +1,8 @@
 // Playwright check for the live broker data (owner request 2026-12-02: "Admin must be able to edit these numbers and what is
 // displayed"). Boots a THROWAWAY API in-process (server/test/helpers.mjs: in-memory SQLite, fake mail, never the live DB)
 // that also serves the local dist/, signs in an admin, then proves with a real browser that:
-//   1. the homepage Rebate Terminal starts from the API values (same as the build: Exness $7.96/lot, 50 lots = $398);
+//   1. the homepage rebate calculator starts from the API values (same as the build: Exness $7.96/lot, 30 lots = $239;
+//      owner 2026-12-05: one lots slider per broker, default profile 30 / 15 / 5 lots, CTA = our /vi/go/exness page);
 //   2. an admin edit (PUT /api/admin/exchanges/exness/display: Standard $/lot 10, IB 95 %, weekly, code bcnew1, new link)
 //      changes the terminal numbers (badge, option data-per, month/year, slider maths), the IB line, the code chip and the
 //      CTA, and the other home sections / header ticker / broker hub card;
@@ -30,7 +31,7 @@ async function terminalState(page) {
       badge: card.querySelector('[data-calc-rate]').textContent, month: card.querySelector('[data-calc-month-sr]').textContent, year: card.querySelector('[data-calc-year-sr]').textContent,
       per: opt.getAttribute('data-per'), opt: opt.textContent, meta: card.querySelector('.bct-meta')?.textContent, code: card.querySelector('[data-copy-code]')?.getAttribute('data-copy-code'),
       codeText: card.querySelector('.xp-code__val')?.textContent, cta: card.querySelector('[data-calc-cta]').getAttribute('href'), ctaText: card.querySelector('[data-calc-cta-t]').textContent,
-      slip: document.querySelector('.h3-slip [data-bl-f="per"]')?.textContent, plan: document.querySelector('.h3-plan[data-bl="exness"] [data-bl-f="per"]')?.textContent,
+      slip: document.querySelector('[data-cy-amt]')?.textContent, plan: document.querySelector('.h3-plan[data-bl="exness"] [data-bl-f="per"]')?.textContent,
       tick: document.querySelector('.bc-hd3-tick-list [data-bl="exness"] [data-bl-f="per"]')?.textContent,
     };
   });
@@ -62,8 +63,8 @@ try {
   let h = await openHome(browser, t.base);
   let s = await terminalState(h.page);
   check('API loaded on the homepage (window.BCBrokers.list)', (await h.page.evaluate(() => (window.BCBrokers.list || []).map((b) => b.slug).join(','))) === 'exness,xm,vantage');
-  check('initial terminal: Exness $7.96/lot, 50 lots = $398', s.badge === '$7.96/lot' && s.month === '$398' && s.per === '7.96', s);
-  check('initial code chip bc1000 + CTA one.toexness.com/a/bc1000', s.code === 'bc1000' && s.cta === 'https://one.toexness.com/a/bc1000', s);
+  check('initial terminal: Exness $7.96/lot, 30 lots = $239', s.badge === '$7.96/lot' && s.month === '$239' && s.per === '7.96', s);
+  check('initial code chip bc1000 + CTA /vi/go/exness (redirects to one.toexness.com/a/bc1000)', s.code === 'bc1000' && s.cta === '/vi/go/exness', s);
   check('no page errors (initial)', h.errors.length === 0, h.errors);
   await h.ctx.close();
 
@@ -77,13 +78,13 @@ try {
   s = await terminalState(h.page);
   check('terminal badge follows the admin edit ($10/lot)', s.badge === '$10/lot', s.badge);
   check('account option data-per = 10 and label "Standard · $10"', s.per === '10' && s.opt === 'Standard · $10', s);
-  check('month/year for 50 lots = $500 / $6.000', s.month === '$500' && s.year === '$6.000', [s.month, s.year]);
+  check('month/year for 30 lots = $300 / $3.600', s.month === '$300' && s.year === '$3.600', [s.month, s.year]);
   check('IB line = "95% hoa hồng IB · Hàng tuần"', s.meta === '95% hoa hồng IB · Hàng tuần', s.meta);
   check('code chip = bcnew1 (attribute + text)', s.code === 'bcnew1' && s.codeText === 'bcnew1', s);
-  check('CTA href = new signup link, CTA text uses the new month', s.cta === 'https://one.toexness.com/a/bcnew1' && /\$500/.test(s.ctaText), [s.cta, s.ctaText]);
-  check('home slip / plan card / header ticker show $10', /\$10\//.test(s.slip || '') && /\$10/.test(s.plan || '') && /^10\/lot$/.test(s.tick || ''), [s.slip, s.plan, s.tick]);
+  check('CTA href = new signup link, CTA text uses the new month', s.cta === 'https://one.toexness.com/a/bcnew1' && /\$300/.test(s.ctaText), [s.cta, s.ctaText]);
+  check('rebate cycle (50 x $10 = +$500) / plan card / header ticker show $10', /\$500/.test(s.slip || '') && /\$10/.test(s.plan || '') && /^10\/lot$/.test(s.tick || ''), [s.slip, s.plan, s.tick]);
   // slider maths uses the live per-lot value
-  await h.page.evaluate(() => document.querySelector('[data-preset="100"]').click()); // the first-visit disclaimer dialog covers the page
+  await h.page.evaluate(() => { const r = document.querySelector('[data-calc-card="0"] [data-calc-range]'); r.value = '100'; r.dispatchEvent(new Event('input', { bubbles: true })); }); // the first-visit disclaimer dialog covers the page
   await h.page.waitForTimeout(100);
   const m100 = await h.page.evaluate(() => [...document.querySelectorAll('[data-calc-card]')].find((c) => /exness/i.test(c.textContent)).querySelector('[data-calc-month-sr]').textContent);
   check('slider at 100 lots: Exness month = $1.000 (100 × $10)', m100 === '$1.000', m100);
@@ -105,7 +106,7 @@ try {
   // 3. API down: static values stay
   h = await openHome(browser, t.base, { block: true });
   s = await terminalState(h.page);
-  check('API blocked: terminal keeps the static $7.96/lot and bc1000', s.badge === '$7.96/lot' && s.code === 'bc1000' && s.month === '$398', s);
+  check('API blocked: terminal keeps the static $7.96/lot and bc1000', s.badge === '$7.96/lot' && s.code === 'bc1000' && s.month === '$239', s);
   check('no page errors (API blocked)', h.errors.length === 0, h.errors);
   await h.ctx.close();
 

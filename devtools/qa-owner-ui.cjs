@@ -1,5 +1,6 @@
-// Owner UI checks (docs/OWNER-REQUESTS.md): chart-page header menus open on click only; home lot slider animates and the
-// fill follows the thumb; chart Chart tab on phones shows one bottom bar; owner slogan in the hero.
+// Owner UI checks (docs/OWNER-REQUESTS.md): chart-page header menus open on click only; the home rebate network calculator
+// (per-broker lot sliders animate, fill follows the thumb, profiles / account types / node taps / copy chips, 1440 + 390 px);
+// chart Chart tab on phones shows one bottom bar; owner slogan in the hero.
 // Usage (from devtools/): node qa-owner-ui.cjs [--base=https://backcomtrader.vn] [--shots=dir]
 const { chromium } = require('playwright');
 const path = require('path');
@@ -47,46 +48,73 @@ const seed = () => { try { localStorage.setItem('bc_disc_v1', String(Date.now())
     rec(`${lang} chart: clicking the chart closes an open menu; Escape closes it`, chartClose === 0 && escClose === 0, `chart ${chartClose} / esc ${escClose}`);
     await ctx.close();
   }
-  // 2) home slider
-  for (const lang of ['vi', 'en']) {
-    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  // 2) home rebate network calculator (owner 2026-12-05): one lots slider per broker row, trading profiles, a donut total.
+  //    Checked at 1440 and 390 px: drag animates the row's month (skew/blur spin) and the total, the fill follows the thumb,
+  //    profiles set every broker, account type changes the $/lot, tapping a broker node selects its row, copy chip works,
+  //    no horizontal scroll.
+  for (const lang of ['vi', 'en']) for (const vw of [1440, 390]) {
+    const m = vw < 600;
+    const ctx = await browser.newContext({ viewport: { width: vw, height: m ? 844 : 900 }, isMobile: m, hasTouch: m, permissions: ['clipboard-read', 'clipboard-write'] });
     await ctx.addInitScript(seed);
     const p = await ctx.newPage();
     await p.goto(`${BASE}/${lang}`, { waitUntil: 'load', timeout: 60000 });
     await p.waitForTimeout(1200);
-    const h1 = await p.$eval('h1', (e) => e.textContent.replace(/\s+/g, ' ').trim());
-    const tag = await p.$eval('.h3-tag', (e) => e.textContent.trim()).catch(() => '');
-    const expH = lang === 'vi' ? ['Backcom Tự Động Cho Trader Việt', 'Hoàn đến 100% hoa hồng IB / Công cụ và kiến thức miễn phí'] : ['Automatic Backcom For Vietnamese Traders', 'Up to 100% of the IB commission back / Free tools and knowledge'];
-    rec(`${lang} home: owner hero h1 + tagline`, h1 === expH[0] && tag === expH[1], `${h1} | ${tag}`);
-    const r = await p.$('[data-calc-range]');
-    await r.scrollIntoViewIfNeeded(); await p.waitForTimeout(400);
+    const tag = `${lang} ${vw}px`;
+    if (!m) {
+      const h1 = await p.$eval('h1', (e) => e.textContent.replace(/\s+/g, ' ').trim());
+      const tg = await p.$eval('.h3-tag', (e) => e.textContent.trim()).catch(() => '');
+      const expH = lang === 'vi' ? ['Backcom Tự Động Cho Trader Việt', 'Hoàn đến 100% hoa hồng IB / Công cụ và kiến thức miễn phí'] : ['Automatic Backcom For Vietnamese Traders', 'Up to 100% of the IB commission back / Free tools and knowledge'];
+      rec(`${lang} home: owner hero h1 + tagline`, h1 === expH[0] && tg === expH[1], `${h1} | ${tg}`);
+    }
     const read = () => p.evaluate(() => {
-      const root = document.querySelector('[data-terminal]'); const rg = root.querySelector('[data-calc-range]');
-      return { v: +rg.value, qty: root.querySelector('[data-calc-qty]').textContent.trim(), p: rg.style.getPropertyValue('--p'), pn: rg.style.getPropertyValue('--pn'),
-        months: [...root.querySelectorAll('[data-calc-month]')].map((e) => e.textContent.trim()), years: [...root.querySelectorAll('[data-calc-year]')].map((e) => e.textContent.trim()),
-        tf: [...root.querySelectorAll('[data-calc-month]')].map((e) => e.style.transform || '') };
+      const root = document.querySelector('[data-terminal]');
+      const rows = [...root.querySelectorAll('[data-calc-card]')].map((r) => { const rg = r.querySelector('[data-calc-range]'); return { v: +rg.value, max: +rg.max, qty: r.querySelector('[data-calc-qty]').textContent.trim(), p: rg.style.getPropertyValue('--p'), pn: +rg.style.getPropertyValue('--pn'), month: r.querySelector('[data-calc-month]').textContent.trim(), tf: r.querySelector('[data-calc-month]').style.transform || '', rate: r.querySelector('[data-calc-rate]').textContent.trim(), sel: r.getAttribute('aria-current') === 'true' }; });
+      return { rows, total: root.querySelector('[data-calc-total]').textContent.trim(), seg: [...root.querySelectorAll('[data-seg]')].map((s) => s.getAttribute('stroke-dasharray')), wires: root.querySelectorAll('.bdx-w').length, sw: document.documentElement.scrollWidth, iw: innerWidth };
     });
+    const r0 = await p.$('[data-calc-card="0"] [data-calc-range]');
+    await r0.scrollIntoViewIfNeeded(); await p.waitForTimeout(500);
     const before = await read();
-    const box = await r.boundingBox();
-    await p.mouse.move(box.x + 11, box.y + box.height / 2); await p.mouse.down();
+    rec(`${tag} home calculator: one row + wire + donut arc per broker, no horizontal scroll`, before.rows.length >= 3 && before.wires === before.rows.length && before.seg.length === before.rows.length && before.sw <= before.iw, `rows ${before.rows.length} wires ${before.wires} scroll ${before.sw}/${before.iw}`);
+    const box = await r0.boundingBox();
+    await p.mouse.move(box.x + 12, box.y + box.height / 2); await p.mouse.down();
     await p.mouse.move(box.x + box.width * 0.6, box.y + box.height / 2, { steps: 12 }); await p.mouse.up();
     await p.waitForTimeout(120); const mid = await read();
-    await p.waitForTimeout(900); const after = await read();
-    const changed = after.v !== before.v && after.qty !== before.qty && after.p !== before.p && after.months.every((m, i) => m !== before.months[i]) && after.years.every((y, i) => y !== before.years[i]);
-    rec(`${lang} home slider: drag updates qty, --p fill and all 3 cards' month/year`, changed, `${before.qty} -> ${after.qty}; ${before.months.join(',')} -> ${after.months.join(',')}`);
-    const animating = mid.tf.some((t) => /skewX\(-?[1-9]/.test(t)) || mid.months.some((m, i) => m !== after.months[i]);
-    rec(`${lang} home slider: numbers count up with the skew/blur animation (~700 ms)`, animating, `mid ${mid.months.join(',')} [${mid.tf.join(' ')}]`);
-    // fill vs thumb geometry: fill end (11px + (W-22)*pn) vs thumb centre for the current value
-    const geo = await p.evaluate(() => { const rg = document.querySelector('[data-calc-range]'); const w = rg.getBoundingClientRect().width; const f = (+rg.value - 1) / 499; return { w, f, pn: +rg.style.getPropertyValue('--pn') }; });
-    rec(`${lang} home slider: fill fraction --pn matches the thumb position`, Math.abs(geo.pn - geo.f) < 1e-6, JSON.stringify(geo));
-    let presetsOk = true; const seen = [];
-    for (const v of [10, 50, 100, 250, 500]) {
-      const b = await p.$(`[data-preset="${v}"]`); if (!b) { presetsOk = false; continue; }
-      await b.click(); await p.waitForTimeout(800); const s = await read(); seen.push(`${v}:${s.qty}/${s.months[0]}`);
-      if (s.v !== v || !s.qty.startsWith(String(v)) || s.p !== `${((v - 1) / 499) * 100}%`) presetsOk = false;
+    await p.waitForTimeout(1000); const after = await read();
+    const a0 = after.rows[0], b0 = before.rows[0];
+    rec(`${tag} home slider: drag updates the broker's lots, --p fill, month and the donut total`, a0.v !== b0.v && a0.qty !== b0.qty && a0.p !== b0.p && a0.month !== b0.month && after.total !== before.total && after.seg[0] !== before.seg[0], `${b0.qty} -> ${a0.qty}; ${b0.month} -> ${a0.month}; total ${before.total} -> ${after.total}`);
+    rec(`${tag} home slider: numbers count up with the skew/blur animation (~700 ms)`, /skewX\(-?[1-9]/.test(mid.rows[0].tf) || mid.rows[0].month !== a0.month, `mid ${mid.rows[0].month} [${mid.rows[0].tf}]`);
+    rec(`${tag} home slider: fill fraction --pn matches the thumb position`, Math.abs(a0.pn - a0.v / a0.max) < 1e-6, JSON.stringify({ v: a0.v, pn: a0.pn }));
+    const money = (s) => +String(s).replace(/[^\d]/g, '');
+    rec(`${tag} home calculator: total = sum of the brokers`, money(after.total) === after.rows.reduce((a, r) => a + money(r.month), 0) || Math.abs(money(after.total) - after.rows.reduce((a, r) => a + money(r.month), 0)) <= after.rows.length, `${after.total} vs ${after.rows.map((r) => r.month).join('+')}`);
+    // profiles
+    let profOk = true; const seen = [];
+    for (const b of await p.$$('[data-profile]')) {
+      const want = (await b.getAttribute('data-profile')).split(',').map(Number);
+      await b.click(); await p.waitForTimeout(900); const s = await read();
+      seen.push(`${want.join('/')}:${s.total}`);
+      if (!s.rows.every((r, i) => r.v === want[i]) || (await b.getAttribute('aria-pressed')) !== 'true') profOk = false;
     }
-    rec(`${lang} home slider: presets 10/50/100/250/500`, presetsOk, seen.join(' '));
-    if (SHOTS && lang === 'vi') { fs.mkdirSync(SHOTS, { recursive: true }); const t = await p.$('[data-terminal]'); await t.screenshot({ path: path.join(SHOTS, 'home-terminal.png') }); }
+    rec(`${tag} home calculator: profiles set every broker's lots`, profOk && seen.length === 3, seen.join(' '));
+    // account type
+    const sel = await p.$('[data-calc-card="0"] select[data-acct]');
+    const opts = await sel.$$eval('option', (o) => o.map((x) => ({ v: x.value, per: x.getAttribute('data-per') })));
+    if (opts.length > 1) {
+      const pre = await read(); await sel.selectOption(opts[1].v); await p.waitForTimeout(900); const post = await read();
+      rec(`${tag} home calculator: account type changes $/lot, month and total`, post.rows[0].rate.includes(opts[1].per) && (post.rows[0].month !== pre.rows[0].month || opts[1].per === opts[0].per), `${pre.rows[0].rate} -> ${post.rows[0].rate}; ${pre.rows[0].month} -> ${post.rows[0].month}`);
+    }
+    // broker node selects its row; copy chip; CTA link
+    await p.click('[data-chip="1"]'); await p.waitForTimeout(400);
+    const s1 = await read();
+    const row1 = await p.$('[data-calc-card="1"]');
+    const cta = await row1.$eval('[data-calc-cta]', (a) => ({ href: a.getAttribute('href'), vis: a.getBoundingClientRect().height > 0, t: a.textContent.trim() }));
+    rec(`${tag} home calculator: tapping a broker node opens its row (CTA /${lang}/go/<broker>)`, s1.rows[1].sel && !s1.rows[0].sel && cta.vis && new RegExp(`^/${lang}/go/[a-z-]+$`).test(cta.href), `${cta.href} "${cta.t}"`);
+    const chip = await row1.$('[data-copy-code]');
+    if (chip) {
+      const code = await chip.getAttribute('data-copy-code'); await chip.click(); await p.waitForTimeout(300);
+      const clip = await p.evaluate(() => navigator.clipboard.readText().catch(() => '')).catch(() => '');
+      rec(`${tag} home calculator: partner code chip copies`, clip === code, `${code} -> "${clip}"`);
+    }
+    if (SHOTS && lang === 'vi' && !m) { fs.mkdirSync(SHOTS, { recursive: true }); const t = await p.$('[data-terminal]'); await t.screenshot({ path: path.join(SHOTS, 'home-terminal.png') }); }
     await ctx.close();
   }
   // 3) chart mobile: one bottom bar on the Chart tab, chart actions reachable

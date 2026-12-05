@@ -20,9 +20,10 @@ export const SUPPORTED = Object.freeze(['exness', 'xm', 'vantage']);
 // kind: forex | crypto. aliases: lower-case names used in copy and alt text. go: go.backcom.io/<path> prefixes.
 // domains: the venue's own domains (only referral-style links on them count as BackComTrader CTAs).
 export const VENUES = Object.freeze({
-  exness: { kind: 'forex', name: 'Exness', aliases: ['exness'], go: ['exness'], domains: ['exness.com', 'one.exness-track.com', 'exness.link'] },
-  xm: { kind: 'forex', name: 'XM', aliases: ['xm'], go: ['xm'], domains: ['xm.com', 'clicks.pipaffiliates.com'] },
-  vantage: { kind: 'forex', name: 'Vantage', aliases: ['vantage', 'vantage markets'], go: ['vantage'], domains: ['vantagemarkets.com', 'vantagefx.com'] },
+  // color: brand colour for diagrams (home rebate calculator wires + donut segments); a venue without one is drawn in gold.
+  exness: { kind: 'forex', name: 'Exness', aliases: ['exness'], go: ['exness'], domains: ['exness.com', 'one.exness-track.com', 'exness.link'], color: '#FFD21F' },
+  xm: { kind: 'forex', name: 'XM', aliases: ['xm'], go: ['xm'], domains: ['xm.com', 'clicks.pipaffiliates.com'], color: '#F0383F' },
+  vantage: { kind: 'forex', name: 'Vantage', aliases: ['vantage', 'vantage markets'], go: ['vantage'], domains: ['vantagemarkets.com', 'vantagefx.com'], color: '#3B82F6' },
   hfm: { kind: 'forex', name: 'HFM', aliases: ['hfm', 'hf markets', 'hfmarkets', 'hotforex'], go: ['hfm'], domains: ['hfm.com', 'hfmarkets.com', 'hotforex.com', 'hfviet.com', 'hfreg-vn.com', 'vn-hftrade.com'] },
   ecmarkets: { kind: 'forex', name: 'EC Markets', aliases: ['ec markets', 'ecmarkets'], go: ['ecmarkets'], domains: ['ecmarkets.com', 'ecmarkets.co', 'ecmarkets.sc'] },
   icmarkets: { kind: 'forex', name: 'IC Markets', aliases: ['ic markets', 'icmarkets'], go: ['icmarkets'], domains: ['icmarkets.com', 'ic.com'] },
