@@ -8,6 +8,37 @@ import { icon, pageHeader, card, kpi, badge, tag, toast, toastErr, confirm, form
 // ================================================================================================ /admin/leads
 const LS = { new: [L('Mới', 'New'), 'warn'], contacted: [L('Đã Liên Hệ', 'Contacted'), 'info'], done: [L('Xong', 'Done'), 'success'], spam: ['Spam', 'danger'], no_answer: [L('Không trả lời', 'No answer'), 'muted'] };
 const SRCK = { consult: [L('Đăng ký tư vấn', 'Consult form'), 'chat'], fb: [L('Nhóm Facebook', 'Facebook group'), 'userGroup'] };
+
+export function feedback({ el }) {
+  el.innerHTML = `${pageHeader({
+    title: L('Góp ý website', 'Website feedback'),
+    desc: L('Phản hồi từ trang liên hệ và biểu đồ. Tệp Excel chứa tối đa 10.000 phản hồi gần nhất.', 'Feedback from the contact and chart pages. The Excel file includes up to the latest 10,000 entries.'),
+    actions: `<a class="ad-btn" href="/api/admin/feedback/export">${icon('download')}${L('Tải Excel', 'Download Excel')}</a>`,
+  })}<div data-feedback-table></div>`;
+  const kind = (x) => x.kind === 'bug' ? L('Báo lỗi', 'Bug report') : L('Đề xuất', 'Suggestion');
+  new DataTable($('[data-feedback-table]', el), {
+    id: 'feedback', perPage: 30,
+    search: { placeholder: L('Tìm nội dung, liên hệ hoặc trang…', 'Search message, contact or page…') },
+    fetch: async (s) => {
+      const r = await api.get('/api/admin/feedback', { page: s.page, per_page: s.perPage, search: s.q });
+      if (!r.ok) return { error: errText(r, L) };
+      const results = listOf(r, 'feedback');
+      return { rows: results.rows, total: results.total, lastPage: results.lastPage };
+    },
+    columns: [
+      { key: 'created_at', label: L('Thời gian', 'Time'), render: (x) => dateTime(x.created_at) },
+      { key: 'kind', label: L('Loại', 'Type'), render: kind },
+      { key: 'message', label: L('Nội dung', 'Message'), nohide: true, render: (x) => `<span class="ad-trunc" style="max-width:24rem">${esc(x.message)}</span>` },
+      { key: 'contact', label: L('Liên hệ', 'Contact'), render: (x) => esc(x.contact || '—') },
+      { key: 'page', label: L('Trang', 'Page'), render: (x) => esc([x.page, x.tab].filter(Boolean).join(' · ')) },
+    ],
+    rowClick: (x) => openDialog({
+      title: kind(x), desc: dateTime(x.created_at),
+      body: `<div style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(x.message)}</div>${x.contact ? `<p class="ad-muted">${esc(x.contact)}</p>` : ''}`,
+    }),
+  });
+}
+
 export async function leads(ctx) {
   const { el } = ctx;
   el.innerHTML = `${pageHeader({ title: L('Hộp Thư Lead', 'Leads Inbox'), desc: L('Mọi khách tiềm năng ở một chỗ: form Đăng Ký Tư Vấn trên website và khách xin vào nhóm Facebook. Bấm một dòng để xử lý nhanh.', 'Every prospect in one place: the website consult form and people asking to join our Facebook groups. Click a row to handle it quickly.'), actions: `<a class="ad-btn-2 is-sm" href="${adminHref('/admin/consult')}" data-nav>${icon('chat')}${L('Đăng Ký Tư Vấn', 'Consult')}</a><a class="ad-btn-2 is-sm" href="${adminHref('/admin/fb-leads')}" data-nav>${icon('userGroup')}Facebook</a>` })}<div class="ad-stack"><div class="ad-grid ad-g4 keep2" data-k></div><div data-t></div></div>`;

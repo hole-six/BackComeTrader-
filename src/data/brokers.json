@@ -500,6 +500,10 @@
         "label": "Standard"
        },
        {
+        "key": "standard_plus",
+        "label": "Standard Plus"
+       },
+       {
         "key": "pro",
         "label": "Pro"
        },
@@ -520,7 +524,8 @@
          "standard": 7.96,
          "pro": 3.47,
          "raw": 3,
-         "standard_cent": 0.0796
+         "standard_cent": 0.0796,
+         "standard_plus": 13.5
         }
        },
        {
@@ -1138,6 +1143,10 @@
         "label": "Standard"
        },
        {
+        "key": "standard_plus",
+        "label": "Standard Plus"
+       },
+       {
         "key": "pro",
         "label": "Pro"
        },
@@ -1158,7 +1167,8 @@
          "standard": 7.96,
          "pro": 3.47,
          "raw": 3,
-         "standard_cent": 0.0796
+         "standard_cent": 0.0796,
+         "standard_plus": 13.5
         }
        },
        {

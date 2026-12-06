@@ -394,12 +394,21 @@ export function registerAuthRoutes(route, app) {
     ctx.res.end();
   });
 
+  // Resource entitlement check. Peek instead of refreshing since nginx auth subrequests cannot set session cookies.
+  route('GET', '/api/auth/resource', (ctx) => {
+    const session = sessions.peek(ctx.cookies);
+    const u = session && users.byId(session.user_id);
+    const status = !u || u.status !== 'active' ? 401 : app.botEa.resourceAccess(u) ? 204 : 403;
+    ctx.res.writeHead(status, { 'Content-Length': 0, 'Cache-Control': 'no-store' });
+    ctx.res.end();
+  });
+
   // nginx error_page 401 target: 302 to the login page of the page's language, the original URL (with its query
   // string) as callbackUrl. X-Original-URI is set by nginx; ?next= works for direct links.
   route('GET', '/api/auth/gate', (ctx) => {
     const raw = String(ctx.req.headers['x-original-uri'] || ctx.url.searchParams.get('next') || '');
     const next = safeNext(raw, origin, '/vi/tools/chart').replace(/^([^?#]*?)\/index\.html(?=$|[?#])/, '$1').replace(/^([^?#]+?)\/+(?=$|[?#])/, '$1');
-    const en = /^\/en(\/|$|\?|#)/.test(next);
+    const en = /^\/(?:en|app)(\/|$|\?|#)/.test(next);
     redirect(ctx.res, `${en ? '/app/login' : '/vi/app/login'}?callbackUrl=${encodeURIComponent(next)}`);
   });
 

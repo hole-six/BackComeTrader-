@@ -27,7 +27,7 @@ export function viewModel(d) {
   const brokers = Array.isArray(r.broker_approved) ? r.broker_approved : [];
   const ib = (d && d.ib_request) || null;
   const url = d && d.eligible ? safeUrl(d.telegram_url) : null;
-  return { eligible: Boolean(d && d.eligible && url), url, brokers, ib, ibApproved: Boolean(r.ib_approved) };
+  return { eligible: Boolean(d && d.eligible && url), url, brokers, ib, ibApproved: Boolean(r.ib_approved), accounts: Array.isArray(d?.linked_accounts) ? d.linked_accounts : [] };
 }
 
 let active = null; // { root, abort } of the wired page
@@ -57,6 +57,10 @@ export async function init(rootArg) {
   const form = $('[data-botea-form]');
   const formErr = $('[data-botea-form-err]');
   const ibState = $('[data-botea-ib-state]');
+  const linkedAccounts = $('[data-botea-accounts]');
+  const accountStatus = lang === 'vi'
+    ? { pending: 'Đang xác minh', approved: 'Đã duyệt', rejected: 'Chưa được duyệt' }
+    : { pending: 'Under review', approved: 'Approved', rejected: 'Not approved' };
 
   function setCond(key, state, text) {
     const li = root.querySelector(`[data-cond="${key}"]`); if (!li) return;
@@ -75,6 +79,12 @@ export async function init(rootArg) {
     // checklist
     if (vm.brokers.length) setCond('broker', 'ok', vm.brokers.map((b) => `${b.name || b.broker} · ${b.account || ''}`.trim()).join(', '));
     else setCond('broker', 'wait', S.condBrokerNone);
+    linkedAccounts.hidden = vm.accounts.length === 0;
+    linkedAccounts.innerHTML = vm.accounts.map((account) =>
+      `<li class="be-cond" data-state="${account.status === 'approved' ? 'ok' : account.status === 'rejected' ? 'rejected' : 'pending'}">
+        <div class="be-cond-b"><p class="be-cond-t">${esc(account.name)} · ${esc(account.account)}</p>
+        <p class="be-cond-d">${esc([accountStatus[account.status], account.reject_reason].filter(Boolean).join(' · '))}</p></div>
+      </li>`).join('');
     const ib = vm.ib;
     if (vm.ibApproved) setCond('ib', 'ok', `${S.ibApproved}${ib ? ' · ' + ib.ib_account : ''}`);
     else if (ib && ib.status === 'pending') setCond('ib', 'pending', S.ibPending);
@@ -86,7 +96,7 @@ export async function init(rootArg) {
     if (ib && ib.status === 'pending') { showState('is-pending', ICON.clock, S.fPendingT, fill(S.fPendingD, { date: dateFmt(ib.created_at), account: ib.ib_account })); form.hidden = true; }
     else if (ib && ib.status === 'approved') { showState('is-approved', ICON.ok, S.fApprovedT, fill(S.fApprovedD, { account: ib.ib_account })); form.hidden = true; }
     else if (ib && ib.status === 'rejected') { showState('is-rejected', ICON.x, S.fRejectedT, fill(S.fRejectedD, { reason: ib.reject_reason || '—' })); form.hidden = false; }
-    else { ibState.hidden = true; form.hidden = vm.eligible; } // already a partner through a broker account: no IB form needed
+    else { ibState.hidden = true; form.hidden = false; } // Broker customers can still request IB training access.
   }
 
   async function load() {

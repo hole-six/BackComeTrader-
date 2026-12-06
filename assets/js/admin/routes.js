@@ -23,6 +23,7 @@ export const NAV = [
   { id: 'customers', title: 'Khách Hàng', items: [
     { name: 'Khách Hàng', href: '/admin/users', icon: 'users' },
     { name: 'Hộp Thư Lead', href: '/admin/leads', icon: 'inbox', added: true },
+    { name: 'Góp Ý Website', href: '/admin/feedback', icon: 'chat', added: true },
     { name: 'Đăng Ký Tư Vấn', href: '/admin/consult', icon: 'chat' },
     { name: 'Khách Nhóm Facebook', href: '/admin/fb-leads', icon: 'userGroup' },
     { name: 'Kết Nối Sàn', icon: 'link', children: [
@@ -116,6 +117,7 @@ export const ROUTES = [
   // 2. Customers
   { path: '/admin/users', screen: 'users', mod: 'customers', title: 'Khách Hàng' },
   { path: '/admin/leads', screen: 'leads', mod: 'extra', title: 'Hộp Thư Lead', added: true },
+  { path: '/admin/feedback', screen: 'feedback', mod: 'extra', title: 'Góp Ý Website', added: true },
   { path: '/admin/consult', screen: 'consult', mod: 'customers', title: 'Đăng Ký Tư Vấn' },
   { path: '/admin/fb-leads', screen: 'fbLeads', mod: 'customers', title: 'Khách Nhóm Facebook' },
   { path: '/admin/user-exchanges', screen: 'userExchanges', mod: 'customers', title: 'Kết Nối Sàn Crypto', crypto: true },

@@ -130,3 +130,7 @@ html[data-theme=light] .be[data-state=unlocked] .be-result { color: #8A6400; }
 /* owner 2026-12-03: no app screenshot / feature list — single-column hero */
 @media (min-width: 1024px) { .be-hero.be-hero--solo { grid-template-columns: minmax(0, 1fr); max-width: none; } }
 .be-hero--solo .be-hero-main { max-width: 46rem; }
+
+.be-check{border-top:1px solid var(--ap-g700);margin-top:1rem;padding-top:1rem}
+.be-check .be-brokers{margin-top:1rem}
+#check-account,#check-ib{scroll-margin-top:5.5rem}

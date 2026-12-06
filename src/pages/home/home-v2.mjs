@@ -47,7 +47,7 @@ const HUB = {
       { icon: 'bc-ic-calculator', title: 'Công Cụ Trader', desc: 'Khối lượng vào lệnh, giờ giao dịch, lịch kinh tế, mô hình nến.', href: '/vi/tools' },
       { icon: 'bc-ic-compare', title: 'So Sánh Hoàn Phí', desc: 'Đặt mức hoàn của các sàn cạnh nhau để chọn sàn phù hợp.', href: '/vi/so-sanh-hoan-phi-cac-san' },
       { icon: 'bc-ic-lots', title: 'Máy Tính Hoàn Phí', desc: 'Kéo số lot để xem khoản hoàn mỗi tháng và mỗi năm.', href: '#bc-calc' },
-      { icon: 'bc-ic-transparency', title: 'So sánh sàn Forex', desc: 'Hỏi đáp và so sánh sàn từ dữ liệu có nguồn và ngày kiểm tra.', href: geoHubIndex('vi') },
+      { icon: 'bc-ic-transparency', title: 'So sánh sàn', desc: 'Hỏi đáp và so sánh sàn từ dữ liệu có nguồn và ngày kiểm tra.', href: geoHubIndex('vi') },
     ],
   },
   en: {

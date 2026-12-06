@@ -7,7 +7,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, rmSync, utimesSync } from 'node:
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
-import { startApp } from './helpers.mjs';
+import { startApp, linkFrom, ORIGIN } from './helpers.mjs';
 import { HubLists, indexRow, parseQuery, runQuery, MAX_SIZE } from '../lib/hub-lists.mjs';
 import { loadCore } from '../lib/hub-runtime.mjs';
 
@@ -40,12 +40,23 @@ describe('hub list API', () => {
     mkdirSync(join(dir, 'data', 'hub', 'signals'), { recursive: true });
     boards = { us: fakeBoard(260, 'us'), vn: fakeBoard(120, 'vn', 11), spot: fakeBoard(80, 'spot', 3) };
     for (const k of ['us', 'vn', 'spot']) writeFileSync(sig(k + '.json'), JSON.stringify(boards[k]));
-    t = await startApp({ google: false, smtp: false, env: { HUB_DATA_DIR: join(dir, 'data') } });
+    t = await startApp({ google: false, env: { HUB_DATA_DIR: join(dir, 'data') } });
     c = t.client();
+    const email = 'admin@example.com', password = 'Secret123';
+    await c.post('/api/auth/register', { name: 'Admin', email, password });
+    const verification = linkFrom((await t.mails()).at(-1), '/api/auth/verify?token=');
+    await c.get(verification.replace(ORIGIN, ''));
+    assert.equal((await c.post('/api/auth/login', { email, password })).status, 200);
   });
   after(async () => { await t.close(); rmSync(dir, { recursive: true, force: true }); });
   beforeEach(() => t.app.limiter.reset('hublist:127.0.0.1'));
   const get = (q) => c.get('/api/hub/list/' + q);
+
+  test('signal boards reject guests without exposing rows', async () => {
+    const denied = await t.client().get('/api/hub/list/signal-vn');
+    assert.equal(denied.status, 401);
+    assert.equal(denied.headers.get('cache-control'), 'private, no-store');
+  });
 
   test('paging: 50 rows by default in file order, total / pages, last page, page past the end', async () => {
     const r = await get('signal-us');
@@ -149,13 +160,13 @@ describe('hub list API', () => {
     assert.equal(n.length, 120); assert.deepEqual(n[0], ['V000', boards.vn.rows.V000.nm]);
   });
 
-  test('caching: ETag + 304, short public Cache-Control, gzip when accepted', async () => {
+  test('caching: ETag + 304, private Cache-Control, gzip when accepted', async () => {
     const r1 = await get('signal-us?size=100');
-    assert.match(r1.headers.get('cache-control'), /public, max-age=60/);
+    assert.equal(r1.headers.get('cache-control'), 'private, no-store');
     const etag = r1.headers.get('etag'); assert.ok(etag);
     const r2 = await c.get('/api/hub/list/signal-us?size=100', { headers: { 'If-None-Match': etag } });
     assert.equal(r2.status, 304);
-    const raw = await fetch(t.base + '/api/hub/list/signal-us?size=100', { headers: { 'Accept-Encoding': 'gzip' }, decompress: false });
+    const raw = await fetch(t.base + '/api/hub/list/signal-us?size=100', { headers: { 'Accept-Encoding': 'gzip', Cookie: c.cookieHeader() } });
     assert.equal(raw.headers.get('content-encoding'), 'gzip');
     assert.equal((await get('signal-us?size=0')).headers.get('cache-control'), 'no-store');
   });

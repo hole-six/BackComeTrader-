@@ -18,7 +18,7 @@ import { renderMd } from '../../app/indicator-md.js';
 const EP = '/api/admin/indicators';
 const MAX = 20 * 1024 * 1024;
 const EXTS = ['ex5', 'ex4', 'mq5', 'zip'];
-const VIS = { all: L('Mọi thành viên', 'All members'), partners: L('Chỉ đối tác', 'Partners only'), hidden: L('Ẩn', 'Hidden') };
+const VIS = { all: L('Công khai mô tả', 'Public listing'), partners: L('Đánh dấu đối tác', 'Partner label'), hidden: L('Ẩn', 'Hidden') };
 const VIS_TONE = { all: 'success', partners: 'info', hidden: 'muted' };
 const mb = (b) => (b / 1048576).toFixed(b >= 1048576 ? 1 : 2) + ' MB';
 const kb = (b) => (b >= 1048576 ? mb(b) : Math.max(1, Math.round(b / 1024)) + ' KB');

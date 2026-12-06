@@ -235,7 +235,7 @@ export const ready = new Promise((resolve) => {
   if (boot.public) { finishBoot(); resolve(null); return; }
   auth.me().then((u) => {
     if (!u) {
-      const cb = encodeURIComponent(location.pathname + location.search);
+      const cb = encodeURIComponent(location.pathname + location.search + location.hash);
       location.replace(appHref('/login') + '?callbackUrl=' + cb);
       return;
     }

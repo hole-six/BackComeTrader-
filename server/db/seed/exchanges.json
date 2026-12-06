@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04",
+ "generated": "2026-12-06",
  "source": "src/data/brokers.json",
  "supported": [
   "exness",
@@ -50,6 +50,15 @@
       "note": "40% spread",
       "note_en": "40% of spread",
       "default": true
+     },
+     {
+      "key": "standard_plus",
+      "name": "Standard Plus",
+      "name_en": "Standard Plus",
+      "per_lot_usd": 13.5,
+      "note": "",
+      "note_en": "",
+      "default": false
      },
      {
       "key": "pro",

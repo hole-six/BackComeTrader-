@@ -30,6 +30,16 @@ export class Rewards {
       histIns: p(`INSERT INTO reward_histories (user_id, reward_item_id, type, points, quantity, status, recipient_info, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?)`),
       histTx: p('UPDATE reward_histories SET transaction_id = ? WHERE id = ?'),
     };
+    // Rebate imports are the source of customer trading volume. Ignore unapproved and unsupported broker links.
+    const volume = (table) => `SELECT a.user_id, MAX(a.trading_volume,0) AS volume
+      FROM ${table} a JOIN exchanges e ON a.exchange_id = e.id
+      WHERE a.status = 'approved' AND ${app.venues.sql('e.slug')}`;
+    const referralVolumes = volume('user_forex_exchanges') + ' UNION ALL ' + volume('user_exchanges');
+    this.q.referrerTraded = p(`SELECT EXISTS(SELECT 1 FROM (${referralVolumes}) WHERE user_id = ? AND volume > 0) AS traded`);
+    this.q.referredVolume = p(`SELECT u.id, u.uid, u.name, u.email, u.created_at,
+      COALESCE((SELECT SUM(volume) FROM (${referralVolumes}) WHERE user_id = u.id), 0) AS volume,
+      COALESCE((SELECT SUM(reward_cents) FROM referral_rewards WHERE referrer_id = ? AND referred_id = u.id),0) AS claimed_cents
+      FROM users u WHERE u.referred_by = ? ORDER BY u.created_at DESC`);
   }
 
   points(userId) { return this.q.points.get(userId).p; }
@@ -170,29 +180,27 @@ export class Rewards {
   }
 
   /** Per referred user: volume (crypto + forex), reward (cents), claimed (cents). */
-  referralRows(userId) {
+  referralRows(userId, tradingCustomer = Boolean(this.q.referrerTraded.get(userId).traded)) {
     const cfg = this.referralConfig(userId);
     const perMillionCents = Math.round(cfg.reward_per_million * 100);
     const capVol = cfg.max_volume_millions > 0 ? cfg.max_volume_millions * 1_000_000 : Infinity;
-    const rows = this.db.prepare(`SELECT u.id, u.uid, u.name, u.email, u.created_at,
-        COALESCE((SELECT SUM(trading_volume) FROM user_exchanges WHERE user_id = u.id),0)
-      + COALESCE((SELECT SUM(trading_volume) FROM user_forex_exchanges WHERE user_id = u.id),0) AS volume,
-        COALESCE((SELECT SUM(reward_cents) FROM referral_rewards WHERE referrer_id = ? AND referred_id = u.id),0) AS claimed_cents
-      FROM users u WHERE u.referred_by = ? ORDER BY u.created_at DESC`).all(userId, userId);
+    const rows = this.q.referredVolume.all(userId, userId);
     return rows.map((r) => {
-      const eligible = r.volume >= cfg.min_volume ? Math.min(r.volume, capVol) : 0;
+      const eligible = tradingCustomer && r.volume >= cfg.min_volume ? Math.min(r.volume, capVol) : 0;
       const reward = Math.floor((eligible * perMillionCents) / 1_000_000);
       return { ...r, reward_cents: Math.max(reward, r.claimed_cents), joined_at: iso(r.created_at) };
     });
   }
 
   referralSummary(userId) {
-    const rows = this.referralRows(userId);
+    const tradingCustomer = Boolean(this.q.referrerTraded.get(userId).traded);
+    const rows = this.referralRows(userId, tradingCustomer);
     const total = rows.reduce((s, r) => s + r.reward_cents, 0);
     const claimed = rows.reduce((s, r) => s + r.claimed_cents, 0);
     const cfg = this.referralConfig(userId);
     return {
       total_referred_users: rows.length,
+      trading_customer: tradingCustomer,
       total_volume: Math.round(rows.reduce((s, r) => s + r.volume, 0) * 100) / 100,
       total_reward: num(total), claimed_reward: num(claimed), pending_reward: num(total - claimed),
       referral_config: { referral_reward_per_million: cfg.reward_per_million, referral_max_volume_millions: cfg.max_volume_millions, min_volume: cfg.min_volume },

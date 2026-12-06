@@ -79,7 +79,7 @@ async function init(root) {
       return;
     }
     if (!result.data.eligible) {
-      status.textContent = l('Video dành cho đối tác đã được duyệt tài khoản sàn hoặc đăng ký IB.', 'Videos are available after your broker account or IB registration is approved.');
+      status.textContent = l('Video đào tạo dành cho IB đã được duyệt. Gửi yêu cầu xác minh IB để mở quyền xem.', 'Training videos are available to approved IBs. Submit your IB registration for verification.');
       apply.hidden = false;
       return;
     }

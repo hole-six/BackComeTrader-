@@ -467,12 +467,41 @@
     $$('[data-count-to]').forEach(function (el) { io.observe(el); });
   }
 
+  function siteFeedback() {
+    var form = $('[data-site-feedback]');
+    if (!form) return;
+    var status = $('[role="status"]', form), submit = $('[type="submit"]', form);
+    var lang = d.documentElement.lang === 'en' ? 'en' : 'vi';
+    var msg = function (vi, en) { return lang === 'vi' ? vi : en; };
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      if (submit.disabled) return;
+      var data = new FormData(form), message = data.get('message').trim();
+      if (message.length < 10) { status.textContent = msg('Nhập ít nhất 10 ký tự.', 'Enter at least 10 characters.'); return; }
+      submit.disabled = true;
+      status.textContent = msg('Đang gửi…', 'Sending…');
+      try {
+        var response = await fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ kind: data.get('kind'), message: message, contact: data.get('contact'), context: { url: location.pathname, lang: lang } }) });
+        if (!response.ok) {
+          status.textContent = response.status === 429 ? msg('Bạn đã gửi nhiều lần. Vui lòng thử lại sau.', 'You have sent several messages. Try again later.')
+            : msg('Chưa gửi được góp ý. Vui lòng thử lại.', 'Your feedback could not be sent. Please try again.');
+          return;
+        }
+        form.reset();
+        status.textContent = msg('Đã nhận góp ý. Cảm ơn bạn!', 'Feedback received. Thank you!');
+      } catch (err) {
+        status.textContent = msg('Chưa gửi được góp ý. Kiểm tra kết nối và thử lại.', 'Your feedback could not be sent. Check your connection and retry.');
+      } finally { submit.disabled = false; }
+    });
+  }
+
   function init() {
     dialogs(); copies(); copyButtons(); codeCopy(); tiktok(); fxCarousel();
     $$('[data-calc]').forEach(calc);
     $$('[data-cmp]').forEach(compare);
     $$('[data-xp]').forEach(exchanges);
-    stickyCta(); twTracks(); faqMore(); consultForms(); printBtns(); tocSpy();
+    stickyCta(); twTracks(); faqMore(); consultForms(); printBtns(); tocSpy(); siteFeedback();
   }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', init); else init();
 })();

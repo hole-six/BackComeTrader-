@@ -53,12 +53,18 @@ async function init(root) {
     draw();
   };
   const cfg = () => { const c = (sum && sum.referral_config) || {}; return { per: c.referral_reward_per_million ?? 10, maxM: c.referral_max_volume_millions ?? 10, min: c.min_volume ?? 1e6 }; };
-  const enriched = () => (users || []).map((e) => ({ ...e, ...milestones(e.total_volume, cfg()) }));
+  const enriched = () => (users || []).map((e) => {
+    const total_volume = Number(e.volume ?? e.total_volume ?? 0);
+    const c = cfg();
+    const progress = milestones(total_volume, { ...c, maxM: c.maxM > 0 ? c.maxM : Infinity });
+    return { ...e, ...progress, date_joined: e.joined_at ?? e.date_joined, total_volume, reward: Number(e.reward ?? progress.reward) };
+  });
   function draw() {
     const c = cfg();
     const list = enriched();
-    const earning = list.filter((e) => e.milestones > 0).length;
+    const earning = list.filter((e) => e.reward > 0).length;
     const pending = Number(sum.pending_reward ?? 0);
+    $('[data-rf-eligibility]', root).hidden = sum.trading_customer !== false;
     // subtitle + step 3 with live config
     const sub = $('.pk-sub', root); if (sub) sub.textContent = R('v2.subtitle', { rate: c.per, max: fmt.money(c.per * c.maxM, 0) });
     const s3 = $('[data-rf-step3]', root); if (s3) s3.textContent = R('v2.step3_d', { rate: c.per, max: fmt.money(c.per * c.maxM, 0) });

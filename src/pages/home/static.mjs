@@ -279,7 +279,21 @@ function v3Contact(html, lang) {
   const fHead = kids(inner(faq))[0].outer;
   const help = `<div class="v3-panel sv3-help sv3-sticky">${mus('bc-ic-faq-256', 88, '', 'sv3-help__ic')}${addCls(follow, 'sv3-help__follow')}</div>`;
   const s2 = sec(head(2, lab(lang, 'contact', 'faq'), take(fHead, 'h2'), leadv(opt(fHead, 'p'))) + `<div class="sv3-pane"><div class="sv3-pane__main sv3-faq">${take(faq, '.st-row-21')}</div><div class="sv3-pane__rail">${help}</div></div>`, { attrs: attrsOf(faq), cls: 'sv3-faqsec' });
-  return `<div class="sv3-page bc-contact">${top}${s1}${s2}</div>`;
+  const t = (vi, en) => lang === 'vi' ? vi : en;
+  const feedback = `<section id="gop-y" class="v3-sec bc-feedback" aria-labelledby="bc-feedback-t">
+  <div class="v3-wrap"><div class="v3-panel bc-feedback__panel">
+    <h2 id="bc-feedback-t" class="v3-h2">${t('Góp ý cho BackComTrader', 'Share feedback with BackComTrader')}</h2>
+    <form data-site-feedback action="/api/hub/report" method="post">
+      <label>${t('Loại phản hồi', 'Feedback type')}<select name="kind">
+        <option value="idea">${t('Đề xuất cải thiện', 'Suggestion')}</option>
+        <option value="bug">${t('Báo lỗi', 'Report a problem')}</option>
+      </select></label>
+      <label>${t('Nội dung', 'Message')}<textarea name="message" required minlength="10" maxlength="4000" rows="5"></textarea></label>
+      <label>${t('Email để đội ngũ phản hồi (không bắt buộc)', 'Reply email (optional)')}<input type="email" name="contact" autocomplete="email" maxlength="120"></label>
+      <div class="bc-feedback__actions"><button class="v3-btn v3-btn--gold" type="submit">${t('Gửi góp ý', 'Send feedback')}</button><p role="status"></p></div>
+    </form>
+  </div></div></section>`;
+  return `<div class="sv3-page bc-contact">${top}${s1}${feedback}${s2}</div>`;
 }
 
 // ---------------------------------------------------------------- partner
@@ -354,7 +368,11 @@ function v3Brand(html) {
 // ---------------------------------------------------------------- referral / VIP (WordPress-era pages)
 function v3Referral(html, lang) {
   const h = take(html, 'section.st-box-40'); const g = take(h, '.st-grid-31'); const how = take(html, 'section.st-sec-19');
-  const top = hero({ key: 'referral', h1: take(g, 'h1'), lead: take(g, '.st-box-46'), ctas: inner(take(g, '.st-row-61')), instr: panel(take(g, '.st-card-32'), 'sv3-shot'), scene: 'bc-ic-referral' });
+  const vi = lang === 'vi';
+  const title = vi ? 'Thưởng Giới Thiệu Khách Hàng' : 'Customer Referral Rewards';
+  const lead = vi ? 'Khách đã liên kết tài khoản sàn và có giao dịch được ghi nhận có thể giới thiệu bạn bè. Thưởng tính theo khối lượng đủ điều kiện của khách được giới thiệu.'
+    : 'Customers with a linked broker account and recorded trading activity can invite friends. Rewards follow the eligible volume traded by those friends.';
+  const top = hero({ key: 'referral', h1: `<h1>${esc(title)}</h1>`, lead: `<p>${esc(lead)}</p>`, ctas: inner(take(g, '.st-row-61')), scene: 'bc-ic-referral' });
   const hd = take(how, '.st-box-48');
   // the source's lime number artwork gives way to the timeline's outlined numerals + Muse step icons
   const steps = take(how, 'ol').replace(/(<li\b[^>]*>)\s*<img [^>]*class="st-img-36"[^>]*>/g, '$1');

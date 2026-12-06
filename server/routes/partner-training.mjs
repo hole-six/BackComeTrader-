@@ -47,7 +47,7 @@ export function registerPartnerTrainingRoutes(route, app) {
   const log = (ctx, admin, action, id) => app.audit.log(admin, `partner_training.${action}`, {
     targetType: 'partner_training_video', targetId: id, ip: ctx.ip,
   });
-  const eligible = (ctx) => app.botEa.eligibility(requireUser(ctx).id).eligible;
+  const eligible = (ctx) => app.botEa.trainingAccess(requireUser(ctx));
   const shape = (video, admin = false) => ({
     id: video.id, title: video.title, description: video.description, broker: video.broker,
     language: video.language, sort_order: video.sort_order, published: Boolean(video.published),
@@ -77,6 +77,7 @@ export function registerPartnerTrainingRoutes(route, app) {
 
   route('GET', USER, (ctx) => {
     const allowed = eligible(ctx);
+    ctx.res.setHeader('Cache-Control', 'no-store');
     ok(ctx.res, { eligible: allowed, videos: allowed ? list(true).map((v) => shape(v)) : [] });
   });
   route('GET', USER + '/:id/video', (ctx) => {

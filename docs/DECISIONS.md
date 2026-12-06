@@ -177,9 +177,12 @@
   - Source research files under docs/research are internal and not shipped, so they may keep their references.
 
 - **Accounts across the site (owner, 2026-12-02):**
-  - **The trading chart requires sign-in** (/vi/tools/chart, /en/tools/chart, every hub tab). nginx `auth_request`
-    (GET /api/auth/check) keeps the HTML from being served; visitors get a 302 to the login page with the chart URL
-    (query string kept) as `callbackUrl`. The page also has a client-side sign-in panel as a fallback.
+  - **Access levels (updated 2026-12-06).** The Chart tab, gold prices, library, public tools and comparisons, and app
+    installation guide are public. An approved broker account or approved IB registration unlocks Signal, Academy,
+    the EA and indicator downloads, and the VPS and funded-trading app pages. Published partner training videos require
+    an approved IB registration. Site administrators can verify resource and training access.
+  - **Customer referral rewards.** New rewards require the referrer to have recorded trading volume on an approved
+    account. Eligible volume comes from the referred customer's approved accounts at supported venues.
   - **Admins and the chart:** admins still land on /admin after any sign-in, except that an /admin deep link or a chart
     callback is honoured (the chart's login round-trip must come back to the chart).
   - **The header shows the signed-in user** (avatar initials + name) on every public page, the drawer, the bottom sheet

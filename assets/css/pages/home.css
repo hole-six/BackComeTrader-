@@ -2122,3 +2122,13 @@ html[data-theme=light] .bcx-hub .bc-logo-svg .lg-l{display:none}
 /* App section: the Muse scene (bc-hero-app, 4:3, transparent) replaces the bleeding phone mockup, so it is shown whole
    (no bottom bleed, no radial mask) at the same max width. */
 .sb-phone-img[src*="/icons3d/"]{margin-bottom:12px;translate:0;-webkit-mask-image:none;mask-image:none}
+
+/* Contact feedback */
+.bc-feedback__panel{max-width:46rem;margin-inline:auto;padding:clamp(1rem,4vw,2rem)}
+.bc-feedback form,.bc-feedback label{display:grid;gap:.65rem}
+.bc-feedback form{gap:1rem;margin-top:1.25rem}
+.bc-feedback label{font-weight:600}
+.bc-feedback input,.bc-feedback select,.bc-feedback textarea{width:100%;padding:.7rem .85rem;border:1px solid var(--color-edge);border-radius:.75rem;background:var(--color-surface-2);color:inherit;font:inherit}
+.bc-feedback textarea{resize:vertical}
+.bc-feedback__actions{display:flex;gap:.8rem 1.25rem;align-items:center;flex-wrap:wrap}
+.bc-feedback__actions p{margin:0}

@@ -33,7 +33,7 @@ const S = {
     w1s2: 'Liên kết tài khoản trong App', w1s2d: 'Nhập số tài khoản MT5 hoặc email tài khoản sàn ở trang Liên kết tài khoản.',
     w1s3: 'Chờ admin duyệt', w1s3d: 'Khi tài khoản được duyệt, Bot EA tự mở khoá trên trang này.',
     openAt: 'Mở tài khoản', linkCta: 'Liên kết tài khoản',
-    way2: 'Cách 2 · Đăng ký IB (đối tác Exness)', way2Tag: 'Cho người giới thiệu',
+    way2: 'Cách 2 · Đăng ký IB (đối tác Exness)', way2Tag: 'Dành cho IB',
     w2s1: 'Đăng ký làm IB qua link doitacsan', w2s1d: 'Mở khu vực đối tác Exness dưới link tuyển đối tác của BackComTrader.',
     w2s2: 'Gửi yêu cầu bên dưới', w2s2d: 'Điền tài khoản hoặc mã đối tác IB để admin kiểm tra.',
     w2s3: 'Chờ admin duyệt', w2s3d: 'Bạn nhận thông báo trong App, email và Telegram khi được duyệt.',
@@ -68,7 +68,7 @@ const S = {
     w1s2: 'Link the account in the app', w1s2d: 'Enter your MT5 account number or broker e-mail on the Link account page.',
     w1s3: 'Wait for admin approval', w1s3d: 'Once the account is approved, the Bot EA unlocks on this page.',
     openAt: 'Open account', linkCta: 'Link an account',
-    way2: 'Way 2 · Register as an IB (Exness partner)', way2Tag: 'For introducers',
+    way2: 'Way 2 · Register as an IB (Exness partner)', way2Tag: 'For IB partners',
     w2s1: 'Register as an IB with the doitacsan link', w2s1d: 'Open your Exness partner area under the BackComTrader recruitment link.',
     w2s2: 'Send the request below', w2s2d: 'Enter your IB account or partner ID so an admin can check it.',
     w2s3: 'Wait for admin approval', w2s3d: 'You are notified in the app, by e-mail and on Telegram when approved.',
@@ -91,6 +91,7 @@ const CLIENT_KEYS = ['locked', 'unlocked', 'checking', 'ctaOn', 'ctaOff', 'ctaHi
 function body(lang) {
   const s = S[lang];
   const L = lang === 'vi' ? 'vi' : 'en';
+  const t = (vi, en) => L === 'vi' ? vi : en;
   const step = (n, t, d, extra = '') => `<li class="be-step"><span class="be-step-n">${n}</span><div class="be-step-b"><p class="be-step-t">${esc(t)}</p><p class="be-step-d">${esc(d)}</p>${extra}</div></li>`;
   const brokerBtns = `<div class="be-brokers">${BROKERS.map((b) => `<a class="be-broker" href="/${L}/go/${b.slug}" target="_blank" rel="noopener" data-track="cta_click" data-track-id="botea_open_${b.slug}"><img src="/assets/img/brand/brokers/${b.slug}.webp" alt="" width="22" height="22" loading="lazy" decoding="async"><span>${esc(b.name)}</span><span class="be-sr">${esc(s.openAt)}</span>${icon('external', 'be-ext')}</a>`).join('')}</div>`;
   const cond = (key) => `<li class="be-cond" data-cond="${key}" data-state="wait"><span class="be-tick" aria-hidden="true">${icon('check')}</span><div class="be-cond-b"><p class="be-cond-t">${esc(key === 'broker' ? s.condBroker : s.condIb)}</p><p class="be-cond-d" data-cond-d>${esc(s.checking)}</p></div></li>`;
@@ -107,15 +108,25 @@ function body(lang) {
       <p class="be-pill" data-botea-pill><span class="be-pill-dot"></span><span data-botea-pill-t>${esc(s.checking)}</span></p>
       <a class="be-cta" data-botea-cta role="link" aria-disabled="true" tabindex="-1" target="_blank" rel="noopener">${icon('lock', 'be-cta-ic is-lock')}${icon('telegram', 'be-cta-ic is-tg')}<span data-botea-cta-t>${esc(s.ctaOff)}</span></a>
       <p class="be-cta-hint" data-botea-hint>${esc(s.ctaHintOff)}</p>
+      <a class="ap-btn-ghost be-btn" href="#check-account">${t('Tôi đã có tài khoản sàn', 'I already have a broker account')}</a>
     </div>
   </div>
 </section>
 
-<section class="ap-card be-status" aria-labelledby="be-st-h">
+<section class="ap-card be-status" id="check-account" aria-labelledby="be-st-h">
   <header class="be-sec-h"><h2 id="be-st-h" class="be-h2">${esc(s.statusTitle)}</h2><p class="be-sub">${esc(s.statusSub)}</p></header>
   <ul class="be-conds">${cond('broker')}${cond('ib')}</ul>
   <p class="be-result" data-botea-result aria-live="polite"></p>
   <div class="be-err" data-botea-err hidden><p>${esc(s.err)}</p><button type="button" class="ap-btn-ghost is-sm" data-botea-retry>${esc(s.retry)}</button></div>
+  <div class="be-check">
+    <h3 class="be-h3">${t('Kiểm tra tài khoản sàn đã có', 'Check an existing broker account')}</h3>
+    <p class="be-sub">${t('Dùng tài khoản Exness, XM hoặc Vantage hiện có. Nếu chưa thấy ở đây, hãy liên kết số tài khoản giao dịch hoặc email đã đăng ký với sàn để được xác minh.', 'Use your existing Exness, XM or Vantage account. If it is missing here, link the trading account number or registered broker email for verification.')}</p>
+    <ul class="be-conds" data-botea-accounts aria-live="polite" hidden></ul>
+    <div class="be-brokers">
+      <a class="ap-btn be-btn" href="${appUrl(lang, '/rebates/connect?type=forex')}">${esc(s.linkCta)}</a>
+      <a class="ap-btn-ghost be-btn" href="${appUrl(lang, '/rebates/forex')}">${t('Quản lý tài khoản sàn', 'Manage linked accounts')}</a>
+    </div>
+  </div>
 </section>
 
 <section class="be-ways" aria-labelledby="be-ways-h">
@@ -136,7 +147,7 @@ function body(lang) {
         ${step(2, s.w2s2, s.w2s2d)}
         ${step(3, s.w2s3, s.w2s3d)}
       </ol>
-      <div class="be-ib" data-botea-ib>
+      <div class="be-ib" id="check-ib" data-botea-ib>
         <div class="be-ib-state" data-botea-ib-state hidden></div>
         <form class="be-form" data-botea-form novalidate>
           <p class="be-form-t">${esc(s.formTitle)}</p>

@@ -54,7 +54,7 @@ export const DEFAULT_LINKS = Object.freeze({
     xm: { mt5: 'https://www.xm.com/mt5', mt4: 'https://www.xm.com/mt4' },
     vantage: { mt5: 'https://www.vantagemarkets.com/vi/academy/metatrader-5-tutorial/', mt4: 'https://www.vantagemarkets.com/vi/academy/how-to-use-metatrader-4/' },
   },
-  support: { telegram: 'https://t.me/backcomtrader16666', zalo: '0826.016.666', email: 'backcomtrader.vn@gmail.com' },
+  support: { telegram: 'https://t.me/SP_BackComTrader', zalo: '0826.016.666', email: 'backcomtrader.vn@gmail.com' },
 });
 
 const PF_KEYS = ['official', 'windows', 'mac', 'android', 'ios', 'web', 'custom'];

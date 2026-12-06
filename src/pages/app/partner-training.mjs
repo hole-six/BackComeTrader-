@@ -23,7 +23,7 @@ const body = (lang) => {
   <h2 id="ptn-video-title">${l('Video đào tạo', 'Training videos')}</h2>
   <p data-pt-status role="status">${l('Đang tải bài học…', 'Loading lessons…')}</p>
   <button class="ap-btn-ghost" type="button" data-pt-retry hidden>${l('Thử lại', 'Retry')}</button>
-  <a class="ap-btn" data-pt-apply href="${appUrl(lang, '/bot-ea')}" hidden>${l('Xem cách xác nhận đối tác', 'See how to verify partner access')}</a>
+  <a class="ap-btn" data-pt-apply href="${appUrl(lang, '/bot-ea#check-ib')}" hidden>${l('Xác minh đăng ký IB', 'Verify IB registration')}</a>
   <div data-pt-content hidden>
     <div class="ptn-filters">
       <label>${l('Sàn hoặc chủ đề', 'Broker or topic')}<select data-pt-broker><option value="">${l('Tất cả', 'All')}</option><option value="general">${l('Hướng dẫn chung', 'General guides')}</option>${brokers.map((slug) => `<option value="${slug}">${esc(VENUES[slug].name)}</option>`).join('')}</select></label>

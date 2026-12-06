@@ -50,6 +50,16 @@ test('partner video upload, publish, protected streaming and withdrawal', async 
   assert.equal((await member.get(userVideo)).status, 403);
   assert.equal((await admin.get(video.video_url)).status, 200);
 
+  const exness = t.app.db.prepare("SELECT id FROM exchanges WHERE slug = 'exness'").get();
+  const broker = await member.post('/api/user/user-forex-exchanges', { exchange_id: exness.id, connection_data: { mt5_account: '76543210' } });
+  assert.equal(broker.status, 201);
+  assert.equal((await member.get('/api/auth/resource')).status, 403);
+  assert.equal((await admin.req('PATCH', `/api/admin/user-forex-exchanges/${broker.body.data.id}/status`, { json: { status: 'approved' } })).status, 200);
+  assert.equal((await member.get('/api/auth/resource')).status, 204);
+  assert.equal((await member.get('/api/user/bot-ea')).body.data.linked_accounts[0].status, 'approved');
+  assert.deepEqual((await member.get(USER)).body.data, { eligible: false, videos: [] });
+  assert.equal((await member.get(userVideo)).status, 403);
+
   const request = await member.post('/api/user/bot-ea/ib-request', { ib_account: 'PARTNER-123' });
   assert.equal(request.status, 201, request.text);
   const approval = await admin.req('PATCH', `/api/admin/bot-ea/ib-requests/${request.body.data.id}/status`, { json: { status: 'approved' } });

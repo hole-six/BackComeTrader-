@@ -55,6 +55,10 @@ export function registerBotEaRoutes(route, app) {
       WHERE f.status = 'approved' AND e.slug IN ${inList()}
     UNION ALL SELECT ue.user_id, e.slug, e.name, ue.uid, NULL, ue.decided_at FROM user_exchanges ue JOIN exchanges e ON e.id = ue.exchange_id
       WHERE ue.status = 'approved' AND e.slug IN ${inList()}`;
+  const linkedAccounts = (userId) => P(`SELECT e.slug AS broker, e.name, COALESCE(NULLIF(f.account_number,''), f.uid) AS account, f.status,
+    f.reject_reason FROM user_forex_exchanges f JOIN exchanges e ON e.id = f.exchange_id
+    WHERE f.user_id = ? AND f.status IN ('pending','approved','rejected') AND e.slug IN ${inList()}
+    ORDER BY f.updated_at DESC, f.id DESC`).all(userId);
   const latestIb = (userId) => P('SELECT * FROM bot_ea_ib_requests WHERE user_id = ? ORDER BY id DESC LIMIT 1').get(userId);
   const ibShape = (r, { admin = false } = {}) => (r ? {
     id: r.id, ib_account: r.ib_account, note: r.note, status: r.status, reject_reason: r.reject_reason,
@@ -83,6 +87,8 @@ export function registerBotEaRoutes(route, app) {
   };
   app.botEa = {
     eligibility, telegramUrl,
+    resourceAccess: (u) => Boolean(u?.email_verified_at && (app.roles.can(u, 'settings.write') || eligibility(u.id).eligible)),
+    trainingAccess: (u) => Boolean(u?.email_verified_at && (app.roles.can(u, 'settings.write') || latestIb(u.id)?.status === 'approved')),
     pendingCount: () => P(`SELECT COUNT(*) AS n FROM bot_ea_ib_requests WHERE status = 'pending'`).get().n,
   };
 
@@ -92,7 +98,7 @@ export function registerBotEaRoutes(route, app) {
     const e = eligibility(u.id);
     const out = {
       eligible: e.eligible, reasons: e.reasons, ib_request: ibShape(e.ib),
-      brokers: brokerSlugs(), ib_link: IB_LINK, ib_code: 'doitacsan',
+      brokers: brokerSlugs(), linked_accounts: linkedAccounts(u.id), ib_link: IB_LINK, ib_code: 'doitacsan',
     };
     // The group link is the reward: only eligible users ever receive it.
     if (e.eligible) out.telegram_url = telegramUrl();

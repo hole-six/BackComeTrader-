@@ -324,6 +324,7 @@ describe('rebate platform', () => {
     t.advance(31_000);
     const s = (await alice.get('/api/user/referral/reward-summary')).body.data;
     assert.equal(s.total_referred_users, 1);
+    assert.equal(s.trading_customer, true);
     assert.equal(s.total_volume, 2000000);
     assert.equal(s.pending_reward, 20);
     const c = await alice.post('/api/user/referral/claim-reward', {});
@@ -334,6 +335,26 @@ describe('rebate platform', () => {
     const d = (await root.get(`/api/admin/referrals/user/${ids.alice}/details`)).body.data;
     assert.equal(d.referred_users[0].email, 'bob@example.com');
     assert.equal((await root.req('PUT', `/api/admin/referrals/user/${ids.alice}/config`, { json: { reward_per_million: 15, max_volume_millions: 5 } })).status, 200);
+  });
+
+  test('contact feedback is stored, searchable by staff, and downloadable as a spreadsheet', async () => {
+    const guest = t.client();
+    assert.equal((await guest.post('/api/hub/report', { kind: 'idea', message: 'short' })).status, 422);
+    const report = await guest.post('/api/hub/report', { kind: 'idea', message: 'Please improve the chart search.', contact: 'reader@example.com',
+      context: { url: '/vi/contact-us?private=omit', lang: 'vi' } });
+    assert.equal(report.status, 201);
+    assert.equal((await guest.get('/api/admin/feedback/export')).status, 401);
+    assert.equal((await bob.get('/api/admin/feedback')).status, 403);
+    const list = (await root.get('/api/admin/feedback?search=chart')).body.data;
+    assert.equal(list.pagination.total, 1);
+    assert.equal(list.feedback[0].page, '/vi/contact-us');
+    assert.equal(list.feedback[0].contact, 'reader@example.com');
+    const book = await fetch(t.base + '/api/admin/feedback/export', { headers: { Cookie: root.cookieHeader() } });
+    assert.equal(book.status, 200);
+    assert.equal(book.headers.get('content-disposition'), 'attachment; filename="backcomtrader-feedback.xlsx"');
+    const data = Buffer.from(await book.arrayBuffer());
+    assert.equal(data.readUInt32LE(0), 0x04034b50);
+    assert.ok(data.includes('Please improve the chart search.'));
   });
 
   test('two-factor sign-in (TOTP) and recovery code', async () => {

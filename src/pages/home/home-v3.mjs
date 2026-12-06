@@ -35,7 +35,7 @@ const T = {
       academy: { t: 'Học Viện', d: 'Lộ trình CFD cơ bản, có bài kiểm tra, lưu tiến độ.' },
       lib: { t: 'Thư Viện', d: 'Sách và bài đọc về giao dịch, đọc trực tuyến miễn phí.' },
       tools: { t: 'Công Cụ Trader', d: 'Khối lượng vào lệnh, giờ giao dịch, lịch kinh tế, mô hình nến.' },
-      ai: { t: 'So Sánh Sàn Forex', d: 'Đối chiếu dữ kiện về sàn và dịch vụ hoàn phí, kèm nguồn.' },
+      ai: { t: 'So Sánh Sàn', d: 'Đối chiếu dữ kiện về sàn và dịch vụ hoàn phí, kèm nguồn.' },
       cmp: { t: 'So Sánh Hoàn Phí', d: 'Mức hoàn của Exness, XM và Vantage đặt cạnh nhau.' },
       app: { t: 'BackComTrader App', d: 'Theo dõi hoàn phí theo sàn, theo ngày và rút về ví.' } },
     cyc: { aria: 'Vòng hoàn phí: sàn trả hoa hồng IB cho BackComTrader, BackComTrader hoàn đến 100% cho bạn, bạn giao dịch và trả phí cho sàn', k: 'Bạn nhận lại', per: '/tháng', cap: (n, b) => `ví dụ ${n} lot trên ${b}`,
@@ -54,7 +54,7 @@ const T = {
   },
   en: {
     chips: ['Rebates paid daily', 'Official IB partner'],
-    h1a: 'Automatic Backcom', h1b: 'For Vietnamese Traders', tag: 'Up to 100% of the IB commission back / Free tools and knowledge', // owner hero 2026-12-04
+    h1a: 'Automatic Backcom', h1b: 'For Traders', tag: 'Up to 100% of the IB commission back / Free tools and knowledge', // owner hero 2026-12-04
     note: '(Applies when you trade through BackComTrader.vn partner codes)', promise: 'You focus on trading, we take care of your rebates.',
     lead: 'BackComTrader shares IB commission on eligible trades, with rates that vary by account type.',
     term: { sub: 'Exness · XM · Vantage — all wired into one BackComTrader account', hint: 'Trade on several brokers? Set the lots for each one; the total adds up in the middle.', acct: 'Account type', code: 'Partner code', month: 'Rebate / month', year: 'Per year', pick: 'Select', pickAria: 'Partner brokers', soon: 'Soon', soonAria: 'Partner brokers coming soon', rateK: 'Sample rebate (USD/lot)', total: 'per month', totalSr: 'Total rebate per month', yearTot: (v) => `≈ ${v} per year`, profAria: 'Monthly trading volume', profiles: ['Light trading', 'Moderate', 'High volume'], foot: 'Rebates are quoted on gold (XAUUSD) from each broker’s rebate table. Actual amount depends on symbol and account type.', ofIb: 'of IB commission' },
@@ -229,11 +229,22 @@ function ecoNodes(lang) {
     ['rebate', `/${lang}/broker`, 'bc-ic-rebate'], ['chart', L('/tools/chart'), 'bc-ic-chart-tool'], ['signal', L('/tools/chart?tab=signal'), 'bc-ic-forex'],
     ['ea', app('/bot-ea'), 'bc-ic-ea-bot'], ['fund', app('/trade-quy'), 'bc-ic-trophy'], ['gold', lang === 'vi' ? '/vi/gia-vang' : '/en/gold-price', 'bc-ic-coins'],
     ['academy', app('/hoc-vien'), 'bc-ic-academy'], ['lib', L('/library'), 'bc-ic-library'], ['tools', L('/tools'), 'bc-ic-calculator'],
-    ['ai', geoHubIndex(lang), 'bc-ic-brokers'], ['cmp', L('/so-sanh-hoan-phi-cac-san'), 'bc-ic-compare'], ['app', app(''), 'bc-ic-app'],
+    ['ai', geoHubIndex(lang), 'bc-ic-brokers'], ['cmp', L('/so-sanh-hoan-phi-cac-san'), 'bc-ic-compare'], ['app', app('/install'), 'bc-ic-app'],
   ].map(([k, href, icon]) => ({ k, href, icon, ...h[k] }));
 }
 function ecoSection(d, lang) {
   const h = T[lang].hub; const tl = d.tools; const nodes = ecoNodes(lang); const half = Math.ceil(nodes.length / 2);
+  const vi = lang === 'vi';
+  const appBase = vi ? '/vi/app' : '/app';
+  const access = vi ? [
+    ['Mở cho mọi người', 'Biểu đồ, giá vàng, thư viện, công cụ trader, so sánh sàn, so sánh hoàn phí và hướng dẫn cài App.'],
+    ['Tài khoản sàn đã xác minh', 'Mở thêm Signal, Bot EA, học viện và tải tệp chỉ báo sau khi tài khoản sàn liên kết được duyệt.'],
+    ['IB đã xác minh', 'Xem mọi tài nguyên, cùng video đào tạo dành riêng cho IB.'],
+  ] : [
+    ['Open to everyone', 'Charts, gold prices, library, trading tools, broker and rebate comparisons, and the app installation guide.'],
+    ['Verified broker account', 'Access Signal, the EA bot, Academy and indicator files after your linked broker account is approved.'],
+    ['Verified IB', 'Access all resources, including dedicated IB training videos.'],
+  ];
   const node = (n, i) => `<li><a href="${esc(n.href)}" class="hxe-node" data-eco-i="${i}" style="--i:${i % half}">
       <span class="hxe-node__ic">${muse(n.icon, 56, 'hxe-node__img')}</span>
       <span class="hxe-node__body"><span class="hxe-node__t">${esc(n.t)}${n.isNew ? `<em class="v3-new">${esc(h.isNew)}</em>` : ''}</span><span class="hxe-node__d">${esc(n.d)}</span></span>
@@ -252,6 +263,11 @@ function ecoSection(d, lang) {
       <ul class="hxe-col hxe-col--l" aria-label="${esc(h.colA)}">${nodes.slice(0, half).map((n, i) => node(n, i)).join('')}</ul>
       <ul class="hxe-col hxe-col--r" aria-label="${esc(h.colB)}">${nodes.slice(half).map((n, i) => node(n, i + half)).join('')}</ul>
     </div>
+    <section class="v3-wrap hxe-access" aria-labelledby="hxe-access-title">
+      <h3 id="hxe-access-title">${vi ? 'Đặc quyền theo tài khoản' : 'Access by account type'}</h3>
+      <dl>${access.map(([title, text]) => `<div><dt>${esc(title)}</dt><dd>${esc(text)}</dd></div>`).join('')}</dl>
+      <a class="v3-btn v3-btn--line" href="${appBase}/bot-ea#check-account">${vi ? 'Đã có tài khoản sàn? Kiểm tra để dùng Bot EA' : 'Already have a broker account? Check EA access'} ${ARROW(16)}</a>
+    </section>
     ${tl?.items?.length ? `<nav class="v3-wrap hxe-tools" aria-label="${esc(tl.h2)}"><p class="hxe-tools__t">${esc(tl.h2)}</p><ul>${tl.items.map((x) => `<li><a href="${esc(x.href)}">${esc(x.text.split(/\s[—:]\s/)[0])}</a></li>`).join('')}<li><a href="${esc(tl.more.href)}" class="is-more">${esc(tl.more.text)} ${ARROW(14)}</a></li></ul></nav>` : ''}
   </section>`;
 }

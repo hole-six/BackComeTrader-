@@ -14,6 +14,7 @@ function body(lang) {
   const steps = [1, 2, 3].map((n) => `<li class="rf-step"><span class="pk-num is-ring">${n}</span><div><p class="rf-step-t">${esc(r(`step${n}`))}</p><p class="rf-step-d" ${n === 3 ? 'data-rf-step3' : ''}>${esc(r(`step${n}_d`, { rate: 10, max: 100 }))}</p></div></li>`).join('');
   return `<div class="ap-page rf" data-rf>
 ${pageHead({ title: r('title'), sub: r('subtitle', { rate: 10, max: 100 }) })}
+<p class="ap-card rf-eligibility" data-rf-eligibility hidden>${lang === 'vi' ? 'Thưởng áp dụng sau khi tài khoản sàn của bạn được duyệt và có khối lượng giao dịch được ghi nhận.' : 'Rewards become available after your broker account is approved and has recorded trading volume.'} <a href="./rebates/forex">${lang === 'vi' ? 'Xem tài khoản liên kết' : 'View linked accounts'}</a></p>
 <div class="rf-top">
 ${refCodeCard(lang, { cls: 'rf-code' })}
 <section class="ap-card rf-claim" aria-labelledby="rf-claim-h"><p id="rf-claim-h" class="pk-eyebrow is-muted">${esc(r('claim_title'))}</p>

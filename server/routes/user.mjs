@@ -899,7 +899,8 @@ export function registerUserRoutes(route, app) {
   route('GET', '/api/user/referral/reward-summary', (ctx) => {
     const u = users.ensureReferralCode(requireUser(ctx));
     const { _rows, _total, _claimed, ...s } = rewards.referralSummary(u.id);
-    ok(ctx.res, { ...s, referral_code: u.referral_code, referral_link: `${origin}/app/register?ref=${u.referral_code}` }, 'Reward summary retrieved successfully');
+    const register = u.locale === 'vi' ? '/vi/app/register' : '/app/register';
+    ok(ctx.res, { ...s, referral_code: u.referral_code, referral_link: `${origin}${register}?ref=${encodeURIComponent(u.referral_code)}` }, 'Reward summary retrieved successfully');
   });
   route('POST', '/api/user/referral/claim-reward', (ctx) => {
     const u = requireVerified(ctx);

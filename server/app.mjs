@@ -13,6 +13,7 @@ import { Jwks } from './lib/google.mjs';
 import { Mailer } from './mail/sender.mjs';
 import { registerAuthRoutes } from './routes/auth.mjs';
 import { registerConsultRoutes } from './routes/consult.mjs';
+import { registerFeedbackRoutes } from './routes/feedback.mjs';
 import { registerAdminRoutes } from './routes/admin.mjs';
 import { registerUserRoutes } from './routes/user.mjs';
 import { registerPublicRoutes } from './routes/public.mjs';
@@ -214,6 +215,7 @@ export function createApp({ config, mailTransport = null, now = Date.now, fetchI
   }));
   registerAuthRoutes(route, app);
   registerConsultRoutes(route, app);
+  registerFeedbackRoutes(route, app);
   registerAdminRoutes(route, app);
   registerPublicRoutes(route, app);
   registerUserRoutes(route, app);

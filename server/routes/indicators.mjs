@@ -12,7 +12,7 @@
 //   POST /api/admin/indicators/images                 cover / guide image (public image upload) -> { url }
 //
 // Files are stored with storage.saveRaw (visibility 'indicator'): /api/storage-file/* never serves them. Visibility of an
-// item: all (every signed-in member), partners (Bot EA partner rule, app.botEa.eligibility) or hidden (admins only).
+// item: all or partners (catalogue labels) or hidden (admins only). Member files require broker/IB resource access.
 // Permissions follow the content module: reading needs posts.write, every change posts.publish (staff and admins).
 import { pipeline } from 'node:stream/promises';
 import { ok, fail, HttpError } from '../lib/http.mjs';
@@ -170,7 +170,7 @@ export function registerIndicatorRoutes(route, app) {
   /** Per-platform block of an item: { MT5: { youtube_id, notes, notes_en }, MT4: {…} } (always both keys). */
   const variantsShape = (r) => { const v = json(r.variants, {}); return Object.fromEntries(FILE_PLATFORMS.map((p) => [p, { youtube_id: v[p]?.youtube_id || '', notes: v[p]?.notes || '', notes_en: v[p]?.notes_en || '' }])); };
   const files = (id) => P('SELECT * FROM indicator_files WHERE indicator_id = ? ORDER BY id DESC').all(id);
-  const partner = (u) => Boolean(u && app.botEa?.eligibility(u.id).eligible);
+  const partner = (u) => app.botEa.resourceAccess(u);
 
   const fileShape = (f, admin = false) => (f ? {
     platform: f.platform, version: f.version, notes: f.notes, notes_en: f.notes_en, name: f.original_name, size: f.size, sha256: f.sha256,
@@ -185,7 +185,7 @@ export function registerIndicatorRoutes(route, app) {
     if (!platforms.length) platforms.push(...(r.platform === 'BOTH' ? ['MT5', 'MT4'] : [r.platform]));
     const changelog = files(r.id).map((x) => ({ platform: x.platform, version: x.version, notes: x.notes, notes_en: x.notes_en, date: iso(x.created_at) }));
     const fresh = Math.max(r.published_at || 0, f?.created_at || 0);
-    const locked = r.visibility === 'partners' && !isPartner;
+    const locked = !isPartner;
     return {
       id: r.id, slug: r.slug, name: r.name, name_en: r.name_en, author: r.author, platform: r.platform, platforms, symbol: r.symbol,
       tags: json(r.tags, []), youtube_id: r.youtube_id, cover_url: r.cover_url, featured: Boolean(r.featured),
@@ -276,7 +276,7 @@ export function registerIndicatorRoutes(route, app) {
     const u = requireVerified(ctx);
     const item = find(idParam(ctx));
     if (!item || item.visibility === 'hidden') return fail(ctx.res, 404, 'not_found');
-    if (item.visibility === 'partners' && !partner(u)) return fail(ctx.res, 403, 'indicator_partners_only');
+    if (!partner(u)) return fail(ctx.res, 403, 'indicator_partners_only');
     let asked = '';
     if (Number(ctx.req.headers['content-length'] || 0) > 0) asked = str((await body(ctx, 1024)).platform).toUpperCase();
     const cur = currents(item.id);
@@ -293,11 +293,11 @@ export function registerIndicatorRoutes(route, app) {
     const u = app.users.byId(userId);
     if (!u || u.status !== 'active' || !u.email_verified_at) return fail(ctx.res, 403, 'invalid_link');
     const signedIn = ctx.user();
-    if (signedIn && signedIn.id !== u.id) return fail(ctx.res, 403, 'invalid_link');
+    if (signedIn?.id !== u.id) return fail(ctx.res, 403, 'invalid_link');
     const f = P('SELECT * FROM indicator_files WHERE id = ?').get(fileId);
     const item = f && find(f.indicator_id);
     if (!item || item.visibility === 'hidden') return fail(ctx.res, 404, 'not_found');
-    if (item.visibility === 'partners' && !partner(u)) return fail(ctx.res, 403, 'indicator_partners_only');
+    if (!partner(u)) return fail(ctx.res, 403, 'indicator_partners_only');
     if (ctx.req.method !== 'HEAD') {
       limit(app, 'ind-get:' + u.id, 30, HOUR);
       tx(db, () => {

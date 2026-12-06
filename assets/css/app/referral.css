@@ -58,3 +58,6 @@
 .rf-step-d { margin-top: .125rem !important; font-size: .8125rem; line-height: 1.55; color: var(--ap-g400); }
 .rf-elig { margin-top: 1.25rem; border-top: 1px solid var(--ap-line); padding-top: 1rem; }
 .rf-chips { margin-top: .5rem; display: flex; flex-wrap: wrap; gap: .375rem; }
+
+.rf-eligibility{padding:1rem}
+.rf-eligibility a{text-decoration:underline}

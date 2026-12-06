@@ -86,7 +86,13 @@ test('indicator library: auth, upload validation, signed links, rate limit, part
   assert.deepEqual(made.body.data.tags, ['XAUUSD', 'Zones']);
   assert.equal(made.body.data.platform, 'MT5');
 
-  // no file yet
+  // Eligible members only. A broker account approval unlocks downloads; the file must still exist.
+  assert.equal((await member.post(`${USER}/${id}/download`, {})).status, 403);
+  const exness = t.app.db.prepare("SELECT id FROM exchanges WHERE slug = 'exness'").get();
+  const pending = await member.post('/api/user/user-forex-exchanges', { exchange_id: exness.id, connection_data: { mt5_account: '12345678' } });
+  assert.equal(pending.status, 201);
+  const status = await admin.req('PATCH', `/api/admin/user-forex-exchanges/${pending.body.data.id}/status`, { json: { status: 'approved' } });
+  assert.equal(status.status, 200);
   assert.equal((await member.post(`${USER}/${id}/download`, {})).status, 404);
 
   // upload validation (type / size / permission)
@@ -121,13 +127,14 @@ test('indicator library: auth, upload validation, signed links, rate limit, part
   const link = await member.post(`${USER}/${id}/download`, {});
   assert.equal(link.status, 200, link.text);
   assert.match(link.body.data.url, /^\/api\/indicators\/download\/[\w-]+\.[\w-]+$/);
-  const file = await guest.req('GET', link.body.data.url);
+  assert.equal((await guest.get(link.body.data.url)).status, 403);
+  const file = await member.get(link.body.data.url);
   assert.equal(file.status, 200);
   assert.equal(file.headers.get('content-type'), 'application/octet-stream');
   assert.equal(file.headers.get('cache-control'), 'private, no-store');
   assert.match(file.headers.get('content-disposition'), /^attachment; filename="Zones_Pro\.ex5"/);
   assert.equal(Number(file.headers.get('content-length')), EX5.length);
-  const raw = await fetch(t.base + link.body.data.url);
+  const raw = await fetch(t.base + link.body.data.url, { headers: { Cookie: member.cookieHeader() } });
   assert.equal(sha(Buffer.from(await raw.arrayBuffer())), sha(EX5));
   const logged = t.app.db.prepare('SELECT * FROM indicator_downloads WHERE indicator_id = ?').all(id);
   assert.equal(logged.length, 2);
@@ -138,7 +145,7 @@ test('indicator library: auth, upload validation, signed links, rate limit, part
   assert.equal((await guest.get(link.body.data.url.replace(/.$/, (c) => (c === 'A' ? 'B' : 'A')))).status, 403);
   // expiry: links last two minutes
   t.advance(2 * 60_000 + 1000);
-  assert.equal((await guest.get(link.body.data.url)).status, 410);
+  assert.equal((await member.get(link.body.data.url)).status, 410);
 
   // per-user rate limit on links (10 per 10 minutes)
   for (let i = 0; i < 9; i++) assert.equal((await member.post(`${USER}/${id}/download`, {})).status, 200); // + the first link = 10
@@ -170,8 +177,9 @@ test('indicator library: auth, upload validation, signed links, rate limit, part
   assert.equal(notes.status, 200);
   assert.equal(notes.body.data.changelog.find((c) => c.version === '1.0').notes, 'Bản nâng cấp');
 
-  // partners-only: locked for non-partners (403), open after the Bot EA partner approval
+  // A revoked broker link locks the file. An approved IB request restores access.
   assert.equal((await admin.req('PUT', `${ADMIN}/${id}`, { json: { visibility: 'partners' } })).status, 200);
+  t.app.db.prepare("UPDATE user_forex_exchanges SET status = 'rejected' WHERE id = ?").run(pending.body.data.id);
   const lockedList = await member.get(USER);
   assert.equal(lockedList.body.data.items[0].locked, true);
   assert.equal(lockedList.body.data.items[0].can_download, false);
@@ -264,7 +272,7 @@ test('admin quick form: create with name + YouTube link + file in one request, t
   assert.deepEqual(item.tags, ['XAUUSD']);
   const list = await member.get(USER);
   assert.equal(list.body.data.items[0].name, 'Quick Zones');
-  assert.equal(list.body.data.items[0].can_download, true);
+  assert.equal(list.body.data.items[0].can_download, false);
   // edit the link (shorts / embed formats) and the name later
   const edit = await admin.req('PUT', `${ADMIN}/${item.id}`, { json: { name: 'Quick Zones 2', youtube_url: 'https://www.youtube.com/shorts/abcdefghijk' } });
   assert.equal(edit.status, 200, edit.text);
@@ -285,12 +293,12 @@ test('admin quick form: create with name + YouTube link + file in one request, t
   assert.equal(up4.body.data.platform, 'BOTH');
   assert.equal(up4.body.data.files_by_platform.MT4.version, '1.0');
   assert.equal(up4.body.data.files_by_platform.MT5.version, '1.0');
-  const l4 = await member.post(`${USER}/${item.id}/download`, { platform: 'MT4' });
+  const l4 = await admin.post(`${USER}/${item.id}/download`, { platform: 'MT4' });
   assert.equal(l4.body.data.platform, 'MT4');
-  assert.match((await member.get(l4.body.data.url)).headers.get('content-disposition'), /Quick.ex4/);
-  const l5 = await member.post(`${USER}/${item.id}/download`, { platform: 'MT5' });
+  assert.match((await admin.get(l4.body.data.url)).headers.get('content-disposition'), /Quick.ex4/);
+  const l5 = await admin.post(`${USER}/${item.id}/download`, { platform: 'MT5' });
   assert.equal(l5.body.data.sha256, sha(EX5));
-  assert.equal(sha(Buffer.from(await (await fetch(t.base + l4.body.data.url)).arrayBuffer())), sha(EX4), 'the MT4 link serves the .ex4');
+  assert.equal(sha(Buffer.from(await (await fetch(t.base + l4.body.data.url, { headers: { Cookie: admin.cookieHeader() } })).arrayBuffer())), sha(EX4), 'the MT4 link serves the .ex4');
 
   // per-platform videos: MT4 gets its own guide, MT5 keeps the shared one; editing MT4 leaves MT5 alone
   const v4 = await admin.req('PUT', `${ADMIN}/${item.id}`, { json: { variants: { MT4: { youtube_url: 'https://youtu.be/KNOyneeaOdc', notes: 'Bản MT4' } } } });

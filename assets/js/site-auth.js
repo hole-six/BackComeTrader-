@@ -36,8 +36,6 @@
       var r = d.referrer && new URL(d.referrer);
       if (r && r.origin === location.origin && /^\/(vi\/)?(app|admin|en\/admin)(\/|$)|^\/api\/auth\//.test(r.pathname)) return undefined;
       var o = JSON.parse(sessionStorage.getItem(KEY) || 'null');
-      // the chart is gated by nginx: a cached "signed out" there is stale by definition (e.g. Google sign-in), so ask again
-      if (o && !o.user && d.body && d.body.classList.contains('page-chart')) return undefined;
       if (o && typeof o.t === 'number' && Date.now() - o.t < TTL && 'user' in o) return o.user;
     } catch (e) { /* storage blocked */ }
     return undefined;
@@ -177,7 +175,6 @@
       if (u) { if (s.getAttribute('data-site-auth-variant') === 'list') renderList(s, u); else renderBar(s, u); s.setAttribute('data-site-auth', 'in'); }
       else { if (s.getAttribute('data-site-auth') === 'in') s.innerHTML = s._out; s.setAttribute('data-site-auth', 'out'); }
     });
-    gate(u);
   }
   // outside click (capture: the chart canvas may stop propagation) / Escape
   d.addEventListener('pointerdown', function (e) { slots().forEach(function (s) { if (s._close && !s.contains(e.target)) s._close(false); }); }, true);
@@ -185,28 +182,6 @@
     if (e.key !== 'Escape') return;
     slots().forEach(function (s) { if (s.classList.contains('is-open') && s._close) s._close(s.contains(d.activeElement)); });
   });
-
-  /* ---------------- chart gate (client fallback; the nginx gate is primary) ---------------- */
-  function gate(u) {
-    if (!d.body || !d.body.classList.contains('page-chart')) return;
-    var g = d.getElementById('bc-auth-gate');
-    if (u) { if (g) { g.remove(); var mm = d.getElementById('main'); if (mm) mm.removeAttribute('inert'); } return; }
-    if (g) return;
-    var here = location.pathname + location.search, cb = encodeURIComponent(here);
-    g = el('div', 'bc-gate'); g.id = 'bc-auth-gate';
-    var box = el('div', 'bc-gate-box'); box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-labelledby', 'bc-gate-t');
-    box.appendChild(el('h2', 'bc-gate-t', L.gateT)).id = 'bc-gate-t';
-    box.appendChild(el('p', 'bc-gate-p', L.gateP));
-    var row = el('div', 'bc-gate-row');
-    var a1 = el('a', 'bc-gate-btn is-cta', L.login); a1.href = HREF.login + '?callbackUrl=' + cb;
-    var a2 = el('a', 'bc-gate-btn', L.register); a2.href = HREF.register + '?callbackUrl=' + cb;
-    var a3 = el('a', 'bc-gate-btn is-google', L.google); a3.href = '/api/auth/google?next=' + cb + '&locale=' + (EN ? 'en' : 'vi');
-    a3.insertAdjacentHTML('afterbegin', '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="#4285F4" d="M22.6 12.2c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2.1-1.9 3.3-4.8 3.3-8Z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.7c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.8A11 11 0 0 0 12 23Z"/><path fill="#FBBC05" d="M5.8 14.2a6.6 6.6 0 0 1 0-4.3V7.1H2.1a11 11 0 0 0 0 9.9l3.7-2.8Z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.1 7.1l3.7 2.8C6.7 7.3 9.1 5.4 12 5.4Z"/></svg>');
-    row.appendChild(a1); row.appendChild(a2); row.appendChild(a3); box.appendChild(row);
-    g.appendChild(box); d.body.appendChild(g);
-    var m = d.getElementById('main'); if (m) m.setAttribute('inert', '');
-    try { a1.focus({ preventScroll: true }); } catch (e) { a1.focus(); }
-  }
 
   /* ---------------- public api ---------------- */
   var api = {
