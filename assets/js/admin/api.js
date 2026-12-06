@@ -2,9 +2,7 @@
  * Calls the backend admin API (same-origin /api/admin/*, contract src/api/admin.md + REA docs/research/rea/admin/
  * api-admin.json). Envelope {success, message, data, errors?}; lists = {data:{<resource>:[...], pagination}}.
  *
- * DEMO mode: when no backend answers (network error, or 404/405/501/502/503/504 without the JSON envelope), the call is
- * served by /assets/js/admin/mock.js: clearly fake data (names "Demo …", e-mails @demo.invalid), kept in memory for
- * the tab. A "Demo data" badge shows in the top bar (event 'ad:demo'). ?demo=1 forces demo; ?live=1 forces the API.
+ * Explicit ?demo=1 uses in-memory fixtures. Live requests always surface network and API errors.
  *
  *   const r = await api.get('/api/admin/users', { page: 1 });   // {ok, status, data, message, errors, demo}
  *   const { rows, total, page, perPage, lastPage } = listOf(r);
@@ -19,7 +17,6 @@ if (q.get('demo') === '1') ss.set('ad_demo', '1');
 if (q.get('live') === '1' || q.get('demo') === '0') ss.set('ad_demo', '0');
 const BASE = (document.querySelector('meta[name="bct-api-base"]') || {}).content || W.BCT_API_BASE || '';
 let demo = ss.get('ad_demo') === '1';
-const forcedLive = ss.get('ad_demo') === '0';
 let mockMod = null;
 W.__adApiLog = W.__adApiLog || [];
 
@@ -41,7 +38,6 @@ function qs(query) {
   const s = p.toString();
   return s ? '?' + s : '';
 }
-const NO_BACKEND = [404, 405, 501, 502, 503, 504];
 
 async function viaMock(method, path, query, body) {
   const m = await mock();
@@ -65,7 +61,7 @@ export function refreshSession() {
 
 /** request(method, path, {query, body, form, blob}) */
 export async function request(method, path, { query, body, form, blob } = {}) {
-  if (demo && !forcedLive) return viaMock(method, path, query, body || (form ? Object.fromEntries(form) : undefined));
+  if (demo) return viaMock(method, path, query, body || (form ? Object.fromEntries(form) : undefined));
   body = adaptBody(method, path, body);
   const url = BASE + path + qs(query);
   let res;
@@ -78,9 +74,8 @@ export async function request(method, path, { query, body, form, blob } = {}) {
     res = await send();
     // expired access token: refresh once (rotates the refresh cookie, src/api/auth.md) and retry the request
     if (res.status === 401 && !/^\/api\/auth\/(login|logout|refresh)/.test(path) && await refreshSession()) res = await send();
-  } catch (e) {
-    if (forcedLive) return { ok: false, status: 0, data: null, message: 'network_error', errors: null, demo: false };
-    return viaMock(method, path, query, body);
+  } catch {
+    return { ok: false, status: 0, data: null, message: 'network_error', errors: null, demo: false };
   }
   const ct = res.headers.get('content-type') || '';
   if (blob && res.ok && !ct.includes('json')) {
@@ -89,8 +84,6 @@ export async function request(method, path, { query, body, form, blob } = {}) {
   }
   let json = null;
   if (ct.includes('json')) { try { json = await res.json(); } catch (e) { json = null; } }
-  const enveloped = json && typeof json === 'object' && ('success' in json || 'data' in json || 'message' in json);
-  if (!enveloped && NO_BACKEND.includes(res.status) && !forcedLive) return viaMock(method, path, query, body);
   const virt = VIRTUAL[method + ' ' + path];
   if (virt && res.status === 404) return virt(request, query || {});
   W.__adApiLog.push({ method, url, status: res.status, demo: false });

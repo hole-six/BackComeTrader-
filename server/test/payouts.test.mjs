@@ -62,11 +62,11 @@ describe('payouts, reviews, uploads, catalogue', () => {
   after(async () => { await t.close(); });
 
   test('partner-API sync builds a pending batch; root approves with a bound code; credit happens once', async () => {
-    const s = await boss.post(`/api/admin/affiliate-data/sync/${mexcId}`, { period_from: '2026-11-23', period_to: '2026-11-29' });
+    const s = await root.post(`/api/admin/affiliate-data/sync/${mexcId}`, { period_from: '2026-11-23', period_to: '2026-11-29' });
     assert.equal(s.status, 200, JSON.stringify(s.body));
     assert.equal(s.body.data.inserted, 2);
     const batchId = s.body.data.batch_id;
-    const b = (await boss.get(`/api/admin/crypto-payouts/${batchId}`)).body.data;
+    const b = (await root.get(`/api/admin/crypto-payouts/${batchId}`)).body.data;
     assert.equal(b.status, 'pending');
     assert.equal(b.backcom_amount, 6);
     assert.deepEqual(b.rows.map((r) => [r.uid, r.status]).sort(), [['3003', 'pending'], ['4004', 'skipped']]);
@@ -85,7 +85,7 @@ describe('payouts, reviews, uploads, catalogue', () => {
     assert.equal(pv.rows[0].status, 'duplicate_period');
     assert.equal(pv.rows[0].duplicate.source, 'api');
     // a rebuilt batch for the same week is locked
-    assert.equal((await boss.post('/api/admin/crypto-payouts', { exchange_id: mexcId, period_from: '2026-11-23', period_to: '2026-11-29' })).status, 409);
+    assert.equal((await root.post('/api/admin/crypto-payouts', { exchange_id: mexcId, period_from: '2026-11-23', period_to: '2026-11-29' })).status, 409);
     assert.ok(mexcCalls.some((u) => String(u).includes('signature=')));
   });
 
@@ -154,7 +154,7 @@ describe('payouts, reviews, uploads, catalogue', () => {
     const pc = await root.post(`/api/admin/exchanges/${e.body.data.id}/partner-codes`, { code: 'BCT80', link: 'https://partner.example/ref?c=BCT80', is_default: true });
     assert.equal(pc.status, 201);
     assert.equal((await root.get(`/api/admin/exchanges/${e.body.data.id}`)).body.data.ref_code, 'BCT80');
-    assert.equal((await boss.req('PATCH', `/api/admin/exchanges/${e.body.data.id}/status`, { json: { status: 'inactive' } })).body.data.status, 'inactive');
+    assert.equal((await root.req('PATCH', `/api/admin/exchanges/${e.body.data.id}/status`, { json: { status: 'inactive' } })).body.data.status, 'inactive');
     assert.equal((await root.req('DELETE', `/api/admin/exchanges/${e.body.data.id}`)).body.message, 'deleted');
     assert.equal((await root.req('DELETE', `/api/admin/exchanges/${mexcId}`)).body.message, 'deactivated', 'an exchange with history is only deactivated');
     const cmp = await root.post('/api/admin/campaigns', { exchange_id: okxId, title: 'Refer friends', title_vi: 'Giới thiệu bạn bè', link_to_post: '/app/referral', tag: 'On going', start_date: '2026-12-01', end_date: '2026-11-01' });

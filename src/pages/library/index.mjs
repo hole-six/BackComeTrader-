@@ -396,6 +396,7 @@ ${externalBooks.map(({ title, pages, url: href, edition }) => `<li data-catalog-
   <div class="lib-continue__list" data-continue-list></div>
 </section>
 <p class="lib-catalog-empty" data-catalog-empty role="status" hidden>${esc(vi ? 'Không tìm thấy sách phù hợp.' : 'No matching books found.')}</p>
+<!--BCT-EDITORIAL-CATALOG-->
 ${files.length ? `<section class="lib-catalog-section" data-catalog-section aria-labelledby="lib-pdf-books">
   <div class="lib-sec-head"><h2 id="lib-pdf-books">${ICON.article} ${esc(filesTitle)}</h2></div>
   ${groups.map(([key, label]) => {

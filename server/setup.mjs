@@ -164,7 +164,8 @@ async function main() {
   });
   v.SMTP_APP_PASSWORD = pw.replace(/\s+/g, '');
   v.MAIL_FROM_NAME = await ask('MAIL_FROM_NAME', current.MAIL_FROM_NAME || 'BackComTrader');
-  v.ADMIN_EMAILS = await ask('ADMIN_EMAILS (comma-separated; get consult leads and can use /api/admin/notify)', current.ADMIN_EMAILS || v.SMTP_USER || '');
+  v.ADMIN_EMAILS = await ask('ADMIN_EMAILS (comma-separated consult notification recipients)', current.ADMIN_EMAILS || v.SMTP_USER || '');
+  v.ROOT_ADMIN_EMAIL = await ask('ROOT_ADMIN_EMAIL (the single admin sign-in e-mail)', current.ROOT_ADMIN_EMAIL || v.ADMIN_EMAILS.split(/[,\s]+/)[0] || v.SMTP_USER || '');
   v.DB_PATH = await ask('DB_PATH', current.DB_PATH || (isSystem ? '/var/lib/backcomtrader/app.db' : 'server/data/app.db'));
 
   if (!current.SESSION_SECRET || current.SESSION_SECRET.length < 32 || flag('--rotate-secret')) {
@@ -176,7 +177,7 @@ async function main() {
   }
 
   const order = ['PORT', 'APP_ORIGIN', 'SESSION_SECRET', 'GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET', 'GOOGLE_REDIRECT_URI',
-    'SMTP_HOST', 'SMTP_PORT', 'SMTP_USER', 'SMTP_APP_PASSWORD', 'MAIL_FROM_NAME', 'DB_PATH', 'ADMIN_EMAILS'];
+    'SMTP_HOST', 'SMTP_PORT', 'SMTP_USER', 'SMTP_APP_PASSWORD', 'MAIL_FROM_NAME', 'DB_PATH', 'ADMIN_EMAILS', 'ROOT_ADMIN_EMAIL'];
   const extra = Object.keys(v).filter((k) => !order.includes(k));
   const body = [
     '# BackComTrader API configuration. Written by `node server/setup.mjs` on ' + new Date().toISOString() + '.',

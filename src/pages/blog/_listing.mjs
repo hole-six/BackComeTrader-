@@ -242,6 +242,7 @@ export function renderIndex(blog, page = 1, extraTopics = []) {
   const href = (n) => (n === 1 ? `/${lang}/blog` : `/${lang}/blog?pg=${n}`);
   const body = `<main id="main" tabindex="-1" class="bcb-mainwrap bcb-v3">${head}<div class="bcb-wrap bcb-wrap--index" data-blog-list="index">
 ${chips(blog, { extraTopics })}
+<!--BCT-EDITORIAL-CATALOG-->
 <div data-feat>${feat ? `${kicker(1, K[lang].feat)}${feat}` : ''}</div>
 <div class="bcb-layout">${mainList(blog, title, (t.pageTpl || '').replace('{n}', page).replace('{t}', total), list, pager(page, total, href))}${sidebar(blog, 'blog_archive_ad')}</div>
 ${topicsSection(blog, extraTopics)}

@@ -34,6 +34,7 @@ import { TelegramBot } from './lib/telegram-bot.mjs';
 import { registerTelegramRoutes } from './routes/telegram.mjs';
 import { registerBotEaRoutes } from './routes/bot-ea.mjs';
 import { registerPartnerTrainingRoutes } from './routes/partner-training.mjs';
+import { registerEditorialRoutes } from './routes/editorial.mjs';
 import { registerIndicatorRoutes } from './routes/indicators.mjs';
 import { registerAnnouncementRoutes } from './routes/announcements.mjs';
 import { registerPwaPushRoutes } from './routes/pwa-push.mjs';
@@ -96,7 +97,7 @@ export function createApp({ config, mailTransport = null, now = Date.now, fetchI
   };
   const limiter = new RateLimiter({ now });
   const sessions = new Sessions({ db, key: keys.session, accessKey: keys.access, secure: config.secureCookies, now, accessTtlMs: config.accessTtlMs, log });
-  const roles = new Roles({ adminEmails: config.adminEmails, rootEmail: config.rootAdminEmail, walletReviewers: config.walletReviewers || [] });
+  const roles = new Roles({ adminEmails: config.adminEmails, rootEmail: config.rootAdminEmail });
   const users = new Users({ db, tokenKey: keys.token, adminEmails: config.adminEmails, roles, now });
   users.sessions = sessions;
   const mailer = new Mailer({ db, config, transport: mailTransport, now, log, ...(mailRetryDelays ? { retryDelays: mailRetryDelays } : {}) });
@@ -229,6 +230,7 @@ export function createApp({ config, mailTransport = null, now = Date.now, fetchI
   registerTelegramRoutes(route, app);
   registerBotEaRoutes(route, app); // Bot EA for partners (app.botEa)
   registerPartnerTrainingRoutes(route, app);
+  registerEditorialRoutes(route, app);
   registerIndicatorRoutes(route, app); // indicator library (Chỉ báo): /api/public|user|admin/indicators, signed downloads
   registerAnnouncementRoutes(route, app); // admin announcement banner (GET /api/public/announcement)
   registerEmailRoutes(route, app); // e-mail automations, campaigns, pacing, one-click unsubscribe (/api/admin/email/*, /api/mail/*)

@@ -22,12 +22,12 @@ export function requireVerified(ctx) {
 
 /**
  * Admin guard: 401 without a session, 403 without the permission.
- * With ADMIN_REQUIRE_2FA=true every staff/editor/admin must have TOTP enabled (403 two_factor_setup_required).
+ * With ADMIN_REQUIRE_2FA=true the configured admin must have TOTP enabled.
  */
 export function requireAdmin(app, ctx, perm) {
   const u = requireUser(ctx);
   if (!app.roles.can(u, 'admin.access') || !app.roles.can(u, perm)) {
-    throw new HttpError(403, perm.startsWith('root') || ['wallets.adjust', 'affiliate.import', 'payouts.approve', 'users.root', 'users.roles'].includes(perm)
+    throw new HttpError(403, perm.startsWith('root') || ['wallets.adjust', 'affiliate.import', 'payouts.approve', 'users.root'].includes(perm)
       ? 'root_admin_only' : 'forbidden');
   }
   if (app.config.adminRequire2fa && !u.two_factor_enabled) throw new HttpError(403, 'two_factor_setup_required');

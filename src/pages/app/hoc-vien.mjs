@@ -67,6 +67,7 @@ function home(lang, courses) {
   return `<div class="ap-page hv" data-hv="home">
 <header class="hv-head"><p class="hv-eyebrow">${icon('academy')}${esc(s.title)}</p><h1 class="hv-h1">${esc(s.h1)}</h1><p class="hv-sub">${esc(s.sub)}</p></header>
 ${note(s)}
+<!--BCT-EDITORIAL-CATALOG-->
 <div class="hv-courses">${cards}</div>
 ${dataBlob(courses, lang)}
 </div>`;

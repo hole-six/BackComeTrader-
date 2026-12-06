@@ -78,11 +78,11 @@ async function userDetail(u0, table) {
   const d = openDialog({ title: L('User details', 'User details'), desc: esc(u0.email), size: 'lg', body: loading(5), footer: `<button type="button" class="ad-btn-2" data-email-ch>${icon('mail')}${L('Đổi Email', 'Change e-mail')}</button><span style="flex:1"></span><button type="button" class="ad-btn-2" data-close>${L('Cancel', 'Cancel')}</button><button type="button" class="ad-btn" data-edit>${icon('pencil')}${L('Edit User', 'Edit user')}</button>` });
   const [r, at] = await Promise.all([api.get(`/api/admin/users/${u0.id}`), api.get(`/api/admin/users/${u0.id}/attribution`)]);
   if (!r.ok) { d.body.innerHTML = errorBox(errText(r, L), false); return; }
-  const u = r.data; let tab = 'personal'; let editing = false;
+  const u = r.data; let tab = 'services'; let editing = false;
   const F = {
     personal: [{ name: 'first_name', label: 'First Name', maxLen: 100 }, { name: 'last_name', label: 'Last Name', maxLen: 100 }, { name: 'gender', label: 'Gender', type: 'select', options: [['', '—'], ['male', 'Male'], ['female', 'Female'], ['other', 'Other']] }, { name: 'birth', label: 'Birth Date', type: 'date' }, { name: 'country', label: 'Country', maxLen: 10, hint: 'ISO code, e.g. VN' }],
     contact: [{ name: 'email', label: 'Email', readonly: true }, { name: 'phone', label: 'Phone', maxLen: 20 }, { name: 'telegram_id', label: 'Telegram ID' }, { name: 'telegram_username', label: 'Telegram Username' }, { name: 'email_notifications', label: 'Email Notifications', type: 'select', options: [['true', 'Enabled'], ['false', 'Disabled']] }, { name: 'zalo', label: 'Zalo', maxLen: 20, pattern: [/^\+?\d{8,15}$/, L('Zalo phải là số điện thoại', 'Zalo must be a phone number')] }, { name: 'facebook', label: 'Facebook', type: 'url', maxLen: 500 }, { name: 'address', label: 'Address', maxLen: 500, span: 2 }],
-    account: [{ name: 'id', label: 'User ID', readonly: true }, { name: 'referral_code', label: 'Referral Code', readonly: true }, { name: 'referred_by', label: 'Referred By', readonly: true }, { name: 'tier', label: 'Tier', type: 'select', options: [['basic', 'Basic'], ['vip1', 'VIP1'], ['vip2', 'VIP2'], ['vip3', 'VIP3']] }, { name: 'status', label: 'Status', type: 'select', options: [['active', 'Active'], ['inactive', 'Inactive'], ['suspended', 'Suspended']] }, { name: 'role', label: 'Role', type: 'select', options: [['user', 'User'], ['admin', 'Admin'], ['editor', 'Editor']], hint: L('Đổi vai trò: chỉ root admin', 'Changing the role: root admin only') }, { name: 'email_verified_at', label: 'Email Verified', readonly: true }],
+    account: [{ name: 'id', label: 'User ID', readonly: true }, { name: 'referral_code', label: 'Referral Code', readonly: true }, { name: 'referred_by', label: 'Referred By', readonly: true }, { name: 'tier', label: 'Tier', type: 'select', options: [['basic', 'Basic'], ['vip1', 'VIP1'], ['vip2', 'VIP2'], ['vip3', 'VIP3']] }, { name: 'status', label: 'Status', type: 'select', options: [['active', 'Active'], ['inactive', 'Inactive'], ['suspended', 'Suspended']] }, { name: 'role', label: L('Vai trò', 'Role'), readonly: true }, { name: 'email_verified_at', label: 'Email Verified', readonly: true }],
   };
   const view = {
     trading: [['Trading Volume', '$' + fmt.num(u.trading_volume)], ['Exchanges Count', u.exchanges_count], ['Approved Exchanges', u.approved_exchanges_count], ['Total BackComTrader Cashback', fmt.usdt(cents(u, 'total_backcom_cashback_amount'))], ['Total Exchange Cashback', fmt.usdt(cents(u, 'total_exchange_cashback_amount'))]],
@@ -90,19 +90,36 @@ async function userDetail(u0, table) {
   };
   const vals = { ...u, email_notifications: String(!!u.email_notifications), email_verified_at: u.email_verified_at ? dateTime(u.email_verified_at) : 'No' };
   const attr = at.ok ? at.data : null;
+  const detail = u.service;
+  const allowed = (active) => active ? L('Đã mở', 'Available') : L('Chưa đủ điều kiện', 'Requires approval');
+  const services = detail ? `<div class="ad-stack g3">
+<dl class="ad-kv"><dt>${L('Signal, EA & tài nguyên', 'Signals, EA & resources')}</dt><dd>${allowed(detail.resources)}</dd>
+<dt>${L('Đào tạo đối tác', 'Partner training')}</dt><dd>${allowed(detail.training)}</dd>
+<dt>${L('Yêu cầu IB', 'IB request')}</dt><dd>${detail.ib_status ? badge(detail.ib_status) : L('Chưa gửi', 'None submitted')}</dd>
+<dt>${L('Số dư ví', 'Wallet balance')}</dt><dd>${fmt.usdt(cents(u.wallet || {}, 'balance'))}</dd></dl>
+<h3>${L('Tài khoản sàn', 'Broker accounts')}</h3>
+${detail.accounts.length ? `<ul>${detail.accounts.map((account) => `<li>${esc(account.name)} · ${esc(account.account)} · ${badge(account.status)} · ${fmt.usdt(account.rebate_earned_cents)}</li>`).join('')}</ul>` : `<p class="ad-muted">${L('Khách chưa liên kết tài khoản sàn.', 'The customer has no linked broker account.')}</p>`}
+<h3>${L('Hỗ trợ gần đây', 'Recent support')}</h3>
+${detail.tickets.length ? `<ul>${detail.tickets.map((ticket) => `<li><a class="ad-link" data-customer-nav href="${adminHref(`/admin/tickets/${ticket.id}`)}">${esc(ticket.subject)}</a> · ${badge(ticket.status)}</li>`).join('')}</ul>` : `<p class="ad-muted">${L('Chưa có yêu cầu hỗ trợ.', 'There are no support tickets.')}</p>`}</div>`
+    : `<p class="ad-muted">${L('Chưa có dữ liệu dịch vụ.', 'Service data is unavailable.')}</p>`;
   const sys = attr && !attr.unknown ? `<div class="ad-note">${icon('info')}<div><p><b>Signup Source</b> — ${L(`Đăng ký bằng ${esc(attr.method)} · vào trang ${esc(attr.landing || '—')}`, `Signed up with ${esc(attr.method)} · landed on ${esc(attr.landing || '—')}`)}</p><p class="ad-xs ad-muted">${L('Lần đầu', 'First touch')}: ${esc(attr.first ? attr.first.source + ' · ' + dateTime(attr.first.at) : '—')} · ${L('Lần cuối', 'Last touch')}: ${esc(attr.last ? attr.last.source + ' · ' + dateTime(attr.last.at) : '—')}</p></div></div>` : `<div class="ad-note">${icon('info')}<p><b>Signup Source</b> — ${L('Không rõ (vào thẳng App hoặc đăng ký trước 27/10/2026)', 'Unknown (came straight to the app or signed up before 27/10/2026)')}</p></div>`;
   const paint = () => {
-    const tabs = [['personal', 'Personal'], ['contact', 'Contact'], ['account', 'Account'], ['trading', 'Trading'], ['activity', 'Activity'], ['system', 'System']];
+    const tabs = [['services', L('Dịch vụ', 'Services')], ['personal', L('Cá nhân', 'Personal')], ['contact', L('Liên hệ', 'Contact')], ['account', L('Tài khoản', 'Account')], ['trading', L('Giao dịch', 'Trading')], ['activity', L('Hoạt động', 'Activity')], ['system', L('Hệ thống', 'System')]];
     let body;
     if (F[tab]) body = editing ? `<form class="ad-fgrid" novalidate>${fieldsHtml(F[tab], vals)}</form>` : `<dl class="ad-kv">${F[tab].map((f) => `<dt>${esc(f.label)}</dt><dd>${esc(f.type === 'select' ? ((f.options.find((o) => String(o[0]) === String(vals[f.name])) || [])[1] || vals[f.name] || '—') : vals[f.name] || '—')}</dd>`).join('')}</dl>`;
     else if (view[tab]) body = `<dl class="ad-kv">${view[tab].map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
+    else if (tab === 'services') body = services;
     else body = `<div class="ad-stack g3">${sys}<dl class="ad-kv"><dt>UID</dt><dd class="ad-mono">${esc(u.uid)}</dd><dt>Signup method</dt><dd>${esc(u.signup ? u.signup.method : '—')}</dd><dt>Ban</dt><dd>${u.ban ? `<span class="t-err">${esc(u.ban.reason)}</span> · ${dateTime(u.ban.at)}` : '—'}</dd></dl></div>`;
     d.body.innerHTML = `<div class="ad-row nw" style="gap:.875rem;margin-bottom:1rem"><span class="ad-av lg">${esc(initial(u))}</span><div><p class="ad-b" style="font-size:1rem">${esc(userName(u))}</p><p class="ad-xs ad-muted">${esc(u.email)} · ${badge(u.status, USTATUS[u.status])}</p></div></div>${tabsHtml(tabs, tab, 'data-utab', 'ad-utabs')}<div style="padding-top:1.25rem">${body}</div>`;
     const f = $('form', d.body); if (f) wireFields(f);
     const eb = $('[data-edit]', d.el); eb.innerHTML = editing ? L('Save Changes', 'Save changes') : `${icon('pencil')}${L('Edit User', 'Edit user')}`;
     d.el.querySelector('.ad-dlg-t').textContent = editing ? L('Edit User', 'Edit user') : L('User details', 'User details');
   };
-  d.body.addEventListener('click', (e) => { const t = e.target.closest('[data-utab]'); if (t) { if (editing) collect(); tab = t.dataset.utab; paint(); } });
+  d.body.addEventListener('click', (e) => {
+    if (e.target.closest('[data-customer-nav]')) d.close();
+    const t = e.target.closest('[data-utab]');
+    if (t) { if (editing && !collect()) return; tab = t.dataset.utab; paint(); }
+  });
   const pending = {};
   const collect = () => { const f = $('form', d.body); if (!f || !F[tab]) return true; const { values, ok } = readFields(f, F[tab].filter((x) => !x.readonly)); if (!ok) return false; Object.assign(pending, values); Object.assign(vals, values); return true; };
   $('[data-edit]', d.el).addEventListener('click', async (e) => {
@@ -279,7 +296,7 @@ const exApi = (x) => {
   return main + (c.matched_by === 'auto_detect' ? ' ' + badge('api', L('Đã xác minh qua API', 'Verified via API'), 'info') : '') + (c.accounts && c.accounts.length ? ` <span class="ad-xs ad-dim">TK ${c.accounts.slice(0, 3).map(esc).join(', ')}</span>` : '');
 };
 export async function forexExchanges(ctx) {
-  const { el } = ctx; const adv = { status: '', exchange_id: '', created_from: '', created_to: '' };
+  const { el } = ctx; const adv = { status: ctx.query.get('status') || '', exchange_id: '', created_from: '', created_to: '' };
   el.innerHTML = `${pageHeader({ title: 'Forex User Exchanges', desc: L('Manage forex exchange connections', 'Manage forex exchange connections'), actions: `<button type="button" class="ad-btn is-sm" data-bulk-sync>${icon('refresh')}Bulk Sync</button>` })}<div data-table></div>`;
   const exs = await exOptions('forex');
   const table = new DataTable($('[data-table]', el), {

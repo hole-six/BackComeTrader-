@@ -1,0 +1,37 @@
+.bct-editorial {
+  width: min(100%, 54rem);
+  margin-inline: auto;
+  padding: clamp(1.25rem, 5vw, 4rem) clamp(1rem, 4vw, 2rem);
+}
+.bct-editorial-list { margin-block: 1.5rem 2.25rem; }
+.bct-editorial-list h2 { margin: 0 0 .85rem; font-size: clamp(1.15rem, 2vw, 1.45rem); }
+.bct-editorial-list ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .75rem;
+  padding: 0;
+  list-style: none;
+}
+.bct-editorial-list li { min-width: 0; }
+.bct-editorial-list a {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+  height: 100%;
+  padding: .95rem 1rem;
+  border: 1px solid currentColor;
+  border-color: color-mix(in srgb, currentColor 18%, transparent);
+  border-radius: .875rem;
+  color: inherit;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.bct-editorial-list a:hover, .bct-editorial-list a:focus-visible { border-color: #d9a924; }
+.bct-editorial-list small, .bct-editorial-byline { color: inherit; opacity: .78; }
+.bct-editorial article { overflow-wrap: anywhere; font-size: 1rem; line-height: 1.8; }
+.bct-editorial article h1 { margin: .6rem 0; font-size: clamp(1.65rem, 5vw, 3rem); line-height: 1.2; }
+.bct-editorial article h2 { margin-top: 1.8em; font-size: 1.35em; }
+.bct-editorial article h3 { margin-top: 1.4em; }
+.bct-editorial article p { margin-block: .9em; }
+.bct-editorial-back, .bct-editorial-source { text-decoration: underline; text-underline-offset: .2em; }
+.bct-editorial-intro { font-size: 1.125rem; }

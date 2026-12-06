@@ -65,50 +65,36 @@ describe('rebate platform', () => {
     assert.equal((await alice.get('/api/exchanges?paginate=false')).body.data.length, 19);
   });
 
-  test('roles: 401 signed out, 403 for users, root-only money ops, staff and editor scopes', async () => {
+  test('only the configured admin can use the admin API, including with older stored roles', async () => {
     assert.equal((await t.client().get('/api/admin/users')).status, 401);
     assert.equal((await alice.get('/api/admin/users')).status, 403);
+    assert.equal((await boss.get('/api/admin/me')).status, 403);
     const me = (await root.get('/api/admin/me')).body.data;
     assert.equal(me.root, true);
     assert.ok(me.permissions.includes('wallets.adjust'));
-    assert.equal((await boss.get('/api/admin/me')).body.data.root, false);
     const users = (await root.get('/api/admin/users?per_page=50')).body.data.users;
     ids.alice = users.find((u) => u.email === 'alice@example.com').id;
     ids.bob = users.find((u) => u.email === 'bob@example.com').id;
     ids.staff = users.find((u) => u.email === 'staff@example.com').id;
     ids.editor = users.find((u) => u.email === 'editor@example.com').id;
-    // only the root may grant roles
-    assert.equal((await boss.req('PUT', `/api/admin/users/${ids.staff}`, { json: { role: 'staff' } })).status, 403);
-    assert.equal((await root.req('PUT', `/api/admin/users/${ids.staff}`, { json: { role: 'staff' } })).status, 200);
-    assert.equal((await root.req('PUT', `/api/admin/users/${ids.editor}`, { json: { role: 'editor' } })).status, 200);
-    const staff = await login(t, 'staff@example.com');
-    const editor = await login(t, 'editor@example.com');
-    assert.equal((await staff.get('/api/admin/user-exchanges')).status, 200);
-    assert.equal((await staff.get('/api/admin/settings')).status, 403);
-    assert.equal((await staff.req('PATCH', '/api/admin/transactions/1/status', { json: { status: 'rejected' } })).status, 403);
-    assert.equal((await editor.get('/api/admin/users')).status, 403);
-    assert.equal((await editor.get('/api/admin/categories')).status, 200);
-    // non-root admin cannot move money
-    const w = (await boss.get(`/api/admin/wallets/user/${ids.alice}`)).body.data;
-    const r = await boss.post(`/api/admin/wallets/${w.id}/adjust-code`, { direction: 'credit', amount: '5', note: 'x' });
-    assert.equal(r.status, 403);
-    assert.equal(r.body.message, 'root_admin_only');
-    // CSRF: no Origin -> 403
+    t.app.db.prepare("UPDATE users SET role = 'staff' WHERE id = ?").run(ids.staff);
+    t.app.db.prepare("UPDATE users SET role = 'editor' WHERE id = ?").run(ids.editor);
+    ids.staffClient = await login(t, 'staff@example.com');
+    ids.editorClient = await login(t, 'editor@example.com');
+    assert.equal((await ids.staffClient.get('/api/admin/user-exchanges')).status, 403);
+    assert.equal((await ids.editorClient.get('/api/admin/categories')).status, 403);
+    assert.equal((await root.req('PUT', `/api/admin/users/${ids.staff}`, { json: { role: 'admin' } })).status, 403);
     assert.equal((await root.req('PUT', `/api/admin/users/${ids.staff}`, { json: { tier: 'vip1' }, origin: false })).status, 403);
-    ids.staffClient = staff;
-    ids.editorClient = editor;
   });
 
-  test('editor writes drafts but cannot publish', async () => {
+  test('the configured admin can write drafts and publish', async () => {
     const cat = await root.post('/api/admin/categories', { name: 'Tin tức' });
     assert.equal(cat.status, 201);
-    const draft = await ids.editorClient.post('/api/admin/posts', { title: 'Draft one', content: '<p>Hello</p>', category_id: cat.body.data.id });
+    const draft = await root.post('/api/admin/posts', { title: 'Draft one', content: '<p>Hello</p>', category_id: cat.body.data.id });
     assert.equal(draft.status, 201);
-    const pub = await ids.editorClient.post('/api/admin/posts', { title: 'Pub', content: '<p>x</p>', category_id: cat.body.data.id, is_published: true });
-    assert.equal(pub.status, 422);
-    assert.deepEqual(pub.body.errors.is_published, ['editor_cannot_publish']);
-    const ok2 = await root.req('PUT', `/api/admin/posts/${draft.body.data.id}`, { json: { is_published: true } });
-    assert.equal(ok2.body.data.is_published, true);
+    assert.equal((await t.client().get('/api/posts/draft-one')).status, 404);
+    const published = await root.req('PUT', `/api/admin/posts/${draft.body.data.id}`, { json: { is_published: true } });
+    assert.equal(published.body.data.is_published, true);
     assert.equal((await t.client().get('/api/posts/draft-one')).body.data.title, 'Draft one');
   });
 
@@ -123,7 +109,7 @@ describe('rebate platform', () => {
     assert.equal(q.body.data.user_exchanges.length, 1);
     assert.equal((await root.req('PATCH', `/api/admin/user-exchanges/${ids.link}/status`, { json: { status: 'rejected' } })).status, 422);
     const n0 = (await t.mails()).length;
-    const rej = await ids.staffClient.req('PATCH', `/api/admin/user-exchanges/${ids.link}/status`, { json: { status: 'rejected', reject_reason: 'UID not under our code' } });
+    const rej = await root.req('PATCH', `/api/admin/user-exchanges/${ids.link}/status`, { json: { status: 'rejected', reject_reason: 'UID not under our code' } });
     assert.equal(rej.status, 200);
     const mail = (await t.mails()).slice(n0).find((m) => m.to === 'alice@example.com');
     assert.match(mail.subject, /Từ chối/);
@@ -144,7 +130,7 @@ describe('rebate platform', () => {
 
   const CSV = 'Client UID,Commission (USDT),Trading volume\n1001,30,250000\n2002,15.50,2000000\n9999,4,100\n';
   test('affiliate import: preview -> root code -> import credits wallets with the site rules', async () => {
-    const pv = await send(boss, 'POST', '/api/admin/affiliate/preview-excel', multipart({ exchange_id: okxId, import_time_from: '2026-11-23', import_time_to: '2026-11-29' }, { name: 'okx.csv', data: CSV }));
+    const pv = await send(root, 'POST', '/api/admin/affiliate/preview-excel', multipart({ exchange_id: okxId, import_time_from: '2026-11-23', import_time_to: '2026-11-29' }, { name: 'okx.csv', data: CSV }));
     assert.equal(pv.status, 200, JSON.stringify(pv.body));
     const p = pv.body.data;
     assert.equal(p.totals.rows, 3);
@@ -215,7 +201,7 @@ describe('rebate platform', () => {
     assert.equal((await alice.post('/api/user/transactions', { type: 'withdraw', amount: '10', whitelist_address_id: wlId })).body.message, 'pending_limit');
     // admin rejects -> refund + e-mail
     const n0 = (await t.mails()).length;
-    const rej = await boss.req('PATCH', `/api/admin/transactions/${ids.wd1}/status`, { json: { status: 'rejected', note: 'Wrong network' } });
+    const rej = await root.req('PATCH', `/api/admin/transactions/${ids.wd1}/status`, { json: { status: 'rejected', note: 'Wrong network' } });
     assert.equal(rej.status, 200);
     assert.equal(rej.body.data.status, 'rejected');
     const m = (await t.mails()).slice(n0).find((x) => x.to === 'alice@example.com');
@@ -223,17 +209,17 @@ describe('rebate platform', () => {
     assert.match(m.text, /Wrong network/);
     w = (await alice.get('/api/user/wallet')).body.data;
     assert.deepEqual([w.balance, w.pending_withdraw], ['30.00', '0.00']);
-    assert.equal((await boss.req('PATCH', `/api/admin/transactions/${ids.wd1}/status`, { json: { status: 'approved', onchain_transaction_id: 'abc' } })).status, 409, 'rejected is final');
+    assert.equal((await root.req('PATCH', `/api/admin/transactions/${ids.wd1}/status`, { json: { status: 'approved', onchain_transaction_id: 'abc' } })).status, 409, 'rejected is final');
     // new request, approve needs the on-chain id
     await alice.post('/api/user/transactions', { type: 'withdraw', amount: '25', whitelist_address_id: wlId });
     const v2 = await alice.post('/api/user/withdraw/verify-otp', { otp: await lastCode(t, 'alice@example.com') });
     ids.wd2 = v2.body.data.id;
-    assert.equal((await boss.req('PATCH', `/api/admin/transactions/${ids.wd2}/status`, { json: { status: 'approved' } })).status, 422);
-    assert.equal((await boss.req('PATCH', `/api/admin/transactions/${ids.wd2}/status`, { json: { status: 'completed' } })).status, 409, 'pending -> completed skips approval');
-    const ap = await boss.req('PATCH', `/api/admin/transactions/${ids.wd2}/status`, { json: { status: 'approved', onchain_transaction_id: '0xfeed' } });
+    assert.equal((await root.req('PATCH', `/api/admin/transactions/${ids.wd2}/status`, { json: { status: 'approved' } })).status, 422);
+    assert.equal((await root.req('PATCH', `/api/admin/transactions/${ids.wd2}/status`, { json: { status: 'completed' } })).status, 409, 'pending -> completed skips approval');
+    const ap = await root.req('PATCH', `/api/admin/transactions/${ids.wd2}/status`, { json: { status: 'approved', onchain_transaction_id: '0xfeed' } });
     assert.equal(ap.body.data.status, 'approved');
     assert.equal(ap.body.data.onchain_transaction_id, '0xfeed');
-    const done = await boss.req('PATCH', `/api/admin/transactions/${ids.wd2}/status`, { json: { status: 'completed' } });
+    const done = await root.req('PATCH', `/api/admin/transactions/${ids.wd2}/status`, { json: { status: 'completed' } });
     assert.equal(done.body.data.status, 'completed');
     w = (await alice.get('/api/user/wallet')).body.data;
     assert.deepEqual([w.balance, w.pending_withdraw], ['5.00', '0.00']);
@@ -253,11 +239,11 @@ describe('rebate platform', () => {
     assert.equal(r.status, 200, JSON.stringify(r.body));
     const v = await bob.post('/api/user/withdraw/verify-otp', { otp: await lastCode(t, 'bob@example.com') });
     const id = v.body.data.id;
-    const blocked = await boss.req('PATCH', `/api/admin/transactions/${id}/status`, { json: { status: 'approved', onchain_transaction_id: 'internal-1' } });
+    const blocked = await root.req('PATCH', `/api/admin/transactions/${id}/status`, { json: { status: 'approved', onchain_transaction_id: 'internal-1' } });
     assert.equal(blocked.status, 409);
     assert.equal(blocked.body.message, 'audit_required');
-    await boss.get(`/api/admin/payout-audit/${id}?mark=1`);
-    assert.equal((await boss.req('PATCH', `/api/admin/transactions/${id}/status`, { json: { status: 'approved', onchain_transaction_id: 'internal-1' } })).status, 200);
+    await root.get(`/api/admin/payout-audit/${id}?mark=1`);
+    assert.equal((await root.req('PATCH', `/api/admin/transactions/${id}/status`, { json: { status: 'approved', onchain_transaction_id: 'internal-1' } })).status, 200);
     assert.equal((await bob.post('/api/user/transactions', { type: 'withdraw', amount: '10', detail: JSON.stringify({ network: 'okx_internal_transfer', address: '7777' }) })).body.message, 'uid_not_connected');
   });
 
@@ -421,25 +407,21 @@ describe('rebate platform', () => {
 
   test('consult inbox, tickets, broadcast, integrations status', async () => {
     await t.client().post('/api/consult', { name: 'Lead One', email: 'lead@example.com', phone: '0901234567', fillMs: 5000 });
-    const list = (await ids.staffClient.get('/api/admin/consult?status=new')).body;
-    if (list.success === false) { // staff session ended by the ban above: sign in again
-      ids.staffClient = await login(t, 'staff@example.com');
-    }
-    const inbox = (await ids.staffClient.get('/api/admin/consult?status=new')).body.data;
+    const inbox = (await root.get('/api/admin/consult?status=new')).body.data;
     assert.equal(inbox.counts.new, 1);
     const lead = inbox.items[0];
     assert.equal(lead.ip_hash10.length, 10);
-    const p = await ids.staffClient.req('PATCH', `/api/admin/consult/${lead.id}`, { json: { status: 'contacted', note: 'Called' } });
+    const p = await root.req('PATCH', `/api/admin/consult/${lead.id}`, { json: { status: 'contacted', note: 'Called' } });
     assert.equal(p.body.data.status, 'contacted');
-    assert.equal(p.body.data.handled_by, 'staff@example.com');
+    assert.equal(p.body.data.handled_by, 'admin@example.com');
     const tk = await alice.post('/api/user/tickets', { subject: 'Where is my rebate?', category: 'rebate', content: 'Hello' });
     assert.equal(tk.status, 201);
-    const rep = await ids.staffClient.post(`/api/admin/tickets/${tk.body.data.id}/contents`, { content: 'Credited on Monday.' });
+    const rep = await root.post(`/api/admin/tickets/${tk.body.data.id}/contents`, { content: 'Credited on Monday.' });
     assert.equal(rep.body.data.status, 'pending');
     assert.equal((await alice.get('/api/user/tickets')).body.data.unread, 1);
     const dry = await root.post('/api/admin/broadcast', { subject: 'Maintenance', body: 'Back soon', audience: 'all', dry_run: true });
     assert.ok(dry.body.data.recipients >= 3);
-    assert.equal((await ids.staffClient.post('/api/admin/broadcast', { subject: 'x', body: 'y' })).status, 403);
+    assert.equal((await boss.post('/api/admin/broadcast', { subject: 'x', body: 'y' })).status, 403);
     const sent = await root.post('/api/admin/broadcast', { subject: 'Maintenance', body: 'Back soon', audience: 'has_balance', in_app: true });
     assert.equal(sent.status, 202);
     const integ = (await root.get('/api/admin/integrations')).body.data;

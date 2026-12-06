@@ -93,6 +93,8 @@ export function registerAdminCoreRoutes(route, app) {
         crypto_batches: { count: cb.count, total: num(cb.total), exchanges: cbEx, href: '/admin/crypto-payouts' },
         crypto_connections: { count: ue.count, oldest_at: iso(ue.oldest), href: '/admin/user-exchanges?status=pending' },
         forex_connections: { count: fx.count, oldest_at: iso(fx.oldest), href: '/admin/user-forex-exchanges?status=pending' },
+        ib_requests: { count: app.botEa.pendingCount(), href: '/admin/bot-ea' },
+        tickets: { count: P("SELECT COUNT(*) AS n FROM tickets WHERE status = 'open'").get().n, href: '/admin/inbox?tab=tickets' },
         failed_jobs_24h: P('SELECT COUNT(*) AS n FROM job_runs WHERE ok = 0 AND started_at > ?').get(t - DAY).n,
       },
       today: {
@@ -187,7 +189,14 @@ export function registerAdminCoreRoutes(route, app) {
     requireAdmin(app, ctx, 'users.read');
     const u = getUser(ctx);
     const w = app.ledger.wallet(u.id);
+    const access = app.botEa.eligibility(u.id);
+    const accounts = P(`SELECT f.id, e.slug AS broker, e.name, COALESCE(NULLIF(f.account_number,''),f.uid) AS account, f.status,
+      f.rebate_earned_cents, f.trading_lots FROM user_forex_exchanges f JOIN exchanges e ON e.id = f.exchange_id
+      WHERE f.user_id = ? ORDER BY f.updated_at DESC, f.id DESC`).all(u.id).filter((row) => app.venues.has(row.broker));
+    const tickets = P('SELECT id, subject, status FROM tickets WHERE user_id = ? ORDER BY updated_at DESC, id DESC LIMIT 5').all(u.id);
     ok(ctx.res, { ...adminUser(u), wallet: { id: w.id, balance: fmt(w.balance_cents), hold: fmt(w.hold_cents) }, points: app.rewards.points(u.id),
+      service: { accounts, tickets, ib_status: access.ib?.status ?? null,
+        resources: u.status === 'active' && app.botEa.resourceAccess(u), training: u.status === 'active' && app.botEa.trainingAccess(u) },
       referrals_count: P('SELECT COUNT(*) AS n FROM users WHERE referred_by = ?').get(u.id).n });
   });
 
@@ -209,11 +218,9 @@ export function registerAdminCoreRoutes(route, app) {
     if ('status' in b) { if (!['active', 'inactive', 'suspended'].includes(b.status)) e.status = ['invalid']; else f.status = b.status; }
     if ('email_notifications' in b) f.email_notifications = bool(b.email_notifications) ? 1 : 0;
     if ('role' in b && b.role !== u.role) {
-      if (!['user', 'staff', 'editor', 'admin'].includes(b.role)) e.role = ['invalid'];
-      else if (!roles.can(me, 'users.roles')) throw new HttpError(403, 'root_admin_only');
-      else if (u.id === me.id) e.role = ['cannot_change_own_role'];
-      else f.role = b.role;
+      throw new HttpError(403, 'role_managed_by_configuration');
     }
+    if (u.id === me.id && f.status && f.status !== 'active') throw new HttpError(422, 'cannot_suspend_self');
     assertValid(e);
     if (f.first_name !== undefined || f.last_name !== undefined) f.name = [f.first_name ?? u.first_name, f.last_name ?? u.last_name].filter(Boolean).join(' ') || u.name;
     const keys = Object.keys(f);
@@ -222,7 +229,7 @@ export function registerAdminCoreRoutes(route, app) {
       if (f.status && f.status !== 'active') sessions.destroyAllForUser(u.id);
       const diff = {};
       for (const k of keys) if (u[k] !== f[k]) diff[k] = [u[k] ?? null, f[k]];
-      log(ctx, me, f.role ? 'user.role_change' : 'user.update', 'user', u.id, diff);
+      log(ctx, me, 'user.update', 'user', u.id, diff);
     }
     ok(ctx.res, adminUser(P(`${USER_ROW} WHERE u.id = ?`).get(u.id)), 'updated');
   });
@@ -248,6 +255,7 @@ export function registerAdminCoreRoutes(route, app) {
   route('POST', '/api/admin/users/:id/email', async (ctx) => {
     const me = requireAdmin(app, ctx, 'users.root');
     const u = getUser(ctx);
+    if (u.id === me.id) throw new HttpError(422, 'admin_email_managed_by_configuration');
     const b = await body(ctx);
     const email = str(b.email).toLowerCase();
     const reason = str(b.reason);

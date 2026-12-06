@@ -98,14 +98,13 @@ Read from `/etc/backcomtrader/api.env` (server) or `server/.env` (dev). Real env
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI` | see owner steps | Google sign-in |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_APP_PASSWORD`, `MAIL_FROM_NAME` | `smtp.gmail.com`, `465`, Gmail + app password | all e-mail, including OTP and root codes |
 | `DB_PATH` | `/var/lib/backcomtrader/app.db` | yes |
-| `ADMIN_EMAILS` | `owner@gmail.com,ops@gmail.com` | the bootstrap admins (verified addresses only) and consult lead mails |
+| `ADMIN_EMAILS` | `owner@gmail.com` | Consult notification recipients. The first entry is the admin fallback. |
 
 **Rebate platform (all optional):**
 
 | Variable | Default | Effect |
 |---|---|---|
-| `ROOT_ADMIN_EMAIL` | first `ADMIN_EMAILS` entry | The single root account: money moves, e-mail change, view-as, roles |
-| `WALLET_REVIEWERS` | empty (any admin) | Who may decide on-chain wallet reviews |
+| `ROOT_ADMIN_EMAIL` | first `ADMIN_EMAILS` entry | The single verified account allowed to manage Admin. |
 | `ADMIN_REQUIRE_2FA` | `false` | `true` makes TOTP mandatory for staff, editor and admin accounts |
 | `UPLOAD_DIR` | `<db dir>/uploads` | Where uploads (images, proofs, review videos) are stored |
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_BOT_USERNAME`, `TELEGRAM_WEBHOOK_SECRET`, `TELEGRAM_ADMIN_CHAT_ID` | empty | The Telegram bot (below): user linking, commands, notifications; admin alerts to one or more chat ids; checks for `is_check` events. Written by `server/telegram-setup.mjs`. `TELEGRAM_MODE=polling` for local dev. |
@@ -177,35 +176,11 @@ All of it is in `server/db/migrations/0002_core.sql`, following `docs/research/r
 
 ## Roles
 
-| Role | Scope |
-|---|---|
-| `user` | `/api/user/*` only |
-| `staff` | Support and operations |
-| `editor` | Content drafts |
-| `admin` | Everything except root actions |
-| root | Admin plus money, e-mail change, view-as and roles (`ROOT_ADMIN_EMAIL`, else the first `ADMIN_EMAILS` entry) |
-| wallet reviewer | `WALLET_REVIEWERS` |
+Admin access requires an active, verified account that matches `ROOT_ADMIN_EMAIL`. With that setting omitted, the API uses the first address in `ADMIN_EMAILS`, then the BackComTrader owner address if the list is empty. Stored legacy roles and the reserved `administrator` login carry customer permissions. The configured account manages wallets, integrations and publishing. Money operations continue to require the existing confirmation code.
 
-- The bootstrap admins are the verified addresses in `ADMIN_EMAILS`. The root grants `staff`, `editor` or `admin` to
-  others with `PUT /api/admin/users/{id} {role}`.
-- **Two hard-coded admin accounts** (owner decision 2026-12-02, `server/lib/roles.mjs`; the only exceptions in code):
-  - **Owner** `backcomtrader.vn@gmail.com` (`OWNER_EMAIL`): always admin + root once verified and active, whatever
-    `ADMIN_EMAILS` / `ROOT_ADMIN_EMAIL` say.
-  - **Local admin** (`LOCAL_ADMIN_USERNAME = 'administrator'`): signs in on `/app/login` with the username
-    `administrator` (typed in the e-mail field) and a password. It does not use Gmail: no e-mail, no verification, no
-    e-mailed codes. It is admin while active and never root, so root money actions stay with the owner.
-    - Storage: a normal `users` row under the reserved address `administrator@local.invalid` (RFC 2606 `.invalid`,
-      `LOCAL_ADMIN_EMAIL`), so no schema change is needed. `POST /api/auth/login` maps the username to it.
-    - The mailer drops every `*.invalid` recipient, broadcasts and `notify` skip it, and forgot-password and
-      verification resend ignore it. Registration rejects the username and any `.invalid` address. The root cannot
-      move an account onto the address, or move the local admin off it.
-    - Create it or reset its password on the VPS (the owner types the password twice, hidden; a reset signs out its
-      sessions; it prints only `ok: administrator account created|updated`):
-      `sudo /opt/node24/bin/node /var/www/backcomtrader/api/create-admin.mjs`.
-      It needs `sudo` because `/etc/backcomtrader/api.env` is root-only; it reads the file, then drops to the
-      database owner (`deploy`) before writing.
-- The full permission table is in `src/api/admin.md`. The server enforces every permission; the UI gate is cosmetic
-  (ADM-2).
+## Publishing
+
+**Admin → Blog, Học viện & Thư viện** creates and publishes additions in Vietnamese or English. Existing repository content continues to render from the static build. The editorial catalogue and reader routes use the current deployed static directory for the page shell and SQLite for additions. In development, set `EDITORIAL_STATIC_DIR` to the build output if it differs from `STATIC_DIR`. New Academy lessons use the same entitlement check as the Academy catalogue.
 
 ## Partner-API connectors (`server/integrations/`)
 
@@ -373,7 +348,7 @@ Afterwards:
   from the snippet, or re-run `deploy-api.sh` after it.
 - **Smoke test:**
   - `curl -s https://backcomtrader.vn/api/health` should show `"version":"2.0.0"`.
-  - Sign in with an `ADMIN_EMAILS` account, then open `/api/admin/me` and `/api/admin/integrations`.
+  - Sign in with the configured admin account, then open `/api/admin/me` and `/api/admin/integrations`.
   - `/api/admin/audit-log/verify` should show `ledger.ok` and `audit.ok` true.
 
 ## Owner steps (do these once; about 15 minutes)
@@ -444,7 +419,7 @@ asks for:
 - `PORT`: Enter for `4700`.
 - `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` from step 1. The secret input is masked.
 - `SMTP_USER` (the Gmail address) and `SMTP_APP_PASSWORD` from step 2. The input is masked and checked to be 16 letters.
-- `MAIL_FROM_NAME` (Enter for `BackComTrader`), `ADMIN_EMAILS` (who receives consult leads and may send notices) and
+- `MAIL_FROM_NAME` (Enter for `BackComTrader`), `ADMIN_EMAILS` (who receives consult leads) and
   `DB_PATH` (Enter).
 
 `SESSION_SECRET` is generated automatically. Running setup again keeps it, unless you pass `--rotate-secret`, which

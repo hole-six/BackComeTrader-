@@ -20,7 +20,7 @@ const NAV = navFor({ crypto: kindSupported('crypto') });
 const { icon } = await import(pathToFileURL(join(ROOT, 'assets/js/admin/icons.js')).href);
 
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const V = '20261203a'; // bumped: the previous tag was briefly served immutable (nginx ?v= rule, now ?h=)
+const V = '20261206-editorial';
 const href = (lang, p) => (lang === 'en' ? '/en' : '') + p;
 const placeholder = (p) => p.replace(/:(\w+)/g, '_');
 const L = (lang, vi, en) => (lang === 'en' ? en : vi);
@@ -44,7 +44,8 @@ function sidebar(lang, path) {
       const on = it.href === act;
       return `<li><a class="ad-nav-a${on ? ' is-active' : ''}" href="${href(lang, it.href)}" data-nav data-href="${it.href}"${on ? ' aria-current="page"' : ''}>${icon(it.icon)}<span>${esc(navLabel(it.name, lang))}</span>${it.added ? `<span class="ad-nav-new">${L(lang, 'Mới', 'New')}</span>` : ''}<span class="ad-nav-cnt" data-count="${it.href}" hidden></span></a></li>`;
     }).join('');
-    return `<div class="ad-nav-g" data-group="${g.id}"><button type="button" class="ad-nav-gh" data-nav-g="${g.id}" aria-expanded="true"><span>${esc(navLabel(g.title, lang))}</span>${icon('chevronDown')}</button><ul class="ad-nav-gl">${items}</ul></div>`;
+    const closed = g.collapsed && !g.items.some((it) => it.href === act || it.children?.some((c) => c.href === act));
+    return `<div class="ad-nav-g${closed ? ' is-closed' : ''}" data-group="${g.id}"><button type="button" class="ad-nav-gh" data-nav-g="${g.id}" aria-expanded="${!closed}"><span>${esc(navLabel(g.title, lang))}</span>${icon('chevronDown')}</button><ul class="ad-nav-gl">${items}</ul></div>`;
   }).join('');
   return `<aside class="ad-side" id="ad-side" aria-label="${L(lang, 'Điều hướng admin', 'Admin navigation')}">
 <div class="ad-side-top"><a class="ad-logo" href="${href(lang, isSitePath(path) ? '/admin' : '/admin')}" data-nav data-logo>${logoSvg('BackComTrader')}<span class="ad-sr">BackComTrader</span></a><span class="ad-logo-tag">Admin</span><button type="button" class="ad-side-x" data-drawer-close><span class="ad-sr">Close sidebar</span>${icon('x')}</button></div>

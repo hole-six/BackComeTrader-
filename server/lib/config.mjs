@@ -140,6 +140,7 @@ export function buildConfig(vars = {}) {
     dbPath: resolveDbPath(vars.DB_PATH),
     adminEmails: list(vars.ADMIN_EMAILS),
     staticDir: vars.STATIC_DIR || '',
+    editorialStaticDir: vars.EDITORIAL_STATIC_DIR || '',
     trustProxy: vars.TRUST_PROXY ? vars.TRUST_PROXY !== 'false' : true,
     // ---- rebate platform (all optional)
     rootAdminEmail: String(vars.ROOT_ADMIN_EMAIL || '').trim().toLowerCase(),

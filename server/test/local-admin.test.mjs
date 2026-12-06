@@ -1,5 +1,4 @@
-// The two hard-coded admin accounts (owner decision 2026-12-02): the owner Gmail (admin + root) and the local
-// "administrator" account (admin, never root, never mailed). See server/lib/roles.mjs.
+// The selected e-mail operates Admin; the reserved legacy login has no admin rights.
 import { test, describe, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { startApp } from './helpers.mjs';
@@ -10,11 +9,10 @@ const PW = 'Secret123';
 // A throwaway test fixture, generated per run: no real password lives in code.
 const LOCAL_PW = 'T' + Math.random().toString(36).slice(2) + '9x';
 
-describe('hard-coded admin accounts', () => {
+describe('single configured admin account', () => {
   let t, ownerId;
   before(async () => {
-    // Neither special account is in ADMIN_EMAILS / ROOT_ADMIN_EMAIL here.
-    t = await startApp({ google: false, env: { ADMIN_EMAILS: 'admin@example.com', ROOT_ADMIN_EMAIL: 'admin@example.com' } });
+    t = await startApp({ google: false, env: { ADMIN_EMAILS: 'admin@example.com', ROOT_ADMIN_EMAIL: OWNER_EMAIL } });
     const hash = await hashPassword(PW);
     ownerId = t.app.users.create({ email: OWNER_EMAIL, name: 'Owner', passwordHash: hash, verified: true }).id;
     t.app.users.create({ email: 'plain@example.com', name: 'Plain', passwordHash: hash, verified: true });
@@ -27,7 +25,7 @@ describe('hard-coded admin accounts', () => {
     return { c, r };
   };
 
-  test('owner e-mail is admin + root even when not in ADMIN_EMAILS', async () => {
+  test('explicitly configured owner e-mail is the only admin and root', async () => {
     const { c, r } = await login(OWNER_EMAIL, PW);
     assert.equal(r.status, 200);
     assert.equal(r.body.data.user.role, 'admin');
@@ -43,7 +41,7 @@ describe('hard-coded admin accounts', () => {
     assert.equal(roles.isRoot({ email: OWNER_EMAIL, status: 'suspended', email_verified_at: 1 }), false);
   });
 
-  test('local admin: username login, admin, not root, no e-mail', async () => {
+  test('legacy username login has no admin rights and sends no e-mail', async () => {
     const { user, created } = t.app.users.upsertLocalAdmin(await hashPassword(LOCAL_PW));
     assert.equal(created, true);
     assert.equal(user.email, LOCAL_ADMIN_EMAIL);
@@ -53,13 +51,8 @@ describe('hard-coded admin accounts', () => {
     assert.equal((await login(LOCAL_ADMIN_USERNAME, 'wrong-password')).r.status, 401);
     const { c, r } = await login('Administrator', LOCAL_PW);
     assert.equal(r.status, 200);
-    assert.equal(r.body.data.user.role, 'admin');
-    const me = await c.get('/api/admin/me');
-    assert.equal(me.status, 200);
-    assert.equal(me.body.data.role, 'admin');
-    assert.equal(me.body.data.root, false);
-    assert.ok(me.body.data.permissions.includes('users.write'));
-    assert.ok(!me.body.data.permissions.includes('wallets.adjust'));
+    assert.equal(r.body.data.user.role, 'user');
+    assert.equal((await c.get('/api/admin/me')).status, 403);
     // Root-only actions stay with the owner.
     const plain = t.app.users.byEmail('plain@example.com');
     const ch = await c.post(`/api/admin/users/${plain.id}/email`, { email: 'new@example.com', reason: 'test' });

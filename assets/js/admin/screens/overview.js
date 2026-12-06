@@ -24,7 +24,9 @@ export async function dashboard(ctx) {
     if (!ctx.alive()) return;
     const H = home.value && home.value.ok ? home.value.data : null;
     if (!H) { el.innerHTML = pageHeader({ title: L('Trung Tâm Điều Hành', 'Control Center') }) + `<div class="ad-card">${errorBox(errText(home.value, L))}</div>`; $('[data-retry]', el).onclick = draw; return; }
-    const P = H.pending; const nPend = P.withdrawals.count + P.crypto_batches.count + P.crypto_connections.count + P.forex_connections.count + (P.failed_jobs_24h ? 1 : 0);
+    const P = H.pending;
+    const nPend = P.withdrawals.count + P.forex_connections.count + (P.ib_requests?.count || 0) + (P.tickets?.count || 0)
+      + (cryptoOn() ? P.crypto_batches.count + P.crypto_connections.count : 0);
     const task = (n, label, sub, href, ic, tn) => `<a class="ad-card ad-task ad-spot ${n ? (tn || 'tone-warn') : 'is-zero'}" href="${adminHref(href)}" data-nav>${icon('chevronRight', 'go')}<span class="ad-kpi-ic ${n ? (tn === 'tone-err' ? 'err' : 'warn') : ''}">${icon(ic)}</span><span class="ad-task-n">${n}</span><span class="ad-task-l">${esc(label)}</span><span class="ad-task-s">${sub}</span></a>`;
     const T = H.today;
     const s = sys.value && sys.value.ok ? sys.value.data : null;
@@ -35,7 +37,8 @@ export async function dashboard(ctx) {
     ${cryptoOn() ? task(P.crypto_batches.count, L('Đợt hoàn phí crypto chờ duyệt', 'Crypto rebate batches to approve'), P.crypto_batches.count ? `${fmt.money(P.crypto_batches.total_cents)} USDT · ${esc(P.crypto_batches.exchanges.join(', '))}` : '—', P.crypto_batches.href, 'coins') : ''}
     ${cryptoOn() ? task(P.crypto_connections.count, L('Kết nối sàn crypto chờ duyệt', 'Crypto links to review'), P.crypto_connections.count ? `${L('cũ nhất', 'oldest')} ${rel(P.crypto_connections.oldest_at)}` : '—', P.crypto_connections.href, 'link') : ''}
     ${task(P.forex_connections.count, L('Kết nối forex chờ duyệt', 'Forex links to review'), P.forex_connections.count ? `${L('cũ nhất', 'oldest')} ${rel(P.forex_connections.oldest_at)}` : '—', P.forex_connections.href, 'chart')}
-    ${task(P.failed_jobs_24h, L('Job lỗi trong 24 giờ', 'Failed jobs (24 h)'), L('xem System Status', 'see System Status'), '/admin/system', 'alert', 'tone-err')}
+    ${P.ib_requests ? task(P.ib_requests.count, L('Đối tác IB chờ duyệt', 'IB partner requests'), L('Mở hàng chờ duyệt IB', 'Open IB review queue'), P.ib_requests.href, 'users') : ''}
+    ${P.tickets ? task(P.tickets.count, L('Hỗ trợ chờ trả lời', 'Tickets awaiting replies'), L('Mở hộp thư hỗ trợ', 'Open support inbox'), P.tickets.href, 'lifebuoy') : ''}
   </section>
   <section class="ad-grid ad-g4 keep2" aria-label="${L('Hôm nay', 'Today')}">
     ${kpi({ label: L('Cashback cộng hôm nay', 'Cashback credited today'), value: `${cu(T.cashback.value_cents, 'money')}<small>USDT</small>`, sub: L(`${T.cashback.count} khoản · so với hôm qua (${fmt.money(T.cashback.prev_cents)})`, `${T.cashback.count} credits · vs yesterday (${fmt.money(T.cashback.prev_cents)})`), ic: 'coins', delta: pctDelta(T.cashback.value_cents, T.cashback.prev_cents) })}

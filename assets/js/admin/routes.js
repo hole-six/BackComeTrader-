@@ -17,84 +17,47 @@
 
 export const NAV = [
   { id: 'overview', title: 'Tổng Quan', items: [
-    { name: 'Dashboard', href: '/admin', icon: 'home' },
-    { name: 'Trạng Thái Hệ Thống', href: '/admin/system', icon: 'server' },
+    { name: 'Việc Cần Xử Lý', href: '/admin', icon: 'home' },
   ] },
   { id: 'customers', title: 'Khách Hàng', items: [
-    { name: 'Khách Hàng', href: '/admin/users', icon: 'users' },
-    { name: 'Hộp Thư Lead', href: '/admin/leads', icon: 'inbox', added: true },
-    { name: 'Góp Ý Website', href: '/admin/feedback', icon: 'chat', added: true },
-    { name: 'Đăng Ký Tư Vấn', href: '/admin/consult', icon: 'chat' },
-    { name: 'Khách Nhóm Facebook', href: '/admin/fb-leads', icon: 'userGroup' },
-    { name: 'Kết Nối Sàn', icon: 'link', children: [
-      { name: 'Crypto', href: '/admin/user-exchanges', crypto: true },
-      { name: 'Forex', href: '/admin/user-forex-exchanges' },
-    ] },
-    { name: 'Bot EA (Đối Tác)', href: '/admin/bot-ea', icon: 'sparkles', added: true },
-    { name: 'Đào tạo đối tác', href: '/admin/partner-training', icon: 'academic', added: true },
-    { name: 'Giới Thiệu', href: '/admin/referrals', icon: 'share' },
-    { name: 'Hỗ Trợ', href: '/admin/tickets', icon: 'lifebuoy' },
+    { name: 'Hồ Sơ Khách', href: '/admin/users', icon: 'users' },
+    { name: 'Duyệt Tài Khoản Sàn', href: '/admin/user-forex-exchanges', icon: 'link' },
+    { name: 'Đối Tác IB & Bot EA', href: '/admin/bot-ea', icon: 'sparkles' },
+    { name: 'Thưởng Giới Thiệu Khách', href: '/admin/referrals', icon: 'share' },
+    { name: 'Hộp Thư', href: '/admin/inbox', icon: 'inbox' },
   ] },
-  { id: 'finance', title: 'Tài Chính', items: [
+  { id: 'finance', title: 'Hoàn Phí & Chi Trả', items: [
     { name: 'Yêu Cầu Rút Tiền', href: '/admin/requests', icon: 'banknotes' },
     { name: 'Duyệt Ví', href: '/admin/wallet-reviews', icon: 'shieldCheck' },
     { name: 'Giao Dịch', href: '/admin/transactions', icon: 'arrows' },
-    { name: 'Chi Trả Crypto', href: '/admin/crypto-payouts', icon: 'coins', crypto: true },
-    { name: 'Exness Turbo', href: '/admin/exness-turbo', icon: 'bolt' },
+    { name: 'Sàn & Hoàn Phí', href: '/admin/exchanges', icon: 'building' },
     { name: 'Dữ Liệu Affiliate', icon: 'table', children: [
       { name: 'Nhập File', href: '/admin/affiliate-import' },
       { name: 'Đã Nhập', href: '/admin/affiliate-data' },
     ] },
+    { name: 'Exness Turbo', href: '/admin/exness-turbo', icon: 'bolt' },
+    { name: 'Kết Nối Sàn Crypto', href: '/admin/user-exchanges', icon: 'link', crypto: true },
+    { name: 'Chi Trả Crypto', href: '/admin/crypto-payouts', icon: 'coins', crypto: true },
   ] },
-  { id: 'marketing', title: 'Marketing', items: [
+  { id: 'content', title: 'Nội Dung & Thông Báo', items: [
+    { name: 'Blog, Học Viện & Thư Viện', href: '/admin/editorial', icon: 'doc' },
+    { name: 'Đào tạo đối tác', href: '/admin/partner-training', icon: 'video' },
+    { name: 'Chỉ Báo', href: '/admin/indicators', icon: 'chart' },
+    { name: 'Thông Báo Tổng', href: '/admin/announcements', icon: 'bell' },
+  ] },
+  { id: 'advanced', title: 'Nâng Cao', collapsed: true, items: [
     { name: 'Email Marketing', icon: 'mail', children: [
-      { name: 'Chiến Dịch Email', href: '/admin/marketing/campaigns', added: true },
-      { name: 'Soạn Email', href: '/admin/marketing/email' },
+      { name: 'Chiến Dịch Email', href: '/admin/marketing/campaigns' },
       { name: 'Mẫu Email', href: '/admin/marketing/templates' },
       { name: 'Email Tự Động', href: '/admin/marketing/automations' },
       { name: 'Danh Bạ', href: '/admin/marketing/audience' },
-      { name: 'Phân Nhóm', href: '/admin/marketing/segments' },
-      { name: 'Xem Trước', href: '/admin/marketing/preview' },
       { name: 'Hiệu Suất Email', href: '/admin/marketing/performance' },
+      { name: 'Gửi Email Hàng Loạt', href: '/admin/broadcast' },
     ] },
-    { name: 'Gửi Email Hàng Loạt', href: '/admin/broadcast', icon: 'send', added: true },
-    { name: 'Thông Báo Tổng', href: '/admin/announcements', icon: 'bell', added: true },
-    { name: 'Chiến Dịch Sàn', href: '/admin/campaigns', icon: 'megaphone' },
-    { name: 'Link Theo Dõi', icon: 'cursor', children: [
-      { name: 'Link Rút Gọn', href: '/admin/short-links' },
-      { name: 'Link Bio', href: '/admin/bio' },
-    ] },
-    { name: 'Sự Kiện', icon: 'calendar', children: [
-      { name: 'Sự Kiện', href: '/admin/events' },
-      { name: 'Thống Kê Sự Kiện', href: '/admin/events/statistics' },
-    ] },
-  ] },
-  { id: 'content', title: 'Nội Dung', items: [
-    { name: 'Academy', icon: 'academic', children: [
-      { name: 'Khoá Học', href: '/admin/academy' },
-      { name: 'Danh Mục', href: '/admin/academy/categories' },
-    ] },
-    { name: 'Chỉ Báo', href: '/admin/indicators', icon: 'chart', added: true },
-    { name: 'Blog', icon: 'doc', children: [
-      { name: 'Bài Viết', href: '/admin/blog' },
-      { name: 'Danh Mục', href: '/admin/categories' },
-    ] },
-  ] },
-  { id: 'website', title: 'Website', editor: true, items: [
-    { name: 'Sàn & Hoàn Phí', href: '/admin/site/exchanges', icon: 'building' },
-    { name: 'Video Hướng Dẫn', href: '/admin/site/videos', icon: 'video' },
-    { name: 'Loại Tài Khoản', href: '/admin/site/account-types', icon: 'idCard' },
-    { name: 'Bonus', href: '/admin/site/bonuses', icon: 'sparkles' },
-    { name: 'Đánh Giá', href: '/admin/site/reviews', icon: 'star' },
-    { name: 'Bài Viết', href: '/admin/site/posts', icon: 'news' },
-    { name: 'Chuyên Mục', href: '/admin/site/categories', icon: 'folder' },
-    { name: 'Ảnh', href: '/admin/site/media', icon: 'photo' },
-  ] },
-  { id: 'config', title: 'Cấu Hình', items: [
-    { name: 'Sàn Giao Dịch', href: '/admin/exchanges', icon: 'globe' },
+    { name: 'Trạng Thái Hệ Thống', href: '/admin/system', icon: 'server' },
     { name: 'Cài Đặt', href: '/admin/settings', icon: 'cog' },
-    { name: 'Tích Hợp & Khoá', href: '/admin/integrations', icon: 'key', added: true },
-    { name: 'Nhật Ký Admin', href: '/admin/audit-log', icon: 'clipboard', added: true },
+    { name: 'Tích Hợp & Khoá', href: '/admin/integrations', icon: 'key' },
+    { name: 'Nhật Ký Admin', href: '/admin/audit-log', icon: 'clipboard' },
   ] },
 ];
 
@@ -111,6 +74,8 @@ export const isSitePath = (p) => p === '/admin/site' || p.startsWith('/admin/sit
 // Screen module per screen key (assets/js/admin/screens/<module>.js).
 // title = VI page title (source), the client translates it for EN.
 export const ROUTES = [
+  { path: '/admin/inbox', screen: 'inbox', mod: 'inbox', title: 'Hộp Thư' },
+  { path: '/admin/editorial', screen: 'editorial', mod: 'editorial', title: 'Blog, Học Viện & Thư Viện' },
   // 1. Overview
   { path: '/admin', screen: 'dashboard', mod: 'overview', title: 'Trung Tâm Điều Hành' },
   { path: '/admin/system', screen: 'system', mod: 'overview', title: 'Trạng Thái Hệ Thống' },
@@ -252,6 +217,10 @@ export function navLinks(opts) {
 /** EN labels for nav names, group titles and route titles (VI source text -> EN). Missing keys fall back to the VI text,
  * which is already English for the source's English-only screens ("Payout Requests", "Events Management", ...). */
 export const EN = {
+  'Việc Cần Xử Lý': 'Work Queue', 'Hồ Sơ Khách': 'Customer Profiles', 'Duyệt Tài Khoản Sàn': 'Broker Account Reviews',
+  'Đối Tác IB & Bot EA': 'IB Partners & Bot EA', 'Thưởng Giới Thiệu Khách': 'Customer Referral Rewards', 'Hộp Thư': 'Inbox',
+  'Hoàn Phí & Chi Trả': 'Rebates & Payouts', 'Nội Dung & Thông Báo': 'Content & Announcements',
+  'Blog, Học Viện & Thư Viện': 'Blog, Academy & Library', 'Nâng Cao': 'Advanced',
   'Tổng Quan': 'Overview', 'Khách Hàng': 'Customers', 'Tài Chính': 'Finance', 'Nội Dung': 'Content', 'Cấu Hình': 'Configuration',
   'Trạng Thái Hệ Thống': 'System Status', 'Hộp Thư Lead': 'Leads Inbox', 'Đăng Ký Tư Vấn': 'Consult Requests',
   'Khách Nhóm Facebook': 'Facebook Group Leads', 'Kết Nối Sàn': 'Exchange Links', 'Giới Thiệu': 'Referrals', 'Hỗ Trợ': 'Support',

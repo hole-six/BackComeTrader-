@@ -743,7 +743,8 @@
   function catHtml(C, p, cls) { var c = B.kind === 'cat' ? null : C[p.c]; return c ? '<span class="' + cls + '"><span aria-hidden="true" class="bcx-dot" style="background:' + esc(c.d) + '"></span>' + esc(c.l) + '</span>' : ''; }
   function gridCard(C, p, cls) {
     var ch = catHtml(C, p, 'bcx-card-cat');
-    return '<a href="/' + lang + '/' + esc(p.s) + '" class="bcx-card bcx-card--grid bc-spot ' + cls + '"><img ' + imgAttrs(p, 'auto, (max-width:639px) 112px, (max-width:1023px) calc(50vw - 34px), 418px') + ' alt="' + esc(p.a || p.t) + '" width="1920" height="1080" loading="lazy" fetchpriority="low" decoding="async" class="bcx-card-img">' +
+    var href = p.u || '/' + lang + '/' + p.s;
+    return '<a href="' + esc(href) + '" class="bcx-card bcx-card--grid bc-spot ' + cls + '"><img ' + imgAttrs(p, 'auto, (max-width:639px) 112px, (max-width:1023px) calc(50vw - 34px), 418px') + ' alt="' + esc(p.a || p.t) + '" width="1920" height="1080" loading="lazy" fetchpriority="low" decoding="async" class="bcx-card-img">' +
       '<span class="bcx-card-body"><span class="bcx-card-meta">' + (ch ? ch + '<span aria-hidden="true">·</span>' : '') + '<span>' + fmt(p.d) + '</span></span><h3 class="bcx-card-title">' + esc(p.t) + '</h3><p class="bcx-card-ex">' + esc(p.e) + '</p><span class="bcx-card-min">' + CLOCK + p.m + ' ' + esc(T2.minRead) + '</span></span><span aria-hidden="true" class="bcx-card-go">' + ARROW + '</span></a>';
   }
   // v3 lead story (same markup as src/pages/blog/_listing.mjs featCard)
@@ -804,6 +805,12 @@
       var hit = bySlug[row[0]]; if (!hit) return;
       if (has(row[1])) inTitle.push(hit); else if (has(row[1] + ' ' + row[2])) other.push(hit);
     });
+    var newSearch = d.getElementById('bct-editorial-search');
+    if (newSearch) {
+      JSON.parse(newSearch.textContent).forEach(function (post, index) {
+        (post.titleMatch ? inTitle : other).push({ p: post, i: P.length + index });
+      });
+    }
     var byDate = function (a, b) { return a.p.d < b.p.d ? 1 : a.p.d > b.p.d ? -1 : a.i - b.i; };
     var res = inTitle.sort(byDate).concat(other.sort(byDate)).map(function (x) { return x.p; });
     var per = B.per, total = Math.max(1, Math.ceil(res.length / per));

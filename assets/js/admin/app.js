@@ -1,14 +1,11 @@
 /* BackComTrader admin: shell runtime, auth guard and client router. OWNER: admin-ui.
- * Guard (ADM-1): GET /api/auth/me -> role "admin" = full panel; "editor" = only /admin/site/* (others redirect to
- * /admin/site/exchanges, sidebar shows only Website); any other role -> the user app dashboard; 401 -> app login.
- * A full-screen spinner covers the shell until the check passes. DEMO mode (no backend) signs in a demo admin
- * (?role=editor previews the editor gate, ?role=user the redirect).
+ * The API confirms the single configured admin before this shell shows any management tools.
  * Router: same-language /admin links are handled with pushState; each screen lives in screens/<mod>.js and exports a
  * function named after its screen key: export async function users(ctx) {...}. ctx = {el, params, query, route, user,
  * nav(path), setTitle, onCleanup(fn), refreshCounts()}. */
 import { $, $$, D, W, esc, L, lang, adminHref, adminPath, appHref, ls, ss, initial, userName } from './core.js';
 import { api, isDemo, listOf } from './api.js';
-import { matchRoute, navActive, activeChild, navLinks, navLabel, isSitePath, EDITOR_HOME, NAV, ROUTES } from './routes.js';
+import { matchRoute, navActive, navLinks, navLabel, NAV } from './routes.js';
 import { icon, popover, closePopovers, toast, errorBox, openDialog, featureOff } from './ui.js';
 import { cryptoOn, supportedNames } from './venues.js';
 
@@ -38,7 +35,7 @@ function paintNav(path) {
   const open = navOpenMap();
   $$('.ad-nav-g').forEach((g) => {
     const id = g.dataset.group; const forced = !!g.querySelector('a.is-active');
-    const closed = !forced && open[id] === false;
+    const closed = !forced && !(open[id] ?? !NAV.find((group) => group.id === id)?.collapsed);
     g.classList.toggle('is-closed', closed); $('[data-nav-g]', g).setAttribute('aria-expanded', String(!closed));
   });
 }
@@ -101,7 +98,7 @@ async function refreshCounts() {
 // ------------------------------------------------------------------------------------------------ command palette
 function openCmd() {
   if ($('.ad-cmd[open]')) return;
-  const links = navLinks({ crypto: cryptoOn() }).filter((l) => state.user && (state.user.role !== 'editor' || isSitePath(l.href)));
+  const links = state.user ? navLinks({ crypto: cryptoOn() }) : [];
   const d = openDialog({ title: '', size: 'ad-cmd', body: '' });
   d.el.classList.add('ad-cmd');
   d.el.innerHTML = `<div class="ad-cmd-in">${icon('search')}<input type="text" placeholder="${L('Tìm trang, khách (email / tên)…', 'Search pages, customers (email / name)…')}" aria-label="${L('Tìm kiếm', 'Search')}" autocomplete="off"><kbd class="ad-kbd">Esc</kbd></div><div class="ad-cmd-l" role="listbox"></div>`;
@@ -124,7 +121,7 @@ function openCmd() {
   const go = (it) => { if (!it) return; d.close(); if (it.kind === 'page') nav(it.href); else if (it.kind === 'user') nav('/admin/users?q=' + encodeURIComponent(it.u.email || it.u.name || '')); else it.run(); };
   const searchUsers = async () => {
     const q = inp.value.trim(); const my = ++seq;
-    if (q.length < 2 || state.user.role === 'editor') { paint(); return; }
+    if (q.length < 2) { paint(); return; }
     paint();
     const r = await api.get('/api/admin/users/select', { search: q, limit: 6 });
     if (my !== seq) return;
@@ -170,10 +167,18 @@ async function render() {
   runCleanup();
   const path = adminPath();
   const query = new URLSearchParams(location.search);
+  const legacy = [
+    [/^\/admin\/(?:blog|categories|site\/(?:posts|categories))(?:\/|$)/, '/admin/editorial'],
+    [/^\/admin\/academy(?:\/|$)/, '/admin/editorial?kind=academy'],
+    [/^\/admin\/site\/(?:exchanges|account-types)(?:\/|$)/, '/admin/exchanges'],
+    [/^\/admin\/tickets$/, '/admin/inbox?tab=tickets'],
+    [/^\/admin\/feedback$/, '/admin/inbox?tab=feedback'],
+    [/^\/admin\/(?:consult|leads)$/, '/admin/inbox?tab=consult'],
+  ].find(([pattern]) => pattern.test(path));
+  if (legacy) { nav(legacy[1], { replace: true }); return; }
   const m = matchRoute(path, query) || matchRoute('/admin/404');
   const { route, params } = m;
   const u = state.user;
-  if (u && u.role === 'editor' && !isSitePath(path)) { nav(EDITOR_HOME, { replace: true }); return; }
   paintNav(path.replace(/\/_$/, ''));
   const crumb = $('[data-crumb]'); if (crumb) crumb.textContent = navLabel(route.title, lang);
   const cg = $('[data-crumb-g]'); if (cg) { const base = path.replace(/\/_$/, ''); let g = null, best = 0; for (const grp of NAV) for (const it of grp.items) for (const h of it.children ? it.children.map((x) => x.href) : [it.href]) if (h && navActive(base, h) && h.length > best) { best = h.length; g = grp; } cg.textContent = g ? navLabel(g.title, lang) : ''; }
@@ -227,13 +232,24 @@ async function guard() {
   }
   const user = { ...(r.data.user || r.data) };
   const me = await api.get('/api/admin/me');
-  if (me.ok && me.data) { user.role = me.data.role || user.role; user.is_root = !!me.data.root; user.permissions = me.data.permissions || []; if (me.data.features) W.BC_FEATURES = me.data.features; }
-  else if (me.status === 403) user.role = user.role === 'admin' ? 'user' : user.role;
-  if (!['admin', 'staff', 'editor'].includes(user.role)) {
+  if (me.status === 403 && me.message === 'two_factor_setup_required') {
+    if (msg) msg.textContent = L('Bật xác thực hai bước trong Cài đặt để vào Admin.', 'Enable two-factor authentication in Settings to open Admin.');
+    if (msg) msg.insertAdjacentHTML('beforeend', ` <a class="ad-link" href="${appHref('/settings')}">${L('Cài đặt', 'Settings')}</a>`);
+    return null;
+  }
+  if (me.status === 403 || (me.ok && me.data?.role !== 'admin')) {
     if (msg) msg.textContent = L('Tài khoản không có quyền admin — đang chuyển về App…', 'This account has no admin access — redirecting to the app…');
     location.replace(appHref('/dashboard'));
     return null;
   }
+  if (!me.ok) {
+    if (msg) msg.textContent = L('Không xác nhận được quyền Admin. Vui lòng tải lại trang.', 'Admin access could not be verified. Reload the page to try again.');
+    return null;
+  }
+  user.role = me.data.role;
+  user.is_root = !!me.data.root;
+  user.permissions = me.data.permissions || [];
+  if (me.data.features) W.BC_FEATURES = me.data.features;
   return user;
 }
 async function boot() {
@@ -245,10 +261,8 @@ async function boot() {
   const user = await guard();
   if (!user) return;
   state.user = user;
-  H.classList.toggle('ad-editor', user.role === 'editor');
   const n = $('[data-u-name]'); if (n) n.textContent = userName(user);
   const i = $('[data-u-initial]'); if (i) i.textContent = initial(user);
-  if (user.role === 'editor') { const lg = $('[data-logo]'); if (lg) lg.setAttribute('href', adminHref(EDITOR_HOME)); }
   H.classList.remove('ad-checking');
   W.__adUser = user;
   await render();
