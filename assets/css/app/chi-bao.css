@@ -363,3 +363,5 @@ html[data-theme=light] .ib-help.is-zalo .ib-ic { color: #0050C8; }
 .ib-video-cap.is-title { left: .875rem; right: .875rem; bottom: .875rem; width: fit-content; max-width: calc(100% - 1.75rem); padding: .4375rem .875rem; font-size: .875rem; color: #FFE08A; background: rgb(0 0 0 / .66); }
 .ib-video--kit.is-playing, .ib-video--lg.is-playing { background: #000; }
 @media (min-width: 1000px) { .ib-kit-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } }
+
+/* deploy retrigger 2026-12-06 */
