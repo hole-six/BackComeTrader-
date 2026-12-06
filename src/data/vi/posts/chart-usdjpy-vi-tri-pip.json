@@ -1,0 +1,59 @@
+{
+ "slug": "chart-usdjpy-vi-tri-pip",
+ "lang": "vi",
+ "url": "/vi/chart-usdjpy-vi-tri-pip",
+ "title": "Vị trí pip trên biểu đồ USDJPY",
+ "seoTitle": "Vị trí pip trên biểu đồ USDJPY",
+ "description": "Với cặp có JPY làm đồng định giá, một pip thường là 0,01. Áp dụng quy ước EURUSD cho USDJPY sẽ cho kết quả sai về độ lớn.",
+ "excerpt": "Với cặp có JPY làm đồng định giá, một pip thường là 0,01. Áp dụng quy ước EURUSD cho USDJPY sẽ cho kết quả sai về độ lớn.",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức",
+ "categories": [
+  "kien-thuc"
+ ],
+ "tags": [
+  "Thị trường và dữ liệu",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "markets",
+ "seriesOrder": 33,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Mở đúng mã và nguồn",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Điểm cần đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở biểu đồ miễn phí và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "chart-dxy-so-voi-eurusd",
+  "chart-eurusd-kiem-tra-pip",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>Với cặp có JPY làm đồng định giá, một pip thường là 0,01. Áp dụng quy ước EURUSD cho USDJPY sẽ cho kết quả sai về độ lớn.</p>\n<h2 id=\"thao-tac\">Mở đúng mã và nguồn</h2>\n<p>Mở USDJPY, chọn hai giá đóng trong cùng khung rồi lấy độ chênh chia 0,01. Xem đúng quy ước của sàn nếu bạn cần quy đổi từ point hoặc tính PnL tài khoản.</p>\n<h2 id=\"cach-doc\">Điểm cần đối chiếu</h2>\n<p>Nếu chart đang hiển thị ba chữ số sau dấu thập phân, chữ số cuối thường biểu thị phần mười pip theo quy ước phổ biến. Mô tả rõ là pip hay point khi gửi ảnh và phép tính.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>145,120 lên 145,360 là 0,240 hay 24 pip. Cùng độ chênh đó có thể được hiển thị dưới dạng 240 điểm trên nền tảng dùng 0,001 làm bước giá.</p>\n<h2 id=\"xem-bieu-do\">Mở biểu đồ miễn phí và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?sym=FX%3AUSDJPY&amp;tf=1h\">Mở Chart miễn phí trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/chart-dxy-so-voi-eurusd\">So DXY với EURUSD khi đọc biến động đồng USD</a></li></ul>"
+}

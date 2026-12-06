@@ -807,7 +807,7 @@
     const contract = kind === 'vn' && /^VN30F[12]M$/.test(code);
     return {
       slug, label: code, name: s?.name || STOCK_NAMES[kind][code] || code,
-      cat: contract ? 'fut' : kind, sym: id, chart: id, stock: !contract && s?.cat !== 'index' ? kind : null,
+      cat: contract ? 'fut' : s?.cat === 'index' ? 'index' : kind, sym: id, chart: id, stock: !contract && s?.cat !== 'index' ? kind : null,
       marketGroup: kind, exch: s?.exch, points: contract || s?.cat === 'index',
       daily: true, catalog: 'mkt',
     };
@@ -871,7 +871,7 @@
     for (const s of window.BCChartData?.SYMBOLS || []) {
       const slug = slugForSymbol(s);
       if (!slug) continue;
-      const kind = BY_SLUG[slug]?.cat || (s.cat === 'index' && /^VN:VN30F[12]M$/.test(s.id) ? 'fut' : MARKET_GROUP[s.id.split(':')[0]]) ||
+      const kind = BY_SLUG[slug]?.cat || (/^VN:VN30F[12]M$/.test(s.id) ? 'fut' : s.cat === 'index' && s.provider === 'market' ? 'index' : MARKET_GROUP[s.id.split(':')[0]]) ||
         (s.provider === 'binance' ? 'spot' : s.provider === 'hyperliquid' ? 'perp' : '');
       if (kind && known(slug)) u[kind].add(slug);
     }
@@ -904,6 +904,7 @@
       const bundle = await M.srv('signals/bundle.json', 20 * 60000, force ? 1 : 30000);
       const row = bundle && bundle.engine === ENGINE_V2 && bundle.coins && bundle.coins[a.slug];
       const [b1h, b1d] = await Promise.all([M.hlCandles(a.hl, '1h', 1500), M.hlCandles(a.hl, '1d', 400)]);
+      if (!b1h.length) throw new Error('No hourly bars ' + a.hl);
       let st, b4h = null;
       if (row && !row.stale) st = Object.assign({ src: 'server' }, row);
       else {
@@ -938,16 +939,16 @@
   async function loadSpotAsset(a) {
     const [d1, w1, it] = await Promise.all([M.binanceKlines(a.base + 'USDT', '1d', 1000), M.binanceKlines(a.base + 'USDT', '1w', 400), boardItem('spot', a.base, 3 * 3600000).catch(() => null)]);
     const row = it && it.engine === ENGINE_V2 && it.row;
-    return dailyData(row ? Object.assign({ src: 'server' }, row) : spotState(d1, w1), d1);
+    return dailyData(row ? Object.assign({ src: 'server' }, row) : spotState(d1, w1), d1, w1);
   }
   async function loadMarketAsset(a) {
     const D = window.BCChartData;
-    const names = a.stock ? boardItem(a.stock, a.label, 4 * 86400000).catch(() => null) : null;
     if (!D.resolve(a.sym)) await D.loadUniverse('mkt');
     const s = D.resolve(a.sym);
     if (!s) throw new Error('Unknown symbol ' + a.sym);
     a.name = s.name || a.name; a.exch = s.exch || a.exch;
     if (a.marketGroup === 'vn' && s.cat === 'index') { a.points = true; a.stock = null; }
+    const names = a.stock ? boardItem(a.stock, a.label, 4 * 86400000).catch(() => null) : null;
     const [d1, it] = await Promise.all([D.getBars(s, '1d', { limit: 1000 }), names]);
     if (!d1.length) throw new Error('No daily bars ' + a.sym);
     const row = it && it.engine === ENGINE_V2 && it.row;
@@ -955,10 +956,11 @@
     return dailyData(st, d1);
   }
   // daily pages chart the D1 bars (the field keeps its historical name bars1h)
-  function dailyData(st, d1) {
+  function dailyData(st, d1, w1) {
+    if (!d1.length) throw new Error('No daily bars');
     st.c = C.confluence2([st.rd, st.rw]); st.prevClose = d1.length > 1 ? d1[d1.length - 2].close : null; st.p = d1.length ? d1[d1.length - 1].close : st.p;
     if (!st.sp) st.sp = sparkOf(d1);
-    return { bars1h: d1, bars1d: d1, st, daily: true, tf: '1d' };
+    return { bars1h: d1, bars1d: d1, bars1w: w1, st, daily: true, tf: '1d' };
   }
   function spotState(d1, w1) {
     const st = C.engine2(d1.slice(0, -1), d1.slice(-1), C.PIVOT.daily); st.ne = st.n >= 0 && st.g.length ? st.g[st.g.length - 1].p : st.ne; // daily boards show the signal price as entry
@@ -1063,8 +1065,20 @@
 
   // ================================================================== asset page
   let A = null, data = null, live = { px: null, prev: null, lastTick: 0, dir: 0 }, series = null, vol = null, markers = null, whale = { list: [], thr: 4, sock: null }, liqData = null;
+  const VIEW_INTERVALS = { '1h': [3600, 'H1'], '4h': [14400, 'H4'], '1d': [86400, 'D1'], '1w': [604800, 'W1'] };
+  const viewIntervals = (a) => a.daily ? ['1d', '1w'] : ['1h', '4h', '1d'];
+  let chartInterval = '1h', hoveredBar = null, candlesShown = [], volumeShown = true, markersShown = true;
   function renderAsset(a) {
     A = a; data = null; rendered = false; histOpen = false; phBefore = null; live = { px: null, prev: null, lastTick: 0, dir: 0 }; whale = { list: [], thr: ctx.store.get('whale-thr', 4), sock: null }; liqData = null;
+    const saved = ctx.param('sigTf');
+    chartInterval = viewIntervals(a).includes(saved) ? saved : viewIntervals(a)[0];
+    if (saved && saved !== chartInterval) ctx.setParam('sigTf', null);
+    hoveredBar = null;
+    candlesShown = [];
+    volumeShown = ctx.store.get('show-chart-volume', true);
+    markersShown = ctx.store.get('show-chart-markers', true);
+    const en = ctx.lang === 'en';
+    const timeLabel = en ? 'Chart timeframe' : 'Khung thời gian biểu đồ';
     const sb = C.clamp(+ctx.store.get('layout-sidebar-w', C.LAYOUT.sidebar[2]) || 320, C.LAYOUT.sidebar[0], C.LAYOUT.sidebar[1]);
     const ph = C.clamp(+ctx.store.get('panel-h-px', C.LAYOUT.panel[2]) || 140, C.LAYOUT.panel[0], C.LAYOUT.panel[1]);
     root.innerHTML = `<div class="sig-root sig-asset" style="--sig-sb:${sb}px;--sig-ph:${ph}px">
@@ -1077,17 +1091,30 @@
       <button type="button" class="sig-note" data-act="risk">${ICON.warn}<span>${esc(T.note)}</span></button>
     </div>
     <div class="sig-head-r">
-      <button type="button" class="sig-out" data-act="fund" title="${esc(T.fund)}">${ICON.fund}<span>${esc(T.fund)}</span></button>
+      ${!a.catalog || a.stock ? `<button type="button" class="sig-out" data-act="fund" title="${esc(T.fund)}">${ICON.fund}<span>${esc(T.fund)}</span></button>` : ''}
+      <button type="button" class="sig-out" data-act="alerts" title="${esc(T.bAlerts)}" aria-label="${esc(T.bAlerts)}">${ICON.bell}</button>
       <button type="button" class="sig-pri" data-act="chart" title="${esc(T.chart)}">${ICON.chart}<span>${esc(T.chart)}</span></button>
     </div>
   </header>
   <div class="sig-wl" data-k="wl"></div>
   <div class="sig-grid">
     <div class="sig-charts">
-      <div class="sig-chart" data-k="chart"></div>
-      <div class="sig-chip" data-k="chip">${esc(nameOf(a))} ${a.daily ? 'D1' : '1H'} · ${esc(T.state)}: <b class="is-neutral">…</b></div>
-      <div class="sig-cd" data-k="cd" hidden></div>
-      <div class="sig-msg" data-k="msg">${esc(T.loading)}</div>
+      <div class="sig-chart-tools">
+        <div class="sig-view-tfs" role="group" aria-label="${timeLabel}">${viewIntervals(a).map((key) => `<button type="button" data-sig-tf="${key}" aria-pressed="${key === chartInterval}">${VIEW_INTERVALS[key][1]}</button>`).join('')}</div>
+        <button type="button" data-act="volume" aria-pressed="${volumeShown}">${en ? 'Volume' : 'Khối lượng'}</button>
+        <button type="button" data-act="markers" aria-pressed="${markersShown}">${en ? 'Markers' : 'Dấu tín hiệu'}</button>
+        <button type="button" data-act="fit">${en ? 'Latest' : 'Nến mới nhất'}</button>
+      </div>
+      <div class="sig-chart-reading">
+        <p data-k="chartSource"></p>
+        <p class="sig-ohlc" data-k="ohlc"></p>
+      </div>
+      <div class="sig-plot">
+        <div class="sig-chart" data-k="chart"></div>
+        <div class="sig-chip" data-k="chip">${esc(nameOf(a))} ${a.daily ? 'D1' : '1H'} · ${esc(T.state)}: <b class="is-neutral">…</b></div>
+        <div class="sig-cd" data-k="cd" hidden></div>
+        <div class="sig-msg" data-k="msg">${esc(T.loading)}</div>
+      </div>
     </div>
     <div class="sig-rx" data-rs="x" role="separator" aria-orientation="vertical"></div>
     <aside class="sig-side" data-k="side">${a.daily ? dailySidebarHtml(a) : sidebarHtml()}</aside>
@@ -1146,8 +1173,10 @@
   }
   function onAssetClick(e) {
     if (!A) return;
-    const b = e.target.closest('[data-act],[data-pane],[data-wl],[data-wlx],.sig-more-h');
+    const b = e.target.closest('[data-act],[data-pane],[data-wl],[data-wlx],[data-sig-tf],[data-sig-time],.sig-more-h');
     if (!b || !root.contains(b)) return;
+    if (b.dataset.sigTf) return selectInterval(b.dataset.sigTf);
+    if (b.dataset.sigTime) return focusCandle(Number(b.dataset.sigTime));
     if (b.dataset.pane) return switchTab(b.dataset.pane);
     if (b.classList.contains('sig-more-h')) return toggleHist();
     if (b.dataset.wlx != null) return wlRemoveTap(e, b.dataset.wlx);
@@ -1156,9 +1185,25 @@
     if (act === 'board') route('all');
     else if (act === 'switch') openPicker(b, 'switch');
     else if (act === 'risk') riskModal();
+    else if (act === 'alerts') window.BCHub?.open('notify');
+    else if (act === 'fit') fitInitial();
+    else if (act === 'volume' || act === 'markers') {
+      const enabled = b.getAttribute('aria-pressed') !== 'true';
+      b.setAttribute('aria-pressed', String(enabled));
+      if (act === 'volume') {
+        volumeShown = enabled;
+        ctx.store.set('show-chart-volume', enabled);
+        vol?.applyOptions({ visible: enabled });
+        chart?.priceScale('right').applyOptions({ scaleMargins: { top: 0.05, bottom: enabled ? 0.25 : 0.08 } });
+      } else {
+        markersShown = enabled;
+        ctx.store.set('show-chart-markers', enabled);
+        paintMarkers();
+      }
+    }
     else if (act === 'chart') {
-      if (a.catalog === 'mkt') window.BCChartData?.loadUniverse('mkt').then(() => { if (A === a) ctx.openChart(a.chart, '1d'); });
-      else ctx.openChart(a.chart || a.sym?.id, a.daily ? '1d' : '1h');
+      if (a.catalog === 'mkt') window.BCChartData?.loadUniverse('mkt').then(() => { if (A === a) ctx.openChart(a.chart, chartInterval); });
+      else ctx.openChart(a.chart || a.sym?.id, chartInterval);
     }
     else if (act === 'fund') ctx.go('analysis', { sym: a.label });
     else if (act === 'tape') ctx.go('structure', { ms: msSym(a), mlayers: '["tape"]' });
@@ -1347,17 +1392,24 @@ ${manage ? '<div class="sig-pk-list"></div>' : ''}<div class="sig-pk-cands"></di
     const P = (n) => String(n).padStart(2, '0');
     chart = LWC.createChart(box, {
       autoSize: true, layout: { attributionLogo: true, fontFamily: 'Inter, "Be Vietnam Pro", system-ui, sans-serif', fontSize: 11 },
-      crosshair: { mode: LWC.CrosshairMode.Normal }, rightPriceScale: { scaleMargins: { top: 0.05, bottom: 0.25 } },
-      timeScale: { timeVisible: true, secondsVisible: false, rightOffset: 6, tickMarkFormatter: (t, type) => { const d = localDate(t); return type <= 2 ? `${P(d.getDate())}/${P(d.getMonth() + 1)}` : `${P(d.getHours())}:${P(d.getMinutes())}`; } },
+      crosshair: { mode: LWC.CrosshairMode.Normal }, rightPriceScale: { scaleMargins: { top: 0.05, bottom: volumeShown ? 0.25 : 0.08 } },
+      timeScale: { timeVisible: VIEW_INTERVALS[chartInterval][0] < 86400, secondsVisible: false, rightOffset: 6, tickMarkFormatter: (t, type) => { const d = localDate(t); return type <= 2 ? `${P(d.getDate())}/${P(d.getMonth() + 1)}` : `${P(d.getHours())}:${P(d.getMinutes())}`; } },
       localization: { timeFormatter: (t) => { const d = localDate(t); return `${P(d.getDate())}/${P(d.getMonth() + 1)} ${P(d.getHours())}:${P(d.getMinutes())}`; }, priceFormatter: (p) => C.fmtNum(p, p >= 1000 ? 2 : p >= 1 ? 3 : 6) },
       handleScroll: { vertTouchDrag: false }, handleScale: { axisPressedMouseMove: { price: !ctx.isMobile(), time: true } },
     });
     series = chart.addSeries(LWC.CandlestickSeries, { borderVisible: false, priceLineVisible: true, lastValueVisible: true });
-    vol = chart.addSeries(LWC.HistogramSeries, { priceScaleId: 'vol', priceFormat: { type: 'volume' }, lastValueVisible: false, priceLineVisible: false });
+    vol = chart.addSeries(LWC.HistogramSeries, { priceScaleId: 'vol', priceFormat: { type: 'volume' }, lastValueVisible: false, priceLineVisible: false, visible: volumeShown });
     chart.priceScale('vol').applyOptions({ scaleMargins: { top: 0.8, bottom: 0 } });
     markers = LWC.createSeriesMarkers ? LWC.createSeriesMarkers(series, []) : null;
     applyChartTheme();
-    chart.subscribeCrosshairMove((p) => { const cd = q('cd'); if (!cd) return; const y = p && p.point ? p.point.y : null; const cy = parseFloat(cd.style.top) || 0; cd.classList.toggle('is-faded', y != null && Math.abs(y - cy) < 24); });
+    chart.subscribeCrosshairMove((p) => {
+      const cd = q('cd'); if (!cd) return;
+      const y = p.point?.y; const cy = parseFloat(cd.style.top) || 0;
+      cd.classList.toggle('is-faded', y != null && Math.abs(y - cy) < 24);
+      const bar = p.seriesData.get(series);
+      hoveredBar = bar ? { ...bar, volume: p.seriesData.get(vol)?.value } : null;
+      paintReading(hoveredBar);
+    });
     ro = new ResizeObserver(() => positionCountdown()); ro.observe(box);
   }
   function applyChartTheme() {
@@ -1366,7 +1418,7 @@ ${manage ? '<div class="sig-pk-list"></div>' : ''}<div class="sig-pk-cands"></di
     series.applyOptions({ upColor: c.up, downColor: c.down, wickUpColor: c.up, wickDownColor: c.down });
     if (data) paintChartData();
   }
-  function markerDate(times, ms) {
+  function markerDate(times, ms, seconds) {
     const t = ms / 1000;
     let lo = 0, hi = times.length;
     while (lo < hi) {
@@ -1374,21 +1426,85 @@ ${manage ? '<div class="sig-pk-list"></div>' : ''}<div class="sig-pk-cands"></di
       if (times[mid] <= t) lo = mid + 1; else hi = mid;
     }
     const bar = times[lo - 1];
-    return t - bar <= 86400 ? bar : null;
+    return t - bar < seconds ? bar : null;
+  }
+  function barsForView() {
+    if (chartInterval === '1h' || (data.daily && chartInterval === '1d')) return data.bars1h;
+    if (chartInterval === '1d' && data.bars1d.length) return data.bars1d;
+    if (chartInterval === '1w' && data.bars1w?.length) return data.bars1w;
+    return window.BCChartData.aggregate(data.bars1h, VIEW_INTERVALS[chartInterval][0]);
+  }
+  function paintReading(bar) {
+    const readout = q('ohlc');
+    if (!readout) return;
+    const b = bar || candlesShown.at(-1);
+    if (!b) { readout.textContent = ''; return; }
+    const date = new Intl.DateTimeFormat(ctx.lang === 'en' ? 'en-GB' : 'vi-VN', {
+      dateStyle: 'short', ...(VIEW_INTERVALS[chartInterval][0] < 86400 ? { timeStyle: 'short' } : {}),
+    }).format(new Date(b.time * 1000));
+    const size = Number.isFinite(b.volume) && b.volume > 0 ? ' · Vol ' + C.fmtNum(b.volume, 2) : '';
+    readout.textContent = `${date} · O ${assetPrice(b.open)} · H ${assetPrice(b.high)} · L ${assetPrice(b.low)} · C ${assetPrice(b.close)}${size}`;
+  }
+  function chartSource() {
+    const D = window.BCChartData;
+    if (A.hl) return 'Hyperliquid · ' + A.hl;
+    if (A.spot) return 'Binance Spot · ' + A.sym.ref;
+    const symbol = D.resolve(A.chart);
+    return symbol ? D.feedOf(symbol).source || 'BackComTrader Market' : 'BackComTrader Market';
+  }
+  function paintMarkers() {
+    if (!markers || !data) return;
+    if (!markersShown) { markers.setMarkers([]); return; }
+    const seen = new Set(), ms = [], c = themeColors();
+    const times = candlesShown.map((b) => b.time);
+    const seconds = VIEW_INTERVALS[chartInterval][0];
+    for (const signal of data.st.g) {
+      const time = markerDate(times, signal.t, seconds);
+      const key = time + ':' + signal.s;
+      if (time == null || seen.has(key)) continue;
+      seen.add(key);
+      const long = signal.s === 1;
+      ms.push({ time, position: long ? 'belowBar' : 'aboveBar', color: long ? c.up : c.down, shape: long ? 'arrowUp' : 'arrowDown', text: long ? 'Long' : 'Short' });
+    }
+    markers.setMarkers(ms.sort((a, b) => a.time - b.time));
+  }
+  function volumePoint(b, c) {
+    return { time: b.time, value: Number.isFinite(b.volume) ? b.volume : 0, color: rgba(b.close >= b.open ? c.up : c.down, 0.5) };
   }
   function paintChartData() {
-    if (!chart || !series || !data) return; const c = themeColors(); const b = data.bars1h;
-    series.setData(b.map((x) => ({ time: x.time, open: x.open, high: x.high, low: x.low, close: x.close })));
-    vol.setData(b.map((x) => ({ time: x.time, value: x.volume, color: rgba(x.close >= x.open ? c.up : c.down, 0.5) })));
-    if (markers) {
-      const seen = new Set(), ms = [];
-      const barTimes = b.map((row) => row.time);
-      data.st.g.forEach((s) => { const t = data.daily ? markerDate(barTimes, s.t) : Math.floor((s.t - 1) / 3600000) * 3600; if (t == null) return; const k = t + ':' + s.s; if (seen.has(k)) return; seen.add(k); ms.push({ time: t, position: s.s === 1 ? 'belowBar' : 'aboveBar', color: s.s === 1 ? c.up : c.down, shape: s.s === 1 ? 'arrowUp' : 'arrowDown', text: s.s === 1 ? 'Long' : 'Short' }); });
-      markers.setMarkers(ms.sort((x, y) => x.time - y.time));
-    }
+    if (!chart || !series || !data) return;
+    const c = themeColors();
+    candlesShown = barsForView();
+    series.setData(candlesShown.map(({ time, open, high, low, close }) => ({ time, open, high, low, close })));
+    vol.setData(candlesShown.map((b) => volumePoint(b, c)));
+    q('chartSource').textContent = chartSource() + ' · ' + VIEW_INTERVALS[chartInterval][1];
+    paintReading(hoveredBar);
+    paintMarkers();
+  }
+  function selectInterval(tf) {
+    if (tf === chartInterval || !viewIntervals(A).includes(tf)) return;
+    chartInterval = tf;
+    ctx.setParam('sigTf', tf);
+    hoveredBar = null;
+    root.querySelectorAll('[data-sig-tf]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.sigTf === tf)));
+    chart?.applyOptions({ timeScale: { timeVisible: VIEW_INTERVALS[tf][0] < 86400 } });
+    paintChartData();
+    paintHist();
+    fitInitial();
+    positionCountdown();
+  }
+  function focusCandle(time) {
+    const index = candlesShown.findIndex((b) => b.time === time);
+    if (!chart || index < 0) return;
+    const bar = candlesShown[index];
+    chart.timeScale().setVisibleLogicalRange({ from: Math.max(0, index - 24), to: Math.min(candlesShown.length + 5, index + 24) });
+    chart.setCrosshairPosition(bar.close, bar.time, series);
+    hoveredBar = bar;
+    paintReading(bar);
+    if (ctx.isMobile()) q('chart').scrollIntoView({ block: 'nearest' });
   }
   function fitInitial() {
-    if (!chart || !data) return; const n = data.bars1h.length; let tries = 0;
+    if (!chart || !candlesShown.length) return; const n = candlesShown.length; let tries = 0;
     const apply = () => { const box = q('chart'); if (!box) return; if ((box.clientWidth < 50 || box.clientHeight < 50) && tries++ < 40) return later(apply, 100); chart.timeScale().setVisibleLogicalRange({ from: Math.max(0, n - 120), to: n + 5 }); };
     apply();
   }
@@ -1399,10 +1515,13 @@ ${manage ? '<div class="sig-pk-list"></div>' : ''}<div class="sig-pk-cands"></di
     const a = A, g = runGen; const msg = q('msg');
     if (a.server) {
       const b = await M.srv('signals/bundle.json', 26 * 3600000), st = b && b.coins && b.coins[a.slug]; if (A !== a || g !== runGen || !root.isConnected) return;
-      if (!st || !st.bars) { msg.textContent = T.fut; msg.hidden = false; paintMtf(null); paintPanel(); return; }
+      if (!st?.bars?.length) { msg.textContent = T.fut; msg.hidden = false; paintMtf(null); paintPanel(); return; }
+      const first = !rendered;
       const bars1h = st.bars.map((x) => ({ time: x[0], open: x[1], high: x[2], low: x[3], close: x[4], volume: x[5] }));
       data = { bars1h, bars4h: [], bars1d: [], st }; rendered = true; msg.hidden = true; live.px = st.p; live.prev = st.prevClose;
-      paintChartData(); if (!force) fitInitial(); paintHead(); paintMtf(st); paintPanel(); paintChip(); return;
+      paintChartData(); if (first) fitInitial(); paintHead(); paintMtf(st); paintPanel(); paintChip();
+      if (first) window.BCChartData?.loadUniverse('mkt').then(() => { if (A === a && g === runGen) subscribeLive(); });
+      return;
     }
     try {
       const d = await loadAsset(a, force); if (A !== a || g !== runGen || !root.isConnected) return; // hidden / re-routed meanwhile: the chart is gone
@@ -1412,6 +1531,11 @@ ${manage ? '<div class="sig-pk-list"></div>' : ''}<div class="sig-pk-cands"></di
       paintChartData(); if (first) fitInitial(); paintHead(); paintMtf(d.st); paintPanel(); paintChip();
       const heading = root.querySelector('.sig-sym');
       if (heading) heading.title = nameOf(a);
+      if (a.points && a.catalog === 'mkt') {
+        root.querySelector('[data-sec="liqd"]')?.remove();
+        root.querySelector('[data-act="fund"]')?.remove();
+        root.querySelector('[data-sec="hours"]')?.remove();
+      }
       if (a.stock) paintLiqd(a);
       if (first) subscribeLive();
     } catch (e) {
@@ -1431,28 +1555,40 @@ ${manage ? '<div class="sig-pk-list"></div>' : ''}<div class="sig-pk-cands"></di
     if (!data || !series) return; const arr = data.bars1h, last = arr[arr.length - 1];
     if (last && b.time < last.time) return;
     if (last && b.time === last.time) arr[arr.length - 1] = b; else arr.push(b);
-    series.update({ time: b.time, open: b.open, high: b.high, low: b.low, close: b.close });
-    vol.update({ time: b.time, value: b.volume, color: rgba(b.close >= b.open ? themeColors().up : themeColors().down, 0.5) });
+    const seconds = VIEW_INTERVALS[chartInterval][0];
+    const displayed = chartInterval === '1h' || (data.daily && chartInterval === '1d') ? b
+      : window.BCChartData.aggregate(arr.slice(-48), seconds).at(-1);
+    const previous = candlesShown.at(-1);
+    if (!displayed || displayed.time < (previous?.time ?? 0)) return b;
+    if (candlesShown !== arr) {
+      if (previous?.time === displayed.time) candlesShown[candlesShown.length - 1] = displayed;
+      else candlesShown.push(displayed);
+    }
+    series.update({ time: displayed.time, open: displayed.open, high: displayed.high, low: displayed.low, close: displayed.close });
+    vol.update(volumePoint(displayed, themeColors()));
+    if (!hoveredBar) paintReading();
     return b;
   }
   // Perps: the public Hyperliquid socket (trades move the price, the 1h candle channel moves the forming bar), the same
   // feed the numbers come from. Spot coins: the chart's Binance stream.
   function subscribeLive() {
-    if (A.hl) {
-      const coin = A.hl; let cur = null;
+    const a = A, generation = runGen;
+    const activeAsset = () => A === a && runGen === generation;
+    if (a.hl) {
+      const coin = a.hl; let cur = null;
       const s = M.hlLive([coin], {
         iv: '1h',
-        onCandle: (c, b) => { if (c !== coin) return; cur = onLiveBar(b) || cur; },
+        onCandle: (c, b) => { if (c !== coin || !activeAsset()) return; cur = onLiveBar(b) || cur; },
         onTrade: (c, px) => {
-          if (c !== coin || !(px > 0)) return;
+          if (c !== coin || !activeAsset() || !(px > 0)) return;
           if (cur) { cur.close = px; if (px > cur.high) cur.high = px; if (px < cur.low) cur.low = px; onLiveBar(Object.assign({}, cur)); }
           tick(px, cur ? (cur.close >= cur.open ? 1 : -1) : 1);
         },
       });
       offs.push(() => s.close()); return;
     }
-    const D = window.BCChartData; if (!D || !A.sym) return;
-    offs.push(D.subscribeBars(A.sym, data && data.daily ? '1d' : '1h', (b) => { if (onLiveBar(b)) tick(b.close, b.close >= b.open ? 1 : -1); }));
+    const D = window.BCChartData, sym = a.sym || a.chart; if (!D || !sym) return;
+    offs.push(D.subscribeBars(sym, data && data.daily ? '1d' : '1h', (b) => { if (activeAsset() && onLiveBar(b)) tick(b.close, b.close >= b.open ? 1 : -1); }));
   }
   function tick(px, dir) {
     if (!(px > 0)) return; const prev = live.px; live.px = px; live.lastTick = Date.now(); live.dir = dir;
@@ -1462,6 +1598,8 @@ ${manage ? '<div class="sig-pk-list"></div>' : ''}<div class="sig-pk-cands"></di
   function priceUnit(a) {
     if (a.points) return ctx.lang === 'vi' ? 'điểm' : 'pts';
     if (a.marketGroup === 'vn') return ctx.lang === 'vi' ? 'nghìn ₫' : 'k VND';
+    if (a.marketGroup === 'us') return 'USD';
+    if (a.cat === 'fx' && /^[A-Z]{6}$/.test(a.label)) return a.label.slice(3);
     return '';
   }
   function assetPrice(v) {
@@ -1482,11 +1620,11 @@ ${manage ? '<div class="sig-pk-list"></div>' : ''}<div class="sig-pk-cands"></di
   }
   function positionCountdown() {
     const cd = q('cd'); if (!cd || !series || !chart || !data) return;
-    const fresh = Date.now() - live.lastTick < 60000;
+    const fresh = (A.hl || A.spot) && chartInterval !== '1w' && Date.now() - live.lastTick < 60000;
     const y = live.px != null ? series.priceToCoordinate(live.px) : null;
     if (!fresh || y == null) { cd.hidden = true; return; }
     const ps = chart.priceScale('right').width();
-    const tf = data.daily ? '1d' : '1h'; cd.hidden = false; cd.textContent = C.countdown(C.remainTo(C.TF_MS[tf], Date.now()), tf);
+    const tf = chartInterval; cd.hidden = false; cd.textContent = C.countdown(C.remainTo(C.TF_MS[tf], Date.now()), tf);
     cd.style.top = (y + 18) + 'px'; cd.style.right = '0px'; cd.style.minWidth = Math.max(40, ps - 4) + 'px';
     cd.classList.toggle('cd-dn', live.dir < 0);
   }
@@ -1525,7 +1663,13 @@ ${manage ? '<div class="sig-pk-list"></div>' : ''}<div class="sig-pk-cands"></di
     q('nHist').textContent = data ? '(' + h.length + ')' : '';
     if (!h.length) { box.innerHTML = `<p class="sig-empty">${esc(T.noHist)}</p>`; return; }
     const rows = histOpen ? h : h.slice(0, C.HIST_VISIBLE); const cls = (v) => (v == null ? '' : v >= 0 ? 'is-up' : 'is-down');
-    box.innerHTML = `<table class="sig-tbl"><thead><tr><th>${esc(T.side)}</th><th>${esc(T.opened)}</th><th>${esc(T.closed)}</th><th class="r">${esc(T.entry)}</th><th class="r">${esc(T.exit)}</th><th class="r">${esc(T.pnlPct)}</th><th class="r">${esc(T.pnlR)}</th><th>${esc(T.hold)}</th></tr></thead><tbody>${rows.map((r) => `<tr><td class="sig-side-${r.side === 1 ? 'long' : 'short'}">${r.side === 1 ? 'LONG' : 'SHORT'}</td><td>${tf(r.t0)}</td><td>${tf(r.t1)}</td><td class="r">${assetPrice(r.entry)}</td><td class="r">${assetPrice(r.exit)}</td><td class="r ${cls(r.pct)}">${C.signed(r.pct, 2, '%')}</td><td class="r ${cls(r.r)}">${r.r == null ? '—' : C.signed(r.r, 2, 'R')}</td><td>${dur(r.dur)}</td></tr>`).join('')}</tbody></table>
+    const times = candlesShown.map((bar) => bar.time);
+    const label = ctx.lang === 'en' ? 'Show candle' : 'Xem nến';
+    const dateCell = (ms) => {
+      const time = markerDate(times, ms, VIEW_INTERVALS[chartInterval][0]);
+      return time == null ? tf(ms) : `<button type="button" class="sig-jump" data-sig-time="${time}" title="${label}" aria-label="${label} ${tf(ms)}">${tf(ms)}</button>`;
+    };
+    box.innerHTML = `<table class="sig-tbl"><thead><tr><th>${esc(T.side)}</th><th>${esc(T.opened)}</th><th>${esc(T.closed)}</th><th class="r">${esc(T.entry)}</th><th class="r">${esc(T.exit)}</th><th class="r">${esc(T.pnlPct)}</th><th class="r">${esc(T.pnlR)}</th><th>${esc(T.hold)}</th></tr></thead><tbody>${rows.map((r) => `<tr><td class="sig-side-${r.side === 1 ? 'long' : 'short'}">${r.side === 1 ? 'LONG' : 'SHORT'}</td><td>${dateCell(r.t0)}</td><td>${dateCell(r.t1)}</td><td class="r">${assetPrice(r.entry)}</td><td class="r">${assetPrice(r.exit)}</td><td class="r ${cls(r.pct)}">${C.signed(r.pct, 2, '%')}</td><td class="r ${cls(r.r)}">${r.r == null ? '—' : C.signed(r.r, 2, 'R')}</td><td>${dur(r.dur)}</td></tr>`).join('')}</tbody></table>
       ${h.length > C.HIST_VISIBLE ? `<button type="button" class="sig-more-h">${histOpen ? esc(T.collapse) : esc(T.more) + ' (' + (h.length - C.HIST_VISIBLE) + ')'}</button>` : ''}`;
   }
   let phBefore = null;
@@ -1592,8 +1736,13 @@ ${manage ? '<div class="sig-pk-list"></div>' : ''}<div class="sig-pk-cands"></di
   }
   // stocks: 20-session average traded value from the server row (VND for VN, USD for US)
   function paintLiqd(a) {
-    const kv = q('lqKv'); if (!kv) return; const lq = data && data.st && data.st.lq;
-    const v = lq == null ? '—' : a.stock === 'vn' ? C.fmtNum(lq / 1e9, 1) + ' ' + T.bnVnd : C.fmtUsdShort(lq);
+    const kv = q('lqKv'); if (!kv) return;
+    const window = data?.bars1d.slice(-20) || [];
+    const local = window.length === 20 && window.every((b) => b.close > 0 && b.volume > 0)
+      ? window.reduce((sum, b) => sum + b.close * b.volume, 0) / window.length : null;
+    const lq = local ?? data?.st.lq;
+    // VN candles quote thousands of VND per share, so their turnover is in thousands of VND too.
+    const v = !(lq > 0) ? '—' : a.stock === 'vn' ? C.fmtNum(lq / 1e6, 1) + ' ' + T.bnVnd : C.fmtUsdShort(lq);
     kv.innerHTML = `<div class="sig-kvr"><span>${esc(T.avgValue)}</span><b>${esc(v)}</b></div>`;
   }
   function renderWhale() {

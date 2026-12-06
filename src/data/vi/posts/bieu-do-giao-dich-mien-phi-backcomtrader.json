@@ -1,0 +1,62 @@
+{
+ "slug": "bieu-do-giao-dich-mien-phi-backcomtrader",
+ "lang": "vi",
+ "url": "/vi/bieu-do-giao-dich-mien-phi-backcomtrader",
+ "title": "Biểu đồ giao dịch miễn phí BackComTrader có gì?",
+ "seoTitle": "Biểu đồ giao dịch miễn phí BackComTrader có gì?",
+ "description": "Mở Chart trên trình duyệt để xem giá tham chiếu, thêm chỉ báo, vẽ vùng giá và so sánh nhiều mã. Người xem có thể mở biểu đồ chính ngay cả khi chưa có tài…",
+ "excerpt": "Mở Chart trên trình duyệt để xem giá tham chiếu, thêm chỉ báo, vẽ vùng giá và so sánh nhiều mã. Người xem có thể mở biểu đồ chính ngay cả khi chưa có tài khoản BackComTrader.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Bắt đầu và bố cục",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "start",
+ "seriesOrder": 1,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thiết lập trên Chart",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Cách kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "thu-trong-5-phut",
+   "text": "Bài thực hành trong 5 phút",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở biểu đồ miễn phí và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "mo-chart-khong-dang-nhap"
+ ],
+ "html": "<p>Mở Chart trên trình duyệt để xem giá tham chiếu, thêm chỉ báo, vẽ vùng giá và so sánh nhiều mã. Người xem có thể mở biểu đồ chính ngay cả khi chưa có tài khoản BackComTrader.</p>\n<h2 id=\"thao-tac\">Thiết lập trên Chart</h2>\n<p>Bắt đầu bằng một mã, một khung và một chỉ báo. Ví dụ mở HPG ở D1, xem OHLC của nến cuối đã đóng rồi thêm EMA20. Khi cần xem thị trường khác, đổi mã ở thanh trên và kiểm tra nguồn trước khi đọc giá.</p>\n<h2 id=\"cach-doc\">Cách kiểm tra</h2>\n<p>Tách ba nhu cầu trước khi chọn công cụ. Quan sát giá và vẽ vùng là luồng Chart, theo dõi tín hiệu có tab Signal theo quyền tài khoản, còn giá khớp thật nằm trong lịch sử giao dịch của sàn.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>HPG ở D1 có thể dùng nghìn đồng trong khi AAPL dùng USD. Việc hai mã cùng xuất hiện trên một màn hình không làm chúng có chung đơn vị. Muốn so diễn biến, đặt hai ô cạnh nhau và xét phần trăm trong cùng khoảng thời gian.</p>\n<h2 id=\"thu-trong-5-phut\">Bài thực hành trong 5 phút</h2>\n<ol><li>Mở HPG ở D1 và rê con trỏ lên nến cuối đã đóng. Ghi ngày, nguồn và giá đóng.</li><li>Thêm EMA20 rồi tạo bố cục hai ô. Giữ HPG ở ô thứ nhất, chuyển ô thứ hai sang VN-Index. Kiểm tra đồng bộ con trỏ theo thời gian.</li><li>Đặt một đường ngang bằng giá đóng đã ghi, rồi chụp ảnh. Mở lại liên kết trong cửa sổ riêng tư để thử luồng xem công khai.</li></ol><p>Kết quả cần có là hai chuỗi giá đúng phiên và một đường đánh dấu còn đọc được trong ảnh. Nếu thay bố cục mà hai ô tự đổi cùng mã, kiểm tra nút đồng bộ mã. Giữ loại trục và nguồn nhất quán khi so với biểu đồ ở sàn.</p><p>Chart miễn phí phù hợp cho bước quan sát và ghi lại bối cảnh. Muốn dùng giá trong lệnh thật, kiểm tra trực tiếp báo giá và quy cách hợp đồng của tài khoản sàn. Nếu cần push hay đồng bộ qua tài khoản, kiểm tra từng quyền riêng của công cụ.</p>\n<h2 id=\"xem-bieu-do\">Mở biểu đồ miễn phí và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?sym=VN%3AHPG&amp;tf=1d\">Mở Chart miễn phí trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/mo-chart-khong-dang-nhap\">Cách mở Chart BackComTrader khi chưa đăng nhập</a></li></ul>"
+}

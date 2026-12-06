@@ -1,0 +1,59 @@
+{
+ "slug": "signal-doc-lich-su-va-thoi-gian-giu",
+ "lang": "vi",
+ "url": "/vi/signal-doc-lich-su-va-thoi-gian-giu",
+ "title": "Cách đọc lịch sử Signal theo giá và thời gian giữ",
+ "seoTitle": "Cách đọc lịch sử Signal theo giá và thời gian giữ",
+ "description": "Bảng Lịch sử hiển thị các cặp tín hiệu hoàn tất theo quy ước của từng thị trường. Giá và thời gian mô tả bộ máy tính, phù hợp để đối chiếu mốc với nến.",
+ "excerpt": "Bảng Lịch sử hiển thị các cặp tín hiệu hoàn tất theo quy ước của từng thị trường. Giá và thời gian mô tả bộ máy tính, phù hợp để đối chiếu mốc với nến.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Tab Signal",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "signal",
+ "seriesOrder": 91,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thao tác trong Signal",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Đọc dữ liệu theo thị trường",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở Signal và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "signal-doc-thanh-khoan-trung-binh-co-phieu",
+  "signal-tinh-pnl-r-tu-dung-ban-dau",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>Bảng Lịch sử hiển thị các cặp tín hiệu hoàn tất theo quy ước của từng thị trường. Giá và thời gian mô tả bộ máy tính, phù hợp để đối chiếu mốc với nến.</p>\n<h2 id=\"thao-tac\">Thao tác trong Signal</h2>\n<p>Chọn mã, vào Lịch sử, ghi ngày mở và đóng của một dòng. Đưa con trỏ tới mốc tương ứng trên chart. Dùng nút mở thêm nếu cần xem các bản ghi cũ hơn và danh sách đủ dài.</p>\n<h2 id=\"cach-doc\">Đọc dữ liệu theo thị trường</h2>\n<p>Thời gian giữ có thể tính theo thời gian trôi, còn số nến phản ánh phiên có dữ liệu. Khi so lịch sử hai mã, đọc cả thời gian, khung và nguồn để tránh ghép sai.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Một tín hiệu mở thứ Sáu và đóng thứ Hai có thời gian giữ gồm cuối tuần, dù chart cổ phiếu không có nến mới trong các ngày nghỉ.</p>\n<h2 id=\"xem-bieu-do\">Mở Signal và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?tab=signal&amp;sig=v%3Ahpg\">Mở Signal trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/signal-doc-thanh-khoan-trung-binh-co-phieu\">Đọc thanh khoản 20 phiên của cổ phiếu trong Signal</a></li></ul>"
+}

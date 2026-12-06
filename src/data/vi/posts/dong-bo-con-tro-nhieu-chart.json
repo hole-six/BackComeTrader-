@@ -1,0 +1,59 @@
+{
+ "slug": "dong-bo-con-tro-nhieu-chart",
+ "lang": "vi",
+ "url": "/vi/dong-bo-con-tro-nhieu-chart",
+ "title": "Đồng bộ con trỏ để so hai biểu đồ tại cùng thời điểm",
+ "seoTitle": "Đồng bộ con trỏ để so hai biểu đồ tại cùng thời điểm",
+ "description": "Đồng bộ con trỏ cho phép tìm cùng một ngày hoặc giờ khi xem hai khu vực biểu đồ. Cách này hữu ích khi cần phân biệt thay đổi của cả thị trường với chuyển…",
+ "excerpt": "Đồng bộ con trỏ cho phép tìm cùng một ngày hoặc giờ khi xem hai khu vực biểu đồ. Cách này hữu ích khi cần phân biệt thay đổi của cả thị trường với chuyển động riêng của một mã.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Bắt đầu và bố cục",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "start",
+ "seriesOrder": 10,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thiết lập trên Chart",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Cách kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở biểu đồ miễn phí và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "tao-watchlist-da-thi-truong",
+  "bo-cuc-chart-hai-o",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>Đồng bộ con trỏ cho phép tìm cùng một ngày hoặc giờ khi xem hai khu vực biểu đồ. Cách này hữu ích khi cần phân biệt thay đổi của cả thị trường với chuyển động riêng của một mã.</p>\n<h2 id=\"thao-tac\">Thiết lập trên Chart</h2>\n<p>Mở hai ô, kiểm tra hai tài sản cùng khung và bật đồng bộ con trỏ trong phần Bố cục. Chọn nến có mốc sự kiện rồi đọc chú giải cả hai. Ghi ngày giờ chung trước khi ghi OHLC riêng từng ô.</p>\n<h2 id=\"cach-doc\">Cách kiểm tra</h2>\n<p>Con trỏ đồng bộ theo tọa độ thời gian. Hai nguồn có lịch phiên khác nhau có thể không có nến cùng vị trí. Kiểm tra múi giờ và tìm nến gần nhất nếu một bên thiếu, đồng thời ghi rõ sự khác nhau.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>So cổ phiếu HPG với VN-Index trong một phiên biến động. Nếu cả hai nến cùng ngày nhưng biên độ phần trăm khác, xem thêm tương quan các phiên khác trước khi diễn giải đó là một xu hướng.</p>\n<h2 id=\"xem-bieu-do\">Mở biểu đồ miễn phí và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?sym=VN%3AHPG&amp;tf=1d\">Mở Chart miễn phí trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/tao-watchlist-da-thi-truong\">Tạo danh sách theo dõi vàng, cổ phiếu và crypto</a></li></ul>"
+}

@@ -1,0 +1,59 @@
+{
+ "slug": "signal-tinh-pnl-r-tu-dung-ban-dau",
+ "lang": "vi",
+ "url": "/vi/signal-tinh-pnl-r-tu-dung-ban-dau",
+ "title": "Hiểu chỉ số R trong bảng Signal",
+ "seoTitle": "Hiểu chỉ số R trong bảng Signal",
+ "description": "R lấy khoảng rủi ro ban đầu giữa giá vào tham chiếu và mức dừng gốc làm đơn vị. Một kết quả R giúp so khoảng dịch chuyển mà không cần đổi sang tiền của…",
+ "excerpt": "R lấy khoảng rủi ro ban đầu giữa giá vào tham chiếu và mức dừng gốc làm đơn vị. Một kết quả R giúp so khoảng dịch chuyển mà không cần đổi sang tiền của tài khoản.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Tab Signal",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "signal",
+ "seriesOrder": 90,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thao tác trong Signal",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Đọc dữ liệu theo thị trường",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở Signal và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "signal-doc-lich-su-va-thoi-gian-giu",
+  "signal-doc-xu-huong-d1-w1-khong-cung-chieu",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>R lấy khoảng rủi ro ban đầu giữa giá vào tham chiếu và mức dừng gốc làm đơn vị. Một kết quả R giúp so khoảng dịch chuyển mà không cần đổi sang tiền của tài khoản.</p>\n<h2 id=\"thao-tac\">Thao tác trong Signal</h2>\n<p>Mở một mã có lịch sử, ghi giá vào và giá ra cùng chiều Long hoặc Short. Nếu có dữ liệu dừng gốc, tính độ rộng tuyệt đối từ vào tới dừng, rồi chia dịch chuyển theo chiều tín hiệu cho độ rộng đó.</p>\n<h2 id=\"cach-doc\">Đọc dữ liệu theo thị trường</h2>\n<p>Mức dừng hiện tại có thể đã được điều chỉnh. R dựa vào mức rủi ro ban đầu nên không thể suy lại đầy đủ nếu thiếu dừng gốc. Phí, spread và độ trượt của lệnh thật nằm ngoài phép đo tham chiếu.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Giá vào 100, dừng gốc 98, giá tham chiếu 104 cho +2R trong ví dụ Long. Nếu mức dừng sau đó nâng lên 101, 1R vẫn tính từ khoảng 100 đến 98.</p>\n<h2 id=\"xem-bieu-do\">Mở Signal và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?tab=signal&amp;sig=btc\">Mở Signal trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/signal-doc-lich-su-va-thoi-gian-giu\">Cách đọc lịch sử Signal theo giá và thời gian giữ</a></li></ul>"
+}

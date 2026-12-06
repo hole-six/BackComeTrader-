@@ -1,0 +1,64 @@
+{
+ "slug": "chart-mien-phi-va-goi-bieu-do-tra-phi",
+ "lang": "vi",
+ "url": "/vi/chart-mien-phi-va-goi-bieu-do-tra-phi",
+ "title": "Khi nào chart miễn phí đủ dùng, khi nào cần gói trả phí?",
+ "seoTitle": "Khi nào chart miễn phí đủ dùng, khi nào cần gói trả phí?",
+ "description": "Hãy đánh giá bằng thao tác bạn lặp lại hằng tuần. Một nền tảng có thể cho xem giá miễn phí và thu phí ở giới hạn chỉ báo, bố cục, cảnh báo hoặc dữ liệu sàn.",
+ "excerpt": "Hãy đánh giá bằng thao tác bạn lặp lại hằng tuần. Một nền tảng có thể cho xem giá miễn phí và thu phí ở giới hạn chỉ báo, bố cục, cảnh báo hoặc dữ liệu sàn.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Bắt đầu và bố cục",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "start",
+ "seriesOrder": 3,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thiết lập trên Chart",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Cách kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "doi-chieu-bang-goi",
+   "text": "Đối chiếu một trường hợp cụ thể",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở biểu đồ miễn phí và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "doc-gia-theo-nguon-tren-chart",
+  "mo-chart-khong-dang-nhap",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>Hãy đánh giá bằng thao tác bạn lặp lại hằng tuần. Một nền tảng có thể cho xem giá miễn phí và thu phí ở giới hạn chỉ báo, bố cục, cảnh báo hoặc dữ liệu sàn.</p>\n<h2 id=\"thao-tac\">Thiết lập trên Chart</h2>\n<p>Lập danh sách bốn nhu cầu gồm số biểu đồ cùng lúc, chỉ báo, loại cảnh báo và nguồn dữ liệu. Thử trước trên BackComTrader bằng một phiên thật. Sau đó đối chiếu bảng gói chính thức của nền tảng bạn đang cân nhắc ở ngày kiểm tra.</p>\n<h2 id=\"cach-doc\">Cách kiểm tra</h2>\n<p>Chi phí dữ liệu sàn, phạm vi tài sản và điều kiện cảnh báo có thể khác với phí công cụ. Hãy thử đúng mã và khung của bạn. Nếu công việc là xem nến vàng và đánh dấu vùng giá, kết quả thử trực tiếp có ý nghĩa hơn tên gói.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Người hay mở vàng, BTC và VN-Index cùng lúc nên thử bố cục nhiều ô trước. Người cần một nguồn dữ liệu sàn cụ thể nên kiểm tra mã sàn đó, múi giờ phiên và mức trễ trước khi so chi phí.</p>\n<h2 id=\"doi-chieu-bang-goi\">Đối chiếu một trường hợp cụ thể</h2>\n<p>Tại thời điểm kiểm tra ngày 06/12/2026, <a href=\"https://www.tradingview.com/pricing/\">bảng gói của TradingView</a> ghi Basic có 1 biểu đồ mỗi tab và 2 chỉ báo mỗi biểu đồ. Các gói cao hơn tăng giới hạn. BackComTrader có bố cục nhiều ô và chỉ báo ngay trong Chart công khai. Hai công cụ có thể khác nhau về feed, lịch sử, cách tính và khả năng tích hợp.</p><table><thead><tr><th>Nhu cầu</th><th>Cách kiểm tra trước khi chọn gói</th></tr></thead><tbody><tr><td>Cùng lúc hai khung của vàng</td><td>Mở hai ô XAUUSD H1 và D1, tắt đồng bộ khung, giữ đồng bộ mã. Kiểm tra vùng thời gian sau khi đổi bố cục.</td></tr><tr><td>Cần một feed đã xác định</td><td>Mở đúng mã và kiểm tra tên nhà cung cấp, ngày giờ nến, quyền dữ liệu và độ trễ.</td></tr><tr><td>Cảnh báo khi đóng trình duyệt</td><td>Thử đúng kênh và thiết bị cần dùng. Kiểm tra quyền thông báo và tình trạng đăng nhập.</td></tr></tbody></table><p>Bắt đầu bằng một công việc bạn có thể kiểm tra ngay. Nếu Chart công khai đã giải quyết việc đó, ghi lại cấu hình đã thử. Nếu một thao tác còn thiếu, định danh đúng tính năng và nguồn cần mua trước khi so mức phí.</p>\n<h2 id=\"xem-bieu-do\">Mở biểu đồ miễn phí và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?sym=XAUUSD&amp;tf=1d\">Mở Chart miễn phí trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"https://www.tradingview.com/pricing/\">Bảng gói và tính năng của TradingView</a></li><li><a href=\"/vi/doc-gia-theo-nguon-tren-chart\">Cách đọc tên nguồn giá trên Chart</a></li></ul>"
+}

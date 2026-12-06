@@ -1,0 +1,59 @@
+{
+ "slug": "signal-phan-biet-dong-tien-va-khoi-luong",
+ "lang": "vi",
+ "url": "/vi/signal-phan-biet-dong-tien-va-khoi-luong",
+ "title": "Phân biệt khối lượng với dòng tiền khối ngoại trong Signal",
+ "seoTitle": "Phân biệt khối lượng với dòng tiền khối ngoại trong Signal",
+ "description": "Khối lượng toàn thị trường không cho biết giao dịch do tài khoản trong nước, nước ngoài hay tự doanh thực hiện. Hai nhóm thông tin cần các nguồn khác nhau.",
+ "excerpt": "Khối lượng toàn thị trường không cho biết giao dịch do tài khoản trong nước, nước ngoài hay tự doanh thực hiện. Hai nhóm thông tin cần các nguồn khác nhau.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Tab Signal",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "signal",
+ "seriesOrder": 93,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thao tác trong Signal",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Đọc dữ liệu theo thị trường",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở Signal và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "signal-watchlist-doi-ma-va-giu-nhom",
+  "signal-doc-thanh-khoan-trung-binh-co-phieu",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>Khối lượng toàn thị trường không cho biết giao dịch do tài khoản trong nước, nước ngoài hay tự doanh thực hiện. Hai nhóm thông tin cần các nguồn khác nhau.</p>\n<h2 id=\"thao-tac\">Thao tác trong Signal</h2>\n<p>Mở Signal của cổ phiếu để xem nến, cột volume và thanh khoản. Nếu cần dữ liệu khối ngoại, ghi ngày, mã và đi tới nguồn công bố có phân nhóm nhà đầu tư rồi đối chiếu theo từng phiên.</p>\n<h2 id=\"cach-doc\">Đọc dữ liệu theo thị trường</h2>\n<p>Một nến tăng kèm volume lớn vẫn có cả bên mua và bên bán. Không suy ra mua ròng nước ngoài, tự doanh hay một cơ cấu nhà đầu tư cụ thể từ màu nến.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Giả sử HPG giao dịch 15 triệu cổ phiếu trong phiên. Bạn biết quy mô giao dịch theo feed nhưng chưa biết khối ngoại mua ròng bao nhiêu. Đó là trường dữ liệu khác.</p>\n<h2 id=\"xem-bieu-do\">Mở Signal và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?tab=signal&amp;sig=v%3Ahpg\">Mở Signal trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/signal-watchlist-doi-ma-va-giu-nhom\">Tạo watchlist riêng trong tab Signal</a></li></ul>"
+}

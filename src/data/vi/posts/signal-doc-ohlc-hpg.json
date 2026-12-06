@@ -1,0 +1,59 @@
+{
+ "slug": "signal-doc-ohlc-hpg",
+ "lang": "vi",
+ "url": "/vi/signal-doc-ohlc-hpg",
+ "title": "Đọc OHLC và khối lượng một nến trong Signal",
+ "seoTitle": "Đọc OHLC và khối lượng một nến trong Signal",
+ "description": "Dòng OHLC trong Signal cho biết giá mở, cao, thấp và đóng của nến đang đọc. Nếu nguồn có khối lượng, số volume cho biết dữ liệu của chính nến đó.",
+ "excerpt": "Dòng OHLC trong Signal cho biết giá mở, cao, thấp và đóng của nến đang đọc. Nếu nguồn có khối lượng, số volume cho biết dữ liệu của chính nến đó.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Tab Signal",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "signal",
+ "seriesOrder": 85,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thao tác trong Signal",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Đọc dữ liệu theo thị trường",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở Signal và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "signal-tat-mo-volume-de-doc-nen",
+  "signal-btc-chon-h1-h4-d1",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>Dòng OHLC trong Signal cho biết giá mở, cao, thấp và đóng của nến đang đọc. Nếu nguồn có khối lượng, số volume cho biết dữ liệu của chính nến đó.</p>\n<h2 id=\"thao-tac\">Thao tác trong Signal</h2>\n<p>Mở HPG rồi đưa con trỏ vào một nến D1 đã đóng. Ghi ngày và giá ở bốn trường. Đưa con trỏ ra khỏi đồ thị để dòng thông tin trở về nến mới nhất.</p>\n<h2 id=\"cach-doc\">Đọc dữ liệu theo thị trường</h2>\n<p>Với nến tuần, các mức High và Low là biên của nến tuần, nên không thể đọc như một phiên riêng. Luôn ghi khung khi chụp ảnh giá và volume.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Giả sử D1 có O 20, H 20,4, L 19,9 và C 20,2. Biên độ phiên là 0,5 nghìn đồng, còn giá đóng cao hơn mở 0,2 nghìn đồng.</p>\n<h2 id=\"xem-bieu-do\">Mở Signal và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?tab=signal&amp;sig=v%3Ahpg\">Mở Signal trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/signal-tat-mo-volume-de-doc-nen\">Bật tắt khối lượng trong Signal để đọc nến rõ hơn</a></li></ul>"
+}

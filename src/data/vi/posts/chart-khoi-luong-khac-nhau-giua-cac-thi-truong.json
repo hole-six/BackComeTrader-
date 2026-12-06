@@ -1,0 +1,59 @@
+{
+ "slug": "chart-khoi-luong-khac-nhau-giua-cac-thi-truong",
+ "lang": "vi",
+ "url": "/vi/chart-khoi-luong-khac-nhau-giua-cac-thi-truong",
+ "title": "Vì sao khối lượng chart cổ phiếu, forex và crypto khác?",
+ "seoTitle": "Vì sao khối lượng chart cổ phiếu, forex và crypto khác?",
+ "description": "Khối lượng phụ thuộc sản phẩm và feed. Cổ phiếu có thể dùng số cổ phiếu, hợp đồng dùng số hợp đồng, còn forex có thể dùng số tick hoặc không có trường…",
+ "excerpt": "Khối lượng phụ thuộc sản phẩm và feed. Cổ phiếu có thể dùng số cổ phiếu, hợp đồng dùng số hợp đồng, còn forex có thể dùng số tick hoặc không có trường khối lượng nhất quán.",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức",
+ "categories": [
+  "kien-thuc"
+ ],
+ "tags": [
+  "Thị trường và dữ liệu",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "markets",
+ "seriesOrder": 39,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Mở đúng mã và nguồn",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Điểm cần đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở biểu đồ miễn phí và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "chart-doi-ma-khi-bieu-do-khong-co-du-lieu",
+  "chart-vang-futures-gc-va-spot-xauusd",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>Khối lượng phụ thuộc sản phẩm và feed. Cổ phiếu có thể dùng số cổ phiếu, hợp đồng dùng số hợp đồng, còn forex có thể dùng số tick hoặc không có trường khối lượng nhất quán.</p>\n<h2 id=\"thao-tac\">Mở đúng mã và nguồn</h2>\n<p>Chọn cùng một mã trên nhiều phiên và đọc nhãn nguồn. Hãy xem khi nào cột volume thay đổi, có ngày không có dữ liệu hoặc có đơn vị riêng. Khi so chéo thị trường, đưa dữ liệu về tỷ lệ so với trung bình riêng từng mã.</p>\n<h2 id=\"cach-doc\">Điểm cần đối chiếu</h2>\n<p>Cột trống và giá trị bằng không cần được xem theo chất lượng feed. Tránh suy ra thị trường không có giao dịch chỉ từ việc nguồn tham chiếu không trả volume.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Số 10 triệu ở cổ phiếu và số 10 triệu ở crypto có thể đại diện hai đại lượng khác. Thay vào đó đọc khối lượng mỗi mã hiện tại bằng bao nhiêu lần mức trung bình của chính nó.</p>\n<h2 id=\"xem-bieu-do\">Mở biểu đồ miễn phí và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?sym=VN%3AHPG&amp;tf=1d\">Mở Chart miễn phí trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/chart-doi-ma-khi-bieu-do-khong-co-du-lieu\">Cách kiểm tra khi biểu đồ một mã không có nến</a></li></ul>"
+}

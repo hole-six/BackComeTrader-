@@ -1,0 +1,59 @@
+{
+ "slug": "bieu-do-nen-dang-chay-va-da-dong",
+ "lang": "vi",
+ "url": "/vi/bieu-do-nen-dang-chay-va-da-dong",
+ "title": "Phân biệt nến đang chạy và nến đã đóng",
+ "seoTitle": "Phân biệt nến đang chạy và nến đã đóng",
+ "description": "Nến cuối có thể thay đổi cho tới khi khung kết thúc. Nến trước đó thường đã hoàn thành, trừ trường hợp nguồn chỉnh dữ liệu hoặc có lỗi đồng bộ.",
+ "excerpt": "Nến cuối có thể thay đổi cho tới khi khung kết thúc. Nến trước đó thường đã hoàn thành, trừ trường hợp nguồn chỉnh dữ liệu hoặc có lỗi đồng bộ.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Bắt đầu và bố cục",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "start",
+ "seriesOrder": 8,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thiết lập trên Chart",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Cách kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở biểu đồ miễn phí và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "bo-cuc-chart-hai-o",
+  "doc-ohlc-voi-con-tro-chart",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>Nến cuối có thể thay đổi cho tới khi khung kết thúc. Nến trước đó thường đã hoàn thành, trừ trường hợp nguồn chỉnh dữ liệu hoặc có lỗi đồng bộ.</p>\n<h2 id=\"thao-tac\">Thiết lập trên Chart</h2>\n<p>Mở một mã đang có giao dịch, quan sát High, Low, Close của nến ngoài cùng và nến ngay trước. Nếu giá thay đổi mà chỉ nến cuối được cập nhật, bạn đang xem hai trạng thái khác nhau của dữ liệu.</p>\n<h2 id=\"cach-doc\">Cách kiểm tra</h2>\n<p>Khi dùng chỉ báo hoặc quy tắc phá vùng, ghi rõ điều kiện được đánh giá trong nến hay sau khi nến đóng. Quy tắc khác nhau có thể cho kết quả khác dù dùng cùng dữ liệu và khung.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Vùng 2.400 có thể được chạm trong H1 rồi đóng dưới mức đó. Quy tắc có điều kiện chạm đã xảy ra, còn quy tắc đợi nến đóng trên 2.400 vẫn chưa đạt.</p>\n<h2 id=\"xem-bieu-do\">Mở biểu đồ miễn phí và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?sym=XAUUSD&amp;tf=1h\">Mở Chart miễn phí trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/bo-cuc-chart-hai-o\">Mở bố cục hai biểu đồ trên BackComTrader</a></li></ul>"
+}

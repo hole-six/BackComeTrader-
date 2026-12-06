@@ -1,0 +1,59 @@
+{
+ "slug": "tao-watchlist-da-thi-truong",
+ "lang": "vi",
+ "url": "/vi/tao-watchlist-da-thi-truong",
+ "title": "Tạo danh sách theo dõi vàng, cổ phiếu và crypto",
+ "seoTitle": "Tạo danh sách theo dõi vàng, cổ phiếu và crypto",
+ "description": "Danh sách theo dõi giúp đổi mã nhanh. Một danh sách hiệu quả được tổ chức theo câu hỏi bạn cần trả lời, chẳng hạn theo dõi thị trường đầu phiên hoặc đọc…",
+ "excerpt": "Danh sách theo dõi giúp đổi mã nhanh. Một danh sách hiệu quả được tổ chức theo câu hỏi bạn cần trả lời, chẳng hạn theo dõi thị trường đầu phiên hoặc đọc nhóm tài sản rủi ro.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Bắt đầu và bố cục",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "start",
+ "seriesOrder": 11,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thiết lập trên Chart",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Cách kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở biểu đồ miễn phí và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "chia-se-link-chart-co-ma-va-khung",
+  "dong-bo-con-tro-nhieu-chart",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>Danh sách theo dõi giúp đổi mã nhanh. Một danh sách hiệu quả được tổ chức theo câu hỏi bạn cần trả lời, chẳng hạn theo dõi thị trường đầu phiên hoặc đọc nhóm tài sản rủi ro.</p>\n<h2 id=\"thao-tac\">Thiết lập trên Chart</h2>\n<p>Mở Danh sách rồi tạo nhóm riêng cho cổ phiếu Việt Nam và nhóm tài sản quốc tế. Chọn mã từ ô tìm kiếm để duy trì đúng nguồn. Có thể bắt đầu với HPG, VN-Index, XAUUSD và BTCUSDT trước khi mở rộng.</p>\n<h2 id=\"cach-doc\">Cách kiểm tra</h2>\n<p>Gắn tên nhóm dễ hiểu, chẳng hạn Cổ phiếu D1 hoặc Vĩ mô mỗi sáng. Kiểm tra thứ tự ưu tiên và loại mã bạn không còn theo dõi. Link danh sách hoặc tùy chọn đồng bộ phụ thuộc chức năng và tài khoản đang dùng.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Nếu có hai mã vàng, ghi chú mã nào là giao ngay và mã nào là tương lai. Việc nhìn thấy hai dòng cùng mô tả vàng nhưng chênh giá là cơ hội kiểm tra loại sản phẩm trước khi tìm lỗi.</p>\n<h2 id=\"xem-bieu-do\">Mở biểu đồ miễn phí và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?sym=XAUUSD&amp;tf=1d\">Mở Chart miễn phí trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/chia-se-link-chart-co-ma-va-khung\">Chia sẻ link Chart giữ đúng mã và khung thời gian</a></li></ul>"
+}

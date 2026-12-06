@@ -1,0 +1,59 @@
+{
+ "slug": "signal-tim-hpg-doi-ma-tren-thanh-tren",
+ "lang": "vi",
+ "url": "/vi/signal-tim-hpg-doi-ma-tren-thanh-tren",
+ "title": "Tìm HPG và đổi mã ngay trong Signal",
+ "seoTitle": "Tìm HPG và đổi mã ngay trong Signal",
+ "description": "Ô đổi mã nằm phía trên biểu đồ Signal và dùng danh mục thị trường chung với Chart. Bạn có thể gõ mã, tên hoặc mã đầy đủ của nhóm tài sản.",
+ "excerpt": "Ô đổi mã nằm phía trên biểu đồ Signal và dùng danh mục thị trường chung với Chart. Bạn có thể gõ mã, tên hoặc mã đầy đủ của nhóm tài sản.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Tab Signal",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "signal",
+ "seriesOrder": 82,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thao tác trong Signal",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Đọc dữ liệu theo thị trường",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở Signal và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "signal-doi-d1-w1-hpg",
+  "signal-backcomtrader-la-gi-va-quyen-truy-cap",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>Ô đổi mã nằm phía trên biểu đồ Signal và dùng danh mục thị trường chung với Chart. Bạn có thể gõ mã, tên hoặc mã đầy đủ của nhóm tài sản.</p>\n<h2 id=\"thao-tac\">Thao tác trong Signal</h2>\n<p>Mở Signal, bấm tên mã hoặc Đổi mã biểu đồ. Gõ HPG hoặc Hòa Phát, chọn đúng kết quả rồi kiểm tra tiêu đề, nguồn và đơn vị. Sau đó thử FPT để đối chiếu phần nến và lịch sử đã đổi theo mã.</p>\n<h2 id=\"cach-doc\">Đọc dữ liệu theo thị trường</h2>\n<p>Nếu dùng tên, xem sàn hoặc nhóm thị trường trong kết quả trước khi chọn. Nếu mã có nhưng thiếu nến của nguồn, đọc trạng thái thiếu dữ liệu. Bạn có thể mở Chart chính để kiểm tra mã và khung khác.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Đổi nhanh từ FPT sang HPG rồi nhìn OHLC và trạng thái dưới biểu đồ. Khi tiêu đề đã là HPG, dữ liệu FPT về trễ không được dùng để ghi giá cho HPG.</p>\n<h2 id=\"xem-bieu-do\">Mở Signal và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?tab=signal&amp;sig=v%3Ahpg\">Mở Signal trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/signal-doi-d1-w1-hpg\">Đổi D1 và W1 trong Signal HPG</a></li></ul>"
+}

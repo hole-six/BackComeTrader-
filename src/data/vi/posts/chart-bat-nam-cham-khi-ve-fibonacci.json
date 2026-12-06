@@ -1,0 +1,59 @@
+{
+ "slug": "chart-bat-nam-cham-khi-ve-fibonacci",
+ "lang": "vi",
+ "url": "/vi/chart-bat-nam-cham-khi-ve-fibonacci",
+ "title": "Bật nam châm để neo Fibonacci đúng giá nến",
+ "seoTitle": "Bật nam châm để neo Fibonacci đúng giá nến",
+ "description": "Nam châm hỗ trợ đưa điểm vẽ tới các giá trên nến thay vì một điểm pixel ngẫu nhiên. Đây là cách giữ phép đo nhất quán khi trục giá có nhiều chữ số.",
+ "excerpt": "Nam châm hỗ trợ đưa điểm vẽ tới các giá trên nến thay vì một điểm pixel ngẫu nhiên. Đây là cách giữ phép đo nhất quán khi trục giá có nhiều chữ số.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Vẽ và ghi chú",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "drawing",
+ "seriesOrder": 66,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thao tác trên biểu đồ",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Cách kiểm tra ghi chú",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở biểu đồ miễn phí và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "chart-fibonacci-thoai-lui-xac-nhan-huong-keo",
+  "chart-kenh-song-song-kiem-tra-do-doc",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>Nam châm hỗ trợ đưa điểm vẽ tới các giá trên nến thay vì một điểm pixel ngẫu nhiên. Đây là cách giữ phép đo nhất quán khi trục giá có nhiều chữ số.</p>\n<h2 id=\"thao-tac\">Thao tác trên biểu đồ</h2>\n<p>Bật nam châm trong thanh vẽ, chọn Fibonacci và neo theo các mức giá bạn đã xác định. Phóng gần nến để phân biệt High, Low và Close. Kiểm tra nhãn giá của điểm neo sau khi đặt.</p>\n<h2 id=\"cach-doc\">Cách kiểm tra ghi chú</h2>\n<p>Độ chính xác thao tác không xác định điểm neo nào phù hợp với phân tích. Ghi tiêu chí chọn nhịp và chiều kéo, rồi dùng nguyên hai điểm khi thảo luận mức hồi.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Kéo từ đáy 100 đến đỉnh 120 để đọc một nhịp tăng. Nếu điểm cuối vô tình bắt vào Close 118, các mức hồi sẽ lệch, vì vậy cần xem nhãn sau khi đặt.</p>\n<h2 id=\"xem-bieu-do\">Mở biểu đồ miễn phí và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?sym=US%3AAAPL&amp;tf=1d\">Mở Chart miễn phí trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/chart-fibonacci-thoai-lui-xac-nhan-huong-keo\">Kiểm tra chiều kéo Fibonacci thoái lui</a></li></ul>"
+}

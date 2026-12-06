@@ -1,0 +1,59 @@
+{
+ "slug": "chart-eth-cuoi-tuan-va-phien-thu-hai",
+ "lang": "vi",
+ "url": "/vi/chart-eth-cuoi-tuan-va-phien-thu-hai",
+ "title": "Đọc ETH cuối tuần bên cạnh thị trường có phiên",
+ "seoTitle": "Đọc ETH cuối tuần bên cạnh thị trường có phiên",
+ "description": "Crypto thường có giao dịch xuyên cuối tuần. Cổ phiếu hoặc một số thị trường tham chiếu tạm nghỉ, nên hai chuỗi có thể không có nến mới cùng lúc.",
+ "excerpt": "Crypto thường có giao dịch xuyên cuối tuần. Cổ phiếu hoặc một số thị trường tham chiếu tạm nghỉ, nên hai chuỗi có thể không có nến mới cùng lúc.",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức",
+ "categories": [
+  "kien-thuc"
+ ],
+ "tags": [
+  "Thị trường và dữ liệu",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "markets",
+ "seriesOrder": 36,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Mở đúng mã và nguồn",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Điểm cần đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở biểu đồ miễn phí và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "chart-dau-wti-kiem-tra-loai-hop-dong",
+  "chart-btcusdt-spot-va-perp",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>Crypto thường có giao dịch xuyên cuối tuần. Cổ phiếu hoặc một số thị trường tham chiếu tạm nghỉ, nên hai chuỗi có thể không có nến mới cùng lúc.</p>\n<h2 id=\"thao-tac\">Mở đúng mã và nguồn</h2>\n<p>Mở ETHUSDT D1 và một cổ phiếu D1. So ba ngày quanh cuối tuần, đánh dấu ngày có dữ liệu và ngày không có. Dùng timestamp của nến để lập ghi chú thay vì chỉ nhìn vị trí ngang.</p>\n<h2 id=\"cach-doc\">Điểm cần đối chiếu</h2>\n<p>Nếu biểu đồ bên phải không có nến cùng ngày, chọn phiên gần nhất và ghi độ lệch thời gian. Cuối tuần không nên diễn giải mức của một thị trường đang đóng như báo giá mới.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>ETH có thể tạo hai nến mới trước khi thị trường cổ phiếu mở phiên kế tiếp. Khi đọc phản ứng ngày thứ Hai, phân biệt thời gian đã trôi và số phiên hiện trên chart.</p>\n<h2 id=\"xem-bieu-do\">Mở biểu đồ miễn phí và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?sym=ETHUSDT&amp;tf=1d\">Mở Chart miễn phí trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/chart-dau-wti-kiem-tra-loai-hop-dong\">Tìm đúng nguồn khi xem biểu đồ dầu WTI</a></li></ul>"
+}

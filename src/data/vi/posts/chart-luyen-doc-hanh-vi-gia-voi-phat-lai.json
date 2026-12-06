@@ -1,0 +1,59 @@
+{
+ "slug": "chart-luyen-doc-hanh-vi-gia-voi-phat-lai",
+ "lang": "vi",
+ "url": "/vi/chart-luyen-doc-hanh-vi-gia-voi-phat-lai",
+ "title": "Luyện đọc hành vi giá với tính năng phát lại khi khả dụng",
+ "seoTitle": "Luyện đọc hành vi giá với tính năng phát lại khi khả dụng",
+ "description": "Phát lại giúp luyện đánh giá dữ liệu theo thứ tự. Bạn có thể ghi dự đoán trước khi thấy các nến kế tiếp và kiểm tra xem mình có đổi quy tắc theo kết quả…",
+ "excerpt": "Phát lại giúp luyện đánh giá dữ liệu theo thứ tự. Bạn có thể ghi dự đoán trước khi thấy các nến kế tiếp và kiểm tra xem mình có đổi quy tắc theo kết quả hay không.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Vẽ và ghi chú",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "drawing",
+ "seriesOrder": 80,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thao tác trên biểu đồ",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Cách kiểm tra ghi chú",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở biểu đồ miễn phí và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "chart-ve-ho-tro-khang-cu-bang-vung",
+  "chart-ghi-lai-phan-tich-khong-dat-lenh",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>Phát lại giúp luyện đánh giá dữ liệu theo thứ tự. Bạn có thể ghi dự đoán trước khi thấy các nến kế tiếp và kiểm tra xem mình có đổi quy tắc theo kết quả hay không.</p>\n<h2 id=\"thao-tac\">Thao tác trên biểu đồ</h2>\n<p>Nếu dùng Training của chart hub, chọn một bài hoặc nguồn phát lại có dữ liệu. Tạm dừng ở mốc trước sự kiện, ghi vùng giá và điều kiện quan sát. Tiến từng bước để kiểm tra điều kiện nào thực sự đã xuất hiện.</p>\n<h2 id=\"cach-doc\">Cách kiểm tra ghi chú</h2>\n<p>Dữ liệu luyện tập và dữ liệu trực tiếp có phạm vi khác nhau. Kiểm tra mã, khung, ngày bắt đầu và mức khớp giả định. Không so kết quả phát lại với lệnh thật nếu phương pháp ghi chi phí khác nhau.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Xem đoạn giá phản ứng quanh một vùng, ghi trước liệu bạn đợi chạm hay đợi nến đóng. Sau đó tiến nến và đối chiếu đúng quy tắc đã viết.</p>\n<h2 id=\"xem-bieu-do\">Mở biểu đồ miễn phí và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?tab=training\">Mở Chart miễn phí trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/chart-ve-ho-tro-khang-cu-bang-vung\">Vẽ vùng hỗ trợ kháng cự bằng hình chữ nhật</a></li></ul>"
+}

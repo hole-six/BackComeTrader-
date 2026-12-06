@@ -1,0 +1,59 @@
+{
+ "slug": "vwap-kiem-tra-moc-phien",
+ "lang": "vi",
+ "url": "/vi/vwap-kiem-tra-moc-phien",
+ "title": "Đọc VWAP và kiểm tra mốc phiên trên chart",
+ "seoTitle": "Đọc VWAP và kiểm tra mốc phiên trên chart",
+ "description": "VWAP là giá trung bình có trọng số theo khối lượng. Cửa sổ hoặc phiên mà đường bắt đầu ảnh hưởng trực tiếp kết quả khi xem nhiều phiên liên tiếp.",
+ "excerpt": "VWAP là giá trung bình có trọng số theo khối lượng. Cửa sổ hoặc phiên mà đường bắt đầu ảnh hưởng trực tiếp kết quả khi xem nhiều phiên liên tiếp.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Chỉ báo kỹ thuật",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "indicators",
+ "seriesOrder": 50,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thiết lập chỉ báo",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Đọc kết quả",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở biểu đồ miễn phí và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "obv-va-volume-tren-bieu-do",
+  "keltner-va-bollinger-cung-khung",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>VWAP là giá trung bình có trọng số theo khối lượng. Cửa sổ hoặc phiên mà đường bắt đầu ảnh hưởng trực tiếp kết quả khi xem nhiều phiên liên tiếp.</p>\n<h2 id=\"thao-tac\">Thiết lập chỉ báo</h2>\n<p>Thêm VWAP trên một mã có volume, mở khung intraday và kiểm tra mốc đầu phiên hoặc điểm neo theo lựa chọn có sẵn. So vài nến ngay sau khi đặt lại để thấy dữ liệu bắt đầu tích lũy từ đâu.</p>\n<h2 id=\"cach-doc\">Đọc kết quả</h2>\n<p>Volume của từng feed không nhất thiết cùng đại lượng. Nếu dữ liệu chỉ có tick volume, diễn giải theo tick thay vì gọi đó là lượng giao dịch toàn thị trường. Với feed thiếu volume, cần ghi rõ giới hạn.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Hai đường VWAP có thể khác nếu một đường bắt đầu lúc 00:00 UTC và đường còn lại bắt đầu từ phiên sàn. Đồng nhất mốc trước khi so độ lệch.</p>\n<h2 id=\"xem-bieu-do\">Mở biểu đồ miễn phí và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?sym=BTCUSDT&amp;tf=1h\">Mở Chart miễn phí trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/obv-va-volume-tren-bieu-do\">Xem OBV song song với cột khối lượng</a></li></ul>"
+}

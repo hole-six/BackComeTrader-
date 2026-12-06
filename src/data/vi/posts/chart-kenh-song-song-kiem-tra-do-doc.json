@@ -1,0 +1,59 @@
+{
+ "slug": "chart-kenh-song-song-kiem-tra-do-doc",
+ "lang": "vi",
+ "url": "/vi/chart-kenh-song-song-kiem-tra-do-doc",
+ "title": "Vẽ kênh song song để quan sát độ dốc và biên",
+ "seoTitle": "Vẽ kênh song song để quan sát độ dốc và biên",
+ "description": "Kênh song song đặt hai đường cùng độ dốc ở hai phía của giá. Mục tiêu là mô tả một hành lang biến động, không đưa ra giới hạn chắc chắn mà giá sẽ giữ.",
+ "excerpt": "Kênh song song đặt hai đường cùng độ dốc ở hai phía của giá. Mục tiêu là mô tả một hành lang biến động, không đưa ra giới hạn chắc chắn mà giá sẽ giữ.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Vẽ và ghi chú",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "drawing",
+ "seriesOrder": 65,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thao tác trên biểu đồ",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Cách kiểm tra ghi chú",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở biểu đồ miễn phí và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "chart-bat-nam-cham-khi-ve-fibonacci",
+  "chart-xac-dinh-neo-duong-xu-huong",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>Kênh song song đặt hai đường cùng độ dốc ở hai phía của giá. Mục tiêu là mô tả một hành lang biến động, không đưa ra giới hạn chắc chắn mà giá sẽ giữ.</p>\n<h2 id=\"thao-tac\">Thao tác trên biểu đồ</h2>\n<p>Dùng hai điểm xác định hướng của cạnh đầu. Đặt cạnh song song qua một đỉnh hoặc đáy ở phía còn lại. Sau đó đọc các lần giá tương tác với trung tuyến và hai biên.</p>\n<h2 id=\"cach-doc\">Cách kiểm tra ghi chú</h2>\n<p>Giữ tỷ lệ trục khi cần so độ dốc trực quan. Ở thang phần trăm hoặc log, độ dốc nhìn khác so với tuyến tính. Khi xuất ảnh, ghi kiểu thang và hai điểm neo chính.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Nếu giá nghiêng lên nhưng nhiều nến vượt một bên kênh, hãy xem phân đoạn nào phù hợp và ghi điểm bắt đầu. Không nên kéo kênh dài để phủ mọi giai đoạn.</p>\n<h2 id=\"xem-bieu-do\">Mở biểu đồ miễn phí và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?sym=US%3AAAPL&amp;tf=1d\">Mở Chart miễn phí trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/chart-bat-nam-cham-khi-ve-fibonacci\">Bật nam châm để neo Fibonacci đúng giá nến</a></li></ul>"
+}

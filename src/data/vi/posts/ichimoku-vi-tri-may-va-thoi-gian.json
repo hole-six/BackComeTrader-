@@ -1,0 +1,59 @@
+{
+ "slug": "ichimoku-vi-tri-may-va-thoi-gian",
+ "lang": "vi",
+ "url": "/vi/ichimoku-vi-tri-may-va-thoi-gian",
+ "title": "Đọc vị trí mây Ichimoku theo thời điểm",
+ "seoTitle": "Đọc vị trí mây Ichimoku theo thời điểm",
+ "description": "Ichimoku có đường được dời về trước hoặc về sau theo cách hiển thị của chỉ báo. Đọc tại vị trí thời gian cụ thể giúp tránh ghép nhầm một điểm tính với một…",
+ "excerpt": "Ichimoku có đường được dời về trước hoặc về sau theo cách hiển thị của chỉ báo. Đọc tại vị trí thời gian cụ thể giúp tránh ghép nhầm một điểm tính với một điểm vẽ.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Chỉ báo kỹ thuật",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "indicators",
+ "seriesOrder": 52,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thiết lập chỉ báo",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Đọc kết quả",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở biểu đồ miễn phí và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "supertrend-do-nhay-va-chu-ky-atr",
+  "obv-va-volume-tren-bieu-do",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>Ichimoku có đường được dời về trước hoặc về sau theo cách hiển thị của chỉ báo. Đọc tại vị trí thời gian cụ thể giúp tránh ghép nhầm một điểm tính với một điểm vẽ.</p>\n<h2 id=\"thao-tac\">Thiết lập chỉ báo</h2>\n<p>Thêm Ichimoku và xem tên, màu của mỗi đường. Bật con trỏ, đánh dấu một ngày cụ thể rồi xác định vị trí giá và mây lúc đó. Ghi tham số trước khi so với ảnh từ nguồn khác.</p>\n<h2 id=\"cach-doc\">Đọc kết quả</h2>\n<p>Mây vẽ lệch thời gian theo công thức, nên vùng ở phía trước nến không thể được xem như giá tương lai đã xảy ra. Muốn kiểm tra dữ liệu gốc, đọc thanh giá ở cùng ngày cần phân tích.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Nếu mây nằm trên giá và bạn chuyển sang W1, hãy tính lại nhận xét theo khung W1. Dữ liệu đầu vào và vị trí dời trên trục đều thay đổi theo khung.</p>\n<h2 id=\"xem-bieu-do\">Mở biểu đồ miễn phí và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?sym=VN%3AFPT&amp;tf=1d\">Mở Chart miễn phí trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/supertrend-do-nhay-va-chu-ky-atr\">Đọc Supertrend theo chu kỳ ATR và hệ số</a></li></ul>"
+}

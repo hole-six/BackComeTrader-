@@ -51,6 +51,7 @@ const catIcon = (c, svg, px) => (MUSE_CAT[c.slug] ? `<img src="/assets/img/icons
 const catChip = (c) => (c ?`<span class="bcx-card-cat"><span aria-hidden="true" class="bcx-dot" style="background:${esc(c.dot || c.color)}"></span>${t2h(c.label)}</span>` : '');
 
 function editorGroup(post) {
+ if (post.series === 'free-chart') return post.seriesGroup;
  const title = dec(post.title);
  if (post.seriesGroup === 'rebates' || post.seriesGroup === 'reports' || post.category === 'quan-ly-von') return 'reports';
  if (/\b(?:EA|MQL[45]|VPS|backtest)\b/i.test(title) || ['testing', 'vps'].includes(post.seriesGroup)) return 'automation';

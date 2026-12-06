@@ -1,0 +1,59 @@
+{
+ "slug": "doc-gia-theo-nguon-tren-chart",
+ "lang": "vi",
+ "url": "/vi/doc-gia-theo-nguon-tren-chart",
+ "title": "Cách đọc tên nguồn giá trên Chart",
+ "seoTitle": "Cách đọc tên nguồn giá trên Chart",
+ "description": "Cùng một tên tài sản có thể dẫn đến dữ liệu giao ngay, hợp đồng tương lai, hợp đồng vĩnh cửu hoặc báo giá của một nguồn khác. Nhãn nguồn giúp bạn hiểu giá…",
+ "excerpt": "Cùng một tên tài sản có thể dẫn đến dữ liệu giao ngay, hợp đồng tương lai, hợp đồng vĩnh cửu hoặc báo giá của một nguồn khác. Nhãn nguồn giúp bạn hiểu giá trên màn hình đang đại diện cho thị trường nào.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Bắt đầu và bố cục",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "start",
+ "seriesOrder": 4,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thiết lập trên Chart",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Cách kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở biểu đồ miễn phí và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "tim-ma-theo-ten-doanh-nghiep",
+  "chart-mien-phi-va-goi-bieu-do-tra-phi",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>Cùng một tên tài sản có thể dẫn đến dữ liệu giao ngay, hợp đồng tương lai, hợp đồng vĩnh cửu hoặc báo giá của một nguồn khác. Nhãn nguồn giúp bạn hiểu giá trên màn hình đang đại diện cho thị trường nào.</p>\n<h2 id=\"thao-tac\">Thiết lập trên Chart</h2>\n<p>Khi mở một mã, đọc tên mã, nguồn và giờ nến ở phần giá trước khi vẽ. Nếu chọn một mã khác để so sánh, nhắc lại ba thông tin đó. Lưu tên nguồn ngay trong ghi chú hoặc ảnh chụp.</p>\n<h2 id=\"cach-doc\">Cách kiểm tra</h2>\n<p>Sự khác nhau về nguồn có thể làm đỉnh hoặc đáy chênh dù xu hướng nhìn giống nhau. Đối chiếu hai nến đã đóng ở cùng thời điểm. Chênh lẻ tẻ và chênh kéo dài là hai dấu hiệu cần kiểm tra theo cách khác nhau.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Giá vàng XAUUSD và giá hợp đồng GC có thể cùng đi lên nhưng mức từng nến khác. Để đánh dấu một ngưỡng theo nguồn cụ thể, hãy sao chép mã đầy đủ thay vì ghi chung chữ vàng.</p>\n<h2 id=\"xem-bieu-do\">Mở biểu đồ miễn phí và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?sym=XAUUSD&amp;tf=1h\">Mở Chart miễn phí trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/tim-ma-theo-ten-doanh-nghiep\">Tìm mã cổ phiếu bằng tên trên biểu đồ</a></li></ul>"
+}

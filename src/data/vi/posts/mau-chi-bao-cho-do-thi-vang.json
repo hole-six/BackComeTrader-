@@ -1,0 +1,59 @@
+{
+ "slug": "mau-chi-bao-cho-do-thi-vang",
+ "lang": "vi",
+ "url": "/vi/mau-chi-bao-cho-do-thi-vang",
+ "title": "Sắp xếp bộ chỉ báo theo mục đích trên biểu đồ vàng",
+ "seoTitle": "Sắp xếp bộ chỉ báo theo mục đích trên biểu đồ vàng",
+ "description": "Thêm nhiều chỉ báo cùng đo một hiện tượng dễ làm rối biểu đồ. Một bố cục thực dụng gắn mỗi chỉ báo với câu hỏi rõ về xu hướng, biên độ hoặc động lượng.",
+ "excerpt": "Thêm nhiều chỉ báo cùng đo một hiện tượng dễ làm rối biểu đồ. Một bố cục thực dụng gắn mỗi chỉ báo với câu hỏi rõ về xu hướng, biên độ hoặc động lượng.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Chỉ báo kỹ thuật",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "indicators",
+ "seriesOrder": 60,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thiết lập chỉ báo",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Đọc kết quả",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở biểu đồ miễn phí và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "ema20-va-ema50-tren-chart",
+  "kich-thuoc-lam-muot-du-lieu-chi-bao",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>Thêm nhiều chỉ báo cùng đo một hiện tượng dễ làm rối biểu đồ. Một bố cục thực dụng gắn mỗi chỉ báo với câu hỏi rõ về xu hướng, biên độ hoặc động lượng.</p>\n<h2 id=\"thao-tac\">Thiết lập chỉ báo</h2>\n<p>Đặt một đường trung bình để đọc hướng, ATR để đo biên độ hoặc RSI để quan sát động lượng. Sắp các chỉ báo ở ô riêng hoặc trên giá theo loại. Ghi đích sử dụng từng chỉ báo trước khi lưu mẫu.</p>\n<h2 id=\"cach-doc\">Đọc kết quả</h2>\n<p>Nếu hai chỉ báo trùng vai trò, thử ẩn một đường rồi xem bạn còn thiếu thông tin gì. Khi mở mẫu trên tài sản khác, kiểm tra volume và khung mà các phép tính được thực hiện.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Trên XAUUSD D1, EMA có thể chỉ là mốc xu hướng, ATR giúp đọc độ rộng phiên. Kết hợp hai câu hỏi này cụ thể hơn việc đếm số chỉ báo đang đồng ý.</p>\n<h2 id=\"xem-bieu-do\">Mở biểu đồ miễn phí và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?sym=XAUUSD&amp;tf=1d\">Mở Chart miễn phí trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/ema20-va-ema50-tren-chart\">Dùng EMA20 và EMA50 trên Chart miễn phí</a></li></ul>"
+}

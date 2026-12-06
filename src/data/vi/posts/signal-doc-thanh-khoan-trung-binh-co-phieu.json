@@ -1,0 +1,64 @@
+{
+ "slug": "signal-doc-thanh-khoan-trung-binh-co-phieu",
+ "lang": "vi",
+ "url": "/vi/signal-doc-thanh-khoan-trung-binh-co-phieu",
+ "title": "Đọc thanh khoản 20 phiên của cổ phiếu trong Signal",
+ "seoTitle": "Đọc thanh khoản 20 phiên của cổ phiếu trong Signal",
+ "description": "Thẻ thanh khoản giúp xem quy mô giao dịch bình quân theo các nến gần đây. Giá trị này phụ thuộc feed, số phiên có dữ liệu và cách ước lượng đã dùng.",
+ "excerpt": "Thẻ thanh khoản giúp xem quy mô giao dịch bình quân theo các nến gần đây. Giá trị này phụ thuộc feed, số phiên có dữ liệu và cách ước lượng đã dùng.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Tab Signal",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "signal",
+ "seriesOrder": 92,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thao tác trong Signal",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Đọc dữ liệu theo thị trường",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "kiem-tra-don-vi-thanh-khoan",
+   "text": "Kiểm tra đơn vị theo từng thị trường",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở Signal và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "signal-phan-biet-dong-tien-va-khoi-luong",
+  "signal-doc-lich-su-va-thoi-gian-giu",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>Thẻ thanh khoản giúp xem quy mô giao dịch bình quân theo các nến gần đây. Giá trị này phụ thuộc feed, số phiên có dữ liệu và cách ước lượng đã dùng.</p>\n<h2 id=\"thao-tac\">Thao tác trong Signal</h2>\n<p>Mở HPG hoặc FPT. Đọc nhãn thanh khoản và đơn vị, rồi đối chiếu các phiên volume lớn ở chart. Nếu cần tái hiện thô, dùng gần đúng giá đóng nhân khối lượng từng phiên trước khi lấy trung bình.</p>\n<h2 id=\"cach-doc\">Đọc dữ liệu theo thị trường</h2>\n<p>Đây là giá trị giao dịch bình quân, không phân loại ai đã mua hay bán. Muốn phân tích khối ngoại hoặc tự doanh cần dữ liệu phân loại riêng đủ tin cậy.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Một phiên volume đột biến có thể kéo trung bình 20 phiên lên. Ghi riêng ngày đột biến để tránh diễn giải trung bình như mức của mọi phiên.</p>\n<h2 id=\"kiem-tra-don-vi-thanh-khoan\">Kiểm tra đơn vị theo từng thị trường</h2>\n<p>Với một mã Việt Nam hiển thị 20 nghìn đồng và 10 triệu cổ phiếu, giá đóng nhân volume xấp xỉ 200 tỷ đồng. Kết quả ban đầu của phép nhân đang ở đơn vị nghìn đồng. Muốn đổi sang tỷ, chia cho một triệu. Nếu đọc giá USD trên mã Mỹ, phép nhân cho số USD ngay từ đầu.</p><p>Lấy từng phiên trong cửa sổ 20 nến ngày có dữ liệu, tính giá đóng nhân khối lượng rồi tính trung bình. Mỗi phiên đưa vào phép tính cần cùng nguồn và đơn vị. Một phiên thiếu khối lượng không thể tự động diễn giải là không có giao dịch.</p><p>Để kiểm tra giá trị giao dịch khớp tại sàn một cách chính xác, đối chiếu báo cáo chính thức của phiên. Công thức từ nến dùng một giá đại diện cho toàn bộ khối lượng nên có thể lệch, đặc biệt ở ngày có biên độ rộng.</p>\n<h2 id=\"xem-bieu-do\">Mở Signal và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?tab=signal&amp;sig=v%3Ahpg\">Mở Signal trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/signal-phan-biet-dong-tien-va-khoi-luong\">Phân biệt khối lượng với dòng tiền khối ngoại trong Signal</a></li></ul>"
+}

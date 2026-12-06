@@ -1,0 +1,59 @@
+{
+ "slug": "bollinger-band-width-va-thu-hep",
+ "lang": "vi",
+ "url": "/vi/bollinger-band-width-va-thu-hep",
+ "title": "Đọc dải Bollinger khi co lại trên biểu đồ",
+ "seoTitle": "Đọc dải Bollinger khi co lại trên biểu đồ",
+ "description": "Dải Bollinger kết hợp một đường trung bình với biên độ tính từ độ lệch chuẩn. Hai dải tiến gần nhau khi độ phân tán trong cửa sổ giảm.",
+ "excerpt": "Dải Bollinger kết hợp một đường trung bình với biên độ tính từ độ lệch chuẩn. Hai dải tiến gần nhau khi độ phân tán trong cửa sổ giảm.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Chỉ báo kỹ thuật",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "indicators",
+ "seriesOrder": 47,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thiết lập chỉ báo",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Đọc kết quả",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở biểu đồ miễn phí và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "donchian-doc-muc-cao-thap",
+  "atr-tren-chart-doc-bien-do",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>Dải Bollinger kết hợp một đường trung bình với biên độ tính từ độ lệch chuẩn. Hai dải tiến gần nhau khi độ phân tán trong cửa sổ giảm.</p>\n<h2 id=\"thao-tac\">Thiết lập chỉ báo</h2>\n<p>Mở Bollinger Bands, ghi chu kỳ và hệ số. Đánh dấu một đoạn dải hẹp, sau đó xem giá vận động ra sao khi dải rộng hơn. Giữ cùng tham số giữa hai khoảng đo.</p>\n<h2 id=\"cach-doc\">Đọc kết quả</h2>\n<p>Dải hẹp mô tả trạng thái biến động gần đây. Nó không chỉ ra phía giá sẽ chọn. Một lần chạm dải ngoài cũng cần được đọc trong bối cảnh xu hướng và cấu trúc giá.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Nếu dải trên và dưới cùng hẹp lại trong nhiều nến H1, bạn có thể ghi thời điểm mở rộng sau đó rồi đối chiếu với lượng giao dịch thay vì dự đoán hướng ngay.</p>\n<h2 id=\"xem-bieu-do\">Mở biểu đồ miễn phí và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?sym=FX%3AEURUSD&amp;tf=1h\">Mở Chart miễn phí trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/donchian-doc-muc-cao-thap\">Đọc kênh Donchian và cực trị từng cửa sổ</a></li></ul>"
+}

@@ -1,0 +1,59 @@
+{
+ "slug": "tim-ma-theo-ten-doanh-nghiep",
+ "lang": "vi",
+ "url": "/vi/tim-ma-theo-ten-doanh-nghiep",
+ "title": "Tìm mã cổ phiếu bằng tên trên biểu đồ",
+ "seoTitle": "Tìm mã cổ phiếu bằng tên trên biểu đồ",
+ "description": "Tên doanh nghiệp giúp khám phá mã, còn mã và sàn giúp tránh mở nhầm. Cùng một chuỗi chữ có thể trùng ký hiệu của thị trường khác hoặc xuất hiện trong tên…",
+ "excerpt": "Tên doanh nghiệp giúp khám phá mã, còn mã và sàn giúp tránh mở nhầm. Cùng một chuỗi chữ có thể trùng ký hiệu của thị trường khác hoặc xuất hiện trong tên nhiều sản phẩm.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Bắt đầu và bố cục",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "start",
+ "seriesOrder": 5,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thiết lập trên Chart",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Cách kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở biểu đồ miễn phí và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "chon-khung-h1-h4-d1",
+  "doc-gia-theo-nguon-tren-chart",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>Tên doanh nghiệp giúp khám phá mã, còn mã và sàn giúp tránh mở nhầm. Cùng một chuỗi chữ có thể trùng ký hiệu của thị trường khác hoặc xuất hiện trong tên nhiều sản phẩm.</p>\n<h2 id=\"thao-tac\">Thiết lập trên Chart</h2>\n<p>Mở ô tìm mã, nhập HPG hoặc Hòa Phát. Kiểm tra kết quả thuộc nhóm cổ phiếu Việt Nam rồi mở. Nếu tìm theo tên cho nhiều kết quả, nhập mã đầy đủ VN:HPG để đối chiếu.</p>\n<h2 id=\"cach-doc\">Cách kiểm tra</h2>\n<p>Sau khi mở chart, hãy xác nhận sàn, khung thời gian và đơn vị giá. Nếu thêm vào danh sách theo dõi, đặt tên danh sách theo thị trường để khi chuyển màn hình vẫn biết mình đang xem nhóm nào.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Khi chia sẻ nhận xét về FPT, gửi link mã VN:FPT thay vì một ảnh đã cắt mất tiêu đề. Người nhận mở đúng mã rồi có thể chọn khung cần kiểm tra.</p>\n<h2 id=\"xem-bieu-do\">Mở biểu đồ miễn phí và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?sym=VN%3AHPG&amp;tf=1d\">Mở Chart miễn phí trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/chon-khung-h1-h4-d1\">Chọn H1, H4 hay D1 để theo dõi xu hướng?</a></li></ul>"
+}

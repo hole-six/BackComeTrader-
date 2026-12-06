@@ -1,0 +1,59 @@
+{
+ "slug": "signal-dau-long-short-tren-do-thi",
+ "lang": "vi",
+ "url": "/vi/signal-dau-long-short-tren-do-thi",
+ "title": "Đọc dấu Long và Short trên biểu đồ Signal",
+ "seoTitle": "Đọc dấu Long và Short trên biểu đồ Signal",
+ "description": "Dấu trên biểu đồ cho thấy vị trí thời gian của sự kiện theo bộ máy Signal. Chúng giúp tìm lại một đoạn giá nhưng cần đọc bảng lịch sử để biết các mức và…",
+ "excerpt": "Dấu trên biểu đồ cho thấy vị trí thời gian của sự kiện theo bộ máy Signal. Chúng giúp tìm lại một đoạn giá nhưng cần đọc bảng lịch sử để biết các mức và thời điểm chi tiết.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Tab Signal",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "signal",
+ "seriesOrder": 87,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thao tác trong Signal",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Đọc dữ liệu theo thị trường",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở Signal và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "signal-khong-co-lenh-dang-mo-hpg",
+  "signal-tat-mo-volume-de-doc-nen",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>Dấu trên biểu đồ cho thấy vị trí thời gian của sự kiện theo bộ máy Signal. Chúng giúp tìm lại một đoạn giá nhưng cần đọc bảng lịch sử để biết các mức và thời điểm chi tiết.</p>\n<h2 id=\"thao-tac\">Thao tác trong Signal</h2>\n<p>Bật Dấu tín hiệu, tìm nến có mũi tên rồi xem phần Lịch sử. Chuyển từ khung lớn về khung nhỏ được hỗ trợ nếu cần xác định vị trí của sự kiện kỹ hơn. So mã và thời gian trước khi ghi chú.</p>\n<h2 id=\"cach-doc\">Đọc dữ liệu theo thị trường</h2>\n<p>Một dấu Short ở nhóm cổ phiếu hoặc spot có thể gắn với bộ máy chuyển trạng thái trong khi bảng tài sản chỉ hiển thị giao dịch phía Long. Đọc quy ước của thị trường trước khi gọi đó là lệnh bán khống.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Nếu một nến tuần có dấu nhưng bạn cần biết ngày, mở khung D1 và đối chiếu dòng trong lịch sử. Dấu là chỉ dẫn tới vị trí trên chart, không phải giá khớp của tài khoản.</p>\n<h2 id=\"xem-bieu-do\">Mở Signal và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?tab=signal&amp;sig=v%3Ahpg\">Mở Signal trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/signal-khong-co-lenh-dang-mo-hpg\">Vì sao Signal HPG báo chưa có tín hiệu đang mở?</a></li></ul>"
+}

@@ -267,6 +267,7 @@ function ecoSection(d, lang) {
       <h3 id="hxe-access-title">${vi ? 'Đặc quyền theo tài khoản' : 'Access by account type'}</h3>
       <dl>${access.map(([title, text]) => `<div><dt>${esc(title)}</dt><dd>${esc(text)}</dd></div>`).join('')}</dl>
       <a class="v3-btn v3-btn--line" href="${appBase}/bot-ea#check-account">${vi ? 'Đã có tài khoản sàn? Kiểm tra để dùng Bot EA' : 'Already have a broker account? Check EA access'} ${ARROW(16)}</a>
+      ${vi ? `<a class="v3-btn v3-btn--line" href="/vi/blog/kien-thuc/bieu-do-mien-phi">Hướng dẫn Chart miễn phí ${ARROW(16)}</a>` : ''}
     </section>
     ${tl?.items?.length ? `<nav class="v3-wrap hxe-tools" aria-label="${esc(tl.h2)}"><p class="hxe-tools__t">${esc(tl.h2)}</p><ul>${tl.items.map((x) => `<li><a href="${esc(x.href)}">${esc(x.text.split(/\s[—:]\s/)[0])}</a></li>`).join('')}<li><a href="${esc(tl.more.href)}" class="is-more">${esc(tl.more.text)} ${ARROW(14)}</a></li></ul></nav>` : ''}
   </section>`;

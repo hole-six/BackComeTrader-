@@ -1,0 +1,63 @@
+{
+ "slug": "signal-backcomtrader-la-gi-va-quyen-truy-cap",
+ "lang": "vi",
+ "url": "/vi/signal-backcomtrader-la-gi-va-quyen-truy-cap",
+ "title": "Signal BackComTrader là gì và ai có thể truy cập?",
+ "seoTitle": "Signal BackComTrader là gì và ai có thể truy cập?",
+ "description": "Signal hiển thị trạng thái, biểu đồ và lịch sử theo quy tắc giá tự động. Chart chính có thể xem công khai. Tab Signal dành cho khách có tài khoản sàn hoặc…",
+ "excerpt": "Signal hiển thị trạng thái, biểu đồ và lịch sử theo quy tắc giá tự động. Chart chính có thể xem công khai. Tab Signal dành cho khách có tài khoản sàn hoặc IB đã duyệt theo chính sách BackComTrader.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Tab Signal",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "signal",
+ "seriesOrder": 81,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thao tác trong Signal",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Đọc dữ liệu theo thị trường",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "bang-cach-doc-signal",
+   "text": "Nên đọc phần nào trước trong Signal?",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở Signal và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "signal-tim-hpg-doi-ma-tren-thanh-tren",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>Signal hiển thị trạng thái, biểu đồ và lịch sử theo quy tắc giá tự động. Chart chính có thể xem công khai. Tab Signal dành cho khách có tài khoản sàn hoặc IB đã duyệt theo chính sách BackComTrader.</p>\n<h2 id=\"thao-tac\">Thao tác trong Signal</h2>\n<p>Đăng nhập bằng tài khoản BackComTrader rồi mở tab Signal. Nếu hệ thống yêu cầu kiểm tra quyền, vào Bot EA để xem trạng thái tài khoản sàn liên kết. Sau khi được xác minh, quay lại đúng mã cần xem.</p>\n<h2 id=\"cach-doc\">Đọc dữ liệu theo thị trường</h2>\n<p>Signal là công cụ tham chiếu, không tự mở vị thế cho người dùng. Trạng thái được tính từ dữ liệu của nguồn và có thể thay đổi khi nguồn, khung tính hoặc điều kiện thị trường thay đổi.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Bạn có thể mở VN:HPG ở Chart để xem giá trước. Khi tài khoản đã đủ quyền, mở Signal HPG để xem thêm trạng thái và lịch sử từ cùng nhóm tài sản.</p>\n<h2 id=\"bang-cach-doc-signal\">Nên đọc phần nào trước trong Signal?</h2>\n<ol><li>Đọc mã, nguồn và khung. Trên trang HPG, xác nhận là cổ phiếu Việt Nam và giá theo nghìn đồng. Với BTC perp, kiểm tra tên hợp đồng và thị trường cung cấp nến.</li><li>Đọc trạng thái tín hiệu và ngày hình thành. Khi nhóm cổ phiếu ở trạng thái phẳng, bảng tín hiệu mở có thể trống dù vẫn có lịch sử.</li><li>Đối chiếu câu hỏi với vùng dữ liệu phù hợp. Kiểm tra OHLC trên biểu đồ, thời điểm tín hiệu trong lịch sử và thanh khoản tại sidebar. Các thẻ phái sinh chỉ xuất hiện nơi có đầu vào phù hợp.</li></ol><p>Ví dụ, bạn đang so HPG và FPT vào cuối phiên. Đầu tiên đặt cả hai ở D1, ghi ngày và giá đóng, rồi mở W1 để xem bối cảnh. Khi chuyển về Chart chính để vẽ vùng, kiểm tra lại mã và khung được chuyển sang.</p><p>Nếu trang báo chưa đủ quyền, bạn vẫn có thể <a href=\"/vi/tools/chart?sym=VN%3AHPG&amp;tf=1d\">xem biểu đồ HPG công khai</a>. Sau khi đăng nhập, <a href=\"/vi/app/bot-ea#check-account\">kiểm tra trạng thái tài khoản sàn liên kết</a> để biết bước xác minh còn thiếu.</p>\n<h2 id=\"xem-bieu-do\">Mở Signal và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?tab=signal&amp;sig=v%3Ahpg\">Mở Signal trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/signal-tim-hpg-doi-ma-tren-thanh-tren\">Tìm HPG và đổi mã ngay trong Signal</a></li></ul>"
+}

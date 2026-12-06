@@ -54,7 +54,8 @@ export default async function blogPages(ctx) {
     const blogName = dec(blog.t.blogName);
     const editorial = buildEditorial(blog, loadBlog(ctx.root, 'vi'));
     const metatrader = editorial.topics.find((topic) => topic.url.endsWith('/metatrader'));
-    const extraTopics = metatrader?.n ? [editorial.news, metatrader] : [editorial.news];
+    const freeChart = editorial.topics.find((topic) => topic.key === 'bieu-do-mien-phi');
+    const extraTopics = [editorial.news, metatrader, freeChart].filter((topic) => topic?.n);
     const searchUrl = `/${lang}/blog?q={search_term_string}`;
     const listNodes = (url, posts, name) => [itemList(posts.map((p) => ({ name: dec(p.title), url: `/${lang}/${p.slug}`, image: p.cover })), { url, name: dec(name) })];
 

@@ -1,0 +1,59 @@
+{
+ "slug": "keltner-va-bollinger-cung-khung",
+ "lang": "vi",
+ "url": "/vi/keltner-va-bollinger-cung-khung",
+ "title": "So Keltner và Bollinger trên cùng một biểu đồ",
+ "seoTitle": "So Keltner và Bollinger trên cùng một biểu đồ",
+ "description": "Hai bộ dải có thể đưa ra hình ảnh khác vì độ rộng của chúng dựa vào đại lượng khác nhau. Keltner thường dùng ATR, còn Bollinger dùng độ lệch chuẩn.",
+ "excerpt": "Hai bộ dải có thể đưa ra hình ảnh khác vì độ rộng của chúng dựa vào đại lượng khác nhau. Keltner thường dùng ATR, còn Bollinger dùng độ lệch chuẩn.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Chỉ báo kỹ thuật",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "indicators",
+ "seriesOrder": 49,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thiết lập chỉ báo",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Đọc kết quả",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở biểu đồ miễn phí và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "vwap-kiem-tra-moc-phien",
+  "donchian-doc-muc-cao-thap",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>Hai bộ dải có thể đưa ra hình ảnh khác vì độ rộng của chúng dựa vào đại lượng khác nhau. Keltner thường dùng ATR, còn Bollinger dùng độ lệch chuẩn.</p>\n<h2 id=\"thao-tac\">Thiết lập chỉ báo</h2>\n<p>Thêm Keltner và Bollinger vào một ô, đặt màu khác nhau và ghi chu kỳ, hệ số của cả hai. Quan sát quanh một nến có râu lớn và một đoạn giá đóng di chuyển đều.</p>\n<h2 id=\"cach-doc\">Đọc kết quả</h2>\n<p>Đặt tham số giống số học không khiến hai dải tương đương. ATR phản ứng với biên độ nến và khoảng trống, độ lệch chuẩn phản ánh mức phân tán của chuỗi dùng để tính.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Nếu Keltner rộng trong lúc Bollinger tương đối hẹp, kiểm tra xem râu nến có lớn dù giá đóng tụ lại không. Dùng OHLC xác minh giả thuyết thay vì nhìn dải một mình.</p>\n<h2 id=\"xem-bieu-do\">Mở biểu đồ miễn phí và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?sym=XAUUSD&amp;tf=4h\">Mở Chart miễn phí trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/vwap-kiem-tra-moc-phien\">Đọc VWAP và kiểm tra mốc phiên trên chart</a></li></ul>"
+}

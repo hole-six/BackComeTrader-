@@ -1,0 +1,59 @@
+{
+ "slug": "signal-tat-mo-volume-de-doc-nen",
+ "lang": "vi",
+ "url": "/vi/signal-tat-mo-volume-de-doc-nen",
+ "title": "Bật tắt khối lượng trong Signal để đọc nến rõ hơn",
+ "seoTitle": "Bật tắt khối lượng trong Signal để đọc nến rõ hơn",
+ "description": "Nút Khối lượng đổi cách hiển thị cột volume bên dưới nến. Khi cần tập trung vào cấu trúc giá, ẩn lớp này tạm thời rồi bật lại để so diễn biến.",
+ "excerpt": "Nút Khối lượng đổi cách hiển thị cột volume bên dưới nến. Khi cần tập trung vào cấu trúc giá, ẩn lớp này tạm thời rồi bật lại để so diễn biến.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Tab Signal",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "signal",
+ "seriesOrder": 86,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thao tác trong Signal",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Đọc dữ liệu theo thị trường",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở Signal và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "signal-dau-long-short-tren-do-thi",
+  "signal-doc-ohlc-hpg",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>Nút Khối lượng đổi cách hiển thị cột volume bên dưới nến. Khi cần tập trung vào cấu trúc giá, ẩn lớp này tạm thời rồi bật lại để so diễn biến.</p>\n<h2 id=\"thao-tac\">Thao tác trong Signal</h2>\n<p>Mở Signal và bấm Khối lượng. Xem nến ở cùng vùng thời gian trước và sau khi đổi. Sau đó bật lại để đọc volume của cây nến bạn đang phân tích.</p>\n<h2 id=\"cach-doc\">Đọc dữ liệu theo thị trường</h2>\n<p>Một nguồn có thể không trả dữ liệu volume hữu ích ở mọi mã. Nếu thiếu số, kiểm tra nguồn rồi chuyển sang mã có khối lượng xác định trước khi thử thao tác.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Khi đánh dấu phạm vi của HPG, ẩn cột volume trong lúc kéo vùng. Bật lại khi cần biết phiên chạm vùng có khối lượng khác rõ so với các phiên xung quanh hay không.</p>\n<h2 id=\"xem-bieu-do\">Mở Signal và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?tab=signal&amp;sig=v%3Ahpg\">Mở Signal trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/signal-dau-long-short-tren-do-thi\">Đọc dấu Long và Short trên biểu đồ Signal</a></li></ul>"
+}

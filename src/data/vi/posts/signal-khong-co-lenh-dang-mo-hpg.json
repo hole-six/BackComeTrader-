@@ -1,0 +1,59 @@
+{
+ "slug": "signal-khong-co-lenh-dang-mo-hpg",
+ "lang": "vi",
+ "url": "/vi/signal-khong-co-lenh-dang-mo-hpg",
+ "title": "Vì sao Signal HPG báo chưa có tín hiệu đang mở?",
+ "seoTitle": "Vì sao Signal HPG báo chưa có tín hiệu đang mở?",
+ "description": "Trang mã vẫn có thể tải đủ nến và lịch sử dù trạng thái hiện tại không có tín hiệu mở. Với thị trường ngày thuộc nhóm theo dõi phía mua, trạng thái trung…",
+ "excerpt": "Trang mã vẫn có thể tải đủ nến và lịch sử dù trạng thái hiện tại không có tín hiệu mở. Với thị trường ngày thuộc nhóm theo dõi phía mua, trạng thái trung tính hoặc phẳng có thể là kết quả hợp lệ.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Tab Signal",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "signal",
+ "seriesOrder": 88,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thao tác trong Signal",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Đọc dữ liệu theo thị trường",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở Signal và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "signal-doc-xu-huong-d1-w1-khong-cung-chieu",
+  "signal-dau-long-short-tren-do-thi",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>Trang mã vẫn có thể tải đủ nến và lịch sử dù trạng thái hiện tại không có tín hiệu mở. Với thị trường ngày thuộc nhóm theo dõi phía mua, trạng thái trung tính hoặc phẳng có thể là kết quả hợp lệ.</p>\n<h2 id=\"thao-tac\">Thao tác trong Signal</h2>\n<p>Đọc OHLC hoặc đưa con trỏ tới một nến để xác nhận dữ liệu giá đã tải. Chuyển sang Lịch sử để xem các quan sát trước. Sau đó đọc trạng thái D1 và W1 trong thẻ đa khung.</p>\n<h2 id=\"cach-doc\">Đọc dữ liệu theo thị trường</h2>\n<p>Phân biệt ba trường hợp gồm chưa có tín hiệu mở, không đủ nến để tính và nguồn chưa trả nến. Nội dung ở mỗi khu vực cho biết điều gì đã có và điều gì chưa thể kết luận.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Nếu HPG có nhiều nến và lịch sử nhưng tab đang mở trống, ghi nhận trạng thái hiện tại. Chuyển mã khác để xem khác biệt về trạng thái thay vì coi đây là lỗi tải chart.</p>\n<h2 id=\"xem-bieu-do\">Mở Signal và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?tab=signal&amp;sig=v%3Ahpg\">Mở Signal trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/signal-doc-xu-huong-d1-w1-khong-cung-chieu\">Đọc Signal khi xu hướng D1 và W1 khác chiều</a></li></ul>"
+}

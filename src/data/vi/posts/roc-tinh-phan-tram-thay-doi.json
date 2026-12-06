@@ -1,0 +1,59 @@
+{
+ "slug": "roc-tinh-phan-tram-thay-doi",
+ "lang": "vi",
+ "url": "/vi/roc-tinh-phan-tram-thay-doi",
+ "title": "Dùng ROC để so tốc độ biến động theo chu kỳ",
+ "seoTitle": "Dùng ROC để so tốc độ biến động theo chu kỳ",
+ "description": "ROC đo phần trăm thay đổi giá so với một số nến trước. Thay chu kỳ làm thay đổi mốc tham chiếu, nên ROC rất ngắn và ROC dài có thể ở hai phía của 0.",
+ "excerpt": "ROC đo phần trăm thay đổi giá so với một số nến trước. Thay chu kỳ làm thay đổi mốc tham chiếu, nên ROC rất ngắn và ROC dài có thể ở hai phía của 0.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Chỉ báo kỹ thuật",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "indicators",
+ "seriesOrder": 58,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thiết lập chỉ báo",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Đọc kết quả",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở biểu đồ miễn phí và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "kich-thuoc-lam-muot-du-lieu-chi-bao",
+  "cci-do-tach-khoi-gia-trung-binh",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>ROC đo phần trăm thay đổi giá so với một số nến trước. Thay chu kỳ làm thay đổi mốc tham chiếu, nên ROC rất ngắn và ROC dài có thể ở hai phía của 0.</p>\n<h2 id=\"thao-tac\">Thiết lập chỉ báo</h2>\n<p>Thêm ROC và chọn một chu kỳ có thể kiểm tra, chẳng hạn 10. Ghi giá đóng hiện tại và giá đóng 10 nến trước, rồi tính phần trăm. So kết quả với giá trị chỉ báo trên chart.</p>\n<h2 id=\"cach-doc\">Đọc kết quả</h2>\n<p>Khi một nến lớn rời khỏi mốc gốc, ROC có thể thay đổi dù giá hiện tại ít biến động. Đọc lại mốc so sánh khi gặp một bước nhảy bất ngờ.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Giá hiện tại 110 sau 10 nến tính từ mức 100 tương đương +10%. Nếu đổi sang mốc gốc 105, phần trăm thay đổi gần 4,76%.</p>\n<h2 id=\"xem-bieu-do\">Mở biểu đồ miễn phí và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?sym=US%3ANVDA&amp;tf=1d\">Mở Chart miễn phí trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/kich-thuoc-lam-muot-du-lieu-chi-bao\">Kiểm tra chỉ báo thiếu dữ liệu ở đầu biểu đồ</a></li></ul>"
+}

@@ -1,0 +1,59 @@
+{
+ "slug": "chart-renko-buoc-gia",
+ "lang": "vi",
+ "url": "/vi/chart-renko-buoc-gia",
+ "title": "Renko trên chart và cách chọn kích thước viên gạch",
+ "seoTitle": "Renko trên chart và cách chọn kích thước viên gạch",
+ "description": "Renko thể hiện dịch chuyển theo bước giá. Số viên gạch không đồng nghĩa với số nến thời gian, vì có đoạn giá dao động nhỏ kéo dài mà ít tạo gạch mới.",
+ "excerpt": "Renko thể hiện dịch chuyển theo bước giá. Số viên gạch không đồng nghĩa với số nến thời gian, vì có đoạn giá dao động nhỏ kéo dài mà ít tạo gạch mới.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Bắt đầu và bố cục",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "start",
+ "seriesOrder": 19,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thiết lập trên Chart",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Cách kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở biểu đồ miễn phí và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "chart-point-and-figure-va-line-break",
+  "nen-heikin-ashi-voi-gia-that",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>Renko thể hiện dịch chuyển theo bước giá. Số viên gạch không đồng nghĩa với số nến thời gian, vì có đoạn giá dao động nhỏ kéo dài mà ít tạo gạch mới.</p>\n<h2 id=\"thao-tac\">Thiết lập trên Chart</h2>\n<p>Mở mã có dữ liệu đủ dài và chọn Renko từ menu loại biểu đồ. Ghi kiểu kích thước gạch và tham số đang áp dụng. So cùng đoạn với nến thường để thấy chuyển động nào mất đi khi dùng Renko.</p>\n<h2 id=\"cach-doc\">Cách kiểm tra</h2>\n<p>Nếu đổi kích thước gạch, hình dạng lịch sử có thể thay đổi. Giữ nguyên nguồn, khung lấy dữ liệu và tham số khi lặp lại phép so. Ghi rõ chart bạn đang dùng là loại giá biến đổi.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Hai thiết lập gạch khác nhau có thể tạo số lần đổi màu rất khác. Điều đó phản ánh cách lọc biến động, không tự cho biết thiết lập nào tốt hơn trong mọi giai đoạn.</p>\n<h2 id=\"xem-bieu-do\">Mở biểu đồ miễn phí và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?sym=XAUUSD&amp;tf=1h\">Mở Chart miễn phí trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/chart-point-and-figure-va-line-break\">Point &amp; Figure và Line Break khác nhau thế nào trên chart?</a></li></ul>"
+}

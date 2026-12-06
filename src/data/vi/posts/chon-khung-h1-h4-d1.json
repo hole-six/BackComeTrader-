@@ -1,0 +1,59 @@
+{
+ "slug": "chon-khung-h1-h4-d1",
+ "lang": "vi",
+ "url": "/vi/chon-khung-h1-h4-d1",
+ "title": "Chọn H1, H4 hay D1 để theo dõi xu hướng?",
+ "seoTitle": "Chọn H1, H4 hay D1 để theo dõi xu hướng?",
+ "description": "Khung thời gian xác định cách dữ liệu được gom thành nến. H1 phản ánh biến động ngắn hơn H4, còn D1 cho thấy diễn biến cả ngày hoặc phiên theo quy ước của…",
+ "excerpt": "Khung thời gian xác định cách dữ liệu được gom thành nến. H1 phản ánh biến động ngắn hơn H4, còn D1 cho thấy diễn biến cả ngày hoặc phiên theo quy ước của nguồn.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Bắt đầu và bố cục",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "start",
+ "seriesOrder": 6,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thiết lập trên Chart",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Cách kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở biểu đồ miễn phí và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "doc-ohlc-voi-con-tro-chart",
+  "tim-ma-theo-ten-doanh-nghiep",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>Khung thời gian xác định cách dữ liệu được gom thành nến. H1 phản ánh biến động ngắn hơn H4, còn D1 cho thấy diễn biến cả ngày hoặc phiên theo quy ước của nguồn.</p>\n<h2 id=\"thao-tac\">Thiết lập trên Chart</h2>\n<p>Mở D1 để ghi mức cao, thấp và vùng tích lũy gần nhất. Chuyển H4 để xem diễn biến đi vào vùng đó, rồi dùng H1 để quan sát chi tiết hơn nếu nguồn hỗ trợ. Giữ một câu hỏi riêng cho mỗi khung.</p>\n<h2 id=\"cach-doc\">Cách kiểm tra</h2>\n<p>Đừng so số lượng nến giữa các khung như thể đó là cùng độ dài lịch. Kiểm tra giờ mở nến khi so dữ liệu từ hai nền tảng, đặc biệt với forex và vàng. Cuối tuần và phiên nghỉ làm cho lịch nến không đều.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Nếu H1 đang hồi lên nhưng D1 còn dưới vùng đỉnh gần nhất, hãy ghi nhận hai kết luận theo khung. Tình trạng khác nhau là dữ kiện hữu ích, không bắt buộc phải ép về cùng một hướng.</p>\n<h2 id=\"xem-bieu-do\">Mở biểu đồ miễn phí và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?sym=XAUUSD&amp;tf=4h\">Mở Chart miễn phí trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/doc-ohlc-voi-con-tro-chart\">Cách đọc Open High Low Close của một nến</a></li></ul>"
+}

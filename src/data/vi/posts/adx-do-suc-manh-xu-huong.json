@@ -1,0 +1,59 @@
+{
+ "slug": "adx-do-suc-manh-xu-huong",
+ "lang": "vi",
+ "url": "/vi/adx-do-suc-manh-xu-huong",
+ "title": "Đọc ADX để xem sức mạnh xu hướng",
+ "seoTitle": "Đọc ADX để xem sức mạnh xu hướng",
+ "description": "ADX tóm tắt độ mạnh của xu hướng theo chu kỳ, độc lập với câu hỏi hướng tăng hay giảm. Hướng cần được đối chiếu bằng hành vi giá hoặc các đường hướng nếu có.",
+ "excerpt": "ADX tóm tắt độ mạnh của xu hướng theo chu kỳ, độc lập với câu hỏi hướng tăng hay giảm. Hướng cần được đối chiếu bằng hành vi giá hoặc các đường hướng nếu có.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Chỉ báo kỹ thuật",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "indicators",
+ "seriesOrder": 54,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thiết lập chỉ báo",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Đọc kết quả",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở biểu đồ miễn phí và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "parabolic-sar-doc-diem-doi-ben",
+  "supertrend-do-nhay-va-chu-ky-atr",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>ADX tóm tắt độ mạnh của xu hướng theo chu kỳ, độc lập với câu hỏi hướng tăng hay giảm. Hướng cần được đối chiếu bằng hành vi giá hoặc các đường hướng nếu có.</p>\n<h2 id=\"thao-tac\">Thiết lập chỉ báo</h2>\n<p>Thêm ADX và ghi chu kỳ. Tìm một giai đoạn giá đi một chiều và một đoạn đi ngang. Đọc ADX trên nến đã đóng rồi đối chiếu đỉnh đáy của giá qua vài nến.</p>\n<h2 id=\"cach-doc\">Đọc kết quả</h2>\n<p>ADX tăng có thể đi với xu hướng giảm mạnh. Giảm tốc của ADX cũng không tự xác nhận đảo chiều. Đặt câu hỏi về sức mạnh riêng với câu hỏi về hướng để tránh suy luận nhầm.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Nếu ADX tăng còn đồ thị liên tục tạo đỉnh thấp hơn, hướng quan sát vẫn là giảm. Hai tín hiệu bổ sung vì chúng mô tả hai thuộc tính khác nhau.</p>\n<h2 id=\"xem-bieu-do\">Mở biểu đồ miễn phí và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?sym=FX%3AEURUSD&amp;tf=4h\">Mở Chart miễn phí trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/parabolic-sar-doc-diem-doi-ben\">Cách đọc các điểm Parabolic SAR trên Chart</a></li></ul>"
+}

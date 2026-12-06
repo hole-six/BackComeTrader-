@@ -1,0 +1,59 @@
+{
+ "slug": "chart-so-nen-va-thoi-luong-thuc",
+ "lang": "vi",
+ "url": "/vi/chart-so-nen-va-thoi-luong-thuc",
+ "title": "Đếm số nến và thời lượng thật giữa hai mốc",
+ "seoTitle": "Đếm số nến và thời lượng thật giữa hai mốc",
+ "description": "Số nến đếm các thanh trong nguồn. Thời lượng là thời gian trôi trên lịch. Hai đại lượng đi lệch nhau khi thị trường ngừng giao dịch hoặc dữ liệu bị khuyết.",
+ "excerpt": "Số nến đếm các thanh trong nguồn. Thời lượng là thời gian trôi trên lịch. Hai đại lượng đi lệch nhau khi thị trường ngừng giao dịch hoặc dữ liệu bị khuyết.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Vẽ và ghi chú",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "drawing",
+ "seriesOrder": 71,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thao tác trên biểu đồ",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Cách kiểm tra ghi chú",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở biểu đồ miễn phí và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "chart-danh-dau-vung-long-short-r",
+  "chart-do-bien-do-phan-tram",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>Số nến đếm các thanh trong nguồn. Thời lượng là thời gian trôi trên lịch. Hai đại lượng đi lệch nhau khi thị trường ngừng giao dịch hoặc dữ liệu bị khuyết.</p>\n<h2 id=\"thao-tac\">Thao tác trên biểu đồ</h2>\n<p>Dùng công cụ đo vùng thời gian hoặc ghi hai timestamp từ chú giải. Đếm số nến nằm giữa mốc rồi tính khoảng thời gian theo lịch. So kết quả ở cổ phiếu và một mã giao dịch cuối tuần.</p>\n<h2 id=\"cach-doc\">Cách kiểm tra ghi chú</h2>\n<p>Khi kiểm tra hai khung, đừng suy ra rằng số nến nhân độ dài khung luôn bằng thời lượng thật. Phiên đóng, chuyển giờ mùa hè và ngày lễ có thể làm phép suy luận sai.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Từ thứ Sáu đến thứ Hai qua ba ngày lịch, nhưng chart cổ phiếu D1 có thể chỉ chuyển sang phiên giao dịch kế tiếp. Chọn đại lượng đúng khi ghi thời gian giữ.</p>\n<h2 id=\"xem-bieu-do\">Mở biểu đồ miễn phí và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?sym=VN%3AHPG&amp;tf=1d\">Mở Chart miễn phí trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/chart-danh-dau-vung-long-short-r\">Vẽ vị thế giả định để đọc tỷ lệ lợi nhuận và rủi ro</a></li></ul>"
+}

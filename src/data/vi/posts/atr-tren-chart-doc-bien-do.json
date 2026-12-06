@@ -1,0 +1,59 @@
+{
+ "slug": "atr-tren-chart-doc-bien-do",
+ "lang": "vi",
+ "url": "/vi/atr-tren-chart-doc-bien-do",
+ "title": "Dùng ATR để đọc biên độ thay vì đoán hướng",
+ "seoTitle": "Dùng ATR để đọc biên độ thay vì đoán hướng",
+ "description": "ATR tóm tắt biên độ thật của giá, có xét khoảng cách với mức đóng trước đó. Chỉ báo tăng khi biến động rộng lên ở cả thị trường tăng lẫn giảm.",
+ "excerpt": "ATR tóm tắt biên độ thật của giá, có xét khoảng cách với mức đóng trước đó. Chỉ báo tăng khi biến động rộng lên ở cả thị trường tăng lẫn giảm.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Chỉ báo kỹ thuật",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "indicators",
+ "seriesOrder": 46,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thiết lập chỉ báo",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Đọc kết quả",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở biểu đồ miễn phí và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "bollinger-band-width-va-thu-hep",
+  "macd-doc-histogram-khi-quanh-0",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>ATR tóm tắt biên độ thật của giá, có xét khoảng cách với mức đóng trước đó. Chỉ báo tăng khi biến động rộng lên ở cả thị trường tăng lẫn giảm.</p>\n<h2 id=\"thao-tac\">Thiết lập chỉ báo</h2>\n<p>Thêm ATR14 và ghi đơn vị của mã. Đọc một đoạn đi ngang rồi một đoạn có nến lớn để thấy cửa sổ tính phản ứng ra sao. Đối chiếu giá trị ATR với biên độ của nến đang quan sát.</p>\n<h2 id=\"cach-doc\">Đọc kết quả</h2>\n<p>Không so giá trị ATR tuyệt đối giữa các tài sản khác giá. Có thể lấy ATR chia giá hiện tại để tham khảo tỷ lệ phần trăm biến động rồi vẫn cần xét sự khác biệt lịch và nguồn.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>ATR 0,5 tại giá 20 tương đương khoảng 2,5% của giá. Nếu nến vừa đóng có High trừ Low bằng 1, chẳng hạn, biên độ nến đó gấp đôi ATR đang đọc.</p>\n<h2 id=\"xem-bieu-do\">Mở biểu đồ miễn phí và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?sym=VN%3AHPG&amp;tf=1d\">Mở Chart miễn phí trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/bollinger-band-width-va-thu-hep\">Đọc dải Bollinger khi co lại trên biểu đồ</a></li></ul>"
+}

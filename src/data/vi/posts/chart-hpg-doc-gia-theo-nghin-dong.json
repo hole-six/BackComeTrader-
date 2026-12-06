@@ -1,0 +1,63 @@
+{
+ "slug": "chart-hpg-doc-gia-theo-nghin-dong",
+ "lang": "vi",
+ "url": "/vi/chart-hpg-doc-gia-theo-nghin-dong",
+ "title": "Cách xem biểu đồ HPG và đọc đơn vị nghìn đồng",
+ "seoTitle": "Cách xem biểu đồ HPG và đọc đơn vị nghìn đồng",
+ "description": "Mở VN:HPG để theo dõi Hòa Phát và kiểm tra đơn vị trước khi ghi giá. Với feed cổ phiếu Việt Nam, một giá hiển thị 20 thường biểu thị 20 nghìn đồng mỗi cổ…",
+ "excerpt": "Mở VN:HPG để theo dõi Hòa Phát và kiểm tra đơn vị trước khi ghi giá. Với feed cổ phiếu Việt Nam, một giá hiển thị 20 thường biểu thị 20 nghìn đồng mỗi cổ phiếu.",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức",
+ "categories": [
+  "kien-thuc"
+ ],
+ "tags": [
+  "Thị trường và dữ liệu",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "markets",
+ "seriesOrder": 21,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Mở đúng mã và nguồn",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Điểm cần đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "doi-chieu-phien-hpg",
+   "text": "Tự kiểm tra một phiên HPG",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở biểu đồ miễn phí và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "chart-fpt-so-voi-vnindex",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>Mở VN:HPG để theo dõi Hòa Phát và kiểm tra đơn vị trước khi ghi giá. Với feed cổ phiếu Việt Nam, một giá hiển thị 20 thường biểu thị 20 nghìn đồng mỗi cổ phiếu.</p>\n<h2 id=\"thao-tac\">Mở đúng mã và nguồn</h2>\n<p>Chọn D1, tìm một ngày đã đóng và ghi Open, High, Low, Close. Nhân mỗi giá nghìn đồng với 1.000 nếu cần ghi đồng. Giữ nguyên số thập phân khi tính chênh lệch từng phiên.</p>\n<h2 id=\"cach-doc\">Điểm cần đối chiếu</h2>\n<p>Đối chiếu ngày và nguồn khi so với ứng dụng của sàn. Một số giao diện hiển thị 20.000 đồng, số khác hiển thị 20,00 nghìn đồng. Nếu giá lịch sử vẫn khác sau quy đổi, xem lại dữ liệu điều chỉnh doanh nghiệp.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Giá từ 20 lên 20,5 nghĩa là tăng 500 đồng mỗi cổ phiếu, tương đương 2,5% so với 20. Phần trăm không đổi dù bạn tính bằng nghìn đồng hay đồng.</p>\n<h2 id=\"doi-chieu-phien-hpg\">Tự kiểm tra một phiên HPG</h2>\n<table><thead><tr><th>Trường</th><th>Giá trong ví dụ</th><th>Sau quy đổi</th></tr></thead><tbody><tr><td>Mở</td><td>20,00</td><td>20.000 đồng</td></tr><tr><td>Cao</td><td>20,40</td><td>20.400 đồng</td></tr><tr><td>Thấp</td><td>19,85</td><td>19.850 đồng</td></tr><tr><td>Đóng</td><td>20,15</td><td>20.150 đồng</td></tr></tbody></table><p>Đây là ví dụ tính đơn vị, không phải báo giá hiện tại. Phiên có biên 550 đồng, trong khi giá đóng cao hơn mở 150 đồng. Bốn trường đủ để đọc cấu trúc một nến. Dùng thêm giá đóng của phiên trước nếu cần tính phần trăm thay đổi theo ngày.</p><p>Nếu có 18 triệu cổ phiếu trong phiên, giá đóng nhân khối lượng cho ước lượng 362,7 tỷ đồng. Giá trị khớp thật cần tổng tiền từng giao dịch. Quy tắc này cũng giải thích vì sao bảng thanh khoản khác cột volume dù cùng đọc từ một dãy nến.</p>\n<h2 id=\"xem-bieu-do\">Mở biểu đồ miễn phí và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?sym=VN%3AHPG&amp;tf=1d\">Mở Chart miễn phí trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/chart-fpt-so-voi-vnindex\">So đồ thị FPT với VN-Index trong cùng phiên</a></li></ul>"
+}

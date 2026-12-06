@@ -1,0 +1,59 @@
+{
+ "slug": "signal-doc-gex-va-du-lieu-quyen-chon",
+ "lang": "vi",
+ "url": "/vi/signal-doc-gex-va-du-lieu-quyen-chon",
+ "title": "Đọc thẻ quyền chọn và GEX mà không nhầm với giá giao ngay",
+ "seoTitle": "Đọc thẻ quyền chọn và GEX mà không nhầm với giá giao ngay",
+ "description": "GEX là ước lượng mức phơi nhiễm gamma theo mô hình và dữ liệu quyền chọn. Các mức hiển thị phụ thuộc nguồn, snapshot, ngày đáo hạn và cách tính vị thế…",
+ "excerpt": "GEX là ước lượng mức phơi nhiễm gamma theo mô hình và dữ liệu quyền chọn. Các mức hiển thị phụ thuộc nguồn, snapshot, ngày đáo hạn và cách tính vị thế gross hoặc net.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Tab Signal",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "signal",
+ "seriesOrder": 99,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thao tác trong Signal",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Đọc dữ liệu theo thị trường",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở Signal và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "signal-kiem-tra-hpg-fpt-aapl-tren-cung-luong",
+  "signal-doc-funding-spot-binance",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>GEX là ước lượng mức phơi nhiễm gamma theo mô hình và dữ liệu quyền chọn. Các mức hiển thị phụ thuộc nguồn, snapshot, ngày đáo hạn và cách tính vị thế gross hoặc net.</p>\n<h2 id=\"thao-tac\">Thao tác trong Signal</h2>\n<p>Chọn một tài sản được hỗ trợ thẻ quyền chọn, ghi thời điểm snapshot và nguồn. Xem Net GEX, các mức đáng chú ý rồi mở phần Market Structure nếu cần đọc chi tiết có sẵn.</p>\n<h2 id=\"cach-doc\">Đọc dữ liệu theo thị trường</h2>\n<p>Nếu mã không có chuỗi quyền chọn phù hợp, hệ thống có thể không hiển thị các giá trị này. Một mức gamma không đảm bảo giá sẽ bật lại hay giao dịch được tại đó.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Trong một phiên dữ liệu quyền chọn cập nhật chậm hơn nến giá, ghi rõ hai mốc. Việc giữ một snapshot cũ làm tham chiếu khác với sử dụng số liệu mới của thị trường.</p>\n<h2 id=\"xem-bieu-do\">Mở Signal và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?tab=signal&amp;sig=btc\">Mở Signal trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/signal-kiem-tra-hpg-fpt-aapl-tren-cung-luong\">Kiểm tra Signal khi đổi giữa HPG, FPT và AAPL</a></li></ul>"
+}

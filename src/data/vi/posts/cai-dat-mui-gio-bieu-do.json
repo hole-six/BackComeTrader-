@@ -1,0 +1,59 @@
+{
+ "slug": "cai-dat-mui-gio-bieu-do",
+ "lang": "vi",
+ "url": "/vi/cai-dat-mui-gio-bieu-do",
+ "title": "Đổi múi giờ biểu đồ mà không đọc nhầm mốc nến",
+ "seoTitle": "Đổi múi giờ biểu đồ mà không đọc nhầm mốc nến",
+ "description": "Múi giờ hiển thị hữu ích khi bạn đối chiếu lịch tin tức hoặc một ảnh chụp từ máy khác. Lịch phiên và cách nguồn gộp nến vẫn cần được kiểm tra riêng.",
+ "excerpt": "Múi giờ hiển thị hữu ích khi bạn đối chiếu lịch tin tức hoặc một ảnh chụp từ máy khác. Lịch phiên và cách nguồn gộp nến vẫn cần được kiểm tra riêng.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Bắt đầu và bố cục",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "start",
+ "seriesOrder": 15,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thiết lập trên Chart",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Cách kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở biểu đồ miễn phí và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "che-do-toi-sang-chart",
+  "chart-dien-thoai-khong-keo-nham-trang",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>Múi giờ hiển thị hữu ích khi bạn đối chiếu lịch tin tức hoặc một ảnh chụp từ máy khác. Lịch phiên và cách nguồn gộp nến vẫn cần được kiểm tra riêng.</p>\n<h2 id=\"thao-tac\">Thiết lập trên Chart</h2>\n<p>Mở Cài đặt biểu đồ, tìm tùy chọn múi giờ và chọn mốc bạn dùng để ghi nhật ký. Đối chiếu một nến H1 đã đóng trước và sau khi đổi. Ghi phiên bản thời gian chung, chẳng hạn UTC, khi chia sẻ.</p>\n<h2 id=\"cach-doc\">Cách kiểm tra</h2>\n<p>Đổi nhãn giờ hiển thị không làm giá giao dịch thay đổi. Nếu hai nguồn vẫn khó ghép nến ngày, kiểm tra mốc bắt đầu phiên. Một nến ngày kết thúc theo giờ sàn có thể khác nến chốt ở UTC.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>08:00 UTC tương ứng 15:00 tại Việt Nam. Trước khi xác nhận hai nến trùng nhau, kiểm tra ảnh thứ hai đang dùng giờ thiết bị hay giờ nguồn báo giá.</p>\n<h2 id=\"xem-bieu-do\">Mở biểu đồ miễn phí và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?sym=XAUUSD&amp;tf=1h\">Mở Chart miễn phí trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/che-do-toi-sang-chart\">Thiết lập biểu đồ sáng và tối để đọc nến dễ hơn</a></li></ul>"
+}

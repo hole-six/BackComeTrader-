@@ -1,0 +1,59 @@
+{
+ "slug": "bo-loc-qua-mua-qua-ban-rsi",
+ "lang": "vi",
+ "url": "/vi/bo-loc-qua-mua-qua-ban-rsi",
+ "title": "Đọc vùng 70 và 30 trên RSI của Chart",
+ "seoTitle": "Đọc vùng 70 và 30 trên RSI của Chart",
+ "description": "Vùng RSI 70 và 30 là mốc quan sát động lượng theo một chu kỳ. Chúng được dùng để lọc bối cảnh, đặc biệt khi kết hợp với hành vi giá và khung lớn hơn.",
+ "excerpt": "Vùng RSI 70 và 30 là mốc quan sát động lượng theo một chu kỳ. Chúng được dùng để lọc bối cảnh, đặc biệt khi kết hợp với hành vi giá và khung lớn hơn.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Chỉ báo kỹ thuật",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "indicators",
+ "seriesOrder": 44,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thiết lập chỉ báo",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Đọc kết quả",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở biểu đồ miễn phí và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "macd-doc-histogram-khi-quanh-0",
+  "rsi-14-doc-duong-50",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>Vùng RSI 70 và 30 là mốc quan sát động lượng theo một chu kỳ. Chúng được dùng để lọc bối cảnh, đặc biệt khi kết hợp với hành vi giá và khung lớn hơn.</p>\n<h2 id=\"thao-tac\">Thiết lập chỉ báo</h2>\n<p>Đặt RSI14, xem các nến đã đóng quanh lần vượt 70 hoặc xuống dưới 30. Ghi độ dài chỉ báo duy trì ở vùng đó và đối chiếu liệu giá tiếp tục tạo đỉnh hoặc đáy mới.</p>\n<h2 id=\"cach-doc\">Đọc kết quả</h2>\n<p>Gọi vùng 70 là quá mua không xác định thời điểm giá sẽ đảo. So các giai đoạn xu hướng và đi ngang trước khi dùng cùng một cách đọc. Đừng bỏ qua rằng giá có thể tiếp tục tăng khi RSI cao.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Trong ví dụ RSI giữ trên 70 nhiều nến, đánh dấu các lần giá điều chỉnh và các lần chỉ báo quay về dưới 70. Chọn trước điều đang được kiểm tra để tránh đọc theo kết quả.</p>\n<h2 id=\"xem-bieu-do\">Mở biểu đồ miễn phí và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?sym=FX%3AEURUSD&amp;tf=4h\">Mở Chart miễn phí trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/macd-doc-histogram-khi-quanh-0\">Đọc histogram MACD khi đổi dấu quanh 0</a></li></ul>"
+}

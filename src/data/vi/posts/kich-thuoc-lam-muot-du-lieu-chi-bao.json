@@ -1,0 +1,59 @@
+{
+ "slug": "kich-thuoc-lam-muot-du-lieu-chi-bao",
+ "lang": "vi",
+ "url": "/vi/kich-thuoc-lam-muot-du-lieu-chi-bao",
+ "title": "Kiểm tra chỉ báo thiếu dữ liệu ở đầu biểu đồ",
+ "seoTitle": "Kiểm tra chỉ báo thiếu dữ liệu ở đầu biểu đồ",
+ "description": "Chỉ báo cần đủ nến để khởi tạo. Các chu kỳ dài có thể bắt đầu vẽ muộn hơn phần giá, và một số phép làm mượt còn có giai đoạn ổn định sau lúc bắt đầu.",
+ "excerpt": "Chỉ báo cần đủ nến để khởi tạo. Các chu kỳ dài có thể bắt đầu vẽ muộn hơn phần giá, và một số phép làm mượt còn có giai đoạn ổn định sau lúc bắt đầu.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Chỉ báo kỹ thuật",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "indicators",
+ "seriesOrder": 59,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thiết lập chỉ báo",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Đọc kết quả",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở biểu đồ miễn phí và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "mau-chi-bao-cho-do-thi-vang",
+  "roc-tinh-phan-tram-thay-doi",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>Chỉ báo cần đủ nến để khởi tạo. Các chu kỳ dài có thể bắt đầu vẽ muộn hơn phần giá, và một số phép làm mượt còn có giai đoạn ổn định sau lúc bắt đầu.</p>\n<h2 id=\"thao-tac\">Thiết lập chỉ báo</h2>\n<p>Thêm một đường trung bình chu kỳ dài rồi kéo về đầu dữ liệu. Ghi nến đầu tiên có giá trị. Thử cùng mã với một khung có lịch sử nhiều hơn hoặc chu kỳ ngắn hơn để phân biệt giới hạn dữ liệu với lỗi hiển thị.</p>\n<h2 id=\"cach-doc\">Đọc kết quả</h2>\n<p>Trong ảnh so hai nền tảng, kiểm tra lượng lịch sử mỗi nền tảng đã nạp. Nếu số nến đầu vào khác, phần chỉ báo đầu đoạn có thể khác dù tham số giống nhau.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>EMA dài có thể lệch nhẹ gần điểm khởi tạo. Sau thêm dữ liệu, đối chiếu ở đoạn đã cách xa điểm khởi tạo để giảm ảnh hưởng của cửa sổ ban đầu.</p>\n<h2 id=\"xem-bieu-do\">Mở biểu đồ miễn phí và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?sym=VN%3AHPG&amp;tf=1d\">Mở Chart miễn phí trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/mau-chi-bao-cho-do-thi-vang\">Sắp xếp bộ chỉ báo theo mục đích trên biểu đồ vàng</a></li></ul>"
+}

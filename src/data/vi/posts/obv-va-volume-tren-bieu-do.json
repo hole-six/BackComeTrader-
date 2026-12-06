@@ -1,0 +1,59 @@
+{
+ "slug": "obv-va-volume-tren-bieu-do",
+ "lang": "vi",
+ "url": "/vi/obv-va-volume-tren-bieu-do",
+ "title": "Xem OBV song song với cột khối lượng",
+ "seoTitle": "Xem OBV song song với cột khối lượng",
+ "description": "OBV cộng hoặc trừ volume dựa trên hướng thay đổi giá đóng. Cột volume của nến cho biết lượng tại nến đó, còn OBV là chuỗi tích lũy theo quy tắc.",
+ "excerpt": "OBV cộng hoặc trừ volume dựa trên hướng thay đổi giá đóng. Cột volume của nến cho biết lượng tại nến đó, còn OBV là chuỗi tích lũy theo quy tắc.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Chỉ báo kỹ thuật",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "indicators",
+ "seriesOrder": 51,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thiết lập chỉ báo",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Đọc kết quả",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở biểu đồ miễn phí và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "ichimoku-vi-tri-may-va-thoi-gian",
+  "vwap-kiem-tra-moc-phien",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>OBV cộng hoặc trừ volume dựa trên hướng thay đổi giá đóng. Cột volume của nến cho biết lượng tại nến đó, còn OBV là chuỗi tích lũy theo quy tắc.</p>\n<h2 id=\"thao-tac\">Thiết lập chỉ báo</h2>\n<p>Thêm OBV và giữ thanh volume trên biểu đồ. Chọn một nến tăng và một nến giảm. So dấu thay đổi của OBV với hướng thay đổi từ giá đóng hôm trước đến hôm nay.</p>\n<h2 id=\"cach-doc\">Đọc kết quả</h2>\n<p>Giá trị tuyệt đối OBV phụ thuộc điểm bắt đầu của chuỗi. Khi so hai nguồn có số nến lịch sử khác nhau, đọc độ dốc và thay đổi trong cùng khoảng trước khi đọc giá trị tuyệt đối.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Nếu giá đóng hôm nay thấp hơn hôm qua với volume lớn, OBV giảm mạnh theo quy tắc. Kiểm tra cột volume để biết thay đổi đến từ sức nặng của phiên nào.</p>\n<h2 id=\"xem-bieu-do\">Mở biểu đồ miễn phí và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?sym=VN%3AHPG&amp;tf=1d\">Mở Chart miễn phí trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/ichimoku-vi-tri-may-va-thoi-gian\">Đọc vị trí mây Ichimoku theo thời điểm</a></li></ul>"
+}

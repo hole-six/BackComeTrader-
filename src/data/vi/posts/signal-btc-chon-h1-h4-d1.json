@@ -1,0 +1,59 @@
+{
+ "slug": "signal-btc-chon-h1-h4-d1",
+ "lang": "vi",
+ "url": "/vi/signal-btc-chon-h1-h4-d1",
+ "title": "Chuyển H1, H4 và D1 trong Signal BTC Perp",
+ "seoTitle": "Chuyển H1, H4 và D1 trong Signal BTC Perp",
+ "description": "BTC Perp có khung hiển thị H1, H4 và D1 trong Signal. Số nến thay đổi khi gom khung, trong khi bảng trạng thái vẫn mô tả các khung mà bộ máy Signal tính…",
+ "excerpt": "BTC Perp có khung hiển thị H1, H4 và D1 trong Signal. Số nến thay đổi khi gom khung, trong khi bảng trạng thái vẫn mô tả các khung mà bộ máy Signal tính riêng.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Tab Signal",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "signal",
+ "seriesOrder": 84,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thao tác trong Signal",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Đọc dữ liệu theo thị trường",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở Signal và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "signal-doc-ohlc-hpg",
+  "signal-doi-d1-w1-hpg",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>BTC Perp có khung hiển thị H1, H4 và D1 trong Signal. Số nến thay đổi khi gom khung, trong khi bảng trạng thái vẫn mô tả các khung mà bộ máy Signal tính riêng.</p>\n<h2 id=\"thao-tac\">Thao tác trong Signal</h2>\n<p>Mở BTC, xem nguồn ở thanh phía trên nến. Chọn H4 rồi so với H1 ở một nến đã đóng. Sau đó chuyển D1 để xem một bối cảnh rộng hơn. Đọc mốc của từng nến trước khi ghi dữ liệu.</p>\n<h2 id=\"cach-doc\">Đọc dữ liệu theo thị trường</h2>\n<p>Nến H4 có thể gom nhiều lần phát sinh tín hiệu. Hai dấu ở cùng nến lớn cần kiểm chứng thời điểm trong bảng lịch sử nếu muốn biết thứ tự cụ thể.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Trong H1, hai tín hiệu có thể nằm trên hai cây nến khác nhau nhưng thuộc cùng một nến H4. Khi đối chiếu nhật ký, lấy thời gian chi tiết từ bảng tín hiệu.</p>\n<h2 id=\"xem-bieu-do\">Mở Signal và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?tab=signal&amp;sig=btc&amp;sigTf=4h\">Mở Signal trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/signal-doc-ohlc-hpg\">Đọc OHLC và khối lượng một nến trong Signal</a></li></ul>"
+}

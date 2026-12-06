@@ -1,0 +1,59 @@
+{
+ "slug": "donchian-doc-muc-cao-thap",
+ "lang": "vi",
+ "url": "/vi/donchian-doc-muc-cao-thap",
+ "title": "Đọc kênh Donchian và cực trị từng cửa sổ",
+ "seoTitle": "Đọc kênh Donchian và cực trị từng cửa sổ",
+ "description": "Kênh Donchian biểu diễn vùng cao thấp theo số nến được đặt. Nó thuận tiện để kiểm tra một mức có phải cực trị của cửa sổ hiện tại hay chỉ là một điểm nằm…",
+ "excerpt": "Kênh Donchian biểu diễn vùng cao thấp theo số nến được đặt. Nó thuận tiện để kiểm tra một mức có phải cực trị của cửa sổ hiện tại hay chỉ là một điểm nằm bên trong.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Chỉ báo kỹ thuật",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "indicators",
+ "seriesOrder": 48,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thiết lập chỉ báo",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Đọc kết quả",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở biểu đồ miễn phí và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "keltner-va-bollinger-cung-khung",
+  "bollinger-band-width-va-thu-hep",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>Kênh Donchian biểu diễn vùng cao thấp theo số nến được đặt. Nó thuận tiện để kiểm tra một mức có phải cực trị của cửa sổ hiện tại hay chỉ là một điểm nằm bên trong.</p>\n<h2 id=\"thao-tac\">Thiết lập chỉ báo</h2>\n<p>Thêm Donchian rồi ghi chu kỳ. So biên trên và dưới với High và Low của các nến trong chu kỳ. Khi đánh giá phá biên, xác định công thức có tính nến đang xét vào cửa sổ hay không.</p>\n<h2 id=\"cach-doc\">Đọc kết quả</h2>\n<p>Một đỉnh cũ có thể rời cửa sổ khiến biên trên đổi dù giá mới không phá đỉnh đó. Thay đổi do lăn cửa sổ khác với biến động do nến mới tạo kỷ lục trong cửa sổ.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Nếu đỉnh 120 vừa hết phạm vi 20 nến và đỉnh kế tiếp là 116, biên trên có thể rơi về 116. Kiểm tra nến rời cửa sổ trước khi diễn giải đà giá.</p>\n<h2 id=\"xem-bieu-do\">Mở biểu đồ miễn phí và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?sym=US%3AAAPL&amp;tf=1d\">Mở Chart miễn phí trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/keltner-va-bollinger-cung-khung\">So Keltner và Bollinger trên cùng một biểu đồ</a></li></ul>"
+}

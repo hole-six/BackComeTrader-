@@ -1,0 +1,59 @@
+{
+ "slug": "signal-doc-xu-huong-d1-w1-khong-cung-chieu",
+ "lang": "vi",
+ "url": "/vi/signal-doc-xu-huong-d1-w1-khong-cung-chieu",
+ "title": "Đọc Signal khi xu hướng D1 và W1 khác chiều",
+ "seoTitle": "Đọc Signal khi xu hướng D1 và W1 khác chiều",
+ "description": "D1 và W1 được tính trên những dãy dữ liệu khác nhau. Khi hai thẻ khác chiều, hệ thống đang phản ánh khác biệt về bối cảnh theo thang thời gian.",
+ "excerpt": "D1 và W1 được tính trên những dãy dữ liệu khác nhau. Khi hai thẻ khác chiều, hệ thống đang phản ánh khác biệt về bối cảnh theo thang thời gian.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Tab Signal",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "signal",
+ "seriesOrder": 89,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thao tác trong Signal",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Đọc dữ liệu theo thị trường",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở Signal và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "signal-tinh-pnl-r-tu-dung-ban-dau",
+  "signal-khong-co-lenh-dang-mo-hpg",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>D1 và W1 được tính trên những dãy dữ liệu khác nhau. Khi hai thẻ khác chiều, hệ thống đang phản ánh khác biệt về bối cảnh theo thang thời gian.</p>\n<h2 id=\"thao-tac\">Thao tác trong Signal</h2>\n<p>Mở một mã có nến ngày và tuần đủ dài. Đọc nhãn từng khung trước khi nhìn nhãn tổng hợp. Đổi khung biểu đồ qua D1 và W1 để quan sát đỉnh đáy tương ứng với mỗi nhận xét.</p>\n<h2 id=\"cach-doc\">Đọc dữ liệu theo thị trường</h2>\n<p>Nếu một khung hiển thị thiếu dữ liệu, đánh dấu trường hợp đó khi ghi nhật ký. Không coi khung thiếu dữ liệu là trung tính hoặc đang đồng thuận với khung còn lại.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Nếu D1 hiện giảm còn W1 nghiêng tăng, có thể đang có nhịp điều chỉnh ngắn trong bối cảnh dài hơn. Dùng biến động và ngữ cảnh để kiểm tra, không xem đó là chỉ dẫn đặt lệnh.</p>\n<h2 id=\"xem-bieu-do\">Mở Signal và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?tab=signal&amp;sig=v%3Afpt\">Mở Signal trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/signal-tinh-pnl-r-tu-dung-ban-dau\">Hiểu chỉ số R trong bảng Signal</a></li></ul>"
+}

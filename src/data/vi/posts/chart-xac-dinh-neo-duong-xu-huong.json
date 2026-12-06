@@ -1,0 +1,59 @@
+{
+ "slug": "chart-xac-dinh-neo-duong-xu-huong",
+ "lang": "vi",
+ "url": "/vi/chart-xac-dinh-neo-duong-xu-huong",
+ "title": "Chọn hai điểm neo đường xu hướng trên chart",
+ "seoTitle": "Chọn hai điểm neo đường xu hướng trên chart",
+ "description": "Đường xu hướng phụ thuộc điểm neo, đơn vị giá và khung. Dùng quy tắc có thể kiểm tra lại giúp người khác hiểu vì sao bạn nối hai điểm cụ thể.",
+ "excerpt": "Đường xu hướng phụ thuộc điểm neo, đơn vị giá và khung. Dùng quy tắc có thể kiểm tra lại giúp người khác hiểu vì sao bạn nối hai điểm cụ thể.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Vẽ và ghi chú",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "drawing",
+ "seriesOrder": 64,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thao tác trên biểu đồ",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Cách kiểm tra ghi chú",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở biểu đồ miễn phí và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "chart-kenh-song-song-kiem-tra-do-doc",
+  "chart-duong-thang-dung-danh-dau-tin",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>Đường xu hướng phụ thuộc điểm neo, đơn vị giá và khung. Dùng quy tắc có thể kiểm tra lại giúp người khác hiểu vì sao bạn nối hai điểm cụ thể.</p>\n<h2 id=\"thao-tac\">Thao tác trên biểu đồ</h2>\n<p>Chọn hai đáy hoặc hai đỉnh đã hình thành với tiêu chí nhất quán. Bật công cụ Đường xu hướng, đặt điểm đầu và cuối ở đúng nến và giá. Ghi rõ neo theo râu hay thân.</p>\n<h2 id=\"cach-doc\">Cách kiểm tra ghi chú</h2>\n<p>Kiểm tra các lần chạm sau khi hai điểm neo đã có thể nhận biết. Một đường thay đổi neo sau sự kiện có thể dễ khớp lịch sử hơn nhưng không còn là cùng phép kiểm tra.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Nếu nối hai đáy ở 18,4 và 19,0, ghi ngày cho cả hai. Khi đổi khung hãy kiểm tra lại tọa độ thay vì cố giữ vị trí trên màn hình.</p>\n<h2 id=\"xem-bieu-do\">Mở biểu đồ miễn phí và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?sym=VN%3AHPG&amp;tf=1d\">Mở Chart miễn phí trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/chart-kenh-song-song-kiem-tra-do-doc\">Vẽ kênh song song để quan sát độ dốc và biên</a></li></ul>"
+}

@@ -1,0 +1,59 @@
+{
+ "slug": "signal-nguon-vang-perp-va-vang-giao-ngay",
+ "lang": "vi",
+ "url": "/vi/signal-nguon-vang-perp-va-vang-giao-ngay",
+ "title": "Vì sao giá vàng trong Signal khác giá vàng giao ngay?",
+ "seoTitle": "Vì sao giá vàng trong Signal khác giá vàng giao ngay?",
+ "description": "Một số trang Signal dùng hợp đồng vĩnh cửu Hyperliquid để giữ dữ liệu nhất quán với engine. Chart chính có thể chọn nguồn tham chiếu giao ngay hoặc dùng…",
+ "excerpt": "Một số trang Signal dùng hợp đồng vĩnh cửu Hyperliquid để giữ dữ liệu nhất quán với engine. Chart chính có thể chọn nguồn tham chiếu giao ngay hoặc dùng nguồn khác theo mã và tình trạng dữ liệu.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Tab Signal",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "signal",
+ "seriesOrder": 97,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thao tác trong Signal",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Đọc dữ liệu theo thị trường",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở Signal và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "signal-doc-funding-spot-binance",
+  "signal-mo-canh-bao-tu-trang-ma",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>Một số trang Signal dùng hợp đồng vĩnh cửu Hyperliquid để giữ dữ liệu nhất quán với engine. Chart chính có thể chọn nguồn tham chiếu giao ngay hoặc dùng nguồn khác theo mã và tình trạng dữ liệu.</p>\n<h2 id=\"thao-tac\">Thao tác trong Signal</h2>\n<p>Mở Gold trong Signal, đọc nhãn nguồn phía trên OHLC. Bấm Mở Chart rồi ghi nhãn nguồn mới. Chọn cùng khung và timestamp, sau đó mới đối chiếu giá đóng nến.</p>\n<h2 id=\"cach-doc\">Đọc dữ liệu theo thị trường</h2>\n<p>Thị trường perp có thể giao dịch và cập nhật theo lịch khác. Chênh lệch nguồn, hợp đồng và thời điểm đều ảnh hưởng. Hãy ghi tên đầy đủ cả hai nguồn trong báo cáo.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Nếu hai nến cùng H1 lệch 0,7 USD, chưa thể kết luận nguồn nào sai. Kiểm tra chúng đang đại diện cùng sản phẩm hay đang so perp với báo giá giao ngay.</p>\n<h2 id=\"xem-bieu-do\">Mở Signal và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?tab=signal&amp;sig=gold\">Mở Signal trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/signal-doc-funding-spot-binance\">Đọc funding và vị thế phái sinh khi xem Signal Spot</a></li></ul>"
+}

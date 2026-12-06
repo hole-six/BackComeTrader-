@@ -1,0 +1,59 @@
+{
+ "slug": "chart-khoa-doi-tuong-ve",
+ "lang": "vi",
+ "url": "/vi/chart-khoa-doi-tuong-ve",
+ "title": "Khóa, ẩn và hiện đường vẽ mà vẫn giữ ghi chú",
+ "seoTitle": "Khóa, ẩn và hiện đường vẽ mà vẫn giữ ghi chú",
+ "description": "Khi đã đánh dấu vùng giá, khóa giúp tránh kéo nhầm. Ẩn tạm thời cho phép xem nến sạch rồi bật lại các đối tượng đã lưu trên bố cục.",
+ "excerpt": "Khi đã đánh dấu vùng giá, khóa giúp tránh kéo nhầm. Ẩn tạm thời cho phép xem nến sạch rồi bật lại các đối tượng đã lưu trên bố cục.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Vẽ và ghi chú",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "drawing",
+ "seriesOrder": 75,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thao tác trên biểu đồ",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Cách kiểm tra ghi chú",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở biểu đồ miễn phí và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "chart-luu-mau-va-mo-lai",
+  "chart-quy-ve-cung-moc-100",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>Khi đã đánh dấu vùng giá, khóa giúp tránh kéo nhầm. Ẩn tạm thời cho phép xem nến sạch rồi bật lại các đối tượng đã lưu trên bố cục.</p>\n<h2 id=\"thao-tac\">Thao tác trên biểu đồ</h2>\n<p>Vẽ một đường ngang, chọn để mở tùy chọn khóa hoặc dùng nút khóa công cụ vẽ. Thử kéo chart mà không đổi mức. Sau đó ẩn đối tượng khi cần xem hình nến và hiện lại để đọc vùng.</p>\n<h2 id=\"cach-doc\">Cách kiểm tra ghi chú</h2>\n<p>Ẩn, khóa và xóa phục vụ các mục đích khác nhau. Trước khi xóa, kiểm tra đối tượng nằm trên đúng mã và bố cục. Tránh coi việc ẩn cả lớp là mất dữ liệu.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Khi chụp hai hình trước và sau khi đọc vùng, hãy dùng lệnh ẩn để giữ tọa độ. Bạn có thể bật lại và so giá với cùng mức đã ghi.</p>\n<h2 id=\"xem-bieu-do\">Mở biểu đồ miễn phí và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?sym=VN%3AHPG&amp;tf=1d\">Mở Chart miễn phí trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/chart-luu-mau-va-mo-lai\">Lưu mẫu chỉ báo và kiểm tra khi mở lại biểu đồ</a></li></ul>"
+}

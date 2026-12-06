@@ -1,0 +1,59 @@
+{
+ "slug": "signal-mo-canh-bao-tu-trang-ma",
+ "lang": "vi",
+ "url": "/vi/signal-mo-canh-bao-tu-trang-ma",
+ "title": "Mở phần cảnh báo ngay trên trang mã Signal",
+ "seoTitle": "Mở phần cảnh báo ngay trên trang mã Signal",
+ "description": "Nút chuông trong trang mã đưa tới khu vực thông báo của chart hub. Cấu hình ở đây quyết định loại cảnh báo nào được lưu và kênh nào có thể nhận trên thiết…",
+ "excerpt": "Nút chuông trong trang mã đưa tới khu vực thông báo của chart hub. Cấu hình ở đây quyết định loại cảnh báo nào được lưu và kênh nào có thể nhận trên thiết bị.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Tab Signal",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "signal",
+ "seriesOrder": 96,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thao tác trong Signal",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Đọc dữ liệu theo thị trường",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở Signal và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "signal-nguon-vang-perp-va-vang-giao-ngay",
+  "signal-mo-chart-dung-ma-va-khung",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>Nút chuông trong trang mã đưa tới khu vực thông báo của chart hub. Cấu hình ở đây quyết định loại cảnh báo nào được lưu và kênh nào có thể nhận trên thiết bị.</p>\n<h2 id=\"thao-tac\">Thao tác trong Signal</h2>\n<p>Mở một mã, bấm chuông rồi kiểm tra tùy chọn thông báo. Nếu muốn nhận trên thiết bị, cấp quyền khi được yêu cầu và thử thông báo trước. Dùng đúng tài khoản nếu tùy chọn gắn với hồ sơ.</p>\n<h2 id=\"cach-doc\">Đọc dữ liệu theo thị trường</h2>\n<p>Danh mục mã xem được trong Signal và phạm vi của từng quy tắc cảnh báo có thể khác nhau. Xác nhận mã bạn muốn có trong tùy chọn và đọc điều kiện hỗ trợ trước khi coi cảnh báo đã hoạt động.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Bạn có thể xem HPG trong Signal và mở bảng thông báo ngay tại đó. Nếu mục thông báo không có quy tắc theo mã đó, đừng giả định robot đã theo dõi HPG tự động.</p>\n<h2 id=\"xem-bieu-do\">Mở Signal và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?tab=signal&amp;sig=v%3Ahpg\">Mở Signal trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/signal-nguon-vang-perp-va-vang-giao-ngay\">Vì sao giá vàng trong Signal khác giá vàng giao ngay?</a></li></ul>"
+}

@@ -1,0 +1,59 @@
+{
+ "slug": "chia-se-link-chart-co-ma-va-khung",
+ "lang": "vi",
+ "url": "/vi/chia-se-link-chart-co-ma-va-khung",
+ "title": "Chia sẻ link Chart giữ đúng mã và khung thời gian",
+ "seoTitle": "Chia sẻ link Chart giữ đúng mã và khung thời gian",
+ "description": "Link chứa mã và khung giúp người nhận mở ngay bối cảnh của phân tích. Bạn vẫn nên kèm tên nguồn và thời điểm quan sát nếu muốn họ đối chiếu chính xác…",
+ "excerpt": "Link chứa mã và khung giúp người nhận mở ngay bối cảnh của phân tích. Bạn vẫn nên kèm tên nguồn và thời điểm quan sát nếu muốn họ đối chiếu chính xác trong ngày.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Bắt đầu và bố cục",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "start",
+ "seriesOrder": 12,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thiết lập trên Chart",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Cách kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở biểu đồ miễn phí và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "phong-to-va-quay-ve-nen-moi-chart",
+  "tao-watchlist-da-thi-truong",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>Link chứa mã và khung giúp người nhận mở ngay bối cảnh của phân tích. Bạn vẫn nên kèm tên nguồn và thời điểm quan sát nếu muốn họ đối chiếu chính xác trong ngày.</p>\n<h2 id=\"thao-tac\">Thiết lập trên Chart</h2>\n<p>Mở đúng mã và khung, kiểm tra tiêu đề rồi sao chép đường dẫn có thông số. Ví dụ dùng sym=VN%3AHPG và tf=1d để chỉ định HPG D1. Thử link trong cửa sổ riêng tư trước khi gửi.</p>\n<h2 id=\"cach-doc\">Cách kiểm tra</h2>\n<p>Hai thiết bị có thể có bố cục và chỉ báo cục bộ khác nhau. Link mã và khung cho người nhận cùng điểm xuất phát. Nếu cần tái hiện cả sơ đồ vẽ, gửi kèm ảnh có ghi chú hoặc dùng tính năng chia sẻ bố cục nếu khả dụng.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Khi gửi nhận xét về râu nến ngày đầu tháng, ghi luôn ngày trên ảnh. Người nhận sẽ tìm được nến đó dù chart lúc mở đã chạy thêm nhiều phiên.</p>\n<h2 id=\"xem-bieu-do\">Mở biểu đồ miễn phí và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?sym=VN%3AHPG&amp;tf=1d\">Mở Chart miễn phí trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/phong-to-va-quay-ve-nen-moi-chart\">Phóng to biểu đồ rồi quay về nến mới nhất</a></li></ul>"
+}

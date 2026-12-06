@@ -1,0 +1,59 @@
+{
+ "slug": "nen-nhat-va-duong-gia",
+ "lang": "vi",
+ "url": "/vi/nen-nhat-va-duong-gia",
+ "title": "Đổi giữa nến Nhật và đường giá trên Chart",
+ "seoTitle": "Đổi giữa nến Nhật và đường giá trên Chart",
+ "description": "Nến Nhật cho thấy bốn giá OHLC. Đường giá đơn giản hóa màn hình để bạn quan sát quỹ đạo giá, thường dựa trên giá đóng của từng thanh.",
+ "excerpt": "Nến Nhật cho thấy bốn giá OHLC. Đường giá đơn giản hóa màn hình để bạn quan sát quỹ đạo giá, thường dựa trên giá đóng của từng thanh.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Bắt đầu và bố cục",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "start",
+ "seriesOrder": 17,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thiết lập trên Chart",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Cách kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở biểu đồ miễn phí và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "nen-heikin-ashi-voi-gia-that",
+  "che-do-toi-sang-chart",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>Nến Nhật cho thấy bốn giá OHLC. Đường giá đơn giản hóa màn hình để bạn quan sát quỹ đạo giá, thường dựa trên giá đóng của từng thanh.</p>\n<h2 id=\"thao-tac\">Thiết lập trên Chart</h2>\n<p>Chọn một mã D1, đo khoảng giảm giữa hai ngày bằng kiểu đường. Sau đó chuyển sang nến để xem râu nến quanh cùng mốc. Chỉ đổi loại biểu đồ, giữ khung và nguồn cố định để thấy khác biệt trực quan.</p>\n<h2 id=\"cach-doc\">Cách kiểm tra</h2>\n<p>Đường giá che bớt biên độ trong một phiên. Khi đánh giá xem giá đã chạm một mức cụ thể hay chưa, xem lại High và Low của nến. Nếu chỉ so giá đóng, đường giá cho cái nhìn thoáng hơn.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Có thể thấy đường giá không vượt vùng 20 nhưng một râu nến vươn qua mức đó. Hãy ghi rõ nhận xét của bạn đang nói về mức đóng hay mức từng chạm.</p>\n<h2 id=\"xem-bieu-do\">Mở biểu đồ miễn phí và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?sym=VN%3AHPG&amp;tf=1d\">Mở Chart miễn phí trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/nen-heikin-ashi-voi-gia-that\">Đọc Heikin Ashi và kiểm tra lại bằng nến giá</a></li></ul>"
+}

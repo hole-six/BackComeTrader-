@@ -49,7 +49,16 @@
 /* ---------- grid: charts | 4 | sidebar ; 4 ; panel ---------- */
 .sig-grid { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 4px var(--sig-sb, 320px); grid-template-rows: minmax(0, 1fr) 4px var(--sig-ph, 140px);
   grid-template-areas: "charts rx side" "ry ry side" "panel panel panel"; transition: grid-template-rows .2s var(--ease-out, ease-out); }
-.sig-charts { grid-area: charts; position: relative; min-height: 0; min-width: 0; background: var(--color-surface-1); }
+.sig-charts { grid-area: charts; display: flex; flex-direction: column; min-height: 0; min-width: 0; background: var(--color-surface-1); }
+.sig-plot { position: relative; flex: 1 1 auto; min-height: 90px; }
+.sig-chart-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 6px 8px; border-bottom: 1px solid var(--color-hairline); }
+.sig-view-tfs { display: inline-flex; gap: 2px; margin-right: 4px; }
+.sig-chart-tools button { flex: none; min-height: 30px; padding: 0 8px; border: 1px solid var(--color-hairline); border-radius: 6px; color: var(--color-ink); background: var(--color-surface-2); font: inherit; font-size: 11px; cursor: pointer; }
+.sig-chart-tools button[aria-pressed="true"] { border-color: color-mix(in srgb, var(--color-accent) 45%, transparent); color: var(--color-accent); }
+.sig-chart-reading { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 24px; padding: 4px 8px; color: var(--color-ink-dim); font-size: 11px; }
+.sig-chart-reading p { margin: 0; min-width: 0; }
+.sig-ohlc { font-variant-numeric: tabular-nums; }
+.sig-jump { padding: 2px 0; border: 0; background: none; color: var(--color-accent); font: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 .sig-chart { position: absolute; inset: 0; }
 .sig-chip { position: absolute; left: 10px; top: 6px; z-index: 3; font-size: 11px; font-weight: 600; padding: 7px 10px; border-radius: 6px; color: var(--color-ink-3);
   background: color-mix(in srgb, var(--color-surface-1) 78%, transparent); border: 1px solid var(--color-hairline); backdrop-filter: blur(6px); pointer-events: none; }

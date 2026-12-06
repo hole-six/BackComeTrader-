@@ -1,0 +1,59 @@
+{
+ "slug": "macd-doc-histogram-khi-quanh-0",
+ "lang": "vi",
+ "url": "/vi/macd-doc-histogram-khi-quanh-0",
+ "title": "Đọc histogram MACD khi đổi dấu quanh 0",
+ "seoTitle": "Đọc histogram MACD khi đổi dấu quanh 0",
+ "description": "Histogram MACD thể hiện khoảng cách giữa đường MACD và đường tín hiệu. Việc nó nhỏ dần khác về nghĩa với việc đổi dấu hoặc đường MACD vượt qua mốc 0.",
+ "excerpt": "Histogram MACD thể hiện khoảng cách giữa đường MACD và đường tín hiệu. Việc nó nhỏ dần khác về nghĩa với việc đổi dấu hoặc đường MACD vượt qua mốc 0.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Chỉ báo kỹ thuật",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "indicators",
+ "seriesOrder": 45,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thiết lập chỉ báo",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Đọc kết quả",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở biểu đồ miễn phí và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "atr-tren-chart-doc-bien-do",
+  "bo-loc-qua-mua-qua-ban-rsi",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>Histogram MACD thể hiện khoảng cách giữa đường MACD và đường tín hiệu. Việc nó nhỏ dần khác về nghĩa với việc đổi dấu hoặc đường MACD vượt qua mốc 0.</p>\n<h2 id=\"thao-tac\">Thiết lập chỉ báo</h2>\n<p>Thêm MACD, ghi chu kỳ đang dùng. Quan sát lần histogram tiến về 0 và xem cùng lúc đường MACD nằm trên hay dưới 0. Đọc trên nến đã đóng để tránh thay đổi trong phiên.</p>\n<h2 id=\"cach-doc\">Đọc kết quả</h2>\n<p>Histogram dương nhưng thấp dần nghĩa là khoảng cách dương đang thu hẹp. So thêm xu hướng giá để phân biệt đà giảm tốc với việc hình thành xu hướng giảm.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Nếu cột dương từ 0,3 xuống 0,1, sự chênh lệch giữa hai đường đã giảm. Chỉ khi cột đổi sang âm thì đường MACD mới xuống dưới đường tín hiệu theo quy ước này.</p>\n<h2 id=\"xem-bieu-do\">Mở biểu đồ miễn phí và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?sym=XAUUSD&amp;tf=4h\">Mở Chart miễn phí trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/atr-tren-chart-doc-bien-do\">Dùng ATR để đọc biên độ thay vì đoán hướng</a></li></ul>"
+}

@@ -1,0 +1,59 @@
+{
+ "slug": "chart-pitchfork-doc-ba-diem",
+ "lang": "vi",
+ "url": "/vi/chart-pitchfork-doc-ba-diem",
+ "title": "Đặt ba điểm neo cho Andrews Pitchfork",
+ "seoTitle": "Đặt ba điểm neo cho Andrews Pitchfork",
+ "description": "Pitchfork dựng đường trung tuyến và biên từ ba điểm. Hình học của công cụ phụ thuộc thứ tự điểm, do đó cần ghi lại cách chọn từng nhịp.",
+ "excerpt": "Pitchfork dựng đường trung tuyến và biên từ ba điểm. Hình học của công cụ phụ thuộc thứ tự điểm, do đó cần ghi lại cách chọn từng nhịp.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Vẽ và ghi chú",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "drawing",
+ "seriesOrder": 69,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thao tác trên biểu đồ",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Cách kiểm tra ghi chú",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở biểu đồ miễn phí và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "chart-do-bien-do-phan-tram",
+  "chart-fibonacci-mo-rong-ba-diem-neo",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>Pitchfork dựng đường trung tuyến và biên từ ba điểm. Hình học của công cụ phụ thuộc thứ tự điểm, do đó cần ghi lại cách chọn từng nhịp.</p>\n<h2 id=\"thao-tac\">Thao tác trên biểu đồ</h2>\n<p>Chọn ba điểm theo quy tắc đã định, chẳng hạn một đáy, một đỉnh, một đáy sau đó. Kiểm tra kiểu Pitchfork đang bật vì các biến thể có thể dùng vị trí trung tuyến khác nhau.</p>\n<h2 id=\"cach-doc\">Cách kiểm tra ghi chú</h2>\n<p>So các phiên sau ba điểm neo để xem kênh diễn giải chuyển động ra sao. Nếu đổi biến thể, giữ bộ điểm cố định để tách tác động của công thức với việc chọn điểm.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Hai người cùng vẽ Pitchfork có thể ra kênh khác nhau nếu chọn đáy số ba khác ngày. Gửi cả ba timestamp và giá neo để tránh tranh luận dựa trên ảnh thiếu bối cảnh.</p>\n<h2 id=\"xem-bieu-do\">Mở biểu đồ miễn phí và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?sym=VN%3AFPT&amp;tf=1d\">Mở Chart miễn phí trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/chart-do-bien-do-phan-tram\">Đo chênh giá và phần trăm trên biểu đồ</a></li></ul>"
+}

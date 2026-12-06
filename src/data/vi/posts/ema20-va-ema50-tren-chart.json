@@ -1,0 +1,58 @@
+{
+ "slug": "ema20-va-ema50-tren-chart",
+ "lang": "vi",
+ "url": "/vi/ema20-va-ema50-tren-chart",
+ "title": "Dùng EMA20 và EMA50 trên Chart miễn phí",
+ "seoTitle": "Dùng EMA20 và EMA50 trên Chart miễn phí",
+ "description": "EMA đặt trọng số lớn hơn lên dữ liệu gần. Đặt EMA20 cạnh EMA50 giúp nhìn một đường phản ứng nhanh và một đường chậm hơn trên đúng một nguồn giá.",
+ "excerpt": "EMA đặt trọng số lớn hơn lên dữ liệu gần. Đặt EMA20 cạnh EMA50 giúp nhìn một đường phản ứng nhanh và một đường chậm hơn trên đúng một nguồn giá.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Chỉ báo kỹ thuật",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "indicators",
+ "seriesOrder": 41,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thiết lập chỉ báo",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Đọc kết quả",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở biểu đồ miễn phí và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "ema-va-sma-cung-chu-ky-tren-chart",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>EMA đặt trọng số lớn hơn lên dữ liệu gần. Đặt EMA20 cạnh EMA50 giúp nhìn một đường phản ứng nhanh và một đường chậm hơn trên đúng một nguồn giá.</p>\n<h2 id=\"thao-tac\">Thiết lập chỉ báo</h2>\n<p>Mở Chỉ báo, thêm EMA hai lần và đặt chu kỳ 20 và 50. Chọn hai màu đủ tương phản. Đọc vị trí giá, hướng dốc từng đường và khoảng cách giữa chúng trên một nến đã đóng.</p>\n<h2 id=\"cach-doc\">Đọc kết quả</h2>\n<p>Giữ cùng khung trước khi so. EMA20 trên D1 và EMA50 trên H1 đang lấy mẫu ở hai thang thời gian khác nhau. Nếu muốn thảo luận một giao cắt, ghi khung, thời điểm và điều kiện đóng nến.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Nếu EMA20 cắt qua EMA50 rồi tách ra rất ít trong vùng đi ngang, hãy quan sát thêm các lần cắt gần đó. Số lần đổi hướng phản ánh bối cảnh hơn một dấu cắt lẻ.</p>\n<h2 id=\"xem-bieu-do\">Mở biểu đồ miễn phí và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?sym=VN%3AHPG&amp;tf=1d\">Mở Chart miễn phí trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/ema-va-sma-cung-chu-ky-tren-chart\">So EMA và SMA cùng chu kỳ trên biểu đồ</a></li></ul>"
+}

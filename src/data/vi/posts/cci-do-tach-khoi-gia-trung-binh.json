@@ -1,0 +1,59 @@
+{
+ "slug": "cci-do-tach-khoi-gia-trung-binh",
+ "lang": "vi",
+ "url": "/vi/cci-do-tach-khoi-gia-trung-binh",
+ "title": "Đọc CCI và độ lệch so với mức điển hình",
+ "seoTitle": "Đọc CCI và độ lệch so với mức điển hình",
+ "description": "CCI dùng vị trí của giá điển hình so với mức trung bình của nó, được chuẩn hóa theo độ lệch. Nó giúp quan sát một chuyển động có khác thường so với cửa sổ…",
+ "excerpt": "CCI dùng vị trí của giá điển hình so với mức trung bình của nó, được chuẩn hóa theo độ lệch. Nó giúp quan sát một chuyển động có khác thường so với cửa sổ hiện tại hay không.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Chỉ báo kỹ thuật",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "indicators",
+ "seriesOrder": 57,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thiết lập chỉ báo",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Đọc kết quả",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở biểu đồ miễn phí và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "roc-tinh-phan-tram-thay-doi",
+  "stochastic-doc-k-va-d",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>CCI dùng vị trí của giá điển hình so với mức trung bình của nó, được chuẩn hóa theo độ lệch. Nó giúp quan sát một chuyển động có khác thường so với cửa sổ hiện tại hay không.</p>\n<h2 id=\"thao-tac\">Thiết lập chỉ báo</h2>\n<p>Thêm CCI và ghi chu kỳ. Xem đoạn khi chỉ báo nằm gần 0 và đoạn nó đi xa hơn. Chọn một mốc rõ ràng trên nến đóng rồi đọc cùng biên độ giá.</p>\n<h2 id=\"cach-doc\">Đọc kết quả</h2>\n<p>Ngưỡng của CCI không biểu thị số pip hay USD. Khi so tài sản, giữ chu kỳ và khung phù hợp, rồi vẫn cần nhìn giá gốc để hiểu ý nghĩa của chuyển động.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Một giá trị CCI cao trên nến rất hẹp có thể liên quan giai đoạn trước biến động thấp. So thêm ATR hoặc vùng giá gần nhất trước khi diễn giải mức độ.</p>\n<h2 id=\"xem-bieu-do\">Mở biểu đồ miễn phí và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?sym=FX%3AEURUSD&amp;tf=4h\">Mở Chart miễn phí trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/roc-tinh-phan-tram-thay-doi\">Dùng ROC để so tốc độ biến động theo chu kỳ</a></li></ul>"
+}

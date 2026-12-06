@@ -1,0 +1,59 @@
+{
+ "slug": "chart-xauusd-phan-biet-sjc",
+ "lang": "vi",
+ "url": "/vi/chart-xauusd-phan-biet-sjc",
+ "title": "Phân biệt XAUUSD và giá vàng SJC trên BackComTrader",
+ "seoTitle": "Phân biệt XAUUSD và giá vàng SJC trên BackComTrader",
+ "description": "XAUUSD biểu thị giá vàng quốc tế theo USD mỗi ounce troy. Giá SJC là báo giá mua bán vàng miếng trong nước theo đơn vị Việt Nam, có thị trường và biên mua…",
+ "excerpt": "XAUUSD biểu thị giá vàng quốc tế theo USD mỗi ounce troy. Giá SJC là báo giá mua bán vàng miếng trong nước theo đơn vị Việt Nam, có thị trường và biên mua bán riêng.",
+ "category": "kien-thuc",
+ "categoryName": "Kiến Thức",
+ "categories": [
+  "kien-thuc"
+ ],
+ "tags": [
+  "Thị trường và dữ liệu",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "markets",
+ "seriesOrder": 30,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Mở đúng mã và nguồn",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Điểm cần đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở biểu đồ miễn phí và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "chart-xagusd-khi-so-voi-vang",
+  "chart-spy-va-sp500",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>XAUUSD biểu thị giá vàng quốc tế theo USD mỗi ounce troy. Giá SJC là báo giá mua bán vàng miếng trong nước theo đơn vị Việt Nam, có thị trường và biên mua bán riêng.</p>\n<h2 id=\"thao-tac\">Mở đúng mã và nguồn</h2>\n<p>Mở Chart XAUUSD để đọc xu hướng quốc tế. Mở trang Giá Vàng để xem báo giá SJC hiện hành, thời điểm ghi nhận và chiều mua hoặc bán. Ghi rõ đơn vị trước khi đưa hai con số vào cùng phép so.</p>\n<h2 id=\"cach-doc\">Điểm cần đối chiếu</h2>\n<p>Khi so chênh lệch quy đổi cần đồng nhất tỷ giá, khối lượng và giá mua hoặc bán. Sai khác có thể còn đến từ nguồn cung, địa điểm, thời điểm cập nhật và điều kiện giao dịch.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Nếu vàng thế giới tăng mà giá mua SJC chưa đổi, kiểm tra giờ công bố của mỗi nguồn. Sự chậm cập nhật khác với việc hai thị trường biến động ngược chiều trong cùng thời điểm.</p>\n<h2 id=\"xem-bieu-do\">Mở biểu đồ miễn phí và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?sym=XAUUSD&amp;tf=1d\">Mở Chart miễn phí trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/chart-xagusd-khi-so-voi-vang\">So biểu đồ bạc XAGUSD với vàng XAUUSD</a></li></ul>"
+}

@@ -1,0 +1,59 @@
+{
+ "slug": "bo-cuc-chart-hai-o",
+ "lang": "vi",
+ "url": "/vi/bo-cuc-chart-hai-o",
+ "title": "Mở bố cục hai biểu đồ trên BackComTrader",
+ "seoTitle": "Mở bố cục hai biểu đồ trên BackComTrader",
+ "description": "Bố cục hai ô giúp đọc một mã ở hai khung hoặc so hai tài sản mà không phải thay đổi tab trình duyệt. Trước khi đồng bộ, hãy quyết định yếu tố nào cần…",
+ "excerpt": "Bố cục hai ô giúp đọc một mã ở hai khung hoặc so hai tài sản mà không phải thay đổi tab trình duyệt. Trước khi đồng bộ, hãy quyết định yếu tố nào cần giống nhau.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Bắt đầu và bố cục",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "start",
+ "seriesOrder": 9,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thiết lập trên Chart",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Cách kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở biểu đồ miễn phí và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "dong-bo-con-tro-nhieu-chart",
+  "bieu-do-nen-dang-chay-va-da-dong",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>Bố cục hai ô giúp đọc một mã ở hai khung hoặc so hai tài sản mà không phải thay đổi tab trình duyệt. Trước khi đồng bộ, hãy quyết định yếu tố nào cần giống nhau.</p>\n<h2 id=\"thao-tac\">Thiết lập trên Chart</h2>\n<p>Mở menu Bố cục và chọn hai ô. Đặt một ô HPG D1, ô kia VN-Index D1 khi so cổ phiếu với thị trường. Khi cần đọc cùng mã ở hai khung, đổi cả hai ô sang HPG và đặt một ô intraday nếu nguồn hỗ trợ.</p>\n<h2 id=\"cach-doc\">Cách kiểm tra</h2>\n<p>Kiểm tra công tắc đồng bộ mã, khung và con trỏ. Bật đồng bộ con trỏ khi cần cùng thời điểm. Tắt đồng bộ mã khi muốn giữ hai tài sản khác nhau và tắt đồng bộ khung khi muốn phân tích đa khung.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Một ô VN-Index có thể trống ở thời điểm thị trường nghỉ, trong khi ô tài sản 24/7 vẫn có nến. Đồng bộ trục thời gian không tạo dữ liệu cho khoảng trống.</p>\n<h2 id=\"xem-bieu-do\">Mở biểu đồ miễn phí và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?sym=VN%3AHPG&amp;tf=1d\">Mở Chart miễn phí trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/dong-bo-con-tro-nhieu-chart\">Đồng bộ con trỏ để so hai biểu đồ tại cùng thời điểm</a></li></ul>"
+}

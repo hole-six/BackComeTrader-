@@ -1,0 +1,59 @@
+{
+ "slug": "signal-kiem-tra-hpg-fpt-aapl-tren-cung-luong",
+ "lang": "vi",
+ "url": "/vi/signal-kiem-tra-hpg-fpt-aapl-tren-cung-luong",
+ "title": "Kiểm tra Signal khi đổi giữa HPG, FPT và AAPL",
+ "seoTitle": "Kiểm tra Signal khi đổi giữa HPG, FPT và AAPL",
+ "description": "Mỗi mã có tên, nguồn, đơn vị và lịch phiên riêng. Luồng đổi mã cần giữ đúng các chi tiết này kể cả khi thao tác nhanh trên điện thoại.",
+ "excerpt": "Mỗi mã có tên, nguồn, đơn vị và lịch phiên riêng. Luồng đổi mã cần giữ đúng các chi tiết này kể cả khi thao tác nhanh trên điện thoại.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Tab Signal",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "signal",
+ "seriesOrder": 100,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thao tác trong Signal",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Đọc dữ liệu theo thị trường",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở Signal và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "signal-backcomtrader-la-gi-va-quyen-truy-cap",
+  "signal-doc-gex-va-du-lieu-quyen-chon",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>Mỗi mã có tên, nguồn, đơn vị và lịch phiên riêng. Luồng đổi mã cần giữ đúng các chi tiết này kể cả khi thao tác nhanh trên điện thoại.</p>\n<h2 id=\"thao-tac\">Thao tác trong Signal</h2>\n<p>Bắt đầu ở HPG D1. Đổi sang FPT, kiểm tra tiêu đề và OHLC. Đổi qua AAPL và xem nguồn chứng khoán Mỹ cùng đơn vị. Cuối cùng trở về HPG và kiểm tra lịch sử nến đã khớp lại theo mã.</p>\n<h2 id=\"cach-doc\">Đọc dữ liệu theo thị trường</h2>\n<p>Nếu thấy tín hiệu cũ đi cùng tiêu đề mới, ghi mã trước, mã sau, khung và thời gian thao tác để báo lỗi. Nếu chỉ thấy dòng tải trong lúc chờ, phân biệt đó với dữ liệu thật có số.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Khi mở HPG rồi AAPL nhanh, giá USD của Apple cần nằm trên trang AAPL, giá nghìn đồng chỉ xuất hiện trở lại khi chọn HPG hoặc một cổ phiếu Việt Nam.</p>\n<h2 id=\"xem-bieu-do\">Mở Signal và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?tab=signal&amp;sig=v%3Ahpg\">Mở Signal trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/signal-backcomtrader-la-gi-va-quyen-truy-cap\">Signal BackComTrader là gì và ai có thể truy cập?</a></li></ul>"
+}

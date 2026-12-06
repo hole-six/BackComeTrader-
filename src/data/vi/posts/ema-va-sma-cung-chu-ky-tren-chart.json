@@ -1,0 +1,59 @@
+{
+ "slug": "ema-va-sma-cung-chu-ky-tren-chart",
+ "lang": "vi",
+ "url": "/vi/ema-va-sma-cung-chu-ky-tren-chart",
+ "title": "So EMA và SMA cùng chu kỳ trên biểu đồ",
+ "seoTitle": "So EMA và SMA cùng chu kỳ trên biểu đồ",
+ "description": "SMA lấy trung bình đều các giá trong cửa sổ. EMA phản ứng mạnh hơn với thay đổi gần nhất. So hai đường cùng chu kỳ để thấy khác biệt do công thức thay vì…",
+ "excerpt": "SMA lấy trung bình đều các giá trong cửa sổ. EMA phản ứng mạnh hơn với thay đổi gần nhất. So hai đường cùng chu kỳ để thấy khác biệt do công thức thay vì độ dài.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Chỉ báo kỹ thuật",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "indicators",
+ "seriesOrder": 42,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thiết lập chỉ báo",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Đọc kết quả",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở biểu đồ miễn phí và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "rsi-14-doc-duong-50",
+  "ema20-va-ema50-tren-chart",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>SMA lấy trung bình đều các giá trong cửa sổ. EMA phản ứng mạnh hơn với thay đổi gần nhất. So hai đường cùng chu kỳ để thấy khác biệt do công thức thay vì độ dài.</p>\n<h2 id=\"thao-tac\">Thiết lập chỉ báo</h2>\n<p>Thêm SMA20 và EMA20 trên cùng ô, chọn giá đóng làm đầu vào nếu đặt được. Chọn khoảng có biến động mạnh rồi nhìn đường nào đổi dốc sớm hơn. Kiểm tra lại ở một đoạn đi ngang.</p>\n<h2 id=\"cach-doc\">Đọc kết quả</h2>\n<p>Độ trễ và độ nhạy đi cùng nhau. Một đường phản ứng sớm có thể thay đổi nhiều hơn trong vùng nhiễu. Hãy giữ cả tham số và khung khi so ảnh từ hai nền tảng.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Sau một nến tăng lớn, EMA20 thường uốn lên nhanh hơn SMA20. Khi nến tăng rời khỏi cửa sổ SMA, đường SMA có thể đổi vì thay đổi thành phần cửa sổ.</p>\n<h2 id=\"xem-bieu-do\">Mở biểu đồ miễn phí và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?sym=VN%3AHPG&amp;tf=1d\">Mở Chart miễn phí trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/rsi-14-doc-duong-50\">Đọc RSI 14 quanh đường 50 trên Chart</a></li></ul>"
+}

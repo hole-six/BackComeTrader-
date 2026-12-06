@@ -1,0 +1,59 @@
+{
+ "slug": "signal-mo-chart-dung-ma-va-khung",
+ "lang": "vi",
+ "url": "/vi/signal-mo-chart-dung-ma-va-khung",
+ "title": "Từ Signal mở Chart đúng mã và khung đang xem",
+ "seoTitle": "Từ Signal mở Chart đúng mã và khung đang xem",
+ "description": "Nút Mở Chart chuyển sang biểu đồ chính với mã và khung hiện tại. Đây là đường chuyển hữu ích khi cần dùng chỉ báo, công cụ vẽ hoặc bố cục của Chart chính.",
+ "excerpt": "Nút Mở Chart chuyển sang biểu đồ chính với mã và khung hiện tại. Đây là đường chuyển hữu ích khi cần dùng chỉ báo, công cụ vẽ hoặc bố cục của Chart chính.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Tab Signal",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "signal",
+ "seriesOrder": 95,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thao tác trong Signal",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Đọc dữ liệu theo thị trường",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở Signal và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "signal-mo-canh-bao-tu-trang-ma",
+  "signal-watchlist-doi-ma-va-giu-nhom",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>Nút Mở Chart chuyển sang biểu đồ chính với mã và khung hiện tại. Đây là đường chuyển hữu ích khi cần dùng chỉ báo, công cụ vẽ hoặc bố cục của Chart chính.</p>\n<h2 id=\"thao-tac\">Thao tác trong Signal</h2>\n<p>Trong Signal HPG, chọn W1 rồi bấm Mở Chart. Kiểm tra tiêu đề và khung W1 trên Chart. Sau đó thử thêm EMA hoặc vẽ đường ngang để tiếp tục phân tích cùng mã.</p>\n<h2 id=\"cach-doc\">Đọc dữ liệu theo thị trường</h2>\n<p>Nguồn hiển thị ở Chart và Signal có thể khác cách định tuyến ở một số tài sản như vàng hoặc perp. Nếu giá nhìn lệch, so nhãn nguồn và mã đầy đủ trước khi so OHLC.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Khi đọc W1 trong Signal và cần vẽ vùng giá ở Chart, chuyển bằng nút Mở Chart sẽ giữ điểm xuất phát. Nếu muốn đọc khung nhỏ hơn, đổi khung tại Chart sau đó.</p>\n<h2 id=\"xem-bieu-do\">Mở Signal và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?tab=signal&amp;sig=v%3Ahpg&amp;sigTf=1w\">Mở Signal trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/signal-mo-canh-bao-tu-trang-ma\">Mở phần cảnh báo ngay trên trang mã Signal</a></li></ul>"
+}

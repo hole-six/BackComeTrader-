@@ -1,0 +1,59 @@
+{
+ "slug": "nen-heikin-ashi-voi-gia-that",
+ "lang": "vi",
+ "url": "/vi/nen-heikin-ashi-voi-gia-that",
+ "title": "Đọc Heikin Ashi và kiểm tra lại bằng nến giá",
+ "seoTitle": "Đọc Heikin Ashi và kiểm tra lại bằng nến giá",
+ "description": "Heikin Ashi dùng giá đã biến đổi để trình bày xu hướng mượt hơn. Các giá mở, cao, thấp và đóng của nến hiển thị có thể khác giá gốc của tài sản.",
+ "excerpt": "Heikin Ashi dùng giá đã biến đổi để trình bày xu hướng mượt hơn. Các giá mở, cao, thấp và đóng của nến hiển thị có thể khác giá gốc của tài sản.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Bắt đầu và bố cục",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "start",
+ "seriesOrder": 18,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thiết lập trên Chart",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Cách kiểm tra",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở biểu đồ miễn phí và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "chart-renko-buoc-gia",
+  "nen-nhat-va-duong-gia",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>Heikin Ashi dùng giá đã biến đổi để trình bày xu hướng mượt hơn. Các giá mở, cao, thấp và đóng của nến hiển thị có thể khác giá gốc của tài sản.</p>\n<h2 id=\"thao-tac\">Thiết lập trên Chart</h2>\n<p>Đặt hai ô cùng mã và khung. Ô đầu dùng nến thường, ô thứ hai chuyển Heikin Ashi. So màu nến ở một đoạn giá đảo qua vùng đi ngang để hiểu mỗi kiểu phản ứng khác nhau.</p>\n<h2 id=\"cach-doc\">Cách kiểm tra</h2>\n<p>Dùng nến thường khi đo mức từng chạm hoặc đối chiếu dữ liệu với phiếu khớp lệnh. Nếu chỉ xem Heikin Ashi, cần nhớ sự mượt mà đi kèm việc mất một phần chi tiết từng phiên.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Nếu Heikin Ashi vẫn cùng màu sau một nến đảo chiều mạnh ở biểu đồ thường, kiểm tra giá OHLC gốc trước khi ghi rằng thị trường chưa có thay đổi.</p>\n<h2 id=\"xem-bieu-do\">Mở biểu đồ miễn phí và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?sym=XAUUSD&amp;tf=1h\">Mở Chart miễn phí trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/chart-renko-buoc-gia\">Renko trên chart và cách chọn kích thước viên gạch</a></li></ul>"
+}

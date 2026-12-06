@@ -178,6 +178,32 @@ function metaTraderControls() {
 <output class="bcb-mt-count" data-editor-count aria-live="polite"></output>`;
 }
 
+const FREE_CHART = {
+  slug: { vi: 'bieu-do-mien-phi' },
+  title: { vi: 'Biểu Đồ Miễn Phí BackComTrader' },
+  description: { vi: '100 hướng dẫn tiếng Việt về biểu đồ giao dịch miễn phí, tìm mã, chỉ báo, công cụ vẽ và cách đọc tab Signal.' },
+  icon: 'chart-tool',
+  posts: [],
+  extraPosts: (blog) => blog.all.filter((post) => post.series === 'free-chart').sort((a, b) => a.seriesOrder - b.seriesOrder),
+};
+const CHART_GROUPS = [
+  ['start', 'Bắt đầu và bố cục'], ['markets', 'Thị trường và dữ liệu'], ['indicators', 'Chỉ báo kỹ thuật'],
+  ['drawing', 'Vẽ và ghi chú'], ['signal', 'Tab Signal'],
+];
+function chartResources() {
+  return `<section class="bcb-mt-tools" aria-labelledby="bcb-chart-start">
+    <h2 class="bcb-h2" id="bcb-chart-start">Mở biểu đồ và thực hành</h2>
+    <ul class="bcb-mt-tools-list">
+      <li><a class="bcb-mt-tool" href="/vi/tools/chart"><strong>Chart miễn phí</strong><span>Xem biểu đồ, nguồn giá, chỉ báo và công cụ vẽ ngay trên trình duyệt.</span></a></li>
+      <li><a class="bcb-mt-tool" href="/vi/tools/chart?sym=VN%3AHPG&amp;tf=1d"><strong>Biểu đồ HPG D1</strong><span>Mở sẵn mã HPG để đọc giá và khối lượng theo phiên.</span></a></li>
+      <li><a class="bcb-mt-tool" href="/vi/tools/chart?tab=signal&amp;sig=v%3Ahpg"><strong>Signal HPG</strong><span>Xem trạng thái, nhiều khung và lịch sử bằng tài khoản đã xác minh.</span></a></li>
+    </ul></section>`;
+}
+function chartControls() {
+  return `<select data-editor-group aria-label="Nhóm hướng dẫn biểu đồ"><option value="">Tất cả nhóm</option>${CHART_GROUPS.map(([group, label]) => `<option value="${group}">${esc(label)}</option>`).join('')}</select>
+    <output class="bcb-mt-count" data-editor-count aria-live="polite"></output>`;
+}
+
 export default async () => [];
 
 const baseUrl = (lang, key) => `/${lang}/blog/${COPY[lang][key]}`;
@@ -189,11 +215,11 @@ export function buildEditorial(blog, viBlog) {
   const c = COPY[lang];
   const localSlug = (slug) => lang === 'vi' ? slug : viBlog.posts.get(slug)?.alternates?.en?.split('/').filter(Boolean).at(-1);
   const knowledge = { url: baseUrl(lang, 'knowledgePath'), title: blog.catOf(c.knowledgePath)?.label || c.knowledge };
-  const topics = [...TOPICS, METATRADER].map((topic) => {
+  const topics = [...TOPICS, METATRADER, ...(lang === 'vi' ? [FREE_CHART] : [])].map((topic) => {
     const featuredPosts = topic.posts.map((slug) => blog.posts.get(localSlug(slug)));
     const posts = [...new Set([...featuredPosts, ...(topic.extraPosts?.(blog) || [])].filter(visible))];
     const url = `${knowledge.url}/${topic.slug[lang]}`;
-    return { url, alternatePath: topic.slug[lang === 'vi' ? 'en' : 'vi'], href: url, title: topic.title[lang], label: topic.title[lang], cardDesc: topic.description[lang], muse: topic.icon, posts, n: posts.length };
+    return { url, alternatePath: topic.slug[lang === 'vi' ? 'en' : 'vi'], key: topic.slug[lang], href: url, title: topic.title[lang], label: topic.title[lang], cardDesc: topic.description[lang], muse: topic.icon, posts, n: posts.length };
   });
   const featured = new Set(['so-sanh-exness-va-vantage-phi-hoan-phi', 'cac-loai-tai-khoan-xm-so-sanh-chi-tiet', 'hoan-phi-vang-xauusd-moi-lot-6-san', 'kinh-nghiem-trade-tin-tuc-forex-quy-trinh'].map(localSlug));
   const newsPosts = blog.all.filter((p) => visible(p) && (blog.inCat(p, lang === 'vi' ? 'phan-tich-co-ban' : 'fundamental-analysis') || featured.has(p.slug)))
@@ -245,22 +271,23 @@ export function renderEditorial(blog, editorial) {
     });
   }
 
-  const controls = (metaTrader) => `<div class="bcb-editor-tools" data-editor-controls hidden>
+  const controls = (extra) => `<div class="bcb-editor-tools" data-editor-controls hidden>
     <input type="search" data-editor-search aria-label="${esc(c.search)}" placeholder="${esc(c.search)}">
     <select data-editor-sort aria-label="${esc(c.sort)}"><option value="guide">${esc(c.recommended)}</option><option value="recent">${esc(c.newest)}</option></select>
-    ${metaTrader ? metaTraderControls() : ''}
+    ${extra}
   </div>`;
   for (const topic of topics) {
     const { url, title, cardDesc: description, posts } = topic;
     const metaTrader = lang === 'vi' && topic.alternatePath === METATRADER.slug.en;
+    const freeChart = topic.key === FREE_CHART.slug.vi;
     out.push({
       url, title, description, posts,
-      alternates: { [lang]: url, [other]: `${baseUrl(other, 'knowledgePath')}/${topic.alternatePath}` },
+      alternates: { [lang]: url, ...(topic.alternatePath ? { [other]: `${baseUrl(other, 'knowledgePath')}/${topic.alternatePath}` } : {}) },
       breadcrumbs: [blogCrumb, knowledgeCrumb, from(url, title)],
       body: renderEditorialArchive(blog, {
         title, description, posts, parent: knowledge, pageLabel: c.count(posts.length),
-        extraTopics: [news], cat: blog.catOf(c.knowledgePath), topicMenu: topicMenu(topics, url, c.topics) + (metaTrader ? metaTraderResources() : ''),
-        controls: controls(metaTrader), empty: c.noMatch,
+        extraTopics: [news], cat: blog.catOf(c.knowledgePath), topicMenu: topicMenu(topics, url, c.topics) + (metaTrader ? metaTraderResources() : freeChart ? chartResources() : ''),
+        controls: controls(metaTrader ? metaTraderControls() : freeChart ? chartControls() : ''), empty: c.noMatch,
       }),
     });
   }

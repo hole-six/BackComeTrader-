@@ -1,0 +1,59 @@
+{
+ "slug": "chart-luu-mau-va-mo-lai",
+ "lang": "vi",
+ "url": "/vi/chart-luu-mau-va-mo-lai",
+ "title": "Lưu mẫu chỉ báo và kiểm tra khi mở lại biểu đồ",
+ "seoTitle": "Lưu mẫu chỉ báo và kiểm tra khi mở lại biểu đồ",
+ "description": "Mẫu giúp dùng lại một nhóm thiết lập mà không cần chỉnh từ đầu. Mỗi loại mẫu có thể lưu phạm vi khác nhau, chẳng hạn chỉ báo hoặc thiết lập giao diện.",
+ "excerpt": "Mẫu giúp dùng lại một nhóm thiết lập mà không cần chỉnh từ đầu. Mỗi loại mẫu có thể lưu phạm vi khác nhau, chẳng hạn chỉ báo hoặc thiết lập giao diện.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Vẽ và ghi chú",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "drawing",
+ "seriesOrder": 76,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thao tác trên biểu đồ",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Cách kiểm tra ghi chú",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở biểu đồ miễn phí và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "chart-chup-anh-giu-nguon-va-thoi-gian",
+  "chart-khoa-doi-tuong-ve",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>Mẫu giúp dùng lại một nhóm thiết lập mà không cần chỉnh từ đầu. Mỗi loại mẫu có thể lưu phạm vi khác nhau, chẳng hạn chỉ báo hoặc thiết lập giao diện.</p>\n<h2 id=\"thao-tac\">Thao tác trên biểu đồ</h2>\n<p>Lập một chart mẫu với hai chỉ báo có chu kỳ rõ. Dùng menu mẫu của tính năng tương ứng để lưu tên dễ nhận biết. Mở lại chart hoặc đổi mã rồi tải mẫu để kiểm tra nó khôi phục những gì.</p>\n<h2 id=\"cach-doc\">Cách kiểm tra ghi chú</h2>\n<p>Khi áp dụng cho tài sản khác, xác nhận mã, nguồn và khung vẫn đúng. Một chỉ báo cần volume có thể trống khi feed mới thiếu trường đó dù mẫu đã nạp đúng.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Nếu mẫu nến vàng chứa ATR14, mở thử trên một mã cổ phiếu và kiểm tra đơn vị ATR. Cùng tên chỉ báo không làm giá trị có chung đơn vị.</p>\n<h2 id=\"xem-bieu-do\">Mở biểu đồ miễn phí và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?sym=XAUUSD&amp;tf=1d\">Mở Chart miễn phí trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/chart-chup-anh-giu-nguon-va-thoi-gian\">Chụp ảnh chart để gửi mà người nhận đọc được bối cảnh</a></li></ul>"
+}

@@ -1,0 +1,59 @@
+{
+ "slug": "supertrend-do-nhay-va-chu-ky-atr",
+ "lang": "vi",
+ "url": "/vi/supertrend-do-nhay-va-chu-ky-atr",
+ "title": "Đọc Supertrend theo chu kỳ ATR và hệ số",
+ "seoTitle": "Đọc Supertrend theo chu kỳ ATR và hệ số",
+ "description": "Supertrend phản ứng với giá và thước đo biến động. Thay chu kỳ hoặc hệ số có thể làm số lần đổi trạng thái khác đáng kể trên cùng một mã.",
+ "excerpt": "Supertrend phản ứng với giá và thước đo biến động. Thay chu kỳ hoặc hệ số có thể làm số lần đổi trạng thái khác đáng kể trên cùng một mã.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Chỉ báo kỹ thuật",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "indicators",
+ "seriesOrder": 53,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thiết lập chỉ báo",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Đọc kết quả",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở biểu đồ miễn phí và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "adx-do-suc-manh-xu-huong",
+  "ichimoku-vi-tri-may-va-thoi-gian",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>Supertrend phản ứng với giá và thước đo biến động. Thay chu kỳ hoặc hệ số có thể làm số lần đổi trạng thái khác đáng kể trên cùng một mã.</p>\n<h2 id=\"thao-tac\">Thiết lập chỉ báo</h2>\n<p>Thêm Supertrend và ghi tham số ban đầu. Chọn đoạn đi ngang và đoạn xu hướng rõ để đối chiếu. Chỉ đổi một tham số mỗi lần rồi ghi nến đầu tiên xuất hiện tình trạng khác.</p>\n<h2 id=\"cach-doc\">Đọc kết quả</h2>\n<p>Nếu dùng nhãn hướng từ chỉ báo, xem giá theo cùng nguồn ở thời điểm nó đổi. Thông số nhạy hơn có thể cho dấu đổi sớm nhưng lặp lại nhiều hơn khi giá dao động quanh một vùng.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>So một cấu hình nhạy với một cấu hình chậm trên H1. Đếm số lần đổi trong cùng một tháng nến, thay vì chỉ nhìn một ví dụ có vẻ thuận lợi.</p>\n<h2 id=\"xem-bieu-do\">Mở biểu đồ miễn phí và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?sym=XAUUSD&amp;tf=1h\">Mở Chart miễn phí trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/adx-do-suc-manh-xu-huong\">Đọc ADX để xem sức mạnh xu hướng</a></li></ul>"
+}

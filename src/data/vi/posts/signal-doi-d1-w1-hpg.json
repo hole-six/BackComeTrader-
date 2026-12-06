@@ -1,0 +1,59 @@
+{
+ "slug": "signal-doi-d1-w1-hpg",
+ "lang": "vi",
+ "url": "/vi/signal-doi-d1-w1-hpg",
+ "title": "Đổi D1 và W1 trong Signal HPG",
+ "seoTitle": "Đổi D1 và W1 trong Signal HPG",
+ "description": "Signal của cổ phiếu có thể xem nến ngày và nến tuần. D1 giúp đọc từng phiên, còn W1 gom các phiên để nhìn bối cảnh dài hơn trong một ô.",
+ "excerpt": "Signal của cổ phiếu có thể xem nến ngày và nến tuần. D1 giúp đọc từng phiên, còn W1 gom các phiên để nhìn bối cảnh dài hơn trong một ô.",
+ "category": "phan-tich-ky-thuat",
+ "categoryName": "Phân Tích Kỹ Thuật",
+ "categories": [
+  "phan-tich-ky-thuat"
+ ],
+ "tags": [
+  "Tab Signal",
+  "Chart BackComTrader",
+  "Biểu đồ miễn phí"
+ ],
+ "series": "free-chart",
+ "seriesGroup": "signal",
+ "seriesOrder": 83,
+ "author": "backcom",
+ "published": "2026-12-06",
+ "updated": "2026-12-06",
+ "publishedAt": "2026-12-06T08:30:00.000Z",
+ "updatedAt": "2026-12-06T08:30:00.000Z",
+ "cover": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverCard": "/assets/img/icons3d/bc-hero-chart.webp",
+ "coverAlt": "Minh họa biểu đồ giao dịch BackComTrader",
+ "toc": [
+  {
+   "id": "thao-tac",
+   "text": "Thao tác trong Signal",
+   "level": 2
+  },
+  {
+   "id": "cach-doc",
+   "text": "Đọc dữ liệu theo thị trường",
+   "level": 2
+  },
+  {
+   "id": "vi-du",
+   "text": "Ví dụ đối chiếu",
+   "level": 2
+  },
+  {
+   "id": "xem-bieu-do",
+   "text": "Mở Signal và đọc tiếp",
+   "level": 2
+  }
+ ],
+ "faq": [],
+ "related": [
+  "signal-btc-chon-h1-h4-d1",
+  "signal-tim-hpg-doi-ma-tren-thanh-tren",
+  "bieu-do-giao-dich-mien-phi-backcomtrader"
+ ],
+ "html": "<p>Signal của cổ phiếu có thể xem nến ngày và nến tuần. D1 giúp đọc từng phiên, còn W1 gom các phiên để nhìn bối cảnh dài hơn trong một ô.</p>\n<h2 id=\"thao-tac\">Thao tác trong Signal</h2>\n<p>Mở HPG, chọn D1 và ghi OHLC của phiên cuối đã đóng. Đổi sang W1, ghi lại mốc tuần đang xem. Dùng thao tác Nến mới nhất để quay về phần dữ liệu gần nhất sau khi kéo lịch sử.</p>\n<h2 id=\"cach-doc\">Đọc dữ liệu theo thị trường</h2>\n<p>Đổi khung ở thanh biểu đồ thay đổi cách tổ chức nến. Phần tín hiệu vẫn đọc theo phương pháp của thị trường ngày, với thẻ xu hướng D1/W1 hiển thị ở bên cạnh. Tuần đang chạy có thể tiếp tục đổi.</p>\n<h2 id=\"vi-du\">Ví dụ đối chiếu</h2>\n<p>Nếu nến D1 giảm trong một tuần đang tăng, ghi rõ mỗi nhận xét đang ở khung nào. Không nên đọc một nến giảm là kết luận cả tuần đã đóng giảm.</p>\n<h2 id=\"xem-bieu-do\">Mở Signal và đọc tiếp</h2>\n<ul><li><a href=\"/vi/tools/chart?tab=signal&amp;sig=v%3Ahpg&amp;sigTf=1w\">Mở Signal trên BackComTrader</a></li><li><a href=\"/vi/blog/kien-thuc/bieu-do-mien-phi\">Toàn bộ hướng dẫn biểu đồ BackComTrader</a></li><li><a href=\"/vi/signal-btc-chon-h1-h4-d1\">Chuyển H1, H4 và D1 trong Signal BTC Perp</a></li></ul>"
+}

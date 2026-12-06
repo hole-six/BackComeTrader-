@@ -83,6 +83,7 @@ export function hubBar(lang) {
     ${item('bds', 'bds', t.bds)}
     ${item('wiki', 'wiki', 'Wiki')}
     <a role="menuitem" class="hub-pop-i" data-go="blog" href="/${lang}/library" title="${esc(t.blogTip)}">${ic('blog')}<span class="hub-pop-l">Blog</span><span class="hub-pop-ext">${ic('ext')}</span></a>
+    ${lang === 'vi' ? `<a role="menuitem" class="hub-pop-i" href="/vi/blog/kien-thuc/bieu-do-mien-phi">${ic('chart')}<span class="hub-pop-l">Hướng dẫn Chart miễn phí</span><span class="hub-pop-ext">${ic('ext')}</span></a>` : ''}
     ${item('notify', 'bell', t.notify, ' data-state="off"')}
     ${item('settings', 'gear', t.settings)}
   </div>
