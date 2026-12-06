@@ -734,7 +734,7 @@
       noOpen: 'Không có lệnh đang mở', noHist: 'Chưa có lịch sử tín hiệu', more: 'Xem thêm', collapse: 'Thu gọn', loading: 'Đang tải…', retry: 'Không tải được nến, thử lại sau 3 giây…',
       state: 'Trạng thái', uptrend: 'TĂNG', downtrend: 'GIẢM', sideways: 'ĐI NGANG', neutralS: 'TRUNG TÍNH',
       foot: '<b>Lưu ý:</b> tín hiệu được tính <b>tự động</b> từ hành động giá, có thể sai, <b>không phải lời khuyên đầu tư</b>.',
-      riskT: 'Cách đọc tín hiệu', riskBody: '<p>Tín hiệu trên trang này do bộ máy của BackComTrader tính tự động từ nến 1H: khi giá đóng cửa phá đỉnh/đáy của 24 nến trước, hệ thống đảo chiều sang LONG/SHORT; dừng lỗ ban đầu cách giá vào 2×ATR(14) và dời theo giá tốt nhất (3×ATR). Mỗi tín hiệu mới đóng tín hiệu trước đó.</p><ul><li>Ưu tiên giao dịch cùng chiều với đa số khung (1H, 4H, 1D).</li><li>Đối chiếu dữ liệu cơ bản và cấu trúc thị trường (GEX, thanh lý, order book) trước khi vào lệnh.</li><li>Khối lượng theo bối cảnh: thị trường đi ngang thì giảm khối lượng.</li><li>Đặt dừng lỗ ngoài đỉnh/đáy gần nhất phía ngược lại, chốt lời tại vùng cấu trúc.</li></ul><h4>Miễn trừ trách nhiệm</h4><p>Đây là công cụ tham khảo. Kết quả quá khứ không đảm bảo tương lai. BackComTrader không chịu trách nhiệm cho quyết định giao dịch của bạn.</p>',
+      riskT: 'Cách đọc tín hiệu', riskBody: '<p>Signal tính từ các đỉnh và đáy đã xác nhận. Perp sử dụng mẫu 15 phút và nến kích hoạt 5 phút. Các mã ngày sử dụng D1 và hiển thị trạng thái xu hướng D1/W1. Lịch sử đi theo nguồn dữ liệu của từng mã.</p><h4>Miễn trừ trách nhiệm</h4><p>Đây là công cụ tham khảo. Kết quả quá khứ không đảm bảo tương lai. BackComTrader không chịu trách nhiệm cho quyết định giao dịch của bạn.</p>',
       close: 'Đóng', bTitle: 'Tín hiệu — đa tài sản', bSub: 'Trạng thái LONG/SHORT, xu hướng đa khung và lãi/lỗ mở của từng tài sản, cập nhật mỗi 15 phút.',
       bAlerts: 'Thông báo', bTape: 'Big Tape', bRadar: 'Radar perp', bStruct: 'Market Structure', bRisk: '⚠ Tín hiệu tự động, có thể sai — đọc lưu ý trước khi dùng', search: 'Tìm mã, tên…',
       secCoin: 'Perp crypto · phái sinh VN · hàng hoá · chỉ số', secVn: 'Cổ phiếu VN thanh khoản cao (D1/W1)', secSpot: 'Coin spot Binance (D1/W1)', secUs: 'Cổ phiếu Mỹ S&P 500 + ETF (D1/W1)', secSoon: 'Sàn Việt Nam',
@@ -744,6 +744,7 @@
       cfD: { 1: 'Mọi khung đang trong xu hướng tăng.', 2: 'Mọi khung đang trong xu hướng giảm.', 3: 'Xu hướng tăng chiếm ưu thế, không khung nào giảm.', 4: 'Xu hướng giảm chiếm ưu thế, không khung nào tăng.', 5: 'Không khung nào có xu hướng rõ.', 6: 'Có khung tăng và có khung giảm cùng lúc.', 7: 'Khung nhanh chưa theo xu hướng của khung lớn.', 8: 'Khung còn lại chưa đủ lịch sử.', 9: 'Chưa đủ nến để xác định trạng thái.' },
       st: { 1: 'tăng', '-1': 'giảm', 2: 'đi ngang', 0: 'trung tính' },
       deriv: 'Vị thế phái sinh', liquidity: 'Thanh khoản', hours: 'Giờ giao dịch', h247: '24/7, không nghỉ', hVn: '9:00–11:30 · 13:00–14:45', hUs: '9:30–16:00 (giờ New York)', funding: 'Funding (8 giờ)', oi: 'Open interest', longPays: 'long trả', shortPays: 'short trả', noDeriv: 'Coin này chưa có hợp đồng perp trên Binance', avgValue: 'GTGD TB 20 phiên', bnVnd: 'tỷ/phiên',
+      selectSymbol: 'Đổi mã biểu đồ', allSymbols: 'Tất cả', tabFx: 'Forex', tabIndices: 'Chỉ số & vĩ mô', catalogLoading: 'Đang tải thêm danh mục mã…', noData: 'Chưa có nến cho mã này. Hãy chọn mã khác hoặc tải lại.',
       tabPerp: 'Perp', tabFut: 'Phái sinh', tabSpot: 'Spot', tabVn: 'Cổ phiếu VN', tabUs: 'Cổ phiếu Mỹ', noMatch: 'Không có mã phù hợp', allAdded: 'Đã thêm tất cả', pickSearch: 'Tìm mã…', remove: 'Bỏ', fut: 'Dữ liệu phái sinh VN cần máy chủ (chưa bật).',
     },
     en: {
@@ -759,7 +760,7 @@
       noOpen: 'No open signal', noHist: 'No signal history yet', more: 'Show more', collapse: 'Collapse', loading: 'Loading…', retry: 'Could not load candles, retrying in 3 s…',
       state: 'State', uptrend: 'UPTREND', downtrend: 'DOWNTREND', sideways: 'SIDEWAYS', neutralS: 'NEUTRAL',
       foot: '<b>Note:</b> signals are computed <b>automatically</b> from price action, may be wrong and are <b>not investment advice</b>.',
-      riskT: 'How to read these signals', riskBody: '<p>The signals on this page come from BackComTrader\'s own engine on 1H candles: when a close breaks the high/low of the previous 24 candles the system flips to LONG/SHORT; the initial stop sits 2×ATR(14) from entry and trails the best close (3×ATR). Every new signal closes the previous one.</p><ul><li>Prefer trades in the direction of most timeframes (1H, 4H, 1D).</li><li>Check fundamentals and market structure (GEX, liquidations, order book) before entering.</li><li>Size by context: trade smaller in sideways markets.</li><li>Put the stop beyond the nearest opposite swing and take profit at structure.</li></ul><h4>Disclaimer</h4><p>This is a reference tool. Past results do not guarantee future results. BackComTrader is not responsible for your trading decisions.</p>',
+      riskT: 'How to read these signals', riskBody: '<p>Signal uses confirmed swing highs and lows. Perpetuals use 15-minute pivots and 5-minute triggers. Daily markets use D1 candles and display D1/W1 trend states. History follows the data source of each symbol.</p><h4>Disclaimer</h4><p>This is a reference tool. Past results do not guarantee future results. BackComTrader is not responsible for your trading decisions.</p>',
       close: 'Close', bTitle: 'Signals — multi-asset', bSub: 'LONG/SHORT state, multi-timeframe trend and open PnL for every asset, refreshed every 15 minutes.',
       bAlerts: 'Alerts', bTape: 'Big Tape', bRadar: 'Perp radar', bStruct: 'Market Structure', bRisk: '⚠ Automated signals that may be wrong — read the note first', search: 'Search symbol, name…',
       secCoin: 'Crypto perps · VN futures · commodities · indices', secVn: 'Liquid VN stocks (D1/W1)', secSpot: 'Binance spot coins (D1/W1)', secUs: 'US S&P 500 + ETFs (D1/W1)', secSoon: 'Vietnamese exchanges',
@@ -769,6 +770,7 @@
       cfD: { 1: 'Every timeframe is trending up.', 2: 'Every timeframe is trending down.', 3: 'The up trend dominates and no timeframe is down.', 4: 'The down trend dominates and no timeframe is up.', 5: 'No timeframe has a clear trend.', 6: 'Some timeframes are up while others are down.', 7: 'The fast timeframe has not joined the higher-timeframe trend.', 8: 'The other timeframe has too little history.', 9: 'Not enough candles to classify yet.' },
       st: { 1: 'up', '-1': 'down', 2: 'sideways', 0: 'neutral' },
       deriv: 'Derivatives positioning', liquidity: 'Liquidity', hours: 'Trading hours', h247: '24/7, no breaks', hVn: '9:00–11:30 · 13:00–14:45', hUs: '9:30–16:00 (New York time)', funding: 'Funding (8 h)', oi: 'Open interest', longPays: 'longs pay', shortPays: 'shorts pay', noDeriv: 'No Binance perp contract for this coin', avgValue: 'Avg traded value, 20 sessions', bnVnd: 'bn VND/session',
+      selectSymbol: 'Change chart symbol', allSymbols: 'All markets', tabFx: 'Forex', tabIndices: 'Indices & macro', catalogLoading: 'Loading more symbols…', noData: 'No candles available for this symbol. Choose another symbol or reload.',
       tabPerp: 'Perp', tabFut: 'Futures', tabSpot: 'Spot', tabVn: 'VN stocks', tabUs: 'US stocks', noMatch: 'No matching symbol', allAdded: 'Everything is already added', pickSearch: 'Search symbol…', remove: 'Remove', fut: 'VN futures data needs the server (not enabled yet).',
     },
   };
@@ -779,7 +781,7 @@
     { slug: 'btc', label: 'BTC', name: 'Bitcoin', sym: HLs('BTC', 'Bitcoin perp'), chart: 'BTCUSDT', base: 'BTC', hl: 'BTC', opt: 'BTC', crypto: true },
     { slug: 'gold', label: 'GOLD', name: { vi: 'Vàng', en: 'Gold' }, sym: 'XAUUSD', chart: 'XAUUSD', hl: 'xyz:GOLD', tradfi: true },
     { slug: 'wti', label: 'WTI', name: { vi: 'Dầu WTI', en: 'WTI crude' }, sym: 'WTI', chart: 'WTI', hl: 'xyz:CL', tradfi: true },
-    { slug: 'vn30f1m', label: 'VN30F1M', name: { vi: 'HĐTL VN30 tháng gần', en: 'VN30 front-month futures' }, server: true, cat: 'fut' },
+    { slug: 'vn30f1m', label: 'VN30F1M', name: { vi: 'HĐTL VN30 tháng gần', en: 'VN30 front-month futures' }, server: true, chart: 'VN:VN30F1M', cat: 'fut', points: true },
     { slug: 'sp500', label: 'SP500', name: 'S&P 500', sym: 'US500', chart: 'US500', hl: 'xyz:SP500', tradfi: true },
     { slug: 'eth', label: 'ETH', name: 'Ethereum', sym: HLs('ETH', 'Ethereum perp'), chart: 'ETHUSDT', base: 'ETH', hl: 'ETH', opt: 'ETH', crypto: true },
     { slug: 'sol', label: 'SOL', name: 'Solana', sym: HLs('SOL', 'Solana perp'), chart: 'SOLUSDT', base: 'SOL', hl: 'SOL', opt: 'SOL', crypto: true },
@@ -796,13 +798,85 @@
   }
   // VN / US stock pages (v:<code>, u:<code>): D1 engine rows from the server boards, D1 chart through the market relay
   const STOCK_NAMES = { vn: {}, us: {} };
+  const MARKET_GROUP = { VN: 'vn', US: 'us', FX: 'fx', FUT: 'fut', M: 'index' };
   function stockAsset(slug) {
-    const kind = slug[0] === 'v' ? 'vn' : 'us', code = slug.slice(2).toUpperCase(), id = (kind === 'vn' ? 'VN:' : 'US:') + code;
-    return { slug, label: code, name: STOCK_NAMES[kind][code] || code, cat: kind, sym: id, chart: id, stock: kind, daily: true };
+    const kind = slug[0] === 'v' ? 'vn' : 'us';
+    const code = slug.slice(2).toUpperCase();
+    const id = (kind === 'vn' ? 'VN:' : 'US:') + code;
+    const s = window.BCChartData?.resolve(id);
+    const contract = kind === 'vn' && /^VN30F[12]M$/.test(code);
+    return {
+      slug, label: code, name: s?.name || STOCK_NAMES[kind][code] || code,
+      cat: contract ? 'fut' : kind, sym: id, chart: id, stock: !contract && s?.cat !== 'index' ? kind : null,
+      marketGroup: kind, exch: s?.exch, points: contract || s?.cat === 'index',
+      daily: true, catalog: 'mkt',
+    };
   }
-  function assetOf(slug) { slug = String(slug || '').toLowerCase(); if (BY_SLUG[slug]) return BY_SLUG[slug]; if (/^s:[a-z0-9]{1,15}$/.test(slug)) return spotAsset(slug); if (/^[vu]:[a-z0-9.\-]{1,12}$/.test(slug)) return stockAsset(slug); return null; }
-  const spotUniverse = () => { const D = window.BCChartData; return D ? D.SYMBOLS.filter((s) => s.provider === 'binance' && /USDT$/.test(s.id) && s.cat === 'crypto').map((s) => 's:' + s.id.replace(/USDT$/, '').toLowerCase()) : []; };
-  function universe() { return { perp: PERPS.filter((p) => p.cat === 'perp').map((p) => p.slug), fut: ['vn30f1m'], spot: spotUniverse(), vn: Object.keys(STOCK_NAMES.vn).map((c) => 'v:' + c.toLowerCase()), us: Object.keys(STOCK_NAMES.us).map((c) => 'u:' + c.toLowerCase()) }; }
+  function relayAsset(slug) {
+    const [pfx, code] = slug.toUpperCase().split(':');
+    const id = pfx + ':' + code;
+    const s = window.BCChartData?.resolve(id);
+    return { slug, label: code, name: s?.name || code, cat: MARKET_GROUP[pfx], exch: s?.exch || pfx, sym: id, chart: id, daily: true, catalog: 'mkt' };
+  }
+  function perpAsset(slug) {
+    const label = slug.slice(2).toUpperCase();
+    const id = 'HL:' + label;
+    const s = window.BCChartData?.resolve(id);
+    const coin = s?.ref || label;
+    return { slug, label, name: s?.name || label, cat: 'perp', sym: HLs(coin, label), chart: id, base: label, hl: coin, crypto: true, catalog: 'hl' };
+  }
+  function assetOf(slug) {
+    slug = String(slug || '').toLowerCase();
+    if (Object.hasOwn(BY_SLUG, slug)) return BY_SLUG[slug];
+    if (/^s:[a-z0-9]{1,15}$/.test(slug)) return spotAsset(slug);
+    if (/^[vu]:[a-z0-9.-]{1,16}$/.test(slug)) return stockAsset(slug);
+    if (/^(?:fx|fut|m):[a-z0-9.-]{1,16}$/.test(slug)) return relayAsset(slug);
+    if (/^p:[a-z0-9]{1,20}$/.test(slug)) return perpAsset(slug);
+    return null;
+  }
+  function slugForSymbol(s) {
+    if (!s) return '';
+    const id = s.id.toUpperCase(), code = id.split(':')[1]?.toLowerCase();
+    if (s.provider === 'market') {
+      if (id === 'VN:VN30F1M') return 'vn30f1m';
+      if (id.startsWith('VN:')) return 'v:' + code;
+      if (id.startsWith('US:')) return 'u:' + code;
+      if (/^(?:FX|FUT|M):/.test(id)) return id.toLowerCase();
+    }
+    if (s.provider === 'binance' && s.cat === 'crypto' && /^[A-Z0-9]{1,15}USDT$/.test(id)) return 's:' + id.slice(0, -4).toLowerCase();
+    const existing = PERPS.find((a) => a.chart === s.id || a.hl === s.ref);
+    if (existing) return existing.slug;
+    if (s.provider === 'hyperliquid' && /^HL:[A-Z0-9]{1,20}$/.test(id)) return 'p:' + code;
+    return '';
+  }
+  function signalSlug(raw) {
+    if (raw === 'all') return 'all';
+    const text = String(raw || '').trim().toLowerCase();
+    if (/^vn:[a-z0-9.-]{1,16}$/.test(text)) {
+      const code = text.slice(3);
+      return code === 'vn30f1m' ? code : 'v:' + code;
+    }
+    if (/^us:[a-z0-9.-]{1,16}$/.test(text)) return 'u:' + text.slice(3);
+    return assetOf(text)?.slug || slugForSymbol(window.BCChartData?.resolve(raw));
+  }
+  function universe() {
+    const u = { perp: new Set(), fut: new Set(), spot: new Set(), vn: new Set(), us: new Set(), fx: new Set(), index: new Set() };
+    for (const a of PERPS) u[a.cat].add(a.slug);
+    for (const kind of ['vn', 'us']) {
+      for (const code of Object.keys(STOCK_NAMES[kind])) {
+        const slug = kind[0] + ':' + code.toLowerCase();
+        if (known(slug)) u[kind].add(slug);
+      }
+    }
+    for (const s of window.BCChartData?.SYMBOLS || []) {
+      const slug = slugForSymbol(s);
+      if (!slug) continue;
+      const kind = BY_SLUG[slug]?.cat || (s.cat === 'index' && /^VN:VN30F[12]M$/.test(s.id) ? 'fut' : MARKET_GROUP[s.id.split(':')[0]]) ||
+        (s.provider === 'binance' ? 'spot' : s.provider === 'hyperliquid' ? 'perp' : '');
+      if (kind && known(slug)) u[kind].add(slug);
+    }
+    return Object.fromEntries(Object.entries(u).map(([kind, values]) => [kind, [...values]]));
+  }
   const known = (s) => !!assetOf(s);
 
   // ---------- data: per-asset signal state (shared cache; refreshed at each 15-min boundary) ----------
@@ -820,7 +894,13 @@
     const p = (async () => {
       if (a.server) throw Object.assign(new Error('server'), { server: true });
       if (a.spot) return loadSpotAsset(a);
-      if (a.stock) return loadStockAsset(a);
+      if (a.catalog === 'mkt') return loadMarketAsset(a);
+      if (a.catalog === 'hl' && !window.BCChartData?.resolve(a.chart)) {
+        await window.BCChartData?.loadUniverse('hl');
+        const symbol = window.BCChartData?.resolve(a.chart);
+        if (!symbol) throw new Error('Unknown signal symbol ' + a.chart);
+        a.hl = symbol.ref; a.name = symbol.name;
+      }
       const bundle = await M.srv('signals/bundle.json', 20 * 60000, force ? 1 : 30000);
       const row = bundle && bundle.engine === ENGINE_V2 && bundle.coins && bundle.coins[a.slug];
       const [b1h, b1d] = await Promise.all([M.hlCandles(a.hl, '1h', 1500), M.hlCandles(a.hl, '1d', 400)]);
@@ -860,13 +940,18 @@
     const row = it && it.engine === ENGINE_V2 && it.row;
     return dailyData(row ? Object.assign({ src: 'server' }, row) : spotState(d1, w1), d1);
   }
-  async function loadStockAsset(a) {
+  async function loadMarketAsset(a) {
     const D = window.BCChartData;
-    const [d1, it] = await Promise.all([D.getBars(a.sym, '1d', { limit: 1000 }), boardItem(a.stock, a.label, 4 * 86400000).catch(() => null)]);
+    const names = a.stock ? boardItem(a.stock, a.label, 4 * 86400000).catch(() => null) : null;
+    if (!D.resolve(a.sym)) await D.loadUniverse('mkt');
+    const s = D.resolve(a.sym);
+    if (!s) throw new Error('Unknown symbol ' + a.sym);
+    a.name = s.name || a.name; a.exch = s.exch || a.exch;
+    if (a.marketGroup === 'vn' && s.cat === 'index') { a.points = true; a.stock = null; }
+    const [d1, it] = await Promise.all([D.getBars(s, '1d', { limit: 1000 }), names]);
+    if (!d1.length) throw new Error('No daily bars ' + a.sym);
     const row = it && it.engine === ENGINE_V2 && it.row;
-    if (row && row.nm) { STOCK_NAMES[a.stock][a.label] = row.nm; a.name = row.nm; }
-    let st = row ? Object.assign({ src: 'server' }, row) : null;
-    if (!st) { const w1 = await D.getBars(a.sym, '1w', { limit: 400 }).catch(() => []); st = spotState(d1, w1); }
+    const st = row ? Object.assign({ src: 'server' }, row) : spotState(d1, D.aggregate(d1, 604800));
     return dailyData(st, d1);
   }
   // daily pages chart the D1 bars (the field keeps its historical name bars1h)
@@ -917,6 +1002,8 @@
   const nameOf = (a) => (typeof a.name === 'object' ? a.name[ctx.lang] || a.name.en : a.name);
   const cssv = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const later = (fn, ms) => { const t = setTimeout(fn, ms); timers.push(t); return t; };
+  let chartAtHide = '';
+  const currentChart = () => window.BCChart?.layout?.sym || '';
   const keyOn = (fn) => (ctx && ctx.onKey ? ctx.onKey(fn) : (document.addEventListener('keydown', fn), () => document.removeEventListener('keydown', fn)));
   const every = (fn, ms) => { const t = setInterval(() => { if (!document.hidden) fn(); }, ms); timers.push(t); return t; };
   function clearAll() { timers.forEach((t) => { clearTimeout(t); clearInterval(t); }); timers = []; offs.forEach((f) => { try { f(); } catch (e) { /* noop */ } }); offs = []; if (ro) { ro.disconnect(); ro = null; } if (chart) { try { chart.remove(); } catch (e) { /* noop */ } chart = null; } series = vol = markers = null; runGen++; }
@@ -936,7 +1023,7 @@
   // ---------- watchlist (ctx.store "watchlist" = {order:[slug…]}; ?wl= JSON array wins) ----------
   function wlLoad() {
     const raw = ctx.param('wl');
-    if (raw) { const a = C.wlParse(raw, known); if (a) { ctx.store.set('watchlist', { order: a }); return a; } }
+    if (raw) { const a = C.wlParse(raw, known); ctx.setParam('wl', null); if (a) { ctx.store.set('watchlist', { order: a }); return a; } }
     const s = ctx.store.get('watchlist', null); return s && Array.isArray(s.order) ? s.order.filter(known) : [];
   }
   function wlSave(order) { ctx.store.set('watchlist', { order }); }
@@ -944,31 +1031,48 @@
   // ================================================================== mount / routing
   function mount(el, c) {
     ctx = c; root = el; T = L[c.lang] || L.vi; root.classList.add('sig-host');
-    const v = ctx.param('sig') || ctx.store.get('last', 'btc');
-    route(v === 'all' ? 'all' : (assetOf(v) ? v : 'btc'));
-    const onPop = () => { const nv = ctx.param('sig'); if (nv && nv !== view) route(nv === 'all' ? 'all' : assetOf(nv) ? nv : 'btc'); };
+    const explicit = ctx.param('sig') || ctx.params?.get('sig') || ctx.param('sym') || ctx.params?.get('sym');
+    chartAtHide = currentChart();
+    const initial = signalSlug(explicit) || (!explicit && signalSlug(chartAtHide));
+    if (explicit && !initial) {
+      root.innerHTML = '<p class="sig-empty">' + esc(T.loading) + '</p>';
+      const generation = runGen;
+      Promise.resolve(window.BCChartData?.loadUniverse('mkt')).then(() => {
+        if (runGen === generation && root.isConnected) route(signalSlug(explicit) || 'all');
+      });
+    } else route(initial || ctx.store.get('last', 'btc'));
+    const onPop = () => {
+      const v = signalSlug(ctx.param('sig') || ctx.param('sym'));
+      if (v && v !== view && window.BCHub?.active === 'signal') route(v);
+    };
     window.addEventListener('popstate', onPop); mountOffs.push(() => window.removeEventListener('popstate', onPop));
     if (ctx.onTheme) mountOffs.push(ctx.onTheme(() => { if (chart) applyChartTheme(); redrawLiq(); }));
   }
   function unmount() { clearAll(); closeOverlays(); mountOffs.forEach((f) => { try { f(); } catch (e) { /* noop */ } }); mountOffs = []; if (root) { root.innerHTML = ''; root.classList.remove('sig-host'); } view = null; }
   function route(v) {
+    v = signalSlug(v) || 'btc';
     clearAll(); closeOverlays(); view = v; ctx.setParam('sig', v);
-    if (v === 'all') renderBoard(); else { ctx.store.set('last', v); renderAsset(assetOf(v)); }
+    if (v === 'all') renderBoard();
+    else { board = null; ctx.store.set('last', v); renderAsset(assetOf(v)); }
   }
-  function closeOverlays() { document.querySelectorAll('.sig-picker, .sig-modal').forEach((n) => n.remove()); }
+  let closePicker = null;
+  function closeOverlays() {
+    closePicker?.();
+    document.querySelectorAll('.sig-modal').forEach((n) => n.remove());
+  }
 
   // ================================================================== asset page
   let A = null, data = null, live = { px: null, prev: null, lastTick: 0, dir: 0 }, series = null, vol = null, markers = null, whale = { list: [], thr: 4, sock: null }, liqData = null;
   function renderAsset(a) {
-    A = a; data = null; live = { px: null, prev: null, lastTick: 0, dir: 0 }; whale = { list: [], thr: ctx.store.get('whale-thr', 4), sock: null }; liqData = null;
+    A = a; data = null; rendered = false; histOpen = false; phBefore = null; live = { px: null, prev: null, lastTick: 0, dir: 0 }; whale = { list: [], thr: ctx.store.get('whale-thr', 4), sock: null }; liqData = null;
     const sb = C.clamp(+ctx.store.get('layout-sidebar-w', C.LAYOUT.sidebar[2]) || 320, C.LAYOUT.sidebar[0], C.LAYOUT.sidebar[1]);
     const ph = C.clamp(+ctx.store.get('panel-h-px', C.LAYOUT.panel[2]) || 140, C.LAYOUT.panel[0], C.LAYOUT.panel[1]);
     root.innerHTML = `<div class="sig-root sig-asset" style="--sig-sb:${sb}px;--sig-ph:${ph}px">
   <header class="sig-head">
     <div class="sig-head-l">
       <button type="button" class="sig-back" data-act="board" title="${esc(T.back)}" aria-label="${esc(T.back)}">${ICON.back}</button>
-      <h2 class="sig-sym">${esc(a.label)}</h2>
-      <span class="sig-live"><i class="sig-dot" aria-hidden="true"></i><b class="sig-px" data-k="px">—</b></span>
+      <h2 class="sig-sym"><button type="button" class="sig-sym-pick" data-act="switch" aria-haspopup="dialog" aria-label="${esc(T.selectSymbol + ': ' + a.label)}">${esc(a.label)} <span aria-hidden="true">▾</span></button></h2>
+      <span class="sig-live"><i class="sig-dot" aria-hidden="true"></i><b class="sig-px" data-k="px">—</b><small class="sig-unit" data-k="unit">${esc(priceUnit(a))}</small></span>
       <span class="sig-chg is-flat" data-k="chg">—</span>
       <button type="button" class="sig-note" data-act="risk">${ICON.warn}<span>${esc(T.note)}</span></button>
     </div>
@@ -1009,12 +1113,16 @@
   const macroHtml = () => `<section class="sig-sec" data-sec="macro"><h3>${esc(T.macro)} <i class="sig-badge is-flat" data-k="macro">—</i></h3><p class="sig-sum sig-ol" data-k="ol" hidden></p><button type="button" class="sig-link" data-act="macro">${esc(T.macroLink)}</button></section>`;
   const newsHtml = () => `<section class="sig-sec" data-sec="news"><h3>${esc(T.news)}</h3><div class="sig-news" data-k="news"><p class="sig-empty">${esc(T.newsNone)}</p></div><button type="button" class="sig-link" data-act="news">${esc(T.newsMore)}</button></section>`;
   // spot coins: derivatives positioning of the same coin's USDT perp + trading hours; stocks: liquidity + trading hours
+  function hoursHtml(a) {
+    const label = a.spot ? 'Binance spot' : a.exch || (a.stock === 'vn' ? 'HOSE · HNX · UPCOM' : 'NYSE · Nasdaq');
+    return `<section class="sig-sec" data-sec="hours"><h3>${esc(T.hours)}</h3><div class="sig-kv"><div class="sig-kvr"><span>${esc(label)}</span><b>${esc(a.spot ? T.h247 : a.stock === 'vn' ? T.hVn : T.hUs)}</b></div></div></section>`;
+  }
   function dailySidebarHtml(a) {
     const kv = (k) => `<div class="sig-kv" data-k="${k}"><p class="sig-empty">${esc(T.loading)}</p></div>`;
     return mtfHtml() + macroHtml()
       + (a.spot ? `<section class="sig-sec" data-sec="deriv"><h3>${esc(T.deriv)} <i class="sig-tbadge is-flat" data-k="drvB">—</i></h3>${kv('drvKv')}</section>` : '')
       + (a.stock ? `<section class="sig-sec" data-sec="liqd"><h3>${esc(T.liquidity)}</h3>${kv('lqKv')}</section>` : '')
-      + `<section class="sig-sec" data-sec="hours"><h3>${esc(T.hours)}</h3><div class="sig-kv"><div class="sig-kvr"><span>${esc(a.spot ? 'Binance spot' : a.stock === 'vn' ? 'HOSE · HNX · UPCOM' : 'NYSE · Nasdaq')}</span><b>${esc(a.spot ? T.h247 : a.stock === 'vn' ? T.hVn : T.hUs)}</b></div></div></section>`
+      + (a.spot || a.stock ? hoursHtml(a) : '')
       + newsHtml();
   }
   function sidebarHtml() {
@@ -1037,6 +1145,7 @@
     root.querySelectorAll('[data-rs]').forEach((h) => h.addEventListener('mousedown', startResize));
   }
   function onAssetClick(e) {
+    if (!A) return;
     const b = e.target.closest('[data-act],[data-pane],[data-wl],[data-wlx],.sig-more-h');
     if (!b || !root.contains(b)) return;
     if (b.dataset.pane) return switchTab(b.dataset.pane);
@@ -1045,16 +1154,20 @@
     if (b.dataset.wl) { e.preventDefault(); return route(b.dataset.wl); }
     const act = b.dataset.act; const a = A;
     if (act === 'board') route('all');
+    else if (act === 'switch') openPicker(b, 'switch');
     else if (act === 'risk') riskModal();
-    else if (act === 'chart') ctx.openChart(a.chart || (a.sym && a.sym.id), a.daily ? '1d' : '1h');
+    else if (act === 'chart') {
+      if (a.catalog === 'mkt') window.BCChartData?.loadUniverse('mkt').then(() => { if (A === a) ctx.openChart(a.chart, '1d'); });
+      else ctx.openChart(a.chart || a.sym?.id, a.daily ? '1d' : '1h');
+    }
     else if (act === 'fund') ctx.go('analysis', { sym: a.label });
     else if (act === 'tape') ctx.go('structure', { ms: msSym(a), mlayers: '["tape"]' });
     else if (act === 'pos' || act === 'opt') ctx.go('structure', { ms: msSym(a) });
     else if (act === 'macro') ctx.go('analysis', { a_v: 'macro-' + (OL_PAGE[olKey(a)] || 'vn30') });
     else if (act === 'news') ctx.go('news', { q: a.label });
     else if (act === 'wladd') { const o = wlLoad(); if (!o.includes(a.slug)) { o.push(a.slug); wlSave(o); renderWl(); } }
-    else if (act === 'wlpick') openPicker(b, false);
-    else if (act === 'wlmgr') openPicker(b, true);
+    else if (act === 'wlpick') openPicker(b, 'add');
+    else if (act === 'wlmgr') openPicker(b, 'manage');
   }
   const MS_MAP = { btc: 'BTC', eth: 'ETH', sol: 'SOL', sp500: 'SPY', us100: 'QQQ', gold: 'GLD', silver: 'SLV', wti: 'USO' };
   const msSym = (a) => MS_MAP[a.slug] || 'BTC';
@@ -1092,52 +1205,137 @@
       .catch(() => { delete NAMES[kind]; });
     return NAMES[kind];
   }
-  function openPicker(anchor, manage) { let offKey = null;
-    closeOverlays(); const D = window.BCChartData; if (D && D.loadUniverse) D.loadUniverse();
-    const pk = document.createElement('div'); pk.className = 'sig-picker'; pk.setAttribute('role', 'dialog'); document.body.appendChild(pk);
-    if (ctx.theme && ctx.theme() === 'light') pk.classList.add('is-light');
-    let cat = A.cat === 'spot' ? 'spot' : A.cat === 'fut' ? 'fut' : 'perp', qy = '';
-    const TABS = [['perp', T.tabPerp], ['fut', T.tabFut], ['spot', T.tabSpot], ['vn', T.tabVn], ['us', T.tabUs]];
+  const pickFold = (s) => String(s || '').normalize('NFD').replace(/\p{Diacritic}/gu, '').replace(/đ/gi, 'd').toLowerCase();
+  const pickCode = (a) => (typeof a.sym === 'string' ? a.sym : a.chart || a.label);
+  function pickerSearch(assets, query) {
+    const terms = pickFold(query).trim().split(/\s+/).filter(Boolean);
+    if (!terms.length) return assets;
+    const key = terms.join(' ');
+    return assets.map((a, i) => {
+      const code = pickFold(pickCode(a)), ticker = pickFold(a.label), name = pickFold(nameOf(a));
+      const text = [ticker, code, name, pickFold(a.exch)].join(' ');
+      const rank = ticker === key || code === key ? 0 : ticker.startsWith(key) ? 1 : ticker.includes(key) ? 2 : 3;
+      return { a, i, hit: terms.every((term) => text.includes(term)), rank };
+    }).filter((r) => r.hit).sort((a, b) => a.rank - b.rank || a.i - b.i).map((r) => r.a);
+  }
+  function openPicker(anchor, mode) {
+    closeOverlays();
+    const add = mode === 'add' || mode === 'manage';
+    const manage = mode === 'manage';
+    const pk = document.createElement('div');
+    pk.className = 'sig-picker';
+    pk.setAttribute('role', 'dialog');
+    pk.setAttribute('aria-label', mode === 'switch' ? T.selectSymbol : manage ? T.manage : T.addSym);
+    if (ctx.theme?.() === 'light') pk.classList.add('is-light');
+    document.body.appendChild(pk);
+    anchor.setAttribute('aria-expanded', 'true');
+    pk.innerHTML = `<label class="sig-pk-search">${ICON.search}<input type="search" placeholder="${esc(T.pickSearch)}" aria-label="${esc(T.pickSearch)}"></label>
+<div class="sig-pk-tabs"></div><p class="sig-pk-status" role="status"></p>
+${manage ? '<div class="sig-pk-list"></div>' : ''}<div class="sig-pk-cands"></div>`;
+    const TABS = [['all', T.allSymbols], ['vn', T.tabVn], ['us', T.tabUs], ['perp', T.tabPerp], ['spot', T.tabSpot], ['fut', T.tabFut], ['fx', T.tabFx], ['index', T.tabIndices]];
+    const list = pk.querySelector('.sig-pk-cands'), input = pk.querySelector('input'), tabs = pk.querySelector('.sig-pk-tabs');
+    const status = pk.querySelector('.sig-pk-status');
+    let cat = 'all', shown = 80, pending = 3, currentUniverse = universe(), closed = false;
+    let cancelDrag = null;
+    const pageSize = 80;
     function paint() {
-      const order = wlLoad(), U = universe(), cnt = C.wlCounts(U, order), set = new Set(order);
-      const tabs = TABS.filter(([k]) => cnt[k] > 0); if (!tabs.find(([k]) => k === cat) && tabs.length) cat = tabs[0][0];
-      let cands = qy ? Object.values(U).flat().filter((s) => !set.has(s) && (s.includes(qy) || assetOf(s).label.toLowerCase().includes(qy))) : (U[cat] || []).filter((s) => !set.has(s));
-      cands = cands.slice(0, 200);
-      pk.innerHTML = `${manage ? `<div class="sig-pk-list">${order.map((s, i) => `<div class="sig-pk-row" data-i="${i}"><span class="sig-pk-h" aria-hidden="true">⠿</span><a href="#" data-go="${esc(s)}">${esc(assetOf(s).label)}</a><button type="button" data-rm="${esc(s)}" aria-label="${esc(T.remove)}">×</button></div>`).join('')}</div>` : ''}
-        <label class="sig-pk-search">${ICON.search}<input type="search" value="${esc(qy)}" placeholder="${esc(T.pickSearch)}" aria-label="${esc(T.pickSearch)}"></label>
-        ${qy ? '' : `<div class="sig-pk-tabs">${tabs.map(([k, l]) => `<button type="button" class="${k === cat ? 'is-on' : ''}" data-cat="${k}">${esc(l)} (${cnt[k]})</button>`).join('')}</div>`}
-        <div class="sig-pk-cands">${cands.length ? cands.map((s) => `<button type="button" data-add="${esc(s)}"><b>${esc(assetOf(s).label)}</b><span>${esc(nameOf(assetOf(s)))}</span></button>`).join('') : `<p class="sig-empty">${esc(qy ? T.noMatch : T.allAdded)}</p>`}</div>`;
-      const inp = pk.querySelector('input'); inp.addEventListener('input', () => { qy = inp.value.trim().toLowerCase(); paint(); const i2 = pk.querySelector('input'); i2.focus(); i2.setSelectionRange(i2.value.length, i2.value.length); });
-      inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { const f = pk.querySelector('[data-add]'); if (f) f.click(); } });
+      const order = wlLoad(), set = new Set(order);
+      const groups = Object.fromEntries(Object.entries(currentUniverse).map(([k, items]) => [k, items.filter((s) => !add || !set.has(s))]));
+      groups.all = [...new Set(Object.values(groups).flat())];
+      const candidates = pickerSearch((groups[cat] || []).map(assetOf).filter(Boolean), input.value);
+      tabs.innerHTML = TABS.map(([key, label]) => `<button type="button" class="${key === cat ? 'is-on' : ''}" data-cat="${key}" aria-pressed="${key === cat}">${esc(label)} <small>${groups[key].length}</small></button>`).join('');
+      const watch = pk.querySelector('.sig-pk-list');
+      if (watch) watch.innerHTML = order.map((s, i) => `<div class="sig-pk-row" data-i="${i}"><span class="sig-pk-h" aria-hidden="true">⠿</span><a href="#" data-go="${esc(s)}">${esc(assetOf(s).label)}</a><button type="button" data-rm="${esc(s)}" aria-label="${esc(T.remove)}">×</button></div>`).join('');
+      list.innerHTML = candidates.length ? candidates.slice(0, shown).map((a) => `<button type="button" class="sig-pk-result" data-pick-go="${esc(a.slug)}"${add ? ` data-add="${esc(a.slug)}"` : ''}><b>${esc(a.label)}</b><span>${esc(nameOf(a))}</span><small>${esc(a.exch || TABS.find(([key]) => key === a.cat)?.[1] || '')}</small></button>`).join('') + (candidates.length > shown ? `<button type="button" class="sig-pk-more" data-pick-more>${esc(T.loadMore.replace('{n}', Math.min(pageSize, candidates.length - shown)))}</button>` : '') : `<p class="sig-empty">${esc(pending ? T.loading : input.value ? T.noMatch : add ? T.allAdded : T.noMatch)}</p>`;
+      status.textContent = pending ? T.catalogLoading : '';
       place();
     }
     function place() {
-      const r = anchor.getBoundingClientRect(), W = Math.min(440, innerWidth - 16), H = Math.min(420, Math.max(r.top, innerHeight - r.bottom) - 14);
-      pk.style.width = W + 'px'; pk.style.maxHeight = H + 'px';
-      const left = Math.max(8, Math.min(innerWidth - W - 8, r.left)); const up = innerHeight - r.bottom < 300 && r.top > innerHeight - r.bottom;
-      pk.style.left = left + 'px'; pk.style.top = up ? Math.max(8, r.top - 6 - Math.min(H, pk.scrollHeight)) + 'px' : (r.bottom + 6) + 'px';
+      const rect = anchor.getBoundingClientRect();
+      const width = Math.min(460, innerWidth - 16);
+      const below = innerHeight - rect.bottom - 14, above = rect.top - 14;
+      const up = below < 300 && above > below;
+      const maxHeight = Math.max(100, Math.min(480, up ? above : below));
+      pk.style.width = width + 'px'; pk.style.maxHeight = maxHeight + 'px';
+      pk.style.left = Math.max(8, Math.min(innerWidth - width - 8, rect.left)) + 'px';
+      pk.style.top = (up ? Math.max(8, rect.top - 6 - Math.min(maxHeight, pk.scrollHeight + 2)) : rect.bottom + 6) + 'px';
     }
-    pk.addEventListener('click', (e) => {
-      const t = e.target.closest('button,a'); if (!t) return; e.preventDefault();
-      if (t.dataset.cat) { cat = t.dataset.cat; paint(); }
-      else if (t.dataset.add) { const o = wlLoad(); o.push(t.dataset.add); wlSave(o); close(); route(t.dataset.add); }
-      else if (t.dataset.rm) { wlSave(wlLoad().filter((s) => s !== t.dataset.rm)); paint(); renderWl(); }
-      else if (t.dataset.go) { close(); route(t.dataset.go); }
+    function select(slug) {
+      const order = wlLoad();
+      if (add && !order.includes(slug)) wlSave([...order, slug]);
+      close(); route(slug);
+    }
+    input.addEventListener('input', () => { shown = pageSize; paint(); });
+    pk.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && e.target === input && list.querySelector('[data-pick-go]')) {
+        e.preventDefault(); list.querySelector('[data-pick-go]').click();
+      }
+      if (e.key === 'ArrowDown' && e.target === input) {
+        e.preventDefault(); list.querySelector('[data-pick-go]')?.focus();
+      }
     });
-    // pointer drag reorder in the manager list
+    pk.addEventListener('click', (e) => {
+      const b = e.target.closest('button,a');
+      if (!b || !pk.contains(b)) return;
+      e.preventDefault();
+      if (b.dataset.cat) { cat = b.dataset.cat; shown = pageSize; paint(); input.focus(); }
+      else if (b.matches('[data-pick-more]')) {
+        const previous = shown; shown += pageSize; paint();
+        list.querySelectorAll('[data-pick-go]')[previous]?.focus({ preventScroll: true });
+      } else if (b.dataset.pickGo || b.dataset.go) select(b.dataset.pickGo || b.dataset.go);
+      else if (b.dataset.rm) {
+        wlSave(wlLoad().filter((s) => s !== b.dataset.rm)); refreshWatchlist();
+      }
+    });
+    function refreshWatchlist() {
+      if (A) {
+        renderWl();
+        anchor = root.querySelector('.sig-wl-mgr') || anchor;
+        anchor.setAttribute('aria-expanded', 'true');
+      }
+      paint();
+    }
+    // Manager handles can reorder the watchlist by pointer.
     pk.addEventListener('pointerdown', (e) => {
-      const h = e.target.closest('.sig-pk-h'); if (!h) return; e.preventDefault(); const row = h.parentElement; const from = +row.dataset.i;
-      const move = (ev) => { const over = document.elementFromPoint(ev.clientX, ev.clientY); const r2 = over && over.closest('.sig-pk-row'); pk.querySelectorAll('.sig-pk-row').forEach((x) => x.classList.toggle('is-over', x === r2)); };
-      const up = (ev) => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); const over = document.elementFromPoint(ev.clientX, ev.clientY); const r2 = over && over.closest('.sig-pk-row'); if (r2) { const o = wlLoad(); const [m] = o.splice(from, 1); o.splice(+r2.dataset.i, 0, m); wlSave(o); paint(); renderWl(); } };
-      addEventListener('pointermove', move); addEventListener('pointerup', up);
+      const handle = e.target.closest('.sig-pk-h'); if (!handle) return;
+      e.preventDefault();
+      const from = +handle.parentElement.dataset.i;
+      const above = (ev) => document.elementFromPoint(ev.clientX, ev.clientY)?.closest('.sig-pk-row');
+      const move = (ev) => { const target = above(ev); pk.querySelectorAll('.sig-pk-row').forEach((row) => row.classList.toggle('is-over', row === target)); };
+      const up = (ev) => {
+        const target = above(ev); cancelDrag();
+        if (!target || !pk.contains(target)) return;
+        const order = wlLoad(), [item] = order.splice(from, 1);
+        order.splice(+target.dataset.i, 0, item);
+        wlSave(order); refreshWatchlist();
+      };
+      cancelDrag = () => {
+        removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', cancelDrag);
+      };
+      addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', cancelDrag);
     });
     const outside = (e) => { if (!pk.contains(e.target) && !anchor.contains(e.target)) close(); };
-    const key = (e) => { if (e.key === 'Escape') { close(); anchor.focus(); } };
-    const re = () => place();
-    function close() { pk.remove(); document.removeEventListener('pointerdown', outside, true); (offKey && offKey()); removeEventListener('resize', re); removeEventListener('scroll', re, true); }
-    document.addEventListener('pointerdown', outside, true); offKey = keyOn(key); addEventListener('resize', re); addEventListener('scroll', re, true);
-    offs.push(close); paint(); const i0 = pk.querySelector('input'); if (i0 && !ctx.isMobile()) i0.focus();
-    Promise.all([loadNames('vn'), loadNames('us')]).then(() => { if (!pk.isConnected) return; const had = document.activeElement && pk.contains(document.activeElement) && document.activeElement.tagName === 'INPUT'; paint(); if (had) { const i2 = pk.querySelector('input'); i2.focus(); i2.setSelectionRange(i2.value.length, i2.value.length); } });
+    const key = (e) => { if (e.key === 'Escape') { close(); anchor.focus({ preventScroll: true }); } };
+    const offKey = keyOn(key);
+    function close() {
+      if (closed) return;
+      closed = true; closePicker = null; pk.remove(); anchor.setAttribute('aria-expanded', 'false');
+      cancelDrag?.(); offKey(); document.removeEventListener('pointerdown', outside, true);
+      removeEventListener('resize', place); removeEventListener('scroll', place, true);
+    }
+    document.addEventListener('pointerdown', outside, true);
+    addEventListener('resize', place); addEventListener('scroll', place, true);
+    closePicker = close; paint(); input.focus({ preventScroll: true });
+    const D = window.BCChartData;
+    for (const part of ['mkt', 'bn', 'hl']) {
+      const loaded = Promise.resolve(D?.loadUniverse(part)).then(() => {
+        if (part === 'mkt' && !D?.resolve('VN:HPG')) return Promise.all([loadNames('vn'), loadNames('us')]);
+      });
+      loaded.catch(() => {}).finally(() => {
+        if (closed) return;
+        pending--; currentUniverse = universe(); paint();
+      });
+    }
   }
 
   // ---------- 1H chart ----------
@@ -1168,13 +1366,24 @@
     series.applyOptions({ upColor: c.up, downColor: c.down, wickUpColor: c.up, wickDownColor: c.down });
     if (data) paintChartData();
   }
+  function markerDate(times, ms) {
+    const t = ms / 1000;
+    let lo = 0, hi = times.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >>> 1;
+      if (times[mid] <= t) lo = mid + 1; else hi = mid;
+    }
+    const bar = times[lo - 1];
+    return t - bar <= 86400 ? bar : null;
+  }
   function paintChartData() {
     if (!chart || !series || !data) return; const c = themeColors(); const b = data.bars1h;
     series.setData(b.map((x) => ({ time: x.time, open: x.open, high: x.high, low: x.low, close: x.close })));
     vol.setData(b.map((x) => ({ time: x.time, value: x.volume, color: rgba(x.close >= x.open ? c.up : c.down, 0.5) })));
     if (markers) {
       const seen = new Set(), ms = [];
-      data.st.g.forEach((s) => { const t = Math.floor((s.t - 1) / 3600000) * 3600; const k = t + ':' + s.s; if (seen.has(k)) return; seen.add(k); ms.push({ time: t, position: s.s === 1 ? 'belowBar' : 'aboveBar', color: s.s === 1 ? c.up : c.down, shape: s.s === 1 ? 'arrowUp' : 'arrowDown', text: s.s === 1 ? 'Long' : 'Short' }); });
+      const barTimes = b.map((row) => row.time);
+      data.st.g.forEach((s) => { const t = data.daily ? markerDate(barTimes, s.t) : Math.floor((s.t - 1) / 3600000) * 3600; if (t == null) return; const k = t + ':' + s.s; if (seen.has(k)) return; seen.add(k); ms.push({ time: t, position: s.s === 1 ? 'belowBar' : 'aboveBar', color: s.s === 1 ? c.up : c.down, shape: s.s === 1 ? 'arrowUp' : 'arrowDown', text: s.s === 1 ? 'Long' : 'Short' }); });
       markers.setMarkers(ms.sort((x, y) => x.time - y.time));
     }
   }
@@ -1197,14 +1406,21 @@
     }
     try {
       const d = await loadAsset(a, force); if (A !== a || g !== runGen || !root.isConnected) return; // hidden / re-routed meanwhile: the chart is gone
+      const first = !rendered;
       data = d; rendered = true; msg.hidden = true;
       if (live.px == null) live.px = d.st.p; live.prev = d.st.prevClose;
-      paintChartData(); if (!force) fitInitial(); paintHead(); paintMtf(d.st); paintPanel(); paintChip();
-      if (a.stock) { paintLiqd(a); const h2 = root.querySelector('.sig-sym'); if (h2 && a.name !== a.label) h2.title = a.name; }
-      if (!force) subscribeLive();
+      paintChartData(); if (first) fitInitial(); paintHead(); paintMtf(d.st); paintPanel(); paintChip();
+      const heading = root.querySelector('.sig-sym');
+      if (heading) heading.title = nameOf(a);
+      if (a.stock) paintLiqd(a);
+      if (first) subscribeLive();
     } catch (e) {
       if (A !== a || g !== runGen) return;
-      if (!rendered) { msg.textContent = T.retry; msg.hidden = false; later(() => boot(true), 3000); }
+      if (!rendered) {
+        msg.textContent = force ? T.noData : T.retry;
+        msg.hidden = false;
+        if (!force) later(() => boot(true), 3000);
+      }
     }
   }
   function scheduleBoundary() { // next 15-minute boundary + 5 s, then every boundary
@@ -1243,9 +1459,21 @@
     const el = q('px'); if (el && prev != null && px !== prev) { el.classList.remove('is-up', 'is-down'); void el.offsetWidth; el.classList.add(px > prev ? 'is-up' : 'is-down'); }
     paintHead(); paintOpen(); positionCountdown();
   }
+  function priceUnit(a) {
+    if (a.points) return ctx.lang === 'vi' ? 'điểm' : 'pts';
+    if (a.marketGroup === 'vn') return ctx.lang === 'vi' ? 'nghìn ₫' : 'k VND';
+    return '';
+  }
+  function assetPrice(v) {
+    if (!A?.catalog && !A?.points) return C.fmtUsdPrice(v);
+    if (!Number.isFinite(v)) return '—';
+    const digits = A.cat === 'fx' ? 5 : 2;
+    return v.toLocaleString(ctx.lang === 'vi' ? 'vi-VN' : 'en-US', { maximumFractionDigits: digits });
+  }
   function paintHead() {
     const px = q('px'), chg = q('chg'); if (!px) return;
-    px.textContent = C.fmtUsdPrice(live.px);
+    px.textContent = assetPrice(live.px);
+    q('unit').textContent = priceUnit(A);
     const lp = C.livePct(live.px, live.prev); chg.textContent = lp.text; chg.className = 'sig-chg is-' + lp.cls;
   }
   function paintChip() {
@@ -1289,7 +1517,7 @@
     const g = st.g, mark = live.px != null ? live.px : st.p, pn = C.openPnl(st.n, st.ne, mark, g.length ? g[g.length - 1].x : null);
     const cls = (v) => (v == null ? '' : v >= 0 ? 'is-up' : 'is-down');
     box.innerHTML = `<table class="sig-tbl"><thead><tr><th>${esc(T.side)}</th><th class="r">${esc(T.entry)}</th><th class="r">${esc(T.price)}</th><th class="r">${esc(T.stop)}</th><th class="r">${esc(T.pnlPct)}</th><th class="r">${esc(T.pnlR)}</th><th>${esc(T.opened)}</th><th>${esc(T.hold)}</th></tr></thead>
-      <tbody><tr><td class="sig-side-${st.n === 1 ? 'long' : 'short'}">${st.n === 1 ? 'LONG' : 'SHORT'}</td><td class="r">${C.fmtUsdPrice(st.ne)}</td><td class="r" data-k="opx">${C.fmtUsdPrice(mark)}</td><td class="r">${C.fmtUsdPrice(daily ? (g.length ? g[g.length - 1].x : st.ns) : st.ns)}</td><td class="r ${cls(pn.pct)}">${pn.pctText}</td><td class="r ${cls(pn.r)}">${pn.rText}</td><td>${esc(daily ? C.fmtDay(st.nt) : C.fmtLocal(st.nt))}</td><td>${daily ? C.days(Date.now() - st.nt, ctx.lang) : C.duration(Date.now() - st.nt)}</td></tr></tbody></table>`;
+      <tbody><tr><td class="sig-side-${st.n === 1 ? 'long' : 'short'}">${st.n === 1 ? 'LONG' : 'SHORT'}</td><td class="r">${assetPrice(st.ne)}</td><td class="r" data-k="opx">${assetPrice(mark)}</td><td class="r">${assetPrice(daily ? (g.length ? g[g.length - 1].x : st.ns) : st.ns)}</td><td class="r ${cls(pn.pct)}">${pn.pctText}</td><td class="r ${cls(pn.r)}">${pn.rText}</td><td>${esc(daily ? C.fmtDay(st.nt) : C.fmtLocal(st.nt))}</td><td>${daily ? C.days(Date.now() - st.nt, ctx.lang) : C.duration(Date.now() - st.nt)}</td></tr></tbody></table>`;
   }
   function paintHist() {
     const box = root && root.querySelector('[data-pane-b="hist"]'); if (!box) return; const daily = data && data.daily; const h = data ? C.pairHistory(data.st.g).filter((r) => !daily || r.side === 1) : [];
@@ -1297,7 +1525,7 @@
     q('nHist').textContent = data ? '(' + h.length + ')' : '';
     if (!h.length) { box.innerHTML = `<p class="sig-empty">${esc(T.noHist)}</p>`; return; }
     const rows = histOpen ? h : h.slice(0, C.HIST_VISIBLE); const cls = (v) => (v == null ? '' : v >= 0 ? 'is-up' : 'is-down');
-    box.innerHTML = `<table class="sig-tbl"><thead><tr><th>${esc(T.side)}</th><th>${esc(T.opened)}</th><th>${esc(T.closed)}</th><th class="r">${esc(T.entry)}</th><th class="r">${esc(T.exit)}</th><th class="r">${esc(T.pnlPct)}</th><th class="r">${esc(T.pnlR)}</th><th>${esc(T.hold)}</th></tr></thead><tbody>${rows.map((r) => `<tr><td class="sig-side-${r.side === 1 ? 'long' : 'short'}">${r.side === 1 ? 'LONG' : 'SHORT'}</td><td>${tf(r.t0)}</td><td>${tf(r.t1)}</td><td class="r">${C.fmtUsdPrice(r.entry)}</td><td class="r">${C.fmtUsdPrice(r.exit)}</td><td class="r ${cls(r.pct)}">${C.signed(r.pct, 2, '%')}</td><td class="r ${cls(r.r)}">${r.r == null ? '—' : C.signed(r.r, 2, 'R')}</td><td>${dur(r.dur)}</td></tr>`).join('')}</tbody></table>
+    box.innerHTML = `<table class="sig-tbl"><thead><tr><th>${esc(T.side)}</th><th>${esc(T.opened)}</th><th>${esc(T.closed)}</th><th class="r">${esc(T.entry)}</th><th class="r">${esc(T.exit)}</th><th class="r">${esc(T.pnlPct)}</th><th class="r">${esc(T.pnlR)}</th><th>${esc(T.hold)}</th></tr></thead><tbody>${rows.map((r) => `<tr><td class="sig-side-${r.side === 1 ? 'long' : 'short'}">${r.side === 1 ? 'LONG' : 'SHORT'}</td><td>${tf(r.t0)}</td><td>${tf(r.t1)}</td><td class="r">${assetPrice(r.entry)}</td><td class="r">${assetPrice(r.exit)}</td><td class="r ${cls(r.pct)}">${C.signed(r.pct, 2, '%')}</td><td class="r ${cls(r.r)}">${r.r == null ? '—' : C.signed(r.r, 2, 'R')}</td><td>${dur(r.dur)}</td></tr>`).join('')}</tbody></table>
       ${h.length > C.HIST_VISIBLE ? `<button type="button" class="sig-more-h">${histOpen ? esc(T.collapse) : esc(T.more) + ' (' + (h.length - C.HIST_VISIBLE) + ')'}</button>` : ''}`;
   }
   let phBefore = null;
@@ -1545,7 +1773,7 @@
     <nav class="sig-blinks"><button type="button" data-bl="alerts">${ICON.bell}<span>${esc(T.bAlerts)}</span></button><button type="button" data-bl="tape">${ICON.tape}<span>${esc(T.bTape)}</span></button><button type="button" data-bl="radar">${ICON.radar}<span>${esc(T.bRadar)}</span></button><button type="button" data-bl="struct">${ICON.layers}<span>${esc(T.bStruct)}</span></button></nav></header>
   <div class="sig-bbody" data-k="bbody">
     <button type="button" class="sig-risklink" data-act="risk">${esc(T.bRisk)}</button>
-    <label class="sig-search">${ICON.search}<input type="search" data-k="bq" placeholder="${esc(T.search)}" aria-label="${esc(T.search)}"></label>
+    <div class="sig-board-search"><label class="sig-search">${ICON.search}<input type="search" data-k="bq" placeholder="${esc(T.search)}" aria-label="${esc(T.search)}"></label><button type="button" class="sig-out" data-act="switch" aria-haspopup="dialog">${ICON.search}${esc(T.selectSymbol)}</button></div>
     <section class="sig-bsec" data-sec="coin"><h3>${esc(T.secCoin)}</h3><div class="sig-tw"><table class="sig-btbl" data-tbl="coin">${head(coinCols, 'coin')}<tbody></tbody></table></div><button type="button" class="sig-showmore" data-more="coin" hidden></button></section>
     ${sec('vn', T.secVn)}
     ${sec('spot', T.secSpot)}
@@ -1568,15 +1796,15 @@
     later(() => { bb.scrollTop = SS.get('bc_hub_signal_scroll', 0); }, 50);
   }
   async function loadBoard(force) {
-    const rows = board.rows.coin; let i = 0;
+    const current = board; const rows = current.rows.coin; let i = 0;
     // server bundle first (same engine on the same public candles, built every 15 min): instant board; any row it lacks
     // (missing file, stale row) is computed in the browser as before
-    const bundle = await M.srv('signals/bundle.json', 16 * 60000, force ? 1 : 30000); if (!board) return;
+    const bundle = await M.srv('signals/bundle.json', 16 * 60000, force ? 1 : 30000); if (board !== current) return;
     const v2 = bundle && bundle.engine === ENGINE_V2;
     rows.forEach((r) => { const st = bundle && bundle.coins && bundle.coins[r.a.slug]; r.srv = !!(st && !st.stale && (v2 || r.a.server)); if (r.srv) { r.st = st; r.err = false; } });
     if (bundle) paintTable('coin');
-    const work = async () => { while (i < rows.length) { const r = rows[i++]; if (r.a.server || r.srv) continue; try { const d = await loadAsset(r.a, force, true); r.st = d.st; r.err = false; } catch (e) { r.err = true; if (!board.loaded) later(() => loadBoard(), 6000); } paintTable('coin'); } };
-    await Promise.all([work(), work(), work()]); board.loaded = true;
+    const work = async () => { while (board === current && i < rows.length) { const r = rows[i++]; if (r.a.server || r.srv) continue; try { const d = await loadAsset(r.a, force, true); r.st = d.st; r.err = false; } catch (e) { r.err = true; if (board === current && !current.loaded) later(() => { if (board === current) loadBoard(); }, 6000); } if (board === current) paintTable('coin'); } };
+    await Promise.all([work(), work(), work()]); if (board !== current) return; current.loaded = true;
     if (!board.live) {
       board.live = true; const byCoin = new Map(rows.filter((r) => r.a.hl).map((r) => [r.a.hl, r])); let pend = new Set(), raf = 0;
       // Hyperliquid trades for every perp row (same feed as the numbers); repaint at most once per frame
@@ -1694,6 +1922,7 @@
     const un = tr.querySelector('[data-cell="un"]'); un.textContent = k.unreal; un.className = 'r ' + (k.pct != null ? (k.pct >= 0 ? 'is-up' : 'is-down') : '');
   }
   function onBoardClick(e) {
+    if (!board) return;
     const st = e.target.closest('[data-star]');
     if (st) { e.stopPropagation(); e.preventDefault(); const s = st.dataset.star, o = wlLoad(); const i = o.indexOf(s); if (i >= 0) o.splice(i, 1); else o.push(s); wlSave(o); st.textContent = i >= 0 ? '☆' : '★'; st.setAttribute('aria-pressed', i < 0); Object.keys(VR).forEach((k) => { if (VR[k].wl) VR[k].wl = new Set(o); }); return; }
     const th = e.target.closest('th[data-col]');
@@ -1702,6 +1931,7 @@
     if (mb) { const tb = mb.dataset.more; board.expand[tb] = !board.expand[tb]; SS.set('bc_hub_signal_expand', board.expand); paintTable(tb); if (!board.expand[tb]) { const s = root.querySelector(`[data-sec="${tb}"]`); if (s && s.getBoundingClientRect().top < 0) s.scrollIntoView({ block: 'start' }); } return; }
     const lb = e.target.closest('[data-load]');
     if (lb) { loadPage(lb.dataset.load); paintTable(lb.dataset.load); return; }
+    const pick = e.target.closest('[data-act="switch"]'); if (pick) { openPicker(pick, 'switch'); return; }
     const bl = e.target.closest('[data-bl]');
     if (bl) { const k = bl.dataset.bl; if (k === 'alerts') { if (window.BCHub && window.BCHub.open) window.BCHub.open('notify'); } else if (k === 'tape') ctx.go('structure', { mlayers: '["tape"]' }); else ctx.go('structure'); return; }
     if (e.target.closest('[data-act="risk"]')) { riskModal(); return; }
@@ -1713,7 +1943,16 @@
   window.BCHubSigTest = { state: () => ({ view, asset: A && A.slug, data: data && { st: data.st, n1h: data.bars1h.length }, live, whale: { n: whale.list.length, thr: whale.thr }, liq: liqData && liqData.bins.length, board: board && { q: board.q, range: board.range, expand: board.expand, sort: board.sort, coin: board.rows.coin.length, spot: (apiMode('spot') ? board.lists.spot.rows : board.rows.spot).length, lists: Object.fromEntries(LISTS.map((tb) => [tb, { mode: board.lists[tb].mode, loaded: board.lists[tb].rows.length, total: board.lists[tb].total }])) } }), tick: (px) => tick(px, 1), route: (v) => route(v), PERPS };
 
   // keep-alive + pausable (HUB-signal-structure-28): hidden → sockets/timers stop; shown → re-render, refetch, reconnect
-  const MOD = { id: 'signal', css: true, keepAlive: true, mount, unmount, onHide() { clearAll(); closeOverlays(); }, onShow() { if (view) route(view); } };
+  const MOD = {
+    id: 'signal', css: true, keepAlive: true, mount, unmount,
+    onHide() { chartAtHide = currentChart(); clearAll(); closeOverlays(); board = null; },
+    onShow() {
+      const current = currentChart();
+      const match = current !== chartAtHide && signalSlug(current);
+      chartAtHide = current;
+      if (match || view) route(match || view);
+    },
+  };
   if (window.BCHub && typeof window.BCHub.register === 'function') window.BCHub.register(MOD);
   else (window.BCHubQueue = window.BCHubQueue || []).push(MOD);
 })();

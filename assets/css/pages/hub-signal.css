@@ -258,3 +258,23 @@
   .sig-side { order: 3; overflow: visible; border-left: 0; border-top: 1px solid var(--color-hairline); }
   .sig-foot { order: 4; }
 }
+
+/* Signal symbol selection stays reachable above the horizontal watchlist. */
+.sig-sym-pick { display: inline-flex; align-items: center; gap: .35rem; min-height: 32px; padding: 0 .55rem; color: inherit; font: inherit; border: 1px solid var(--color-hairline); border-radius: var(--radius-md); background: var(--color-surface-1); white-space: nowrap; }
+.sig-sym-pick:hover, .sig-sym-pick[aria-expanded="true"] { border-color: var(--color-accent-edge); color: var(--color-accent); }
+.sig-sym-pick span, .sig-unit { font-size: 11px; color: var(--color-ink-3); white-space: nowrap; }
+.sig-board-search { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.sig-board-search .sig-search { flex: 1 1 200px; }
+.sig-pk-status { margin: 4px 8px; font-size: 12px; color: var(--color-ink-3); }
+.sig-pk-status:empty { display: none; }
+.sig-pk-tabs small { font-size: 11px; opacity: .85; }
+.sig-pk-cands .sig-pk-result { display: grid; grid-template-columns: minmax(46px, auto) minmax(0, 1fr) auto; gap: 8px; min-height: 39px; }
+.sig-pk-result b, .sig-pk-result span { min-width: 0; overflow-wrap: anywhere; }
+.sig-pk-result small { color: var(--color-ink-3); text-align: right; }
+.sig-pk-cands .sig-pk-more { justify-content: center; color: var(--color-accent); min-height: 39px; }
+@media (max-width: 480px) {
+  .sig-sym-pick { min-height: 36px; padding-inline: .4rem; font-size: 14px; }
+  .sig-unit { display: none; }
+  .sig-board-search .sig-out { width: auto; padding-inline: .55rem; }
+  .sig-pk-cands .sig-pk-result { min-height: 44px; }
+}

@@ -1024,18 +1024,25 @@
   }
   const hydrated = {};
   ORDER.forEach((n) => { const c = readPart(n); if (c) { try { PARTS[n].add(c.rows); hydrated[n] = c.ts; } catch (e) { /* bad cache */ } } });
-  let univP = null;
-  function loadUniverse() {
-    if (univP) return univP;
+  const partRequests = new Map();
+  function loadUniversePart(name) {
+    const time = hydrated[name];
+    if (time && Date.now() - time < WEEK) return Promise.resolve(true);
+    if (partRequests.has(name)) return partRequests.get(name);
+    const p = PARTS[name].fetch().then((rows) => {
+      if (!Array.isArray(rows) || !rows.length) return false;
+      PARTS[name].add(rows);
+      hydrated[name] = Date.now();
+      try { localStorage.setItem(PARTS[name].key, JSON.stringify({ v: 2, ts: hydrated[name], rows })); } catch (e) { /* quota */ }
+      return true;
+    }).catch(() => false).finally(() => partRequests.delete(name));
+    partRequests.set(name, p);
+    return p;
+  }
+  function loadUniverse(part) {
     loadSources();
-    univP = Promise.all(ORDER.map((n) => {
-      if (hydrated[n] && Date.now() - hydrated[n] < WEEK) return null;
-      return PARTS[n].fetch().then((rows) => {
-        PARTS[n].add(rows);
-        try { localStorage.setItem(PARTS[n].key, JSON.stringify({ v: 2, ts: Date.now(), rows })); } catch (e) { /* quota */ }
-      }).catch(() => null);
-    })).then(() => SYMBOLS);
-    return univP;
+    const names = Object.hasOwn(PARTS, part) ? [part] : ORDER;
+    return Promise.all(names.map(loadUniversePart)).then(() => SYMBOLS);
   }
   // pause every WebSocket while the page is hidden; resume re-subscribes
   const pause = () => HUBS.forEach((h) => h.pause());
