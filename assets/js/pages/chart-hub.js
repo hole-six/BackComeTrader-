@@ -448,18 +448,16 @@
       if (!r.mounted) skeleton(r);
       else r.el.hidden = true;
       r.accessPending = true;
-      fetch('/api/auth/resource', { credentials: 'same-origin', cache: 'no-store' }).then(function (res) {
+      fetch('/api/auth/check', { credentials: 'same-origin', cache: 'no-store' }).then(function (res) {
         if (active !== id) return;
         r.el.hidden = false;
         if (res.status === 204) { enterModule(r); return; }
         if (r.mounted) unmount(r);
-        if (res.status !== 401 && res.status !== 403) throw new Error(tt('Chưa kiểm tra được quyền truy cập Signal.', 'Could not verify Signal access.'));
+        if (res.status !== 401) throw new Error(tt('Chưa kiểm tra được phiên đăng nhập.', 'Could not check your sign-in session.'));
         var app = /^\/vi\//.test(location.pathname) ? '/vi/app' : '/app';
-        var signedIn = res.status === 403;
-        var href = signedIn ? app + '/bot-ea#check-account' : app + '/login?callbackUrl=' + encodeURIComponent(location.pathname + location.search);
-        var cta = signedIn ? tt('Kiểm tra tài khoản sàn', 'Check linked account') : tt('Đăng nhập', 'Sign in');
+        var href = app + '/login?callbackUrl=' + encodeURIComponent(location.pathname + location.search);
         r.el.classList.add('is-ph');
-        r.el.innerHTML = stateHtml(id, 'Signal', tt('Mở Signal sau khi tài khoản sàn liên kết hoặc đăng ký IB được duyệt.', 'Signal becomes available after your linked broker account or IB registration is approved.'), '<a class="hub-btn is-pri" href="' + esc(href) + '">' + esc(cta) + '</a>');
+        r.el.innerHTML = stateHtml(id, 'Signal', tt('Đăng nhập BackComTrader để xem tín hiệu.', 'Sign in to BackComTrader to view signals.'), '<a class="hub-btn is-pri" href="' + esc(href) + '">' + esc(tt('Đăng nhập', 'Sign in')) + '</a>');
       }).catch(function (err) {
         if (active === id) { r.el.hidden = false; if (r.mounted) unmount(r); errorState(r, err); }
       }).finally(function () { r.accessPending = false; });

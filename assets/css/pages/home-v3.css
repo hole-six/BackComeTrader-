@@ -712,8 +712,9 @@ html[data-theme] .bct-range.bc-range::-webkit-slider-runnable-track { background
 
 .hxe-access{margin-top:clamp(1.75rem,5vw,3rem)}
 .hxe-access h3{font-size:clamp(1.25rem,2vw,1.55rem)}
-.hxe-access dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin:1rem 0}
+.hxe-access dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem;margin:1rem 0}
 .hxe-access dl>div{padding:1rem;border:1px solid var(--color-edge);border-radius:1rem;background:var(--color-surface-2)}
 .hxe-access dt{font-weight:700}
 .hxe-access dd{margin:.4rem 0 0;color:var(--color-muted);line-height:1.55}
+@media (max-width:980px){.hxe-access dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.hxe-access dl{grid-template-columns:1fr}}

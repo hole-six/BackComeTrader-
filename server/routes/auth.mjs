@@ -385,12 +385,14 @@ export function registerAuthRoutes(route, app) {
   });
 
   // ------------------------------------------------------------------------------------------------ tokens
-  // nginx auth_request target for the chart pages: 204 signed in, 401 not. No body, no cookies, no rotation
+  // Read-only session check for the Signal tab and its nginx-protected data files.
+  // No body, no cookies, no rotation
   // (a subrequest cannot hand new cookies to the browser); an expired access token with a valid refresh token
   // still passes, and the page's own /api/auth/me call then refreshes the pair.
   route('GET', '/api/auth/check', (ctx) => {
     const s = sessions.peek(ctx.cookies);
-    ctx.res.writeHead(s ? 204 : 401, { 'Content-Length': 0 });
+    const user = s && users.byId(s.user_id);
+    ctx.res.writeHead(user?.status === 'active' ? 204 : 401, { 'Content-Length': 0 });
     ctx.res.end();
   });
 

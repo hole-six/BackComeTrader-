@@ -238,11 +238,13 @@ function ecoSection(d, lang) {
   const appBase = vi ? '/vi/app' : '/app';
   const access = vi ? [
     ['Mở cho mọi người', 'Biểu đồ, giá vàng, thư viện, công cụ trader, so sánh sàn, so sánh hoàn phí và hướng dẫn cài App.'],
-    ['Tài khoản sàn đã xác minh', 'Mở thêm Signal, Bot EA, học viện và tải tệp chỉ báo sau khi tài khoản sàn liên kết được duyệt.'],
+    ['Tài khoản BackComTrader', 'Đăng nhập để xem Signal trên Biểu đồ.'],
+    ['Tài khoản sàn đã xác minh', 'Mở thêm Bot EA, học viện và tải tệp chỉ báo sau khi tài khoản sàn liên kết được duyệt.'],
     ['IB đã xác minh', 'Xem mọi tài nguyên, cùng video đào tạo dành riêng cho IB.'],
   ] : [
     ['Open to everyone', 'Charts, gold prices, library, trading tools, broker and rebate comparisons, and the app installation guide.'],
-    ['Verified broker account', 'Access Signal, the EA bot, Academy and indicator files after your linked broker account is approved.'],
+    ['BackComTrader account', 'Sign in to view Signal on the chart.'],
+    ['Verified broker account', 'Access the EA bot, Academy and indicator files after your linked broker account is approved.'],
     ['Verified IB', 'Access all resources, including dedicated IB training videos.'],
   ];
   const node = (n, i) => `<li><a href="${esc(n.href)}" class="hxe-node" data-eco-i="${i}" style="--i:${i % half}">

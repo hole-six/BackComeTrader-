@@ -42,8 +42,8 @@ describe('hub list API', () => {
     for (const k of ['us', 'vn', 'spot']) writeFileSync(sig(k + '.json'), JSON.stringify(boards[k]));
     t = await startApp({ google: false, env: { HUB_DATA_DIR: join(dir, 'data') } });
     c = t.client();
-    const email = 'admin@example.com', password = 'Secret123';
-    await c.post('/api/auth/register', { name: 'Admin', email, password });
+    const email = 'reader@example.com', password = 'Secret123';
+    await c.post('/api/auth/register', { name: 'Reader', email, password });
     const verification = linkFrom((await t.mails()).at(-1), '/api/auth/verify?token=');
     await c.get(verification.replace(ORIGIN, ''));
     assert.equal((await c.post('/api/auth/login', { email, password })).status, 200);
@@ -56,6 +56,15 @@ describe('hub list API', () => {
     const denied = await t.client().get('/api/hub/list/signal-vn');
     assert.equal(denied.status, 401);
     assert.equal(denied.headers.get('cache-control'), 'private, no-store');
+  });
+
+  test('a signed-in reader can open Signal without a linked broker account or approved IB', async () => {
+    assert.equal((await c.get('/api/auth/check')).status, 204);
+    assert.equal((await c.get('/api/auth/resource')).status, 403);
+    const board = await get('signal-vn');
+    assert.equal(board.status, 200);
+    assert.equal(board.headers.get('cache-control'), 'private, no-store');
+    assert.ok(board.body.data.rows.length > 0);
   });
 
   test('paging: 50 rows by default in file order, total / pages, last page, page past the end', async () => {

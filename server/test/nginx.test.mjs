@@ -40,13 +40,16 @@ describe('nginx: public chart and protected resources', { skip: !existsSync(CONF
     for (const p of ['/vi/tools', '/vi/tools/chart.md', '/vi/tools/charts', '/assets/js/pages/chart.js']) assert.ok(!re.test(p), p);
   });
 
-  test('private pages and the signal data files check resource access', () => {
+  test('partner resources check eligibility while signal files check sign-in', () => {
     const resources = block(src, '~ ^/(vi/)?app/(hoc-vien|academy|trade-quy|vps)(/|$)');
     const signals = block(src, '^~ /data/hub/signals/');
     assert.match(resources, /auth_request\s+\/_bct_resource_check;/);
     assert.match(resources, /error_page\s+403\s+=\s+@resource_access;/);
-    assert.match(signals, /auth_request\s+\/_bct_resource_check;/);
+    assert.match(signals, /auth_request\s+\/_bct_signal_check;/);
     assert.match(signals, /private, no-store/);
+    const signalAuth = block(src, '= /_bct_signal_check');
+    assert.match(signalAuth, /internal;/);
+    assert.match(signalAuth, /proxy_pass\s+http:\/\/127\.0\.0\.1:4700\/api\/auth\/check;/);
   });
 
   test('the auth subrequest is internal, body-less and points at GET /api/auth/resource', () => {

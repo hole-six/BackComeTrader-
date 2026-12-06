@@ -92,7 +92,8 @@ async function userDetail(u0, table) {
   const detail = u.service;
   const allowed = (active) => active ? L('Đã mở', 'Available') : L('Chưa đủ điều kiện', 'Requires approval');
   const services = detail ? `<div class="ad-stack g3">
-<dl class="ad-kv"><dt>${L('Signal, EA & tài nguyên', 'Signals, EA & resources')}</dt><dd>${allowed(detail.resources)}</dd>
+<dl class="ad-kv"><dt>Signal</dt><dd>${L('Xem sau khi đăng nhập', 'Available after sign-in')}</dd>
+<dt>${L('EA & tài nguyên', 'EA & resources')}</dt><dd>${allowed(detail.resources)}</dd>
 <dt>${L('Đào tạo đối tác', 'Partner training')}</dt><dd>${allowed(detail.training)}</dd>
 <dt>${L('Yêu cầu IB', 'IB request')}</dt><dd>${detail.ib_status ? badge(detail.ib_status) : L('Chưa gửi', 'None submitted')}</dd>
 <dt>${L('Số dư ví', 'Wallet balance')}</dt><dd>${fmt.usdt(cents(u.wallet || {}, 'balance'))}</dd></dl>

@@ -288,7 +288,7 @@ its client path when a file is missing or stale (bundle > 16 min, grid > 3 min, 
 
 The Signal board's spot / VN / US tables no longer download `signals/{spot,vn,us}.json` (0.5 / 1.4 / 2.9 MB). The API
 keeps a compact in-memory index of each file (rebuilt when its mtime changes, checked at most every 5 s) and serves one
-page at a time; the files stay for SEO, the per-symbol history and as the client's fallback when the API is down.
+page at a time. Signed-in accounts can read the Signal endpoints and fallback files. Guests receive 401.
 
 | Method | Path | Query | Response `data` |
 |---|---|---|---|
@@ -297,5 +297,6 @@ page at a time; the files stay for SEO, the per-symbol history and as the client
 | GET | `/api/hub/list/:board/names` | – | `{board, u, rows: [[sym, name]]}` in board order (watchlist picker) |
 
 Unknown / repeated / out-of-range parameters → 400 (`no-store`); unknown board or symbol, or a board file not written
-yet → 404. 200s carry `ETag` (304 on `If-None-Match`), `Cache-Control: public, max-age=60`, gzip when accepted.
+yet → 404. Signal responses use `Cache-Control: private, no-store`. Successful board responses carry an `ETag`
+and are compressed when the client accepts gzip.
 240 requests/min per IP. Tests: `server/test/hub-lists.test.mjs`.

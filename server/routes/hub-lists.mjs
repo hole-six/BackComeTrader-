@@ -1,4 +1,4 @@
-// Paged board queries for the chart hub (server/lib/hub-lists.mjs). Signal boards require resource entitlement.
+// Paged board queries for the chart hub (server/lib/hub-lists.mjs). Signal boards require sign-in.
 //   GET /api/hub/list/:board            one page of rows + total + facet counts
 //   GET /api/hub/list/:board/item/:sym  the full row of one symbol (the Signal asset page)
 //   GET /api/hub/list/:board/names      [sym, name] for every row (the watchlist picker)
@@ -20,7 +20,7 @@ export function registerHubListRoutes(route, app) {
     const cacheControl = privateBoard ? 'private, no-store' : 'public, max-age=60';
     if (privateBoard) {
       ctx.res.setHeader('Cache-Control', cacheControl);
-      if (!app.botEa.resourceAccess(requireUser(ctx))) return fail(ctx.res, 403, 'resource_locked');
+      requireUser(ctx);
     }
     const g = app.limiter.hit('hublist:' + ctx.ip, PER_MIN, 60_000);
     if (!g.allowed) return fail(ctx.res, 429, 'too_many_requests', null, { retry_after: g.retryAfter }, { 'Retry-After': String(g.retryAfter) });
