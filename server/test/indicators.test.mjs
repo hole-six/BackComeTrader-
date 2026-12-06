@@ -353,9 +353,17 @@ test('MetaTrader / broker links: defaults, admin edit + validation + reset, serv
   assert.equal(pub.body.data.links.mt5.official, 'https://www.metatrader5.com/en/download');
   assert.equal(pub.body.data.links.mt4.windows, 'https://download.mql5.com/cdn/web/metaquotes.software.corp/mt4/mt4setup.exe');
   assert.deepEqual(Object.keys(pub.body.data.links.brokers), ['exness', 'xm', 'vantage']);
+  assert.equal(pub.body.data.links.mt4.video, 'https://www.youtube.com/watch?v=uQlZrspgfRM', 'owner install video MT4');
+  assert.equal(pub.body.data.links.mt5.video, 'https://www.youtube.com/watch?v=R6Z-0lZDpao', 'owner install video MT5');
+  assert.equal(pub.body.data.links.mt5.custom, '', 'no extra installer by default');
   assert.equal((await member.req('PUT', `${ADMIN}/links`, { json: { mt5: { web: 'https://x.example/' } } })).status, 403);
   assert.equal((await admin.req('PUT', `${ADMIN}/links`, { json: { mt5: { web: 'javascript:alert(1)' } } })).status, 422);
   assert.equal((await admin.req('PUT', `${ADMIN}/links`, { json: { support: { zalo: 'call me' } } })).status, 422);
+  assert.equal((await admin.req('PUT', `${ADMIN}/links`, { json: { mt4: { video: 'https://evil.example/watch?v=uQlZrspgfRM' } } })).status, 422);
+  const vid = await admin.req('PUT', `${ADMIN}/links`, { json: { mt4: { video: 'https://youtu.be/abcdefghijk?list=PL1&index=2', custom: 'https://files.example/mt4setup.zip', custom_label: 'Bản cài từ sàn' } } });
+  assert.equal(vid.status, 200, vid.text);
+  assert.equal(vid.body.data.links.mt4.custom_label, 'Bản cài từ sàn');
+  assert.equal(vid.body.data.links.mt4.custom, 'https://files.example/mt4setup.zip');
   const put = await admin.req('PUT', `${ADMIN}/links`, { json: { mt5: { web: 'https://web.metatrader.app/terminal?x=1' }, brokers: { xm: { mt4: 'https://www.xm.com/vn/mt4' } } } });
   assert.equal(put.status, 200, put.text);
   const seen = (await member.get(USER)).body.data.links;

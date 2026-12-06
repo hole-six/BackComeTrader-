@@ -503,7 +503,7 @@ export async function indicatorEdit(ctx) {
       <label class="ad-field ad-ind-check"><input type="checkbox" name="featured"${it.featured ? ' checked' : ''}> <span>${L('Nổi bật (hiện lớn đầu trang)', 'Featured (large, at the top)')}</span></label>
     </div>
     <h2 class="ad-card-t">${L('Theo nền tảng: MT5 và MT4', 'Per platform: MT5 and MT4')}</h2>
-    <p class="ad-xs ad-muted">${L('Trang Chỉ báo MT5 dùng video và lưu ý của khối MT5, trang MT4 dùng khối MT4. File của từng nền tảng: khung “File & phiên bản” bên cạnh.', 'The MT5 page uses the MT5 block, the MT4 page the MT4 block. Files per platform: the “Files & versions” panel.')}</p>
+    <p class="ad-xs ad-muted">${L('Trang “Tải Metatrader 5” dùng video và lưu ý của khối MT5, trang “Tải Metatrader 4” dùng khối MT4. File của từng nền tảng: khung “File & phiên bản” bên cạnh.', 'The “Download MetaTrader 5” page uses the MT5 block, the MT4 one the MT4 block. Files per platform: the “Files & versions” panel.')}</p>
     <div class="ad-ind-blocks">${['MT5', 'MT4'].map((pf) => { const v = it.variants?.[pf] || {}; const k = pf.toLowerCase(); return `<fieldset class="ad-ind-block" data-vblock="${pf}"><legend><span class="ad-ind-pf">${pf}</span>${pf === 'MT5' ? 'MetaTrader 5' : 'MetaTrader 4'}</legend>${field(L(`Link YouTube hướng dẫn ${pf}`, `${pf} YouTube guide`), `<input class="ad-input" name="vyt_${k}" value="${v.youtube_id ? 'https://youtu.be/' + esc(v.youtube_id) : ''}" placeholder="https://youtu.be/…">`)}<div data-vyt></div>${field(L(`Lưu ý riêng cho ${pf} (VI, không bắt buộc)`, `${pf} notes (VI, optional)`), `<textarea class="ad-textarea" name="vnotes_${k}" rows="2" maxlength="4000">${esc(v.notes || '')}</textarea>`)}${field(L(`Lưu ý riêng cho ${pf} (EN)`, `${pf} notes (EN)`), `<textarea class="ad-textarea" name="vnotes_en_${k}" rows="2" maxlength="4000">${esc(v.notes_en || '')}</textarea>`)}</fieldset>`; }).join('')}</div>
     <h2 class="ad-card-t">${L('Nội dung trang', 'Page content')}</h2>
     <div class="ad-tabs" role="tablist"><button type="button" class="ad-tab" role="tab" aria-selected="true" data-lt="vi">Tiếng Việt</button><button type="button" class="ad-tab" role="tab" aria-selected="false" data-lt="en">English</button></div>
@@ -596,7 +596,7 @@ export async function indicatorEdit(ctx) {
 // ------------------------------------------------------------------------------------------------ MetaTrader links
 /** "Link tải MetaTrader & sàn": the download buttons and support contacts on the MT4 / MT5 pages (setting indicators.links). */
 async function linksCard(ctx, box) {
-  const DEV = [['official', L('Trang tải chính thức', 'Official download page')], ['windows', 'Windows'], ['mac', 'macOS'], ['android', 'Android (Google Play)'], ['ios', 'iPhone / iPad (App Store)'], ['web', 'Web Terminal']];
+  const DEV = [['official', L('Trang tải chính thức', 'Official download page')], ['windows', 'Windows'], ['mac', 'macOS'], ['android', 'Android (Google Play)'], ['ios', 'iPhone / iPad (App Store)'], ['web', 'Web Terminal'], ['video', L('Video hướng dẫn cài đặt (link YouTube)', 'Install guide video (YouTube link)')], ['custom', L('Bản cài từ sàn (link tải thêm, không bắt buộc)', 'Broker installer (extra download link, optional)')], ['custom_label', L('Tên nút cho bản cài thêm', 'Label of the extra download button')]];
   const BRK = [['exness', 'Exness'], ['xm', 'XM'], ['vantage', 'Vantage']];
   async function paint() {
     const r = await api.get(`${EP}/links`);
@@ -604,7 +604,7 @@ async function linksCard(ctx, box) {
     if (!r.ok || !r.data?.links) { box.innerHTML = errorBox(L('Chưa tải được link MetaTrader.', 'Could not load the MetaTrader links.'), false); return; }
     const k = r.data.links;
     const inp = (name, v) => `<input class="ad-input" name="${name}" value="${esc(v || '')}">`;
-    box.innerHTML = `<details class="ad-ind-more ad-card-b"><summary>${icon('chevronDown')}${L('Link tải MetaTrader 4 / 5, sàn đối tác và kênh hỗ trợ (trang Chỉ báo MT4 / MT5)', 'MetaTrader 4 / 5 downloads, partner brokers and support (MT4 / MT5 indicator pages)')}</summary>
+    box.innerHTML = `<details class="ad-ind-more ad-card-b"><summary>${icon('chevronDown')}${L('Link tải MetaTrader 4 / 5, sàn đối tác và kênh hỗ trợ (trang “Tải Metatrader 4 / 5”)', 'MetaTrader 4 / 5 downloads, install videos, partner brokers and support (the “Download MetaTrader 4 / 5” pages)')}</summary>
       <form class="ad-form" data-links novalidate>
         <p class="ad-xs ad-muted">${L('Link bắt đầu bằng https:// hoặc đường dẫn trong site như /go/exness (tự thêm /vi hoặc /en). Để trống = dùng mặc định.', 'Links start with https:// or a site path such as /go/exness (/vi or /en is added). Empty = default.')}</p>
         <div class="ad-ind-blocks">${['mt5', 'mt4'].map((pf) => `<fieldset class="ad-ind-block"><legend><span class="ad-ind-pf">${pf.toUpperCase()}</span>MetaTrader ${pf.slice(2)}</legend>${DEV.map(([d, label]) => field(label, inp(`${pf}.${d}`, k[pf][d]))).join('')}${BRK.map(([b, name]) => field(L(`${name}: trang ${pf.toUpperCase()} của sàn`, `${name}: broker ${pf.toUpperCase()} page`), inp(`brokers.${b}.${pf}`, k.brokers[b][pf]))).join('')}</fieldset>`).join('')}</div>

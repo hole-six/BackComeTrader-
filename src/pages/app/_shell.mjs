@@ -372,10 +372,10 @@ for (const l of LANGS) Object.assign(EXTRA[l], V2[l]);
 const NAVX = {
   en: { 'app:nav_backcom': 'Backcom', 'app:nav_chart': 'Chart', 'app:nav_signal': 'Signal', 'app:nav_botea': 'Bot EA', 'app:nav_ind': 'Indicators',
     'app:nav_blog': 'Blog', 'app:nav_library': 'Library', 'app:nav_guides': 'Guides', 'app:sec_featured': 'Featured', 'app:nav_loading': 'Loading page…',
-    'app:grp_toggle': 'Show or hide', 'app:nav_ind_mt4': 'MT4 indicators', 'app:nav_ind_mt5': 'MT5 indicators', 'app:nav_ea_free': 'Free EA', 'app:nav_vps': 'VPS rental', 'app:nav_fund': 'Funded trading', 'app:nav_partner_training': 'Partner training' },
+    'app:grp_toggle': 'Show or hide', 'app:nav_ind_mt4': 'Download MT4', 'app:nav_ind_mt5': 'Download MT5', 'app:nav_ea_free': 'Free EA', 'app:nav_vps': 'VPS rental', 'app:nav_fund': 'Funded trading', 'app:nav_partner_training': 'Partner training' },
   vi: { 'app:nav_backcom': 'Backcom', 'app:nav_chart': 'Biểu đồ', 'app:nav_signal': 'Signal', 'app:nav_botea': 'Bot EA', 'app:nav_ind': 'Chỉ báo',
     'app:nav_blog': 'Blog', 'app:nav_library': 'Tài liệu', 'app:nav_guides': 'Hướng dẫn', 'app:sec_featured': 'Nổi bật', 'app:nav_loading': 'Đang tải trang…',
-    'app:grp_toggle': 'Mở hoặc thu gọn', 'app:nav_ind_mt4': 'Chỉ báo MT4', 'app:nav_ind_mt5': 'Chỉ báo MT5', 'app:nav_ea_free': 'Tặng EA', 'app:nav_vps': 'Thuê VPS', 'app:nav_fund': 'Trade quỹ', 'app:nav_partner_training': 'Đào tạo đối tác' },
+    'app:grp_toggle': 'Mở hoặc thu gọn', 'app:nav_ind_mt4': 'Tải Metatrader 4', 'app:nav_ind_mt5': 'Tải Metatrader 5', 'app:nav_ea_free': 'Tặng EA', 'app:nav_vps': 'Thuê VPS', 'app:nav_fund': 'Trade quỹ', 'app:nav_partner_training': 'Đào tạo đối tác' },
 };
 for (const l of LANGS) Object.assign(EXTRA[l], NAVX[l]);
 // App audit 2026-12-03 (docs/research/rea/app/AUDIT-2026-12-03.md): check-in day boundary from the API, admin tasks list,

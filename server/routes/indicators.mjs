@@ -22,7 +22,7 @@ import { tx } from '../lib/db.mjs';
 import { deriveKey, sign, unsign } from '../lib/crypto.mjs';
 import { assertValid, body, idParam, int, iso, json, limit, requireAdmin, requireUser, requireVerified, slugify, str, SLUG_RE, DAY, HOUR, MIN } from '../lib/api.mjs';
 import { INDICATOR_SEEDS, SEED_DIR } from '../lib/indicator-seed.mjs';
-import { LINKS_SETTING, mergeLinks, validateLinks } from '../lib/indicator-links.mjs';
+import { LINKS_SETTING, mergeLinks, validateLinks, youtubeId } from '../lib/indicator-links.mjs';
 
 export const MAX_FILE_BYTES = 20 * 1024 * 1024;
 export const FILE_EXTS = ['ex5', 'ex4', 'mq5', 'zip'];
@@ -38,27 +38,10 @@ const NEW_MS = 30 * DAY;
 const READ = 'posts.write';
 const WRITE = 'posts.publish';
 const VERSION_RE = /^[0-9A-Za-z][0-9A-Za-z._-]{0,19}$/;
-const YT_ID = /^[A-Za-z0-9_-]{11}$/;
 const MIME = { ex5: 'application/octet-stream', ex4: 'application/octet-stream', mq5: 'text/plain', zip: 'application/zip' };
 
-/** YouTube URL (watch, youtu.be, embed, shorts, live, nocookie) or a bare 11-character id -> id, '' for empty, null if invalid. */
-export function youtubeId(v) {
-  const s = str(v);
-  if (!s) return '';
-  if (YT_ID.test(s)) return s;
-  let u;
-  try { u = new URL(s); } catch { return null; }
-  if (u.protocol !== 'https:' && u.protocol !== 'http:') return null;
-  const host = u.hostname.replace(/^(www|m|music)\./, '');
-  let id = null;
-  if (host === 'youtu.be') id = u.pathname.split('/')[1];
-  else if (host === 'youtube.com' || host === 'youtube-nocookie.com') {
-    id = u.searchParams.get('v');
-    const m = /^\/(?:embed|shorts|live|v)\/([^/?#]+)/.exec(u.pathname);
-    if (!id && m) id = m[1];
-  }
-  return id && YT_ID.test(id) ? id : null;
-}
+// youtubeId() lives in lib/indicator-links.mjs (shared with the MetaTrader link settings)
+export { youtubeId };
 
 /** Next version after `v`: the last number goes up by one, keeping its width ("3.42" -> "3.43", "1.9" -> "1.10"). */
 export function bumpVersion(v) {

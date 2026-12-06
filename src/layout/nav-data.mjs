@@ -1507,7 +1507,7 @@ export const FEATURED = {
     { key: 'botea', title: 'Bot EA', desc: 'Bot giao dịch tự động', href: '/vi/app/bot-ea', children: [
       { title: 'Tặng EA', href: '/vi/app/bot-ea' }, { title: 'Thuê VPS', href: '/vi/app/vps' }, { title: 'Trade quỹ', href: '/vi/app/trade-quy' }] },
     { key: 'indicators', title: 'Chỉ báo', desc: 'Thư viện chỉ báo MT4, MT5 miễn phí', href: '/vi/chi-bao', children: [
-      { title: 'Chỉ báo MT4', href: '/vi/app/chi-bao/mt4' }, { title: 'Chỉ báo MT5', href: '/vi/app/chi-bao/mt5' }] },
+      { title: 'Tải Metatrader 4', href: '/vi/app/chi-bao/mt4' }, { title: 'Tải Metatrader 5', href: '/vi/app/chi-bao/mt5' }] },
   ],
   en: [
     { key: 'backcom', title: 'Backcom', desc: 'Broker rebates: Exness, XM, Vantage', href: '/app/rebates/forex' },
@@ -1516,7 +1516,7 @@ export const FEATURED = {
     { key: 'botea', title: 'Bot EA', desc: 'Automated trading bots', href: '/app/bot-ea', children: [
       { title: 'Free EA', href: '/app/bot-ea' }, { title: 'VPS rental', href: '/app/vps' }, { title: 'Funded trading', href: '/app/trade-quy' }] },
     { key: 'indicators', title: 'Indicators', desc: 'Free MT4 & MT5 indicator library', href: '/en/indicators', children: [
-      { title: 'MT4 indicators', href: '/app/chi-bao/mt4' }, { title: 'MT5 indicators', href: '/app/chi-bao/mt5' }] },
+      { title: 'Download MetaTrader 4', href: '/app/chi-bao/mt4' }, { title: 'Download MetaTrader 5', href: '/app/chi-bao/mt5' }] },
   ],
   icon: FEAT_ICON,
 };

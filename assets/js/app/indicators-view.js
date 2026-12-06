@@ -27,9 +27,9 @@ export const STR = {
     guide: 'Hướng dẫn sử dụng', faq: 'Câu hỏi thường gặp', changelog: 'Lịch sử phiên bản', current: 'Hiện tại', risk: 'Cảnh báo rủi ro',
     step: 'Bước', openChart: 'Mở chỉ báo trên biểu đồ', openChartHint: 'Cần chỉ báo cơ bản (MA, RSI, MACD…)? Dùng ngay trên biểu đồ của BackComTrader.',
     files: 'file', sha_check: 'Đối chiếu mã này với file bạn tải về để chắc chắn file nguyên vẹn.',
-    tabAll: 'Tất cả', tabMt5: 'Chỉ báo MT5', tabMt4: 'Chỉ báo MT4', h1Mt5: 'Chỉ báo MT5', h1Mt4: 'Chỉ báo MT4',
-    leadMt5: 'Chỉ báo cho MetaTrader 5 (file .ex5): tải miễn phí, xem video hướng dẫn và cài đặt trong 2 phút.',
-    leadMt4: 'Chỉ báo cho MetaTrader 4 (file .ex4): tải miễn phí, xem video hướng dẫn và cài đặt trong 2 phút.',
+    tabAll: 'Tất cả', tabMt5: 'Tải MetaTrader 5', tabMt4: 'Tải MetaTrader 4', h1Mt5: 'Tải MetaTrader 5', h1Mt4: 'Tải MetaTrader 4', h1bPlat: 'và chỉ báo miễn phí',
+    leadMt5: 'Tải MetaTrader 5 chính thức, xem video cài đặt và làm theo hướng dẫn từng bước, rồi lấy chỉ báo MT5 miễn phí bên dưới.',
+    leadMt4: 'Tải MetaTrader 4 chính thức, xem video cài đặt và làm theo hướng dẫn từng bước, rồi lấy chỉ báo MT4 miễn phí bên dưới.',
     emptyMt4: 'Chỉ báo MT4 đang được cập nhật', emptyMt4D: 'Đội ngũ đang chuẩn bị các bản MT4. Trong lúc chờ, bạn có thể dùng ngay các chỉ báo MT5.',
     emptyMt5: 'Chỉ báo MT5 đang được cập nhật', emptyMt5D: 'Quay lại sớm nhé, các chỉ báo mới đang được chuẩn bị.', seeMt5: 'Xem chỉ báo MT5', seeAll: 'Xem tất cả chỉ báo',
     fileFor: 'File {pf}', notesFor: 'Lưu ý cho {pf}', videoFor: 'Video {pf}',
@@ -52,9 +52,9 @@ export const STR = {
     guide: 'How to use it', faq: 'Frequently asked questions', changelog: 'Version history', current: 'Current', risk: 'Risk warning',
     step: 'Step', openChart: 'Open indicators on the chart', openChartHint: 'Need the basics (MA, RSI, MACD…)? Use them right on the BackComTrader chart.',
     files: 'file', sha_check: 'Compare this code with the file you downloaded to be sure it is intact.',
-    tabAll: 'All', tabMt5: 'MT5 indicators', tabMt4: 'MT4 indicators', h1Mt5: 'MT5 indicators', h1Mt4: 'MT4 indicators',
-    leadMt5: 'Indicators for MetaTrader 5 (.ex5 files): download free, watch the video guide and install in two minutes.',
-    leadMt4: 'Indicators for MetaTrader 4 (.ex4 files): download free, watch the video guide and install in two minutes.',
+    tabAll: 'All', tabMt5: 'Download MetaTrader 5', tabMt4: 'Download MetaTrader 4', h1Mt5: 'Download MetaTrader 5', h1Mt4: 'Download MetaTrader 4', h1bPlat: 'and free indicators',
+    leadMt5: 'Get the official MetaTrader 5, watch the install video and follow the step-by-step guide, then pick up the free MT5 indicators below.',
+    leadMt4: 'Get the official MetaTrader 4, watch the install video and follow the step-by-step guide, then pick up the free MT4 indicators below.',
     emptyMt4: 'MT4 indicators are on the way', emptyMt4D: 'The team is preparing MT4 builds. Meanwhile, the MT5 indicators are ready to use.',
     emptyMt5: 'MT5 indicators are on the way', emptyMt5D: 'Check back soon: new indicators are being prepared.', seeMt5: 'See MT5 indicators', seeAll: 'See all indicators',
     fileFor: '{pf} file', notesFor: 'Notes for {pf}', videoFor: '{pf} video',
@@ -112,6 +112,7 @@ export function contentOf(item, lang) {
   return { summary: pick('summary'), features: pick('features'), about: pick('about'), steps: pick('steps'), guide: pick('guide'), faq: pick('faq'), disclaimer: pick('disclaimer') };
 }
 export const ytThumb = (id) => `https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg`;
+export const ytThumbHd = (id) => `https://i.ytimg.com/vi/${encodeURIComponent(id)}/maxresdefault.jpg`;
 export const ytEmbed = (id) => `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
 const fileExt = (f, pf) => (f && f.ext ? '.' + f.ext : pf === 'MT4' ? '.ex4' : '.ex5');
 /** Platforms an item is offered for (from its files, else the declared platform). */
@@ -138,17 +139,21 @@ export function videoOf(item, pf) {
 export const filesFor = (item, pf) => filesOf(item).filter(([p]) => !pf || p === pf);
 
 export function videoHtml(item, lang, { size = '', pf = '' } = {}) {
-  const s = S(lang);
   const yt = videoOf(item, pf);
   if (!yt) {
     return `<div class="ib-video ib-video--none${size ? ' ib-video--' + size : ''}" aria-hidden="true">${posterArt(item)}</div>`;
   }
-  return `<div class="ib-video${size ? ' ib-video--' + size : ''}" data-ib-video="${esc(yt)}" data-ib-title="${esc(item.name)}">
-  <button type="button" class="ib-video-btn" aria-label="${esc(s.play)}: ${esc(item.name)}">
-    <img src="${ytThumb(yt)}" alt="" loading="lazy" decoding="async" width="480" height="360">
+  return videoFacade(yt, item.name, lang, size);
+}
+/** Click-to-play poster (the youtube-nocookie iframe is created on click only, assets/js/app/indicators-ui.js). */
+export function videoFacade(id, title, lang, size = '', cap = '') {
+  const s = S(lang);
+  return `<div class="ib-video${size ? ' ib-video--' + size : ''}" data-ib-video="${esc(id)}" data-ib-title="${esc(title)}">
+  <button type="button" class="ib-video-btn" aria-label="${esc(s.play)}: ${esc(title)}">
+    <img src="${size === 'kit' || size === 'lg' ? ytThumbHd(id) : ytThumb(id)}" onerror="this.onerror=null;this.src='${ytThumb(id)}'" alt="" loading="${size === 'kit' ? 'eager' : 'lazy'}" decoding="async" width="${size === 'kit' || size === 'lg' ? 1280 : 480}" height="${size === 'kit' || size === 'lg' ? 720 : 360}">
     <span class="ib-video-shade"></span>
     <span class="ib-play">${icon('play')}</span>
-    <span class="ib-video-cap">${icon('spark')}${esc(s.watch)}</span>
+    <span class="ib-video-cap${cap ? ' is-title' : ''}">${icon('spark')}${esc(cap || s.watch)}</span>
   </button>
 </div>`;
 }
@@ -216,7 +221,7 @@ export function heroHtml(items, ctx) {
   <span class="ib-hero-glow" aria-hidden="true"></span>
   <div class="ib-hero-in">
     <p class="ib-eyebrow">${icon('wave')}${esc(s.eyebrow)}</p>
-    <h1 id="ib-h1" class="ib-h1">${esc(ctx.platform === 'MT4' ? s.h1Mt4 : ctx.platform === 'MT5' ? s.h1Mt5 : s.h1a)} <span class="ib-gold">${esc(s.h1b)}</span></h1>
+    <h1 id="ib-h1" class="ib-h1">${esc(ctx.platform === 'MT4' ? s.h1Mt4 : ctx.platform === 'MT5' ? s.h1Mt5 : s.h1a)} <span class="ib-gold">${esc(ctx.platform ? s.h1bPlat : s.h1b)}</span></h1>
     <p class="ib-lead">${esc(ctx.platform === 'MT4' ? s.leadMt4 : ctx.platform === 'MT5' ? s.leadMt5 : s.lead)}</p>
     <ul class="ib-stats">
       <li><b data-ib-stat="items">${fmtNum(items.length, ctx.lang)}</b><span>${esc(s.statItems)}</span></li>
@@ -281,9 +286,9 @@ function tabsHtml(all, ctx) {
   if (!ctx.hrefs) return '';
   const cur = ctx.platform || '';
   const n = (pf) => all.filter((i) => !pf || platformsOf(i).includes(pf)).length;
-  // "Chỉ báo MT5" on wide screens, "MT5" on phones (the prefix is .ib-tab-x, hidden under 520 px)
-  const lab = (label, pf) => (pf && label.includes(pf) ? `<span class="ib-tab-x">${esc(label.replace(pf, '').trim())} </span>${pf}` : esc(label));
-  const tab = (pf, label, href) => `<a class="ib-tab${cur === pf ? ' is-on' : ''}" href="${href}"${cur === pf ? ' aria-current="page"' : ''}>${lab(label, pf)}<span>${n(pf)}</span></a>`;
+  // "Tải MetaTrader 5" on wide screens, "MT5" on phones (.ib-tab-l / .ib-tab-m, swapped under 520 px)
+  const lab = (label, pf) => (pf ? `<span class="ib-tab-l">${esc(label)}</span><span class="ib-tab-m">${pf}</span>` : esc(label));
+  const tab = (pf, label, href) => `<a class="ib-tab${cur === pf ? ' is-on' : ''}" href="${href}"${cur === pf ? ' aria-current="page"' : ''}>${lab(label, pf)}<span class="ib-tab-n">${n(pf)}</span></a>`;
   return `<nav class="ib-tabs" aria-label="MetaTrader">${tab('', s.tabAll, ctx.hrefs.all)}${tab('MT5', s.tabMt5, ctx.hrefs.mt5)}${tab('MT4', s.tabMt4, ctx.hrefs.mt4)}</nav>`;
 }
 /** Empty platform page (MT4 until the first .ex4 is uploaded). */

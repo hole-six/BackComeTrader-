@@ -12,8 +12,8 @@ const URLS = { vi: '/vi/chi-bao', en: '/en/indicators' };
 // "Bắt đầu từ A–Z" guide on top.
 const PAGES = [
   { pf: '', path: '' },
-  { pf: 'MT5', path: '/mt5', seo: { vi: { title: 'Chỉ báo MT5 miễn phí + tải MetaTrader 5, hướng dẫn A–Z', desc: 'Tải MetaTrader 5 chính thức cho Windows, Mac, điện thoại và chỉ báo MT5 miễn phí cho vàng XAUUSD. Hướng dẫn A–Z: mở tài khoản, đăng nhập, cài chỉ báo.' }, en: { title: 'Free MT5 indicators + MetaTrader 5 download, A–Z guide', desc: 'Official MetaTrader 5 downloads for Windows, Mac and phones plus free MT5 indicators for gold (XAUUSD). A–Z guide: open an account, log in, install.' } } },
-  { pf: 'MT4', path: '/mt4', seo: { vi: { title: 'Chỉ báo MT4 miễn phí + tải MetaTrader 4, hướng dẫn A–Z', desc: 'Tải MetaTrader 4 chính thức cho Windows, Mac, điện thoại và chỉ báo MT4 miễn phí. Hướng dẫn A–Z: mở tài khoản, đăng nhập, cài chỉ báo vào MT4.' }, en: { title: 'Free MT4 indicators + MetaTrader 4 download, A–Z guide', desc: 'Official MetaTrader 4 downloads for Windows, Mac and phones plus free MT4 indicators. A–Z guide: open an account, log in, install indicators in MT4.' } } },
+  { pf: 'MT5', path: '/mt5', seo: { vi: { title: 'Tải MetaTrader 5 + chỉ báo MT5 miễn phí, hướng dẫn A–Z', desc: 'Tải MetaTrader 5 chính thức cho Windows, Mac, điện thoại và chỉ báo MT5 miễn phí cho vàng XAUUSD. Hướng dẫn A–Z: mở tài khoản, đăng nhập, cài chỉ báo.' }, en: { title: 'Download MetaTrader 5 + free MT5 indicators, A–Z guide', desc: 'Official MetaTrader 5 downloads for Windows, Mac and phones plus free MT5 indicators for gold (XAUUSD). A–Z guide: open an account, log in, install.' } } },
+  { pf: 'MT4', path: '/mt4', seo: { vi: { title: 'Tải MetaTrader 4 + chỉ báo MT4 miễn phí, hướng dẫn A–Z', desc: 'Tải MetaTrader 4 chính thức cho Windows, Mac, điện thoại và chỉ báo MT4 miễn phí. Hướng dẫn A–Z: mở tài khoản, đăng nhập, cài chỉ báo vào MT4.' }, en: { title: 'Download MetaTrader 4 + free MT4 indicators, A–Z guide', desc: 'Official MetaTrader 4 downloads for Windows, Mac and phones plus free MT4 indicators. A–Z guide: open an account, log in, install indicators in MT4.' } } },
 ];
 const SEO = {
   vi: { title: 'Chỉ báo MT5 miễn phí: vùng cung cầu, xu hướng vàng XAUUSD', desc: 'Chỉ báo MT5 miễn phí cho thành viên: vùng cung cầu đa khung, xu hướng, kháng cự, hỗ trợ vàng XAUUSD. Có video và hướng dẫn cài đặt từng bước.' },
@@ -59,7 +59,7 @@ export default async function (ctx) {
     const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'BackComTrader', item: `https://backcomtrader.vn/${lang}` },
       { '@type': 'ListItem', position: 2, name: lang === 'vi' ? 'Chỉ báo' : 'Indicators', item: `https://backcomtrader.vn${URLS[lang]}` },
-      ...(pg.pf ? [{ '@type': 'ListItem', position: 3, name: `${lang === 'vi' ? 'Chỉ báo' : 'Indicators'} ${pg.pf}`, item: `https://backcomtrader.vn${url}` }] : []),
+      ...(pg.pf ? [{ '@type': 'ListItem', position: 3, name: lang === 'vi' ? `Tải Metatrader ${pg.pf.slice(2)}` : `Download MetaTrader ${pg.pf.slice(2)}`, item: `https://backcomtrader.vn${url}` }] : []),
     ] };
     const safe = (v) => JSON.stringify(v).replace(/</g, '\u003c');
     const json = (id, v) => `<script type="application/json" id="${id}">${safe(v)}</script>`;

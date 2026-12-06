@@ -6,7 +6,7 @@
  * A link starting with "/" is a path on our site: the language prefix is added here.
  */
 import { escHtml as esc } from './indicator-md.js';
-import { icon } from './indicators-view.js';
+import { icon, videoFacade } from './indicators-view.js';
 
 const D = {
   win: '<path d="M3.5 5.6 10.5 4.6v7H3.5zM11.8 4.4 20.5 3v8.6h-8.7zM3.5 12.8h7v7l-7-1zM11.8 12.8h8.7V21l-8.7-1.3z" fill="currentColor" stroke="none"/>',
@@ -35,7 +35,8 @@ const T = {
     q1: 'Không thấy chỉ báo trong Navigator', a1: 'Kiểm tra file nằm đúng thư mục {q} → Indicators của đúng bản MT{n} đang mở (mỗi bản MT có thư mục dữ liệu riêng). Bấm Refresh hoặc tắt và mở lại MT{n}.',
     q2: 'Máy Mac hoặc điện thoại không chạy được file .ex{n}', a2: 'Ứng dụng MT{n} trên điện thoại không hỗ trợ chỉ báo tự cài. Trên Mac, dùng bản MetaQuotes cho macOS; nếu vẫn lỗi, dùng máy Windows hoặc thuê VPS Windows để chạy 24/7.', a2b: 'Thuê VPS Windows',
     q3: 'Trình duyệt hoặc antivirus chặn file', a3: 'File .ex{n} là chỉ báo đã biên dịch, không phải chương trình. Chọn “Giữ lại / Keep”, hoặc thêm thư mục {q} vào danh sách ngoại lệ. Đối chiếu mã SHA-256 trên trang chỉ báo để chắc chắn đúng file.',
-    q4: 'Nhầm MT4 với MT5', a4: 'File .ex4 chỉ chạy trên MT4, .ex5 chỉ chạy trên MT5. Kiểm tra tên phần mềm ở thanh tiêu đề (MetaTrader 4 hay 5) và tải đúng bản chỉ báo.', a4b: 'Mở trang Chỉ báo MT{o}',
+    q4: 'Nhầm MT4 với MT5', a4: 'File .ex4 chỉ chạy trên MT4, .ex5 chỉ chạy trên MT5. Kiểm tra tên phần mềm ở thanh tiêu đề (MetaTrader 4 hay 5) và tải đúng bản chỉ báo.', a4b: 'Mở trang Tải MetaTrader {o}',
+    vidTitle: 'Video hướng dẫn cài đặt MetaTrader {n}', vidBy: 'Video của Nam Anh Investor: xem một lần là làm theo được.', customDefault: 'Bản cài từ sàn',
     q5: 'Không đăng nhập được MT{n}', a5: 'Thường do sai server hoặc dùng mật khẩu nhà đầu tư. Kiểm tra lại server trong email của sàn và dùng mật khẩu giao dịch (master password).',
     tg: 'Telegram', zalo: 'Zalo', mail: 'Email', step: 'Bước',
   },
@@ -54,7 +55,8 @@ const T = {
     q1: 'The indicator is not in the Navigator', a1: 'Check that the file is in {q} → Indicators of the MT{n} you have open (each MT installation has its own data folder). Press Refresh or restart MT{n}.',
     q2: 'My Mac or phone cannot run the .ex{n} file', a2: 'The MT{n} phone apps do not support custom indicators. On a Mac use MetaQuotes’ macOS build; if it still fails, use a Windows PC or rent a Windows VPS that runs 24/7.', a2b: 'Rent a Windows VPS',
     q3: 'The browser or antivirus blocked the file', a3: 'An .ex{n} file is a compiled indicator, not a program. Choose “Keep”, or add the {q} folder to the exceptions. Compare the SHA-256 on the indicator page to be sure it is the right file.',
-    q4: 'MT4 and MT5 mixed up', a4: '.ex4 files only run in MT4 and .ex5 files only in MT5. Check the title bar (MetaTrader 4 or 5) and download the matching indicator.', a4b: 'Open the MT{o} indicators',
+    q4: 'MT4 and MT5 mixed up', a4: '.ex4 files only run in MT4 and .ex5 files only in MT5. Check the title bar (MetaTrader 4 or 5) and download the matching indicator.', a4b: 'Open Download MetaTrader {o}',
+    vidTitle: 'MetaTrader {n} install guide video', vidBy: 'By Nam Anh Investor: watch once and follow along.', customDefault: 'Broker installer',
     q5: 'I cannot log in to MT{n}', a5: 'Usually the wrong server or the investor (read-only) password. Check the server in the broker’s e-mail and use the trading (master) password.',
     tg: 'Telegram', zalo: 'Zalo', mail: 'E-mail', step: 'Step',
   },
@@ -73,6 +75,7 @@ export function kitHtml(pf, ctx) {
   const href = (u) => (u && u.startsWith('/') ? `/${L}${u}` : u || '#');
   const ext = (u) => (u && !u.startsWith('/') ? ' target="_blank" rel="noopener nofollow"' : '');
   const dev = (k, label, desc, primary = false) => (pl[k] ? `<a class="ib-dev${primary ? ' is-primary' : ''}" href="${esc(href(pl[k]))}"${ext(pl[k])} data-track="cta_click" data-track-id="mt${n}_${k}">${ic(k === 'windows' ? 'win' : k)}<span><b>${esc(label)}</b><small>${esc(desc)}</small></span></a>` : '');
+  const vid = (/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{11})/.exec(pl.video || '') || [])[1] || (/^[A-Za-z0-9_-]{11}$/.test(pl.video || '') ? pl.video : '');
   const go = (b) => `/${L}/go/${b}`;
   const appBase = ctx.appBase || (L === 'vi' ? '/vi/app' : '/app');
   const sp = links.support || {};
@@ -82,8 +85,13 @@ export function kitHtml(pf, ctx) {
   const platPage = ctx.mode === 'public' ? `/${L}/${L === 'vi' ? 'chi-bao' : 'indicators'}/mt${o}` : `${appBase}/chi-bao/mt${o}`;
   return `<section class="ib-kit keep-dark" aria-labelledby="ib-kit-h">
   <div class="ib-kit-head"><span class="ib-kit-logo" aria-hidden="true">MT${n}</span><div><h2 class="ib-h2" id="ib-kit-h">${esc(s.dlTitle)}</h2><p class="ib-sub">${esc(s.dlSub)}</p></div></div>
-  <div class="ib-devs">${dev('windows', s.win, s.winD, true)}${dev('mac', s.mac, s.macD)}${dev('android', s.android, s.androidD)}${dev('ios', s.ios, s.iosD)}${dev('web', s.web, s.webD)}</div>
+  <div class="ib-kit-grid">
+  <div class="ib-kit-dl"><div class="ib-devs">${dev('windows', s.win, s.winD, true)}${dev('mac', s.mac, s.macD)}${dev('android', s.android, s.androidD)}${dev('ios', s.ios, s.iosD)}${dev('web', s.web, s.webD)}</div>
+  ${pl.custom ? `<a class="ib-kit-custom" href="${esc(href(pl.custom))}"${ext(pl.custom)}>${icon('download')}<span>${esc(pl.custom_label || s.customDefault)}</span></a>` : ''}
   ${pl.official ? `<a class="ib-kit-official" href="${esc(href(pl.official))}"${ext(pl.official)}>${icon('shield')}${esc(s.official)} ↗</a>` : ''}
+  </div>
+  ${vid ? `<div class="ib-kit-vid"><p class="ib-kit-vt">${icon('play')}${esc(s.vidTitle)}</p>${videoFacade(vid, s.vidTitle, L, 'kit', s.vidTitle)}<p class="ib-kit-vh">${esc(s.vidBy)}</p></div>` : ''}
+  </div>
   <p class="ib-kit-note">${icon('alert')}<span>${esc(s.note)}</span></p>
   <div class="ib-kit-brokers"><p class="ib-kit-bt">${esc(s.fromBroker)}</p><div class="ib-kit-bl">${BROKERS.map(([b, name]) => { const u = links.brokers?.[b]?.[`mt${n}`]; return u ? `<a class="ib-broker" href="${esc(href(u))}"${ext(u)} data-track="cta_click" data-track-id="mt${n}_broker_${b}"><img src="/assets/img/brand/brokers/${b}.webp" alt="" width="22" height="22" loading="lazy" decoding="async"><span>${esc(name)}</span></a>` : ''; }).join('')}</div><p class="ib-kit-bh">${esc(s.brokerHint)}</p></div>
 </section>

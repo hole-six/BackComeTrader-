@@ -8,8 +8,8 @@ import { appPage, both } from './_shell.mjs';
 
 const PAGES = [
   { path: '/chi-bao', platform: '', title: { vi: 'Thư viện chỉ báo', en: 'Indicator library' } },
-  { path: '/chi-bao/mt5', platform: 'MT5', title: { vi: 'Chỉ báo MT5 miễn phí', en: 'Free MT5 indicators' } },
-  { path: '/chi-bao/mt4', platform: 'MT4', title: { vi: 'Chỉ báo MT4 miễn phí', en: 'Free MT4 indicators' } },
+  { path: '/chi-bao/mt5', platform: 'MT5', title: { vi: 'Tải Metatrader 5 + chỉ báo MT5', en: 'Download MetaTrader 5 + MT5 indicators' } },
+  { path: '/chi-bao/mt4', platform: 'MT4', title: { vi: 'Tải Metatrader 4 + chỉ báo MT4', en: 'Download MetaTrader 4 + MT4 indicators' } },
 ];
 
 const body = (lang, platform) => `<div class="ib ib-app" data-ib-root data-ib-platform="${platform}" aria-busy="true">
