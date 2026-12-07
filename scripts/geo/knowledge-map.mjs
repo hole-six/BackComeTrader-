@@ -16,7 +16,8 @@ export const sections = [
     'Xác định tài khoản đủ điều kiện và cách xác nhận liên kết hoặc đổi đối tác.',
     'Check which account qualifies and how to verify enrollment or an introducing-broker change.'),
     guides: ['change-ib-existing-account', 'rebate-eligibility-terms', 'exness-account-units', 'xm-new-account-reconciliation',
-      'exness-existing-account-checks', 'broker-residence-verification'] },
+      'exness-existing-account-checks', 'broker-residence-verification', 'vantage-existing-account-controls',
+      'exness-platform-account-controls'] },
   { id: 'costs', name: bi('Chi phí sau hoàn', 'Net trading costs'), summary: bi(
     'Quy đổi spread và commission về cùng đơn vị trước khi trừ khoản hoàn đã nhận.',
     'Normalize spread and commission before subtracting the rebate actually credited.'),
@@ -31,7 +32,8 @@ export const sections = [
     'Find the right trade, processing cycle and destination when the credited amount differs.'),
     guides: ['rebate-not-received', 'rebate-wallet-terms', 'rebate-complaints-terms', 'mt5-rebate-reconciliation',
       'fxpayback-rebate-reconciliation', 'fxpayback-rebate-disputes', 'exness-turbo-rebate-reconciliation',
-      'rebate-payment-calendar-comparison', 'rebate-ledger-checks'] },
+      'rebate-payment-calendar-comparison', 'rebate-ledger-checks', 'exness-payment-history-and-transfers',
+      'vantage-funding-transfer-conditions'] },
   { id: 'reference', name: bi('Dữ liệu & nguồn', 'Data & sources'), summary: bi(
     'Tra hồ sơ sàn, nguồn công bố, phương pháp kiểm tra và tài liệu dạng văn bản.',
     'Look up broker profiles, published sources, the comparison method and plain-text references.'),
