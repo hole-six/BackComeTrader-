@@ -36,7 +36,8 @@ export const sections = [
     'Look up broker profiles, published sources, the comparison method and plain-text references.'),
     guides: ['methodology', 'mt5-contract-specifications',
       'exness-published-rate-reference', 'xm-published-rate-reference', 'vantage-published-rate-reference',
-      'exness-ib-reward-qualification', 'backcomhub-exness-quoted-rebates', 'mt5-account-glossary'] },
+      'exness-ib-reward-qualification', 'backcomhub-exness-quoted-rebates', 'mt5-account-glossary',
+      'rebate-evidence-worked-cases'] },
 ];
 
 export const featured = ['rebate-basics', 'forex-rebate-providers', 'change-ib-existing-account',
