@@ -1395,7 +1395,7 @@ ${manage ? '<div class="sig-pk-list"></div>' : ''}<div class="sig-pk-cands"></di
       crosshair: { mode: LWC.CrosshairMode.Normal }, rightPriceScale: { scaleMargins: { top: 0.05, bottom: volumeShown ? 0.25 : 0.08 } },
       timeScale: { timeVisible: VIEW_INTERVALS[chartInterval][0] < 86400, secondsVisible: false, rightOffset: 6, tickMarkFormatter: (t, type) => { const d = localDate(t); return type <= 2 ? `${P(d.getDate())}/${P(d.getMonth() + 1)}` : `${P(d.getHours())}:${P(d.getMinutes())}`; } },
       localization: { timeFormatter: (t) => { const d = localDate(t); return `${P(d.getDate())}/${P(d.getMonth() + 1)} ${P(d.getHours())}:${P(d.getMinutes())}`; }, priceFormatter: (p) => C.fmtNum(p, p >= 1000 ? 2 : p >= 1 ? 3 : 6) },
-      handleScroll: { vertTouchDrag: false }, handleScale: { axisPressedMouseMove: { price: !ctx.isMobile(), time: true } },
+      handleScroll: { vertTouchDrag: window.innerWidth >= 700 }, handleScale: { axisPressedMouseMove: { price: window.innerWidth >= 700, time: true } },
     });
     series = chart.addSeries(LWC.CandlestickSeries, { borderVisible: false, priceLineVisible: true, lastValueVisible: true });
     vol = chart.addSeries(LWC.HistogramSeries, { priceScaleId: 'vol', priceFormat: { type: 'volume' }, lastValueVisible: false, priceLineVisible: false, visible: volumeShown });

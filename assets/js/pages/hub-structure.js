@@ -533,7 +533,7 @@
       autoSize: true, layout: { attributionLogo: true, fontFamily: 'Inter, "Be Vietnam Pro", system-ui, sans-serif', fontSize: 11, panes: { separatorColor: cssv('--color-hairline') } },
       crosshair: { mode: LWC.CrosshairMode.Normal }, timeScale: { timeVisible: true, secondsVisible: false, rightOffset: 8, tickMarkFormatter: (t, type) => { const d = new Date(t * 1000); return type <= 2 ? `${P(d.getDate())}/${P(d.getMonth() + 1)}` : `${P(d.getHours())}:${P(d.getMinutes())}`; } },
       localization: { timeFormatter: (t) => { const d = new Date(t * 1000); return `${P(d.getDate())}/${P(d.getMonth() + 1)} ${P(d.getHours())}:${P(d.getMinutes())}`; } },
-      handleScroll: { vertTouchDrag: false }, handleScale: { axisPressedMouseMove: { price: !ctx.isMobile(), time: true } },
+      handleScroll: { vertTouchDrag: window.innerWidth >= 700 }, handleScale: { axisPressedMouseMove: { price: window.innerWidth >= 700, time: true } },
     });
     R.chart = ch;
     R.candle = ch.addSeries(LWC.CandlestickSeries, { borderVisible: false, priceLineVisible: true });

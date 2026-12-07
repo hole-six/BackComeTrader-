@@ -697,7 +697,7 @@
       promptText: (init) => ctx.promptText(T.textPrompt, init),
       onChange: (list) => ctx.onDrawChange(api, list),
       onTool: (t) => ctx.onTool(t, api),
-      onEdit: (d) => ctx.openDrawEdit(api, d),
+      onEdit: (d, level) => ctx.openDrawEdit(api, d, level),
       onContext: (d, x, y) => ctx.openDrawCtx(api, d, x, y),
       onPaneContext: (info) => ctx.openPaneCtx && ctx.openPaneCtx(api, info),
       toast: ctx.toast,

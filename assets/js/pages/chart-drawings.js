@@ -35,6 +35,7 @@
   const clone = (x) => JSON.parse(JSON.stringify(x));
   let CLIP = null; // shared across panes
 
+  const FIB_TONES = ['--color-ink-4', '--color-down', '--color-warn', '--color-mark', '--color-accent', '--color-nav', '--color-info', '--color-violet', '--color-alert'];
   function distSeg(px, py, x1, y1, x2, y2) {
     const dx = x2 - x1, dy = y2 - y1, L = dx * dx + dy * dy;
     let t = L ? ((px - x1) * dx + (py - y1) * dy) / L : 0; t = Math.max(0, Math.min(1, t));
@@ -180,18 +181,18 @@
         case 'arrowup': case 'arrowdown': out.push({ k: 'glyph', x: a.x, y: a.y, shape: d.type === 'arrowup' ? 'up' : 'down', c, size: 9 + w * 2 }); if (d.text) lab(a.x, d.type === 'arrowup' ? a.y + 22 : a.y - 40, d.text, { align: 'center', bg: 'transparent', fg: c }); break;
         case 'fib': {
           const x1 = Math.min(a.x, b.x), x2 = d.style.extR ? W + 10 : Math.max(a.x, b.x);
-          const p0 = d.pts[0].p, p1 = d.pts[1].p; const lv = d.style.levels || FIB;
-          const tones = fibTones(th);
-          const ys = lv.map((l) => py(p1 + (p0 - p1) * l));
-          if (fill) for (let i = 0; i < lv.length - 1; i++) out.push({ k: 'rect', x1, y1: Math.min(ys[i], ys[i + 1]), x2, y2: Math.max(ys[i], ys[i + 1]), c: 'transparent', w: 0, fill: alpha(tones[(i + 1) % tones.length], 0.07), nohit: true });
-          lv.forEach((l, i) => { L({ x: x1, y: ys[i] }, { x: x2, y: ys[i] }, { c: tones[i % tones.length], w: 1 }); out.push({ k: 'text', x: x1 + 4, y: ys[i] - 2, text: `${l} (${o.fmt(p1 + (p0 - p1) * l)})`, c: tones[i % tones.length] }); });
+          const p0 = d.pts[0].p, p1 = d.pts[1].p; const tones = fibTones(th);
+          const lv = levelsOf(d, FIB, tones, th).filter((l) => !l.off);
+          const ys = lv.map((l) => py(p1 + (p0 - p1) * l.v));
+          if (fill) for (let i = 0; i < lv.length - 1; i++) out.push({ k: 'rect', x1, y1: Math.min(ys[i], ys[i + 1]), x2, y2: Math.max(ys[i], ys[i + 1]), c: 'transparent', w: 0, fill: alpha(lv[i + 1].c, 0.07), nohit: true });
+          lv.forEach((l, i) => { L({ x: x1, y: ys[i] }, { x: x2, y: ys[i] }, { c: l.c, w: 1 }); out.push({ k: 'text', x: x1 + 4, y: ys[i] - 2, text: `${l.v} (${o.fmt(p1 + (p0 - p1) * l.v)})`, c: l.c, lvl: l.i }); });
           L(a, b, { c: alpha(c, 0.6), w: 1, dash: [4, 4] }); break;
         }
         case 'fibext': {
           if (!cc) { L(a, b, { dash: [4, 4], w: 1 }); break; }
           const tones = fibTones(th); const dp = d.pts[1].p - d.pts[0].p; const x1 = cc.x, x2 = d.style.extR ? W + 10 : cc.x + Math.max(60, Math.abs(b.x - a.x));
           L(a, b, { dash: [4, 4], w: 1, c: alpha(c, 0.7) }); L(b, cc, { dash: [4, 4], w: 1, c: alpha(c, 0.7) });
-          (d.style.levels || FIB_EXT).forEach((l, i) => { const p = d.pts[2].p + dp * l; const y = py(p); L({ x: x1, y }, { x: x2, y }, { c: tones[i % tones.length], w: 1 }); out.push({ k: 'text', x: x1 + 4, y: y - 2, text: `${l} (${o.fmt(p)})`, c: tones[i % tones.length] }); });
+          levelsOf(d, FIB_EXT, tones, th).filter((l) => !l.off).forEach((l) => { const p = d.pts[2].p + dp * l.v; const y = py(p); L({ x: x1, y }, { x: x2, y }, { c: l.c, w: 1 }); out.push({ k: 'text', x: x1 + 4, y: y - 2, text: `${l.v} (${o.fmt(p)})`, c: l.c, lvl: l.i }); });
           break;
         }
         case 'fibfan': {
@@ -301,7 +302,7 @@
       }
       return { prims: out, P };
     }
-    function fibTones(th) { return [th.css('--color-ink-4'), th.css('--color-down'), th.css('--color-warn'), th.css('--color-mark'), th.css('--color-accent'), th.css('--color-nav'), th.css('--color-info'), th.css('--color-violet'), th.css('--color-alert')]; }
+    function fibTones(th) { return FIB_TONES.map((v) => th.css(v)); }
     function pointLabel(out, q, text, P, i, c, th) {
       const prev = P[i - 1], next = P[i + 1]; const isHigh = (prev ? q.y <= prev.y : true) && (next ? q.y <= next.y : true);
       out.push({ k: 'label', x: q.x, y: isHigh ? q.y - 24 : q.y + 6, text, bg: th.surface, fg: c, align: 'center', small: true });
@@ -322,6 +323,16 @@
     }
 
     // ---------- hit testing ----------
+    function levelsOf(d, def, tones, th) {
+      return (d.style.levels || def).map((x, i) => {
+        const l = typeof x === 'number' ? { v: x } : x;
+        const c = l.c ? (l.c.startsWith('--') ? th.css(l.c) : l.c) : tones[i % tones.length];
+        return { v: l.v, c, off: !!l.off, i };
+      });
+    }
+    // box of a Fibonacci level number (drawn with its baseline at the bottom)
+    function levelBox(pr) { ctx.font = `500 11px ${o.theme().font}`; return { x: pr.x - 4, y: pr.y - 15, w: ctx.measureText(pr.text).width + 8, h: 18 }; }
+    const levelAt = (d, x, y) => geo(d).prims.find((q) => q.k === 'text' && q.lvl != null && hitPrim(q, x, y, 3 * touchK));
     function labelBox(pr) {
       const size = pr.size || (pr.small ? 10.5 : 11); const lines = [].concat(pr.text);
       ctx.font = `${pr.box ? 500 : 600} ${size}px ${o.theme().font}`;
@@ -339,6 +350,7 @@
         case 'ell': { if (!pr.rx || !pr.ry) return false; const v = ((x - pr.cx) / pr.rx) ** 2 + ((y - pr.cy) / pr.ry) ** 2; return pr.fill ? v <= 1.1 : Math.abs(Math.sqrt(v) - 1) * Math.min(pr.rx, pr.ry) <= tol; }
         case 'label': { if (pr.bg === 'transparent' && !pr.box) return false; const r = labelBox(pr); return x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h; }
         case 'glyph': return Math.hypot(x - pr.x, y - pr.y) <= (pr.size || 8) + 4;
+        case 'text': { if (pr.lvl == null) return false; const r = levelBox(pr); return x >= r.x - tol / 2 && x <= r.x + r.w + tol / 2 && y >= r.y - tol / 2 && y <= r.y + r.h + tol / 2; }
         default: return false;
       }
     }
@@ -587,6 +599,7 @@
       if (h.d.locked) { drag = null; return; }
       snapshot();
       drag = { mode: h.handle, d: h.d, sx: p.x, sy: p.y, orig: clone(h.d), moved: false, id: e.pointerId };
+      if (h.handle === 'body') { const lp = levelAt(h.d, p.x, p.y); if (lp) drag.lvl = lp.lvl; }
       if (touchK > 1 && h.handle !== 'body') { const hh = handles(h.d, geo(h.d)).find((q) => q.k === h.handle); if (hh) { drag.hx = hh.x; drag.hy = hh.y; } }
     }
     function onMove(e) {
@@ -597,6 +610,7 @@
       if (drag && drag.mode === 'brush') { const pt = toPoint(p.x, p.y, false); const last = pending.pts[pending.pts.length - 1]; if (Math.hypot(ptX(last) - p.x, py(last.p) - p.y) > 2) { pending.pts.push(pt); bump(); } return; }
       if (drag && drag.mode === 'create') { if (touchK > 1) guide = { x: p.x, y: p.y }; if (pending) { pending.pts[pending.pts.length - 1] = toPoint(p.x, p.y); bump(); } return; }
       if (drag) {
+        if (drag.lvl != null && !drag.moved && Math.hypot(p.x - drag.sx, p.y - drag.sy) < 5 * touchK) return;   // still a tap
         drag.moved = true; dim(true);
         const d = drag.d, or = drag.orig;
         if (drag.hx != null && drag.mode !== 'body') { p.x = drag.hx + (p.x - drag.sx); p.y = drag.hy + (p.y - drag.sy); guide = { x: p.x, y: p.y }; }
@@ -641,8 +655,8 @@
         }
         return; // otherwise click-click mode: wait for the next click
       }
-      const moved = drag.moved; drag = null;
-      if (moved) commit(); else undo.pop();
+      const { moved, lvl, d } = drag; drag = null;
+      if (moved) commit(); else { undo.pop(); if (lvl != null && e.type === 'pointerup' && o.onEdit) setTimeout(() => o.onEdit(d, lvl), 60); }
     }
     const stopIfConsumed = (e) => { if (consumed) { e.stopPropagation(); if (e.cancelable) e.preventDefault(); } };
     const onTouchMove = (e) => { if (drag || pending || alertDrag) { e.stopPropagation(); if (e.cancelable) e.preventDefault(); } };
@@ -727,5 +741,5 @@
     return api;
   }
 
-  window.BCDrawings = { create, TOOLS, FIB };
+  window.BCDrawings = { create, TOOLS, FIB, FIB_EXT, FIB_TONES };
 })();

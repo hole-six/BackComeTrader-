@@ -236,7 +236,7 @@
     loadDraw: (sym) => LS.get(KEY_DRAW(sym), []),
     onTool: (tool, p) => { syncRail(tool); if (tool === 'cursor' && isMobile()) app.classList.remove('tools-open'); },
     openSearch: () => openSearch(''), openSettings: (p) => openSettings(p), openIndSettings: (p, uid) => openIndSettings(p, uid),
-    openDrawEdit: (p, d) => openDrawEdit(p, d), openDrawCtx: (p, d, x, y) => openDrawCtx(p, d, x, y),
+    openDrawEdit: (p, d, level) => openDrawEdit(p, d, level), openDrawCtx: (p, d, x, y) => openDrawCtx(p, d, x, y),
     drawDefaults: (type) => (S.drawDefaults || {})[type] || {}, rememberDraw: (type, st) => { S.drawDefaults[type] = { color: st.color, width: st.width, dash: st.dash }; save(); },
     alertsFor: (sym) => ALERTS.filter((a) => a.sym === sym).concat(CLOUD() ? CLOUD().linesFor(sym) : []), alertsHidden: () => S.alertsHidden, alertsLocked: () => S.alertsLocked,
     moveAlert: (id, price) => { if (isSrv(id)) { if (CLOUD()) CLOUD().moveServer(id, price).then(() => toast(T.alertMoved + ' ' + fmtQuote(activePane().sym.id, +price))); return; } const a = ALERTS.find((x) => x.id === id); if (a) { a.price = +price; a.active = true; saveAlerts(); toast(T.alertMoved + ' ' + fmtQuote(a.sym, a.price)); } },
@@ -1275,7 +1275,38 @@
   }
 
   // ---------- drawing edit modal + context menu ----------
-  function openDrawEdit(p, d) {
+  // Fibonacci levels in the drawing settings: show/hide, value and colour of each, add one, back to defaults
+  function fibRow(l, def, i) {
+    return `<div class="ch-fib-row"><input type="checkbox" data-on aria-label="${esc(T.fibShow)}"${l.off ? '' : ' checked'}><input type="number" data-v step="any" inputmode="decimal" value="${l.v}" aria-label="${esc(T.fibValue)}"><input type="color" data-c value="${l.c || def}" data-def="${def}" data-own="${l.c ? 1 : ''}" data-i="${i}" aria-label="${esc(T.color)}"></div>`;
+  }
+  function fibFields(d, th) {
+    if (d.type !== 'fib' && d.type !== 'fibext') return '';
+    const B = window.BCDrawings, base = d.type === 'fib' ? B.FIB : B.FIB_EXT, tone = (i) => toHex(th.css(B.FIB_TONES[i % B.FIB_TONES.length]));
+    const rows = (d.style.levels || base).map((x, i) => { const l = typeof x === 'number' ? { v: x } : Object.assign({}, x); if (l.c) l.c = toHex(l.c.startsWith('--') ? th.css(l.c) : l.c); return fibRow(l, tone(i), i); }).join('');
+    return `<fieldset class="ch-fib"><legend>${esc(T.fibLevels)}</legend><div class="ch-fib-list">${rows}</div><div class="ch-fib-acts"><button type="button" class="ch-btn" data-fib-add>+ ${esc(T.fibAdd)}</button><button type="button" class="ch-btn" data-fib-reset>${esc(T.reset)}</button></div></fieldset>`;
+  }
+  function bindFib(d, th, level) {
+    const set = $('.ch-fib', box); if (!set) return;
+    const B = window.BCDrawings, base = d.type === 'fib' ? B.FIB : B.FIB_EXT, tone = (i) => toHex(th.css(B.FIB_TONES[i % B.FIB_TONES.length]));
+    const list = $('.ch-fib-list', set);
+    set.addEventListener('input', (e) => { if (e.target.matches('[data-c]')) e.target.dataset.own = '1'; });
+    set.addEventListener('click', (e) => {
+      if (e.target.closest('[data-fib-add]')) { const i = list.children.length; list.insertAdjacentHTML('beforeend', fibRow({ v: '' }, tone(i), i)); list.lastElementChild.querySelector('[data-v]').focus(); }
+      else if (e.target.closest('[data-fib-reset]')) list.innerHTML = base.map((v, i) => fibRow({ v }, tone(i), i)).join('');
+    });
+    if (level != null && list.children[level]) setTimeout(() => { const inp = list.children[level].querySelector('[data-v]'); list.children[level].classList.add('is-picked'); inp.scrollIntoView({ block: 'center' }); inp.focus(); inp.select(); }, 80);
+  }
+  function readFib() {
+    const rows = [...box.querySelectorAll('.ch-fib-row')];
+    return rows.map((r) => {
+      const raw = r.querySelector('[data-v]').value.trim().replace(',', '.'), v = Number(raw), c = r.querySelector('[data-c]');
+      if (!raw || !Number.isFinite(v)) return null;
+      const l = { v }; if (!r.querySelector('[data-on]').checked) l.off = true;
+      l.c = c.dataset.own ? c.value : c.dataset.def;
+      return l;
+    }).filter(Boolean).sort((a, b) => a.v - b.v);
+  }
+  function openDrawEdit(p, d, level) {
     const th = themeFor(p.cell.s); const st = d.style; const c = st.color && st.color.startsWith('--') ? th.css(st.color) : st.color || th.accent;
     const textual = ['text', 'callout', 'hline', 'rect', 'arrowup', 'arrowdown'].includes(d.type);
     openDialog('is-set', `${head(T.editDrawing + ' — ' + toolName(d.type))}<form id="ch-def" class="ch-dlg-form">
@@ -1287,9 +1318,11 @@
       ${['tline', 'channel', 'rect', 'fib', 'fibext', 'fibchannel'].includes(d.type) ? `<div class="ch-field ch-field-check"><input type="checkbox" id="de-ext"${st.extR ? ' checked' : ''}><label for="de-ext">${esc(T.extendRight)}</label></div>` : ''}
       ${d.type === 'tline' ? `<div class="ch-field ch-field-check"><input type="checkbox" id="de-extl"${st.extL ? ' checked' : ''}><label for="de-extl">${esc(T.extendLeft)}</label></div><div class="ch-field ch-field-check"><input type="checkbox" id="de-info"${st.info ? ' checked' : ''}><label for="de-info">${esc(T.showInfo)}</label></div>` : ''}
       ${['rect', 'ellipse', 'triangle', 'channel', 'fib', 'pitchfork', 'xabcd', 'linreg', 'gannbox'].includes(d.type) ? `<div class="ch-field ch-field-check"><input type="checkbox" id="de-fill"${st.fill !== false ? ' checked' : ''}><label for="de-fill">${esc(T.fill)}</label></div>` : ''}
+      ${fibFields(d, th)}
       <div class="ch-field ch-field-check"><input type="checkbox" id="de-lock"${d.locked ? ' checked' : ''}><label for="de-lock">${esc(T.lockOne)}</label></div>
       <div class="ch-dlg-foot"><button type="button" class="ch-btn" data-del>${esc(T.delete)}</button><span class="ch-grow"></span><button type="button" class="ch-btn" data-close>${esc(T.cancel)}</button><button type="submit" class="ch-btn ch-btn-accent">${esc(T.apply)}</button></div></form>`);
     $('[data-del]', box).addEventListener('click', () => { d.locked = false; p.drawings.remove(d); closeDialog(); });
+    bindFib(d, th, level);
     $('#ch-def').addEventListener('submit', (e) => {
       e.preventDefault();
       const ns = Object.assign({}, st, { color: $('#de-c').value, width: +$('#de-w').value, dash: $('#de-s').value });
@@ -1297,6 +1330,7 @@
       const fs = $('#de-fs'); if (fs) ns.size = Math.max(8, Math.min(48, +fs.value || 14));
       const ex = $('#de-ext'); if (ex) ns.extR = ex.checked; const exl = $('#de-extl'); if (exl) ns.extL = exl.checked; const inf = $('#de-info'); if (inf) ns.info = inf.checked;
       const fl = $('#de-fill'); if (fl) ns.fill = fl.checked;
+      if ($('.ch-fib', box)) { const lv = readFib(); if (lv.length) ns.levels = lv; else delete ns.levels; }
       const patch = { style: ns, locked: $('#de-lock').checked }; const tx = $('#de-t'); if (tx) patch.text = tx.value;
       p.drawings.update(d, patch); S.drawDefaults[d.type] = { color: ns.color, width: ns.width, dash: ns.dash }; save(); closeDialog();
     });
