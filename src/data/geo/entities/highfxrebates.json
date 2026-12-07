@@ -85,14 +85,14 @@
       "value": [
         {
           "venue": "Vantage Markets",
-          "schedule": "weekly for Standard STP and Raw ECN; quarterly for Pro ECN",
-          "schedule_vi": "hằng tuần với Standard STP và Raw ECN; hằng quý với Pro ECN",
+          "schedule": "weekly for Standard STP and Raw ECN under the published standard tariff",
+          "schedule_vi": "hằng tuần với Standard STP và Raw ECN theo biểu chính sách tiêu chuẩn được công bố",
           "source": "https://highfxrebates.com/broker/vantage-markets/?tab=rebates"
         }
       ],
       "source": "https://highfxrebates.com/broker/vantage-markets/?tab=rebates",
       "checked": "2026-12-07",
-      "note": "Published broker- and account-specific credit schedule. The XM page and linked rate sheet describe different cycles; no XM schedule has been normalized."
+      "note": "The Vantage page gives different schedules for Pro ECN and identifies a separate regional tariff. No Pro ECN or regional schedule is asserted. The XM page and linked rate sheet describe different cycles; no XM schedule has been normalized."
     },
     "payout_methods": {
       "value": [
