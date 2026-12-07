@@ -20,7 +20,9 @@ export const sections = [
     'Quy đổi spread và commission về cùng đơn vị trước khi trừ khoản hoàn đã nhận.',
     'Normalize spread and commission before subtracting the rebate actually credited.'),
     guides: ['xauusd-rebate-cost', 'eurusd-rebate-cost', 'exness-cost-inputs',
-      'exness-rebate-cost-break-even', 'xm-rebate-cost-break-even', 'vantage-rebate-cost-break-even'] },
+      'exness-rebate-cost-break-even', 'xm-rebate-cost-break-even', 'vantage-rebate-cost-break-even',
+      'exness-overnight-admin-currency-pairs', 'exness-overnight-admin-commodities', 'exness-overnight-admin-indices',
+      'exness-overnight-admin-stocks', 'exness-commission-by-commodity', 'exness-overnight-cost-cases'] },
   { id: 'payments', name: bi('Đối soát', 'Payout checks'), summary: bi(
     'Tìm đúng lệnh, kỳ xử lý và nơi ghi có khi số tiền thực nhận khác dự kiến.',
     'Find the right trade, processing cycle and destination when the credited amount differs.'),

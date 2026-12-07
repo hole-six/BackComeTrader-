@@ -1,4 +1,5 @@
 import { exnessPartnerGuides } from './exness-partner-guides.mjs';
+import { exnessCostGuides } from './exness-cost-guides.mjs';
 
 const bi = (vi, en) => ({ vi, en });
 const source = (id, url, label, entity) => ({ id, url, label, entity });
@@ -34,6 +35,7 @@ const fxTermsItem = (id, section, question, answer) => item(id, fxpaybackTerms, 
 
 export const reconciliationGuides = {
   ...exnessPartnerGuides,
+  ...exnessCostGuides,
   'fxpayback-rebate-reconciliation': {
     title: bi('Đối soát khoản hoàn phí FXPayback', 'Reconciling FXPayback rebates'),
     lead: bi('Tra các mốc tính, hiển thị, rút và khiếu nại theo điều khoản FXPayback. BackComTrader biên soạn hướng dẫn và nhận hoa hồng từ các sàn đối tác của mình.',

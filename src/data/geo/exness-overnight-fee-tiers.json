@@ -1,0 +1,39 @@
+{
+  "source": "https://get.exness.help/hc/en-us/articles/11415853845404-About-admin-fees-on-overnight-orders",
+  "published": "2026-11-20",
+  "groups": {
+    "currency-pairs": {
+      "1": ["DXY", "EURJPY"],
+      "5": ["DKKJPY", "DKKPLN", "DKKSGD", "EURDKK", "GBPUSD", "HKDJPY", "MXNJPY", "NOKDKK", "NOKJPY", "NOKSEK", "NZDCHF", "SEKDKK", "SEKJPY", "ZARJPY"],
+      "10": ["AUDNOK", "AUDNZD", "AUDPLN", "AUDUSD", "DKKZAR", "EURCAD", "NZDCAD", "NZDDKK", "NZDJPY", "NZDPLN", "NZDUSD", "PLNDKK", "PLNJPY", "PLNSEK", "USDHKD"],
+      "25": ["AUDCAD", "AUDCHF", "AUDDKK", "AUDJPY", "AUDMXN", "AUDSEK", "AUDSGD", "CADCHF", "CADJPY", "CADNOK", "CADPLN", "CHFDKK", "CHFJPY", "EURAUD", "EURCHF", "EURGBP", "EURNZD", "EURPLN", "EURSEK", "EURSGD", "EURUSD", "GBPAUD", "GBPCAD", "GBPDKK", "GBPNOK", "GBPNZD", "NZDMXN", "NZDNOK", "NZDSEK", "NZDSGD", "SGDHKD", "SGDJPY", "USDCAD", "USDCNH", "USDDKK", "USDJPY", "USDNOK", "USDPLN", "USDSGD"],
+      "50": ["AUDZAR", "CADMXN", "CHFNOK", "CHFPLN", "CHFSEK", "CHFSGD", "EURMXN", "EURNOK", "GBPCHF", "GBPILS", "GBPJPY", "GBPMXN", "GBPPLN", "GBPSEK", "GBPSGD", "NZDZAR", "USDCHF", "USDMXN", "USDSEK", "USDTHB", "USDZAR"],
+      "75": ["CHFMXN", "EURZAR", "GBPZAR"],
+      "100": ["CHFZAR", "USDILS"]
+    },
+    "commodities": {
+      "1": ["XALUSD"],
+      "5": ["XPBUSD", "XZNUSD"],
+      "25": ["XCUUSD", "XNIUSD"],
+      "50": ["XAGAUD", "XAGEUR", "XAGGBP"],
+      "150": ["XNGUSD"],
+      "200": ["UKOIL", "USOIL", "XAGUSD", "XPDUSD", "XPTUSD"],
+      "250": ["XAUEUR", "XAUUSD", "XAUUSD247"],
+      "300": ["XAUAUD", "XAUGBP"]
+    },
+    "indices": {
+      "1": ["AUS200", "FR40", "HK50", "JP225", "STOXX50", "US500"],
+      "5": ["DE30", "UK100", "USTEC"],
+      "10": ["US30"],
+      "100": ["US30_x10", "US500_x100"],
+      "500": ["USTEC_x100"]
+    },
+    "stocks": {
+      "1": ["AMC", "BAC", "BB", "BEKE", "BIDU", "BILI", "BYND", "CMCSA", "IQ", "LI", "NFLX", "NIO", "PDD", "PYPL", "RLX", "TAL", "TIGR", "TME", "VIPS", "XPEV", "ZTO"],
+      "5": ["AAPL", "ABT", "ADBE", "ANT", "BA", "BABA", "BIIB", "BMY", "CHTR", "CME", "CSCO", "EBAY", "EDU", "F", "FTNT", "GILD", "GOOGL", "INTC", "INTU", "ISRG", "JD", "JNJ", "KO", "MDLZ", "MRK", "NKE", "NVDA", "ORCL", "PFE", "SBUX", "SPCX", "T", "TMUS", "TSLA", "TSM", "V", "VZ", "WFC", "WMT", "YUMC"],
+      "10": ["ABBV", "ADP", "AMD", "AMZN", "AVGO", "C", "CSX", "CVS", "FUTU", "JPM", "LIN", "MA", "META", "MMM", "MO", "MS", "MSFT", "PEP", "REGN", "TMO", "VRTX", "XOM"],
+      "25": ["AMGN", "AMT", "COST", "HD", "IBM", "LLY", "LMT", "MCD", "NTES", "PG", "PM", "UNH", "UPS"],
+      "50": ["EQIX"]
+    }
+  }
+}
