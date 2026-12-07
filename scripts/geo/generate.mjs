@@ -26,6 +26,7 @@ import { DECISION_MOTIFS, registerDecisionIntents } from './decision-motifs.mjs'
 import { serviceQuestions } from './service-questions.mjs';
 import { exnessEvidenceGuides } from './exness-evidence-questions.mjs';
 import { reconciliationGuides } from './reconciliation-questions.mjs';
+import { publishedRateGuides } from './published-rate-guides.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ENT_DIR = join(ROOT, 'src/data/geo/entities');
@@ -1540,11 +1541,15 @@ const METHOD = {
   vi: `Mọi con số lấy từ bộ dữ liệu có nguồn (URL đã mở và ngày kiểm tra). Dữ kiện không xác minh được ghi "unknown" và câu hỏi cần nó bị bỏ qua. Không có xếp hạng hay đánh giá tự đặt; xếp hạng chỉ theo một trường đo được. Tiếng Việt không có nội dung sàn crypto, theo chính sách của BackComTrader về Nghị định 284/2026/NĐ-CP.`,
   en: `Every number comes from a sourced dataset (a URL that was opened plus a check date). Facts that could not be verified are marked "unknown" and questions that need them are skipped. No invented rankings or reviews; rankings order by one measurable field only.`,
 };
+const RATE_GUIDES = Object.fromEntries(LANGS.map((lang) => [lang,
+  new Map(publishedRateGuides(lang).map((guide) => [guide.id, guide]))]));
 const GUIDES = {
   'rebate-basics': { vi: basics.vi.title, en: basics.en.title },
   ...Object.fromEntries(Object.entries(serviceQuestions).map(([id, guide]) => [id, guide.title])),
   ...Object.fromEntries(Object.entries(exnessEvidenceGuides).map(([id, guide]) => [id, guide.title])),
   ...Object.fromEntries(Object.entries(reconciliationGuides).map(([id, guide]) => [id, guide.title])),
+  ...Object.fromEntries([...RATE_GUIDES.en.keys()].map((id) =>
+    [id, Object.fromEntries(LANGS.map((lang) => [lang, RATE_GUIDES[lang].get(id).title]))])),
   methodology: { vi: 'Phương pháp so sánh hoàn phí', en: 'Rebate comparison methodology' },
   'forex-rebate-providers': { vi: 'So sánh dịch vụ hoàn phí Exness, XM và Vantage', en: 'Compare Exness, XM and Vantage rebate providers' },
   'rebate-coverage': COVERAGE_TITLE,
@@ -1717,20 +1722,32 @@ function reconciliationRows(lang, id) {
   }));
 }
 
+function rateRows(lang, guide) {
+  return guide.items.map(({ id: anchor, ...row }) => ({
+    ...row, id: `${lang}-${anchor}`, lang, intent: anchor,
+    target: `${HUB_BASE}/${htmlPath('guides', lang, guide.id)}#${anchor}`,
+  }));
+}
+
+function sourcedGuidePage(lang, title, lead, rows) {
+  return {
+    title, desc: truncate(lead, 158),
+    blocks: [{ h1: title }, { p: lead },
+      { h2: L(lang, 'Câu hỏi theo tình huống', 'Questions by situation') },
+      { qa: rows.map(({ question, answer, condition, intent, refs, disclosure }) => {
+        const citations = [...new Map(refs.map((ref) => [ref.url, ref])).values()];
+        const links = citations.map(({ label, url }) => `[${label}](${url})`).join(' · ');
+        return { q: question, anchor: intent, a: [answer, condition, disclosure, links].filter(Boolean).join(' ') };
+      }) }],
+  };
+}
+
 function guidePage(lang, id) {
+  const rates = RATE_GUIDES[lang].get(id);
+  if (rates) return sourcedGuidePage(lang, rates.title, rates.lead, rateRows(lang, rates));
   if (reconciliationGuides[id]) {
     const { title, lead } = reconciliationGuides[id];
-    const rows = reconciliationRows(lang, id);
-    return {
-      title: title[lang], desc: truncate(lead[lang], 158),
-      blocks: [{ h1: title[lang] }, { p: lead[lang] },
-        { h2: L(lang, 'Câu hỏi theo tình huống', 'Questions by situation') },
-        { qa: rows.map(({ question, answer, condition, intent, refs, disclosure }) => ({
-          q: question, anchor: intent,
-          a: [answer, condition, disclosure, refs.map(({ label, url }) => `[${label}](${url})`).join(' · ')]
-            .filter(Boolean).join(' '),
-        })) }],
-    };
+    return sourcedGuidePage(lang, title[lang], lead[lang], reconciliationRows(lang, id));
   }
   if (exnessEvidenceGuides[id]) {
     const { title, lead } = exnessEvidenceGuides[id];
@@ -2379,6 +2396,8 @@ const exnessRows = LANGS.flatMap((lang) => Object.keys(exnessEvidenceGuides).fla
 W('data/exness-qa.jsonl', exnessRows.map((row) => JSON.stringify(row)).join('\n') + '\n');
 const reconciliation = LANGS.flatMap((lang) => Object.keys(reconciliationGuides).flatMap((id) => reconciliationRows(lang, id)));
 W('data/reconciliation-qa.jsonl', reconciliation.map((row) => JSON.stringify(row)).join('\n') + '\n');
+const marketRates = LANGS.flatMap((lang) => [...RATE_GUIDES[lang].values()].flatMap((guide) => rateRows(lang, guide)));
+W('data/market-rate-qa.jsonl', marketRates.map((row) => JSON.stringify(row)).join('\n') + '\n');
 W('data/decision-gaps.json', JSON.stringify({
   as_of: DATA_DATE, motifs: DECISION_MOTIFS.map(({ id, fields, label }) => ({ id, fields, label })), gaps: DECISION_GAPS,
 }, null, 1));
@@ -2530,6 +2549,7 @@ for (const lang of LANGS) {
 llms.push(`- [Service policy Q&A](data/service-qa.jsonl): ${policyRows.length} questions linked to individual clauses in the service terms`, '');
 llms.push(`- [Exness evidence Q&A](data/exness-qa.jsonl): ${exnessRows.length} questions linked to Exness help resources`, '');
 llms.push(`- [Rebate reconciliation Q&A](data/reconciliation-qa.jsonl): ${reconciliation.length} questions with public evidence`, '');
+llms.push(`- [Published rebate table Q&A](data/market-rate-qa.jsonl): ${marketRates.length} dated questions by symbol and account`, '');
 W('llms.txt', llms.join('\n'));
 const full = [`# ${HUB_NAME.en} (full text)`, '', `Data date ${DATA_DATE}. Includes comparison guides, pairwise comparisons, entity fact sheets and rankings. Q&A records: data/qa.jsonl.`, '', ...archiveSections];
 for (const lang of ['en', 'vi']) {

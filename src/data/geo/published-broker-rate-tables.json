@@ -1,0 +1,176 @@
+{
+  "exness": {
+    "source": "https://backcomtrader.vn/en/broker/exness",
+    "source_table_date": "2026-12-01T02:10:04.234Z",
+    "basis": "live-snapshot",
+    "accounts": {
+      "standard": "Standard",
+      "pro": "Pro",
+      "raw-zero": "Raw Spread & Zero",
+      "cent": "Standard Cent"
+    },
+    "rates": {
+      "XAUUSD": {
+        "standard": "$7.96",
+        "pro": "$3.47",
+        "raw-zero": "$3.00",
+        "cent": "$0.0796"
+      },
+      "XAGUSD": {
+        "standard": "$34.00",
+        "pro": "$15.00",
+        "raw-zero": "$18.50",
+        "cent": "$0.34"
+      },
+      "USOIL": {
+        "standard": "$5.60",
+        "pro": "$2.50",
+        "raw-zero": "$2.37",
+        "cent": "$0.056"
+      },
+      "UKOIL": {
+        "standard": "$6.80",
+        "pro": "$3.00",
+        "raw-zero": "$12.51",
+        "cent": "$0.068"
+      },
+      "EURUSD": {
+        "standard": "$3.20",
+        "pro": "$1.49",
+        "raw-zero": "$0.87",
+        "cent": "$0.032"
+      },
+      "GBPUSD": {
+        "standard": "$3.99",
+        "pro": "$1.75",
+        "raw-zero": "$1.12",
+        "cent": "$0.0399"
+      },
+      "AUDUSD": {
+        "standard": "$3.60",
+        "pro": "$1.49",
+        "raw-zero": "$1.12",
+        "cent": "$0.036"
+      },
+      "USDJPY": {
+        "standard": "$2.64",
+        "pro": "$1.09",
+        "raw-zero": "$0.75",
+        "cent": "$0.0264"
+      },
+      "USDCAD": {
+        "standard": "$4.48",
+        "pro": "$1.92",
+        "raw-zero": "$1.25",
+        "cent": "$0.0448"
+      },
+      "USDCHF": {
+        "standard": "$6.17",
+        "pro": "$2.67",
+        "raw-zero": "$2.00",
+        "cent": "$0.0617"
+      },
+      "NZDUSD": {
+        "standard": "$5.60",
+        "pro": "$2.49",
+        "raw-zero": "$1.75",
+        "cent": "$0.056"
+      }
+    }
+  },
+  "xm": {
+    "source": "https://backcomtrader.vn/en/broker/xm",
+    "source_table_date": "2026-10-01",
+    "basis": "published-fixed",
+    "accounts": {
+      "standard": "Standard / Standard Micro",
+      "ultra-low": "Ultra Low / Micro Ultra Low"
+    },
+    "rates": {
+      "XAUUSD": {
+        "standard": "$18.00",
+        "ultra-low": "$9.00"
+      },
+      "XAGUSD": {
+        "standard": "$81.00",
+        "ultra-low": "$27.00"
+      },
+      "EURUSD": {
+        "standard": "$8.10",
+        "ultra-low": "$3.15"
+      },
+      "GBPUSD": {
+        "standard": "$9.10",
+        "ultra-low": "$3.20"
+      },
+      "USDJPY": {
+        "standard": "$8.10",
+        "ultra-low": "$2.70"
+      },
+      "AUDUSD": {
+        "standard": "$8.10",
+        "ultra-low": "$4.50"
+      },
+      "USDCAD": {
+        "standard": "$8.10",
+        "ultra-low": "$4.50"
+      },
+      "NZDUSD": {
+        "standard": "$9.00",
+        "ultra-low": "$7.20"
+      }
+    }
+  },
+  "vantage": {
+    "source": "https://backcomtrader.vn/en/broker/vantage",
+    "source_table_date": "2026-10-01",
+    "basis": "spread-estimate",
+    "accounts": {
+      "standard-stp": "Standard STP (standard link)",
+      "premium": "Premium Unlimited",
+      "raw-ecn": "RAW ECN"
+    },
+    "rates": {
+      "XAUUSD": {
+        "standard-stp": "≈$10.00",
+        "premium": "≈$3.23",
+        "raw-ecn": "≈$1.60"
+      },
+      "EURUSD": {
+        "standard-stp": "≈$6.12",
+        "premium": "≈$1.54",
+        "raw-ecn": "≈$1.60"
+      },
+      "GBPUSD": {
+        "standard-stp": "≈$6.12",
+        "premium": "≈$1.31",
+        "raw-ecn": "≈$1.60"
+      },
+      "USDJPY": {
+        "standard-stp": "≈$7.02",
+        "premium": "≈$1.02",
+        "raw-ecn": "≈$1.60"
+      },
+      "AUDUSD": {
+        "standard-stp": "≈$6.91",
+        "premium": "≈$1.50",
+        "raw-ecn": "≈$1.60"
+      },
+      "USDCAD": {
+        "standard-stp": "≈$6.07",
+        "premium": "≈$2.06",
+        "raw-ecn": "≈$1.60"
+      },
+      "USDCHF": {
+        "standard-stp": "≈$8.74",
+        "premium": "≈$2.65",
+        "raw-ecn": "≈$1.60"
+      },
+      "EURJPY": {
+        "standard-stp": "≈$7.17",
+        "premium": "≈$2.54",
+        "raw-ecn": "≈$1.60"
+      }
+    }
+  }
+}

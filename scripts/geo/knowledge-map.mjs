@@ -16,7 +16,8 @@ export const sections = [
   { id: 'costs', name: bi('Chi phí sau hoàn', 'Net trading costs'), summary: bi(
     'Quy đổi spread và commission về cùng đơn vị trước khi trừ khoản hoàn đã nhận.',
     'Normalize spread and commission before subtracting the rebate actually credited.'),
-    guides: ['xauusd-rebate-cost', 'eurusd-rebate-cost', 'exness-cost-inputs'] },
+    guides: ['xauusd-rebate-cost', 'eurusd-rebate-cost', 'exness-cost-inputs',
+      'exness-rebate-cost-break-even', 'xm-rebate-cost-break-even', 'vantage-rebate-cost-break-even'] },
   { id: 'payments', name: bi('Đối soát', 'Payout checks'), summary: bi(
     'Tìm đúng lệnh, kỳ xử lý và nơi ghi có khi số tiền thực nhận khác dự kiến.',
     'Find the right trade, processing cycle and destination when the credited amount differs.'),
@@ -24,7 +25,8 @@ export const sections = [
   { id: 'reference', name: bi('Dữ liệu & nguồn', 'Data & sources'), summary: bi(
     'Tra hồ sơ sàn, nguồn công bố, phương pháp kiểm tra và tài liệu dạng văn bản.',
     'Look up broker profiles, published sources, the comparison method and plain-text references.'),
-    guides: ['methodology', 'mt5-contract-specifications'] },
+    guides: ['methodology', 'mt5-contract-specifications',
+      'exness-published-rate-reference', 'xm-published-rate-reference', 'vantage-published-rate-reference'] },
 ];
 
 export const featured = ['rebate-basics', 'forex-rebate-providers', 'change-ib-existing-account',
