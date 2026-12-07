@@ -13,6 +13,7 @@
 //             Factory schedule. Rows are matched to schedule events (currency + time ± 5 min + title tokens + equal
 //             forecast/previous); unmatched rows of every known country (server/lib/econ-class.mjs COUNTRIES: majors plus
 //             India, Brazil, South Korea, South Africa…) are kept as their own events (impact guessed from the title).
+// Upcoming days (next 8) are asked too, a few per run, so the week ahead is as full as the days already past.
 // Cadence: one job every 5 min; every 1 min while a high-impact event without its actual is within ±15 min, every 15 s
 // within ±5 min of it (Nasdaq only, one date, no retries; the Forex Factory limits above still apply). A Nasdaq 429 pauses
 // Nasdaq with an exponential back-off (15 s · 2^n, ≤ 10 min). Nasdaq: today + yesterday (US Eastern) per run, plus ≤ 4
@@ -56,6 +57,8 @@ const MIN = 60_000, H = 60 * MIN, DAY = 24 * H;
 // cadence: EVERY_MS normally, HOT_MS while a high-impact release without its actual is within ±HOT_WINDOW, FAST_MS
 // (Nasdaq only) within ±FAST_WINDOW of it; Nasdaq 429 → exponential back-off (state nq_backoff)
 export const EVERY_MS = 5 * MIN, HOT_MS = MIN, HOT_WINDOW = 15 * MIN, FAST_MS = 15_000, FAST_WINDOW = 5 * MIN;
+// upcoming US-Eastern days (Nasdaq lists them ahead of time): ≤ AHEAD_PER_RUN per run, each at most every AHEAD_EVERY
+export const AHEAD_DAYS = 8, AHEAD_PER_RUN = 3, AHEAD_EVERY = 3 * H;
 const FF_THIS_EVERY = 10 * MIN, FF_NEXT_EVERY = H, BACKFILL_DAYS = 190, BACKFILL_PER_RUN = 4, EMPTY_TRIES = 6;
 const LIVE_BEFORE = 3 * H, LIVE_AFTER = 6 * H, FULL_EVERY_HOT = MIN, HIST_N = 8, HIST_MAX_AGE = 400 * DAY;
 const ET = 'America/New_York';
@@ -123,6 +126,13 @@ const MED_RE = /pmi|ppi|employment|jobless|claims|confidence|sentiment|trade bal
 export function guessImpact(title, country) {
   if (HIGH_RE.test(title) && ['us', 'eu', 'gb', 'jp', 'au', 'nz', 'ca', 'ch', 'cn'].includes(country)) return /speaks/i.test(title) ? 'med' : 'high';
   return MED_RE.test(title) ? 'med' : 'low';
+}
+
+// US releases the Vietnamese calendars traders compare with (three stars) show as top importance although the schedule
+// feed rates some of them lower: raised on output only, never lowered; the stored source rating stays as it came.
+const KEY_US_RE = /^(?:crude oil inventories|existing home sales|new home sales|jolts job openings|adp non-?farm employment change|cb consumer confidence|unemployment claims|initial jobless claims|ism (?:manufacturing|services|non-manufacturing) pmi)$/i;
+export function impactOf(title, country, impact) {
+  return country === 'us' && impact !== 'hol' && KEY_US_RE.test(String(title).trim()) ? 'high' : impact;
 }
 
 // ---------------------------------------------------------------- Forex Factory XML
@@ -329,7 +339,7 @@ function cls(title, country) {
 export function toEvent(r) {
   const c = cls(r.title, r.country);
   const e = {
-    id: r.id, time: new Date(r.t).toISOString(), currency: r.ccy, country: r.country, impact: r.imp, title: r.title,
+    id: r.id, time: new Date(r.t).toISOString(), currency: r.ccy, country: r.country, impact: impactOf(r.title, r.country, r.imp), title: r.title,
     title_vi: viTitle(r.title) || r.title, actual: r.act, forecast: r.fc, previous: r.pv, revised: r.rev || '',
     unit: unitOf(r.act, r.fc, r.pv), better: betterFlag(r.title, r.act, r.fc, r.rev || r.pv), src: r.src,
     category: c.cat, sk: seriesKey(r),
@@ -518,6 +528,7 @@ export async function refresh(ctx, rt) {
   else if (env.ECON_NASDAQ !== 'off') {
     const today = zonedDay(now, ET);
     let dates;
+    const ahead = new Set();
     if (hot) dates = [zonedDay(hot.t, ET)];
     else {
       dates = [today, addDays(today, -1)];
@@ -528,6 +539,11 @@ export async function refresh(ctx, rt) {
         if ((!done || done < zonedMs(addDays(d, 1), 3, 0, ET)) && getState(db, 'nqx:' + d, 0) < EMPTY_TRIES) back.push(d);
       }
       dates.push(...back);
+      for (let i = 1; i <= AHEAD_DAYS && ahead.size < AHEAD_PER_RUN; i++) {
+        const d = addDays(today, i);
+        if (now - getState(db, 'nqf:' + d, 0) >= AHEAD_EVERY) ahead.add(d);
+      }
+      dates.push(...ahead);
     }
     let shift = getState(db, 'nq_shift', 1), ok = 0, bad = 0, acts = 0, added = 0, limited = false;
     for (const [i, d] of dates.entries()) {
@@ -550,7 +566,9 @@ export async function refresh(ctx, rt) {
         ok++;
         // an empty answer ("No record found") never wipes a day we already hold; old empty days count as done
         if (rows.length) { const s = storeNasdaq(db, rows, d, now, dirty); acts += s.actuals; added += s.added; }
-        if (rows.length) setState(db, 'nqr:' + d, now); else setState(db, 'nqx:' + d, getState(db, 'nqx:' + d, 0) + 1);
+        // an upcoming day only remembers when it was asked: it must still be filled with actuals once it has passed
+        if (ahead.has(d)) setState(db, 'nqf:' + d, now);
+        else if (rows.length) setState(db, 'nqr:' + d, now); else setState(db, 'nqx:' + d, getState(db, 'nqx:' + d, 0) + 1);
       } catch (e) {
         bad++; info.push(`nq ${d} ERR ${String(e.message).slice(0, 60)}`);
         if (e.status === 429) { limited = true; const n = Math.min(backoff.n + 1, 6); setState(db, 'nq_backoff', { until: now + Math.min(10 * MIN, 15_000 * 2 ** n), n }); }

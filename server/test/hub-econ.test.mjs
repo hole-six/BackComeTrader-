@@ -12,7 +12,7 @@ import { viTitle, titleCountry } from '../lib/econ-vi.mjs';
 import {
   parseFfXml, parseNasdaq, matchRows, num, unitOf, betterFlag, cleanVal, zonedMs, openDb, storeFf, storeNasdaq, eventsBetween,
   legacySnapshot, hotEvent, jobs, refresh, FF_THIS, FF_NEXT, NASDAQ_ECON, HOT_MS, EVERY_MS,
-  FAST_MS, nextDelay, seriesHistory, buildHistory, nasdaqImpact, writeOutputs,
+  FAST_MS, nextDelay, seriesHistory, buildHistory, nasdaqImpact, writeOutputs, impactOf, AHEAD_PER_RUN,
 } from '../integrations/hub-econ.mjs';
 import { category, direction, infoKey, frequency, publisher, classify, nasdaqCountry, COUNTRIES, REGIONS, CATS, INFO_RULES } from '../lib/econ-class.mjs';
 import { INFO } from '../lib/econ-info.mjs';
@@ -230,7 +230,7 @@ describe('job through HubData (fake network)', () => {
       assert.equal(cal.from, '2026-11-23'); assert.equal(cal.to, '2026-12-13');
       assert.ok(Date.parse(cal.generated) === NOW);
       const ism = cal.events.find((e) => e.currency === 'USD' && e.title === 'ISM Manufacturing PMI');
-      assert.deepEqual([ism.actual, ism.better, ism.impact], ['55.4', 'better', 'med']);
+      assert.deepEqual([ism.actual, ism.better, ism.impact], ['55.4', 'better', 'high']);   // key US release: raised on output (feed says med)
       for (const e of cal.events) {
         assert.match(e.time, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:00\.000Z$/);
         assert.ok(['low', 'med', 'high', 'hol'].includes(e.impact));
@@ -285,6 +285,37 @@ describe('job through HubData (fake network)', () => {
       const info = await refresh(hub.ctx('econ_calendar'), { db: null, hot: null });
       assert.ok(!n.calls.some((c) => c.url.startsWith(NASDAQ_ECON)));
       assert.match(info, /ff_this=107/);
+    } finally { rmSync(dir, { recursive: true, force: true }); }
+  });
+});
+
+describe('week ahead', () => {
+  test('key US releases show as top importance, others keep the source rating', () => {
+    assert.equal(impactOf('Crude Oil Inventories', 'us', 'low'), 'high');
+    assert.equal(impactOf('Existing Home Sales', 'us', 'low'), 'high');
+    assert.equal(impactOf('ADP Weekly Employment Change', 'us', 'low'), 'low');
+    assert.equal(impactOf('Crude Oil Inventories', 'ca', 'low'), 'low');
+    assert.equal(impactOf('Trade Balance', 'us', 'med'), 'med');
+  });
+
+  test('upcoming days are asked, a few per run, without marking them as filled', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'econ-'));
+    try {
+      const urls = [];
+      const fetchImpl = async (url) => { urls.push(url); return url.startsWith(NASDAQ_ECON) ? new Response(JSON.stringify({ data: null, status: { rCode: 200 } }), { status: 200 }) : new Response('<html>404</html>', { status: 404 }); };
+      const hub = new HubData({ root: join(dir, 'data'), fetchImpl, now: () => NOW, log: silent, extra: { pauseMs: 0, env: {} } });
+      const rt = { db: openDb(':memory:'), hot: null };
+      await refresh(hub.ctx('econ_calendar'), rt);
+      const asked = () => urls.filter((u) => u.startsWith(NASDAQ_ECON)).map((u) => u.slice(NASDAQ_ECON.length));
+      // US-Eastern today is 2026-12-03, date query = ET date + 1: ET 4, 5, 6 Dec → date=5, 6, 7
+      for (const d of ['2026-12-05', '2026-12-06', '2026-12-07']) assert.ok(asked().includes(d), d);
+      assert.ok(!asked().includes('2026-12-08'));
+      assert.equal(AHEAD_PER_RUN, 3);
+      assert.equal(rt.db.prepare("SELECT COUNT(*) AS n FROM state WHERE k IN ('nqr:2026-12-04', 'nqx:2026-12-04')").get().n, 0);
+      urls.length = 0;
+      await refresh(hub.ctx('econ_calendar'), rt);   // next run: the following three days
+      for (const d of ['2026-12-08', '2026-12-09', '2026-12-10']) assert.ok(asked().includes(d), d);
+      assert.ok(!asked().includes('2026-12-05'));
     } finally { rmSync(dir, { recursive: true, force: true }); }
   });
 });

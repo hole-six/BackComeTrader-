@@ -81,7 +81,7 @@ export const STR = {
     },
     freq: { w: 'Hằng tuần', m: 'Hằng tháng', q: 'Hằng quý', mt: 'Theo lịch họp chính sách', x: 'Nhiều lần mỗi tháng' },
     src: { ff: 'Forex Factory (lịch, dự báo)', 'ff+nasdaq': 'Forex Factory (lịch, dự báo) + Nasdaq (số thực tế)', nasdaq: 'Nasdaq (lịch kinh tế công khai)' },
-    note: 'Nguồn: lịch tuần công khai của Forex Factory (giờ, mức độ quan trọng, dự báo, kỳ trước) và Nasdaq (số thực tế, các nước ngoài nhóm chính). Máy chủ làm mới 5 phút một lần, 1 phút một lần quanh giờ tin quan trọng và 15 giây một lần trong ±5 phút quanh giờ công bố; trang tự tải lại mỗi 60 giây, mỗi 12 giây trong khung giờ đó. Số thực tế phụ thuộc tốc độ cập nhật của Nasdaq và có thể về chậm vài phút. Danh sách quốc gia chỉ có sự kiện khi nguồn dữ liệu có lịch cho nước đó.',
+    note: 'Nguồn: lịch tuần công khai của Forex Factory (giờ, mức độ quan trọng, dự báo, kỳ trước) và Nasdaq (số thực tế, tin bổ sung, các nước ngoài nhóm chính). Một số tin Mỹ quan trọng với trader (tồn kho dầu thô, doanh số nhà, JOLTS, ADP, đơn trợ cấp thất nghiệp, PMI ISM…) được xếp mức Cao. Máy chủ làm mới 5 phút một lần, 1 phút một lần quanh giờ tin quan trọng và 15 giây một lần trong ±5 phút quanh giờ công bố; trang tự tải lại mỗi 60 giây, mỗi 12 giây trong khung giờ đó. Số thực tế phụ thuộc tốc độ cập nhật của Nasdaq và có thể về chậm vài phút. Danh sách quốc gia chỉ có sự kiện khi nguồn dữ liệu có lịch cho nước đó.',
   },
   en: {
     tabs: { yesterday: 'Yesterday', today: 'Today', tomorrow: 'Tomorrow', week: 'This week', week2: 'Next week', month: 'This month', range: 'Custom' },
@@ -110,7 +110,7 @@ export const STR = {
     },
     freq: { w: 'Weekly', m: 'Monthly', q: 'Quarterly', mt: 'At each policy meeting', x: 'Several times a month' },
     src: { ff: 'Forex Factory (schedule, forecast)', 'ff+nasdaq': 'Forex Factory (schedule, forecast) + Nasdaq (actual)', nasdaq: 'Nasdaq (public economic calendar)' },
-    note: 'Sources: the public Forex Factory weekly calendar (times, importance, forecast, previous) and Nasdaq (actual figures, countries beyond the majors). The server refreshes every 5 minutes, every minute around high-impact releases and every 15 seconds within ±5 minutes of them; this page reloads every 60 seconds, every 12 seconds in that window. Actual figures depend on how fast Nasdaq publishes them and can arrive a few minutes late. A country only has events when the sources list releases for it.',
+    note: 'Sources: the public Forex Factory weekly calendar (times, importance, forecast, previous) and Nasdaq (actual figures, additional releases, countries beyond the majors). Some US releases traders watch closely (crude oil inventories, home sales, JOLTS, ADP, jobless claims, ISM PMI…) are rated High. The server refreshes every 5 minutes, every minute around high-impact releases and every 15 seconds within ±5 minutes of them; this page reloads every 60 seconds, every 12 seconds in that window. Actual figures depend on how fast Nasdaq publishes them and can arrive a few minutes late. A country only has events when the sources list releases for it.',
   },
 };
 
