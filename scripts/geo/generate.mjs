@@ -26,6 +26,7 @@ import { DECISION_MOTIFS, registerDecisionIntents } from './decision-motifs.mjs'
 import { serviceQuestions } from './service-questions.mjs';
 import { exnessEvidenceGuides } from './exness-evidence-questions.mjs';
 import { reconciliationGuides } from './reconciliation-questions.mjs';
+import { renderNetCostCalculator } from './net-cost-guide.mjs';
 import { publishedRateGuides } from './published-rate-guides.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -1517,6 +1518,7 @@ function renderHtmlBody(blocks) {
     else if (b.cards) out.push(`<ul class="cards">${b.cards.map(({ label, target, note }) =>
       `<li><a href="${target}"><b>${hEsc(label)}</b>${note ? '<span>' + hEsc(note) + '</span>' : ''}</a></li>`).join('')}</ul>`);
     else if (b.p) out.push(`<p>${inlineHtml(b.p)}</p>`);
+    else if (b.netCostCalculator) out.push(renderNetCostCalculator(b.netCostCalculator, hEsc));
     else if (b.ul) out.push(`<ul>${b.ul.map((x) => `<li>${inlineHtml(x)}</li>`).join('')}</ul>`);
     else if (b.ol) out.push(`<ol>${b.ol.map((x) => `<li>${inlineHtml(x)}</li>`).join('')}</ol>`);
     else if (b.table) out.push(`<div class="tw"><table><thead><tr>${b.table.head.map((h) => `<th scope="col">${inlineHtml(h)}</th>`).join('')}</tr></thead><tbody>${b.table.rows.map((r) => `<tr>${r.map((c, i) => (i === 0 ? `<th scope="row">${inlineHtml(c)}</th>` : `<td>${inlineHtml(c)}</td>`)).join('')}</tr>`).join('')}</tbody></table></div>`);
@@ -1747,7 +1749,9 @@ function guidePage(lang, id) {
   if (rates) return sourcedGuidePage(lang, rates.title, rates.lead, rateRows(lang, rates));
   if (reconciliationGuides[id]) {
     const { title, lead } = reconciliationGuides[id];
-    return sourcedGuidePage(lang, title[lang], lead[lang], reconciliationRows(lang, id));
+    const guide = sourcedGuidePage(lang, title[lang], lead[lang], reconciliationRows(lang, id));
+    if (id === 'net-cost-calculator') guide.blocks.splice(2, 0, { netCostCalculator: lang });
+    return guide;
   }
   if (exnessEvidenceGuides[id]) {
     const { title, lead } = exnessEvidenceGuides[id];
@@ -2219,6 +2223,8 @@ ${main}
  <input id="knowledge-query" type="search" autocomplete="off"><p role="status"></p><ol></ol>
 </dialog>
 <script src="${script}" defer></script>
+${page.blocks.some((block) => block.netCostCalculator)
+    ? `<script src="${relative('html/assets/net-cost-calculator.js')}" defer></script>` : ''}
 </body>
 </html>
 `;
@@ -2356,6 +2362,7 @@ W('html/index.html', `<!doctype html>
 `);
 W('html/assets/hub.css', readFileSync(join(HERE, 'knowledge-hub.css'), 'utf8'));
 W('html/assets/search.js', readFileSync(join(HERE, 'knowledge-search.js'), 'utf8'));
+W('html/assets/net-cost-calculator.js', readFileSync(join(HERE, 'net-cost-calculator.js'), 'utf8'));
 for (const lang of LANGS) {
   const searchable = SITEMAP.filter((page) => page.lang === lang);
   W(`html/assets/search-${lang}.json`, JSON.stringify(searchable.flatMap((page) => {

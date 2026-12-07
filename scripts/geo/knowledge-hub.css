@@ -95,6 +95,16 @@ tbody tr:last-child > * { border-bottom: 0; }
 .search-dialog li a { display: block; padding-block: .25rem; }
 .search-dialog form { display: flex; justify-content: flex-end; }
 .search-dialog form button { color: var(--lime); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; }
+.net-cost { padding: clamp(.8rem, 2vw, 1.5rem); border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.net-cost h2 { margin-top: 0; }
+.net-cost-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .7rem 1rem; }
+.net-cost-fields label { display: grid; gap: .35rem; min-width: 0; }
+.net-cost input { box-sizing: border-box; min-width: 0; width: 100%; padding: .55rem; border: 1px solid var(--line); border-radius: 6px; color: var(--text); background: var(--bg); font: inherit; }
+.net-cost button { margin-top: .9rem; padding: .5rem .8rem; color: var(--lime); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; font: inherit; }
+.net-cost dl { margin-block: .9rem 0; }
+.net-cost dl div { display: flex; justify-content: space-between; gap: 1rem; padding-block: .45rem; border-top: 1px solid var(--line); }
+.net-cost dd { margin: 0; overflow-wrap: anywhere; text-align: end; font-variant-numeric: tabular-nums; }
+.net-cost dl div:last-child { color: var(--lime); font-weight: 700; }
 @media (max-width: 1120px) { .top-nav { order: 3; flex-basis: 100%; padding-bottom: .55rem; } .header-line { flex-wrap: wrap; gap: .35rem; padding-top: .45rem; } .rail,.on-page { top: 105px; } }
 @media (max-width: 890px) { .reading { grid-template-columns: minmax(0,1fr) minmax(0,3fr); } .on-page { display: none; } .cards { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media (max-width: 620px) { .reading { display: block; padding-top: 1.1rem; } .rail { display: none; } .hero { display: block; } .hero-path { margin-top: 1.3rem; padding-left: .6rem; } .header-actions { gap: .4rem; font-size: .83rem; } .header-line { min-height: 56px; } .top-nav { gap: .12rem .75rem; } .cards { grid-template-columns: 1fr; } }

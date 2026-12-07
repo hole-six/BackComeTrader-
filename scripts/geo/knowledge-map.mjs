@@ -24,7 +24,7 @@ export const sections = [
       'exness-rebate-cost-break-even', 'xm-rebate-cost-break-even', 'vantage-rebate-cost-break-even',
       'exness-overnight-admin-currency-pairs', 'exness-overnight-admin-commodities', 'exness-overnight-admin-indices',
       'exness-overnight-admin-stocks', 'exness-commission-by-commodity', 'exness-overnight-cost-cases',
-      'vantage-overnight-reference'] },
+      'vantage-overnight-reference', 'net-cost-calculator'] },
   { id: 'payments', name: bi('Đối soát', 'Payout checks'), summary: bi(
     'Tìm đúng lệnh, kỳ xử lý và nơi ghi có khi số tiền thực nhận khác dự kiến.',
     'Find the right trade, processing cycle and destination when the credited amount differs.'),
