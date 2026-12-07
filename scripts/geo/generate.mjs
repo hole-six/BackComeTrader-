@@ -22,6 +22,7 @@ import { REBATE_HELP_GUIDES, REBATE_SECTION_SOURCES } from './rebate-help-guides
 import { MARKET_CHECK_DATE, MARKET_GUIDES } from './market-guides.mjs';
 import { COVERAGE_INTENTS, COVERAGE_TITLE } from './rebate-coverage.mjs';
 import { basics, featured, guideGroup, sections as knowledgeSections } from './knowledge-map.mjs';
+import { DECISION_MOTIFS, registerDecisionIntents } from './decision-motifs.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ENT_DIR = join(ROOT, 'src/data/geo/entities');
@@ -220,6 +221,7 @@ const VERIFY = {
 // ---- Q&A registry ----------------------------------------------------------------------------------
 const QA = [];
 const SEEN = { vi: new Set(), en: new Set() };
+const DECISION_GAPS = [];
 const INTENTS = []; // {id, lang, type, kind, topic, questions[], answer, entities, pair?, ranking?}
 const normQ = (q) => q.normalize('NFC').toLowerCase().replace(/[?!.,:;"'“”()]/g, ' ').replace(/\s+/g, ' ').trim();
 function srcLine(lang, A) {
@@ -249,7 +251,7 @@ function intent(lang, meta, questions, build) {
   it.questions.forEach((q, i) => QA.push({
     id: `${lang}-${meta.id}-${i + 1}`, lang, intent: meta.id, type: meta.type, kind: meta.kind, topic: meta.topic,
     question: q, answer: text, entities: it.entities, fields: it.fields, sources: it.sources, data_date: it.data_date,
-    facts: it.facts, derived: it.derived,
+    facts: it.facts, derived: it.derived, ...(it.decision ? { decision: it.decision } : {}),
   }));
   return it;
 }
@@ -1440,6 +1442,10 @@ for (const lang of LANGS) {
   for (const [a, b] of pairs(byType('rebate-platform').filter((e) => inLang(lang, e)))) platformPair(lang, a, b);
   for (const r of RANKINGS) { const d = rankingData(lang, r); if (d) rankingIntent(lang, r, d); }
   generalIntents(lang);
+  DECISION_GAPS.push(...registerDecisionIntents(lang, {
+    brokers: byType('broker'), platforms: byType('rebate-platform').filter((entity) => inLang(lang, entity)),
+    combinations: pairs, comparisonId: pid, venueSlug, intent, formatNumber: fmt,
+  }));
 }
 
 // =====================================================================================================
@@ -1450,13 +1456,14 @@ const pageKey = (kind, lang, id) => `${kind}/${lang}/${id}`;
 const mdPath = (kind, lang, id) => (kind === 'index' ? `md/${lang}/index.md` : `md/${lang}/${kind}/${id}.md`);
 const htmlPath = (kind, lang, id) => (kind === 'index' ? `html/${lang}/index.html` : `html/${lang}/${kind}/${id}.html`);
 const KINDS = { entities: 'entities', compare: 'compare', questions: 'questions', rankings: 'rankings' };
-const lnk = (text, kind, lang, id) => `[${text}](@${kind}/${lang}/${id})`;
+const lnk = (text, kind, lang, id, anchor = '') => `[${text}](@${kind}/${lang}/${id}${anchor ? '#' + anchor : ''})`;
 function resolveLinks(s, fmtName, fromPath) {
-  const to = (force, kind, lang, id) => {
+  const to = (force, kind, lang, idWithFragment) => {
+    const [id, fragment] = idWithFragment.split('#', 2);
     const f = force ? force.slice(0, -1) : fmtName;
     if (!PAGES.has(pageKey(kind, lang, id))) throw new Error(`dangling link ${kind}/${lang}/${id} in ${fromPath}`);
     const target = f === 'md' ? mdPath(kind, lang, id) : htmlPath(kind, lang, id);
-    return posix.relative(posix.dirname(fromPath), target) || posix.basename(target);
+    return (posix.relative(posix.dirname(fromPath), target) || posix.basename(target)) + (fragment ? '#' + fragment : '');
   };
   return s
     .replace(/\]\(@(md!|html!)?([a-z]+)\/([a-z]+)\/([^)]*)\)/g, (m, force, kind, lang, id) => `](${to(force, kind, lang, id)})`)
@@ -1489,7 +1496,7 @@ function renderMd(blocks) {
     else if (b.ul) out.push(b.ul.map((x) => `- ${x}`).join('\n'));
     else if (b.ol) out.push(b.ol.map((x, i) => `${i + 1}. ${x}`).join('\n'));
     else if (b.table) out.push([`| ${b.table.head.map(mdEsc).join(' | ')} |`, `| ${b.table.head.map(() => '---').join(' | ')} |`, ...b.table.rows.map((r) => `| ${r.map(mdEsc).join(' | ')} |`)].join('\n'));
-    else if (b.qa) out.push(b.qa.map((q) => `### ${q.q}\n\n${q.a}${q.alt?.length ? `\n\n${q.altLabel}: ${q.alt.join(' · ')}` : ''}`).join('\n\n'));
+    else if (b.qa) out.push(b.qa.map((q) => `<a id="${hEsc(q.anchor)}"></a>\n### ${q.q}\n\n${q.a}${q.alt?.length ? `\n\n${q.altLabel}: ${q.alt.join(' · ')}` : ''}`).join('\n\n'));
     else if (b.notes?.list.length) {
       out.push(`## ${b.notesLabel}`, b.notes.list.map((n, i) => `[^${i + 1}]: ${n.url}${n.checked ? ` (${b.checkedLabel} ${n.checked})` : ''}`).join('\n'));
     }
@@ -1854,6 +1861,14 @@ const faqLd = (faq) => (faq.length ? { '@type': 'FAQPage', mainEntity: faq.map((
 
 // ---- comparison pages
 const COMPARISONS = [];
+function citedIntent(lang, it, notes) {
+  const source = L(lang, / Nguồn: .*?\. Dữ liệu kiểm tra ngày /, / Source: .*?\. Data checked /);
+  const citations = notes.fnRefs(it.facts);
+  const checked = L(lang, ' Dữ liệu kiểm tra ngày ', ' Data checked ');
+  const credit = citations ? ` ${UI.sources[lang]} ${citations}.` : '';
+  return { q: it.questions[0], a: it.answer.replace(source, credit + checked), schemaAnswer: it.answer.replace(source, checked), anchor: it.id, decision: it.decision };
+}
+
 function comparePage(lang, a, b) {
   const notes = new Notes();
   const rowsC = compareRows(lang, a, b);
@@ -1880,14 +1895,25 @@ function comparePage(lang, a, b) {
     { p: lnk(GUIDES['forex-rebate-providers'][lang], 'guides', lang, 'forex-rebate-providers') },
     { ul: [a, b].filter((e) => BROKER_GUIDES[e.slug]).map((e) => lnk(GUIDES[`${e.slug}-rebates`][lang], 'guides', lang, `${e.slug}-rebates`)) },
   );
-  const faq = INTENTS.filter((it) => it.lang === lang && it.pair === pid(a, b)).map((it) => {
-    const source = L(lang, / Nguồn: .*?\. Dữ liệu kiểm tra ngày /, / Source: .*?\. Data checked /);
-    const citations = notes.fnRefs(it.facts);
-    const checked = L(lang, ' Dữ liệu kiểm tra ngày ', ' Data checked ');
-    const credit = citations ? ` ${UI.sources[lang]} ${citations}.` : '';
-    return { q: it.questions[0], a: it.answer.replace(source, credit + checked), schemaAnswer: it.answer.replace(source, checked), anchor: it.id };
-  });
-  if (faq.length) blocks.push({ h2: UI.questions[lang] }, { qa: faq });
+  const faq = INTENTS.filter((it) => it.lang === lang && it.pair === pid(a, b))
+    .map((it) => citedIntent(lang, it, notes));
+  const standard = faq.filter((entry) => !entry.decision);
+  if (standard.length) blocks.push({ h2: UI.questions[lang] }, { qa: standard });
+  if (faq.some((entry) => entry.decision) && (a.slug === 'backcom' || b.slug === 'backcom')) {
+    blocks.push({ p: L(lang,
+      'BackComTrader tham gia chương trình đối tác và công bố trang đối chiếu này. So từng tiêu chí theo nguồn và điều kiện tài khoản.',
+      'BackComTrader participates in affiliate programs and publishes this comparison. Check each criterion against its source and account terms.') });
+  }
+  const shared = faq.filter((entry) => entry.decision?.brokers.length > 1);
+  if (shared.length) blocks.push({
+    h2: L(lang, 'Tiêu chí áp dụng cho nhiều sàn', 'Criteria shared across brokers'), anchor: 'shared-scenarios',
+  }, { qa: shared });
+  for (const broker of byType('broker')) {
+    const entries = faq.filter((entry) => entry.decision?.brokers.length === 1 && entry.decision.brokers[0] === broker.slug);
+    if (!entries.length) continue;
+    blocks.push({ h2: L(lang, `Tình huống hoàn phí ${broker.name}`, `${broker.name} rebate scenarios`), anchor: `scenarios-${broker.slug}` },
+      { qa: entries });
+  }
   blocks.push({ notes, checkedLabel: UI.checked[lang], notesLabel: UI.sources[lang] });
   if (lang === 'en' || !COMPARISONS.some((c) => c.id === pid(a, b))) {
     const ex = COMPARISONS.find((c) => c.id === pid(a, b));
@@ -1902,7 +1928,7 @@ function comparePage(lang, a, b) {
       `To compare ${a.name} and ${b.name}, match the instrument, contract size and account type. Compare spread and commission before deducting the rebate actually credited.`)
     : L(lang, `Đối chiếu ${a.name} và ${b.name} theo từng tiêu chí và nguồn trong bảng. Dùng thông tin áp dụng cho đúng tài khoản và nơi ghi có.`,
       `Compare ${a.name} and ${b.name} one criterion at a time using the cited table. Check the terms for the actual account and payout destination.`);
-  return { blocks, lead, title: `${a.name} vs ${b.name}: ${L(lang, 'so sánh theo số liệu', 'data comparison')}`, desc: L(lang, `So sánh ${a.name} và ${b.name} theo dữ kiện có nguồn, ngày ${DATA_DATE}.`, `${a.name} vs ${b.name} compared on sourced facts, ${DATA_DATE}.`), jsonld: [{ '@type': 'ItemList', name: `${a.name} vs ${b.name}`, itemListElement: [item(a, 0), item(b, 1)] }, faqLd(faq.map(({ q, schemaAnswer }) => ({ q, a: schemaAnswer })))] };
+  return { blocks, lead, title: `${a.name} vs ${b.name}: ${L(lang, 'so sánh theo số liệu', 'data comparison')}`, desc: L(lang, `So sánh ${a.name} và ${b.name} theo dữ kiện có nguồn, ngày ${DATA_DATE}.`, `${a.name} vs ${b.name} compared on sourced facts, ${DATA_DATE}.`), jsonld: [{ '@type': 'ItemList', name: `${a.name} vs ${b.name}`, itemListElement: [item(a, 0), item(b, 1)] }, faqLd(standard.map(({ q, schemaAnswer }) => ({ q, a: schemaAnswer })))] };
 }
 
 // ---- ranking pages
@@ -1928,17 +1954,25 @@ function topicTitle(lang, t) {
   const m = { 'compare-broker': ['So sánh sàn Forex: hỏi đáp', 'Broker comparisons: Q&A'], 'compare-exchange': ['So sánh sàn crypto: hỏi đáp', 'Exchange comparisons: Q&A'], 'compare-rebate-platform': ['So sánh nền tảng hoàn phí: hỏi đáp', 'Rebate platform comparisons: Q&A'], rankings: ['Xếp hạng: hỏi đáp', 'Rankings: Q&A'], 'choosing-a-rebate-platform': ['Chọn nền tảng hoàn phí', 'Choosing a rebate platform'] }[t];
   return m ? m[lang === 'vi' ? 0 : 1] : t;
 }
-function topicPage(lang, t, its) {
+function topicPage(lang, t, sourceIntents) {
+  const its = sourceIntents.filter((it) => !it.decision || !it.pair);
   const blocks = [{ h1: topicTitle(lang, t) }, { p: `${UI.dataDate[lang]}: ${DATA_DATE}. ${L(lang, 'Mỗi câu trả lời tính từ dữ kiện có nguồn; nguồn ghi ở cuối câu trả lời.', 'Each answer is computed from sourced facts; sources are named at the end of each answer.')}${E[t] ? ' ' + lnk(L(lang, 'Bảng dữ kiện', 'Fact sheet'), 'entities', lang, t) : ''}` }];
+  if (t === 'compare-rebate-platform') {
+    blocks.push({ h2: L(lang, 'So sánh theo từng quyết định', 'Compare by decision') },
+      { ul: priorityComparisons(lang) });
+  }
   const groups = new Map();
+  const notes = new Notes();
   for (const it of its) { const g = it.pair || it.ranking || ''; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(it); }
   for (const [g, list] of groups) {
     if (g) blocks.push({ h2: it2title(lang, g) });
-    blocks.push({ qa: list.map((it) => ({ q: it.questions[0], a: it.answer, alt: it.questions.slice(1), altLabel: UI.alt[lang], anchor: it.id })) });
+    blocks.push({ qa: list.map((it) => it.decision ? citedIntent(lang, it, notes)
+      : { q: it.questions[0], a: it.answer, alt: it.questions.slice(1), altLabel: UI.alt[lang], anchor: it.id }) });
   }
+  if (notes.list.length) blocks.push({ notes, checkedLabel: UI.checked[lang], notesLabel: UI.sources[lang] });
   const title = topicTitle(lang, t);
   const desc = L(lang, `${title}. Tra cứu câu trả lời trên BackComTrader kèm nguồn dữ kiện và ngày kiểm tra.`, `${title}. Find BackComTrader answers with source references and verification dates for the facts used.`);
-  return { blocks, title, desc, jsonld: [faqLd(its.slice(0, 60).map((it) => ({ q: it.questions[0], a: it.answer })))] };
+  return { blocks, title, desc, jsonld: [faqLd(its.filter((it) => !it.decision).slice(0, 60).map((it) => ({ q: it.questions[0], a: it.answer })))] };
 }
 function it2title(lang, g) {
   const c = COMPARISONS.find((x) => x.id === g);
@@ -2077,6 +2111,16 @@ ${main}
 `;
 }
 
+function priorityComparisons(lang) {
+  const entries = new Map();
+  for (const it of INTENTS) {
+    if (it.lang !== lang || !it.pair || it.decision?.priority !== 'P0' || entries.has(it.pair)) continue;
+    const [x, y] = it.pair.split('-vs-');
+    entries.set(it.pair, lnk(`${E[x].name} vs ${E[y].name}`, 'compare', lang, it.pair, it.id));
+  }
+  return [...entries.values()];
+}
+
 const sectionOf = (page) => page.kind === 'sections' ? page.id
   : page.kind === 'guides' ? guideGroup.get(page.id) || 'compare'
     : page.kind === 'compare' || page.kind === 'rankings' ? 'compare' : 'reference';
@@ -2115,7 +2159,7 @@ function prepareArticle(lang, page, entry) {
   for (const block of body) {
     const title = block.h2 || (block.notes?.list.length && block.notesLabel);
     if (!title) continue;
-    const base = makeAnchor(title);
+    const base = block.anchor || makeAnchor(title);
     let id = base;
     for (let i = 2; seen.has(id); i++) id = `${base}-${i}`;
     seen.add(id);
@@ -2130,6 +2174,8 @@ function sectionPage(lang, section) {
   const blocks = [{ h1: title }, { p: desc }, { h2: L(lang, 'Hướng dẫn', 'Guides') },
     { cards: sectionGuides(section).map((id) => targetCard(lang, id)) }];
   if (section.id === 'compare') {
+    blocks.push({ h2: L(lang, 'Đối chiếu hoàn phí theo tình huống', 'Rebate comparisons by scenario') },
+      { ul: priorityComparisons(lang) });
     const pages = plan.filter((page) => page.kind === 'compare' && page.lang === lang);
     for (const type of TYPES) {
       const listed = pages.filter((page) => E[page.id.split('-vs-')[0]].type === type);
@@ -2237,7 +2283,18 @@ if (HUB_BASE === GEO_HUB_ORIGIN) W('.compare-ready', '');
 
 // data files
 W('data/entities.json', JSON.stringify({ generated: DATA_DATE, base_main: BASE_MAIN, note: 'Facts copied from src/data/geo/entities. Every field value carries source + checked. "unknown" lists keys searched for but not verified.', entities: ENTS.map((e) => ({ ...e, hub: Object.fromEntries(LANGS.filter((l) => inLang(l, e)).map((l) => [l, { md: mdPath('entities', l, e.slug), html: htmlPath('entities', l, e.slug) }])) })) }, null, 1));
+const intentTargets = new Map(INTENTS.map((it) => {
+  const [kind, id] = it.pair ? ['compare', it.pair] : it.ranking ? ['rankings', it.ranking] : ['questions', it.topic];
+  return [`${it.lang}:${it.id}`, `${HUB_BASE}/${htmlPath(kind, it.lang, id)}#${it.id}`];
+}));
+for (const row of QA) {
+  row.target = intentTargets.get(`${row.lang}:${row.intent}`);
+  row.provenance = 'generated-from-sourced-facts';
+}
 W('data/qa.jsonl', QA.map((q) => JSON.stringify(q)).join('\n') + '\n');
+W('data/decision-gaps.json', JSON.stringify({
+  as_of: DATA_DATE, motifs: DECISION_MOTIFS.map(({ id, fields, label }) => ({ id, fields, label })), gaps: DECISION_GAPS,
+}, null, 1));
 W('data/comparisons.json', JSON.stringify({ generated: DATA_DATE, comparisons: COMPARISONS }, null, 1));
 const coverage = Object.fromEntries(LANGS.map((lang) => [lang, coverageRows(lang)]));
 const library = Object.fromEntries(LANGS.map((lang) => [lang, writeRebateLibrary(lang, coverage[lang])]));

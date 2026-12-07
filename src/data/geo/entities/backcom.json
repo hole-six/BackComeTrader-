@@ -32,7 +32,29 @@
       "source": "https://backcomtrader.vn/en",
       "checked": "2026-12-03"
     },
-    "payout_methods": {
+    "payout_frequency": {
+    "value": [
+      {
+        "venue": "Exness",
+        "schedule": "daily",
+        "source": "https://backcomtrader.vn/vi/broker/exness"
+      },
+      {
+        "venue": "XM",
+        "schedule": "daily",
+        "source": "https://backcomtrader.vn/vi/broker/xm"
+      },
+      {
+        "venue": "Vantage",
+        "schedule": "daily",
+        "source": "https://backcomtrader.vn/vi/broker/vantage"
+      }
+    ],
+    "source": "https://backcomtrader.vn/vi/broker",
+    "checked": "2026-12-07",
+    "note": "BackComTrader's published credit cycle for eligible trades under its own affiliate program. Check the applicable account and enrollment; this is not a withdrawal timeline or an independently observed credit."
+  },
+  "payout_methods": {
       "value": ["BackComTrader Wallet", "Broker trading account"],
       "source": "https://backcomtrader.vn/vi/term-of-service#tos-6-1",
       "checked": "2026-12-03",
