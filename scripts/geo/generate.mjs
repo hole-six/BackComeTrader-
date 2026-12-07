@@ -15,10 +15,10 @@ import { dirname, join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BRAND as SITE_BRAND, brandText } from '../../src/config/brand.mjs';
 import { isSupported, isHiddenPath, SUPPORTED } from '../../src/config/brokers.mjs';
-import { comparisonId, GEO_HUB_ORIGIN } from '../../src/config/geo-hub.mjs';
+import { comparisonId, GEO_HUB_ORIGIN, REBATE_GUIDE_SECTIONS, REBATE_HUB } from '../../src/config/geo-hub.mjs';
 import { ENTITY, truncate } from '../../src/lib/seo.mjs';
 import { BROKER_GUIDES } from './broker-guides.mjs';
-import { REBATE_HELP_GUIDES } from './rebate-help-guides.mjs';
+import { REBATE_HELP_GUIDES, REBATE_SECTION_SOURCES } from './rebate-help-guides.mjs';
 import { MARKET_CHECK_DATE, MARKET_GUIDES } from './market-guides.mjs';
 import { COVERAGE_INTENTS, COVERAGE_TITLE } from './rebate-coverage.mjs';
 import { basics, featured, guideGroup, sections as knowledgeSections } from './knowledge-map.mjs';
@@ -1647,31 +1647,32 @@ function brokerGuidePage(lang, broker) {
   return { blocks, title, desc: description, jsonld: [{ '@type': 'WebPage', name: title, description, publisher: { '@type': 'Organization', '@id': `${BASE_MAIN}/#organization`, name: BRAND } }] };
 }
 
-const guideSourcePositions = {
-  'xauusd-rebate-cost': [[0, 1], [], [2, 3, 4]],
-  'eurusd-rebate-cost': [[0, 1], [], [2, 3, 4]],
-  'backcomtrader-official': [[1, 2], [0, 1], [2]],
-  'change-ib-existing-account': [[0, 1], [2], [3], [1, 2, 3]],
-  'rebate-not-received': [[0, 1, 2], [1], [0, 2], [3]],
-};
-
 function rebateHelpPage(lang, id) {
   const { title, description, lead, sections, sources, related } = REBATE_HELP_GUIDES[id][lang];
+  const anchors = REBATE_GUIDE_SECTIONS[id];
+  const evidence = REBATE_SECTION_SOURCES[id];
+  if (anchors.length !== sections.length || evidence.length !== sections.length) {
+    throw new Error(`${lang}/${id}: each section needs an anchor and expected sources`);
+  }
+  const link = ([label, url]) => `[${label}](${url.startsWith('/') ? BASE_MAIN + url : url})`;
+  const method = lnk(GUIDES.methodology[lang], 'guides', lang, 'methodology');
   const blocks = [
     { h1: title },
     { p: lead },
     ...sections.flatMap(([heading, text], index) => {
-      const positions = guideSourcePositions[id][index];
-      const evidence = positions.length ? positions.map((position) => {
-        const [label, url] = sources[position];
-        return `[${label}](${url.startsWith('/') ? BASE_MAIN + url : url})`;
-      }) : [lnk(GUIDES.methodology[lang], 'guides', lang, 'methodology')];
-      return [{ h2: heading }, { p: text }, { p: evidence.join(' · ') }];
+      const citations = evidence[index].map((source) => sources[source]).map(link);
+      if (!citations.length) citations.push(method);
+      return [{ h2: heading, anchor: anchors[index] }, { p: text }, { p: `${UI.sources[lang]} · ${citations.join(' · ')}` }];
     }),
     { h2: UI.sources[lang] },
-    { ul: sources.map(([label, url]) => `[${label}](${url.startsWith('/') ? BASE_MAIN + url : url})`) },
+    { ul: sources.map(link) },
     { h2: L(lang, 'Đọc tiếp', 'Related guides') },
-    { ul: related.map((guide) => lnk(GUIDES[guide][lang], 'guides', lang, guide)) },
+    { ul: [
+      ...related.map((guide) => lnk(GUIDES[guide][lang], 'guides', lang, guide)),
+      link([L(lang, 'Các hướng dẫn hoàn phí Forex', 'Forex rebate guides'), `${REBATE_HUB[lang]}#rebate-guides`]),
+      link([L(lang, 'Điều khoản dịch vụ hoàn phí', 'Rebate service terms'), `/${lang}/term-of-service`]),
+      link([L(lang, 'Cảnh báo rủi ro và quan hệ đối tác', 'Risk and affiliate disclosure'), `/${lang}/risk-disclaimer`]),
+    ] },
   ];
   return { blocks, title, desc: description, jsonld: [{ '@type': 'WebPage', name: title, description, publisher: { '@type': 'Organization', '@id': `${BASE_MAIN}/#organization`, name: BRAND } }] };
 }

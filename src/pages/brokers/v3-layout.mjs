@@ -16,6 +16,7 @@
 //                                               article, related-tools bento strip at the end
 import { CONTACT } from '../../config/brand.mjs';
 import { BACKCOM_EXPLAINER, geoComparisonUrl, geoGuideUrl, geoHubIndex } from '../../config/geo-hub.mjs';
+import { rebateReadingSection } from '../../lib/rebate-reading.mjs';
 
 export default async () => [];
 
@@ -344,5 +345,6 @@ export function compareV3(body, { lang, rows, brokers, licOf }) {
   b = b.replace(/<div class="bct-below ([^"]*)">/, (m, c) => `<div class="bct-below ${c} bkv-rail">`);
   const research = lang === 'vi' ? 'Xem phương pháp, nguồn và bảng đối chiếu các sàn Forex' : 'See the methodology, sources and Forex broker comparisons';
   b = b.replace(/(<section class="bct-guide"[^>]*>)/, `$1${kicker(2, lang === 'vi' ? 'Hướng dẫn' : 'Guide')}<p><a class="v3-link" href="${geoHubIndex(lang)}">${research}</a></p>`);
-  return b;
+  const guide = find(b, '<section class="bct-guide"');
+  return guide ? insertAt(b, guide.end, rebateReadingSection(lang)) : b;
 }
