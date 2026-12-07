@@ -11,7 +11,10 @@ const asJson = (s) => {
   try { v = JSON.parse(s); } catch { return cleanText(s); }
   return JSON.stringify(cleanJson(v), null, /^[[{]\s*\n/.test(s) ? 2 : 0);
 };
-const BY_EXT = { '.html': cleanHtml, '.svg': cleanHtml, '.xml': cleanHtml, '.json': asJson, '.webmanifest': asJson, '.js': cleanJs, '.mjs': cleanJs, '.md': cleanText, '.txt': cleanText };
+const asJsonLines = (s) => s.split('\n').map((line) =>
+  line.trim() ? JSON.stringify(cleanJson(JSON.parse(line))) : line).join('\n');
+const BY_EXT = { '.html': cleanHtml, '.svg': cleanHtml, '.xml': cleanHtml, '.json': asJson,
+  '.jsonl': asJsonLines, '.webmanifest': asJson, '.js': cleanJs, '.mjs': cleanJs, '.md': cleanText, '.txt': cleanText };
 
 let changed = 0, left = 0;
 const where = [];

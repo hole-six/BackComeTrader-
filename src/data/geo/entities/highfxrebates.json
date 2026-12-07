@@ -82,12 +82,32 @@
       "checked": "2026-12-01"
     },
     "payout_frequency": {
-      "value": "Depends on the broker/exchange: \"direct\" option pays to the trading account; \"HFR\" option credits the HFR account daily, weekly or monthly. Withdrawal requests processed within 1-2 working days",
-      "source": "https://highfxrebates.com/help-center/",
-      "checked": "2026-12-01"
+      "value": [
+        {
+          "venue": "Vantage Markets",
+          "schedule": "weekly for Standard STP and Raw ECN; quarterly for Pro ECN",
+          "schedule_vi": "hằng tuần với Standard STP và Raw ECN; hằng quý với Pro ECN",
+          "source": "https://highfxrebates.com/broker/vantage-markets/?tab=rebates"
+        }
+      ],
+      "source": "https://highfxrebates.com/broker/vantage-markets/?tab=rebates",
+      "checked": "2026-12-07",
+      "note": "Published broker- and account-specific credit schedule. The XM page and linked rate sheet describe different cycles; no XM schedule has been normalized."
     },
     "payout_methods": {
       "value": [
+        {
+          "venue": "Vantage Markets",
+          "method": "credited to the HighFxRebates account",
+          "method_vi": "ghi có vào tài khoản HighFxRebates",
+          "source": "https://highfxrebates.com/broker/vantage-markets/?tab=rebates"
+        },
+        {
+          "venue": "XM",
+          "method": "credited to XM MyWallet",
+          "method_vi": "ghi có vào XM MyWallet",
+          "source": "https://highfxrebates.com/broker/xm/"
+        },
         {
           "method": "direct to trading account (direct option)",
           "source": "https://highfxrebates.com/help-center/"
@@ -106,7 +126,7 @@
         }
       ],
       "source": "https://highfxrebates.com/help-center/",
-      "checked": "2026-12-01"
+      "checked": "2026-12-07"
     },
     "withdrawal_terms": {
       "value": "A minimum withdrawal may apply per payment method (shown in the account withdrawal section); fees per method listed in a table on the help center",
@@ -148,6 +168,8 @@
   ],
   "sources": [
     "https://highfxrebates.com/",
+    "https://highfxrebates.com/broker/vantage-markets/?tab=rebates",
+    "https://highfxrebates.com/broker/xm/",
     "https://highfxrebates.com/help-center/",
     "https://highfxrebates.com/forex-rebates-list/",
     "https://highfxrebates.com/crypto-exchange-rebates-list/"

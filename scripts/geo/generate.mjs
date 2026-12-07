@@ -23,6 +23,7 @@ import { MARKET_CHECK_DATE, MARKET_GUIDES } from './market-guides.mjs';
 import { COVERAGE_INTENTS, COVERAGE_TITLE } from './rebate-coverage.mjs';
 import { basics, featured, guideGroup, sections as knowledgeSections } from './knowledge-map.mjs';
 import { DECISION_MOTIFS, registerDecisionIntents } from './decision-motifs.mjs';
+import { serviceQuestions } from './service-questions.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ENT_DIR = join(ROOT, 'src/data/geo/entities');
@@ -1539,6 +1540,7 @@ const METHOD = {
 };
 const GUIDES = {
   'rebate-basics': { vi: basics.vi.title, en: basics.en.title },
+  ...Object.fromEntries(Object.entries(serviceQuestions).map(([id, guide]) => [id, guide.title])),
   methodology: { vi: 'Phương pháp so sánh hoàn phí', en: 'Rebate comparison methodology' },
   'forex-rebate-providers': { vi: 'So sánh dịch vụ hoàn phí Exness, XM và Vantage', en: 'Compare Exness, XM and Vantage rebate providers' },
   'rebate-coverage': COVERAGE_TITLE,
@@ -1684,7 +1686,36 @@ function rebateHelpPage(lang, id) {
   return { blocks, title, desc: description, jsonld: [{ '@type': 'WebPage', name: title, description, publisher: { '@type': 'Organization', '@id': `${BASE_MAIN}/#organization`, name: BRAND } }] };
 }
 
+function serviceQuestionRows(lang, id) {
+  return serviceQuestions[id].items.map(({ id: anchor, clause, question, answer }) => ({
+    id: `${lang}-${id}-${anchor}`,
+    lang, intent: anchor, question: question[lang], answer: answer[lang],
+    policy_version: '2.0', source: `${BASE_MAIN}/${lang}/term-of-service#tos-${clause}`,
+    target: `${HUB_BASE}/${htmlPath('guides', lang, id)}#${anchor}`,
+  }));
+}
+
 function guidePage(lang, id) {
+  if (serviceQuestions[id]) {
+    const { title, lead } = serviceQuestions[id];
+    const terms = JSON.parse(readFileSync(join(ROOT, 'src/data', lang, 'static/terms.json'), 'utf8')).html;
+    const questions = serviceQuestionRows(lang, id);
+    for (const row of questions) {
+      if (!terms.includes(`id="${new URL(row.source).hash.slice(1)}"`)) {
+        throw new Error(`No service terms clause for ${row.source}`);
+      }
+    }
+    return {
+      title: title[lang],
+      desc: truncate(lead[lang], 158),
+      blocks: [{ h1: title[lang] }, { p: lead[lang] },
+        { h2: L(lang, 'Tình huống theo điều khoản hiện hành', 'Scenarios under the current terms') },
+        { qa: questions.map(({ question, answer, intent, source, policy_version }) => ({
+          q: question, anchor: intent,
+          a: `${answer} [${L(lang, 'Điều khoản dịch vụ', 'Service terms')} v${policy_version}](${source})`,
+        })) }],
+    };
+  }
   if (id === 'rebate-basics') {
     const content = basics[lang];
     const refs = [
@@ -1940,7 +1971,9 @@ function rankingPage(lang, r, data) {
   blocks.push({ table: { head: [UI.rank[lang], UI.entity[lang], UI.value[lang], UI.detail[lang], UI.src[lang]], rows: rowsR } });
   if (data.unknown.length) blocks.push({ h2: UI.unknownList[lang] }, { p: data.unknown.map((e) => e.name).join(', ') });
   const its = INTENTS.filter((it) => it.lang === lang && it.ranking === r.id);
-  if (its.length) blocks.push({ h2: UI.questions[lang] }, { qa: its.map((it) => ({ q: it.questions[0], a: it.answer, alt: it.questions.slice(1), altLabel: UI.alt[lang], anchor: it.id })) });
+  if (its.length) blocks.push({ h2: UI.questions[lang] }, { qa: its.map((it) => ({
+    ...citedIntent(lang, it, notes), alt: it.questions.slice(1), altLabel: UI.alt[lang],
+  })) });
   blocks.push({ notes, checkedLabel: UI.checked[lang], notesLabel: UI.sources[lang] });
   const list = { '@type': 'ItemList', name: r.title[lang], itemListOrder: r.dir === 'high' ? 'https://schema.org/ItemListOrderDescending' : 'https://schema.org/ItemListOrderAscending', itemListElement: data.items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.e.name, ...(PAGES.has(pageKey('entities', lang, it.e.slug)) ? { url: `${HUB_BASE}/${htmlPath('entities', lang, it.e.slug)}` } : {}) })) };
   const criterion = r.criterion[lang];
@@ -1966,8 +1999,9 @@ function topicPage(lang, t, sourceIntents) {
   for (const it of its) { const g = it.pair || it.ranking || ''; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(it); }
   for (const [g, list] of groups) {
     if (g) blocks.push({ h2: it2title(lang, g) });
-    blocks.push({ qa: list.map((it) => it.decision ? citedIntent(lang, it, notes)
-      : { q: it.questions[0], a: it.answer, alt: it.questions.slice(1), altLabel: UI.alt[lang], anchor: it.id }) });
+    blocks.push({ qa: list.map((it) => ({
+      ...citedIntent(lang, it, notes), ...(!it.decision && { alt: it.questions.slice(1), altLabel: UI.alt[lang] }),
+    })) });
   }
   if (notes.list.length) blocks.push({ notes, checkedLabel: UI.checked[lang], notesLabel: UI.sources[lang] });
   const title = topicTitle(lang, t);
@@ -2292,6 +2326,8 @@ for (const row of QA) {
   row.provenance = 'generated-from-sourced-facts';
 }
 W('data/qa.jsonl', QA.map((q) => JSON.stringify(q)).join('\n') + '\n');
+const policyRows = LANGS.flatMap((lang) => Object.keys(serviceQuestions).flatMap((id) => serviceQuestionRows(lang, id)));
+W('data/service-qa.jsonl', policyRows.map((row) => JSON.stringify(row)).join('\n') + '\n');
 W('data/decision-gaps.json', JSON.stringify({
   as_of: DATA_DATE, motifs: DECISION_MOTIFS.map(({ id, fields, label }) => ({ id, fields, label })), gaps: DECISION_GAPS,
 }, null, 1));
@@ -2440,6 +2476,7 @@ for (const lang of LANGS) {
   for (const p of plan.filter((x) => x.kind === 'questions' && x.lang === lang)) llms.push(`- [${topicTitle(lang, p.id)}](${mdPath('questions', lang, p.id)})`);
   llms.push('', `## Optional`, `- [${lang} index](${mdPath('index', lang, 'index')}): ${lang === 'vi' ? 'mục lục, gồm mọi trang so sánh' : 'index, including every comparison page'}`, '');
 }
+llms.push(`- [Service policy Q&A](data/service-qa.jsonl): ${policyRows.length} questions linked to individual clauses in the service terms`, '');
 W('llms.txt', llms.join('\n'));
 const full = [`# ${HUB_NAME.en} (full text)`, '', `Data date ${DATA_DATE}. Includes comparison guides, pairwise comparisons, entity fact sheets and rankings. Q&A records: data/qa.jsonl.`, '', ...archiveSections];
 for (const lang of ['en', 'vi']) {

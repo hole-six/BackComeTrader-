@@ -103,7 +103,11 @@ function factRefs(provider, broker, axis, venueSlug) {
   const inScope = (value) => value != null && value.scope !== 'crypto'
     && (!value.venue || value.venue === 'all' || venueSlug(value.venue) === broker.slug)
     && shownValue(value) != null && !OUT_OF_SCOPE.test(String(shownValue(value)));
-  if (Array.isArray(raw)) return raw.flatMap((value, i) => inScope(value) ? [[provider, key, String(i)]] : []);
+  if (Array.isArray(raw)) {
+    const matches = raw.flatMap((value, i) => inScope(value) ? [[provider, key, String(i)]] : []);
+    const venueSpecific = matches.filter(([, , index]) => venueSlug(raw[index].venue) === broker.slug);
+    return venueSpecific.length ? venueSpecific : matches;
+  }
   return inScope(raw) ? [[provider, key, '']] : [];
 }
 
@@ -113,6 +117,9 @@ function axisText(lang, axis, A, refs, formatNumber) {
   return values.map((value) => {
     if (typeof value === 'number') return formatNumber(value);
     const result = shownValue(value);
+    if (lang === 'vi' && value?.[axis === 'methods' ? 'method_vi' : 'schedule_vi']) {
+      return value[axis === 'methods' ? 'method_vi' : 'schedule_vi'];
+    }
     return lang === 'vi' && axis === 'schedule' && result === 'daily' ? 'hằng ngày' : result;
   }).join('; ');
 }
