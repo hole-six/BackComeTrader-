@@ -10,7 +10,7 @@ export const sections = [
     'Đặt các nhà cung cấp cạnh nhau theo cùng sàn, loại tài khoản, lịch trả và nơi ghi có.',
     'Compare providers using the same broker, account type, payout cycle and credit destination.'),
     guides: ['forex-rebate-providers', 'exness-rebates', 'xm-rebates', 'vantage-rebates', 'compare-rebate-credit',
-      'exness-account-comparison', 'vantage-commission-currency-comparison'] },
+      'exness-account-comparison', 'vantage-commission-currency-comparison', 'exness-extra-reward-comparison'] },
   { id: 'accounts', name: bi('Tài khoản & IB', 'Accounts & IB'), summary: bi(
     'Xác định tài khoản đủ điều kiện và cách xác nhận liên kết hoặc đổi đối tác.',
     'Check which account qualifies and how to verify enrollment or an introducing-broker change.'),
@@ -28,7 +28,8 @@ export const sections = [
     'Tìm đúng lệnh, kỳ xử lý và nơi ghi có khi số tiền thực nhận khác dự kiến.',
     'Find the right trade, processing cycle and destination when the credited amount differs.'),
     guides: ['rebate-not-received', 'rebate-wallet-terms', 'rebate-complaints-terms', 'mt5-rebate-reconciliation',
-      'fxpayback-rebate-reconciliation', 'fxpayback-rebate-disputes'] },
+      'fxpayback-rebate-reconciliation', 'fxpayback-rebate-disputes', 'exness-turbo-rebate-reconciliation',
+      'rebate-payment-calendar-comparison', 'rebate-ledger-checks'] },
   { id: 'reference', name: bi('Dữ liệu & nguồn', 'Data & sources'), summary: bi(
     'Tra hồ sơ sàn, nguồn công bố, phương pháp kiểm tra và tài liệu dạng văn bản.',
     'Look up broker profiles, published sources, the comparison method and plain-text references.'),
