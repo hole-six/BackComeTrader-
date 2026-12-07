@@ -1958,6 +1958,15 @@ const faqLd = (faq) => (faq.length ? { '@type': 'FAQPage', mainEntity: faq.map((
 const COMPARISONS = [];
 function citedIntent(lang, it, notes) {
   const source = L(lang, / Nguồn: .*?\. Dữ liệu kiểm tra ngày /, / Source: .*?\. Data checked /);
+  if (it.decision?.motif === 'eligibility') {
+    const disclosure = L(lang,
+      'BackComTrader công bố nội dung này và có thể nhận hoa hồng giới thiệu từ sàn.',
+      'BackComTrader publishes this content and may earn broker referral commissions.');
+    const credit = it.sources.map((url) => `[${new URL(url).hostname}](${url})`).join(' · ');
+    const answer = it.answer.split(L(lang, ' Nguồn:', ' Source:'), 1)[0];
+    return { q: it.questions[0], a: `${answer} ${disclosure} ${credit}`, schemaAnswer: answer,
+      anchor: it.id, decision: it.decision };
+  }
   const citations = notes.fnRefs(it.facts);
   const checked = L(lang, ' Dữ liệu kiểm tra ngày ', ' Data checked ');
   const credit = citations ? ` ${UI.sources[lang]} ${citations}.` : '';
