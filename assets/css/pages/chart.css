@@ -929,3 +929,8 @@ body.page-chart > header { padding-top: env(safe-area-inset-top); padding-left: 
   .ch-oc-row .ch-lyr-v { font-size: 11px; white-space: nowrap; }
   .ch-oc-d { display: none; }
 }
+
+/* drawing toolbar: pinned, scrolls sideways on narrow screens, out of the way while dragging */
+.ch-dtb { overflow-x: auto; scrollbar-width: none; touch-action: pan-x; }
+.ch-dtb > * { flex: none; }
+.ch-dtb.is-dragging { visibility: hidden; }

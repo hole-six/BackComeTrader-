@@ -477,17 +477,17 @@
       tb.hidden = false; placeToolbar();
     }
     function placeToolbar() {
-      if (tb.hidden || !sel || !map) return;
-      const g = geo(sel); const ys = g.P.map((p) => p.y).filter((v) => !isNaN(v)); const xs = g.P.map((p) => p.x).filter((v) => !isNaN(v));
-      if (!ys.length) return;
-      let x = xs.reduce((s, v) => s + v, 0) / xs.length, y = Math.min(...ys) - 48;
-      if (sel.type === 'hline') x = W / 2;
-      if (sel.type === 'vline') y = 12;
-      if (y < 8) y = Math.max(...ys) + 16;
+      if (tb.hidden || !sel) return;
+      // fixed place (top centre of the price pane): it must not follow the drawing and cover the prices being set
+      tb.style.maxWidth = Math.max(120, W - 8) + 'px';
       const w = tb.offsetWidth || 260;
-      tb.style.left = Math.max(4, Math.min(W - w - 4, x - w / 2)) + 'px';
-      tb.style.top = Math.max(4, Math.min(H - 44, y)) + 'px';
+      tb.style.left = Math.max(4, Math.round((W - w) / 2)) + 'px';
+      tb.style.top = '6px';
     }
+    // out of sight while a drawing is being moved or resized
+    const dim = (on) => tb.classList.toggle('is-dragging', on);
+    // presses on the toolbar belong to the toolbar: the capture listeners on the chart must not treat them as chart presses
+    const onBar = (e) => tb.contains(e.target);
     tb.addEventListener('pointerdown', (e) => e.stopPropagation());
     tb.addEventListener('click', (e) => {
       const btn = e.target.closest('button'); if (!btn || !sel) return;
@@ -553,6 +553,7 @@
 
     function onDown(e) {
       consumed = false; ctrl = !!(e.ctrlKey || e.metaKey); touchK = e.pointerType === 'touch' ? 2.2 : 1; guide = null;
+      if (onBar(e)) return;
       if (e.button !== undefined && e.button !== 0) return;
       if (!map) return;
       const p = local(e); if (!inPane(p)) return;
@@ -596,7 +597,7 @@
       if (drag && drag.mode === 'brush') { const pt = toPoint(p.x, p.y, false); const last = pending.pts[pending.pts.length - 1]; if (Math.hypot(ptX(last) - p.x, py(last.p) - p.y) > 2) { pending.pts.push(pt); bump(); } return; }
       if (drag && drag.mode === 'create') { if (touchK > 1) guide = { x: p.x, y: p.y }; if (pending) { pending.pts[pending.pts.length - 1] = toPoint(p.x, p.y); bump(); } return; }
       if (drag) {
-        drag.moved = true;
+        drag.moved = true; dim(true);
         const d = drag.d, or = drag.orig;
         if (drag.hx != null && drag.mode !== 'body') { p.x = drag.hx + (p.x - drag.sx); p.y = drag.hy + (p.y - drag.sy); guide = { x: p.x, y: p.y }; }
         if (drag.mode === 'body') {
@@ -624,6 +625,7 @@
       }
     }
     function onUp(e) {
+      dim(false);
       if (guide) { guide = null; sig = ''; }
       if (alertDrag) { const a = alertDrag; alertDrag = null; if (a.moved && map) o.onAlertMove(a.id, yp(a.y)); sig = ''; return; }
       if (!drag) return;
@@ -646,7 +648,7 @@
     const onTouchMove = (e) => { if (drag || pending || alertDrag) { e.stopPropagation(); if (e.cancelable) e.preventDefault(); } };
     const onWinMove = (e) => { if (drag || alertDrag) onMove(e); };
     const onDbl = async (e) => {
-      if (!map) return; const p = local(e);
+      if (!map || onBar(e)) return; const p = local(e);
       if (pending && pending.type === 'path') { e.stopPropagation(); finishPending(); return; }
       const al = hitAlert(p.x, p.y); if (al) { e.stopPropagation(); if (o.onAlertEdit) o.onAlertEdit(al.id); return; }
       const h = hitTest(p.x, p.y); if (!h) return;
@@ -654,7 +656,7 @@
       if (o.onEdit) o.onEdit(h.d);
     };
     const onCtx = (e) => {
-      if (!map) return; const p = local(e); if (!inPane(p)) return;
+      if (!map || onBar(e)) return; const p = local(e); if (!inPane(p)) return;
       const h = hidden ? null : hitTest(p.x, p.y);
       if (!h) { // empty chart: pane context menu (price at the pointer, alert line under it)
         if (!o.onPaneContext || pending) return;
