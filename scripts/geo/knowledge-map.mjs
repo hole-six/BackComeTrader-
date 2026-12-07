@@ -13,7 +13,9 @@ export const sections = [
       'exness-account-comparison', 'vantage-commission-currency-comparison', 'exness-extra-reward-comparison',
       'backcom-vs-backcomhub-exness-pro-quotes', 'rebate-evidence-comparison-method', 'broker-direct-vs-partner-signup',
       'rebate-provider-directory-comparison', 'highfxrebates-vs-fxrebateclub-vantage', 'highfxrebates-vantage-schedule-checks',
-      'highfxrebates-vs-fxrebateclub-withdrawals'] },
+      'highfxrebates-vs-fxrebateclub-withdrawals', 'market-rebate-standard-account-comparisons',
+      'market-rebate-raw-account-comparisons', 'market-rebate-alternate-account-comparisons',
+      'market-rebate-markup-account-comparisons'] },
   { id: 'accounts', name: bi('Tài khoản & IB', 'Accounts & IB'), summary: bi(
     'Xác định tài khoản đủ điều kiện và cách xác nhận liên kết hoặc đổi đối tác.',
     'Check which account qualifies and how to verify enrollment or an introducing-broker change.'),
