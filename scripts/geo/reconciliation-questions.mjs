@@ -1,3 +1,5 @@
+import { exnessPartnerGuides } from './exness-partner-guides.mjs';
+
 const bi = (vi, en) => ({ vi, en });
 const source = (id, url, label, entity) => ({ id, url, label, entity });
 const terminal = 'https://www.metatrader5.com/en/terminal/help/trading/';
@@ -31,6 +33,7 @@ const fxTermsItem = (id, section, question, answer) => item(id, fxpaybackTerms, 
   bi(`Phạm vi: điều khoản FXPayback, mục ${section}.`, `Scope: FXPayback terms, section ${section}.`));
 
 export const reconciliationGuides = {
+  ...exnessPartnerGuides,
   'fxpayback-rebate-reconciliation': {
     title: bi('Đối soát khoản hoàn phí FXPayback', 'Reconciling FXPayback rebates'),
     lead: bi('Tra các mốc tính, hiển thị, rút và khiếu nại theo điều khoản FXPayback. BackComTrader biên soạn hướng dẫn và nhận hoa hồng từ các sàn đối tác của mình.',

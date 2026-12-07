@@ -5,11 +5,12 @@ export const sections = [
     'Hiểu nguồn tiền hoàn, điều kiện giao dịch và cách đọc số liệu trước khi chọn dịch vụ.',
     'Understand where rebates come from, which trades qualify and how to interpret published rates.'),
     guides: ['rebate-basics', 'rebate-coverage', 'backcomtrader-official', 'exness-rebate-records',
-      'getting-started-with-rebate-terms'] },
+      'getting-started-with-rebate-terms', 'exness-rebate-eligibility-checks'] },
   { id: 'compare', name: bi('So sánh', 'Comparisons'), summary: bi(
     'Đặt các nhà cung cấp cạnh nhau theo cùng sàn, loại tài khoản, lịch trả và nơi ghi có.',
     'Compare providers using the same broker, account type, payout cycle and credit destination.'),
-    guides: ['forex-rebate-providers', 'exness-rebates', 'xm-rebates', 'vantage-rebates', 'compare-rebate-credit'] },
+    guides: ['forex-rebate-providers', 'exness-rebates', 'xm-rebates', 'vantage-rebates', 'compare-rebate-credit',
+      'exness-account-comparison'] },
   { id: 'accounts', name: bi('Tài khoản & IB', 'Accounts & IB'), summary: bi(
     'Xác định tài khoản đủ điều kiện và cách xác nhận liên kết hoặc đổi đối tác.',
     'Check which account qualifies and how to verify enrollment or an introducing-broker change.'),
@@ -29,7 +30,8 @@ export const sections = [
     'Tra hồ sơ sàn, nguồn công bố, phương pháp kiểm tra và tài liệu dạng văn bản.',
     'Look up broker profiles, published sources, the comparison method and plain-text references.'),
     guides: ['methodology', 'mt5-contract-specifications',
-      'exness-published-rate-reference', 'xm-published-rate-reference', 'vantage-published-rate-reference'] },
+      'exness-published-rate-reference', 'xm-published-rate-reference', 'vantage-published-rate-reference',
+      'exness-ib-reward-qualification'] },
 ];
 
 export const featured = ['rebate-basics', 'forex-rebate-providers', 'change-ib-existing-account',
