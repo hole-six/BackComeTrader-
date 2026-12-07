@@ -1501,7 +1501,10 @@ function renderMd(blocks) {
     else if (b.ul) out.push(b.ul.map((x) => `- ${x}`).join('\n'));
     else if (b.ol) out.push(b.ol.map((x, i) => `${i + 1}. ${x}`).join('\n'));
     else if (b.table) out.push([`| ${b.table.head.map(mdEsc).join(' | ')} |`, `| ${b.table.head.map(() => '---').join(' | ')} |`, ...b.table.rows.map((r) => `| ${r.map(mdEsc).join(' | ')} |`)].join('\n'));
-    else if (b.qa) out.push(b.qa.map((q) => `<a id="${hEsc(q.anchor)}"></a>\n### ${q.q}\n\n${q.a}${q.alt?.length ? `\n\n${q.altLabel}: ${q.alt.join(' · ')}` : ''}`).join('\n\n'));
+    else if (b.qa) out.push(b.qa.map((q) => {
+      const anchors = [q.anchor, ...(q.anchorAliases || [])].map((id) => `<a id="${hEsc(id)}"></a>`).join('\n');
+      return `${anchors}\n### ${q.q}\n\n${q.a}${q.alt?.length ? `\n\n${q.altLabel}: ${q.alt.join(' · ')}` : ''}`;
+    }).join('\n\n'));
     else if (b.notes?.list.length) {
       out.push(`## ${b.notesLabel}`, b.notes.list.map((n, i) => `[^${i + 1}]: ${n.url}${n.checked ? ` (${b.checkedLabel} ${n.checked})` : ''}`).join('\n'));
     }
@@ -1522,7 +1525,10 @@ function renderHtmlBody(blocks) {
     else if (b.ul) out.push(`<ul>${b.ul.map((x) => `<li>${inlineHtml(x)}</li>`).join('')}</ul>`);
     else if (b.ol) out.push(`<ol>${b.ol.map((x) => `<li>${inlineHtml(x)}</li>`).join('')}</ol>`);
     else if (b.table) out.push(`<div class="tw"><table><thead><tr>${b.table.head.map((h) => `<th scope="col">${inlineHtml(h)}</th>`).join('')}</tr></thead><tbody>${b.table.rows.map((r) => `<tr>${r.map((c, i) => (i === 0 ? `<th scope="row">${inlineHtml(c)}</th>` : `<td>${inlineHtml(c)}</td>`)).join('')}</tr>`).join('')}</tbody></table></div>`);
-    else if (b.qa) out.push(`<div class="qa">${b.qa.map((q) => `<section class="q" id="${q.anchor}"><h3>${inlineHtml(q.q)}</h3><p>${inlineHtml(q.a)}</p>${q.alt?.length ? `<p class="alt"><span>${hEsc(q.altLabel)}:</span> ${q.alt.map(hEsc).join(' · ')}</p>` : ''}</section>`).join('')}</div>`);
+    else if (b.qa) out.push(`<div class="qa">${b.qa.map((q) => {
+      const aliases = (q.anchorAliases || []).map((id) => `<span id="${hEsc(id)}"></span>`).join('');
+      return `<section class="q" id="${q.anchor}">${aliases}<h3>${inlineHtml(q.q)}</h3><p>${inlineHtml(q.a)}</p>${q.alt?.length ? `<p class="alt"><span>${hEsc(q.altLabel)}:</span> ${q.alt.map(hEsc).join(' · ')}</p>` : ''}</section>`;
+    }).join('')}</div>`);
     else if (b.notes) { if (b.notes.list.length) out.push(`<section class="notes"${b.anchor ? ' id="' + hEsc(b.anchor) + '"' : ''} aria-label="${hEsc(b.notesLabel || 'Sources')}"><h2>${hEsc(b.notesLabel || 'Sources')}</h2><ol>${b.notes.list.map((n, i) => `<li id="fn-${i + 1}"><a href="${hEsc(n.url)}" rel="nofollow noopener">${hEsc(n.url)}</a>${n.checked ? ` <span class="muted">(${hEsc(b.checkedLabel)} ${n.checked})</span>` : ''}</li>`).join('')}</ol></section>`); }
   }
   return out.join('\n');
@@ -1736,10 +1742,10 @@ function sourcedGuidePage(lang, title, lead, rows) {
     title, desc: truncate(lead, 158),
     blocks: [{ h1: title }, { p: lead },
       { h2: L(lang, 'Câu hỏi theo tình huống', 'Questions by situation') },
-      { qa: rows.map(({ question, answer, condition, intent, refs, disclosure }) => {
+      { qa: rows.map(({ question, answer, condition, intent, refs, disclosure, anchorAliases }) => {
         const citations = [...new Map(refs.map((ref) => [ref.url, ref])).values()];
         const links = citations.map(({ label, url }) => `[${label}](${url})`).join(' · ');
-        return { q: question, anchor: intent, a: [answer, condition, disclosure, links].filter(Boolean).join(' ') };
+        return { q: question, anchor: intent, anchorAliases, a: [answer, condition, disclosure, links].filter(Boolean).join(' ') };
       }) }],
   };
 }

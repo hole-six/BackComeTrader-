@@ -34,20 +34,27 @@ const dateLabel = (timestamp) => timestamp.includes('T')
   ? `${timestamp.slice(0, 10)} ${timestamp.slice(11, 16)} UTC`
   : timestamp;
 
-function comparisonAnswer(lang, broker, symbol, table, quotes) {
+const comparisonAnchor = (broker, symbol) => `${broker}-${symbol.toLowerCase()}-break-even`;
+
+function comparisonAnswer(lang, broker, symbols, table, quotes) {
   const [left, right] = options[broker];
   const [a, b] = [left, right].map((key) => amount(quotes[key]));
   const gap = Math.round(Math.abs(a - b) * 10_000) / 10_000;
   const higher = table.accounts[a >= b ? left : right];
   const unit = formatMoney(lang, gap);
+  const symbolList = new Intl.ListFormat(lang).format(symbols);
   const scope = local(lang,
-    `Chỉ so nếu pháp nhân, mã ${symbol}, quy mô hợp đồng và khối lượng đã đóng tương đồng. ${basis[table.basis][lang]}`,
-    `Compare only when the entity, ${symbol} contract size and closed volume match. ${basis[table.basis][lang]}`);
+    `Chỉ so nếu pháp nhân, mã ${symbolList}, quy mô hợp đồng và khối lượng đã đóng tương đồng. ${basis[table.basis][lang]}`,
+    `Compare only when the entity, ${symbolList} contract size and closed volume match. ${basis[table.basis][lang]}`);
+  const groupedScope = local(lang,
+    `Áp dụng riêng cho từng mã ${symbolList} khi hai tài khoản cùng pháp nhân, quy mô hợp đồng và khối lượng đã đóng. ${basis[table.basis][lang]}`,
+    `Apply to each of ${symbolList} separately when the accounts match in entity, contract size and closed volume. ${basis[table.basis][lang]}`);
+  const [symbol, ...aliases] = symbols;
   return {
-    id: `${broker}-${symbol.toLowerCase()}-break-even`,
+    id: comparisonAnchor(broker, symbol),
     question: local(lang,
-      `Với ${symbol} trên ${names[broker]}, chênh phí gốc bao nhiêu thì triệt tiêu chênh hoàn giữa ${table.accounts[left]} và ${table.accounts[right]}?`,
-      `For ${symbol} on ${names[broker]}, what gross cost gap offsets the rebate difference between ${table.accounts[left]} and ${table.accounts[right]}?`),
+      `Với ${symbolList} trên ${names[broker]}, chênh phí gốc bao nhiêu thì triệt tiêu chênh hoàn giữa ${table.accounts[left]} và ${table.accounts[right]}?`,
+      `For ${symbolList} on ${names[broker]}, what gross cost gap offsets the rebate difference between ${table.accounts[left]} and ${table.accounts[right]}?`),
     answer: gap
       ? local(lang,
         `Từ bảng ngày ${dateLabel(table.source_table_date)}, ${higher} có mức hoàn cao hơn ${unit} USD/lot. Nếu phí gốc của tài khoản đó cao hơn đúng ${unit} USD/lot, hai mức chi phí sau hoàn bằng nhau theo phép tính này.`,
@@ -55,19 +62,20 @@ function comparisonAnswer(lang, broker, symbol, table, quotes) {
       : local(lang,
         `Bảng ngày ${dateLabel(table.source_table_date)} cho cùng một mức hoàn. Với đầu vào này, chênh lệch phí gốc giữ nguyên sau khi trừ khoản hoàn.`,
         `The ${dateLabel(table.source_table_date)} table shows the same rebate for both. Under these inputs, the gross cost difference carries through after subtracting the rebate.`),
-    condition: scope,
+    condition: aliases.length ? groupedScope : scope,
     disclosure: local(lang, 'BackComTrader biên soạn bảng và nhận hoa hồng IB từ sàn.',
       'BackComTrader publishes the table and receives broker IB commission.'),
     refs: [left, right].map((key) => source(broker, table, key)),
     comparison: { criterion: 'published-rebate', unit: 'USD/lot', basis: table.basis, values: [a, b] },
     source_symbol: symbol,
+    ...(aliases.length && { source_symbols: symbols, anchorAliases: aliases.map((name) => comparisonAnchor(broker, name)) }),
   };
 }
 
 export function publishedRateGuides(lang) {
   return Object.entries(tables).flatMap(([broker, table]) => {
     const quoteItems = [];
-    const comparisons = [];
+    const comparisonGroups = new Map();
     for (const [symbol, quotes] of Object.entries(table.rates)) {
       for (const [key, quote] of Object.entries(quotes)) {
         const name = table.accounts[key];
@@ -88,7 +96,9 @@ export function publishedRateGuides(lang) {
           value: amount(quote), unit,
         });
       }
-      comparisons.push(comparisonAnswer(lang, broker, symbol, table, quotes));
+      const matchingRates = options[broker].map((option) => quotes[option]).join('/');
+      if (!comparisonGroups.has(matchingRates)) comparisonGroups.set(matchingRates, { symbols: [], quotes });
+      comparisonGroups.get(matchingRates).symbols.push(symbol);
     }
     return [
       {
@@ -105,7 +115,7 @@ export function publishedRateGuides(lang) {
           `${names[broker]} rebate break-even thresholds by instrument`),
         lead: local(lang, `Đọc chênh lệch hoàn phí như ngưỡng chênh chi phí gốc. Kiểm điều kiện áp dụng của hai loại tài khoản ${names[broker]} trước khi so.`,
           `Use the rebate gap as a gross cost threshold. Verify the conditions of both ${names[broker]} account types before comparing.`),
-        items: comparisons,
+        items: [...comparisonGroups.values()].map(({ symbols, quotes }) => comparisonAnswer(lang, broker, symbols, table, quotes)),
       },
     ];
   });

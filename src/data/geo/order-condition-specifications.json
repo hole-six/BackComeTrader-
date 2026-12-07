@@ -1,0 +1,65 @@
+{
+  "index": {
+    "source": "https://get.exness.help/hc/en-us/articles/17854383867548-Indices",
+    "volume": {
+      "AUS200": [1, 0.1, 0.06, 300, 300, 100, false],
+      "US30": [1, 1, 0.05, 300, 500, 100, false],
+      "US30_x10": [10, 1, 0.01, 20, 20, 20, false],
+      "FR40": [1, 0.1, 0.05, 300, 300, 100, false],
+      "DE30": [1, 1, 0.07, 300, 300, 100, false],
+      "HK50": [1, 1, 0.07, 300, 500, 160, false],
+      "JP225": [1, 1, 3, 300, 5000, 1000, true],
+      "USTEC": [1, 0.1, 0.05, 300, 500, 200, true],
+      "USTEC_x100": [100, 0.1, 0.01, 20, 20, 20, false],
+      "US500": [1, 0.1, 0.14, 300, 1000, 300, true],
+      "US500_x100": [100, 0.1, 0.03, 20, 20, 20, false],
+      "STOXX50": [1, 0.1, 0.03, 1000, 1000, 80, false],
+      "UK100": [1, 0.1, 0.05, 300, 300, 120, false]
+    },
+    "commission": {
+      "AUS200 UK100": [0.375, 0.75],
+      "US30 FR40 DE30 USTEC STOXX50": [0.3125, 0.625],
+      "HK50": [0.375, 0.625],
+      "JP225": [0.02, 0.02],
+      "US500": [0.125, 0.25]
+    },
+    "dividends": [
+      "23:00",
+      "22:00"
+    ],
+    "standardMt4Currencies": ["AED", "AUD", "CNY", "EGP", "EUR", "GBP", "IDR", "INR", "KWD", "MYR", "THB", "USD", "VND", "ZAR"]
+  },
+  "hmr": {
+    "source": "https://get.exness.help/hc/en-us/articles/20618327917596-Higher-Margin-Requirements-HMR",
+    "daily": {
+      "US500 US30 USTEC JP225": [120, 10],
+      "DE30 FR40 UK100": [95, 550],
+      "STOXX50": [95, 145],
+      "HK50": [30, 15, 240],
+      "AUS200": [240, 5],
+      "USOIL": [60, 12],
+      "UKOIL": [90, 5],
+      "XNG": [60, 5],
+      "XAU XAG": [30, 10],
+      "XAL XPB XCU XNI XZN": [240, 15],
+      "XPD XPT": [240, 1],
+      "CFD cổ phiếu|stock CFDs": [20, 15],
+      "BTCXAG BTCXAU": [30, 5]
+    },
+    "weekend": {
+      "XPD XPT XAL XCU XNI XZN": [240, 15],
+      "USOIL": [240, 45],
+      "UKOIL": [300, 5],
+      "XNGUSD": [240, 5],
+      "US30 US500 USTEC JP225": [240, 10]
+    },
+    "leverage": {
+      "USOIL UKOIL XNGUSD": [20, 10],
+      "XPTUSD XPDUSD": [100, 20],
+      "US30 USTEC US500 JP225": [400, 50]
+    }
+  },
+  "vantage": {
+    "source": "https://global.vantagehelpcenter.com/hc/en-us/articles/10949118736015-What-are-the-minimum-and-maximum-lot-sizes-I-can-trade-on-Vantage"
+  }
+}
