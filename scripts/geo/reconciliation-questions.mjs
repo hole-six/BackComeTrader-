@@ -9,6 +9,8 @@ const vantage = source('bct-vantage-guide', 'https://backcomtrader.vn/en/broker/
 const xmLibrary = source('bct-xm-rebate-guide',
   'https://backcomtrader.vn/en/library/articles/xm-rebate-rates-calculation-payout-time',
   'BackComTrader · XM rebate guide', 'xm-program');
+const fxpaybackTerms = source('fxpayback-terms', 'https://fxpayback.com/terms-and-conditions/',
+  'FXPayback · Terms & Conditions', 'fxpayback');
 
 const item = (id, ref, question, answer, condition) => ({
   id, refs: [ref], question, answer, condition,
@@ -25,8 +27,57 @@ const mt5History = bi('Áp dụng khi đọc History trên MetaTrader 5 desktop.
   'This applies when reading History in the MetaTrader 5 desktop terminal.');
 const mt5Symbol = bi('Áp dụng cho đặc tả thực tế mà sàn cung cấp trong MetaTrader 5.',
   'This applies to the symbol specification supplied by your broker in MetaTrader 5.');
+const fxTermsItem = (id, section, question, answer) => item(id, fxpaybackTerms, question, answer,
+  bi(`Phạm vi: điều khoản FXPayback, mục ${section}.`, `Scope: FXPayback terms, section ${section}.`));
 
 export const reconciliationGuides = {
+  'fxpayback-rebate-reconciliation': {
+    title: bi('Đối soát khoản hoàn phí FXPayback', 'Reconciling FXPayback rebates'),
+    lead: bi('Tra các mốc tính, hiển thị, rút và khiếu nại theo điều khoản FXPayback. BackComTrader biên soạn hướng dẫn và nhận hoa hồng từ các sàn đối tác của mình.',
+      'Check calculation, visibility, withdrawal and dispute steps against FXPayback’s terms. BackComTrader publishes this guide and receives commission from its own broker partners.'),
+    items: [
+      fxTermsItem('fxpayback-daily-calculation-trigger', 1,
+        bi('FXPayback dựa vào mốc nào để tính khoản hoàn hằng ngày?', 'What triggers FXPayback’s daily rebate calculation?'),
+        bi('Việc tính khoản hoàn phụ thuộc thời điểm FXPayback nhận báo cáo của sàn. Hai sàn có thể có giờ tính khác nhau.',
+          'The daily calculation depends on when FXPayback receives the broker’s report. Timing can differ by broker.')),
+      fxTermsItem('fxpayback-trade-visible-before-withdrawal', 1,
+        bi('Lệnh giữa tuần có thể hiện trên FXPayback trước ngày được rút không?', 'Can a midweek trade appear on FXPayback before the rebate is withdrawable?'),
+        bi('Có. Điều khoản lấy ví dụ lệnh từ thứ Tư đến thứ Sáu có thể hiện khi dữ liệu sàn về, trong khi khoản đó có thể chỉ rút được từ thứ Hai kế tiếp.',
+          'Yes. The terms give the example of Wednesday-to-Friday trades appearing when data arrives, with withdrawal potentially available from the following Monday.')),
+      fxTermsItem('fxpayback-withdrawal-cycle-exceptions', 1,
+        bi('Ngày lễ hoặc sàn báo cáo muộn có thể dời kỳ rút FXPayback không?', 'Can a holiday or broker reporting schedule shift the FXPayback withdrawal cycle?'),
+        bi('Có. Điều khoản quy định xử lý rút theo tuần, bắt đầu từ thứ Hai. Chu kỳ báo cáo của sàn và ngày lễ có thể làm thay đổi lịch.',
+          'Yes. The terms describe weekly processing beginning on Monday, with adjustments for broker reporting cycles or holidays.')),
+      fxTermsItem('fxpayback-portal-missing-records', 4,
+        bi('Vì sao lệnh có thể tạm thời chưa hiện đủ trên cổng FXPayback?', 'Why might trade records temporarily be incomplete in the FXPayback portal?'),
+        bi('Điều khoản nêu ba khả năng khiến dữ liệu thiếu hoặc trễ: nhập thủ công, độ trễ dữ liệu sàn và cập nhật hệ thống.',
+          'The terms list manual entry, broker latency and system updates as reasons portal data can be incomplete or delayed.')),
+      fxTermsItem('fxpayback-official-weekly-statement', 4,
+        bi('FXPayback dùng bản ghi nào để chốt khoản hoàn của tuần?', 'Which FXPayback record is definitive for the week’s rebates?'),
+        bi('Dùng sao kê tổng hợp tuần. Điều khoản xác định đây là bản ghi chính thức dùng để chốt khoản hoàn.',
+          'Use the consolidated weekly statement. The terms make it the official final record for rebate calculations.')),
+      fxTermsItem('fxpayback-discrepancy-report-window', 4,
+        bi('Tôi có bao lâu để báo khoản hoàn FXPayback sai trên sao kê tuần?', 'How long do I have to report a rebate discrepancy on my FXPayback weekly statement?'),
+        bi('Liên hệ bộ phận hỗ trợ trong vòng bảy ngày tính từ sao kê tuần để yêu cầu kiểm tra.',
+          'Contact support within seven days of the weekly statement to request an investigation.')),
+      fxTermsItem('fxpayback-withdrawal-verification-documents', 8,
+        bi('Thiếu giấy tờ xác minh có thể làm chậm yêu cầu rút FXPayback không?', 'Can missing verification documents hold up an FXPayback withdrawal?'),
+        bi('Có. FXPayback có thể yêu cầu giấy tờ KYC hoặc AML trước khi giải ngân. Việc từ chối cung cấp có thể làm chậm hoặc chặn yêu cầu rút.',
+          'Yes. FXPayback may request identity or anti-money-laundering documentation before release. Refusing to supply it can delay or block the withdrawal.')),
+      fxTermsItem('fxpayback-advertised-maximum-by-volume', 2,
+        bi('Khi lập dự toán hoàn phí FXPayback, mức tới 90% có phụ thuộc khối lượng không?', 'Does the advertised FXPayback maximum of 90% depend on volume?'),
+        bi('Có. Điều khoản mô tả 90% là mức tối đa có thể đạt. Tỷ lệ thực tế phụ thuộc cấp khối lượng giao dịch trong kỳ đánh giá tháng.',
+          'Yes. The terms describe 90% as the possible maximum. The actual rate depends on the volume tier attained during the monthly assessment period.')),
+      fxTermsItem('fxpayback-changed-tier-thresholds', 2,
+        bi('Tra ngưỡng khối lượng mới của từng cấp FXPayback ở đâu?', 'Where does FXPayback publish changes to volume-tier thresholds?'),
+        bi('Điều khoản cho biết FXPayback cập nhật thay đổi về ngưỡng khối lượng và tỷ lệ hoàn trong cổng khách hàng.',
+          'The terms say FXPayback publishes changes to tier thresholds and rebate percentages in the client portal.')),
+      fxTermsItem('fxpayback-trading-password-request', 6,
+        bi('Xác minh khoản hoàn FXPayback có cần đưa mật khẩu giao dịch cho nhân viên không?', 'Does FXPayback require my trading password to verify a rebate?'),
+        bi('Không. Điều khoản nêu FXPayback không yêu cầu mật khẩu nền tảng giao dịch hoặc quyền đăng nhập trực tiếp vào tài khoản.',
+          'No. The terms say FXPayback does not request trading-platform passwords or direct account logins.')),
+    ],
+  },
   'compare-rebate-credit': {
     title: bi('So sánh cách nhận hoàn phí Exness, XM và Vantage', 'Compare Exness, XM and Vantage rebate credits'),
     lead: bi('Đối chiếu chu kỳ, nơi nhận và đơn vị tiền cho cùng chương trình. Mỗi tiêu chí trả lời một quyết định khi kiểm hoặc so khoản hoàn.',

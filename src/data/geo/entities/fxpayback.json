@@ -8,8 +8,8 @@
   ],
   "website": "https://fxpayback.com",
   "summary": {
-    "vi": "FXPayback là dịch vụ hoàn phí Forex quốc tế hoạt động như IB, nêu trả lại tới 90% hoa hồng IB, ghi có hằng ngày và rút từ 1 USD. Trang liệt kê 25 sàn Forex.",
-    "en": "FXPayback is an international Forex rebate service operating as an IB; it states it returns up to 90% of the IB commission, credited daily, withdrawable from $1. It lists 25 Forex brokers."
+    "vi": "FXPayback là dịch vụ hoàn phí Forex hoạt động như IB. Tỷ lệ tới 90% tùy cấp khối lượng. Điều khoản phân biệt thời điểm tính hoàn, hiển thị và xử lý rút tiền.",
+    "en": "FXPayback operates as a Forex introducing broker. Its advertised maximum of 90% depends on volume tier. Its terms distinguish calculation, portal visibility and withdrawal processing."
   },
   "fields": {
     "founded": {
@@ -107,9 +107,10 @@
       "checked": "2026-12-01"
     },
     "payout_frequency": {
-      "value": "Rebates credited daily for most brokers, typically within 24 hours of the trade closing (withdrawal timing: see withdrawal_terms)",
-      "source": "https://fxpayback.com/about-us/",
-      "checked": "2026-12-01"
+      "value": "FXPayback describes daily calculation subject to broker reporting, with variable portal visibility and a separate weekly withdrawal cycle",
+      "scope": "platform-only",
+      "source": "https://fxpayback.com/terms-and-conditions/",
+      "checked": "2026-12-07"
     },
     "payout_methods": {
       "value": [
@@ -117,6 +118,7 @@
         "Skrill",
         "crypto wallets (USDT and others)"
       ],
+      "basis": "withdrawal-channel",
       "source": "https://fxpayback.com/about-us/",
       "checked": "2026-12-01"
     },
@@ -126,9 +128,9 @@
       "checked": "2026-12-01"
     },
     "withdrawal_terms": {
-      "value": "Terms section 8: withdrawals processed weekly (each Monday), subject to verification and broker timelines; KYC/AML documents may be requested",
-      "source": "https://fxpayback.com/terms",
-      "checked": "2026-12-01"
+      "value": "Terms sections 1 and 8 describe weekly withdrawal processing starting Monday, subject to broker timelines, holidays and verification",
+      "source": "https://fxpayback.com/terms-and-conditions/",
+      "checked": "2026-12-07"
     },
     "fees_to_user": {
       "value": "Free; no subscription or joining fee",

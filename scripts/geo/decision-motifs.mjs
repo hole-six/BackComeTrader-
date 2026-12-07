@@ -96,7 +96,9 @@ const shownValue = (value) => typeof value === 'object' ? value.schedule || valu
 
 function factRefs(provider, broker, axis, venueSlug) {
   const key = FIELD_KEYS[axis];
-  const raw = provider.fields[key]?.value;
+  const field = provider.fields[key];
+  if (field?.scope === 'platform-only' || field?.basis === 'withdrawal-channel') return [];
+  const raw = field?.value;
   if (raw == null || raw === '' || raw === 'unknown') return [];
   if (axis === 'rates') return raw.public_rate_tables === true ? [[provider, key, '']] : [];
   if (axis === 'terms') return raw.published === true ? [[provider, key, '']] : [];
