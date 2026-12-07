@@ -350,7 +350,7 @@ function template(lang, summary, files) {
         { q: 'Do I need to turn on Algo Trading?', a: 'No. **Algo Trading** is only for EAs; an indicator only draws on the chart.' },
         { q: 'My antivirus blocked the file', a: `A \`${X}\` file is a compiled ${P} indicator, not a program. Choose **Keep** or add the ${Q} folder to the exceptions, and compare the SHA-256 shown on this page.` },
       ],
-      disclaimer: '**Risk warning.** CFD, gold and forex trading is leveraged and you can lose some or all of your capital. This indicator is an analysis aid only and **does not guarantee profit**.',
+      disclaimer: '**Risk warning.** CFD, gold and currency trading is leveraged and you can lose some or all of your capital. This indicator is an analysis aid only and **does not guarantee profit**.',
     };
   }
   return {
@@ -367,7 +367,7 @@ function template(lang, summary, files) {
       { q: 'Có cần bật nút Algo Trading không?', a: 'Không. **Algo Trading** chỉ cần cho EA; chỉ báo chỉ vẽ lên biểu đồ.' },
       { q: 'Trình diệt virus chặn file?', a: `File \`${X}\` là chỉ báo đã biên dịch của ${P}, không phải chương trình. Chọn **Giữ lại (Keep)** hoặc thêm thư mục ${Q} vào ngoại lệ, và đối chiếu mã SHA-256 trên trang.` },
     ],
-    disclaimer: '**Cảnh báo rủi ro.** Giao dịch CFD, vàng và forex có đòn bẩy, rủi ro mất một phần hoặc toàn bộ vốn. Chỉ báo chỉ là công cụ hỗ trợ phân tích, **không đảm bảo lợi nhuận**.',
+    disclaimer: '**Cảnh báo rủi ro.** Giao dịch CFD, vàng và tiền tệ có đòn bẩy, rủi ro mất một phần hoặc toàn bộ vốn. Chỉ báo chỉ là công cụ hỗ trợ phân tích, **không đảm bảo lợi nhuận**.',
   };
 }
 

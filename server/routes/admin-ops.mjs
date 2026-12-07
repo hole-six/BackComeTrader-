@@ -97,7 +97,7 @@ export function registerAdminOpsRoutes(route, app) {
     add(wd.n, '/admin/requests', 'banknotes', 'warn', `${wd.n} lệnh rút chờ duyệt`, `${wd.n} withdrawals awaiting approval`, `${num(wd.s).toFixed(2)} USDT`);
     add(cb, '/admin/crypto-payouts', 'coins', 'warn', `${cb} đợt hoàn phí crypto chờ duyệt`, `${cb} crypto rebate batches to approve`);
     add(ue, '/admin/user-exchanges', 'link', 'info', `${ue} kết nối sàn crypto chờ duyệt`, `${ue} crypto links to review`);
-    add(fx, '/admin/user-forex-exchanges', 'chart', 'info', `${fx} kết nối forex chờ duyệt`, `${fx} forex links to review`);
+    add(fx, '/admin/user-forex-exchanges', 'chart', 'info', `${fx} kết nối CFD chờ duyệt`, `${fx} CFD links to review`);
     add(wr, '/admin/wallet-reviews', 'shieldCheck', 'warn', `${wr} ví on-chain chờ duyệt`, `${wr} on-chain wallets to review`);
     add(tk, '/admin/tickets', 'lifebuoy', 'info', `${tk} ticket chờ trả lời`, `${tk} tickets awaiting a reply`);
     add(leads, '/admin/leads', 'inbox', 'info', `${leads} lead mới`, `${leads} new leads`);

@@ -237,7 +237,7 @@ export function factors(I) {
   if (g.n >= 3) {
     const e = g.last;
     add({
-      id: 'growth', s: r(clip((g.better - g.worse) / g.n * 1.5), 3), at: e ? e.time.slice(0, 10) : null, src: 'Forex Factory + Nasdaq (BackComTrader econ calendar)', val: g.better - g.worse,
+      id: 'growth', s: r(clip((g.better - g.worse) / g.n * 1.5), 3), at: e ? e.time.slice(0, 10) : null, src: 'FairEconomy + Nasdaq (BackComTrader econ calendar)', val: g.better - g.worse,
       fact: L2(`Số liệu tăng trưởng/việc làm Mỹ 45 ngày qua: ${g.better} lần tốt hơn dự báo, ${g.worse} lần kém hơn, ${g.same} lần bằng${e ? ` (gần nhất: ${e.title_vi || e.title} ${viNum(e.actual)} so với dự báo ${viNum(e.forecast)}, ${dm(e.time)})` : ''}.`,
         `US growth/jobs data over 45 days: ${g.better} beat the forecast, ${g.worse} missed, ${g.same} in line${e ? ` (latest: ${e.title} ${e.actual} vs ${e.forecast} expected, ${dm(e.time)})` : ''}.`),
       tag: (sg) => (sg > 0 ? L2('kinh tế Mỹ tốt hơn dự báo', 'US data beating forecasts') : L2('kinh tế Mỹ kém dự báo', 'US data missing forecasts')),
@@ -248,7 +248,7 @@ export function factors(I) {
   if (inf.n >= 2) {
     const e = inf.last;
     add({
-      id: 'inflation', s: r(clip((inf.hot - inf.cool) / inf.n * 1.5), 3), at: e ? e.time.slice(0, 10) : null, src: 'Forex Factory + Nasdaq' + (cpi ? ' + FRED CPIAUCSL' : ''), val: inf.hot - inf.cool,
+      id: 'inflation', s: r(clip((inf.hot - inf.cool) / inf.n * 1.5), 3), at: e ? e.time.slice(0, 10) : null, src: 'FairEconomy + Nasdaq' + (cpi ? ' + FRED CPIAUCSL' : ''), val: inf.hot - inf.cool,
       fact: L2(`Lạm phát Mỹ 45 ngày qua: ${inf.hot} lần cao hơn dự báo, ${inf.cool} lần thấp hơn, ${inf.same} lần bằng${e ? ` (gần nhất: ${e.title_vi || e.title} ${viNum(e.actual)}, dự báo ${viNum(e.forecast)}, ${dm(e.time)})` : ''}${cpi ? `; CPI so với cùng kỳ ${fmt(cpi.raw, 2, 'vi')}% (tháng ${cpi.date.slice(5, 7)}/${cpi.date.slice(0, 4)})` : ''}.`,
         `US inflation over 45 days: ${inf.hot} above forecast, ${inf.cool} below, ${inf.same} in line${e ? ` (latest: ${e.title} ${e.actual} vs ${e.forecast} expected, ${dm(e.time)})` : ''}${cpi ? `; CPI y/y ${fmt(cpi.raw, 2, 'en')}% (${cpi.date.slice(0, 7)})` : ''}.`),
       tag: (sg) => (sg > 0 ? L2('lạm phát Mỹ nóng hơn dự báo', 'hotter-than-expected US inflation') : L2('lạm phát Mỹ hạ nhiệt', 'cooling US inflation')),

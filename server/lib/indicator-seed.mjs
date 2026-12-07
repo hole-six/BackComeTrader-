@@ -58,7 +58,7 @@ Nên xem khung lớn trước rồi mới xuống khung nhỏ.
     { q: 'Chỉ báo có tự vào lệnh không?', a: 'Không. Chỉ báo chỉ vẽ vùng giá để bạn tham khảo; mọi quyết định giao dịch do bạn tự thực hiện.' },
     { q: 'Cập nhật lên bản mới thế nào?', a: 'Tải bản mới trên trang này, chép đè file cũ trong **MQL5 → Indicators**, rồi Refresh Navigator. Biểu đồ đang gắn chỉ báo sẽ dùng bản mới sau khi gắn lại.' },
   ],
-  disclaimer: '**Cảnh báo rủi ro.** Giao dịch CFD, vàng và forex có đòn bẩy, rủi ro mất một phần hoặc toàn bộ vốn. Chỉ báo chỉ là công cụ hỗ trợ phân tích, **không đảm bảo lợi nhuận** và không phải lời khuyên đầu tư. Kết quả trong quá khứ không bảo đảm kết quả tương lai. Hãy thử trên tài khoản demo và chỉ giao dịch số tiền bạn chấp nhận mất.',
+  disclaimer: '**Cảnh báo rủi ro.** Giao dịch CFD, vàng và tiền tệ có đòn bẩy, rủi ro mất một phần hoặc toàn bộ vốn. Chỉ báo chỉ là công cụ hỗ trợ phân tích, **không đảm bảo lợi nhuận** và không phải lời khuyên đầu tư. Kết quả trong quá khứ không bảo đảm kết quả tương lai. Hãy thử trên tài khoản demo và chỉ giao dịch số tiền bạn chấp nhận mất.',
 };
 
 const EN = {
@@ -112,7 +112,7 @@ Start on the higher timeframe, then move down.
     { q: 'Does it place trades?', a: 'No. It only draws price zones for reference; every trading decision is yours.' },
     { q: 'How do I update to a new version?', a: 'Download the new version here, overwrite the old file in **MQL5 → Indicators**, then refresh the Navigator. Charts use the new version once you attach it again.' },
   ],
-  disclaimer: '**Risk warning.** CFD, gold and forex trading is leveraged and you can lose some or all of your capital. This indicator is an analysis aid only, **does not guarantee profit** and is not investment advice. Past results do not guarantee future results. Try it on a demo account and only trade money you can afford to lose.',
+  disclaimer: '**Risk warning.** CFD, gold and currency trading is leveraged and you can lose some or all of your capital. This indicator is an analysis aid only, **does not guarantee profit** and is not investment advice. Past results do not guarantee future results. Try it on a demo account and only trade money you can afford to lose.',
 };
 
 

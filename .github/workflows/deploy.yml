@@ -61,6 +61,10 @@ jobs:
         # (pages, app, admin, Markdown twins, llms, sitemaps, AI hub, JS/CSS); prints the residual count
         run: node scripts/brand/scrub-dist.mjs dist
 
+      - name: No "forex" wording
+        # owner decision (docs/DECISIONS.md, 2026-12-07): readers see "CFD"; links, slugs and code keep their spelling
+        run: node scripts/brand/no-forex.mjs dist
+
       - name: SEO checks
         run: node scripts/seo/check.mjs --dist dist --quiet
 

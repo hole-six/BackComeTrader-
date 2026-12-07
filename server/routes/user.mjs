@@ -716,7 +716,7 @@ export function registerUserRoutes(route, app) {
     notifier.admin(`Yêu cầu liên kết tài khoản ${ex.name} mới: ${uid} · ${u.email}`);
     // without SMTP the link stays pending with no code, and the admin checks it in the broker's partner area
     const codeSent = byEmail && mailer.configured;
-    if (codeSent) sendCode(u, 'fx_email', { bound: { fx: id }, minutes: 10, to: clean.email, action: u.locale === 'en' ? 'confirm your forex account' : 'xác nhận tài khoản forex', summary: `${ex.name} ${uid}` });
+    if (codeSent) sendCode(u, 'fx_email', { bound: { fx: id }, minutes: 10, to: clean.email, action: u.locale === 'en' ? 'confirm your CFD account' : 'xác nhận tài khoản CFD', summary: `${ex.name} ${uid}` });
     if (ex.slug === 'exness') app.exness?.verifyLinkSoon(id); // Exness Partnership API: under bc1000 / doitacsan? (no-op without keys)
     ok(ctx.res, forexShape(P(`${FX_JOIN} WHERE f.id = ?`).get(id), { codeSent }), 'created', 201);
   });
@@ -760,7 +760,7 @@ export function registerUserRoutes(route, app) {
     const r = myFx(ctx, u);
     limit(app, `fx-mail:${u.id}`, 1, 60_000);
     const to = String(r.uid).includes('@') ? r.uid : u.email;
-    sendCode(u, 'fx_email', { bound: { fx: r.id }, minutes: 10, to, action: u.locale === 'en' ? 'confirm your forex account' : 'xác nhận tài khoản forex', summary: `${r.ex_name} ${r.uid}` });
+    sendCode(u, 'fx_email', { bound: { fx: r.id }, minutes: 10, to, action: u.locale === 'en' ? 'confirm your CFD account' : 'xác nhận tài khoản CFD', summary: `${r.ex_name} ${r.uid}` });
     ok(ctx.res, { email: maskEmail(to) }, 'otp_sent');
   });
   route('POST', '/api/user/user-forex-exchanges/:id/verify-email', async (ctx) => {

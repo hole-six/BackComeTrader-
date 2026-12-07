@@ -367,3 +367,8 @@
     run server-side later (Node + Hono/Express, data moved from JSON to a DB, with live rebate rates, accounts,
     account-check and rebate dashboards).
   - Avoid patterns that only work as static files.
+
+- **No "forex" wording (owner, 2026-12-07: "xóa toàn bộ chữ forex trong hệ thống"):** readers see "CFD" instead. The
+  built site is rewritten by `scripts/brand/no-forex.mjs` (rules: `server/lib/no-forex.mjs`) as a deploy step; server
+  messages are edited in source. Kept on purpose: URLs and slugs (changing them breaks existing links and search results),
+  file names, code identifiers, database values, words inside images, and third-party content (TradingView widget, news).

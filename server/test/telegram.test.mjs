@@ -293,7 +293,7 @@ describe('telegram bot', () => {
     const ap = await root.req('PATCH', `/api/admin/user-forex-exchanges/${fxId}/status`, { json: { status: 'approved' } });
     assert.equal(ap.status, 200, JSON.stringify(ap.body));
     await flush();
-    assert.match(tg.last(CHAT).text, /Tài khoản forex đã được duyệt/);
+    assert.match(tg.last(CHAT).text, /Tài khoản CFD đã được duyệt/);
     const fx2 = await alice.post('/api/user/user-forex-exchanges', { exchange_id: exnessId, connection_data: { mt5_account: '990022' } });
     const fx2Id = fx2.body.data?.id ?? t.app.db.prepare(`SELECT id FROM user_forex_exchanges WHERE user_id = ? ORDER BY id DESC`).get(aliceId).id;
     await root.req('PATCH', `/api/admin/user-forex-exchanges/${fx2Id}/status`, { json: { status: 'rejected', reject_reason: 'Sai mã đối tác' } });
