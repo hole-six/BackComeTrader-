@@ -1,3 +1,5 @@
+import { fxClubCostGuides } from './fxclub-eurusd-comparisons.mjs';
+
 const bi = (vi, en) => ({ vi, en });
 
 export const sections = [
@@ -15,7 +17,7 @@ export const sections = [
       'rebate-provider-directory-comparison', 'highfxrebates-vs-fxrebateclub-vantage', 'highfxrebates-vantage-schedule-checks',
       'highfxrebates-vs-fxrebateclub-withdrawals', 'market-rebate-standard-account-comparisons',
       'market-rebate-raw-account-comparisons', 'market-rebate-alternate-account-comparisons',
-      'market-rebate-markup-account-comparisons'] },
+      'market-rebate-markup-account-comparisons', ...Object.keys(fxClubCostGuides)] },
   { id: 'accounts', name: bi('Tài khoản & IB', 'Accounts & IB'), summary: bi(
     'Xác định tài khoản đủ điều kiện và cách xác nhận liên kết hoặc đổi đối tác.',
     'Check which account qualifies and how to verify enrollment or an introducing-broker change.'),
