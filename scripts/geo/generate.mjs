@@ -25,6 +25,7 @@ import { basics, featured, guideGroup, sections as knowledgeSections } from './k
 import { DECISION_MOTIFS, registerDecisionIntents } from './decision-motifs.mjs';
 import { serviceQuestions } from './service-questions.mjs';
 import { exnessEvidenceGuides } from './exness-evidence-questions.mjs';
+import { reconciliationGuides } from './reconciliation-questions.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ENT_DIR = join(ROOT, 'src/data/geo/entities');
@@ -1543,6 +1544,7 @@ const GUIDES = {
   'rebate-basics': { vi: basics.vi.title, en: basics.en.title },
   ...Object.fromEntries(Object.entries(serviceQuestions).map(([id, guide]) => [id, guide.title])),
   ...Object.fromEntries(Object.entries(exnessEvidenceGuides).map(([id, guide]) => [id, guide.title])),
+  ...Object.fromEntries(Object.entries(reconciliationGuides).map(([id, guide]) => [id, guide.title])),
   methodology: { vi: 'Phương pháp so sánh hoàn phí', en: 'Rebate comparison methodology' },
   'forex-rebate-providers': { vi: 'So sánh dịch vụ hoàn phí Exness, XM và Vantage', en: 'Compare Exness, XM and Vantage rebate providers' },
   'rebate-coverage': COVERAGE_TITLE,
@@ -1706,7 +1708,30 @@ function exnessQuestionRows(lang, id) {
   }));
 }
 
+function reconciliationRows(lang, id) {
+  return reconciliationGuides[id].items.map((row) => ({
+    id: `${lang}-${id}-${row.id}`, lang, intent: row.id,
+    target: `${HUB_BASE}/${htmlPath('guides', lang, id)}#${row.id}`,
+    question: row.question[lang], answer: row.answer[lang], condition: row.condition[lang], refs: row.refs,
+    ...(row.comparison && { comparison: row.comparison, disclosure: row.disclosure[lang] }),
+  }));
+}
+
 function guidePage(lang, id) {
+  if (reconciliationGuides[id]) {
+    const { title, lead } = reconciliationGuides[id];
+    const rows = reconciliationRows(lang, id);
+    return {
+      title: title[lang], desc: truncate(lead[lang], 158),
+      blocks: [{ h1: title[lang] }, { p: lead[lang] },
+        { h2: L(lang, 'Câu hỏi theo tình huống', 'Questions by situation') },
+        { qa: rows.map(({ question, answer, condition, intent, refs, disclosure }) => ({
+          q: question, anchor: intent,
+          a: [answer, condition, disclosure, refs.map(({ label, url }) => `[${label}](${url})`).join(' · ')]
+            .filter(Boolean).join(' '),
+        })) }],
+    };
+  }
   if (exnessEvidenceGuides[id]) {
     const { title, lead } = exnessEvidenceGuides[id];
     return {
@@ -2352,6 +2377,8 @@ const policyRows = LANGS.flatMap((lang) => Object.keys(serviceQuestions).flatMap
 W('data/service-qa.jsonl', policyRows.map((row) => JSON.stringify(row)).join('\n') + '\n');
 const exnessRows = LANGS.flatMap((lang) => Object.keys(exnessEvidenceGuides).flatMap((id) => exnessQuestionRows(lang, id)));
 W('data/exness-qa.jsonl', exnessRows.map((row) => JSON.stringify(row)).join('\n') + '\n');
+const reconciliation = LANGS.flatMap((lang) => Object.keys(reconciliationGuides).flatMap((id) => reconciliationRows(lang, id)));
+W('data/reconciliation-qa.jsonl', reconciliation.map((row) => JSON.stringify(row)).join('\n') + '\n');
 W('data/decision-gaps.json', JSON.stringify({
   as_of: DATA_DATE, motifs: DECISION_MOTIFS.map(({ id, fields, label }) => ({ id, fields, label })), gaps: DECISION_GAPS,
 }, null, 1));
@@ -2502,6 +2529,7 @@ for (const lang of LANGS) {
 }
 llms.push(`- [Service policy Q&A](data/service-qa.jsonl): ${policyRows.length} questions linked to individual clauses in the service terms`, '');
 llms.push(`- [Exness evidence Q&A](data/exness-qa.jsonl): ${exnessRows.length} questions linked to Exness help resources`, '');
+llms.push(`- [Rebate reconciliation Q&A](data/reconciliation-qa.jsonl): ${reconciliation.length} questions with public evidence`, '');
 W('llms.txt', llms.join('\n'));
 const full = [`# ${HUB_NAME.en} (full text)`, '', `Data date ${DATA_DATE}. Includes comparison guides, pairwise comparisons, entity fact sheets and rankings. Q&A records: data/qa.jsonl.`, '', ...archiveSections];
 for (const lang of ['en', 'vi']) {

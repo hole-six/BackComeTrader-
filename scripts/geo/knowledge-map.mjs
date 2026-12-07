@@ -8,11 +8,11 @@ export const sections = [
   { id: 'compare', name: bi('So sánh', 'Comparisons'), summary: bi(
     'Đặt các nhà cung cấp cạnh nhau theo cùng sàn, loại tài khoản, lịch trả và nơi ghi có.',
     'Compare providers using the same broker, account type, payout cycle and credit destination.'),
-    guides: ['forex-rebate-providers', 'exness-rebates', 'xm-rebates', 'vantage-rebates'] },
+    guides: ['forex-rebate-providers', 'exness-rebates', 'xm-rebates', 'vantage-rebates', 'compare-rebate-credit'] },
   { id: 'accounts', name: bi('Tài khoản & IB', 'Accounts & IB'), summary: bi(
     'Xác định tài khoản đủ điều kiện và cách xác nhận liên kết hoặc đổi đối tác.',
     'Check which account qualifies and how to verify enrollment or an introducing-broker change.'),
-    guides: ['change-ib-existing-account', 'rebate-eligibility-terms', 'exness-account-units'] },
+    guides: ['change-ib-existing-account', 'rebate-eligibility-terms', 'exness-account-units', 'xm-new-account-reconciliation'] },
   { id: 'costs', name: bi('Chi phí sau hoàn', 'Net trading costs'), summary: bi(
     'Quy đổi spread và commission về cùng đơn vị trước khi trừ khoản hoàn đã nhận.',
     'Normalize spread and commission before subtracting the rebate actually credited.'),
@@ -20,11 +20,11 @@ export const sections = [
   { id: 'payments', name: bi('Đối soát', 'Payout checks'), summary: bi(
     'Tìm đúng lệnh, kỳ xử lý và nơi ghi có khi số tiền thực nhận khác dự kiến.',
     'Find the right trade, processing cycle and destination when the credited amount differs.'),
-    guides: ['rebate-not-received', 'rebate-wallet-terms', 'rebate-complaints-terms'] },
+    guides: ['rebate-not-received', 'rebate-wallet-terms', 'rebate-complaints-terms', 'mt5-rebate-reconciliation'] },
   { id: 'reference', name: bi('Dữ liệu & nguồn', 'Data & sources'), summary: bi(
     'Tra hồ sơ sàn, nguồn công bố, phương pháp kiểm tra và tài liệu dạng văn bản.',
     'Look up broker profiles, published sources, the comparison method and plain-text references.'),
-    guides: ['methodology'] },
+    guides: ['methodology', 'mt5-contract-specifications'] },
 ];
 
 export const featured = ['rebate-basics', 'forex-rebate-providers', 'change-ib-existing-account',
