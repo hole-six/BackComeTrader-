@@ -1,6 +1,6 @@
 {
- "title": "Forex Economic Calendar Today In Your Timezone | BackComTrader",
- "description": "Live forex economic calendar in Vietnam time or your own time zone: NFP, CPI, FOMC and GDP releases across 9 currencies, a countdown to the next release and actuals that update on their own.",
+ "title": "Economic Calendar Today In Your Timezone | BackComTrader",
+ "description": "Live economic calendar in Vietnam time or your own time zone: NFP, CPI, FOMC and GDP releases across 9 currencies, a countdown to the next release and actuals that update on their own.",
  "crumbs": [
   {
    "label": "Home",
@@ -11,14 +11,14 @@
    "href": "/en/tools"
   },
   {
-   "label": "Forex Economic Calendar Today — In Your Local Time",
+   "label": "Economic Calendar Today — In Your Local Time",
    "href": null
   }
  ],
  "crumbAria": "Tools",
- "h1": "Forex Economic Calendar Today — In Your Local Time",
+ "h1": "Economic Calendar Today — In Your Local Time",
  "badge": "",
- "lead": "Live forex economic calendar with actuals that update on their own: NFP, CPI, FOMC, GDP.",
+ "lead": "Live economic calendar with actuals that update on their own: NFP, CPI, FOMC, GDP.",
  "howto": {
   "label": "How To Use",
   "href": "#how-to-use"
@@ -26,7 +26,7 @@
  "toolAttr": "economic-calendar",
  "guide": {
   "id": "how-to-use",
-  "h2": "How To Use The Forex Economic Calendar",
+  "h2": "How To Use The Economic Calendar",
   "intro": [
    "<p>The BackComTrader economic calendar lists macro releases for nine major currencies from last week to next week, and keeps past weeks for review. Times default to Vietnam time (GMT+7) and switch to any time zone you pick. The page reloads every 60 seconds, so a one-minute check before you trade shows which releases are due today, exactly when, and how long until the next one.</p>"
   ],
@@ -176,7 +176,7 @@
   "items": [
    {
     "href": "#how-to-use",
-    "label": "How To Use The Forex Economic Calendar"
+    "label": "How To Use The Economic Calendar"
    },
    {
     "href": "#what-is-an-economic-calendar",

@@ -1,6 +1,6 @@
 {
- "title": "Lịch Kinh Tế Forex Hôm Nay Theo Giờ Việt Nam | BackComTrader",
- "description": "Lịch kinh tế forex trực tiếp theo giờ Việt Nam: tin NFP, CPI, FOMC hôm nay và cả tuần, đếm ngược tới tin kế tiếp, lọc mức tác động, so Thực tế với Dự báo và giờ máy chủ MT4.",
+ "title": "Lịch Kinh Tế Hôm Nay Theo Giờ Việt Nam | BackComTrader",
+ "description": "Lịch kinh tế trực tiếp theo giờ Việt Nam: tin NFP, CPI, FOMC hôm nay và cả tuần, đếm ngược tới tin kế tiếp, lọc mức tác động, so Thực tế với Dự báo và giờ máy chủ MT4.",
  "crumbs": [
   {
    "label": "Trang Chủ",
@@ -11,12 +11,12 @@
    "href": "/vi/tools"
   },
   {
-   "label": "Lịch Kinh Tế Forex Hôm Nay — Giờ Việt Nam",
+   "label": "Lịch Kinh Tế Hôm Nay — Giờ Việt Nam",
    "href": null
   }
  ],
  "crumbAria": "Công Cụ",
- "h1": "Lịch Kinh Tế Forex Hôm Nay — Giờ Việt Nam",
+ "h1": "Lịch Kinh Tế Hôm Nay — Giờ Việt Nam",
  "badge": "",
  "lead": "Lịch kinh tế trực tiếp theo giờ Việt Nam, số Thực tế tự cập nhật: NFP, CPI, FOMC, GDP.",
  "howto": {
@@ -26,7 +26,7 @@
  "toolAttr": "economic-calendar",
  "guide": {
   "id": "huong-dan-su-dung",
-  "h2": "Hướng Dẫn Sử Dụng Lịch Kinh Tế Forex",
+  "h2": "Hướng Dẫn Sử Dụng Lịch Kinh Tế",
   "intro": [
    "<p>Lịch kinh tế của BackComTrader gom tin vĩ mô của 9 đồng tiền chính từ tuần trước đến tuần sau và giữ lại các tuần đã qua để xem lại, giờ mặc định là giờ Việt Nam (GMT+7). Trang tự tải lại mỗi 60 giây, nên chưa tới một phút mỗi sáng là đủ biết hôm nay có tin lớn nào, rơi vào lúc mấy giờ và còn bao lâu nữa.</p>"
   ],
@@ -176,7 +176,7 @@
   "items": [
    {
     "href": "#huong-dan-su-dung",
-    "label": "Hướng Dẫn Sử Dụng Lịch Kinh Tế Forex"
+    "label": "Hướng Dẫn Sử Dụng Lịch Kinh Tế"
    },
    {
     "href": "#lich-kinh-te-la-gi",
