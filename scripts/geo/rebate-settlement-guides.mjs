@@ -126,6 +126,13 @@ export const rebateSettlementGuides = {
           'What starts the statement-review clock at BackComTrader and FXPayback?'),
         bi('BackComTrader nêu 60 ngày từ ngày chốt sao kê. FXPayback yêu cầu báo sai lệch trong 7 ngày tính từ sao kê tuần. Kiểm ngày của đúng sao kê để tính hạn.',
           'BackComTrader lists 60 days from statement close. FXPayback asks clients to report discrepancies within 7 days of the weekly statement. Use the date of the relevant statement.'), review),
+      compare('settlement-bct-fxpayback-withdrawal-review', [policy, fxpayback], 'published withdrawal verification condition',
+        ['Up to 30 days in defined verification cases', 'KYC/AML documents may be required before payment'],
+        bi('Điều khoản BackComTrader và FXPayback nói gì khi yêu cầu rút đang chờ xác minh?',
+          'What do BackComTrader and FXPayback say about a withdrawal pending verification?'),
+        bi('BackComTrader nêu có thể giữ yêu cầu tối đa 30 ngày trong một số ca xác minh. FXPayback nêu hồ sơ KYC/AML có thể được yêu cầu trước khi trả, và không nêu số ngày tối đa ở mục 8.',
+          'BackComTrader lists an up-to-30-day hold in specified verification cases. FXPayback says KYC/AML documents may be required before payment and gives no maximum hold in section 8.'),
+        bi('Phạm vi: xác minh yêu cầu rút theo điều khoản riêng của từng bên.', 'Scope: verification of a withdrawal under each provider’s own terms.')),
     ],
   },
   'rebate-ledger-checks': {

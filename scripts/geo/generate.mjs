@@ -1999,6 +1999,12 @@ function comparePage(lang, a, b) {
     { p: lnk(GUIDES['forex-rebate-providers'][lang], 'guides', lang, 'forex-rebate-providers') },
     { ul: [a, b].filter((e) => BROKER_GUIDES[e.slug]).map((e) => lnk(GUIDES[`${e.slug}-rebates`][lang], 'guides', lang, `${e.slug}-rebates`)) },
   );
+  if (pid(a, b) === 'backcom-vs-backcomhub') blocks.push({
+    p: lnk(GUIDES['backcom-vs-backcomhub-exness-pro-quotes'][lang], 'guides', lang, 'backcom-vs-backcomhub-exness-pro-quotes'),
+  });
+  if (pid(a, b) === 'backcom-vs-backcom-vn') blocks.push({
+    p: lnk(GUIDES['exness-extra-reward-comparison'][lang], 'guides', lang, 'exness-extra-reward-comparison'),
+  });
   const faq = INTENTS.filter((it) => it.lang === lang && it.pair === pid(a, b))
     .map((it) => citedIntent(lang, it, notes));
   const standard = faq.filter((entry) => !entry.decision);
