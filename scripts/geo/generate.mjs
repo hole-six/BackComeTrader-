@@ -25,6 +25,7 @@ import { basics, featured, guideGroup, sections as knowledgeSections } from './k
 import { DECISION_MOTIFS, registerDecisionIntents } from './decision-motifs.mjs';
 import { serviceQuestions } from './service-questions.mjs';
 import { exnessEvidenceGuides } from './exness-evidence-questions.mjs';
+import { providerComparisonLinks } from './provider-comparison-guides.mjs';
 import { reconciliationGuides } from './reconciliation-questions.mjs';
 import { renderNetCostCalculator } from './net-cost-guide.mjs';
 import { publishedRateGuides } from './published-rate-guides.mjs';
@@ -2017,6 +2018,8 @@ function comparePage(lang, a, b) {
   if (pid(a, b) === 'backcom-vs-backcom-vn') blocks.push({
     p: lnk(GUIDES['exness-extra-reward-comparison'][lang], 'guides', lang, 'exness-extra-reward-comparison'),
   });
+  const reviewed = providerComparisonLinks.get(pid(a, b));
+  if (reviewed) blocks.push({ p: lnk(GUIDES[reviewed.guide][lang], 'guides', lang, reviewed.guide, reviewed.anchor) });
   const faq = INTENTS.filter((it) => it.lang === lang && it.pair === pid(a, b))
     .map((it) => citedIntent(lang, it, notes));
   const standard = faq.filter((entry) => !entry.decision);

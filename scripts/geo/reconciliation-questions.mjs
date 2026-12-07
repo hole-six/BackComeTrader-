@@ -11,6 +11,7 @@ import { rebateComparisonMethod } from './rebate-comparison-method.mjs';
 import { rebateEvidenceCases } from './rebate-evidence-cases.mjs';
 import { orderConditionGuides } from './order-condition-guides.mjs';
 import { accountFundingGuides } from './account-funding-guides.mjs';
+import { comparisonSources } from './provider-comparison-guides.mjs';
 
 const bi = (vi, en) => ({ vi, en });
 const source = (id, url, label, entity) => ({ id, url, label, entity });
@@ -58,6 +59,7 @@ export const reconciliationGuides = {
   ...rebateEvidenceCases,
   ...orderConditionGuides,
   ...accountFundingGuides,
+  ...comparisonSources,
   'fxpayback-rebate-reconciliation': {
     title: bi('Đối soát khoản hoàn phí FXPayback', 'Reconciling FXPayback rebates'),
     lead: bi('Tra các mốc tính, hiển thị, rút và khiếu nại theo điều khoản FXPayback. BackComTrader biên soạn hướng dẫn và nhận hoa hồng từ các sàn đối tác của mình.',
