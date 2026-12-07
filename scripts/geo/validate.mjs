@@ -291,7 +291,28 @@ for (const f of walk(join(AI, 'md')).filter((p) => p.endsWith('.md')).concat([jo
   }
 }
 for (const f of ['data/entities.json', 'data/comparisons.json', 'llms.txt', 'llms-full.txt', 'index.md', 'html/sitemap.xml', 'html/robots.txt', 'html/assets/hub.css']) if (!existsSync(join(AI, f))) err(`missing ai/${f}`);
+let searchTargets = 0;
 for (const lang of ['vi', 'en']) {
+  const searchFile = join(AI, 'html', 'assets', `search-${lang}.json`);
+  const docs = new Map();
+  const paths = new Set();
+  for (const { path, title, parent } of JSON.parse(readFileSync(searchFile, 'utf8'))) {
+    const [target, anchor] = path.split('#');
+    const html = posix.normalize(posix.join('html/assets', target));
+    if (!html.startsWith(`html/${lang}/`) || !existsSync(join(AI, html)) || paths.has(path) || !title) {
+      err(`search-${lang}.json: invalid or duplicate target ${path}`);
+      continue;
+    }
+    paths.add(path);
+    if (anchor) {
+      if (!docs.has(html)) docs.set(html, readFileSync(join(AI, html), 'utf8'));
+      if (!docs.get(html).includes(`<section class="q" id="${anchor}"`) || !parent) {
+        err(`search-${lang}.json: missing question ${path}`);
+        continue;
+      }
+    }
+    searchTargets++;
+  }
   const dir = join(AI, 'md', lang);
   const catalog = join(dir, 'comparison-catalog.md');
   const full = join(dir, 'comparisons-full.md');
@@ -362,7 +383,7 @@ if (QA.length < MIN_TOTAL) err(`only ${QA.length} Q&A records (target ${MIN_TOTA
 console.log(JSON.stringify({ counts, intents,
   decisions: { questions: decisionQuestionsChecked, intents: decisionIntents.length, priority: tiers, gaps },
   checks: { targets: questionTargetsChecked, refs: refsChecked, numbers: numbersChecked, derivations: derivedChecked,
-    html_files: htmlFiles, md_files: mdFiles, links: linksChecked },
+    html_files: htmlFiles, md_files: mdFiles, links: linksChecked, search_targets: searchTargets },
 }, null, 1));
 if (errors.length) { console.error(`\nFAILED: ${errors.length} problem(s)`); for (const e of errors) console.error(' - ' + e); process.exit(1); }
 console.log('\nOK: all checks passed');

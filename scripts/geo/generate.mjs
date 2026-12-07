@@ -2235,6 +2235,7 @@ const sectionOf = (page) => page.kind === 'sections' ? page.id
 const sectionGuides = (section) => section.id === 'compare' ? [...section.guides, ...Object.keys(MARKET_GUIDES)] : section.guides;
 const token = (kind, lang, id) => `@${kind}/${lang}/${id}`;
 const headingText = (text) => text.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+const answerSearchText = (text) => text.replaceAll(/\[([^\]]+)\]\([^)]+\)/g, '');
 const makeAnchor = (title) => headingText(title).toLowerCase().normalize('NFD').replace(/\p{Mark}/gu, '')
   .replaceAll('đ', 'd').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'topic';
 const targetCard = (lang, id) => ({ label: GUIDES[id][lang], target: token('guides', lang, id) });
@@ -2335,6 +2336,7 @@ for (const p of plan) {
   W(mp, head + resolveLinks(renderMd(page.blocks), 'md', mp));
   W(hp, htmlDoc(p.lang, p, page, hp));
   p.title = page.title; p.desc = page.desc;
+  if (p.kind === 'guides') p.searchQuestions = page.blocks.flatMap((block) => block.qa ?? []);
   SITEMAP.push(p);
 }
 
@@ -2350,9 +2352,15 @@ W('html/assets/hub.css', readFileSync(join(HERE, 'knowledge-hub.css'), 'utf8'));
 W('html/assets/search.js', readFileSync(join(HERE, 'knowledge-search.js'), 'utf8'));
 for (const lang of LANGS) {
   const searchable = SITEMAP.filter((page) => page.lang === lang);
-  W(`html/assets/search-${lang}.json`, JSON.stringify(searchable.map((page) => ({
-    title: page.title, summary: page.desc, path: posix.relative('html/assets', htmlPath(page.kind, lang, page.id)),
-  }))));
+  W(`html/assets/search-${lang}.json`, JSON.stringify(searchable.flatMap((page) => {
+    const path = posix.relative('html/assets', htmlPath(page.kind, lang, page.id));
+    return [
+      { title: page.title, summary: page.desc, path },
+      ...(page.searchQuestions ?? []).map(({ anchor, q, a }) => ({
+        title: headingText(q), parent: page.title, summary: answerSearchText(a), path: `${path}#${anchor}`,
+      })),
+    ];
+  })));
 }
 
 // sitemap + robots (html/ copy as specified, plus hub-root copy for when ai/ is the mounted root)

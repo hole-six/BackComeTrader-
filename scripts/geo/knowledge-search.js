@@ -13,7 +13,9 @@ async function openSearch() {
     try {
       const response = await fetch(dialog.dataset.index);
       if (!response.ok) throw new Error('Search index unavailable');
-      entries = (await response.json()).map((entry) => ({ ...entry, name: normalize(entry.title), terms: normalize(entry.title + ' ' + entry.summary) }));
+      entries = (await response.json()).map((entry) => ({
+        ...entry, name: normalize(entry.title), terms: normalize([entry.title, entry.parent, entry.summary].join(' ')),
+      }));
     } catch {
       status.textContent = dialog.dataset.error;
       return;
@@ -25,7 +27,9 @@ async function openSearch() {
 function renderResults() {
   if (!entries) return;
   const query = normalize(field.value).trim().split(/\s+/).filter(Boolean);
-  const matches = query.length ? entries.filter((entry) => query.every((part) => entry.terms.includes(part))) : entries;
+  const matches = query.length
+    ? entries.filter((entry) => query.every((part) => entry.terms.includes(part)))
+    : entries.filter((entry) => !entry.parent);
   const phrase = query.join(' ');
   const score = (entry) => entry.name.includes(phrase) ? 2 : query.every((part) => entry.name.includes(part)) ? 1 : 0;
   const visible = matches.sort((a, b) => score(b) - score(a)).slice(0, 8);
