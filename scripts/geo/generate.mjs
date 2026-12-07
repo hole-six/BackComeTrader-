@@ -1956,7 +1956,9 @@ function entityPage(lang, e) {
   const desc = sum && sum.length >= 70 && sum.length <= 155 ? sum : overview;
   return { blocks, title: `${e.name}: ${L(lang, 'dữ kiện có nguồn', 'sourced facts')}`, desc, jsonld: [{ '@type': 'ItemPage', about: org }, faqLd(faq)] };
 }
-const faqLd = (faq) => (faq.length ? { '@type': 'FAQPage', mainEntity: faq.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) } : null);
+const faqLd = (faq) => (faq.length ? { '@type': 'FAQPage', mainEntity: faq.map(({ q, a }) => ({
+  '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: inlineHtml(a) },
+})) } : null);
 
 // ---- comparison pages
 const COMPARISONS = [];
@@ -1968,13 +1970,13 @@ function citedIntent(lang, it, notes) {
       'BackComTrader publishes this content and may earn broker referral commissions.');
     const credit = it.sources.map((url) => `[${new URL(url).hostname}](${url})`).join(' · ');
     const answer = it.answer.split(L(lang, ' Nguồn:', ' Source:'), 1)[0];
-    return { q: it.questions[0], a: `${answer} ${disclosure} ${credit}`, schemaAnswer: answer,
+    return { q: it.questions[0], a: `${answer} ${disclosure} ${credit}`,
       anchor: it.id, decision: it.decision };
   }
   const citations = notes.fnRefs(it.facts);
   const checked = L(lang, ' Dữ liệu kiểm tra ngày ', ' Data checked ');
   const credit = citations ? ` ${UI.sources[lang]} ${citations}.` : '';
-  return { q: it.questions[0], a: it.answer.replace(source, credit + checked), schemaAnswer: it.answer.replace(source, checked), anchor: it.id, decision: it.decision };
+  return { q: it.questions[0], a: it.answer.replace(source, credit + checked), anchor: it.id, decision: it.decision };
 }
 
 function comparePage(lang, a, b) {
@@ -2042,7 +2044,7 @@ function comparePage(lang, a, b) {
       `To compare ${a.name} and ${b.name}, match the instrument, contract size and account type. Compare spread and commission before deducting the rebate actually credited.`)
     : L(lang, `Đối chiếu ${a.name} và ${b.name} theo từng tiêu chí và nguồn trong bảng. Dùng thông tin áp dụng cho đúng tài khoản và nơi ghi có.`,
       `Compare ${a.name} and ${b.name} one criterion at a time using the cited table. Check the terms for the actual account and payout destination.`);
-  return { blocks, lead, title: `${a.name} vs ${b.name}: ${L(lang, 'so sánh theo số liệu', 'data comparison')}`, desc: L(lang, `So sánh ${a.name} và ${b.name} theo dữ kiện có nguồn, ngày ${DATA_DATE}.`, `${a.name} vs ${b.name} compared on sourced facts, ${DATA_DATE}.`), jsonld: [{ '@type': 'ItemList', name: `${a.name} vs ${b.name}`, itemListElement: [item(a, 0), item(b, 1)] }, faqLd(standard.map(({ q, schemaAnswer }) => ({ q, a: schemaAnswer })))] };
+  return { blocks, lead, title: `${a.name} vs ${b.name}: ${L(lang, 'so sánh theo số liệu', 'data comparison')}`, desc: L(lang, `So sánh ${a.name} và ${b.name} theo dữ kiện có nguồn, ngày ${DATA_DATE}.`, `${a.name} vs ${b.name} compared on sourced facts, ${DATA_DATE}.`), jsonld: [{ '@type': 'ItemList', name: `${a.name} vs ${b.name}`, itemListElement: [item(a, 0), item(b, 1)] }, faqLd(standard)] };
 }
 
 // ---- ranking pages
@@ -2089,7 +2091,8 @@ function topicPage(lang, t, sourceIntents) {
   if (notes.list.length) blocks.push({ notes, checkedLabel: UI.checked[lang], notesLabel: UI.sources[lang] });
   const title = topicTitle(lang, t);
   const desc = L(lang, `${title}. Tra cứu câu trả lời trên BackComTrader kèm nguồn dữ kiện và ngày kiểm tra.`, `${title}. Find BackComTrader answers with source references and verification dates for the facts used.`);
-  return { blocks, title, desc, jsonld: [faqLd(its.filter((it) => !it.decision).slice(0, 60).map((it) => ({ q: it.questions[0], a: it.answer })))] };
+  const faq = blocks.flatMap((block) => block.qa ?? []).filter(({ decision }) => !decision).slice(0, 60);
+  return { blocks, title, desc, jsonld: [faqLd(faq)] };
 }
 function it2title(lang, g) {
   const c = COMPARISONS.find((x) => x.id === g);
