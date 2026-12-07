@@ -169,7 +169,15 @@ for (const f of walk(join(AI, 'html')).filter((p) => p.endsWith('.html'))) {
     if (!existsSync(enFile)) err(`${r}: no English counterpart`);
     else if (!s.includes(`hreflang="en" href="${HUB_BASE}/${en}"`) || !readFileSync(enFile, 'utf8').includes(`hreflang="vi" href="${url}"`)) err(`${r}: missing reciprocal Vietnamese–English hreflang`);
   }
-  if (!/<main id="main">/.test(s)) err(`${r}: no <main id="main">`);
+  if (!/<main\b[^>]*\bid="main"[^>]*>/.test(s)) err(`${r}: no <main id="main">`);
+  const ids = new Set();
+  for (const [, id] of s.matchAll(/\bid="([^"]+)"/g)) {
+    if (ids.has(id)) err(`${r}: duplicate HTML anchor ${id}`);
+    ids.add(id);
+  }
+  for (const [, id] of s.matchAll(/\bhref="#([^"]+)"/g)) {
+    if (!ids.has(id)) err(`${r}: missing in-page anchor ${id}`);
+  }
   const nodes = [];
   for (const m of s.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     try { nodes.push(JSON.parse(m[1])); } catch { err(`${r}: JSON-LD does not parse`); }

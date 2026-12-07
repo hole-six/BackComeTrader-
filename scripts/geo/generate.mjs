@@ -16,16 +16,17 @@ import { fileURLToPath } from 'node:url';
 import { BRAND as SITE_BRAND, brandText } from '../../src/config/brand.mjs';
 import { isSupported, isHiddenPath, SUPPORTED } from '../../src/config/brokers.mjs';
 import { comparisonId, GEO_HUB_ORIGIN } from '../../src/config/geo-hub.mjs';
-import { ENTITY } from '../../src/lib/seo.mjs';
+import { ENTITY, truncate } from '../../src/lib/seo.mjs';
 import { BROKER_GUIDES } from './broker-guides.mjs';
 import { REBATE_HELP_GUIDES } from './rebate-help-guides.mjs';
 import { MARKET_CHECK_DATE, MARKET_GUIDES } from './market-guides.mjs';
 import { COVERAGE_INTENTS, COVERAGE_TITLE } from './rebate-coverage.mjs';
+import { basics, featured, guideGroup, sections as knowledgeSections } from './knowledge-map.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ENT_DIR = join(ROOT, 'src/data/geo/entities');
 const OUT = join(ROOT, 'ai');
-const TOKENS_V2 = join(ROOT, 'docs/brand/tokens-v2.css');
+const HERE = dirname(fileURLToPath(import.meta.url));
 
 // ---- configuration ---------------------------------------------------------------------------------
 /** Main site. Every link to backcom.io is built from this one constant. */
@@ -36,7 +37,7 @@ const HUB_BASE = (process.env.GEO_HUB_BASE || GEO_HUB_ORIGIN).replace(/\/+$/, ''
 const VI_CRYPTO = false;
 const LANGS = ['vi', 'en'];
 const TYPES = ['broker', 'exchange', 'rebate-platform'];
-const HUB_NAME = { vi: 'BackComTrader: dữ kiện so sánh hoàn phí', en: 'BackComTrader rebate comparison facts' };
+const HUB_NAME = { vi: 'Kho kiến thức hoàn phí CFD', en: 'CFD Rebate Knowledge Hub' };
 const HUB_DESCRIPTION = {
   vi: 'So sánh Exness, XM, Vantage và các nền tảng hoàn phí tại BackComTrader. Xem bảng đối chiếu, nguồn dữ kiện và ngày kiểm tra.',
   en: 'Compare Exness, XM, Vantage and trading rebate services on BackComTrader. Find side-by-side facts, source links and verification dates.',
@@ -1479,8 +1480,11 @@ function renderMd(blocks) {
   const out = [];
   for (const b of blocks) {
     if (b.h1) out.push(`# ${b.h1}`);
-    else if (b.h2) out.push(`## ${b.h2}`);
+    else if (b.h2) out.push(`${b.anchor ? `<a id="${hEsc(b.anchor)}"></a>\n` : ''}## ${b.h2}`);
     else if (b.h3) out.push(`### ${b.h3}`);
+    else if (b.summary) out.push(`> ${b.summary.text}`);
+    else if (b.cards) out.push(b.cards.map(({ label, target, note }) =>
+      `- [${label}](${target})${note ? ': ' + note : ''}`).join('\n'));
     else if (b.p) out.push(b.p);
     else if (b.ul) out.push(b.ul.map((x) => `- ${x}`).join('\n'));
     else if (b.ol) out.push(b.ol.map((x, i) => `${i + 1}. ${x}`).join('\n'));
@@ -1496,14 +1500,17 @@ function renderHtmlBody(blocks) {
   const out = [];
   for (const b of blocks) {
     if (b.h1) out.push(`<h1>${inlineHtml(b.h1)}</h1>`);
-    else if (b.h2) out.push(`<h2>${inlineHtml(b.h2)}</h2>`);
+    else if (b.h2) out.push(`<h2${b.anchor ? ` id="${hEsc(b.anchor)}"` : ''}>${inlineHtml(b.h2)}</h2>`);
     else if (b.h3) out.push(`<h3>${inlineHtml(b.h3)}</h3>`);
+    else if (b.summary) out.push(`<div class="answer-first"><strong>${hEsc(b.summary.label)}</strong><p>${inlineHtml(b.summary.text)}</p></div>`);
+    else if (b.cards) out.push(`<ul class="cards">${b.cards.map(({ label, target, note }) =>
+      `<li><a href="${target}"><b>${hEsc(label)}</b>${note ? '<span>' + hEsc(note) + '</span>' : ''}</a></li>`).join('')}</ul>`);
     else if (b.p) out.push(`<p>${inlineHtml(b.p)}</p>`);
     else if (b.ul) out.push(`<ul>${b.ul.map((x) => `<li>${inlineHtml(x)}</li>`).join('')}</ul>`);
     else if (b.ol) out.push(`<ol>${b.ol.map((x) => `<li>${inlineHtml(x)}</li>`).join('')}</ol>`);
     else if (b.table) out.push(`<div class="tw"><table><thead><tr>${b.table.head.map((h) => `<th scope="col">${inlineHtml(h)}</th>`).join('')}</tr></thead><tbody>${b.table.rows.map((r) => `<tr>${r.map((c, i) => (i === 0 ? `<th scope="row">${inlineHtml(c)}</th>` : `<td>${inlineHtml(c)}</td>`)).join('')}</tr>`).join('')}</tbody></table></div>`);
     else if (b.qa) out.push(`<div class="qa">${b.qa.map((q) => `<section class="q" id="${q.anchor}"><h3>${inlineHtml(q.q)}</h3><p>${inlineHtml(q.a)}</p>${q.alt?.length ? `<p class="alt"><span>${hEsc(q.altLabel)}:</span> ${q.alt.map(hEsc).join(' · ')}</p>` : ''}</section>`).join('')}</div>`);
-    else if (b.notes) { if (b.notes.list.length) out.push(`<section class="notes" aria-label="${hEsc(b.notesLabel || 'Sources')}"><h2>${hEsc(b.notesLabel || 'Sources')}</h2><ol>${b.notes.list.map((n, i) => `<li id="fn-${i + 1}"><a href="${hEsc(n.url)}" rel="nofollow noopener">${hEsc(n.url)}</a>${n.checked ? ` <span class="muted">(${hEsc(b.checkedLabel)} ${n.checked})</span>` : ''}</li>`).join('')}</ol></section>`); }
+    else if (b.notes) { if (b.notes.list.length) out.push(`<section class="notes"${b.anchor ? ' id="' + hEsc(b.anchor) + '"' : ''} aria-label="${hEsc(b.notesLabel || 'Sources')}"><h2>${hEsc(b.notesLabel || 'Sources')}</h2><ol>${b.notes.list.map((n, i) => `<li id="fn-${i + 1}"><a href="${hEsc(n.url)}" rel="nofollow noopener">${hEsc(n.url)}</a>${n.checked ? ` <span class="muted">(${hEsc(b.checkedLabel)} ${n.checked})</span>` : ''}</li>`).join('')}</ol></section>`); }
   }
   return out.join('\n');
 }
@@ -1524,6 +1531,7 @@ const METHOD = {
   en: `Every number comes from a sourced dataset (a URL that was opened plus a check date). Facts that could not be verified are marked "unknown" and questions that need them are skipped. No invented rankings or reviews; rankings order by one measurable field only.`,
 };
 const GUIDES = {
+  'rebate-basics': { vi: basics.vi.title, en: basics.en.title },
   methodology: { vi: 'Phương pháp so sánh hoàn phí', en: 'Rebate comparison methodology' },
   'forex-rebate-providers': { vi: 'So sánh dịch vụ hoàn phí Exness, XM và Vantage', en: 'Compare Exness, XM and Vantage rebate providers' },
   'rebate-coverage': COVERAGE_TITLE,
@@ -1639,12 +1647,27 @@ function brokerGuidePage(lang, broker) {
   return { blocks, title, desc: description, jsonld: [{ '@type': 'WebPage', name: title, description, publisher: { '@type': 'Organization', '@id': `${BASE_MAIN}/#organization`, name: BRAND } }] };
 }
 
+const guideSourcePositions = {
+  'xauusd-rebate-cost': [[0, 1], [], [2, 3, 4]],
+  'eurusd-rebate-cost': [[0, 1], [], [2, 3, 4]],
+  'backcomtrader-official': [[1, 2], [0, 1], [2]],
+  'change-ib-existing-account': [[0, 1], [2], [3], [1, 2, 3]],
+  'rebate-not-received': [[0, 1, 2], [1], [0, 2], [3]],
+};
+
 function rebateHelpPage(lang, id) {
   const { title, description, lead, sections, sources, related } = REBATE_HELP_GUIDES[id][lang];
   const blocks = [
     { h1: title },
     { p: lead },
-    ...sections.flatMap(([heading, text]) => [{ h2: heading }, { p: text }]),
+    ...sections.flatMap(([heading, text], index) => {
+      const positions = guideSourcePositions[id][index];
+      const evidence = positions.length ? positions.map((position) => {
+        const [label, url] = sources[position];
+        return `[${label}](${url.startsWith('/') ? BASE_MAIN + url : url})`;
+      }) : [lnk(GUIDES.methodology[lang], 'guides', lang, 'methodology')];
+      return [{ h2: heading }, { p: text }, { p: evidence.join(' · ') }];
+    }),
     { h2: UI.sources[lang] },
     { ul: sources.map(([label, url]) => `[${label}](${url.startsWith('/') ? BASE_MAIN + url : url})`) },
     { h2: L(lang, 'Đọc tiếp', 'Related guides') },
@@ -1654,6 +1677,25 @@ function rebateHelpPage(lang, id) {
 }
 
 function guidePage(lang, id) {
+  if (id === 'rebate-basics') {
+    const content = basics[lang];
+    const refs = [
+      `[${content.sources[0]}](${BASE_MAIN}/${lang}/term-of-service)`,
+      lnk(content.sources[1], 'guides', lang, 'methodology'),
+      `[${content.sources[2]}](${BASE_MAIN}/${lang}/risk-disclaimer)`,
+    ];
+    const blocks = [{ h1: content.title }, { p: content.lead },
+      ...content.headings.flatMap((h2, i) => [{ h2 }, { p: content.answers[i] }, { p: refs[i] }]),
+      { h2: L(lang, 'Câu hỏi thường gặp', 'Common questions') },
+      { qa: [{
+        q: L(lang, 'Khoản hoàn được ghi có ở đâu?', 'Where will the rebate be credited?'),
+        a: L(lang, 'Nơi nhận phụ thuộc sàn và chương trình liên kết. Kiểm tra bảng theo sàn và lịch sử ghi có của đúng tài khoản.',
+          'The destination depends on the broker and enrolled program. Check the broker-specific table and credit history for the account.'),
+        anchor: 'credit-destination',
+      }] },
+    ];
+    return { blocks, title: content.title, desc: truncate(content.lead, 158) };
+  }
   if (id === 'rebate-coverage') return coveragePage(lang);
   if (MARKET_GUIDES[id]) return marketGuidePage(lang, id);
   if (REBATE_HELP_GUIDES[id]) return rebateHelpPage(lang, id);
@@ -1854,7 +1896,12 @@ function comparePage(lang, a, b) {
     if (!ex) COMPARISONS.push(entry);
   } else COMPARISONS.find((c) => c.id === pid(a, b)).langs.push(lang);
   const item = (e, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Organization', name: e.name, url: e.website } });
-  return { blocks, title: `${a.name} vs ${b.name}: ${L(lang, 'so sánh theo số liệu', 'data comparison')}`, desc: L(lang, `So sánh ${a.name} và ${b.name} theo dữ kiện có nguồn, ngày ${DATA_DATE}.`, `${a.name} vs ${b.name} compared on sourced facts, ${DATA_DATE}.`), jsonld: [{ '@type': 'ItemList', name: `${a.name} vs ${b.name}`, itemListElement: [item(a, 0), item(b, 1)] }, faqLd(faq.map(({ q, schemaAnswer }) => ({ q, a: schemaAnswer })))] };
+  const lead = a.type === 'broker'
+    ? L(lang, `Để so ${a.name} và ${b.name}, đối chiếu cùng mã giao dịch, quy mô hợp đồng và loại tài khoản. So chi phí spread và commission trước khi trừ khoản hoàn thực nhận.`,
+      `To compare ${a.name} and ${b.name}, match the instrument, contract size and account type. Compare spread and commission before deducting the rebate actually credited.`)
+    : L(lang, `Đối chiếu ${a.name} và ${b.name} theo từng tiêu chí và nguồn trong bảng. Dùng thông tin áp dụng cho đúng tài khoản và nơi ghi có.`,
+      `Compare ${a.name} and ${b.name} one criterion at a time using the cited table. Check the terms for the actual account and payout destination.`);
+  return { blocks, lead, title: `${a.name} vs ${b.name}: ${L(lang, 'so sánh theo số liệu', 'data comparison')}`, desc: L(lang, `So sánh ${a.name} và ${b.name} theo dữ kiện có nguồn, ngày ${DATA_DATE}.`, `${a.name} vs ${b.name} compared on sourced facts, ${DATA_DATE}.`), jsonld: [{ '@type': 'ItemList', name: `${a.name} vs ${b.name}`, itemListElement: [item(a, 0), item(b, 1)] }, faqLd(faq.map(({ q, schemaAnswer }) => ({ q, a: schemaAnswer })))] };
 }
 
 // ---- ranking pages
@@ -1909,6 +1956,7 @@ const W = (rel, content) => { const p = join(OUT, rel); mkdirSync(dirname(p), { 
 const plan = []; // {kind, lang, id, build}
 for (const lang of LANGS) {
   plan.push({ kind: 'index', lang, id: 'index' });
+  for (const section of knowledgeSections) plan.push({ kind: 'sections', lang, id: section.id, build: () => sectionPage(lang, section) });
   for (const id of Object.keys(GUIDES)) plan.push({ kind: 'guides', lang, id, build: () => guidePage(lang, id) });
   for (const e of ENTS) if (inLang(lang, e)) plan.push({ kind: 'entities', lang, id: e.slug, build: () => entityPage(lang, e) });
   for (const t of TYPES) for (const [a, b] of pairs(byType(t).filter((e) => inLang(lang, e)))) plan.push({ kind: 'compare', lang, id: pid(a, b), build: () => comparePage(lang, a, b) });
@@ -1920,54 +1968,6 @@ for (const p of plan) PAGES.set(pageKey(p.kind, p.lang, p.id), p);
 const counterpart = (p) => LANGS.filter((l) => PAGES.has(pageKey(p.kind, l, p.id)));
 
 // hub.css from brand tokens v2 when present
-function hubCss() {
-  let t = { bg: '#ffffff', surface: '#f5f5f5', ink: '#111111', ink2: '#444444', dim: '#666666', line: '#dddddd', accent: '#0b57d0', accentInk: '#ffffff',
-    dbg: '#111111', dsurface: '#1b1b1b', dink: '#f2f2f2', dink2: '#cccccc', ddim: '#999999', dline: '#333333', daccent: '#8ab4f8' };
-  if (existsSync(TOKENS_V2)) {
-    const css = readFileSync(TOKENS_V2, 'utf8');
-    const lm = /html[data-theme=light]s*{/.exec(css); const lightStart = lm ? lm.index : -1;
-    const dark = lightStart > 0 ? css.slice(0, lightStart) : css, light = lightStart > 0 ? css.slice(lightStart) : '';
-    const g = (src, name) => (new RegExp(`--${name}:\\s*(#[0-9A-Fa-f]{3,8})`).exec(src) || [])[1];
-    t = { bg: g(light, 'color-page') || '#F6F5F1', surface: g(light, 'color-surface-1') || '#FFFFFF', ink: g(light, 'color-ink') || '#121110', ink2: g(light, 'color-ink-3') || '#3A3833', dim: g(light, 'color-ink-dim') || '#6B6963', line: g(light, 'color-hairline') || '#E3E1DA', accent: g(light, 'color-accent') || '#805B00', accentInk: '#121110',
-      dbg: g(dark, 'color-page') || '#0B0B0C', dsurface: g(dark, 'color-surface-1') || '#141416', dink: g(dark, 'color-ink') || '#F7F6F2', dink2: g(dark, 'color-ink-3') || '#CFCEC8', ddim: g(dark, 'color-ink-dim') || '#8E8E93', dline: g(dark, 'color-hairline') || '#26262B', daccent: g(dark, 'color-accent') || '#FFC72C', gold: g(dark, 'gold-500') || '#FFC72C' };
-  }
-  return `/* GEO hub stylesheet (generated by scripts/geo/generate.mjs). ${existsSync(TOKENS_V2) ? 'Colours from docs/brand/tokens-v2.css ("Gold on Graphite").' : 'Neutral palette.'} */
-:root{--bg:${t.dbg};--surface:${t.dsurface};--ink:${t.dink};--ink-2:${t.dink2};--dim:${t.ddim};--line:${t.dline};--accent:${t.daccent};--brand:${t.gold || t.daccent};color-scheme:dark}
-@media (prefers-color-scheme:light){:root{--bg:${t.bg};--surface:${t.surface};--ink:${t.ink};--ink-2:${t.ink2};--dim:${t.dim};--line:${t.line};--accent:${t.accent};color-scheme:light}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
-a{color:var(--accent)}a:hover{text-decoration-thickness:2px}
-.wrap{max-width:960px;margin:0 auto;padding:0 16px}
-header.site{border-bottom:1px solid var(--line);background:var(--surface)}
-header.site .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:56px;flex-wrap:wrap}
-.brand{font-weight:700;color:var(--ink);text-decoration:none}.brand::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--brand);margin-right:8px}
-nav.lang a{margin-left:12px;font-size:14px}
-main{padding:24px 0 48px}
-h1{font-size:clamp(24px,5vw,34px);line-height:1.2;margin:8px 0 12px}
-h2{font-size:22px;margin:32px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
-h3{font-size:17px;margin:20px 0 6px}
-p,li{color:var(--ink-2)}
-.tw{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
-table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
-th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-thead th{color:var(--dim);font-weight:600;white-space:nowrap}
-tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
-tbody th{font-weight:600;color:var(--ink)}
-.q{padding:4px 0 8px;border-bottom:1px dashed var(--line)}
-.alt,.muted{color:var(--dim);font-size:13px}
-.alt span{font-weight:600}
-sup a{text-decoration:none;font-size:11px;padding:0 1px}
-.notes ol{font-size:13px;word-break:break-all}
-footer.site{border-top:1px solid var(--line);padding:16px 0 32px;color:var(--dim);font-size:13px}
-ul.cols{columns:2 240px;padding-left:18px}
-.tw{border-radius:16px}
-thead th{font-size:12px;letter-spacing:.05em;text-transform:uppercase}
-tbody tr:nth-child(even)>*{background:color-mix(in srgb,var(--ink) 3%,transparent)}
-tbody tr:hover>*{background:color-mix(in srgb,var(--ink) 6%,transparent)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-`;
-}
-
 const chooserUrl = `${HUB_BASE}/html/index.html`;
 const hubAlternates = (p) => {
   const urls = Object.fromEntries(counterpart(p).map((l) => [l, `${HUB_BASE}/${htmlPath(p.kind, l, p.id)}`]));
@@ -1983,14 +1983,60 @@ function htmlDoc(lang, p, page, path) {
   const pageTypes = ['ItemPage', 'WebPage', 'CollectionPage'];
   const schema = (page.jsonld || []).filter(Boolean);
   if (!schema.some((x) => pageTypes.includes(x['@type']))) schema.push({ '@type': 'WebPage', name: page.title, description: page.desc });
+  if (p.kind === 'guides') schema.push({ '@type': 'Article', headline: page.title, description: page.desc,
+    mainEntityOfPage: { '@id': `${abs(lang)}#webpage` }, inLanguage: lang, publisher });
+  if (p.kind !== 'index') {
+    const section = knowledgeSections.find((item) => item.id === sectionOf(p));
+    const list = [
+      [HUB_NAME[lang], `${HUB_BASE}/${htmlPath('index', lang, 'index')}`],
+      [section.name[lang], `${HUB_BASE}/${htmlPath('sections', lang, section.id)}`],
+    ];
+    if (p.kind !== 'sections') list.push([page.title, abs(lang)]);
+    schema.push({ '@type': 'BreadcrumbList', itemListElement: list.map(([name, item], index) => ({
+      '@type': 'ListItem', position: index + 1, name, item,
+    })) });
+  }
   const lds = schema.map((x) => ({
     '@context': 'https://schema.org', ...x,
     ...(pageTypes.includes(x['@type']) ? { '@id': `${abs(lang)}#webpage`, url: abs(lang), inLanguage: lang, publisher } : {}),
   }));
   const homeRel = posix.relative(posix.dirname(path), htmlPath('index', lang, 'index'));
-  const methodRel = posix.relative(posix.dirname(path), htmlPath('guides', lang, 'methodology'));
-  const switcher = langs.filter((l) => l !== lang).map((l) => `<a href="${posix.relative(posix.dirname(path), htmlPath(p.kind, l, p.id))}" hreflang="${l}" lang="${l}">${l === 'vi' ? 'Tiếng Việt' : 'English'}</a>`).join('');
-  const body = resolveLinks(renderHtmlBody(page.blocks), 'html', path);
+  const relative = (target) => posix.relative(posix.dirname(path), target);
+  const methodRel = relative(htmlPath('guides', lang, 'methodology'));
+  const switcher = langs.filter((l) => l !== lang).map((l) => `<a href="${relative(htmlPath(p.kind, l, p.id))}" hreflang="${l}" lang="${l}">${l === 'vi' ? 'VI' : 'EN'}</a>`).join('');
+  const current = p.kind === 'index' ? null : sectionOf(p);
+  const navLinks = knowledgeSections.map((section) => `<a href="${relative(htmlPath('sections', lang, section.id))}"${section.id === current ? ' aria-current="true"' : ''}>${hEsc(section.name[lang])}</a>`);
+  const body = ['index', 'sections'].includes(p.kind) ? resolveLinks(renderHtmlBody(page.blocks), 'html', path) : '';
+  const breadcrumb = `<nav class="breadcrumbs" aria-label="${L(lang, 'Đường dẫn', 'Breadcrumb')}"><a href="${homeRel}">${L(lang, 'Kho kiến thức', 'Knowledge hub')}</a><span aria-hidden="true">/</span><a href="${relative(htmlPath('sections', lang, current))}">${hEsc(knowledgeSections.find((section) => section.id === current)?.name[lang] || '')}</a></nav>`;
+  let main;
+  if (p.kind === 'index') {
+    const pathLinks = ['start', 'compare', 'payments'].map((id) => {
+      const item = knowledgeSections.find((section) => section.id === id);
+      return `<a href="${relative(htmlPath('sections', lang, id))}">${hEsc(item.name[lang])}<span aria-hidden="true">↗</span></a>`;
+    }).join('');
+    const listing = resolveLinks(renderHtmlBody(page.blocks.slice(2)), 'html', path);
+    main = `<main id="main" class="wrap knowledge-home"><section class="hero"><div><h1>${hEsc(page.title)}</h1><p>${hEsc(page.desc)}</p>
+      <div class="hero-actions"><a class="button primary" href="${relative(htmlPath('guides', lang, 'rebate-basics'))}">${L(lang, 'Bắt đầu tìm hiểu', 'Start with the basics')}</a>
+      <a class="button" href="${relative(htmlPath('sections', lang, 'compare'))}">${L(lang, 'Mở bảng so sánh', 'Open comparisons')}</a></div>
+      </div><nav class="hero-path" aria-label="${L(lang, 'Việc cần làm', 'Popular tasks')}">${pathLinks}</nav></section>${listing}</main>`;
+  } else if (p.kind === 'sections') {
+    main = `<main id="main" class="wrap knowledge-section">${breadcrumb}${body}</main>`;
+  } else {
+    const toc = page.headings.map(({ id, title }) => `<li><a href="#${id}">${hEsc(title)}</a></li>`).join('');
+    const prompt = L(lang,
+      `Đọc ${abs(lang)}. Tóm tắt câu trả lời, nêu phạm vi áp dụng, và dẫn lại nguồn mà bài sử dụng.`,
+      `Read ${abs(lang)}. Summarize the answer, state its scope, and cite the sources used by the page.`);
+    const copyTitle = L(lang, 'Câu hỏi để dùng với AI', 'Prompt to use with an AI assistant');
+    const actions = `<div class="article-actions"><a href="${md}" type="text/markdown">Markdown</a><span>${L(lang, 'Ngày dữ liệu của kho', 'Hub data snapshot')} · ${DATA_DATE}</span><details><summary>${copyTitle}</summary><textarea readonly aria-label="${copyTitle}">${hEsc(prompt)}</textarea></details></div>`;
+    const mobileToc = toc ? `<details class="mobile-toc"><summary>${L(lang, 'Trong bài này', 'On this page')}</summary><ol>${toc}</ol></details>` : '';
+    const firstBlocks = resolveLinks(renderHtmlBody(page.blocks.slice(0, 2)), 'html', path);
+    const rest = resolveLinks(renderHtmlBody(page.blocks.slice(2)), 'html', path);
+    main = `<main id="main" class="wrap reading"><nav class="rail" aria-label="${L(lang, 'Chủ đề', 'Topics')}"><strong>${L(lang, 'Chủ đề', 'Topics')}</strong><ul>${navLinks.map((link) => `<li>${link}</li>`).join('')}</ul><a href="${methodRel}">${L(lang, 'Phương pháp & nguồn', 'Method and sources')}</a></nav>
+      <article>${breadcrumb}${firstBlocks}${actions}${mobileToc}${rest}</article>
+      <nav class="on-page" aria-label="${L(lang, 'Trong bài này', 'On this page')}"><strong>${L(lang, 'Trong bài này', 'On this page')}</strong><ol>${toc}</ol></nav></main>`;
+  }
+  const script = relative('html/assets/search.js');
+  const searchIndex = relative(`html/assets/search-${lang}.json`);
   return `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -2006,40 +2052,130 @@ ${langs.map((l) => `<link rel="alternate" hreflang="${l}" href="${abs(l)}">`).jo
 ${lds.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
 <body>
-<header class="site"><div class="wrap"><a class="brand" href="${homeRel}">${hEsc(HUB_NAME[lang])}</a><nav class="lang" aria-label="${lang === 'vi' ? 'Ngôn ngữ' : 'Language'}">${switcher}<a href="${md}" type="text/markdown">Markdown</a><a href="${BASE_MAIN}/${lang}">BackComTrader</a></nav></div></header>
-<main id="main"><div class="wrap"><article>
-${body}
-</article></div></main>
-<footer class="site"><div class="wrap">${hEsc(UI.dataDate[lang])}: ${DATA_DATE}. ${hEsc(METHOD[lang])} <a href="${methodRel}">${hEsc(GUIDES.methodology[lang])}</a></div></footer>
+<a class="skip" href="#main">${L(lang, 'Đến nội dung', 'Skip to content')}</a>
+<header class="site-header"><div class="wrap header-line">
+  <a class="brand" href="${homeRel}"><i aria-hidden="true">B</i><span>BackComTrader<small>${L(lang, 'Kho kiến thức', 'Knowledge hub')}</small></span></a>
+  <nav class="top-nav" aria-label="${L(lang, 'Điều hướng chính', 'Main navigation')}">${navLinks.join('')}</nav>
+  <div class="header-actions"><button class="search-toggle" id="knowledge-search-toggle" type="button">${L(lang, 'Tìm bài', 'Search')}</button>${switcher}</div>
+</div></header>
+${main}
+<footer class="site-footer"><div class="wrap"><div class="footer-nav">
+  <a href="${methodRel}">${L(lang, 'Cách kiểm nguồn', 'How we verify sources')}</a>
+  <a href="${relative('llms.txt')}">llms.txt</a><a href="${relative('sitemap.xml')}">Sitemap</a>
+  <a href="${BASE_MAIN}/${lang}/risk-disclaimer">${L(lang, 'Cảnh báo rủi ro', 'Risk disclosure')}</a>
+  <a href="${BASE_MAIN}/${lang}">BackComTrader</a>
+</div><p>${L(lang, 'BackComTrader công bố kho này và có thể nhận hoa hồng giới thiệu từ sàn.', 'BackComTrader publishes this hub and may earn broker referral commissions.')}</p></div></footer>
+<dialog class="search-dialog" id="knowledge-search" data-index="${searchIndex}" data-empty="${L(lang, 'Không có bài phù hợp.', 'No matching pages.')}" data-error="${L(lang, 'Không tải được mục tìm kiếm.', 'Search could not load.')}">
+ <form method="dialog"><button>${L(lang, 'Đóng', 'Close')}</button></form>
+ <label for="knowledge-query">${L(lang, 'Tìm trong kho kiến thức', 'Search the knowledge hub')}</label>
+ <input id="knowledge-query" type="search" autocomplete="off"><p role="status"></p><ol></ol>
+</dialog>
+<script src="${script}" defer></script>
 </body>
 </html>
 `;
 }
 
+const sectionOf = (page) => page.kind === 'sections' ? page.id
+  : page.kind === 'guides' ? guideGroup.get(page.id) || 'compare'
+    : page.kind === 'compare' || page.kind === 'rankings' ? 'compare' : 'reference';
+
+const sectionGuides = (section) => section.id === 'compare' ? [...section.guides, ...Object.keys(MARKET_GUIDES)] : section.guides;
+const token = (kind, lang, id) => `@${kind}/${lang}/${id}`;
+const headingText = (text) => text.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+const makeAnchor = (title) => headingText(title).toLowerCase().normalize('NFD').replace(/\p{Mark}/gu, '')
+  .replaceAll('đ', 'd').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'topic';
+const targetCard = (lang, id) => ({ label: GUIDES[id][lang], target: token('guides', lang, id) });
+
+function prepareArticle(lang, page, entry) {
+  const blocks = [...entry.blocks];
+  const current = sectionOf(page);
+  const section = knowledgeSections.find(({ id }) => id === current);
+  const picks = sectionGuides(section).filter((id) => id !== page.id);
+  const related = [...new Set([...picks.slice(0, 2), ...featured.filter((id) => id !== page.id)])].slice(0, 3);
+  const seen = new Set(blocks.flatMap((block) => block.qa?.map((item) => item.anchor) || []));
+  const body = blocks.map((block) => ({ ...block }));
+  const firstText = page.kind === 'guides' ? body.findIndex((block) => block.p) : -1;
+  if (firstText !== -1) {
+    body[firstText] = { summary: { label: L(lang, 'Tóm tắt', 'In brief'), text: body[firstText].p } };
+  } else {
+    body.splice(1, 0, { summary: { label: L(lang, 'Tóm tắt', 'In brief'), text: entry.lead || entry.desc } });
+  }
+  const relatedLabel = L(lang, 'Đọc tiếp', 'Read next');
+  const priorRelated = body.findIndex(({ h2 }) => h2 === relatedLabel || h2 === 'Related guides');
+  if (priorRelated === -1) {
+    body.push({ h2: relatedLabel }, { cards: related.map((id) => targetCard(lang, id)) });
+  } else {
+    const links = new Set((body[priorRelated + 1]?.ul || []).flatMap((item) => [...item.matchAll(/\]\(([^)]+)\)/g)].map((match) => match[1])));
+    const cards = related.map((id) => targetCard(lang, id)).filter((entry) => !links.has(entry.target));
+    if (cards.length) body.splice(priorRelated + 2, 0, { cards });
+  }
+  const headings = [];
+  for (const block of body) {
+    const title = block.h2 || (block.notes?.list.length && block.notesLabel);
+    if (!title) continue;
+    const base = makeAnchor(title);
+    let id = base;
+    for (let i = 2; seen.has(id); i++) id = `${base}-${i}`;
+    seen.add(id);
+    block.anchor = id;
+    headings.push({ id, title: headingText(title) });
+  }
+  return { ...entry, blocks: body, headings };
+}
+
+function sectionPage(lang, section) {
+  const title = section.name[lang], desc = section.summary[lang];
+  const blocks = [{ h1: title }, { p: desc }, { h2: L(lang, 'Hướng dẫn', 'Guides') },
+    { cards: sectionGuides(section).map((id) => targetCard(lang, id)) }];
+  if (section.id === 'compare') {
+    const pages = plan.filter((page) => page.kind === 'compare' && page.lang === lang);
+    for (const type of TYPES) {
+      const listed = pages.filter((page) => E[page.id.split('-vs-')[0]].type === type);
+      if (!listed.length) continue;
+      blocks.push({ h2: UI.types[type][lang] }, { ul: listed.map((page) => {
+        const [a, b] = page.id.split('-vs-');
+        return lnk(`${E[a].name} vs ${E[b].name}`, 'compare', lang, page.id);
+      }) });
+    }
+    blocks.push({ h2: UI.rankings[lang] }, { ul: plan.filter((p) => p.kind === 'rankings' && p.lang === lang)
+      .map((p) => lnk(p.r.title[lang], 'rankings', lang, p.id)) });
+  }
+  if (section.id === 'reference') {
+    for (const type of TYPES) {
+      const listed = byType(type).filter((entity) => inLang(lang, entity));
+      if (!listed.length) continue;
+      blocks.push({ h2: UI.types[type][lang] }, { ul: listed.map((entity) =>
+        `${lnk(entity.name, 'entities', lang, entity.slug)} · ${lnk(L(lang, 'Hỏi đáp', 'Questions'), 'questions', lang, entity.slug)}`) });
+    }
+    blocks.push({ h2: UI.topics[lang] }, { ul: plan.filter((p) => p.kind === 'questions' && p.lang === lang && !E[p.id])
+      .map((p) => lnk(topicTitle(lang, p.id), 'questions', lang, p.id)) });
+    blocks.push({ h2: L(lang, 'Định dạng dữ liệu', 'Data formats') }, { ul: [
+      `[llms.txt](${HUB_BASE}/llms.txt)`, `[Sitemap XML](${HUB_BASE}/sitemap.xml)`,
+      `[${L(lang, 'Danh mục Markdown', 'Markdown catalog')}](${HUB_BASE}/md/${lang}/comparison-catalog.md)`,
+      `[${L(lang, 'Kho hỏi đáp JSONL', 'Q&A corpus in JSONL')}](${HUB_BASE}/data/qa.jsonl)`,
+    ] });
+  }
+  return { blocks, title, desc, jsonld: [{ '@type': 'CollectionPage', name: title, description: desc }] };
+}
+
 function indexPage(lang) {
-  const blocks = [{ h1: HUB_NAME[lang] }, { p: METHOD[lang] }, { p: `${UI.dataDate[lang]}: ${DATA_DATE} · ${L(lang, 'Dữ liệu máy đọc', 'Machine-readable data')}: \`data/entities.json\`, \`data/qa.jsonl\`, \`data/comparisons.json\`` }];
-  blocks.push({ p: `[${L(lang, 'Mục lục Markdown theo chủ đề', 'Markdown catalog by topic')}](${HUB_BASE}/md/${lang}/comparison-catalog.md) · [${L(lang, 'Tải bộ so sánh đầy đủ', 'Full comparison collection')}](${HUB_BASE}/md/${lang}/comparisons-full.md)` });
-  blocks.push({ p: `[${L(lang, 'Hồ sơ Markdown theo sàn', 'Markdown briefs by broker')}](${HUB_BASE}/md/${lang}/rebate-library.md)` });
-  blocks.push({ p: lnk(COVERAGE_TITLE[lang], 'guides', lang, 'rebate-coverage') });
-  blocks.push({ ul: Object.entries(GUIDES).filter(([id]) => id !== 'rebate-coverage').map(([id, title]) => lnk(title[lang], 'guides', lang, id)) });
-  for (const t of TYPES) {
-    const list = byType(t).filter((e) => inLang(lang, e));
-    if (!list.length) continue;
-    blocks.push({ h2: UI.types[t][lang] }, { ul: list.map((e) => `${lnk(e.name, 'entities', lang, e.slug)} · ${lnk(L(lang, 'hỏi đáp', 'Q&A'), 'questions', lang, e.slug)}`) });
-  }
-  blocks.push({ h2: UI.rankings[lang] }, { ul: plan.filter((p) => p.kind === 'rankings' && p.lang === lang).map((p) => lnk(p.r.title[lang], 'rankings', lang, p.id)) });
-  for (const t of TYPES) {
-    const cs = plan.filter((p) => p.kind === 'compare' && p.lang === lang && E[p.id.split('-vs-')[0]].type === t);
-    if (cs.length) blocks.push({ h2: `${UI.comparisons[lang]}: ${UI.types[t][lang]}` }, { p: cs.map((p) => { const [x, y] = p.id.split('-vs-'); return lnk(`${E[x].name} vs ${E[y].name}`, 'compare', lang, p.id); }).join(' · ') });
-  }
-  blocks.push({ h2: UI.topics[lang] }, { ul: plan.filter((p) => p.kind === 'questions' && p.lang === lang && !E[p.id]).map((p) => lnk(topicTitle(lang, p.id), 'questions', lang, p.id)) });
-  return { blocks, title: HUB_NAME[lang], desc: HUB_DESCRIPTION[lang], jsonld: [{ '@type': 'WebPage', name: HUB_NAME[lang] }] };
+  const title = HUB_NAME[lang];
+  const desc = L(lang,
+    'Từ cách tính chi phí đến kiểm tra khoản hoàn đã ghi có. Tra cứu theo từng việc bạn cần làm với Exness, XM và Vantage.',
+    'From comparing trading costs to checking a missing credit. Find guidance for Exness, XM and Vantage by task.');
+  const blocks = [{ h1: title }, { p: desc }, { h2: L(lang, 'Chọn chủ đề', 'Browse by topic') },
+    { cards: knowledgeSections.map((section) => ({
+      label: section.name[lang], target: token('sections', lang, section.id), note: section.summary[lang],
+    })) }, { h2: L(lang, 'Bài nên đọc theo nhu cầu', 'Essential guides') },
+    { cards: featured.map((id) => targetCard(lang, id)) }];
+  return { blocks, title, desc, jsonld: [{ '@type': 'CollectionPage', name: title, description: desc }] };
 }
 
 const SITEMAP = [];
 for (const p of plan) {
-  const page = p.kind === 'index' ? indexPage(p.lang) : p.build();
-  page.blocks.splice(1, 0); // no-op (keeps structure explicit)
+  const entry = p.kind === 'index' ? indexPage(p.lang) : p.build();
+  const page = ['index', 'sections'].includes(p.kind) ? entry : prepareArticle(p.lang, p, entry);
   const mp = mdPath(p.kind, p.lang, p.id), hp = htmlPath(p.kind, p.lang, p.id);
   const head = `<!-- ${page.title} | ${UI.dataDate[p.lang]} ${DATA_DATE} | HTML: ${posix.relative(posix.dirname(mp), hp)} -->\n`;
   W(mp, head + resolveLinks(renderMd(page.blocks), 'md', mp));
@@ -2056,7 +2192,14 @@ W('html/index.html', `<!doctype html>
 <link rel="stylesheet" href="assets/hub.css"></head>
 <body><main id="main"><div class="wrap"><h1>${hEsc(HUB_NAME.en)}</h1><p><a href="vi/index.html" hreflang="vi" lang="vi">Tiếng Việt</a> · <a href="en/index.html" hreflang="en">English</a></p><p>${hEsc(METHOD.en)}</p></div></main></body></html>
 `);
-W('html/assets/hub.css', hubCss());
+W('html/assets/hub.css', readFileSync(join(HERE, 'knowledge-hub.css'), 'utf8'));
+W('html/assets/search.js', readFileSync(join(HERE, 'knowledge-search.js'), 'utf8'));
+for (const lang of LANGS) {
+  const searchable = SITEMAP.filter((page) => page.lang === lang);
+  W(`html/assets/search-${lang}.json`, JSON.stringify(searchable.map((page) => ({
+    title: page.title, summary: page.desc, path: posix.relative('html/assets', htmlPath(page.kind, lang, page.id)),
+  }))));
+}
 
 // sitemap + robots (html/ copy as specified, plus hub-root copy for when ai/ is the mounted root)
 const sitemapEntry = (url, alternates) => `<url><loc>${url}</loc>${Object.entries(alternates).map(([l, href]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${href}"/>`).join('')}</url>`;
@@ -2221,6 +2364,8 @@ for (const lang of LANGS) {
   llms.push(`## ${L(lang, 'Mục lục so sánh tiếng Việt', 'English comparison catalog')}`,
     `- [${L(lang, 'Danh sách bài theo chủ đề', 'Pages grouped by topic')}](md/${lang}/comparison-catalog.md)`,
     `- [${L(lang, 'Toàn văn các bài so sánh và hướng dẫn', 'Full comparison and guide text')}](md/${lang}/comparisons-full.md)`, '');
+  llms.push(`## ${L(lang, 'Chủ đề bằng tiếng Việt', 'Topics in English')}`,
+    ...knowledgeSections.map((s) => `- [${s.name[lang]}](${mdPath('sections', lang, s.id)}): ${s.summary[lang]}`), '');
   llms.push(`## ${L(lang, 'Hướng dẫn tiếng Việt', 'English guides')}`);
   for (const [id, title] of Object.entries(GUIDES)) llms.push(`- [${title[lang]}](${mdPath('guides', lang, id)})`);
   llms.push('');
