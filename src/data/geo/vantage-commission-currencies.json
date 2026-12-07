@@ -1,0 +1,15 @@
+{
+  "source": "https://www.vantagemarkets.com/trading/fees/commission/",
+  "currencies": {
+    "AUD": [3, 2],
+    "USD": [3, 1.5],
+    "GBP": [2, 1],
+    "EUR": [2.5, 1.5],
+    "SGD": [3.5, 1.5],
+    "JPY": [275, 175],
+    "NZD": [3.25, 2],
+    "CAD": [3, 2],
+    "PLN": [15, 7.5],
+    "HKD": [25, 15]
+  }
+}
