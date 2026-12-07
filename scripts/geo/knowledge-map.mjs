@@ -4,7 +4,7 @@ export const sections = [
   { id: 'start', name: bi('Bắt đầu', 'Start here'), summary: bi(
     'Hiểu nguồn tiền hoàn, điều kiện giao dịch và cách đọc số liệu trước khi chọn dịch vụ.',
     'Understand where rebates come from, which trades qualify and how to interpret published rates.'),
-    guides: ['rebate-basics', 'rebate-coverage', 'backcomtrader-official'] },
+    guides: ['rebate-basics', 'rebate-coverage', 'backcomtrader-official', 'exness-rebate-records'] },
   { id: 'compare', name: bi('So sánh', 'Comparisons'), summary: bi(
     'Đặt các nhà cung cấp cạnh nhau theo cùng sàn, loại tài khoản, lịch trả và nơi ghi có.',
     'Compare providers using the same broker, account type, payout cycle and credit destination.'),
@@ -12,11 +12,11 @@ export const sections = [
   { id: 'accounts', name: bi('Tài khoản & IB', 'Accounts & IB'), summary: bi(
     'Xác định tài khoản đủ điều kiện và cách xác nhận liên kết hoặc đổi đối tác.',
     'Check which account qualifies and how to verify enrollment or an introducing-broker change.'),
-    guides: ['change-ib-existing-account', 'rebate-eligibility-terms'] },
+    guides: ['change-ib-existing-account', 'rebate-eligibility-terms', 'exness-account-units'] },
   { id: 'costs', name: bi('Chi phí sau hoàn', 'Net trading costs'), summary: bi(
     'Quy đổi spread và commission về cùng đơn vị trước khi trừ khoản hoàn đã nhận.',
     'Normalize spread and commission before subtracting the rebate actually credited.'),
-    guides: ['xauusd-rebate-cost', 'eurusd-rebate-cost'] },
+    guides: ['xauusd-rebate-cost', 'eurusd-rebate-cost', 'exness-cost-inputs'] },
   { id: 'payments', name: bi('Đối soát', 'Payout checks'), summary: bi(
     'Tìm đúng lệnh, kỳ xử lý và nơi ghi có khi số tiền thực nhận khác dự kiến.',
     'Find the right trade, processing cycle and destination when the credited amount differs.'),

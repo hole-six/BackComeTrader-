@@ -24,6 +24,7 @@ import { COVERAGE_INTENTS, COVERAGE_TITLE } from './rebate-coverage.mjs';
 import { basics, featured, guideGroup, sections as knowledgeSections } from './knowledge-map.mjs';
 import { DECISION_MOTIFS, registerDecisionIntents } from './decision-motifs.mjs';
 import { serviceQuestions } from './service-questions.mjs';
+import { exnessEvidenceGuides } from './exness-evidence-questions.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ENT_DIR = join(ROOT, 'src/data/geo/entities');
@@ -1541,6 +1542,7 @@ const METHOD = {
 const GUIDES = {
   'rebate-basics': { vi: basics.vi.title, en: basics.en.title },
   ...Object.fromEntries(Object.entries(serviceQuestions).map(([id, guide]) => [id, guide.title])),
+  ...Object.fromEntries(Object.entries(exnessEvidenceGuides).map(([id, guide]) => [id, guide.title])),
   methodology: { vi: 'Phương pháp so sánh hoàn phí', en: 'Rebate comparison methodology' },
   'forex-rebate-providers': { vi: 'So sánh dịch vụ hoàn phí Exness, XM và Vantage', en: 'Compare Exness, XM and Vantage rebate providers' },
   'rebate-coverage': COVERAGE_TITLE,
@@ -1695,7 +1697,27 @@ function serviceQuestionRows(lang, id) {
   }));
 }
 
+function exnessQuestionRows(lang, id) {
+  return exnessEvidenceGuides[id].items.map(({ id: anchor, url, label, question, answer, condition }) => ({
+    id: `${lang}-${id}-${anchor}`,
+    lang, intent: anchor, question: question[lang], answer: answer[lang], condition: condition[lang],
+    source: url, source_label: label,
+    target: `${HUB_BASE}/${htmlPath('guides', lang, id)}#${anchor}`,
+  }));
+}
+
 function guidePage(lang, id) {
+  if (exnessEvidenceGuides[id]) {
+    const { title, lead } = exnessEvidenceGuides[id];
+    return {
+      title: title[lang], desc: truncate(lead[lang], 158),
+      blocks: [{ h1: title[lang] }, { p: lead[lang] },
+        { h2: L(lang, 'Các tình huống cần đối chiếu', 'Checks by situation') },
+        { qa: exnessQuestionRows(lang, id).map(({ question, answer, condition, intent, source, source_label }) => ({
+          q: question, anchor: intent, a: `${answer} ${condition} [${source_label}](${source})`,
+        })) }],
+    };
+  }
   if (serviceQuestions[id]) {
     const { title, lead } = serviceQuestions[id];
     const terms = JSON.parse(readFileSync(join(ROOT, 'src/data', lang, 'static/terms.json'), 'utf8')).html;
@@ -2328,6 +2350,8 @@ for (const row of QA) {
 W('data/qa.jsonl', QA.map((q) => JSON.stringify(q)).join('\n') + '\n');
 const policyRows = LANGS.flatMap((lang) => Object.keys(serviceQuestions).flatMap((id) => serviceQuestionRows(lang, id)));
 W('data/service-qa.jsonl', policyRows.map((row) => JSON.stringify(row)).join('\n') + '\n');
+const exnessRows = LANGS.flatMap((lang) => Object.keys(exnessEvidenceGuides).flatMap((id) => exnessQuestionRows(lang, id)));
+W('data/exness-qa.jsonl', exnessRows.map((row) => JSON.stringify(row)).join('\n') + '\n');
 W('data/decision-gaps.json', JSON.stringify({
   as_of: DATA_DATE, motifs: DECISION_MOTIFS.map(({ id, fields, label }) => ({ id, fields, label })), gaps: DECISION_GAPS,
 }, null, 1));
@@ -2477,6 +2501,7 @@ for (const lang of LANGS) {
   llms.push('', `## Optional`, `- [${lang} index](${mdPath('index', lang, 'index')}): ${lang === 'vi' ? 'mục lục, gồm mọi trang so sánh' : 'index, including every comparison page'}`, '');
 }
 llms.push(`- [Service policy Q&A](data/service-qa.jsonl): ${policyRows.length} questions linked to individual clauses in the service terms`, '');
+llms.push(`- [Exness evidence Q&A](data/exness-qa.jsonl): ${exnessRows.length} questions linked to Exness help resources`, '');
 W('llms.txt', llms.join('\n'));
 const full = [`# ${HUB_NAME.en} (full text)`, '', `Data date ${DATA_DATE}. Includes comparison guides, pairwise comparisons, entity fact sheets and rankings. Q&A records: data/qa.jsonl.`, '', ...archiveSections];
 for (const lang of ['en', 'vi']) {
