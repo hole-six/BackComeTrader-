@@ -12,7 +12,8 @@ export const sections = [
     guides: ['forex-rebate-providers', 'exness-rebates', 'xm-rebates', 'vantage-rebates', 'compare-rebate-credit',
       'exness-account-comparison', 'vantage-commission-currency-comparison', 'exness-extra-reward-comparison',
       'backcom-vs-backcomhub-exness-pro-quotes', 'rebate-evidence-comparison-method', 'broker-direct-vs-partner-signup',
-      'rebate-provider-directory-comparison', 'highfxrebates-vs-fxrebateclub-vantage', 'highfxrebates-vantage-schedule-checks'] },
+      'rebate-provider-directory-comparison', 'highfxrebates-vs-fxrebateclub-vantage', 'highfxrebates-vantage-schedule-checks',
+      'highfxrebates-vs-fxrebateclub-withdrawals'] },
   { id: 'accounts', name: bi('Tài khoản & IB', 'Accounts & IB'), summary: bi(
     'Xác định tài khoản đủ điều kiện và cách xác nhận liên kết hoặc đổi đối tác.',
     'Check which account qualifies and how to verify enrollment or an introducing-broker change.'),
@@ -27,7 +28,8 @@ export const sections = [
       'exness-overnight-admin-currency-pairs', 'exness-overnight-admin-commodities', 'exness-overnight-admin-indices',
       'exness-overnight-admin-stocks', 'exness-commission-by-commodity', 'exness-overnight-cost-cases',
       'vantage-overnight-reference', 'exness-index-volume-and-contracts', 'exness-index-commission-reference',
-      'exness-index-contract-cases', 'exness-hmr-break-reference', 'vantage-volume-controls', 'net-cost-calculator'] },
+      'exness-index-contract-cases', 'exness-hmr-break-reference', 'vantage-volume-controls', 'vantage-fxrebateclub-net-cost-cases',
+      'net-cost-calculator'] },
   { id: 'payments', name: bi('Đối soát', 'Payout checks'), summary: bi(
     'Tìm đúng lệnh, kỳ xử lý và nơi ghi có khi số tiền thực nhận khác dự kiến.',
     'Find the right trade, processing cycle and destination when the credited amount differs.'),

@@ -1,3 +1,5 @@
+import { fxrebateclubCreditCheck } from './payout-comparison-guides.mjs';
+
 const bi = (vi, en) => ({ vi, en });
 const risk = { id: 'method-bct-risk', entity: 'backcomtrader', label: 'BackComTrader · Risk disclosure v2.0',
   url: 'https://backcomtrader.vn/en/risk-disclaimer' };
@@ -34,6 +36,7 @@ export const rebateComparisonMethod = {
           'What should I verify before comparing identically named accounts from different broker entities?'),
         bi('Xác minh pháp nhân, đồng tiền tài khoản, đặc tả mã và biểu phí áp dụng. Cùng tên tài khoản vẫn có thể khác giá theo pháp nhân và khu vực.',
           'Verify the contracting entity, account currency, symbol specification and applicable tariff. Pricing can differ by entity and jurisdiction for the same account name.')),
+      fxrebateclubCreditCheck,
     ],
   },
   'broker-direct-vs-partner-signup': {
