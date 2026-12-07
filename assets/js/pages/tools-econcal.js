@@ -491,3 +491,45 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
+
+// Full calendar: TradingView's own embeddable events widget (their data, shown in their frame), beside our calendar.
+(function () {
+  var bar = document.querySelector('[data-ecx-src]'), box = document.querySelector('[data-ecx-tv]'), own = document.querySelector('[data-ecx]');
+  if (!bar || !box || !own) return;
+  var KEY = 'bct-ecal-src', host = box.querySelector('.tradingview-widget-container'), fail = box.querySelector('.ecx-tvfail'), drawn = '';
+  function theme() { return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
+  function draw() {
+    var t = theme();
+    if (drawn === t) return;
+    drawn = t;
+    host.textContent = '';
+    var w = document.createElement('div'); w.className = 'tradingview-widget-container__widget'; host.appendChild(w);
+    var s = document.createElement('script');
+    s.src = 'https://s3.tradingview.com/external-embedding/embed-widget-events.js';
+    s.async = true;
+    s.onerror = function () { drawn = ''; fail.hidden = false; };
+    s.textContent = JSON.stringify({
+      colorTheme: t, isTransparent: false, width: '100%', height: Math.round(Math.max(560, Math.min(900, window.innerHeight * 0.8))), locale: box.getAttribute('data-lang'),
+      importanceFilter: '-1,0,1', countryFilter: 'us,eu,gb,jp,au,nz,ca,ch,cn,de,fr,it,es,in,kr,hk,sg,br,za,mx,ru,tr,id,sa',
+    });
+    host.appendChild(s);
+    fail.hidden = true;
+  }
+  function show(k) {
+    var full = k !== 'own';
+    box.hidden = !full; own.hidden = full;
+    Array.prototype.forEach.call(bar.querySelectorAll('[data-src]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-src') === (full ? 'full' : 'own'))); });
+    if (full) draw();
+  }
+  bar.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-src]');
+    if (!b) return;
+    var k = b.getAttribute('data-src');
+    try { localStorage.setItem(KEY, k); } catch (err) { /* private window */ }
+    show(k);
+  });
+  new MutationObserver(function () { if (!box.hidden) draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (err) { /* private window */ }
+  show(saved === 'own' ? 'own' : 'full');
+})();

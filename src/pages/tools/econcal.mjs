@@ -55,6 +55,7 @@ export const flagSrc = (c) => `/assets/img/tools/flags/${(FLAG_FILE && FLAG_FILE
 
 export const STR = {
   vi: {
+    source: { label: 'Chọn lịch', full: 'Lịch đầy đủ', own: 'Lịch BackComTrader', fullHint: 'Nhiều tin nhất, dữ liệu TradingView', ownHint: 'Tên tiếng Việt, đếm ngược, bộ lọc chi tiết', by: 'Lịch kinh tế do TradingView cung cấp', fail: 'Không tải được lịch đầy đủ. Hãy tải lại trang hoặc chuyển sang Lịch BackComTrader.' },
     tabs: { yesterday: 'Hôm qua', today: 'Hôm nay', tomorrow: 'Ngày mai', week: 'Tuần này', week2: 'Tuần sau', month: 'Tháng này', range: 'Tùy chọn' },
     from: 'Từ ngày', to: 'Đến ngày', show: 'Xem', search: 'Tìm sự kiện, quốc gia: CPI, NFP, lãi suất, Nhật Bản…', searchLabel: 'Tìm sự kiện',
     impact: 'Mức độ quan trọng', impShort: 'Mức độ', imp: { low: 'Thấp', med: 'Trung bình', high: 'Cao', hol: 'Nghỉ lễ' },
@@ -84,6 +85,7 @@ export const STR = {
     note: 'Nguồn: lịch tuần công khai của Forex Factory (giờ, mức độ quan trọng, dự báo, kỳ trước) và Nasdaq (số thực tế, tin bổ sung, các nước ngoài nhóm chính). Một số tin Mỹ quan trọng với trader (tồn kho dầu thô, doanh số nhà, JOLTS, ADP, đơn trợ cấp thất nghiệp, PMI ISM…) được xếp mức Cao. Máy chủ làm mới 5 phút một lần, 1 phút một lần quanh giờ tin quan trọng và 15 giây một lần trong ±5 phút quanh giờ công bố; trang tự tải lại mỗi 60 giây, mỗi 12 giây trong khung giờ đó. Số thực tế phụ thuộc tốc độ cập nhật của Nasdaq và có thể về chậm vài phút. Danh sách quốc gia chỉ có sự kiện khi nguồn dữ liệu có lịch cho nước đó.',
   },
   en: {
+    source: { label: 'Choose a calendar', full: 'Full calendar', own: 'BackComTrader calendar', fullHint: 'The most events, TradingView data', ownHint: 'Countdown and detailed filters', by: 'Economic calendar by TradingView', fail: 'The full calendar did not load. Reload the page or switch to the BackComTrader calendar.' },
     tabs: { yesterday: 'Yesterday', today: 'Today', tomorrow: 'Tomorrow', week: 'This week', week2: 'Next week', month: 'This month', range: 'Custom' },
     from: 'From', to: 'To', show: 'Show', search: 'Search events, countries: CPI, NFP, rate, Japan…', searchLabel: 'Search events',
     impact: 'Importance', impShort: 'Importance', imp: { low: 'Low', med: 'Medium', high: 'High', hol: 'Holiday' },
@@ -187,7 +189,15 @@ export function econWidget(lang, S, fb) {
   const ccys = [...CURS, 'OTHER'].map((c) => `<button type="button" class="ecx-chip" data-ccy="${c}" aria-pressed="true">${esc(c === 'OTHER' ? S.ccyOther : c)}</button>`).join('');
   const C = S.col;
   const at = fb.generated ? vnParts(Date.parse(fb.generated)) : null;
-  return `<div class="ecx" data-ecx>
+  const X = S.source;
+  const pick = [['full', X.full, X.fullHint], ['own', X.own, X.ownHint]].map(([k, l, h]) => `<button type="button" class="ecx-srcb" data-src="${k}" aria-pressed="${k === 'full'}"><b>${esc(l)}</b><small>${esc(h)}</small></button>`).join('');
+  return `<div class="ecx-src" role="group" aria-label="${esc(X.label)}" data-ecx-src>${pick}</div>
+<div class="ecx-tv" data-ecx-tv data-lang="${lang === 'vi' ? 'vi_VN' : 'en'}">
+<div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div>
+<p class="ecx-tvby"><a href="https://www.tradingview.com/economic-calendar/" target="_blank" rel="noopener nofollow">${esc(X.by)}</a></p>
+<p class="ecx-tvfail" hidden>${esc(X.fail)}</p>
+</div>
+<div class="ecx" data-ecx>
 <div class="ecx-next" data-x="next" hidden></div>
 <div class="ecx-bar">
 <div class="ecx-tabs" role="group" aria-label="${esc(S.tabs.today + ' / ' + S.tabs.week)}">${tabs}</div>
