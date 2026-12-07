@@ -55,8 +55,8 @@ function qualificationQuestions() {
     return item(`exness-ib-${tier}--${regions.join('--')}`, rewards,
       bi(`Điều kiện khối lượng và khách hoạt động để đạt hạng Exness ${name} tại ${scope('vi')} là gì?`,
         `What volume and active-client thresholds apply to Exness ${name} in ${scope('en')}?`),
-      bi(`Bảng Exness quy định khối lượng giao dịch tối thiểu ${amount('vi')} triệu USD trong ba tháng và ít nhất ${clients} khách hoạt động.`,
-        `Exness lists a minimum of USD ${amount('en')} million in three-month trading volume and at least ${clients} active ${clients === 1 ? 'client' : 'clients'}.`),
+      bi(`Để đạt hạng ${name} tại ${scope('vi')}, bảng Exness quy định tối thiểu ${amount('vi')} triệu USD khối lượng giao dịch trong ba tháng và ít nhất ${clients} khách hoạt động.`,
+        `For ${name} in ${scope('en')}, Exness lists a minimum of USD ${amount('en')} million in three-month trading volume and at least ${clients} active ${clients === 1 ? 'client' : 'clients'}.`),
       bi(`Phạm vi: xét hạng đối tác Exness tại ${scope('vi')}, bảng cập nhật ${thresholdTable.published}.`,
         `Scope: Exness partner qualification in ${scope('en')}, table updated ${thresholdTable.published}.`));
   });

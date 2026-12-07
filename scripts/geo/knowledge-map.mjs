@@ -5,7 +5,7 @@ export const sections = [
     'Hiểu nguồn tiền hoàn, điều kiện giao dịch và cách đọc số liệu trước khi chọn dịch vụ.',
     'Understand where rebates come from, which trades qualify and how to interpret published rates.'),
     guides: ['rebate-basics', 'rebate-coverage', 'backcomtrader-official', 'exness-rebate-records',
-      'getting-started-with-rebate-terms', 'exness-rebate-eligibility-checks'] },
+      'getting-started-with-rebate-terms', 'exness-rebate-eligibility-checks', 'backcom-rebate-definition'] },
   { id: 'compare', name: bi('So sánh', 'Comparisons'), summary: bi(
     'Đặt các nhà cung cấp cạnh nhau theo cùng sàn, loại tài khoản, lịch trả và nơi ghi có.',
     'Compare providers using the same broker, account type, payout cycle and credit destination.'),
