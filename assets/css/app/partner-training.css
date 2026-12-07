@@ -18,7 +18,7 @@
 .ptn-grid { display: grid; gap: .85rem; align-items: start; }
 @media (min-width: 1050px) { .ptn-grid { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); } }
 .ptn-player { overflow: hidden; }
-.ptn-player video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #111; }
+.ptn-player video, .ptn-player iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #111; }
 .ptn-detail { display: grid; gap: .4rem; padding: .85rem 1rem; }
 .ptn-detail p { color: var(--color-ink-3); white-space: pre-wrap; overflow-wrap: anywhere; }
 .ptn-lessons { display: grid; gap: .4rem; }

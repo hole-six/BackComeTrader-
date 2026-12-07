@@ -92,3 +92,21 @@ test('partner video upload, publish, protected streaming and withdrawal', async 
   assert.equal(t.app.storage.meta(publicPath, 'partner_training'), null);
   assert.equal(t.app.storage.read(publicPath), null);
 });
+
+test('a YouTube lesson: add by link, no file served, edit and delete', async (context) => {
+  const t = await startApp({ google: false });
+  context.after(() => t.close());
+  const admin = await login(t, 'admin@example.com');
+  const add = (fields) => { const form = new FormData(); for (const [k, v] of Object.entries(fields)) form.set(k, v); return admin.req('POST', ADMIN, { body: form }); };
+  assert.equal((await add({ title: 'Bad', youtube: 'https://example.com/x' })).status, 422);
+  assert.equal((await add({ title: 'None' })).status, 422);
+  const made = await add({ title: 'Lesson 1', youtube: 'https://youtu.be/4pUtZ6F3fGo?si=abc', sort_order: '1' });
+  assert.equal(made.status, 201, made.text);
+  assert.deepEqual([made.body.data.youtube_id, made.body.data.video_url, made.body.data.published], ['4pUtZ6F3fGo', '', false]);
+  const id = made.body.data.id;
+  assert.equal((await admin.get(`${ADMIN}/${id}/video`)).status, 404);
+  const edited = await admin.req('PUT', `${ADMIN}/${id}`, { json: { published: true, youtube: 'https://www.youtube.com/watch?v=VMrIkcSZeU8' } });
+  assert.deepEqual([edited.body.data.youtube_id, edited.body.data.published], ['VMrIkcSZeU8', true]);
+  assert.equal((await admin.req('DELETE', `${ADMIN}/${id}`)).status, 200);
+  assert.deepEqual((await admin.get(ADMIN)).body.data.videos, []);
+});

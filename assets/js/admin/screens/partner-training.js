@@ -19,11 +19,12 @@ function editor(video, maxBytes) {
     ${field(L('Sàn hoặc chủ đề', 'Broker or topic'), select('broker', { '': general, ...brokers }))}
     ${field(L('Ngôn ngữ video', 'Video language'), select('language', { vi: 'Tiếng Việt', en: 'English' }))}
     ${field(L('Thứ tự hiển thị (số nhỏ đứng trước)', 'Display order (lowest first)'), `<input class="ad-input" type="number" min="0" max="9999" step="1" name="sort_order" required value="${video?.sort_order ?? 0}">`)}
-    ${editing ? '' : field(L(`Video MP4 (tối đa ${mb} MB)`, `MP4 video (up to ${mb} MB)`), '<input class="ad-input" type="file" name="video" accept="video/mp4,.mp4" required>')}
+    ${editing && !video.youtube_id ? '' : field(L('Link YouTube', 'YouTube link'), `<input class="ad-input" name="youtube" maxlength="200" placeholder="https://youtu.be/…" value="${video?.youtube_id ? 'https://youtu.be/' + esc(video.youtube_id) : ''}">`)}
+    ${editing ? '' : field(L(`Hoặc tải video MP4 (tối đa ${mb} MB)`, `Or upload an MP4 (up to ${mb} MB)`), '<input class="ad-input" type="file" name="video" accept="video/mp4,.mp4">')}
     <p role="alert" class="ad-err" data-message></p>
-    <div class="ad-row"><button type="submit" class="ad-btn">${editing ? L('Lưu thay đổi', 'Save changes') : L('Tải lên bản nháp', 'Upload draft')}</button></div>
+    <div class="ad-row"><button type="submit" class="ad-btn">${editing ? L('Lưu thay đổi', 'Save changes') : L('Lưu bản nháp', 'Save draft')}</button></div>
   </form>`;
-  const dialog = openDialog({ title: editing ? L('Sửa bài học', 'Edit lesson') : L('Tải video đào tạo', 'Upload a training video'), body });
+  const dialog = openDialog({ title: editing ? L('Sửa bài học', 'Edit lesson') : L('Thêm video đào tạo', 'Add a training video'), body });
   $('form', dialog.body).addEventListener('submit', async (event) => {
     event.preventDefault();
     const form = event.currentTarget;
@@ -32,6 +33,10 @@ function editor(video, maxBytes) {
     const status = $('[data-message]', form);
     if (!editing && data.get('video')?.size > maxBytes) {
       status.textContent = L(`Vui lòng chọn video tối đa ${mb} MB.`, `Choose a video up to ${mb} MB.`);
+      return;
+    }
+    if (!editing && !String(data.get('youtube') || '').trim() && !data.get('video')?.size) {
+      status.textContent = L('Dán link YouTube hoặc chọn một tệp MP4.', 'Paste a YouTube link or choose an MP4 file.');
       return;
     }
     const label = button.textContent;
@@ -48,7 +53,7 @@ function editor(video, maxBytes) {
       }
       status.textContent = result.status === 415 ? L('Tệp cần có định dạng MP4.', 'The file must be an MP4.')
         : result.status === 413 ? L('Video vượt giới hạn tải lên.', 'The video is too large.')
-          : L('Chưa lưu được video. Kiểm tra thông tin rồi thử lại.', 'Could not save the lesson. Check the form and try again.');
+          : L('Chưa lưu được video. Kiểm tra link YouTube và thông tin rồi thử lại.', 'Could not save the lesson. Check the YouTube link and the form.');
     } finally {
       button.disabled = false;
       button.textContent = label;
@@ -60,9 +65,9 @@ function editor(video, maxBytes) {
 export async function partnerTraining(ctx) {
   const { el } = ctx;
   const title = L('Đào tạo đối tác', 'Partner training');
-  const create = L('Tải video', 'Upload video');
+  const create = L('Thêm video', 'Add video');
   el.innerHTML = pageHeader({ title,
-    desc: L('Tải video lên bản nháp, xem trước và xuất bản cho đối tác đã được duyệt.', 'Upload a draft, preview it and publish it for approved partners.'),
+    desc: L('Thêm link YouTube hoặc tệp MP4 làm bản nháp, xem trước rồi xuất bản cho đối tác đã được duyệt.', 'Add a YouTube link or an MP4 as a draft, preview it and publish it for approved partners.'),
     actions: `<button class="ad-btn" type="button" data-training-create disabled>${create}</button>`,
   }) + `<section class="ad-card ad-pad"><div data-training-list aria-live="polite">${L('Đang tải…', 'Loading…')}</div></section>`;
   const list = $('[data-training-list]', el);
@@ -110,7 +115,9 @@ export async function partnerTraining(ctx) {
     switch (button.dataset.trainingAction) {
       case 'preview': {
         const dialog = openDialog({ title: video.title, size: 'lg',
-          body: `<video controls playsinline preload="metadata" style="display:block;width:100%;max-height:65vh" src="${endpoint}/${video.id}/video"></video>`,
+          body: video.youtube_id
+            ? `<iframe style="display:block;width:100%;aspect-ratio:16/9;border:0" src="https://www.youtube-nocookie.com/embed/${esc(video.youtube_id)}?rel=0" title="${esc(video.title)}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`
+            : `<video controls playsinline preload="metadata" style="display:block;width:100%;max-height:65vh" src="${endpoint}/${video.id}/video"></video>`,
         });
         ctx.onCleanup(() => dialog.close(false));
         break;
@@ -130,7 +137,7 @@ export async function partnerTraining(ctx) {
       case 'delete': {
         const removed = await confirm({
           title: L('Xóa video đào tạo?', 'Delete this training video?'),
-          desc: esc(video.title) + ' · ' + L('Tệp sẽ bị xóa vĩnh viễn.', 'The file will be permanently removed.'),
+          desc: esc(video.title) + ' · ' + (video.youtube_id ? L('Bài học sẽ bị gỡ; video trên YouTube vẫn còn.', 'The lesson is removed; the video stays on YouTube.') : L('Tệp sẽ bị xóa vĩnh viễn.', 'The file will be permanently removed.')),
           confirmLabel: L('Xóa video', 'Delete video'), tone: 'danger',
           run: () => api.del(`${endpoint}/${video.id}`),
         });

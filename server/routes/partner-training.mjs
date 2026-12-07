@@ -5,6 +5,7 @@ import { readMultipart } from '../lib/multipart.mjs';
 import { sniff } from '../lib/storage.mjs';
 import { tx } from '../lib/db.mjs';
 import { BOT_EA_BROKERS } from './bot-ea.mjs';
+import { youtubeId } from '../lib/indicator-links.mjs';
 
 const MAX_BYTES = 100 * 1024 * 1024;
 const VISIBILITY = 'partner_training';
@@ -51,11 +52,17 @@ export function registerPartnerTrainingRoutes(route, app) {
   const shape = (video, admin = false) => ({
     id: video.id, title: video.title, description: video.description, broker: video.broker,
     language: video.language, sort_order: video.sort_order, published: Boolean(video.published),
-    updated_at: iso(video.updated_at), video_url: `${admin ? ADMIN : USER}/${video.id}/video`,
+    updated_at: iso(video.updated_at), youtube_id: video.youtube_id || '',
+    video_url: video.youtube_id ? '' : `${admin ? ADMIN : USER}/${video.id}/video`,
   });
+  const youtube = (value) => {
+    const id = youtubeId(value);
+    if (id === null) throw new HttpError(422, 'validation_failed', { errors: { youtube: ['invalid'] } });
+    return id;
+  };
 
   async function sendVideo(ctx, video) {
-    const meta = video && storage.meta(video.video_path, VISIBILITY);
+    const meta = video?.video_path && storage.meta(video.video_path, VISIBILITY);
     if (!meta) return fail(ctx.res, 404, 'not_found');
     const range = byteRange(ctx.req.headers.range, meta.size);
     if (!range) return fail(ctx.res, 416, 'range_not_satisfiable', null, null, { 'Content-Range': `bytes */${meta.size}` });
@@ -97,7 +104,17 @@ export function registerPartnerTrainingRoutes(route, app) {
     const admin = requireAdmin(app, ctx, 'settings.write');
     const { fields, files } = await readMultipart(ctx.req, MAX_BYTES + 64 * 1024);
     const values = videoFields(fields);
-    const file = files.length === 1 && files[0].field === 'video' ? files[0] : null;
+    const ytId = youtube(fields.youtube);
+    const file = files.length === 1 && files[0].field === 'video' && files[0].data.length ? files[0] : null;
+    if (ytId && file) throw new HttpError(422, 'validation_failed', { errors: { youtube: ['choose_one'] } });
+    if (ytId) {
+      const now = app.now();
+      const newId = Number(db.prepare(`INSERT INTO partner_training_videos
+        (title, description, broker, language, sort_order, youtube_id, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?)`)
+        .run(...values, ytId, now, now).lastInsertRowid);
+      log(ctx, admin, 'create', newId);
+      return ok(ctx.res, shape(find.get(newId), true), 'created', 201);
+    }
     if (!file) throw new HttpError(422, 'validation_failed', { errors: { video: ['required'] } });
     if (sniff(file.data)?.mime !== 'video/mp4') throw new HttpError(415, 'unsupported_media_type');
     let saved;
@@ -123,9 +140,11 @@ export function registerPartnerTrainingRoutes(route, app) {
     const previous = find.get(idParam(ctx));
     if (!previous) return fail(ctx.res, 404, 'not_found');
     const values = videoFields(input, previous);
+    // only a YouTube lesson can change its link; an uploaded file stays as uploaded
+    const ytId = previous.youtube_id ? (youtube(input.youtube) || previous.youtube_id) : null;
     db.prepare(`UPDATE partner_training_videos SET title = ?, description = ?, broker = ?, language = ?,
-      sort_order = ?, published = ?, updated_at = ? WHERE id = ?`)
-      .run(...values, Number(input.published ?? previous.published), app.now(), previous.id);
+      sort_order = ?, published = ?, youtube_id = ?, updated_at = ? WHERE id = ?`)
+      .run(...values, Number(input.published ?? previous.published), ytId, app.now(), previous.id);
     log(ctx, admin, 'update', previous.id);
     ok(ctx.res, shape(find.get(previous.id), true));
   });
@@ -135,8 +154,10 @@ export function registerPartnerTrainingRoutes(route, app) {
     if (!video) return fail(ctx.res, 404, 'not_found');
     tx(db, () => {
       db.prepare('DELETE FROM partner_training_videos WHERE id = ?').run(video.id);
-      db.prepare('DELETE FROM uploads WHERE path = ? AND visibility = ?').run(video.video_path, VISIBILITY);
-      storage.removeBytes(video.video_path);
+      if (video.video_path) {
+        db.prepare('DELETE FROM uploads WHERE path = ? AND visibility = ?').run(video.video_path, VISIBILITY);
+        storage.removeBytes(video.video_path);
+      }
     });
     log(ctx, admin, 'delete', video.id);
     ok(ctx.res, null, 'deleted');

@@ -14,6 +14,7 @@ async function init(root) {
   const language = field('language');
   const player = field('player');
   const media = player.querySelector('video');
+  const tube = player.querySelector('iframe');
   const list = field('list');
   let lessons = [];
   let activeId = null;
@@ -22,6 +23,9 @@ async function init(root) {
     if ((lesson?.id ?? null) === activeId) return;
     activeId = lesson?.id ?? null;
     media.pause();
+    tube.removeAttribute('src');   // stops a YouTube lesson that was playing
+    tube.hidden = true;
+    media.hidden = false;
     player.hidden = !lesson;
     field('play-error').hidden = true;
     if (!lesson) {
@@ -33,7 +37,14 @@ async function init(root) {
     const description = field('description');
     description.textContent = lesson.description;
     description.hidden = !lesson.description;
-    media.src = `${endpoint}/${lesson.id}/video`;
+    if (lesson.youtube_id) {
+      media.removeAttribute('src');
+      media.load();
+      media.hidden = true;
+      tube.hidden = false;
+      tube.title = lesson.title;
+      tube.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(lesson.youtube_id)}?rel=0`;
+    } else media.src = `${endpoint}/${lesson.id}/video`;
     for (const item of list.querySelectorAll('button')) item.setAttribute('aria-pressed', String(Number(item.dataset.id) === activeId));
   }
 

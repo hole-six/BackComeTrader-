@@ -32,6 +32,7 @@ const body = (lang) => {
     <div class="ptn-grid">
       <article class="ap-card ptn-player" data-pt-player hidden>
         <video controls playsinline preload="none" aria-labelledby="ptn-current-title"></video>
+        <iframe hidden title="" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
         <div class="ptn-detail"><h3 id="ptn-current-title"></h3><p data-pt-description></p><p data-pt-play-error role="status" hidden>${l('Chưa phát được video. Tải lại danh sách rồi thử mở bài học lần nữa.', 'The video could not be played. Reload the list and select the lesson again.')}</p></div>
       </article>
       <ul class="ptn-lessons" data-pt-list aria-label="${l('Danh sách bài học', 'Lesson list')}"></ul>
