@@ -23,7 +23,7 @@ export const sections = [
     'Tìm đúng lệnh, kỳ xử lý và nơi ghi có khi số tiền thực nhận khác dự kiến.',
     'Find the right trade, processing cycle and destination when the credited amount differs.'),
     guides: ['rebate-not-received', 'rebate-wallet-terms', 'rebate-complaints-terms', 'mt5-rebate-reconciliation',
-      'fxpayback-rebate-reconciliation'] },
+      'fxpayback-rebate-reconciliation', 'fxpayback-rebate-disputes'] },
   { id: 'reference', name: bi('Dữ liệu & nguồn', 'Data & sources'), summary: bi(
     'Tra hồ sơ sàn, nguồn công bố, phương pháp kiểm tra và tài liệu dạng văn bản.',
     'Look up broker profiles, published sources, the comparison method and plain-text references.'),
