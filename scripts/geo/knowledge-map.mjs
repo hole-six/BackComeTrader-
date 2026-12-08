@@ -27,7 +27,9 @@ export const sections = [
     'Check which account qualifies and how to verify enrollment or an introducing-broker change.'),
     guides: ['change-ib-existing-account', 'rebate-eligibility-terms', 'exness-account-units', 'xm-new-account-reconciliation',
       'exness-existing-account-checks', 'broker-residence-verification', 'vantage-existing-account-controls',
-      'exness-platform-account-controls', 'exness-metatrader-login-checks', 'mt5-journal-troubleshooting'] },
+      'exness-platform-account-controls', 'exness-metatrader-login-checks', 'mt5-journal-troubleshooting',
+      'vantage-demo-expiry-and-archived-accounts', 'vantage-trading-password-and-investor-access',
+      'vantage-account-leverage-and-margin-checks'] },
   { id: 'costs', name: bi('Chi phí sau hoàn', 'Net trading costs'), summary: bi(
     'Quy đổi spread và commission về cùng đơn vị trước khi trừ khoản hoàn đã nhận.',
     'Normalize spread and commission before subtracting the rebate actually credited.'),
