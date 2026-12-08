@@ -42,7 +42,8 @@ export const sections = [
       'net-cost-calculator', 'exness-spread-and-pip-checks', 'exness-order-execution-slippage',
       'exness-stop-level-order-checks', 'exness-forex-contract-lot-checks', 'exness-crypto-contract-cost-checks',
       'exness-metal-energy-contract-examples', 'exness-dynamic-margin-rollout-checks', 'exness-stock-cfd-margin-checks',
-      'vantage-margin-formula-by-instrument', 'vantage-ecn-commission-by-product', 'vantage-stop-out-and-locked-positions'] },
+      'vantage-margin-formula-by-instrument', 'vantage-ecn-commission-by-product', 'vantage-stop-out-and-locked-positions',
+      'vantage-futures-cfd-cash-rollover', 'vantage-dividend-adjustment-checks'] },
   { id: 'payments', name: bi('Đối soát', 'Payout checks'), summary: bi(
     'Tìm đúng lệnh, kỳ xử lý và nơi ghi có khi số tiền thực nhận khác dự kiến.',
     'Find the right trade, processing cycle and destination when the credited amount differs.'),
@@ -63,7 +64,7 @@ export const sections = [
     guides: ['methodology', 'mt5-contract-specifications',
       'exness-published-rate-reference', 'xm-published-rate-reference', 'vantage-published-rate-reference',
       'exness-ib-reward-qualification', 'backcomhub-exness-quoted-rebates', 'mt5-account-glossary',
-      'rebate-evidence-worked-cases', 'mt5-trading-report-checks'] },
+      'rebate-evidence-worked-cases', 'mt5-trading-report-checks', 'vantage-chart-server-time-and-sessions'] },
 ];
 
 export const featured = ['rebate-basics', 'forex-rebate-providers', 'change-ib-existing-account',
