@@ -52,3 +52,17 @@ document.addEventListener('keydown', (event) => {
     if (!dialog.open) openSearch();
   }
 });
+
+// the copy button only appears where copying can work
+for (const button of document.querySelectorAll('[data-copy-link]')) {
+  if (!navigator.clipboard) continue;
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(button.dataset.copyLink);
+      button.textContent = button.dataset.done;
+    } catch {
+      button.textContent = button.dataset.fail;
+    }
+  });
+}
