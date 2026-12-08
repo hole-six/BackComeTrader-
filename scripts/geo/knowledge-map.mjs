@@ -32,7 +32,7 @@ export const sections = [
       'vantage-account-leverage-and-margin-checks', 'vantage-rejected-order-diagnostics',
       'exness-verification-status-and-next-steps', 'exness-document-upload-and-rejection',
       'exness-confirmation-methods-and-access', 'exness-security-change-and-withdrawal-hold',
-      'exness-account-compromise-response'] },
+      'exness-account-compromise-response', 'xmglobal-dormant-account-version-checks'] },
   { id: 'costs', name: bi('Chi phí sau hoàn', 'Net trading costs'), summary: bi(
     'Quy đổi spread và commission về cùng đơn vị trước khi trừ khoản hoàn đã nhận.',
     'Normalize spread and commission before subtracting the rebate actually credited.'),
@@ -46,7 +46,7 @@ export const sections = [
       'exness-stop-level-order-checks', 'exness-forex-contract-lot-checks', 'exness-crypto-contract-cost-checks',
       'exness-metal-energy-contract-examples', 'exness-dynamic-margin-rollout-checks', 'exness-stock-cfd-margin-checks',
       'vantage-margin-formula-by-instrument', 'vantage-ecn-commission-by-product', 'vantage-stop-out-and-locked-positions',
-      'vantage-futures-cfd-cash-rollover', 'vantage-dividend-adjustment-checks'] },
+      'vantage-futures-cfd-cash-rollover', 'vantage-dividend-adjustment-checks', 'xmglobal-swap-free-cost-checks'] },
   { id: 'payments', name: bi('Đối soát', 'Payout checks'), summary: bi(
     'Tìm đúng lệnh, kỳ xử lý và nơi ghi có khi số tiền thực nhận khác dự kiến.',
     'Find the right trade, processing cycle and destination when the credited amount differs.'),
@@ -69,7 +69,8 @@ export const sections = [
       'exness-published-rate-reference', 'xm-published-rate-reference', 'vantage-published-rate-reference',
       'exness-ib-reward-qualification', 'backcomhub-exness-quoted-rebates', 'mt5-account-glossary',
       'rebate-evidence-worked-cases', 'mt5-trading-report-checks', 'vantage-chart-server-time-and-sessions',
-      'exness-platform-log-collection', 'exness-official-support-and-otp', 'exness-performance-chart-interpretation'] },
+      'exness-platform-log-collection', 'exness-official-support-and-otp', 'exness-performance-chart-interpretation',
+      'xmglobal-order-execution-basics', 'xmglobal-execution-venue-and-price-checks'] },
 ];
 
 export const featured = ['rebate-basics', 'forex-rebate-providers', 'change-ib-existing-account',
