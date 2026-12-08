@@ -9,6 +9,15 @@ const EXNESS_FOREX_SPECS = 'https://get.exness.help/hc/en-us/articles/1785427819
 const VANTAGE_GOLD_SPECS = 'https://www.vantagemarkets.com/en/academy/vantage-gold-xauusd-trading/';
 const PIP_VALUE_EXAMPLES = 'https://www.vantagemarkets.com/wp-content/uploads/2026/11/Lot-Size-Pip-Value-Cheat-Sheet-Vantage-Markets.pdf#page=1';
 
+// Source positions are shared by both locales. A worked example cites the comparison method.
+export const REBATE_SECTION_SOURCES = {
+  'xauusd-rebate-cost': [[0, 1], [], [2, 3, 4]],
+  'eurusd-rebate-cost': [[0, 1], [], [2, 3, 4]],
+  'backcomtrader-official': [[1, 2], [0, 1], [2]],
+  'change-ib-existing-account': [[0, 1], [2], [3], [1, 2, 3]],
+  'rebate-not-received': [[0, 1, 2], [1], [0, 2], [3]],
+};
+
 export const REBATE_HELP_GUIDES = {
   'xauusd-rebate-cost': {
     vi: {

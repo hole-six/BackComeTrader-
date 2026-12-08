@@ -1,0 +1,4085 @@
+{
+  "observed": "2026-12-07",
+  "options": [
+    {
+      "url": "https://fxrebateclub.com/brokers/blackwell-global-nz",
+      "broker": "Blackwell Global NZ",
+      "broker_id": "blackwell-global-nz",
+      "account": "Standard",
+      "account_id": "blackwell-global-nz-standard",
+      "symbol": "GBPUSD",
+      "spread": 2.8,
+      "rebate": 0.88,
+      "remaining": 1.92
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/blackwell-global-nz",
+      "broker": "Blackwell Global NZ",
+      "broker_id": "blackwell-global-nz",
+      "account": "Standard",
+      "account_id": "blackwell-global-nz-standard",
+      "symbol": "AUDUSD",
+      "spread": 3.1,
+      "rebate": 0.88,
+      "remaining": 2.22
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/blackwell-global-nz",
+      "broker": "Blackwell Global NZ",
+      "broker_id": "blackwell-global-nz",
+      "account": "Standard",
+      "account_id": "blackwell-global-nz-standard",
+      "symbol": "NZDUSD",
+      "spread": 4.2,
+      "rebate": 0.88,
+      "remaining": 3.32
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/blackwell-global-uk",
+      "broker": "Blackwell Global UK",
+      "broker_id": "blackwell-global-uk",
+      "account": "Standard",
+      "account_id": "blackwell-global-uk-standard",
+      "symbol": "GBPUSD",
+      "spread": 1.9,
+      "rebate": 0.64,
+      "remaining": 1.26
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/blackwell-global-uk",
+      "broker": "Blackwell Global UK",
+      "broker_id": "blackwell-global-uk",
+      "account": "Standard",
+      "account_id": "blackwell-global-uk-standard",
+      "symbol": "AUDUSD",
+      "spread": 1.7,
+      "rebate": 0.64,
+      "remaining": 1.06
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/blackwell-global-uk",
+      "broker": "Blackwell Global UK",
+      "broker_id": "blackwell-global-uk",
+      "account": "Standard",
+      "account_id": "blackwell-global-uk-standard",
+      "symbol": "NZDUSD",
+      "spread": 3.1,
+      "rebate": 0.64,
+      "remaining": 2.46
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/equiti",
+      "broker": "Equiti",
+      "broker_id": "equiti",
+      "account": "Standard",
+      "account_id": "equiti-standard",
+      "symbol": "GBPUSD",
+      "spread": 1.8,
+      "rebate": 0.5,
+      "remaining": 1.3
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/equiti",
+      "broker": "Equiti",
+      "broker_id": "equiti",
+      "account": "Standard",
+      "account_id": "equiti-standard",
+      "symbol": "AUDUSD",
+      "spread": 1.5,
+      "rebate": 0.5,
+      "remaining": 1
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/equiti",
+      "broker": "Equiti",
+      "broker_id": "equiti",
+      "account": "Standard",
+      "account_id": "equiti-standard",
+      "symbol": "NZDUSD",
+      "spread": 2,
+      "rebate": 0.5,
+      "remaining": 1.5
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/equiti",
+      "broker": "Equiti",
+      "broker_id": "equiti",
+      "account": "Standard",
+      "account_id": "equiti-standard",
+      "symbol": "USDCHF",
+      "spread": 2,
+      "rebate": 0.5,
+      "remaining": 1.5
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/equiti",
+      "broker": "Equiti",
+      "broker_id": "equiti",
+      "account": "Standard",
+      "account_id": "equiti-standard",
+      "symbol": "USDJPY",
+      "spread": 1.4,
+      "rebate": 0.5,
+      "remaining": 0.9
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/equiti",
+      "broker": "Equiti",
+      "broker_id": "equiti",
+      "account": "Standard",
+      "account_id": "equiti-standard",
+      "symbol": "USDCAD",
+      "spread": 2,
+      "rebate": 0.5,
+      "remaining": 1.5
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/equiti",
+      "broker": "Equiti",
+      "broker_id": "equiti",
+      "account": "Advanced",
+      "account_id": "equiti-advanced",
+      "symbol": "GBPUSD",
+      "spread": 0.2,
+      "rebate": 0.2,
+      "remaining": 0
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/equiti",
+      "broker": "Equiti",
+      "broker_id": "equiti",
+      "account": "Advanced",
+      "account_id": "equiti-advanced",
+      "symbol": "NZDUSD",
+      "spread": 0.4,
+      "rebate": 0.2,
+      "remaining": 0.2
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/fbs",
+      "broker": "FBS",
+      "broker_id": "fbs",
+      "account": "Standard",
+      "account_id": "fbs-standard",
+      "symbol": "GBPUSD",
+      "spread": 0.9,
+      "rebate": 0.85,
+      "remaining": 0.05
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/fbs",
+      "broker": "FBS",
+      "broker_id": "fbs",
+      "account": "Standard",
+      "account_id": "fbs-standard",
+      "symbol": "NZDUSD",
+      "spread": 4,
+      "rebate": 0.85,
+      "remaining": 3.15
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/fbs",
+      "broker": "FBS",
+      "broker_id": "fbs",
+      "account": "ECN",
+      "account_id": "fbs-ecn",
+      "symbol": "GBPUSD",
+      "spread": 0.5,
+      "rebate": 0.255,
+      "remaining": 0.245
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/fbs",
+      "broker": "FBS",
+      "broker_id": "fbs",
+      "account": "ECN",
+      "account_id": "fbs-ecn",
+      "symbol": "AUDUSD",
+      "spread": 0.3,
+      "rebate": 0.255,
+      "remaining": 0.045
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/fbs",
+      "broker": "FBS",
+      "broker_id": "fbs",
+      "account": "ECN",
+      "account_id": "fbs-ecn",
+      "symbol": "NZDUSD",
+      "spread": 0.6,
+      "rebate": 0.255,
+      "remaining": 0.345
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/fxdd-malta",
+      "broker": "FXDD Malta",
+      "broker_id": "fxdd-malta",
+      "account": "Metatrader",
+      "account_id": "fxdd-malta-metatrader",
+      "symbol": "GBPUSD",
+      "spread": 2.8,
+      "rebate": 0.8,
+      "remaining": 2
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/fxdd-malta",
+      "broker": "FXDD Malta",
+      "broker_id": "fxdd-malta",
+      "account": "Metatrader",
+      "account_id": "fxdd-malta-metatrader",
+      "symbol": "AUDUSD",
+      "spread": 1.8,
+      "rebate": 0.8,
+      "remaining": 1
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/fxdd-malta",
+      "broker": "FXDD Malta",
+      "broker_id": "fxdd-malta",
+      "account": "Metatrader",
+      "account_id": "fxdd-malta-metatrader",
+      "symbol": "NZDUSD",
+      "spread": 2.4,
+      "rebate": 0.8,
+      "remaining": 1.6
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/fxdd-malta",
+      "broker": "FXDD Malta",
+      "broker_id": "fxdd-malta",
+      "account": "Metatrader",
+      "account_id": "fxdd-malta-metatrader",
+      "symbol": "USDCHF",
+      "spread": 2.5,
+      "rebate": 0.8,
+      "remaining": 1.7
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/fxdd-malta",
+      "broker": "FXDD Malta",
+      "broker_id": "fxdd-malta",
+      "account": "Metatrader",
+      "account_id": "fxdd-malta-metatrader",
+      "symbol": "USDJPY",
+      "spread": 2.5,
+      "rebate": 0.8,
+      "remaining": 1.7
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/fxdd-malta",
+      "broker": "FXDD Malta",
+      "broker_id": "fxdd-malta",
+      "account": "Metatrader",
+      "account_id": "fxdd-malta-metatrader",
+      "symbol": "USDCAD",
+      "spread": 2.4,
+      "rebate": 0.8,
+      "remaining": 1.6
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/fxdd-malta",
+      "broker": "FXDD Malta",
+      "broker_id": "fxdd-malta",
+      "account": "MTX",
+      "account_id": "fxdd-malta-mtx",
+      "symbol": "GBPUSD",
+      "spread": 1.2,
+      "rebate": 0.5,
+      "remaining": 0.7
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/fxdd-malta",
+      "broker": "FXDD Malta",
+      "broker_id": "fxdd-malta",
+      "account": "MTX",
+      "account_id": "fxdd-malta-mtx",
+      "symbol": "AUDUSD",
+      "spread": 1,
+      "rebate": 0.5,
+      "remaining": 0.5
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/fxdd-malta",
+      "broker": "FXDD Malta",
+      "broker_id": "fxdd-malta",
+      "account": "MTX",
+      "account_id": "fxdd-malta-mtx",
+      "symbol": "NZDUSD",
+      "spread": 2.2,
+      "rebate": 0.5,
+      "remaining": 1.7
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/fxopen",
+      "broker": "FXOpen",
+      "broker_id": "fxopen",
+      "account": "STP",
+      "account_id": "fxopen-stp",
+      "symbol": "GBPUSD",
+      "spread": 1.8,
+      "rebate": 0.24,
+      "remaining": 1.56
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/fxopen",
+      "broker": "FXOpen",
+      "broker_id": "fxopen",
+      "account": "STP",
+      "account_id": "fxopen-stp",
+      "symbol": "AUDUSD",
+      "spread": 1.3,
+      "rebate": 0.24,
+      "remaining": 1.06
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/fxopen",
+      "broker": "FXOpen",
+      "broker_id": "fxopen",
+      "account": "STP",
+      "account_id": "fxopen-stp",
+      "symbol": "NZDUSD",
+      "spread": 1.4,
+      "rebate": 0.24,
+      "remaining": 1.16
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/fxopen",
+      "broker": "FXOpen",
+      "broker_id": "fxopen",
+      "account": "STP",
+      "account_id": "fxopen-stp",
+      "symbol": "USDCHF",
+      "spread": 1.7,
+      "rebate": 0.24,
+      "remaining": 1.46
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/fxopen",
+      "broker": "FXOpen",
+      "broker_id": "fxopen",
+      "account": "STP",
+      "account_id": "fxopen-stp",
+      "symbol": "USDJPY",
+      "spread": 1.2,
+      "rebate": 0.24,
+      "remaining": 0.96
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/fxopen",
+      "broker": "FXOpen",
+      "broker_id": "fxopen",
+      "account": "STP",
+      "account_id": "fxopen-stp",
+      "symbol": "USDCAD",
+      "spread": 1.3,
+      "rebate": 0.24,
+      "remaining": 1.06
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/fxprimus",
+      "broker": "FXPRIMUS",
+      "broker_id": "fxprimus",
+      "account": "PrimusCLASSIC",
+      "account_id": "fxprimus-primusclassic",
+      "symbol": "GBPUSD",
+      "spread": 2.2,
+      "rebate": 0.85,
+      "remaining": 1.35
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/fxprimus",
+      "broker": "FXPRIMUS",
+      "broker_id": "fxprimus",
+      "account": "PrimusCLASSIC",
+      "account_id": "fxprimus-primusclassic",
+      "symbol": "AUDUSD",
+      "spread": 2.1,
+      "rebate": 0.85,
+      "remaining": 1.25
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/fxprimus",
+      "broker": "FXPRIMUS",
+      "broker_id": "fxprimus",
+      "account": "PrimusCLASSIC",
+      "account_id": "fxprimus-primusclassic",
+      "symbol": "NZDUSD",
+      "spread": 2.7,
+      "rebate": 0.85,
+      "remaining": 1.85
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/fxtm",
+      "broker": "FXTM",
+      "broker_id": "fxtm",
+      "account": "Standard",
+      "account_id": "fxtm-standard",
+      "symbol": "GBPUSD",
+      "spread": 2.4,
+      "rebate": 0.48,
+      "remaining": 1.92
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/fxtm",
+      "broker": "FXTM",
+      "broker_id": "fxtm",
+      "account": "Standard",
+      "account_id": "fxtm-standard",
+      "symbol": "AUDUSD",
+      "spread": 2.3,
+      "rebate": 0.48,
+      "remaining": 1.82
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/fxtm",
+      "broker": "FXTM",
+      "broker_id": "fxtm",
+      "account": "Standard",
+      "account_id": "fxtm-standard",
+      "symbol": "NZDUSD",
+      "spread": 4,
+      "rebate": 0.48,
+      "remaining": 3.52
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/gkfx-eu",
+      "broker": "GKFX EU",
+      "broker_id": "gkfx-eu",
+      "account": "Standard Fix",
+      "account_id": "gkfx-eu-standard-fix",
+      "symbol": "GBPUSD",
+      "spread": 2.3,
+      "rebate": 0.8,
+      "remaining": 1.5
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/gkfx-eu",
+      "broker": "GKFX EU",
+      "broker_id": "gkfx-eu",
+      "account": "Standard Fix",
+      "account_id": "gkfx-eu-standard-fix",
+      "symbol": "AUDUSD",
+      "spread": 3.3,
+      "rebate": 0.8,
+      "remaining": 2.5
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/gkfx-eu",
+      "broker": "GKFX EU",
+      "broker_id": "gkfx-eu",
+      "account": "Standard Fix",
+      "account_id": "gkfx-eu-standard-fix",
+      "symbol": "NZDUSD",
+      "spread": 3.3,
+      "rebate": 0.8,
+      "remaining": 2.5
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/gkfx-eu",
+      "broker": "GKFX EU",
+      "broker_id": "gkfx-eu",
+      "account": "Standard Variable",
+      "account_id": "gkfx-eu-standard-variable",
+      "symbol": "GBPUSD",
+      "spread": 1.5,
+      "rebate": 0.48,
+      "remaining": 1.02
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/gkfx-eu",
+      "broker": "GKFX EU",
+      "broker_id": "gkfx-eu",
+      "account": "Standard Variable",
+      "account_id": "gkfx-eu-standard-variable",
+      "symbol": "AUDUSD",
+      "spread": 2.4,
+      "rebate": 0.48,
+      "remaining": 1.92
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/gkfx-eu",
+      "broker": "GKFX EU",
+      "broker_id": "gkfx-eu",
+      "account": "Standard Variable",
+      "account_id": "gkfx-eu-standard-variable",
+      "symbol": "NZDUSD",
+      "spread": 2.4,
+      "rebate": 0.48,
+      "remaining": 1.92
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/go-markets",
+      "broker": "GO Markets",
+      "broker_id": "go-markets",
+      "account": "Standard",
+      "account_id": "go-markets-standard",
+      "symbol": "GBPUSD",
+      "spread": 1.5,
+      "rebate": 0.4,
+      "remaining": 1.1
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/go-markets",
+      "broker": "GO Markets",
+      "broker_id": "go-markets",
+      "account": "Standard",
+      "account_id": "go-markets-standard",
+      "symbol": "AUDUSD",
+      "spread": 1.2,
+      "rebate": 0.4,
+      "remaining": 0.8
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/go-markets",
+      "broker": "GO Markets",
+      "broker_id": "go-markets",
+      "account": "Standard",
+      "account_id": "go-markets-standard",
+      "symbol": "NZDUSD",
+      "spread": 1.3,
+      "rebate": 0.4,
+      "remaining": 0.9
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/go-markets",
+      "broker": "GO Markets",
+      "broker_id": "go-markets",
+      "account": "Standard",
+      "account_id": "go-markets-standard",
+      "symbol": "USDCHF",
+      "spread": 1.4,
+      "rebate": 0.4,
+      "remaining": 1
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/go-markets",
+      "broker": "GO Markets",
+      "broker_id": "go-markets",
+      "account": "Standard",
+      "account_id": "go-markets-standard",
+      "symbol": "USDJPY",
+      "spread": 1.2,
+      "rebate": 0.4,
+      "remaining": 0.8
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/go-markets",
+      "broker": "GO Markets",
+      "broker_id": "go-markets",
+      "account": "Standard",
+      "account_id": "go-markets-standard",
+      "symbol": "USDCAD",
+      "spread": 1.3,
+      "rebate": 0.4,
+      "remaining": 0.9
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/grand-capital",
+      "broker": "Grand Capital",
+      "broker_id": "grand-capital",
+      "account": "Standard",
+      "account_id": "grand-capital-standard",
+      "symbol": "GBPUSD",
+      "spread": 1.4,
+      "rebate": 0.42,
+      "remaining": 0.98
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/grand-capital",
+      "broker": "Grand Capital",
+      "broker_id": "grand-capital",
+      "account": "Standard",
+      "account_id": "grand-capital-standard",
+      "symbol": "AUDUSD",
+      "spread": 0.9,
+      "rebate": 0.27,
+      "remaining": 0.63
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/grand-capital",
+      "broker": "Grand Capital",
+      "broker_id": "grand-capital",
+      "account": "Standard",
+      "account_id": "grand-capital-standard",
+      "symbol": "NZDUSD",
+      "spread": 1.2,
+      "rebate": 0.36,
+      "remaining": 0.84
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/grand-capital",
+      "broker": "Grand Capital",
+      "broker_id": "grand-capital",
+      "account": "Standard",
+      "account_id": "grand-capital-standard",
+      "symbol": "USDCHF",
+      "spread": 1.5,
+      "rebate": 0.45,
+      "remaining": 1.05
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/grand-capital",
+      "broker": "Grand Capital",
+      "broker_id": "grand-capital",
+      "account": "Standard",
+      "account_id": "grand-capital-standard",
+      "symbol": "USDJPY",
+      "spread": 1.5,
+      "rebate": 0.45,
+      "remaining": 1.05
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/grand-capital",
+      "broker": "Grand Capital",
+      "broker_id": "grand-capital",
+      "account": "Standard",
+      "account_id": "grand-capital-standard",
+      "symbol": "USDCAD",
+      "spread": 1.2,
+      "rebate": 0.36,
+      "remaining": 0.84
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/grand-capital",
+      "broker": "Grand Capital",
+      "broker_id": "grand-capital",
+      "account": "ECN Prime",
+      "account_id": "grand-capital-ecn-prime",
+      "symbol": "GBPUSD",
+      "spread": 1,
+      "rebate": 0.15,
+      "remaining": 0.85
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/grand-capital",
+      "broker": "Grand Capital",
+      "broker_id": "grand-capital",
+      "account": "ECN Prime",
+      "account_id": "grand-capital-ecn-prime",
+      "symbol": "AUDUSD",
+      "spread": 0.7,
+      "rebate": 0.15,
+      "remaining": 0.55
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/grand-capital",
+      "broker": "Grand Capital",
+      "broker_id": "grand-capital",
+      "account": "ECN Prime",
+      "account_id": "grand-capital-ecn-prime",
+      "symbol": "NZDUSD",
+      "spread": 1,
+      "rebate": 0.15,
+      "remaining": 0.85
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/hotforex",
+      "broker": "HF Markets",
+      "broker_id": "hotforex",
+      "account": "Zero Spread",
+      "account_id": "hotforex-zero-spread",
+      "symbol": "GBPUSD",
+      "spread": 0.5,
+      "rebate": 0.255,
+      "remaining": 0.245
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/hotforex",
+      "broker": "HF Markets",
+      "broker_id": "hotforex",
+      "account": "Zero Spread",
+      "account_id": "hotforex-zero-spread",
+      "symbol": "AUDUSD",
+      "spread": 0.4,
+      "rebate": 0.255,
+      "remaining": 0.145
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/hotforex",
+      "broker": "HF Markets",
+      "broker_id": "hotforex",
+      "account": "Zero Spread",
+      "account_id": "hotforex-zero-spread",
+      "symbol": "NZDUSD",
+      "spread": 0.4,
+      "rebate": 0.255,
+      "remaining": 0.145
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/hotforex",
+      "broker": "HF Markets",
+      "broker_id": "hotforex",
+      "account": "Zero Spread",
+      "account_id": "hotforex-zero-spread",
+      "symbol": "USDCHF",
+      "spread": 0.3,
+      "rebate": 0.255,
+      "remaining": 0.045
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/hotforex",
+      "broker": "HF Markets",
+      "broker_id": "hotforex",
+      "account": "Zero Spread",
+      "account_id": "hotforex-zero-spread",
+      "symbol": "USDJPY",
+      "spread": 0.3,
+      "rebate": 0.255,
+      "remaining": 0.045
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/hotforex",
+      "broker": "HF Markets",
+      "broker_id": "hotforex",
+      "account": "Zero Spread",
+      "account_id": "hotforex-zero-spread",
+      "symbol": "USDCAD",
+      "spread": 0.5,
+      "rebate": 0.255,
+      "remaining": 0.245
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/hycm",
+      "broker": "HYCM",
+      "broker_id": "hycm",
+      "account": "Raw",
+      "account_id": "hycm-raw",
+      "symbol": "NZDUSD",
+      "spread": 0.9,
+      "rebate": 0.765,
+      "remaining": 0.135
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/instaforex",
+      "broker": "InstaForex",
+      "broker_id": "instaforex",
+      "account": "Insta.Standard",
+      "account_id": "instaforex-insta-standard",
+      "symbol": "GBPUSD",
+      "spread": 3,
+      "rebate": 1.7,
+      "remaining": 1.3
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/instaforex",
+      "broker": "InstaForex",
+      "broker_id": "instaforex",
+      "account": "Insta.Standard",
+      "account_id": "instaforex-insta-standard",
+      "symbol": "AUDUSD",
+      "spread": 3,
+      "rebate": 1.7,
+      "remaining": 1.3
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/instaforex",
+      "broker": "InstaForex",
+      "broker_id": "instaforex",
+      "account": "Insta.Standard",
+      "account_id": "instaforex-insta-standard",
+      "symbol": "NZDUSD",
+      "spread": 3,
+      "rebate": 1.7,
+      "remaining": 1.3
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/instaforex",
+      "broker": "InstaForex",
+      "broker_id": "instaforex",
+      "account": "Insta.Standard",
+      "account_id": "instaforex-insta-standard",
+      "symbol": "USDCHF",
+      "spread": 3,
+      "rebate": 1.7,
+      "remaining": 1.3
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/instaforex",
+      "broker": "InstaForex",
+      "broker_id": "instaforex",
+      "account": "Insta.Standard",
+      "account_id": "instaforex-insta-standard",
+      "symbol": "USDJPY",
+      "spread": 3,
+      "rebate": 1.7,
+      "remaining": 1.3
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/instaforex",
+      "broker": "InstaForex",
+      "broker_id": "instaforex",
+      "account": "Insta.Standard",
+      "account_id": "instaforex-insta-standard",
+      "symbol": "USDCAD",
+      "spread": 3,
+      "rebate": 1.7,
+      "remaining": 1.3
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/justmarkets",
+      "broker": "JustMarkets",
+      "broker_id": "justmarkets",
+      "account": "Standard",
+      "account_id": "justmarkets-standard",
+      "symbol": "GBPUSD",
+      "spread": 1,
+      "rebate": 0.86,
+      "remaining": 0.14
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/justmarkets",
+      "broker": "JustMarkets",
+      "broker_id": "justmarkets",
+      "account": "Standard",
+      "account_id": "justmarkets-standard",
+      "symbol": "AUDUSD",
+      "spread": 1.5,
+      "rebate": 0.774,
+      "remaining": 0.726
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/justmarkets",
+      "broker": "JustMarkets",
+      "broker_id": "justmarkets",
+      "account": "Standard",
+      "account_id": "justmarkets-standard",
+      "symbol": "NZDUSD",
+      "spread": 1.5,
+      "rebate": 1.032,
+      "remaining": 0.468
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/land-fx",
+      "broker": "Land-FX",
+      "broker_id": "land-fx",
+      "account": "Standard",
+      "account_id": "land-fx-standard",
+      "symbol": "GBPUSD",
+      "spread": 1.2,
+      "rebate": 0.384,
+      "remaining": 0.816
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/land-fx",
+      "broker": "Land-FX",
+      "broker_id": "land-fx",
+      "account": "Standard",
+      "account_id": "land-fx-standard",
+      "symbol": "AUDUSD",
+      "spread": 1.6,
+      "rebate": 0.512,
+      "remaining": 1.088
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/land-fx",
+      "broker": "Land-FX",
+      "broker_id": "land-fx",
+      "account": "Standard",
+      "account_id": "land-fx-standard",
+      "symbol": "NZDUSD",
+      "spread": 2.3,
+      "rebate": 0.736,
+      "remaining": 1.564
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/land-fx",
+      "broker": "Land-FX",
+      "broker_id": "land-fx",
+      "account": "Standard",
+      "account_id": "land-fx-standard",
+      "symbol": "USDCHF",
+      "spread": 1.2,
+      "rebate": 0.384,
+      "remaining": 0.816
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/land-fx",
+      "broker": "Land-FX",
+      "broker_id": "land-fx",
+      "account": "Standard",
+      "account_id": "land-fx-standard",
+      "symbol": "USDJPY",
+      "spread": 0.9,
+      "rebate": 0.288,
+      "remaining": 0.612
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/land-fx",
+      "broker": "Land-FX",
+      "broker_id": "land-fx",
+      "account": "Standard",
+      "account_id": "land-fx-standard",
+      "symbol": "USDCAD",
+      "spread": 1.2,
+      "rebate": 0.384,
+      "remaining": 0.816
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/land-fx",
+      "broker": "Land-FX",
+      "broker_id": "land-fx",
+      "account": "ECN",
+      "account_id": "land-fx-ecn",
+      "symbol": "GBPUSD",
+      "spread": 0.3,
+      "rebate": 0.16,
+      "remaining": 0.14
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/land-fx",
+      "broker": "Land-FX",
+      "broker_id": "land-fx",
+      "account": "ECN",
+      "account_id": "land-fx-ecn",
+      "symbol": "AUDUSD",
+      "spread": 0.8,
+      "rebate": 0.16,
+      "remaining": 0.64
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/land-fx",
+      "broker": "Land-FX",
+      "broker_id": "land-fx",
+      "account": "ECN",
+      "account_id": "land-fx-ecn",
+      "symbol": "NZDUSD",
+      "spread": 1.3,
+      "rebate": 0.16,
+      "remaining": 1.14
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/land-fx",
+      "broker": "Land-FX",
+      "broker_id": "land-fx",
+      "account": "ECN",
+      "account_id": "land-fx-ecn",
+      "symbol": "USDCHF",
+      "spread": 0.3,
+      "rebate": 0.16,
+      "remaining": 0.14
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/land-fx",
+      "broker": "Land-FX",
+      "broker_id": "land-fx",
+      "account": "ECN",
+      "account_id": "land-fx-ecn",
+      "symbol": "USDCAD",
+      "spread": 0.4,
+      "rebate": 0.16,
+      "remaining": 0.24
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/marketsvox",
+      "broker": "MarketsVox",
+      "broker_id": "marketsvox",
+      "account": "ECN",
+      "account_id": "marketsvox-ecn",
+      "symbol": "GBPUSD",
+      "spread": 0.9,
+      "rebate": 0.176,
+      "remaining": 0.724
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/marketsvox",
+      "broker": "MarketsVox",
+      "broker_id": "marketsvox",
+      "account": "ECN",
+      "account_id": "marketsvox-ecn",
+      "symbol": "AUDUSD",
+      "spread": 0.8,
+      "rebate": 0.176,
+      "remaining": 0.624
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/marketsvox",
+      "broker": "MarketsVox",
+      "broker_id": "marketsvox",
+      "account": "ECN",
+      "account_id": "marketsvox-ecn",
+      "symbol": "NZDUSD",
+      "spread": 1.1,
+      "rebate": 0.176,
+      "remaining": 0.924
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/pepperstone",
+      "broker": "Pepperstone",
+      "broker_id": "pepperstone",
+      "account": "Standard",
+      "account_id": "pepperstone-standard",
+      "symbol": "GBPUSD",
+      "spread": 1.6,
+      "rebate": 0.4,
+      "remaining": 1.2
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/pepperstone",
+      "broker": "Pepperstone",
+      "broker_id": "pepperstone",
+      "account": "Standard",
+      "account_id": "pepperstone-standard",
+      "symbol": "AUDUSD",
+      "spread": 1.4,
+      "rebate": 0.4,
+      "remaining": 1
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/pepperstone",
+      "broker": "Pepperstone",
+      "broker_id": "pepperstone",
+      "account": "Standard",
+      "account_id": "pepperstone-standard",
+      "symbol": "NZDUSD",
+      "spread": 2.4,
+      "rebate": 0.4,
+      "remaining": 2
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/pepperstone",
+      "broker": "Pepperstone",
+      "broker_id": "pepperstone",
+      "account": "Standard",
+      "account_id": "pepperstone-standard",
+      "symbol": "USDCHF",
+      "spread": 1.9,
+      "rebate": 0.4,
+      "remaining": 1.5
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/pepperstone",
+      "broker": "Pepperstone",
+      "broker_id": "pepperstone",
+      "account": "Standard",
+      "account_id": "pepperstone-standard",
+      "symbol": "USDJPY",
+      "spread": 1.3,
+      "rebate": 0.4,
+      "remaining": 0.9
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/pepperstone",
+      "broker": "Pepperstone",
+      "broker_id": "pepperstone",
+      "account": "Standard",
+      "account_id": "pepperstone-standard",
+      "symbol": "USDCAD",
+      "spread": 1.6,
+      "rebate": 0.4,
+      "remaining": 1.2
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/purple-trading",
+      "broker": "Purple Trading",
+      "broker_id": "purple-trading",
+      "account": "ECN Standard",
+      "account_id": "purple-trading-ecn-standard",
+      "symbol": "GBPUSD",
+      "spread": 0.9,
+      "rebate": 0.4,
+      "remaining": 0.5
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/purple-trading",
+      "broker": "Purple Trading",
+      "broker_id": "purple-trading",
+      "account": "ECN Standard",
+      "account_id": "purple-trading-ecn-standard",
+      "symbol": "AUDUSD",
+      "spread": 0.8,
+      "rebate": 0.4,
+      "remaining": 0.4
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/purple-trading",
+      "broker": "Purple Trading",
+      "broker_id": "purple-trading",
+      "account": "ECN Standard",
+      "account_id": "purple-trading-ecn-standard",
+      "symbol": "NZDUSD",
+      "spread": 1.2,
+      "rebate": 0.4,
+      "remaining": 0.8
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/purple-trading",
+      "broker": "Purple Trading",
+      "broker_id": "purple-trading",
+      "account": "ECN Prime",
+      "account_id": "purple-trading-ecn-prime",
+      "symbol": "GBPUSD",
+      "spread": 0.9,
+      "rebate": 0.32,
+      "remaining": 0.58
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/purple-trading",
+      "broker": "Purple Trading",
+      "broker_id": "purple-trading",
+      "account": "ECN Prime",
+      "account_id": "purple-trading-ecn-prime",
+      "symbol": "AUDUSD",
+      "spread": 0.8,
+      "rebate": 0.32,
+      "remaining": 0.48
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/purple-trading",
+      "broker": "Purple Trading",
+      "broker_id": "purple-trading",
+      "account": "ECN Prime",
+      "account_id": "purple-trading-ecn-prime",
+      "symbol": "NZDUSD",
+      "spread": 1.2,
+      "rebate": 0.32,
+      "remaining": 0.88
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/purple-trading-sc",
+      "broker": "Purple Trading SC",
+      "broker_id": "purple-trading-sc",
+      "account": "Standard",
+      "account_id": "purple-trading-sc-standard",
+      "symbol": "GBPUSD",
+      "spread": 1.6,
+      "rebate": 0.4,
+      "remaining": 1.2
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/purple-trading-sc",
+      "broker": "Purple Trading SC",
+      "broker_id": "purple-trading-sc",
+      "account": "Standard",
+      "account_id": "purple-trading-sc-standard",
+      "symbol": "AUDUSD",
+      "spread": 1.8,
+      "rebate": 0.4,
+      "remaining": 1.4
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/purple-trading-sc",
+      "broker": "Purple Trading SC",
+      "broker_id": "purple-trading-sc",
+      "account": "Standard",
+      "account_id": "purple-trading-sc-standard",
+      "symbol": "NZDUSD",
+      "spread": 2,
+      "rebate": 0.4,
+      "remaining": 1.6
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/purple-trading-sc",
+      "broker": "Purple Trading SC",
+      "broker_id": "purple-trading-sc",
+      "account": "Raw",
+      "account_id": "purple-trading-sc-raw",
+      "symbol": "GBPUSD",
+      "spread": 0.6,
+      "rebate": 0.4,
+      "remaining": 0.2
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/purple-trading-sc",
+      "broker": "Purple Trading SC",
+      "broker_id": "purple-trading-sc",
+      "account": "Raw",
+      "account_id": "purple-trading-sc-raw",
+      "symbol": "AUDUSD",
+      "spread": 0.6,
+      "rebate": 0.4,
+      "remaining": 0.2
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/purple-trading-sc",
+      "broker": "Purple Trading SC",
+      "broker_id": "purple-trading-sc",
+      "account": "Raw",
+      "account_id": "purple-trading-sc-raw",
+      "symbol": "NZDUSD",
+      "spread": 0.8,
+      "rebate": 0.4,
+      "remaining": 0.4
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/tickmill",
+      "broker": "Tickmill",
+      "broker_id": "tickmill",
+      "account": "Classic",
+      "account_id": "tickmill-classic",
+      "symbol": "GBPUSD",
+      "spread": 1.3,
+      "rebate": 0.85,
+      "remaining": 0.45
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/tickmill",
+      "broker": "Tickmill",
+      "broker_id": "tickmill",
+      "account": "Classic",
+      "account_id": "tickmill-classic",
+      "symbol": "AUDUSD",
+      "spread": 1.4,
+      "rebate": 0.85,
+      "remaining": 0.55
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/tickmill",
+      "broker": "Tickmill",
+      "broker_id": "tickmill",
+      "account": "Classic",
+      "account_id": "tickmill-classic",
+      "symbol": "NZDUSD",
+      "spread": 1.5,
+      "rebate": 0.85,
+      "remaining": 0.65
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/vantage",
+      "broker": "Vantage",
+      "broker_id": "vantage",
+      "account": "Standard STP",
+      "account_id": "vantage-standard-stp",
+      "symbol": "GBPUSD",
+      "spread": 1.5,
+      "rebate": 0.68,
+      "remaining": 0.82
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/vantage",
+      "broker": "Vantage",
+      "broker_id": "vantage",
+      "account": "Standard STP",
+      "account_id": "vantage-standard-stp",
+      "symbol": "AUDUSD",
+      "spread": 1.5,
+      "rebate": 0.68,
+      "remaining": 0.82
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/vantage",
+      "broker": "Vantage",
+      "broker_id": "vantage",
+      "account": "Standard STP",
+      "account_id": "vantage-standard-stp",
+      "symbol": "NZDUSD",
+      "spread": 1.8,
+      "rebate": 0.68,
+      "remaining": 1.12
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/vantage",
+      "broker": "Vantage",
+      "broker_id": "vantage",
+      "account": "Standard STP",
+      "account_id": "vantage-standard-stp",
+      "symbol": "USDCHF",
+      "spread": 1.6,
+      "rebate": 0.68,
+      "remaining": 0.92
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/vantage",
+      "broker": "Vantage",
+      "broker_id": "vantage",
+      "account": "Standard STP",
+      "account_id": "vantage-standard-stp",
+      "symbol": "USDJPY",
+      "spread": 1.4,
+      "rebate": 0.68,
+      "remaining": 0.72
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/vantage",
+      "broker": "Vantage",
+      "broker_id": "vantage",
+      "account": "Standard STP",
+      "account_id": "vantage-standard-stp",
+      "symbol": "USDCAD",
+      "spread": 1.5,
+      "rebate": 0.68,
+      "remaining": 0.82
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/vantage",
+      "broker": "Vantage",
+      "broker_id": "vantage",
+      "account": "Raw ECN",
+      "account_id": "vantage-raw-ecn",
+      "symbol": "GBPUSD",
+      "spread": 0.3,
+      "rebate": 0.17,
+      "remaining": 0.13
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/vantage",
+      "broker": "Vantage",
+      "broker_id": "vantage",
+      "account": "Raw ECN",
+      "account_id": "vantage-raw-ecn",
+      "symbol": "AUDUSD",
+      "spread": 0.3,
+      "rebate": 0.17,
+      "remaining": 0.13
+    },
+    {
+      "url": "https://fxrebateclub.com/brokers/vantage",
+      "broker": "Vantage",
+      "broker_id": "vantage",
+      "account": "Raw ECN",
+      "account_id": "vantage-raw-ecn",
+      "symbol": "NZDUSD",
+      "spread": 0.7,
+      "rebate": 0.17,
+      "remaining": 0.53
+    }
+  ],
+  "pairs": [
+    {
+      "left": "hotforex-zero-spread",
+      "right": "blackwell-global-nz-standard",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "blackwell-global-uk-standard",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "equiti-standard",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "equiti-advanced",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "fbs-standard",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "fbs-ecn",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "fxdd-malta-metatrader",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "fxdd-malta-mtx",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "fxopen-stp",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "fxprimus-primusclassic",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "fxtm-standard",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "gkfx-eu-standard-fix",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "gkfx-eu-standard-variable",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "go-markets-standard",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "grand-capital-standard",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "grand-capital-ecn-prime",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "instaforex-insta-standard",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "justmarkets-standard",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "land-fx-standard",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "land-fx-ecn",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "marketsvox-ecn",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "pepperstone-standard",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "purple-trading-ecn-standard",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "purple-trading-ecn-prime",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "purple-trading-sc-standard",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "purple-trading-sc-raw",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "tickmill-classic",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "blackwell-global-nz-standard",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "blackwell-global-uk-standard",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "equiti-standard",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "fbs-ecn",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "fxdd-malta-metatrader",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "fxdd-malta-mtx",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "fxopen-stp",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "fxprimus-primusclassic",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "fxtm-standard",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "gkfx-eu-standard-fix",
+      "symbols": [
+        "AUDUSD",
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "gkfx-eu-standard-variable",
+      "symbols": [
+        "AUDUSD",
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "go-markets-standard",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "grand-capital-standard",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "grand-capital-ecn-prime",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "instaforex-insta-standard",
+      "symbols": [
+        "AUDUSD",
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "justmarkets-standard",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "land-fx-standard",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "land-fx-ecn",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "marketsvox-ecn",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "pepperstone-standard",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "purple-trading-ecn-standard",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "purple-trading-ecn-prime",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "purple-trading-sc-standard",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "purple-trading-sc-raw",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "tickmill-classic",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "blackwell-global-nz-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "blackwell-global-uk-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "equiti-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "equiti-advanced",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "fbs-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "fbs-ecn",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "fxdd-malta-metatrader",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "fxdd-malta-mtx",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "fxopen-stp",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "fxprimus-primusclassic",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "fxtm-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "go-markets-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "grand-capital-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "grand-capital-ecn-prime",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "hycm-raw",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "justmarkets-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "land-fx-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "land-fx-ecn",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "marketsvox-ecn",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "pepperstone-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "purple-trading-ecn-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "purple-trading-ecn-prime",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "purple-trading-sc-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "purple-trading-sc-raw",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "tickmill-classic",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "equiti-standard",
+      "symbols": [
+        "USDCHF"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "fxdd-malta-metatrader",
+      "symbols": [
+        "USDCHF",
+        "USDJPY"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "fxopen-stp",
+      "symbols": [
+        "USDCHF"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "go-markets-standard",
+      "symbols": [
+        "USDCHF"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "grand-capital-standard",
+      "symbols": [
+        "USDCHF",
+        "USDJPY"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "instaforex-insta-standard",
+      "symbols": [
+        "USDCHF",
+        "USDJPY"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "land-fx-standard",
+      "symbols": [
+        "USDCHF"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "land-fx-ecn",
+      "symbols": [
+        "USDCHF"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "pepperstone-standard",
+      "symbols": [
+        "USDCHF"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "equiti-standard",
+      "symbols": [
+        "USDJPY"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "fxopen-stp",
+      "symbols": [
+        "USDJPY"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "go-markets-standard",
+      "symbols": [
+        "USDJPY"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "land-fx-standard",
+      "symbols": [
+        "USDJPY"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "pepperstone-standard",
+      "symbols": [
+        "USDJPY"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "equiti-standard",
+      "symbols": [
+        "USDCAD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "fxdd-malta-metatrader",
+      "symbols": [
+        "USDCAD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "fxopen-stp",
+      "symbols": [
+        "USDCAD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "go-markets-standard",
+      "symbols": [
+        "USDCAD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "grand-capital-standard",
+      "symbols": [
+        "USDCAD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "instaforex-insta-standard",
+      "symbols": [
+        "USDCAD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "land-fx-standard",
+      "symbols": [
+        "USDCAD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "land-fx-ecn",
+      "symbols": [
+        "USDCAD"
+      ]
+    },
+    {
+      "left": "hotforex-zero-spread",
+      "right": "pepperstone-standard",
+      "symbols": [
+        "USDCAD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "blackwell-global-nz-standard",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "blackwell-global-uk-standard",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "equiti-standard",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "equiti-advanced",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "fbs-standard",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "fbs-ecn",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "fxdd-malta-metatrader",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "fxdd-malta-mtx",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "fxopen-stp",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "fxprimus-primusclassic",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "fxtm-standard",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "gkfx-eu-standard-fix",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "gkfx-eu-standard-variable",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "go-markets-standard",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "grand-capital-standard",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "grand-capital-ecn-prime",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "instaforex-insta-standard",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "justmarkets-standard",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "land-fx-standard",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "land-fx-ecn",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "marketsvox-ecn",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "purple-trading-ecn-standard",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "purple-trading-ecn-prime",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "purple-trading-sc-standard",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "purple-trading-sc-raw",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "tickmill-classic",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "blackwell-global-nz-standard",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "blackwell-global-uk-standard",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "equiti-standard",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "fbs-ecn",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "fxdd-malta-metatrader",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "fxdd-malta-mtx",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "fxopen-stp",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "fxprimus-primusclassic",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "fxtm-standard",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "gkfx-eu-standard-fix",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "gkfx-eu-standard-variable",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "go-markets-standard",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "grand-capital-standard",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "grand-capital-ecn-prime",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "instaforex-insta-standard",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "justmarkets-standard",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "land-fx-standard",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "land-fx-ecn",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "marketsvox-ecn",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "purple-trading-ecn-standard",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "purple-trading-ecn-prime",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "purple-trading-sc-standard",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "purple-trading-sc-raw",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "tickmill-classic",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "blackwell-global-nz-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "blackwell-global-uk-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "equiti-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "equiti-advanced",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "fbs-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "fbs-ecn",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "fxdd-malta-metatrader",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "fxdd-malta-mtx",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "fxopen-stp",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "fxprimus-primusclassic",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "fxtm-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "gkfx-eu-standard-fix",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "gkfx-eu-standard-variable",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "go-markets-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "grand-capital-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "grand-capital-ecn-prime",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "hycm-raw",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "instaforex-insta-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "justmarkets-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "land-fx-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "land-fx-ecn",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "marketsvox-ecn",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "purple-trading-ecn-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "purple-trading-ecn-prime",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "purple-trading-sc-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "purple-trading-sc-raw",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "tickmill-classic",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "equiti-standard",
+      "symbols": [
+        "USDCHF"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "fxdd-malta-metatrader",
+      "symbols": [
+        "USDCHF"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "fxopen-stp",
+      "symbols": [
+        "USDCHF"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "go-markets-standard",
+      "symbols": [
+        "USDCHF"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "grand-capital-standard",
+      "symbols": [
+        "USDCHF"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "instaforex-insta-standard",
+      "symbols": [
+        "USDCHF"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "land-fx-standard",
+      "symbols": [
+        "USDCHF"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "land-fx-ecn",
+      "symbols": [
+        "USDCHF"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "equiti-standard",
+      "symbols": [
+        "USDJPY"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "fxdd-malta-metatrader",
+      "symbols": [
+        "USDJPY"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "fxopen-stp",
+      "symbols": [
+        "USDJPY"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "go-markets-standard",
+      "symbols": [
+        "USDJPY"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "grand-capital-standard",
+      "symbols": [
+        "USDJPY"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "instaforex-insta-standard",
+      "symbols": [
+        "USDJPY"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "land-fx-standard",
+      "symbols": [
+        "USDJPY"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "equiti-standard",
+      "symbols": [
+        "USDCAD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "fxdd-malta-metatrader",
+      "symbols": [
+        "USDCAD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "fxopen-stp",
+      "symbols": [
+        "USDCAD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "go-markets-standard",
+      "symbols": [
+        "USDCAD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "grand-capital-standard",
+      "symbols": [
+        "USDCAD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "instaforex-insta-standard",
+      "symbols": [
+        "USDCAD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "land-fx-standard",
+      "symbols": [
+        "USDCAD"
+      ]
+    },
+    {
+      "left": "pepperstone-standard",
+      "right": "land-fx-ecn",
+      "symbols": [
+        "USDCAD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "blackwell-global-nz-standard",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "blackwell-global-uk-standard",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "equiti-standard",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "equiti-advanced",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "fbs-standard",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "fbs-ecn",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "fxdd-malta-metatrader",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "fxdd-malta-mtx",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "fxopen-stp",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "fxprimus-primusclassic",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "fxtm-standard",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "gkfx-eu-standard-fix",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "gkfx-eu-standard-variable",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "go-markets-standard",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "grand-capital-standard",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "grand-capital-ecn-prime",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "hotforex-zero-spread",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "instaforex-insta-standard",
+      "symbols": [
+        "GBPUSD",
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "justmarkets-standard",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "land-fx-standard",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "land-fx-ecn",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "marketsvox-ecn",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "pepperstone-standard",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "purple-trading-ecn-standard",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "purple-trading-ecn-prime",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "purple-trading-sc-standard",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "purple-trading-sc-raw",
+      "symbols": [
+        "GBPUSD",
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "tickmill-classic",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "blackwell-global-nz-standard",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "blackwell-global-uk-standard",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "equiti-standard",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "fbs-ecn",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "fxdd-malta-metatrader",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "fxdd-malta-mtx",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "fxopen-stp",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "fxprimus-primusclassic",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "fxtm-standard",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "gkfx-eu-standard-fix",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "gkfx-eu-standard-variable",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "go-markets-standard",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "grand-capital-standard",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "grand-capital-ecn-prime",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "hotforex-zero-spread",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "justmarkets-standard",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "land-fx-standard",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "land-fx-ecn",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "marketsvox-ecn",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "pepperstone-standard",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "purple-trading-ecn-standard",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "purple-trading-ecn-prime",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "purple-trading-sc-standard",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "tickmill-classic",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "blackwell-global-nz-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "blackwell-global-uk-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "equiti-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "equiti-advanced",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "fbs-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "fbs-ecn",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "fxdd-malta-metatrader",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "fxdd-malta-mtx",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "fxopen-stp",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "fxprimus-primusclassic",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "fxtm-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "gkfx-eu-standard-fix",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "gkfx-eu-standard-variable",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "go-markets-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "grand-capital-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "grand-capital-ecn-prime",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "hotforex-zero-spread",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "hycm-raw",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "instaforex-insta-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "justmarkets-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "land-fx-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "land-fx-ecn",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "marketsvox-ecn",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "pepperstone-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "purple-trading-ecn-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "purple-trading-ecn-prime",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "purple-trading-sc-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "purple-trading-sc-raw",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "tickmill-classic",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "equiti-standard",
+      "symbols": [
+        "USDCHF"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "fxdd-malta-metatrader",
+      "symbols": [
+        "USDCHF"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "fxopen-stp",
+      "symbols": [
+        "USDCHF"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "go-markets-standard",
+      "symbols": [
+        "USDCHF"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "grand-capital-standard",
+      "symbols": [
+        "USDCHF"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "hotforex-zero-spread",
+      "symbols": [
+        "USDCHF"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "instaforex-insta-standard",
+      "symbols": [
+        "USDCHF"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "land-fx-standard",
+      "symbols": [
+        "USDCHF"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "land-fx-ecn",
+      "symbols": [
+        "USDCHF"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "pepperstone-standard",
+      "symbols": [
+        "USDCHF"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "equiti-standard",
+      "symbols": [
+        "USDJPY"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "fxdd-malta-metatrader",
+      "symbols": [
+        "USDJPY"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "fxopen-stp",
+      "symbols": [
+        "USDJPY"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "go-markets-standard",
+      "symbols": [
+        "USDJPY"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "grand-capital-standard",
+      "symbols": [
+        "USDJPY"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "hotforex-zero-spread",
+      "symbols": [
+        "USDJPY"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "instaforex-insta-standard",
+      "symbols": [
+        "USDJPY"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "land-fx-standard",
+      "symbols": [
+        "USDJPY"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "pepperstone-standard",
+      "symbols": [
+        "USDJPY"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "equiti-standard",
+      "symbols": [
+        "USDCAD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "fxdd-malta-metatrader",
+      "symbols": [
+        "USDCAD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "fxopen-stp",
+      "symbols": [
+        "USDCAD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "go-markets-standard",
+      "symbols": [
+        "USDCAD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "grand-capital-standard",
+      "symbols": [
+        "USDCAD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "hotforex-zero-spread",
+      "symbols": [
+        "USDCAD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "instaforex-insta-standard",
+      "symbols": [
+        "USDCAD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "land-fx-standard",
+      "symbols": [
+        "USDCAD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "land-fx-ecn",
+      "symbols": [
+        "USDCAD"
+      ]
+    },
+    {
+      "left": "vantage-standard-stp",
+      "right": "pepperstone-standard",
+      "symbols": [
+        "USDCAD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "blackwell-global-nz-standard",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "blackwell-global-uk-standard",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "equiti-standard",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "equiti-advanced",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "fbs-standard",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "fbs-ecn",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "fxdd-malta-metatrader",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "fxdd-malta-mtx",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "fxopen-stp",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "fxprimus-primusclassic",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "fxtm-standard",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "gkfx-eu-standard-fix",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "gkfx-eu-standard-variable",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "go-markets-standard",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "grand-capital-standard",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "grand-capital-ecn-prime",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "hotforex-zero-spread",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "instaforex-insta-standard",
+      "symbols": [
+        "GBPUSD",
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "justmarkets-standard",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "land-fx-standard",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "land-fx-ecn",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "marketsvox-ecn",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "pepperstone-standard",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "purple-trading-ecn-standard",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "purple-trading-ecn-prime",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "purple-trading-sc-standard",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "purple-trading-sc-raw",
+      "symbols": [
+        "GBPUSD",
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "tickmill-classic",
+      "symbols": [
+        "GBPUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "blackwell-global-nz-standard",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "blackwell-global-uk-standard",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "equiti-standard",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "fbs-ecn",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "fxdd-malta-metatrader",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "fxdd-malta-mtx",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "fxopen-stp",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "fxprimus-primusclassic",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "fxtm-standard",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "gkfx-eu-standard-fix",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "gkfx-eu-standard-variable",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "go-markets-standard",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "grand-capital-standard",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "grand-capital-ecn-prime",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "hotforex-zero-spread",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "justmarkets-standard",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "land-fx-standard",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "land-fx-ecn",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "marketsvox-ecn",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "pepperstone-standard",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "purple-trading-ecn-standard",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "purple-trading-ecn-prime",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "purple-trading-sc-standard",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "tickmill-classic",
+      "symbols": [
+        "AUDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "blackwell-global-nz-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "blackwell-global-uk-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "equiti-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "equiti-advanced",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "fbs-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "fbs-ecn",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "fxdd-malta-metatrader",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "fxdd-malta-mtx",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "fxopen-stp",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "fxprimus-primusclassic",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "fxtm-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "gkfx-eu-standard-fix",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "gkfx-eu-standard-variable",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "go-markets-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "grand-capital-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "grand-capital-ecn-prime",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "hotforex-zero-spread",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "hycm-raw",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "instaforex-insta-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "justmarkets-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "land-fx-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "land-fx-ecn",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "marketsvox-ecn",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "pepperstone-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "purple-trading-ecn-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "purple-trading-ecn-prime",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "purple-trading-sc-standard",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "purple-trading-sc-raw",
+      "symbols": [
+        "NZDUSD"
+      ]
+    },
+    {
+      "left": "vantage-raw-ecn",
+      "right": "tickmill-classic",
+      "symbols": [
+        "NZDUSD"
+      ]
+    }
+  ]
+}

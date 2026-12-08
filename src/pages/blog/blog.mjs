@@ -1,3 +1,5 @@
+import { BACKCOM_EXPLAINER } from '../../config/geo-hub.mjs';
+import { rebateReadingLinks } from '../../lib/rebate-reading.mjs';
 // T5b-blog entry: renders every T5-blog route (blog index, categories (+/page/N), authors (+/page/N),
 // all root-level articles) from whatever T5a has written to src/data at build time, plus client JSON
 // for search / ?pg= / ?thi-truong= filtering.
@@ -61,7 +63,12 @@ export default async function blogPages(ctx) {
 
     // ---- articles
     for (const p of blog.posts.values()) {
-      const r = renderArticle(blog, p, editorial.linksFor(p));
+      const links = editorial.linksFor(p);
+      const guides = `/${lang}/${p.slug}` === BACKCOM_EXPLAINER[lang]
+        ? [...links, ...rebateReadingLinks(lang).slice(1)
+          .filter(([url]) => !links.some((link) => link.url === url)).map(([url, title]) => ({ url, title }))]
+        : links;
+      const r = renderArticle(blog, p, guides);
       const { article: a, faq, ...seo } = r.seo;
       out.push({ url: r.url, html: page(lang, { url: r.url, title: r.title, description: r.description, body: r.body, head: r.head, alternates: r.alternates, bodyClass: 'page-blog page-post' }, { ...seo, searchUrl, schema: [article(a), faqPage(faq, { url: r.url })] }) });
     }

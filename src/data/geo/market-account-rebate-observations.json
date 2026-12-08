@@ -1,0 +1,29 @@
+{
+  "source": {
+    "table": "https://backcomtrader.vn/en/library/articles/forex-broker-rebate-rates-per-lot-table",
+    "gold": "https://backcomtrader.vn/en/library/articles/forex-rebate-on-gold-xauusd-per-lot"
+  },
+  "accounts": [
+    ["exness-standard", "Exness", "Standard", "standard", 9.6, 3.2, 2.52],
+    ["exness-pro", "Exness", "Pro", "alternate", 4.2, 1.49, 1.1],
+    ["exness-raw-zero", "Exness", "Raw Spread / Zero", "raw", 3, 0.87, 0.75],
+    ["xm-standard", "XM", "Standard", "standard", 18, 8.1, 8.1],
+    ["xm-ultra-low", "XM", "Ultra Low", "alternate", 9, 3.15, 2.7],
+    ["hfm-markup-1", "HFM", "Markup 1 (SP43)", "markup", 18, null, null],
+    ["hfm-premium", "HFM", "Premium", "standard", 12, 7.2, 7.2],
+    ["hfm-zero-pro", "HFM", "Zero / Pro", "raw", 5.6, 3.2, 3.2],
+    ["vantage-high", "Vantage", "Standard High link", "markup", 18, null, null],
+    ["vantage-standard", "Vantage", "Standard STP (regular link)", "standard", 10, 6.12, 7.02],
+    ["vantage-premium", "Vantage", "Premium Unlimited", "alternate", 3.23, 1.54, 1.02],
+    ["vantage-raw", "Vantage", "Raw ECN", "raw", 1.6, 1.6, 1.6],
+    ["ic-markets-standard", "IC Markets", "Standard", "standard", 4, 4, 4],
+    ["ic-markets-raw", "IC Markets", "Raw Spread", "raw", 2, 2, 2],
+    ["ic-markets-raw-pro", "IC Markets", "Raw Pro", "raw", 0.85, 0.85, 0.85],
+    ["ec-markets-no-markup", "EC Markets", "STD (No Markup link)", "standard", 18, null, null],
+    ["ec-markets-markup-1", "EC Markets", "Markup 1 (+1 pip)", "markup", 28, null, null],
+    ["ec-markets-markup-2", "EC Markets", "Markup 2 (+2 pips)", "markup", 38, null, null],
+    ["ec-markets-ecn-uv", "EC Markets", "ECN-UV", "raw", 2.5, null, null]
+  ],
+  "estimatedGold": ["vantage-standard"],
+  "goldRecheck": ["vantage-standard", "ec-markets-no-markup", "ec-markets-markup-1", "ec-markets-markup-2"]
+}

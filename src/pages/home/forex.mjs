@@ -5,6 +5,7 @@ import { esc, data, meta, PAGES, img, ico, seoPage, hiddenVenue } from './_share
 import { itemList } from '../../lib/seo.mjs';
 import { localize, v3Find, v3Kids, v3AddCls, v3Hero, v3Sec } from './static.mjs';
 import { BACKCOM_EXPLAINER } from '../../config/geo-hub.mjs';
+import { rebateReadingSection } from '../../lib/rebate-reading.mjs';
 
 const ICON = {
   copy: '<svg aria-hidden="true" viewBox="0 0 448 512" width="14" height="14" fill="currentColor"><path d="M320 448v40c0 13.255-10.745 24-24 24H24c-13.255 0-24-10.745-24-24V120c0-13.255 10.745-24 24-24h72v296c0 30.879 25.121 56 56 56h168zm0-344V0H152c-13.255 0-24 10.745-24 24v368c0 13.255 10.745 24 24 24h272c13.255 0 24-10.745 24-24V128H344c-13.2 0-24-10.8-24-24zm120.971-31.029L375.029 7.029A24 24 0 0 0 358.059 0H352v96h96v-6.059a24 24 0 0 0-7.029-16.97z"/></svg>',
@@ -64,10 +65,10 @@ export default async function (ctx) {
     </div>
   </section>`;
   const body = h1 && lead
-    ? `<main id="main" class="st-main fx-page sv3"><div class="sv3-page">${v3Hero({ key: 'forex', h1: h1.outer, lead: lead.outer, instr: `<div class="v3-panel sv3-panel sv3-fxpanel">${list}</div>`, scene: 'bc-ic-forex' })}${v3Sec(`<div class="fx-seo sv3-read"><div class="bc-seo-page">${rest}</div></div>`, { band: true, cls: 'sv3-fxread' })}</div>
+    ? `<main id="main" class="st-main fx-page sv3"><div class="sv3-page">${v3Hero({ key: 'forex', h1: h1.outer, lead: lead.outer, instr: `<div class="v3-panel sv3-panel sv3-fxpanel">${list}</div>`, scene: 'bc-ic-forex' })}${v3Sec(`<div class="fx-seo sv3-read"><div class="bc-seo-page">${rest}${rebateReadingSection('vi')}</div></div>`, { band: true, cls: 'sv3-fxread' })}</div>
   ${Object.entries(d.popups || {}).map(([id, p]) => popup(id, p)).join('')}
 </main>`
-    : `<main id="main" class="st-main fx-page"><div class="fx-seo">${intro}</div>${list}${Object.entries(d.popups || {}).map(([id, p]) => popup(id, p)).join('')}</main>`;
+    : `<main id="main" class="st-main fx-page"><div class="fx-seo">${intro}${rebateReadingSection('vi')}</div>${list}${Object.entries(d.popups || {}).map(([id, p]) => popup(id, p)).join('')}</main>`;
   const page = ctx.renderPage({ lang: 'vi', url, title: m.title, description: m.description, body, css: ['/assets/css/pages/home.css', '/assets/css/pages/static-upgrade.css', '/assets/css/pages/static-v3.css'], js: ['/assets/js/pages/home.js'], bodyClass: 'page-forex', chrome: 'full', alternates: { vi: url } });
   // itemList of the brokers shown in the carousel (their guide links), per INTEGRATION.md T1 table
   const items = d.cards.map((c) => { const g = c.links.filter((l) => l.text !== 'HOT')[1]; return { name: c.name, url: g && g.href && g.href !== '#' ? href(g.href) : url }; });

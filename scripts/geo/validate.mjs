@@ -25,9 +25,8 @@ const ENT_DIR = join(ROOT, 'src/data/geo/entities');
 const AI = join(ROOT, 'ai');
 const HUB_BASE = (process.env.GEO_HUB_BASE || GEO_HUB_ORIGIN).replace(/\/+$/, '');
 const VI_CRYPTO = process.env.GEO_VI_CRYPTO === '1';
-// Was 10,000 with 19 venues. The owner's supported-brokers decision (docs/DECISIONS.md "Supported brokers", 2026-12-02)
-// leaves 3 broker entities + the rebate platforms, about 7,000 records; the floor guards against a broken run, not a target.
-const MIN_TOTAL = 5000;
+// Backstop for regression in the bilingual corpus. A reduction can reflect a real source/scope correction.
+const MIN_TOTAL = 7000;
 
 const E = Object.fromEntries(readdirSync(ENT_DIR).filter((f) => f.endsWith('.json')).map((f) => { const e = JSON.parse(readFileSync(join(ENT_DIR, f), 'utf8')); return [e.slug, e]; }));
 const errors = [];
@@ -65,6 +64,36 @@ if (!existsSync(qaPath)) { console.error('ai/data/qa.jsonl missing: run node scr
 const QA = readFileSync(qaPath, 'utf8').trim().split('\n').map((l, i) => { try { return JSON.parse(l); } catch { err(`qa.jsonl line ${i + 1}: invalid JSON`); return null; } }).filter(Boolean);
 
 const ids = new Set(), qs = { vi: new Set(), en: new Set() };
+const byIntent = new Map(), targetOwners = new Map(), destinationIds = new Map();
+let questionTargetsChecked = 0, decisionQuestionsChecked = 0;
+
+function checkQuestionTarget(q) {
+  const parsed = URL.canParse(q.target) ? new URL(q.target) : null;
+  const fragment = parsed?.hash.slice(1);
+  if (!parsed || parsed.origin !== new URL(HUB_BASE).origin || !parsed.pathname.startsWith(`/html/${q.lang}/`)
+    || !/^\/html\/(?:vi|en)\/(?:compare|questions|rankings)\/[-a-z0-9]+\.html$/.test(parsed.pathname)
+    || parsed.search || !/^[-a-z0-9_]+$/.test(fragment || '') || fragment !== q.intent
+    || q.provenance !== 'generated-from-sourced-facts') {
+    err(`${q.id}: invalid or incorrect canonical answer target`);
+    return;
+  }
+  if (!destinationIds.has(parsed.pathname)) {
+    const file = join(AI, parsed.pathname);
+    const matches = existsSync(file) ? [...readFileSync(file, 'utf8').matchAll(/\bid="([^"]+)"/g)] : [];
+    const count = new Map();
+    for (const [, key] of matches) count.set(key, (count.get(key) || 0) + 1);
+    destinationIds.set(parsed.pathname, count);
+  }
+  if (destinationIds.get(parsed.pathname).get(fragment) !== 1) err(`${q.id}: answer anchor is missing or duplicated at ${q.target}`);
+  const key = `${q.lang}:${q.intent}`;
+  const old = byIntent.get(key);
+  if (old && (old.target !== q.target || old.answer !== q.answer)) err(`${q.id}: variants of an intent disagree on target or answer`);
+  if (!old) byIntent.set(key, q);
+  const owner = targetOwners.get(q.target);
+  if (owner && owner !== key) err(`${q.id}: two intents claim the same answer anchor`);
+  targetOwners.set(q.target, key);
+  questionTargetsChecked++;
+}
 const normQ = (q) => q.normalize('NFC').toLowerCase().replace(/[?!.,:;"'“”()]/g, ' ').replace(/\s+/g, ' ').trim();
 let numbersChecked = 0, derivedChecked = 0, refsChecked = 0;
 const ruleOps = {
@@ -76,6 +105,19 @@ for (const q of QA) {
   for (const k of ['id', 'lang', 'question', 'answer', 'entities', 'fields', 'sources', 'data_date', 'facts', 'type', 'kind', 'topic']) if (q[k] == null || q[k] === '') err(`${where}: missing ${k}`);
   if (ids.has(q.id)) err(`${where}: duplicate id`); ids.add(q.id);
   if (!['vi', 'en'].includes(q.lang)) { err(`${where}: bad lang`); continue; }
+  checkQuestionTarget(q);
+  if (q.decision) {
+    decisionQuestionsChecked++;
+    const { motif, brokers, providers, priority } = q.decision;
+    if (!/^[-a-z0-9]+$/.test(motif || '') || !Array.isArray(brokers) || !brokers.length || new Set(brokers).size !== brokers.length
+      || brokers.some((broker) => !SUPPORTED.includes(broker)) || !['P0', 'P1', 'P2'].includes(priority)
+      || !Array.isArray(providers) || providers.length !== (q.kind === 'pair' ? 2 : 1)
+      || new Set(providers).size !== providers.length
+      || providers.some((provider) => E[provider]?.type !== 'rebate-platform'
+        || !q.facts?.some((ref) => ref.startsWith(`${provider}|supported_brokers|`)))) {
+      err(`${where}: invalid decision metadata or no cited broker coverage for a provider`);
+    }
+  }
   const nq = normQ(q.question);
   if (qs[q.lang].has(nq)) err(`${where}: duplicate question "${q.question}"`); qs[q.lang].add(nq);
   if (/undefined|NaN|\[object|\bnull\b/.test(q.answer + ' ' + q.question)) err(`${where}: placeholder text in question/answer`);
@@ -169,7 +211,15 @@ for (const f of walk(join(AI, 'html')).filter((p) => p.endsWith('.html'))) {
     if (!existsSync(enFile)) err(`${r}: no English counterpart`);
     else if (!s.includes(`hreflang="en" href="${HUB_BASE}/${en}"`) || !readFileSync(enFile, 'utf8').includes(`hreflang="vi" href="${url}"`)) err(`${r}: missing reciprocal Vietnamese–English hreflang`);
   }
-  if (!/<main id="main">/.test(s)) err(`${r}: no <main id="main">`);
+  if (!/<main\b[^>]*\bid="main"[^>]*>/.test(s)) err(`${r}: no <main id="main">`);
+  const ids = new Set();
+  for (const [, id] of s.matchAll(/\bid="([^"]+)"/g)) {
+    if (ids.has(id)) err(`${r}: duplicate HTML anchor ${id}`);
+    ids.add(id);
+  }
+  for (const [, id] of s.matchAll(/\bhref="#([^"]+)"/g)) {
+    if (!ids.has(id)) err(`${r}: missing in-page anchor ${id}`);
+  }
   const nodes = [];
   for (const m of s.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     try { nodes.push(JSON.parse(m[1])); } catch { err(`${r}: JSON-LD does not parse`); }
@@ -241,7 +291,28 @@ for (const f of walk(join(AI, 'md')).filter((p) => p.endsWith('.md')).concat([jo
   }
 }
 for (const f of ['data/entities.json', 'data/comparisons.json', 'llms.txt', 'llms-full.txt', 'index.md', 'html/sitemap.xml', 'html/robots.txt', 'html/assets/hub.css']) if (!existsSync(join(AI, f))) err(`missing ai/${f}`);
+let searchTargets = 0;
 for (const lang of ['vi', 'en']) {
+  const searchFile = join(AI, 'html', 'assets', `search-${lang}.json`);
+  const docs = new Map();
+  const paths = new Set();
+  for (const { path, title, parent } of JSON.parse(readFileSync(searchFile, 'utf8'))) {
+    const [target, anchor] = path.split('#');
+    const html = posix.normalize(posix.join('html/assets', target));
+    if (!html.startsWith(`html/${lang}/`) || !existsSync(join(AI, html)) || paths.has(path) || !title) {
+      err(`search-${lang}.json: invalid or duplicate target ${path}`);
+      continue;
+    }
+    paths.add(path);
+    if (anchor) {
+      if (!docs.has(html)) docs.set(html, readFileSync(join(AI, html), 'utf8'));
+      if (!docs.get(html).includes(`<section class="q" id="${anchor}"`) || !parent) {
+        err(`search-${lang}.json: missing question ${path}`);
+        continue;
+      }
+    }
+    searchTargets++;
+  }
   const dir = join(AI, 'md', lang);
   const catalog = join(dir, 'comparison-catalog.md');
   const full = join(dir, 'comparisons-full.md');
@@ -285,8 +356,34 @@ for (const bot of ['GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'C
 const counts = {};
 for (const q of QA) for (const k of [`total`, `lang:${q.lang}`, `lang:${q.lang}/type:${q.type}`, `lang:${q.lang}/kind:${q.kind}`]) counts[k] = (counts[k] || 0) + 1;
 const intents = new Set(QA.map((q) => `${q.lang}|${q.intent}`)).size;
+const decisionIntents = [...byIntent.values()].filter((q) => q.decision);
+const tiers = Object.fromEntries(['P0', 'P1', 'P2'].map((tier) => [tier,
+  decisionIntents.filter((q) => q.decision.priority === tier).length]));
+const gapFile = join(AI, 'data/decision-gaps.json');
+let gaps = null;
+if (existsSync(gapFile)) {
+  const { motifs, gaps: missing } = JSON.parse(readFileSync(gapFile, 'utf8'));
+  const motifsById = new Map(motifs.map((item) => [item.id, item.fields]));
+  gaps = missing.length;
+  const keyOf = (lang, row) => JSON.stringify([lang, row.broker, row.providers, row.motif]);
+  const active = new Set(decisionIntents.flatMap((q) =>
+    q.decision.brokers.map((broker) => keyOf(q.lang, { ...q.decision, broker }))));
+  for (const entry of missing) {
+    if (active.has(keyOf(entry.lang, entry)) || !entry.missing.length
+      || entry.missing.some(({ provider, axis }) => !entry.providers.includes(provider)
+        || !motifsById.get(entry.motif)?.includes(axis))) {
+      err('decision-gaps.json: unresolved gap is invalid or emitted as an answer');
+    }
+  }
+} else {
+  err('missing ai/data/decision-gaps.json');
+}
 if (QA.length < MIN_TOTAL) err(`only ${QA.length} Q&A records (target ${MIN_TOTAL})`);
 
-console.log(JSON.stringify({ counts, intents, checks: { refs: refsChecked, numbers: numbersChecked, derivations: derivedChecked, html_files: htmlFiles, md_files: mdFiles, links: linksChecked } }, null, 1));
+console.log(JSON.stringify({ counts, intents,
+  decisions: { questions: decisionQuestionsChecked, intents: decisionIntents.length, priority: tiers, gaps },
+  checks: { targets: questionTargetsChecked, refs: refsChecked, numbers: numbersChecked, derivations: derivedChecked,
+    html_files: htmlFiles, md_files: mdFiles, links: linksChecked, search_targets: searchTargets },
+}, null, 1));
 if (errors.length) { console.error(`\nFAILED: ${errors.length} problem(s)`); for (const e of errors) console.error(' - ' + e); process.exit(1); }
 console.log('\nOK: all checks passed');

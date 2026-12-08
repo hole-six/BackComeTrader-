@@ -1,0 +1,41 @@
+{
+  "source": "https://get.exness-affiliates.help/hc/en-us/articles/360016470800-Partner-reward-structure",
+  "published": "2026-11-09",
+  "groups": {
+    "general": {
+      "advanced": [15, 1],
+      "bronze": [30, 3],
+      "silver": [150, 5],
+      "gold": [450, 8],
+      "brilliant": [900, 10]
+    },
+    "china": {
+      "advanced": [15, 1],
+      "bronze": [150, 5],
+      "silver": [300, 15],
+      "gold": [1000, 30],
+      "brilliant": [2000, 50]
+    },
+    "thailand": {
+      "advanced": [45, 1],
+      "bronze": [90, 3],
+      "silver": [150, 5],
+      "gold": [450, 8],
+      "brilliant": [900, 10]
+    },
+    "latam": {
+      "advanced": [8, 1],
+      "bronze": [17, 3],
+      "silver": [83, 5],
+      "gold": [250, 8],
+      "brilliant": [500, 10]
+    },
+    "ssa": {
+      "advanced": [5, 1],
+      "bronze": [10, 3],
+      "silver": [50, 5],
+      "gold": [150, 8],
+      "brilliant": [300, 10]
+    }
+  }
+}
