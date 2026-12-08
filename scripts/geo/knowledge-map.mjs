@@ -44,7 +44,8 @@ export const sections = [
       'fxpayback-rebate-reconciliation', 'fxpayback-rebate-disputes', 'exness-turbo-rebate-reconciliation',
       'rebate-payment-calendar-comparison', 'rebate-ledger-checks', 'exness-payment-history-and-transfers',
       'vantage-funding-transfer-conditions', 'exness-withdrawal-eligibility', 'exness-missing-payment-checks',
-      'vantage-withdrawal-troubleshooting'] },
+      'vantage-withdrawal-troubleshooting', 'vantage-card-payment-checks', 'vantage-deposit-reconciliation',
+      'vantage-vwallet-payment-checks'] },
   { id: 'reference', name: bi('Dữ liệu & nguồn', 'Data & sources'), summary: bi(
     'Tra hồ sơ sàn, nguồn công bố, phương pháp kiểm tra và tài liệu dạng văn bản.',
     'Look up broker profiles, published sources, the comparison method and plain-text references.'),
