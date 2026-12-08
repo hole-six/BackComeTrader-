@@ -49,7 +49,8 @@ export const sections = [
       'vantage-withdrawal-troubleshooting', 'vantage-card-payment-checks', 'vantage-deposit-reconciliation',
       'vantage-vwallet-payment-checks', 'xmglobal-deposit-verification', 'xmglobal-withdrawal-conditions',
       'xmglobal-missing-funds-claims', 'exness-prepaid-and-saved-payments', 'exness-payment-verification-checks',
-      'vantage-crypto-deposit-network-checks'] },
+      'vantage-crypto-deposit-network-checks', 'vantage-funding-balance-allocation', 'vantage-funding-convert-checks',
+      'vantage-funding-withdrawal-checks'] },
   { id: 'reference', name: bi('Dữ liệu & nguồn', 'Data & sources'), summary: bi(
     'Tra hồ sơ sàn, nguồn công bố, phương pháp kiểm tra và tài liệu dạng văn bản.',
     'Look up broker profiles, published sources, the comparison method and plain-text references.'),
