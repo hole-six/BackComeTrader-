@@ -117,3 +117,8 @@ tbody tr:last-child > * { border-bottom: 0; }
 .ai-explore { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
 .ai-explore a { border: 1px solid var(--line); border-radius: 999px; padding: .25rem .75rem; color: var(--lime); text-decoration: none; }
 .ai-explore a:hover, .ai-explore a:focus-visible { border-color: var(--lime); }
+
+.byline a { color: var(--lime); }
+.topic-tags { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin: 1.6rem 0 0; font-size: .86rem; }
+.topic-tags a { border: 1px solid var(--line); border-radius: 999px; padding: .2rem .7rem; text-decoration: none; color: var(--lime); }
+.topic-tags a:hover, .topic-tags a:focus-visible { border-color: var(--lime); }
