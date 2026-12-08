@@ -60,7 +60,8 @@ export const sections = [
       'vantage-crypto-deposit-network-checks', 'vantage-funding-balance-allocation', 'vantage-funding-convert-checks',
       'vantage-funding-withdrawal-checks', 'exness-ib-report-reconciliation', 'exness-ib-commission-crediting',
       'vantage-ib-rebate-report-and-withdrawal', 'vantage-funding-and-position-history',
-      'vantage-statement-email-and-export', 'vantage-missing-deposit-trace', 'exness-support-ticket-tracking'] },
+      'vantage-statement-email-and-export', 'vantage-missing-deposit-trace', 'exness-support-ticket-tracking',
+      'exness-order-history-export-and-review', 'exness-archived-order-reconciliation'] },
   { id: 'reference', name: bi('Dữ liệu & nguồn', 'Data & sources'), summary: bi(
     'Tra hồ sơ sàn, nguồn công bố, phương pháp kiểm tra và tài liệu dạng văn bản.',
     'Look up broker profiles, published sources, the comparison method and plain-text references.'),
@@ -68,7 +69,7 @@ export const sections = [
       'exness-published-rate-reference', 'xm-published-rate-reference', 'vantage-published-rate-reference',
       'exness-ib-reward-qualification', 'backcomhub-exness-quoted-rebates', 'mt5-account-glossary',
       'rebate-evidence-worked-cases', 'mt5-trading-report-checks', 'vantage-chart-server-time-and-sessions',
-      'exness-platform-log-collection', 'exness-official-support-and-otp'] },
+      'exness-platform-log-collection', 'exness-official-support-and-otp', 'exness-performance-chart-interpretation'] },
 ];
 
 export const featured = ['rebate-basics', 'forex-rebate-providers', 'change-ib-existing-account',

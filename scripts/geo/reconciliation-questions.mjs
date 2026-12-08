@@ -33,6 +33,7 @@ import { vantageExecutionCostGuides } from './vantage-execution-cost-guides.mjs'
 import { vantageCfdAdjustmentGuides } from './vantage-cfd-adjustment-guides.mjs';
 import { exnessKycSupportGuides } from './exness-kyc-support-guides.mjs';
 import { exnessAccountSafetyGuides } from './exness-account-safety-guides.mjs';
+import { exnessTradeHistoryGuides } from './exness-trade-history-guides.mjs';
 
 const bi = (vi, en) => ({ vi, en });
 const source = (id, url, label, entity) => ({ id, url, label, entity });
@@ -102,6 +103,7 @@ export const reconciliationGuides = {
   ...vantageCfdAdjustmentGuides,
   ...exnessKycSupportGuides,
   ...exnessAccountSafetyGuides,
+  ...exnessTradeHistoryGuides,
   'fxpayback-rebate-reconciliation': {
     title: bi('Đối soát khoản hoàn phí FXPayback', 'Reconciling FXPayback rebates'),
     lead: bi('Tra các mốc tính, hiển thị, rút và khiếu nại theo điều khoản FXPayback. BackComTrader biên soạn hướng dẫn và nhận hoa hồng từ các sàn đối tác của mình.',
