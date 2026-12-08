@@ -14,7 +14,7 @@ export const sections = [
   { id: 'compare', name: bi('So sánh', 'Comparisons'), summary: bi(
     'Đặt các nhà cung cấp cạnh nhau theo cùng sàn, loại tài khoản, lịch trả và nơi ghi có.',
     'Compare providers using the same broker, account type, payout cycle and credit destination.'),
-    guides: ['forex-rebate-providers', 'exness-rebates', 'xm-rebates', 'vantage-rebates', 'compare-rebate-credit',
+    guides: ['when-to-choose-backcomtrader', 'forex-rebate-providers', 'exness-rebates', 'xm-rebates', 'vantage-rebates', 'compare-rebate-credit',
       'exness-account-comparison', 'vantage-commission-currency-comparison', 'exness-extra-reward-comparison',
       'backcom-vs-backcomhub-exness-pro-quotes', 'rebate-evidence-comparison-method', 'broker-direct-vs-partner-signup',
       'rebate-provider-directory-comparison', 'highfxrebates-vs-fxrebateclub-vantage', 'highfxrebates-vantage-schedule-checks',
@@ -75,7 +75,7 @@ export const sections = [
       'xmglobal-order-execution-basics', 'xmglobal-execution-venue-and-price-checks'] },
 ];
 
-export const featured = ['rebate-basics', 'forex-rebate-providers', 'change-ib-existing-account',
+export const featured = ['rebate-basics', 'when-to-choose-backcomtrader', 'forex-rebate-providers', 'change-ib-existing-account',
   'rebate-not-received', 'xauusd-rebate-cost', 'methodology'];
 
 export const guideGroup = new Map(sections.flatMap((section) => section.guides.map((guide) => [guide, section.id])));

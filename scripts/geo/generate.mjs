@@ -19,6 +19,7 @@ import { comparisonId, GEO_HUB_ORIGIN, REBATE_GUIDE_SECTIONS, REBATE_HUB } from 
 import { ENTITY, truncate } from '../../src/lib/seo.mjs';
 import { BROKER_GUIDES } from './broker-guides.mjs';
 import { REBATE_HELP_GUIDES, REBATE_SECTION_SOURCES } from './rebate-help-guides.mjs';
+import { CHOOSE_ID, CHECKED as CHOOSE_CHECKED, CHOOSE_TITLE, chooseGuide } from './choose-backcomtrader-guide.mjs';
 import { MARKET_CHECK_DATE, MARKET_GUIDES } from './market-guides.mjs';
 import { COVERAGE_INTENTS, COVERAGE_TITLE } from './rebate-coverage.mjs';
 import { basics, featured, guideGroup, sections as knowledgeSections } from './knowledge-map.mjs';
@@ -1562,6 +1563,7 @@ const GUIDES = {
   methodology: { vi: 'Phương pháp so sánh hoàn phí', en: 'Rebate comparison methodology' },
   'forex-rebate-providers': { vi: 'So sánh dịch vụ hoàn phí Exness, XM và Vantage', en: 'Compare Exness, XM and Vantage rebate providers' },
   'rebate-coverage': COVERAGE_TITLE,
+  [CHOOSE_ID]: CHOOSE_TITLE,
   ...Object.fromEntries(Object.entries(BROKER_GUIDES).map(([broker, content]) => [
     `${broker}-rebates`, { vi: content.vi.title, en: content.en.title },
   ])),
@@ -1752,6 +1754,12 @@ function sourcedGuidePage(lang, title, lead, rows) {
 }
 
 function guidePage(lang, id) {
+  if (id === CHOOSE_ID) {
+    const notes = new Notes();
+    const guide = chooseGuide(lang, { lnk: (to) => lnk(GUIDES[to][lang], 'guides', lang, to), fn: (url, checked) => notes.fn(url, checked) });
+    guide.blocks.push({ notes, checkedLabel: UI.checked[lang], notesLabel: UI.sources[lang] });
+    return { ...guide, updated: CHOOSE_CHECKED };
+  }
   const rates = RATE_GUIDES[lang].get(id);
   if (rates) return sourcedGuidePage(lang, rates.title, rates.lead, rateRows(lang, rates));
   if (reconciliationGuides[id]) {
@@ -2212,7 +2220,7 @@ function htmlDoc(lang, p, page, path) {
   if (!schema.some((x) => pageTypes.includes(x['@type']))) schema.push({ '@type': 'WebPage', name: page.title, description: page.desc });
   const shareImage = `${BASE_MAIN}/assets/img/brand/og-home-${lang}.jpg`;
   if (!LISTING.includes(p.kind)) schema.push({ '@type': 'Article', headline: page.title.slice(0, 110), description: page.desc,
-    mainEntityOfPage: { '@id': `${abs(lang)}#webpage` }, inLanguage: lang, publisher, author: publisher, image: shareImage, dateModified: DATA_DATE });
+    mainEntityOfPage: { '@id': `${abs(lang)}#webpage` }, inLanguage: lang, publisher, author: publisher, image: shareImage, dateModified: page.updated || DATA_DATE });
   if (!LISTING.includes(p.kind) && !schema.some((x) => x['@type'] === 'FAQPage')) {
     // the same questions and answers the page shows, nothing added
     const shown = page.blocks.flatMap((block) => block.qa ?? []).slice(0, 30);
@@ -2231,7 +2239,7 @@ function htmlDoc(lang, p, page, path) {
   }
   const lds = schema.map((x) => ({
     '@context': 'https://schema.org', ...x,
-    ...(pageTypes.includes(x['@type']) ? { '@id': `${abs(lang)}#webpage`, url: abs(lang), inLanguage: lang, publisher, dateModified: DATA_DATE } : {}),
+    ...(pageTypes.includes(x['@type']) ? { '@id': `${abs(lang)}#webpage`, url: abs(lang), inLanguage: lang, publisher, dateModified: page.updated || DATA_DATE } : {}),
   }));
   const homeRel = posix.relative(posix.dirname(path), htmlPath('index', lang, 'index'));
   const relative = (target) => posix.relative(posix.dirname(path), target);
@@ -2270,7 +2278,7 @@ function htmlDoc(lang, p, page, path) {
     const u = encodeURIComponent(abs(lang));
     const out = (href, label) => `<a href="${href}" target="_blank" rel="noopener noreferrer nofollow">${label}</a>`;
     const share = `<div class="share"><span>${L(lang, 'Chia sẻ', 'Share')}</span>${out(`https://www.facebook.com/sharer/sharer.php?u=${u}`, 'Facebook')}${out(`https://t.me/share/url?url=${u}`, 'Telegram')}${out(`https://www.linkedin.com/sharing/share-offsite/?url=${u}`, 'LinkedIn')}<button type="button" hidden data-copy-link="${abs(lang)}" data-done="${L(lang, 'Đã sao chép', 'Copied')}" data-fail="${L(lang, 'Không sao chép được', 'Copy failed')}">${L(lang, 'Sao chép liên kết', 'Copy link')}</button></div>`;
-    const actions = `<div class="article-actions">${explore}<a href="${md}" type="text/markdown">Markdown</a><span class="byline">${L(lang, 'Biên soạn', 'Published by')}: <a href="${methodRel}">${hEsc(ENTITY.name)}</a></span><span>${L(lang, 'Cập nhật', 'Last updated')}: <time datetime="${DATA_DATE}">${DATA_DATE}</time></span><details><summary>${copyTitle}</summary><textarea readonly aria-label="${copyTitle}">${hEsc(prompt)}</textarea></details></div>`;
+    const actions = `<div class="article-actions">${explore}<a href="${md}" type="text/markdown">Markdown</a><span class="byline">${L(lang, 'Biên soạn', 'Published by')}: <a href="${methodRel}">${hEsc(ENTITY.name)}</a></span><span>${L(lang, 'Cập nhật', 'Last updated')}: <time datetime="${page.updated || DATA_DATE}">${page.updated || DATA_DATE}</time></span><details><summary>${copyTitle}</summary><textarea readonly aria-label="${copyTitle}">${hEsc(prompt)}</textarea></details></div>`;
     const mobileToc = toc ? `<details class="mobile-toc"><summary>${L(lang, 'Trong bài này', 'On this page')}</summary><ol>${toc}</ol></details>` : '';
     const heading = resolveLinks(renderHtmlBody(page.blocks.slice(0, 1)), 'html', path);
     const answer = resolveLinks(renderHtmlBody(page.blocks.slice(1, 2)), 'html', path);
@@ -2385,10 +2393,11 @@ function prepareArticle(lang, page, entry) {
     .filter((id) => id !== page.id).slice(0, 3);
   const seen = new Set(blocks.flatMap((block) => block.qa?.map((item) => item.anchor) || []));
   const body = blocks.map((block) => ({ ...block }));
-  const firstText = page.kind === 'guides' ? body.findIndex((block) => block.p) : -1;
+  const answered = body.some((block) => block.summary);   // the page wrote its own summary
+  const firstText = page.kind === 'guides' && !answered ? body.findIndex((block) => block.p) : -1;
   if (firstText !== -1) {
     body[firstText] = { summary: { label: L(lang, 'Tóm tắt', 'In brief'), text: body[firstText].p } };
-  } else {
+  } else if (!answered) {
     body.splice(1, 0, { summary: { label: L(lang, 'Tóm tắt', 'In brief'), text: entry.lead || entry.desc } });
   }
   const short = body.find((block) => block.summary);
@@ -2399,6 +2408,10 @@ function prepareArticle(lang, page, entry) {
   const firstQa = body.findIndex((block) => block.qa?.length);
   if (firstQa > 0 && !body[firstQa - 1].h2) body.splice(firstQa, 0, { h2: UI.questions[lang] });
   const relatedLabel = L(lang, 'Đọc tiếp', 'Read next');
+  if (page.id !== CHOOSE_ID && page.tags?.some((tag) => tag === 'xm' || tag === 'exness')) {
+    const at = body.findIndex(({ h2 }) => h2 === relatedLabel || h2 === 'Related guides');
+    body.splice(at === -1 ? body.length : at, 0, { p: `${L(lang, 'Xem thêm', 'See also')}: ${lnk(GUIDES[CHOOSE_ID][lang], 'guides', lang, CHOOSE_ID)}` });
+  }
   const priorRelated = body.findIndex(({ h2 }) => h2 === relatedLabel || h2 === 'Related guides');
   if (priorRelated === -1) {
     body.push({ h2: relatedLabel }, { cards: related.map((id) => relatedCard(lang, id)) });
@@ -2474,8 +2487,8 @@ function indexPage(lang) {
 const SITEMAP = [];
 for (const p of plan) {
   const entry = p.kind === 'index' ? indexPage(p.lang) : p.build();
+  p.tags = LISTING.includes(p.kind) ? [] : tagsFor(p, entry.title);
   const page = LISTING.includes(p.kind) ? entry : prepareArticle(p.lang, p, entry);
-  p.tags = LISTING.includes(p.kind) ? [] : tagsFor(p, page.title);
   page.tags = p.tags;
   const mp = mdPath(p.kind, p.lang, p.id), hp = htmlPath(p.kind, p.lang, p.id);
   const head = `<!-- ${page.title} | ${UI.dataDate[p.lang]} ${DATA_DATE} | HTML: ${posix.relative(posix.dirname(mp), hp)} -->\n`;
