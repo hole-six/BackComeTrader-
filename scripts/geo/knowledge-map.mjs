@@ -26,7 +26,7 @@ export const sections = [
     'Check which account qualifies and how to verify enrollment or an introducing-broker change.'),
     guides: ['change-ib-existing-account', 'rebate-eligibility-terms', 'exness-account-units', 'xm-new-account-reconciliation',
       'exness-existing-account-checks', 'broker-residence-verification', 'vantage-existing-account-controls',
-      'exness-platform-account-controls'] },
+      'exness-platform-account-controls', 'exness-metatrader-login-checks', 'mt5-journal-troubleshooting'] },
   { id: 'costs', name: bi('Chi phí sau hoàn', 'Net trading costs'), summary: bi(
     'Quy đổi spread và commission về cùng đơn vị trước khi trừ khoản hoàn đã nhận.',
     'Normalize spread and commission before subtracting the rebate actually credited.'),
@@ -53,7 +53,7 @@ export const sections = [
     guides: ['methodology', 'mt5-contract-specifications',
       'exness-published-rate-reference', 'xm-published-rate-reference', 'vantage-published-rate-reference',
       'exness-ib-reward-qualification', 'backcomhub-exness-quoted-rebates', 'mt5-account-glossary',
-      'rebate-evidence-worked-cases'] },
+      'rebate-evidence-worked-cases', 'mt5-trading-report-checks'] },
 ];
 
 export const featured = ['rebate-basics', 'forex-rebate-providers', 'change-ib-existing-account',

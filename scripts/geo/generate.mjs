@@ -1755,10 +1755,10 @@ function guidePage(lang, id) {
   const rates = RATE_GUIDES[lang].get(id);
   if (rates) return sourcedGuidePage(lang, rates.title, rates.lead, rateRows(lang, rates));
   if (reconciliationGuides[id]) {
-    const { title, lead } = reconciliationGuides[id];
+    const { title, lead, related } = reconciliationGuides[id];
     const guide = sourcedGuidePage(lang, title[lang], lead[lang], reconciliationRows(lang, id));
     if (id === 'net-cost-calculator') guide.blocks.splice(2, 0, { netCostCalculator: lang });
-    return guide;
+    return { ...guide, related };
   }
   if (exnessEvidenceGuides[id]) {
     const { title, lead } = exnessEvidenceGuides[id];
@@ -2269,7 +2269,8 @@ function prepareArticle(lang, page, entry) {
   const current = sectionOf(page);
   const section = knowledgeSections.find(({ id }) => id === current);
   const picks = sectionGuides(section).filter((id) => id !== page.id);
-  const related = [...new Set([...picks.slice(0, 2), ...featured.filter((id) => id !== page.id)])].slice(0, 3);
+  const related = [...new Set([...(entry.related ?? []), ...picks.slice(0, 2), ...featured])]
+    .filter((id) => id !== page.id).slice(0, 3);
   const seen = new Set(blocks.flatMap((block) => block.qa?.map((item) => item.anchor) || []));
   const body = blocks.map((block) => ({ ...block }));
   const firstText = page.kind === 'guides' ? body.findIndex((block) => block.p) : -1;

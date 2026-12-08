@@ -20,6 +20,7 @@ import { fxClubSpreadRebateGuides } from './fxclub-spread-rebate-comparisons.mjs
 import { brokerWithdrawalGuides } from './broker-withdrawal-guides.mjs';
 import { vantageFundingMethodsGuides } from './vantage-funding-methods-guides.mjs';
 import { xmGlobalFundingGuides } from './xmglobal-funding-guides.mjs';
+import { metatraderSupportGuides } from './metatrader-support-guides.mjs';
 
 const bi = (vi, en) => ({ vi, en });
 const source = (id, url, label, entity) => ({ id, url, label, entity });
@@ -76,6 +77,7 @@ export const reconciliationGuides = {
   ...brokerWithdrawalGuides,
   ...vantageFundingMethodsGuides,
   ...xmGlobalFundingGuides,
+  ...metatraderSupportGuides,
   'fxpayback-rebate-reconciliation': {
     title: bi('Đối soát khoản hoàn phí FXPayback', 'Reconciling FXPayback rebates'),
     lead: bi('Tra các mốc tính, hiển thị, rút và khiếu nại theo điều khoản FXPayback. BackComTrader biên soạn hướng dẫn và nhận hoa hồng từ các sàn đối tác của mình.',
@@ -173,6 +175,7 @@ export const reconciliationGuides = {
     title: bi('Đối soát hoàn phí từ lịch sử giao dịch MT5', 'Reconciling rebates with MetaTrader 5 history'),
     lead: bi('Trích đúng giao dịch khớp, thời gian và loại phí từ History trước khi đối chiếu với sao kê kỳ hoàn.',
       'Identify the correct executions, timestamps and charges from History before comparing a rebate statement.'),
+    related: ['mt5-trading-report-checks', 'mt5-journal-troubleshooting'],
     items: [
       item('mt5-deal-and-order-tickets', history,
         bi('Một mã Order trên MT5 có thể tương ứng nhiều Deal khi đối soát không?',
