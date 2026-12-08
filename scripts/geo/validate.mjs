@@ -290,7 +290,7 @@ for (const f of walk(join(AI, 'md')).filter((p) => p.endsWith('.md')).concat([jo
     if (!existsSync(join(AI, posix.normalize(posix.join(posix.dirname(r), h))))) err(`${r}: broken link ${h}`);
   }
 }
-for (const f of ['data/entities.json', 'data/comparisons.json', 'llms.txt', 'llms-full.txt', 'index.md', 'html/sitemap.xml', 'html/robots.txt', 'html/assets/hub.css']) if (!existsSync(join(AI, f))) err(`missing ai/${f}`);
+for (const f of ['data/entities.json', 'data/comparisons.json', 'llms.txt', 'llms-full.txt', 'llms-complete.txt', 'index.md', 'html/sitemap.xml', 'html/robots.txt', 'html/assets/hub.css']) if (!existsSync(join(AI, f))) err(`missing ai/${f}`);
 let searchTargets = 0;
 for (const lang of ['vi', 'en']) {
   const searchFile = join(AI, 'html', 'assets', `search-${lang}.json`);

@@ -5,7 +5,7 @@
 //   ai/data/{entities.json, qa.jsonl, comparisons.json}
 //   ai/md/{vi,en}/{entities,compare,questions,rankings}/*.md (+ index.md)
 //   ai/html/{vi,en}/... static pages, ai/html/assets/hub.css, sitemap.xml, robots.txt
-//   ai/llms.txt, ai/llms-full.txt, ai/index.md
+//   ai/llms.txt, ai/llms-full.txt (digest), ai/llms-complete.txt, ai/index.md
 // Rules: every number in an answer is a fact reference (slug|field|path) that resolves to a value with a source URL,
 // or a derivation (op + args) that scripts/geo/validate.mjs recomputes. Unknown facts -> the question is skipped.
 // Usage: node scripts/geo/generate.mjs            (GEO_HUB_BASE=https://<subdomain> to set canonical URLs)
@@ -2179,7 +2179,7 @@ function htmlDoc(lang, p, page, path) {
       return `<a href="${relative(htmlPath('sections', lang, id))}">${hEsc(item.name[lang])}<span aria-hidden="true">↗</span></a>`;
     }).join('');
     const listing = resolveLinks(renderHtmlBody(page.blocks.slice(2)), 'html', path);
-    main = `<main id="main" class="wrap knowledge-home"><section class="hero"><div><h1>${hEsc(page.title)}</h1><p>${hEsc(page.desc)}</p>
+    main = `<main id="main" class="wrap knowledge-home"><section class="hero"><div><h1>${hEsc(page.title)}</h1><div class="answer-first"><strong>${L(lang, 'Tóm tắt', 'In brief')}</strong><p>${hEsc(page.desc)}</p></div>
       <div class="hero-actions"><a class="button primary" href="${relative(htmlPath('guides', lang, 'rebate-basics'))}">${L(lang, 'Bắt đầu tìm hiểu', 'Start with the basics')}</a>
       <a class="button" href="${relative(htmlPath('sections', lang, 'compare'))}">${L(lang, 'Mở bảng so sánh', 'Open comparisons')}</a></div>
       </div><nav class="hero-path" aria-label="${L(lang, 'Việc cần làm', 'Popular tasks')}">${pathLinks}</nav></section>${listing}</main>`;
@@ -2191,7 +2191,11 @@ function htmlDoc(lang, p, page, path) {
       `Đọc ${abs(lang)}. Tóm tắt câu trả lời, nêu phạm vi áp dụng, và dẫn lại nguồn mà bài sử dụng.`,
       `Read ${abs(lang)}. Summarize the answer, state its scope, and cite the sources used by the page.`);
     const copyTitle = L(lang, 'Câu hỏi để dùng với AI', 'Prompt to use with an AI assistant');
-    const actions = `<div class="article-actions"><a href="${md}" type="text/markdown">Markdown</a><span>${L(lang, 'Ngày dữ liệu của kho', 'Hub data snapshot')} · ${DATA_DATE}</span><details><summary>${copyTitle}</summary><textarea readonly aria-label="${copyTitle}">${hEsc(prompt)}</textarea></details></div>`;
+    const ask = encodeURIComponent(prompt);
+    const explore = `<span class="ai-explore"><span>${L(lang, 'Hỏi AI về trang này', 'Explore with AI')}</span>`
+      + `<a href="https://chatgpt.com/?q=${ask}" target="_blank" rel="noopener noreferrer nofollow">ChatGPT</a>`
+      + `<a href="https://claude.ai/new?q=${ask}" target="_blank" rel="noopener noreferrer nofollow">Claude</a></span>`;
+    const actions = `<div class="article-actions">${explore}<a href="${md}" type="text/markdown">Markdown</a><span>${L(lang, 'Ngày dữ liệu của kho', 'Hub data snapshot')} · ${DATA_DATE}</span><details><summary>${copyTitle}</summary><textarea readonly aria-label="${copyTitle}">${hEsc(prompt)}</textarea></details></div>`;
     const mobileToc = toc ? `<details class="mobile-toc"><summary>${L(lang, 'Trong bài này', 'On this page')}</summary><ol>${toc}</ol></details>` : '';
     const firstBlocks = resolveLinks(renderHtmlBody(page.blocks.slice(0, 2)), 'html', path);
     const rest = resolveLinks(renderHtmlBody(page.blocks.slice(2)), 'html', path);
@@ -2304,7 +2308,7 @@ function prepareArticle(lang, page, entry) {
 
 function sectionPage(lang, section) {
   const title = section.name[lang], desc = section.summary[lang];
-  const blocks = [{ h1: title }, { p: desc }, { h2: L(lang, 'Hướng dẫn', 'Guides') },
+  const blocks = [{ h1: title }, { summary: { label: L(lang, 'Tóm tắt', 'In brief'), text: desc } }, { h2: L(lang, 'Hướng dẫn', 'Guides') },
     { cards: sectionGuides(section).map((id) => targetCard(lang, id)) }];
   if (section.id === 'compare') {
     blocks.push({ h2: L(lang, 'Đối chiếu hoàn phí theo tình huống', 'Rebate comparisons by scenario') },
@@ -2344,7 +2348,7 @@ function indexPage(lang) {
   const desc = L(lang,
     'Từ cách tính chi phí đến kiểm tra khoản hoàn đã ghi có. Tra cứu theo từng việc bạn cần làm với Exness, XM và Vantage.',
     'From comparing trading costs to checking a missing credit. Find guidance for Exness, XM and Vantage by task.');
-  const blocks = [{ h1: title }, { p: desc }, { h2: L(lang, 'Chọn chủ đề', 'Browse by topic') },
+  const blocks = [{ h1: title }, { summary: { label: L(lang, 'Tóm tắt', 'In brief'), text: desc } }, { h2: L(lang, 'Chọn chủ đề', 'Browse by topic') },
     { cards: knowledgeSections.map((section) => ({
       label: section.name[lang], target: token('sections', lang, section.id), note: section.summary[lang],
     })) }, { h2: L(lang, 'Bài nên đọc theo nhu cầu', 'Essential guides') },
@@ -2361,6 +2365,7 @@ for (const p of plan) {
   W(mp, head + resolveLinks(renderMd(page.blocks), 'md', mp));
   W(hp, htmlDoc(p.lang, p, page, hp));
   p.title = page.title; p.desc = page.desc;
+  p.brief = page.blocks.find((block) => block.summary)?.summary.text || page.desc;
   if (p.kind === 'guides') p.searchQuestions = page.blocks.flatMap((block) => block.qa ?? []);
   SITEMAP.push(p);
 }
@@ -2371,7 +2376,7 @@ W('html/index.html', `<!doctype html>
 <meta name="description" content="${hEsc(HUB_DESCRIPTION.chooser)}"><link rel="canonical" href="${chooserUrl}">
 <link rel="alternate" hreflang="vi" href="${HUB_BASE}/html/vi/index.html"><link rel="alternate" hreflang="en" href="${HUB_BASE}/html/en/index.html"><link rel="alternate" hreflang="x-default" href="${chooserUrl}">
 <link rel="stylesheet" href="assets/hub.css"></head>
-<body><main id="main"><div class="wrap"><h1>${hEsc(HUB_NAME.en)}</h1><p><a href="vi/index.html" hreflang="vi" lang="vi">Tiếng Việt</a> · <a href="en/index.html" hreflang="en">English</a></p><p>${hEsc(METHOD.en)}</p></div></main></body></html>
+<body><main id="main"><div class="wrap"><h1>${hEsc(HUB_NAME.en)}</h1><div class="answer-first"><strong>In brief</strong><p>${hEsc(HUB_DESCRIPTION.chooser)}</p></div><p><a href="vi/index.html" hreflang="vi" lang="vi">Tiếng Việt</a> · <a href="en/index.html" hreflang="en">English</a></p><p>${hEsc(METHOD.en)}</p></div></main></body></html>
 `);
 W('html/assets/hub.css', readFileSync(join(HERE, 'knowledge-hub.css'), 'utf8'));
 W('html/assets/search.js', readFileSync(join(HERE, 'knowledge-search.js'), 'utf8'));
@@ -2564,6 +2569,7 @@ for (const lang of LANGS) {
 // llms.txt / llms-full.txt / index.md
 const llms = [`# ${HUB_NAME.en}`, '', `> Sourced facts, comparisons and Q&A about ${byType('exchange').length ? 'Forex brokers, crypto exchanges' : `the Forex brokers BackComTrader supports (${byType('broker').map((e) => e.name).join(', ')})`} and trading-rebate platforms (BackComTrader and services traders compare it with). Data date ${DATA_DATE}. Every number traces to a source URL and check date; unverified facts are marked unknown.`, '',
   'Paths are relative to this hub root. Main site: ' + BASE_MAIN + '. Vietnamese pages carry no crypto-exchange content (BackComTrader policy under Decree 284/2026/NĐ-CP).', '',
+  '## Read in one go', '- [llms-full.txt](llms-full.txt): digest, one line per page with its summary', '- [llms-complete.txt](llms-complete.txt): the complete text (large)', '',
   '## Data', '- [entities.json](data/entities.json): all entities with sourced fields', `- [qa.jsonl](data/qa.jsonl): ${QA.length} question/answer records (id, lang, question, answer, entities, fields, sources, data_date, facts)`, '- [comparisons.json](data/comparisons.json): pairwise comparison rows', '- [coverage.json](data/coverage.json): broker, intent and matched HTML/Markdown URLs', ''];
 for (const lang of LANGS) {
   llms.push(`## ${L(lang, 'Hồ sơ backcom và câu hỏi theo chủ đề', 'Rebate briefs and questions by topic')}`,
@@ -2598,10 +2604,19 @@ const full = [`# ${HUB_NAME.en} (full text)`, '', `Data date ${DATA_DATE}. Inclu
 for (const lang of ['en', 'vi']) {
   for (const p of SITEMAP.filter((x) => x.lang === lang && (x.kind === 'entities' || x.kind === 'rankings'))) full.push(markdownArchiveEntry(p), '---', '');
 }
-W('llms-full.txt', full.join('\n'));
+W('llms-complete.txt', full.join('\n'));
+// llms-full.txt: one entry per page (title, address, its summary), small enough to be read in one go
+const briefText = (text) => truncate(headingText(String(text || '')).replace(/\s+/g, ' ').trim(), 220);
+const digest = [`# ${HUB_NAME.en} (digest)`, '', `> One line per page: title, address and summary. Data date ${DATA_DATE}. Complete text: ${HUB_BASE}/llms-complete.txt. Q&A records: ${HUB_BASE}/data/qa.jsonl.`, ''];
+for (const lang of ['vi', 'en']) {
+  digest.push(`## ${lang === 'vi' ? 'Tiếng Việt' : 'English'}`, '');
+  for (const p of SITEMAP.filter((x) => x.lang === lang && x.kind !== 'index')) digest.push(`- [${p.title}](${HUB_BASE}/${htmlPath(p.kind, p.lang, p.id)}): ${briefText(p.brief)}`);
+  digest.push('');
+}
+W('llms-full.txt', digest.join('\n'));
 W('index.md', [`# ${HUB_NAME.en} / ${HUB_NAME.vi}`, '', METHOD.en, '', METHOD.vi, '', `- ${UI.dataDate.en}: ${DATA_DATE}`, `- Q&A: ${QA.length} (${INTENTS.length} intents) · vi ${STATS.by_lang.vi} · en ${STATS.by_lang.en}`,
   `- Pages per language: entities, comparisons, topics, rankings (${Object.entries(STATS.pages).map(([k, v]) => `${k} ${v}`).join(', ')})`, '',
-  '## Start here', '- [English index](md/en/index.md) · [HTML](html/en/index.html)', '- [Mục lục tiếng Việt](md/vi/index.md) · [HTML](html/vi/index.html)', '- [llms.txt](llms.txt) · [llms-full.txt](llms-full.txt)', '- Data: [entities.json](data/entities.json) · [qa.jsonl](data/qa.jsonl) · [comparisons.json](data/comparisons.json)', '',
+  '## Start here', '- [English index](md/en/index.md) · [HTML](html/en/index.html)', '- [Mục lục tiếng Việt](md/vi/index.md) · [HTML](html/vi/index.html)', '- [llms.txt](llms.txt) · [llms-full.txt](llms-full.txt) (digest) · [llms-complete.txt](llms-complete.txt)', '- Data: [entities.json](data/entities.json) · [qa.jsonl](data/qa.jsonl) · [comparisons.json](data/comparisons.json)', '',
   '## Mounting', `The hub root is this folder. Content links are relative. Canonical URLs, hreflang, sitemap and JSON-LD use ${HUB_BASE}. Main-site links use ${BASE_MAIN}.`, ''].join('\n'));
 
 // Supported brokers guard (docs/DECISIONS.md 2026-12-02): no hub file may link a main-site page that is not built

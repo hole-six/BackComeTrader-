@@ -113,3 +113,7 @@ tbody tr:last-child > * { border-bottom: 0; }
   .mobile-toc { display: block; border-block: 1px solid var(--line); padding: .5rem 0; margin: 1.1rem 0; }
   .mobile-toc summary { color: var(--lime); font-size: .88rem; }
 }
+
+.ai-explore { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+.ai-explore a { border: 1px solid var(--line); border-radius: 999px; padding: .25rem .75rem; color: var(--lime); text-decoration: none; }
+.ai-explore a:hover, .ai-explore a:focus-visible { border-color: var(--lime); }
