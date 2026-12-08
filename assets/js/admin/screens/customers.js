@@ -292,8 +292,8 @@ const exApi = (x) => {
   if (c.error) return badge('err', L('API lỗi: kiểm tra tay', 'API error: check by hand'), 'warn');
   if (!c.found) return badge('no', L('Không thuộc IB ✗', 'Not under our IB ✗'), 'danger');
   const code = c.partner_code ? esc(c.partner_code) : 'IB';
-  const main = c.code_ok === false ? badge('other', L(`Thuộc IB, mã ${code}`, `Ours, code ${code}`), 'warn') : badge('ok', L(`Thuộc mã ${code} ✓`, `Under ${code} ✓`), 'success');
-  return main + (c.matched_by === 'auto_detect' ? ' ' + badge('api', L('Đã xác minh qua API', 'Verified via API'), 'info') : '') + (c.accounts && c.accounts.length ? ` <span class="ad-xs ad-dim">TK ${c.accounts.slice(0, 3).map(esc).join(', ')}</span>` : '');
+  const main = c.code_ok !== true ? badge('other', L(`Mã khác: ${c.partner_code ? code : 'không có'} ✗ không duyệt được`, `Other code: ${c.partner_code ? code : 'none'} ✗ cannot approve`), 'danger') : badge('ok', L(`Thuộc mã ${code} ✓`, `Under ${code} ✓`), 'success');
+  return main + (c.broker_pays ? ' ' + badge('pays', L('Exness tự hoàn: web không cộng', 'Exness rebates it: no wallet credit'), 'info') : '') + (c.matched_by === 'auto_detect' ? ' ' + badge('api', L('Đã xác minh qua API', 'Verified via API'), 'info') : '') + (c.accounts && c.accounts.length ? ` <span class="ad-xs ad-dim">TK ${c.accounts.slice(0, 3).map(esc).join(', ')}</span>` : '');
 };
 export async function forexExchanges(ctx) {
   const { el } = ctx; const adv = { status: ctx.query.get('status') || '', exchange_id: '', created_from: '', created_to: '' };

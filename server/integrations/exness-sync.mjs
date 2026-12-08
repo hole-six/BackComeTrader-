@@ -55,6 +55,8 @@ export class ExnessSync {
     this.client = client || createExnessClient({ env, fetchImpl: app.fetchImpl, now: app.now, log: app.log });
     this.codes = String(env.EXNESS_PARTNER_CODES || OUR_CODES.join(',')).split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
     this.keyExpires = DATE_RE.test(String(env.EXNESS_PARTNER_KEY_EXPIRES || '')) ? env.EXNESS_PARTNER_KEY_EXPIRES : null;
+    this.db.exec(`CREATE TABLE IF NOT EXISTS exness_broker_rebates (
+      account TEXT PRIMARY KEY, client_uid TEXT, size REAL NOT NULL, paid_cents INTEGER NOT NULL DEFAULT 0, updated_at INTEGER NOT NULL)`);
     this.db.exec(`CREATE TABLE IF NOT EXISTS exness_api_checks (
       link_id INTEGER PRIMARY KEY REFERENCES user_forex_exchanges(id) ON DELETE CASCADE,
       result TEXT NOT NULL, checked_at INTEGER NOT NULL)`);
@@ -171,9 +173,52 @@ export class ExnessSync {
     const list = [...new Set(ids.map(Number).filter(Number.isInteger))].slice(0, 500);
     if (!list.length) return out;
     for (const r of this.db.prepare(`SELECT link_id, result FROM exness_api_checks WHERE link_id IN (${list.map(() => '?').join(',')})`).all(...list)) {
-      try { out.set(r.link_id, JSON.parse(r.result)); } catch { /* skip */ }
+      try { out.set(r.link_id, this.withPayer(JSON.parse(r.result))); } catch { /* skip */ }
     }
     return out;
+  }
+
+  /** Only these link codes are the owner's (bc1000, doitacsan unless EXNESS_PARTNER_CODES says otherwise). */
+  codeAllowed(code) { return Boolean(code) && this.codes.includes(String(code).toLowerCase()); }
+
+  /** Refresh what Exness already pays back by itself. Throws when it cannot be read: crediting must not run blind. */
+  async refreshBrokerRebates() {
+    const r = await this.client.autorebates();
+    const t = this.app.now();
+    const ins = this.db.prepare('INSERT OR REPLACE INTO exness_broker_rebates (account, client_uid, size, paid_cents, updated_at) VALUES (?,?,?,?,?)');
+    tx(this.db, () => {
+      this.db.exec('DELETE FROM exness_broker_rebates');
+      for (const a of r.accounts) ins.run(a.account, a.client_uid, a.size, Math.round(a.paid_usd * 100), t);
+    });
+    this.saveState({ broker_codes: r.codes, broker_at: iso(t) });
+    return { accounts: r.accounts.length, codes: r.codes };
+  }
+
+  /** Does Exness itself pay this account's rebate (its own group, or an automatic group of its link code)? */
+  brokerPays(account, partnerCode = null) {
+    const row = account ? this.db.prepare('SELECT size FROM exness_broker_rebates WHERE account = ?').get(String(account)) : null;
+    if (row) return row.size > 0;
+    return Boolean(partnerCode) && (this.state().broker_codes || []).includes(String(partnerCode).toLowerCase());
+  }
+
+  /** Why an Exness link must not be approved, or null. Asks the API when there is no usable answer yet. */
+  async approvalProblem(linkId, typedAccount = '') {
+    if (!this.configured) return null;
+    let c = this.checkFor(linkId);
+    if (!c || c.error) c = await this.verifyLink(linkId);
+    if (!c || c.error) return 'exness_check_failed';
+    if (!c.found) return 'exness_not_our_client';
+    if (c.code_ok !== true) return 'exness_other_code';
+    if (typedAccount && c.accounts?.length && !c.accounts.includes(String(typedAccount))) return 'exness_account_mismatch';
+    return null;
+  }
+
+  /** A link approved now must also get the days since it was requested: move the cursor back (credits never repeat). */
+  requeueFrom(ms) {
+    const cursor = this.state().cursor;
+    if (!cursor || !ms) return;
+    const day = addDays(utcDay(ms), -1);
+    if (day < cursor) this.saveState({ cursor: day });
   }
 
   /**
@@ -186,7 +231,17 @@ export class ExnessSync {
     if (!link.email_verified_at && uid !== String(userEmail || '').toLowerCase()) return null;
     const c = this.checkFor(link.id);
     if (!c || c.error) return 'checking';
-    return c.found ? 'found' : 'not_found';
+    if (!c.found) return 'not_found';
+    if (c.code_ok !== true) return 'other_code';
+    return (c.accounts || []).some((a) => this.brokerPays(a, c.partner_code)) || this.brokerPays(null, c.partner_code) ? 'broker_pays' : 'found';
+  }
+
+  /** What Exness has paid back into this link's trading accounts, as the broker reports it (USD). */
+  brokerPaidFor(linkId) {
+    const accounts = this.checkFor(linkId)?.accounts || [];
+    if (!accounts.length) return 0;
+    const r = this.db.prepare(`SELECT COALESCE(SUM(paid_cents), 0) AS c FROM exness_broker_rebates WHERE account IN (${accounts.map(() => '?').join(',')})`).get(...accounts.map(String));
+    return r.c / 100;
   }
 
   /** Clients, trading accounts and partner reward of the last 30 days, grouped by link code (cached 1 h). */
@@ -210,6 +265,12 @@ export class ExnessSync {
     return data;
   }
 
+  /** For the owner's screens: does Exness already pay this client by itself? */
+  withPayer(c) {
+    if (!c || !c.found) return c;
+    return { ...c, broker_pays: (c.accounts || []).some((a) => this.brokerPays(a, c.partner_code)) || this.brokerPays(null, c.partner_code) };
+  }
+
   linkRow(id) {
     return this.db.prepare(`SELECT f.*, e.slug AS ex_slug, e.name AS ex_name, u.email AS u_email, u.id AS u_id FROM user_forex_exchanges f
       JOIN exchanges e ON e.id = f.exchange_id JOIN users u ON u.id = f.user_id WHERE f.id = ?`).get(id);
@@ -229,8 +290,11 @@ export class ExnessSync {
     let cd = {};
     try { cd = JSON.parse(link.connection_data || '{}') || {}; } catch { /* ignore */ }
     const uid = String(link.uid || '');
-    const ids = {
-      email: (uid.includes('@') ? uid : cd.email || '').toLowerCase() || null,
+    // an e-mail link is identified by that e-mail alone (the one the 6-digit code went to). Another address typed next to
+    // an account number is never used: it would hand somebody else's accounts to whoever typed it.
+    const ownEmail = String(cd.email || '').toLowerCase() === String(link.u_email || '').toLowerCase() ? String(link.u_email).toLowerCase() : null;
+    const ids = uid.includes('@') ? { email: uid.toLowerCase(), account: null, client_uid: null } : {
+      email: ownEmail,
       account: link.account_number || cd.mt5_account || cd.mt4_account || cd.account || cd.login || (/^\d{5,12}$/.test(uid) ? uid : null),
       client_uid: cd.client_uid || null,
     };
@@ -256,6 +320,8 @@ export class ExnessSync {
       result = { error: this.clean(e) };
     }
     result.checked_at = iso(this.app.now());
+    // a failed re-check never replaces a good answer
+    if (result.error && this.checkFor(id)?.found) return this.checkFor(id);
     this.db.prepare(`INSERT INTO exness_api_checks (link_id, result, checked_at) VALUES (?,?,?)
       ON CONFLICT(link_id) DO UPDATE SET result = excluded.result, checked_at = excluded.checked_at`).run(id, JSON.stringify(result), this.app.now());
     if (result.client_uid) this.db.prepare('UPDATE exness_clients SET matched_user_id = COALESCE(matched_user_id, ?) WHERE client_uid = ?').run(link.user_id, result.client_uid);
@@ -264,8 +330,8 @@ export class ExnessSync {
   }
 
   async maybeAutoApprove(link, result) {
-    if (!this.settings().auto_approve || link.status !== 'pending' || !result.under_partner || result.code_ok === false) return false;
-    const owns = Boolean(link.email_verified_at) || result.email_match;
+    if (!this.settings().auto_approve || link.status !== 'pending' || !result.under_partner || result.code_ok !== true) return false;
+    const owns = (String(link.uid).includes('@') && Boolean(link.email_verified_at)) || (result.matched_by === 'email' && result.email_match);
     if (!owns) return false;
     if (this.app.venues && !this.app.venues.has({ slug: 'exness' })) return false;
     const t = this.app.now();
@@ -282,12 +348,13 @@ export class ExnessSync {
         .run(t, t, link.id).changes;
     });
     if (!changed) return false;
+    this.requeueFrom(link.created_at);
     this.app.audit?.log(null, 'forex.approved', { targetType: 'user_forex_exchange', targetId: link.id, payload: { uid: link.uid, auto: 'exness_api', partner_code: result.partner_code || null } });
     const u = this.app.users?.byId ? this.app.users.byId(link.user_id) : this.db.prepare('SELECT * FROM users WHERE id = ?').get(link.user_id);
     if (u) {
       this.app.notifier.user(u, 'forex_approved', `${link.ex_name} ${link.uid}`, {
-        link: '/app/accounts', exchangeId: link.exchange_id, force: true,
-        mail: { template: 'uid-link-status', data: { exchange: link.ex_name, uid: link.uid, status: 'approved', reason: null, url: this.app.config.appOrigin + '/app/accounts' } },
+        link: '/app/rebates/connect', exchangeId: link.exchange_id, force: true,
+        mail: { template: 'uid-link-status', data: { exchange: link.ex_name, uid: link.uid, status: 'approved', reason: null, url: this.app.config.appOrigin + '/app/rebates/connect' } },
       });
     }
     this.app.notifier.admin(`Exness API tự duyệt liên kết #${link.id} (${link.uid}${result.partner_code ? ', mã ' + result.partner_code : ''}).`);
@@ -376,6 +443,7 @@ export class ExnessSync {
     if (a.accounts.length) { try { codes = (await this.client.accounts({ accounts: a.accounts })).map((r) => String(r.partner_code || '').toLowerCase()).filter(Boolean); } catch { /* codes unknown */ } }
     const code = codes.find((c) => this.codes.includes(c)) || codes[0] || null;
     const codeOk = code ? this.codes.includes(code) : null;
+    if (codeOk !== true) { save(true, { note: 'other_code' }); return { status: 'other_code' }; }
     // an account already linked by someone else: never guess, the admin decides
     const clash = a.accounts.length ? this.db.prepare(`SELECT f.id, f.user_id FROM user_forex_exchanges f WHERE f.exchange_id = ? AND f.user_id <> ? AND f.status IN ('pending','approved')
       AND (f.uid IN (SELECT value FROM json_each(?)) OR f.account_number IN (SELECT value FROM json_each(?)) OR lower(f.uid) = ?) LIMIT 1`).get(exchange.id, u.id, JSON.stringify(a.accounts), JSON.stringify(a.accounts), email)
@@ -407,8 +475,8 @@ export class ExnessSync {
     this.app.notifier.user(u, approve ? 'forex_approved' : 'forex_detected', u.locale === 'en'
       ? `We recognised your Exness account ${shown} (registered through BackComTrader)${approve ? ' and connected it: rebates are credited automatically.' : '. It is waiting for a quick check by our team.'}`
       : `Đã nhận diện tài khoản Exness ${shown} đăng ký qua BackComTrader${approve ? ' và đã kết nối: hoàn phí sẽ tự cộng vào ví.' : '. Tài khoản đang chờ duyệt nhanh.'}`, {
-      link: '/app/accounts', exchangeId: exchange.id, force: true,
-      mail: { template: 'uid-link-status', data: { exchange: exchange.name, uid: shown, status: approve ? 'approved' : 'pending', reason: null, url: this.app.config.appOrigin + '/app/accounts' } },
+      link: '/app/rebates/connect', exchangeId: exchange.id, force: true,
+      mail: { template: 'uid-link-status', data: { exchange: exchange.name, uid: shown, status: approve ? 'approved' : 'pending', reason: null, url: this.app.config.appOrigin + '/app/rebates/connect' } },
     });
     this.app.notifier.admin(`Exness API nhận diện khách ${email} (mã ${code || '?'}, TK ${a.accounts.join(', ') || '-'}): liên kết #${linkId} ${approve ? 'đã tự duyệt' : 'chờ duyệt (đã xác minh qua API)'}.`);
     return { status: approve ? 'linked_approved' : 'linked_pending', link_id: linkId };
@@ -420,6 +488,7 @@ export class ExnessSync {
     if (!this.settings().auto_detect) return { skipped: 'auto_detect_off' };
     if (this.app.venues && !this.app.venues.has({ slug: 'exness' })) return { skipped: 'venue_hidden' };
     const fresh = await this.pullClients();
+    try { await this.refreshBrokerRebates(); } catch (e) { this.app.log.warn?.('[exness] auto-rebate list:', this.clean(e)); }
     const users = this.usersToCheck(limit, fresh > 0 ? 30 * 60_000 : 6 * 3_600_000);
     const out = { new_clients: fresh, checked: 0, linked: 0, conflicts: 0, errors: 0 };
     for (const [i, u] of users.entries()) {
@@ -465,16 +534,15 @@ export class ExnessSync {
     if (acct) { const l = q('(f.account_number = ? OR f.uid = ?)', acct, acct); if (l) return { link: l, by: 'account' }; }
     // e-mail-identified links: the accounts the API listed for that e-mail (POST /affiliation, stored by verifyLink)
     if (acct) {
-      const l = q(`EXISTS (SELECT 1 FROM exness_api_checks c, json_each(c.result, '$.accounts') j WHERE c.link_id = f.id AND j.value = ?)`, acct);
+      const l = q(`f.email_verified_at IS NOT NULL AND EXISTS (SELECT 1 FROM exness_api_checks c, json_each(c.result, '$.accounts') j WHERE c.link_id = f.id AND j.value = ?)`, acct);
       if (l) return { link: l, by: 'api_check' };
     }
     // a NEW trading account of a client we already identified by an e-mail they proved to own (code sent to it, or the
     // verified BackComTrader sign-in e-mail): not in the stored account list yet, but it carries the same client UID.
     // Answers found by a typed account number are excluded: a number proves nothing about who typed it.
     if (row.client_uid) {
-      const l = q(`EXISTS (SELECT 1 FROM exness_api_checks c WHERE c.link_id = f.id AND json_extract(c.result, '$.client_uid') = ?
-        AND (json_extract(c.result, '$.matched_by') = 'auto_detect'
-          OR (json_extract(c.result, '$.matched_by') = 'email' AND (f.email_verified_at IS NOT NULL OR json_extract(c.result, '$.email_match') = 1))))`, String(row.client_uid));
+      const l = q(`f.uid LIKE '%@%' AND f.email_verified_at IS NOT NULL AND EXISTS (SELECT 1 FROM exness_api_checks c WHERE c.link_id = f.id
+        AND json_extract(c.result, '$.client_uid') = ? AND json_extract(c.result, '$.matched_by') IN ('email', 'auto_detect'))`, String(row.client_uid));
       if (l) return { link: l, by: 'client' };
     }
     // the API returns the first 8 characters of the client UID; customers may have typed the full one
@@ -540,8 +608,9 @@ export class ExnessSync {
         g.volume += Number(x.volume) || 0;
         groups.set(k, g);
       }
+      await this.refreshBrokerRebates();
       const rows = [];
-      const totals = { accounts: 0, account_days: 0, credited: 0, would_credit: 0, cashback_cents: 0, commission_cents: 0, duplicate: 0, no_link: 0, no_link_commission_cents: 0, zero: 0, errors: 0 };
+      const totals = { other_code: 0, broker_paid: 0, accounts: 0, account_days: 0, credited: 0, would_credit: 0, cashback_cents: 0, commission_cents: 0, duplicate: 0, no_link: 0, no_link_commission_cents: 0, zero: 0, errors: 0 };
       const credited = new Map(); // user id -> cents
       const accounts = new Set();
       for (const g of [...groups.values()].sort((a, b) => (a.date + a.account).localeCompare(b.date + b.account))) {
@@ -557,6 +626,8 @@ export class ExnessSync {
         let status;
         if (g.bad) status = 'error';
         else if (g.reward_cents <= 0 || calc.cashback_cents <= 0) status = 'zero';
+        else if (!this.codeAllowed(g.partner_code)) status = 'other_code';
+        else if (this.brokerPays(uid, g.partner_code)) status = 'broker_paid';
         else if (!link) status = 'no_link';
         else if (dup) status = 'duplicate';
         else status = dryRun ? 'would_credit' : 'credit';
@@ -582,6 +653,8 @@ export class ExnessSync {
         else if (status === 'duplicate') totals.duplicate++;
         else if (status === 'no_link') { totals.no_link++; totals.no_link_commission_cents += g.reward_cents; }
         else if (status === 'zero') totals.zero++;
+        else if (status === 'other_code') totals.other_code++;
+        else if (status === 'broker_paid') totals.broker_paid++;
         else totals.errors++;
         rows.push(row);
       }
@@ -600,6 +673,7 @@ export class ExnessSync {
       this.app.notifier.admin(`Exness API ${dryRun ? 'CHẠY THỬ (không cộng tiền)' : 'đồng bộ'} ${period}: ${summary.accounts} tài khoản, `
         + `${dryRun ? `sẽ cộng ${fmt(totals.cashback_cents)} USDT (${totals.would_credit} dòng)` : `đã cộng ${fmt(totals.cashback_cents)} USDT cho ${credited.size} khách`}`
         + `${totals.no_link ? `; ${totals.no_link} dòng chưa liên kết (${fmt(totals.no_link_commission_cents)} USD hoa hồng)` : ''}`
+        + `${totals.broker_paid ? `; ${totals.broker_paid} dòng Exness tự hoàn (web không cộng)` : ''}${totals.other_code ? `; ${totals.other_code} dòng mã khác (bỏ qua)` : ''}`
         + `${totals.duplicate ? `; ${totals.duplicate} dòng đã có (nhập tay/API)` : ''}${totals.errors ? `; ${totals.errors} lỗi` : ''}.`);
       return { ...summary, rows };
     } catch (e) {

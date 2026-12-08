@@ -118,6 +118,11 @@ export function listOf(r, key) {
 }
 /** Human message for a failed call (403 root admin, 409 duplicate, 422 validation, demo/offline). */
 const CODES = {
+  exness_check_failed: ['Chưa hỏi được Exness, thử lại sau ít phút.', 'Exness could not be asked, try again shortly.'],
+  exness_not_our_client: ['Exness không xác nhận khách này thuộc IB của bạn.', 'Exness does not list this customer under your IB.'],
+  exness_other_code: ['Khách thuộc mã link khác, không phải bc1000 / doitacsan.', 'The client is on another link code.'],
+  exness_account_mismatch: ['Số tài khoản bạn nhập không thuộc email này.', 'That account number does not belong to this e-mail.'],
+  fx_account_taken: ['Số tài khoản này đã gắn với khách khác.', 'This account is linked to another customer.'],
   root_admin_only: ['Chỉ root admin được thực hiện thao tác này.', 'Only the root admin can do this.'],
   audit_required: ['Lệnh này vượt ngưỡng kiểm toán bắt buộc — mở hồ sơ kiểm toán rồi duyệt ở đó.', 'This request is above the mandatory-audit threshold — open the audit file and approve there.'],
   invalid_code: ['Mã không đúng hoặc đã hết hạn.', 'The code is wrong or has expired.'],

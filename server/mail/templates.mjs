@@ -569,12 +569,12 @@ const MORE = {
       subject: c.subject, title: 'Hoàn phí hoạt động thế nào?', preheader: 'Giao dịch như bình thường, nhận lại một phần phí mỗi lệnh.', paras: [c.intro],
       list: ['Mở (hoặc chuyển) tài khoản Exness, XM hoặc Vantage qua link đối tác BackComTrader.', 'Liên kết số tài khoản giao dịch trong ứng dụng BackComTrader; chúng tôi duyệt trong 1–2 ngày.', 'Giao dịch như bình thường. Hoàn phí được cộng vào ví theo từng kỳ đối soát, rút về USDT bất cứ lúc nào.'],
       after: ['Không mất thêm phí, không thay đổi điều kiện giao dịch: bạn chỉ nhận lại tiền mà trước đây sàn giữ hết.'],
-      button: { label: 'Liên kết tài khoản sàn', url: appUrl(L, d._o, '/accounts') },
+      button: { label: 'Liên kết tài khoản sàn', url: appUrl(L, d._o, '/rebates/connect') },
     } : {
       subject: c.subject, title: 'How rebates work', preheader: 'Trade as usual and get part of every fee back.', paras: [c.intro],
       list: ['Open (or move) an Exness, XM or Vantage account through the BackComTrader partner link.', 'Link the trading account number in the BackComTrader app; we approve it within 1–2 days.', 'Trade as usual. Rebates land in your wallet every settlement period; withdraw to USDT any time.'],
       after: ['No extra cost and no change to your trading conditions: you simply get back money the broker used to keep.'],
-      button: { label: 'Link a broker account', url: appUrl(L, d._o, '/accounts') },
+      button: { label: 'Link a broker account', url: appUrl(L, d._o, '/rebates/connect') },
     };
   },
 
@@ -585,13 +585,13 @@ const MORE = {
       list: [`Mở link Exness của BackComTrader (bên dưới) và đăng ký tài khoản. Nếu được hỏi mã đối tác, nhập ${EXNESS_CODE}.`, 'Xác minh danh tính trên Exness và mở một tài khoản giao dịch (Standard, Pro, Raw Spread… đều được).', 'Vào ứng dụng BackComTrader → Tài khoản sàn → thêm số tài khoản giao dịch vừa mở.', 'Chờ duyệt (1–2 ngày làm việc), rồi giao dịch như bình thường để nhận hoàn phí.'],
       details: [['Link Exness', EXNESS_LINK.replace('https://', '')], ['Mã đối tác', EXNESS_CODE, C.gold]],
       links: [['Mở tài khoản Exness (link đối tác)', EXNESS_LINK], ['Mở tài khoản XM', goUrl(L, d._o, 'xm')], ['Mở tài khoản Vantage', goUrl(L, d._o, 'vantage')]],
-      button: { label: 'Liên kết tài khoản trong app', url: appUrl(L, d._o, '/accounts') },
+      button: { label: 'Liên kết tài khoản trong app', url: appUrl(L, d._o, '/rebates/connect') },
     } : {
       subject: c.subject, title: 'Open an account through the partner link', preheader: `Exness link + partner code ${EXNESS_CODE}.`, paras: [c.intro],
       list: [`Open the BackComTrader Exness link (below) and register. If asked for a partner code, enter ${EXNESS_CODE}.`, 'Verify your identity on Exness and open a trading account (Standard, Pro, Raw Spread… all work).', 'In the BackComTrader app go to Broker accounts and add the new trading account number.', 'Wait for approval (1–2 business days), then trade as usual to earn rebates.'],
       details: [['Exness link', EXNESS_LINK.replace('https://', '')], ['Partner code', EXNESS_CODE, C.gold]],
       links: [['Open an Exness account (partner link)', EXNESS_LINK], ['Open an XM account', goUrl(L, d._o, 'xm')], ['Open a Vantage account', goUrl(L, d._o, 'vantage')]],
-      button: { label: 'Link the account in the app', url: appUrl(L, d._o, '/accounts') },
+      button: { label: 'Link the account in the app', url: appUrl(L, d._o, '/rebates/connect') },
     };
   },
 
@@ -602,13 +602,13 @@ const MORE = {
       list: [`Exness: trong khu vực cá nhân, mở một tài khoản giao dịch mới qua link đối tác BackComTrader (mã ${EXNESS_CODE}), hoặc nhắn hỗ trợ Exness đề nghị chuyển đối tác sang mã ${EXNESS_CODE}.`, `XM / Vantage: đăng ký tài khoản mới qua link BackComTrader bên dưới (mỗi sàn cho phép nhiều tài khoản); mã đối tác XM ${XM_CODE}, Vantage ${VANTAGE_CODE}.`, 'Vào ứng dụng BackComTrader → Tài khoản sàn → thêm số tài khoản. Nếu chưa đúng mã đối tác, chúng tôi sẽ báo và hướng dẫn bạn sửa.'],
       links: [['Link đối tác Exness', EXNESS_LINK], ['Link XM', goUrl(L, d._o, 'xm')], ['Link Vantage', goUrl(L, d._o, 'vantage')]],
       after: ['Không chắc tài khoản của mình đã đúng đối tác chưa? Gửi số tài khoản qua Zalo hoặc Telegram, chúng tôi kiểm tra giúp.'],
-      button: { label: 'Liên kết tài khoản', url: appUrl(L, d._o, '/accounts') },
+      button: { label: 'Liên kết tài khoản', url: appUrl(L, d._o, '/rebates/connect') },
     } : {
       subject: c.subject, title: 'Link the account you already have', preheader: 'Move it under the BackComTrader partner code, then link it.', paras: [c.intro],
       list: [`Exness: in your personal area open a new trading account through the BackComTrader partner link (code ${EXNESS_CODE}), or ask Exness support to move your partner to ${EXNESS_CODE}.`, `XM / Vantage: register a new account through the BackComTrader link below (each broker allows several accounts); partner code XM ${XM_CODE}, Vantage ${VANTAGE_CODE}.`, 'In the BackComTrader app go to Broker accounts and add the account number. If the partner code is wrong we will tell you how to fix it.'],
       links: [['Exness partner link', EXNESS_LINK], ['XM link', goUrl(L, d._o, 'xm')], ['Vantage link', goUrl(L, d._o, 'vantage')]],
       after: ['Not sure your account is under the right partner? Send us the account number on Zalo or Telegram and we will check.'],
-      button: { label: 'Link an account', url: appUrl(L, d._o, '/accounts') },
+      button: { label: 'Link an account', url: appUrl(L, d._o, '/rebates/connect') },
     };
   },
 
@@ -619,13 +619,13 @@ const MORE = {
       details: [['Hoàn phí có mất thêm phí?', 'Không. Điều kiện giao dịch giữ nguyên.'], ['Khi nào nhận hoàn phí?', 'Theo kỳ đối soát của sàn, cộng thẳng vào ví.'], ['Rút tiền thế nào?', 'Rút USDT (TRC20 / BEP20) trong app, có mã xác nhận qua email.'], ['Đã có tài khoản sàn?', 'Vẫn nhận được: chuyển về mã đối tác rồi liên kết.']],
       after: ['Liên hệ hỗ trợ:'],
       links2: contactLinks(L),
-      button: { label: 'Bắt đầu nhận hoàn phí', url: appUrl(L, d._o, '/accounts') },
+      button: { label: 'Bắt đầu nhận hoàn phí', url: appUrl(L, d._o, '/rebates/connect') },
     } : {
       subject: c.subject, title: 'Frequently asked questions', preheader: 'How much, when, and how to withdraw.', paras: [c.intro],
       details: [['Does it cost anything?', 'No. Your trading conditions stay the same.'], ['When are rebates paid?', 'Every broker settlement period, straight to your wallet.'], ['How do I withdraw?', 'USDT (TRC20 / BEP20) in the app, confirmed by an e-mailed code.'], ['Already have an account?', 'Still eligible: move it under our partner code and link it.']],
       after: ['Contact support:'],
       links2: contactLinks(L),
-      button: { label: 'Start earning rebates', url: appUrl(L, d._o, '/accounts') },
+      button: { label: 'Start earning rebates', url: appUrl(L, d._o, '/rebates/connect') },
     };
   },
 
@@ -636,7 +636,7 @@ const MORE = {
       details: [[L === 'vi' ? 'Sàn' : 'Broker', d.broker], [L === 'vi' ? 'Tài khoản' : 'Account', d.uid], [L === 'vi' ? 'Trạng thái' : 'Status', L === 'vi' ? 'Đang chờ duyệt' : 'Pending review', C.gold]],
       after: [L === 'vi' ? `Muốn duyệt nhanh hơn? Kiểm tra tài khoản đã mở qua link đối tác (Exness: mã ${EXNESS_CODE}) và nhắn chúng tôi số tài khoản.` : `Want it faster? Make sure the account was opened through the partner link (Exness: code ${EXNESS_CODE}) and message us the account number.`],
       links2: contactLinks(L),
-      button: { label: L === 'vi' ? 'Xem tài khoản đã liên kết' : 'View linked accounts', url: appUrl(L, d._o, '/accounts') },
+      button: { label: L === 'vi' ? 'Xem tài khoản đã liên kết' : 'View linked accounts', url: appUrl(L, d._o, '/rebates/connect') },
     };
   },
 
@@ -647,13 +647,13 @@ const MORE = {
       list: [`Bạn giao dịch trên đúng tài khoản đã liên kết${d.uid ? ` (${d.broker} ${d.uid})` : ''} chứ? Lệnh trên tài khoản khác không được tính.`, 'Loại tài khoản: một số loại (ví dụ tài khoản cent, demo, hoặc tài khoản mở trước khi chuyển đối tác) không có hoàn phí.', 'Hoàn phí được cộng theo kỳ đối soát của sàn, nên lệnh của tuần này có thể vào ví ở kỳ sau.'],
       after: ['Vẫn chưa rõ? Nhắn chúng tôi số tài khoản, chúng tôi kiểm tra giúp ngay.'],
       links2: contactLinks(L),
-      button: { label: 'Xem tài khoản đã liên kết', url: appUrl(L, d._o, '/accounts') },
+      button: { label: 'Xem tài khoản đã liên kết', url: appUrl(L, d._o, '/rebates/connect') },
     } : {
       subject: c.subject, title: 'Why no rebate yet?', preheader: 'Trade on the right account and account type.', paras: [c.intro],
       list: [`Are you trading on the linked account${d.uid ? ` (${d.broker} ${d.uid})` : ''}? Trades on other accounts do not count.`, 'Account type: some types (cent or demo accounts, or accounts opened before the partner change) earn no rebate.', 'Rebates follow the broker\'s settlement period, so this week\'s trades may arrive next period.'],
       after: ['Still unsure? Send us the account number and we will check right away.'],
       links2: contactLinks(L),
-      button: { label: 'View linked accounts', url: appUrl(L, d._o, '/accounts') },
+      button: { label: 'View linked accounts', url: appUrl(L, d._o, '/rebates/connect') },
     };
   },
 

@@ -671,7 +671,7 @@ export function registerUserRoutes(route, app) {
     const u = requireUser(ctx);
     ok(ctx.res, P(`${FX_JOIN} WHERE f.user_id = ? ORDER BY f.created_at DESC`).all(u.id).map((r) => {
       const state = app.exness?.customerState(r, u.email);
-      return state ? { ...forexShape(r), broker_check: state } : forexShape(r);
+      return state ? { ...forexShape(r), broker_check: state, ...(state === 'broker_pays' ? { broker_paid_usd: app.exness.brokerPaidFor(r.id) } : {}) } : forexShape(r);
     }));
   });
   route('GET', '/api/user/user-forex-exchanges/available-exchanges', (ctx) => {
@@ -704,14 +704,24 @@ export function registerUserRoutes(route, app) {
     // E-mail-identified link: the app's Exness / Vantage flow sends only {email}, like the source. The broker account
     // e-mail is the link's uid until the admin records the MT account / client UID on approval (affiliate imports match
     // uid OR account_number). A 6-digit code goes to that e-mail to prove the customer owns it.
-    const byEmail = !key && emailOk;
+    // Exness with the Partnership API: the account is identified by the broker e-mail only, proven by the code sent to it.
+    // A typed account number proves nothing about who typed it, so it is not accepted.
+    const exnessByEmail = ex?.slug === 'exness' && Boolean(app.exness?.configured);
+    if (exnessByEmail) {
+      if (!emailOk) e['connection_data.email'] = ['invalid'];
+      for (const k of Object.keys(clean)) if (k !== 'email') delete clean[k];
+    }
+    const byEmail = exnessByEmail ? emailOk : !key && emailOk;
     if (byEmail) clean.email = clean.email.toLowerCase();
-    if (!byEmail && (!key || !UID_RE.test(clean[key]))) e['connection_data'] = ['invalid'];
+    if (!exnessByEmail && !byEmail && (!key || !UID_RE.test(clean[key]))) e['connection_data'] = ['invalid'];
     if (clean.email && !emailOk) e['connection_data.email'] = ['invalid'];
     assertValid(e);
     const uid = byEmail ? clean.email : clean[key];
-    if (P(`SELECT 1 FROM user_forex_exchanges WHERE exchange_id = ? AND uid = ? AND status IN ('pending','approved')`).get(ex.id, uid)) {
-      throw new HttpError(409, 'fx_account_taken', { errors: { connection_data: ['taken'] } });
+    const held = P(`SELECT id, user_id, status, email_verified_at FROM user_forex_exchanges WHERE exchange_id = ? AND uid = ? AND status IN ('pending','approved')`).get(ex.id, uid);
+    if (held) {
+      // somebody else's unproven request on an e-mail reserves nothing: whoever can read that inbox must be able to link it
+      if (!(byEmail && held.user_id !== u.id && held.status === 'pending' && !held.email_verified_at)) throw new HttpError(409, 'fx_account_taken', { errors: { connection_data: ['taken'] } });
+      P(`UPDATE user_forex_exchanges SET status = 'inactive', updated_at = ? WHERE id = ?`).run(app.now(), held.id);
     }
     const t = app.now();
     const id = Number(P(`INSERT INTO user_forex_exchanges (user_id, exchange_id, uid, account_number, connection_data, created_at, updated_at) VALUES (?,?,?,?,?,?,?)`)
@@ -730,12 +740,14 @@ export function registerUserRoutes(route, app) {
     const b = await body(ctx);
     if (!['pending', 'rejected'].includes(r.status)) throw new HttpError(409, 'not_editable');
     assertOffered({ slug: r.ex_slug });
+    if (r.ex_slug === 'exness' && app.exness?.configured) throw new HttpError(409, 'not_editable');   // remove it and link again
     const cd = b.connection_data && typeof b.connection_data === 'object' ? b.connection_data : {};
     const merged = { ...(json(r.connection_data, {}) || {}) };
     for (const [k, v] of Object.entries(cd).slice(0, 10)) if (/^[a-z0-9_]{1,40}$/.test(k) && (typeof v === 'string' || typeof v === 'number')) merged[k] = String(v).trim().slice(0, 120);
     const key = FX_KEYS.find((k) => merged[k]);
     if (!key || !UID_RE.test(merged[key])) throw new HttpError(422, 'validation_failed', { errors: { connection_data: ['invalid'] } });
-    P(`UPDATE user_forex_exchanges SET uid = ?, connection_data = ?, status = 'pending', reject_reason = NULL, updated_at = ? WHERE id = ?`).run(merged[key], JSON.stringify(merged), app.now(), r.id);
+    // a new identifier needs its own proof
+    P(`UPDATE user_forex_exchanges SET uid = ?, connection_data = ?, status = 'pending', reject_reason = NULL, email_verified_at = NULL, account_number = NULL, updated_at = ? WHERE id = ?`).run(merged[key], JSON.stringify(merged), app.now(), r.id);
     if (r.ex_slug === 'exness') app.exness?.verifyLinkSoon(r.id);
     ok(ctx.res, forexShape(P(`${FX_JOIN} WHERE f.id = ?`).get(r.id)));
   });

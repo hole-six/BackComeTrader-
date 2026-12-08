@@ -29,6 +29,8 @@ export const PATHS = Object.freeze({
   accounts: '/v1/partnership/reports/clients/accounts',
   rewards: '/v1/partnership/reports/rewards',
   affiliation: '/v1/partnership/affiliation',
+  rebateClients: '/v1/partnership/autorebates/clients',
+  rebateGroups: '/v1/partnership/autorebates/groups',
 });
 const PKCS8_ED25519_PREFIX = Buffer.from('302e020100300506032b657004220420', 'hex');
 const EMPTY_HASH = createHash('sha256').update('').digest('base64url'); // 47DEQpj8HBSa-_TImW-5JCeuQeRkm5NMpJWZG3hSuFU
@@ -166,15 +168,15 @@ export function createExnessClient({ env = {}, fetchImpl = globalThis.fetch, now
   }
 
   /** All rows of an offset-paginated report (limit/offset; stops at totals.count or a short page). */
-  async function paged(path, params) {
+  async function paged(path, params, size = pageSize) {
     const out = [];
     for (let page = 0, offset = 0; page < maxPages; page++) {
-      const j = await request('GET', path + query({ ...params, limit: pageSize, offset }));
+      const j = await request('GET', path + query({ ...params, limit: size, offset }));
       const rows = Array.isArray(j?.data) ? j.data : [];
       out.push(...rows);
       const total = Number(j?.totals?.count);
       offset += rows.length;
-      if (!rows.length || rows.length < pageSize || (Number.isFinite(total) && offset >= total)) return { rows: out, totals: j?.totals || null };
+      if (!rows.length || rows.length < size || (Number.isFinite(total) && offset >= total)) return { rows: out, totals: j?.totals || null };
     }
     throw new ExnessError(`Exness API: more than ${maxPages} pages for ${path}`, { code: 'too_many_pages' });
   }
@@ -206,6 +208,19 @@ export function createExnessClient({ env = {}, fetchImpl = globalThis.fetch, now
         // reward_usd first (the wallet is in USDT); `reward` is in the partner account currency
         reward: x.reward_usd ?? (String(x.currency || 'USD').toUpperCase() === 'USD' ? x.reward : null), currency: 'USD', email: null,
       }));
+    },
+
+    /**
+     * Exness's own automatic rebate: which trading accounts the broker already pays back, and which link codes have an
+     * automatic group. A size that cannot be read counts as paid (never risk paying the same commission twice).
+     */
+    async autorebates() {
+      const sizeOf = (x) => { const s = x.rebate_size; const v = s && typeof s === 'object' ? Number(s.max ?? s.min) : Number(s ?? x.rebate_percent); return Number.isFinite(v) ? v : 100; };
+      const [clients, groups] = [await paged(PATHS.rebateClients, {}, 100), await paged(PATHS.rebateGroups, {}, 100)];
+      return {
+        accounts: clients.rows.filter((x) => x.client_account).map((x) => ({ account: String(x.client_account), client_uid: x.client_uid || null, size: sizeOf(x), paid_usd: Number(x.processed_rebate_usd) || 0 })),
+        codes: groups.rows.filter((x) => x.link_code && String(x.group_type).toUpperCase() === 'AUTO' && sizeOf(x) > 0).map((x) => String(x.link_code).toLowerCase()),
+      };
     },
 
     /** POST /affiliation: is the client with this e-mail ours? (own limit: 100 requests / 60 s) */

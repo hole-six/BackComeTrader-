@@ -27,7 +27,7 @@ const KP = keyPair();
  * Ed25519 against KP.publicKey). `rewards`, `accounts`, `affiliation` are mutable fixtures; `fail` queues responses.
  */
 function mockExness() {
-  const m = { calls: [], fail: [], rewards: [], accounts: [], affiliation: {}, clients: 42, clientRows: [], affiliationAsked: [] };
+  const m = { calls: [], fail: [], rewards: [], accounts: [], affiliation: {}, clients: 42, clientRows: [], affiliationAsked: [], rebateClients: [], rebateGroups: [] };
   m.fetch = async (url, init = {}) => {
     const u = new URL(url);
     const pathQ = u.pathname + u.search;
@@ -63,6 +63,8 @@ function mockExness() {
       const cu = q.get('client_uid');
       return page(m.accounts.filter((a) => (!accts.length || accts.includes(a.client_account)) && (!cu || a.client_uid === cu)));
     }
+    if (u.pathname === '/v1/partnership/autorebates/clients') return page(m.rebateClients);
+    if (u.pathname === '/v1/partnership/autorebates/groups') return page(m.rebateGroups);
     if (u.pathname === '/v1/partnership/affiliation' && init.method === 'POST') {
       const asked = JSON.parse(init.body).email;
       m.affiliationAsked.push(asked);
@@ -181,29 +183,42 @@ describe('Exness sync and verification (app)', () => {
     Object.assign(t.app.jobs.defs, new Jobs(t.app.exness.app).defs);
     assert.ok('exness_sync' in t.app.jobs.defs && 'exness_verify' in t.app.jobs.defs);
     m.accounts.push({ client_account: '11110000', client_uid: 'aaaa1111', partner_code: 'bc1000' }, { client_account: '22220000', client_uid: 'bbbb2222', partner_code: 'doitacsan' });
+    m.affiliation['alice.exness@example.com'] = { accounts: ['11110000'], client_uid: 'aaaa1111' };
     m.affiliation['bob.exness@example.com'] = { accounts: ['22220000'], client_uid: 'bbbb2222' };
-
-    fxAlice = (await alice.post('/api/user/user-forex-exchanges', { exchange_id: exId, connection_data: { mt5_account: '11110000' } })).body.data.id;
-    fxBob = (await bob.post('/api/user/user-forex-exchanges', { exchange_id: exId, connection_data: { email: 'bob.exness@example.com' } })).body.data.id;
-    await new Promise((res) => setTimeout(res, 30)); // fire-and-forget checks
+    // the whole customer step: link by broker e-mail, then the 6-digit code that went to that address
+    const linkByEmail = async (client, email) => {
+      const made = await client.post('/api/user/user-forex-exchanges', { exchange_id: exId, connection_data: { email } });
+      assert.equal(made.status, 201, made.text);
+      const mail = (await t.mails()).filter((x) => x.to === email).at(-1);
+      assert.equal((await client.post(`/api/user/user-forex-exchanges/${made.body.data.id}/verify-email`, { code: /\b(\d{6})\b/.exec(mail.subject)[1] })).status, 200);
+      return made.body.data.id;
+    };
+    // an account number alone is no longer a way to link an Exness account
+    assert.equal((await alice.post('/api/user/user-forex-exchanges', { exchange_id: exId, connection_data: { mt5_account: '11110000' } })).status, 422);
+    fxAlice = await linkByEmail(alice, 'alice.exness@example.com');
+    fxBob = await linkByEmail(bob, 'bob.exness@example.com');
+    await new Promise((res) => setTimeout(res, 40)); // fire-and-forget checks
     const list = (await root.get('/api/admin/user-forex-exchanges?status=pending')).body.data.user_forex_exchanges;
     const a = list.find((x) => x.id === fxAlice), b = list.find((x) => x.id === fxBob);
     assert.equal(a.exness_check.under_partner, true);
     assert.equal(a.exness_check.partner_code, 'bc1000');
-    assert.equal(a.exness_check.matched_by, 'account');
+    assert.equal(a.exness_check.matched_by, 'email');
     assert.equal(b.exness_check.matched_by, 'email');
     assert.deepEqual(b.exness_check.accounts, ['22220000']);
     assert.equal(b.exness_check.partner_code, 'doitacsan');
     assert.equal(b.exness_check.code_ok, true);
     // auto-approve is OFF by default: still pending
     assert.equal(a.status, 'pending');
-    // an unknown account
-    const c = (await carol.post('/api/user/user-forex-exchanges', { exchange_id: exId, connection_data: { mt5_account: '99990000' } })).body.data.id;
+    // an e-mail that is not a client
+    const c = await linkByEmail(carol, 'carol.none@example.com');
     const chk = (await root.post(`/api/admin/user-forex-exchanges/${c}/exness-check`, {})).body.data;
     assert.equal(chk.found, false);
     assert.equal(chk.under_partner, false);
     // the customer never sees the check
     assert.equal((await carol.get(`/api/user/user-forex-exchanges/${c}`)).body.data.exness_check, undefined);
+    const refused = await root.req('PATCH', `/api/admin/user-forex-exchanges/${c}/status`, { json: { status: 'approved' } });
+    assert.equal(refused.status, 409);
+    assert.match(refused.text, /exness_not_our_client/);
     await root.req('PATCH', `/api/admin/user-forex-exchanges/${c}/status`, { json: { status: 'rejected', reject_reason: 'Không thuộc IB' } });
     for (const id of [fxAlice, fxBob]) assert.equal((await root.req('PATCH', `/api/admin/user-forex-exchanges/${id}/status`, { json: { status: 'approved' } })).status, 200);
   });
@@ -336,12 +351,9 @@ describe('Exness sync and verification (app)', () => {
     await root.req('PUT', '/api/admin/integrations/exness/settings', { json: { auto_approve: true } });
     m.affiliation['carol.ex@example.com'] = { accounts: ['77770000'], client_uid: 'cccc7777' };
     m.accounts.push({ client_account: '77770000', client_uid: 'cccc7777', partner_code: 'bc1000' }, { client_account: '88880000', client_uid: 'dddd8888', partner_code: 'bc1000' });
-    // account link without proof of ownership: stays pending even though it matches
-    const acc = (await carol.post('/api/user/user-forex-exchanges', { exchange_id: exId, connection_data: { mt5_account: '88880000' } })).body.data.id;
     // e-mail link: approved after the customer confirms the e-mail code
     const em = (await carol.post('/api/user/user-forex-exchanges', { exchange_id: exId, connection_data: { email: 'carol.ex@example.com' } })).body.data.id;
     await new Promise((res) => setTimeout(res, 30));
-    assert.equal(t.app.db.prepare('SELECT status FROM user_forex_exchanges WHERE id = ?').get(acc).status, 'pending');
     assert.equal(t.app.db.prepare('SELECT status FROM user_forex_exchanges WHERE id = ?').get(em).status, 'pending');
     const mail = (await t.mails()).filter((x) => x.to === 'carol.ex@example.com').at(-1);
     const code = /\b(\d{6})\b/.exec(mail.subject)[1];
@@ -387,12 +399,12 @@ describe('Exness auto-detection (customer registered at Exness under our link)',
     root = await login('admin@example.com');
     m = mockExness();
     ex = t.app.exness;
-    ex.client = createExnessClient({ env: { EXNESS_PARTNER_API_KEY: API_KEY, EXNESS_PARTNER_API_SECRET: KP.hex, EXNESS_PARTNER_API_BASE: BASE }, fetchImpl: m.fetch, now: t.app.now, sleep: async () => {} });
-    ex.sleep = async () => {};
     exId = t.app.db.prepare(`SELECT id FROM exchanges WHERE slug = 'exness'`).get().id;
-    // gina already linked account 44440000 by hand
+    // gina linked account 44440000 by hand before the Partnership API was switched on
     const gina = await login('gina@example.com');
     assert.equal((await gina.post('/api/user/user-forex-exchanges', { exchange_id: exId, connection_data: { mt5_account: '44440000' } })).status, 201);
+    ex.client = createExnessClient({ env: { EXNESS_PARTNER_API_KEY: API_KEY, EXNESS_PARTNER_API_SECRET: KP.hex, EXNESS_PARTNER_API_BASE: BASE }, fetchImpl: m.fetch, now: t.app.now, sleep: async () => {} });
+    ex.sleep = async () => {};
     m.clientRows.push({ client_uid: 'dddd0001', reg_date: '2026-11-30', client_country: 'VN', volume_lots: 0, reward_usd: '0' }, { client_uid: 'ffff0001', reg_date: '2026-11-30' }, { client_uid: 'xxxx0009', reg_date: '2026-11-29', client_country: 'VN' });
     m.affiliation['dave.mixed@example.com'] = { accounts: ['12340000', '12340001'], client_uid: 'dddd0001' };
     m.affiliation['frank@example.com'] = { accounts: ['44440000'], client_uid: 'ffff0001' };
@@ -528,7 +540,7 @@ describe('Exness: backfill, new accounts of a proven client, customer answer, ov
     const exchange = t.app.db.prepare("SELECT id FROM exchanges WHERE slug = 'exness'").get();
     const user = Number(t.app.db.prepare("INSERT INTO users (email, name, email_verified_at, created_at, updated_at, uid) VALUES ('c@example.com', 'C', 1, 1, 1, 'U-C-1')").run().lastInsertRowid);
     const link = Number(t.app.db.prepare("INSERT INTO user_forex_exchanges (user_id, exchange_id, uid, status, email_verified_at, connection_data, created_at, updated_at) VALUES (?, ?, 'c@example.com', 'approved', 1, '{}', 1, 1)").run(user, exchange.id).lastInsertRowid);
-    const put = (matchedBy) => t.app.db.prepare('INSERT OR REPLACE INTO exness_api_checks (link_id, result, checked_at) VALUES (?,?,1)').run(link, JSON.stringify({ found: true, matched_by: matchedBy, client_uid: 'abcd1234', accounts: ['11110000'] }));
+    const put = (matchedBy) => t.app.db.prepare('INSERT OR REPLACE INTO exness_api_checks (link_id, result, checked_at) VALUES (?,?,1)').run(link, JSON.stringify({ found: true, code_ok: true, partner_code: 'bc1000', matched_by: matchedBy, client_uid: 'abcd1234', accounts: ['11110000'] }));
     put('email');
     assert.equal(ex.matchLink(exchange.id, { account: '99990000', client_uid: 'abcd1234' }).by, 'client');
     put('account');   // a typed account number proves nothing about the person
@@ -542,5 +554,114 @@ describe('Exness: backfill, new accounts of a proven client, customer answer, ov
     ex.client.rewards = async () => [{ partner_code: 'bc1000', reward: '1.50' }, { partner_code: 'vibackcom', reward: '3.00' }];
     const o = await ex.overview();
     assert.deepEqual(o.rows.map((r) => [r.code, r.ours, r.clients, r.reward]), [['vibackcom', false, 1, 3], ['bc1000', true, 1, 1.5]]);
+  });
+});
+
+describe('Exness end to end: only our codes, never twice, nobody else\'s money', () => {
+  let t, root, m, ex, exId, wallet;
+  const client = async (email) => {
+    await t.client().post('/api/auth/register', { name: 'u' + Math.random().toString(36).slice(2, 7), email, password: PW });
+    await t.client().get(linkFrom((await t.mails()).at(-1), '/api/auth/verify?token=').replace(ORIGIN, ''));
+    const c = t.client(); assert.equal((await c.post('/api/auth/login', { email, password: PW })).status, 200); return c;
+  };
+  const ask = (c, email, extra = {}) => c.post('/api/user/user-forex-exchanges', { exchange_id: exId, connection_data: { email, ...extra } });
+  const prove = async (c, id, email) => {
+    const mail = (await t.mails()).filter((x) => x.to === email).at(-1);
+    assert.equal((await c.post(`/api/user/user-forex-exchanges/${id}/verify-email`, { code: /\b(\d{6})\b/.exec(mail.subject)[1] })).status, 200);
+    await new Promise((r) => setTimeout(r, 40));
+  };
+  const approve = (id, extra = {}) => root.req('PATCH', `/api/admin/user-forex-exchanges/${id}/status`, { json: { status: 'approved', ...extra } });
+  const row = (id) => t.app.db.prepare('SELECT * FROM user_forex_exchanges WHERE id = ?').get(id);
+  const mine = async (c) => (await c.get('/api/user/user-forex-exchanges')).body.data;
+
+  before(async () => {
+    t = await startApp({ google: false });
+    root = await client('admin@example.com');
+    m = mockExness();
+    ex = t.app.exness;
+    ex.client = createExnessClient({ env: { EXNESS_PARTNER_API_KEY: API_KEY, EXNESS_PARTNER_API_SECRET: KP.hex, EXNESS_PARTNER_API_BASE: BASE }, fetchImpl: m.fetch, now: t.app.now, sleep: async () => {} });
+    exId = t.app.db.prepare("SELECT id FROM exchanges WHERE slug = 'exness'").get().id;
+    wallet = (id) => t.app.db.prepare("SELECT COALESCE(SUM(amount_cents), 0) AS c FROM transactions WHERE user_id = ? AND type = 'cashback'").get(id).c / 100;
+    const add = (email, uid, account, code) => { m.affiliation[email] = { accounts: [account], client_uid: uid }; m.accounts.push({ client_account: account, client_uid: uid, partner_code: code }); };
+    add('web@ex.com', 'uid00001', '10000001', 'bc1000');        // ours, not auto-rebated by Exness
+    add('auto@ex.com', 'uid00002', '10000002', 'bc1000');       // ours, Exness pays it itself
+    add('other@ex.com', 'uid00003', '10000003', 'vibackcom');   // another link code
+    m.rebateClients.push({ client_account: '10000001', client_uid: 'uid00001', rebate_size: { min: 0, max: 0 }, processed_rebate_usd: '0' },
+      { client_account: '10000002', client_uid: 'uid00002', rebate_size: { min: 100, max: 100 }, processed_rebate_usd: '12.50' });
+  });
+  after(async () => { await t.close(); });
+
+  let web, auto, other, webId, autoId;
+  test('customers link by e-mail; the owner can approve only clients on bc1000 / doitacsan', async () => {
+    web = await client('web@x.com'); auto = await client('auto@x.com'); other = await client('other@x.com');
+    const a = (await ask(web, 'web@ex.com')).body.data.id; await prove(web, a, 'web@ex.com');
+    const b = (await ask(auto, 'auto@ex.com')).body.data.id; await prove(auto, b, 'auto@ex.com');
+    const c = (await ask(other, 'other@ex.com')).body.data.id; await prove(other, c, 'other@ex.com');
+    await ex.refreshBrokerRebates();
+    assert.equal((await mine(web))[0].broker_check, 'found');
+    assert.deepEqual([(await mine(auto))[0].broker_check, (await mine(auto))[0].broker_paid_usd], ['broker_pays', 12.5]);
+    assert.equal((await mine(other))[0].broker_check, 'other_code');
+    const no = await approve(c);
+    assert.equal(no.status, 409); assert.match(no.text, /exness_other_code/);
+    assert.match((await approve(a, { account_number: '99999999' })).text, /exness_account_mismatch/);
+    assert.equal((await approve(a)).status, 200);
+    assert.equal((await approve(b)).status, 200);
+    webId = row(a).user_id; autoId = row(b).user_id;
+  });
+
+  test('live sync pays only what is ours and not already paid by Exness; a manual import cannot pay it either', async () => {
+    m.rewards.push(rw('2026-11-30', '10000001', '4.00', { client_uid: 'uid00001' }), rw('2026-11-30', '10000002', '9.00', { client_uid: 'uid00002' }),
+      rw('2026-11-30', '10000001', '5.00', { client_uid: 'uid00001', link_code: 'vibackcom', client_account: '10000009' }));
+    await root.req('PUT', '/api/admin/integrations/exness/settings', { json: { dry_run: false } });
+    const r = (await root.post('/api/admin/integrations/exness/sync', { from: '2026-11-30', to: '2026-11-30' })).body.data;
+    const by = Object.fromEntries(r.rows.map((x) => [x.account, x.status]));
+    assert.deepEqual(by, { 10000001: 'credited', 10000002: 'broker_paid', 10000009: 'other_code' });
+    assert.deepEqual([wallet(webId), wallet(autoId)], [4, 0]);
+    const exchange = t.app.db.prepare('SELECT * FROM exchanges WHERE id = ?').get(exId);
+    const preview = t.app.affiliate.evaluate(exchange, [{ row: 1, uid: '10000002', fee_profit_cents: 900, trading_volume: 0, lots: 1, acc_fee_cents: 0 }], { from: '2026-12-01', to: '2026-12-01' });
+    assert.equal(preview.rows[0].status, 'paid_by_broker');
+    // run again: nothing is paid twice
+    await root.post('/api/admin/integrations/exness/sync', { from: '2026-11-30', to: '2026-11-30' });
+    assert.equal(wallet(webId), 4);
+  });
+
+  test('when the auto-rebate list cannot be read, nothing is credited', async () => {
+    m.rewards.push(rw('2026-12-01', '10000001', '3.00', { client_uid: 'uid00001' }));
+    const real = ex.client.autorebates;
+    ex.client.autorebates = async () => { throw new Error('down'); };
+    const r = await root.post('/api/admin/integrations/exness/sync', { from: '2026-12-01', to: '2026-12-01' });
+    assert.notEqual(r.status, 200);
+    assert.equal(wallet(webId), 4);
+    ex.client.autorebates = real;
+  });
+
+  test('nobody can claim somebody else\'s commission, or lock them out with an unproven request', async () => {
+    const thief = await client('thief@x.com'), victim = await client('victim@x.com');
+    m.affiliation['victim@ex.com'] = { accounts: ['10000077'], client_uid: 'uid00077' };
+    m.accounts.push({ client_account: '10000077', client_uid: 'uid00077', partner_code: 'bc1000' });
+    // a made-up account number next to the victim's e-mail: the number is ignored, the code goes to the victim's inbox
+    const made = await ask(thief, 'victim@ex.com', { mt5_account: '123123123' });
+    assert.equal(made.status, 201);
+    assert.equal(row(made.body.data.id).uid, 'victim@ex.com');
+    assert.equal(row(made.body.data.id).account_number, null);
+    await new Promise((r) => setTimeout(r, 40));
+    assert.equal(ex.matchLink(exId, { account: '10000077', client_uid: 'uid00077' }).link, null);
+    assert.equal((await mine(thief))[0].broker_check, undefined, 'nothing is told before the e-mail is proven');
+    assert.equal((await thief.req('PUT', `/api/user/user-forex-exchanges/${made.body.data.id}`, { json: { connection_data: { mt5_account: '10000077' } } })).status, 409);
+    // the real owner of that inbox can still link it: the unproven request steps aside
+    const real = await ask(victim, 'victim@ex.com');
+    assert.equal(real.status, 201, real.text);
+    assert.equal(row(made.body.data.id).status, 'inactive');
+    await prove(victim, real.body.data.id, 'victim@ex.com');
+    // and once proven, nobody else can take it
+    assert.equal((await ask(thief, 'victim@ex.com')).status, 409);
+  });
+
+  test('approving moves the cursor back so the waiting days are paid', () => {
+    ex.saveState({ cursor: '2026-12-10' });
+    ex.requeueFrom(Date.UTC(2026, 11, 3, 5));
+    assert.equal(ex.state().cursor, '2026-12-02');
+    ex.requeueFrom(Date.UTC(2026, 11, 20));
+    assert.equal(ex.state().cursor, '2026-12-02');
   });
 });

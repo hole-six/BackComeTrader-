@@ -140,6 +140,7 @@ export class Affiliate {
       let calc = { cashback_cents: 0, exchange_rebate_cents: 0, fee_cents: 0, capped: false };
       if (r.error) status = 'invalid';
       else if (r.fee_profit_cents <= 0) status = 'zero';
+      else if (exchange.slug === 'exness' && this.app.exness?.brokerPays(r.uid)) status = 'paid_by_broker';   // Exness's own auto-rebate
       else if (!link) status = 'no_user';
       else if (dup) status = 'duplicate_period';
       if (!r.error && r.fee_profit_cents > 0) calc = computeRebate(exchange, forex ? null : link, { feeProfitCents: r.fee_profit_cents, accFeeCents: r.acc_fee_cents, lots: r.lots });

@@ -391,8 +391,8 @@ export function registerAdminFinanceRoutes(route, app) {
     if (u && b.status !== 'inactive') {
       notifier.user(u, b.status === 'approved' ? 'exchange_approved' : 'exchange_rejected',
         `${r.ex_name} UID ${r.uid}${b.status === 'rejected' ? ': ' + reason : ''}`, {
-          link: '/app/accounts', exchangeId: r.exchange_id, force: true,
-          mail: { template: 'uid-link-status', data: { exchange: r.ex_name, uid: r.uid, status: b.status, reason: b.status === 'rejected' ? reason : null, url: origin + '/app/accounts' } },
+          link: '/app/rebates/connect', exchangeId: r.exchange_id, force: true,
+          mail: { template: 'uid-link-status', data: { exchange: r.ex_name, uid: r.uid, status: b.status, reason: b.status === 'rejected' ? reason : null, url: origin + '/app/rebates/connect' } },
         });
     }
     ok(ctx.res, userExchangeShape(P(`${UE_JOIN} WHERE ue.id = ?`).get(id), { admin: true }), 'updated');
@@ -469,17 +469,22 @@ export function registerAdminFinanceRoutes(route, app) {
     if (acct && P(`SELECT 1 FROM user_forex_exchanges WHERE exchange_id = ? AND id <> ? AND status IN ('pending','approved') AND (uid = ? OR account_number = ?)`).get(r.exchange_id, id, acct, acct)) {
       throw new HttpError(409, 'fx_account_taken', { errors: { account_number: ['taken'] } });
     }
+    if (b.status === 'approved' && r.ex_slug === 'exness' && app.exness?.configured) {
+      const problem = await app.exness.approvalProblem(id, acct);
+      if (problem) throw new HttpError(409, problem);
+    }
     if (acct) {
       const cd = { ...(json(r.connection_data, {}) || {}), account: acct };
       P('UPDATE user_forex_exchanges SET account_number = ?, connection_data = ? WHERE id = ?').run(acct, JSON.stringify(cd), id);
     }
     P('UPDATE user_forex_exchanges SET status = ?, reject_reason = ?, decided_by = ?, decided_at = ?, updated_at = ? WHERE id = ?').run(b.status, b.status === 'rejected' ? reason : null, me.id, app.now(), app.now(), id);
+    if (b.status === 'approved' && r.ex_slug === 'exness') app.exness?.requeueFrom(r.created_at);
     log(ctx, me, `forex.${b.status}`, 'user_forex_exchange', id, { uid: r.uid, reason: reason || null, ...(acct ? { account_number: acct } : {}) });
     const u = users.byId(r.user_id);
     if (u && b.status !== 'inactive') {
       notifier.user(u, b.status === 'approved' ? 'forex_approved' : 'forex_rejected', `${r.ex_name} ${r.uid}${b.status === 'rejected' ? ': ' + reason : ''}`, {
-        link: '/app/accounts', exchangeId: r.exchange_id, force: true,
-        mail: { template: 'uid-link-status', data: { exchange: r.ex_name, uid: r.uid, status: b.status, reason: b.status === 'rejected' ? reason : null, url: origin + '/app/accounts' } },
+        link: '/app/rebates/connect', exchangeId: r.exchange_id, force: true,
+        mail: { template: 'uid-link-status', data: { exchange: r.ex_name, uid: r.uid, status: b.status, reason: b.status === 'rejected' ? reason : null, url: origin + '/app/rebates/connect' } },
       });
     }
     ok(ctx.res, forexShape(P(`${FX_JOIN} WHERE f.id = ?`).get(id), { admin: true }), 'updated');

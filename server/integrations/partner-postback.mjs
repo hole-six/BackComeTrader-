@@ -232,8 +232,8 @@ export class PartnerPostbacks {
     this.app.notifier.user(user, approve ? 'forex_approved' : 'forex_detected', en
       ? `We recognised your ${exchange.name} account ${p.account} (registered through BackComTrader)${approve ? ' and connected it: rebates are credited automatically.' : '. It is waiting for a quick check by our team.'}`
       : `Đã nhận diện tài khoản ${exchange.name} ${p.account} đăng ký qua BackComTrader${approve ? ' và đã kết nối: hoàn phí sẽ tự cộng vào ví.' : '. Tài khoản đang chờ duyệt nhanh.'}`, {
-      link: '/app/accounts', exchangeId: exchange.id, force: true,
-      mail: { template: 'uid-link-status', data: { exchange: exchange.name, uid: p.account, status: approve ? 'approved' : 'pending', reason: null, url: this.app.config.appOrigin + '/app/accounts' } },
+      link: '/app/rebates/connect', exchangeId: exchange.id, force: true,
+      mail: { template: 'uid-link-status', data: { exchange: exchange.name, uid: p.account, status: approve ? 'approved' : 'pending', reason: null, url: this.app.config.appOrigin + '/app/rebates/connect' } },
     });
     this.app.notifier.admin(`${exchange.name} postback nhận diện khách ${user.email} (${by === 'subid' ? 'sub-ID' : 'e-mail đã xác minh'}, TK ${p.account}): liên kết #${linkId} ${approve ? 'đã tự duyệt' : 'chờ duyệt (Đã xác minh)'}.`);
     return { status: approve ? 'linked_approved' : 'linked_pending', user_id: user.id, link_id: linkId, matched_by: by };
