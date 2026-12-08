@@ -29,6 +29,7 @@ import { ibReportingGuides } from './ib-reporting-guides.mjs';
 import { mt5StarterGuides } from './mt5-starter-guides.mjs';
 import { vantageAccountSetupGuides } from './vantage-account-setup-guides.mjs';
 import { vantagePaymentRecordsGuides } from './vantage-payment-records-guides.mjs';
+import { vantageExecutionCostGuides } from './vantage-execution-cost-guides.mjs';
 
 const bi = (vi, en) => ({ vi, en });
 const source = (id, url, label, entity) => ({ id, url, label, entity });
@@ -94,6 +95,7 @@ export const reconciliationGuides = {
   ...mt5StarterGuides,
   ...vantageAccountSetupGuides,
   ...vantagePaymentRecordsGuides,
+  ...vantageExecutionCostGuides,
   'fxpayback-rebate-reconciliation': {
     title: bi('Đối soát khoản hoàn phí FXPayback', 'Reconciling FXPayback rebates'),
     lead: bi('Tra các mốc tính, hiển thị, rút và khiếu nại theo điều khoản FXPayback. BackComTrader biên soạn hướng dẫn và nhận hoa hồng từ các sàn đối tác của mình.',

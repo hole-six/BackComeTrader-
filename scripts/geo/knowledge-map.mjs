@@ -29,7 +29,7 @@ export const sections = [
       'exness-existing-account-checks', 'broker-residence-verification', 'vantage-existing-account-controls',
       'exness-platform-account-controls', 'exness-metatrader-login-checks', 'mt5-journal-troubleshooting',
       'vantage-demo-expiry-and-archived-accounts', 'vantage-trading-password-and-investor-access',
-      'vantage-account-leverage-and-margin-checks'] },
+      'vantage-account-leverage-and-margin-checks', 'vantage-rejected-order-diagnostics'] },
   { id: 'costs', name: bi('Chi phí sau hoàn', 'Net trading costs'), summary: bi(
     'Quy đổi spread và commission về cùng đơn vị trước khi trừ khoản hoàn đã nhận.',
     'Normalize spread and commission before subtracting the rebate actually credited.'),
@@ -41,7 +41,8 @@ export const sections = [
       'exness-index-contract-cases', 'exness-hmr-break-reference', 'vantage-volume-controls', 'vantage-fxrebateclub-net-cost-cases',
       'net-cost-calculator', 'exness-spread-and-pip-checks', 'exness-order-execution-slippage',
       'exness-stop-level-order-checks', 'exness-forex-contract-lot-checks', 'exness-crypto-contract-cost-checks',
-      'exness-metal-energy-contract-examples', 'exness-dynamic-margin-rollout-checks', 'exness-stock-cfd-margin-checks'] },
+      'exness-metal-energy-contract-examples', 'exness-dynamic-margin-rollout-checks', 'exness-stock-cfd-margin-checks',
+      'vantage-margin-formula-by-instrument', 'vantage-ecn-commission-by-product', 'vantage-stop-out-and-locked-positions'] },
   { id: 'payments', name: bi('Đối soát', 'Payout checks'), summary: bi(
     'Tìm đúng lệnh, kỳ xử lý và nơi ghi có khi số tiền thực nhận khác dự kiến.',
     'Find the right trade, processing cycle and destination when the credited amount differs.'),
