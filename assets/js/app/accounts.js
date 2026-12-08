@@ -38,7 +38,8 @@ export const binanceUid = (s) => /^\d+$/.test(s);
 const VN_ONLY = /vietnam|zalo|0358|\+84|\bVND\b|Backcom (?:Exness|XM|Vantage|HFM)\b|[àáảãạăắằẳẵặâấầẩẫậđèẻẽẹêếềểễệìíỉĩịòóỏõọôốồổỗộơớờởỡợùúủũụưứừửữựỳýỷỹỵ]/i;
 const C = (k, v) => t(k, v, 'dashboard/exchanges/connect');
 const norm = (e) => String(e || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-const totalRate = (e) => Number(e.auto_rate || 0) + Number(e.manual_rate || 0);
+// CFD brokers: the two rates are the same share paid two ways (auto or manual), not two parts to add up
+const totalRate = (e) => (e.broker_type === 'forex' ? Math.max(Number(e.auto_rate || 0), Number(e.manual_rate || 0)) : Number(e.auto_rate || 0) + Number(e.manual_rate || 0));
 // Per-venue guides exist only for supported venues (src/config/brokers.mjs, docs.mjs writes /docs/guides.json); other
 // venues link to the general "Connecting" article instead of a guide page that is not built.
 let GUIDES = null;
