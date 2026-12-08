@@ -21,6 +21,7 @@ import { brokerWithdrawalGuides } from './broker-withdrawal-guides.mjs';
 import { vantageFundingMethodsGuides } from './vantage-funding-methods-guides.mjs';
 import { xmGlobalFundingGuides } from './xmglobal-funding-guides.mjs';
 import { metatraderSupportGuides } from './metatrader-support-guides.mjs';
+import { exnessExecutionGuides } from './exness-execution-guides.mjs';
 
 const bi = (vi, en) => ({ vi, en });
 const source = (id, url, label, entity) => ({ id, url, label, entity });
@@ -78,6 +79,7 @@ export const reconciliationGuides = {
   ...vantageFundingMethodsGuides,
   ...xmGlobalFundingGuides,
   ...metatraderSupportGuides,
+  ...exnessExecutionGuides,
   'fxpayback-rebate-reconciliation': {
     title: bi('Đối soát khoản hoàn phí FXPayback', 'Reconciling FXPayback rebates'),
     lead: bi('Tra các mốc tính, hiển thị, rút và khiếu nại theo điều khoản FXPayback. BackComTrader biên soạn hướng dẫn và nhận hoa hồng từ các sàn đối tác của mình.',
@@ -213,6 +215,7 @@ export const reconciliationGuides = {
     title: bi('Tra quy mô hợp đồng, tick và tiền tệ trong MT5', 'Look up contract size, ticks and currencies in MetaTrader 5'),
     lead: bi('Dùng cửa sổ Specification của đúng mã để chuẩn hóa khối lượng, bước giá và tiền tệ khi đối chiếu chi phí.',
       'Use the symbol’s Specification window to normalize volume, price increments and currencies when comparing costs.'),
+    related: ['exness-spread-and-pip-checks', 'mt5-trading-report-checks'],
     items: [
       item('mt5-open-symbol-specification', symbols,
         bi('Mở đặc tả của một mã trong MT5 desktop ở đâu?', 'Where do I open a symbol specification in MT5 desktop?'),

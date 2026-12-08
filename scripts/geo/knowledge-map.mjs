@@ -36,7 +36,8 @@ export const sections = [
       'exness-overnight-admin-stocks', 'exness-commission-by-commodity', 'exness-overnight-cost-cases',
       'vantage-overnight-reference', 'exness-index-volume-and-contracts', 'exness-index-commission-reference',
       'exness-index-contract-cases', 'exness-hmr-break-reference', 'vantage-volume-controls', 'vantage-fxrebateclub-net-cost-cases',
-      'net-cost-calculator'] },
+      'net-cost-calculator', 'exness-spread-and-pip-checks', 'exness-order-execution-slippage',
+      'exness-stop-level-order-checks'] },
   { id: 'payments', name: bi('Đối soát', 'Payout checks'), summary: bi(
     'Tìm đúng lệnh, kỳ xử lý và nơi ghi có khi số tiền thực nhận khác dự kiến.',
     'Find the right trade, processing cycle and destination when the credited amount differs.'),
