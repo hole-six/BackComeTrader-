@@ -54,7 +54,8 @@ export const sections = [
       'xmglobal-missing-funds-claims', 'exness-prepaid-and-saved-payments', 'exness-payment-verification-checks',
       'vantage-crypto-deposit-network-checks', 'vantage-funding-balance-allocation', 'vantage-funding-convert-checks',
       'vantage-funding-withdrawal-checks', 'exness-ib-report-reconciliation', 'exness-ib-commission-crediting',
-      'vantage-ib-rebate-report-and-withdrawal'] },
+      'vantage-ib-rebate-report-and-withdrawal', 'vantage-funding-and-position-history',
+      'vantage-statement-email-and-export', 'vantage-missing-deposit-trace'] },
   { id: 'reference', name: bi('Dữ liệu & nguồn', 'Data & sources'), summary: bi(
     'Tra hồ sơ sàn, nguồn công bố, phương pháp kiểm tra và tài liệu dạng văn bản.',
     'Look up broker profiles, published sources, the comparison method and plain-text references.'),
