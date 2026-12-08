@@ -29,7 +29,8 @@ export const sections = [
       'exness-existing-account-checks', 'broker-residence-verification', 'vantage-existing-account-controls',
       'exness-platform-account-controls', 'exness-metatrader-login-checks', 'mt5-journal-troubleshooting',
       'vantage-demo-expiry-and-archived-accounts', 'vantage-trading-password-and-investor-access',
-      'vantage-account-leverage-and-margin-checks', 'vantage-rejected-order-diagnostics'] },
+      'vantage-account-leverage-and-margin-checks', 'vantage-rejected-order-diagnostics',
+      'exness-verification-status-and-next-steps', 'exness-document-upload-and-rejection'] },
   { id: 'costs', name: bi('Chi phí sau hoàn', 'Net trading costs'), summary: bi(
     'Quy đổi spread và commission về cùng đơn vị trước khi trừ khoản hoàn đã nhận.',
     'Normalize spread and commission before subtracting the rebate actually credited.'),
@@ -57,14 +58,15 @@ export const sections = [
       'vantage-crypto-deposit-network-checks', 'vantage-funding-balance-allocation', 'vantage-funding-convert-checks',
       'vantage-funding-withdrawal-checks', 'exness-ib-report-reconciliation', 'exness-ib-commission-crediting',
       'vantage-ib-rebate-report-and-withdrawal', 'vantage-funding-and-position-history',
-      'vantage-statement-email-and-export', 'vantage-missing-deposit-trace'] },
+      'vantage-statement-email-and-export', 'vantage-missing-deposit-trace', 'exness-support-ticket-tracking'] },
   { id: 'reference', name: bi('Dữ liệu & nguồn', 'Data & sources'), summary: bi(
     'Tra hồ sơ sàn, nguồn công bố, phương pháp kiểm tra và tài liệu dạng văn bản.',
     'Look up broker profiles, published sources, the comparison method and plain-text references.'),
     guides: ['methodology', 'mt5-contract-specifications',
       'exness-published-rate-reference', 'xm-published-rate-reference', 'vantage-published-rate-reference',
       'exness-ib-reward-qualification', 'backcomhub-exness-quoted-rebates', 'mt5-account-glossary',
-      'rebate-evidence-worked-cases', 'mt5-trading-report-checks', 'vantage-chart-server-time-and-sessions'] },
+      'rebate-evidence-worked-cases', 'mt5-trading-report-checks', 'vantage-chart-server-time-and-sessions',
+      'exness-platform-log-collection'] },
 ];
 
 export const featured = ['rebate-basics', 'forex-rebate-providers', 'change-ib-existing-account',
