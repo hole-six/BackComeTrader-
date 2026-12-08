@@ -204,6 +204,8 @@ function fillUser(u) {
   const name = (u && (u.name || u.email)) || 'User';
   $$('[data-u-name]').forEach((e) => { e.textContent = name; e.title = name; });
   $$('[data-u-email]').forEach((e) => { e.textContent = (u && u.email) || ''; e.title = (u && u.email) || ''; });
+  const legacyAdmin = u?.role === 'user' && u.email?.toLowerCase() === 'administrator@local.invalid';
+  $$('[data-legacy-admin-note]').forEach((e) => { e.hidden = !legacyAdmin; });
   $$('[data-u-avatar]').forEach((e) => {
     if (u && u.avatar) e.innerHTML = `<img src="${escH(fmt.assetUrl(u.avatar))}" alt="${escH(name)}">`;
     else e.innerHTML = `<span data-u-initial>${escH(fmt.initial(u))}</span>`;

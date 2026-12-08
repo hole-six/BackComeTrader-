@@ -28,7 +28,7 @@ export function safeCallback(cb) {
   if (/^\/dashboard/.test(v)) return appHref(v.replace(/^\/dashboard/, '') || '/dashboard'); // source-style paths
   return appHref('/dashboard');
 }
-/** The local admin signs in with this username instead of an e-mail (login only; see server/lib/roles.mjs). */
+/** The legacy local account signs in with this username (see server/lib/roles.mjs). */
 export const LOCAL_ADMIN_USERNAME = 'administrator';
 /** Login form errors (zod schema of pages_login): e-mail (or the local admin username) required + FH regex, password required. */
 export function loginErrors(email, password) {
@@ -143,9 +143,7 @@ function initGoogle({ remember, referral } = {}) {
 
 /** Where to go after sign-in: an explicit callbackUrl wins; otherwise admins land on the admin panel, users on the dashboard. */
 async function nextUrl(user, cbOverride) {
-  // owner rule: the admin accounts (administrator, backcomtrader.vn@gmail.com, any admin) ALWAYS land on the admin panel,
-  // from every login form, whatever callbackUrl says. Exceptions: an /admin deep link and a chart callback (the chart
-  // requires sign-in, so its login round-trip must come back to it for admins too).
+  // Admins land on the admin panel from every login form. Preserve admin deep links and chart return URLs.
   let u = user && (user.role || (user.user && user.user.role)) ? user : null;
   if (!u) u = await auth.me(true).catch(() => null);
   const role = u && (u.role || (u.user && u.user.role));

@@ -292,6 +292,7 @@ html[data-theme=light] .ap-flag { box-shadow: 0 0 0 1px rgb(18 17 16 / .12); }
 .ap-menu-uid:empty { display: none; }
 .ap-menu-body { padding: .375rem; display: grid; gap: 1px; }
 .ap-menu-body.is-foot { border-top: 1px solid var(--ap-line); }
+.ap-menu-note { margin: .625rem .75rem 0; padding: .625rem .75rem; border: 1px solid var(--ap-line); border-radius: 10px; color: var(--ap-text); font-size: .8125rem; line-height: 1.45; }
 .ap-theme { position: relative; display: flex; align-items: center; justify-content: center; gap: .5rem; min-width: 2.5rem; border-radius: 10px; padding: .5rem .625rem; font-size: .875rem; color: var(--ap-g300); transition: color .15s, background .15s; }
 .ap-theme:hover { color: var(--ap-text); background: var(--ap-w5); }
 .ap-header-in > .ap-theme { border-radius: 0; padding: 0 .25rem; background: var(--ap-isle); }

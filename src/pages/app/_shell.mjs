@@ -275,6 +275,7 @@ const V2 = {
     'app:nav_rebates': 'Broker Rebates', 'app:nav_tasks': 'Daily Tasks', 'app:nav_shop': 'Rewards Shop', 'app:nav_connect': 'Connect a broker',
     'app:side_title': 'Your brokers', 'app:side_text': 'Rebates on Exness, XM and Vantage, tracked in one place.', 'app:side_cta': 'Connect a broker',
     'app:menu_profile': 'Profile', 'app:menu_security': 'Security', 'app:menu_support': 'Support', 'app:menu_wallets': 'Withdrawal wallets',
+    'app:menu_legacy_admin': 'This legacy account opens the customer app. To open the admin panel, sign out and sign in with the configured admin email.',
     'app:menu_home': 'Home', 'app:menu_chart': 'Chart', 'app:menu_admin': 'Admin panel',
     'app:bn_home': 'Home', 'app:bn_rebates': 'Rebates', 'app:bn_connect': 'Connect', 'app:bn_history': 'History', 'app:bn_rewards': 'Rewards',
     'app:hero_proof': 'Rebates on Exness · XM · Vantage', 'dashboard/tools:categories.sentiment': 'Sentiment', 'dashboard/support:create.subject_ph': 'e.g. My Exness rebate for last week is missing', 'dashboard/settings:nav.wallets_desc': 'Whitelisted USDT wallets', 'dashboard/transactions:wd.subtitle': 'Send your rebates in USDT to a whitelisted wallet you own', 'dashboard/transactions:v2.search': 'Search ID, broker, account, amount', 'dashboard/exchanges/connect:v2.search': 'Search brokers…', 'app:hero_partners': 'Supported brokers',
@@ -325,6 +326,7 @@ const V2 = {
     'app:nav_rebates': 'Hoàn Phí Sàn', 'app:nav_tasks': 'Nhiệm Vụ', 'app:nav_shop': 'Đổi Thưởng', 'app:nav_connect': 'Kết nối sàn',
     'app:side_title': 'Sàn của bạn', 'app:side_text': 'Hoàn phí Exness, XM và Vantage, theo dõi tại một nơi.', 'app:side_cta': 'Kết nối sàn',
     'app:menu_profile': 'Hồ sơ', 'app:menu_security': 'Bảo mật', 'app:menu_support': 'Hỗ trợ', 'app:menu_wallets': 'Ví rút tiền',
+    'app:menu_legacy_admin': 'Đây là tài khoản cũ dùng để vào app khách hàng. Để vào trang quản trị, hãy đăng xuất và đăng nhập bằng email quản trị đã cấu hình.',
     'app:menu_home': 'Trang chủ', 'app:menu_chart': 'Biểu đồ', 'app:menu_admin': 'Trang quản trị',
     'app:bn_home': 'Trang chủ', 'app:bn_rebates': 'Hoàn phí', 'app:bn_connect': 'Kết nối', 'app:bn_history': 'Lịch sử', 'app:bn_rewards': 'Thưởng',
     'app:hero_proof': 'Hoàn phí Exness · XM · Vantage', 'dashboard/tools:categories.sentiment': 'Tâm lý thị trường', 'dashboard/support:create.subject_ph': 'Ví dụ: Thiếu hoàn phí Exness tuần trước', 'dashboard/settings:nav.wallets_desc': 'Ví USDT đã whitelist', 'dashboard/transactions:wd.subtitle': 'Chuyển hoàn phí bằng USDT về ví whitelist của chính bạn', 'dashboard/transactions:v2.search': 'Tìm mã, sàn, tài khoản, số tiền', 'dashboard/exchanges/connect:v2.search': 'Tìm sàn…', 'app:hero_partners': 'Sàn được hỗ trợ',
@@ -784,6 +786,7 @@ ${langMenu(lang, 'ap-dd-lang', t)}${themeBtn(t)}
 <div class="ap-notif-foot"><a href="${appUrl(lang, '/notifications')}" class="ap-notif-view">${esc(t('dashboard/navigation:notifications.view_all'))}${icon('arrowRight')}</a></div></div></div>
 <div class="ap-dd ap-dd-user" data-dd><button type="button" class="lg-item ap-userbtn" aria-haspopup="menu" aria-expanded="false" data-dd-btn>${avatar('is-36')}<span class="ap-user-txt"><span class="ap-user-name" data-u-name>&nbsp;</span><span class="ap-user-mail" data-u-email>&nbsp;</span></span>${icon('chevronDown', 'ap-user-chev')}</button>
 <div class="lg-glass-menu ap-menu ap-menu-user" role="menu" hidden><div class="ap-menu-head">${avatar('is-44')}<div class="ap-menu-who"><p class="ap-user-name" data-u-name>&nbsp;</p><p class="ap-user-mail" data-u-email>&nbsp;</p><p class="ap-menu-meta"><span class="ap-menu-tier" data-u-tierchip hidden></span><span class="ap-menu-uid" data-u-uid></span></p></div></div>
+<p class="ap-menu-note" data-legacy-admin-note hidden>${esc(t('app:menu_legacy_admin'))}</p>
 <div class="ap-menu-body">${mi('/settings/profile', 'user', t('app:menu_profile'))}${mi('/settings/security', 'shield', t('app:menu_security'))}${mi('/settings/wallets', 'wallet', t('app:menu_wallets'))}${mi('/support', 'support', t('app:menu_support'))}</div>
 <div class="ap-menu-body is-foot">${si('admin')}${si('home')}${si('chart')}</div>
 <div class="ap-menu-body is-foot">${mi('/settings', 'settings', t('dashboard/navigation:menu.settings'))}${mi('/logout', 'logout', t('dashboard/navigation:menu.sign_out'), ' data-signout').replace('class="ap-menu-item"', 'class="ap-menu-item is-danger"')}</div></div></div>
