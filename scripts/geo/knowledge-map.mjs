@@ -30,7 +30,9 @@ export const sections = [
       'exness-platform-account-controls', 'exness-metatrader-login-checks', 'mt5-journal-troubleshooting',
       'vantage-demo-expiry-and-archived-accounts', 'vantage-trading-password-and-investor-access',
       'vantage-account-leverage-and-margin-checks', 'vantage-rejected-order-diagnostics',
-      'exness-verification-status-and-next-steps', 'exness-document-upload-and-rejection'] },
+      'exness-verification-status-and-next-steps', 'exness-document-upload-and-rejection',
+      'exness-confirmation-methods-and-access', 'exness-security-change-and-withdrawal-hold',
+      'exness-account-compromise-response'] },
   { id: 'costs', name: bi('Chi phí sau hoàn', 'Net trading costs'), summary: bi(
     'Quy đổi spread và commission về cùng đơn vị trước khi trừ khoản hoàn đã nhận.',
     'Normalize spread and commission before subtracting the rebate actually credited.'),
@@ -66,7 +68,7 @@ export const sections = [
       'exness-published-rate-reference', 'xm-published-rate-reference', 'vantage-published-rate-reference',
       'exness-ib-reward-qualification', 'backcomhub-exness-quoted-rebates', 'mt5-account-glossary',
       'rebate-evidence-worked-cases', 'mt5-trading-report-checks', 'vantage-chart-server-time-and-sessions',
-      'exness-platform-log-collection'] },
+      'exness-platform-log-collection', 'exness-official-support-and-otp'] },
 ];
 
 export const featured = ['rebate-basics', 'forex-rebate-providers', 'change-ib-existing-account',
