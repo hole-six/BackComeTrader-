@@ -4,6 +4,8 @@
 //                                                  spot: {src: 'swissquote', syms}} — which feed the chart should pick (60 s cache)
 //   GET /api/market/bars?sym=VN:HPG&tf=5m&limit=1000[&to=<unix s>]   -> {sym, tf, bars:[{t,o,h,l,c,v}], note?, src?}
 //       tf: 1m 5m 15m 30m 1h 1d, plus 4h 1w for OANDA-served symbols (lib/market/oanda.mjs)
+//   GET /api/market/candles?src=hl|bn&ref=xyz:GOLD&tf=5m&limit=1000 -> {at, bars:[[t,o,h,l,c,v]]} cached Hyperliquid /
+//       Binance candles for a chart's first page (lib/market/candles.mjs)
 //   GET /api/market/quotes?syms=VN:HPG,US:AAPL    -> {<id>: {last, prev, chgPct, t}}
 //   GET /api/market/stream?syms=VN:HPG,FX:EURUSD  -> text/event-stream; each message is a JSON array of ticks
 //       {s, p, t, pc} (lib/market/stream.mjs: server polls only watched symbols, 1-3 s, while their market is open).
@@ -14,6 +16,7 @@ import { ok, fail, sendJson } from '../lib/http.mjs';
 import { Market, SYM_RE, TFS, UpstreamError } from '../lib/market/index.mjs';
 import { MarketStream } from '../lib/market/stream.mjs';
 import { Oanda } from '../lib/market/oanda.mjs';
+import { CandleCache } from '../lib/market/candles.mjs';
 
 const PER_MIN = 240;
 const STREAM_MAX_SYMS = 60;
@@ -74,6 +77,19 @@ export function registerMarketRoutes(route, app) {
       const data = await market.bars(sym, tf, { limit, to });
       const hist = to && to < app.now() / 1000 - TFS[tf];
       sendJson(ctx.res, 200, { success: true, message: null, data }, { 'Cache-Control': hist ? 'public, max-age=3600' : 'public, max-age=10' });
+    } catch (e) { upstreamFail(ctx, e); }
+  });
+
+  const candles = app.candles || (app.candles = new CandleCache({ fetchImpl: app.fetchImpl, now: app.now, log: app.log }));
+  candles.start();
+  route('GET', '/api/market/candles', async (ctx) => {
+    if (limited(ctx)) return;
+    const q = ctx.url.searchParams;
+    const src = String(q.get('src') || ''), ref = String(q.get('ref') || ''), tf = String(q.get('tf') || '');
+    const limit = Number(q.get('limit') || 1000);
+    if (!candles.valid(src, ref, tf) || !Number.isInteger(limit) || limit < 1 || limit > 1500) return fail(ctx.res, 400, 'bad_request');
+    try {
+      sendJson(ctx.res, 200, { success: true, message: null, data: await candles.get(src, ref, tf, limit) }, { 'Cache-Control': 'public, max-age=2' });
     } catch (e) { upstreamFail(ctx, e); }
   });
 

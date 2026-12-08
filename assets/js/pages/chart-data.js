@@ -349,6 +349,8 @@
     label: 'Binance',
     intervals: Object.fromEntries(TF.map((t) => [t.id, t.id])),
     async history(ref, iv, { endSec, limit }) {
+      const quick = await cachedCandles('bn', ref, iv, { endSec, limit: limit || 1000 });
+      if (quick) return quick;
       // Binance serves at most 1000 klines per request: page backwards for deeper loads (up to 5000)
       let want = Math.min(5000, limit || 1000), end = endSec ? endSec * 1000 - 1 : 0, out = [];
       while (want > 0) {
@@ -396,6 +398,19 @@
     },
   };
 
+  // ---------- first page from our own candle cache (/api/market/candles), else straight from the provider ----------
+  let relayOffUntil = 0;
+  async function cachedCandles(src, ref, tf, { endSec, limit }) {
+    if (endSec || !(limit >= 200 && limit <= 1500) || Date.now() < relayOffUntil) return null;
+    const ac = new AbortController(); const timer = setTimeout(() => ac.abort(), 1500);
+    try {
+      const r = await fetch(`/api/market/candles?src=${src}&ref=${encodeURIComponent(ref)}&tf=${tf}&limit=${limit}`, { signal: ac.signal });
+      if (!r.ok) { if (r.status >= 500 || r.status === 429) relayOffUntil = Date.now() + 60000; return null; }
+      const d = (await r.json()).data;
+      return d && d.bars && d.bars.length ? d.bars.map((b) => ({ time: b[0], open: b[1], high: b[2], low: b[3], close: b[4], volume: b[5] })) : null;
+    } catch (e) { relayOffUntil = Date.now() + 60000; return null; } finally { clearTimeout(timer); }
+  }
+
   // ---------- provider: Hyperliquid (main dex perps "BTC", HIP-3 xyz dex "xyz:GOLD") ----------
   const HL = 'https://api.hyperliquid.xyz/info';
   const hlPost = (body) => getJSON(HL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
@@ -429,6 +444,8 @@
     label: 'Hyperliquid',
     intervals: Object.assign(Object.fromEntries(TF.map((t) => [t.id, t.id])), { '6h': { base: '2h' } }),
     async history(ref, iv, { endSec, limit, tfSec }) {
+      const quick = await cachedCandles('hl', ref, iv, { endSec, limit: limit || 1500 });
+      if (quick) return quick;
       const end = endSec ? endSec * 1000 - 1 : Date.now();
       const n = Math.min(5000, limit || 1500);
       const start = end - n * tfSec * 1000;

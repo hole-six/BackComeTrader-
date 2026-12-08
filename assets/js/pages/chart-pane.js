@@ -573,6 +573,7 @@
         loadedId = SYM.id;
         setTimeout(() => { if (my === token) viewReady = true; }, 600);
         startLive(); ctx.onLoaded(api);
+        patchTail(my);
         if (layers) layers.runAll();
         if (BOOT) BOOT.storeSoon(SYM.id, tf(), bars);
         if (tfSec() < 86400 && SYM.provider !== 'ratio' && DATA.supports(SYM, '1d')) DATA.getBars(SYM.id, '1d', { limit: 400 }).then((d) => { if (my === token) daily = d; }).catch(() => {});
@@ -581,6 +582,20 @@
         console.warn('chart load', SYM.id, tf(), e && e.message); bars = []; disp = []; calcB = []; shownId = ''; if (mainSeries) mainSeries.setData([]);
         setState('error');
       }
+    }
+    // the first page may come from our candle cache: fetch the newest few straight from the provider and fold them in
+    function patchTail(my) {
+      if (SYM.provider === 'ratio') return;
+      DATA.getBars(SYM.id, tf(), { limit: 12 }).then((tail) => {
+        if (my !== token || destroyed || !tail.length || !bars.length) return;
+        const last = bars[bars.length - 1];
+        let merged = bars.filter((b) => b.time < tail[0].time).concat(tail);
+        // the live socket may already be ahead of this answer: keep its forming bar then (newer time, or more volume)
+        const end = merged[merged.length - 1];
+        if (end.time < last.time || (end.time === last.time && last.volume > end.volume)) merged = merged.filter((x) => x.time < last.time).concat(last);
+        const same = merged.length === bars.length && merged.every((b, i) => b.time === bars[i].time && b.close === bars[i].close && b.high === bars[i].high && b.low === bars[i].low);
+        if (!same) swapBars(merged);
+      }).catch(() => {});
     }
     const yieldTask = () => new Promise((r) => { const ch = new MessageChannel(); ch.port1.onmessage = () => r(); ch.port2.postMessage(0); });
     function showBars(data) {
