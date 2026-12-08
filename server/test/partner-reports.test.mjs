@@ -237,6 +237,9 @@ describe('XM / Vantage automation in the app', () => {
     const l = (await bob.get('/api/user/user-forex-exchanges')).body.data.find((x) => x.exchange.slug === 'xm');
     assert.equal(l.status, 'approved');
     assert.equal(l.connection_data.matched_by, 'email');
+    const vipMail = (await t.mails()).filter((m) => m.to === 'bob@example.com' && m.subject.includes('VIP'));
+    assert.equal(vipMail.length, 1);
+    assert.match(vipMail[0].text, /30212346/);
     await root.req('PUT', '/api/admin/partner/settings', { json: { xm: { auto_approve: false } } });
   });
 

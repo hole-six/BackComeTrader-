@@ -18,6 +18,7 @@ const SAMPLE = {
   'consult-lead': { name: 'Ann', email: 'a@b.cd', phone: '0123456', telegram: '@ann', exchange: 'XM', locale: 'vi', source: 'page', page: '/vi/dang-ky-hoan-phi', id: 7, time: 'now', ip: '1.2.3.4' },
   test: { time: 'now', smtp: 'smtp.gmail.com:465', from: 'x@gmail.com' },
   'uid-link-status': { name: 'Ann', exchange: 'OKX', uid: '123456', status: 'rejected', reason: 'UID not under our code', url: ORIGIN + '/app/accounts' },
+  'broker-account-approved': { name: 'Ann', exchange: 'Exness', uid: '123456', url: ORIGIN + '/app/rebates/connect' },
   'security-code': { name: 'Ann', code: '123456', minutes: 10, action: 'confirm a withdrawal', summary: '50.00 USDT to TRC20' },
   // customer e-mail system (server/mail/lifecycle.mjs, campaigns.mjs)
   'verify-reminder': { name: 'Ann', step: 2, url: ORIGIN + '/api/auth/verify?token=abc', code: '123456', hours: 48 },
@@ -65,6 +66,19 @@ describe('mail templates', () => {
     assert.match(render('verify', { locale: 'en', origin: ORIGIN, data: SAMPLE.verify }).subject, /Verify/);
     assert.match(render('withdrawal-status', { locale: 'vi', origin: ORIGIN, data: SAMPLE['withdrawal-status'] }).text, /Hoàn tất/);
     assert.match(render('rebate-credited', { locale: 'en', origin: ORIGIN, data: SAMPLE['rebate-credited'] }).subject, /42\.10 USD/);
+  });
+
+  test('VIP approval keeps the community link in both formats', () => {
+    for (const locale of ['vi', 'en']) {
+      const m = render('broker-account-approved', { locale, origin: ORIGIN, data: SAMPLE['broker-account-approved'] });
+      assert.match(m.subject, /VIP/);
+      assert.match(m.html, /\/assets\/img\/mail\/vip-fireworks\.gif/);
+      assert.match(m.html, /href="https:\/\/t\.me\/backcomtradervn"/);
+      assert.match(m.text, /https:\/\/t\.me\/backcomtradervn/);
+    }
+    const pending = render('uid-link-status', { data: { exchange: 'Exness', status: 'pending' } });
+    assert.match(pending.subject, /chờ duyệt/);
+    assert.doesNotMatch(pending.html, /vip-fireworks|backcomtradervn/);
   });
 
   test('user data is escaped and javascript: links are dropped', () => {

@@ -68,7 +68,10 @@ export class Notifier {
     this.inApp(user, type, message, { link, exchangeId });
     try { this.bot?.notifyUser(user, type, message, { link }); } catch (e) { this.log.warn?.('[telegram]', e.message); }
     if (mail && (force || user.email_notifications)) {
-      this.mailer.trySend(mail.template, { to: user.email, locale: user.locale, data: { name: user.name, ...mail.data } });
+      const template = type === 'forex_approved' && mail.template === 'uid-link-status' && mail.data?.status === 'approved'
+        ? 'broker-account-approved'
+        : mail.template;
+      this.mailer.trySend(template, { to: user.email, locale: user.locale, data: { name: user.name, ...mail.data } });
     }
   }
 

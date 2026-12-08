@@ -219,6 +219,14 @@ describe('supported brokers: API', () => {
     assert.equal(ap.status, 200, JSON.stringify(ap.body));
     assert.equal(ap.body.data.account_number, '77001122');
     assert.equal(ap.body.data.connection_data.account, '77001122');
+    const vipMail = (await t.mails()).filter((m) => m.subject.includes('VIP'));
+    assert.equal(vipMail.length, 1);
+    assert.equal(vipMail[0].to, 'alice@example.com');
+    assert.match(vipMail[0].text, /77001122/);
+    assert.match(vipMail[0].text, /https:\/\/t\.me\/backcomtradervn/);
+    const repeated = await root.req('PATCH', `/api/admin/user-forex-exchanges/${r.body.data.id}/status`, { json: { status: 'approved' } });
+    assert.equal(repeated.status, 409);
+    assert.equal((await t.mails()).filter((m) => m.subject.includes('VIP')).length, 1);
     const mp = multipart({ exchange_id: id.exness, import_time_from: '2026-11-01', import_time_to: '2026-11-07' }, { name: 'exness.csv', data: 'Client account,Lots,Reward\n77001122,2,20.00\n' });
     const pv = await root.req('POST', '/api/admin/affiliate/preview-excel', { body: mp.body, headers: mp.headers });
     assert.equal(pv.status, 200, JSON.stringify(pv.body));

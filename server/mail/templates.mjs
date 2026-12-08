@@ -3,7 +3,7 @@
 
 export const TEMPLATES = [
   'verify', 'welcome', 'login-alert', 'password-reset', 'rebate-credited', 'withdrawal-status',
-  'generic', 'consult-lead', 'test', 'uid-link-status', 'security-code',
+  'generic', 'consult-lead', 'test', 'uid-link-status', 'broker-account-approved', 'security-code',
   // customer e-mail system (server/mail/lifecycle.mjs, server/mail/campaigns.mjs; copy in ./templates-lifecycle.mjs)
   'verify-reminder', 'onboarding-1', 'onboarding-2', 'onboarding-3', 'onboarding-4', 'pending-check', 'no-rebate-tips',
   'first-rebate', 'withdraw-reminder', 'monthly-summary', 'inactive', 'referral-signup', 'referral-first-rebate',
@@ -17,6 +17,7 @@ const C = {
 const FONT = "'Be Vietnam Pro','Segoe UI',Roboto,Helvetica,Arial,sans-serif";
 // BackComTrader contacts (docs/DECISIONS.md "Socials"); the brokers it offers: Exness, XM, Vantage (server/lib/supported.mjs).
 const TELEGRAM = 'https://t.me/SP_BackComTrader';
+const TELEGRAM_COMMUNITY = 'https://t.me/backcomtradervn';
 const EMAIL = 'backcomtrader.vn@gmail.com';
 const ZALO = 'https://zalo.me/0826016666';
 
@@ -341,7 +342,40 @@ const BUILD = {
     after: ['Bấm "Trả lời" trong hộp thư để trả lời thẳng cho khách (Reply-To là email của khách).'],
   }),
 
+  'broker-account-approved': (L, d) => {
+    const vi = L === 'vi';
+    const exchange = d.exchange || (vi ? 'Sàn giao dịch' : 'broker');
+    return {
+      subject: vi ? '🎉 Chúc mừng bạn đã gia nhập cộng đồng VIP BackComTrader!' : '🎉 Welcome to the BackComTrader VIP community!',
+      title: vi
+        ? 'Chúc mừng bạn đã trở thành một thành viên VIP trong cộng đồng backcomtrader.vn!'
+        : 'Congratulations! You are now a VIP member of the backcomtrader.vn community!',
+      preheader: vi
+        ? `Tài khoản ${exchange} đã kết nối thành công. Mời bạn vào kênh Telegram BackComTrader.`
+        : `Your ${exchange} account is linked. Join the BackComTrader Telegram community.`,
+      image: d._o + '/assets/img/mail/vip-fireworks.gif',
+      paras: [vi
+        ? `Tài khoản ${exchange} của bạn đã được xác minh và kết nối với BackComTrader. Mời bạn theo dõi kênh Telegram BackComTrader của anh Nam Anh để nhận cập nhật từ cộng đồng.`
+        : `Your ${exchange} account has been verified and linked to BackComTrader. Follow Nam Anh’s BackComTrader Telegram channel for community updates.`],
+      details: [[vi ? 'Sàn' : 'Broker', exchange], [vi ? 'Tài khoản' : 'Account', d.uid], [vi ? 'Trạng thái' : 'Status', vi ? 'Kết nối thành công' : 'Linked', C.up]],
+      button: { label: vi ? 'Vào kênh Telegram BackComTrader' : 'Open the BackComTrader Telegram channel', url: TELEGRAM_COMMUNITY },
+      links2: [[vi ? 'Xem tài khoản đã kết nối' : 'View linked accounts', d.url]],
+    };
+  },
+
   'uid-link-status': (L, d) => {
+    if (d.status === 'pending') {
+      const vi = L === 'vi';
+      const title = vi ? 'Tài khoản sàn đang chờ duyệt' : 'Broker account awaiting review';
+      return {
+        subject: title,
+        title,
+        paras: [vi
+          ? `Đã nhận diện tài khoản ${d.exchange} của bạn. BackComTrader sẽ thông báo sau khi kiểm tra xong.`
+          : `Your ${d.exchange} account was detected. BackComTrader will notify you when the review is complete.`],
+        button: { label: vi ? 'Xem trạng thái kết nối' : 'View connection status', url: d.url },
+      };
+    }
     const okd = d.status === 'approved';
     const label = okd ? (L === 'vi' ? 'Đã duyệt' : 'Approved') : (L === 'vi' ? 'Từ chối' : 'Rejected');
     return L === 'vi' ? {
