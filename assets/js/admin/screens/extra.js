@@ -253,10 +253,22 @@ async function exnessPanel(ctx, box) {
       + row(L('Giờ đồng bộ (ICT)', 'Sync time (ICT)'), esc(st.sync_time))
       + row(L('Bắt đầu cộng từ ngày', 'Credit from day'), st.start_date ? esc(st.start_date) : L('hôm qua (lần đầu)', 'yesterday (first run)'))
       + row(L('Bù tối đa', 'Catch-up'), `${esc(st.catch_up_days)} ${L('ngày', 'days')}`)
-      + `<div style="margin-top:.75rem" class="ad-row"><button type="button" class="ad-btn-2 is-sm" data-ex-detect>${icon('users')}${L('Nhận diện ngay', 'Detect now')}</button><button type="button" class="ad-btn-2 is-sm" data-ex-clients>${icon('userGroup')}${L('Khách Exness chưa có tài khoản web', 'Exness clients without a web account')} (${d.unmatched_clients || 0})</button></div>`,
+      + `<div style="margin-top:.75rem" class="ad-row"><button type="button" class="ad-btn-2 is-sm" data-ex-codes>${icon('filter')}${L('Theo mã link', 'By link code')}</button><button type="button" class="ad-btn-2 is-sm" data-ex-detect>${icon('users')}${L('Nhận diện ngay', 'Detect now')}</button><button type="button" class="ad-btn-2 is-sm" data-ex-clients>${icon('userGroup')}${L('Khách Exness chưa có tài khoản web', 'Exness clients without a web account')} (${d.unmatched_clients || 0})</button></div>`,
   })}</div>${d.last_preview ? card({ title: L('Bản chạy thử gần nhất', 'Latest dry run'), sub: exSummary(d.last_preview), attrs: 'style="margin-top:1rem"', body: exRows(d.last_preview.rows) }) : ''}`;
 }
+async function exnessCodes() {
+  const dlg = openDialog({ title: L('Khách và hoa hồng theo mã link (30 ngày)', 'Clients and reward by link code (30 days)'), body: `<p class="ad-sm ad-muted">${L('Đang hỏi Exness…', 'Asking Exness…')}</p>` });
+  const r = await api.get('/api/admin/integrations/exness/overview');
+  if (!r.ok || !r.data) { dlg.body.innerHTML = `<p class="ad-err">${esc(r.data?.message || L('Không lấy được dữ liệu', 'Could not load'))}</p>`; return; }
+  const d = r.data;
+  const line = (cells, tag = 'td') => `<tr>${cells.map((c, i) => `<${tag} style="padding:.4rem .5rem;text-align:${i ? 'right' : 'left'}">${c}</${tag}>`).join('')}</tr>`;
+  dlg.body.innerHTML = `<p class="ad-xs ad-muted" style="margin-bottom:.5rem">${esc(d.from)} → ${esc(d.to)}</p><div style="overflow-x:auto"><table class="ad-sm" style="width:100%;border-collapse:collapse">
+    ${line([L('Mã link', 'Link code'), L('Khách', 'Clients'), L('Tài khoản', 'Accounts'), L('Hoa hồng USD', 'Reward USD')], 'th')}
+    ${d.rows.map((x) => line([`<span class="ad-mono">${esc(x.code || L('(không mã)', '(no code)'))}</span>${x.ours ? ' ✓' : ''}`, x.clients, x.accounts, x.reward.toFixed(2)])).join('')}</table></div>
+    <p class="ad-xs ad-muted" style="margin-top:.5rem">${L('✓ = mã web đang coi là của bạn.', '✓ = a code the site treats as yours.')}</p>`;
+}
 async function exnessAction(ctx, el, e) {
+  if (e.target.closest('[data-ex-codes]')) { await exnessCodes(); return true; }
   const box = $('[data-exness]', el);
   const busy = async (sel, fn) => { const b = e.target.closest(sel); b.disabled = true; try { return await fn(); } finally { b.disabled = false; } };
   const range = (title, label) => formDialog({ title, size: 'sm', desc: L('Để trống = các ngày chưa đồng bộ (tới hôm qua, theo ngày UTC của Exness). Tối đa 31 ngày.', 'Empty = the days not synced yet (through yesterday, Exness UTC days). Max 31 days.'), fields: [{ name: 'from', label: L('Từ ngày', 'From'), type: 'date' }, { name: 'to', label: L('Đến ngày', 'To'), type: 'date' }], submitLabel: label });

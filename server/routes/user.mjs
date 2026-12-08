@@ -669,7 +669,10 @@ export function registerUserRoutes(route, app) {
   // ============================================================================================== forex accounts
   route('GET', '/api/user/user-forex-exchanges', (ctx) => {
     const u = requireUser(ctx);
-    ok(ctx.res, P(`${FX_JOIN} WHERE f.user_id = ? ORDER BY f.created_at DESC`).all(u.id).map((r) => forexShape(r)));
+    ok(ctx.res, P(`${FX_JOIN} WHERE f.user_id = ? ORDER BY f.created_at DESC`).all(u.id).map((r) => {
+      const state = app.exness?.customerState(r, u.email);
+      return state ? { ...forexShape(r), broker_check: state } : forexShape(r);
+    }));
   });
   route('GET', '/api/user/user-forex-exchanges/available-exchanges', (ctx) => {
     requireUser(ctx);

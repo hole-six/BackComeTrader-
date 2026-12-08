@@ -5,6 +5,7 @@
 //   POST /api/admin/integrations/exness/sync       "Đồng bộ ngay" {from?, to?} (root): credits unless dry_run is on
 //   PUT  /api/admin/integrations/exness/settings   (root) {dry_run, auto_approve, start_date, sync_time, catch_up_days}
 //   GET  /api/admin/integrations/exness/clients    "Khách Exness chưa có tài khoản web" (clients no user matched)
+//   GET  /api/admin/integrations/exness/overview   clients / accounts / reward (30 days) per link code
 //   POST /api/admin/integrations/exness/detect     run the auto-detection now (also every 20 min, job exness_detect)
 //   POST /api/admin/user-forex-exchanges/:id/exness-check   re-ask the API about one link (approval screen)
 // The key id / private key are never returned (key id: last 4 characters only).
@@ -107,6 +108,12 @@ export function registerAdminExnessRoutes(route, app) {
   route('GET', '/api/admin/integrations/exness/clients', (ctx) => {
     requireAdmin(app, ctx, 'links.read');
     ok(ctx.res, { items: ex().unmatchedClients(), total: ex().unmatchedCount(), last_detect: ex().state().last_detect || null });
+  });
+  route('GET', '/api/admin/integrations/exness/overview', async (ctx) => {
+    requireAdmin(app, ctx, 'integrations.read');
+    if (!ex().configured) return notConfigured(ctx);
+    limit(app, 'exness:overview', 20, 10 * MIN);
+    try { ok(ctx.res, await ex().overview()); } catch (e) { runErr(ctx, e); }
   });
   route('POST', '/api/admin/integrations/exness/detect', async (ctx) => {
     const me = requireAdmin(app, ctx, 'links.decide');

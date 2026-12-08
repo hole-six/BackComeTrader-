@@ -117,6 +117,19 @@ async function connectPage() {
   };
   // ---------------------------------------------------------------- forex panel (ed)
   const fx = { adding: false, have: 'new', emailVal: '', touched: false, err: '', errField: '', busy: false, pendingId: null, pendingEmail: '', vantage: null, verified: false, ibUid: '', ibAcc: '', ibEmail: '' };
+  // the broker's own answer about this customer's link (only sent once the e-mail is proven theirs)
+  let rechecks = 0;
+  const brokerCheck = (g, c) => {
+    const s = c && c.broker_check; if (!s) return '';
+    if (s === 'checking' && rechecks < 5) { rechecks++; setTimeout(() => loadFx().then(render), 3000); }
+    const vi = LANG !== 'en';
+    const text = {
+      found: vi ? `✓ ${g.name} xác nhận email này thuộc đối tác của chúng tôi. Yêu cầu đang chờ duyệt.` : `✓ ${g.name} confirms this e-mail is under our partner account. Your request is waiting for approval.`,
+      not_found: vi ? `✗ ${g.name} chưa thấy email này thuộc đối tác của chúng tôi. Hãy dùng đúng email đã đăng ký ${g.name}, hoặc chuyển đối tác theo hướng dẫn ở mục "Tôi đã có tài khoản".` : `✗ ${g.name} does not list this e-mail under our partner account. Use the e-mail you registered at ${g.name}, or change partner as shown under "I already have an account".`,
+      checking: vi ? `Đang hỏi ${g.name}…` : `Asking ${g.name}…`,
+    }[s];
+    return text ? `<p class="m-step__d" role="status"><b>${esc(text)}</b></p>` : '';
+  };
   const forexPanel = (g) => {
     const b = st.guides[norm(g.slug)] ?? null, conns = st.userFx.filter((x) => String(x.exchange?.id ?? x.exchange_id) === g.id && x.status !== 'rejected');
     const Z = conns.filter((x) => x.status === 'approved'), L = conns.find((x) => x.email_verification_required) ?? conns.find((x) => x.status === 'pending') ?? null;
@@ -138,7 +151,7 @@ async function connectPage() {
           const fld = (k, val, ph, label) => `<label class="m-fld"><span>${esc(label)}</span><input name="${k}" inputmode="numeric" autocomplete="off" maxlength="12" value="${esc(val)}" placeholder="${esc(ph)}" aria-invalid="${fx.errField === k}" class="m-input m-input--lg m-input--mono"></label>`;
           const dis = fx.busy || (!ib.byAccount && fx.ibUid.length < 4) || fx.ibAcc.length < 4 || !fx.ibEmail.trim();
           s2 = `<form class="m-ibform" data-ibform novalidate><p class="m-step__d">${esc(C(ib.byAccount ? 'v2.ib_s2_text_account' : 'v2.ib_s2_text', { label: ibLabel, exchange: g.name }))}</p><div class="m-ibgrid">${ib.byAccount ? '' : fld('uid', fx.ibUid, C(`v2.ib.${norm(g.slug)}.uid_ph`), ibLabel)}${fld('account', fx.ibAcc, C('v2.ib_account_ph'), C('v2.ib_account'))}</div><label class="m-fld"><span>${esc(C('v2.ib_email_label', { exchange: g.name }))}</span><input name="email" type="email" inputmode="email" autocomplete="email" maxlength="190" value="${esc(fx.ibEmail)}" placeholder="${esc(C('v2.ib_email_ph'))}" aria-invalid="${fx.errField === 'email'}" aria-describedby="ib-email-help" class="m-input m-input--lg"><span id="ib-email-help" class="m-fld__help">${esc(C('v2.ib_email_help', { exchange: g.name }))}</span></label>${fx.err && fx.errField === 'email' ? `<p class="m-ferr" role="alert">${esc(fx.err)}</p>` : ''}<button type="submit" class="m-btn m-btn--lg" ${dis ? 'disabled' : ''}>${fx.busy ? icon('refresh', 'm-ic m-ic--4 m-spin') : ''}${esc(C('v2.ib_verify'))}</button>${fx.err && fx.errField !== 'email' ? `<p class="m-ferr">${esc(fx.err)}</p>` : ''}<p class="m-step__x">${esc(C(`v2.ib.${norm(g.slug)}.where`))}</p></form>`;
-        } else if (eZ) s2 = `<p class="m-step__d">${esc(C('v2.fx_email_done', { email: eT }))}</p>`;
+        } else if (eZ) s2 = `<p class="m-step__d">${esc(C('v2.fx_email_done', { email: eT }))}</p>${brokerCheck(g, L ?? conns.find((x) => x.broker_check))}`;
         else if (eI && eA) s2 = `<div class="m-codewrap" data-codewrap="${esc(eA)}">${codeForm(eT, { hint: C('v2.fx_code_hint'), placeholder: C('v2.fx_code_ph'), submit: C('v2.fx_verify') })}</div>`;
         else { const valid = EMAIL_CONNECT.test(fx.emailVal.trim()); const bad = !!fx.err || (fx.touched && !valid && fx.emailVal.length > 0);
           s2 = `<form class="m-fxform" data-fxform novalidate><p class="m-step__d">${esc(C('v2.fx_s2_text', { exchange: g.name }))}</p><div class="m-fxform__row"><input name="fxemail" type="email" inputmode="email" autocomplete="email" value="${esc(fx.emailVal)}" placeholder="${esc(C('v2.fx_email_ph', { exchange: g.name }))}" aria-invalid="${bad}" class="m-input m-input--lg"><button type="submit" class="m-btn m-btn--lg" ${fx.busy || !valid || fx.vantage ? 'disabled' : ''}>${fx.busy || fx.vantage ? `${icon('refresh', 'm-ic m-ic--4 m-spin')}${esc(C('v2.fx_checking'))}` : esc(C('v2.fx_connect'))}</button></div>${fx.vantage ? `<div class="m-vantage" role="status" aria-live="polite">${icon('refresh', 'm-ic m-ic--4 m-spin is-accent')}<span>${esc(C('v2.fx_vantage_syncing', { exchange: g.name }))}</span></div>` : ''}${fx.err ? `<p class="m-ferr">${esc(fx.err)}</p>` : fx.touched && fx.emailVal.length > 0 && !valid ? `<p class="m-ferr">${esc(C('v2.fx_email_invalid'))}</p>` : ''}</form>`; }

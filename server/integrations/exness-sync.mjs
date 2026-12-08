@@ -176,6 +176,40 @@ export class ExnessSync {
     return out;
   }
 
+  /**
+   * For the customer: has the broker confirmed this link is one of our clients? Only told once they have proven the
+   * e-mail is theirs, so nobody can probe whether somebody else's address is a client.
+   */
+  customerState(link, userEmail) {
+    if (!this.configured || !link || link.ex_slug !== 'exness') return null;
+    const uid = String(link.uid || '').toLowerCase();
+    if (!link.email_verified_at && uid !== String(userEmail || '').toLowerCase()) return null;
+    const c = this.checkFor(link.id);
+    if (!c || c.error) return 'checking';
+    return c.found ? 'found' : 'not_found';
+  }
+
+  /** Clients, trading accounts and partner reward of the last 30 days, grouped by link code (cached 1 h). */
+  async overview() {
+    const t = this.app.now();
+    if (this.overviewCache && t - this.overviewCache.at < 3_600_000) return this.overviewCache.data;
+    const to = utcDay(t), from = addDays(to, -30);
+    const [accounts, rewards] = [await this.client.accounts({}), await this.client.rewards({ from, to })];
+    const by = new Map();
+    const row = (code) => {
+      const k = code || '';
+      if (!by.has(k)) by.set(k, { code: k, ours: this.codes.includes(k.toLowerCase()), accounts: 0, clients: new Set(), cents: 0 });
+      return by.get(k);
+    };
+    for (const a of accounts) { const r = row(a.partner_code); r.accounts++; if (a.client_uid) r.clients.add(a.client_uid); }
+    for (const x of rewards) row(x.partner_code).cents += toCents(x.reward) || 0;
+    const rows = [...by.values()].map((r) => ({ code: r.code, ours: r.ours, accounts: r.accounts, clients: r.clients.size, reward: num(r.cents) }))
+      .sort((a, b) => b.reward - a.reward || b.accounts - a.accounts);
+    const data = { from, to, at: iso(t), rows };
+    this.overviewCache = { at: t, data };
+    return data;
+  }
+
   linkRow(id) {
     return this.db.prepare(`SELECT f.*, e.slug AS ex_slug, e.name AS ex_name, u.email AS u_email, u.id AS u_id FROM user_forex_exchanges f
       JOIN exchanges e ON e.id = f.exchange_id JOIN users u ON u.id = f.user_id WHERE f.id = ?`).get(id);
@@ -297,7 +331,8 @@ export class ExnessSync {
   async pullClients() {
     const t = this.app.now();
     const st = this.state();
-    const regFrom = st.clients_cursor || utcDay(t - 30 * DAY);
+    // the first pull lists every client under the partner account (once); later ones only new registrations
+    const regFrom = st.clients_all ? (st.clients_cursor || utcDay(t - 30 * DAY)) : null;
     const rows = await this.client.clients({ regFrom });
     let fresh = 0;
     const ins = this.db.prepare(`INSERT INTO exness_clients (client_uid, reg_date, country, info, first_seen_at, updated_at) VALUES (?,?,?,?,?,?)
@@ -309,7 +344,7 @@ export class ExnessSync {
         if (!had) fresh++;
       }
     });
-    this.saveState({ clients_cursor: utcDay(t - DAY) });
+    this.saveState({ clients_cursor: utcDay(t - DAY), clients_all: true });
     return fresh;
   }
 
@@ -432,6 +467,15 @@ export class ExnessSync {
     if (acct) {
       const l = q(`EXISTS (SELECT 1 FROM exness_api_checks c, json_each(c.result, '$.accounts') j WHERE c.link_id = f.id AND j.value = ?)`, acct);
       if (l) return { link: l, by: 'api_check' };
+    }
+    // a NEW trading account of a client we already identified by an e-mail they proved to own (code sent to it, or the
+    // verified BackComTrader sign-in e-mail): not in the stored account list yet, but it carries the same client UID.
+    // Answers found by a typed account number are excluded: a number proves nothing about who typed it.
+    if (row.client_uid) {
+      const l = q(`EXISTS (SELECT 1 FROM exness_api_checks c WHERE c.link_id = f.id AND json_extract(c.result, '$.client_uid') = ?
+        AND (json_extract(c.result, '$.matched_by') = 'auto_detect'
+          OR (json_extract(c.result, '$.matched_by') = 'email' AND (f.email_verified_at IS NOT NULL OR json_extract(c.result, '$.email_match') = 1))))`, String(row.client_uid));
+      if (l) return { link: l, by: 'client' };
     }
     // the API returns the first 8 characters of the client UID; customers may have typed the full one
     if (row.client_uid && String(row.client_uid).length >= 8) {

@@ -50,7 +50,8 @@ function mockExness() {
     if (u.pathname === '/v1/partnership/partner/default-link') return json(200, { code: 'bc1000', url: 'https://www.exness.com/a/bc1000' });
     if (u.pathname === '/v1/partnership/reports/clients') {
       if (q.get('reg_date_from')) return page(m.clientRows.filter((c) => c.reg_date >= q.get('reg_date_from')));
-      return json(200, { data: [{}], totals: { count: m.clients } });
+      if (q.get('limit') === '1') return json(200, { data: [{}], totals: { count: m.clients } });   // the connection test
+      return page(m.clientRows);                                                                     // unfiltered: every client
     }
     if (u.pathname === '/v1/partnership/reports/rewards') {
       assert.equal(q.get('aggregate_by'), 'day');
@@ -508,5 +509,38 @@ describe('exness-setup.mjs', () => {
     const printed = x.lines.join('\n');
     assert.match(printed, /AUTH_INVALID_API_KEY/);
     assert.ok(!printed.includes(API_KEY) && !printed.includes('PRIVATE KEY'));
+  });
+});
+
+describe('Exness: backfill, new accounts of a proven client, customer answer, overview', () => {
+  test('first client pull lists everybody, later ones only new; a proven client keeps matching on a new account', async (context) => {
+    const m = mockExness();
+    const t = await startApp({ google: false, fetchImpl: m.fetch, env: { EXNESS_PARTNER_API_KEY: API_KEY, EXNESS_PARTNER_API_SECRET: KP.hex, EXNESS_PARTNER_API_BASE: BASE } });
+    context.after(() => t.close());
+    const ex = t.app.exness;
+    const asked = [];
+    ex.client.clients = async (p) => { asked.push(p.regFrom); return [{ client_uid: 'abcd1234', reg_date: '2020-01-01', country: 'VN' }]; };
+    assert.equal(await ex.pullClients(), 1);
+    await ex.pullClients();
+    assert.equal(asked[0], null);
+    assert.match(asked[1], /^\d{4}-\d{2}-\d{2}$/);
+
+    const exchange = t.app.db.prepare("SELECT id FROM exchanges WHERE slug = 'exness'").get();
+    const user = Number(t.app.db.prepare("INSERT INTO users (email, name, email_verified_at, created_at, updated_at, uid) VALUES ('c@example.com', 'C', 1, 1, 1, 'U-C-1')").run().lastInsertRowid);
+    const link = Number(t.app.db.prepare("INSERT INTO user_forex_exchanges (user_id, exchange_id, uid, status, email_verified_at, connection_data, created_at, updated_at) VALUES (?, ?, 'c@example.com', 'approved', 1, '{}', 1, 1)").run(user, exchange.id).lastInsertRowid);
+    const put = (matchedBy) => t.app.db.prepare('INSERT OR REPLACE INTO exness_api_checks (link_id, result, checked_at) VALUES (?,?,1)').run(link, JSON.stringify({ found: true, matched_by: matchedBy, client_uid: 'abcd1234', accounts: ['11110000'] }));
+    put('email');
+    assert.equal(ex.matchLink(exchange.id, { account: '99990000', client_uid: 'abcd1234' }).by, 'client');
+    put('account');   // a typed account number proves nothing about the person
+    assert.equal(ex.matchLink(exchange.id, { account: '99990000', client_uid: 'abcd1234' }).link, null);
+
+    const row = t.app.db.prepare("SELECT f.*, 'exness' AS ex_slug FROM user_forex_exchanges f WHERE id = ?").get(link);
+    assert.equal(ex.customerState(row, 'c@example.com'), 'found');
+    assert.equal(ex.customerState({ ...row, email_verified_at: null, uid: 'someone@else.com' }, 'c@example.com'), null);
+
+    ex.client.accounts = async () => [{ account: '1', client_uid: 'a', partner_code: 'bc1000' }, { account: '2', client_uid: 'b', partner_code: 'vibackcom' }];
+    ex.client.rewards = async () => [{ partner_code: 'bc1000', reward: '1.50' }, { partner_code: 'vibackcom', reward: '3.00' }];
+    const o = await ex.overview();
+    assert.deepEqual(o.rows.map((r) => [r.code, r.ours, r.clients, r.reward]), [['vibackcom', false, 1, 3], ['bc1000', true, 1, 1.5]]);
   });
 });
