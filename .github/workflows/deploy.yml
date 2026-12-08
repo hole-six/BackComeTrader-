@@ -165,34 +165,34 @@ jobs:
         if: steps.chk.outputs.ok == 'true'
         run: |
           for p in /vi /en /vi/broker /vi/tools /vi/library /ai/ /vi/forex /vi/backcom-la-gi-hoan-phi-giao-dich /en/what-is-backcom-rebate-5-checks; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE_URL$p")
+            code=$(curl -s --max-time 30 --retry 2 --retry-delay 3 --retry-all-errors -o /dev/null -w '%{http_code}' "$SITE_URL$p")
             echo "$p -> $code"; [ "$code" = "200" ] || FAIL=1
           done
           if [ "$SITE_URL" = "https://backcomtrader.vn" ]; then
             for p in / /index.html /vi/ /vi/index.html; do
-              redirect=$(curl -fsS --max-time 15 -o /dev/null -w '%{http_code} %{redirect_url}' "$SITE_URL$p?seo_probe=1") || FAIL=1
+              redirect=$(curl -fsS --max-time 30 --retry 2 --retry-delay 3 --retry-all-errors -o /dev/null -w '%{http_code} %{redirect_url}' "$SITE_URL$p?seo_probe=1") || FAIL=1
               [ "$redirect" = "301 $SITE_URL/vi?seo_probe=1" ] || { echo "$p -> $redirect"; FAIL=1; }
             done
           fi
           GEO_URL=https://compare.backcomtrader.vn
-          geo_sitemap=$(curl -fsS --max-time 15 "$GEO_URL/sitemap.xml") || FAIL=1
+          geo_sitemap=$(curl -fsS --max-time 30 --retry 2 --retry-delay 3 --retry-all-errors "$GEO_URL/sitemap.xml") || FAIL=1
           grep -Fq "<loc>$GEO_URL/html/index.html</loc>" <<< "$geo_sitemap" || FAIL=1
           for lang in vi en; do
-            comparison=$(curl -fsS --max-time 15 "$SITE_URL/$lang/so-sanh-hoan-phi-cac-san") || FAIL=1
+            comparison=$(curl -fsS --max-time 30 --retry 2 --retry-delay 3 --retry-all-errors "$SITE_URL/$lang/so-sanh-hoan-phi-cac-san") || FAIL=1
             grep -Fq "href=\"$GEO_URL/html/$lang/index.html\"" <<< "$comparison" || FAIL=1
             for guide in methodology forex-rebate-providers exness-rebates xm-rebates vantage-rebates backcomtrader-official change-ib-existing-account rebate-not-received exness-standard-market xm-gold-market vantage-gold-market xauusd-rebate-cost eurusd-rebate-cost rebate-coverage; do
               url="$GEO_URL/html/$lang/guides/$guide.html"
               grep -Fq "<loc>$url</loc>" <<< "$geo_sitemap" || FAIL=1
-              page=$(curl -fsS --max-time 15 "$url") || FAIL=1
+              page=$(curl -fsS --max-time 30 --retry 2 --retry-delay 3 --retry-all-errors "$url") || FAIL=1
               grep -Fq "<link rel=\"canonical\" href=\"$url\">" <<< "$page" || FAIL=1
             done
             for markdown in comparison-catalog comparisons-full rebate-library; do
-              curl -fsS --max-time 15 -o /dev/null "$GEO_URL/md/$lang/$markdown.md" || FAIL=1
+              curl -fsS --max-time 30 --retry 2 --retry-delay 3 --retry-all-errors -o /dev/null "$GEO_URL/md/$lang/$markdown.md" || FAIL=1
             done
           done
-          curl -fsS --max-time 15 -o /dev/null "$GEO_URL/data/coverage.json" || FAIL=1
+          curl -fsS --max-time 30 --retry 2 --retry-delay 3 --retry-all-errors -o /dev/null "$GEO_URL/data/coverage.json" || FAIL=1
           for lang in vi en; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE_URL/$lang/tools/chart?sym=XAUUSD")
+            code=$(curl -s --max-time 30 --retry 2 --retry-delay 3 --retry-all-errors -o /dev/null -w '%{http_code}' "$SITE_URL/$lang/tools/chart?sym=XAUUSD")
             echo "/$lang/tools/chart (signed out) -> $code"; [ "$code" = "200" ] || FAIL=1
           done
           [ -z "$FAIL" ] || { echo "Smoke test failed — rolling back"; exit 1; }
