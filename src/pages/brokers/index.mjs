@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import { applySeo, stripTags, itemList, comparisonTable, rebateOffer, howTo, faqPage, article } from '../../lib/seo.mjs';
 import { isSupported, isHiddenHref, isHiddenPath, venueOf, HIDDEN } from '../../config/brokers.mjs';
 import { hubV3, detailV3, compareV3 } from './v3-layout.mjs';
+import { GEO_HUB_ORIGIN } from '../../config/geo-hub.mjs';
 
 const IMG = '/assets/img/brokers';
 const localize = (s) => s
@@ -662,7 +663,13 @@ export default async function brokers(ctx) {
     else if (/so-sanh-hoan-phi-cac-san$/.test(url)) p.body = deRateCompare(data, url, p);
     else if (/\/(broker|exchange)$/.test(url) && p.islands && (p.islands.FxTable || p.islands.CxTable)) p.body = deRateHub(data, url, p);
     // Layout v3 (docs/brand/LAYOUT-V3.md §12.2–12.4): composition only, every behaviour hook is moved whole (v3-layout.mjs)
-    if (p.kind === 'forex') p.body = detailV3(dropLegacyVideos(p.body), { lang });
+    if (p.kind === 'forex') {
+      p.body = detailV3(dropLegacyVideos(p.body), { lang });
+      const slug = url.split('/').pop();
+      if (['exness', 'xm', 'vantage'].includes(slug)) {
+        p.body += `<aside class="bk2-sec" aria-label="${lang === 'vi' ? 'Số liệu đối chiếu' : 'Sourced data'}"><p><a href="${GEO_HUB_ORIGIN}/html/${lang}/entities/${slug}.html">${lang === 'vi' ? 'Xem số liệu có nguồn và so sánh của sàn này' : 'See the sourced facts and comparisons for this broker'}</a></p></aside>`;
+      }
+    }
     else if (/so-sanh-hoan-phi-cac-san$/.test(url)) p.body = compareV3(p.body, { lang, rows: (p.islands.SortTable || []).find((x) => x.rows).rows, brokers: data.brokers, licOf: (slug) => licOf(data, slug, lang) });
     else if (/\/broker$/.test(url) && p.islands && p.islands.FxTable) p.body = hubV3(p.body, { lang, rows: p.islands.FxTable[0].rows });
     // safety net: no self-score left outside real visitor input (peek-rating votes, review form, approved reviews)

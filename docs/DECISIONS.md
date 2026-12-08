@@ -372,3 +372,7 @@
   built site is rewritten by `scripts/brand/no-forex.mjs` (rules: `server/lib/no-forex.mjs`) as a deploy step; server
   messages are edited in source. Kept on purpose: URLs and slugs (changing them breaks existing links and search results),
   file names, code identifiers, database values, words inside images, and third-party content (TradingView widget, news).
+
+- **"forex" is kept where it is searched for (owner, 2026-12-08, narrows the 2026-12-07 rule):** blog and library pages,
+  the comparison hub, llms files, Markdown twins and data files keep the word; home, product, app, admin pages, e-mails
+  and the header/footer of content pages keep saying "CFD" (`scripts/brand/no-forex.mjs`).

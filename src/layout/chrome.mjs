@@ -15,6 +15,7 @@ import { logoSvg } from './logo.mjs';
 import { SUPPORTED } from '../config/brokers.mjs';
 import { isSupported } from '../config/brokers.mjs';
 import { brandText, CONTACT } from '../config/brand.mjs';
+import { geoHubIndex } from '../config/geo-hub.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const jsonCache = new Map();
@@ -255,7 +256,9 @@ export function footer({ lang = 'vi', url = '' } = {}) {
   const reviews = (f.reviews || []).filter((r) => !/backcom\.io|\/backcom\//i.test(r.href)).map((r) => r.label
     ? `<li><a class="bc-ft-review" href="${esc(r.href)}" target="_blank" rel="noopener noreferrer" data-track="cta_click" data-track-id="${esc(r.track)}"><span class="bc-ft-review-in"><img src="/assets/img/brand/reviews/myfxbook-icon.webp" alt="" width="16" height="16" class="bc-ft-review-ic" loading="lazy">${t(r.label)}</span><span class="sr-only">${t(r.sr)}</span></a></li>`
     : `<li><a class="bc-ft-review" href="${esc(r.href)}" target="_blank" rel="noopener noreferrer" data-track="cta_click" data-track-id="${esc(r.track)}"><img class="bc-rv-ondark" src="/assets/img/brand/reviews/trustpilot-logo-white.svg" alt="Trustpilot" width="61" height="15" loading="lazy"><img class="bc-rv-onlight" src="/assets/img/brand/reviews/trustpilot-logo-black.svg" alt="Trustpilot" width="61" height="15" loading="lazy"><span class="sr-only">${t(r.sr)}</span></a></li>`).join('');
-  const cols = f.cols.map((c) => `<nav class="bc-ft-col" aria-labelledby="${c.id}"><p class="bc-ft-h" id="${c.id}">${t(c.title)}</p><ul class="bc-ft-links">${c.links.map((l) => l.button
+  // every page links the sourced comparison hub from the broker column
+  const hubLink = { label: lang === 'en' ? 'Rebate comparison (sourced)' : 'So sánh hoàn phí (có nguồn)', href: geoHubIndex(lang === 'en' ? 'en' : 'vi') };
+  const cols = f.cols.map((c) => `<nav class="bc-ft-col" aria-labelledby="${c.id}"><p class="bc-ft-h" id="${c.id}">${t(c.title)}</p><ul class="bc-ft-links">${(c.id === 'ftnav-ft-col-forex' ? [...c.links, hubLink] : c.links).map((l) => l.button
     ? `<li><button type="button" class="bc-ft-link" data-cookie-settings>${t(l.label)}</button></li>`
     : `<li><a class="bc-ft-link" href="${esc(l.href)}"${relAttr(l)}${cur(l.href, url)}>${t(l.label)}</a></li>`).join('')}</ul></nav>`).join('');
   const infoLinks = [...f.infoLinks, {

@@ -3,7 +3,7 @@
 // serve it at /ai/ until the hub gets its own subdomain (docs/DECISIONS.md "Deferred"). The hub uses relative links
 // only, so the same files work at /ai/ or at a subdomain root. Adds dist/ai/index.html (-> html/index.html).
 // Usage (after node build.mjs): node scripts/geo/generate.mjs && node scripts/geo/validate.mjs && node scripts/geo/mount.mjs
-import { cpSync, existsSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -21,3 +21,24 @@ writeFileSync(join(OUT, 'index.html'), `<!doctype html>
 </head><body><p><a href="html/index.html">BackComTrader comparison hub</a> · <a href="llms.txt">llms.txt</a></p></body></html>
 `);
 console.log('mount: ai/ -> dist/ai/ (open /ai/html/index.html)');
+
+// lastmod for each sitemap entry: the newest source-check date written on that page (never a future date, never the
+// build time), so a crawler can tell which pages actually changed.
+const today = new Date().toISOString().slice(0, 10);
+const lastmodOf = (path) => {
+  const file = join(OUT, path);
+  if (!existsSync(file)) return null;
+  const dates = readFileSync(file, 'utf8').match(/\b20\d\d-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])\b/g) || [];
+  return dates.filter((d) => d <= today && d >= '2026-01-01').sort().at(-1) || null;
+};
+for (const name of ['sitemap.xml', join('html', 'sitemap.xml')]) {
+  const file = join(OUT, name);
+  if (!existsSync(file)) continue;
+  const xml = readFileSync(file, 'utf8').replace(/<loc>([^<]+)<\/loc>/g, (m, url) => {
+    let p = url.replace(/^https?:\/\/[^/]+\//, '');
+    if (p.startsWith('ai/')) p = p.slice(3);
+    const d = lastmodOf(p);
+    return d ? `${m}<lastmod>${d}</lastmod>` : m;
+  });
+  writeFileSync(file, xml);
+}
