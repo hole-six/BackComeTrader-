@@ -12,7 +12,8 @@ export const sections = [
       'getting-started-with-rebate-terms', 'exness-rebate-eligibility-checks', 'backcom-rebate-definition',
       'mt5-demo-account-first-steps', 'mt5-position-accounting-basics', 'mt5-strategy-tester-first-checks',
       'xmglobal-introducer-trade-eligibility', 'xmglobal-auto-rebate-enrollment',
-      'mt5-chart-symbol-and-history', 'mt5-chart-templates-and-profiles', 'mt5-price-alerts'] },
+      'mt5-chart-symbol-and-history', 'mt5-chart-templates-and-profiles', 'mt5-price-alerts',
+      'exness-terminal-chart-workspace', 'exness-terminal-custom-indicator-checks'] },
   { id: 'compare', name: bi('So sánh', 'Comparisons'), summary: bi(
     'Đặt các nhà cung cấp cạnh nhau theo cùng sàn, loại tài khoản, lịch trả và nơi ghi có.',
     'Compare providers using the same broker, account type, payout cycle and credit destination.'),
@@ -35,7 +36,7 @@ export const sections = [
       'exness-verification-status-and-next-steps', 'exness-document-upload-and-rejection',
       'exness-confirmation-methods-and-access', 'exness-security-change-and-withdrawal-hold',
       'exness-account-compromise-response', 'xmglobal-dormant-account-version-checks', 'xmglobal-order-acceptance-and-rejection',
-      'mt5-push-notification-checks'] },
+      'mt5-push-notification-checks', 'exness-chart-layout-between-devices', 'exness-terminal-price-alert-delivery'] },
   { id: 'costs', name: bi('Chi phí sau hoàn', 'Net trading costs'), summary: bi(
     'Quy đổi spread và commission về cùng đơn vị trước khi trừ khoản hoàn đã nhận.',
     'Normalize spread and commission before subtracting the rebate actually credited.'),
