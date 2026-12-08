@@ -11,7 +11,7 @@ export const sections = [
     guides: ['rebate-basics', 'rebate-coverage', 'backcomtrader-official', 'exness-rebate-records',
       'getting-started-with-rebate-terms', 'exness-rebate-eligibility-checks', 'backcom-rebate-definition',
       'mt5-demo-account-first-steps', 'mt5-position-accounting-basics', 'mt5-strategy-tester-first-checks',
-      'xmglobal-introducer-trade-eligibility'] },
+      'xmglobal-introducer-trade-eligibility', 'xmglobal-auto-rebate-enrollment'] },
   { id: 'compare', name: bi('So sánh', 'Comparisons'), summary: bi(
     'Đặt các nhà cung cấp cạnh nhau theo cùng sàn, loại tài khoản, lịch trả và nơi ghi có.',
     'Compare providers using the same broker, account type, payout cycle and credit destination.'),
@@ -65,7 +65,7 @@ export const sections = [
       'vantage-statement-email-and-export', 'vantage-missing-deposit-trace', 'exness-support-ticket-tracking',
       'exness-order-history-export-and-review', 'exness-archived-order-reconciliation',
       'xmglobal-price-error-and-trade-adjustments', 'xmglobal-trade-confirmation-and-objection',
-      'xmglobal-introducer-wallet-reconciliation'] },
+      'xmglobal-introducer-wallet-reconciliation', 'xmglobal-auto-rebate-credits', 'xmglobal-campaign-mywallet-transfers'] },
   { id: 'reference', name: bi('Dữ liệu & nguồn', 'Data & sources'), summary: bi(
     'Tra hồ sơ sàn, nguồn công bố, phương pháp kiểm tra và tài liệu dạng văn bản.',
     'Look up broker profiles, published sources, the comparison method and plain-text references.'),
@@ -75,7 +75,7 @@ export const sections = [
       'rebate-evidence-worked-cases', 'mt5-trading-report-checks', 'vantage-chart-server-time-and-sessions',
       'exness-platform-log-collection', 'exness-official-support-and-otp', 'exness-performance-chart-interpretation',
       'xmglobal-order-execution-basics', 'xmglobal-execution-venue-and-price-checks',
-      'xmglobal-introducer-commission-records'] },
+      'xmglobal-introducer-commission-records', 'xmglobal-campaign-rebate-terms'] },
 ];
 
 export const featured = ['rebate-basics', 'forex-rebate-providers', 'change-ib-existing-account',
