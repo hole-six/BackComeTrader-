@@ -38,6 +38,7 @@ import { xmGlobalOperatingTermsGuides } from './xmglobal-operating-terms-guides.
 import { xmGlobalTradeAccountGuides } from './xmglobal-trade-account-guides.mjs';
 import { xmGlobalPartnerAgreementGuides } from './xmglobal-partner-agreement-guides.mjs';
 import { xmGlobalRebateProgramGuides } from './xmglobal-rebate-program-guides.mjs';
+import { mt5ChartWorkflowGuides } from './mt5-chart-workflow-guides.mjs';
 
 const bi = (vi, en) => ({ vi, en });
 const source = (id, url, label, entity) => ({ id, url, label, entity });
@@ -112,6 +113,7 @@ export const reconciliationGuides = {
   ...xmGlobalTradeAccountGuides,
   ...xmGlobalPartnerAgreementGuides,
   ...xmGlobalRebateProgramGuides,
+  ...mt5ChartWorkflowGuides,
   'fxpayback-rebate-reconciliation': {
     title: bi('Đối soát khoản hoàn phí FXPayback', 'Reconciling FXPayback rebates'),
     lead: bi('Tra các mốc tính, hiển thị, rút và khiếu nại theo điều khoản FXPayback. BackComTrader biên soạn hướng dẫn và nhận hoa hồng từ các sàn đối tác của mình.',
