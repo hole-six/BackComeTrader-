@@ -19,6 +19,7 @@ import { publishedSpreadGuides } from './published-spread-comparisons.mjs';
 import { fxClubSpreadRebateGuides } from './fxclub-spread-rebate-comparisons.mjs';
 import { brokerWithdrawalGuides } from './broker-withdrawal-guides.mjs';
 import { vantageFundingMethodsGuides } from './vantage-funding-methods-guides.mjs';
+import { xmGlobalFundingGuides } from './xmglobal-funding-guides.mjs';
 
 const bi = (vi, en) => ({ vi, en });
 const source = (id, url, label, entity) => ({ id, url, label, entity });
@@ -74,6 +75,7 @@ export const reconciliationGuides = {
   ...fxClubSpreadRebateGuides,
   ...brokerWithdrawalGuides,
   ...vantageFundingMethodsGuides,
+  ...xmGlobalFundingGuides,
   'fxpayback-rebate-reconciliation': {
     title: bi('Đối soát khoản hoàn phí FXPayback', 'Reconciling FXPayback rebates'),
     lead: bi('Tra các mốc tính, hiển thị, rút và khiếu nại theo điều khoản FXPayback. BackComTrader biên soạn hướng dẫn và nhận hoa hồng từ các sàn đối tác của mình.',
