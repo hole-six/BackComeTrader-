@@ -710,11 +710,129 @@ html[data-theme=light] .h3-final__img, html[data-theme=light] .h3-final__coin { 
    11px + (100% - 22px) x fraction; home-v3.js keeps --pn (0..1) in step with --p. Firefox draws ::-moz-range-progress. */
 html[data-theme] .bct-range.bc-range::-webkit-slider-runnable-track { background-size: calc(11px + (100% - 22px) * var(--pn, 0)) 100%, auto; }
 
-.hxe-access{margin-top:clamp(1.75rem,5vw,3rem)}
-.hxe-access h3{font-size:clamp(1.25rem,2vw,1.55rem)}
-.hxe-access dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem;margin:1rem 0}
-.hxe-access dl>div{padding:1rem;border:1px solid var(--color-edge);border-radius:1rem;background:var(--color-surface-2)}
-.hxe-access dt{font-weight:700}
-.hxe-access dd{margin:.4rem 0 0;color:var(--color-muted);line-height:1.55}
-@media (max-width:980px){.hxe-access dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.hxe-access dl{grid-template-columns:1fr}}
+.hxe-access {
+  margin-top: clamp(2rem, 6vw, 4.5rem);
+}
+.hxe-access__panel {
+  padding: clamp(16px, 3vw, 36px);
+  border: 1px solid var(--color-accent-edge);
+  border-radius: var(--v3-r-xl);
+  background: radial-gradient(ellipse at top left, color-mix(in srgb, var(--gold-500) 12%, transparent), transparent 65%),
+    var(--color-surface-1);
+  box-shadow: inset 0 1px 0 var(--v3-hl), var(--v3-shadow);
+}
+.hxe-access h3 {
+  margin: 0 0 clamp(16px, 2.5vw, 26px);
+  font-size: clamp(1.4rem, 2.8vw, 2.25rem);
+  line-height: 1.15;
+  color: var(--color-ink);
+}
+.hxe-access h3,
+.h3-eco #h3-hub-t {
+  scroll-margin-top: 96px;
+}
+.hxe-access__tiers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.hxe-access__tier {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(14px, 1.5vw, 20px);
+  border: 1px solid var(--color-edge-soft);
+  border-radius: var(--v3-r-lg);
+  background: var(--color-surface-2);
+}
+.hxe-access__tier:nth-child(2) {
+  border-color: var(--color-accent-edge);
+  background: linear-gradient(150deg, color-mix(in srgb, var(--gold-500) 12%, var(--color-surface-2)), var(--color-surface-2) 65%);
+}
+.hxe-access__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.hxe-access__icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  border: 1px solid var(--color-edge-soft);
+  background: var(--color-well);
+}
+.hxe-access__level {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.hxe-access__tier h4 {
+  margin: 0 0 4px;
+  color: var(--color-ink);
+  font-size: clamp(1.075rem, 1.7vw, 1.3rem);
+  line-height: 1.25;
+}
+.hxe-access__condition {
+  margin: 0;
+  color: var(--color-accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.hxe-access__benefits {
+  margin: 12px 0 18px;
+  color: var(--color-ink-3);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+.hxe-access .hxe-access__cta {
+  justify-content: space-between;
+  height: auto;
+  min-height: 44px;
+  padding: 8px 12px;
+  margin-top: auto;
+  font-size: 0.875rem;
+  line-height: 1.3;
+  white-space: normal;
+}
+.hxe-access__help {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin-top: 12px;
+}
+.hxe-access__help a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--color-ink-2);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.hxe-access__help a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.hxe-access a:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+.hxe-access__help svg {
+  flex-shrink: 0;
+}
+@media (max-width: 980px) {
+  .hxe-access__tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 580px) {
+  .hxe-access__tiers { grid-template-columns: minmax(0, 1fr); }
+}

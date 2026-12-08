@@ -232,21 +232,52 @@ function ecoNodes(lang) {
     ['ai', geoHubIndex(lang), 'bc-ic-brokers'], ['cmp', L('/so-sanh-hoan-phi-cac-san'), 'bc-ic-compare'], ['app', app('/install'), 'bc-ic-app'],
   ].map(([k, href, icon]) => ({ k, href, icon, ...h[k] }));
 }
-function ecoSection(d, lang) {
-  const h = T[lang].hub; const tl = d.tools; const nodes = ecoNodes(lang); const half = Math.ceil(nodes.length / 2);
+function accessTiers(lang) {
   const vi = lang === 'vi';
   const appBase = vi ? '/vi/app' : '/app';
   const access = vi ? [
-    ['Mở cho mọi người', 'Biểu đồ, giá vàng, thư viện, công cụ trader, so sánh sàn, so sánh hoàn phí và hướng dẫn cài App.'],
-    ['Tài khoản BackComTrader', 'Đăng nhập để xem Signal trên Biểu đồ.'],
-    ['Tài khoản sàn đã xác minh', 'Mở thêm Bot EA, học viện và tải tệp chỉ báo sau khi tài khoản sàn liên kết được duyệt.'],
-    ['IB đã xác minh', 'Xem mọi tài nguyên, cùng video đào tạo dành riêng cho IB.'],
+    ['Khách', 'Không cần đăng ký', 'Xem biểu đồ, giá vàng, thư viện, công cụ trader, so sánh sàn, so sánh hoàn phí và hướng dẫn cài App.', 'Khám phá ngay'],
+    ['Thành viên', 'Đăng ký BackComTrader miễn phí', 'Đăng nhập để xem Signal trên Biểu đồ.', 'Đăng ký miễn phí'],
+    ['Trader liên kết', 'Xác minh tài khoản sàn', 'Thêm Bot EA, Học viện và tải tệp chỉ báo.', 'Xác minh tài khoản'],
+    ['Đối tác IB', 'Xác minh IB', 'Mở toàn bộ tài nguyên và video đào tạo riêng cho IB.', 'Đăng ký làm đối tác'],
   ] : [
-    ['Open to everyone', 'Charts, gold prices, library, trading tools, broker and rebate comparisons, and the app installation guide.'],
-    ['BackComTrader account', 'Sign in to view Signal on the chart.'],
-    ['Verified broker account', 'Access the EA bot, Academy and indicator files after your linked broker account is approved.'],
-    ['Verified IB', 'Access all resources, including dedicated IB training videos.'],
+    ['Guest', 'No sign-up required', 'Explore charts, gold prices, the library, trading tools, broker and rebate comparisons, and the app installation guide.', 'Explore now'],
+    ['Member', 'Create a free BackComTrader account', 'Sign in to view signals on the chart.', 'Sign up for free'],
+    ['Linked trader', 'Verify your broker account', 'Unlock the EA bot, the Academy, and indicator downloads.', 'Verify your account'],
+    ['IB partner', 'Verify your IB status', 'Access all resources and dedicated IB training videos.', 'Apply as a partner'],
   ];
+  const actions = [
+    ['bc-ic-chart-tool', '#h3-hub-t'],
+    ['bc-ic-community', `${appBase}/register?skipIntro=true`],
+    ['bc-ic-account-check', `${appBase}/rebates/connect?type=forex`],
+    ['bc-ic-partner', `/${lang}/partner#pt-form`],
+  ];
+  return `<section class="v3-wrap hxe-access" aria-labelledby="hxe-access-title">
+    <div class="hxe-access__panel">
+      <h3 id="hxe-access-title">${vi ? 'Đặc quyền theo tài khoản' : 'Access by account type'}</h3>
+      <ol class="hxe-access__tiers" role="list">${access.map(([title, condition, text, cta], i) => {
+        const [icon, href] = actions[i];
+        return `<li class="hxe-access__tier">
+          <div class="hxe-access__top">
+            <span class="hxe-access__icon">${muse(icon, 44)}</span>
+            <span class="hxe-access__level">${vi ? 'Cấp' : 'Level'} ${i + 1}</span>
+          </div>
+          <h4>${esc(title)}</h4>
+          <p class="hxe-access__condition">${esc(condition)}</p>
+          <p class="hxe-access__benefits">${esc(text)}</p>
+          <a class="v3-btn ${i === 1 ? 'v3-btn--gold' : 'v3-btn--line'} hxe-access__cta" href="${esc(href)}"><span>${esc(cta)}</span>${ARROW(16)}</a>
+        </li>`;
+      }).join('')}</ol>
+      <div class="hxe-access__help">
+        <a href="${appBase}/bot-ea#check-account">${vi ? 'Đã có tài khoản sàn? Kiểm tra để dùng Bot EA' : 'Already have a broker account? Check EA access'} ${ARROW(14)}</a>
+        ${vi ? '<a href="/vi/blog/kien-thuc/bieu-do-mien-phi">Hướng dẫn Chart miễn phí ' + ARROW(14) + '</a>' : ''}
+      </div>
+    </div>
+  </section>`;
+}
+
+function ecoSection(d, lang) {
+  const h = T[lang].hub; const tl = d.tools; const nodes = ecoNodes(lang); const half = Math.ceil(nodes.length / 2);
   const node = (n, i) => `<li><a href="${esc(n.href)}" class="hxe-node" data-eco-i="${i}" style="--i:${i % half}">
       <span class="hxe-node__ic">${muse(n.icon, 56, 'hxe-node__img')}</span>
       <span class="hxe-node__body"><span class="hxe-node__t">${esc(n.t)}${n.isNew ? `<em class="v3-new">${esc(h.isNew)}</em>` : ''}</span><span class="hxe-node__d">${esc(n.d)}</span></span>
@@ -265,12 +296,7 @@ function ecoSection(d, lang) {
       <ul class="hxe-col hxe-col--l" aria-label="${esc(h.colA)}">${nodes.slice(0, half).map((n, i) => node(n, i)).join('')}</ul>
       <ul class="hxe-col hxe-col--r" aria-label="${esc(h.colB)}">${nodes.slice(half).map((n, i) => node(n, i + half)).join('')}</ul>
     </div>
-    <section class="v3-wrap hxe-access" aria-labelledby="hxe-access-title">
-      <h3 id="hxe-access-title">${vi ? 'Đặc quyền theo tài khoản' : 'Access by account type'}</h3>
-      <dl>${access.map(([title, text]) => `<div><dt>${esc(title)}</dt><dd>${esc(text)}</dd></div>`).join('')}</dl>
-      <a class="v3-btn v3-btn--line" href="${appBase}/bot-ea#check-account">${vi ? 'Đã có tài khoản sàn? Kiểm tra để dùng Bot EA' : 'Already have a broker account? Check EA access'} ${ARROW(16)}</a>
-      ${vi ? `<a class="v3-btn v3-btn--line" href="/vi/blog/kien-thuc/bieu-do-mien-phi">Hướng dẫn Chart miễn phí ${ARROW(16)}</a>` : ''}
-    </section>
+    ${accessTiers(lang)}
     ${tl?.items?.length ? `<nav class="v3-wrap hxe-tools" aria-label="${esc(tl.h2)}"><p class="hxe-tools__t">${esc(tl.h2)}</p><ul>${tl.items.map((x) => `<li><a href="${esc(x.href)}">${esc(x.text.split(/\s[—:]\s/)[0])}</a></li>`).join('')}<li><a href="${esc(tl.more.href)}" class="is-more">${esc(tl.more.text)} ${ARROW(14)}</a></li></ul></nav>` : ''}
   </section>`;
 }
