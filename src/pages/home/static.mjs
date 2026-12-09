@@ -5,6 +5,7 @@ import { esc, data, meta, PAGES, img, seoPage, stepsFromHtml, linksFromHtml, bro
 import { consultConfig, consultChannels } from '../../layout/chrome.mjs';
 import { howTo, itemList, financialService } from '../../lib/seo.mjs';
 import { PARTNER_CODES, PARTNER_GO } from '../../config/brand.mjs';
+import { exnessVideos } from '../../lib/exness-videos.mjs';
 
 const KEYS = ['about', 'brand', 'contact', 'partner', 'community', 'signup', 'signupOk', 'referral', 'vip', 'copy', 'mediakit', 'cryptocodes'];
 
@@ -224,7 +225,7 @@ function stepIcons(listOuter, icons) {
 const L = {
   about: { story: ['Câu chuyện', 'Our story'], eco: ['Hệ sinh thái', 'Ecosystem'], how: ['Cách hoạt động', 'How it works'], journey: ['Hành trình', 'Journey'], mission: ['Sứ mệnh', 'Mission'], team: ['Đội ngũ', 'Team'] },
   contact: { topics: ['Hỗ trợ', 'Support'], faq: ['Hỏi đáp', 'FAQ'] },
-  partner: { who: ['Dành cho ai', 'Who it is for'], get: ['Quyền lợi', 'What you get'], how: ['Quy trình', 'Process'], vs: ['So sánh', 'Compare'], form: ['Đăng ký', 'Apply'], faq: ['Hỏi đáp', 'FAQ'], code: ['Mã tuyển đối tác IB', 'IB partner code'] },
+  partner: { who: ['Dành cho ai', 'Who it is for'], get: ['Quyền lợi', 'What you get'], how: ['Quy trình', 'Process'], vs: ['So sánh', 'Compare'], form: ['Đăng ký', 'Apply'], faq: ['Hỏi đáp', 'FAQ'], signUp: ['Đăng ký đối tác IB', 'IB partner signup'] },
   community: { tg: ['Kênh chính thức', 'Official channels'], all: ['Video', 'Videos'] },
   referral: { how: ['Cách hoạt động', 'How it works'] },
   vip: { benefits: ['Đặc quyền', 'Privileges'], volume: ['Thưởng volume', 'Volume bonus'] },
@@ -314,14 +315,15 @@ function v3Partner(html, lang) {
   const who = by('pt-who'); const get = by('pt-get'); const how = by('pt-how'); const vs = by('pt-vs'); const form = by('pt-form');
   const faq = take(html, 'section.st-sec-11'); const exch = take(html, 'section.st-sec-7');
   const ctas = kids(inner(take(h, '.bc-pt-cta'))).map((n) => n.outer);
-  const instr = panel(`<div class="sv3-deck"><div class="sv3-deck__art v3-inset">${take(h, '.bc-pt-art')}</div><div class="sv3-deck__side"><div class="sv3-deck__code v3-inset"><p class="v3-kicker">${esc(lab(lang, 'partner', 'code'))}</p><div class="sv3-deck__btns sv3-deck__btns--ib">${ibRows(lang)}</div></div>${addCls(logos, 'sv3-deck__logos')}</div></div>`, 'sv3-instr__panel');
+  const ibGuides = `<a class="v3-link" href="#exness-ib-videos">${lang === 'vi' ? 'Video hướng dẫn đối tác IB Exness' : 'Exness IB partner video guides'}</a>`;
+  const instr = panel(`<div class="sv3-deck"><div class="sv3-deck__art v3-inset">${take(h, '.bc-pt-art')}</div><div class="sv3-deck__side"><div class="sv3-deck__code v3-inset"><p class="v3-kicker">${esc(lab(lang, 'partner', 'signUp'))}</p><div class="sv3-deck__btns sv3-deck__btns--ib">${ibRows(lang)}</div>${ibGuides}</div>${addCls(logos, 'sv3-deck__logos')}</div></div>`, 'sv3-instr__panel');
   const training = `<a class="v3-btn v3-btn--line" href="${lang === 'vi' ? '/vi/app' : '/app'}/partner-training">${lang === 'vi' ? 'Đào tạo đối tác' : 'Partner training'}</a>`;
   const top = hero({ key: 'partner', crumb: take(h, 'nav'), chips: chip(take(h, 'p.st-text-1')), h1: take(h, 'h1'), lead: take(h, 'p.bc-pt-lead'), ctas: ctas.slice(0, 2).join('') + training, after: addCls(take(h, 'ul.bc-pt-proof'), 'sv3-proofchips'), instr, scene: 'bc-spot-handshake', attrs: attrsOf(h) });
   const s1 = sec(head(1, lab(lang, 'partner', 'who'), take(who, 'h2'), leadv(opt(who, 'p.st-text-3'))) + addCls(take(who, 'ul'), 'sv3-b4'), { attrs: attrsOf(who), cls: 'sv3-who' });
   // 02 spec sheet: the revenue-share card sticky left, the four perks as index rows right
   const gk = kids(inner(take(get, '.st-grid-18'))).map((n) => n.outer);
   const s2 = sec(`<div class="sv3-spec"><div class="sv3-spec__intro">${head(2, lab(lang, 'partner', 'get'), take(get, 'h2'))}${addCls(gk[0], 'v3-panel v3-panel--gold sv3-sticky sv3-feature')}</div><div class="sv3-spec__rows sv3-spec__rows--cards">${gk.slice(1).map((c) => addCls(c, 'sv3-spec__row')).join('')}</div></div>`, { attrs: attrsOf(get), band: true, cls: 'sv3-get' });
-  const s3 = sec(head(3, lab(lang, 'partner', 'how'), take(how, 'h2')) + addCls(take(how, 'ol'), 'sv3-tl sv3-tl--4'), { attrs: attrsOf(how), cls: 'sv3-how' });
+  const s3 = sec(head(3, lab(lang, 'partner', 'how'), take(how, 'h2')) + addCls(take(how, 'ol'), 'sv3-tl sv3-tl--4') + exnessVideos(lang, { partnersOnly: true }), { attrs: attrsOf(how), cls: 'sv3-how' });
   // 04 duel (S11): referral (dim) vs partner programme (gold), VS medallion
   const d = kids(inner(take(vs, '.st-grid-19'))).map((n) => n.outer);
   const s4 = sec(head(4, lab(lang, 'partner', 'vs'), take(vs, 'h2'), leadv(opt(vs, 'p.st-text-25'))) + `<div class="sv3-duel">${addCls(d[0], 'sv3-duel__a')}<span class="sv3-duel__vs" aria-hidden="true">VS</span>${addCls(d[1], 'v3-panel--gold sv3-duel__b')}</div>`, { attrs: attrsOf(vs), band: true, cls: 'sv3-vs' });

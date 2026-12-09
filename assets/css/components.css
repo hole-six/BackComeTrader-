@@ -848,6 +848,71 @@ html[data-theme=light] .v3-band { background: color-mix(in srgb, var(--color-sur
 @media (prefers-reduced-motion: no-preference) { .v3-btn:active { transform: translateY(1px); } }
 .v3-btn svg { flex-shrink: 0; }
 
+/* Exness video links in the broker and IB guides. */
+.exness-videos {
+  margin-block: 24px 0;
+  padding: clamp(16px, 3vw, 28px);
+  scroll-margin-top: 104px;
+  color: var(--color-ink);
+}
+.exness-videos > :is(h2, h3) {
+  margin: 0 0 6px;
+  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+  font-weight: 700;
+}
+.exness-videos > p {
+  margin: 0 0 14px;
+  color: var(--color-ink-3);
+  font-size: 0.85rem;
+}
+.exness-videos > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.exness-videos li > a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+  min-height: 56px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-edge-soft);
+  border-radius: 12px;
+  background: var(--color-surface-2);
+  color: var(--color-ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.exness-videos li > a:hover { border-color: var(--color-accent-edge); color: var(--color-accent); }
+.exness-videos li > a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.exness-videos small {
+  display: block;
+  margin-top: 2px;
+  color: var(--color-ink-4);
+  font-size: 0.73rem;
+}
+.exness-videos__play {
+  display: grid;
+  place-items: center;
+  flex: 0 0 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+.exness-videos__play::after {
+  content: "";
+  margin-inline-start: 2px;
+  border: solid transparent;
+  border-width: 5px 0 5px 8px;
+  border-inline-start-color: currentColor;
+}
+
 /* chips */
 .v3-chip { display: inline-flex; min-height: 34px; align-items: center; gap: 8px; border-radius: 999px; border: 1px solid var(--color-hairline); background: color-mix(in srgb, var(--color-surface-2) 70%, transparent); padding: 4px 14px; font-size: 13px; line-height: 1.3; font-weight: 500; color: var(--color-ink-3); transition: border-color .15s, color .15s; }
 a.v3-chip:hover { border-color: var(--color-accent-edge); color: var(--color-accent); }

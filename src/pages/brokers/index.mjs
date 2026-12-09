@@ -9,6 +9,7 @@ import { applySeo, stripTags, itemList, comparisonTable, rebateOffer, howTo, faq
 import { isSupported, isHiddenHref, isHiddenPath, venueOf, HIDDEN } from '../../config/brokers.mjs';
 import { hubV3, detailV3, compareV3 } from './v3-layout.mjs';
 import { GEO_HUB_ORIGIN } from '../../config/geo-hub.mjs';
+import { exnessVideos } from '../../lib/exness-videos.mjs';
 
 const IMG = '/assets/img/brokers';
 const localize = (s) => s
@@ -34,16 +35,16 @@ function markSkip(html) {
 // Our own /{lang}/go/<broker> redirect pages (PARTNER_GO in src/config/brand.mjs) count as signup links too.
 const sponsor = (html) => html.replace(/<a\b[^>]*href="(?:https:\/\/(?:go\.backcom\.io|one\.toexness\.com)\/|\/(?:vi|en)\/go\/(?:exness|xm|vantage)\b)[^"]*"[^>]*>/g, (a) =>
   /\brel="[^"]*\bsponsored\b/.test(a) ? a : /\brel="/.test(a) ? a.replace(/\brel="([^"]*)"/, (m, r) => `rel="${r} sponsored"`) : a.replace(/>$/, ' rel="nofollow noopener sponsored">'));
-// DECISIONS "NO backcom.io anywhere": the broker pages' "Video Guide" block (#videos, VI #video) links backcom.io's own YouTube
-// tutorials (titled "… | Backcom.io", channel @backcomio, signing up with its referral links), so it is dropped until the
-// owner publishes BackComTrader videos. Removes the balanced <div id="video(s)">…</div> and any in-page link to it.
-function dropLegacyVideos(html) {
+// Replace the old operator's tutorials in the guide, or remove the block when there are no BackComTrader videos.
+function replaceLegacyVideos(html, replacement = '') {
   const start = html.search(/<div\b[^>]*\bid="videos?"[^>]*>/);
   if (start < 0) return html;
   const tag = /<(\/?)div\b[^>]*>/g; tag.lastIndex = start; let depth = 0, m;
   while ((m = tag.exec(html))) { depth += m[1] ? -1 : 1; if (!depth) break; }
   if (!m) return html;
-  return (html.slice(0, start) + html.slice(tag.lastIndex)).replace(/<li\b[^>]*>\s*<a\b[^>]*href="#videos?"[^>]*>[\s\S]*?<\/a>\s*<\/li>/g, '').replace(/<a\b[^>]*href="#videos?"[^>]*>[\s\S]*?<\/a>/g, '');
+  const body = html.slice(0, start) + replacement + html.slice(tag.lastIndex);
+  if (replacement) return body.replace(/href="#videos?"/g, 'href="#exness-videos"');
+  return body.replace(/<li\b[^>]*>\s*<a\b[^>]*href="#videos?"[^>]*>[\s\S]*?<\/a>\s*<\/li>/g, '').replace(/<a\b[^>]*href="#videos?"[^>]*>[\s\S]*?<\/a>/g, '');
 }
 // visible FAQ = every <details> Q&A rendered in <main> (only questions that are on the page go into faqPage)
 function visibleFaq(html) {
@@ -664,8 +665,8 @@ export default async function brokers(ctx) {
     else if (/\/(broker|exchange)$/.test(url) && p.islands && (p.islands.FxTable || p.islands.CxTable)) p.body = deRateHub(data, url, p);
     // Layout v3 (docs/brand/LAYOUT-V3.md §12.2–12.4): composition only, every behaviour hook is moved whole (v3-layout.mjs)
     if (p.kind === 'forex') {
-      p.body = detailV3(dropLegacyVideos(p.body), { lang });
       const slug = url.split('/').pop();
+      p.body = detailV3(replaceLegacyVideos(p.body, slug === 'exness' ? exnessVideos(lang) : ''), { lang });
       if (['exness', 'xm', 'vantage'].includes(slug)) {
         p.body += `<aside class="bk2-sec" aria-label="${lang === 'vi' ? 'Số liệu đối chiếu' : 'Sourced data'}"><p><a href="${GEO_HUB_ORIGIN}/html/${lang}/entities/${slug}.html">${lang === 'vi' ? 'Xem số liệu có nguồn và so sánh của sàn này' : 'See the sourced facts and comparisons for this broker'}</a></p></aside>`;
       }

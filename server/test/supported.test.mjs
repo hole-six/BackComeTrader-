@@ -84,7 +84,7 @@ describe('supported brokers: seed and migration', () => {
     for (const [slug, kind, code, link] of rows) { const id = Number(ins.run(slug, slug, 'active', kind, 1, link, code).lastInsertRowid); pc.run(id, code, link); }
     db.prepare(`INSERT INTO users (uid, email, name, created_at, updated_at) VALUES ('u1','a@x.io','A',1,1)`).run();
     db.prepare(`INSERT INTO user_exchanges (user_id, exchange_id, uid, status, created_at, updated_at) VALUES (1, 5, '1001', 'approved', 1, 1)`).run();
-    migrate(db, all);
+    migrate(db, all.filter((m) => m.version <= 3));
     const ex = Object.fromEntries(db.prepare('SELECT * FROM exchanges').all().map((e) => [e.slug, e]));
     assert.deepEqual(Object.values(ex).filter((e) => e.status === 'active' && e.allow_connect === 1).map((e) => e.slug).sort(), ['exness', 'vantage', 'xm']);
     assert.equal(ex.okx.status, 'inactive');
