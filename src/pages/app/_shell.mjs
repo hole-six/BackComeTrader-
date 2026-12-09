@@ -51,13 +51,10 @@ export const LANGS = ['en', 'vi'];
 export const both = (fn) => LANGS.map((l) => fn(l));
 export const appUrl = (lang, path = '') => (lang === 'vi' ? '/vi/app' : '/app') + (path === '/' ? '' : path);
 export const VERSION = '3'; // '2' was served with a one-year immutable cache for ~2.5 h on 2026-12-03 (nginx ?v= rule, now ?h=): new URLs
-// Partner links + codes shown in the app (docs/DECISIONS.md "Exness partner codes", docs/PARTNER-CODES.md). Exness = the
-// owner's rebate link and code bc1000; Vantage = the owner's link, code backcomtrader; XM = code BACKCOMTRADER, but the XM
-// client link is still pending owner, so XM opens the official site (src/config/brand.mjs PARTNER_GO). The client reads
-// them from #ap-boot (boot.partners).
+// Trading-account signup links and codes exposed to the app via #ap-boot (boot.partners).
 export const PARTNERS = Object.freeze({
   exness: { name: 'Exness', href: PARTNER_GO.exness.href, code: BRAND.referralCode, pending: false },
-  xm: { name: 'XM', href: PARTNER_GO.xm.href, code: PARTNER_CODES.xm.code, pending: true },
+  xm: { name: 'XM', href: PARTNER_GO.xm.href, code: PARTNER_CODES.xm.code, pending: false },
   vantage: { name: 'Vantage', href: PARTNER_GO.vantage.href, code: PARTNER_CODES.vantage.code, pending: false },
 });
 

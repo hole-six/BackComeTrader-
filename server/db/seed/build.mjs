@@ -8,7 +8,7 @@
 // link or code: those were the old site's partner accounts, and "NO backcom.io anywhere" bans its redirector links.
 // Partner links of supported brokers never point at the old redirector: go.backcom.io/<broker> becomes the site's own
 // target for that broker (src/config/brand.mjs PARTNER_GO; Exness = https://one.toexness.com/a/bc1000, code bc1000;
-// Vantage = the owner's link, code backcomtrader; XM = code BACKCOMTRADER, xm.com until the owner sends the XM client link).
+// Vantage = the owner's link, code backcomtrader; XM = code BACKCOMTRADER).
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -30,9 +30,8 @@ function partnerLink(slug, url) {
   return url;
 }
 
-// IB partner recruitment ("Mã tuyển đối tác IB", owner 2026-12-04): Exness doitacsan, XM DOITACSAN (affs.click/fd5EX),
-// Vantage backcomtrader (the same link as clients). src/config/brand.mjs PARTNER_CODES.
-const IB = Object.fromEntries(Object.entries(PARTNER_CODES || {}).filter(([, c]) => c.ib && c.ibUrl).map(([k, c]) => [k, { code: c.ib, url: c.ibUrl }]));
+// IB registration URLs and optional codes from the public site configuration.
+const IB = Object.fromEntries(Object.entries(PARTNER_CODES).filter(([, c]) => c.ibUrl).map(([k, c]) => [k, { code: c.ib, url: c.ibUrl }]));
 const pct = (v) => { const s = String(v ?? ''); const n = Number(s.replace(/[^\d.]/g, '')); return s.includes('%') && Number.isFinite(n) ? n : null; };
 /** "Standard · 40% spread" with label "Standard" -> "40% spread" */
 const noteOf = (tier, label) => (tier && label && tier.startsWith(label) ? tier.slice(label.length).replace(/^\s*[·—-]\s*/, '').trim() : '');
@@ -66,7 +65,7 @@ function displayFromBrokerJson(b, codes) {
     account_types: types,
     highlight: false,
     // the values the static pages were built with: the site swaps them for the live ones (assets/js/broker-live.js)
-    aliases: { codes: codes.map((c) => c.code), links: codes.map((c) => c.link).filter(Boolean), ib_codes: ib ? [ib.code] : [], ib_links: ib ? [ib.url] : [] },
+    aliases: { codes: codes.map((c) => c.code), links: codes.map((c) => c.link).filter(Boolean), ib_codes: ib?.code ? [ib.code] : [], ib_links: ib ? [ib.url] : [] },
   };
 }
 

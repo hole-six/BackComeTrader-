@@ -62,15 +62,15 @@ export function seedDisplay(db, { now = Date.now, file = SEED_FILE } = {}) {
 }
 
 /**
- * Owner partner codes 2026-12-04 (docs/PARTNER-CODES.md): XM code BCGLOBAL -> BACKCOMTRADER + IB DOITACSAN
- * (https://affs.click/fd5EX); Vantage supervip/standard -> backcomtrader, one link for clients and IB. Runs at every start
+ * Migrate the legacy XM / Vantage partner codes to the owner's codes (docs/PARTNER-CODES.md). Runs at every start
  * but only touches a row whose partner code is still one of the OLD values, so it applies once and never overwrites a
  * later admin edit. The old code / link join display_aliases so the static pages swap them live (broker-live.js); the new
  * code becomes the default partner_codes row and the old one stays as a non-default row (like an admin display save).
  */
 export const VANTAGE_LINK = 'https://www.vantagemarkets.com/vi/?affid=MzIzNjAxODY=&invitecode=backcomtrader';
 export const OWNER_PARTNER_UPDATES = Object.freeze([
-  Object.freeze({ slug: 'xm', oldCodes: ['BCGLOBAL'], code: 'BACKCOMTRADER', oldLinks: [], link: null, ib_code: 'DOITACSAN', ib_url: 'https://affs.click/fd5EX' }),
+  Object.freeze({ slug: 'xm', oldCodes: ['BCGLOBAL'], code: 'BACKCOMTRADER', oldLinks: ['https://www.xm.com/', 'https://www.xm.com'], link: 'https://affs.click/oetd7',
+    ib_code: null, ib_url: 'https://clicks.pipaffiliates.com/c?c=723646&l=vi&p=101' }),
   Object.freeze({ slug: 'vantage', oldCodes: ['supervip', 'standard'], code: 'backcomtrader',
     oldLinks: ['https://www.vantagemarkets.com/', 'https://www.vantagemarkets.com', 'https://www.vantagemarkets.com/vi/?affid=MzIzNjkzNjE=&invitecode=standard'],
     link: VANTAGE_LINK, ib_code: 'backcomtrader', ib_url: VANTAGE_LINK }),

@@ -297,13 +297,13 @@ function v3Contact(html, lang) {
 }
 
 // ---------------------------------------------------------------- partner
-// IB partner recruitment links + codes, one row per supported broker (owner 2026-12-04, src/config/brand.mjs PARTNER_CODES):
-// Exness doitacsan, XM DOITACSAN (affs.click/fd5EX), Vantage backcomtrader (one link for clients and IB).
+// An IB signup link can be used without a code, as with XM.
 function ibRows(lang) {
   const vi = lang === 'vi';
-  return Object.entries(PARTNER_CODES).filter(([, c]) => c.ib && c.ibUrl).map(([slug, c]) => {
+  return Object.entries(PARTNER_CODES).filter(([, c]) => c.ibUrl).map(([slug, c]) => {
     const n = PARTNER_GO[slug]?.name || slug;
-    return `<div class="sv3-ibrow" data-ib-broker="${esc(slug)}"><a href="${esc(c.ibUrl)}" target="_blank" rel="noopener sponsored" data-track="cta_click" data-track-id="partner_hero_${esc(slug)}_ib" class="st-btn-1 bc-press">${vi ? `Đăng Ký Đối Tác IB ${esc(n)}` : `Join As ${slug === 'vantage' ? 'A' : 'An'} ${esc(n)} IB`}</a><button type="button" data-copy="${esc(c.ib)}" aria-label="${vi ? `Sao chép mã đối tác IB ${esc(n)} ${esc(c.ib)}` : `Copy ${esc(n)} IB code ${esc(c.ib)}`}" class="st-btn-1 bc-press">${vi ? 'Mã IB' : 'IB code'}: <strong>${esc(c.ib)}</strong></button></div>`;
+    const copy = c.ib ? `<button type="button" data-copy="${esc(c.ib)}" aria-label="${vi ? `Sao chép mã đối tác IB ${esc(n)} ${esc(c.ib)}` : `Copy ${esc(n)} IB code ${esc(c.ib)}`}" class="st-btn-1 bc-press">${vi ? 'Mã IB' : 'IB code'}: <strong>${esc(c.ib)}</strong></button>` : '';
+    return `<div class="sv3-ibrow" data-ib-broker="${esc(slug)}"><a href="${esc(c.ibUrl)}" target="_blank" rel="noopener sponsored" data-track="cta_click" data-track-id="partner_hero_${esc(slug)}_ib" class="st-btn-1 bc-press">${vi ? `Đăng Ký Đối Tác IB ${esc(n)}` : `Join As ${slug === 'vantage' ? 'A' : 'An'} ${esc(n)} IB`}</a>${copy}</div>`;
   }).join('');
 }
 function v3Partner(html, lang) {

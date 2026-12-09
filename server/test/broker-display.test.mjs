@@ -12,6 +12,8 @@ import { SEED_FILE, seedExchanges, seedDisplay, applyOwnerPartnerCodes, VANTAGE_
 import { displayFields } from '../lib/broker-display.mjs';
 
 const PW = 'Secret123';
+const XM_CLIENT_LINK = 'https://affs.click/oetd7';
+const XM_IB_LINK = 'https://clicks.pipaffiliates.com/c?c=723646&l=vi&p=101';
 async function verified(t, email) {
   await t.client().post('/api/auth/register', { name: email.split('@')[0], email, password: PW });
   const link = linkFrom((await t.mails()).at(-1), '/api/auth/verify?token=');
@@ -38,9 +40,10 @@ describe('broker display: seed + migration 0004', () => {
     assert.deepEqual([ex.ib_code, ex.ib_url], ['doitacsan', 'https://one.toexness.com/a/doitacsan']);
     assert.deepEqual(by.xm.display.account_types.filter((t) => t.default).map((t) => [t.name, t.per_lot_usd]), [['Standard / Standard Micro', 18]]);
     assert.equal(by.xm.display.ib_share_pct, 90);
-    // owner codes 2026-12-04 (docs/PARTNER-CODES.md)
     assert.equal(by.xm.ref_code, 'BACKCOMTRADER');
-    assert.deepEqual([by.xm.display.ib_code, by.xm.display.ib_url], ['DOITACSAN', 'https://affs.click/fd5EX']);
+    assert.equal(by.xm.auto_link, XM_CLIENT_LINK);
+    assert.deepEqual([by.xm.display.ib_code, by.xm.display.ib_url], [null, XM_IB_LINK]);
+    assert.deepEqual(by.xm.display.aliases.ib_codes, []);
     assert.equal(by.vantage.ref_code, 'backcomtrader');
     assert.equal(by.vantage.auto_link, VANTAGE_LINK);
     assert.deepEqual([by.vantage.display.ib_code, by.vantage.display.ib_url], ['backcomtrader', VANTAGE_LINK]);
@@ -66,7 +69,7 @@ describe('broker display: seed + migration 0004', () => {
     assert.equal(applyOwnerPartnerCodes(db, { now: () => 5 }), 2);
     const row = (s) => db.prepare('SELECT * FROM exchanges WHERE slug = ?').get(s);
     const xm = row('xm'); const v = row('vantage');
-    assert.deepEqual([xm.ref_code, xm.auto_link, xm.ib_code, xm.ib_url], ['BACKCOMTRADER', 'https://www.xm.com/', 'DOITACSAN', 'https://affs.click/fd5EX']);
+    assert.deepEqual([xm.ref_code, xm.auto_link, xm.ib_code, xm.ib_url], ['BACKCOMTRADER', XM_CLIENT_LINK, null, XM_IB_LINK]);
     assert.deepEqual([v.ref_code, v.auto_link, v.ib_code, v.ib_url], ['backcomtrader', VANTAGE_LINK, 'backcomtrader', VANTAGE_LINK]);
     assert.deepEqual(JSON.parse(xm.display_aliases).codes, ['BCGLOBAL'], 'the old code is announced so the static pages swap it');
     assert.deepEqual(JSON.parse(v.display_aliases).codes, ['supervip', 'standard']);
@@ -80,6 +83,29 @@ describe('broker display: seed + migration 0004', () => {
     db.prepare(`UPDATE exchanges SET ref_code = 'vnew', ib_code = NULL WHERE slug = 'vantage'`).run();
     assert.equal(applyOwnerPartnerCodes(db, { now: () => 7 }), 0);
     assert.deepEqual([row('vantage').ref_code, row('vantage').ib_code], ['vnew', null]);
+  });
+
+  test('0010 separates XM client and IB signup for the existing XM row', () => {
+    const db = new DatabaseSync(':memory:');
+    try {
+      const migrations = loadMigrations();
+      migrate(db, migrations.filter((m) => m.version < 10));
+      seedExchanges(db);
+      seedDisplay(db);
+      const row = () => db.prepare("SELECT id, ref_code, auto_link, ib_code, ib_url FROM exchanges WHERE slug = 'xm'").get();
+      db.prepare("UPDATE exchanges SET auto_link = 'https://www.xm.com/', ib_code = 'DOITACSAN', ib_url = 'https://affs.click/fd5EX' WHERE slug = 'xm'").run();
+      db.prepare("UPDATE partner_codes SET link = 'https://www.xm.com/' WHERE exchange_id = ? AND is_default = 1").run(row().id);
+      const other = () => db.prepare("SELECT slug, ref_code, auto_link, ib_code, ib_url FROM exchanges WHERE slug IN ('exness', 'vantage') ORDER BY slug").all();
+      const before = other();
+
+      assert.deepEqual(migrate(db, migrations), ['0010_xm_signup_links.sql']);
+      assert.deepEqual([row().ref_code, row().auto_link, row().ib_code, row().ib_url], ['BACKCOMTRADER', XM_CLIENT_LINK, null, XM_IB_LINK]);
+      assert.equal(db.prepare('SELECT link FROM partner_codes WHERE exchange_id = ? AND is_default = 1').get(row().id).link, XM_CLIENT_LINK);
+      assert.deepEqual(other(), before);
+      assert.deepEqual(migrate(db, migrations), []);
+    } finally {
+      db.close();
+    }
   });
 
   test('0004 on an already-seeded live database: the start-up backfill fills the 3 brokers, admin edits survive restarts', () => {

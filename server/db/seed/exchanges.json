@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06",
+ "generated": "2026-12-09",
  "source": "src/data/brokers.json",
  "supported": [
   "exness",
@@ -116,7 +116,7 @@
    "order_id": 2,
    "rate_pct": 90,
    "ref_code": "BACKCOMTRADER",
-   "auto_link": "https://www.xm.com/",
+   "auto_link": "https://affs.click/oetd7",
    "tutorial_url": null,
    "rules": {
     "kind": "forex",
@@ -127,7 +127,7 @@
    "partner_codes": [
     {
      "code": "BACKCOMTRADER",
-     "link": "https://www.xm.com/",
+     "link": "https://affs.click/oetd7",
      "label": "web-en",
      "is_default": true
     }
@@ -137,8 +137,8 @@
     "payout_cadence": "daily",
     "payout_time": "8–9h (UTC+7)",
     "payout_time_en": "01:00–02:00 UTC",
-    "ib_code": "DOITACSAN",
-    "ib_url": "https://affs.click/fd5EX",
+    "ib_code": null,
+    "ib_url": "https://clicks.pipaffiliates.com/c?c=723646&l=vi&p=101",
     "account_types": [
      {
       "key": "standard",
@@ -165,13 +165,11 @@
       "BACKCOMTRADER"
      ],
      "links": [
-      "https://www.xm.com/"
+      "https://affs.click/oetd7"
      ],
-     "ib_codes": [
-      "DOITACSAN"
-     ],
+     "ib_codes": [],
      "ib_links": [
-      "https://affs.click/fd5EX"
+      "https://clicks.pipaffiliates.com/c?c=723646&l=vi&p=101"
      ]
     }
    }

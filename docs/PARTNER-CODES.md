@@ -10,8 +10,8 @@ Exchanges → gold eye, GET /api/public/brokers).
 | Exness | client rebate signup ("Link backcom full 100% tự động") | https://one.toexness.com/a/bc1000 | **bc1000** |
 | Exness | IB partner recruitment ("Mã tuyển đối tác IB") | https://one.toexness.com/a/doitacsan | **doitacsan** |
 | Vantage | clients AND IB (one link) | https://www.vantagemarkets.com/vi/?affid=MzIzNjAxODY=&invitecode=backcomtrader | **backcomtrader** |
-| XM | client signup | **TODO: XM client link: waiting for owner** (/{lang}/go/xm → https://www.xm.com/ without referral) | **BACKCOMTRADER** ("nhập mã BACKCOMTRADER khi đăng ký") |
-| XM | IB partner recruitment | https://affs.click/fd5EX | **DOITACSAN** |
+| XM | client signup | https://affs.click/oetd7 | **BACKCOMTRADER** |
+| XM | IB partner recruitment | [XM IB signup](https://clicks.pipaffiliates.com/c?c=723646&l=vi&p=101) | No code |
 
 /{lang}/go/exness|vantage|xm are real nginx 302s (deploy/nginx-backcomtrader.vn.conf, also on the VPS) with the static
 fallback pages built from PARTNER_GO. The Vantage "move my account under IB" e-mail uses IB **32360186** (the number
