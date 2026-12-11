@@ -44,7 +44,7 @@ export async function botEa(ctx) {
   let table = null;
   const draw = () => {
     $('[data-tabs]', el).innerHTML = tabsHtml([['requests', L('Yêu cầu IB', 'IB applications')], ['eligible', L('Khách đủ điều kiện', 'Eligible customers')]], view, 'data-view')
-      + (view === 'requests' ? `<label class="ad-row ad-sm">${L('Sàn', 'Broker')} <select class="ad-input" data-ib-broker><option value="">${L('Tất cả', 'All')}</option><option value="exness">Exness</option><option value="xm">XM</option></select></label>` : '');
+      + (view === 'requests' ? `<label class="ad-row ad-sm">${L('Sàn', 'Broker')} <select class="ad-input" data-ib-broker><option value="">${L('Tất cả', 'All')}</option><option value="exness">Exness</option><option value="xm">XM</option><option value="vantage">Vantage</option></select></label>` : '');
     const filter = $('[data-ib-broker]', el);
     if (filter) { filter.value = broker; filter.onchange = () => { broker = filter.value; table.state.page = 1; table.reload(); }; }
     $('[data-t]', el).innerHTML = '';

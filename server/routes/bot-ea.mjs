@@ -21,7 +21,7 @@ export const BOT_EA_BROKERS = Object.freeze(['exness', 'xm', 'vantage']);
 export const BOT_EA_SETTING = 'bot_ea';
 export const DEFAULT_TELEGRAM_URL = 'https://t.me/backcomtradervn';
 export const IB_LINK = 'https://one.toexness.com/a/doitacsan';
-const IB_BROKER_NAMES = Object.freeze({ exness: 'Exness', xm: 'XM' });
+const IB_BROKER_NAMES = Object.freeze({ exness: 'Exness', xm: 'XM', vantage: 'Vantage' }); // Vantage IB: owner 2026-12-11
 const IB_BROKERS = Object.keys(IB_BROKER_NAMES);
 const IB_STATUS = ['pending', 'approved', 'rejected'];
 const TRANSITIONS = { pending: ['approved', 'rejected'], approved: ['rejected'], rejected: ['approved'] };
@@ -36,7 +36,7 @@ export function registerBotEaRoutes(route, app) {
   db.exec(`CREATE TABLE IF NOT EXISTS bot_ea_ib_requests (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-    broker TEXT NOT NULL DEFAULT 'exness' CHECK (broker IN ('exness', 'xm')),
+    broker TEXT NOT NULL DEFAULT 'exness' CHECK (broker IN ('exness', 'xm', 'vantage')),
     ib_account TEXT NOT NULL,
     note TEXT,
     status TEXT NOT NULL DEFAULT 'pending',
@@ -51,6 +51,26 @@ export function registerBotEaRoutes(route, app) {
   const P = (s) => db.prepare(s);
   if (!P('PRAGMA table_info(bot_ea_ib_requests)').all().some((column) => column.name === 'broker')) {
     db.exec("ALTER TABLE bot_ea_ib_requests ADD COLUMN broker TEXT NOT NULL DEFAULT 'exness' CHECK (broker IN ('exness', 'xm'))");
+  }
+  // tables made before Vantage IB (CHECK allowed exness / xm only): rebuild once with the same rows
+  const tableSql = P("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'bot_ea_ib_requests'").get()?.sql || '';
+  if (!tableSql.includes("'vantage'")) {
+    const cols = 'id, user_id, broker, ib_account, note, status, reject_reason, decided_by, decided_at, created_at, updated_at';
+    db.exec('BEGIN');
+    try {
+      db.exec(`CREATE TABLE bot_ea_ib_requests_v2 (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        broker TEXT NOT NULL DEFAULT 'exness' CHECK (broker IN ('exness', 'xm', 'vantage')),
+        ib_account TEXT NOT NULL, note TEXT, status TEXT NOT NULL DEFAULT 'pending', reject_reason TEXT,
+        decided_by INTEGER, decided_at INTEGER, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL);
+        INSERT INTO bot_ea_ib_requests_v2 (${cols}) SELECT ${cols} FROM bot_ea_ib_requests;
+        DROP TABLE bot_ea_ib_requests;
+        ALTER TABLE bot_ea_ib_requests_v2 RENAME TO bot_ea_ib_requests;
+        CREATE INDEX IF NOT EXISTS bot_ea_ib_user ON bot_ea_ib_requests(user_id, id);
+        CREATE INDEX IF NOT EXISTS bot_ea_ib_status ON bot_ea_ib_requests(status, created_at);`);
+      db.exec('COMMIT');
+    } catch (e) { db.exec('ROLLBACK'); throw e; }
   }
   db.exec('CREATE INDEX IF NOT EXISTS bot_ea_ib_user_broker ON bot_ea_ib_requests(user_id, broker, id)');
   const log = (ctx, actor, action, targetId, payload) => audit.log(actor, action, { targetType: 'bot_ea_ib_request', targetId, payload, ip: ctx.ip });
@@ -69,7 +89,7 @@ export function registerBotEaRoutes(route, app) {
   const latestIb = (userId, broker) => P('SELECT * FROM bot_ea_ib_requests WHERE user_id = ? AND broker = ? ORDER BY id DESC LIMIT 1').get(userId, broker);
   const latestIbRows = (userId) => IB_BROKERS.map((broker) => latestIb(userId, broker)).filter(Boolean);
   const recruitmentLinks = () => Object.fromEntries(
-    P("SELECT slug, ib_url FROM exchanges WHERE slug IN ('exness', 'xm') AND status = 'active'").all()
+    P("SELECT slug, ib_url FROM exchanges WHERE slug IN ('exness', 'xm', 'vantage') AND status = 'active'").all()
       .filter(({ slug, ib_url }) => app.venues.has(slug) && (slug === 'exness' || URL_RE.test(ib_url || '')))
       .map(({ slug, ib_url }) => [slug, URL_RE.test(ib_url || '') ? ib_url : IB_LINK]),
   );

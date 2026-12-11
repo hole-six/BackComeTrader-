@@ -66,7 +66,7 @@ export async function init(rootArg) {
     ? { pending: 'Đang xác minh', approved: 'Đã duyệt', rejected: 'Chưa được duyệt' }
     : { pending: 'Under review', approved: 'Approved', rejected: 'Not approved' };
   let latestView;
-  const brokerLabel = (broker) => broker === 'xm' ? 'XM' : 'Exness';
+  const brokerLabel = (broker) => ({ xm: 'XM', vantage: 'Vantage' }[broker] || 'Exness');
 
   function setCond(key, state, text) {
     const li = root.querySelector(`[data-cond="${key}"]`); if (!li) return;

@@ -1,7 +1,7 @@
 // BackComTrader /app — Bot EA (Nam Anh EA, MT5 for Windows) for partners: /app/bot-ea, /vi/app/bot-ea.
 // Owner rule (docs/DECISIONS.md "Bot EA partner rule", 2026-12-03): the bot is free for partners only. Partner = an
 // Exness / XM / Vantage account linked in the app and approved by an admin, OR an IB registration under our recruitment
-// link (Exness or XM) approved by an admin. The page shows the two ways, the live checklist and, for eligible users
+// link (Exness, XM or Vantage) approved by an admin. The page shows the two ways, the live checklist and, for eligible users
 // only, the Telegram group button. The group URL is NEVER in this HTML or in the JS: assets/js/app/bot-ea.js reads it
 // from GET /api/user/bot-ea (server/routes/bot-ea.mjs), which only sends it to eligible users.
 import { appPage, both, esc, icon, appUrl } from './_shell.mjs';
@@ -9,7 +9,7 @@ import { muse } from './tools-kit.mjs';
 import { SUPPORTED, VENUES } from '../../config/brokers.mjs';
 import { EA_NAME, PARTNER_CODES } from '../../config/brand.mjs';
 
-const IB_BROKERS = ['exness', 'xm'];
+const IB_BROKERS = ['exness', 'xm', 'vantage'];
 const BROKERS = SUPPORTED.filter((s) => VENUES[s] && VENUES[s].kind === 'forex').map((s) => ({ slug: s, name: VENUES[s].name }));
 
 const S = {
@@ -34,7 +34,7 @@ const S = {
     w1s3: 'Chờ admin duyệt', w1s3d: 'Khi tài khoản được duyệt, Bot EA tự mở khoá trên trang này.',
     openAt: 'Mở tài khoản', linkCta: 'Liên kết tài khoản',
     way2: 'Cách 2 · Đăng ký làm đối tác IB', way2Tag: 'Dành cho IB',
-    w2s1: 'Đăng ký qua link đối tác của sàn', w2s1d: 'Exness dùng mã doitacsan. Với XM, đăng ký qua link IB của BackComTrader.',
+    w2s1: 'Đăng ký qua link đối tác của sàn', w2s1d: 'Exness dùng mã doitacsan, Vantage dùng mã backcomtrader. Với XM, đăng ký qua link IB của BackComTrader.',
     w2s2: 'Gửi yêu cầu xác minh', w2s2d: 'Chọn sàn và nhập mã đối tác hiển thị trong cổng IB. Với XM, hãy dùng ID đối tác, khác với Client ID giao dịch.',
     w2s3: 'Chờ admin đối chiếu và duyệt', w2s3d: 'Sau khi được duyệt, bạn có thể dùng Bot EA và xem Đào tạo đối tác.',
     ibCta: 'Đăng ký IB',
@@ -69,7 +69,7 @@ const S = {
     w1s3: 'Wait for admin approval', w1s3d: 'Once the account is approved, the Bot EA unlocks on this page.',
     openAt: 'Open account', linkCta: 'Link an account',
     way2: 'Way 2 · Register as an IB', way2Tag: 'For IB partners',
-    w2s1: 'Register with the broker’s IB link', w2s1d: 'Use code doitacsan for Exness. For XM, sign up with the BackComTrader IB link.',
+    w2s1: 'Register with the broker’s IB link', w2s1d: 'Use code doitacsan for Exness and backcomtrader for Vantage. For XM, sign up with the BackComTrader IB link.',
     w2s2: 'Send a verification request', w2s2d: 'Select the broker and enter the partner ID from your IB portal. For XM, your partner ID is separate from your trading Client ID.',
     w2s3: 'Wait for verification and approval', w2s3d: 'Once approved, you can use Bot EA and access Partner Training.',
     ibCta: 'Register as an IB',

@@ -178,4 +178,17 @@ describe('Bot EA partner gate', () => {
     assert.equal(await training(bob), true, 'existing Exness approval still unlocks training');
     assert.equal((await bob.get('/api/user/bot-ea')).body.data.ib_request.broker, 'exness');
   });
+
+  test('Vantage IB (code backcomtrader): request, admin filter and approval', async () => {
+    const before = (await alice.get('/api/user/bot-ea')).body.data;
+    assert.ok(before.ib_links.vantage.includes('vantagemarkets.com'), JSON.stringify(before.ib_links));
+    const req = await alice.post('/api/user/bot-ea/ib-request', { broker: 'vantage', ib_account: 'VT-77001' });
+    assert.equal(req.status, 201, JSON.stringify(req.body));
+    const queue = (await admin.get('/api/admin/bot-ea/ib-requests?broker=vantage')).body.data.ib_requests;
+    assert.deepEqual(queue.map(({ broker, ib_account }) => [broker, ib_account]), [['vantage', 'VT-77001']]);
+    assert.equal((await admin.req('PATCH', `/api/admin/bot-ea/ib-requests/${req.body.data.id}/status`, { json: { status: 'approved' } })).status, 200);
+    const after = (await alice.get('/api/user/bot-ea')).body.data;
+    assert.ok(after.ib_requests.some((r) => r.broker === 'vantage' && r.status === 'approved'));
+    assert.match(t.app.db.prepare("SELECT sql FROM sqlite_master WHERE name = 'bot_ea_ib_requests'").get().sql, /'vantage'/);
+  });
 });
