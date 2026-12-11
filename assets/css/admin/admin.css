@@ -451,30 +451,46 @@ html[data-theme=light] .ad-table thead th { background: #FAF9F5; }
 .ad-table.is-compact td { padding: .5625rem .875rem; } .ad-table.is-compact thead th { padding: .5rem .875rem; }
 
 /* Broker account reviews: keep action names visible and large enough to tap. */
+.ad-page:has(> .ad-fx-links) { max-width: none; }
 .ad-fx-links { container-type: inline-size; }
 .ad-fx-links .ad-ph-a button,
 .ad-fx-links .ad-tb-r button,
 .ad-fx-links .ad-pg-b,
-.ad-fx-actions button { min-height: 44px; min-width: 44px; }
+.ad-fx-action-row button { min-height: 44px; min-width: 44px; }
 .ad-fx-links .ad-tb-r button { padding-inline: .875rem; }
-.ad-fx-links .ad-table .c-act { width: 24rem; min-width: 20rem; }
+.ad-fx-links .ad-table { table-layout: fixed; }
+.ad-fx-links .ad-table .c-act { width: 34%; text-align: left; }
+.ad-fx-links .ad-fx-status { width: 8.375rem; }
+.ad-fx-links .ad-fx-date { width: 9rem; }
 .ad-fx-links .ad-table td { overflow-wrap: anywhere; }
-.ad-fx-actions { display: grid; gap: .375rem; }
-.ad-fx-action-row { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .375rem; }
-.ad-fx-actions button { padding-inline: .625rem; font-size: .8125rem; }
+.ad-fx-links :is(.ad-cell-user, .ad-cell-ex, .ad-cell-ex > div) { min-width: 0; }
+.ad-fx-links .ad-cell-ex .ad-badge { white-space: normal; }
+.ad-fx-metrics { display: flex; flex-wrap: wrap; gap: .25rem .75rem; font-size: .8125rem; }
+.ad-fx-metrics > span { white-space: nowrap; }
+.ad-fx-actions { display: grid; gap: .5rem; }
+.ad-fx-action-row { display: flex; flex-wrap: wrap; gap: .5rem .625rem; }
+.ad-fx-action-row button { padding-inline: .75rem; }
+.ad-fx-action-row [data-act="review"] { padding-inline: 1rem; }
 
-@container (max-width: 74rem) {
+@container (77rem < width < 90rem) {
+  .ad-fx-links .ad-table :is(th, td) { padding-inline: .6875rem; }
+}
+
+@container (77rem < width < 95rem) {
+  .ad-fx-links .ad-table .c-act { width: 32rem; }
+}
+
+@container (max-width: 77rem) {
   .ad-fx-links .ad-tw { overflow: visible; }
   .ad-fx-links .ad-table, .ad-fx-links .ad-table thead { display: block; }
-  .ad-fx-links .ad-table tbody { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr)); }
+  .ad-fx-links .ad-table tbody { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 32rem), 1fr)); }
   .ad-fx-links .ad-table thead tr { display: flex; border-bottom: 1px solid var(--ad-line); }
   .ad-fx-links .ad-table thead th { display: none; }
   .ad-fx-links .ad-table thead .is-sort { display: flex; align-items: center; position: static; min-height: 44px; border: 0; }
   .ad-fx-links .ad-table tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: .625rem; padding: .875rem; border: 1px solid var(--ad-line); }
   .ad-fx-links .ad-table td { display: block; grid-column: 1 / -1; padding: 0; border: 0; }
-  .ad-fx-links .ad-table td.ad-fx-status, .ad-fx-links .ad-table td.ad-fx-date { grid-column: auto; align-self: center; }
+  .ad-fx-links .ad-table td.ad-fx-status, .ad-fx-links .ad-table td.ad-fx-date { grid-column: auto; align-self: center; width: auto; }
   .ad-fx-links .ad-table td.c-act { width: 100%; min-width: 0; margin-top: .25rem; }
-  .ad-fx-action-row { justify-content: flex-start; }
   .ad-fx-links .ad-tb-r .ad-hide-sm { display: inline; }
 }
 .ad-cell-user { display: flex; align-items: center; gap: .75rem; min-width: 12rem; }

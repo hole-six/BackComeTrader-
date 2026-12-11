@@ -346,22 +346,29 @@ const FX_STATUS = {
   inactive: L('Ngừng liên kết', 'Inactive'),
 };
 const fxStatusBadge = (status) => badge(status, FX_STATUS[status] || L('Không rõ', 'Unknown'));
-const fxMetrics = (x) => `${L('Hoàn phí', 'Rebate')} <b class="ad-num">${fmt.money(cents(x, 'rebate'))}</b> · ${L('Khối lượng', 'Volume')} ${fmt.compact(x.volume)} · ${fmt.num(x.lots)} lot`;
+const fxMetrics = (x) => `<span class="ad-fx-metrics">
+  <span>${L('Hoàn phí', 'Rebate')} <b class="ad-num">${fmt.money(cents(x, 'rebate'))}</b></span>
+  <span>${L('Khối lượng', 'Volume')} ${fmt.compact(x.volume)}</span>
+  <span>${fmt.num(x.lots)} lot</span>
+</span>`;
 const fxAction = (action, ic, label, cls = 'ad-btn-2') => `<button type="button" class="${cls}" data-act="${action}">${icon(ic)}<span>${esc(label)}</span></button>`;
 
 function fxActions(x) {
+  const pending = x.status === 'pending';
+  const view = fxAction('view', 'eye', L('Chi tiết', 'Details'));
+  const checks = (x.xm_api ? fxAction('xmapi', 'shieldCheck', L('Kiểm tra XM', 'Check XM')) : '')
+    + (x.exness_api ? fxAction('exapi', 'shieldCheck', L('Kiểm tra Exness', 'Check Exness')) : '');
+  const tools = fxAction('sync', 'refresh', L('Đồng bộ', 'Sync'))
+    + fxAction('history', 'clock', L('Lịch sử', 'History'))
+    + fxAction('delete', 'trash', L('Xóa', 'Delete'), 'ad-btn-danger');
+  if (!pending && !checks) return `<div class="ad-fx-action-row">${view}${tools}</div>`;
   return `<div class="ad-fx-actions">
     <div class="ad-fx-action-row">
-      ${fxAction('view', 'eye', L('Chi tiết', 'Details'))}
-      ${x.status === 'pending' ? fxAction('approve', 'check', L('Duyệt', 'Approve'), 'ad-btn-ok') + fxAction('reject', 'x', L('Từ chối', 'Reject'), 'ad-btn-danger') : ''}
+      ${pending ? fxAction('review', 'checkCircle', L('Phê duyệt', 'Review'), 'ad-btn') : ''}
+      ${view}
+      ${pending ? '' : checks}
     </div>
-    <div class="ad-fx-action-row">
-      ${x.xm_api ? fxAction('xmapi', 'shieldCheck', L('Kiểm tra XM', 'Check XM')) : ''}
-      ${x.exness_api ? fxAction('exapi', 'shieldCheck', L('Kiểm tra Exness', 'Check Exness')) : ''}
-      ${fxAction('sync', 'refresh', L('Đồng bộ', 'Sync'))}
-      ${fxAction('history', 'clock', L('Lịch sử', 'History'))}
-      ${fxAction('delete', 'trash', L('Xóa', 'Delete'), 'ad-btn-danger')}
-    </div>
+    <div class="ad-fx-action-row">${pending ? checks : ''}${tools}</div>
   </div>`;
 }
 
@@ -395,7 +402,7 @@ export async function forexExchanges(ctx) {
         const check = exApi(x);
         return exCell(x.exchange.name, fxAccount(x) + (check ? `<br>${check}` : ''));
       } },
-      { key: 'data', label: L('Dữ liệu liên kết', 'Connection data'), csv: (x) => fmt.money(cents(x, 'rebate')), render: (x) => `<span class="ad-xs">${fxMetrics(x)}</span><br><span class="ad-xs ad-muted">${L('Đồng bộ lần cuối', 'Last sync')}: ${x.last_sync_at ? rel(x.last_sync_at) : '—'}</span>${x.status === 'rejected' && x.reject_reason ? `<br><span class="ad-xs t-err">${L('Lý do', 'Reason')}: ${esc(x.reject_reason)}</span>` : ''}` },
+      { key: 'data', label: L('Dữ liệu liên kết', 'Connection data'), csv: (x) => fmt.money(cents(x, 'rebate')), render: (x) => `${fxMetrics(x)}<span class="ad-xs ad-muted">${L('Đồng bộ lần cuối', 'Last sync')}: ${x.last_sync_at ? rel(x.last_sync_at) : '—'}</span>${x.status === 'rejected' && x.reject_reason ? `<br><span class="ad-xs t-err">${L('Lý do', 'Reason')}: ${esc(x.reject_reason)}</span>` : ''}` },
       { key: 'status', label: L('Trạng thái', 'Status'), cls: 'ad-fx-status', sort: true, render: (x) => fxStatusBadge(x.status) },
       { key: 'created_at', label: L('Ngày tạo', 'Created'), cls: 'ad-fx-date', sort: true, render: (x) => `<span class="ad-xs ad-nowrap">${dateTime(x.created_at)}</span>` },
       { key: 'actions', label: L('Thao tác', 'Actions'), cls: 'c-act', nohide: true, render: fxActions },
@@ -413,29 +420,43 @@ export async function forexExchanges(ctx) {
         </dl>`,
         footer: `<button type="button" class="ad-btn-2" data-close>${L('Đóng', 'Close')}</button>`,
       }),
-      approve: async (x) => {
-        // E-mail links can be approved with the MT account or client UID from the partner area.
-        const byEmail = !x.account_number && String(x.uid || '').includes('@');
+      review: async (x) => {
         const check = exApi(x);
-        const desc = `${esc(x.exchange.name)} · ${fxAccount(x)}${check ? `<br>${check}` : ''}`;
-        const input = byEmail ? { label: L('Số tài khoản MT / UID khách (khu vực đối tác, tùy chọn)', 'MT account / client UID (partner area, optional)') } : null;
-        const result = await confirm({
-          title: L('Duyệt liên kết tài khoản sàn?', 'Approve broker account link?'),
-          desc, tone: 'ok', confirmLabel: L('Duyệt', 'Approve'), input,
-          run: (v) => api.patch(`/api/admin/user-forex-exchanges/${x.id}/status`, { status: 'approved', ...(byEmail && typeof v === 'string' && v ? { account_number: v } : {}) }),
+        const desc = `${esc(userName(x.user))}<br>${esc(x.exchange.name)} · ${fxAccount(x)}${check ? `<br>${check}` : ''}`;
+        const choice = await formDialog({
+          title: L('Phê duyệt tài khoản sàn', 'Review broker account'), desc, size: 'sm', grid: false,
+          fields: [{ name: 'decision', label: L('Quyết định', 'Decision'), type: 'select', required: true,
+            options: [['', L('Chọn quyết định', 'Select a decision')], ['approved', L('Duyệt liên kết', 'Approve connection')], ['rejected', L('Từ chối liên kết', 'Reject connection')]],
+          }],
+          submitLabel: L('Tiếp tục', 'Continue'),
         });
-        // Cancellation resolves to false. An empty optional input resolves to an empty string.
-        if (result !== false) { toast(L('Đã duyệt liên kết.', 'Connection approved.')); table.reload(); }
-      },
-      reject: async (x) => {
+        if (!choice) return;
+
+        const status = choice.decision;
+        const rejecting = status === 'rejected';
+        // E-mail links can be approved with the MT account or client UID from the partner area.
+        const canRecordAccount = !rejecting && !x.account_number && String(x.uid || '').includes('@');
+        const input = rejecting
+          ? { label: L('Lý do từ chối', 'Rejection reason'), textarea: true, required: true }
+          : canRecordAccount ? { label: L('Số tài khoản MT / UID khách (khu vực đối tác, tùy chọn)', 'MT account / client UID (partner area, optional)') } : null;
         const result = await confirm({
-          title: L('Từ chối liên kết tài khoản sàn?', 'Reject broker account link?'),
-          desc: L('Khách hàng sẽ thấy lý do bạn nhập.', 'The customer will see the reason you enter.'),
-          tone: 'danger', confirmLabel: L('Từ chối', 'Reject'),
-          input: { label: L('Lý do từ chối', 'Rejection reason'), textarea: true, required: true },
-          run: (r) => api.patch(`/api/admin/user-forex-exchanges/${x.id}/status`, { status: 'rejected', reject_reason: r }),
+          title: rejecting ? L('Xác nhận từ chối liên kết?', 'Confirm rejection?') : L('Xác nhận duyệt liên kết?', 'Confirm approval?'),
+          desc: rejecting ? `${desc}<br>${L('Khách hàng sẽ thấy lý do bạn nhập.', 'The customer will see the reason you enter.')}` : desc,
+          tone: rejecting ? 'danger' : 'ok',
+          confirmLabel: rejecting ? L('Xác nhận từ chối', 'Confirm rejection') : L('Xác nhận duyệt', 'Confirm approval'),
+          input,
+          run: (value) => {
+            const payload = { status };
+            if (rejecting) payload.reject_reason = value;
+            if (canRecordAccount && value) payload.account_number = value;
+            return api.patch(`/api/admin/user-forex-exchanges/${x.id}/status`, payload);
+          },
         });
-        if (result) { toast(L('Đã từ chối liên kết.', 'Connection rejected.')); table.reload(); }
+        // An approved link can have an empty optional account input. Only false means cancel.
+        if (result !== false) {
+          toast(rejecting ? L('Đã từ chối liên kết.', 'Connection rejected.') : L('Đã duyệt liên kết.', 'Connection approved.'));
+          table.reload();
+        }
       },
       exapi: async (x) => {
         const r = await api.post(`/api/admin/user-forex-exchanges/${x.id}/exness-check`, {});

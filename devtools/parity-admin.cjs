@@ -238,7 +238,33 @@ async function customers(browser) {
   await cp.ctx.close();
   if (want('ADM-23')) {
     await go(page, '/admin/user-forex-exchanges');
-    check('ADM-23', 'Forex links: view / approve / reject / sync / history / delete actions and Bulk Sync', (await page.locator('[data-act="history"]').count()) > 0 && (await page.locator('[data-act="sync"]').count()) > 0 && (await page.locator('[data-act="view"]').count()) > 0 && (await page.locator('[data-bulk-sync]').count()) === 1);
+    const review = page.locator('[data-act="review"]').first();
+    check('ADM-23.a', 'Broker links use one review button alongside the existing account actions', (await review.count()) === 1 && (await page.locator('[data-act="approve"], [data-act="reject"]').count()) === 0 && (await page.locator('[data-act="history"]').count()) > 0 && (await page.locator('[data-act="sync"]').count()) > 0 && (await page.locator('[data-act="view"]').count()) > 0 && (await page.locator('[data-bulk-sync]').count()) === 1);
+    const statusWrites = async () => (await apiLog(page)).filter((url) => /^PATCH \/api\/admin\/user-forex-exchanges\/\d+\/status$/.test(url)).length;
+    const choose = async (decision) => {
+      await review.click();
+      const d = await dialog(page);
+      await d.locator('[name="decision"]').selectOption(decision);
+      await d.locator('[data-submit]').click();
+      const confirmDialog = await dialog(page);
+      await confirmDialog.locator('[data-ok]').waitFor();
+      return confirmDialog;
+    };
+    let d = await choose('approved');
+    const askedApproval = /Xác nhận duyệt liên kết/.test(await d.innerText());
+    await d.locator('[data-close]').last().click();
+    check('ADM-23.b', 'The approval confirmation can be cancelled without saving a decision', askedApproval && await statusWrites() === 0);
+    d = await choose('rejected');
+    await d.locator('[data-ok]').click();
+    const reasonRequired = /Vui lòng nhập lý do/.test(await d.innerText()) && await statusWrites() === 0;
+    await d.locator('textarea').fill('Tài khoản không khớp thông tin liên kết.');
+    await d.locator('[data-ok]').click();
+    await page.getByText('Đã từ chối liên kết.', { exact: true }).waitFor();
+    check('ADM-23.c', 'Rejection saves only after confirming with a reason', reasonRequired && await statusWrites() === 1);
+    d = await choose('approved');
+    await d.locator('[data-ok]').click();
+    await page.getByText('Đã duyệt liên kết.', { exact: true }).waitFor();
+    check('ADM-23.d', 'Approval saves after the final confirmation', await statusWrites() === 2);
   }
   if (want('ADM-17')) {
     await go(page, '/admin/consult');
