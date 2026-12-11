@@ -65,9 +65,9 @@ export const FOUNDERS = Object.freeze([
 // redirector (go.backcom.io/<broker>); they now go through our own /{lang}/go/<broker> pages (static fallback pages + real
 // 302s in deploy/nginx-backcomtrader.vn.conf), which open these targets. Owner codes 2026-12-04 (docs/PARTNER-CODES.md):
 //   Exness  client https://one.toexness.com/a/bc1000 (bc1000) · IB https://one.toexness.com/a/doitacsan (doitacsan)
-//   Vantage one link for clients and IB: VANTAGE_LINK below, code backcomtrader
+//   Vantage one link for clients and IB: VANTAGE_LINK below, code backcomtrader (open-live-account path, owner 2026-12-10)
 //   XM      client https://affs.click/oetd7 (BACKCOMTRADER) · IB signup via PipAffiliates (no code, owner 2026-12-09)
-export const VANTAGE_LINK = 'https://www.vantagemarkets.com/vi/?affid=MzIzNjAxODY=&invitecode=backcomtrader';
+export const VANTAGE_LINK = 'https://www.vantagemarkets.com/vi/open-live-account/?affid=MzIzNjAxODY=&invitecode=backcomtrader';
 export const PARTNER_GO = Object.freeze({
   exness: Object.freeze({ name: 'Exness', href: 'https://one.toexness.com/a/bc1000' }),
   xm: Object.freeze({ name: 'XM', href: 'https://affs.click/oetd7' }),

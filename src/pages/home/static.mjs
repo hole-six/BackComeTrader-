@@ -5,7 +5,7 @@ import { esc, data, meta, PAGES, img, seoPage, stepsFromHtml, linksFromHtml, bro
 import { consultConfig, consultChannels } from '../../layout/chrome.mjs';
 import { howTo, itemList, financialService } from '../../lib/seo.mjs';
 import { PARTNER_CODES, PARTNER_GO } from '../../config/brand.mjs';
-import { exnessVideos } from '../../lib/exness-videos.mjs';
+import { exnessVideos } from '../../lib/broker-videos.mjs';
 
 const KEYS = ['about', 'brand', 'contact', 'partner', 'community', 'signup', 'signupOk', 'referral', 'vip', 'copy', 'mediakit', 'cryptocodes'];
 

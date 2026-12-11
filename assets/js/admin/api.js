@@ -118,6 +118,9 @@ export function listOf(r, key) {
 }
 /** Human message for a failed call (403 root admin, 409 duplicate, 422 validation, demo/offline). */
 const CODES = {
+  xm_check_failed: ['Chưa hỏi được XM (token sai, XM lỗi, hoặc tài khoản không thuộc mình). Bấm kiểm tra lại hoặc kiểm tay trong XM Partners.', 'XM could not be asked (token, XM error, or not ours). Re-check or look it up in XM Partners.'],
+  xm_not_our_client: ['XM không thấy số tài khoản này dưới tài khoản đối tác của bạn.', 'XM does not list this account under your partner accounts.'],
+  xm_not_configured: ['Chưa cài token API XM.', 'XM API tokens are not set up.'],
   exness_check_failed: ['Chưa hỏi được Exness, thử lại sau ít phút.', 'Exness could not be asked, try again shortly.'],
   exness_not_our_client: ['Exness không xác nhận khách này thuộc IB của bạn.', 'Exness does not list this customer under your IB.'],
   exness_other_code: ['Khách thuộc mã link khác, không phải bc1000 / doitacsan.', 'The client is on another link code.'],

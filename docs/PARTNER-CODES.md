@@ -9,7 +9,7 @@ Exchanges → gold eye, GET /api/public/brokers).
 |---|---|---|---|
 | Exness | client rebate signup ("Link backcom full 100% tự động") | https://one.toexness.com/a/bc1000 | **bc1000** |
 | Exness | IB partner recruitment ("Mã tuyển đối tác IB") | https://one.toexness.com/a/doitacsan | **doitacsan** |
-| Vantage | clients AND IB (one link) | https://www.vantagemarkets.com/vi/?affid=MzIzNjAxODY=&invitecode=backcomtrader | **backcomtrader** |
+| Vantage | clients AND IB (one link) | https://www.vantagemarkets.com/vi/open-live-account/?affid=MzIzNjAxODY=&invitecode=backcomtrader | **backcomtrader** |
 | XM | client signup | https://affs.click/oetd7 | **BACKCOMTRADER** |
 | XM | IB partner recruitment | [XM IB signup](https://clicks.pipaffiliates.com/c?c=723646&l=vi&p=101) | No code |
 

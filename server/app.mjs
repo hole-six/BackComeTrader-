@@ -43,7 +43,7 @@ import { registerHubRoutes } from './routes/hub.mjs';
 import { registerHubReplayRoutes } from './routes/hub-replay.mjs';
 import { registerHubListRoutes } from './routes/hub-lists.mjs';
 import { createHubData } from './lib/hubdata/index.mjs';
-import { seedExchanges, hideUnsupported, seedDisplay, applyOwnerPartnerCodes } from './lib/seed.mjs';
+import { seedExchanges, hideUnsupported, seedDisplay, applyOwnerPartnerCodes, applyVantageLink } from './lib/seed.mjs';
 import { createVenues } from './lib/supported.mjs';
 import { Money } from './services/money.mjs';
 import { Affiliate } from './services/affiliate.mjs';
@@ -51,7 +51,9 @@ import { Rewards } from './services/rewards.mjs';
 import { createIntegrations } from './integrations/index.mjs';
 import { Jobs } from './jobs.mjs';
 import { ExnessSync } from './integrations/exness-sync.mjs';
+import { XmCheck } from './integrations/xm-partner.mjs';
 import { registerAdminExnessRoutes } from './routes/admin-exness.mjs';
+import { registerAdminXmRoutes } from './routes/admin-xm.mjs';
 import { PartnerPostbacks } from './integrations/partner-postback.mjs';
 import { ReportInbox } from './integrations/report-inbox.mjs';
 import { registerPartnerReportRoutes } from './routes/partner-reports.mjs';
@@ -157,6 +159,7 @@ export function createApp({ config, mailTransport = null, now = Date.now, fetchI
   app.money = new Money(app);
   app.affiliate = new Affiliate(app);
   app.exness = new ExnessSync(app); // Exness Partnership API (dormant until exness-setup.mjs wrote the keys)
+  app.xm = new XmCheck(app); // XM Trader Verification API (dormant until xm-api-setup.mjs wrote the tokens)
   app.rewards = new Rewards(app);
   app.postbacks = new PartnerPostbacks(app); // XM / Vantage registration postbacks (dormant until <BROKER>_POSTBACK_TOKEN)
   app.reportInbox = new ReportInbox(app); // XM / Vantage report files by e-mail (dormant until REPORT_INBOX_*)
@@ -164,6 +167,7 @@ export function createApp({ config, mailTransport = null, now = Date.now, fetchI
   hideUnsupported(db, { now, venues: app.venues });
   seedDisplay(db, { now }); // broker display fields (migration 0004) for rows that have none yet
   applyOwnerPartnerCodes(db, { now }); // owner XM / Vantage codes 2026-12-04: replaces only the old known values, once
+  applyVantageLink(db, { now }); // owner 2026-12-10: Vantage signup page moved; old link only
 
   const routes = new Map(); // exact path -> {METHOD: handler}
   const patterns = []; // [{path, re, keys, methods}] for paths with :params (and a trailing *rest)
@@ -212,6 +216,7 @@ export function createApp({ config, mailTransport = null, now = Date.now, fetchI
       telegram: telegram.configured ? 'configured' : 'not_configured',
       oanda: config.oanda?.configured ? 'configured' : 'not_configured',
       exness: app.exness?.configured ? 'configured' : 'not_configured',
+      xm: app.xm?.configured ? 'configured' : 'not_configured',
     },
   }));
   registerAuthRoutes(route, app);
@@ -226,6 +231,7 @@ export function createApp({ config, mailTransport = null, now = Date.now, fetchI
   registerAdminContentRoutes(route, app);
   registerAdminOpsRoutes(route, app);
   registerAdminExnessRoutes(route, app); // /api/admin/integrations/exness/*
+  registerAdminXmRoutes(route, app); // /api/admin/integrations/xm/*
   registerPartnerReportRoutes(route, app); // /api/partner/postback/*, /api/admin/partner/* (XM, Vantage)
   registerTelegramRoutes(route, app);
   registerBotEaRoutes(route, app); // Bot EA for partners (app.botEa)

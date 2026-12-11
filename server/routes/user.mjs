@@ -670,7 +670,7 @@ export function registerUserRoutes(route, app) {
   route('GET', '/api/user/user-forex-exchanges', (ctx) => {
     const u = requireUser(ctx);
     ok(ctx.res, P(`${FX_JOIN} WHERE f.user_id = ? ORDER BY f.created_at DESC`).all(u.id).map((r) => {
-      const state = app.exness?.customerState(r, u.email);
+      const state = app.exness?.customerState(r, u.email) || app.xm?.customerState(r);
       return state ? { ...forexShape(r), broker_check: state, ...(state === 'broker_pays' ? { broker_paid_usd: app.exness.brokerPaidFor(r.id) } : {}) } : forexShape(r);
     }));
   });
@@ -731,6 +731,7 @@ export function registerUserRoutes(route, app) {
     const codeSent = byEmail && mailer.configured;
     if (codeSent) sendCode(u, 'fx_email', { bound: { fx: id }, minutes: 10, to: clean.email, action: u.locale === 'en' ? 'confirm your CFD account' : 'xác nhận tài khoản CFD', summary: `${ex.name} ${uid}` });
     if (ex.slug === 'exness') app.exness?.verifyLinkSoon(id); // Exness Partnership API: under bc1000 / doitacsan? (no-op without keys)
+    if (ex.slug === 'xm') app.xm?.verifyLinkSoon(id); // XM Trader Verification API: under our XM affiliate accounts? (no-op without tokens)
     ok(ctx.res, forexShape(P(`${FX_JOIN} WHERE f.id = ?`).get(id), { codeSent }), 'created', 201);
   });
   route('GET', '/api/user/user-forex-exchanges/:id', (ctx) => ok(ctx.res, forexShape(myFx(ctx, requireUser(ctx)))));
@@ -749,6 +750,7 @@ export function registerUserRoutes(route, app) {
     // a new identifier needs its own proof
     P(`UPDATE user_forex_exchanges SET uid = ?, connection_data = ?, status = 'pending', reject_reason = NULL, email_verified_at = NULL, account_number = NULL, updated_at = ? WHERE id = ?`).run(merged[key], JSON.stringify(merged), app.now(), r.id);
     if (r.ex_slug === 'exness') app.exness?.verifyLinkSoon(r.id);
+    if (r.ex_slug === 'xm') app.xm?.verifyLinkSoon(r.id);
     ok(ctx.res, forexShape(P(`${FX_JOIN} WHERE f.id = ?`).get(r.id)));
   });
   route('DELETE', '/api/user/user-forex-exchanges/:id', (ctx) => {

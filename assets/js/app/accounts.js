@@ -126,6 +126,13 @@ async function connectPage() {
     if (waiting) { rechecks++; setTimeout(() => loadFx().then(render), 3000); }
     const vi = LANG !== 'en';
     const paid = Number(c.broker_paid_usd || 0).toFixed(2);
+    const xm = norm(g.slug) === 'xm';
+    if (xm && (s === 'found' || s === 'not_found')) {
+      const t2 = s === 'found'
+        ? (vi ? `✓ XM xác nhận tài khoản ${c.uid} thuộc đối tác của chúng tôi. Yêu cầu đang chờ duyệt.` : `✓ XM confirms account ${c.uid} is under our partner account. Your request is waiting for approval.`)
+        : (vi ? `✗ XM chưa thấy tài khoản ${c.uid} thuộc đối tác của chúng tôi. Hãy mở tài khoản qua link BackComTrader (mã BACKCOMTRADER) hoặc mở thêm tài khoản theo video hướng dẫn, rồi gửi lại số tài khoản mới.` : `✗ XM does not list account ${c.uid} under our partner account. Open an account through the BackComTrader link (code BACKCOMTRADER), or an additional one as the guide shows, then send the new account number.`);
+      return `<p class="m-step__d" role="status"><b>${esc(t2)}</b></p>`;
+    }
     const text = {
       other_code: vi ? `✗ Tài khoản này đang thuộc link giới thiệu khác của ${g.name}, không thuộc chương trình hoàn phí trên web.` : `✗ This account belongs to a different ${g.name} referral link and is not part of this rebate programme.`,
       broker_pays: vi ? `✓ ${g.name} xác nhận. Hoàn phí được ${g.name} trả thẳng vào tài khoản giao dịch của bạn hằng ngày, web không cộng thêm vào ví. ${g.name} đã trả: ${paid} USD.` : `✓ Confirmed by ${g.name}. ${g.name} pays your rebate straight into your trading account every day, so nothing is added to your wallet here. Paid by ${g.name}: ${paid} USD.`,
@@ -154,7 +161,9 @@ async function connectPage() {
       if (g.allow_connect) {
         const s1 = fx.have === 'new' ? `<p class="m-step__d m-mt3">${esc(C('v2.fx_s1_text', { exchange: g.name }))}</p>${regRow(g, eS, ek)}${pendingNote(g)}` : `<div class="m-s1ex"><p class="m-step__d">${esc(C('v2.fx_existing_intro', { exchange: g.name }))}</p>${existingGuide(g)}<p class="m-step__x">${esc(C('v2.fx_existing_help'))} <a href="mailto:backcomtrader.vn@gmail.com" class="m-inl">backcomtrader.vn@gmail.com</a></p><div class="m-s1ex__f"><span>${esc(C('v2.fx_existing_next'))}</span><a href="${docsHref(g)}#existing" class="m-step__link">${esc(C('v2.fx_existing_full'))}${icon('right', 'm-ic m-ic--35')}</a></div></div>`;
         let s2;
-        if (ib) {
+        if (ib && L && L.broker_check && norm(g.slug) === 'xm' && !fx.adding) {
+          s2 = brokerCheck(g, L);
+        } else if (ib) {
           const fld = (k, val, ph, label) => `<label class="m-fld"><span>${esc(label)}</span><input name="${k}" inputmode="numeric" autocomplete="off" maxlength="12" value="${esc(val)}" placeholder="${esc(ph)}" aria-invalid="${fx.errField === k}" class="m-input m-input--lg m-input--mono"></label>`;
           const dis = fx.busy || (!ib.byAccount && fx.ibUid.length < 4) || fx.ibAcc.length < 4 || !fx.ibEmail.trim();
           s2 = `<form class="m-ibform" data-ibform novalidate><p class="m-step__d">${esc(C(ib.byAccount ? 'v2.ib_s2_text_account' : 'v2.ib_s2_text', { label: ibLabel, exchange: g.name }))}</p><div class="m-ibgrid">${ib.byAccount ? '' : fld('uid', fx.ibUid, C(`v2.ib.${norm(g.slug)}.uid_ph`), ibLabel)}${fld('account', fx.ibAcc, C('v2.ib_account_ph'), C('v2.ib_account'))}</div><label class="m-fld"><span>${esc(C('v2.ib_email_label', { exchange: g.name }))}</span><input name="email" type="email" inputmode="email" autocomplete="email" maxlength="190" value="${esc(fx.ibEmail)}" placeholder="${esc(C('v2.ib_email_ph'))}" aria-invalid="${fx.errField === 'email'}" aria-describedby="ib-email-help" class="m-input m-input--lg"><span id="ib-email-help" class="m-fld__help">${esc(C('v2.ib_email_help', { exchange: g.name }))}</span></label>${fx.err && fx.errField === 'email' ? `<p class="m-ferr" role="alert">${esc(fx.err)}</p>` : ''}<button type="submit" class="m-btn m-btn--lg" ${dis ? 'disabled' : ''}>${fx.busy ? icon('refresh', 'm-ic m-ic--4 m-spin') : ''}${esc(C('v2.ib_verify'))}</button>${fx.err && fx.errField !== 'email' ? `<p class="m-ferr">${esc(fx.err)}</p>` : ''}<p class="m-step__x">${esc(C(`v2.ib.${norm(g.slug)}.where`))}</p></form>`;

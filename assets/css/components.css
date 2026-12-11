@@ -1273,3 +1273,7 @@ html[data-theme=light] .bc-gate-box { background: var(--color-white); }
 }
 /* 1280-1365: room for the featured star in the pill (VI labels are the widest) */
 @media (min-width: 1280px) and (max-width: 1365.98px) { .bc-hd3 .bc-bar-item { padding-inline: 11px; } .bc-hd3-main { gap: 12px; } }
+/* Exness guides: customers (Backcom) and IB partners as two groups, each with its own signup link. */
+.exness-videos__group + .exness-videos__group { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--color-edge-soft); }
+.exness-videos__group > :is(h3, h4) { margin: 0 0 10px; font-size: 1rem; font-weight: 700; }
+.exness-videos__cta { margin: 0 0 12px; }

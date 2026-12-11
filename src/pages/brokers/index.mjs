@@ -9,7 +9,7 @@ import { applySeo, stripTags, itemList, comparisonTable, rebateOffer, howTo, faq
 import { isSupported, isHiddenHref, isHiddenPath, venueOf, HIDDEN } from '../../config/brokers.mjs';
 import { hubV3, detailV3, compareV3 } from './v3-layout.mjs';
 import { GEO_HUB_ORIGIN } from '../../config/geo-hub.mjs';
-import { exnessVideos } from '../../lib/exness-videos.mjs';
+import { brokerVideos } from '../../lib/broker-videos.mjs';
 
 const IMG = '/assets/img/brokers';
 const localize = (s) => s
@@ -43,7 +43,8 @@ function replaceLegacyVideos(html, replacement = '') {
   while ((m = tag.exec(html))) { depth += m[1] ? -1 : 1; if (!depth) break; }
   if (!m) return html;
   const body = html.slice(0, start) + replacement + html.slice(tag.lastIndex);
-  if (replacement) return body.replace(/href="#videos?"/g, 'href="#exness-videos"');
+  const anchor = /id="([a-z]+-videos)"/.exec(replacement)?.[1];
+  if (anchor) return body.replace(/href="#videos?"/g, `href="#${anchor}"`);
   return body.replace(/<li\b[^>]*>\s*<a\b[^>]*href="#videos?"[^>]*>[\s\S]*?<\/a>\s*<\/li>/g, '').replace(/<a\b[^>]*href="#videos?"[^>]*>[\s\S]*?<\/a>/g, '');
 }
 // visible FAQ = every <details> Q&A rendered in <main> (only questions that are on the page go into faqPage)
@@ -666,7 +667,7 @@ export default async function brokers(ctx) {
     // Layout v3 (docs/brand/LAYOUT-V3.md §12.2–12.4): composition only, every behaviour hook is moved whole (v3-layout.mjs)
     if (p.kind === 'forex') {
       const slug = url.split('/').pop();
-      p.body = detailV3(replaceLegacyVideos(p.body, slug === 'exness' ? exnessVideos(lang) : ''), { lang });
+      p.body = detailV3(replaceLegacyVideos(p.body, brokerVideos(slug, lang)), { lang });
       if (['exness', 'xm', 'vantage'].includes(slug)) {
         p.body += `<aside class="bk2-sec" aria-label="${lang === 'vi' ? 'Số liệu đối chiếu' : 'Sourced data'}"><p><a href="${GEO_HUB_ORIGIN}/html/${lang}/entities/${slug}.html">${lang === 'vi' ? 'Xem số liệu có nguồn và so sánh của sàn này' : 'See the sourced facts and comparisons for this broker'}</a></p></aside>`;
       }

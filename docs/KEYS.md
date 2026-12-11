@@ -583,6 +583,19 @@ uid,trading_volume,fee_profit
 51234568,2.10,10.50
 ```
 
+### 5.4a XM: API kiểm tài khoản (Trader Verification, có từ 09/12/2026)
+
+XM cấp cho mỗi tài khoản đối tác một token, gửi làm hai nửa (nửa 1 riêng, nửa 2 qua e-mail); token = nửa 1 + nửa 2. Có hai tài khoản đối tác: **khách** (link affs.click/oetd7, mã BACKCOMTRADER) và **IB** (link PipAffiliates). API duy nhất: `GET https://mypartners.xm.com/api/traders/{số tài khoản}` với `Authorization: Bearer <token>`, trả 200 (thuộc mình), 404 (không thấy), 401 (token sai, hoặc không được xem).
+
+Cài trên VPS (nhập ẩn bốn nửa; nhập lẫn nửa 1 của hai tài khoản cũng được, lệnh tự hỏi XM để ghép đúng):
+
+```
+sudo /opt/node24/bin/node /var/www/backcomtrader/api/xm-api-setup.mjs
+sudo /opt/node24/bin/node /var/www/backcomtrader/api/xm-api-setup.mjs --login=<số TK XM chắc chắn của mình>   # nếu lần đầu chưa xác nhận được
+```
+
+Sau khi cài: mỗi yêu cầu liên kết XM mới được hỏi XM tự động; trang Admin > Forex links hiện "Thuộc XM (tài khoản khách/IB)" hoặc "Không thuộc"; không duyệt được tài khoản XM không thuộc mình. Token coi như mật khẩu: không gửi qua chat; nếu đã lộ, xin XM cấp lại rồi chạy lại lệnh trên.
+
 ### 5.4 XM: postback + hộp thư báo cáo (XM không có API công khai)
 
 **Sự thật:** XM không công bố tài liệu API. Trung tâm trợ giúp đối tác của XM ghi "có tích hợp API" và "có tích hợp

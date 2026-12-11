@@ -439,7 +439,8 @@ export function registerAdminFinanceRoutes(route, app) {
     const total = P(`SELECT COUNT(*) AS n FROM user_forex_exchanges f JOIN exchanges e ON e.id = f.exchange_id JOIN users u ON u.id = f.user_id ${w}`).get(...args).n;
     const rows = P(`${FX_JOIN} ${w} ORDER BY f.created_at ${q.get('sort_direction') === 'asc' ? 'ASC' : 'DESC'} LIMIT ? OFFSET ?`).all(...args, perPage, offset);
     const checks = app.exness ? app.exness.checksFor(rows.filter((r) => r.ex_slug === 'exness').map((r) => r.id)) : new Map();
-    ok(ctx.res, { user_forex_exchanges: rows.map((r) => ({ ...forexShape(r, { admin: true }), ...(r.ex_slug === 'exness' ? { exness_check: checks.get(r.id) || null, exness_api: Boolean(app.exness?.configured) } : {}) })), pagination: pageInfo(total, page, perPage, rows.length) });
+    const xmChecks = app.xm?.configured ? app.xm.checksFor(rows.filter((r) => r.ex_slug === 'xm').map((r) => r.id)) : new Map();
+    ok(ctx.res, { user_forex_exchanges: rows.map((r) => ({ ...forexShape(r, { admin: true }), ...(r.ex_slug === 'exness' ? { exness_check: checks.get(r.id) || null, exness_api: Boolean(app.exness?.configured) } : {}), ...(r.ex_slug === 'xm' && app.xm?.configured ? { xm_check: xmChecks.get(r.id) || null, xm_api: true } : {}) })), pagination: pageInfo(total, page, perPage, rows.length) });
   });
   route('POST', '/api/admin/user-forex-exchanges/sync-bulk', (ctx) => {
     requireAdmin(app, ctx, 'links.decide');
@@ -449,7 +450,7 @@ export function registerAdminFinanceRoutes(route, app) {
     requireAdmin(app, ctx, 'links.read');
     const r = P(`${FX_JOIN} WHERE f.id = ?`).get(idParam(ctx));
     if (!r) return fail(ctx.res, 404, 'not_found');
-    ok(ctx.res, { ...forexShape(r, { admin: true }), ...(r.ex_slug === 'exness' ? { exness_check: app.exness?.checkFor(r.id) || null, exness_api: Boolean(app.exness?.configured) } : {}) });
+    ok(ctx.res, { ...forexShape(r, { admin: true }), ...(r.ex_slug === 'exness' ? { exness_check: app.exness?.checkFor(r.id) || null, exness_api: Boolean(app.exness?.configured) } : {}), ...(r.ex_slug === 'xm' && app.xm?.configured ? { xm_check: app.xm.checkFor(r.id), xm_api: true } : {}) });
   });
   route('PATCH', '/api/admin/user-forex-exchanges/:id/status', async (ctx) => {
     const me = requireAdmin(app, ctx, 'links.decide');
@@ -468,6 +469,10 @@ export function registerAdminFinanceRoutes(route, app) {
     if (acct && !/^[A-Za-z0-9_-]{4,32}$/.test(acct)) throw new HttpError(422, 'validation_failed', { errors: { account_number: ['invalid'] } });
     if (b.status === 'approved' && r.ex_slug === 'exness' && app.exness?.configured) {
       const problem = await app.exness.approvalProblem(id, acct);
+      if (problem) throw new HttpError(409, problem);
+    }
+    if (b.status === 'approved' && r.ex_slug === 'xm' && app.xm?.configured) {
+      const problem = await app.xm.approvalProblem(id, acct);
       if (problem) throw new HttpError(409, problem);
     }
     if (acct && P(`SELECT 1 FROM user_forex_exchanges WHERE exchange_id = ? AND id <> ? AND status IN ('pending','approved') AND (uid = ? OR account_number = ?)`).get(r.exchange_id, id, acct, acct)) {
