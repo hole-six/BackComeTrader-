@@ -76,7 +76,13 @@ describe('Google Sheets report', () => {
     t.app.db.prepare('UPDATE users SET referred_by = ? WHERE id = ?').run(uid('ann@example.com'), uid('bob@example.com'));
     const ins = t.app.db.prepare(`INSERT INTO user_forex_exchanges (user_id, exchange_id, uid, account_number, status, reject_reason, rebate_earned_cents, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?)`);
     const now = t.app.now();
-    ins.run(uid('ann@example.com'), xmId, '5551234', null, 'approved', null, 1250, now, now);
+    const xmLink = Number(ins.run(uid('ann@example.com'), xmId, '5551234', null, 'approved', null, 1250, now, now).lastInsertRowid);
+    // ann traded 2.5 lots on XM this month; one mail reached her, one failed; she turned promotions off
+    t.app.db.prepare('INSERT INTO forex_sync_runs (user_forex_exchange_id, synced_at, lots, rebate_cents, period, source) VALUES (?,?,?,?,?,?)').run(xmLink, now - 86_400_000, 2.5, 450, '2026-12', 'file_import');
+    t.app.db.prepare('INSERT INTO forex_sync_runs (user_forex_exchange_id, synced_at, lots, rebate_cents, period, source) VALUES (?,?,?,?,?,?)').run(xmLink, now - 60 * 86_400_000, 9, 800, '2026-10', 'file_import');
+    t.app.db.prepare(`INSERT INTO mail_outbox (to_addr, subject, html, text, status, next_attempt_at, created_at, sent_at) VALUES ('ann@example.com', 'Báo cáo tháng', '', '', 'sent', 0, ?, ?)`).run(now, now);
+    t.app.db.prepare(`INSERT INTO mail_outbox (to_addr, subject, html, text, status, next_attempt_at, created_at) VALUES ('ann@example.com', 'Khuyến mãi', '', '', 'failed', 0, ?)`).run(now);
+    t.app.db.prepare('UPDATE users SET email_categories = ? WHERE id = ?').run(JSON.stringify({ promotions: false }), uid('ann@example.com'));
     const exLink = Number(ins.run(uid('ann@example.com'), exId, 'ann@broker.com', '77001122', 'pending', null, 0, now, now).lastInsertRowid);
     ins.run(uid('cy@example.com'), xmId, '5559999', null, 'rejected', 'not ours', 0, now, now);
     t.app.db.exec('CREATE TABLE IF NOT EXISTS exness_api_checks (link_id INTEGER PRIMARY KEY, result TEXT NOT NULL, checked_at INTEGER NOT NULL)');
@@ -122,11 +128,17 @@ describe('Google Sheets report', () => {
     assert.match(ann[head.indexOf('XM')], /^Đã duyệt · Khách · 5551234/);
     assert.match(ann[head.indexOf('Exness')], /^Chờ duyệt · IB · 77001122/);
     assert.equal(ann[head.indexOf('Số người đã giới thiệu')], 1);
+    assert.equal(ann[head.indexOf('XM: lot 30 ngày')], 2.5, 'only the last 30 days count');
+    assert.equal(ann[head.indexOf('Đang giao dịch (30 ngày)')], 'Có');
+    assert.deepEqual([ann[head.indexOf('Email khuyến mãi')], ann[head.indexOf('Email báo cáo tháng')], ann[head.indexOf('Tiêu đề email gần nhất')], ann[head.indexOf('Email gửi lỗi')]], ['Không', 'Có', 'Báo cáo tháng', 1]);
+    const bob = users.find((row) => row[2] === 'bob@example.com');
+    assert.deepEqual([bob[head.indexOf('XM: lot 30 ngày')], bob[head.indexOf('Đang giao dịch (30 ngày)')]], ['', 'Không']);
     assert.equal(m.tabs.get('Exness - IB').length, 2);
     assert.equal(m.tabs.get('Exness - Khách').length, 1);
     const xm = m.tabs.get('XM - Khách');
     assert.equal(xm.length, 3);
-    assert.equal(xm.find((row) => row[5] === '5551234')[xm[0].indexOf('Hoàn phí (USD)')], 12.5);
+    const annXm = xm.find((row) => row[5] === '5551234');
+    assert.deepEqual([annXm[xm[0].indexOf('Hoàn phí (USD, tổng)')], annXm[xm[0].indexOf('Hoạt động')], annXm[xm[0].indexOf('Hoàn phí 30 ngày (USD)')]], [12.5, 'Đang giao dịch', 4.5]);
     const loose = m.tabs.get('Chưa kết nối').map((row) => row[2]);
     assert.ok(loose.includes('bob@example.com') && loose.includes('cy@example.com') && !loose.includes('ann@example.com'));
     const refs = m.tabs.get('Ai giới thiệu ai');

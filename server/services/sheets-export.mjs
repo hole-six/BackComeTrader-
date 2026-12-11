@@ -117,27 +117,52 @@ export class SheetsExport {
       const role = this.role(slug, best).role;
       return `${STATUS[best.status] || best.status} · ${role} · ${mine.filter((l) => l.status === best.status).map(account).join(', ')}`;
     };
+    // trading in the last 30 days, per link (rebate sync runs: API, file import, report inbox)
+    const since = this.app.now() - 30 * 86_400_000;
+    const recent = new Map(db.prepare(`SELECT user_forex_exchange_id AS id, COALESCE(SUM(lots), 0) AS lots, COALESCE(SUM(rebate_cents), 0) AS cents, MAX(synced_at) AS last
+      FROM forex_sync_runs WHERE synced_at >= ? GROUP BY user_forex_exchange_id`).all(since).map((r) => [r.id, r]));
+    const lots30 = (l) => Math.round(Number(recent.get(l.id)?.lots || 0) * 100) / 100;
+    const activity = (l) => (lots30(l) > 0 ? 'Đang giao dịch' : Number(l.trading_lots || 0) > 0 ? 'Ngừng giao dịch (30 ngày)' : l.status === 'approved' ? 'Chưa có giao dịch' : '');
+    const brokerLots = (u, slug) => {
+      const mine = (byUser.get(u.id) || []).filter((l) => l.ex_slug === slug && l.status === 'approved');
+      if (!mine.length) return '';
+      const n = Math.round(mine.reduce((s, l) => s + lots30(l), 0) * 100) / 100;
+      return n > 0 ? n : 0;
+    };
+    // e-mail: what the person agreed to receive, the last mail that went out, failures (mail_outbox)
+    const mail = new Map(db.prepare(`SELECT lower(to_addr) AS a, MAX(sent_at) AS last_at, SUM(status = 'failed') AS failed, COUNT(*) AS total FROM mail_outbox GROUP BY lower(to_addr)`).all().map((r) => [r.a, r]));
+    const lastSubject = new Map(db.prepare(`SELECT lower(m.to_addr) AS a, m.subject FROM mail_outbox m JOIN (SELECT lower(to_addr) AS a, MAX(sent_at) AS s FROM mail_outbox WHERE sent_at IS NOT NULL GROUP BY lower(to_addr)) x
+      ON lower(m.to_addr) = x.a AND m.sent_at = x.s`).all().map((r) => [r.a, r.subject]));
+    const cats = (u) => json(u.email_categories);
+    const wants = (u, k) => (u.email_notifications && u.email_verified_at && cats(u)[k] !== false ? 'Có' : 'Không');
     const live = (u) => (byUser.get(u.id) || []).some((l) => l.status === 'approved');
     const waiting = (u) => (byUser.get(u.id) || []).some((l) => l.status === 'pending');
     const signupWith = (u) => (u.google_sub ? (u.password_hash ? 'Google + mật khẩu' : 'Google') : 'Email');
 
     const userHead = ['Mã người dùng', 'Họ tên', 'Email', 'Email đã xác minh', 'Số điện thoại', 'Zalo', 'Telegram', 'Facebook', 'Quốc gia', 'Đăng ký bằng', 'Ngày đăng ký', 'Đăng nhập gần nhất', 'Trạng thái tài khoản', 'Hạng',
-      ...brokers.map((b) => b.name), 'Số sàn đã duyệt', 'Người giới thiệu', 'Số người đã giới thiệu', 'Hoàn phí đã cộng (USD)', 'Thưởng giới thiệu (USD)', 'Đã rút (USD)', 'Số dư ví (USD)', 'Nhận email'];
+      ...brokers.map((b) => b.name), ...brokers.map((b) => `${b.name}: lot 30 ngày`), 'Số sàn đã duyệt', 'Đang giao dịch (30 ngày)', 'Người giới thiệu', 'Số người đã giới thiệu',
+      'Hoàn phí đã cộng (USD)', 'Thưởng giới thiệu (USD)', 'Đã rút (USD)', 'Số dư ví (USD)',
+      'Nhận email (tổng)', 'Email khuyến mãi', 'Email báo cáo tháng', 'Email hoạt động', 'Email gần nhất đã gửi', 'Tiêu đề email gần nhất', 'Email gửi lỗi', 'Đã liên kết bot Telegram', 'Bảo mật 2 lớp'];
     const userRows = users.map((u) => [
       u.uid, u.name || [u.first_name, u.last_name].filter(Boolean).join(' '), u.email, u.email_verified_at ? 'Có' : 'Chưa', u.phone || '', u.zalo || '', u.telegram_username ? '@' + String(u.telegram_username).replace(/^@/, '') : '', u.facebook || '', u.country || '',
       signupWith(u), vnTime(u.created_at), vnTime(u.last_login_at), u.status === 'active' ? 'Hoạt động' : u.status, u.tier || '',
-      ...brokers.map((b) => brokerCell(u, b.slug)),
+      ...brokers.map((b) => brokerCell(u, b.slug)), ...brokers.map((b) => brokerLots(u, b.slug)),
       new Set((byUser.get(u.id) || []).filter((l) => l.status === 'approved').map((l) => l.ex_slug)).size,
+      (byUser.get(u.id) || []).some((l) => l.status === 'approved' && lots30(l) > 0) ? 'Có' : 'Không',
       u.ref_email ? `${u.ref_name || ''} <${u.ref_email}>`.trim() : '', u.referred_count || 0,
-      usd(u.cashback_cents), usd(u.referral_cents), usd(u.withdrawn_cents), usd(u.balance_cents), u.email_notifications ? 'Có' : 'Không',
+      usd(u.cashback_cents), usd(u.referral_cents), usd(u.withdrawn_cents), usd(u.balance_cents),
+      u.email_notifications ? 'Có' : 'Không', wants(u, 'promotions'), wants(u, 'monthly_report'), wants(u, 'activity'),
+      vnTime(mail.get(String(u.email).toLowerCase())?.last_at), lastSubject.get(String(u.email).toLowerCase()) || '', Number(mail.get(String(u.email).toLowerCase())?.failed || 0),
+      u.telegram_id ? 'Có' : 'Chưa', u.two_factor_enabled ? 'Bật' : 'Tắt',
     ]);
 
-    const linkHead = ['Mã liên kết', 'Họ tên', 'Email web', 'Số điện thoại', 'Zalo', 'Tài khoản sàn', 'Email trên sàn', 'Email sàn đã xác minh', 'Vai trò', 'Mã / chương trình', 'Kết quả kiểm API', 'Trạng thái', 'Lý do từ chối', 'Ngày gửi', 'Ngày duyệt', 'Lot', 'Khối lượng', 'Hoàn phí (USD)', 'Đồng bộ gần nhất', 'Người giới thiệu'];
+    const linkHead = ['Mã liên kết', 'Họ tên', 'Email web', 'Số điện thoại', 'Zalo', 'Tài khoản sàn', 'Email trên sàn', 'Email sàn đã xác minh', 'Vai trò', 'Mã / chương trình', 'Kết quả kiểm API', 'Trạng thái', 'Lý do từ chối', 'Ngày gửi', 'Ngày duyệt', 'Hoạt động', 'Lot 30 ngày', 'Hoàn phí 30 ngày (USD)', 'Lot (tổng)', 'Khối lượng', 'Hoàn phí (USD, tổng)', 'Đồng bộ gần nhất', 'Người giới thiệu'];
     const linkRow = (l, r) => {
       const u = userById.get(l.user_id) || {};
       const cd = json(l.connection_data);
       return [l.id, u.name || '', u.email || '', u.phone || '', u.zalo || '', account(l), cd.email || (String(l.uid).includes('@') ? l.uid : ''), l.email_verified_at ? 'Có' : (cd.email || String(l.uid).includes('@') ? 'Chưa' : ''),
-        r.role, r.code, r.check, STATUS[l.status] || l.status, l.reject_reason || '', vnTime(l.created_at), vnTime(l.decided_at), Number(l.trading_lots || 0), Number(l.trading_volume || 0), usd(l.rebate_earned_cents), vnTime(l.last_sync_at), u.ref_email || ''];
+        r.role, r.code, r.check, STATUS[l.status] || l.status, l.reject_reason || '', vnTime(l.created_at), vnTime(l.decided_at),
+        activity(l), lots30(l), usd(recent.get(l.id)?.cents), Number(l.trading_lots || 0), Number(l.trading_volume || 0), usd(l.rebate_earned_cents), vnTime(l.last_sync_at), u.ref_email || ''];
     };
     const brokerTabs = [];
     const counts = [];
@@ -148,7 +173,9 @@ export class SheetsExport {
       for (const [role, rows] of groups) brokerTabs.push({ title: role ? `${b.name} - ${role}` : b.name, rows: [linkHead, ...rows.map((x) => linkRow(x.l, x.r))] });
       const n = (s) => mine.filter((x) => x.l.status === s).length;
       counts.push([b.name, n('approved'), n('pending'), n('rejected'), n('inactive'), mine.filter((x) => x.r.role === 'IB' && x.l.status === 'approved').length,
-        new Set(mine.filter((x) => x.l.status === 'approved').map((x) => x.l.user_id)).size, usd(mine.reduce((s, x) => s + Number(x.l.rebate_earned_cents || 0), 0))]);
+        new Set(mine.filter((x) => x.l.status === 'approved').map((x) => x.l.user_id)).size,
+        mine.filter((x) => x.l.status === 'approved' && lots30(x.l) > 0).length, Math.round(mine.reduce((s, x) => s + lots30(x.l), 0) * 100) / 100,
+        usd(mine.reduce((s, x) => s + Number(x.l.rebate_earned_cents || 0), 0))]);
     }
 
     const notConnected = users.filter((u) => !live(u));
@@ -173,8 +200,11 @@ export class SheetsExport {
       ['Chưa có sàn nào được duyệt', notConnected.length],
       ['Đang chờ duyệt', users.filter(waiting).length],
       ['Người dùng do người khác giới thiệu', refRows.length],
+      ['Có giao dịch trong 30 ngày', users.filter((u) => (byUser.get(u.id) || []).some((l) => l.status === 'approved' && lots30(l) > 0)).length],
+      ['Nhận email khuyến mãi', users.filter((u) => wants(u, 'promotions') === 'Có').length],
+      ['Người có email gửi lỗi', users.filter((u) => Number(mail.get(String(u.email).toLowerCase())?.failed || 0) > 0).length],
       [],
-      ['Sàn', 'Đã duyệt', 'Chờ duyệt', 'Từ chối', 'Đã gỡ', 'IB đã duyệt', 'Người dùng đã duyệt', 'Hoàn phí đã ghi (USD)'],
+      ['Sàn', 'Đã duyệt', 'Chờ duyệt', 'Từ chối', 'Đã gỡ', 'IB đã duyệt', 'Người dùng đã duyệt', 'Đang giao dịch (30 ngày)', 'Lot 30 ngày', 'Hoàn phí đã ghi (USD)'],
       ...counts,
     ];
     return [
