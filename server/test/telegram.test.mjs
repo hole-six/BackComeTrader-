@@ -332,7 +332,9 @@ describe('telegram bot', () => {
     assert.ok(g.caption.length <= 1024 && !g.caption.includes('SpamBot'));
     const buttons = g.reply_markup.inline_keyboard.flat();
     assert.ok(buttons.some((b) => b.url === 'https://one.toexness.com/a/bc1000'), JSON.stringify(buttons));
-    assert.ok(buttons.some((b) => b.url.endsWith('/app/bot-ea')) && buttons.some((b) => b.url.endsWith('/partner')));
+    assert.deepEqual(buttons.map((b) => b.text), ['📈 Mở Tài Khoản Exness', '📈 Mở Tài Khoản XM', '📈 Mở Tài Khoản Vantage', '👤 Contact Admin', '🖥️ VPS giá rẻ, khoẻ', '💎 Đăng Ký Đối Tác Cao Cấp Exness']);
+    assert.ok(g.reply_markup.inline_keyboard.every((row) => row.length === 1), 'one button per row');
+    assert.ok(buttons.some((b) => b.url.endsWith('/app/vps')) && buttons.some((b) => b.url === 'https://t.me/SP_BackComTrader'));
     assert.equal(tg.sent(G).length, 0, 'no extra text message');
     for (const admin of ['-1001111', '-1002222']) assert.match(tg.last(admin).text, /Thành viên mới vào nhóm BackComTrader VN \(2\)[\s\S]*@minh_fx/);
     const st = (await root.get('/api/admin/telegram')).body.data.welcome;

@@ -476,7 +476,7 @@ export class TelegramBot {
    * Partner codes and signup links come from the exchanges table, so they follow Admin > Brokers.
    */
   welcomeContent(names) {
-    const rows = this.db.prepare(`SELECT slug, name, ref_code, auto_link FROM exchanges WHERE slug IN ('exness', 'xm', 'vantage') AND status = 'active'`).all()
+    const rows = this.db.prepare(`SELECT slug, name, ref_code, auto_link, ib_url FROM exchanges WHERE slug IN ('exness', 'xm', 'vantage') AND status = 'active'`).all()
       .filter((r) => !this.app.venues || this.app.venues.has(r.slug));
     const order = ['exness', 'xm', 'vantage'];
     rows.sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug));
@@ -489,12 +489,16 @@ export class TelegramBot {
       + '3️⃣ Liên kết tài khoản trên web: hoàn phí tự động và mở <b>Bot EA miễn phí</b>\n\n'
       + '💬 Có câu hỏi cứ nhắn ngay tại đây, đội ngũ sẽ trả lời.\n'
       + '⚠️ Admin không bao giờ nhắn riêng xin mật khẩu, mã OTP hay yêu cầu chuyển tiền.';
-    const brokerRow = rows.filter((r) => /^https:\/\//.test(r.auto_link || '')).map((r) => ({ text: `📈 ${r.name}`, url: r.auto_link }));
-    const keyboard = { inline_keyboard: [
-      ...(brokerRow.length ? [brokerRow] : []),
-      [{ text: '💰 Nhận hoàn phí', url: `${web}/app/register` }, { text: '🤖 Bot EA miễn phí', url: `${web}/app/bot-ea` }],
-      [{ text: '🤝 Làm đối tác IB', url: `${web}/partner` }, { text: '💬 Hỗ trợ 1-1', url: SUPPORT.telegram }],
-    ] };
+    // the owner's quick buttons (2026-12-11), one per row; links from the website's data (Admin > Brokers)
+    const https = (u) => (/^https:\/\//.test(u || '') ? u : null);
+    const exness = rows.find((r) => r.slug === 'exness');
+    const buttons = [
+      ...rows.filter((r) => https(r.auto_link)).map((r) => ({ text: `📈 Mở Tài Khoản ${r.name}`, url: r.auto_link })),
+      { text: '👤 Contact Admin', url: SUPPORT.telegram },
+      { text: '🖥️ VPS giá rẻ, khoẻ', url: `${web}/app/vps` },
+      ...(exness ? [{ text: '💎 Đăng Ký Đối Tác Cao Cấp Exness', url: https(exness.ib_url) || `${web}/partner#ib-exness` }] : []),
+    ];
+    const keyboard = { inline_keyboard: buttons.map((b) => [b]) };
     return { caption: caption.slice(0, 1024), keyboard };
   }
 
