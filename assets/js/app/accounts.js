@@ -131,7 +131,7 @@ async function connectPage() {
       const t2 = s === 'found'
         ? (vi ? `✓ XM xác nhận tài khoản ${c.uid} thuộc đối tác của chúng tôi. Yêu cầu đang chờ duyệt.` : `✓ XM confirms account ${c.uid} is under our partner account. Your request is waiting for approval.`)
         : (vi ? `✗ XM chưa thấy tài khoản ${c.uid} thuộc đối tác của chúng tôi. Hãy mở tài khoản qua link BackComTrader (mã BACKCOMTRADER) hoặc mở thêm tài khoản theo video hướng dẫn, rồi gửi lại số tài khoản mới.` : `✗ XM does not list account ${c.uid} under our partner account. Open an account through the BackComTrader link (code BACKCOMTRADER), or an additional one as the guide shows, then send the new account number.`);
-      return `<p class="m-step__d" role="status"><b>${esc(t2)}</b></p>`;
+      return `<p class="m-step__d" role="status"><b>${esc(t2)}</b></p>${s === 'not_found' && c.status === 'pending' ? changeBtn(c.id, vi ? 'Dùng Client ID khác' : 'Use a different Client ID') : ''}`;
     }
     const text = {
       other_code: vi ? `✗ Tài khoản này đang thuộc link giới thiệu khác của ${g.name}, không thuộc chương trình hoàn phí trên web.` : `✗ This account belongs to a different ${g.name} referral link and is not part of this rebate programme.`,
@@ -139,11 +139,14 @@ async function connectPage() {
       found: vi ? `✓ ${g.name} xác nhận email này thuộc đối tác của chúng tôi. Yêu cầu đang chờ duyệt.` : `✓ ${g.name} confirms this e-mail is under our partner account. Your request is waiting for approval.`,
       not_found: vi ? `✗ ${g.name} chưa thấy email này thuộc đối tác của chúng tôi. Hãy dùng đúng email đã đăng ký ${g.name}, hoặc chuyển đối tác theo hướng dẫn ở mục "Tôi đã có tài khoản".` : `✗ ${g.name} does not list this e-mail under our partner account. Use the e-mail you registered at ${g.name}, or change partner as shown under "I already have an account".`,
       checking: waiting ? (vi ? `Đang hỏi ${g.name}…` : `Asking ${g.name}…`) : (vi ? `Chưa hỏi được ${g.name}. Hệ thống sẽ tự kiểm tra lại, bạn không cần làm gì thêm.` : `${g.name} could not be asked yet. We will check again automatically.`),
+      check_failed: vi ? 'Chưa xác minh được với XM. Yêu cầu vẫn chờ admin kiểm tra.' : 'XM verification is unavailable. Your request is still awaiting review.',
+      client_id_required: vi ? 'Cần nhập Client ID giao dịch XM để xác minh.' : 'Enter your XM trading Client ID to verify the account.',
     }[s];
-    const change = (s === 'not_found' || s === 'other_code') && c.status === 'pending' ? changeBtn(c.id) : '';
+    const change = c.status === 'pending' && (s === 'not_found' || s === 'other_code' || s === 'client_id_required')
+      ? changeBtn(c.id, xm ? (vi ? 'Dùng Client ID khác' : 'Use a different Client ID') : undefined) : '';
     return text ? `<p class="m-step__d" role="status"><b>${esc(text)}</b></p>${change}` : '';
   };
-  const changeBtn = (id) => `<p class="m-step__x"><button type="button" class="m-inl" data-fxchange="${esc(String(id))}">${esc(LANG !== 'en' ? 'Dùng email khác' : 'Use another e-mail')}</button></p>`;
+  const changeBtn = (id, label = LANG !== 'en' ? 'Dùng email khác' : 'Use another e-mail') => `<p class="m-step__x"><button type="button" class="m-inl" data-fxchange="${esc(String(id))}">${esc(label)}</button></p>`;
   const forexPanel = (g) => {
     const b = st.guides[norm(g.slug)] ?? null, conns = st.userFx.filter((x) => String(x.exchange?.id ?? x.exchange_id) === g.id && x.status !== 'rejected');
     const Z = conns.filter((x) => x.status === 'approved'), L = conns.find((x) => x.email_verification_required) ?? conns.find((x) => x.status === 'pending') ?? null;
@@ -245,7 +248,7 @@ async function connectPage() {
       const em = fx.ibEmail.trim().toLowerCase();
       const r = await post('/user/user-forex-exchanges', { exchange_id: Number(e.id), connection_data: cfg.byAccount ? { account_id: fx.ibAcc.trim(), email: em } : { [cfg.field]: fx.ibUid.trim(), account_id: fx.ibAcc.trim(), email: em } });
       fx.busy = false;
-      if (r.success) { toast(C('v2.ib_connected', { exchange: e.name })); fx.adding = false; fx.ibUid = ''; fx.ibAcc = ''; await loadFx(); render(); return; }
+      if (r.success) { toast(cfg.byAccount ? (LANG !== 'en' ? 'Đã gửi yêu cầu xác minh XM.' : 'XM verification request sent.') : C('v2.ib_connected', { exchange: e.name })); fx.adding = false; fx.ibUid = ''; fx.ibAcc = ''; rechecks = 0; await loadFx(); render(); return; }
       const c = r.errors ?? {}, d = Object.keys(c)[0] ?? '', m = d ? String(c[d]?.[0] ?? '') : '';
       fx.errField = d.endsWith('account_id') ? 'account' : d.endsWith('email') ? 'email' : 'uid'; fx.err = /^(ib|fx)_/.test(m) ? C(`v2.${m}`, { label, exchange: e.name }) : m || r.message || C('errors.connect_failed'); render();
     }

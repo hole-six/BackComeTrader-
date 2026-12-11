@@ -152,4 +152,30 @@ describe('Bot EA partner gate', () => {
     assert.ok(!('telegram_url' in (await carol.get('/api/user/bot-ea')).body.data));
     assert.ok(t.app.db.prepare(`SELECT 1 FROM audit_log WHERE action = 'settings.update' AND target_id = 'bot_ea'`).get());
   });
+
+  test('XM IB approval is separate from Exness and opens training only after a verified admin decision', async () => {
+    const submit = (client, account) => client.post('/api/user/bot-ea/ib-request', { broker: 'xm', ib_account: account });
+    const approve = (id, options = {}) => admin.req('PATCH', `/api/admin/bot-ea/ib-requests/${id}/status`, { json: { status: 'approved', ...options } });
+    const training = async (client) => (await client.get('/api/user/partner-training')).body.data.eligible;
+    assert.equal(await training(carol), false);
+    const req = await submit(carol, 'A-XM-41');
+    assert.equal(req.status, 201);
+    const id = req.body.data.id;
+    const before = (await carol.get('/api/user/bot-ea')).body.data;
+    assert.deepEqual(before.ib_requests.map(({ broker, status }) => [broker, status]), [['xm', 'pending'], ['exness', 'pending']]);
+    assert.equal(before.reasons.ib_approved, false);
+    assert.ok(before.ib_links.xm.includes('pipaffiliates.com'));
+    const queue = (await admin.get('/api/admin/bot-ea/ib-requests?broker=xm')).body.data.ib_requests;
+    assert.deepEqual(queue.map(({ broker, ib_account }) => [broker, ib_account]), [['xm', 'A-XM-41']]);
+    assert.equal((await approve(id)).body.message, 'ib_partner_confirmation_required');
+    assert.equal(await training(carol), false);
+    assert.equal((await approve(id, { partner_confirmed: true })).status, 200);
+    assert.equal(await training(carol), true);
+    assert.equal((await carol.get('/api/user/bot-ea')).body.data.ib_request.broker, 'xm');
+    const duplicate = await submit(alice, 'a-xm-41');
+    assert.equal(duplicate.status, 201);
+    assert.equal((await approve(duplicate.body.data.id, { partner_confirmed: true })).body.message, 'ib_account_taken');
+    assert.equal(await training(bob), true, 'existing Exness approval still unlocks training');
+    assert.equal((await bob.get('/api/user/bot-ea')).body.data.ib_request.broker, 'exness');
+  });
 });

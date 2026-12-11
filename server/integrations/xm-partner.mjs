@@ -70,12 +70,16 @@ export function createXmClient({ env = {}, fetchImpl = globalThis.fetch, log = c
       let j;
       try { j = JSON.parse(raw); } catch { throw new XmError('XM API HTTP 200: response is not JSON', { status: 200, code: 'bad_response' }); }
       const row = Array.isArray(j) ? j[0] : j?.data && typeof j.data === 'object' ? (Array.isArray(j.data) ? j.data[0] : j.data) : j;
-      if (!row || typeof row !== 'object') return { status: 200, found: false };
+      if (!row || typeof row !== 'object') throw new XmError('XM returned no trader record', { status: 200, code: 'bad_response' });
       const pick = (...k) => { for (const x of k) if (row[x] !== undefined && row[x] !== null && row[x] !== '') return row[x]; return null; };
+      const returnedLogin = String(pick('loginID', 'loginId', 'login') ?? '').trim();
+      if (!/^\d+$/.test(returnedLogin) || returnedLogin.replace(/^0+(?=\d)/, '') !== String(login).replace(/^0+(?=\d)/, '')) {
+        throw new XmError('XM returned a different trader ID', { status: 200, code: 'bad_response' });
+      }
       return {
         status: 200, found: true,
         info: {
-          login: String(pick('loginID', 'loginId', 'login') ?? login), server: pick('serverName'), campaign: pick('campaignName'), campaign_id: pick('campaignID', 'campaignId'),
+          login: returnedLogin, server: pick('serverName'), campaign: pick('campaignName'), campaign_id: pick('campaignID', 'campaignId'),
           account_type: pick('accountType'), validated: pick('validated'), archived: pick('archived'),
           signup_date: pick('signupDate') ? String(pick('signupDate')).slice(0, 10) : null, activation_date: pick('activationDate') ? String(pick('activationDate')).slice(0, 10) : null,
         },
@@ -176,7 +180,9 @@ export class XmCheck {
     const login = this.loginOf(link, typed);
     const result = login ? await this.client.check(login) : { error: 'no_account' };
     if (result.message) delete result.message;
-    this.db.prepare('INSERT OR REPLACE INTO xm_api_checks (link_id, result, checked_at) VALUES (?,?,?)').run(id, JSON.stringify(result), this.app.now());
+    this.db.prepare(`INSERT OR REPLACE INTO xm_api_checks (link_id, result, checked_at)
+      SELECT id, ?, ? FROM user_forex_exchanges WHERE id = ? AND uid = ? AND account_number IS ?`)
+      .run(JSON.stringify(result), this.app.now(), id, link.uid, link.account_number);
     return result;
   }
 
@@ -185,12 +191,12 @@ export class XmCheck {
     setTimeout(() => this.verifyLink(id).catch((e) => this.app.log?.warn?.(`[xm] check ${id}: ${scrubXm(e.message, this.client.secrets)}`)), 0).unref?.();
   }
 
-  /** Why an XM link cannot be approved, or null. No account number on the link: a person checks it (null). */
+  /** Why an XM link cannot be approved, or null after an affirmative trader check. */
   async approvalProblem(linkId, typed = '') {
     if (!this.configured) return null;
     const link = this.link(linkId);
     const login = this.loginOf(link, typed);
-    if (!login) return null;
+    if (!login || (typed && !LOGIN_RE.test(typed))) return 'xm_client_id_required';
     let c = this.checkFor(linkId);
     if (!c || c.error || c.login !== login) c = await this.verifyLink(linkId, typed);
     if (!c || c.error) return 'xm_check_failed';
@@ -202,7 +208,10 @@ export class XmCheck {
   customerState(link) {
     if (!this.configured || !link || link.ex_slug !== 'xm' || link.status !== 'pending') return null;
     const c = this.checkFor(link.id);
-    if (!c || c.error) return 'checking';
+    if (!c) return 'checking';
+    if (c.error === 'no_account') return 'client_id_required';
+    if (c.login !== this.loginOf(link)) return 'checking';
+    if (c.error) return 'check_failed';
     return c.found ? 'found' : 'not_found';
   }
 }

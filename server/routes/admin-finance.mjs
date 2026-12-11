@@ -479,9 +479,12 @@ export function registerAdminFinanceRoutes(route, app) {
       throw new HttpError(409, 'fx_account_taken', { errors: { account_number: ['taken'] } });
     }
     const connectionData = acct ? JSON.stringify({ ...(json(r.connection_data, {}) || {}), account: acct }) : null;
+    const checkCurrentXmId = b.status === 'approved' && r.ex_slug === 'xm';
+    const identifierGuard = checkCurrentXmId ? 'AND uid = ? AND account_number IS ?' : '';
     const updated = P(`UPDATE user_forex_exchanges SET status = ?, reject_reason = ?, decided_by = ?, decided_at = ?, updated_at = ?,
-      account_number = COALESCE(?, account_number), connection_data = COALESCE(?, connection_data) WHERE id = ? AND status = ?`)
-      .run(b.status, b.status === 'rejected' ? reason : null, me.id, app.now(), app.now(), acct || null, connectionData, id, r.status);
+      account_number = COALESCE(?, account_number), connection_data = COALESCE(?, connection_data) WHERE id = ? AND status = ? ${identifierGuard}`)
+      .run(b.status, b.status === 'rejected' ? reason : null, me.id, app.now(), app.now(), acct || null, connectionData, id, r.status,
+        ...(checkCurrentXmId ? [r.uid, r.account_number] : []));
     if (!updated.changes) throw new HttpError(409, 'invalid_transition');
     if (b.status === 'approved' && r.ex_slug === 'exness') app.exness?.requeueFrom(r.created_at);
     log(ctx, me, `forex.${b.status}`, 'user_forex_exchange', id, { uid: r.uid, reason: reason || null, ...(acct ? { account_number: acct } : {}) });

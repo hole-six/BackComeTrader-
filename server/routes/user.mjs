@@ -15,6 +15,7 @@ import {
 } from '../lib/api.mjs';
 import { txShape, userExchangeShape, forexShape, exchangeShape, UE_JOIN, FX_JOIN } from '../lib/shapes.mjs';
 import { URL_RE } from '../lib/users.mjs';
+import { LOGIN_RE as XM_CLIENT_ID_RE } from '../integrations/xm-partner.mjs';
 import { passwordErrors } from './auth.mjs';
 import { effectiveNetworks } from '../lib/settings.mjs';
 import { CATEGORIES } from '../mail/prefs.mjs';
@@ -714,6 +715,7 @@ export function registerUserRoutes(route, app) {
     const byEmail = exnessByEmail ? emailOk : !key && emailOk;
     if (byEmail) clean.email = clean.email.toLowerCase();
     if (!exnessByEmail && !byEmail && (!key || !UID_RE.test(clean[key]))) e['connection_data'] = ['invalid'];
+    if (ex?.slug === 'xm' && !XM_CLIENT_ID_RE.test(clean[key] || '')) e['connection_data.account_id'] = ['ib_account_invalid'];
     if (clean.email && !emailOk) e['connection_data.email'] = ['invalid'];
     assertValid(e);
     const uid = byEmail ? clean.email : clean[key];
@@ -747,6 +749,11 @@ export function registerUserRoutes(route, app) {
     for (const [k, v] of Object.entries(cd).slice(0, 10)) if (/^[a-z0-9_]{1,40}$/.test(k) && (typeof v === 'string' || typeof v === 'number')) merged[k] = String(v).trim().slice(0, 120);
     const key = FX_KEYS.find((k) => merged[k]);
     if (!key || !UID_RE.test(merged[key])) throw new HttpError(422, 'validation_failed', { errors: { connection_data: ['invalid'] } });
+    if (r.ex_slug === 'xm' && !XM_CLIENT_ID_RE.test(merged[key])) throw new HttpError(422, 'validation_failed', { errors: { 'connection_data.account_id': ['ib_account_invalid'] } });
+    if (r.ex_slug === 'xm' && P(`SELECT 1 FROM user_forex_exchanges WHERE exchange_id = ? AND uid = ? AND id <> ?
+      AND status IN ('pending','approved')`).get(r.exchange_id, merged[key], r.id)) {
+      throw new HttpError(409, 'fx_account_taken', { errors: { connection_data: ['taken'] } });
+    }
     // a new identifier needs its own proof
     P(`UPDATE user_forex_exchanges SET uid = ?, connection_data = ?, status = 'pending', reject_reason = NULL, email_verified_at = NULL, account_number = NULL, updated_at = ? WHERE id = ?`).run(merged[key], JSON.stringify(merged), app.now(), r.id);
     if (r.ex_slug === 'exness') app.exness?.verifyLinkSoon(r.id);

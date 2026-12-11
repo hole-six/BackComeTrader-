@@ -9,7 +9,7 @@ import { ready } from './shell.js';
 
 // Demo mode (static host without the API): always the locked state, never a link.
 registerMock('GET', '/api/user/bot-ea', async () => ({ data: { eligible: false, reasons: { broker_approved: [], ib_approved: false }, ib_request: null, brokers: ['exness', 'xm', 'vantage'] } }));
-registerMock('POST', '/api/user/bot-ea/ib-request', async ({ body }) => ({ status: 201, data: { id: 1, ib_account: body.ib_account, note: body.note || null, status: 'pending', reject_reason: null, created_at: new Date().toISOString() } }));
+registerMock('POST', '/api/user/bot-ea/ib-request', async ({ body }) => ({ status: 201, data: { id: 1, broker: body.broker, ib_account: body.ib_account, note: body.note || null, status: 'pending', reject_reason: null, created_at: new Date().toISOString() } }));
 
 const ACCOUNT_RE = /^[A-Za-z0-9@._+-]{3,64}$/;
 const ICON = {
@@ -27,7 +27,8 @@ export function viewModel(d) {
   const brokers = Array.isArray(r.broker_approved) ? r.broker_approved : [];
   const ib = (d && d.ib_request) || null;
   const url = d && d.eligible ? safeUrl(d.telegram_url) : null;
-  return { eligible: Boolean(d && d.eligible && url), url, brokers, ib, ibApproved: Boolean(r.ib_approved), accounts: Array.isArray(d?.linked_accounts) ? d.linked_accounts : [] };
+  const ibRequests = Array.isArray(d?.ib_requests) ? d.ib_requests : ib ? [ib] : [];
+  return { eligible: Boolean(d && d.eligible && url), url, brokers, ib, ibRequests, ibLinks: d?.ib_links, ibApproved: Boolean(r.ib_approved), accounts: Array.isArray(d?.linked_accounts) ? d.linked_accounts : [] };
 }
 
 let active = null; // { root, abort } of the wired page
@@ -55,12 +56,17 @@ export async function init(rootArg) {
 
   const cta = $('[data-botea-cta]');
   const form = $('[data-botea-form]');
+  const brokerSelect = $('[data-botea-ib-broker]');
+  const preferredBroker = new URLSearchParams(location.search).get('broker');
+  if (Array.from(brokerSelect.options).some((option) => option.value === preferredBroker)) brokerSelect.value = preferredBroker;
   const formErr = $('[data-botea-form-err]');
   const ibState = $('[data-botea-ib-state]');
   const linkedAccounts = $('[data-botea-accounts]');
   const accountStatus = lang === 'vi'
     ? { pending: 'Đang xác minh', approved: 'Đã duyệt', rejected: 'Chưa được duyệt' }
     : { pending: 'Under review', approved: 'Approved', rejected: 'Not approved' };
+  let latestView;
+  const brokerLabel = (broker) => broker === 'xm' ? 'XM' : 'Exness';
 
   function setCond(key, state, text) {
     const li = root.querySelector(`[data-cond="${key}"]`); if (!li) return;
@@ -69,6 +75,7 @@ export async function init(rootArg) {
   }
 
   function paint(vm) {
+    latestView = vm;
     root.dataset.state = vm.eligible ? 'unlocked' : 'locked';
     $('[data-botea-pill-t]').textContent = vm.eligible ? S.unlocked : S.locked;
     $('[data-botea-cta-t]').textContent = vm.eligible ? S.ctaOn : S.ctaOff;
@@ -86,17 +93,32 @@ export async function init(rootArg) {
         <p class="be-cond-d">${esc([accountStatus[account.status], account.reject_reason].filter(Boolean).join(' · '))}</p></div>
       </li>`).join('');
     const ib = vm.ib;
-    if (vm.ibApproved) setCond('ib', 'ok', `${S.ibApproved}${ib ? ' · ' + ib.ib_account : ''}`);
-    else if (ib && ib.status === 'pending') setCond('ib', 'pending', S.ibPending);
-    else if (ib && ib.status === 'rejected') setCond('ib', 'rejected', `${S.ibRejected}${ib.reject_reason ? ': ' + ib.reject_reason : ''}`);
+    if (vm.ibApproved) setCond('ib', 'ok', vm.ibRequests.filter((r) => r.status === 'approved').map((r) => `${brokerLabel(r.broker)} · ${r.ib_account}`).join(', '));
+    else if (ib && ib.status === 'pending') setCond('ib', 'pending', `${S.ibPending} · ${brokerLabel(ib.broker)}`);
+    else if (ib && ib.status === 'rejected') setCond('ib', 'rejected', `${S.ibRejected} · ${brokerLabel(ib.broker)}${ib.reject_reason ? ' · ' + ib.reject_reason : ''}`);
     else setCond('ib', 'wait', S.condIbNone);
     $('[data-botea-result]').textContent = vm.eligible ? S.resultOn : S.resultOff;
+
+    if (vm.ibLinks) {
+      for (const option of brokerSelect.options) option.disabled = !vm.ibLinks[option.value];
+      if (brokerSelect.selectedOptions[0]?.disabled) brokerSelect.value = Object.keys(vm.ibLinks)[0] || '';
+      for (const link of root.querySelectorAll('[data-botea-ib-link]')) {
+        const url = safeUrl(vm.ibLinks[link.dataset.boteaIbLink]);
+        link.hidden = !url;
+        if (url) link.href = url;
+      }
+    }
+    paintIb(vm);
+  }
+
+  function paintIb(vm) {
+    const ib = vm.ibRequests.find((request) => (request.broker || 'exness') === brokerSelect.value);
     // IB request box: form when there is no request or the last one was rejected
     const showState = (cls, ic, t, d) => { ibState.className = `be-ib-state ${cls}`; ibState.innerHTML = `${ic}<div><p class="be-ib-state-t">${esc(t)}</p><p class="be-ib-state-d">${esc(d)}</p></div>`; ibState.hidden = false; };
     if (ib && ib.status === 'pending') { showState('is-pending', ICON.clock, S.fPendingT, fill(S.fPendingD, { date: dateFmt(ib.created_at), account: ib.ib_account })); form.hidden = true; }
     else if (ib && ib.status === 'approved') { showState('is-approved', ICON.ok, S.fApprovedT, fill(S.fApprovedD, { account: ib.ib_account })); form.hidden = true; }
     else if (ib && ib.status === 'rejected') { showState('is-rejected', ICON.x, S.fRejectedT, fill(S.fRejectedD, { reason: ib.reject_reason || '—' })); form.hidden = false; }
-    else { ibState.hidden = true; form.hidden = false; } // Broker customers can still request IB training access.
+    else { ibState.hidden = true; form.hidden = !brokerSelect.value; }
   }
 
   async function load() {
@@ -114,6 +136,11 @@ export async function init(rootArg) {
 
   on(cta, 'click', (e) => { if (!cta.classList.contains('is-on')) e.preventDefault(); });
   on($('[data-botea-retry]'), 'click', load);
+  on(brokerSelect, 'change', () => {
+    form.reset();
+    formErr.hidden = true;
+    if (latestView) paintIb(latestView);
+  });
   on(form, 'submit', async (e) => {
     e.preventDefault();
     const account = form.ib_account.value.trim();
@@ -121,11 +148,13 @@ export async function init(rootArg) {
     formErr.hidden = true;
     if (!ACCOUNT_RE.test(account)) { formErr.textContent = S.fErrAccount; formErr.hidden = false; form.ib_account.focus(); return; }
     const btn = form.querySelector('[type=submit]'); const label = btn.querySelector('span');
-    btn.disabled = true; label.textContent = S.fSending;
+    const broker = brokerSelect.value;
+    if (!broker) return;
+    btn.disabled = true; brokerSelect.disabled = true; label.textContent = S.fSending;
     let r;
-    try { r = await api.post('/api/user/bot-ea/ib-request', { ib_account: account, note }); } catch (err) { r = { ok: false }; }
+    try { r = await api.post('/api/user/bot-ea/ib-request', { broker, ib_account: account, note }); } catch (err) { r = { ok: false }; }
     if (abort.signal.aborted) return;
-    btn.disabled = false; label.textContent = S.fSubmit;
+    btn.disabled = false; brokerSelect.disabled = false; label.textContent = S.fSubmit;
     if (!r.ok && r.status !== 409) {
       formErr.textContent = r.errors && r.errors.ib_account ? S.fErrAccount : S.fErr; formErr.hidden = false; return;
     }

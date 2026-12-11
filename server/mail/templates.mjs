@@ -759,7 +759,7 @@ const MORE = {
     const c = copy('bot_ea_request', L, d);
     return {
       subject: c.subject, title: L === 'vi' ? 'Đã nhận yêu cầu Bot EA' : 'Bot EA request received', preheader: c.intro.slice(0, 110), paras: [c.intro],
-      details: [[L === 'vi' ? 'Tài khoản / mã IB' : 'IB account / code', d.account], [L === 'vi' ? 'Trạng thái' : 'Status', L === 'vi' ? 'Đang chờ duyệt' : 'Pending review', C.gold]],
+      details: [...(d.broker ? [[L === 'vi' ? 'Sàn' : 'Broker', d.broker]] : []), [L === 'vi' ? 'Tài khoản / mã IB' : 'IB account / code', d.account], [L === 'vi' ? 'Trạng thái' : 'Status', L === 'vi' ? 'Đang chờ duyệt' : 'Pending review', C.gold]],
       button: { label: L === 'vi' ? 'Mở trang Bot EA' : 'Open Bot EA', url: appUrl(L, d._o, '/bot-ea') },
     };
   },

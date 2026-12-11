@@ -118,8 +118,11 @@ export function listOf(r, key) {
 }
 /** Human message for a failed call (403 root admin, 409 duplicate, 422 validation, demo/offline). */
 const CODES = {
-  xm_check_failed: ['Chưa hỏi được XM (token sai, XM lỗi, hoặc tài khoản không thuộc mình). Bấm kiểm tra lại hoặc kiểm tay trong XM Partners.', 'XM could not be asked (token, XM error, or not ours). Re-check or look it up in XM Partners.'],
+  xm_check_failed: ['Chưa xác minh được với XM. Kiểm tra lại API hoặc đối chiếu trong XM Partners.', 'XM verification is unavailable. Recheck the API or look up the account in XM Partners.'],
   xm_not_our_client: ['XM không thấy số tài khoản này dưới tài khoản đối tác của bạn.', 'XM does not list this account under your partner accounts.'],
+  xm_client_id_required: ['Cần Client ID giao dịch XM hợp lệ để kiểm tra trước khi duyệt.', 'A valid XM trading Client ID is required before approval.'],
+  ib_partner_confirmation_required: ['Cần đối chiếu ID và thông tin đối tác trong XM Partners trước khi duyệt.', 'Confirm the partner ID and registration details in XM Partners before approval.'],
+  ib_account_taken: ['ID đối tác XM này đã được duyệt cho một tài khoản khác.', 'This XM partner ID has been approved for another account.'],
   xm_not_configured: ['Chưa cài token API XM.', 'XM API tokens are not set up.'],
   exness_check_failed: ['Chưa hỏi được Exness, thử lại sau ít phút.', 'Exness could not be asked, try again shortly.'],
   exness_not_our_client: ['Exness không xác nhận khách này thuộc IB của bạn.', 'Exness does not list this customer under your IB.'],

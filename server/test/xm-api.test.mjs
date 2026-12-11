@@ -43,6 +43,14 @@ describe('XM client', () => {
     const bad = createXmClient({ env: { XM_API_TOKEN_CLIENT: 'wrongtokenwrongtoken', XM_API_TOKEN_IB: IB }, fetchImpl: m.fetch, sleep: async () => {} });
     assert.equal((await bad.check('3333333')).error, 'unauthorized');
   });
+  test('a 200 response needs a trader record matching the requested Client ID', async () => {
+    for (const row of [{}, { loginID: 2222222 }]) {
+      const xm = createXmClient({ env: { XM_API_TOKEN_CLIENT: CLIENT, XM_API_TOKEN_IB: IB }, fetchImpl: async () => Response.json(row) });
+      const result = await xm.check('1111111');
+      assert.equal(result.error, 'check_failed');
+      assert.equal(result.found, undefined);
+    }
+  });
   test('without tokens nothing is called', async () => {
     let n = 0;
     const off = createXmClient({ env: {}, fetchImpl: async () => { n++; } });
@@ -107,6 +115,19 @@ describe('XM account requests', () => {
     const row = (await root.get('/api/admin/user-forex-exchanges?status=pending')).body.data.user_forex_exchanges.find((x) => x.id === id);
     assert.deepEqual([row.xm_api, row.xm_check.found, row.xm_check.program], [true, true, 'client']);
     assert.equal((await root.req('PATCH', `/api/admin/user-forex-exchanges/${id}/status`, { json: { status: 'approved' } })).status, 200);
+  });
+
+  test('the IB affiliate can confirm a trading account without granting IB training access', async () => {
+    const kim = await login('kim@example.com');
+    const id = await ask(kim, '2222222');
+    await t.app.xm.verifyLink(id);
+    const queue = (await root.get('/api/admin/user-forex-exchanges?status=pending')).body.data.user_forex_exchanges;
+    assert.equal(queue.find((row) => row.id === id).xm_check.program, 'ib');
+    const wrongId = await root.req('PATCH', `/api/admin/user-forex-exchanges/${id}/status`, { json: { status: 'approved', account_number: 'NOT-XM' } });
+    assert.deepEqual([wrongId.status, wrongId.body.message], [409, 'xm_client_id_required']);
+    assert.equal((await root.req('PATCH', `/api/admin/user-forex-exchanges/${id}/status`, { json: { status: 'approved' } })).status, 200);
+    assert.equal((await kim.get('/api/user/partner-training')).body.data.eligible, false);
+    assert.equal((await kim.post('/api/user/user-forex-exchanges', { exchange_id: xmId, connection_data: { email: 'x@example.com' } })).status, 422);
   });
 
   test('an account XM does not list cannot be approved; a 401 blocks with "check failed"', async () => {
