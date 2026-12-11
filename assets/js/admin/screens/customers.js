@@ -2,6 +2,7 @@
  * tickets (ADM-19). OWNER: admin-ui. */
 import { $, $$, esc, L, lang, fmt, cents, adminHref, countryName, flag, rel, date, dateTime, shortAddr, userName, initial, toCents } from '../core.js';
 import { api, listOf, errText, requestId } from '../api.js';
+import { navLabel } from '../routes.js';
 import { isSupportedVenue, cryptoOn } from '../venues.js';
 import { icon, pageHeader, card, kpi, badge, tag, empty, errorBox, toast, toastErr, confirm, openDialog, formDialog, fieldsHtml, readFields, wireFields, showErrors, otpBlock, wireOtp, DataTable, tabsHtml, chipsHtml, selectHtml, searchHtml, userCell, exCell, exLogo, copyBtn, spark, hbars, money, loading } from '../ui.js';
 
@@ -338,44 +339,174 @@ const exApi = (x) => {
   const main = c.code_ok !== true ? badge('other', L(`Mã khác: ${c.partner_code ? code : 'không có'} ✗ không duyệt được`, `Other code: ${c.partner_code ? code : 'none'} ✗ cannot approve`), 'danger') : badge('ok', L(`Thuộc mã ${code} ✓`, `Under ${code} ✓`), 'success');
   return main + (c.broker_pays ? ' ' + badge('pays', L('Exness tự hoàn: web không cộng', 'Exness rebates it: no wallet credit'), 'info') : '') + (c.matched_by === 'auto_detect' ? ' ' + badge('api', L('Đã xác minh qua API', 'Verified via API'), 'info') : '') + (c.accounts && c.accounts.length ? ` <span class="ad-xs ad-dim">TK ${c.accounts.slice(0, 3).map(esc).join(', ')}</span>` : '');
 };
+const FX_STATUS = {
+  pending: L('Chờ duyệt', 'Pending'),
+  approved: L('Đã duyệt', 'Approved'),
+  rejected: L('Đã từ chối', 'Rejected'),
+  inactive: L('Ngừng liên kết', 'Inactive'),
+};
+const fxStatusBadge = (status) => badge(status, FX_STATUS[status] || L('Không rõ', 'Unknown'));
+const fxMetrics = (x) => `${L('Hoàn phí', 'Rebate')} <b class="ad-num">${fmt.money(cents(x, 'rebate'))}</b> · ${L('Khối lượng', 'Volume')} ${fmt.compact(x.volume)} · ${fmt.num(x.lots)} lot`;
+const fxAction = (action, ic, label, cls = 'ad-btn-2') => `<button type="button" class="${cls}" data-act="${action}">${icon(ic)}<span>${esc(label)}</span></button>`;
+
+function fxActions(x) {
+  return `<div class="ad-fx-actions">
+    <div class="ad-fx-action-row">
+      ${fxAction('view', 'eye', L('Chi tiết', 'Details'))}
+      ${x.status === 'pending' ? fxAction('approve', 'check', L('Duyệt', 'Approve'), 'ad-btn-ok') + fxAction('reject', 'x', L('Từ chối', 'Reject'), 'ad-btn-danger') : ''}
+    </div>
+    <div class="ad-fx-action-row">
+      ${x.xm_api ? fxAction('xmapi', 'shieldCheck', L('Kiểm tra XM', 'Check XM')) : ''}
+      ${x.exness_api ? fxAction('exapi', 'shieldCheck', L('Kiểm tra Exness', 'Check Exness')) : ''}
+      ${fxAction('sync', 'refresh', L('Đồng bộ', 'Sync'))}
+      ${fxAction('history', 'clock', L('Lịch sử', 'History'))}
+      ${fxAction('delete', 'trash', L('Xóa', 'Delete'), 'ad-btn-danger')}
+    </div>
+  </div>`;
+}
+
 export async function forexExchanges(ctx) {
-  const { el } = ctx; const adv = { status: ctx.query.get('status') || '', exchange_id: '', created_from: '', created_to: '' };
-  el.innerHTML = `${pageHeader({ title: 'Forex User Exchanges', desc: L('Manage forex exchange connections', 'Manage forex exchange connections'), actions: `<button type="button" class="ad-btn is-sm" data-bulk-sync>${icon('refresh')}Bulk Sync</button>` })}<div data-table></div>`;
+  const { el } = ctx;
+  const adv = { status: ctx.query.get('status') || '', exchange_id: '', created_from: '', created_to: '' };
+  const bulkLabel = L('Đồng bộ hàng loạt', 'Bulk sync');
+  el.innerHTML = `<div class="ad-fx-links">${pageHeader({
+    title: navLabel(ctx.route.title, lang),
+    desc: L('Quản lý và duyệt yêu cầu liên kết tài khoản giao dịch của khách hàng.', 'Review and manage requests to link customer trading accounts.'),
+    actions: `<button type="button" class="ad-btn" data-bulk-sync>${icon('refresh')}${bulkLabel}</button>`,
+  })}<div data-table></div></div>`;
+
   const exs = await exOptions('forex');
+  if (!ctx.alive()) return;
   const table = new DataTable($('[data-table]', el), {
-    id: 'forex', exportName: 'forex-links', search: { placeholder: L('Tìm email, tên, số tài khoản MT, UID, sàn…', 'Search e-mail, name, MT account, UID, broker…') },
-    toolbarRight: `<button type="button" class="ad-btn-2 is-sm" data-adv>${icon('filter')}Filters</button>`, sort: { key: 'created_at', dir: 'desc' },
-    fetch: async (s) => { const r = await api.get('/api/admin/user-forex-exchanges', { page: s.page, per_page: s.perPage, search: s.q, sort_by: s.sort, sort_direction: s.dir, ...adv }); if (!r.ok) return { error: errText(r, L) }; const l = listOf(r, 'user_forex_exchanges'); return { rows: l.rows, total: l.total, lastPage: l.lastPage }; },
+    id: 'forex', exportName: 'forex-links',
+    empty: L('Không tìm thấy tài khoản sàn.', 'No broker accounts found.'),
+    search: { placeholder: L('Tìm email, tên, số tài khoản MT, UID, sàn…', 'Search e-mail, name, MT account, UID, broker…') },
+    toolbarRight: `<button type="button" class="ad-btn-2" data-adv>${icon('filter')}${L('Bộ lọc', 'Filters')}</button>`,
+    sort: { key: 'created_at', dir: 'desc' },
+    fetch: async (s) => {
+      const r = await api.get('/api/admin/user-forex-exchanges', { page: s.page, per_page: s.perPage, search: s.q, sort_by: s.sort, sort_direction: s.dir, ...adv });
+      if (!r.ok) return { error: errText(r, L) };
+      const l = listOf(r, 'user_forex_exchanges');
+      return { rows: l.rows, total: l.total, lastPage: l.lastPage };
+    },
     columns: [
-      { key: 'user', label: 'User', nohide: true, csv: (x) => x.user.email, render: (x) => userCell(x.user, `<span class="ad-xs ad-dim">UID ${esc(x.user.uid || '')}</span>`) },
-      { key: 'exchange', label: 'Exchange', csv: (x) => x.exchange.name, render: (x) => exCell(x.exchange.name, fxAccount(x) + (exApi(x) ? `<br>${exApi(x)}` : '')) },
-      { key: 'data', label: 'Connection Data', csv: (x) => `${fmt.money(cents(x, 'rebate'))}`, render: (x) => `<span class="ad-xs">Rebate: <b class="ad-num">${fmt.money(cents(x, 'rebate'))}</b> · Volume: ${fmt.compact(x.volume)} · Lots: ${x.lots}</span><br><span class="ad-xs ad-muted">Last Sync: ${x.last_sync_at ? rel(x.last_sync_at) : '—'}</span>${x.status === 'rejected' && x.reject_reason ? `<br><span class="ad-xs t-err">Reason: ${esc(x.reject_reason)}</span>` : ''}` },
-      { key: 'status', label: 'Status', sort: true, render: (x) => badge(x.status) },
-      { key: 'created_at', label: 'Date', sort: true, render: (x) => `<span class="ad-xs ad-nowrap">${dateTime(x.created_at)}</span>` },
-      { key: 'actions', label: 'Actions', cls: 'c-act', nohide: true, render: (x) => `<div class="ad-acts"><button type="button" class="ad-act" data-act="view" title="View Detail">${icon('eye')}</button>${x.status === 'pending' ? `<button type="button" class="ad-act ok" data-act="approve" title="Approve">${icon('check')}</button><button type="button" class="ad-act err" data-act="reject" title="Reject">${icon('x')}</button>` : ''}${x.xm_api ? `<button type="button" class="ad-act" data-act="xmapi" title="${L('Kiểm tra lại qua XM API', 'Re-check via XM API')}">${icon('shieldCheck')}</button>` : ''}${x.exness_api ? `<button type="button" class="ad-act" data-act="exapi" title="${L('Kiểm tra lại qua Exness API', 'Re-check via Exness API')}">${icon('shieldCheck')}</button>` : ''}<button type="button" class="ad-act gold" data-act="sync" title="Trigger Sync">${icon('refresh')}</button><button type="button" class="ad-act" data-act="history" title="Sync History">${icon('clock')}</button><button type="button" class="ad-act err" data-act="delete" title="Delete">${icon('trash')}</button></div>` },
+      { key: 'user', label: L('Khách hàng', 'Customer'), nohide: true, csv: (x) => x.user.email, render: (x) => userCell(x.user, `<span class="ad-xs ad-dim">UID ${esc(x.user.uid || '')}</span>`) },
+      { key: 'exchange', label: L('Sàn', 'Broker'), csv: (x) => x.exchange.name, render: (x) => {
+        const check = exApi(x);
+        return exCell(x.exchange.name, fxAccount(x) + (check ? `<br>${check}` : ''));
+      } },
+      { key: 'data', label: L('Dữ liệu liên kết', 'Connection data'), csv: (x) => fmt.money(cents(x, 'rebate')), render: (x) => `<span class="ad-xs">${fxMetrics(x)}</span><br><span class="ad-xs ad-muted">${L('Đồng bộ lần cuối', 'Last sync')}: ${x.last_sync_at ? rel(x.last_sync_at) : '—'}</span>${x.status === 'rejected' && x.reject_reason ? `<br><span class="ad-xs t-err">${L('Lý do', 'Reason')}: ${esc(x.reject_reason)}</span>` : ''}` },
+      { key: 'status', label: L('Trạng thái', 'Status'), cls: 'ad-fx-status', sort: true, render: (x) => fxStatusBadge(x.status) },
+      { key: 'created_at', label: L('Ngày tạo', 'Created'), cls: 'ad-fx-date', sort: true, render: (x) => `<span class="ad-xs ad-nowrap">${dateTime(x.created_at)}</span>` },
+      { key: 'actions', label: L('Thao tác', 'Actions'), cls: 'c-act', nohide: true, render: fxActions },
     ],
     onAction: {
-      view: (x) => openDialog({ title: 'Connection Detail', size: 'sm', body: `<dl class="ad-kv"><dt>User</dt><dd>${esc(userName(x.user))}<br><span class="ad-xs ad-muted">${esc(x.user.email)}</span></dd><dt>Exchange</dt><dd>${esc(x.exchange.name)}</dd><dt>Connection Data</dt><dd>${fxAccount(x)} · Rebate ${fmt.money(cents(x, 'rebate'))} · Lots ${x.lots}</dd><dt>Status</dt><dd>${badge(x.status)}</dd><dt>Created</dt><dd>${dateTime(x.created_at)}</dd><dt>Last Sync</dt><dd>${x.last_sync_at ? dateTime(x.last_sync_at) : '—'}</dd></dl>`, footer: `<button type="button" class="ad-btn-2" data-close>Close</button>` }),
+      view: (x) => openDialog({
+        title: L('Chi tiết liên kết', 'Connection details'), size: 'sm',
+        body: `<dl class="ad-kv">
+          <dt>${L('Khách hàng', 'Customer')}</dt><dd>${esc(userName(x.user))}<br><span class="ad-xs ad-muted">${esc(x.user.email)}</span></dd>
+          <dt>${L('Sàn', 'Broker')}</dt><dd>${esc(x.exchange.name)}</dd>
+          <dt>${L('Dữ liệu liên kết', 'Connection data')}</dt><dd>${fxAccount(x)}<br>${fxMetrics(x)}</dd>
+          <dt>${L('Trạng thái', 'Status')}</dt><dd>${fxStatusBadge(x.status)}</dd>
+          <dt>${L('Ngày tạo', 'Created')}</dt><dd>${dateTime(x.created_at)}</dd>
+          <dt>${L('Đồng bộ lần cuối', 'Last sync')}</dt><dd>${x.last_sync_at ? dateTime(x.last_sync_at) : '—'}</dd>
+        </dl>`,
+        footer: `<button type="button" class="ad-btn-2" data-close>${L('Đóng', 'Close')}</button>`,
+      }),
       approve: async (x) => {
-        // e-mail-identified link (Exness / Vantage e-mail flow): no MT account yet, so the admin can record the account /
-        // client UID found in the broker's partner area; affiliate imports match uid OR account_number
+        // E-mail links can be approved with the MT account or client UID from the partner area.
         const byEmail = !x.account_number && String(x.uid || '').includes('@');
-        const desc = (byEmail ? `${esc(x.exchange.name)} · ${esc(x.uid)} · ${x.email_verified ? L('email đã xác minh', 'email verified') : L('email CHƯA xác minh', 'email NOT verified')}` : `${esc(x.exchange.name)} · MT ${esc(x.account_number)}`) + (exApi(x) ? ` · ${exApi(x)}` : '');
-        const input = byEmail ? { label: L('Số tài khoản MT / Client UID (khu vực đối tác, tuỳ chọn)', 'MT account / client UID (partner area, optional)') } : null;
-        // cancel resolves false; an empty optional input resolves ''
-        if ((await confirm({ title: L('Duyệt kết nối forex?', 'Approve forex connection?'), desc, tone: 'ok', confirmLabel: 'Approve', input, run: (v) => api.patch(`/api/admin/user-forex-exchanges/${x.id}/status`, { status: 'approved', ...(byEmail && typeof v === 'string' && v ? { account_number: v } : {}) }) })) !== false) { toast('Approved'); table.reload(); }
+        const check = exApi(x);
+        const desc = `${esc(x.exchange.name)} · ${fxAccount(x)}${check ? `<br>${check}` : ''}`;
+        const input = byEmail ? { label: L('Số tài khoản MT / UID khách (khu vực đối tác, tùy chọn)', 'MT account / client UID (partner area, optional)') } : null;
+        const result = await confirm({
+          title: L('Duyệt liên kết tài khoản sàn?', 'Approve broker account link?'),
+          desc, tone: 'ok', confirmLabel: L('Duyệt', 'Approve'), input,
+          run: (v) => api.patch(`/api/admin/user-forex-exchanges/${x.id}/status`, { status: 'approved', ...(byEmail && typeof v === 'string' && v ? { account_number: v } : {}) }),
+        });
+        // Cancellation resolves to false. An empty optional input resolves to an empty string.
+        if (result !== false) { toast(L('Đã duyệt liên kết.', 'Connection approved.')); table.reload(); }
       },
-      reject: async (x) => { if (await confirm({ title: 'Reject Forex Connection', desc: 'Provide a reason visible to the user.', tone: 'danger', confirmLabel: 'Reject', input: { label: 'Reason', textarea: true, required: true }, run: (r) => api.patch(`/api/admin/user-forex-exchanges/${x.id}/status`, { status: 'rejected', reject_reason: r }) })) { toast('Rejected'); table.reload(); } },
-      exapi: async (x) => { const r = await api.post(`/api/admin/user-forex-exchanges/${x.id}/exness-check`, {}); if (!r.ok) return toastErr(r); toast(r.data && r.data.found ? L('API: thuộc IB', 'API: under our IB') : r.data && r.data.error ? r.data.error : L('API: không thuộc IB', 'API: not under our IB'), r.data && r.data.found ? undefined : 'err'); table.reload(); },
-      xmapi: async (x) => { const r = await api.post(`/api/admin/user-forex-exchanges/${x.id}/xm-check`, {}); if (!r.ok) return toastErr(r); const d = r.data || {}; toast(d.found ? L('XM: thuộc tài khoản của mình', 'XM: under our accounts') : d.error ? L('XM chưa trả lời được, kiểm tay', 'XM gave no answer, check by hand') : L('XM: không thuộc mình', 'XM: not ours'), d.found ? undefined : 'err'); table.reload(); },
-      sync: async (x) => { const r = await api.post(`/api/admin/user-forex-exchanges/${x.id}/sync`, {}); if (!r.ok) return toastErr(r); toast('Sync triggered'); table.reload(); },
-      history: async (x) => { const d = openDialog({ title: 'Sync History', desc: `${esc(x.exchange.name)} · MT ${esc(x.account_number)}`, size: 'lg', body: loading(4) }); const r = await api.get(`/api/admin/user-forex-exchanges/${x.id}/sync-history`); const rows = r.ok ? listOf(r).rows : []; d.body.innerHTML = rows.length ? `<div class="ad-tw"><table class="ad-table is-compact"><thead><tr><th>Synced At</th><th class="c-num">Volume</th><th class="c-num">Lots</th><th class="c-num">Rebate</th><th>Period</th></tr></thead><tbody>${rows.map((h) => `<tr><td>${dateTime(h.synced_at)}</td><td class="c-num">${fmt.compact(h.volume)}</td><td class="c-num">${h.lots}</td><td class="c-num">${fmt.money(cents(h, 'rebate'))}</td><td>${esc(h.period)}</td></tr>`).join('')}</tbody></table></div>` : empty(); },
-      delete: async (x) => { if (await confirm({ title: L('Xoá kết nối?', 'Delete connection?'), desc: `Delete the ${esc(x.exchange.name)} connection for ${esc(userName(x.user))}? This action cannot be undone.`, tone: 'danger', confirmLabel: 'Delete', run: () => api.del(`/api/admin/user-forex-exchanges/${x.id}`) })) { toast('Deleted'); table.reload(); } },
+      reject: async (x) => {
+        const result = await confirm({
+          title: L('Từ chối liên kết tài khoản sàn?', 'Reject broker account link?'),
+          desc: L('Khách hàng sẽ thấy lý do bạn nhập.', 'The customer will see the reason you enter.'),
+          tone: 'danger', confirmLabel: L('Từ chối', 'Reject'),
+          input: { label: L('Lý do từ chối', 'Rejection reason'), textarea: true, required: true },
+          run: (r) => api.patch(`/api/admin/user-forex-exchanges/${x.id}/status`, { status: 'rejected', reject_reason: r }),
+        });
+        if (result) { toast(L('Đã từ chối liên kết.', 'Connection rejected.')); table.reload(); }
+      },
+      exapi: async (x) => {
+        const r = await api.post(`/api/admin/user-forex-exchanges/${x.id}/exness-check`, {});
+        if (!r.ok) return toastErr(r);
+        const d = r.data || {};
+        if (d.error) toast(L('Exness chưa trả lời được. Vui lòng kiểm tra thủ công.', 'Exness could not verify the account. Check manually.'), 'err');
+        else if (!d.found) toast(L('Exness: không tìm thấy khách thuộc IB.', 'Exness: no matching IB client found.'), 'err');
+        else if (d.code_ok !== true) toast(L('Exness: tài khoản không khớp mã giới thiệu.', 'Exness: the account does not match our referral codes.'), 'err');
+        else toast(L('Exness: tài khoản khớp mã giới thiệu.', 'Exness: the account matches our referral codes.'));
+        table.reload();
+      },
+      xmapi: async (x) => {
+        const r = await api.post(`/api/admin/user-forex-exchanges/${x.id}/xm-check`, {});
+        if (!r.ok) return toastErr(r);
+        const d = r.data || {};
+        toast(d.found ? L('XM: thuộc tài khoản của mình', 'XM: under our accounts') : d.error ? L('XM chưa trả lời được. Vui lòng kiểm tra thủ công.', 'XM gave no answer. Check manually.') : L('XM: không thuộc mình', 'XM: not ours'), d.found ? undefined : 'err');
+        table.reload();
+      },
+      sync: async (x) => {
+        const r = await api.post(`/api/admin/user-forex-exchanges/${x.id}/sync`, {});
+        if (!r.ok) return toastErr(r);
+        toast(L('Đã gửi yêu cầu đồng bộ.', 'Sync requested.'));
+        table.reload();
+      },
+      history: async (x) => {
+        const d = openDialog({
+          title: L('Lịch sử đồng bộ', 'Sync history'), desc: `${esc(x.exchange.name)} · ${fxAccount(x)}`, size: 'lg', body: loading(4),
+          footer: `<button type="button" class="ad-btn-2" data-close>${L('Đóng', 'Close')}</button>`,
+        });
+        const r = await api.get(`/api/admin/user-forex-exchanges/${x.id}/sync-history`);
+        if (!r.ok) { d.body.innerHTML = errorBox(errText(r, L), false); return; }
+        const rows = listOf(r, 'history').rows;
+        d.body.innerHTML = rows.length ? `<div class="ad-tw"><table class="ad-table is-compact">
+          <thead><tr><th>${L('Thời điểm đồng bộ', 'Synced at')}</th><th class="c-num">${L('Khối lượng', 'Volume')}</th><th class="c-num">Lot</th><th class="c-num">${L('Hoàn phí', 'Rebate')}</th><th>${L('Kỳ đối soát', 'Period')}</th></tr></thead>
+          <tbody>${rows.map((h) => `<tr><td>${dateTime(h.synced_at)}</td><td class="c-num">${fmt.compact(h.volume)}</td><td class="c-num">${fmt.num(h.lots)}</td><td class="c-num">${fmt.money(cents(h, 'rebate'))}</td><td>${esc(h.period)}</td></tr>`).join('')}</tbody>
+        </table></div>` : empty(L('Chưa có lịch sử đồng bộ.', 'No sync history yet.'));
+      },
+      delete: async (x) => {
+        const broker = esc(x.exchange.name), customer = esc(userName(x.user));
+        const result = await confirm({
+          title: L('Xóa liên kết?', 'Delete connection?'),
+          desc: L(`Xóa liên kết sàn ${broker} của ${customer}? Thao tác này không thể hoàn tác.`, `Delete the ${broker} connection for ${customer}? This action cannot be undone.`),
+          tone: 'danger', confirmLabel: L('Xóa liên kết', 'Delete connection'),
+          run: () => api.del(`/api/admin/user-forex-exchanges/${x.id}`),
+        });
+        if (result) { toast(L('Đã xóa liên kết.', 'Connection deleted.')); table.reload(); }
+      },
     },
   });
+
   el.addEventListener('click', async (e) => {
-    if (e.target.closest('[data-bulk-sync]')) { if (!(await confirm({ title: 'Bulk Sync', desc: L('Đồng bộ lại mọi kết nối forex đã duyệt?', 'Re-sync every approved forex connection?'), confirmLabel: 'Bulk Sync' }))) return; const r = await api.post('/api/admin/user-forex-exchanges/sync-bulk', {}); if (!r.ok) return toastErr(r); toast(`Bulk sync queued (${r.data.queued ?? ''})`); }
-    if (e.target.closest('[data-adv]')) { const v = await formDialog({ title: 'Filter Connections', size: 'sm', fields: [{ name: 'status', label: 'Status', type: 'select', options: [['', 'All Status'], ['pending', 'Pending'], ['approved', 'Approved'], ['rejected', 'Rejected'], ['inactive', 'Inactive']], value: adv.status }, { name: 'exchange_id', label: 'Exchange', type: 'select', options: [['', 'All Exchanges'], ...exs.map((x) => [x.id, x.name])], value: adv.exchange_id }, { name: 'created_from', label: 'Created From', type: 'date', value: adv.created_from }, { name: 'created_to', label: 'Created To', type: 'date', value: adv.created_to }], submitLabel: 'Apply Filters' }); if (v) { Object.assign(adv, v); table.state.page = 1; table.reload(); } }
+    if (e.target.closest('[data-bulk-sync]')) {
+      const result = await confirm({
+        title: bulkLabel, desc: L('Đồng bộ lại tất cả liên kết tài khoản sàn đã duyệt?', 'Re-sync all approved broker account links?'),
+        confirmLabel: bulkLabel, run: () => api.post('/api/admin/user-forex-exchanges/sync-bulk', {}),
+      });
+      if (result) toast(L('Đã gửi yêu cầu đồng bộ hàng loạt.', 'Bulk sync requested.'));
+    }
+    if (e.target.closest('[data-adv]')) {
+      const v = await formDialog({
+        title: L('Lọc tài khoản sàn', 'Filter broker accounts'), size: 'sm',
+        fields: [
+          { name: 'status', label: L('Trạng thái', 'Status'), type: 'select', options: [['', L('Tất cả trạng thái', 'All statuses')], ...Object.entries(FX_STATUS)], value: adv.status },
+          { name: 'exchange_id', label: L('Sàn', 'Broker'), type: 'select', options: [['', L('Tất cả các sàn', 'All brokers')], ...exs.map((x) => [x.id, x.name])], value: adv.exchange_id },
+          { name: 'created_from', label: L('Tạo từ ngày', 'Created from'), type: 'date', value: adv.created_from },
+          { name: 'created_to', label: L('Tạo đến ngày', 'Created through'), type: 'date', value: adv.created_to },
+        ],
+        submitLabel: L('Áp dụng bộ lọc', 'Apply filters'),
+      });
+      if (v) { Object.assign(adv, v); table.state.page = 1; table.reload(); }
+    }
   });
 }
 

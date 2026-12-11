@@ -86,7 +86,7 @@ export const ROUTES = [
   { path: '/admin/consult', screen: 'consult', mod: 'customers', title: 'Đăng Ký Tư Vấn' },
   { path: '/admin/fb-leads', screen: 'fbLeads', mod: 'customers', title: 'Khách Nhóm Facebook' },
   { path: '/admin/user-exchanges', screen: 'userExchanges', mod: 'customers', title: 'Kết Nối Sàn Crypto', crypto: true },
-  { path: '/admin/user-forex-exchanges', screen: 'forexExchanges', mod: 'customers', title: 'Forex User Exchanges' },
+  { path: '/admin/user-forex-exchanges', screen: 'forexExchanges', mod: 'customers', title: 'Duyệt Tài Khoản Sàn' },
   { path: '/admin/bot-ea', screen: 'botEa', mod: 'botea', title: 'Bot EA (Đối Tác)', added: true },
   { path: '/admin/partner-training', screen: 'partnerTraining', mod: 'partner-training', title: 'Đào tạo đối tác', added: true },
   { path: '/admin/referrals', screen: 'referrals', mod: 'customers', title: 'Referrals Management' },

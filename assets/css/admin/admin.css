@@ -449,6 +449,34 @@ html[data-theme=light] .ad-table thead th { background: #FAF9F5; }
 .ad-table .c-act { text-align: right; white-space: nowrap; width: 1%; }
 .ad-table .c-tight { width: 1%; white-space: nowrap; }
 .ad-table.is-compact td { padding: .5625rem .875rem; } .ad-table.is-compact thead th { padding: .5rem .875rem; }
+
+/* Broker account reviews: keep action names visible and large enough to tap. */
+.ad-fx-links { container-type: inline-size; }
+.ad-fx-links .ad-ph-a button,
+.ad-fx-links .ad-tb-r button,
+.ad-fx-links .ad-pg-b,
+.ad-fx-actions button { min-height: 44px; min-width: 44px; }
+.ad-fx-links .ad-tb-r button { padding-inline: .875rem; }
+.ad-fx-links .ad-table .c-act { width: 24rem; min-width: 20rem; }
+.ad-fx-links .ad-table td { overflow-wrap: anywhere; }
+.ad-fx-actions { display: grid; gap: .375rem; }
+.ad-fx-action-row { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .375rem; }
+.ad-fx-actions button { padding-inline: .625rem; font-size: .8125rem; }
+
+@container (max-width: 74rem) {
+  .ad-fx-links .ad-tw { overflow: visible; }
+  .ad-fx-links .ad-table, .ad-fx-links .ad-table thead { display: block; }
+  .ad-fx-links .ad-table tbody { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr)); }
+  .ad-fx-links .ad-table thead tr { display: flex; border-bottom: 1px solid var(--ad-line); }
+  .ad-fx-links .ad-table thead th { display: none; }
+  .ad-fx-links .ad-table thead .is-sort { display: flex; align-items: center; position: static; min-height: 44px; border: 0; }
+  .ad-fx-links .ad-table tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: .625rem; padding: .875rem; border: 1px solid var(--ad-line); }
+  .ad-fx-links .ad-table td { display: block; grid-column: 1 / -1; padding: 0; border: 0; }
+  .ad-fx-links .ad-table td.ad-fx-status, .ad-fx-links .ad-table td.ad-fx-date { grid-column: auto; align-self: center; }
+  .ad-fx-links .ad-table td.c-act { width: 100%; min-width: 0; margin-top: .25rem; }
+  .ad-fx-action-row { justify-content: flex-start; }
+  .ad-fx-links .ad-tb-r .ad-hide-sm { display: inline; }
+}
 .ad-cell-user { display: flex; align-items: center; gap: .75rem; min-width: 12rem; }
 .ad-cell-user .n { font-weight: 500; color: var(--ad-text); } .ad-cell-user .e { font-size: .75rem; color: var(--ad-muted); }
 .ad-cell-ex { display: flex; align-items: center; gap: .625rem; min-width: 9rem; }
