@@ -58,6 +58,7 @@ export class Jobs {
       } : {}),
       ...(app.reportInbox?.configured ? { report_inbox: { name: 'XM / Vantage report inbox', schedule: 'every 15 min', desc: 'Read XM / Vantage commission reports mailed to the report mailbox and preview them for the owner (nothing is credited without the owner code)', due: (t, last) => app.reportInbox.due(t, last), run: () => app.reportInbox.poll() } } : {}),
       ...(Object.keys(app.config.env || {}).some((k) => /^(XM|VANTAGE)_POSTBACK_TOKEN$/.test(k) && String(app.config.env[k]).length >= 24) ? { partner_rematch: { name: 'XM / Vantage postback re-match', schedule: 'every 30 min', desc: 'Link broker clients reported by postback to website accounts created or verified since (sub-ID / verified e-mail)', due: (t, last) => !last || t - last >= 30 * 60_000, run: () => app.postbacks.rematch() } } : {}),
+      sheets_export: { name: 'Google Sheets report', schedule: 'every 15 min', desc: 'Write users, broker links (customer / IB), users not connected and referrals to the owner Google Sheet', due: (t, last) => Boolean(app.sheets?.due(t, last)), run: () => app.sheets.sync() },
       pwa_push: { name: 'PWA push notifications', schedule: 'every minute', desc: 'Send queued device notifications and scan for due Signal, gold and admin notices', due: (t, last) => !last || t - last >= 60_000, run: () => app.pwaPush.run() },
     };
   }
@@ -121,6 +122,7 @@ export class Jobs {
     if (key === 'exness_verify') return lastAt ? Math.max(t, lastAt + 30 * 60_000) : t + 60_000;
     if (key === 'partner_rematch') return lastAt ? Math.max(t, lastAt + 30 * 60_000) : t + 60_000;
     if (key === 'report_inbox') return lastAt ? Math.max(t, lastAt + 15 * 60_000) : t + 60_000;
+    if (key === 'sheets_export') return lastAt ? Math.max(t, lastAt + 15 * 60_000) : t + 60_000;
     if (key === 'email_campaigns') return lastAt ? Math.max(t, lastAt + 60_000) : t + 60_000;
     if (key === 'crypto_weekly') {
       const [h, m] = String(this.app.settings.get('crypto.payout').monday_time || '09:00').split(':').map(Number);

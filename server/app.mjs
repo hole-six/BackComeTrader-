@@ -54,6 +54,8 @@ import { ExnessSync } from './integrations/exness-sync.mjs';
 import { XmCheck } from './integrations/xm-partner.mjs';
 import { registerAdminExnessRoutes } from './routes/admin-exness.mjs';
 import { registerAdminXmRoutes } from './routes/admin-xm.mjs';
+import { registerAdminSheetsRoutes } from './routes/admin-sheets.mjs';
+import { SheetsExport } from './services/sheets-export.mjs';
 import { PartnerPostbacks } from './integrations/partner-postback.mjs';
 import { ReportInbox } from './integrations/report-inbox.mjs';
 import { registerPartnerReportRoutes } from './routes/partner-reports.mjs';
@@ -96,6 +98,7 @@ export function createApp({ config, mailTransport = null, now = Date.now, fetchI
     viewAs: deriveKey(secret, 'view-as'),
     access: deriveKey(secret, 'access'),
     unsub: deriveKey(secret, 'unsub'),
+    sheets: deriveKey(secret, 'sheets'),
   };
   const limiter = new RateLimiter({ now });
   const sessions = new Sessions({ db, key: keys.session, accessKey: keys.access, secure: config.secureCookies, now, accessTtlMs: config.accessTtlMs, log });
@@ -159,6 +162,7 @@ export function createApp({ config, mailTransport = null, now = Date.now, fetchI
   app.money = new Money(app);
   app.affiliate = new Affiliate(app);
   app.exness = new ExnessSync(app); // Exness Partnership API (dormant until exness-setup.mjs wrote the keys)
+  app.sheets = new SheetsExport(app); // Google Sheets report (dormant until the owner uploads a service-account key)
   app.xm = new XmCheck(app); // XM Trader Verification API (dormant until xm-api-setup.mjs wrote the tokens)
   app.rewards = new Rewards(app);
   app.postbacks = new PartnerPostbacks(app); // XM / Vantage registration postbacks (dormant until <BROKER>_POSTBACK_TOKEN)
@@ -232,6 +236,7 @@ export function createApp({ config, mailTransport = null, now = Date.now, fetchI
   registerAdminOpsRoutes(route, app);
   registerAdminExnessRoutes(route, app); // /api/admin/integrations/exness/*
   registerAdminXmRoutes(route, app); // /api/admin/integrations/xm/*
+  registerAdminSheetsRoutes(route, app); // /api/admin/integrations/sheets/*
   registerPartnerReportRoutes(route, app); // /api/partner/postback/*, /api/admin/partner/* (XM, Vantage)
   registerTelegramRoutes(route, app);
   registerBotEaRoutes(route, app); // Bot EA for partners (app.botEa)

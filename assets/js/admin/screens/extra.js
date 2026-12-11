@@ -323,11 +323,67 @@ async function exnessAction(ctx, el, e) {
   }
   return false;
 }
+// ------------------------------------------------------------------------------------------------ Google Sheets report
+// GET/PUT /api/admin/integrations/sheets, POST .../key (file text), POST .../sync: server/routes/admin-sheets.mjs.
+// The key file is read in the browser and sent once; the server keeps it sealed and only shows the service e-mail.
+async function sheetsPanel(ctx, box) {
+  if (!box) return;
+  const r = await api.get('/api/admin/integrations/sheets'); if (!ctx.alive()) return;
+  if (!r.ok || !r.data) { box.innerHTML = ''; return; }
+  const d = r.data;
+  const row = (k, v) => `<div class="ad-row nw" style="justify-content:space-between;gap:1rem;padding:.375rem 0;border-bottom:1px solid var(--ad-line)"><span class="ad-sm ad-muted">${k}</span><span class="ad-sm" style="text-align:right;overflow-wrap:anywhere">${v}</span></div>`;
+  const steps = `<ol class="ad-sm" style="margin:.75rem 0 0;padding-left:1.25rem;line-height:1.7">
+    <li>${L('Google Cloud Console → chọn dự án → APIs & Services → Library → bật <b>Google Sheets API</b>.', 'Google Cloud Console → your project → APIs & Services → Library → enable <b>Google Sheets API</b>.')}</li>
+    <li>${L('IAM & Admin → Service Accounts → Create service account (tên tuỳ ý) → Done → mở tài khoản vừa tạo → Keys → Add key → JSON. Máy tải về một file .json.', 'IAM & Admin → Service Accounts → Create service account → Done → open it → Keys → Add key → JSON. A .json file downloads.')}</li>
+    <li>${L('Bấm <b>Tải file khoá</b> bên dưới và chọn file .json đó (điện thoại cũng được).', 'Click <b>Upload key file</b> below and pick that .json file (works on a phone too).')}</li>
+    <li>${L('Mở Google Sheet → Chia sẻ → dán email tài khoản dịch vụ hiện ở đây → quyền <b>Người chỉnh sửa</b>.', 'Open the Google Sheet → Share → paste the service e-mail shown here → <b>Editor</b>.')}</li>
+    <li>${L('Bấm <b>Đồng bộ ngay</b>. Sau đó tự cập nhật 15 phút một lần.', 'Click <b>Sync now</b>. It then updates every 15 minutes.')}</li></ol>`;
+  const sheet = d.spreadsheet_url ? `<a class="ad-link" href="${esc(d.spreadsheet_url)}" target="_blank" rel="noopener">${L('Mở Google Sheet', 'Open the Google Sheet')}</a>` : '—';
+  const last = d.last_error ? `<span class="ad-err">${esc(d.last_error)}</span>` : d.last_at ? `${rel(d.last_at)} · ${d.rows ?? 0} ${L('dòng', 'rows')}, ${d.tabs ?? 0} tab` : L('Chưa đồng bộ lần nào', 'Not synced yet');
+  box.innerHTML = card({
+    title: `${icon('table')} Google Sheets`,
+    sub: L('Tự ghi vào Google Sheet: người dùng (email, SĐT, Zalo…), từng sàn tách Khách / IB, ai chưa kết nối, ai giới thiệu ai. 15 phút một lần.', 'Writes to a Google Sheet: users, each broker split customer / IB, users not connected, referrals. Every 15 minutes.'),
+    actions: `${d.has_key ? `<button type="button" class="ad-btn is-sm" data-sh-sync>${icon('refresh')}${L('Đồng bộ ngay', 'Sync now')}</button>` : ''}<button type="button" class="ad-btn-2 is-sm" data-sh-key>${icon('upload')}${d.has_key ? L('Đổi file khoá', 'Replace key file') : L('Tải file khoá', 'Upload key file')}</button><button type="button" class="ad-btn-2 is-sm" data-sh-sheet>${L('Đổi link sheet', 'Change sheet link')}</button>`,
+    body: row(L('Trạng thái', 'Status'), d.configured ? badge('ok', L('Đã kết nối', 'Connected'), 'success') : badge('missing', L('Chưa có file khoá', 'No key file yet'), 'warn'))
+      + row(L('Email tài khoản dịch vụ (chia sẻ sheet cho email này)', 'Service e-mail (share the sheet with it)'), d.service_email ? `<span class="ad-mono">${esc(d.service_email)}</span> ${copyBtn(d.service_email)}` : '—')
+      + row(L('Sheet', 'Sheet'), sheet) + row(L('Lần đồng bộ gần nhất', 'Last sync'), last)
+      + `<input type="file" accept=".json,application/json" data-sh-file hidden>` + (d.configured && !d.last_error ? '' : steps),
+  });
+}
+async function sheetsAction(ctx, el, e) {
+  const box = $('[data-sheets]', el);
+  if (e.target.closest('[data-sh-key]')) { $('[data-sh-file]', box).click(); return true; }
+  if (e.target.closest('[data-sh-sheet]')) {
+    const v = await formDialog({ title: L('Link Google Sheet', 'Google Sheet link'), size: 'sm', fields: [{ name: 'spreadsheet', label: L('Dán link sheet', 'Paste the sheet link'), required: true }] }); if (!v) return true;
+    const r = await api.put('/api/admin/integrations/sheets', { spreadsheet: v.spreadsheet }); if (!r.ok) return toastErr(r);
+    toast(L('Đã lưu link sheet', 'Sheet link saved')); sheetsPanel(ctx, box); return true;
+  }
+  if (e.target.closest('[data-sh-sync]')) {
+    const b = e.target.closest('[data-sh-sync]'); b.disabled = true;
+    const r = await api.post('/api/admin/integrations/sheets/sync', {}); b.disabled = false;
+    if (!r.ok) return toastErr(r);
+    r.data.ok ? toast(L(`Đã ghi ${r.data.rows} dòng vào ${r.data.tabs} tab`, `Wrote ${r.data.rows} rows to ${r.data.tabs} tabs`)) : toast(r.data.error || L('Đồng bộ lỗi', 'Sync failed'), 'err');
+    sheetsPanel(ctx, box); return true;
+  }
+  return false;
+}
+function sheetsFile(ctx, el) {
+  el.addEventListener('change', async (e) => {
+    const input = e.target.closest('[data-sh-file]'); if (!input || !input.files || !input.files[0]) return;
+    const f = input.files[0]; input.value = '';
+    if (f.size > 30 * 1024) return toast(L('File quá lớn: chọn đúng file .json của tài khoản dịch vụ', 'File too large: pick the service-account .json'), 'err');
+    const r = await api.post('/api/admin/integrations/sheets/key', { key: await f.text() });
+    if (!r.ok) return toastErr(r);
+    toast(L('Đã lưu khoá. Giờ chia sẻ sheet cho email hiện trong khung rồi bấm Đồng bộ ngay.', 'Key saved. Share the sheet with the e-mail shown, then Sync now.'));
+    sheetsPanel(ctx, $('[data-sheets]', el));
+  });
+}
 export async function integrations(ctx) {
   const { el } = ctx;
-  el.innerHTML = `${pageHeader({ title: L('Tích Hợp & Khoá', 'Integrations & Keys'), desc: L('Trạng thái từng tích hợp và khoá trong /etc/backcomtrader/api.env. Khoá bí mật không bao giờ hiện ở đây — chỉ biết đã có hay còn thiếu. Bấm "Cách lấy" để xem hướng dẫn từng bước.', 'The status of each integration and key in /etc/backcomtrader/api.env. Secrets are never shown here — only whether they are set. Click "How to get it" for step-by-step instructions.'), actions: `<a class="ad-btn-2 is-sm" href="${adminHref('/admin/integrations/keys')}" data-nav>${icon('doc')}${L('Hướng Dẫn Lấy Khoá', 'Key setup guide')}</a><button type="button" class="ad-btn-2 is-sm" data-refresh>${icon('refresh')}${L('Kiểm tra lại', 'Re-check')}</button>` })}<div data-exness style="margin-bottom:1rem"></div><div data-tg style="margin-bottom:1rem"></div><div data-b>${loading(6)}</div>`;
+  el.innerHTML = `${pageHeader({ title: L('Tích Hợp & Khoá', 'Integrations & Keys'), desc: L('Trạng thái từng tích hợp và khoá trong /etc/backcomtrader/api.env. Khoá bí mật không bao giờ hiện ở đây — chỉ biết đã có hay còn thiếu. Bấm "Cách lấy" để xem hướng dẫn từng bước.', 'The status of each integration and key in /etc/backcomtrader/api.env. Secrets are never shown here — only whether they are set. Click "How to get it" for step-by-step instructions.'), actions: `<a class="ad-btn-2 is-sm" href="${adminHref('/admin/integrations/keys')}" data-nav>${icon('doc')}${L('Hướng Dẫn Lấy Khoá', 'Key setup guide')}</a><button type="button" class="ad-btn-2 is-sm" data-refresh>${icon('refresh')}${L('Kiểm tra lại', 'Re-check')}</button>` })}<div data-sheets style="margin-bottom:1rem"></div><div data-exness style="margin-bottom:1rem"></div><div data-tg style="margin-bottom:1rem"></div><div data-b>${loading(6)}</div>`;
   const draw = async () => {
     tgPanel(ctx, $('[data-tg]', el));
+    sheetsPanel(ctx, $('[data-sheets]', el));
     exnessPanel(ctx, $('[data-exness]', el));
     const rows = await loadIntegrations(); if (!ctx.alive()) return;
     const b = $('[data-b]', el);
@@ -337,7 +393,8 @@ export async function integrations(ctx) {
     <div class="ad-grid ad-g3">${rows.map((x) => `<article class="ad-card ad-integ ad-spot ${x.configured ? 'ok' : 'miss'}"><div class="ad-integ-h"><span class="ad-integ-ic">${icon(IC[x.key] || 'key')}</span><div style="min-width:0;flex:1"><h3 class="ad-b ad-trunc" style="color:var(--ad-text)">${esc(x.name)}</h3>${x.configured ? badge('configured', L('Đã cấu hình', 'Configured')) : badge('missing', L('Còn thiếu', 'Missing'))}</div></div><p class="ad-sm ad-muted">${esc(x.desc || '')}</p><div>${(x.env || []).map((e) => `<div class="ad-env ${e.set ? 'ok' : 'miss'}">${icon(e.set ? 'checkCircle' : 'xCircle')}<span>${esc(e.name)}</span></div>`).join('')}</div>${x.used_by && x.used_by.length ? `<p class="ad-xs ad-dim">${L('Dùng cho', 'Used by')}: ${x.used_by.map(esc).join(', ')}</p>` : ''}<a class="ad-btn-2 is-sm" style="align-self:flex-start;margin-top:auto" href="${adminHref('/admin/integrations/keys?k=' + encodeURIComponent(x.key))}" data-nav>${icon('doc')}${x.configured ? L('Xem hướng dẫn', 'View guide') : L('Cách lấy', 'How to get it')}</a></article>`).join('')}</div>
     <div class="ad-note gold">${icon('lock')}<p class="ad-sm">${L('Đổi khoá: SSH vào VPS, sửa /etc/backcomtrader/api.env (hoặc chạy node server/setup.mjs) rồi systemctl restart backcomtrader-api. API chạy bằng Node 24 riêng tại /opt/node24/bin/node.', 'To change a key: SSH to the VPS, edit /etc/backcomtrader/api.env (or run node server/setup.mjs), then systemctl restart backcomtrader-api. The API runs on its own Node 24 at /opt/node24/bin/node.')}</p></div></div>`;
   };
-  el.addEventListener('click', async (e) => { if (e.target.closest('[data-refresh]')) draw(); else if (!(await exnessAction(ctx, el, e))) tgAction(ctx, el, e); });
+  el.addEventListener('click', async (e) => { if (e.target.closest('[data-refresh]')) draw(); else if (!(await sheetsAction(ctx, el, e)) && !(await exnessAction(ctx, el, e))) tgAction(ctx, el, e); });
+  sheetsFile(ctx, el);
   draw();
 }
 export async function keysDoc(ctx) {

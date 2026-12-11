@@ -596,6 +596,18 @@ sudo /opt/node24/bin/node /var/www/backcomtrader/api/xm-api-setup.mjs --login=<s
 
 Sau khi cài: mỗi yêu cầu liên kết XM mới được hỏi XM tự động; trang Admin > Forex links hiện "Thuộc XM (tài khoản khách/IB)" hoặc "Không thuộc"; không duyệt được tài khoản XM không thuộc mình. Token coi như mật khẩu: không gửi qua chat; nếu đã lộ, xin XM cấp lại rồi chạy lại lệnh trên.
 
+### 5.4b Google Sheets: báo cáo người dùng, khách / IB theo sàn (từ 11/12/2026)
+
+Web tự ghi vào Google Sheet của chủ (15 phút một lần, có nút "Đồng bộ ngay"): tab Tổng quan, Người dùng (email, SĐT, Zalo, Telegram, trạng thái từng sàn, người giới thiệu, hoàn phí, số dư), mỗi sàn tách Khách / IB (Exness theo mã doitacsan, XM theo kết quả API XM; Vantage chung link nên một tab), Chưa kết nối, Ai giới thiệu ai. Các tab khác trong sheet giữ nguyên.
+
+1. Google Cloud Console → dự án → APIs & Services → Library → bật **Google Sheets API**.
+2. IAM & Admin → Service Accounts → Create → Done → mở tài khoản → Keys → Add key → JSON (tải về file .json).
+3. Admin → Tích Hợp & Khoá → khung **Google Sheets** → **Tải file khoá** → chọn file .json (điện thoại cũng được). Khoá được lưu mã hoá, không hiện lại.
+4. Mở Google Sheet → Chia sẻ → dán email tài khoản dịch vụ hiện trong khung → **Người chỉnh sửa**.
+5. Bấm **Đồng bộ ngay**.
+
+Sheet chứa email, SĐT của khách: chỉ chia sẻ cho người cần xem.
+
 ### 5.4 XM: postback + hộp thư báo cáo (XM không có API công khai)
 
 **Sự thật:** XM không công bố tài liệu API. Trung tâm trợ giúp đối tác của XM ghi "có tích hợp API" và "có tích hợp

@@ -91,7 +91,7 @@ describe('payouts, reviews, uploads, catalogue', () => {
 
   test('jobs can be listed, run and disabled', async () => {
     const list = (await root.get('/api/admin/system/jobs')).body.data;
-    assert.deepEqual(list.map((j) => j.key).sort(), ['cleanup', 'crypto_weekly', 'email_campaigns', 'email_lifecycle', 'pwa_push', 'uid_autocheck']);
+    assert.deepEqual(list.map((j) => j.key).sort(), ['cleanup', 'crypto_weekly', 'email_campaigns', 'email_lifecycle', 'pwa_push', 'sheets_export', 'uid_autocheck']);
     const run = await root.post('/api/admin/system/jobs', { key: 'cleanup', action: 'run' });
     assert.equal(run.body.data.ok, true);
     await root.post('/api/admin/system/jobs', { key: 'crypto_weekly', action: 'disable' });
