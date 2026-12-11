@@ -288,8 +288,13 @@ describe('telegram bot', () => {
     await cmd('/chaomung', from(9002, { first_name: 'Bob' }));
     await flush();
     assert.match(tg.last(G).text, /Chỉ quản trị viên/);
-    await hook({ message: { message_id: ++upd, date: 1, chat: group, from: from(5001, { first_name: 'Early' }), new_chat_members: [from(5001, { first_name: 'Early' })] } });
-    assert.equal(t.app.bot.pendingJoins.length, 0, 'not on yet');
+    // made an admin of the group: the welcome switches itself on (General topic), no command needed
+    await hook({ my_chat_member: { chat: group, from: boss, date: 1, old_chat_member: { status: 'member', user: { id: 42, is_bot: true } }, new_chat_member: { status: 'administrator', user: { id: 42, is_bot: true } } } });
+    assert.deepEqual([t.app.bot.welcomeConf().enabled, t.app.bot.welcomeConf().thread_id], [true, null]);
+    // admin-alert chats never get greetings
+    await hook({ chat_member: { chat: { id: -1001111, type: 'supergroup', title: 'Ops' }, from: from(5009), date: 1, old_chat_member: { status: 'left', user: from(5009) }, new_chat_member: { status: 'member', user: from(5009) } } });
+    assert.equal(t.app.bot.pendingJoins.length, 0);
+    // a group admin moves it to a topic
     await cmd('/chaomung', boss);
     await flush();
     assert.match(tg.last(G).text, /Đã bật/);

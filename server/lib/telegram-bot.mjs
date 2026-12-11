@@ -6,9 +6,10 @@
 // /lang /unlink, plus /id (shows the chat id; used to find TELEGRAM_ADMIN_CHAT_ID). No money moves from Telegram.
 // Updates arrive by webhook (POST /api/telegram/webhook/<secret path>, server/routes/telegram.mjs) or, in development,
 // by long polling (TELEGRAM_MODE=polling).
-// Community group welcome (owner 2026-12-11): a group admin types /chaomung in the topic where welcomes should go; the
-// bot then greets new members there (a few seconds' batch, one message for several joins) and alerts the admin chats.
-// /tatchaomung turns it off. The bot must be an admin of the group to see joins (chat_member updates).
+// Community group welcome (owner 2026-12-11): it switches itself on (General topic) when the bot is made an admin of a
+// community group (or on the first join there); new members are greeted in a few seconds' batch, one card for several
+// joins, and the admin chats are alerted. A group admin can move it with /chaomung in a topic, /tatchaomung turns it off.
+// The bot must be an admin of the group to see joins (chat_member updates).
 import { randomBytes } from 'node:crypto';
 import { sha256 } from './crypto.mjs';
 import { HttpError } from './http.mjs';
@@ -375,7 +376,7 @@ export class TelegramBot {
       this.setMeta('last_update_at', this.now);
       if (update.message) await this.onMessage(update.message);
       else if (update.callback_query) await this.onCallback(update.callback_query);
-      else if (update.my_chat_member) this.touch(update.my_chat_member.chat, update.my_chat_member.from);
+      else if (update.my_chat_member) { this.touch(update.my_chat_member.chat, update.my_chat_member.from); this.onBotMember(update.my_chat_member); }
       else if (update.chat_member) this.onChatMember(update.chat_member);
     } catch (e) {
       this.log.error?.('[telegram] update failed:', e.message);
@@ -418,6 +419,25 @@ export class TelegramBot {
     return this.safeSend(chatId, '✅ Đã bật: bot sẽ chào thành viên mới <b>tại chủ đề này</b> và báo cho admin.\nGõ /tatchaomung để tắt.', where);
   }
 
+  /** A community group (not an admin-alert chat) the welcome can switch itself on for. */
+  communityGroup(chat) {
+    return chat && (chat.type === 'supergroup' || chat.type === 'group') && !this.tg.adminChatIds.map(String).includes(String(chat.id));
+  }
+
+  /** Switch the welcome on for a group by itself (General topic) when none is set yet. */
+  autoWelcome(chat) {
+    if (!this.communityGroup(chat) || this.welcomeConf()) return this.welcomeConf();
+    const c = { enabled: true, chat_id: String(chat.id), thread_id: null, title: chat.title || null, set_at: this.now, count: 0, auto: true };
+    this.setMeta('welcome', JSON.stringify(c));
+    this.log.info?.(`[telegram] welcome on for ${chat.title || chat.id}`);
+    return c;
+  }
+
+  /** The bot itself was made an admin of a group: greet that group's new members from now on. */
+  onBotMember(u) {
+    if (u?.new_chat_member?.status === 'administrator') this.autoWelcome(u.chat);
+  }
+
   onChatMember(u) {
     if (!u?.chat || !u.new_chat_member?.user) return;
     if (IN(u.new_chat_member) && !IN(u.old_chat_member)) this.onJoined(u.chat, [u.new_chat_member.user]);
@@ -425,7 +445,7 @@ export class TelegramBot {
 
   /** Queue new members of the welcome group; one greeting per batch window. */
   onJoined(chat, members) {
-    const c = this.welcomeConf();
+    const c = this.autoWelcome(chat);
     if (!c?.enabled || c.chat_id !== String(chat.id)) return;
     const t = this.now;
     for (const [k, at] of this.joined) if (t - at > 10 * 60_000) this.joined.delete(k);
