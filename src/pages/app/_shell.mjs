@@ -447,6 +447,7 @@ const TG = {
     'dashboard/settings:tg.open_bot': 'Open the bot', 'dashboard/settings:tg.cat.rebate': 'Rebates credited',
     'dashboard/settings:tg.cat.withdraw': 'Withdrawal status', 'dashboard/settings:tg.cat.account': 'Broker account and wallet reviews',
     'dashboard/settings:tg.cat.ticket': 'Support replies', 'dashboard/settings:tg.cat.reward': 'Rewards', 'dashboard/settings:tg.cat.announcement': 'News and announcements',
+    'dashboard/settings:tg.cat.signal': 'Chart signals (LONG / SHORT)',
     'app:ns_telegram_d': 'Instant rebate and withdrawal alerts on Telegram.',
   },
   vi: {
@@ -470,6 +471,7 @@ const TG = {
     'dashboard/settings:tg.open_bot': 'Mở bot', 'dashboard/settings:tg.cat.rebate': 'Hoàn phí được cộng',
     'dashboard/settings:tg.cat.withdraw': 'Trạng thái rút tiền', 'dashboard/settings:tg.cat.account': 'Duyệt tài khoản sàn và ví',
     'dashboard/settings:tg.cat.ticket': 'Phản hồi hỗ trợ', 'dashboard/settings:tg.cat.reward': 'Đổi thưởng', 'dashboard/settings:tg.cat.announcement': 'Tin tức và thông báo chung',
+    'dashboard/settings:tg.cat.signal': 'Tín hiệu Chart (LONG / SHORT)',
     'app:ns_telegram_d': 'Nhận báo hoàn phí và rút tiền tức thì qua Telegram.',
   },
 };

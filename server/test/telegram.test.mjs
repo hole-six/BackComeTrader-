@@ -200,7 +200,7 @@ describe('telegram bot', () => {
     const s = (await alice.get('/api/user/telegram')).body.data;
     assert.equal(s.linked, true);
     assert.equal(s.bot_username, 'backcomtrader_bot');
-    assert.deepEqual(s.categories.map((c) => c.enabled), CATEGORIES.map(() => true));
+    assert.deepEqual(s.categories.map((c) => c.enabled), CATEGORIES.map((key) => key !== 'signal'));
     // expiry
     const r3 = await alice.post('/api/auth/create-telegram-link-token', {});
     t.advance(10 * 60_000 + 1);
@@ -348,11 +348,61 @@ describe('telegram bot', () => {
     assert.equal(t.app.db.prepare('SELECT blocked_at FROM telegram_chats WHERE chat_id = ?').get(String(CHAT)).blocked_at, null);
   });
 
+  test('new registration alerts go to the configured admin chats only', async () => {
+    const r = await t.client().post('/api/auth/register', { name: 'Telegram Signup', email: 'telegram-signup@example.com', password: PW });
+    assert.equal(r.status, 201);
+    await flush();
+    for (const id of ['-1001111', '-1002222']) assert.match(tg.last(id).text, /Khách đăng ký mới #\d+: Telegram Signup · telegram-signup@example\.com/);
+    assert.equal(tg.sent(CHAT).length, 0);
+    tg.clear();
+    await t.client().post('/api/auth/register', { name: 'Telegram Signup', email: 'telegram-signup@example.com', password: PW });
+    await flush();
+    assert.equal(tg.sent().length, 0);
+  });
+
+  test('only opted-in linked customers receive fresh Chart signals once', async () => {
+    const prefs = (enabled) => alice.req('PUT', '/api/user/telegram', { json: { categories: [{ key: 'signal', enabled }] } });
+    await linkAlice();
+    const push = t.app.pwaPush;
+    const bundle = (side, lifetime = 6) => {
+      const now = t.app.now();
+      return { u: now, engine: 'bct-pivot-v2', coins: { btc: { g: [{ s: side, p: 91230, t: now - lifetime * 60_000 }] } } };
+    };
+    t.advance(10 * 60_000);
+    await prefs(false);
+    tg.clear();
+    push.importSignal(bundle(1), t.app.now());
+    assert.equal(await push.flushTelegramSignals(), 0);
+    await prefs(true);
+    assert.equal(await push.flushTelegramSignals(), 0);
+    t.advance(6 * 60_000);
+    const alerts = bundle(1);
+    push.importSignal(alerts, t.app.now());
+    push.importSignal(alerts, t.app.now());
+    assert.equal(await push.flushTelegramSignals(), 1);
+    assert.equal(await push.flushTelegramSignals(), 0);
+    assert.equal(tg.sent(CHAT).length, 1);
+    assert.match(tg.last(CHAT).text, /BTC LONG/);
+    assert.match(tg.last(CHAT).reply_markup.inline_keyboard[0][0].url, /\/tools\/chart\?tab=signal&sig=btc$/);
+    assert.equal(tg.sent('-1001111').length, 0);
+    t.advance(6 * 60_000);
+    push.importSignal(bundle(0), t.app.now());
+    assert.equal(await push.flushTelegramSignals(), 1);
+    assert.match(tg.last(CHAT).text, /BTC SHORT/);
+    t.advance(6 * 60_000);
+    push.importSignal(bundle(1), t.app.now());
+    await prefs(false);
+    assert.equal(await push.flushTelegramSignals(), 0);
+    push.importSignal(bundle(0, 60), t.app.now());
+    assert.equal(await push.flushTelegramSignals(), 0);
+  });
+
   test('admin alerts go to every TELEGRAM_ADMIN_CHAT_ID: new consult lead, withdrawal, UID link, failed job, failed mail', async () => {
     const r = await t.client().req('POST', '/api/consult', { json: { name: 'Lead A', email: 'lead@x.co', phone: '0912345678', telegram: '@lead', exchange: 'Exness', website: '', locale: 'vi', source: 'page', page: '/vi/dang-ky-hoan-phi', fillMs: 6700 } });
     assert.equal(r.status, 201);
     await flush();
     for (const id of ['-1001111', '-1002222']) assert.match(tg.last(id).text, /Lead tư vấn mới #\d+: Lead A · 0912345678 · Exness/);
+    assert.equal(tg.sent(CHAT).length, 0);
     await alice.post('/api/user/user-forex-exchanges', { exchange_id: xmId, connection_data: { mt5_account: '770033' } });
     await flush();
     assert.match(tg.last('-1001111').text, /Yêu cầu liên kết tài khoản XM mới: .*alice@example\.com/);

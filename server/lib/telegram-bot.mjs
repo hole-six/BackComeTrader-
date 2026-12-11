@@ -21,8 +21,8 @@ const TOKEN_RE = /^[A-Za-z0-9_-]{16,64}$/;
 // The owner's contacts (docs/DECISIONS.md "Socials").
 export const SUPPORT = { zalo: '0826.016.666', zaloUrl: 'https://zalo.me/0826016666', email: 'backcomtrader.vn@gmail.com', telegram: 'https://t.me/SP_BackComTrader' };
 
-/** Notification categories a linked user can switch off (Settings > Telegram). Missing = on. */
-export const CATEGORIES = ['rebate', 'withdraw', 'account', 'ticket', 'reward', 'announcement'];
+/** Signal alerts are opt-in. The existing categories keep their default. */
+export const CATEGORIES = ['rebate', 'withdraw', 'account', 'ticket', 'reward', 'announcement', 'signal'];
 /** Notifier type -> category (server/lib/notify.mjs TITLES). */
 export const TYPE_CATEGORY = {
   cashback: 'rebate', deposit: 'rebate', deduct: 'rebate', referral_reward: 'rebate',
@@ -232,7 +232,7 @@ export class TelegramBot {
 
   prefs(user) {
     const p = json(user.telegram_prefs, {}) || {};
-    return Object.fromEntries(CATEGORIES.map((k) => [k, p[k] !== false]));
+    return Object.fromEntries(CATEGORIES.map((k) => [k, k === 'signal' ? p[k] === true : p[k] !== false]));
   }
 
   setPrefs(user, input) {
@@ -307,6 +307,13 @@ export class TelegramBot {
     if (!this.tg.adminConfigured) return false;
     for (const id of this.tg.adminChatIds) this.safeSend(id, `🔔 <b>BackComTrader</b>\n${esc(String(message).slice(0, 3500))}`);
     return true;
+  }
+
+  sendChartSignal(chat, payload) {
+    const lang = this.chatLang({ lang: chat.chat_lang }, chat);
+    const { title, body, url } = payload[lang];
+    const keyboard = { inline_keyboard: [[{ text: text(lang, 'details'), url: new URL(url, this.origin).href }]] };
+    return this.safeSend(chat.chat_id, `🔔 <b>${esc(title)}</b>\n${esc(body)}`, { reply_markup: keyboard });
   }
 
   /** Linked users who keep announcements on (admin broadcast), optionally one language. */

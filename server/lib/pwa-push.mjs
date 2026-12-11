@@ -10,6 +10,10 @@ export const SYMBOLS = { btc: 'BTC', eth: 'ETH', sol: 'SOL', gold: 'GOLD', silve
 const TOPICS = ['chart', 'gold', 'announcement', 'partner', 'account'];
 export const DEVICE = /^[a-zA-Z0-9_-]{16,64}$/;
 const LIVE = "u.status = 'active' AND d.invalid_at IS NULL AND f.revoked_at IS NULL AND f.expires_at > ?";
+const TELEGRAM_SIGNAL = `u.status = 'active' AND c.type = 'private' AND c.blocked_at IS NULL
+  AND u.telegram_id = c.chat_id AND json_extract(
+    CASE WHEN json_valid(u.telegram_prefs) THEN u.telegram_prefs ELSE '{}' END, '$.signal'
+  ) = 1`;
 const scope = lang => lang === 'en' ? '/app' : '/vi/app';
 const site = lang => lang === 'en' ? '/en' : '/vi';
 const short = (s, n = 220) => Array.from(String(s || '').replace(/\s+/g, ' ').trim()).slice(0, n).join('');
@@ -58,6 +62,14 @@ export class PwaPush {
       );
       CREATE INDEX IF NOT EXISTS pwa_due ON pwa_delivery(status, next_at);
       CREATE INDEX IF NOT EXISTS pwa_event_ref ON pwa_events(ref, source_at);
+      CREATE TABLE IF NOT EXISTS telegram_signal_delivery (
+        event_id TEXT NOT NULL REFERENCES pwa_events(id) ON DELETE CASCADE,
+        chat_id TEXT NOT NULL REFERENCES telegram_chats(chat_id) ON DELETE CASCADE,
+        user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        attempts INTEGER NOT NULL DEFAULT 0, next_at INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'queued',
+        PRIMARY KEY(event_id, chat_id)
+      );
+      CREATE INDEX IF NOT EXISTS telegram_signal_due ON telegram_signal_delivery(status, next_at);
     `);
   }
 
@@ -109,6 +121,11 @@ export class PwaPush {
       const put = this.db.prepare('INSERT INTO pwa_delivery (event_id,device_id,next_at) VALUES (?,?,?)');
       let count = 0;
       for (const row of rows) if (this.eligible(row.prefs, topic, symbol)) { put.run(id, row.id, now); count++; }
+      if (topic === 'signal' && this.app.bot?.configured) {
+        this.db.prepare(`INSERT INTO telegram_signal_delivery (event_id, chat_id, user_id, next_at)
+          SELECT ?, c.chat_id, u.id, ? FROM telegram_chats c JOIN users u ON u.id=c.user_id
+          WHERE ${TELEGRAM_SIGNAL} AND u.telegram_linked_at <= ?`).run(id, now, at);
+      }
       return count;
     });
   }
@@ -243,11 +260,41 @@ export class PwaPush {
     return sent;
   }
 
+  async flushTelegramSignals() {
+    if (!this.app.bot?.configured) return 0;
+    const select = this.db.prepare(`SELECT u.locale, c.chat_id, c.lang AS chat_lang
+      FROM telegram_chats c JOIN users u ON u.id=c.user_id
+      WHERE c.chat_id=? AND u.id=? AND u.telegram_linked_at<=? AND ${TELEGRAM_SIGNAL}`);
+    const mark = this.db.prepare('UPDATE telegram_signal_delivery SET status=?,next_at=?,attempts=? WHERE event_id=? AND chat_id=?');
+    const claim = this.db.prepare(`UPDATE telegram_signal_delivery SET next_at=?,attempts=attempts+1
+      WHERE event_id=? AND chat_id=? AND status='queued' AND next_at<=? AND attempts=?`);
+    const now = this.app.now();
+    this.db.prepare(`UPDATE telegram_signal_delivery SET status='failed' WHERE status='queued'
+      AND event_id IN (SELECT id FROM pwa_events WHERE expires_at<=?)`).run(now);
+    const due = this.db.prepare(`SELECT q.*, e.source_at,e.expires_at,e.payload
+      FROM telegram_signal_delivery q JOIN pwa_events e ON e.id=q.event_id
+      WHERE q.status='queued' AND q.next_at<=? AND e.expires_at>? ORDER BY q.next_at LIMIT 120`).all(now, now);
+    let sent = 0;
+    for (const row of due) {
+      const at = this.app.now();
+      const chat = at < row.expires_at && select.get(row.chat_id, row.user_id, row.source_at);
+      if (!chat) { mark.run('failed', at, row.attempts, row.event_id, row.chat_id); continue; }
+      const attempts = row.attempts + 1;
+      const next = at + attempts * 2 * MIN;
+      if (!claim.run(next, row.event_id, row.chat_id, at, row.attempts).changes) continue;
+      const result = await this.app.bot.sendChartSignal(chat, JSON.parse(row.payload));
+      if (result) sent++;
+      mark.run(result ? 'sent' : attempts < 3 ? 'queued' : 'failed', next, attempts, row.event_id, row.chat_id);
+    }
+    return sent;
+  }
+
   async run() {
     const now = this.app.now();
     const read = (path) => this.snapshot(path).catch(e => { this.app.log.warn?.(`[pwa-push] ${path}: ${e.message}`); return null; });
     const [bundle, gold] = await Promise.all([read('hub/signals/bundle.json'), read('gold/summary.json')]);
     const queued = this.importSignal(bundle, now) + this.importGold(gold, now) + this.importAnnouncements(now);
-    return { queued, sent: await this.flush() };
+    const [sent, telegramSent] = await Promise.all([this.flush(), this.flushTelegramSignals()]);
+    return { queued, sent, telegramSent };
   }
 }

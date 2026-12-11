@@ -120,7 +120,7 @@ registerMock('POST', '/api/user/wallet-reviews/{id}/code', async () => ({ data: 
 registerMock('POST', '/api/user/wallet-reviews/{id}/video', async ({ params }) => { const rv = await reviews(); rv.forEach((r) => { if (String(r.id) === String(params.id)) r.status = 'pending'; }); demoDb.set('st_reviews', rv); return { message: 'Video sent', data: {} }; });
 registerMock('POST', '/api/auth/create-telegram-link-token', async () => ({ data: await md('POST /auth/create-telegram-link-token') }));
 registerMock('POST', '/api/auth/unlink-telegram', async () => { setProf({ telegram_id: null, telegram_username: null }); return { message: 'Telegram disconnected', data: {} }; });
-const tgDemo = () => { const p = prof(); return { configured: true, bot_username: 'backcomtrader_bot', bot_url: 'https://t.me/backcomtrader_bot', linked: !!p.telegram_id, telegram_id: p.telegram_id || null, telegram_username: p.telegram_username || null, blocked: false, categories: demoDb.get('st_tg_cats', null) || ['rebate', 'withdraw', 'account', 'ticket', 'reward', 'announcement'].map((key) => ({ key, enabled: true })) }; };
+const tgDemo = () => { const p = prof(); return { configured: true, bot_username: 'backcomtrader_bot', bot_url: 'https://t.me/backcomtrader_bot', linked: !!p.telegram_id, telegram_id: p.telegram_id || null, telegram_username: p.telegram_username || null, blocked: false, categories: demoDb.get('st_tg_cats', null) || TG_CATS.map((key) => ({ key, enabled: key !== 'signal' })) }; };
 registerMock('GET', '/api/user/telegram', async () => ({ data: tgDemo() }));
 registerMock('PUT', '/api/user/telegram', async ({ body }) => { if (body && Array.isArray(body.categories)) demoDb.set('st_tg_cats', body.categories); return { data: tgDemo() }; });
 // Signed-in devices: demo data only for the demo session (api.js "bct_demo_session"), so a real account whose backend
@@ -547,7 +547,7 @@ async function initWallets(root) {
 // Our bot (server/lib/telegram-bot.mjs): POST /api/auth/create-telegram-link-token -> {token, bot_url} -> open
 // t.me/<bot>?start=<token> -> the bot links the chat. While the modal is open the page polls GET /api/user/telegram (the
 // source page did not poll, TG-13; this saves the reload). Linked: status, per-category toggles, "Hủy liên kết".
-const TG_CATS = ['rebate', 'withdraw', 'account', 'ticket', 'reward', 'announcement'];
+const TG_CATS = ['rebate', 'withdraw', 'account', 'ticket', 'reward', 'announcement', 'signal'];
 function initTelegram(root) {
   const body = $('[data-st-tg-body]', root);
   const G = (k) => ST(`tabs.notifications.telegram.${k}`);
@@ -558,7 +558,7 @@ function initTelegram(root) {
   const load = async () => {
     const r = await api.get('/api/user/telegram');
     const u = USER || {};
-    st = r.ok && r.data ? r.data : { configured: true, linked: !!u.telegram_id, telegram_username: u.telegram_username, categories: TG_CATS.map((key) => ({ key, enabled: true })) };
+    st = r.ok && r.data ? r.data : { configured: true, linked: !!u.telegram_id, telegram_username: u.telegram_username, categories: TG_CATS.map((key) => ({ key, enabled: key !== 'signal' })) };
     return st;
   };
   const draw = () => {
