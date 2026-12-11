@@ -162,6 +162,8 @@ describe('Google Sheets report', () => {
     for (const c of ['Đã duyệt', 'Chờ duyệt', 'Từ chối', 'Chưa kết nối', 'Đang giao dịch', 'IB', 'Khách']) assert.ok(chips.includes(c), c);
     assert.ok(req.some((r) => r.updateSheetProperties?.properties.gridProperties?.hideGridlines), 'gridlines hidden');
     assert.ok(req.some((r) => r.updateSheetProperties?.properties.tabColorStyle), 'tab colour');
+    const widths = req.filter((r) => r.updateDimensionProperties?.range.dimension === 'COLUMNS').map((r) => r.updateDimensionProperties.properties.pixelSize);
+    assert.ok(widths.length > 20 && Math.min(...widths) >= 120, 'roomy columns');
   });
 
   test('every minute: unchanged data only stamps the time; a change rewrites and restyles only that tab', async () => {

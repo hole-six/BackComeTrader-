@@ -69,7 +69,7 @@ export function styleRequests(tab, { sheetId, rows, cols, bandings = [], ruleCou
     req.push({ setBasicFilter: { filter: { range: range(0, rows) } } });
   }
   for (const h of headers) {
-    req.push({ repeatCell: { range: range(h, h + 1, 0, (tab.rows[h] || []).length || cols), cell: { userEnteredFormat: { backgroundColor: rgb(THEME.header), textFormat: { bold: true, fontSize: 10, foregroundColor: rgb(THEME.headerText) }, verticalAlignment: 'MIDDLE', wrapStrategy: 'WRAP' } },
+    req.push({ repeatCell: { range: range(h, h + 1, 0, (tab.rows[h] || []).length || cols), cell: { userEnteredFormat: { backgroundColor: rgb(THEME.header), textFormat: { bold: true, fontSize: 10, foregroundColor: rgb(THEME.headerText) }, verticalAlignment: 'MIDDLE', wrapStrategy: 'OVERFLOW_CELL' } },
       fields: 'userEnteredFormat(backgroundColor,textFormat,verticalAlignment,wrapStrategy)' } });
     req.push({ updateDimensionProperties: { range: { sheetId, dimension: 'ROWS', startIndex: h, endIndex: h + 1 }, properties: { pixelSize: 40 }, fields: 'pixelSize' } });
   }
@@ -86,8 +86,24 @@ export function styleRequests(tab, { sheetId, rows, cols, bandings = [], ruleCou
     condition: { type: exact ? 'TEXT_EQ' : 'TEXT_STARTS_WITH', values: [{ userEnteredValue: text }] },
     format: { backgroundColor: rgb(bg), textFormat: { foregroundColor: rgb(fg), bold: true } },
   } } } }));
-  req.push({ autoResizeDimensions: { dimensions: { sheetId, dimension: 'COLUMNS', startIndex: 0, endIndex: cols } } });
+  // roomy columns (owner: "đừng nhúm lại"): wide enough for the longest header or value on one line, plus padding
+  columnWidths(tab, cols).forEach((px, c) => req.push({ updateDimensionProperties: { range: { sheetId, dimension: 'COLUMNS', startIndex: c, endIndex: c + 1 }, properties: { pixelSize: px }, fields: 'pixelSize' } }));
   return req;
+}
+
+/** Pixel width per column: longest text (bold headers count wider) at ~8px a character, +40 padding, 120..480. */
+export function columnWidths(tab, cols) {
+  const headers = new Set(tab.headerRows || [0]);
+  return Array.from({ length: cols }, (_, c) => {
+    let w = 0;
+    tab.rows.forEach((r, i) => {
+      const v = r[c];
+      if (v === null || v === undefined || v === '') return;
+      const text = typeof v === 'number' ? v.toLocaleString('en-US', { maximumFractionDigits: 2 }) : String(v);
+      w = Math.max(w, [...text].length * (headers.has(i) ? 9 : 8));
+    });
+    return Math.min(480, Math.max(120, w + 40));
+  });
 }
 
 export function createSheetsClient({ sa, fetchImpl = globalThis.fetch, now = Date.now }) {

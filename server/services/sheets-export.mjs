@@ -14,7 +14,7 @@ const STATE = 'sheets.state';       // {last_at, checked_at, last_error, rows, t
 export const DEFAULT_SHEET_ID = '1e0vjDG_A-gupr9sD_6WPvKXBGWaDJPU_G5ar0i3XbzI'; // the owner's sheet (2026-12-11)
 export const EVERY_MS = 60_000;
 const FULL_MS = 15 * 60_000;        // rewrite everything at least this often (a tab the owner deleted comes back)
-const LOOK = 2;                     // bump when the styling changes, so every tab is styled again once
+const LOOK = 3;                     // bump when the styling changes, so every tab is styled again once
 const TIME_CELL = ['Tổng quan', 'B2'];
 const COLORS = { exness: '#F4B400', xm: '#D93025', vantage: '#1A73E8' };
 
