@@ -4,7 +4,7 @@
 import { test, describe, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { startApp, linkFrom, ORIGIN } from './helpers.mjs';
-import { createXmClient, cleanPart, pairTokens } from '../integrations/xm-partner.mjs';
+import { createXmClient, cleanPart, extractPart, pairTokens } from '../integrations/xm-partner.mjs';
 import { runSetup } from '../xm-api-setup.mjs';
 
 const PW = 'Secret123';
@@ -52,6 +52,13 @@ describe('XM client', () => {
   test('a pasted half is cleaned: spaces and a closing full stop', () => {
     assert.equal(cleanPart('  abc/+DEF12 345. '), 'abc/+DEF12345');
   });
+  test('the code is picked out of a whole pasted chat message', () => {
+    assert.equal(extractPart('Token 1:  ' + C1), C1);
+    assert.equal(extractPart('API cho tkhoan của chị Vi: Token Part1: ' + I1 + '. Token 2 gửi về mail ạ'), I1);
+    assert.equal(extractPart('@Lê Hòa Please find the second part of the token for your affiliate account: ' + C2 + ' Note that you should treat your token as a password, since it can give access to anyone that has it. Kind regards,'), C2);
+    assert.equal(extractPart('Kính gửi đối tác, Vui lòng xem phần thứ hai của mã: ' + I2 + ' Lưu ý rằng bạn nên coi mã thông báo như một mật khẩu. Cái này của IB nha e'), I2);
+    assert.equal(extractPart('không có mã nào ở đây'), null);
+  });
   test('setup pairing: halves entered the wrong way round are swapped; wrong halves are not accepted', async () => {
     const fetchImpl = mockXm().fetch;
     const swapped = await pairTokens({ parts: { client1: I1, client2: C2, ib1: C1, ib2: I2 }, fetchImpl, sleep: async () => {} });
@@ -63,7 +70,7 @@ describe('XM client', () => {
   test('setup writes both tokens, prints no token', async () => {
     const files = {};
     const fs = { readFileSync: (p) => { if (!(p in files)) throw new Error('none'); return files[p]; }, writeFileSync: (p, s) => { files[p] = s; }, chmodSync() {}, mkdirSync() {} };
-    const answers = [`${C1}.`, C2, I1, ` ${I2} `];
+    const answers = [`Token 1: ${C1}.`, `account: ${C2} Note that`, `Token Part1: ${I1}.`, ` ${I2} `];
     const said = [];
     const code = await runSetup({ args: [], read: async () => answers.shift(), out: (s) => said.push(s), fetchImpl: mockXm().fetch, target: '/etc/x/api.env', fs, isTTY: false, sleep: async () => {} });
     assert.equal(code, 0, said.join('\n'));

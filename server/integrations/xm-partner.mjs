@@ -18,6 +18,16 @@ const TOKEN_RE = /^[A-Za-z0-9+/=_-]{16,512}$/;
 export function cleanPart(v) { return String(v ?? '').replace(/\s+/g, '').replace(/\.+$/, ''); }
 export const validToken = (t) => TOKEN_RE.test(String(t || ''));
 
+/**
+ * The token half inside a whole pasted chat message ("Token Part1: abc…", "Please find the second part … abc= Note …"):
+ * the longest run of token characters that has a digit or + / = in it (plain words have none). null when there is none.
+ */
+export function extractPart(text) {
+  const pieces = String(text ?? '').split(/\s+/).map((w) => w.replace(/^[:("'[]+|[.,;:)"'\]]+$/g, ''));
+  const runs = pieces.filter((w) => /^[A-Za-z0-9+/=_-]{12,}$/.test(w) && /[0-9+/=]/.test(w));
+  return runs.sort((a, b) => b.length - a.length)[0] || null;
+}
+
 export class XmError extends Error {
   constructor(message, { status = null, code = null } = {}) { super(message); this.status = status; this.code = code; }
 }

@@ -13,7 +13,7 @@ import { readFileSync, existsSync, accessSync, constants } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { parseEnv, SYSTEM_ENV_FILE, LOCAL_ENV_FILE } from './lib/config.mjs';
 import { writeEnvKeys } from './exness-setup.mjs';
-import { cleanPart, validToken, pairTokens, LOGIN_RE } from './integrations/xm-partner.mjs';
+import { extractPart, validToken, pairTokens, LOGIN_RE } from './integrations/xm-partner.mjs';
 
 export const HELP = `XM Trader Verification API setup for BackComTrader (checks that an XM account is under our partner accounts).
 
@@ -37,9 +37,10 @@ export async function runSetup({ args = [], read, out, fetchImpl = globalThis.fe
   out(`Config file: ${target}\n`);
   const ask = async (q) => {
     for (;;) {
-      const v = cleanPart(await read(q, true));
-      if (v.length >= 8 && /^[A-Za-z0-9+/=_-]+$/.test(v)) return v;
-      out('  ! That does not look like a token half (letters, digits, + / =).');
+      // the whole chat message may be pasted: the token half is picked out of it
+      const v = extractPart(await read(q, true));
+      if (v) return v;
+      out('  ! No token found in that text. Paste the message (or just the code) again.');
       if (!isTTY) return null;
     }
   };
@@ -86,9 +87,13 @@ function readHidden(q) {
     }
     stdin.setRawMode(true); stdin.setEncoding('utf8'); stdin.resume();
     const val = [];
+    // a pasted chat message has several lines: keep reading until the paste stops; line breaks become spaces
+    let timer = null;
+    const done = () => { stdin.off('data', onData); stdin.setRawMode(false); stdin.pause(); stdout.write('\n'); resolve(val.join('')); };
     const onData = (chunk) => {
+      if (timer) { clearTimeout(timer); timer = null; }
       for (const ch of chunk.replace(/\u001b\[[0-9;]*[A-Za-z~]/g, '')) {
-        if (ch === '\r' || ch === '\n') { stdin.off('data', onData); stdin.setRawMode(false); stdin.pause(); stdout.write('\n'); return resolve(val.join('')); }
+        if (ch === '\r' || ch === '\n') { val.push(' '); timer = setTimeout(done, 400); continue; }
         if (ch === '\u0003') { stdout.write('\n'); process.exit(130); }
         if (ch === '\u007f' || ch === '\b') { if (val.length) { val.pop(); stdout.write('\b \b'); } continue; }
         if (ch < ' ') continue;
