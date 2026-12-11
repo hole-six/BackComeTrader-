@@ -161,14 +161,20 @@ export function createSheetsClient({ sa, fetchImpl = globalThis.fetch, now = Dat
      * new tab, or a forced sync); other tabs of the spreadsheet are left alone. Tabs appear in the given order after
      * the owner's own tabs.
      */
-    async writeTabs(id, tabs, { restyle = null } = {}) {
+    async writeTabs(id, tabs, { restyle = null, retire = [] } = {}) {
       const fields = 'sheets(properties(title,sheetId,index,gridProperties(rowCount,columnCount)),bandedRanges(bandedRangeId),conditionalFormats(booleanRule(condition(type))))';
       const meta = await call('GET', `${API}/${id}?fields=${encodeURIComponent(fields)}`);
       const have = new Map((meta.sheets || []).map((s) => [s.properties.title, s]));
       const ours = new Set(tabs.map((t) => t.title));
-      const own = (meta.sheets || []).filter((s) => !ours.has(s.properties.title)).length;
+      const own = (meta.sheets || []).filter((s) => !ours.has(s.properties.title) && !retire.includes(s.properties.title)).length;
       const width = (t) => Math.max(1, ...t.rows.map((r) => r.length));
       const created = new Set();
+      // tabs of an earlier layout (e.g. one 'Vantage' tab, now Khách / IB) are removed
+      const gone = retire.filter((title) => have.has(title) && !ours.has(title));
+      if (gone.length) {
+        await call('POST', `${API}/${id}:batchUpdate`, { requests: gone.map((title) => ({ deleteSheet: { sheetId: have.get(title).properties.sheetId } })) });
+        for (const title of gone) have.delete(title);
+      }
       const missing = tabs.filter((t) => !have.has(t.title));
       if (missing.length) {
         const r = await call('POST', `${API}/${id}:batchUpdate`, { requests: missing.map((t) => ({ addSheet: { properties: { title: t.title } } })) });

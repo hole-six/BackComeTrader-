@@ -16,6 +16,7 @@ export const EVERY_MS = 60_000;
 const FULL_MS = 15 * 60_000;        // rewrite everything at least this often (a tab the owner deleted comes back)
 const LOOK = 3;                     // bump when the styling changes, so every tab is styled again once
 const TIME_CELL = ['Tổng quan', 'B2'];
+const RETIRED_TABS = ['Vantage']; // one Vantage tab until 2026-12-11, now 'Vantage - Khách' and 'Vantage - IB'
 const COLORS = { exness: '#F4B400', xm: '#D93025', vantage: '#1A73E8' };
 
 const STATUS = { approved: 'Đã duyệt', pending: 'Chờ duyệt', rejected: 'Từ chối', inactive: 'Đã gỡ' };
@@ -97,7 +98,7 @@ export class SheetsExport {
       const c = this.app.xm?.checkFor?.(link.id);
       return { role: c?.program === 'ib' ? 'IB' : 'Khách', code: c?.info?.campaign || '', check: !c ? '' : c.error ? 'Lỗi API / kiểm tay' : !c.found ? 'Không thuộc tài khoản của mình' : `Thuộc tài khoản ${c.program === 'ib' ? 'IB' : 'khách'}` };
     }
-    return { role: 'Khách/IB (chung link)', code: '', check: '' };
+    return { role: 'Khách', code: link.ref_code || '', check: '' };
   }
 
   /** Every tab as rows (header first). Read-only queries. */
@@ -171,15 +172,28 @@ export class SheetsExport {
         r.role, r.code, r.check, STATUS[l.status] || l.status, l.reject_reason || '', vnTime(l.created_at), vnTime(l.decided_at),
         activity(l), lots30(l), usd(recent.get(l.id)?.cents), Number(l.trading_lots || 0), Number(l.trading_volume || 0), usd(l.rebate_earned_cents), vnTime(l.last_sync_at), u.ref_email || ''];
     };
+    // Vantage has one link for customers and IBs: its IBs are the IB registrations sent from the app (Bot EA page,
+    // code backcomtrader) and checked by an admin in the Vantage partner portal.
+    let ibRequests = [];
+    try { ibRequests = db.prepare(`SELECT * FROM bot_ea_ib_requests ORDER BY id DESC`).all(); } catch { /* table not created yet */ }
+    const ibHead = ['Mã yêu cầu', 'Họ tên', 'Email web', 'Số điện thoại', 'Zalo', 'Telegram', 'Tài khoản / mã IB', 'Vai trò', 'Mã đối tác', 'Trạng thái', 'Lý do từ chối', 'Ghi chú của khách', 'Ngày gửi', 'Ngày duyệt', 'Người giới thiệu'];
+    const ibRow = (r) => {
+      const u = userById.get(r.user_id) || {};
+      return [r.id, u.name || '', u.email || '', u.phone || '', u.zalo || '', u.telegram_username ? '@' + String(u.telegram_username).replace(/^@/, '') : '',
+        r.ib_account, 'IB', 'backcomtrader', STATUS[r.status] || r.status, r.reject_reason || '', r.note || '', vnTime(r.created_at), vnTime(r.decided_at), u.ref_email || ''];
+    };
     const brokerTabs = [];
     const counts = [];
     for (const b of brokers) {
       const mine = links.filter((l) => l.ex_slug === b.slug).map((l) => ({ l, r: this.role(b.slug, l) }));
-      const split = b.slug === 'exness' || b.slug === 'xm';
-      const groups = split ? [['Khách', mine.filter((x) => x.r.role !== 'IB')], ['IB', mine.filter((x) => x.r.role === 'IB')]] : [[null, mine]];
-      for (const [role, rows] of groups) brokerTabs.push({ title: role ? `${b.name} - ${role}` : b.name, color: COLORS[b.slug] || '#5B3D9E', frozenCols: 2, rows: [linkHead, ...rows.map((x) => linkRow(x.l, x.r))] });
+      const color = COLORS[b.slug] || '#5B3D9E';
+      const vantageIb = b.slug === 'vantage' ? ibRequests.filter((r) => r.broker === 'vantage') : [];
+      brokerTabs.push({ title: `${b.name} - Khách`, color, frozenCols: 2, rows: [linkHead, ...mine.filter((x) => x.r.role !== 'IB').map((x) => linkRow(x.l, x.r))] });
+      brokerTabs.push(b.slug === 'vantage'
+        ? { title: `${b.name} - IB`, color, frozenCols: 2, rows: [ibHead, ...vantageIb.map(ibRow)] }
+        : { title: `${b.name} - IB`, color, frozenCols: 2, rows: [linkHead, ...mine.filter((x) => x.r.role === 'IB').map((x) => linkRow(x.l, x.r))] });
       const n = (s) => mine.filter((x) => x.l.status === s).length;
-      counts.push([b.name, n('approved'), n('pending'), n('rejected'), n('inactive'), mine.filter((x) => x.r.role === 'IB' && x.l.status === 'approved').length,
+      counts.push([b.name, n('approved'), n('pending'), n('rejected'), n('inactive'), mine.filter((x) => x.r.role === 'IB' && x.l.status === 'approved').length + vantageIb.filter((r) => r.status === 'approved').length,
         new Set(mine.filter((x) => x.l.status === 'approved').map((x) => x.l.user_id)).size,
         mine.filter((x) => x.l.status === 'approved' && lots30(x.l) > 0).length, Math.round(mine.reduce((s, x) => s + lots30(x.l), 0) * 100) / 100,
         usd(mine.reduce((s, x) => s + Number(x.l.rebate_earned_cents || 0), 0))]);
@@ -245,7 +259,7 @@ export class SheetsExport {
         return { tabs: s.tabs, rows: s.rows, changed: false, styled: 0 };
       }
       const restyle = force || s.look !== LOOK || !s.shapes ? null : new Set(tabs.filter((t) => s.shapes[t.title] !== shapes[t.title]).map((t) => t.title));
-      const r = await this.sheets().writeTabs(c.spreadsheet_id, tabs, { restyle });
+      const r = await this.sheets().writeTabs(c.spreadsheet_id, tabs, { restyle, retire: RETIRED_TABS });
       this.app.settings.set(STATE, { last_at: iso, checked_at: iso, last_error: null, rows: r.rows, tabs: r.tabs, hash, shapes, look: LOOK }, actorId);
       return { ...r, changed: true };
     } catch (e) {

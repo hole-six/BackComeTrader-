@@ -14,7 +14,7 @@ const KEYFILE = JSON.stringify({ type: 'service_account', project_id: 'p', clien
 const SHEET = '1e0vjDG_A-gupr9sD_6WPvKXBGWaDJPU_G5ar0i3XbzI';
 
 function mockGoogle() {
-  const m = { tabs: new Map([['Trang tính1', [['giữ nguyên']]]]), calls: [], requests: [], cells: [], jwtOk: null };
+  const m = { tabs: new Map([['Trang tính1', [['giữ nguyên']]], ['Vantage', [['bảng cũ']]]]), calls: [], requests: [], cells: [], jwtOk: null };
   m.fetch = async (url, init = {}) => {
     const u = new URL(url);
     const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
@@ -37,6 +37,8 @@ function mockGoogle() {
     if (u.pathname.endsWith('/values:batchUpdate')) { for (const d of body.data) m.tabs.set(d.range.split('!')[0].slice(1, -1).replace(/''/g, "'"), d.values); return json(200, {}); }
     if (u.pathname.endsWith(':batchUpdate')) {
       m.requests.push(...(body.requests || []));
+      const titles = [...m.tabs.keys()];
+      for (const r of body.requests || []) if (r.deleteSheet) m.tabs.delete(titles[r.deleteSheet.sheetId - 1]);
       const replies = (body.requests || []).map((r) => (r.addSheet ? (m.tabs.set(r.addSheet.properties.title, []), { addSheet: { properties: { title: r.addSheet.properties.title, sheetId: 100 + m.tabs.size } } }) : {}));
       return json(200, { replies });
     }
@@ -89,6 +91,8 @@ describe('Google Sheets report', () => {
     t.app.db.prepare('UPDATE users SET email_categories = ? WHERE id = ?').run(JSON.stringify({ promotions: false }), uid('ann@example.com'));
     const exLink = Number(ins.run(uid('ann@example.com'), exId, 'ann@broker.com', '77001122', 'pending', null, 0, now, now).lastInsertRowid);
     ins.run(uid('cy@example.com'), xmId, '5559999', null, 'rejected', 'not ours', 0, now, now);
+    // bob registered as a Vantage IB from the Bot EA page (approved by an admin)
+    t.app.db.prepare(`INSERT INTO bot_ea_ib_requests (user_id, broker, ib_account, status, created_at, updated_at, decided_at) VALUES (?,?,?,?,?,?,?)`).run(uid('bob@example.com'), 'vantage', 'VT-5001', 'approved', now, now, now);
     t.app.db.exec('CREATE TABLE IF NOT EXISTS exness_api_checks (link_id INTEGER PRIMARY KEY, result TEXT NOT NULL, checked_at INTEGER NOT NULL)');
     t.app.db.prepare('INSERT INTO exness_api_checks (link_id, result, checked_at) VALUES (?,?,?)').run(exLink, JSON.stringify({ found: true, partner_code: 'doitacsan', accounts: ['77001122'] }), now);
   });
@@ -124,7 +128,7 @@ describe('Google Sheets report', () => {
     assert.equal(m.jwtOk, true);
     assert.equal(m.claims.scope, 'https://www.googleapis.com/auth/spreadsheets');
     assert.deepEqual(m.tabs.get('Trang tính1'), [['giữ nguyên']]);
-    for (const tab of ['Tổng quan', 'Người dùng', 'Exness - Khách', 'Exness - IB', 'XM - Khách', 'XM - IB', 'Vantage', 'Chưa kết nối', 'Ai giới thiệu ai']) assert.ok(m.tabs.has(tab), tab);
+    for (const tab of ['Tổng quan', 'Người dùng', 'Exness - Khách', 'Exness - IB', 'XM - Khách', 'XM - IB', 'Vantage - Khách', 'Vantage - IB', 'Chưa kết nối', 'Ai giới thiệu ai']) assert.ok(m.tabs.has(tab), tab);
     const users = m.tabs.get('Người dùng');
     const head = users[0];
     const ann = users.find((row) => row[2] === 'ann@example.com');
@@ -143,6 +147,10 @@ describe('Google Sheets report', () => {
     assert.equal(xm.length, 3);
     const annXm = xm.find((row) => row[5] === '5551234');
     assert.deepEqual([annXm[xm[0].indexOf('Hoàn phí (USD, tổng)')], annXm[xm[0].indexOf('Hoạt động')], annXm[xm[0].indexOf('Hoàn phí 30 ngày (USD)')]], [12.5, 'Đang giao dịch', 4.5]);
+    assert.ok(!m.tabs.has('Vantage'), 'the old single Vantage tab is removed');
+    const vib = m.tabs.get('Vantage - IB');
+    assert.deepEqual([vib.length, vib[1][2], vib[1][6], vib[1][9]], [2, 'bob@example.com', 'VT-5001', 'Đã duyệt']);
+    assert.equal(m.tabs.get('Tổng quan').find((row) => row[0] === 'Vantage')[5], 1, 'Vantage IB approved count');
     const loose = m.tabs.get('Chưa kết nối').map((row) => row[2]);
     assert.ok(loose.includes('bob@example.com') && loose.includes('cy@example.com') && !loose.includes('ann@example.com'));
     const refs = m.tabs.get('Ai giới thiệu ai');
