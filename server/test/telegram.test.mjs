@@ -291,6 +291,18 @@ describe('telegram bot', () => {
     // made an admin of the group: the welcome switches itself on (General topic), no command needed
     await hook({ my_chat_member: { chat: group, from: boss, date: 1, old_chat_member: { status: 'member', user: { id: 42, is_bot: true } }, new_chat_member: { status: 'administrator', user: { id: 42, is_bot: true } } } });
     assert.deepEqual([t.app.bot.welcomeConf().enabled, t.app.bot.welcomeConf().thread_id], [true, null]);
+    // topic not known yet: a join is not greeted in General (admins are still told)
+    const mark = tg.calls.length;
+    await hook({ chat_member: { chat: group, from: from(5010), date: 1, old_chat_member: { status: 'left', user: from(5010) }, new_chat_member: { status: 'member', user: from(5010, { first_name: 'Sớm' }) } } });
+    await t.app.bot.flushJoins();
+    await flush();
+    assert.equal(tg.calls.slice(mark).filter((c) => (c.method === 'sendPhoto' || c.method === 'sendMessage') && String(c.params.chat_id) === String(G)).length, 0, 'no greeting outside the topic');
+    // any message in "Hỏi Đáp - Buôn Chuyện" teaches the bot its thread id; another topic does not
+    const inTopic = (thread, name) => hook({ message: { message_id: ++upd, date: 1, chat: group, from: from(5011), text: 'hello', is_topic_message: true, message_thread_id: thread, reply_to_message: { message_id: thread, date: 1, chat: group, forum_topic_created: { name, icon_color: 1 } } } });
+    await inTopic(12, 'Nội Quy & Cảnh Báo');
+    assert.equal(t.app.bot.welcomeConf().thread_id, null);
+    await inTopic(55, 'Hỏi Đáp - Buôn Chuyện');
+    assert.equal(t.app.bot.welcomeConf().thread_id, 55);
     // admin-alert chats never get greetings
     await hook({ chat_member: { chat: { id: -1001111, type: 'supergroup', title: 'Ops' }, from: from(5009), date: 1, old_chat_member: { status: 'left', user: from(5009) }, new_chat_member: { status: 'member', user: from(5009) } } });
     assert.equal(t.app.bot.pendingJoins.length, 0);

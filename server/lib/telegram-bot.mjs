@@ -6,9 +6,10 @@
 // /lang /unlink, plus /id (shows the chat id; used to find TELEGRAM_ADMIN_CHAT_ID). No money moves from Telegram.
 // Updates arrive by webhook (POST /api/telegram/webhook/<secret path>, server/routes/telegram.mjs) or, in development,
 // by long polling (TELEGRAM_MODE=polling).
-// Community group welcome (owner 2026-12-11): it switches itself on (General topic) when the bot is made an admin of a
-// community group (or on the first join there); new members are greeted in a few seconds' batch, one card for several
-// joins, and the admin chats are alerted. A group admin can move it with /chaomung in a topic, /tatchaomung turns it off.
+// Community group welcome (owner 2026-12-11): it switches itself on when the bot is made an admin of a community group
+// (or on the first join there) and greets only in the topic "Hỏi Đáp - Buôn Chuyện" (thread id learnt from any message
+// posted there); new members are greeted in a few seconds' batch, one card for several joins, and the admin chats are
+// alerted. A group admin can move it with /chaomung in a topic, /tatchaomung turns it off.
 // The bot must be an admin of the group to see joins (chat_member updates).
 import { randomBytes } from 'node:crypto';
 import { sha256 } from './crypto.mjs';
@@ -23,6 +24,9 @@ const DAY = 86_400_000;
 const TOKEN_RE = /^[A-Za-z0-9_-]{16,64}$/;
 /** Updates the webhook asks for; index.mjs re-registers the webhook when this list changes. */
 export const UPDATES = ['message', 'callback_query', 'my_chat_member', 'chat_member'];
+/** The only topic greetings go to (owner 2026-12-11), found by its name in the group's messages. */
+export const WELCOME_TOPIC = 'Hỏi Đáp - Buôn Chuyện';
+const fold = (v) => String(v || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const WELCOME_IMAGE_V = 1; // bump after re-rendering devtools/tg-welcome
 const IN = (m) => m && (m.status === 'member' || m.status === 'administrator' || m.status === 'creator' || (m.status === 'restricted' && m.is_member));
 
@@ -392,7 +396,12 @@ export class TelegramBot {
   }
 
   // ============================================================================================ group welcome
-  welcomeConf() { try { return JSON.parse(this.meta('welcome') || 'null'); } catch { return null; } }
+  welcomeConf() {
+    let c = null;
+    try { c = JSON.parse(this.meta('welcome') || 'null'); } catch { /* broken row */ }
+    if (c && c.auto && !('topic' in c)) c.topic = WELCOME_TOPIC; // switched on before the topic rule (2026-12-11)
+    return c;
+  }
 
   /** The sender is an admin of this group (or posts as the group itself: an anonymous admin). */
   async isGroupAdmin(msg) {
@@ -415,7 +424,7 @@ export class TelegramBot {
       if (c && c.chat_id === String(chatId)) this.setMeta('welcome', JSON.stringify({ ...c, enabled: false }));
       return this.safeSend(chatId, '🔕 Đã tắt lời chào thành viên mới.', where);
     }
-    this.setMeta('welcome', JSON.stringify({ enabled: true, chat_id: String(chatId), thread_id: thread || null, title: msg.chat.title || null, set_at: this.now, count: this.welcomeConf()?.count || 0 }));
+    this.setMeta('welcome', JSON.stringify({ enabled: true, chat_id: String(chatId), thread_id: thread || null, topic: null, title: msg.chat.title || null, set_at: this.now, count: this.welcomeConf()?.count || 0 }));
     return this.safeSend(chatId, '✅ Đã bật: bot sẽ chào thành viên mới <b>tại chủ đề này</b> và báo cho admin.\nGõ /tatchaomung để tắt.', where);
   }
 
@@ -427,7 +436,7 @@ export class TelegramBot {
   /** Switch the welcome on for a group by itself (General topic) when none is set yet. */
   autoWelcome(chat) {
     if (!this.communityGroup(chat) || this.welcomeConf()) return this.welcomeConf();
-    const c = { enabled: true, chat_id: String(chat.id), thread_id: null, title: chat.title || null, set_at: this.now, count: 0, auto: true };
+    const c = { enabled: true, chat_id: String(chat.id), thread_id: null, topic: WELCOME_TOPIC, title: chat.title || null, set_at: this.now, count: 0, auto: true };
     this.setMeta('welcome', JSON.stringify(c));
     this.log.info?.(`[telegram] welcome on for ${chat.title || chat.id}`);
     return c;
@@ -495,24 +504,41 @@ export class TelegramBot {
     const list = this.pendingJoins.splice(0, this.pendingJoins.length);
     const c = this.welcomeConf();
     if (!list.length || !c?.enabled) return null;
+    // the welcome topic is not known yet: no greeting in General (the admin alert still goes out)
+    const held = Boolean(c.topic && !c.thread_id);
     const name = (m) => [m.first_name, m.last_name].filter(Boolean).join(' ') || m.username || 'bạn';
     const shown = list.slice(0, 15);
     const names = shown.map((m) => `<a href="tg://user?id=${Number(m.id)}">${esc(name(m))}</a>`).join(', ') + (list.length > shown.length ? ` và ${list.length - shown.length} bạn khác` : '');
     const { caption, keyboard } = this.welcomeContent(names);
     const where = c.thread_id ? { message_thread_id: c.thread_id } : {};
     let sent = null;
-    try {
+    if (held) this.log.warn?.('[telegram] welcome topic not found yet: greeting skipped');
+    else try {
       sent = await this.tg.call('sendPhoto', { chat_id: c.chat_id, photo: `${this.origin}/assets/img/brand/tg-welcome.png?v=${WELCOME_IMAGE_V}`, caption, parse_mode: 'HTML', reply_markup: keyboard, ...where });
     } catch (e) {
       this.log.warn?.('[telegram] welcome photo failed, sending text:', e.message);
       sent = await this.safeSend(c.chat_id, caption, { reply_markup: keyboard, ...where });
     }
-    this.setMeta('welcome', JSON.stringify({ ...c, count: (Number(c.count) || 0) + list.length, last_at: this.now }));
+    if (!held) this.setMeta('welcome', JSON.stringify({ ...c, count: (Number(c.count) || 0) + list.length, last_at: this.now }));
     this.adminAlert(`Thành viên mới vào nhóm ${c.title || c.chat_id} (${list.length}):\n${list.map((m) => `• ${name(m)}${m.username ? ' @' + m.username : ''} (id ${m.id})`).join('\n')}`);
     return sent;
   }
 
+  /**
+   * Topic messages carry the topic's creation message (forum_topic_created.name): when it is the welcome topic, remember
+   * its thread id so greetings go there.
+   */
+  learnTopic(msg) {
+    const c = this.welcomeConf();
+    if (!c?.topic || c.chat_id !== String(msg.chat?.id) || !msg.message_thread_id) return;
+    const name = msg.forum_topic_created?.name || msg.forum_topic_edited?.name || msg.reply_to_message?.forum_topic_created?.name;
+    if (!name || fold(name) !== fold(c.topic) || c.thread_id === msg.message_thread_id) return;
+    this.setMeta('welcome', JSON.stringify({ ...c, thread_id: msg.message_thread_id }));
+    this.log.info?.(`[telegram] welcome topic found: ${name} (#${msg.message_thread_id})`);
+  }
+
   async onMessage(msg) {
+    if (msg.chat?.type === 'supergroup') this.learnTopic(msg);
     if (Array.isArray(msg.new_chat_members) && msg.new_chat_members.length && msg.chat?.type !== 'private') {
       this.touch(msg.chat, null);
       return this.onJoined(msg.chat, msg.new_chat_members);
