@@ -72,3 +72,39 @@ export function brokerVideos(slug, lang, { partnersOnly = false } = {}) {
 }
 
 export const exnessVideos = (lang, options) => brokerVideos('exness', lang, options);
+
+// Exness IB landing block on the partner page (owner's copy, 2026-12-11); the menu "Đối tác > Exness" opens it.
+const IB_EXNESS = {
+  vi: {
+    kicker: 'Đối Tác IB Exness',
+    title: 'Cùng BackComTrader Xây Hệ Thống Khách Hàng Exness Của Riêng Bạn',
+    chips: ['Diamond IB', '✓ Miễn phí tham gia', '⇅ +5% Extra Com'],
+    body: (code) => `Đăng ký IB Exness qua BackComTrader (mã đối tác <strong>${code}</strong>), bạn có link đối tác riêng, tự quản lý khách hàng và nhận hoa hồng IB do Exness chi trả theo chính sách của sàn. Bạn được hưởng cơ chế tốt nhất của sàn, thêm +5% Extra Com, kèm bộ công cụ miễn phí để giữ chân khách: bot EA, indicator, tín hiệu và biểu đồ. Không cần vốn, không cần kinh nghiệm IB, có người hướng dẫn 1-1 từ ngày đầu.`,
+    more: (training, videos, sw) => `Có <a href="${training}">lộ trình đào tạo IB riêng</a> và <a href="${videos}">video hướng dẫn từng bước</a>. Bạn đã là IB Exness chưa? <a href="${sw}" target="_blank" rel="noopener">Xem cách chuyển về hệ thống BackComTrader</a>.`,
+    cta: 'Đăng ký IB Exness', codeLabel: 'Mã IB', copyLabel: (c) => `Sao chép mã đối tác IB Exness ${c}`, link: 'Link đăng ký IB',
+  },
+  en: {
+    kicker: 'Exness IB Partners',
+    title: 'Build Your Own Exness Client Network With BackComTrader',
+    chips: ['Diamond IB', '✓ Free to join', '⇅ +5% Extra Com'],
+    body: (code) => `Join as an Exness IB through BackComTrader (partner code <strong>${code}</strong>) and you get your own partner link, manage your own clients and earn the IB commission Exness pays under its policy. You get the broker's best terms plus a +5% Extra Com, and a free toolkit that keeps clients with you: EA bots, indicators, signals and charts. No capital and no IB experience needed, with 1-to-1 guidance from day one.`,
+    more: (training, videos, sw) => `There is an <a href="${training}">IB training path</a> and <a href="${videos}">step-by-step video guides</a>. Already an Exness IB? <a href="${sw}" target="_blank" rel="noopener">See how to move to BackComTrader</a>.`,
+    cta: 'Join as an Exness IB', codeLabel: 'IB code', copyLabel: (c) => `Copy Exness IB code ${c}`, link: 'IB signup link',
+  },
+};
+
+export function exnessIbBlock(lang) {
+  const t = IB_EXNESS[lang] || IB_EXNESS.en;
+  const { ib: code, ibUrl } = PARTNER_CODES.exness;
+  const training = `${lang === 'vi' ? '/vi/app' : '/app'}/partner-training`;
+  const switchVideo = `https://youtu.be/${GUIDES.exness.ib.find((v) => /chuyển/i.test(v.vi)).id}`;
+  return `<div class="ib-exness v3-panel v3-panel--gold" aria-labelledby="ib-exness-title">
+    <p class="v3-kicker">${t.kicker}</p>
+    <h2 id="ib-exness-title">${t.title}</h2>
+    <ul class="ib-exness__chips" role="list">${t.chips.map((c) => `<li class="v3-chip">${esc(c)}</li>`).join('')}</ul>
+    <p>${t.body(esc(code))}</p>
+    <p>${t.more(training, '#exness-ib-videos', switchVideo)}</p>
+    <p class="ib-exness__cta"><a class="v3-btn v3-btn--gold" href="${esc(ibUrl)}" target="_blank" rel="nofollow noopener sponsored" data-track="cta_click" data-track-id="partner_ib_exness_signup">${t.cta}</a><button type="button" class="v3-btn v3-btn--line" data-copy="${esc(code)}" aria-label="${esc(t.copyLabel(code))}">${t.codeLabel}: <strong>${esc(code)}</strong></button></p>
+    <p class="ib-exness__link">${t.link}: <a href="${esc(ibUrl)}" target="_blank" rel="nofollow noopener sponsored">${esc(ibUrl)}</a></p>
+  </div>`;
+}

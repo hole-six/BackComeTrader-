@@ -1277,3 +1277,11 @@ html[data-theme=light] .bc-gate-box { background: var(--color-white); }
 .exness-videos__group + .exness-videos__group { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--color-edge-soft); }
 .exness-videos__group > :is(h3, h4) { margin: 0 0 10px; font-size: 1rem; font-weight: 700; }
 .exness-videos__cta { margin: 0 0 12px; }
+/* Exness IB block on the partner page (menu Đối tác > Exness). */
+.ib-exness { padding: clamp(18px, 3vw, 32px); color: var(--color-ink); }
+.ib-exness h2 { margin: 4px 0 12px; font-size: clamp(1.35rem, 2.6vw, 2rem); line-height: 1.25; }
+.ib-exness p { margin: 0 0 12px; color: var(--color-ink-2, var(--color-ink)); line-height: 1.65; }
+.ib-exness__chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; }
+.ib-exness__cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px !important; }
+.ib-exness__link { font-size: 0.85rem; overflow-wrap: anywhere; }
+#ib-exness { scroll-margin-top: 96px; }

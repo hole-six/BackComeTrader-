@@ -1463,7 +1463,7 @@ for (const lang of ['vi', 'en']) {
     const partnerBrokers = {
       ...forex,
       heading: vi ? 'Đăng ký đối tác IB theo sàn' : 'IB signup by broker',
-      links: forex.links.map((link) => ({ ...link, href: `/${lang}/partner#ib-signup-${venueOf(link.label)}` })),
+      links: forex.links.map((link) => ({ ...link, href: venueOf(link.label) === 'exness' ? `/${lang}/partner#ib-exness` : `/${lang}/partner#ib-signup-${venueOf(link.label)}` })),
       all: { ...forex.all, href: join.href, label: join.title },
     };
     const brokerItem = rebates.items.find((item) => item.sub === 'forex');
