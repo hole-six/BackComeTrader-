@@ -1,5 +1,5 @@
-// A single verified account selected by ROOT_ADMIN_EMAIL operates Admin. The reserved local login
-// is retained for compatibility with existing records and never grants access to the panel.
+// Admin is operated by the verified account selected by ROOT_ADMIN_EMAIL and, at the owner's request (2026-12-11),
+// also by the local login "administrator" (username + password, no e-mail). Both get the full panel.
 export const OWNER_EMAIL = 'backcomtrader.vn@gmail.com';
 export const LOCAL_ADMIN_USERNAME = 'administrator';
 export const LOCAL_ADMIN_EMAIL = 'administrator@local.invalid';
@@ -34,7 +34,9 @@ export class Roles {
   }
 
   isRoot(u) {
-    return Boolean(u && u.status === 'active' && u.email_verified_at && !isReservedEmail(u.email) && lc(u.email) === this.rootEmail);
+    if (!u || u.status !== 'active') return false;
+    if (isLocalAdmin(u)) return true; // owner 2026-12-11: the local "administrator" login operates Admin too
+    return Boolean(u.email_verified_at && !isReservedEmail(u.email) && lc(u.email) === this.rootEmail);
   }
 
   can(u, perm) {

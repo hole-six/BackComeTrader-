@@ -41,7 +41,7 @@ describe('single configured admin account', () => {
     assert.equal(roles.isRoot({ email: OWNER_EMAIL, status: 'suspended', email_verified_at: 1 }), false);
   });
 
-  test('legacy username login has no admin rights and sends no e-mail', async () => {
+  test('username login operates Admin (owner 2026-12-11) and sends no e-mail', async () => {
     const { user, created } = t.app.users.upsertLocalAdmin(await hashPassword(LOCAL_PW));
     assert.equal(created, true);
     assert.equal(user.email, LOCAL_ADMIN_EMAIL);
@@ -51,13 +51,10 @@ describe('single configured admin account', () => {
     assert.equal((await login(LOCAL_ADMIN_USERNAME, 'wrong-password')).r.status, 401);
     const { c, r } = await login('Administrator', LOCAL_PW);
     assert.equal(r.status, 200);
-    assert.equal(r.body.data.user.role, 'user');
-    assert.equal((await c.get('/api/admin/me')).status, 403);
-    // Root-only actions stay with the owner.
-    const plain = t.app.users.byEmail('plain@example.com');
-    const ch = await c.post(`/api/admin/users/${plain.id}/email`, { email: 'new@example.com', reason: 'test' });
-    assert.equal(ch.status, 403);
-    assert.equal(ch.body.message, 'root_admin_only');
+    assert.equal(r.body.data.user.role, 'admin');
+    const me = await c.get('/api/admin/me');
+    assert.deepEqual([me.status, me.body.data.root], [200, true]);
+    assert.ok(me.body.data.permissions.includes('affiliate.import'), 'full panel, root actions included');
 
     // A second sign-in from a new device would send a login alert to anyone else: not to the local admin.
     assert.equal((await login(LOCAL_ADMIN_USERNAME, LOCAL_PW, 'Mozilla/5.0 (Macintosh) Safari/605.1')).r.status, 200);
@@ -113,6 +110,7 @@ describe('single configured admin account', () => {
     assert.equal((await login(LOCAL_ADMIN_USERNAME, LOCAL_PW)).r.status, 401);
     assert.equal((await login(LOCAL_ADMIN_USERNAME, NEW_PW)).r.status, 200);
     assert.equal(t.app.roles.roleOf({ ...user, status: 'suspended' }), 'user');
-    assert.equal(t.app.roles.isRoot(user), false);
+    assert.equal(t.app.roles.isRoot(user), true);
+    assert.equal(t.app.roles.isRoot({ ...user, status: 'suspended' }), false);
   });
 });
