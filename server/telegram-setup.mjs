@@ -105,7 +105,7 @@ export function webhookUrl(origin, path) { return `${String(origin).replace(/\/+
 
 /** setWebhook + commands + descriptions. `tg` is a configured Telegram client. */
 export async function registerBot(tg, origin) {
-  await tg.call('setWebhook', { url: webhookUrl(origin, tg.webhookPath), secret_token: tg.webhookSecret, allowed_updates: ['message', 'callback_query', 'my_chat_member'], max_connections: 20 });
+  await tg.call('setWebhook', { url: webhookUrl(origin, tg.webhookPath), secret_token: tg.webhookSecret, allowed_updates: ['message', 'callback_query', 'my_chat_member', 'chat_member'], max_connections: 20 });
   const list = (l) => COMMANDS[l].map(([command, description]) => ({ command, description }));
   await tg.call('setMyCommands', { commands: list('en') });
   await tg.call('setMyCommands', { commands: list('en'), language_code: 'en' });

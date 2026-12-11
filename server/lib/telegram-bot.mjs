@@ -6,6 +6,9 @@
 // /lang /unlink, plus /id (shows the chat id; used to find TELEGRAM_ADMIN_CHAT_ID). No money moves from Telegram.
 // Updates arrive by webhook (POST /api/telegram/webhook/<secret path>, server/routes/telegram.mjs) or, in development,
 // by long polling (TELEGRAM_MODE=polling).
+// Community group welcome (owner 2026-12-11): a group admin types /chaomung in the topic where welcomes should go; the
+// bot then greets new members there (a few seconds' batch, one message for several joins) and alerts the admin chats.
+// /tatchaomung turns it off. The bot must be an admin of the group to see joins (chat_member updates).
 import { randomBytes } from 'node:crypto';
 import { sha256 } from './crypto.mjs';
 import { HttpError } from './http.mjs';
@@ -17,6 +20,10 @@ import { TelegramError } from './telegram.mjs';
 export const LINK_TTL_MS = 10 * 60 * 1000;
 const DAY = 86_400_000;
 const TOKEN_RE = /^[A-Za-z0-9_-]{16,64}$/;
+/** Updates the webhook asks for; index.mjs re-registers the webhook when this list changes. */
+export const UPDATES = ['message', 'callback_query', 'my_chat_member', 'chat_member'];
+const WELCOME_IMAGE_V = 1; // bump after re-rendering devtools/tg-welcome
+const IN = (m) => m && (m.status === 'member' || m.status === 'administrator' || m.status === 'creator' || (m.status === 'restricted' && m.is_member));
 
 // The owner's contacts (docs/DECISIONS.md "Socials").
 export const SUPPORT = { zalo: '0826.016.666', zaloUrl: 'https://zalo.me/0826016666', email: 'backcomtrader.vn@gmail.com', telegram: 'https://t.me/SP_BackComTrader' };
@@ -145,6 +152,10 @@ export class TelegramBot {
     this.log = app.log || console;
     this.polling = null;
     this.seen = new Set(); // recent update_ids (duplicate deliveries)
+    this.joined = new Map(); // chat:user -> when greeted (a join seen twice: service message and chat_member update)
+    this.pendingJoins = [];
+    this.joinTimer = null;
+    this.joinBatchMs = 8000;
     const P = (s) => this.db.prepare(s);
     this.q = {
       chat: P('SELECT * FROM telegram_chats WHERE chat_id = ?'),
@@ -365,6 +376,7 @@ export class TelegramBot {
       if (update.message) await this.onMessage(update.message);
       else if (update.callback_query) await this.onCallback(update.callback_query);
       else if (update.my_chat_member) this.touch(update.my_chat_member.chat, update.my_chat_member.from);
+      else if (update.chat_member) this.onChatMember(update.chat_member);
     } catch (e) {
       this.log.error?.('[telegram] update failed:', e.message);
     }
@@ -378,9 +390,115 @@ export class TelegramBot {
     return true;
   }
 
+  // ============================================================================================ group welcome
+  welcomeConf() { try { return JSON.parse(this.meta('welcome') || 'null'); } catch { return null; } }
+
+  /** The sender is an admin of this group (or posts as the group itself: an anonymous admin). */
+  async isGroupAdmin(msg) {
+    if (msg.sender_chat && String(msg.sender_chat.id) === String(msg.chat.id)) return true;
+    if (!msg.from?.id) return false;
+    try {
+      const m = await this.tg.call('getChatMember', { chat_id: msg.chat.id, user_id: msg.from.id });
+      return m?.status === 'creator' || m?.status === 'administrator';
+    } catch { return false; }
+  }
+
+  /** /chaomung (here) and /tatchaomung (off), group admins only. */
+  async welcomeCommand(msg, on) {
+    const chatId = msg.chat.id;
+    const thread = msg.is_topic_message && msg.message_thread_id ? msg.message_thread_id : undefined;
+    const where = thread ? { message_thread_id: thread } : {};
+    if (!(await this.isGroupAdmin(msg))) return this.safeSend(chatId, 'Chỉ quản trị viên nhóm mới dùng được lệnh này.', where);
+    if (!on) {
+      const c = this.welcomeConf();
+      if (c && c.chat_id === String(chatId)) this.setMeta('welcome', JSON.stringify({ ...c, enabled: false }));
+      return this.safeSend(chatId, '🔕 Đã tắt lời chào thành viên mới.', where);
+    }
+    this.setMeta('welcome', JSON.stringify({ enabled: true, chat_id: String(chatId), thread_id: thread || null, title: msg.chat.title || null, set_at: this.now, count: this.welcomeConf()?.count || 0 }));
+    return this.safeSend(chatId, '✅ Đã bật: bot sẽ chào thành viên mới <b>tại chủ đề này</b> và báo cho admin.\nGõ /tatchaomung để tắt.', where);
+  }
+
+  onChatMember(u) {
+    if (!u?.chat || !u.new_chat_member?.user) return;
+    if (IN(u.new_chat_member) && !IN(u.old_chat_member)) this.onJoined(u.chat, [u.new_chat_member.user]);
+  }
+
+  /** Queue new members of the welcome group; one greeting per batch window. */
+  onJoined(chat, members) {
+    const c = this.welcomeConf();
+    if (!c?.enabled || c.chat_id !== String(chat.id)) return;
+    const t = this.now;
+    for (const [k, at] of this.joined) if (t - at > 10 * 60_000) this.joined.delete(k);
+    for (const m of members || []) {
+      if (!m || m.is_bot) continue;
+      const key = `${chat.id}:${m.id}`;
+      if (this.joined.has(key)) continue;
+      this.joined.set(key, t);
+      this.pendingJoins.push(m);
+    }
+    if (this.pendingJoins.length && !this.joinTimer) {
+      this.joinTimer = setTimeout(() => this.flushJoins(), this.joinBatchMs);
+      this.joinTimer.unref?.();
+    }
+  }
+
+  /**
+   * Welcome card: banner photo (assets/img/brand/tg-welcome.png, devtools/tg-welcome) + caption (<= 1024 chars) + buttons.
+   * Partner codes and signup links come from the exchanges table, so they follow Admin > Brokers.
+   */
+  welcomeContent(names) {
+    const rows = this.db.prepare(`SELECT slug, name, ref_code, auto_link FROM exchanges WHERE slug IN ('exness', 'xm', 'vantage') AND status = 'active'`).all()
+      .filter((r) => !this.app.venues || this.app.venues.has(r.slug));
+    const order = ['exness', 'xm', 'vantage'];
+    rows.sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug));
+    const web = `${this.origin}/vi`;
+    const codes = rows.filter((r) => r.ref_code).map((r) => `   • ${esc(r.name)}: mã <code>${esc(r.ref_code)}</code>`).join('\n');
+    const caption = `👋 <b>Chào mừng ${names}!</b>\nRất vui có bạn trong cộng đồng <b>BackComTrader</b> 🎉\n\n`
+      + '<b>Bắt đầu trong 3 bước</b>\n'
+      + '1️⃣ Đọc chủ đề <b>Nội Quy &amp; Cảnh Báo</b>\n'
+      + `2️⃣ Mở tài khoản qua link đối tác để được hoàn phí:${codes ? '\n' + codes : ''}\n`
+      + '3️⃣ Liên kết tài khoản trên web: hoàn phí tự động và mở <b>Bot EA miễn phí</b>\n\n'
+      + '💬 Có câu hỏi cứ nhắn ngay tại đây, đội ngũ sẽ trả lời.\n'
+      + '⚠️ Admin không bao giờ nhắn riêng xin mật khẩu, mã OTP hay yêu cầu chuyển tiền.';
+    const brokerRow = rows.filter((r) => /^https:\/\//.test(r.auto_link || '')).map((r) => ({ text: `📈 ${r.name}`, url: r.auto_link }));
+    const keyboard = { inline_keyboard: [
+      ...(brokerRow.length ? [brokerRow] : []),
+      [{ text: '💰 Nhận hoàn phí', url: `${web}/app/register` }, { text: '🤖 Bot EA miễn phí', url: `${web}/app/bot-ea` }],
+      [{ text: '🤝 Làm đối tác IB', url: `${web}/partner` }, { text: '💬 Hỗ trợ 1-1', url: SUPPORT.telegram }],
+    ] };
+    return { caption: caption.slice(0, 1024), keyboard };
+  }
+
+  async flushJoins() {
+    if (this.joinTimer) clearTimeout(this.joinTimer);
+    this.joinTimer = null;
+    const list = this.pendingJoins.splice(0, this.pendingJoins.length);
+    const c = this.welcomeConf();
+    if (!list.length || !c?.enabled) return null;
+    const name = (m) => [m.first_name, m.last_name].filter(Boolean).join(' ') || m.username || 'bạn';
+    const shown = list.slice(0, 15);
+    const names = shown.map((m) => `<a href="tg://user?id=${Number(m.id)}">${esc(name(m))}</a>`).join(', ') + (list.length > shown.length ? ` và ${list.length - shown.length} bạn khác` : '');
+    const { caption, keyboard } = this.welcomeContent(names);
+    const where = c.thread_id ? { message_thread_id: c.thread_id } : {};
+    let sent = null;
+    try {
+      sent = await this.tg.call('sendPhoto', { chat_id: c.chat_id, photo: `${this.origin}/assets/img/brand/tg-welcome.png?v=${WELCOME_IMAGE_V}`, caption, parse_mode: 'HTML', reply_markup: keyboard, ...where });
+    } catch (e) {
+      this.log.warn?.('[telegram] welcome photo failed, sending text:', e.message);
+      sent = await this.safeSend(c.chat_id, caption, { reply_markup: keyboard, ...where });
+    }
+    this.setMeta('welcome', JSON.stringify({ ...c, count: (Number(c.count) || 0) + list.length, last_at: this.now }));
+    this.adminAlert(`Thành viên mới vào nhóm ${c.title || c.chat_id} (${list.length}):\n${list.map((m) => `• ${name(m)}${m.username ? ' @' + m.username : ''} (id ${m.id})`).join('\n')}`);
+    return sent;
+  }
+
   async onMessage(msg) {
+    if (Array.isArray(msg.new_chat_members) && msg.new_chat_members.length && msg.chat?.type !== 'private') {
+      this.touch(msg.chat, null);
+      return this.onJoined(msg.chat, msg.new_chat_members);
+    }
     const chat = this.touch(msg.chat, msg.from);
-    if (!chat || msg.from?.is_bot) return;
+    if (!chat || (msg.from?.is_bot && !msg.sender_chat)) return; // an anonymous group admin posts as GroupAnonymousBot
     const raw = typeof msg.text === 'string' ? msg.text.trim() : '';
     let user = this.userOf(chat);
     let lang = this.chatLang(chat, user, msg.from);
@@ -394,6 +512,10 @@ export class TelegramBot {
     const [, cmd0, at, arg = ''] = m;
     if (at && this.tg.username && at.toLowerCase() !== this.tg.username.toLowerCase()) return; // addressed to another bot
     const cmd = cmd0.toLowerCase();
+    if (!isPrivate && (cmd === 'chaomung' || cmd === 'tatchaomung')) {
+      if (this.limited(chat.chat_id, lang)) return;
+      return this.welcomeCommand(msg, cmd === 'chaomung');
+    }
     if (!isPrivate && !['id', 'help', 'start'].includes(cmd)) {
       if (!COMMAND_SET.has(cmd)) return;
       if (this.limited(chat.chat_id, lang)) return;
@@ -538,9 +660,10 @@ export class TelegramBot {
 
   async setWebhook() {
     if (!this.tg.webhookConfigured) throw new HttpError(422, 'telegram_webhook_secret_missing');
-    await this.tg.call('setWebhook', { url: this.webhookUrl(), secret_token: this.tg.webhookSecret, allowed_updates: ['message', 'callback_query', 'my_chat_member'], max_connections: 20 });
+    await this.tg.call('setWebhook', { url: this.webhookUrl(), secret_token: this.tg.webhookSecret, allowed_updates: UPDATES, max_connections: 20 });
     await this.setCommands();
     this.setMeta('webhook_set_at', this.now);
+    this.setMeta('webhook_updates', UPDATES.join(','));
     return { url: this.webhookUrl().replace(/[^/]+$/, '…') };
   }
 
@@ -574,7 +697,7 @@ export class TelegramBot {
       let offset = 0; // getUpdates returns every unconfirmed update; each call with offset confirms the earlier ones
       while (!state.stop) {
         try {
-          const ups = await this.tg.call('getUpdates', { offset, timeout: 25, allowed_updates: ['message', 'callback_query', 'my_chat_member'] }, { timeoutMs: 35_000 });
+          const ups = await this.tg.call('getUpdates', { offset, timeout: 25, allowed_updates: UPDATES }, { timeoutMs: 35_000 });
           for (const u of ups || []) { offset = Math.max(offset, u.update_id + 1); await this.handleUpdate(u); }
         } catch (e) {
           if (state.stop) break;

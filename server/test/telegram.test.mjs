@@ -32,6 +32,7 @@ async function startMockTelegram() {
       case 'sendMessage':
         if (blocked.has(String(params.chat_id))) return send(403, { ok: false, error_code: 403, description: 'Forbidden: bot was blocked by the user' });
         return send(200, { ok: true, result: { message_id: ++msgId, chat: { id: params.chat_id }, text: params.text } });
+      case 'getChatMember': return send(200, { ok: true, result: { status: Number(params.user_id) === 9001 ? 'administrator' : 'member', user: { id: params.user_id } } });
       case 'getWebhookInfo': return send(200, { ok: true, result: { url: `${ORIGIN}/api/telegram/webhook/${PATH}`, pending_update_count: 0 } });
       default: return send(200, { ok: true, result: true });
     }
@@ -278,6 +279,52 @@ describe('telegram bot', () => {
     assert.ok(st.recent_chats.some((c) => c.chat_id === '-1003333' && c.type === 'supergroup' && c.title === 'BCT Ops'));
   });
 
+  test('group welcome: /chaomung by a group admin in a topic; joins are greeted there once, batched, and alerted to admins', async () => {
+    const G = -1009999;
+    const group = { id: G, type: 'supergroup', title: 'BackComTrader VN', is_forum: true };
+    const cmd = (text, who) => hook({ message: { message_id: ++upd, date: 1, chat: group, from: who, text, is_topic_message: true, message_thread_id: 77 } });
+    const boss = from(9001, { first_name: 'Hà Vi', username: 'havi' });
+    // a plain member cannot turn it on
+    await cmd('/chaomung', from(9002, { first_name: 'Bob' }));
+    await flush();
+    assert.match(tg.last(G).text, /Chỉ quản trị viên/);
+    await hook({ message: { message_id: ++upd, date: 1, chat: group, from: from(5001, { first_name: 'Early' }), new_chat_members: [from(5001, { first_name: 'Early' })] } });
+    assert.equal(t.app.bot.pendingJoins.length, 0, 'not on yet');
+    await cmd('/chaomung', boss);
+    await flush();
+    assert.match(tg.last(G).text, /Đã bật/);
+    assert.equal(tg.last(G).message_thread_id, 77);
+    tg.clear();
+    // two joins (one seen twice: service message + chat_member update) and a bot -> one greeting in the topic
+    await hook({ message: { message_id: ++upd, date: 1, chat: group, from: from(5002, { first_name: 'Lan' }), new_chat_members: [from(5002, { first_name: 'Lan' }), { id: 6000, is_bot: true, first_name: 'SpamBot' }] } });
+    await hook({ chat_member: { chat: group, from: from(5002), date: 1, old_chat_member: { status: 'left', user: from(5002) }, new_chat_member: { status: 'member', user: from(5002, { first_name: 'Lan' }) } } });
+    await hook({ chat_member: { chat: group, from: from(5003), date: 1, old_chat_member: { status: 'left', user: from(5003) }, new_chat_member: { status: 'member', user: from(5003, { first_name: 'Minh', username: 'minh_fx' }) } } });
+    await hook({ chat_member: { chat: group, from: from(5004), date: 1, old_chat_member: { status: 'member', user: from(5004) }, new_chat_member: { status: 'left', user: from(5004) } } });
+    const photos = () => tg.calls.filter((c) => c.method === 'sendPhoto' && String(c.params.chat_id) === String(G));
+    assert.equal(photos().length, 0, 'batched, not yet sent');
+    await t.app.bot.flushJoins();
+    await flush();
+    const greet = photos();
+    assert.equal(greet.length, 1);
+    const g = greet[0].params;
+    assert.equal(g.message_thread_id, 77);
+    assert.ok(g.photo.includes('/assets/img/brand/tg-welcome.png'));
+    assert.match(g.caption, /Chào mừng .*Lan.*Minh/s);
+    assert.ok(g.caption.includes('Exness: mã <code>bc1000</code>'), g.caption);
+    assert.ok(g.caption.length <= 1024 && !g.caption.includes('SpamBot'));
+    const buttons = g.reply_markup.inline_keyboard.flat();
+    assert.ok(buttons.some((b) => b.url === 'https://one.toexness.com/a/bc1000'), JSON.stringify(buttons));
+    assert.ok(buttons.some((b) => b.url.endsWith('/app/bot-ea')) && buttons.some((b) => b.url.endsWith('/partner')));
+    assert.equal(tg.sent(G).length, 0, 'no extra text message');
+    for (const admin of ['-1001111', '-1002222']) assert.match(tg.last(admin).text, /Thành viên mới vào nhóm BackComTrader VN \(2\)[\s\S]*@minh_fx/);
+    const st = (await root.get('/api/admin/telegram')).body.data.welcome;
+    assert.deepEqual([st.enabled, st.topic, st.count], [true, true, 2]);
+    await cmd('/tatchaomung', boss);
+    await flush();
+    await hook({ chat_member: { chat: group, from: from(5005), date: 1, old_chat_member: { status: 'left', user: from(5005) }, new_chat_member: { status: 'member', user: from(5005) } } });
+    assert.equal(t.app.bot.pendingJoins.length, 0, 'off');
+  });
+
   test('notifications: rebate, withdrawal, account link approved/rejected, ticket reply, reward; category opt-out; broadcast opt-out', async () => {
     const u = () => t.app.users.byId(aliceId);
     // rebate credited (the affiliate service's notifier call)
@@ -438,6 +485,7 @@ describe('telegram bot', () => {
     assert.equal(wh.status, 200, JSON.stringify(wh.body));
     const set = tg.calls.find((c) => c.method === 'setWebhook').params;
     assert.equal(set.url, `${ORIGIN}/api/telegram/webhook/${PATH}`);
+    assert.ok(set.allowed_updates.includes('chat_member'), 'joins need chat_member updates');
     assert.equal(set.secret_token, SECRET);
     const cmds = tg.calls.filter((c) => c.method === 'setMyCommands');
     assert.equal(cmds.length, 3);

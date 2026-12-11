@@ -71,6 +71,7 @@ export function registerTelegramRoutes(route, app) {
       webhook_url: bot.webhookUrl() ? bot.webhookUrl().replace(/[^/]+$/, '…') : null,
       webhook_set_at: ms('webhook_set_at'),
       last_update_at: ms('last_update_at'),
+      welcome: (() => { const c = bot.welcomeConf(); return c ? { enabled: Boolean(c.enabled), title: c.title || null, topic: Boolean(c.thread_id), count: Number(c.count) || 0, last_at: c.last_at ? iso(c.last_at) : null } : null; })(),
       linked_users: db.prepare('SELECT COUNT(*) AS n FROM users WHERE telegram_id IS NOT NULL').get().n,
       recent_chats: chats.map((c) => ({
         chat_id: c.chat_id, type: c.type, title: c.title || [c.first_name, c.username ? '@' + c.username : null].filter(Boolean).join(' ') || null,
