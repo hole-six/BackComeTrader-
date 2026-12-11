@@ -196,7 +196,7 @@ export function registerAdminCoreRoutes(route, app) {
     const tickets = P('SELECT id, subject, status FROM tickets WHERE user_id = ? ORDER BY updated_at DESC, id DESC LIMIT 5').all(u.id);
     ok(ctx.res, { ...adminUser(u), wallet: { id: w.id, balance: fmt(w.balance_cents), hold: fmt(w.hold_cents) }, points: app.rewards.points(u.id),
       service: { accounts, tickets, ib_status: access.ib?.status ?? null,
-        resources: u.status === 'active' && app.botEa.resourceAccess(u), training: u.status === 'active' && app.botEa.trainingAccess(u) },
+        resources: u.status === 'active' && app.botEa.resourceAccess(u), training: u.status === 'active' && app.botEa.trainingAccess(u), grant: app.botEa.grant(u.id), email_verified: Boolean(u.email_verified_at) },
       referrals_count: P('SELECT COUNT(*) AS n FROM users WHERE referred_by = ?').get(u.id).n });
   });
 

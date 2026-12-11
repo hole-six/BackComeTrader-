@@ -13,6 +13,11 @@
 //   PATCH /api/admin/bot-ea/ib-requests/:id/status { status: approved|rejected, reject_reason? } (audit + user notified)
 //   GET  /api/admin/bot-ea/eligible                ?search=&page= -> { users:[{…, reasons}], pagination }
 //   GET|PUT /api/admin/bot-ea/settings             { telegram_url }
+//   (c) an admin granted the perks by hand (owner 2026-12-11, access_grants): customer perks (Bot EA, indicators,
+//       resources) and / or partner perks (plus Partner Training), until an optional end date.
+//   GET  /api/admin/access-grants                  ?search=&page= -> { grants, pagination }
+//   PUT  /api/admin/users/:id/access-grant         { customer, partner, expires_at?: 'YYYY-MM-DD'|null, note? }
+//   DELETE /api/admin/users/:id/access-grant
 import { ok, fail, HttpError } from '../lib/http.mjs';
 import { requireUser, requireVerified, requireAdmin, body, str, int, idParam, pageParams, pageInfo, limit, iso, likeClause, HOUR } from '../lib/api.mjs';
 
@@ -73,6 +78,16 @@ export function registerBotEaRoutes(route, app) {
     } catch (e) { db.exec('ROLLBACK'); throw e; }
   }
   db.exec('CREATE INDEX IF NOT EXISTS bot_ea_ib_user_broker ON bot_ea_ib_requests(user_id, broker, id)');
+  db.exec(`CREATE TABLE IF NOT EXISTS access_grants (
+    user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    customer INTEGER NOT NULL DEFAULT 0,
+    partner INTEGER NOT NULL DEFAULT 0,
+    expires_at INTEGER,
+    note TEXT,
+    granted_by INTEGER,
+    created_at INTEGER NOT NULL,
+    updated_at INTEGER NOT NULL
+  )`);
   const log = (ctx, actor, action, targetId, payload) => audit.log(actor, action, { targetType: 'bot_ea_ib_request', targetId, payload, ip: ctx.ip });
 
   /** Brokers that count (the fixed partner list, while BackComTrader offers them). Slugs are constants: safe to inline. */
@@ -99,6 +114,15 @@ export function registerBotEaRoutes(route, app) {
     ...(admin ? { user: { id: r.user_id, name: r.u_name ?? null, email: r.u_email ?? null }, decided_by: r.decided_by } : {}),
   } : null);
 
+  /** The admin's hand grant of a user while it lasts (end date inclusive, Vietnam time), else null. */
+  const ACTIVE_GRANT = '(g.expires_at IS NULL OR g.expires_at > ?) AND (g.customer = 1 OR g.partner = 1)';
+  const grantOf = (userId) => {
+    const g = P(`SELECT g.* FROM access_grants g WHERE g.user_id = ? AND ${ACTIVE_GRANT}`).get(userId, app.now());
+    return g ? { customer: Boolean(g.customer || g.partner), partner: Boolean(g.partner), expires_at: iso(g.expires_at), note: g.note } : null;
+  };
+  const grantShape = (g) => (g ? { customer: Boolean(g.customer), partner: Boolean(g.partner), expires_at: iso(g.expires_at), note: g.note,
+    active: (g.customer || g.partner) && (!g.expires_at || g.expires_at > app.now()), granted_by: g.granted_by, updated_at: iso(g.updated_at) } : null);
+
   /** Eligibility of one user. */
   function eligibility(userId) {
     const brokers = P(`SELECT * FROM (${BROKER_LINKS()}) WHERE user_id = ?`).all(userId);
@@ -114,7 +138,8 @@ export function registerBotEaRoutes(route, app) {
       seen.add(key);
       brokerApproved.push({ broker: b.slug, name: b.name, account: b.account_number || b.uid });
     }
-    return { eligible: brokerApproved.length > 0 || ibApproved, reasons: { broker_approved: brokerApproved, ib_approved: ibApproved }, ib, requests };
+    const granted = grantOf(userId);
+    return { eligible: brokerApproved.length > 0 || ibApproved || Boolean(granted), reasons: { broker_approved: brokerApproved, ib_approved: ibApproved, granted }, ib, requests };
   }
   const telegramUrl = () => {
     const v = settings.get(BOT_EA_SETTING) || {};
@@ -123,7 +148,8 @@ export function registerBotEaRoutes(route, app) {
   app.botEa = {
     eligibility, telegramUrl,
     resourceAccess: (u) => Boolean(u?.email_verified_at && (app.roles.can(u, 'settings.write') || eligibility(u.id).eligible)),
-    trainingAccess: (u) => Boolean(u?.email_verified_at && (app.roles.can(u, 'settings.write') || latestIbRows(u.id).some((request) => request.status === 'approved'))),
+    trainingAccess: (u) => Boolean(u?.email_verified_at && (app.roles.can(u, 'settings.write') || latestIbRows(u.id).some((request) => request.status === 'approved') || Boolean(grantOf(u.id)?.partner))),
+    grant: (userId) => grantShape(P('SELECT * FROM access_grants g WHERE g.user_id = ?').get(userId)),
     pendingCount: () => P(`SELECT COUNT(*) AS n FROM bot_ea_ib_requests WHERE status = 'pending'`).get().n,
   };
 
@@ -238,7 +264,8 @@ export function registerBotEaRoutes(route, app) {
 
   // A linked trading account or an approved latest IB request for any broker unlocks Bot EA.
   const ELIGIBLE_IDS = () => `SELECT user_id FROM (${BROKER_LINKS()})
-    UNION SELECT r.user_id FROM bot_ea_ib_requests r WHERE r.status = 'approved' AND r.id = (SELECT MAX(id) FROM bot_ea_ib_requests WHERE user_id = r.user_id AND broker = r.broker)`;
+    UNION SELECT r.user_id FROM bot_ea_ib_requests r WHERE r.status = 'approved' AND r.id = (SELECT MAX(id) FROM bot_ea_ib_requests WHERE user_id = r.user_id AND broker = r.broker)
+    UNION SELECT g.user_id FROM access_grants g WHERE ${ACTIVE_GRANT.replace('?', String(Math.floor(app.now())))}`;
   const eligibleCount = () => P(`SELECT COUNT(*) AS n FROM (${ELIGIBLE_IDS()})`).get().n;
   route('GET', '/api/admin/bot-ea/eligible', (ctx) => {
     requireAdmin(app, ctx, 'links.read');
@@ -254,6 +281,64 @@ export function registerBotEaRoutes(route, app) {
       users: rows.map((x) => { const e = eligibility(x.id); return { id: x.id, name: x.name, email: x.email, created_at: iso(x.created_at), reasons: e.reasons, ib_request: ibShape(e.ib) }; }),
       pagination: pageInfo(total, page, perPage, rows.length),
     });
+  });
+
+  // ============================================================================================== hand grants
+  const VN = 7 * 3_600_000;
+  /** 'YYYY-MM-DD' -> the end of that day in Vietnam time (ms); null / '' -> no end. */
+  const endOfDay = (v) => {
+    if (v === null || v === undefined || v === '') return null;
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v));
+    if (!m) throw new HttpError(422, 'validation_failed', { errors: { expires_at: ['invalid'] } });
+    const t = Date.UTC(+m[1], +m[2] - 1, +m[3] + 1) - VN;
+    if (!Number.isFinite(t) || t <= app.now()) throw new HttpError(422, 'validation_failed', { errors: { expires_at: ['past'] } });
+    return t;
+  };
+  route('GET', '/api/admin/access-grants', (ctx) => {
+    requireAdmin(app, ctx, 'links.read');
+    const q = ctx.url.searchParams;
+    const args = [];
+    let w = '';
+    const s = str(q.get('search'));
+    if (s) { const l = likeClause(['u.email', 'u.name', 'g.note'], s); w = 'WHERE ' + l.sql; args.push(...l.args); }
+    const { page, perPage, offset } = pageParams(q, { perPage: 20 });
+    const total = P(`SELECT COUNT(*) AS n FROM access_grants g JOIN users u ON u.id = g.user_id ${w}`).get(...args).n;
+    const rows = P(`SELECT g.*, u.name AS u_name, u.email AS u_email, u.email_verified_at FROM access_grants g JOIN users u ON u.id = g.user_id ${w} ORDER BY g.updated_at DESC LIMIT ? OFFSET ?`).all(...args, perPage, offset);
+    ok(ctx.res, { grants: rows.map((g) => ({ ...grantShape(g), user: { id: g.user_id, name: g.u_name, email: g.u_email, email_verified: Boolean(g.email_verified_at) } })), pagination: pageInfo(total, page, perPage, rows.length) });
+  });
+  route('PUT', '/api/admin/users/:id/access-grant', async (ctx) => {
+    const me = requireAdmin(app, ctx, 'links.decide');
+    const id = idParam(ctx);
+    const u = users.byId(id);
+    if (!u) return fail(ctx.res, 404, 'not_found');
+    const b = await body(ctx);
+    const partner = b.partner === true;
+    const customer = partner || b.customer === true;
+    if (!customer) throw new HttpError(422, 'validation_failed', { errors: { customer: ['required'] } });
+    const expires = endOfDay(b.expires_at);
+    const note = str(b.note).slice(0, 500) || null;
+    const before = P('SELECT * FROM access_grants WHERE user_id = ?').get(id);
+    const t = app.now();
+    P(`INSERT INTO access_grants (user_id, customer, partner, expires_at, note, granted_by, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?)
+      ON CONFLICT(user_id) DO UPDATE SET customer = excluded.customer, partner = excluded.partner, expires_at = excluded.expires_at,
+      note = excluded.note, granted_by = excluded.granted_by, updated_at = excluded.updated_at`).run(id, customer ? 1 : 0, partner ? 1 : 0, expires, note, me.id, t, t);
+    audit.log(me, 'access_grant.set', { targetType: 'user', targetId: id, payload: { customer, partner, expires_at: iso(expires), note, before: grantShape(before) }, ip: ctx.ip });
+    const en = u.locale === 'en';
+    const what = partner ? (en ? 'partner perks (Bot EA, indicators, resources and Partner Training)' : 'đặc quyền đối tác (Bot EA, indicator, tài nguyên và Đào tạo đối tác)')
+      : (en ? 'customer perks (Bot EA, indicators and resources)' : 'đặc quyền khách hàng (Bot EA, indicator và tài nguyên)');
+    const until = expires ? (en ? ` until ${new Date(expires - 1 + VN).toISOString().slice(0, 10)}` : ` đến hết ngày ${new Date(expires - 1 + VN).toISOString().slice(0, 10).split('-').reverse().join('/')}`) : '';
+    const msg = en ? `BackComTrader opened ${what} for your account${until}.` : `BackComTrader đã mở ${what} cho tài khoản của bạn${until}.`;
+    if (!before || !grantShape(before).active) notifier.user(u, 'bot_ea_approved', msg, { link: '/app/bot-ea', force: true });
+    ok(ctx.res, grantShape(P('SELECT * FROM access_grants WHERE user_id = ?').get(id)), 'updated');
+  });
+  route('DELETE', '/api/admin/users/:id/access-grant', (ctx) => {
+    const me = requireAdmin(app, ctx, 'links.decide');
+    const id = idParam(ctx);
+    const before = P('SELECT * FROM access_grants WHERE user_id = ?').get(id);
+    if (!before) return fail(ctx.res, 404, 'not_found');
+    P('DELETE FROM access_grants WHERE user_id = ?').run(id);
+    audit.log(me, 'access_grant.revoke', { targetType: 'user', targetId: id, payload: { before: grantShape(before) }, ip: ctx.ip });
+    ok(ctx.res, null, 'deleted');
   });
 
   route('GET', '/api/admin/bot-ea/settings', (ctx) => {

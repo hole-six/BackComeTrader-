@@ -45,7 +45,7 @@ describe('Bot EA partner gate', () => {
     const r = await alice.get('/api/user/bot-ea');
     assert.equal(r.status, 200);
     assert.equal(r.body.data.eligible, false);
-    assert.deepEqual(r.body.data.reasons, { broker_approved: [], ib_approved: false });
+    assert.deepEqual(r.body.data.reasons, { broker_approved: [], ib_approved: false, granted: null });
     assert.equal(r.body.data.ib_request, null);
     assert.ok(!('telegram_url' in r.body.data));
     assert.ok(!r.text.includes('t.me'), 'the group link never reaches an ineligible user');
@@ -177,6 +177,42 @@ describe('Bot EA partner gate', () => {
     assert.equal((await approve(duplicate.body.data.id, { partner_confirmed: true })).body.message, 'ib_account_taken');
     assert.equal(await training(bob), true, 'existing Exness approval still unlocks training');
     assert.equal((await bob.get('/api/user/bot-ea')).body.data.ib_request.broker, 'exness');
+  });
+
+  test('hand grant: customer perks, then partner perks with an end date, then revoke', async () => {
+    await verified(t, 'dave@example.com');
+    const dave = await login(t, 'dave@example.com');
+    const daveId = t.app.db.prepare("SELECT id FROM users WHERE email = 'dave@example.com'").get().id;
+    const training = async () => (await dave.get('/api/user/partner-training')).body.data.eligible;
+    assert.equal((await dave.get('/api/user/bot-ea')).body.data.eligible, false);
+    assert.equal((await dave.req('PUT', `/api/admin/users/${daveId}/access-grant`, { json: { customer: true } })).status, 403, 'customers cannot grant');
+    assert.equal((await admin.req('PUT', `/api/admin/users/${daveId}/access-grant`, { json: {} })).status, 422);
+    assert.equal((await admin.req('PUT', `/api/admin/users/${daveId}/access-grant`, { json: { customer: true, expires_at: '2020-01-01' } })).status, 422, 'past end date');
+    const g = await admin.req('PUT', `/api/admin/users/${daveId}/access-grant`, { json: { customer: true, note: 'khách quen' } });
+    assert.equal(g.status, 200, JSON.stringify(g.body));
+    const r = (await dave.get('/api/user/bot-ea')).body.data;
+    assert.equal(r.eligible, true);
+    assert.ok(r.telegram_url);
+    assert.equal(r.reasons.granted.partner, false);
+    assert.equal(await training(), false, 'customer grant does not open partner training');
+    // partner grant until a date (end of that day, Vietnam time)
+    const day = new Date(t.app.now() + 3 * 86_400_000).toISOString().slice(0, 10);
+    const p = await admin.req('PUT', `/api/admin/users/${daveId}/access-grant`, { json: { customer: true, partner: true, expires_at: day } });
+    assert.equal(p.body.data.partner, true);
+    assert.equal(await training(), true);
+    const detail = (await admin.get(`/api/admin/users/${daveId}`)).body.data.service;
+    assert.deepEqual([detail.resources, detail.training, detail.grant.partner, detail.grant.active], [true, true, true, true]);
+    const list = (await admin.get('/api/admin/access-grants')).body.data.grants;
+    assert.ok(list.some((x) => x.user.email === 'dave@example.com' && x.partner));
+    assert.ok((await admin.get('/api/admin/bot-ea/eligible?search=dave')).body.data.users.some((x) => x.reasons.granted));
+    // the end date passes: access closes by itself
+    t.app.db.prepare('UPDATE access_grants SET expires_at = ? WHERE user_id = ?').run(t.app.now() - 1000, daveId);
+    assert.equal((await dave.get('/api/user/bot-ea')).body.data.eligible, false);
+    assert.equal(await training(), false);
+    assert.equal((await admin.get(`/api/admin/users/${daveId}`)).body.data.service.grant.active, false);
+    assert.equal((await admin.req('DELETE', `/api/admin/users/${daveId}/access-grant`)).status, 200);
+    assert.equal((await admin.get(`/api/admin/users/${daveId}`)).body.data.service.grant, null);
+    assert.ok(t.app.db.prepare("SELECT 1 FROM audit_log WHERE action = 'access_grant.revoke'").get());
   });
 
   test('Vantage IB (code backcomtrader): request, admin filter and approval', async () => {

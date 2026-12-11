@@ -87,6 +87,7 @@ export async function botEa(ctx) {
     columns: [
       { key: 'user', label: L('Khách', 'Customer'), nohide: true, csv: (x) => `${x.name || ''} <${x.email}>`, render: (x) => `<div><b style="color:var(--ad-text)">${esc(x.name || x.email)}</b><br><span class="ad-xs ad-muted">${esc(x.email)} · #${esc(x.id)}</span></div>` },
       { key: 'brokers', label: L('Tài khoản sàn đã duyệt', 'Approved broker accounts'), csv: (x) => x.reasons.broker_approved.map((b) => `${b.broker}:${b.account}`).join(' '), render: (x) => (x.reasons.broker_approved.length ? x.reasons.broker_approved.map((b) => `<span class="ad-tag">${esc(BROKER[b.broker] || b.name || b.broker)} · ${esc(b.account || '')}</span>`).join(' ') : '<span class="ad-muted">—</span>') },
+      { key: 'grant', label: L('Cấp tay', 'Granted'), csv: (x) => (x.reasons.granted ? (x.reasons.granted.partner ? 'partner' : 'customer') : ''), render: (x) => (x.reasons.granted ? badge('approved', x.reasons.granted.partner ? L('Đối tác', 'Partner') : L('Khách hàng', 'Customer'), 'success') : '<span class="ad-muted">—</span>') },
       { key: 'ib', label: 'IB', csv: (x) => (x.reasons.ib_approved ? x.ib_request && x.ib_request.ib_account : ''), render: (x) => (x.reasons.ib_approved ? badge('approved', `IB ${BROKER[x.ib_request?.broker] || 'Exness'} · ${x.ib_request?.ib_account || ''}`, 'success') : '<span class="ad-muted">—</span>') },
       { key: 'created_at', label: L('Đăng ký App', 'Joined'), render: (x) => `<span class="ad-xs ad-nowrap" title="${dateTime(x.created_at)}">${rel(x.created_at)}</span>` },
     ],

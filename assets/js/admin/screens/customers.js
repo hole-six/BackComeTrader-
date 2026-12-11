@@ -73,6 +73,12 @@ export async function users(ctx) {
   });
   paintOv();
 }
+const grantText = (g) => {
+  if (!g) return L('Không', 'None');
+  const lvl = g.partner ? L('Đối tác', 'Partner') : L('Khách hàng', 'Customer');
+  const end = g.expires_at ? L(`đến ${date(new Date(Date.parse(g.expires_at) - 1).toISOString())}`, `until ${date(new Date(Date.parse(g.expires_at) - 1).toISOString())}`) : L('không thời hạn', 'no end');
+  return `${badge(g.active ? 'approved' : 'expired', `${lvl} · ${end}`, g.active ? 'success' : 'neutral')}${g.note ? ` <span class="ad-xs ad-muted">${esc(g.note)}</span>` : ''}`;
+};
 async function userDetail(u0, table) {
   const d = openDialog({ title: L('User details', 'User details'), desc: esc(u0.email), size: 'lg', body: loading(5), footer: `<button type="button" class="ad-btn-2" data-email-ch>${icon('mail')}${L('Đổi Email', 'Change e-mail')}</button><span style="flex:1"></span><button type="button" class="ad-btn-2" data-close>${L('Cancel', 'Cancel')}</button><button type="button" class="ad-btn" data-edit>${icon('pencil')}${L('Edit User', 'Edit user')}</button>` });
   const [r, at] = await Promise.all([api.get(`/api/admin/users/${u0.id}`), api.get(`/api/admin/users/${u0.id}/attribution`)]);
@@ -89,33 +95,57 @@ async function userDetail(u0, table) {
   };
   const vals = { ...u, email_notifications: String(!!u.email_notifications), email_verified_at: u.email_verified_at ? dateTime(u.email_verified_at) : 'No' };
   const attr = at.ok ? at.data : null;
-  const detail = u.service;
+  let detail = u.service;
   const allowed = (active) => active ? L('Đã mở', 'Available') : L('Chưa đủ điều kiện', 'Requires approval');
-  const services = detail ? `<div class="ad-stack g3">
+  const servicesHtml = () => { detail = detailRef.v; return detail ? `<div class="ad-stack g3">
 <dl class="ad-kv"><dt>Signal</dt><dd>${L('Xem sau khi đăng nhập', 'Available after sign-in')}</dd>
 <dt>${L('EA & tài nguyên', 'EA & resources')}</dt><dd>${allowed(detail.resources)}</dd>
 <dt>${L('Đào tạo đối tác', 'Partner training')}</dt><dd>${allowed(detail.training)}</dd>
+<dt>${L('Quyền đặc biệt', 'Special access')}</dt><dd>${grantText(detail.grant)}</dd>
 <dt>${L('Yêu cầu IB', 'IB request')}</dt><dd>${detail.ib_status ? badge(detail.ib_status) : L('Chưa gửi', 'None submitted')}</dd>
 <dt>${L('Số dư ví', 'Wallet balance')}</dt><dd>${fmt.usdt(cents(u.wallet || {}, 'balance'))}</dd></dl>
+<div class="ad-row" style="gap:.5rem;flex-wrap:wrap"><button type="button" class="ad-btn-2" data-grant>${icon('shieldCheck')}${detail.grant ? L('Sửa quyền đặc biệt', 'Edit special access') : L('Cấp quyền đặc biệt', 'Grant special access')}</button>${detail.grant ? `<button type="button" class="ad-btn-2" data-grant-off>${L('Thu hồi', 'Revoke')}</button>` : ''}</div>
+${detail.email_verified ? '' : `<p class="ad-xs ad-muted">${L('Khách chưa xác minh email: quyền chỉ có hiệu lực sau khi khách xác minh.', 'E-mail not verified yet: the access works once the customer verifies it.')}</p>`}
 <h3>${L('Tài khoản sàn', 'Broker accounts')}</h3>
 ${detail.accounts.length ? `<ul>${detail.accounts.map((account) => `<li>${esc(account.name)} · ${esc(account.account)} · ${badge(account.status)} · ${fmt.usdt(account.rebate_earned_cents)}</li>`).join('')}</ul>` : `<p class="ad-muted">${L('Khách chưa liên kết tài khoản sàn.', 'The customer has no linked broker account.')}</p>`}
 <h3>${L('Hỗ trợ gần đây', 'Recent support')}</h3>
 ${detail.tickets.length ? `<ul>${detail.tickets.map((ticket) => `<li><a class="ad-link" data-customer-nav href="${adminHref(`/admin/tickets/${ticket.id}`)}">${esc(ticket.subject)}</a> · ${badge(ticket.status)}</li>`).join('')}</ul>` : `<p class="ad-muted">${L('Chưa có yêu cầu hỗ trợ.', 'There are no support tickets.')}</p>`}</div>`
-    : `<p class="ad-muted">${L('Chưa có dữ liệu dịch vụ.', 'Service data is unavailable.')}</p>`;
+    : `<p class="ad-muted">${L('Chưa có dữ liệu dịch vụ.', 'Service data is unavailable.')}</p>`; };
   const sys = attr && !attr.unknown ? `<div class="ad-note">${icon('info')}<div><p><b>Signup Source</b> — ${L(`Đăng ký bằng ${esc(attr.method)} · vào trang ${esc(attr.landing || '—')}`, `Signed up with ${esc(attr.method)} · landed on ${esc(attr.landing || '—')}`)}</p><p class="ad-xs ad-muted">${L('Lần đầu', 'First touch')}: ${esc(attr.first ? attr.first.source + ' · ' + dateTime(attr.first.at) : '—')} · ${L('Lần cuối', 'Last touch')}: ${esc(attr.last ? attr.last.source + ' · ' + dateTime(attr.last.at) : '—')}</p></div></div>` : `<div class="ad-note">${icon('info')}<p><b>Signup Source</b> — ${L('Không rõ (vào thẳng App hoặc đăng ký trước 27/10/2026)', 'Unknown (came straight to the app or signed up before 27/10/2026)')}</p></div>`;
   const paint = () => {
     const tabs = [['services', L('Dịch vụ', 'Services')], ['personal', L('Cá nhân', 'Personal')], ['contact', L('Liên hệ', 'Contact')], ['account', L('Tài khoản', 'Account')], ['trading', L('Giao dịch', 'Trading')], ['activity', L('Hoạt động', 'Activity')], ['system', L('Hệ thống', 'System')]];
     let body;
     if (F[tab]) body = editing ? `<form class="ad-fgrid" novalidate>${fieldsHtml(F[tab], vals)}</form>` : `<dl class="ad-kv">${F[tab].map((f) => `<dt>${esc(f.label)}</dt><dd>${esc(f.type === 'select' ? ((f.options.find((o) => String(o[0]) === String(vals[f.name])) || [])[1] || vals[f.name] || '—') : vals[f.name] || '—')}</dd>`).join('')}</dl>`;
     else if (view[tab]) body = `<dl class="ad-kv">${view[tab].map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
-    else if (tab === 'services') body = services;
+    else if (tab === 'services') body = servicesHtml();
     else body = `<div class="ad-stack g3">${sys}<dl class="ad-kv"><dt>UID</dt><dd class="ad-mono">${esc(u.uid)}</dd><dt>Signup method</dt><dd>${esc(u.signup ? u.signup.method : '—')}</dd><dt>Ban</dt><dd>${u.ban ? `<span class="t-err">${esc(u.ban.reason)}</span> · ${dateTime(u.ban.at)}` : '—'}</dd></dl></div>`;
     d.body.innerHTML = `<div class="ad-row nw" style="gap:.875rem;margin-bottom:1rem"><span class="ad-av lg">${esc(initial(u))}</span><div><p class="ad-b" style="font-size:1rem">${esc(userName(u))}</p><p class="ad-xs ad-muted">${esc(u.email)} · ${badge(u.status, USTATUS[u.status])}</p></div></div>${tabsHtml(tabs, tab, 'data-utab', 'ad-utabs')}<div style="padding-top:1.25rem">${body}</div>`;
     const f = $('form', d.body); if (f) wireFields(f);
     const eb = $('[data-edit]', d.el); eb.innerHTML = editing ? L('Save Changes', 'Save changes') : `${icon('pencil')}${L('Edit User', 'Edit user')}`;
     d.el.querySelector('.ad-dlg-t').textContent = editing ? L('Edit User', 'Edit user') : L('User details', 'User details');
   };
-  d.body.addEventListener('click', (e) => {
+  const reload = async () => { const r3 = await api.get(`/api/admin/users/${u.id}`); if (r3.ok) { Object.assign(u, r3.data); detailRef.v = r3.data.service; } paint(); };
+  const detailRef = { v: detail };
+  d.body.addEventListener('click', async (e) => {
+    if (e.target.closest('[data-grant]')) {
+      const g = detailRef.v?.grant;
+      formDialog({ title: L('Cấp quyền đặc biệt', 'Grant special access'), desc: esc(u.email), size: 'sm', grid: false,
+        top: `<p class="ad-xs ad-muted" style="margin-bottom:.75rem">${L('Mở đặc quyền mà không cần duyệt tài khoản sàn hay IB. Quyền khách: Bot EA, indicator, tài nguyên. Quyền đối tác: thêm Đào tạo đối tác.', 'Open the perks without a broker or IB approval. Customer: Bot EA, indicators, resources. Partner: adds Partner Training.')}</p>`,
+        fields: [
+          { name: 'level', label: L('Mức quyền', 'Level'), type: 'select', options: [['customer', L('Quyền khách hàng', 'Customer perks')], ['partner', L('Quyền đối tác (đầy đủ)', 'Partner perks (all)')]] },
+          { name: 'expires_at', label: L('Hết hạn (bỏ trống = không hạn)', 'Ends (empty = no end)'), type: 'date' },
+          { name: 'note', label: L('Ghi chú', 'Note'), maxLen: 500 },
+        ],
+        values: { level: g?.partner ? 'partner' : 'customer', expires_at: g?.expires_at ? new Date(Date.parse(g.expires_at) - 1 + 7 * 3600000).toISOString().slice(0, 10) : '', note: g?.note || '' },
+        submitLabel: L('Lưu quyền', 'Save access'),
+        onSubmit: async (v) => { const r4 = await api.put(`/api/admin/users/${u.id}/access-grant`, { customer: true, partner: v.level === 'partner', expires_at: v.expires_at || null, note: v.note || null }); if (r4.ok) { toast(L('Đã cấp quyền', 'Access granted')); await reload(); } return r4; },
+      });
+      return;
+    }
+    if (e.target.closest('[data-grant-off]')) {
+      if (await confirm({ title: L('Thu hồi quyền đặc biệt?', 'Revoke special access?'), desc: L('Khách sẽ chỉ còn các quyền theo tài khoản sàn / IB đã duyệt.', 'The customer keeps only what their approved broker / IB accounts give.'), tone: 'danger', confirmLabel: L('Thu hồi', 'Revoke'), run: () => api.del(`/api/admin/users/${u.id}/access-grant`) })) { toast(L('Đã thu hồi', 'Revoked')); await reload(); }
+      return;
+    }
     if (e.target.closest('[data-customer-nav]')) d.close();
     const t = e.target.closest('[data-utab]');
     if (t) { if (editing && !collect()) return; tab = t.dataset.utab; paint(); }
