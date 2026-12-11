@@ -11,7 +11,7 @@ const noData = process.argv.includes('--no-data');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json' };
 http.createServer((req, res) => {
   const u = new URL(req.url, 'http://x');
-  if (u.pathname === '/api/public/gold-config') { res.writeHead(200, { 'content-type': 'application/json' }); return res.end(JSON.stringify({ success: true, data: { telegram_url: 'https://t.me/backcomtrader16666' } })); }
+  if (u.pathname === '/api/public/gold-config') { res.writeHead(200, { 'content-type': 'application/json' }); return res.end(JSON.stringify({ success: true, data: { telegram_url: 'https://t.me/backcomtrader_VN' } })); }
   if (u.pathname === '/api/market/stream') {
     const up = https.get('https://backcomtrader.vn' + req.url, { headers: { accept: 'text/event-stream' } }, (r) => { res.writeHead(r.statusCode, r.headers); r.pipe(res); });
     up.on('error', () => { res.writeHead(502); res.end(); });

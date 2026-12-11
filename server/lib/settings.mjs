@@ -19,7 +19,7 @@ export const DEFAULTS = {
   // Bot EA (server/routes/bot-ea.mjs): the Telegram group eligible partners join to download the bot (served to them only)
   'bot_ea': { telegram_url: 'https://t.me/backcomtradervn' },
   // Gold price hub (/vi/gia-vang): the "Nhóm tư vấn giá vàng" Telegram button, public via GET /api/public/gold-config
-  'gold': { telegram_url: 'https://t.me/backcomtrader16666' },
+  'gold': { telegram_url: 'https://t.me/backcomtrader_VN' },
   'general': { app_name: 'BackComTrader', default_locale: 'vi', mail_from_name: 'BackComTrader' },
 };
 

@@ -103,7 +103,7 @@ describe('page helpers', () => {
     assert.equal(G.telegramUrl('http://t.me/x'), G.TG_DEFAULT);
     assert.equal(G.telegramUrl('https://evil.example/t.me/x'), G.TG_DEFAULT);
     assert.equal(G.telegramUrl('javascript:alert(1)'), G.TG_DEFAULT);
-    assert.equal(G.TG_DEFAULT, 'https://t.me/backcomtrader16666');
+    assert.equal(G.TG_DEFAULT, 'https://t.me/backcomtrader_VN');
   });
   test('sorting keeps nulls last', () => {
     const rows = [{ product: 'b', sell: 2 }, { product: 'a', sell: null }, { product: 'c', sell: 3 }];

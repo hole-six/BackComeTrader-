@@ -63,7 +63,7 @@ export const S = {
     disc: 'Giao dịch Tài Sản Mã Hóa, Forex và CFD liên quan đến rủi ro đáng kể và có thể dẫn đến mất vốn đầu tư của bạn. Bạn không nên đầu tư nhiều hơn số tiền bạn có thể để mất và nên đảm bảo rằng bạn hiểu đầy đủ các rủi ro liên quan. Giao dịch các sản phẩm đòn bẩy có thể không phù hợp cho tất cả các nhà đầu tư. Trước khi giao dịch, vui lòng xem xét mức độ kinh nghiệm, mục tiêu đầu tư của bạn và tìm kiếm tư vấn tài chính độc lập nếu cần thiết. Vui lòng đọc tài liệu pháp lý của chúng tôi và đảm bảo rằng bạn hiểu đầy đủ các rủi ro trước khi bạn đưa ra bất kỳ quyết định giao dịch nào.',
     comTitle: 'Tham Gia Cộng Đồng', comAccent: 'BackComTrader', comTail: '',
     comDesc: 'Cập nhật thông tin hoàn phí giao dịch, kinh nghiệm trade, ưu đãi từ sàn và kết nối với hàng ngàn trader trên toàn thế giới.',
-    comBtns: [{ href: 'https://t.me/backcomtrader16666', label: 'Tham Gia Kênh Telegram' }], // owner's channel only (DECISIONS "Socials")
+    comBtns: [{ href: 'https://t.me/backcomtrader_VN', label: 'Tham Gia Kênh Telegram' }], // owner's channel only (DECISIONS "Socials")
     follow: 'Theo dõi chúng tôi:',
     socials: SOCIAL_ROW,
     brokersTitle: 'Sàn Forex Uy Tín', related: 'Bài Viết Liên Quan', seeAll: 'Xem tất cả',
@@ -84,7 +84,7 @@ export const S = {
     disc: 'Trading Crypto Assets, Forex and CFDs involves significant risk and may result in the loss of your invested capital. You should not invest more than you can afford to lose and should make sure you fully understand the risks involved. Trading leveraged products may not be suitable for all investors. Before trading, please consider your level of experience and investment objectives, and seek independent financial advice if necessary. Please read our legal documents and make sure you fully understand the risks before making any trading decision.',
     comTitle: 'Join The', comAccent: 'BackComTrader', comTail: 'Community',
     comDesc: 'Get the latest on trading rebates, trading tips, and broker deals — and connect with thousands of traders worldwide.',
-    comBtns: [{ href: 'https://t.me/backcomtrader16666', label: 'Join The Telegram Community' }],
+    comBtns: [{ href: 'https://t.me/backcomtrader_VN', label: 'Join The Telegram Community' }],
     follow: 'Follow us:',
     socials: SOCIAL_ROW,
     brokersTitle: 'Trusted Forex Brokers', related: 'Related Posts', seeAll: 'View all',

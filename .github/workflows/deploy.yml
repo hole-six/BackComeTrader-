@@ -71,7 +71,7 @@ jobs:
       - name: Brand Telegram guard
         # Keep the legacy support and community aliases pointed at their respective accounts.
         run: |
-          grep -rlIE 't\.me/(TM_Backcom|BackcomTradingClub|BackcomGlobal)' dist | xargs -r sed -i -E 's#t\.me/TM_Backcom\b#t.me/SP_BackComTrader#g; s#t\.me/(BackcomTradingClub|BackcomGlobal)\b#t.me/backcomtrader16666#g'
+          grep -rlIE 't\.me/(TM_Backcom|BackcomTradingClub|BackcomGlobal)' dist | xargs -r sed -i -E 's#t\.me/TM_Backcom\b#t.me/SP_BackComTrader#g; s#t\.me/(BackcomTradingClub|BackcomGlobal)\b#t.me/backcomtrader_VN#g'
           ! grep -rqIE 't\.me/(TM_Backcom|BackcomTradingClub|BackcomGlobal)' dist
           # owner WhatsApp contact (docs/DECISIONS.md)
           grep -rlI 'wa\.me/backcomio' dist | xargs -r sed -i 's#wa\.me/backcomio#wa.me/qr/7RCHRXO2AWDYB1#g'

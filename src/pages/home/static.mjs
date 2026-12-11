@@ -61,7 +61,7 @@ function wire(key, lang, html, ctx) {
 // Community page (docs/DECISIONS.md "Socials" + "Supported brokers", 2026-12-02): the "latest videos" feeds came from
 // backcom.io's old YouTube (@backcomio, @backcomvn, @backcomglobal) and TikTok (@backcom.io) accounts, which are not ours, so
 // both feed sections are hidden; a channel post that promotes a hidden exchange is dropped; the Telegram channel cards show
-// our channel's name (every Telegram link already opens t.me/backcomtrader16666).
+// our channel's name (every Telegram link already opens t.me/backcomtrader_VN).
 function communitySupported(html) {
   return html
     .replace(/<section\b[^>]*\bid="(?:youtube|tiktok)"[^>]*>[\s\S]*?<\/section>/g, '')

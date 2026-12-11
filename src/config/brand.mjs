@@ -37,8 +37,8 @@ export const BRAND = Object.freeze({
   whatsapp: 'backcomio',
   handles: Object.freeze({
     telegramSupport: 'https://t.me/SP_BackComTrader',
-    telegramGlobal: 'https://t.me/backcomtrader16666',
-    telegramClub: 'https://t.me/backcomtrader16666',
+    telegramGlobal: 'https://t.me/backcomtrader_VN',
+    telegramClub: 'https://t.me/backcomtrader_VN',
     telegramBot: null, // our bot's username lives on the server (TELEGRAM_BOT_USERNAME); /app reads bot_url from the API
   }),
   colors: Object.freeze({ gold: '#FFC72C', goldText: '#805B00', ink: '#121110', paper: '#F7F6F2', graphite: '#0B0B0C', tile: '#16161A' }),

@@ -119,7 +119,7 @@ Behaviour reference: `docs/research/rea/turtle-hub/training-quant-more/LEDGER.md
   open chart never saves over it. Writes from this browser (any tab) are never re-applied. Limits:
   400 KB per value, 4 MB / 600 keys per account, 60 writes a minute.
 
-- Client: the feedback form falls back to copying the text and opening https://t.me/backcomtrader16666 on any non-2xx.
+- Client: the feedback form falls back to copying the text and opening https://t.me/backcomtrader_VN on any non-2xx.
   The module `hub-settings.js` (not loaded by the shell) still has the offline settings code `BCT1.<base64 JSON {v:1,t,k}>` over the allow-list `bc-theme,
   bc_hub_settings_fab_hidden, bc_hub_notif_v1, bc_hub_tab, bc_chart_v1, bc_chart_alerts_v1, bc_hub_wiki_reader,
   bc_hub_wiki_tree`.
