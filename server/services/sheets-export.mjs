@@ -1,15 +1,22 @@
 // Google Sheets report (owner 2026-12-11): registered users, each broker's customer and IB links, users not connected
-// yet, and who referred whom, written to the owner's spreadsheet every 15 minutes (job sheets_export) and on demand.
+// yet, and who referred whom, kept in the owner's spreadsheet automatically: the job sheets_export looks every minute and
+// rewrites the tabs only when something changed (otherwise it just stamps the "checked at" time), styled like a Google
+// Sheets table. "Đồng bộ ngay" in the admin forces a full rewrite and restyle.
 // The service-account key is uploaded once in Admin > Integrations (root only) and stored sealed with a key derived from
 // SESSION_SECRET; it is never returned, logged or written in a tab.
+import { createHash } from 'node:crypto';
 import { seal, unseal } from '../lib/crypto.mjs';
 import { createSheetsClient, parseServiceAccount, sheetIdFrom, SheetsError } from '../integrations/google-sheets.mjs';
 
 const KEY = 'sheets.sa';            // {sealed}
 const CONF = 'sheets.export';       // {spreadsheet_id, enabled}
-const STATE = 'sheets.state';       // {last_at, last_error, rows, tabs}
+const STATE = 'sheets.state';       // {last_at, checked_at, last_error, rows, tabs, hash, shapes, look}
 export const DEFAULT_SHEET_ID = '1e0vjDG_A-gupr9sD_6WPvKXBGWaDJPU_G5ar0i3XbzI'; // the owner's sheet (2026-12-11)
-export const EVERY_MS = 15 * 60_000;
+export const EVERY_MS = 60_000;
+const FULL_MS = 15 * 60_000;        // rewrite everything at least this often (a tab the owner deleted comes back)
+const LOOK = 2;                     // bump when the styling changes, so every tab is styled again once
+const TIME_CELL = ['Tổng quan', 'B2'];
+const COLORS = { exness: '#F4B400', xm: '#D93025', vantage: '#1A73E8' };
 
 const STATUS = { approved: 'Đã duyệt', pending: 'Chờ duyệt', rejected: 'Từ chối', inactive: 'Đã gỡ' };
 const RANK = { approved: 4, pending: 3, rejected: 2, inactive: 1 };
@@ -47,7 +54,7 @@ export class SheetsExport {
     return {
       configured: this.configured, enabled: c.enabled !== false, has_key: Boolean(sa), service_email: sa?.client_email || null,
       spreadsheet_id: c.spreadsheet_id || null, spreadsheet_url: c.spreadsheet_id ? `https://docs.google.com/spreadsheets/d/${c.spreadsheet_id}/edit` : null,
-      every_minutes: EVERY_MS / 60_000, last_at: s.last_at || null, last_error: s.last_error || null, rows: s.rows ?? null, tabs: s.tabs ?? null,
+      every_minutes: EVERY_MS / 60_000, last_at: s.last_at || null, checked_at: s.checked_at || s.last_at || null, last_error: s.last_error || null, rows: s.rows ?? null, tabs: s.tabs ?? null,
     };
   }
 
@@ -170,7 +177,7 @@ export class SheetsExport {
       const mine = links.filter((l) => l.ex_slug === b.slug).map((l) => ({ l, r: this.role(b.slug, l) }));
       const split = b.slug === 'exness' || b.slug === 'xm';
       const groups = split ? [['Khách', mine.filter((x) => x.r.role !== 'IB')], ['IB', mine.filter((x) => x.r.role === 'IB')]] : [[null, mine]];
-      for (const [role, rows] of groups) brokerTabs.push({ title: role ? `${b.name} - ${role}` : b.name, rows: [linkHead, ...rows.map((x) => linkRow(x.l, x.r))] });
+      for (const [role, rows] of groups) brokerTabs.push({ title: role ? `${b.name} - ${role}` : b.name, color: COLORS[b.slug] || '#5B3D9E', frozenCols: 2, rows: [linkHead, ...rows.map((x) => linkRow(x.l, x.r))] });
       const n = (s) => mine.filter((x) => x.l.status === s).length;
       counts.push([b.name, n('approved'), n('pending'), n('rejected'), n('inactive'), mine.filter((x) => x.r.role === 'IB' && x.l.status === 'approved').length,
         new Set(mine.filter((x) => x.l.status === 'approved').map((x) => x.l.user_id)).size,
@@ -207,28 +214,45 @@ export class SheetsExport {
       ['Sàn', 'Đã duyệt', 'Chờ duyệt', 'Từ chối', 'Đã gỡ', 'IB đã duyệt', 'Người dùng đã duyệt', 'Đang giao dịch (30 ngày)', 'Lot 30 ngày', 'Hoàn phí đã ghi (USD)'],
       ...counts,
     ];
+    const brokerHeadAt = summary.length - counts.length - 1;
     return [
-      { title: 'Tổng quan', rows: summary },
-      { title: 'Người dùng', rows: [userHead, ...userRows] },
+      { title: 'Tổng quan', color: '#5B3D9E', list: false, headerRows: [0, brokerHeadAt], labelRows: brokerHeadAt - 1, rows: summary },
+      { title: 'Người dùng', color: '#1A73E8', frozenCols: 2, rows: [userHead, ...userRows] },
       ...brokerTabs,
-      { title: 'Chưa kết nối', rows: [looseHead, ...looseRows] },
-      { title: 'Ai giới thiệu ai', rows: [refHead, ...refRows] },
+      { title: 'Chưa kết nối', color: '#9AA0A6', frozenCols: 2, rows: [looseHead, ...looseRows] },
+      { title: 'Ai giới thiệu ai', color: '#188038', rows: [refHead, ...refRows] },
     ];
   }
 
-  /** Write every tab now. Records the outcome; throws on failure. */
-  async sync(actorId = null) {
+  /**
+   * Bring the spreadsheet up to date. Unchanged data (ignoring the time cell) only stamps the time; changed data rewrites
+   * the tabs and restyles the ones whose size changed. force (the admin button) rewrites and restyles everything.
+   * Records the outcome; throws on failure.
+   */
+  async sync(actorId = null, { force = actorId !== null } = {}) {
     const c = this.conf();
     try {
       if (!c.spreadsheet_id) throw new SheetsError('no spreadsheet link yet', { code: 'not_configured' });
-      const r = await this.sheets().writeTabs(c.spreadsheet_id, this.build());
-      this.app.settings.set(STATE, { last_at: new Date(this.app.now()).toISOString(), last_error: null, rows: r.rows, tabs: r.tabs }, actorId);
-      return r;
+      const tabs = this.build();
+      const s = this.state();
+      const now = this.app.now(), iso = new Date(now).toISOString();
+      const hash = createHash('sha256').update(JSON.stringify(tabs.map((t) => [t.title, t.rows.map((r, i) => (t.title === TIME_CELL[0] && i === 1 ? [r[0]] : r))]))).digest('hex');
+      const shapes = Object.fromEntries(tabs.map((t) => [t.title, `${t.rows.length}x${Math.max(1, ...t.rows.map((r) => r.length))}`]));
+      const fresh = s.last_at && now - Date.parse(s.last_at) < FULL_MS;
+      if (!force && fresh && s.hash === hash && s.look === LOOK && !s.last_error) {
+        await this.sheets().setCell(c.spreadsheet_id, TIME_CELL[0], TIME_CELL[1], vnTime(now));
+        this.app.settings.set(STATE, { ...s, checked_at: iso }, actorId);
+        return { tabs: s.tabs, rows: s.rows, changed: false, styled: 0 };
+      }
+      const restyle = force || s.look !== LOOK || !s.shapes ? null : new Set(tabs.filter((t) => s.shapes[t.title] !== shapes[t.title]).map((t) => t.title));
+      const r = await this.sheets().writeTabs(c.spreadsheet_id, tabs, { restyle });
+      this.app.settings.set(STATE, { last_at: iso, checked_at: iso, last_error: null, rows: r.rows, tabs: r.tabs, hash, shapes, look: LOOK }, actorId);
+      return { ...r, changed: true };
     } catch (e) {
       this.app.settings.set(STATE, { ...this.state(), last_error: String(e.message).replace(/-----BEGIN[\s\S]*?-----END[^-]*-----/g, '<key>').slice(0, 300), last_error_at: new Date(this.app.now()).toISOString() }, actorId);
       throw e;
     }
   }
 
-  due(t, last) { return this.configured && this.conf().enabled !== false && (!last || t - last >= EVERY_MS); }
+  due(t, last) { return this.configured && this.conf().enabled !== false && (!last || t - last >= EVERY_MS - 5_000); }
 }

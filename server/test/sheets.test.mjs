@@ -14,7 +14,7 @@ const KEYFILE = JSON.stringify({ type: 'service_account', project_id: 'p', clien
 const SHEET = '1e0vjDG_A-gupr9sD_6WPvKXBGWaDJPU_G5ar0i3XbzI';
 
 function mockGoogle() {
-  const m = { tabs: new Map([['Trang tính1', [['giữ nguyên']]]]), calls: [], jwtOk: null };
+  const m = { tabs: new Map([['Trang tính1', [['giữ nguyên']]]]), calls: [], requests: [], cells: [], jwtOk: null };
   m.fetch = async (url, init = {}) => {
     const u = new URL(url);
     const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
@@ -32,12 +32,16 @@ function mockGoogle() {
     const props = () => [...m.tabs.keys()].map((title) => ({ properties: { title, sheetId: ++id } }));
     if (!init.method || init.method === 'GET') return json(200, { properties: { title: 'Bảng' }, sheets: props() });
     const body = JSON.parse(init.body);
+    const tabOf = (range) => decodeURIComponent(range).split('!')[0].slice(1, -1).replace(/''/g, "'");
+    if (init.method === 'PUT') { m.cells.push([tabOf(u.pathname.split('/values/')[1]), body.values[0][0]]); return json(200, {}); }
     if (u.pathname.endsWith('/values:batchUpdate')) { for (const d of body.data) m.tabs.set(d.range.split('!')[0].slice(1, -1).replace(/''/g, "'"), d.values); return json(200, {}); }
     if (u.pathname.endsWith(':batchUpdate')) {
+      m.requests.push(...(body.requests || []));
       const replies = (body.requests || []).map((r) => (r.addSheet ? (m.tabs.set(r.addSheet.properties.title, []), { addSheet: { properties: { title: r.addSheet.properties.title, sheetId: 100 + m.tabs.size } } }) : {}));
       return json(200, { replies });
     }
-    if (u.pathname.endsWith('values:batchClear')) { for (const r of body.ranges) m.tabs.set(r.slice(1, -1).replace(/''/g, "'"), []); return json(200, {}); }
+    // leftover rows of a longer earlier version: 'Tab'!A{n}:Z{max}
+    if (u.pathname.endsWith('values:batchClear')) { for (const r of body.ranges) { const from = Number(/!A(\d+):/.exec(r)[1]); m.tabs.set(tabOf(r), (m.tabs.get(tabOf(r)) || []).slice(0, from - 1)); } return json(200, {}); }
     return json(400, { error: { message: 'unexpected' } });
   };
   return m;
@@ -148,6 +152,36 @@ describe('Google Sheets report', () => {
     const st = (await root.get('/api/admin/integrations/sheets')).body.data;
     assert.ok(st.last_at && !st.last_error);
     assert.equal(t.app.sheets.due(t.app.now(), null), true);
+  });
+
+  test('styled like the template: purple header, bands, coloured status chips, filter, tab colours', async () => {
+    const req = m.requests;
+    assert.ok(req.some((r) => r.addBanding?.bandedRange.rowProperties.headerColor.red > 0.3 && r.addBanding.bandedRange.rowProperties.secondBandColor), 'banding');
+    assert.ok(req.some((r) => r.setBasicFilter), 'filter');
+    const chips = req.filter((r) => r.addConditionalFormatRule).map((r) => r.addConditionalFormatRule.rule.booleanRule.condition.values[0].userEnteredValue);
+    for (const c of ['Đã duyệt', 'Chờ duyệt', 'Từ chối', 'Chưa kết nối', 'Đang giao dịch', 'IB', 'Khách']) assert.ok(chips.includes(c), c);
+    assert.ok(req.some((r) => r.updateSheetProperties?.properties.gridProperties?.hideGridlines), 'gridlines hidden');
+    assert.ok(req.some((r) => r.updateSheetProperties?.properties.tabColorStyle), 'tab colour');
+  });
+
+  test('every minute: unchanged data only stamps the time; a change rewrites and restyles only that tab', async () => {
+    const before = m.calls.length, reqs = m.requests.length;
+    await t.app.sheets.sync();
+    const calls = m.calls.slice(before);
+    assert.deepEqual(calls.filter((c) => !c.startsWith('POST /token')), [`PUT /v4/spreadsheets/${SHEET}/values/${encodeURIComponent("'Tổng quan'!B2")}`]);
+    assert.equal(m.cells.at(-1)[0], 'Tổng quan');
+    assert.equal(m.requests.length, reqs, 'no restyle');
+    // a new user signs up: the sheet is rewritten; restyled tabs are the ones whose row count changed
+    await reg('dan@example.com');
+    const r = await t.app.sheets.sync();
+    assert.equal(r.changed, true);
+    assert.ok(m.tabs.get('Người dùng').some((row) => row[2] === 'dan@example.com'));
+    const restyled = m.requests.slice(reqs).filter((x) => x.setBasicFilter).length;
+    assert.ok(restyled >= 2 && restyled < 9, `restyled ${restyled} tabs`);
+    // a shorter sheet leaves no stale rows behind
+    t.app.db.prepare(`DELETE FROM users WHERE email = 'dan@example.com'`).run();
+    await t.app.sheets.sync();
+    assert.ok(!m.tabs.get('Người dùng').some((row) => row[2] === 'dan@example.com'));
   });
 
   test('a sheet not shared with the service account shows a clear error, never the key', async () => {

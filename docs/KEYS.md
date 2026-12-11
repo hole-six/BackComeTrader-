@@ -598,7 +598,7 @@ Sau khi cài: mỗi yêu cầu liên kết XM mới được hỏi XM tự độ
 
 ### 5.4b Google Sheets: báo cáo người dùng, khách / IB theo sàn (từ 11/12/2026)
 
-Web tự ghi vào Google Sheet của chủ (15 phút một lần, có nút "Đồng bộ ngay"): tab Tổng quan, Người dùng (email, SĐT, Zalo, Telegram, trạng thái từng sàn, người giới thiệu, hoàn phí, số dư), mỗi sàn tách Khách / IB (Exness theo mã doitacsan, XM theo kết quả API XM; Vantage chung link nên một tab), Chưa kết nối, Ai giới thiệu ai. Các tab khác trong sheet giữ nguyên.
+Web tự ghi vào Google Sheet của chủ (tự cập nhật mỗi phút, chỉ ghi lại khi dữ liệu đổi; trình bày như bảng mẫu: tiêu đề tím, dòng xen màu, ô trạng thái có màu, nút lọc; nút "Đồng bộ ngay" ghi và trình bày lại toàn bộ): tab Tổng quan, Người dùng (email, SĐT, Zalo, Telegram, trạng thái từng sàn, người giới thiệu, hoàn phí, số dư), mỗi sàn tách Khách / IB (Exness theo mã doitacsan, XM theo kết quả API XM; Vantage chung link nên một tab), Chưa kết nối, Ai giới thiệu ai. Các tab khác trong sheet giữ nguyên.
 
 1. Google Cloud Console → dự án → APIs & Services → Library → bật **Google Sheets API**.
 2. IAM & Admin → Service Accounts → Create → Done → mở tài khoản → Keys → Add key → JSON (tải về file .json).
