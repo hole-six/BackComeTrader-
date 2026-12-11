@@ -19,8 +19,10 @@ if (config.jobs) app.jobs.start();
 if (config.jobs) app.hubdata.start(); // chart hub data files (HUB_DATA=off disables)
 if (config.telegram.mode === 'polling') app.bot.startPolling(); // dev fallback: no public webhook URL needed
 // webhook mode: ask Telegram again when the bot needs more update kinds (e.g. chat_member for the group welcome)
-else if (app.telegram.webhookConfigured && app.bot.meta('webhook_set_at') && app.bot.meta('webhook_updates') !== UPDATES.join(',')) {
-  app.bot.setWebhook().then(() => console.log('[telegram] webhook updated:', UPDATES.join(','))).catch((e) => console.warn('[telegram] webhook update failed:', e.message));
+else if (app.telegram.webhookConfigured && app.bot.meta('webhook_updates') !== UPDATES.join(',')) {
+  // only when Telegram already delivers to this server (a dev copy with the same secret never takes the webhook over)
+  app.bot.webhookInfo().then((w) => (w.matches ? app.bot.setWebhook().then(() => console.log('[telegram] webhook updated:', UPDATES.join(','))) : null))
+    .catch((e) => console.warn('[telegram] webhook update failed:', e.message));
 }
 app.server.listen(config.port, config.host, () => {
   const ok = (b) => (b ? 'configured' : 'NOT CONFIGURED (503)');
