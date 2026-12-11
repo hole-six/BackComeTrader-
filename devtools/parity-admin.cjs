@@ -222,7 +222,7 @@ async function customers(browser) {
   if (want('ADM-20') || want('ADM-21') || want('ADM-22')) {
     const page = cp.page;
     await go(page, '/admin/user-exchanges');
-    check('ADM-20', 'Crypto links list opens on pending (status=pending) with user_exchanges + pagination', (await apiLog(page)).some((l) => /\/api\/admin\/user-exchanges\?page=1&per_page=15&status=pending/.test(l)) && /Showing 1 to/.test(await text(page)));
+    check('ADM-20', 'Crypto links list opens on pending (status=pending) with user_exchanges + pagination', (await apiLog(page)).some((l) => /\/api\/admin\/user-exchanges\?page=1&per_page=15&status=pending/.test(l)) && /Hiển thị 1–/.test(await text(page)));
     await page.locator('[data-act="reject"]').first().click(); await settle(page, 300);
     let d = await dialog(page); await d.locator('[data-ok]').click(); await settle(page, 200);
     const need = /Vui lòng nhập lý do/.test(await d.innerText());
@@ -473,7 +473,7 @@ async function additions(browser) {
     for (const p of ['/admin', '/admin/users', '/admin/requests', '/admin/settings', '/en/admin/consult']) { await go(page, p); const t = await page.locator('body').innerText(); if (/backcom\.io/i.test(t.replace(/go\.backcom\.io/gi, ''))) bad.push(p); }
     check('ADM-96', 'Brand: no "Backcom.io" company text in the admin; BackComTrader logo', !bad.length && (await page.locator('.ad-logo svg.bc-logo').count()) === 1, bad);
   }
-  if (want('ADM-74')) { await go(page, '/admin/transactions'); check('ADM-74', 'Envelope + pagination drive the footer "Showing x to y of z results"', /Showing 1 to 15 of \d+ results/.test(await page.locator('.ad-pg').innerText())); }
+  if (want('ADM-74')) { await go(page, '/admin/transactions'); check('ADM-74', 'Envelope + pagination drive the localized result count', /Hiển thị 1–15 trên \d+ kết quả/.test(await page.locator('.ad-pg').innerText())); }
   await ctx.close();
   if (want('X-responsive')) {
     const m = await newPage(browser, { w: 390, h: 844, theme: 'light' });
