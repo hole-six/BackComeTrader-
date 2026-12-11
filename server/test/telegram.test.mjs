@@ -317,6 +317,7 @@ describe('telegram bot', () => {
     await hook({ chat_member: { chat: group, from: from(5002), date: 1, old_chat_member: { status: 'left', user: from(5002) }, new_chat_member: { status: 'member', user: from(5002, { first_name: 'Lan' }) } } });
     await hook({ chat_member: { chat: group, from: from(5003), date: 1, old_chat_member: { status: 'left', user: from(5003) }, new_chat_member: { status: 'member', user: from(5003, { first_name: 'Minh', username: 'minh_fx' }) } } });
     await hook({ chat_member: { chat: group, from: from(5004), date: 1, old_chat_member: { status: 'member', user: from(5004) }, new_chat_member: { status: 'left', user: from(5004) } } });
+    t.app.bot.setMeta('welcome_photo', JSON.stringify({ v: '1', file_id: 'AgACachedBanner' }));
     const photos = () => tg.calls.filter((c) => c.method === 'sendPhoto' && String(c.params.chat_id) === String(G));
     assert.equal(photos().length, 0, 'batched, not yet sent');
     await t.app.bot.flushJoins();
@@ -325,7 +326,7 @@ describe('telegram bot', () => {
     assert.equal(greet.length, 1);
     const g = greet[0].params;
     assert.equal(g.message_thread_id, 77);
-    assert.ok(g.photo.includes('/assets/img/brand/tg-welcome.png'));
+    assert.equal(g.photo, 'AgACachedBanner', 'the uploaded banner is reused by file_id');
     assert.match(g.caption, /Chào mừng .*Lan.*Minh/s);
     assert.ok(g.caption.includes('Exness: mã <code>bc1000</code>'), g.caption);
     assert.ok(g.caption.length <= 1024 && !g.caption.includes('SpamBot'));

@@ -498,6 +498,25 @@ export class TelegramBot {
     return { caption: caption.slice(0, 1024), keyboard };
   }
 
+  /**
+   * The banner: uploaded once from the website (Telegram cannot always fetch our URL itself), then sent by its file_id.
+   */
+  async sendWelcomePhoto(chatId, extra) {
+    const v = String(WELCOME_IMAGE_V);
+    let cached = null;
+    try { cached = JSON.parse(this.meta('welcome_photo') || 'null'); } catch { /* broken row */ }
+    if (cached?.v === v && cached.file_id) {
+      try { return await this.tg.call('sendPhoto', { chat_id: chatId, photo: cached.file_id, ...extra }); } catch (e) { this.log.warn?.('[telegram] cached welcome photo failed:', e.message); }
+    }
+    const r = await (this.app.fetchImpl || globalThis.fetch)(`${this.origin}/assets/img/brand/tg-welcome.png?v=${v}`, { signal: AbortSignal.timeout(15_000) });
+    if (!r.ok) throw new Error(`banner HTTP ${r.status}`);
+    const data = new Uint8Array(await r.arrayBuffer());
+    const sent = await this.tg.callForm('sendPhoto', { chat_id: chatId, ...extra }, { photo: { data, name: 'backcomtrader-welcome.png', type: 'image/png' } });
+    const fileId = sent?.photo?.at?.(-1)?.file_id;
+    if (fileId) this.setMeta('welcome_photo', JSON.stringify({ v, file_id: fileId }));
+    return sent;
+  }
+
   async flushJoins() {
     if (this.joinTimer) clearTimeout(this.joinTimer);
     this.joinTimer = null;
@@ -514,7 +533,7 @@ export class TelegramBot {
     let sent = null;
     if (held) this.log.warn?.('[telegram] welcome topic not found yet: greeting skipped');
     else try {
-      sent = await this.tg.call('sendPhoto', { chat_id: c.chat_id, photo: `${this.origin}/assets/img/brand/tg-welcome.png?v=${WELCOME_IMAGE_V}`, caption, parse_mode: 'HTML', reply_markup: keyboard, ...where });
+      sent = await this.sendWelcomePhoto(c.chat_id, { caption, parse_mode: 'HTML', reply_markup: keyboard, ...where });
     } catch (e) {
       this.log.warn?.('[telegram] welcome photo failed, sending text:', e.message);
       sent = await this.safeSend(c.chat_id, caption, { reply_markup: keyboard, ...where });

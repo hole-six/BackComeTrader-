@@ -56,6 +56,24 @@ export class Telegram {
     return a && b;
   }
 
+  /** A Bot API call with a file upload (multipart). `files` = { field: { data: Uint8Array, name, type } }. */
+  async callForm(method, params = {}, files = {}, { timeoutMs = 30_000 } = {}) {
+    if (!this.token) throw new TelegramError(method, 0, { description: 'not_configured' });
+    const form = new FormData();
+    for (const [k, v] of Object.entries(params)) if (v !== undefined && v !== null) form.append(k, typeof v === 'object' ? JSON.stringify(v) : String(v));
+    for (const [k, f] of Object.entries(files)) form.append(k, new Blob([f.data], { type: f.type || 'application/octet-stream' }), f.name || k);
+    let r;
+    try {
+      r = await this.fetch(`${this.apiBase}/bot${this.token}/${method}`, { method: 'POST', body: form, signal: AbortSignal.timeout(timeoutMs) });
+    } catch (e) {
+      throw new TelegramError(method, 0, { description: e.name === 'TimeoutError' ? 'timeout' : 'network_error' });
+    }
+    let j = {};
+    try { j = await r.json(); } catch { /* not JSON */ }
+    if (!r.ok || !j.ok) throw new TelegramError(method, r.status, j);
+    return j.result;
+  }
+
   /** One Bot API call. Resolves to `result`; throws TelegramError on {ok:false} or HTTP errors. */
   async call(method, params = {}, { timeoutMs = 10_000 } = {}) {
     if (!this.token) throw new TelegramError(method, 0, { description: 'not_configured' });
