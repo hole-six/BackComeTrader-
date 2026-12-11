@@ -319,7 +319,7 @@ html[data-theme=light] .sv3 .sv3-cta__stage img { filter: drop-shadow(0 24px 30p
 .sv3 .sv3-deck__btns > * { min-height: 52px; }
 .sv3 .sv3-deck__btns [data-copy] strong { font-family: var(--font-mono); color: var(--color-accent); letter-spacing: .04em; }
 .sv3 .sv3-deck__btns--ib { flex-direction: column; flex-wrap: nowrap; }
-.sv3 .sv3-ibrow { display: flex; flex-wrap: wrap; gap: 10px; }
+.sv3 .sv3-ibrow { display: flex; flex-wrap: wrap; gap: 10px; scroll-margin-top: 104px; }
 .sv3 .sv3-ibrow > * { min-height: 52px; }
 .sv3 .sv3-ibrow > a { flex: 1 1 220px; justify-content: center; }
 .sv3 .sv3-ibrow > button { flex: 0 1 auto; }

@@ -1460,16 +1460,23 @@ for (const lang of ['vi', 'en']) {
       kind: 'mi', href: `/${lang}/partner`, title: vi ? 'Trở thành đối tác' : 'Become a partner',
       desc: vi ? 'Tìm hiểu chương trình hợp tác BackComTrader' : 'Explore the BackComTrader partnership programme',
     };
+    const partnerBrokers = {
+      ...forex,
+      heading: vi ? 'Đăng ký đối tác IB theo sàn' : 'IB signup by broker',
+      links: forex.links.map((link) => ({ ...link, href: `/${lang}/partner#ib-signup-${venueOf(link.label)}` })),
+      all: { ...forex.all, href: join.href, label: join.title },
+    };
+    const brokerItem = rebates.items.find((item) => item.sub === 'forex');
     nav.bar.splice(rebateIndex + 1, 0, {
       type: 'mega', label,
-      items: [rebates.items.find((item) => item.sub === 'forex'), training, join],
-      subs: [{ ...forex, heading: vi ? 'Sàn đối tác Forex' : 'Forex broker partners' }],
+      items: [{ ...brokerItem, href: join.href, title: vi ? 'Đăng ký IB theo sàn' : 'IB signup by broker', desc: partnerBrokers.heading }, training, join],
+      subs: [partnerBrokers],
       feature: { k: label, t: training.title, d: training.desc, href: training.href, img: 'bc-hero-library', go: vi ? 'Mở đào tạo' : 'Open training' },
     });
     const drawerIndex = nav.drawer.findIndex((item) => item.label === rebates.label);
     nav.drawer.splice(drawerIndex + 1, 0, {
       type: 'mega', label,
-      items: [training, ...forex.links.map(({ label, href }) => ({ title: label, href })), join],
+      items: [training, ...partnerBrokers.links.map(({ label, href }) => ({ title: label, href })), join],
     });
   }
   const f = FOOTER[lang];

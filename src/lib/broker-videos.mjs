@@ -21,7 +21,7 @@ const GUIDES = {
     client: [
       { id: 'tHps9eGJyqU', vi: 'Mở tài khoản XM mới và xác thực tài khoản', en: 'Open a new XM account and verify it' },
       { id: 'P61A0EHDvlM', vi: 'Mở thêm tài khoản XM khi đã có tài khoản', en: 'Open an additional XM account when you already have one' },
-      { id: '4ogZRPx44l4', vi: 'Nạp và rút tiền tài khoản XM', en: 'Deposit to and withdraw from your XM account' },
+      { id: '4ogZRPx44I4', vi: 'Nạp và rút tiền tài khoản XM', en: 'Deposit to and withdraw from your XM account' },
     ],
     ib: [],
   },
@@ -51,9 +51,11 @@ function group(slug, lang, kind, heading) {
   </div>`;
 }
 
-/** Broker page: customer and IB groups. Partner page (partnersOnly): the IB group only. */
+/** The broker page shows customer guides. The partner page shows IB guides. */
 export function brokerVideos(slug, lang, { partnersOnly = false } = {}) {
   if (!GUIDES[slug]) return '';
+  const kind = partnersOnly ? 'ib' : 'client';
+  if (!GUIDES[slug][kind].length) return '';
   const vi = lang === 'vi';
   const name = PARTNER_GO[slug].name;
   const id = partnersOnly ? `${slug}-ib-videos` : `${slug}-videos`;
@@ -65,7 +67,7 @@ export function brokerVideos(slug, lang, { partnersOnly = false } = {}) {
   return `<section id="${id}" class="exness-videos v3-panel" aria-labelledby="${id}-title">
     <${heading} id="${id}-title">${title}</${heading}>
     <p>${vi ? 'Một số video có thể yêu cầu quyền xem trên YouTube.' : 'Some videos may require viewing permission on YouTube.'}</p>
-    ${partnersOnly ? group(slug, lang, 'ib', sub) : group(slug, lang, 'client', sub) + group(slug, lang, 'ib', sub)}
+    ${group(slug, lang, kind, sub)}
   </section>`;
 }
 

@@ -17,7 +17,7 @@ const C = {
 const FONT = "'Be Vietnam Pro','Segoe UI',Roboto,Helvetica,Arial,sans-serif";
 // BackComTrader contacts (docs/DECISIONS.md "Socials"); the brokers it offers: Exness, XM, Vantage (server/lib/supported.mjs).
 const TELEGRAM = 'https://t.me/SP_BackComTrader';
-const TELEGRAM_COMMUNITY = 'https://t.me/backcomtradervn';
+const TELEGRAM_COMMUNITY = 'https://t.me/backcomtrader_VN';
 const EMAIL = 'backcomtrader.vn@gmail.com';
 const ZALO = 'https://zalo.me/0826016666';
 
@@ -358,7 +358,7 @@ const BUILD = {
         ? `Tài khoản ${exchange} của bạn đã được xác minh và kết nối với BackComTrader. Mời bạn theo dõi kênh Telegram BackComTrader của anh Nam Anh để nhận cập nhật từ cộng đồng.`
         : `Your ${exchange} account has been verified and linked to BackComTrader. Follow Nam Anh’s BackComTrader Telegram channel for community updates.`],
       details: [[vi ? 'Sàn' : 'Broker', exchange], [vi ? 'Tài khoản' : 'Account', d.uid], [vi ? 'Trạng thái' : 'Status', vi ? 'Kết nối thành công' : 'Linked', C.up]],
-      button: { label: vi ? 'Vào kênh Telegram BackComTrader' : 'Open the BackComTrader Telegram channel', url: TELEGRAM_COMMUNITY },
+      button: { label: vi ? 'Vào nhóm Telegram BackComTrader' : 'Join the BackComTrader Telegram group', url: TELEGRAM_COMMUNITY },
       links2: [[vi ? 'Xem tài khoản đã kết nối' : 'View linked accounts', d.url]],
     };
   },

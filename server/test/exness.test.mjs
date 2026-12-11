@@ -363,7 +363,7 @@ describe('Exness sync and verification (app)', () => {
     assert.deepEqual([row.status, row.account_number], ['approved', '77770000']);
     const vipMail = (await t.mails()).filter((m) => m.to === 'carol@example.com' && m.subject.includes('VIP'));
     assert.equal(vipMail.length, 1);
-    assert.match(vipMail[0].text, /https:\/\/t\.me\/backcomtradervn/);
+    assert.match(vipMail[0].text, /https:\/\/t\.me\/backcomtrader_VN/);
     await root.req('PUT', '/api/admin/integrations/exness/settings', { json: { auto_approve: false } });
   });
 

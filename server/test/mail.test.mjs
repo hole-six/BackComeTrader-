@@ -73,12 +73,12 @@ describe('mail templates', () => {
       const m = render('broker-account-approved', { locale, origin: ORIGIN, data: SAMPLE['broker-account-approved'] });
       assert.match(m.subject, /VIP/);
       assert.match(m.html, /\/assets\/img\/mail\/vip-fireworks\.gif/);
-      assert.match(m.html, /href="https:\/\/t\.me\/backcomtradervn"/);
-      assert.match(m.text, /https:\/\/t\.me\/backcomtradervn/);
+      assert.match(m.html, /href="https:\/\/t\.me\/backcomtrader_VN"/);
+      assert.match(m.text, /https:\/\/t\.me\/backcomtrader_VN/);
     }
     const pending = render('uid-link-status', { data: { exchange: 'Exness', status: 'pending' } });
     assert.match(pending.subject, /chờ duyệt/);
-    assert.doesNotMatch(pending.html, /vip-fireworks|backcomtradervn/);
+    assert.doesNotMatch(pending.html, /vip-fireworks|backcomtrader_VN/);
   });
 
   test('user data is escaped and javascript: links are dropped', () => {
