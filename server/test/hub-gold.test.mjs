@@ -310,7 +310,7 @@ describe('gold Telegram button setting', () => {
     try {
       const pub = await t.client().get('/api/public/gold-config');
       assert.equal(pub.status, 200);
-      assert.equal(pub.body.data.telegram_url, 'https://t.me/backcomtrader_VN');
+      assert.equal(pub.body.data.telegram_url, 'https://t.me/backcomtrader_vn');
       await t.client().post('/api/auth/register', { name: 'admin', email: 'admin@example.com', password: 'Secret123' });
       await t.client().get(linkFrom((await t.mails()).at(-1), '/api/auth/verify?token=').replace(ORIGIN, ''));
       const admin = t.client();

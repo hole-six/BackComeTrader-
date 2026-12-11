@@ -271,7 +271,7 @@ describe('rebate platform', () => {
   });
 
   test('rewards: event claim, check-in, redeem cash voucher (points -> wallet)', async () => {
-    const ev = await root.post('/api/admin/events', { title: 'Join Telegram', type: 'social', reward_point: 20000, status: 'active', social_link: 'https://t.me/backcomtrader_VN' });
+    const ev = await root.post('/api/admin/events', { title: 'Join Telegram', type: 'social', reward_point: 20000, status: 'active', social_link: 'https://t.me/backcomtrader_vn' });
     assert.equal(ev.status, 201);
     const it = await root.post('/api/admin/reward-inventory', { name: 'Voucher 5 USDT', type: 'cash', point: 15000, stock: 10, cash_amount: 5, limit_per_user: 1, unit: 'cash', status: 'active' });
     assert.equal(it.status, 201, JSON.stringify(it.body));

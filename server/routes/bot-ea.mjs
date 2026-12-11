@@ -5,7 +5,7 @@
 //   (b) their IB registration under our Exness or XM recruitment link was approved by an admin
 //       (bot_ea_ib_requests, created from the app's Bot EA page).
 // Eligible users get the Telegram group link (where the bot is downloaded). The link is an admin setting ("bot_ea".
-// telegram_url, default https://t.me/backcomtradervn) and is only ever sent by GET /api/user/bot-ea to an eligible user.
+// telegram_url, default https://t.me/backcomtrader_vn) and is only ever sent by GET /api/user/bot-ea to an eligible user.
 //
 //   GET  /api/user/bot-ea                          { eligible, reasons:{broker_approved:[…], ib_approved}, ib_request, telegram_url? }
 //   POST /api/user/bot-ea/ib-request               { broker?, ib_account, note? } -> pending request
@@ -19,7 +19,7 @@ import { requireUser, requireVerified, requireAdmin, body, str, int, idParam, pa
 /** The brokers whose approved accounts make a partner (src/config/brokers.mjs SUPPORTED). */
 export const BOT_EA_BROKERS = Object.freeze(['exness', 'xm', 'vantage']);
 export const BOT_EA_SETTING = 'bot_ea';
-export const DEFAULT_TELEGRAM_URL = 'https://t.me/backcomtradervn';
+export const DEFAULT_TELEGRAM_URL = 'https://t.me/backcomtrader_vn';
 export const IB_LINK = 'https://one.toexness.com/a/doitacsan';
 const IB_BROKER_NAMES = Object.freeze({ exness: 'Exness', xm: 'XM', vantage: 'Vantage' }); // Vantage IB: owner 2026-12-11
 const IB_BROKERS = Object.keys(IB_BROKER_NAMES);

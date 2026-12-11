@@ -68,7 +68,7 @@ describe('Bot EA partner gate', () => {
     assert.equal(r.reasons.broker_approved.length, 1);
     assert.equal(r.reasons.broker_approved[0].broker, 'exness');
     assert.equal(r.reasons.broker_approved[0].account, '7701234');
-    assert.equal(r.telegram_url, 'https://t.me/backcomtradervn');
+    assert.equal(r.telegram_url, 'https://t.me/backcomtrader_vn');
   });
 
   test('IB request: validation, pending, admin + owner alerted, approve -> eligible + notified', async () => {
@@ -106,7 +106,7 @@ describe('Bot EA partner gate', () => {
     assert.equal(r.eligible, true);
     assert.equal(r.reasons.ib_approved, true);
     assert.deepEqual(r.reasons.broker_approved, []);
-    assert.equal(r.telegram_url, 'https://t.me/backcomtradervn');
+    assert.equal(r.telegram_url, 'https://t.me/backcomtrader_vn');
     const notes = (await bob.get('/api/user/notifications')).body.data;
     assert.equal(notes[0].type, 'bot_ea_approved');
     const mail = (await t.mails()).slice(n1).find((m) => m.to === 'bob@example.com');
@@ -142,7 +142,7 @@ describe('Bot EA partner gate', () => {
 
   test('telegram URL setting: admin-editable, validated, served to eligible users only', async () => {
     const s = await admin.get('/api/admin/bot-ea/settings');
-    assert.equal(s.body.data.telegram_url, 'https://t.me/backcomtradervn');
+    assert.equal(s.body.data.telegram_url, 'https://t.me/backcomtrader_vn');
     assert.equal((await admin.req('PUT', '/api/admin/bot-ea/settings', { json: { telegram_url: 'javascript:alert(1)' } })).status, 422);
     assert.equal((await admin.req('PUT', '/api/admin/bot-ea/settings', { json: { telegram_url: 'http://t.me/x' } })).status, 422);
     assert.equal((await alice.req('PUT', '/api/admin/bot-ea/settings', { json: { telegram_url: 'https://t.me/+evil' } })).status, 403);

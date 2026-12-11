@@ -17,7 +17,7 @@ const C = {
 const FONT = "'Be Vietnam Pro','Segoe UI',Roboto,Helvetica,Arial,sans-serif";
 // BackComTrader contacts (docs/DECISIONS.md "Socials"); the brokers it offers: Exness, XM, Vantage (server/lib/supported.mjs).
 const TELEGRAM = 'https://t.me/SP_BackComTrader';
-const TELEGRAM_COMMUNITY = 'https://t.me/backcomtrader_VN';
+const TELEGRAM_COMMUNITY = 'https://t.me/backcomtrader_vn';
 const EMAIL = 'backcomtrader.vn@gmail.com';
 const ZALO = 'https://zalo.me/0826016666';
 

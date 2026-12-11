@@ -223,7 +223,7 @@ describe('supported brokers: API', () => {
     assert.equal(vipMail.length, 1);
     assert.equal(vipMail[0].to, 'alice@example.com');
     assert.match(vipMail[0].text, /77001122/);
-    assert.match(vipMail[0].text, /https:\/\/t\.me\/backcomtrader_VN/);
+    assert.match(vipMail[0].text, /https:\/\/t\.me\/backcomtrader_vn/);
     const repeated = await root.req('PATCH', `/api/admin/user-forex-exchanges/${r.body.data.id}/status`, { json: { status: 'approved' } });
     assert.equal(repeated.status, 409);
     assert.equal((await t.mails()).filter((m) => m.subject.includes('VIP')).length, 1);

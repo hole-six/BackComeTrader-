@@ -9,7 +9,7 @@
 import { esc, crumbs, jsonScript, ROUTES, alts, museImg, kick, faqHtml } from './_shared.mjs';
 import { applySeo, faqPage, ENTITY, ORIGIN } from '../../lib/seo.mjs';
 
-const TG_DEFAULT = 'https://t.me/backcomtrader_VN';
+const TG_DEFAULT = 'https://t.me/backcomtrader_vn';
 const LW_SRC = '/assets/vendor/lightweight-charts/lightweight-charts.standalone.production.js';
 const SOURCES = [
   { name: 'SJC', url: 'https://sjc.com.vn', what: { vi: 'giá công bố, theo Tuổi Trẻ / VnExpress', en: 'published prices, via Tuổi Trẻ / VnExpress' } },

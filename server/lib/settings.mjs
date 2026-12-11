@@ -17,9 +17,9 @@ export const DEFAULTS = {
   'rewards.checkin': { max_streak: 7, points: [1000, 2000, 3000, 4000, 5000, 6000, 10000] },
   'rewards.referral': { reward_per_million: 10, max_volume_millions: 10, min_volume_usd: 1000000 },
   // Bot EA (server/routes/bot-ea.mjs): the Telegram group eligible partners join to download the bot (served to them only)
-  'bot_ea': { telegram_url: 'https://t.me/backcomtradervn' },
+  'bot_ea': { telegram_url: 'https://t.me/backcomtrader_vn' },
   // Gold price hub (/vi/gia-vang): the "Nhóm tư vấn giá vàng" Telegram button, public via GET /api/public/gold-config
-  'gold': { telegram_url: 'https://t.me/backcomtrader_VN' },
+  'gold': { telegram_url: 'https://t.me/backcomtrader_vn' },
   'general': { app_name: 'BackComTrader', default_locale: 'vi', mail_from_name: 'BackComTrader' },
 };
 

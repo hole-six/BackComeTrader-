@@ -176,7 +176,7 @@
   }
 
   // ---------- config ----------
-  var TG_DEFAULT = 'https://t.me/backcomtrader_VN';
+  var TG_DEFAULT = 'https://t.me/backcomtrader_vn';
   /** only https://t.me/<path> links are accepted; anything else → the default group */
   function telegramUrl(u, fallback) {
     var s = String(u == null ? '' : u).trim();
