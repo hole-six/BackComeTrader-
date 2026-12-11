@@ -5,7 +5,7 @@ import { esc, data, meta, PAGES, img, seoPage, stepsFromHtml, linksFromHtml, bro
 import { consultConfig, consultChannels } from '../../layout/chrome.mjs';
 import { howTo, itemList, financialService } from '../../lib/seo.mjs';
 import { PARTNER_CODES, PARTNER_GO } from '../../config/brand.mjs';
-import { exnessVideos, exnessIbBlock } from '../../lib/broker-videos.mjs';
+import { exnessVideos, ibBlock } from '../../lib/broker-videos.mjs';
 
 const KEYS = ['about', 'brand', 'contact', 'partner', 'community', 'signup', 'signupOk', 'referral', 'vip', 'copy', 'mediakit', 'cryptocodes'];
 
@@ -325,7 +325,8 @@ function v3Partner(html, lang) {
   const gk = kids(inner(take(get, '.st-grid-18'))).map((n) => n.outer);
   const s2 = sec(`<div class="sv3-spec"><div class="sv3-spec__intro">${head(2, lab(lang, 'partner', 'get'), take(get, 'h2'))}${addCls(gk[0], 'v3-panel v3-panel--gold sv3-sticky sv3-feature')}</div><div class="sv3-spec__rows sv3-spec__rows--cards">${gk.slice(1).map((c) => addCls(c, 'sv3-spec__row')).join('')}</div></div>`, { attrs: attrsOf(get), band: true, cls: 'sv3-get' });
   const s3 = sec(head(3, lab(lang, 'partner', 'how'), take(how, 'h2')) + addCls(take(how, 'ol'), 'sv3-tl sv3-tl--4'), { attrs: attrsOf(how), cls: 'sv3-how' });
-  const ibExness = sec(exnessIbBlock(lang) + exnessVideos(lang, { partnersOnly: true }), { attrs: ' id="ib-exness"', cls: 'sv3-ibex' });
+  // IB blocks per broker (menu Đối tác > Exness / Vantage / XM opens each)
+  const ibExness = sec(ibBlock('exness', lang) + exnessVideos(lang, { partnersOnly: true }) + ibBlock('vantage', lang) + ibBlock('xm', lang), { cls: 'sv3-ibex' });
   // 04 duel (S11): referral (dim) vs partner programme (gold), VS medallion
   const d = kids(inner(take(vs, '.st-grid-19'))).map((n) => n.outer);
   const s4 = sec(head(4, lab(lang, 'partner', 'vs'), take(vs, 'h2'), leadv(opt(vs, 'p.st-text-25'))) + `<div class="sv3-duel">${addCls(d[0], 'sv3-duel__a')}<span class="sv3-duel__vs" aria-hidden="true">VS</span>${addCls(d[1], 'v3-panel--gold sv3-duel__b')}</div>`, { attrs: attrsOf(vs), band: true, cls: 'sv3-vs' });
