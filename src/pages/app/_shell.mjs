@@ -30,6 +30,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { brandText, PARTNER_GO, PARTNER_CODES, BRAND } from '../../config/brand.mjs';
 import { kindSupported } from '../../config/brokers.mjs';
+import { assetHref } from '../../layout/layout.mjs';
 
 const CRYPTO_ON = kindSupported('crypto');
 const CRYPTO_STR = /\bcrypto|\bokx\b|bybit|binance|bitget|bingx|mexc|kucoin|gate\.io|bitunix|blofin|lbank|exchange uids?\b|uid sàn|\bhfm\b|hotforex|ic markets|ec ?markets|vt ?markets|ultima|tickmill|tmgm/i;
@@ -274,7 +275,7 @@ const V2 = {
     'app:menu_profile': 'Profile', 'app:menu_security': 'Security', 'app:menu_support': 'Support', 'app:menu_wallets': 'Withdrawal wallets',
     'app:menu_legacy_admin': 'This legacy account opens the customer app. To open the admin panel, sign out and sign in with the configured admin email.',
     'app:menu_home': 'Home', 'app:menu_chart': 'Chart', 'app:menu_admin': 'Admin panel',
-    'app:bn_home': 'Home', 'app:bn_rebates': 'Rebates', 'app:bn_connect': 'Connect', 'app:bn_history': 'History', 'app:bn_rewards': 'Rewards',
+    'app:bn_home': 'Home', 'app:bn_overview': 'Overview', 'app:bn_more': 'More', 'app:bn_rebates': 'Rebates', 'app:bn_connect': 'Connect', 'app:nav_connect_broker': 'Link broker account', 'app:bn_history': 'History', 'app:bn_rewards': 'Rewards',
     'app:hero_proof': 'Rebates on Exness · XM · Vantage', 'dashboard/tools:categories.sentiment': 'Sentiment', 'dashboard/support:create.subject_ph': 'e.g. My Exness rebate for last week is missing', 'dashboard/settings:nav.wallets_desc': 'Whitelisted USDT wallets', 'dashboard/transactions:wd.subtitle': 'Send your rebates in USDT to a whitelisted wallet you own', 'dashboard/transactions:v2.search': 'Search ID, broker, account, amount', 'dashboard/exchanges/connect:v2.search': 'Search brokers…', 'app:hero_partners': 'Supported brokers',
     'app:hero_text': 'Receive rebates on eligible trades through your linked broker account.',
     'app:brk_title': 'Your brokers', 'app:brk_sub': 'Exness, XM and Vantage: status, rebates and quick actions', 'app:brk_connected': 'Connected', 'app:brk_pending': 'Pending review',
@@ -325,7 +326,7 @@ const V2 = {
     'app:menu_profile': 'Hồ sơ', 'app:menu_security': 'Bảo mật', 'app:menu_support': 'Hỗ trợ', 'app:menu_wallets': 'Ví rút tiền',
     'app:menu_legacy_admin': 'Đây là tài khoản cũ dùng để vào app khách hàng. Để vào trang quản trị, hãy đăng xuất và đăng nhập bằng email quản trị đã cấu hình.',
     'app:menu_home': 'Trang chủ', 'app:menu_chart': 'Biểu đồ', 'app:menu_admin': 'Trang quản trị',
-    'app:bn_home': 'Trang chủ', 'app:bn_rebates': 'Hoàn phí', 'app:bn_connect': 'Kết nối', 'app:bn_history': 'Lịch sử', 'app:bn_rewards': 'Thưởng',
+    'app:bn_home': 'Trang chủ', 'app:bn_overview': 'Tổng quan', 'app:bn_more': 'Thêm', 'app:bn_rebates': 'Hoàn phí', 'app:bn_connect': 'Kết nối', 'app:nav_connect_broker': 'Kết nối tài khoản sàn', 'app:bn_history': 'Lịch sử', 'app:bn_rewards': 'Thưởng',
     'app:hero_proof': 'Hoàn phí Exness · XM · Vantage', 'dashboard/tools:categories.sentiment': 'Tâm lý thị trường', 'dashboard/support:create.subject_ph': 'Ví dụ: Thiếu hoàn phí Exness tuần trước', 'dashboard/settings:nav.wallets_desc': 'Ví USDT đã whitelist', 'dashboard/transactions:wd.subtitle': 'Chuyển hoàn phí bằng USDT về ví whitelist của chính bạn', 'dashboard/transactions:v2.search': 'Tìm mã, sàn, tài khoản, số tiền', 'dashboard/exchanges/connect:v2.search': 'Tìm sàn…', 'app:hero_partners': 'Sàn được hỗ trợ',
     'app:hero_text': 'Nhận hoàn phí cho giao dịch đủ điều kiện qua tài khoản sàn đã liên kết.',
     'app:brk_title': 'Sàn của bạn', 'app:brk_sub': 'Exness, XM và Vantage: trạng thái, hoàn phí và thao tác nhanh', 'app:brk_connected': 'Đã kết nối', 'app:brk_pending': 'Đang duyệt',
@@ -625,7 +626,7 @@ const chartHref = (q) => (lang) => `/${lang === 'vi' ? 'vi' : 'en'}/tools/chart$
 export const NAV_GROUPS = [
   { key: 'overview', label: 'app:sec_overview', items: [
     { key: 'dashboard', label: 'dashboard/navigation:dashboard', href: '/dashboard', icon: 'home' },
-    { key: 'rebates', label: 'app:nav_backcom', href: '/rebates/forex', icon: 'rebate', gold: true, match: ['/rebates/forex', '/rebates/connect'] },
+    { key: 'rebates', label: 'app:nav_backcom', href: '/rebates/forex', icon: 'rebate', gold: true, match: ['/rebates/forex'] },
     { key: 'partner-training', label: 'app:nav_partner_training', href: '/partner-training', icon: 'book' },
     { key: 'chart', label: 'app:nav_chart', site: chartHref('?tab=chart'), icon: 'candles', gold: true },
     { key: 'signal', label: 'app:nav_signal', site: chartHref('?tab=signal'), icon: 'signal', gold: true },
@@ -646,6 +647,7 @@ export const NAV_GROUPS = [
     { key: 'library', label: 'app:nav_library', site: (lang) => `/${lang === 'vi' ? 'vi' : 'en'}/library`, icon: 'book' },
   ] },
   { key: 'rebates', label: 'app:sec_rebates', items: [
+    { key: 'connect', label: 'app:nav_connect_broker', href: '/rebates/connect?type=forex', icon: 'plus' },
     { key: 'transactions', label: 'dashboard/navigation:transactions', href: '/rebates/transactions', icon: 'arrows' },
     { key: 'withdraw', label: 'dashboard/navigation:withdraw', href: '/rebates/withdraw', icon: 'wallet' },
     { key: 'turbo', label: 'dashboard/navigation:exness_turbo', href: '/exness-turbo', icon: 'bolt', highlight: 'exness', badge: { text: 'dashboard/navigation:badge_new', cls: 'lg-exness-badge' } },
@@ -673,14 +675,13 @@ export const RESOURCES = [
   { key: 'admin', label: 'app:menu_admin', href: (lang) => (lang === 'vi' ? '/admin' : '/en/admin'), icon: 'shield', site: true, adminOnly: true },
 ];
 const SITE_LINKS = Object.fromEntries(RESOURCES.filter((r) => r.site).map((r) => [r.key, r]));
-// Mobile bottom navigation: Home · Rebates · [Connect] · Chart · Settings.
+// The last item opens the existing full app menu, including account linking and settings.
 export const BOTTOM = [
-  { label: 'app:bn_home', href: '/dashboard', icon: 'home' },
+  { label: 'app:bn_home', site: SITE_LINKS.home.href, icon: 'home' },
+  { label: 'app:bn_overview', href: '/dashboard', icon: 'grid4' },
   { label: 'app:bn_rebates', href: '/rebates/forex', icon: 'rebate', match: ['/rebates/forex'] },
-  { label: 'app:bn_connect', href: '/rebates/connect?type=forex', icon: 'plus', fab: true, match: ['/rebates/connect'] },
-  // the chart is the owner's most important tool (2026-12-03): gold tab in place of History (History stays in the drawer)
+  { label: 'app:nav_botea', href: '/bot-ea', icon: 'bot', match: ['/bot-ea'] },
   { label: 'app:nav_chart', site: chartHref('?tab=chart'), icon: 'candles', gold: true },
-  { label: 'dashboard/navigation:settings', href: '/settings', icon: 'settings' },
 ];
 // Active rule: exact match, the item's own match list (detail pages, connect flow), or a prefix for sections with sub-pages.
 const PREFIX_ACTIVE = new Set(['/settings', '/docs', '/tools', '/academy', '/hoc-vien', '/support']);
@@ -805,7 +806,7 @@ function bottomBar(lang, path, t) {
     const on = !b.site && isActive(path, b.href, b.match);
     const ic = icon(b.icon, 'ap-bnav-ic');
     return `<a href="${b.site ? b.site(lang) : appUrl(lang, b.href)}" class="ap-bnav-item${b.fab ? ' is-fab' : ''}${b.gold ? ' is-gold' : ''}${on ? ' is-on' : ''}"${on ? ' aria-current="page"' : ''}${b.site ? ' data-app-out' : ''}><span class="ap-bnav-icw">${ic}${b.badge ? `<span class="ap-bnav-flame" aria-hidden="true">${icon('flame')}</span>` : ''}</span><span class="ap-bnav-l">${esc(t(b.label))}</span></a>`;
-  }).join('')}</nav></div>`;
+  }).join('')}<button type="button" class="ap-bnav-item" data-drawer-open aria-expanded="false" aria-controls="ap-drawer"><span class="ap-bnav-icw">${icon('list', 'ap-bnav-ic')}</span><span class="ap-bnav-l">${esc(t('app:bn_more'))}</span></button></nav></div>`;
 }
 
 function drawer(lang, path, t) {
@@ -836,13 +837,15 @@ function splash(t) {
 // Chrome/Edge 158+ and non-Chromium engines opt in) that has not finished after 900 ms is skipped.
 const HEAD_BOOT = `<script>(function(){var d=document.documentElement,g=function(k){try{return localStorage.getItem(k)}catch(e){return null}},s=function(k,v){try{localStorage.setItem(k,v)}catch(e){}};var t=g('theme')||g('bc-theme');t=t==='light'?'light':'dark';d.setAttribute('data-theme',t);var q=new URLSearchParams(location.search),k=q.get('skin');if(k==='source'||k==='gold')s('bct_skin',k);var sk=g('bct_skin')==='source'?'source':'gold';d.setAttribute('data-skin',sk);d.classList.add('ap-boot');var cv=navigator.userAgent.match(/Chrom(?:e|ium).(\\d+)/);if(!cv||+cv[1]>=158){var vt=document.createElement('style');vt.textContent='@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}';document.head.appendChild(vt)}addEventListener('pagereveal',function(e){var v=e.viewTransition;if(v)setTimeout(function(){try{v.skipTransition()}catch(x){}},900)})})();</script>`;
 
-// Import map: page modules import './shell.js' / '/assets/js/app/api.js' without the ?v= cache key while the page loads
-// them with it. Without this map the browser would run two instances of shell.js (double click handlers, double polling).
+// Map relative imports and explicit script URLs to the same version, so the browser runs one app shell per document.
 function importMap() {
   let files = [];
   try { files = readdirSync(join(ROOT, 'assets', 'js', 'app')).filter((f) => f.endsWith('.js')); } catch (e) {}
   const imports = {};
-  for (const f of files) imports['/assets/js/app/' + f] = '/assets/js/app/' + f + '?v=' + VERSION;
+  for (const f of files) {
+    const path = '/assets/js/app/' + f;
+    imports[path] = assetHref(path);
+  }
   return '<script type="importmap">' + JSON.stringify({ imports }) + '</script>';
 }
 
@@ -856,13 +859,13 @@ function doc(ctx, { lang, path, title, description = '', body, css = [], modules
   const alternates = { en: appUrl('en', path), vi: appUrl('vi', path) };
   const namespaces = Array.from(new Set(['common', 'dashboard/navigation', ...i18n]));
   const boot = { lang, path, prefix: appUrl(lang, ''), alt: alternates, public: !!publicPage, v: VERSION, partners: PARTNERS, support: { email: BRAND.email, telegram: BRAND.handles.telegramSupport } };
-  const mods = ['/assets/js/app/shell.js', ...modules].map((m) => `<script type="module" src="${m}?v=${VERSION}"></script>`).join('\n');
+  const mods = ['/assets/js/app/shell.js', ...modules].map((m) => `<script type="module" src="${assetHref(m)}"></script>`).join('\n');
   const html = ctx.renderPage({
     lang, url, title, description, chrome: 'none', alternates, manifest,
     bodyClass: `ap ${bodyClass}`.trim(),
     // app-v2.css is the v2 polish layer: loaded after the page styles so every screen shares the same surfaces, forms, tables and states.
-    css: ['/assets/css/app/app.css?v=' + VERSION, ...css.map((c) => c + (c.includes('?') ? '' : '?v=' + VERSION)), '/assets/css/app/app-v2.css?v=' + VERSION, '/assets/css/app/app-nav.css?v=' + VERSION],
-    js: publicPage ? [] : ['/assets/js/announce.js?v=' + VERSION], // admin announcement banner (once per page load)
+    css: ['/assets/css/app/app.css', ...css, '/assets/css/app/app-v2.css', '/assets/css/app/app-nav.css'],
+    js: publicPage ? [] : ['/assets/js/announce.js'], // admin announcement banner (once per page load)
     // own og:image (absolute, our domain) so the layout never falls back to a legacy default image URL
     head: `${apiMeta()}\n${importMap()}\n<meta name="robots" content="noindex, nofollow">\n<meta property="og:image" content="${BRAND.origin}/assets/img/brand/og-home-${lang === 'vi' ? 'vi' : 'en'}.jpg">\n${HEAD_BOOT}\n${head}`,
     body: `${body}

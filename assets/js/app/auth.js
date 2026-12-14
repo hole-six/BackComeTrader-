@@ -226,7 +226,7 @@ function show2fa(temp) {
 
 // ------------------------------------------------------------------------------------------------ register (APP-127)
 function initRegister() {
-  initIntro(); showDemoNote();
+  showDemoNote();
   const form = $('[data-register]'), m = msgs(), el = form.elements;
   const ref = q.get('referral_code') || q.get('ref'); if (ref) el.referralCode.value = ref;
   try { const tg = JSON.parse(ls.get('telegram_user') || 'null'); if (tg && tg.username) el.telegram_username.value = tg.username; } catch (e) {}
@@ -236,7 +236,7 @@ function initRegister() {
   const syncCc = () => { const o = cc.selectedOptions[0]; $('[data-cc-dial]').textContent = '+' + o.dataset.dial; $('[data-cc-flag]').textContent = cc.value; };
   cc.addEventListener('change', syncCc); syncCc();
   const nameMsg = (code) => m['name' + code.split('_').map((s) => s[0].toUpperCase() + s.slice(1)).join('')];
-  let step = 1;
+  let step = 1, submitting = false;
   const next = $('[data-next]'), create = $('[data-create]'), prev = $('[data-prev]');
   const step1Ready = () => el.firstName.value.trim().length > 0 && el.lastName.value.trim().length > 0 && rules.ASCII_RE.test(el.email.value.trim()) && rules.EMAIL_RE.test(el.email.value.trim());
   const pwState = () => rules.pwChecklist(el.password.value);
@@ -244,7 +244,7 @@ function initRegister() {
   const sync = () => {
     next.disabled = !step1Ready();
     const c = pwState(); $$('[data-rule]').forEach((li) => li.classList.toggle('is-ok', !!c[li.dataset.rule]));
-    create.disabled = !step2Ready();
+    create.disabled = submitting || !step2Ready();
   };
   form.addEventListener('input', (e) => { if (e.target.name) setErr(e.target.name, ''); if (e.target.id === 'phone') setErr('phone', ''); sync(); });
   form.addEventListener('change', sync);
@@ -271,6 +271,7 @@ function initRegister() {
   prev.addEventListener('click', () => go(1));
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (submitting) return;
     if (step === 1) { if (validate1()) go(2); return; }
     clearErrs();
     const c = pwState(); const p = el.password.value;
@@ -280,8 +281,17 @@ function initRegister() {
     if (!step2Ready()) return;
     const e164 = validate1(); if (!e164) { go(1); return; }
     const body = { first_name: rules.normName(el.firstName.value), last_name: rules.normName(el.lastName.value), email: el.email.value.trim(), phone: e164, telegram_username: el.telegram_username.value.trim().replace(/^@/, '') || undefined, password: p, password_confirmation: el.confirmPassword.value, referral_code: el.referralCode.value.trim() || undefined, locale: lang };
+    submitting = true;
+    form.setAttribute('aria-busy', 'true');
     busy(create, true);
-    const r = await auth.register(body); busy(create, false); showDemoNote(); sync();
+    let r;
+    try { r = await auth.register(body); }
+    catch { alertMsg(m.failed); return; }
+    finally {
+      submitting = false;
+      form.removeAttribute('aria-busy');
+      busy(create, false); showDemoNote(); sync();
+    }
     if (r.ok) {
       toast(m.ok);
       if (r.demo || (r.data && r.data.user && r.data.user.email_verified_at)) location.assign(appHref('/dashboard'));

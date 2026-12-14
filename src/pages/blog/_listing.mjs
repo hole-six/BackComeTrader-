@@ -192,7 +192,7 @@ function topicsSection(blog, extraTopics) {
 
 // hero backdrop: gold wash + dot field + a low-contrast Muse scene with pointer parallax (blog.js, [data-v3-parallax])
 function scene(main = 'bc-hero-library', a = 'bc-ic-blog', b = 'bc-ic-academy') {
-  const responsive = main === 'bc-hero-library' ? ` srcset="/assets/img/icons3d/bc-hero-library-1024.webp 1024w, ${M3(main, 512)} 1536w" sizes="(max-width: 1023.98px) 92vw, min(640px, 46vw)"` : '';
+  const responsive = main === 'bc-hero-library' ? ` srcset="/assets/img/icons3d/bc-hero-library-768.webp 768w, /assets/img/icons3d/bc-hero-library-1024.webp 1024w, ${M3(main, 512)} 1536w" sizes="(max-width: 639px) 250px, (max-width: 1023.98px) 92vw, min(640px, 46vw)"` : '';
   return `<div aria-hidden="true" class="bcb-scene" data-v3-parallax><span class="bcb-scene-glow"></span><span class="bcb-scene-dots"></span>
 <img src="${M3(main, 512)}"${responsive} alt="" width="1536" height="1024" fetchpriority="high" decoding="async" class="bcb-scene-main" data-v3-depth="0.6">
 <img src="${M3(a)}" alt="" width="256" height="256" decoding="async" class="bcb-scene-a" data-v3-depth="1.2">

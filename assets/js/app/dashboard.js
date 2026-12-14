@@ -404,7 +404,9 @@ function maybeTelegramPrompt(u) {
 }
 function openTgPrompt() {
   setTimeout(() => {
-    const { scrim, close } = openModal($('[data-tg-dialog]'));
+    const template = $('[data-tg-dialog]');
+    if (!template || $('[data-drawer-scrim]:not([hidden]), .ap-modal-scrim')) return;
+    const { scrim, close } = openModal(template);
     $('[data-tg-close]', scrim).addEventListener('click', close);
     $('[data-tg-later]', scrim).addEventListener('click', () => { ls.set('tg_link_prompt_snooze_until', String(Date.now() + 259200000)); close(); });
   }, 1200);
@@ -440,14 +442,15 @@ ready.then(async (u) => {
   if (!u.telegram_id) api.get('/api/user/profile').then((r) => { const p = r.ok && r.data ? r.data.user || r.data : null; verifyBanner(p ? { ...u, email_verified_at: p.email_verified_at === undefined ? u.email_verified_at : p.email_verified_at, email: p.email || u.email } : u); });
   maybeTelegramPrompt(u);
   loadChart('6m');
-  // Promise.all(summary, stats) → balance + KPIs + recent activity; allSettled(forex[, crypto]) → broker cards + next steps.
-  // The crypto list (GET /user/user-exchanges) is only read while a crypto venue is supported (src/config/brokers.mjs).
-  const [sumR, statR] = await Promise.all([api.get('/api/user/transactions/summary'), api.get('/api/user/dashboard/stats')]);
+  // The overview and connected accounts use independent reads. Start them together after authentication.
+  const [sumR, statR, [fR, cR]] = await Promise.all([
+    api.get('/api/user/transactions/summary'), api.get('/api/user/dashboard/stats'),
+    Promise.allSettled([api.get('/api/user/user-forex-exchanges'), cryptoOn() ? api.get('/api/user/user-exchanges') : Promise.resolve(null)]),
+  ]);
   if (!sumR.ok || !statR.ok) toast(t('dashboard:toast.loading_error'), { type: 'error' });
   const summary = sumR.ok && sumR.data ? sumR.data.summary : null;
   const txs = sumR.ok && sumR.data && sumR.data.transactions ? sumR.data.transactions.data || [] : [];
   const stats = statR.ok ? statR.data : null;
-  const [fR, cR] = await Promise.allSettled([api.get('/api/user/user-forex-exchanges'), cryptoOn() ? api.get('/api/user/user-exchanges') : Promise.resolve(null)]);
   const forex = fR.status === 'fulfilled' && fR.value.ok && Array.isArray(fR.value.data) ? fR.value.data : [];
   const crypto = cR.status === 'fulfilled' && cR.value && cR.value.ok && cR.value.data ? (cR.value.data.data || cR.value.data || []) : [];
   const k = kpis(summary, stats, forex, crypto);

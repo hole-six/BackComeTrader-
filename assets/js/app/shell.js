@@ -171,19 +171,23 @@ syncGroups();
 requestAnimationFrame(() => requestAnimationFrame(() => H.classList.add('ap-grp-ready'))); // animate user toggles only
 
 // ----------------------------------------------------------------------------------------------- drawer + mobile top bar (APP-56)
-let lastFocus = null;
+let lastFocus = null, drawerHideTimer = 0, drawerOpenFrame = 0;
 function openDrawer() {
   const d = $('#ap-drawer'); if (!d) return; lastFocus = D.activeElement;
+  clearTimeout(drawerHideTimer);
+  cancelAnimationFrame(drawerOpenFrame);
   d.hidden = false; $('[data-drawer-scrim]').hidden = false;
-  requestAnimationFrame(() => { H.classList.add('ap-drawer-open'); });
+  drawerOpenFrame = requestAnimationFrame(() => { H.classList.add('ap-drawer-open'); });
   $$('[data-drawer-open]').forEach((b) => b.setAttribute('aria-expanded', 'true'));
   const x = $('[data-drawer-close]', d); if (x) x.focus();
 }
 function closeDrawer() {
   const d = $('#ap-drawer'); if (!d || d.hidden) return;
+  cancelAnimationFrame(drawerOpenFrame);
+  clearTimeout(drawerHideTimer);
   H.classList.remove('ap-drawer-open');
   $$('[data-drawer-open]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
-  setTimeout(() => { d.hidden = true; $('[data-drawer-scrim]').hidden = true; }, 260);
+  drawerHideTimer = setTimeout(() => { d.hidden = true; $('[data-drawer-scrim]').hidden = true; }, 260);
   if (lastFocus && lastFocus.focus) lastFocus.focus();
 }
 D.addEventListener('click', (e) => {
@@ -293,11 +297,13 @@ export const badgeText = (n) => (n > 0 ? (n > 9 ? '9+' : String(n)) : null);
 
 function initTicker() {
   const root = $('[data-ticker]'); if (!root) return;
+  // The price ticker lives in the desktop header. Avoid REST and WebSocket work while that header is hidden.
+  const desktop = W.matchMedia('(min-width: 1024px)');
   const mask = $('.ap-tick-mask', root), pill = $('[data-live]', root);
   const L24 = root.dataset.lChange || '24h change';
   let quotes = {}, flash = {}, pending = {}, flashTimer = 0, track = null, firstList = null;
   const sockets = {}, attempts = {}, retry = {};
-  let alive = true, pollTimer = 0;
+  let running = false, pollTimer = 0, quoteTimer = 0;
   const live = () => Object.values(sockets).some((s) => s && s.readyState === 1);
   const setLive = () => {
     const on = live(); pill.classList.toggle('is-on', on);
@@ -343,6 +349,7 @@ function initTicker() {
   // REST snapshot: our API first, then the public keyless Binance REST, then the demo snapshot.
   async function snapshot() {
     const r = await api.get('/api/market/ticker');
+    if (!running) return;
     if (r.ok && !r.demo && r.data && Array.isArray(r.data.quotes) && r.data.quotes.length) { apply(Object.fromEntries(r.data.quotes.map((q) => [q.key, q]))); return; }
     const got = {};
     try {
@@ -350,36 +357,57 @@ function initTicker() {
       const res = await fetch('https://data-api.binance.vision/api/v3/ticker/24hr?symbols=' + encodeURIComponent(JSON.stringify(spot)));
       if (res.ok) for (const x of await res.json()) { const q = wsQuote({ data: { s: x.symbol, c: x.lastPrice, P: x.priceChangePercent } }); if (q) got[q.key] = q; }
     } catch (e) {}
+    if (!running) return;
     try {
       const res = await fetch('https://fapi.binance.com/fapi/v1/ticker/24hr');
       if (res.ok) for (const x of await res.json()) { if (!BY_SYMBOL[x.symbol] || BY_SYMBOL[x.symbol].source !== 'fut') continue; const q = wsQuote({ data: { s: x.symbol, c: x.lastPrice, P: x.priceChangePercent } }); if (q) got[q.key] = q; }
     } catch (e) {}
+    if (!running) return;
     if (Object.keys(got).length) { apply(got); return; }
     if (r.ok && r.data && Array.isArray(r.data.quotes)) apply(Object.fromEntries(r.data.quotes.map((q) => [q.key, q])));
   }
   const streamUrl = (src) => (src === 'spot' ? 'wss://stream.binance.com:9443/stream?streams=' : 'wss://fstream.binance.com/market/stream?streams=')
     + INSTRUMENTS.filter((m) => m.source === src).map((m) => m.binance.toLowerCase() + '@ticker').join('/');
   function connect(src) {
-    if (!alive || D.visibilityState !== 'visible' || !('WebSocket' in W)) return;
+    if (!running || sockets[src] || !('WebSocket' in W)) return;
     let ws; try { ws = new WebSocket(streamUrl(src)); } catch (e) { return; }
     sockets[src] = ws;
     ws.onopen = () => { attempts[src] = 0; setLive(); };
     ws.onmessage = (ev) => { try { const q = wsQuote(JSON.parse(ev.data)); if (q) pending[q.key] = q; } catch (e) {} };
     ws.onclose = () => {
-      if (sockets[src] === ws) delete sockets[src];
+      if (sockets[src] !== ws) return;
+      delete sockets[src];
       setLive();
-      if (!alive || D.visibilityState !== 'visible') return;
+      if (!running) return;
       const n = attempts[src] = (attempts[src] || 0) + 1;
       retry[src] = setTimeout(() => connect(src), backoff(n));
     };
     ws.onerror = () => ws.close();
   }
   function closeAll() { for (const s of ['spot', 'fut']) { clearTimeout(retry[s]); const ws = sockets[s]; delete sockets[s]; if (ws) ws.close(); } setLive(); }
-  setInterval(() => { if (Object.keys(pending).length) { const p = pending; pending = {}; apply(p); } }, 1000);
-  const poll = () => { clearTimeout(pollTimer); pollTimer = setTimeout(async () => { if (!live() && D.visibilityState === 'visible') await snapshot(); poll(); }, 30000); };
-  D.addEventListener('visibilitychange', () => { if (D.visibilityState === 'visible') { snapshot(); connect('spot'); connect('fut'); } else closeAll(); });
-  snapshot(); connect('spot'); connect('fut'); poll();
-  W.addEventListener('pagehide', () => { alive = false; closeAll(); });
+  const poll = () => {
+    clearTimeout(pollTimer);
+    if (!running) return;
+    pollTimer = setTimeout(async () => { if (!live()) await snapshot(); poll(); }, 30000);
+  };
+  const stop = () => {
+    running = false; pending = {};
+    clearTimeout(pollTimer); clearTimeout(flashTimer); clearInterval(quoteTimer);
+    closeAll();
+  };
+  const sync = () => {
+    const visible = desktop.matches && D.visibilityState === 'visible';
+    if (visible === running) return;
+    if (!visible) { stop(); return; }
+    running = true;
+    quoteTimer = setInterval(() => { if (Object.keys(pending).length) { const p = pending; pending = {}; apply(p); } }, 1000);
+    snapshot(); connect('spot'); connect('fut'); poll();
+  };
+  desktop.addEventListener('change', sync);
+  D.addEventListener('visibilitychange', sync);
+  W.addEventListener('pagehide', stop);
+  W.addEventListener('pageshow', sync);
+  sync();
 }
 
 // ----------------------------------------------------------------------------------------------- notifications (APP-64/65)

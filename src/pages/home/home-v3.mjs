@@ -570,7 +570,7 @@ function hero(ctx, d, lang, list) {
   return `<section id="bc-hero" data-loop class="h3-hero">
     <div class="h3-scene" aria-hidden="true" data-v3-parallax>
       <span class="h3-floor"></span><span class="h3-halo"></span>
-      <img src="${M('bc-hero-home', 512)}" alt="" width="1536" height="1024" fetchpriority="high" decoding="async" class="h3-scene__main" data-v3-depth="0.6">
+      <img src="${M('bc-hero-home', 512)}" srcset="/assets/img/icons3d/bc-hero-home-768.webp 768w, ${M('bc-hero-home', 512)} 1536w" sizes="(max-width: 639px) 250px, 720px" alt="" width="1536" height="1024" fetchpriority="high" decoding="async" class="h3-scene__main" data-v3-depth="0.6">
       <img src="${M('bc-ic-coins', 512)}" alt="" width="512" height="512" decoding="async" class="h3-scene__a" data-v3-depth="1.2">
       <img src="${M('bc-ic-rebate', 512)}" alt="" width="512" height="512" decoding="async" class="h3-scene__b" data-v3-depth="1.6">
     </div>

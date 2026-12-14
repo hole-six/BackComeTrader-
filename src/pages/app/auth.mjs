@@ -33,7 +33,7 @@ function hero(t) {
   const logos = PARTNERS.map((f) => `<img src="/assets/img/home/brokers/wide/${f}" alt="" height="22" loading="lazy" decoding="async">`).join('');
   return `<aside class="au-hero" aria-hidden="false"><div class="au-hero-fx" aria-hidden="true"><i></i><i></i></div>
 <p class="au-proof"><img src="/assets/img/icons3d/bc-ic-coins-256.webp" alt="" width="28" height="28"><b>${esc(t('app:hero_proof'))}</b></p>
-<picture class="au-hero-img"><img src="/assets/img/icons3d/bc-hero-app.webp" alt="" width="300" height="300" decoding="async"></picture>
+<picture class="au-hero-img"><img src="/assets/img/icons3d/bc-hero-app.webp" alt="" width="300" height="300" loading="lazy" decoding="async"></picture>
 <h2 class="au-hl"><span>${esc(t('app:hero_title_1'))}</span><span class="is-accent">${esc(t('app:hero_title_2'))}</span></h2>
 <p class="au-hero-p">${esc(t('app:hero_text'))}</p>
 <p class="au-partners-t">${esc(t('app:hero_partners'))}</p>
@@ -42,7 +42,7 @@ function hero(t) {
 
 function intro(lang, t, kind) {
   const isLogin = kind === 'login';
-  return `<section class="au-intro" data-intro><picture class="au-intro-img"><img src="/assets/img/icons3d/bc-hero-app.webp" alt="" width="260" height="260" decoding="async"></picture>
+  return `<section class="au-intro" data-intro><picture class="au-intro-img"><img src="/assets/img/icons3d/bc-hero-app-256.webp" alt="" width="260" height="260" loading="lazy" decoding="async"></picture>
 <h2 class="au-hl is-intro"><span>${esc(t('app:hero_title_1'))}</span><span class="is-accent">${esc(t('app:hero_title_2'))}</span></h2>
 <p class="au-hero-p">${esc(t('app:hero_text'))}</p>
 <button type="button" class="ap-btn au-intro-btn" data-intro-go>${esc(isLogin ? t('auth/login:form.submit') : t('auth/register:title'))}</button>
@@ -110,8 +110,8 @@ function registerPage(lang) {
   <p class="au-alt is-sm"><a href="${appUrl(lang, '/forgot-password')}" class="is-muted">${R('form.forgot_password')}</a></p>
   <span data-msgs data-first-required="${R('errors.first_name_required')}" data-last-required="${R('errors.last_name_required')}" data-email-required="${R('errors.email_required')}" data-email-invalid="${R('errors.email_invalid')}" data-phone-required="${R('errors.phone_required')}" data-phone-invalid="${R('errors.phone_invalid')}" data-pw-min="${R('errors.password_min')}" data-pw-upper="${R('errors.password_uppercase')}" data-pw-lower="${R('errors.password_lowercase')}" data-pw-number="${R('errors.password_number')}" data-confirm-required="${R('errors.confirm_password_required')}" data-mismatch="${R('errors.passwords_not_match')}" data-terms="${R('errors.terms_required_message')}" data-failed="${R('errors.registration_failed_generic')}" data-ok="${R('errors.registration_success_verify')}" ${['email', 'link', 'symbols', 'digits', 'no_letter', 'reserved', 'too_long'].map((k) => `data-name-${k.replace('_', '-')}="${esc(t('name:' + k))}"`).join(' ')} hidden></span>
 </form>`;
-  return `${bg}${top(lang, t, true)}<main id="main" class="au-wrap"><div class="au-card is-split" data-auth="register">
-<section class="au-side">${intro(lang, t, 'register')}<div class="au-panel" data-panel>${brand(lang)}<h1 class="au-title">${R('title')}</h1><p class="au-sub">${R('subtitle')}</p>${alertBox}${demoNote(t)}
+  return `${bg}${top(lang, t)}<main id="main" class="au-wrap"><div class="au-card is-split" data-auth="register">
+<section class="au-side"><div class="au-panel" data-panel>${brand(lang)}<h1 class="au-title">${R('title')}</h1><p class="au-sub">${R('subtitle')}</p>${alertBox}${demoNote(t)}
 ${googleLink(lang, t('auth/register:google.continue'))}<div class="au-or is-text"><span>${R('google.or')}</span></div>${form}</div></section>
 ${hero(t)}</div></main>`;
 }

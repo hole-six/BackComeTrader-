@@ -375,11 +375,12 @@ html[data-theme=light] .ap-logo-l { display: block; } html[data-theme=light] .ap
 @media (max-width: 400px) { .ap-mtop-r { gap: .25rem; } .ap-mtop-in { padding-left: .75rem; padding-right: .75rem; } }
 
 /* ------------------------------------------------------------------ mobile bottom navigation (docked) */
-.ap-bnav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 50; padding: 0 .5rem env(safe-area-inset-bottom, 0px); background: linear-gradient(180deg, rgb(14 14 16 / .9), rgb(10 10 11 / .98)); backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%); border-top: 1px solid rgb(255 255 255 / .07); box-shadow: 0 -18px 40px -24px rgb(0 0 0 / .7); }
+.ap-bnav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 50; padding: 0 .25rem env(safe-area-inset-bottom, 0px); background: #101012; border-top: 1px solid rgb(255 255 255 / .09); box-shadow: 0 -12px 25px -14px rgb(0 0 0 / .55); }
 @media (min-width: 1024px) { .ap-bnav { display: none; } }
-.ap-bnav-in { margin: 0 auto; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 30rem; align-items: end; height: 4rem; }
+.ap-bnav-in { margin: 0 auto; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: 35rem; align-items: end; height: 4rem; }
+.ap-bnav-in > button { border: 0; background: none; padding: 0; cursor: pointer; }
 .ap-bnav-item { position: relative; display: flex; min-width: 0; height: 100%; flex-direction: column; align-items: center; justify-content: center; gap: .1875rem; color: var(--ap-g400); -webkit-tap-highlight-color: transparent; }
-.ap-bnav-icw { position: relative; display: flex; width: 3rem; height: 1.875rem; align-items: center; justify-content: center; border-radius: 9999px; transition: background .2s; }
+.ap-bnav-icw { position: relative; display: flex; width: min(3rem, 100%); height: 1.875rem; align-items: center; justify-content: center; border-radius: 9999px; transition: background .2s; }
 .ap-bnav-ic { position: relative; width: 21px !important; height: 21px !important; color: var(--ap-g400); transition: color .2s; }
 .ap-bnav-item.is-on .ap-bnav-icw { background: rgb(var(--ap-p-rgb) / .14); }
 .ap-bnav-item.is-on .ap-bnav-ic { color: var(--ap-p); }
@@ -392,11 +393,11 @@ html[data-theme=light] .ap-logo-l { display: block; } html[data-theme=light] .ap
 .ap-bnav-item.is-fab .ap-bnav-l { color: var(--ap-pt); }
 
 /* ------------------------------------------------------------------ drawer */
-.ap-drawer-scrim { position: fixed; inset: 0; z-index: 90; background: rgb(0 0 0 / .72); backdrop-filter: blur(2px); opacity: 0; transition: opacity .25s; }
-.ap-drawer { position: fixed; inset: 0 0 0 auto; z-index: 91; width: 88%; max-width: 360px; overflow: hidden; border-left: 1px solid var(--ap-line); background: linear-gradient(180deg, #0F0F11, var(--ap-drawer)); color: var(--ap-text); transform: translateX(100%); transition: transform .28s cubic-bezier(.32, .72, 0, 1); box-shadow: -30px 0 60px -20px rgb(0 0 0 / .8); }
+.ap-drawer-scrim { position: fixed; inset: 0; z-index: 90; background: rgb(0 0 0 / .72); opacity: 0; transition: opacity .25s; }
+.ap-drawer { position: fixed; inset: auto 0 0; z-index: 91; width: 100%; max-width: 38rem; height: min(84dvh, 48rem); margin-inline: auto; overflow: hidden; border: 1px solid var(--ap-line); border-bottom: 0; border-radius: 22px 22px 0 0; background: linear-gradient(180deg, #0F0F11, var(--ap-drawer)); color: var(--ap-text); transform: translateY(100%); transition: transform .24s cubic-bezier(.32, .72, 0, 1); box-shadow: 0 -16px 40px -16px rgb(0 0 0 / .72); }
 .ap-drawer-open .ap-drawer { transform: none; } .ap-drawer-open .ap-drawer-scrim { opacity: 1; }
 @media (min-width: 1024px) { .ap-drawer, .ap-drawer-scrim { display: none !important; } }
-.ap-drawer-in { display: flex; height: 100%; flex-direction: column; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.ap-drawer-in { display: flex; height: 100%; flex-direction: column; padding-bottom: env(safe-area-inset-bottom, 0px); }
 .ap-drawer-top { display: flex; align-items: center; justify-content: space-between; padding: 1rem 1rem .75rem; }
 .ap-drawer-logo { height: 19px; width: auto; }
 .ap-drawer-x { display: flex; width: 2.5rem; height: 2.5rem; align-items: center; justify-content: center; border-radius: 12px; border: 1px solid var(--ap-line); background: var(--ap-w5); color: var(--ap-g300); }

@@ -32,16 +32,22 @@ const ASSET_ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const assetVer = new Map();
 // CI rewrites shipped JS/CSS after the build (scripts/brand/scrub-dist.mjs, deploy/guards/*.pl): their source is part of
 // every version, so a changed rewrite rule also gives every asset a new URL
-const POST_BUILD = ['scripts/brand/scrub-dist.mjs', 'deploy/guards/socials.pl', 'deploy/guards/applinks.pl'].map((p) => { try { return readFileSync(ASSET_ROOT + p); } catch { return ''; } });
+const POST_BUILD = ['scripts/brand/scrub-dist.mjs', 'scripts/brand/no-forex.mjs', 'deploy/guards/socials.pl', 'deploy/guards/applinks.pl'].map((p) => { try { return readFileSync(ASSET_ROOT + p); } catch { return ''; } });
+export function assetHref(path) {
+  if (!/^\/assets\/[\w./-]+\.(?:css|js|mjs)$/.test(path)) return path;
+  let v = assetVer.get(path);
+  if (v === undefined) {
+    try {
+      const h = createHash('sha1').update(readFileSync(ASSET_ROOT + path.slice(1)));
+      for (const rule of POST_BUILD) h.update(rule);
+      v = h.digest('hex').slice(0, 8);
+    } catch { v = ''; }
+    assetVer.set(path, v);
+  }
+  return v ? `${path}?h=${v}` : path;
+}
 function versioned(html) {
-  return html.replace(/((?:src|href)=")(\/assets\/[\w./-]+\.(?:css|js|mjs))(")/g, (m, a, p, z) => {
-    let v = assetVer.get(p);
-    if (v === undefined) {
-      try { const h = createHash('sha1').update(readFileSync(ASSET_ROOT + p.slice(1))); for (const x of POST_BUILD) h.update(x); v = h.digest('hex').slice(0, 8); } catch { v = ''; }
-      assetVer.set(p, v);
-    }
-    return v ? a + p + '?h=' + v + z : m;
-  });
+  return html.replace(/((?:src|href)=")(\/assets\/[\w./-]+\.(?:css|js|mjs))(")/g, (_m, a, p, z) => a + assetHref(p) + z);
 }
 
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -94,8 +100,8 @@ ${PIXEL ? `<meta name="bc-meta-pixel" content="${PIXEL}">
 ${chrome === 'none' ? '' : CONSENT_DEFAULTS}
 ${supportedScript()}
 <link rel="preload" href="/assets/fonts/be-vietnam-pro-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/be-vietnam-pro-600-latin.woff2" as="font" type="font/woff2" crossorigin>
-${lang === 'vi' ? '<link rel="preload" href="/assets/fonts/be-vietnam-pro-400-vietnamese.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="/assets/fonts/be-vietnam-pro-600-vietnamese.woff2" as="font" type="font/woff2" crossorigin>\n' : ''}<link rel="stylesheet" href="/assets/css/fonts.css">
+<link rel="preload" href="/assets/fonts/be-vietnam-pro-600-latin.woff2" as="font" type="font/woff2" crossorigin media="(min-width: 64rem)">
+${lang === 'vi' ? '<link rel="preload" href="/assets/fonts/be-vietnam-pro-400-vietnamese.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="/assets/fonts/be-vietnam-pro-600-vietnamese.woff2" as="font" type="font/woff2" crossorigin media="(min-width: 64rem)">\n' : ''}<link rel="stylesheet" href="/assets/css/fonts.css">
 <link rel="stylesheet" href="/assets/css/tokens.css">
 <link rel="stylesheet" href="/assets/css/base.css">
 <link rel="stylesheet" href="/assets/css/components.css">

@@ -10,6 +10,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { logoSvg } from '../../layout/logo.mjs';
+import { assetHref } from '../../layout/layout.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const { navFor, ROUTES, navLabel, isSitePath } = await import(pathToFileURL(join(ROOT, 'assets/js/admin/routes.js')).href);
@@ -119,9 +120,9 @@ function page(lang, route) {
 <link rel="icon" href="/assets/img/brand/favicon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="vi" href="${alt('vi')}"><link rel="alternate" hreflang="en" href="${alt('en')}">
 <link rel="preload" href="/assets/fonts/be-vietnam-pro-400-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/fonts.css?v=${V}">
-<link rel="stylesheet" href="/assets/css/tokens.css?v=${V}">
-<link rel="stylesheet" href="/assets/css/admin/admin.css?v=${V}">
+<link rel="stylesheet" href="${assetHref('/assets/css/fonts.css')}">
+<link rel="stylesheet" href="${assetHref('/assets/css/tokens.css')}">
+<link rel="stylesheet" href="${assetHref('/assets/css/admin/admin.css')}">
 <link rel="modulepreload" href="/assets/js/admin/app.js?v=${V}">
 ${HEAD_BOOT}
 ${supportedScript()}

@@ -173,7 +173,9 @@ function drawerNav(n, lang, url, v3 = false, alternates = {}) {
     const v = V3[lang] || V3.vi; const other = lang === 'vi' ? 'en' : 'vi';
     const langLink = !Object.keys(alternates).length || alternates[other] ? `<a class="bc-sheet-lang" hreflang="${other}" lang="${other}" data-bc-lang-link="${other}" href="${esc(langHref(other, alternates))}">${flag(other)}${other.toUpperCase()}</a>` : '';
     const quick = brokerTicker(lang).map((b) => `<a href="${esc(b.href)}" data-bl="${b.slug}"><img src="${esc(b.logo)}" alt="" width="36" height="36" loading="lazy" decoding="async" data-bl-f="logo"><b data-bl-f="name">${t(b.name)}</b><span data-bl-f="per">${b.est ? '≈' : ''}${money(b.amount)}/lot</span></a>`).join('');
-    return `<details data-bcnav data-bc-drawer class="bc-burger"><summary aria-label="${esc(n.menuLabel)}" class="bc-burger-btn">${BURGER}</summary><div class="bc-glass-menu bc-glass-menu--drawer bc-drawer"><span class="bc-sheet-grip" aria-hidden="true"></span><div class="bc-drawer-in">${featRow(lang)}${quick ? `<div class="bc-sheet-quick">${quick}</div>` : ''}<nav aria-label="${esc(n.menuLabel)}"><ul class="bc-dr-list">${li}</ul></nav></div><div class="bc-sheet-foot"><a class="bc-sheet-cta" href="${esc(v.ctaHref)}">${t(v.cta)} ${ARROW}</a>${acctSlot(`<a class="bc-sheet-login" href="${esc(n.login.href)}">${t(n.login.label)}</a>`, 'list', 'bc-acct-list')}${langLink}${themeBtn(lang, ' bc-drawer-theme')}</div></div></details>`;
+    const more = lang === 'vi' ? 'Thêm' : 'More';
+    const close = lang === 'vi' ? 'Đóng menu' : 'Close menu';
+    return `<details data-bcnav data-bc-drawer class="bc-burger"><summary class="bc-bottom-item">${BURGER}<span>${more}</span></summary><div class="bc-glass-menu bc-glass-menu--drawer bc-drawer"><span class="bc-sheet-grip" aria-hidden="true"></span><div class="bc-sheet-head"><strong>${t(n.menuLabel)}</strong><button type="button" data-bc-drawer-close aria-label="${close}">${fic('m6 6 12 12M18 6 6 18')}</button></div><div class="bc-drawer-in">${featRow(lang)}${quick ? `<div class="bc-sheet-quick">${quick}</div>` : ''}<nav aria-label="${esc(n.menuLabel)}"><ul class="bc-dr-list">${li}</ul></nav></div><div class="bc-sheet-foot"><a class="bc-sheet-cta" href="${esc(v.ctaHref)}">${t(v.cta)} ${ARROW}</a>${acctSlot(`<a class="bc-sheet-login" href="${esc(n.login.href)}">${t(n.login.label)}</a>`, 'list', 'bc-acct-list')}${langLink}${themeBtn(lang, ' bc-drawer-theme')}</div></div></details>`;
   }
   return `<details data-bcnav data-bc-drawer class="bc-burger"><summary aria-label="${esc(n.menuLabel)}" class="bc-burger-btn">${BURGER}</summary><div class="bc-glass-menu bc-glass-menu--drawer bc-drawer"><div class="bc-drawer-in">${featRow(lang)}<nav aria-label="${esc(n.menuLabel)}"><ul class="bc-dr-list">${li}</ul></nav>${acctSlot(`<a class="bc-sheet-login" href="${esc(n.login.href)}">${t(ACCT_SHORT[lang] || ACCT_SHORT.vi)}</a>`, 'list', 'bc-acct-list bc-dr-acct')}</div>${themeBtn(lang, ' bc-drawer-theme')}</div></details>`;
 }
@@ -227,6 +229,21 @@ function megaFeat(f) {
   return `<a class="bc-mega-feat" href="${esc(f.href)}"${ext ? ' target="_blank" rel="noopener noreferrer"' : ''}><img src="/assets/img/icons3d/${f.img}.webp" alt="" width="480" height="320" loading="lazy" decoding="async"><span class="bc-mega-feat-k">${t(f.k)}</span><span class="bc-mega-feat-t">${t(f.t)}</span><span class="bc-mega-feat-d">${t(f.d)}</span><span class="bc-mega-feat-go">${t(f.go)} ${ARROW}</span></a>`;
 }
 
+function bottomNav(lang, url, alternates) {
+  const vi = lang === 'vi';
+  const items = [
+    [ `/${lang}`, vi ? 'Trang chủ' : 'Home', 'm3 10 9-7 9 7v10h-6v-6H9v6H3z' ],
+    [ `/${lang}/broker`, vi ? 'Hoàn phí' : 'Rebates', 'M5 6h14v13H5zM8 6V4h8v2m-5 6h5m-5 3h3' ],
+    [ `/${lang}/tools/chart`, vi ? 'Biểu đồ' : 'Chart', 'M5 4v16m7-16v16m7-16v16M3 8h4v7H3zm7 2h4v7h-4zm7-3h4v7h-4z' ],
+    [ `/${lang}/lamboea`, 'Bot EA', 'M12 7V4m-6 5h12v10H6zm3 4v1m6-1v1M3 12v4m18-4v4' ],
+  ];
+  const links = items.map(([href, label, path], index) => {
+    const active = (url.replace(/\/$/, '') === href) || (index > 0 && url.startsWith(href + '/'));
+    return `<a class="bc-bottom-item" href="${href}"${active ? ' aria-current="page"' : ''}>${fic(path)}<span>${label}</span></a>`;
+  }).join('');
+  return `<nav class="bc-bottom-nav" aria-label="${vi ? 'Điều hướng nhanh' : 'Quick navigation'}"><div class="bc-bottom-in">${links}${drawerNav(NAV[lang] || NAV.vi, lang, url, true, alternates)}</div></nav>`;
+}
+
 export function header({ lang = 'vi', url = '', alternates = {}, chrome = 'full' } = {}) {
   const n = NAV[lang] || NAV.vi; const s = STR[lang] || STR.vi;
   // BackComTrader lockup (concept A + wordmark), inline so the wordmark follows currentColor and the light theme gets the gold tile
@@ -246,7 +263,8 @@ ${disclaimer(lang)}`;
   return `${skip}
 <div class="bc-hd3-util" data-md-skip><div class="bc-hd3-util-in"><p class="bc-hd3-tick"><span class="bc-hd3-live" aria-hidden="true"></span>${t(v3.tick)}</p><ul class="bc-hd3-tick-list">${tick}</ul>${promoBar(lang)}</div></div>
 ${disclaimer(lang)}
-<header class="bc-header bc-hd3" data-chrome="full"><div class="bc-hd3-main">${logo.replace('class="bc-logo-link"', 'class="bc-logo-link bc-hd3-glass"')}<div class="bc-hd3-pill bc-hd3-glass">${desktopNav(n, lang, url, true)}</div><div class="bc-hd-actions bc-hd3-actions bc-hd3-glass"><span class="bc-hd-theme">${themeBtn(lang)}</span>${langSwitcher(lang, alternates, url)}${login}<a class="bc-hd3-cta" href="${esc(v3.ctaHref)}"><span class="bc-hd3-cta-t">${t(v3.cta)}</span>${ARROW}</a>${drawerNav(n, lang, url, true, alternates)}</div></div></header>`;
+<header class="bc-header bc-hd3" data-chrome="full"><div class="bc-hd3-main">${logo.replace('class="bc-logo-link"', 'class="bc-logo-link bc-hd3-glass"')}<div class="bc-hd3-pill bc-hd3-glass">${desktopNav(n, lang, url, true)}</div><div class="bc-hd-actions bc-hd3-actions bc-hd3-glass"><span class="bc-hd-theme">${themeBtn(lang)}</span>${langSwitcher(lang, alternates, url)}${login}<a class="bc-hd3-cta" href="${esc(v3.ctaHref)}"><span class="bc-hd3-cta-t">${t(v3.cta)}</span>${ARROW}</a></div></div></header>
+${bottomNav(lang, url, alternates)}`;
 }
 
 // ---------- footer ----------

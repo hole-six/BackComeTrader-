@@ -131,6 +131,13 @@
   });
   // close the drawer after choosing a same-page anchor
   d.addEventListener('click', function (e) {
+    var close = e.target.closest && e.target.closest('[data-bc-drawer-close]');
+    if (close) {
+      var drawer = close.closest('details[data-bc-drawer]');
+      drawer.open = false;
+      drawer.querySelector('summary').focus();
+      return;
+    }
     var a = e.target.closest && e.target.closest('details[data-bc-drawer] a[href^="#"]');
     if (a) a.closest('details[data-bc-drawer]').open = false;
   });

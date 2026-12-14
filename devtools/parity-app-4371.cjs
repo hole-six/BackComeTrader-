@@ -316,10 +316,10 @@ const dashReady = (page) => page.waitForFunction(() => document.documentElement.
     const m = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, vw: innerWidth, top: getComputedStyle(document.querySelector('.ap-mtop')).display, aside: getComputedStyle(document.querySelector('.ap-aside')).display, bottom: [...document.querySelectorAll('.ap-bnav-item')].map((a) => [a.textContent.trim(), a.getAttribute('href'), a.classList.contains('is-on')]), qaCols: getComputedStyle(document.querySelector('.dqa')).gridTemplateColumns.split(' ').length, kpiCols: getComputedStyle(document.querySelector('.dk')).gridTemplateColumns.split(' ').length, chartH: Math.round(document.querySelector('.dc-plot').getBoundingClientRect().height), bell: document.querySelector('.ap-mtop a.ap-msq').getAttribute('href') }));
     check('APP-136', '390 px: no horizontal scroll; quick actions 3 cols; KPIs 2 cols; chart 220 px', m.sw <= m.vw && m.qaCols === 3 && m.kpiCols === 2 && m.chartH === 220, m);
     // docs/DECISIONS.md "Supported brokers" (owner 2026-12-02): only Exness, XM and Vantage; crypto exchanges are hidden. App UI v2 (owner 2026-12-02, task "app UI v2"): new shell / bento dashboard; same behaviour, new composition.
-    check('APP-56.bars', 'mobile chrome: top bar, no sidebar, docked bottom nav Home/Rebates/Connect/Chart (gold)/Rewards (Home active), bell -> notifications', m.top !== 'none' && m.aside === 'none' && deq(m.bottom.map((b) => b[1]), ['/app/dashboard', '/app/rebates/forex', '/app/rebates/connect?type=forex', '/en/tools/chart?tab=chart', '/app/rewards/tasks']) && m.bottom[0][2] && m.bell === '/app/notifications', m.bottom);
-    await page.click('[data-drawer-open]'); await page.waitForTimeout(400);
-    const dr = await page.evaluate(() => { const d = document.getElementById('ap-drawer'); return { open: !d.hidden && getComputedStyle(d).transform === 'none', name: d.querySelector('.ap-dprof-name').textContent, prof: d.querySelector('.ap-dprof').getAttribute('href'), items: d.querySelectorAll('.ap-dlist .ap-ditem').length, lang: [...d.querySelectorAll('.ap-dlang button')].map((b) => b.textContent.trim()), out: d.querySelector('.ap-dout').getAttribute('href'), theme: !!d.querySelector('[data-theme-toggle]') }; });
-    check('APP-56.drawer', 'drawer: profile card -> settings, full nav + resources, EN/VI segmented, theme, Sign Out', dr.open && dr.name === 'Demo Trader' && dr.prof === '/app/settings' && dr.items === 25 /* +3: Bot EA group children (owner 2026-12-03) */ && deq(dr.lang, ['EN', 'VI']) && dr.out === '/app/logout' && dr.theme, dr);
+    check('APP-56.bars', 'mobile bottom navigation links public Home, Overview, Rebates, Bot EA, Chart and More', m.top !== 'none' && m.aside === 'none' && deq(m.bottom.map((b) => b[1]), ['/en', '/app/dashboard', '/app/rebates/forex', '/app/bot-ea', '/en/tools/chart?tab=chart', null]) && m.bottom[1][2] && m.bell === '/app/notifications', m.bottom);
+    await page.click('.ap-bnav [data-drawer-open]'); await page.waitForTimeout(400);
+    const dr = await page.evaluate(() => { const d = document.getElementById('ap-drawer'); return { open: !d.hidden && getComputedStyle(d).transform === 'none', name: d.querySelector('.ap-dprof-name').textContent, prof: d.querySelector('.ap-dprof').getAttribute('href'), connect: !!d.querySelector('a[href="/app/rebates/connect?type=forex"]'), lang: [...d.querySelectorAll('.ap-dlang button')].map((b) => b.textContent.trim()), out: d.querySelector('.ap-dout').getAttribute('href'), theme: !!d.querySelector('[data-theme-toggle]') }; });
+    check('APP-56.drawer', 'More opens the full menu with broker linking, profile, languages, theme and sign-out', dr.open && dr.name === 'Demo Trader' && dr.prof === '/app/settings' && dr.connect && deq(dr.lang, ['EN', 'VI']) && dr.out === '/app/logout' && dr.theme, dr);
     await page.keyboard.press('Escape'); await page.waitForTimeout(350);
     const closed = await page.evaluate(() => document.getElementById('ap-drawer').hidden);
     check('APP-56.close', 'drawer closes (Escape)', closed);
@@ -337,9 +337,8 @@ const dashReady = (page) => page.waitForFunction(() => document.documentElement.
     await li.click('[data-intro-go]'); await li.waitForTimeout(200);
     const after = await li.evaluate(() => ({ intro: getComputedStyle(document.querySelector('[data-intro]')).display, panel: getComputedStyle(document.querySelector('[data-panel]')).display, back: !document.querySelector('[data-intro-back]').hidden }));
     check('APP-126.intro', 'mobile login intro step, then the form (with Back)', intro.intro === 'flex' && intro.panel === 'none' && after.intro === 'none' && after.panel !== 'none' && after.back, { intro, after });
-    const rg = await open(ctxA, '/app/register?skipIntro=true'); await rg.waitForTimeout(300);
-    const skip = await rg.evaluate(() => getComputedStyle(document.querySelector('[data-panel]')).display);
-    check('APP-127.skipIntro', 'register ?skipIntro=true skips the mobile intro', skip !== 'none', skip);
+    const rg = await open(ctxA, '/app/register'); await rg.waitForTimeout(300);
+    check('APP-127.formFirst', 'mobile registration shows the form on arrival', await rg.locator('[data-register]').isVisible() && await rg.locator('[data-intro]').count() === 0);
     await ctxA.close();
   }
 
