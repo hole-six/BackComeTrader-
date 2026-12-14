@@ -231,15 +231,17 @@ function megaFeat(f) {
 
 function bottomNav(lang, url, alternates) {
   const vi = lang === 'vi';
+  // Home is the middle slot, a raised round button; the other tabs are two on each side (burger is last).
   const items = [
-    [ `/${lang}`, vi ? 'Trang chủ' : 'Home', 'm3 10 9-7 9 7v10h-6v-6H9v6H3z' ],
     [ `/${lang}/broker`, vi ? 'Hoàn phí' : 'Rebates', 'M5 6h14v13H5zM8 6V4h8v2m-5 6h5m-5 3h3' ],
     [ `/${lang}/tools/chart`, vi ? 'Biểu đồ' : 'Chart', 'M5 4v16m7-16v16m7-16v16M3 8h4v7H3zm7 2h4v7h-4zm7-3h4v7h-4z' ],
+    [ `/${lang}`, vi ? 'Trang chủ' : 'Home', 'm3 10 9-7 9 7v10h-6v-6H9v6H3z', true ],
     [ `/${lang}/lamboea`, 'Bot EA', 'M12 7V4m-6 5h12v10H6zm3 4v1m6-1v1M3 12v4m18-4v4' ],
   ];
-  const links = items.map(([href, label, path], index) => {
-    const active = (url.replace(/\/$/, '') === href) || (index > 0 && url.startsWith(href + '/'));
-    return `<a class="bc-bottom-item" href="${href}"${active ? ' aria-current="page"' : ''}>${fic(path)}<span>${label}</span></a>`;
+  const links = items.map(([href, label, path, home]) => {
+    const here = url.replace(/\/$/, '');
+    const active = home ? here === href : (here === href || url.startsWith(href + '/'));
+    return `<a class="bc-bottom-item${home ? ' bc-bottom-home' : ''}" href="${href}"${active ? ' aria-current="page"' : ''}>${fic(path, 'bc-bn-ic')}<span>${label}</span></a>`;
   }).join('');
   return `<nav class="bc-bottom-nav" aria-label="${vi ? 'Điều hướng nhanh' : 'Quick navigation'}"><div class="bc-bottom-in">${links}${drawerNav(NAV[lang] || NAV.vi, lang, url, true, alternates)}</div></nav>`;
 }
