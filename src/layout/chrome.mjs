@@ -14,7 +14,7 @@ import { NAV, FOOTER, FEATURED } from './nav-data.mjs';
 import { logoSvg } from './logo.mjs';
 import { SUPPORTED } from '../config/brokers.mjs';
 import { isSupported } from '../config/brokers.mjs';
-import { brandText, CONTACT } from '../config/brand.mjs';
+import { brandText, CONTACT, BRAND } from '../config/brand.mjs';
 import { geoHubIndex } from '../config/geo-hub.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
@@ -211,7 +211,7 @@ const V3 = {
       { k: 'Mới', t: 'Biểu đồ BackComTrader', d: 'Nến, chỉ báo, công cụ vẽ cùng các tab Signal, News, Training và Quant.', href: '/vi/tools/chart', img: 'bc-hero-chart', go: 'Mở biểu đồ' },
       { k: 'Cộng đồng', t: 'Telegram BackComTrader', d: 'Hỏi đáp, cập nhật mức hoàn và sự kiện sàn mỗi ngày.', href: 'https://t.me/backcomtrader_vn', img: 'bc-spot-users', go: 'Tham gia' },
     ],
-    soc: { Facebook: 'BackComTrader', YouTube: '@backcomtradervn', Telegram: CONTACT.telegram.slice(8) } },
+    soc: { Facebook: 'BackComTrader', YouTube: '@backcomtradervn', Telegram: BRAND.handles.telegramClub.slice(8), TikTok: '@backcomtrader.vn', X: '@backcomtradervn' } },
   en: { tick: 'Gold rebate', cta: 'Get Rebates', ctaHref: '/en/rebate-signup', line: ['Every lot', 'pays you back'], contact: 'Contact', contactHref: '/en/contact-us', ib: 'Official IB partner of Exness · XM · Vantage', ibK: 'Official IB partner',
     feat: [
       { k: 'Rebate Terminal', t: 'How much do you get back?', d: 'Drag your lots once and see the Exness, XM and Vantage rebates side by side.', href: '/en#bc-calc', img: 'bc-hero-home', go: 'Calculate' },
@@ -219,7 +219,7 @@ const V3 = {
       { k: 'New', t: 'BackComTrader chart', d: 'Candles, indicators and drawing tools plus Signal, News, Training and Quant tabs.', href: '/en/tools/chart', img: 'bc-hero-chart', go: 'Open the chart' },
       { k: 'Community', t: 'BackComTrader on Telegram', d: 'Q&A, rebate updates and broker events every day.', href: 'https://t.me/backcomtrader_vn', img: 'bc-spot-users', go: 'Join' },
     ],
-    soc: { Facebook: 'BackComTrader', YouTube: '@backcomtradervn', Telegram: CONTACT.telegram.slice(8) } },
+    soc: { Facebook: 'BackComTrader', YouTube: '@backcomtradervn', Telegram: BRAND.handles.telegramClub.slice(8), TikTok: '@backcomtrader.vn', X: '@backcomtradervn' } },
 };
 const money = (v) => (v == null ? '' : `${v}`);
 function megaFeat(f) {
@@ -270,7 +270,7 @@ export function footer({ lang = 'vi', url = '' } = {}) {
   const info = infoLinks.map((i) => `<li><a class="bc-ft-info" href="${esc(i.href)}"${relAttr(i)}><span class="bc-ft-info-ic" aria-hidden="true">${i.icon || ''}</span><span>${i.sr ? `<span class="sr-only">${t(i.sr)}</span>` : ''}${t(i.text)}</span></a></li>`).join('');
   const socials = f.socials.map((so) => `<li><a class="bc-ft-social" href="${esc(so.href)}" aria-label="${esc(so.label)}"${relAttr(so)}><img src="${esc(so.img)}" alt="" width="16" height="16" loading="lazy"><span class="sr-only">${t(so.label)}</span></a></li>`).join('');
   const v3 = V3[lang] || V3.vi;
-  const SOC = ['Facebook', 'YouTube', 'Telegram'];
+  const SOC = ['Facebook', 'YouTube', 'Telegram', 'TikTok', 'X'];
   const socTiles = SOC.map((k) => f.socials.find((so) => so.label.toLowerCase() === k.toLowerCase())).filter(Boolean)
     .map((so) => `<li><a class="v3-panel bc-ft3-soc" href="${esc(so.href)}"${relAttr({ ...so, target: '_blank' })}><span class="bc-ft3-soc-ic"><img src="${esc(so.img)}" alt="" width="26" height="26" loading="lazy"></span><span><b>${t(so.label)}</b><span>${t(v3.soc[so.label] || '')}</span></span>${ARROW}</a></li>`).join('');
   const others = f.socials.filter((so) => !SOC.some((k) => k.toLowerCase() === so.label.toLowerCase()));

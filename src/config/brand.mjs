@@ -49,7 +49,8 @@ export const BRAND = Object.freeze({
 export const SOCIALS = Object.freeze([
   Object.freeze({ key: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/backcomtrader.vn', img: '/assets/img/brand/support/facebook.svg' }),
   Object.freeze({ key: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@backcomtradervn', img: '/assets/img/brand/support/youtube.svg' }),
-  Object.freeze({ key: 'telegram', label: 'Telegram', href: BRAND.handles.telegramSupport, img: '/assets/img/brand/support/telegram.svg' }),
+  Object.freeze({ key: 'telegram', label: 'Telegram', href: BRAND.handles.telegramClub, // the community group; the personal support nick stays in the contact bar (owner 2026-12-11)
+   img: '/assets/img/brand/support/telegram.svg' }),
   Object.freeze({ key: 'tiktok', label: 'TikTok', href: 'https://www.tiktok.com/@backcomtrader.vn', img: '/assets/img/brand/support/tiktok.svg' }),
   Object.freeze({ key: 'x', label: 'X', href: 'https://x.com/backcomtradervn', img: '/assets/img/brand/support/x.svg' }),
 ]);

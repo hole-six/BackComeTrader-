@@ -328,8 +328,8 @@ describe('telegram bot', () => {
     assert.equal(g.message_thread_id, 77);
     assert.equal(g.photo, 'AgACachedBanner', 'the uploaded banner is reused by file_id');
     assert.match(g.caption, /Chào mừng .*Lan.*Minh/s);
-    assert.ok(g.caption.includes('Exness: mã <code>bc1000</code>'), g.caption);
-    assert.ok(g.caption.length <= 1024 && !g.caption.includes('SpamBot'));
+    assert.ok(g.caption.length < 250 && !g.caption.includes('\n') && !g.caption.toLowerCase().includes('backcomtrader.vn'), g.caption);
+    assert.ok(g.caption.endsWith('đến với cộng đồng <b>BackComTrader</b>') && !g.caption.includes('SpamBot'));
     const buttons = g.reply_markup.inline_keyboard.flat();
     assert.ok(buttons.some((b) => b.url === 'https://one.toexness.com/a/bc1000'), JSON.stringify(buttons));
     assert.deepEqual(buttons.map((b) => b.text), ['📈 Mở Tài Khoản Exness', '📈 Mở Tài Khoản XM', '📈 Mở Tài Khoản Vantage', '👤 Contact Admin', '🖥️ VPS giá rẻ, khoẻ', '💎 Đăng Ký Đối Tác Cao Cấp Exness']);

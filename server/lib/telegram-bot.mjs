@@ -472,8 +472,8 @@ export class TelegramBot {
   }
 
   /**
-   * Welcome card: banner photo (assets/img/brand/tg-welcome.png, devtools/tg-welcome) + caption (<= 1024 chars) + buttons.
-   * Partner codes and signup links come from the exchanges table, so they follow Admin > Brokers.
+   * Welcome card: banner photo (assets/img/brand/tg-welcome.png, devtools/tg-welcome) + a one-line caption + buttons.
+   * Signup links come from the exchanges table, so they follow Admin > Brokers.
    */
   welcomeContent(names) {
     const rows = this.db.prepare(`SELECT slug, name, ref_code, auto_link, ib_url FROM exchanges WHERE slug IN ('exness', 'xm', 'vantage') AND status = 'active'`).all()
@@ -481,14 +481,8 @@ export class TelegramBot {
     const order = ['exness', 'xm', 'vantage'];
     rows.sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug));
     const web = `${this.origin}/vi`;
-    const codes = rows.filter((r) => r.ref_code).map((r) => `   • ${esc(r.name)}: mã <code>${esc(r.ref_code)}</code>`).join('\n');
-    const caption = `👋 <b>Chào mừng ${names}!</b>\nRất vui có bạn trong cộng đồng <b>BackComTrader</b> 🎉\n\n`
-      + '<b>Bắt đầu trong 3 bước</b>\n'
-      + '1️⃣ Đọc chủ đề <b>Nội Quy &amp; Cảnh Báo</b>\n'
-      + `2️⃣ Mở tài khoản qua link đối tác để được hoàn phí:${codes ? '\n' + codes : ''}\n`
-      + '3️⃣ Liên kết tài khoản trên web: hoàn phí tự động và mở <b>Bot EA miễn phí</b>\n\n'
-      + '💬 Có câu hỏi cứ nhắn ngay tại đây, đội ngũ sẽ trả lời.\n'
-      + '⚠️ Admin không bao giờ nhắn riêng xin mật khẩu, mã OTP hay yêu cầu chuyển tiền.';
+    // short on purpose (owner 2026-12-13): one line, no domain name (a ".vn" turns into a long link preview)
+    const caption = `👋 Chào mừng <b>${names}</b> đến với cộng đồng <b>BackComTrader</b>`;
     // the owner's quick buttons (2026-12-11), one per row; links from the website's data (Admin > Brokers)
     const https = (u) => (/^https:\/\//.test(u || '') ? u : null);
     const exness = rows.find((r) => r.slug === 'exness');

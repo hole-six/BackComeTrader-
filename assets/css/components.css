@@ -1083,7 +1083,8 @@ html[data-theme=light] .bc-ft3 { background: linear-gradient(180deg, color-mix(i
 .bc-ft3-ctas { position: relative; display: flex; flex-wrap: wrap; gap: 12px; }
 @media (min-width: 1024px) { .bc-ft3-ctas { justify-content: flex-end; } }
 .bc-ft3-social { margin-top: 20px; display: grid; gap: 12px; }
-@media (min-width: 640px) { .bc-ft3-social { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* five tiles: three on the first row, two wider ones below (owner 2026-12-11: Facebook, YouTube, Telegram group, TikTok, X) */
+@media (min-width: 640px) { .bc-ft3-social { grid-template-columns: repeat(6, minmax(0, 1fr)); } .bc-ft3-social > li { grid-column: span 2; } .bc-ft3-social > li:nth-child(n+4) { grid-column: span 3; } }
 .bc-ft3-soc { display: flex; align-items: center; gap: 14px; border-radius: var(--v3-r-lg); padding: 16px 18px; transition: border-color .18s, transform .2s var(--v3-ease); }
 .bc-ft3-soc:hover { border-color: var(--color-accent-edge); }
 @media (prefers-reduced-motion: no-preference) { .bc-ft3-soc:hover { transform: translateY(-3px); } }

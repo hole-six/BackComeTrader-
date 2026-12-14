@@ -25,6 +25,23 @@ const GUIDES = {
     ],
     ib: [],
   },
+  // owner's list 2026-12-13: the first two cover customers (Backcom) and IB partners alike
+  vantage: {
+    client: [
+      { id: 'lrePtq8dmB0', vi: 'Mở tài khoản Vantage mới (cho khách Backcom và đối tác IB)', en: 'Open a new Vantage account (for Backcom customers and IB partners)' },
+      { id: 'ZP9GRbduGj8', vi: 'Chuyển đối tác Vantage (cả khách và IB)', en: 'Switch your Vantage partner (customers and IBs)' },
+      { id: 'PziUbWnD8ww', vi: 'Nạp tiền Vantage từ ngân hàng', en: 'Deposit to Vantage from a bank' },
+      { id: 'u0StdOHTv98', vi: 'Rút tiền Vantage về ngân hàng', en: 'Withdraw from Vantage to a bank' },
+      { id: 'FEwQ9xln4Tg', vi: 'Nạp tiền Vantage bằng USDT', en: 'Deposit to Vantage with USDT' },
+      { id: 'J1w_HStp4ik', vi: 'Rút tiền Vantage bằng USDT', en: 'Withdraw from Vantage with USDT' },
+      { id: 'VbZnadw0nRE', vi: 'Cách đổi mật khẩu tài khoản Vantage', en: 'How to change your Vantage password' },
+      { id: 'D8NozES1ZS0', vi: 'Nâng cao bảo mật 2FA cho tài khoản Vantage', en: 'Strengthen your Vantage account with 2FA' },
+    ],
+    ib: [
+      { id: 'lrePtq8dmB0', vi: 'Mở tài khoản đối tác IB Vantage', en: 'Open a Vantage IB partner account' },
+      { id: 'ZP9GRbduGj8', vi: 'Chuyển đối tác IB Vantage', en: 'Switch Vantage IB partner' },
+    ],
+  },
 };
 export const BROKERS_WITH_GUIDES = Object.keys(GUIDES);
 
@@ -102,7 +119,7 @@ const IB_COPY = {
       title: 'Hợp Tác Cùng BackComTrader – Phát Triển Hệ Thống Khách Hàng Bền Vững',
       chips: ['Cơ chế Tốt', '✓ Miễn phí tham gia', '⇅ Hỗ trợ 1-1'],
       body: (code) => `Khi đăng ký làm đối tác IB Vantage thông qua BackComTrader (mã đối tác <strong>${code}</strong>), Quý đối tác được cấp đường link giới thiệu riêng, chủ động quản lý danh sách khách hàng và nhận hoa hồng IB do Vantage chi trả theo chính sách hiện hành của sàn. Quý đối tác được cung cấp miễn phí bộ công cụ hỗ trợ khách hàng gồm bot EA, indicator, tín hiệu và biểu đồ.`,
-      more: (training) => `Chương trình không yêu cầu vốn ban đầu hay kinh nghiệm làm IB; đội ngũ BackComTrader hỗ trợ trực tiếp 1-1 ngay từ khi bắt đầu, kèm <a href="${training}">lộ trình đào tạo IB chuyên biệt</a> và hệ thống video hướng dẫn chi tiết từng bước.`,
+      more: (training, videos) => `Chương trình không yêu cầu vốn ban đầu hay kinh nghiệm làm IB; đội ngũ BackComTrader hỗ trợ trực tiếp 1-1 ngay từ khi bắt đầu, kèm <a href="${training}">lộ trình đào tạo IB chuyên biệt</a> và hệ thống <a href="${videos}">video hướng dẫn chi tiết từng bước</a>.`,
       about: 'Vantage (Vantage Markets) là broker CFD đa tài sản thành lập năm 2009, hỗ trợ MT4, MT5 và TradingView với hơn 1.000 sản phẩm. Tài khoản RAW ECN có spread từ 0,0 pip và mức phí giao dịch minh bạch, đáp ứng tốt nhu cầu của trader chuyên nghiệp, scalper và người giao dịch bằng bot EA.',
       cta: 'Đăng ký IB Vantage',
     },
@@ -111,7 +128,7 @@ const IB_COPY = {
       title: 'Partner With BackComTrader – Grow a Lasting Client Network',
       chips: ['Strong terms', '✓ Free to join', '⇅ 1-to-1 support'],
       body: (code) => `Join as a Vantage IB through BackComTrader (partner code <strong>${code}</strong>) and you get your own referral link, manage your client list and earn the IB commission Vantage pays under its current policy. You also get a free client toolkit: EA bots, indicators, signals and charts.`,
-      more: (training) => `No starting capital or IB experience is needed; the BackComTrader team supports you 1-to-1 from the start, with a dedicated <a href="${training}">IB training path</a> and step-by-step video guides.`,
+      more: (training, videos) => `No starting capital or IB experience is needed; the BackComTrader team supports you 1-to-1 from the start, with a dedicated <a href="${training}">IB training path</a> and <a href="${videos}">step-by-step video guides</a>.`,
       about: 'Vantage (Vantage Markets) is a multi-asset CFD broker founded in 2009, supporting MT4, MT5 and TradingView with over 1,000 products. Its RAW ECN account has spreads from 0.0 pips and transparent trading fees, a good fit for professional traders, scalpers and EA traders.',
       cta: 'Join as a Vantage IB',
     },
