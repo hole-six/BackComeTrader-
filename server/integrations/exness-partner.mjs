@@ -132,6 +132,7 @@ export function createExnessClient({ env = {}, fetchImpl = globalThis.fetch, now
     if (!configured) throw new ExnessError('exness_not_configured', { code: 'not_configured' });
     const text = body ? JSON.stringify(body) : '';
     const headers = signedHeaders({ apiKey, key, method, path, body: text, ts: now(), idemHeader });
+    headers['User-Agent'] = 'BackComTrader-PartnerSync/1.0'; // docs: clients SHOULD identify the integration (not part of the signed data)
     if (text) headers['Content-Type'] = 'application/json';
     stats.requests++;
     let r;

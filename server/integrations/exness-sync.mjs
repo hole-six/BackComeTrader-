@@ -34,6 +34,9 @@ export const DEFAULT_SETTINGS = Object.freeze({ dry_run: true, auto_approve: fal
 const DAY = 86_400_000;
 const VN = 7 * 3_600_000;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+// exness-api.com documents client_uid as "first eight characters" in the rewards / accounts / affiliation answers, but the
+// live API returns the full 36-character UID there and in the Clients report. Compare UIDs by prefix so either length matches.
+const UID_PREFIX = (a, b) => `(${a} = ${b} OR (length(${b}) >= 8 AND length(${a}) > length(${b}) AND substr(${a}, 1, length(${b})) = ${b}) OR (length(${a}) >= 8 AND length(${b}) > length(${a}) AND substr(${b}, 1, length(${a})) = ${a}))`;
 const LOOKBACK = 2; // days re-read before the cursor by the daily job (late report rows)
 
 export const utcDay = (ms) => new Date(ms).toISOString().slice(0, 10);
@@ -324,7 +327,7 @@ export class ExnessSync {
     if (result.error && this.checkFor(id)?.found) return this.checkFor(id);
     this.db.prepare(`INSERT INTO exness_api_checks (link_id, result, checked_at) VALUES (?,?,?)
       ON CONFLICT(link_id) DO UPDATE SET result = excluded.result, checked_at = excluded.checked_at`).run(id, JSON.stringify(result), this.app.now());
-    if (result.client_uid) this.db.prepare('UPDATE exness_clients SET matched_user_id = COALESCE(matched_user_id, ?) WHERE client_uid = ?').run(link.user_id, result.client_uid);
+    if (result.client_uid) this.db.prepare(`UPDATE exness_clients SET matched_user_id = COALESCE(matched_user_id, :user) WHERE ${UID_PREFIX('client_uid', ':uid')}`).run({ user: link.user_id, uid: String(result.client_uid) });
     if (!result.error) await this.maybeAutoApprove(link, result);
     return result;
   }
@@ -437,7 +440,7 @@ export class ExnessSync {
       ON CONFLICT(user_id) DO UPDATE SET affiliated = excluded.affiliated, client_uid = excluded.client_uid, accounts = excluded.accounts, link_id = excluded.link_id,
       note = excluded.note, checked_at = excluded.checked_at`).run(u.id, affiliated ? 1 : 0, a.client_uid, JSON.stringify(a.accounts), extra.link_id ?? null, extra.note ?? null, t);
     if (!a.affiliated) { save(false); return { status: 'not_client' }; }
-    if (a.client_uid) this.db.prepare('UPDATE exness_clients SET matched_user_id = ? WHERE client_uid = ?').run(u.id, a.client_uid);
+    if (a.client_uid) this.db.prepare(`UPDATE exness_clients SET matched_user_id = :user WHERE ${UID_PREFIX('client_uid', ':uid')}`).run({ user: u.id, uid: String(a.client_uid) });
     // the accounts' link codes (bc1000 / doitacsan); a client of ours on an unknown code is still linked, flagged code_ok false
     let codes = [];
     if (a.accounts.length) { try { codes = (await this.client.accounts({ accounts: a.accounts })).map((r) => String(r.partner_code || '').toLowerCase()).filter(Boolean); } catch { /* codes unknown */ } }
@@ -510,13 +513,13 @@ export class ExnessSync {
 
   unmatchedCount() {
     return this.db.prepare(`SELECT COUNT(*) AS n FROM exness_clients c WHERE c.matched_user_id IS NULL
-      AND NOT EXISTS (SELECT 1 FROM exness_api_checks k WHERE json_extract(k.result, '$.client_uid') = c.client_uid)`).get().n;
+      AND NOT EXISTS (SELECT 1 FROM exness_api_checks k WHERE json_extract(k.result, '$.client_uid') IS NOT NULL AND ${UID_PREFIX('c.client_uid', "json_extract(k.result, '$.client_uid')")})`).get().n;
   }
 
   /** Admin list "Khách Exness chưa có tài khoản web" (newest first). */
   unmatchedClients({ limit = 200 } = {}) {
     return this.db.prepare(`SELECT * FROM exness_clients c WHERE c.matched_user_id IS NULL
-      AND NOT EXISTS (SELECT 1 FROM exness_api_checks k WHERE json_extract(k.result, '$.client_uid') = c.client_uid)
+      AND NOT EXISTS (SELECT 1 FROM exness_api_checks k WHERE json_extract(k.result, '$.client_uid') IS NOT NULL AND ${UID_PREFIX('c.client_uid', "json_extract(k.result, '$.client_uid')")})
       ORDER BY c.reg_date DESC, c.first_seen_at DESC LIMIT ?`).all(limit).map((r) => {
       let info = {};
       try { info = JSON.parse(r.info || '{}'); } catch { /* ignore */ }

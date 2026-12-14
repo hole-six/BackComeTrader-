@@ -79,3 +79,22 @@ UTC timestamps. Reports are eventually consistent (hence the 2-day look-back in 
 3. `reward_date` with `aggregate_by=day` is midnight UTC of the credit day (we take the first 10 characters).
 4. `reward_usd` is filled for a USD partner account (fallback: `reward` when the currency is USD).
 5. Dry-run totals for a few days equal the Rewards report in the partner area before dry run is switched off.
+
+## Live check against production (2026-12-14, read-only calls from the VPS)
+
+Compared with the current docs (OpenAPI 1.1.0, request-signing, limits, reports guide) and with real answers:
+
+- **Signing and headers match the docs and the official Node example.** GET and the signed `POST /affiliation` both work
+  with **no** `EXN-IDEMPOTENCY-KEY` header (the auth page says "required, empty for GET" but the Partnership API accepts
+  none; no 3001 retry happened). The fallback stays as insurance. A `User-Agent` is now sent (docs: clients should identify).
+- **All endpoints used exist with the documented parameters**: default-link, reports/clients, reports/clients/accounts,
+  reports/rewards (`aggregate_by` required), autorebates/clients, autorebates/groups, affiliation. Page sizes and the
+  600/100 per 60 s limits are respected.
+- **`client_uid` is 36 characters in every answer** (rewards, accounts, clients), although the docs say "first eight
+  characters" for rewards / accounts / affiliation. Filters accept both lengths. Code that compares UIDs now matches by
+  prefix (exness_clients vs checks); `matchLink` already did.
+- `link_code` / `partner_code` **can be null** (docs say so for accounts and reward history). In the last 30 days 286 of 615
+  reward rows (USD 1,486) had no link code, and `vibackcom` (same partner account as bc1000) had 168 rows (USD 1,967). Only
+  `bc1000` was ours; `doitacsan` is **not** a link of this partner account (`GET /partner/links`). Owner decision needed.
+- Exness itself pays most accounts (auto-rebate groups "Bc1000" AUTO 100 %, "BC100" 100 %, "BC95" 95 %...): 384 of 620
+  listed accounts are already paid by the broker, so the web only credits accounts Exness does not pay.

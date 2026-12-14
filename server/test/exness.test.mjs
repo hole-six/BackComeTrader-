@@ -560,6 +560,30 @@ describe('Exness: backfill, new accounts of a proven client, customer answer, ov
   });
 });
 
+describe('Exness client UID length: docs say 8 characters, the live API returns 36', () => {
+  test('clients known by the full UID match checks that stored the short one (and the other way round)', async (context) => {
+    const t = await startApp({ google: false, fetchImpl: mockExness().fetch, env: { EXNESS_PARTNER_API_KEY: API_KEY, EXNESS_PARTNER_API_SECRET: KP.hex, EXNESS_PARTNER_API_BASE: BASE } });
+    context.after(() => t.close());
+    const ex = t.app.exness;
+    const full = (p) => p + '-1111-4222-8333-944455556666';
+    const put = (uid) => t.app.db.prepare('INSERT INTO exness_clients (client_uid, reg_date, country, info, first_seen_at, updated_at) VALUES (?,?,?,?,?,?)').run(uid, '2026-12-01', 'VN', '{}', 1, 1);
+    for (const p of ['aaaa0001', 'bbbb0002', 'cccc0003']) put(full(p));
+    put('dddd0004'); // a client the API reported with the short form
+    const user = Number(t.app.db.prepare("INSERT INTO users (email, name, email_verified_at, created_at, updated_at, uid) VALUES ('c@example.com', 'C', 1, 1, 1, 'U-C-9')").run().lastInsertRowid);
+    const exchange = t.app.db.prepare("SELECT id FROM exchanges WHERE slug = 'exness'").get();
+    const link = (n, uidValue) => {
+      const id = Number(t.app.db.prepare("INSERT INTO user_forex_exchanges (user_id, exchange_id, uid, status, email_verified_at, connection_data, created_at, updated_at) VALUES (?, ?, ?, 'approved', 1, '{}', 1, 1)").run(user, exchange.id, 'x' + n + '@example.com').lastInsertRowid);
+      t.app.db.prepare('INSERT INTO exness_api_checks (link_id, result, checked_at) VALUES (?,?,1)').run(id, JSON.stringify({ found: true, client_uid: uidValue, accounts: [] }));
+    };
+    assert.equal(ex.unmatchedCount(), 4);
+    link(1, 'aaaa0001');            // short form of a full-length client
+    link(2, full('bbbb0002'));      // same length
+    link(3, 'dddd0004-1111-4222-8333-944455556666'); // full form of a short-stored client
+    assert.equal(ex.unmatchedCount(), 1, 'only cccc0003 is left');
+    assert.deepEqual(ex.unmatchedClients().map((r) => r.client_uid), [full('cccc0003')]);
+  });
+});
+
 describe('Exness end to end: only our codes, never twice, nobody else\'s money', () => {
   let t, root, m, ex, exId, wallet;
   const client = async (email) => {

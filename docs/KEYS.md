@@ -596,6 +596,8 @@ sudo /opt/node24/bin/node /var/www/backcomtrader/api/xm-api-setup.mjs --login=<s
 
 Sau khi cài: mỗi yêu cầu liên kết XM mới được hỏi XM tự động; trang Admin > Forex links hiện "Thuộc XM (tài khoản khách/IB)" hoặc "Không thuộc"; không duyệt được tài khoản XM không thuộc mình. Token coi như mật khẩu: không gửi qua chat; nếu đã lộ, xin XM cấp lại rồi chạy lại lệnh trên.
 
+**Đối chiếu tài liệu XM (đã gọi thật 14/12/2026):** URL, header `Authorization: Bearer`, các trường trả về (`campaignID, serverName, loginID, archived, validated, campaignName, accountType, activationDate, signupDate`) và mã 200/400/401/404 khớp tài liệu "API Information" của XM; tài khoản lạ trả **404** (cả hai token). Ví dụ trong PDF có thêm `GET /api/trader-statistics/trader-list?startTime=YYYY-MM-DD&endTime=YYYY-MM-DD` (không nằm trong danh sách API chính thức nhưng chạy được, trả `clientId, traderId, tradingPlatform, accountType, signUpDate, valid, activationDate, country, campaignId, campaign, referralUrl, archived`): có thể dùng để tự nhận diện khách XM mới, chưa làm.
+
 ### 5.4b Google Sheets: báo cáo người dùng, khách / IB theo sàn (từ 11/12/2026)
 
 Web tự ghi vào Google Sheet của chủ (tự cập nhật mỗi phút, chỉ ghi lại khi dữ liệu đổi; trình bày như bảng mẫu: tiêu đề tím, dòng xen màu, ô trạng thái có màu, nút lọc; nút "Đồng bộ ngay" ghi và trình bày lại toàn bộ): tab Tổng quan, Người dùng (email, SĐT, Zalo, Telegram, trạng thái từng sàn, người giới thiệu, hoàn phí, số dư), mỗi sàn tách Khách / IB (Exness theo mã doitacsan, XM theo kết quả API XM; Vantage chung link nên một tab), Chưa kết nối, Ai giới thiệu ai. Các tab khác trong sheet giữ nguyên.
