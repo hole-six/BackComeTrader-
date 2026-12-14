@@ -55,10 +55,13 @@ const seed = (extra) => () => {
     ctx = await b.newContext({ viewport: { width: w, height: 812 }, hasTouch: true }); await ctx.addInitScript(seed()); p = await ctx.newPage(); watch(p);
     await p.goto(B + '/styleguide'); await p.waitForTimeout(500);
     const ov = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); ok(ov <= 0, `no horizontal overflow @${w} (${ov})`);
-    await p.click('.bc-burger-btn'); ok(await p.isVisible('.bc-drawer'), `drawer opens @${w}`);
-    await p.click('.bc-dr-list > li:nth-child(4) summary'); ok(await p.isVisible('.bc-dr-list a[href="/vi/tools/chart"]'), 'drawer tools has chart');
+    const nav = p.locator('.bc-bottom-nav');
+    ok(await nav.getByRole('link', { name: 'Trang chủ' }).isVisible(), `mobile navigation is visible @${w}`);
+    await nav.getByText('Thêm', { exact: true }).click(); ok(await p.isVisible('.bc-drawer'), `drawer opens @${w}`);
+    await nav.locator('.bc-dr-list summary').filter({ hasText: /Công cụ/i }).click();
+    ok(await p.isVisible('.bc-dr-list a[href="/vi/tools/chart"]'), 'drawer tools has chart');
     await p.screenshot({ path: `${OUT}/loc-vi-m-drawer-tools-${w}.png` });
-    await p.click('.bc-burger-btn'); ok(!(await p.isVisible('.bc-drawer')), 'drawer closes');
+    await nav.getByRole('button', { name: 'Đóng menu' }).click(); ok(!(await p.isVisible('.bc-drawer')), 'drawer closes');
     await p.click('.bc-sup-toggle'); ok(await p.isVisible('.bc-sup-btn.is-tg'), 'support toggle opens links');
     await ctx.close();
   }
