@@ -751,3 +751,28 @@
     d.addEventListener('pointerover', pre, { passive: true }); d.addEventListener('focusin', pre);
   })();
 })();
+
+
+/* Anchor landing with content-visibility sections (perf 2026-12-14): the sections below the fold are laid out only when they
+ * get near the viewport and have an estimated height until then (components.css `.v3-sec`), so a jump to #anchor can land
+ * off target while the sections between settle. Re-aim a few times; any wheel / touch / key press cancels it. */
+(function () {
+  var timer = 0, stop = 0;
+  function cancel() { stop = 1; clearTimeout(timer); }
+  function aim() {
+    var id = ''; try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    stop = 0; clearTimeout(timer);
+    var n = 0;
+    (function step() {
+      if (stop) return;
+      var want = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+      if (Math.abs(el.getBoundingClientRect().top - want) > 4) el.scrollIntoView({ block: 'start', behavior: 'instant' });
+      if (++n < 8) timer = setTimeout(step, 150);
+    })();
+  }
+  ['wheel', 'touchstart', 'keydown'].forEach(function (t) { addEventListener(t, cancel, { passive: true }); });
+  addEventListener('hashchange', aim);
+  if (location.hash) { if (document.readyState === 'complete') setTimeout(aim, 60); else addEventListener('load', function () { setTimeout(aim, 60); }); }
+})();
