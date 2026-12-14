@@ -175,7 +175,7 @@ function drawerNav(n, lang, url, v3 = false, alternates = {}) {
     const quick = brokerTicker(lang).map((b) => `<a href="${esc(b.href)}" data-bl="${b.slug}"><img src="${esc(b.logo)}" alt="" width="36" height="36" loading="lazy" decoding="async" data-bl-f="logo"><b data-bl-f="name">${t(b.name)}</b><span data-bl-f="per">${b.est ? '≈' : ''}${money(b.amount)}/lot</span></a>`).join('');
     const more = lang === 'vi' ? 'Thêm' : 'More';
     const close = lang === 'vi' ? 'Đóng menu' : 'Close menu';
-    return `<details data-bcnav data-bc-drawer class="bc-burger"><summary class="bc-bottom-item">${BURGER}<span>${more}</span></summary><div class="bc-glass-menu bc-glass-menu--drawer bc-drawer"><span class="bc-sheet-grip" aria-hidden="true"></span><div class="bc-sheet-head"><strong>${t(n.menuLabel)}</strong><button type="button" data-bc-drawer-close aria-label="${close}">${fic('m6 6 12 12M18 6 6 18')}</button></div><div class="bc-drawer-in">${featRow(lang)}${quick ? `<div class="bc-sheet-quick">${quick}</div>` : ''}<nav aria-label="${esc(n.menuLabel)}"><ul class="bc-dr-list">${li}</ul></nav></div><div class="bc-sheet-foot"><a class="bc-sheet-cta" href="${esc(v.ctaHref)}">${t(v.cta)} ${ARROW}</a>${acctSlot(`<a class="bc-sheet-login" href="${esc(n.login.href)}">${t(n.login.label)}</a>`, 'list', 'bc-acct-list')}${langLink}${themeBtn(lang, ' bc-drawer-theme')}</div></div></details>`;
+    return `<details data-bcnav data-bc-drawer class="bc-burger"><summary class="bc-bottom-item">${BURGER}<span>${more}</span></summary><div class="bc-glass-menu bc-glass-menu--drawer bc-drawer"><span class="bc-sheet-grip" aria-hidden="true"></span><div class="bc-sheet-head"><strong>${t(n.menuLabel)}</strong><button type="button" data-bc-drawer-close aria-label="${close}">${fic('m6 6 12 12M18 6 6 18', 'bc-bn-ic')}</button></div><div class="bc-drawer-in">${featRow(lang)}${quick ? `<div class="bc-sheet-quick">${quick}</div>` : ''}<nav aria-label="${esc(n.menuLabel)}"><ul class="bc-dr-list">${li}</ul></nav></div><div class="bc-sheet-foot"><a class="bc-sheet-cta" href="${esc(v.ctaHref)}">${t(v.cta)} ${ARROW}</a>${acctSlot(`<a class="bc-sheet-login" href="${esc(n.login.href)}">${t(n.login.label)}</a>`, 'list', 'bc-acct-list')}${langLink}${themeBtn(lang, ' bc-drawer-theme')}</div></div></details>`;
   }
   return `<details data-bcnav data-bc-drawer class="bc-burger"><summary aria-label="${esc(n.menuLabel)}" class="bc-burger-btn">${BURGER}</summary><div class="bc-glass-menu bc-glass-menu--drawer bc-drawer"><div class="bc-drawer-in">${featRow(lang)}<nav aria-label="${esc(n.menuLabel)}"><ul class="bc-dr-list">${li}</ul></nav>${acctSlot(`<a class="bc-sheet-login" href="${esc(n.login.href)}">${t(ACCT_SHORT[lang] || ACCT_SHORT.vi)}</a>`, 'list', 'bc-acct-list bc-dr-acct')}</div>${themeBtn(lang, ' bc-drawer-theme')}</div></details>`;
 }
@@ -229,19 +229,92 @@ function megaFeat(f) {
   return `<a class="bc-mega-feat" href="${esc(f.href)}"${ext ? ' target="_blank" rel="noopener noreferrer"' : ''}><img src="/assets/img/icons3d/${f.img}.webp" alt="" width="480" height="320" loading="lazy" decoding="async"><span class="bc-mega-feat-k">${t(f.k)}</span><span class="bc-mega-feat-t">${t(f.t)}</span><span class="bc-mega-feat-d">${t(f.d)}</span><span class="bc-mega-feat-go">${t(f.go)} ${ARROW}</span></a>`;
 }
 
+// ---------- centre "quick menu": the raised Home button opens a sheet with every main destination, grouped ----------
+const QM = {
+  vi: {
+    title: 'Menu nhanh', home: 'Về trang chủ', homeD: 'Trang chủ BackComTrader', close: 'Đóng menu',
+    brokers: 'Mở tài khoản & nhận hoàn phí', tools: 'Công cụ giao dịch', learn: 'Học, ưu đãi & cộng đồng',
+    tool: [
+      ['Giá vàng', '/vi/gia-vang', 'M12 3 4 9l8 12 8-12-8-6Zm-8 6h16M12 3v18'],
+      ['Lịch kinh tế', '/vi/tools/economic-calendar', 'M4 6h16v14H4zM4 10h16M8 3v4m8-4v4'],
+      ['Tính khối lượng', '/vi/tools/position-size-calculator', 'M6 3h12v18H6zM9 7h6M9 12h1m4 0h1M9 16h1m4 0h1'],
+      ['Kiểm tra tài khoản', '/vi/tools/kiem-tra-tai-khoan', 'M12 3 5 6v6c0 4 3 7 7 9 4-2 7-5 7-9V6l-7-3Zm-3 9 2 2 4-4'],
+      ['So sánh hoàn phí', '/vi/so-sanh-hoan-phi-cac-san', 'M4 20V10m6 10V4m6 16v-7m4 7H2'],
+      ['Giờ giao dịch', '/vi/tools/gio-giao-dich-forex', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 4v5l3 2'],
+      ['Sợ hãi & Tham lam', '/vi/tools/chi-so-so-hai-tham-lam', 'M4 16a8 8 0 0 1 16 0M12 16l4-5M7 16h.01M17 16h.01M12 8v.01'],
+      ['Tất cả công cụ', '/vi/tools', 'M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z'],
+    ],
+    learnL: [
+      ['Học viện', '/vi/app/hoc-vien', 'M3 9l9-5 9 5-9 5-9-5Zm4 3v5c3 2 7 2 10 0v-5'],
+      ['Thư viện', '/vi/library', 'M5 4h4v16H5zm6 0h4v16h-4zm6 2 3 .8-3.6 13.2-3-.8'],
+      ['Blog', '/vi/blog', 'M5 4h14v16H5zM8 9h8M8 13h8M8 17h4'],
+      ['VIP', '/vi/vip', 'm3 8 4 4 5-7 5 7 4-4-2 11H5L3 8Z'],
+      ['Khuyến mãi', '/vi/bonus', 'M20 12v8H4v-8m16 0H4m16 0V8H4v4m8-4v12m0-12c-2 0-5-1-5-3s3-2 5 3c2-5 5-5 5-3s-3 3-5 3Z'],
+      ['Copy Trading', '/vi/copy-trading', 'M9 9h10v11H9zM5 15V4h10'],
+      ['Đối tác IB', '/vi/partner', 'M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM8 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm-5 8c0-3 2-5 5-5s5 2 5 5m1-4c3 0 6 1 6 4'],
+      ['Telegram', 'https://t.me/backcomtrader_vn', 'M21 4 3 11l6 2m12-9-3 16-6-5m9-11-12 9m3 2v4l2-2'],
+    ],
+  },
+  en: {
+    title: 'Quick menu', home: 'Go to Home', homeD: 'BackComTrader home page', close: 'Close menu',
+    brokers: 'Open an account & get rebates', tools: 'Trading tools', learn: 'Learn, perks & community',
+    tool: [
+      ['Gold price', '/en/gold-price', 'M12 3 4 9l8 12 8-12-8-6Zm-8 6h16M12 3v18'],
+      ['Economic calendar', '/en/tools/economic-calendar', 'M4 6h16v14H4zM4 10h16M8 3v4m8-4v4'],
+      ['Position size', '/en/tools/position-size-calculator', 'M6 3h12v18H6zM9 7h6M9 12h1m4 0h1M9 16h1m4 0h1'],
+      ['Account checker', '/en/tools/account-checker', 'M12 3 5 6v6c0 4 3 7 7 9 4-2 7-5 7-9V6l-7-3Zm-3 9 2 2 4-4'],
+      ['Compare rebates', '/en/so-sanh-hoan-phi-cac-san', 'M4 20V10m6 10V4m6 16v-7m4 7H2'],
+      ['Market hours', '/en/tools/forex-market-hours', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 4v5l3 2'],
+      ['Fear & Greed', '/en/tools/fear-greed-index', 'M4 16a8 8 0 0 1 16 0M12 16l4-5M7 16h.01M17 16h.01M12 8v.01'],
+      ['All tools', '/en/tools', 'M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z'],
+    ],
+    learnL: [
+      ['Academy', '/app/hoc-vien', 'M3 9l9-5 9 5-9 5-9-5Zm4 3v5c3 2 7 2 10 0v-5'],
+      ['Library', '/en/library', 'M5 4h4v16H5zm6 0h4v16h-4zm6 2 3 .8-3.6 13.2-3-.8'],
+      ['Blog', '/en/blog', 'M5 4h14v16H5zM8 9h8M8 13h8M8 17h4'],
+      ['VIP', '/en/vip', 'm3 8 4 4 5-7 5 7 4-4-2 11H5L3 8Z'],
+      ['Promotions', '/en/bonus', 'M20 12v8H4v-8m16 0H4m16 0V8H4v4m8-4v12m0-12c-2 0-5-1-5-3s3-2 5 3c2-5 5-5 5-3s-3 3-5 3Z'],
+      ['Copy Trading', '/en/copy-trading', 'M9 9h10v11H9zM5 15V4h10'],
+      ['IB partner', '/en/partner', 'M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM8 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm-5 8c0-3 2-5 5-5s5 2 5 5m1-4c3 0 6 1 6 4'],
+      ['Telegram', 'https://t.me/backcomtrader_vn', 'M21 4 3 11l6 2m12-9-3 16-6-5m9-11-12 9m3 2v4l2-2'],
+    ],
+  },
+};
+function quickMenu(lang, url) {
+  const vi = lang === 'vi'; const q = QM[vi ? 'vi' : 'en']; const v = V3[lang] || V3.vi;
+  const here = url.replace(/\/$/, '') === '/' + lang;
+  const grid = (list) => '<ul class="bc-qm-grid">' + list.map(([label, href, path]) => {
+    const ext = /^https?:/.test(href);
+    return '<li><a href="' + esc(href) + '"' + (ext ? ' target="_blank" rel="noopener noreferrer"' : '') + '><span class="bc-qm-ic" aria-hidden="true">' + fic(path, 'bc-bn-ic') + '</span><span class="bc-qm-l">' + label + '</span></a></li>';
+  }).join('') + '</ul>';
+  const brokers = brokerTicker(lang).map((b) => '<a href="' + esc(b.href) + '" data-bl="' + b.slug + '"><img src="' + esc(b.logo) + '" alt="" width="36" height="36" loading="lazy" decoding="async" data-bl-f="logo"><b data-bl-f="name">' + t(b.name) + '</b><span data-bl-f="per">' + (b.est ? '≈' : '') + money(b.amount) + '/lot</span></a>').join('');
+  const summary = '<summary class="bc-bottom-item bc-bottom-home"' + (here ? ' aria-current="page"' : '') + ' aria-label="' + q.title + '">' + fic('m3 10 9-7 9 7v10h-6v-6H9v6H3z', 'bc-bn-ic') + '<span>' + (vi ? 'Trang chủ' : 'Home') + '</span></summary>';
+  return '<details data-bcnav data-bc-drawer class="bc-burger bc-quick">' + summary
+    + '<div class="bc-glass-menu bc-glass-menu--drawer bc-drawer bc-qm"><span class="bc-sheet-grip" aria-hidden="true"></span>'
+    + '<div class="bc-sheet-head"><strong>' + q.title + '</strong><button type="button" data-bc-drawer-close aria-label="' + q.close + '">' + fic('m6 6 12 12M18 6 6 18', 'bc-bn-ic') + '</button></div>'
+    + '<div class="bc-drawer-in"><a class="bc-qm-home" href="/' + lang + '"><span class="bc-qm-ic" aria-hidden="true">' + fic('m3 10 9-7 9 7v10h-6v-6H9v6H3z', 'bc-bn-ic') + '</span><span><b>' + q.home + '</b><small>' + q.homeD + '</small></span>' + ARROW + '</a>'
+    + featRow(lang)
+    + '<h3 class="bc-qm-h">' + q.brokers + '</h3><div class="bc-sheet-quick">' + brokers + '</div>'
+    + '<h3 class="bc-qm-h">' + q.tools + '</h3>' + grid(q.tool)
+    + '<h3 class="bc-qm-h">' + q.learn + '</h3>' + grid(q.learnL) + '</div>'
+    + '<div class="bc-sheet-foot"><a class="bc-sheet-cta" href="' + esc(v.ctaHref) + '">' + t(v.cta) + ' ' + ARROW + '</a><a class="bc-sheet-login" href="' + esc(v.contactHref) + '">' + t(v.contact) + '</a></div></div></details>';
+}
+
 function bottomNav(lang, url, alternates) {
   const vi = lang === 'vi';
   // Home is the middle slot, a raised round button; the other tabs are two on each side (burger is last).
   const items = [
     [ `/${lang}/broker`, vi ? 'Hoàn phí' : 'Rebates', 'M5 6h14v13H5zM8 6V4h8v2m-5 6h5m-5 3h3' ],
     [ `/${lang}/tools/chart`, vi ? 'Biểu đồ' : 'Chart', 'M5 4v16m7-16v16m7-16v16M3 8h4v7H3zm7 2h4v7h-4zm7-3h4v7h-4z' ],
-    [ `/${lang}`, vi ? 'Trang chủ' : 'Home', 'm3 10 9-7 9 7v10h-6v-6H9v6H3z', true ],
+    null, // centre slot: quickMenu()
     [ `/${lang}/lamboea`, 'Bot EA', 'M12 7V4m-6 5h12v10H6zm3 4v1m6-1v1M3 12v4m18-4v4' ],
   ];
-  const links = items.map(([href, label, path, home]) => {
+  const links = items.map((it) => {
+    if (!it) return quickMenu(lang, url);
+    const [href, label, path] = it;
     const here = url.replace(/\/$/, '');
-    const active = home ? here === href : (here === href || url.startsWith(href + '/'));
-    return `<a class="bc-bottom-item${home ? ' bc-bottom-home' : ''}" href="${href}"${active ? ' aria-current="page"' : ''}>${fic(path, 'bc-bn-ic')}<span>${label}</span></a>`;
+    const active = here === href || url.startsWith(href + '/');
+    return `<a class="bc-bottom-item" href="${href}"${active ? ' aria-current="page"' : ''}>${fic(path, 'bc-bn-ic')}<span>${label}</span></a>`;
   }).join('');
   return `<nav class="bc-bottom-nav" aria-label="${vi ? 'Điều hướng nhanh' : 'Quick navigation'}"><div class="bc-bottom-in">${links}${drawerNav(NAV[lang] || NAV.vi, lang, url, true, alternates)}</div></nav>`;
 }

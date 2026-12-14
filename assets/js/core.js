@@ -129,6 +129,11 @@
     // app header: leaving the opened menu closes it even though its summary still has focus from the click
     hoverT = setTimeout(function () { if (!o.matches(':hover') && (app || !o.contains(d.activeElement))) o.open = false; }, app ? 250 : 180);
   });
+  // bottom sheets (Thêm / quick menu): a tap anywhere outside the open sheet closes it (header, dimmed page, other tabs)
+  d.addEventListener('click', function (e) {
+    var open = d.querySelectorAll('.bc-bottom-nav details[data-bc-drawer][open]');
+    for (var i = 0; i < open.length; i++) if (!open[i].contains(e.target)) open[i].open = false;
+  });
   // close the drawer after choosing a same-page anchor
   d.addEventListener('click', function (e) {
     var close = e.target.closest && e.target.closest('[data-bc-drawer-close]');
