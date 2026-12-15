@@ -43,7 +43,7 @@ const HL = 'https://api.hyperliquid.xyz/info', FAPI = 'https://fapi.binance.com'
 
 // File shapes (same field names the browser already uses, so the client can switch source without code changes)
 export const SHAPES = {
-  'signals/bundle.json': '{u: updatedMs, engine: "bct-pivot-v2", coins: {<slug>: {g:[{t, s:1|0, p, x}], n, ne, nt, ns, nb, x, rh, rf, rd, c:{k, rule}, p, prevClose, sp:{7:[], 30:[], 365:[]}}}}',
+  'signals/bundle.json': '{u: updatedMs, engine: "bct-pivot-v2", coins: {<slug>: {g:[{t, s:1|0, p, x, entry?}], triggerMin, triggerReadAt, n, ne, nt, ns, nb, x, rh, rf, rd, c:{k, rule}, p, prevClose, sp:{7:[], 30:[], 365:[]}}}}',
   'signals/spot.json': '{u, engine: "bct-pivot-v2", rows: {<BASE>: {g (last 8), n, ne, lv, nt, ns, nb, x, rd, rw, p, sp, r4?}}, order: [BASE by 24h quote volume]}',
   'tape/<coin>/recent.json': '{u, rows:[{ts, venue, side:"buy"|"sell", px, sz, usd}]}  (≥ $10k, newest last)',
   'cvd/<coin>.json': '{step: 300, points:[[t, cumUsdM]]}',
@@ -76,7 +76,7 @@ const HIST_MAX = 400; // signals kept per perp (the history grows past the 5 000
 /** Perp board entry (engine v2, same code as the page's loadAsset fallback): 15m pivots + 5m triggers, 1H/4H/1D regimes.
  *  c = { p15, t5, h1, h4, d1 } bars [{time (s), open, high, low, close, volume}]; prev = the row of the previous run. */
 export function signalEntry(c, S = sig(), prev = null) {
-  const st = S.engine2(c.p15.slice(0, -1), c.t5, S.PIVOT.perp);
+  const st = S.engine2(c.p15.slice(0, -1), c.t5, { ...S.PIVOT.perp, includeEntry: true });
   // older signals than this window (+ 3 days to settle the state) come from the previous run when it used the same engine
   if (prev && prev.engine === ENGINE && Array.isArray(prev.g) && c.p15.length) st.g = S.mergeHistory(prev.g, st.g, c.p15[0].time * 1000 + 3 * 86_400_000);
   st.g = st.g.slice(-HIST_MAX);
@@ -117,10 +117,16 @@ async function runSignals(ctx) {
   const prev = await ctx.read('hub/signals/bundle.json', null);
   for (const [slug, coin] of PERPS) {
     try {
-      const now = ctx.now(), c = {};
+      const c = {};
+      let triggerReadAt;
       // Hyperliquid info weight: 5 snapshot calls per coin, spaced out to stay far below 1 200/min
-      for (const [k, iv, n, sec] of [['p15', '15m', 5000, 900], ['t5', '5m', 5000, 300], ['h1', '1h', 1500, 3600], ['h4', '4h', 400, 14400], ['d1', '1d', 400, 86400]]) { c[k] = await hlCandles(ctx.get, coin, iv, n, sec, now); await sleep(1500); }
-      coins[slug] = signalEntry(c, S, prev?.engine === ENGINE ? prev.coins?.[slug] : null);
+      for (const [k, iv, n, sec] of [['p15', '15m', 5000, 900], ['t5', '5m', 5000, 300], ['h1', '1h', 1500, 3600], ['h4', '4h', 400, 14400], ['d1', '1d', 400, 86400]]) {
+        const now = ctx.now();
+        if (k === 't5') triggerReadAt = now;
+        c[k] = await hlCandles(ctx.get, coin, iv, n, sec, now);
+        await sleep(1500);
+      }
+      coins[slug] = { ...signalEntry(c, S, prev?.engine === ENGINE ? prev.coins?.[slug] : null), triggerMin: 5, triggerReadAt };
     } catch (e) { errs.push(`${slug}: ${e.message}`); }
   }
   // VN30F1M (front-month VN30 futures): VNDirect bars through the /api/market relay; 15m pivots/triggers when the relay
@@ -128,15 +134,18 @@ async function runSignals(ctx) {
   if (ctx.market) {
     try {
       const nowS = Math.floor(ctx.now() / 1000), map = (b) => ({ time: b.t, open: b.o, high: b.h, low: b.l, close: b.c, volume: b.v });
+      const hourlyReadAt = ctx.now();
       const h = (await ctx.market.vnBars('VN30F1M', '1h', nowS - 430 * 86400, nowS + 3600)).map(map).slice(-1500);
       const d = (await ctx.market.vnBars('VN30F1M', '1d', nowS - 600 * 86400, nowS + 86400)).map(map).slice(-400);
       if (h.length < 100 || d.length < 30) throw new Error(`only ${h.length} 1h / ${d.length} 1d bars`);
+      const quarterReadAt = ctx.now();
       let m15 = []; try { m15 = (await ctx.market.vnBars('VN30F1M', '15m', nowS - 60 * 86400, nowS + 900)).map(map); } catch { m15 = []; }
-      const piv = m15.length > 200 ? m15 : h, opt = m15.length > 200 ? { ...S.PIVOT.perp, trigSec: 900 } : { ...S.PIVOT.perp, sec: 3600, trigSec: 3600 };
-      const st = S.engine2(piv.slice(0, -1), piv.slice(-1), opt);
+      const useQuarter = m15.length > 200, piv = useQuarter ? m15 : h;
+      const opt = useQuarter ? { ...S.PIVOT.perp, trigSec: 900 } : { ...S.PIVOT.perp, sec: 3600, trigSec: 3600 };
+      const st = S.engine2(piv.slice(0, -1), piv.slice(-1), { ...opt, includeEntry: true });
       st.rh = S.regimePerp(h); st.rf = S.regimePerp(agg(h, 14400)); st.rd = S.regimePerp(d); st.c = S.confluence2([st.rh, st.rf, st.rd]);
       st.p = h[h.length - 1].close; st.sp = sparkOf(d, S); st.prevClose = d.length > 1 ? d[d.length - 2].close : null; st.engine = ENGINE; delete st.ph; delete st.pl;
-      coins.vn30f1m = { ...st, bars: h.slice(-500).map((b) => [b.time, b.open, b.high, b.low, b.close, b.volume]) };
+      coins.vn30f1m = { ...st, triggerMin: opt.trigSec / 60, triggerReadAt: useQuarter ? quarterReadAt : hourlyReadAt, bars: h.slice(-500).map((b) => [b.time, b.open, b.high, b.low, b.close, b.volume]) };
     } catch (e) { errs.push(`vn30f1m: ${e.message}`); }
   }
   if (!Object.keys(coins).length) throw new Error(`no coin computed (${errs.join('; ')})`);

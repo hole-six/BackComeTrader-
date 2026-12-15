@@ -97,7 +97,10 @@ describe('hub-market jobs', () => {
     c.t5 = c.t5.map((b) => ({ ...b, time: b.time + (c.p15[c.p15.length - 1].time - c.t5[c.t5.length - 1].time) })); // same end
     const st = signalEntry(c, S);
     const ref = S.engine2(c.p15.slice(0, -1), c.t5, S.PIVOT.perp);
-    assert.deepEqual(st.g, ref.g); assert.equal(st.n, ref.n); assert.equal(st.ne, ref.ne); assert.equal(st.ns, ref.ns); assert.equal(st.engine, 'bct-pivot-v2');
+    assert.deepEqual(st.g.map(({ entry, ...event }) => event), ref.g);
+    assert.equal(st.g.at(-1).entry, ref.ne);
+    assert.ok(st.g.every(({ entry, p, s }) => Number.isFinite(entry) && (s === 1 ? entry <= p : entry >= p)));
+    assert.equal(st.n, ref.n); assert.equal(st.ne, ref.ne); assert.equal(st.ns, ref.ns); assert.equal(st.engine, 'bct-pivot-v2');
     assert.ok(st.g.length > 2 && st.g.every((x, i) => !i || x.s !== st.g[i - 1].s), 'sides alternate');
     assert.equal(st.p, c.h1[c.h1.length - 1].close); assert.equal(st.prevClose, c.d1[c.d1.length - 2].close);
     assert.deepEqual(st.sp, S.perpSpark(c.h1, c.h4, c.d1)); assert.equal(st.sp[7].length, 60); assert.equal(st.sp[30].length, 48); assert.equal(st.sp[365].length, 52);

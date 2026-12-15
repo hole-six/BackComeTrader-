@@ -20,6 +20,7 @@ const short = (s, n = 220) => Array.from(String(s || '').replace(/\s+/g, ' ').tr
 const plain = s => short(String(s || '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\*\*/g, ''));
 const internal = href => /^\/(?!\/)[^\\\u0000-\u0020]*$/.test(href || '') && !/^\/(?:api|admin|en\/admin)(?:\/|$)/.test(href) ? href : null;
 const both = builder => ({ vi: builder('vi'), en: builder('en') });
+const price = (value, lang) => value.toLocaleString(lang === 'en' ? 'en-US' : 'vi-VN', { maximumSignificantDigits: 12 });
 
 export function preferences(input) {
   if (!input || typeof input !== 'object' || Array.isArray(input) || !Array.isArray(input.signals)) return null;
@@ -70,6 +71,13 @@ export class PwaPush {
         PRIMARY KEY(event_id, chat_id)
       );
       CREATE INDEX IF NOT EXISTS telegram_signal_due ON telegram_signal_delivery(status, next_at);
+      CREATE TABLE IF NOT EXISTS telegram_sr_admin_delivery (
+        event_id TEXT NOT NULL REFERENCES pwa_events(id) ON DELETE CASCADE,
+        chat_id TEXT NOT NULL, attempts INTEGER NOT NULL DEFAULT 0,
+        next_at INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'queued',
+        PRIMARY KEY(event_id, chat_id)
+      );
+      CREATE INDEX IF NOT EXISTS telegram_sr_admin_due ON telegram_sr_admin_delivery(status, next_at);
     `);
   }
 
@@ -109,7 +117,7 @@ export class PwaPush {
     return topic === 'signal' ? p.signals.includes(symbol) : p[topic] === true;
   }
 
-  enqueue({ id, topic, at, expires, payload, userId = null, ref = null, symbol = null, version = null }) {
+  enqueue({ id, topic, at, expires, payload, userId = null, ref = null, symbol = null, version = null, srEntry = false }) {
     const now = this.app.now();
     if (expires <= now) return 0;
     return tx(this.db, () => {
@@ -122,9 +130,14 @@ export class PwaPush {
       let count = 0;
       for (const row of rows) if (this.eligible(row.prefs, topic, symbol)) { put.run(id, row.id, now); count++; }
       if (topic === 'signal' && this.app.bot?.configured) {
+        if (srEntry) {
+          const putAdmin = this.db.prepare('INSERT OR IGNORE INTO telegram_sr_admin_delivery (event_id, chat_id, next_at) VALUES (?,?,?)');
+          for (const chatId of this.app.telegram?.adminChatIds || []) putAdmin.run(id, String(chatId), now);
+        }
         this.db.prepare(`INSERT INTO telegram_signal_delivery (event_id, chat_id, user_id, next_at)
           SELECT ?, c.chat_id, u.id, ? FROM telegram_chats c JOIN users u ON u.id=c.user_id
-          WHERE ${TELEGRAM_SIGNAL} AND u.telegram_linked_at <= ?`).run(id, now, at);
+          WHERE ${TELEGRAM_SIGNAL} AND u.telegram_linked_at <= ?
+            AND NOT EXISTS (SELECT 1 FROM telegram_sr_admin_delivery a WHERE a.event_id=? AND a.chat_id=c.chat_id)`).run(id, now, at, id);
       }
       return count;
     });
@@ -141,18 +154,30 @@ export class PwaPush {
     let count = 0;
     for (const [symbol, name] of Object.entries(SYMBOLS)) {
       const row = bundle.coins?.[symbol];
-      const signal = row?.g?.at(-1);
-      if (!signal || row.stale || ![0, 1].includes(signal.s) || !Number.isFinite(signal.p) || signal.p <= 0 || !Number.isFinite(signal.t)) continue;
-      // Only completed trigger candles, with a short eligibility window so old signals never replay.
-      const at = signal.t + (symbol === 'vn30f1m' ? 60 : 5) * MIN;
-      if (at > now || now - at > 35 * MIN) continue;
-      const side = signal.s === 1 ? 'LONG' : 'SHORT';
-      count += this.enqueue({ id: `signal:${symbol}:${signal.t}:${side}`, topic: 'signal', symbol, at, expires: at + 35 * MIN,
-        payload: both(lang => ({
-          title: `${lang === 'en' ? 'Chart signal' : 'Tín hiệu Chart'} · ${name} ${side}`,
-          body: `${lang === 'en' ? 'Signal price' : 'Giá tín hiệu'} ${signal.p.toLocaleString(lang === 'en' ? 'en-US' : 'vi-VN', { maximumFractionDigits: 6 })} · ${lang === 'en' ? 'Automated alert' : 'Tín hiệu tự động'}`,
-          url: `${site(lang)}/tools/chart?tab=signal&sig=${symbol}`,
-        })) });
+      if (row?.stale || !Array.isArray(row?.g) || !row.g.length) continue;
+      const triggerMin = symbol === 'vn30f1m' ? (row.triggerMin === 15 ? 15 : 60) : 5;
+      const hasReadTime = Number.isFinite(row.triggerReadAt);
+      const lastClose = hasReadTime ? Math.min(row.triggerReadAt, now) : now;
+      for (const signal of hasReadTime ? row.g : row.g.slice(-1)) {
+        if (!signal || ![0, 1].includes(signal.s) || !Number.isFinite(signal.p) || signal.p <= 0 || !Number.isFinite(signal.t)) continue;
+        // A forming candle in the saved snapshot cannot become confirmed merely by waiting.
+        const at = signal.t + triggerMin * MIN;
+        if (at > lastClose || now - at >= 35 * MIN) continue;
+        const side = signal.s === 1 ? 'LONG' : 'SHORT';
+        const srEntry = hasReadTime && Number.isFinite(signal.entry) && signal.entry > 0;
+        count += this.enqueue({ id: `signal:${symbol}:${signal.t}:${side}`, topic: 'signal', symbol, at, expires: at + 35 * MIN, srEntry,
+          payload: both(lang => {
+            const en = lang === 'en';
+            const label = srEntry ? (en ? 'S/R signal' : 'Tín hiệu S/R') : (en ? 'Chart signal' : 'Tín hiệu Chart');
+            const lines = [`${en ? 'Signal price' : 'Giá tín hiệu'}: ${price(signal.p, lang)}`];
+            if (srEntry) {
+              lines.unshift(`${en ? 'S/R entry' : 'Điểm vào S/R'}: ${price(signal.entry, lang)}`);
+              if (Number.isFinite(signal.x) && signal.x > 0) lines.push(`${en ? 'Initial stop' : 'Dừng lỗ ban đầu'}: ${price(signal.x, lang)}`);
+              lines.push(`${en ? 'Confirmed candle' : 'Nến xác nhận'}: ${triggerMin === 60 ? 'H1' : `M${triggerMin}`}`);
+            }
+            return { title: `${label} · ${name} ${side}`, body: lines.join('\n'), url: `${site(lang)}/tools/chart?tab=signal&sig=${symbol}` };
+          }) });
+      }
     }
     return count;
   }
@@ -265,19 +290,25 @@ export class PwaPush {
     const select = this.db.prepare(`SELECT u.locale, c.chat_id, c.lang AS chat_lang
       FROM telegram_chats c JOIN users u ON u.id=c.user_id
       WHERE c.chat_id=? AND u.id=? AND u.telegram_linked_at<=? AND ${TELEGRAM_SIGNAL}`);
-    const mark = this.db.prepare('UPDATE telegram_signal_delivery SET status=?,next_at=?,attempts=? WHERE event_id=? AND chat_id=?');
-    const claim = this.db.prepare(`UPDATE telegram_signal_delivery SET next_at=?,attempts=attempts+1
-      WHERE event_id=? AND chat_id=? AND status='queued' AND next_at<=? AND attempts=?`);
+    const admins = new Set((this.app.telegram?.adminChatIds || []).map(String));
     const now = this.app.now();
-    this.db.prepare(`UPDATE telegram_signal_delivery SET status='failed' WHERE status='queued'
-      AND event_id IN (SELECT id FROM pwa_events WHERE expires_at<=?)`).run(now);
-    const due = this.db.prepare(`SELECT q.*, e.source_at,e.expires_at,e.payload
-      FROM telegram_signal_delivery q JOIN pwa_events e ON e.id=q.event_id
-      WHERE q.status='queued' AND q.next_at<=? AND e.expires_at>? ORDER BY q.next_at LIMIT 120`).all(now, now);
+    const due = ['telegram_sr_admin_delivery', 'telegram_signal_delivery'].flatMap(table => {
+      this.db.prepare(`UPDATE ${table} SET status='failed' WHERE status='queued'
+        AND event_id IN (SELECT id FROM pwa_events WHERE expires_at<=?)`).run(now);
+      const mark = this.db.prepare(`UPDATE ${table} SET status=?,next_at=?,attempts=? WHERE event_id=? AND chat_id=?`);
+      const claim = this.db.prepare(`UPDATE ${table} SET next_at=?,attempts=attempts+1
+        WHERE event_id=? AND chat_id=? AND status='queued' AND next_at<=? AND attempts=?`);
+      const rows = this.db.prepare(`SELECT q.*, e.source_at,e.expires_at,e.payload
+        FROM ${table} q JOIN pwa_events e ON e.id=q.event_id
+        WHERE q.status='queued' AND q.next_at<=? AND e.expires_at>? ORDER BY q.next_at LIMIT 120`).all(now, now);
+      return rows.map(row => ({ row, mark, claim, admin: table === 'telegram_sr_admin_delivery' }));
+    }).sort((a, b) => a.row.next_at - b.row.next_at).slice(0, 120);
     let sent = 0;
-    for (const row of due) {
+    for (const { row, mark, claim, admin } of due) {
       const at = this.app.now();
-      const chat = at < row.expires_at && select.get(row.chat_id, row.user_id, row.source_at);
+      const chat = at < row.expires_at && (admin
+        ? admins.has(row.chat_id) && { chat_id: row.chat_id, locale: 'vi' }
+        : select.get(row.chat_id, row.user_id, row.source_at));
       if (!chat) { mark.run('failed', at, row.attempts, row.event_id, row.chat_id); continue; }
       const attempts = row.attempts + 1;
       const next = at + attempts * 2 * MIN;

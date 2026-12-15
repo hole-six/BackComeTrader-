@@ -464,6 +464,56 @@ describe('telegram bot', () => {
     assert.equal(await push.flushTelegramSignals(), 0);
   });
 
+  test('confirmed S/R alerts show the matching entry and reach each Telegram chat only once', async () => {
+    const prefs = enabled => alice.req('PUT', '/api/user/telegram', { json: { categories: [{ key: 'signal', enabled }] } });
+    const { pwaPush: push, telegram } = t.app;
+    const adminIds = telegram.adminChatIds;
+    const min = 60_000;
+    const signal = { s: 1, p: 91230, t: t.app.now() - 4 * min, x: 90700, entry: 91100 };
+    const btc = { g: [signal], triggerReadAt: t.app.now() };
+    const importBundle = coins => push.importSignal({ u: t.app.now(), engine: 'bct-pivot-v2', coins }, t.app.now());
+
+    await prefs(false);
+    importBundle({ btc });
+    assert.equal(await push.flushTelegramSignals(), 0);
+    t.advance(min);
+    importBundle({ btc });
+    assert.equal(await push.flushTelegramSignals(), 0);
+    btc.triggerReadAt = t.app.now();
+    btc.g.push({ s: 0, p: 90000, t: t.app.now(), entry: 90500 });
+    importBundle({ btc });
+    importBundle({ btc });
+    assert.equal(await push.flushTelegramSignals(), 2);
+    assert.equal(await push.flushTelegramSignals(), 0);
+    assert.equal(tg.sent(CHAT).length, 0);
+    for (const id of adminIds) {
+      const message = tg.last(id);
+      assert.match(message.text, /Tín hiệu S\/R · BTC LONG/);
+      assert.match(message.text, /Điểm vào S\/R: 91\.100\nGiá tín hiệu: 91\.230\nDừng lỗ ban đầu: 90\.700\nNến xác nhận: M5/);
+      assert.match(message.reply_markup.inline_keyboard[0][0].url, /\/vi\/tools\/chart\?tab=signal&sig=btc$/);
+    }
+
+    await prefs(true);
+    t.advance(15 * min);
+    const vnSignal = { s: 0, p: 1250, t: t.app.now() - 14 * min, x: 1260, entry: 1255 };
+    const vn30f1m = { g: [vnSignal], triggerMin: 15, triggerReadAt: t.app.now() };
+    telegram.adminChatIds = [...adminIds, String(CHAT)];
+    try {
+      importBundle({ vn30f1m });
+      assert.equal(await push.flushTelegramSignals(), 0);
+      t.advance(min);
+      vn30f1m.triggerReadAt = t.app.now();
+      importBundle({ vn30f1m });
+      assert.equal(await push.flushTelegramSignals(), 3);
+      assert.equal(await push.flushTelegramSignals(), 0);
+      assert.equal(tg.sent(CHAT).length, 1);
+      assert.match(tg.last(CHAT).text, /VN30F1M SHORT[\s\S]*Nến xác nhận: M15/);
+    } finally {
+      telegram.adminChatIds = adminIds;
+      await prefs(false);
+    }
+  });
+
   test('admin alerts go to every TELEGRAM_ADMIN_CHAT_ID: new consult lead, withdrawal, UID link, failed job, failed mail', async () => {
     const r = await t.client().req('POST', '/api/consult', { json: { name: 'Lead A', email: 'lead@x.co', phone: '0912345678', telegram: '@lead', exchange: 'Exness', website: '', locale: 'vi', source: 'page', page: '/vi/dang-ky-hoan-phi', fillMs: 6700 } });
     assert.equal(r.status, 201);

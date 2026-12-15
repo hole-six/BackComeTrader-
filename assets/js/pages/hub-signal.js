@@ -159,6 +159,7 @@
       while (e < ev.length && ev[e].at <= b.time) { if (ev[e].t === 'h') ph = ev[e].v; else pl = ev[e].v; e++; }
       if (ph != null && side !== 1 && b.high > ph) { side = 1; ne = b.open > ph ? b.open : ph; x = pl; entryI = n; g.push({ t: b.time * 1000, s: 1, p: b.high, x: rp(pl) }); }
       else if (pl != null && side !== 0 && b.low < pl) { side = 0; ne = b.open < pl ? b.open : pl; x = ph; entryI = n; g.push({ t: b.time * 1000, s: 0, p: b.low, x: rp(ph) }); }
+      if (o.includeEntry && side >= 0 && entryI === n) g[g.length - 1].entry = ne;
     }
     while (e < ev.length) { if (ev[e].t === 'h') ph = ev[e].v; else pl = ev[e].v; e++; } // pivots confirmed by the last closed bar
     st.ph = ph; st.pl = pl;
