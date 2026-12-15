@@ -1,4 +1,5 @@
 import { exnessPartnerGuides } from './exness-partner-guides.mjs';
+import { BATCH_GUIDES } from './batch/index.mjs';
 import { exnessCostGuides } from './exness-cost-guides.mjs';
 import { vantageCostGuides } from './vantage-cost-guides.mjs';
 import { rebateDefinitionGuides } from './rebate-definition-guides.mjs';
@@ -108,6 +109,7 @@ export const reconciliationGuides = {
   ...exnessTradeHistoryGuides,
   ...xmGlobalOperatingTermsGuides,
   ...xmGlobalTradeAccountGuides,
+  ...BATCH_GUIDES,
   'fxpayback-rebate-reconciliation': {
     title: bi('Đối soát khoản hoàn phí FXPayback', 'Reconciling FXPayback rebates'),
     lead: bi('Tra các mốc tính, hiển thị, rút và khiếu nại theo điều khoản FXPayback. BackComTrader biên soạn hướng dẫn và nhận hoa hồng từ các sàn đối tác của mình.',

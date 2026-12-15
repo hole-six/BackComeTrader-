@@ -2,6 +2,7 @@ import { fxClubCostGuides } from './fxclub-eurusd-comparisons.mjs';
 import { publishedSpreadGuides } from './published-spread-comparisons.mjs';
 import { fxClubSpreadRebateGuides } from './fxclub-spread-rebate-comparisons.mjs';
 import { BACKCOM_PROFILE_ID } from '../../src/config/geo-hub.mjs';
+import { BATCH_SECTION } from './batch/index.mjs';
 
 const bi = (vi, en) => ({ vi, en });
 
@@ -75,6 +76,9 @@ export const sections = [
       'exness-platform-log-collection', 'exness-official-support-and-otp', 'exness-performance-chart-interpretation',
       'xmglobal-order-execution-basics', 'xmglobal-execution-venue-and-price-checks'] },
 ];
+
+// drop-in batches (scripts/geo/batch/*-guides.mjs) join the section they declare
+for (const [guide, id] of Object.entries(BATCH_SECTION)) sections.find((section) => section.id === id).guides.push(guide);
 
 export const featured = [BACKCOM_PROFILE_ID, 'rebate-basics', 'when-to-choose-backcomtrader', 'forex-rebate-providers', 'change-ib-existing-account',
   'rebate-not-received', 'xauusd-rebate-cost', 'methodology'];

@@ -1,0 +1,515 @@
+// Safety checklists for rebate platforms, IB links and CFD accounts: register checks, passwords, partner conduct,
+// clone sites and fake support accounts, partner attribution, withdrawals and records, and what to do after a scam.
+// Every item cites a page that was read on 2026-12-15 (regulators, MetaQuotes, brokers' own pages and partner agreements,
+// Telegram, WhatsApp, Zalo, FTC, ICANN). Wording stays neutral: no named accusations, no legal or investment advice.
+const bi = (vi, en) => ({ vi, en });
+const src = (id, entity, url, label) => ({ id, entity, url, label });
+const chk = (vi, en) => bi(`Kiểm tra ngày 2026-12-15. ${vi}`, `Checked 2026-12-15. ${en}`);
+const item = (id, refs, question, answer, condition) => ({ id, refs, question, answer, condition });
+
+// regulators and consumer-protection pages
+const fcaProtect = src('fca-protect-yourself-scams', 'fca', 'https://www.fca.org.uk/consumers/protect-yourself-scams', 'FCA · Protect yourself from scams');
+const fcaChecker = src('fca-firm-checker', 'fca', 'https://www.fca.org.uk/consumers/fca-firm-checker', 'FCA · FCA Firm Checker');
+const fcaClone = src('fca-clone-firms', 'fca', 'https://www.fca.org.uk/consumers/clone-firms-individuals', 'FCA · Clone firms and individuals');
+const fcaScreen = src('fca-screen-sharing-scams', 'fca', 'https://www.fca.org.uk/consumers/screen-sharing-scams', 'FCA · Screen sharing scams');
+const fcaOnline = src('fca-online-trading-scams', 'fca', 'https://www.fca.org.uk/consumers/online-trading-scams', 'FCA · Online trading scams');
+const fcaRecovery = src('fca-recovery-room-scams', 'fca', 'https://www.fca.org.uk/consumers/recovery-room-scams', 'FCA · Recovery room scams');
+const fcaReport = src('fca-report-a-scam', 'fca', 'https://www.fca.org.uk/consumers/report-scam', 'FCA · Report a scam');
+const asicRegisters = src('asic-search-registers', 'asic', 'https://asic.gov.au/online-services/search-asics-registers/', 'ASIC · Search ASIC registers');
+const msCheck = src('moneysmart-check-before-invest', 'moneysmart', 'https://moneysmart.gov.au/check-and-report-scams/check-before-you-invest', 'Moneysmart (ASIC) · Check before you invest');
+const msAlert = src('moneysmart-investor-alert-list', 'moneysmart', 'https://moneysmart.gov.au/check-and-report-scams/investor-alert-list', 'Moneysmart (ASIC) · Investor alert list');
+const msSpot = src('moneysmart-spot-scam-website', 'moneysmart', 'https://moneysmart.gov.au/online-safety/how-to-spot-an-investment-scam-website', 'Moneysmart (ASIC) · How to spot an investment scam website');
+const msReport = src('moneysmart-report-investment-scam', 'moneysmart', 'https://moneysmart.gov.au/check-and-report-scams/report-an-investment-scam', 'Moneysmart (ASIC) · Report an investment scam');
+const scamwatchWhat = src('scamwatch-what-to-do', 'scamwatch', 'https://www.scamwatch.gov.au/protect-yourself/what-to-do-if-youve-been-scammed', 'Scamwatch · What to do if you’ve been scammed');
+const cysecCif = src('cysec-cypriot-investment-firms', 'cysec', 'https://www.cysec.gov.cy/en-GB/entities/investment-firms/cypriot/', 'CySEC · Investment firms (Cypriot) register');
+const cysecDomains = src('cysec-approved-domains', 'cysec', 'https://www.cysec.gov.cy/en-GB/entities/investment-firms/approved-domains/', 'CySEC · List of approved domains');
+const cysecNonApproved = src('cysec-non-approved-domains', 'cysec', 'https://www.cysec.gov.cy/en-GB/investor-protection/non-approved-domains/', 'CySEC · List of non approved domains');
+const cysecComplain = src('cysec-complaint-regarding-cifs', 'cysec', 'https://www.cysec.gov.cy/en-GB/investor-protection/how-to-complain/', 'CySEC · Complaint regarding CIFs');
+const cysecNonReg = src('cysec-complaints-non-regulated', 'cysec', 'https://www.cysec.gov.cy/en-GB/investor-protection/non-regulated/', 'CySEC · Complaints regarding non-regulated entities');
+const cysecOmbud = src('cysec-financial-ombudsman', 'cysec', 'https://www.cysec.gov.cy/en-GB/investor-protection/fin-ombud/', 'CySEC · Financial Ombudsman');
+const fsaCapital = src('fsa-sc-capital-markets', 'fsa-seychelles', 'https://fsaseychelles.sc/regulated-entities/capital-markets', 'FSA Seychelles · Capital Markets (regulated entities)');
+const fsaConsumer = src('fsa-sc-consumer-protection', 'fsa-seychelles', 'https://fsaseychelles.sc/consumer-protection', 'FSA Seychelles · Consumer Protection');
+const fsaComplaint = src('fsa-sc-complaint-handling', 'fsa-seychelles', 'https://fsaseychelles.sc/complaint-handling', 'FSA Seychelles · Complaint Handling');
+const fscaHome = src('fsca-home', 'fsca', 'https://www.fsca.co.za/', 'FSCA South Africa · Home');
+const iosco = src('iosco-i-scan', 'iosco', 'https://www.iosco.org/investor_protection/?subsection=investor_alerts_portal', 'IOSCO · I-SCAN investor alerts portal');
+const ftcScammed = src('ftc-what-to-do-if-scammed', 'ftc', 'https://consumer.ftc.gov/articles/what-do-if-you-were-scammed', 'FTC · What to do if you were scammed');
+const icann = src('icann-lookup', 'icann', 'https://lookup.icann.org/en', 'ICANN · Registration Data Lookup');
+const gsb = src('google-safe-browsing-report', 'google', 'https://safebrowsing.google.com/safebrowsing/report_phish/?hl=en', 'Google · Report a page to Safe Browsing');
+const nca = src('nca-tin-nhiem-mang-blacklist', 'nca-vietnam', 'https://tinnhiemmang.vn/website-lua-dao', 'Tín nhiệm mạng (NCA) · Danh sách đen và báo cáo website lừa đảo');
+
+// platform and messaging pages
+const mt5Auth = src('mt5-help-connect-account', 'metaquotes', 'https://www.metatrader5.com/en/terminal/help/startworking/authorization', 'MetaQuotes · MetaTrader 5 Help, Connect to an Account');
+const mt5Settings = src('mt5-help-platform-settings', 'metaquotes', 'https://www.metatrader5.com/en/terminal/help/startworking/settings', 'MetaQuotes · MetaTrader 5 Help, Platform Settings');
+const mt5Report = src('mt5-help-trading-report', 'metaquotes', 'https://www.metatrader5.com/en/terminal/help/trading/report', 'MetaQuotes · MetaTrader 5 Help, Trading Report');
+const telegram = src('telegram-faq', 'telegram', 'https://telegram.org/faq', 'Telegram · FAQ');
+const whatsapp = src('whatsapp-suspicious-messages', 'whatsapp', 'https://faq.whatsapp.com/en/general/28030005', 'WhatsApp Help Center · About suspicious messages and scams');
+const zaloBaoXau = src('zalo-help-bao-xau', 'zalo', 'https://help.zalo.me/huong-dan/chuyen-muc/bao-mat-va-rieng-tu/bao-xau-tai-khoan-zalo/', 'Zalo Help · Báo xấu tài khoản Zalo');
+const zaloHelp = src('zalo-help-home', 'zalo', 'https://help.zalo.me/', 'Zalo Help · Trang chủ');
+
+// brokers' own pages and agreements
+const exPwTypes = src('exness-password-types', 'exness', 'https://get.exness.help/hc/en-us/articles/360013783060-Exness-password-types', 'Exness Help Center · Exness password types');
+const exOfficial = src('exness-official-communication-channels', 'exness', 'https://get.exness.help/hc/en-us/articles/5204826954258-Official-communication-channels', 'Exness Help Center · Official communication channels');
+const exWdRules = src('exness-general-withdrawal-rules', 'exness', 'https://get.exness.help/hc/en-us/articles/19602193444124-General-withdrawal-rules', 'Exness Help Center · General withdrawal rules');
+const exIsRegulated = src('exness-is-exness-regulated', 'exness', 'https://get.exness.help/hc/en-us/articles/360014539320-Is-Exness-regulated', 'Exness Help Center · Is Exness regulated?');
+const exWhoPartner = src('exness-who-is-my-partner', 'exness', 'https://get.exness.help/hc/en-us/articles/360015519080-Can-I-find-out-who-my-partner-is', 'Exness Help Center · Can I find out who my partner is?');
+const exPartnerCode = src('exness-partner-code', 'exness', 'https://get.exness-affiliates.help/hc/en-us/articles/7503505279004-Your-partner-code', 'Exness Partner Help Center · Your partner code');
+const exScComplaints = src('exness-sc-complaints-policy', 'exness', 'https://www.exness.com/cdn/media/exnesssc/exness_sc_complaints_procedure_for_clients.pdf', 'Exness (SC) Ltd · Complaints Handling Policy v9, July 2026');
+const xmSupport = src('xm-contact-us', 'xm', 'https://www.xm.com/support', 'XM · Contact Us');
+const xmRegister = src('xm-registration-page', 'xm', 'https://www.xm.com/register/profile-account', 'XM · Registration');
+const xmAffiliate = src('xm-affiliation-agreement', 'xm', 'https://www.xm.com/assets/pdf/new/terms/XM-Partner-Program.pdf', 'XM · XM Affiliation Agreement');
+const xmAgreement = src('xmglobal-client-agreement', 'xm', 'https://cloud.xm-cdn.com/static/pdf/System-PDFs/XMGlobal-Client-Agreement-Terms-and-Conditions-of-Business.pdf?v=43d6950528674d36a248cad4091f10bc', 'XM Global · Client Agreement, Terms and Conditions of Business');
+const vPw = src('vantage-password-types', 'vantage', 'https://global.vantagehelpcenter.com/hc/en-us/articles/11494212202511-What-are-the-types-of-passwords-in-Vantage', 'Vantage Help Center · What are the types of passwords in Vantage?');
+const vReadOnly = src('vantage-read-only-status', 'vantage', 'https://global.vantagehelpcenter.com/hc/en-us/articles/15677961319567-Can-I-place-my-account-under-read-only-status', 'Vantage Help Center · Can I place my account under read-only status?');
+const vFake = src('vantage-fake-websites', 'vantage', 'https://global.vantagehelpcenter.com/hc/en-us/articles/10917767316879-How-to-differentiate-fake-websites-from-legitimate-Vantage-website', 'Vantage Help Center · How to differentiate fake websites from legitimate Vantage website?');
+const vAcademy = src('vantage-academy-is-forex-legit', 'vantage', 'https://www.vantagemarkets.com/academy/is-forex-trading-legit/', 'Vantage Academy · Is Forex Trading Legit? Warning Signs and Genuine Brokers');
+const vWdNotReceived = src('vantage-withdrawn-funds-not-received', 'vantage', 'https://global.vantagehelpcenter.com/hc/en-us/articles/10571596345359-Why-have-I-not-yet-received-my-withdrawn-funds', 'Vantage Help Center · Why have I not yet received my withdrawn funds?');
+const vWdRejected = src('vantage-withdrawal-rejected', 'vantage', 'https://global.vantagehelpcenter.com/hc/en-us/articles/10571527742607-Why-was-my-withdrawal-request-rejected', 'Vantage Help Center · Why was my withdrawal request rejected?');
+const vIbAgreement = src('vantage-ib-agreement-hybrid', 'vantage', 'https://partners.vantagemarkets.com/download/IB_Agreement_Hybrid.pdf', 'Vantage Global Prime Pty Ltd · Introducing Broker Agreement (Hybrid)');
+const vPartnersFaq = src('vantage-partners-faq', 'vantage', 'https://partners.vantagemarkets.com/faq/', 'Vantage Partners · FAQ for IB and CPA affiliate programs');
+const vIbMonitor = src('vantage-ib-monitor-clients', 'vantage', 'https://global.vantagehelpcenter.com/hc/en-us/articles/11253572602639-How-can-IB-partners-monitor-client-trading-activities', 'Vantage Help Center · How can IB partners monitor client trading activities?');
+const bctContact = src('bct-contact-us', 'backcomtrader', 'https://backcomtrader.vn/en/contact-us', 'BackComTrader · Contact');
+
+const agreementScope = bi(
+  'Mẫu thỏa thuận đã công bố, đọc ngày 2026-12-15; thỏa thuận áp dụng cho tài khoản của bạn có thể là phiên bản khác.',
+  'Published agreement text read on 2026-12-15; the agreement that applies to your account may be another version.');
+
+export const section = 'reference';
+export const guides = {
+  // ---------------------------------------------------------------------------------------------------------------
+  'rebate-safety-entity-register-checklist': {
+    title: bi('Checklist xác minh pháp nhân và giấy phép của sàn trên sổ đăng ký công khai',
+      'Checklist: verify a broker’s legal entity and regulator on public registers'),
+    lead: bi('Cách đối chiếu pháp nhân ghi trong hợp đồng với sổ đăng ký và danh sách cảnh báo của ASIC, FCA, CySEC, FSA Seychelles, FSCA và IOSCO trước khi nạp tiền.',
+      'How to match the legal entity in your agreement against the public registers and warning lists of ASIC, the FCA, CySEC, the Seychelles FSA, the FSCA and IOSCO before you deposit.'),
+    items: [
+      item('rsc-entity-what-to-copy-first', [vAcademy, msCheck],
+        bi('Tôi cần chép những thông tin nào từ hợp đồng khách hàng trước khi tra sổ đăng ký?',
+          'Which details should I copy from my client agreement before I search a register?'),
+        bi('Chép tên pháp nhân đầy đủ, số giấy phép hoặc số đăng ký, quốc gia cấp phép và tên miền website. Bài hướng dẫn của Vantage khuyên tra tên, số giấy phép và nơi cấp phép trên sổ đăng ký chính thức, rồi so tên pháp nhân, tên miền và tình trạng giấy phép với lời sàn tự nêu, thay vì chỉ tin website của sàn.',
+          'Copy the full legal name, the licence or registration number, the stated jurisdiction and the website domain. Vantage’s academy guide says to search the name, licence number and jurisdiction in the relevant official register, then compare the legal name, website domain and licence status with the firm’s claims instead of relying only on its own website.'),
+        chk('Moneysmart nêu các bước tương tự cho sổ đăng ký của Úc.', 'Moneysmart sets out the same kind of steps for the Australian register.')),
+      item('rsc-entity-asic-professional-registers', [asicRegisters, msCheck],
+        bi('Tôi tra giấy phép tài chính của Úc ở đâu trên trang của chính ASIC?',
+          'Where do I look up an Australian financial licence on ASIC’s own site?'),
+        bi('Trang “Search ASIC registers” liệt kê các sổ đăng ký của ASIC, trong đó có Professional registers search cho cá nhân và tổ chức được ASIC cấp phép. Moneysmart hướng dẫn nhập tên, ABN, ACN hoặc số giấy phép, chọn sổ của đơn vị được cấp phép, rồi kiểm tra website ghi trên sổ có khớp với website bạn được đưa hay không.',
+          'ASIC’s “Search ASIC registers” page lists its registers, including a Professional registers search for people and organisations licensed with ASIC. Moneysmart says to enter the name, ABN, ACN or licence number, choose the licensee register, and check that any website listed there matches the website you were given.'),
+        chk('Chỉ liên quan khi hợp đồng của bạn nêu một pháp nhân tự nhận có giấy phép của ASIC.', 'Relevant only when your agreement names an entity that claims an ASIC licence.')),
+      item('rsc-entity-fca-firm-checker-match', [fcaProtect, fcaChecker],
+        bi('Khi dùng FCA Firm Checker, tôi có cần đối chiếu gì ngoài tên công ty không?',
+          'Do I need to match more than the firm name when I use the FCA Firm Checker?'),
+        bi('Có. FCA yêu cầu đối chiếu mã số công ty (FRN) và thông tin liên hệ bạn được đưa với Firm Checker. Nếu sổ không liệt kê thông tin liên hệ, hoặc công ty nói chúng đã cũ, hãy gọi FCA theo số 0800 111 6768. Vào Firm Checker bằng địa chỉ chính thức của FCA, không qua liên kết trong email hay trên website của công ty.',
+          'Yes. The FCA says to check that the firm reference number (FRN) and the contact details you were given match the Firm Checker. If no contact details are listed, or the firm says they are out of date, call the FCA on 0800 111 6768. Reach the Firm Checker at the FCA’s own address, never through a link in an email or on the firm’s site.'),
+        chk('Áp dụng cho công ty tự nhận được FCA cấp phép; với công ty nước ngoài, FCA khuyên tra thêm cơ quan quản lý ở nước đó.',
+          'For firms claiming FCA authorisation; the FCA advises checking overseas regulators for overseas firms.')),
+      item('rsc-entity-clone-copies-details', [fcaClone, msCheck],
+        bi('Trang giả mạo có thể sao chép tên, địa chỉ và số giấy phép của một công ty thật không?',
+          'Can a fake site copy a real firm’s name, address and licence number?'),
+        bi('Có. FCA mô tả “clone firm” là bên dùng tên, địa chỉ hoặc FRN của công ty thật, sao chép website với thay đổi nhỏ như số điện thoại, và có thể nói thông tin liên hệ trên sổ đã cũ. FCA cho biết Firm Checker và sổ đăng ký được cập nhật trung bình khoảng 24 giờ một lần.',
+          'Yes. The FCA describes “clone firms” that use a genuine firm’s name, address or firm reference number, copy its website with small changes such as the phone number, and may claim the register’s contact details are out of date. The FCA says it updates the Firm Checker and the register about every 24 hours.'),
+        chk('Moneysmart (ASIC) mô tả cùng thủ thuật: dùng số giấy phép của đơn vị khác hoặc mạo danh doanh nghiệp được cấp phép.',
+          'Moneysmart (ASIC) describes the same trick: using another entity’s licence number or impersonating a licensed business.')),
+      item('rsc-entity-cysec-register-and-domains', [cysecCif, cysecDomains, cysecNonApproved],
+        bi('CySEC công bố dữ liệu giấy phép của công ty đầu tư Síp và danh sách tên miền ở đâu?',
+          'Where does CySEC publish a Cypriot firm’s licence data and the website domains it lists?'),
+        bi('Sổ công ty đầu tư Síp của CySEC hiển thị số giấy phép, ngày cấp, số đăng ký công ty và tên thương mại được duyệt. Danh sách tên miền được duyệt ghép từng công ty với website của họ; danh sách tên miền không được duyệt liệt kê địa chỉ kèm ngày. Hãy đối chiếu tên miền bạn nhận được với cả hai danh sách.',
+          'CySEC’s register of Cypriot investment firms shows the licence number, licence date, company registration number and any approved trade names. Its list of approved domains pairs each firm with its websites, and its list of non-approved domains gives addresses with a date. Compare the domain you were given with both lists.'),
+        chk('Chỉ liên quan khi hợp đồng nêu một công ty đầu tư Síp (CIF); các danh sách thay đổi theo thời gian.',
+          'Relevant only when your agreement names a Cypriot investment firm (CIF); the lists change over time.')),
+      item('rsc-entity-fsa-seychelles-no-licence-numbers', [fsaCapital, fsaConsumer],
+        bi('Danh sách Securities Dealer của FSA Seychelles có hiển thị số giấy phép để tôi đối chiếu không?',
+          'Does the Seychelles FSA list of Securities Dealers show licence numbers I can match?'),
+        bi('Không. Ngày 2026-12-15, trang Capital Markets của FSA liệt kê Securities Dealer và đại diện của họ với địa chỉ, điện thoại, email và website nhưng không có số giấy phép. Hãy đối chiếu tên pháp nhân và website trên trang đó, lấy số giấy phép từ trang pháp lý của sàn, và hỏi FSA qua email trên trang Consumer Protection nếu cần xác nhận.',
+          'No. On 2026-12-15 the FSA’s Capital Markets page listed Securities Dealers and Securities Dealer Representatives with address, phone, e-mail and website, but no licence numbers. Match the entity name and website there, take the licence number from the broker’s own legal page, and use the e-mail on the FSA’s Consumer Protection page if you need confirmation.'),
+        chk('Danh sách có thể thay đổi; chỉ áp dụng khi hợp đồng nêu một pháp nhân Seychelles.',
+          'The list can change; relevant only when your agreement names a Seychelles entity.')),
+      item('rsc-entity-fsca-fsp-search', [fscaHome, exIsRegulated],
+        bi('Tôi kiểm tra một nhà cung cấp dịch vụ tài chính Nam Phi trên trang FSCA như thế nào?',
+          'How do I check a South African financial services provider on the FSCA site?'),
+        bi('Trang chủ FSCA có liên kết “Check if a firm is authorised” tới FSP Search của các nhà cung cấp dịch vụ tài chính được cấp phép, cùng mục Warnings and Alerts nêu cá nhân hoặc tổ chức có thể đang kinh doanh trái phép. Trang trợ giúp của Exness nêu FSP số 51024 cho Exness ZA (PTY) Ltd, là loại số bạn nhập để tra.',
+          'The FSCA home page links “Check if a firm is authorised” to its FSP Search of authorised providers, and has a Warnings and Alerts section naming individuals or entities that may be conducting unauthorised business. Exness’s help page states FSP number 51024 for Exness ZA (PTY) Ltd, the kind of number you enter.'),
+        chk('Đã đọc trang chủ FSCA và trang “Is Exness regulated?”; chưa chạy tra cứu số 51024. Chỉ áp dụng khi hợp đồng nêu pháp nhân do FSCA cấp phép.',
+          'Both pages were read; the lookup of number 51024 itself was not run. Relevant only when your agreement names an FSCA-authorised entity.')),
+      item('rsc-entity-iosco-i-scan', [iosco],
+        bi('Có nơi nào tra cảnh báo của nhiều cơ quan quản lý cùng lúc không?',
+          'Is there one place to search warnings from many regulators at once?'),
+        bi('Có. Cổng I-SCAN của IOSCO tập hợp cảnh báo do các cơ quan quản lý thành viên gửi lên. IOSCO gợi ý tra tên công ty, website hoặc nhà cung cấp, thử nhiều cách viết vì kẻ lừa đảo hay đổi nhẹ tên, và đọc cơ quan nào ra cảnh báo, về tên, website hay email nào. IOSCO không tự xác minh các cảnh báo.',
+          'Yes. IOSCO’s I-SCAN portal collects alerts submitted by its member regulators. It suggests searching the company name, website or provider, trying several spellings because scammers make small changes, and reading which regulator issued each alert and for which name, website or e-mail. IOSCO does not verify the alerts itself.'),
+        chk('Một cảnh báo là manh mối cần đọc kỹ, không phải kết luận cuối cùng.', 'An alert is a lead to read carefully, not a final verdict.')),
+      item('rsc-entity-not-listed-not-trusted', [msAlert, iosco],
+        bi('Tên không có trong danh sách cảnh báo thì có nghĩa là đáng tin không?',
+          'If a name is not on a warning list, does that mean I can trust it?'),
+        bi('Không. Moneysmart nói rằng không thấy tên trong danh sách cảnh báo nhà đầu tư của ASIC không có nghĩa là đáng tin, và danh sách không đầy đủ. IOSCO cũng cho biết công ty không có trong I-SCAN vẫn cần kiểm tra thêm, ví dụ trên trang cơ quan quản lý trong nước. Chưa có cảnh báo chỉ là chưa có thông tin.',
+          'No. Moneysmart says that if you cannot find a name on ASIC’s investor alert list it does not mean you can trust it, and that the list is not exhaustive. IOSCO likewise says a firm missing from I-SCAN still calls for extra checks, such as your domestic regulator’s website. No warning yet means no information yet.'),
+        chk('Danh sách của ASIC dành cho nhà đầu tư Úc; I-SCAN tổng hợp cảnh báo của nhiều nước.', 'ASIC’s list targets Australian consumers; I-SCAN collects alerts from many countries.')),
+      item('rsc-entity-licence-is-not-protection', [msCheck, fcaChecker, cysecComplain],
+        bi('Số giấy phép trên website của sàn có nghĩa là cơ quan quản lý bảo chứng cho sàn, hay tiền của tôi được bảo vệ không?',
+          'Does a licence number on a broker’s site mean the regulator vouches for the firm or that my money is protected?'),
+        bi('Không tự động. Moneysmart nêu giấy phép AFS không có nghĩa ASIC bảo chứng cho công ty hay sản phẩm. FCA Firm Checker cho biết công cụ không thể xác nhận việc bồi thường hay hòa giải viên chắc chắn áp dụng. CySEC nêu rõ không có quyền buộc hoàn trả. Hãy hỏi chương trình bảo vệ nào (nếu có) áp dụng cho pháp nhân của bạn và đọc hợp đồng.',
+          'Not by itself. Moneysmart says an AFS licence does not mean ASIC endorses the firm or product. The FCA Firm Checker says it cannot confirm that compensation or ombudsman protection will definitely apply. CySEC says it has no restitution powers. Ask which scheme, if any, covers your entity, and read your agreement.'),
+        chk('Mỗi cơ quan mô tả phạm vi của chính mình; mức bảo vệ phụ thuộc pháp nhân và nơi cấp phép.',
+          'Each body describes its own scope; protection depends on the entity and the licensing jurisdiction.')),
+    ],
+  },
+
+  // ---------------------------------------------------------------------------------------------------------------
+  'rebate-safety-password-access-checklist': {
+    title: bi('Checklist mật khẩu giao dịch, mật khẩu nhà đầu tư và quyền truy cập tài khoản',
+      'Checklist: master password, investor password and who may access your account'),
+    lead: bi('Phân biệt mật khẩu master, investor, money và trader trên MetaTrader 5, xem sàn nói gì về việc chia sẻ mật khẩu và biết các bước đầu tiên khi lỡ lộ thông tin đăng nhập.',
+      'Tell the MetaTrader 5 master, investor, money and trader passwords apart, see what brokers say about sharing them, and know the first steps if a login is exposed.'),
+    items: [
+      item('rsc-pw-four-mt5-access-types', [mt5Settings],
+        bi('MetaTrader 5 có những loại mật khẩu truy cập nào, và loại nào chỉ xem hoặc chỉ quản lý tiền?',
+          'Which password types does MetaTrader 5 define, and which one is view-only or cash-only?'),
+        bi('MetaQuotes liệt kê bốn loại: Master (toàn quyền), Investor (chỉ đọc, xem được thông tin nhưng không thay đổi), Money (chỉ thao tác tiền: nạp, rút, chuyển) và Trader (chỉ giao dịch). Máy chủ của sàn có dùng đủ bốn loại hay không là việc cần hỏi sàn, đừng mặc định.',
+          'MetaQuotes lists four: Master (full access, all operations), Investor (read-only, information can be viewed but not changed), Money (cash operations only: depositing, withdrawing, transferring) and Trader (trading only). Whether your broker’s server uses all four is a question for the broker, so do not assume.'),
+        chk('Theo trang Platform Settings của MetaTrader 5 bản máy tính.', 'From the Platform Settings page of the MetaTrader 5 desktop help.')),
+      item('rsc-pw-master-controls-others', [mt5Settings, mt5Auth],
+        bi('Ai biết mật khẩu master thì có đổi được các mật khẩu khác của tài khoản không?',
+          'If someone knows my master password, can they change my other MT5 passwords too?'),
+        bi('Có, theo MetaQuotes: hộp thoại đổi mật khẩu yêu cầu mật khẩu master hiện tại rồi cho chọn loại truy cập cần đổi. Khi buộc đổi mật khẩu master, các mật khẩu investor, money và trader cũng bị vô hiệu. Vì vậy chia sẻ mật khẩu master là trao quyền kiểm soát mọi loại truy cập khác, không chỉ quyền giao dịch.',
+          'Yes, according to MetaQuotes: the password-change dialog asks for the current master password and then lets you pick which access type to change. A forced master-password change also invalidates the investor, money and trader passwords. Sharing the master password therefore hands over control of every other access type, not only trading.'),
+        chk('Sàn có thể bổ sung quy định riêng trên máy chủ của họ.', 'Your broker may add its own rules on its server.')),
+      item('rsc-pw-investor-three-sources-compared', [mt5Auth, vReadOnly, exPwTypes],
+        bi('MetaQuotes, Vantage và Exness có mô tả mật khẩu nhà đầu tư (chỉ xem) giống nhau không?',
+          'Do MetaQuotes, Vantage and Exness describe the investor or read-only password the same way?'),
+        bi('Về bản chất là có: cả ba đều mô tả quyền chỉ xem. MetaQuotes nói quyền investor cho xem trạng thái tài khoản nhưng không giao dịch; Vantage nói xem được lệnh mở, lịch sử và biểu đồ mà không có chức năng giao dịch; Exness nói mật khẩu chỉ đọc cho bên thứ ba quyền hạn chế, tắt giao dịch và không được trùng mật khẩu giao dịch.',
+          'In substance, yes: all three describe view-only access. MetaQuotes says investor access shows account status and cannot trade; Vantage says it lets someone view open trades, history and charts without trading functions; Exness says read-only access gives a third party limited access with all trading disabled and must differ from the trading password.'),
+        chk('Mỗi trang mô tả nền tảng hoặc sàn của chính nó; không trang nào xếp việc rút tiền vào quyền của mật khẩu chỉ xem.',
+          'Each page describes its own platform or broker; none of the three lists withdrawals as a right of the view-only password.')),
+      item('rsc-pw-investor-cannot-withdraw', [vPw, mt5Settings],
+        bi('Ai chỉ có mật khẩu nhà đầu tư của tôi thì có rút được tiền không?',
+          'Can someone who only has my investor password withdraw money?'),
+        bi('Không, theo trang của Vantage: nạp, rút và chuyển tiền gắn với mật khẩu Client Portal, còn mật khẩu nhà đầu tư chỉ cho quyền đọc đối với tài khoản giao dịch. Loại Money của MetaQuotes cũng tách riêng khỏi Investor. Tuy vậy quyền chỉ xem vẫn lộ lệnh đang mở và lịch sử, nên chỉ chia sẻ khi thật cần.',
+          'No, going by Vantage’s page: deposits, withdrawals and transfers sit behind the Client Portal password, while the investor password gives read-only access to the trading account. MetaQuotes’s cash-only Money type is also separate from Investor. A read-only login still exposes open trades and history, so share it only when needed.'),
+        chk('Mô tả của Vantage; sàn khác có thể tổ chức mật khẩu khác.', 'Vantage’s description; other brokers may organise passwords differently.')),
+      item('rsc-pw-liability-for-shared-login', [xmAgreement, vReadOnly],
+        bi('Nếu tôi đưa đăng nhập cho người khác, ai chịu trách nhiệm về lệnh đặt bằng đăng nhập đó?',
+          'If I give my login to someone else, who is responsible for trades placed with it?'),
+        bi('Theo hợp đồng khách hàng XM Global thì là bạn: điều 35.4 yêu cầu giữ bí mật mã truy cập và nêu bạn chịu trách nhiệm với mọi giao dịch thực hiện bằng mã đó, kể cả khi sai trái. Vantage dặn không bao giờ chia sẻ mật khẩu giao dịch master vì nó cho phép thực hiện lệnh. Hãy coi việc cho mượn đăng nhập như chính bạn đặt lệnh.',
+          'Under XM Global’s client agreement you are: clause 35.4 says to keep Access Codes secret and that you will be liable for all transactions executed with them, even if wrongful. Vantage says never to share the master trading password because it provides access to execute trades. Treat a shared login as your own action.'),
+        chk('Hợp đồng của XM Global Limited (Belize), ngày tệp 2026-11-16; pháp nhân khác và sàn khác có câu chữ riêng.',
+          'XM Global Limited (Belize) agreement, file dated 2026-11-16; other entities and brokers have their own wording.')),
+      item('rsc-pw-support-never-asks-for-password', [exPwTypes, vPw],
+        bi('Bộ phận hỗ trợ của sàn có bao giờ hỏi mật khẩu của tôi không, và họ dùng gì để xác minh tôi?',
+          'Will broker support ever ask for my password, and what does it use to verify me?'),
+        bi('Exness nêu hỗ trợ sẽ không bao giờ yêu cầu bạn cung cấp mật khẩu; chỉ Support PIN được dùng để xác minh chủ tài khoản. Vantage đề nghị gửi nền tảng, số tài khoản và ảnh chụp lỗi, đồng thời dặn che mật khẩu và mã xác minh trước. Cuộc chat nào đòi mật khẩu của bạn cần được kiểm tra lại qua kênh chính thức của sàn.',
+          'Exness says support will never ask you to provide a password; only the Support PIN verifies account ownership. Vantage asks for the platform, account number and an error screenshot, and tells you to hide passwords and verification codes first. A chat that asks for your password deserves a check through the broker’s official channel.'),
+        chk('Theo hai trang trợ giúp; sàn khác cần đọc trang của chính họ.', 'From the two help pages; for another broker read its own pages.')),
+      item('rsc-pw-complaint-policy-investor-password', [exScComplaints, exPwTypes],
+        bi('Quy trình khiếu nại chính thức của sàn có thể yêu cầu mật khẩu nhà đầu tư dù hỗ trợ nói không hỏi mật khẩu không?',
+          'Can a formal complaint process ask for my investor password even though support says it never asks for passwords?'),
+        bi('Chính sách khiếu nại của Exness (SC) Ltd nêu rằng khi xử lý, sàn có thể yêu cầu thêm thông tin, gồm mật khẩu nhà đầu tư bí mật của bạn. Trang mật khẩu của Exness lại nói hỗ trợ không bao giờ hỏi mật khẩu. Hãy chỉ cung cấp trong phiếu hoặc khiếu nại do chính bạn mở qua kênh chính thức, và hỏi bằng văn bản cần loại mật khẩu nào.',
+          'Exness (SC) Ltd’s complaints policy says that during handling it may require additional information, including your secret investor password. Exness’s password page says support never asks for a password. Reconcile the two by giving a credential only inside a ticket or complaint you opened through official channels, and ask in writing which one is needed.'),
+        chk('Chính sách khiếu nại v9 (tháng 7/2026) của Exness (SC) Ltd; pháp nhân Exness khác có chính sách riêng.',
+          'Complaints Handling Policy v9 (July 2026) of Exness (SC) Ltd; other Exness entities have their own policies.')),
+      item('rsc-pw-after-login-exposed', [vFake, ftcScammed],
+        bi('Tôi lỡ nhập đăng nhập vào một trang có thể giả mạo: việc đầu tiên cần làm là gì?',
+          'I typed my login into a page that may be fake: what do I do first?'),
+        bi('Đổi ngay các mật khẩu bị ảnh hưởng qua kênh đáng tin: Vantage dặn làm vậy và liên hệ hỗ trợ. FTC bổ sung: nếu còn đăng nhập được, hãy đặt mật khẩu mới đủ mạnh, đổi cả nơi bạn dùng lại mật khẩu đó và bật xác thực hai yếu tố. Nếu đã cho truy cập thiết bị, hãy cập nhật phần mềm bảo mật, quét máy rồi đổi mật khẩu lần nữa.',
+          'Change the affected passwords at once through a trusted channel: Vantage says to do this and to contact support. The FTC adds that if you can still log in you should set a new strong password, change it anywhere you reused it, and turn on two-factor authentication. If you also gave access to your device, update security software, scan and change passwords again.'),
+        chk('FTC là cơ quan của Mỹ, lời khuyên mang tính chung; Vantage nói về tài khoản Vantage.',
+          'The FTC is a US agency and its advice is general; Vantage’s advice concerns Vantage accounts.')),
+      item('rsc-pw-never-share-screen', [fcaScreen, fcaProtect],
+        bi('Tôi có nên cho “người hỗ trợ” hay “quản lý tài khoản” chia sẻ màn hình hoặc điều khiển máy từ xa không?',
+          'Should I let a “helper” or “account manager” share my screen or control my computer?'),
+        bi('Không. FCA khuyên không bao giờ chia sẻ màn hình với một công ty, kể cả công ty bạn tự tìm và tự liên hệ, vì kẻ lừa đảo yêu cầu cài công cụ như AnyDesk, Microsoft Teams, TeamViewer hoặc Zoom rồi truy cập tài khoản tài chính của bạn. FCA cũng dặn không chia sẻ mật khẩu cho ai và không cài phần mềm từ nguồn không tin cậy.',
+          'No. The FCA says never to share your screen with a firm, even one you found and contacted yourself, because scammers ask you to install tools such as AnyDesk, Microsoft Teams, TeamViewer or Zoom and then reach your accounts, such as online banking. It also says not to share passwords with anyone or install software from untrusted sources.'),
+        chk('Lời khuyên của FCA áp dụng cho mọi bên đề nghị chia sẻ màn hình, không riêng công ty Anh.',
+          'The FCA’s advice applies to anyone who asks to share your screen, not only to UK firms.')),
+    ],
+  },
+
+  // ---------------------------------------------------------------------------------------------------------------
+  'rebate-safety-partner-conduct-checklist': {
+    title: bi('Checklist điều đối tác IB được phép và không được làm theo thỏa thuận của sàn',
+      'Checklist: what an introducing partner may and may not do under broker agreements'),
+    lead: bi('Đối chiếu lời mời hoàn phí với điều khoản đối tác mà XM và Vantage công bố: quyền vào tài khoản, tiền nạp, lời hứa lợi nhuận, tên miền và việc sàn phê duyệt ưu đãi.',
+      'Compare a rebate offer with the partner terms XM and Vantage publish: account access, deposits, profit promises, domain names and whether the broker approves the rebate.'),
+    items: [
+      item('rsc-partner-no-login-or-trading', [vIbAgreement, xmAffiliate],
+        bi('Thỏa thuận đối tác của sàn có cho phép đối tác giới thiệu đăng nhập hoặc giao dịch thay tôi không?',
+          'Does a broker’s partner agreement let an introducing partner log in to my account or trade for me?'),
+        bi('Các mẫu đã công bố nói không. Thỏa thuận IB của Vantage Global Prime (điều 4.2.15) cấm IB đăng nhập tài khoản khách hoặc giao dịch thay họ. Thỏa thuận affiliate của XM (điều 7.1) cấm affiliate nhận hay chuyển lệnh của khách, định hướng việc giao dịch hay nạp tiền của khách, và đưa tư vấn đầu tư hoặc quản lý tài khoản thay khách.',
+          'The published templates say no. Vantage Global Prime’s IB agreement (clause 4.2.15) bars an IB from logging in to client accounts or trading on their behalf. XM’s affiliation agreement (clause 7.1) says an affiliate shall not receive or send client orders, shall not direct clients’ trading or funding choices and shall not give investment advice or discretionary management.'),
+        bi('Mẫu IB hybrid của Vantage Global Prime Pty Ltd và Thỏa thuận affiliate XM của Trading Point of Financial Instruments Ltd (tệp ghi năm 2021), đọc ngày 2026-12-15; phiên bản áp dụng cho bạn có thể khác.',
+          'Vantage Global Prime Pty Ltd hybrid IB template and the XM Affiliation Agreement of Trading Point of Financial Instruments Ltd (file dated 2021), read 2026-12-15; the version that applies to you may differ.')),
+      item('rsc-partner-no-client-money', [vIbAgreement, xmAffiliate, xmAgreement],
+        bi('Đối tác giới thiệu có được giữ tiền nạp của tôi hoặc chuyển tiền ra khỏi tài khoản của tôi không?',
+          'May an introducing partner hold my deposit or move money out of my account?'),
+        bi('Không theo các tài liệu này. Mẫu IB của Vantage cấm nhận tiền để ký quỹ hay bảo đảm lệnh (4.3.1) và cấm ra lệnh chuyển tiền khỏi tài khoản khách nếu khách chưa cho phép bằng văn bản (4.3.2). Thỏa thuận affiliate XM cấm chuyển tiền cho XM thay khách (7.1(j)); hợp đồng XM Global không nhận trách nhiệm với tiền không nạp trực tiếp vào XM (74.10).',
+          'Not under these documents. Vantage’s IB template bars taking money to margin or secure a trade (4.3.1) and instructing transfers out of a client account unless the client authorises it in writing (4.3.2). XM’s affiliation agreement bars sending money to XM for clients (7.1(j)), and XM Global’s client agreement accepts no responsibility for funds not deposited directly with it (74.10).'),
+        bi('Mẫu đã công bố, đọc ngày 2026-12-15. Mẫu IB của Vantage còn điều 4.4 về việc IB chuyển các khoản tiền khách đã trả cho Vantage trong ngày, nên hãy hỏi sàn bằng văn bản hướng dẫn thanh toán nào áp dụng cho bạn.',
+          'Published agreement text read on 2026-12-15. Vantage’s template also has clause 4.4 on an IB passing on, the same day, funds received from clients that are due to Vantage, so ask the broker in writing which payment instructions apply to you.')),
+      item('rsc-partner-no-profit-promises', [vPartnersFaq, vIbAgreement, xmAffiliate],
+        bi('Đối tác hoàn phí có được hứa lợi nhuận giao dịch hoặc đưa lời khuyên giao dịch không?',
+          'Can a rebate partner promise trading profits or give trading advice?'),
+        bi('Không. Câu hỏi thường gặp của Vantage Partners liệt kê điều cần tránh: hứa lợi nhuận phi thực tế, mạo danh Vantage và tư vấn giao dịch không phép; mẫu IB coi lời hứa về lợi suất là nội dung gây hiểu lầm (4.2.16). Thỏa thuận affiliate XM cấm tư vấn đầu tư và khai sai về dịch vụ hay giấy phép của XM (7.1(e), (g)).',
+          'No. Vantage Partners’ FAQ lists marketing to avoid: promising unreasonable profits, impersonating Vantage and giving unlicensed trading advice, and its IB template treats promises about returns as misleading content (4.2.16). XM’s affiliation agreement bars investment advice and misrepresenting XM’s services or licences (7.1(e), (g)).'),
+        agreementScope),
+      item('rsc-partner-rebate-needs-broker-approval', [vIbAgreement],
+        bi('Sàn có phải phê duyệt ưu đãi hoàn phí của đối tác IB không?',
+          'Does a broker have to approve an introducing partner’s rebate offer?'),
+        bi('Trong thỏa thuận IB đã công bố của Vantage Global Prime thì có: điều 4.2.20 cấm IB lập chương trình thưởng cho khách khi đăng ký, kể cả mọi dạng thỏa thuận hoàn phí, nếu chưa có sự chấp thuận trước của Vantage. Bạn có thể hỏi dịch vụ hoàn phí sự chấp thuận nào của sàn áp dụng cho loại tài khoản của bạn và lưu câu trả lời bằng văn bản.',
+          'In Vantage Global Prime’s published IB agreement, yes: clause 4.2.20 bars an IB from setting up any promotion giving clients rewards for registering, including any kind of rebate deal, without Vantage’s prior approval. You can ask the rebate service which broker approval covers your account type and keep the reply in writing.'),
+        bi('Mẫu IB hybrid của Vantage Global Prime Pty Ltd, đọc ngày 2026-12-15 (mẫu còn chỗ ngày MM/DD/YYYY); pháp nhân Vantage khác và sàn khác có thể viết khác.',
+          'Vantage Global Prime Pty Ltd hybrid IB template, read 2026-12-15 (the template still shows a MM/DD/YYYY date placeholder); other Vantage entities and other brokers may word this differently.')),
+      item('rsc-partner-name-in-domain', [xmAffiliate, vIbAgreement],
+        bi('Website hoặc tài khoản mạng xã hội của đối tác có được dùng tên sàn trong địa chỉ không?',
+          'May a partner’s website or social account use the broker’s name in its address?'),
+        bi('Không theo các tài liệu này. Thỏa thuận affiliate XM cấm đăng ký hoặc vận hành tên miền chứa “XM” hay “Trading Point” và cấm dùng logo XM khi chưa có văn bản cho phép (4.4). Mẫu IB của Vantage cấm đăng ký tên “Vantage” làm tên miền hoặc tên tài khoản khi chưa có văn bản đồng ý của Vantage, và cấm tự nhận được ủy quyền cung cấp dịch vụ thay Vantage (4.2.12, 4.2.13).',
+          'Not under these documents. XM’s affiliation agreement bars affiliates from registering or operating a domain name containing “XM” or “Trading Point” and from using XM logos without written authorisation (4.4). Vantage’s IB template bars registering the name “Vantage” as a domain or account name without Vantage’s written consent, and holding out as authorised to supply services for Vantage (4.2.12, 4.2.13).'),
+        bi('Một tên miền có chứa tên sàn là lý do để hỏi sàn, chưa phải bằng chứng sai phạm. Mẫu đã công bố, đọc ngày 2026-12-15.',
+          'A domain that contains a broker’s name is a reason to ask the broker, not proof of wrongdoing. Published agreement text read on 2026-12-15.')),
+      item('rsc-partner-ib-portal-needs-account-numbers', [vIbMonitor],
+        bi('IB của Vantage cần mật khẩu của tôi hay chỉ cần số tài khoản để xem báo cáo hoàn phí?',
+          'Does a Vantage IB need my password to see my rebate report, or only my account number?'),
+        bi('Trang trợ giúp của Vantage dành cho IB liệt kê điều kiện gồm tài khoản IB đang hoạt động, quyền vào IB Portal, thông tin đăng nhập của chính đối tác, số tài khoản khách hàng và khoảng thời gian. Mật khẩu của khách không nằm trong danh sách. IB chạy Rebate Report trong cổng cho các tài khoản và ngày đã chọn.',
+          'Vantage’s help page for IBs lists an active IB account, IB Portal access, the partner’s own login credentials, the client account numbers and a date range as the requirements. Client passwords are not on that list. The IB runs the Rebate Report in the portal for the selected accounts and dates.'),
+        chk('Mô tả báo cáo từ phía IB của Vantage; không nói về sàn khác.', 'Describes Vantage’s IB-side report; it says nothing about other brokers.')),
+      item('rsc-partner-not-broker-staff', [xmAffiliate, vIbAgreement],
+        bi('Đối tác hoàn phí có phải nhân viên hay đại diện của sàn không?',
+          'Is a rebate partner an employee or agent of the broker?'),
+        bi('Theo thỏa thuận affiliate XM thì không: affiliate cam kết độc lập, không phải đại diện hay nhân viên của XM, và không được tự nhận là một phần của XM (7.1(d), 4.4(b)). Mẫu IB của Vantage cũng cấm tự nhận được ủy quyền cung cấp dịch vụ tài chính thay Vantage (4.2.13). Ai nói “tôi làm ở sàn” cần được kiểm tra qua kênh chính thức của sàn.',
+          'Under XM’s affiliation agreement, no: the affiliate warrants that it is independent, not an agent, employee or representative of XM, and may not hold itself out as part of XM (7.1(d), 4.4(b)). Vantage’s IB template likewise bars holding out as authorised to supply services on Vantage’s behalf (4.2.13). A contact who says “I work at the broker” deserves a check on the broker’s own channel.'),
+        agreementScope),
+    ],
+  },
+
+  // ---------------------------------------------------------------------------------------------------------------
+  'rebate-safety-clone-site-fake-support-checklist': {
+    title: bi('Checklist nhận diện trang nhái và tài khoản hỗ trợ giả trên Telegram, Zalo, WhatsApp',
+      'Checklist: spot clone sites and fake support accounts on Telegram, Zalo and WhatsApp'),
+    lead: bi('Cách đối chiếu kênh hỗ trợ với trang liên hệ chính thức, đọc dấu hiệu cảnh báo của Telegram, Zalo, WhatsApp, kiểm tra địa chỉ website và báo cáo tài khoản hoặc trang giả.',
+      'How to compare a support handle with the official contact page, read the warning signs Telegram, Zalo and WhatsApp publish, check a web address and report a fake account or page.'),
+    items: [
+      item('rsc-clone-contact-page-compare', [bctContact, msSpot],
+        bi('Làm sao xác nhận tài khoản hỗ trợ thật của một dịch vụ hoàn phí trước khi nhắn tin?',
+          'How do I confirm a rebate service’s real support handles before I message anyone?'),
+        bi('Gõ địa chỉ web của chính dịch vụ, mở trang liên hệ và so từng tài khoản bạn được đưa. Ví dụ trang liên hệ tiếng Anh của BackComTrader ghi “These are the official BackComTrader channels”, liệt kê Telegram hỗ trợ, WhatsApp, email và trang Facebook; mục hỏi đáp nêu cần chuẩn bị tên sàn, email đã đăng ký và số tài khoản hoặc UID, không có mật khẩu.',
+          'Type the service’s own web address, open its contact page and compare every handle you were given. BackComTrader’s English contact page, for example, says “These are the official BackComTrader channels” and lists a Telegram support handle, WhatsApp, e-mail and a Facebook page; its FAQ names the broker, your registered e-mail and your account number or UID as what to prepare, and passwords are not in that list.'),
+        bi('Phần về BackComTrader là lời công bố của chính BackComTrader, đọc ngày 2026-12-15 (trang tiếng Anh); kho kiến thức này chưa đo độc lập. Moneysmart khuyên kiểm tra thông tin liên hệ bằng nguồn độc lập.',
+          'The BackComTrader part is BackComTrader’s own statement, read 2026-12-15 (English page); this hub has not measured it independently. Moneysmart advises checking contact details against independent sources.')),
+      item('rsc-clone-brokers-differ-on-telegram', [exOfficial, xmSupport],
+        bi('Mọi sàn đều xử lý Telegram trong hỗ trợ giống nhau phải không?',
+          'Do all brokers treat Telegram the same way for support?'),
+        bi('Không. Exness liệt kê Telegram trong số nền tảng không dùng để hỗ trợ, và nói mã OTP có thể đến qua WhatsApp hoặc Telegram nhưng hỗ trợ không bao giờ chủ động nhắn ở đó. Trang Contact Us của XM liệt kê live chat, điện thoại, support@xm.com và liên kết chat LINE, WhatsApp và Telegram. Hãy đọc trang chính thức của từng sàn.',
+          'No. Exness lists Telegram among platforms it does not use for support communication and says OTP codes may arrive by WhatsApp or Telegram but support never starts chats there. XM’s Contact Us page lists live chat, phone, support@xm.com and chat links for LINE, WhatsApp and Telegram. Read each broker’s own page.'),
+        chk('Danh sách có thể đổi và Exness nói danh sách của họ có thể chưa đủ; xác nhận trong ứng dụng hoặc website chính thức của sàn trước khi tin một tài khoản.',
+          'Lists can change and Exness says its list may not include every platform; confirm in the broker’s own app or site before you trust a handle.')),
+      item('rsc-clone-telegram-first-contact', [telegram],
+        bi('Một người lạ nhắn Telegram trước về hoàn phí: tôi kiểm tra được gì ngay trong ứng dụng?',
+          'A stranger messaged me first on Telegram about rebates: what can I check in the app?'),
+        bi('Telegram nêu người khác liên hệ được với bạn nếu biết số điện thoại hoặc bạn nhắn trước, và tìm thấy bạn qua nhóm chung hay username công khai. Với tin đầu từ người ngoài danh bạ, Telegram hiển thị trang thông tin về quốc gia, thời điểm tham gia và nhóm chung để bạn nhận ra lừa đảo, và cho chặn hoặc báo cáo ngay tại đó.',
+          'Telegram says people can contact you if they know your phone number or you message them first, and can find you via a shared group or a public username. For a first message from a non-contact it shows an info page with their country, when they joined and groups you share, so you can spot scams, and lets you block or report from that screen.'),
+        chk('Mô tả tính năng của Telegram; thông tin hiển thị không chứng minh người gửi là ai.', 'Describes Telegram’s feature; what it displays does not prove who the sender is.')),
+      item('rsc-clone-telegram-no-other-support', [telegram],
+        bi('Tài khoản trên Facebook hay nơi khác tự nhận là hỗ trợ của Telegram có chính thức không?',
+          'Is an account on Facebook or another platform that says it is Telegram support official?'),
+        bi('Không, theo Telegram: ai ở nền tảng khác nói mình là Telegram thì không phải, tài khoản trợ giúp đăng nhập chính thức là @smstelegram và Telegram không có tài khoản hỗ trợ nào khác trên mạng xã hội. Telegram không bao giờ hỏi mật khẩu xác minh hai bước hay mã xác minh. Nếu có kẻ giả làm bạn, Telegram chỉ tới @NoToScam.',
+          'No, according to Telegram: anyone elsewhere claiming to be Telegram is not, its login-help account @smstelegram is official, and it has no other support accounts on any social platform. Telegram never asks for your 2-Step Verification password or any verification codes. If a scammer pretends to be you, Telegram points to @NoToScam.'),
+        chk('Nói về tài khoản của chính Telegram, không nói về sàn hay dịch vụ hoàn phí nào.', 'It concerns Telegram’s own accounts and says nothing about any broker or rebate service.')),
+      item('rsc-clone-whatsapp-warning-signs', [whatsapp],
+        bi('WhatsApp liệt kê những dấu hiệu nào của tin nhắn đáng ngờ về đầu tư hoặc hoàn phí?',
+          'Which signs does WhatsApp list for a suspicious message about an investment or rebate?'),
+        bi('WhatsApp liệt kê: lỗi chính tả; yêu cầu bấm liên kết hoặc cài ứng dụng; đòi mật khẩu, thẻ hay tài khoản ngân hàng; đòi chuyển tiếp tin nhắn hay trả tiền; giả làm người quen; chủ đề xổ số, việc làm, đầu tư, khoản vay; và trò chuyện lấy lòng tin trước. Với người lạ nhắn lần đầu, ứng dụng hiện nhóm chung và quốc gia của số.',
+          'WhatsApp lists typos; requests to tap a link or install an app; requests for passwords, bank or card details; demands to forward a message or pay money; pretending to be someone you know; topics such as a lottery, job, investment or loan; and chat that builds trust before asking for personal data. For a first-time sender it shows shared groups and the number’s country.'),
+        chk('Báo cáo, chặn và xóa tin nhắn là các bước WhatsApp nêu; hãy lưu bằng chứng trước khi xóa nếu định báo cáo ở nơi khác.',
+          'Report, block and delete are the steps WhatsApp names; save evidence before deleting if you plan to report elsewhere.')),
+      item('rsc-clone-zalo-bao-xau', [zaloBaoXau, zaloHelp],
+        bi('Tôi báo xấu một tài khoản Zalo giả mạo như thế nào, và Zalo nói xử lý trong bao lâu?',
+          'How do I report a fake Zalo account, and how long does Zalo say it takes to act?'),
+        bi('Mở tài khoản, chọn Tùy chọn, bấm Báo xấu, chọn hoặc mô tả lý do, đính kèm tin nhắn hay ảnh rồi gửi. Zalo cho biết sẽ xác nhận và xử lý vi phạm trong 7 đến 10 ngày, không phải nội dung nào bị báo cũng bị gỡ và không tiết lộ thông tin của bạn cho tài khoản bị báo. Zalo Help nêu chỉ có một trang chat web là chat.zalo.me.',
+          'Open the account, tap Options, choose Báo xấu, pick or describe the reason, attach the messages or screenshots and submit. Zalo says it confirms and handles violations within 7 to 10 days, may not remove everything reported, and does not reveal your details to the reported account. Zalo Help says its only web chat page is chat.zalo.me.'),
+        chk('Con số 7 đến 10 ngày là lời Zalo nêu, chưa được đo độc lập ở đây.', 'The 7 to 10 days figure is Zalo’s own statement and has not been measured here.')),
+      item('rsc-clone-url-checks', [msSpot, vFake],
+        bi('Tôi kiểm tra một liên kết hoặc địa chỉ trước khi đăng nhập vào trang sàn hay trang hoàn phí như thế nào?',
+          'How do I check a link or address before I log in to a broker or rebate site?'),
+        bi('Moneysmart nêu: tìm chữ hoặc số bị viết sai hay thay thế, từ thừa, dấu gạch hoặc ký hiệu, và biến thể nhỏ của địa chỉ quen thuộc; xem trước liên kết khi chưa mở; đừng tin trang chỉ vì xếp cao khi tìm kiếm. Vantage dặn tự gõ địa chỉ, dùng secure.vantagemarkets.com cho Client Portal và nhớ HTTPS một mình không chứng minh trang thật.',
+          'Moneysmart says to look for misspelled or swapped letters and numbers, extra words, dashes or symbols and slight variations of the usual address, to preview links before opening them, and not to trust a site because it ranks high in search. Vantage says to type its address yourself, use secure.vantagemarkets.com for the Client Portal, and remember that HTTPS alone does not prove a site is real.'),
+        chk('Ví dụ tên miền là của Vantage; sàn khác có địa chỉ riêng cần đọc trên trang chính thức.', 'The domain example is Vantage’s; for another broker read its own official pages.')),
+      item('rsc-clone-domain-registration-date', [msSpot, icann],
+        bi('Tên miền mới đăng ký có chứng minh trang đó là giả không?',
+          'Does a recently registered domain prove a site is fake?'),
+        bi('Không, nhưng Moneysmart coi đó là dấu hiệu cảnh báo, ví dụ khi doanh nghiệp nói hoạt động nhiều năm mà tên miền mới đăng ký. Trang này chỉ tới ICANN Lookup: tra địa chỉ và đọc ngày đăng ký. ICANN cho biết công cụ dùng RDAP và hiển thị dữ liệu từ đơn vị đăng ký theo thời gian thực. Hãy kết hợp ngày đăng ký với kiểm tra sổ đăng ký và thông tin liên hệ.',
+          'No, but Moneysmart calls it a warning sign, for example when a business claims years of operation and its domain is new. It points to ICANN Lookup: search the address and read the registration date. ICANN says the tool queries RDAP and shows data from registries and registrars in real time. Combine the date with register and contact checks.'),
+        chk('Ngày đăng ký chỉ là một tín hiệu; tên miền đã lâu năm vẫn có thể bị lạm dụng.', 'The date is one signal only; an older domain can still be misused.')),
+      item('rsc-clone-report-fake-site-vn-google', [nca, gsb, vFake],
+        bi('Tôi báo cáo trang web giả mạo ở đâu tại Việt Nam và với Google?',
+          'Where can I report a fake website in Vietnam and to Google?'),
+        bi('Trang Tín nhiệm mạng do Trung tâm An ninh mạng Quốc gia (NCA) xây dựng có danh sách đen website và mạng xã hội giả mạo để tra cứu, cùng biểu mẫu báo cáo hỏi địa chỉ trang, tổ chức bị giả mạo và mô tả. Google Safe Browsing có biểu mẫu riêng báo trang không an toàn. Vantage nhận báo cáo mạo danh qua support@vantagemarkets.com.',
+          'Vietnam’s Tín nhiệm mạng site, built by the National Cyber Security Centre (NCA), has a searchable blacklist of impersonating websites and social-media addresses and a form asking for the site address, the impersonated organisation and details. Google Safe Browsing has a separate form for reporting an unsafe page. Vantage takes impersonation reports at support@vantagemarkets.com.'),
+        chk('Ngày 2026-12-15 danh sách đen hiển thị 125.608 địa chỉ giả mạo (125.169 website, 439 trang mạng xã hội); con số thay đổi theo ngày.',
+          'On 2026-12-15 the blacklist showed 125,608 impersonating addresses (125,169 websites, 439 social-media pages); the figure changes daily.')),
+      item('rsc-clone-fake-platform-pattern', [fcaOnline, msReport, vAcademy],
+        bi('Một nền tảng giao dịch giả thường diễn ra theo kịch bản nào để tôi nhận ra sớm?',
+          'What pattern does a fake trading platform typically follow, so I can spot it early?'),
+        bi('FCA mô tả: lúc đầu có lãi nhỏ để giao dịch trông thành công, rồi bị thúc nạp thêm hoặc rủ người quen, sau đó lãi dừng, tài khoản bị khóa và mất liên lạc. Moneysmart thêm kiểu nền tảng nhận tiền nhưng chặn rút. Vantage nêu các dấu hiệu: hứa lợi nhuận cố định, tin nhắn không mời, ép nạp nhanh, đòi chuyển tiền cho bên thứ ba và phí giải phóng tiền.',
+          'The FCA describes it: early returns that make trading look successful, then pressure to invest more or bring a friend, then returns stop, the account is suspended and contact ends. Moneysmart adds platforms that accept deposits but block withdrawals. Vantage lists fixed returns, unsolicited messages, pressure to deposit, third-party payment requests and extra release fees as red flags.'),
+        chk('Mô tả chung của các cơ quan và của Vantage; không nêu tên nền tảng cụ thể nào.', 'General descriptions from the regulators and Vantage; no specific platform is named.')),
+    ],
+  },
+
+  // ---------------------------------------------------------------------------------------------------------------
+  'rebate-safety-partner-attribution-checklist': {
+    title: bi('Checklist kiểm tra tài khoản đã gắn đúng đối tác IB tại sàn',
+      'Checklist: confirm your account is attributed to the right partner at the broker'),
+    lead: bi('Các bước tự kiểm tra việc gắn đối tác tại Exness, XM và Vantage: mã đối tác, đường đăng ký, điều sàn nêu về theo dõi và bằng chứng nên lưu ngay trong tháng đăng ký.',
+      'Self-checks for partner attribution at Exness, XM and Vantage: partner codes, the registration route, what the brokers say about tracking and the evidence to keep in the month you register.'),
+    items: [
+      item('rsc-attrib-broker-record-decides', [xmAffiliate, exWhoPartner],
+        bi('Ai xác nhận tài khoản của tôi thuộc đối tác nào: dịch vụ hoàn phí hay sàn?',
+          'Who confirms which partner my account belongs to: the rebate service or the broker?'),
+        bi('Hồ sơ của sàn quyết định. Thỏa thuận affiliate XM định nghĩa hoa hồng dựa hoàn toàn trên dữ liệu theo dõi, xác minh và tính toán của chính XM. Exness cho biết hỗ trợ chỉ cung cấp số tài khoản của đối tác, không cung cấp thông tin cá nhân. Hãy nhờ sàn xác nhận bằng văn bản rồi so với những gì dịch vụ hoàn phí hiển thị.',
+          'The broker’s records decide. XM’s affiliation agreement defines the affiliate’s commission as based solely on XM’s own tracking data, verification, checks and calculations. Exness says its support can provide your partner’s account number but no personal details about the partner. Ask the broker to confirm in writing, then compare with what the rebate service shows.'),
+        chk('XM mô tả từ phía affiliate; Exness nói về việc hỏi hỗ trợ. Vantage chưa có trang tương ứng trong mục này.',
+          'XM’s text is written from the affiliate’s side; Exness’s page is about asking support. This item has no matching Vantage page.')),
+      item('rsc-attrib-exness-partner-code-blank', [exPartnerCode],
+        bi('Nếu tôi bỏ trống ô mã đối tác của Exness khi đăng ký thì tôi có vẫn được gắn với đối tác không?',
+          'If I leave the Exness partner code blank at sign-up, am I still linked to the partner?'),
+        bi('Trang đối tác của Exness nói ô mã là tùy chọn, mã sai báo lỗi và bạn vẫn bỏ qua để đăng ký, còn mã đúng hiện biểu tượng xanh. Trang nêu hoạt động giao dịch được gắn khi khách bấm liên kết đối tác rồi nhập mã tương ứng; trang không nói điều gì xảy ra khi để trống, nên hãy nhờ hỗ trợ Exness xác nhận.',
+          'Exness’s partner page says the code field is optional, an invalid code shows an error and you can skip it and register anyway, and a valid code shows a green icon. It says trading activity is linked when the client clicks a partner link and enters the corresponding code; it does not say what happens when the field is blank, so ask Exness support to confirm.'),
+        chk('Đây là trang trợ giúp dành cho đối tác Exness; việc để trống có ghi nhận liên kết hay không không được nêu.',
+          'This is Exness’s partner-side help page; whether a blank field still records the link is not stated.')),
+      item('rsc-attrib-xm-partner-code-fields', [xmRegister],
+        bi('Tôi nhập mã đối tác ở đâu khi đăng ký tài khoản XM?',
+          'Where do I enter a partner code when I register with XM?'),
+        bi('Trang đăng ký XM có các ô tùy chọn ghi “Partner Code” và “Code” (mã đối tác hoặc mã giới thiệu), nằm sau ô quốc gia cư trú, trước khi bấm Register. Hãy nhập mã ở đó và tự chụp màn hình biểu mẫu đã điền trước khi đăng ký để làm bằng chứng của riêng bạn.',
+          'XM’s registration page shows optional fields labelled “Partner Code” and “Code” (a partner or referral code) after the country of residence field, before you press Register. Enter the code there and take a screenshot of the filled form before you register, as your own record.'),
+        chk('Trang đăng ký toàn cầu của XM Global Limited; trang khu vực khác có thể khác.', 'The global registration page of XM Global Limited; regional pages may differ.')),
+      item('rsc-attrib-xm-tracking-month', [xmAffiliate],
+        bi('Việc theo dõi đối tác có phải được hoàn tất trong tháng tôi đăng ký không?',
+          'Does partner tracking have to be in place in the month I register?'),
+        bi('Thỏa thuận affiliate XM nêu mỗi khách giới thiệu phải đăng ký qua Tracking URL của affiliate, và XM không chịu trách nhiệm về hoa hồng gắn với Tracking URL mà XM chưa nhận hợp lệ đến hết tháng phát sinh hoa hồng, hoặc khách không dùng. Vì vậy hãy kiểm tra liên kết ngay trong tháng đăng ký, đừng để nhiều tháng sau.',
+          'XM’s affiliation agreement says each introduced client must register through the affiliate’s Tracking URL, and that XM is not liable for commissions linked to a Tracking URL it did not validly receive by the end of the calendar month in which the commission arose, or that the client did not use. So check the link in the month you register, not months later.'),
+        chk('Viết từ phía affiliate; điều khoản không mô tả việc thêm đối tác sau khi đã đăng ký, hãy hỏi XM trước khi cho rằng làm được.',
+          'Written from the affiliate’s side; the clause does not describe adding a partner after registration, so ask XM before assuming that is possible.')),
+      item('rsc-attrib-vantage-ib-side-report', [vIbMonitor],
+        bi('Từ phía Vantage, làm sao tôi biết tài khoản của mình nằm dưới một IB?',
+          'On the Vantage side, how can I tell my account sits under an IB?'),
+        bi('Trang Vantage tôi đã đọc chỉ mô tả góc nhìn của IB: IB chọn số tài khoản khách và ngày trong Rebate Report của IB Portal. Trang không mô tả màn hình phía khách nêu tên IB, nên hãy nhờ IB chạy báo cáo cho số tài khoản của bạn và nhờ hỗ trợ Vantage xác nhận liên kết bằng văn bản.',
+          'The Vantage page I read describes only the IB’s view: an IB selects client account numbers and dates in the IB Portal’s Rebate Report. It does not describe a client screen that names the IB, so ask your IB to run the report for your account number and ask Vantage support to confirm the link in writing.'),
+        chk('Không thấy trang phía khách trong những gì đã đọc không có nghĩa là không tồn tại.', 'Finding no client-side page in what was read does not prove that none exists.')),
+      item('rsc-attrib-evidence-to-keep', [exPartnerCode, msCheck, vPw],
+        bi('Tôi nên lưu những bằng chứng nào về đường đăng ký và liên kết đối tác?',
+          'What evidence should I keep about my registration route and partner link?'),
+        bi('Lưu ảnh chụp trang đăng ký có ô mã đối tác, biểu tượng xanh xác nhận nếu Exness hiện, email chào mừng của sàn có số tài khoản và ngày, cùng mọi phản hồi của sàn nêu tài khoản đối tác. Moneysmart khuyên ghi lại chi tiết khi sau này cần báo cáo; che mật khẩu và mã xác minh trong mọi ảnh chụp, như Vantage dặn.',
+          'Keep screenshots of the sign-up page with the partner code field, the green-icon confirmation if Exness shows one, the broker’s welcome e-mail with your account number and date, and any broker reply naming the partner account. Moneysmart advises documenting details for a later report; hide passwords and verification codes in every screenshot, as Vantage asks.'),
+        chk('Danh sách là gợi ý thực hành, không phải quy định bắt buộc của sàn.', 'The list is a practical suggestion, not a broker requirement.')),
+    ],
+  },
+
+  // ---------------------------------------------------------------------------------------------------------------
+  'rebate-safety-withdrawal-test-records-checklist': {
+    title: bi('Checklist rút thử số nhỏ và lưu hồ sơ khi giao dịch qua sàn và dịch vụ hoàn phí',
+      'Checklist: test a small withdrawal first and keep your records'),
+    lead: bi('Vì sao nên rút thử một khoản nhỏ, các sàn nói gì về tài khoản nhận tiền của bên thứ ba, nên lưu hồ sơ nào và biểu mẫu khiếu nại của cơ quan quản lý hỏi gì.',
+      'Why a small first withdrawal helps, what brokers say about third-party payment accounts, which records to keep, and what regulator complaint forms ask for.'),
+    items: [
+      item('rsc-wd-why-small-first', [xmAgreement, vWdNotReceived, exWdRules],
+        bi('Vì sao nên rút thử một khoản nhỏ trước khi rút số lớn?',
+          'Why should I test a small withdrawal before a large one?'),
+        bi('Vì sai thông tin thanh toán là rủi ro của bạn. Hợp đồng XM Global nêu bạn tự chịu trách nhiệm về thông tin đã cung cấp và XM không nhận trách nhiệm nếu sai hoặc thiếu (74.10). Vantage nói địa chỉ crypto sai có thể không truy vết được hoặc mất; Exness nói tài khoản nhận tiền không trùng tên tài khoản Exness thì lệnh rút thất bại.',
+          'Because wrong payment details are your risk. XM Global’s agreement says you alone are responsible for the details you give and XM accepts no responsibility if they are incorrect or incomplete (74.10). Vantage says a wrong crypto address may be untraceable or lost, and Exness says a payment account whose name does not match your Exness account name fails.'),
+        chk('Rút thử là biện pháp thực hành, không phải quy định của sàn; hãy xem trước mức tối thiểu và phí của từng phương thức.',
+          'Starting small is a practical precaution, not a broker rule; check each method’s minimum and fees first.')),
+      item('rsc-wd-third-party-account', [exWdRules, vWdRejected, xmAgreement],
+        bi('Nếu có người nhờ tôi rút tiền về tài khoản của người khác thì các sàn nói gì?',
+          'If someone asks me to send my withdrawal to another person’s account, what do the brokers say?'),
+        bi('Các sàn nói ngược lại. Exness yêu cầu tài khoản nhận tiền đứng đúng họ tên đầy đủ trùng tên tài khoản Exness, nếu không lệnh rút thất bại. Vantage liệt kê chuyển tiền cho bên thứ ba trong các lý do từ chối. XM Global bảo lưu quyền trả về đúng người gửi và đúng phương thức đã nạp tiền (74.6).',
+          'They point the other way. Exness requires payment accounts to be registered to the exact full legal name on your Exness account or the withdrawal fails. Vantage lists third-party fund transfers among rejection reasons. XM Global reserves the right to remit to the same remitter and by the same method that funded the account (74.6).'),
+        chk('Mỗi quy định áp dụng cho pháp nhân của sàn đó; yêu cầu trả tiền cho bên thứ ba là lý do để dừng lại và hỏi sàn.',
+          'Each rule applies to that broker’s own entity; a request to pay a third party is a reason to stop and ask the broker.')),
+      item('rsc-wd-what-to-record', [xmAgreement, mt5Report],
+        bi('Với mỗi lần nạp, rút và nhận hoàn phí, tôi nên ghi lại những gì?',
+          'What should I record for each deposit, withdrawal and rebate payout?'),
+        bi('Ghi ngày giờ kèm múi giờ, số tiền và loại tiền, phương thức, mã tham chiếu và xác nhận của sàn hay dịch vụ. XM Global cho tạo báo cáo hoạt động tài khoản theo ngày, theo tháng và báo cáo từng giao dịch đã thực hiện; khiếu nại rút tiền thiếu cần tài liệu nêu chủ tài khoản và mọi giao dịch trong kỳ (74A.2). Báo cáo MT5 có số tiền nạp và rút.',
+          'Record the date and time with time zone, amount and currency, method, reference number and the broker’s or service’s confirmation. XM Global lets you generate daily and monthly account-activity reports and a report for each executed transaction, and a missing-withdrawal claim needs documents showing the account holder and all transactions in the period (74A.2). MT5’s report summary lists deposit and withdrawal amounts.'),
+        chk('Danh sách ghi chép là gợi ý; điều khoản và tên báo cáo thay đổi theo pháp nhân.', 'The record list is a suggestion; clauses and report names vary by entity.')),
+      item('rsc-wd-capture-chat-evidence', [msCheck, zaloBaoXau, vFake],
+        bi('Tôi lưu bằng chứng một cuộc trò chuyện đáng ngờ như thế nào trước khi chặn hoặc xóa?',
+          'How do I preserve a suspicious chat before I block or delete it?'),
+        bi('Hãy chụp lại tên hoặc tài khoản, số điện thoại, liên kết, thông tin thanh toán và ảnh màn hình trước. Moneysmart nói cần ghi lại mọi chi tiết về kẻ lừa đảo mà bạn có để dùng khi báo cáo. Biểu mẫu báo xấu của Zalo nhận tin nhắn chữ và thoại, ảnh, video, liên kết, ảnh chụp; Vantage đề nghị gửi URL dạng chữ cùng ảnh chụp đã che thông tin cá nhân.',
+          'Capture the account name or handle, phone number, links, payment details and screenshots first. Moneysmart says to document any scammer details you record for the report. Zalo’s report form accepts text and voice messages, photos, videos, links and screenshots, and Vantage asks for a suspicious URL as plain text plus a screenshot with personal data hidden.'),
+        chk('Danh sách nguồn mang tính hướng dẫn chung của từng bên, không phải thủ tục pháp lý.', 'The sources are each party’s general guidance, not a legal procedure.')),
+      item('rsc-wd-regulator-forms-ask-for', [fsaComplaint, cysecNonReg],
+        bi('Biểu mẫu khiếu nại của cơ quan quản lý hỏi những thông tin gì để tôi chuẩn bị trước?',
+          'What do regulators’ complaint forms ask for, so I can prepare in advance?'),
+        bi('Biểu mẫu FSA Seychelles hỏi thông tin định danh của bạn, tên, địa chỉ, điện thoại, email, website của đơn vị bị khiếu nại, bản chất và thời điểm sự việc, số tài khoản, ngày bạn đã khiếu nại với đơn vị, kèm bằng chứng đã khiếu nại với nhà cung cấp. Biểu mẫu CySEC cho đơn vị không được cấp phép hỏi nơi và số tiền đã nạp, người bạn làm việc cùng, và tài liệu chứng minh dịch vụ được chào từ Síp.',
+          'The Seychelles FSA form asks for your identity details, the entity’s name, address, phone, e-mail and website, the nature and date of the incident, your account number and the date you complained to the entity, plus proof you complained to the provider first. CySEC’s non-regulated-entity form asks for any deposit institution, account and amount, the person you dealt with, and documents proving the entity offered services from Cyprus.'),
+        chk('Biểu mẫu có thể đổi; mỗi cơ quan chỉ xử lý các đơn vị thuộc phạm vi của mình.', 'Forms can change; each regulator handles only entities within its own scope.')),
+      item('rsc-wd-where-records-live', [mt5Report, vPw, xmAgreement],
+        bi('Lịch sử giao dịch MT5 có cho thấy các lần nạp và rút của tôi không, hay tôi phải xem ở cổng của sàn?',
+          'Does my MT5 history show my deposits and withdrawals, or do I need the broker’s portal?'),
+        bi('Một phần. Phần Summary của báo cáo MT5 có số tiền nạp và rút và được tạo từ lịch sử giao dịch của tài khoản đang mở. Vantage nói mật khẩu Client Portal cho xem lịch sử giao dịch và chuyển tiền, còn XM nói báo cáo hoạt động tài khoản nằm trên Online Trading Facility. Hãy lưu cùng lúc báo cáo MT5 và hồ sơ trên cổng của sàn.',
+          'Partly. MT5’s Trading Report summary shows deposit and withdrawal amounts and is built from the current account’s trading history. Vantage says its Client Portal password gives access to transaction history and fund transfers, and XM says account-activity reports sit on its Online Trading Facility. Save the MT5 report and the portal records together.'),
+        chk('Mô tả của MetaQuotes, Vantage và XM Global; cổng của sàn khác có thể đặt tên khác.', 'Descriptions from MetaQuotes, Vantage and XM Global; another broker’s portal may name things differently.')),
+    ],
+  },
+
+  // ---------------------------------------------------------------------------------------------------------------
+  'rebate-safety-scam-report-complaint-checklist': {
+    title: bi('Checklist khi nghi bị lừa: việc cần làm trước và các kênh báo cáo, khiếu nại',
+      'Checklist: what to do if you think you were scammed, and where to report'),
+    lead: bi('Thứ tự việc nên làm khi nghi bị lừa: dừng chuyển tiền, báo ngân hàng, đổi mật khẩu, báo sàn rồi tới các kênh cơ quan quản lý, cùng cảnh báo về dịch vụ đòi phí để lấy lại tiền.',
+      'The order of steps if you suspect a scam: stop paying, tell your bank, secure logins, report to the broker, then use the regulator routes, plus the warning about paid recovery offers.'),
+    items: [
+      item('rsc-report-first-steps', [scamwatchWhat, msReport],
+        bi('Nếu nghi mình bị lừa, những việc đầu tiên nên làm là gì?',
+          'What are the first things to do if I suspect I have been scammed?'),
+        bi('Scamwatch nói hãy hành động nhanh: liên hệ ngân hàng hoặc đơn vị thẻ, nhờ họ dừng mọi giao dịch, và dừng chuyển tiền vì kẻ lừa đảo sẽ đòi thêm đến khi bạn dừng. Moneysmart bổ sung: ngừng liên lạc, chặn tài khoản của họ, báo Scamwatch, đổi mật khẩu và cảnh giác với các vụ lừa tiếp theo.',
+          'Scamwatch says to act fast: contact your bank or card provider and ask them to stop any transactions, and stop sending money because scammers keep asking until you do. Moneysmart adds: stop all contact, block the scammer’s accounts, report to Scamwatch, change your passwords and watch for follow-up scams.'),
+        chk('Đây là trang của chính phủ Úc; các bước chung, còn kênh báo cáo được nêu là của Úc.', 'These are Australian government pages; the steps are general and the reporting channels named are Australian.')),
+      item('rsc-report-ask-payment-provider-reverse', [ftcScammed],
+        bi('Tôi có thể nhờ ngân hàng hay đơn vị thanh toán đảo ngược khoản đã chuyển cho kẻ lừa đảo không?',
+          'Can I ask my bank or payment provider to reverse a payment I made to a scammer?'),
+        bi('Bạn có thể nhờ và nên làm ngay. FTC nêu: với chuyển khoản, báo ngân hàng và đề nghị đảo ngược; với thẻ, báo đơn vị phát hành qua số trên thẻ hoặc ứng dụng và đề nghị hoàn tiền; với tiền mã hóa, liên hệ sàn hoặc đơn vị vận hành và lưu ý mức bảo vệ thấp hơn. FTC cảnh báo tiền có thể đã mất.',
+          'You can ask, and should do it immediately. The FTC says to report a bank transfer to your bank and ask it to reverse the payment, to report a card payment to the card issuer using the number on the card or its app and ask for a refund, and to contact the exchange or operator for cryptocurrency, noting that crypto has fewer protections. The FTC warns your money might already be gone.'),
+        chk('FTC là cơ quan của Mỹ; quyền của bạn phụ thuộc quốc gia và phương thức thanh toán.', 'The FTC is a US agency; your rights depend on your country and payment method.')),
+      item('rsc-report-tell-the-broker', [exOfficial, vFake],
+        bi('Tôi báo cho chính sàn như thế nào khi nghi có người mạo danh sàn hoặc tài khoản bị lộ?',
+          'How do I tell the broker when I suspect impersonation or a compromised account?'),
+        bi('Dùng kênh chính thức của sàn. Exness nói hãy tạo phiếu trong support hub nếu nghi bị lừa, và gửi email tới support@exness.com về thư đáng ngờ từ tên miền khác. Vantage nói xác minh trang hoặc báo mạo danh qua Live Chat trong ứng dụng chính thức hoặc email support@vantagemarkets.com, kèm URL dạng chữ.',
+          'Use the broker’s own channels. Exness says to create a ticket in its support hub if you suspect fraud, and to e-mail support@exness.com about suspicious messages from other domains. Vantage says to verify a site or report impersonation through Live Chat in its official app or by e-mail to support@vantagemarkets.com, including the URL as plain text.'),
+        chk('Theo trang của từng sàn; hãy dùng trang của sàn bạn đang dùng.', 'Per each broker’s page; follow the page for the broker you use.')),
+      item('rsc-report-outside-uk-fca', [fcaReport],
+        bi('Tôi sống ngoài Anh: báo cáo vụ lừa đảo cho FCA có giúp tôi lấy lại tiền không?',
+          'I live outside the UK: will reporting a scam to the FCA help me get my money back?'),
+        bi('Không trực tiếp. FCA nói nếu bạn ở ngoài Anh hãy trước hết gặp cảnh sát địa phương và cơ quan quản lý của nước mình, danh bạ có trên trang thành viên của IOSCO; FCA không thể giúp lấy lại tiền và sẽ không liên hệ để nói đang giữ tiền của bạn. FCA vẫn xem xét mọi báo cáo nhận được để bảo vệ người khác.',
+          'Not directly. The FCA says that if you are outside the UK you should speak to your local police and your home regulator first, that IOSCO’s member list gives contact details, and that the FCA cannot help you get your money back or contact you to say it holds your money. It still looks into every report it receives, which can protect others.'),
+        chk('Theo trang Report a scam của FCA.', 'From the FCA’s Report a scam page.')),
+      item('rsc-report-cysec-steps-no-restitution', [cysecComplain, cysecNonReg, cysecOmbud],
+        bi('CySEC có buộc hoàn tiền không, và khiếu nại về công ty đầu tư Síp đi theo những bước nào?',
+          'Does CySEC order refunds, and which steps apply to a complaint about a Cypriot investment firm?'),
+        bi('CySEC nêu không có quyền buộc hoàn trả và không điều tra từng khiếu nại, nhưng dùng mọi khiếu nại cho công tác giám sát. Với CIF: khiếu nại công ty trước (xác nhận trong 5 ngày, trả lời bằng văn bản trong 2 tháng, tối đa 3 tháng), rồi Ombudsman trong 4 tháng sau câu trả lời cuối, rồi tòa. Đơn vị không phép chỉ tòa án xem xét bồi thường.',
+          'CySEC says it has no restitution powers and does not investigate individual complaints, though it uses every complaint in its supervision. For a CIF: complain to the firm first (acknowledgement within five days, written reply within two months, up to three), then the Ombudsman within four months of the final reply, then court. Claims against unlicensed entities can only be examined by a court.'),
+        chk('Chỉ áp dụng khi hợp đồng của bạn là với một công ty đầu tư Síp; các mốc thời gian là lời CySEC nêu.',
+          'Applies only when your contract is with a Cypriot investment firm; the time limits are as stated by CySEC.')),
+      item('rsc-report-fsa-seychelles-21-days', [fsaComplaint],
+        bi('Trước khi khiếu nại lên FSA Seychelles, tôi phải làm gì và chuẩn bị gì?',
+          'Before I complain to the Seychelles FSA, what must I do and prepare?'),
+        bi('FSA nêu: để nhà cung cấp dịch vụ tài chính 21 ngày làm việc kể từ khi bạn gửi khiếu nại trước khi chuyển lên FSA, nộp bằng chứng đã khiếu nại với nhà cung cấp cùng tài liệu hỗ trợ, điền đủ các ô trong biểu mẫu, và nộp bằng tiếng Anh, Creole hoặc Pháp; ngôn ngữ khác cần bản dịch có chứng thực.',
+          'The FSA says to allow the service provider 21 business days from lodging your complaint before escalating, to supply proof that you complained to the provider plus supporting documents, to complete all form fields, and to submit in English, Creole or French; other languages need a certified translation.'),
+        chk('Áp dụng với khiếu nại về đơn vị được FSA cấp phép; đọc trang Complaint Handling.', 'Applies to complaints about FSA licensees; from the Complaint Handling page.')),
+      item('rsc-report-fsca-enquiry-form', [fscaHome],
+        bi('FSCA tiếp nhận khiếu nại về cách ứng xử của công ty được cấp phép như thế nào?',
+          'How does the FSCA take complaints about the conduct of a regulated company?'),
+        bi('Trang chủ FSCA có liên kết “Submit an enquiry or complaint” tới biểu mẫu trực tuyến và nêu FSCA hỗ trợ khách hàng với khiếu nại về cách các công ty được quản lý ứng xử và vi phạm các đạo luật điều chỉnh họ. Hãy tra đơn vị trong FSP Search và mục Warnings and Alerts trước.',
+          'The FSCA home page links “Submit an enquiry or complaint” to an online enquiry form and says the FSCA assists clients with complaints about the manner in which regulated companies conduct themselves and contraventions of the acts governing them. Check the entity in FSP Search and the Warnings and Alerts section first.'),
+        chk('Chỉ áp dụng khi hợp đồng nêu pháp nhân do FSCA quản lý.', 'Applies only when your agreement names an FSCA-regulated entity.')),
+      item('rsc-report-recovery-room-offers', [fcaRecovery, scamwatchWhat],
+        bi('Có người đề nghị “lấy lại tiền” cho tôi sau khi bị lừa nếu tôi trả phí: có nên tin không?',
+          'Someone offers to recover my lost money for a fee after a scam: should I trust the offer?'),
+        bi('Hãy nghi ngờ. FCA mô tả “recovery room” tìm đến người đã bị lừa, đòi phí trước và thường không giải thích thật sự cách lấy lại tiền, hay dùng email webmail. Scamwatch nói cứ 3 nạn nhân thì 1 người bị lừa hơn một lần và cảnh báo ai hứa lấy lại tiền cho bạn.',
+          'Treat it with suspicion. The FCA describes recovery-room scammers who approach people already scammed, ask for an upfront fee and usually give no real explanation of how money will be recovered, often using webmail addresses. Scamwatch says 1 in 3 victims have been scammed more than once and warns about anyone offering to get your money back.'),
+        chk('Tỷ lệ 1 trên 3 là của Scamwatch (Úc); FCA nêu mô thức tương tự tại Anh.', 'The 1 in 3 figure is Scamwatch’s (Australia); the FCA describes the same pattern in the UK.')),
+      item('rsc-report-informal-dm-not-a-complaint', [exScComplaints],
+        bi('Nhắn riêng với “nhân viên” của sàn trên Telegram hay Zalo có được tính là khiếu nại chính thức không?',
+          'Does a private message to a broker’s “staff member” on Telegram or Zalo count as an official complaint?'),
+        bi('Chính sách khiếu nại của Exness (SC) Ltd nêu trao đổi trực tiếp với nhân viên hay đại diện qua kênh không phải kênh chính thức của Exness không được công nhận là cách gửi câu hỏi, vấn đề hay khiếu nại. Chính sách chỉ ra bộ phận hỗ trợ (email, live chat, điện thoại, báo vấn đề trong Personal Area) và hộp thư khiếu nại chính thức khi leo thang.',
+          'Exness (SC) Ltd’s complaints policy says direct communication with employees or representatives through non-Exness official channels is not recognised as an official way to submit queries, issues or complaints. It names customer support (e-mail, live chat, telephone or an issue report in the Personal Area) and, for escalation, the formal complaints mailbox.'),
+        chk('Chính sách v9 (tháng 7/2026) của Exness (SC) Ltd; sàn và pháp nhân khác có chính sách riêng.',
+          'Policy v9 (July 2026) of Exness (SC) Ltd; other brokers and entities have their own policies.')),
+    ],
+  },
+};

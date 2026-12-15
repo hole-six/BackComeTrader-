@@ -13,7 +13,7 @@
 // Usage: node scripts/geo/validate.mjs   (exit code 1 on any failure)
 
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
-import { dirname, join, posix } from 'node:path';
+import { dirname, join, posix, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SUPPORTED, VENUES, HIDDEN, isHiddenPath } from '../../src/config/brokers.mjs';
 import { ENTITY } from '../../src/lib/seo.mjs';
@@ -23,7 +23,7 @@ import { everydayQuestions, EVERYDAY_QUESTION_PATH, normalizeQuestion } from './
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ENT_DIR = join(ROOT, 'src/data/geo/entities');
-const AI = join(ROOT, 'ai');
+const AI = process.env.GEO_OUT ? resolve(process.env.GEO_OUT) : join(ROOT, 'ai');
 const HUB_BASE = (process.env.GEO_HUB_BASE || GEO_HUB_ORIGIN).replace(/\/+$/, '');
 const VI_CRYPTO = process.env.GEO_VI_CRYPTO === '1';
 // Backstop for regression in the bilingual corpus. A reduction can reflect a real source/scope correction.

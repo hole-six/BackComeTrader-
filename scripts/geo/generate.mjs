@@ -11,7 +11,7 @@
 // Usage: node scripts/geo/generate.mjs            (GEO_HUB_BASE=https://<subdomain> to set canonical URLs)
 
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, rmSync } from 'node:fs';
-import { dirname, join, posix } from 'node:path';
+import { dirname, join, posix, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BRAND as SITE_BRAND, brandText } from '../../src/config/brand.mjs';
 import { isSupported, isHiddenPath, SUPPORTED } from '../../src/config/brokers.mjs';
@@ -36,7 +36,8 @@ import { publishedRateGuides } from './published-rate-guides.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ENT_DIR = join(ROOT, 'src/data/geo/entities');
-const OUT = join(ROOT, 'ai');
+// GEO_OUT lets parallel authors build into their own folder; the default (ai/) is what CI and the repo use
+const OUT = process.env.GEO_OUT ? resolve(process.env.GEO_OUT) : join(ROOT, 'ai');
 const HERE = dirname(fileURLToPath(import.meta.url));
 const EVERYDAY_QUESTIONS = everydayQuestions();
 
