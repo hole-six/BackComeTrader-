@@ -1420,6 +1420,12 @@ html[data-theme=light] .bc-gate-box { background: var(--color-white); }
   html:is(:lang(en), :lang(vi)) .bc-hd3 .bc-feat-sum .bc-chev { display: none; }
   html:is(:lang(en), :lang(vi)) .bc-hd3 .bc-feat-sum .bc-feat-star { width: 16px; height: 16px; }
 }
+/* Header actions have one fixed width whatever the language or account: the language button is flag + chevron (the dropdown shows the names),
+   and a signed-in user is the avatar only (the account menu has the name and e-mail). A long native name ("Bahasa Indonesia") or a long
+   display name ("Administrator") can no longer push into the nav pill. */
+.bc-hd3-actions .bc-lang-sum .bc-lang-name { display: none; }
+.bc-hd3 .bc-acct-btn { width: 40px; padding: 0; justify-content: center; }
+.bc-hd3 .bc-acct-btn .bc-acct-name, .bc-hd3 .bc-acct-chev { display: none; }
 /* the header wrap stops at 1360px, so above 1600px the featured trigger stays star-only for the longer-label languages too */
 @media (min-width: 1600px) {
   html:not(:lang(en)):not(:lang(vi)) .bc-hd3 .bc-feat-sum .bc-feat-sum-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
