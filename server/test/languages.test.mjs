@@ -6,7 +6,7 @@ import { mkdtemp, mkdir, rm, writeFile } from 'node:fs/promises';
 import { DatabaseSync } from 'node:sqlite';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { LANG_CODES, NEW_LANG_CODES, isLang, tplLang, normLocale, appBase, appLangs } from '../lib/langs.mjs';
+import { LANG_LIST, LANG_CODES, NEW_LANG_CODES, isLang, tplLang, normLocale, appBase, appLangs, adminLangCodes } from '../lib/langs.mjs';
 import { pickLocale } from '../routes/auth.mjs';
 import { render, TEMPLATES } from '../mail/templates.mjs';
 import { text as botText } from '../lib/telegram-bot.mjs';
@@ -21,6 +21,20 @@ describe('language registry helpers', () => {
     assert.equal(LANG_CODES.length, 15);
     assert.deepEqual([...NEW_LANG_CODES].sort(), [...NEW].sort());
     for (const c of ['vi', 'en', ...NEW]) assert.ok(isLang(c), c);
+  });
+  test('server/lib/langs.mjs is a copy of the site registry src/config/langs.mjs (the server deploys without src/)', async () => {
+    const site = await import('../../src/config/langs.mjs');
+    const strip = (l) => ({ code: l.code, name: l.name, html: l.html, dir: l.dir, full: !!l.full });
+    assert.deepEqual(LANG_LIST.map(strip), site.LANG_LIST.map(strip));
+    const app = await import('../../src/config/app-langs.mjs');
+    const root = join(import.meta.dirname, '..', '..');
+    assert.deepEqual(appLangs(root), app.appLangCodes(root));
+    assert.deepEqual(adminLangCodes(root), app.adminLangCodes(root));
+  });
+  test('langs.mjs imports nothing from outside server/ (only server/ is deployed)', async () => {
+    const { readFile } = await import('node:fs/promises');
+    const src = await readFile(new URL('../lib/langs.mjs', import.meta.url), 'utf8');
+    assert.equal(/from\s+['"]\.\.\/\.\.\//.test(src), false);
   });
   test('isLang / normLocale reject anything outside the registry', () => {
     for (const bad of ['', 'xx', 'EN', 'vi-VN', null, undefined, 5, {}, '__proto__', 'constructor']) assert.equal(isLang(bad), false, String(bad));
