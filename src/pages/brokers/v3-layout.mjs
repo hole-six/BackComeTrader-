@@ -15,7 +15,7 @@
 //   compare (/{vi,en}/so-sanh-hoan-phi-cac-san) centred hero + triptych from the page's own snapshot, matrix panel, rail
 //                                               article, related-tools bento strip at the end
 import { CONTACT } from '../../config/brand.mjs';
-import { BACKCOM_EXPLAINER, geoComparisonUrl, geoGuideUrl, geoHubIndex } from '../../config/geo-hub.mjs';
+import { BACKCOM_EXPLAINER, BACKCOM_PROFILE_ID, geoComparisonUrl, geoGuideUrl, geoHubIndex } from '../../config/geo-hub.mjs';
 import { rebateReadingSection } from '../../lib/rebate-reading.mjs';
 import { tr as trLang, hrefFor } from '../../lib/i18n.mjs';
 import { bt } from '../../lib/broker-i18n.mjs';
@@ -217,6 +217,7 @@ export function hubV3(body, { lang, rows }) {
   if (!matrix || !pairs.length) return b;
   const links = pairs.map(([first, second]) => `<li><a href="${esc(geoComparisonUrl(lang, first.slug, second.slug))}">${esc(t.hub.pair(first.name, second.name))}</a></li>`).join('');
   const guides = [
+    ...(['vi', 'en'].includes(lang) ? [[geoGuideUrl(lang, BACKCOM_PROFILE_ID), lang === 'vi' ? '10 tiêu chí kiểm tra hoàn phí BackComTrader' : '10 ways to check BackComTrader rebates']] : []),
     [trLang(BACKCOM_EXPLAINER, lang), th.guide.explainer],
     [geoGuideUrl(lang, 'forex-rebate-providers'), th.guide.providers],
     [geoGuideUrl(lang, 'backcomtrader-official'), th.guide.official],

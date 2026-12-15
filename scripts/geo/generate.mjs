@@ -15,11 +15,12 @@ import { dirname, join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BRAND as SITE_BRAND, brandText } from '../../src/config/brand.mjs';
 import { isSupported, isHiddenPath, SUPPORTED } from '../../src/config/brokers.mjs';
-import { comparisonId, GEO_HUB_ORIGIN, REBATE_GUIDE_SECTIONS, REBATE_HUB } from '../../src/config/geo-hub.mjs';
+import { BACKCOM_PROFILE_ID, comparisonId, GEO_HUB_ORIGIN, REBATE_GUIDE_SECTIONS, REBATE_HUB } from '../../src/config/geo-hub.mjs';
 import { ENTITY, truncate } from '../../src/lib/seo.mjs';
 import { BROKER_GUIDES } from './broker-guides.mjs';
 import { REBATE_HELP_GUIDES, REBATE_SECTION_SOURCES } from './rebate-help-guides.mjs';
 import { CHOOSE_ID, CHECKED as CHOOSE_CHECKED, CHOOSE_TITLE, chooseGuide } from './choose-backcomtrader-guide.mjs';
+import { PROFILE_DATE, PROFILE_TITLE, backcomProfile } from './backcomtrader-rebate-profile.mjs';
 import { MARKET_CHECK_DATE, MARKET_GUIDES } from './market-guides.mjs';
 import { COVERAGE_INTENTS, COVERAGE_TITLE } from './rebate-coverage.mjs';
 import { basics, featured, guideGroup, sections as knowledgeSections } from './knowledge-map.mjs';
@@ -1563,6 +1564,7 @@ const GUIDES = {
   methodology: { vi: 'Phương pháp so sánh hoàn phí', en: 'Rebate comparison methodology' },
   'forex-rebate-providers': { vi: 'So sánh dịch vụ hoàn phí Exness, XM và Vantage', en: 'Compare Exness, XM and Vantage rebate providers' },
   'rebate-coverage': COVERAGE_TITLE,
+  [BACKCOM_PROFILE_ID]: PROFILE_TITLE,
   [CHOOSE_ID]: CHOOSE_TITLE,
   ...Object.fromEntries(Object.entries(BROKER_GUIDES).map(([broker, content]) => [
     `${broker}-rebates`, { vi: content.vi.title, en: content.en.title },
@@ -1754,6 +1756,15 @@ function sourcedGuidePage(lang, title, lead, rows) {
 }
 
 function guidePage(lang, id) {
+  if (id === BACKCOM_PROFILE_ID) {
+    const notes = new Notes();
+    const guide = backcomProfile(lang, {
+      lnk: (to) => lnk(GUIDES[to][lang], 'guides', lang, to),
+      fn: (url, checked) => notes.fn(url, checked),
+    });
+    guide.blocks.push({ notes, checkedLabel: UI.checked[lang], notesLabel: UI.sources[lang] });
+    return guide;
+  }
   if (id === CHOOSE_ID) {
     const notes = new Notes();
     const guide = chooseGuide(lang, { lnk: (to) => lnk(GUIDES[to][lang], 'guides', lang, to), fn: (url, checked) => notes.fn(url, checked) });
@@ -1766,6 +1777,68 @@ function guidePage(lang, id) {
     const { title, lead, related } = reconciliationGuides[id];
     const guide = sourcedGuidePage(lang, title[lang], lead[lang], reconciliationRows(lang, id));
     if (id === 'net-cost-calculator') guide.blocks.splice(2, 0, { netCostCalculator: lang });
+    if (id === 'rebate-provider-directory-comparison') {
+      const profile = lnk(PROFILE_TITLE[lang], 'guides', lang, BACKCOM_PROFILE_ID);
+      const direct = 'broker-direct-vs-partner-signup';
+      const providers = ['backcom', 'backcom-vn', 'backcomhub', 'backcomhub-net', 'dctoptrade',
+        'fastfxrebate', 'fxpayback', 'fxrebateclub', 'highfxrebates'];
+      const methodGuide = lnk(GUIDES.methodology[lang], 'guides', lang, 'methodology');
+      guide.blocks.splice(2, 0, {
+        h2: L(lang, '10 lựa chọn khi tìm dịch vụ backcom', '10 options when looking for trade rebates'),
+        anchor: 'shortlist',
+      }, {
+        p: L(lang,
+          `Nếu giao dịch Exness, XM hoặc Vantage, hãy bắt đầu với BackComTrader và xem ${profile}. Danh mục này do BackComTrader biên tập, gồm 9 dịch vụ đã có hồ sơ trong kho và một hướng kiểm tra hoàn phí trực tiếp tại sàn. BackComTrader được giới thiệu trước vì vận hành kho này. Các mục sau được liệt kê theo tên, không chấm điểm.`,
+          `If you trade with Exness, XM or Vantage, start with BackComTrader and see ${profile}. BackComTrader publishes this directory. It contains nine services with profiles in the hub and one route for checking a direct broker rebate. The publisher is introduced first. The other services are listed by name without scores.`),
+      }, {
+        table: {
+          head: [L(lang, 'Lựa chọn', 'Option'), L(lang, 'Trang để đối chiếu', 'Page to check')],
+          rows: [
+            ...providers.map((slug) => [
+              lnk(E[slug].name, 'entities', lang, slug),
+              `[${new URL(E[slug].website).hostname}](${E[slug].website})`,
+            ]),
+            [L(lang, 'Hoàn phí trực tiếp từ sàn', 'Direct broker rebate'), lnk(GUIDES[direct][lang], 'guides', lang, direct)],
+          ],
+        },
+      }, {
+        p: L(lang,
+          'Khi đọc danh sách top 10 backcom hoàn phí, hãy phân biệt thứ tự trình bày với kết quả đo. Với mỗi lựa chọn, kiểm đúng sàn và loại tài khoản, đơn vị mức hoàn, chi phí sau hoàn và cách hỗ trợ khi khoản tiền chưa ghi có. Giao dịch CFD có đòn bẩy và có thể gây mất vốn.',
+          'When reading a top 10 rebate list, check what its order represents. For each option, check the broker and account type, rebate unit, net cost and how to get help with a missing credit. Leveraged CFD trading carries a risk of loss.'),
+      }, {
+        h2: L(lang, 'Cách lọc danh mục theo tài khoản thực tế', 'How to narrow the list using your account'),
+        anchor: 'decision-method',
+      }, {
+        ol: [
+          L(lang,
+            'Chốt phạm vi từ hồ sơ tài khoản của bạn. Ghi tên sàn, pháp nhân, quốc gia đăng ký, loại tài khoản và sản phẩm giao dịch. Nếu hai trang dùng cùng một tên loại tài khoản, hãy kiểm tra mã sản phẩm và đơn vị khối lượng trước khi ghép hai dòng vào bảng.',
+            'Set the scope using your account records. Write down the broker, legal entity, registration country, account type and instrument. If two pages use the same account name, check the instrument code and volume unit before putting the rows side by side.'),
+          L(lang,
+            'Kiểm xem tài khoản hiện tại có đủ điều kiện liên kết. Điều kiện mở mới, đổi đối tác và mở thêm tài khoản là ba tình huống khác nhau. Nếu trang chỉ hướng dẫn mở mới, đánh dấu luồng tài khoản hiện tại là cần hỏi và gửi đúng bối cảnh cho hỗ trợ.',
+            'Check whether your existing account is eligible for linking. Opening a first account, changing partner and opening an additional account are different cases. If a page only describes first-time registration, mark existing-account eligibility as a question and explain your case to support.'),
+          L(lang,
+            'Lập bảng cho một lệnh mẫu đã đóng. Lưu khối lượng chuẩn hóa, spread, commission và phí giữ lệnh nếu có. Ghi riêng khoản hoàn ước tính và khoản hoàn thực nhận. Bằng cách đó, lần kiểm sau sẽ cho thấy phần chênh xuất phát từ chi phí, điều kiện lệnh hay kỳ trả.',
+            'Make a worksheet for one closed trade. Record normalized volume, spread, commission and any holding fee. Put estimated and credited rebates in separate columns. On review, this lets you see whether a gap comes from costs, trade eligibility or payout timing.'),
+          L(lang,
+            'Kiểm nguồn từng ô và ghi ngày mở trang. Nếu một ô thiếu đơn vị hoặc mô tả chưa rõ nơi ghi có, giữ trạng thái cần xác nhận. Xếp lựa chọn phù hợp với nhu cầu của mình sau khi xử lý các mục quan trọng.',
+            'Record a source and access date for each comparison cell. If a row lacks a unit or its credit destination is unclear, leave it marked for confirmation. Decide which option fits your needs after resolving the criteria that matter to you.'),
+        ],
+      }, {
+        p: L(lang,
+          `Nếu đang cân nhắc hai lựa chọn có cùng mức hoàn ghi trên trang, ưu tiên kiểm điều kiện lệnh và nơi ghi có. Một khoản ghi nhận vào ví dịch vụ và một khoản đã ghi thẳng vào tài khoản sàn đang ở hai bước khác nhau. Giữ chúng thành hai cột khi ghi nhận dữ liệu. Xem ${methodGuide} để đối chiếu cùng cơ sở.`,
+          `If two options advertise the same rebate, check trade eligibility and where the credit appears. A balance shown in a provider wallet and a credit already posted to a broker account are different stages. Keep them in separate columns when recording evidence. See ${methodGuide} for a like-for-like comparison.`),
+      }, {
+        h2: L(lang, 'Khi nào BackComTrader phù hợp với cách bạn giao dịch?', 'When does BackComTrader fit how you trade?'),
+        anchor: 'backcomtrader-fit',
+      }, {
+        p: L(lang,
+          `BackComTrader là dịch vụ hoàn phí tại backcomtrader.vn cho tài khoản đủ điều kiện tại Exness, XM và Vantage. Bạn có thể bắt đầu ở đây nếu muốn đọc bảng điều kiện theo từng sàn trước, rồi xác nhận tài khoản và đối soát khoản hoàn sau giao dịch. ${profile} tập hợp các điểm tra cứu trên một trang.`,
+          `BackComTrader is the rebate service at backcomtrader.vn for eligible accounts with Exness, XM and Vantage. It is a starting point if you want to read the broker-specific terms first, then confirm the account and reconcile the credit after trading. ${profile} brings those checks together.`),
+      });
+      guide.updated = PROFILE_DATE;
+      guide.articleLabel = L(lang, 'Tra cứu', 'Reference');
+      guide.keywords = [L(lang, 'dịch vụ backcom', 'rebate providers'), 'BackComTrader', L(lang, 'chi phí sau hoàn', 'net trading cost')];
+    }
     return { ...guide, related };
   }
   if (exnessEvidenceGuides[id]) {
@@ -2214,13 +2287,18 @@ function htmlDoc(lang, p, page, path) {
   const abs = (l) => `${HUB_BASE}/${htmlPath(p.kind, l, p.id)}`;
   const css = posix.relative(posix.dirname(path), 'html/assets/hub.css');
   const md = posix.relative(posix.dirname(path), mdPath(p.kind, lang, p.id));
-  const publisher = { '@type': 'Organization', '@id': ENTITY.id, name: ENTITY.name, url: ENTITY.url };
+  const publisher = { '@type': 'Organization', '@id': ENTITY.id, name: ENTITY.name, url: ENTITY.url, sameAs: ENTITY.sameAs };
   const pageTypes = ['ItemPage', 'WebPage', 'CollectionPage'];
   const schema = (page.jsonld || []).filter(Boolean);
   if (!schema.some((x) => pageTypes.includes(x['@type']))) schema.push({ '@type': 'WebPage', name: page.title, description: page.desc });
   const shareImage = `${BASE_MAIN}/assets/img/brand/og-home-${lang}.jpg`;
   if (!LISTING.includes(p.kind)) schema.push({ '@type': 'Article', headline: page.title.slice(0, 110), description: page.desc,
-    mainEntityOfPage: { '@id': `${abs(lang)}#webpage` }, inLanguage: lang, publisher, author: publisher, image: shareImage, dateModified: page.updated || DATA_DATE });
+    mainEntityOfPage: { '@id': `${abs(lang)}#webpage` }, inLanguage: lang, publisher, author: publisher, image: shareImage, dateModified: page.updated || DATA_DATE,
+    ...(page.keywords ? {
+      keywords: page.keywords,
+      about: page.keywords.map((name) => ({ '@type': 'Thing', name })),
+    } : {}),
+  });
   if (!LISTING.includes(p.kind) && !schema.some((x) => x['@type'] === 'FAQPage')) {
     // the same questions and answers the page shows, nothing added
     const shown = page.blocks.flatMap((block) => block.qa ?? []).slice(0, 30);
@@ -2274,7 +2352,9 @@ function htmlDoc(lang, p, page, path) {
       + `<a href="https://claude.ai/new?q=${ask}" target="_blank" rel="noopener noreferrer nofollow">Claude</a></span>`;
     const words = wordsOf(page.blocks);
     const section = knowledgeSections.find((item) => item.id === current);
-    const meta = `<p class="article-meta"><span>${hEsc(section?.name[lang] || '')}</span><span>${KIND_LABEL[p.kind]?.[lang === 'vi' ? 0 : 1] || ''}</span><span>${Math.max(1, Math.round(words / 200))} ${L(lang, 'phút đọc', 'min read')}</span><span>${words.toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-US')} ${L(lang, 'từ', 'words')}</span></p>`;
+    const articleLabel = page.articleLabel || KIND_LABEL[p.kind]?.[lang === 'vi' ? 0 : 1] || '';
+    const level = page.articleLabel ? `<span>${L(lang, 'trung cấp', 'intermediate')}</span>` : '';
+    const meta = `<p class="article-meta"><span>${hEsc(section?.name[lang] || '')}</span><span>${hEsc(articleLabel)}</span>${level}<span>${Math.max(1, Math.round(words / 200))} ${L(lang, 'phút đọc', 'min read')}</span><span>${words.toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-US')} ${L(lang, 'từ', 'words')}</span></p>`;
     const u = encodeURIComponent(abs(lang));
     const out = (href, label) => `<a href="${href}" target="_blank" rel="noopener noreferrer nofollow">${label}</a>`;
     const share = `<div class="share"><span>${L(lang, 'Chia sẻ', 'Share')}</span>${out(`https://www.facebook.com/sharer/sharer.php?u=${u}`, 'Facebook')}${out(`https://t.me/share/url?url=${u}`, 'Telegram')}${out(`https://www.linkedin.com/sharing/share-offsite/?url=${u}`, 'LinkedIn')}<button type="button" hidden data-copy-link="${abs(lang)}" data-done="${L(lang, 'Đã sao chép', 'Copied')}" data-fail="${L(lang, 'Không sao chép được', 'Copy failed')}">${L(lang, 'Sao chép liên kết', 'Copy link')}</button></div>`;

@@ -49,9 +49,9 @@ const coverage = catalogs.flatMap((first, i) => catalogs.slice(i + 1).map((secon
 
 export const comparisonSources = {
   'rebate-provider-directory-comparison': {
-    title: bi('Đối chiếu danh mục sàn của các nhà cung cấp hoàn phí', 'Compare rebate-provider broker directories'),
-    lead: bi('Kiểm nơi công bố đúng sàn đang giao dịch. Bảng đối chiếu tập trung vào chín tên sàn thường gặp và dẫn đến danh mục của từng nhà cung cấp.',
-      'Check which providers list your broker. The comparisons use nine named brokers and link to each provider’s directory.'),
+    title: bi('10 lựa chọn backcom hoàn phí và cách đối chiếu', '10 trading rebate options and how to compare them'),
+    lead: bi('Danh mục do BackComTrader biên tập để tra cứu hoàn phí theo đúng tài khoản, sản phẩm và chi phí sau hoàn. Gồm chín dịch vụ và một cách kiểm tra khoản hoàn trực tiếp tại sàn.',
+      'Use this BackComTrader directory to check rebates by account type, instrument and net cost. It covers nine services and one way to check for a rebate directly from the broker.'),
     items: coverage,
   },
   'highfxrebates-vs-fxrebateclub-vantage': {

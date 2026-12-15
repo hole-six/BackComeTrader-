@@ -1,4 +1,4 @@
-import { BACKCOM_EXPLAINER, REBATE_GUIDE_SECTIONS, geoGuideUrl } from '../config/geo-hub.mjs';
+import { BACKCOM_EXPLAINER, BACKCOM_PROFILE_ID, REBATE_GUIDE_SECTIONS, geoGuideUrl } from '../config/geo-hub.mjs';
 import { tr as trLang } from './i18n.mjs';
 import { bt } from './broker-i18n.mjs';
 
@@ -15,6 +15,9 @@ export function rebateReadingLinks(lang) {
   const t = bt(lang);
   return [
     [trLang(BACKCOM_EXPLAINER, lang), t('reading.explainer')],
+    ...(['vi', 'en'].includes(lang) ? [[geoGuideUrl(lang, BACKCOM_PROFILE_ID), lang === 'vi'
+      ? '10 tiêu chí kiểm tra hoàn phí BackComTrader'
+      : '10 ways to check BackComTrader rebates']] : []),
     ...TOPICS.map(([guide, first]) => [
       geoGuideUrl(lang, guide, REBATE_GUIDE_SECTIONS[guide][first]), t(`reading.${guide}`),
     ]),
