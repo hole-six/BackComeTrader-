@@ -26,7 +26,7 @@ export const sections = [
   { id: 'accounts', name: bi('Tài khoản & IB', 'Accounts & IB'), summary: bi(
     'Xác định tài khoản đủ điều kiện và cách xác nhận liên kết hoặc đổi đối tác.',
     'Check which account qualifies and how to verify enrollment or an introducing-broker change.'),
-    guides: ['change-ib-existing-account', 'rebate-eligibility-terms', 'exness-account-units', 'xm-new-account-reconciliation',
+    guides: ['rebate-account-link-status', 'change-ib-existing-account', 'rebate-eligibility-terms', 'exness-account-units', 'xm-new-account-reconciliation',
       'exness-existing-account-checks', 'broker-residence-verification', 'vantage-existing-account-controls',
       'exness-platform-account-controls', 'exness-metatrader-login-checks', 'mt5-journal-troubleshooting',
       'vantage-demo-expiry-and-archived-accounts', 'vantage-trading-password-and-investor-access',

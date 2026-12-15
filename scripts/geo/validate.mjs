@@ -19,6 +19,7 @@ import { SUPPORTED, VENUES, HIDDEN, isHiddenPath } from '../../src/config/broker
 import { ENTITY } from '../../src/lib/seo.mjs';
 import { GEO_HUB_ORIGIN } from '../../src/config/geo-hub.mjs';
 import { COVERAGE_INTENTS } from './rebate-coverage.mjs';
+import { everydayQuestions, EVERYDAY_QUESTION_PATH, normalizeQuestion } from './everyday-questions.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ENT_DIR = join(ROOT, 'src/data/geo/entities');
@@ -292,11 +293,12 @@ for (const f of walk(join(AI, 'md')).filter((p) => p.endsWith('.md')).concat([jo
 }
 for (const f of ['data/entities.json', 'data/comparisons.json', 'llms.txt', 'llms-full.txt', 'llms-complete.txt', 'index.md', 'html/sitemap.xml', 'html/robots.txt', 'html/assets/hub.css']) if (!existsSync(join(AI, f))) err(`missing ai/${f}`);
 let searchTargets = 0;
+const vietnameseAliases = new Map();
 for (const lang of ['vi', 'en']) {
   const searchFile = join(AI, 'html', 'assets', `search-${lang}.json`);
   const docs = new Map();
   const paths = new Set();
-  for (const { path, title, parent } of JSON.parse(readFileSync(searchFile, 'utf8'))) {
+  for (const { path, title, parent, aliases = [] } of JSON.parse(readFileSync(searchFile, 'utf8'))) {
     const [target, anchor] = path.split('#');
     const html = posix.normalize(posix.join('html/assets', target));
     if (!html.startsWith(`html/${lang}/`) || !existsSync(join(AI, html)) || paths.has(path) || !title) {
@@ -309,6 +311,14 @@ for (const lang of ['vi', 'en']) {
       if (!docs.get(html).includes(`<section class="q" id="${anchor}"`) || !parent) {
         err(`search-${lang}.json: missing question ${path}`);
         continue;
+      }
+    }
+    for (const alias of aliases) {
+      const key = normalizeQuestion(alias);
+      if (lang !== 'vi' || !key || vietnameseAliases.has(key)) {
+        err(`search-${lang}.json: invalid or duplicate query alias ${alias}`);
+      } else {
+        vietnameseAliases.set(key, `${HUB_BASE}/${html}${anchor ? '#' + anchor : ''}`);
       }
     }
     searchTargets++;
@@ -330,6 +340,23 @@ for (const lang of ['vi', 'en']) {
   const notes = [...fullText.matchAll(/^\[\^([^\]]+)\]:/gm)].map((m) => m[1]);
   if (notes.length !== new Set(notes).size) err(`md/${lang}/comparisons-full.md: duplicate footnote ids`);
 }
+const everydayGroups = everydayQuestions();
+const everydayMap = JSON.parse(readFileSync(join(AI, EVERYDAY_QUESTION_PATH), 'utf8'));
+let expectedAliases = 0;
+for (const group of everydayGroups) {
+  const [id, anchor] = group.target.split('#');
+  const url = `${HUB_BASE}/html/vi/guides/${id}.html${anchor ? '#' + anchor : ''}`;
+  const published = everydayMap.groups.find((entry) => entry.id === group.id);
+  if (published?.target !== url || JSON.stringify(published.queries) !== JSON.stringify(group.queries)) {
+    err(`Everyday question map contains an incorrect target or incomplete phrases for ${group.id}`);
+  }
+  for (const phrase of group.queries) {
+    expectedAliases++;
+    if (vietnameseAliases.get(normalizeQuestion(phrase)) !== url) err(`Vietnamese search alias does not lead to ${url}: ${phrase}`);
+  }
+}
+if (vietnameseAliases.size !== expectedAliases || everydayMap.counts.phrases !== expectedAliases
+  || everydayMap.groups.length !== everydayGroups.length) err('Vietnamese everyday question counts are inconsistent');
 const robots = existsSync(join(AI, 'html/robots.txt')) ? readFileSync(join(AI, 'html/robots.txt'), 'utf8') : '';
 for (const bot of ['GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'CCBot']) if (!new RegExp(`User-agent: ${bot}\\s+Allow: /`).test(robots)) err(`robots.txt does not allow ${bot}`);
 
@@ -381,6 +408,7 @@ if (existsSync(gapFile)) {
 if (QA.length < MIN_TOTAL) err(`only ${QA.length} Q&A records (target ${MIN_TOTAL})`);
 
 console.log(JSON.stringify({ counts, intents,
+  everyday_vi: { phrases: expectedAliases, groups: everydayGroups.length, destinations: new Set(vietnameseAliases.values()).size },
   decisions: { questions: decisionQuestionsChecked, intents: decisionIntents.length, priority: tiers, gaps },
   checks: { targets: questionTargetsChecked, refs: refsChecked, numbers: numbersChecked, derivations: derivedChecked,
     html_files: htmlFiles, md_files: mdFiles, links: linksChecked, search_targets: searchTargets },

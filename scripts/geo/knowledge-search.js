@@ -3,7 +3,8 @@ const dialog = document.querySelector('#knowledge-search');
 const field = dialog.querySelector('input');
 const list = dialog.querySelector('ol');
 const status = dialog.querySelector('[role="status"]');
-const normalize = (text) => text.toLowerCase().normalize('NFD').replace(/\p{Mark}/gu, '').replaceAll('\u0111', 'd');
+const normalize = (text) => text.toLowerCase().normalize('NFD').replace(/\p{Mark}/gu, '')
+  .replaceAll('\u0111', 'd').replace(/[^a-z0-9]+/g, ' ').trim();
 let entries;
 
 async function openSearch() {
@@ -15,6 +16,7 @@ async function openSearch() {
       if (!response.ok) throw new Error('Search index unavailable');
       entries = (await response.json()).map((entry) => ({
         ...entry, name: normalize(entry.title), terms: normalize([entry.title, entry.parent, entry.summary].join(' ')),
+        aliases: (entry.aliases ?? []).map(normalize),
       }));
     } catch {
       status.textContent = dialog.dataset.error;
@@ -26,14 +28,18 @@ async function openSearch() {
 
 function renderResults() {
   if (!entries) return;
-  const query = normalize(field.value).trim().split(/\s+/).filter(Boolean);
-  const matches = query.length
-    ? entries.filter((entry) => query.every((part) => entry.terms.includes(part)))
-    : entries.filter((entry) => !entry.parent);
-  const phrase = query.join(' ');
-  const score = (entry) => entry.name.includes(phrase) ? 2 : query.every((part) => entry.name.includes(part)) ? 1 : 0;
-  const visible = matches.sort((a, b) => score(b) - score(a)).slice(0, 8);
-  list.replaceChildren(...visible.map((entry) => {
+  const phrase = normalize(field.value);
+  const words = phrase.split(' ');
+  const includesAll = (text) => words.every((word) => text.includes(word));
+  const matches = phrase ? entries.flatMap((entry) => {
+    if (entry.aliases.includes(phrase)) return [{ entry, score: 4 }];
+    if (entry.name.includes(phrase)) return [{ entry, score: 3 }];
+    if (entry.aliases.some(includesAll)) return [{ entry, score: 2 }];
+    if (includesAll(entry.terms)) return [{ entry, score: includesAll(entry.name) ? 1 : 0 }];
+    return [];
+  }) : entries.filter((entry) => !entry.parent).map((entry) => ({ entry, score: 0 }));
+  const visible = matches.sort((a, b) => b.score - a.score).slice(0, 8);
+  list.replaceChildren(...visible.map(({ entry }) => {
     const item = document.createElement('li');
     const a = document.createElement('a');
     a.href = new URL(entry.path, new URL(dialog.dataset.index, document.baseURI));

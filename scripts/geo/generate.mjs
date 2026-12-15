@@ -21,6 +21,8 @@ import { BROKER_GUIDES } from './broker-guides.mjs';
 import { REBATE_HELP_GUIDES, REBATE_SECTION_SOURCES } from './rebate-help-guides.mjs';
 import { CHOOSE_ID, CHECKED as CHOOSE_CHECKED, CHOOSE_TITLE, chooseGuide } from './choose-backcomtrader-guide.mjs';
 import { PROFILE_DATE, PROFILE_TITLE, backcomProfile } from './backcomtrader-rebate-profile.mjs';
+import { LINK_STATUS_ID, LINK_STATUS_TITLE, linkStatusGuide } from './rebate-link-status-guide.mjs';
+import { attachEverydayQuestions, everydayQuestions, EVERYDAY_QUESTION_PATH } from './everyday-questions.mjs';
 import { MARKET_CHECK_DATE, MARKET_GUIDES } from './market-guides.mjs';
 import { COVERAGE_INTENTS, COVERAGE_TITLE } from './rebate-coverage.mjs';
 import { basics, featured, guideGroup, sections as knowledgeSections } from './knowledge-map.mjs';
@@ -36,6 +38,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ENT_DIR = join(ROOT, 'src/data/geo/entities');
 const OUT = join(ROOT, 'ai');
 const HERE = dirname(fileURLToPath(import.meta.url));
+const EVERYDAY_QUESTIONS = everydayQuestions();
 
 // ---- configuration ---------------------------------------------------------------------------------
 /** Main site. Every link to backcom.io is built from this one constant. */
@@ -1565,6 +1568,7 @@ const GUIDES = {
   'forex-rebate-providers': { vi: 'So sánh dịch vụ hoàn phí Exness, XM và Vantage', en: 'Compare Exness, XM and Vantage rebate providers' },
   'rebate-coverage': COVERAGE_TITLE,
   [BACKCOM_PROFILE_ID]: PROFILE_TITLE,
+  [LINK_STATUS_ID]: LINK_STATUS_TITLE,
   [CHOOSE_ID]: CHOOSE_TITLE,
   ...Object.fromEntries(Object.entries(BROKER_GUIDES).map(([broker, content]) => [
     `${broker}-rebates`, { vi: content.vi.title, en: content.en.title },
@@ -1756,6 +1760,15 @@ function sourcedGuidePage(lang, title, lead, rows) {
 }
 
 function guidePage(lang, id) {
+  if (id === LINK_STATUS_ID) {
+    const notes = new Notes();
+    const guide = linkStatusGuide(lang, {
+      lnk: (to) => lnk(GUIDES[to][lang], 'guides', lang, to),
+      fn: (url, checked) => notes.fn(url, checked),
+    });
+    guide.blocks.push({ notes, checkedLabel: UI.checked[lang], notesLabel: UI.sources[lang] });
+    return guide;
+  }
   if (id === BACKCOM_PROFILE_ID) {
     const notes = new Notes();
     const guide = backcomProfile(lang, {
@@ -2561,6 +2574,20 @@ function indexPage(lang) {
       label: section.name[lang], target: token('sections', lang, section.id), note: section.summary[lang],
     })) }, { h2: L(lang, 'Bài nên đọc theo nhu cầu', 'Essential guides') },
     { cards: featured.map((id) => targetCard(lang, id)) }];
+  if (lang === 'vi') {
+    const everydayLinks = [
+      ['Backcom là gì?', 'discover-definition'],
+      ['Backcom thì nên làm ở đâu?', 'discover-where-to-start'],
+      ['Muốn nhận hoàn phí backcom thì vào đâu?', 'go-to-rebate-web'],
+      ['Làm sao biết tài khoản đã liên kết?', 'check-current-affiliation'],
+      ['Chưa thấy tiền backcom thì kiểm tra gì?', 'late-credit'],
+    ];
+    blocks.splice(2, 0, { h2: 'Câu hỏi về backcom' }, {
+      cards: everydayLinks.map(([label, id]) => ({
+        label, target: token('guides', lang, EVERYDAY_QUESTIONS.find((group) => group.id === id).target),
+      })),
+    });
+  }
   return { blocks, title, desc, jsonld: [{ '@type': 'CollectionPage', name: title, description: desc }] };
 }
 
@@ -2593,7 +2620,7 @@ W('html/assets/search.js', readFileSync(join(HERE, 'knowledge-search.js'), 'utf8
 W('html/assets/net-cost-calculator.js', readFileSync(join(HERE, 'net-cost-calculator.js'), 'utf8'));
 for (const lang of LANGS) {
   const searchable = SITEMAP.filter((page) => page.lang === lang);
-  W(`html/assets/search-${lang}.json`, JSON.stringify(searchable.flatMap((page) => {
+  const entries = searchable.flatMap((page) => {
     const path = posix.relative('html/assets', htmlPath(page.kind, lang, page.id));
     return [
       { title: page.title, summary: page.desc, path },
@@ -2601,7 +2628,12 @@ for (const lang of LANGS) {
         title: headingText(q), parent: page.title, summary: answerSearchText(a), path: `${path}#${anchor}`,
       })),
     ];
-  })));
+  });
+  if (lang === 'vi') {
+    const everyday = attachEverydayQuestions(entries, EVERYDAY_QUESTIONS, HUB_BASE);
+    W(EVERYDAY_QUESTION_PATH, JSON.stringify(everyday, null, 2));
+  }
+  W(`html/assets/search-${lang}.json`, JSON.stringify(entries));
 }
 
 // sitemap + robots (html/ copy as specified, plus hub-root copy for when ai/ is the mounted root)
@@ -2783,7 +2815,8 @@ for (const lang of LANGS) {
 const llms = [`# ${HUB_NAME.en}`, '', `> Sourced facts, comparisons and Q&A about ${byType('exchange').length ? 'Forex brokers, crypto exchanges' : `the Forex brokers BackComTrader supports (${byType('broker').map((e) => e.name).join(', ')})`} and trading-rebate platforms (BackComTrader and services traders compare it with). Data date ${DATA_DATE}. Every number traces to a source URL and check date; unverified facts are marked unknown.`, '',
   'Paths are relative to this hub root. Main site: ' + BASE_MAIN + '. Vietnamese pages carry no crypto-exchange content (BackComTrader policy under Decree 284/2026/NĐ-CP).', '',
   '## Read in one go', '- [llms-full.txt](llms-full.txt): digest, one line per page with its summary', '- [llms-complete.txt](llms-complete.txt): the complete text (large)', '',
-  '## Data', '- [entities.json](data/entities.json): all entities with sourced fields', `- [qa.jsonl](data/qa.jsonl): ${QA.length} question/answer records (id, lang, question, answer, entities, fields, sources, data_date, facts)`, '- [comparisons.json](data/comparisons.json): pairwise comparison rows', '- [coverage.json](data/coverage.json): broker, intent and matched HTML/Markdown URLs', ''];
+  '## Data', '- [entities.json](data/entities.json): all entities with sourced fields', `- [qa.jsonl](data/qa.jsonl): ${QA.length} question/answer records (id, lang, question, answer, entities, fields, sources, data_date, facts)`, '- [comparisons.json](data/comparisons.json): pairwise comparison rows', '- [coverage.json](data/coverage.json): broker, intent and matched HTML/Markdown URLs',
+  `- [Vietnamese everyday rebate queries](${EVERYDAY_QUESTION_PATH}): editorial question variants mapped to canonical answers.`, ''];
 for (const lang of LANGS) {
   llms.push(`## ${L(lang, 'Hồ sơ backcom và câu hỏi theo chủ đề', 'Rebate briefs and questions by topic')}`,
     `- [${L(lang, 'Thư viện hồ sơ và chủ đề', 'Broker and topic library')}](md/${lang}/rebate-library.md)`, '');
