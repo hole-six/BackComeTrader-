@@ -1,6 +1,6 @@
 /* BackComTrader additions: Leads inbox, Email broadcast, Integrations & Keys (+ key guide from docs/KEYS.md), Audit log,
  * 404. API contracts in docs/research/admin-ui/API-CONTRACT.md. OWNER: admin-ui. */
-import { $, $$, esc, L, fmt, adminHref, rel, dateTime, date, flag, userName, lang } from '../core.js';
+import { $, $$, esc, L, fmt, adminHref, rel, dateTime, date, flag, userName, lang, LANG_OPTIONS } from '../core.js';
 import { cryptoOn } from '../venues.js';
 import { api, listOf, errText, isDemo } from '../api.js';
 import { icon, pageHeader, card, kpi, badge, tag, toast, toastErr, confirm, formDialog, openDialog, DataTable, tabsHtml, fieldsHtml, readFields, wireFields, showErrors, empty, errorBox, loading, copyBtn } from '../ui.js';
@@ -89,7 +89,7 @@ export async function broadcast(ctx) {
     ...(st.to !== 'one' ? [{ name: 'in_app', label: L('Kèm thông báo trong App', 'Also post an in-app notification'), type: 'switch', span: 2 }] : []),
     ...(st.to === 'one' ? [{ name: 'to', label: L('Email hoặc ID khách', 'Customer e-mail or ID'), required: true, span: 2, value: query.get('to') || '' }] : []),
     { name: 'template', label: L('Mẫu', 'Template'), type: 'select', options: st.to === 'one' ? TPL : TPL.slice(0, 1), value: st.to === 'one' ? st.template : 'generic', hint: st.to === 'one' ? '' : L('Gửi nhóm chỉ dùng mẫu thông báo chung.', 'Group sends use the general notice template.') },
-    { name: 'locale', label: L('Ngôn ngữ', 'Language'), type: 'select', options: [['', L('Theo từng khách', 'Each customer\'s own')], ['vi', 'Tiếng Việt'], ['en', 'English']] },
+    { name: 'locale', label: L('Ngôn ngữ', 'Language'), type: 'select', options: [['', L('Theo từng khách', 'Each customer\'s own')], ...LANG_OPTIONS] },
     ...(st.template === 'generic' ? [
       { name: 'subject', label: L('Tiêu đề', 'Subject'), required: true, maxLen: 200, span: 2 },
       { name: 'title', label: L('Dòng tiêu đề trong mail (tuỳ chọn)', 'Heading inside the e-mail (optional)'), maxLen: 200, span: 2 },

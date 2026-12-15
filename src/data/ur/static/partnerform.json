@@ -1,0 +1,60 @@
+{
+ "copy": {
+  "locale": "ur",
+  "legend": "آپ ہیں",
+  "types": [
+   {
+    "key": "kol",
+    "label": "KOL / کریئیٹر"
+   },
+   {
+    "key": "community",
+    "label": "کمیونٹی کے مالک"
+   },
+   {
+    "key": "ib",
+    "label": "IB / سب-IB"
+   },
+   {
+    "key": "edu",
+    "label": "ٹریڈنگ ایجوکیٹر"
+   },
+   {
+    "key": "other",
+    "label": "دیگر"
+   }
+  ],
+  "name": "پورا نام",
+  "namePh": "علی احمد",
+  "email": "ای میل",
+  "emailPh": "you@email.com",
+  "phone": "فون نمبر",
+  "phonePh": "+1 555 123 4567",
+  "telegram": "Telegram (اگر ہو)",
+  "telegramPh": "@username",
+  "submit": "درخواست بھیجیں",
+  "sending": "بھیجا جا رہا ہے…",
+  "note": [
+   "ہم آپ کے ڈیٹا کو کیسے سنبھالتے ہیں، یہ جاننے کے لیے ہماری ",
+   {
+    "href": "/ur/privacy-policy",
+    "text": "پرائیویسی پالیسی دیکھیں"
+   },
+   "."
+  ],
+  "okTitle": "درخواست موصول ہو گئی",
+  "okText": "BackComTrader کی پارٹنر ٹیم Telegram یا ای میل کے ذریعے آپ سے رابطہ کرے گی۔",
+  "okMore": [
+   "جلد جواب چاہیے؟ پیغام بھیجیں: ",
+   {
+    "href": "/ur/go/telegram",
+    "text": "Telegram پر @backcomtrader_vn"
+   },
+   "."
+  ],
+  "errInvalid": "براہِ کرم اپنا نام، ای میل اور فون نمبر چیک کریں۔",
+  "errTooMany": "آپ نے ابھی کئی درخواستیں بھیجی ہیں۔ چند منٹ بعد دوبارہ کوشش کریں یا Telegram پر @backcomtrader_vn کو پیغام بھیجیں۔",
+  "errFailed": "ہم اسے نہیں بھیج سکے۔ براہِ کرم دوبارہ کوشش کریں یا Telegram پر @backcomtrader_vn کو پیغام بھیجیں۔",
+  "exchangePrefix": "پارٹنر"
+ }
+}

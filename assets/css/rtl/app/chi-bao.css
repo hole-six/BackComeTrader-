@@ -1,0 +1,19 @@
+:where(html[dir=rtl]) .ib-hero-glow{right:auto;left:-5rem}
+:where(html[dir=rtl]) .ib-play{left:auto;right:50%;margin:-2.125rem -2.125rem 0 0}
+:where(html[dir=rtl]) .ib-play .ib-ic{margin-left:0;margin-right:.1875rem}
+:where(html[dir=rtl]) .ib-video-cap{left:auto;right:.875rem}
+:where(html[dir=rtl]) .ib-card-cover .ib-badges{left:auto;right:.625rem}
+:where(html[dir=rtl]) .ib-card-play{right:auto;left:.625rem}
+:where(html[dir=rtl]) .ib-card-play .ib-ic{margin-left:0;margin-right:.125rem}
+:where(html[dir=rtl]) .ib-card-a:hover .ib-card-go svg{transform:translateX(-3px)}
+:where(html[dir=rtl]) .ib-back{padding:.25rem .5rem .25rem .75rem}
+:where(html[dir=rtl]) .ib-md h3::before{margin-right:0;margin-left:.5rem}
+:where(html[dir=rtl]) .ib-md ul,:where(html[dir=rtl]) .ib-md ol{padding-left:0;padding-right:1.25rem}
+:where(html[dir=rtl]) .ib-md ul{padding-left:0;padding-right:0}
+:where(html[dir=rtl]) .ib-md ul li{padding-left:0;padding-right:1.25rem}
+:where(html[dir=rtl]) .ib-md ul li::before{left:auto;right:.25rem}
+:where(html[dir=rtl]) .ib-md blockquote{border-left:0;border-right:3px solid var(--ap-p)}
+:where(html[dir=rtl]) .ib-step::before{left:auto;right:1.3125rem}
+:where(html[dir=rtl]) .ib-broker{padding:.375rem .5rem .375rem .875rem}
+:where(html[dir=rtl]) .ib-az-step:not(:last-child)::before{left:auto;right:1.1875rem}
+:where(html[dir=rtl]) .ib-video--kit .ib-play,:where(html[dir=rtl]) .ib-video--lg .ib-play{margin:-2.5rem -2.5rem 0 0}

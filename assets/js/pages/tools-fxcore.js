@@ -16,7 +16,7 @@
     { key: 'newyork', nameVi: 'New York', nameEn: 'New York', flag: 'us.country', tz: 'America/New_York', open: 8, close: 17, major: true, color: '#8E7AE6' },
     { key: 'toronto', nameVi: 'Toronto', nameEn: 'Toronto', flag: 'ca.country', tz: 'America/Toronto', open: 8, close: 17, major: false },
   ];
-  var isGlobal = function (l) { return l === 'en' || l === 'ko'; };
+  var isGlobal = function (l) { return l !== 'vi'; }; // every language but Vietnamese shows the international market list
   var majors = function (list) { return (list || MARKETS).filter(function (m) { return m.major; }); };
   var WD = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
   var fmtCache = new Map();
@@ -100,7 +100,7 @@
   function duration(ms) { if (ms < 0) ms = 0; var s = Math.floor(ms / 1e3), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60); return (d ? d + 'd ' : '') + pad(h) + ':' + pad(m) + ':' + pad(s % 60); }
   function offsetLabel(min) { var a = Math.abs(min), h = Math.floor(a / 60), m = a % 60; return 'GMT' + (min < 0 ? '-' : '+') + h + (m ? ':' + (m < 10 ? '0' : '') + m : ''); }
   function weekendClosed(ts, list) { return !majors(list).some(function (m) { return state(m, ts).open; }); }
-  function marketName(m, l) { return isGlobal(l) ? m.nameEn : m.nameVi; }
+  function marketName(m, l, names) { return names && names[m.key] ? names[m.key] : isGlobal(l) ? m.nameEn : m.nameVi; } // names: city names of a translated language (page config x.market)
   function forLocale(l) { var g = isGlobal(l); return MARKETS.filter(function (m) { return !(g && m.viOnly); }); }
   var ALIASES = { 'Asia/Saigon': 'Asia/Ho_Chi_Minh', 'Asia/Calcutta': 'Asia/Kolkata', 'Asia/Katmandu': 'Asia/Kathmandu', 'Asia/Rangoon': 'Asia/Yangon', 'Europe/Kiev': 'Europe/Kyiv' };
   function viewerTz() { var z = ''; try { z = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { z = ''; } z = z || 'UTC'; return ALIASES[z] || z; }

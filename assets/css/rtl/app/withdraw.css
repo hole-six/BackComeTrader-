@@ -1,0 +1,5 @@
+:where(html[dir=rtl]) .m-wamt span{left:auto;right:1rem}
+:where(html[dir=rtl]) .m-wamt input{padding:0 2.5rem 0 1rem}
+:where(html[dir=rtl]) :is(.m-root,.m-modal) .m-wnet{text-align:right}
+:where(html[dir=rtl]) :is(.m-root,.m-modal) .m-wwal{text-align:right}
+:where(html[dir=rtl]) .m-wsum__glow{right:auto;left:-4rem}

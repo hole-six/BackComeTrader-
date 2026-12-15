@@ -1,0 +1,247 @@
+{
+ "title": "Alat Forex Percuma: Kalendar Ekonomi, Saiz Lot | BackComTrader",
+ "description": "Guna 6 alat forex percuma tanpa pendaftaran: kalendar ekonomi, kalkulator saiz posisi, waktu pasaran, corak candlestick, Indeks Ketakutan & Ketamakan dan kadar rebat.",
+ "crumbAria": "Alat",
+ "crumbs": [
+  {
+   "label": "Utama",
+   "href": "/ms"
+  },
+  {
+   "label": "Alat",
+   "href": null
+  }
+ ],
+ "eyebrow": "7 alat percuma",
+ "h1": "Alat Forex Percuma Untuk Trader",
+ "lead": "Set alat percuma untuk bersedia sebelum dan semasa sesi dagangan: semak kalendar berita, pilih waktu berkecairan tinggi, tentukan saiz posisi mengikut risiko, kenali corak candlestick dan bandingkan rebat broker. Berjalan dalam pelayar anda, tanpa perlu mendaftar.",
+ "chips": [
+  {
+   "text": "Percuma, tanpa pendaftaran",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12.5 4.5 4.5L19 7\"></path></svg>"
+  },
+  {
+   "text": "Berjalan dalam pelayar anda",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12.5 4.5 4.5L19 7\"></path></svg>"
+  },
+  {
+   "text": "Berfungsi pada telefon bimbit",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12.5 4.5 4.5L19 7\"></path></svg>"
+  }
+ ],
+ "ctas": [
+  {
+   "href": "/ms/tools/economic-calendar",
+   "label": "Buka Kalendar Ekonomi",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 6l6 6-6 6\"></path></svg>"
+  },
+  {
+   "href": "#cong-cu",
+   "label": "Lihat Semua Alat",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 5v14\"></path><path d=\"m6 13 6 6 6-6\"></path></svg>"
+  }
+ ],
+ "secs": [
+  {
+   "id": "cong-cu",
+   "h2": "Pilih Alat Mengikut Keperluan Anda",
+   "p": "Setiap alat menyelesaikan satu tugas dalam rutin dagangan anda."
+  },
+  {
+   "id": "",
+   "h2": "Rutin 5 Langkah Sebelum Setiap Dagangan",
+   "p": "Gunakan alat mengikut urutan untuk mengurangkan kemasukan secara impulsif."
+  },
+  {
+   "id": "",
+   "h2": "Panduan Berkaitan",
+   "p": ""
+  },
+  {
+   "id": "cau-hoi-thuong-gap",
+   "h2": "Soalan Lazim",
+   "p": "Tidak jumpa jawapan anda? Hantar mesej kepada pasukan sokongan BackComTrader di Telegram atau WhatsApp."
+  }
+ ],
+ "groups": [
+  {
+   "h3": "Pantau Pasaran",
+   "p": "Ketahui lebih awal berita besar dan waktu dengan kecairan tertinggi.",
+   "cards": [
+    {
+     "href": "/ms/tools/economic-calendar",
+     "img": "/tools/forex-economic-calendar-news-events-768x432.jpg",
+     "alt": "Kalendar ekonomi dengan acara berita yang menggerakkan pasaran",
+     "icon": "",
+     "title": "Kalendar Ekonomi",
+     "text": "Acara ekonomi hari ini dan 30 hari akan datang: NFP, CPI, FOMC. Tapis mengikut impak dan mata wang.",
+     "open": "Buka Alat"
+    },
+    {
+     "href": "/ms/tools/forex-market-hours",
+     "img": "/tools/forex-market-hours-sessions-clock-768x432.jpg",
+     "alt": "Jam waktu pasaran forex dengan sesi Sydney, Tokyo, London dan New York",
+     "icon": "",
+     "title": "Waktu Pasaran Forex",
+     "text": "Waktu buka dan tutup sesi Sydney, Tokyo, London dan New York dalam zon waktu anda, lengkap dengan kira detik dan pertindihan sesi.",
+     "open": "Buka Alat"
+    },
+    {
+     "href": "/ms/tools/fear-greed-index",
+     "img": "/tools/crypto-fear-greed-index-gauge-768x432.jpg",
+     "alt": "Tolok Indeks Ketakutan & Ketamakan Kripto",
+     "icon": "",
+     "title": "Indeks Ketakutan & Ketamakan",
+     "text": "Sentimen pasaran kripto hari ini, dikemas kini setiap hari, dengan sejarah 30 hari dan cara membacanya.",
+     "open": "Buka Alat"
+    }
+   ]
+  },
+  {
+   "h3": "Pengurusan Risiko & Analisis",
+   "p": "Masuk dengan saiz yang betul dan baca isyarat harga.",
+   "cards": [
+    {
+     "href": "/ms/tools/position-size-calculator",
+     "img": "/tools/forex-position-size-calculator-lot-risk-768x432.jpg",
+     "alt": "Kalkulator saiz posisi forex: saiz lot daripada peratusan risiko dan stop loss",
+     "icon": "",
+     "title": "Kalkulator Saiz Posisi",
+     "text": "Masukkan baki, % risiko dan stop loss untuk mendapat saiz lot yang tepat bagi EURUSD, USDJPY dan emas dengan peraturan 1%.",
+     "open": "Buka Alat"
+    },
+    {
+     "href": "/ms/tools/candlestick-patterns",
+     "img": "/tools/forex-candlestick-patterns-flashcards-768x432.jpg",
+     "alt": "Kad imbas corak candlestick: Doji, Tukul, Penelan, Bintang Gugur",
+     "icon": "",
+     "title": "Corak Candlestick",
+     "text": "44 corak candlestick dan 9 corak carta sebagai kad imbas: maksud, contoh, stop loss dan take profit.",
+     "open": "Buka Alat"
+    }
+   ]
+  },
+  {
+   "h3": "Kurangkan Kos Dagangan Anda",
+   "p": "Dapatkan semula sebahagian kos setiap dagangan melalui rebat.",
+   "cards": [
+    {
+     "href": "/ms/so-sanh-hoan-phi-cac-san",
+     "img": "/tools/compare-forex-broker-rebates-768x432.jpg",
+     "alt": "Bandingkan rebat broker forex secara berdampingan dan cari kadar terbaik",
+     "icon": "",
+     "title": "Bandingkan Rebat Broker",
+     "text": "Rebat maksimum di Exness, XM, HFM, Vantage, ECMarkets dan banyak lagi, disusun dan dikemas kini secara automatik.",
+     "open": "Buka Alat"
+    },
+    {
+     "href": "/ms/tools/account-checker",
+     "img": "",
+     "alt": "",
+     "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>",
+     "title": "Penyemak Akaun",
+     "text": "Adakah akaun anda di bawah BackComTrader?",
+     "open": "Buka Alat"
+    },
+    {
+     "app": true,
+     "href": "/app/register",
+     "eyebrow": "Apl BackComTrader",
+     "title": "Semak Rebat Anda Dalam Apl BackComTrader",
+     "text": "Lihat sama ada akaun anda dipautkan kepada BackComTrader dan jejaki rebat mengikut broker dan mengikut hari.",
+     "cta": "Buka Apl BackComTrader"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "n": "01",
+   "h3": "Semak Berita",
+   "p": "Elakkan masuk tepat sebelum keluaran NFP, CPI atau FOMC.",
+   "href": "/ms/tools/economic-calendar",
+   "link": "Kalendar Ekonomi"
+  },
+  {
+   "n": "02",
+   "h3": "Pilih Sesi",
+   "p": "Berdagang apabila pasaran berkecairan tinggi, terutamanya semasa pertindihan sesi.",
+   "href": "/ms/tools/forex-market-hours",
+   "link": "Waktu Pasaran Forex"
+  },
+  {
+   "n": "03",
+   "h3": "Tentukan Saiz Posisi",
+   "p": "Hadkan kerugian maksimum setiap dagangan sekitar 1% daripada baki anda.",
+   "href": "/ms/tools/position-size-calculator",
+   "link": "Kalkulator Saiz Posisi"
+  },
+  {
+   "n": "04",
+   "h3": "Sahkan Isyarat",
+   "p": "Semak corak candlestick pada tahap harga utama sebelum masuk.",
+   "href": "/ms/tools/candlestick-patterns",
+   "link": "Corak Candlestick"
+  },
+  {
+   "n": "05",
+   "h3": "Kurangkan Kos",
+   "p": "Berdagang melalui broker yang menawarkan rebat untuk mendapat semula sebahagian kos setiap dagangan.",
+   "href": "/ms/so-sanh-hoan-phi-cac-san",
+   "link": "Bandingkan Rebat Broker"
+  }
+ ],
+ "guides": [
+  {
+   "href": "/ms/forex-money-management-1-percent-rule-lot-size",
+   "cat": "Risiko & Psikologi",
+   "color": "rgb(134, 239, 172)",
+   "title": "Pengurusan Wang Forex: Formula Peraturan 1% dan Cara Mengira Saiz Lot",
+   "with": "Digunakan bersama Kalkulator Saiz Posisi"
+  },
+  {
+   "href": "/ms/what-is-fomc-meeting-schedule-2026",
+   "cat": "Analisis Fundamental",
+   "color": "rgb(255, 107, 96)",
+   "title": "Apakah FOMC? Jadual Mesyuarat 2026 dan Cara Mendagangkannya",
+   "with": "Digunakan bersama Kalendar Ekonomi"
+  },
+  {
+   "href": "/ms/what-is-nonfarm-payrolls-how-to-read-nfp",
+   "cat": "Analisis Fundamental",
+   "color": "rgb(255, 107, 96)",
+   "title": "Apakah Nonfarm Payrolls? Cara Membaca Laporan NFP AS",
+   "with": "Digunakan bersama Kalendar Ekonomi"
+  }
+ ],
+ "faq": {
+  "h2": "Soalan Lazim",
+  "p": "Tidak jumpa jawapan anda? Hantar mesej kepada pasukan sokongan BackComTrader di Telegram atau WhatsApp.",
+  "items": [
+   {
+    "q": "Adakah Alat BackComTrader Percuma?",
+    "a": "Ya. Kesemua 7 alat adalah percuma dan berjalan dalam pelayar anda tanpa memerlukan akaun."
+   },
+   {
+    "q": "Zon Waktu Manakah Yang Digunakan Kalendar Ekonomi?",
+    "a": "Kalendar ini memaparkan waktu dalam zon waktu pelayar anda dan menyatakan zon yang sedang digunakan. Setiap acara menyenaraikan tahap impak, ramalan dan angka sebelumnya."
+   },
+   {
+    "q": "Apakah Peraturan 1% Untuk Saiz Posisi?",
+    "a": "Anda hanya mempertaruhkan paling banyak 1% daripada baki anda bagi setiap dagangan. Kalkulator membahagikan jumlah itu dengan jarak stop loss dan nilai pip untuk mendapat saiz lot."
+   },
+   {
+    "q": "Adakah Waktu Pasaran Menyesuaikan Diri Dengan Waktu Penjimatan Siang?",
+    "a": "Ya. Waktu sesi mengikut jadual waktu penjimatan siang Australia, UK dan AS secara automatik."
+   },
+   {
+    "q": "Di Mana Saya Boleh Menyemak Rebat Saya?",
+    "a": "Dalam Apl BackComTrader: semak sama ada akaun anda dipautkan kepada BackComTrader dan lihat rebat mengikut broker dan mengikut hari."
+   }
+  ]
+ },
+ "marketNow": {
+  "title": "Pasaran sekarang",
+  "top": "Rebat tertinggi$38/lotECMarkets · XAUUSD"
+ }
+}

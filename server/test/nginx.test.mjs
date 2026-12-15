@@ -41,7 +41,7 @@ describe('nginx: public chart and protected resources', { skip: !existsSync(CONF
   });
 
   test('partner resources check eligibility while signal files check sign-in', () => {
-    const resources = block(src, '~ ^/(vi/)?app/(hoc-vien|academy|trade-quy|vps)(/|$)');
+    const resources = block(src, '~ ^/((vi|ko|fr|id|th|ja|ms|ar|pt|uz|hi|ur|bn|am)/)?app/(hoc-vien|academy|trade-quy|vps)(/|$)');
     const signals = block(src, '^~ /data/hub/signals/');
     assert.match(resources, /auth_request\s+\/_bct_resource_check;/);
     assert.match(resources, /error_page\s+403\s+=\s+@resource_access;/);

@@ -4,7 +4,9 @@
 //  - small Muse 3D icons on the hero stat cards and the 3 step cards;
 //  - the "BackComTrader Hub" section (our own utilities: chart, library, tools, AI hub, calculator, fee comparison).
 import { esc, kindSupported } from './_shared.mjs';
+import { enFallback } from '../../lib/lang-pages.mjs';
 import { geoHubIndex } from '../../config/geo-hub.mjs';
+import { tr as trLang } from '../../lib/i18n.mjs';
 
 export default async () => [];
 
@@ -65,13 +67,13 @@ const HUB = {
     ],
   },
 };
-const NEW = { vi: 'Mới', en: 'New' };
+const NEW = enFallback({ vi: 'Mới', en: 'New' });
 const ARROW = '<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
 export function hubSection(lang) {
-  const h = HUB[lang] || HUB.en; const items = h.items;
+  const h = trLang(HUB, lang) || HUB.en; const items = h.items;
   return `<section class="hm-wrap hm-sec hv-hub-s" aria-labelledby="hv-hub-t">
     <div class="hm-head"><div class="hm-head__txt"><p data-rv class="hv-eyebrow">${esc(h.eyebrow)}</p><h2 id="hv-hub-t" data-rv class="hm-h2">${esc(h.h2)}</h2><p data-rv class="hm-sub">${esc(h.sub)}</p></div></div>
-    <ul class="hv-hub">${items.map((it, i) => `<li data-rv style="--i:${i}"><a href="${esc(it.href)}" class="hv-card"><span aria-hidden="true" class="hv-card__ic">${museImg(it.icon, 64, 'hv-card__img')}</span><span class="hv-card__body"><span class="hv-card__t">${esc(it.title)}${it.isNew ? `<em class="hv-new">${NEW[lang]}</em>` : ''}</span><span class="hv-card__d">${esc(it.desc)}</span></span><span class="hv-card__go"><span class="sr-only">${esc(h.open)} </span>${ARROW}</span></a></li>`).join('')}</ul>
+    <ul class="hv-hub">${items.map((it, i) => `<li data-rv style="--i:${i}"><a href="${esc(it.href)}" class="hv-card"><span aria-hidden="true" class="hv-card__ic">${museImg(it.icon, 64, 'hv-card__img')}</span><span class="hv-card__body"><span class="hv-card__t">${esc(it.title)}${it.isNew ? `<em class="hv-new">${trLang(NEW, lang)}</em>` : ''}</span><span class="hv-card__d">${esc(it.desc)}</span></span><span class="hv-card__go"><span class="sr-only">${esc(h.open)} </span>${ARROW}</span></a></li>`).join('')}</ul>
   </section>`;
 }

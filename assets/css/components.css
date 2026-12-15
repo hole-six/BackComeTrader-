@@ -1339,3 +1339,58 @@ html[data-theme=light] .bc-gate-box { background: var(--color-white); }
 .v3-sec, .bc-footer { content-visibility: auto; contain-intrinsic-size: auto 900px; }
 .bk2-sec { content-visibility: auto; contain-intrinsic-size: auto 600px; }
 @media (max-width: 767.98px) { .v3-sec, .bc-footer { contain-intrinsic-size: auto 1400px; } .bk2-sec { contain-intrinsic-size: auto 800px; } }
+
+/* ============ i18n (15 languages): flags, language switcher grid, overflow safety for long translated labels ============ */
+.bc-flag--en { background-image: url(/assets/img/brand/lang/en.svg); } .bc-flag--vi { background-image: url(/assets/img/brand/lang/vi.svg); }
+.bc-flag--ko { background-image: url(/assets/img/brand/lang/ko.svg); } .bc-flag--fr { background-image: url(/assets/img/brand/lang/fr.svg); }
+.bc-flag--id { background-image: url(/assets/img/brand/lang/id.svg); } .bc-flag--th { background-image: url(/assets/img/brand/lang/th.svg); }
+.bc-flag--ja { background-image: url(/assets/img/brand/lang/ja.svg); } .bc-flag--ms { background-image: url(/assets/img/brand/lang/ms.svg); }
+.bc-flag--ar { background-image: url(/assets/img/brand/lang/ar.svg); } .bc-flag--pt { background-image: url(/assets/img/brand/lang/pt.svg); }
+.bc-flag--uz { background-image: url(/assets/img/brand/lang/uz.svg); } .bc-flag--hi { background-image: url(/assets/img/brand/lang/hi.svg); }
+.bc-flag--ur { background-image: url(/assets/img/brand/lang/ur.svg); } .bc-flag--bn { background-image: url(/assets/img/brand/lang/bn.svg); }
+.bc-flag--am { background-image: url(/assets/img/brand/lang/am.svg); }
+
+/* Header dropdown: 3-column grid anchored to the actions pill (never past the viewport edge), scrolls on short screens.
+   The panel is always LTR (registry order, row by row) whatever the page direction. */
+.bc-hd-actions { position: relative; }
+.bc-lang { position: static; }
+.bc-lang-menu { top: 100%; right: 0; direction: ltr; width: min(33.5rem, calc(100vw - 1.5rem)); max-height: min(30rem, calc(100dvh - 8rem)); overflow-y: auto; overscroll-behavior: contain; margin: .5rem 0 0; padding: .5rem; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; border-radius: 1rem; scrollbar-width: thin; }
+@media (max-width: 35.99rem) { .bc-lang-menu { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.bc-lang-opt { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: .5rem .625rem; font-size: .8125rem; line-height: 1.25rem; }
+.bc-lang-opt .bc-flag { vertical-align: -1px; margin-inline-end: .5rem; }
+.bc-lang-opt:focus-visible { outline-offset: -2px; }
+.bc-lang-opt.is-current { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-accent) 30%, transparent); }
+.bc-lang-opt.is-disabled { opacity: .45; cursor: not-allowed; }
+/* Mobile bottom sheet: the same list as an inline expander in the sheet footer (2 columns, the sheet scrolls) */
+.bc-lang.bc-lang--sheet { display: block; flex: 0 0 auto; }
+.bc-lang--sheet[open] { flex: 1 0 100%; order: 9; }
+.bc-lang--sheet > .bc-lang-sum { display: inline-flex; height: 48px; border-radius: 999px; border-color: var(--color-edge-soft); padding-inline: 14px; font-size: 14px; font-weight: 600; color: var(--color-ink-2); }
+.bc-lang--sheet .bc-lang-name { display: inline; }
+.bc-lang--sheet .bc-flag { width: 18px; height: 13px; }
+.bc-lang--sheet .bc-lang-menu { position: static; width: auto; max-height: none; overflow: visible; margin-top: .625rem; grid-template-columns: repeat(2, minmax(0, 1fr)); box-shadow: none; }
+.bc-lang--sheet .bc-lang-opt { padding: .75rem .625rem; font-size: .8125rem; }
+.bc-lang--sheet .bc-lang-opt .bc-flag { margin-inline-end: .5rem; }
+
+/* Long translations (German-like, Thai, Hindi, Amharic ...): flex/grid children may shrink, words break instead of overflowing */
+:where(h1, h2, h3, h4, h5, h6, p, li, dd, dt, td, th, figcaption, summary, label, button, a) { overflow-wrap: break-word; }
+.bc-btn { height: auto; min-height: 3rem; padding-block: .5rem; min-width: 0; max-width: 100%; text-align: center; text-wrap: balance; }
+.bc-btn--md { min-height: 2.75rem; } .bc-btn--sm { min-height: 2.25rem; }
+.bc-hd3-cta, .bc-sheet-cta, .bc-sheet-login, .bc-login { max-width: 100%; }
+.bc-hd3-cta-t, .bc-lang-name { overflow: hidden; text-overflow: ellipsis; }
+.bc-mi-body, .bc-mi-title, .bc-mi-desc, .bc-feat-tx, .bc-dr-link, .bc-dr-link-t, .bc-qm-l, .bc-sub-link, .bc-mg-body, .bc-mg-chip, .bc-sub-notice-t, .bc-mega-feat-t, .bc-mega-feat-d { min-width: 0; overflow-wrap: anywhere; }
+.bc-feat-l, .bc-qm-l, .bc-mi-title { text-wrap: balance; }
+.bc-bar-item { white-space: nowrap; }
+[role=tab], .bc-tab { max-width: 100%; text-wrap: balance; }
+@media (max-width: 1023.98px) {
+  .bc-bottom-in > * { min-width: 0; }
+  .bc-bottom-item { min-width: 0; max-width: 100%; }
+  .bc-bottom-item > span { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+}
+/* Header nav pill: longer labels than vi/en get a little less padding so all groups still fit at 1024-1439px */
+@media (min-width: 1024px) and (max-width: 1439.98px) {
+  html:not(:lang(en)):not(:lang(vi)) .bc-hd3 .bc-bar-item { padding-inline: 8px; font-size: 13px; }
+  html:not(:lang(en)):not(:lang(vi)) .bc-hd3 .bc-nav-list { gap: 0; }
+}
+@media (min-width: 1024px) and (max-width: 1279.98px) { html:not(:lang(en)):not(:lang(vi)) .bc-hd3 .bc-bar-item { padding-inline: 6px; font-size: 12.5px; } }
+.bc-hd3-main > .bc-hd3-pill { min-width: 0; }
+.bc-header--app:has(details[open]) { z-index: 50; } /* an open menu / language grid stays above the reader / chart toolbars below the slim header */

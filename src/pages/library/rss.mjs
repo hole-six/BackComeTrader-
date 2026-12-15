@@ -7,8 +7,9 @@
 import { join } from 'node:path';
 import { ORIGIN, abs } from '../../lib/seo.mjs';
 import { brandText } from '../../config/brand.mjs';
-import { T, excerpt } from './shared.mjs';
+import { T, excerpt, libStr } from './shared.mjs';
 import { readJSON, loadBooks, loadPosts, buildModel } from './index.mjs';
+import { tr as trLang, normLang } from '../../lib/i18n.mjs';
 
 export const FEED_MAX = 50;
 
@@ -49,7 +50,7 @@ export function rssXml(ch, items) {
     <link>${x(abs(ch.link))}</link>
     <atom:link href="${x(abs(ch.self))}" rel="self" type="application/rss+xml"/>
     <description>${tx(ch.description)}</description>
-    <language>${ch.lang === 'vi' ? 'vi' : 'en'}</language>
+    <language>${normLang(ch.lang)}</language>
 ${last ? `    <lastBuildDate>${last}</lastBuildDate>\n` : ''}    <image>
       <url>${ORIGIN}/assets/img/brand/icon-512.png</url>
       <title>${tx(ch.title)}</title>
@@ -61,10 +62,7 @@ ${items.map(item).join('\n')}
 `;
 }
 
-const COPY = {
-  vi: { blogTitle: 'Blog BackComTrader', blogDesc: 'Bài viết mới nhất của BackComTrader về forex, crypto, sàn giao dịch và hoàn phí.' },
-  en: { blogTitle: 'BackComTrader Blog', blogDesc: 'The latest BackComTrader articles on forex, crypto, brokers, exchanges and trading rebates.' },
-};
+// Blog feed channel strings: dictionary library.rss.blogTitle / blogDesc (src/data/<code>/ui-misc-library.json).
 
 export default async function rss(ctx) {
   const root = ctx.root;
@@ -72,7 +70,7 @@ export default async function rss(ctx) {
   const books = loadBooks(root, catalog);
   const out = [];
   for (const lang of ctx.langs) {
-    const t = T[lang];
+    const t = trLang(T, lang);
     const posts = loadPosts(root, lang);
     const authors = readJSON(join(root, 'src/data', lang, 'authors.json'), []);
     const authorName = (slug) => (Array.isArray(authors) && authors.find((a) => a.slug === slug)?.name) || 'BackComTrader';
@@ -89,7 +87,7 @@ export default async function rss(ctx) {
       .sort((a, b) => String(b.publishedAt || b.published || '').localeCompare(String(a.publishedAt || a.published || '')) || a.slug.localeCompare(b.slug))
       .slice(0, FEED_MAX)
       .map((p) => ({ title: p.title, link: p.url, description: p.description || excerpt(p.excerpt || ''), date: p.publishedAt || p.published, category: p.category, creator: authorName(p.author), image: p.coverCard || p.cover }));
-    out.push({ url: `/${lang}/blog/rss.xml`, html: rssXml({ title: COPY[lang].blogTitle, link: `/${lang}/blog`, self: `/${lang}/blog/rss.xml`, description: COPY[lang].blogDesc, lang }, blog) });
+    out.push({ url: `/${lang}/blog/rss.xml`, html: rssXml({ title: libStr(lang, 'rss.blogTitle'), link: `/${lang}/blog`, self: `/${lang}/blog/rss.xml`, description: libStr(lang, 'rss.blogDesc'), lang }, blog) });
   }
   return out;
 }

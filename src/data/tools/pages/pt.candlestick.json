@@ -1,0 +1,210 @@
+{
+ "title": "Guia rápido de padrões de candlestick: 44 padrões | BackComTrader",
+ "description": "Guia interativo de padrões de candlestick: 44 padrões de candle e 9 padrões gráficos em flashcards, cada um com gráfico de exemplo, entrada, stop loss e alvo.",
+ "crumbs": [
+  {
+   "label": "Início",
+   "href": "/pt"
+  },
+  {
+   "label": "Ferramentas",
+   "href": "/pt/tools"
+  },
+  {
+   "label": "Padrões de candlestick — 44 padrões de candlestick e 9 padrões gráficos em flashcards",
+   "href": null
+  }
+ ],
+ "crumbAria": "Ferramentas",
+ "h1": "Padrões de candlestick — 44 padrões de candlestick e 9 padrões gráficos em flashcards",
+ "badge": "",
+ "lead": "Aprenda a ler 44 padrões de candlestick japoneses e 9 padrões gráficos com flashcards: gráficos de exemplo, entrada, stop loss e take profit para cada um.",
+ "howto": {
+  "label": "Como usar",
+  "href": "#how-to-use"
+ },
+ "toolAttr": "candlestick-patterns",
+ "guide": {
+  "id": "how-to-use",
+  "h2": "Como usar os flashcards de padrões de candlestick",
+  "intro": [
+   "<p>O baralho reúne 44 padrões de candlestick japoneses e 9 padrões gráficos em cards que viram: escolha um grupo, busque pelo nome e abra qualquer card para ver um gráfico de exemplo com entrada, stop loss e take profit já desenhados. Um grupo por sessão, dez a quinze minutos por vez, fixa melhor do que rolar pelos 53 de uma vez.</p>"
+  ],
+  "steps": [
+   {
+    "num": "01",
+    "h3": "Escolha um grupo de padrões",
+    "html": "<p>Use os seis botões acima da grade: <strong>Todos</strong>, <strong>Reversão de alta</strong>, <strong>Reversão de baixa</strong>, <strong>Continuação</strong>, <strong>Indecisão</strong> e <strong>Padrões gráficos</strong>. O número ao lado de cada rótulo indica quantos cards há naquele grupo: 16, 16, 6, 6 e 9.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-1-filter-bullish-reversal-1280.webp",
+    "alt": "Baralho de candlestick com o botão Reversão de alta 16 selecionado; os seis botões de grupo estão destacados como passo 1, acima dos cards Martelo, Martelo invertido e Engolfo de alta",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "02",
+    "h3": "Busque pelo nome ou pelo apelido",
+    "html": "<p>Digite na caixa <strong>Buscar padrões…</strong>. Funcionam os nomes padrão (“engolfo”, “estrela cadente”) e também os apelidos comuns, como “Pinocchio bar”, “rickshaw man”, “M pattern” ou “gap up”. O filtro de grupo continua valendo, então volte para <strong>Todos</strong> se nada aparecer.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-2-search-pinocchio-bar-1280.webp",
+    "alt": "Caixa de busca com Pinocchio bar digitado, destacada como passo 2; a grade agora mostra apenas os cards Pin bar de alta e Pin bar de baixa",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "03",
+    "h3": "Leia a frente de um card",
+    "html": "<p>Cada card mostra a etiqueta do grupo, um desenho do padrão (os padrões gráficos são desenhados como uma linha de preço, com a linha de pescoço tracejada em amarelo), o nome em português e o nome em inglês logo abaixo. As três barras indicam a confiabilidade de 1 a 3: um julgamento relativo de quão bem documentado é o padrão, não uma taxa de acerto.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-3-inverted-hammer-card-front-1280.webp",
+    "alt": "Card Martelo invertido destacado como passo 3: etiqueta Reversão de alta, desenho dos candles, nomes em português e em inglês, duas de três barras de confiabilidade acesas",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "04",
+    "h3": "Abra o gráfico de exemplo",
+    "html": "<p>Clique em um card (<strong>Ver gráfico e guia</strong>) para abrir a visão detalhada. Nos padrões de candlestick, o gráfico mostra a tendência anterior, o padrão dentro de um contorno tracejado e os candles que vieram depois; os padrões gráficos são desenhados por inteiro, com suas linhas de tendência ou a <strong>Linha de pescoço</strong>. Os padrões direcionais também ganham linhas de <strong>Entrada</strong>, <strong>Stop loss</strong> e <strong>Take profit</strong>.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-4-bullish-pin-bar-example-chart-1280.webp",
+    "alt": "Visão detalhada do Pin bar de alta, também conhecido como Pinocchio bar, com o gráfico de exemplo destacado como passo 4 e suas linhas de entrada, stop loss e take profit",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "05",
+    "h3": "Siga o plano de operação",
+    "html": "<p>Abaixo do gráfico você encontra um <strong>Exemplo</strong>, <strong>Como identificar</strong>, <strong>O que significa</strong>, quatro passos de <strong>Como operar</strong> e uma caixa <strong>Atenção</strong> sobre onde o padrão costuma falhar; os cards com um apelido comum acrescentam uma linha <strong>Também conhecido como</strong> abaixo do nome. Feche com o botão ×, a tecla Esc ou um clique fora.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-5-bullish-pin-bar-trade-plan-1280.webp",
+    "alt": "Metade inferior da visão detalhada do Pin bar de alta destacada como passo 5: Exemplo, Como identificar, O que significa, quatro passos de Como operar e Atenção",
+    "w": "1280",
+    "h": "800"
+   }
+  ],
+  "tipsLabel": "Dicas",
+  "tips": "<li>Um padrão é um sinal de referência, não uma ordem: padrões de reversão precisam de uma tendência anterior e de um nível claro para reagir, então confira o contexto com <a href=\"/pt/how-to-draw-trendlines-forex-guide\">linhas de tendência</a> e espere o candle seguinte fechar na sua direção.</li><li>Meça a distância da entrada até a linha de <strong>Stop loss</strong> no card e passe-a pela <a href=\"/pt/tools/position-size-calculator\">calculadora de tamanho de posição</a>, para que o tamanho do lote corresponda ao seu risco por operação em vez de um palpite.</li><li>Cada card tem seu próprio link: acrescente #nen- mais o código do card ao endereço da página. <a href=\"/pt/tools/candlestick-patterns#nen-harami-tang\">Este link</a> abre direto o Harami de alta, o que é útil para compartilhar um único padrão com um colega de estudo.</li>"
+ },
+ "tocTitle": "Índice",
+ "article": "<h2 id=\"what-are-japanese-candlestick-patterns\">O que são os padrões de candlestick japoneses?</h2>\n<p>Cada candle comprime quatro preços de um mesmo período — a <b>abertura</b>, o <b>fechamento</b>, a <b>máxima</b> e a <b>mínima</b> — em um formato que se lê num relance: o <b>corpo</b> vai da abertura ao fechamento, e os <b>pavios</b> mostram até onde o preço foi antes de recuar. Um candle verde fechou acima da abertura; um vermelho fechou abaixo. Um padrão de candlestick é um candle, ou alguns candles vizinhos, formando um desenho que se repete e tem significado — ele registra <b>o cabo de guerra entre compradores e vendedores</b> naquele período.</p>\n<p>O método vem do comércio de arroz do Japão do século XVIII e chegou aos mercados ocidentais por meio de Steve Nison, em 1991. Hoje é a linguagem gráfica padrão em todas as plataformas, do MetaTrader ao TradingView.</p>\n<p>Como cada candle guarda os quatro preços, um <b>gráfico de candlestick</b> diz muito mais do que um gráfico de linha que apenas une os fechamentos: num relance dá para ver até onde o preço foi no período, onde foi barrado e qual lado estava no comando no fechamento.</p>\n\n<h2 id=\"how-to-read-a-candlestick-pattern-in-four-steps\">Como ler um padrão de candlestick em quatro passos</h2>\n<p>Todo card deste baralho de flashcards de candles é lido do mesmo jeito: quatro perguntas, nesta ordem. Pule uma e até um padrão com cara de livro didático fica fácil de interpretar mal.</p>\n<ol>\n<li><b>O corpo diz quem venceu o período.</b> Um corpo longo significa que um dos lados dominou da abertura ao fechamento; um corpo bem pequeno (Doji, Pião) significa que compradores e vendedores terminaram mais ou menos empatados.</li>\n<li><b>Os pavios dizem onde o preço foi rejeitado.</b> Um pavio inferior longo significa que o preço foi empurrado para baixo e depois recomprado; um pavio superior longo significa que ele foi vendido de volta a partir de níveis mais altos.</li>\n<li><b>A localização decide o significado.</b> O mesmo formato no fim de uma queda e bem em cima de um suporte merece atenção; no meio de uma faixa lateral, não significa quase nada.</li>\n<li><b>O candle seguinte confirma ou cancela.</b> Um padrão de alta só vale depois que o candle seguinte fecha acima da máxima do padrão; um de baixa, depois que fecha abaixo da mínima do padrão.</li>\n</ol>\n<p>Veja o <b>Martelo</b>: um corpo pequeno perto do topo mostra que os compradores retomaram o controle até o fechamento; um pavio inferior de pelo menos o dobro do corpo mostra que os vendedores empurraram com força e foram rejeitados; ele aparece depois de uma queda, apoiado em um suporte; e o candle seguinte fecha acima da máxima do Martelo. Os quatro juntos formam um sinal de alta que vale considerar — sem confirmação, continua sendo só um candle com uma cauda longa. Um pin bar de alta é lido exatamente com os mesmos quatro passos; o FAQ abaixo explica como os dois diferem. Para saber mais sobre como ler a estrutura de preço, veja os <a href=\"/pt/blog/technical-analysis\">guias de análise técnica</a>.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/candlestick-patterns-hammer-chart-and-identification-1280.webp\" width=\"1280\" height=\"959\" alt=\"Visão detalhada do Martelo no baralho de flashcards: gráfico de exemplo com linhas de entrada, stop loss e take profit, além das notas Como identificar e O que significa\"><figcaption>O card do Martelo: um corpo pequeno perto do topo e um pavio inferior longo depois de uma queda, com o stop loss logo abaixo da ponta do pavio.</figcaption></figure>\n\n<h2 id=\"what-is-in-this-deck\">O que há neste baralho?</h2>\n<p>53 cards em cinco grupos, filtráveis com os botões acima da ferramenta:</p>\n<ul>\n<li><b>Reversão de alta (16)</b> — aparecem no fundo de uma tendência de baixa: Martelo, Engolfo de alta, Estrela da manhã, Três soldados brancos.</li>\n<li><b>Reversão de baixa (16)</b> — aparecem no topo de uma tendência de alta: Estrela cadente, Engolfo de baixa, Estrela da noite, Três corvos negros.</li>\n<li><b>Continuação (6)</b> — a tendência faz uma pausa e retoma: Três métodos ascendentes e descendentes, Janelas de alta e de baixa, Mat hold.</li>\n<li><b>Indecisão (6)</b> — o mercado ainda não decidiu: as variantes do Doji e o Pião.</li>\n<li><b>Padrões gráficos (9)</b> — formados por muitos candles ao longo de dias ou semanas: Ombro-cabeça-ombro, Topo e Fundo duplos, Triângulos ascendente e descendente, Bandeiras, Flâmula.</li>\n</ul>\n<p>Todo card traz uma <b>nota de confiabilidade de 1 a 3 barras</b>. É um julgamento relativo, baseado em quão bem documentado é o padrão e com que frequência ele falha na prática — não uma probabilidade de acerto.</p>\n\n<h2 id=\"other-names-you-will-see-for-common-patterns\">Outros nomes que você vai encontrar para os padrões comuns</h2>\n<p>Muitos padrões têm mais de um nome, dependendo do livro, da plataforma ou da comunidade de trading com a qual você aprendeu. A tabela relaciona os nomes dos cards aos apelidos que você mais provavelmente vai encontrar, e lista apenas nomes que referências consolidadas usam para aquele padrão exato. Todo apelido da última coluna também funciona na caixa de busca do baralho, e abrir o card o mostra em uma linha “Também conhecido como” logo abaixo do nome do padrão.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/candlestick-patterns-double-top-also-known-as-m-pattern-1280.webp\" width=\"1280\" height=\"764\" alt=\"Visão detalhada do Topo duplo com a linha Também conhecido como: M pattern abaixo do nome, e a linha de pescoço, a entrada, o stop loss e o take profit desenhados no gráfico\"><figcaption>Ao abrir o card do Topo duplo, o apelido M pattern aparece na linha “Também conhecido como”, logo abaixo do nome.</figcaption></figure>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>Nome no card</th><th>Também chamado de</th></tr>\n</thead>\n<tbody>\n<tr><td>Pin bar de alta / de baixa</td><td>Pinocchio bar — o pavio longo “mente” sobre a direção que o preço ia tomar</td></tr>\n<tr><td>Doji de pernas longas</td><td>Rickshaw man (a rigor, um doji de pernas longas cuja abertura e fechamento ficam perto do meio da faixa, como desenhado neste card)</td></tr>\n<tr><td>Linha de perfuração</td><td>Piercing pattern</td></tr>\n<tr><td>Janela de alta / de baixa</td><td>Gap up / gap down</td></tr>\n<tr><td>Topo duplo / Fundo duplo</td><td>M pattern / W pattern</td></tr>\n<tr><td>Ombro-cabeça-ombro / Ombro-cabeça-ombro invertido</td><td>Head and shoulders top / head and shoulders bottom</td></tr>\n</tbody>\n</table></div>\n<p>Alguns nomes trazem uma imagem que vale a pena guardar: Harami significa “grávida” em japonês, porque o primeiro candle, grande, guarda o segundo, pequeno, dentro do seu corpo.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/candlestick-patterns-bullish-harami-example-chart-1280.webp\" width=\"1280\" height=\"725\" alt=\"Visão detalhada do Harami de alta: um candle vermelho longo seguido de um pequeno candle verde cujo corpo fica dentro dele, delimitado por um contorno tracejado\"><figcaption>No card do Harami de alta, o pequeno corpo verde fica inteiramente dentro do longo corpo vermelho que vem antes, e é daí que vem o nome “grávida”.</figcaption></figure>\n\n<h2 id=\"why-does-the-same-pattern-work-one-day-and-fail-the-next\">Por que o mesmo padrão funciona um dia e falha no seguinte?</h2>\n<p>Um padrão não tem valor por si só — só no <b>contexto</b>. Um Martelo no fim de uma tendência de baixa, apoiado em um suporte depois de vários dias de venda, merece atenção; o mesmo candle no meio de uma faixa lateral não significa quase nada. Quatro coisas decidem quanto um padrão vale:</p>\n<ul>\n<li><b>A tendência anterior</b> — um padrão de reversão precisa de uma tendência para reverter; sem ela, não há o que reverter.</li>\n<li><b>A localização</b> — um padrão em um suporte ou resistência, em uma <a href=\"/pt/how-to-draw-trendlines-forex-guide\">linha de tendência</a> ou em um forte <a href=\"/pt/fibonacci-retracement-forex-how-to-draw-levels\">nível de Fibonacci</a> pesa muito mais do que um em espaço aberto.</li>\n<li><b>O timeframe</b> — padrões nos gráficos diário e de 4 horas são bem mais confiáveis do que nos de 1 minuto, em que o ruído afoga o sinal.</li>\n<li><b>A confirmação</b> — a maioria dos padrões só deve ser operada depois que o candle seguinte fecha na direção prevista. Entrar um candle antes para “pegar o fundo” é a forma mais comum de perder dinheiro com candlesticks.</li>\n</ul>\n<p class=\"bct-tip\">A seção “como operar” de cada card marca entrada, stop loss e alvo no próprio gráfico de exemplo — repare que o stop fica sempre <b>fora</b> do padrão (abaixo do pavio nas configurações de alta, acima dele nas de baixa), porque, quando o preço negocia além desse nível, o padrão falhou.</p>\n\n<h2 id=\"how-to-trade-a-candlestick-pattern-properly\">Como operar um padrão de candlestick do jeito certo</h2>\n<ul>\n<li><b>Entre</b> no fechamento do candle de confirmação, não no instante em que o padrão aparece.</li>\n<li><b>Stop loss</b> além do extremo do padrão, mais alguns pips de folga para o spread — veja <a href=\"/pt/how-to-set-stop-loss-invalidation-atr\">como definir o stop loss no ponto de invalidação</a>.</li>\n<li><b>Alvo</b> no suporte ou na resistência mais próximos, ou uma relação retorno/risco mínima de 1:1.5 — o melhor padrão do mundo não vale a operação se o alvo estiver perto demais.</li>\n<li><b>Tamanho da posição</b> a partir da distância do stop e de um percentual de risco fixo da sua conta — use a <a href=\"/pt/tools/position-size-calculator\">calculadora de tamanho de posição</a> em vez de chutar, e mantenha o risco por operação alinhado com a <a href=\"/pt/forex-money-management-1-percent-rule-lot-size\">regra de 1%</a>.</li>\n<li><b>Fique de fora logo antes de grandes divulgações</b> — um NFP ou CPI pode apagar qualquer padrão de candlestick; confira antes o <a href=\"/pt/tools/economic-calendar\">calendário econômico</a>.</li>\n</ul>\n\n<h2 id=\"four-common-mistakes\">Quatro erros comuns</h2>\n<ul>\n<li>Enxergar padrões em todo lugar do gráfico sem perguntar “qual era a tendência antes disso?”</li>\n<li>Entrar no instante em que o padrão se forma, sem esperar a confirmação.</li>\n<li>Colocar o stop por valor em dólares em vez de pela estrutura do padrão — e ser stopado logo antes de o preço andar na direção certa.</li>\n<li>Decorar cinquenta padrões sem nunca testá-los no seu próprio mercado. Escolha de cinco a sete, registre cinquenta ocorrências de cada um e fique só com os que mostram uma vantagem real para você.</li>\n</ul>\n\n<h2 id=\"candlestick-patterns-vs-chart-patterns\">Padrões de candlestick x padrões gráficos</h2>\n<p>Os padrões de candlestick (Martelo, Engolfo, Doji…) se formam em um a três candles e dão sinais de <b>curto prazo</b>, em geral para os próximos candles. Os padrões gráficos (Ombro-cabeça-ombro, Fundo duplo, Triângulos…) se formam ao longo de dezenas de candles e dão um alvo de preço <b>mensurável</b> — por exemplo, a altura de um Ombro-cabeça-ombro projetada para baixo a partir da linha de pescoço. Os traders costumam usar os padrões gráficos para escolher a direção e a zona, e depois os padrões de candlestick para cronometrar a entrada exata.</p>\n\n<h2 id=\"how-to-actually-learn-them-with-flashcards\">Como realmente aprendê-los com flashcards</h2>\n<p>Não tente decorar os 53 de uma vez. A cada dia, filtre um grupo, abra todos os cards, descreva o padrão com suas próprias palavras antes de ler as notas de identificação e depois abra um gráfico real e encontre três exemplos desse padrão no último mês. Depois de uma semana você vai reconhecê-los em um gráfico sem pensar — e é nesse ponto que este baralho cumpriu seu papel.</p>",
+ "faq": {
+  "id": "cau-hoi-thuong-gap",
+  "h2": "Perguntas frequentes",
+  "items": [
+   {
+    "q": "Quais padrões de candlestick são os mais confiáveis?",
+    "a": "Padrões de vários candles no contexto certo: Engolfo, Estrela da manhã e da noite, e Três soldados brancos / Três corvos negros são os mais bem documentados. Padrões de um só candle, como o Doji, são sinais de indecisão, não de entrada."
+   },
+   {
+    "q": "Os padrões de candlestick funcionam em cripto e em ações?",
+    "a": "Sim. Os candles descrevem o comportamento de compra e venda, então valem para qualquer mercado com volume. Note que o cripto opera 24/7, então o candle diário fecha às 00:00 UTC, ao contrário do Forex, que fecha no horário de Nova York."
+   },
+   {
+    "q": "Qual timeframe devo usar?",
+    "a": "Comece pelos gráficos de 4 horas e diário. Quanto menor o timeframe, maior a taxa de falsos sinais por causa do ruído; muitos day traders ainda escolhem a direção no H4 antes de descer para o H1 ou o M15 para a entrada."
+   },
+   {
+    "q": "Também preciso de indicadores?",
+    "a": "Não necessariamente, mas volume, linhas de tendência e zonas de suporte/resistência filtram muitos falsos padrões. A divergência do RSI junto com um padrão de reversão é uma combinação popular."
+   },
+   {
+    "q": "O baralho é atualizado?",
+    "a": "Sim. Quando um padrão é adicionado, as contagens nos botões de filtro e neste guia se atualizam automaticamente a partir dos dados da ferramenta."
+   },
+   {
+    "q": "Qual é a diferença entre um pin bar e um Martelo?",
+    "a": "Eles se parecem e muitos traders usam os nomes como sinônimos; a diferença está nas regras. O Martelo é um padrão de candlestick japonês: corpo pequeno perto do topo, sombra inferior de pelo menos o dobro do corpo, e precisa aparecer depois de uma queda. O pin bar é um termo de price action: o pavio ocupa pelo menos dois terços do candle inteiro e precisa se projetar com clareza além dos candles vizinhos. Um Martelo cujo pavio seja longo o bastante e se projete além dos candles vizinhos também é um pin bar de alta, e uma Estrela cadente em uma máxima é o equivalente de baixa. De qualquer forma, a operação é a mesma: espere a confirmação e mantenha o stop além da ponta do pavio."
+   },
+   {
+    "q": "O Harami é o mesmo que um inside bar?",
+    "a": "Não exatamente. O Harami compara apenas os corpos: o corpo do segundo candle fica dentro do corpo do primeiro, e os pavios podem ultrapassar. O inside bar é mais rigoroso quanto à faixa: o segundo candle inteiro, máxima e mínima, fica dentro da máxima e da mínima do primeiro. Muitos inside bars também são Haramis, mas nem todo Harami é um inside bar — e ambos são avisos de que o ímpeto está estagnando, não reversões confirmadas."
+   }
+  ]
+ },
+ "app": {
+  "eyebrow": "App BackComTrader",
+  "title": "Acompanhe seus rebates todos os dias",
+  "text": "Cada rebate fica visível por corretora e por dia. Gerencie sua carteira e seus saques em um só lugar.",
+  "cta": "Abrir o App BackComTrader",
+  "href": "/app/register"
+ },
+ "more": {
+  "title": "Mais ferramentas",
+  "items": [
+   {
+    "href": "/pt/tools/forex-market-hours",
+    "label": "Horário do mercado Forex",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z\"></path><path d=\"M12 7v5l3 2\"></path></svg>"
+   },
+   {
+    "href": "/pt/tools/position-size-calculator",
+    "label": "Calculadora de tamanho de posição",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h12v18H6z\"></path><path d=\"M9 7h6\"></path><path d=\"M9 11h.01\"></path><path d=\"M12 11h.01\"></path><path d=\"M15 11h.01\"></path><path d=\"M9 14.5h.01\"></path><path d=\"M12 14.5h.01\"></path><path d=\"M15 14.5h.01\"></path><path d=\"M9 18h6\"></path></svg>"
+   },
+   {
+    "href": "/pt/tools/economic-calendar",
+    "label": "Calendário econômico",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v15H4z\"></path><path d=\"M8 3v4\"></path><path d=\"M16 3v4\"></path><path d=\"M4 10h16\"></path><path d=\"M8 14h3\"></path><path d=\"M8 17h6\"></path></svg>"
+   },
+   {
+    "href": "/pt/tools/fear-greed-index",
+    "label": "Índice de Medo e Ganância",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 17a8 8 0 1 1 16 0\"></path><path d=\"M12 17l4-5\"></path><path d=\"M4 17h2\"></path><path d=\"M18 17h2\"></path></svg>"
+   },
+   {
+    "href": "/pt/so-sanh-hoan-phi-cac-san",
+    "label": "Comparar rebates das corretoras",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"></path><path d=\"M6 17v-6\"></path><path d=\"M11 17V6\"></path><path d=\"M16 17v-9\"></path><path d=\"M20 17v-3\"></path></svg>"
+   },
+   {
+    "href": "/pt/tools/account-checker",
+    "label": "Verificador de conta",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>"
+   }
+  ],
+  "all": {
+   "label": "Ver todas as ferramentas",
+   "href": "/pt/tools"
+  }
+ },
+ "toc": {
+  "label": "Índice",
+  "items": [
+   {
+    "href": "#how-to-use",
+    "label": "Como usar os flashcards de padrões de candlestick"
+   },
+   {
+    "href": "#what-are-japanese-candlestick-patterns",
+    "label": "O que são os padrões de candlestick japoneses?"
+   },
+   {
+    "href": "#how-to-read-a-candlestick-pattern-in-four-steps",
+    "label": "Como ler um padrão de candlestick em quatro passos"
+   },
+   {
+    "href": "#what-is-in-this-deck",
+    "label": "O que há neste baralho?"
+   },
+   {
+    "href": "#other-names-you-will-see-for-common-patterns",
+    "label": "Outros nomes que você vai encontrar para os padrões comuns"
+   },
+   {
+    "href": "#why-does-the-same-pattern-work-one-day-and-fail-the-next",
+    "label": "Por que o mesmo padrão funciona um dia e falha no seguinte?"
+   },
+   {
+    "href": "#how-to-trade-a-candlestick-pattern-properly",
+    "label": "Como operar um padrão de candlestick do jeito certo"
+   },
+   {
+    "href": "#four-common-mistakes",
+    "label": "Quatro erros comuns"
+   },
+   {
+    "href": "#candlestick-patterns-vs-chart-patterns",
+    "label": "Padrões de candlestick x padrões gráficos"
+   },
+   {
+    "href": "#how-to-actually-learn-them-with-flashcards",
+    "label": "Como realmente aprendê-los com flashcards"
+   }
+  ]
+ }
+}

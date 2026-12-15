@@ -98,11 +98,11 @@ describe('broker display: seed + migration 0004', () => {
       const other = () => db.prepare("SELECT slug, ref_code, auto_link, ib_code, ib_url FROM exchanges WHERE slug IN ('exness', 'vantage') ORDER BY slug").all();
       const before = other();
 
-      assert.deepEqual(migrate(db, migrations), ['0010_xm_signup_links.sql']);
+      assert.deepEqual(migrate(db, migrations.filter((m) => m.version <= 10)), ['0010_xm_signup_links.sql']);
       assert.deepEqual([row().ref_code, row().auto_link, row().ib_code, row().ib_url], ['BACKCOMTRADER', XM_CLIENT_LINK, null, XM_IB_LINK]);
       assert.equal(db.prepare('SELECT link FROM partner_codes WHERE exchange_id = ? AND is_default = 1').get(row().id).link, XM_CLIENT_LINK);
       assert.deepEqual(other(), before);
-      assert.deepEqual(migrate(db, migrations), []);
+      assert.deepEqual(migrate(db, migrations.filter((m) => m.version <= 10)), []);
     } finally {
       db.close();
     }

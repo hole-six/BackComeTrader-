@@ -70,7 +70,7 @@
   var nfCache = {};
   function nf(lang, min, max) {
     var k = lang + min + '-' + max;
-    if (!nfCache[k]) nfCache[k] = new Intl.NumberFormat(lang === 'en' ? 'en-US' : 'vi-VN', { minimumFractionDigits: min, maximumFractionDigits: max });
+    if (!nfCache[k]) nfCache[k] = new Intl.NumberFormat(lang !== 'vi' ? 'en-US' : 'vi-VN', { minimumFractionDigits: min, maximumFractionDigits: max });
     return nfCache[k];
   }
   var MINUS = '−';
@@ -95,9 +95,9 @@
   function fmtCompactVnd(n, lang) {
     if (!num(n)) return '—';
     var a = Math.abs(n), sign = n < 0 ? MINUS : '';
-    if (a >= 1e9) return sign + nf(lang, 0, 2).format(a / 1e9) + (lang === 'en' ? 'B' : ' tỷ');
-    if (a >= 1e6) return sign + nf(lang, 0, 2).format(a / 1e6) + (lang === 'en' ? 'M' : ' tr');
-    if (a >= 1e3) return sign + nf(lang, 0, 1).format(a / 1e3) + (lang === 'en' ? 'K' : ' ng');
+    if (a >= 1e9) return sign + nf(lang, 0, 2).format(a / 1e9) + (lang !== 'vi' ? 'B' : ' tỷ');
+    if (a >= 1e6) return sign + nf(lang, 0, 2).format(a / 1e6) + (lang !== 'vi' ? 'M' : ' tr');
+    if (a >= 1e3) return sign + nf(lang, 0, 1).format(a / 1e3) + (lang !== 'vi' ? 'K' : ' ng');
     return sign + nf(lang, 0, 0).format(a);
   }
   var TZ = 'Asia/Ho_Chi_Minh';
@@ -120,9 +120,16 @@
   /** "YYYY-MM-DD" of a unix time in Vietnam */
   function vnDay(sec) { var p = parts(sec); return p.year + '-' + p.month + '-' + p.day; }
   /** relative time: "3 phút trước" / "3 min ago" */
-  function ago(sec, nowMs, lang) {
+  function ago(sec, nowMs, lang, X) { // X: strings of a translated language (page config "x" = ui-tools.json js.gold.*), vi / en stay inline
     if (!num(sec) || sec <= 0) return '';
-    var s = Math.max(0, Math.round((nowMs == null ? Date.now() : nowMs) / 1000 - sec)), en = lang === 'en';
+    var s = Math.max(0, Math.round((nowMs == null ? Date.now() : nowMs) / 1000 - sec)), en = lang !== 'vi';
+    if (X && X.ago) {
+      var f = function (t, n) { return String(t).replace('{n}', n); };
+      if (s < 60) return X.ago.now;
+      if (s < 3600) return f(X.ago.min, Math.floor(s / 60));
+      if (s < 86400) { var xh = Math.floor(s / 3600); return f(xh === 1 ? X.ago.hour1 : X.ago.hours, xh); }
+      var xd = Math.floor(s / 86400); return f(xd === 1 ? X.ago.day1 : X.ago.days, xd);
+    }
     if (s < 60) return en ? 'just now' : 'vừa xong';
     if (s < 3600) { var m = Math.floor(s / 60); return en ? m + ' min ago' : m + ' phút trước'; }
     if (s < 86400) { var h = Math.floor(s / 3600); return en ? h + (h === 1 ? ' hour ago' : ' hours ago') : h + ' giờ trước'; }
@@ -132,7 +139,7 @@
   function parseNum(str, lang) {
     var s = String(str == null ? '' : str).replace(/[\s _]/g, '');
     if (!s) return null;
-    if (lang === 'en') s = s.replace(/,/g, '');
+    if (lang !== 'vi') s = s.replace(/,/g, '');
     else if (s.indexOf(',') >= 0) s = s.replace(/\./g, '').replace(',', '.');
     else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
     if (!/^-?\d*\.?\d+$/.test(s) && !/^-?\d+\.$/.test(s)) return null;
@@ -145,9 +152,10 @@
     vi: { HCM: 'TP.HCM', HN: 'Hà Nội', DN: 'Đà Nẵng', MT: 'Miền Tây', TN: 'Tây Nguyên', DNB: 'Đông Nam Bộ', '': 'Toàn quốc' },
     en: { HCM: 'Ho Chi Minh City', HN: 'Hanoi', DN: 'Da Nang', MT: 'Mekong Delta', TN: 'Central Highlands', DNB: 'Southeast', '': 'Nationwide' },
   };
-  function regionLabel(code, lang, fallback) {
-    var t = REGIONS[lang === 'en' ? 'en' : 'vi'];
+  function regionLabel(code, lang, fallback, X) {
+    var t = REGIONS[lang !== 'vi' ? 'en' : 'vi'];
     var c = code == null ? '' : String(code);
+    if (X && X.region) { var xr = c === '' ? X.region.all : X.region[c]; if (xr) return xr; }
     return Object.prototype.hasOwnProperty.call(t, c) ? t[c] : (fallback || c);
   }
 
@@ -197,7 +205,7 @@
       if (an && bn) return a.i - b.i;
       if (an) return 1;
       if (bn) return -1;
-      var c = typeof a.v === 'number' && typeof b.v === 'number' ? a.v - b.v : String(a.v).localeCompare(String(b.v), lang === 'en' ? 'en' : 'vi');
+      var c = typeof a.v === 'number' && typeof b.v === 'number' ? a.v - b.v : String(a.v).localeCompare(String(b.v), lang !== 'vi' ? 'en' : 'vi');
       return c ? c * d : a.i - b.i;
     }).map(function (x) { return x.r; });
   }

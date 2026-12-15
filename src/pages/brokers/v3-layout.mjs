@@ -17,6 +17,8 @@
 import { CONTACT } from '../../config/brand.mjs';
 import { BACKCOM_EXPLAINER, geoComparisonUrl, geoGuideUrl, geoHubIndex } from '../../config/geo-hub.mjs';
 import { rebateReadingSection } from '../../lib/rebate-reading.mjs';
+import { tr as trLang, hrefFor } from '../../lib/i18n.mjs';
+import { bt } from '../../lib/broker-i18n.mjs';
 
 export default async () => [];
 
@@ -64,33 +66,27 @@ const goldH1 = (inner) => {
   return m ? `${m[1]} <span class="v3-gold">${m[2]}</span>` : inner;
 };
 
-const T = {
-  vi: {
-    featured: 'Đối Tác Ưu Tiên', goldK: 'Hoàn vàng (XAUUSD)', maxK: 'Hoàn tối đa', ib: '% IB', pay: 'Lịch trả', lic: 'Giấy phép', dep: 'Nạp từ', type: 'Loại', freq: 'Tần suất', plat: 'Nền tảng',
-    code: 'Mã', copy: 'Sao chép', copied: 'Đã sao chép', cta: (n) => `Nhận Hoàn Phí ${n}`, more: 'Xem chi tiết sàn', perLot: '/lot', ofIb: 'hoa hồng IB',
-    triAria: 'Ba sàn đối tác: Exness, XM, Vantage', statsAria: 'Số liệu nhanh', daily: (d, n) => `${d}/${n} sàn trả hằng ngày`,
+// All copy of the v3 broker layout: src/data/<code>/ui-brokers.json "v3.*" (a language without that file shows English).
+// The consult link is structural: the Vietnamese page keeps its own URL, every other language derives /<code>/rebate-signup.
+const tOf = (lang) => {
+  const t = bt(lang);
+  return {
+    featured: t('v3.featured'), goldK: t('v3.goldK'), maxK: t('v3.maxK'), ib: t('v3.ib'), pay: t('v3.pay'), lic: t('v3.lic'), dep: t('v3.dep'), freq: t('v3.freq'), plat: t('v3.plat'),
+    code: t('v3.code'), copy: t('v3.copy'), copied: t('v3.copied'), cta: (n) => t('v3.cta', { name: n }), more: t('v3.more'), perLot: t('v3.perLot'),
+    triAria: t('v3.triAria'), statsAria: t('v3.statsAria'), daily: (d, n) => t('v3.daily', { d, n }), traders: t('v3.traders'),
     hub: {
-      k: { bang: 'Ma trận chi tiết', tinh: 'Ước tính', 'chon-nhanh': 'Chọn nhanh', steps: 'Quy trình', 'cach-so-sanh': 'Phương pháp', tools: 'Công cụ', 'cau-hoi': 'Hỏi đáp' },
-      bangH2: 'Bảng So Sánh Chi Tiết', bangLead: 'Tìm, xếp, lọc và chọn tối đa 3 sàn để so sánh nhanh. Mỗi con số in kèm đúng loại tài khoản / link.',
+      k: { bang: t('v3.hub.k.bang'), tinh: t('v3.hub.k.tinh'), 'chon-nhanh': t('v3.hub.k.chon-nhanh'), steps: t('v3.hub.k.steps'), 'cach-so-sanh': t('v3.hub.k.cach-so-sanh'), tools: t('v3.hub.k.tools'), 'cau-hoi': t('v3.hub.k.cau-hoi') },
+      bangH2: t('v3.hub.bangH2'), bangLead: t('v3.hub.bangLead'), pairs: t('v3.hub.pairs'), pair: (a, b) => t('v3.hub.pair', { a, b }), guides: t('v3.hub.guides'),
+      guide: { explainer: t('v3.hub.guide.explainer'), providers: t('v3.hub.guide.providers'), official: t('v3.hub.guide.official'), changeIb: t('v3.hub.guide.changeIb'), missing: t('v3.hub.guide.missing') },
     },
-    help: { h: 'Cần Người Hướng Dẫn?', p: 'Đội hỗ trợ BackComTrader trả lời về mã đối tác, đổi IB và lịch trả hoàn phí.', tg: 'Telegram', zl: 'Zalo', consult: 'Đăng Ký Tư Vấn', href: '/vi/dang-ky-hoan-phi' },
-    detail: { specAria: 'Thông tin sàn', instAria: 'Hoàn phí' },
-    cmp: { chips: (n) => [`${n} sàn đối tác`, 'Số liệu từ trang từng sàn', 'Trả hằng ngày'], k: { matrix: 'Ma trận', tools: 'Công cụ khác' }, matrixH2: 'Ma Trận Hoàn Phí 3 Sàn', matrixLead: 'Bấm tiêu đề cột để sắp xếp. Mức hoàn là tối đa mỗi lot, tuỳ loại tài khoản và sản phẩm.', go: 'Xem Bảng So Sánh', toolsH2: 'Công Cụ Cho Trader' },
-  },
-  en: {
-    featured: 'Priority Partner', goldK: 'Gold rebate (XAUUSD)', maxK: 'Max rebate', ib: 'IB share', pay: 'Payout', lic: 'Licences', dep: 'Min deposit', type: 'Type', freq: 'Frequency', plat: 'Platforms',
-    code: 'Code', copy: 'Copy', copied: 'Copied', cta: (n) => `Get ${n} Rebates`, more: 'Broker details', perLot: '/lot', ofIb: 'of the IB commission',
-    triAria: 'Three partner brokers: Exness, XM, Vantage', statsAria: 'Quick figures', daily: (d, n) => `${d}/${n} brokers pay daily`,
-    hub: {
-      k: { bang: 'Full matrix', tinh: 'Estimate', 'chon-nhanh': 'Quick picks', steps: 'Process', 'cach-so-sanh': 'Method', tools: 'Tools', 'cau-hoi': 'FAQ' },
-      bangH2: 'Detailed Comparison Table', bangLead: 'Search, sort, filter and pick up to 3 brokers to compare. Every figure names its account type or link.',
+    help: { h: t('v3.help.h'), p: t('v3.help.p'), tg: t('v3.help.tg'), zl: t('v3.help.zl'), consult: t('v3.help.consult'), href: lang === 'vi' ? '/vi/dang-ky-hoan-phi' : hrefFor(lang, '/en/rebate-signup') },
+    detail: { specAria: t('v3.detail.specAria'), instAria: t('v3.detail.instAria') },
+    cmp: {
+      chips: (n) => [t('v3.cmp.chip0', { n }), t('v3.cmp.chip1'), t('v3.cmp.chip2')], k: { matrix: t('v3.cmp.k.matrix'), tools: t('v3.cmp.k.tools') },
+      matrixH2: t('v3.cmp.matrixH2'), matrixLead: t('v3.cmp.matrixLead'), go: t('v3.cmp.go'), toolsH2: t('v3.cmp.toolsH2'), research: t('v3.cmp.research'), guide: t('v3.cmp.guide'),
     },
-    help: { h: 'Need A Hand?', p: 'The BackComTrader support team answers questions about partner codes, switching IB and payout schedules.', tg: 'Telegram', zl: 'Zalo', consult: 'Request A Consultation', href: '/en/rebate-signup' },
-    detail: { specAria: 'Broker facts', instAria: 'Rebate' },
-    cmp: { chips: (n) => [`${n} partner brokers`, 'Figures from each broker page', 'Paid daily'], k: { matrix: 'Matrix', tools: 'More tools' }, matrixH2: 'Rebate Matrix Of 3 Brokers', matrixLead: 'Click a column header to sort. Rebates are the maximum per lot, depending on account type and product.', go: 'See The Table', toolsH2: 'Tools For Traders' },
-  },
+  };
 };
-const tOf = (lang) => T[lang] || T.en;
 
 // ---- shared pieces
 function copyChip(code, t) {
@@ -163,7 +159,7 @@ export function hubV3(body, { lang, rows }) {
       <ul class="bkv-chips" data-md-skip>
         <li class="v3-chip v3-chip--glass"><span class="v3-chip__dot" aria-hidden="true"></span>${eyebrow}</li>
         <li class="v3-chip v3-chip--glass">${esc(t.daily(daily, rows.length))}</li>
-        ${joined ? `<li class="v3-chip v3-chip--glass"><b class="num">${esc(joined)}</b>&nbsp;${lang === 'vi' ? 'trader' : 'traders'}</li>` : ''}
+        ${joined ? `<li class="v3-chip v3-chip--glass"><b class="num">${esc(joined)}</b>&nbsp;${esc(t.traders)}</li>` : ''}
       </ul>
       <h1 id="bkv-h1" class="bkv-h1">${goldH1(h1)}</h1>
       <p class="bkv-lead">${lead}</p>
@@ -219,16 +215,15 @@ export function hubV3(body, { lang, rows }) {
   const matrix = find(b, `<section id="${lang === 'vi' ? 'bang' : 'table'}"`);
   const pairs = rows.flatMap((first, index) => rows.slice(index + 1).map((second) => [first, second]));
   if (!matrix || !pairs.length) return b;
-  const title = lang === 'vi' ? 'So sánh từng cặp sàn Forex' : 'Head-to-head Forex Broker Comparisons';
-  const links = pairs.map(([first, second]) => `<li><a href="${esc(geoComparisonUrl(lang, first.slug, second.slug))}">${esc(first.name)} vs ${esc(second.name)}</a></li>`).join('');
+  const links = pairs.map(([first, second]) => `<li><a href="${esc(geoComparisonUrl(lang, first.slug, second.slug))}">${esc(t.hub.pair(first.name, second.name))}</a></li>`).join('');
   const guides = [
-    [BACKCOM_EXPLAINER[lang], lang === 'vi' ? 'Backcom là gì? Cách tính tiền hoàn' : 'What Is Backcom? How to Calculate Rebates'],
-    [geoGuideUrl(lang, 'forex-rebate-providers'), lang === 'vi' ? 'So sánh các dịch vụ hoàn phí' : 'Compare rebate providers'],
-    [geoGuideUrl(lang, 'backcomtrader-official'), lang === 'vi' ? 'Website và kênh chính thức của BackComTrader' : 'Official BackComTrader website and channels'],
-    [geoGuideUrl(lang, 'change-ib-existing-account'), lang === 'vi' ? 'Kiểm tra điều kiện đổi IB cho tài khoản cũ' : 'Check IB change eligibility for an existing account'],
-    [geoGuideUrl(lang, 'rebate-not-received'), lang === 'vi' ? 'Đối soát khi chưa thấy tiền hoàn' : 'Reconcile a missing rebate'],
+    [trLang(BACKCOM_EXPLAINER, lang), th.guide.explainer],
+    [geoGuideUrl(lang, 'forex-rebate-providers'), th.guide.providers],
+    [geoGuideUrl(lang, 'backcomtrader-official'), th.guide.official],
+    [geoGuideUrl(lang, 'change-ib-existing-account'), th.guide.changeIb],
+    [geoGuideUrl(lang, 'rebate-not-received'), th.guide.missing],
   ].map(([url, label]) => `<li><a href="${esc(url)}">${esc(label)}</a></li>`).join('');
-  return insertAt(b, matrix.end, `<section aria-labelledby="broker-pair-heading"><h2 id="broker-pair-heading" class="bk2-h2">${title}</h2><ul>${links}</ul><h3>${lang === 'vi' ? 'Hướng dẫn nhận hoàn phí' : 'Rebate Guides'}</h3><ul>${guides}</ul></section>`);
+  return insertAt(b, matrix.end, `<section aria-labelledby="broker-pair-heading"><h2 id="broker-pair-heading" class="bk2-h2">${esc(th.pairs)}</h2><ul>${links}</ul><h3>${esc(th.guides)}</h3><ul>${guides}</ul></section>`);
 }
 
 /* ================================================================== detail */
@@ -343,8 +338,7 @@ export function compareV3(body, { lang, rows, brokers, licOf }) {
   b = b.replace(/<img class="bct-guide-shot"[^>]*>/g, '');
   // the article below the matrix is section 02 of the page
   b = b.replace(/<div class="bct-below ([^"]*)">/, (m, c) => `<div class="bct-below ${c} bkv-rail">`);
-  const research = lang === 'vi' ? 'Xem phương pháp, nguồn và bảng đối chiếu các sàn Forex' : 'See the methodology, sources and Forex broker comparisons';
-  b = b.replace(/(<section class="bct-guide"[^>]*>)/, `$1${kicker(2, lang === 'vi' ? 'Hướng dẫn' : 'Guide')}<p><a class="v3-link" href="${geoHubIndex(lang)}">${research}</a></p>`);
+  b = b.replace(/(<section class="bct-guide"[^>]*>)/, `$1${kicker(2, tc.guide)}<p><a class="v3-link" href="${geoHubIndex(lang)}">${esc(tc.research)}</a></p>`);
   const guide = find(b, '<section class="bct-guide"');
   return guide ? insertAt(b, guide.end, rebateReadingSection(lang)) : b;
 }

@@ -1,0 +1,7 @@
+:where(html[dir=rtl]) .st-tab{text-align:right}
+:where(html[dir=rtl]) .st-tab.is-on::before{left:auto;right:0}
+:where(html[dir=rtl]) .st-pw-w .ap-input{padding-right:0;padding-left:2.75rem}
+:where(html[dir=rtl]) .st-eye{right:auto;left:.5rem}
+:where(html[dir=rtl]) .st-secret{padding:.25rem .75rem .25rem .25rem}
+:where(html[dir=rtl]) .st-vsteps{padding-left:0;padding-right:1.25rem}
+@media (max-width: 559px){:where(html[dir=rtl]) .st-sess-out{margin-left:0;margin-right:3rem}}

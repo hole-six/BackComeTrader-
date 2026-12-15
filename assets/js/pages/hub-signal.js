@@ -57,7 +57,7 @@
   }
   // daily pages: local date "YYYY-MM-DD" and whole days held
   function fmtDay(ms, tzMin) { return fmtLocal(ms, tzMin).slice(0, 10); }
-  function days(ms, lang) { if (!isNum(ms) || ms < 0) return '—'; var d = Math.floor(ms / 86400000); return d + (lang === 'en' ? (d === 1 ? ' day' : ' days') : ' ngày'); }
+  function days(ms, lang) { if (!isNum(ms) || ms < 0) return '—'; var d = Math.floor(ms / 86400000); return d + (lang !== 'vi' ? (d === 1 ? ' day' : ' days') : ' ngày'); }
   function fmtHMS(ms, tzMin) { var off = tzMin == null ? -new Date(ms).getTimezoneOffset() : tzMin; var d = new Date(ms + off * 60000); return pad2(d.getUTCHours()) + ':' + pad2(d.getUTCMinutes()) + ':' + pad2(d.getUTCSeconds()); }
 
   // ---------------------------------------------------------------- multi-TF state (HUB-signal-structure-11/12)
@@ -268,7 +268,7 @@
   var MACRO_LABEL = { risk_on: 'Risk-On', risk_off: 'Risk-Off', neutral: 'Neutral', bullish: 'Bullish', bearish: 'Bearish', defensive_up: 'Defensive ↑', defensive_down: 'Defensive ↓' };
   function macroBadge(state, conf, lang) {
     if (!state) return { text: '—', cls: 'flat' };
-    var lbl = MACRO_LABEL[state] || state, word = lang === 'en' ? 'confidence' : 'tin cậy';
+    var lbl = MACRO_LABEL[state] || state, word = lang !== 'vi' ? 'confidence' : 'tin cậy';
     return { text: lbl + (isNum(conf) ? ' · ' + word + ' ' + Math.round(conf * 100) + '%' : ''), cls: MACRO_CLS[state] || 'flat' };
   }
   // Own rule-based macro regime from public inputs; each rule votes +1 (risk-on) / -1 (risk-off) / 0.
@@ -1078,7 +1078,7 @@
     candlesShown = [];
     volumeShown = ctx.store.get('show-chart-volume', true);
     markersShown = ctx.store.get('show-chart-markers', true);
-    const en = ctx.lang === 'en';
+    const en = ctx.lang !== 'vi';
     const timeLabel = en ? 'Chart timeframe' : 'Khung thời gian biểu đồ';
     const sb = C.clamp(+ctx.store.get('layout-sidebar-w', C.LAYOUT.sidebar[2]) || 320, C.LAYOUT.sidebar[0], C.LAYOUT.sidebar[1]);
     const ph = C.clamp(+ctx.store.get('panel-h-px', C.LAYOUT.panel[2]) || 140, C.LAYOUT.panel[0], C.LAYOUT.panel[1]);
@@ -1440,7 +1440,7 @@ ${manage ? '<div class="sig-pk-list"></div>' : ''}<div class="sig-pk-cands"></di
     if (!readout) return;
     const b = bar || candlesShown.at(-1);
     if (!b) { readout.textContent = ''; return; }
-    const date = new Intl.DateTimeFormat(ctx.lang === 'en' ? 'en-GB' : 'vi-VN', {
+    const date = new Intl.DateTimeFormat(ctx.lang !== 'vi' ? 'en-GB' : 'vi-VN', {
       dateStyle: 'short', ...(VIEW_INTERVALS[chartInterval][0] < 86400 ? { timeStyle: 'short' } : {}),
     }).format(new Date(b.time * 1000));
     const size = Number.isFinite(b.volume) && b.volume > 0 ? ' · Vol ' + C.fmtNum(b.volume, 2) : '';
@@ -1665,7 +1665,7 @@ ${manage ? '<div class="sig-pk-list"></div>' : ''}<div class="sig-pk-cands"></di
     if (!h.length) { box.innerHTML = `<p class="sig-empty">${esc(T.noHist)}</p>`; return; }
     const rows = histOpen ? h : h.slice(0, C.HIST_VISIBLE); const cls = (v) => (v == null ? '' : v >= 0 ? 'is-up' : 'is-down');
     const times = candlesShown.map((bar) => bar.time);
-    const label = ctx.lang === 'en' ? 'Show candle' : 'Xem nến';
+    const label = ctx.lang !== 'vi' ? 'Show candle' : 'Xem nến';
     const dateCell = (ms) => {
       const time = markerDate(times, ms, VIEW_INTERVALS[chartInterval][0]);
       return time == null ? tf(ms) : `<button type="button" class="sig-jump" data-sig-time="${time}" title="${label}" aria-label="${label} ${tf(ms)}">${tf(ms)}</button>`;
@@ -1759,7 +1759,7 @@ ${manage ? '<div class="sig-pk-list"></div>' : ''}<div class="sig-pk-cands"></di
     const el = q('ol'), k = olKey(a); if (!el || !k) return;
     fetch('/data/analysis/outlook/' + k + '.json', { headers: { accept: 'application/json' } }).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((o) => {
       if (A !== a || !o || !o.verdict || !el.isConnected) return;
-      const en = ctx.lang === 'en', lg = en ? 'en' : 'vi', tone = o.verdict.key === 'pos' ? 'up' : o.verdict.key === 'neg' ? 'down' : 'flat';
+      const en = ctx.lang !== 'vi', lg = en ? 'en' : 'vi', tone = o.verdict.key === 'pos' ? 'up' : o.verdict.key === 'neg' ? 'down' : 'flat';
       const d = new Date(Date.parse(o.updated) + 7 * 3600000), p2 = (n) => String(n).padStart(2, '0');
       el.innerHTML = `${en ? 'Macro outlook' : 'Nhận định vĩ mô'}: <b class="is-${tone}">${esc(o.verdict[lg])}</b> ${esc(o.horizon[lg])} · ${en ? 'state' : 'trạng thái'} ${esc(o.state[lg])} · ${en ? 'confidence' : 'độ tự tin'} ${o.confidence}% · ${p2(d.getUTCDate())}/${p2(d.getUTCMonth() + 1)} ${p2(d.getUTCHours())}:${p2(d.getUTCMinutes())}<br><span>${esc(o.headline[lg])}</span>`;
       el.hidden = false;
@@ -1824,7 +1824,7 @@ ${manage ? '<div class="sig-pk-list"></div>' : ''}<div class="sig-pk-cands"></di
     Promise.resolve(src).then((items) => {
       if (items === null) { box.innerHTML = `<p class="sig-empty">${esc(T.newsNone)}</p>`; return; }
       if (!items || !items.length) { box.innerHTML = `<p class="sig-empty">${esc(T.noNews)}</p>`; return; }
-      box.innerHTML = items.slice(0, 5).map((n) => { const d = new Date(n.ts || n.time || Date.now()); return `<div class="sig-nrow"><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a><span>${esc(n.source || '')} · ${esc(d.toLocaleString(ctx.lang === 'en' ? 'en-GB' : 'vi-VN', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }))}</span></div>`; }).join('');
+      box.innerHTML = items.slice(0, 5).map((n) => { const d = new Date(n.ts || n.time || Date.now()); return `<div class="sig-nrow"><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a><span>${esc(n.source || '')} · ${esc(d.toLocaleString(ctx.lang !== 'vi' ? 'en-GB' : 'vi-VN', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }))}</span></div>`; }).join('');
     }).catch(() => { box.innerHTML = `<p class="sig-empty">${esc(T.newsErr)}</p>`; });
   }
 

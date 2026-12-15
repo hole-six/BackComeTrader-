@@ -1,0 +1,66 @@
+:where(html[dir=rtl]) body.page-chart{height:100vh}
+:where(html[dir=rtl]) .ch-tfs{border-left:0;margin-left:0;padding-left:0;padding-right:6px;margin-right:4px;border-right:1px solid var(--color-hairline)}
+:where(html[dir=rtl]) .ch-rebate{margin-right:0;padding:0 11px 0 14px;margin-left:6px}
+:where(html[dir=rtl]) .ch-mi{text-align:right}
+:where(html[dir=rtl]) .ch-mi-main{text-align:right}
+:where(html[dir=rtl]) .ch-tools{border-right:0;border-left:1px solid var(--color-hairline)}
+:where(html[dir=rtl]) .ch-draw-canvas{left:auto;right:0}
+:where(html[dir=rtl]) .ch-legend,:where(html[dir=rtl]) .ch-plg{left:auto;right:10px}
+:where(html[dir=rtl]) .ch-tvw-x{right:auto;left:8px}
+:where(html[dir=rtl]) .ch-ohlc b{margin-left:0;margin-right:3px}
+:where(html[dir=rtl]) .ch-lrow{margin-left:0;padding:1px 4px 1px 6px;margin-right:-4px}
+:where(html[dir=rtl]) .ch-countdown{border-radius:2px 0 0 2px}
+:where(html[dir=rtl]) .ch-golive{right:auto;left:84px}
+:where(html[dir=rtl]) .ch-side{border-left:0;border-right:1px solid var(--color-hairline)}
+:where(html[dir=rtl]) .ch-side-head{padding:8px 14px 6px 8px}
+:where(html[dir=rtl]) .ch-wl-cols{padding:0 14px 6px 10px}
+:where(html[dir=rtl]) .ch-wl-cols span:nth-child(n+2){text-align:left}
+:where(html[dir=rtl]) .ch-wli{border-left:0;padding:7px 12px 7px 10px;border-right:2px solid transparent}
+:where(html[dir=rtl]) .ch-wli.is-on{border-right-color:var(--color-accent)}
+:where(html[dir=rtl]) .ch-wlp,:where(html[dir=rtl]) .ch-wlc{text-align:left}
+:where(html[dir=rtl]) .ch-wlx{margin-left:0;margin-right:2px}
+:where(html[dir=rtl]) .ch-info-dl dd{text-align:left}
+:where(html[dir=rtl]) .ch-dlg-head{padding:14px 18px 10px 12px}
+:where(html[dir=rtl]) .ch-tab-n{margin-left:0;margin-right:4px}
+:where(html[dir=rtl]) .ch-ind-cols > div:first-child{border-right:0;border-left:1px solid var(--color-hairline)}
+:where(html[dir=rtl]) .ch-tfq{left:auto;right:50%;transform:translate(50%, -50%)}
+:where(html[dir=rtl]) .ch-toast{left:auto;right:50%;transform:translateX(50%)}
+@media (max-width: 820px), (max-height: 520px) and (pointer: coarse){:where(html[dir=rtl]) .ch-tfs{margin-left:0;padding-left:0;padding-right:2px;margin-right:2px}
+:where(html[dir=rtl]) .ch-side-head::before{margin-left:0;left:auto;right:50%;margin-right:-20px}
+:where(html[dir=rtl]) .ch-legend{left:auto;right:8px}
+:where(html[dir=rtl]) .ch-golive{right:auto;left:64px}
+:where(html[dir=rtl]) .ch-ind-cols > div:first-child{border-right:0;border-left:0}}
+:where(html[dir=rtl]) .ch-lhead-act{margin-left:0;margin-right:4px}
+:where(html[dir=rtl]) .ch-cell .ch-golive{right:auto;left:74px}
+:where(html[dir=rtl]) .ch-rg-more{right:auto;left:-2px}
+:where(html[dir=rtl]) .ch-fly-pick{text-align:right}
+:where(html[dir=rtl]) .ch-tpl-n{margin-right:0;text-align:left;margin-left:4px}
+:where(html[dir=rtl]) .ch-ctx kbd{margin-left:0;margin-right:auto}
+:where(html[dir=rtl]) .ch-rhandle{border-left:0;border-right:1px solid var(--color-hairline)}
+:where(html[dir=rtl]) .ch-wli[style*="--flag"]{border-right-color:var(--flag)}
+:where(html[dir=rtl]) .ch-wli.is-on[style*="--flag"]{border-right-color:var(--flag)}
+:where(html[dir=rtl]) .ch-wlsec-t{padding:0 calc(10px + var(--lv, 0) * 12px) 0 10px}
+:where(html[dir=rtl]) .ch-app.wl-compact .ch-wli{padding:6px 8px 6px 6px}
+:where(html[dir=rtl]) .ch-app.wl-compact .ch-side-head{padding-left:0;padding-right:6px}
+:where(html[dir=rtl]) .ch-preset{text-align:right}
+:where(html[dir=rtl]) .ch-al{padding:6px 8px 6px 4px}
+:where(html[dir=rtl]) .ch-wlm-pick{text-align:right}
+:where(html[dir=rtl]) .ch-wlm-pick small{margin-left:0;margin-right:4px}
+:where(html[dir=rtl]) .ch-inline-q .ch-btn{margin-left:0;margin-right:auto}
+@media (max-width: 820px), (max-height: 520px) and (pointer: coarse){:where(html[dir=rtl]) .ch-mtf-fab{right:auto;left:6px}
+:where(html[dir=rtl]) .ch-app.tools-open .ch-rg-more{right:auto;left:0}
+:where(html[dir=rtl]) .ch-cell .ch-golive{right:auto;left:60px}}
+:where(html[dir=rtl]) .ch-mtf-card{border-left:0;border-right:3px solid var(--color-inert)}
+:where(html[dir=rtl]) .ch-mtf-card.is-uptrend{border-right-color:var(--color-up)}
+:where(html[dir=rtl]) .ch-mtf-card.is-downtrend{border-right-color:var(--color-down)}
+:where(html[dir=rtl]) .ch-mtf-card.is-sideways{border-right-color:var(--color-warn)}
+:where(html[dir=rtl]) .ch-tfs{border-left:0;margin-left:0;margin-right:6px;border-right:0}
+@media (max-width: 820px), (max-height: 520px) and (pointer: coarse){:where(html[dir=rtl]) .ch-tfs{margin-left:0;margin-right:2px}
+:where(html[dir=rtl]) .ch-app.tools-open .ch-mnav [data-m=draw]::before,:where(html[dir=rtl]) .ch-app.sheet-open .ch-mnav [data-m=wl]::before{margin-left:0;left:auto;right:50%;margin-right:-11px}}
+@media (max-width: 820px), (max-height: 520px) and (pointer: coarse){:where(html[dir=rtl]) .ch-legend{left:auto;right:8px}
+:where(html[dir=rtl]) .ch-app.tools-open .ch-rg-more{right:auto;left:0}
+:where(html[dir=rtl]) .ch-menu:not(.ch-ctx):not(.ch-fly){right:0!important;left:0}
+:where(html[dir=rtl]) .ch-dlg-head{padding:6px 16px 6px 6px}}
+@media (max-height: 520px) and (pointer: coarse){:where(html[dir=rtl]) body.page-chart .hub-shell .ch-app > .ch-mnav{border-left:0;border-right:1px solid var(--color-hairline)}
+:where(html[dir=rtl]) .ch-side,:where(html[dir=rtl]) .ch-app.side-closed .ch-side{left:auto;right:auto;border-radius:0 var(--radius-2xl) var(--radius-2xl) 0;transform:translateX(-105%)}
+:where(html[dir=rtl]) .ch-menu:not(.ch-ctx):not(.ch-fly){left:auto!important;right:auto!important;border-radius:0 var(--radius-2xl) 0 0}}

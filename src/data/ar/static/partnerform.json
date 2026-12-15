@@ -1,0 +1,39 @@
+{
+ "copy": {
+  "locale": "ar",
+  "legend": "أنا",
+  "types": [
+   {"key": "kol", "label": "مؤثر / صانع محتوى (KOL)"},
+   {"key": "community", "label": "مالك مجتمع"},
+   {"key": "ib", "label": "IB / Sub-IB"},
+   {"key": "edu", "label": "مُدرّب"},
+   {"key": "other", "label": "أخرى"}
+  ],
+  "name": "الاسم الكامل",
+  "namePh": "أحمد الخالدي",
+  "email": "البريد الإلكتروني",
+  "emailPh": "you@email.com",
+  "phone": "رقم الهاتف",
+  "phonePh": "+1 555 123 4567",
+  "telegram": "Telegram (إن وُجد)",
+  "telegramPh": "@username",
+  "submit": "إرسال الطلب",
+  "sending": "جارٍ الإرسال…",
+  "note": [
+   "اطّلع على كيفية تعاملنا مع بياناتك في ",
+   {"href": "/ar/privacy-policy", "text": "سياسة الخصوصية"},
+   "."
+  ],
+  "okTitle": "تم استلام طلبك",
+  "okText": "سيتواصل معك فريق شركاء BackComTrader عبر Telegram أو البريد الإلكتروني.",
+  "okMore": [
+   "تريد ردًا أسرع؟ راسلنا على ",
+   {"href": "/ar/go/telegram", "text": "@backcomtrader_vn على Telegram"},
+   "."
+  ],
+  "errInvalid": "يرجى التحقق من الاسم والبريد الإلكتروني ورقم الهاتف.",
+  "errTooMany": "أرسلت عدة طلبات قبل قليل. حاول مجددًا بعد بضع دقائق أو راسلنا على @backcomtrader_vn عبر Telegram.",
+  "errFailed": "تعذّر إرسال الطلب. يرجى المحاولة مجددًا أو مراسلتنا على @backcomtrader_vn عبر Telegram.",
+  "exchangePrefix": "شريك"
+ }
+}

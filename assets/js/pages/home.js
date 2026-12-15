@@ -233,7 +233,7 @@
     function set(i, focus) {
       btns.forEach(function (b, k) { b.setAttribute('aria-checked', String(k === i)); b.tabIndex = k === i ? 0 : -1; });
       var v = +btns[i].getAttribute('data-lots');
-      $('[data-cmp-scale]', root).textContent = cfg.scale[i] + ' · ' + v + ' lot' + cfg.per;
+      $('[data-cmp-scale]', root).textContent = cfg.scale[i] + ' · ' + v + ((cfg.t && cfg.t.lot) || ' lot') + cfg.per;
       if (cfg.perLot) {
         var N = v * cfg.perLot;
         $('[data-cmp-month]', root).textContent = fmt(N);
@@ -471,27 +471,28 @@
     var form = $('[data-site-feedback]');
     if (!form) return;
     var status = $('[role="status"]', form), submit = $('[type="submit"]', form);
-    var lang = d.documentElement.lang === 'en' ? 'en' : 'vi';
-    var msg = function (vi, en) { return lang === 'vi' ? vi : en; };
+    var lang = (d.documentElement.lang || 'vi').slice(0, 2) !== 'vi' ? 'en' : 'vi';
+    var M = {}; try { M = JSON.parse(form.getAttribute('data-msgs') || '{}'); } catch (e) {} /* other languages: texts rendered into the page from src/data/<code>/ui-home.json */
+    var msg = function (vi, en, k) { return M[k] || (lang === 'vi' ? vi : en); };
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
       if (submit.disabled) return;
       var data = new FormData(form), message = data.get('message').trim();
-      if (message.length < 10) { status.textContent = msg('Nhập ít nhất 10 ký tự.', 'Enter at least 10 characters.'); return; }
+      if (message.length < 10) { status.textContent = msg('Nhập ít nhất 10 ký tự.', 'Enter at least 10 characters.', 'short'); return; }
       submit.disabled = true;
-      status.textContent = msg('Đang gửi…', 'Sending…');
+      status.textContent = msg('Đang gửi…', 'Sending…', 'sending');
       try {
         var response = await fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ kind: data.get('kind'), message: message, contact: data.get('contact'), context: { url: location.pathname, lang: lang } }) });
         if (!response.ok) {
-          status.textContent = response.status === 429 ? msg('Bạn đã gửi nhiều lần. Vui lòng thử lại sau.', 'You have sent several messages. Try again later.')
-            : msg('Chưa gửi được góp ý. Vui lòng thử lại.', 'Your feedback could not be sent. Please try again.');
+          status.textContent = response.status === 429 ? msg('Bạn đã gửi nhiều lần. Vui lòng thử lại sau.', 'You have sent several messages. Try again later.', 'many')
+            : msg('Chưa gửi được góp ý. Vui lòng thử lại.', 'Your feedback could not be sent. Please try again.', 'fail');
           return;
         }
         form.reset();
-        status.textContent = msg('Đã nhận góp ý. Cảm ơn bạn!', 'Feedback received. Thank you!');
+        status.textContent = msg('Đã nhận góp ý. Cảm ơn bạn!', 'Feedback received. Thank you!', 'ok');
       } catch (err) {
-        status.textContent = msg('Chưa gửi được góp ý. Kiểm tra kết nối và thử lại.', 'Your feedback could not be sent. Check your connection and retry.');
+        status.textContent = msg('Chưa gửi được góp ý. Kiểm tra kết nối và thử lại.', 'Your feedback could not be sent. Check your connection and retry.', 'offline');
       } finally { submit.disabled = false; }
     });
   }

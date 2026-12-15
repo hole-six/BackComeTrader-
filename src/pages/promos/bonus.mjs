@@ -1,11 +1,10 @@
 // /{lang}/bonus listing + /{lang}/bonus/<slug> detail pages. Data: src/data/promos/bonus.json (extracted from backcom.io SSR).
-import { loadData, esc, attr, icon, ic3d, heroBand, crumbs, extAttrs, pageCss, pageJs, finish, seoCrumbs, period, brokerSeller } from './_shared.mjs';
+import { loadData, esc, attr, icon, ic3d, heroBand, crumbs, extAttrs, pageCss, pageJs, finish, seoCrumbs, period, brokerSeller, promoLangs, altsFor, branch, metaOf, ui, tryLang, isNewLang } from './_shared.mjs';
 import { itemList, faqPage, promotion } from '../../lib/seo.mjs';
 
 const data = loadData('bonus.json');
 // Muse 3D icons for the three 'Bonus And Rebates' cells: broker pays the bonus / rebate via BackComTrader / both add up
 const CELL_IC = ['bc-ic-promo', 'bc-ic-rebate', 'bc-ic-coins'];
-const meta = loadData('meta.json');
 
 // Layout v3 "Gold Vault" (docs/brand/LAYOUT-V3.md): promo cards become event tickets. Cover on top with the broker and badge
 // as overlay chips, the copy in the middle, and a perforated stub at the bottom with the validity date and the CTA. The whole
@@ -35,14 +34,13 @@ const miniCard = (e) => `<li><article class="bn-mini ev3-row">
 </article></li>`;
 
 const risk = (text, cls = '') => `<p class="pr-risk ${cls}"><span class="pr-risk__ic" aria-hidden="true">${icon.warn()}</span>${esc(text)}</p>`;
-const KICK = { vi: ['Sự kiện & ưu đãi', 'Đang diễn ra', 'Cộng dồn', 'Lưu trữ'], en: ['Events & offers', 'Live now', 'Stack them', 'Archive'] };
 const kick = (n, label) => `<p class="v3-kicker"><span class="v3-kicker__n">${String(n).padStart(2, '0')} /</span>${esc(label)}</p>`;
 
-function listing(lang) {
-  const d = data.listing[lang];
+function listing(lang, langs) {
+  const d = branch(lang, data.listing, 'bonus', ['listing']);
   const sec = Object.fromEntries(d.sections.map((s) => [s.id, s]));
   const live = sec['bnp-live'], combo = sec['bnp-combo'], ended = sec['bnp-ended'];
-  const K = KICK[lang] || KICK.en;
+  const K = [0, 1, 2, 3].map((i) => ui(lang, `bonus:ui.kick.${i}`));
   // v3: centred hero over a Muse scene with the stats as a band, ticket cards, frameless numbered explainer, ended index list
   const body = `<main id="main" tabindex="-1" class="pr pr-bonus pr3"><div class="pr-rel">
 <section class="pr3-hero"><div class="pr3-hero__fx" aria-hidden="true">${ic3d('bc-ic-promo', 200, 'pr3-hero__a')}${ic3d('bc-ic-event', 160, 'pr3-hero__b')}</div>
@@ -72,10 +70,10 @@ function listing(lang) {
   ${risk(d.risk)}
 </div></div></main>`;
   const url = `/${lang}/bonus`;
-  const m = meta[url] || {};
+  const m = metaOf(lang, url);
   const promos = [...live.spots.map((s) => ({ name: s.title, url: s.href, image: s.img })), ...ended.ended.map((e) => ({ name: e.title, url: e.href, image: e.img }))];
   return { url, page: { lang, url, title: m.title, description: m.description, body, css: pageCss, js: pageJs, bodyClass: 'page-promos page-bonus',
-    alternates: { vi: '/vi/bonus', en: '/en/bonus' } },
+    alternates: altsFor(langs, '/bonus') },
   seo: { meta: m, pageType: 'CollectionPage', breadcrumbs: seoCrumbs(d.crumbs, url), schema: [itemList(promos, { url, name: d.h1 })] } };
 }
 
@@ -94,8 +92,9 @@ function section(s) {
   return `<section class="pr-sec" id="${attr(s.id)}"><h2 class="pr-h2">${esc(s.h2)}</h2>${inner}</section>`;
 }
 
-function detail(slug, lang) {
-  const d = data.details[slug][lang];
+function detail(slug, lang, langs) {
+  const d = branch(lang, data.details[slug], 'bonus', ['details', slug]);
+  const F = lang === 'vi' ? d : data.details[slug].en; // facts / category are matched on the English (or vi) source text, never on a translation
   const ctaBtn = (c) => `<a class="pr-btn ${c.primary ? 'pr-btn--cta' : 'pr-btn--line'}${c.desktopOnly ? ' is-desk' : ''}" href="${attr(c.href)}"${extAttrs(c.href)}>${esc(c.text)}${c.primary ? ' ' + icon.arrow() : ''}</a>`;
   const faq = d.sections.find((s) => s.kind === 'faq');
   const body = `<main id="main" tabindex="-1" class="pr pr-bonus"><div class="pr-rel">
@@ -133,21 +132,27 @@ ${heroBand()}
   ${d.mbar ? `<div class="bn-mbar" id="bnp-mbar" data-md-skip><div class="bn-mbar__row"><div class="bn-mbar__txt"><p class="bn-mbar__k">${esc(d.mbar.kicker)}</p><p class="bn-mbar__h">${esc(d.mbar.headline)}</p></div>${d.mbar.cta ? `<a class="pr-btn pr-btn--cta" href="${attr(d.mbar.cta.href)}"${extAttrs(d.mbar.cta.href)}>${esc(d.mbar.cta.text)} ${icon.arrow()}</a>` : ''}</div><p class="bn-mbar__risk">${icon.warn()}${esc(d.risk)}</p></div>` : ''}
 </div></div></main>`;
   const url = `/${lang}/bonus/${slug}`;
-  const m = meta[url] || {};
-  const alternates = Object.fromEntries(Object.keys(data.details[slug]).map((l) => [l, `/${l}/bonus/${slug}`]));
+  const m = metaOf(lang, url);
+  const alternates = Object.fromEntries([...Object.keys(data.details[slug]), ...(data.details[slug].en ? langs.filter(isNewLang) : [])].map((l) => [l, `/${l}/bonus/${slug}`]));
   // Factual offer markup: validity window and seller come from the facts the page shows (no rating, no invented numbers).
-  const fact = (re) => (d.stats.find((s) => re.test(s.dt)) || {}).dd || '';
+  const fact = (re) => (F.stats.find((s) => re.test(s.dt)) || {}).dd || '';
   const win = period(fact(/^(Thời gian|Period)$/));
   const broker = fact(/^(Sàn|Broker)$/).replace(/<[^>]+>/g, '').trim();
-  const category = d.chips.map((c) => c.text).find((t) => !/diễn ra|kết thúc|live|ended/i.test(t));
+  const category = F.chips.map((c) => c.text).find((t) => !/diễn ra|kết thúc|live|ended/i.test(t));
   const offer = promotion({ url, name: d.h1, description: m.description || d.lead, image: d.hero.src, ...win, seller: brokerSeller(broker, lang), category });
   return { url, page: { lang, url, title: m.title, description: m.description, body, css: pageCss, js: pageJs, bodyClass: 'page-promos page-bonus-detail', alternates },
     seo: { meta: m, pageType: 'WebPage', breadcrumbs: seoCrumbs(d.crumbs, url), schema: [offer, faq ? faqPage(faq.items, { url }) : null] } };
 }
 
 export default async (ctx) => {
-  const out = [];
-  for (const lang of ['vi', 'en']) if (data.listing[lang]) out.push(listing(lang));
-  for (const slug of Object.keys(data.details)) for (const lang of Object.keys(data.details[slug])) out.push(detail(slug, lang));
-  return out.map(({ page, seo }) => finish(ctx, page, seo));
+  const out = [], langs = promoLangs(ctx);
+  const add = ({ page, seo }) => out.push(finish(ctx, page, seo));
+  for (const lang of ['vi', 'en']) if (data.listing[lang]) add(listing(lang, langs));
+  for (const slug of Object.keys(data.details)) for (const lang of Object.keys(data.details[slug])) add(detail(slug, lang, langs));
+  // other languages: the English structure with src/data/<code>/promos-ui.json laid over it (details only where an English page exists)
+  for (const lang of langs.filter(isNewLang)) {
+    tryLang(lang, 'bonus', () => add(listing(lang, langs)));
+    for (const slug of Object.keys(data.details)) if (data.details[slug].en) tryLang(lang, `bonus/${slug}`, () => add(detail(slug, lang, langs)));
+  }
+  return out;
 };

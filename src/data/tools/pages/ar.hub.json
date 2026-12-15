@@ -1,0 +1,247 @@
+{
+ "title": "أدوات فوركس مجانية: التقويم الاقتصادي وحجم الصفقة | BackComTrader",
+ "description": "استخدم 6 أدوات فوركس مجانية دون تسجيل: التقويم الاقتصادي وحاسبة حجم الصفقة وساعات السوق وأنماط الشموع ومؤشر الخوف والطمع ونسب الريبيت.",
+ "crumbAria": "الأدوات",
+ "crumbs": [
+  {
+   "label": "الرئيسية",
+   "href": "/ar"
+  },
+  {
+   "label": "الأدوات",
+   "href": null
+  }
+ ],
+ "eyebrow": "7 أدوات مجانية",
+ "h1": "أدوات فوركس للمتداولين مجانًا",
+ "lead": "مجموعة أدوات مجانية للتحضير قبل جلسة التداول وأثناءها: راجع تقويم الأخبار، واختر ساعات السيولة، وحدّد حجم الصفقة بحسب المخاطرة، واكتشف أنماط الشموع، وقارن ريبيت الوسطاء. تعمل في متصفحك دون الحاجة إلى تسجيل.",
+ "chips": [
+  {
+   "text": "مجاني ودون تسجيل",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12.5 4.5 4.5L19 7\"></path></svg>"
+  },
+  {
+   "text": "يعمل في متصفحك",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12.5 4.5 4.5L19 7\"></path></svg>"
+  },
+  {
+   "text": "يعمل على الجوال",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12.5 4.5 4.5L19 7\"></path></svg>"
+  }
+ ],
+ "ctas": [
+  {
+   "href": "/ar/tools/economic-calendar",
+   "label": "افتح التقويم الاقتصادي",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 6l6 6-6 6\"></path></svg>"
+  },
+  {
+   "href": "#cong-cu",
+   "label": "شاهد كل الأدوات",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 5v14\"></path><path d=\"m6 13 6 6 6-6\"></path></svg>"
+  }
+ ],
+ "secs": [
+  {
+   "id": "cong-cu",
+   "h2": "اختر الأداة حسب حاجتك",
+   "p": "كل أداة تتولى مهمة واحدة في روتين تداولك."
+  },
+  {
+   "id": "",
+   "h2": "روتين من 5 خطوات قبل كل صفقة",
+   "p": "استخدم الأدوات بالترتيب لتقلّل الدخول الاندفاعي."
+  },
+  {
+   "id": "",
+   "h2": "أدلة ذات صلة",
+   "p": ""
+  },
+  {
+   "id": "cau-hoi-thuong-gap",
+   "h2": "الأسئلة الشائعة",
+   "p": "لم تجد إجابتك؟ راسل فريق دعم BackComTrader عبر Telegram أو WhatsApp."
+  }
+ ],
+ "groups": [
+  {
+   "h3": "تابع السوق",
+   "p": "اعرف الأخبار الكبرى وأكثر الساعات سيولةً مسبقًا.",
+   "cards": [
+    {
+     "href": "/ar/tools/economic-calendar",
+     "img": "/tools/forex-economic-calendar-news-events-768x432.jpg",
+     "alt": "التقويم الاقتصادي مع أحداث الأخبار المؤثرة في السوق",
+     "icon": "",
+     "title": "التقويم الاقتصادي",
+     "text": "أحداث اليوم والـ 30 يومًا القادمة: NFP وCPI وFOMC. صفِّ حسب الأهمية والعملة.",
+     "open": "افتح الأداة"
+    },
+    {
+     "href": "/ar/tools/forex-market-hours",
+     "img": "/tools/forex-market-hours-sessions-clock-768x432.jpg",
+     "alt": "ساعة سوق الفوركس مع جلسات سيدني وطوكيو ولندن ونيويورك",
+     "icon": "",
+     "title": "ساعات سوق الفوركس",
+     "text": "مواعيد افتتاح وإغلاق جلسات سيدني وطوكيو ولندن ونيويورك بمنطقتك الزمنية، مع عدّ تنازلي وفترات التداخل.",
+     "open": "افتح الأداة"
+    },
+    {
+     "href": "/ar/tools/fear-greed-index",
+     "img": "/tools/crypto-fear-greed-index-gauge-768x432.jpg",
+     "alt": "مقياس مؤشر الخوف والطمع للعملات المشفرة",
+     "icon": "",
+     "title": "مؤشر الخوف والطمع",
+     "text": "معنويات سوق العملات المشفرة اليوم، تُحدَّث يوميًا، مع سجل 30 يومًا وطريقة قراءتها.",
+     "open": "افتح الأداة"
+    }
+   ]
+  },
+  {
+   "h3": "إدارة المخاطر والتحليل",
+   "p": "ادخل بالحجم الصحيح واقرأ إشارات السعر.",
+   "cards": [
+    {
+     "href": "/ar/tools/position-size-calculator",
+     "img": "/tools/forex-position-size-calculator-lot-risk-768x432.jpg",
+     "alt": "حاسبة حجم الصفقة في الفوركس: حجم اللوت من نسبة المخاطرة ووقف الخسارة",
+     "icon": "",
+     "title": "حاسبة حجم الصفقة",
+     "text": "أدخل الرصيد ونسبة المخاطرة ووقف الخسارة لتحصل على حجم اللوت المناسب لـ EURUSD وUSDJPY والذهب وفق قاعدة 1%.",
+     "open": "افتح الأداة"
+    },
+    {
+     "href": "/ar/tools/candlestick-patterns",
+     "img": "/tools/forex-candlestick-patterns-flashcards-768x432.jpg",
+     "alt": "بطاقات أنماط الشموع: دوجي والمطرقة والابتلاع والنجمة الهاوية",
+     "icon": "",
+     "title": "أنماط الشموع اليابانية",
+     "text": "44 نمطًا من أنماط الشموع و9 أنماط بيانية على شكل بطاقات تعليمية: المعنى والأمثلة ووقف الخسارة وجني الأرباح.",
+     "open": "افتح الأداة"
+    }
+   ]
+  },
+  {
+   "h3": "خفّض تكاليف تداولك",
+   "p": "استرد جزءًا من تكلفة كل صفقة عبر الريبيت.",
+   "cards": [
+    {
+     "href": "/ar/so-sanh-hoan-phi-cac-san",
+     "img": "/tools/compare-forex-broker-rebates-768x432.jpg",
+     "alt": "قارن ريبيت وسطاء الفوركس جنبًا إلى جنب واعثر على أفضل نسبة",
+     "icon": "",
+     "title": "قارن ريبيت الوسطاء",
+     "text": "أقصى ريبيت لدى Exness وXM وHFM وVantage وECMarkets وغيرها، مرتبًا ومحدَّثًا تلقائيًا.",
+     "open": "افتح الأداة"
+    },
+    {
+     "href": "/ar/tools/account-checker",
+     "img": "",
+     "alt": "",
+     "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>",
+     "title": "فاحص الحساب",
+     "text": "هل حسابك تحت BackComTrader؟",
+     "open": "افتح الأداة"
+    },
+    {
+     "app": true,
+     "href": "/app/register",
+     "eyebrow": "تطبيق BackComTrader",
+     "title": "تحقق من ريبيتك في تطبيق BackComTrader",
+     "text": "اعرف هل حسابك مرتبط بـ BackComTrader وتتبّع الريبيت حسب الوسيط وحسب اليوم.",
+     "cta": "افتح تطبيق BackComTrader"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "n": "01",
+   "h3": "راجع الأخبار",
+   "p": "تجنّب الدخول قبل صدور NFP أو CPI أو FOMC مباشرةً.",
+   "href": "/ar/tools/economic-calendar",
+   "link": "التقويم الاقتصادي"
+  },
+  {
+   "n": "02",
+   "h3": "اختر الجلسة",
+   "p": "تداول حين يكون السوق سائلًا، خصوصًا أثناء تداخل الجلسات.",
+   "href": "/ar/tools/forex-market-hours",
+   "link": "ساعات سوق الفوركس"
+  },
+  {
+   "n": "03",
+   "h3": "حدّد حجم الصفقة",
+   "p": "أبقِ أقصى خسارة للصفقة الواحدة عند نحو 1% من رصيدك.",
+   "href": "/ar/tools/position-size-calculator",
+   "link": "حاسبة حجم الصفقة"
+  },
+  {
+   "n": "04",
+   "h3": "أكّد الإشارة",
+   "p": "افحص أنماط الشموع عند مستويات السعر الرئيسية قبل الدخول.",
+   "href": "/ar/tools/candlestick-patterns",
+   "link": "أنماط الشموع اليابانية"
+  },
+  {
+   "n": "05",
+   "h3": "خفّض التكلفة",
+   "p": "تداول عبر وسيط يوفّر الريبيت لتسترد جزءًا من تكلفة كل صفقة.",
+   "href": "/ar/so-sanh-hoan-phi-cac-san",
+   "link": "قارن ريبيت الوسطاء"
+  }
+ ],
+ "guides": [
+  {
+   "href": "/ar/forex-money-management-1-percent-rule-lot-size",
+   "cat": "المخاطر وعلم نفس التداول",
+   "color": "rgb(134, 239, 172)",
+   "title": "إدارة رأس المال في الفوركس: صيغة قاعدة 1% وكيفية حساب حجم اللوت",
+   "with": "يُستخدم مع حاسبة حجم الصفقة"
+  },
+  {
+   "href": "/ar/what-is-fomc-meeting-schedule-2026",
+   "cat": "التحليل الأساسي",
+   "color": "rgb(255, 107, 96)",
+   "title": "ما هو FOMC؟ جدول اجتماعات 2026 وكيف تتداول عليه",
+   "with": "يُستخدم مع التقويم الاقتصادي"
+  },
+  {
+   "href": "/ar/what-is-nonfarm-payrolls-how-to-read-nfp",
+   "cat": "التحليل الأساسي",
+   "color": "rgb(255, 107, 96)",
+   "title": "ما هي الوظائف غير الزراعية؟ كيف تقرأ تقرير NFP الأمريكي",
+   "with": "يُستخدم مع التقويم الاقتصادي"
+  }
+ ],
+ "faq": {
+  "h2": "الأسئلة الشائعة",
+  "p": "لم تجد إجابتك؟ راسل فريق دعم BackComTrader عبر Telegram أو WhatsApp.",
+  "items": [
+   {
+    "q": "هل أدوات BackComTrader مجانية؟",
+    "a": "نعم. جميع الأدوات السبع مجانية وتعمل في متصفحك دون الحاجة إلى حساب."
+   },
+   {
+    "q": "ما المنطقة الزمنية التي يستخدمها التقويم الاقتصادي؟",
+    "a": "يعرض التقويم الأوقات بحسب المنطقة الزمنية لمتصفحك ويذكر المنطقة المستخدمة. ويبيّن كل حدث مستوى تأثيره وقراءته المتوقعة وقراءته السابقة."
+   },
+   {
+    "q": "ما هي قاعدة 1% في تحديد حجم الصفقة؟",
+    "a": "أن تخاطر بما لا يزيد على 1% من رصيدك في كل صفقة. تقسم الحاسبة هذا المبلغ على مسافة وقف الخسارة وقيمة النقطة لتحصل على حجم اللوت."
+   },
+   {
+    "q": "هل تتكيّف ساعات السوق مع التوقيت الصيفي؟",
+    "a": "نعم. تتبع أوقات الجلسات جداول التوقيت الصيفي في أستراليا والمملكة المتحدة والولايات المتحدة تلقائيًا."
+   },
+   {
+    "q": "أين أتحقق من الريبيت الخاص بي؟",
+    "a": "في تطبيق BackComTrader: تحقق من ارتباط حسابك بـ BackComTrader واطّلع على الريبيت حسب الوسيط وحسب اليوم."
+   }
+  ]
+ },
+ "marketNow": {
+  "title": "السوق الآن",
+  "top": "أعلى ريبيت$38/lotECMarkets · XAUUSD"
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "copy": {
+  "locale": "id",
+  "legend": "Anda Adalah",
+  "types": [
+   {"key": "kol", "label": "KOL / Kreator"},
+   {"key": "community", "label": "Pemilik Komunitas"},
+   {"key": "ib", "label": "IB / Sub-IB"},
+   {"key": "edu", "label": "Edukator"},
+   {"key": "other", "label": "Lainnya"}
+  ],
+  "name": "Nama Lengkap",
+  "namePh": "Alex Morgan",
+  "email": "Email",
+  "emailPh": "you@email.com",
+  "phone": "Nomor Telepon",
+  "phonePh": "+1 555 123 4567",
+  "telegram": "Telegram (Jika Ada)",
+  "telegramPh": "@username",
+  "submit": "Kirim Pendaftaran",
+  "sending": "Mengirim…",
+  "note": [
+   "Lihat cara kami mengelola data Anda di ",
+   {"href": "/id/privacy-policy", "text": "Kebijakan Privasi"},
+   "."
+  ],
+  "okTitle": "Pendaftaran Diterima",
+  "okText": "Tim partner BackComTrader akan menghubungi Anda melalui Telegram atau email.",
+  "okMore": [
+   "Ingin balasan lebih cepat? Kirim pesan ke ",
+   {"href": "/id/go/telegram", "text": "@backcomtrader_vn di Telegram"},
+   "."
+  ],
+  "errInvalid": "Mohon periksa kembali nama, email, dan nomor telepon Anda.",
+  "errTooMany": "Anda baru saja mengirim beberapa permintaan. Coba lagi dalam beberapa menit atau kirim pesan ke @backcomtrader_vn di Telegram.",
+  "errFailed": "Kami tidak dapat mengirimnya. Silakan coba lagi atau kirim pesan ke @backcomtrader_vn di Telegram.",
+  "exchangePrefix": "Partner"
+ }
+}

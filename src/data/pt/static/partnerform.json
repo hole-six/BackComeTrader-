@@ -1,0 +1,60 @@
+{
+ "copy": {
+  "locale": "pt",
+  "legend": "Você é",
+  "types": [
+   {
+    "key": "kol",
+    "label": "KOL / Criador de conteúdo"
+   },
+   {
+    "key": "community",
+    "label": "Dono de comunidade"
+   },
+   {
+    "key": "ib",
+    "label": "IB / Sub-IB"
+   },
+   {
+    "key": "edu",
+    "label": "Educador"
+   },
+   {
+    "key": "other",
+    "label": "Outro"
+   }
+  ],
+  "name": "Nome completo",
+  "namePh": "Alex Morgan",
+  "email": "E-mail",
+  "emailPh": "you@email.com",
+  "phone": "Telefone",
+  "phonePh": "+1 555 123 4567",
+  "telegram": "Telegram (se tiver)",
+  "telegramPh": "@username",
+  "submit": "Enviar candidatura",
+  "sending": "Enviando…",
+  "note": [
+   "Veja como tratamos seus dados na nossa ",
+   {
+    "href": "/pt/privacy-policy",
+    "text": "Política de Privacidade"
+   },
+   "."
+  ],
+  "okTitle": "Candidatura recebida",
+  "okText": "A equipe de parcerias da BackComTrader entrará em contato com você pelo Telegram ou por e-mail.",
+  "okMore": [
+   "Quer uma resposta mais rápida? Envie uma mensagem para ",
+   {
+    "href": "/pt/go/telegram",
+    "text": "@backcomtrader_vn no Telegram"
+   },
+   "."
+  ],
+  "errInvalid": "Confira seu nome, e-mail e telefone.",
+  "errTooMany": "Você enviou várias solicitações agora há pouco. Tente novamente em alguns minutos ou envie uma mensagem para @backcomtrader_vn no Telegram.",
+  "errFailed": "Não conseguimos enviar. Tente novamente ou envie uma mensagem para @backcomtrader_vn no Telegram.",
+  "exchangePrefix": "Parceira"
+ }
+}

@@ -10,6 +10,7 @@
   var main = doc.querySelector('main.t2-page');
   if (!main) return;
   var LANG = main.dataset.lang || 'en';
+  var BC = window.BC; // core.js: BC.t(key, vi, en, vars); other languages get their text from /assets/i18n/<code>.json (src/data/<code>/ui-brokers-js.json)
   var islands = {};
   try { islands = JSON.parse((doc.getElementById('t2-islands') || {}).textContent || '{}'); } catch (e) {}
   var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -163,9 +164,13 @@
     }
     // review form -> POST /api/reviews (same endpoint as backcom.io; captcha only exists on the origin)
     var MSG = {
-      vi: { ok: 'Đã nhận đánh giá, đang chờ duyệt.', fail: 'Chưa gửi được đánh giá. Vui lòng thử lại.', fast: 'Bạn gửi hơi nhanh — vui lòng đợi vài giây rồi gửi lại.', limit: 'Bạn đã gửi quá nhiều đánh giá. Vui lòng thử lại sau.', invalid: 'Đánh giá chưa hợp lệ: tên 1–40 ký tự, nội dung 10–4000 ký tự, tối đa 1 đường dẫn.', chat: 'Bạn có thể gửi đánh giá cho đội hỗ trợ qua' },
-      en: { ok: 'Review received — pending moderation.', fail: 'Could not submit your review. Please try again.', fast: 'That was a bit fast — please wait a few seconds and try again.', limit: 'Too many reviews submitted. Please try again later.', invalid: 'Review not valid: name 1–40 characters, review 10–4000 characters, at most 1 link.', chat: 'You can send your review to our support team via' }
-    }[LANG === 'vi' ? 'vi' : 'en'];
+      get ok() { return BC.t('brokers.msg.ok', 'Đã nhận đánh giá, đang chờ duyệt.', 'Review received — pending moderation.'); },
+      get fail() { return BC.t('brokers.msg.fail', 'Chưa gửi được đánh giá. Vui lòng thử lại.', 'Could not submit your review. Please try again.'); },
+      get fast() { return BC.t('brokers.msg.fast', 'Bạn gửi hơi nhanh — vui lòng đợi vài giây rồi gửi lại.', 'That was a bit fast — please wait a few seconds and try again.'); },
+      get limit() { return BC.t('brokers.msg.limit', 'Bạn đã gửi quá nhiều đánh giá. Vui lòng thử lại sau.', 'Too many reviews submitted. Please try again later.'); },
+      get invalid() { return BC.t('brokers.msg.invalid', 'Đánh giá chưa hợp lệ: tên 1–40 ký tự, nội dung 10–4000 ký tự, tối đa 1 đường dẫn.', 'Review not valid: name 1–40 characters, review 10–4000 characters, at most 1 link.'); },
+      get chat() { return BC.t('brokers.msg.chat', 'Bạn có thể gửi đánh giá cho đội hỗ trợ qua', 'You can send your review to our support team via'); }
+    };
     var started = Date.now();
     $$('.bk2-rvform').forEach(function (f) {
       f.addEventListener('submit', function (ev) {
@@ -391,7 +396,10 @@
     var props = (islands.BlogRating || [])[0];
     var group = $('.peek-rating');
     if (!props || !group) return;
-    var L = { vi: { labels: ['Tệ', 'Chưa tốt', 'Ổn', 'Hay', 'Rất hay'], votes: 'lượt bình chọn của độc giả', none: 'Chưa có bình chọn của độc giả' }, en: { labels: ['Poor', 'Fair', 'Good', 'Great', 'Excellent'], votes: 'reader votes', none: 'No reader votes yet' } }[props.locale === 'vi' ? 'vi' : 'en'];
+    var L = {
+      labels: [BC.t('brokers.rate.l1', 'Tệ', 'Poor'), BC.t('brokers.rate.l2', 'Chưa tốt', 'Fair'), BC.t('brokers.rate.l3', 'Ổn', 'Good'), BC.t('brokers.rate.l4', 'Hay', 'Great'), BC.t('brokers.rate.l5', 'Rất hay', 'Excellent')],
+      votes: BC.t('brokers.rate.votes', 'lượt bình chọn của độc giả', 'reader votes'), none: BC.t('brokers.rate.none', 'Chưa có bình chọn của độc giả', 'No reader votes yet')
+    };
     if (props.tx && props.tx.labels) L = Object.assign({}, L, props.tx);
     var key = 'bc_rate_' + props.id, mine = 0, live = props.initial || null;
     try { mine = Number(localStorage.getItem(key)) || 0; } catch (e) {}
@@ -732,10 +740,13 @@
     var rows = P.rows.map(function (r, i) { return Object.assign({}, r, { tr: trs[i] }); });
     var DEF = { key: 'max', dir: 'desc' }, FIRST = { name: 'asc', type: 'asc', lic: 'desc', max: 'desc', freq: 'asc' };
     var HOW = {
-      vi: { az: { asc: 'từ A đến Z', desc: 'từ Z đến A' }, num: { asc: 'từ thấp đến cao', desc: 'từ cao đến thấp' }, freq: { asc: 'trả thường xuyên nhất trước', desc: 'trả thưa nhất trước' }, caption: function (n, by, how) { return 'Hoàn phí tối đa mỗi lot của ' + n + ' sàn forex, đang sắp theo ' + by + ', ' + how + '.'; }, announce: function (by, how) { return 'Đã sắp theo ' + by + ', ' + how + '.'; } },
-      en: { az: { asc: 'A to Z', desc: 'Z to A' }, num: { asc: 'low to high', desc: 'high to low' }, freq: { asc: 'most frequent first', desc: 'least frequent first' }, caption: function (n, by, how) { return 'Maximum per-lot rebate across ' + n + ' forex brokers, sorted by ' + by + ', ' + how + '.'; }, announce: function (by, how) { return 'Sorted by ' + by + ', ' + how + '.'; } }
-    }[P.lang === 'vi' ? 'vi' : 'en'];
-    var how = function (k, d) { return (k === 'name' || k === 'type' ? HOW.az : k === 'freq' ? HOW.freq : HOW.num)[d]; };
+      az: function (d) { return d === 'asc' ? BC.t('brokers.sort.azAsc', 'từ A đến Z', 'A to Z') : BC.t('brokers.sort.azDesc', 'từ Z đến A', 'Z to A'); },
+      num: function (d) { return d === 'asc' ? BC.t('brokers.sort.numAsc', 'từ thấp đến cao', 'low to high') : BC.t('brokers.sort.numDesc', 'từ cao đến thấp', 'high to low'); },
+      freq: function (d) { return d === 'asc' ? BC.t('brokers.sort.freqAsc', 'trả thường xuyên nhất trước', 'most frequent first') : BC.t('brokers.sort.freqDesc', 'trả thưa nhất trước', 'least frequent first'); },
+      caption: function (n, by, how) { return BC.t('brokers.sort.caption', 'Hoàn phí tối đa mỗi lot của {n} sàn forex, đang sắp theo {by}, {how}.', 'Maximum per-lot rebate across {n} forex brokers, sorted by {by}, {how}.', { n: n, by: by, how: how }); },
+      announce: function (by, how) { return BC.t('brokers.sort.announce', 'Đã sắp theo {by}, {how}.', 'Sorted by {by}, {how}.', { by: by, how: how }); }
+    };
+    var how = function (k, d) { return (k === 'name' || k === 'type' ? HOW.az : k === 'freq' ? HOW.freq : HOW.num)(d); };
     var freqRank = function (e) {
       var t = e.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
       if (t.trim() === '') return Infinity;
@@ -889,7 +900,8 @@
   }
 
   function run(f) { try { f(); } catch (e) { if (window.console) console.error('[brokers]', f.name, e); } }
-  [trackClicks, brokerPage, rebateCalc, ratings, countUps, fxHub, fxCalc, cxHub, cxCalc, pickCompare, sortTable, tocSpy, scrollFades].forEach(run);
+  function ratingsReady() { BC.i18n.ready(ratings); } // the vote line reads its text at once: wait for the language dictionary (immediate for vi / en)
+  [trackClicks, brokerPage, rebateCalc, ratingsReady, countUps, fxHub, fxCalc, cxHub, cxCalc, pickCompare, sortTable, tocSpy, scrollFades].forEach(run);
 })();
 /* Utility sets composed at runtime (scanned by devtools/T2-css.cjs together with every X('...') literal):
 T2_EXTRA_CLASSES = ['bk2-sym-pic block rounded-full bg-cover bg-center absolute top-0 left-0 size-[15px]', 'bk2-sym-pic block rounded-full bg-cover bg-center bk2-sym-q absolute right-0 bottom-0 size-[15px]', 'bk2-sym-pic block rounded-full bg-cover bg-center size-[22px]', 'size-2.5 shrink-0 rounded-[3px] bg-accent', 'size-2.5 shrink-0 rounded-[3px] bg-ink-4', 'line-clamp-2 text-caption leading-snug text-ink-3', 'line-clamp-2 text-caption leading-snug text-ink-4', 'flex-none', 'flex-none opacity-40', 'text-accent', 'text-down']

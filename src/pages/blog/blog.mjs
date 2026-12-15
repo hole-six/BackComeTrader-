@@ -11,6 +11,9 @@ import { renderIndex, renderCategory, renderAuthor, clientIndex, clientCats, aut
 import { buildEditorial, renderEditorial } from './_editorial.mjs';
 import { S, dec } from './_shared.mjs';
 import { applySeo, article, faqPage, itemList, profilePage } from '../../lib/seo.mjs';
+import { tr as trLang } from '../../lib/i18n.mjs';
+import { uiTree, tpl } from '../../lib/ui-tree.mjs';
+import { htmlLang } from '../../lib/lang-pages.mjs';
 
 const CSS = ['/assets/css/pages/blog.css'];
 const JS = ['/assets/js/pages/blog.js'];
@@ -36,7 +39,7 @@ function searchIndex(blog) {
 // static stand-in for a server redirect (/blog/page/N -> ?pg=N, /page/1 -> archive root): noindex + refresh + replace().
 // Its canonical is its own URL (a canonical pointing at the target would shadow the real page in canonical-keyed tools).
 function redirectStub(lang, from, to) {
-  return `<!doctype html><html lang="${lang === 'vi' ? 'vi-VN' : 'en'}"><head><meta charset="utf-8"><title>${lang === 'vi' ? 'Đang chuyển hướng…' : 'Redirecting…'}</title>
+  return `<!doctype html><html lang="${htmlLang(lang)}"><head><meta charset="utf-8"><title>${uiTree(lang, 'blog.i').redirecting}</title>
 <meta name="description" content=""><meta name="robots" content="noindex, follow"><link rel="canonical" href="https://backcomtrader.vn${from}">
 <meta http-equiv="refresh" content="0; url=${to}"><script>location.replace(${JSON.stringify(to)} + location.hash)</script></head>
 <body><p><a href="${to}">${to}</a></p></body></html>`;
@@ -64,7 +67,7 @@ export default async function blogPages(ctx) {
     // ---- articles
     for (const p of blog.posts.values()) {
       const links = editorial.linksFor(p);
-      const guides = `/${lang}/${p.slug}` === BACKCOM_EXPLAINER[lang]
+      const guides = `/${lang}/${p.slug}` === trLang(BACKCOM_EXPLAINER, lang)
         ? [...links, ...rebateReadingLinks(lang).slice(1)
           .filter(([url]) => !links.some((link) => link.url === url)).map(([url, title]) => ({ url, title }))]
         : links;
@@ -108,7 +111,7 @@ export default async function blogPages(ctx) {
         const r = renderCategory(blog, cat, i, { extraTopics, guideTiles });
         const alts = { [lang]: r.url };
         if (oslug && i === 1) alts[otherLang] = `/${otherLang}/blog/${oslug}`;
-        const title = (m.title || `${dec(cat.label)} | BackComTrader`) + (i > 1 ? (lang === 'vi' ? ` - Trang ${i}` : ` - Page ${i}`) : '');
+        const title = (m.title || `${dec(cat.label)} | BackComTrader`) + (i > 1 ? tpl(uiTree(lang, 'blog.i').pageSuffix, { n: i }) : '');
         const schema = listNodes(r.url, r.posts, cat.h1 || cat.label);
         if (guideTiles) schema.push(itemList(editorial.topics.map(({ url, title }) => ({ url, name: title })), { url: r.url, id: 'guides' }));
         out.push({ url: r.url, html: page(lang, { url: r.url, title, description: m.description || '', body: r.body, alternates: alts, bodyClass: 'page-blog page-blog-cat' }, { pageType: 'CollectionPage', breadcrumbs: [{ name: blogName, url: `/${lang}/blog` }, { name: dec(cat.h1 || cat.label), url: r.url }], schema }) });
@@ -123,7 +126,7 @@ export default async function blogPages(ctx) {
       const m = meta[`/author/${a.slug}`] || {};
       for (let i = 1; i <= pages; i++) {
         const r = renderAuthor(blog, a, i);
-        const title = (m.title || `${dec(a.name)} | BackComTrader`) + (i > 1 ? (lang === 'vi' ? ` - Trang ${i}` : ` - Page ${i}`) : '');
+        const title = (m.title || `${dec(a.name)} | BackComTrader`) + (i > 1 ? tpl(uiTree(lang, 'blog.i').pageSuffix, { n: i }) : '');
         const authorEntry = { slug: a.slug, name: dec(a.name), image: a.avatarLocal || a.avatar, jobTitle: a.jobTitle || undefined, bio: a.bio, sameAs: a.sameAs };
         out.push({ url: r.url, html: page(lang, { url: r.url, title, description: m.description || a.bio || '', body: r.body, alternates: { [lang]: r.url, ...(i === 1 ? { [otherLang]: `/${otherLang}/author/${a.slug}` } : {}) }, bodyClass: 'page-blog page-blog-author' }, { type: 'profile', breadcrumbs: [{ name: blogName, url: `/${lang}/blog` }, { name: dec(a.name), url: r.url }], schema: [profilePage({ url: r.url, lang, name: title, description: m.description || a.bio || '', author: authorEntry }), ...listNodes(r.url, r.posts, a.allTitle || a.name)] }) });
       }
@@ -131,7 +134,7 @@ export default async function blogPages(ctx) {
     }
 
     // ---- client data
-    out.push({ url: `/${lang}/blog/posts.json`, html: JSON.stringify({ cats: clientCats(blog), posts: clientIndex(blog), s: { minRead: S[lang].minRead } }) });
+    out.push({ url: `/${lang}/blog/posts.json`, html: JSON.stringify({ cats: clientCats(blog), posts: clientIndex(blog), s: { minRead: trLang(S, lang).minRead } }) });
     out.push({ url: `/${lang}/blog/search.json`, html: JSON.stringify(searchIndex(blog)) });
   }
   return out;

@@ -1,4 +1,4 @@
-// BackComTrader admin panel (/admin VI, /en/admin EN). OWNER: admin-ui.
+// BackComTrader admin panel (/admin VI, /en/admin EN, /<code>/admin for every language with src/data/<code>/admin-ui.json). OWNER: admin-ui.
 // One static HTML shell per route and language (assets/js/admin/routes.js: 85 routes incl. BackComTrader additions).
 // The shell = the original admin layout (REA docs/research/rea/admin/screens.md §0): fixed w-72 sidebar with the 7
 // collapsible groups, sticky h-16 top bar (burger, search, notifications, user pill with the gold VIP chip), main
@@ -11,9 +11,10 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { logoSvg } from '../../layout/logo.mjs';
 import { assetHref } from '../../layout/layout.mjs';
+import { LANG_LIST, LANGS as REGISTRY, adminLangCodes, readCatalog, isRtl } from '../../config/app-langs.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
-const { navFor, ROUTES, navLabel, isSitePath } = await import(pathToFileURL(join(ROOT, 'assets/js/admin/routes.js')).href);
+const { navFor, ROUTES, navLabel: navLabelRaw, isSitePath } = await import(pathToFileURL(join(ROOT, 'assets/js/admin/routes.js')).href);
 // Supported brokers (docs/DECISIONS.md): the ONE switch. The sidebar drops crypto-only links while no crypto venue is
 // offered, and the page sets window.BC_SUPPORTED for assets/js/admin/venues.js.
 const { kindSupported, supportedScript } = await import(pathToFileURL(join(ROOT, 'src/config/brokers.mjs')).href);
@@ -22,9 +23,17 @@ const { icon } = await import(pathToFileURL(join(ROOT, 'assets/js/admin/icons.js
 
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const V = '20261206-editorial';
-const href = (lang, p) => (lang === 'en' ? '/en' : '') + p;
+const ADMIN_LANGS = adminLangCodes();
+// admin URL: VI /admin, every other language /<code>/admin
+const href = (lang, p) => (lang === 'vi' ? '' : '/' + lang) + p;
+// app URL: EN /app, VI /vi/app, other /<code>/app (an app language not built yet is a redirect stub to the English app)
+const appHref = (lang, p) => (lang === 'en' ? '/app' : `/${lang}/app`) + p;
+// text of a new language: its catalogue maps the ENGLISH source text to the translation (assets/js/admin/core.js tr() on the client)
+const CATS = new Map();
+const tr = (lang, en) => { if (lang === 'vi' || lang === 'en') return en; if (!CATS.has(lang)) CATS.set(lang, readCatalog(lang, 'admin-ui')); const v = CATS.get(lang)[en]; return typeof v === 'string' && v ? v : en; };
+const navLabel = (s, lang) => navLabelRaw(s, lang, (en) => tr(lang, en));
 const placeholder = (p) => p.replace(/:(\w+)/g, '_');
-const L = (lang, vi, en) => (lang === 'en' ? en : vi);
+const L = (lang, vi, en) => (lang === 'vi' ? vi : lang === 'en' ? en : tr(lang, en));
 const navActive = (path, h) => (h === '/admin' ? path === '/admin' : path === h || path.startsWith(h + '/'));
 
 function longest(path, items) {
@@ -51,22 +60,21 @@ function sidebar(lang, path) {
   return `<aside class="ad-side" id="ad-side" aria-label="${L(lang, 'Điều hướng admin', 'Admin navigation')}">
 <div class="ad-side-top"><a class="ad-logo" href="${href(lang, isSitePath(path) ? '/admin' : '/admin')}" data-nav data-logo>${logoSvg('BackComTrader')}<span class="ad-sr">BackComTrader</span></a><span class="ad-logo-tag">Admin</span><button type="button" class="ad-side-x" data-drawer-close><span class="ad-sr">Close sidebar</span>${icon('x')}</button></div>
 <nav class="ad-nav" aria-label="Admin">${groups}</nav>
-<div class="ad-side-foot"><span class="ad-side-out"><a href="${lang === 'en' ? '/app/dashboard' : '/vi/app/dashboard'}">${icon('userCircle', 's3')} BackComTrader App</a><a href="${lang === 'en' ? '/en' : '/vi'}">${icon('home', 's3')} ${L(lang, 'Trang chủ', 'Home')}</a></span><span>v1 · ${V.slice(0, 8)}</span></div>
+<div class="ad-side-foot"><span class="ad-side-out"><a href="${appHref(lang, '/dashboard')}">${icon('userCircle', 's3')} BackComTrader App</a><a href="/${lang}">${icon('home', 's3')} ${L(lang, 'Trang chủ', 'Home')}</a></span><span>v1 · ${V.slice(0, 8)}</span></div>
 </aside>`;
 }
 
 function topbar(lang, route) {
   const group = NAV.find((g) => g.items.some((it) => (it.children ? it.children.some((c) => navActive(route.path.replace(/:.*$/, ''), c.href)) : navActive(route.path.replace(/\/:.*$/, ''), it.href))));
-  const altLang = lang === 'en' ? 'vi' : 'en';
   return `<header class="ad-top">
 <button type="button" class="ad-burger" data-drawer-open aria-controls="ad-side"><span class="ad-sr">Open sidebar</span>${icon('menu', 's6')}</button>
 <div class="ad-crumb"><span data-crumb-g>${group ? esc(navLabel(group.title, lang)) : ''}</span>${icon('chevronRight')}<b data-crumb>${esc(navLabel(route.title, lang))}</b></div>
 <button type="button" class="ad-search" data-cmd aria-label="${L(lang, 'Tìm kiếm', 'Search')}">${icon('search')}<span>${L(lang, 'Tìm trang, khách, giao dịch…', 'Search pages, customers, transactions…')}</span><kbd class="ad-kbd">Ctrl K</kbd></button>
 <div class="ad-top-r">
 <span class="ad-demo" data-demo hidden title="${L(lang, 'Không có backend trả lời nên trang đang hiện dữ liệu demo giả rõ ràng.', 'No backend answered, so this page shows clearly fake demo data.')}">Demo<span>&nbsp;${L(lang, 'data', 'data')}</span></span>
-<a class="ad-ib ad-hide-sm" href="${lang === 'en' ? '/en' : '/vi'}" title="${L(lang, 'Trang chủ', 'Home')}" data-x-home><span class="ad-sr">${L(lang, 'Trang chủ', 'Home')}</span>${icon('home')}</a>
-<a class="ad-ib ad-hide-sm" href="${lang === 'en' ? '/app/dashboard' : '/vi/app/dashboard'}" title="BackComTrader App" data-x-app><span class="ad-sr">BackComTrader App</span>${icon('userCircle')}</a>
-<a class="ad-ib ad-hide-sm" data-lang href="${altLang === 'en' ? '/en' + placeholder(route.path) : placeholder(route.path)}" hreflang="${altLang}" title="${altLang === 'en' ? 'English' : 'Tiếng Việt'}"><span class="ad-lang">${altLang.toUpperCase()}</span></a>
+<a class="ad-ib ad-hide-sm" href="/${lang}" title="${L(lang, 'Trang chủ', 'Home')}" data-x-home><span class="ad-sr">${L(lang, 'Trang chủ', 'Home')}</span>${icon('home')}</a>
+<a class="ad-ib ad-hide-sm" href="${appHref(lang, '/dashboard')}" title="BackComTrader App" data-x-app><span class="ad-sr">BackComTrader App</span>${icon('userCircle')}</a>
+<label class="ad-ib ad-hide-sm ad-langsel" title="${L(lang, 'Ngôn ngữ', 'Language')}">${icon('translate')}<select class="ad-lang-sel" data-lang-sel aria-label="${L(lang, 'Ngôn ngữ', 'Language')}">${LANG_LIST.map((l) => `<option value="${l.code}"${l.code === lang ? ' selected' : ''}>${esc(l.name)}${ADMIN_LANGS.includes(l.code) ? '' : ' · EN'}</option>`).join('')}</select></label>
 <button type="button" class="ad-ib" data-theme-toggle aria-label="${L(lang, 'Đổi giao diện sáng / tối', 'Toggle light / dark')}"><span data-th-dark>${icon('sun')}</span><span data-th-light hidden>${icon('moon')}</span></button>
 <button type="button" class="ad-ib" data-notif aria-expanded="false" aria-haspopup="true"><span class="ad-sr">Notifications</span>${icon('bell')}<span class="ad-dot" data-notif-dot hidden></span></button>
 <span class="ad-vdiv" aria-hidden="true"></span>
@@ -105,10 +113,11 @@ const keysHtml = existsSync(KEYS_MD) ? md(neutral(readFileSync(KEYS_MD, 'utf8'))
 function page(lang, route) {
   const url = href(lang, placeholder(route.path));
   const title = navLabel(route.title, lang);
-  const bootJson = JSON.stringify({ lang, route: route.path, title, v: V }).replace(/</g, '\\u003c');
-  const alt = (l) => (l === 'en' ? '/en' : '') + placeholder(route.path);
+  const langs = LANG_LIST.map((l) => ({ c: l.code, n: l.name, b: ADMIN_LANGS.includes(l.code) ? 1 : 0 }));
+  const bootJson = JSON.stringify({ lang, dir: isRtl(lang) ? 'rtl' : 'ltr', route: route.path, title, v: V, langs }).replace(/</g, '\\u003c');
+  const alt = (l) => (l === 'vi' ? '' : '/' + l) + placeholder(route.path);
   return { url, html: `<!doctype html>
-<html lang="${lang}" data-theme="dark" data-skin="gold">
+<html lang="${lang === 'vi' ? 'vi' : REGISTRY[lang].html}"${isRtl(lang) ? ' dir="rtl"' : ''} data-theme="dark" data-skin="gold">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -118,11 +127,11 @@ function page(lang, route) {
 <title>${esc(title)} - BackComTrader Admin</title>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/img/brand/favicon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="vi" href="${alt('vi')}"><link rel="alternate" hreflang="en" href="${alt('en')}">
+${ADMIN_LANGS.map((l) => `<link rel="alternate" hreflang="${l === 'vi' ? 'vi' : REGISTRY[l].html}" href="${alt(l)}">`).join('')}
 <link rel="preload" href="/assets/fonts/be-vietnam-pro-400-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${assetHref('/assets/css/fonts.css')}">
 <link rel="stylesheet" href="${assetHref('/assets/css/tokens.css')}">
-<link rel="stylesheet" href="${assetHref('/assets/css/admin/admin.css')}">
+<link rel="stylesheet" href="${assetHref('/assets/css/admin/admin.css')}">${isRtl(lang) ? `<link rel="stylesheet" href="${assetHref('/assets/css/rtl/admin/admin.css')}"><link rel="stylesheet" href="${assetHref('/assets/css/admin/rtl-admin.css')}">` : ''}
 <link rel="modulepreload" href="/assets/js/admin/app.js?v=${V}">
 ${HEAD_BOOT}
 ${supportedScript()}
@@ -150,6 +159,8 @@ ${route.screen === 'keysDoc' && keysHtml ? `<template id="ad-keys-doc">${keysHtm
 
 export default async function adminPages() {
   const out = [];
-  for (const lang of ['vi', 'en']) for (const r of ROUTES) out.push(page(lang, r));
+  for (const lang of ADMIN_LANGS) for (const r of ROUTES) out.push(page(lang, r));
+  // catalogues of the new admin languages, fetched by assets/js/admin/core.js (flat { "English text": "translation" })
+  for (const code of ADMIN_LANGS) if (!REGISTRY[code].full) out.push({ url: `/assets/i18n/${code}/admin-ui.json`, html: JSON.stringify(readCatalog(code, 'admin-ui')) });
   return out;
 }

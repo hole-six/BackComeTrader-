@@ -1,0 +1,2 @@
+:where(html[dir=rtl]) .rw-ci-btn b{margin-left:0;margin-right:.25rem}
+:where(html[dir=rtl]) .rw-art-btn{text-align:right}

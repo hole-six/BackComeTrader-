@@ -9,6 +9,7 @@ import { ok, fail, sendJson, readJson, HttpError } from '../lib/http.mjs';
 import { verifyPassword } from '../lib/crypto.mjs';
 import { requireUser, requireAdmin, body, str, limit, iso, MIN } from '../lib/api.mjs';
 import { text } from '../lib/telegram-bot.mjs';
+import { isLang } from '../lib/langs.mjs';
 
 export function registerTelegramRoutes(route, app) {
   const { bot, telegram, db } = app;
@@ -120,7 +121,7 @@ export function registerTelegramRoutes(route, app) {
     const b = await body(ctx);
     const msg = str(b.text ?? b.body);
     if (!msg || msg.length > 3500) throw new HttpError(422, 'validation_failed', { errors: { text: ['invalid'] } });
-    const locale = b.locale === 'vi' || b.locale === 'en' ? b.locale : null;
+    const locale = isLang(b.locale) ? b.locale : null;
     const targets = bot.broadcastTargets(locale);
     if (b.dry_run) return ok(ctx.res, { recipients: targets.length, dry_run: true });
     limit(app, `tg-broadcast:${me.id}`, 5, 60 * MIN);

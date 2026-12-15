@@ -1,0 +1,2954 @@
+{
+ "hero": {
+  "avatars": [
+   "/brand/avatars/bull-trader.webp",
+   "/brand/avatars/whale-trader.webp",
+   "/brand/avatars/fox-scalper.webp",
+   "/brand/avatars/cat-daytrader.webp"
+  ],
+  "badgeCount": "10K+",
+  "badgeText": "ነጋዴዎች በ BackComTrader ይተማመናሉ",
+  "h1a": "ሪቤት",
+  "h1b": "ለነጋዴዎች",
+  "h1html": "ግንባር ቀደሙ የ<span class=\"bc-grad-text\">ሪቤት</span> መድረክ<span class=\"hm-h1__b\">ለነጋዴዎች</span>",
+  "sub": "የ BackComTrader አጋር ኮዶችን በመጠቀም በ Forex እስከ 100% የ IB ኮሚሽን፣ በክሪፕቶ ደግሞ እስከ 60% የግብይት ክፍያ ይመለስልዎታል — በራስ-ሰር፣ በግልጽነት እና ዕድሜ ልክ።",
+  "ctas": [
+   {
+    "text": "የሚደገፉ ብሮከሮችን ይመልከቱ",
+    "href": "#san"
+   },
+   {
+    "text": "ነፃ ምክክር ያግኙ",
+    "href": "/am/rebate-signup"
+   }
+  ],
+  "stats": [
+   {
+    "label": "የሪቤት አጋር ብሮከሮች",
+    "value": "3"
+   },
+   {
+    "label": "የኢኮሲስተም አገልግሎቶች",
+    "value": "12"
+   },
+   {
+    "label": "የበይነገጽ ቋንቋዎች",
+    "value": "15"
+   }
+  ],
+  "calcTitle": "ምን ያህል ሊመለስልዎት ይችላል?",
+  "sticky": "ብሮከር ይምረጡ እና ሪቤት ያግኙ"
+ },
+ "what": {
+  "h2": "Backcom ምንድን ነው?",
+  "p": [
+   "Backcom (Back Commission) ለ Forex እና ለክሪፕቶ ግብይት የሚሰጥ የሪቤት (ተመላሽ ገንዘብ) ፕሮግራም ነው። ነጋዴዎች ከግብይት ክፍያቸው የተወሰነውን በብሮከሩ አስተዋዋቂ ብሮከር (IB) አጋር በኩል ተመላሽ ያገኛሉ።",
+   "BackComTrader በገበያው ውስጥ ግንባር ቀደም የግብይት ሪቤት አገልግሎት ሲሆን የብዙ ትላልቅና ተአማኒ ኤክስቼንጆች አጋር ነው። በእኛ በኩል ለ Backcom ሲመዘገቡ ያለ ጊዜ ገደብ በከፍተኛው ተመን ሪቤት ያገኛሉ።"
+  ],
+  "ctas": [
+   {
+    "text": "የሚደገፉ ብሮከሮችን ይመልከቱ",
+    "href": "#san"
+   },
+   {
+    "text": "ነፃ ምክክር ያግኙ",
+    "href": "/am/rebate-signup"
+   }
+  ],
+  "readLabel": "ለመቀላቀል ነፃ · ዕድሜ ልክ ሪቤት · ከ19 በላይ አጋር ብሮከሮች",
+  "read": {
+   "text": "",
+   "href": null
+  },
+  "note": "",
+  "cycleSvg": "<svg aria-hidden=\"true\" viewBox=\"0 0 400 400\"><defs><linearGradient id=\"bc-cycle-grad\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop></linearGradient></defs><g><path d=\"M 61.92 223.11 A 140 140 0 0 1 101.01 101.01\" fill=\"none\" stroke-width=\"10\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-halo\"></path><path d=\"M 61.92 223.11 A 140 140 0 0 1 101.01 101.01\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-ring\"></path><path d=\"M 61.92 223.11 A 140 140 0 0 1 101.01 101.01\" fill=\"none\" stroke-width=\"3.5\" stroke-linecap=\"round\" pathLength=\"100\" class=\"bc-cycle-run\" style=\"animation-delay:0.5s\"></path><path d=\"M -7 -6 L 7 0 L -7 6 Z\" transform=\"translate(96.62 105.60) rotate(312.4)\" fill=\"url(#bc-cycle-grad)\"></path></g><g><path d=\"M 298.99 101.01 A 140 140 0 0 1 338.08 223.11\" fill=\"none\" stroke-width=\"10\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-halo\"></path><path d=\"M 298.99 101.01 A 140 140 0 0 1 338.08 223.11\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-ring\"></path><path d=\"M 298.99 101.01 A 140 140 0 0 1 338.08 223.11\" fill=\"none\" stroke-width=\"3.5\" stroke-linecap=\"round\" pathLength=\"100\" class=\"bc-cycle-run\" style=\"animation-delay:1.7s\"></path><path d=\"M -7 -6 L 7 0 L -7 6 Z\" transform=\"translate(338.99 216.82) rotate(456.9)\" fill=\"url(#bc-cycle-grad)\"></path></g><g><path d=\"M 276.76 317.08 A 140 140 0 0 1 123.24 317.08\" fill=\"none\" stroke-width=\"10\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-halo\"></path><path d=\"M 276.76 317.08 A 140 140 0 0 1 123.24 317.08\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-ring\"></path><path d=\"M 276.76 317.08 A 140 140 0 0 1 123.24 317.08\" fill=\"none\" stroke-width=\"3.5\" stroke-linecap=\"round\" pathLength=\"100\" class=\"bc-cycle-run\" style=\"animation-delay:2.9s\"></path><path d=\"M -7 -6 L 7 0 L -7 6 Z\" transform=\"translate(128.63 320.44) rotate(570.65)\" fill=\"url(#bc-cycle-grad)\"></path></g></svg>",
+  "amount": "+$398",
+  "caption": "/በወር · ለምሳሌ በ Exness 50 ሎት",
+  "chips": [
+   {
+    "text": "እርስዎ ይገበያያሉ፣ ክፍያ ይከፍላሉ",
+    "style": "left:16.666147012485254%;top:39.32974953401963%;transform:translate(-12%, -50%)"
+   },
+   {
+    "text": "ብሮከሩ የ IB ኮሚሽን ይከፍላል",
+    "style": "left:83.33385298751475%;top:39.32974953401963%;transform:translate(-88%, -50%)"
+   },
+   {
+    "text": "እስከ 100% ወደ እርስዎ ይመለሳል",
+    "style": "left:50.000000000000014%;top:85%;transform:translate(-50%, -50%)"
+   }
+  ],
+  "cards": [
+   {
+    "style": "left:49.99999999999999%;top:15%",
+    "title": "ብሮከር",
+    "desc": "ግብይቶችዎ ክፍያ (ስፕሬድ/ኮሚሽን) ያመነጫሉ",
+    "svg": "<svg viewBox=\"4 4 25.5 25.5\" aria-hidden=\"true\"><defs><linearGradient id=\"bc-broker3d-face\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop><stop offset=\"45%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#C99400\" style=\"stop-color:var(--gold-700)\"></stop></linearGradient></defs><g transform=\"translate(1.56 1.56)\" fill=\"hsl(40 100% 16%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.43 1.43)\" fill=\"hsl(40 100% 17%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.30 1.30)\" fill=\"hsl(40 100% 18%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.17 1.17)\" fill=\"hsl(40 100% 20%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.04 1.04)\" fill=\"hsl(40 100% 21%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.91 0.91)\" fill=\"hsl(40 100% 22%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.78 0.78)\" fill=\"hsl(40 100% 23%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.65 0.65)\" fill=\"hsl(40 100% 24%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.52 0.52)\" fill=\"hsl(40 100% 25%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.39 0.39)\" fill=\"hsl(40 100% 27%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.26 0.26)\" fill=\"hsl(40 100% 28%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.13 0.13)\" fill=\"hsl(40 100% 29%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g fill=\"url(#bc-broker3d-face)\" stroke=\"rgb(255 255 255 / 0.45)\" stroke-width=\"0.12\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g></svg>",
+    "avatar": null,
+    "wide": true
+   },
+   {
+    "style": "left:80.31088913245536%;top:67.5%",
+    "title": "BackComTrader",
+    "desc": "ይፋዊ IB — ብሮከሩ ኮሚሽን ይከፍላል",
+    "svg": "<svg viewBox=\"2 2 60 60\" aria-hidden=\"true\"><defs><linearGradient id=\"bct-mark-face\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop><stop offset=\"45%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#C99400\" style=\"stop-color:var(--gold-700)\"></stop></linearGradient></defs><g transform=\"translate(1.6 1.8)\" opacity=\".9\"><g fill=\"none\" stroke=\"#5C4508\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"#5C4508\" stroke=\"#5C4508\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></g><g fill=\"none\" stroke=\"url(#bct-mark-face)\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"url(#bct-mark-face)\" stroke=\"url(#bct-mark-face)\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></svg>",
+    "avatar": null,
+    "wide": false
+   },
+   {
+    "style": "left:19.689110867544645%;top:67.5%",
+    "title": "እርስዎ",
+    "desc": "በ BackComTrader ኮድ ይመዝገቡ",
+    "svg": "",
+    "avatar": "/brand/avatars/bull-trader.webp",
+    "wide": false
+   }
+  ]
+ },
+ "exHead": {
+  "allText": "ሁሉም ኤክስቼንጆች",
+  "allHref": "/am/broker"
+ },
+ "cmpHead": {
+  "h2": "ሪቤት ሲኖር እና ሳይኖር",
+  "sub": "የግብይት መጠኑ ተመሳሳይ ሆኖ ሪቤት ሲያገኙ በእያንዳንዱ ግብይት የሚከፍሉት ወጪ ይቀንሳል።"
+ },
+ "steps": {
+  "h2": "በ3 ደረጃዎች ሪቤት ያግኙ",
+  "items": [
+   {
+    "n": "01",
+    "title": "አካውንት ይክፈቱ",
+    "desc": "በ BackComTrader የሪፈራል ኮድ የብሮከር አካውንት ይክፈቱ፣ ወይም ሪቤትን ለማንቃት አጋርዎን (IB) ይቀይሩ።",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\"><path d=\"M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM3.5 20a6.5 6.5 0 0 1 11-4.7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"18\" cy=\"17\" r=\"3.6\" fill=\"color-mix(in srgb, var(--color-accent) 22%, transparent)\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><path d=\"M18 15.4v3.2M16.4 17h3.2\" fill=\"none\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>"
+   },
+   {
+    "n": "02",
+    "title": "UID ያገናኙ",
+    "desc": "የብሮከር UID ዎን ከ BackComTrader መተግበሪያ ጋር ያገናኙ — ሲስተሙ ሪቤትዎን በራስ-ሰር አስልቶ በጊዜ ሰሌዳው ይከፍልዎታል። መመሪያውን ይመልከቱ",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\"><path d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2\" fill=\"none\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>"
+   },
+   {
+    "n": "03",
+    "title": "ይገበያዩ እና ሪቤት ያግኙ",
+    "desc": "እንደተለመደው ይገበያዩ፣ ዕድሜ ልክ ሪቤት ያግኙ። እያንዳንዱ ግብይት ሪቤት ያስገኛል — 0.01 ዶላር ብቻ ቢሆንም።",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\"><path d=\"M4 7.5A2.5 2.5 0 0 1 6.5 5H17v3M4 7.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 1 4 7.5Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"16\" cy=\"13.5\" r=\"2.4\" fill=\"color-mix(in srgb, var(--color-accent) 22%, transparent)\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle></svg>"
+   }
+  ],
+  "foot": [
+   "አንድ ጊዜ ይመዝገቡ፣ ዕድሜ ልክ ሪቤት ያግኙ",
+   "ማዋቀሩ ጥቂት ደቂቃዎች ብቻ ይወስዳል።"
+  ]
+ },
+ "app": {
+  "h2": "ግልጽ የሪቤት ተሞክሮ",
+  "sub": "እያንዳንዱ ሪቤት በ BackComTrader መተግበሪያ ውስጥ ይታያል — በማንኛውም ጊዜ በኤክስቼንጅና በቀን ይመልከቱት።",
+  "eyebrow": "መድረኮች፦ Web · Android · iOS",
+  "title": "BackComTrader መተግበሪያ",
+  "desc": "ሪቤትን በቅጽበት ይከታተሉ፣ ዕለታዊ ክፍያዎችንና የግብይት መጠንን ይመልከቱ፣ ዋሌትዎንና ገንዘብ ማውጣትዎን በአንድ ቦታ ያስተዳድሩ።",
+  "platforms": [
+   {
+    "name": "Web",
+    "status": "አሁን ይገኛል",
+    "on": true,
+    "img": null,
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"></path></svg>"
+   },
+   {
+    "name": "Android",
+    "status": "በቅርቡ ይመጣል",
+    "on": false,
+    "img": "/brand/google-play-logo.png",
+    "svg": ""
+   },
+   {
+    "name": "iOS",
+    "status": "በቅርቡ ይመጣል",
+    "on": false,
+    "img": "/brand/apple-logo.png",
+    "svg": ""
+   }
+  ],
+  "platformsLabel": "መድረኮች",
+  "cta": {
+   "text": "የ BackComTrader መተግበሪያን ይክፈቱ",
+   "href": "/app"
+  },
+  "img": "/brand/app-mockup-v2.webp",
+  "alt": "BackComTrader መተግበሪያ በስልክ ላይ፦ ቀሪ ሂሳብ፣ ወደ ዋሌት የሚገባ ሪቤት እና ገንዘብ ማውጣት",
+  "chips": [
+   {
+    "text": "እስከ 100% የ IB ኮሚሽን",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><g><circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><path d=\"M9 15l6-6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"9.2\" cy=\"9.2\" r=\"1.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><circle cx=\"14.8\" cy=\"14.8\" r=\"1.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle></g></svg>"
+   },
+   {
+    "text": "ከፍተኛው የሪቤት ተመን",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><path d=\"M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Zm0 2H4v1a3 3 0 0 0 3 3m10-4h3v1a3 3 0 0 1-3 3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>"
+   },
+   {
+    "text": "እያንዳንዱ ግብይት ሪቤት ያስገኛል",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><g><path d=\"M4 6h9M4 12h9M4 18h9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"m16 6 1.5 1.5L20.5 4.5M16 12l1.5 1.5 3-3M16 18l1.5 1.5 3-3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></g></svg>"
+   },
+   {
+    "text": "ግልጽ ክትትል",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><g><path d=\"M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle></g></svg>"
+   }
+  ]
+ },
+ "why": {
+  "h2": "ለምን BackComTrader",
+  "sub": "ሪቤትዎን ለማሳደግ የሚያስፈልግዎ ሁሉ — ግልጽ፣ ተለዋዋጭ እና ዕድሜ ልክ።",
+  "stats": [
+   {
+    "value": "19+",
+    "sr": "19+",
+    "svg": "",
+    "title": "ከ19 በላይ ኤክስቼንጆችን ይደግፋል",
+    "desc": "የ19+ ከፍተኛ የክሪፕቶና Forex ብሮከሮች ይፋዊ አጋር — በሚጠቀሙባቸው ሁሉም ኤክስቼንጆች ሪቤት ያገኛሉ።"
+   },
+   {
+    "value": "",
+    "sr": "∞",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"24 4 88 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"10\" stroke-linecap=\"round\"><path d=\"M30 28c0-11 8-18 17-18 16 0 23 36 41 36 9 0 17-7 17-18s-8-18-17-18c-18 0-25 36-41 36-9 0-17-7-17-18Z\"></path></svg>",
+    "title": "ዕድሜ ልክ ሪቤት",
+    "desc": "ዕድሜ ልክ ሪቤት፣ ዝቅተኛ የግብይት መጠን አያስፈልግም — ይገበያዩ እና ሪቤት ያግኙ።"
+   },
+   {
+    "value": "24/7",
+    "sr": "",
+    "svg": "",
+    "title": "24/7 ድጋፍ",
+    "desc": "በማንኛውም ጊዜ የሚገኝ የድጋፍ ቡድን — ፈጣን እና ወዳጃዊ መልሶች።"
+   },
+   {
+    "value": "",
+    "sr": "",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle></svg>",
+    "title": "ግልጽ መረጃ",
+    "desc": "እያንዳንዱ የሪቤት አኃዝ ይፋዊ ነው — ተመኖችንና ታሪክን በማንኛውም ጊዜ ይመልከቱ።"
+   }
+  ]
+ },
+ "eco": {
+  "h2a": "ነጋዴ የሚፈልገው ሁሉ፣",
+  "h2b": "በአንድ ኢኮሲስተም ውስጥ",
+  "p": "ሪቤት፣ መሣሪያዎች፣ የግብይት ቦቶች፣ ኮፒ ትሬዲንግ፣ ማኅበረሰብ እና ትምህርት — ሁሉም ከአንድ BackComTrader አካውንት ጋር የተገናኙ ናቸው።",
+  "cta": {
+   "text": "በ BackComTrader ይጀምሩ",
+   "href": "#san"
+  },
+  "live": "19 ብሮከሮችና ኤክስቼንጆች ይደገፋሉ",
+  "stars": [
+   "left:70%;top:8%",
+   "left:78%;top:13%",
+   "left:16%;top:21%",
+   "left:5%;top:46%",
+   "left:96%;top:49%",
+   "left:11%;top:74%",
+   "left:93%;top:78%",
+   "left:36%;top:92%"
+  ],
+  "hubSvg": "<svg viewBox=\"2 2 60 60\" aria-hidden=\"true\"><defs><linearGradient id=\"bct-mark-face-eco\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop><stop offset=\"45%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#C99400\" style=\"stop-color:var(--gold-700)\"></stop></linearGradient></defs><g transform=\"translate(1.6 1.8)\" opacity=\".9\"><g fill=\"none\" stroke=\"#5C4508\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"#5C4508\" stroke=\"#5C4508\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></g><g fill=\"none\" stroke=\"url(#bct-mark-face-eco)\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"url(#bct-mark-face-eco)\" stroke=\"url(#bct-mark-face-eco)\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></svg>",
+  "spokes": [
+   "--a:-90deg;--d:0s",
+   "--a:-30deg;--d:0.55s",
+   "--a:30deg;--d:1.1s",
+   "--a:90deg;--d:1.6500000000000001s",
+   "--a:150deg;--d:2.2s",
+   "--a:210deg;--d:2.75s"
+  ],
+  "nodes": [
+   {
+    "style": "--x:0.0000;--y:-1.0000;--i:0",
+    "img": "/brand/eco-rebates.webp",
+    "name": "ሪቤት"
+   },
+   {
+    "style": "--x:0.8660;--y:-0.5000;--i:1",
+    "img": "/brand/eco-tools.webp",
+    "name": "መሣሪያዎች"
+   },
+   {
+    "style": "--x:0.8660;--y:0.5000;--i:2",
+    "img": "/brand/eco-ea.webp",
+    "name": "EA ቦት"
+   },
+   {
+    "style": "--x:0.0000;--y:1.0000;--i:3",
+    "img": "/brand/eco-copy.webp",
+    "name": "ኮፒ ትሬድ"
+   },
+   {
+    "style": "--x:-0.8660;--y:0.5000;--i:4",
+    "img": "/brand/eco-club.webp",
+    "name": "ልዩ ክለብ"
+   },
+   {
+    "style": "--x:-0.8660;--y:-0.5000;--i:5",
+    "img": "/brand/eco-academy.webp",
+    "name": "አካዳሚ"
+   }
+  ]
+ },
+ "tw": {
+  "h2": "ነጋዴዎች ምን ይላሉ",
+  "sub": "በሺዎች የሚቆጠሩ ነጋዴዎች ተሞክሯቸውን በ Facebook፣ Instagram፣ X፣ TikTok… ላይ ያጋራሉ።",
+  "joinAvatars": [
+   "/brand/avatars/nft-01.webp",
+   "/brand/avatars/nft-02.webp",
+   "/brand/avatars/nft-03.webp",
+   "/brand/avatars/nft-04.webp"
+  ],
+  "joinCount": "10K+",
+  "joinLabel": "የተቀላቀሉ ነጋዴዎች",
+  "cols": [
+   [
+    {
+     "quote": "የምገበያየው በትንንሽ ሎቶች ብቻ ነው፣ ግን አሁንም ቋሚ ሪቤት አገኛለሁ — በክፍያዎች ላይ ቋሚ ቅናሽ እንደማግኘት ይሰማኛል 😄",
+     "name": "Emma",
+     "role": "የ Forex ነጋዴ",
+     "avatar": "/brand/avatars/nft-07.webp"
+    },
+    {
+     "quote": "ማዋቀሩ ውስብስብ ይሆናል ብዬ አስቤ ነበር፣ ግን 5 ደቂቃ ብቻ ፈጀ። UID ዬን አገናኘሁና ረሳሁት — ገንዘቡ በወሩ መጨረሻ በቀጥታ ዋሌቴ ውስጥ ይገባል :v በጣም ምቹ ነው",
+     "name": "Omar",
+     "role": "የ MEXC ነጋዴ",
+     "avatar": "/brand/avatars/nft-10.webp"
+    },
+    {
+     "quote": "የመጀመሪያ ገንዘብ ማውጣቴ ትንሽ አስጨንቆኝ ነበር፣ ግን ገንዘቤን በ2 ደቂቃ ውስጥ አገኘሁ =)) አሁን ሙሉ በሙሉ አምነዋለሁ። በእውነት አስተማማኝ ነው፣ የሚነቀፍ ነገር የለውም።",
+     "name": "Kenji",
+     "role": "የ OKX ነጋዴ",
+     "avatar": "/brand/avatars/nft-13.webp"
+    },
+    {
+     "quote": "እያንዳንዱ የሪቤት ክፍያ ነፃ ገንዘብ እንደማግኘት ይሰማኛል 😂 በክፍያ ምን ያህል እያወጣሁ እንደነበር የገባኝ አሁን ነው።",
+     "name": "Olivia",
+     "role": "የ XM ነጋዴ",
+     "avatar": "/brand/avatars/nft-16.webp"
+    }
+   ],
+   [
+    {
+     "quote": "የምወደው ክፍል ሪቤቶችዎን ሁሉ የሚከታተለው መተግበሪያ ነው — እጅግ ግልጽና ጥርት ያለ። UX/UI እንከን የለሽና ለመጠቀም ደስ የሚል ነው።",
+     "name": "Mateo",
+     "role": "የ OKX ነጋዴ",
+     "avatar": "/brand/avatars/nft-02.webp"
+    },
+    {
+     "quote": "እውነት ለመናገር ብዙም አልጠበቅሁም ነበር፣ ግን ሪቤቱ በፍጥነት ይጠራቀማል። በቀጥታ ወደ OKX ዋሌቴ አወጣሁ፣ ምንም ችግር አልነበረም። ጠንካራ ነው።",
+     "name": "Mike R.",
+     "role": "የክሪፕቶ ነጋዴ",
+     "avatar": "/brand/avatars/nft-08.webp"
+    },
+    {
+     "quote": "በግብይት አዲስ ነኝ እና ውስብስብ ነገሮችን እፈራለሁ፣ ግን መተግበሪያው በሚገርም ሁኔታ ቀላል ነው። ድጋፍን አነጋገርኩና ወዲያውኑ መልስ አገኘሁ፣ በጣም ደስ ይላል 🥰",
+     "name": "Aisha",
+     "role": "ጀማሪ",
+     "avatar": "/brand/avatars/nft-11.webp"
+    },
+    {
+     "quote": "ለመላው ጓደኞቼ ነግሬያለሁ 😆 ብዙ የምትገበያዩ ሆናችሁ ይህን የማትጠቀሙ ከሆነ ገንዘባችሁን እያቃጠላችሁ ነው። በአንድ ጠቅታ መመዝገብን ለምን ይተዋሉ?",
+     "name": "Daniel",
+     "role": "የ Bybit ነጋዴ",
+     "avatar": "/brand/avatars/nft-14.webp"
+    }
+   ],
+   [
+    {
+     "quote": "ለ Bybit እና ለ OKX ካገኘኋቸው ሁሉ ከፍተኛው የገንዘብ ተመላሽ ተመን – እስከ 60% በየቀኑ በራስ-ሰር። ግልጽ ዳሽቦርድ፣ ፈጣን ገንዘብ ማውጣት!",
+     "name": "Thomas",
+     "role": "ዓለም አቀፍ ተጠቃሚ",
+     "avatar": "/brand/avatars/nft-03.webp"
+    },
+    {
+     "quote": "መጀመሪያ ላይ ማጭበርበር መስሎኝ ነበር =)) ግን ገንዘቡ እውነተኛ ነው እና በየወሩ ይገባል። ገንዘብ ማውጣት በደቂቃዎች ውስጥ ይደርሳል። በጣም ወድጄዋለሁ!",
+     "name": "Liam",
+     "role": "የ Bybit ነጋዴ",
+     "avatar": "/brand/avatars/nft-06.webp"
+    },
+    {
+     "quote": "እኔ ስካልፒንግ ነው የምሠራው፣ ስለዚህ ክፍያዎቹ እጅግ ከፍተኛ ናቸው። 50% መመለሱ ወጪዬን በግማሽ ያህል ይቀንሳል — በየወሩ ከጓደኞቼ ጋር መጠጥ የሚበቃ ይተርፈኛል 🍻",
+     "name": "Noah",
+     "role": "የ Binance ነጋዴ",
+     "avatar": "/brand/avatars/nft-09.webp"
+    },
+    {
+     "quote": "ለ6 ወራት እየተጠቀምኩ ነው፣ አንድም መዘግየት አጋጥሞኝ አያውቅም። ዳሽቦርዱ ንጹህ ነው፣ የሚያገኙትን በትክክል ያያሉ። 👍",
+     "name": "David L.",
+     "role": "ዓለም አቀፍ ተጠቃሚ",
+     "avatar": "/brand/avatars/nft-12.webp"
+    },
+    {
+     "quote": "ከኢንዶኔዥያ 🇮🇩 እስካሁን ከሞከርኳቸው ሁሉ ምርጡ የገንዘብ ተመላሽ፣ ክፍያው ሁልጊዜ በሰዓቱ ነው። ለሁሉም የግብይት ጓደኞቼ ነግሬያለሁ!",
+     "name": "Sari",
+     "role": "ዓለም አቀፍ ተጠቃሚ",
+     "avatar": "/brand/avatars/nft-15.webp"
+    }
+   ]
+  ],
+  "note": "የገምጋሚዎችን ግላዊነት ለመጠበቅ ስሞችና አምሳያዎች ተቀይረዋል።",
+  "reviewsLabel": "",
+  "reviews": []
+ },
+ "blog": {
+  "h2": "መመሪያዎችና ግንዛቤዎች",
+  "sub": "የቅርብ ጊዜ የግብይት ምክሮች፣ የሪቤት መመሪያዎች እና የገበያ ዜናዎች።",
+  "links": [
+   {
+    "text": "ሪቤት ማግኘት ይጀምሩ",
+    "href": "/am/blog/guides"
+   },
+   {
+    "text": "ሁሉም ጽሑፎች",
+    "href": "/am/blog"
+   }
+  ],
+  "posts": [
+   {
+    "href": "/am/crypto-deposit-memo-tag-explained",
+    "img": "https://backcom.io/media/2026/11/crypto-deposit-memo-tag-explained-thumbnail.webp",
+    "cat": "የግብይት መሠረታዊ ነገሮች",
+    "date": "01/12/2026",
+    "title": "የክሪፕቶ ተቀማጭ Memo/Tag፦ ምንድን ናቸው እና ሳይጠቀሙባቸው ቢቀሩ ምን ይከሰታል",
+    "desc": "Memo ወይም Tag አንድ ተቀማጭ የየትኛው አካውንት እንደሆነ ለኤክስቼንጁ ይነግራል። ይህ መመሪያ የትኞቹ ኔትወርኮች እንደሚጠቀሙበት፣ ሳይኖር ሲቀር ምን እንደሚሆን እና ማስመለስ ምን ሊመስል እንደሚችል ያሳያል።"
+   },
+   {
+    "href": "/am/oco-order-crypto-explained",
+    "img": "https://backcom.io/media/2026/11/oco-order-crypto-thumbnail.webp",
+    "cat": "የግብይት መሠረታዊ ነገሮች",
+    "date": "30/11/2026",
+    "title": "የ OCO ኦርደር ክሪፕቶ መመሪያ፦ አንዱ ሌላውን የሚሰርዝበት ዘዴ ለ Take Profit እና Stop Loss እንዴት እንደሚሠራ",
+    "desc": "OCO አንድ የ take-profit ሊሚት ኦርደርን እና አንድ የ stop-limit ኦርደርን አንዱ ሌላውን እንዲሰርዝ አድርጎ ያያይዛል። ይህ መመሪያ የዋጋ ደንቦችን፣ የሽያጭና የግዢ ምሳሌን፣ ከ futures TP/SL እንዴት እንደሚለይ እና መቼ መራቅ እንዳለብዎ ይዳስሳል።"
+   },
+   {
+    "href": "/am/average-entry-price-crypto-futures-formula",
+    "img": "https://backcom.io/media/2026/11/average-entry-price-crypto-futures-thumbnail.webp",
+    "cat": "የግብይት መሠረታዊ ነገሮች",
+    "date": "30/11/2026",
+    "title": "የክሪፕቶ Futures አማካይ የመግቢያ ዋጋ፦ በበርካታ ኦርደሮች እንዴት ማስላት እንደሚቻል",
+    "desc": "በ futures ፖዚሽን ላይ ሲጨምሩ ኤክስቼንጁ ሁሉንም የመክፈቻ ግብይቶች ወደ አንድ አማካይ ያዋህዳል። ይህ መመሪያ የ linear እና inverse ቀመሮችን፣ የ DCA ምሳሌ እና ቁጥርዎ ከስክሪኑ ጋር እንዲለያይ የሚያደርጉ ስህተቶችን ያሳያል።"
+   },
+   {
+    "href": "/am/okx-funding-rate-schedule-formula",
+    "img": "https://backcom.io/media/2026/11/okx-funding-rate-thumbnail.webp",
+    "cat": "የግብይት መሠረታዊ ነገሮች",
+    "date": "30/11/2026",
+    "title": "የ OKX Funding Rate፦ የሰፈራ ጊዜያት፣ ቀመር እና በተግባር የተሠሩ ምሳሌዎች",
+    "desc": "OKX የ perpetual funding ን በነባሪነት በየ8 ሰዓቱ ያሰፍራል፣ አንዳንድ ኮንትራቶች ግን በ1፣ 2 ወይም 4 ሰዓት ዑደት ይሠራሉ። ይህ መመሪያ የጊዜ ሰሌዳውን፣ ቀመሩን፣ ራስ-ሰር የድግግሞሽ ለውጡን እና ሪቤት የማይሸፍነውን ያብራራል።"
+   },
+   {
+    "href": "/am/sent-crypto-to-wrong-network-recovery",
+    "img": "https://backcom.io/media/2026/11/sent-crypto-to-wrong-network-recovery-thumbnail.webp",
+    "cat": "መመሪያዎች",
+    "date": "30/11/2026",
+    "title": "ክሪፕቶ ወደ ተሳሳተ ኔትወርክ ተልኳል? ምን ሊመለስ ይችላል እና እንዴት መከላከል ይቻላል",
+    "desc": "ወደ ተሳሳተ ኔትወርክ የተላከ ዝውውር ሁልጊዜ አይጠፋም፣ ሆኖም ማስመለስ ፈጽሞ የተረጋገጠ አይደለም እና ብዙ ጊዜ ክፍያ ያስከፍላል። ይህ መመሪያ ሁኔታዎቹን ይከፋፍላል፣ የታተሙ ክፍያዎችን ያሳያል እና ከመላክዎ በፊት የሚፈተሹ ነጥቦችን ይሰጣል።"
+   },
+   {
+    "href": "/am/sideways-market-forex-spot-range-trade",
+    "img": "https://backcom.io/media/2026/11/what-is-a-sideways-market-thumbnail.webp",
+    "cat": "የግብይት መሠረታዊ ነገሮች",
+    "date": "29/11/2026",
+    "title": "የ Sideways ገበያ Forex መመሪያ፦ ክልልን እንዴት መለየት እና በ3 መንገዶች እንዴት መገበያየት",
+    "desc": "Sideways ገበያ ዋጋ አዳዲስ ከፍታዎችን ወይም ዝቅታዎችን ሳይፈጥር በጣሪያና በወለል መካከል የሚንቀሳቀስበት ጊዜ ነው። ይህ መመሪያ እንዴት መለየት እንደሚቻል ያሳያል እና በ39 ሻማ EUR/USD ክልል ላይ ሦስት የግብይት መንገዶችን ያነጻጽራል።"
+   },
+   {
+    "href": "/am/bingx-vs-bitget-fees-comparison",
+    "img": "https://backcom.io/media/2026/11/bingx-vs-bitget-fees-thumbnail.webp",
+    "cat": "ግንዛቤ",
+    "date": "29/11/2026",
+    "title": "BingX እና Bitget የክፍያዎች ንጽጽር፦ Maker፣ Taker እና Perpetual Futures ተመኖች",
+    "desc": "BingX እና Bitget ሁለቱም በ spot ላይ ከ0.1% ይጀምራሉ፣ ነገር ግን የ futures ተመኖቻቸው፣ የ VIP ደረጃዎቻቸው እና ቅናሾቻቸው ይለያያሉ። ይህ መመሪያ ሁለቱንም የታተሙ ሰንጠረዦች ያስቀምጣል እና በእያንዳንዳቸው ላይ የ1,000,000 USDT ወር ዋጋ ያሰላል።"
+   },
+   {
+    "href": "/am/gate-vs-mexc-fees-comparison",
+    "img": "https://backcom.io/media/2026/11/gate-vs-mexc-fees-thumbnail.webp",
+    "cat": "ግንዛቤ",
+    "date": "28/11/2026",
+    "title": "Gate እና MEXC የክፍያዎች ንጽጽር፦ Spot፣ Futures እና የቅናሽ ፕሮግራሞች",
+    "desc": "MEXC ዜሮ ክፍያ ያላቸውን makers እና 20% የ MX ቅናሽ ይዘረዝራል፣ Gate ደግሞ 0.1% የ spot መነሻ ተመን ከ GT ቅናሽ እና ከ VIP ደረጃዎች ጋር ያትማል። ይህ መመሪያ ሁለቱንም ሰንጠረዦች ያስቀምጣል እና በእያንዳንዳቸው ላይ የ1,000,000 USDT ወር ዋጋ ያሰላል።"
+   },
+   {
+    "href": "/am/how-to-calculate-roe-futures-crypto",
+    "img": "https://backcom.io/media/2026/11/how-to-calculate-roe-futures-thumbnail.webp",
+    "cat": "የግብይት መሠረታዊ ነገሮች",
+    "date": "28/11/2026",
+    "title": "የ Futures ነጋዴዎች የሚያዩትን ROE እንዴት ማስላት እንደሚቻል፦ ቀመር እና የ Leverage ምሳሌዎች",
+    "desc": "ROE የ futures ትርፍዎን ከፖዚሽኑ መጠን ሳይሆን ካስያዙት ማርጂን አንጻር በመቶኛ ያሳያል። ይህ መመሪያ ቀመሩን፣ በተለያዩ የ leverage ደረጃዎች የተሠሩ የ BTC ምሳሌዎችን እና ቁጥሩን የሚቀይሩ የክፍያና የ liquidation ተጽዕኖዎችን ይሰጣል።"
+   }
+  ]
+ },
+ "faq": {
+  "h2": "ተደጋግመው የሚጠየቁ ጥያቄዎች",
+  "sub": "የሚፈልጓቸውን መልሶች እዚሁ ያግኙ።",
+  "contacts": [
+   {
+    "href": "https://t.me/SP_BackComTrader",
+    "title": "Telegram",
+    "desc": "24/7 ድጋፍ — በደቂቃዎች ውስጥ ምላሽ",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 4 3 11l6 2 2 6 3-4 5 4 2-15ZM9 13l9-7\"></path></svg>"
+   },
+   {
+    "href": "https://wa.me/qr/7RCHRXO2AWDYB1",
+    "title": "WhatsApp",
+    "desc": "የ BackComTrader ቡድንን በቀጥታ ያነጋግሩ",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v11H8l-4 4V5Z\"></path></svg>"
+   },
+   {
+    "href": "mailto:support%40backcom.io",
+    "title": "backcomtrader.vn@gmail.com",
+    "desc": "ለድጋፍ ቡድናችን ኢሜይል ይላኩ",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 6h18v12H3zm0 0 9 7 9-7\"></path></svg>"
+   }
+  ],
+  "items": [
+   {
+    "q": "BackComTrader ታማኝ ነው?",
+    "a": "<p>BackComTrader በገበያው ውስጥ ከሚገኙ ግንባር ቀደም የ Forex እና የክሪፕቶ ሪቤት አገልግሎቶች አንዱ ነው፤ በአስር ሺዎች በሚቆጠሩ ነጋዴዎች የሚታመን ሲሆን ከፍተኛውን ሪቤት በራስ-ሰር፣ በግልጽነት እና በአስተማማኝነት ይሰጣል። ጥራቱን ራስዎ ለማየት የእውነተኛ ደንበኞችን ግምገማዎች ይመልከቱ።</p>"
+   },
+   {
+    "q": "BackComTrader ምን ያህል የሪቤት ተመን ያቀርባል?",
+    "a": "<p>በ Forex ብሮከሩ በአንድ ሎት ከሚከፍለው የ IB ኮሚሽን እስከ 100%፤ በክሪፕቶ ደግሞ እስከ 60% የግብይት ክፍያ — እንደ ብሮከሩና እንደ አካውንቱ ዓይነት ይለያያል። የእያንዳንዱ ብሮከር ትክክለኛ ተመን በዚህ ገጽ ላይ ባለው የብሮከር ዝርዝርና የሪቤት ማስያ ውስጥ ይገኛል።</p>"
+   },
+   {
+    "q": "ለምን በ BackComTrader ሪቤት ያገኛሉ?",
+    "a": "<p>በግብይት ክፍያዎች ላይ እስከ 60% በራስ-ሰር ይቆጥባሉ። ለምሳሌ፦ 100 USDT ክፍያ — Backcom ሳይኖር ሁሉንም ያጣሉ፤ በ Backcom ግን 50–60 ይመለስልዎታል፣ ስለዚህ ትክክለኛ ወጪዎ 40–50 ብቻ ነው። ሪቤት በራስ-ሰር ገቢ ይደረጋል፣ በማንኛውም ጊዜም ማውጣት ይቻላል። Binance፣ Bybit፣ OKX፣ BingX… ይደግፋል፤ ግልጽ፣ ቋሚ እና ድብቅ ክፍያ የለውም።</p>"
+   },
+   {
+    "q": "ሪቤት (Backcom) ምንድን ነው?",
+    "a": "<p>ሪቤት (backcom, rebates) በግብይት መጠንዎ መሠረት ወደ እርስዎ የሚመለስ ገንዘብ ነው። በክሪፕቶ/Forex ብሮከር ላይ የሚሰጥ እያንዳንዱ ኦርደር ክፍያ ያስከፍላል፤ ብሮከሩ ከዚህ የተወሰነውን ለአስተዋዋቂ ብሮከሩ (IB) እንደ ኮሚሽን ይከፍላል፣ BackComTrader ደግሞ አብዛኛውን ወደ እርስዎ ይመልሳል — በራስ-ሰር፣ በግልጽነት እና ዕድሜ ልክ።</p>"
+   },
+   {
+    "q": "ሪቤት ማግኘት በስፕሬድ ወይም በግብይት ሁኔታዎች ላይ ተጽዕኖ አለው?",
+    "a": "<p>የለውም። ሪቤት የተመለሰ የ IB ኮሚሽን ነው — ስፕሬድ፣ ሌቨሬጅ፣ የማስፈጸሚያ ፍጥነት እና በብሮከሩ ላይ ያሉ ሁሉም የግብይት ሁኔታዎች ልክ እንደነበሩ ይቆያሉ። ያገኛሉ እንጂ ምንም አያጡም።</p>"
+   },
+   {
+    "q": "ሪቤት የት እና መቼ ይከፈላል?",
+    "a": "<p>ሪቤት በጊዜ ሰሌዳ መሠረት በራስ-ሰር ወደ BackComTrader ዋሌትዎ ይጨመራል (ብዙ ብሮከሮች በየቀኑ ይከፍላሉ)። በግልጽ መከታተል እና በማንኛውም ጊዜ ማውጣት ይችላሉ።</p>"
+   },
+   {
+    "q": "ሪቤቴን እንዴት መከታተል እችላለሁ?",
+    "a": "<p>የ BackComTrader መተግበሪያና ዳሽቦርድ ሪቤትዎን በብሮከርና በግብይት ደረጃ በግልጽ ያሳያሉ — ምን ያህል እና መቼ እንደሚቀበሉ ሁልጊዜ በትክክል ያውቃሉ።</p>"
+   },
+   {
+    "q": "ሪቤት እንዴት አገኛለሁ?",
+    "a": "<p>ሁለት ዋና መንገዶች አሉ፦ (1) እስካሁን የብሮከር አካውንት ከሌለዎት — በ BackComTrader የሪፈራል ሊንክ አዲስ አካውንት ይክፈቱ ወይም ሲመዘገቡ የሪፈራል ኮዱን ያስገቡ። (2) አካውንት ካለዎት — የ REF/አጋር (IB) ዎን ወደ BackComTrader ይቀይሩ (እንደ ብሮከሩ ይለያያል፤ አንዳንዶቹ ድጋፍን ማነጋገር ይፈልጋሉ)። በመነሻ ገጹ ላይ ባለው «የኤክስቼንጅ ዝርዝር» ስር የእያንዳንዱን ብሮከር ዝርዝር መመሪያ ይመልከቱ።</p>"
+   },
+   {
+    "q": "ሪቤት ለምን ያህል ጊዜ አገኛለሁ?",
+    "a": "<p>አንድ ጊዜ ከተመዘገቡና ካነቁ በኋላ አካውንቱ ንቁ እስከሆነ ድረስ በተገናኘው አካውንት ላይ በሚያደርጉት እያንዳንዱ ግብይት ሪቤት ለዘላለም (ዕድሜ ልክ) ያገኛሉ። ሪቤቱ የሚቆመው ብሮከሩ የ IB ፕሮግራሙን ከሰረዘ ብቻ ነው (እጅግ አልፎ አልፎ)። አንድ ጊዜ ይመዝገቡ — ለዘላለም ያግኙ።</p>"
+   },
+   {
+    "q": "ለመመዝገብ ተጨማሪ ክፍያ አለ?",
+    "a": "<p>ሙሉ በሙሉ ነፃ ነው — ድብቅ ክፍያ የለም፣ በአካውንትዎ፣ በግብይቶችዎ ወይም በገንዘብዎ ላይ ተጽዕኖ የሚያሳድር ምንም ቅድመ ሁኔታም የለም።</p>"
+   },
+   {
+    "q": "BackComTrader የትኞቹን ብሮከሮች ይደግፋል?",
+    "a": "<p>ክሪፕቶ፦ Binance፣ OKX፣ Bybit፣ BingX፣ Bitget፣ MEXC፣ Gate.io፣ Kucoin እና ሌሎች ብዙ። Forex፦ Exness፣ XM፣ Vantage፣ HFM እና ሌሎች ዋና ዋና ብሮከሮች — በጠቅላላው 19 ብሮከሮችና ኤክስቼንጆች።</p>"
+   },
+   {
+    "q": "የብሮከር አካውንት ቀድሞ ካለኝ ሪቤት ማግኘት እችላለሁ?",
+    "a": "<p>አዎ። የ IB አጋርዎን ወደ BackComTrader ብቻ ይቀይሩ (ለ Forex) ወይም UID ዎን ያገናኙ (ለክሪፕቶ)፣ አለበለዚያ በ BackComTrader ስር አዲስ አካውንት ይክፈቱ። ለእያንዳንዱ ብሮከር ዝርዝር መመሪያ እናቀርባለን።</p>"
+   },
+   {
+    "q": "ሪቤት ለማግኘት ትልቅ ካፒታል ወይም ዝቅተኛ የግብይት መጠን ያስፈልገኛል?",
+    "a": "<p>አያስፈልግም። BackComTrader ዝቅተኛ የግብይት መጠን አይጠይቅም — ትንሽም ሆነ ብዙ ቢገበያዩ ከመጀመሪያው ግብይትዎ ጀምሮ ሪቤት ያገኛሉ።</p>"
+   },
+   {
+    "q": "የክሪፕቶ ሪቤትና የ Forex ሪቤት እንዴት ይለያያሉ?",
+    "a": "<p>በክሪፕቶ BackComTrader እስከ 60% የግብይት ክፍያ ይመልሳል፤ በ Forex ደግሞ እስከ 100% የ IB ኮሚሽን (እንደ ብሮከሩና እንደ አካውንቱ ዓይነት)። ሁለቱም በራስ-ሰር፣ በግልጽነት እና ዕድሜ ልክ ናቸው።</p>"
+   }
+  ],
+  "more": "ተጨማሪ 8 ጥያቄዎችን አሳይ"
+ },
+ "partner": {
+  "h2a": "አጋር ይሁኑ ከ",
+  "h2b": "BackComTrader",
+  "p": "የነጋዴውን ማኅበረሰብ እውነተኛ ዋጋ ለማስገኘት ከእኛ ጋር አጋር ይሁኑ — እና በጋራ እናድግ።",
+  "ctas": [
+   {
+    "text": "አሁኑኑ ያነጋግሩን",
+    "href": "/am/contact-us"
+   },
+   {
+    "text": "የአጋርነት ፕሮግራም",
+    "href": "/am/partner"
+   }
+  ],
+  "note": "ለ IBዎች፣ ለ KOLዎች፣ ለነጋዴ ማኅበረሰቦች እና ለብሮከሮች።",
+  "achvLabel": "የአጋርነት ስኬቶች",
+  "achv": [
+   {
+    "img": "/brand/users-3d.webp",
+    "b": "10K+ ነጋዴዎች",
+    "s": "በ BackComTrader ይተማመናሉ",
+    "year": ""
+   },
+   {
+    "img": "/brand/handshake-3d.webp",
+    "b": "ይፋዊ አጋር",
+    "s": "የግንባር ቀደም forex ብሮከሮች",
+    "year": ""
+   },
+   {
+    "img": "/brand/trophy-3d.webp",
+    "b": "ምርጥ የ Exness አጋር",
+    "s": "ከ2024 ጀምሮ",
+    "year": "2024"
+   }
+  ],
+  "foot": [
+   "የአጋርነት ስኬቶች",
+   "10+ አጋር ብሮከሮች"
+  ],
+  "logos": [
+   {
+    "src": "/brokers/wide/exness.svg",
+    "h": 12
+   },
+   {
+    "src": "/brokers/wide/xm.svg",
+    "h": 12
+   },
+   {
+    "src": "/brokers/wide/vantage.png",
+    "h": 15
+   },
+   {
+    "src": "/brokers/wide/hfm.png",
+    "h": 19
+   },
+   {
+    "src": "/brokers/wide/ecmarkets.png",
+    "h": 18
+   },
+   {
+    "src": "/brokers/wide/icmarkets.png",
+    "h": 12
+   },
+   {
+    "src": "/brokers/wide/vtmarkets.png",
+    "h": 14
+   },
+   {
+    "src": "/brokers/wide/ultima.png",
+    "h": 15
+   },
+   {
+    "src": "/brokers/wide/tickmill.png",
+    "h": 11
+   },
+   {
+    "src": "/brokers/wide/tmgm.png",
+    "h": 11
+   }
+  ],
+  "quick": [
+   {
+    "text": "ሁሉንም ቅናሾች ይመልከቱ",
+    "href": "/am/bonus"
+   }
+  ],
+  "quickLabel": "ፈጣን አገናኞች"
+ },
+ "tools": {
+  "h2": "የግብይት መሣሪያዎች",
+  "more": {
+   "text": "ተጨማሪ ይመልከቱ",
+   "href": "/am/tools"
+  },
+  "items": [
+   {
+    "text": "የ Forex ገበያ ሰዓቶች፦ የቀጥታ የክፍለ ጊዜ ሰዓት",
+    "href": "/am/tools/forex-market-hours"
+   },
+   {
+    "text": "የፖዚሽን መጠን ማስያ — የ1% ስጋት ደንብ",
+    "href": "/am/tools/position-size-calculator"
+   },
+   {
+    "text": "የዛሬ የኢኮኖሚ የቀን መቁጠሪያ — በአካባቢዎ ሰዓት",
+    "href": "/am/tools/economic-calendar"
+   },
+   {
+    "text": "የ Candlestick ቅርጾች — 44 የ Candlestick እና 9 የገበታ ቅርጽ ፍላሽ ካርዶች",
+    "href": "/am/tools/candlestick-patterns"
+   },
+   {
+    "text": "የዛሬ የክሪፕቶ Fear & Greed ኢንዴክስ",
+    "href": "/am/tools/fear-greed-index"
+   },
+   {
+    "text": "የ Forex ሪቤት ንጽጽር 2026 — በብሮከር በአንድ ሎት የሚገኝ ሪቤት",
+    "href": "/am/so-sanh-hoan-phi-cac-san"
+   },
+   {
+    "text": "አካውንትዎ በ BackComTrader ስር መሆኑን ያረጋግጡ",
+    "href": "/am/tools/account-checker"
+   }
+  ]
+ },
+ "calc": {
+  "eyebrow": "የሪቤት ማስያ",
+  "title": "በየወሩ ምን ያህል እያጡ ነው?",
+  "sub": "ብሮከርዎን ይምረጡ እና የግብይት መጠንዎን ያስገቡ፤ ምን ያህል ሊመለስልዎት እንደሚገባ ይመልከቱ።",
+  "feeForex": 7,
+  "feeCrypto": 0.0005,
+  "labelForex": "የተገበያዩት ሎቶች / በወር",
+  "labelCrypto": "የግብይት መጠን / በወር",
+  "suffixForex": "ሎቶች",
+  "barForex": "የእርስዎ Backcom ተመን",
+  "tileForex": "Backcom / በወር",
+  "lossMonth": "በየወሩ እያጡ ነው",
+  "lossYear": "በየዓመቱ እያጡ ነው",
+  "brokers": [
+   {
+    "name": "OKX",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/okx?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-okx",
+    "logo": "https://backcom.io/wp-content/uploads/2025/06/okx-logo-300x300.png"
+   },
+   {
+    "name": "Bybit",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/bybit?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bybit",
+    "logo": "https://backcom.io/wp-content/uploads/2025/07/bybit-logo-white-1-300x300.png"
+   },
+   {
+    "name": "BingX",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/bingx?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bingx",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/bingx-300x300.png"
+   },
+   {
+    "name": "Binance",
+    "market": "crypto",
+    "rebate": 30,
+    "perLot": null,
+    "url": "https://go.backcom.io/binance?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-binance",
+    "logo": "https://backcom.io/wp-content/uploads/2025/06/binance-square-300x300.png"
+   },
+   {
+    "name": "Bitget",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/bitget?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bitget",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/bitget-300x300.png"
+   },
+   {
+    "name": "MEXC",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/mexc?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-mexc",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/mexc-square-300x300.png"
+   },
+   {
+    "name": "Gate.io",
+    "market": "crypto",
+    "rebate": 60,
+    "perLot": null,
+    "url": "https://go.backcom.io/gate?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-gate-io",
+    "logo": "https://backcom.io/wp-content/uploads/2025/12/gateio-300x300.png"
+   },
+   {
+    "name": "Kucoin",
+    "market": "crypto",
+    "rebate": 60,
+    "perLot": null,
+    "url": "https://go.backcom.io/kucoin?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-kucoin",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/kucoin-square-300x300.png"
+   },
+   {
+    "name": "Bitunix",
+    "market": "crypto",
+    "rebate": 60,
+    "perLot": null,
+    "url": "https://go.backcom.io/bitunix?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bitunix",
+    "logo": "https://backcom.io/wp-content/uploads/2026/09/bitunix-icon.png"
+   },
+   {
+    "name": "Exness",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 7.96,
+    "url": "https://one.toexness.com/a/bc1000",
+    "logo": "https://backcom.io/wp-content/uploads/2026/01/exness.jpeg"
+   },
+   {
+    "name": "XM",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18,
+    "url": "/am/go/xm",
+    "logo": "https://backcom.io/wp-content/uploads/2025/12/xm.png"
+   },
+   {
+    "name": "Vantage",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18,
+    "url": "/am/go/vantage",
+    "logo": "https://backcom.io/wp-content/uploads/2026/03/idQAXq_VIl_logos.jpeg"
+   },
+   {
+    "name": "HFM",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18,
+    "url": "https://go.backcom.io/hfmmarkup?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-hfm",
+    "logo": "https://backcom.io/wp-content/uploads/2025/05/hfm.jpg"
+   },
+   {
+    "name": "ECMarkets",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 38,
+    "url": "https://go.backcom.io/ecmarkets?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-ecmarkets",
+    "logo": "https://backcom.io/wp-content/uploads/2026/04/ec-markets.jpeg"
+   },
+   {
+    "name": "IC Markets",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 4,
+    "url": "https://go.backcom.io/icmarkets?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-icmarkets",
+    "logo": "https://backcom.io/wp-content/uploads/2026/08/ICMarkets.png"
+   },
+   {
+    "name": "VTMarkets",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 12.8,
+    "url": "https://go.backcom.io/vtmarkets?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-vtmarkets",
+    "logo": "https://backcom.io/wp-content/uploads/2026/04/vtmarkets.png"
+   },
+   {
+    "name": "Ultima",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 22.4,
+    "url": "https://go.backcom.io/ultima?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-ultima",
+    "logo": "https://backcom.io/wp-content/uploads/2025/12/ultima.jpeg"
+   },
+   {
+    "name": "Tickmill",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 16,
+    "url": "https://go.backcom.io/tickmill?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-tickmill",
+    "logo": "https://backcom.io/media/2026/11/tickmill-logo.webp"
+   },
+   {
+    "name": "TMGM",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18.4,
+    "url": "https://go.backcom.io/tmgm-standard?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-tmgm",
+    "logo": "https://backcom.io/media/2026/11/tmgm-logo.webp"
+   }
+  ]
+ },
+ "calcUi": {
+  "copy": "ቅዳ",
+  "copied": "ተቀድቷል",
+  "more": "ተጨማሪ ይመልከቱ",
+  "allExchanges": "ሁሉም ኤክስቼንጆች",
+  "consult": "ነፃ ምክክር ያግኙ",
+  "calcBroker": "ብሮከር ይምረጡ",
+  "calcMonth": "በወር",
+  "calcYear": "በዓመት",
+  "calcCta": "ሪቤት ማግኘት ይጀምሩ",
+  "perLot": "/lot",
+  "faqCta": "አሁንም ጥያቄ አለዎት?",
+  "stats": "እውነተኛ አኃዞች",
+  "readMore": "ያንብቡ",
+  "allPosts": "ሁሉም ጽሑፎች",
+  "allBonus": "ሁሉም ቅናሾች",
+  "quick": "ፈጣን አገናኞች",
+  "heroSub": "የ BackComTrader አጋር ኮዶችን በመጠቀም በ Forex እስከ 100% የ IB ኮሚሽን፣ በክሪፕቶ ደግሞ እስከ 60% የግብይት ክፍያ ይመለስልዎታል — በራስ-ሰር፣ በግልጽነት እና ዕድሜ ልክ።"
+ },
+ "ex": {
+  "title": "ብሮከርዎን ይምረጡ",
+  "sub": "በ BackComTrader የአጋር ኮድ በኩል በብሮከር ይመዝገቡ እና እስከ 100% የ IB ኮሚሽን ይመለስልዎታል፤ በየቀኑ በራስ-ሰር ይከፈላል።",
+  "tabs": [
+   {
+    "key": "forex",
+    "label": "Forex"
+   },
+   {
+    "key": "crypto",
+    "label": "ክሪፕቶ"
+   }
+  ],
+  "note": {
+   "html": "<b>ማሳሰቢያ፦</b> BackComTrader ራሱን የቻለ የሪቤት መካከለኛ ነው፤ ኢንቨስትመንት አንጠይቅም ወይም ምንም ዓይነት ትርፍ ቃል አንገባም። እንደ ዓለም አቀፍ መድረክ በሚኖሩበት አገር ሕጎች የመታዘዝ ኃላፊነት የእርስዎ ነው። የክሪፕቶና የ Forex ግብይት ከፍተኛ ስጋት ያለው ነው።",
+   "more": "/am/risk-disclaimer",
+   "moreText": "ተጨማሪ ይወቁ"
+  },
+  "groups": [
+   {
+    "market": "crypto",
+    "cards": [
+     {
+      "name": "OKX",
+      "href": "/am/exchange/okx",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/06/okx-logo-300x300.png",
+       "webp": null,
+       "alt": "OKX"
+      },
+      "rating": "4.8",
+      "joined": "1,210 + ተቀላቅለዋል",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "VIPBACKCOM",
+       "url": "https://www.okx.com/join/VIPBACKCOM",
+       "label": "የሪፈራል ኮድ፦"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "ራስ-ሰር ሪቤት፦",
+        "val": "20% በየሰዓቱ",
+        "hi": false
+       },
+       {
+        "label": "ሳምንታዊ ሪቤት፦",
+        "val": "30% ሰኞ ላይ",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "ሪቤት፦",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "በየቀኑ",
+       "method": "የኤክስቼንጅ አካውንት",
+       "minimum": "ዝቅተኛ መጠን የለም",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ ይመዝገቡ",
+        "href": "https://go.backcom.io/okx?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-okx",
+        "primary": true
+       },
+       {
+        "text": "መመሪያ",
+        "href": "/am/exchange/okx",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "የ OKX አካውንትዎን በ BackComTrader የሪፈራል ሊንክ ይክፈቱ (የሪፈራል ኮድ፦ <strong>VIPBACKCOM</strong>)።",
+          "በ OKX ላይ ከተጠየቀ KYC (የአካውንት ማረጋገጫ) ያጠናቅቁ።",
+          "እያንዳንዱ ግብይት እንዲከታተል የአካውንትዎን UID በ BackComTrader መተግበሪያ ውስጥ ያገናኙ።",
+          "እንደተለመደው ገንዘብ አስገብተው ይገበያዩ — የ OKX ሪቤትዎ በራስ-ሰር ገቢ ይደረጋል።"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "የ BackComTrader <strong>Reconnect Users</strong> ሊንክን ይክፈቱ እና ከ BackComTrader ጋር ለማገናኘት ቀድሞ በሚጠቀሙት የ OKX አካውንት ይግቡ፦<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Reconnect Users ሊንክ</span><span class=\"bc-cf-val\"><a href=\"https://okx.com/ul/f1IP61?channelId=25832986&amp;rebindCode=S1XU7W3K\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"okx\" data-track-link=\"rebind\">okx.com/ul/f1IP61?channelId=25832986&amp;rebindCode=S1XU7W3K</a></span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"https://okx.com/ul/f1IP61?channelId=25832986&amp;rebindCode=S1XU7W3K\" data-done=\"ተቀድቷል\" aria-label=\"ቅዳ፦ Reconnect Users ሊንክ\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "ካገናኙ በኋላ OKX እስኪያጸድቀው ድረስ ይጠብቁ — ማጽደቂያዎች ብዙውን ጊዜ በ<strong>15:00 UTC</strong> አካባቢ ይመጣሉ።",
+          "እያንዳንዱ ግብይት እንዲከታተል የአካውንትዎን UID በ BackComTrader መተግበሪያ ውስጥ ያገናኙ።",
+          "እንደተለመደው ይገበያዩ — ሊንኩ እንደተረጋገጠ ሪቤት መጠራቀም ይጀምራል።"
+         ]
+        }
+       ],
+       "note": "<strong>ማሳሰቢያ፦</strong> በአሳሽ በኩል ከተመዘገቡ የሪፈራል ሊንኩ እንዳይጠፋ <strong>የኢንኮግኒቶ ታብ</strong> ይክፈቱ። ሲመዘገቡ የሪፈራል ኮዱን “<strong>VIPBACKCOM</strong>” ቢያስገቡ ይመረጣል።",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Bybit",
+      "href": "/am/exchange/bybit",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/07/bybit-logo-white-1-300x300.png",
+       "webp": null,
+       "alt": "Bybit"
+      },
+      "rating": "4.8",
+      "joined": "1,000 + ተቀላቅለዋል",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "VIPBACKCOM",
+       "url": "https://partner.bybit.com/b/VIPBACKCOM",
+       "label": "የሪፈራል ኮድ፦"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "ራስ-ሰር ሪቤት፦",
+        "val": "—",
+        "hi": false
+       },
+       {
+        "label": "ሳምንታዊ ሪቤት፦",
+        "val": "50% ሰኞ ላይ",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "ሪቤት፦",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "በየሰኞው",
+       "method": "የኤክስቼንጅ አካውንት",
+       "minimum": "ዝቅተኛ መጠን የለም",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ ይመዝገቡ",
+        "href": "https://go.backcom.io/bybit?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bybit",
+        "primary": true
+       },
+       {
+        "text": "መመሪያ",
+        "href": "/am/exchange/bybit",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "የ Bybit አካውንትዎን በ BackComTrader የሪፈራል ሊንክ ይክፈቱ (የሪፈራል ኮድ፦ <strong>VIPBACKCOM</strong>)።",
+          "በ Bybit ላይ ከተጠየቀ KYC (የአካውንት ማረጋገጫ) ያጠናቅቁ።",
+          "እያንዳንዱ ግብይት እንዲከታተል የአካውንትዎን UID በ BackComTrader መተግበሪያ ውስጥ ያገናኙ።",
+          "እንደተለመደው ገንዘብ አስገብተው ይገበያዩ — የ Bybit ሪቤትዎ በራስ-ሰር ገቢ ይደረጋል።"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "<strong>አዲስ የኢሜይል አድራሻ</strong> በመጠቀም በ<a href=\"https://go.backcom.io/bybit?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-bybit\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"bybit\" data-track-link=\"have\">BackComTrader ሊንክ</a> በኩል አዲስ የ Bybit አካውንት ይክፈቱ (የሪፈራል ኮድ፦ <strong>VIPBACKCOM</strong>)።",
+          "KYC (የማንነት ማረጋገጫዎን) ከድሮው የ Bybit አካውንትዎ ወደ አዲሱ ያስተላልፉ።",
+          "እያንዳንዱ ግብይት እንዲከታተል የአካውንትዎን UID በ BackComTrader መተግበሪያ ውስጥ ያገናኙ።",
+          "እንደተለመደው ይገበያዩ — ሊንኩ እንደተረጋገጠ ሪቤት መጠራቀም ይጀምራል።"
+         ]
+        }
+       ],
+       "note": "<strong>ማሳሰቢያ፦</strong> በአሳሽ በኩል ከተመዘገቡ የሪፈራል ሊንኩ እንዳይጠፋ <strong>የኢንኮግኒቶ ታብ</strong> ይክፈቱ። ሲመዘገቡ የሪፈራል ኮዱን “<strong>VIPBACKCOM</strong>” ቢያስገቡ ይመረጣል።",
+       "haveCodes": [
+        "VIPBACKCOM"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "BingX",
+      "href": "/am/exchange/bingx",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/bingx-300x300.png",
+       "webp": null,
+       "alt": "BingX"
+      },
+      "rating": "4.6",
+      "joined": "490 + ተቀላቅለዋል",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "DEQWVR0B",
+       "url": "https://bingx.com/invite/DEQWVR0B/",
+       "label": "የሪፈራል ኮድ፦"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "ራስ-ሰር ሪቤት፦",
+        "val": "50% በየቀኑ",
+        "hi": false
+       },
+       {
+        "label": "ሳምንታዊ ሪቤት፦",
+        "val": "—",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "ሪቤት፦",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "በየቀኑ",
+       "method": "የኤክስቼንጅ አካውንት",
+       "minimum": "ዝቅተኛ መጠን የለም",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ ይመዝገቡ",
+        "href": "https://go.backcom.io/bingx?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bingx",
+        "primary": true
+       },
+       {
+        "text": "መመሪያ",
+        "href": "/am/exchange/bingx",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "የ BingX አካውንትዎን በ BackComTrader የሪፈራል ሊንክ ይክፈቱ (የሪፈራል ኮድ፦ <strong>DEQWVR0B</strong>)።",
+          "በ BingX ላይ ከተጠየቀ KYC (የአካውንት ማረጋገጫ) ያጠናቅቁ።",
+          "እያንዳንዱ ግብይት እንዲከታተል የአካውንትዎን UID በ BackComTrader መተግበሪያ ውስጥ ያገናኙ።",
+          "እንደተለመደው ገንዘብ አስገብተው ይገበያዩ — የ BingX ሪቤትዎ በራስ-ሰር ገቢ ይደረጋል።"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "<strong>አዲስ የኢሜይል አድራሻ</strong> በመጠቀም በ<a href=\"https://go.backcom.io/bingx?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-bingx\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"bingx\" data-track-link=\"have\">BackComTrader ሊንክ</a> በኩል አዲስ የ BingX አካውንት ይክፈቱ (የሪፈራል ኮድ፦ <strong>DEQWVR0B</strong>)።",
+          "KYC (የማንነት ማረጋገጫዎን) ከድሮው የ BingX አካውንትዎ ወደ አዲሱ ያስተላልፉ።",
+          "እያንዳንዱ ግብይት እንዲከታተል የአካውንትዎን UID በ BackComTrader መተግበሪያ ውስጥ ያገናኙ።",
+          "እንደተለመደው ይገበያዩ — ሊንኩ እንደተረጋገጠ ሪቤት መጠራቀም ይጀምራል።"
+         ]
+        }
+       ],
+       "note": "<strong>ማሳሰቢያ፦</strong> በአሳሽ በኩል ከተመዘገቡ የሪፈራል ሊንኩ እንዳይጠፋ <strong>የኢንኮግኒቶ ታብ</strong> ይክፈቱ። ሲመዘገቡ የሪፈራል ኮዱን “<strong>DEQWVR0B</strong>” ቢያስገቡ ይመረጣል።",
+       "haveCodes": [
+        "DEQWVR0B"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Binance",
+      "href": "/am/exchange/binance",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/06/binance-square-300x300.png",
+       "webp": null,
+       "alt": "Binance"
+      },
+      "rating": "4.8",
+      "joined": "1,480 + ተቀላቅለዋል",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "BCVIP",
+       "url": "https://www.binance.com/join?ref=BCVIP",
+       "label": "የሪፈራል ኮድ፦"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "ራስ-ሰር ሪቤት፦",
+        "val": "—",
+        "hi": false
+       },
+       {
+        "label": "ሳምንታዊ ሪቤት፦",
+        "val": "30% ሰኞ ላይ",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "ሪቤት፦",
+       "val": "እስከ 30%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "በየሰኞው",
+       "method": "የኤክስቼንጅ አካውንት",
+       "minimum": "ዝቅተኛ መጠን የለም",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ ይመዝገቡ",
+        "href": "https://go.backcom.io/binance?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-binance",
+        "primary": true
+       },
+       {
+        "text": "መመሪያ",
+        "href": "/am/exchange/binance",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "የ Binance አካውንትዎን በ BackComTrader የሪፈራል ሊንክ ይክፈቱ (የሪፈራል ኮድ፦ <strong>BCVIP</strong>)።",
+          "በ Binance ላይ ከተጠየቀ KYC (የአካውንት ማረጋገጫ) ያጠናቅቁ።",
+          "እያንዳንዱ ግብይት እንዲከታተል የአካውንትዎን UID በ BackComTrader መተግበሪያ ውስጥ ያገናኙ።",
+          "እንደተለመደው ገንዘብ አስገብተው ይገበያዩ — የ Binance ሪቤትዎ በራስ-ሰር ገቢ ይደረጋል።"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ul",
+         "items": [
+          "<strong>ባለፉት 30 ቀናት ውስጥ የተከፈተ አካውንት</strong>፣ ምንም ተቀማጭ፣ ምንም ግብይት እና እስካሁን የሪፈራል ኮድ ከሌለው፦ <a href=\"https://www.binance.com/en/activity/referral/bind-ref\" target=\"_blank\" rel=\"nofollow noopener\">የ Binance የሪፈራል ማገናኛ ገጽን</a> ይክፈቱ እና <strong>BCVIP</strong> ያስገቡ — አዲስ አካውንት አያስፈልግም።",
+          "<strong>ከ90 ቀናት በላይ የሆነው አካውንት</strong> ሪፈራር ኖሮት የማያውቅ እና ባለፉት 90 ቀናት ውስጥ ግብይት ካላደረገ፦ በ<a href=\"https://go.backcom.io/binance?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-binance\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"binance\" data-track-link=\"have\">BackComTrader ሊንክ</a> ይግቡ እና <strong>Bind Now</strong> ን ይጫኑ።",
+          "<strong>ሌላ ማንኛውም ሁኔታ፦</strong> Binance ነባር ሪፈራር እንዲቀየር አይፈቅድም፣ በተመሳሳይ መታወቂያ የተከፈተ አዲስ አካውንት ደግሞ Binance ሪቤቱን ሊሰርዘው ይችላል። ሌላ ማንኛውንም ነገር ከማድረግዎ በፊት BackComTraderን ያነጋግሩ።",
+          "ከተገናኘ በኋላ፦ እያንዳንዱ ግብይት እንዲከታተል የአካውንትዎን UID በ BackComTrader መተግበሪያ ውስጥ ያገናኙ።"
+         ]
+        }
+       ],
+       "note": "<strong>ማሳሰቢያ፦</strong> በአሳሽ በኩል ከተመዘገቡ የሪፈራል ሊንኩ እንዳይጠፋ <strong>የኢንኮግኒቶ ታብ</strong> ይክፈቱ። ሲመዘገቡ የሪፈራል ኮዱን “<strong>BCVIP</strong>” ቢያስገቡ ይመረጣል።",
+       "haveCodes": [
+        "BCVIP"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Bitget",
+      "href": "/am/exchange/bitget",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/bitget-300x300.png",
+       "webp": null,
+       "alt": "Bitget"
+      },
+      "rating": "4.6",
+      "joined": "740 + ተቀላቅለዋል",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "backcom50",
+       "url": "https://partner.bitget.com/bg/backcom50",
+       "label": "የሪፈራል ኮድ፦"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "ራስ-ሰር ሪቤት፦",
+        "val": "20% በየቀኑ",
+        "hi": false
+       },
+       {
+        "label": "ሳምንታዊ ሪቤት፦",
+        "val": "30% ሰኞ ላይ",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "ሪቤት፦",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "በየቀኑ",
+       "method": "የኤክስቼንጅ አካውንት",
+       "minimum": "ዝቅተኛ መጠን የለም",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ ይመዝገቡ",
+        "href": "https://go.backcom.io/bitget?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bitget",
+        "primary": true
+       },
+       {
+        "text": "መመሪያ",
+        "href": "/am/exchange/bitget",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "የ Bitget አካውንትዎን በ BackComTrader የሪፈራል ሊንክ ይክፈቱ (የሪፈራል ኮድ፦ <strong>BACKCOM50</strong>)።",
+          "በ Bitget ላይ ከተጠየቀ KYC (የአካውንት ማረጋገጫ) ያጠናቅቁ።",
+          "እያንዳንዱ ግብይት እንዲከታተል የአካውንትዎን UID በ BackComTrader መተግበሪያ ውስጥ ያገናኙ።",
+          "እንደተለመደው ገንዘብ አስገብተው ይገበያዩ — የ Bitget ሪቤትዎ በራስ-ሰር ገቢ ይደረጋል።"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "ቀደም ብለው የተከፈቱ አካውንቶች ብዙውን ጊዜ ከሌላ ሪፈራር ጋር የተሳሰሩ ናቸው — በአብዛኛው ሁኔታ በ BackComTrader ሊንክ (ኮድ፦ <strong>BACKCOM50</strong>) በአዲስ የኢሜይል አድራሻ አዲስ የ Bitget አካውንት ያስፈልግዎታል።",
+          "KYC ን በብሔራዊ መታወቂያ ካርድ / በመንጃ ፈቃድ / በፓስፖርት ያጠናቅቁ።",
+          "አካውንቱ በትክክል መገናኘቱን እንድናረጋግጥ የ Bitget UID ዎን ለ BackComTrader ድጋፍ ይላኩ።",
+          "እንደተለመደው ይገበያዩ — ሊንኩ እንደተረጋገጠ ሪቤት መጠራቀም ይጀምራል።"
+         ]
+        }
+       ],
+       "note": "<strong>ማሳሰቢያ፦</strong> በአሳሽ በኩል ከተመዘገቡ የሪፈራል ሊንኩ እንዳይጠፋ <strong>የኢንኮግኒቶ ታብ</strong> ይክፈቱ። ሲመዘገቡ የሪፈራል ኮዱን “<strong>BACKCOM50</strong>” ቢያስገቡ ይመረጣል።",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "MEXC",
+      "href": "/am/exchange/mexc",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/mexc-square-300x300.png",
+       "webp": null,
+       "alt": "MEXC"
+      },
+      "rating": "4.4",
+      "joined": "580 + ተቀላቅለዋል",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "mexc-backcomio",
+       "url": "https://www.mexc.com/acquisition/custom-sign-up?shareCode=mexc-backcomio",
+       "label": "የሪፈራል ኮድ፦"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "ራስ-ሰር ሪቤት፦",
+        "val": "20% በየቀኑ",
+        "hi": false
+       },
+       {
+        "label": "ሳምንታዊ ሪቤት፦",
+        "val": "30% ሰኞ ላይ",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "ሪቤት፦",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "በየቀኑ",
+       "method": "የኤክስቼንጅ አካውንት",
+       "minimum": "ዝቅተኛ መጠን የለም",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ ይመዝገቡ",
+        "href": "https://go.backcom.io/mexc?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-mexc",
+        "primary": true
+       },
+       {
+        "text": "መመሪያ",
+        "href": "/am/exchange/mexc",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "የ MEXC አካውንትዎን በ BackComTrader የሪፈራል ሊንክ ይክፈቱ (የሪፈራል ኮድ፦ <strong>mexc-backcomio</strong>)።",
+          "በ MEXC ላይ ከተጠየቀ KYC (የአካውንት ማረጋገጫ) ያጠናቅቁ።",
+          "እያንዳንዱ ግብይት እንዲከታተል የአካውንትዎን UID በ BackComTrader መተግበሪያ ውስጥ ያገናኙ።",
+          "እንደተለመደው ገንዘብ አስገብተው ይገበያዩ — የ MEXC ሪቤትዎ በራስ-ሰር ገቢ ይደረጋል።"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ul",
+         "items": [
+          "<strong>ባለፉት 30 ቀናት ውስጥ የተከፈተ ሪፈራር የሌለው አካውንት</strong>፦ ወደ Help Center → <a href=\"https://www.mexc.com/support/bind-inviter\" target=\"_blank\" rel=\"nofollow noopener\">Self-Service Referrer Linking</a> ይሂዱ፣ <strong>mexc-backcomio</strong> ያስገቡ፣ <strong>Confirm Linking</strong> ን ይጫኑ፣ ከዚያ My Invites → My Referrer ን ይፈትሹ። ካልተሳካ ከ30ኛው ቀን በፊት የ MEXC ድጋፍን ያነጋግሩ።",
+          "<strong>የቆየ አካውንት ወይም ሪፈራር ያለው አካውንት፦</strong> በ<a href=\"https://go.backcom.io/mexc?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-mexc\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"mexc\" data-track-link=\"have\">BackComTrader ሊንክ</a> በኩል በተለየ ኢሜይል ወይም ስልክ ቁጥር ሁለተኛ የ MEXC አካውንት ይክፈቱ እና በራስዎ መታወቂያ KYC ያጠናቅቁ (MEXC በአንድ ሰው እስከ 2 የተረጋገጡ አካውንቶችን ይፈቅዳል)። ገንዘብዎን ያስተላልፉ እና በአዲሱ አካውንት ይገበያዩ።",
+          "እያንዳንዱ ግብይት እንዲከታተል የአካውንትዎን UID በ BackComTrader መተግበሪያ ውስጥ ያገናኙ።"
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>ማሳሰቢያ፦</strong> በራስዎ ሁለት የ MEXC አካውንቶች መካከል አይገበያዩ።"
+        }
+       ],
+       "note": "<strong>ማሳሰቢያ፦</strong> በአሳሽ በኩል ከተመዘገቡ የሪፈራል ሊንኩ እንዳይጠፋ <strong>የኢንኮግኒቶ ታብ</strong> ይክፈቱ። ሲመዘገቡ የሪፈራል ኮዱን “<strong>mexc-backcomio</strong>” ቢያስገቡ ይመረጣል።",
+       "haveCodes": [
+        "mexc-backcomio"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Gate.io",
+      "href": "/am/exchange/gate-io",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/12/gateio-300x300.png",
+       "webp": null,
+       "alt": "Gate.io"
+      },
+      "rating": "4.6",
+      "joined": "430 + ተቀላቅለዋል",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "BACKCOMTRADER",
+       "url": "https://www.gate.com/share/BCGLOBAL",
+       "label": "የሪፈራል ኮድ፦"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "ራስ-ሰር ሪቤት፦",
+        "val": "20% በየቀኑ",
+        "hi": false
+       },
+       {
+        "label": "ሳምንታዊ ሪቤት፦",
+        "val": "40% ሰኞ ላይ",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "ሪቤት፦",
+       "val": "60%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "በየቀኑ",
+       "method": "የኤክስቼንጅ አካውንት",
+       "minimum": "ዝቅተኛ መጠን የለም",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ ይመዝገቡ",
+        "href": "https://go.backcom.io/gate?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-gate-io",
+        "primary": true
+       },
+       {
+        "text": "መመሪያ",
+        "href": "/am/exchange/gate-io",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "የ Gate.io አካውንትዎን በ BackComTrader የሪፈራል ሊንክ ይክፈቱ (የሪፈራል ኮድ፦ <strong>BACKCOMTRADER</strong>)።",
+          "በ Gate.io ላይ ከተጠየቀ KYC (የአካውንት ማረጋገጫ) ያጠናቅቁ።",
+          "እያንዳንዱ ግብይት እንዲከታተል የአካውንትዎን UID በ BackComTrader መተግበሪያ ውስጥ ያገናኙ።",
+          "እንደተለመደው ገንዘብ አስገብተው ይገበያዩ — የ Gate.io ሪቤትዎ በራስ-ሰር ገቢ ይደረጋል።"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Gate ከተመዘገቡ በኋላ ሪፈራር መጨመርን ወይም መቀየርን አይፈቅድም። በ<a href=\"https://go.backcom.io/gate?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-gate-io\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"gate-io\" data-track-link=\"have\">BackComTrader ሊንክ</a> (የሪፈራል ኮድ፦ <strong>BACKCOMTRADER</strong>) በተለየ ኢሜይል ወይም ስልክ ቁጥር አዲስ የ Gate አካውንት ይክፈቱ።",
+          "በአዲሱ አካውንት KYC ያጠናቅቁ። መታወቂያዎ በድሮው አካውንት ላይ ጥቅም ላይ በመዋሉ Gate ውድቅ ካደረገው፦ ገንዘብዎን በሙሉ ያውጡ፣ ድሮውን አካውንት ይሰርዙ (Account Center → Security → Manage Account → Delete Account)፣ ከዚያ KYC ን እንደገና ያጠናቅቁ።",
+          "እያንዳንዱ ግብይት እንዲከታተል የአካውንትዎን UID በ BackComTrader መተግበሪያ ውስጥ ያገናኙ።"
+         ]
+        }
+       ],
+       "note": "<strong>ማሳሰቢያ፦</strong> በአሳሽ በኩል ከተመዘገቡ የሪፈራል ሊንኩ እንዳይጠፋ <strong>የኢንኮግኒቶ ታብ</strong> ይክፈቱ። ሲመዘገቡ የሪፈራል ኮዱን “<strong>BACKCOMTRADER</strong>” ቢያስገቡ ይመረጣል።",
+       "haveCodes": [
+        "BACKCOMTRADER"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Kucoin",
+      "href": "/am/exchange/kucoin",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/kucoin-square-300x300.png",
+       "webp": null,
+       "alt": "Kucoin"
+      },
+      "rating": "4.6",
+      "joined": "370 + ተቀላቅለዋል",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "VIPBACKCOM",
+       "url": "https://www.kucoin.com/r/af/VIPBACKCOM",
+       "label": "የሪፈራል ኮድ፦"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "ራስ-ሰር ሪቤት፦",
+        "val": "60% በየቀኑ",
+        "hi": false
+       },
+       {
+        "label": "ሳምንታዊ ሪቤት፦",
+        "val": "—",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "ሪቤት፦",
+       "val": "60%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "በየቀኑ",
+       "method": "የኤክስቼንጅ አካውንት",
+       "minimum": "ዝቅተኛ መጠን የለም",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ ይመዝገቡ",
+        "href": "https://go.backcom.io/kucoin?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-kucoin",
+        "primary": true
+       },
+       {
+        "text": "መመሪያ",
+        "href": "/am/exchange/kucoin",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "የ Kucoin አካውንትዎን በ BackComTrader የሪፈራል ሊንክ ይክፈቱ (የሪፈራል ኮድ፦ <strong>VIPBACKCOM</strong>)።",
+          "በ Kucoin ላይ ከተጠየቀ KYC (የአካውንት ማረጋገጫ) ያጠናቅቁ።",
+          "እያንዳንዱ ግብይት እንዲከታተል የአካውንትዎን UID በ BackComTrader መተግበሪያ ውስጥ ያገናኙ።",
+          "እንደተለመደው ገንዘብ አስገብተው ይገበያዩ — የ Kucoin ሪቤትዎ በራስ-ሰር ገቢ ይደረጋል።"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "<strong>አዲስ የኢሜይል አድራሻ</strong> በመጠቀም በ<a href=\"https://go.backcom.io/kucoin?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-kucoin\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"kucoin\" data-track-link=\"have\">BackComTrader ሊንክ</a> በኩል አዲስ የ KuCoin አካውንት ይክፈቱ (የሪፈራል ኮድ፦ <strong>VIPBACKCOM</strong>)።",
+          "በአዲሱ አካውንት KYC (የማንነት ማረጋገጫ) ያጠናቅቁ።",
+          "እያንዳንዱ ግብይት እንዲከታተል የአካውንትዎን UID በ BackComTrader መተግበሪያ ውስጥ ያገናኙ።",
+          "እንደተለመደው ይገበያዩ — ሊንኩ እንደተረጋገጠ ሪቤት መጠራቀም ይጀምራል።"
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>ማሳሰቢያ፦</strong> KuCoin በአንድ የማንነት ሰነድ አንድ የተረጋገጠ አካውንት ብቻ ይፈቅዳል። በአዲሱ አካውንት KYC ውድቅ ከተደረገ የ KuCoin ድጋፍን ያነጋግሩ።"
+        }
+       ],
+       "note": "<strong>ማሳሰቢያ፦</strong> በአሳሽ በኩል ከተመዘገቡ የሪፈራል ሊንኩ እንዳይጠፋ <strong>የኢንኮግኒቶ ታብ</strong> ይክፈቱ። ሲመዘገቡ የሪፈራል ኮዱን “<strong>VIPBACKCOM</strong>” ቢያስገቡ ይመረጣል።",
+       "haveCodes": [
+        "VIPBACKCOM"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Bitunix",
+      "href": "/am/exchange/bitunix",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/09/bitunix-icon.png",
+       "webp": null,
+       "alt": "Bitunix"
+      },
+      "rating": "",
+      "joined": "",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "vipbackcom",
+       "url": "https://www.bitunix.com/register?vipCode=vipbackcom",
+       "label": "የሪፈራል ኮድ፦"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "ራስ-ሰር ሪቤት፦",
+        "val": "60% ወዲያውኑ",
+        "hi": false
+       },
+       {
+        "label": "ሳምንታዊ ሪቤት፦",
+        "val": "—",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "ሪቤት፦",
+       "val": "60%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": null,
+       "method": "የኤክስቼንጅ አካውንት",
+       "minimum": "ዝቅተኛ መጠን የለም",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ ይመዝገቡ",
+        "href": "https://go.backcom.io/bitunix?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bitunix",
+        "primary": true
+       },
+       {
+        "text": "መመሪያ",
+        "href": "/am/exchange/bitunix",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "የ Bitunix አካውንትዎን በ BackComTrader የሪፈራል ሊንክ ይክፈቱ (የሪፈራል ኮድ፦ <strong>vipbackcom</strong>)።",
+          "በ Bitunix ላይ ከተጠየቀ KYC (የአካውንት ማረጋገጫ) ያጠናቅቁ።",
+          "እያንዳንዱ ግብይት እንዲከታተል የአካውንትዎን UID በ BackComTrader መተግበሪያ ውስጥ ያገናኙ።",
+          "እንደተለመደው ገንዘብ አስገብተው ይገበያዩ — የ Bitunix ሪቤትዎ በራስ-ሰር ገቢ ይደረጋል።"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "<strong>አዲስ የኢሜይል አድራሻ</strong> በመጠቀም በ<a href=\"https://go.backcom.io/bitunix?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-bitunix\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"bitunix\" data-track-link=\"have\">BackComTrader ሊንክ</a> በኩል አዲስ የ Bitunix አካውንት ይክፈቱ (የሪፈራል ኮድ፦ <strong>vipbackcom</strong>)።",
+          "በአዲሱ አካውንት KYC (የማንነት ማረጋገጫ) ያጠናቅቁ።",
+          "እያንዳንዱ ግብይት እንዲከታተል የአካውንትዎን UID በ BackComTrader መተግበሪያ ውስጥ ያገናኙ።",
+          "እንደተለመደው ይገበያዩ — ሊንኩ እንደተረጋገጠ ሪቤት መጠራቀም ይጀምራል።"
+         ]
+        }
+       ],
+       "note": "<strong>ማሳሰቢያ፦</strong> በአሳሽ በኩል ከተመዘገቡ የሪፈራል ሊንኩ እንዳይጠፋ <strong>የኢንኮግኒቶ ታብ</strong> ይክፈቱ። ሲመዘገቡ የሪፈራል ኮዱን “<strong>vipbackcom</strong>” ቢያስገቡ ይመረጣል።",
+       "haveCodes": [
+        "vipbackcom"
+       ],
+       "openNew": null
+      },
+      "links": []
+     }
+    ],
+    "notice": null,
+    "all": null
+   },
+   {
+    "market": "forex",
+    "cards": [
+     {
+      "name": "Exness",
+      "href": "/am/broker/exness",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/01/exness-300x300.jpeg",
+       "webp": null,
+       "alt": "Exness"
+      },
+      "rating": "4.8",
+      "joined": "1,250 + ተቀላቅለዋል",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "bc1000",
+       "url": "https://one.toexness.com/a/bc1000",
+       "label": "የሪፈራል ኮድ፦"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "ክፍያ፦",
+        "val": "በየቀኑ",
+        "hi": false
+       },
+       {
+        "label": "ዘዴ፦",
+        "val": "እስከ $34/ሎት",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom፦",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "ባለብዙ ንብረት",
+       "payout": "በየቀኑ",
+       "method": "የግብይት አካውንት",
+       "minimum": "ዝቅተኛ መጠን የለም",
+       "currency": "USD/USC",
+       "time": "በየቀኑ ማለዳ (UTC)"
+      },
+      "cta": [
+       {
+        "text": "+ ይመዝገቡ",
+        "href": "https://one.toexness.com/a/bc1000",
+        "primary": true
+       },
+       {
+        "text": "መመሪያ",
+        "href": "/am/broker/exness",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "bMIuK2nJ0fk",
+        "title": "ዕለታዊ 100% ሪቤት ለማግኘት አዲስ የ Exness አካውንት እንዴት እንደሚከፍቱ"
+       },
+       "have": {
+        "id": "g_Tc_Kw1SdM",
+        "title": "የ Exness IB ዎን ወደ BackComTrader ለሪቤት እንዴት እንደሚያስተላልፉ"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "የ Exness አካውንትዎን በ BackComTrader የሪፈራል ሊንክ ይክፈቱ (የሪፈራል ኮድ፦ <strong>bc1000</strong>)።",
+          "KYC (የአካውንት ማረጋገጫ) ከሦስት ሰነዶች በአንዱ ያጠናቅቁ፦ ብሔራዊ መታወቂያ ካርድ፣ መንጃ ፈቃድ ወይም ፓስፖርት።",
+          "እንደተለመደው ገንዘብ አስገብተው ይገበያዩ — የ Exness ሪቤትዎ በራስ-ሰር በቀጥታ ወደ የግብይት አካውንትዎ ገቢ ይደረጋል።"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "p",
+         "html": "አማራጭ 1 — የሚመከር፦ በተለየ ኢሜይል አዲስ አካውንት ይክፈቱ"
+        },
+        {
+         "kind": "ol",
+         "items": [
+          "አዲስ የኢሜይል አድራሻ በመጠቀም በ BackComTrader የሪፈራል ሊንክ (ኮድ፦ <strong>bc1000</strong>) አዲስ የ Exness አካውንት ይክፈቱ።",
+          "KYC ን በብሔራዊ መታወቂያ ካርድ / በመንጃ ፈቃድ / በፓስፖርት ያጠናቅቁ። Exness ለበርካታ የ Exness አካውንቶች (እያንዳንዱ በአንድ ኢሜይል) ተመሳሳይ ስልክ ቁጥርና የማረጋገጫ ሰነዶችን እንዲጠቀሙ ይፈቅዳል — ስለዚህ ሪቤት ማግኘት ለመጀመር አዲስ ኢሜይል ብቻ በቂ ነው።",
+          "እንደተለመደው ገንዘብ አስገብተው ይገበያዩ።"
+         ]
+        },
+        {
+         "kind": "p",
+         "html": "አማራጭ 2 — አዲስ አካውንት ካልፈለጉ አጋርን ይቀይሩ (IB ይቀይሩ)"
+        },
+        {
+         "kind": "ol",
+         "items": [
+          "ወደ Exness አካውንትዎ ይግቡ፣ ወደ <strong>Profile</strong> ይሂዱ፣ ከዚያ <strong>Live Chat</strong> ን ይምረጡ።",
+          "የአጋር ኮድ ለውጥ ለመጠየቅ <strong>“Change partner”</strong> የሚለውን ትዕዛዝ ይላኩ።",
+          "ቦቱ የሚልከውን ሊንክ ጠቅ ያድርጉ እና የአጋር መቀየሪያ ፓነሉን ይክፈቱ፤ ወደ Exness ይግቡ፣ ከዚያ ተመልሰው ሊንኩን አንድ ጊዜ እንደገና ጠቅ ያድርጉ።",
+          "ምክንያቱን <strong>“Trading signals”</strong> ይምረጡ እና የአጋር ሊንኩን ይለጥፉ፦ https://one.toexness.com/a/bc1000።",
+          "<strong>Send</strong> ን ጠቅ ያድርጉ እና Exness እስኪገመግም ይጠብቁ — የውጤት ኢሜይሉ ብዙውን ጊዜ በ3 የሥራ ቀናት ውስጥ ይደርሳል። Exness የአጋር ለውጡን ሊያጸድቅ ወይም ውድቅ ሊያደርግ ይችላል።",
+          "Exness ካጸደቀ በኋላ አዲስ የ MT4/MT5 አካውንት ይክፈቱና በእሱ ላይ በመገበያየት Backcom ያግኙ።"
+         ]
+        }
+       ],
+       "note": "<strong>ማሳሰቢያ፦</strong> በአሳሽ በኩል ከተመዘገቡ የሪፈራል ሊንኩ እንዳይጠፋ <strong>የኢንኮግኒቶ ታብ</strong> ይክፈቱ። ሲመዘገቡ <strong>የሪፈራል ኮዱን “bc1000”</strong> ቢያስገቡ ይመረጣል።",
+       "haveCodes": [
+        "bc1000"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "XM",
+      "href": "/am/broker/xm",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/12/xm-300x300.png",
+       "webp": null,
+       "alt": "XM"
+      },
+      "rating": "4.6",
+      "joined": "900 + ተቀላቅለዋል",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "BACKCOMTRADER",
+       "url": "/am/go/xm",
+       "label": "የሪፈራል ኮድ፦"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "ክፍያ፦",
+        "val": "በየቀኑ",
+        "hi": false
+       },
+       {
+        "label": "ዘዴ፦",
+        "val": "እስከ $81/ሎት",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom፦",
+       "val": "90%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "ማርኬት ሜከር",
+       "payout": "በየቀኑ",
+       "method": "የእኔ ዋሌት",
+       "minimum": "ዝቅተኛ መጠን የለም",
+       "currency": "USD",
+       "time": "በየቀኑ 01:00–02:00 UTC"
+      },
+      "cta": [
+       {
+        "text": "+ ይመዝገቡ",
+        "href": "/am/go/xm",
+        "primary": true
+       },
+       {
+        "text": "መመሪያ",
+        "href": "/am/broker/xm",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "Tfdsutld3tI",
+        "title": "ሪቤት ለማግኘት አዲስ የ XM አካውንት እንዴት እንደሚከፍቱ"
+       },
+       "have": {
+        "id": "mkY9HPpGlGY",
+        "title": "ሪቤት ለማግኘት በ XM ላይ አዲስ የ MT4/MT5 አካውንት እንዴት እንደሚፈጥሩ"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "የ XM አካውንት በ BackComTrader የሪፈራል ሊንክ ይክፈቱ (የሪፈራል ኮድ፦ <strong>BACKCOMTRADER</strong>)።",
+          "<strong>KYC (የአካውንት ማረጋገጫ) ያጠናቅቁ</strong> — ከሦስት ሰነዶች በአንዱ፦ ብሔራዊ መታወቂያ ካርድ፣ መንጃ ፈቃድ ወይም ፓስፖርት።",
+          "ወደ አካውንትዎ ገንዘብ አስገብተው እንደተለመደው ይገበያዩ።"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "በ<strong>Account Overview</strong> ክፍል ውስጥ አዲስ የ XM የግብይት አካውንት ይክፈቱ።",
+          "የግብይት መድረክዎን እና የአካውንት ዓይነትዎን ይምረጡ።",
+          "አካውንቱን ያዋቅሩ እና XM የሚፈቅደውን ከፍተኛ ሪቤት (<strong>90%</strong> የ IB ኮሚሽን) ለማግኘት የሪፈራል ኮድ <strong>BACKCOMTRADER</strong> ያስገቡ።",
+          "ለአዲሱ የግብይት አካውንት መታወቂያ የይለፍ ቃል ይፍጠሩ።",
+          "የ Backcom XM ፕሮግራምን ያጠናቅቁ እና ያረጋግጡ።"
+         ]
+        }
+       ],
+       "note": "<strong>ማሳሰቢያ፦</strong> በአሳሽ በኩል ከተመዘገቡ የሪፈራል ሊንኩ እንዳይጠፋ <strong>የኢንኮግኒቶ ታብ</strong> ይክፈቱ። ሲመዘገቡ <strong>የሪፈራል ኮዱን “BACKCOMTRADER”</strong> ቢያስገቡ ይመረጣል።",
+       "haveCodes": [
+        "BACKCOMTRADER"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Vantage",
+      "href": "/am/broker/vantage",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/03/idQAXq_VIl_logos.webp",
+       "webp": null,
+       "alt": "Vantage"
+      },
+      "rating": "4.5",
+      "joined": "390 + ተቀላቅለዋል",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "backcomtrader",
+       "url": "https://www.vantagemarkets.com/vi/open-live-account/?affid=MzIzNjAxODY=&invitecode=backcomtrader",
+       "label": "የሪፈራል ኮድ፦"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "ክፍያ፦",
+        "val": "በየቀኑ",
+        "hi": false
+       },
+       {
+        "label": "ዘዴ፦",
+        "val": "እስከ $18/ሎት",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom፦",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "ECN",
+       "payout": "በየቀኑ",
+       "method": "የግብይት አካውንት",
+       "minimum": "ዝቅተኛ መጠን የለም",
+       "currency": "USD",
+       "time": "በየቀኑ 02:00–04:00 UTC"
+      },
+      "cta": [
+       {
+        "text": "+ ይመዝገቡ",
+        "href": "/am/go/vantage",
+        "primary": true
+       },
+       {
+        "text": "መመሪያ",
+        "href": "/am/broker/vantage",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "eTprwd0wEQs",
+        "title": "እስከ 100% ዕለታዊ ሪቤት ለማግኘት የ Vantage አካውንት እንዴት እንደሚከፍቱ"
+       },
+       "have": {
+        "id": "10tATrtWMes",
+        "title": "የ Vantage IB ዎን ወደ BackComTrader ለ100% ዕለታዊ ሪቤት እንዴት እንደሚያስተላልፉ"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "የ Vantage አካውንት በ BackComTrader የሪፈራል ሊንክ ይክፈቱ (የሪፈራል ኮድ፦ <strong>backcomtrader</strong>)።",
+          "<strong>KYC (የአካውንት ማረጋገጫ) ያጠናቅቁ</strong> — ከሦስት ሰነዶች በአንዱ፦ ብሔራዊ መታወቂያ ካርድ፣ መንጃ ፈቃድ ወይም ፓስፖርት።",
+          "ወደ አካውንትዎ ገንዘብ አስገብተው እንደተለመደው ይገበያዩ።"
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>አስፈላጊ ማሳሰቢያ፦</strong> በ Vantage ላይ ያለው <strong>Cent</strong> አካውንት ሪቤትን አይደግፍም። የ Cent አካውንት የሚጠቀሙ ከሆነ Backcom ለማግኘት ተጨማሪ <strong>Standard</strong> ወይም <strong>RAW ECN</strong> አካውንት ይክፈቱ፣ ከዚያ ሪቤቱ ወደ ትክክለኛው አካውንት እንዲገባ የሚቀበለውን አካውንት መታወቂያ ለድጋፍ ቡድናችን ይላኩ።"
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "<strong>በ Vantage አካውንትዎ የተመዘገበውን ትክክለኛ ኢሜይል</strong> በመጠቀም የአጋር መቀየሪያ ኢሜይሉን ይላኩ (እያንዳንዱን መስክ ለመቅዳት አዝራር ይጫኑ)፦<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">ወደ</span><span class=\"bc-cf-val\">vietnam.support@vantagemarkets.com</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"vietnam.support@vantagemarkets.com\" data-done=\"ተቀድቷል\" aria-label=\"ቅዳ፦ ወደ\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">ርዕስ</span><span class=\"bc-cf-val\">Change Account Owner</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Change Account Owner\" data-done=\"ተቀድቷል\" aria-label=\"ቅዳ፦ ርዕስ\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">መልእክት</span><span class=\"bc-cf-val\">Hi team, Please move my account under IB 32360186</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Hi team, Please move my account under IB 32360186\" data-done=\"ተቀድቷል\" aria-label=\"ቅዳ፦ መልእክት\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "ኢሜይሉን ከላኩ በኋላ ከብሮከሩ ጋር ተነጋግረን በተቻለ ፍጥነት እንድናጸድቀው <strong>የኢሜይል አድራሻዎን ለ BackComTrader ድጋፍ ቡድን ይላኩ</strong>።"
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>አስፈላጊ ማሳሰቢያ፦</strong> በ Vantage ላይ ያለው <strong>Cent</strong> አካውንት ሪቤትን አይደግፍም። የ Cent አካውንት የሚጠቀሙ ከሆነ Backcom ለማግኘት ተጨማሪ <strong>Standard</strong> ወይም <strong>RAW ECN</strong> አካውንት ይክፈቱ፣ ከዚያ ሪቤቱ ወደ ትክክለኛው አካውንት እንዲገባ የሚቀበለውን አካውንት መታወቂያ ለድጋፍ ቡድናችን ይላኩ።"
+        }
+       ],
+       "note": "<strong>ማሳሰቢያ፦</strong> በአሳሽ በኩል ከተመዘገቡ የሪፈራል ሊንኩ እንዳይጠፋ <strong>የኢንኮግኒቶ ታብ</strong> ይክፈቱ። ሲመዘገቡ <strong>የሪፈራል ኮዱን “backcomtrader”</strong> ቢያስገቡ ይመረጣል።",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "standard",
+        "label": "Standard",
+        "spread": "መደበኛ",
+        "url": "/am/go/vantage",
+        "code": "backcomtrader",
+        "perLot": "$10/ሎት",
+        "best": false,
+        "ib": "32360186"
+       },
+       {
+        "key": "high_rebate",
+        "label": "ከፍተኛ ሪቤት",
+        "spread": "32-36",
+        "url": "/am/go/vantage",
+        "code": "backcomtrader",
+        "perLot": "$18/ሎት",
+        "best": true,
+        "ib": "32360186"
+       }
+      ]
+     },
+     {
+      "name": "HFM",
+      "href": "/am/broker/hfm",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/05/hfm-300x300.jpg",
+       "webp": null,
+       "alt": "HFM"
+      },
+      "rating": "4.5",
+      "joined": "580 + ተቀላቅለዋል",
+      "hot": false,
+      "priority": true,
+      "code": {
+       "code": "p9o7f2ai25",
+       "url": "https://register.hfreg-vn.com/sv/vn/new-live-account/?refid=30513100&acid=p9o7f2ai25",
+       "label": "የሪፈራል ኮድ፦"
+      },
+      "code2": {
+       "code": "30513100",
+       "label": "የአጋር ኮድ (IB ID)"
+      },
+      "rows": [
+       {
+        "label": "ክፍያ፦",
+        "val": "በየቀኑ",
+        "hi": false
+       },
+       {
+        "label": "ዘዴ፦",
+        "val": "እስከ $18/ሎት",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom፦",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "ድብልቅ",
+       "payout": "በየቀኑ",
+       "method": "የግብይት አካውንት",
+       "minimum": "ዝቅተኛ መጠን የለም",
+       "currency": "USD",
+       "time": "ጠዋት"
+      },
+      "cta": [
+       {
+        "text": "+ ይመዝገቡ",
+        "href": "https://go.backcom.io/hfmmarkup?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-hfm",
+        "primary": true
+       },
+       {
+        "text": "መመሪያ",
+        "href": "/am/broker/hfm",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "TQRbnt-2XEQ",
+        "title": "ሪቤት ለማግኘት አዲስ የ HFM አካውንት እንዴት እንደሚከፍቱ"
+       },
+       "have": {
+        "id": "m-flMkIyMsM",
+        "title": "ሪቤት ለማግኘት የ HFM IB ዎን ወደ BackComTrader እንዴት እንደሚቀይሩ"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "የ HFM አካውንት በ BackComTrader የሪፈራል ሊንክ ይክፈቱ። HFM የተለያየ ስፕሬድ ያላቸው <strong>2 የሊንክ ዓይነቶችን</strong> ያቀርባል፦ <strong>No Markup</strong> (መደበኛ ስፕሬድ — Backcom <strong>$12/ሎት</strong>) እና <strong>Markup 1</strong> (SP43 ስፕሬድ — Backcom <strong>$18/ሎት</strong>) — ለግብይት ስልትዎ የሚስማማውን ይምረጡ።",
+          "<strong>KYC (የአካውንት ማረጋገጫ) ያጠናቅቁ</strong> — ከሦስት ሰነዶች በአንዱ፦ ብሔራዊ መታወቂያ ካርድ፣ መንጃ ፈቃድ ወይም ፓስፖርት።",
+          "ወደ አካውንትዎ ገንዘብ አስገብተው እንደተለመደው ይገበያዩ።"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "የ HFM መተግበሪያውን ይክፈቱ እና ወደ <strong>Set Partner &amp; Campaign ID</strong> ይሂዱ።",
+          "የአጋር መታወቂያ (Partner ID) <strong>30513100</strong> ያስገቡ። ለ Markup 1 ሊንክ ተመን Campaign ID <strong>p9o7f2ai25</strong> ን ደግሞ ያስገቡ፤ ለ No Markup ሊንክ ባዶ ይተዉት። ያረጋግጡ።",
+          "በዚያ ዋሌት ውስጥ <strong>አዲስ የግብይት አካውንት</strong> ይክፈቱ — የ HFM ሪቤት የሚያገኙት የአጋር ለውጡ ከተደረገ በኋላ የተከፈቱ አካውንቶች ብቻ ናቸው። ማረጋገጥ ይፈልጋሉ? በ WhatsApp ወይም Telegram (@backcomtrader_vn) ለ BackComTrader ድጋፍ ይጻፉ።"
+         ]
+        }
+       ],
+       "note": "<strong>ማሳሰቢያ፦</strong> በአሳሽ በኩል ከተመዘገቡ የሪፈራል ሊንኩ እንዳይጠፋ <strong>የኢንኮግኒቶ ታብ</strong> ይክፈቱ። ሲመዘገቡ በ Choose Your HFM Rebates Link ስር <strong>የመረጡትን የሊንክ ዓይነት የሪፈራል ኮድ</strong> ቢያስገቡ ይመረጣል።",
+       "haveCodes": [
+        "30513100",
+        "p9o7f2ai25"
+       ],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "no_markup",
+        "label": "No Markup",
+        "spread": "መደበኛ",
+        "url": "https://go.backcom.io/hfm?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-hfm",
+        "code": "30513100",
+        "perLot": "$12/ሎት",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_1",
+        "label": "Markup 1",
+        "spread": "SP43",
+        "url": "https://go.backcom.io/hfmmarkup?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-hfm",
+        "code": "p9o7f2ai25",
+        "perLot": "$18/ሎት",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "ECMarkets",
+      "href": "/am/broker/ecmarkets",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/04/ec-markets-300x300.jpeg",
+       "webp": null,
+       "alt": "ECMarkets"
+      },
+      "rating": "4.4",
+      "joined": "190 + ተቀላቅለዋል",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "U4J3H",
+       "url": "https://go.backcom.io/ecmarkets",
+       "label": "የሪፈራል ኮድ፦"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "ክፍያ፦",
+        "val": "ወዲያውኑ",
+        "hi": false
+       },
+       {
+        "label": "ዘዴ፦",
+        "val": "እስከ $38/ሎት",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom፦",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5"
+       ],
+       "type": "ECN",
+       "payout": "ወዲያውኑ",
+       "method": "በ EC Markets የደንበኛ ፖርታል ውስጥ ያለው የ IB ዋሌት",
+       "minimum": "ዝቅተኛ መጠን የለም",
+       "currency": null,
+       "time": "ኦርደሩ ከተዘጋ በደቂቃዎች ውስጥ"
+      },
+      "cta": [
+       {
+        "text": "+ ይመዝገቡ",
+        "href": "https://go.backcom.io/ecmarkets?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-ecmarkets",
+        "primary": true
+       },
+       {
+        "text": "መመሪያ",
+        "href": "/am/broker/ecmarkets",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "djvEbJCScak",
+        "title": "ሪቤት ለማግኘት አዲስ የ EC Markets አካውንት እንዴት እንደሚከፍቱ"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "የ ECMarkets አካውንት በ BackComTrader የሪፈራል ሊንክ ይክፈቱ። ECMarkets የተለያየ ስፕሬድ ያላቸው <strong>3 የሊንክ ዓይነቶችን</strong> ያቀርባል፦ <strong>No Markup</strong> (ሪቤት <strong>$18/ሎት</strong>)፣ <strong>Markup 1</strong> (+1 pip — <strong>$28/ሎት</strong>) እና <strong>Markup 2</strong> (+2 pips — <strong>$38/ሎት</strong>) — ለስልትዎ የሚስማማውን ይምረጡ።",
+          "<strong>KYC ያጠናቅቁ</strong> — ከሚከተሉት በአንዱ፦ ብሔራዊ መታወቂያ፣ መንጃ ፈቃድ ወይም ፓስፖርት።",
+          "እንደተለመደው ገንዘብ አስገብተው ይገበያዩ።",
+          "ራስ-ሰር ሪቤት እንዲዋቀርልዎ የ BackComTrader ድጋፍ ቡድንን (Telegram) ያነጋግሩ።"
+         ]
+        }
+       ],
+       "have": [],
+       "note": "<strong>ማሳሰቢያ፦</strong> በአሳሽ በኩል ከተመዘገቡ የሪፈራል ሊንኩ እንዳይጠፋ <strong>የኢንኮግኒቶ ታብ</strong> ይክፈቱ። ሲመዘገቡ በ Choose Backcom Link ECMarkets ስር <strong>የመረጡትን የሊንክ ዓይነት የሪፈራል ኮድ</strong> ቢያስገቡ ይመረጣል።",
+       "haveCodes": [],
+       "openNew": "EC Markets አንድ ሰው ከአንድ በላይ አካውንት ላይ KYC እንዲያጠናቅቅ ይፈቅዳል፣ ስለዚህ አጋር መቀየር አያስፈልግም። በ BackComTrader ሊንክ አዲስ አካውንት ይክፈቱ እና ሪቤት ማግኘት ለመጀመር KYC ን እንደተለመደው ያጠናቅቁ።"
+      },
+      "links": [
+       {
+        "key": "no_markup",
+        "label": "No Markup",
+        "spread": "መደበኛ",
+        "url": "https://go.backcom.io/ecmarkets-no-markup?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ecmarkets",
+        "code": "U4J3H",
+        "perLot": "$18/ሎት",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_1",
+        "label": "Markup 1",
+        "spread": "+1 pip",
+        "url": "https://go.backcom.io/ecmarkets-markup-1?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ecmarkets",
+        "code": "8JKS7",
+        "perLot": "$28/ሎት",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_2",
+        "label": "Markup 2",
+        "spread": "+2 pip",
+        "url": "https://go.backcom.io/ecmarkets?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ecmarkets",
+        "code": "8M5BL",
+        "perLot": "$38/ሎት",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "IC Markets",
+      "href": "/am/broker/icmarkets",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/08/ICMarkets-300x300.png",
+       "webp": null,
+       "alt": "IC Markets"
+      },
+      "rating": "4.6",
+      "joined": "150 + ተቀላቅለዋል",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "95095",
+       "url": "https://ic.com/?camp=95095",
+       "label": "የሪፈራል ኮድ፦"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "ክፍያ፦",
+        "val": "ወርሃዊ",
+        "hi": false
+       },
+       {
+        "label": "ዘዴ፦",
+        "val": "እስከ $4/ሎት",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom፦",
+       "val": "$4 / ሎት"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "ECN",
+       "payout": "ወርሃዊ",
+       "method": "የ BackComTrader ዋሌት",
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ ይመዝገቡ",
+        "href": "https://go.backcom.io/icmarkets?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-icmarkets",
+        "primary": true
+       },
+       {
+        "text": "መመሪያ",
+        "href": "/am/broker/icmarkets",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "HGNA5lq36ro",
+        "title": "ሪቤት ለማግኘት አዲስ የ IC Markets አካውንት እንዴት እንደሚከፍቱ"
+       },
+       "have": {
+        "id": "SL4VmckipVE",
+        "title": "ሪቤት ለማግኘት የ IC Markets IB ዎን ወደ BackComTrader እንዴት እንደሚቀይሩ"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "የ IC Markets አካውንት በ BackComTrader የሪፈራል ሊንክ ይክፈቱ (የአጋር ኮድ፦ <strong>95095</strong>)።",
+          "<strong>KYC ያጠናቅቁ</strong> — ከሚከተሉት በአንዱ፦ ብሔራዊ መታወቂያ፣ መንጃ ፈቃድ ወይም ፓስፖርት።",
+          "እንደተለመደው ገንዘብ አስገብተው ይገበያዩ — ሪቤቱ እንዲከታተል ሌላ ምንም አያስፈልግም።",
+          "ሪቤት <strong>በየወሩ መጀመሪያ ላይ</strong> ወደ BackComTrader ዋሌትዎ ገቢ ይደረጋል።"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "<strong>በ IC Markets አካውንትዎ የተመዘገበውን ትክክለኛ ኢሜይል</strong> በመጠቀም የ IB ማስተላለፍ ጥያቄ ይላኩ (ለመቅዳት ጠቅ ያድርጉ)፦<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">ላክ ወደ</span><span class=\"bc-cf-val\">partners.apac@ic.com</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"partners.apac@ic.com\" data-done=\"ተቀድቷል\" aria-label=\"ቅዳ፦ ላክ ወደ\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">ርዕስ</span><span class=\"bc-cf-val\">Request to link IB 95095</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Request to link IB 95095\" data-done=\"ተቀድቷል\" aria-label=\"ቅዳ፦ ርዕስ\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">መልእክት</span><span class=\"bc-cf-val\">I would like to link my account profile to IB 95095 and unlink it from my current IB (if any).</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"I would like to link my account profile to IB 95095 and unlink it from my current IB (if any).\" data-done=\"ተቀድቷል\" aria-label=\"ቅዳ፦ መልእክት\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "ኢሜይሉን ከላኩ በኋላ ከብሮከሩ ጋር ተከታትለን በፍጥነት እንዲጸድቅ <strong>ያንኑ የኢሜይል አድራሻ ለ BackComTrader ድጋፍ ቡድን ያጋሩ</strong> (<a href=\"https://backcom.io/am/contact-us\">እዚህ ያነጋግሩን</a>)።",
+          "IC Markets ከ IB <strong>95095</strong> ጋር ያለውን ትስስር ካረጋገጠ በኋላ ከዚያ ጊዜ ጀምሮ የሚዘጋ እያንዳንዱ ኦርደር ሪቤት ያስገኛል።"
+         ]
+        }
+       ],
+       "note": "<strong>ማሳሰቢያ፦</strong> በአሳሽ በኩል ከተመዘገቡ የሪፈራል ሊንኩ እንዳይጠፋ <strong>የኢንኮግኒቶ ታብ</strong> ይክፈቱ። ሲመዘገቡ <strong>የሪፈራል ኮዱን “95095”</strong> ቢያስገቡ ይመረጣል።",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "VTMarkets",
+      "href": "/am/broker/vtmarkets",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/04/vtmarkets.png",
+       "webp": null,
+       "alt": "VTMarkets"
+      },
+      "rating": "4.5",
+      "joined": "290 + ተቀላቅለዋል",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "0kpZyuRX",
+       "url": "https://vtm.pro/la5-com/vi/0kpZyuRX",
+       "label": "የሪፈራል ኮድ፦"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "ክፍያ፦",
+        "val": "በየቀኑ",
+        "hi": false
+       },
+       {
+        "label": "ዘዴ፦",
+        "val": "እስከ $64/ሎት",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom፦",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5"
+       ],
+       "type": "ECN",
+       "payout": "በየቀኑ",
+       "method": null,
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ ይመዝገቡ",
+        "href": "https://go.backcom.io/vtmarkets?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-vtmarkets",
+        "primary": true
+       },
+       {
+        "text": "መመሪያ",
+        "href": "/am/broker/vtmarkets",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "aQRmmTDcdFw",
+        "title": "ሪቤት ለማግኘት አዲስ የ VT Markets አካውንት እንዴት እንደሚከፍቱ"
+       },
+       "have": {
+        "id": "J0FVsGg9o0Y",
+        "title": "ሪቤት ለማግኘት የ VT Markets IB ዎን ወደ BackComTrader እንዴት እንደሚቀይሩ"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "የ VTMarkets አካውንት በ BackComTrader የሪፈራል ሊንክ ይክፈቱ — በ <strong>Choose Backcom Link VTMarkets</strong> ስር የ <strong>STP</strong>፣ <strong>MVP</strong> ወይም <strong>EXP</strong> ሊንክ ይምረጡ፤ እያንዳንዱ ሊንክ የራሱ የሪፈራል ኮድ አለው።",
+          "<strong>KYC ያጠናቅቁ</strong> — ከሚከተሉት በአንዱ፦ ብሔራዊ መታወቂያ፣ መንጃ ፈቃድ ወይም ፓስፖርት።",
+          "እንደተለመደው ገንዘብ አስገብተው ይገበያዩ።",
+          "ራስ-ሰር ሪቤት እንዲዋቀርልዎ የ BackComTrader ድጋፍ ቡድንን (Telegram) ያነጋግሩ።"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "<strong>አሁን ያለውን IB ይፈትሹ</strong> — ቀደም ብለው የተከፈቱ አካውንቶች ብዙውን ጊዜ ከሌላ IB ጋር የተያያዙ ናቸው፤ አዲስ የግብይት አካውንት መክፈት ወይም IB ዎን ወደ BackComTrader ማስተላለፍ ሊያስፈልግዎ ይችላል።",
+          "ከብሮከሩ ጋር ዝውውሩን እንድናመቻች በ VT Markets አካውንትዎ የተመዘገበውን ኢሜይል በመጠቀም <strong>የ BackComTrader ድጋፍ ቡድንን ያነጋግሩ</strong> (Telegram)።",
+          "ወደ BackComTrader የሚወስደው ትስስር ከተረጋገጠ በኋላ ከዚያ ጊዜ ጀምሮ የሚዘጋ እያንዳንዱ ኦርደር በራስ-ሰር ሪቤት ያስገኛል።"
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>አስፈላጊ፦</strong><ol><li>የማስተላለፍ ጥያቄው ከመቅረቡ በፊት በአካውንቱ ላይ ያሉትን <strong>ሁሉንም ክፍት ፖዚሽኖች</strong> ይዝጉ።</li><li>በአንድ ጊዜ ክፍት ሊሆን የሚችለው <strong>አንድ ጥያቄ</strong> ብቻ ነው፤ አንዴ ከተጠናቀቀ ወይም ውድቅ ከተደረገ በኋላ አዲስ ጥያቄ ማቅረብ የሚቻለው ከ<strong>72 ሰዓታት</strong> በኋላ ነው።</li><li>እያንዳንዱ የደንበኛ አካውንት ከ<strong>አንድ የአጋር ሊንክ</strong> ጋር ብቻ ሊገናኝ ይችላል — ለለውጡ ወይም ለትስስሩ ጥቅም ላይ የዋለው IB/CPA ቁጥር።</li></ol>"
+        }
+       ],
+       "note": "<strong>ማሳሰቢያ፦</strong> በአሳሽ በኩል ከተመዘገቡ የሪፈራል ሊንኩ እንዳይጠፋ <strong>የኢንኮግኒቶ ታብ</strong> ይክፈቱ። ሲመዘገቡ በ Choose Backcom Link VTMarkets ስር <strong>የመረጡትን የሊንክ ዓይነት የሪፈራል ኮድ</strong> ቢያስገቡ ይመረጣል።",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "stp",
+        "label": "STP",
+        "spread": "22+",
+        "url": "https://go.backcom.io/vtmarkets-stp?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-vtmarkets",
+        "code": "5rOZp2V6",
+        "perLot": "$8.8/ሎት",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "mvp",
+        "label": "MVP",
+        "spread": "27+",
+        "url": "https://go.backcom.io/vtmarkets-mvp?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-vtmarkets",
+        "code": "a3FO5Sqx",
+        "perLot": "$10.8/ሎት",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "exp",
+        "label": "EXP",
+        "spread": "32+",
+        "url": "https://go.backcom.io/vtmarkets?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-vtmarkets",
+        "code": "0kpZyuRX",
+        "perLot": "$12.8/ሎት",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "Ultima",
+      "href": "/am/broker/ultima",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/12/ultima-300x300.jpeg",
+       "webp": null,
+       "alt": "Ultima"
+      },
+      "rating": "4.4",
+      "joined": "100 + ተቀላቅለዋል",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "BX0KiiF3",
+       "url": "https://ultgo.com/la-com/ENGLISH/BX0KiiF3",
+       "label": "የሪፈራል ኮድ፦"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "ክፍያ፦",
+        "val": "በየቀኑ",
+        "hi": false
+       },
+       {
+        "label": "ዘዴ፦",
+        "val": "እስከ $22.4/ሎት",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom፦",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5"
+       ],
+       "type": "ECN",
+       "payout": "በየቀኑ",
+       "method": null,
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ ይመዝገቡ",
+        "href": "https://go.backcom.io/ultima?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-ultima",
+        "primary": true
+       },
+       {
+        "text": "መመሪያ",
+        "href": "/am/broker/ultima",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "dPt8TTLh76s",
+        "title": "ሪቤት ለማግኘት አዲስ የ Ultima አካውንት እንዴት እንደሚከፍቱ"
+       },
+       "have": {
+        "id": "arLENB8rMUM",
+        "title": "ሪቤት ለማግኘት የ Ultima IB ዎን ወደ BackComTrader እንዴት እንደሚቀይሩ"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "የ Ultima አካውንት በ BackComTrader የሪፈራል ሊንክ ይክፈቱ። Ultima የተለያየ ስፕሬድ ያላቸው <strong>3 የሊንክ ዓይነቶችን</strong> ያቀርባል፦ <strong>No Markup</strong> (ሪቤት <strong>$6.4/ሎት</strong>)፣ <strong>Markup 1</strong> (+1 pip — <strong>$14.4/ሎት</strong>) እና <strong>Markup 2</strong> (+2 pips — <strong>$22.4/ሎት</strong>) — ለስልትዎ የሚስማማውን ይምረጡ።",
+          "<strong>KYC ያጠናቅቁ</strong> — ከሚከተሉት በአንዱ፦ ብሔራዊ መታወቂያ፣ መንጃ ፈቃድ ወይም ፓስፖርት።",
+          "እንደተለመደው ገንዘብ አስገብተው ይገበያዩ።",
+          "ራስ-ሰር ሪቤት እንዲዋቀርልዎ የ BackComTrader ድጋፍ ቡድንን (Telegram) ያነጋግሩ።"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "<strong>በ Ultima አካውንትዎ የተመዘገበውን ትክክለኛ ኢሜይል</strong> በመጠቀም የ IB ማስተላለፍ ኢሜይል ይላኩ (እያንዳንዱን ክፍል ለመቅዳት ጠቅ ያድርጉ)፦<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">ላክ ወደ</span><span class=\"bc-cf-val\">vietnam.cs@ultimamarkets.com</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"vietnam.cs@ultimamarkets.com\" data-done=\"ተቀድቷል\" aria-label=\"ቅዳ፦ ላክ ወደ\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">ርዕስ</span><span class=\"bc-cf-val\">Please transfer me under IB 22592494</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Please transfer me under IB 22592494\" data-done=\"ተቀድቷል\" aria-label=\"ቅዳ፦ ርዕስ\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">መልእክት</span><span class=\"bc-cf-val\">Please transfer me under IB 22592494</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Please transfer me under IB 22592494\" data-done=\"ተቀድቷል\" aria-label=\"ቅዳ፦ መልእክት\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "ኢሜይሉን ከላኩ በኋላ ከብሮከሩ ጋር ተከታትለን የ IB ዝውውሩ በተቻለ ፍጥነት እንዲጸድቅ <strong>የኢሜይል አድራሻዎን ለ BackComTrader ድጋፍ ቡድን ያጋሩ</strong> (Telegram)።"
+         ]
+        }
+       ],
+       "note": "<strong>ማሳሰቢያ፦</strong> በአሳሽ በኩል ከተመዘገቡ የሪፈራል ሊንኩ እንዳይጠፋ <strong>የኢንኮግኒቶ ታብ</strong> ይክፈቱ። ሲመዘገቡ በ Choose Backcom Link Ultima ስር <strong>የመረጡትን የሊንክ ዓይነት የሪፈራል ኮድ</strong> ቢያስገቡ ይመረጣል።",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "no_markup",
+        "label": "No Markup",
+        "spread": "መደበኛ",
+        "url": "https://go.backcom.io/ultima-no-markup?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ultima",
+        "code": "yQAiI3Gi",
+        "perLot": "$6.4/ሎት",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_1",
+        "label": "Markup 1",
+        "spread": "+1 pip",
+        "url": "https://go.backcom.io/ultima1pips?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ultima",
+        "code": "P8K42x9R",
+        "perLot": "$14.4/ሎት",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_2",
+        "label": "Markup 2",
+        "spread": "+2 pip",
+        "url": "https://go.backcom.io/ultima2pips?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ultima",
+        "code": "BX0KiiF3",
+        "perLot": "$22.4/ሎት",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "Tickmill",
+      "href": "/am/broker/tickmill",
+      "logo": {
+       "src": "https://backcom.io/media/2026/11/tickmill-logo.webp",
+       "webp": null,
+       "alt": "Tickmill"
+      },
+      "rating": "4.5",
+      "joined": "",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "IB91051307_MT",
+       "url": "https://my.tickmill.com/?utm_campaign=ib_link&utm_content=IB91051307_MT&utm_medium=Open+Account&utm_source=link&lp=https%3A%2F%2Fmy.tickmill.com%2Fvi%2Fsign-up%2F",
+       "label": "የሪፈራል ኮድ፦"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "ክፍያ፦",
+        "val": "በየሰኞው",
+        "hi": false
+       },
+       {
+        "label": "ዘዴ፦",
+        "val": "እስከ $16/ሎት",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom፦",
+       "val": "—"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "ድብልቅ",
+       "payout": "በየሰኞው",
+       "method": "የእርስዎ የ Tickmill የግብይት አካውንት",
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ ይመዝገቡ",
+        "href": "https://go.backcom.io/tickmill?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-tickmill",
+        "primary": true
+       },
+       {
+        "text": "መመሪያ",
+        "href": "/am/broker/tickmill",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "የ Tickmill አካውንት በ BackComTrader የሪፈራል ሊንክ ይክፈቱ (የ IB ኮድ <strong>IB91051307_MT</strong>)።",
+          "በ Tickmill የደንበኛ ክፍል (Client Area) ውስጥ <strong>KYC ያጠናቅቁ</strong>።",
+          "<strong>Classic</strong> (ወርቅ <strong>$16/ሎት</strong>) ወይም <strong>Raw</strong> (forex እና ወርቅ <strong>$2/ሎት</strong>) የግብይት አካውንት ይክፈቱ፣ ቢያንስ $100 ያስገቡ እና እንደተለመደው ይገበያዩ።",
+          "እንዲረጋገጥ የአካውንት ቁጥርዎን በ WhatsApp ወይም Telegram ለ BackComTrader ድጋፍ ቡድን ይላኩ። ሪቤት በየሰኞው ወደ Tickmill የግብይት አካውንትዎ ይከፈላል።"
+         ]
+        }
+       ],
+       "have": [],
+       "note": "<strong>ማሳሰቢያ፦</strong> በአሳሽ ከተመዘገቡ የሪፈራል ሊንኩ እንዳይጠፋ <strong>የኢንኮግኒቶ ታብ</strong> ይጠቀሙ። የግብይት አካውንቱን ሲከፍቱ የ IB ኮድ መስክ ካለ <strong>IB91051307_MT</strong> ን እንደሚያሳይ ያረጋግጡ፤ ባዶ ከሆነ ያስገቡት።",
+       "haveCodes": [],
+       "openNew": "Tickmill የሌላ አጋር የሆነን አካውንት እምብዛም አያዛውርም። ቀድሞ ከ Tickmill ጋር የሚገበያዩ ከሆነ በ Client Area ውስጥ ተጨማሪ የግብይት አካውንት ይክፈቱ እና የ IB ኮድ IB91051307_MT ን ያስገቡ — ሪቤት ማግኘት ይጀምራሉ፣ አዲስ KYC አያስፈልግም።"
+      },
+      "links": [
+       {
+        "key": "main",
+        "label": "BackComTrader ሊንክ",
+        "spread": "Classic ከ1.6 pips · Raw ከ0.0 pips",
+        "url": "https://go.backcom.io/tickmill?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tickmill",
+        "code": "IB91051307_MT",
+        "perLot": "$16/ሎት",
+        "best": false,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "TMGM",
+      "href": "/am/broker/tmgm",
+      "logo": {
+       "src": "https://backcom.io/media/2026/11/tmgm-logo.webp",
+       "webp": null,
+       "alt": "TMGM"
+      },
+      "rating": "4.4",
+      "joined": "",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "IB1750391361F",
+       "url": "https://portal.tmgm.com/register?r_code=IB1750391361F",
+       "label": "የሪፈራል ኮድ፦"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "ክፍያ፦",
+        "val": "በየቀኑ",
+        "hi": false
+       },
+       {
+        "label": "ዘዴ፦",
+        "val": "እስከ $18.4/ሎት",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom፦",
+       "val": "—"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": null,
+       "payout": "በየቀኑ",
+       "method": "የ TMGM የግብይት አካውንት",
+       "minimum": "ዝቅተኛ መጠን የለም",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ ይመዝገቡ",
+        "href": "https://go.backcom.io/tmgm-standard?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-tmgm",
+        "primary": true
+       },
+       {
+        "text": "መመሪያ",
+        "href": "/am/broker/tmgm",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "ለአካውንትዎ ዓይነት የሚሆነውን የ BackComTrader የሪፈራል ሊንክ ይምረጡ፦ <strong>Standard</strong> (ኮድ <strong>IB1750391361F</strong>፣ ሰፋ ያለ ስፕሬድ፣ ከፍተኛ ሪቤት)፣ <strong>Classic</strong> (IB1750391361G)፣ <strong>Edge</strong> (IB1750391361K) ወይም <strong>Pro</strong> (IB1750391361I)።",
+          "የ TMGM ፕሮፋይልዎን በ portal.tmgm.com ይመዝግቡ እና በ Client Portal ውስጥ <strong>KYC ያጠናቅቁ</strong>።",
+          "ሊንኩ የታሰበለትን ዓይነት MT4 ወይም MT5 አካውንት ይክፈቱ፣ ገንዘብ ያስገቡ (በ Classic እና Edge ከ$100 ጀምሮ) እና እንደተለመደው ይገበያዩ።",
+          "እንዲረጋገጥ የአካውንት ቁጥርዎን በ WhatsApp ወይም Telegram ለ BackComTrader ድጋፍ ቡድን ይላኩ። TMGM ሪቤትን <strong>በየቀኑ</strong> ወደ የግብይት አካውንትዎ ገቢ ያደርጋል።"
+         ]
+        }
+       ],
+       "have": [],
+       "note": "<strong>ማሳሰቢያ፦</strong> እያንዳንዱ የአካውንት ዓይነት <strong>የራሱ ሊንክና የ IB ኮድ</strong> አለው (Standard IB1750391361F፣ Classic IB1750391361G፣ Edge IB1750391361K፣ Pro IB1750391361I)፣ ስለዚህ ከመመዝገብዎ በፊት ትክክለኛውን ይምረጡ። በአሳሽ ከተመዘገቡ የሪፈራል ሊንኩ እንዳይጠፋ <strong>የኢንኮግኒቶ ታብ</strong> ይጠቀሙ፣ እና የአጋር ኮድ መስክ ካለ ለዚያ የአካውንት ዓይነት የሚሆነውን ኮድ እንደሚያሳይ ያረጋግጡ።",
+       "haveCodes": [],
+       "openNew": "ነባር የ TMGM አካውንት በ BackComTrader በኩል ሪቤት አያገኝም። ቀድሞ ከ TMGM ጋር የሚገበያዩ ከሆነ በ BackComTrader ሊንክ በተለየ ኢሜይል አዲስ ፕሮፋይል ይክፈቱ እና ሪቤት ማግኘት ለመጀመር KYC ን እንደተለመደው ያጠናቅቁ።"
+      },
+      "links": [
+       {
+        "key": "standard",
+        "label": "Standard",
+        "spread": "ከ Classic ሰፋ ያለ ስፕሬድ፣ ከፍተኛ ሪቤት",
+        "url": "https://go.backcom.io/tmgm-standard?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361F",
+        "perLot": "$18.4/ሎት",
+        "best": true,
+        "ib": null
+       },
+       {
+        "key": "classic",
+        "label": "Classic",
+        "spread": "ስፕሬድ ከ1.0 pip፣ ያለ ኮሚሽን",
+        "url": "https://go.backcom.io/tmgm-classic?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361G",
+        "perLot": "$3.2/ሎት",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "edge",
+        "label": "Edge",
+        "spread": "ስፕሬድ ከ0.0 pips + ኮሚሽን",
+        "url": "https://go.backcom.io/tmgm-edge?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361K",
+        "perLot": "$1.6/ሎት",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "pro",
+        "label": "Pro",
+        "spread": "በራሱ የ IB ኮድ፣ ከ Classic ሰፋ ያለ የወርቅ ስፕሬድ",
+        "url": "https://go.backcom.io/tmgm-pro?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361I",
+        "perLot": "$8/ሎት",
+        "best": false,
+        "ib": null
+       }
+      ]
+     }
+    ],
+    "notice": null,
+    "all": null
+   }
+  ]
+ },
+ "ui": {
+  "copy": "ቅዳ",
+  "copied": "ተቀድቷል",
+  "more": "ተጨማሪ ይመልከቱ",
+  "allExchanges": "ሁሉም ኤክስቼንጆች",
+  "consult": "ነፃ ምክክር ያግኙ",
+  "calcBroker": "ብሮከር ይምረጡ",
+  "calcMonth": "በወር",
+  "calcYear": "በዓመት",
+  "calcCta": "ሪቤት ማግኘት ይጀምሩ",
+  "perLot": "/lot",
+  "faqCta": "አሁንም ጥያቄ አለዎት?",
+  "stats": "እውነተኛ አኃዞች",
+  "readMore": "ያንብቡ",
+  "allPosts": "ሁሉም ጽሑፎች",
+  "allBonus": "ሁሉም ቅናሾች",
+  "quick": "ፈጣን አገናኞች",
+  "heroSub": "የ BackComTrader አጋር ኮዶችን በመጠቀም በ Forex እስከ 100% የ IB ኮሚሽን፣ በክሪፕቶ ደግሞ እስከ 60% የግብይት ክፍያ ይመለስልዎታል — በራስ-ሰር፣ በግልጽነት እና ዕድሜ ልክ።"
+ },
+ "exAllHref": null,
+ "cmp": {
+  "title": "ሪቤት ሲኖር እና ሳይኖር",
+  "cards": [
+   {
+    "kind": "bad",
+    "eyebrow": "ሪቤት የለም",
+    "title": "በ KOL በኩል ወይም በቀጥታ ይመዝገቡ",
+    "items": [
+     "የ KOL ኮሚሽን ይሆናል",
+     "ብሮከሩ ሁሉንም ያስቀራል",
+     "መልሶ የሚያገኙበት መንገድ የለም",
+     "ገንዘቡን የሚከታተሉበት መንገድ የለም"
+    ],
+    "foot": {
+     "label": "የሚመለስልዎት",
+     "val": "$0"
+    },
+    "btn": {
+     "text": "ምን ያህል እንደሚያጡ ይመልከቱ",
+     "href": "#bc-calc"
+    }
+   },
+   {
+    "kind": "good",
+    "eyebrow": "ሪቤት",
+    "title": "በ BackComTrader ይመዝገቡ",
+    "items": [
+     "ይፋዊ አጋር፣ ከፍተኛ ኮሚሽን",
+     "አብዛኛው ኮሚሽን ወደ እርስዎ ይመለሳል",
+     "በራስ-ሰር፣ ቀጣይነት ያለው፣ ዕድሜ ልክ",
+     "በዳሽቦርድዎ ላይ በቀጥታ ይከታተሉት"
+    ],
+    "foot": {
+     "label": "የሚመለስልዎት",
+     "val": "እስከ 100% የ IB ኮሚሽን ይመለሳል"
+    },
+    "btn": {
+     "text": "አሁን ሪቤት ያግኙ",
+     "href": "#"
+    }
+   }
+  ],
+  "sub": "የግብይት መጠኑ ተመሳሳይ ሆኖ ሪቤት ሲያገኙ በእያንዳንዱ ግብይት የሚከፍሉት ወጪ ይቀንሳል።"
+ },
+ "cmpCtaHref": "#san"
+}

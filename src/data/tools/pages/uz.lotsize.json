@@ -1,0 +1,223 @@
+{
+ "title": "Pozitsiya hajmi kalkulyatori: oltin va Forex, 1% qoidasi | BackComTrader",
+ "description": "Oltin (XAUUSD) va forex uchun bepul pozitsiya hajmi kalkulyatori: 1% yoki o‘zingiz tanlagan xavfni belgilang, stopni pip yoki narx bo‘yicha kiriting va xavfsizlik uchun pastga yaxlitlangan lot hajmini oling.",
+ "crumbs": [
+  {
+   "label": "Bosh sahifa",
+   "href": "/uz"
+  },
+  {
+   "label": "Vositalar",
+   "href": "/uz/tools"
+  },
+  {
+   "label": "Pozitsiya hajmi kalkulyatori — 1% xavf qoidasi",
+   "href": null
+  }
+ ],
+ "crumbAria": "Vositalar",
+ "h1": "Pozitsiya hajmi kalkulyatori — 1% xavf qoidasi",
+ "badge": "",
+ "lead": "Bepul pozitsiya hajmi kalkulyatori: balans, xavf foizi va stop-lossni kiriting — EURUSD, USDJPY, oltin va asosiy juftliklar uchun aniq lot hajmi, pip qiymati va stopdagi yo‘qotishni oling.",
+ "howto": {
+  "label": "Qanday foydalanish",
+  "href": "#how-to-use"
+ },
+ "toolAttr": "position-size-calculator",
+ "guide": {
+  "id": "how-to-use",
+  "h2": "Pozitsiya hajmi kalkulyatoridan qanday foydalanish",
+  "intro": [
+   "<p>Bu lot hajmi kalkulyatori narx stop-lossga yetganda hisobingizning aynan siz tanlagan ulushini yo‘qotishingiz uchun nechta lot bilan savdo qilish kerakligini hisoblab beradi. Chap tomondagi maydonlarni to‘ldiring — o‘ng tomondagi natija siz yozgan sari yangilanib turadi: hisoblash tugmasi yo‘q, to‘liq foydalanish bir daqiqadan kam vaqt oladi.</p>"
+  ],
+  "steps": [
+   {
+    "num": "01",
+    "h3": "Hisob balansingizni kiriting",
+    "html": "<p><strong>Hisob balansi</strong> maydoniga hozirgi balansingizni AQSh dollarida yozing, masalan, 10000 yoki 10,000. Boshlang‘ich summani emas, hozir sizda bor balansni kiriting — shunda balans pasayganda pozitsiya hajmi o‘zi kichrayadi.</p>",
+    "img": "/anh/cong-cu/position-size-calculator-enter-account-balance-1280.webp",
+    "alt": "Kalkulyator maydonlari: Hisob balansi maydonida $10,000 ko‘rsatilgan, yashil ramka bilan ajratilgan va 1 raqami qo‘yilgan",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "02",
+    "h3": "Har bir savdo uchun xavfni tanlang",
+    "html": "<p><strong>Har bir savdo uchun xavf</strong> qatorida <strong>0.5%</strong>, <strong>1%</strong>, <strong>2%</strong> yoki <strong>3%</strong> tugmasini bosing yoki % belgisi bor maydonga boshqa son yozing. 2% dan yuqori qiymat yuqori xavf haqida ogohlantirish chiqaradi.</p>",
+    "img": "/anh/cong-cu/position-size-calculator-choose-1-percent-risk-1280.webp",
+    "alt": "Har bir savdo uchun xavf qatori: 0.5%, 1%, 2% va 3% tugmalari hamda % maydoni, 1% tanlangan, ramka bilan ajratilgan va 2 raqami qo‘yilgan",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "03",
+    "h3": "Instrumentni tanlang",
+    "html": "<p><strong>Instrument</strong> bo‘limida sakkizta simvoldan birini tanlang: EURUSD, GBPUSD, AUDUSD, NZDUSD, USDJPY, USDCHF, USDCAD yoki XAUUSD (oltin, standart tanlov). USDJPY, USDCHF va USDCAD uchun <strong>Joriy narx</strong> maydoni paydo bo‘ladi — unga platformangizdagi jonli kotirovkani kiriting, chunki bu juftliklarning <a href=\"/uz/what-is-a-pip-in-forex\">pip qiymati</a> valyuta kursi bilan birga o‘zgaradi.</p>",
+    "img": "/anh/cong-cu/position-size-calculator-usdjpy-current-price-1280.webp",
+    "alt": "Instrument USDJPY ga o‘rnatilgan, Joriy narx (USDJPY) maydonida 150.00 ko‘rsatilgan, ikkalasi ham ramka bilan ajratilgan va 3 raqami qo‘yilgan",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "04",
+    "h3": "Stop-loss masofasini belgilang",
+    "html": "<p><strong>Stop-loss</strong> bo‘limida <strong>Pip bo‘yicha</strong> ni tanlab masofani yozing yoki <strong>Narx bo‘yicha</strong> ni tanlab, <strong>Kirish</strong> va <strong>Stop</strong> maydonlarini to‘ldiring — masofani kalkulyatorning o‘zi o‘lchaydi. Oltinda bir pip narxning $0.10 iga teng, shuning uchun kirishdan $5 uzoqlikdagi stop 50 pip bo‘ladi.</p>",
+    "img": "/anh/cong-cu/position-size-calculator-gold-stop-by-price-1280.webp",
+    "alt": "Stop-loss oltin XAUUSD uchun Narx bo‘yicha rejimida: Kirish 4000.00 va Stop 3995.00, masofa $5, ramka bilan ajratilgan va 4 raqami qo‘yilgan",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "05",
+    "h3": "Natijani o‘qing va savdoni oching",
+    "html": "<p><strong>Pozitsiya hajmi</strong> ostidagi katta son — brokeringizda kiritishingiz kerak bo‘lgan lot hajmi; u xavfingizdan oshib ketmasligi uchun 0.01 gacha pastga yaxlitlanadi. Standart qiymatlarda ($10,000, 1% xavf, XAUUSD, 50 pip stop) u 0.20 lotni ko‘rsatadi, <strong>Xavf summasi</strong> $100.00, butun pozitsiya uchun <strong>Pip qiymati</strong> $2.00, <strong>Stop ishlaganda yo‘qotish</strong> esa $100.00 bo‘ladi.</p>",
+    "img": "/anh/cong-cu/position-size-calculator-default-result-0-20-lots-1280.webp",
+    "alt": "Standart qiymatlardagi natija kartasi: 0.20 lot (20.00 untsiya), Xavf summasi $100.00, Pip qiymati $2.00, Stop ishlaganda yo‘qotish $100.00",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "06",
+    "h3": "Har qanday ogohlantirishga e’tibor bering",
+    "html": "<p>Natija ostidagi ogohlantirish yetishmayotgan ma’lumotni, 2% dan yuqori xavfni yoki 0.01 lotdan kichik hajmni — ko‘pchilik brokerlarda minimal hajmni — bildiradi. Minimaldan past chiqsa, savdoni o‘tkazib yuboring yoki hisobni to‘ldiring; stopni faqat grafik haqiqatan ham yaqinroq darajani qo‘llab-quvvatlasagina yaqinlashtiring.</p>",
+    "img": "/anh/cong-cu/position-size-calculator-below-minimum-lot-warning-1280.webp",
+    "alt": "$200 balans, 1% xavf va 50 pipli oltin stopi uchun natija kartasi: 0.00 lot va 0.01 lotdan kichik ekani haqidagi ogohlantirish, 6 raqami qo‘yilgan",
+    "w": "1280",
+    "h": "800"
+   }
+  ],
+  "tipsLabel": "Maslahatlar",
+  "tips": "<li>Natijalarga spred, svop va slippaj kirmaydi. Aniqroq bo‘lish uchun stopni kiritishdan oldin unga brokeringizning odatiy spredini qo‘shing: 1.5 pip spredli 20 pip stop 21.5 ga aylanadi.</li><li>Bir yo‘nalishda ochilgan bir nechta USD juftligi — masalan, EURUSD, GBPUSD va AUDUSD bo‘yicha long pozitsiyalar — dollarga qilingan bitta tikishdir. Har biriga 1% dan xavf qilish o‘rniga xavfni butun guruh bo‘yicha taqsimlang; qarang: <a href=\"/uz/forex-money-management-1-percent-rule-lot-size\">1% qoidasi va lot hajmi formulasi</a>.</li><li><strong>Pip bo‘yicha</strong> va <strong>Narx bo‘yicha</strong> rejimlari yoki simvollar o‘rtasida almashtirganingizda yozganlaringiz saqlanib qoladi, <strong>Joriy narx</strong> esa har bir juftlik uchun alohida eslab qolinadi — bozor ancha siljigan bo‘lsa, uni yangilang.</li><li>Lot hajmi rebeytingizni ham belgilaydi, chunki rebeyt yutuqli va zararli savdolar uchun bir xilda, yopilgan har bir lot uchun to‘lanadi. <a href=\"/uz/so-sanh-hoan-phi-cac-san\">Forex rebeytlarini taqqoslash jadvali</a> har bir brokerdagi bir lot uchun asosiy stavkani ko‘rsatadi.</li>"
+ },
+ "tocTitle": "Mundarija",
+ "article": "<div>\n\n<h2 id=\"what-is-the-1-rule\">1% qoidasi nima?</h2>\n\n<p>1% qoidasi shuni aytadi: narx stop-lossga yetganda <b>bitta savdo ham hisob balansingizning 1% idan ortiq zarar keltirmasligi kerak</b>. $10,000 li hisobda bitta zararli savdo $100 dan oshmasligi lozim — EURUSD da savdo qilasizmi yoki oltindami, stopingiz 15 pip uzoqdami yoki 150 pipmi, farqi yo‘q.</p>\n\n<p>Ko‘pchilik buni teskari tushunadi: qoida <b>nechta lot bilan savdo qilishni aytmaydi</b>. Lot hajmi — <em>natija</em>; u uchta kiritma — balans, xavf foizi va stop masofasi — asosida hisoblanadi. Stop qanchalik keng bo‘lsa, pozitsiya shunchalik kichik bo‘ladi va aksincha. Aynan shu bog‘liqlik juda xilma-xil vaziyatlarda ham har bir savdodagi yo‘qotishni bir xil ushlab turadi.</p>\n\n<div>\n<p><b>Qat’iy lot hajmi bilan savdo qilish — eng ko‘p uchraydigan xato.</b> Agar har bir savdo 0.5 lot bo‘lsa, 20 pip stop $100 yo‘qotadi, 100 pip stop esa $500. Hisob bir xil, “strategiya” bir xil, xavf esa besh baravar.</p>\n</div>\n\n<h2 id=\"the-position-size-formula\">Pozitsiya hajmi formulasi</h2>\n\n<p>Butun hisob-kitob uch qadamdan iborat:</p>\n\n<div>\n1. Xavf summasi     = Balans × Xavf %<br>\n2. 1 lotdagi yo‘qotish  = Pipdagi stop × Pip qiymati<br>\n3. Pozitsiya hajmi   = Xavf summasi ÷ 1 lotdagi yo‘qotish\n</div>\n\n<p>1- va 3-qadamlar oddiy arifmetika. Butun qiyinchilik 2-qadamda — <b>pip qiymatida</b> — va ko‘pchilik hisob-kitoblar aynan shu yerda adashadi.</p>\n\n<h2 id=\"pip-value-by-instrument\">Instrumentlar bo‘yicha pip qiymati</h2>\n\n<p><b>Bir standart lot</b>ning pip qiymati USD juftlikning qaysi tomonida turishiga bog‘liq:</p>\n\n<div>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>Instrument</th><th>1 pip</th><th>Pip qiymati / lot</th><th>O‘zgarmasmi?</th></tr>\n</thead>\n<tbody>\n<tr><td>EURUSD, GBPUSD, AUDUSD, NZDUSD</td><td>0.0001</td><td><b>$10.00</b></td><td>O‘zgarmas</td></tr>\n<tr><td>USDJPY</td><td>0.01</td><td><b>$6.67</b> (150.00 da)</td><td>Narx bilan o‘zgaradi</td></tr>\n<tr><td>USDCHF</td><td>0.0001</td><td><b>$11.36</b> (0.8800 da)</td><td>Narx bilan o‘zgaradi</td></tr>\n<tr><td>USDCAD</td><td>0.0001</td><td><b>$7.25</b> (1.3800 da)</td><td>Narx bilan o‘zgaradi</td></tr>\n<tr><td>XAUUSD (oltin)</td><td>0.1</td><td><b>$10.00</b></td><td>O‘zgarmas</td></tr>\n</tbody>\n</table></div>\n</div>\n\n<p><b>Nega ba’zilari o‘zgarmas, boshqalari esa yo‘q?</b> Foyda va zarar doim <em>kotirovka valyutasida</em> — juftlikning o‘ng tomonidagi valyutada — hosil bo‘ladi. EURUSD da kotirovka valyutasi allaqachon USD, shuning uchun konvertatsiya kerak emas: 0.0001 × 100,000 = aynan $10. USDJPY da esa P&amp;L iyenada hosil bo‘ladi (0.01 × 100,000 = ¥1,000) va USD ga o‘tish uchun USDJPY kursiga bo‘linishi kerak — bu kurs esa doim o‘zgarib turadi.</p>\n\n<p>Shuning uchun yuqoridagi kalkulyator <b>joriy narx</b>ni faqat USDJPY, USDCHF yoki USDCAD tanlanganda so‘raydi. Qolgan to‘rtta juftlik va oltinga u kerak emas, chunki natija narxga bog‘liq emas.</p>\n\n<h3>Oltin — alohida holat</h3>\n\n<p>Oltin eng ko‘p chalkashlik tug‘diradi, chunki odamlar uning “pip”ini turlicha belgilaydi. Ishonchli yo‘l — <b>pipdan butunlay voz kechib, narx masofasi bilan ishlash</b>:</p>\n\n<div>\n1 lot oltin = 100 untsiya<br>\nNarx $1.00 ga siljiydi  →  P&amp;L = 100 × 1 = $100<br>\nNarx $0.10 ga siljiydi (1 pip)  →  P&amp;L = $10\n</div>\n\n<p>Demak, 0.2 lotdagi $5.00 stop 0.2 × 100 untsiya × $5.00 = <b>$100</b> yo‘qotadi. Yuqoridagi kalkulyator kirish va stop narxlarini to‘g‘ridan-to‘g‘ri qabul qiladi, shuning uchun pipga o‘zingiz o‘tkazishingiz shart emas.</p>\n\n<h2 id=\"three-worked-examples\">Uchta yechilgan misol</h2>\n\n<div>\n<h3>1-misol — EURUSD, $5,000 li hisob</h3>\n<p>1% xavf, 25 pip stop.</p>\n<p>Xavf summasi = 5,000 × 1% = <b>$50</b><br>\nBir lotdagi yo‘qotish = 25 × $10 = <b>$250</b><br>\nPozitsiya hajmi = 50 ÷ 250 = <b>0.20 lot</b></p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/position-size-calculator-example-eurusd-5000-25-pips-1280.webp\" width=\"1280\" height=\"646\" alt=\"Pozitsiya hajmi kalkulyatori: EURUSD, $5,000 balans, 1% xavf va 25 pip stop kiritilgan; natija — 0.20 lot, pip qiymati $2.00 va stop ishlaganda yo‘qotish $50.00\"><figcaption>1-misol kalkulyatorga kiritilgan: EURUSD, $5,000, 1% xavf va 25 pip stop 0.20 lotni beradi; stop ishlasa, aynan $50.00 yo‘qotiladi.</figcaption></figure>\n</div>\n\n<div>\n<h3>2-misol — oltin XAUUSD, $10,000 li hisob</h3>\n<p>1% xavf, stop kirishdan $6.00 uzoqlikda (60 pip).</p>\n<p>Xavf summasi = 10,000 × 1% = <b>$100</b><br>\nBir lotdagi yo‘qotish = 60 × $10 = <b>$600</b><br>\nPozitsiya hajmi = 100 ÷ 600 = 0.1667 → pastga yaxlitlanib <b>0.16 lot</b></p>\n<p>Yaxlitlash yo‘nalishiga e’tibor bering: 0.1667 pastga — 0.16 ga tushishi kerak, 0.17 ga ko‘tarilmasligi lozim. 0.17 lot bilan savdo qilsangiz $102 yo‘qotasiz — bu o‘zingiz belgilagan 1% chegarasidan allaqachon oshib ketgan.</p>\n</div>\n\n<div>\n<h3>3-misol — USDJPY 149.50 da, $3,000 li hisob</h3>\n<p>1% xavf, 30 pip stop.</p>\n<p>Xavf summasi = 3,000 × 1% = <b>$30</b><br>\nPip qiymati = 0.01 × 100,000 ÷ 149.50 = <b>$6.69</b><br>\nBir lotdagi yo‘qotish = 30 × 6.69 = <b>$200.70</b><br>\nPozitsiya hajmi = 30 ÷ 200.70 = 0.1495 → <b>0.14 lot</b></p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/position-size-calculator-example-usdjpy-149-50-30-pips-1280.webp\" width=\"1280\" height=\"765\" alt=\"Pozitsiya hajmi kalkulyatori: USDJPY, joriy narx 149.50, $3,000 balans, 1% xavf va 30 pip stop kiritilgan; natija — 0.14 lot (14,000 USD)\"><figcaption>3-misol kalkulyatorda: USDJPY ni tanlang, joriy narx sifatida 149.50 ni va 30 pip stopni kiriting — u qo‘lda hisoblagandagi 0.14 lotning o‘zini qaytaradi.</figcaption></figure>\n</div>\n\n<h2 id=\"using-it-as-a-pip-value-and-pip-risk-calculator\">Pip qiymati va pip xavfi kalkulyatori sifatida foydalanish</h2>\n\n<p>Natija ostidagi to‘rt qator pip xavfi kalkulyatori odatda nima uchun ochilishiga javob beradi. <b>Xavf summasi</b> — balansingizning xavf foiziga ko‘paytmasi. <b>Pip qiymati</b> — bir pip <em>hozirgina hisoblangan hajmda</em> qancha turishi, standart lotga emas; u narxning har bir pipga siljishi aynan shu savdoga qancha qo‘shishi yoki undan qancha olishini ko‘rsatadi. <b>Stop masofasi</b> stopingizni takrorlaydi, <b>Stop ishlaganda yo‘qotish</b> esa yaxlitlangan lot hajmida pip qiymatining stopgacha bo‘lgan pip soniga ko‘paytmasidir.</p>\n\n<p>Yuqoridagi 1-misolni oling: EURUSD, $5,000, 1% xavf, 25 pip stop. Kalkulyator <b>0.20 lot</b>, pip qiymati <b>$2.00</b> va stop ishlaganda <b>$50.00</b> yo‘qotishni qaytaradi — aynan xavf summasining o‘zi, chunki 0.20 yaxlitlashni talab qilmadi. 2-misolda (oltin, 60 pip stop) hajm 0.16 lot, pip qiymati $1.60, stop ishlaganda yo‘qotish esa <b>$96.00</b> — $100 xavf summasidan to‘rt dollar kam. Bu farq pastga yaxlitlashning natijasi: siz savdo qilayotgan hajm doim siz belgilagan foizga teng yoki undan past xavf tug‘diradi, hech qachon undan yuqori emas.</p>\n\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/position-size-calculator-example-gold-60-pips-0-16-lots-1280.webp\" width=\"1280\" height=\"646\" alt=\"Pozitsiya hajmi kalkulyatori: XAUUSD, $10,000 balans, 1% xavf va 60 pip stop kiritilgan; natija — 0.16 lot, pip qiymati $1.60 va stop ishlaganda yo‘qotish $96.00\"><figcaption>2-misol kalkulyatorda: oltindagi 60 pip stop 0.16 lot, $1.60 pip qiymati va stop ishlaganda $96.00 yo‘qotishni beradi — $100 xavf summasidan sal past.</figcaption></figure>\n\n<p>Vositadan allaqachon ochilgan pozitsiyani tekshirish uchun ham foydalanishingiz mumkin. Haqiqatda qo‘ygan stopingizni kiriting va tavsiya etilgan hajmni platformangizdagi hajm bilan solishtiring. Sizniki kattaroq bo‘lsa, har bir savdodagi haqiqiy xavfingiz siz niyat qilgan foizdan aynan shu nisbatda katta bo‘ladi.</p>\n\n<h2 id=\"lot-size-calculator-quick-reference\">Lot hajmi kalkulyatori: tezkor ma’lumotnoma</h2>\n\n<p>EURUSD, GBPUSD, AUDUSD, NZDUSD va oltinning pip qiymati bir xil — standart lotga $10 — shuning uchun bitta jadval beshalasini qamrab oladi. Quyida kalkulyator <b>1% xavf</b>da qaytaradigan hajmlar, 0.01 lotgacha pastga yaxlitlangan holda:</p>\n\n<div>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>Balans</th><th>10 pip stop</th><th>20 pip stop</th><th>30 pip stop</th><th>50 pip stop</th></tr>\n</thead>\n<tbody>\n<tr><td>$500</td><td>0.05</td><td>0.02</td><td>0.01</td><td>0.01</td></tr>\n<tr><td>$1,000</td><td>0.10</td><td>0.05</td><td>0.03</td><td>0.02</td></tr>\n<tr><td>$5,000</td><td>0.50</td><td>0.25</td><td>0.16</td><td>0.10</td></tr>\n<tr><td>$10,000</td><td>1.00</td><td>0.50</td><td>0.33</td><td>0.20</td></tr>\n<tr><td>$25,000</td><td>2.50</td><td>1.25</td><td>0.83</td><td>0.50</td></tr>\n</tbody>\n</table></div>\n</div>\n\n<p>Ikki qonuniyatga e’tibor bering. Stopni ikki baravar oshirish hajmni ikki baravar kamaytiradi — xavf bo‘yicha hajm hisoblashning mohiyati ham, qat’iy lot bilan savdo qilishdan farqi ham shunda. Kichik hisoblar esa 0.01 lotlik pastki chegaraga tez yetadi: $500 da 30 pip stop ham, 50 pip stop ham bir xil 0.01 lotni beradi, ya’ni 30 pipli savdo aslida 1% dan kamroq xavf qiladi. Boshqa har qanday balans, xavf darajasi yoki instrument uchun yuqoridagi kalkulyator siz yozgan sari xuddi shu arifmetikani bajaradi.</p>\n\n<h3>Standart, mini va mikro lotlar</h3>\n\n<p>Kalkulyator standart lotlarda, ikki xona aniqligida javob beradi — MT4 va MT5 hajm maydonida aynan shu format kutiladi. <b>1.00 lot</b> — asosiy valyutaning 100,000 birligi (standart lot), <b>0.10</b> — 10,000 birlik (mini lot), <b>0.01</b> — 1,000 birlik (mikro lot, ko‘pchilik brokerlar qabul qiladigan eng kichik hajm). Natija ostidagi qator hajmni sizning o‘rningizga birliklarga o‘tkazadi — EURUSD ning 0.20 loti 20,000 EUR, oltinning 0.20 loti esa 20.00 untsiya ko‘rinishida chiqadi. Batafsil ma’lumot uchun qarang: <a href=\"/uz/lot-size-in-forex-standard-micro-guide\">forexda lot hajmi tushuntirilgan</a> va <a href=\"/uz/what-is-a-pip-in-forex\">pip nima va pip qiymati qanday hisoblanadi</a>.</p>\n\n<h2 id=\"a-pre-trade-checklist\">Savdodan oldingi tekshiruv ro‘yxati</h2>\n\n<p>Kalkulyator bitta ishni bajaradi — savdo hajmini xavfingizga moslaydi. Uning atrofidagi to‘rtta tekshiruv bu raqamni haqqoniy ushlab turadi:</p>\n\n<ol>\n<li><b>Avval stopni qo‘ying.</b> Uni savdo g‘oyasi noto‘g‘ri ekani isbotlanadigan joyga — masalan, swing high yoki swing low ortiga yoki o‘rtacha haqiqiy diapazonning (ATR) karrali masofasiga — qo‘ying va shundan keyingina pozitsiya hajmini hisoblang. <a href=\"/uz/how-to-set-stop-loss-invalidation-atr\">Stop-lossni bekor bo‘lish darajasi va ATR bo‘yicha qo‘yish</a> bo‘yicha qo‘llanma buni tushuntiradi.</li>\n<li><b>Spredni hisobga oling.</b> Long pozitsiya bid narxida yopiladi, shuning uchun keng spred stopingizni amalda yaqinlashtirib qo‘yadi. Qarang: <a href=\"/uz/what-is-forex-spread\">forex spredi nimaga bog‘liq</a>.</li>\n<li><b>Marjani tekshiring.</b> Kalkulyator xavfni hisoblaydi, marjani emas. Hisob pozitsiyani sizning kredit yelkangizda ko‘tara olishiga ishonch hosil qiling; <a href=\"/uz/how-to-calculate-margin-forex-xauusd\">marjani qanday hisoblash</a> maqolasi buni, jumladan oltinni ham, bosqichma-bosqich ko‘rsatadi.</li>\n<li><b>Taqvimga qarang.</b> Oddiy sharoitga mo‘ljallangan stopni NFP yoki CPI kabi yuqori ta’sirli e’lon “sakrab o‘tib” ketishi mumkin va bitim undan narida bajariladi. <a href=\"/uz/tools/economic-calendar\">Iqtisodiy taqvim</a> nimalar kutilayotganini ko‘rsatadi.</li>\n</ol>\n\n<h2 id=\"why-1-and-not-5\">Nega 5% emas, 1%?</h2>\n\n<p>Chunki zarar seriyalari — kamdan-kam uchraydigan xavf emas, muqarrar hodisa. 50% hollarda yutadigan tizim ham, uzoq savdo qilsangiz, ketma-ket 8–10 ta zararni yig‘adi. Seriyadan keyin hisobdan nima qolishi mana bu yerda:</p>\n\n<div>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>Har bir savdo uchun xavf</th><th>10 ta zarardan keyin</th><th>20 ta zarardan keyin</th></tr>\n</thead>\n<tbody>\n<tr><td><b>1%</b></td><td>−9.6%</td><td>−18.2%</td></tr>\n<tr><td>2%</td><td>−18.3%</td><td>−33.2%</td></tr>\n<tr><td>5%</td><td>−40.1%</td><td>−64.2%</td></tr>\n<tr><td>10%</td><td>−65.1%</td><td>−87.8%</td></tr>\n</tbody>\n</table></div>\n</div>\n\n<p>Muhimroq raqam esa teskari yo‘nalishda — <b>zararni qoplash zararning o‘zidan kattaroq foydani talab qiladi</b>, farq esa tez kengayadi:</p>\n\n<div>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>Balansning pasayishi (drawdown)</th><th>Zararni qoplash uchun kerakli foyda</th></tr>\n</thead>\n<tbody>\n<tr><td>10%</td><td>11.1%</td></tr>\n<tr><td>20%</td><td>25.0%</td></tr>\n<tr><td>30%</td><td>42.9%</td></tr>\n<tr><td>50%</td><td><b>100%</b></td></tr>\n<tr><td>70%</td><td><b>233%</b></td></tr>\n</tbody>\n</table></div>\n</div>\n\n<p>1% da birinchi jadvaldagi eng yomon holat −18.2% bo‘lib, qoplash uchun 22.2% foyda kerak — buni to‘liq amalga oshirish mumkin. 10% da yigirmata zarar hisobingizni 87.8% ga kamaytiradi va zararsiz nuqtaga qaytish uchungina <b>720%</b> kerak bo‘ladi. 1% foydasiga dalil aynan shu: u hisobni tez o‘stirgani uchun emas, balki ustunligingiz o‘zini ko‘rsatguncha o‘yinda qolishingizni ta’minlagani uchun.</p>\n\n<h2 id=\"four-common-mistakes\">To‘rtta keng tarqalgan xato</h2>\n\n<ol>\n<li><b>Stopdan oldin lot hajmini tanlash.</b> To‘g‘ri tartib teskarisi: stopni bozor tuzilmasi ko‘rsatgan joyga qo‘ying, so‘ng pozitsiya hajmini xavfingizga moslab hisoblang.</li>\n<li><b>Xavfni boshlang‘ich balansning foizi sifatida olish.</b> <em>Joriy</em> balansdan foydalaning. Hisob kichrayganda pozitsiya hajmlari ham u bilan birga kichrayadi — bu zarar seriyalariga qarshi avtomatik tormoz.</li>\n<li><b>Spred va svopni e’tiborsiz qoldirish.</b> 2 pip spredli 20 pip stop aslida 22 pip yo‘qotishdir, ya’ni mo‘ljallangan xavfingizning 110%. Pozitsiyani tunga qoldirsangiz, svop yana qo‘shadi.</li>\n<li><b>O‘zaro bog‘liq savdolarni to‘plash.</b> EURUSD, GBPUSD va AUDUSD bo‘yicha long pozitsiyalarning barchasi USD bo‘yicha short pozitsiyalardir. Har biriga bir vaqtda 1% dan xavf qilish yagona “USD mustahkamlanadi” stsenariysiga taxminan 3% tikish demakdir.</li>\n</ol>\n\n<h2 id=\"how-rebates-change-the-maths\">Rebeytlar hisob-kitobni qanday o‘zgartiradi</h2>\n\n<p>Pozitsiya hajmingiz oladigan rebeytingizni ham belgilaydi, chunki rebeytlar lot uchun to‘lanadi. Strategiyasi ham, 1% xavfi ham bir xil ikki treyder oyni turlicha yakunlaydi: biri savdo xarajatlarining bir qismini qaytarib oladi, ikkinchisi esa yo‘q.</p>\n\n<p>Faol treyder uchun bu yaxlitlash xatosi emas: rebeytlar savdo yutuqli yoki zararli bo‘lishidan qat’i nazar, hajm bo‘yicha to‘planadi. <a href=\"/uz/broker\">Rebeyt stavkalarini brokerlar bo‘yicha taqqoslang</a> va nimani qo‘ldan boy berayotganingizni ko‘ring.</p>\n\n<p>Buni raqamda ifodalash uchun odatdagi oyda savdo qilgan lotlaringizni o‘zingiz savdo qiladigan instrument bo‘yicha bir lot uchun stavkaga ko‘paytiring. <a href=\"/uz/so-sanh-hoan-phi-cac-san\">Forex rebeytlarini taqqoslash jadvali</a> har bir brokerdagi bir lot uchun asosiy stavkani keltiradi, <a href=\"/uz/forex-rebate-calculator-per-lot-monthly\">forex rebeyt kalkulyatori bo‘yicha qo‘llanma</a> esa oylik hisob-kitobni bosqichma-bosqich ko‘rsatadi. Bularning hech biri hajm hisoblash qoidasini o‘zgartirmaydi: rebeyt baribir ochadigan savdolaringiz xarajatini kamaytiradi va xavfingiz ruxsat beradigan hajmdan kattaroq hajmda savdo qilish uchun hech qachon sabab bo‘la olmaydi.</p>\n\n</div>",
+ "faq": {
+  "id": "cau-hoi-thuong-gap",
+  "h2": "Ko‘p so‘raladigan savollar",
+  "items": [
+   {
+    "q": "1% qoidasi kichik hisoblarda ishlaydimi?",
+    "a": "Ha, lekin bitta cheklov bor: brokerning minimal lot hajmi. 1% xavfdagi $200 li hisob har bir savdoda atigi $2 yo‘qotishi mumkin — EURUSD da 20 pip stop bilan bu 0.01 lotni beradi, ya’ni ko‘pchilik brokerlar ruxsat beradigan minimumning o‘zini. Shu chegaradan pastga tushsangiz, yo stopni yaqinlashtirishingiz, yo 1% dan ko‘proq xavfga rozi bo‘lishingiz, yo hisobni to‘ldirishingiz kerak. Yuqoridagi kalkulyator shunga duch kelganingizda sizni ogohlantiradi."
+   },
+   {
+    "q": "1% yoki 2% dan qaysi birini tanlash kerak?",
+    "a": "1% deyarli hamma uchun xavfsiz standart tanlov. 2% ni o‘zingizning bir necha yuzta savdongiz bo‘yicha haqiqiy statistikangiz bo‘lib, tarixdagi eng uzun zarar seriyangizni bilgandan keyingina oqlash mumkin. 2% dan yuqorisida ko‘pchilik treyderlar xavfni boshqarmaydi, qimor o‘ynaydi."
+   },
+   {
+    "q": "Stop-loss qanchalik uzoqda bo‘lishi kerak?",
+    "a": "Bozor tuzilmasi qayerga qo‘ysa, o‘sha yerda — so‘nggi swing low’dan pastda, so‘nggi swing high’dan yuqorida yoki vaqt oralig‘ingizdagi odatiy diapazondan tashqarida — hisoblash qulay bo‘lsin deb tanlangan yumaloq raqamda emas. Stopni faqat kattaroq pozitsiyani oqlash uchun yaqinlashtirish — qayta-qayta stopga tushishning eng tez yo‘li."
+   },
+   {
+    "q": "Kalkulyator spredni hisobga oladimi?",
+    "a": "Yo‘q. U siz kiritgan stop masofasi uchun nazariy hajmni qaytaradi. Aniqroq bo‘lish uchun stopni kiritishdan oldin unga brokeringizning o‘rtacha spredini qo‘shing — 1.5 pip spredli 20 pip stop 21.5 ga aylanadi."
+   },
+   {
+    "q": "Hisobim USD da bo‘lmasa-chi?",
+    "a": "Kalkulyator hisob USD da deb hisoblaydi. Hisobingiz boshqa valyutada — yevro, funt, Filippin pesosi, rupiya yoki boshqasida — bo‘lsa, balansni kiritishdan oldin uni bugungi kurs bo‘yicha USD ga o‘tkazing; chiqqan lot hajmi baribir to‘g‘ri bo‘ladi, chunki lot hisob valyutasiga bog‘liq emas."
+   },
+   {
+    "q": "EURJPY yoki GBPJPY kabi kross juftliklar uchun hajm hisoblasa bo‘ladimi?",
+    "a": "Nomi bo‘yicha emas — ro‘yxatda sakkizta instrument bor — lekin iyena kross juftliklari bitta almashtirish bilan ishlaydi. USDJPY ni tanlang, Joriy narx maydoniga USDJPY ning joriy narxini (EURJPY narxini emas) yozing va stopni pip bilan kiriting. Har qanday iyena juftligida bir pip standart lotga ¥1,000 turadi, u USDJPY kursi bo‘yicha dollarga o‘tkaziladi, shuning uchun lot hajmi to‘g‘ri chiqadi; faqat uning ostidagi birliklar qatori noto‘g‘ri valyuta nomini ko‘rsatadi. Xuddi shunday almashtirish frank kross juftliklari uchun USDCHF bilan, Kanada dollari kross juftliklari uchun USDCAD bilan ishlaydi."
+   },
+   {
+    "q": "Nega stop ishlaganda yo‘qotish xavf summamdan kam chiqadi?",
+    "a": "Chunki lot hajmi ikki xonagacha pastga yaxlitlanadi. 2-misolda aniq javob 0.1667 lot; kalkulyator 0.16 ni ko‘rsatadi, shuning uchun stop to‘liq ishlaganda ko‘zda tutilgan $100 emas, $96.00 yo‘qotasiz. 0.17 gacha yuqoriga yaxlitlash $102 ga tushar va siz belgilagan chegarani buzar edi. Farq kichik hisoblarda eng katta bo‘ladi: u yerda lotning yuzdan biri butun pozitsiyaning kattaroq qismini tashkil qiladi."
+   }
+  ]
+ },
+ "app": {
+  "eyebrow": "BackComTrader App",
+  "title": "Rebeytlaringizni har kuni kuzating",
+  "text": "Har bir rebeyt broker va kun bo‘yicha ko‘rinadi. Hamyon va pul yechib olishni bitta joyda boshqaring.",
+  "cta": "BackComTrader App’ni ochish",
+  "href": "/app/register"
+ },
+ "more": {
+  "title": "Boshqa vositalar",
+  "items": [
+   {
+    "href": "/uz/tools/forex-market-hours",
+    "label": "Forex bozori soatlari",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z\"></path><path d=\"M12 7v5l3 2\"></path></svg>"
+   },
+   {
+    "href": "/uz/tools/economic-calendar",
+    "label": "Iqtisodiy taqvim",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v15H4z\"></path><path d=\"M8 3v4\"></path><path d=\"M16 3v4\"></path><path d=\"M4 10h16\"></path><path d=\"M8 14h3\"></path><path d=\"M8 17h6\"></path></svg>"
+   },
+   {
+    "href": "/uz/tools/candlestick-patterns",
+    "label": "Yapon shamlari naqshlari",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 3v3\"></path><path d=\"M8 15v6\"></path><path d=\"M16 4v5\"></path><path d=\"M16 17v3\"></path><path d=\"M5 6h6v9H5z\"></path><path d=\"M13 9h6v8h-6z\"></path></svg>"
+   },
+   {
+    "href": "/uz/tools/fear-greed-index",
+    "label": "Qo‘rquv va ochko‘zlik indeksi",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 17a8 8 0 1 1 16 0\"></path><path d=\"M12 17l4-5\"></path><path d=\"M4 17h2\"></path><path d=\"M18 17h2\"></path></svg>"
+   },
+   {
+    "href": "/uz/so-sanh-hoan-phi-cac-san",
+    "label": "Brokerlar rebeytlarini taqqoslash",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"></path><path d=\"M6 17v-6\"></path><path d=\"M11 17V6\"></path><path d=\"M16 17v-9\"></path><path d=\"M20 17v-3\"></path></svg>"
+   },
+   {
+    "href": "/uz/tools/account-checker",
+    "label": "Hisobni tekshirish",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>"
+   }
+  ],
+  "all": {
+   "label": "Barcha vositalarni ko‘rish",
+   "href": "/uz/tools"
+  }
+ },
+ "toc": {
+  "label": "Mundarija",
+  "items": [
+   {
+    "href": "#how-to-use",
+    "label": "Pozitsiya hajmi kalkulyatoridan qanday foydalanish"
+   },
+   {
+    "href": "#what-is-the-1-rule",
+    "label": "1% qoidasi nima?"
+   },
+   {
+    "href": "#the-position-size-formula",
+    "label": "Pozitsiya hajmi formulasi"
+   },
+   {
+    "href": "#pip-value-by-instrument",
+    "label": "Instrumentlar bo‘yicha pip qiymati"
+   },
+   {
+    "href": "#three-worked-examples",
+    "label": "Uchta yechilgan misol"
+   },
+   {
+    "href": "#using-it-as-a-pip-value-and-pip-risk-calculator",
+    "label": "Pip qiymati va pip xavfi kalkulyatori sifatida foydalanish"
+   },
+   {
+    "href": "#lot-size-calculator-quick-reference",
+    "label": "Lot hajmi kalkulyatori: tezkor ma’lumotnoma"
+   },
+   {
+    "href": "#a-pre-trade-checklist",
+    "label": "Savdodan oldingi tekshiruv ro‘yxati"
+   },
+   {
+    "href": "#why-1-and-not-5",
+    "label": "Nega 5% emas, 1%?"
+   },
+   {
+    "href": "#four-common-mistakes",
+    "label": "To‘rtta keng tarqalgan xato"
+   },
+   {
+    "href": "#how-rebates-change-the-maths",
+    "label": "Rebeytlar hisob-kitobni qanday o‘zgartiradi"
+   }
+  ]
+ }
+}

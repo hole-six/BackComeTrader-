@@ -1,5 +1,8 @@
-// Branded BackComTrader e-mail templates (gold on graphite), VI + EN, HTML + plain text.
+// Branded BackComTrader e-mail templates (gold on graphite), VI + EN, HTML + plain text. Every other registry language
+// (src/config/langs.mjs) is rendered in English (tplLang).
 // render(name, {locale, origin, data, unsubscribeUrl, prefsUrl}) -> {subject, html, text}. Every interpolated value is HTML-escaped.
+
+import { tplLang } from '../lib/langs.mjs';
 
 export const TEMPLATES = [
   'verify', 'welcome', 'login-alert', 'password-reset', 'rebate-credited', 'withdrawal-status',
@@ -435,7 +438,7 @@ const BUILD = {
 export function render(name, { locale = 'vi', origin, data = {}, unsubscribeUrl = null, prefsUrl = null } = {}) {
   const build = BUILD[name] || MORE[name];
   if (!build) throw new Error(`unknown mail template: ${name}`);
-  const L = locale === 'en' ? 'en' : 'vi';
+  const L = tplLang(locale);
   const o = safeUrl(origin) ? String(origin).replace(/\/+$/, '') : 'https://backcomtrader.vn';
   const m = build(L, { ...data, _o: o });
   const greeting = m.greeting !== undefined ? m.greeting : T[L].hello(data.name);

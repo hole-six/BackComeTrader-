@@ -5,7 +5,7 @@
  * The lead lands in Admin → Đăng Ký Tư Vấn, the Telegram admin alert and the owner e-mail.
  * Router contract: export init(root?) -> cleanup and cleanup(); the module also runs itself on a direct page load.
  */
-import { api, lang } from './api.js';
+import { api, lang, uiLang } from './api.js';
 import { ready } from './shell.js';
 
 const EMAIL_RE = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
@@ -126,7 +126,7 @@ export async function init(rootArg) {
     const elapsed = Date.now() - t0;
     if (elapsed < MIN_FILL_MS) await wait(MIN_FILL_MS - elapsed);
     const payload = {
-      name: v.name, email: v.email, phone: v.phone, telegram: v.telegram, exchange, website: form.website ? form.website.value : '', locale: lang === 'vi' ? 'vi' : 'en',
+      name: v.name, email: v.email, phone: v.phone, telegram: v.telegram, exchange, website: form.website ? form.website.value : '', locale: uiLang,
       source: form.dataset.source, page: location.pathname, fillMs: Date.now() - t0, note: composeNote(noteParts),
     };
     let r;

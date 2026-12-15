@@ -1,0 +1,210 @@
+{
+ "title": "Indeks Ketakutan & Ketamakan Kripto Hari Ini Dan Sejarahnya | BackComTrader",
+ "description": "Jejaki Indeks Ketakutan & Ketamakan kripto hari ini daripada CoinMarketCap, indeks yang sama dipaparkan Binance: tolok 0–100 yang dikemas kini kira-kira setiap 15 minit, serta carta 1 tahun.",
+ "crumbs": [
+  {
+   "label": "Utama",
+   "href": "/ms"
+  },
+  {
+   "label": "Alat",
+   "href": "/ms/tools"
+  },
+  {
+   "label": "Indeks Ketakutan & Ketamakan Kripto Hari Ini",
+   "href": null
+  }
+ ],
+ "crumbAria": "Alat",
+ "h1": "Indeks Ketakutan & Ketamakan Kripto Hari Ini",
+ "badge": "",
+ "lead": "Lihat Indeks Ketakutan & Ketamakan kripto hari ini daripada CoinMarketCap, indeks yang sama dipaparkan Binance, pada tolok 0–100 secara langsung, bandingkan dengan semalam, minggu lalu dan bulan lalu, serta semak carta sejarah 1 tahun.",
+ "howto": {
+  "label": "Cara Menggunakan",
+  "href": "#how-to-use"
+ },
+ "toolAttr": "fear-greed",
+ "guide": {
+  "id": "how-to-use",
+  "h2": "Cara Membaca Indeks Ketakutan & Ketamakan Kripto",
+  "intro": [
+   "<p>Alat ini menunjukkan sama ada sentimen pasaran kripto hari ini cenderung ke arah ketakutan atau ketamakan pada skala 0–100, lengkap dengan empat titik perbandingan, paras tertinggi dan terendah 1 tahun, serta carta sejarah. Anda tidak perlu memasukkan apa-apa: bacaan dimuatkan bersama halaman dan tidak sampai seminit untuk ditafsirkan.</p>"
+  ],
+  "steps": [
+   {
+    "num": "01",
+    "h3": "Baca Nombor Dan Zon",
+    "html": "<p>Tolok ialah separuh bulatan 0–100 yang dibahagikan kepada lima zon berwarna, dari sebelah ketakutan di kiri hingga sebelah ketamakan di kanan. Jarum dan nombor besar menunjukkan bacaan terkini, daripada 0 (ketakutan melampau) hingga 100 (ketamakan melampau); perkataan di bawahnya, seperti <strong>Ketakutan</strong>, ialah label zon mengikut klasifikasi CoinMarketCap sendiri.</p>",
+    "img": "/anh/cong-cu/fear-greed-index-reading-on-the-gauge-1280.webp",
+    "alt": "Tolok Ketakutan & Ketamakan diserlahkan: separuh bulatan 0–100 dengan lima zon berwarna, jarum, bacaan besar dan label zon",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "02",
+    "h3": "Semak Waktu Kemas Kini Dan Sumber",
+    "html": "<p>Tepat di bawah label, baris <strong>Dikemas kini HH:MM, D Mmm YYYY (UTC+7)</strong> menunjukkan bila CoinMarketCap mengira bacaan yang sedang anda lihat, diikuti <strong>Sumber: CoinMarketCap · indeks yang sama dipaparkan Binance</strong>. CMC mengira semula indeks kira-kira setiap 15 minit, jadi waktu kemas kini biasanya hanya beberapa minit yang lalu. Jika sumber tidak menerbitkan nilai baharu selama lebih 2 jam, notis berwarna ambar akan muncul supaya anda tahu bahawa anda sedang melihat bacaan yang lebih lama.</p>",
+    "img": "/anh/cong-cu/fear-greed-index-data-date-line-1280.webp",
+    "alt": "Baris waktu Dikemas kini dan baris Sumber: CoinMarketCap · indeks yang sama dipaparkan Binance, tepat di bawah tolok, diserlahkan",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "03",
+    "h3": "Bandingkan Empat Titik Masa",
+    "html": "<p>Panel di sebelah tolok (di bawahnya pada telefon) menyenaraikan <strong>Sekarang</strong>, <strong>Semalam</strong>, <strong>Minggu lalu</strong> dan <strong>Bulan lalu</strong>, masing-masing dengan cip label berwarna, nilainya dan perubahan berbanding sekarang (\"+3\", sebagai contoh). Semalam, minggu lalu dan bulan lalu ialah nilai harian CMC dari 1, 7 dan 30 hari sebelumnya, titik yang sama dipaparkan pada halaman CoinMarketCap sendiri. Di bawahnya terdapat <strong>Tertinggi 1 tahun</strong> dan <strong>Terendah 1 tahun</strong> beserta tarikhnya, diambil daripada nilai harian 365 hari lalu (tidak termasuk bacaan langsung). Membaca kesemuanya bersama-sama memberitahu anda sama ada sentimen semakin panas atau semakin sejuk, dan sejauh mana ia hampir dengan paras ekstrem tahun ini, dan bukannya menilai satu nombor sahaja.</p>",
+    "img": "/anh/cong-cu/fear-greed-index-four-comparison-points-1280.webp",
+    "alt": "Panel perbandingan diserlahkan: Sekarang, Semalam, Minggu lalu dan Bulan lalu, masing-masing dengan cip label, nilai dan perubahan, dengan Tertinggi 1 tahun dan Terendah 1 tahun beserta tarikhnya di bawah",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "04",
+    "h3": "Padankan Nilai Dengan Lima Zon",
+    "html": "<p>Petunjuk menggunakan lima zon CoinMarketCap sendiri: <strong>Ketakutan melampau</strong> 0–19, <strong>Ketakutan</strong> 20–39, <strong>Neutral</strong> 40–59, <strong>Ketamakan</strong> 60–79 dan <strong>Ketamakan melampau</strong> 80–100. Letakkan nombor semasa padanya untuk melihat sama ada ia berada hampir dengan sempadan atau jauh di dalam sesuatu zon.</p>",
+    "img": "/anh/cong-cu/fear-greed-index-five-zone-legend-1280.webp",
+    "alt": "Petunjuk lima zon diserlahkan: Ketakutan melampau 0–19, Ketakutan 20–39, Neutral 40–59, Ketamakan 60–79, Ketamakan melampau 80–100",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "05",
+    "h3": "Ikuti Trend Pada Carta Sejarah",
+    "html": "<p>Carta sejarah mempunyai tiga tab, <strong>7H</strong>, <strong>30H</strong> (lalai) dan <strong>1T</strong>. Garisnya melintasi lima jalur zon berwarna, dengan satu nilai harian CMC setiap hari dan bacaan semasa sebagai titik terakhir. Pengepala menunjukkan <strong>Tertinggi</strong> · <strong>Terendah</strong> · <strong>Purata</strong> bagi julat yang dipilih; halakan tetikus (pada desktop) atau ketik (pada telefon) mana-mana titik untuk melihat tarikh, nilai dan labelnya.</p>",
+    "img": "/anh/cong-cu/fear-greed-index-30-day-trend-chart-1280.webp",
+    "alt": "Carta sejarah diserlahkan pada tab 30H, garisnya melintasi lima jalur zon berwarna, dengan tab 7H, 30H dan 1T serta Tertinggi · Terendah · Purata dipaparkan di atasnya",
+    "w": "1280",
+    "h": "800"
+   }
+  ],
+  "tipsLabel": "Petua",
+  "tips": "<li>Label teks mengikut klasifikasi CoinMarketCap sendiri, dan warna tolok, jalur carta serta petunjuk menggunakan skala lima zon yang sama, jadi label, warna dan petunjuk sentiasa menunjuk ke zon yang sama. Bacaan yang tepat pada sempadan (39 atau 40, misalnya) boleh berpindah ke zon seterusnya selepas satu kemas kini sahaja, jadi jangan terlalu mentafsir pergerakan satu atau dua mata.</li><li>Arah dan tempoh lebih penting daripada mana-mana satu bacaan: beberapa hari dalam zon yang sama lebih bermakna daripada lonjakan sehari yang berbalik pada hari berikutnya.</li><li>Indeks ini menjejaki sentimen kripto secara keseluruhan daripada syiling terbesar, terutamanya data Bitcoin dan Ethereum, jadi ia tidak banyak menjelaskan tentang mana-mana altcoin dan tiada kaitan dengan forex atau emas. Keluaran makro utama boleh membalikkan sentimen dalam sehari, jadi semak juga <a href=\"/ms/tools/economic-calendar\">Kalendar Ekonomi</a>.</li><li>Ia ialah tolok rujukan, bukan isyarat beli atau jual. Jika anda berdagang berdasarkannya, tentukan saiz setiap posisi mengikut risiko yang mampu anda tanggung, seperti yang ditunjukkan dalam <a href=\"/ms/crypto-position-size-calculator-guide\">panduan saiz posisi kripto</a>.</li>"
+ },
+ "tocTitle": "Jadual Kandungan",
+ "article": "<h2 id=\"what-is-the-fear-amp-greed-index\">Apakah Itu Indeks Ketakutan &amp; Ketamakan?</h2>\n<p>Indeks Ketakutan &amp; Ketamakan memampatkan suasana <b>pasaran kripto</b> kepada satu nombor antara 0 hingga 100. Menghampiri 0, pasaran berada dalam ketakutan melampau — jualan panik, penyerahan kalah; menghampiri 100, ia berada dalam ketamakan melampau — semua orang membeli kerana takut ketinggalan. Versi pada halaman ini ialah Indeks Ketakutan dan Ketamakan Kripto CMC, yang dikira oleh CoinMarketCap dan turut dipaparkan Binance; ia dibina daripada data mata wang kripto terbesar, dengan Bitcoin dan Ethereum memainkan peranan utama kerana keduanya menentukan nada seluruh pasaran. Anda juga mungkin mendengarnya dipanggil meter ketakutan kripto atau tolok sentimen kripto; perhatikan bahawa beberapa penyedia lain menerbitkan indeks dengan nama yang sama dan formula mereka sendiri (lihat bahagian sumber data di bawah).</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/fear-greed-index-gauge-0-to-100-scale-1280.webp\" width=\"1280\" height=\"841\" alt=\"Tolok Ketakutan dan Ketamakan Kripto hari ini: separuh bulatan 0–100 dengan lima zon berwarna, jarum, bacaan besar dan label zon\"><figcaption>Tolok pada halaman ini: jarum dan nombor besar menunjukkan bacaan terkini, dan label di bawahnya menamakan zonnya pada skala 0–100.</figcaption></figure>\n<p>Idea ini berasal daripada kata-kata Warren Buffett: <b>\"takutlah apabila orang lain tamak, dan tamaklah apabila orang lain takut.\"</b> Emosi orang ramai cenderung melampaui realiti, jadi saat tolok melekat pada mana-mana hujung skala sering kali merupakan saat pasaran hampir berbalik — sering, tetapi tidak selalu, seperti yang ditunjukkan sejarah di bawah.</p>\n\n<h2 id=\"how-is-it-calculated\">Bagaimana Ia Dikira?</h2>\n<p>Menurut metodologi CoinMarketCap, indeks ini menggabungkan lima kumpulan data melalui sistem pemberatnya sendiri; CMC tidak menerbitkan pemberat bagi setiap kumpulan:</p>\n<ul>\n<li><b>Momentum harga</b> — prestasi harga 10 mata wang kripto teratas mengikut permodalan pasaran, tidak termasuk stablecoin.</li>\n<li><b>Turun naik</b> — indeks turun naik tersirat Volmex (BVIV dan EVIV) untuk Bitcoin dan Ethereum, yang mengukur turun naik yang dijangka pasaran dalam tempoh 30 hari akan datang.</li>\n<li><b>Pasaran derivatif</b> — nisbah put/call dalam opsyen Bitcoin dan Ethereum, yang menunjukkan berapa banyak yang dibayar trader untuk melindungi diri daripada kejatuhan.</li>\n<li><b>Komposisi pasaran</b> — Stablecoin Supply Ratio (SSR), yang membandingkan permodalan pasaran Bitcoin dengan bekalan stablecoin yang beredar.</li>\n<li><b>Data proprietari CMC</b> — carian kata kunci trend sosial dan metrik penglibatan pengguna di CoinMarketCap.</li>\n</ul>\n\n<h2 id=\"how-to-read-the-gauge\">Cara Membaca Tolok</h2>\n<p>Dail di atas membahagikan skala kepada lima zon: <b>0–19 ketakutan melampau</b>, <b>20–39 ketakutan</b>, <b>40–59 neutral</b>, <b>60–79 ketamakan</b>, <b>80–100 ketamakan melampau</b> — klasifikasi yang sama digunakan CoinMarketCap untuk labelnya. Yang penting jarang sekali satu bacaan, sebaliknya <b>arah dan tempohnya</b>: pasaran yang telah berada dalam ketamakan melampau selama berminggu-minggu sangat berbeza daripada pasaran yang melonjak ke sana semalam dan jatuh kembali hari ini. Carta sejarah di atas, dengan tab 7H, 30H dan 1T, wujud untuk menjawab soalan itu.</p>\n<p class=\"bct-tip\">Kejatuhan besar seperti Mac 2020, apabila pasaran runtuh pada permulaan pandemik, mendorong sentimen kripto ke dalam kepanikan sepenuhnya, manakala kemuncak pasaran bullish awal 2021 disertai ketamakan yang euforia. Dalam kedua-dua kes, orang ramai tersilap tepat pada paras ekstrem itu.</p>\n<p>Sentimen juga cenderung berayun sekitar keluaran makro utama AS seperti <a href=\"/ms/what-is-cpi-impact-on-forex-gold-crypto\">CPI</a> dan <a href=\"/ms/how-nonfarm-news-affects-gold-forex-bitcoin\">Nonfarm Payrolls</a>, dan indeks boleh melompat satu zon penuh dalam sehari. Itulah sebabnya ramai trader membiarkan <a href=\"/ms/tools/economic-calendar\">kalendar ekonomi</a> terbuka di sebelah tolok: ia memberitahu anda dari mana datangnya perubahan warna yang mendadak.</p>\n\n<h2 id=\"crypto-fear-amp-greed-index-history-since-2018\">Sejarah Indeks Ketakutan &amp; Ketamakan Kripto</h2>\n<p>Selain bacaan yang dikira semula sepanjang hari, CoinMarketCap menyimpan satu nilai setiap hari, ditetapkan pada 00:00 UTC. Carta pada halaman ini dibina daripada nilai harian tersebut, dengan bacaan semasa ditambah sebagai titik terakhir, jadi garis sejarah sentiasa bersambung dengan nombor pada tolok. Tiga tab menetapkan julat: <b>7H</b> untuk melihat bagaimana sentimen berubah sepanjang minggu lalu, <b>30H</b> (lalai) untuk trend bulan ini, dan <b>1T</b> untuk menilai sama ada bacaan semasa tinggi atau rendah bagi tahun lalu.</p>\n<p>Di sebalik garis terdapat lima jalur warna yang sepadan dengan lima zon CMC, jadi sekali pandang anda tahu zon mana yang telah dihuni pasaran dan untuk berapa lama. Pengepala menunjukkan <b>Tertinggi · Terendah · Purata</b> bagi julat yang dipilih; halakan tetikus pada sesuatu titik pada desktop, atau ketik pada telefon, untuk melihat tarikh, nilai dan labelnya. Tertinggi dan terendah 1 tahun, beserta tarikh ia dicapai, turut dipaparkan dalam panel perbandingan di sebelah tolok.</p>\n<p>Pengajaran paling jelas daripada sejarah sentimen kripto ialah pasaran boleh berada di satu hujung skala selama berminggu-minggu atau bahkan berbulan-bulan: sepanjang pasaran bearish 2022, sentimen kekal dalam ketakutan untuk kebanyakan tahun itu. Satu lawatan ke zon ekstrem sahaja tidak mencukupi untuk menjangka pusingan; letakkan ia bersebelahan paparan 1 tahun sebelum membuat kesimpulan. Carta pada halaman ini menyimpan sejarah satu tahun; jika anda memerlukan siri yang lebih panjang untuk penyelidikan, halaman indeks di CoinMarketCap menawarkan paparan sejarah penuhnya.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/fear-greed-index-30-day-history-chart-1280.webp\" width=\"1280\" height=\"315\" alt=\"Carta sejarah Ketakutan dan Ketamakan pada tab 30H, garis harian melintasi lima jalur zon berwarna, dengan Tertinggi · Terendah · Purata dipaparkan di atasnya\"><figcaption>Carta sejarah pada halaman ini pada tab 30H lalainya: satu nilai harian CMC setiap hari, bacaan semasa sebagai titik terakhir, dan lima zon sebagai jalur di belakang garis.</figcaption></figure>\n\n<h2 id=\"three-ways-traders-use-it\">Tiga Cara Trader Menggunakannya</h2>\n<ul>\n<li><b>Sebagai isyarat contrarian:</b> sesetengah pelabur menganggap ketakutan melampau yang berpanjangan sebagai masa untuk mempertimbangkan pengumpulan secara beransur-ansur, contohnya melalui <a href=\"/ms/dca-crypto-strategy-guide\">pelan DCA</a>, dan ketamakan melampau sebagai masa untuk merealisasikan sebahagian keuntungan atau mengetatkan risiko — bukan untuk menambah <a href=\"/ms/what-is-leverage-in-crypto-trading\">leverage</a>. Ia tiada jaminan: sepanjang pasaran bearish 2022, sentimen kekal dalam ketakutan untuk kebanyakan tahun itu sementara Bitcoin kehilangan kira-kira dua pertiga nilainya.</li>\n<li><b>Sebagai penapis pada strategi sedia ada:</b> ramai trader hanya mengambil kemasukan daripada sistem mereka sendiri semasa sentimen tidak berada pada paras ekstrem, untuk mengelakkan membeli pada puncak yang didorong emosi.</li>\n<li><b>Sebagai semakan disiplin:</b> jika anda perasan anda mahu membeli tepat apabila indeks berada di atas 80, itulah saatnya untuk bertanya sama ada anda sedang menganalisis atau sekadar mengikut orang ramai.</li>\n</ul>\n\n<h2 id=\"limitations\">Had Indeks Ini</h2>\n<p>Ini ialah ukuran <b>sentimen</b>, bukan nilai. Kebanyakan inputnya mencerminkan apa yang sudah berlaku, jadi ia ketinggalan; ia dibina pada syiling terbesar, terutamanya Bitcoin dan Ethereum, jadi ia tidak banyak menjelaskan tentang mana-mana altcoin; dan ia tidak mempunyai ambang \"beli\" atau \"jual\" yang tetap — pasaran boleh berada dalam ketamakan selama berbulan-bulan semasa pasaran bullish yang sebenar. Anggaplah ia sebagai satu lapisan maklumat tambahan di sebelah analisis anda sendiri, dan jangan sekali-kali sebagai isyarat yang berdiri sendiri.</p>\n<p>Dua had lagi mudah terlepas pandang. Pertama, tolok dikira semula kira-kira setiap 15 minit, tetapi sejarah hanya menyimpan <b>satu nilai setiap hari</b>, ditetapkan pada 00:00 UTC, jadi kejatuhan atau kenaikan mendadak pada waktu siang kelihatan pada tolok tetapi tidak meninggalkan tanda berasingan pada hari-hari lepas dalam carta. Kedua, input carian sosial dan penglibatan pengguna mengukur <b>perhatian</b>, bukan aliran wang sebenar, itulah sebabnya ramai trader membaca indeks ini bersama data derivatif lain seperti <a href=\"/ms/what-is-open-interest-crypto-futures\">open interest</a> dan kadar pembiayaan, dan bukannya bersendirian.</p>\n\n<h2 id=\"where-the-numbers-on-this-page-come-from\">Dari Mana Datangnya Nombor Pada Halaman Ini</h2>\n<p>Setiap nombor pada halaman ini datang daripada API rasmi <b>CoinMarketCap</b> untuk Indeks Ketakutan dan Ketamakan Kripto CMC, indeks yang sama dipaparkan Binance. CMC mengira semula indeks kira-kira setiap 15 minit; pelayan tapak ini menyemak sumber pada rentak yang sama, sejurus selepas setiap kemas kini CMC, dan halaman yang anda buka memuat semula datanya setiap 5 minit, jadi tolok biasanya hanya ketinggalan beberapa minit di belakang sumber. Tolok menunjukkan nilai terkini; panel perbandingan menggunakan nilai harian CMC dari 1, 7 dan 30 hari sebelumnya, serta nilai harian tertinggi dan terendah dalam 365 hari lalu; dan carta memplot siri harian dengan bacaan semasa sebagai titik terakhirnya.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/fear-greed-index-full-tool-overview-1280.webp\" width=\"1280\" height=\"848\" alt=\"Paparan penuh alat Ketakutan dan Ketamakan: tolok dengan waktu kemas kini dan baris sumber CoinMarketCap, panel perbandingan dengan tertinggi dan terendah 1 tahun, petunjuk lima zon dan carta sejarah\"><figcaption>Keseluruhan alat: tolok menunjukkan bacaan terkini dengan waktu kemas kini dan sumber CoinMarketCap, panel membandingkan semalam, minggu lalu, bulan lalu serta tertinggi dan terendah 1 tahun, dan carta memplot sejarah pada tab 7H, 30H atau 1T.</figcaption></figure>\n<p>Halaman ini tidak melaraskan atau melicinkan nombor daripada sumber. Jika sumber tidak menerbitkan nilai baharu selama lebih 2 jam, notis berwarna ambar muncul di bawah tolok supaya anda tahu anda sedang melihat bacaan yang lebih lama. Jika CoinMarketCap buat sementara waktu tidak memberi respons, halaman beralih kepada indeks alternative.me dan melabelkannya dengan jelas sebagai sumber sementara yang nilainya boleh berbeza daripada Binance; jika tiada sumber yang dapat dicapai, halaman memaparkan ralat dan bukannya nombor yang diagak.</p>\n<p>Label teks (Ketakutan, Ketamakan dan seterusnya) mengikut klasifikasi CMC sendiri: 0–19 ketakutan melampau, 20–39 ketakutan, 40–59 neutral, 60–79 ketamakan dan 80–100 ketamakan melampau; warna pada dail, jalur pada carta dan petunjuk menggunakan tepat lima zon itu, jadi label dan warna sentiasa menunjuk ke zon yang sama.</p>\n<p>Satu lagi perkara yang perlu diketahui: beberapa indeks kripto berkongsi nama Ketakutan &amp; Ketamakan, termasuk indeks alternative.me yang digunakan halaman ini sebelum ini. Setiap satu menggunakan input dan sempadan zonnya sendiri, jadi pada hari yang sama ia boleh memberikan nombor yang berbeza — sepanjang tahun lalu kedua-duanya berbeza kira-kira 7.7 mata secara purata. Jika anda membandingkan dengan nombor di Binance, bandingkan dengan indeks CMC, seperti yang ditunjukkan pada halaman ini.</p>\n\n<h2 id=\"how-it-differs-from-cnn-s-fear-amp-greed-index\">Perbezaannya Dengan Indeks Ketakutan &amp; Ketamakan CNN</h2>\n<p>CNN menerbitkan indeks dengan nama yang sama yang mengukur <b>ekuiti AS</b>, dibina daripada tujuh input yang sangat berbeza: nisbah put/call, indeks turun naik VIX, permintaan bon sampah, momentum S&amp;P 500, keluasan pasaran, permintaan aset selamat dan kekuatan harga saham. Kedua-duanya tidak boleh ditukar ganti; halaman ini hanya menjejaki versi kripto.</p>\n\n<h2 id=\"sentiment-and-your-trading-costs\">Sentimen Dan Kos Dagangan Anda</h2>\n<p>Bacaan ekstrem biasanya serentak dengan lonjakan volum dagangan — dan seiring dengannya, lonjakan yuran yang anda bayar. Sama ada pasaran sedang takut atau tamak, sebahagian yuran yang anda bayar pada bursa yang dipautkan tetap <b>dikembalikan kepada anda sebagai rebat melalui BackComTrader</b>. Lihat <a href=\"/ms/exchange\">senarai bursa kripto dengan rebat</a> untuk kadar bagi setiap satu.</p>\n<p>Fasa emosi juga cenderung bermakna lebih banyak dagangan, dan setiap dagangan tambahan menambah bil: yuran adalah pasti, keuntungan tidak. Menetapkan risiko anda bagi setiap dagangan sebelum melihat tolok menghalang mood orang ramai daripada mendorong anda ke posisi yang terlalu besar; <a href=\"/ms/crypto-position-size-calculator-guide\">panduan saiz posisi kripto</a> menunjukkan formulanya dengan contoh yang diselesaikan.</p>",
+ "faq": {
+  "id": "cau-hoi-thuong-gap",
+  "h2": "Soalan Lazim",
+  "items": [
+   {
+    "q": "Berapa Kerap Indeks Dikemas Kini?",
+    "a": "CoinMarketCap mengira semula indeks kira-kira setiap 15 minit, sepanjang masa. Pelayan tapak ini mengambil setiap nilai baharu sejurus selepas CMC menerbitkannya dan halaman yang dibuka dimuat semula setiap 5 minit, jadi nombor yang anda lihat biasanya hanya ketinggalan beberapa minit di belakang sumber. Waktu kemas kini dipaparkan tepat di bawah tolok."
+   },
+   {
+    "q": "Adakah Ia Terpakai Untuk Forex Atau Saham?",
+    "a": "Tidak. Indeks ini khusus untuk pasaran kripto. Ekuiti AS mempunyai indeks CNN dengan nama yang sama tetapi metodologi yang berbeza; forex tidak mempunyai setara yang diiktiraf secara meluas."
+   },
+   {
+    "q": "Pada Nilai Berapakah Saya Patut Membeli?",
+    "a": "Tiada ambang tetap. Ketakutan melampau yang berpanjangan secara sejarahnya bertepatan dengan paras terendah pasaran, tetapi \"sering\" tidak bermakna \"selalu\" — pada 2022 sentimen pasaran berada dalam ketakutan selama berbulan-bulan sementara harga terus jatuh. Indeks ini ialah rujukan, bukan nasihat pelaburan; gabungkannya dengan analisis dan saiz posisi anda sendiri."
+   },
+   {
+    "q": "Mengapa Nombornya Berbeza Daripada Tapak Lain?",
+    "a": "Beberapa indeks kripto berkongsi nama yang sama, masing-masing dengan input dan sempadan zonnya sendiri — contohnya indeks alternative.me yang digunakan halaman ini sebelum ini, yang sepanjang tahun lalu berbeza daripada CMC sebanyak kira-kira 7.7 mata secara purata. Nombor pada halaman ini ialah Indeks Ketakutan dan Ketamakan Kripto CMC daripada CoinMarketCap, indeks yang sama dipaparkan Binance, jadi jika anda menyemak dengan Binance, bandingkan dengan indeks CMC."
+   },
+   {
+    "q": "Bolehkah Saya Melihat Sejarah Lebih Daripada 30 Hari?",
+    "a": "Boleh. Carta dibuka pada 30 hari; ketik tab 1T untuk setahun penuh atau 7H untuk minggu terkini. Panel perbandingan turut menyenaraikan tertinggi dan terendah 1 tahun beserta tarikhnya. Jika anda memerlukan siri yang lebih panjang untuk penyelidikan, halaman indeks di CoinMarketCap menawarkan paparan sejarah penuhnya."
+   },
+   {
+    "q": "Berapakah Indeks Ketakutan & Ketamakan Kripto Hari Ini?",
+    "a": "Nombor besar pada tolok di bahagian atas halaman ini ialah bacaan terkini Indeks Ketakutan dan Ketamakan Kripto CMC, dengan waktu kemas kininya (UTC+7) dipaparkan tepat di bawahnya. Ia ialah indeks yang sama dipaparkan Binance, jadi kedua-duanya biasanya sepadan, hanya berbeza apabila salah satu belum mengambil kemas kini terkini. Panel di sebelah tolok memberikan semalam, minggu lalu dan bulan lalu sebagai perbandingan."
+   },
+   {
+    "q": "Apakah Bacaan Tertinggi Dan Terendah Setahun Lalu?",
+    "a": "Panel perbandingan di sebelah tolok menyenaraikan tertinggi 1 tahun dan terendah 1 tahun beserta tarikh ia dicapai, diambil daripada nilai harian CMC sepanjang 365 hari lalu (tidak termasuk bacaan langsung), dengan cara yang sama seperti yang ditunjukkan halaman CoinMarketCap sendiri. Tukar carta ke tab 1T untuk melihat di mana titik-titik itu jatuh dalam tahun tersebut; pengepala carta juga memberikan purata."
+   }
+  ]
+ },
+ "app": {
+  "eyebrow": "Apl BackComTrader",
+  "title": "Jejaki Rebat Anda Setiap Hari",
+  "text": "Setiap rebat boleh dilihat mengikut broker dan mengikut hari. Urus dompet dan pengeluaran anda di satu tempat.",
+  "cta": "Buka Apl BackComTrader",
+  "href": "/app/register"
+ },
+ "more": {
+  "title": "Alat Lain",
+  "items": [
+   {
+    "href": "/ms/tools/forex-market-hours",
+    "label": "Waktu Pasaran Forex",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z\"></path><path d=\"M12 7v5l3 2\"></path></svg>"
+   },
+   {
+    "href": "/ms/tools/position-size-calculator",
+    "label": "Kalkulator Saiz Posisi",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h12v18H6z\"></path><path d=\"M9 7h6\"></path><path d=\"M9 11h.01\"></path><path d=\"M12 11h.01\"></path><path d=\"M15 11h.01\"></path><path d=\"M9 14.5h.01\"></path><path d=\"M12 14.5h.01\"></path><path d=\"M15 14.5h.01\"></path><path d=\"M9 18h6\"></path></svg>"
+   },
+   {
+    "href": "/ms/tools/economic-calendar",
+    "label": "Kalendar Ekonomi",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v15H4z\"></path><path d=\"M8 3v4\"></path><path d=\"M16 3v4\"></path><path d=\"M4 10h16\"></path><path d=\"M8 14h3\"></path><path d=\"M8 17h6\"></path></svg>"
+   },
+   {
+    "href": "/ms/tools/candlestick-patterns",
+    "label": "Corak Candlestick",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 3v3\"></path><path d=\"M8 15v6\"></path><path d=\"M16 4v5\"></path><path d=\"M16 17v3\"></path><path d=\"M5 6h6v9H5z\"></path><path d=\"M13 9h6v8h-6z\"></path></svg>"
+   },
+   {
+    "href": "/ms/so-sanh-hoan-phi-cac-san",
+    "label": "Bandingkan Rebat Broker",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"></path><path d=\"M6 17v-6\"></path><path d=\"M11 17V6\"></path><path d=\"M16 17v-9\"></path><path d=\"M20 17v-3\"></path></svg>"
+   },
+   {
+    "href": "/ms/tools/account-checker",
+    "label": "Penyemak Akaun",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>"
+   }
+  ],
+  "all": {
+   "label": "Lihat Semua Alat",
+   "href": "/ms/tools"
+  }
+ },
+ "toc": {
+  "label": "Jadual Kandungan",
+  "items": [
+   {
+    "href": "#how-to-use",
+    "label": "Cara Membaca Indeks Ketakutan & Ketamakan Kripto"
+   },
+   {
+    "href": "#what-is-the-fear-amp-greed-index",
+    "label": "Apakah Itu Indeks Ketakutan & Ketamakan?"
+   },
+   {
+    "href": "#how-is-it-calculated",
+    "label": "Bagaimana Ia Dikira?"
+   },
+   {
+    "href": "#how-to-read-the-gauge",
+    "label": "Cara Membaca Tolok"
+   },
+   {
+    "href": "#crypto-fear-amp-greed-index-history-since-2018",
+    "label": "Sejarah Indeks Ketakutan & Ketamakan Kripto"
+   },
+   {
+    "href": "#three-ways-traders-use-it",
+    "label": "Tiga Cara Trader Menggunakannya"
+   },
+   {
+    "href": "#limitations",
+    "label": "Had Indeks Ini"
+   },
+   {
+    "href": "#where-the-numbers-on-this-page-come-from",
+    "label": "Dari Mana Datangnya Nombor Pada Halaman Ini"
+   },
+   {
+    "href": "#how-it-differs-from-cnn-s-fear-amp-greed-index",
+    "label": "Perbezaannya Dengan Indeks Ketakutan & Ketamakan CNN"
+   },
+   {
+    "href": "#sentiment-and-your-trading-costs",
+    "label": "Sentimen Dan Kos Dagangan Anda"
+   }
+  ]
+ }
+}

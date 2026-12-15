@@ -2,7 +2,9 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { BRAND, brandHtml, brandText, SOCIAL, SOCIALS, socialFor } from '../../config/brand.mjs';
+import { NEW_LANG_CODES, hasStatic, langUrl } from '../../lib/lang-pages.mjs';
 import { SUPPORTED, VENUES, isSupported, venueOf, isHiddenHref, isHiddenPath, kindSupported } from '../../config/brokers.mjs';
+import { homeT } from './_i18n.mjs';
 export { BRAND, brandHtml, brandText, SOCIAL, SOCIALS, SUPPORTED, VENUES, isSupported, venueOf, isHiddenHref, isHiddenPath, kindSupported };
 
 export default async () => [];
@@ -102,7 +104,7 @@ const LIST_RE = new RegExp(`(?<![\\w/.-])${NAME}(?:${SEP}${NAME})+${TAIL}(?![\\w
 const venueName = (s) => venueOf(String(s).replace(/\s*\(.*\)\s*$/, '').trim());
 export const hiddenVenue = (s) => { const v = venueName(s); return !!v && !isSupported(v); };
 export const supportedNames = () => SUPPORTED.map((s) => VENUES[s].name);
-export const joinNames = (names, lang) => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')}${lang === 'en' ? ' and ' : ' và '}${names[names.length - 1]}`);
+export const joinNames = (names, lang) => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} ${homeT(lang)('common.and')} ${names[names.length - 1]}`);
 const txtOf = (h) => String(h).replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const VI_CHARS = /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i;
 function cleanLists(str) {
@@ -203,6 +205,12 @@ export const PAGES = {
   vip: { vi: '/vi/vip', en: '/en/vip' },
   cryptocodes: { en: '/en/ma-gioi-thieu-backcom-crypto' },
 };
+// Other languages (src/config/langs.mjs): the same path as English under /<code>, listed only when that language's translated page
+// data exists (src/data/<code>/static/<key>.json), so hreflang and the language switcher never point at a page that is not built.
+for (const [key, m] of Object.entries(PAGES)) {
+  if (!m.en) continue;
+  for (const c of NEW_LANG_CODES) if (hasStatic(c, key)) m[c] = langUrl(c, m.en);
+}
 
 // Inline icons (stroke = currentColor), same paths as the source.
 const svg = (d, { size = 16, sw = 2, cls = '' } = {}) => `<svg aria-hidden="true" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"${cls ? ` class="${cls}"` : ''}>${[].concat(d).map((p) => `<path d="${p}"/>`).join('')}</svg>`;
@@ -262,16 +270,7 @@ export function dims(root, localUrl) {
 export const wh = (root, localUrl, fallback = [400, 400]) => { const d = dims(root, localUrl) || fallback; return `width="${d[0]}" height="${d[1]}"`; };
 
 // ---- SEO wiring (docs/seo/INTEGRATION.md §1 + T1 table) ------------------------------------------------------------
-const CRUMB = {
-  about: ['Về chúng tôi', 'About'], contact: ['Liên hệ', 'Contact'], signup: ['Đăng ký hoàn phí', 'Rebate signup'],
-  signupOk: ['Đăng ký thành công', 'Signup complete'], vip: ['VIP', 'VIP'], partner: ['Đối tác', 'Partner'],
-  referral: ['Giới thiệu bạn bè', 'Refer a friend'], privacy: ['Chính sách bảo mật', 'Privacy policy'],
-  terms: ['Điều khoản dịch vụ', 'Terms of service'], risk: ['Thông báo rủi ro', 'Risk disclaimer'],
-  cookie: ['Chính sách cookie', 'Cookie policy'], brand: ['Tài nguyên thương hiệu', 'Brand assets'],
-  mediakit: ['Media kit', 'Media kit'], forex: ['Forex', 'Forex'], community: ['Cộng đồng', 'Community'],
-  copy: ['Copy trading', 'Copy trading'], cryptocodes: ['Mã giới thiệu crypto', 'Crypto referral codes'],
-  riskwarn: ['Cảnh báo rủi ro', 'Risk warning'],
-};
+// breadcrumb / JSON-LD page names: src/data/<code>/ui-home.json "crumb.<key>" (a page key without an entry uses its own title)
 const PAGE_TYPE = { about: 'AboutPage', contact: 'ContactPage' };
 const NOINDEX = new Set(['signupOk', 'riskwarn']);
 const txt = (h = '') => String(h).replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#8217;/g, '’').replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
@@ -299,7 +298,7 @@ export const brandDeep = (v) => (typeof v === 'string' ? brandText(v) : Array.is
 export async function seoPage(ctx, html, { key, lang, url, m, alternates, schema = [], pageType }) {
   schema = brandDeep(schema);
   const seo = await import('../../lib/seo.mjs');
-  const name = brandText((CRUMB[key] || [m.title, m.title])[lang === 'vi' ? 0 : 1]);
+  const name = brandText(homeT(lang)(`crumb.${key}`) || m.title);
   const noindex = NOINDEX.has(key);
   // BackComTrader re-skin: visible brand name from src/config/brand.mjs (titles/JSON-LD get brandText, the page brandHtml).
   return brandHtml(seo.applySeo(html, {

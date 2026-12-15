@@ -15,6 +15,7 @@ import { registerAuthRoutes } from './routes/auth.mjs';
 import { registerConsultRoutes } from './routes/consult.mjs';
 import { registerFeedbackRoutes } from './routes/feedback.mjs';
 import { registerAdminRoutes } from './routes/admin.mjs';
+import { isLang } from './lib/langs.mjs';
 import { registerUserRoutes } from './routes/user.mjs';
 import { registerPublicRoutes } from './routes/public.mjs';
 import { registerTwoFactorRoutes } from './routes/twofa.mjs';
@@ -270,10 +271,11 @@ export function createApp({ config, mailTransport = null, now = Date.now, fetchI
     }
     // SPA deep links (/admin/requests/123, /en/admin/...): fall back to the admin shell, as the nginx snippet does
     // (docs/research/admin-ui/nginx-admin.conf). Dev-only: in production nginx serves dist/.
-    const spa = /^\/(en\/)?admin(\/|$)/.exec(rel);
-    if (spa) {
+    // VI is /admin, every other language /<code>/admin (en, ko, fr, ... = the language registry)
+    const spa = /^\/(?:([a-z]{2})\/)?admin(\/|$)/.exec(rel);
+    if (spa && (!spa[1] || isLang(spa[1]))) {
       try {
-        const body = await readFile(join(root, spa[1] ? 'en' : '', 'admin', 'index.html'));
+        const body = await readFile(join(root, spa[1] || '', 'admin', 'index.html'));
         res.writeHead(200, { 'Content-Type': MIME['.html'], 'Content-Length': body.length });
         return res.end(req.method === 'HEAD' ? undefined : body);
       } catch { /* fall through to 404 */ }

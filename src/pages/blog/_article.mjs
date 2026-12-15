@@ -6,10 +6,14 @@ import { isHiddenHref } from '../../config/brokers.mjs';
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { tr as trLang, hrefFor } from '../../lib/i18n.mjs';
+import { uiTree, tpl } from '../../lib/ui-tree.mjs';
 
 export default async () => [];
 
 const ORIGIN = 'https://backcomtrader.vn';
+// small inline phrases: src/data/<code>/ui-misc.json "blog.i.*" (English fills any gap of a translated language)
+const BI = (lang) => uiTree(lang, 'blog.i');
 
 // ---------------------------------------------------------------- TOC
 function tocTree(toc) {
@@ -99,7 +103,7 @@ function renderTcx(inner, s, lang) {
       cta: dec((b.match(/data-role="cta">([\s\S]*?)</) || [])[1] || s.tcxCta),
     };
   });
-  if (!cards.length) cards = TCX.map((c) => ({ ...c, href: c.href.replace(/^\/vi\/go\//, `/${lang}/go/`), label: c.lot ? (lang === 'vi' ? `Hoàn phí $${c.lot} / lot` : `$${c.lot} / lot rebate`) : (lang === 'vi' ? `${c.pct}% hoa hồng IB` : `${c.pct}% IB Commission`), cta: s.tcxCta }));
+  if (!cards.length) cards = TCX.map((c) => ({ ...c, href: c.href.replace(/^\/vi\/go\//, `/${lang}/go/`), label: offerText(c, lang), cta: s.tcxCta }));
   const ttl = title ? dec(title) : s.tcxTitle;
   const cardHtml = cards.map((c) => `<a data-tcx-card href="${esc(c.href)}" target="_blank" rel="sponsored nofollow noopener" class="bcp-tcx-card">
 <span class="bcp-tcx-logo"><img src="${esc(c.logo)}" alt="${esc(c.name)}" width="48" height="48" loading="lazy" decoding="async"></span>
@@ -144,7 +148,8 @@ ${timer}
 // Same component as the source (chunks 1lyj9-zvj8xkp.js / 2e4iq69amhffm.js): VI posts get the working checker (it calls the
 // same-origin /api/checkers/{broker}/* routes, contract in src/api/blog.md), EN posts are LOCKED: the UI sits in [inert]
 // under the "Track your rebates in the BackComTrader App" notice and makes no request.
-const CK = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '_checker-i18n.json'), 'utf8'));
+// checker wording: src/data/<code>/ui-misc.json "blog.ck.*" (brokers exness / xm / vantage, chrome, lock)
+const CK = (lang) => uiTree(lang, 'blog.ck');
 const CK_ICON = {
   calc: '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14v4"/>',
   backcom: '<path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m9 11 3 3L22 4"/>',
@@ -158,13 +163,13 @@ const ckField = (label, input, cls = '') => `<label class="bcp-ck-f${cls}"><span
 const ckBtn = (act, label) => `<button type="button" class="bcp-ck-btn" data-act="${act}"><span>${esc(label)}</span></button>`;
 
 function checkerUi(broker, lang, tabs, id) {
-  const L = CK[lang] || CK.vi;
+  const L = CK(lang);
   const head = `<div class="bcp-checker-head"><span class="bcp-checker-brand">${esc(BRAND[broker] || broker)} <span aria-hidden="true">×</span> BackComTrader</span><span class="bcp-checker-live"><span></span>Live API</span></div>`;
   if (broker === 'xm' || broker === 'vantage') {
     const x = L[broker];
     const input = broker === 'xm'
       ? `<input id="${id}-id" type="text" inputmode="numeric" autocomplete="off" placeholder="${esc(x.idPlaceholder)}" aria-label="${esc(x.ariaId)}" data-f="id">`
-      : `<input id="${id}-email" type="email" autocomplete="email" maxlength="254" placeholder="${esc(lang === 'vi' ? 'VD: ban@email.com' : 'e.g. you@email.com')}" aria-label="${esc(x.ariaEmail)}" data-f="email">`;
+      : `<input id="${id}-email" type="email" autocomplete="email" maxlength="254" placeholder="${esc(BI(lang).emailPh)}" aria-label="${esc(x.ariaEmail)}" data-f="email">`;
     return `<div class="bcp-checker" data-checker="${broker}">${head}
 <p class="bcp-ck-d">${x.desc}</p>
 <div class="bcp-ck-row">${ckField(broker === 'xm' ? 'MT5 Login ID' : x.emailLabel, input, ' bcp-ck-f--grow')}${ckBtn('lookup', x.btnLabel)}</div>
@@ -199,11 +204,11 @@ function renderChecker(attrs, inner, s, lang) {
   const tabs = [...inner.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => dec(m[1]));
   const anchors = [...inner.matchAll(/<span id="[^"]*"><\/span>/g)].map((m) => m[0]).join('');
   const id = `bcck${++ckSeq}`;
-  const L = CK[lang] || CK.vi;
+  const L = CK(lang);
   const i18n = broker === 'exness' ? L.exness : L[broker] || {};
   const box = `<div class="bcp-ck-wrap">${checkerUi(broker, lang, tabs, id)}<div aria-live="polite" aria-busy="false" class="bcp-ck-out" data-out></div></div>`;
   if (locked) {
-    const k = (CK[lang] && CK[lang].lock) || CK.en.lock;
+    const k = { ...L.lock, openHref: hrefFor(lang, '/app/register'), loginHref: hrefFor(lang, '/app/login') };
     const b = BRAND[broker] || broker;
     return `<div data-bc-blog="checker" data-broker="${esc(broker)}" data-locked="true" class="bcp-ck" data-md-skip>${anchors}
 <div data-checker-locked class="bcp-lock"><div inert aria-hidden="true" class="bcp-lock-ui">${box}</div>
@@ -285,8 +290,10 @@ const NOT_CITATION = /^https?:\/\/([a-z0-9-]+\.)*(backcom\.io|t\.me|facebook\.co
 export function offerLabel(slug, lang) {
   const b = TCX.find((x) => x.name.toLowerCase().replace(/\s+/g, '') === String(slug).toLowerCase().replace(/[\s-]+/g, ''));
   if (!b) return '';
-  if (b.lot) return lang === 'vi' ? `Hoàn phí $${b.lot} / lot` : `$${b.lot} / lot rebate`;
-  return lang === 'vi' ? `${b.pct}% hoa hồng IB` : `${b.pct}% IB Commission`;
+  return offerText(b, lang);
+}
+function offerText(b, lang) {
+  return b.lot ? tpl(BI(lang).tcxLot, { lot: b.lot }) : tpl(BI(lang).tcxPct, { pct: b.pct });
 }
 
 // Author bios on the source end with computed totals ("đã viết 65 bài trên blog, chủ yếu về A, B và C" /
@@ -299,7 +306,7 @@ export function authorBio(blog, slug, bio) {
   const top = tax.order.map((s) => tax.cats[s]).filter((c) => c && c.group === 'topic')
     .map((c, i) => ({ c, i, n: posts.filter((p) => blog.inCat(p, c.slug)).length })).filter((x) => x.n > 0)
     .sort((a, b) => b.n - a.n || a.i - b.i).slice(0, 3).map((x) => dec(x.c.label));
-  const list = top.length > 1 ? `${top.slice(0, -1).join(', ')} ${lang === 'vi' ? 'và' : 'and'} ${top[top.length - 1]}` : top[0] || '';
+  const list = top.length > 1 ? `${top.slice(0, -1).join(', ')} ${BI(lang).and} ${top[top.length - 1]}` : top[0] || '';
   const b = dec(bio);
   if (lang === 'vi') return b.replace(/(đã (?:viết|đăng)) \d+ bài trên blog(, chủ yếu về [^.]+)?\./, (m, v) => `${v} ${posts.length} bài trên blog${list ? `, chủ yếu về ${list}` : ''}.`);
   return b.replace(/(has (?:written|published)|with) \d+ articles? on the blog(, mostly about [^.]+)?\./, (m, v) => `${v} ${posts.length} ${posts.length === 1 ? 'article' : 'articles'} on the blog${list ? `, mostly about ${list}` : ''}.`);
@@ -310,7 +317,7 @@ export function renderArticle(blog, p, guideLinks = []) {
   // supported brokers only (docs/DECISIONS.md "Supported brokers" 2026-12-02): hidden-venue widgets / CTAs leave the body
   p = supportedPost(p);
   const { lang, t } = blog;
-  const s = S[lang];
+  const s = trLang(S, lang);
   const url = `/${lang}/${p.slug}`;
   const abs = ORIGIN + url;
   const cat = blog.primaryCat(p);
@@ -320,7 +327,7 @@ export function renderArticle(blog, p, guideLinks = []) {
   const minutes = p.readingMinutes;
   const auth = blog.authors[p.author] || { slug: p.author, name: p.author };
   // reviewed (newer) posts by the editorial account show the editorial name/bio; legacy posts show the author page data
-  const ov = p.reviewer ? (AUTHOR_POST[lang] || {})[p.author] || {} : {};
+  const ov = p.reviewer ? (trLang(AUTHOR_POST, lang) || {})[p.author] || {} : {};
   const box = p.authorBox || {};
   const aName = p.headAuthor || ov.name || auth.name || p.author;
   const bName = box.n || aName;
@@ -340,7 +347,7 @@ export function renderArticle(blog, p, guideLinks = []) {
 <div class="bcp-hero-top"><nav aria-label="breadcrumbs" class="bcp-crumbs"><ol>
 <li><a href="/${lang}">${esc(s.home)}</a><span aria-hidden="true" class="bcp-dim">›</span></li>
 ${catLabel ? `<li><a class="bcp-crumb-chip" href="/${lang}/blog/${esc(cat ? cat.slug : p.category)}"><span aria-hidden="true" class="bcp-dot7" style="background:${esc(catDot)}"></span>${t2h(catLabel)}</a></li>` : ''}
-</ol></nav><span class="bcp-hero-chip" data-md-skip>${I.clock('bcp-ic14')}${minutes} ${esc(s.minRead)}</span>${tree.length ? `<span class="bcp-hero-chip" data-md-skip>${I.list('bcp-ic14')}${tree.length} ${esc(lang === 'vi' ? 'mục' : 'sections')}</span>` : ''}</div>
+</ol></nav><span class="bcp-hero-chip" data-md-skip>${I.clock('bcp-ic14')}${minutes} ${esc(s.minRead)}</span>${tree.length ? `<span class="bcp-hero-chip" data-md-skip>${I.list('bcp-ic14')}${tree.length} ${esc(BI(lang).sections)}</span>` : ''}</div>
 <h1 class="bcp-h1">${t2h(p.title)}</h1>
 <div class="bcp-meta">
 <div class="bcp-byline"><img src="${esc(aAvatarHead)}" alt="" width="40" height="40" class="bcp-byline-av">
@@ -396,7 +403,7 @@ ${rev ? `<div class="bcp-abox-rev"><img src="${esc(AVATARS[rev.slug] || rev.avat
   }
   // v3: related posts as a snap carousel of large cover cards (prev / next in blog.js [data-rel-carousel])
   const related = rel.length ? `<section aria-labelledby="bc-related-title" class="bcp-rel" data-rel-carousel>
-<div class="bcp-rel-head"><div><p class="v3-kicker"><span class="v3-kicker__n">${lang === 'vi' ? 'Đọc tiếp' : 'Keep reading'} /</span>${esc(catLabel ? dec(catLabel) : s.related)}</p><h2 id="bc-related-title" class="bcp-rel-h">${esc(s.related)}</h2></div>
+<div class="bcp-rel-head"><div><p class="v3-kicker"><span class="v3-kicker__n">${BI(lang).keepReading} /</span>${esc(catLabel ? dec(catLabel) : s.related)}</p><h2 id="bc-related-title" class="bcp-rel-h">${esc(s.related)}</h2></div>
 <div class="bcp-rel-ctl"><button type="button" class="bcp-rel-btn" data-rel-prev aria-label="${esc(s.prev)}">${I.prev('bcp-ic18')}</button><button type="button" class="bcp-rel-btn" data-rel-next aria-label="${esc(s.next)}">${I.next('bcp-ic18')}</button><a href="/${lang}/blog" class="bcp-rel-all">${esc(s.seeAll)}${I.arrowR('bcp-ic16')}</a></div></div>
 <div class="bcp-rel-grid">${rel.map((q) => relCard(blog, q, s)).join('')}</div></section>` : '';
 
@@ -424,7 +431,7 @@ ${app(' bcp-app--inline')}
 ${side}
 </div>
 </article>
-${guideLinks.length ? `<nav class="bcp-guide-links" aria-label="${lang === 'vi' ? 'Hướng dẫn cùng chủ đề' : 'Guides on this topic'}">
+${guideLinks.length ? `<nav class="bcp-guide-links" aria-label="${BI(lang).guidesAria}">
 ${guideLinks.map(({ url: href, title }) => `<a class="bcp-rel-all" href="${esc(href)}">${esc(title)}${I.arrowR('bcp-ic16')}</a>`).join('')}
 </nav>` : ''}
 ${related}

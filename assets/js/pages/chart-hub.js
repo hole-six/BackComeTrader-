@@ -204,8 +204,8 @@
   var moreBtn = d.getElementById('hub-tab-more');
   var backBtn = d.getElementById('hub-back');
   var tablist = bar.querySelector('[role=tablist]');
-  var LANG = (app && app.dataset.lang) || de.lang || 'vi';
-  var tt = function (vi, en) { return LANG === 'en' ? en : vi; };
+  var LANG = String((app && app.dataset.lang) || de.lang || 'vi').slice(0, 2).toLowerCase();
+  var tt = function (vi, en) { return LANG !== 'vi' ? en : vi; };
   var BUILT = (bar.dataset.mods || '').split(',').filter(Boolean);
   var BUILT_CSS = (bar.dataset.css || '').split(',').filter(Boolean);
   var HAS_DATA = bar.dataset.hubdata === '1';
@@ -245,7 +245,7 @@
   var norm = function (id) { id = String(id || '').toLowerCase().trim(); return ALIAS[id] || id; };
   var label = function (id) {
     var t = TABS.concat(MORE).filter(function (x) { return x.id === id; })[0];
-    return t ? (LANG === 'en' ? t.en : t.vi) : id;
+    return t ? (LANG !== 'vi' ? t.en : t.vi) : id;
   };
 
   // ---- deep link stash: runs BEFORE chart.js (script order), so ?tab=signal&sym=btc keeps its sym for the

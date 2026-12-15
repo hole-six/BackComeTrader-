@@ -6,6 +6,7 @@ import { sniff } from '../lib/storage.mjs';
 import { tx } from '../lib/db.mjs';
 import { BOT_EA_BROKERS } from './bot-ea.mjs';
 import { youtubeId } from '../lib/indicator-links.mjs';
+import { isLang } from '../lib/langs.mjs';
 
 const MAX_BYTES = 100 * 1024 * 1024;
 const VISIBILITY = 'partner_training';
@@ -22,7 +23,7 @@ function videoFields(input, previous = {}) {
   if (!title || title.length > 160) errors.title = [title ? 'too_long' : 'required'];
   if (description.length > 2500) errors.description = ['too_long'];
   if (broker && !BOT_EA_BROKERS.includes(broker)) errors.broker = ['invalid'];
-  if (!['vi', 'en'].includes(language)) errors.language = ['invalid'];
+  if (!isLang(language)) errors.language = ['invalid'];
   if (sortOrder === null || sortOrder < 0 || sortOrder > 9999) errors.sort_order = ['invalid'];
   if ('published' in input && typeof input.published !== 'boolean') errors.published = ['invalid'];
   assertValid(errors);

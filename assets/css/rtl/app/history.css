@@ -1,0 +1,5 @@
+:where(html[dir=rtl]) .m-txday__k{margin-right:0;margin-left:.25rem}
+:where(html[dir=rtl]) :is(.m-root,.m-modal) .m-txrow{text-align:right}
+:where(html[dir=rtl]) .m-txrow__r{text-align:left}
+:where(html[dir=rtl]) :is(.m-root,.m-modal) .m-sheetx{right:auto;left:1rem}
+:where(html[dir=rtl]) :is(.m-root,.m-modal) .m-copyv{text-align:right}

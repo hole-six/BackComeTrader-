@@ -1,0 +1,9 @@
+:where(html[dir=rtl]) .nw-search > svg{left:auto;right:12px}
+:where(html[dir=rtl]) .nw-search input{padding:0 36px 0 12px}
+:where(html[dir=rtl]) .nw-fresh{left:auto;right:50%;transform:translateX(50%)}
+:where(html[dir=rtl]) .nw-cdt{margin-left:0;margin-right:auto}
+:where(html[dir=rtl]) .nw-cl > li{border-left:0;border-right:3px solid transparent}
+:where(html[dir=rtl]) .nw-cl2{padding-left:0;padding-right:82px}
+:where(html[dir=rtl]) .nw-next{border-right-color:var(--color-accent)!important}
+:where(html[dir=rtl]) .nw-out i{left:auto;right:0}
+@media (max-width: 640px){:where(html[dir=rtl]) .nw-cl2{padding-left:0;padding-right:0}}

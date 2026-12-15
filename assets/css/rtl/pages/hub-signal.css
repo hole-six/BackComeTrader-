@@ -1,0 +1,25 @@
+:where(html[dir=rtl]) .sig-wl-mgr{margin-left:0;margin-right:auto}
+:where(html[dir=rtl]) .sig-view-tfs{margin-right:0;margin-left:4px}
+:where(html[dir=rtl]) .sig-chip{left:auto;right:10px}
+:where(html[dir=rtl]) .sig-side{border-left:0;border-right:1px solid var(--color-hairline)}
+:where(html[dir=rtl]) .sig-sec h3 i{margin-left:0;margin-right:auto}
+:where(html[dir=rtl]) .sig-mtf{border-left:0;border-right:3px solid var(--color-ink-dim)}
+:where(html[dir=rtl]) .sig-mtf.is-uptrend{border-right-color:var(--color-up)}
+:where(html[dir=rtl]) .sig-mtf.is-downtrend{border-right-color:var(--color-down)}
+:where(html[dir=rtl]) .sig-mtf.is-sideways{border-right-color:var(--sig-side-amber)}
+:where(html[dir=rtl]) .sig-wrow b.r,:where(html[dir=rtl]) .sig-root .r{text-align:left}
+:where(html[dir=rtl]) .sig-link{text-align:right}
+:where(html[dir=rtl]) .sig-tbl th{text-align:right}
+:where(html[dir=rtl]) .sig-pk-cands button{text-align:right}
+:where(html[dir=rtl]) .sig-modal-body ul{padding-left:0;padding-right:18px}
+:where(html[dir=rtl]) .sig-search svg{left:auto;right:13px}
+:where(html[dir=rtl]) .sig-search input{padding:0 38px 0 12px}
+:where(html[dir=rtl]) .sig-btbl th{text-align:right}
+:where(html[dir=rtl]) .sig-btbl th.r{text-align:left}
+:where(html[dir=rtl]) .sig-btbl td.r{text-align:left}
+@media (max-width: 768px){:where(html[dir=rtl]) .sig-wl-mgr{border-right:0;left:auto;right:0;border-left:1px solid var(--color-hairline)}
+:where(html[dir=rtl]) .sig-wl-add,:where(html[dir=rtl]) .sig-wl-plus{border-right:0;border-left:1px solid var(--color-hairline)}
+:where(html[dir=rtl]) .sig-pill{border-right:0;border-left:1px solid var(--color-hairline)}
+:where(html[dir=rtl]) .sig-side{border-left:0;border-right:0}}
+@media (max-height: 520px) and (pointer: coarse){:where(html[dir=rtl]) .sig-side{border-left:0;border-right:0}}
+:where(html[dir=rtl]) .sig-pk-result small{text-align:left}

@@ -1,0 +1,5 @@
+:where(html[dir=rtl]) .rf-count{margin-left:0;margin-right:.25rem}
+:where(html[dir=rtl]) .rf-f-r{text-align:left}
+:where(html[dir=rtl]) .rf-seg i{inset:0 0 0 auto}
+:where(html[dir=rtl]) .rf-seg i.is-full{right:auto;left:0}
+:where(html[dir=rtl]) .rf-next{text-align:left}

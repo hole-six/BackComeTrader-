@@ -1,0 +1,60 @@
+{
+ "copy": {
+  "locale": "th",
+  "legend": "คุณคือ",
+  "types": [
+   {
+    "key": "kol",
+    "label": "KOL / ครีเอเตอร์"
+   },
+   {
+    "key": "community",
+    "label": "เจ้าของคอมมูนิตี้"
+   },
+   {
+    "key": "ib",
+    "label": "IB / Sub-IB"
+   },
+   {
+    "key": "edu",
+    "label": "ผู้สอนเทรด"
+   },
+   {
+    "key": "other",
+    "label": "อื่น ๆ"
+   }
+  ],
+  "name": "ชื่อ-นามสกุล",
+  "namePh": "Alex Morgan",
+  "email": "อีเมล",
+  "emailPh": "you@email.com",
+  "phone": "เบอร์โทรศัพท์",
+  "phonePh": "+1 555 123 4567",
+  "telegram": "Telegram (ถ้ามี)",
+  "telegramPh": "@username",
+  "submit": "ส่งใบสมัคร",
+  "sending": "กำลังส่ง…",
+  "note": [
+   "ดูวิธีที่เราดูแลข้อมูลของคุณได้ที่ ",
+   {
+    "href": "/th/privacy-policy",
+    "text": "นโยบายความเป็นส่วนตัว"
+   },
+   "."
+  ],
+  "okTitle": "ได้รับใบสมัครแล้ว",
+  "okText": "ทีมพาร์ทเนอร์ BackComTrader จะติดต่อคุณทาง Telegram หรืออีเมล",
+  "okMore": [
+   "ต้องการคำตอบเร็วขึ้น? ส่งข้อความหา ",
+   {
+    "href": "/th/go/telegram",
+    "text": "@backcomtrader_vn บน Telegram"
+   },
+   "."
+  ],
+  "errInvalid": "โปรดตรวจสอบชื่อ อีเมล และเบอร์โทรศัพท์ของคุณ",
+  "errTooMany": "คุณส่งคำขอหลายครั้งในช่วงที่ผ่านมา โปรดลองใหม่อีกครั้งในอีกสักครู่ หรือส่งข้อความหา @backcomtrader_vn บน Telegram",
+  "errFailed": "เราส่งข้อมูลไม่สำเร็จ โปรดลองอีกครั้ง หรือส่งข้อความหา @backcomtrader_vn บน Telegram",
+  "exchangePrefix": "พาร์ทเนอร์"
+ }
+}

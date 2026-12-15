@@ -2,12 +2,11 @@
 // Leaderboard: src/data/promos/turbo-leaderboard.json — snapshot of the hourly server-rendered board (no public API; re-snapshot with
 // `node devtools/T3-extract-turbo.cjs --live`). Interactive widgets (gauge, calculator, countdown, join tabs, video) live in promos.js and
 // re-implement the source React components TurboBoostGauge / TurboCalculator / TurboCountdown / TurboJoin (chunk 0a8czr9l5p4b8.js).
-import { loadData, esc, attr, icon, ic3d, youtubeIcon, heroBand, crumbs, pageCss, pageJs, finish, seoCrumbs, brokerSeller, BRAND } from './_shared.mjs';
+import { loadData, esc, attr, icon, ic3d, youtubeIcon, heroBand, crumbs, pageCss, pageJs, finish, seoCrumbs, brokerSeller, BRAND, promoLangs, altsFor, branch, metaOf, tryLang } from './_shared.mjs';
 import { promotion, rebateOffer, faqPage } from '../../lib/seo.mjs';
 
 const data = loadData('turbo.json');
 const board = loadData('turbo-leaderboard.json');
-const meta = loadData('meta.json');
 
 // ---- shared tier model (module 46519 on source) ----
 const TIERS = [{ max: 60, pct: 5 }, { max: 120, pct: 4 }, { max: 180, pct: 3 }, { max: 240, pct: 2 }, { max: 300, pct: 1 }];
@@ -60,8 +59,8 @@ function joinSteps(blocks, d, j, signupAt) {
 const noteBox = (html) => `<div class="tb-note">${icon.info()}<div class="pr-xp">${html}</div></div>`;
 const videoBtn = (v, j) => `<button type="button" class="tb-vbtn" data-yt="${attr(v.id)}" data-yt-title="${attr(v.title)}">${youtubeIcon(18)}${esc(j.video)}</button>`;
 
-function render(lang) {
-  const t = data[lang];
+function render(lang, langs) {
+  const t = branch(lang, data, 'turbo');
   const g = t.gauge.copy, rate = t.gauge.rate;
   const cp = t.calcProps, cc = cp.copy, rates = cp.rates;
   const jp = t.joinProps, jd = jp.data, j = jp.copy;
@@ -224,7 +223,7 @@ ${heroBand()}
 </div></main>`;
 
   const url = `/${lang}/exness-turbo`;
-  const m = meta[url] || {};
+  const m = metaOf(lang, url);
   // Structured data (docs/seo/SPEC.md §3, promo detail): the Turbo program as a dated Offer sold by Exness, plus the factual
   // Exness rebate offer the calculator uses (rates from the dated snapshot in turbo.json), plus the visible FAQ. No ratings.
   const snap = data._snapshot || {};
@@ -236,8 +235,11 @@ ${heroBand()}
     faqPage(t.faq.items, { url }),
   ];
   return { url, page: { lang, url, title: m.title, description: m.description, body, css: pageCss, js: pageJs, bodyClass: 'page-promos page-exness-turbo',
-    alternates: { vi: '/vi/exness-turbo', en: '/en/exness-turbo' } },
+    alternates: altsFor(langs, '/exness-turbo') },
   seo: { meta: m, pageType: 'WebPage', breadcrumbs: seoCrumbs(t.crumbs, url), modified: snap.ratesAt, schema } };
 }
 
-export default async (ctx) => ['vi', 'en'].map((l) => { const { page, seo } = render(l); return finish(ctx, page, seo); });
+export default async (ctx) => {
+  const langs = promoLangs(ctx);
+  return langs.map((l) => tryLang(l, 'exness-turbo', () => { const { page, seo } = render(l, langs); return finish(ctx, page, seo); })).filter(Boolean);
+};

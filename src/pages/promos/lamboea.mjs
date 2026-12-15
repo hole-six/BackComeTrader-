@@ -1,13 +1,13 @@
 // /{lang}/lamboea (LamboEA landing) + /{lang}/lamboea/<bot> (5 bot pages). Copy: src/data/promos/lamboea.json (extracted from backcom.io).
 // Interactive: feature tabs (LamboFeatures) + 5-step Agent stepper (LamboAgent) — vanilla ports in promos.js.
-import { loadData, esc, attr, icon, ic3d, heroBand, crumbs, pageCss, pageJs, finish, seoCrumbs } from './_shared.mjs';
+import { loadData, esc, attr, icon, ic3d, heroBand, crumbs, pageCss, pageJs, finish, seoCrumbs, promoLangs, altsFor, branch, metaOf, ui, tryLang, isNewLang } from './_shared.mjs';
+import { hrefFor } from '../../lib/i18n.mjs';
 import { itemList, faqPage, softwareApplication } from '../../lib/seo.mjs';
 import { EA_NAME } from '../../config/brand.mjs';
 
 const brandLockup = `<span class="lb-lockup"><img src="/assets/img/brand/logo-mark.svg" alt="" width="18" height="18"><span>${esc(EA_NAME)}</span></span>`;
 
 const data = loadData('lamboea.json');
-const meta = loadData('meta.json');
 
 // Muse 3D icons (docs/brand/muse/MAPPING.md) for the 40 px+ feature slots, by item order in lamboea.json
 const I3 = {
@@ -38,9 +38,9 @@ if (publishedDownload && new URL(publishedDownload).protocol !== 'https:') {
 }
 // Unpublished build: the EA is free for partners only (docs/DECISIONS.md "Bot EA partner rule"), so every download CTA
 // opens the app's Bot EA page (/vi/app/bot-ea, /app/bot-ea); signed-out visitors get the app's login redirect.
-const botEaUrl = (lang) => (lang === 'vi' ? '/vi/app/bot-ea' : '/app/bot-ea');
+const botEaUrl = (lang) => (lang === 'vi' ? '/vi/app/bot-ea' : hrefFor(lang, '/app/bot-ea'));
 const dlCta = (c, lang, cls = '', id = '') => {
-  const label = publishedDownload ? c.text : lang === 'vi' ? 'Nhận Bot EA miễn phí cho đối tác' : 'Get the free Bot EA (partners)';
+  const label = publishedDownload ? c.text : ui(lang, 'lamboea:ui.dlPartner');
   const trackId = publishedDownload && id ? id : 'nam_anh_ea_app';
   return `<a class="tb-cta lb-dl ${cls}" href="${attr(publishedDownload || botEaUrl(lang))}" data-track="cta_click" data-track-id="${trackId}">${ic(P.download, 'lb-dl__ic', 2.2)}${esc(label)}</a>`;
 };
@@ -48,8 +48,9 @@ const riskBox = (r, id) => `<aside class="lb-riskbox" aria-labelledby="${id}"><h
 const homeShot = (lang) => ({ src: `/assets/img/promos/lamboea/lamboea-home-${lang}-1440.webp`, srcSet: `/assets/img/promos/lamboea/lamboea-home-${lang}-960.webp 960w, /assets/img/promos/lamboea/lamboea-home-${lang}-1440.webp 1440w`, width: 1440, height: 900 });
 const guardShot = (lang) => ({ src: `/assets/img/promos/lamboea/lamboea-risk-guard-${lang}-1440.webp`, srcSet: `/assets/img/promos/lamboea/lamboea-risk-guard-${lang}-960.webp 960w, /assets/img/promos/lamboea/lamboea-risk-guard-${lang}-1440.webp 1440w`, width: 1440, height: 900 });
 
-function landing(lang) {
-  const t = data.landing[lang];
+function landing(lang, langs) {
+  const t = branch(lang, data.landing, 'lamboea', ['landing']);
+  const shotLang = lang === 'vi' ? 'vi' : 'en'; // screenshots exist in vi and en only
   const crop = t.missed.crop; // CSS vars that crop the home screenshot to the "rebates you're missing" card
   const body = `<main id="main" tabindex="-1" class="pr pr-lamboea"><div class="pr-wrap lb">
 ${heroBand()}
@@ -66,7 +67,7 @@ ${heroBand()}
   </div>
   <div class="lb-hero__shot">
     <div class="lb-hero__glow" aria-hidden="true"></div>
-    <figure><div class="lb-frame">${shotImg(homeShot(lang), t.heroShot.alt, '(min-width: 1280px) 680px, (min-width: 1024px) 52vw, calc(100vw - 48px)', true)}</div><figcaption class="lb-cap">${esc(t.heroShot.cap)}</figcaption></figure>
+    <figure><div class="lb-frame">${shotImg(homeShot(shotLang), t.heroShot.alt, '(min-width: 1280px) 680px, (min-width: 1024px) 52vw, calc(100vw - 48px)', true)}</div><figcaption class="lb-cap">${esc(t.heroShot.cap)}</figcaption></figure>
   </div>
 </section>
 
@@ -75,7 +76,7 @@ ${heroBand()}
     <div style="min-width:0">${eyebrow(t.missed.eyebrow)}<h2 id="lb-missed" class="tb-h2 pr-t-h2">${esc(t.missed.h2)}</h2><p class="lb-sub">${esc(t.missed.sub)}</p></div>
     ${checkList(t.missed.points)}
   </div>
-  <figure class="lb-missed-fig"><div class="lb-frame lb-frame--lg"><div class="lb-crop" style="${attr(crop)}">${shotImg(homeShot(lang), t.missed.alt, '(min-width: 1280px) 1240px, calc(100vw - 48px)', false)}</div></div><figcaption class="lb-cap">${esc(t.missed.cap)}</figcaption></figure>
+  <figure class="lb-missed-fig"><div class="lb-frame lb-frame--lg"><div class="lb-crop" style="${attr(crop)}">${shotImg(homeShot(shotLang), t.missed.alt, '(min-width: 1280px) 1240px, calc(100vw - 48px)', false)}</div></div><figcaption class="lb-cap">${esc(t.missed.cap)}</figcaption></figure>
   <p class="lb-note">${ic(P.info, 'lb-note__ic lb-note__ic--info')}<span>${esc(t.missed.note)}</span></p>
 </section>
 
@@ -99,7 +100,7 @@ ${heroBand()}
       <div class="lb-pause">${box3d(I3.pause)}<div style="min-width:0"><h3>${esc(t.guard.pause.h)}</h3><p>${esc(t.guard.pause.p)}</p></div></div>
     </div>
     <div class="lb-guard__shot">
-      <figure><div class="lb-frame">${shotImg(guardShot(lang), t.guard.alt, '(min-width: 1280px) 620px, (min-width: 1024px) 48vw, calc(100vw - 48px)', false)}</div><figcaption class="lb-cap">${esc(t.guard.cap)}</figcaption></figure>
+      <figure><div class="lb-frame">${shotImg(guardShot(shotLang), t.guard.alt, '(min-width: 1280px) 620px, (min-width: 1024px) 48vw, calc(100vw - 48px)', false)}</div><figcaption class="lb-cap">${esc(t.guard.cap)}</figcaption></figure>
       <p class="lb-note lb-note--warn">${ic(P.warn, 'lb-note__ic lb-note__ic--warn')}<span>${esc(t.guard.warn)}</span></p>
     </div>
   </div>
@@ -158,9 +159,9 @@ ${heroBand()}
 ${riskBox(t.risk, 'lb-risk')}
 </div></main>`;
   const url = `/${lang}/lamboea`;
-  const m = meta[url] || {};
+  const m = metaOf(lang, url);
   const bots = t.bots.cards.map((c) => ({ name: c.name, url: c.more.href, image: c.logo }));
-  return { url, page: { lang, url, title: m.title, description: m.description, body, css: pageCss, js: pageJs, bodyClass: 'page-promos page-lamboea', alternates: { vi: '/vi/lamboea', en: '/en/lamboea' } },
+  return { url, page: { lang, url, title: m.title, description: m.description, body, css: pageCss, js: pageJs, bodyClass: 'page-promos page-lamboea', alternates: altsFor(langs, '/lamboea') },
     seo: { meta: m, pageType: 'CollectionPage', breadcrumbs: seoCrumbs(t.crumbs, url), schema: [itemList(bots, { url, name: t.bots.h2 }), faqPage(t.faq.items, { url })] } };
 }
 
@@ -177,8 +178,9 @@ function botCard(c, slug, lang) {
   return `<section class="lbb-card" aria-labelledby="${attr(c.id)}"><h2 id="${attr(c.id)}" class="pr-t-title">${esc(c.h2)}</h2><div class="lbb-card__body">${inner}</div></section>`;
 }
 
-function bot(slug, lang) {
-  const b = data.bots[slug][lang];
+function bot(slug, lang, langs) {
+  const b = branch(lang, data.bots[slug], 'lamboea', ['bots', slug]);
+  const F = lang === 'vi' ? b : data.bots[slug].en; // version fact is matched on the English (or vi) label
   const col = (list) => list.map((c) => c.mobile ? `<div class="lbb-mobile">${botCard(c, slug, lang)}</div>` : c.desktop ? `<div class="lbb-desktop">${botCard(c, slug, lang)}</div>` : botCard(c, slug, lang)).join('');
   const body = `<main id="main" tabindex="-1" class="pr pr-lamboea"><div class="pr-wrap lb">
 ${heroBand()}
@@ -198,19 +200,24 @@ ${heroBand()}
 ${riskBox(b.risk, 'lbb-riskbox')}
 </div></main>`;
   const url = `/${lang}/lamboea/${slug}`;
-  const m = meta[url] || {};
+  const m = metaOf(lang, url);
   // An MT5 Expert Advisor installed through the LamboEA Windows app: SoftwareApplication (not a web app). Price 0 is factual
   // (hub FAQ: "không phải trả phí cho app" / "no fee for the app"). No performance or return figures: the page says they live only in the app.
   const app = softwareApplication({ url, lang, name: b.h1, description: m.description || b.tagline, category: 'FinanceApplication', subCategory: 'Expert Advisor (MT5)',
     features: b.facts.map((f) => `${f.dt}: ${f.dd}`) });
-  const node = { ...app, '@type': 'SoftwareApplication', operatingSystem: 'Windows 10/11 64-bit (MetaTrader 5)', browserRequirements: undefined, softwareVersion: (b.facts.find((f) => /^(Bản|Version)$/.test(f.dt)) || {}).dd };
-  return { url, page: { lang, url, title: m.title, description: m.description, body, css: pageCss, js: pageJs, bodyClass: 'page-promos page-lamboea-bot', alternates: Object.fromEntries(Object.keys(data.bots[slug]).map((l) => [l, `/${l}/lamboea/${slug}`])) },
+  const node = { ...app, '@type': 'SoftwareApplication', operatingSystem: 'Windows 10/11 64-bit (MetaTrader 5)', browserRequirements: undefined, softwareVersion: (F.facts.find((f) => /^(Bản|Version)$/.test(f.dt)) || {}).dd };
+  return { url, page: { lang, url, title: m.title, description: m.description, body, css: pageCss, js: pageJs, bodyClass: 'page-promos page-lamboea-bot', alternates: Object.fromEntries([...Object.keys(data.bots[slug]), ...(data.bots[slug].en ? langs.filter(isNewLang) : [])].map((l) => [l, `/${l}/lamboea/${slug}`])) },
     seo: { meta: m, pageType: 'ItemPage', breadcrumbs: seoCrumbs(b.crumbs, url), schema: [node] } };
 }
 
 export default async (ctx) => {
-  const out = [];
-  for (const l of ['vi', 'en']) out.push(landing(l));
-  for (const s of Object.keys(data.bots)) for (const l of Object.keys(data.bots[s])) out.push(bot(s, l));
-  return out.map(({ page, seo }) => finish(ctx, page, seo));
+  const out = [], langs = promoLangs(ctx);
+  const add = ({ page, seo }) => out.push(finish(ctx, page, seo));
+  for (const l of ['vi', 'en']) add(landing(l, langs));
+  for (const s of Object.keys(data.bots)) for (const l of Object.keys(data.bots[s])) add(bot(s, l, langs));
+  for (const l of langs.filter(isNewLang)) { // other languages: English structure + src/data/<code>/promos-ui.json
+    tryLang(l, 'lamboea', () => add(landing(l, langs)));
+    for (const s of Object.keys(data.bots)) if (data.bots[s].en) tryLang(l, `lamboea/${s}`, () => add(bot(s, l, langs)));
+  }
+  return out;
 };

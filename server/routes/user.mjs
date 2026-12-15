@@ -17,6 +17,7 @@ import { txShape, userExchangeShape, forexShape, exchangeShape, UE_JOIN, FX_JOIN
 import { URL_RE } from '../lib/users.mjs';
 import { LOGIN_RE as XM_CLIENT_ID_RE } from '../integrations/xm-partner.mjs';
 import { passwordErrors } from './auth.mjs';
+import { isLang, tplLang, appBase } from '../lib/langs.mjs';
 import { effectiveNetworks } from '../lib/settings.mjs';
 import { CATEGORIES } from '../mail/prefs.mjs';
 
@@ -141,7 +142,7 @@ export function registerUserRoutes(route, app) {
     if ('gender' in b) { const v = optStr(b.gender); if (v && !['male', 'female', 'other'].includes(v)) e.gender = ['invalid']; else f.gender = v; }
     if ('birth' in b) { const v = optStr(b.birth); const d = v && dateStr(v); if (v && (!d || d >= new Date(app.now()).toISOString().slice(0, 10))) e.birth = ['invalid']; else f.birth = d || null; }
     if ('telegram_username' in b) { const v = optStr(b.telegram_username)?.replace(/^@/, ''); if (v && !/^[A-Za-z0-9_]{4,32}$/.test(v)) e.telegram_username = ['invalid']; else f.telegram_username = v; }
-    if ('locale' in b) { if (!['vi', 'en'].includes(b.locale)) e.locale = ['invalid']; else f.locale = b.locale; }
+    if ('locale' in b) { if (!isLang(b.locale)) e.locale = ['invalid']; else f.locale = b.locale; }
     assertValid(e);
     if (f.first_name || f.last_name) f.name = [f.first_name ?? u.first_name, f.last_name ?? u.last_name].filter(Boolean).join(' ');
     const keys = Object.keys(f);
@@ -371,7 +372,7 @@ export function registerUserRoutes(route, app) {
     const t = app.now();
     const id = Number(P(`INSERT INTO withdraw_drafts (user_id, amount_cents, network, address, whitelist_address_id, detail, created_at, expires_at) VALUES (?,?,?,?,?,?,?,?)`)
       .run(u.id, amountCents, network, address, wlId, JSON.stringify({ ...detail, network, address }), t, t + 5 * MIN).lastInsertRowid);
-    sendCode(u, 'withdraw', { bound: { draft: id, amount: amountCents }, minutes: 5, action: u.locale === 'en' ? 'confirm your withdrawal' : 'xác nhận rút tiền', summary: `${fmt(amountCents)} USDT → ${net?.name || network} ${address}` });
+    sendCode(u, 'withdraw', { bound: { draft: id, amount: amountCents }, minutes: 5, action: tplLang(u.locale) === 'en' ? 'confirm your withdrawal' : 'xác nhận rút tiền', summary: `${fmt(amountCents)} USDT → ${net?.name || network} ${address}` });
     ok(ctx.res, { otp_required: true, two_factor_required: Boolean(u.two_factor_enabled), email: maskEmail(u.email), expires_in: 300, draft_id: id }, 'otp_sent');
   };
   route('POST', '/api/user/transactions', createWithdrawDraft);
@@ -388,7 +389,7 @@ export function registerUserRoutes(route, app) {
     const { transaction, duplicate } = money.createWithdraw(u, { amountCents: d.amount_cents, network: d.network, address: d.address, whitelistId: d.whitelist_address_id, detail: d.detail, idemKey: `wdraft:${d.id}` });
     P('UPDATE withdraw_drafts SET transaction_id = ? WHERE id = ?').run(transaction.id, d.id);
     if (!duplicate) {
-      notifier.user(u, 'withdraw_pending', u.locale === 'en' ? `Withdrawal of ${fmt(d.amount_cents)} USDT received and pending review.` : `Đã nhận yêu cầu rút ${fmt(d.amount_cents)} USDT, đang chờ duyệt.`,
+      notifier.user(u, 'withdraw_pending', tplLang(u.locale) === 'en' ? `Withdrawal of ${fmt(d.amount_cents)} USDT received and pending review.` : `Đã nhận yêu cầu rút ${fmt(d.amount_cents)} USDT, đang chờ duyệt.`,
         { link: '/app/wallet', mail: { template: 'withdrawal-status', data: { amount: num(d.amount_cents), currency: 'USDT', status: 'pending', network: d.network, address: d.address, url: origin + '/app/wallet' } }, force: true });
       notifier.admin(`Yêu cầu rút tiền mới #${transaction.id}: ${fmt(d.amount_cents)} USDT · ${u.email} · ${d.network}`);
     }
@@ -402,7 +403,7 @@ export function registerUserRoutes(route, app) {
     const d = P('SELECT * FROM withdraw_drafts WHERE user_id = ? AND transaction_id IS NULL ORDER BY id DESC LIMIT 1').get(u.id);
     if (!d) throw new HttpError(422, 'no_pending_request');
     P('UPDATE withdraw_drafts SET expires_at = ? WHERE id = ?').run(app.now() + 5 * MIN, d.id);
-    sendCode(u, 'withdraw', { bound: { draft: d.id, amount: d.amount_cents }, minutes: 5, action: u.locale === 'en' ? 'confirm your withdrawal' : 'xác nhận rút tiền', summary: `${fmt(d.amount_cents)} USDT → ${d.network} ${d.address}` });
+    sendCode(u, 'withdraw', { bound: { draft: d.id, amount: d.amount_cents }, minutes: 5, action: tplLang(u.locale) === 'en' ? 'confirm your withdrawal' : 'xác nhận rút tiền', summary: `${fmt(d.amount_cents)} USDT → ${d.network} ${d.address}` });
     ok(ctx.res, { email: maskEmail(u.email), expires_in: 300 }, 'otp_sent');
   });
 
@@ -431,7 +432,7 @@ export function registerUserRoutes(route, app) {
       return Number(P('INSERT INTO whitelist_addresses (user_id, network, address, label, created_at) VALUES (?,?,?,?,?)').run(u.id, n, str(a.address), optStr(a.label), app.now()).lastInsertRowid);
     }));
     const pending = ids.filter((id) => !P('SELECT verified_at FROM whitelist_addresses WHERE id = ?').get(id).verified_at);
-    if (pending.length) sendCode(u, 'whitelist', { bound: { ids: pending.join(',') }, minutes: 10, action: u.locale === 'en' ? 'add a withdrawal address' : 'thêm địa chỉ rút tiền', summary: list.map((a) => `${a.network || a.chain}: ${a.address}`).join(', ').slice(0, 200) });
+    if (pending.length) sendCode(u, 'whitelist', { bound: { ids: pending.join(',') }, minutes: 10, action: tplLang(u.locale) === 'en' ? 'add a withdrawal address' : 'thêm địa chỉ rút tiền', summary: list.map((a) => `${a.network || a.chain}: ${a.address}`).join(', ').slice(0, 200) });
     return { ids, pending };
   };
   route('POST', '/api/user/whitelist-addresses', async (ctx) => {
@@ -731,7 +732,7 @@ export function registerUserRoutes(route, app) {
     notifier.admin(`Yêu cầu liên kết tài khoản ${ex.name} mới: ${uid} · ${u.email}`);
     // without SMTP the link stays pending with no code, and the admin checks it in the broker's partner area
     const codeSent = byEmail && mailer.configured;
-    if (codeSent) sendCode(u, 'fx_email', { bound: { fx: id }, minutes: 10, to: clean.email, action: u.locale === 'en' ? 'confirm your CFD account' : 'xác nhận tài khoản CFD', summary: `${ex.name} ${uid}` });
+    if (codeSent) sendCode(u, 'fx_email', { bound: { fx: id }, minutes: 10, to: clean.email, action: tplLang(u.locale) === 'en' ? 'confirm your CFD account' : 'xác nhận tài khoản CFD', summary: `${ex.name} ${uid}` });
     if (ex.slug === 'exness') app.exness?.verifyLinkSoon(id); // Exness Partnership API: under bc1000 / doitacsan? (no-op without keys)
     if (ex.slug === 'xm') app.xm?.verifyLinkSoon(id); // XM Trader Verification API: under our XM affiliate accounts? (no-op without tokens)
     ok(ctx.res, forexShape(P(`${FX_JOIN} WHERE f.id = ?`).get(id), { codeSent }), 'created', 201);
@@ -784,7 +785,7 @@ export function registerUserRoutes(route, app) {
     const r = myFx(ctx, u);
     limit(app, `fx-mail:${u.id}`, 1, 60_000);
     const to = String(r.uid).includes('@') ? r.uid : u.email;
-    sendCode(u, 'fx_email', { bound: { fx: r.id }, minutes: 10, to, action: u.locale === 'en' ? 'confirm your CFD account' : 'xác nhận tài khoản CFD', summary: `${r.ex_name} ${r.uid}` });
+    sendCode(u, 'fx_email', { bound: { fx: r.id }, minutes: 10, to, action: tplLang(u.locale) === 'en' ? 'confirm your CFD account' : 'xác nhận tài khoản CFD', summary: `${r.ex_name} ${r.uid}` });
     ok(ctx.res, { email: maskEmail(to) }, 'otp_sent');
   });
   route('POST', '/api/user/user-forex-exchanges/:id/verify-email', async (ctx) => {
@@ -923,7 +924,7 @@ export function registerUserRoutes(route, app) {
   route('GET', '/api/user/referral/reward-summary', (ctx) => {
     const u = users.ensureReferralCode(requireUser(ctx));
     const { _rows, _total, _claimed, ...s } = rewards.referralSummary(u.id);
-    const register = u.locale === 'vi' ? '/vi/app/register' : '/app/register';
+    const register = `${appBase(u.locale)}/register`;
     ok(ctx.res, { ...s, referral_code: u.referral_code, referral_link: `${origin}${register}?ref=${encodeURIComponent(u.referral_code)}` }, 'Reward summary retrieved successfully');
   });
   route('POST', '/api/user/referral/claim-reward', (ctx) => {

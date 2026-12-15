@@ -5,6 +5,8 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { AVATARS } from './_shared.mjs';
+import { tr as trLang } from '../../lib/i18n.mjs';
+import { uiTree } from '../../lib/ui-tree.mjs';
 
 export default async () => [];
 
@@ -12,6 +14,23 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const readJson = (p, fb) => { try { return JSON.parse(readFileSync(p, 'utf8')); } catch { return fb; } };
 const TAX = readJson(join(HERE, '_taxonomy.json'), {});
 const META = readJson(join(HERE, '_postmeta.json'), {});
+
+// _taxonomy.json = the STRUCTURE of the listing snapshot per language (order, groups, colours, icons, post lists, links); every text of it
+// (t.*, category / author labels, meta titles) lives in src/data/<code>/ui-misc.json "blog.*" and is laid over it here.
+// A language without its own snapshot (every translated language) uses the English structure with its own (or English) text.
+const NO_TAX = { t: {}, order: [], cats: {}, authors: {}, lists: {} };
+export function localTax(lang) {
+  const sk = trLang(TAX, lang) || NO_TAX; const d = uiTree(lang, 'blog');
+  const dt = d.t || {};
+  const cats = {}; for (const [slug, c] of Object.entries(sk.cats || {})) cats[slug] = { ...c, ...((d.cat || {})[slug] || {}) };
+  const authors = {};
+  for (const [slug, a] of Object.entries(sk.authors || {})) { const { teamLabel, ...txt } = (d.au || {})[slug] || {}; authors[slug] = { ...a, ...txt, team: a.team ? { ...a.team, ...(teamLabel === undefined ? {} : { label: teamLabel }) } : a.team }; }
+  const meta = {}; const m = d.meta || {};
+  if (m.index) meta['/blog'] = m.index;
+  for (const slug of Object.keys(sk.cats || {})) if (m.cat && m.cat[slug]) meta[`/blog/${slug}`] = m.cat[slug];
+  for (const slug of Object.keys(sk.authors || {})) if (m.au && m.au[slug]) meta[`/author/${slug}`] = m.au[slug];
+  return { ...sk, t: { ...(sk.t || {}), ...dt, app: { ...(sk.t || {}).app, ...dt.app }, ad: { ...(sk.t || {}).ad, ...dt.ad } }, cats, authors, meta };
+}
 
 // root-level routes that are not articles on the source (static pages handled elsewhere)
 const NOT_ARTICLE = new Set(['refer-a-friend', 'rebate-signup']);
@@ -21,7 +40,7 @@ export function loadBlog(root, lang) {
   const key = `${root}|${lang}`;
   if (cache.has(key)) return cache.get(key);
   const dataDir = process.env.BLOG_DATA_DIR || join(root, 'src/data');
-  const tax = TAX[lang] || { t: {}, order: [], cats: {}, authors: {}, lists: {} };
+  const tax = localTax(lang);
   const pdir = join(dataDir, lang, 'posts');
   const bidx = readJson(join(dataDir, lang, 'blog-index.json'), {}) || {};
   const cards = bidx.cards || {};
@@ -39,7 +58,7 @@ export function loadBlog(root, lang) {
       p.faq = Array.isArray(p.faq) ? p.faq : [];
       p.related = Array.isArray(p.related) ? p.related : [];
       p.readingMinutes = Number(p.readingMinutes) || Math.max(1, Math.round(p.html.replace(/<[^>]+>/g, ' ').split(/\s+/).length / 230));
-      const pm = (META[lang] && META[lang][p.slug]) || {};
+      const pm = (trLang(META, lang) && trLang(META, lang)[p.slug]) || {};
       p.excerptFull = pm.e || '';
       p.headAvatar = pm.av ? `/assets/img/blog/${pm.av}` : '';
       p.headAuthor = pm.an || '';

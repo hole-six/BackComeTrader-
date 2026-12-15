@@ -1,0 +1,39 @@
+{
+ "copy": {
+  "locale": "ms",
+  "legend": "Anda Ialah",
+  "types": [
+   {"key": "kol", "label": "KOL / Pencipta Kandungan"},
+   {"key": "community", "label": "Pemilik Komuniti"},
+   {"key": "ib", "label": "IB / Sub-IB"},
+   {"key": "edu", "label": "Pendidik"},
+   {"key": "other", "label": "Lain-lain"}
+  ],
+  "name": "Nama Penuh",
+  "namePh": "Aiman Hakim",
+  "email": "E-mel",
+  "emailPh": "you@email.com",
+  "phone": "Nombor Telefon",
+  "phonePh": "+1 555 123 4567",
+  "telegram": "Telegram (Jika Ada)",
+  "telegramPh": "@username",
+  "submit": "Hantar Permohonan",
+  "sending": "Menghantar…",
+  "note": [
+   "Ketahui cara kami mengendalikan data anda dalam ",
+   {"href": "/ms/privacy-policy", "text": "Dasar Privasi"},
+   "."
+  ],
+  "okTitle": "Permohonan Diterima",
+  "okText": "Pasukan rakan kongsi BackComTrader akan menghubungi anda melalui Telegram atau e-mel.",
+  "okMore": [
+   "Mahu balasan lebih cepat? Hantar mesej kepada ",
+   {"href": "/ms/go/telegram", "text": "@backcomtrader_vn di Telegram"},
+   "."
+  ],
+  "errInvalid": "Sila semak nama, e-mel dan nombor telefon anda.",
+  "errTooMany": "Anda baru sahaja menghantar beberapa permintaan. Cuba lagi dalam beberapa minit atau hantar mesej kepada @backcomtrader_vn di Telegram.",
+  "errFailed": "Kami tidak dapat menghantarnya. Sila cuba lagi atau hantar mesej kepada @backcomtrader_vn di Telegram.",
+  "exchangePrefix": "Rakan Kongsi"
+ }
+}

@@ -13,15 +13,22 @@
       weekend: function (n, t) { return 'Closed for the weekend · ' + n + ' opens in ' + t; }, hm: function (h, m) { return h > 0 ? h + 'h ' + m + 'm' : m + 'm'; },
       none: 'No high-impact events in the next 7 days', err: 'Open the Economic Calendar for upcoming events', forecast: 'Forecast', previous: 'Previous' },
   };
+  // a translated language: the same strings from the page config (ui-tools.json js.hub.*), {n} {t} {h} {m} placeholders
+  function fill(s, o) { return String(s).replace(/\{(\w+)\}/g, function (m, k) { return k in o ? o[k] : m; }); }
+  function fromDict(x) {
+    return { open: x.open, closed: x.closed, allOpen: x.allOpen, none: x.none, err: x.err, forecast: x.forecast, previous: x.previous,
+      next: function (n, t) { return fill(x.next, { n: n, t: t }); }, weekend: function (n, t) { return fill(x.weekend, { n: n, t: t }); },
+      hm: function (h, m) { return h > 0 ? fill(x.hm, { h: h, m: m }) : fill(x.hmM, { m: m }); } };
+  }
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function ymd(ms) { return new Date(ms + 252e5).toISOString().slice(0, 10); }
   function boot() {
     var el = document.querySelector('[data-mn-root]');
     if (!el || !FX) return;
-    var cfg = JSON.parse(document.getElementById('mn-config').textContent), vi = cfg.lang === 'vi', w = T[vi ? 'vi' : 'en'];
+    var cfg = JSON.parse(document.getElementById('mn-config').textContent), vi = cfg.lang === 'vi', w = cfg.x ? fromDict(cfg.x) : T[vi ? 'vi' : 'en'];
     var tz = vi ? 'Asia/Ho_Chi_Minh' : (Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC');
     var mk = FX.majors(), news = { kind: 'loading' };
-    function name(m) { return FX.marketName(m, cfg.lang); }
+    function name(m) { return FX.marketName(m, cfg.lang, cfg.x && cfg.x.market); }
     function render() {
       var now = 3e4 * Math.floor(Date.now() / 3e4);
       el.querySelector('[data-mn=clock]').textContent = FX.clock(now, tz, true);

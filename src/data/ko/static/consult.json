@@ -1,0 +1,108 @@
+{
+ "locale": "ko",
+ "copy": {
+  "team": "BackComTrader 팀",
+  "tag": "무료 1:1 상담",
+  "title": "무료 리베이트 상담 받기",
+  "intro": "정보를 남겨 주시면, 이미 거래 중인 계좌에서 리베이트를 받을 수 있도록 도와드립니다.",
+  "close": "닫기",
+  "chatTitle": "채팅이 더 편하신가요? 직접 메시지를 보내 주세요.",
+  "channels": [
+   {
+    "name": "Telegram",
+    "href": "/ko/go/telegram",
+    "icon": "/brand/support/telegram.svg",
+    "newTab": true
+   },
+   {
+    "name": "WhatsApp",
+    "href": "/ko/go/whatsapp",
+    "icon": "/brand/support/whatsapp.svg",
+    "newTab": true
+   },
+   {
+    "name": "이메일",
+    "href": "mailto:backcomtrader.vn@gmail.com",
+    "icon": null,
+    "newTab": false
+   }
+  ],
+  "trust": [
+   {
+    "val": "10K+",
+    "label": "가입한 트레이더"
+   },
+   {
+    "val": "3",
+    "label": "리베이트 제휴 브로커"
+   }
+  ],
+  "form": {
+   "labels": {
+    "name": "이름",
+    "email": "이메일",
+    "phone": "전화번호",
+    "telegram": "Telegram (선택)",
+    "exchange": "이용 중인 거래소"
+   },
+   "placeholders": {
+    "name": "홍길동",
+    "email": "you@email.com",
+    "phone": "+1 555 123 4567",
+    "telegram": "@username",
+    "exchange": "거래소 선택"
+   },
+   "exchangeGroups": [
+    {
+     "label": "Forex 브로커",
+     "options": [
+      "Exness",
+      "XM",
+      "Vantage",
+      "HFM",
+      "IC Markets",
+      "EC Markets",
+      "VT Markets",
+      "Ultima Markets",
+      "Tickmill",
+      "TMGM"
+     ]
+    },
+    {
+     "label": "암호화폐 거래소",
+     "options": [
+      "Binance",
+      "Bybit",
+      "OKX",
+      "BingX",
+      "Bitget",
+      "MEXC",
+      "Gate.io",
+      "KuCoin",
+      "Bitunix"
+     ]
+    }
+   ],
+   "otherExchange": "기타 거래소",
+   "submit": "내 리베이트 받기",
+   "sending": "보내는 중…",
+   "errors": {
+    "required": "이 항목을 입력해 주세요.",
+    "name": "링크 없이 1–80자로 입력해 주세요.",
+    "email": "올바른 이메일 주소를 입력해 주세요.",
+    "phone": "전화번호는 6–15자리여야 합니다.",
+    "telegram": "올바른 Telegram 사용자 이름을 입력해 주세요(링크 제외, 최대 64자).",
+    "exchange": "목록에서 거래소를 선택해 주세요.",
+    "tooFast": "너무 빨리 제출되었습니다. 버튼을 다시 눌러 주세요.",
+    "tooMany": "시도 횟수가 너무 많습니다. 몇 분 후에 다시 시도하시거나 직접 메시지를 보내 주세요.",
+    "failed": "정보를 전송하지 못했습니다. 다시 시도하시거나 직접 메시지를 보내 주세요."
+   },
+   "note": {
+    "text": "입력하신 정보는 리베이트 안내 목적으로만 사용합니다.",
+    "link": "개인정보처리방침",
+    "href": "/ko/privacy-policy"
+   }
+  }
+ },
+ "source": "page"
+}

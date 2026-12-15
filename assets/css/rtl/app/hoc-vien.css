@@ -1,0 +1,11 @@
+:where(html[dir=rtl]) .hv-back{padding:.375rem .375rem .375rem .625rem}
+:where(html[dir=rtl]) .hv-bar i{inset:0 0 0 auto}
+:where(html[dir=rtl]) .hv-lesson:hover .hv-lesson-f .ap-ic{transform:translateX(-3px)}
+:where(html[dir=rtl]) .hv-prose ul,:where(html[dir=rtl]) .hv-prose ol{padding-left:0;padding-right:1.375rem}
+:where(html[dir=rtl]) .hv-prose li{padding-left:0;padding-right:.125rem}
+:where(html[dir=rtl]) .hv-prose blockquote{border-left:0;border-right:3px solid var(--ap-p);border-radius:10px 0 0 10px}
+:where(html[dir=rtl]) .hv-prose th,:where(html[dir=rtl]) .hv-prose td{text-align:right}
+:where(html[dir=rtl]) .hv-check-a p{border-left:0;border-right:3px solid var(--ap-up)}
+:where(html[dir=rtl]) .hv-fb{border-left:0;border-right:3px solid var(--ap-red)}
+:where(html[dir=rtl]) .hv-fb.is-right{border-right-color:var(--ap-up)}
+:where(html[dir=rtl]) .hv-pg.is-next{text-align:left}

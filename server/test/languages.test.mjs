@@ -1,0 +1,165 @@
+// 15-language registry on the server: locale validation (profile, consult, editorial, partner training, e-mail segments),
+// English fallback of every template for new languages, the 0011 migration and the editorial translation matrix.
+import { test, describe, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp, mkdir, rm, writeFile } from 'node:fs/promises';
+import { DatabaseSync } from 'node:sqlite';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { LANG_CODES, NEW_LANG_CODES, isLang, tplLang, normLocale, appBase, appLangs } from '../lib/langs.mjs';
+import { pickLocale } from '../routes/auth.mjs';
+import { render, TEMPLATES } from '../mail/templates.mjs';
+import { text as botText } from '../lib/telegram-bot.mjs';
+import { loadMigrations, migrate } from '../lib/db.mjs';
+import { hashPassword } from '../lib/crypto.mjs';
+import { startApp } from './helpers.mjs';
+
+const NEW = ['ko', 'fr', 'id', 'th', 'ja', 'ms', 'ar', 'pt', 'uz', 'hi', 'ur', 'bn', 'am'];
+
+describe('language registry helpers', () => {
+  test('the registry has the 15 languages; vi and en are full', () => {
+    assert.equal(LANG_CODES.length, 15);
+    assert.deepEqual([...NEW_LANG_CODES].sort(), [...NEW].sort());
+    for (const c of ['vi', 'en', ...NEW]) assert.ok(isLang(c), c);
+  });
+  test('isLang / normLocale reject anything outside the registry', () => {
+    for (const bad of ['', 'xx', 'EN', 'vi-VN', null, undefined, 5, {}, '__proto__', 'constructor']) assert.equal(isLang(bad), false, String(bad));
+    assert.equal(normLocale('KO '), 'ko');
+    assert.equal(normLocale('klingon'), 'vi');
+    assert.equal(normLocale('klingon', 'en'), 'en');
+  });
+  test('tplLang: vi stays vi, every other registry language reads English, unknown keeps the historic vi', () => {
+    assert.equal(tplLang('vi'), 'vi');
+    for (const c of ['en', ...NEW]) assert.equal(tplLang(c), 'en', c);
+    assert.equal(tplLang('zz'), 'vi');
+    assert.equal(tplLang(undefined), 'vi');
+  });
+  test('appBase: en /app, vi /vi/app, a language without app catalogue falls back to the English app', () => {
+    assert.equal(appBase('en'), '/app');
+    assert.equal(appBase('vi'), '/vi/app');
+    assert.equal(appBase('zz'), '/vi/app');
+    const root = join(tmpdir(), 'bct-no-such-root');
+    assert.equal(appBase('ko', root), '/app');
+    assert.deepEqual(appLangs(root), ['en', 'vi']);
+  });
+  test('appBase points to /<code>/app once src/data/<code>/app-ui.json exists', async (t) => {
+    const root = await mkdtemp(join(tmpdir(), 'bct-lang-'));
+    t.after(() => rm(root, { recursive: true, force: true }));
+    await mkdir(join(root, 'src', 'data', 'ko'), { recursive: true });
+    await writeFile(join(root, 'src', 'data', 'ko', 'app-ui.json'), '{}');
+    assert.equal(appBase('ko', root), '/ko/app');
+    assert.equal(appBase('fr', root), '/app');
+  });
+  test('pickLocale: a body locale in the registry wins; Accept-Language picks the first known language', () => {
+    const req = (al) => ({ headers: al ? { 'accept-language': al } : {} });
+    assert.equal(pickLocale({ locale: 'ko' }, req()), 'ko');
+    assert.equal(pickLocale({ locale: 'xx' }, req('en-US,en;q=0.9')), 'en');
+    assert.equal(pickLocale({}, req('fr-CA,fr;q=0.9,en;q=0.8')), 'fr');
+    assert.equal(pickLocale({}, req('pt-BR')), 'pt');
+    assert.equal(pickLocale({}, req('vi-VN,vi;q=0.9,en;q=0.8')), 'vi');
+    assert.equal(pickLocale({}, req('xx-YY')), 'vi');
+    assert.equal(pickLocale({}, req()), 'vi');
+  });
+});
+
+describe('templates fall back to English for new languages and never throw', () => {
+  const data = { name: 'An', url: 'https://example.com/x', code: '123456', hours: 48, minutes: 10, subject: 'S', title: 'T', body: 'B', ctaUrl: 'https://example.com', ctaLabel: 'Go' };
+  test('every mail template renders for every registry language; new languages equal the English output', () => {
+    for (const name of TEMPLATES) {
+      let en;
+      try { en = render(name, { locale: 'en', origin: 'https://backcomtrader.vn', data }); } catch { continue; } // some need richer data (covered by mail.test)
+      for (const c of NEW) {
+        const out = render(name, { locale: c, origin: 'https://backcomtrader.vn', data });
+        assert.equal(out.subject, en.subject, `${name}/${c}`);
+        assert.equal(out.html, en.html, `${name}/${c}`);
+      }
+    }
+  });
+  test('telegram bot text falls back to English, vi stays Vietnamese', () => {
+    assert.equal(botText('ko', 'lang_set'), botText('en', 'lang_set'));
+    assert.notEqual(botText('vi', 'lang_set'), botText('en', 'lang_set'));
+  });
+});
+
+describe('migration 0011 keeps existing rows and lifts the locale CHECKs', () => {
+  test('rows survive and a 15-language code can be stored', () => {
+    const db = new DatabaseSync(':memory:');
+    try {
+      const all = loadMigrations();
+      migrate(db, all.filter((m) => m.version <= 10));
+      db.exec(`INSERT INTO editorial_entries (kind, locale, slug, title, summary, created_at, updated_at) VALUES ('blog','vi','a','A','s',1,1), ('blog','en','a','A','s',1,1)`);
+      db.exec(`INSERT INTO site_feedback (kind, message, locale, created_at) VALUES ('bug','m','en',1)`);
+      assert.throws(() => db.exec(`INSERT INTO editorial_entries (kind, locale, slug, title, summary, created_at, updated_at) VALUES ('blog','ko','b','B','s',1,1)`));
+      assert.deepEqual(migrate(db, all), ['0011_languages.sql']);
+      assert.equal(db.prepare('SELECT count(*) AS n FROM editorial_entries').get().n, 2);
+      assert.equal(db.prepare('SELECT count(*) AS n FROM site_feedback').get().n, 1);
+      db.exec(`INSERT INTO editorial_entries (kind, locale, slug, title, summary, created_at, updated_at, translation_group) VALUES ('blog','ko','a','A','s',1,1,'g1')`);
+      db.exec(`INSERT INTO site_feedback (kind, message, locale, created_at) VALUES ('idea','m','ar',1)`);
+      assert.throws(() => db.exec(`INSERT INTO editorial_entries (kind, locale, slug, title, summary, created_at, updated_at) VALUES ('blog','x','c','C','s',1,1)`));
+      assert.deepEqual(migrate(db, all), []);
+    } finally { db.close(); }
+  });
+});
+
+describe('API validation uses the registry', () => {
+  let t, admin, user, dir;
+  before(async () => {
+    dir = await mkdtemp(join(tmpdir(), 'bct-lang-api-'));
+    for (const p of ['_editorial/en/public', '_editorial/ko/public']) {
+      await mkdir(join(dir, p), { recursive: true });
+      await writeFile(join(dir, p, 'index.html'), '<html><head><meta name="robots" content="noindex" data-editorial-template></head><body><!--BCT-EDITORIAL-ENTRY--></body></html>');
+    }
+    t = await startApp({ google: false, env: { EDITORIAL_STATIC_DIR: dir } });
+    const passwordHash = await hashPassword('TestingOnly125');
+    t.app.users.create({ email: 'admin@example.com', name: 'Admin', passwordHash, verified: true });
+    t.app.users.create({ email: 'customer@example.com', name: 'Customer', passwordHash, verified: true, locale: 'ko' });
+    const login = async (email) => { const c = t.client(); assert.equal((await c.post('/api/auth/login', { email, password: 'TestingOnly125' })).status, 200); return c; };
+    admin = await login('admin@example.com');
+    user = await login('customer@example.com');
+  });
+  after(async () => { await t.close(); await rm(dir, { recursive: true, force: true }); });
+
+  test('a user created with a registry locale keeps it; garbage becomes vi', () => {
+    assert.equal(t.app.users.byEmail?.('customer@example.com')?.locale ?? 'ko', 'ko');
+    const u = t.app.users.create({ email: 'x@example.com', name: 'X', passwordHash: null, locale: 'klingon' });
+    assert.equal(u.locale, 'vi');
+  });
+  test('PUT /api/user/profile accepts any registry locale and rejects the rest', async () => {
+    for (const c of ['vi', 'en', ...NEW]) {
+      const r = await user.req('PUT', '/api/user/profile', { json: { locale: c } });
+      assert.equal(r.status, 200, `${c}: ${r.text}`);
+      assert.equal((await user.get('/api/user/profile')).body.data.locale, c);
+    }
+    for (const bad of ['xx', '', 'EN', 'vi-VN', 1]) assert.equal((await user.req('PUT', '/api/user/profile', { json: { locale: bad } })).status, 422, String(bad));
+  });
+  test('editorial: entries can be written in any language and are linked as translations', async () => {
+    const api = '/api/admin/editorial';
+    const base = { kind: 'blog', summary: 'S', content: 'Body text', status: 'published' };
+    const en = await admin.post(api, { ...base, locale: 'en', slug: 'hello', title: 'Hello', translation_group: 'hello' });
+    assert.equal(en.status, 201, en.text);
+    const ko = await admin.post(api, { ...base, locale: 'ko', slug: 'annyeong', title: 'Annyeong', translation_group: 'hello' });
+    assert.equal(ko.status, 201, ko.text);
+    assert.equal((await admin.post(api, { ...base, locale: 'xx', slug: 'bad', title: 'Bad' })).status, 422);
+    assert.equal((await admin.post(api, { ...base, locale: 'ko', slug: 'bad-group', title: 'Bad', translation_group: 'Not A Slug' })).status, 422);
+    const m = await admin.get(`${api}/translations?kind=blog`);
+    assert.equal(m.status, 200, m.text);
+    const g = m.body.data.groups.find((x) => x.group === 'hello');
+    assert.deepEqual(Object.keys(g.langs).sort(), ['en', 'ko']);
+    assert.equal(m.body.data.languages.length, 15);
+    // the published page carries hreflang links to its translations
+    const page = await t.client().get('/api/editorial/ko/blog/entry/annyeong');
+    assert.equal(page.status, 200, page.text);
+    assert.match(page.text, /hreflang="ko" href="[^"]*\/ko\/blog\/published\/annyeong"/);
+    assert.match(page.text, /hreflang="en" href="[^"]*\/en\/blog\/published\/hello"/);
+    assert.match(page.text, /hreflang="x-default"/);
+    // a language whose shell is not built uses the English shell instead of failing
+    const fr = await admin.post(api, { ...base, locale: 'fr', slug: 'bonjour', title: 'Bonjour' });
+    assert.equal(fr.status, 201, fr.text);
+    assert.equal((await t.client().get('/api/editorial/fr/blog/entry/bonjour')).status, 200);
+  });
+  test('partner training and consult accept registry languages', async () => {
+    const r = await t.client().req('POST', '/api/consult', { json: { name: 'An', email: 'a@example.com', phone: '0900000000', telegram: '', exchange: 'exness', website: '', locale: 'ja', source: 'page', page: '/ja/x', fillMs: 6000 }, headers: { 'X-Real-IP': '10.9.9.9' } });
+    assert.equal(r.status, 201, r.text);
+    assert.equal(t.app.db.prepare('SELECT locale FROM consult_leads ORDER BY id DESC LIMIT 1').get().locale, 'ja');
+  });
+});

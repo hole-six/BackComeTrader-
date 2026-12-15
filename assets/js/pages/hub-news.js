@@ -20,7 +20,7 @@
   var BIG_RE = /FOMC|CPI|Inflation|Non-Farm|NFP|Payroll|Interest Rate|Rate Decision|GDP|Unemployment|PCE/i;
   function countdown(sec, lang) {
     if (!(sec > 0)) return '';
-    var en = lang === 'en', d = Math.floor(sec / 86400), h = Math.floor(sec % 86400 / 3600), m = Math.floor(sec % 3600 / 60);
+    var en = lang !== 'vi', d = Math.floor(sec / 86400), h = Math.floor(sec % 86400 / 3600), m = Math.floor(sec % 3600 / 60);
     var pre = en ? 'in ' : 'còn ', mm = en ? 'm' : 'p';
     if (d >= 1) return pre + d + 'd' + (h > 0 ? h + 'h' : '');
     if (sec >= 3600) return pre + Math.floor(sec / 3600) + 'h' + (m < 10 ? '0' : '') + m + mm;
@@ -54,7 +54,7 @@
     return 'new_count?' + sp.toString();
   }
   function relTime(sec, now, lang) {
-    var d = Math.max(0, now - sec), en = lang === 'en';
+    var d = Math.max(0, now - sec), en = lang !== 'vi';
     if (d < 3600) return Math.max(1, Math.floor(d / 60)) + (en ? ' min' : ' phút');
     if (d < 86400) return Math.floor(d / 3600) + (en ? ' h' : ' giờ');
     if (d < 86400 * 60) return Math.floor(d / 86400) + (en ? ' d' : ' ngày');
@@ -144,7 +144,7 @@
   var FLAGS = { USD: '🇺🇸', EUR: '🇪🇺', GBP: '🇬🇧', JPY: '🇯🇵', AUD: '🇦🇺', CAD: '🇨🇦', CHF: '🇨🇭', NZD: '🇳🇿', CNY: '🇨🇳', VND: '🇻🇳' };
 
   function mount(el, ctx) {
-    var L = ctx.lang === 'en' ? 'en' : 'vi', T = function (vi, en) { return L === 'en' ? en : vi; }, signal = ctx.signal;
+    var L = ctx.lang !== 'vi' ? 'en' : 'vi', T = function (vi, en) { return L !== 'vi' ? en : vi; }, signal = ctx.signal;
     function now() { return Date.now() / 1000; }
     function getJson(url, fresh) { return fetch(url, { signal: signal, cache: fresh ? 'no-cache' : 'default', headers: { accept: 'application/json' } }).then(function (r) { if (!r.ok) { var e = new Error('HTTP ' + r.status); e.status = r.status; throw e; } return r.json(); }); }
     function getText(url, fresh) { var d = ctx.data || window.BCHubData; if (d && typeof d.text === 'function') return d.text(url, { signal: signal, fresh: fresh }); return fetch(url, { signal: signal, cache: fresh ? 'no-cache' : 'default' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); }); }
@@ -153,7 +153,7 @@
     el.innerHTML = '<div class="nw">' +
       '<header class="nw-head"><div class="nw-r1"><span class="nw-brand"><svg viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 01-2-2zM17 9h3v8a2 2 0 01-2 2M7 9h7M7 13h7"/></svg><b>' + T('Tin tức', 'News') + '</b></span>' +
         '<form class="nw-search" role="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" name="q" autocomplete="off" placeholder="' + T('Tìm tiêu đề hoặc nguồn', 'Search titles or sources') + '" aria-label="' + T('Tìm tin', 'Search news') + '"><div class="nw-sugg" role="listbox" hidden></div></form></div>' +
-        '<nav class="nw-nav" aria-label="' + T('Mục tin', 'Sections') + '">' + SECTIONS.map(function (s) { return '<a href="#" data-sec="' + s[0] + '" class="nw-pill' + (s[0] === 'hot' ? ' nw-hotp' : '') + '"><svg viewBox="0 0 24 24">' + s[3] + '</svg>' + (L === 'en' ? s[2] : s[1]) + '</a>'; }).join('') + '</nav></header>' +
+        '<nav class="nw-nav" aria-label="' + T('Mục tin', 'Sections') + '">' + SECTIONS.map(function (s) { return '<a href="#" data-sec="' + s[0] + '" class="nw-pill' + (s[0] === 'hot' ? ' nw-hotp' : '') + '"><svg viewBox="0 0 24 24">' + s[3] + '</svg>' + (L !== 'vi' ? s[2] : s[1]) + '</a>'; }).join('') + '</nav></header>' +
       '<main class="nw-main" data-main></main><button class="nw-fresh" data-fresh hidden></button>' +
       '<footer class="nw-foot">' + T('Danh bạ liên kết: tiêu đề giữ nguyên ngôn ngữ gốc, bấm để đọc bài trên trang nguồn. Không sao chép nội dung bài, không có nội dung do AI viết.', 'A link directory: titles stay in their original language; click to read on the source site. No article text is copied and nothing is AI-written.') + '</footer></div>';
     var root = el.firstChild, main = root.querySelector('[data-main]'), nav = root.querySelector('.nw-nav'), freshBtn = root.querySelector('[data-fresh]');
@@ -240,8 +240,8 @@
       }).catch(function () { main.innerHTML = '<p class="nw-none">' + T('Không tải được tin, thử lại sau.', 'Could not load news, try again later.') + '</p>'; });
     }
     function inWindow(items, all) { var cut = now() - 7 * 86400; return all ? items : items.filter(function (it) { return it.ts >= cut || it.tier === 'repo'; }); }
-    function tierBadge(t) { return '<span class="nw-tier nw-t-' + esc(t) + '">' + esc((TIERS[t] || [t, t])[L === 'en' ? 1 : 0]) + '</span>'; }
-    function topicName(k) { var t = TOPICS.find(function (x) { return x[0] === k; }); return t ? (L === 'en' ? t[2] : t[1]) : k; }
+    function tierBadge(t) { return '<span class="nw-tier nw-t-' + esc(t) + '">' + esc((TIERS[t] || [t, t])[L !== 'vi' ? 1 : 0]) + '</span>'; }
+    function topicName(k) { var t = TOPICS.find(function (x) { return x[0] === k; }); return t ? (L !== 'vi' ? t[2] : t[1]) : k; }
     function link(it, cls) { return '<a class="' + (cls || 'nw-ttl') + '" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer nofollow">' + esc(it.title) + '</a>'; }
     function itemRow(it, first) {
       return '<li class="nw-it">' + (first && it.hot ? '<span class="nw-fire" aria-hidden="true">🔥</span>' : '') + '<div>' + tierBadge(it.tier) + link(it) +
@@ -281,7 +281,7 @@
     }
     function renderTier(items, s) {
       var w = inWindow(items, st().all), list = s === 'hot' ? w.filter(function (it) { return it.hot; }) : w.filter(function (it) { return it.tier === s; });
-      var name = (SECTIONS.find(function (x) { return x[0] === s; }) || [])[L === 'en' ? 2 : 1];
+      var name = (SECTIONS.find(function (x) { return x[0] === s; }) || [])[L !== 'vi' ? 2 : 1];
       var crumb = '<nav class="nw-crumb"><a href="#" data-sec="home">' + T('Trang chủ', 'Home') + '</a> / ' + esc(name) + '</nav>';
       if (!list.length) { main.innerHTML = crumb + emptyNote(s); return; }
       main.innerHTML = crumb + (s === 'repo' || s === 'hot' ? '<section class="nw-card"><ul>' + list.slice(0, 60).map(function (it) { return itemRow(it, s === 'hot'); }).join('') + '</ul></section>' : topicCards(list));
@@ -366,7 +366,7 @@
       return Promise.all([
         getJson('/data/econ/econcal.' + L + '.json', true).catch(function () { return getJson('/' + L + '/tools/economic-calendar/econcal.json', true); }).then(function (j) {
           var d = j && j.data ? j.data : j, out = [];
-          (d.days || []).forEach(function (day) { (day.rows || []).forEach(function (r) { if (r.imp !== 'high' && r.imp !== 'medium') return; out.push({ kind: 'macro', ts: Date.parse(r.iso) / 1000, ccy: r.cur, flag: r.flag, title: L === 'en' ? (r.titleEn || r.name) : r.name, actual: r.actual, forecast: r.forecast, previous: r.previous, imp: r.imp }); }); });
+          (d.days || []).forEach(function (day) { (day.rows || []).forEach(function (r) { if (r.imp !== 'high' && r.imp !== 'medium') return; out.push({ kind: 'macro', ts: Date.parse(r.iso) / 1000, ccy: r.cur, flag: r.flag, title: L !== 'vi' ? (r.titleEn || r.name) : r.name, actual: r.actual, forecast: r.forecast, previous: r.previous, imp: r.imp }); }); });
           return out;
         }).catch(function () { return []; }),
         getJson(DATA + 'earnings.json', true).then(function (j) { return (j.events || j).map(function (e) { return Object.assign({ kind: 'earnings-us', ccy: 'USD', flag: '🇺🇸' }, e); }); }).catch(function () { return []; }),

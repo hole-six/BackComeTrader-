@@ -68,6 +68,10 @@ jobs:
       - name: SEO checks
         run: node scripts/seo/check.mjs --dist dist --quiet
 
+      - name: Language links (no 404 in any language)
+        # every internal link of every language page resolves; every English URL exists in all 15 languages (real page or redirect stub)
+        run: node scripts/check-links.mjs dist --quiet
+
       - name: Brand Telegram guard
         # Keep the legacy support and community aliases pointed at their respective accounts.
         run: |
@@ -79,6 +83,7 @@ jobs:
           grep -rlIE 'facebook\.com/(backcom\.?io|share/1Bhr6mVALj)|tiktok\.com/@backcom\.io|youtube\.com/@backcom(io|global)|(x|twitter)\.com/backcom_?io|Website:</span>backcom.io' dist | xargs -r perl -0777 -i -p deploy/guards/socials.pl
           # login / app links go to our /app, never app.backcom.io (docs/DECISIONS.md)
           grep -rlI 'app.backcom.io' dist/en 2>/dev/null | xargs -r env APPBASE=/app perl -0777 -i -p deploy/guards/applinks.pl
+          for l in ko fr id th ja ms ar pt uz hi ur bn am; do grep -rlI 'app.backcom.io' "dist/$l" 2>/dev/null | xargs -r env APPBASE="/$l/app" perl -0777 -i -p deploy/guards/applinks.pl; done
           grep -rlI 'app.backcom.io' dist | xargs -r env APPBASE=/vi/app perl -0777 -i -p deploy/guards/applinks.pl
           # owner email (docs/DECISIONS.md)
           grep -rlI 'support@backcom\.io' dist | xargs -r sed -i 's#support@backcom\.io#backcomtrader.vn@gmail.com#g'
@@ -174,6 +179,11 @@ jobs:
               [ "$redirect" = "301 $SITE_URL/vi?seo_probe=1" ] || { echo "$p -> $redirect"; FAIL=1; }
             done
           fi
+          # the other site languages never 404: a translated page or a redirect stub to the English page
+          for p in /ko /fr/about-us /ja/blog /ar/tools/chart /pt/broker/exness; do
+            code=$(curl -s --max-time 30 --retry 2 --retry-delay 3 --retry-all-errors -o /dev/null -w '%{http_code}' "$SITE_URL$p")
+            echo "$p -> $code"; [ "$code" = "200" ] || FAIL=1
+          done
           GEO_URL=https://compare.backcomtrader.vn
           geo_sitemap=$(curl -fsS --max-time 30 --retry 2 --retry-delay 3 --retry-all-errors "$GEO_URL/sitemap.xml") || FAIL=1
           grep -Fq "<loc>$GEO_URL/html/index.html</loc>" <<< "$geo_sitemap" || FAIL=1
@@ -207,7 +217,7 @@ jobs:
           PREV=$($SSH "ls -1t $ROOT/releases | grep -v '^$REL$' | head -1")
           $SSH "bash -s -- $ROOT/releases $REL $PREV" > changed.txt <<'EOS'
           cd "$1" || exit 0
-          cat "$2"/sitemap-vi.xml "$2"/sitemap-en.xml 2>/dev/null | grep -oE '<loc>[^<]+' | sed -E 's#<loc>https?://[^/]+##' | sort -u |
+          cat "$2"/sitemap-*.xml 2>/dev/null | grep -oE '<loc>[^<]+' | sed -E 's#<loc>https?://[^/]+##' | sort -u |
           while read -r p; do
             f=${p#/}; c="$f/index.html"; [ -f "$2/$c" ] || c="$f"; [ -f "$2/$c" ] || continue
             [ -n "$3" ] && cmp -s "$2/$c" "$3/$c" && continue

@@ -1,0 +1,210 @@
+{
+ "title": "Helaian Rujukan Corak Candlestick: 44 Corak | BackComTrader",
+ "description": "Helaian rujukan corak candlestick interaktif: 44 corak candle dan 9 corak carta sebagai kad imbas, masing-masing dengan carta contoh, kemasukan, stop loss dan sasaran.",
+ "crumbs": [
+  {
+   "label": "Utama",
+   "href": "/ms"
+  },
+  {
+   "label": "Alat",
+   "href": "/ms/tools"
+  },
+  {
+   "label": "Corak Candlestick — 44 Kad Imbas Candlestick & 9 Corak Carta",
+   "href": null
+  }
+ ],
+ "crumbAria": "Alat",
+ "h1": "Corak Candlestick — 44 Kad Imbas Candlestick & 9 Corak Carta",
+ "badge": "",
+ "lead": "Belajar membaca 44 corak candlestick Jepun dan 9 corak carta dengan kad imbas: carta contoh, kemasukan, stop loss dan take profit bagi setiap satu.",
+ "howto": {
+  "label": "Cara Menggunakan",
+  "href": "#how-to-use"
+ },
+ "toolAttr": "candlestick-patterns",
+ "guide": {
+  "id": "how-to-use",
+  "h2": "Cara Menggunakan Kad Imbas Corak Candlestick",
+  "intro": [
+   "<p>Dek ini memaparkan 44 corak candlestick Jepun dan 9 corak carta sebagai kad terbalik: pilih satu kumpulan, cari mengikut nama, kemudian buka mana-mana kad untuk carta contoh dengan kemasukan, stop loss dan take profit yang sudah dilukis. Satu kumpulan setiap sesi, sepuluh hingga lima belas minit pada satu masa, lebih melekat daripada menatal kesemua 53.</p>"
+  ],
+  "steps": [
+   {
+    "num": "01",
+    "h3": "Pilih Kumpulan Corak",
+    "html": "<p>Gunakan enam butang di atas grid: <strong>Semua</strong>, <strong>Pembalikan bullish</strong>, <strong>Pembalikan bearish</strong>, <strong>Kesinambungan</strong>, <strong>Ketidakpastian</strong> dan <strong>Corak carta</strong>. Nombor di sebelah setiap label ialah bilangan kad dalam kumpulan itu: 16, 16, 6, 6 dan 9.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-1-filter-bullish-reversal-1280.webp",
+    "alt": "Dek candlestick dengan butang Pembalikan bullish 16 dipilih; enam butang kumpulan diserlahkan sebagai langkah 1 di atas kad Tukul, Tukul Songsang dan Penelan Menaik",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "02",
+    "h3": "Cari Mengikut Nama Atau Nama Panggilan",
+    "html": "<p>Taip dalam kotak <strong>Cari corak…</strong>. Nama standard berfungsi (\"engulfing\", \"shooting star\"), begitu juga nama panggilan lazim seperti \"Pinocchio bar\", \"rickshaw man\", \"M pattern\" atau \"gap up\". Penapis kumpulan masih terpakai, jadi tukar kembali ke <strong>Semua</strong> jika tiada apa-apa dipaparkan.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-2-search-pinocchio-bar-1280.webp",
+    "alt": "Kotak carian dengan Pinocchio bar ditaip, diserlahkan sebagai langkah 2; grid kini hanya memaparkan kad Pin Bar Menaik dan Pin Bar Menurun",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "03",
+    "h3": "Baca Bahagian Depan Kad",
+    "html": "<p>Setiap kad memaparkan tag kumpulannya, lukisan corak (corak carta dilukis sebagai garis harga, dengan garis leher putus-putus berwarna kuning), nama Inggeris dan nama Melayu di bawahnya. Tiga bar menilai kebolehpercayaan daripada 1 hingga 3: penilaian relatif tentang sejauh mana corak itu didokumentasikan, bukan kadar kemenangan.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-3-inverted-hammer-card-front-1280.webp",
+    "alt": "Kad Tukul Songsang diserlahkan sebagai langkah 3: tag Pembalikan bullish, lukisan candle, nama Inggeris dan Melayu, dua daripada tiga bar kebolehpercayaan menyala",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "04",
+    "h3": "Buka Carta Contoh",
+    "html": "<p>Klik pada kad (<strong>Lihat carta &amp; panduan</strong>) untuk membuka paparan butiran. Bagi corak candlestick, carta menunjukkan trend sebelumnya, corak yang dikotakkan dengan garis putus-putus dan candle-candle yang menyusul; corak carta dilukis sepenuhnya bersama garis trend atau <strong>Garis leher</strong>. Corak berarah juga mendapat garis <strong>Kemasukan</strong>, <strong>Stop loss</strong> dan <strong>Take profit</strong>.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-4-bullish-pin-bar-example-chart-1280.webp",
+    "alt": "Paparan butiran Pin Bar Menaik, juga dikenali sebagai Pinocchio bar, dengan carta contoh diserlahkan sebagai langkah 4 beserta garis kemasukan, stop loss dan take profit",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "05",
+    "h3": "Ikuti Pelan Dagangan",
+    "html": "<p>Di bawah carta anda akan mendapat <strong>Contoh</strong>, <strong>Cara mengenalinya</strong>, <strong>Maksudnya</strong>, empat langkah <strong>Cara mendagangkannya</strong> dan kotak <strong>Awas</strong> tentang tempat corak itu cenderung gagal; kad yang mempunyai nama panggilan lazim menambah baris <strong>Juga dikenali sebagai</strong> di bawah nama. Tutup dengan butang ×, kekunci Esc atau klik di luar.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-5-bullish-pin-bar-trade-plan-1280.webp",
+    "alt": "Bahagian bawah paparan butiran Pin Bar Menaik diserlahkan sebagai langkah 5: Contoh, Cara mengenalinya, Maksudnya, empat langkah Cara mendagangkannya dan Awas",
+    "w": "1280",
+    "h": "800"
+   }
+  ],
+  "tipsLabel": "Petua",
+  "tips": "<li>Corak ialah isyarat rujukan, bukan arahan: corak pembalikan memerlukan trend sebelumnya dan paras yang jelas untuk bertindak balas, jadi semak konteks dengan <a href=\"/ms/how-to-draw-trendlines-forex-guide\">garis trend</a> dan tunggu candle seterusnya ditutup mengikut arah anda.</li><li>Ukur jarak dari kemasukan ke garis <strong>Stop loss</strong> pada kad dan masukkannya ke dalam <a href=\"/ms/tools/position-size-calculator\">kalkulator saiz posisi</a>, supaya saiz lot sepadan dengan risiko anda setiap dagangan dan bukannya anggaran.</li><li>Setiap kad mempunyai pautannya sendiri: tambah #nen- diikuti kod kad pada alamat halaman. <a href=\"/ms/tools/candlestick-patterns#nen-harami-tang\">Pautan ini</a> terus membuka Harami Menaik, yang berguna untuk berkongsi satu corak dengan rakan belajar.</li>"
+ },
+ "tocTitle": "Kandungan",
+ "article": "<h2 id=\"what-are-japanese-candlestick-patterns\">Apakah Corak Candlestick Jepun?</h2>\n<p>Setiap candle memampatkan empat harga daripada satu tempoh masa — harga <b>buka</b>, <b>tutup</b>, <b>tertinggi</b> dan <b>terendah</b> — menjadi bentuk yang boleh dibaca sekali pandang: <b>badan</b> merentangi harga buka hingga tutup, manakala <b>sumbu</b> menunjukkan sejauh mana harga bergerak sebelum berpatah balik. Candle hijau ditutup di atas harga bukanya; candle merah ditutup di bawahnya. Corak candlestick ialah satu atau beberapa candle bersebelahan yang membentuk satu bentuk yang berulang dengan makna tertentu — ia merakam <b>tarik tali antara pembeli dan penjual</b> dalam tempoh itu.</p>\n<p>Kaedah ini berasal daripada perdagangan beras Jepun pada abad ke-18 dan sampai ke pasaran Barat melalui Steve Nison pada 1991. Hari ini ia ialah bahasa carta lalai pada setiap platform dari MetaTrader hingga TradingView.</p>\n<p>Oleh sebab setiap candle menyimpan kesemua empat harga, <b>carta candlestick</b> memberitahu anda jauh lebih banyak daripada carta garis yang hanya menyambung harga penutupan: sekali pandang anda dapat melihat sejauh mana harga bergerak dalam tempoh itu, di mana ia ditolak kembali, dan pihak mana yang menguasai pada penutupan.</p>\n\n<h2 id=\"how-to-read-a-candlestick-pattern-in-four-steps\">Cara Membaca Corak Candlestick Dalam Empat Langkah</h2>\n<p>Setiap kad dalam dek kad imbas candle ini dibaca dengan cara yang sama: empat soalan, mengikut urutan ini. Langkau satu dan corak yang kelihatan seperti dalam buku teks pun mudah disalah baca.</p>\n<ol>\n<li><b>Badan memberitahu siapa yang menang dalam tempoh itu.</b> Badan yang panjang bermakna satu pihak menguasai dari pembukaan hingga penutupan; badan yang sangat kecil (Doji, Gasing) bermakna pembeli dan penjual berakhir hampir seimbang.</li>\n<li><b>Sumbu memberitahu di mana harga ditolak.</b> Sumbu bawah yang panjang bermakna harga ditekan turun kemudian dibeli semula naik; sumbu atas yang panjang bermakna ia dijual semula turun dari paras yang lebih tinggi.</li>\n<li><b>Lokasi menentukan maksudnya.</b> Bentuk yang sama pada penghujung penurunan dan tepat pada sokongan wajar diberi perhatian; di tengah-tengah julat mendatar ia hampir tidak bermakna.</li>\n<li><b>Candle seterusnya mengesahkan atau membatalkannya.</b> Corak bullish hanya dikira apabila candle berikutnya ditutup di atas paras tertinggi corak; corak bearish apabila ia ditutup di bawah paras terendah corak.</li>\n</ol>\n<p>Ambil <b>Tukul</b> sebagai contoh: badan kecil berhampiran bahagian atas menunjukkan pembeli telah merampas semula kawalan menjelang penutupan; sumbu bawah sekurang-kurangnya dua kali ganda badan menunjukkan penjual menolak dengan kuat tetapi ditolak balik; ia terbentuk selepas penurunan, berada di atas sokongan; dan candle seterusnya ditutup di atas paras tertinggi Tukul. Kesemua empat bersama-sama menjadikannya isyarat bullish yang wajar dipertimbangkan — tanpa pengesahan ia hanyalah candle dengan ekor yang panjang. Pin bar bullish dibaca dengan empat langkah yang sama persis; Soalan Lazim di bawah menerangkan perbezaan antara keduanya. Untuk maklumat lanjut tentang membaca struktur harga, lihat <a href=\"/ms/blog/technical-analysis\">panduan analisis teknikal</a>.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/candlestick-patterns-hammer-chart-and-identification-1280.webp\" width=\"1280\" height=\"959\" alt=\"Paparan butiran Tukul dalam dek kad imbas: carta contoh dengan garis kemasukan, stop loss dan take profit, serta nota Cara mengenalinya dan Maksudnya\"><figcaption>Kad Tukul: badan kecil berhampiran bahagian atas dan sumbu bawah yang panjang selepas penurunan, dengan stop loss betul-betul di bawah hujung sumbu.</figcaption></figure>\n\n<h2 id=\"what-is-in-this-deck\">Apakah Kandungan Dek Ini?</h2>\n<p>53 kad dalam lima kumpulan, boleh ditapis dengan butang di atas alat:</p>\n<ul>\n<li><b>Pembalikan bullish (16)</b> — muncul di dasar trend menurun: Tukul, Penelan Menaik, Bintang Pagi, Tiga Askar Putih.</li>\n<li><b>Pembalikan bearish (16)</b> — muncul di puncak trend menaik: Bintang Gugur, Penelan Menurun, Bintang Petang, Tiga Gagak Hitam.</li>\n<li><b>Kesinambungan (6)</b> — trend berhenti seketika dan bersambung: Tiga Kaedah Menaik dan Menurun, Jurang Menaik dan Menurun, Mat Hold.</li>\n<li><b>Ketidakpastian (6)</b> — pasaran belum membuat keputusan: varian Doji dan Gasing.</li>\n<li><b>Corak carta (9)</b> — terbentuk daripada banyak candle selama beberapa hari atau minggu: Kepala dan Bahu, Puncak dan Dasar Berganda, Segi Tiga Menaik dan Menurun, Bendera, Panji.</li>\n</ul>\n<p>Setiap kad membawa <b>penilaian kebolehpercayaan 1–3 bar</b>. Ia ialah penilaian relatif berdasarkan sejauh mana corak itu didokumentasikan dan seberapa kerap ia gagal dalam praktik — bukan kebarangkalian menang.</p>\n\n<h2 id=\"other-names-you-will-see-for-common-patterns\">Nama Lain Yang Akan Anda Temui Bagi Corak Lazim</h2>\n<p>Banyak corak mempunyai lebih daripada satu nama bergantung pada buku, platform atau komuniti dagangan tempat anda belajar. Jadual ini memadankan nama pada kad dengan nama panggilan yang paling mungkin anda temui, dan hanya menyenaraikan nama yang digunakan oleh rujukan mapan untuk corak yang tepat itu. Setiap nama panggilan dalam lajur terakhir juga berfungsi dalam kotak carian dek, dan membuka kad memaparkannya pada baris \"Juga dikenali sebagai\" di bawah nama corak.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/candlestick-patterns-double-top-also-known-as-m-pattern-1280.webp\" width=\"1280\" height=\"764\" alt=\"Paparan butiran Puncak Berganda dengan baris Juga dikenali sebagai: M pattern di bawah nama, serta garis leher, kemasukan, stop loss dan take profit dilukis pada carta\"><figcaption>Membuka kad Puncak Berganda memaparkan nama panggilannya, M pattern, pada baris \"Juga dikenali sebagai\" tepat di bawah nama.</figcaption></figure>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>Nama pada kad</th><th>Juga dipanggil</th></tr>\n</thead>\n<tbody>\n<tr><td>Pin Bar Menaik / Menurun</td><td>Pinocchio bar — sumbu panjang itu \"berbohong\" tentang arah tuju harga</td></tr>\n<tr><td>Doji Kaki Panjang</td><td>Rickshaw man (tepatnya, doji kaki panjang yang harga buka dan tutupnya berada berhampiran tengah julat, seperti yang dilukis pada kad ini)</td></tr>\n<tr><td>Garis Tembusan</td><td>Piercing pattern</td></tr>\n<tr><td>Jurang Menaik / Menurun</td><td>Gap up / gap down</td></tr>\n<tr><td>Puncak Berganda / Dasar Berganda</td><td>M pattern / W pattern</td></tr>\n<tr><td>Kepala dan Bahu / Kepala dan Bahu Songsang</td><td>Head and shoulders top / head and shoulders bottom</td></tr>\n</tbody>\n</table></div>\n<p>Sesetengah nama membawa gambaran yang wajar diingati: Harami bermaksud \"mengandung\" dalam bahasa Jepun, kerana candle pertama yang besar menyimpan candle kedua yang kecil di dalam badannya.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/candlestick-patterns-bullish-harami-example-chart-1280.webp\" width=\"1280\" height=\"725\" alt=\"Paparan butiran Harami Menaik: candle merah panjang diikuti candle hijau kecil yang badannya berada di dalamnya, dikotakkan dengan garis putus-putus\"><figcaption>Pada kad Harami Menaik, badan hijau yang kecil terletak sepenuhnya di dalam badan merah yang panjang sebelumnya, dan dari situlah nama \"mengandung\" itu datang.</figcaption></figure>\n\n<h2 id=\"why-does-the-same-pattern-work-one-day-and-fail-the-next\">Mengapa Corak Yang Sama Berjaya Pada Satu Hari Dan Gagal Pada Hari Berikutnya?</h2>\n<p>Sesuatu corak tidak bernilai dengan sendirinya — hanya dalam <b>konteks</b>. Tukul pada penghujung trend menurun, berada di atas sokongan selepas beberapa hari jualan, wajar dipertimbangkan; candle yang sama di tengah-tengah julat mendatar hampir tidak bermakna. Empat perkara menentukan nilai sesuatu corak:</p>\n<ul>\n<li><b>Trend sebelumnya</b> — corak pembalikan memerlukan trend untuk dibalikkan; tanpanya tiada apa yang hendak dibalikkan.</li>\n<li><b>Lokasi</b> — corak pada sokongan atau rintangan, <a href=\"/ms/how-to-draw-trendlines-forex-guide\">garis trend</a> atau <a href=\"/ms/fibonacci-retracement-forex-how-to-draw-levels\">paras Fibonacci</a> yang kuat membawa nilai yang jauh lebih besar berbanding yang berada di ruang terbuka.</li>\n<li><b>Jangka masa</b> — corak pada carta harian dan 4 jam jauh lebih boleh dipercayai berbanding carta 1 minit, di mana hingar menenggelamkan isyarat.</li>\n<li><b>Pengesahan</b> — kebanyakan corak hanya patut didagangkan selepas candle seterusnya ditutup ke arah yang dijangka. Masuk lebih awal satu candle untuk \"menangkap dasar\" ialah cara paling lazim untuk kehilangan wang dengan candlestick.</li>\n</ul>\n<p class=\"bct-tip\">Bahagian \"cara mendagangkannya\" pada setiap kad menandakan kemasukan, stop loss dan sasaran pada carta contoh itu sendiri — perhatikan bahawa stop sentiasa berada <b>di luar</b> corak (di bawah sumbu bagi setup bullish, di atasnya bagi setup bearish), kerana sebaik sahaja harga menembusi paras itu, corak itu telah gagal.</p>\n\n<h2 id=\"how-to-trade-a-candlestick-pattern-properly\">Cara Mendagangkan Corak Candlestick Dengan Betul</h2>\n<ul>\n<li><b>Masuk</b> pada penutupan candle pengesahan, bukan pada saat corak muncul.</li>\n<li><b>Stop loss</b> melepasi titik ekstrem corak, ditambah beberapa pip penampan untuk spread — lihat <a href=\"/ms/how-to-set-stop-loss-invalidation-atr\">cara menetapkan stop loss pada titik pembatalan</a>.</li>\n<li><b>Sasaran</b> sokongan atau rintangan terdekat, atau nisbah ganjaran-kepada-risiko minimum 1:1.5 — corak terbaik di dunia pun tidak berbaloi didagangkan jika sasarannya terlalu dekat.</li>\n<li><b>Saiz posisi</b> daripada jarak stop dan peratusan risiko tetap bagi akaun anda — gunakan <a href=\"/ms/tools/position-size-calculator\">kalkulator saiz posisi</a> dan bukannya meneka, dan pastikan risiko setiap dagangan selaras dengan <a href=\"/ms/forex-money-management-1-percent-rule-lot-size\">peraturan 1%</a>.</li>\n<li><b>Elakkan berdagang sejurus sebelum keluaran besar</b> — angka NFP atau CPI boleh memadamkan mana-mana corak candlestick; semak <a href=\"/ms/tools/economic-calendar\">kalendar ekonomi</a> dahulu.</li>\n</ul>\n\n<h2 id=\"four-common-mistakes\">Empat Kesilapan Lazim</h2>\n<ul>\n<li>Melihat corak di mana-mana pada carta tanpa bertanya \"apakah trend sebelum ini?\"</li>\n<li>Masuk sebaik sahaja corak terbentuk, tanpa menunggu pengesahan.</li>\n<li>Meletakkan stop mengikut jumlah dolar dan bukannya mengikut struktur corak — lalu terkena stop sejurus sebelum harga bergerak ke arah yang betul.</li>\n<li>Menghafal lima puluh corak tanpa pernah mengujinya pada pasaran anda sendiri. Pilih lima hingga tujuh, catatkan lima puluh kejadian bagi setiap satu, dan kekalkan hanya yang menunjukkan kelebihan sebenar bagi anda.</li>\n</ul>\n\n<h2 id=\"candlestick-patterns-vs-chart-patterns\">Corak Candlestick Berbanding Corak Carta</h2>\n<p>Corak candlestick (Tukul, Penelan, Doji…) terbentuk melalui satu hingga tiga candle dan memberi isyarat <b>jangka pendek</b>, biasanya untuk beberapa candle seterusnya. Corak carta (Kepala dan Bahu, Dasar Berganda, Segi Tiga…) terbentuk melalui berpuluh-puluh candle dan memberi sasaran harga yang <b>boleh diukur</b> — contohnya ketinggian Kepala dan Bahu yang diunjurkan ke bawah daripada garis leher. Trader lazimnya menggunakan corak carta untuk memilih arah dan zon, kemudian corak candlestick untuk menentukan masa kemasukan yang tepat.</p>\n\n<h2 id=\"how-to-actually-learn-them-with-flashcards\">Cara Sebenar Mempelajarinya Dengan Kad Imbas</h2>\n<p>Jangan cuba menghafal kesemua 53 sekali gus. Setiap hari tapis satu kumpulan, buka setiap kad, huraikan corak itu dengan kata-kata anda sendiri sebelum membaca nota pengenalan, kemudian buka carta sebenar dan cari tiga contoh corak itu dari bulan lalu. Selepas seminggu anda akan mengenalinya pada carta tanpa berfikir — dan pada ketika itulah dek ini telah menjalankan tugasnya.</p>",
+ "faq": {
+  "id": "cau-hoi-thuong-gap",
+  "h2": "Soalan Lazim",
+  "items": [
+   {
+    "q": "Corak Candlestick Manakah Yang Paling Boleh Dipercayai?",
+    "a": "Corak berbilang candle dalam konteks yang betul: Penelan, Bintang Pagi dan Bintang Petang, serta Tiga Askar Putih / Tiga Gagak Hitam adalah yang paling banyak didokumentasikan. Corak satu candle seperti Doji ialah tanda ketidakpastian, bukan isyarat kemasukan."
+   },
+   {
+    "q": "Adakah Corak Candlestick Berfungsi Pada Kripto Dan Saham?",
+    "a": "Ya. Candle menggambarkan tingkah laku pembelian dan penjualan, jadi ia terpakai pada mana-mana pasaran yang mempunyai volum. Perhatikan bahawa kripto didagangkan 24/7, jadi candle hariannya ditutup pada 00:00 UTC, tidak seperti forex yang ditutup mengikut waktu New York."
+   },
+   {
+    "q": "Jangka Masa Manakah Yang Patut Saya Gunakan?",
+    "a": "Mulakan dengan carta 4 jam dan harian. Semakin kecil jangka masa, semakin tinggi kadar isyarat palsu kerana hingar; ramai trader intrahari masih memilih arah pada H4 sebelum turun ke H1 atau M15 untuk kemasukan."
+   },
+   {
+    "q": "Adakah Saya Memerlukan Penunjuk Juga?",
+    "a": "Tidak semestinya, tetapi volum, garis trend dan zon sokongan/rintangan menapis banyak corak palsu. Percanggahan RSI bersama corak pembalikan ialah gabungan yang popular."
+   },
+   {
+    "q": "Adakah Dek Ini Dikemas Kini?",
+    "a": "Ya. Apabila sesuatu corak ditambah, bilangan pada butang penapis dan dalam panduan ini dikemas kini secara automatik daripada data alat."
+   },
+   {
+    "q": "Apakah Perbezaan Antara Pin Bar Dan Tukul?",
+    "a": "Kedua-duanya kelihatan serupa dan ramai trader menggunakan nama itu secara bertukar ganti; perbezaannya terletak pada peraturannya. Tukul ialah corak candlestick Jepun: badan kecil berhampiran bahagian atas, bayang bawah sekurang-kurangnya dua kali ganda badan, dan ia mesti muncul selepas penurunan. Pin bar ialah istilah price action: sumbu menduduki sekurang-kurangnya dua pertiga daripada keseluruhan candle dan mesti menonjol dengan jelas melepasi candle di sekelilingnya. Tukul yang sumbunya cukup panjang dan menonjol melepasi candle di sekelilingnya juga ialah pin bar bullish, dan Bintang Gugur pada paras tinggi ialah padanan bearish-nya. Dalam kedua-dua kes, dagangannya sama: tunggu pengesahan dan letakkan stop melepasi hujung sumbu."
+   },
+   {
+    "q": "Adakah Harami Sama Seperti Inside Bar?",
+    "a": "Tidak sepenuhnya. Harami hanya membandingkan badan: badan candle kedua berada di dalam badan candle pertama, dan sumbunya boleh menjulur keluar. Inside bar lebih ketat tentang julat: keseluruhan candle kedua, paras tertinggi dan terendahnya, berada di dalam paras tertinggi dan terendah candle pertama. Banyak inside bar juga ialah Harami, tetapi tidak setiap Harami ialah inside bar — dan kedua-duanya ialah amaran bahawa momentum sedang terhenti dan bukannya pembalikan yang disahkan."
+   }
+  ]
+ },
+ "app": {
+  "eyebrow": "Apl BackComTrader",
+  "title": "Jejaki Rebat Anda Setiap Hari",
+  "text": "Setiap rebat dapat dilihat mengikut broker dan mengikut hari. Urus dompet dan pengeluaran anda di satu tempat.",
+  "cta": "Buka Apl BackComTrader",
+  "href": "/app/register"
+ },
+ "more": {
+  "title": "Lagi Alat",
+  "items": [
+   {
+    "href": "/ms/tools/forex-market-hours",
+    "label": "Waktu Pasaran Forex",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z\"></path><path d=\"M12 7v5l3 2\"></path></svg>"
+   },
+   {
+    "href": "/ms/tools/position-size-calculator",
+    "label": "Kalkulator Saiz Posisi",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h12v18H6z\"></path><path d=\"M9 7h6\"></path><path d=\"M9 11h.01\"></path><path d=\"M12 11h.01\"></path><path d=\"M15 11h.01\"></path><path d=\"M9 14.5h.01\"></path><path d=\"M12 14.5h.01\"></path><path d=\"M15 14.5h.01\"></path><path d=\"M9 18h6\"></path></svg>"
+   },
+   {
+    "href": "/ms/tools/economic-calendar",
+    "label": "Kalendar Ekonomi",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v15H4z\"></path><path d=\"M8 3v4\"></path><path d=\"M16 3v4\"></path><path d=\"M4 10h16\"></path><path d=\"M8 14h3\"></path><path d=\"M8 17h6\"></path></svg>"
+   },
+   {
+    "href": "/ms/tools/fear-greed-index",
+    "label": "Indeks Ketakutan & Ketamakan",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 17a8 8 0 1 1 16 0\"></path><path d=\"M12 17l4-5\"></path><path d=\"M4 17h2\"></path><path d=\"M18 17h2\"></path></svg>"
+   },
+   {
+    "href": "/ms/so-sanh-hoan-phi-cac-san",
+    "label": "Bandingkan Rebat Broker",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"></path><path d=\"M6 17v-6\"></path><path d=\"M11 17V6\"></path><path d=\"M16 17v-9\"></path><path d=\"M20 17v-3\"></path></svg>"
+   },
+   {
+    "href": "/ms/tools/account-checker",
+    "label": "Penyemak Akaun",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>"
+   }
+  ],
+  "all": {
+   "label": "Lihat Semua Alat",
+   "href": "/ms/tools"
+  }
+ },
+ "toc": {
+  "label": "Kandungan",
+  "items": [
+   {
+    "href": "#how-to-use",
+    "label": "Cara Menggunakan Kad Imbas Corak Candlestick"
+   },
+   {
+    "href": "#what-are-japanese-candlestick-patterns",
+    "label": "Apakah Corak Candlestick Jepun?"
+   },
+   {
+    "href": "#how-to-read-a-candlestick-pattern-in-four-steps",
+    "label": "Cara Membaca Corak Candlestick Dalam Empat Langkah"
+   },
+   {
+    "href": "#what-is-in-this-deck",
+    "label": "Apakah Kandungan Dek Ini?"
+   },
+   {
+    "href": "#other-names-you-will-see-for-common-patterns",
+    "label": "Nama Lain Yang Akan Anda Temui Bagi Corak Lazim"
+   },
+   {
+    "href": "#why-does-the-same-pattern-work-one-day-and-fail-the-next",
+    "label": "Mengapa Corak Yang Sama Berjaya Pada Satu Hari Dan Gagal Pada Hari Berikutnya?"
+   },
+   {
+    "href": "#how-to-trade-a-candlestick-pattern-properly",
+    "label": "Cara Mendagangkan Corak Candlestick Dengan Betul"
+   },
+   {
+    "href": "#four-common-mistakes",
+    "label": "Empat Kesilapan Lazim"
+   },
+   {
+    "href": "#candlestick-patterns-vs-chart-patterns",
+    "label": "Corak Candlestick Berbanding Corak Carta"
+   },
+   {
+    "href": "#how-to-actually-learn-them-with-flashcards",
+    "label": "Cara Sebenar Mempelajarinya Dengan Kad Imbas"
+   }
+  ]
+ }
+}

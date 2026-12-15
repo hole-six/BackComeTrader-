@@ -8,8 +8,12 @@ import { join } from 'node:path';
 import { applySeo, stripTags, itemList, comparisonTable, rebateOffer, howTo, faqPage, article } from '../../lib/seo.mjs';
 import { isSupported, isHiddenHref, isHiddenPath, venueOf, HIDDEN } from '../../config/brokers.mjs';
 import { hubV3, detailV3, compareV3 } from './v3-layout.mjs';
-import { GEO_HUB_ORIGIN } from '../../config/geo-hub.mjs';
+import { GEO_HUB_ORIGIN, geoLang } from '../../config/geo-hub.mjs';
 import { brokerVideos } from '../../lib/broker-videos.mjs';
+import { tr as trLang } from '../../lib/i18n.mjs';
+import { bt, plural, joinNames as joinNamesT } from '../../lib/broker-i18n.mjs';
+import { loadBrokerData } from '../../lib/broker-data.mjs';
+import { NEW_LANG_CODES } from '../../config/langs.mjs';
 
 const IMG = '/assets/img/brokers';
 const localize = (s) => s
@@ -17,6 +21,23 @@ const localize = (s) => s
   .replace(/https:\/\/backcom\.io(\/(?:wp-content|media|anh|flags|symbols)\/[^"'\s,)\\]+)/g, (m, p) => IMG + p)
   .replace(/(["'(])\/(anh|flags|symbols)\//g, `$1${IMG}/$2/`)
   .replace(/(["'(])\/brand\/team\//g, `$1${IMG}/brand/team/`);
+// <img> of a local .webp without width/height (CLS): add its real pixel size (VP8 / VP8L / VP8X header); other images are left as they are.
+const webpSize = (file) => {
+  try {
+    const b = readFileSync(file);
+    const t = b.toString('latin1', 12, 16);
+    if (t === 'VP8X') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+    if (t === 'VP8 ') return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+    if (t === 'VP8L') { const v = b.readUInt32LE(21); return [(v & 0x3fff) + 1, ((v >> 14) & 0x3fff) + 1]; }
+  } catch { /* unreadable: keep the tag */ }
+  return null;
+};
+const sizeImgs = (html) => html.replace(/<img\b([^>]*?)(\/?)>/g, (tag, a, end) => {
+  if (/\swidth=/.test(a)) return tag;
+  const src = (a.match(/\ssrc="(\/assets\/[^"?#]+\.webp)"/) || [])[1];
+  const d = src && webpSize(join(ROOT, src.slice(1)));
+  return d ? `<img${a} width="${d[0]}" height="${d[1]}"${end}>` : tag;
+});
 const jsonScript = (id, v) => `<script type="application/json" id="${id}">${JSON.stringify(v).replace(/</g, '\\u003c')}</script>`;
 
 // ---- markup helpers (pure string functions, server-ready)
@@ -33,7 +54,7 @@ function markSkip(html) {
 }
 // SPEC §4: affiliate / partner signup links carry rel="sponsored nofollow" (a few in-article source links lack "sponsored").
 // Our own /{lang}/go/<broker> redirect pages (PARTNER_GO in src/config/brand.mjs) count as signup links too.
-const sponsor = (html) => html.replace(/<a\b[^>]*href="(?:https:\/\/(?:go\.backcom\.io|one\.toexness\.com)\/|\/(?:vi|en)\/go\/(?:exness|xm|vantage)\b)[^"]*"[^>]*>/g, (a) =>
+const sponsor = (html) => html.replace(/<a\b[^>]*href="(?:https:\/\/(?:go\.backcom\.io|one\.toexness\.com)\/|\/(?:vi|en|[a-z]{2})\/go\/(?:exness|xm|vantage)\b)[^"]*"[^>]*>/g, (a) =>
   /\brel="[^"]*\bsponsored\b/.test(a) ? a : /\brel="/.test(a) ? a.replace(/\brel="([^"]*)"/, (m, r) => `rel="${r} sponsored"`) : a.replace(/>$/, ' rel="nofollow noopener sponsored">'));
 // Replace the old operator's tutorials in the guide, or remove the block when there are no BackComTrader videos.
 function replaceLegacyVideos(html, replacement = '') {
@@ -65,28 +86,19 @@ const day = (iso) => (iso ? String(iso).slice(0, 10) : undefined);
    column). Every one is replaced at build time with a fact from the same data (brokers.json hub rows, the page's own
    fact strip, src/data/geo/entities/*.json), keeping the slot's markup and visual weight. Real visitor input stays:
    approved community reviews, the review form and the peek-rating votes, labelled as reader votes. ---- */
-const R = {
-  vi: {
-    perLot: '/lot', maxSuffix: '/lot tối đa', maxTitle: (a, l) => `Mức hoàn cao nhất: ${a}/lot${l ? ` · ${l}` : ''}`,
-    licUnit: (n) => 'giấy phép', licTitle: (c) => `Giấy phép: ${c}`, sinceTitle: (y) => `Hoạt động từ ${y}`, since: 'Hoạt động từ',
-    gold: 'Hoàn vàng', ib: '% IB', pay: 'Lịch trả', code: 'Mã', max: 'Hoàn tối đa', dep: 'Nạp tối thiểu', lic: 'Giấy phép',
-    ofIb: 'của hoa hồng IB', useCode: 'nhập khi đăng ký', factsAria: 'Thông tin hoàn phí', founded: 'Thành lập', hq: 'Trụ sở',
-    src: 'Nguồn: mức hoàn từ BackComTrader App; giấy phép theo cơ quan quản lý.',
-    licGeo: (h, d) => `Giấy phép: theo ${h}${d ? ` (kiểm tra ${d})` : ''}.`,
-    team: 'Cộng đồng', noReviews: 'Chưa có đánh giá cộng đồng được duyệt.', votes: 'lượt bình chọn của độc giả', noVotes: 'Chưa có bình chọn của độc giả',
-    reviewsH2: 'Đánh Giá Của Người Dùng', reviewsToc: 'Đánh giá người dùng',
-  },
-  en: {
-    perLot: '/lot', maxSuffix: '/lot max', maxTitle: (a, l) => `Highest rebate: ${a}/lot${l ? ` · ${l}` : ''}`,
-    licUnit: (n) => (n === 1 ? 'licence' : 'licences'), licTitle: (c) => `Licences: ${c}`, sinceTitle: (y) => `Operating since ${y}`, since: 'Since',
-    gold: 'Gold rebate', ib: 'IB share', pay: 'Payout', code: 'Code', max: 'Highest rebate', dep: 'Min deposit', lic: 'Licences',
-    ofIb: 'of the IB commission', useCode: 'enter it when you sign up', factsAria: 'Rebate facts', founded: 'Founded', hq: 'Headquarters',
-    src: 'Source: rebate rates from the BackComTrader App; licences per the regulators.',
-    licGeo: (h, d) => `Licences: per ${h}${d ? ` (checked ${d})` : ''}.`,
-    team: 'Community', noReviews: 'No approved community reviews yet.', votes: 'reader votes', noVotes: 'No reader votes yet',
-    reviewsH2: 'Reader Reviews', reviewsToc: 'Reader reviews',
-    total: 'Total rebate', paidBy: (n) => `Paid by ${n}`, opSince: 'Operating since', company: 'Company', market: 'Market', joined: 'Traders joined', updated: 'Rates updated',
-  },
+// Copy of the detail pages (text: src/data/<code>/ui-brokers.json "r.*"; a language without that file shows English)
+const rOf = (lang) => {
+  const t = bt(lang);
+  return {
+    perLot: t('r.perLot'), maxSuffix: t('r.maxSuffix'), maxTitle: (a, l) => t('r.maxTitle', { amount: a, label: l ? ` · ${l}` : '' }),
+    licUnit: (n) => t(`r.licUnit.${plural(n)}`), licTitle: (c) => t('r.licTitle', { list: c }),
+    gold: t('r.gold'), ib: t('r.ib'), pay: t('r.pay'), code: t('r.code'), max: t('r.max'), dep: t('r.dep'), lic: t('r.lic'),
+    ofIb: t('r.ofIb'), useCode: t('r.useCode'), factsAria: t('r.factsAria'), founded: t('r.founded'), hq: t('r.hq'), src: t('r.src'),
+    licGeo: (h, d) => (d ? t('r.licGeoChecked', { host: h, date: d }) : t('r.licGeo', { host: h })),
+    noReviews: t('r.noReviews'), votes: t('r.votes'), noVotes: t('r.noVotes'), reviewsH2: t('r.reviewsH2'), reviewsToc: t('r.reviewsToc'),
+    total: t('r.total'), opSince: t('r.opSince'), company: t('r.company'), market: t('r.market'), joined: t('r.joined'), updated: t('r.updated'),
+    pct: (n, upTo) => t(upTo ? 'r.pctUpTo' : 'r.pct', { n }), feesBack: t('r.feesBack'),
+  };
 };
 const escH = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const usd = (n) => `$${Number(n.toFixed(2))}`;
@@ -134,7 +146,7 @@ function topLis(html, from, to) {
 const must = (url, what, before, after) => { if (before === after) console.warn(`! brokers ratings: "${what}" not found on ${url}`); return after; };
 
 function deRateDetail(data, url, p, root) {
-  const lang = p.lang, t = R[lang] || R.en, kind = p.kind, slug = url.split('/').pop();
+  const lang = p.lang, t = rOf(lang), kind = p.kind, slug = url.split('/').pop();
   const b = data.brokers[slug], i = b.i18n[lang] || b.i18n.en, hub = (b.hub || {})[lang] || (b.hub || {}).en || {};
   const calc = ((p.islands || {}).RebateCalc || [])[0];
   let body = p.body;
@@ -146,7 +158,7 @@ function deRateDetail(data, url, p, root) {
   // 1. hero: "★★★★★ 4.8 /5" link -> headline rebate (forex: highest $/lot; crypto: total % of fees)
   const heroChip = () => {
     if (kind === 'forex' && max) return `<a href="#${rateSec || 'tong-quan'}" class="items-center xkapxcj bk-fact-chip" title="${escH(t.maxTitle(usd(max.amount), max.label))}">${ICON.updown}<b class="x1hxnil9">${usd(max.amount)}</b><span class="x8xjgdm">${escH(t.maxSuffix)}</span></a>`;
-    if (kind === 'crypto' && calc) return `<a href="#${rateSec || 'overview'}" class="items-center xkapxcj bk-fact-chip" title="${escH(`${t.total}: ${calc.total}%`)}">${ICON.updown}<b class="x1hxnil9">${calc.upTo ? 'up to ' : ''}${calc.total}%</b><span class="x8xjgdm">of fees back</span></a>`;
+    if (kind === 'crypto' && calc) return `<a href="#${rateSec || 'overview'}" class="items-center xkapxcj bk-fact-chip" title="${escH(`${t.total}: ${calc.total}%`)}">${ICON.updown}<b class="x1hxnil9">${escH(t.pct(calc.total, calc.upTo))}</b><span class="x8xjgdm">${escH(t.feesBack)}</span></a>`;
     if (lic.length) return `<a href="#tong-quan" class="items-center xkapxcj bk-fact-chip" title="${escH(t.licTitle(lic.join(', ')))}">${ICON.shield}<b class="x1hxnil9">${lic.length}</b><span class="x8xjgdm">${escH(t.licUnit(lic.length))}</span></a>`;
     return '';
   };
@@ -168,7 +180,7 @@ function deRateDetail(data, url, p, root) {
     } else if (calc) {
       for (const s of calc.split) { const [who, cad] = s.label.split(' · '); rows.push(factLi(who.replace(/^from\s+/i, ''),`${s.percent}%`, cad)); }
       if (i.code) rows.push(factLi(t.code, i.code, t.useCode));
-      rows.push(factLi(t.total, `${calc.upTo ? 'up to ' : ''}${calc.total}%`, ''));
+      rows.push(factLi(t.total, t.pct(calc.total, calc.upTo), ''));
     }
     return `<ul aria-label="${escH(t.factsAria)}" class="${cls} bk-facts">${rows.slice(0, n).join('')}</ul>`;
   });
@@ -209,22 +221,34 @@ function deRateDetail(data, url, p, root) {
 }
 
 // ---- hubs (/{vi,en}/broker, /en/exchange)
-const HUBT = {
-  vi: { sortMax: 'Hoàn tối đa', partnerLine: 'Đang xếp: đối tác ưu tiên trước, rồi theo hoàn tối đa', foot: 'Ô ≈ là ước tính theo spread · Tài khoản cent tính bằng mức tài khoản gốc ÷ 100.', type: 'Loại sàn',
-    pickKicker: 'Hoàn tối đa cao nhất', pickWhy: (a, l) => `Vì sao: $${a}/lot${l ? ` · ${l}` : ''} — mức cao nhất trên mọi mã trong bảng hoàn phí (gồm cả link markup).`, view: (n) => `Xem ${n}`,
-    dtOld: 'Điểm (?:BackComTrader|Backcom\.io|Backcom)', dt: 'Hoàn tối đa', dd: 'Mức hoàn cao nhất mỗi lot trên mọi mã trong bảng hoàn phí của sàn (thường là kim loại hoặc link markup) — cùng số ở trang từng sàn.',
+// Patterns that find the captured source copy (vi / en only: they match the wording of src/data/brokers.json pages, so they stay in code).
+const HUBT_RE = {
+  vi: {
+    dtOld: 'Điểm (?:BackComTrader|Backcom\.io|Backcom)',
     orderOld: /Mặc định: đối tác ưu tiên của (?:BackComTrader|Backcom\.io|Backcom) trước \(có nhãn ở dòng của sàn\), sau đó theo Điểm (?:BackComTrader|Backcom\.io|Backcom), cao xuống thấp\. Bạn có thể xếp lại theo điểm, hoàn vàng, mức nạp hoặc tên sàn\./,
-    order: 'Mặc định: đối tác ưu tiên của BackComTrader trước (có nhãn ở dòng của sàn), sau đó theo hoàn tối đa, cao xuống thấp. Bạn có thể xếp lại theo hoàn tối đa, hoàn vàng, mức nạp hoặc tên sàn.' },
-  en: { sortMax: 'Highest max rebate', partnerLine: 'Sorted by: priority partners first, then highest max rebate', foot: '≈ cells are estimates based on spread · Cent accounts = the base account rate ÷ 100.', type: 'Broker type',
-    pickKicker: 'Highest max rebate', pickWhy: (a, l) => `Why: $${a} per lot${l ? ` · ${l}` : ''} — the highest on any symbol in the rebate tables (markup links included).`, view: (n) => `View ${n}`,
-    dtOld: '(?:BackComTrader|Backcom\.io|Backcom) Score', dt: 'Max rebate', dd: 'The highest per-lot rebate on any symbol in the broker’s rebate table (usually metals or a markup link) — the same number as each broker page.',
+  },
+  en: {
+    dtOld: '(?:BackComTrader|Backcom\.io|Backcom) Score',
     orderOld: /By default, (?:BackComTrader|Backcom\.io|Backcom) priority partners come first \(labelled on their row\), then the rest by (?:BackComTrader|Backcom\.io|Backcom) Score, highest first\.[^<]*/,
-    order: 'By default, BackComTrader priority partners come first (labelled on their row), then the rest by max rebate, highest first. You can re-sort by max rebate, gold rebate, deposit or name.',
-    cx: { sorts: { total: 'Highest rebate', fast: 'Fastest payout', joined: 'Most traders', az: 'A–Z' }, foot: 'Total = share of the trading fees you pay · Grey = paid by the exchange, gold = paid by BackComTrader.', since: 'Since',
-      pickKicker: 'Operating longest', pickWhy: (y, hq) => `Why: operating since ${y}${hq ? ` (${hq})` : ''}, the earliest launch year in the table.`,
-      dt: 'Since', dd: 'The year each exchange started operating, as listed on its page.', orderOld: /(?:BackComTrader|Backcom\.io|Backcom) Score by default, highest first; you can re-sort by rebate, payout speed or name\./,
-      order: 'Highest total rebate by default; you can re-sort by payout speed, traders joined or name.' } },
+    cxOrderOld: /(?:BackComTrader|Backcom\.io|Backcom) Score by default, highest first; you can re-sort by rebate, payout speed or name\./,
+  },
 };
+// Hub copy the module writes over the captured page (text: ui-brokers.json "hubt.*")
+function hubT(lang) {
+  const t = bt(lang), m = trLang(HUBT_RE, lang) || HUBT_RE.en, lab = (l) => (l ? ` · ${l}` : '');
+  return {
+    dtOld: m.dtOld, orderOld: m.orderOld,
+    sortMax: t('hubt.sortMax'), partnerLine: t('hubt.partnerLine'), foot: t('hubt.foot'), type: t('hubt.type'),
+    pickKicker: t('hubt.pickKicker'), pickWhy: (a, l) => t('hubt.pickWhy', { amount: a, label: lab(l) }), view: (n) => t('hubt.view', { name: n }),
+    dt: t('hubt.dt'), dd: t('hubt.dd'), order: t('hubt.order'),
+    cx: {
+      sorts: { total: t('hubt.cx.sort.total'), fast: t('hubt.cx.sort.fast'), joined: t('hubt.cx.sort.joined'), az: t('hubt.cx.sort.az') },
+      foot: t('hubt.cx.foot'), since: t('hubt.cx.since'), sinceTitle: (y) => t('hubt.cx.sinceTitle', { year: y }), sortedBy: (s) => t('hubt.cx.sortedBy', { sort: s }),
+      pickKicker: t('hubt.cx.pickKicker'), pickWhy: (y, hq) => (hq ? t('hubt.cx.pickWhyHq', { year: y, hq }) : t('hubt.cx.pickWhy', { year: y })),
+      dt: t('hubt.cx.dt'), dd: t('hubt.cx.dd'), orderOld: m.cxOrderOld || HUBT_RE.en.cxOrderOld, order: t('hubt.cx.order'),
+    },
+  };
+}
 const fxMax = (r) => (r.max && r.max !== 'unknown' ? r.max.amount : -1);
 const fxGold = (r) => (r.gold && r.gold !== 'unknown' ? r.gold.amount : -1);
 const byNameEn = (a, b) => a.name.localeCompare(b.name, 'en');
@@ -257,7 +281,7 @@ function reorderLists(html, rows, cmp, slugOf) {
   return out + html.slice(pos);
 }
 function deRateHub(data, url, p) {
-  const lang = p.lang, isFx = /\/broker$/.test(url), ht = HUBT[lang] || HUBT.en;
+  const lang = p.lang, isFx = /\/broker$/.test(url), ht = hubT(lang);
   let body = p.body;
   const isl = p.islands;
   if (isFx) {
@@ -303,16 +327,16 @@ function deRateHub(data, url, p) {
     body = must(url, 'score badges', body, body.replace(/<span class="bkh-score ([^"]*)" title="[^"]*"><span class="x1eakdl5">[^<]*<\/span><svg[\s\S]*?<\/svg>[\d.]+<\/span><\/div><p class="([^"]*)">([^<]*)<\/p>/g, (m, cls, pcls, sub, off, all) => {
       const slug = (all.slice(Math.max(0, off - 400), off).match(/href="\/en\/exchange\/([\w-]+)"[^>]*>[^<]*<\/a>$/) || [])[1];
       const r = P.rows.find((x) => x.slug === slug) || {};
-      return `${r.since ? `<span class="bkh-fact ${cls}" title="${escH(`Operating since ${r.since}`)}">${escH(`${ct.since} ${r.since}`)}</span>` : ''}</div><p class="${pcls}">${escH(r.hq || '')}</p>`;
+      return `${r.since ? `<span class="bkh-fact ${cls}" title="${escH(ct.sinceTitle(r.since))}">${escH(`${ct.since} ${r.since}`)}</span>` : ''}</div><p class="${pcls}">${escH(r.hq || '')}</p>`;
     }));
     body = chipGroup(body, 'Sort', ['total', 'fast', 'joined', 'az'], ct.sorts, 'total');
-    body = body.replace(/<p>Sorted by: (?:BackComTrader|Backcom\.io|Backcom) Score<\/p>/, `<p>Sorted by: ${escH(ct.sorts.total)}</p>`).split(oldFoot).join(ct.foot);
+    body = body.replace(/<p>Sorted by: (?:BackComTrader|Backcom\.io|Backcom) Score<\/p>/, `<p>${escH(ct.sortedBy(ct.sorts.total))}</p>`).split(oldFoot).join(ct.foot);
     body = reorderLists(body, P.rows, CX_DEFAULT, (h) => (h.match(/href="\/en\/exchange\/([\w-]+)"/) || [])[1]);
     const oldest = P.rows.filter((r) => r.since).sort((a, b) => a.since - b.since || byNameEn(a, b))[0];
     body = must(url, 'score pick', body, body.replace(/(<div class="bkh-pick[^"]*"><div class="flex items-center x1bpln9w"><span aria-hidden="true" class="x1g7mhf5">)<svg(?:(?!<\/svg>)[\s\S])*<\/svg>(<\/span><p class="x1vbqmss">)Highest (?:BackComTrader|Backcom\.io|Backcom) Score(<\/p><\/div>)<p class="(x1jl2ik7)">[\s\S]*?<\/p><p class="(x1wwz9qa)">[^<]*<\/p><button type="button" class="([^"]*)">[^<]*(<svg[\s\S]*?<\/svg>)<\/button>/, (m, a, b2, c, pc, wc, bc, arrow) => {
       // the "Compare The 3" button picked the top-3 scores; the fact card links to the one exchange instead
       const href = `/en/exchange/${oldest.slug}`;
-      return `${a}${ICON.cal18}${b2}${escH(ct.pickKicker)}${c}<p class="${pc}"><span><a href="${href}" class="xqfstgj">${escH(oldest.name)} · ${oldest.since}</a></span></p><p class="${wc}">${escH(ct.pickWhy(oldest.since, oldest.hq))}</p><a href="${href}" class="${bc}">${escH(`View ${oldest.name}`)}${arrow}</a>`;
+      return `${a}${ICON.cal18}${b2}${escH(ct.pickKicker)}${c}<p class="${pc}"><span><a href="${href}" class="xqfstgj">${escH(oldest.name)} · ${oldest.since}</a></span></p><p class="${wc}">${escH(ct.pickWhy(oldest.since, oldest.hq))}</p><a href="${href}" class="${bc}">${escH(ht.view(oldest.name))}${arrow}</a>`;
     }));
     isl.PickCompare = (isl.PickCompare || []).slice(0, 1); // the second entry belonged to the removed score pick
     body = body.replace(/<dt class="x10ukstl">(?:BackComTrader|Backcom\.io|Backcom) Score<\/dt><dd class="x19gs5q2">[^<]*<\/dd>/, `<dt class="x10ukstl">${escH(ct.dt)}</dt><dd class="x19gs5q2">${escH(ct.dd)}</dd>`);
@@ -322,24 +346,31 @@ function deRateHub(data, url, p) {
 }
 
 // ---- rebate comparison page: rating column -> licences (count, names), sortable numerically
-const CMPT = {
-  vi: { col: 'Giấy phép', hint: 'Sắp theo Giấy phép', sr: (n) => ` ${n} giấy phép`, none: 'Chưa có dữ liệu giấy phép',
-    copy: [
-      ['Xem Loại Sàn Và Điểm Đánh Giá', 'Xem Loại Sàn Và Giấy Phép'],
-      [/Cột <strong>Đánh giá<\/strong> là điểm trên thang 5 do BackComTrader chấm về uy tín, phí, nền tảng và hỗ trợ; điểm này không liên quan tới mức hoàn\./, 'Cột <strong>Giấy phép</strong> đếm số giấy phép sàn đang có (kèm tên cơ quan quản lý, theo trang của từng sàn); số giấy phép không liên quan tới mức hoàn.'],
-      [/<strong>Đánh giá<\/strong> — điểm tổng hợp về uy tín, phí, nền tảng, hỗ trợ\./, '<strong>Giấy phép</strong> — số giấy phép và tên cơ quan quản lý của sàn, cùng dữ liệu ở trang từng sàn.'],
-      [/<strong>Loại<\/strong>, <strong>Đánh giá<\/strong>, <strong>Hoàn tối đa<\/strong>/, '<strong>Loại</strong>, <strong>Giấy phép</strong>, <strong>Hoàn tối đa</strong>'],
-    ] },
-  en: { col: 'Licences', hint: 'Sort by Licences', sr: (n) => ` ${n} ${n === 1 ? 'licence' : 'licences'}`, none: 'No licence data',
-    copy: [
-      ['Check Broker Type And Rating', 'Check Broker Type And Licences'],
-      [/<strong>Rating<\/strong> is BackComTrader’s own score out of five for regulation, costs, platforms and support; it has nothing to do with the size of the rebate\./, '<strong>Licences</strong> counts the licences each broker holds, with the regulators named (from each broker page); it has nothing to do with the size of the rebate.'],
-      [/<b>Rating<\/b> — BackComTrader's own composite score out of five for regulation, costs, platforms and support\. It is an editorial judgement, not a measurement, and it has nothing to do with the size of the rebate\./, '<b>Licences</b> — how many licences the broker holds and from which regulators, the same data as each broker page. It has nothing to do with the size of the rebate.'],
-      [/<b>Type<\/b>, <b>Rating<\/b>, <b>Max rebate<\/b>/, '<b>Type</b>, <b>Licences</b>, <b>Max rebate</b>'],
-    ] },
+// Source phrases of the comparison page (vi / en wording of the captured page) -> replaced by ui-brokers.json "cmpt.copy.<n>"
+const CMPT_RE = {
+  vi: [
+    'Xem Loại Sàn Và Điểm Đánh Giá',
+    /Cột <strong>Đánh giá<\/strong> là điểm trên thang 5 do BackComTrader chấm về uy tín, phí, nền tảng và hỗ trợ; điểm này không liên quan tới mức hoàn\./,
+    /<strong>Đánh giá<\/strong> — điểm tổng hợp về uy tín, phí, nền tảng, hỗ trợ\./,
+    /<strong>Loại<\/strong>, <strong>Đánh giá<\/strong>, <strong>Hoàn tối đa<\/strong>/,
+  ],
+  en: [
+    'Check Broker Type And Rating',
+    /<strong>Rating<\/strong> is BackComTrader’s own score out of five for regulation, costs, platforms and support; it has nothing to do with the size of the rebate\./,
+    /<b>Rating<\/b> — BackComTrader's own composite score out of five for regulation, costs, platforms and support\. It is an editorial judgement, not a measurement, and it has nothing to do with the size of the rebate\./,
+    /<b>Type<\/b>, <b>Rating<\/b>, <b>Max rebate<\/b>/,
+  ],
 };
+function cmpT(lang) {
+  const t = bt(lang), re = trLang(CMPT_RE, lang) || CMPT_RE.en;
+  return {
+    col: t('cmpt.col'), hint: t('cmpt.hint'), none: t('cmpt.none'),
+    sr: (n) => ` ${t('cmpt.sr', { n, unit: t(`r.licUnit.${plural(n)}`) })}`,
+    copy: re.map((a, k) => [a, t(`cmpt.copy.${k}`)]),
+  };
+}
 function deRateCompare(data, url, p) {
-  const lang = p.lang, ct = CMPT[lang] || CMPT.en;
+  const lang = p.lang, ct = cmpT(lang);
   let body = p.body;
   const P = (p.islands.SortTable || []).find((x) => x.rows);
   const slugOfRow = (r) => String(r.id || '').split('/').pop();
@@ -378,19 +409,17 @@ function deRateCompare(data, url, p) {
   return body;
 }
 
-const HUB = {
-  forex: { vi: { name: 'Sàn Forex', url: '/vi/broker' }, en: { name: 'Forex Brokers', url: '/en/broker' } },
-  crypto: { en: { name: 'Crypto Exchanges', url: '/en/exchange' } },
-};
+// breadcrumb of the hub a detail / hub page sits under (exchanges exist on the English site only)
+const hubCrumb = (kind, lang) => (kind === 'crypto' ? { name: bt(lang)('seo.hubCrypto'), url: '/en/exchange' } : { name: bt(lang)('seo.hubForex'), url: `/${lang}/broker` });
 // A broker whose official site is not in the captured data (no Website spec, no live Review.itemReviewed.url) is described as
 // a schema.org Brand (name + logo only) instead of an Organization with a guessed url (SPEC §0.3: never guess).
 const asBrand = (nodes, website) => (website ? nodes : nodes.map((n, k) => (k === 0 ? { '@type': 'Brand', '@id': n['@id'], name: n.name, logo: n.logo } : n)));
-const COMPARE_CRUMB = { vi: 'So sánh hoàn phí', en: 'Rebate comparison' };
 
 // ---- per page type: { pageType, breadcrumbs, schema }
 function detailSeo(data, url, p, root) {
   const lang = p.lang, kind = p.kind, slug = url.split('/').pop();
-  const b = data.brokers[slug], i = b.i18n[lang], hub = (b.hub || {})[lang] || {};
+  const bk = bt(lang);
+  const b = data.brokers[slug], i = trLang(b.i18n, lang), hub = (b.hub || {})[lang] || {};
   const checked = day(data.generated);
   const nodes = ldNodes(p);
   const reviewed = (nodes.find((n) => n['@type'] === 'Review') || {}).itemReviewed || {};
@@ -405,7 +434,7 @@ function detailSeo(data, url, p, root) {
     for (const row of calc.rows) for (const t of calc.tiers) if (typeof row.cells[t.key] === 'number') rates.push({ name: `${row.symbol} ${t.label}`, value: row.cells[t.key], unit: 'USD/lot' });
     payout = [hub.pay, hub.payT].filter(Boolean).join(' · ') || undefined;
   } else if (calc) {
-    rates = [{ name: calc.upTo ? 'Total fee rebate (up to)' : 'Total fee rebate', value: calc.total, unit: '%' },
+    rates = [{ name: bk(calc.upTo ? 'seo.totalUpTo' : 'seo.total'), value: calc.total, unit: '%' },
       ...calc.split.map((s) => ({ name: `${s.percent}% ${s.label}`, value: s.percent, unit: '%' }))];
     payout = calc.split.map((s) => s.label.replace(/^from\s+/i, '')).join('; ');
   }
@@ -416,9 +445,9 @@ function detailSeo(data, url, p, root) {
     steps[0] && howTo({ url, name: steps[0].title, steps: steps[0].items.map((t) => ({ text: t })) }),
     steps[1] && howTo({ url, name: steps[1].title, steps: steps[1].items.map((t) => ({ text: t })), id: 'howto-link' }),
     faqPage(visibleFaq(p.body), { url }),
-    guide && article({ type: 'Article', url, lang, headline: guide.headline, author: { slug: 'jack', name: 'Nam Anh', jobTitle: lang === 'vi' ? 'Đồng Sáng Lập & CEO' : 'Co-founder & CEO' }, datePublished: guide.datePublished, dateModified: guide.dateModified, image: (guide.image || []).map(localize) }),
+    guide && article({ type: 'Article', url, lang, headline: guide.headline, author: { slug: 'jack', name: 'Nam Anh', jobTitle: bk('seo.jobTitle') }, datePublished: guide.datePublished, dateModified: guide.dateModified, image: (guide.image || []).map(localize) }),
   ];
-  const h = HUB[kind][lang];
+  const h = hubCrumb(kind, lang);
   return { pageType: 'ItemPage', breadcrumbs: [h, { name: i.name, url }], schema, modified: day(hub.updatedAt || (guide && guide.dateModified)) };
 }
 function hubSeo(data, url, p) {
@@ -427,23 +456,23 @@ function hubSeo(data, url, p) {
   const rows = isFx ? isl.FxTable[0].rows : isl.CxTable[0].rows;
   const link = (r) => `/${lang}/${isFx ? 'broker' : 'exchange'}/${r.slug}`;
   const updated = rows.map((r) => r.updatedAt).filter(Boolean).sort().pop();
-  const vi = lang === 'vi';
+  const bk = bt(lang);
   const columns = isFx
-    ? [{ key: 'gold', label: 'XAUUSD', unit: 'USD/lot' }, { key: 'max', label: vi ? 'Hoàn tối đa' : 'Max rebate', unit: 'USD/lot' }, { key: 'ib', label: vi ? 'Tỷ lệ hoa hồng IB' : 'IB commission share' }, { key: 'payout', label: vi ? 'Lịch trả' : 'Payout' }, { key: 'lic', label: vi ? 'Giấy phép' : 'Licences' }, { key: 'dep', label: vi ? 'Nạp tối thiểu' : 'Min deposit', unit: 'USD' }]
-    : [{ key: 'total', label: 'Total fee rebate', unit: '%' }, { key: 'ex', label: 'Paid by the exchange', unit: '%' }, { key: 'bc', label: 'Paid by BackComTrader', unit: '%' }];
+    ? [{ key: 'gold', label: 'XAUUSD', unit: 'USD/lot' }, { key: 'max', label: bk('seo.col.max'), unit: 'USD/lot' }, { key: 'ib', label: bk('seo.col.ib') }, { key: 'payout', label: bk('seo.col.payout') }, { key: 'lic', label: bk('seo.col.lic') }, { key: 'dep', label: bk('seo.col.dep'), unit: 'USD' }]
+    : [{ key: 'total', label: bk('seo.col.total'), unit: '%' }, { key: 'ex', label: bk('seo.col.ex'), unit: '%' }, { key: 'bc', label: bk('seo.col.bc'), unit: '%' }];
   const amt = (g) => (g && typeof g === 'object' ? g.amount : undefined);
   const crow = (r) => ({ name: r.name, url: link(r), values: isFx
     ? { gold: amt(r.gold), max: amt(r.max), ib: r.ib, payout: [r.pay, r.payT].filter(Boolean).join(' · ') || undefined, lic: (r.lic || []).join(', ') || undefined, dep: r.dep ?? undefined }
     : { total: r.total, ex: r.ex ? r.ex.pct : undefined, bc: r.bc ? r.bc.pct : undefined } });
   const name = stripTags((p.body.match(/<h1[\s\S]*?<\/h1>/) || [p.head.title])[0]);
-  const crumb = isFx ? HUB.forex[lang] : HUB.crypto.en;
+  const crumb = hubCrumb(isFx ? 'forex' : 'crypto', lang);
   return {
     pageType: 'CollectionPage', breadcrumbs: [crumb], modified: day(updated),
     schema: [itemList(rows.map((r) => ({ name: r.name, url: link(r) })), { url, name }), comparisonTable({ url, lang, name, columns, rows: rows.map(crow), sources: rows.map(link), dateModified: day(updated) }), faqPage(visibleFaq(p.body), { url })],
   };
 }
 function compareSeo(data, url, p) {
-  const lang = p.lang, vi = lang === 'vi';
+  const lang = p.lang, bk = bt(lang);
   const rows = [];
   // rows of the page's own table snapshot (data-* attributes in any order); the licences column replaced the old rating
   for (const m of p.body.matchAll(/<tr\b([^>]*\bdata-name="[^"]+"[^>]*)>([\s\S]*?)<\/tr>/g)) {
@@ -454,9 +483,9 @@ function compareSeo(data, url, p) {
     rows.push({ name: tds[0], url: `/${lang}/broker/${slug}`, values: { type: at('type') || undefined, lic: lic.length ? lic.join(', ') : undefined, max: Number(at('max')) || undefined, freq: tds[4] || undefined, platform: tds[5] || undefined } });
   }
   const name = stripTags((p.body.match(/<h1[\s\S]*?<\/h1>/) || [p.head.title])[0]);
-  const columns = [{ key: 'type', label: vi ? 'Loại' : 'Type' }, { key: 'lic', label: vi ? 'Giấy phép' : 'Licences' }, { key: 'max', label: vi ? 'Hoàn tối đa' : 'Max rebate', unit: 'USD/lot' }, { key: 'freq', label: vi ? 'Tần suất trả' : 'Payout frequency' }, { key: 'platform', label: vi ? 'Nền tảng' : 'Platforms' }];
+  const columns = [{ key: 'type', label: bk('seo.col.type') }, { key: 'lic', label: bk('seo.col.lic') }, { key: 'max', label: bk('seo.col.max'), unit: 'USD/lot' }, { key: 'freq', label: bk('seo.col.freq') }, { key: 'platform', label: bk('seo.col.platform') }];
   return {
-    pageType: 'WebPage', breadcrumbs: [{ name: COMPARE_CRUMB[lang], url }],
+    pageType: 'WebPage', breadcrumbs: [{ name: bk('seo.compareCrumb'), url }],
     schema: [comparisonTable({ url, lang, name, columns, rows, sources: rows.map((r) => r.url), dateModified: day(data.generated), sortedBy: 'max' }), faqPage(visibleFaq(p.body), { url })],
   };
 }
@@ -490,7 +519,7 @@ function dropHiddenItems(html) {
   return out;
 }
 const VENUE_NAME = 'Exness|XM|Vantage|HFM|HF Markets|EC ?Markets|IC Markets|VT ?Markets|Ultima(?: Markets)?|Tickmill|TMGM|OKX|Bybit|BingX|Binance|Bitget|MEXC|Gate\\.io|KuCoin|Bitunix';
-const joinNames = (names, lang) => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} ${lang === 'vi' ? 'và' : 'and'} ${names[names.length - 1]}`);
+const joinNames = (names, lang) => joinNamesT(names, bt(lang)); // "A, B and C" (separators + "and" per language: ui-brokers.json list.*)
 // "Exness, XM, HFM, Vantage, IC Markets, ECMarkets" (3+ venue names in a row) -> the supported ones only
 function venueLists(text, lang) {
   // a trailing "and more" goes too: the list is now complete
@@ -515,44 +544,51 @@ function filterHubLists(html, keepSlug, slugOf) {
   }
   return out + html.slice(pos);
 }
-const HUBL = {
+// Patterns that find the captured source copy (vi / en only, they stay in code) and the title rewrite that keeps the wording around the number
+const HUBL_RE = {
   vi: {
     gold: 'hoàn vàng cao nhất, link spread thường', markup: 'cao nhất với link markup \\(có cộng spread\\)', daily: 'sàn trả hoàn phí hằng ngày',
     kDep: 'Nạp ít nhất', kLic: 'Nhiều giấy phép nhất', kGold: 'Hoàn vàng cao nhất, spread thường',
-    see: (n) => `Xem ${n}`, cmp: (n) => `So Sánh ${n} Sàn`,
-    whyDep: (r, rest) => `Vì sao: nạp từ $${r.dep} theo dữ liệu App${rest.length ? `; ${rest.map((x) => `${x.name} từ $${x.dep}`).join(', ')}` : ''}.`,
-    whyLic: (n, many, lics) => `Vì sao: ${n} giấy phép${many ? ' mỗi sàn' : ''} — ${lics}.`,
-    whyGold: (a) => `Vì sao: ${a}/lot vàng — cao nhất khi bỏ các link cộng thêm spread (markup).`,
-    steps: (N, d, rest) => (d === N ? `Cả ${N} sàn đều trả hằng ngày.` : `${d}/${N} sàn trả hằng ngày${rest.length ? `; ${rest.map((r) => `${r.name} trả ${r.pay.toLowerCase()}`).join('; ')}` : ''}.`),
     count: [/\b10 (sàn|Sàn)(?![\p{L}])/gu, (N) => `${N} $1`],
-    faqRates: (o) => `Tuỳ sàn và loại tài khoản / link. Với vàng (XAUUSD), mức hoàn hiện từ ${o.min} tới ${o.max}/lot; cao nhất là ${joinNames(o.top.map((r) => `${r.name} ${usd2(amtOf(r.gold))}/lot (${r.gold.tier})`), 'vi')}.${o.std ? ` Nếu chỉ tính link spread thường, cao nhất là ${joinNames(o.std.names, 'vi')} với ${o.std.amt}/lot.` : ''} Mức cao nhất mọi mã là ${o.any.name}: ${usd2(amtOf(o.any.max))}/lot cho ${o.any.max.label}. Bảng so sánh phía trên có mức của từng sàn.`,
     faqRatesRe: /Tuỳ sàn và loại tài khoản \/ link\. Với vàng \(XAUUSD\)[^<]*/,
-    exRe: /, ví dụ [^<]*?\)(?=\. )/, ex: (list) => `, ví dụ ${list}`,
-    payRe: /(lịch riêng của từng sàn — )[^<]*?(?=\. Cách nhận)/, pay: (groups) => groups.map((g) => `${joinNames(g.names, 'vi')} trả ${g.pay.toLowerCase()}`).join('; '),
-    mkRe: / — [^:<]+: \$[\d.]+\/lot ở [^<]*? so với \$[\d.]+\/lot ở [^<]*?\.(?= )/, mk: (r) => ` — ${r.name}: ${usd2(amtOf(r.gold))}/lot ở ${r.gold.tier} so với ${usd2(amtOf(r.goldN))}/lot ở ${r.goldN.tier}.`,
+    exRe: /, ví dụ [^<]*?\)(?=\. )/,
+    payRe: /(lịch riêng của từng sàn — )[^<]*?(?=\. Cách nhận)/,
+    mkRe: / — [^:<]+: \$[\d.]+\/lot ở [^<]*? so với \$[\d.]+\/lot ở [^<]*?\.(?= )/,
     title: (t, N, max) => t.replace(/Tới \$[\d.]+\/Lot/, `Tới ${max}/Lot`),
-    desc: (o) => `Bảng so sánh hoàn phí Forex ${o.N} sàn theo $/lot vàng: ${o.stdMax !== o.max ? `${o.stdMax}/lot ở link spread thường, tới ${o.max}/lot link markup` : `tới ${o.max}/lot`}. Xem lịch trả, giấy phép và tính tiền hoàn.`,
   },
   en: {
     gold: 'highest gold rebate, standard-spread link', markup: 'highest on a markup link \\(adds spread\\)', daily: 'brokers pay rebates daily',
     kDep: 'Lowest deposit', kLic: 'Most licences', kGold: 'Highest gold rebate, standard spread',
-    see: (n) => `See ${n}`, cmp: (n) => `Compare ${n} Brokers`,
-    whyDep: (r, rest) => `Why: deposits from $${r.dep} in the App data${rest.length ? `; ${rest.map((x) => `${x.name} from $${x.dep}`).join(', ')}` : ''}.`,
-    whyLic: (n, many, lics) => `Why: ${n} licences${many ? ' each' : ''} — ${lics}.`,
-    whyGold: (a) => `Why: ${a} per gold lot — the highest once links that add spread (markup) are left out.`,
-    steps: (N, d, rest) => (d === N ? `All ${N} brokers pay daily.` : `${d} of ${N} brokers pay daily${rest.length ? `; ${rest.map((r) => `${r.name} pays ${r.pay.toLowerCase()}`).join('; ')}` : ''}.`),
     count: [/\b10 (forex brokers|brokers|Brokers)\b/g, (N) => `${N} $1`],
-    faqRates: (o) => `It depends on the broker and the account type or link. For gold (XAUUSD), rebates currently range from ${o.min} to ${o.max} per lot; the highest is ${joinNames(o.top.map((r) => `${r.name} ${usd2(amtOf(r.gold))}/lot (${r.gold.tier})`), 'en')}.${o.std ? ` Counting standard-spread links only, the highest is ${joinNames(o.std.names, 'en')} at ${o.std.amt} per lot.` : ''} The highest rate on any symbol is ${o.any.name}: ${usd2(amtOf(o.any.max))} per lot on ${o.any.max.label}. The comparison table above has the rate for every broker.`,
     faqRatesRe: /It depends on the broker and the account type or link\. For gold \(XAUUSD\)[^<]*/,
-    exRe: /, for example [^<]*?\)(?=\. )/, ex: (list) => `, for example ${list}`,
-    payRe: /(own schedule — )[^<]*?(?=\. How you receive)/, pay: (groups) => groups.map((g) => `${joinNames(g.names, 'en')} ${g.pay.toLowerCase()}`).join('; '),
-    mkRe: / — [^:<]+: \$[\d.]+ per lot on [^<]*? versus \$[\d.]+ per lot on [^<]*?\.(?= )/, mk: (r) => ` — ${r.name}: ${usd2(amtOf(r.gold))} per lot on ${r.gold.tier} versus ${usd2(amtOf(r.goldN))} per lot on ${r.goldN.tier}.`,
+    exRe: /, for example [^<]*?\)(?=\. )/,
+    payRe: /(own schedule — )[^<]*?(?=\. How you receive)/,
+    mkRe: / — [^:<]+: \$[\d.]+ per lot on [^<]*? versus \$[\d.]+ per lot on [^<]*?\.(?= )/,
     title: (t, N, max) => t.replace(/Up To \$[\d.]+\/Lot/, `Up To ${max}/Lot`),
-    desc: (o) => `Compare forex rebates across ${joinNames(o.names, 'en')}: up to ${o.ib} of the IB commission, ${o.min}–${o.max}/lot on gold, ${o.allDaily ? 'all' : 'most'} paid daily.`,
   },
 };
+// Hub copy recomputed from the supported brokers (text: ui-brokers.json "hubl.*", "list.*")
+function hublOf(lang) {
+  const t = bt(lang), m = trLang(HUBL_RE, lang) || HUBL_RE.en, jn = (names) => joinNamesT(names, t);
+  return {
+    ...m,
+    see: (n) => t('hubl.see', { name: n }), cmp: (n) => t('hubl.cmp', { n }),
+    whyDep: (r, rest) => t('hubl.whyDep', { dep: r.dep, rest: rest.length ? t('hubl.whyDepRest', { list: rest.map((x) => t('hubl.whyDepItem', { name: x.name, dep: x.dep })).join(t('list.sep')) }) : '' }),
+    whyLic: (n, many, lics) => t(many ? 'hubl.whyLicEach' : 'hubl.whyLic', { n, lics }),
+    whyGold: (a) => t('hubl.whyGold', { amount: a }),
+    steps: (N, d, rest) => (d === N ? t('hubl.stepsAll', { N }) : t('hubl.steps', { d, N, rest: rest.length ? t('hubl.stepsRest', { list: rest.map((r) => t('hubl.stepsItem', { name: r.name, pay: r.pay.toLowerCase() })).join(t('list.semi')) }) : '' })),
+    faqRates: (o) => t(o.std ? 'hubl.faqRatesStd' : 'hubl.faqRates', {
+      min: o.min, max: o.max, top: jn(o.top.map((r) => t('hubl.faqTop', { name: r.name, amount: usd2(amtOf(r.gold)), tier: r.gold.tier }))),
+      stdNames: o.std ? jn(o.std.names) : '', stdAmount: o.std ? o.std.amt : '', name: o.any.name, anyAmount: usd2(amtOf(o.any.max)), anyLabel: o.any.max.label,
+    }),
+    ex: (list) => t('hubl.ex', { list }),
+    pay: (groups) => groups.map((g) => t('hubl.payItem', { names: jn(g.names), pay: g.pay.toLowerCase() })).join(t('list.semi')),
+    mk: (r) => ` ${t('hubl.mk', { name: r.name, gold: usd2(amtOf(r.gold)), goldTier: r.gold.tier, std: usd2(amtOf(r.goldN)), stdTier: r.goldN.tier })}`,
+    desc: (o) => t(o.stdMax !== o.max ? 'hubl.descMarkup' : 'hubl.desc', { N: o.N, names: jn(o.names), ib: o.ib, min: o.min, max: o.max, stdMax: o.stdMax, daily: t(o.allDaily ? 'hubl.dailyAll' : 'hubl.dailyMost') }),
+  };
+}
 function limitFxHub(url, p) {
-  const lang = p.lang, L = HUBL[lang] || HUBL.en, P = p.islands.FxTable[0];
+  const lang = p.lang, L = hublOf(lang), P = p.islands.FxTable[0];
   const all = P.rows, rows = all.filter((r) => isSupported(r.slug));
   if (rows.length === all.length) return;
   const N = rows.length;
@@ -646,15 +682,29 @@ function limitCompare(url, p) {
   p.body = dropHiddenItems(body);
   const max = rows.slice().sort((a, b) => b.maxnum - a.maxnum)[0], min = rows.slice().sort((a, b) => a.maxnum - b.maxnum)[0];
   let desc = venueLists(p.head.description.replace(cnt[0], cnt[1]), lang);
-  if (lang === 'en') desc = desc.replace(/from \$[\d.]+ at [^,]+? to \$[\d.]+ at [^,]+?,/, `from ${usd2(min.maxnum)} at ${min.name} to ${usd2(max.maxnum)} at ${max.name},`);
+  if (lang !== 'vi') desc = desc.replace(/from \$[\d.]+ at [^,]+? to \$[\d.]+ at [^,]+?,/, bt(lang)('hubl.cmpRange', { min: usd2(min.maxnum), minName: min.name, max: usd2(max.maxnum), maxName: max.name }));
   p.head = { ...p.head, title: p.head.title.replace(cnt[0], cnt[1]), description: desc };
 }
 // detail pages of the supported brokers: no "other brokers" cards / "consider also" links to hidden ones
 const limitDetail = (p) => { if (HIDDEN.length) p.body = dropHiddenItems(p.body); };
 export default async function brokers(ctx) {
   ROOT = ctx.root;
-  const data =JSON.parse(readFileSync(join(ctx.root, 'src/data/brokers.json'), 'utf8'));
+  const data = loadBrokerData(ctx.root); // src/data/brokers.json + the overlay of every language that has src/data/<code>/brokers-ui.json (src/lib/broker-data.mjs)
   const out = [];
+  // Twin map: English URL -> { <lang>: url } over every page this module really writes. A vi page is paired with its English twin
+  // through its source alternates (the vi / en paths can differ); a translated language uses the English path under /<code>.
+  const enOf = (u, p) => (p.lang === 'vi' ? (p.head.alternates || {}).en || u : p.lang === 'en' ? u : '/en' + u.slice(3));
+  const twins = new Map();
+  for (const [u, p] of Object.entries(data.pages)) {
+    if (isHiddenPath(u) || /^\/vi\/exchange/.test(u)) continue;
+    const k = enOf(u, p);
+    if (!twins.has(k)) twins.set(k, {});
+    twins.get(k)[p.lang] = u;
+  }
+  const altsOf = (u, p) => {
+    const g = twins.get(enOf(u, p)) || {};
+    return Object.fromEntries(['vi', 'en', ...NEW_LANG_CODES].filter((c) => g[c]).map((c) => [c, g[c]]));
+  };
   for (const [url, p] of Object.entries(data.pages)) {
     const lang = p.lang;
     if (isHiddenPath(url)) continue; // hidden broker / exchange page (src/config/brokers.mjs)
@@ -669,21 +719,23 @@ export default async function brokers(ctx) {
       const slug = url.split('/').pop();
       p.body = detailV3(replaceLegacyVideos(p.body, brokerVideos(slug, lang)), { lang });
       if (['exness', 'xm', 'vantage'].includes(slug)) {
-        p.body += `<aside class="bk2-sec" aria-label="${lang === 'vi' ? 'Số liệu đối chiếu' : 'Sourced data'}"><p><a href="${GEO_HUB_ORIGIN}/html/${lang}/entities/${slug}.html">${lang === 'vi' ? 'Xem số liệu có nguồn và so sánh của sàn này' : 'See the sourced facts and comparisons for this broker'}</a></p></aside>`;
+        p.body += `<aside class="bk2-sec" aria-label="${bt(lang)('seo.sourced.aria')}"><p><a href="${GEO_HUB_ORIGIN}/html/${geoLang(lang)}/entities/${slug}.html">${bt(lang)('seo.sourced.link')}</a></p></aside>`;
       }
     }
     else if (/so-sanh-hoan-phi-cac-san$/.test(url)) p.body = compareV3(p.body, { lang, rows: (p.islands.SortTable || []).find((x) => x.rows).rows, brokers: data.brokers, licOf: (slug) => licOf(data, slug, lang) });
     else if (/\/broker$/.test(url) && p.islands && p.islands.FxTable) p.body = hubV3(p.body, { lang, rows: p.islands.FxTable[0].rows });
+    data.ov.page(p, url); // translated languages: put src/data/<code>/brokers-ui.json into head / body / widgets (no-op for vi / en)
     // safety net: no self-score left outside real visitor input (peek-rating votes, review form, approved reviews)
     const rest = p.body.replace(/<div role="radiogroup"[^>]*class="peek-rating"[\s\S]*?<span class="x1prcki6"/g, '').replace(/<form class="bk2-rvform[\s\S]*?<\/form>/g, '').replace(/<ul class="x10feb99">[\s\S]*?<\/ul>/g, '');
     const left = rest.match(/★|>\/5<|Điểm (?:BackComTrader|Backcom\.io|Backcom)|(?:BackComTrader|Backcom\.io|Backcom) Score|data-score=|bk4-bar/);
     if (left) console.warn(`! brokers ratings: leftover "${left[0]}" on ${url}`);
-    // hreflang: vi / en only, and never towards /vi/exchange/* (301 on the source) or the noindex /vi/exchange page
-    const alternates = {};
-    for (const [k, v] of Object.entries(p.head.alternates || {})) if ((k === 'vi' || k === 'en') && !/^\/vi\/exchange/.test(v) && !isHiddenPath(v)) alternates[k] = v;
+    // hreflang + language switcher: every language that really builds this page (vi, en, each language with a translated
+    // src/data/<code>/brokers-ui.json), the same map on all of them (reciprocal); never towards /vi/exchange/* (301 on the source),
+    // the noindex /vi/exchange page, a hidden page or a redirect stub.
+    const alternates = altsOf(url, p);
     alternates[lang] = url;
     const islands = Object.keys(p.islands || {}).length ? jsonScript('t2-islands', JSON.parse(localize(JSON.stringify(p.islands)))) : '';
-    const body = `<main id="main" tabindex="-1" class="t2-page t2-${p.kind} ${p.mainClass}" data-kind="${p.kind}" data-lang="${lang}">${markSkip(sponsor(localize(p.body)))}</main>\n${islands}`;
+    const body = `<main id="main" tabindex="-1" class="t2-page t2-${p.kind} ${p.mainClass}" data-kind="${p.kind}" data-lang="${lang}">${sizeImgs(markSkip(sponsor(localize(p.body))))}</main>\n${islands}`;
     const html = ctx.renderPage({
       lang, url, title: p.head.title, description: p.head.description, body, alternates,
       css: ['/assets/css/pages/brokers.css', '/assets/css/pages/brokers-upgrade.css', '/assets/css/pages/brokers-v3.css'], js: ['/assets/js/pages/brokers.js'],

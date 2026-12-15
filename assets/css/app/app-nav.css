@@ -153,3 +153,12 @@
 .ap-grp--link.has-active > .ap-grp-row > .ap-grp-link:not(.lg-item-active) { color: #FFF3C4; }
 .ap-collapsed .ap-aside .ap-grp-chevbtn { display: none; }
 @media (min-width: 1024px) { .ap-collapsed .ap-aside .ap-grp--link.is-open:not(.is-fly) > .ap-grp-panel { display: none; } }
+
+/* ---- 15-language menus (registry src/config/langs.mjs): the lists scroll, long native names wrap, never overflow ---- */
+.ap-menu-lang, .ap-menu-mlang { max-height: min(70vh, 24rem); overflow-y: auto; overscroll-behavior: contain; }
+.ap-menu-lang { width: 13rem; }
+.ap-menu-lang .ap-menu-item > span:not(.ap-dot-on) { min-width: 0; overflow-wrap: anywhere; }
+.ap-dlang { flex-wrap: wrap; gap: .125rem; }
+.ap-dlang button { flex: 1 0 auto; justify-content: center; }
+.au-lang .ap-menu-lang { max-height: min(60vh, 22rem); }
+.st-card select[data-st-lang] { max-width: 24rem; }

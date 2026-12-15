@@ -1,0 +1,17 @@
+:where(html[dir=rtl]) .gd-chg i{margin-right:0;margin-left:2px}
+:where(html[dir=rtl]) .gd-world__p{margin-left:0;margin-right:-4px}
+:where(html[dir=rtl]) .gd-disclaimer{text-align:right}
+:where(html[dir=rtl]) .gd-select{padding-right:0;padding-left:34px;background-position:calc(100% - (100% - 18px)) 52%, calc(100% - (100% - 13px)) 52%}
+:where(html[dir=rtl]) .gd-brand__meta{margin-left:0;margin-right:auto}
+:where(html[dir=rtl]) .gd-tbl thead th{text-align:left}
+:where(html[dir=rtl]) .gd-tbl thead th.gd-th--product,:where(html[dir=rtl]) .gd-tbl thead th.gd-th--region{text-align:right}
+:where(html[dir=rtl]) .gd-td{text-align:left}
+:where(html[dir=rtl]) .gd-td--product{text-align:right}
+:where(html[dir=rtl]) .gd-td--region{text-align:right}
+:where(html[dir=rtl]) .gd-td--chg .gd-chg + .gd-chg{margin-left:0;margin-right:6px}
+@media (max-width: 719.98px){:where(html[dir=rtl]) .gd-td{text-align:right}
+:where(html[dir=rtl]) .gd-td--chg .gd-chg + .gd-chg{margin-left:0;margin-right:0}
+:where(html[dir=rtl]) .gd-brand__meta{margin-left:0;margin-right:0}}
+:where(html[dir=rtl]) .gd-seg--range{margin-left:0;margin-right:auto}
+@media (max-width: 719.98px){:where(html[dir=rtl]) .gd-seg--range{margin-left:0;margin-right:0}}
+:where(html[dir=rtl]) .gd-tg::after{right:auto;left:-80px}

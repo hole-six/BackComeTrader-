@@ -1,0 +1,206 @@
+{
+ "title": "Jam Pasar Forex Langsung: Apakah Forex Sedang Buka? | BackComTrader",
+ "description": "Cek jam pasar forex langsung di zona waktu Anda: jam sesi Sydney, Tokyo, London, dan New York, hitung mundur, tumpang tindih sesi, jam emas, dan 11 pusat keuangan.",
+ "crumbs": [
+  {
+   "label": "Beranda",
+   "href": "/id"
+  },
+  {
+   "label": "Alat",
+   "href": "/id/tools"
+  },
+  {
+   "label": "Jam Pasar Forex: Jam Sesi Langsung",
+   "href": null
+  }
+ ],
+ "crumbAria": "Alat",
+ "h1": "Jam Pasar Forex: Jam Sesi Langsung",
+ "badge": "",
+ "lead": "Apakah pasar forex sedang buka sekarang? Jam langsung untuk sesi Sydney, Tokyo, London, dan New York di zona waktu Anda, lengkap dengan hitung mundur, tumpang tindih sesi, dan jam emas.",
+ "howto": {
+  "label": "Cara Menggunakan",
+  "href": "#how-to-use"
+ },
+ "toolAttr": "forex-sessions",
+ "guide": {
+  "id": "how-to-use",
+  "h2": "Cara Menggunakan Jam Pasar Forex",
+  "intro": [
+   "<p>Jam di atas menunjukkan sesi forex mana yang sedang buka sekarang, berapa lama lagi sesi berikutnya buka atau tutup, dan kapan tumpang tindih sesi hari ini jatuh di zona waktu Anda sendiri. Membacanya sampai selesai memakan waktu kurang dari semenit.</p>"
+  ],
+  "steps": [
+   {
+    "num": "01",
+    "h3": "Pilih Zona Waktu Anda",
+    "html": "<p>Alat ini dimulai di zona waktu perangkat Anda. Untuk mengonversi ke kota lain, buka menu <strong>Zona waktu</strong> dan pilih zona seperti <strong>UTC</strong>, <strong>Europe/London</strong>, atau <strong>America/New York</strong>; matikan <strong>24 jam</strong> jika Anda lebih suka 2:30 PM daripada 14:30.</p>",
+    "img": "/anh/cong-cu/forex-market-hours-pick-time-zone-1280.webp",
+    "alt": "Menu Zona waktu diatur ke America/New York dengan sakelar 24 jam menyala, diberi garis tepi hijau limau di kanan atas jam sesi forex",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "02",
+    "h3": "Baca Garis Waktu Sesi 24 Jam",
+    "html": "<p>Setiap baris berwarna adalah satu sesi (Sydney, Tokyo, London, New York) yang digambar pada penggaris 0–23 jam di zona waktu yang Anda pilih, dengan waktu buka dan tutupnya diberi label pada layar yang lebih lebar. Garis terang dengan label waktu adalah saat ini; sesi yang tutup tampak redup, dan sesi yang melewati tengah malam terbagi menjadi dua bagian.</p>",
+    "img": "/anh/cong-cu/forex-market-hours-24-hour-session-timeline-1280.webp",
+    "alt": "Garis waktu 24 jam pada pukul 14:30 waktu London: London dan New York terang, Sydney dan Tokyo redup, dan Sydney terbagi menjadi dua bagian pada tengah malam",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "03",
+    "h3": "Periksa Pasar Mana yang Sedang Buka",
+    "html": "<p>Empat kartu sesi menampilkan <strong>Pasar sedang buka</strong> atau <strong>Pasar sedang tutup</strong>, menunjukkan waktu lokal di pusat tersebut beserta selisih GMT-nya, dan menghitung mundur menuju perubahan berikutnya dengan <strong>Tutup dalam</strong> atau <strong>Buka dalam</strong>. Itulah jawaban tercepat atas pertanyaan apakah pasar forex buka hari ini.</p>",
+    "img": "/anh/cong-cu/forex-market-hours-session-cards-open-closed-1280.webp",
+    "alt": "Empat kartu sesi pada pukul 14:30 waktu London: London dan New York menampilkan Pasar sedang buka dengan Tutup dalam, Sydney dan Tokyo menampilkan Pasar sedang tutup",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "04",
+    "h3": "Temukan Tumpang Tindih Tersibuk",
+    "html": "<p>Strip <strong>Aktivitas sepanjang hari</strong> membagi hari menjadi 96 batang lima belas menit: batang yang lebih tinggi berarti median volume tick EURUSD yang lebih tinggi, dan batang kuning adalah saat ini. Arahkan kursor ke sebuah batang untuk melihat persentasenya dari puncak harian dan berapa banyak sesi yang buka; tumpang tindih London–New York (12:00–16:00 UTC pada musim panas belahan bumi utara, 13:00–17:00 UTC pada musim dingin) biasanya merupakan bentang yang paling tinggi.</p>",
+    "img": "/anh/cong-cu/forex-market-hours-activity-strip-overlap-1280.webp",
+    "alt": "Strip Aktivitas sepanjang hari pada pukul 14:30 waktu London, dengan batang kuning untuk saat ini berada di dalam bentang tinggi tumpang tindih London–New York",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "05",
+    "h3": "Telusuri Tabel Detail Pasar",
+    "html": "<p><strong>Detail Pasar</strong> mencantumkan 11 pusat keuangan, menambahkan Hong Kong, Shanghai, Shenzhen, Mumbai, Frankfurt, Zurich, dan Toronto ke empat sesi utama. Setiap baris menampilkan waktu saat ini di sana, jam kerja lokalnya, kondisinya, dan hitung mundur <strong>Sisa</strong> dengan bilah kemajuan.</p>",
+    "img": "/anh/cong-cu/forex-market-hours-market-details-table-1280.webp",
+    "alt": "Tabel Detail Pasar yang mencantumkan 11 pusat dari Sydney hingga Toronto dengan waktu saat ini, jam sesi, kondisi, dan hitung mundur Sisa",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "06",
+    "h3": "Periksa Akhir Pekan dan Waktu Musim Panas",
+    "html": "<p>Dari pukul 17:00 hari Jumat hingga 17:00 hari Minggu waktu New York (21:00 UTC pada musim panas AS, 22:00 UTC pada musim dingin AS), keempat kartu menampilkan <strong>Pasar sedang tutup</strong>, pemberitahuan akhir pekan dengan waktu pembukaan kembali muncul di bawah tabel, dan kartu Sydney menghitung mundur menuju pembukaan mingguan. Waktu musim panas (daylight saving) di Eropa, AS, dan Australia diterapkan berdasarkan tanggal sebenarnya, jadi tidak ada jam yang perlu Anda tambah atau kurangi sendiri.</p>",
+    "img": "/anh/cong-cu/forex-market-hours-weekend-closed-notice-1280.webp",
+    "alt": "Tampilan hari Sabtu: seluruh 11 pusat menampilkan Pasar sedang tutup, dan pemberitahuan akhir pekan yang menyatakan pasar dibuka kembali pukul 22:00 hari Minggu diberi garis tepi hijau limau",
+    "w": "1280",
+    "h": "800"
+   }
+  ],
+  "tipsLabel": "Tips",
+  "tips": "<li>Jam ini mengikuti pekan interbank yang dipakai sebagian besar broker MT4/MT5: dibuka pukul 17:00 waktu New York pada hari Minggu (21:00 UTC pada musim panas AS, 22:00 UTC pada musim dingin AS) dan ditutup pukul 17:00 waktu New York pada hari Jumat. Jadi pada Senin pagi kartu Sydney baru menampilkan <strong>Pasar sedang buka</strong> sejak saat itu, meskipun meja-meja di Sydney mulai hingga dua jam lebih awal ketika Australia memakai waktu musim panas. Emas dibuka kembali sekitar satu jam kemudian; periksa spesifikasi kontrak broker Anda untuk menit yang tepat.</li><li>Hari libur bank tidak dikecualikan: pada hari Natal atau Thanksgiving sebuah sesi masih bisa menampilkan <strong>Pasar sedang buka</strong> padahal likuiditasnya sangat tipis.</li><li>Sebelum trading pada tumpang tindih sesi, periksa <a href=\"/id/tools/economic-calendar\">Kalender Ekonomi</a> untuk waktu rilis data AS. Untuk tabel tetap yang bisa disimpan, lihat <a href=\"/id/forex-trading-hours-utc\">Jam Trading Forex dalam UTC</a>.</li>"
+ },
+ "tocTitle": "",
+ "article": "<nav class=\"bct-toc\" aria-label=\"Daftar isi\">\n        <span class=\"bct-toc-t\">Dalam panduan ini</span>\n        <ol>\n          <li><a href=\"#sessions\">Apa Itu Sesi Trading Forex?</a></li>\n          <li><a href=\"#open-now\">Apakah Pasar Forex Sedang Buka Sekarang?</a></li>\n          <li><a href=\"#utc-hours\">Jam Sesi dalam UTC</a></li>\n          <li><a href=\"#local-time\">Tumpang Tindih London–New York di Kota Anda</a></li>\n          <li><a href=\"#best-hours\">Jam Berapa yang Terbaik untuk Trading?</a></li>\n          <li><a href=\"#dst\">Jam Musim Panas dan Musim Dingin</a></li>\n          <li><a href=\"#thin-hours\">Kapan Pasar Paling Sepi?</a></li>\n          <li><a href=\"#pairs\">Pair Mana yang Cocok untuk Sesi Mana?</a></li>\n          <li><a href=\"#gold-hours\">Jam Trading Emas (XAU/USD)</a></li>\n          <li><a href=\"#killzones\">Apa Itu Killzone?</a></li>\n          <li><a href=\"#weekend-gaps\">Gap Akhir Pekan</a></li>\n          <li><a href=\"#holidays\">Hari Libur Bank</a></li>\n          <li><a href=\"#costs\">Bagaimana Jam Memengaruhi Biaya Anda</a></li>\n          <li><a href=\"#faq\">Pertanyaan yang Sering Diajukan</a></li>\n        </ol>\n      </nav>\n\n      <h2 id=\"sessions\">Apa Itu Sesi Trading Forex?</h2>\n      <p>Pasar valuta asing tidak memiliki bursa pusat dan tidak ada bel pembukaan. Pasar ini berjalan sepanjang waktu dari Minggu malam hingga Jumat malam karena perdagangan berpindah dari satu pusat keuangan ke pusat berikutnya seiring hari bergerak ke barat: <b>Sydney</b> buka lebih dulu, lalu <b>Tokyo</b>, kemudian <b>London</b>, dan terakhir <b>New York</b>. \"Sesi\" tak lain adalah hari kerja meja-meja dealing di pusat tersebut.</p>\n      <p>Anda bisa memasang order pada jam berapa pun, tetapi siapa yang berada di sisi lain order itu berubah total sepanjang hari. Menurut survei tiga tahunan Bank for International Settlements (BIS), <b>London sendiri menangani kira-kira sepertiga perputaran FX global</b>, dengan New York di urutan kedua. Itulah sebabnya jam ketika kedua pusat itu sama-sama bekerja lebih penting daripada bagian hari lainnya.</p>\n\n      <h2 id=\"open-now\">Apakah Pasar Forex Sedang Buka Sekarang?</h2>\n      <p>Pada hari kerja mana pun, ya. Pasar forex berdagang sepanjang waktu dari <b>Minggu malam UTC hingga Jumat pukul 17:00 waktu New York</b>, dan hanya tutup saat akhir pekan. Untuk memeriksa saat ini juga, lihat empat kartu sesi di bagian atas halaman: kartu bertanda <b>Pasar sedang buka</b> sedang berdagang, dan baris <b>Tutup dalam</b> atau <b>Buka dalam</b>-nya menghitung mundur menuju perubahan berikutnya. Ketika keempat kartu menampilkan <b>Pasar sedang tutup</b> dan pemberitahuan akhir pekan muncul di bawah tabel, pasar tutup hingga pukul 17:00 waktu New York pada hari Minggu, yaitu Senin pagi di Asia.</p>\n      <p>Sebagian besar broker menjalankan pekan trading mereka dari sekitar pukul 17:00 waktu New York pada hari Minggu hingga pukul 17:00 waktu New York pada hari Jumat, sehingga pembukaan dan penutupan mingguan jatuh pada jam lokal yang sama — satu pada hari Minggu atau Senin, yang lain pada hari Jumat atau Sabtu. Berikut jendela itu di zona waktu trading yang populer:</p>\n      <div class=\"bct-tw\">\n        <table class=\"bct-t2\">\n          <thead><tr><th>Kota</th><th>Pekan trading — waktu musim panas Eropa/AS</th><th>Pekan trading — waktu musim dingin Eropa/AS</th></tr></thead>\n          <tbody>\n            <tr><td>UTC</td><td>Min 21:00 – Jum 21:00</td><td>Min 22:00 – Jum 22:00</td></tr>\n            <tr><td>New York</td><td>Min 17:00 – Jum 17:00</td><td>Min 17:00 – Jum 17:00</td></tr>\n            <tr><td>London</td><td>Min 22:00 – Jum 22:00</td><td>Min 22:00 – Jum 22:00</td></tr>\n            <tr><td>Frankfurt (Jerman)</td><td>Min 23:00 – Jum 23:00</td><td>Min 23:00 – Jum 23:00</td></tr>\n            <tr><td>Lagos (Nigeria)</td><td>Min 22:00 – Jum 22:00</td><td>Min 23:00 – Jum 23:00</td></tr>\n            <tr><td>Johannesburg (Afrika Selatan)</td><td>Min 23:00 – Jum 23:00</td><td>Sen 00:00 – Sab 00:00</td></tr>\n            <tr><td>Dubai (UEA)</td><td>Sen 01:00 – Sab 01:00</td><td>Sen 02:00 – Sab 02:00</td></tr>\n            <tr><td>Mumbai (India)</td><td>Sen 02:30 – Sab 02:30</td><td>Sen 03:30 – Sab 03:30</td></tr>\n            <tr><td>Kuala Lumpur / Singapura</td><td>Sen 05:00 – Sab 05:00</td><td>Sen 06:00 – Sab 06:00</td></tr>\n            <tr><td>Tokyo</td><td>Sen 06:00 – Sab 06:00</td><td>Sen 07:00 – Sab 07:00</td></tr>\n            <tr><td>Sydney</td><td>Sen 07:00 – Sab 07:00</td><td>Sen 09:00 – Sab 09:00</td></tr>\n          </tbody>\n        </table>\n      </div>\n      <p>Jam di atas memakai jendela persis seperti ini: tidak ada sesi yang dihitung buka sebelum pukul 17:00 waktu New York pada hari Minggu atau setelah pukul 17:00 waktu New York pada hari Jumat. Meja-meja Sydney mulai pukul 07:00 pada hari Senin waktu Sydney, yang dari Oktober hingga awal April, ketika Sydney memakai waktu musim panas, jatuh pada Minggu pukul 20:00 UTC — satu hingga dua jam sebelum pekan interbank dibuka dan broker mulai menyalurkan harga. Pada Senin pagi seperti itu, jam menampilkan Sydney dibuka bersamaan dengan pekan baru, pada pukul 08:00 atau 09:00 waktu Sydney. Pada pekan-pekan pergantian jam, tabel ikut bergeser: baris London dan Frankfurt maju satu jam dari pertengahan hingga akhir Maret dan pada pekan terakhir Oktober, dan Sydney menunjukkan 08:00 dari awal Oktober hingga awal November dan dari pertengahan Maret hingga awal April. Batas waktu yang tepat juga berbeda beberapa menit antarbroker, jadi periksa spesifikasi kontrak platform Anda sebelum memasang order pada Senin pagi.</p>\n      <figure class=\"bct-figure\"><img src=\"/anh/cong-cu/forex-market-hours-sunday-weekly-open-countdown-1280.webp\" width=\"1280\" height=\"685\" alt=\"Jam sesi forex pada pukul 21:30 UTC hari Minggu: kartu Sydney, diberi garis tepi hijau limau, menampilkan Pasar sedang tutup dan Buka dalam 00:30:00 sementara di Sydney sudah pukul 08:30\"><figcaption>Pada pukul 21:30 UTC hari Minggu 15 November 2026, di Sydney sudah pukul 08:30 hari Senin, tetapi kartu masih menampilkan Pasar sedang tutup dan menghitung mundur menuju pembukaan mingguan pukul 22:00 UTC.</figcaption></figure>\n\n      <h2 id=\"utc-hours\">Jam Sesi dalam UTC</h2>\n      <p>Setiap sesi dibuka pada jam lokal yang sama sepanjang tahun. Yang bergeser adalah selisih antara pusat tersebut dan UTC, karena Eropa, AS, dan Australia menerapkan waktu musim panas pada tanggal yang berbeda. Dua kondisi yang akan Anda lihat sepanjang sebagian besar tahun:</p>\n      <div class=\"bct-tw\">\n        <table class=\"bct-t2\">\n          <thead><tr><th>Sesi</th><th>UTC — waktu musim panas Eropa/AS</th><th>UTC — waktu musim dingin Eropa/AS</th></tr></thead>\n          <tbody>\n            <tr><td>Sydney</td><td>21:00 – 06:00</td><td>20:00 – 05:00</td></tr>\n            <tr><td>Tokyo</td><td>00:00 – 09:00</td><td>00:00 – 09:00</td></tr>\n            <tr><td>London</td><td>07:00 – 16:00</td><td>08:00 – 17:00</td></tr>\n            <tr><td>New York</td><td>12:00 – 21:00</td><td>13:00 – 22:00</td></tr>\n          </tbody>\n        </table>\n      </div>\n      <p>Tumpang tindih yang penting, juga dalam UTC: <b>London – New York</b> berlangsung <b>12:00 – 16:00</b> pada musim panas dan <b>13:00 – 17:00</b> pada musim dingin; <b>Tokyo – London</b> singkat saja, <b>07:00 – 09:00</b> (08:00 – 09:00 pada musim dingin); <b>Sydney – Tokyo</b> mencakup <b>00:00 – 06:00</b> (00:00 – 05:00 pada musim dingin).</p>\n      <p class=\"bct-tip\">⚠️ Tabel ini adalah <b>penyederhanaan</b>. Australia berganti ke arah yang berlawanan dengan Eropa, dan tanggal pergantian di Eropa, AS, dan Australia berselisih berpekan-pekan — pada pekan-pekan itu jadwal sebenarnya tidak cocok dengan kedua kolom (sekitar pertengahan Maret, tumpang tindih London – New York memanjang hingga lima jam). Pada hari Senin, baris Sydney juga dimulai pada pembukaan mingguan, Minggu pukul 21:00 atau 22:00 UTC, sehingga 20:00 UTC pada kolom musim dingin tidak berlaku untuk sesi pertama pekan itu. <b>Garis waktu di bagian atas halaman ini adalah yang akurat</b>: ia menghitung dari tanggal sebenarnya, di zona waktu mana pun yang Anda pilih.</p>\n      <p>Untuk acuan tetap yang bisa disimpan — setiap sesi secara rinci, waktu rilis data AS dalam UTC, dan tanggal pergantian jam 2026 — lihat <a href=\"/id/forex-trading-hours-utc\">Jam trading forex dalam UTC</a>. Halaman ini adalah jam langsungnya; panduan itu adalah tabel untuk disimpan.</p>\n\n      <h2 id=\"local-time\">Tumpang Tindih London–New York di Kota Anda</h2>\n      <p>Jendela paling berguna dalam sehari, dikonversi ke waktu lokal di kota-kota trading utama. Pilih kota Anda, atau atur zona waktu Anda sendiri di alat di atas untuk setiap sesi, bukan hanya yang ini:</p>\n      <div class=\"bct-tw\">\n        <table class=\"bct-t2\">\n          <thead><tr><th>Kota</th><th>Waktu lokal — musim panas Eropa/AS</th><th>Waktu lokal — musim dingin Eropa/AS</th></tr></thead>\n          <tbody>\n            <tr><td>London</td><td>13:00 – 17:00</td><td>13:00 – 17:00</td></tr>\n            <tr><td>Frankfurt</td><td>14:00 – 18:00</td><td>14:00 – 18:00</td></tr>\n            <tr><td>Johannesburg</td><td>14:00 – 18:00</td><td>15:00 – 19:00</td></tr>\n            <tr><td>Dubai</td><td>16:00 – 20:00</td><td>17:00 – 21:00</td></tr>\n            <tr><td>Mumbai</td><td>17:30 – 21:30</td><td>18:30 – 22:30</td></tr>\n            <tr><td>Singapura</td><td>20:00 – 00:00</td><td>21:00 – 01:00</td></tr>\n            <tr><td>Hong Kong</td><td>20:00 – 00:00</td><td>21:00 – 01:00</td></tr>\n            <tr><td>Tokyo</td><td>21:00 – 01:00</td><td>22:00 – 02:00</td></tr>\n            <tr><td>Sydney</td><td>22:00 – 02:00</td><td>00:00 – 04:00</td></tr>\n            <tr><td>New York</td><td>08:00 – 12:00</td><td>08:00 – 12:00</td></tr>\n            <tr><td>São Paulo</td><td>09:00 – 13:00</td><td>10:00 – 14:00</td></tr>\n          </tbody>\n        </table>\n      </div>\n      <p>Bacalah sebagai panduan kasar tentang di mana jendela itu jatuh dalam hari Anda: blok sore bagi Eropa dan Afrika, pagi bagi benua Amerika, dan malam atau larut malam bagi Asia dan Australia. Kota yang menerapkan waktu musim panasnya sendiri — Sydney, São Paulo — bergeser satu jam pada tanggalnya masing-masing, jadi garis waktu di atas adalah sumber yang andal pada pekan-pekan transisi.</p>\n      <p>Perlu seluruh sesi London atau New York, bukan hanya tumpang tindihnya? Berikut keduanya dalam waktu lokal untuk beberapa pusat trading lainnya. Di Jerman, misalnya, sesi New York berlangsung <b>14:00 – 23:00</b> sepanjang sebagian besar tahun:</p>\n      <div class=\"bct-tw\">\n        <table class=\"bct-t2\">\n          <thead><tr><th>Kota</th><th>London — musim panas</th><th>London — musim dingin</th><th>New York — musim panas</th><th>New York — musim dingin</th></tr></thead>\n          <tbody>\n            <tr><td>Frankfurt (Jerman)</td><td>09:00 – 18:00</td><td>09:00 – 18:00</td><td>14:00 – 23:00</td><td>14:00 – 23:00</td></tr>\n            <tr><td>Lagos (Nigeria)</td><td>08:00 – 17:00</td><td>09:00 – 18:00</td><td>13:00 – 22:00</td><td>14:00 – 23:00</td></tr>\n            <tr><td>Johannesburg (Afrika Selatan)</td><td>09:00 – 18:00</td><td>10:00 – 19:00</td><td>14:00 – 23:00</td><td>15:00 – 00:00</td></tr>\n            <tr><td>Dubai (UEA)</td><td>11:00 – 20:00</td><td>12:00 – 21:00</td><td>16:00 – 01:00</td><td>17:00 – 02:00</td></tr>\n            <tr><td>Mumbai (India)</td><td>12:30 – 21:30</td><td>13:30 – 22:30</td><td>17:30 – 02:30</td><td>18:30 – 03:30</td></tr>\n            <tr><td>Kuala Lumpur / Singapura</td><td>15:00 – 00:00</td><td>16:00 – 01:00</td><td>20:00 – 05:00</td><td>21:00 – 06:00</td></tr>\n          </tbody>\n        </table>\n      </div>\n      <p>\"Musim panas\" dan \"musim dingin\" berarti waktu musim panas dan musim dingin Eropa/AS. Pada pekan-pekan ketika AS dan Eropa tidak sejalan (pertengahan hingga akhir Maret, dan pekan terakhir Oktober), sesi New York dimulai satu jam lebih awal pada jam Eropa — 13:00 – 22:00 di Jerman. Kota tanpa waktu musim panas mengikuti tanggal AS untuk sesi New York (kolom musim panas dari pertengahan Maret hingga awal November) dan tanggal Inggris untuk London (akhir Maret hingga akhir Oktober).</p>\n\n      <h2 id=\"best-hours\">Jam Berapa yang Terbaik untuk Trading?</h2>\n      <p>Tidak setiap jam sama. Ketika <b>dua sesi tumpang tindih</b>, jauh lebih banyak pelaku pasar aktif, buku order menebal, dan spread biasanya menyempit — sehingga setiap trade lebih murah untuk dieksekusi. Itulah sebabnya bilah aktivitas di bagian atas halaman layak dilirik sebelum Anda masuk.</p>\n      <figure class=\"bct-figure\"><img src=\"/anh/cong-cu/forex-market-hours-london-new-york-overlap-utc-1280.webp\" width=\"1280\" height=\"916\" alt=\"Garis waktu sesi dalam UTC pukul 13:30 pada hari Selasa di bulan Juli: London 07:00 – 16:00 dan New York 12:00 – 21:00 sama-sama buka, dengan batang aktivitas tertinggi di tempat keduanya tumpang tindih\"><figcaption>13:30 UTC pada hari Selasa 14 Juli 2026: London dan New York sama-sama buka, dan strip aktivitas memuncak sepanjang tumpang tindih 12:00 – 16:00 UTC mereka.</figcaption></figure>\n      <ul>\n        <li><b>London – New York</b> (12:00 – 16:00 UTC pada musim panas, 13:00 – 17:00 pada musim dingin) adalah jendela tersibuk dalam sehari dan menyumbang sebagian besar volume harian. Rilis ekonomi AS pada pukul 12:30 atau 13:30 UTC jatuh di dalamnya.</li>\n        <li><b>Tokyo – London</b> (07:00 – 09:00 UTC) adalah serah terima dari Asia ke Eropa: volatilitas meningkat dan rentang Asia sering ditembus di sini.</li>\n        <li><b>Sydney – Tokyo</b> (00:00 – 06:00 UTC) adalah sesi Asia: biasanya lebih tenang, dengan rentang yang lebih sempit — lebih cocok untuk range trading daripada mengikuti tren.</li>\n      </ul>\n      <p>Satu hal yang layak dikatakan terus terang: <b>jam \"terbaik\" adalah jam yang sesuai dengan cara Anda trading</b>, bukan yang paling volatil. Scalper membutuhkan kedalaman dan spread ketat, jadi mereka memilih tumpang tindih; trader range lebih menyukai sesi Asia yang lebih tenang; dan jika Anda menahan posisi berhari-hari, jam entry Anda nyaris tidak berpengaruh.</p>\n      <p>Sebagian besar data AS tingkat atas, termasuk <a href=\"/id/what-is-nonfarm-payrolls-how-to-read-nfp\">Non-Farm Payrolls</a> dan CPI, dirilis pukul 08:30 waktu New York — 12:30 UTC pada musim panas AS dan 13:30 UTC pada musim dingin — tepat di dalam tumpang tindih London – New York. Periksa waktu rilis setiap pekan di <a href=\"/id/tools/economic-calendar\">Kalender Ekonomi</a>, dan jika Anda scalping, baca <a href=\"/id/what-is-scalping-strategies\">apa itu scalping</a> sebelum Anda menetapkan jendela.</p>\n\n      <h2 id=\"dst\">Jam Musim Panas dan Musim Dingin — Mengapa Jadwal Bergeser</h2>\n      <p>Pusat keuangan buka pukul 8 pagi waktu mereka sendiri sepanjang tahun. Yang berubah adalah <b>jarak antara jam mereka dan jam Anda</b>. Inggris dan UE berpindah ke waktu musim panas pada hari Minggu terakhir bulan Maret dan kembali pada hari Minggu terakhir bulan Oktober; AS mulai pada hari Minggu kedua bulan Maret dan berakhir pada hari Minggu pertama bulan November; dan <b>Australia berjalan ke arah sebaliknya</b>, karena musim panasnya adalah musim dingin belahan bumi utara. Jepang, Tiongkok, India, Singapura, dan negara-negara Teluk sama sekali tidak menerapkan waktu musim panas.</p>\n      <p>Dalam praktik, ini berarti sesi London dan New York tiba <b>satu jam lebih lambat dalam UTC</b> dari akhir Oktober hingga pertengahan Maret, dan satu jam lebih awal pada sisa tahun. Sydney melakukan sebaliknya. Tokyo adalah satu-satunya sesi besar yang tidak pernah bergeser. Alat di atas menangani semuanya — tidak ada hitungan di kepala yang perlu Anda lakukan.</p>\n\n      <h2 id=\"thin-hours\">Kapan Pasar Paling Sepi?</h2>\n      <p>Pasar forex berjalan terus-menerus, tetapi ada rentang setiap hari ketika hampir hanya Sydney — yang terkecil dari empat pusat — yang buka: kira-kira <b>21:00 – 00:00 UTC</b> pada musim panas belahan bumi utara dan <b>22:00 – 00:00 UTC</b> pada musim dingin, setelah New York tutup dan sebelum Tokyo masuk.</p>\n      <figure class=\"bct-figure\"><img src=\"/anh/cong-cu/forex-market-hours-thin-hours-sydney-only-1280.webp\" width=\"1280\" height=\"685\" alt=\"Jam sesi forex pukul 22:30 UTC pada hari Selasa di bulan November: hanya kartu Sydney yang menampilkan Pasar sedang buka, dan batang aktivitas untuk saat ini berada di dekat titik terendah hari itu\"><figcaption>22:30 UTC pada hari Selasa 10 November 2026: New York tutup pukul 22:00, Tokyo buka pada tengah malam, dan Sydney adalah satu-satunya sesi yang berdagang.</figcaption></figure>\n      <p>Likuiditas tipis di sana, spread melebar, dan harga bisa melompat oleh satu order besar. Jika Anda membiarkan order tertunda atau stop ketat berada dekat dengan harga, inilah saat paling mungkin order itu tersapu. Banyak profesional sama sekali tidak membuka posisi baru pada jendela itu. Rollover broker harian, ketika swap dikenakan, juga jatuh pada penutupan New York.</p>\n\n      <h2 id=\"pairs\">Pair Mana yang Cocok untuk Sesi Mana?</h2>\n      <p>Sebuah pair biasanya paling aktif ketika pusat keuangan di balik mata uangnya sedang buka. Cara cepat untuk memasangkannya:</p>\n      <div class=\"bct-tw\">\n        <table class=\"bct-t2\">\n          <thead><tr><th>Sesi</th><th>Paling aktif</th><th>Karakter</th></tr></thead>\n          <tbody>\n            <tr><td>Sydney / Tokyo</td><td>AUD/USD, NZD/USD, USD/JPY, AUD/JPY</td><td>Rentang sempit, sering menyamping</td></tr>\n            <tr><td>London</td><td>EUR/USD, GBP/USD, EUR/GBP, XAU/USD</td><td>Volatilitas tinggi, menentukan tren harian</td></tr>\n            <tr><td>New York</td><td>USD/CAD, USD/JPY, EUR/USD, XAU/USD</td><td>Bereaksi terhadap data ekonomi AS</td></tr>\n          </tbody>\n        </table>\n      </div>\n      <p>Emas (XAU/USD) adalah kasus khusus: nyaris tidak bergerak sepanjang sesi Asia, mulai bergerak setelah London masuk, dan paling kuat sepanjang tumpang tindih London – New York.</p>\n\n      <h2 id=\"gold-hours\">Kapan Emas (XAU/USD) Buka dan Tutup?</h2>\n      <p>Emas spot tidak persis mengikuti pekan mata uang. Di sebagian besar broker, XAU/USD mengikuti jadwal futures emas CME: dibuka kembali sekitar <b>pukul 18:00 waktu New York pada hari Minggu</b>, satu jam setelah pair mata uang, jeda kira-kira satu jam setiap hari trading dari <b>pukul 17:00 hingga 18:00 waktu New York</b>, dan tutup untuk akhir pekan pada pukul 17:00 waktu New York hari Jumat. Dalam UTC:</p>\n      <div class=\"bct-tw\">\n        <table class=\"bct-t2\">\n          <thead><tr><th>Emas (XAU/USD)</th><th>Waktu musim panas AS (pertengahan Maret – awal November)</th><th>Waktu musim dingin AS (awal November – pertengahan Maret)</th></tr></thead>\n          <tbody>\n            <tr><td>Pembukaan mingguan</td><td>Minggu 22:00 UTC</td><td>Minggu 23:00 UTC</td></tr>\n            <tr><td>Jeda harian</td><td>21:00 – 22:00 UTC</td><td>22:00 – 23:00 UTC</td></tr>\n            <tr><td>Penutupan mingguan</td><td>Jumat 21:00 UTC</td><td>Jumat 22:00 UTC</td></tr>\n          </tbody>\n        </table>\n      </div>\n      <p>Dalam waktu lokal, emas dibuka kembali pukul 06:00 pada hari Senin di Malaysia dan Singapura selama musim panas AS dan pukul 07:00 selama musim dingin AS, dengan jeda harian pukul 05:00 – 06:00 atau 06:00 – 07:00. Di Jerman emas dibuka kembali pada tengah malam antara Minggu dan Senin sepanjang sebagian besar tahun, dan di India pukul 03:30 atau 04:30 pada hari Senin. Menit yang tepat berbeda antarbroker, jadi pastikan di spesifikasi kontrak platform Anda.</p>\n      <p>Emas paling sepi pada sesi Asia dan paling aktif sejak pembukaan London hingga tumpang tindih London – New York, terutama di sekitar data AS pukul 08:30 waktu New York. Untuk menghitung berapa margin yang dibutuhkan posisi emas sebelum Anda menentukan ukurannya, lihat <a href=\"/id/how-to-calculate-margin-forex-xauusd\">cara menghitung margin pada forex dan XAU/USD</a>.</p>\n\n      <h2 id=\"killzones\">Apa Itu Killzone, dan Kapan Jatuhnya?</h2>\n      <p><b>Killzone</b> adalah istilah dari aliran ICT untuk jendela sempit di awal sesi London dan New York — saat arus order institusional paling berat dan harga sering berbalik arah atau menyapu stop. Jendela ini didefinisikan <b>dalam waktu New York</b>, sehingga dalam UTC ia bergeser mengikuti waktu musim panas AS:</p>\n      <ul>\n        <li><b>London Killzone</b> — 02:00 – 05:00 waktu New York, yaitu <b>06:00 – 09:00 UTC</b> pada musim panas AS dan 07:00 – 10:00 UTC pada musim dingin.</li>\n        <li><b>New York Killzone</b> — 07:00 – 10:00 waktu New York, yaitu <b>11:00 – 14:00 UTC</b> pada musim panas AS dan 12:00 – 15:00 UTC pada musim dingin.</li>\n      </ul>\n      <p>Ini adalah <b>konvensi satu aliran</b>, bukan jam yang diterbitkan bursa mana pun. Nilainya terletak pada kenyataan bahwa jendela ini memaksa Anda trading di dalam jendela yang likuid alih-alih masuk secara acak sepanjang hari — labelnya sendiri tidak membuat sebuah trade menang.</p>\n\n      <h2 id=\"weekend-gaps\">Gap Akhir Pekan: Mengapa Harga Melompat pada Pembukaan Hari Minggu</h2>\n      <p>Pasar tutup ketika New York selesai pada hari Jumat pukul 17:00 waktu New York — 21:00 UTC pada musim panas, 22:00 UTC pada musim dingin — dan dibuka kembali pada jam yang sama pada hari Minggu, pukul 17:00 waktu New York, ketika Senin pagi dimulai di Sydney. Batas waktu yang tepat sedikit berbeda antarbroker. Di sepanjang dua hari itu berita tetap terjadi: pemilu, pernyataan bank sentral, peristiwa geopolitik. Harga tidak bisa bereaksi secara bertahap, sehingga ia <b>melompat dalam satu langkah</b> pada pembukaan kembali — itulah gap.</p>\n      <p>Ini berdampak langsung pada manajemen risiko: <b>stop loss tidak melindungi Anda melewati gap</b>, karena ia tereksekusi pada harga pembukaan kembali, bukan harga yang Anda tetapkan. Jika Anda menahan posisi melewati akhir pekan, kecilkan ukurannya sesuai — atau tutup sebelum pasar beristirahat.</p>\n      <p>Untuk mengecilkan ukuran tanpa menebak-nebak, <a href=\"/id/tools/position-size-calculator\">Kalkulator Ukuran Posisi</a> menghitung ukuran lot untuk jumlah yang bersedia Anda pertaruhkan.</p>\n\n      <h2 id=\"holidays\">Hari Libur Bank Membuat Pasar Menjadi Sepi</h2>\n      <p>Jam sesi di halaman ini menggambarkan pekan yang normal. Ketika sebuah pusat keuangan sedang libur, sesi itu nyaris kosong: volume turun, spread melebar, dan volatilitas hilang meskipun kuotasi terus mengalir. Yang paling berpengaruh: <b>Natal dan Tahun Baru</b> (hampir di mana-mana), <b>Jumat Agung dan Senin Paskah</b> (Inggris dan Eropa), <b>Thanksgiving</b> (AS, Kamis keempat bulan November), <b>Hari Kemerdekaan AS</b>, <b>hari libur bank di Inggris</b> pada bulan Mei dan Agustus, <b>Golden Week</b> (Jepang, awal Mei), dan <b>Tahun Baru Imlek</b> (Tiongkok, Hong Kong, Singapura). Satu hari libur AS atau Inggris saja sudah cukup untuk meratakan tumpang tindih London – New York pada hari itu.</p>\n\n      <h2 id=\"costs\">Bagaimana Jam Trading Memengaruhi Biaya Anda?</h2>\n      <p>Spread melebar ketika pasar sepi — di awal sesi Asia, atau tepat setelah New York tutup. Masuk pada saat itu berarti membayar lebih untuk trade yang sama. Memilih jendela yang likuid menurunkan biaya Anda tanpa mengubah strategi.</p>\n      <p>Ada satu biaya lagi yang terlewat oleh kebanyakan trader: spread dan komisi yang sudah Anda bayarkan kepada broker. Pada jam berapa pun Anda trading, sebagian dari biaya itu <b>kembali kepada Anda sebagai rebate lewat BackComTrader</b> — dan bagi trader aktif, total tahunannya jauh melampaui selisih spread antara satu jendela dan jendela lain.</p>\n      <p>Untuk melihat berapa biaya spread pada satu trade, baca <a href=\"/id/what-is-forex-spread\">apa itu spread forex</a>; untuk membandingkan tarif rebate broker demi broker, gunakan <a href=\"/id/so-sanh-hoan-phi-cac-san\">tabel perbandingan rebate</a>.</p>\n\n      <h2 id=\"faq\">Pertanyaan yang Sering Diajukan</h2>\n      <div class=\"bct-faq\">\n        <details class=\"bct-qa\"><summary>Kapan Pasar Forex Buka dan Tutup?</summary><div>Pekan forex dibuka pukul 17:00 waktu New York pada hari Minggu dan ditutup pukul 17:00 waktu New York pada hari Jumat: 21:00 UTC pada kedua hari itu di musim panas AS (pertengahan Maret hingga awal November) dan 22:00 UTC di musim dingin AS. Sesi Sydney pada Senin pagi dimulai dengan pembukaan mingguan itu, dan broker menetapkan sendiri batas waktu yang tepat.</div></details><details class=\"bct-qa\"><summary>Kapan Waktu Terbaik untuk Trading Forex?</summary><div>Tumpang tindih London dan New York, 12:00 hingga 16:00 UTC pada musim panas belahan bumi utara dan 13:00 hingga 17:00 UTC pada musim dingin, memiliki likuiditas terdalam dan spread tersempit dalam sehari. Itu adalah sore hari di Eropa, pagi hari di benua Amerika, dan malam hari di Asia. Gunakan alat di bagian atas halaman ini untuk melihatnya di zona waktu Anda sendiri.</div></details><details class=\"bct-qa\"><summary>Mengapa Jam Sesi Berubah Dua Kali Setahun?</summary><div>Karena Inggris, UE, AS, dan Australia menerapkan waktu musim panas pada tanggal yang berbeda, sedangkan Jepang, Tiongkok, India, Singapura, dan negara-negara Teluk tidak. Pusat-pusat itu tetap buka pukul 8 pagi waktu mereka; hanya jaraknya ke UTC dan ke jam Anda yang berubah. Alat ini menangani konversinya secara otomatis.</div></details><details class=\"bct-qa\"><summary>Jam Berapa yang Sebaiknya Dihindari?</summary><div>Kira-kira pukul 21:00 hingga 00:00 UTC, setelah New York tutup dan sebelum Tokyo buka, adalah bagian paling sepi dalam sehari: spread melebar, harga mudah melompat, dan stop yang ketat tersapu. Hari libur besar di AS, Inggris, Jepang, dan Tiongkok berdampak sama.</div></details><details class=\"bct-qa\"><summary>Apakah Sesi Asia Layak Ditradingkan?</summary><div>Ya, tetapi cocok untuk gaya yang berbeda. Sesi Asia memiliki rentang sempit dan sering bergerak menyamping, yang lebih sesuai untuk range trading daripada mengikuti tren. Pair JPY, AUD, dan NZD adalah yang paling aktif di sana.</div></details><details class=\"bct-qa\"><summary>Apakah Alat Ini Mengikuti Zona Waktu Saya Sendiri?</summary><div>Ya. Alat ini memakai zona waktu perangkat Anda sebagai bawaan, dan Anda bisa beralih ke zona lain kapan saja. Seluruh perhitungan berjalan di browser Anda, termasuk waktu musim panas, sehingga yang Anda lihat adalah waktu sebenarnya pada saat Anda membuka halaman.</div></details><details class=\"bct-qa\"><summary>Apakah Jam Sesi Berlaku untuk Emas dan Kripto?</summary><div>Untuk emas, ya: XAU/USD nyaris datar sepanjang sesi Asia dan bergerak setelah London buka. Kripto diperdagangkan 24/7 sehingga tidak pernah tutup, tetapi volumenya tetap menebal secara nyata sepanjang sesi London dan New York.</div></details><details class=\"bct-qa\"><summary>Apakah Pasar Forex Buka Hari Ini?</summary><div>Dari Senin hingga Jumat, ya: pasar berdagang sepanjang waktu dari pukul 17:00 waktu New York pada hari Minggu hingga pukul 17:00 waktu New York pada hari Jumat, yaitu 21:00 UTC pada musim panas AS dan 22:00 UTC pada musim dingin AS. Pasar tutup pada hari Sabtu dan sebagian besar hari Minggu. Untuk memeriksa saat ini juga, lihat empat kartu sesi di bagian atas halaman ini: kartu bertanda Pasar sedang buka sedang berdagang, dan hitung mundurnya menunjukkan kapan ia tutup.</div></details><details class=\"bct-qa\"><summary>Kapan Jam Trading Emas (XAU/USD)?</summary><div>Di sebagian besar broker, emas spot diperdagangkan dari sekitar pukul 18:00 waktu New York pada hari Minggu hingga pukul 17:00 waktu New York pada hari Jumat, dengan jeda harian kira-kira satu jam dari pukul 17:00 hingga 18:00 waktu New York, mengikuti futures emas CME. Dalam UTC, pembukaan mingguan adalah Minggu pukul 22:00 pada musim panas AS dan 23:00 pada musim dingin AS. Menit yang tepat berbeda antarbroker, jadi periksa spesifikasi kontrak platform Anda.</div></details>      </div>",
+ "articleNested": true,
+ "app": {
+  "eyebrow": "Aplikasi BackComTrader",
+  "title": "Pantau Rebate Anda Setiap Hari",
+  "text": "Setiap rebate terlihat per broker dan per hari. Kelola dompet dan penarikan dana Anda di satu tempat.",
+  "cta": "Buka Aplikasi BackComTrader",
+  "href": "/app/register"
+ },
+ "more": {
+  "title": "Alat Lainnya",
+  "items": [
+   {
+    "href": "/id/tools/position-size-calculator",
+    "label": "Kalkulator Ukuran Posisi",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h12v18H6z\"></path><path d=\"M9 7h6\"></path><path d=\"M9 11h.01\"></path><path d=\"M12 11h.01\"></path><path d=\"M15 11h.01\"></path><path d=\"M9 14.5h.01\"></path><path d=\"M12 14.5h.01\"></path><path d=\"M15 14.5h.01\"></path><path d=\"M9 18h6\"></path></svg>"
+   },
+   {
+    "href": "/id/tools/economic-calendar",
+    "label": "Kalender Ekonomi",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v15H4z\"></path><path d=\"M8 3v4\"></path><path d=\"M16 3v4\"></path><path d=\"M4 10h16\"></path><path d=\"M8 14h3\"></path><path d=\"M8 17h6\"></path></svg>"
+   },
+   {
+    "href": "/id/tools/candlestick-patterns",
+    "label": "Pola Candlestick",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 3v3\"></path><path d=\"M8 15v6\"></path><path d=\"M16 4v5\"></path><path d=\"M16 17v3\"></path><path d=\"M5 6h6v9H5z\"></path><path d=\"M13 9h6v8h-6z\"></path></svg>"
+   },
+   {
+    "href": "/id/tools/fear-greed-index",
+    "label": "Indeks Fear & Greed",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 17a8 8 0 1 1 16 0\"></path><path d=\"M12 17l4-5\"></path><path d=\"M4 17h2\"></path><path d=\"M18 17h2\"></path></svg>"
+   },
+   {
+    "href": "/id/so-sanh-hoan-phi-cac-san",
+    "label": "Bandingkan Rebate Broker",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"></path><path d=\"M6 17v-6\"></path><path d=\"M11 17V6\"></path><path d=\"M16 17v-9\"></path><path d=\"M20 17v-3\"></path></svg>"
+   },
+   {
+    "href": "/id/tools/account-checker",
+    "label": "Pengecek Akun",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>"
+   }
+  ],
+  "all": {
+   "label": "Lihat Semua Alat",
+   "href": "/id/tools"
+  }
+ },
+ "toc": {
+  "label": "Daftar Isi",
+  "items": [
+   {
+    "href": "#how-to-use",
+    "label": "Cara Menggunakan Jam Pasar Forex"
+   },
+   {
+    "href": "#sessions",
+    "label": "Apa Itu Sesi Trading Forex?"
+   },
+   {
+    "href": "#open-now",
+    "label": "Apakah Pasar Forex Sedang Buka Sekarang?"
+   },
+   {
+    "href": "#utc-hours",
+    "label": "Jam Sesi dalam UTC"
+   },
+   {
+    "href": "#local-time",
+    "label": "Tumpang Tindih London–New York di Kota Anda"
+   },
+   {
+    "href": "#best-hours",
+    "label": "Jam Berapa yang Terbaik untuk Trading?"
+   },
+   {
+    "href": "#dst",
+    "label": "Jam Musim Panas dan Musim Dingin — Mengapa Jadwal Bergeser"
+   },
+   {
+    "href": "#thin-hours",
+    "label": "Kapan Pasar Paling Sepi?"
+   },
+   {
+    "href": "#pairs",
+    "label": "Pair Mana yang Cocok untuk Sesi Mana?"
+   },
+   {
+    "href": "#gold-hours",
+    "label": "Kapan Emas (XAU/USD) Buka dan Tutup?"
+   },
+   {
+    "href": "#killzones",
+    "label": "Apa Itu Killzone, dan Kapan Jatuhnya?"
+   },
+   {
+    "href": "#weekend-gaps",
+    "label": "Gap Akhir Pekan: Mengapa Harga Melompat pada Pembukaan Hari Minggu"
+   },
+   {
+    "href": "#holidays",
+    "label": "Hari Libur Bank Membuat Pasar Menjadi Sepi"
+   },
+   {
+    "href": "#costs",
+    "label": "Bagaimana Jam Trading Memengaruhi Biaya Anda?"
+   },
+   {
+    "href": "#faq",
+    "label": "Pertanyaan yang Sering Diajukan"
+   }
+  ]
+ }
+}

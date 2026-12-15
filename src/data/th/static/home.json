@@ -1,0 +1,2954 @@
+{
+ "hero": {
+  "avatars": [
+   "/brand/avatars/bull-trader.webp",
+   "/brand/avatars/whale-trader.webp",
+   "/brand/avatars/fox-scalper.webp",
+   "/brand/avatars/cat-daytrader.webp"
+  ],
+  "badgeCount": "10K+",
+  "badgeText": "เทรดเดอร์ไว้วางใจ BackComTrader",
+  "h1a": "รีเบต",
+  "h1b": "สำหรับเทรดเดอร์",
+  "h1html": "แพลตฟอร์ม<span class=\"bc-grad-text\">รีเบต</span>ชั้นนำ<span class=\"hm-h1__b\">สำหรับเทรดเดอร์</span>",
+  "sub": "รับค่าคอมมิชชั่น IB คืนสูงสุด 100% จากการเทรด Forex และรับค่าธรรมเนียมการเทรด Crypto คืนสูงสุด 60% ด้วยโค้ดพาร์ตเนอร์ของ BackComTrader — อัตโนมัติ โปร่งใส และตลอดชีพ",
+  "ctas": [
+   {
+    "text": "ดูโบรกเกอร์ที่รองรับ",
+    "href": "#san"
+   },
+   {
+    "text": "ขอคำปรึกษาฟรี",
+    "href": "/th/rebate-signup"
+   }
+  ],
+  "stats": [
+   {
+    "label": "โบรกเกอร์พาร์ตเนอร์รีเบต",
+    "value": "3"
+   },
+   {
+    "label": "บริการในระบบนิเวศ",
+    "value": "12"
+   },
+   {
+    "label": "ภาษาของหน้าเว็บ",
+    "value": "15"
+   }
+  ],
+  "calcTitle": "คุณจะได้เงินคืนเท่าไหร่?",
+  "sticky": "เลือกโบรกเกอร์และรับรีเบต"
+ },
+ "what": {
+  "h2": "Backcom คืออะไร?",
+  "p": [
+   "Backcom (Back Commission) คือโปรแกรมรีเบตสำหรับการเทรด Forex และ Crypto โดยเทรดเดอร์จะได้รับค่าธรรมเนียมการเทรดคืนส่วนหนึ่งผ่านพาร์ตเนอร์ Introducing Broker (IB) ของโบรกเกอร์",
+   "BackComTrader คือบริการรีเบตการเทรดอันดับต้น ๆ ของตลาด และเป็นพาร์ตเนอร์ของเอ็กซ์เชนจ์รายใหญ่ที่น่าเชื่อถือหลายแห่ง สมัคร Backcom กับเราเพื่อรับรีเบตในอัตราสูงสุด โดยไม่จำกัดระยะเวลา"
+  ],
+  "ctas": [
+   {
+    "text": "ดูโบรกเกอร์ที่รองรับ",
+    "href": "#san"
+   },
+   {
+    "text": "ขอคำปรึกษาฟรี",
+    "href": "/th/rebate-signup"
+   }
+  ],
+  "readLabel": "สมัครฟรี · รีเบตตลอดชีพ · โบรกเกอร์พาร์ตเนอร์ 19+ แห่ง",
+  "read": {
+   "text": "",
+   "href": null
+  },
+  "note": "",
+  "cycleSvg": "<svg aria-hidden=\"true\" viewBox=\"0 0 400 400\"><defs><linearGradient id=\"bc-cycle-grad\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop></linearGradient></defs><g><path d=\"M 61.92 223.11 A 140 140 0 0 1 101.01 101.01\" fill=\"none\" stroke-width=\"10\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-halo\"></path><path d=\"M 61.92 223.11 A 140 140 0 0 1 101.01 101.01\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-ring\"></path><path d=\"M 61.92 223.11 A 140 140 0 0 1 101.01 101.01\" fill=\"none\" stroke-width=\"3.5\" stroke-linecap=\"round\" pathLength=\"100\" class=\"bc-cycle-run\" style=\"animation-delay:0.5s\"></path><path d=\"M -7 -6 L 7 0 L -7 6 Z\" transform=\"translate(96.62 105.60) rotate(312.4)\" fill=\"url(#bc-cycle-grad)\"></path></g><g><path d=\"M 298.99 101.01 A 140 140 0 0 1 338.08 223.11\" fill=\"none\" stroke-width=\"10\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-halo\"></path><path d=\"M 298.99 101.01 A 140 140 0 0 1 338.08 223.11\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-ring\"></path><path d=\"M 298.99 101.01 A 140 140 0 0 1 338.08 223.11\" fill=\"none\" stroke-width=\"3.5\" stroke-linecap=\"round\" pathLength=\"100\" class=\"bc-cycle-run\" style=\"animation-delay:1.7s\"></path><path d=\"M -7 -6 L 7 0 L -7 6 Z\" transform=\"translate(338.99 216.82) rotate(456.9)\" fill=\"url(#bc-cycle-grad)\"></path></g><g><path d=\"M 276.76 317.08 A 140 140 0 0 1 123.24 317.08\" fill=\"none\" stroke-width=\"10\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-halo\"></path><path d=\"M 276.76 317.08 A 140 140 0 0 1 123.24 317.08\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-ring\"></path><path d=\"M 276.76 317.08 A 140 140 0 0 1 123.24 317.08\" fill=\"none\" stroke-width=\"3.5\" stroke-linecap=\"round\" pathLength=\"100\" class=\"bc-cycle-run\" style=\"animation-delay:2.9s\"></path><path d=\"M -7 -6 L 7 0 L -7 6 Z\" transform=\"translate(128.63 320.44) rotate(570.65)\" fill=\"url(#bc-cycle-grad)\"></path></g></svg>",
+  "amount": "+$398",
+  "caption": "/month · e.g. 50 lots on Exness",
+  "chips": [
+   {
+    "text": "คุณเทรดและจ่ายค่าธรรมเนียม",
+    "style": "left:16.666147012485254%;top:39.32974953401963%;transform:translate(-12%, -50%)"
+   },
+   {
+    "text": "โบรกเกอร์จ่ายค่าคอมมิชชั่น IB",
+    "style": "left:83.33385298751475%;top:39.32974953401963%;transform:translate(-88%, -50%)"
+   },
+   {
+    "text": "คืนให้คุณสูงสุด 100%",
+    "style": "left:50.000000000000014%;top:85%;transform:translate(-50%, -50%)"
+   }
+  ],
+  "cards": [
+   {
+    "style": "left:49.99999999999999%;top:15%",
+    "title": "โบรกเกอร์",
+    "desc": "การเทรดของคุณสร้างค่าธรรมเนียม (สเปรด/ค่าคอมมิชชั่น)",
+    "svg": "<svg viewBox=\"4 4 25.5 25.5\" aria-hidden=\"true\"><defs><linearGradient id=\"bc-broker3d-face\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop><stop offset=\"45%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#C99400\" style=\"stop-color:var(--gold-700)\"></stop></linearGradient></defs><g transform=\"translate(1.56 1.56)\" fill=\"hsl(40 100% 16%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.43 1.43)\" fill=\"hsl(40 100% 17%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.30 1.30)\" fill=\"hsl(40 100% 18%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.17 1.17)\" fill=\"hsl(40 100% 20%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.04 1.04)\" fill=\"hsl(40 100% 21%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.91 0.91)\" fill=\"hsl(40 100% 22%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.78 0.78)\" fill=\"hsl(40 100% 23%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.65 0.65)\" fill=\"hsl(40 100% 24%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.52 0.52)\" fill=\"hsl(40 100% 25%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.39 0.39)\" fill=\"hsl(40 100% 27%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.26 0.26)\" fill=\"hsl(40 100% 28%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.13 0.13)\" fill=\"hsl(40 100% 29%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g fill=\"url(#bc-broker3d-face)\" stroke=\"rgb(255 255 255 / 0.45)\" stroke-width=\"0.12\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g></svg>",
+    "avatar": null,
+    "wide": true
+   },
+   {
+    "style": "left:80.31088913245536%;top:67.5%",
+    "title": "BackComTrader",
+    "desc": "IB อย่างเป็นทางการ — โบรกเกอร์จ่ายค่าคอมมิชชั่น",
+    "svg": "<svg viewBox=\"2 2 60 60\" aria-hidden=\"true\"><defs><linearGradient id=\"bct-mark-face\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop><stop offset=\"45%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#C99400\" style=\"stop-color:var(--gold-700)\"></stop></linearGradient></defs><g transform=\"translate(1.6 1.8)\" opacity=\".9\"><g fill=\"none\" stroke=\"#5C4508\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"#5C4508\" stroke=\"#5C4508\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></g><g fill=\"none\" stroke=\"url(#bct-mark-face)\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"url(#bct-mark-face)\" stroke=\"url(#bct-mark-face)\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></svg>",
+    "avatar": null,
+    "wide": false
+   },
+   {
+    "style": "left:19.689110867544645%;top:67.5%",
+    "title": "คุณ",
+    "desc": "สมัครด้วยโค้ดของ BackComTrader",
+    "svg": "",
+    "avatar": "/brand/avatars/bull-trader.webp",
+    "wide": false
+   }
+  ]
+ },
+ "exHead": {
+  "allText": "เอ็กซ์เชนจ์ทั้งหมด",
+  "allHref": "/th/broker"
+ },
+ "cmpHead": {
+  "h2": "มีรีเบต vs ไม่มีรีเบต",
+  "sub": "ปริมาณการเทรดเท่ากัน แต่ต้นทุนต่อออเดอร์ต่ำลงเมื่อคุณได้รับรีเบต"
+ },
+ "steps": {
+  "h2": "3 ขั้นตอนรับรีเบต",
+  "items": [
+   {
+    "n": "01",
+    "title": "สมัครบัญชี",
+    "desc": "เปิดบัญชีโบรกเกอร์ด้วยรหัสแนะนำของ BackComTrader หรือเปลี่ยนพาร์ตเนอร์ (IB) ของคุณเพื่อเปิดใช้งานรีเบต",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\"><path d=\"M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM3.5 20a6.5 6.5 0 0 1 11-4.7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"18\" cy=\"17\" r=\"3.6\" fill=\"color-mix(in srgb, var(--color-accent) 22%, transparent)\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><path d=\"M18 15.4v3.2M16.4 17h3.2\" fill=\"none\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>"
+   },
+   {
+    "n": "02",
+    "title": "เชื่อมต่อ UID",
+    "desc": "เชื่อมต่อ UID โบรกเกอร์ของคุณกับแอป BackComTrader — ระบบจะคำนวณและจ่ายรีเบตให้อัตโนมัติตามรอบ ดูคู่มือ",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\"><path d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2\" fill=\"none\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>"
+   },
+   {
+    "n": "03",
+    "title": "เทรดและรับรีเบต",
+    "desc": "เทรดตามปกติแล้วรับรีเบตตลอดชีพ ทุกออเดอร์ได้รับรีเบต แม้เพียง $0.01",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\"><path d=\"M4 7.5A2.5 2.5 0 0 1 6.5 5H17v3M4 7.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 1 4 7.5Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"16\" cy=\"13.5\" r=\"2.4\" fill=\"color-mix(in srgb, var(--color-accent) 22%, transparent)\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle></svg>"
+   }
+  ],
+  "foot": [
+   "สมัครครั้งเดียว รับรีเบตตลอดชีพ",
+   "ตั้งค่าเสร็จในไม่กี่นาที"
+  ]
+ },
+ "app": {
+  "h2": "ประสบการณ์รีเบตที่โปร่งใส",
+  "sub": "ทุกรีเบตแสดงอยู่ในแอป BackComTrader — ตรวจสอบแยกตามเอ็กซ์เชนจ์และรายวันได้ทุกเมื่อ",
+  "eyebrow": "แพลตฟอร์ม: Web · Android · iOS",
+  "title": "แอป BackComTrader",
+  "desc": "ติดตามรีเบตแบบเรียลไทม์ ดูค่าธรรมเนียมและวอลุ่มรายวัน และจัดการกระเป๋าเงินกับการถอนเงินได้ในที่เดียว",
+  "platforms": [
+   {
+    "name": "Web",
+    "status": "ใช้งานได้แล้ว",
+    "on": true,
+    "img": null,
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"></path></svg>"
+   },
+   {
+    "name": "Android",
+    "status": "เร็ว ๆ นี้",
+    "on": false,
+    "img": "/brand/google-play-logo.png",
+    "svg": ""
+   },
+   {
+    "name": "iOS",
+    "status": "เร็ว ๆ นี้",
+    "on": false,
+    "img": "/brand/apple-logo.png",
+    "svg": ""
+   }
+  ],
+  "platformsLabel": "แพลตฟอร์ม",
+  "cta": {
+   "text": "เปิดแอป BackComTrader",
+   "href": "/app"
+  },
+  "img": "/brand/app-mockup-v2.webp",
+  "alt": "แอป BackComTrader บนโทรศัพท์: ยอดคงเหลือ รีเบตเข้ากระเป๋าเงิน และการถอนเงิน",
+  "chips": [
+   {
+    "text": "คืนค่าคอมมิชชั่น IB สูงสุด 100%",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><g><circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><path d=\"M9 15l6-6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"9.2\" cy=\"9.2\" r=\"1.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><circle cx=\"14.8\" cy=\"14.8\" r=\"1.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle></g></svg>"
+   },
+   {
+    "text": "อัตรารีเบตสูงสุด",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><path d=\"M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Zm0 2H4v1a3 3 0 0 0 3 3m10-4h3v1a3 3 0 0 1-3 3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>"
+   },
+   {
+    "text": "ทุกออเดอร์ได้รีเบต",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><g><path d=\"M4 6h9M4 12h9M4 18h9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"m16 6 1.5 1.5L20.5 4.5M16 12l1.5 1.5 3-3M16 18l1.5 1.5 3-3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></g></svg>"
+   },
+   {
+    "text": "ติดตามได้อย่างโปร่งใส",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><g><path d=\"M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle></g></svg>"
+   }
+  ]
+ },
+ "why": {
+  "h2": "ทำไมต้อง BackComTrader",
+  "sub": "ทุกอย่างที่คุณต้องการเพื่อรับรีเบตให้ได้มากที่สุด — โปร่งใส ยืดหยุ่น และตลอดชีพ",
+  "stats": [
+   {
+    "value": "19+",
+    "sr": "19+",
+    "svg": "",
+    "title": "รองรับ 19+ เอ็กซ์เชนจ์",
+    "desc": "พาร์ตเนอร์อย่างเป็นทางการของโบรกเกอร์ Crypto และ Forex ชั้นนำกว่า 19 แห่ง — รับรีเบตจากทุกเอ็กซ์เชนจ์ที่คุณใช้"
+   },
+   {
+    "value": "",
+    "sr": "∞",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"24 4 88 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"10\" stroke-linecap=\"round\"><path d=\"M30 28c0-11 8-18 17-18 16 0 23 36 41 36 9 0 17-7 17-18s-8-18-17-18c-18 0-25 36-41 36-9 0-17-7-17-18Z\"></path></svg>",
+    "title": "รีเบตตลอดชีพ",
+    "desc": "รับรีเบตตลอดชีพ ไม่ต้องมีวอลุ่มขั้นต่ำ — แค่เทรดก็ได้รับเงินคืน"
+   },
+   {
+    "value": "24/7",
+    "sr": "",
+    "svg": "",
+    "title": "ซัพพอร์ต 24/7",
+    "desc": "ทีมซัพพอร์ตพร้อมช่วยเหลือทุกเวลา ตอบเร็วและเป็นกันเอง"
+   },
+   {
+    "value": "",
+    "sr": "",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle></svg>",
+    "title": "ข้อมูลโปร่งใส",
+    "desc": "ตัวเลขรีเบตทุกรายการเปิดเผยต่อสาธารณะ — ตรวจสอบอัตราและประวัติได้ทุกเมื่อ"
+   }
+  ]
+ },
+ "eco": {
+  "h2a": "ทุกสิ่งที่เทรดเดอร์ต้องการ",
+  "h2b": "ในระบบนิเวศเดียว",
+  "p": "รีเบต เครื่องมือ บอทเทรด คัดลอกการเทรด คอมมูนิตี้ และการเรียนรู้ — เชื่อมต่อกันทั้งหมดภายในบัญชี BackComTrader เดียว",
+  "cta": {
+   "text": "เริ่มต้นกับ BackComTrader",
+   "href": "#san"
+  },
+  "live": "รองรับโบรกเกอร์และเอ็กซ์เชนจ์ 19 แห่ง",
+  "stars": [
+   "left:70%;top:8%",
+   "left:78%;top:13%",
+   "left:16%;top:21%",
+   "left:5%;top:46%",
+   "left:96%;top:49%",
+   "left:11%;top:74%",
+   "left:93%;top:78%",
+   "left:36%;top:92%"
+  ],
+  "hubSvg": "<svg viewBox=\"2 2 60 60\" aria-hidden=\"true\"><defs><linearGradient id=\"bct-mark-face-eco\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop><stop offset=\"45%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#C99400\" style=\"stop-color:var(--gold-700)\"></stop></linearGradient></defs><g transform=\"translate(1.6 1.8)\" opacity=\".9\"><g fill=\"none\" stroke=\"#5C4508\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"#5C4508\" stroke=\"#5C4508\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></g><g fill=\"none\" stroke=\"url(#bct-mark-face-eco)\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"url(#bct-mark-face-eco)\" stroke=\"url(#bct-mark-face-eco)\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></svg>",
+  "spokes": [
+   "--a:-90deg;--d:0s",
+   "--a:-30deg;--d:0.55s",
+   "--a:30deg;--d:1.1s",
+   "--a:90deg;--d:1.6500000000000001s",
+   "--a:150deg;--d:2.2s",
+   "--a:210deg;--d:2.75s"
+  ],
+  "nodes": [
+   {
+    "style": "--x:0.0000;--y:-1.0000;--i:0",
+    "img": "/brand/eco-rebates.webp",
+    "name": "รีเบต"
+   },
+   {
+    "style": "--x:0.8660;--y:-0.5000;--i:1",
+    "img": "/brand/eco-tools.webp",
+    "name": "เครื่องมือ"
+   },
+   {
+    "style": "--x:0.8660;--y:0.5000;--i:2",
+    "img": "/brand/eco-ea.webp",
+    "name": "บอท EA"
+   },
+   {
+    "style": "--x:0.0000;--y:1.0000;--i:3",
+    "img": "/brand/eco-copy.webp",
+    "name": "คัดลอกเทรด"
+   },
+   {
+    "style": "--x:-0.8660;--y:0.5000;--i:4",
+    "img": "/brand/eco-club.webp",
+    "name": "ไพรเวทคลับ"
+   },
+   {
+    "style": "--x:-0.8660;--y:-0.5000;--i:5",
+    "img": "/brand/eco-academy.webp",
+    "name": "อะคาเดมี"
+   }
+  ]
+ },
+ "tw": {
+  "h2": "เสียงจากเทรดเดอร์",
+  "sub": "เทรดเดอร์นับพันแบ่งปันประสบการณ์บน Facebook, Instagram, X, TikTok…",
+  "joinAvatars": [
+   "/brand/avatars/nft-01.webp",
+   "/brand/avatars/nft-02.webp",
+   "/brand/avatars/nft-03.webp",
+   "/brand/avatars/nft-04.webp"
+  ],
+  "joinCount": "10K+",
+  "joinLabel": "เทรดเดอร์ที่เข้าร่วม",
+  "cols": [
+   [
+    {
+     "quote": "ผมเทรดล็อตเล็ก ๆ แต่ก็ยังได้รีเบตสม่ำเสมอ รู้สึกเหมือนได้ส่วนลดค่าธรรมเนียมถาวรเลย 😄",
+     "name": "Emma",
+     "role": "เทรดเดอร์ Forex",
+     "avatar": "/brand/avatars/nft-07.webp"
+    },
+    {
+     "quote": "นึกว่าการตั้งค่าจะยุ่งยาก แต่ใช้เวลาแค่ 5 นาที เชื่อมต่อ UID แล้วก็ลืมไปเลย — สิ้นเดือนเงินเข้ากระเป๋าเองเลย :v สะดวกมาก",
+     "name": "Omar",
+     "role": "เทรดเดอร์ MEXC",
+     "avatar": "/brand/avatars/nft-10.webp"
+    },
+    {
+     "quote": "ถอนครั้งแรกใจเต้นแรงเหมือนกัน แต่เงินเข้าภายใน 2 นาที =)) ตอนนี้ไว้ใจเต็มที่ เชื่อถือได้จริง ๆ ไม่มีอะไรให้ติเลย",
+     "name": "Kenji",
+     "role": "เทรดเดอร์ OKX",
+     "avatar": "/brand/avatars/nft-13.webp"
+    },
+    {
+     "quote": "ทุกครั้งที่รีเบตเข้าเหมือนเจอเงินฟรี 😂 เพิ่งมารู้ตัวว่าที่ผ่านมาเสียค่าธรรมเนียมไปเยอะขนาดไหน",
+     "name": "Olivia",
+     "role": "เทรดเดอร์ XM",
+     "avatar": "/brand/avatars/nft-16.webp"
+    }
+   ],
+   [
+    {
+     "quote": "ที่ชอบที่สุดคือแอปที่ติดตามรีเบตทั้งหมดได้ โปร่งใสและชัดเจนมาก UX/UI เนี้ยบสุด ๆ ใช้แล้วสบายใจ",
+     "name": "Mateo",
+     "role": "เทรดเดอร์ OKX",
+     "avatar": "/brand/avatars/nft-02.webp"
+    },
+    {
+     "quote": "บอกตรง ๆ ว่าไม่ได้คาดหวังมาก แต่รีเบตสะสมเร็วเลย ถอนเข้ากระเป๋า OKX ได้ตรง ๆ ไม่มีปัญหาเลย ไว้ใจได้",
+     "name": "Mike R.",
+     "role": "เทรดเดอร์ Crypto",
+     "avatar": "/brand/avatars/nft-08.webp"
+    },
+    {
+     "quote": "เพิ่งเริ่มเทรดและกลัวอะไรที่ซับซ้อน แต่แอปใช้ง่ายกว่าที่คิดมาก ทักซัพพอร์ตไปก็ตอบกลับทันที ประทับใจมาก 🥰",
+     "name": "Aisha",
+     "role": "มือใหม่",
+     "avatar": "/brand/avatars/nft-11.webp"
+    },
+    {
+     "quote": "บอกเพื่อนในกลุ่มไปหมดแล้ว 😆 ถ้าเทรดบ่อยแต่ไม่ใช้ตัวนี้ ก็เหมือนเผาเงินทิ้ง ทำไมถึงไม่สมัครล่ะ ก็แค่คลิกเดียว",
+     "name": "Daniel",
+     "role": "เทรดเดอร์ Bybit",
+     "avatar": "/brand/avatars/nft-14.webp"
+    }
+   ],
+   [
+    {
+     "quote": "อัตราแคชแบ็กสูงสุดที่เคยเจอสำหรับ Bybit และ OKX – สูงสุด 60% อัตโนมัติรายวัน แดชบอร์ดโปร่งใส ถอนเงินเร็ว!",
+     "name": "Thomas",
+     "role": "ผู้ใช้ทั่วโลก",
+     "avatar": "/brand/avatars/nft-03.webp"
+    },
+    {
+     "quote": "ตอนแรกคิดว่าเป็นของหลอกลวง =)) แต่เงินเข้าจริงทุกเดือน ถอนเงินเข้าภายในไม่กี่นาที ชอบมาก!",
+     "name": "Liam",
+     "role": "เทรดเดอร์ Bybit",
+     "avatar": "/brand/avatars/nft-06.webp"
+    },
+    {
+     "quote": "ผมเล่นสกัลป์ ค่าธรรมเนียมเลยโหดมาก ได้คืน 50% ก็เท่ากับต้นทุนลดไปครึ่งหนึ่ง เหลือพอไปเลี้ยงเพื่อนทุกเดือนเลย 🍻",
+     "name": "Noah",
+     "role": "เทรดเดอร์ Binance",
+     "avatar": "/brand/avatars/nft-09.webp"
+    },
+    {
+     "quote": "ใช้มา 6 เดือนแล้ว ไม่เคยล่าช้าสักครั้ง แดชบอร์ดสะอาดตา เห็นชัดว่าได้เท่าไหร่ 👍",
+     "name": "David L.",
+     "role": "ผู้ใช้ทั่วโลก",
+     "avatar": "/brand/avatars/nft-12.webp"
+    },
+    {
+     "quote": "มาจากอินโดนีเซีย 🇮🇩 แคชแบ็กที่ดีที่สุดเท่าที่เคยลองมา จ่ายตรงเวลาตลอด บอกเพื่อนเทรดเดอร์ทุกคนแล้ว!",
+     "name": "Sari",
+     "role": "ผู้ใช้ทั่วโลก",
+     "avatar": "/brand/avatars/nft-15.webp"
+    }
+   ]
+  ],
+  "note": "ชื่อและรูปประจำตัวถูกเปลี่ยนเพื่อปกป้องความเป็นส่วนตัวของผู้รีวิว",
+  "reviewsLabel": "",
+  "reviews": []
+ },
+ "blog": {
+  "h2": "คู่มือและมุมมอง",
+  "sub": "เคล็ดลับการเทรด คู่มือรีเบต และข่าวตลาดล่าสุด",
+  "links": [
+   {
+    "text": "เริ่มรับรีเบต",
+    "href": "/th/blog/guides"
+   },
+   {
+    "text": "บทความทั้งหมด",
+    "href": "/th/blog"
+   }
+  ],
+  "posts": [
+   {
+    "href": "/th/crypto-deposit-memo-tag-explained",
+    "img": "https://backcom.io/media/2026/11/crypto-deposit-memo-tag-explained-thumbnail.webp",
+    "cat": "พื้นฐานการเทรด",
+    "date": "01/12/2026",
+    "title": "Memo / Tag ในการฝากคริปโต: คืออะไร และจะเกิดอะไรขึ้นหากไม่ใส่",
+    "desc": "Memo หรือ Tag ใช้บอกเอ็กซ์เชนจ์ว่ายอดฝากเป็นของบัญชีใด คู่มือนี้แสดงว่าเครือข่ายใดต้องใช้ จะเกิดอะไรขึ้นหากไม่ใส่ และการกู้คืนทำได้อย่างไร"
+   },
+   {
+    "href": "/th/oco-order-crypto-explained",
+    "img": "https://backcom.io/media/2026/11/oco-order-crypto-thumbnail.webp",
+    "cat": "พื้นฐานการเทรด",
+    "date": "30/11/2026",
+    "title": "คู่มือออเดอร์ OCO ในคริปโต: One-Cancels-The-Other ใช้กับ Take Profit และ Stop Loss อย่างไร",
+    "desc": "OCO เชื่อมออเดอร์ลิมิต Take Profit กับออเดอร์ Stop-Limit เข้าด้วยกัน เมื่อออเดอร์หนึ่งทำงาน อีกออเดอร์จะถูกยกเลิก คู่มือนี้อธิบายกฎด้านราคา ตัวอย่างฝั่งขายและฝั่งซื้อ ความแตกต่างจาก TP/SL ของฟิวเจอร์ส และกรณีที่ไม่ควรใช้"
+   },
+   {
+    "href": "/th/average-entry-price-crypto-futures-formula",
+    "img": "https://backcom.io/media/2026/11/average-entry-price-crypto-futures-thumbnail.webp",
+    "cat": "พื้นฐานการเทรด",
+    "date": "30/11/2026",
+    "title": "ราคาเข้าเฉลี่ยของฟิวเจอร์สคริปโต: วิธีคำนวณเมื่อมีหลายออเดอร์",
+    "desc": "เมื่อคุณเพิ่มสถานะฟิวเจอร์ส เอ็กซ์เชนจ์จะรวมทุกออเดอร์ที่เปิดเข้าด้วยกันเป็นราคาเฉลี่ยเดียว คู่มือนี้แสดงสูตรแบบ Linear และ Inverse ตัวอย่าง DCA และข้อผิดพลาดที่ทำให้ตัวเลขของคุณไม่ตรงกับหน้าจอ"
+   },
+   {
+    "href": "/th/okx-funding-rate-schedule-formula",
+    "img": "https://backcom.io/media/2026/11/okx-funding-rate-thumbnail.webp",
+    "cat": "พื้นฐานการเทรด",
+    "date": "30/11/2026",
+    "title": "Funding Rate ของ OKX: เวลาชำระ สูตรคำนวณ และตัวอย่างประกอบ",
+    "desc": "โดยค่าเริ่มต้น OKX ชำระ Funding ของ Perpetual ทุก 8 ชั่วโมง แต่บางสัญญาใช้รอบ 1, 2 หรือ 4 ชั่วโมง คู่มือนี้อธิบายตารางเวลา สูตรคำนวณ การเปลี่ยนความถี่อัตโนมัติ และสิ่งที่รีเบตไม่ครอบคลุม"
+   },
+   {
+    "href": "/th/sent-crypto-to-wrong-network-recovery",
+    "img": "https://backcom.io/media/2026/11/sent-crypto-to-wrong-network-recovery-thumbnail.webp",
+    "cat": "คู่มือ",
+    "date": "30/11/2026",
+    "title": "โอนคริปโตผิดเครือข่าย? กู้คืนอะไรได้บ้างและป้องกันอย่างไร",
+    "desc": "การโอนผิดเครือข่ายไม่ได้สูญหายเสมอไป แต่การกู้คืนไม่มีการรับประกันและมักมีค่าธรรมเนียม คู่มือนี้แยกแยะแต่ละกรณี แสดงค่าธรรมเนียมที่เปิดเผย และมีเช็กลิสต์ก่อนกดส่ง"
+   },
+   {
+    "href": "/th/sideways-market-forex-spot-range-trade",
+    "img": "https://backcom.io/media/2026/11/what-is-a-sideways-market-thumbnail.webp",
+    "cat": "พื้นฐานการเทรด",
+    "date": "29/11/2026",
+    "title": "คู่มือตลาดไซด์เวย์ Forex: วิธีสังเกตกรอบราคาและ 3 วิธีเทรด",
+    "desc": "ตลาดไซด์เวย์คือช่วงที่ราคาเคลื่อนไหวระหว่างแนวต้านและแนวรับโดยไม่ทำจุดสูงสุดหรือต่ำสุดใหม่ คู่มือนี้แสดงวิธีสังเกต และเปรียบเทียบ 3 วิธีเทรดจากกรอบราคา EUR/USD 39 แท่งเทียน"
+   },
+   {
+    "href": "/th/bingx-vs-bitget-fees-comparison",
+    "img": "https://backcom.io/media/2026/11/bingx-vs-bitget-fees-thumbnail.webp",
+    "cat": "มุมมอง",
+    "date": "29/11/2026",
+    "title": "ค่าธรรมเนียม BingX vs Bitget: เปรียบเทียบอัตรา Maker, Taker และฟิวเจอร์ส Perpetual",
+    "desc": "BingX และ Bitget เริ่มต้นที่ 0.1% ในตลาดสปอตเหมือนกัน แต่อัตราฟิวเจอร์ส ระดับ VIP และส่วนลดต่างกัน คู่มือนี้เทียบตารางค่าธรรมเนียมที่เปิดเผยของทั้งสองแห่ง และคำนวณค่าธรรมเนียมสำหรับยอดเทรด 1,000,000 USDT ต่อเดือน"
+   },
+   {
+    "href": "/th/gate-vs-mexc-fees-comparison",
+    "img": "https://backcom.io/media/2026/11/gate-vs-mexc-fees-thumbnail.webp",
+    "cat": "มุมมอง",
+    "date": "28/11/2026",
+    "title": "ค่าธรรมเนียม Gate vs MEXC: เปรียบเทียบสปอต ฟิวเจอร์ส และโปรแกรมส่วนลด",
+    "desc": "MEXC ระบุ Maker ค่าธรรมเนียม 0 และส่วนลด MX 20% ขณะที่ Gate เปิดเผยอัตราสปอตพื้นฐาน 0.1% พร้อมส่วนลด GT และระดับ VIP คู่มือนี้เทียบตารางค่าธรรมเนียมของทั้งสองแห่ง และคำนวณสำหรับยอดเทรด 1,000,000 USDT ต่อเดือน"
+   },
+   {
+    "href": "/th/how-to-calculate-roe-futures-crypto",
+    "img": "https://backcom.io/media/2026/11/how-to-calculate-roe-futures-thumbnail.webp",
+    "cat": "พื้นฐานการเทรด",
+    "date": "28/11/2026",
+    "title": "วิธีคำนวณ ROE ที่เทรดเดอร์ฟิวเจอร์สเห็น: สูตรและตัวอย่างตามเลเวอเรจ",
+    "desc": "ROE แสดงกำไรจากฟิวเจอร์สเป็นเปอร์เซ็นต์ของมาร์จิ้นที่วาง ไม่ใช่ของขนาดสถานะ คู่มือนี้ให้สูตร ตัวอย่าง BTC ที่เลเวอเรจหลายระดับ และผลของค่าธรรมเนียมกับการ Liquidation ที่ทำให้ตัวเลขเปลี่ยนไป"
+   }
+  ]
+ },
+ "faq": {
+  "h2": "คำถามที่พบบ่อย",
+  "sub": "หาคำตอบที่คุณต้องการได้ที่นี่",
+  "contacts": [
+   {
+    "href": "https://t.me/SP_BackComTrader",
+    "title": "Telegram",
+    "desc": "ซัพพอร์ต 24/7 — ตอบกลับภายในไม่กี่นาที",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 4 3 11l6 2 2 6 3-4 5 4 2-15ZM9 13l9-7\"></path></svg>"
+   },
+   {
+    "href": "https://wa.me/qr/7RCHRXO2AWDYB1",
+    "title": "WhatsApp",
+    "desc": "ส่งข้อความถึงทีม BackComTrader โดยตรง",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v11H8l-4 4V5Z\"></path></svg>"
+   },
+   {
+    "href": "mailto:support%40backcom.io",
+    "title": "backcomtrader.vn@gmail.com",
+    "desc": "ส่งอีเมลถึงทีมซัพพอร์ตของเรา",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 6h18v12H3zm0 0 9 7 9-7\"></path></svg>"
+   }
+  ],
+  "items": [
+   {
+    "q": "BackComTrader น่าเชื่อถือหรือไม่?",
+    "a": "<p>BackComTrader เป็นหนึ่งในบริการรีเบต Forex และ Crypto ชั้นนำของตลาด ได้รับความไว้วางใจจากเทรดเดอร์หลายหมื่นคน ด้วยอัตรารีเบตสูงสุดเท่าที่เป็นไปได้ — อัตโนมัติ โปร่งใส และเชื่อถือได้ ลองดูรีวิวจากลูกค้าจริงเพื่อประเมินคุณภาพด้วยตัวคุณเอง</p>"
+   },
+   {
+    "q": "BackComTrader ให้อัตรารีเบตเท่าไหร่?",
+    "a": "<p>Forex รับสูงสุด 100% ของค่าคอมมิชชั่น IB ที่โบรกเกอร์จ่ายต่อล็อต ส่วน Crypto รับสูงสุด 60% ของค่าธรรมเนียมการเทรด — ขึ้นอยู่กับโบรกเกอร์และประเภทบัญชี อัตราที่แน่นอนของแต่ละโบรกเกอร์อยู่ในรายชื่อโบรกเกอร์และเครื่องคำนวณรีเบตในหน้านี้</p>"
+   },
+   {
+    "q": "ทำไมต้องรับรีเบตกับ BackComTrader?",
+    "a": "<p>คุณประหยัดค่าธรรมเนียมการเทรดได้อัตโนมัติสูงสุด 60% ตัวอย่างเช่น ค่าธรรมเนียม 100 USDT — หากไม่มี Backcom คุณเสียทั้งหมด แต่หากมี Backcom คุณได้คืน 50–60 ต้นทุนจริงของคุณจึงเหลือเพียง 40–50 รีเบตจะเข้าอัตโนมัติและถอนได้ทุกเมื่อ รองรับ Binance, Bybit, OKX, BingX… โปร่งใส ถาวร ไม่มีค่าธรรมเนียมแอบแฝง</p>"
+   },
+   {
+    "q": "รีเบต (Backcom) คืออะไร?",
+    "a": "<p>รีเบต (backcom, rebates) คือเงินที่คืนให้คุณตามปริมาณการเทรด ทุกออเดอร์บนโบรกเกอร์ Crypto/Forex มีค่าธรรมเนียม โบรกเกอร์จะจ่ายส่วนหนึ่งเป็นค่าคอมมิชชั่นให้ Introducing Broker (IB) และ BackComTrader จะคืนส่วนใหญ่ให้คุณ — อัตโนมัติ โปร่งใส และตลอดชีพ</p>"
+   },
+   {
+    "q": "การรับรีเบตส่งผลต่อสเปรดหรือเงื่อนไขการเทรดหรือไม่?",
+    "a": "<p>ไม่ส่งผล รีเบตคือค่าคอมมิชชั่น IB ที่คืนให้คุณ สเปรด เลเวอเรจ ความเร็วในการจับคู่ออเดอร์ และเงื่อนไขการเทรดทั้งหมดบนโบรกเกอร์ยังคงเหมือนเดิมทุกประการ คุณมีแต่ได้ ไม่มีอะไรต้องเสีย</p>"
+   },
+   {
+    "q": "รีเบตจ่ายที่ไหนและเมื่อไหร่?",
+    "a": "<p>รีเบตจะถูกเพิ่มเข้ากระเป๋าเงิน BackComTrader ของคุณอัตโนมัติตามรอบ (โบรกเกอร์หลายแห่งจ่ายรายวัน) คุณติดตามได้อย่างโปร่งใสและถอนเงินได้ทุกเมื่อ</p>"
+   },
+   {
+    "q": "ฉันจะติดตามรีเบตได้อย่างไร?",
+    "a": "<p>แอป BackComTrader และแดชบอร์ดรายงานรีเบตของคุณอย่างโปร่งใสแยกตามโบรกเกอร์และตามออเดอร์ — คุณรู้เสมอว่าได้รับเท่าไหร่และเมื่อไหร่</p>"
+   },
+   {
+    "q": "ฉันจะรับรีเบตได้อย่างไร?",
+    "a": "<p>มี 2 วิธีหลัก: (1) ยังไม่มีบัญชีโบรกเกอร์ — เปิดบัญชีใหม่ผ่านลิงก์แนะนำของ BackComTrader หรือกรอกรหัสแนะนำตอนสมัคร (2) มีบัญชีอยู่แล้ว — เปลี่ยน REF/พาร์ตเนอร์ (IB) ของคุณเป็น BackComTrader (ขั้นตอนต่างกันตามโบรกเกอร์ บางแห่งต้องติดต่อซัพพอร์ต) ดูคู่มือแยกตามโบรกเกอร์โดยละเอียดได้ใน \"รายชื่อเอ็กซ์เชนจ์\" บนหน้าแรก</p>"
+   },
+   {
+    "q": "ฉันจะได้รับรีเบตนานแค่ไหน?",
+    "a": "<p>สมัครและเปิดใช้งานครั้งเดียว คุณจะได้รับรีเบตตลอดไป (ตลอดชีพ) จากทุกออเดอร์ในบัญชีที่เชื่อมต่อ ตราบใดที่บัญชียังใช้งานอยู่ รีเบตจะหยุดก็ต่อเมื่อโบรกเกอร์ยกเลิกโปรแกรม IB (พบได้น้อยมาก) สมัครครั้งเดียว รับตลอดไป</p>"
+   },
+   {
+    "q": "มีค่าใช้จ่ายเพิ่มเติมในการสมัครหรือไม่?",
+    "a": "<p>ฟรีทั้งหมด — ไม่มีค่าธรรมเนียมแอบแฝง และไม่มีเงื่อนไขใดที่กระทบต่อบัญชี การเทรด หรือเงินของคุณ</p>"
+   },
+   {
+    "q": "BackComTrader รองรับโบรกเกอร์ใดบ้าง?",
+    "a": "<p>Crypto: Binance, OKX, Bybit, BingX, Bitget, MEXC, Gate.io, Kucoin และอื่น ๆ อีกมากมาย Forex: Exness, XM, Vantage, HFM และโบรกเกอร์รายใหญ่อื่น ๆ — รวมโบรกเกอร์และเอ็กซ์เชนจ์ 19 แห่ง</p>"
+   },
+   {
+    "q": "ถ้ามีบัญชีโบรกเกอร์อยู่แล้ว จะรับรีเบตได้ไหม?",
+    "a": "<p>ได้ เพียงเปลี่ยนพาร์ตเนอร์ IB ของคุณเป็น BackComTrader (สำหรับ Forex) หรือเชื่อมต่อ UID ของคุณ (สำหรับ Crypto) หรือเปิดบัญชีใหม่ภายใต้ BackComTrader เรามีคู่มือโดยละเอียดสำหรับแต่ละโบรกเกอร์</p>"
+   },
+   {
+    "q": "ต้องใช้เงินทุนมากหรือมีวอลุ่มขั้นต่ำเพื่อรับรีเบตหรือไม่?",
+    "a": "<p>ไม่ BackComTrader ไม่มีวอลุ่มการเทรดขั้นต่ำ — คุณได้รับรีเบตตั้งแต่ออเดอร์แรก ไม่ว่าจะเทรดน้อยหรือมาก</p>"
+   },
+   {
+    "q": "รีเบต Crypto และรีเบต Forex ต่างกันอย่างไร?",
+    "a": "<p>สำหรับ Crypto BackComTrader คืนค่าธรรมเนียมการเทรดสูงสุด 60% ส่วน Forex คืนค่าคอมมิชชั่น IB สูงสุด 100% (ขึ้นอยู่กับโบรกเกอร์และประเภทบัญชี) ทั้งสองแบบเป็นอัตโนมัติ โปร่งใส และตลอดชีพ</p>"
+   }
+  ],
+  "more": "แสดงอีก 8 คำถาม"
+ },
+ "partner": {
+  "h2a": "ร่วมเป็นพาร์ตเนอร์กับ",
+  "h2b": "BackComTrader",
+  "p": "ร่วมเป็นพาร์ตเนอร์กับเราเพื่อสร้างคุณค่าที่แท้จริงให้ชุมชนเทรดเดอร์ — และเติบโตไปด้วยกัน",
+  "ctas": [
+   {
+    "text": "ติดต่อเราเลย",
+    "href": "/th/contact-us"
+   },
+   {
+    "text": "โปรแกรมพาร์ตเนอร์",
+    "href": "/th/partner"
+   }
+  ],
+  "note": "สำหรับ IB, KOL, คอมมูนิตี้เทรดเดอร์ และโบรกเกอร์",
+  "achvLabel": "ความสำเร็จของพาร์ตเนอร์",
+  "achv": [
+   {
+    "img": "/brand/users-3d.webp",
+    "b": "เทรดเดอร์ 10K+",
+    "s": "ไว้วางใจ BackComTrader",
+    "year": ""
+   },
+   {
+    "img": "/brand/handshake-3d.webp",
+    "b": "พาร์ตเนอร์อย่างเป็นทางการ",
+    "s": "ของโบรกเกอร์ Forex ชั้นนำ",
+    "year": ""
+   },
+   {
+    "img": "/brand/trophy-3d.webp",
+    "b": "พาร์ตเนอร์ Exness ระดับสูงสุด",
+    "s": "ตั้งแต่ปี 2024",
+    "year": "2024"
+   }
+  ],
+  "foot": [
+   "ความสำเร็จของพาร์ตเนอร์",
+   "โบรกเกอร์พาร์ตเนอร์ 10+ แห่ง"
+  ],
+  "logos": [
+   {
+    "src": "/brokers/wide/exness.svg",
+    "h": 12
+   },
+   {
+    "src": "/brokers/wide/xm.svg",
+    "h": 12
+   },
+   {
+    "src": "/brokers/wide/vantage.png",
+    "h": 15
+   },
+   {
+    "src": "/brokers/wide/hfm.png",
+    "h": 19
+   },
+   {
+    "src": "/brokers/wide/ecmarkets.png",
+    "h": 18
+   },
+   {
+    "src": "/brokers/wide/icmarkets.png",
+    "h": 12
+   },
+   {
+    "src": "/brokers/wide/vtmarkets.png",
+    "h": 14
+   },
+   {
+    "src": "/brokers/wide/ultima.png",
+    "h": 15
+   },
+   {
+    "src": "/brokers/wide/tickmill.png",
+    "h": 11
+   },
+   {
+    "src": "/brokers/wide/tmgm.png",
+    "h": 11
+   }
+  ],
+  "quick": [
+   {
+    "text": "ดูโปรโมชั่นทั้งหมด",
+    "href": "/th/bonus"
+   }
+  ],
+  "quickLabel": "ลิงก์ด่วน"
+ },
+ "tools": {
+  "h2": "เครื่องมือเทรด",
+  "more": {
+   "text": "ดูเพิ่มเติม",
+   "href": "/th/tools"
+  },
+  "items": [
+   {
+    "text": "เวลาตลาด Forex: นาฬิกาเซสชันสด",
+    "href": "/th/tools/forex-market-hours"
+   },
+   {
+    "text": "เครื่องคำนวณขนาดสถานะ — กฎความเสี่ยง 1%",
+    "href": "/th/tools/position-size-calculator"
+   },
+   {
+    "text": "ปฏิทินเศรษฐกิจวันนี้ — แสดงตามเวลาท้องถิ่นของคุณ",
+    "href": "/th/tools/economic-calendar"
+   },
+   {
+    "text": "รูปแบบแท่งเทียน — แฟลชการ์ด 44 รูปแบบแท่งเทียนและ 9 รูปแบบกราฟ",
+    "href": "/th/tools/candlestick-patterns"
+   },
+   {
+    "text": "ดัชนี Crypto Fear & Greed วันนี้",
+    "href": "/th/tools/fear-greed-index"
+   },
+   {
+    "text": "เปรียบเทียบรีเบต Forex 2026 — รีเบตต่อล็อตแยกตามโบรกเกอร์",
+    "href": "/th/so-sanh-hoan-phi-cac-san"
+   },
+   {
+    "text": "ตรวจสอบว่าบัญชีของคุณอยู่ภายใต้ BackComTrader หรือไม่",
+    "href": "/th/tools/account-checker"
+   }
+  ]
+ },
+ "calc": {
+  "eyebrow": "เครื่องคำนวณรีเบต",
+  "title": "คุณพลาดเงินคืนไปเท่าไหร่ในแต่ละเดือน?",
+  "sub": "เลือกโบรกเกอร์และกรอกปริมาณการเทรดของคุณ เพื่อดูว่าควรได้เงินคืนเท่าไหร่",
+  "feeForex": 7,
+  "feeCrypto": 0.0005,
+  "labelForex": "ล็อตที่เทรด / เดือน",
+  "labelCrypto": "ปริมาณการเทรด / เดือน",
+  "suffixForex": "ล็อต",
+  "barForex": "อัตรา backcom ของคุณ",
+  "tileForex": "Backcom / เดือน",
+  "lossMonth": "คุณพลาดเงินคืนทุกเดือน",
+  "lossYear": "คุณพลาดเงินคืนทุกปี",
+  "brokers": [
+   {
+    "name": "OKX",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/okx?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-okx",
+    "logo": "https://backcom.io/wp-content/uploads/2025/06/okx-logo-300x300.png"
+   },
+   {
+    "name": "Bybit",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/bybit?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bybit",
+    "logo": "https://backcom.io/wp-content/uploads/2025/07/bybit-logo-white-1-300x300.png"
+   },
+   {
+    "name": "BingX",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/bingx?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bingx",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/bingx-300x300.png"
+   },
+   {
+    "name": "Binance",
+    "market": "crypto",
+    "rebate": 30,
+    "perLot": null,
+    "url": "https://go.backcom.io/binance?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-binance",
+    "logo": "https://backcom.io/wp-content/uploads/2025/06/binance-square-300x300.png"
+   },
+   {
+    "name": "Bitget",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/bitget?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bitget",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/bitget-300x300.png"
+   },
+   {
+    "name": "MEXC",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/mexc?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-mexc",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/mexc-square-300x300.png"
+   },
+   {
+    "name": "Gate.io",
+    "market": "crypto",
+    "rebate": 60,
+    "perLot": null,
+    "url": "https://go.backcom.io/gate?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-gate-io",
+    "logo": "https://backcom.io/wp-content/uploads/2025/12/gateio-300x300.png"
+   },
+   {
+    "name": "Kucoin",
+    "market": "crypto",
+    "rebate": 60,
+    "perLot": null,
+    "url": "https://go.backcom.io/kucoin?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-kucoin",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/kucoin-square-300x300.png"
+   },
+   {
+    "name": "Bitunix",
+    "market": "crypto",
+    "rebate": 60,
+    "perLot": null,
+    "url": "https://go.backcom.io/bitunix?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bitunix",
+    "logo": "https://backcom.io/wp-content/uploads/2026/09/bitunix-icon.png"
+   },
+   {
+    "name": "Exness",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 7.96,
+    "url": "https://one.toexness.com/a/bc1000",
+    "logo": "https://backcom.io/wp-content/uploads/2026/01/exness.jpeg"
+   },
+   {
+    "name": "XM",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18,
+    "url": "/th/go/xm",
+    "logo": "https://backcom.io/wp-content/uploads/2025/12/xm.png"
+   },
+   {
+    "name": "Vantage",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18,
+    "url": "/th/go/vantage",
+    "logo": "https://backcom.io/wp-content/uploads/2026/03/idQAXq_VIl_logos.jpeg"
+   },
+   {
+    "name": "HFM",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18,
+    "url": "https://go.backcom.io/hfmmarkup?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-hfm",
+    "logo": "https://backcom.io/wp-content/uploads/2025/05/hfm.jpg"
+   },
+   {
+    "name": "ECMarkets",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 38,
+    "url": "https://go.backcom.io/ecmarkets?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-ecmarkets",
+    "logo": "https://backcom.io/wp-content/uploads/2026/04/ec-markets.jpeg"
+   },
+   {
+    "name": "IC Markets",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 4,
+    "url": "https://go.backcom.io/icmarkets?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-icmarkets",
+    "logo": "https://backcom.io/wp-content/uploads/2026/08/ICMarkets.png"
+   },
+   {
+    "name": "VTMarkets",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 12.8,
+    "url": "https://go.backcom.io/vtmarkets?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-vtmarkets",
+    "logo": "https://backcom.io/wp-content/uploads/2026/04/vtmarkets.png"
+   },
+   {
+    "name": "Ultima",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 22.4,
+    "url": "https://go.backcom.io/ultima?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-ultima",
+    "logo": "https://backcom.io/wp-content/uploads/2025/12/ultima.jpeg"
+   },
+   {
+    "name": "Tickmill",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 16,
+    "url": "https://go.backcom.io/tickmill?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-tickmill",
+    "logo": "https://backcom.io/media/2026/11/tickmill-logo.webp"
+   },
+   {
+    "name": "TMGM",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18.4,
+    "url": "https://go.backcom.io/tmgm-standard?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-tmgm",
+    "logo": "https://backcom.io/media/2026/11/tmgm-logo.webp"
+   }
+  ]
+ },
+ "calcUi": {
+  "copy": "คัดลอก",
+  "copied": "คัดลอกแล้ว",
+  "more": "ดูเพิ่มเติม",
+  "allExchanges": "เอ็กซ์เชนจ์ทั้งหมด",
+  "consult": "ขอคำปรึกษาฟรี",
+  "calcBroker": "เลือกโบรกเกอร์",
+  "calcMonth": "ต่อเดือน",
+  "calcYear": "ต่อปี",
+  "calcCta": "เริ่มรับรีเบต",
+  "perLot": "/lot",
+  "faqCta": "ยังมีคำถามอยู่ใช่ไหม?",
+  "stats": "ตัวเลขจริง",
+  "readMore": "อ่าน",
+  "allPosts": "บทความทั้งหมด",
+  "allBonus": "โปรโมชั่นทั้งหมด",
+  "quick": "ลิงก์ด่วน",
+  "heroSub": "รับค่าคอมมิชชั่น IB คืนสูงสุด 100% จากการเทรด Forex และรับค่าธรรมเนียมการเทรด Crypto คืนสูงสุด 60% ด้วยโค้ดพาร์ตเนอร์ของ BackComTrader — อัตโนมัติ โปร่งใส และตลอดชีพ"
+ },
+ "ex": {
+  "title": "เลือกโบรกเกอร์ของคุณ",
+  "sub": "สมัครโบรกเกอร์ผ่านโค้ดพาร์ตเนอร์ของ BackComTrader แล้วรับค่าคอมมิชชั่น IB คืนสูงสุด 100% จ่ายอัตโนมัติทุกวัน",
+  "tabs": [
+   {
+    "key": "forex",
+    "label": "Forex"
+   },
+   {
+    "key": "crypto",
+    "label": "Crypto"
+   }
+  ],
+  "note": {
+   "html": "<b>หมายเหตุ:</b> BackComTrader เป็นตัวกลางรีเบตอิสระ เราไม่ชักชวนให้ลงทุนและไม่รับประกันผลตอบแทนใด ๆ ในฐานะแพลตฟอร์มระดับโลก คุณมีหน้าที่ปฏิบัติตามกฎหมายของประเทศที่คุณพำนักอยู่ การเทรด Crypto &amp; Forex มีความเสี่ยงสูง",
+   "more": "/th/risk-disclaimer",
+   "moreText": "เรียนรู้เพิ่มเติม"
+  },
+  "groups": [
+   {
+    "market": "crypto",
+    "cards": [
+     {
+      "name": "OKX",
+      "href": "/th/exchange/okx",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/06/okx-logo-300x300.png",
+       "webp": null,
+       "alt": "OKX"
+      },
+      "rating": "4.8",
+      "joined": "1,210 + เข้าร่วมแล้ว",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "VIPBACKCOM",
+       "url": "https://www.okx.com/join/VIPBACKCOM",
+       "label": "รหัสแนะนำ:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "รีเบตอัตโนมัติ:",
+        "val": "20% ทุกชั่วโมง",
+        "hi": false
+       },
+       {
+        "label": "รีเบตรายสัปดาห์:",
+        "val": "30% ทุกวันจันทร์",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "รีเบต:",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "รายวัน",
+       "method": "บัญชีเอ็กซ์เชนจ์",
+       "minimum": "ไม่มีขั้นต่ำ",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ สมัคร",
+        "href": "https://go.backcom.io/okx?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-okx",
+        "primary": true
+       },
+       {
+        "text": "คู่มือ",
+        "href": "/th/exchange/okx",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "ลงทะเบียนบัญชี OKX ผ่านลิงก์แนะนำของ BackComTrader (รหัสแนะนำ: <strong>VIPBACKCOM</strong>)",
+          "ยืนยัน KYC (ยืนยันบัญชี) บน OKX หากจำเป็น",
+          "เชื่อมต่อ UID บัญชีของคุณในแอป BackComTrader เพื่อให้ติดตามได้ทุกออเดอร์",
+          "ฝากเงินและเทรดตามปกติ — รีเบต OKX ของคุณจะเข้าให้อัตโนมัติ"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "เปิดลิงก์ <strong>Reconnect Users</strong> ของ BackComTrader แล้วเข้าสู่ระบบด้วยบัญชี OKX ที่คุณใช้เชื่อมต่อกับ BackComTrader อยู่แล้ว:<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">ลิงก์ Reconnect Users</span><span class=\"bc-cf-val\"><a href=\"https://okx.com/ul/f1IP61?channelId=25832986&amp;rebindCode=S1XU7W3K\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"okx\" data-track-link=\"rebind\">okx.com/ul/f1IP61?channelId=25832986&amp;rebindCode=S1XU7W3K</a></span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"https://okx.com/ul/f1IP61?channelId=25832986&amp;rebindCode=S1XU7W3K\" data-done=\"Copied\" aria-label=\"คัดลอก: ลิงก์ Reconnect Users\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "หลังเชื่อมต่อ ให้รอ OKX อนุมัติ — โดยปกติจะอนุมัติราว <strong>15:00 UTC</strong>",
+          "เชื่อมต่อ UID บัญชีของคุณในแอป BackComTrader เพื่อให้ติดตามได้ทุกออเดอร์",
+          "เทรดตามปกติ — รีเบตจะเริ่มสะสมทันทีที่ยืนยันการเชื่อมต่อแล้ว"
+         ]
+        }
+       ],
+       "note": "<strong>หมายเหตุ:</strong> หากสมัครผ่านเบราว์เซอร์ ให้เปิด<strong>แท็บไม่ระบุตัวตน (Incognito)</strong> เพื่อไม่ให้ลิงก์แนะนำหาย และควรกรอกรหัสแนะนำ “<strong>VIPBACKCOM</strong>” ตอนสมัครด้วย",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Bybit",
+      "href": "/th/exchange/bybit",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/07/bybit-logo-white-1-300x300.png",
+       "webp": null,
+       "alt": "Bybit"
+      },
+      "rating": "4.8",
+      "joined": "1,000 + เข้าร่วมแล้ว",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "VIPBACKCOM",
+       "url": "https://partner.bybit.com/b/VIPBACKCOM",
+       "label": "รหัสแนะนำ:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "รีเบตอัตโนมัติ:",
+        "val": "—",
+        "hi": false
+       },
+       {
+        "label": "รีเบตรายสัปดาห์:",
+        "val": "50% ทุกวันจันทร์",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "รีเบต:",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "ทุกวันจันทร์",
+       "method": "บัญชีเอ็กซ์เชนจ์",
+       "minimum": "ไม่มีขั้นต่ำ",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ สมัคร",
+        "href": "https://go.backcom.io/bybit?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bybit",
+        "primary": true
+       },
+       {
+        "text": "คู่มือ",
+        "href": "/th/exchange/bybit",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "ลงทะเบียนบัญชี Bybit ผ่านลิงก์แนะนำของ BackComTrader (รหัสแนะนำ: <strong>VIPBACKCOM</strong>)",
+          "ยืนยัน KYC (ยืนยันบัญชี) บน Bybit หากจำเป็น",
+          "เชื่อมต่อ UID บัญชีของคุณในแอป BackComTrader เพื่อให้ติดตามได้ทุกออเดอร์",
+          "ฝากเงินและเทรดตามปกติ — รีเบต Bybit ของคุณจะเข้าให้อัตโนมัติ"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "ลงทะเบียนบัญชี Bybit ใหม่ด้วย<strong>อีเมลใหม่</strong>ผ่าน<a href=\"https://go.backcom.io/bybit?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-bybit\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"bybit\" data-track-link=\"have\">ลิงก์ของ BackComTrader</a> (รหัสแนะนำ: <strong>VIPBACKCOM</strong>)",
+          "ย้าย KYC (ยืนยันตัวตน) จากบัญชี Bybit เดิมมายังบัญชีใหม่",
+          "เชื่อมต่อ UID บัญชีของคุณในแอป BackComTrader เพื่อให้ติดตามได้ทุกออเดอร์",
+          "เทรดตามปกติ — รีเบตจะเริ่มสะสมทันทีที่ยืนยันการเชื่อมต่อแล้ว"
+         ]
+        }
+       ],
+       "note": "<strong>หมายเหตุ:</strong> หากสมัครผ่านเบราว์เซอร์ ให้เปิด<strong>แท็บไม่ระบุตัวตน (Incognito)</strong> เพื่อไม่ให้ลิงก์แนะนำหาย และควรกรอกรหัสแนะนำ “<strong>VIPBACKCOM</strong>” ตอนสมัครด้วย",
+       "haveCodes": [
+        "VIPBACKCOM"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "BingX",
+      "href": "/th/exchange/bingx",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/bingx-300x300.png",
+       "webp": null,
+       "alt": "BingX"
+      },
+      "rating": "4.6",
+      "joined": "490 + เข้าร่วมแล้ว",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "DEQWVR0B",
+       "url": "https://bingx.com/invite/DEQWVR0B/",
+       "label": "รหัสแนะนำ:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "รีเบตอัตโนมัติ:",
+        "val": "50% รายวัน",
+        "hi": false
+       },
+       {
+        "label": "รีเบตรายสัปดาห์:",
+        "val": "—",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "รีเบต:",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "รายวัน",
+       "method": "บัญชีเอ็กซ์เชนจ์",
+       "minimum": "ไม่มีขั้นต่ำ",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ สมัคร",
+        "href": "https://go.backcom.io/bingx?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bingx",
+        "primary": true
+       },
+       {
+        "text": "คู่มือ",
+        "href": "/th/exchange/bingx",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "ลงทะเบียนบัญชี BingX ผ่านลิงก์แนะนำของ BackComTrader (รหัสแนะนำ: <strong>DEQWVR0B</strong>)",
+          "ยืนยัน KYC (ยืนยันบัญชี) บน BingX หากจำเป็น",
+          "เชื่อมต่อ UID บัญชีของคุณในแอป BackComTrader เพื่อให้ติดตามได้ทุกออเดอร์",
+          "ฝากเงินและเทรดตามปกติ — รีเบต BingX ของคุณจะเข้าให้อัตโนมัติ"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "ลงทะเบียนบัญชี BingX ใหม่ด้วย<strong>อีเมลใหม่</strong>ผ่าน<a href=\"https://go.backcom.io/bingx?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-bingx\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"bingx\" data-track-link=\"have\">ลิงก์ของ BackComTrader</a> (รหัสแนะนำ: <strong>DEQWVR0B</strong>)",
+          "ย้าย KYC (ยืนยันตัวตน) จากบัญชี BingX เดิมมายังบัญชีใหม่",
+          "เชื่อมต่อ UID บัญชีของคุณในแอป BackComTrader เพื่อให้ติดตามได้ทุกออเดอร์",
+          "เทรดตามปกติ — รีเบตจะเริ่มสะสมทันทีที่ยืนยันการเชื่อมต่อแล้ว"
+         ]
+        }
+       ],
+       "note": "<strong>หมายเหตุ:</strong> หากสมัครผ่านเบราว์เซอร์ ให้เปิด<strong>แท็บไม่ระบุตัวตน (Incognito)</strong> เพื่อไม่ให้ลิงก์แนะนำหาย และควรกรอกรหัสแนะนำ “<strong>DEQWVR0B</strong>” ตอนสมัครด้วย",
+       "haveCodes": [
+        "DEQWVR0B"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Binance",
+      "href": "/th/exchange/binance",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/06/binance-square-300x300.png",
+       "webp": null,
+       "alt": "Binance"
+      },
+      "rating": "4.8",
+      "joined": "1,480 + เข้าร่วมแล้ว",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "BCVIP",
+       "url": "https://www.binance.com/join?ref=BCVIP",
+       "label": "รหัสแนะนำ:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "รีเบตอัตโนมัติ:",
+        "val": "—",
+        "hi": false
+       },
+       {
+        "label": "รีเบตรายสัปดาห์:",
+        "val": "30% ทุกวันจันทร์",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "รีเบต:",
+       "val": "สูงสุด 30%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "ทุกวันจันทร์",
+       "method": "บัญชีเอ็กซ์เชนจ์",
+       "minimum": "ไม่มีขั้นต่ำ",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ สมัคร",
+        "href": "https://go.backcom.io/binance?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-binance",
+        "primary": true
+       },
+       {
+        "text": "คู่มือ",
+        "href": "/th/exchange/binance",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "ลงทะเบียนบัญชี Binance ผ่านลิงก์แนะนำของ BackComTrader (รหัสแนะนำ: <strong>BCVIP</strong>)",
+          "ยืนยัน KYC (ยืนยันบัญชี) บน Binance หากจำเป็น",
+          "เชื่อมต่อ UID บัญชีของคุณในแอป BackComTrader เพื่อให้ติดตามได้ทุกออเดอร์",
+          "ฝากเงินและเทรดตามปกติ — รีเบต Binance ของคุณจะเข้าให้อัตโนมัติ"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ul",
+         "items": [
+          "<strong>บัญชีที่ลงทะเบียนภายใน 30 วันล่าสุด</strong> และยังไม่เคยฝากเงิน ไม่เคยเทรด และยังไม่มีรหัสแนะนำ: เปิด<a href=\"https://www.binance.com/en/activity/referral/bind-ref\" target=\"_blank\" rel=\"nofollow noopener\">หน้าผูกรหัสแนะนำของ Binance</a> แล้วกรอก <strong>BCVIP</strong> — ไม่ต้องเปิดบัญชีใหม่",
+          "<strong>บัญชีที่เปิดมานานกว่า 90 วัน</strong> ซึ่งไม่เคยมีผู้แนะนำและไม่ได้เทรดในช่วง 90 วันที่ผ่านมา: เข้าสู่ระบบผ่าน<a href=\"https://go.backcom.io/binance?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-binance\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"binance\" data-track-link=\"have\">ลิงก์ของ BackComTrader</a> แล้วแตะ <strong>Bind Now</strong>",
+          "<strong>กรณีอื่น ๆ:</strong> Binance ไม่อนุญาตให้เปลี่ยนผู้แนะนำที่มีอยู่ และบัญชีใหม่ที่เปิดด้วยข้อมูลประจำตัวเดิมอาจถูก Binance ยกเลิกรีเบต โปรดแจ้ง BackComTrader ก่อนดำเนินการใด ๆ",
+          "เมื่อผูกรหัสแล้ว: เชื่อมต่อ UID บัญชีของคุณในแอป BackComTrader เพื่อให้ติดตามได้ทุกออเดอร์"
+         ]
+        }
+       ],
+       "note": "<strong>หมายเหตุ:</strong> หากสมัครผ่านเบราว์เซอร์ ให้เปิด<strong>แท็บไม่ระบุตัวตน (Incognito)</strong> เพื่อไม่ให้ลิงก์แนะนำหาย และควรกรอกรหัสแนะนำ “<strong>BCVIP</strong>” ตอนสมัครด้วย",
+       "haveCodes": [
+        "BCVIP"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Bitget",
+      "href": "/th/exchange/bitget",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/bitget-300x300.png",
+       "webp": null,
+       "alt": "Bitget"
+      },
+      "rating": "4.6",
+      "joined": "740 + เข้าร่วมแล้ว",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "backcom50",
+       "url": "https://partner.bitget.com/bg/backcom50",
+       "label": "รหัสแนะนำ:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "รีเบตอัตโนมัติ:",
+        "val": "20% รายวัน",
+        "hi": false
+       },
+       {
+        "label": "รีเบตรายสัปดาห์:",
+        "val": "30% ทุกวันจันทร์",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "รีเบต:",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "รายวัน",
+       "method": "บัญชีเอ็กซ์เชนจ์",
+       "minimum": "ไม่มีขั้นต่ำ",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ สมัคร",
+        "href": "https://go.backcom.io/bitget?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bitget",
+        "primary": true
+       },
+       {
+        "text": "คู่มือ",
+        "href": "/th/exchange/bitget",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "ลงทะเบียนบัญชี Bitget ผ่านลิงก์แนะนำของ BackComTrader (รหัสแนะนำ: <strong>BACKCOM50</strong>)",
+          "ยืนยัน KYC (ยืนยันบัญชี) บน Bitget หากจำเป็น",
+          "เชื่อมต่อ UID บัญชีของคุณในแอป BackComTrader เพื่อให้ติดตามได้ทุกออเดอร์",
+          "ฝากเงินและเทรดตามปกติ — รีเบต Bitget ของคุณจะเข้าให้อัตโนมัติ"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "บัญชีที่ลงทะเบียนไว้ก่อนหน้านี้มักผูกกับผู้แนะนำรายอื่นอยู่แล้ว — ในกรณีส่วนใหญ่คุณต้องเปิดบัญชี Bitget ใหม่ผ่านลิงก์ของ BackComTrader (รหัส: <strong>BACKCOM50</strong>) โดยใช้อีเมลใหม่",
+          "ยืนยัน KYC ด้วยบัตรประชาชน / ใบขับขี่ / หนังสือเดินทาง",
+          "ส่ง UID Bitget ของคุณให้ซัพพอร์ต BackComTrader เพื่อให้เรายืนยันว่าบัญชีเชื่อมต่อถูกต้อง",
+          "เทรดตามปกติ — รีเบตจะเริ่มสะสมทันทีที่ยืนยันการเชื่อมต่อแล้ว"
+         ]
+        }
+       ],
+       "note": "<strong>หมายเหตุ:</strong> หากสมัครผ่านเบราว์เซอร์ ให้เปิด<strong>แท็บไม่ระบุตัวตน (Incognito)</strong> เพื่อไม่ให้ลิงก์แนะนำหาย และควรกรอกรหัสแนะนำ “<strong>BACKCOM50</strong>” ตอนสมัครด้วย",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "MEXC",
+      "href": "/th/exchange/mexc",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/mexc-square-300x300.png",
+       "webp": null,
+       "alt": "MEXC"
+      },
+      "rating": "4.4",
+      "joined": "580 + เข้าร่วมแล้ว",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "mexc-backcomio",
+       "url": "https://www.mexc.com/acquisition/custom-sign-up?shareCode=mexc-backcomio",
+       "label": "รหัสแนะนำ:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "รีเบตอัตโนมัติ:",
+        "val": "20% รายวัน",
+        "hi": false
+       },
+       {
+        "label": "รีเบตรายสัปดาห์:",
+        "val": "30% ทุกวันจันทร์",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "รีเบต:",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "รายวัน",
+       "method": "บัญชีเอ็กซ์เชนจ์",
+       "minimum": "ไม่มีขั้นต่ำ",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ สมัคร",
+        "href": "https://go.backcom.io/mexc?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-mexc",
+        "primary": true
+       },
+       {
+        "text": "คู่มือ",
+        "href": "/th/exchange/mexc",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "ลงทะเบียนบัญชี MEXC ผ่านลิงก์แนะนำของ BackComTrader (รหัสแนะนำ: <strong>mexc-backcomio</strong>)",
+          "ยืนยัน KYC (ยืนยันบัญชี) บน MEXC หากจำเป็น",
+          "เชื่อมต่อ UID บัญชีของคุณในแอป BackComTrader เพื่อให้ติดตามได้ทุกออเดอร์",
+          "ฝากเงินและเทรดตามปกติ — รีเบต MEXC ของคุณจะเข้าให้อัตโนมัติ"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ul",
+         "items": [
+          "<strong>บัญชีที่ลงทะเบียนภายใน 30 วันล่าสุด</strong> และยังไม่มีผู้แนะนำ: ไปที่ Help Center → <a href=\"https://www.mexc.com/support/bind-inviter\" target=\"_blank\" rel=\"nofollow noopener\">Self-Service Referrer Linking</a> กรอก <strong>mexc-backcomio</strong> แตะ <strong>Confirm Linking</strong> แล้วตรวจสอบที่ My Invites → My Referrer หากไม่สำเร็จ ให้ติดต่อซัพพอร์ต MEXC ก่อนครบวันที่ 30",
+          "<strong>บัญชีเก่า หรือบัญชีที่มีผู้แนะนำอยู่แล้ว:</strong> ลงทะเบียนบัญชี MEXC บัญชีที่สองผ่าน<a href=\"https://go.backcom.io/mexc?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-mexc\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"mexc\" data-track-link=\"have\">ลิงก์ของ BackComTrader</a> โดยใช้อีเมลหรือหมายเลขโทรศัพท์อื่น และยืนยัน KYC ด้วยเอกสารของคุณเอง (MEXC อนุญาตให้มีบัญชีที่ยืนยันแล้วได้สูงสุด 2 บัญชีต่อคน) จากนั้นย้ายเงินไปและเทรดบนบัญชีใหม่",
+          "เชื่อมต่อ UID บัญชีของคุณในแอป BackComTrader เพื่อให้ติดตามได้ทุกออเดอร์"
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>หมายเหตุ:</strong> ห้ามเทรดระหว่างบัญชี MEXC สองบัญชีของคุณเอง"
+        }
+       ],
+       "note": "<strong>หมายเหตุ:</strong> หากสมัครผ่านเบราว์เซอร์ ให้เปิด<strong>แท็บไม่ระบุตัวตน (Incognito)</strong> เพื่อไม่ให้ลิงก์แนะนำหาย และควรกรอกรหัสแนะนำ “<strong>mexc-backcomio</strong>” ตอนสมัครด้วย",
+       "haveCodes": [
+        "mexc-backcomio"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Gate.io",
+      "href": "/th/exchange/gate-io",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/12/gateio-300x300.png",
+       "webp": null,
+       "alt": "Gate.io"
+      },
+      "rating": "4.6",
+      "joined": "430 + เข้าร่วมแล้ว",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "BACKCOMTRADER",
+       "url": "https://www.gate.com/share/BCGLOBAL",
+       "label": "รหัสแนะนำ:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "รีเบตอัตโนมัติ:",
+        "val": "20% รายวัน",
+        "hi": false
+       },
+       {
+        "label": "รีเบตรายสัปดาห์:",
+        "val": "40% ทุกวันจันทร์",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "รีเบต:",
+       "val": "60%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "รายวัน",
+       "method": "บัญชีเอ็กซ์เชนจ์",
+       "minimum": "ไม่มีขั้นต่ำ",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ สมัคร",
+        "href": "https://go.backcom.io/gate?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-gate-io",
+        "primary": true
+       },
+       {
+        "text": "คู่มือ",
+        "href": "/th/exchange/gate-io",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "ลงทะเบียนบัญชี Gate.io ผ่านลิงก์แนะนำของ BackComTrader (รหัสแนะนำ: <strong>BACKCOMTRADER</strong>)",
+          "ยืนยัน KYC (ยืนยันบัญชี) บน Gate.io หากจำเป็น",
+          "เชื่อมต่อ UID บัญชีของคุณในแอป BackComTrader เพื่อให้ติดตามได้ทุกออเดอร์",
+          "ฝากเงินและเทรดตามปกติ — รีเบต Gate.io ของคุณจะเข้าให้อัตโนมัติ"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Gate ไม่อนุญาตให้เพิ่มหรือเปลี่ยนผู้แนะนำหลังสมัครแล้ว ให้ลงทะเบียนบัญชี Gate ใหม่ผ่าน<a href=\"https://go.backcom.io/gate?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-gate-io\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"gate-io\" data-track-link=\"have\">ลิงก์ของ BackComTrader</a> (รหัสแนะนำ: <strong>BACKCOMTRADER</strong>) โดยใช้อีเมลหรือหมายเลขโทรศัพท์อื่น",
+          "ยืนยัน KYC บนบัญชีใหม่ หาก Gate ปฏิเสธเพราะเอกสารประจำตัวของคุณถูกใช้กับบัญชีเก่าแล้ว: ให้ถอนเงินทั้งหมด ลบบัญชีเก่า (Account Center → Security → Manage Account → Delete Account) แล้วยืนยัน KYC อีกครั้ง",
+          "เชื่อมต่อ UID บัญชีของคุณในแอป BackComTrader เพื่อให้ติดตามได้ทุกออเดอร์"
+         ]
+        }
+       ],
+       "note": "<strong>หมายเหตุ:</strong> หากสมัครผ่านเบราว์เซอร์ ให้เปิด<strong>แท็บไม่ระบุตัวตน (Incognito)</strong> เพื่อไม่ให้ลิงก์แนะนำหาย และควรกรอกรหัสแนะนำ “<strong>BACKCOMTRADER</strong>” ตอนสมัครด้วย",
+       "haveCodes": [
+        "BACKCOMTRADER"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Kucoin",
+      "href": "/th/exchange/kucoin",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/kucoin-square-300x300.png",
+       "webp": null,
+       "alt": "Kucoin"
+      },
+      "rating": "4.6",
+      "joined": "370 + เข้าร่วมแล้ว",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "VIPBACKCOM",
+       "url": "https://www.kucoin.com/r/af/VIPBACKCOM",
+       "label": "รหัสแนะนำ:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "รีเบตอัตโนมัติ:",
+        "val": "60% รายวัน",
+        "hi": false
+       },
+       {
+        "label": "รีเบตรายสัปดาห์:",
+        "val": "—",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "รีเบต:",
+       "val": "60%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "รายวัน",
+       "method": "บัญชีเอ็กซ์เชนจ์",
+       "minimum": "ไม่มีขั้นต่ำ",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ สมัคร",
+        "href": "https://go.backcom.io/kucoin?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-kucoin",
+        "primary": true
+       },
+       {
+        "text": "คู่มือ",
+        "href": "/th/exchange/kucoin",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "ลงทะเบียนบัญชี Kucoin ผ่านลิงก์แนะนำของ BackComTrader (รหัสแนะนำ: <strong>VIPBACKCOM</strong>)",
+          "ยืนยัน KYC (ยืนยันบัญชี) บน Kucoin หากจำเป็น",
+          "เชื่อมต่อ UID บัญชีของคุณในแอป BackComTrader เพื่อให้ติดตามได้ทุกออเดอร์",
+          "ฝากเงินและเทรดตามปกติ — รีเบต Kucoin ของคุณจะเข้าให้อัตโนมัติ"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "ลงทะเบียนบัญชี KuCoin ใหม่ด้วย<strong>อีเมลใหม่</strong>ผ่าน<a href=\"https://go.backcom.io/kucoin?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-kucoin\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"kucoin\" data-track-link=\"have\">ลิงก์ของ BackComTrader</a> (รหัสแนะนำ: <strong>VIPBACKCOM</strong>)",
+          "ยืนยัน KYC (ยืนยันตัวตน) บนบัญชีใหม่",
+          "เชื่อมต่อ UID บัญชีของคุณในแอป BackComTrader เพื่อให้ติดตามได้ทุกออเดอร์",
+          "เทรดตามปกติ — รีเบตจะเริ่มสะสมทันทีที่ยืนยันการเชื่อมต่อแล้ว"
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>หมายเหตุ:</strong> KuCoin อนุญาตให้มีบัญชีที่ยืนยันแล้วเพียงหนึ่งบัญชีต่อหนึ่งเอกสารประจำตัว หาก KYC บนบัญชีใหม่ถูกปฏิเสธ ให้ติดต่อซัพพอร์ต KuCoin"
+        }
+       ],
+       "note": "<strong>หมายเหตุ:</strong> หากสมัครผ่านเบราว์เซอร์ ให้เปิด<strong>แท็บไม่ระบุตัวตน (Incognito)</strong> เพื่อไม่ให้ลิงก์แนะนำหาย และควรกรอกรหัสแนะนำ “<strong>VIPBACKCOM</strong>” ตอนสมัครด้วย",
+       "haveCodes": [
+        "VIPBACKCOM"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Bitunix",
+      "href": "/th/exchange/bitunix",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/09/bitunix-icon.png",
+       "webp": null,
+       "alt": "Bitunix"
+      },
+      "rating": "",
+      "joined": "",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "vipbackcom",
+       "url": "https://www.bitunix.com/register?vipCode=vipbackcom",
+       "label": "รหัสแนะนำ:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "รีเบตอัตโนมัติ:",
+        "val": "60% ทันที",
+        "hi": false
+       },
+       {
+        "label": "รีเบตรายสัปดาห์:",
+        "val": "—",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "รีเบต:",
+       "val": "60%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": null,
+       "method": "บัญชีเอ็กซ์เชนจ์",
+       "minimum": "ไม่มีขั้นต่ำ",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ สมัคร",
+        "href": "https://go.backcom.io/bitunix?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bitunix",
+        "primary": true
+       },
+       {
+        "text": "คู่มือ",
+        "href": "/th/exchange/bitunix",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "ลงทะเบียนบัญชี Bitunix ผ่านลิงก์แนะนำของ BackComTrader (รหัสแนะนำ: <strong>vipbackcom</strong>)",
+          "ยืนยัน KYC (ยืนยันบัญชี) บน Bitunix หากจำเป็น",
+          "เชื่อมต่อ UID บัญชีของคุณในแอป BackComTrader เพื่อให้ติดตามได้ทุกออเดอร์",
+          "ฝากเงินและเทรดตามปกติ — รีเบต Bitunix ของคุณจะเข้าให้อัตโนมัติ"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "ลงทะเบียนบัญชี Bitunix ใหม่ด้วย<strong>อีเมลใหม่</strong>ผ่าน<a href=\"https://go.backcom.io/bitunix?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-bitunix\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"bitunix\" data-track-link=\"have\">ลิงก์ของ BackComTrader</a> (รหัสแนะนำ: <strong>vipbackcom</strong>)",
+          "ยืนยัน KYC (ยืนยันตัวตน) บนบัญชีใหม่",
+          "เชื่อมต่อ UID บัญชีของคุณในแอป BackComTrader เพื่อให้ติดตามได้ทุกออเดอร์",
+          "เทรดตามปกติ — รีเบตจะเริ่มสะสมทันทีที่ยืนยันการเชื่อมต่อแล้ว"
+         ]
+        }
+       ],
+       "note": "<strong>หมายเหตุ:</strong> หากสมัครผ่านเบราว์เซอร์ ให้เปิด<strong>แท็บไม่ระบุตัวตน (Incognito)</strong> เพื่อไม่ให้ลิงก์แนะนำหาย และควรกรอกรหัสแนะนำ “<strong>vipbackcom</strong>” ตอนสมัครด้วย",
+       "haveCodes": [
+        "vipbackcom"
+       ],
+       "openNew": null
+      },
+      "links": []
+     }
+    ],
+    "notice": null,
+    "all": null
+   },
+   {
+    "market": "forex",
+    "cards": [
+     {
+      "name": "Exness",
+      "href": "/th/broker/exness",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/01/exness-300x300.jpeg",
+       "webp": null,
+       "alt": "Exness"
+      },
+      "rating": "4.8",
+      "joined": "1,250 + เข้าร่วมแล้ว",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "bc1000",
+       "url": "https://one.toexness.com/a/bc1000",
+       "label": "รหัสแนะนำ:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "การจ่าย:",
+        "val": "รายวัน",
+        "hi": false
+       },
+       {
+        "label": "กลไก:",
+        "val": "สูงสุด $34/ล็อต",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "Multi-Asset",
+       "payout": "รายวัน",
+       "method": "บัญชีเทรด",
+       "minimum": "ไม่มีขั้นต่ำ",
+       "currency": "USD/USC",
+       "time": "ทุกวันช่วงเช้าตรู่ (UTC)"
+      },
+      "cta": [
+       {
+        "text": "+ สมัคร",
+        "href": "https://one.toexness.com/a/bc1000",
+        "primary": true
+       },
+       {
+        "text": "คู่มือ",
+        "href": "/th/broker/exness",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "bMIuK2nJ0fk",
+        "title": "วิธีลงทะเบียนบัญชี Exness ใหม่เพื่อรับรีเบตรายวัน 100%"
+       },
+       "have": {
+        "id": "g_Tc_Kw1SdM",
+        "title": "วิธีย้าย IB ของ Exness มาที่ BackComTrader เพื่อรับรีเบต"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "ลงทะเบียนบัญชี Exness ผ่านลิงก์แนะนำของ BackComTrader (รหัสแนะนำ: <strong>bc1000</strong>)",
+          "ยืนยัน KYC (ยืนยันบัญชี) ด้วยเอกสารหนึ่งในสามประเภท ได้แก่ บัตรประชาชน ใบขับขี่ หรือหนังสือเดินทาง",
+          "ฝากเงินและเทรดตามปกติ — รีเบต Exness ของคุณจะเข้าให้อัตโนมัติ โดยตรงเข้าบัญชีเทรดของคุณ"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "p",
+         "html": "ตัวเลือกที่ 1 — แนะนำ: เปิดบัญชีใหม่ด้วยอีเมลอื่น"
+        },
+        {
+         "kind": "ol",
+         "items": [
+          "ลงทะเบียนบัญชี Exness ใหม่ผ่านลิงก์แนะนำของ BackComTrader (รหัส: <strong>bc1000</strong>) โดยใช้อีเมลใหม่",
+          "ยืนยัน KYC ด้วยบัตรประชาชน / ใบขับขี่ / หนังสือเดินทาง Exness อนุญาตให้ใช้หมายเลขโทรศัพท์และเอกสารยืนยันตัวตนชุดเดียวกันกับหลายบัญชี Exness (แต่ละบัญชีใช้อีเมลคนละอัน) — ดังนั้นแค่ใช้อีเมลใหม่ก็เริ่มรับรีเบตได้",
+          "ฝากเงินและเทรดตามปกติ"
+         ]
+        },
+        {
+         "kind": "p",
+         "html": "ตัวเลือกที่ 2 — เปลี่ยนพาร์ตเนอร์ (ย้าย IB) หากไม่ต้องการเปิดบัญชีใหม่"
+        },
+        {
+         "kind": "ol",
+         "items": [
+          "เข้าสู่ระบบบัญชี Exness ของคุณ ไปที่ <strong>Profile</strong> แล้วเลือก <strong>Live Chat</strong>",
+          "ส่งคำสั่ง <strong>“Change partner”</strong> เพื่อขอเปลี่ยนรหัสพาร์ตเนอร์",
+          "คลิกลิงก์ที่บอตส่งให้เพื่อเปิดหน้าเปลี่ยนพาร์ตเนอร์ เข้าสู่ระบบ Exness แล้วกลับมาคลิกลิงก์อีกครั้ง",
+          "เลือกเหตุผล <strong>“Trading signals”</strong> แล้ววางลิงก์พาร์ตเนอร์: https://one.toexness.com/a/bc1000",
+          "คลิก <strong>Send</strong> แล้วรอ Exness พิจารณา — โดยปกติอีเมลแจ้งผลจะมาภายใน 3 วันทำการ Exness อาจอนุมัติหรือปฏิเสธการเปลี่ยนพาร์ตเนอร์",
+          "เมื่อ Exness อนุมัติแล้ว ให้เปิดบัญชี MT4/MT5 ใหม่และเทรดบนบัญชีนั้นเพื่อรับ Backcom"
+         ]
+        }
+       ],
+       "note": "<strong>หมายเหตุ:</strong> หากสมัครผ่านเบราว์เซอร์ ให้เปิด<strong>แท็บไม่ระบุตัวตน (Incognito)</strong> เพื่อไม่ให้ลิงก์แนะนำหาย และควร<strong>กรอกรหัสแนะนำ “bc1000”</strong> ตอนสมัครด้วย",
+       "haveCodes": [
+        "bc1000"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "XM",
+      "href": "/th/broker/xm",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/12/xm-300x300.png",
+       "webp": null,
+       "alt": "XM"
+      },
+      "rating": "4.6",
+      "joined": "900 + เข้าร่วมแล้ว",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "BACKCOMTRADER",
+       "url": "/th/go/xm",
+       "label": "รหัสแนะนำ:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "การจ่าย:",
+        "val": "รายวัน",
+        "hi": false
+       },
+       {
+        "label": "กลไก:",
+        "val": "สูงสุด $81/ล็อต",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "90%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "Market Maker",
+       "payout": "รายวัน",
+       "method": "กระเป๋าเงินของฉัน",
+       "minimum": "ไม่มีขั้นต่ำ",
+       "currency": "USD",
+       "time": "ทุกวัน 01:00–02:00 UTC"
+      },
+      "cta": [
+       {
+        "text": "+ สมัคร",
+        "href": "/th/go/xm",
+        "primary": true
+       },
+       {
+        "text": "คู่มือ",
+        "href": "/th/broker/xm",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "Tfdsutld3tI",
+        "title": "วิธีลงทะเบียนบัญชี XM ใหม่เพื่อรับรีเบต"
+       },
+       "have": {
+        "id": "mkY9HPpGlGY",
+        "title": "วิธีสร้างบัญชี MT4/MT5 ใหม่บน XM เพื่อรับรีเบต"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "ลงทะเบียนบัญชี XM ผ่านลิงก์แนะนำของ BackComTrader (รหัสแนะนำ: <strong>BACKCOMTRADER</strong>)",
+          "<strong>ยืนยัน KYC (ยืนยันบัญชี)</strong> ด้วยเอกสารหนึ่งในสามประเภท ได้แก่ บัตรประชาชน ใบขับขี่ หรือหนังสือเดินทาง",
+          "ฝากเงินเข้าบัญชีแล้วเทรดตามปกติ"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "เปิดบัญชีเทรด XM ใหม่ในส่วน <strong>Account Overview</strong>",
+          "เลือกแพลตฟอร์มเทรดและประเภทบัญชีของคุณ",
+          "ตั้งค่าบัญชีและกรอกรหัสแนะนำ <strong>BACKCOMTRADER</strong> เพื่อรับรีเบตสูงสุดที่ XM อนุญาต (<strong>90%</strong> ของค่าคอมมิชชั่น IB)",
+          "ตั้งรหัสผ่านสำหรับ ID บัญชีเทรดใหม่",
+          "ดำเนินการและยืนยันโปรแกรม Backcom XM ให้เสร็จสมบูรณ์"
+         ]
+        }
+       ],
+       "note": "<strong>หมายเหตุ:</strong> หากสมัครผ่านเบราว์เซอร์ ให้เปิด<strong>แท็บไม่ระบุตัวตน (Incognito)</strong> เพื่อไม่ให้ลิงก์แนะนำหาย และควร<strong>กรอกรหัสแนะนำ “BACKCOMTRADER”</strong> ตอนสมัครด้วย",
+       "haveCodes": [
+        "BACKCOMTRADER"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Vantage",
+      "href": "/th/broker/vantage",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/03/idQAXq_VIl_logos.webp",
+       "webp": null,
+       "alt": "Vantage"
+      },
+      "rating": "4.5",
+      "joined": "390 + เข้าร่วมแล้ว",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "backcomtrader",
+       "url": "https://www.vantagemarkets.com/vi/open-live-account/?affid=MzIzNjAxODY=&invitecode=backcomtrader",
+       "label": "รหัสแนะนำ:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "การจ่าย:",
+        "val": "รายวัน",
+        "hi": false
+       },
+       {
+        "label": "กลไก:",
+        "val": "สูงสุด $18/ล็อต",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "ECN",
+       "payout": "รายวัน",
+       "method": "บัญชีเทรด",
+       "minimum": "ไม่มีขั้นต่ำ",
+       "currency": "USD",
+       "time": "ทุกวัน 02:00–04:00 UTC"
+      },
+      "cta": [
+       {
+        "text": "+ สมัคร",
+        "href": "/th/go/vantage",
+        "primary": true
+       },
+       {
+        "text": "คู่มือ",
+        "href": "/th/broker/vantage",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "eTprwd0wEQs",
+        "title": "วิธีลงทะเบียนบัญชี Vantage เพื่อรับรีเบตรายวันสูงสุด 100%"
+       },
+       "have": {
+        "id": "10tATrtWMes",
+        "title": "วิธีย้าย IB ของ Vantage มาที่ BackComTrader เพื่อรับรีเบตรายวัน 100%"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "ลงทะเบียนบัญชี Vantage ผ่านลิงก์แนะนำของ BackComTrader (รหัสแนะนำ <strong>backcomtrader</strong>)",
+          "<strong>ยืนยัน KYC (ยืนยันบัญชี)</strong> ด้วยเอกสารหนึ่งในสามประเภท ได้แก่ บัตรประชาชน ใบขับขี่ หรือหนังสือเดินทาง",
+          "ฝากเงินเข้าบัญชีแล้วเทรดตามปกติ"
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>หมายเหตุสำคัญ:</strong> บัญชี <strong>Cent</strong> บน Vantage ไม่รองรับรีเบต หากคุณใช้บัญชี Cent ให้เปิดบัญชี <strong>Standard</strong> หรือ <strong>RAW ECN</strong> เพิ่มเพื่อรับ Backcom แล้วส่งหมายเลขบัญชีที่ต้องการรับรีเบตให้ทีมซัพพอร์ตของเรา เพื่อให้รีเบตเข้าบัญชีที่ถูกต้อง"
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "ใช้<strong>อีเมลที่ลงทะเบียนไว้กับบัญชี Vantage ของคุณตรงตามนั้น</strong> ส่งอีเมลขอเปลี่ยนพาร์ตเนอร์ (แตะปุ่มเพื่อคัดลอกแต่ละช่อง):<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">ถึง</span><span class=\"bc-cf-val\">vietnam.support@vantagemarkets.com</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"vietnam.support@vantagemarkets.com\" data-done=\"Copied\" aria-label=\"คัดลอก: ถึง\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">หัวข้อ</span><span class=\"bc-cf-val\">Change Account Owner</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Change Account Owner\" data-done=\"Copied\" aria-label=\"คัดลอก: หัวข้อ\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">เนื้อหา</span><span class=\"bc-cf-val\">Hi team, Please move my account under IB 32360186</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Hi team, Please move my account under IB 32360186\" data-done=\"Copied\" aria-label=\"คัดลอก: เนื้อหา\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "หลังส่งอีเมลแล้ว <strong>ให้ส่งที่อยู่อีเมลของคุณให้ทีมซัพพอร์ต BackComTrader</strong> เพื่อให้เราประสานงานกับโบรกเกอร์และขออนุมัติให้เร็วที่สุด"
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>หมายเหตุสำคัญ:</strong> บัญชี <strong>Cent</strong> บน Vantage ไม่รองรับรีเบต หากคุณใช้บัญชี Cent ให้เปิดบัญชี <strong>Standard</strong> หรือ <strong>RAW ECN</strong> เพิ่มเพื่อรับ Backcom แล้วส่งหมายเลขบัญชีที่ต้องการรับรีเบตให้ทีมซัพพอร์ตของเรา เพื่อให้รีเบตเข้าบัญชีที่ถูกต้อง"
+        }
+       ],
+       "note": "<strong>หมายเหตุ:</strong> หากสมัครผ่านเบราว์เซอร์ ให้เปิด<strong>แท็บไม่ระบุตัวตน (Incognito)</strong> เพื่อไม่ให้ลิงก์แนะนำหาย และควร<strong>กรอกรหัสแนะนำ “backcomtrader”</strong> ตอนสมัครด้วย",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "standard",
+        "label": "Standard",
+        "spread": "Normal",
+        "url": "/th/go/vantage",
+        "code": "backcomtrader",
+        "perLot": "$10/ล็อต",
+        "best": false,
+        "ib": "32360186"
+       },
+       {
+        "key": "high_rebate",
+        "label": "รีเบตสูง",
+        "spread": "32-36",
+        "url": "/th/go/vantage",
+        "code": "backcomtrader",
+        "perLot": "$18/ล็อต",
+        "best": true,
+        "ib": "32360186"
+       }
+      ]
+     },
+     {
+      "name": "HFM",
+      "href": "/th/broker/hfm",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/05/hfm-300x300.jpg",
+       "webp": null,
+       "alt": "HFM"
+      },
+      "rating": "4.5",
+      "joined": "580 + เข้าร่วมแล้ว",
+      "hot": false,
+      "priority": true,
+      "code": {
+       "code": "p9o7f2ai25",
+       "url": "https://register.hfreg-vn.com/sv/vn/new-live-account/?refid=30513100&acid=p9o7f2ai25",
+       "label": "รหัสแนะนำ:"
+      },
+      "code2": {
+       "code": "30513100",
+       "label": "รหัสพาร์ตเนอร์ (IB ID)"
+      },
+      "rows": [
+       {
+        "label": "การจ่าย:",
+        "val": "รายวัน",
+        "hi": false
+       },
+       {
+        "label": "กลไก:",
+        "val": "สูงสุด $18/ล็อต",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "Hybrid",
+       "payout": "รายวัน",
+       "method": "บัญชีเทรด",
+       "minimum": "ไม่มีขั้นต่ำ",
+       "currency": "USD",
+       "time": "ช่วงเช้า"
+      },
+      "cta": [
+       {
+        "text": "+ สมัคร",
+        "href": "https://go.backcom.io/hfmmarkup?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-hfm",
+        "primary": true
+       },
+       {
+        "text": "คู่มือ",
+        "href": "/th/broker/hfm",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "TQRbnt-2XEQ",
+        "title": "วิธีลงทะเบียนบัญชี HFM ใหม่เพื่อรับรีเบต"
+       },
+       "have": {
+        "id": "m-flMkIyMsM",
+        "title": "วิธีย้าย IB ของ HFM มาที่ BackComTrader เพื่อรับรีเบต"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "ลงทะเบียนบัญชี HFM ผ่านลิงก์แนะนำของ BackComTrader HFM มี<strong>ลิงก์ 2 ประเภท</strong>ที่สเปรดต่างกัน: <strong>No Markup</strong> (สเปรดมาตรฐาน — Backcom <strong>$12/ล็อต</strong>) และ <strong>Markup 1</strong> (สเปรด SP43 — Backcom <strong>$18/ล็อต</strong>) — เลือกแบบที่เหมาะกับกลยุทธ์การเทรดของคุณ",
+          "<strong>ยืนยัน KYC (ยืนยันบัญชี)</strong> ด้วยเอกสารหนึ่งในสามประเภท ได้แก่ บัตรประชาชน ใบขับขี่ หรือหนังสือเดินทาง",
+          "ฝากเงินเข้าบัญชีแล้วเทรดตามปกติ"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "เปิดแอป HFM แล้วไปที่ <strong>Set Partner &amp; Campaign ID</strong>",
+          "กรอก Partner ID <strong>30513100</strong> สำหรับอัตราของลิงก์ Markup 1 ให้กรอก Campaign ID <strong>p9o7f2ai25</strong> ด้วย ส่วนลิงก์ No Markup ให้เว้นว่างไว้ แล้วกดยืนยัน",
+          "เปิด<strong>บัญชีเทรดใหม่</strong>ในกระเป๋าเงินนั้น — เฉพาะบัญชีที่เปิดหลังเปลี่ยนพาร์ตเนอร์เท่านั้นที่ได้รับรีเบต HFM ต้องการให้ช่วยตรวจสอบ? ส่งข้อความหาซัพพอร์ต BackComTrader ทาง WhatsApp หรือ Telegram (@backcomtrader_vn)"
+         ]
+        }
+       ],
+       "note": "<strong>หมายเหตุ:</strong> หากสมัครผ่านเบราว์เซอร์ ให้เปิด<strong>แท็บไม่ระบุตัวตน (Incognito)</strong> เพื่อไม่ให้ลิงก์แนะนำหาย และควร<strong>กรอกรหัสแนะนำของลิงก์ประเภทที่คุณเลือก</strong>ใต้ Choose Your HFM Rebates Link ตอนสมัครด้วย",
+       "haveCodes": [
+        "30513100",
+        "p9o7f2ai25"
+       ],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "no_markup",
+        "label": "No Markup",
+        "spread": "Normal",
+        "url": "https://go.backcom.io/hfm?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-hfm",
+        "code": "30513100",
+        "perLot": "$12/ล็อต",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_1",
+        "label": "Markup 1",
+        "spread": "SP43",
+        "url": "https://go.backcom.io/hfmmarkup?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-hfm",
+        "code": "p9o7f2ai25",
+        "perLot": "$18/ล็อต",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "ECMarkets",
+      "href": "/th/broker/ecmarkets",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/04/ec-markets-300x300.jpeg",
+       "webp": null,
+       "alt": "ECMarkets"
+      },
+      "rating": "4.4",
+      "joined": "190 + เข้าร่วมแล้ว",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "U4J3H",
+       "url": "https://go.backcom.io/ecmarkets",
+       "label": "รหัสแนะนำ:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "การจ่าย:",
+        "val": "ทันที",
+        "hi": false
+       },
+       {
+        "label": "กลไก:",
+        "val": "สูงสุด $38/ล็อต",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5"
+       ],
+       "type": "ECN",
+       "payout": "ทันที",
+       "method": "กระเป๋าเงิน IB ในพอร์ทัลลูกค้า EC Markets",
+       "minimum": "ไม่มีขั้นต่ำ",
+       "currency": null,
+       "time": "ภายในไม่กี่นาทีหลังปิดออเดอร์"
+      },
+      "cta": [
+       {
+        "text": "+ สมัคร",
+        "href": "https://go.backcom.io/ecmarkets?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-ecmarkets",
+        "primary": true
+       },
+       {
+        "text": "คู่มือ",
+        "href": "/th/broker/ecmarkets",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "djvEbJCScak",
+        "title": "วิธีลงทะเบียนบัญชี EC Markets ใหม่เพื่อรับรีเบต"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "ลงทะเบียนบัญชี ECMarkets ผ่านลิงก์แนะนำของ BackComTrader ECMarkets มี<strong>ลิงก์ 3 ประเภท</strong>ที่สเปรดต่างกัน: <strong>No Markup</strong> (รีเบต <strong>$18/ล็อต</strong>), <strong>Markup 1</strong> (+1 pip — <strong>$28/ล็อต</strong>) และ <strong>Markup 2</strong> (+2 pips — <strong>$38/ล็อต</strong>) — เลือกแบบที่เหมาะกับกลยุทธ์ของคุณ",
+          "<strong>ยืนยัน KYC</strong> ด้วยเอกสารอย่างใดอย่างหนึ่ง: บัตรประชาชน ใบขับขี่ หรือหนังสือเดินทาง",
+          "ฝากเงินและเทรดตามปกติ",
+          "ติดต่อทีมซัพพอร์ต BackComTrader (Telegram) เพื่อตั้งค่ารีเบตอัตโนมัติ"
+         ]
+        }
+       ],
+       "have": [],
+       "note": "<strong>หมายเหตุ:</strong> หากสมัครผ่านเบราว์เซอร์ ให้เปิด<strong>แท็บไม่ระบุตัวตน (Incognito)</strong> เพื่อไม่ให้ลิงก์แนะนำหาย และควร<strong>กรอกรหัสแนะนำของลิงก์ประเภทที่คุณเลือก</strong>ใต้ Choose Backcom Link ECMarkets ตอนสมัครด้วย",
+       "haveCodes": [],
+       "openNew": "EC Markets อนุญาตให้ผู้ใช้หนึ่งคนยืนยัน KYC ได้มากกว่าหนึ่งบัญชี จึงไม่จำเป็นต้องย้ายพาร์ตเนอร์ เปิดบัญชีใหม่ผ่านลิงก์ BackComTrader แล้วยืนยัน KYC ตามปกติเพื่อเริ่มรับรีเบต"
+      },
+      "links": [
+       {
+        "key": "no_markup",
+        "label": "No Markup",
+        "spread": "Normal",
+        "url": "https://go.backcom.io/ecmarkets-no-markup?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ecmarkets",
+        "code": "U4J3H",
+        "perLot": "$18/ล็อต",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_1",
+        "label": "Markup 1",
+        "spread": "+1 pip",
+        "url": "https://go.backcom.io/ecmarkets-markup-1?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ecmarkets",
+        "code": "8JKS7",
+        "perLot": "$28/ล็อต",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_2",
+        "label": "Markup 2",
+        "spread": "+2 pip",
+        "url": "https://go.backcom.io/ecmarkets?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ecmarkets",
+        "code": "8M5BL",
+        "perLot": "$38/ล็อต",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "IC Markets",
+      "href": "/th/broker/icmarkets",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/08/ICMarkets-300x300.png",
+       "webp": null,
+       "alt": "IC Markets"
+      },
+      "rating": "4.6",
+      "joined": "150 + เข้าร่วมแล้ว",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "95095",
+       "url": "https://ic.com/?camp=95095",
+       "label": "รหัสแนะนำ:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "การจ่าย:",
+        "val": "รายเดือน",
+        "hi": false
+       },
+       {
+        "label": "กลไก:",
+        "val": "สูงสุด $4/ล็อต",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "$4 / ล็อต"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "ECN",
+       "payout": "รายเดือน",
+       "method": "กระเป๋าเงิน BackComTrader",
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ สมัคร",
+        "href": "https://go.backcom.io/icmarkets?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-icmarkets",
+        "primary": true
+       },
+       {
+        "text": "คู่มือ",
+        "href": "/th/broker/icmarkets",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "HGNA5lq36ro",
+        "title": "วิธีลงทะเบียนบัญชี IC Markets ใหม่เพื่อรับรีเบต"
+       },
+       "have": {
+        "id": "SL4VmckipVE",
+        "title": "วิธีย้าย IB ของ IC Markets มาที่ BackComTrader เพื่อรับรีเบต"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "ลงทะเบียนบัญชี IC Markets ผ่านลิงก์แนะนำของ BackComTrader (รหัสพาร์ตเนอร์: <strong>95095</strong>)",
+          "<strong>ยืนยัน KYC</strong> ด้วยเอกสารอย่างใดอย่างหนึ่ง: บัตรประชาชน ใบขับขี่ หรือหนังสือเดินทาง",
+          "ฝากเงินและเทรดตามปกติ — ไม่ต้องทำอะไรเพิ่มเพื่อให้ติดตามรีเบต",
+          "รีเบตจะเข้ากระเป๋าเงิน BackComTrader ของคุณ<strong>รายเดือน ในช่วงต้นเดือน</strong>"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "ใช้<strong>อีเมลที่ลงทะเบียนไว้กับบัญชี IC Markets ของคุณตรงตามนั้น</strong> ส่งคำขอโอนย้าย IB (คลิกเพื่อคัดลอก):<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">ส่งถึง</span><span class=\"bc-cf-val\">partners.apac@ic.com</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"partners.apac@ic.com\" data-done=\"Copied\" aria-label=\"คัดลอก: ส่งถึง\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">หัวข้อ</span><span class=\"bc-cf-val\">Request to link IB 95095</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Request to link IB 95095\" data-done=\"Copied\" aria-label=\"คัดลอก: หัวข้อ\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">เนื้อหา</span><span class=\"bc-cf-val\">I would like to link my account profile to IB 95095 and unlink it from my current IB (if any).</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"I would like to link my account profile to IB 95095 and unlink it from my current IB (if any).\" data-done=\"Copied\" aria-label=\"คัดลอก: เนื้อหา\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "หลังส่งอีเมลแล้ว <strong>ให้แจ้งที่อยู่อีเมลเดียวกันนั้นให้ทีมซัพพอร์ต BackComTrader</strong> (<a href=\"https://backcom.io/th/contact-us\">ติดต่อเราที่นี่</a>) เพื่อให้เราติดตามกับโบรกเกอร์และขออนุมัติให้เร็วที่สุด",
+          "เมื่อ IC Markets ยืนยันการเชื่อมโยงกับ IB <strong>95095</strong> ทุกออเดอร์ที่ปิดตั้งแต่นั้นเป็นต้นไปจะได้รับรีเบต"
+         ]
+        }
+       ],
+       "note": "<strong>หมายเหตุ:</strong> หากสมัครผ่านเบราว์เซอร์ ให้เปิด<strong>แท็บไม่ระบุตัวตน (Incognito)</strong> เพื่อไม่ให้ลิงก์แนะนำหาย และควร<strong>กรอกรหัสแนะนำ “95095”</strong> ตอนสมัครด้วย",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "VTMarkets",
+      "href": "/th/broker/vtmarkets",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/04/vtmarkets.png",
+       "webp": null,
+       "alt": "VTMarkets"
+      },
+      "rating": "4.5",
+      "joined": "290 + เข้าร่วมแล้ว",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "0kpZyuRX",
+       "url": "https://vtm.pro/la5-com/vi/0kpZyuRX",
+       "label": "รหัสแนะนำ:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "การจ่าย:",
+        "val": "รายวัน",
+        "hi": false
+       },
+       {
+        "label": "กลไก:",
+        "val": "สูงสุด $64/ล็อต",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5"
+       ],
+       "type": "ECN",
+       "payout": "รายวัน",
+       "method": null,
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ สมัคร",
+        "href": "https://go.backcom.io/vtmarkets?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-vtmarkets",
+        "primary": true
+       },
+       {
+        "text": "คู่มือ",
+        "href": "/th/broker/vtmarkets",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "aQRmmTDcdFw",
+        "title": "วิธีลงทะเบียนบัญชี VT Markets ใหม่เพื่อรับรีเบต"
+       },
+       "have": {
+        "id": "J0FVsGg9o0Y",
+        "title": "วิธีย้าย IB ของ VT Markets มาที่ BackComTrader เพื่อรับรีเบต"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "ลงทะเบียนบัญชี VTMarkets ผ่านลิงก์แนะนำของ BackComTrader — เลือกลิงก์ <strong>STP</strong>, <strong>MVP</strong> หรือ <strong>EXP</strong> ใต้ <strong>Choose Backcom Link VTMarkets</strong> แต่ละลิงก์มีรหัสแนะนำของตัวเอง",
+          "<strong>ยืนยัน KYC</strong> ด้วยเอกสารอย่างใดอย่างหนึ่ง: บัตรประชาชน ใบขับขี่ หรือหนังสือเดินทาง",
+          "ฝากเงินและเทรดตามปกติ",
+          "ติดต่อทีมซัพพอร์ต BackComTrader (Telegram) เพื่อตั้งค่ารีเบตอัตโนมัติ"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "<strong>ตรวจสอบ IB ปัจจุบันของคุณ</strong> — บัญชีที่ลงทะเบียนไว้ก่อนหน้านี้มักผูกกับ IB รายอื่นอยู่ คุณอาจต้องเปิดบัญชีเทรดใหม่หรือโอนย้าย IB มาที่ BackComTrader",
+          "<strong>ติดต่อทีมซัพพอร์ต BackComTrader</strong> (Telegram) โดยใช้อีเมลที่ลงทะเบียนกับบัญชี VT Markets ของคุณ เพื่อให้เราประสานงานการโอนย้ายกับโบรกเกอร์",
+          "เมื่อยืนยันการเชื่อมโยงกับ BackComTrader แล้ว ทุกออเดอร์ที่ปิดตั้งแต่นั้นเป็นต้นไปจะได้รับรีเบตอัตโนมัติ"
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>สำคัญ:</strong><ol><li>ปิด<strong>ทุกสถานะที่เปิดอยู่</strong>ในบัญชีก่อนส่งคำขอโอนย้าย</li><li>เปิดคำขอได้ <strong>ครั้งละ 1 รายการ</strong>เท่านั้น เมื่อคำขอเสร็จสิ้นหรือถูกปฏิเสธแล้ว จึงจะส่งคำขอใหม่ได้หลังผ่านไป <strong>72 ชั่วโมง</strong></li><li>บัญชีลูกค้าแต่ละบัญชีเชื่อมโยงกับ<strong>ลิงก์พาร์ตเนอร์ได้เพียงหนึ่งลิงก์</strong> — คือหมายเลข IB/CPA ที่ใช้เปลี่ยนหรือเชื่อมโยง</li></ol>"
+        }
+       ],
+       "note": "<strong>หมายเหตุ:</strong> หากสมัครผ่านเบราว์เซอร์ ให้เปิด<strong>แท็บไม่ระบุตัวตน (Incognito)</strong> เพื่อไม่ให้ลิงก์แนะนำหาย และควร<strong>กรอกรหัสแนะนำของลิงก์ประเภทที่คุณเลือก</strong>ใต้ Choose Backcom Link VTMarkets ตอนสมัครด้วย",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "stp",
+        "label": "STP",
+        "spread": "22+",
+        "url": "https://go.backcom.io/vtmarkets-stp?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-vtmarkets",
+        "code": "5rOZp2V6",
+        "perLot": "$8.8/ล็อต",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "mvp",
+        "label": "MVP",
+        "spread": "27+",
+        "url": "https://go.backcom.io/vtmarkets-mvp?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-vtmarkets",
+        "code": "a3FO5Sqx",
+        "perLot": "$10.8/ล็อต",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "exp",
+        "label": "EXP",
+        "spread": "32+",
+        "url": "https://go.backcom.io/vtmarkets?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-vtmarkets",
+        "code": "0kpZyuRX",
+        "perLot": "$12.8/ล็อต",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "Ultima",
+      "href": "/th/broker/ultima",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/12/ultima-300x300.jpeg",
+       "webp": null,
+       "alt": "Ultima"
+      },
+      "rating": "4.4",
+      "joined": "100 + เข้าร่วมแล้ว",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "BX0KiiF3",
+       "url": "https://ultgo.com/la-com/ENGLISH/BX0KiiF3",
+       "label": "รหัสแนะนำ:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "การจ่าย:",
+        "val": "รายวัน",
+        "hi": false
+       },
+       {
+        "label": "กลไก:",
+        "val": "สูงสุด $22.4/ล็อต",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5"
+       ],
+       "type": "ECN",
+       "payout": "รายวัน",
+       "method": null,
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ สมัคร",
+        "href": "https://go.backcom.io/ultima?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-ultima",
+        "primary": true
+       },
+       {
+        "text": "คู่มือ",
+        "href": "/th/broker/ultima",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "dPt8TTLh76s",
+        "title": "วิธีลงทะเบียนบัญชี Ultima ใหม่เพื่อรับรีเบต"
+       },
+       "have": {
+        "id": "arLENB8rMUM",
+        "title": "วิธีย้าย IB ของ Ultima มาที่ BackComTrader เพื่อรับรีเบต"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "ลงทะเบียนบัญชี Ultima ผ่านลิงก์แนะนำของ BackComTrader Ultima มี<strong>ลิงก์ 3 ประเภท</strong>ที่สเปรดต่างกัน: <strong>No Markup</strong> (รีเบต <strong>$6.4/ล็อต</strong>), <strong>Markup 1</strong> (+1 pip — <strong>$14.4/ล็อต</strong>) และ <strong>Markup 2</strong> (+2 pips — <strong>$22.4/ล็อต</strong>) — เลือกแบบที่เหมาะกับกลยุทธ์ของคุณ",
+          "<strong>ยืนยัน KYC</strong> ด้วยเอกสารอย่างใดอย่างหนึ่ง: บัตรประชาชน ใบขับขี่ หรือหนังสือเดินทาง",
+          "ฝากเงินและเทรดตามปกติ",
+          "ติดต่อทีมซัพพอร์ต BackComTrader (Telegram) เพื่อตั้งค่ารีเบตอัตโนมัติ"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "ใช้<strong>อีเมลที่ลงทะเบียนไว้กับบัญชี Ultima ของคุณตรงตามนั้น</strong> ส่งอีเมลขอโอนย้าย IB (คลิกเพื่อคัดลอกแต่ละส่วน):<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">ส่งถึง</span><span class=\"bc-cf-val\">vietnam.cs@ultimamarkets.com</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"vietnam.cs@ultimamarkets.com\" data-done=\"Copied\" aria-label=\"คัดลอก: ส่งถึง\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">หัวข้อ</span><span class=\"bc-cf-val\">Please transfer me under IB 22592494</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Please transfer me under IB 22592494\" data-done=\"Copied\" aria-label=\"คัดลอก: หัวข้อ\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">เนื้อหา</span><span class=\"bc-cf-val\">Please transfer me under IB 22592494</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Please transfer me under IB 22592494\" data-done=\"Copied\" aria-label=\"คัดลอก: เนื้อหา\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "หลังส่งอีเมลแล้ว <strong>ให้แจ้งที่อยู่อีเมลของคุณให้ทีมซัพพอร์ต BackComTrader</strong> (Telegram) เพื่อให้เราติดตามกับโบรกเกอร์และขออนุมัติการโอนย้าย IB ให้เร็วที่สุด"
+         ]
+        }
+       ],
+       "note": "<strong>หมายเหตุ:</strong> หากสมัครผ่านเบราว์เซอร์ ให้เปิด<strong>แท็บไม่ระบุตัวตน (Incognito)</strong> เพื่อไม่ให้ลิงก์แนะนำหาย และควร<strong>กรอกรหัสแนะนำของลิงก์ประเภทที่คุณเลือก</strong>ใต้ Choose Backcom Link Ultima ตอนสมัครด้วย",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "no_markup",
+        "label": "No Markup",
+        "spread": "Normal",
+        "url": "https://go.backcom.io/ultima-no-markup?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ultima",
+        "code": "yQAiI3Gi",
+        "perLot": "$6.4/ล็อต",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_1",
+        "label": "Markup 1",
+        "spread": "+1 pip",
+        "url": "https://go.backcom.io/ultima1pips?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ultima",
+        "code": "P8K42x9R",
+        "perLot": "$14.4/ล็อต",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_2",
+        "label": "Markup 2",
+        "spread": "+2 pip",
+        "url": "https://go.backcom.io/ultima2pips?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ultima",
+        "code": "BX0KiiF3",
+        "perLot": "$22.4/ล็อต",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "Tickmill",
+      "href": "/th/broker/tickmill",
+      "logo": {
+       "src": "https://backcom.io/media/2026/11/tickmill-logo.webp",
+       "webp": null,
+       "alt": "Tickmill"
+      },
+      "rating": "4.5",
+      "joined": "",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "IB91051307_MT",
+       "url": "https://my.tickmill.com/?utm_campaign=ib_link&utm_content=IB91051307_MT&utm_medium=Open+Account&utm_source=link&lp=https%3A%2F%2Fmy.tickmill.com%2Fvi%2Fsign-up%2F",
+       "label": "รหัสแนะนำ:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "การจ่าย:",
+        "val": "ทุกวันจันทร์",
+        "hi": false
+       },
+       {
+        "label": "กลไก:",
+        "val": "สูงสุด $16/ล็อต",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "—"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "Hybrid",
+       "payout": "ทุกวันจันทร์",
+       "method": "บัญชีเทรด Tickmill ของคุณ",
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ สมัคร",
+        "href": "https://go.backcom.io/tickmill?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-tickmill",
+        "primary": true
+       },
+       {
+        "text": "คู่มือ",
+        "href": "/th/broker/tickmill",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "ลงทะเบียนบัญชี Tickmill ผ่านลิงก์แนะนำของ BackComTrader (รหัส IB <strong>IB91051307_MT</strong>)",
+          "<strong>ยืนยัน KYC</strong> ใน Tickmill Client Area",
+          "เปิดบัญชีเทรด <strong>Classic</strong> (ทอง <strong>$16/ล็อต</strong>) หรือ <strong>Raw</strong> (Forex และทอง <strong>$2/ล็อต</strong>) ฝากเงินอย่างน้อย $100 แล้วเทรดตามปกติ",
+          "ส่งหมายเลขบัญชีของคุณให้ทีมซัพพอร์ต BackComTrader ทาง WhatsApp หรือ Telegram เพื่อตรวจสอบ รีเบตจะจ่ายทุกวันจันทร์เข้าบัญชีเทรด Tickmill ของคุณ"
+         ]
+        }
+       ],
+       "have": [],
+       "note": "<strong>หมายเหตุ:</strong> หากสมัครผ่านเบราว์เซอร์ ให้ใช้<strong>แท็บไม่ระบุตัวตน (Incognito)</strong> เพื่อไม่ให้ลิงก์แนะนำหาย เมื่อเปิดบัญชีเทรด ให้ตรวจสอบว่าช่องรหัส IB (ถ้ามี) แสดง <strong>IB91051307_MT</strong> หากว่างอยู่ ให้พิมพ์รหัสนี้ลงไป",
+       "haveCodes": [],
+       "openNew": "Tickmill แทบไม่ย้ายบัญชีที่เป็นของพาร์ตเนอร์รายอื่นอยู่แล้ว หากคุณเทรดกับ Tickmill อยู่แล้ว ให้เปิดบัญชีเทรดเพิ่มใน Client Area แล้วกรอกรหัส IB IB91051307_MT เพื่อเริ่มรับรีเบต โดยไม่ต้องทำ KYC ใหม่"
+      },
+      "links": [
+       {
+        "key": "main",
+        "label": "ลิงก์ BackComTrader",
+        "spread": "Classic เริ่มที่ 1.6 pips · Raw เริ่มที่ 0.0 pips",
+        "url": "https://go.backcom.io/tickmill?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tickmill",
+        "code": "IB91051307_MT",
+        "perLot": "$16/ล็อต",
+        "best": false,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "TMGM",
+      "href": "/th/broker/tmgm",
+      "logo": {
+       "src": "https://backcom.io/media/2026/11/tmgm-logo.webp",
+       "webp": null,
+       "alt": "TMGM"
+      },
+      "rating": "4.4",
+      "joined": "",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "IB1750391361F",
+       "url": "https://portal.tmgm.com/register?r_code=IB1750391361F",
+       "label": "รหัสแนะนำ:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "การจ่าย:",
+        "val": "รายวัน",
+        "hi": false
+       },
+       {
+        "label": "กลไก:",
+        "val": "สูงสุด $18.4/ล็อต",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "—"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": null,
+       "payout": "รายวัน",
+       "method": "บัญชีเทรด TMGM",
+       "minimum": "ไม่มีขั้นต่ำ",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ สมัคร",
+        "href": "https://go.backcom.io/tmgm-standard?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-tmgm",
+        "primary": true
+       },
+       {
+        "text": "คู่มือ",
+        "href": "/th/broker/tmgm",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "เลือกลิงก์แนะนำของ BackComTrader ให้ตรงกับประเภทบัญชีของคุณ: <strong>Standard</strong> (รหัส <strong>IB1750391361F</strong> สเปรดกว้างกว่า รีเบตสูงกว่า), <strong>Classic</strong> (IB1750391361G), <strong>Edge</strong> (IB1750391361K) หรือ <strong>Pro</strong> (IB1750391361I)",
+          "ลงทะเบียนโปรไฟล์ TMGM ของคุณที่ portal.tmgm.com และ<strong>ยืนยัน KYC</strong> ใน Client Portal",
+          "เปิดบัญชี MT4 หรือ MT5 ตามประเภทที่ลิงก์นั้นรองรับ ฝากเงิน (ตั้งแต่ $100 สำหรับ Classic และ Edge) แล้วเทรดตามปกติ",
+          "ส่งหมายเลขบัญชีของคุณให้ทีมซัพพอร์ต BackComTrader ทาง WhatsApp หรือ Telegram เพื่อตรวจสอบ TMGM จะโอนรีเบตเข้าบัญชีเทรดของคุณ<strong>รายวัน</strong>"
+         ]
+        }
+       ],
+       "have": [],
+       "note": "<strong>หมายเหตุ:</strong> บัญชีแต่ละประเภทมี<strong>ลิงก์และรหัส IB ของตัวเอง</strong> (Standard IB1750391361F, Classic IB1750391361G, Edge IB1750391361K, Pro IB1750391361I) ดังนั้นโปรดเลือกให้ถูกต้องก่อนสมัคร หากลงทะเบียนผ่านเบราว์เซอร์ ให้ใช้<strong>แท็บไม่ระบุตัวตน (Incognito)</strong> เพื่อไม่ให้ลิงก์แนะนำหาย และตรวจสอบว่าช่องรหัสพาร์ตเนอร์ (ถ้ามี) แสดงรหัสของประเภทบัญชีนั้น",
+       "haveCodes": [],
+       "openNew": "บัญชี TMGM ที่มีอยู่เดิมจะไม่ได้รับรีเบตผ่าน BackComTrader หากคุณเทรดกับ TMGM อยู่แล้ว ให้เปิดโปรไฟล์ใหม่ด้วยอีเมลอื่นผ่านลิงก์ BackComTrader แล้วยืนยัน KYC ตามปกติเพื่อเริ่มรับรีเบต"
+      },
+      "links": [
+       {
+        "key": "standard",
+        "label": "Standard",
+        "spread": "สเปรดกว้างกว่า Classic รีเบตสูงกว่า",
+        "url": "https://go.backcom.io/tmgm-standard?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361F",
+        "perLot": "$18.4/ล็อต",
+        "best": true,
+        "ib": null
+       },
+       {
+        "key": "classic",
+        "label": "Classic",
+        "spread": "สเปรดเริ่มที่ 1.0 pip ไม่มีค่าคอมมิชชั่น",
+        "url": "https://go.backcom.io/tmgm-classic?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361G",
+        "perLot": "$3.2/ล็อต",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "edge",
+        "label": "Edge",
+        "spread": "สเปรดเริ่มที่ 0.0 pips + ค่าคอมมิชชั่น",
+        "url": "https://go.backcom.io/tmgm-edge?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361K",
+        "perLot": "$1.6/ล็อต",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "pro",
+        "label": "Pro",
+        "spread": "ใช้รหัส IB ของตัวเอง สเปรดทองกว้างกว่า Classic",
+        "url": "https://go.backcom.io/tmgm-pro?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361I",
+        "perLot": "$8/ล็อต",
+        "best": false,
+        "ib": null
+       }
+      ]
+     }
+    ],
+    "notice": null,
+    "all": null
+   }
+  ]
+ },
+ "ui": {
+  "copy": "คัดลอก",
+  "copied": "คัดลอกแล้ว",
+  "more": "ดูเพิ่มเติม",
+  "allExchanges": "เอ็กซ์เชนจ์ทั้งหมด",
+  "consult": "ขอคำปรึกษาฟรี",
+  "calcBroker": "เลือกโบรกเกอร์",
+  "calcMonth": "ต่อเดือน",
+  "calcYear": "ต่อปี",
+  "calcCta": "เริ่มรับรีเบต",
+  "perLot": "/lot",
+  "faqCta": "ยังมีคำถามอยู่ใช่ไหม?",
+  "stats": "ตัวเลขจริง",
+  "readMore": "อ่าน",
+  "allPosts": "บทความทั้งหมด",
+  "allBonus": "โปรโมชั่นทั้งหมด",
+  "quick": "ลิงก์ด่วน",
+  "heroSub": "รับค่าคอมมิชชั่น IB คืนสูงสุด 100% จากการเทรด Forex และรับค่าธรรมเนียมการเทรด Crypto คืนสูงสุด 60% ด้วยโค้ดพาร์ตเนอร์ของ BackComTrader — อัตโนมัติ โปร่งใส และตลอดชีพ"
+ },
+ "exAllHref": null,
+ "cmp": {
+  "title": "มีรีเบต vs ไม่มีรีเบต",
+  "cards": [
+   {
+    "kind": "bad",
+    "eyebrow": "ไม่มีรีเบต",
+    "title": "สมัครผ่าน KOL หรือสมัครเอง",
+    "items": [
+     "กลายเป็นค่าคอมมิชชั่นของ KOL",
+     "โบรกเกอร์เก็บไว้ทั้งหมด",
+     "ไม่มีทางได้คืน",
+     "ติดตามเงินไม่ได้"
+    ],
+    "foot": {
+     "label": "คุณได้คืน",
+     "val": "$0"
+    },
+    "btn": {
+     "text": "ดูว่าคุณเสียไปเท่าไหร่",
+     "href": "#bc-calc"
+    }
+   },
+   {
+    "kind": "good",
+    "eyebrow": "รีเบต",
+    "title": "สมัครผ่าน BackComTrader",
+    "items": [
+     "พาร์ตเนอร์อย่างเป็นทางการ ค่าคอมมิชชั่นสูงกว่า",
+     "ค่าคอมมิชชั่นส่วนใหญ่คืนให้คุณ",
+     "อัตโนมัติ ต่อเนื่อง ตลอดชีพ",
+     "ติดตามแบบเรียลไทม์บนแดชบอร์ดของคุณ"
+    ],
+    "foot": {
+     "label": "คุณได้คืน",
+     "val": "คืนค่าคอมมิชชั่น IB สูงสุด 100%"
+    },
+    "btn": {
+     "text": "รับรีเบตทันที",
+     "href": "#"
+    }
+   }
+  ],
+  "sub": "ปริมาณการเทรดเท่ากัน แต่ต้นทุนต่อออเดอร์ต่ำลงเมื่อคุณได้รับรีเบต"
+ },
+ "cmpCtaHref": "#san"
+}

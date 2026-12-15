@@ -1,0 +1,247 @@
+{
+ "title": "無料FXツール: 経済指標カレンダー、ロットサイズ | BackComTrader",
+ "description": "登録不要で使える無料のFXツール6種: 経済指標カレンダー、ポジションサイズ計算機、市場の取引時間、ローソク足パターン、恐怖と強欲指数、リベート率の比較。",
+ "crumbAria": "ツール",
+ "crumbs": [
+  {
+   "label": "ホーム",
+   "href": "/ja"
+  },
+  {
+   "label": "ツール",
+   "href": null
+  }
+ ],
+ "eyebrow": "無料ツール7種",
+ "h1": "トレーダーのための無料FXツール",
+ "lead": "取引セッションの前後や最中に役立つ無料ツールをそろえました。ニュースカレンダーの確認、流動性の高い時間帯の把握、リスクに応じたポジションサイズの算出、ローソク足パターンの見極め、ブローカーのリベート比較まで行えます。ブラウザ上で動作し、登録は不要です。",
+ "chips": [
+  {
+   "text": "無料・登録不要",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12.5 4.5 4.5L19 7\"></path></svg>"
+  },
+  {
+   "text": "ブラウザで動作",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12.5 4.5 4.5L19 7\"></path></svg>"
+  },
+  {
+   "text": "モバイル対応",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12.5 4.5 4.5L19 7\"></path></svg>"
+  }
+ ],
+ "ctas": [
+  {
+   "href": "/ja/tools/economic-calendar",
+   "label": "経済指標カレンダーを開く",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 6l6 6-6 6\"></path></svg>"
+  },
+  {
+   "href": "#cong-cu",
+   "label": "すべてのツールを見る",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 5v14\"></path><path d=\"m6 13 6 6 6-6\"></path></svg>"
+  }
+ ],
+ "secs": [
+  {
+   "id": "cong-cu",
+   "h2": "目的に合わせてツールを選ぶ",
+   "p": "各ツールは、トレーディングのルーティンの中で1つの役割を担います。"
+  },
+  {
+   "id": "",
+   "h2": "毎回の取引前に行う5ステップ",
+   "p": "ツールを順番に使うことで、衝動的なエントリーを減らせます。"
+  },
+  {
+   "id": "",
+   "h2": "関連ガイド",
+   "p": ""
+  },
+  {
+   "id": "cau-hoi-thuong-gap",
+   "h2": "よくある質問",
+   "p": "お探しの答えが見つかりませんか? TelegramまたはWhatsAppでBackComTraderのサポートチームまでご連絡ください。"
+  }
+ ],
+ "groups": [
+  {
+   "h3": "相場を把握する",
+   "p": "重要なニュースと、最も流動性の高い時間帯を事前に確認できます。",
+   "cards": [
+    {
+     "href": "/ja/tools/economic-calendar",
+     "img": "/tools/forex-economic-calendar-news-events-768x432.jpg",
+     "alt": "相場を動かすニュースイベントを掲載した経済指標カレンダー",
+     "icon": "",
+     "title": "経済指標カレンダー",
+     "text": "本日と今後30日間の経済指標: NFP、CPI、FOMC。重要度や通貨で絞り込めます。",
+     "open": "ツールを開く"
+    },
+    {
+     "href": "/ja/tools/forex-market-hours",
+     "img": "/tools/forex-market-hours-sessions-clock-768x432.jpg",
+     "alt": "シドニー、東京、ロンドン、ニューヨークの各セッションを示すFX市場の取引時間の時計",
+     "icon": "",
+     "title": "FX市場の取引時間",
+     "text": "シドニー、東京、ロンドン、ニューヨークの各セッションのオープン・クローズ時刻を、お使いのタイムゾーンで表示。カウントダウンとセッションの重なりも確認できます。",
+     "open": "ツールを開く"
+    },
+    {
+     "href": "/ja/tools/fear-greed-index",
+     "img": "/tools/crypto-fear-greed-index-gauge-768x432.jpg",
+     "alt": "暗号資産の恐怖と強欲指数のゲージ",
+     "icon": "",
+     "title": "恐怖と強欲指数",
+     "text": "暗号資産市場の本日のセンチメントを毎日更新。30日間の推移と読み方も紹介します。",
+     "open": "ツールを開く"
+    }
+   ]
+  },
+  {
+   "h3": "リスク管理と分析",
+   "p": "適切なサイズでエントリーし、値動きのシグナルを読み取ります。",
+   "cards": [
+    {
+     "href": "/ja/tools/position-size-calculator",
+     "img": "/tools/forex-position-size-calculator-lot-risk-768x432.jpg",
+     "alt": "FXポジションサイズ計算機: リスク率と損切り幅からロットサイズを算出",
+     "icon": "",
+     "title": "ポジションサイズ計算機",
+     "text": "残高、リスク%、損切り幅を入力すると、1%ルールにもとづいてEURUSD、USDJPY、ゴールドに適したロットサイズがわかります。",
+     "open": "ツールを開く"
+    },
+    {
+     "href": "/ja/tools/candlestick-patterns",
+     "img": "/tools/forex-candlestick-patterns-flashcards-768x432.jpg",
+     "alt": "ローソク足パターンのフラッシュカード: 十字線、ハンマー、包み足、流れ星",
+     "icon": "",
+     "title": "ローソク足パターン",
+     "text": "ローソク足パターン44種とチャートパターン9種をフラッシュカードで学べます。意味、例、損切り、利確を掲載。",
+     "open": "ツールを開く"
+    }
+   ]
+  },
+  {
+   "h3": "取引コストを下げる",
+   "p": "リベートで、取引ごとのコストの一部を取り戻せます。",
+   "cards": [
+    {
+     "href": "/ja/so-sanh-hoan-phi-cac-san",
+     "img": "/tools/compare-forex-broker-rebates-768x432.jpg",
+     "alt": "FXブローカーのリベートを並べて比較し、最も高いレートを見つける",
+     "icon": "",
+     "title": "ブローカーのリベート比較",
+     "text": "Exness、XM、HFM、Vantage、ECMarketsなどの最大リベートを、自動更新で並べ替えて表示します。",
+     "open": "ツールを開く"
+    },
+    {
+     "href": "/ja/tools/account-checker",
+     "img": "",
+     "alt": "",
+     "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>",
+     "title": "口座チェッカー",
+     "text": "あなたの口座はBackComTrader配下ですか?",
+     "open": "ツールを開く"
+    },
+    {
+     "app": true,
+     "href": "/app/register",
+     "eyebrow": "BackComTraderアプリ",
+     "title": "BackComTraderアプリでリベートを確認",
+     "text": "口座がBackComTraderに連携されているかを確認し、ブローカー別・日別にリベートを追跡できます。",
+     "cta": "BackComTraderアプリを開く"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "n": "01",
+   "h3": "ニュースを確認する",
+   "p": "NFP、CPI、FOMCの発表直前でのエントリーは避けましょう。",
+   "href": "/ja/tools/economic-calendar",
+   "link": "経済指標カレンダー"
+  },
+  {
+   "n": "02",
+   "h3": "セッションを選ぶ",
+   "p": "市場の流動性が高い時間帯、特にセッションが重なる時間帯に取引しましょう。",
+   "href": "/ja/tools/forex-market-hours",
+   "link": "FX市場の取引時間"
+  },
+  {
+   "n": "03",
+   "h3": "ポジションサイズを決める",
+   "p": "1回の取引での最大損失は、残高の約1%に抑えましょう。",
+   "href": "/ja/tools/position-size-calculator",
+   "link": "ポジションサイズ計算機"
+  },
+  {
+   "n": "04",
+   "h3": "シグナルを確認する",
+   "p": "エントリーの前に、重要な価格水準でローソク足パターンを確認しましょう。",
+   "href": "/ja/tools/candlestick-patterns",
+   "link": "ローソク足パターン"
+  },
+  {
+   "n": "05",
+   "h3": "コストを削減する",
+   "p": "リベートのあるブローカーで取引すると、取引ごとのコストの一部を取り戻せます。",
+   "href": "/ja/so-sanh-hoan-phi-cac-san",
+   "link": "ブローカーのリベート比較"
+  }
+ ],
+ "guides": [
+  {
+   "href": "/ja/forex-money-management-1-percent-rule-lot-size",
+   "cat": "リスクと心理",
+   "color": "rgb(134, 239, 172)",
+   "title": "FXの資金管理: 1%ルールの計算式とロットサイズの求め方",
+   "with": "ポジションサイズ計算機と併せてご活用ください"
+  },
+  {
+   "href": "/ja/what-is-fomc-meeting-schedule-2026",
+   "cat": "ファンダメンタル分析",
+   "color": "rgb(255, 107, 96)",
+   "title": "FOMCとは? 2026年の開催スケジュールと取引のしかた",
+   "with": "経済指標カレンダーと併せてご活用ください"
+  },
+  {
+   "href": "/ja/what-is-nonfarm-payrolls-how-to-read-nfp",
+   "cat": "ファンダメンタル分析",
+   "color": "rgb(255, 107, 96)",
+   "title": "非農業部門雇用者数とは? 米国NFPレポートの読み方",
+   "with": "経済指標カレンダーと併せてご活用ください"
+  }
+ ],
+ "faq": {
+  "h2": "よくある質問",
+  "p": "お探しの答えが見つかりませんか? TelegramまたはWhatsAppでBackComTraderのサポートチームまでご連絡ください。",
+  "items": [
+   {
+    "q": "BackComTraderのツールは無料ですか?",
+    "a": "はい。7つのツールはすべて無料で、アカウントなしでブラウザ上で使えます。"
+   },
+   {
+    "q": "経済指標カレンダーはどのタイムゾーンですか?",
+    "a": "日本語版のカレンダーは、お使いのブラウザのタイムゾーンで時刻を表示し、使用しているタイムゾーンも明示します。各イベントには、重要度、予想値、前回値が表示されます。"
+   },
+   {
+    "q": "ポジションサイズの1%ルールとは?",
+    "a": "1回の取引でリスクにさらすのは、残高の最大1%までというルールです。計算機はその金額を、損切り幅とpip価値で割ってロットサイズを求めます。"
+   },
+   {
+    "q": "取引時間は夏時間に対応していますか?",
+    "a": "はい。セッション時刻は、オーストラリア、英国、米国の夏時間のスケジュールに自動で追従します。"
+   },
+   {
+    "q": "リベートはどこで確認できますか?",
+    "a": "BackComTraderアプリで確認できます。口座がBackComTraderに連携されているかを確認し、ブローカー別・日別のリベートを見られます。"
+   }
+  ]
+ },
+ "marketNow": {
+  "title": "現在の市場",
+  "top": "最高リベート$38/lotECMarkets · XAUUSD"
+ }
+}

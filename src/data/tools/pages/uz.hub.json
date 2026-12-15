@@ -1,0 +1,247 @@
+{
+ "title": "Bepul Forex vositalari: iqtisodiy taqvim, lot hajmi | BackComTrader",
+ "description": "Ro‘yxatdan o‘tmasdan 6 ta bepul forex vositasidan foydalaning: iqtisodiy taqvim, pozitsiya hajmi kalkulyatori, bozor soatlari, yapon shamlari naqshlari, Qo‘rquv va ochko‘zlik indeksi hamda rebeyt stavkalari.",
+ "crumbAria": "Vositalar",
+ "crumbs": [
+  {
+   "label": "Bosh sahifa",
+   "href": "/uz"
+  },
+  {
+   "label": "Vositalar",
+   "href": null
+  }
+ ],
+ "eyebrow": "7 ta bepul vosita",
+ "h1": "Treyderlar uchun bepul Forex vositalari",
+ "lead": "Savdo sessiyasidan oldin va savdo paytida tayyorgarlik ko‘rish uchun bepul vositalar to‘plami: yangiliklar taqvimini ko‘ring, likvid soatlarni tanlang, pozitsiya hajmini xavfga qarab hisoblang, yapon shamlari naqshlarini aniqlang va brokerlarning rebeytlarini taqqoslang. Brauzeringizda ishlaydi, ro‘yxatdan o‘tish shart emas.",
+ "chips": [
+  {
+   "text": "Bepul, ro‘yxatdan o‘tish shart emas",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12.5 4.5 4.5L19 7\"></path></svg>"
+  },
+  {
+   "text": "Brauzeringizda ishlaydi",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12.5 4.5 4.5L19 7\"></path></svg>"
+  },
+  {
+   "text": "Telefonda ham qulay ishlaydi",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12.5 4.5 4.5L19 7\"></path></svg>"
+  }
+ ],
+ "ctas": [
+  {
+   "href": "/uz/tools/economic-calendar",
+   "label": "Iqtisodiy taqvimni ochish",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 6l6 6-6 6\"></path></svg>"
+  },
+  {
+   "href": "#cong-cu",
+   "label": "Barcha vositalarni ko‘rish",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 5v14\"></path><path d=\"m6 13 6 6 6-6\"></path></svg>"
+  }
+ ],
+ "secs": [
+  {
+   "id": "cong-cu",
+   "h2": "Vositani ehtiyojingizga qarab tanlang",
+   "p": "Har bir vosita savdo jarayonidagi bitta vazifani hal qiladi."
+  },
+  {
+   "id": "",
+   "h2": "Har bir savdodan oldin 5 bosqichli tartib",
+   "p": "Shoshilinch kirishlarni kamaytirish uchun vositalardan shu tartibda foydalaning."
+  },
+  {
+   "id": "",
+   "h2": "Tegishli qo‘llanmalar",
+   "p": ""
+  },
+  {
+   "id": "cau-hoi-thuong-gap",
+   "h2": "Ko‘p so‘raladigan savollar",
+   "p": "Javobni topa olmadingizmi? BackComTrader qo‘llab-quvvatlash jamoasiga Telegram yoki WhatsApp orqali yozing."
+  }
+ ],
+ "groups": [
+  {
+   "h3": "Bozorni kuzating",
+   "p": "Muhim yangiliklar va eng likvid soatlarni oldindan biling.",
+   "cards": [
+    {
+     "href": "/uz/tools/economic-calendar",
+     "img": "/tools/forex-economic-calendar-news-events-768x432.jpg",
+     "alt": "Bozorga ta’sir qiluvchi yangilik voqealari ko‘rsatilgan iqtisodiy taqvim",
+     "icon": "",
+     "title": "Iqtisodiy taqvim",
+     "text": "Bugungi va keyingi 30 kundagi iqtisodiy voqealar: NFP, CPI, FOMC. Ta’sir darajasi va valyuta bo‘yicha filtrlang.",
+     "open": "Vositani ochish"
+    },
+    {
+     "href": "/uz/tools/forex-market-hours",
+     "img": "/tools/forex-market-hours-sessions-clock-768x432.jpg",
+     "alt": "Sidney, Tokio, London va Nyu-York sessiyalari ko‘rsatilgan Forex bozori soatlari",
+     "icon": "",
+     "title": "Forex bozori soatlari",
+     "text": "Sidney, Tokio, London va Nyu-York sessiyalarining ochilish va yopilish vaqtlari sizning vaqt mintaqangizda, teskari hisob va kesishuvlar bilan.",
+     "open": "Vositani ochish"
+    },
+    {
+     "href": "/uz/tools/fear-greed-index",
+     "img": "/tools/crypto-fear-greed-index-gauge-768x432.jpg",
+     "alt": "Kripto Qo‘rquv va ochko‘zlik indeksi o‘lchagichi",
+     "icon": "",
+     "title": "Qo‘rquv va ochko‘zlik indeksi",
+     "text": "Kripto bozorining bugungi kayfiyati, har kuni yangilanadi, 30 kunlik tarix va uni qanday o‘qish kerakligi bilan.",
+     "open": "Vositani ochish"
+    }
+   ]
+  },
+  {
+   "h3": "Xavfni boshqarish va tahlil",
+   "p": "To‘g‘ri hajm bilan kiring va narx signallarini o‘qing.",
+   "cards": [
+    {
+     "href": "/uz/tools/position-size-calculator",
+     "img": "/tools/forex-position-size-calculator-lot-risk-768x432.jpg",
+     "alt": "Forex pozitsiya hajmi kalkulyatori: xavf foizi va stop-lossdan lot hajmi",
+     "icon": "",
+     "title": "Pozitsiya hajmi kalkulyatori",
+     "text": "Balans, xavf foizi va stop-lossni kiriting va 1% qoidasi bo‘yicha EURUSD, USDJPY hamda oltin uchun to‘g‘ri lot hajmini oling.",
+     "open": "Vositani ochish"
+    },
+    {
+     "href": "/uz/tools/candlestick-patterns",
+     "img": "/tools/forex-candlestick-patterns-flashcards-768x432.jpg",
+     "alt": "Yapon shamlari naqshlari flesh-kartalari: Doji, Hammer, Engulfing, Shooting Star",
+     "icon": "",
+     "title": "Yapon shamlari naqshlari",
+     "text": "44 ta yapon shamlari naqshi va 9 ta grafik naqshi flesh-kartalar ko‘rinishida: ma’nosi, misollar, stop-loss va take-profit.",
+     "open": "Vositani ochish"
+    }
+   ]
+  },
+  {
+   "h3": "Savdo xarajatlarini kamaytiring",
+   "p": "Rebeyt orqali har bir savdo xarajatining bir qismini qaytarib oling.",
+   "cards": [
+    {
+     "href": "/uz/so-sanh-hoan-phi-cac-san",
+     "img": "/tools/compare-forex-broker-rebates-768x432.jpg",
+     "alt": "Forex brokerlari rebeytlarini yonma-yon taqqoslang va eng yaxshi stavkani toping",
+     "icon": "",
+     "title": "Brokerlar rebeytlarini taqqoslash",
+     "text": "Exness, XM, HFM, Vantage, ECMarkets va boshqalardagi maksimal rebeytlar, tartiblangan va avtomatik yangilanadi.",
+     "open": "Vositani ochish"
+    },
+    {
+     "href": "/uz/tools/account-checker",
+     "img": "",
+     "alt": "",
+     "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>",
+     "title": "Hisobni tekshirish",
+     "text": "Hisobingiz BackComTrader ostidami?",
+     "open": "Vositani ochish"
+    },
+    {
+     "app": true,
+     "href": "/app/register",
+     "eyebrow": "BackComTrader App",
+     "title": "Rebeytlaringizni BackComTrader App’da tekshiring",
+     "text": "Hisobingiz BackComTrader’ga ulanganligini ko‘ring va rebeytlarni broker hamda kun bo‘yicha kuzating.",
+     "cta": "BackComTrader App’ni ochish"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "n": "01",
+   "h3": "Yangiliklarni tekshiring",
+   "p": "NFP, CPI yoki FOMC e’lonlaridan oldin kirishdan saqlaning.",
+   "href": "/uz/tools/economic-calendar",
+   "link": "Iqtisodiy taqvim"
+  },
+  {
+   "n": "02",
+   "h3": "Sessiyani tanlang",
+   "p": "Bozor likvid bo‘lganda, ayniqsa sessiyalar kesishganda savdo qiling.",
+   "href": "/uz/tools/forex-market-hours",
+   "link": "Forex bozori soatlari"
+  },
+  {
+   "n": "03",
+   "h3": "Pozitsiya hajmini hisoblang",
+   "p": "Har bir savdodagi maksimal zararni balansingizning taxminan 1% atrofida saqlang.",
+   "href": "/uz/tools/position-size-calculator",
+   "link": "Pozitsiya hajmi kalkulyatori"
+  },
+  {
+   "n": "04",
+   "h3": "Signalni tasdiqlang",
+   "p": "Kirishdan oldin muhim narx darajalarida yapon shamlari naqshlarini tekshiring.",
+   "href": "/uz/tools/candlestick-patterns",
+   "link": "Yapon shamlari naqshlari"
+  },
+  {
+   "n": "05",
+   "h3": "Xarajatni kamaytiring",
+   "p": "Har bir savdo xarajatining bir qismini qaytarib olish uchun rebeyt beradigan broker orqali savdo qiling.",
+   "href": "/uz/so-sanh-hoan-phi-cac-san",
+   "link": "Brokerlar rebeytlarini taqqoslash"
+  }
+ ],
+ "guides": [
+  {
+   "href": "/uz/forex-money-management-1-percent-rule-lot-size",
+   "cat": "Xavf va psixologiya",
+   "color": "rgb(134, 239, 172)",
+   "title": "Forex pul boshqaruvi: 1% qoidasi formulasi va lot hajmini qanday hisoblash",
+   "with": "Pozitsiya hajmi kalkulyatori bilan birga"
+  },
+  {
+   "href": "/uz/what-is-fomc-meeting-schedule-2026",
+   "cat": "Fundamental tahlil",
+   "color": "rgb(255, 107, 96)",
+   "title": "FOMC nima? 2026-yil yig‘ilishlar jadvali va u bilan qanday savdo qilish",
+   "with": "Iqtisodiy taqvim bilan birga"
+  },
+  {
+   "href": "/uz/what-is-nonfarm-payrolls-how-to-read-nfp",
+   "cat": "Fundamental tahlil",
+   "color": "rgb(255, 107, 96)",
+   "title": "Nonfarm Payrolls nima? AQShning NFP hisobotini qanday o‘qish kerak",
+   "with": "Iqtisodiy taqvim bilan birga"
+  }
+ ],
+ "faq": {
+  "h2": "Ko‘p so‘raladigan savollar",
+  "p": "Javobni topa olmadingizmi? BackComTrader qo‘llab-quvvatlash jamoasiga Telegram yoki WhatsApp orqali yozing.",
+  "items": [
+   {
+    "q": "BackComTrader vositalari bepulmi?",
+    "a": "Ha. Barcha 7 ta vosita bepul, brauzeringizda ishlaydi va hisob ochish shart emas."
+   },
+   {
+    "q": "Iqtisodiy taqvim qaysi vaqt mintaqasidan foydalanadi?",
+    "a": "Taqvim vaqtni brauzeringizning vaqt mintaqasida ko‘rsatadi va aynan qaysi mintaqa ishlatilayotganini yozib qo‘yadi. Har bir voqea uchun ta’sir darajasi, prognoz va oldingi qiymat ko‘rsatiladi."
+   },
+   {
+    "q": "Pozitsiya hajmini aniqlashda 1% qoidasi nima?",
+    "a": "Har bir savdoda balansingizning ko‘pi bilan 1% ini xavf ostiga qo‘yasiz. Kalkulyator shu summani stop-loss masofasi va pip qiymatiga bo‘lib, lot hajmini chiqaradi."
+   },
+   {
+    "q": "Bozor soatlari yozgi vaqtga o‘tishni hisobga oladimi?",
+    "a": "Ha. Sessiya vaqtlari Avstraliya, Buyuk Britaniya va AQShning yozgi vaqtga o‘tish jadvallariga o‘zi avtomatik moslashadi."
+   },
+   {
+    "q": "Rebeytlarimni qayerda tekshirsam bo‘ladi?",
+    "a": "BackComTrader App’da: hisobingiz BackComTrader’ga ulanganligini tekshiring va rebeytlarni broker hamda kun bo‘yicha ko‘ring."
+   }
+  ]
+ },
+ "marketNow": {
+  "title": "Hozirgi bozor",
+  "top": "Eng yuqori rebeyt$38/lotECMarkets · XAUUSD"
+ }
+}

@@ -9,6 +9,7 @@
 //            (root + code) credits BackComTrader's share; exchanges in "auto" mode are recorded only.
 import { createHash } from 'node:crypto';
 import { tx } from '../lib/db.mjs';
+import { tplLang } from '../lib/langs.mjs';
 import { HttpError } from '../lib/http.mjs';
 import { toCents, fmt, num } from '../lib/money.mjs';
 import { computeRebate, parseRules } from '../lib/rebates.mjs';
@@ -255,7 +256,7 @@ export class Affiliate {
     const user = this.q.user.get(userId);
     if (!user) return;
     const balance = this.app.ledger.wallet(userId).balance_cents;
-    this.app.notifier.user(user, 'cashback', user.locale === 'en'
+    this.app.notifier.user(user, 'cashback', tplLang(user.locale) === 'en'
       ? `${fmt(cents)} USDT rebate from ${exchange.name} (${period}) was credited to your wallet.`
       : `Đã cộng ${fmt(cents)} USDT hoàn phí ${exchange.name} (${period}) vào ví.`, {
       link: '/app/rebates/transactions', exchangeId: exchange.id,

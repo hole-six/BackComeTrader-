@@ -1,0 +1,210 @@
+{
+ "title": "캔들스틱 패턴 치트시트: 44가지 패턴 | BackComTrader",
+ "description": "인터랙티브 캔들스틱 패턴 치트시트: 플래시카드로 보는 캔들 패턴 44종과 차트 패턴 9종, 각각 예시 차트, 진입, 손절, 목표가를 제공합니다.",
+ "crumbs": [
+  {
+   "label": "홈",
+   "href": "/ko"
+  },
+  {
+   "label": "도구",
+   "href": "/ko/tools"
+  },
+  {
+   "label": "캔들스틱 패턴 — 캔들스틱 44종 & 차트 패턴 9종 플래시카드",
+   "href": null
+  }
+ ],
+ "crumbAria": "도구",
+ "h1": "캔들스틱 패턴 — 캔들스틱 44종 & 차트 패턴 9종 플래시카드",
+ "badge": "",
+ "lead": "플래시카드로 일본 캔들스틱 패턴 44종과 차트 패턴 9종 읽는 법을 익혀 보세요. 패턴마다 예시 차트, 진입, 손절, 익절을 확인할 수 있습니다.",
+ "howto": {
+  "label": "사용 방법",
+  "href": "#how-to-use"
+ },
+ "toolAttr": "candlestick-patterns",
+ "guide": {
+  "id": "how-to-use",
+  "h2": "캔들스틱 패턴 플래시카드 사용 방법",
+  "intro": [
+   "<p>이 덱은 일본 캔들스틱 패턴 44종과 차트 패턴 9종을 뒤집는 카드로 보여 줍니다. 그룹을 고르고 이름으로 검색한 다음 카드를 열면, 진입, 손절, 익절이 이미 그려진 예시 차트를 볼 수 있습니다. 53개를 한꺼번에 훑어보는 것보다 한 번에 한 그룹씩, 10~15분 정도 집중해서 보는 편이 훨씬 오래 기억에 남습니다.</p>"
+  ],
+  "steps": [
+   {
+    "num": "01",
+    "h3": "패턴 그룹 고르기",
+    "html": "<p>그리드 위의 버튼 6개를 사용하세요: <strong>전체</strong>, <strong>상승 반전</strong>, <strong>하락 반전</strong>, <strong>추세 지속</strong>, <strong>방향 미결정</strong>, <strong>차트 패턴</strong>. 각 라벨 옆의 숫자는 해당 그룹에 속한 카드 수로, 16, 16, 6, 6, 9입니다.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-1-filter-bullish-reversal-1280.webp",
+    "alt": "상승 반전 16 버튼이 선택된 캔들스틱 덱: 그룹 버튼 여섯 개가 1단계로 윤곽선 표시되어 있고, 그 아래에 망치형, 역망치형, 상승 장악형 카드가 있습니다",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "02",
+    "h3": "이름이나 별칭으로 검색하기",
+    "html": "<p><strong>검색: 도지, 망치형, 장악형…</strong> 입력란에 입력하세요. 표준 이름(“장악형”, “유성형”)은 물론 “Pinocchio bar”, “rickshaw man”, “M pattern”, “gap up” 같은 흔한 별칭으로도 검색됩니다. 그룹 필터는 그대로 적용되므로 아무것도 나오지 않으면 <strong>전체</strong>로 되돌리세요.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-2-search-pinocchio-bar-1280.webp",
+    "alt": "Pinocchio bar를 입력한 검색창이 2단계로 표시되어 있고, 그리드에는 상승 핀 바와 하락 핀 바 카드만 보입니다",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "03",
+    "h3": "카드 앞면 읽기",
+    "html": "<p>각 카드에는 그룹 태그, 패턴 그림(차트 패턴은 가격선으로 그려지며 네크라인은 노란 점선), 그 아래에 영어 이름과 한국어 이름이 표시됩니다. 막대 3개는 신뢰도를 1부터 3까지로 나타냅니다. 이는 패턴이 얼마나 잘 문서화되어 있는지에 대한 상대적인 판단이며 승률이 아닙니다.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-3-inverted-hammer-card-front-1280.webp",
+    "alt": "3단계로 표시된 역망치형 카드: 상승 반전 태그, 캔들 그림, 영어와 한국어 이름, 신뢰도 막대 세 개 중 두 개가 켜져 있음",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "04",
+    "h3": "예시 차트 열기",
+    "html": "<p>카드(<strong>차트 및 가이드 보기</strong>)를 클릭하면 상세 화면이 열립니다. 캔들스틱 패턴은 진입 전의 추세, 점선 윤곽으로 표시된 패턴, 그 뒤에 이어진 캔들이 차트에 보입니다. 차트 패턴은 추세선 또는 <strong>네크라인</strong>과 함께 전체 모양이 그려집니다. 방향성이 있는 패턴에는 <strong>진입</strong>, <strong>손절</strong>, <strong>익절</strong> 선도 함께 표시됩니다.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-4-bullish-pin-bar-example-chart-1280.webp",
+    "alt": "4단계로 표시된 상승 핀 바 상세 화면(피노키오 바라고도 함): 예시 차트와 진입, 손절, 익절 선이 보입니다",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "05",
+    "h3": "매매 계획 살펴보기",
+    "html": "<p>차트 아래에는 <strong>예시</strong>, <strong>알아보는 법</strong>, <strong>의미</strong>, 네 단계의 <strong>매매 방법</strong>, 그리고 패턴이 실패하기 쉬운 지점을 알려 주는 <strong>주의할 점</strong> 박스가 있습니다. 흔한 별칭이 있는 카드는 이름 아래에 <strong>별칭</strong> 줄이 추가됩니다. × 버튼, Esc 키, 또는 바깥 영역 클릭으로 닫을 수 있습니다.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-5-bullish-pin-bar-trade-plan-1280.webp",
+    "alt": "5단계로 표시된 상승 핀 바 상세 화면의 아래쪽 절반: 예시, 알아보는 법, 의미, 네 단계의 매매 방법, 주의할 점",
+    "w": "1280",
+    "h": "800"
+   }
+  ],
+  "tipsLabel": "팁",
+  "tips": "<li>패턴은 주문이 아니라 참고 신호입니다. 반전 패턴에는 앞선 추세와 반응할 만한 분명한 가격대가 필요하므로, <a href=\"/ko/how-to-draw-trendlines-forex-guide\">추세선</a>으로 맥락을 확인하고 다음 캔들이 내 방향으로 마감하기를 기다리세요.</li><li>카드에서 진입 가격부터 <strong>손절</strong> 선까지의 거리를 재서 <a href=\"/ko/tools/position-size-calculator\">포지션 크기 계산기</a>에 넣어 보세요. 감이 아니라 거래당 리스크에 맞는 랏 크기를 얻을 수 있습니다.</li><li>카드마다 고유 링크가 있습니다. 페이지 주소에 #nen- 과 카드 코드를 붙이면 됩니다. <a href=\"/ko/tools/candlestick-patterns#nen-harami-tang\">이 링크</a>는 상승 잉태형을 바로 엽니다. 스터디 파트너에게 패턴 하나만 공유할 때 유용합니다.</li>"
+ },
+ "tocTitle": "목차",
+ "article": "<h2 id=\"what-are-japanese-candlestick-patterns\">일본 캔들스틱 패턴이란?</h2>\n<p>캔들 하나는 한 기간의 네 가지 가격, 즉 <b>시가</b>, <b>종가</b>, <b>고가</b>, <b>저가</b>를 한눈에 읽을 수 있는 모양으로 압축합니다. <b>몸통</b>은 시가에서 종가까지를 나타내고, <b>꼬리</b>는 가격이 되돌아서기 전에 어디까지 움직였는지를 보여 줍니다. 초록 캔들은 시가보다 높게, 빨간 캔들은 시가보다 낮게 마감한 것입니다. 캔들스틱 패턴은 하나 또는 인접한 몇 개의 캔들이 의미를 갖고 반복되는 모양을 이룬 것으로, 그 기간 <b>매수세와 매도세의 줄다리기</b>를 기록합니다.</p>\n<p>이 기법은 18세기 일본의 쌀 거래에서 시작되어 1991년 스티브 니슨(Steve Nison)을 통해 서구 시장에 알려졌습니다. 오늘날에는 MetaTrader부터 TradingView까지 모든 플랫폼에서 기본 차트 언어로 쓰입니다.</p>\n<p>캔들은 네 가지 가격을 모두 담고 있기 때문에, <b>캔들스틱 차트</b>는 종가만 이어 붙인 라인 차트보다 훨씬 많은 것을 알려 줍니다. 그 기간에 가격이 어디까지 움직였는지, 어디서 되밀렸는지, 마감 시점에 어느 쪽이 주도권을 쥐고 있었는지를 한눈에 볼 수 있습니다.</p>\n\n<h2 id=\"how-to-read-a-candlestick-pattern-in-four-steps\">캔들스틱 패턴을 읽는 4단계</h2>\n<p>이 캔들 플래시카드 덱의 모든 카드는 같은 방식으로 읽습니다. 네 가지 질문을 이 순서대로 던지세요. 하나라도 건너뛰면 교과서 같은 패턴도 잘못 읽기 쉽습니다.</p>\n<ol>\n<li><b>몸통은 그 기간의 승자를 알려 줍니다.</b> 긴 몸통은 한쪽이 시가부터 종가까지 우세했다는 뜻이고, 아주 작은 몸통(도지, 팽이형)은 매수세와 매도세가 거의 비긴 채 끝났다는 뜻입니다.</li>\n<li><b>꼬리는 가격이 어디서 거부되었는지 알려 줍니다.</b> 긴 아래꼬리는 가격이 밀려 내려갔다가 다시 매수로 끌어올려졌다는 뜻이고, 긴 윗꼬리는 더 높은 가격대에서 다시 매도로 밀려 내려왔다는 뜻입니다.</li>\n<li><b>위치가 의미를 결정합니다.</b> 하락의 끝, 지지선 바로 위에서 나타난 같은 모양은 눈여겨볼 만하지만, 횡보 구간 한가운데에서는 거의 의미가 없습니다.</li>\n<li><b>다음 캔들이 이를 확인하거나 취소합니다.</b> 상승 패턴은 다음 캔들이 패턴 고점 위에서 마감해야, 하락 패턴은 패턴 저점 아래에서 마감해야 비로소 유효합니다.</li>\n</ol>\n<p><b>망치형</b>을 예로 들어 보겠습니다. 위쪽의 작은 몸통은 매수세가 마감 무렵 주도권을 되찾았다는 것을, 몸통의 최소 두 배인 아래꼬리는 매도세가 강하게 밀었지만 거부당했다는 것을 보여 줍니다. 이 패턴은 하락 뒤 지지선 위에서 나타나고, 다음 캔들이 망치형의 고점 위에서 마감합니다. 이 네 가지가 모두 갖춰져야 고려할 만한 상승 신호가 되며, 확인이 없으면 그저 꼬리가 긴 캔들일 뿐입니다. 상승 핀 바도 정확히 같은 네 단계로 읽으며, 둘의 차이는 아래 FAQ에서 다룹니다. 가격 구조를 읽는 방법은 <a href=\"/ko/blog/technical-analysis\">기술적 분석 가이드</a>를 참고하세요.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/candlestick-patterns-hammer-chart-and-identification-1280.webp\" width=\"1280\" height=\"959\" alt=\"플래시카드 덱의 망치형 상세 화면: 진입, 손절, 익절 선이 표시된 예시 차트와 ‘알아보는 법’, ‘의미’ 설명\"><figcaption>망치형 카드: 하락 뒤 위쪽에 작은 몸통과 긴 아래꼬리가 나타나며, 손절은 꼬리 끝 바로 아래에 둡니다.</figcaption></figure>\n\n<h2 id=\"what-is-in-this-deck\">이 덱에는 무엇이 들어 있나요?</h2>\n<p>카드 53장이 다섯 그룹으로 나뉘어 있으며, 도구 위의 버튼으로 필터링할 수 있습니다.</p>\n<ul>\n<li><b>상승 반전 (16)</b> — 하락 추세의 바닥에서 나타납니다: 망치형, 상승 장악형, 샛별형, 적삼병.</li>\n<li><b>하락 반전 (16)</b> — 상승 추세의 고점에서 나타납니다: 유성형, 하락 장악형, 석별형, 흑삼병.</li>\n<li><b>추세 지속 (6)</b> — 추세가 잠시 멈췄다가 다시 이어집니다: 상승·하락 삼법형, 상승·하락 윈도(갭), 매트 홀드.</li>\n<li><b>방향 미결정 (6)</b> — 시장이 방향을 정하지 못했습니다: 도지 계열과 팽이형.</li>\n<li><b>차트 패턴 (9)</b> — 며칠에서 몇 주에 걸쳐 많은 캔들로 만들어집니다: 헤드앤숄더, 이중 천장과 이중 바닥, 상승·하락 삼각형, 플래그, 페넌트.</li>\n</ul>\n<p>모든 카드에는 <b>1–3개 막대의 신뢰도 등급</b>이 있습니다. 패턴이 얼마나 잘 문서화되어 있는지와 실전에서 얼마나 자주 실패하는지를 바탕으로 한 상대적인 판단이며, 승률이 아닙니다.</p>\n\n<h2 id=\"other-names-you-will-see-for-common-patterns\">대표 패턴의 다른 이름들</h2>\n<p>많은 패턴은 책, 플랫폼, 배운 트레이딩 커뮤니티에 따라 이름이 하나 이상입니다. 아래 표는 카드에 적힌 이름과 가장 자주 마주칠 별칭을 짝지어 놓은 것이며, 정평 있는 자료에서 바로 그 패턴을 가리키는 이름만 실었습니다. 마지막 열의 별칭은 모두 덱의 검색창에서도 통하고, 카드를 열면 패턴 이름 아래 ‘별칭’ 줄에 표시됩니다.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/candlestick-patterns-double-top-also-known-as-m-pattern-1280.webp\" width=\"1280\" height=\"764\" alt=\"이름 아래에 ‘별칭: M pattern’ 줄이 표시되고 차트에 네크라인, 진입, 손절, 익절이 그려진 이중 천장 상세 화면\"><figcaption>이중 천장 카드를 열면 이름 바로 아래 ‘별칭’ 줄에 별칭인 M pattern이 표시됩니다.</figcaption></figure>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>카드에 적힌 이름</th><th>별칭</th></tr>\n</thead>\n<tbody>\n<tr><td>상승 / 하락 핀 바</td><td>Pinocchio bar — 긴 꼬리가 가격이 향하던 방향에 대해 ‘거짓말’을 하기 때문입니다</td></tr>\n<tr><td>긴 다리 도지</td><td>Rickshaw man (엄밀히는 시가와 종가가 범위 중간 근처에 있는 긴 다리 도지이며, 이 카드에 그려진 모양이 그렇습니다)</td></tr>\n<tr><td>관통형</td><td>Piercing pattern</td></tr>\n<tr><td>상승 / 하락 윈도(갭)</td><td>Gap up / gap down</td></tr>\n<tr><td>이중 천장 / 이중 바닥</td><td>M pattern / W pattern</td></tr>\n<tr><td>헤드앤숄더 / 역 헤드앤숄더</td><td>Head and shoulders top / head and shoulders bottom</td></tr>\n</tbody>\n</table></div>\n<p>기억해 둘 만한 그림을 담은 이름도 있습니다. 잉태형의 원어인 하라미(Harami)는 일본어로 ‘임신한’이라는 뜻으로, 큰 첫 번째 캔들이 작은 두 번째 캔들을 몸통 안에 품고 있기 때문입니다.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/candlestick-patterns-bullish-harami-example-chart-1280.webp\" width=\"1280\" height=\"725\" alt=\"긴 빨간 캔들 뒤에 몸통이 그 안에 들어가는 작은 초록 캔들이 이어지고 점선 윤곽으로 표시된 상승 잉태형 상세 화면\"><figcaption>상승 잉태형 카드에서는 작은 초록 몸통이 앞의 긴 빨간 몸통 안에 완전히 들어가 있으며, 이것이 ‘임신한’이라는 이름의 유래입니다.</figcaption></figure>\n\n<h2 id=\"why-does-the-same-pattern-work-one-day-and-fail-the-next\">같은 패턴이 어떤 날은 통하고 다음 날은 실패하는 이유는?</h2>\n<p>패턴은 그 자체로는 가치가 없고 <b>맥락</b> 속에서만 가치가 있습니다. 며칠간의 매도 끝에 지지선 위에 놓인, 하락 추세 끝자락의 망치형은 살펴볼 만하지만, 횡보 구간 한가운데에 나타난 같은 캔들은 거의 의미가 없습니다. 패턴의 가치를 결정하는 요소는 네 가지입니다.</p>\n<ul>\n<li><b>앞선 추세</b> — 반전 패턴에는 되돌릴 추세가 필요합니다. 추세가 없으면 되돌릴 것도 없습니다.</li>\n<li><b>위치</b> — 지지선이나 저항선, <a href=\"/ko/how-to-draw-trendlines-forex-guide\">추세선</a>, 강한 <a href=\"/ko/fibonacci-retracement-forex-how-to-draw-levels\">피보나치 레벨</a>에서 나온 패턴은 허공에서 나온 패턴보다 훨씬 무게가 큽니다.</li>\n<li><b>타임프레임</b> — 일봉과 4시간봉의 패턴은 노이즈가 신호를 묻어 버리는 1분봉의 패턴보다 훨씬 신뢰할 만합니다.</li>\n<li><b>확인</b> — 대부분의 패턴은 다음 캔들이 예상한 방향으로 마감한 뒤에만 거래해야 합니다. “바닥을 잡겠다”며 캔들 하나 일찍 진입하는 것이 캔들스틱으로 돈을 잃는 가장 흔한 방법입니다.</li>\n</ul>\n<p class=\"bct-tip\">모든 카드의 ‘매매 방법’ 섹션은 예시 차트 위에 진입, 손절, 목표가를 직접 표시합니다. 손절이 항상 패턴의 <b>바깥</b>(상승 셋업은 꼬리 아래, 하락 셋업은 꼬리 위)에 있다는 점에 주목하세요. 가격이 그 수준을 뚫고 지나가는 순간 패턴은 실패한 것이기 때문입니다.</p>\n\n<h2 id=\"how-to-trade-a-candlestick-pattern-properly\">캔들스틱 패턴을 제대로 매매하는 방법</h2>\n<ul>\n<li>패턴이 나타나는 순간이 아니라 확인 캔들의 종가에서 <b>진입</b>하세요.</li>\n<li><b>손절</b>은 패턴의 극단 바깥에 두고, 스프레드를 감안해 몇 핍의 여유를 더하세요. <a href=\"/ko/how-to-set-stop-loss-invalidation-atr\">무효화 지점에 손절을 설정하는 방법</a>을 참고하세요.</li>\n<li><b>목표가</b>는 가장 가까운 지지선이나 저항선, 또는 최소 1:1.5의 손익비로 잡으세요. 목표가가 너무 가깝다면 세상에서 가장 좋은 패턴이라도 거래할 가치가 없습니다.</li>\n<li><b>포지션 크기</b>는 손절 거리와 계좌의 고정 리스크 비율로 정하세요. 감으로 정하지 말고 <a href=\"/ko/tools/position-size-calculator\">포지션 크기 계산기</a>를 사용하고, 거래당 리스크는 <a href=\"/ko/forex-money-management-1-percent-rule-lot-size\">1% 룰</a>에 맞추세요.</li>\n<li><b>주요 발표 직전에는 거래하지 마세요</b> — NFP나 CPI 발표 한 번이 어떤 캔들스틱 패턴이든 지워 버릴 수 있습니다. 먼저 <a href=\"/ko/tools/economic-calendar\">경제 캘린더</a>를 확인하세요.</li>\n</ul>\n\n<h2 id=\"four-common-mistakes\">흔한 실수 4가지</h2>\n<ul>\n<li>차트 곳곳에서 패턴을 찾아내면서 “이 앞의 추세는 무엇이었지?”를 묻지 않는 것.</li>\n<li>확인을 기다리지 않고 패턴이 만들어지는 순간 진입하는 것.</li>\n<li>패턴 구조가 아니라 금액을 기준으로 손절을 잡았다가, 가격이 제 방향으로 움직이기 직전에 손절당하는 것.</li>\n<li>내가 거래하는 시장에서 한 번도 검증하지 않은 채 패턴 50개를 외우는 것. 5~7개를 골라 각각 50번씩 나타난 사례를 기록하고, 나에게 실제 우위가 있는 것만 남기세요.</li>\n</ul>\n\n<h2 id=\"candlestick-patterns-vs-chart-patterns\">캔들스틱 패턴과 차트 패턴의 차이</h2>\n<p>캔들스틱 패턴(망치형, 장악형, 도지…)은 캔들 1~3개로 만들어지며, 보통 이후 몇 개의 캔들에 대한 <b>단기</b> 신호를 줍니다. 차트 패턴(헤드앤숄더, 이중 바닥, 삼각형…)은 수십 개의 캔들로 만들어지며, 예를 들어 헤드앤숄더의 높이를 네크라인에서 아래로 투영하는 것처럼 <b>측정 가능한</b> 목표가를 줍니다. 트레이더들은 보통 차트 패턴으로 방향과 구간을 정한 뒤, 캔들스틱 패턴으로 정확한 진입 타이밍을 잡습니다.</p>\n\n<h2 id=\"how-to-actually-learn-them-with-flashcards\">플래시카드로 제대로 익히는 방법</h2>\n<p>53개를 한꺼번에 외우려 하지 마세요. 하루에 한 그룹만 필터링해 모든 카드를 열고, 알아보는 법 설명을 읽기 전에 패턴을 자기 말로 설명해 본 다음, 실제 차트를 열어 지난 한 달 동안 나온 그 패턴의 사례 세 개를 찾아보세요. 일주일이 지나면 차트에서 생각할 필요 없이 알아보게 될 것이고, 그때가 이 덱이 제 역할을 다한 시점입니다.</p>",
+ "faq": {
+  "id": "cau-hoi-thuong-gap",
+  "h2": "자주 묻는 질문",
+  "items": [
+   {
+    "q": "가장 신뢰할 만한 캔들스틱 패턴은 무엇인가요?",
+    "a": "알맞은 맥락에서 나온 다중 캔들 패턴입니다. 장악형, 샛별형과 석별형, 적삼병/흑삼병이 가장 잘 정리되어 있습니다. 도지 같은 단일 캔들 패턴은 방향 미결정의 신호일 뿐 진입 신호가 아닙니다."
+   },
+   {
+    "q": "캔들스틱 패턴은 암호화폐와 주식에서도 통하나요?",
+    "a": "네. 캔들은 매수·매도 행동을 나타내므로 거래량이 있는 모든 시장에 적용됩니다. 다만 암호화폐는 24/7 거래되어 일봉이 00:00 UTC에 마감되며, 뉴욕 시간 기준으로 마감되는 Forex와 다르다는 점에 유의하세요."
+   },
+   {
+    "q": "어떤 타임프레임을 사용해야 하나요?",
+    "a": "4시간봉과 일봉으로 시작하세요. 타임프레임이 작을수록 노이즈 때문에 거짓 신호 비율이 높아집니다. 많은 단기 트레이더도 H4에서 방향을 정한 뒤 H1이나 M15로 내려가 진입 시점을 잡습니다."
+   },
+   {
+    "q": "지표도 함께 사용해야 하나요?",
+    "a": "꼭 그렇지는 않지만, 거래량, 추세선, 지지/저항 구간은 많은 거짓 패턴을 걸러 줍니다. 반전 패턴과 함께 RSI 다이버전스를 보는 조합이 인기가 많습니다."
+   },
+   {
+    "q": "덱은 업데이트되나요?",
+    "a": "네. 패턴이 추가되면 필터 버튼과 이 가이드의 개수가 도구 데이터에 맞춰 자동으로 갱신됩니다."
+   },
+   {
+    "q": "핀 바와 망치형은 무엇이 다른가요?",
+    "a": "모양이 비슷해서 많은 트레이더가 두 이름을 혼용하지만, 규칙에 차이가 있습니다. 망치형은 일본 캔들스틱 패턴으로, 몸통이 위쪽에 작게 있고 아래꼬리가 몸통의 최소 2배이며 하락 뒤에 나타나야 합니다. 핀 바는 프라이스 액션 용어로, 꼬리가 캔들 전체의 최소 3분의 2를 차지하고 주변 캔들보다 뚜렷하게 튀어나와야 합니다. 꼬리가 충분히 길고 주변 캔들보다 튀어나온 망치형은 상승 핀 바이기도 하며, 고점에서 나타나는 유성형은 그에 대응하는 하락 핀 바입니다. 어느 쪽이든 매매 방법은 같습니다. 확인을 기다리고 손절은 꼬리 끝 바깥에 두세요."
+   },
+   {
+    "q": "잉태형은 인사이드 바와 같은가요?",
+    "a": "완전히 같지는 않습니다. 잉태형은 몸통만 비교합니다. 두 번째 캔들의 몸통이 첫 번째 캔들의 몸통 안에 있으면 되고, 꼬리는 바깥으로 튀어나와도 됩니다. 인사이드 바는 범위에 더 엄격해서, 두 번째 캔들 전체(고점과 저점)가 첫 번째 캔들의 고점과 저점 안에 있어야 합니다. 인사이드 바 중 상당수는 잉태형이기도 하지만 모든 잉태형이 인사이드 바는 아니며, 둘 다 확인된 반전이 아니라 모멘텀이 멈추고 있다는 경고입니다."
+   }
+  ]
+ },
+ "app": {
+  "eyebrow": "BackComTrader 앱",
+  "title": "매일 리베이트 확인하기",
+  "text": "모든 리베이트를 브로커별·일별로 확인하세요. 지갑과 출금도 한곳에서 관리할 수 있습니다.",
+  "cta": "BackComTrader 앱 열기",
+  "href": "/app/register"
+ },
+ "more": {
+  "title": "더 많은 도구",
+  "items": [
+   {
+    "href": "/ko/tools/forex-market-hours",
+    "label": "Forex 시장 시간",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z\"></path><path d=\"M12 7v5l3 2\"></path></svg>"
+   },
+   {
+    "href": "/ko/tools/position-size-calculator",
+    "label": "포지션 크기 계산기",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h12v18H6z\"></path><path d=\"M9 7h6\"></path><path d=\"M9 11h.01\"></path><path d=\"M12 11h.01\"></path><path d=\"M15 11h.01\"></path><path d=\"M9 14.5h.01\"></path><path d=\"M12 14.5h.01\"></path><path d=\"M15 14.5h.01\"></path><path d=\"M9 18h6\"></path></svg>"
+   },
+   {
+    "href": "/ko/tools/economic-calendar",
+    "label": "경제 캘린더",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v15H4z\"></path><path d=\"M8 3v4\"></path><path d=\"M16 3v4\"></path><path d=\"M4 10h16\"></path><path d=\"M8 14h3\"></path><path d=\"M8 17h6\"></path></svg>"
+   },
+   {
+    "href": "/ko/tools/fear-greed-index",
+    "label": "공포 & 탐욕 지수",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 17a8 8 0 1 1 16 0\"></path><path d=\"M12 17l4-5\"></path><path d=\"M4 17h2\"></path><path d=\"M18 17h2\"></path></svg>"
+   },
+   {
+    "href": "/ko/so-sanh-hoan-phi-cac-san",
+    "label": "브로커 리베이트 비교",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"></path><path d=\"M6 17v-6\"></path><path d=\"M11 17V6\"></path><path d=\"M16 17v-9\"></path><path d=\"M20 17v-3\"></path></svg>"
+   },
+   {
+    "href": "/ko/tools/account-checker",
+    "label": "계정 확인",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>"
+   }
+  ],
+  "all": {
+   "label": "모든 도구 보기",
+   "href": "/ko/tools"
+  }
+ },
+ "toc": {
+  "label": "목차",
+  "items": [
+   {
+    "href": "#how-to-use",
+    "label": "캔들스틱 패턴 플래시카드 사용 방법"
+   },
+   {
+    "href": "#what-are-japanese-candlestick-patterns",
+    "label": "일본 캔들스틱 패턴이란?"
+   },
+   {
+    "href": "#how-to-read-a-candlestick-pattern-in-four-steps",
+    "label": "캔들스틱 패턴을 읽는 4단계"
+   },
+   {
+    "href": "#what-is-in-this-deck",
+    "label": "이 덱에는 무엇이 들어 있나요?"
+   },
+   {
+    "href": "#other-names-you-will-see-for-common-patterns",
+    "label": "대표 패턴의 다른 이름들"
+   },
+   {
+    "href": "#why-does-the-same-pattern-work-one-day-and-fail-the-next",
+    "label": "같은 패턴이 어떤 날은 통하고 다음 날은 실패하는 이유는?"
+   },
+   {
+    "href": "#how-to-trade-a-candlestick-pattern-properly",
+    "label": "캔들스틱 패턴을 제대로 매매하는 방법"
+   },
+   {
+    "href": "#four-common-mistakes",
+    "label": "흔한 실수 4가지"
+   },
+   {
+    "href": "#candlestick-patterns-vs-chart-patterns",
+    "label": "캔들스틱 패턴과 차트 패턴의 차이"
+   },
+   {
+    "href": "#how-to-actually-learn-them-with-flashcards",
+    "label": "플래시카드로 제대로 익히는 방법"
+   }
+  ]
+ }
+}

@@ -1,0 +1,1521 @@
+[
+ {
+  "slug": "bua",
+  "group": "bull",
+  "name": "Martelo",
+  "en": "Hammer",
+  "tin": 3,
+  "identify": "Corpo pequeno na parte de cima, com uma sombra inferior de pelo menos o dobro do corpo. Aparece depois de uma tendência de baixa.",
+  "meaning": "Os vendedores empurraram o preço com força para baixo, mas os compradores o trouxeram de volta — a pressão vendedora está se esgotando.",
+  "caution": "Só vale no FUNDO de uma tendência de baixa. Espere o candle seguinte fechar mais alto como confirmação.",
+  "neck": null,
+  "candles": [
+   [
+    70,
+    78,
+    82,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "bua-nguoc",
+  "group": "bull",
+  "name": "Martelo invertido",
+  "en": "Inverted Hammer",
+  "tin": 2,
+  "identify": "Corpo pequeno na parte de baixo, com uma sombra superior longa, no fim de uma tendência de baixa.",
+  "meaning": "Os compradores já tentaram empurrar o preço para cima com força. Mesmo tendo sido rejeitados, é um sinal de que o fundo está sendo testado.",
+  "caution": "Mais fraco que o Martelo. É preciso esperar um candle verde de confirmação logo em seguida.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    33,
+    85,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "nhan-chim-tang",
+  "group": "bull",
+  "name": "Engolfo de alta",
+  "en": "Bullish Engulfing",
+  "tin": 3,
+  "identify": "Um candle verde grande que engole por completo o corpo do candle vermelho anterior.",
+  "meaning": "Os compradores assumiram o controle por completo em uma única sessão. Um dos padrões de reversão mais fortes.",
+  "caution": "Quanto maior o corpo verde, mais forte o sinal. Combine com uma zona de suporte antes de entrar.",
+  "neck": null,
+  "candles": [
+   [
+    60,
+    45,
+    63,
+    42
+   ],
+   [
+    40,
+    70,
+    73,
+    37
+   ]
+  ]
+ },
+ {
+  "slug": "xuyen-thau",
+  "group": "bull",
+  "name": "Linha de perfuração",
+  "en": "Piercing Line",
+  "tin": 2,
+  "identify": "Um candle verde abre abaixo da mínima do candle vermelho anterior e fecha acima do ponto médio do corpo dele.",
+  "meaning": "Os compradores recuperaram mais da metade do que foi perdido — uma reversão está se formando.",
+  "caution": "Ele precisa fechar ACIMA do ponto médio do candle vermelho. Sem isso, o padrão é anulado.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    45,
+    83,
+    42
+   ],
+   [
+    38,
+    65,
+    68,
+    35
+   ]
+  ]
+ },
+ {
+  "slug": "sao-mai",
+  "group": "bull",
+  "name": "Estrela da manhã",
+  "en": "Morning Star",
+  "tin": 3,
+  "identify": "Três candles: um vermelho longo, depois um pequeno candle de indecisão e, por fim, um verde longo. O do meio é o ponto de equilíbrio.",
+  "meaning": "A queda perde força, o mercado hesita e então os compradores assumem o controle.",
+  "caution": "O padrão de reversão mais confiável. O terceiro candle deve fechar acima do ponto médio do primeiro.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    50,
+    83,
+    47
+   ],
+   [
+    42,
+    45,
+    48,
+    38
+   ],
+   [
+    50,
+    78,
+    81,
+    47
+   ]
+  ]
+ },
+ {
+  "slug": "ba-linh-trang",
+  "group": "bull",
+  "name": "Três soldados brancos",
+  "en": "Three White Soldiers",
+  "tin": 3,
+  "identify": "Três candles verdes longos consecutivos, cada um abrindo dentro do corpo do anterior e fechando mais alto.",
+  "meaning": "Compra sustentada ao longo de várias sessões — uma tendência de alta está se estabelecendo.",
+  "caution": "Se as sombras superiores forem ficando maiores, a força compradora está diminuindo — cuidado com entradas tardias.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    45,
+    48,
+    22
+   ],
+   [
+    42,
+    62,
+    65,
+    39
+   ],
+   [
+    59,
+    80,
+    83,
+    56
+   ]
+  ]
+ },
+ {
+  "slug": "harami-tang",
+  "group": "bull",
+  "name": "Harami de alta",
+  "en": "Bullish Harami",
+  "tin": 2,
+  "identify": "Um pequeno candle verde posicionado inteiramente dentro do corpo do candle vermelho longo anterior.",
+  "meaning": "O ímpeto vendedor para de repente. É um ALERTA de reversão, não uma confirmação.",
+  "caution": "Espere outro candle de confirmação. Serve mais para apertar posições vendidas do que para abrir posições compradas.",
+  "neck": null,
+  "candles": [
+   [
+    75,
+    35,
+    78,
+    32
+   ],
+   [
+    45,
+    58,
+    62,
+    42
+   ]
+  ]
+ },
+ {
+  "slug": "day-nhip",
+  "group": "bull",
+  "name": "Fundo em pinça",
+  "en": "Tweezer Bottom",
+  "tin": 2,
+  "identify": "Dois candles consecutivos com mínimas quase idênticas.",
+  "meaning": "A mesma zona de preço foi rejeitada duas vezes — o suporte está se mantendo firme.",
+  "caution": "É mais forte quando coincide com uma zona de suporte existente ou com um nível de Fibonacci.",
+  "neck": null,
+  "candles": [
+   [
+    70,
+    35,
+    73,
+    25
+   ],
+   [
+    35,
+    68,
+    71,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "doji-chuon-chuon",
+  "group": "bull",
+  "name": "Doji libélula",
+  "en": "Dragonfly Doji",
+  "tin": 2,
+  "identify": "Abertura e fechamento quase iguais perto da máxima, com uma sombra inferior muito longa.",
+  "meaning": "Os vendedores forçaram o preço bem para baixo, mas perderam tudo antes do fechamento.",
+  "caution": "No fundo de uma tendência de baixa, é um sinal de compra. Em um topo, significa o oposto — tenha cuidado.",
+  "neck": null,
+  "candles": [
+   [
+    75,
+    75,
+    78,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "nguoi-treo-co",
+  "group": "bear",
+  "name": "Homem enforcado",
+  "en": "Hanging Man",
+  "tin": 2,
+  "identify": "Mesmo formato do Martelo, mas aparece no TOPO de uma tendência de alta.",
+  "meaning": "Os vendedores tiveram força para arrastar o preço bem para baixo durante a sessão — um alerta de topo.",
+  "caution": "A localização decide tudo: o mesmo formato, em um fundo, é um Martelo (de alta); em um topo, um Homem enforcado (de baixa).",
+  "neck": null,
+  "candles": [
+   [
+    78,
+    70,
+    82,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "sao-bang",
+  "group": "bear",
+  "name": "Estrela cadente",
+  "en": "Shooting Star",
+  "tin": 3,
+  "identify": "Corpo pequeno na parte de baixo, sombra superior de 2 a 3 vezes o corpo, no topo de uma tendência de alta.",
+  "meaning": "Os compradores levaram o preço lá para cima, mas foram completamente rechaçados — o poder de compra se esgotou.",
+  "caution": "Quanto maior a sombra superior, mais confiável. Coloque o stop acima do pavio.",
+  "neck": null,
+  "candles": [
+   [
+    33,
+    25,
+    85,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "nhan-chim-giam",
+  "group": "bear",
+  "name": "Engolfo de baixa",
+  "en": "Bearish Engulfing",
+  "tin": 3,
+  "identify": "Um candle vermelho grande que engole por completo o corpo do candle verde anterior.",
+  "meaning": "Os vendedores assumiram o controle de forma decisiva. Uma forte reversão de baixa.",
+  "caution": "Muito confiável quando aparece depois de uma longa alta e em uma resistência.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    60,
+    63,
+    42
+   ],
+   [
+    70,
+    40,
+    73,
+    37
+   ]
+  ]
+ },
+ {
+  "slug": "may-den-che-phu",
+  "group": "bear",
+  "name": "Nuvem negra",
+  "en": "Dark Cloud Cover",
+  "tin": 2,
+  "identify": "Um candle vermelho abre acima da máxima do candle verde anterior e fecha abaixo do ponto médio do corpo dele.",
+  "meaning": "Uma abertura eufórica que é vendida em seguida — uma clássica armadilha para compradores (bull trap).",
+  "caution": "Esta é a versão “incompleta” do Engolfo de baixa, por isso o sinal é mais brando.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    80,
+    83,
+    42
+   ],
+   [
+    88,
+    60,
+    91,
+    57
+   ]
+  ]
+ },
+ {
+  "slug": "sao-hom",
+  "group": "bear",
+  "name": "Estrela da noite",
+  "en": "Evening Star",
+  "tin": 3,
+  "identify": "Três candles: um verde longo, um pequeno candle de indecisão no topo e, por fim, um vermelho longo.",
+  "meaning": "A alta perde o fôlego, o mercado hesita e então os vendedores entram.",
+  "caution": "É a imagem espelhada da Estrela da manhã. O terceiro candle deve avançar além da metade do corpo do primeiro.",
+  "neck": null,
+  "candles": [
+   [
+    50,
+    80,
+    83,
+    47
+   ],
+   [
+    85,
+    88,
+    92,
+    82
+   ],
+   [
+    78,
+    50,
+    81,
+    47
+   ]
+  ]
+ },
+ {
+  "slug": "ba-qua-den",
+  "group": "bear",
+  "name": "Três corvos negros",
+  "en": "Three Black Crows",
+  "tin": 3,
+  "identify": "Três candles vermelhos longos consecutivos, cada um fechando abaixo do anterior.",
+  "meaning": "Pressão vendedora sustentada ao longo de várias sessões — uma tendência de baixa se formou.",
+  "caution": "Depois desses três candles o preço geralmente já andou bastante; entrar tarde costuma pegar um repique.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    59,
+    83,
+    56
+   ],
+   [
+    62,
+    42,
+    65,
+    39
+   ],
+   [
+    45,
+    25,
+    48,
+    22
+   ]
+  ]
+ },
+ {
+  "slug": "harami-giam",
+  "group": "bear",
+  "name": "Harami de baixa",
+  "en": "Bearish Harami",
+  "tin": 2,
+  "identify": "Um pequeno candle vermelho posicionado inteiramente dentro do corpo do candle verde longo anterior.",
+  "meaning": "O ímpeto de alta para de repente — um alerta antecipado, ainda não uma reversão confirmada.",
+  "caution": "Use-o para realizar lucro em posições compradas. Para vender, espere um candle de confirmação.",
+  "neck": null,
+  "candles": [
+   [
+    35,
+    75,
+    78,
+    32
+   ],
+   [
+    58,
+    45,
+    62,
+    42
+   ]
+  ]
+ },
+ {
+  "slug": "dinh-nhip",
+  "group": "bear",
+  "name": "Topo em pinça",
+  "en": "Tweezer Top",
+  "tin": 2,
+  "identify": "Dois candles consecutivos com máximas quase idênticas.",
+  "meaning": "Uma mesma zona de preço rejeitada duas vezes seguidas — a resistência está se mantendo firme.",
+  "caution": "É mais forte quando coincide com uma resistência antiga ou com uma máxima histórica.",
+  "neck": null,
+  "candles": [
+   [
+    35,
+    70,
+    78,
+    32
+   ],
+   [
+    70,
+    37,
+    78,
+    34
+   ]
+  ]
+ },
+ {
+  "slug": "doji-bia-mo",
+  "group": "bear",
+  "name": "Doji lápide",
+  "en": "Gravestone Doji",
+  "tin": 2,
+  "identify": "Abertura e fechamento quase iguais perto da mínima, com uma sombra superior muito longa.",
+  "meaning": "Os compradores levaram o preço lá para cima, mas foram mandados de volta ao ponto de partida — um fracasso completo.",
+  "caution": "No topo de uma tendência de alta, é um claro sinal de venda.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    25,
+    75,
+    22
+   ]
+  ]
+ },
+ {
+  "slug": "doji",
+  "group": "neutral",
+  "name": "Doji",
+  "en": "Doji",
+  "tin": 1,
+  "identify": "Abertura e fechamento quase idênticos, deixando um corpo muito fino.",
+  "meaning": "Compradores e vendedores estão equilibrados. O mercado hesita, à espera de notícias.",
+  "caution": "Um Doji sozinho NÃO dá sinal de compra nem de venda. É preciso ler a posição dele e o candle seguinte.",
+  "neck": null,
+  "candles": [
+   [
+    50,
+    50,
+    75,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "con-xoay",
+  "group": "neutral",
+  "name": "Pião",
+  "en": "Spinning Top",
+  "tin": 1,
+  "identify": "Um corpo pequeno no meio, com sombras longas dos dois lados.",
+  "meaning": "O preço oscilou com força para os dois lados, mas terminou a sessão sem sair do lugar — indecisão.",
+  "caution": "Muitas vezes indica que a tendência está estagnando. Evite abrir novas posições até a direção ficar clara.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    55,
+    80,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "marubozu-tang",
+  "group": "neutral",
+  "name": "Marubozu de alta",
+  "en": "Bullish Marubozu",
+  "tin": 3,
+  "identify": "Um candle verde cheio, quase sem sombra em nenhuma das pontas.",
+  "meaning": "Os compradores controlaram a sessão da abertura ao fechamento — ímpeto muito forte.",
+  "caution": "Em geral é um candle de continuação de alta, e é comum quando uma resistência é rompida.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    80,
+    80,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "marubozu-giam",
+  "group": "neutral",
+  "name": "Marubozu de baixa",
+  "en": "Bearish Marubozu",
+  "tin": 3,
+  "identify": "Um candle vermelho cheio, quase sem sombra em nenhuma das pontas.",
+  "meaning": "Os vendedores dominaram a sessão inteira — ímpeto de baixa muito forte.",
+  "caution": "Comum quando o preço rompe um suporte. Não tente pegar a faca caindo logo depois desse candle.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    25,
+    80,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "tam-phap-tang",
+  "group": "cont",
+  "name": "Três métodos ascendentes",
+  "en": "Rising Three Methods",
+  "tin": 3,
+  "identify": "Um candle verde longo, depois 3 pequenos candles de recuo dentro da sua faixa e, por fim, um candle verde longo rompendo a máxima.",
+  "meaning": "Uma pausa para ganhar fôlego dentro de uma tendência de alta, não uma reversão.",
+  "caution": "Os candles de recuo não podem romper a mínima do primeiro candle verde — se romperem, o padrão falha.",
+  "neck": null,
+  "candles": [
+   [
+    30,
+    65,
+    68,
+    27
+   ],
+   [
+    62,
+    55,
+    64,
+    52
+   ],
+   [
+    57,
+    50,
+    59,
+    47
+   ],
+   [
+    52,
+    45,
+    54,
+    42
+   ],
+   [
+    48,
+    80,
+    83,
+    45
+   ]
+  ]
+ },
+ {
+  "slug": "tam-phap-giam",
+  "group": "cont",
+  "name": "Três métodos descendentes",
+  "en": "Falling Three Methods",
+  "tin": 3,
+  "identify": "Um candle vermelho longo, depois 3 pequenos candles de repique dentro da sua faixa e, por fim, um candle vermelho longo rompendo a mínima.",
+  "meaning": "Um repique técnico dentro de uma tendência de baixa, seguido de mais venda.",
+  "caution": "Esta é a clássica bull trap — muita gente compra a queda nos três candles de repique.",
+  "neck": null,
+  "candles": [
+   [
+    70,
+    35,
+    73,
+    32
+   ],
+   [
+    38,
+    45,
+    48,
+    36
+   ],
+   [
+    43,
+    50,
+    53,
+    41
+   ],
+   [
+    48,
+    55,
+    58,
+    46
+   ],
+   [
+    52,
+    20,
+    55,
+    17
+   ]
+  ]
+ },
+ {
+  "slug": "pin-bar-tang",
+  "group": "bull",
+  "name": "Pin bar de alta",
+  "en": "Bullish Pin Bar",
+  "tin": 3,
+  "identify": "Um corpo muito pequeno perto da máxima, com um pavio inferior ocupando pelo menos dois terços do candle inteiro.",
+  "meaning": "O preço foi empurrado fundo para baixo e rejeitou quase tudo — a área abaixo foi firmemente recusada.",
+  "caution": "A cauda precisa se projetar além dos candles vizinhos para valer. Um Pin bar dentro de uma faixa apertada quase não significa nada.",
+  "neck": null,
+  "candles": [
+   [
+    72,
+    76,
+    80,
+    15
+   ]
+  ]
+ },
+ {
+  "slug": "ba-nen-tang-trong",
+  "group": "bull",
+  "name": "Três por dentro de alta",
+  "en": "Three Inside Up",
+  "tin": 3,
+  "identify": "Um Harami de alta mais um terceiro candle que fecha acima da máxima do primeiro candle vermelho.",
+  "meaning": "O terceiro candle transforma o alerta do Harami em uma confirmação de fato.",
+  "caution": "Esta é a versão confirmada do Harami de alta, por isso é bem mais confiável que o Harami sozinho.",
+  "neck": null,
+  "candles": [
+   [
+    75,
+    35,
+    78,
+    32
+   ],
+   [
+    45,
+    58,
+    61,
+    42
+   ],
+   [
+    56,
+    82,
+    85,
+    53
+   ]
+  ]
+ },
+ {
+  "slug": "ba-nen-tang-ngoai",
+  "group": "bull",
+  "name": "Três por fora de alta",
+  "en": "Three Outside Up",
+  "tin": 3,
+  "identify": "Um Engolfo de alta mais um terceiro candle verde fechando ainda mais alto.",
+  "meaning": "A pressão compradora não dominou apenas uma sessão; ela se estendeu à seguinte.",
+  "caution": "O terceiro candle é a entrada mais segura, ao custo de o preço já ter andado um pouco.",
+  "neck": null,
+  "candles": [
+   [
+    58,
+    45,
+    61,
+    42
+   ],
+   [
+    40,
+    68,
+    71,
+    37
+   ],
+   [
+    66,
+    88,
+    91,
+    63
+   ]
+  ]
+ },
+ {
+  "slug": "nen-da-tang",
+  "group": "bull",
+  "name": "Kicker de alta",
+  "en": "Bullish Kicker",
+  "tin": 3,
+  "identify": "Um candle vermelho, seguido de um candle verde que abre com um gap acima da máxima do vermelho e nunca o preenche.",
+  "meaning": "O mercado virou na hora, normalmente por causa de uma notícia surpresa — ninguém conseguiu negociar dentro do gap.",
+  "caution": "Um dos padrões mais fortes que existem, mas entrar tarde costuma significar comprar o topo da disparada.",
+  "neck": null,
+  "candles": [
+   [
+    55,
+    30,
+    58,
+    27
+   ],
+   [
+    62,
+    88,
+    91,
+    60
+   ]
+  ]
+ },
+ {
+  "slug": "that-lung-tang",
+  "group": "bull",
+  "name": "Belt hold de alta",
+  "en": "Bullish Belt Hold",
+  "tin": 2,
+  "identify": "Um candle verde longo que abre exatamente na mínima (sem pavio inferior) e sobe direto.",
+  "meaning": "Os compradores tomaram o controle desde o primeiro segundo da abertura e nunca o largaram.",
+  "caution": "Relevante depois de uma queda prolongada. Dentro de uma tendência de alta já existente, é só um candle de ímpeto comum.",
+  "neck": null,
+  "candles": [
+   [
+    22,
+    78,
+    82,
+    22
+   ]
+  ]
+ },
+ {
+  "slug": "em-be-bo-roi-tang",
+  "group": "bull",
+  "name": "Bebê abandonado de alta",
+  "en": "Bullish Abandoned Baby",
+  "tin": 3,
+  "identify": "Como uma Estrela da manhã, mas o candle do meio é um Doji totalmente separado dos dois vizinhos por dois gaps.",
+  "meaning": "Uma venda em pânico seguida de uma reversão decisiva, sem nenhum preço sobreposto.",
+  "caution": "Raro no Forex, porque o mercado funciona 24/5 e raramente tem gaps. Mais comum em ações e em cripto nos fins de semana.",
+  "neck": null,
+  "candles": [
+   [
+    78,
+    52,
+    81,
+    49
+   ],
+   [
+    38,
+    38,
+    41,
+    35
+   ],
+   [
+    52,
+    80,
+    83,
+    49
+   ]
+  ]
+ },
+ {
+  "slug": "chim-bo-cau",
+  "group": "bull",
+  "name": "Pombo-correio",
+  "en": "Homing Pigeon",
+  "tin": 2,
+  "identify": "Dois candles vermelhos consecutivos, o segundo pequeno e contido dentro do corpo do primeiro.",
+  "meaning": "Ainda são candles de baixa, mas a faixa se contraiu claramente — o ímpeto vendedor está se esvaindo.",
+  "caution": "Os dois candles são vermelhos, então a maioria das pessoas ignora. É um sinal antecipado; um candle verde de confirmação é obrigatório.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    40,
+    83,
+    37
+   ],
+   [
+    68,
+    52,
+    71,
+    49
+   ]
+  ]
+ },
+ {
+  "slug": "pin-bar-giam",
+  "group": "bear",
+  "name": "Pin bar de baixa",
+  "en": "Bearish Pin Bar",
+  "tin": 3,
+  "identify": "Um corpo muito pequeno perto da mínima, com um pavio superior ocupando pelo menos dois terços do candle inteiro.",
+  "meaning": "O preço foi empurrado para cima e devolveu quase tudo — a área acima foi firmemente recusada.",
+  "caution": "Quanto mais a cauda se projeta além dos candles vizinhos, mais confiável. Coloque o stop logo acima da cauda.",
+  "neck": null,
+  "candles": [
+   [
+    28,
+    24,
+    85,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "ba-nen-giam-trong",
+  "group": "bear",
+  "name": "Três por dentro de baixa",
+  "en": "Three Inside Down",
+  "tin": 3,
+  "identify": "Um Harami de baixa mais um terceiro candle fechando abaixo da mínima do primeiro candle verde.",
+  "meaning": "O terceiro candle confirma aquilo de que o Harami apenas alertava.",
+  "caution": "Mais confiável que o Harami de baixa sozinho. Coloque o stop acima da máxima do primeiro candle verde.",
+  "neck": null,
+  "candles": [
+   [
+    35,
+    75,
+    78,
+    32
+   ],
+   [
+    58,
+    45,
+    61,
+    42
+   ],
+   [
+    46,
+    22,
+    49,
+    19
+   ]
+  ]
+ },
+ {
+  "slug": "ba-nen-giam-ngoai",
+  "group": "bear",
+  "name": "Três por fora de baixa",
+  "en": "Three Outside Down",
+  "tin": 3,
+  "identify": "Um Engolfo de baixa mais um terceiro candle vermelho fechando ainda mais baixo.",
+  "meaning": "Os vendedores dominaram e mantiveram o controle na sessão seguinte.",
+  "caution": "Entrar no terceiro candle é mais seguro, mas o preço já caiu — considere reduzir o tamanho da posição.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    58,
+    61,
+    42
+   ],
+   [
+    68,
+    38,
+    71,
+    35
+   ],
+   [
+    40,
+    15,
+    43,
+    12
+   ]
+  ]
+ },
+ {
+  "slug": "nen-da-giam",
+  "group": "bear",
+  "name": "Kicker de baixa",
+  "en": "Bearish Kicker",
+  "tin": 3,
+  "identify": "Um candle verde, seguido de um candle vermelho que abre com um gap abaixo da mínima do verde e nunca o preenche.",
+  "meaning": "Uma reversão instantânea por causa de uma notícia ruim surpresa — o mercado não deu a ninguém a chance de sair no meio do caminho.",
+  "caution": "Muito forte, mas muito fácil de entrar tarde. Se o preço preencher o gap, o padrão está quebrado.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    70,
+    73,
+    42
+   ],
+   [
+    38,
+    12,
+    40,
+    9
+   ]
+  ]
+ },
+ {
+  "slug": "that-lung-giam",
+  "group": "bear",
+  "name": "Belt hold de baixa",
+  "en": "Bearish Belt Hold",
+  "tin": 2,
+  "identify": "Um candle vermelho longo que abre exatamente na máxima (sem pavio superior) e despenca direto.",
+  "meaning": "Os vendedores controlaram a sessão da abertura até o fechamento.",
+  "caution": "Só é relevante depois de uma alta prolongada ou em uma resistência.",
+  "neck": null,
+  "candles": [
+   [
+    78,
+    22,
+    78,
+    18
+   ]
+  ]
+ },
+ {
+  "slug": "em-be-bo-roi-giam",
+  "group": "bear",
+  "name": "Bebê abandonado de baixa",
+  "en": "Bearish Abandoned Baby",
+  "tin": 3,
+  "identify": "Como uma Estrela da noite, mas o candle do meio é um Doji totalmente isolado por dois gaps.",
+  "meaning": "A euforia disparou o preço e ele desabou logo em seguida, sem nenhum preço sobreposto.",
+  "caution": "Raro no Forex; mais comum em ações quando uma notícia sai fora do horário de negociação.",
+  "neck": null,
+  "candles": [
+   [
+    22,
+    48,
+    51,
+    19
+   ],
+   [
+    62,
+    62,
+    65,
+    59
+   ],
+   [
+    48,
+    20,
+    51,
+    17
+   ]
+  ]
+ },
+ {
+  "slug": "khoi-tien-cong",
+  "group": "bear",
+  "name": "Bloqueio de avanço",
+  "en": "Advance Block",
+  "tin": 2,
+  "identify": "Três candles verdes consecutivos com corpos cada vez menores e pavios superiores cada vez maiores.",
+  "meaning": "Ainda sobe, mas cada sessão é barrada mais cedo — a força compradora está acabando.",
+  "caution": "Fácil de confundir com os Três soldados brancos. A diferença: aqui os corpos DIMINUEM e os pavios superiores crescem.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    50,
+    53,
+    22
+   ],
+   [
+    48,
+    65,
+    72,
+    45
+   ],
+   [
+    63,
+    72,
+    85,
+    60
+   ]
+  ]
+ },
+ {
+  "slug": "doji-chan-dai",
+  "group": "neutral",
+  "name": "Doji de pernas longas",
+  "en": "Long-legged Doji",
+  "tin": 1,
+  "identify": "Abertura e fechamento quase idênticos no meio, com pavios muito longos dos dois lados.",
+  "meaning": "Oscilações violentas para os dois lados que terminaram no zero a zero — o mercado está totalmente sem direção.",
+  "caution": "Costuma aparecer em torno de grandes notícias. Espere o candle seguinte romper a máxima ou a mínima antes de agir.",
+  "neck": null,
+  "candles": [
+   [
+    50,
+    50,
+    88,
+    12
+   ]
+  ]
+ },
+ {
+  "slug": "nen-song-cao",
+  "group": "neutral",
+  "name": "Onda alta",
+  "en": "High Wave",
+  "tin": 1,
+  "identify": "Um corpo pequeno com pavios incomumente longos dos dois lados em comparação com os candles vizinhos.",
+  "meaning": "O mercado está lutando com força nas duas direções, sem que nenhum lado vença.",
+  "caution": "Vários candles Onda alta seguidos costumam indicar que a tendência antiga está acabando. Reduza o tamanho da posição aqui.",
+  "neck": null,
+  "candles": [
+   [
+    46,
+    54,
+    90,
+    10
+   ]
+  ]
+ },
+ {
+  "slug": "khoang-trong-tang",
+  "group": "cont",
+  "name": "Janela de alta",
+  "en": "Rising Window",
+  "tin": 2,
+  "identify": "Dois candles verdes com um gap de preço entre a máxima do primeiro e a mínima do segundo.",
+  "meaning": "A compra foi forte o bastante para que nenhum negócio acontecesse dentro desse gap.",
+  "caution": "O gap vira uma zona de SUPORTE. O preço costuma voltar para testá-la antes de continuar — esse reteste é a melhor entrada.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    45,
+    48,
+    22
+   ],
+   [
+    55,
+    78,
+    81,
+    52
+   ]
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "khoang-trong-giam",
+  "group": "cont",
+  "name": "Janela de baixa",
+  "en": "Falling Window",
+  "tin": 2,
+  "identify": "Dois candles vermelhos com um gap de preço entre a mínima do primeiro e a máxima do segundo.",
+  "meaning": "A venda foi forte o bastante para que o preço pulasse uma zona inteira sem negociação.",
+  "caution": "O gap vira uma zona de RESISTÊNCIA. Se o preço o preencher e fechar acima, a tendência de baixa foi quebrada.",
+  "neck": null,
+  "candles": [
+   [
+    75,
+    55,
+    78,
+    52
+   ],
+   [
+    45,
+    22,
+    48,
+    19
+   ]
+  ],
+  "dir": "short"
+ },
+ {
+  "slug": "tasuki-tang",
+  "group": "cont",
+  "name": "Tasuki gap de alta",
+  "en": "Upside Tasuki Gap",
+  "tin": 2,
+  "identify": "Dois candles verdes com um gap de alta, seguidos de um candle vermelho que recua mas NÃO fecha o gap.",
+  "meaning": "Realização de lucros de curto prazo enquanto os compradores mantêm o gap intacto — a tendência de alta continua de pé.",
+  "caution": "Se o candle vermelho preencher totalmente o gap, o padrão é anulado e passa a ser um alerta de reversão.",
+  "neck": null,
+  "candles": [
+   [
+    22,
+    42,
+    45,
+    19
+   ],
+   [
+    52,
+    72,
+    75,
+    49
+   ],
+   [
+    66,
+    50,
+    69,
+    47
+   ]
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "mat-hold",
+  "group": "cont",
+  "name": "Mat hold",
+  "en": "Mat Hold",
+  "tin": 3,
+  "identify": "Um candle verde longo, um pequeno gap, três candles de recuo que se mantêm acima do ponto médio do primeiro corpo e, por fim, um candle verde longo rompendo a máxima.",
+  "meaning": "Um recuo bem raso dentro de uma tendência de alta — os compradores nem deixaram o preço voltar para baixo.",
+  "caution": "Parecido com os Três métodos ascendentes, mas com um recuo muito mais RASO, o que torna o sinal de continuação mais forte.",
+  "neck": null,
+  "candles": [
+   [
+    20,
+    55,
+    58,
+    17
+   ],
+   [
+    62,
+    56,
+    65,
+    53
+   ],
+   [
+    56,
+    50,
+    58,
+    47
+   ],
+   [
+    51,
+    46,
+    53,
+    43
+   ],
+   [
+    48,
+    85,
+    88,
+    45
+   ]
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "hai-day",
+  "group": "price",
+  "name": "Fundo duplo (W)",
+  "en": "Double Bottom",
+  "tin": 3,
+  "identify": "O preço faz duas mínimas em um nível parecido, com um repique entre elas. A linha que passa pela máxima do repique é a linha de pescoço.",
+  "meaning": "As mínimas foram rejeitadas duas vezes — os vendedores não conseguem mais empurrar o preço para baixo.",
+  "caution": "O padrão só se completa quando o preço FECHA acima da linha de pescoço. Antes disso, ainda pode se tornar uma terceira mínima.",
+  "neck": 60,
+  "path": [
+   85,
+   32,
+   60,
+   30,
+   88
+  ],
+  "lv": [
+   62,
+   23,
+   92
+  ],
+  "tl": [
+   [
+    1,
+    32,
+    3,
+    30,
+    "l"
+   ]
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "hai-dinh",
+  "group": "price",
+  "name": "Topo duplo (M)",
+  "en": "Double Top",
+  "tin": 3,
+  "identify": "O preço faz duas máximas em um nível parecido, com um recuo entre elas. A mínima desse recuo é a linha de pescoço.",
+  "meaning": "Os compradores tentaram romper a máxima duas vezes e falharam nas duas — o poder de compra se esgotou.",
+  "caution": "Entre quando o preço romper a linha de pescoço. Se a segunda máxima estiver claramente acima da primeira, já não é um Topo duplo.",
+  "neck": 40,
+  "path": [
+   15,
+   68,
+   40,
+   70,
+   12
+  ],
+  "lv": [
+   38,
+   77,
+   8
+  ],
+  "tl": [
+   [
+    1,
+    68,
+    3,
+    70,
+    "h"
+   ]
+  ],
+  "dir": "short"
+ },
+ {
+  "slug": "vai-dau-vai",
+  "group": "price",
+  "name": "Ombro-cabeça-ombro",
+  "en": "Head and Shoulders",
+  "tin": 3,
+  "identify": "Três picos: um ombro esquerdo, uma cabeça mais alta no meio e um ombro direito na altura aproximada do esquerdo. A linha que une os dois vales é a linha de pescoço.",
+  "meaning": "O último pico não alcança o do meio — a tendência de alta perdeu a estrutura de máximas mais altas.",
+  "caution": "O alvo de preço é, grosso modo, a distância da cabeça até a linha de pescoço, projetada a partir do rompimento. O preço costuma voltar para retestar a linha de pescoço.",
+  "neck": 38,
+  "path": [
+   15,
+   55,
+   38,
+   78,
+   38,
+   56,
+   12
+  ],
+  "lv": [
+   36,
+   68,
+   8
+  ],
+  "dir": "short"
+ },
+ {
+  "slug": "vai-dau-vai-nguoc",
+  "group": "price",
+  "name": "Ombro-cabeça-ombro invertido",
+  "en": "Inverse Head and Shoulders",
+  "tin": 3,
+  "identify": "Três vales: um ombro esquerdo, uma cabeça mais baixa no meio e um ombro direito perto do nível do esquerdo. A linha que une os dois picos é a linha de pescoço.",
+  "meaning": "A última mínima não alcança a do meio — a tendência de baixa perdeu a estrutura de mínimas mais baixas.",
+  "caution": "Volume crescente no rompimento da linha de pescoço é uma boa confirmação. Sem volume, os falsos rompimentos são comuns.",
+  "neck": 62,
+  "path": [
+   85,
+   45,
+   62,
+   22,
+   62,
+   44,
+   88
+  ],
+  "lv": [
+   64,
+   40,
+   92
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "co-tang",
+  "group": "price",
+  "name": "Bandeira de alta",
+  "en": "Bull Flag",
+  "tin": 3,
+  "identify": "Uma alta íngreme (o mastro), depois o preço anda de lado ou levemente para baixo dentro de um canal estreito (a bandeira).",
+  "meaning": "O mercado está fazendo uma pausa para tomar fôlego depois de uma forte alta, não revertendo.",
+  "caution": "A bandeira não pode recuar demais — um recuo de mais da metade do mastro enfraquece muito o padrão.",
+  "neck": null,
+  "path": [
+   15,
+   72,
+   62,
+   68,
+   56,
+   62,
+   52,
+   92
+  ],
+  "xw": [
+   0.9,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   1
+  ],
+  "lv": [
+   64,
+   48,
+   96
+  ],
+  "tl": [
+   [
+    1,
+    72,
+    5,
+    62,
+    "h"
+   ],
+   [
+    2,
+    62,
+    6,
+    52,
+    "l"
+   ]
+  ],
+  "dir": "long",
+  "nature": "cont"
+ },
+ {
+  "slug": "co-giam",
+  "group": "price",
+  "name": "Bandeira de baixa",
+  "en": "Bear Flag",
+  "tin": 3,
+  "identify": "Uma queda íngreme, depois o preço repica levemente dentro de um canal estreito inclinado contra a tendência.",
+  "meaning": "Um repique técnico que permite aos vendedores aumentar suas posições — a tendência de baixa não acabou.",
+  "caution": "Fácil de confundir com uma reversão de alta. Enquanto o preço não romper a máxima da bandeira, a tendência de baixa continua valendo.",
+  "neck": null,
+  "path": [
+   85,
+   28,
+   38,
+   32,
+   44,
+   38,
+   48,
+   8
+  ],
+  "xw": [
+   0.9,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   1
+  ],
+  "lv": [
+   36,
+   52,
+   4
+  ],
+  "tl": [
+   [
+    1,
+    28,
+    5,
+    38,
+    "l"
+   ],
+   [
+    2,
+    38,
+    6,
+    48,
+    "h"
+   ]
+  ],
+  "dir": "short",
+  "nature": "cont"
+ },
+ {
+  "slug": "co-duoi-nheo",
+  "group": "price",
+  "name": "Flâmula",
+  "en": "Pennant",
+  "tin": 2,
+  "identify": "Depois de uma forte alta, a faixa se estreita em um pequeno triângulo convergente.",
+  "meaning": "Os dois lados se equilibram por um instante e a faixa se comprime antes de seguir na direção original.",
+  "caution": "Ao contrário da Bandeira de alta, a faixa CONVERGE em vez de correr em paralelo. Quanto mais longa a compressão, mais forte o rompimento.",
+  "neck": null,
+  "path": [
+   15,
+   78,
+   52,
+   72,
+   58,
+   68,
+   62,
+   66,
+   95
+  ],
+  "xw": [
+   0.9,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   1
+  ],
+  "lv": [
+   68,
+   56,
+   98
+  ],
+  "tl": [
+   [
+    1,
+    78,
+    7,
+    66,
+    "h"
+   ],
+   [
+    2,
+    52,
+    6,
+    62,
+    "l"
+   ]
+  ],
+  "dir": "long",
+  "nature": "cont"
+ },
+ {
+  "slug": "tam-giac-tang",
+  "group": "price",
+  "name": "Triângulo ascendente",
+  "en": "Ascending Triangle",
+  "tin": 3,
+  "identify": "Um lado superior plano (resistência firme) com mínimas cada vez mais altas, formando um lado inferior ascendente.",
+  "meaning": "Os compradores aceitam pagar mais caro a cada oscilação, espremendo o preço contra a resistência.",
+  "caution": "O ideal são pelo menos dois toques na resistência e duas mínimas ascendentes. Entre em um fechamento ACIMA do lado plano.",
+  "neck": 70,
+  "path": [
+   25,
+   70,
+   42,
+   70,
+   52,
+   70,
+   58,
+   92
+  ],
+  "xw": [
+   0.8,
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   1
+  ],
+  "lv": [
+   72,
+   55,
+   96
+  ],
+  "tl": [
+   [
+    1,
+    70,
+    5,
+    70,
+    "h"
+   ],
+   [
+    2,
+    42,
+    6,
+    58,
+    "l"
+   ]
+  ],
+  "dir": "long",
+  "nature": "cont"
+ },
+ {
+  "slug": "tam-giac-giam",
+  "group": "price",
+  "name": "Triângulo descendente",
+  "en": "Descending Triangle",
+  "tin": 3,
+  "identify": "Um lado inferior plano (suporte firme) com máximas cada vez mais baixas, formando um lado superior descendente.",
+  "meaning": "Os vendedores aceitam preços mais baixos a cada oscilação, espremendo o preço para baixo contra o suporte.",
+  "caution": "Quanto mais vezes o suporte é testado, maior a chance de ele romper — o oposto da intuição do “suporte forte”.",
+  "neck": 30,
+  "path": [
+   75,
+   30,
+   58,
+   30,
+   48,
+   30,
+   42,
+   8
+  ],
+  "xw": [
+   0.8,
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   1
+  ],
+  "lv": [
+   28,
+   45,
+   4
+  ],
+  "tl": [
+   [
+    1,
+    30,
+    5,
+    30,
+    "l"
+   ],
+   [
+    2,
+    58,
+    6,
+    42,
+    "h"
+   ]
+  ],
+  "dir": "short",
+  "nature": "cont"
+ }
+]

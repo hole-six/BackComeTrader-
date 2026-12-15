@@ -1,0 +1,12 @@
+:where(html[dir=rtl]) .lib-arch summary::before{margin-right:0;border-right:0;border-left:1.5px solid var(--color-ink-4);margin-left:4px}
+:where(html[dir=rtl]) .lib-arch__m{padding:0 17px 10px 0}
+:where(html[dir=rtl]) .lib-ptr{left:auto;right:50%;transform:translate(50%, -48px)}
+:where(html[dir=rtl]) .lib-meta > :not(.lib-dot) + :not(.lib-dot)::before{margin-right:0;margin-left:10px}
+:where(html[dir=rtl]) .lib-cover{border-radius:10px 4px 4px 10px}
+:where(html[dir=rtl]) .lib-cover::after{inset:0 0 0 auto}
+:where(html[dir=rtl]) .lib-keys kbd{margin-right:0;margin-left:4px}
+:where(html[dir=rtl]) .lib-prog > span{left:auto;right:0}
+:where(html[dir=rtl]) .lib-prog > em{text-align:left}
+:where(html[dir=rtl]) .lib-toc__t small{display:block}
+:where(html[dir=rtl]) .lib-toc li.is-last .lib-toc__t > span::after{margin-left:0;margin-right:8px}
+:where(html[dir=rtl]) .lib-annot q{border-left:0;padding-left:0;padding-right:10px;border-right:3px solid var(--hl, var(--color-mark))}

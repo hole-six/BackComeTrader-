@@ -459,7 +459,7 @@
       const srcLbl = SYM.provider === 'ratio' ? T.ratio : f.fallback ? f.label + ' — ' + T.proxy : f.srcLabel || DATA.providers[f.provider].label;
       legendEl.innerHTML = `<div class="ch-lhead"><span class="ch-pdot"></span><button type="button" class="ch-lsym" data-la="sym">${esc(SYM.provider === 'ratio' ? SYM.short : SYM.disp || SYM.id)}</button><span class="ch-ldot">·</span><span class="ch-ltf">${esc(CORE.tfLabel(tf()))}</span><span class="ch-ldot">·</span><span class="ch-lsrc${f.fallback ? ' is-proxy' : ''}" title="${esc((f.note || {})[LANG] || '')}">${esc(srcLbl)}</span><span class="ch-llag" hidden></span>
         ${isNonTime() ? `<span class="ch-ltype">${esc(T['t_' + cell().type] || cell().type)}</span>` : ''}
-        <span class="ch-lhead-act">${DATA.tvSymbol && DATA.tvSymbol(SYM.id) ? `<button type="button" class="ch-ltv${tvBox ? ' is-on' : ''}" data-la="tv" title="${esc(LANG === 'en' ? 'View on TradingView (official widget)' : 'Xem bằng TradingView (widget chính thức)')}">TV</button>` : ''}${many ? `<button type="button" data-la="max" title="${esc(T.maximize)}">${ic(ctx.S.maxed === i ? 'compress' : 'expand')}</button>` : ''}<button type="button" class="p2-gear" data-la="gear" title="${esc(T.chartSettings)}">${ic('gear')}</button></span></div>
+        <span class="ch-lhead-act">${DATA.tvSymbol && DATA.tvSymbol(SYM.id) ? `<button type="button" class="ch-ltv${tvBox ? ' is-on' : ''}" data-la="tv" title="${esc(LANG !== 'vi' ? 'View on TradingView (official widget)' : 'Xem bằng TradingView (widget chính thức)')}">TV</button>` : ''}${many ? `<button type="button" data-la="max" title="${esc(T.maximize)}">${ic(ctx.S.maxed === i ? 'compress' : 'expand')}</button>` : ''}<button type="button" class="p2-gear" data-la="gear" title="${esc(T.chartSettings)}">${ic('gear')}</button></span></div>
         <div class="ch-ohlc"></div>
         ${s.legend === false ? '' : cell().inds.filter((x) => ind.get(x.uid) && ind.get(x.uid).pane === 0).map(indRowHtml).join('')}${layers ? layers.legendHtml() : ''}`;
       paneLegEl.innerHTML = (s.legend === false ? '' : cell().inds.filter((x) => ind.get(x.uid) && ind.get(x.uid).pane > 0).map((x) => `<div class="ch-plg" data-pane="${ind.get(x.uid).pane}">${indRowHtml(x)}</div>`).join('')) + (layers ? layers.paneLegendHtml() : '');
@@ -747,7 +747,7 @@
       const on = force != null ? force : !tvBox;
       if (!on) { if (tvBox) { tvBox.remove(); tvBox = null; } renderLegend(); return; }
       tvBox = document.createElement('div'); tvBox.className = 'ch-tvw';
-      const x = document.createElement('button'); x.type = 'button'; x.className = 'ch-tvw-x'; x.textContent = '×'; x.title = LANG === 'en' ? 'Back to our chart' : 'Quay lại biểu đồ'; x.onclick = () => toggleTv(false);
+      const x = document.createElement('button'); x.type = 'button'; x.className = 'ch-tvw-x'; x.textContent = '×'; x.title = LANG !== 'vi' ? 'Back to our chart' : 'Quay lại biểu đồ'; x.onclick = () => toggleTv(false);
       const body = document.createElement('div'); body.className = 'ch-tvw-body';
       tvBox.appendChild(body); tvBox.appendChild(x); el.appendChild(tvBox); tvBox.dataset.k = SYM.id + '|' + tf();
       if (!DATA.tvWidget(body, SYM.id, tf(), { dark: TH.dark !== false, lang: LANG })) { tvBox.remove(); tvBox = null; }
@@ -757,7 +757,7 @@
       const el = legendEl.querySelector('.ch-llag'); if (!el) return;
       const li = DATA.liveInfo && SYM.provider !== 'ratio' ? DATA.liveInfo(SYM.id) : null;
       if (!li || li.age == null || li.age > 120000) { el.hidden = true; return; }
-      const ms = li.lag != null ? li.lag : li.age; const en = LANG === 'en';
+      const ms = li.lag != null ? li.lag : li.age; const en = LANG !== 'vi';
       const sx = (ms / 1000).toFixed(ms < 10000 ? 1 : 0) + ' s';
       el.textContent = ms < 1000 ? ms + ' ms' : li.lag != null ? (en ? 'lag ~' : 'trễ ~') + sx : '· ' + sx; // tick age when the source has no event time
       el.title = li.lag != null ? (en ? 'Source event → this screen (last tick ' : 'Từ sự kiện ở nguồn → màn hình này (tick cuối ') + Math.round(li.age / 1000) + ' s)' : (en ? 'Seconds since the last live tick' : 'Thời gian từ tick trực tiếp gần nhất');

@@ -7,6 +7,8 @@
 import { esc, dec, t2h, I, S, AVATARS, fmtDot, coverAttrs } from './_shared.mjs';
 import { excerptOf } from './_data.mjs';
 import { adSlot, authorBio } from './_article.mjs';
+import { tr as trLang, langView } from '../../lib/i18n.mjs';
+import { uiTree, tpl } from '../../lib/ui-tree.mjs';
 
 export default async () => [];
 
@@ -22,12 +24,11 @@ export function authorSlices(blog, a) {
   if (Number(a.totalPages) > 0) pages = Math.min(pages, Number(a.totalPages));
   return Array.from({ length: pages }, (_, i) => list.slice(i * PER.author, i === pages - 1 ? undefined : (i + 1) * PER.author));
 }
-const LATEST = { vi: 'Mới nhất', en: 'Latest' };
+// wording: src/data/<code>/ui-misc.json "blog.k.*" / "blog.i.*" (any language falls back to English)
+const LATEST = langView((lang) => uiTree(lang, 'blog.k').latest, 'blog.LATEST');
 // v3 section kickers ("01 / Eyebrow") and small labels
-export const K = {
-  vi: { feat: 'Tiêu điểm', picks: 'Biên tập chọn', feed: 'Dòng bài mới', topics: 'Chủ đề', read: 'Đọc bài', topicsN: (n) => `${n} chủ đề`, tabs: 'Chuyên mục', author: 'Tác giả' },
-  en: { feat: 'Featured', picks: "Editor's picks", feed: 'Latest feed', topics: 'Topics', read: 'Read story', topicsN: (n) => `${n} topics`, tabs: 'Categories', author: 'Author' },
-};
+export const K = langView((lang) => { const k = uiTree(lang, 'blog.k'); return { ...k, topicsN: (n) => tpl(k.topicsN, { n }) }; }, 'blog.K');
+const BI = (lang) => uiTree(lang, 'blog.i');
 const kicker = (n, label) => `<p class="v3-kicker bcb-kicker"><span class="v3-kicker__n">${String(n).padStart(2, '0')} /</span>${esc(label)}</p>`;
 const M3 = (name, size = 256) => `/assets/img/icons3d/${name}${size === 256 ? '-256' : ''}.webp`;
 
@@ -140,7 +141,7 @@ function chips(blog, ctx) {
   const topic = cats.filter((c) => c.group === 'topic');
   const broker = cats.filter((c) => c.group === 'broker');
   const chip = ({ href, label, n, dot, current, nofollow, data = '' }) => `<a href="${esc(href)}"${current ? ' aria-current="page"' : ''}${nofollow ? ' rel="nofollow"' : ''} class="bcb-chip${current ? ' is-cur' : ''}"${data}>${dot ? `<span aria-hidden="true" class="bcx-dot" style="background:${esc(dot)}"></span>` : ''}${t2h(label)}${n == null ? '' : `<span class="bcb-chip-n">${n}</span>`}</a>`;
-  const mp = S[lang].mktParam;
+  const mp = trLang(S, lang).mktParam;
   const inter = (a, b) => blog.catPosts(a).filter((p) => blog.inCat(p, b)).length;
   if (!cur || cur.group === 'broker') {
     groups[0].push(chip({ href: `/${lang}/blog`, label: t.allLabel, n: blog.all.length, current: !cur && !ctx.extraTopics?.some((entry) => entry.current) }));
@@ -187,7 +188,7 @@ function topicsSection(blog, extraTopics) {
   const { t, tax, lang } = blog;
   const entries = tax.order.map((s) => tax.cats[s]).filter((c) => c && c.group === 'topic')
     .map((c) => ({ ...c, href: `/${lang}/blog/${c.slug}`, n: blog.catPosts(c.slug).length }));
-  return topicTiles(blog, t.topicsTitle, [...entries, ...extraTopics], { extraHead: kicker(3, K[lang].topics) });
+  return topicTiles(blog, t.topicsTitle, [...entries, ...extraTopics], { extraHead: kicker(3, trLang(K, lang).topics) });
 }
 
 // hero backdrop: gold wash + dot field + a low-contrast Muse scene with pointer parallax (blog.js, [data-v3-parallax])
@@ -219,7 +220,7 @@ export function renderIndex(blog, page = 1, extraTopics = []) {
   const all = blog.all;
   const total = Math.max(1, Math.ceil(all.length / PER.index));
   const nTopics = tax.order.filter((s) => tax.cats[s] && tax.cats[s].group === 'topic').length + extraTopics.length;
-  const facts = `<ul class="bcb-facts" data-md-skip><li><b>${esc(String(all.length))}</b> ${esc((t.postsTpl || '{n}').replace('{n}', '').trim())}</li><li>${esc(K[lang].topicsN(nTopics))}</li><li>${esc((t.updatedTpl || '{d}').replace('{d}', fmtDot(maxDate(all))))}</li></ul>`;
+  const facts = `<ul class="bcb-facts" data-md-skip><li><b>${esc(String(all.length))}</b> ${esc((t.postsTpl || '{n}').replace('{n}', '').trim())}</li><li>${esc(trLang(K, lang).topicsN(nTopics))}</li><li>${esc((t.updatedTpl || '{d}').replace('{d}', fmtDot(maxDate(all))))}</li></ul>`;
   const head = `<header class="bcb-hero bcb-head bcb-head--index">${scene()}<div class="bcb-hero-in">
 <nav class="bcb-crumb" aria-label="Breadcrumb"><a href="/${lang}">${t2h(t.home)}</a><span aria-hidden="true">›</span><span class="bcb-crumb-cur">${t2h(t.blogName)}</span></nav>
 <h1 class="bcb-h1">${t2h(t.h1Lead)} <span class="v3-gold">${t2h(t.h1Accent)}</span></h1>
@@ -243,10 +244,10 @@ export function renderIndex(blog, page = 1, extraTopics = []) {
   const body = `<main id="main" tabindex="-1" class="bcb-mainwrap bcb-v3">${head}<div class="bcb-wrap bcb-wrap--index" data-blog-list="index">
 ${chips(blog, { extraTopics })}
 <!--BCT-EDITORIAL-CATALOG-->
-<div data-feat>${feat ? `${kicker(1, K[lang].feat)}${feat}` : ''}</div>
+<div data-feat>${feat ? `${kicker(1, trLang(K, lang).feat)}${feat}` : ''}</div>
 <div class="bcb-layout">${mainList(blog, title, (t.pageTpl || '').replace('{n}', page).replace('{t}', total), list, pager(page, total, href))}${sidebar(blog, 'blog_archive_ad')}</div>
 ${topicsSection(blog, extraTopics)}
-</div>${boot(blog, { kind: 'index', base: `/${lang}/blog`, per: PER.index, t: { latest: t.latestTitle, all: t.allPostsTitle, pageTpl: t.pageTpl, updated: t.updatedTitle, results: lang === 'vi' ? 'Kết Quả Tìm Kiếm' : 'Search Results', resultsFor: S[lang].results, postsTpl: t.postsTpl, empty: S[lang].noResults, minRead: S[lang].minRead, notFound: S[lang].notFound, read: K[lang].read } })}</main>`;
+</div>${boot(blog, { kind: 'index', base: `/${lang}/blog`, per: PER.index, t: { latest: t.latestTitle, all: t.allPostsTitle, pageTpl: t.pageTpl, updated: t.updatedTitle, results: BI(lang).results, resultsFor: trLang(S, lang).results, postsTpl: t.postsTpl, empty: trLang(S, lang).noResults, minRead: trLang(S, lang).minRead, notFound: trLang(S, lang).notFound, read: trLang(K, lang).read } })}</main>`;
   return { url: `/${lang}/blog`, body, posts: page === 1 ? all.slice(0, PER.index) : list, total };
 }
 
@@ -266,15 +267,15 @@ export function renderCategory(blog, cat, page = 1, { extraTopics = [], guideTil
 <div class="bcb-sub">${cat.heroHtml || ''}</div>
 <div class="bcb-stats"><span data-stat-count>${esc((t.postsTpl || '{n}').replace('{n}', list.length))}</span><span>${esc((t.updatedTpl || '{d}').replace('{d}', fmtDot(maxDate(list))))}</span></div>
 <div class="bcb-searchcard bcb-searchcard--slim">${searchForm(blog)}</div></div></header>`;
-  const pill = page === 1 ? LATEST[lang] : fmtDot(f && f.published);
+  const pill = page === 1 ? trLang(LATEST, lang) : fmtDot(f && f.published);
   const href = (n) => (n === 1 ? `/${lang}/blog/${cat.slug}` : `/${lang}/blog/${cat.slug}/page/${n}`);
   const url = href(page);
   const body = `<main id="main" tabindex="-1" class="bcb-mainwrap bcb-v3">${head}<div class="bcb-wrap" data-blog-list="cat">
 ${chips(blog, { cat, extraTopics })}
-<div data-feat>${f ? kicker(1, K[lang].feat) : ''}${featRow(blog, f, rows, { pill, title: t.catUpdatedTitle, date: '', noCat: true })}</div>
+<div data-feat>${f ? kicker(1, trLang(K, lang).feat) : ''}${featRow(blog, f, rows, { pill, title: t.catUpdatedTitle, date: '', noCat: true })}</div>
 ${guideTiles}
 <div class="bcb-layout">${mainList(blog, cat.allTitle, (t.pageTpl || '').replace('{n}', page).replace('{t}', total), grid, pager(page, total, href), '', true)}${sidebar(blog, 'blog_archive_ad')}</div>
-</div>${boot(blog, { kind: 'cat', cat: cat.slug, group: cat.group, base: `/${lang}/blog/${cat.slug}`, page, per, t: { pageTpl: t.pageTpl, latest: LATEST[lang], postsTpl: t.postsTpl, minRead: S[lang].minRead, notFound: S[lang].notFound, read: K[lang].read, feat: K[lang].feat, picks: K[lang].picks } })}</main>`;
+</div>${boot(blog, { kind: 'cat', cat: cat.slug, group: cat.group, base: `/${lang}/blog/${cat.slug}`, page, per, t: { pageTpl: t.pageTpl, latest: trLang(LATEST, lang), postsTpl: t.postsTpl, minRead: trLang(S, lang).minRead, notFound: trLang(S, lang).notFound, read: trLang(K, lang).read, feat: trLang(K, lang).feat, picks: trLang(K, lang).picks } })}</main>`;
   return { url, body, posts: slice, total };
 }
 
@@ -283,7 +284,7 @@ export function renderEditorialArchive(blog, options) {
   const { title, description, parent, posts, pageLabel, pagination = '', extraTopics, topicMenu = '', controls = '', empty = '' } = options;
   const icon = parent ? 'academy' : 'economic-calendar';
   const header = `<header class="bcb-hero bcb-hero--cat bcb-head bcb-head--card">${scene(`bc-ic-${icon}`, 'bc-ic-blog', 'bc-ic-coins')}<div class="bcb-hero-in">
-<nav class="bcb-crumb" aria-label="${lang === 'vi' ? 'Đường dẫn' : 'Breadcrumb'}"><a href="/${lang}/blog">${t2h(t.crumbBlog)}</a><span aria-hidden="true">›</span>${parent ? `<a href="${esc(parent.url)}">${t2h(parent.title)}</a><span aria-hidden="true">›</span>` : ''}<span class="bcb-crumb-cur">${t2h(title)}</span></nav>
+<nav class="bcb-crumb" aria-label="${BI(lang).crumbAria}"><a href="/${lang}/blog">${t2h(t.crumbBlog)}</a><span aria-hidden="true">›</span>${parent ? `<a href="${esc(parent.url)}">${t2h(parent.title)}</a><span aria-hidden="true">›</span>` : ''}<span class="bcb-crumb-cur">${t2h(title)}</span></nav>
 <div class="bcb-titlerow"><span class="bcb-cat-ic" aria-hidden="true"><img class="bcb-muse" src="${M3('bc-ic-' + icon)}" alt="" width="96" height="96"></span><h1 class="bcb-h1">${t2h(title)}</h1></div>
 <p class="bcb-sub">${t2h(description)}</p>
 ${parent ? '' : `<div class="bcb-searchcard bcb-searchcard--slim">${searchForm(blog)}</div>`}</div></header>`;
@@ -307,13 +308,13 @@ export function renderAuthor(blog, a, page = 1) {
   let grid;
   if (page === 1) {
     const [f, ...rest] = slice;
-    feat = featRow(blog, f, rest.slice(0, 3), { pill: LATEST[lang], title: a.updatedTitle || '', date: '' });
+    feat = featRow(blog, f, rest.slice(0, 3), { pill: trLang(LATEST, lang), title: a.updatedTitle || '', date: '' });
     grid = rest.slice(3);
   } else grid = slice;
   // "topics written most": top 4 topic categories among the author's posts
   const topics = tax.order.map((s) => tax.cats[s]).filter((c) => c && c.group === 'topic')
     .map((c) => ({ c, n: list.filter((p) => blog.inCat(p, c.slug)).length })).filter((x) => x.n > 0).sort((x, y) => y.n - x.n).slice(0, 4);
-  const cnt = lang === 'vi' ? (n) => `${n} bài` : (n) => `${n} ${n === 1 ? 'article' : 'articles'}`;
+  const cnt = (n) => tpl(n === 1 ? BI(lang).article1 : BI(lang).articles, { n });
   // v3 author hero: centred portrait in a gold ring, name, role, computed bio and stats; the "topics written most" box
   // becomes a horizontal strip of topic tiles under the hero
   const head = `<header class="bcb-hero bcb-hero--author bcb-head bcb-head--card">${scene('bc-hero-library', 'bc-ic-blog', 'bc-ic-community')}<div class="bcb-hero-in"><nav class="bcb-crumb" aria-label="Breadcrumb"><a href="/${lang}/blog">${t2h(t.crumbBlog)}</a><span aria-hidden="true">›</span><span>${t2h(t.authorCrumb)}</span><span aria-hidden="true">›</span><span class="bcb-crumb-cur">${t2h(a.name)}</span></nav>
@@ -323,7 +324,7 @@ export function renderAuthor(blog, a, page = 1) {
 ${topics.length ? `<div class="bcb-author-topics"><p>${t2h(a.topicsLabel || '')}</p><ul>${topics.map(({ c, n }) => `<li><span class="bcb-at-row"><span class="bcb-at-n"><span aria-hidden="true" class="bcx-dot" style="background:${esc(c.dot || c.color)}"></span><span>${t2h(c.label)}</span></span><em>${esc(cnt(n))}</em></span></li>`).join('')}</ul></div>` : ''}</div></header>`;
   const href = (n) => (n === 1 ? `/${lang}/author/${a.slug}` : `/${lang}/author/${a.slug}/page/${n}`);
   const body = `<main id="main" tabindex="-1" class="bcb-mainwrap bcb-v3">${head}<div class="bcb-wrap" data-blog-list="author">
-<div data-feat>${feat ? kicker(1, K[lang].feat) + feat : ''}</div>
+<div data-feat>${feat ? kicker(1, trLang(K, lang).feat) + feat : ''}</div>
 <div class="bcb-layout">${mainList(blog, a.allTitle || a.name, total > 1 ? (t.pageTpl || '').replace('{n}', page).replace('{t}', total) : (t.pageTpl || '').replace('{n}', 1).replace('{t}', 1), grid, pager(page, total, href))}${sidebar(blog, 'blog_archive_ad')}</div>
 </div></main>`;
   return { url: href(page), body, posts: slice, total };

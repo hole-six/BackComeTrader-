@@ -1,0 +1,210 @@
+{
+ "title": "Bugungi kripto Qo‘rquv va ochko‘zlik indeksi va uning tarixi | BackComTrader",
+ "description": "Bugungi kripto Qo‘rquv va ochko‘zlik indeksini CoinMarketCap’dan kuzating — Binance ko‘rsatadigan indeksning o‘zi: taxminan har 15 daqiqada yangilanadigan 0–100 o‘lchagich va 1 yillik grafik.",
+ "crumbs": [
+  {
+   "label": "Bosh sahifa",
+   "href": "/uz"
+  },
+  {
+   "label": "Vositalar",
+   "href": "/uz/tools"
+  },
+  {
+   "label": "Bugungi kripto Qo‘rquv va ochko‘zlik indeksi",
+   "href": null
+  }
+ ],
+ "crumbAria": "Vositalar",
+ "h1": "Bugungi kripto Qo‘rquv va ochko‘zlik indeksi",
+ "badge": "",
+ "lead": "Bugungi kripto Qo‘rquv va ochko‘zlik indeksini CoinMarketCap’dan — Binance ko‘rsatadigan indeksning o‘zini — jonli 0–100 o‘lchagichda ko‘ring, uni kecha, o‘tgan hafta va o‘tgan oy bilan solishtiring hamda 1 yillik tarix grafigini tekshiring.",
+ "howto": {
+  "label": "Qanday foydalanish",
+  "href": "#how-to-use"
+ },
+ "toolAttr": "fear-greed",
+ "guide": {
+  "id": "how-to-use",
+  "h2": "Kripto Qo‘rquv va ochko‘zlik indeksini qanday o‘qish kerak",
+  "intro": [
+   "<p>Bu vosita kripto bozori kayfiyati bugun qo‘rquv tomonga yoki ochko‘zlik tomonga og‘ayotganini 0–100 shkalada ko‘rsatadi, shuningdek to‘rtta taqqoslash nuqtasi, 1 yillik eng yuqori va eng past qiymat hamda tarix grafigini beradi. Hech narsa kiritish shart emas: ko‘rsatkich sahifa bilan birga yuklanadi va uni tushunish bir daqiqadan kam vaqt oladi.</p>"
+  ],
+  "steps": [
+   {
+    "num": "01",
+    "h3": "Raqam va zonani o‘qing",
+    "html": "<p>O‘lchagich — besh rangli zonaga bo‘lingan 0–100 yarim doira bo‘lib, chapdagi qo‘rquv tomondan o‘ngdagi ochko‘zlik tomonga qarab boradi. Strelka va katta raqam so‘nggi ko‘rsatkichni — 0 (o‘ta qo‘rquv) dan 100 (o‘ta ochko‘zlik) gacha — ko‘rsatadi; uning ostidagi so‘z, masalan <strong>Qo‘rquv</strong>, CoinMarketCap’ning o‘z tasnifiga ko‘ra zona nomidir.</p>",
+    "img": "/anh/cong-cu/fear-greed-index-reading-on-the-gauge-1280.webp",
+    "alt": "Ajratib ko‘rsatilgan Qo‘rquv va ochko‘zlik o‘lchagichi: besh rangli zonali 0–100 yarim doira, strelka, katta ko‘rsatkich va zona nomi",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "02",
+    "h3": "Yangilanish vaqti va manbani tekshiring",
+    "html": "<p>Zona nomining bevosita ostidagi <strong>Yangilandi HH:MM, D Mon YYYY (UTC+7)</strong> qatori CoinMarketCap siz ko‘rayotgan ko‘rsatkichni qachon hisoblaganini bildiradi, undan keyin <strong>Manba: CoinMarketCap · Binance ko‘rsatadigan indeksning o‘zi</strong> keladi. CMC indeksni taxminan har 15 daqiqada qayta hisoblaydi, shuning uchun yangilanish vaqti odatda atigi bir necha daqiqa oldin bo‘ladi. Agar manba 2 soatdan ortiq vaqt yangi qiymat e’lon qilmagan bo‘lsa, sariq ogohlantirish chiqadi — eskiroq ko‘rsatkichga qarayotganingizni bilib olasiz.</p>",
+    "img": "/anh/cong-cu/fear-greed-index-data-date-line-1280.webp",
+    "alt": "O‘lchagich ostidagi Yangilanish vaqti qatori hamda Manba: CoinMarketCap · Binance ko‘rsatadigan indeksning o‘zi qatori ajratib ko‘rsatilgan",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "03",
+    "h3": "To‘rtta vaqt nuqtasini solishtiring",
+    "html": "<p>O‘lchagich yonidagi panel (telefonda uning ostida) <strong>Hozir</strong>, <strong>Kecha</strong>, <strong>O‘tgan hafta</strong> va <strong>O‘tgan oy</strong> qiymatlarini ro‘yxatlaydi; har birida rangli belgi, qiymat va hozirgiga nisbatan o‘zgarish (masalan, “+3”) bor. Kecha, o‘tgan hafta va o‘tgan oy — CMC’ning 1, 7 va 30 kun oldingi kunlik qiymatlari, ya’ni CoinMarketCap’ning o‘z sahifasi ko‘rsatadigan nuqtalarning o‘zi. Ularning ostida sanalari bilan <strong>1 yillik eng yuqori</strong> va <strong>1 yillik eng past</strong> qiymatlar turadi; ular so‘nggi 365 kunning kunlik qiymatlaridan olinadi (jonli ko‘rsatkichsiz). Ularni birgalikda o‘qish bitta raqamga baho berishdan ko‘ra, kayfiyat qizib yoki sovib borayotganini va yil ekstremumlariga qanchalik yaqinligini ko‘rsatadi.</p>",
+    "img": "/anh/cong-cu/fear-greed-index-four-comparison-points-1280.webp",
+    "alt": "Ajratib ko‘rsatilgan taqqoslash paneli: Hozir, Kecha, O‘tgan hafta va O‘tgan oy — har birida belgi, qiymat va o‘zgarish, ostida esa 1 yillik eng yuqori va eng past qiymat hamda ularning sanalari",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "04",
+    "h3": "Qiymatni besh zonaga solishtiring",
+    "html": "<p>Shartli belgilar CoinMarketCap’ning o‘z besh zonasidan foydalanadi: <strong>O‘ta qo‘rquv</strong> 0–19, <strong>Qo‘rquv</strong> 20–39, <strong>Neytral</strong> 40–59, <strong>Ochko‘zlik</strong> 60–79 va <strong>O‘ta ochko‘zlik</strong> 80–100. Joriy raqamni unga qo‘yib, u chegara yaqinida turibdimi yoki zona ichida chuqurmi — shuni ko‘ring.</p>",
+    "img": "/anh/cong-cu/fear-greed-index-five-zone-legend-1280.webp",
+    "alt": "Ajratib ko‘rsatilgan besh zonali shartli belgilar: O‘ta qo‘rquv 0–19, Qo‘rquv 20–39, Neytral 40–59, Ochko‘zlik 60–79, O‘ta ochko‘zlik 80–100",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "05",
+    "h3": "Tarix grafigida tendensiyani kuzating",
+    "html": "<p>Tarix grafigida uchta yorliq bor: <strong>7D</strong>, <strong>30D</strong> (sukut bo‘yicha) va <strong>1Y</strong>. Chiziq besh rangli zona polosalari ustidan o‘tadi: har kun uchun CMC’ning bitta kunlik qiymati, oxirgi nuqta esa joriy ko‘rsatkich. Sarlavhada tanlangan davr uchun <strong>Eng yuqori</strong> · <strong>Eng past</strong> · <strong>O‘rtacha</strong> ko‘rsatiladi; istalgan nuqtaning sanasi, qiymati va nomini ko‘rish uchun kompyuterda ustiga olib boring, telefonda esa bosing.</p>",
+    "img": "/anh/cong-cu/fear-greed-index-30-day-trend-chart-1280.webp",
+    "alt": "30D yorlig‘ida ajratib ko‘rsatilgan tarix grafigi: chiziq besh rangli zona polosalari ustidan o‘tadi, tepasida 7D, 30D va 1Y yorliqlari hamda Eng yuqori · Eng past · O‘rtacha ko‘rsatilgan",
+    "w": "1280",
+    "h": "800"
+   }
+  ],
+  "tipsLabel": "Maslahatlar",
+  "tips": "<li>Matnli nom CoinMarketCap’ning o‘z tasnifiga amal qiladi, o‘lchagich ranglari, grafik polosalari va shartli belgilar ham aynan shu besh zonali shkaladan foydalanadi, shuning uchun nom, rang va shartli belgilar doim bir zonani ko‘rsatadi. Chegaraning aynan ustidagi ko‘rsatkich (masalan, 39 yoki 40) bitta yangilanishdan keyin keyingi zonaga o‘tib qolishi mumkin, shuning uchun bir-ikki punktlik harakatga ortiqcha ahamiyat bermang.</li><li>Yo‘nalish va davomiylik har qanday yagona ko‘rsatkichdan muhimroq: bir necha kun bir zonada turish ertasiga qaytib ketadigan bir kunlik sakrashdan ko‘ra ko‘proq narsa aytadi.</li><li>Indeks eng yirik tangalar, asosan Bitcoin va Ethereum ma’lumotlari bo‘yicha umumiy kripto kayfiyatini kuzatadi, shuning uchun u alohida bir altkoin haqida kam, forex yoki oltin haqida esa hech narsa aytmaydi. Yirik makro e’lonlar kayfiyatni bir kun ichida o‘zgartirib yuborishi mumkin, shuning uchun <a href=\"/uz/tools/economic-calendar\">Iqtisodiy taqvim</a>ni ham tekshirib turing.</li><li>Bu — ma’lumot beruvchi o‘lchagich, sotib olish yoki sotish signali emas. Agar unga tayanib savdo qilsangiz, har bir pozitsiyani <a href=\"/uz/crypto-position-size-calculator-guide\">kripto pozitsiya hajmini hisoblash qo‘llanmasi</a>da ko‘rsatilganidek, ko‘tara oladigan xavfga moslab belgilang.</li>"
+ },
+ "tocTitle": "Mundarija",
+ "article": "<h2 id=\"what-is-the-fear-amp-greed-index\">Qo‘rquv va ochko‘zlik indeksi nima?</h2>\n<p>Qo‘rquv va ochko‘zlik indeksi <b>kripto bozori</b> kayfiyatini 0 dan 100 gacha bo‘lgan bitta raqamga jamlaydi. 0 ga yaqin bo‘lsa, bozor o‘ta qo‘rquvda — vahima ichida sotish, kapitulyatsiya; 100 ga yaqin bo‘lsa, o‘ta ochko‘zlikda — hamma imkoniyatni qo‘ldan boy berishdan qo‘rqib sotib olmoqda. Bu sahifadagi variant — CoinMarketCap hisoblaydigan va Binance’da ham ko‘rsatiladigan CMC Crypto Fear and Greed Index; u eng yirik kriptovalyutalar ma’lumotlari asosida tuziladi, bunda Bitcoin va Ethereum asosiy rol o‘ynaydi, chunki butun bozorning ohangini aynan ular belgilaydi. Uni kripto qo‘rquv o‘lchagichi yoki kripto kayfiyat o‘lchagichi deb ham atashadi; shuni yodda tutingki, ba’zi boshqa provayderlar ham shu nomdagi, lekin o‘z formulasi bo‘yicha hisoblangan indekslarni e’lon qiladi (quyidagi ma’lumot manbai bo‘limiga qarang).</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/fear-greed-index-gauge-0-to-100-scale-1280.webp\" width=\"1280\" height=\"841\" alt=\"Bugungi kripto Qo‘rquv va ochko‘zlik o‘lchagichi: besh rangli zonali 0–100 yarim doira, strelka, katta ko‘rsatkich va zona nomi\"><figcaption>Shu sahifadagi o‘lchagich: strelka va katta raqam so‘nggi ko‘rsatkichni bildiradi, uning ostidagi nom esa 0–100 shkaladagi zonasini ko‘rsatadi.</figcaption></figure>\n<p>G‘oya Uorren Baffetning mashhur so‘zlariga borib taqaladi: <b>“boshqalar ochko‘z bo‘lganda qo‘rqing, boshqalar qo‘rqqanda esa ochko‘z bo‘ling.”</b> Olomon hissiyoti ko‘pincha voqelikdan oshib ketadi, shuning uchun o‘lchagich shkalaning u yoki bu chetiga yopishib qolgan paytlar ko‘pincha bozor burilishi arafasiga to‘g‘ri keladi — ko‘pincha, har doim emas, buni quyidagi tarix ko‘rsatadi.</p>\n\n<h2 id=\"how-is-it-calculated\">U qanday hisoblanadi?</h2>\n<p>CoinMarketCap metodologiyasiga ko‘ra, indeks beshta ma’lumot guruhini o‘zining vaznlash tizimi orqali birlashtiradi; CMC har bir guruhning vaznini e’lon qilmaydi:</p>\n<ul>\n<li><b>Narx momentumi</b> — bozor kapitalizatsiyasi bo‘yicha yetakchi 10 ta kriptovalyutaning (barqaror tangalarsiz) narx dinamikasi.</li>\n<li><b>O‘zgaruvchanlik</b> — Bitcoin va Ethereum uchun Volmex’ning ko‘zda tutilgan o‘zgaruvchanlik indekslari (BVIV va EVIV); ular bozor keyingi 30 kun ichida kutayotgan o‘zgaruvchanlikni o‘lchaydi.</li>\n<li><b>Derivativlar bozori</b> — Bitcoin va Ethereum opsionlaridagi put/call nisbati; u treyderlar narx tushishidan sug‘urtalanish uchun qancha to‘layotganini ko‘rsatadi.</li>\n<li><b>Bozor tarkibi</b> — Stablecoin Supply Ratio (SSR), ya’ni Bitcoin bozor kapitalizatsiyasini muomaladagi barqaror tangalar taklifi bilan solishtiradigan ko‘rsatkich.</li>\n<li><b>CMC’ning xususiy ma’lumotlari</b> — ijtimoiy tendensiya kalit so‘zlari bo‘yicha qidiruvlar va CoinMarketCap’dagi foydalanuvchi faolligi ko‘rsatkichlari.</li>\n</ul>\n\n<h2 id=\"how-to-read-the-gauge\">O‘lchagichni qanday o‘qish kerak</h2>\n<p>Yuqoridagi o‘lchagich shkalani beshta zonaga bo‘ladi: <b>0–19 o‘ta qo‘rquv</b>, <b>20–39 qo‘rquv</b>, <b>40–59 neytral</b>, <b>60–79 ochko‘zlik</b>, <b>80–100 o‘ta ochko‘zlik</b> — CoinMarketCap o‘z nomlari uchun qo‘llaydigan tasnifning o‘zi. Muhimi, kamdan-kam hollarda alohida ko‘rsatkich bo‘ladi, balki <b>yo‘nalish va davomiylik</b>: bir necha hafta o‘ta ochko‘zlikda turgan bozor kecha u yerga sakrab chiqib, bugun qaytib tushgan bozordan butunlay boshqacha. Yuqoridagi tarix grafigi, uning 7D, 30D va 1Y yorliqlari bilan, aynan shu savolga javob berish uchun mo‘ljallangan.</p>\n<p class=\"bct-tip\">2020-yil mart oyidagi kabi yirik qulashlar — pandemiya boshida bozorlar quladi — kripto kayfiyatini ochiq vahimaga tushirdi, 2021-yil boshidagi o‘sish trendining cho‘qqisi esa eyforik ochko‘zlik bilan to‘g‘ri keldi. Ikkala holatda ham olomon aynan ekstremumda adashgan.</p>\n<p>Kayfiyat AQShning yirik makro e’lonlari — masalan, <a href=\"/uz/what-is-cpi-impact-on-forex-gold-crypto\">CPI</a> va <a href=\"/uz/how-nonfarm-news-affects-gold-forex-bitcoin\">Nonfarm Payrolls</a> — atrofida ham keskin o‘zgarib turadi, indeks esa bir kunda butun zonaga sakrashi mumkin. Shu sababli ko‘plab treyderlar o‘lchagich yonida <a href=\"/uz/tools/economic-calendar\">iqtisodiy taqvim</a>ni ochiq tutadi: u rang to‘satdan o‘zgarishi sababini ko‘rsatadi.</p>\n\n<h2 id=\"crypto-fear-amp-greed-index-history-since-2018\">Kripto Qo‘rquv va ochko‘zlik indeksi tarixi</h2>\n<p>Kun davomida qayta hisoblanadigan ko‘rsatkichdan tashqari, CoinMarketCap har kun uchun bitta qiymatni saqlaydi, u 00:00 UTC da qayd etiladi. Bu sahifadagi grafik aynan shu kunlik qiymatlardan tuziladi, joriy ko‘rsatkich esa oxirgi nuqta sifatida qo‘shiladi, shuning uchun tarix chizig‘i doim o‘lchagichdagi raqam bilan tutashadi. Davrni uchta yorliq belgilaydi: <b>7D</b> — so‘nggi haftada kayfiyat qanday o‘zgargani, <b>30D</b> (sukut bo‘yicha) — oy tendensiyasi, <b>1Y</b> esa joriy ko‘rsatkich o‘tgan yil uchun yuqorimi yoki pastmi, shuni baholash uchun.</p>\n<p>Chiziq ortida CMC’ning besh zonasiga mos besh rangli polosa joylashgan, shuning uchun bir qarashda bozor qaysi zonada va qancha vaqt turganini ko‘rasiz. Sarlavhada tanlangan davr uchun <b>Eng yuqori · Eng past · O‘rtacha</b> ko‘rsatiladi; nuqtaning sanasi, qiymati va nomini ko‘rish uchun kompyuterda uning ustiga olib boring, telefonda esa bosing. 1 yillik eng yuqori va eng past qiymatlar, ular qayd etilgan sanalar bilan, o‘lchagich yonidagi taqqoslash panelida ham ko‘rsatiladi.</p>\n<p>Kripto kayfiyati tarixining eng yorqin saboqlaridan biri shuki, bozor shkalaning bir chetida haftalar yoki hatto oylar davomida turib qolishi mumkin: 2022-yilgi ayiq bozorida kayfiyat yilning ko‘p qismida qo‘rquv zonasida qoldi. Shu sababli ekstremal zonaga bir marta kirishning o‘zi burilishni e’lon qilish uchun yetarli emas; xulosa qilishdan oldin uni 1 yillik ko‘rinish bilan yonma-yon qo‘ying. Bu sahifadagi grafik bir yillik tarixni saqlaydi; tadqiqot uchun uzunroq qator kerak bo‘lsa, CoinMarketCap’dagi indeks sahifasida uning to‘liq tarixini ko‘rish mumkin.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/fear-greed-index-30-day-history-chart-1280.webp\" width=\"1280\" height=\"315\" alt=\"30D yorlig‘idagi Qo‘rquv va ochko‘zlik tarix grafigi: kunlik chiziq besh rangli zona polosalari ustidan o‘tadi, tepasida Eng yuqori · Eng past · O‘rtacha ko‘rsatilgan\"><figcaption>Shu sahifadagi tarix grafigi sukut bo‘yicha 30D yorlig‘ida: har kun uchun CMC’ning bitta kunlik qiymati, oxirgi nuqta sifatida joriy ko‘rsatkich va chiziq ortida besh zona polosalari.</figcaption></figure>\n\n<h2 id=\"three-ways-traders-use-it\">Treyderlar undan foydalanishning uch usuli</h2>\n<ul>\n<li><b>Kontrarian signal sifatida:</b> ba’zi investorlar uzoq davom etgan o‘ta qo‘rquvni — masalan, <a href=\"/uz/dca-crypto-strategy-guide\">DCA rejasi</a> orqali — asta-sekin to‘plashni o‘ylab ko‘rish vaqti, o‘ta ochko‘zlikni esa foydaning bir qismini olish yoki xavfni qisqartirish vaqti deb biladi — <a href=\"/uz/what-is-leverage-in-crypto-trading\">kredit yelkasi</a>ni oshirish vaqti deb emas. Bu hech qanday kafolat bermaydi: 2022-yilgi ayiq bozorida kayfiyat yilning ko‘p qismida qo‘rquvda turdi, Bitcoin esa qiymatining taxminan uchdan ikki qismini yo‘qotdi.</li>\n<li><b>Mavjud strategiyaga filtr sifatida:</b> ko‘plab treyderlar hissiyotli cho‘qqida sotib olib qo‘ymaslik uchun o‘z tizimining kirish signallarini faqat kayfiyat ekstremumda bo‘lmagan paytda oladi.</li>\n<li><b>Intizomni tekshirish vositasi sifatida:</b> agar indeks 80 dan yuqori bo‘lgan paytda aynan sotib olgingiz kelayotganini sezsangiz, o‘zingizdan tahlil qilyapsizmi yoki olomonga ergashyapsizmi, deb so‘rash vaqti keldi.</li>\n</ul>\n\n<h2 id=\"limitations\">Cheklovlar</h2>\n<p>Bu <b>kayfiyat</b> o‘lchovi, qiymat o‘lchovi emas. Uning kirish ma’lumotlarining aksariyati allaqachon sodir bo‘lgan voqealarni aks ettiradi, shuning uchun u kechikadi; u eng yirik tangalar, asosan Bitcoin va Ethereum asosida tuzilgan, shu sabab alohida altkoin haqida kam narsa aytadi; “sotib olish” yoki “sotish” uchun qat’iy chegarasi ham yo‘q — haqiqiy o‘sish davrida bozor oylar davomida ochko‘zlik zonasida turishi mumkin. Uni o‘z tahlilingiz yonidagi yana bir ma’lumot qatlami deb biling, hech qachon mustaqil signal deb emas.</p>\n<p>Yana ikkita cheklovni sezmay qolish oson. Birinchidan, o‘lchagich taxminan har 15 daqiqada qayta hisoblanadi, tarix esa 00:00 UTC da qayd etiladigan <b>kuniga atigi bitta qiymatni</b> saqlaydi, shuning uchun kun davomidagi keskin qulash yoki o‘sish o‘lchagichda ko‘rinadi, ammo grafikdagi o‘tgan kunlarda alohida iz qoldirmaydi. Ikkinchidan, ijtimoiy qidiruv va foydalanuvchi faolligi ma’lumotlari haqiqiy pul oqimlarini emas, <b>e’tiborni</b> o‘lchaydi; shu sababli ko‘plab treyderlar indeksni yolg‘iz o‘zini emas, <a href=\"/uz/what-is-open-interest-crypto-futures\">ochiq pozitsiyalar hajmi (open interest)</a> va funding stavkalari kabi boshqa derivativ ma’lumotlari bilan birga o‘qiydi.</p>\n\n<h2 id=\"where-the-numbers-on-this-page-come-from\">Bu sahifadagi raqamlar qayerdan olinadi</h2>\n<p>Bu sahifadagi barcha raqamlar CMC Crypto Fear and Greed Index uchun <b>CoinMarketCap</b>ning rasmiy API’sidan olinadi — bu Binance’da ko‘rsatiladigan indeksning o‘zi. CMC indeksni taxminan har 15 daqiqada qayta hisoblaydi; bu saytning serveri manbani xuddi shu ritmda, har bir CMC yangilanishidan so‘ng darhol tekshiradi, siz ochgan sahifa esa ma’lumotlarini har 5 daqiqada yangilaydi, shuning uchun o‘lchagich manbadan odatda atigi bir necha daqiqa orqada qoladi. O‘lchagich so‘nggi qiymatni ko‘rsatadi; taqqoslash paneli CMC’ning 1, 7 va 30 kun oldingi kunlik qiymatlaridan hamda so‘nggi 365 kunning eng yuqori va eng past kunlik qiymatlaridan foydalanadi; grafik esa kunlik qatorni, oxirgi nuqta sifatida joriy ko‘rsatkich bilan chizadi.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/fear-greed-index-full-tool-overview-1280.webp\" width=\"1280\" height=\"848\" alt=\"Qo‘rquv va ochko‘zlik vositasining to‘liq ko‘rinishi: yangilanish vaqti va CoinMarketCap manba qatorli o‘lchagich, 1 yillik eng yuqori va eng past qiymatli taqqoslash paneli, besh zonali shartli belgilar va tarix grafigi\"><figcaption>Butun vosita: o‘lchagich so‘nggi ko‘rsatkichni yangilanish vaqti va CoinMarketCap manbasi bilan ko‘rsatadi, panel kecha, o‘tgan hafta, o‘tgan oy hamda 1 yillik eng yuqori va eng past qiymatlarni taqqoslaydi, grafik esa tarixni 7D, 30D yoki 1Y yorlig‘ida chizadi.</figcaption></figure>\n<p>Sahifa manba raqamlarini o‘zgartirmaydi va silliqlamaydi. Agar manba 2 soatdan ortiq vaqt yangi qiymat e’lon qilmagan bo‘lsa, o‘lchagich ostida sariq ogohlantirish paydo bo‘ladi — eskiroq ko‘rsatkichga qarayotganingizni bilasiz. CoinMarketCap vaqtincha javob bermasa, sahifa alternative.me indeksiga o‘tadi va uni qiymatlari Binance’dagidan farq qilishi mumkin bo‘lgan vaqtinchalik manba sifatida aniq belgilaydi; hech bir manbaga ulanib bo‘lmasa, sahifa taxminiy raqam o‘rniga xato xabarini ko‘rsatadi.</p>\n<p>Matnli nomlar (Qo‘rquv, Ochko‘zlik va hokazo) CMC’ning o‘z tasnifiga amal qiladi: 0–19 o‘ta qo‘rquv, 20–39 qo‘rquv, 40–59 neytral, 60–79 ochko‘zlik va 80–100 o‘ta ochko‘zlik; o‘lchagichdagi ranglar, grafikdagi polosalar va shartli belgilar aynan shu besh zonadan foydalanadi, shuning uchun nom va rang doim bir zonani ko‘rsatadi.</p>\n<p>Yana bir narsani bilib qo‘ying: bir nechta kripto indeksi Qo‘rquv va ochko‘zlik nomini baham ko‘radi, jumladan bu sahifa ilgari foydalangan alternative.me indeksi ham. Har birining o‘z kirish ma’lumotlari va zona chegaralari bor, shuning uchun bir kunda ular turli raqamlarni berishi mumkin — so‘nggi bir yilda ikkalasi o‘rtacha taxminan 7.7 punktga farq qilgan. Binance’dagi raqam bilan solishtirayotgan bo‘lsangiz, uni shu sahifada ko‘rsatilgan CMC indeksi bilan solishtiring.</p>\n\n<h2 id=\"how-it-differs-from-cnn-s-fear-amp-greed-index\">CNN’ning Qo‘rquv va ochko‘zlik indeksidan farqi nimada</h2>\n<p>CNN shu nomdagi indeksni e’lon qiladi, u <b>AQSh aksiyalari</b>ni o‘lchaydi va yetti xil kirish ma’lumotidan tuziladi: put/call nisbati, VIX o‘zgaruvchanlik indeksi, junk obligatsiyalariga talab, S&amp;P 500 momentumi, bozor kengligi, xavfsiz boshpanaga talab va aksiya narxlarining kuchi. Bu ikkisi bir-birining o‘rnini bosmaydi; bu sahifa faqat kripto variantini kuzatadi.</p>\n\n<h2 id=\"sentiment-and-your-trading-costs\">Kayfiyat va sizning savdo xarajatlaringiz</h2>\n<p>Ekstremal ko‘rsatkichlar odatda savdo hajmining keskin oshishi bilan mos keladi — u bilan birga siz to‘laydigan komissiyalar ham oshadi. Bozor qo‘rquvda yoki ochko‘zlikda bo‘lishidan qat’i nazar, ulangan birjada to‘laydigan komissiyalaringizning bir qismi baribir <b>BackComTrader orqali rebeyt sifatida o‘zingizga qaytadi</b>. Har birining stavkasini <a href=\"/uz/exchange\">rebeytli kripto birjalar ro‘yxati</a>dan ko‘ring.</p>\n<p>Hissiyotli davrlar odatda ko‘proq bitimlarni ham bildiradi, har bir qo‘shimcha bitim esa hisobni oshiradi: komissiyalar aniq, foyda esa aniq emas. O‘lchagichga qarashdan oldin har bir savdodagi xavfni belgilab olish olomon kayfiyati sizni haddan katta pozitsiyalarga itarishining oldini oladi; <a href=\"/uz/crypto-position-size-calculator-guide\">kripto pozitsiya hajmi qo‘llanmasi</a> formulani yechilgan misollar bilan ko‘rsatadi.</p>",
+ "faq": {
+  "id": "cau-hoi-thuong-gap",
+  "h2": "Ko‘p so‘raladigan savollar",
+  "items": [
+   {
+    "q": "Indeks qanchalik tez-tez yangilanadi?",
+    "a": "CoinMarketCap indeksni sutka bo‘yi taxminan har 15 daqiqada qayta hisoblaydi. Ushbu saytning serveri har bir yangi qiymatni CMC e’lon qilgandan so‘ng darhol oladi, ochiq sahifa esa har 5 daqiqada yangilanadi, shuning uchun ko‘rayotgan raqamingiz odatda manbadan atigi bir necha daqiqa orqada qoladi. Yangilanish vaqti o‘lchagichning bevosita ostida ko‘rsatiladi."
+   },
+   {
+    "q": "U forex yoki aksiyalarga ham taalluqlimi?",
+    "a": "Yo‘q. Bu indeks aynan kripto bozoriga xos. AQSh aksiya bozorida shu nomli, ammo boshqa uslubda hisoblanadigan CNN indeksi bor; forexda esa keng e’tirof etilgan o‘xshashi yo‘q."
+   },
+   {
+    "q": "Qaysi qiymatda sotib olish kerak?",
+    "a": "Qat’iy chegara yo‘q. Uzoq davom etgan o‘ta qo‘rquv tarixan bozor tubi bilan mos tushgan, biroq “ko‘pincha” “har doim” degani emas — 2022-yilda bozor kayfiyati bir necha oy qo‘rquv zonasida turdi, narxlar esa tushishda davom etdi. Indeks — ma’lumot beruvchi ko‘rsatkich, investitsiya maslahati emas; uni o‘z tahlilingiz va pozitsiya hajmini hisoblash bilan birga qo‘llang."
+   },
+   {
+    "q": "Nega raqam boshqa saytlardagidan farq qiladi?",
+    "a": "Bir necha kripto indeksi bir xil nomga ega, ularning har birining o‘z kirish ma’lumotlari va zona chegaralari bor — masalan, bu sahifa ilgari foydalangan alternative.me indeksi so‘nggi bir yilda CMC indeksidan o‘rtacha taxminan 7.7 punktga farq qilgan. Bu sahifadagi raqam — CoinMarketCap’ning CMC Crypto Fear and Greed Index indeksi, ya’ni Binance ko‘rsatadigan indeksning o‘zi; shuning uchun Binance bilan solishtirsangiz, uni CMC indeksi bilan solishtiring."
+   },
+   {
+    "q": "30 kundan ko‘proq tarixni ko‘rish mumkinmi?",
+    "a": "Ha. Grafik 30 kunlik ko‘rinishda ochiladi; butun yilni ko‘rish uchun 1Y yorlig‘ini, so‘nggi haftani ko‘rish uchun esa 7D yorlig‘ini bosing. Taqqoslash paneli ham 1 yillik eng yuqori va eng past qiymatlarni sanalari bilan ko‘rsatadi. Tadqiqot uchun uzunroq qator kerak bo‘lsa, CoinMarketCap’dagi indeks sahifasida uning to‘liq tarixini ko‘rish mumkin."
+   },
+   {
+    "q": "Bugungi kripto Qo‘rquv va ochko‘zlik indeksi qancha?",
+    "a": "Sahifa tepasidagi o‘lchagichdagi katta raqam — CMC Crypto Fear and Greed Index’ning so‘nggi ko‘rsatkichi, uning ostida yangilanish vaqti (UTC+7) ko‘rsatilgan. Bu Binance ko‘rsatadigan indeksning o‘zi, shuning uchun ikkalasi odatda mos keladi; faqat bir tomon so‘nggi yangilanishni hali olmagan bo‘lsa, farq paydo bo‘lishi mumkin. O‘lchagich yonidagi panel taqqoslash uchun kecha, o‘tgan hafta va o‘tgan oy qiymatlarini beradi."
+   },
+   {
+    "q": "So‘nggi yildagi eng yuqori va eng past ko‘rsatkichlar qanday?",
+    "a": "O‘lchagich yonidagi taqqoslash paneli 1 yillik eng yuqori va 1 yillik eng past qiymatlarni ular qayd etilgan sanalar bilan ko‘rsatadi; ular CMC’ning so‘nggi 365 kundagi kunlik qiymatlaridan (jonli ko‘rsatkichsiz) olinadi, CoinMarketCap’ning o‘z sahifasi ham ularni aynan shunday ko‘rsatadi. Bu nuqtalar yil ichida qayerga tushishini ko‘rish uchun grafikni 1Y yorlig‘iga o‘tkazing; grafik sarlavhasida o‘rtacha qiymat ham beriladi."
+   }
+  ]
+ },
+ "app": {
+  "eyebrow": "BackComTrader App",
+  "title": "Rebeytlaringizni har kuni kuzating",
+  "text": "Har bir rebeyt broker va kun bo‘yicha ko‘rinadi. Hamyon va pul yechib olishni bitta joyda boshqaring.",
+  "cta": "BackComTrader App’ni ochish",
+  "href": "/app/register"
+ },
+ "more": {
+  "title": "Boshqa vositalar",
+  "items": [
+   {
+    "href": "/uz/tools/forex-market-hours",
+    "label": "Forex bozori soatlari",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z\"></path><path d=\"M12 7v5l3 2\"></path></svg>"
+   },
+   {
+    "href": "/uz/tools/position-size-calculator",
+    "label": "Pozitsiya hajmi kalkulyatori",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h12v18H6z\"></path><path d=\"M9 7h6\"></path><path d=\"M9 11h.01\"></path><path d=\"M12 11h.01\"></path><path d=\"M15 11h.01\"></path><path d=\"M9 14.5h.01\"></path><path d=\"M12 14.5h.01\"></path><path d=\"M15 14.5h.01\"></path><path d=\"M9 18h6\"></path></svg>"
+   },
+   {
+    "href": "/uz/tools/economic-calendar",
+    "label": "Iqtisodiy taqvim",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v15H4z\"></path><path d=\"M8 3v4\"></path><path d=\"M16 3v4\"></path><path d=\"M4 10h16\"></path><path d=\"M8 14h3\"></path><path d=\"M8 17h6\"></path></svg>"
+   },
+   {
+    "href": "/uz/tools/candlestick-patterns",
+    "label": "Yapon shamlari naqshlari",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 3v3\"></path><path d=\"M8 15v6\"></path><path d=\"M16 4v5\"></path><path d=\"M16 17v3\"></path><path d=\"M5 6h6v9H5z\"></path><path d=\"M13 9h6v8h-6z\"></path></svg>"
+   },
+   {
+    "href": "/uz/so-sanh-hoan-phi-cac-san",
+    "label": "Brokerlar rebeytlarini taqqoslash",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"></path><path d=\"M6 17v-6\"></path><path d=\"M11 17V6\"></path><path d=\"M16 17v-9\"></path><path d=\"M20 17v-3\"></path></svg>"
+   },
+   {
+    "href": "/uz/tools/account-checker",
+    "label": "Hisobni tekshirish",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>"
+   }
+  ],
+  "all": {
+   "label": "Barcha vositalarni ko‘rish",
+   "href": "/uz/tools"
+  }
+ },
+ "toc": {
+  "label": "Mundarija",
+  "items": [
+   {
+    "href": "#how-to-use",
+    "label": "Kripto Qo‘rquv va ochko‘zlik indeksini qanday o‘qish kerak"
+   },
+   {
+    "href": "#what-is-the-fear-amp-greed-index",
+    "label": "Qo‘rquv va ochko‘zlik indeksi nima?"
+   },
+   {
+    "href": "#how-is-it-calculated",
+    "label": "U qanday hisoblanadi?"
+   },
+   {
+    "href": "#how-to-read-the-gauge",
+    "label": "O‘lchagichni qanday o‘qish kerak"
+   },
+   {
+    "href": "#crypto-fear-amp-greed-index-history-since-2018",
+    "label": "Kripto Qo‘rquv va ochko‘zlik indeksi tarixi"
+   },
+   {
+    "href": "#three-ways-traders-use-it",
+    "label": "Treyderlar undan foydalanishning uch usuli"
+   },
+   {
+    "href": "#limitations",
+    "label": "Cheklovlar"
+   },
+   {
+    "href": "#where-the-numbers-on-this-page-come-from",
+    "label": "Bu sahifadagi raqamlar qayerdan olinadi"
+   },
+   {
+    "href": "#how-it-differs-from-cnn-s-fear-amp-greed-index",
+    "label": "CNN’ning Qo‘rquv va ochko‘zlik indeksidan farqi nimada"
+   },
+   {
+    "href": "#sentiment-and-your-trading-costs",
+    "label": "Kayfiyat va sizning savdo xarajatlaringiz"
+   }
+  ]
+ }
+}

@@ -11,7 +11,8 @@
   var DEF_ZONES = [[0, 19, 'xfear'], [20, 39, 'fear'], [40, 59, 'neutral'], [60, 79, 'greed'], [80, 100, 'xgreed']];
   var RANGES = [['7', 7], ['30', 30], ['365', 366]];
   var TZ_MS = 7 * 3600e3; // times are shown in Vietnam time (UTC+7, no DST) on both languages, with the zone named
-  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var MON_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], MON = MON_EN; // MON: month names of a translated language (setMonths), English otherwise
+  function setMonths(a) { MON = Array.isArray(a) && a.length === 12 ? a : MON_EN; }
 
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function fmt(t, p) { return String(t).replace(/\{(\w+)\}/g, function (m, k) { return k in p ? String(p[k]) : m; }); }
@@ -140,7 +141,7 @@
       '<p class="fg-note">' + note + '</p>';
   }
 
-  var api = { render: render, chart: chart, rowsFor: rowsFor, keyOf: keyOf, timeLabel: timeLabel };
+  var api = { render: render, chart: chart, rowsFor: rowsFor, keyOf: keyOf, timeLabel: timeLabel, setMonths: setMonths };
   root.BCFG = api;
 
   if (typeof document === 'undefined') return;
@@ -150,6 +151,7 @@
     host.setAttribute('data-fg-on', '1');
     var cfg = JSON.parse(document.getElementById('fg-config').textContent);
     var M = cfg.m, lang = cfg.lang, file = cfg.snap || null, range = '30', live = false;
+    if (cfg.x && cfg.x.mon) setMonths(cfg.x.mon);
     function paint() { host.innerHTML = render(file, lang, M, { range: range }); }
     function paintChart() { var h = host.querySelector('[data-fg-hist]'); if (h && file) h.innerHTML = chart(file, lang, M, range); }
     host.addEventListener('click', function (e) {

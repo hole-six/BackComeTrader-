@@ -3,6 +3,7 @@
 import { fail, sendJson, readJson } from '../lib/http.mjs';
 import { URL_RE, EMAIL_RE } from '../lib/users.mjs';
 import { fmtTime } from '../mail/templates.mjs';
+import { isLang } from '../lib/langs.mjs';
 
 export const MIN_FILL_MS = 1500;
 const RATE_LIMIT = 5;
@@ -14,6 +15,9 @@ export const INVALID_MESSAGE = {
   ko: '등록 정보가 올바르지 않습니다.',
 };
 const OK_MESSAGE = { vi: 'Đăng ký thành công.', en: 'Registration received.', ko: '등록이 완료되었습니다.' };
+// languages without their own message (every registry language except vi / en / ko) fall back to English
+const okMessage = (l) => OK_MESSAGE[l] || OK_MESSAGE.en;
+const invalidMessage = (l) => INVALID_MESSAGE[l] || INVALID_MESSAGE.en;
 // App service request forms (src/pages/app/vps.mjs, trade-quy.mjs): their own source value and a free-text request
 // summary (plan, broker, experience, account size, the customer's note) stored in the lead's note column.
 export const SOURCES = ['popup', 'page', 'vps', 'trade-quy'];
@@ -48,7 +52,7 @@ export function registerConsultRoutes(route, app) {
     const v = {
       name: s('name'), email: s('email'), phone: s('phone'), telegram: s('telegram'),
       exchange: s('exchange').slice(0, 64), website: s('website'),
-      locale: ['vi', 'en', 'ko'].includes(b.locale) ? b.locale : 'vi',
+      locale: isLang(b.locale) ? b.locale : 'vi',
       source: SOURCES.includes(b.source) ? b.source : 'page',
       page: s('page').slice(0, 300),
       note: s('note').slice(0, NOTE_MAX),
@@ -57,10 +61,10 @@ export function registerConsultRoutes(route, app) {
     if (!v.name || !v.email || !v.phone) return fail(ctx.res, 400, 'badBody');
 
     // Honeypot: answer like a success, store nothing.
-    if (v.website) return sendJson(ctx.res, 200, { success: true, message: OK_MESSAGE[v.locale], data: null });
+    if (v.website) return sendJson(ctx.res, 200, { success: true, message: okMessage(v.locale), data: null });
 
     const errors = validateConsult(v);
-    if (Object.keys(errors).length) return fail(ctx.res, 422, INVALID_MESSAGE[v.locale], errors);
+    if (Object.keys(errors).length) return fail(ctx.res, 422, invalidMessage(v.locale), errors);
 
     const t = app.now();
     const r = insert.run(v.name, v.email, v.phone, v.telegram || null, v.exchange || null, v.locale, v.source, v.page || null, v.note || null,
@@ -78,6 +82,6 @@ export function registerConsultRoutes(route, app) {
     } else {
       log.warn?.(`[consult] lead #${id} stored; not e-mailed (${mailer.configured ? 'ADMIN_EMAILS is empty' : 'mail not configured'})`);
     }
-    sendJson(ctx.res, 201, { success: true, message: OK_MESSAGE[v.locale], data: null });
+    sendJson(ctx.res, 201, { success: true, message: okMessage(v.locale), data: null });
   });
 }

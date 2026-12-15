@@ -1,7 +1,8 @@
 // BackComTrader /app — Settings (source /dashboard/settings/**). Ledger APP-36…APP-41, APP-117…APP-122.
 // Tabs: profile (default), security, wallets, telegram, emails + Cookie Settings (opens the site consent panel).
 // Demo only until the backend exists; every form validates with the source rules (assets/js/app/settings.js).
-import { appPage, both } from './_shell.mjs';
+import { appPage, both, activeLang, LANGS as APP_LANGS } from './_shell.mjs';
+import { LANG_LIST } from '../../config/langs.mjs';
 import { T, esc, icon, skel, KIT_CSS, KIT_JS, link, refCodeCard } from './tools-kit.mjs';
 import { pushBody, pushTitle } from './_push.mjs';
 
@@ -42,7 +43,17 @@ ${refCodeCard(lang, { view: true })}
 <label class="pk-field"><span class="ap-label">${esc(f('last_name'))}</span><input class="ap-input" name="last_name" maxlength="255" autocomplete="family-name"><span class="ap-err" data-err="last_name"></span></label>
 <label class="pk-field"><span class="ap-label">${esc(f('email'))}</span><input class="ap-input" name="email" readonly aria-readonly="true"></label>
 <label class="pk-field"><span class="ap-label">${esc(f('country'))}</span><span class="pk-select"><select class="ap-input" name="country" data-st-country><option value="">—</option></select>${icon('chevronDown')}</span></label>
-</div><div class="st-actions"><button type="submit" class="ap-btn" data-st-save>${esc(t('dashboard/settings:buttons.save'))}</button></div></form>`;
+</div><div class="st-actions"><button type="submit" class="ap-btn" data-st-save>${esc(t('dashboard/settings:buttons.save'))}</button></div></form>
+${langCard(lang, t)}`;
+}
+
+// App language: every language of the registry (native names). A language without translated app pages yet is marked and
+// opens the English app (redirect stub) while the choice is still saved for e-mails and notifications.
+function langCard(lang0, t) {
+  const cur = activeLang(lang0);
+  const opts = LANG_LIST.map((l) => `<option value="${l.code}"${l.code === cur ? ' selected' : ''}>${esc(l.name)}${APP_LANGS.includes(l.code) ? '' : ` (${esc(t('dashboard/settings:language.fallback'))})`}</option>`).join('');
+  return `<section class="ap-card st-card" aria-labelledby="st-lang-h"><h2 id="st-lang-h" class="pk-h2">${esc(t('dashboard/settings:language.title'))}</h2><p class="st-desc">${esc(t('dashboard/settings:language.description'))}</p>
+<label class="pk-field"><span class="ap-label">${esc(t('dashboard/settings:language.label'))}</span><span class="pk-select"><select class="ap-input" data-st-lang>${opts}</select>${icon('chevronDown')}</span></label></section>`;
 }
 
 function security(lang, t) {

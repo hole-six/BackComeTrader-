@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { isSupported, VENUES } from '../../config/brokers.mjs';
 import { pathToFileURL } from 'node:url';
-import { appPage, both, VERSION } from './_shell.mjs';
+import { appPage, both, forLangs, VERSION } from './_shell.mjs';
 import { T, esc, icon, pageHead, muse, KIT_CSS, KIT_JS, link, ROOT } from './tools-kit.mjs';
 
 // Index order = source order (5 listed tools; rebate comparison is routed but not listed).
@@ -140,14 +140,14 @@ export default async (ctx) => {
   const out = [];
   out.push(...both((lang) => appPage(ctx, { wrap: false, lang, path: '/tools', title: T(lang)('dashboard/tools:title'), body: indexBody(lang), css: [KIT_CSS], modules: [KIT_JS], i18n: NS })));
   for (const x of TOOLS) {
-    for (const lang of ['en', 'vi']) {
+    await forLangs(async (lang) => {
       let inner = '';
       try { inner = await publicTool(ctx, x, lang); } catch (e) { console.warn(`! app tools: ${x.slug} ${lang}: ${e.message}`); }
       const t = T(lang);
       if (!inner) inner = `<div class="ap-card at-fallback"><p>${esc(t(`dashboard/tools:items.${x.slug}.desc`))}</p><a class="ap-btn" href="${x.pub[lang]}">${esc(t('dashboard/tools:open_tool'))}${icon('arrowRight')}</a></div>`;
       const lead = t(`dashboard/tools/${x.slug}:description`) !== `dashboard/tools/${x.slug}:description` ? t(`dashboard/tools/${x.slug}:description`) : t(`dashboard/tools:items.${x.slug}.desc`);
       out.push(appPage(ctx, { wrap: false, lang, path: `/tools/${x.slug}`, title: t(`dashboard/tools:items.${x.slug}.title`), body: toolBody(lang, x, inner, lead), css: [KIT_CSS, '/assets/css/pages/tools.css', ...(x.css || [])], modules: [KIT_JS], i18n: NS, head: toolScripts(x), bodyClass: 'page-tools at-page' }));
-    }
+    });
   }
   // Rebate comparison: routed (not listed). The source app showed a sortable table here (APP-28); it is rebuilt from
   // the public comparison data, supported brokers only, licences instead of self-scored ratings (docs/DECISIONS.md).

@@ -1,0 +1,108 @@
+{
+ "locale": "th",
+ "copy": {
+  "team": "ทีม BackComTrader",
+  "tag": "ปรึกษาแบบตัวต่อตัวฟรี",
+  "title": "รับคำปรึกษาเรื่องรีเบตฟรี",
+  "intro": "ฝากรายละเอียดของคุณไว้ แล้วเราจะช่วยเปิดใช้งานรีเบตให้กับบัญชีที่คุณเทรดอยู่แล้ว",
+  "close": "ปิด",
+  "chatTitle": "ต้องการแชทมากกว่า? ส่งข้อความหาเราได้โดยตรง:",
+  "channels": [
+   {
+    "name": "Telegram",
+    "href": "/th/go/telegram",
+    "icon": "/brand/support/telegram.svg",
+    "newTab": true
+   },
+   {
+    "name": "WhatsApp",
+    "href": "/th/go/whatsapp",
+    "icon": "/brand/support/whatsapp.svg",
+    "newTab": true
+   },
+   {
+    "name": "อีเมล",
+    "href": "mailto:backcomtrader.vn@gmail.com",
+    "icon": null,
+    "newTab": false
+   }
+  ],
+  "trust": [
+   {
+    "val": "10K+",
+    "label": "เทรดเดอร์ที่เข้าร่วม"
+   },
+   {
+    "val": "3",
+    "label": "โบรกเกอร์พาร์ทเนอร์ที่ให้รีเบต"
+   }
+  ],
+  "form": {
+   "labels": {
+    "name": "ชื่อของคุณ",
+    "email": "อีเมล",
+    "phone": "เบอร์โทรศัพท์",
+    "telegram": "Telegram (ถ้ามี)",
+    "exchange": "แพลตฟอร์มที่คุณใช้เทรด"
+   },
+   "placeholders": {
+    "name": "Alex Morgan",
+    "email": "you@email.com",
+    "phone": "+1 555 123 4567",
+    "telegram": "@username",
+    "exchange": "เลือกแพลตฟอร์ม"
+   },
+   "exchangeGroups": [
+    {
+     "label": "โบรกเกอร์ Forex",
+     "options": [
+      "Exness",
+      "XM",
+      "Vantage",
+      "HFM",
+      "IC Markets",
+      "EC Markets",
+      "VT Markets",
+      "Ultima Markets",
+      "Tickmill",
+      "TMGM"
+     ]
+    },
+    {
+     "label": "ตลาดซื้อขายคริปโต",
+     "options": [
+      "Binance",
+      "Bybit",
+      "OKX",
+      "BingX",
+      "Bitget",
+      "MEXC",
+      "Gate.io",
+      "KuCoin",
+      "Bitunix"
+     ]
+    }
+   ],
+   "otherExchange": "แพลตฟอร์มอื่น",
+   "submit": "รับรีเบตของฉัน",
+   "sending": "กำลังส่ง…",
+   "errors": {
+    "required": "โปรดกรอกข้อมูลในช่องนี้",
+    "name": "ใช้ตัวอักษร 1–80 ตัว และห้ามมีลิงก์",
+    "email": "โปรดกรอกอีเมลที่ถูกต้อง",
+    "phone": "เบอร์โทรศัพท์ต้องมี 6–15 หลัก",
+    "telegram": "โปรดกรอกชื่อผู้ใช้ Telegram ที่ถูกต้อง (ไม่เกิน 64 ตัวอักษร และห้ามมีลิงก์)",
+    "exchange": "โปรดเลือกแพลตฟอร์มจากรายการ",
+    "tooFast": "เร็วเกินไป โปรดกดปุ่มอีกครั้ง",
+    "tooMany": "พยายามหลายครั้งเกินไป โปรดลองใหม่อีกครั้งในอีกสักครู่ หรือส่งข้อความหาเราโดยตรง",
+    "failed": "เราส่งข้อมูลของคุณไม่สำเร็จ โปรดลองอีกครั้ง หรือส่งข้อความหาเราโดยตรง"
+   },
+   "note": {
+    "text": "เราใช้ข้อมูลเหล่านี้เพื่อช่วยคุณเรื่องรีเบตเท่านั้น",
+    "link": "นโยบายความเป็นส่วนตัว",
+    "href": "/th/privacy-policy"
+   }
+  }
+ },
+ "source": "page"
+}

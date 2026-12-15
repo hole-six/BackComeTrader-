@@ -7,28 +7,20 @@
 // (server/lib/econ-class.mjs, server/lib/econ-info.mjs) so the page and the job never disagree.
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { readJSON, supportedDeep, toolPage, jsonScript, esc, ROUTES } from './_shared.mjs';
+import { readJSON, supportedDeep, toolPage, jsonScript, esc, ROUTES, tt, tl, toolLangs } from './_shared.mjs';
 import { COUNTRIES, REGIONS, CATS } from '../../../server/lib/econ-class.mjs';
 import { INFO } from '../../../server/lib/econ-info.mjs';
+import { langView, hrefFor } from '../../lib/i18n.mjs';
 
 export const CURS = ['USD', 'EUR', 'GBP', 'JPY', 'AUD', 'NZD', 'CAD', 'CHF', 'CNY'];
-// time zones offered (IANA; the label shows the live GMT offset, DST included), sorted by offset in the browser
-export const TZS = [
-  ['Pacific/Pago_Pago', 'Pago Pago', 'Pago Pago'], ['Pacific/Honolulu', 'Honolulu', 'Honolulu'], ['America/Anchorage', 'Anchorage', 'Anchorage'],
-  ['America/Los_Angeles', 'Los Angeles, Vancouver', 'Los Angeles, Vancouver'], ['America/Denver', 'Denver', 'Denver'],
-  ['America/Mexico_City', 'Mexico City', 'Mexico City'], ['America/Chicago', 'Chicago', 'Chicago'], ['America/New_York', 'New York, Toronto', 'New York, Toronto'],
-  ['America/Halifax', 'Halifax', 'Halifax'], ['America/Santiago', 'Santiago', 'Santiago'], ['America/Sao_Paulo', 'São Paulo, Buenos Aires', 'São Paulo, Buenos Aires'],
-  ['Atlantic/South_Georgia', 'Nam Georgia', 'South Georgia'], ['Atlantic/Azores', 'Azores', 'Azores'], ['UTC', 'UTC', 'UTC'],
-  ['Europe/London', 'London, Dublin, Lisbon', 'London, Dublin, Lisbon'], ['Africa/Lagos', 'Lagos', 'Lagos'], ['Europe/Berlin', 'Frankfurt, Paris, Zürich', 'Frankfurt, Paris, Zurich'],
-  ['Europe/Athens', 'Athens, Kyiv', 'Athens, Kyiv'], ['Africa/Johannesburg', 'Johannesburg, Cairo', 'Johannesburg, Cairo'], ['Europe/Istanbul', 'Istanbul', 'Istanbul'],
-  ['Europe/Moscow', 'Moskva', 'Moscow'], ['Asia/Riyadh', 'Riyadh', 'Riyadh'], ['Asia/Tehran', 'Tehran', 'Tehran'], ['Asia/Dubai', 'Dubai', 'Dubai'],
-  ['Asia/Kabul', 'Kabul', 'Kabul'], ['Asia/Karachi', 'Karachi', 'Karachi'], ['Asia/Kolkata', 'Mumbai, New Delhi', 'Mumbai, New Delhi'],
-  ['Asia/Kathmandu', 'Kathmandu', 'Kathmandu'], ['Asia/Dhaka', 'Dhaka', 'Dhaka'], ['Asia/Yangon', 'Yangon', 'Yangon'],
-  ['Asia/Ho_Chi_Minh', 'Hà Nội, TP.HCM, Bangkok', 'Hanoi, Ho Chi Minh City, Bangkok'], ['Asia/Singapore', 'Singapore, Kuala Lumpur, Manila', 'Singapore, Kuala Lumpur, Manila'],
-  ['Asia/Shanghai', 'Bắc Kinh, Thượng Hải', 'Beijing, Shanghai'], ['Asia/Hong_Kong', 'Hồng Kông, Đài Bắc', 'Hong Kong, Taipei'], ['Australia/Perth', 'Perth', 'Perth'],
-  ['Asia/Tokyo', 'Tokyo, Seoul', 'Tokyo, Seoul'], ['Australia/Adelaide', 'Adelaide', 'Adelaide'], ['Australia/Sydney', 'Sydney, Melbourne', 'Sydney, Melbourne'],
-  ['Pacific/Noumea', 'Nouméa', 'Noumea'], ['Pacific/Auckland', 'Auckland, Wellington', 'Auckland, Wellington'], ['Pacific/Tongatapu', "Nuku'alofa", "Nuku'alofa"],
-];
+// time zones offered (IANA; the label shows the live GMT offset, DST included), sorted by offset in the browser.
+// The city labels per language: ui-tools.json "econcal.zone.<IANA id>".
+export const TZ_IDS = ['Pacific/Pago_Pago', 'Pacific/Honolulu', 'America/Anchorage', 'America/Los_Angeles', 'America/Denver', 'America/Mexico_City', 'America/Chicago',
+  'America/New_York', 'America/Halifax', 'America/Santiago', 'America/Sao_Paulo', 'Atlantic/South_Georgia', 'Atlantic/Azores', 'UTC', 'Europe/London', 'Africa/Lagos',
+  'Europe/Berlin', 'Europe/Athens', 'Africa/Johannesburg', 'Europe/Istanbul', 'Europe/Moscow', 'Asia/Riyadh', 'Asia/Tehran', 'Asia/Dubai', 'Asia/Kabul', 'Asia/Karachi',
+  'Asia/Kolkata', 'Asia/Kathmandu', 'Asia/Dhaka', 'Asia/Yangon', 'Asia/Ho_Chi_Minh', 'Asia/Singapore', 'Asia/Shanghai', 'Asia/Hong_Kong', 'Australia/Perth', 'Asia/Tokyo',
+  'Australia/Adelaide', 'Australia/Sydney', 'Pacific/Noumea', 'Pacific/Auckland', 'Pacific/Tongatapu'];
+const tzLabel = (lang, id) => tl(lang)('econcal.zone.' + id);
 const TZ0 = 'Asia/Ho_Chi_Minh';
 // US releases that link to our explainers (same articles the old calendar linked)
 export const LINKS = [
@@ -36,7 +28,8 @@ export const LINKS = [
   { re: '(^|[^a-z])gdp([^a-z]|$)', vi: '/vi/gdp-la-gi-gdp-my-anh-huong-thi-truong', en: '/en/what-is-gdp-us-gdp-financial-markets' },
   { re: 'fomc|federal funds rate|fed interest rate', vi: '/vi/fomc-la-gi-lich-hop-fomc-2026', en: '/en/what-is-fomc-meeting-schedule-2026' },
 ];
-const linkFor = (e, lang) => { if (e.currency !== 'USD') return ''; const l = LINKS.find((x) => new RegExp(x.re, 'i').test(e.title)); return l ? l[lang] : ''; };
+const linkHref = (l, lang) => l[lang] || hrefFor(lang, l.en); // a translated language links the English article path under /<code>
+const linkFor = (e, lang) => { if (e.currency !== 'USD') return ''; const l = LINKS.find((x) => new RegExp(x.re, 'i').test(e.title)); return l ? linkHref(l, lang) : ''; };
 
 // flag files present in assets/img/tools/flags (us/gb/au/ca/ch/in/hk use <code>.country.svg)
 let FLAG_FILE = null;
@@ -53,68 +46,17 @@ function flagFiles(root) {
 }
 export const flagSrc = (c) => `/assets/img/tools/flags/${(FLAG_FILE && FLAG_FILE[c]) || 'world'}.svg`;
 
-export const STR = {
-  vi: {
-    source: { label: 'Chọn lịch', full: 'Lịch đầy đủ', own: 'Lịch BackComTrader', fullHint: 'Nhiều tin nhất, dữ liệu TradingView', ownHint: 'Tên tiếng Việt, đếm ngược, bộ lọc chi tiết', by: 'Lịch kinh tế do TradingView cung cấp', fail: 'Không tải được lịch đầy đủ. Hãy tải lại trang hoặc chuyển sang Lịch BackComTrader.' },
-    tabs: { yesterday: 'Hôm qua', today: 'Hôm nay', tomorrow: 'Ngày mai', week: 'Tuần này', week2: 'Tuần sau', month: 'Tháng này', range: 'Tùy chọn' },
-    from: 'Từ ngày', to: 'Đến ngày', show: 'Xem', search: 'Tìm sự kiện, quốc gia: CPI, NFP, lãi suất, Nhật Bản…', searchLabel: 'Tìm sự kiện',
-    impact: 'Mức độ quan trọng', impShort: 'Mức độ', imp: { low: 'Thấp', med: 'Trung bình', high: 'Cao', hol: 'Nghỉ lễ' },
-    ccy: 'Tiền tệ', ccyOther: 'Khác', all: 'Tất cả', none: 'Bỏ chọn', selectAll: 'Chọn tất cả', tz: 'Múi giờ', tzLocal: 'Giờ máy bạn',
-    filters: 'Bộ lọc', apply: 'Áp dụng', reset: 'Mặc định', close: 'Đóng', active: 'đang lọc',
-    countries: 'Quốc gia', countrySearch: 'Tìm quốc gia…', categories: 'Danh mục', showLbl: 'Hiển thị', timeLbl: 'Thời gian',
-    showEv: 'Sự kiện kinh tế', showHol: 'Ngày nghỉ lễ', showSp: 'Phát biểu', countdown: 'Giờ còn lại', countdownHint: 'Cột giờ hiện thời gian còn lại tới lúc công bố',
-    regions: { ap: 'Châu Á – Thái Bình Dương', eu: 'Châu Âu', am: 'Châu Mỹ', mea: 'Trung Đông – Châu Phi', w: 'Khác' },
-    cats: { employment: 'Việc làm', activity: 'Hoạt động kinh tế', inflation: 'Lạm phát', credit: 'Tín dụng', cb: 'Ngân hàng trung ương', confidence: 'Chỉ số niềm tin', balance: 'Cán cân', bonds: 'Trái phiếu', other: 'Khác' },
-    col: { time: 'Giờ', country: 'Quốc gia', imp: 'Mức độ', event: 'Sự kiện', actual: 'Thực tế', forecast: 'Dự báo', previous: 'Trước đó' },
-    next: 'Tin quan trọng kế tiếp', in: 'còn', now: 'đang công bố', released: 'Vừa công bố', published: 'Đã công bố', waiting: 'Chờ số liệu', liveNow: 'Đang cập nhật nhanh',
-    live: 'Trực tiếp', updated: 'Cập nhật', offline: 'Đang hiển thị bản lưu (không tải được dữ liệu trực tiếp)', allDay: 'Cả ngày', tentative: 'Chưa rõ giờ',
-    better: 'Tốt cho đồng tiền (so với dự báo)', worse: 'Xấu cho đồng tiền (so với dự báo)', same: 'Bằng dự báo', legend: ['Xanh: tốt cho đồng tiền', 'Đỏ: xấu cho đồng tiền'], revised: 'Điều chỉnh thành', today: 'Hôm nay',
-    holiday: 'Ngày lễ', holidayMkt: 'Thị trường {c} nghỉ',
-    noMatch: 'Không có sự kiện nào khớp bộ lọc.', empty: 'Chưa có dữ liệu cho khoảng ngày này.', loading: 'Đang tải lịch…', events: 'sự kiện',
-    dow: ['Chủ nhật', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'],
-    rangeMax: 'Tối đa 62 ngày.', resetAll: 'Đặt lại bộ lọc',
-    left: { d: 'ngày', h: 'giờ', m: 'phút', s: 'giây', soon: 'sắp công bố', pre: 'còn ' },
-    det: {
-      about: 'Chỉ số này đo gì', noAbout: 'Chưa có mô tả cho sự kiện này.', country: 'Quốc gia', currency: 'Tiền tệ', category: 'Danh mục', importance: 'Mức độ',
-      freq: 'Tần suất', org: 'Cơ quan công bố', source: 'Nguồn dữ liệu', next: 'Lần công bố tới', history: 'Các lần công bố gần nhất', date: 'Ngày',
-      noHist: 'Máy chủ chưa lưu được lần công bố nào trước đây của sự kiện này.', histLoading: 'Đang tải lịch sử…', notScheduled: 'Chưa có trong lịch 2 tuần tới',
-      chart: 'Diễn biến số thực tế', close: 'Thu gọn', open: 'Xem chi tiết',
-    },
-    freq: { w: 'Hằng tuần', m: 'Hằng tháng', q: 'Hằng quý', mt: 'Theo lịch họp chính sách', x: 'Nhiều lần mỗi tháng' },
-    src: { ff: 'Forex Factory (lịch, dự báo)', 'ff+nasdaq': 'Forex Factory (lịch, dự báo) + Nasdaq (số thực tế)', nasdaq: 'Nasdaq (lịch kinh tế công khai)' },
-    note: 'Nguồn: lịch tuần công khai của Forex Factory (giờ, mức độ quan trọng, dự báo, kỳ trước) và Nasdaq (số thực tế, tin bổ sung, các nước ngoài nhóm chính). Một số tin Mỹ quan trọng với trader (tồn kho dầu thô, doanh số nhà, JOLTS, ADP, đơn trợ cấp thất nghiệp, PMI ISM…) được xếp mức Cao. Máy chủ làm mới 5 phút một lần, 1 phút một lần quanh giờ tin quan trọng và 15 giây một lần trong ±5 phút quanh giờ công bố; trang tự tải lại mỗi 60 giây, mỗi 12 giây trong khung giờ đó. Số thực tế phụ thuộc tốc độ cập nhật của Nasdaq và có thể về chậm vài phút. Danh sách quốc gia chỉ có sự kiện khi nguồn dữ liệu có lịch cho nước đó.',
-  },
-  en: {
-    source: { label: 'Choose a calendar', full: 'Full calendar', own: 'BackComTrader calendar', fullHint: 'The most events, TradingView data', ownHint: 'Countdown and detailed filters', by: 'Economic calendar by TradingView', fail: 'The full calendar did not load. Reload the page or switch to the BackComTrader calendar.' },
-    tabs: { yesterday: 'Yesterday', today: 'Today', tomorrow: 'Tomorrow', week: 'This week', week2: 'Next week', month: 'This month', range: 'Custom' },
-    from: 'From', to: 'To', show: 'Show', search: 'Search events, countries: CPI, NFP, rate, Japan…', searchLabel: 'Search events',
-    impact: 'Importance', impShort: 'Importance', imp: { low: 'Low', med: 'Medium', high: 'High', hol: 'Holiday' },
-    ccy: 'Currency', ccyOther: 'Other', all: 'All', none: 'Clear', selectAll: 'Select all', tz: 'Time zone', tzLocal: 'Your device',
-    filters: 'Filters', apply: 'Apply', reset: 'Default', close: 'Close', active: 'active',
-    countries: 'Countries', countrySearch: 'Find a country…', categories: 'Categories', showLbl: 'Show', timeLbl: 'Time',
-    showEv: 'Economic events', showHol: 'Holidays', showSp: 'Speeches', countdown: 'Time left', countdownHint: 'The time column shows the time left until the release',
-    regions: { ap: 'Asia–Pacific', eu: 'Europe', am: 'Americas', mea: 'Middle East – Africa', w: 'Other' },
-    cats: { employment: 'Employment', activity: 'Economic activity', inflation: 'Inflation', credit: 'Credit', cb: 'Central banks', confidence: 'Confidence', balance: 'Balance', bonds: 'Bonds', other: 'Other' },
-    col: { time: 'Time', country: 'Country', imp: 'Impact', event: 'Event', actual: 'Actual', forecast: 'Forecast', previous: 'Previous' },
-    next: 'Next high-impact release', in: 'in', now: 'releasing now', released: 'Just released', published: 'Released', waiting: 'Awaiting data', liveNow: 'Fast updates on',
-    live: 'Live', updated: 'Updated', offline: 'Showing the saved copy (live data unavailable)', allDay: 'All day', tentative: 'Tentative',
-    better: 'Good for the currency (vs forecast)', worse: 'Bad for the currency (vs forecast)', same: 'In line with forecast', legend: ['Green: good for the currency', 'Red: bad for the currency'], revised: 'Revised to', today: 'Today',
-    holiday: 'Holiday', holidayMkt: '{c} market closed',
-    noMatch: 'No event matches the filters.', empty: 'No data for this date range yet.', loading: 'Loading the calendar…', events: 'events',
-    dow: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-    rangeMax: 'Up to 62 days.', resetAll: 'Reset filters',
-    left: { d: 'd', h: 'h', m: 'min', s: 's', soon: 'due now', pre: 'in ' },
-    det: {
-      about: 'What it measures', noAbout: 'No description for this event yet.', country: 'Country', currency: 'Currency', category: 'Category', importance: 'Importance',
-      freq: 'Frequency', org: 'Published by', source: 'Data source', next: 'Next release', history: 'Latest releases', date: 'Date',
-      noHist: 'Our server has not stored an earlier release of this event yet.', histLoading: 'Loading the history…', notScheduled: 'Not in the next two weeks’ schedule',
-      chart: 'Actual figures over time', close: 'Collapse', open: 'Show details',
-    },
-    freq: { w: 'Weekly', m: 'Monthly', q: 'Quarterly', mt: 'At each policy meeting', x: 'Several times a month' },
-    src: { ff: 'Forex Factory (schedule, forecast)', 'ff+nasdaq': 'Forex Factory (schedule, forecast) + Nasdaq (actual)', nasdaq: 'Nasdaq (public economic calendar)' },
-    note: 'Sources: the public Forex Factory weekly calendar (times, importance, forecast, previous) and Nasdaq (actual figures, additional releases, countries beyond the majors). Some US releases traders watch closely (crude oil inventories, home sales, JOLTS, ADP, jobless claims, ISM PMI…) are rated High. The server refreshes every 5 minutes, every minute around high-impact releases and every 15 seconds within ±5 minutes of them; this page reloads every 60 seconds, every 12 seconds in that window. Actual figures depend on how fast Nasdaq publishes them and can arrive a few minutes late. A country only has events when the sources list releases for it.',
-  },
-};
+// Page text: ui-tools.json "econcal.*" (the same shape the old STR table had; the tz / country / info subtrees are looked up on their own).
+export const STR = langView((lang) => { const S = tt(lang, 'econcal'); delete S.zone; delete S.country; delete S.info; return S; }, 'econcal-STR');
+
+// country names and "what it measures" texts: vi / en come straight from the server tables (server/lib/econ-class.mjs, econ-info.mjs, the
+// single source of the job and the page); a translated language reads "econcal.country.<code>" / "econcal.info.<key>" of its dictionary
+// (English <- language; scripts/i18n-tools-sync.mjs keeps the English / Vietnamese halves equal to the server tables).
+const own = (lang) => lang === 'vi' || lang === 'en';
+const cname = (code, lang) => { const c = COUNTRIES[code]; if (!c) return code; return own(lang) ? c[lang] : tl(lang)('econcal.country.' + code) || c.en; };
+const infoOf = (key, lang) => (own(lang) ? INFO[key][lang] : tl(lang)('econcal.info.' + key) || INFO[key].en);
+// TradingView widget locale per site language (en for a language it does not offer)
+const TV_LOCALE = { vi: 'vi_VN', ko: 'kr', fr: 'fr', id: 'id', th: 'th_TH', ja: 'ja', ms: 'ms_MY', ar: 'ar_AE', pt: 'br', hi: 'in' };
 
 const IMPN = { low: 1, med: 2, high: 3, hol: 0 };
 
@@ -123,7 +65,7 @@ function vnParts(ms) {
   return { key: d.toISOString().slice(0, 10), hm: d.toISOString().slice(11, 16), dow: d.getUTCDay() };
 }
 const dmy = (k) => `${k.slice(8, 10)}/${k.slice(5, 7)}/${k.slice(0, 4)}`;
-const cName = (c, lang) => (COUNTRIES[c] ? COUNTRIES[c][lang] : c);
+const cName = cname;
 
 /** One event row (the client renders the same markup). */
 export function rowHtml(e, S, lang) {
@@ -156,9 +98,9 @@ const sw = (attr, label, hint = '') => `<label class="ecx-sw"${hint ? ` title="$
 /** The filter panel (drawer on desktop, bottom sheet on phones). */
 function panelHtml(lang, S) {
   const byRegion = REGIONS.map((r) => {
-    const list = Object.entries(COUNTRIES).filter(([, c]) => c.region === r).sort((a, b) => (a[0] === 'eu' ? -1 : b[0] === 'eu' ? 1 : a[1][lang].localeCompare(b[1][lang], lang)));
+    const list = Object.entries(COUNTRIES).filter(([, c]) => c.region === r).sort((a, b) => (a[0] === 'eu' ? -1 : b[0] === 'eu' ? 1 : cname(a[0], lang).localeCompare(cname(b[0], lang), lang)));
     return `<fieldset class="ecx-rg" data-region="${r}"><legend>${esc(S.regions[r])}</legend><div class="ecx-cgrid">${list.map(([code, c]) =>
-      `<label class="ecx-cty" data-name="${esc((c.vi + ' ' + c.en + ' ' + c.ccy).toLowerCase())}"><input type="checkbox" name="ctry" value="${code}"><img src="${flagSrc(code)}" alt="" width="20" height="14" loading="lazy" decoding="async"><span>${esc(c[lang])}</span></label>`).join('')}</div></fieldset>`;
+      `<label class="ecx-cty" data-name="${esc((c.vi + ' ' + c.en + ' ' + c.ccy + (own(lang) ? '' : ' ' + cname(code, lang))).toLowerCase())}"><input type="checkbox" name="ctry" value="${code}"><img src="${flagSrc(code)}" alt="" width="20" height="14" loading="lazy" decoding="async"><span>${esc(cname(code, lang))}</span></label>`).join('')}</div></fieldset>`;
   }).join('');
   const imps = [3, 2, 1].map((n) => {
     const k = { 1: 'low', 2: 'med', 3: 'high' }[n];
@@ -176,7 +118,7 @@ function panelHtml(lang, S) {
 <section class="ecx-ps"><h3>${esc(S.impact)}</h3><div class="ecx-cks ecx-imps">${imps}</div></section>
 <section class="ecx-ps"><h3>${esc(S.categories)}</h3><div class="ecx-cks ecx-cats">${cats}</div></section>
 <section class="ecx-ps"><h3>${esc(S.showLbl)}</h3><div class="ecx-sws">${sw('name="show" value="ev"', S.showEv)}${sw('name="show" value="hol"', S.showHol)}${sw('name="show" value="sp"', S.showSp)}</div></section>
-<section class="ecx-ps"><h3>${esc(S.timeLbl)}</h3><label class="ecx-tzl"><span>${esc(S.tz)}</span><select class="ecx-tz" data-x="tz"><option value="${TZ0}">GMT+7 ${esc(TZS.find((z) => z[0] === TZ0)[lang === 'vi' ? 1 : 2])}</option></select></label>
+<section class="ecx-ps"><h3>${esc(S.timeLbl)}</h3><label class="ecx-tzl"><span>${esc(S.tz)}</span><select class="ecx-tz" data-x="tz"><option value="${TZ0}">GMT+7 ${esc(tzLabel(lang, TZ0))}</option></select></label>
 <div class="ecx-sws">${sw('data-x="cd"', S.countdown, S.countdownHint)}</div></section>
 </div>
 <div class="ecx-pf"><button type="button" class="ecx-btn2" data-x="reset">${esc(S.reset)}</button><button type="button" class="ecx-btn" data-x="apply">${esc(S.apply)}</button></div>
@@ -192,7 +134,7 @@ export function econWidget(lang, S, fb) {
   const X = S.source;
   const pick = [['full', X.full, X.fullHint], ['own', X.own, X.ownHint]].map(([k, l, h]) => `<button type="button" class="ecx-srcb" data-src="${k}" aria-pressed="${k === 'full'}"><b>${esc(l)}</b><small>${esc(h)}</small></button>`).join('');
   return `<div class="ecx-src" role="group" aria-label="${esc(X.label)}" data-ecx-src>${pick}</div>
-<div class="ecx-tv" data-ecx-tv data-lang="${lang === 'vi' ? 'vi_VN' : 'en'}">
+<div class="ecx-tv" data-ecx-tv data-lang="${TV_LOCALE[lang] || 'en'}">
 <div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div>
 <p class="ecx-tvby"><a href="https://www.tradingview.com/economic-calendar/" target="_blank" rel="noopener nofollow">${esc(X.by)}</a></p>
 <p class="ecx-tvfail" hidden>${esc(X.fail)}</p>
@@ -241,16 +183,16 @@ export default async function (ctx) {
   const out = [];
   flagFiles(ctx.root || process.cwd());
   const fb = readJSON(ctx, 'src/data/tools/econcal-fallback.json');
-  for (const lang of ctx.langs) {
+  for (const lang of toolLangs(ctx, 'econcal')) {
     const d = supportedDeep(readJSON(ctx, `src/data/tools/pages/${lang}.econcal.json`), lang); // supported brokers only (src/config/brokers.mjs)
     const S = STR[lang];
     const snapUrl = `${ROUTES.econcal[lang]}/econcal.json`;
     out.push({ url: snapUrl, html: JSON.stringify(legacy(fb, lang)) });
-    const countries = Object.fromEntries(Object.entries(COUNTRIES).map(([k, c]) => [k, [c[lang], c.region, c.ccy, (FLAG_FILE && FLAG_FILE[k]) || 'world', lang === 'vi' ? c.en : c.vi]]));
-    const info = Object.fromEntries(Object.entries(INFO).map(([k, v]) => [k, v[lang]]));
+    const countries = Object.fromEntries(Object.entries(COUNTRIES).map(([k, c]) => [k, [cname(k, lang), c.region, c.ccy, (FLAG_FILE && FLAG_FILE[k]) || 'world', lang === 'vi' ? c.en : own(lang) ? c.vi : c.en]]));
+    const info = Object.fromEntries(Object.keys(INFO).map((k) => [k, infoOf(k, lang)]));
     const tool = econWidget(lang, S, fb) + jsonScript('ecx-config', {
       lang, s: S, live: '/data/econ/calendar.json', fast: '/data/econ/live.json', history: '/data/econ/history.json', month: '/data/econ/{m}.json',
-      curs: CURS, tzs: TZS.map((z) => [z[0], z[lang === 'vi' ? 1 : 2]]), tz0: TZ0, links: LINKS.map((l) => ({ re: l.re, href: l[lang] })),
+      curs: CURS, tzs: TZ_IDS.map((z) => [z, tzLabel(lang, z)]), tz0: TZ0, links: LINKS.map((l) => ({ re: l.re, href: linkHref(l, lang) })),
       countries, regions: REGIONS, cats: CATS, info, fb: fb.events, fbAt: fb.generated,
     });
     out.push(toolPage(ctx, { lang, key: 'econcal', d, tool, toolAttr: 'economic-calendar', js: ['/assets/js/pages/tools-econcal.js'], head: '<link rel="stylesheet" href="/assets/css/pages/tools-econcal.css">' }));

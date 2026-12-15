@@ -1,0 +1,2954 @@
+{
+ "hero": {
+  "avatars": [
+   "/brand/avatars/bull-trader.webp",
+   "/brand/avatars/whale-trader.webp",
+   "/brand/avatars/fox-scalper.webp",
+   "/brand/avatars/cat-daytrader.webp"
+  ],
+  "badgeCount": "10K+",
+  "badgeText": "treyder BackComTrader’ga ishonadi",
+  "h1a": "Rebeyt",
+  "h1b": "Treyderlar uchun",
+  "h1html": "Yetakchi <span class=\"bc-grad-text\">rebeyt</span> platformasi<span class=\"hm-h1__b\">treyderlar uchun</span>",
+  "sub": "BackComTrader hamkor kodlari orqali Forex bo‘yicha IB komissiyasining 100% gachasini va kripto savdo komissiyalarining 60% gachasini qaytarib oling — avtomatik, shaffof, umrbod.",
+  "ctas": [
+   {
+    "text": "Qo‘llab-quvvatlanadigan brokerlarni ko‘rish",
+    "href": "#san"
+   },
+   {
+    "text": "Bepul konsultatsiya olish",
+    "href": "/uz/rebate-signup"
+   }
+  ],
+  "stats": [
+   {
+    "label": "Rebeyt hamkor brokerlar",
+    "value": "3"
+   },
+   {
+    "label": "Ekotizim xizmatlari",
+    "value": "12"
+   },
+   {
+    "label": "Interfeys tillari",
+    "value": "15"
+   }
+  ],
+  "calcTitle": "Qancha qaytarib olishingiz mumkin?",
+  "sticky": "Brokerni tanlang va rebeyt oling"
+ },
+ "what": {
+  "h2": "Backcom nima?",
+  "p": [
+   "Backcom (Back Commission) — Forex va kripto savdosi uchun rebeyt dasturi. Treyderlar savdo komissiyalarining bir qismini broker’ning taklif qiluvchi broker (IB) hamkori orqali qaytarib oladi.",
+   "BackComTrader — bozordagi yetakchi savdo rebeyt xizmati va ko‘plab yirik, obro‘li birjalarning hamkori. Backcom’ga biz bilan ro‘yxatdan o‘ting va eng yuqori stavkada, muddat chekloviz rebeyt oling."
+  ],
+  "ctas": [
+   {
+    "text": "Qo‘llab-quvvatlanadigan brokerlarni ko‘rish",
+    "href": "#san"
+   },
+   {
+    "text": "Bepul konsultatsiya olish",
+    "href": "/uz/rebate-signup"
+   }
+  ],
+  "readLabel": "Qo‘shilish bepul · Umrbod rebeyt · 19+ hamkor broker",
+  "read": {
+   "text": "",
+   "href": null
+  },
+  "note": "",
+  "cycleSvg": "<svg aria-hidden=\"true\" viewBox=\"0 0 400 400\"><defs><linearGradient id=\"bc-cycle-grad\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop></linearGradient></defs><g><path d=\"M 61.92 223.11 A 140 140 0 0 1 101.01 101.01\" fill=\"none\" stroke-width=\"10\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-halo\"></path><path d=\"M 61.92 223.11 A 140 140 0 0 1 101.01 101.01\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-ring\"></path><path d=\"M 61.92 223.11 A 140 140 0 0 1 101.01 101.01\" fill=\"none\" stroke-width=\"3.5\" stroke-linecap=\"round\" pathLength=\"100\" class=\"bc-cycle-run\" style=\"animation-delay:0.5s\"></path><path d=\"M -7 -6 L 7 0 L -7 6 Z\" transform=\"translate(96.62 105.60) rotate(312.4)\" fill=\"url(#bc-cycle-grad)\"></path></g><g><path d=\"M 298.99 101.01 A 140 140 0 0 1 338.08 223.11\" fill=\"none\" stroke-width=\"10\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-halo\"></path><path d=\"M 298.99 101.01 A 140 140 0 0 1 338.08 223.11\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-ring\"></path><path d=\"M 298.99 101.01 A 140 140 0 0 1 338.08 223.11\" fill=\"none\" stroke-width=\"3.5\" stroke-linecap=\"round\" pathLength=\"100\" class=\"bc-cycle-run\" style=\"animation-delay:1.7s\"></path><path d=\"M -7 -6 L 7 0 L -7 6 Z\" transform=\"translate(338.99 216.82) rotate(456.9)\" fill=\"url(#bc-cycle-grad)\"></path></g><g><path d=\"M 276.76 317.08 A 140 140 0 0 1 123.24 317.08\" fill=\"none\" stroke-width=\"10\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-halo\"></path><path d=\"M 276.76 317.08 A 140 140 0 0 1 123.24 317.08\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-ring\"></path><path d=\"M 276.76 317.08 A 140 140 0 0 1 123.24 317.08\" fill=\"none\" stroke-width=\"3.5\" stroke-linecap=\"round\" pathLength=\"100\" class=\"bc-cycle-run\" style=\"animation-delay:2.9s\"></path><path d=\"M -7 -6 L 7 0 L -7 6 Z\" transform=\"translate(128.63 320.44) rotate(570.65)\" fill=\"url(#bc-cycle-grad)\"></path></g></svg>",
+  "amount": "+$398",
+  "caption": "/oy · masalan, Exness’da 50 lot",
+  "chips": [
+   {
+    "text": "Siz savdo qilasiz, komissiya to‘laysiz",
+    "style": "left:16.666147012485254%;top:39.32974953401963%;transform:translate(-12%, -50%)"
+   },
+   {
+    "text": "Broker IB komissiyasini to‘laydi",
+    "style": "left:83.33385298751475%;top:39.32974953401963%;transform:translate(-88%, -50%)"
+   },
+   {
+    "text": "Sizga 100% gachasi qaytadi",
+    "style": "left:50.000000000000014%;top:85%;transform:translate(-50%, -50%)"
+   }
+  ],
+  "cards": [
+   {
+    "style": "left:49.99999999999999%;top:15%",
+    "title": "Broker",
+    "desc": "Savdolaringiz komissiya (spred/komissiya) hosil qiladi",
+    "svg": "<svg viewBox=\"4 4 25.5 25.5\" aria-hidden=\"true\"><defs><linearGradient id=\"bc-broker3d-face\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop><stop offset=\"45%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#C99400\" style=\"stop-color:var(--gold-700)\"></stop></linearGradient></defs><g transform=\"translate(1.56 1.56)\" fill=\"hsl(40 100% 16%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.43 1.43)\" fill=\"hsl(40 100% 17%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.30 1.30)\" fill=\"hsl(40 100% 18%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.17 1.17)\" fill=\"hsl(40 100% 20%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.04 1.04)\" fill=\"hsl(40 100% 21%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.91 0.91)\" fill=\"hsl(40 100% 22%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.78 0.78)\" fill=\"hsl(40 100% 23%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.65 0.65)\" fill=\"hsl(40 100% 24%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.52 0.52)\" fill=\"hsl(40 100% 25%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.39 0.39)\" fill=\"hsl(40 100% 27%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.26 0.26)\" fill=\"hsl(40 100% 28%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.13 0.13)\" fill=\"hsl(40 100% 29%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g fill=\"url(#bc-broker3d-face)\" stroke=\"rgb(255 255 255 / 0.45)\" stroke-width=\"0.12\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g></svg>",
+    "avatar": null,
+    "wide": true
+   },
+   {
+    "style": "left:80.31088913245536%;top:67.5%",
+    "title": "BackComTrader",
+    "desc": "Rasmiy IB — broker komissiya to‘laydi",
+    "svg": "<svg viewBox=\"2 2 60 60\" aria-hidden=\"true\"><defs><linearGradient id=\"bct-mark-face\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop><stop offset=\"45%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#C99400\" style=\"stop-color:var(--gold-700)\"></stop></linearGradient></defs><g transform=\"translate(1.6 1.8)\" opacity=\".9\"><g fill=\"none\" stroke=\"#5C4508\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"#5C4508\" stroke=\"#5C4508\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></g><g fill=\"none\" stroke=\"url(#bct-mark-face)\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"url(#bct-mark-face)\" stroke=\"url(#bct-mark-face)\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></svg>",
+    "avatar": null,
+    "wide": false
+   },
+   {
+    "style": "left:19.689110867544645%;top:67.5%",
+    "title": "Siz",
+    "desc": "BackComTrader kodi bilan ro‘yxatdan o‘ting",
+    "svg": "",
+    "avatar": "/brand/avatars/bull-trader.webp",
+    "wide": false
+   }
+  ]
+ },
+ "exHead": {
+  "allText": "Barcha birjalar",
+  "allHref": "/uz/broker"
+ },
+ "cmpHead": {
+  "h2": "Rebeyt bilan va rebeytsiz",
+  "sub": "Savdo hajmi bir xil, ammo rebeyt olsangiz, har bir savdo xarajati pastroq bo‘ladi."
+ },
+ "steps": {
+  "h2": "Rebeyt olish uchun 3 qadam",
+  "items": [
+   {
+    "n": "01",
+    "title": "Hisob oching",
+    "desc": "BackComTrader taklif kodi orqali broker hisobini oching yoki rebeytni faollashtirish uchun hamkoringizni (IB) almashtiring.",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\"><path d=\"M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM3.5 20a6.5 6.5 0 0 1 11-4.7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"18\" cy=\"17\" r=\"3.6\" fill=\"color-mix(in srgb, var(--color-accent) 22%, transparent)\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><path d=\"M18 15.4v3.2M16.4 17h3.2\" fill=\"none\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>"
+   },
+   {
+    "n": "02",
+    "title": "UID’ni ulang",
+    "desc": "Broker UID’ingizni BackComTrader ilovasiga ulang — tizim rebeytlaringizni avtomatik hisoblab, jadval bo‘yicha to‘laydi. Qo‘llanmani ko‘rish",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\"><path d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2\" fill=\"none\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>"
+   },
+   {
+    "n": "03",
+    "title": "Savdo qiling va rebeyt oling",
+    "desc": "Odatdagidek savdo qiling va umrbod rebeyt oling. Har bir savdo uchun rebeyt qaytariladi — hatto atigi $0.01 bo‘lsa ham.",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\"><path d=\"M4 7.5A2.5 2.5 0 0 1 6.5 5H17v3M4 7.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 1 4 7.5Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"16\" cy=\"13.5\" r=\"2.4\" fill=\"color-mix(in srgb, var(--color-accent) 22%, transparent)\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle></svg>"
+   }
+  ],
+  "foot": [
+   "Bir marta ro‘yxatdan o‘ting, umrbod rebeyt oling",
+   "bir necha daqiqada sozlanadi."
+  ]
+ },
+ "app": {
+  "h2": "Shaffof rebeyt tajribasi",
+  "sub": "Har bir rebeyt BackComTrader ilovasida ko‘rinadi — istalgan vaqtda birja va kun bo‘yicha ko‘rib chiqing.",
+  "eyebrow": "Platformalar: Web · Android · iOS",
+  "title": "BackComTrader ilovasi",
+  "desc": "Rebeytlarni real vaqtda kuzating, kunlik komissiya va hajmni ko‘ring, hamyon va yechib olishni bir joyda boshqaring.",
+  "platforms": [
+   {
+    "name": "Web",
+    "status": "Hozir mavjud",
+    "on": true,
+    "img": null,
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"></path></svg>"
+   },
+   {
+    "name": "Android",
+    "status": "Tez orada",
+    "on": false,
+    "img": "/brand/google-play-logo.png",
+    "svg": ""
+   },
+   {
+    "name": "iOS",
+    "status": "Tez orada",
+    "on": false,
+    "img": "/brand/apple-logo.png",
+    "svg": ""
+   }
+  ],
+  "platformsLabel": "Platformalar",
+  "cta": {
+   "text": "BackComTrader ilovasini ochish",
+   "href": "/app"
+  },
+  "img": "/brand/app-mockup-v2.webp",
+  "alt": "Telefondagi BackComTrader ilovasi: balans, hamyonga rebeytlar va yechib olish",
+  "chips": [
+   {
+    "text": "IB komissiyasining 100% gachasi",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><g><circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><path d=\"M9 15l6-6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"9.2\" cy=\"9.2\" r=\"1.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><circle cx=\"14.8\" cy=\"14.8\" r=\"1.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle></g></svg>"
+   },
+   {
+    "text": "Eng yuqori rebeyt stavkalari",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><path d=\"M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Zm0 2H4v1a3 3 0 0 0 3 3m10-4h3v1a3 3 0 0 1-3 3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>"
+   },
+   {
+    "text": "Har bir savdo uchun rebeyt",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><g><path d=\"M4 6h9M4 12h9M4 18h9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"m16 6 1.5 1.5L20.5 4.5M16 12l1.5 1.5 3-3M16 18l1.5 1.5 3-3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></g></svg>"
+   },
+   {
+    "text": "Shaffof kuzatuv",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><g><path d=\"M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle></g></svg>"
+   }
+  ]
+ },
+ "why": {
+  "h2": "Nega BackComTrader",
+  "sub": "Rebeytni maksimal darajaga chiqarish uchun kerak bo‘lgan hamma narsa — shaffof, moslashuvchan va umrbod.",
+  "stats": [
+   {
+    "value": "19+",
+    "sr": "19+",
+    "svg": "",
+    "title": "19+ birjani qo‘llab-quvvatlaydi",
+    "desc": "19+ yetakchi kripto va Forex brokerlarining rasmiy hamkori — foydalanadigan har bir birjangizda rebeyt."
+   },
+   {
+    "value": "",
+    "sr": "∞",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"24 4 88 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"10\" stroke-linecap=\"round\"><path d=\"M30 28c0-11 8-18 17-18 16 0 23 36 41 36 9 0 17-7 17-18s-8-18-17-18c-18 0-25 36-41 36-9 0-17-7-17-18Z\"></path></svg>",
+    "title": "Umrbod rebeyt",
+    "desc": "Umrbod rebeyt, minimal hajm talab qilinmaydi — shunchaki savdo qiling va rebeyt oling."
+   },
+   {
+    "value": "24/7",
+    "sr": "",
+    "svg": "",
+    "title": "24/7 qo‘llab-quvvatlash",
+    "desc": "Istalgan vaqtda ishlaydigan qo‘llab-quvvatlash jamoasi — tez va xushmuomala javoblar."
+   },
+   {
+    "value": "",
+    "sr": "",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle></svg>",
+    "title": "Shaffof ma’lumotlar",
+    "desc": "Har bir rebeyt ko‘rsatkichi ochiq — stavkalar va tarixni istalgan vaqtda ko‘ring."
+   }
+  ]
+ },
+ "eco": {
+  "h2a": "Treyderga kerak bo‘lgan hamma narsa",
+  "h2b": "bitta ekotizimda",
+  "p": "Rebeyt, vositalar, savdo botlari, copy trading, hamjamiyat va ta’lim — hammasi bitta BackComTrader hisobiga ulangan.",
+  "cta": {
+   "text": "BackComTrader bilan boshlash",
+   "href": "#san"
+  },
+  "live": "19 ta broker va birja qo‘llab-quvvatlanadi",
+  "stars": [
+   "left:70%;top:8%",
+   "left:78%;top:13%",
+   "left:16%;top:21%",
+   "left:5%;top:46%",
+   "left:96%;top:49%",
+   "left:11%;top:74%",
+   "left:93%;top:78%",
+   "left:36%;top:92%"
+  ],
+  "hubSvg": "<svg viewBox=\"2 2 60 60\" aria-hidden=\"true\"><defs><linearGradient id=\"bct-mark-face-eco\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop><stop offset=\"45%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#C99400\" style=\"stop-color:var(--gold-700)\"></stop></linearGradient></defs><g transform=\"translate(1.6 1.8)\" opacity=\".9\"><g fill=\"none\" stroke=\"#5C4508\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"#5C4508\" stroke=\"#5C4508\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></g><g fill=\"none\" stroke=\"url(#bct-mark-face-eco)\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"url(#bct-mark-face-eco)\" stroke=\"url(#bct-mark-face-eco)\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></svg>",
+  "spokes": [
+   "--a:-90deg;--d:0s",
+   "--a:-30deg;--d:0.55s",
+   "--a:30deg;--d:1.1s",
+   "--a:90deg;--d:1.6500000000000001s",
+   "--a:150deg;--d:2.2s",
+   "--a:210deg;--d:2.75s"
+  ],
+  "nodes": [
+   {
+    "style": "--x:0.0000;--y:-1.0000;--i:0",
+    "img": "/brand/eco-rebates.webp",
+    "name": "Rebeyt"
+   },
+   {
+    "style": "--x:0.8660;--y:-0.5000;--i:1",
+    "img": "/brand/eco-tools.webp",
+    "name": "Vositalar"
+   },
+   {
+    "style": "--x:0.8660;--y:0.5000;--i:2",
+    "img": "/brand/eco-ea.webp",
+    "name": "EA bot"
+   },
+   {
+    "style": "--x:0.0000;--y:1.0000;--i:3",
+    "img": "/brand/eco-copy.webp",
+    "name": "Copy Trade"
+   },
+   {
+    "style": "--x:-0.8660;--y:0.5000;--i:4",
+    "img": "/brand/eco-club.webp",
+    "name": "Yopiq klub"
+   },
+   {
+    "style": "--x:-0.8660;--y:-0.5000;--i:5",
+    "img": "/brand/eco-academy.webp",
+    "name": "Akademiya"
+   }
+  ]
+ },
+ "tw": {
+  "h2": "Treyderlar nima deydi",
+  "sub": "Minglab treyderlar o‘z tajribasini Facebook, Instagram, X, TikTok’da ulashadi…",
+  "joinAvatars": [
+   "/brand/avatars/nft-01.webp",
+   "/brand/avatars/nft-02.webp",
+   "/brand/avatars/nft-03.webp",
+   "/brand/avatars/nft-04.webp"
+  ],
+  "joinCount": "10K+",
+  "joinLabel": "Qo‘shilgan treyderlar",
+  "cols": [
+   [
+    {
+     "quote": "Men faqat kichik lotlarda savdo qilaman, lekin baribir barqaror rebeyt olaman — komissiyalar bo‘yicha doimiy chegirmadek tuyuladi 😄",
+     "name": "Emma",
+     "role": "Forex treyderi",
+     "avatar": "/brand/avatars/nft-07.webp"
+    },
+    {
+     "quote": "Sozlash murakkab bo‘lar deb o‘ylagandim, lekin 5 daqiqa oldi. UID’ni ulab, unutib qo‘ydim — pul oy oxirida o‘zi hamyonimga tushadi :v juda qulay",
+     "name": "Omar",
+     "role": "MEXC treyderi",
+     "avatar": "/brand/avatars/nft-10.webp"
+    },
+    {
+     "quote": "Birinchi yechib olishda xavotirda edim, lekin pul 2 daqiqada keldi =)) endi to‘liq ishonaman. Haqiqatan ishonchli, kamchilik topolmayman.",
+     "name": "Kenji",
+     "role": "OKX treyderi",
+     "avatar": "/brand/avatars/nft-13.webp"
+    },
+    {
+     "quote": "Har bir rebeyt to‘lovi tekin pul topgandek tuyuladi 😂 komissiyalarga qancha pul sarflayotganimni endigina angladim.",
+     "name": "Olivia",
+     "role": "XM treyderi",
+     "avatar": "/brand/avatars/nft-16.webp"
+    }
+   ],
+   [
+    {
+     "quote": "Eng yoqqan jihati — barcha rebeytlarni kuzatib boradigan ilova: juda shaffof va tushunarli. UX/UI benuqson, foydalanish zavq.",
+     "name": "Mateo",
+     "role": "OKX treyderi",
+     "avatar": "/brand/avatars/nft-02.webp"
+    },
+    {
+     "quote": "Dastlab ko‘p narsa kutmagandim, lekin rebeytlar tez yig‘iladi. To‘g‘ridan-to‘g‘ri OKX hamyonimga yechib oldim, hech qanday muammo bo‘lmadi. Yaxshi.",
+     "name": "Mike R.",
+     "role": "Kripto treyderi",
+     "avatar": "/brand/avatars/nft-08.webp"
+    },
+    {
+     "quote": "Men treydingda yangiman va murakkab narsalardan qo‘rqaman, lekin ilova ajablanarli darajada oson. Qo‘llab-quvvatlashga yozdim, darhol javob oldim, juda yoqimli 🥰",
+     "name": "Aisha",
+     "role": "Yangi boshlovchi",
+     "avatar": "/brand/avatars/nft-11.webp"
+    },
+    {
+     "quote": "Butun jamoamga aytib qo‘ydim 😆 ko‘p savdo qilib, buni ishlatmasangiz, pulingizni kuydiryapsiz. Bir bosishda ro‘yxatdan o‘tishni nega o‘tkazib yuborasiz?",
+     "name": "Daniel",
+     "role": "Bybit treyderi",
+     "avatar": "/brand/avatars/nft-14.webp"
+    }
+   ],
+   [
+    {
+     "quote": "Bybit va OKX uchun topgan eng yuqori keshbek stavkasi – har kuni avtomatik 60% gacha. Shaffof panel, tez yechib olish!",
+     "name": "Thomas",
+     "role": "Global foydalanuvchi",
+     "avatar": "/brand/avatars/nft-03.webp"
+    },
+    {
+     "quote": "Avvaliga firibgarlik deb o‘ylagandim =)) lekin pul haqiqiy va har oy tushib turadi. Yechib olish bir necha daqiqada keladi. Yoqdi!",
+     "name": "Liam",
+     "role": "Bybit treyderi",
+     "avatar": "/brand/avatars/nft-06.webp"
+    },
+    {
+     "quote": "Men skalping qilaman, shuning uchun komissiyalar juda katta. 50% qaytishi xarajatlarimni deyarli yarmiga tushiradi — har oy do‘stlar bilan ichimlikka yetadigan pul qoladi 🍻",
+     "name": "Noah",
+     "role": "Binance treyderi",
+     "avatar": "/brand/avatars/nft-09.webp"
+    },
+    {
+     "quote": "6 oydan beri foydalanaman, bironta ham kechikish bo‘lmagan. Panel toza, aynan qancha topganingizni ko‘rasiz. 👍",
+     "name": "David L.",
+     "role": "Global foydalanuvchi",
+     "avatar": "/brand/avatars/nft-12.webp"
+    },
+    {
+     "quote": "Indoneziyadan 🇮🇩 hozirgacha sinab ko‘rganim eng yaxshi keshbek, to‘lov doim o‘z vaqtida. Barcha treyder do‘stlarimga aytdim!",
+     "name": "Sari",
+     "role": "Global foydalanuvchi",
+     "avatar": "/brand/avatars/nft-15.webp"
+    }
+   ]
+  ],
+  "note": "Sharhlovchilarning maxfiyligini himoya qilish uchun ismlar va avatarlar o‘zgartirilgan.",
+  "reviewsLabel": "",
+  "reviews": []
+ },
+ "blog": {
+  "h2": "Qo‘llanmalar va tahlillar",
+  "sub": "So‘nggi treyding maslahatlari, rebeyt qo‘llanmalari va bozor yangiliklari.",
+  "links": [
+   {
+    "text": "Rebeyt olishni boshlash",
+    "href": "/uz/blog/guides"
+   },
+   {
+    "text": "Barcha maqolalar",
+    "href": "/uz/blog"
+   }
+  ],
+  "posts": [
+   {
+    "href": "/uz/crypto-deposit-memo-tag-explained",
+    "img": "https://backcom.io/media/2026/11/crypto-deposit-memo-tag-explained-thumbnail.webp",
+    "cat": "Treyding asoslari",
+    "date": "01/12/2026",
+    "title": "Kripto depozit memo va tegi: ular nima va ularni ko‘rsatmasangiz nima bo‘ladi",
+    "desc": "Memo yoki teg birjaga depozit qaysi hisobga tegishli ekanini bildiradi. Bu qo‘llanmada qaysi tarmoqlar undan foydalanishi, u ko‘rsatilmasa nima bo‘lishi va qaytarib olish qanday ko‘rinishi mumkinligi ko‘rsatilgan."
+   },
+   {
+    "href": "/uz/oco-order-crypto-explained",
+    "img": "https://backcom.io/media/2026/11/oco-order-crypto-thumbnail.webp",
+    "cat": "Treyding asoslari",
+    "date": "30/11/2026",
+    "title": "Kripto OCO buyurtma qo‘llanmasi: One-Cancels-The-Other take profit va stop loss uchun qanday ishlaydi",
+    "desc": "OCO take-profit limit buyurtmasini va stop-limit buyurtmasini bog‘laydi, shunda biri ikkinchisini bekor qiladi. Qo‘llanmada narx qoidalari, sotish va sotib olish misoli, futures TP/SL’dan farqi va qachon undan voz kechish kerakligi yoritilgan."
+   },
+   {
+    "href": "/uz/average-entry-price-crypto-futures-formula",
+    "img": "https://backcom.io/media/2026/11/average-entry-price-crypto-futures-thumbnail.webp",
+    "cat": "Treyding asoslari",
+    "date": "30/11/2026",
+    "title": "Kripto futures’da o‘rtacha kirish narxi: uni bir nechta buyurtma bilan qanday hisoblash",
+    "desc": "Futures pozitsiyangizga qo‘shsangiz, birja barcha ochuvchi bitimlarni bitta o‘rtacha narxga birlashtiradi. Qo‘llanmada chiziqli va teskari formulalar, DCA misoli va raqamingiz ekrandagidan farq qilishiga sabab bo‘ladigan xatolar ko‘rsatilgan."
+   },
+   {
+    "href": "/uz/okx-funding-rate-schedule-formula",
+    "img": "https://backcom.io/media/2026/11/okx-funding-rate-thumbnail.webp",
+    "cat": "Treyding asoslari",
+    "date": "30/11/2026",
+    "title": "OKX funding rate: hisob-kitob vaqtlari, formula va misollar",
+    "desc": "OKX perpetual funding’ni sukut bo‘yicha har 8 soatda hisob-kitob qiladi, ba’zi kontraktlar esa 1, 2 yoki 4 soatlik sikllarda ishlaydi. Qo‘llanmada jadval, formula, chastotaning avtomatik o‘zgarishi va rebeyt nimani qoplamasligi ko‘rib chiqiladi."
+   },
+   {
+    "href": "/uz/sent-crypto-to-wrong-network-recovery",
+    "img": "https://backcom.io/media/2026/11/sent-crypto-to-wrong-network-recovery-thumbnail.webp",
+    "cat": "Qo‘llanmalar",
+    "date": "30/11/2026",
+    "title": "Kriptoni noto‘g‘ri tarmoqqa yubordingizmi? Nimani qaytarish mumkin va qanday qilib oldini olish",
+    "desc": "Noto‘g‘ri tarmoqqa o‘tkazma har doim ham yo‘qolmaydi, ammo qaytarish hech qachon kafolatlanmaydi va ko‘pincha to‘lov talab qiladi. Qo‘llanmada holatlar tasniflangan, e’lon qilingan to‘lovlar ko‘rsatilgan va yuborishdan oldingi tekshiruv ro‘yxati berilgan."
+   },
+   {
+    "href": "/uz/sideways-market-forex-spot-range-trade",
+    "img": "https://backcom.io/media/2026/11/what-is-a-sideways-market-thumbnail.webp",
+    "cat": "Treyding asoslari",
+    "date": "29/11/2026",
+    "title": "Forex’da yon bozor qo‘llanmasi: diapazonni qanday aniqlash va u bilan savdo qilishning 3 usuli",
+    "desc": "Yon bozor — narx yangi yuqori yoki past nuqtalarni hosil qilmasdan, shift va pol orasida harakatlanadigan davr. Qo‘llanmada uni qanday aniqlash ko‘rsatilgan va 39 shamdan iborat EUR/USD diapazonida savdo qilishning uch usuli taqqoslangan."
+   },
+   {
+    "href": "/uz/bingx-vs-bitget-fees-comparison",
+    "img": "https://backcom.io/media/2026/11/bingx-vs-bitget-fees-thumbnail.webp",
+    "cat": "Tahlil",
+    "date": "29/11/2026",
+    "title": "BingX va Bitget komissiyalari: maker, taker va perpetual futures stavkalari taqqoslandi",
+    "desc": "BingX ham, Bitget ham spotda 0.1% dan boshlanadi, ammo futures stavkalari, VIP bosqichlari va chegirmalari farq qiladi. Qo‘llanmada ikkala e’lon qilingan jadval yonma-yon qo‘yilgan va har birida 1,000,000 USDT oylik hajm baholangan."
+   },
+   {
+    "href": "/uz/gate-vs-mexc-fees-comparison",
+    "img": "https://backcom.io/media/2026/11/gate-vs-mexc-fees-thumbnail.webp",
+    "cat": "Tahlil",
+    "date": "28/11/2026",
+    "title": "Gate va MEXC komissiyalari: spot, futures va chegirma dasturlari taqqoslandi",
+    "desc": "MEXC nol komissiyali makerlarni va 20% MX chegirmasini ko‘rsatadi, Gate esa GT chegirmasi va VIP bosqichlari bilan 0.1% spot bazaviy stavkani e’lon qiladi. Qo‘llanmada ikkala jadval yonma-yon qo‘yilgan va har birida 1,000,000 USDT oylik hajm baholangan."
+   },
+   {
+    "href": "/uz/how-to-calculate-roe-futures-crypto",
+    "img": "https://backcom.io/media/2026/11/how-to-calculate-roe-futures-thumbnail.webp",
+    "cat": "Treyding asoslari",
+    "date": "28/11/2026",
+    "title": "Futures treyderlari ko‘radigan ROE’ni qanday hisoblash: formula va leveraj misollari",
+    "desc": "ROE futures foydangizni pozitsiya hajmining emas, balki joylashtirgan marjangizning foizi sifatida ko‘rsatadi. Qo‘llanmada formula, turli leveraj darajalaridagi BTC misollari hamda raqamni o‘zgartiradigan komissiya va likvidatsiya ta’sirlari berilgan."
+   }
+  ]
+ },
+ "faq": {
+  "h2": "Ko‘p so‘raladigan savollar",
+  "sub": "Kerakli javoblarni aynan shu yerdan toping.",
+  "contacts": [
+   {
+    "href": "https://t.me/SP_BackComTrader",
+    "title": "Telegram",
+    "desc": "24/7 qo‘llab-quvvatlash — bir necha daqiqada javob",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 4 3 11l6 2 2 6 3-4 5 4 2-15ZM9 13l9-7\"></path></svg>"
+   },
+   {
+    "href": "https://wa.me/qr/7RCHRXO2AWDYB1",
+    "title": "WhatsApp",
+    "desc": "BackComTrader jamoasiga to‘g‘ridan-to‘g‘ri yozing",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v11H8l-4 4V5Z\"></path></svg>"
+   },
+   {
+    "href": "mailto:support%40backcom.io",
+    "title": "backcomtrader.vn@gmail.com",
+    "desc": "Qo‘llab-quvvatlash jamoamizga email yuboring",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 6h18v12H3zm0 0 9 7 9-7\"></path></svg>"
+   }
+  ],
+  "items": [
+   {
+    "q": "BackComTrader ishonchlimi?",
+    "a": "<p>BackComTrader — bozordagi yetakchi Forex va kripto rebeyt xizmatlaridan biri bo‘lib, o‘n minglab treyderlar unga ishonadi: eng yuqori mumkin bo‘lgan rebeyt — avtomatik, shaffof va ishonchli. Sifatni o‘zingiz ko‘rish uchun haqiqiy mijozlar sharhlarini ko‘rib chiqing.</p>"
+   },
+   {
+    "q": "BackComTrader qanday rebeyt stavkalarini taklif qiladi?",
+    "a": "<p>Forex bo‘yicha — broker har bir lot uchun to‘laydigan IB komissiyasining 100% gachasi; kripto bo‘yicha — savdo komissiyalarining 60% gachasi, brokerga va hisob turiga qarab. Har bir brokerning aniq stavkasi shu sahifadagi brokerlar ro‘yxati va rebeyt kalkulyatorida.</p>"
+   },
+   {
+    "q": "Nega rebeytni BackComTrader orqali olish kerak?",
+    "a": "<p>Siz savdo komissiyalarida avtomatik ravishda 60% gachasini tejaysiz. Masalan: komissiyaga 100 USDT — Backcom bo‘lmasa hammasini yo‘qotasiz; Backcom bilan 50–60 qaytib keladi, ya’ni haqiqiy xarajatingiz atigi 40–50. Rebeytlar avtomatik hisoblanadi va istalgan vaqtda yechib olinadi. Binance, Bybit, OKX, BingX… qo‘llab-quvvatlanadi; shaffof, doimiy, yashirin to‘lovlarsiz.</p>"
+   },
+   {
+    "q": "Rebeyt (Backcom) nima?",
+    "a": "<p>Rebeyt (backcom, rebeytlar) — savdo hajmingizga qarab sizga qaytariladigan pul. Kripto/Forex brokerida har bir buyurtma komissiya talab qiladi; broker uning bir qismini taklif qiluvchi broker (IB)ga komissiya sifatida to‘laydi, BackComTrader esa uning katta qismini sizga qaytaradi — avtomatik, shaffof va umrbod.</p>"
+   },
+   {
+    "q": "Rebeyt olish spredga yoki savdo shartlariga ta’sir qiladimi?",
+    "a": "<p>Yo‘q. Rebeyt — qaytarilgan IB komissiyasi: brokerdagi spred, leveraj, bajarilish tezligi va barcha savdo shartlari aynan avvalgidek qoladi. Siz faqat yutasiz; hech narsa yo‘qotmaysiz.</p>"
+   },
+   {
+    "q": "Rebeytlar qayerda va qachon to‘lanadi?",
+    "a": "<p>Rebeytlar jadval bo‘yicha BackComTrader hamyoningizga avtomatik qo‘shiladi (ko‘p brokerlar har kuni to‘laydi). Uni shaffof kuzatib borishingiz va istalgan vaqtda yechib olishingiz mumkin.</p>"
+   },
+   {
+    "q": "Rebeytlarimni qanday kuzataman?",
+    "a": "<p>BackComTrader ilovasi va paneli rebeytlaringizni broker va savdo bo‘yicha shaffof ko‘rsatadi — qancha va qachon olayotganingizni doim aniq bilasiz.</p>"
+   },
+   {
+    "q": "Rebeytni qanday olaman?",
+    "a": "<p>Ikkita asosiy yo‘l bor: (1) Broker hisobingiz hali yo‘q — BackComTrader taklif havolasi orqali yangi hisob oching yoki ro‘yxatdan o‘tishda referal kodni kiriting. (2) Hisobingiz bor — REF/hamkoringiz (IB)ni BackComTrader’ga almashtiring (brokerga qarab farq qiladi; ba’zilari qo‘llab-quvvatlashga murojaat qilishni talab qiladi). Bosh sahifadagi “Birjalar ro‘yxati” bo‘limida har bir broker bo‘yicha batafsil qo‘llanmalarni ko‘ring.</p>"
+   },
+   {
+    "q": "Rebeytni qancha vaqt olaman?",
+    "a": "<p>Bir marta ro‘yxatdan o‘tib faollashtirsangiz, ulangan hisobdagi har bir savdo uchun, u faol qolar ekan, doim (umrbod) rebeyt olasiz. Rebeytlar faqat broker IB dasturini bekor qilsagina to‘xtaydi (juda kam uchraydi). Bir marta ro‘yxatdan o‘ting — abadiy daromad oling.</p>"
+   },
+   {
+    "q": "Ro‘yxatdan o‘tish uchun qo‘shimcha to‘lovlar bormi?",
+    "a": "<p>Mutlaqo bepul — yashirin to‘lovlar yo‘q va hisobingizga, savdolaringizga yoki pulingizga ta’sir qiladigan shartlar yo‘q.</p>"
+   },
+   {
+    "q": "BackComTrader qaysi brokerlarni qo‘llab-quvvatlaydi?",
+    "a": "<p>Kripto: Binance, OKX, Bybit, BingX, Bitget, MEXC, Gate.io, Kucoin va boshqa ko‘plari. Forex: Exness, XM, Vantage, HFM va boshqa yirik brokerlar — jami 19 ta broker va birja.</p>"
+   },
+   {
+    "q": "Broker hisobim allaqachon bo‘lsa ham rebeyt olsam bo‘ladimi?",
+    "a": "<p>Ha. IB hamkoringizni BackComTrader’ga almashtiring (Forex uchun) yoki UID’ingizni ulang (kripto uchun), yoki BackComTrader orqali yangi hisob oching. Har bir broker uchun batafsil qo‘llanmalarni taqdim etamiz.</p>"
+   },
+   {
+    "q": "Rebeyt olish uchun katta kapital yoki minimal hajm kerakmi?",
+    "a": "<p>Yo‘q. BackComTrader minimal savdo hajmini talab qilmaydi — kam yoki ko‘p savdo qilishingizdan qat’i nazar, birinchi savdodanoq rebeyt olasiz.</p>"
+   },
+   {
+    "q": "Kripto rebeyti va Forex rebeyti qanday farq qiladi?",
+    "a": "<p>Kripto bo‘yicha BackComTrader savdo komissiyalarining 60% gachasini qaytaradi; Forex bo‘yicha — IB komissiyasining 100% gachasini (brokerga va hisob turiga qarab). Ikkalasi ham avtomatik, shaffof va umrbod.</p>"
+   }
+  ],
+  "more": "Yana 8 ta savolni ko‘rsatish"
+ },
+ "partner": {
+  "h2a": "Hamkorlik:",
+  "h2b": "BackComTrader",
+  "p": "Treyderlar hamjamiyatiga haqiqiy foyda keltirish uchun biz bilan hamkorlik qiling — va birga o‘samiz.",
+  "ctas": [
+   {
+    "text": "Hozir bog‘lanish",
+    "href": "/uz/contact-us"
+   },
+   {
+    "text": "Hamkorlik dasturi",
+    "href": "/uz/partner"
+   }
+  ],
+  "note": "IB’lar, KOL’lar, treyderlar hamjamiyatlari va brokerlar uchun.",
+  "achvLabel": "Hamkorlik yutuqlari",
+  "achv": [
+   {
+    "img": "/brand/users-3d.webp",
+    "b": "10K+ treyder",
+    "s": "BackComTrader’ga ishonadi",
+    "year": ""
+   },
+   {
+    "img": "/brand/handshake-3d.webp",
+    "b": "Rasmiy hamkor",
+    "s": "yetakchi Forex brokerlarining",
+    "year": ""
+   },
+   {
+    "img": "/brand/trophy-3d.webp",
+    "b": "Exness’ning top hamkori",
+    "s": "2024-yildan beri",
+    "year": "2024"
+   }
+  ],
+  "foot": [
+   "Hamkorlik yutuqlari",
+   "10+ hamkor broker"
+  ],
+  "logos": [
+   {
+    "src": "/brokers/wide/exness.svg",
+    "h": 12
+   },
+   {
+    "src": "/brokers/wide/xm.svg",
+    "h": 12
+   },
+   {
+    "src": "/brokers/wide/vantage.png",
+    "h": 15
+   },
+   {
+    "src": "/brokers/wide/hfm.png",
+    "h": 19
+   },
+   {
+    "src": "/brokers/wide/ecmarkets.png",
+    "h": 18
+   },
+   {
+    "src": "/brokers/wide/icmarkets.png",
+    "h": 12
+   },
+   {
+    "src": "/brokers/wide/vtmarkets.png",
+    "h": 14
+   },
+   {
+    "src": "/brokers/wide/ultima.png",
+    "h": 15
+   },
+   {
+    "src": "/brokers/wide/tickmill.png",
+    "h": 11
+   },
+   {
+    "src": "/brokers/wide/tmgm.png",
+    "h": 11
+   }
+  ],
+  "quick": [
+   {
+    "text": "Barcha aksiyalarni ko‘rish",
+    "href": "/uz/bonus"
+   }
+  ],
+  "quickLabel": "Tezkor havolalar"
+ },
+ "tools": {
+  "h2": "Treyding vositalari",
+  "more": {
+   "text": "Ko‘proq ko‘rish",
+   "href": "/uz/tools"
+  },
+  "items": [
+   {
+    "text": "Forex bozori ish vaqti: jonli sessiyalar soati",
+    "href": "/uz/tools/forex-market-hours"
+   },
+   {
+    "text": "Pozitsiya hajmi kalkulyatori — 1% risk qoidasi",
+    "href": "/uz/tools/position-size-calculator"
+   },
+   {
+    "text": "Bugungi iqtisodiy kalendar — mahalliy vaqtingizda",
+    "href": "/uz/tools/economic-calendar"
+   },
+   {
+    "text": "Shamlar patternlari — 44 ta shamli va 9 ta grafik pattern kartochkalari",
+    "href": "/uz/tools/candlestick-patterns"
+   },
+   {
+    "text": "Bugungi kripto Fear & Greed indeksi",
+    "href": "/uz/tools/fear-greed-index"
+   },
+   {
+    "text": "2026-yil Forex rebeyt taqqoslash — brokerlar bo‘yicha lotga rebeyt",
+    "href": "/uz/so-sanh-hoan-phi-cac-san"
+   },
+   {
+    "text": "Hisobingiz BackComTrader ostida ekanini tekshiring",
+    "href": "/uz/tools/account-checker"
+   }
+  ]
+ },
+ "calc": {
+  "eyebrow": "Rebeyt kalkulyatori",
+  "title": "Har oy qancha yo‘qotyapsiz?",
+  "sub": "Brokerni tanlang va savdo hajmingizni kiriting — qancha qaytarib olishingiz kerakligini ko‘ring.",
+  "feeForex": 7,
+  "feeCrypto": 0.0005,
+  "labelForex": "Oyiga savdo qilingan lotlar",
+  "labelCrypto": "Oylik savdo hajmi",
+  "suffixForex": "lot",
+  "barForex": "Sizning backcom stavkangiz",
+  "tileForex": "Backcom / oy",
+  "lossMonth": "Har oy boy beryapsiz",
+  "lossYear": "Har yili boy beryapsiz",
+  "brokers": [
+   {
+    "name": "OKX",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/okx?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-okx",
+    "logo": "https://backcom.io/wp-content/uploads/2025/06/okx-logo-300x300.png"
+   },
+   {
+    "name": "Bybit",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/bybit?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bybit",
+    "logo": "https://backcom.io/wp-content/uploads/2025/07/bybit-logo-white-1-300x300.png"
+   },
+   {
+    "name": "BingX",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/bingx?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bingx",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/bingx-300x300.png"
+   },
+   {
+    "name": "Binance",
+    "market": "crypto",
+    "rebate": 30,
+    "perLot": null,
+    "url": "https://go.backcom.io/binance?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-binance",
+    "logo": "https://backcom.io/wp-content/uploads/2025/06/binance-square-300x300.png"
+   },
+   {
+    "name": "Bitget",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/bitget?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bitget",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/bitget-300x300.png"
+   },
+   {
+    "name": "MEXC",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/mexc?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-mexc",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/mexc-square-300x300.png"
+   },
+   {
+    "name": "Gate.io",
+    "market": "crypto",
+    "rebate": 60,
+    "perLot": null,
+    "url": "https://go.backcom.io/gate?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-gate-io",
+    "logo": "https://backcom.io/wp-content/uploads/2025/12/gateio-300x300.png"
+   },
+   {
+    "name": "Kucoin",
+    "market": "crypto",
+    "rebate": 60,
+    "perLot": null,
+    "url": "https://go.backcom.io/kucoin?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-kucoin",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/kucoin-square-300x300.png"
+   },
+   {
+    "name": "Bitunix",
+    "market": "crypto",
+    "rebate": 60,
+    "perLot": null,
+    "url": "https://go.backcom.io/bitunix?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bitunix",
+    "logo": "https://backcom.io/wp-content/uploads/2026/09/bitunix-icon.png"
+   },
+   {
+    "name": "Exness",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 7.96,
+    "url": "https://one.toexness.com/a/bc1000",
+    "logo": "https://backcom.io/wp-content/uploads/2026/01/exness.jpeg"
+   },
+   {
+    "name": "XM",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18,
+    "url": "/uz/go/xm",
+    "logo": "https://backcom.io/wp-content/uploads/2025/12/xm.png"
+   },
+   {
+    "name": "Vantage",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18,
+    "url": "/uz/go/vantage",
+    "logo": "https://backcom.io/wp-content/uploads/2026/03/idQAXq_VIl_logos.jpeg"
+   },
+   {
+    "name": "HFM",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18,
+    "url": "https://go.backcom.io/hfmmarkup?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-hfm",
+    "logo": "https://backcom.io/wp-content/uploads/2025/05/hfm.jpg"
+   },
+   {
+    "name": "ECMarkets",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 38,
+    "url": "https://go.backcom.io/ecmarkets?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-ecmarkets",
+    "logo": "https://backcom.io/wp-content/uploads/2026/04/ec-markets.jpeg"
+   },
+   {
+    "name": "IC Markets",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 4,
+    "url": "https://go.backcom.io/icmarkets?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-icmarkets",
+    "logo": "https://backcom.io/wp-content/uploads/2026/08/ICMarkets.png"
+   },
+   {
+    "name": "VTMarkets",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 12.8,
+    "url": "https://go.backcom.io/vtmarkets?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-vtmarkets",
+    "logo": "https://backcom.io/wp-content/uploads/2026/04/vtmarkets.png"
+   },
+   {
+    "name": "Ultima",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 22.4,
+    "url": "https://go.backcom.io/ultima?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-ultima",
+    "logo": "https://backcom.io/wp-content/uploads/2025/12/ultima.jpeg"
+   },
+   {
+    "name": "Tickmill",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 16,
+    "url": "https://go.backcom.io/tickmill?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-tickmill",
+    "logo": "https://backcom.io/media/2026/11/tickmill-logo.webp"
+   },
+   {
+    "name": "TMGM",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18.4,
+    "url": "https://go.backcom.io/tmgm-standard?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-tmgm",
+    "logo": "https://backcom.io/media/2026/11/tmgm-logo.webp"
+   }
+  ]
+ },
+ "calcUi": {
+  "copy": "Nusxalash",
+  "copied": "Nusxalandi",
+  "more": "Ko‘proq ko‘rish",
+  "allExchanges": "Barcha birjalar",
+  "consult": "Bepul konsultatsiya olish",
+  "calcBroker": "Brokerni tanlang",
+  "calcMonth": "Oyiga",
+  "calcYear": "Yiliga",
+  "calcCta": "Rebeyt olishni boshlash",
+  "perLot": "/lot",
+  "faqCta": "Hali savollaringiz bormi?",
+  "stats": "Real raqamlar",
+  "readMore": "O‘qish",
+  "allPosts": "Barcha maqolalar",
+  "allBonus": "Barcha aksiyalar",
+  "quick": "Tezkor havolalar",
+  "heroSub": "BackComTrader hamkor kodlari orqali Forex bo‘yicha IB komissiyasining 100% gachasini va kripto savdo komissiyalarining 60% gachasini qaytarib oling — avtomatik, shaffof, umrbod."
+ },
+ "ex": {
+  "title": "Brokeringizni tanlang",
+  "sub": "BackComTrader hamkor kodi orqali brokerda ro‘yxatdan o‘ting va IB komissiyasining 100% gachasini qaytarib oling — har kuni avtomatik to‘lanadi.",
+  "tabs": [
+   {
+    "key": "forex",
+    "label": "Forex"
+   },
+   {
+    "key": "crypto",
+    "label": "Kripto"
+   }
+  ],
+  "note": {
+   "html": "<b>Eslatma:</b> BackComTrader — mustaqil rebeyt vositachisi; biz investitsiyaga chorlamaymiz va hech qanday daromadni va’da qilmaymiz. Global platforma sifatida siz yashash mamlakatingiz qonunlariga rioya qilish uchun o‘zingiz javobgarsiz. Kripto va Forex savdosi sezilarli xavf bilan bog‘liq.",
+   "more": "/uz/risk-disclaimer",
+   "moreText": "Batafsil"
+  },
+  "groups": [
+   {
+    "market": "crypto",
+    "cards": [
+     {
+      "name": "OKX",
+      "href": "/uz/exchange/okx",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/06/okx-logo-300x300.png",
+       "webp": null,
+       "alt": "OKX"
+      },
+      "rating": "4.8",
+      "joined": "1,210 + qo‘shilgan",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "VIPBACKCOM",
+       "url": "https://www.okx.com/join/VIPBACKCOM",
+       "label": "Referal kod:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Avto rebeyt:",
+        "val": "har soatda 20%",
+        "hi": false
+       },
+       {
+        "label": "Haftalik rebeyt:",
+        "val": "dushanba kuni 30%",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Rebeyt:",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "Har kuni",
+       "method": "Birja hisobi",
+       "minimum": "Minimum yo‘q",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Ro‘yxatdan o‘tish",
+        "href": "https://go.backcom.io/okx?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-okx",
+        "primary": true
+       },
+       {
+        "text": "Qo‘llanma",
+        "href": "/uz/exchange/okx",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "OKX hisobingizni BackComTrader taklif havolasi orqali ro‘yxatdan o‘tkazing (referal kod: <strong>VIPBACKCOM</strong>).",
+          "Zarur bo‘lsa, OKX’da KYC (hisobni tasdiqlash)dan o‘ting.",
+          "Har bir savdo kuzatilishi uchun hisobingiz UID’ini BackComTrader ilovasiga ulang.",
+          "Depozit qiling va odatdagidek savdo qiling — OKX rebeytlaringiz avtomatik hisoblanadi."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "BackComTrader’ning <strong>Reconnect Users</strong> havolasini oching va uni BackComTrader’ga ulash uchun allaqachon foydalanayotgan OKX hisobingiz bilan kiring:<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Reconnect Users havolasi</span><span class=\"bc-cf-val\"><a href=\"https://okx.com/ul/f1IP61?channelId=25832986&amp;rebindCode=S1XU7W3K\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"okx\" data-track-link=\"rebind\">okx.com/ul/f1IP61?channelId=25832986&amp;rebindCode=S1XU7W3K</a></span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"https://okx.com/ul/f1IP61?channelId=25832986&amp;rebindCode=S1XU7W3K\" data-done=\"Nusxalandi\" aria-label=\"Nusxalash: Reconnect Users havolasi\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "Ulangandan so‘ng OKX tasdiqlashini kuting — tasdiqlashlar odatda taxminan <strong>15:00 UTC</strong> atrofida keladi.",
+          "Har bir savdo kuzatilishi uchun hisobingiz UID’ini BackComTrader ilovasiga ulang.",
+          "Odatdagidek savdo qiling — ulanish tasdiqlanishi bilan rebeytlar hisoblana boshlaydi."
+         ]
+        }
+       ],
+       "note": "<strong>Eslatma:</strong> Brauzer orqali ro‘yxatdan o‘tsangiz, taklif havolasi yo‘qolmasligi uchun <strong>Inkognito oynasi</strong>ni oching. Ro‘yxatdan o‘tishda “<strong>VIPBACKCOM</strong>” referal kodini kiritgan ma’qul.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Bybit",
+      "href": "/uz/exchange/bybit",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/07/bybit-logo-white-1-300x300.png",
+       "webp": null,
+       "alt": "Bybit"
+      },
+      "rating": "4.8",
+      "joined": "1,000 + qo‘shilgan",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "VIPBACKCOM",
+       "url": "https://partner.bybit.com/b/VIPBACKCOM",
+       "label": "Referal kod:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Avto rebeyt:",
+        "val": "—",
+        "hi": false
+       },
+       {
+        "label": "Haftalik rebeyt:",
+        "val": "dushanba kuni 50%",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Rebeyt:",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "Har dushanba",
+       "method": "Birja hisobi",
+       "minimum": "Minimum yo‘q",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Ro‘yxatdan o‘tish",
+        "href": "https://go.backcom.io/bybit?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bybit",
+        "primary": true
+       },
+       {
+        "text": "Qo‘llanma",
+        "href": "/uz/exchange/bybit",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Bybit hisobingizni BackComTrader taklif havolasi orqali ro‘yxatdan o‘tkazing (referal kod: <strong>VIPBACKCOM</strong>).",
+          "Zarur bo‘lsa, Bybit’da KYC (hisobni tasdiqlash)dan o‘ting.",
+          "Har bir savdo kuzatilishi uchun hisobingiz UID’ini BackComTrader ilovasiga ulang.",
+          "Depozit qiling va odatdagidek savdo qiling — Bybit rebeytlaringiz avtomatik hisoblanadi."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "<strong>Yangi email manzil</strong> bilan <a href=\"https://go.backcom.io/bybit?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-bybit\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"bybit\" data-track-link=\"have\">BackComTrader havolasi</a> orqali yangi Bybit hisobini ro‘yxatdan o‘tkazing (referal kod: <strong>VIPBACKCOM</strong>).",
+          "KYC (shaxsni tasdiqlash)ni eski Bybit hisobingizdan yangisiga o‘tkazing.",
+          "Har bir savdo kuzatilishi uchun hisobingiz UID’ini BackComTrader ilovasiga ulang.",
+          "Odatdagidek savdo qiling — ulanish tasdiqlanishi bilan rebeytlar hisoblana boshlaydi."
+         ]
+        }
+       ],
+       "note": "<strong>Eslatma:</strong> Brauzer orqali ro‘yxatdan o‘tsangiz, taklif havolasi yo‘qolmasligi uchun <strong>Inkognito oynasi</strong>ni oching. Ro‘yxatdan o‘tishda “<strong>VIPBACKCOM</strong>” referal kodini kiritgan ma’qul.",
+       "haveCodes": [
+        "VIPBACKCOM"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "BingX",
+      "href": "/uz/exchange/bingx",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/bingx-300x300.png",
+       "webp": null,
+       "alt": "BingX"
+      },
+      "rating": "4.6",
+      "joined": "490 + qo‘shilgan",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "DEQWVR0B",
+       "url": "https://bingx.com/invite/DEQWVR0B/",
+       "label": "Referal kod:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Avto rebeyt:",
+        "val": "har kuni 50%",
+        "hi": false
+       },
+       {
+        "label": "Haftalik rebeyt:",
+        "val": "—",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Rebeyt:",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "Har kuni",
+       "method": "Birja hisobi",
+       "minimum": "Minimum yo‘q",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Ro‘yxatdan o‘tish",
+        "href": "https://go.backcom.io/bingx?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bingx",
+        "primary": true
+       },
+       {
+        "text": "Qo‘llanma",
+        "href": "/uz/exchange/bingx",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "BingX hisobingizni BackComTrader taklif havolasi orqali ro‘yxatdan o‘tkazing (referal kod: <strong>DEQWVR0B</strong>).",
+          "Zarur bo‘lsa, BingX’da KYC (hisobni tasdiqlash)dan o‘ting.",
+          "Har bir savdo kuzatilishi uchun hisobingiz UID’ini BackComTrader ilovasiga ulang.",
+          "Depozit qiling va odatdagidek savdo qiling — BingX rebeytlaringiz avtomatik hisoblanadi."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "<strong>Yangi email manzil</strong> bilan <a href=\"https://go.backcom.io/bingx?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-bingx\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"bingx\" data-track-link=\"have\">BackComTrader havolasi</a> orqali yangi BingX hisobini ro‘yxatdan o‘tkazing (referal kod: <strong>DEQWVR0B</strong>).",
+          "KYC (shaxsni tasdiqlash)ni eski BingX hisobingizdan yangisiga o‘tkazing.",
+          "Har bir savdo kuzatilishi uchun hisobingiz UID’ini BackComTrader ilovasiga ulang.",
+          "Odatdagidek savdo qiling — ulanish tasdiqlanishi bilan rebeytlar hisoblana boshlaydi."
+         ]
+        }
+       ],
+       "note": "<strong>Eslatma:</strong> Brauzer orqali ro‘yxatdan o‘tsangiz, taklif havolasi yo‘qolmasligi uchun <strong>Inkognito oynasi</strong>ni oching. Ro‘yxatdan o‘tishda “<strong>DEQWVR0B</strong>” referal kodini kiritgan ma’qul.",
+       "haveCodes": [
+        "DEQWVR0B"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Binance",
+      "href": "/uz/exchange/binance",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/06/binance-square-300x300.png",
+       "webp": null,
+       "alt": "Binance"
+      },
+      "rating": "4.8",
+      "joined": "1,480 + qo‘shilgan",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "BCVIP",
+       "url": "https://www.binance.com/join?ref=BCVIP",
+       "label": "Referal kod:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Avto rebeyt:",
+        "val": "—",
+        "hi": false
+       },
+       {
+        "label": "Haftalik rebeyt:",
+        "val": "dushanba kuni 30%",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Rebeyt:",
+       "val": "30% gacha"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "Har dushanba",
+       "method": "Birja hisobi",
+       "minimum": "Minimum yo‘q",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Ro‘yxatdan o‘tish",
+        "href": "https://go.backcom.io/binance?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-binance",
+        "primary": true
+       },
+       {
+        "text": "Qo‘llanma",
+        "href": "/uz/exchange/binance",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Binance hisobingizni BackComTrader taklif havolasi orqali ro‘yxatdan o‘tkazing (referal kod: <strong>BCVIP</strong>).",
+          "Zarur bo‘lsa, Binance’da KYC (hisobni tasdiqlash)dan o‘ting.",
+          "Har bir savdo kuzatilishi uchun hisobingiz UID’ini BackComTrader ilovasiga ulang.",
+          "Depozit qiling va odatdagidek savdo qiling — Binance rebeytlaringiz avtomatik hisoblanadi."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ul",
+         "items": [
+          "<strong>Oxirgi 30 kun ichida ro‘yxatdan o‘tgan hisob</strong>, depozitsiz, savdosiz va hali referal kodsiz: <a href=\"https://www.binance.com/en/activity/referral/bind-ref\" target=\"_blank\" rel=\"nofollow noopener\">Binance’ning referal bog‘lash sahifasi</a>ni oching va <strong>BCVIP</strong> kodini kiriting — yangi hisob kerak emas.",
+          "<strong>90 kundan eski hisob</strong>, hech qachon taklif qiluvchisi bo‘lmagan va so‘nggi 90 kunda savdo qilmagan: <a href=\"https://go.backcom.io/binance?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-binance\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"binance\" data-track-link=\"have\">BackComTrader havolasi</a> orqali kiring va <strong>Bind Now</strong> tugmasini bosing.",
+          "<strong>Boshqa har qanday holat:</strong> Binance mavjud taklif qiluvchini o‘zgartirishga ruxsat bermaydi, bir xil ID bilan ochilgan yangi hisobning rebeytlarini esa Binance bekor qilishi mumkin. Boshqa biror ish qilishdan oldin BackComTrader’ga yozing.",
+          "Bog‘langach: har bir savdo kuzatilishi uchun hisobingiz UID’ini BackComTrader ilovasiga ulang."
+         ]
+        }
+       ],
+       "note": "<strong>Eslatma:</strong> Brauzer orqali ro‘yxatdan o‘tsangiz, taklif havolasi yo‘qolmasligi uchun <strong>Inkognito oynasi</strong>ni oching. Ro‘yxatdan o‘tishda “<strong>BCVIP</strong>” referal kodini kiritgan ma’qul.",
+       "haveCodes": [
+        "BCVIP"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Bitget",
+      "href": "/uz/exchange/bitget",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/bitget-300x300.png",
+       "webp": null,
+       "alt": "Bitget"
+      },
+      "rating": "4.6",
+      "joined": "740 + qo‘shilgan",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "backcom50",
+       "url": "https://partner.bitget.com/bg/backcom50",
+       "label": "Referal kod:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Avto rebeyt:",
+        "val": "har kuni 20%",
+        "hi": false
+       },
+       {
+        "label": "Haftalik rebeyt:",
+        "val": "dushanba kuni 30%",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Rebeyt:",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "Har kuni",
+       "method": "Birja hisobi",
+       "minimum": "Minimum yo‘q",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Ro‘yxatdan o‘tish",
+        "href": "https://go.backcom.io/bitget?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bitget",
+        "primary": true
+       },
+       {
+        "text": "Qo‘llanma",
+        "href": "/uz/exchange/bitget",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Bitget hisobingizni BackComTrader taklif havolasi orqali ro‘yxatdan o‘tkazing (referal kod: <strong>BACKCOM50</strong>).",
+          "Zarur bo‘lsa, Bitget’da KYC (hisobni tasdiqlash)dan o‘ting.",
+          "Har bir savdo kuzatilishi uchun hisobingiz UID’ini BackComTrader ilovasiga ulang.",
+          "Depozit qiling va odatdagidek savdo qiling — Bitget rebeytlaringiz avtomatik hisoblanadi."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Avval ro‘yxatdan o‘tgan hisoblar odatda boshqa taklif qiluvchiga bog‘langan bo‘ladi — ko‘p hollarda yangi email bilan BackComTrader havolasi (kod: <strong>BACKCOM50</strong>) orqali yangi Bitget hisobi kerak bo‘ladi.",
+          "KYC’dan milliy ID karta / haydovchilik guvohnomasi / pasport bilan o‘ting.",
+          "Hisob to‘g‘ri bog‘langanini tasdiqlashimiz uchun Bitget UID’ingizni BackComTrader qo‘llab-quvvatlash xizmatiga yuboring.",
+          "Odatdagidek savdo qiling — ulanish tasdiqlanishi bilan rebeytlar hisoblana boshlaydi."
+         ]
+        }
+       ],
+       "note": "<strong>Eslatma:</strong> Brauzer orqali ro‘yxatdan o‘tsangiz, taklif havolasi yo‘qolmasligi uchun <strong>Inkognito oynasi</strong>ni oching. Ro‘yxatdan o‘tishda “<strong>BACKCOM50</strong>” referal kodini kiritgan ma’qul.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "MEXC",
+      "href": "/uz/exchange/mexc",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/mexc-square-300x300.png",
+       "webp": null,
+       "alt": "MEXC"
+      },
+      "rating": "4.4",
+      "joined": "580 + qo‘shilgan",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "mexc-backcomio",
+       "url": "https://www.mexc.com/acquisition/custom-sign-up?shareCode=mexc-backcomio",
+       "label": "Referal kod:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Avto rebeyt:",
+        "val": "har kuni 20%",
+        "hi": false
+       },
+       {
+        "label": "Haftalik rebeyt:",
+        "val": "dushanba kuni 30%",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Rebeyt:",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "Har kuni",
+       "method": "Birja hisobi",
+       "minimum": "Minimum yo‘q",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Ro‘yxatdan o‘tish",
+        "href": "https://go.backcom.io/mexc?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-mexc",
+        "primary": true
+       },
+       {
+        "text": "Qo‘llanma",
+        "href": "/uz/exchange/mexc",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "MEXC hisobingizni BackComTrader taklif havolasi orqali ro‘yxatdan o‘tkazing (referal kod: <strong>mexc-backcomio</strong>).",
+          "Zarur bo‘lsa, MEXC’da KYC (hisobni tasdiqlash)dan o‘ting.",
+          "Har bir savdo kuzatilishi uchun hisobingiz UID’ini BackComTrader ilovasiga ulang.",
+          "Depozit qiling va odatdagidek savdo qiling — MEXC rebeytlaringiz avtomatik hisoblanadi."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ul",
+         "items": [
+          "<strong>Oxirgi 30 kun ichida ro‘yxatdan o‘tgan hisob</strong>, taklif qiluvchisiz: Help Center → <a href=\"https://www.mexc.com/support/bind-inviter\" target=\"_blank\" rel=\"nofollow noopener\">Self-Service Referrer Linking</a> bo‘limiga o‘ting, <strong>mexc-backcomio</strong> kodini kiriting, <strong>Confirm Linking</strong> tugmasini bosing, so‘ng My Invites → My Referrer bo‘limini tekshiring. Muvaffaqiyatsiz bo‘lsa, 30-kundan oldin MEXC qo‘llab-quvvatlash xizmatiga murojaat qiling.",
+          "<strong>Eski hisob yoki allaqachon taklif qiluvchisi bor hisob:</strong> <a href=\"https://go.backcom.io/mexc?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-mexc\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"mexc\" data-track-link=\"have\">BackComTrader havolasi</a> orqali boshqa email yoki telefon raqami bilan ikkinchi MEXC hisobini ro‘yxatdan o‘tkazing va o‘z ID’ingiz bilan KYC’dan o‘ting (MEXC bir kishiga 2 tagacha tasdiqlangan hisobga ruxsat beradi). Mablag‘laringizni o‘tkazing va yangi hisobda savdo qiling.",
+          "Har bir savdo kuzatilishi uchun hisobingiz UID’ini BackComTrader ilovasiga ulang."
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>Eslatma:</strong> O‘zingizning ikki MEXC hisobingiz o‘rtasida savdo qilmang."
+        }
+       ],
+       "note": "<strong>Eslatma:</strong> Brauzer orqali ro‘yxatdan o‘tsangiz, taklif havolasi yo‘qolmasligi uchun <strong>Inkognito oynasi</strong>ni oching. Ro‘yxatdan o‘tishda “<strong>mexc-backcomio</strong>” referal kodini kiritgan ma’qul.",
+       "haveCodes": [
+        "mexc-backcomio"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Gate.io",
+      "href": "/uz/exchange/gate-io",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/12/gateio-300x300.png",
+       "webp": null,
+       "alt": "Gate.io"
+      },
+      "rating": "4.6",
+      "joined": "430 + qo‘shilgan",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "BACKCOMTRADER",
+       "url": "https://www.gate.com/share/BCGLOBAL",
+       "label": "Referal kod:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Avto rebeyt:",
+        "val": "har kuni 20%",
+        "hi": false
+       },
+       {
+        "label": "Haftalik rebeyt:",
+        "val": "dushanba kuni 40%",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Rebeyt:",
+       "val": "60%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "Har kuni",
+       "method": "Birja hisobi",
+       "minimum": "Minimum yo‘q",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Ro‘yxatdan o‘tish",
+        "href": "https://go.backcom.io/gate?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-gate-io",
+        "primary": true
+       },
+       {
+        "text": "Qo‘llanma",
+        "href": "/uz/exchange/gate-io",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Gate.io hisobingizni BackComTrader taklif havolasi orqali ro‘yxatdan o‘tkazing (referal kod: <strong>BACKCOMTRADER</strong>).",
+          "Zarur bo‘lsa, Gate.io’da KYC (hisobni tasdiqlash)dan o‘ting.",
+          "Har bir savdo kuzatilishi uchun hisobingiz UID’ini BackComTrader ilovasiga ulang.",
+          "Depozit qiling va odatdagidek savdo qiling — Gate.io rebeytlaringiz avtomatik hisoblanadi."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Gate ro‘yxatdan o‘tgandan keyin taklif qiluvchi qo‘shish yoki o‘zgartirishga ruxsat bermaydi. Boshqa email yoki telefon raqami bilan <a href=\"https://go.backcom.io/gate?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-gate-io\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"gate-io\" data-track-link=\"have\">BackComTrader havolasi</a> orqali (referal kod: <strong>BACKCOMTRADER</strong>) yangi Gate hisobini ro‘yxatdan o‘tkazing.",
+          "Yangi hisobda KYC’dan o‘ting. Agar ID’ingiz eski hisobda allaqachon ishlatilgani sababli Gate uni rad etsa: barcha mablag‘ni yechib oling, eski hisobni o‘chiring (Account Center → Security → Manage Account → Delete Account), so‘ng KYC’dan qayta o‘ting.",
+          "Har bir savdo kuzatilishi uchun hisobingiz UID’ini BackComTrader ilovasiga ulang."
+         ]
+        }
+       ],
+       "note": "<strong>Eslatma:</strong> Brauzer orqali ro‘yxatdan o‘tsangiz, taklif havolasi yo‘qolmasligi uchun <strong>Inkognito oynasi</strong>ni oching. Ro‘yxatdan o‘tishda “<strong>BACKCOMTRADER</strong>” referal kodini kiritgan ma’qul.",
+       "haveCodes": [
+        "BACKCOMTRADER"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Kucoin",
+      "href": "/uz/exchange/kucoin",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/kucoin-square-300x300.png",
+       "webp": null,
+       "alt": "Kucoin"
+      },
+      "rating": "4.6",
+      "joined": "370 + qo‘shilgan",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "VIPBACKCOM",
+       "url": "https://www.kucoin.com/r/af/VIPBACKCOM",
+       "label": "Referal kod:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Avto rebeyt:",
+        "val": "har kuni 60%",
+        "hi": false
+       },
+       {
+        "label": "Haftalik rebeyt:",
+        "val": "—",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Rebeyt:",
+       "val": "60%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "Har kuni",
+       "method": "Birja hisobi",
+       "minimum": "Minimum yo‘q",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Ro‘yxatdan o‘tish",
+        "href": "https://go.backcom.io/kucoin?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-kucoin",
+        "primary": true
+       },
+       {
+        "text": "Qo‘llanma",
+        "href": "/uz/exchange/kucoin",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Kucoin hisobingizni BackComTrader taklif havolasi orqali ro‘yxatdan o‘tkazing (referal kod: <strong>VIPBACKCOM</strong>).",
+          "Zarur bo‘lsa, Kucoin’da KYC (hisobni tasdiqlash)dan o‘ting.",
+          "Har bir savdo kuzatilishi uchun hisobingiz UID’ini BackComTrader ilovasiga ulang.",
+          "Depozit qiling va odatdagidek savdo qiling — Kucoin rebeytlaringiz avtomatik hisoblanadi."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "<strong>Yangi email manzil</strong> bilan <a href=\"https://go.backcom.io/kucoin?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-kucoin\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"kucoin\" data-track-link=\"have\">BackComTrader havolasi</a> orqali yangi KuCoin hisobini ro‘yxatdan o‘tkazing (referal kod: <strong>VIPBACKCOM</strong>).",
+          "Yangi hisobda KYC (shaxsni tasdiqlash)dan o‘ting.",
+          "Har bir savdo kuzatilishi uchun hisobingiz UID’ini BackComTrader ilovasiga ulang.",
+          "Odatdagidek savdo qiling — ulanish tasdiqlanishi bilan rebeytlar hisoblana boshlaydi."
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>Eslatma:</strong> KuCoin bitta shaxsni tasdiqlovchi hujjatga bitta tasdiqlangan hisobga ruxsat beradi. Yangi hisobdagi KYC rad etilsa, KuCoin qo‘llab-quvvatlash xizmatiga murojaat qiling."
+        }
+       ],
+       "note": "<strong>Eslatma:</strong> Brauzer orqali ro‘yxatdan o‘tsangiz, taklif havolasi yo‘qolmasligi uchun <strong>Inkognito oynasi</strong>ni oching. Ro‘yxatdan o‘tishda “<strong>VIPBACKCOM</strong>” referal kodini kiritgan ma’qul.",
+       "haveCodes": [
+        "VIPBACKCOM"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Bitunix",
+      "href": "/uz/exchange/bitunix",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/09/bitunix-icon.png",
+       "webp": null,
+       "alt": "Bitunix"
+      },
+      "rating": "",
+      "joined": "",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "vipbackcom",
+       "url": "https://www.bitunix.com/register?vipCode=vipbackcom",
+       "label": "Referal kod:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Avto rebeyt:",
+        "val": "60% bir zumda",
+        "hi": false
+       },
+       {
+        "label": "Haftalik rebeyt:",
+        "val": "—",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Rebeyt:",
+       "val": "60%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": null,
+       "method": "Birja hisobi",
+       "minimum": "Minimum yo‘q",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Ro‘yxatdan o‘tish",
+        "href": "https://go.backcom.io/bitunix?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bitunix",
+        "primary": true
+       },
+       {
+        "text": "Qo‘llanma",
+        "href": "/uz/exchange/bitunix",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Bitunix hisobingizni BackComTrader taklif havolasi orqali ro‘yxatdan o‘tkazing (referal kod: <strong>vipbackcom</strong>).",
+          "Zarur bo‘lsa, Bitunix’da KYC (hisobni tasdiqlash)dan o‘ting.",
+          "Har bir savdo kuzatilishi uchun hisobingiz UID’ini BackComTrader ilovasiga ulang.",
+          "Depozit qiling va odatdagidek savdo qiling — Bitunix rebeytlaringiz avtomatik hisoblanadi."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "<strong>Yangi email manzil</strong> bilan <a href=\"https://go.backcom.io/bitunix?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-bitunix\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"bitunix\" data-track-link=\"have\">BackComTrader havolasi</a> orqali yangi Bitunix hisobini ro‘yxatdan o‘tkazing (referal kod: <strong>vipbackcom</strong>).",
+          "Yangi hisobda KYC (shaxsni tasdiqlash)dan o‘ting.",
+          "Har bir savdo kuzatilishi uchun hisobingiz UID’ini BackComTrader ilovasiga ulang.",
+          "Odatdagidek savdo qiling — ulanish tasdiqlanishi bilan rebeytlar hisoblana boshlaydi."
+         ]
+        }
+       ],
+       "note": "<strong>Eslatma:</strong> Brauzer orqali ro‘yxatdan o‘tsangiz, taklif havolasi yo‘qolmasligi uchun <strong>Inkognito oynasi</strong>ni oching. Ro‘yxatdan o‘tishda “<strong>vipbackcom</strong>” referal kodini kiritgan ma’qul.",
+       "haveCodes": [
+        "vipbackcom"
+       ],
+       "openNew": null
+      },
+      "links": []
+     }
+    ],
+    "notice": null,
+    "all": null
+   },
+   {
+    "market": "forex",
+    "cards": [
+     {
+      "name": "Exness",
+      "href": "/uz/broker/exness",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/01/exness-300x300.jpeg",
+       "webp": null,
+       "alt": "Exness"
+      },
+      "rating": "4.8",
+      "joined": "1,250 + qo‘shilgan",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "bc1000",
+       "url": "https://one.toexness.com/a/bc1000",
+       "label": "Referal kod:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "To‘lov:",
+        "val": "Har kuni",
+        "hi": false
+       },
+       {
+        "label": "Mexanizm:",
+        "val": "$34/lot gacha",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "Multi-Asset",
+       "payout": "Har kuni",
+       "method": "Treyding hisobi",
+       "minimum": "Minimum yo‘q",
+       "currency": "USD/USC",
+       "time": "Har kuni UTC bo‘yicha erta tongda"
+      },
+      "cta": [
+       {
+        "text": "+ Ro‘yxatdan o‘tish",
+        "href": "https://one.toexness.com/a/bc1000",
+        "primary": true
+       },
+       {
+        "text": "Qo‘llanma",
+        "href": "/uz/broker/exness",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "bMIuK2nJ0fk",
+        "title": "100% kunlik rebeyt uchun yangi Exness hisobini qanday ro‘yxatdan o‘tkazish"
+       },
+       "have": {
+        "id": "g_Tc_Kw1SdM",
+        "title": "Rebeyt uchun Exness IB’ingizni BackComTrader’ga qanday o‘tkazish"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Exness hisobingizni BackComTrader taklif havolasi orqali ro‘yxatdan o‘tkazing (referal kod: <strong>bc1000</strong>).",
+          "KYC (hisobni tasdiqlash)dan uchta hujjatdan biri bilan o‘ting: milliy ID karta, haydovchilik guvohnomasi yoki pasport.",
+          "Depozit qiling va odatdagidek savdo qiling — Exness rebeytlaringiz avtomatik hisoblanadi, to‘g‘ridan-to‘g‘ri treyding hisobingizga."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "p",
+         "html": "1-variant — tavsiya etiladi: boshqa email bilan yangi hisob oching"
+        },
+        {
+         "kind": "ol",
+         "items": [
+          "Yangi email manzil bilan BackComTrader taklif havolasi (kod: <strong>bc1000</strong>) orqali yangi Exness hisobini ro‘yxatdan o‘tkazing.",
+          "KYC’dan milliy ID karta / haydovchilik guvohnomasi / pasport bilan o‘ting. Exness bir nechta Exness hisobi (har biriga bittadan email) uchun bir xil telefon raqami va tasdiqlovchi hujjatlardan foydalanishga ruxsat beradi — shuning uchun rebeyt olishni boshlash uchun yangi email kifoya.",
+          "Depozit qiling va odatdagidek savdo qiling."
+         ]
+        },
+        {
+         "kind": "p",
+         "html": "2-variant — yangi hisob xohlamasangiz, hamkorni almashtiring (IB’ni o‘zgartiring)"
+        },
+        {
+         "kind": "ol",
+         "items": [
+          "Exness hisobingizga kiring, <strong>Profile</strong> bo‘limiga o‘ting, so‘ng <strong>Live Chat</strong>ni tanlang.",
+          "Hamkor kodini o‘zgartirishni so‘rash uchun <strong>“Change partner”</strong> buyrug‘ini yuboring.",
+          "BOT yuborgan havolani bosib, hamkorni almashtirish panelini oching; Exness’ga kiring, so‘ng qaytib, havolani yana bir marta bosing.",
+          "<strong>“Trading signals”</strong> sababini tanlang va hamkor havolasini joylashtiring: https://one.toexness.com/a/bc1000.",
+          "<strong>Send</strong> tugmasini bosing va Exness ko‘rib chiqishini kuting — natija emaili odatda 3 ish kuni ichida keladi. Exness hamkor almashtirishni tasdiqlashi yoki rad etishi mumkin.",
+          "Exness tasdiqlagach, yangi MT4/MT5 hisobini oching va Backcom olish uchun shu hisobda savdo qiling."
+         ]
+        }
+       ],
+       "note": "<strong>Eslatma:</strong> Brauzer orqali ro‘yxatdan o‘tsangiz, taklif havolasi yo‘qolmasligi uchun <strong>Inkognito oynasi</strong>ni oching. Ro‘yxatdan o‘tishda <strong>“bc1000” referal kodini kiritgan</strong> ma’qul.",
+       "haveCodes": [
+        "bc1000"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "XM",
+      "href": "/uz/broker/xm",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/12/xm-300x300.png",
+       "webp": null,
+       "alt": "XM"
+      },
+      "rating": "4.6",
+      "joined": "900 + qo‘shilgan",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "BACKCOMTRADER",
+       "url": "/uz/go/xm",
+       "label": "Referal kod:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "To‘lov:",
+        "val": "Har kuni",
+        "hi": false
+       },
+       {
+        "label": "Mexanizm:",
+        "val": "$81/lot gacha",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "90%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "Market Maker",
+       "payout": "Har kuni",
+       "method": "My Wallet",
+       "minimum": "Minimum yo‘q",
+       "currency": "USD",
+       "time": "Har kuni 01:00–02:00 UTC"
+      },
+      "cta": [
+       {
+        "text": "+ Ro‘yxatdan o‘tish",
+        "href": "/uz/go/xm",
+        "primary": true
+       },
+       {
+        "text": "Qo‘llanma",
+        "href": "/uz/broker/xm",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "Tfdsutld3tI",
+        "title": "Rebeyt olish uchun yangi XM hisobini qanday ro‘yxatdan o‘tkazish"
+       },
+       "have": {
+        "id": "mkY9HPpGlGY",
+        "title": "Rebeyt olish uchun XM’da yangi MT4/MT5 hisobini qanday yaratish"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "XM hisobini BackComTrader taklif havolasi orqali ro‘yxatdan o‘tkazing (referal kod: <strong>BACKCOMTRADER</strong>).",
+          "<strong>KYC (hisobni tasdiqlash)dan o‘ting</strong>: uchta hujjatdan biri bilan — milliy ID karta, haydovchilik guvohnomasi yoki pasport.",
+          "Hisobingizga pul tushiring va odatdagidek savdo qiling."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "<strong>Account Overview</strong> bo‘limida yangi XM treyding hisobini oching.",
+          "Treyding platformasi va hisob turini tanlang.",
+          "Hisobni sozlang va XM ruxsat beradigan maksimal rebeytni (IB komissiyasining <strong>90%</strong>) olish uchun <strong>BACKCOMTRADER</strong> referal kodini kiriting.",
+          "Yangi treyding hisobi ID uchun parol yarating.",
+          "Backcom XM dasturini yakunlang va tasdiqlang."
+         ]
+        }
+       ],
+       "note": "<strong>Eslatma:</strong> Brauzer orqali ro‘yxatdan o‘tsangiz, taklif havolasi yo‘qolmasligi uchun <strong>Inkognito oynasi</strong>ni oching. Ro‘yxatdan o‘tishda <strong>“BACKCOMTRADER” referal kodini kiritgan</strong> ma’qul.",
+       "haveCodes": [
+        "BACKCOMTRADER"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Vantage",
+      "href": "/uz/broker/vantage",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/03/idQAXq_VIl_logos.webp",
+       "webp": null,
+       "alt": "Vantage"
+      },
+      "rating": "4.5",
+      "joined": "390 + qo‘shilgan",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "backcomtrader",
+       "url": "https://www.vantagemarkets.com/vi/open-live-account/?affid=MzIzNjAxODY=&invitecode=backcomtrader",
+       "label": "Referal kod:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "To‘lov:",
+        "val": "Har kuni",
+        "hi": false
+       },
+       {
+        "label": "Mexanizm:",
+        "val": "$18/lot gacha",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "ECN",
+       "payout": "Har kuni",
+       "method": "Treyding hisobi",
+       "minimum": "Minimum yo‘q",
+       "currency": "USD",
+       "time": "Har kuni 02:00–04:00 UTC"
+      },
+      "cta": [
+       {
+        "text": "+ Ro‘yxatdan o‘tish",
+        "href": "/uz/go/vantage",
+        "primary": true
+       },
+       {
+        "text": "Qo‘llanma",
+        "href": "/uz/broker/vantage",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "eTprwd0wEQs",
+        "title": "100% gacha kunlik rebeyt uchun Vantage hisobini qanday ro‘yxatdan o‘tkazish"
+       },
+       "have": {
+        "id": "10tATrtWMes",
+        "title": "100% kunlik rebeyt uchun Vantage IB’ingizni BackComTrader’ga qanday o‘tkazish"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Vantage hisobini BackComTrader taklif havolasi orqali ro‘yxatdan o‘tkazing (referal kod <strong>backcomtrader</strong>).",
+          "<strong>KYC (hisobni tasdiqlash)dan o‘ting</strong>: uchta hujjatdan biri bilan — milliy ID karta, haydovchilik guvohnomasi yoki pasport.",
+          "Hisobingizga pul tushiring va odatdagidek savdo qiling."
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>Muhim eslatma:</strong> Vantage’dagi <strong>Cent</strong> hisob rebeytni QO‘LLAB-QUVVATLAMAYDI. Cent hisobdan foydalansangiz, Backcom olish uchun qo‘shimcha <strong>Standard</strong> yoki <strong>RAW ECN</strong> hisobini oching, so‘ng rebeyt to‘g‘ri hisobga tushishi uchun qabul qiluvchi hisob ID’ingizni qo‘llab-quvvatlash jamoamizga yuboring."
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Vantage hisobingizga <strong>ro‘yxatdan o‘tkazilgan aniq email manzil</strong>dan foydalanib, hamkorni almashtirish emailini yuboring (har bir maydonni nusxalash uchun tugmani bosing):<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Kimga</span><span class=\"bc-cf-val\">vietnam.support@vantagemarkets.com</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"vietnam.support@vantagemarkets.com\" data-done=\"Nusxalandi\" aria-label=\"Nusxalash: Kimga\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Mavzu</span><span class=\"bc-cf-val\">Change Account Owner</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Change Account Owner\" data-done=\"Nusxalandi\" aria-label=\"Nusxalash: Mavzu\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Matn</span><span class=\"bc-cf-val\">Hi team, Please move my account under IB 32360186</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Hi team, Please move my account under IB 32360186\" data-done=\"Nusxalandi\" aria-label=\"Nusxalash: Matn\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "Email yuborgandan so‘ng, <strong>email manzilingizni BackComTrader qo‘llab-quvvatlash jamoasiga yuboring</strong>, shunda biz broker bilan hamkorlikda uni imkon qadar tezroq tasdiqlatamiz."
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>Muhim eslatma:</strong> Vantage’dagi <strong>Cent</strong> hisob rebeytni QO‘LLAB-QUVVATLAMAYDI. Cent hisobdan foydalansangiz, Backcom olish uchun qo‘shimcha <strong>Standard</strong> yoki <strong>RAW ECN</strong> hisobini oching, so‘ng rebeyt to‘g‘ri hisobga tushishi uchun qabul qiluvchi hisob ID’ingizni qo‘llab-quvvatlash jamoamizga yuboring."
+        }
+       ],
+       "note": "<strong>Eslatma:</strong> Brauzer orqali ro‘yxatdan o‘tsangiz, taklif havolasi yo‘qolmasligi uchun <strong>Inkognito oynasi</strong>ni oching. Ro‘yxatdan o‘tishda <strong>“backcomtrader” referal kodini kiritgan</strong> ma’qul.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "standard",
+        "label": "Standard",
+        "spread": "Oddiy",
+        "url": "/uz/go/vantage",
+        "code": "backcomtrader",
+        "perLot": "$10/lot",
+        "best": false,
+        "ib": "32360186"
+       },
+       {
+        "key": "high_rebate",
+        "label": "Yuqori rebeyt",
+        "spread": "32-36",
+        "url": "/uz/go/vantage",
+        "code": "backcomtrader",
+        "perLot": "$18/lot",
+        "best": true,
+        "ib": "32360186"
+       }
+      ]
+     },
+     {
+      "name": "HFM",
+      "href": "/uz/broker/hfm",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/05/hfm-300x300.jpg",
+       "webp": null,
+       "alt": "HFM"
+      },
+      "rating": "4.5",
+      "joined": "580 + qo‘shilgan",
+      "hot": false,
+      "priority": true,
+      "code": {
+       "code": "p9o7f2ai25",
+       "url": "https://register.hfreg-vn.com/sv/vn/new-live-account/?refid=30513100&acid=p9o7f2ai25",
+       "label": "Referal kod:"
+      },
+      "code2": {
+       "code": "30513100",
+       "label": "Hamkor kodi (IB ID)"
+      },
+      "rows": [
+       {
+        "label": "To‘lov:",
+        "val": "Har kuni",
+        "hi": false
+       },
+       {
+        "label": "Mexanizm:",
+        "val": "$18/lot gacha",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "Gibrid",
+       "payout": "Har kuni",
+       "method": "Treyding hisobi",
+       "minimum": "Minimum yo‘q",
+       "currency": "USD",
+       "time": "Ertalab"
+      },
+      "cta": [
+       {
+        "text": "+ Ro‘yxatdan o‘tish",
+        "href": "https://go.backcom.io/hfmmarkup?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-hfm",
+        "primary": true
+       },
+       {
+        "text": "Qo‘llanma",
+        "href": "/uz/broker/hfm",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "TQRbnt-2XEQ",
+        "title": "Rebeyt olish uchun yangi HFM hisobini qanday ro‘yxatdan o‘tkazish"
+       },
+       "have": {
+        "id": "m-flMkIyMsM",
+        "title": "Rebeyt olish uchun HFM IB’ingizni BackComTrader’ga qanday almashtirish"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "HFM hisobini BackComTrader taklif havolasi orqali ro‘yxatdan o‘tkazing. HFM turli spredli <strong>2 xil havola</strong> taklif qiladi: <strong>No Markup</strong> (standart spred — Backcom <strong>$12/lot</strong>) va <strong>Markup 1</strong> (SP43 spredi — Backcom <strong>$18/lot</strong>) — savdo strategiyangizga mosini tanlang.",
+          "<strong>KYC (hisobni tasdiqlash)dan o‘ting</strong>: uchta hujjatdan biri bilan — milliy ID karta, haydovchilik guvohnomasi yoki pasport.",
+          "Hisobingizga pul tushiring va odatdagidek savdo qiling."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "HFM ilovasini oching va <strong>Set Partner &amp; Campaign ID</strong> bo‘limiga o‘ting.",
+          "Partner ID <strong>30513100</strong> ni kiriting. Markup 1 havola stavkasi uchun Campaign ID <strong>p9o7f2ai25</strong> ni ham kiriting; No Markup havolasi uchun bo‘sh qoldiring. Tasdiqlang.",
+          "Shu hamyonda <strong>yangi treyding hisobi</strong> oching — faqat hamkor almashtirilgandan keyin ochilgan hisoblar HFM rebeytlarini oladi. Tekshiruv kerakmi? BackComTrader qo‘llab-quvvatlash xizmatiga WhatsApp yoki Telegram (@backcomtrader_vn) orqali yozing."
+         ]
+        }
+       ],
+       "note": "<strong>Eslatma:</strong> Brauzer orqali ro‘yxatdan o‘tsangiz, taklif havolasi yo‘qolmasligi uchun <strong>Inkognito oynasi</strong>ni oching. Ro‘yxatdan o‘tishda “HFM rebeyt havolangizni tanlang” bo‘limida tanlagan <strong>havola turingizning referal kodini kiritgan</strong> ma’qul.",
+       "haveCodes": [
+        "30513100",
+        "p9o7f2ai25"
+       ],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "no_markup",
+        "label": "No Markup",
+        "spread": "Oddiy",
+        "url": "https://go.backcom.io/hfm?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-hfm",
+        "code": "30513100",
+        "perLot": "$12/lot",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_1",
+        "label": "Markup 1",
+        "spread": "SP43",
+        "url": "https://go.backcom.io/hfmmarkup?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-hfm",
+        "code": "p9o7f2ai25",
+        "perLot": "$18/lot",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "ECMarkets",
+      "href": "/uz/broker/ecmarkets",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/04/ec-markets-300x300.jpeg",
+       "webp": null,
+       "alt": "ECMarkets"
+      },
+      "rating": "4.4",
+      "joined": "190 + qo‘shilgan",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "U4J3H",
+       "url": "https://go.backcom.io/ecmarkets",
+       "label": "Referal kod:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "To‘lov:",
+        "val": "Bir zumda",
+        "hi": false
+       },
+       {
+        "label": "Mexanizm:",
+        "val": "$38/lot gacha",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5"
+       ],
+       "type": "ECN",
+       "payout": "Bir zumda",
+       "method": "EC Markets mijoz portalidagi IB hamyoni",
+       "minimum": "Minimum yo‘q",
+       "currency": null,
+       "time": "Buyurtma yopilgandan so‘ng bir necha daqiqa ichida"
+      },
+      "cta": [
+       {
+        "text": "+ Ro‘yxatdan o‘tish",
+        "href": "https://go.backcom.io/ecmarkets?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-ecmarkets",
+        "primary": true
+       },
+       {
+        "text": "Qo‘llanma",
+        "href": "/uz/broker/ecmarkets",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "djvEbJCScak",
+        "title": "Rebeyt olish uchun yangi EC Markets hisobini qanday ro‘yxatdan o‘tkazish"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "ECMarkets hisobini BackComTrader taklif havolasi orqali ro‘yxatdan o‘tkazing. ECMarkets turli spredli <strong>3 xil havola</strong> taklif qiladi: <strong>No Markup</strong> (rebeyt <strong>$18/lot</strong>), <strong>Markup 1</strong> (+1 pip — <strong>$28/lot</strong>) va <strong>Markup 2</strong> (+2 pip — <strong>$38/lot</strong>) — strategiyangizga mosini tanlang.",
+          "<strong>KYC’dan o‘ting</strong>: milliy ID, haydovchilik guvohnomasi yoki pasportdan biri bilan.",
+          "Depozit qiling va odatdagidek savdo qiling.",
+          "Avtomatik rebeyt sozlanishi uchun BackComTrader qo‘llab-quvvatlash jamoasiga (Telegram) murojaat qiling."
+         ]
+        }
+       ],
+       "have": [],
+       "note": "<strong>Eslatma:</strong> Brauzer orqali ro‘yxatdan o‘tsangiz, taklif havolasi yo‘qolmasligi uchun <strong>Inkognito oynasi</strong>ni oching. Ro‘yxatdan o‘tishda “Backcom havolasini tanlang — ECMarkets” bo‘limida tanlagan <strong>havola turingizning referal kodini kiritgan</strong> ma’qul.",
+       "haveCodes": [],
+       "openNew": "EC Markets bir kishiga bir nechta hisobda KYC’dan o‘tishga ruxsat beradi, shuning uchun hamkorni almashtirish shart emas. BackComTrader havolasi orqali yangi hisob oching va rebeyt olishni boshlash uchun KYC’dan odatdagidek o‘ting."
+      },
+      "links": [
+       {
+        "key": "no_markup",
+        "label": "No Markup",
+        "spread": "Oddiy",
+        "url": "https://go.backcom.io/ecmarkets-no-markup?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ecmarkets",
+        "code": "U4J3H",
+        "perLot": "$18/lot",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_1",
+        "label": "Markup 1",
+        "spread": "+1 pip",
+        "url": "https://go.backcom.io/ecmarkets-markup-1?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ecmarkets",
+        "code": "8JKS7",
+        "perLot": "$28/lot",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_2",
+        "label": "Markup 2",
+        "spread": "+2 pip",
+        "url": "https://go.backcom.io/ecmarkets?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ecmarkets",
+        "code": "8M5BL",
+        "perLot": "$38/lot",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "IC Markets",
+      "href": "/uz/broker/icmarkets",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/08/ICMarkets-300x300.png",
+       "webp": null,
+       "alt": "IC Markets"
+      },
+      "rating": "4.6",
+      "joined": "150 + qo‘shilgan",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "95095",
+       "url": "https://ic.com/?camp=95095",
+       "label": "Referal kod:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "To‘lov:",
+        "val": "Har oy",
+        "hi": false
+       },
+       {
+        "label": "Mexanizm:",
+        "val": "$4/lot gacha",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "$4 / lot"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "ECN",
+       "payout": "Har oy",
+       "method": "BackComTrader hamyoni",
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Ro‘yxatdan o‘tish",
+        "href": "https://go.backcom.io/icmarkets?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-icmarkets",
+        "primary": true
+       },
+       {
+        "text": "Qo‘llanma",
+        "href": "/uz/broker/icmarkets",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "HGNA5lq36ro",
+        "title": "Rebeyt olish uchun yangi IC Markets hisobini qanday ro‘yxatdan o‘tkazish"
+       },
+       "have": {
+        "id": "SL4VmckipVE",
+        "title": "Rebeyt olish uchun IC Markets IB’ingizni BackComTrader’ga qanday almashtirish"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "IC Markets hisobini BackComTrader taklif havolasi orqali ro‘yxatdan o‘tkazing (hamkor kodi: <strong>95095</strong>).",
+          "<strong>KYC’dan o‘ting</strong>: milliy ID, haydovchilik guvohnomasi yoki pasportdan biri bilan.",
+          "Depozit qiling va odatdagidek savdo qiling — rebeytlar kuzatilishi uchun boshqa hech narsa kerak emas.",
+          "Rebeytlar BackComTrader hamyoningizga <strong>har oy, oy boshida</strong> o‘tkaziladi."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "IC Markets hisobingizga <strong>ro‘yxatdan o‘tkazilgan aniq email manzil</strong>dan foydalanib, IB’ni o‘tkazish so‘rovini yuboring (nusxalash uchun bosing):<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Kimga</span><span class=\"bc-cf-val\">partners.apac@ic.com</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"partners.apac@ic.com\" data-done=\"Nusxalandi\" aria-label=\"Nusxalash: Kimga\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Mavzu</span><span class=\"bc-cf-val\">Request to link IB 95095</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Request to link IB 95095\" data-done=\"Nusxalandi\" aria-label=\"Nusxalash: Mavzu\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Matn</span><span class=\"bc-cf-val\">I would like to link my account profile to IB 95095 and unlink it from my current IB (if any).</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"I would like to link my account profile to IB 95095 and unlink it from my current IB (if any).\" data-done=\"Nusxalandi\" aria-label=\"Nusxalash: Matn\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "Email yuborgandan so‘ng, <strong>xuddi shu email manzilni BackComTrader qo‘llab-quvvatlash jamoasi bilan ulashing</strong> (<a href=\"https://backcom.io/uz/contact-us\">bu yerda biz bilan bog‘laning</a>), shunda biz broker bilan hamkorlikda uni tezda tasdiqlatamiz.",
+          "IC Markets IB <strong>95095</strong> ga ulanishni tasdiqlagach, shu paytdan boshlab yopilgan har bir buyurtma rebeyt keltiradi."
+         ]
+        }
+       ],
+       "note": "<strong>Eslatma:</strong> Brauzer orqali ro‘yxatdan o‘tsangiz, taklif havolasi yo‘qolmasligi uchun <strong>Inkognito oynasi</strong>ni oching. Ro‘yxatdan o‘tishda <strong>“95095” referal kodini kiritgan</strong> ma’qul.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "VTMarkets",
+      "href": "/uz/broker/vtmarkets",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/04/vtmarkets.png",
+       "webp": null,
+       "alt": "VTMarkets"
+      },
+      "rating": "4.5",
+      "joined": "290 + qo‘shilgan",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "0kpZyuRX",
+       "url": "https://vtm.pro/la5-com/vi/0kpZyuRX",
+       "label": "Referal kod:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "To‘lov:",
+        "val": "Har kuni",
+        "hi": false
+       },
+       {
+        "label": "Mexanizm:",
+        "val": "$64/lot gacha",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5"
+       ],
+       "type": "ECN",
+       "payout": "Har kuni",
+       "method": null,
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Ro‘yxatdan o‘tish",
+        "href": "https://go.backcom.io/vtmarkets?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-vtmarkets",
+        "primary": true
+       },
+       {
+        "text": "Qo‘llanma",
+        "href": "/uz/broker/vtmarkets",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "aQRmmTDcdFw",
+        "title": "Rebeyt olish uchun yangi VT Markets hisobini qanday ro‘yxatdan o‘tkazish"
+       },
+       "have": {
+        "id": "J0FVsGg9o0Y",
+        "title": "Rebeyt olish uchun VT Markets IB’ingizni BackComTrader’ga qanday almashtirish"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "VTMarkets hisobini BackComTrader taklif havolasi orqali ro‘yxatdan o‘tkazing — <strong>Choose Backcom Link VTMarkets</strong> ostidan <strong>STP</strong>, <strong>MVP</strong> yoki <strong>EXP</strong> havolasini tanlang; har bir havolaning o‘z referal kodi bor.",
+          "<strong>KYC’dan o‘ting</strong>: milliy ID, haydovchilik guvohnomasi yoki pasportdan biri bilan.",
+          "Depozit qiling va odatdagidek savdo qiling.",
+          "Avtomatik rebeyt sozlanishi uchun BackComTrader qo‘llab-quvvatlash jamoasiga (Telegram) murojaat qiling."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "<strong>Joriy IB’ingizni tekshiring</strong> — avval ro‘yxatdan o‘tgan hisoblar odatda boshqa IB’ga biriktirilgan bo‘ladi; yangi treyding hisobi ochishingiz yoki IB’ingizni BackComTrader’ga o‘tkazishingiz kerak bo‘lishi mumkin.",
+          "VT Markets hisobingizga ro‘yxatdan o‘tkazilgan email orqali <strong>BackComTrader qo‘llab-quvvatlash jamoasiga murojaat qiling</strong> (Telegram), shunda biz o‘tkazishni broker bilan kelishib olamiz.",
+          "BackComTrader’ga ulanish tasdiqlangach, shu paytdan boshlab yopilgan har bir buyurtma avtomatik rebeyt keltiradi."
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>Muhim:</strong><ol><li>O‘tkazish so‘rovi yuborilishidan oldin hisobdagi <strong>barcha ochiq pozitsiyalarni</strong> yoping.</li><li>Bir vaqtning o‘zida faqat <strong>bitta so‘rov</strong> ochiq bo‘lishi mumkin; u bajarilgach yoki rad etilgach, yangisini faqat <strong>72 soat</strong>dan keyin yuborish mumkin.</li><li>Har bir mijoz hisobi <strong>faqat bitta hamkor havolasiga</strong> — o‘zgartirish yoki ulash uchun ishlatilgan IB/CPA raqamiga bog‘lanishi mumkin.</li></ol>"
+        }
+       ],
+       "note": "<strong>Eslatma:</strong> Brauzer orqali ro‘yxatdan o‘tsangiz, taklif havolasi yo‘qolmasligi uchun <strong>Inkognito oynasi</strong>ni oching. Ro‘yxatdan o‘tishda “Backcom havolasini tanlang — VTMarkets” bo‘limida tanlagan <strong>havola turingizning referal kodini kiritgan</strong> ma’qul.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "stp",
+        "label": "STP",
+        "spread": "22+",
+        "url": "https://go.backcom.io/vtmarkets-stp?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-vtmarkets",
+        "code": "5rOZp2V6",
+        "perLot": "$8.8/lot",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "mvp",
+        "label": "MVP",
+        "spread": "27+",
+        "url": "https://go.backcom.io/vtmarkets-mvp?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-vtmarkets",
+        "code": "a3FO5Sqx",
+        "perLot": "$10.8/lot",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "exp",
+        "label": "EXP",
+        "spread": "32+",
+        "url": "https://go.backcom.io/vtmarkets?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-vtmarkets",
+        "code": "0kpZyuRX",
+        "perLot": "$12.8/lot",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "Ultima",
+      "href": "/uz/broker/ultima",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/12/ultima-300x300.jpeg",
+       "webp": null,
+       "alt": "Ultima"
+      },
+      "rating": "4.4",
+      "joined": "100 + qo‘shilgan",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "BX0KiiF3",
+       "url": "https://ultgo.com/la-com/ENGLISH/BX0KiiF3",
+       "label": "Referal kod:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "To‘lov:",
+        "val": "Har kuni",
+        "hi": false
+       },
+       {
+        "label": "Mexanizm:",
+        "val": "$22.4/lot gacha",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5"
+       ],
+       "type": "ECN",
+       "payout": "Har kuni",
+       "method": null,
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Ro‘yxatdan o‘tish",
+        "href": "https://go.backcom.io/ultima?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-ultima",
+        "primary": true
+       },
+       {
+        "text": "Qo‘llanma",
+        "href": "/uz/broker/ultima",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "dPt8TTLh76s",
+        "title": "Rebeyt olish uchun yangi Ultima hisobini qanday ro‘yxatdan o‘tkazish"
+       },
+       "have": {
+        "id": "arLENB8rMUM",
+        "title": "Rebeyt olish uchun Ultima IB’ingizni BackComTrader’ga qanday almashtirish"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Ultima hisobini BackComTrader taklif havolasi orqali ro‘yxatdan o‘tkazing. Ultima turli spredli <strong>3 xil havola</strong> taklif qiladi: <strong>No Markup</strong> (rebeyt <strong>$6.4/lot</strong>), <strong>Markup 1</strong> (+1 pip — <strong>$14.4/lot</strong>) va <strong>Markup 2</strong> (+2 pip — <strong>$22.4/lot</strong>) — strategiyangizga mosini tanlang.",
+          "<strong>KYC’dan o‘ting</strong>: milliy ID, haydovchilik guvohnomasi yoki pasportdan biri bilan.",
+          "Depozit qiling va odatdagidek savdo qiling.",
+          "Avtomatik rebeyt sozlanishi uchun BackComTrader qo‘llab-quvvatlash jamoasiga (Telegram) murojaat qiling."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Ultima hisobingizga <strong>ro‘yxatdan o‘tkazilgan aniq email manzil</strong>dan foydalanib, IB’ni o‘tkazish emailini yuboring (har bir qismini nusxalash uchun bosing):<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Kimga</span><span class=\"bc-cf-val\">vietnam.cs@ultimamarkets.com</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"vietnam.cs@ultimamarkets.com\" data-done=\"Nusxalandi\" aria-label=\"Nusxalash: Kimga\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Mavzu</span><span class=\"bc-cf-val\">Please transfer me under IB 22592494</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Please transfer me under IB 22592494\" data-done=\"Nusxalandi\" aria-label=\"Nusxalash: Mavzu\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Matn</span><span class=\"bc-cf-val\">Please transfer me under IB 22592494</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Please transfer me under IB 22592494\" data-done=\"Nusxalandi\" aria-label=\"Nusxalash: Matn\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "Email yuborgandan so‘ng, <strong>email manzilingizni BackComTrader qo‘llab-quvvatlash jamoasi bilan ulashing</strong> (Telegram), shunda biz broker bilan hamkorlikda IB o‘tkazishni imkon qadar tezroq tasdiqlatamiz."
+         ]
+        }
+       ],
+       "note": "<strong>Eslatma:</strong> Brauzer orqali ro‘yxatdan o‘tsangiz, taklif havolasi yo‘qolmasligi uchun <strong>Inkognito oynasi</strong>ni oching. Ro‘yxatdan o‘tishda “Backcom havolasini tanlang — Ultima” bo‘limida tanlagan <strong>havola turingizning referal kodini kiritgan</strong> ma’qul.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "no_markup",
+        "label": "No Markup",
+        "spread": "Oddiy",
+        "url": "https://go.backcom.io/ultima-no-markup?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ultima",
+        "code": "yQAiI3Gi",
+        "perLot": "$6.4/lot",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_1",
+        "label": "Markup 1",
+        "spread": "+1 pip",
+        "url": "https://go.backcom.io/ultima1pips?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ultima",
+        "code": "P8K42x9R",
+        "perLot": "$14.4/lot",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_2",
+        "label": "Markup 2",
+        "spread": "+2 pip",
+        "url": "https://go.backcom.io/ultima2pips?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ultima",
+        "code": "BX0KiiF3",
+        "perLot": "$22.4/lot",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "Tickmill",
+      "href": "/uz/broker/tickmill",
+      "logo": {
+       "src": "https://backcom.io/media/2026/11/tickmill-logo.webp",
+       "webp": null,
+       "alt": "Tickmill"
+      },
+      "rating": "4.5",
+      "joined": "",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "IB91051307_MT",
+       "url": "https://my.tickmill.com/?utm_campaign=ib_link&utm_content=IB91051307_MT&utm_medium=Open+Account&utm_source=link&lp=https%3A%2F%2Fmy.tickmill.com%2Fvi%2Fsign-up%2F",
+       "label": "Referal kod:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "To‘lov:",
+        "val": "Har dushanba",
+        "hi": false
+       },
+       {
+        "label": "Mexanizm:",
+        "val": "$16/lot gacha",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "—"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "Gibrid",
+       "payout": "Har dushanba",
+       "method": "Tickmill treyding hisobingiz",
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Ro‘yxatdan o‘tish",
+        "href": "https://go.backcom.io/tickmill?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-tickmill",
+        "primary": true
+       },
+       {
+        "text": "Qo‘llanma",
+        "href": "/uz/broker/tickmill",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Tickmill hisobini BackComTrader taklif havolasi orqali ro‘yxatdan o‘tkazing (IB kodi <strong>IB91051307_MT</strong>).",
+          "Tickmill Client Area’da <strong>KYC’dan o‘ting</strong>.",
+          "<strong>Classic</strong> (oltin <strong>$16/lot</strong>) yoki <strong>Raw</strong> (forex va oltin <strong>$2/lot</strong>) treyding hisobini oching, kamida $100 depozit qiling va odatdagidek savdo qiling.",
+          "Tekshirilishi uchun hisob raqamingizni BackComTrader qo‘llab-quvvatlash jamoasiga WhatsApp yoki Telegram orqali yuboring. Rebeytlar har dushanba Tickmill treyding hisobingizga to‘lanadi."
+         ]
+        }
+       ],
+       "have": [],
+       "note": "<strong>Eslatma:</strong> Brauzerda ro‘yxatdan o‘tsangiz, taklif havolasi yo‘qolmasligi uchun <strong>Inkognito oynasi</strong>dan foydalaning. Treyding hisobini ochayotganda IB kodi maydoni <strong>IB91051307_MT</strong> ekanini tekshiring; bo‘sh bo‘lsa, o‘zingiz kiriting.",
+       "haveCodes": [],
+       "openNew": "Tickmill boshqa hamkorga tegishli hisobni kamdan-kam hollarda o‘tkazadi. Agar allaqachon Tickmill’da savdo qilsangiz, Client Area’da qo‘shimcha treyding hisobi oching va rebeyt olishni boshlash uchun IB91051307_MT IB kodini kiriting — yangi KYC kerak emas."
+      },
+      "links": [
+       {
+        "key": "main",
+        "label": "BackComTrader havolasi",
+        "spread": "Classic 1.6 pipsdan · Raw 0.0 pipsdan",
+        "url": "https://go.backcom.io/tickmill?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tickmill",
+        "code": "IB91051307_MT",
+        "perLot": "$16/lot",
+        "best": false,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "TMGM",
+      "href": "/uz/broker/tmgm",
+      "logo": {
+       "src": "https://backcom.io/media/2026/11/tmgm-logo.webp",
+       "webp": null,
+       "alt": "TMGM"
+      },
+      "rating": "4.4",
+      "joined": "",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "IB1750391361F",
+       "url": "https://portal.tmgm.com/register?r_code=IB1750391361F",
+       "label": "Referal kod:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "To‘lov:",
+        "val": "Har kuni",
+        "hi": false
+       },
+       {
+        "label": "Mexanizm:",
+        "val": "$18.4/lot gacha",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "—"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": null,
+       "payout": "Har kuni",
+       "method": "TMGM treyding hisobi",
+       "minimum": "Minimum yo‘q",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Ro‘yxatdan o‘tish",
+        "href": "https://go.backcom.io/tmgm-standard?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-tmgm",
+        "primary": true
+       },
+       {
+        "text": "Qo‘llanma",
+        "href": "/uz/broker/tmgm",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Hisob turingiz uchun BackComTrader taklif havolasini tanlang: <strong>Standard</strong> (kod <strong>IB1750391361F</strong>, kengroq spredlar, yuqoriroq rebeyt), <strong>Classic</strong> (IB1750391361G), <strong>Edge</strong> (IB1750391361K) yoki <strong>Pro</strong> (IB1750391361I).",
+          "TMGM profilingizni portal.tmgm.com’da ro‘yxatdan o‘tkazing va Client Portal’da <strong>KYC’dan o‘ting</strong>.",
+          "Havola mo‘ljallangan turdagi MT4 yoki MT5 hisobini oching, depozit qiling (Classic va Edge’da $100 dan) va odatdagidek savdo qiling.",
+          "Tekshirilishi uchun hisob raqamingizni BackComTrader qo‘llab-quvvatlash jamoasiga WhatsApp yoki Telegram orqali yuboring. TMGM rebeytlarni treyding hisobingizga <strong>har kuni</strong> o‘tkazadi."
+         ]
+        }
+       ],
+       "have": [],
+       "note": "<strong>Eslatma:</strong> Har bir hisob turining <strong>o‘z havolasi va IB kodi</strong> bor (Standard IB1750391361F, Classic IB1750391361G, Edge IB1750391361K, Pro IB1750391361I), shuning uchun ro‘yxatdan o‘tishdan oldin to‘g‘risini tanlang. Brauzerda ro‘yxatdan o‘tsangiz, taklif havolasi yo‘qolmasligi uchun <strong>Inkognito oynasi</strong>dan foydalaning va har qanday hamkor kodi maydonida shu hisob turi kodi ko‘rsatilganini tekshiring.",
+       "haveCodes": [],
+       "openNew": "Mavjud TMGM hisobi BackComTrader orqali rebeyt olmaydi. Agar allaqachon TMGM’da savdo qilsangiz, BackComTrader havolasi orqali boshqa email bilan yangi profil oching va rebeyt olishni boshlash uchun KYC’dan odatdagidek o‘ting."
+      },
+      "links": [
+       {
+        "key": "standard",
+        "label": "Standard",
+        "spread": "Classic’dan kengroq spredlar, yuqoriroq rebeyt",
+        "url": "https://go.backcom.io/tmgm-standard?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361F",
+        "perLot": "$18.4/lot",
+        "best": true,
+        "ib": null
+       },
+       {
+        "key": "classic",
+        "label": "Classic",
+        "spread": "Spred 1.0 pipdan, komissiyasiz",
+        "url": "https://go.backcom.io/tmgm-classic?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361G",
+        "perLot": "$3.2/lot",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "edge",
+        "label": "Edge",
+        "spread": "Spred 0.0 pipdan + komissiya",
+        "url": "https://go.backcom.io/tmgm-edge?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361K",
+        "perLot": "$1.6/lot",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "pro",
+        "label": "Pro",
+        "spread": "O‘z IB kodi orqali, oltin bo‘yicha Classic’dan kengroq spred",
+        "url": "https://go.backcom.io/tmgm-pro?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361I",
+        "perLot": "$8/lot",
+        "best": false,
+        "ib": null
+       }
+      ]
+     }
+    ],
+    "notice": null,
+    "all": null
+   }
+  ]
+ },
+ "ui": {
+  "copy": "Nusxalash",
+  "copied": "Nusxalandi",
+  "more": "Ko‘proq ko‘rish",
+  "allExchanges": "Barcha birjalar",
+  "consult": "Bepul konsultatsiya olish",
+  "calcBroker": "Brokerni tanlang",
+  "calcMonth": "Oyiga",
+  "calcYear": "Yiliga",
+  "calcCta": "Rebeyt olishni boshlash",
+  "perLot": "/lot",
+  "faqCta": "Hali savollaringiz bormi?",
+  "stats": "Real raqamlar",
+  "readMore": "O‘qish",
+  "allPosts": "Barcha maqolalar",
+  "allBonus": "Barcha aksiyalar",
+  "quick": "Tezkor havolalar",
+  "heroSub": "BackComTrader hamkor kodlari orqali Forex bo‘yicha IB komissiyasining 100% gachasini va kripto savdo komissiyalarining 60% gachasini qaytarib oling — avtomatik, shaffof, umrbod."
+ },
+ "exAllHref": null,
+ "cmp": {
+  "title": "Rebeyt bilan va rebeytsiz",
+  "cards": [
+   {
+    "kind": "bad",
+    "eyebrow": "Rebeytsiz",
+    "title": "KOL orqali yoki to‘g‘ridan-to‘g‘ri ro‘yxatdan o‘tish",
+    "items": [
+     "KOL’ning komissiyasiga aylanadi",
+     "Broker hammasini o‘zida qoldiradi",
+     "Qaytarib olishning iloji yo‘q",
+     "Pul harakatini kuzatishning iloji yo‘q"
+    ],
+    "foot": {
+     "label": "Sizga qaytadi",
+     "val": "$0"
+    },
+    "btn": {
+     "text": "Qancha yo‘qotayotganingizni ko‘ring",
+     "href": "#bc-calc"
+    }
+   },
+   {
+    "kind": "good",
+    "eyebrow": "Rebeyt",
+    "title": "BackComTrader orqali ro‘yxatdan o‘tish",
+    "items": [
+     "Rasmiy hamkor, yuqoriroq komissiya",
+     "Komissiyaning katta qismi sizga qaytadi",
+     "Avtomatik, davomiy, umrbod",
+     "Panelda jonli kuzating"
+    ],
+    "foot": {
+     "label": "Sizga qaytadi",
+     "val": "IB komissiyasining 100% gachasi qaytadi"
+    },
+    "btn": {
+     "text": "Hozir rebeyt olish",
+     "href": "#"
+    }
+   }
+  ],
+  "sub": "Savdo hajmi bir xil, ammo rebeyt olsangiz, har bir savdo xarajati pastroq bo‘ladi."
+ },
+ "cmpCtaHref": "#san"
+}

@@ -6,6 +6,7 @@ import { URL_RE, EMAIL_RE } from '../lib/users.mjs';
 import { isLocalAdmin, isReservedEmail, loginEmail } from '../lib/roles.mjs';
 import { fmtTime, describeUa } from '../mail/templates.mjs';
 import { countryOf } from '../lib/sessions.mjs';
+import { isLang, appBase, LANGS } from '../lib/langs.mjs';
 
 const VERIFY_TTL_MS = 48 * 3600 * 1000;
 const RESET_TTL_MS = 60 * 60 * 1000;
@@ -25,10 +26,23 @@ const dummyHash = async () => (DUMMY_HASH ||= await hashPassword(randomId(16)));
 const str = (v) => (typeof v === 'string' ? v : '');
 const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
 
+/** First registry language named by an Accept-Language header (or a bare locale such as Google's "pt-BR"), else ''. */
+function firstKnownLang(header) {
+  for (const part of String(header || '').split(',')) {
+    const c = part.split(';')[0].trim().toLowerCase().split('-')[0];
+    if (isLang(c)) return c;
+  }
+  return '';
+}
+const googleLocale = (l) => firstKnownLang(l) || 'vi';
+
 export function pickLocale(body, req) {
   const l = str(body && body.locale).toLowerCase();
-  if (l === 'vi' || l === 'en') return l;
-  return /^en\b/i.test(String(req.headers['accept-language'] || '')) ? 'en' : 'vi';
+  if (isLang(l)) return l;
+  const h = String(req.headers['accept-language'] || '');
+  // historic behaviour: only an English browser gets English; every other browser gets Vietnamese, unless it names another
+  // site language (ko, fr, ...). A header that lists vi anywhere before en keeps vi.
+  return firstKnownLang(h) || 'vi';
 }
 
 export function passwordErrors(pw) {
@@ -104,7 +118,7 @@ export function registerAuthRoutes(route, app) {
         `Họ tên: ${user.name || '—'}`,
         `Email: ${user.email}`,
         `Cách đăng ký: ${method === 'google' ? 'Google' : 'Email + mật khẩu (chờ xác minh email)'}`,
-        `Ngôn ngữ: ${user.locale === 'en' ? 'English' : 'Tiếng Việt'}`,
+        `Ngôn ngữ: ${LANGS[user.locale]?.name || 'Tiếng Việt'}`,
         referrer ? `Người giới thiệu: ${referrer.email}` : null,
         `Thời gian: ${when}`,
         `IP: ${ctx?.ip || '—'} · Thiết bị: ${describeUa(ctx?.ua)}`,
@@ -127,8 +141,8 @@ export function registerAuthRoutes(route, app) {
   function googleStart(ctx) {
     if (!config.google.configured) return fail(ctx.res, 503, 'google_not_configured');
     const q = ctx.url.searchParams;
-    const locale = q.get('locale') === 'en' ? 'en' : q.get('locale') === 'vi' ? 'vi' : null;
-    const next = safeNext(q.get('next') || q.get('callbackUrl'), origin, locale === 'vi' ? '/vi/app/dashboard' : '/app/dashboard');
+    const locale = isLang(q.get('locale')) ? q.get('locale') : null;
+    const next = safeNext(q.get('next') || q.get('callbackUrl'), origin, locale && locale !== 'en' ? `${appBase(locale)}/dashboard` : '/app/dashboard');
     const state = randomId(24);
     const nonce = randomId(24);
     const { verifier, challenge } = pkcePair();
@@ -146,7 +160,7 @@ export function registerAuthRoutes(route, app) {
     const q = ctx.url.searchParams;
     const raw = ctx.cookies[oauthCookie];
     const st = raw ? unseal(app.keys.oauth, raw) : null;
-    const login = st?.l === 'vi' ? '/vi/app/login' : '/app/login';
+    const login = `${st?.l ? appBase(st.l) : '/app'}/login`;
     const back = (code) => redirect(ctx.res, `${login}?error=${encodeURIComponent(code)}`);
     addCookie(ctx.res, serializeCookie(oauthCookie, '', { maxAge: 0, secure: config.secureCookies, path: '/' }));
     if (q.get('error')) return back(q.get('error') === 'access_denied' ? 'google_access_denied' : 'google_failed');
@@ -179,7 +193,7 @@ export function registerAuthRoutes(route, app) {
       } else {
         user = users.create({
           email, name: claims.name || email.split('@')[0], firstName: claims.given_name || null, lastName: claims.family_name || null,
-          avatar: claims.picture || null, googleSub: claims.sub, locale: st.l || (String(claims.locale || '').startsWith('en') ? 'en' : 'vi'), verified: true,
+          avatar: claims.picture || null, googleSub: claims.sub, locale: st.l || googleLocale(claims.locale), verified: true,
         });
         created = true;
       }
@@ -260,7 +274,7 @@ export function registerAuthRoutes(route, app) {
     if (wantsJson) return ok(ctx.res, { user: users.toPublic(user) }, 'email_verified');
     const signedIn = sessions.resolve(ctx.req, ctx.res, ctx.cookies);
     // the app's own scheme: EN at /app, VI at /vi/app (the verify mail is sent in the user's locale)
-    const base = user.locale === 'en' ? '/app' : '/vi/app';
+    const base = appBase(user.locale);
     redirect(ctx.res, signedIn && signedIn.user_id === user.id ? `${base}/dashboard?verified=1` : `${base}/login?verified=1`);
   });
 
@@ -410,8 +424,10 @@ export function registerAuthRoutes(route, app) {
   route('GET', '/api/auth/gate', (ctx) => {
     const raw = String(ctx.req.headers['x-original-uri'] || ctx.url.searchParams.get('next') || '');
     const next = safeNext(raw, origin, '/vi/tools/chart').replace(/^([^?#]*?)\/index\.html(?=$|[?#])/, '$1').replace(/^([^?#]+?)\/+(?=$|[?#])/, '$1');
-    const en = /^\/(?:en|app)(\/|$|\?|#)/.test(next);
-    redirect(ctx.res, `${en ? '/app/login' : '/vi/app/login'}?callbackUrl=${encodeURIComponent(next)}`);
+    // language of the page: /app and /en/... = English, /<code>/... = that site language (its app once built), else Vietnamese
+    const seg = /^\/([a-z]{2}|app)(?=\/|$|\?|#)/.exec(next)?.[1];
+    const base = seg === 'app' || seg === 'en' ? '/app' : seg && isLang(seg) ? appBase(seg) : '/vi/app';
+    redirect(ctx.res, `${base}/login?callbackUrl=${encodeURIComponent(next)}`);
   });
 
   // Rotate the refresh token and issue a new access token. Clients call it once after a 401, then retry.

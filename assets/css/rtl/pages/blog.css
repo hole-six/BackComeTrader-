@@ -1,0 +1,71 @@
+:where(html[dir=rtl]) .bcp-fill{transform-origin:right}
+:where(html[dir=rtl]) .bcx-band{left:auto;right:50%;transform:translateX(50%)}
+:where(html[dir=rtl]) .bcp-progress-bar{transform-origin:right}
+:where(html[dir=rtl]) .bc-toc-sub{padding-left:0!important;border-left:0;border-right:1px solid var(--color-hairline);margin:.125rem .875rem .375rem 0!important;padding-right:.5rem!important}
+:where(html[dir=rtl]) .bcp-tocbar-btn{text-align:right}
+:where(html[dir=rtl]) .bcp-sheet-list ol{margin:0 2.5rem .25rem 0}
+:where(html[dir=rtl]) .bcp-sh--txt{padding:0 .625rem 0 .875rem}
+:where(html[dir=rtl]) .bct-article blockquote{border-left:0;border-right:3px solid var(--color-accent);border-radius:12px 0 0 12px}
+:where(html[dir=rtl]) .bct-article ul,:where(html[dir=rtl]) .bct-article ol{padding-left:0;padding-right:1.5rem}
+:where(html[dir=rtl]) .bct-article th,:where(html[dir=rtl]) .bct-article td{text-align:right}
+:where(html[dir=rtl]) .bct-article [data-align=right]{text-align:left}
+@media (max-width: 640px){:where(html[dir=rtl]) [data-bc-blog-body] .bct-tw:has(tr > :nth-child(3))::after{right:auto;left:0}}
+:where(html[dir=rtl]) .bcbf-i > summary::after{margin-left:0;margin-right:auto}
+:where(html[dir=rtl]) .bcbf-a ul{padding-left:0;padding-right:20px}
+:where(html[dir=rtl]) .bcp-tcx-card:hover .bcp-tcx-arrow{transform:translateX(-3px)}
+:where(html[dir=rtl]) .peek-rating__tip{left:auto;right:0}
+:where(html[dir=rtl]) .bcp-disc-head a{margin-left:0;margin-right:auto}
+:where(html[dir=rtl]) .bcp-com-soc > span{margin-right:0;margin-left:.25rem}
+:where(html[dir=rtl]) .bcp-com-mascot{right:auto;left:-1.5rem}
+:where(html[dir=rtl]) .bcx-adinfo{margin:-.375rem 0 -.375rem -.375rem}
+:where(html[dir=rtl]) .bcx-adtip{right:auto;left:0}
+:where(html[dir=rtl]) .bcb-search-ic{margin-left:0;margin-right:1rem}
+:where(html[dir=rtl]) .bcb-chips-l{padding:.5rem 0 0 .25rem}
+:where(html[dir=rtl]) .bcz-prev{left:auto;right:.75rem}
+:where(html[dir=rtl]) .bcz-next{right:auto;left:.75rem}
+:where(html[dir=rtl]) .bct-article p.backcom-note-block{border-left:0;border-right:3px solid var(--color-accent);border-radius:12px 0 0 12px}
+:where(html[dir=rtl]) .bcp-ck-x{right:auto;left:18px}
+:where(html[dir=rtl]) .bct-article .bcp-ck p.bcp-ck-msg{padding-right:0;padding-left:34px}
+:where(html[dir=rtl]) .bct-article .bcp-ck p.bcp-ck-k{padding-right:0;padding-left:34px}
+:where(html[dir=rtl]) .bcp-ck-tw :is(th, td){text-align:right}
+:where(html[dir=rtl]) .bcp-lock-card{inset:50% 50% auto auto;transform:translate(50%, -50%)}
+:where(html[dir=rtl]) .bcb-topic-ic:has(.bcb-muse){margin:-.25rem -.25rem -.125rem 0}
+:where(html[dir=rtl]) .bct-article > h2::before,:where(html[dir=rtl]) .bct-article:not(:has(> h2)) > h3::before{left:auto;right:0}
+:where(html[dir=rtl]) .bct-article blockquote,:where(html[dir=rtl]) .bct-article p.backcom-note-block{border-left:0;border-right:3px solid var(--color-accent);border-radius:14px 4px 4px 14px}
+:where(html[dir=rtl]) [data-bc-blog-body] .bct-tw .bct-num{text-align:left}
+@media (max-width: 640px){:where(html[dir=rtl]) [data-bc-blog-body] .bct-tw:has(tr > :nth-child(3))::before{right:auto;left:1px;border-radius:15px 0 0 15px}}
+:where(html[dir=rtl]) .bcbf-a{padding-left:0;padding-right:calc(20px + 1.375rem + 16px)}
+@media (max-width: 520px){:where(html[dir=rtl]) .bcbf-a{padding-left:0;padding-right:20px}}
+:where(html[dir=rtl]) .bcp-hero-bg{left:auto;right:50%;transform:translateX(50%)}
+:where(html[dir=rtl]) .bcb-scene-glow,:where(html[dir=rtl]) .bcp-hero-glow{left:auto;right:50%;transform:translateX(50%)}
+:where(html[dir=rtl]) .bcb-scene-main{right:auto;left:max(-280px, calc(50% - 1000px))}
+:where(html[dir=rtl]) .bcb-scene-a{left:auto;right:max(-30px, calc(50% - 760px));rotate:12deg}
+:where(html[dir=rtl]) .bcb-scene-b{left:auto;right:max(30px, calc(50% - 610px));rotate:-10deg}
+@media (max-width: 1023.98px){:where(html[dir=rtl]) .bcb-scene-main{right:auto;left:-34%}
+:where(html[dir=rtl]) .bcb-scene-a{left:auto;right:-26px}}
+:where(html[dir=rtl]) .bcb-v3 .bcb-searchcard{text-align:right}
+:where(html[dir=rtl]) .bcb-v3 .bcb-search-ic{margin-left:0;margin-right:14px}
+:where(html[dir=rtl]) .bcb-facts li + li::before{margin-right:0;margin-left:12px}
+:where(html[dir=rtl]) .bcb-v3 .bcb-author-topics{text-align:right}
+@media (min-width: 1024px){:where(html[dir=rtl]) .bcb-v3 .bcb-feat-body{padding:36px 30px 36px 34px}}
+:where(html[dir=rtl]) .bcb-v3 .bcb-side-date{margin-left:0;margin-right:auto}
+:where(html[dir=rtl]) .bcb-v3 .bcb-row::after{left:auto;right:0}
+@media (min-width: 640px){:where(html[dir=rtl]) .bcb-v3 .bcb-grid > .bcx-card:nth-child(n+3):hover .bcx-card-go{transform:translateX(-4px)}}
+:where(html[dir=rtl]) .bcb-app-ic{margin:-6px -6px 10px 0}
+:where(html[dir=rtl]) .bcb-v3 .bcb-topic-ic:has(.bcb-muse){margin:-4px -4px 0 0}
+:where(html[dir=rtl]) .bcb-v3 .bcb-topic--lg .bcb-topic-ic{right:auto;left:18px}
+:where(html[dir=rtl]) .bcb-v3 .bcb-topic--lg .bcb-topic-hd{padding-right:0;padding-left:120px}
+@media (max-width: 639.98px){:where(html[dir=rtl]) .bcb-v3 .bcb-topic--lg .bcb-topic-hd{padding-right:0;padding-left:84px}}
+:where(html[dir=rtl]) .bcp-v3 .bcp-crumbs{padding:0 16px 0 4px}
+:where(html[dir=rtl]) .bcp-v3 .bcp-meta{text-align:right}
+@media (min-width: 640px){:where(html[dir=rtl]) .bcp-v3 .bcp-meta{padding:12px 12px 12px 14px}}
+:where(html[dir=rtl]) .bcp-v3 .bcp-toc{padding:0 0 0 4px}
+:where(html[dir=rtl]) .bcp-v3 .bcp-toc-list::before{left:auto;right:13px}
+:where(html[dir=rtl]) .bcp-v3 .bc-toc-h{padding:6px 0 6px 8px}
+:where(html[dir=rtl]) .bcp-v3 .bc-toc-sub{border-left:0;padding-left:0!important;margin:0 37px 6px 0!important;padding-right:10px!important;border-right:1px solid var(--color-accent-edge)}
+:where(html[dir=rtl]) .bcp-v3 .bcp-tocbar-row{padding:6px 6px 6px 16px}
+:where(html[dir=rtl]) .bcp-v3 .bct-article > h2::after{left:auto;right:0}
+:where(html[dir=rtl]) .bcp-v3 .bct-article blockquote{padding:26px 68px 24px 8px}
+:where(html[dir=rtl]) .bcp-v3 .bct-article blockquote::before{left:auto;right:6px}
+@media (max-width: 639.98px){:where(html[dir=rtl]) .bcp-v3 .bct-article blockquote{padding:22px 48px 20px 4px}
+:where(html[dir=rtl]) .bcp-v3 .bct-article blockquote::before{left:auto;right:0}}

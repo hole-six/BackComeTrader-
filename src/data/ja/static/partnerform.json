@@ -1,0 +1,60 @@
+{
+ "copy": {
+  "locale": "ja",
+  "legend": "あなたは",
+  "types": [
+   {
+    "key": "kol",
+    "label": "KOL / クリエイター"
+   },
+   {
+    "key": "community",
+    "label": "コミュニティ運営者"
+   },
+   {
+    "key": "ib",
+    "label": "IB / サブIB"
+   },
+   {
+    "key": "edu",
+    "label": "教育者"
+   },
+   {
+    "key": "other",
+    "label": "その他"
+   }
+  ],
+  "name": "氏名",
+  "namePh": "山田 太郎",
+  "email": "メールアドレス",
+  "emailPh": "you@email.com",
+  "phone": "電話番号",
+  "phonePh": "+1 555 123 4567",
+  "telegram": "Telegram(お持ちの場合)",
+  "telegramPh": "@username",
+  "submit": "申し込みを送信",
+  "sending": "送信中…",
+  "note": [
+   "お客様の情報の取り扱いについては、",
+   {
+    "href": "/ja/privacy-policy",
+    "text": "プライバシーポリシーをご覧ください"
+   },
+   "."
+  ],
+  "okTitle": "お申し込みを受け付けました",
+  "okText": "BackComTraderのパートナーチームより、Telegramまたはメールでご連絡いたします。",
+  "okMore": [
+   "お急ぎの場合は、",
+   {
+    "href": "/ja/go/telegram",
+    "text": "Telegramの@backcomtrader_vnまでメッセージをお送りください"
+   },
+   "."
+  ],
+  "errInvalid": "お名前、メールアドレス、電話番号をご確認ください。",
+  "errTooMany": "短時間に複数回送信されました。数分後にもう一度お試しいただくか、Telegramの@backcomtrader_vnまでメッセージをお送りください。",
+  "errFailed": "送信できませんでした。もう一度お試しいただくか、Telegramの@backcomtrader_vnまでメッセージをお送りください。",
+  "exchangePrefix": "パートナー"
+ }
+}

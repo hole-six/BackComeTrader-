@@ -1,0 +1,6 @@
+:where(html[dir=rtl]) .qnt-gut{border-right:0;padding:12px 12px 12px 8px;text-align:left;border-left:1px solid var(--color-hairline)}
+:where(html[dir=rtl]) .qnt-params th{text-align:right}
+:where(html[dir=rtl]) .qnt-table th{text-align:left}
+:where(html[dir=rtl]) .qnt-table td{text-align:left}
+:where(html[dir=rtl]) .qnt-table th:first-child,:where(html[dir=rtl]) .qnt-table td:first-child{text-align:right}
+@media (max-width: 768px){:where(html[dir=rtl]) .qnt-bar{padding-right:0;padding-left:28px}}

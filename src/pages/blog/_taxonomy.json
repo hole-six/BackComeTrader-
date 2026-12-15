@@ -1,14 +1,6 @@
 {
  "vi": {
   "t": {
-   "home": "Trang chủ",
-   "blogName": "BackComTrader Blog",
-   "h1Lead": "Kiến Thức Trading, Review Sàn &",
-   "h1Accent": "Hoàn Phí",
-   "sub": "Tất cả cho trader tại một nơi: hướng dẫn nhận hoàn phí, đánh giá sàn forex & crypto, phân tích kỹ thuật, kinh nghiệm trade quỹ và tin tức thị trường — cập nhật liên tục bởi đội ngũ BackComTrader.",
-   "searchPh": "Tìm kiếm bài viết…",
-   "searchBtn": "Tìm kiếm",
-   "suggestLabel": "Gợi ý:",
    "suggestions": [
     {
      "href": "/vi/blog?q=1.1.1.1",
@@ -27,41 +19,12 @@
      "label": "MT5"
     }
    ],
-   "chipsAria": "Chuyên mục",
-   "groups": [
-    "Thị Trường",
-    "Chủ Đề",
-    "Theo Sàn"
-   ],
-   "allLabel": "Tất Cả",
-   "updatedTitle": "Mới Cập Nhật",
-   "latestTitle": "Bài Viết Mới Nhất",
-   "pageTpl": "Trang {n} / {t}",
-   "minRead": "phút đọc",
    "app": {
-    "kicker": "BackComTrader App",
-    "title": "Theo Dõi Hoàn Phí Mỗi Ngày",
-    "desc": "Mọi khoản hoàn phí hiện rõ theo từng sàn, từng ngày. Quản lý ví và rút hoàn phí ở cùng một nơi.",
-    "href": "/vi/app/register",
-    "cta": "Mở BackComTrader App"
+    "href": "/vi/app/register"
    },
    "ad": {
-    "label": "Quảng cáo",
-    "info": "Thông tin về quảng cáo",
-    "tipTitle": "Lưu ý trước khi bấm",
-    "tipBody": "Đây là quảng cáo của sàn đối tác. BackComTrader là đối tác giới thiệu (IB): khi bạn giao dịch qua liên kết này, sàn trả hoa hồng IB cho BackComTrader và khoản hoàn phí của bạn được trích từ hoa hồng đó. Giao dịch Forex/CFD dùng đòn bẩy, rủi ro cao và có thể dẫn đến mất vốn.",
-    "href": "https://one.toexness.com/a/bc1000",
-    "alt": "Exness: hoàn 40% spread qua BackComTrader"
-   },
-   "topicsTitle": "Khám Phá Theo Chủ Đề",
-   "countTpl": "{n} bài",
-   "viewCat": "Xem chuyên mục",
-   "postsTpl": "{n} bài viết",
-   "updatedTpl": "Cập nhật {d}",
-   "crumbBlog": "Blog",
-   "catUpdatedTitle": "Tiếp Theo Trong Chuyên Mục",
-   "allPostsTitle": "Tất Cả Bài Viết",
-   "authorCrumb": "Tác Giả"
+    "href": "https://one.toexness.com/a/bc1000"
+   }
   },
   "order": [
    "forex",
@@ -85,227 +48,149 @@
   "cats": {
    "forex": {
     "slug": "forex",
-    "label": "Forex",
     "group": "market",
     "dot": "",
-    "h1": "Forex",
     "color": "#57a6ff",
     "heroColor": "#57a6ff",
-    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 8h14l-3-3M20 16H6l3 3\"/></svg>",
-    "heroHtml": "<p>Toàn bộ bài viết về forex của BackComTrader: kiến thức cơ bản, phân tích thị trường, đánh giá sàn, hướng dẫn thao tác và hoàn phí giao dịch.</p>",
-    "allTitle": "Tất Cả Bài Forex"
+    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 8h14l-3-3M20 16H6l3 3\"/></svg>"
    },
    "crypto": {
     "slug": "crypto",
-    "label": "Crypto",
     "group": "market",
     "dot": "",
-    "h1": "Kiến Thức Crypto",
     "color": "#ffc940",
     "heroColor": "#ffc940",
-    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l8 4.5v9L12 21l-8-4.5v-9z\"/></svg>",
-    "heroHtml": "<p>Kiến thức crypto cho người mới và trader: futures, funding rate, ký quỹ, phí giao dịch, thuế tại Việt Nam và những rủi ro cần hiểu trước khi vào lệnh.</p>",
-    "allTitle": "Tất Cả Bài Kiến Thức Crypto"
+    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l8 4.5v9L12 21l-8-4.5v-9z\"/></svg>"
    },
    "kien-thuc": {
     "slug": "kien-thuc",
-    "label": "Kiến Thức Cơ Bản",
     "group": "topic",
     "dot": "#57a6ff",
     "color": "#57a6ff",
     "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 19.5V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h14\"/></svg>",
-    "cardDesc": "Forex, crypto, pip, lot, spread, đòn bẩy và thuật ngữ cho người mới.",
-    "h1": "Kiến Thức Cơ Bản",
     "heroColor": "#57a6ff",
-    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 19.5V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h14\"/></svg>",
-    "heroHtml": "<p>Kiến thức nền cho người mới: forex, crypto, pip, lot, spread, đòn bẩy, phí giao dịch và các thuật ngữ cần hiểu trước khi mở lệnh đầu tiên.</p>",
-    "allTitle": "Tất Cả Bài Kiến Thức Cơ Bản"
+    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 19.5V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h14\"/></svg>"
    },
    "phan-tich-ky-thuat": {
     "slug": "phan-tich-ky-thuat",
-    "label": "Phân Tích Kỹ Thuật",
     "group": "topic",
     "dot": "#c07dff",
     "color": "#c07dff",
     "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 3v4M8 15v6M16 3v8M16 17v4\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"8\" rx=\"1\"/><rect x=\"14\" y=\"11\" width=\"4\" height=\"6\" rx=\"1\"/></svg>",
-    "cardDesc": "RSI, MACD, Fibonacci, nến, mô hình giá, đọc trên chart giá thật.",
-    "h1": "Phân Tích Kỹ Thuật",
     "heroColor": "#c07dff",
-    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 3v4M8 15v6M16 3v8M16 17v4\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"8\" rx=\"1\"/><rect x=\"14\" y=\"11\" width=\"4\" height=\"6\" rx=\"1\"/></svg>",
-    "heroHtml": "<p>Học đọc biểu đồ bằng chart giá thật: RSI, MACD, Fibonacci, hỗ trợ kháng cự, mô hình nến và SMC, kèm cả những lần tín hiệu đúng lẫn sai.</p>",
-    "allTitle": "Tất Cả Bài Phân Tích Kỹ Thuật"
+    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 3v4M8 15v6M16 3v8M16 17v4\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"8\" rx=\"1\"/><rect x=\"14\" y=\"11\" width=\"4\" height=\"6\" rx=\"1\"/></svg>"
    },
    "phan-tich-co-ban": {
     "slug": "phan-tich-co-ban",
-    "label": "Phân Tích Cơ Bản",
     "group": "topic",
     "dot": "#ff6b60",
     "color": "#ff6b60",
     "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"/></svg>",
-    "cardDesc": "CPI, Nonfarm, FOMC, Fed và báo cáo thị trường.",
-    "h1": "Phân Tích Cơ Bản",
     "heroColor": "#ff6b60",
-    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"/></svg>",
-    "heroHtml": "<p>Đọc dữ liệu vĩ mô và thị trường: CPI, Nonfarm, FOMC, lãi suất Fed, PMI, cùng các báo cáo thị trường crypto và cách chúng tác động tới giá.</p>",
-    "allTitle": "Tất Cả Bài Phân Tích Cơ Bản"
+    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"/></svg>"
    },
    "chien-luoc": {
     "slug": "chien-luoc",
-    "label": "Chiến Lược Giao Dịch",
     "group": "topic",
     "dot": "#ff9f43",
     "color": "#ff9f43",
     "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/></svg>",
-    "cardDesc": "Scalping, swing, hedging, nhồi lệnh và chi phí đi kèm.",
-    "h1": "Chiến Lược Giao Dịch",
     "heroColor": "#ff9f43",
-    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/></svg>",
-    "heroHtml": "<p>Các cách giao dịch phổ biến và chi phí đi kèm: scalping, swing trading, hedging, nhồi lệnh. Mỗi bài nêu rõ khi nào nên dùng và rủi ro ra sao.</p>",
-    "allTitle": "Tất Cả Bài Chiến Lược Giao Dịch"
+    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/></svg>"
    },
    "quan-ly-von": {
     "slug": "quan-ly-von",
-    "label": "Quản Lý Vốn & Tâm Lý",
     "group": "topic",
     "dot": "#86efac",
     "color": "#86efac",
     "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z\"/></svg>",
-    "cardDesc": "Cắt lỗ, cỡ lệnh, drawdown, nhật ký và tâm lý.",
-    "h1": "Quản Lý Vốn Và Tâm Lý",
     "heroColor": "#86efac",
-    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z\"/></svg>",
-    "heroHtml": "<p>Giữ tài khoản sống lâu hơn: cách đặt cắt lỗ, tính cỡ lệnh, kiểm soát drawdown, ghi nhật ký giao dịch và xử lý tâm lý sau chuỗi lệnh thua.</p>",
-    "allTitle": "Tất Cả Bài Quản Lý Vốn Và Tâm Lý"
+    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z\"/></svg>"
    },
    "bot-cong-cu": {
     "slug": "bot-cong-cu",
-    "label": "Bot & Công Cụ",
     "group": "topic",
     "dot": "#94a3b8",
     "color": "#94a3b8",
     "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"6\" y=\"8\" width=\"12\" height=\"11\" rx=\"2\"/><path d=\"M12 8V4M9 13h.01M15 13h.01M9 16h6\"/></svg>",
-    "cardDesc": "EA, VPS, MT4, MT5, copy trade, bot lưới và công cụ on-chain.",
-    "h1": "Bot Và Công Cụ",
     "heroColor": "#94a3b8",
-    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"6\" y=\"8\" width=\"12\" height=\"11\" rx=\"2\"/><path d=\"M12 8V4M9 13h.01M15 13h.01M9 16h6\"/></svg>",
-    "heroHtml": "<p>Công cụ trader hay dùng: EA, VPS, MT4 và MT5, copy trade, bot lưới và công cụ soi on-chain. Cách cài, chi phí thực và những rủi ro cần biết.</p>",
-    "allTitle": "Tất Cả Bài Bot Và Công Cụ"
+    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"6\" y=\"8\" width=\"12\" height=\"11\" rx=\"2\"/><path d=\"M12 8V4M9 13h.01M15 13h.01M9 16h6\"/></svg>"
    },
    "danh-gia-san": {
     "slug": "danh-gia-san",
-    "label": "Đánh Giá Sàn",
     "group": "topic",
     "dot": "#ffc940",
     "color": "#ffc940",
     "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z\"/></svg>",
-    "cardDesc": "Giấy phép, phí, loại tài khoản và so sánh giữa các sàn.",
-    "h1": "Đánh Giá Sàn",
     "heroColor": "#ffc940",
-    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z\"/></svg>",
-    "heroHtml": "<p>Đánh giá sàn theo giấy phép, phí giao dịch và loại tài khoản, kèm so sánh chi phí thực giữa các sàn để bạn chọn đúng theo cách mình giao dịch.</p>",
-    "allTitle": "Tất Cả Bài Đánh Giá Sàn"
+    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z\"/></svg>"
    },
    "huong-dan": {
     "slug": "huong-dan",
-    "label": "Hướng Dẫn Sàn",
     "group": "topic",
     "dot": "#2dd4bf",
     "color": "#2dd4bf",
     "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01\"/></svg>",
-    "cardDesc": "Mở tài khoản, đăng nhập, sàn bị chặn, nạp rút và xử lý lỗi.",
-    "h1": "Hướng Dẫn Sàn",
     "heroColor": "#2dd4bf",
-    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01\"/></svg>",
-    "heroHtml": "<p>Hướng dẫn từng bước của BackComTrader: mở tài khoản sàn forex, đăng nhập MT4/MT5, truy cập khi sàn bị chặn, nạp rút tiền và xử lý lỗi hay gặp.</p>",
-    "allTitle": "Tất Cả Bài Hướng Dẫn Sàn"
+    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01\"/></svg>"
    },
    "hoan-phi": {
     "slug": "hoan-phi",
-    "label": "Hoàn Phí & Ưu Đãi",
     "group": "topic",
     "dot": "#FFC72C",
     "color": "#FFC72C",
     "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M15 9l-6 6M9.5 9.5h.01M14.5 14.5h.01\"/></svg>",
-    "cardDesc": "Mức hoàn từng sàn, cách tính theo lot, chuyển IB và ưu đãi.",
-    "h1": "Hoàn Phí Và Ưu Đãi",
     "heroColor": "#FFC72C",
-    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M15 9l-6 6M9.5 9.5h.01M14.5 14.5h.01\"/></svg>",
-    "heroHtml": "<p>Cách nhận hoàn phí forex: mức hoàn từng sàn, cách tính theo lot, chuyển IB đối tác, thời gian nhận tiền và các chương trình ưu đãi đang có.</p>",
-    "allTitle": "Tất Cả Bài Hoàn Phí Và Ưu Đãi"
+    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M15 9l-6 6M9.5 9.5h.01M14.5 14.5h.01\"/></svg>"
    },
    "trade-quy": {
     "slug": "trade-quy",
-    "label": "Trade Quỹ",
     "group": "topic",
     "dot": "#f472b6",
     "color": "#f472b6",
     "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/></svg>",
-    "cardDesc": "Review quỹ, luật thi challenge, quản lý rủi ro và payout.",
-    "h1": "Trade Quỹ",
     "heroColor": "#f472b6",
-    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/></svg>",
-    "heroHtml": "<p>Trade quỹ cho trader Việt: review các quỹ cấp vốn, luật thi challenge, cách quản lý rủi ro khi thi và những điều cần biết về payout.</p>",
-    "allTitle": "Tất Cả Bài Trade Quỹ"
+    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/></svg>"
    },
    "exness": {
     "slug": "exness",
-    "label": "Exness",
     "group": "broker",
     "dot": "",
-    "h1": "Exness",
     "color": "var(--color-ink-4)",
     "heroColor": "var(--color-ink-4)",
-    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 21v-4h4v4\"/></svg>",
-    "heroHtml": "<p>Toàn bộ bài viết của BackComTrader về sàn Exness: đánh giá, phí giao dịch, loại tài khoản, hướng dẫn thao tác và cách nhận hoàn phí.</p>",
-    "allTitle": "Tất Cả Bài Exness"
+    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 21v-4h4v4\"/></svg>"
    },
    "xm": {
     "slug": "xm",
-    "label": "XM",
     "group": "broker",
     "dot": "",
-    "h1": "XM",
     "color": "var(--color-ink-4)",
     "heroColor": "var(--color-ink-4)",
-    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 21v-4h4v4\"/></svg>",
-    "heroHtml": "<p>Toàn bộ bài viết của BackComTrader về sàn XM: đánh giá, phí giao dịch, loại tài khoản, hướng dẫn thao tác và cách nhận hoàn phí.</p>",
-    "allTitle": "Tất Cả Bài XM"
+    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 21v-4h4v4\"/></svg>"
    },
    "hfm": {
     "slug": "hfm",
-    "label": "HFM",
     "group": "broker",
     "dot": "",
-    "h1": "HFM",
     "color": "var(--color-ink-4)",
     "heroColor": "var(--color-ink-4)",
-    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 21v-4h4v4\"/></svg>",
-    "heroHtml": "<p>Toàn bộ bài viết của BackComTrader về sàn HFM: đánh giá, phí giao dịch, loại tài khoản, hướng dẫn thao tác và cách nhận hoàn phí.</p>",
-    "allTitle": "Tất Cả Bài HFM"
+    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 21v-4h4v4\"/></svg>"
    },
    "vantage": {
     "slug": "vantage",
-    "label": "Vantage",
     "group": "broker",
     "dot": "",
-    "h1": "Vantage",
     "color": "var(--color-ink-4)",
     "heroColor": "var(--color-ink-4)",
-    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 21v-4h4v4\"/></svg>",
-    "heroHtml": "<p>Toàn bộ bài viết của BackComTrader về sàn Vantage: đánh giá, phí giao dịch, loại tài khoản, hướng dẫn thao tác và cách nhận hoàn phí.</p>",
-    "allTitle": "Tất Cả Bài Vantage"
+    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 21v-4h4v4\"/></svg>"
    },
    "ic-markets": {
     "slug": "ic-markets",
-    "label": "IC Markets",
     "group": "broker",
     "dot": "",
-    "h1": "IC Markets",
     "color": "var(--color-ink-4)",
     "heroColor": "var(--color-ink-4)",
-    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 21v-4h4v4\"/></svg>",
-    "heroHtml": "<p>Toàn bộ bài viết của BackComTrader về sàn IC Markets: đánh giá, phí giao dịch, loại tài khoản, hướng dẫn thao tác và cách nhận hoàn phí.</p>",
-    "allTitle": "Tất Cả Bài IC Markets"
+    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 21v-4h4v4\"/></svg>"
    }
   },
   "authors": {
@@ -313,60 +198,36 @@
     "slug": "mrdat",
     "name": "Datji",
     "avatar": "/brand/team/astro-panda.webp",
-    "role": "Content Writer Tại BackComTrader",
-    "bio": "Datji là Content Writer của BackComTrader, đã viết 65 bài trên blog, chủ yếu về Hướng Dẫn Sàn, Đánh Giá Sàn và Hoàn Phí & Ưu Đãi.",
-    "topicsLabel": "Chủ đề viết nhiều",
     "team": {
-     "href": "/vi/about-us",
-     "label": "Đội Ngũ BackComTrader"
+     "href": "/vi/about-us"
     },
-    "updatedTitle": "Bài Mới Của Datji",
-    "allTitle": "Tất Cả Bài Của Datji",
     "paginated": true
    },
    "bermouth": {
     "slug": "bermouth",
     "name": "Bermouth",
     "avatar": "/brand/team/cyber-owl.webp",
-    "role": "Cộng Tác Viên Nội Dung Tại BackComTrader",
-    "bio": "Bermouth là cộng tác viên nội dung của BackComTrader, đã viết 118 bài trên blog, chủ yếu về Đánh Giá Sàn, Kiến Thức Cơ Bản và Trade Quỹ.",
-    "topicsLabel": "Chủ đề viết nhiều",
     "team": {
-     "href": "/vi/about-us",
-     "label": "Đội Ngũ BackComTrader"
+     "href": "/vi/about-us"
     },
-    "updatedTitle": "Bài Mới Của Bermouth",
-    "allTitle": "Tất Cả Bài Của Bermouth",
     "paginated": true
    },
    "backcom": {
     "slug": "backcom",
     "name": "BackComTrader",
     "avatar": "/brand/backcom-icon.svg",
-    "role": "Đội Ngũ Biên Tập BackComTrader",
-    "bio": "Tài khoản chung của đội ngũ BackComTrader, đã đăng 54 bài trên blog, chủ yếu về Kiến Thức Cơ Bản, Đánh Giá Sàn và Hướng Dẫn Sàn.",
-    "topicsLabel": "Chủ đề viết nhiều",
     "team": {
-     "href": "/vi/about-us",
-     "label": "Đội Ngũ BackComTrader"
+     "href": "/vi/about-us"
     },
-    "updatedTitle": "Bài Mới Của BackComTrader",
-    "allTitle": "Tất Cả Bài Của BackComTrader",
     "paginated": false
    },
    "jack": {
     "slug": "jack",
     "name": "Nam Anh",
     "avatar": "/brand/team/nam-anh.svg",
-    "role": "Đồng Sáng Lập & CEO BackComTrader",
-    "bio": "Nam Anh là đồng sáng lập kiêm CEO của BackComTrader, nền tảng hoàn phí giao dịch forex.",
-    "topicsLabel": "Chủ đề viết nhiều",
     "team": {
-     "href": "/vi/about-us",
-     "label": "Đội Ngũ BackComTrader"
+     "href": "/vi/about-us"
     },
-    "updatedTitle": "Bài Mới Của Nam Anh",
-    "allTitle": "Tất Cả Bài Của Nam Anh",
     "paginated": false
    }
   },
@@ -1571,144 +1432,17 @@
     "nhoi-lenh-la-gi-duong-am",
     "san-trade-vang-uy-tin-tieu-chi"
    ]
-  },
-  "meta": {
-   "/blog": {
-    "title": "Blog Trading: Kiến Thức, Review Sàn & Hoàn Phí | BackComTrader",
-    "description": "Blog trading cho trader Việt: kiến thức forex từ cơ bản, đánh giá sàn uy tín, bảng tính phí vàng sau hoàn, kinh nghiệm trade quỹ và phân tích thị trường."
-   },
-   "/blog/kien-thuc": {
-    "title": "Kiến Thức Giao Dịch Cơ Bản: Forex Và Crypto | BackComTrader",
-    "description": "Chuyên mục kiến thức giao dịch cơ bản cho người mới: hiểu rõ forex, crypto, pip, lot, spread, đòn bẩy và cách tính phí giao dịch trước khi vào lệnh."
-   },
-   "/blog/phan-tich-ky-thuat": {
-    "title": "Phân Tích Kỹ Thuật: RSI, MACD, Nến, Mô Hình Giá | BackComTrader",
-    "description": "Học đọc biểu đồ bằng chart giá thật: RSI, MACD, Fibonacci, hỗ trợ kháng cự, mô hình nến và SMC, kèm cả những lần tín hiệu đúng lẫn sai."
-   },
-   "/blog/phan-tich-co-ban": {
-    "title": "Phân Tích Cơ Bản: CPI, Nonfarm, FOMC, Fed | BackComTrader",
-    "description": "Đọc dữ liệu vĩ mô và thị trường: CPI, Nonfarm, FOMC, lãi suất Fed, PMI, cùng các báo cáo thị trường crypto và cách chúng tác động tới giá."
-   },
-   "/blog/chien-luoc": {
-    "title": "Chiến Lược Giao Dịch: Scalping, Swing, Hedging | BackComTrader",
-    "description": "Các cách giao dịch phổ biến và chi phí đi kèm: scalping, swing trading, hedging, nhồi lệnh. Mỗi bài nêu rõ khi nào nên dùng và rủi ro ra sao."
-   },
-   "/blog/quan-ly-von": {
-    "title": "Quản Lý Vốn Và Tâm Lý Giao Dịch | BackComTrader",
-    "description": "Giữ tài khoản sống lâu hơn: cách đặt cắt lỗ, tính cỡ lệnh, kiểm soát drawdown, ghi nhật ký giao dịch và xử lý tâm lý sau chuỗi lệnh thua."
-   },
-   "/blog/bot-cong-cu": {
-    "title": "Bot Và Công Cụ Giao Dịch: EA, VPS, MT5 | BackComTrader",
-    "description": "Công cụ trader hay dùng: EA, VPS, MT4 và MT5, copy trade, bot lưới và công cụ soi on-chain. Cách cài, chi phí thực và những rủi ro cần biết."
-   },
-   "/blog/danh-gia-san": {
-    "title": "Đánh Giá Sàn: Uy Tín, Phí, Loại Tài Khoản | BackComTrader",
-    "description": "Đánh giá sàn theo giấy phép, phí giao dịch và loại tài khoản, kèm so sánh chi phí thực giữa các sàn để bạn chọn đúng theo cách mình giao dịch."
-   },
-   "/blog/huong-dan": {
-    "title": "Hướng Dẫn Sàn Forex: Đăng Ký, Nạp Rút | BackComTrader",
-    "description": "Hướng dẫn sàn forex từng bước: cách mở tài khoản, đăng nhập MT4/MT5, truy cập khi sàn bị chặn tại Việt Nam, nạp rút tiền nhanh chóng và xử lý lỗi."
-   },
-   "/blog/hoan-phi": {
-    "title": "Hoàn Phí Giao Dịch Và Ưu Đãi Sàn Forex | BackComTrader",
-    "description": "Cách nhận hoàn phí forex: mức hoàn từng sàn, cách tính theo lot, chuyển IB đối tác, thời gian nhận tiền và các chương trình ưu đãi đang có."
-   },
-   "/blog/trade-quy": {
-    "title": "Trade Quỹ: Review Quỹ, Luật Thi, Payout | BackComTrader",
-    "description": "Chuyên mục trade quỹ cho trader Việt: review các quỹ cấp vốn uy tín, phân tích luật thi challenge, quản lý rủi ro khi thi và kinh nghiệm nhận payout."
-   },
-   "/blog/forex": {
-    "title": "Blog Forex: Kiến Thức, Sàn Và Hoàn Phí | BackComTrader",
-    "description": "Toàn bộ bài viết về forex của BackComTrader: kiến thức cơ bản, phân tích thị trường, đánh giá sàn, hướng dẫn thao tác và hoàn phí giao dịch."
-   },
-   "/blog/crypto": {
-    "title": "Kiến Thức Crypto: Futures, Funding, Ký Quỹ | BackComTrader",
-    "description": "Kiến thức crypto cho người mới và trader: futures, funding rate, ký quỹ, phí giao dịch, thuế tại Việt Nam và những rủi ro cần hiểu trước khi vào lệnh."
-   },
-   "/blog/exness": {
-    "title": "Blog Exness: Đánh Giá, Phí, IB Và Hướng Dẫn | BackComTrader",
-    "description": "Blog Exness tổng hợp bài phân tích chuyên sâu: đánh giá uy tín, đo spread vàng thực tế trên MT5, hướng dẫn chuyển IB Exness, nạp rút và cách truy cập sàn."
-   },
-   "/blog/xm": {
-    "title": "Blog XM: Đánh Giá, Tài Khoản Và Hướng Dẫn 2026 | BackComTrader",
-    "description": "Tổng hợp hướng dẫn XM: mức hoàn phí theo lot, cách chuyển IB/đối tác, đăng nhập MT4/MT5 và so sánh các loại tài khoản XM nên chọn."
-   },
-   "/blog/hfm": {
-    "title": "Blog HFM: Đánh Giá, Tài Khoản, Nạp Rút Và Phí | BackComTrader",
-    "description": "Blog HFM tổng hợp bài phân tích chi tiết: HFM có uy tín không, 5 loại tài khoản, mức nạp tối thiểu, hướng dẫn nạp rút và so phí vàng sau hoàn phí."
-   },
-   "/blog/vantage": {
-    "title": "Blog Vantage: Đánh Giá, Phí Và Hướng Dẫn 2026 | BackComTrader",
-    "description": "Tổng hợp bài viết Vantage: mức hoàn phí, phí spread và commission, đăng nhập MT4/MT5, đổi mật khẩu giao dịch và đánh giá sàn Vantage."
-   },
-   "/blog/ic-markets": {
-    "title": "Blog IC Markets: Đánh Giá, Phí Và Tài Khoản | BackComTrader",
-    "description": "Blog IC Markets tổng hợp bài đánh giá uy tín, 5 loại tài khoản, biểu phí spread, commission, phí qua đêm, cách đăng ký và so spread vàng với Vantage."
-   },
-   "/author/mrdat": {
-    "title": "Datji – Tác Giả Blog BackComTrader",
-    "description": "Datji là Content Writer của BackComTrader, đã viết 65 bài trên blog, chủ yếu về Hướng Dẫn Sàn, Đánh Giá Sàn và Hoàn Phí & Ưu Đãi."
-   },
-   "/author/bermouth": {
-    "title": "Bermouth – Tác Giả Blog BackComTrader",
-    "description": "Bermouth là cộng tác viên nội dung của BackComTrader, đã viết 118 bài trên blog, chủ yếu về Đánh Giá Sàn, Kiến Thức Cơ Bản và Trade Quỹ."
-   },
-   "/author/backcom": {
-    "title": "Bài Viết Của Đội Ngũ BackComTrader",
-    "description": "Tài khoản chung của đội ngũ BackComTrader, đã đăng 54 bài trên blog, chủ yếu về Kiến Thức Cơ Bản, Đánh Giá Sàn và Hướng Dẫn Sàn."
-   },
-   "/author/jack": {
-    "title": "Nam Anh – Tác Giả Blog BackComTrader",
-    "description": "Nam Anh là đồng sáng lập kiêm CEO của BackComTrader, nền tảng hoàn phí giao dịch forex."
-   }
   }
  },
  "en": {
   "t": {
-   "home": "Home",
-   "blogName": "BackComTrader Blog",
-   "h1Lead": "Trading Knowledge, Broker Reviews &",
-   "h1Accent": "Rebates",
-   "sub": "Everything a trader needs in one place: rebate guides, forex & crypto broker reviews, technical analysis, prop trading insights and market news — updated continuously by the BackComTrader team.",
-   "searchPh": "Search articles…",
-   "searchBtn": "Search",
-   "suggestLabel": "",
    "suggestions": [],
-   "chipsAria": "Categories",
-   "groups": [
-    "Market",
-    "Topic",
-    "By Broker"
-   ],
-   "allLabel": "All",
-   "updatedTitle": "Just Updated",
-   "latestTitle": "Latest Articles",
-   "pageTpl": "Page {n} of {t}",
-   "minRead": "min read",
    "app": {
-    "kicker": "BackComTrader App",
-    "title": "Track Your Rebates Every Day",
-    "desc": "Every rebate is visible by broker and by day. Manage your wallet and withdrawals in one place.",
-    "href": "/app/register",
-    "cta": "Open BackComTrader App"
+    "href": "/app/register"
    },
    "ad": {
-    "label": "Advertisement",
-    "info": "About this ad",
-    "tipTitle": "Before you click",
-    "tipBody": "This is an ad from a partner broker. BackComTrader is an introducing broker (IB): when you trade through this link, the broker pays BackComTrader an IB commission, and your rebate comes out of that commission. Forex/CFD trading uses leverage, is high-risk and can lead to losing money.",
-    "href": "https://one.toexness.com/a/bc1000",
-    "alt": "Exness: get 40% of your spread back via BackComTrader"
-   },
-   "topicsTitle": "Explore By Topic",
-   "countTpl": "{n} articles",
-   "viewCat": "View category",
-   "postsTpl": "{n} articles",
-   "updatedTpl": "Updated {d}",
-   "crumbBlog": "Blog",
-   "catUpdatedTitle": "Next In This Category",
-   "allPostsTitle": "All Articles",
-   "authorCrumb": "Authors"
+    "href": "https://one.toexness.com/a/bc1000"
+   }
   },
   "order": [
    "forex",
@@ -1734,251 +1468,165 @@
   "cats": {
    "forex": {
     "slug": "forex",
-    "label": "Forex",
     "group": "market",
     "dot": "",
-    "h1": "Forex",
     "color": "#57a6ff",
     "heroColor": "#57a6ff",
-    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 8h14l-3-3M20 16H6l3 3\"/></svg>",
-    "heroHtml": "<p>Every forex article from BackComTrader: trading basics, analysis, broker reviews, step-by-step guides and rebates, all in one place.</p>",
-    "allTitle": "All Forex Articles"
+    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 8h14l-3-3M20 16H6l3 3\"/></svg>"
    },
    "crypto": {
     "slug": "crypto",
-    "label": "Crypto",
     "group": "market",
     "dot": "",
-    "h1": "Crypto",
     "color": "#ffc940",
     "heroColor": "#ffc940",
-    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l8 4.5v9L12 21l-8-4.5v-9z\"/></svg>",
-    "heroHtml": "<p>Every crypto article from BackComTrader: trading basics, futures, funding rates, exchange reviews and fees, with the risks spelled out.</p>",
-    "allTitle": "All Crypto Articles"
+    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l8 4.5v9L12 21l-8-4.5v-9z\"/></svg>"
    },
    "knowledge": {
     "slug": "knowledge",
-    "label": "Trading Basics",
     "group": "topic",
     "dot": "#57a6ff",
     "color": "#57a6ff",
     "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 19.5V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h14\"/></svg>",
-    "cardDesc": "Forex, crypto, pips, lots, spreads, leverage and key terms.",
-    "h1": "Trading Basics",
     "heroColor": "#57a6ff",
-    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 19.5V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h14\"/></svg>",
-    "heroHtml": "<p>Core trading concepts for beginners: forex and crypto basics, pips, lots, spreads, leverage, fees and the terms to know before your first trade.</p>",
-    "allTitle": "All Trading Basics Articles"
+    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 19.5V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h14\"/></svg>"
    },
    "technical-analysis": {
     "slug": "technical-analysis",
-    "label": "Technical Analysis",
     "group": "topic",
     "dot": "#c07dff",
     "color": "#c07dff",
     "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 3v4M8 15v6M16 3v8M16 17v4\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"8\" rx=\"1\"/><rect x=\"14\" y=\"11\" width=\"4\" height=\"6\" rx=\"1\"/></svg>",
-    "cardDesc": "RSI, MACD, Fibonacci, candles and patterns on real charts.",
-    "h1": "Technical Analysis",
     "heroColor": "#c07dff",
-    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 3v4M8 15v6M16 3v8M16 17v4\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"8\" rx=\"1\"/><rect x=\"14\" y=\"11\" width=\"4\" height=\"6\" rx=\"1\"/></svg>",
-    "heroHtml": "<p>Learn to read charts with real price data: RSI, MACD, Fibonacci, support and resistance, candlestick patterns and SMC, with wins and misses shown.</p>",
-    "allTitle": "All Technical Analysis Articles"
+    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 3v4M8 15v6M16 3v8M16 17v4\"/><rect x=\"6\" y=\"7\" width=\"4\" height=\"8\" rx=\"1\"/><rect x=\"14\" y=\"11\" width=\"4\" height=\"6\" rx=\"1\"/></svg>"
    },
    "fundamental-analysis": {
     "slug": "fundamental-analysis",
-    "label": "Fundamental Analysis",
     "group": "topic",
     "dot": "#ff6b60",
     "color": "#ff6b60",
     "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"/></svg>",
-    "cardDesc": "CPI, Nonfarm, FOMC, the Fed and market reports.",
-    "h1": "Fundamental Analysis",
     "heroColor": "#ff6b60",
-    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"/></svg>",
-    "heroHtml": "<p>How macro data moves markets: CPI, Nonfarm Payrolls, FOMC, Fed rates and PMI, plus crypto market reports and what each release means for price.</p>",
-    "allTitle": "All Fundamental Analysis Articles"
+    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"/></svg>"
    },
    "strategies": {
     "slug": "strategies",
-    "label": "Trading Strategies",
     "group": "topic",
     "dot": "#ff9f43",
     "color": "#ff9f43",
     "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/></svg>",
-    "cardDesc": "Scalping, swing, hedging, pyramiding and DCA.",
-    "h1": "Trading Strategies",
     "heroColor": "#ff9f43",
-    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/></svg>",
-    "heroHtml": "<p>Common ways to trade and what they cost: scalping, swing trading, hedging, pyramiding and DCA. Each guide covers when it fits and the risks involved.</p>",
-    "allTitle": "All Trading Strategies Articles"
+    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/></svg>"
    },
    "risk-psychology": {
     "slug": "risk-psychology",
-    "label": "Risk & Psychology",
     "group": "topic",
     "dot": "#86efac",
     "color": "#86efac",
     "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z\"/></svg>",
-    "cardDesc": "Stop loss, position size, drawdown, journals and psychology.",
-    "h1": "Risk And Psychology",
     "heroColor": "#86efac",
-    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z\"/></svg>",
-    "heroHtml": "<p>Keep your account alive longer: stop loss placement, position sizing, drawdown control, trading journals and handling the psychology of losing streaks.</p>",
-    "allTitle": "All Risk And Psychology Articles"
+    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z\"/></svg>"
    },
    "bots-tools": {
     "slug": "bots-tools",
-    "label": "Bots & Tools",
     "group": "topic",
     "dot": "#94a3b8",
     "color": "#94a3b8",
     "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"6\" y=\"8\" width=\"12\" height=\"11\" rx=\"2\"/><path d=\"M12 8V4M9 13h.01M15 13h.01M9 16h6\"/></svg>",
-    "cardDesc": "EAs, VPS, MT4, MT5, copy trading and grid bots.",
-    "h1": "Bots And Tools",
     "heroColor": "#94a3b8",
-    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"6\" y=\"8\" width=\"12\" height=\"11\" rx=\"2\"/><path d=\"M12 8V4M9 13h.01M15 13h.01M9 16h6\"/></svg>",
-    "heroHtml": "<p>The tools traders rely on: Expert Advisors, VPS, MT4 and MT5, copy trading, grid bots and on-chain trackers. Setup, real costs and the risks to know.</p>",
-    "allTitle": "All Bots And Tools Articles"
+    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"6\" y=\"8\" width=\"12\" height=\"11\" rx=\"2\"/><path d=\"M12 8V4M9 13h.01M15 13h.01M9 16h6\"/></svg>"
    },
    "reviews": {
     "slug": "reviews",
-    "label": "Reviews",
     "group": "topic",
     "dot": "#ffc940",
     "color": "#ffc940",
     "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z\"/></svg>",
-    "cardDesc": "Licences, fees, account types and comparisons.",
-    "h1": "Broker And Exchange Reviews",
     "heroColor": "#ffc940",
-    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z\"/></svg>",
-    "heroHtml": "<p>Broker and exchange reviews by licence, trading fees and account types, plus cost comparisons after rebates, so you can pick what fits how you trade.</p>",
-    "allTitle": "All Broker And Exchange Reviews Articles"
+    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z\"/></svg>"
    },
    "guides": {
     "slug": "guides",
-    "label": "Guides",
     "group": "topic",
     "dot": "#2dd4bf",
     "color": "#2dd4bf",
     "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01\"/></svg>",
-    "cardDesc": "Open accounts, log in, blocked sites, deposits and withdrawals.",
-    "h1": "Broker And Exchange Guides",
     "heroColor": "#2dd4bf",
-    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01\"/></svg>",
-    "heroHtml": "<p>Step-by-step guides from BackComTrader: open an account, log in to MT4/MT5, reach blocked broker sites, deposit and withdraw, and fix common errors.</p>",
-    "allTitle": "All Broker And Exchange Guides Articles"
+    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01\"/></svg>"
    },
    "rebates": {
     "slug": "rebates",
-    "label": "Rebates",
     "group": "topic",
     "dot": "#FFC72C",
     "color": "#FFC72C",
     "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M15 9l-6 6M9.5 9.5h.01M14.5 14.5h.01\"/></svg>",
-    "cardDesc": "Rates per broker, per-lot math, IB transfers and payouts.",
-    "h1": "Trading Rebates",
     "heroColor": "#FFC72C",
-    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M15 9l-6 6M9.5 9.5h.01M14.5 14.5h.01\"/></svg>",
-    "heroHtml": "<p>How trading rebates work: rates per broker, how they are calculated per lot, transferring your IB, payout timing and current offers from BackComTrader.</p>",
-    "allTitle": "All Trading Rebates Articles"
+    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M15 9l-6 6M9.5 9.5h.01M14.5 14.5h.01\"/></svg>"
    },
    "prop-trading": {
     "slug": "prop-trading",
-    "label": "Prop Trading",
     "group": "topic",
     "dot": "#f472b6",
     "color": "#f472b6",
     "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/></svg>",
-    "cardDesc": "Firm reviews, challenge rules, risk and payouts.",
-    "h1": "Prop Trading",
     "heroColor": "#f472b6",
-    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/></svg>",
-    "heroHtml": "<p>Prop trading guides: funded-account firm reviews, challenge rules, risk management during evaluation and what to expect from payouts.</p>",
-    "allTitle": "All Prop Trading Articles"
+    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/></svg>"
    },
    "exness": {
     "slug": "exness",
-    "label": "Exness",
     "group": "broker",
     "dot": "",
-    "h1": "Exness",
     "color": "var(--color-ink-4)",
     "heroColor": "var(--color-ink-4)",
-    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 21v-4h4v4\"/></svg>",
-    "heroHtml": "<p>Every BackComTrader article on Exness: reviews, trading fees, account types, step-by-step guides and how rebates work.</p>",
-    "allTitle": "All Exness Articles"
+    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 21v-4h4v4\"/></svg>"
    },
    "xm": {
     "slug": "xm",
-    "label": "XM",
     "group": "broker",
     "dot": "",
-    "h1": "XM",
     "color": "var(--color-ink-4)",
     "heroColor": "var(--color-ink-4)",
-    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 21v-4h4v4\"/></svg>",
-    "heroHtml": "<p>Every BackComTrader article on XM: reviews, trading fees, account types, step-by-step guides and how rebates work.</p>",
-    "allTitle": "All XM Articles"
+    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 21v-4h4v4\"/></svg>"
    },
    "hfm": {
     "slug": "hfm",
-    "label": "HFM",
     "group": "broker",
     "dot": "",
-    "h1": "HFM",
     "color": "var(--color-ink-4)",
     "heroColor": "var(--color-ink-4)",
-    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 21v-4h4v4\"/></svg>",
-    "heroHtml": "<p>Every BackComTrader article on HFM: reviews, trading fees, account types, step-by-step guides and how rebates work.</p>",
-    "allTitle": "All HFM Articles"
+    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 21v-4h4v4\"/></svg>"
    },
    "vantage": {
     "slug": "vantage",
-    "label": "Vantage",
     "group": "broker",
     "dot": "",
-    "h1": "Vantage",
     "color": "var(--color-ink-4)",
     "heroColor": "var(--color-ink-4)",
-    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 21v-4h4v4\"/></svg>",
-    "heroHtml": "<p>Every BackComTrader article on Vantage: reviews, trading fees, account types, step-by-step guides and how rebates work.</p>",
-    "allTitle": "All Vantage Articles"
+    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 21v-4h4v4\"/></svg>"
    },
    "ic-markets": {
     "slug": "ic-markets",
-    "label": "IC Markets",
     "group": "broker",
     "dot": "",
-    "h1": "IC Markets",
     "color": "var(--color-ink-4)",
     "heroColor": "var(--color-ink-4)",
-    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 21v-4h4v4\"/></svg>",
-    "heroHtml": "<p>Every BackComTrader article on IC Markets: reviews, trading fees, account types, step-by-step guides and how rebates work.</p>",
-    "allTitle": "All IC Markets Articles"
+    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 21v-4h4v4\"/></svg>"
    },
    "binance": {
     "slug": "binance",
-    "label": "Binance",
     "group": "broker",
     "dot": "",
-    "h1": "Binance",
     "color": "var(--color-ink-4)",
     "heroColor": "var(--color-ink-4)",
-    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 21v-4h4v4\"/></svg>",
-    "heroHtml": "<p>Every BackComTrader article on Binance: reviews, trading fees, account types, step-by-step guides and how rebates work.</p>",
-    "allTitle": "All Binance Articles"
+    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 21v-4h4v4\"/></svg>"
    },
    "bybit": {
     "slug": "bybit",
-    "label": "Bybit",
     "group": "broker",
     "dot": "",
-    "h1": "Bybit",
     "color": "var(--color-ink-4)",
     "heroColor": "var(--color-ink-4)",
-    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 21v-4h4v4\"/></svg>",
-    "heroHtml": "<p>Every BackComTrader article on Bybit: reviews, trading fees, account types, step-by-step guides and how rebates work.</p>",
-    "allTitle": "All Bybit Articles"
+    "heroIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 21v-4h4v4\"/></svg>"
    }
   },
   "authors": {
@@ -1986,60 +1634,36 @@
     "slug": "mrdat",
     "name": "Datji",
     "avatar": "/brand/team/astro-panda.webp",
-    "role": "Content Writer At BackComTrader",
-    "bio": "Datji is a Content Writer at BackComTrader and has written 70 articles on the blog, mostly about Guides, Reviews and Rebates.",
-    "topicsLabel": "Main topics",
     "team": {
-     "href": "/en/about-us",
-     "label": "The BackComTrader Team"
+     "href": "/en/about-us"
     },
-    "updatedTitle": "Latest From Datji",
-    "allTitle": "All Articles By Datji",
     "paginated": true
    },
    "bermouth": {
     "slug": "bermouth",
     "name": "Bermouth",
     "avatar": "/brand/team/cyber-owl.webp",
-    "role": "Content Contributor At BackComTrader",
-    "bio": "Bermouth is a content contributor at BackComTrader and has written 92 articles on the blog, mostly about Reviews, Trading Basics and Prop Trading.",
-    "topicsLabel": "Main topics",
     "team": {
-     "href": "/en/about-us",
-     "label": "The BackComTrader Team"
+     "href": "/en/about-us"
     },
-    "updatedTitle": "Latest From Bermouth",
-    "allTitle": "All Articles By Bermouth",
     "paginated": true
    },
    "backcom": {
     "slug": "backcom",
     "name": "BackComTrader",
     "avatar": "/brand/backcom-icon.svg",
-    "role": "BackComTrader Editorial Team",
-    "bio": "The shared account of the BackComTrader team, with 118 articles on the blog, mostly about Trading Basics, Reviews and Risk & Psychology.",
-    "topicsLabel": "Main topics",
     "team": {
-     "href": "/en/about-us",
-     "label": "The BackComTrader Team"
+     "href": "/en/about-us"
     },
-    "updatedTitle": "Latest From BackComTrader",
-    "allTitle": "All Articles By BackComTrader",
     "paginated": false
    },
    "jack": {
     "slug": "jack",
     "name": "Nam Anh",
     "avatar": "/brand/team/nam-anh.svg",
-    "role": "Co-founder & CEO Of BackComTrader",
-    "bio": "Nam Anh is the co-founder and CEO of BackComTrader, a forex trading rebate platform.",
-    "topicsLabel": "Main topics",
     "team": {
-     "href": "/en/about-us",
-     "label": "The BackComTrader Team"
+     "href": "/en/about-us"
     },
-    "updatedTitle": "Latest From Nam Anh",
-    "allTitle": "All Articles By Nam Anh",
     "paginated": false
    }
   },
@@ -3441,104 +3065,6 @@
     "pyramiding-in-forex-vs-averaging-down",
     "trusted-gold-trading-broker-criteria"
    ]
-  },
-  "meta": {
-   "/blog": {
-    "title": "Forex Trading Blog: Broker Reviews & Rebates | BackComTrader",
-    "description": "Explore our forex trading blog for broker reviews, crypto guides, rebate explainers, technical analysis and prop firm insights updated by BackComTrader."
-   },
-   "/blog/knowledge": {
-    "title": "Trading Basics: Forex And Crypto For Beginners | BackComTrader",
-    "description": "Master trading basics for beginners: learn forex and crypto fundamentals, pips, lots, spreads, leverage and trading fees before placing your first order."
-   },
-   "/blog/technical-analysis": {
-    "title": "Technical Analysis: RSI, MACD, Candles, Patterns | BackComTrader",
-    "description": "Learn to read charts with real price data: RSI, MACD, Fibonacci, support and resistance, candlestick patterns and SMC, with wins and misses shown."
-   },
-   "/blog/fundamental-analysis": {
-    "title": "Fundamental Analysis: CPI, NFP, FOMC, The Fed | BackComTrader",
-    "description": "How macro data moves markets: CPI, Nonfarm Payrolls, FOMC, Fed rates and PMI, plus crypto market reports and what each release means for price."
-   },
-   "/blog/strategies": {
-    "title": "Trading Strategies: Scalping, Swing, Hedging | BackComTrader",
-    "description": "Common ways to trade and what they cost: scalping, swing trading, hedging, pyramiding and DCA. Each guide covers when it fits and the risks involved."
-   },
-   "/blog/risk-psychology": {
-    "title": "Risk Management And Trading Psychology | BackComTrader",
-    "description": "Keep your account alive longer: stop loss placement, position sizing, drawdown control, trading journals and handling the psychology of losing streaks."
-   },
-   "/blog/bots-tools": {
-    "title": "Trading Bots And Tools: EA, VPS, MT5 | BackComTrader",
-    "description": "The tools traders rely on: Expert Advisors, VPS, MT4 and MT5, copy trading, grid bots and on-chain trackers. Setup, real costs and the risks to know."
-   },
-   "/blog/reviews": {
-    "title": "Broker And Exchange Reviews: Fees, Licences | BackComTrader",
-    "description": "Broker and exchange reviews by licence, trading fees and account types, plus cost comparisons after rebates, so you can pick what fits how you trade."
-   },
-   "/blog/guides": {
-    "title": "Broker Guides: Sign Up, Log In & Deposits | BackComTrader",
-    "description": "Step-by-step broker guides from BackComTrader: open trading accounts, log in to MT4 or MT5, access blocked broker sites, deposit, withdraw and fix errors."
-   },
-   "/blog/rebates": {
-    "title": "Trading Rebates: Rates, Payouts, IB Transfers | BackComTrader",
-    "description": "How trading rebates work: rates per broker, how they are calculated per lot, transferring your IB, payout timing and current offers from BackComTrader."
-   },
-   "/blog/prop-trading": {
-    "title": "Prop Firm Reviews: Rules, Payouts & Comparisons | BackComTrader",
-    "description": "In-depth prop firm reviews and head-to-head comparisons of FTMO, The5ers, FundedNext and FundingPips covering challenge rules, drawdown and payouts."
-   },
-   "/blog/forex": {
-    "title": "Forex Blog: Basics, Brokers And Rebates | BackComTrader",
-    "description": "Every forex article from BackComTrader: trading basics, analysis, broker reviews, step-by-step guides and rebates, all in one place."
-   },
-   "/blog/crypto": {
-    "title": "Crypto Blog: Basics, Futures, Exchanges | BackComTrader",
-    "description": "Every crypto article from BackComTrader: trading basics, futures, funding rates, exchange reviews and fees, with the risks spelled out."
-   },
-   "/blog/exness": {
-    "title": "Exness: Reviews, Fees And Guides | BackComTrader",
-    "description": "Every BackComTrader article on Exness: reviews, trading fees, account types, step-by-step guides and how rebates work."
-   },
-   "/blog/xm": {
-    "title": "XM: Reviews, Fees And Guides | BackComTrader",
-    "description": "Every BackComTrader article on XM: reviews, trading fees, account types, step-by-step guides and how rebates work."
-   },
-   "/blog/hfm": {
-    "title": "HFM Blog: Reviews, Fees And Account Guides | BackComTrader",
-    "description": "Explore the HFM blog on BackComTrader: broker review, account types, minimum deposit, spread fees, withdrawals and how HFM trading rebates are credited."
-   },
-   "/blog/vantage": {
-    "title": "Vantage Blog: Reviews, Fees And Account Guides | BackComTrader",
-    "description": "Everything on Vantage: is it legit, spread and commission breakdown, overnight fees, password changes and how to claim trading rebates."
-   },
-   "/blog/ic-markets": {
-    "title": "IC Markets Blog: Review, Fees, Account Guides | BackComTrader",
-    "description": "Read the IC Markets blog on BackComTrader: broker review, regulation check, account types, registration steps, spread costs and how trading rebates work."
-   },
-   "/blog/binance": {
-    "title": "Binance: Reviews, Fees And Guides | BackComTrader",
-    "description": "Every BackComTrader article on Binance: reviews, trading fees, account types, step-by-step guides and how rebates work."
-   },
-   "/blog/bybit": {
-    "title": "Bybit: Reviews, Fees And Guides | BackComTrader",
-    "description": "Every BackComTrader article on Bybit: reviews, trading fees, account types, step-by-step guides and how rebates work."
-   },
-   "/author/mrdat": {
-    "title": "Datji – Author At BackComTrader",
-    "description": "Datji is a Content Writer at BackComTrader and has written 70 articles on the blog, mostly about Guides, Reviews and Rebates."
-   },
-   "/author/bermouth": {
-    "title": "Bermouth – Author At BackComTrader",
-    "description": "Bermouth is a content contributor at BackComTrader and has written 92 articles on the blog, mostly about Reviews, Trading Basics and Prop Trading."
-   },
-   "/author/backcom": {
-    "title": "Articles By The BackComTrader Team",
-    "description": "The shared account of the BackComTrader team, with 118 articles on the blog, mostly about Trading Basics, Reviews and Risk & Psychology."
-   },
-   "/author/jack": {
-    "title": "Nam Anh – Author At BackComTrader",
-    "description": "Nam Anh is the co-founder and CEO of BackComTrader, a forex trading rebate platform."
-   }
   }
  }
 }

@@ -1,0 +1,60 @@
+{
+ "copy": {
+  "locale": "am",
+  "legend": "እርስዎ ማን ነዎት",
+  "types": [
+   {
+    "key": "kol",
+    "label": "KOL / ኮንቴንት ፈጣሪ"
+   },
+   {
+    "key": "community",
+    "label": "የማኅበረሰብ ባለቤት"
+   },
+   {
+    "key": "ib",
+    "label": "IB / Sub-IB"
+   },
+   {
+    "key": "edu",
+    "label": "አሰልጣኝ"
+   },
+   {
+    "key": "other",
+    "label": "ሌላ"
+   }
+  ],
+  "name": "ሙሉ ስም",
+  "namePh": "Alex Morgan",
+  "email": "ኢሜይል",
+  "emailPh": "you@email.com",
+  "phone": "ስልክ ቁጥር",
+  "phonePh": "+1 555 123 4567",
+  "telegram": "Telegram (ካለዎት)",
+  "telegramPh": "@username",
+  "submit": "ማመልከቻ ላክ",
+  "sending": "በመላክ ላይ…",
+  "note": [
+   "መረጃዎን የምንይዝበትን መንገድ ለማወቅ፦ ",
+   {
+    "href": "/am/privacy-policy",
+    "text": "የግላዊነት ፖሊሲ"
+   },
+   "."
+  ],
+  "okTitle": "ማመልከቻዎ ደርሶናል",
+  "okText": "የBackComTrader አጋርነት ቡድን በTelegram ወይም በኢሜይል ያነጋግርዎታል።",
+  "okMore": [
+   "ፈጣን ምላሽ ይፈልጋሉ? መልዕክት ይላኩልን፦ ",
+   {
+    "href": "/am/go/telegram",
+    "text": "Telegram ላይ @backcomtrader_vn"
+   },
+   "."
+  ],
+  "errInvalid": "እባክዎ ስምዎን፣ ኢሜይልዎን እና ስልክ ቁጥርዎን ያረጋግጡ።",
+  "errTooMany": "አሁን ብዙ ጥያቄዎችን ልከዋል። ከጥቂት ደቂቃዎች በኋላ እንደገና ይሞክሩ ወይም በTelegram ላይ @backcomtrader_vn ላይ መልዕክት ይላኩ።",
+  "errFailed": "መላክ አልቻልንም። እባክዎ እንደገና ይሞክሩ ወይም በTelegram ላይ @backcomtrader_vn ላይ መልዕክት ይላኩ።",
+  "exchangePrefix": "አጋር"
+ }
+}

@@ -28,7 +28,7 @@
     none: { vi: ['Chưa đủ dữ liệu', '—'], en: ['Not enough data', '—'] }
   };
   function zone(pct, lang) {
-    var L = lang === 'en' ? 'en' : 'vi';
+    var L = lang !== 'vi' ? 'en' : 'vi';
     if (pct == null || !isFinite(pct)) return ['mid'].concat(ZONES.none[L]);
     var k = pct < 20 ? 'cheap' : pct > 80 ? 'rich' : 'mid';
     return [k].concat(ZONES[k][L]);
@@ -145,7 +145,7 @@
   // HUB-33 verdict: MOS 30 %
   var MOS = 0.3;
   function verdict(price, iv, lang) {
-    var ivSafe = iv * (1 - MOS), margin = (ivSafe - price) / price * 100, en = lang === 'en';
+    var ivSafe = iv * (1 - MOS), margin = (ivSafe - price) / price * 100, en = lang !== 'vi';
     var badge = margin > 0 ? (en ? 'Below safe price +' : 'Dưới giá an toàn +') + Math.round(margin) + '%' : (en ? 'Above safe price ' : 'Trên giá an toàn ') + Math.round(margin) + '%';
     return {
       ivSafe: ivSafe, margin: margin, badge: badge,
@@ -269,7 +269,7 @@
   function sma(arr, n) { var out = [], s = 0; for (var i = 0; i < arr.length; i++) { s += arr[i]; if (i >= n) s -= arr[i - n]; out.push(i >= n - 1 ? s / n : null); } return out; }
   // HUB-49 ticker news date: today / yesterday / N days ago (< 7) / dd/mm, dd/mm/yyyy after 90 days (Vietnam time)
   function newsAge(ts, nowMs, lang) {
-    var en = lang === 'en', ict = function (ms) { var d = new Date(ms + 7 * 36e5); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()); };
+    var en = lang !== 'vi', ict = function (ms) { var d = new Date(ms + 7 * 36e5); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()); };
     var days = Math.round((ict(nowMs) - ict(ts * 1000)) / DAY), d = new Date(ts * 1000 + 7 * 36e5);
     var dm = ('0' + d.getUTCDate()).slice(-2) + '/' + ('0' + (d.getUTCMonth() + 1)).slice(-2);
     if (days <= 0) return en ? 'today' : 'hôm nay';
@@ -331,7 +331,7 @@
     'safe-haven-up': ['Trú ẩn tăng', 'Safe-haven bid', 'up'], 'safe-haven-down': ['Trú ẩn giảm', 'Safe-haven fading', 'dn'],
     bullish: ['Tăng', 'Bullish', 'up'], bearish: ['Giảm', 'Bearish', 'dn']
   };
-  function regimeLabel(key, lang) { var r = REGIMES[key]; return r ? [r[lang === 'en' ? 1 : 0], r[2]] : [String(key == null ? '—' : key), 'flat']; }
+  function regimeLabel(key, lang) { var r = REGIMES[key]; return r ? [r[lang !== 'vi' ? 1 : 0], r[2]] : [String(key == null ? '—' : key), 'flat']; }
   // HUB-39 retry plan: 2 retries spaced 2.5 s, never on 404
   function shouldRetry(status, attempt) { return status !== 404 && attempt < 2; }
 
@@ -346,14 +346,14 @@
   }
   // the one-line header: "Nhận định vĩ mô: Tiêu cực 1–3 tháng · trạng thái Risk-off · độ tự tin 68% · cập nhật 04/12 15:30"
   function outlookLine(o, lang) {
-    var L = lang === 'en' ? 'en' : 'vi';
-    if (!o || !o.verdict) return L === 'en' ? 'Macro outlook: —' : 'Nhận định vĩ mô: —';
-    return (L === 'en' ? 'Macro outlook: ' : 'Nhận định vĩ mô: ') + o.verdict[L] + ' ' + o.horizon[L] + ' · ' + (L === 'en' ? 'state ' : 'trạng thái ') + o.state[L] +
-      ' · ' + (L === 'en' ? 'confidence ' : 'độ tự tin ') + o.confidence + '% · ' + (L === 'en' ? 'updated ' : 'cập nhật ') + olTime(o.updated);
+    var L = lang !== 'vi' ? 'en' : 'vi';
+    if (!o || !o.verdict) return L !== 'vi' ? 'Macro outlook: —' : 'Nhận định vĩ mô: —';
+    return (L !== 'vi' ? 'Macro outlook: ' : 'Nhận định vĩ mô: ') + o.verdict[L] + ' ' + o.horizon[L] + ' · ' + (L !== 'vi' ? 'state ' : 'trạng thái ') + o.state[L] +
+      ' · ' + (L !== 'vi' ? 'confidence ' : 'độ tự tin ') + o.confidence + '% · ' + (L !== 'vi' ? 'updated ' : 'cập nhật ') + olTime(o.updated);
   }
   // why the server ran: "slot 08:00 ICT" | "release: <title>" | "init" | "manual"
   function olReason(r, lang) {
-    var en = lang === 'en', m = /^slot (\d\d:\d\d)/.exec(r || '');
+    var en = lang !== 'vi', m = /^slot (\d\d:\d\d)/.exec(r || '');
     if (m) return (en ? 'Scheduled ' : 'Định kỳ ') + m[1];
     if (/^release: /.test(r || '')) return (en ? 'After: ' : 'Sau tin: ') + r.slice(9);
     if (r === 'init') return en ? 'First run' : 'Bản đầu tiên';
@@ -406,8 +406,8 @@
   };
 
   function mount(el, ctx) {
-    var L = ctx.lang === 'en' ? 'en' : 'vi', T = function (vi, en) { return L === 'en' ? en : vi; };
-    var NF = L === 'en' ? 'en-US' : 'vi-VN';
+    var L = ctx.lang !== 'vi' ? 'en' : 'vi', T = function (vi, en) { return L !== 'vi' ? en : vi; };
+    var NF = L !== 'vi' ? 'en-US' : 'vi-VN';
     var nf0 = new Intl.NumberFormat(NF, { maximumFractionDigits: 0 });
     var nf1 = new Intl.NumberFormat(NF, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
     var nf2 = new Intl.NumberFormat(NF, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -535,7 +535,7 @@
     }
     // typing in a filter of a long list re-filters 150 ms after the last keystroke (short lists: at once)
     function settle(fn, n) { var t = 0; return function () { clearTimeout(t); if (n() > 300) t = setTimeout(fn, 150); else fn(); }; }
-    function moatPill(m) { return m && MOAT[m] ? '<span class="an-moat an-moat-' + m + '">' + MOAT[m][L === 'en' ? 1 : 0] + '</span>' : '<span class="an-mute">—</span>'; }
+    function moatPill(m) { return m && MOAT[m] ? '<span class="an-moat an-moat-' + m + '">' + MOAT[m][L !== 'vi' ? 1 : 0] + '</span>' : '<span class="an-mute">—</span>'; }
     function emptyCard(title, body, actions) {
       return '<div class="an-empty"><img src="/assets/img/icons3d/bc-ic-chart-tool-256.webp" alt="" width="72" height="72" loading="lazy" onerror="this.remove()"><h3>' + title + '</h3><p>' + body + '</p>' + (actions || '') + '</div>';
     }
@@ -676,7 +676,7 @@
           '<div class="an-fs"><h4>' + T('Tìm mã / tên', 'Symbol / name') + '</h4><input type="search" data-f="q" placeholder="FPT, MBB…"></div>' +
           '<div class="an-fs"><h4>' + T('Sàn', 'Exchange') + '</h4><div class="an-box">' + ['HOSE', 'HNX', 'UPCOM'].map(function (x) { return '<label class="an-chk"><input type="checkbox" data-ex="' + x + '"> ' + x + '</label>'; }).join('') + '</div><p class="an-hint">' + T('Bỏ chọn hết = xem tất cả', 'None ticked = all') + '</p></div>' +
           '<div class="an-fs"><h4>' + T('Ngành', 'Industry') + '</h4><select multiple size="6" data-ind></select><p class="an-hint">' + T('Ctrl/Cmd-click để chọn nhiều', 'Ctrl/Cmd-click to pick several') + '</p></div>' +
-          '<div class="an-fs"><h4>Moat</h4>' + ['wide', 'narrow', 'none', 'eroding', 'null'].map(function (m) { return '<label class="an-chk"><input type="checkbox" data-moat="' + m + '"> ' + (m === 'null' ? T('Chưa phân tích', 'Not analysed') : MOAT[m][L === 'en' ? 1 : 0]) + '</label>'; }).join('') + '</div>' +
+          '<div class="an-fs"><h4>Moat</h4>' + ['wide', 'narrow', 'none', 'eroding', 'null'].map(function (m) { return '<label class="an-chk"><input type="checkbox" data-moat="' + m + '"> ' + (m === 'null' ? T('Chưa phân tích', 'Not analysed') : MOAT[m][L !== 'vi' ? 1 : 0]) + '</label>'; }).join('') + '</div>' +
           VN_RANGES.map(function (r) { return '<div class="an-fs"><h4>' + r[1] + '</h4><div class="an-rg"><input type="number" step="any" data-n="' + r[0] + '-min" placeholder="' + T('từ', 'from') + '"><input type="number" step="any" data-n="' + r[0] + '-max" placeholder="' + T('đến', 'to') + '"></div>' + (r[2] ? '<p class="an-hint">' + r[2] + '</p>' : '') + '</div>'; }).join('') +
           VN_MINS.map(function (r) {
             if (r[2] === 'range') return '<div class="an-fs"><h4>' + r[1] + '</h4><div class="an-rg"><input type="number" step="any" data-n="' + r[0] + '-min" placeholder="' + T('từ', 'from') + '"><input type="number" step="any" data-n="' + r[0] + '-max" placeholder="' + T('đến', 'to') + '"></div></div>';
@@ -1343,7 +1343,7 @@
         box.innerHTML = '<div class="an-grid"><details class="an-side" open><summary>' + T('Bộ lọc', 'Filters') + ' <i class="an-car">▾</i></summary><div class="an-side-in"><button class="an-btn an-btn-block" data-reset>' + ICON.reset + T('Xóa lọc', 'Clear') + '</button>' +
           '<div class="an-fs"><h4>' + T('Tìm', 'Search') + '</h4><input type="search" data-f="q"></div>' +
           '<div class="an-fs"><h4>' + T('Ngành', 'Sector') + '</h4><select multiple size="5" data-sector>' + rows.map(function (r) { return r.sector; }).filter(function (x, i, a) { return x && a.indexOf(x) === i; }).sort().map(function (x) { return '<option value="' + esc(x) + '">' + esc(x) + '</option>'; }).join('') + '</select><p class="an-hint">' + T('Ctrl/Cmd-click để chọn nhiều', 'Ctrl/Cmd-click to pick several') + '</p></div>' +
-          (rows.reduced ? '' : '<div class="an-fs"><h4>Moat</h4>' + ['wide', 'narrow', 'none', 'eroding', 'null'].map(function (m) { return '<label class="an-chk"><input type="checkbox" data-umoat="' + m + '"> ' + (m === 'null' ? T('Chưa phân tích', 'Not analysed') : MOAT[m][L === 'en' ? 1 : 0]) + '</label>'; }).join('') + '</div>') +
+          (rows.reduced ? '' : '<div class="an-fs"><h4>Moat</h4>' + ['wide', 'narrow', 'none', 'eroding', 'null'].map(function (m) { return '<label class="an-chk"><input type="checkbox" data-umoat="' + m + '"> ' + (m === 'null' ? T('Chưa phân tích', 'Not analysed') : MOAT[m][L !== 'vi' ? 1 : 0]) + '</label>'; }).join('') + '</div>') +
           [['dcf', 'DCF ±%'], ['pe', 'P/E'], ['pb', 'P/B'], ['ps', 'P/S'], ['roe', 'ROE (%)'], ['dy', T('Cổ tức (%)', 'Div. yield (%)')], ['mcb', T('Vốn hóa (tỷ $)', 'Mkt cap ($bn)')]].map(function (r) { return '<div class="an-fs"><h4>' + r[1] + '</h4><div class="an-rg"><input type="number" step="any" data-n="' + r[0] + '-min" placeholder="' + T('từ', 'from') + '"><input type="number" step="any" data-n="' + r[0] + '-max" placeholder="' + T('đến', 'to') + '"></div></div>'; }).join('') +
           [['roa', 'ROA ≥'], ['nm', T('Biên LN ≥', 'Net margin ≥')], ['gm', T('Biên gộp ≥', 'Gross margin ≥')], ['rg', T('Tăng DT 3 năm ≥', 'Rev. growth 3y ≥')], ['pg', T('Tăng LN 3 năm ≥', 'Profit growth 3y ≥')]].map(function (r) { return '<div class="an-fs"><h4>' + r[1] + '</h4><input type="number" step="any" data-n="' + r[0] + '-min"></div>'; }).join('') +
           '<div class="an-fs"><h4>' + T('Nợ/VCSH ≤', 'D/E ≤') + '</h4><input type="number" step="any" data-n="de-max"></div><label class="an-chk"><input type="checkbox" data-n="fcf3"> ' + T('FCF dương 3 năm liền', 'FCF positive 3 years in a row') + '</label>' +

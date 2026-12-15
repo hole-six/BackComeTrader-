@@ -1,0 +1,12 @@
+:where(html[dir=rtl]) .db-fx{right:auto;left:-9rem}
+:where(html[dir=rtl]) .db-art{right:auto;left:1.25rem}
+@media (min-width: 640px){:where(html[dir=rtl]) .db-art{right:auto;left:1.75rem}}
+:where(html[dir=rtl]) .dw-top{padding-right:0;padding-left:5.5rem}
+@media (min-width: 640px){:where(html[dir=rtl]) .dw-top{padding-right:0;padding-left:9rem}}
+:where(html[dir=rtl]) .db-cur{margin-right:0;margin-left:.15rem}
+:where(html[dir=rtl]) .db-mask{transform-origin:right center}
+:where(html[dir=rtl]) .dact-r{text-align:left}
+:where(html[dir=rtl]) .dfy-slide{padding:1rem 1.125rem 1.5rem 7.25rem}
+:where(html[dir=rtl]) .dfy-slide img{right:auto;left:.875rem}
+:where(html[dir=rtl]) .dfy-dots{left:auto;right:1.125rem}
+:where(html[dir=rtl]) .dfy-item{text-align:right}

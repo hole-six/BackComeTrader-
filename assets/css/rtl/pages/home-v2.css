@@ -1,0 +1,2 @@
+:where(html[dir=rtl]) .hm-stats > div + div{border-left:0;border-right:1px solid var(--color-hairline)}
+:where(html[dir=rtl]) .hv-card:hover .hv-card__go,:where(html[dir=rtl]) .hv-card:focus-visible .hv-card__go{translate:-2px 0}

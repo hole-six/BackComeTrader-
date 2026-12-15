@@ -1,0 +1,83 @@
+:where(html[dir=rtl]) .h3-halo{left:auto;right:50%;transform:translate(50%, -50%)}
+:where(html[dir=rtl]) .h3-scene__main{right:auto;left:max(-230px, calc(50% - 950px))}
+:where(html[dir=rtl]) .h3-scene__a{left:auto;right:max(-40px, calc(50% - 760px));rotate:14deg}
+:where(html[dir=rtl]) .h3-scene__b{left:auto;right:max(40px, calc(50% - 640px));rotate:-12deg}
+@media (max-width: 1023.98px){:where(html[dir=rtl]) .h3-scene__main{right:auto;left:-34%}
+:where(html[dir=rtl]) .h3-scene__a{left:auto;right:-10%}}
+:where(html[dir=rtl]) .h3-chips .hm-badge{padding:3px 3px 3px 14px}
+:where(html[dir=rtl]) .bct-title__s{padding-left:0;padding-right:18px}
+:where(html[dir=rtl]) .bdx-node__port{left:auto;right:50%;translate:50% 0}
+:where(html[dir=rtl]) .bdx-row{padding:12px 18px 14px 16px}
+:where(html[dir=rtl]) .bdx-row::before{left:auto;right:0;border-radius:3px 0 0 3px}
+:where(html[dir=rtl]) .bct-pick{text-align:right}
+:where(html[dir=rtl]) .bct-sel select{padding:0 14px 0 38px}
+:where(html[dir=rtl]) .bct-sel svg{right:auto;left:14px}
+:where(html[dir=rtl]) .bct-meta{margin-left:0;margin-right:auto}
+@media (max-width: 639.98px){:where(html[dir=rtl]) .bdx-row{padding:10px 14px 12px 12px}}
+:where(html[dir=rtl]) .h3-ticker__list > li + li{border-left:0;border-right:1px solid var(--color-hairline)}
+@media (max-width: 1023.98px){:where(html[dir=rtl]) .h3-ticker__list > li:first-child{padding-left:0;padding-right:0}}
+:where(html[dir=rtl]) .hxe-node{padding:11px 11px 11px 16px}
+:where(html[dir=rtl]) .hxe-node__t .v3-new{margin-left:0;margin-right:6px}
+@media (min-width: 1024px){:where(html[dir=rtl]) .hxe-col--l .hxe-node__port{right:auto;left:-5px}
+:where(html[dir=rtl]) .hxe-col--r .hxe-node{padding:11px 16px 11px 11px;text-align:left}
+:where(html[dir=rtl]) .hxe-col--r .hxe-node__port{left:auto;right:-5px}
+:where(html[dir=rtl]) .hxe-col--l > li:nth-child(1),:where(html[dir=rtl]) .hxe-col--l > li:nth-child(6){margin-right:0;margin-left:36px}
+:where(html[dir=rtl]) .hxe-col--l > li:nth-child(2),:where(html[dir=rtl]) .hxe-col--l > li:nth-child(5){margin-right:0;margin-left:12px}
+:where(html[dir=rtl]) .hxe-col--r > li:nth-child(1),:where(html[dir=rtl]) .hxe-col--r > li:nth-child(6){margin-left:0;margin-right:36px}
+:where(html[dir=rtl]) .hxe-col--r > li:nth-child(2),:where(html[dir=rtl]) .hxe-col--r > li:nth-child(5){margin-left:0;margin-right:12px}}
+@media (max-width: 1023.98px){:where(html[dir=rtl]) .hxe::after{left:auto;right:50%;translate:50% 0}
+:where(html[dir=rtl]) .hxe-col > li:nth-child(odd) .hxe-node__port{right:auto;left:-10px}
+:where(html[dir=rtl]) .hxe-col > li:nth-child(even) .hxe-node__port{left:auto;right:-10px}}
+:where(html[dir=rtl]) .cy-center{left:auto;right:50%;translate:50% -50%}
+:where(html[dir=rtl]) .cy-node,:where(html[dir=rtl]) .cy-edge{left:auto;right:var(--x)}
+:where(html[dir=rtl]) .cy-node{translate:50% -36px}
+:where(html[dir=rtl]) .cy-edge{translate:50% -50%}
+@media (max-width: 639.98px){:where(html[dir=rtl]) .cy-center{left:auto;right:auto}
+:where(html[dir=rtl]) .cy-list{padding-right:0;padding-left:44px}
+:where(html[dir=rtl]) .cy-list::before{left:auto;right:27px}
+:where(html[dir=rtl]) .cy-list::after{border-left:0;right:auto;left:8px;border-right:0;border-radius:18px 0 0 18px}
+:where(html[dir=rtl]) .cy-node,:where(html[dir=rtl]) .cy-edge{left:auto;right:auto}
+:where(html[dir=rtl]) .cy-node{text-align:right}
+:where(html[dir=rtl]) .cy-node--broker::after{border-left:0;right:auto;left:-36px;border-right:2px solid var(--gold-500);rotate:-45deg}
+:where(html[dir=rtl]) .cy-edge{margin:12px 8px 12px 0}
+:where(html[dir=rtl]) .cy-edge__arrow{rotate:-90deg}}
+@keyframes cy-nudge{0%, 100%{transform:translateX(0)}50%{transform:translateX(-3px)}}
+:where(html[dir=rtl]) .h3-tl::before,:where(html[dir=rtl]) .h3-tl::after{left:auto;right:31px}
+@media (min-width: 1024px){:where(html[dir=rtl]) .h3-tl::after{transform-origin:right}
+:where(html[dir=rtl]) .h3-tl__dot{left:auto;right:0}}
+:where(html[dir=rtl]) .h3-plan__badge{left:auto;right:28px}
+:where(html[dir=rtl]) .h3-plan__v span{margin-left:0;margin-right:4px}
+:where(html[dir=rtl]) .h3-plan__rows dd{text-align:left}
+@media (min-width: 1024px){:where(html[dir=rtl]) .h3 .xp-card__rate{text-align:right}
+:where(html[dir=rtl]) .h3 .xp-kpi{border-left:0!important;border-right:0!important}}
+:where(html[dir=rtl]) .h3-duel__bar{padding:8px 24px 8px 8px}
+:where(html[dir=rtl]) .h3 .h3-duel__est{padding-right:0;padding-left:16px}
+:where(html[dir=rtl]) .h3-duel__halo{right:auto;left:-20%}
+:where(html[dir=rtl]) .h3-duel__fill{inset:4px 4px 4px auto}
+:where(html[dir=rtl]) .is-full .h3-duel__fill{right:auto;left:4px;transform-origin:right}
+:where(html[dir=rtl]) .h3-stats .hm-stats > div,:where(html[dir=rtl]) .h3-stat{border-left:0;border-right:1px solid var(--color-hairline)}
+:where(html[dir=rtl]) .h3-stats .hm-stats > div:first-child{padding-left:0;padding-right:24px}
+@media (max-width: 1023.98px){:where(html[dir=rtl]) .h3-stats .hm-stats > div:nth-child(odd),:where(html[dir=rtl]) .h3-stat--award{border-left:0;border-right:0}}
+@media (min-width: 1024px){:where(html[dir=rtl]) .h3-stats .hm-stats > div:first-child{border-left:0;border-right:0}}
+:where(html[dir=rtl]) .h3-why__halo{left:auto;right:30%;transform:translate(50%, -50%)}
+:where(html[dir=rtl]) .h3-why__scene{left:auto;right:0}
+:where(html[dir=rtl]) .h3 .h3-why__row::before{left:auto;right:0}
+:where(html[dir=rtl]) .h3-why__logo{padding:0 6px 0 14px}
+:where(html[dir=rtl]) .h3-spot__q{right:auto;left:22px}
+:where(html[dir=rtl]) .h3 .h3-msg figcaption b{margin-right:0;margin-left:6px}
+:where(html[dir=rtl]) .h3 .h3-msg blockquote{margin:0 20px 0 0;border-radius:20px 6px 20px 20px}
+:where(html[dir=rtl]) .h3-index__row:hover .h3-index__go{translate:-4px 0}
+:where(html[dir=rtl]) .h3-blog__cats .v3-link{margin-left:0;margin-right:4px}
+:where(html[dir=rtl]) .h3 .h3-faq__item .fq-a{padding:0 66px 22px 24px}
+:where(html[dir=rtl]) .h3-final__pick{padding:12px 12px 12px 14px}
+:where(html[dir=rtl]) .h3-final__halo{left:auto;right:50%;transform:translate(50%, -50%)}
+:where(html[dir=rtl]) .h3-final__ring{left:auto;right:50%;transform:translate(50%, -50%)}
+:where(html[dir=rtl]) .h3-final__img{left:auto;right:50%;translate:50% -52%}
+:where(html[dir=rtl]) .h3-final__coin{right:auto;left:12%;rotate:-16deg}
+:where(html[dir=rtl]) .h3-final__chip{left:auto;right:50%;translate:50% 0}
+@media (max-width: 1023.98px){:where(html[dir=rtl]) .h3-final__coin{right:auto;left:14%}}
+:where(html[dir=rtl]) .h3-pt__achv li{padding:8px 8px 8px 12px}
+:where(html[dir=rtl]) .h3-pt__achv b{margin-right:0;margin-left:6px}
+@media (min-width: 1024px){:where(html[dir=rtl]) .h3 .tw-track > .h3-msg:nth-child(even){margin-left:0;margin-right:auto}
+:where(html[dir=rtl]) .h3 .tw-track > .h3-msg:nth-child(even) figcaption{text-align:left}
+:where(html[dir=rtl]) .h3 .tw-track > .h3-msg:nth-child(even) blockquote{margin:0 0 0 20px;border-radius:6px 20px 20px 20px}}

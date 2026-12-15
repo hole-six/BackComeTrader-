@@ -1,0 +1,33 @@
+:where(html[dir=rtl]) .sv3-hero__art{right:auto;left:max(-120px, calc(50% - 840px))}
+:where(html[dir=rtl]) .sv3-hero__coin{left:auto;right:max(-30px, calc(50% - 760px));rotate:16deg}
+@media (max-width: 1100px){:where(html[dir=rtl]) .sv3-hero__art{right:auto;left:-18%}
+:where(html[dir=rtl]) .sv3-hero__coin{left:auto;right:-8%}}
+:where(html[dir=rtl]) .sv3-instr{text-align:right}
+:where(html[dir=rtl]) .sv3 .sv3-tile.b-xl > img{right:auto;left:2%}
+@media (max-width: 639.98px){:where(html[dir=rtl]) .sv3 .sv3-tile.b-xl > img{right:auto;left:auto}}
+@media (min-width: 1024px){:where(html[dir=rtl]) .sv3 .sv3-tg .sv3-b4 > :first-child > a::after,:where(html[dir=rtl]) .sv3 .sv3-who .sv3-b4 > :first-child::after{right:auto;left:-2%}}
+:where(html[dir=rtl]) .sv3 .sv3-tl > li{text-align:right}
+:where(html[dir=rtl]) .sv3 .sv3-tl > li::before{padding-right:0;padding-left:14px}
+:where(html[dir=rtl]) .sv3 .sv3-tl .sv3-tl__ic{right:auto;left:0}
+:where(html[dir=rtl]) .sv3 .sv3-tl > li :is(h3, h2){text-align:right}
+:where(html[dir=rtl]) .sv3 .sv3-tl > li p{text-align:right}
+@media (max-width: 899.98px){:where(html[dir=rtl]) .sv3 .sv3-tl,:where(html[dir=rtl]) .sv3 .sv3-tl--4{padding-left:0;padding-right:0}
+:where(html[dir=rtl]) .sv3 .sv3-tl::before{right:30px;left:auto}
+:where(html[dir=rtl]) .sv3 .sv3-tl > li :is(h3, h2){padding-right:0;padding-left:60px}}
+:where(html[dir=rtl]) .sv3 .sv3-rail > li{padding:44px 0 0 24px!important}
+:where(html[dir=rtl]) .sv3 .sv3-rail > li::before{left:auto;right:0}
+@media (max-width: 899.98px){:where(html[dir=rtl]) .sv3 .sv3-rail{padding-left:0;padding-right:28px}
+:where(html[dir=rtl]) .sv3 .sv3-rail::before{right:7px;left:auto}
+:where(html[dir=rtl]) .sv3 .sv3-rail > li::before{left:auto;right:-28px}}
+:where(html[dir=rtl]) .sv3 .sv3-index--links > li > a > *:last-child{margin-left:0;margin-right:auto}
+:where(html[dir=rtl]) .sv3 .sv3-cta__copy{text-align:right}
+:where(html[dir=rtl]) .sv3 .sv3-strip .st-text-11{text-align:right}
+:where(html[dir=rtl]) .sv3 .sv3-deck__art .bc-pt-badge-a{left:auto;right:18px}
+:where(html[dir=rtl]) .sv3 .sv3-deck__art .bc-pt-badge-b{left:18px;right:auto}
+:where(html[dir=rtl]) .sv3 .sv3-statement__p{border-left:0;padding-left:0;padding-right:24px;border-right:2px solid var(--gold-500)}
+:where(html[dir=rtl]) .sv3 .sv3-duo > section{text-align:right}
+:where(html[dir=rtl]) .sv3-legal .bc-ldoc-toc a{padding:8px 6px 8px 12px}
+:where(html[dir=rtl]) .sv3-simple .bc-simple-title{text-align:center!important}
+:where(html[dir=rtl]) .sv3 .sv3-perks > li:first-child{background:radial-gradient(90% 70% at 10% 0%, color-mix(in srgb, var(--gold-500) 16%, transparent), transparent 62%), url(/assets/img/icons3d/bc-ic-percent-256.webp) left 20px top 20px / 96px no-repeat, var(--color-surface-1)}
+:where(html[dir=rtl]) .sv3.fx-page .sv3-read .bc-seo-page > ol.sv3-tl > li::before{padding-right:0;padding-left:14px}
+@media (min-width: 1024px){:where(html[dir=rtl]) .sv3 .sv3-b4 > :nth-child(1) .su-ic{right:auto;left:32px}}

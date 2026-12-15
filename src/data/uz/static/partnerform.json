@@ -1,0 +1,60 @@
+{
+ "copy": {
+  "locale": "uz",
+  "legend": "Siz kimsiz",
+  "types": [
+   {
+    "key": "kol",
+    "label": "KOL / Kontent yaratuvchi"
+   },
+   {
+    "key": "community",
+    "label": "Hamjamiyat egasi"
+   },
+   {
+    "key": "ib",
+    "label": "IB / Sub-IB"
+   },
+   {
+    "key": "edu",
+    "label": "Ta’limchi"
+   },
+   {
+    "key": "other",
+    "label": "Boshqa"
+   }
+  ],
+  "name": "To‘liq ism",
+  "namePh": "Alex Morgan",
+  "email": "E-pochta",
+  "emailPh": "you@email.com",
+  "phone": "Telefon raqami",
+  "phonePh": "+1 555 123 4567",
+  "telegram": "Telegram (agar bo‘lsa)",
+  "telegramPh": "@username",
+  "submit": "Arizani yuborish",
+  "sending": "Yuborilmoqda…",
+  "note": [
+   "Ma’lumotlaringiz bilan ishlash tartibi bilan tanishing: ",
+   {
+    "href": "/uz/privacy-policy",
+    "text": "Maxfiylik siyosati"
+   },
+   "."
+  ],
+  "okTitle": "Ariza qabul qilindi",
+  "okText": "BackComTrader hamkorlik jamoasi siz bilan Telegram yoki e-pochta orqali bog‘lanadi.",
+  "okMore": [
+   "Tezroq javob kerakmi? Yozing: ",
+   {
+    "href": "/uz/go/telegram",
+    "text": "Telegramdagi @backcomtrader_vn"
+   },
+   "."
+  ],
+  "errInvalid": "Iltimos, ismingiz, e-pochtangiz va telefon raqamingizni tekshiring.",
+  "errTooMany": "Siz hozirgina bir nechta so‘rov yubordingiz. Bir necha daqiqadan keyin qayta urinib ko‘ring yoki Telegramda @backcomtrader_vn manziliga yozing.",
+  "errFailed": "Yuborib bo‘lmadi. Iltimos, qayta urinib ko‘ring yoki Telegramda @backcomtrader_vn manziliga yozing.",
+  "exchangePrefix": "Hamkor"
+ }
+}

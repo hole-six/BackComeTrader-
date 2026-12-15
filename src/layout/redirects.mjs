@@ -29,10 +29,10 @@ const CHECKER = { vi: '/vi/tools/kiem-tra-tai-khoan', en: '/en/tools/account-che
 export function redirectTarget(path) {
   const p = path.replace(/\/+$/, '');
   if (EXACT[p]) return EXACT[p];
-  let m = /^\/(vi|en)\/go\/([a-z]+)$/.exec(p);
-  if (m && GO[m[2]]) return GO[m[2]];
-  m = /^\/(vi|en)\/([a-z0-9]+)-checker$/.exec(p); // 301 -> account checker with ?san=<broker>
-  if (m) return `${CHECKER[m[1]]}?san=${m[2]}`;
+  let m = /^\/[a-z]{2}\/go\/([a-z]+)$/.exec(p); // any site language (src/config/langs.mjs)
+  if (m && GO[m[1]]) return GO[m[1]];
+  m = /^\/([a-z]{2})\/([a-z0-9]+)-checker$/.exec(p); // 301 -> account checker with ?san=<broker>
+  if (m) return `${CHECKER[m[1]] || `/${m[1]}/tools/account-checker`}?san=${m[2]}`;
   // 301 -> /en/exchange/<slug>; verified list only, other /en/backcom-* paths are real articles
   m = /^\/en\/backcom-(binance|okx|bybit|bingx|kucoin|mexc|bitget)$/.exec(p);
   if (m) return `/en/exchange/${m[1]}`;
@@ -41,7 +41,7 @@ export function redirectTarget(path) {
 
 // Rewrite href="..." attributes whose path is a known redirect. Keeps a #hash when the target has none.
 export function applyRedirects(html) {
-  return html.replace(/(\shref=)(["'])(\/(?:vi|en)\/[^"'#?\s]*)([?#][^"']*)?\2/g, (all, a, q, path, rest = '') => {
+  return html.replace(/(\shref=)(["'])(\/[a-z]{2}\/[^"'#?\s]*)([?#][^"']*)?\2/g, (all, a, q, path, rest = '') => {
     const t = redirectTarget(path);
     if (!t) return all;
     const hash = rest.includes('#') ? rest.slice(rest.indexOf('#')) : '';

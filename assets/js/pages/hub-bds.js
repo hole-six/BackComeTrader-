@@ -100,8 +100,8 @@
   var LINE_PAL = ['#FFC72C', '#6CB4FF', '#33D17A', '#FF5F57', '#a78bfa', '#FF9F1A', '#4dd0e1', '#f06292', '#9BD65A', '#ba68c8', '#ffd457', '#4fc3f7', '#81c784', '#e57373', '#90a4ae', '#ffb74d', '#7986cb'];
 
   function mount(el, ctx) {
-    var L = ctx.lang === 'en' ? 'en' : 'vi', T = function (vi, en) { return L === 'en' ? en : vi; }, signal = ctx.signal;
-    var NF = L === 'en' ? 'en-US' : 'vi-VN', nf1 = new Intl.NumberFormat(NF, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    var L = ctx.lang !== 'vi' ? 'en' : 'vi', T = function (vi, en) { return L !== 'vi' ? en : vi; }, signal = ctx.signal;
+    var NF = L !== 'vi' ? 'en-US' : 'vi-VN', nf1 = new Intl.NumberFormat(NF, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
     function f1(v) { return v == null || !isFinite(v) ? '—' : nf1.format(v); }
     var CATN = { dat: T('Đất', 'Land'), 'nha-rieng': T('Nhà riêng', 'House'), 'chung-cu': T('Chung cư', 'Apartment') };
     var cache = {};

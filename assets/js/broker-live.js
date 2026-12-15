@@ -24,7 +24,7 @@
   var d = document, w = window;
   if (w.BCBrokers) return;
   var KEY = 'bc_brokers_live_v1', TTL = 5 * 60 * 1000, API = '/api/public/brokers';
-  var lang = /^en/i.test(d.documentElement.getAttribute('lang') || '') ? 'en' : 'vi';
+  var lang = /^vi/i.test(d.documentElement.getAttribute('lang') || 'vi') ? 'vi' : 'en'; // every language but Vietnamese reads the English fields
   var $$ = function (s, r) { return Array.prototype.slice.call((r || d).querySelectorAll(s)); };
   var BL = { list: null, ready: null, apply: function () { if (BL.list) apply(BL.list); } };
   w.BCBrokers = BL;
@@ -93,13 +93,20 @@
   /** plain-text elements only (an element with child elements keeps its markup) */
   function setText(el, s) { if (s == null || s === '' || el.children.length) return; if (el.textContent !== s) el.textContent = s; }
   function setAttr(el, a, v) { if (v != null && el.getAttribute(a) !== v) el.setAttribute(a, v); }
-  var CAD = { vi: { daily: ['Hằng ngày', 'Hàng ngày'], weekly: ['Hằng tuần', 'Hàng tuần'], monthly: ['Hằng tháng', 'Hàng tháng'] }, en: { daily: ['Daily'], weekly: ['Weekly'], monthly: ['Monthly'] } };
+  var CAD_VI = { daily: ['Hằng ngày', 'Hàng ngày'], weekly: ['Hằng tuần', 'Hàng tuần'], monthly: ['Hằng tháng', 'Hàng tháng'] };
+  /** cadence label of a language that is not Vietnamese: BC.t (English text inline, other languages from src/data/<code>/ui-brokers-js.json) */
+  function cadNative(c) {
+    var BC = w.BC; if (!BC || !BC.t) return null;
+    return c === 'daily' ? BC.t('brokers.cad.daily', 'Hằng ngày', 'Daily') : c === 'weekly' ? BC.t('brokers.cad.weekly', 'Hằng tuần', 'Weekly') : c === 'monthly' ? BC.t('brokers.cad.monthly', 'Hằng tháng', 'Monthly') : null;
+  }
   /** cadence label in the wording the slot already uses ("Hằng ngày" vs "Hàng ngày") */
   function cadLabel(c, old) {
-    var v = CAD[lang][c]; old = String(old || '').trim();
+    old = String(old || '').trim();
+    if (lang !== 'vi') { var n = cadNative(c); return n == null ? old : n; }
+    var v = CAD_VI[c];
     if (!v) return old;
     if (v.indexOf(old) >= 0) return old;
-    return lang === 'vi' && /^Hàng/.test(old) ? v[1] : v[0];
+    return /^Hàng/.test(old) ? v[1] : v[0];
   }
   function tierText(b, old) {
     var t = defType(b); if (!t) return null;
@@ -288,6 +295,9 @@
       }
     }).observe(d.body, { childList: true, subtree: true });
   }
+
+  // a translated language gets its cadence words after /assets/i18n/<code>.json arrived
+  if (w.BC && w.BC.i18n && w.BC.i18n.ready) w.BC.i18n.ready(function () { if (BL.list) apply(BL.list); });
 
   var hit = cached();
   BL.ready = new Promise(function (res) {

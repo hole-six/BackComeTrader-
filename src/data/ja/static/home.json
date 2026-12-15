@@ -1,0 +1,2954 @@
+{
+ "hero": {
+  "avatars": [
+   "/brand/avatars/bull-trader.webp",
+   "/brand/avatars/whale-trader.webp",
+   "/brand/avatars/fox-scalper.webp",
+   "/brand/avatars/cat-daytrader.webp"
+  ],
+  "badgeCount": "10K+",
+  "badgeText": "人のトレーダーがBackComTraderを信頼",
+  "h1a": "リベート",
+  "h1b": "トレーダーのために",
+  "h1html": "業界をリードする<span class=\"bc-grad-text\">リベート</span>プラットフォーム<span class=\"hm-h1__b\">トレーダーのために</span>",
+  "sub": "BackComTraderのパートナーコードで、ForexはIBコミッションの最大100%、暗号資産（Crypto）は取引手数料の最大60%をリベートとして還元。自動・透明・生涯にわたって受け取れます。",
+  "ctas": [
+   {
+    "text": "対応ブローカーを見る",
+    "href": "#san"
+   },
+   {
+    "text": "無料相談を受ける",
+    "href": "/ja/rebate-signup"
+   }
+  ],
+  "stats": [
+   {
+    "label": "リベート提携ブローカー",
+    "value": "3"
+   },
+   {
+    "label": "エコシステムのサービス",
+    "value": "12"
+   },
+   {
+    "label": "対応言語",
+    "value": "15"
+   }
+  ],
+  "calcTitle": "あなたに戻る金額はいくら？",
+  "sticky": "ブローカーを選んでリベートを受け取る"
+ },
+ "what": {
+  "h2": "Backcomとは？",
+  "p": [
+   "Backcom（Back Commission）は、Forexおよび暗号資産取引向けのリベートプログラムです。取引手数料の一部が、ブローカーの紹介パートナー（Introducing Broker：IB）を通じてトレーダーに還元されます。",
+   "BackComTraderは、数多くの大手・有名取引所と提携する、マーケットをリードする取引リベートサービスです。当社経由でBackcomに登録すると、最高水準のレートで、期限なくリベートを受け取れます。"
+  ],
+  "ctas": [
+   {
+    "text": "対応ブローカーを見る",
+    "href": "#san"
+   },
+   {
+    "text": "無料相談を受ける",
+    "href": "/ja/rebate-signup"
+   }
+  ],
+  "readLabel": "参加無料 · 生涯リベート · 19社以上の提携ブローカー",
+  "read": {
+   "text": "",
+   "href": null
+  },
+  "note": "",
+  "cycleSvg": "<svg aria-hidden=\"true\" viewBox=\"0 0 400 400\"><defs><linearGradient id=\"bc-cycle-grad\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop></linearGradient></defs><g><path d=\"M 61.92 223.11 A 140 140 0 0 1 101.01 101.01\" fill=\"none\" stroke-width=\"10\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-halo\"></path><path d=\"M 61.92 223.11 A 140 140 0 0 1 101.01 101.01\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-ring\"></path><path d=\"M 61.92 223.11 A 140 140 0 0 1 101.01 101.01\" fill=\"none\" stroke-width=\"3.5\" stroke-linecap=\"round\" pathLength=\"100\" class=\"bc-cycle-run\" style=\"animation-delay:0.5s\"></path><path d=\"M -7 -6 L 7 0 L -7 6 Z\" transform=\"translate(96.62 105.60) rotate(312.4)\" fill=\"url(#bc-cycle-grad)\"></path></g><g><path d=\"M 298.99 101.01 A 140 140 0 0 1 338.08 223.11\" fill=\"none\" stroke-width=\"10\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-halo\"></path><path d=\"M 298.99 101.01 A 140 140 0 0 1 338.08 223.11\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-ring\"></path><path d=\"M 298.99 101.01 A 140 140 0 0 1 338.08 223.11\" fill=\"none\" stroke-width=\"3.5\" stroke-linecap=\"round\" pathLength=\"100\" class=\"bc-cycle-run\" style=\"animation-delay:1.7s\"></path><path d=\"M -7 -6 L 7 0 L -7 6 Z\" transform=\"translate(338.99 216.82) rotate(456.9)\" fill=\"url(#bc-cycle-grad)\"></path></g><g><path d=\"M 276.76 317.08 A 140 140 0 0 1 123.24 317.08\" fill=\"none\" stroke-width=\"10\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-halo\"></path><path d=\"M 276.76 317.08 A 140 140 0 0 1 123.24 317.08\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-ring\"></path><path d=\"M 276.76 317.08 A 140 140 0 0 1 123.24 317.08\" fill=\"none\" stroke-width=\"3.5\" stroke-linecap=\"round\" pathLength=\"100\" class=\"bc-cycle-run\" style=\"animation-delay:2.9s\"></path><path d=\"M -7 -6 L 7 0 L -7 6 Z\" transform=\"translate(128.63 320.44) rotate(570.65)\" fill=\"url(#bc-cycle-grad)\"></path></g></svg>",
+  "amount": "+$398",
+  "caption": "/月 · 例：Exnessで50ロット",
+  "chips": [
+   {
+    "text": "取引して手数料を支払う",
+    "style": "left:16.666147012485254%;top:39.32974953401963%;transform:translate(-12%, -50%)"
+   },
+   {
+    "text": "ブローカーがIBコミッションを支払う",
+    "style": "left:83.33385298751475%;top:39.32974953401963%;transform:translate(-88%, -50%)"
+   },
+   {
+    "text": "最大100%があなたに戻る",
+    "style": "left:50.000000000000014%;top:85%;transform:translate(-50%, -50%)"
+   }
+  ],
+  "cards": [
+   {
+    "style": "left:49.99999999999999%;top:15%",
+    "title": "ブローカー",
+    "desc": "取引で手数料（スプレッド／コミッション）が発生します",
+    "svg": "<svg viewBox=\"4 4 25.5 25.5\" aria-hidden=\"true\"><defs><linearGradient id=\"bc-broker3d-face\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop><stop offset=\"45%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#C99400\" style=\"stop-color:var(--gold-700)\"></stop></linearGradient></defs><g transform=\"translate(1.56 1.56)\" fill=\"hsl(40 100% 16%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.43 1.43)\" fill=\"hsl(40 100% 17%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.30 1.30)\" fill=\"hsl(40 100% 18%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.17 1.17)\" fill=\"hsl(40 100% 20%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.04 1.04)\" fill=\"hsl(40 100% 21%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.91 0.91)\" fill=\"hsl(40 100% 22%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.78 0.78)\" fill=\"hsl(40 100% 23%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.65 0.65)\" fill=\"hsl(40 100% 24%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.52 0.52)\" fill=\"hsl(40 100% 25%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.39 0.39)\" fill=\"hsl(40 100% 27%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.26 0.26)\" fill=\"hsl(40 100% 28%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.13 0.13)\" fill=\"hsl(40 100% 29%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g fill=\"url(#bc-broker3d-face)\" stroke=\"rgb(255 255 255 / 0.45)\" stroke-width=\"0.12\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g></svg>",
+    "avatar": null,
+    "wide": true
+   },
+   {
+    "style": "left:80.31088913245536%;top:67.5%",
+    "title": "BackComTrader",
+    "desc": "公式IB — ブローカーがコミッションを支払います",
+    "svg": "<svg viewBox=\"2 2 60 60\" aria-hidden=\"true\"><defs><linearGradient id=\"bct-mark-face\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop><stop offset=\"45%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#C99400\" style=\"stop-color:var(--gold-700)\"></stop></linearGradient></defs><g transform=\"translate(1.6 1.8)\" opacity=\".9\"><g fill=\"none\" stroke=\"#5C4508\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"#5C4508\" stroke=\"#5C4508\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></g><g fill=\"none\" stroke=\"url(#bct-mark-face)\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"url(#bct-mark-face)\" stroke=\"url(#bct-mark-face)\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></svg>",
+    "avatar": null,
+    "wide": false
+   },
+   {
+    "style": "left:19.689110867544645%;top:67.5%",
+    "title": "あなた",
+    "desc": "BackComTraderのコードで登録します",
+    "svg": "",
+    "avatar": "/brand/avatars/bull-trader.webp",
+    "wide": false
+   }
+  ]
+ },
+ "exHead": {
+  "allText": "すべての取引所",
+  "allHref": "/ja/broker"
+ },
+ "cmpHead": {
+  "h2": "リベートあり vs なし",
+  "sub": "同じ取引量でも、リベートを受け取れば1取引あたりのコストを抑えられます。"
+ },
+ "steps": {
+  "h2": "リベートまでの3ステップ",
+  "items": [
+   {
+    "n": "01",
+    "title": "口座を登録",
+    "desc": "BackComTraderの紹介コードでブローカー口座を開設するか、パートナー（IB）を切り替えて、リベートを有効にします。",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\"><path d=\"M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM3.5 20a6.5 6.5 0 0 1 11-4.7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"18\" cy=\"17\" r=\"3.6\" fill=\"color-mix(in srgb, var(--color-accent) 22%, transparent)\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><path d=\"M18 15.4v3.2M16.4 17h3.2\" fill=\"none\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>"
+   },
+   {
+    "n": "02",
+    "title": "UIDを連携",
+    "desc": "ブローカーのUIDをBackComTrader Appに連携すると、システムがリベートを自動で計算し、スケジュールどおりに支払います。ガイドを見る",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\"><path d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2\" fill=\"none\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>"
+   },
+   {
+    "n": "03",
+    "title": "取引してリベートを受け取る",
+    "desc": "いつもどおり取引するだけで、生涯リベートを獲得できます。すべての取引が対象で、わずか$0.01の取引でもリベートが付きます。",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\"><path d=\"M4 7.5A2.5 2.5 0 0 1 6.5 5H17v3M4 7.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 1 4 7.5Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"16\" cy=\"13.5\" r=\"2.4\" fill=\"color-mix(in srgb, var(--color-accent) 22%, transparent)\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle></svg>"
+   }
+  ],
+  "foot": [
+   "一度登録すれば、リベートは一生涯",
+   "設定はわずか数分で完了します。"
+  ]
+ },
+ "app": {
+  "h2": "透明性の高いリベート体験",
+  "sub": "すべてのリベートはBackComTrader Appで確認できます。取引所別・日別に、いつでも照会可能です。",
+  "eyebrow": "対応プラットフォーム：Web · Android · iOS",
+  "title": "BackComTrader App",
+  "desc": "リベートをリアルタイムで追跡し、日々の手数料や取引量を確認。ウォレットと出金もひとつの画面で管理できます。",
+  "platforms": [
+   {
+    "name": "Web",
+    "status": "提供中",
+    "on": true,
+    "img": null,
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"></path></svg>"
+   },
+   {
+    "name": "Android",
+    "status": "近日公開",
+    "on": false,
+    "img": "/brand/google-play-logo.png",
+    "svg": ""
+   },
+   {
+    "name": "iOS",
+    "status": "近日公開",
+    "on": false,
+    "img": "/brand/apple-logo.png",
+    "svg": ""
+   }
+  ],
+  "platformsLabel": "対応プラットフォーム",
+  "cta": {
+   "text": "BackComTrader Appを開く",
+   "href": "/app"
+  },
+  "img": "/brand/app-mockup-v2.webp",
+  "alt": "スマートフォン上のBackComTrader App：残高、ウォレットへのリベート、出金",
+  "chips": [
+   {
+    "text": "IBコミッション最大100%",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><g><circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><path d=\"M9 15l6-6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"9.2\" cy=\"9.2\" r=\"1.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><circle cx=\"14.8\" cy=\"14.8\" r=\"1.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle></g></svg>"
+   },
+   {
+    "text": "最高水準のリベート率",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><path d=\"M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Zm0 2H4v1a3 3 0 0 0 3 3m10-4h3v1a3 3 0 0 1-3 3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>"
+   },
+   {
+    "text": "すべての取引がリベート対象",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><g><path d=\"M4 6h9M4 12h9M4 18h9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"m16 6 1.5 1.5L20.5 4.5M16 12l1.5 1.5 3-3M16 18l1.5 1.5 3-3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></g></svg>"
+   },
+   {
+    "text": "透明なトラッキング",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><g><path d=\"M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle></g></svg>"
+   }
+  ]
+ },
+ "why": {
+  "h2": "BackComTraderが選ばれる理由",
+  "sub": "リベートを最大化するために必要なものがすべて揃っています。透明性が高く、柔軟で、生涯続きます。",
+  "stats": [
+   {
+    "value": "19+",
+    "sr": "19+",
+    "svg": "",
+    "title": "19社以上の取引所に対応",
+    "desc": "19社以上のCrypto・Forexトップブローカーの公式パートナー。ご利用のすべての取引所でリベートを受け取れます。"
+   },
+   {
+    "value": "",
+    "sr": "∞",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"24 4 88 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"10\" stroke-linecap=\"round\"><path d=\"M30 28c0-11 8-18 17-18 16 0 23 36 41 36 9 0 17-7 17-18s-8-18-17-18c-18 0-25 36-41 36-9 0-17-7-17-18Z\"></path></svg>",
+    "title": "生涯リベート",
+    "desc": "リベートは一生涯。最低取引量の条件はなく、取引するだけでリベートが付きます。"
+   },
+   {
+    "value": "24/7",
+    "sr": "",
+    "svg": "",
+    "title": "24時間365日サポート",
+    "desc": "いつでも対応するサポートチームが、迅速かつ丁寧にお答えします。"
+   },
+   {
+    "value": "",
+    "sr": "",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle></svg>",
+    "title": "透明なデータ",
+    "desc": "リベートの数値はすべて公開。レートや履歴をいつでも確認できます。"
+   }
+  ]
+ },
+ "eco": {
+  "h2a": "トレーダーに必要なものが、",
+  "h2b": "ひとつのエコシステムに",
+  "p": "リベート、ツール、自動売買ボット、コピートレード、コミュニティ、教育まで。すべてが1つのBackComTraderアカウントにつながります。",
+  "cta": {
+   "text": "BackComTraderを始める",
+   "href": "#san"
+  },
+  "live": "19のブローカー・取引所に対応",
+  "stars": [
+   "left:70%;top:8%",
+   "left:78%;top:13%",
+   "left:16%;top:21%",
+   "left:5%;top:46%",
+   "left:96%;top:49%",
+   "left:11%;top:74%",
+   "left:93%;top:78%",
+   "left:36%;top:92%"
+  ],
+  "hubSvg": "<svg viewBox=\"2 2 60 60\" aria-hidden=\"true\"><defs><linearGradient id=\"bct-mark-face-eco\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop><stop offset=\"45%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#C99400\" style=\"stop-color:var(--gold-700)\"></stop></linearGradient></defs><g transform=\"translate(1.6 1.8)\" opacity=\".9\"><g fill=\"none\" stroke=\"#5C4508\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"#5C4508\" stroke=\"#5C4508\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></g><g fill=\"none\" stroke=\"url(#bct-mark-face-eco)\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"url(#bct-mark-face-eco)\" stroke=\"url(#bct-mark-face-eco)\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></svg>",
+  "spokes": [
+   "--a:-90deg;--d:0s",
+   "--a:-30deg;--d:0.55s",
+   "--a:30deg;--d:1.1s",
+   "--a:90deg;--d:1.6500000000000001s",
+   "--a:150deg;--d:2.2s",
+   "--a:210deg;--d:2.75s"
+  ],
+  "nodes": [
+   {
+    "style": "--x:0.0000;--y:-1.0000;--i:0",
+    "img": "/brand/eco-rebates.webp",
+    "name": "リベート"
+   },
+   {
+    "style": "--x:0.8660;--y:-0.5000;--i:1",
+    "img": "/brand/eco-tools.webp",
+    "name": "ツール"
+   },
+   {
+    "style": "--x:0.8660;--y:0.5000;--i:2",
+    "img": "/brand/eco-ea.webp",
+    "name": "EAボット"
+   },
+   {
+    "style": "--x:0.0000;--y:1.0000;--i:3",
+    "img": "/brand/eco-copy.webp",
+    "name": "コピートレード"
+   },
+   {
+    "style": "--x:-0.8660;--y:0.5000;--i:4",
+    "img": "/brand/eco-club.webp",
+    "name": "プライベートクラブ"
+   },
+   {
+    "style": "--x:-0.8660;--y:-0.5000;--i:5",
+    "img": "/brand/eco-academy.webp",
+    "name": "アカデミー"
+   }
+  ]
+ },
+ "tw": {
+  "h2": "トレーダーの声",
+  "sub": "何千人ものトレーダーが、Facebook、Instagram、X、TikTokなどで体験を共有しています…",
+  "joinAvatars": [
+   "/brand/avatars/nft-01.webp",
+   "/brand/avatars/nft-02.webp",
+   "/brand/avatars/nft-03.webp",
+   "/brand/avatars/nft-04.webp"
+  ],
+  "joinCount": "10K+",
+  "joinLabel": "参加トレーダー",
+  "cols": [
+   [
+    {
+     "quote": "小さいロットしか取引しませんが、それでもコンスタントにリベートが入ります。手数料がずっと割引されているような感覚です 😄",
+     "name": "Emma",
+     "role": "Forexトレーダー",
+     "avatar": "/brand/avatars/nft-07.webp"
+    },
+    {
+     "quote": "設定は難しいと思っていましたが、5分で終わりました。UIDを連携したら後は放置で、月末にウォレットへお金が入ってきます :v とても便利です",
+     "name": "Omar",
+     "role": "MEXCトレーダー",
+     "avatar": "/brand/avatars/nft-10.webp"
+    },
+    {
+     "quote": "初めての出金はドキドキしましたが、2分でお金が着きました =)) 今では完全に信頼しています。本当に頼りになって、文句なしです。",
+     "name": "Kenji",
+     "role": "OKXトレーダー",
+     "avatar": "/brand/avatars/nft-13.webp"
+    },
+    {
+     "quote": "リベートが入るたびに、タダでお金を拾った気分です 😂 手数料にどれだけ使っていたか、今になって気づきました。",
+     "name": "Olivia",
+     "role": "XMトレーダー",
+     "avatar": "/brand/avatars/nft-16.webp"
+    }
+   ],
+   [
+    {
+     "quote": "一番のお気に入りは、リベートをすべて追跡できるアプリです。とても透明で分かりやすい。UX/UIも完璧で、使っていて楽しいです。",
+     "name": "Mateo",
+     "role": "OKXトレーダー",
+     "avatar": "/brand/avatars/nft-02.webp"
+    },
+    {
+     "quote": "正直あまり期待していませんでしたが、リベートがどんどん貯まります。OKXウォレットにそのまま出金できて、問題なし。安心です。",
+     "name": "Mike R.",
+     "role": "暗号資産トレーダー",
+     "avatar": "/brand/avatars/nft-08.webp"
+    },
+    {
+     "quote": "トレードは初心者で複雑なものが苦手ですが、アプリは驚くほど簡単です。サポートに連絡したらすぐ返信が来て、とても嬉しかったです 🥰",
+     "name": "Aisha",
+     "role": "初心者",
+     "avatar": "/brand/avatars/nft-11.webp"
+    },
+    {
+     "quote": "仲間にはもう全員に教えました 😆 たくさん取引する人がこれを使わないのは、お金を捨てているようなものです。ワンクリックで登録できるのに、使わない理由はありません。",
+     "name": "Daniel",
+     "role": "Bybitトレーダー",
+     "avatar": "/brand/avatars/nft-14.webp"
+    }
+   ],
+   [
+    {
+     "quote": "BybitとOKXで見つけた中で最高のキャッシュバック率です。最大60%が毎日自動で戻ってきます。ダッシュボードも透明で、出金も早い！",
+     "name": "Thomas",
+     "role": "グローバルユーザー",
+     "avatar": "/brand/avatars/nft-03.webp"
+    },
+    {
+     "quote": "最初は詐欺だと思っていました =)) でもお金は本物で、毎月ちゃんと入ってきます。出金も数分で着きます。気に入っています！",
+     "name": "Liam",
+     "role": "Bybitトレーダー",
+     "avatar": "/brand/avatars/nft-06.webp"
+    },
+    {
+     "quote": "スキャルピングをするので、手数料がとにかく大きいんです。50%戻ってくるので、コストがほぼ半分に。毎月仲間と飲みに行ける分まで残ります 🍻",
+     "name": "Noah",
+     "role": "Binanceトレーダー",
+     "avatar": "/brand/avatars/nft-09.webp"
+    },
+    {
+     "quote": "6か月使っていますが、遅延は一度もありません。ダッシュボードも見やすく、稼いだ金額がはっきり分かります。👍",
+     "name": "David L.",
+     "role": "グローバルユーザー",
+     "avatar": "/brand/avatars/nft-12.webp"
+    },
+    {
+     "quote": "インドネシアから 🇮🇩 これまで試した中で最高のキャッシュバックで、支払いはいつも期日どおりです。トレード仲間みんなに紹介しました！",
+     "name": "Sari",
+     "role": "グローバルユーザー",
+     "avatar": "/brand/avatars/nft-15.webp"
+    }
+   ]
+  ],
+  "note": "レビュアーのプライバシー保護のため、名前とアバターは変更しています。",
+  "reviewsLabel": "",
+  "reviews": []
+ },
+ "blog": {
+  "h2": "ガイド＆インサイト",
+  "sub": "最新のトレードのヒント、リベートガイド、マーケットニュースをお届けします。",
+  "links": [
+   {
+    "text": "リベートを獲得しよう",
+    "href": "/ja/blog/guides"
+   },
+   {
+    "text": "すべての記事",
+    "href": "/ja/blog"
+   }
+  ],
+  "posts": [
+   {
+    "href": "/ja/crypto-deposit-memo-tag-explained",
+    "img": "https://backcom.io/media/2026/11/crypto-deposit-memo-tag-explained-thumbnail.webp",
+    "cat": "トレードの基礎",
+    "date": "01/12/2026",
+    "title": "暗号資産の入金メモ（タグ）とは？入力しないとどうなるのか",
+    "desc": "メモ（タグ）は、入金がどのアカウントのものかを取引所に伝えるための情報です。このガイドでは、メモが必要なネットワーク、未入力の場合に起こること、リカバリーの可能性について解説します。"
+   },
+   {
+    "href": "/ja/oco-order-crypto-explained",
+    "img": "https://backcom.io/media/2026/11/oco-order-crypto-thumbnail.webp",
+    "cat": "トレードの基礎",
+    "date": "30/11/2026",
+    "title": "暗号資産のOCO注文ガイド：利確と損切りに使う「One-Cancels-The-Other」の仕組み",
+    "desc": "OCOは、利確の指値注文とストップリミット注文を連動させ、片方が約定するともう片方がキャンセルされる注文方法です。このガイドでは、価格のルール、売りと買いの例、先物のTP/SLとの違い、避けるべき場面を解説します。"
+   },
+   {
+    "href": "/ja/average-entry-price-crypto-futures-formula",
+    "img": "https://backcom.io/media/2026/11/average-entry-price-crypto-futures-thumbnail.webp",
+    "cat": "トレードの基礎",
+    "date": "30/11/2026",
+    "title": "暗号資産先物の平均エントリー価格：複数の注文での計算方法",
+    "desc": "先物ポジションを買い増しすると、取引所はすべての新規約定を1つの平均価格にまとめます。このガイドでは、リニア型とインバース型の計算式、DCAの例、表示価格とズレてしまう原因となるミスを紹介します。"
+   },
+   {
+    "href": "/ja/okx-funding-rate-schedule-formula",
+    "img": "https://backcom.io/media/2026/11/okx-funding-rate-thumbnail.webp",
+    "cat": "トレードの基礎",
+    "date": "30/11/2026",
+    "title": "OKXのファンディングレート：決済時刻、計算式、計算例",
+    "desc": "OKXは無期限契約のファンディングを標準で8時間ごとに決済しますが、契約によっては1・2・4時間サイクルのものもあります。このガイドでは、スケジュール、計算式、自動的な頻度変更、そしてリベートの対象外となるものを解説します。"
+   },
+   {
+    "href": "/ja/sent-crypto-to-wrong-network-recovery",
+    "img": "https://backcom.io/media/2026/11/sent-crypto-to-wrong-network-recovery-thumbnail.webp",
+    "cat": "ガイド",
+    "date": "30/11/2026",
+    "title": "暗号資産を間違ったネットワークに送金してしまったら？取り戻せるケースと防ぎ方",
+    "desc": "ネットワークを間違えた送金でも、必ず失われるとは限りませんが、回復は保証されず、手数料がかかることも少なくありません。このガイドでは、ケース別の整理、公表されている手数料、送金前のチェックリストを紹介します。"
+   },
+   {
+    "href": "/ja/sideways-market-forex-spot-range-trade",
+    "img": "https://backcom.io/media/2026/11/what-is-a-sideways-market-thumbnail.webp",
+    "cat": "トレードの基礎",
+    "date": "29/11/2026",
+    "title": "Forexのレンジ相場ガイド：レンジの見つけ方と3つの取引手法",
+    "desc": "レンジ相場とは、価格が高値・安値を更新せず、上限と下限の間で動く局面のことです。このガイドでは、その見つけ方と、39本のローソク足からなるEUR/USDのレンジで3つの取引手法を比較します。"
+   },
+   {
+    "href": "/ja/bingx-vs-bitget-fees-comparison",
+    "img": "https://backcom.io/media/2026/11/bingx-vs-bitget-fees-thumbnail.webp",
+    "cat": "インサイト",
+    "date": "29/11/2026",
+    "title": "BingX vs Bitgetの手数料：メイカー、テイカー、無期限先物のレートを比較",
+    "desc": "BingXとBitgetはどちらも現物で0.1%から始まりますが、先物のレート、VIP制度、割引は異なります。このガイドでは両社の公表スケジュールを並べ、それぞれで月間1,000,000 USDTを取引した場合の手数料を試算します。"
+   },
+   {
+    "href": "/ja/gate-vs-mexc-fees-comparison",
+    "img": "https://backcom.io/media/2026/11/gate-vs-mexc-fees-thumbnail.webp",
+    "cat": "インサイト",
+    "date": "28/11/2026",
+    "title": "Gate vs MEXCの手数料：現物、先物、割引プログラムを比較",
+    "desc": "MEXCはメイカー手数料0%と20%のMX割引を掲げ、Gateは現物の基本レート0.1%にGT割引とVIP制度を用意しています。このガイドでは両社のスケジュールを並べ、それぞれで月間1,000,000 USDTを取引した場合の手数料を試算します。"
+   },
+   {
+    "href": "/ja/how-to-calculate-roe-futures-crypto",
+    "img": "https://backcom.io/media/2026/11/how-to-calculate-roe-futures-thumbnail.webp",
+    "cat": "トレードの基礎",
+    "date": "28/11/2026",
+    "title": "トレーダーが目にする先物ROEの計算方法：計算式とレバレッジ別の例",
+    "desc": "ROEは、先物の損益を、ポジションサイズではなく差し入れた証拠金に対する割合で示します。このガイドでは、計算式、複数のレバレッジでのBTCの計算例、数値を変える手数料や強制ロスカットの影響を解説します。"
+   }
+  ]
+ },
+ "faq": {
+  "h2": "よくある質問",
+  "sub": "知りたい答えが、ここで見つかります。",
+  "contacts": [
+   {
+    "href": "https://t.me/SP_BackComTrader",
+    "title": "Telegram",
+    "desc": "24時間365日対応 — 数分以内に返信",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 4 3 11l6 2 2 6 3-4 5 4 2-15ZM9 13l9-7\"></path></svg>"
+   },
+   {
+    "href": "https://wa.me/qr/7RCHRXO2AWDYB1",
+    "title": "WhatsApp",
+    "desc": "BackComTraderチームに直接メッセージ",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v11H8l-4 4V5Z\"></path></svg>"
+   },
+   {
+    "href": "mailto:support%40backcom.io",
+    "title": "backcomtrader.vn@gmail.com",
+    "desc": "サポートチームにメールで問い合わせ",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 6h18v12H3zm0 0 9 7 9-7\"></path></svg>"
+   }
+  ],
+  "items": [
+   {
+    "q": "BackComTraderは信頼できますか？",
+    "a": "<p>BackComTraderは、市場をリードするForex・Cryptoリベートサービスの1つで、数万人のトレーダーに信頼されています。可能な限り高いリベートを、自動・透明・確実にお届けします。実際のお客様のレビューで、その品質をご自身の目でお確かめください。</p>"
+   },
+   {
+    "q": "BackComTraderのリベート率はどれくらいですか？",
+    "a": "<p>Forexはブローカーが1ロットあたりに支払うIBコミッションの最大100%、Cryptoは取引手数料の最大60%です。ブローカーや口座タイプにより異なります。各ブローカーの正確なレートは、このページのブローカー一覧とリベート計算機でご確認いただけます。</p>"
+   },
+   {
+    "q": "なぜBackComTraderでリベートを受け取るのですか？",
+    "a": "<p>取引手数料を最大60%、自動的に節約できます。例えば、手数料が100 USDTの場合、Backcomを使わなければ全額が失われますが、Backcomなら50〜60が戻り、実質コストは40〜50だけです。リベートは自動的に付与され、いつでも出金できます。Binance、Bybit、OKX、BingXなどに対応。透明で、ずっと続き、隠れた手数料はありません。</p>"
+   },
+   {
+    "q": "リベート（Backcom）とは何ですか？",
+    "a": "<p>リベート（backcom、rebates）とは、取引量に応じてお客様に戻るお金のことです。Crypto／Forexブローカーでは、すべての注文に手数料が発生します。ブローカーはその一部を紹介ブローカー（IB）にコミッションとして支払い、BackComTraderはその大部分を、自動・透明・生涯にわたってお客様に還元します。</p>"
+   },
+   {
+    "q": "リベートを受け取ると、スプレッドや取引条件に影響しますか？",
+    "a": "<p>いいえ。リベートはIBコミッションの還元分であり、ブローカーでのスプレッド、レバレッジ、約定スピードなどの取引条件は一切変わりません。得をするだけで、失うものはありません。</p>"
+   },
+   {
+    "q": "リベートはいつ、どこに支払われますか？",
+    "a": "<p>リベートは、スケジュールに従ってBackComTraderウォレットに自動的に加算されます（多くのブローカーは毎日支払い）。透明性をもって確認でき、いつでも出金できます。</p>"
+   },
+   {
+    "q": "リベートはどう確認できますか？",
+    "a": "<p>BackComTrader Appとダッシュボードでは、ブローカー別・取引別にリベートを透明にご報告します。いくら、いつ受け取れるのかを、いつでも正確に把握できます。</p>"
+   },
+   {
+    "q": "リベートはどうすれば受け取れますか？",
+    "a": "<p>主な方法は2つあります。(1) まだブローカー口座がない場合：BackComTraderの紹介リンクから新規口座を開設するか、登録時に紹介コードを入力します。(2) すでに口座がある場合：REF／パートナー（IB）をBackComTraderに切り替えます（ブローカーにより異なり、サポートへの連絡が必要な場合もあります）。ブローカー別の詳しいガイドは、ホームページの「取引所一覧」をご覧ください。</p>"
+   },
+   {
+    "q": "リベートはいつまで受け取れますか？",
+    "a": "<p>一度登録して有効化すれば、紐付けた口座が有効である限り、すべての取引で生涯（ライフタイム）リベートを受け取れます。リベートが止まるのは、ブローカーがIBプログラムを終了した場合のみです（非常にまれです）。一度登録すれば、ずっと稼げます。</p>"
+   },
+   {
+    "q": "登録に追加費用はかかりますか？",
+    "a": "<p>完全無料です。隠れた手数料はなく、口座・取引・資金に影響する条件もありません。</p>"
+   },
+   {
+    "q": "BackComTraderはどのブローカーに対応していますか？",
+    "a": "<p>Crypto：Binance、OKX、Bybit、BingX、Bitget、MEXC、Gate.io、Kucoinなど多数。Forex：Exness、XM、Vantage、HFMなどの主要ブローカー。合計19のブローカー・取引所に対応しています。</p>"
+   },
+   {
+    "q": "すでにブローカー口座がある場合でもリベートを受け取れますか？",
+    "a": "<p>はい。IBパートナーをBackComTraderに切り替える（Forexの場合）か、UIDを連携する（Cryptoの場合）か、BackComTraderから新規口座を開設してください。ブローカーごとに詳しいガイドをご用意しています。</p>"
+   },
+   {
+    "q": "リベートを受け取るのに、大きな資金や最低取引量は必要ですか？",
+    "a": "<p>いいえ。BackComTraderでは最低取引量は不要です。取引の多少にかかわらず、最初の1回の取引からリベートを獲得できます。</p>"
+   },
+   {
+    "q": "CryptoリベートとForexリベートの違いは何ですか？",
+    "a": "<p>Cryptoでは取引手数料の最大60%、ForexではIBコミッションの最大100%（ブローカーと口座タイプによる）をBackComTraderが還元します。どちらも自動・透明・生涯にわたって受け取れます。</p>"
+   }
+  ],
+  "more": "さらに8件の質問を表示"
+ },
+ "partner": {
+  "h2a": "パートナー提携は",
+  "h2b": "BackComTrader",
+  "p": "私たちと提携して、トレーダーコミュニティに本当の価値を届け、共に成長しましょう。",
+  "ctas": [
+   {
+    "text": "今すぐお問い合わせ",
+    "href": "/ja/contact-us"
+   },
+   {
+    "text": "パートナープログラム",
+    "href": "/ja/partner"
+   }
+  ],
+  "note": "IB、KOL、トレーダーコミュニティ、ブローカー向け。",
+  "achvLabel": "パートナーの実績",
+  "achv": [
+   {
+    "img": "/brand/users-3d.webp",
+    "b": "10K+人のトレーダー",
+    "s": "BackComTraderを信頼",
+    "year": ""
+   },
+   {
+    "img": "/brand/handshake-3d.webp",
+    "b": "公式パートナー",
+    "s": "大手Forexブローカーの",
+    "year": ""
+   },
+   {
+    "img": "/brand/trophy-3d.webp",
+    "b": "Exnessトップパートナー",
+    "s": "2024年から",
+    "year": "2024"
+   }
+  ],
+  "foot": [
+   "パートナーの実績",
+   "10社以上の提携ブローカー"
+  ],
+  "logos": [
+   {
+    "src": "/brokers/wide/exness.svg",
+    "h": 12
+   },
+   {
+    "src": "/brokers/wide/xm.svg",
+    "h": 12
+   },
+   {
+    "src": "/brokers/wide/vantage.png",
+    "h": 15
+   },
+   {
+    "src": "/brokers/wide/hfm.png",
+    "h": 19
+   },
+   {
+    "src": "/brokers/wide/ecmarkets.png",
+    "h": 18
+   },
+   {
+    "src": "/brokers/wide/icmarkets.png",
+    "h": 12
+   },
+   {
+    "src": "/brokers/wide/vtmarkets.png",
+    "h": 14
+   },
+   {
+    "src": "/brokers/wide/ultima.png",
+    "h": 15
+   },
+   {
+    "src": "/brokers/wide/tickmill.png",
+    "h": 11
+   },
+   {
+    "src": "/brokers/wide/tmgm.png",
+    "h": 11
+   }
+  ],
+  "quick": [
+   {
+    "text": "すべてのキャンペーンを見る",
+    "href": "/ja/bonus"
+   }
+  ],
+  "quickLabel": "クイックリンク"
+ },
+ "tools": {
+  "h2": "取引ツール",
+  "more": {
+   "text": "もっと見る",
+   "href": "/ja/tools"
+  },
+  "items": [
+   {
+    "text": "Forex市場の取引時間：リアルタイムのセッション時計",
+    "href": "/ja/tools/forex-market-hours"
+   },
+   {
+    "text": "ポジションサイズ計算機 — 1%リスクルール",
+    "href": "/ja/tools/position-size-calculator"
+   },
+   {
+    "text": "本日の経済指標カレンダー — 現地時間で表示",
+    "href": "/ja/tools/economic-calendar"
+   },
+   {
+    "text": "ローソク足パターン — 44のローソク足と9のチャートパターンのフラッシュカード",
+    "href": "/ja/tools/candlestick-patterns"
+   },
+   {
+    "text": "本日の暗号資産 恐怖＆強欲指数",
+    "href": "/ja/tools/fear-greed-index"
+   },
+   {
+    "text": "2026年版 Forexリベート比較 — ブローカー別の1ロットあたりリベート",
+    "href": "/ja/so-sanh-hoan-phi-cac-san"
+   },
+   {
+    "text": "口座がBackComTrader経由かどうかを確認",
+    "href": "/ja/tools/account-checker"
+   }
+  ]
+ },
+ "calc": {
+  "eyebrow": "リベート計算機",
+  "title": "毎月いくら損していますか？",
+  "sub": "ブローカーを選び、取引量を入力すると、本来戻ってくるはずの金額が分かります。",
+  "feeForex": 7,
+  "feeCrypto": 0.0005,
+  "labelForex": "月間の取引ロット数",
+  "labelCrypto": "月間の取引量",
+  "suffixForex": "ロット",
+  "barForex": "あなたのBackcomレート",
+  "tileForex": "Backcom／月",
+  "lossMonth": "毎月、逃している金額",
+  "lossYear": "毎年、逃している金額",
+  "brokers": [
+   {
+    "name": "OKX",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/okx?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-okx",
+    "logo": "https://backcom.io/wp-content/uploads/2025/06/okx-logo-300x300.png"
+   },
+   {
+    "name": "Bybit",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/bybit?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bybit",
+    "logo": "https://backcom.io/wp-content/uploads/2025/07/bybit-logo-white-1-300x300.png"
+   },
+   {
+    "name": "BingX",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/bingx?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bingx",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/bingx-300x300.png"
+   },
+   {
+    "name": "Binance",
+    "market": "crypto",
+    "rebate": 30,
+    "perLot": null,
+    "url": "https://go.backcom.io/binance?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-binance",
+    "logo": "https://backcom.io/wp-content/uploads/2025/06/binance-square-300x300.png"
+   },
+   {
+    "name": "Bitget",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/bitget?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bitget",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/bitget-300x300.png"
+   },
+   {
+    "name": "MEXC",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/mexc?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-mexc",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/mexc-square-300x300.png"
+   },
+   {
+    "name": "Gate.io",
+    "market": "crypto",
+    "rebate": 60,
+    "perLot": null,
+    "url": "https://go.backcom.io/gate?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-gate-io",
+    "logo": "https://backcom.io/wp-content/uploads/2025/12/gateio-300x300.png"
+   },
+   {
+    "name": "Kucoin",
+    "market": "crypto",
+    "rebate": 60,
+    "perLot": null,
+    "url": "https://go.backcom.io/kucoin?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-kucoin",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/kucoin-square-300x300.png"
+   },
+   {
+    "name": "Bitunix",
+    "market": "crypto",
+    "rebate": 60,
+    "perLot": null,
+    "url": "https://go.backcom.io/bitunix?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bitunix",
+    "logo": "https://backcom.io/wp-content/uploads/2026/09/bitunix-icon.png"
+   },
+   {
+    "name": "Exness",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 7.96,
+    "url": "https://one.toexness.com/a/bc1000",
+    "logo": "https://backcom.io/wp-content/uploads/2026/01/exness.jpeg"
+   },
+   {
+    "name": "XM",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18,
+    "url": "/ja/go/xm",
+    "logo": "https://backcom.io/wp-content/uploads/2025/12/xm.png"
+   },
+   {
+    "name": "Vantage",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18,
+    "url": "/ja/go/vantage",
+    "logo": "https://backcom.io/wp-content/uploads/2026/03/idQAXq_VIl_logos.jpeg"
+   },
+   {
+    "name": "HFM",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18,
+    "url": "https://go.backcom.io/hfmmarkup?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-hfm",
+    "logo": "https://backcom.io/wp-content/uploads/2025/05/hfm.jpg"
+   },
+   {
+    "name": "ECMarkets",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 38,
+    "url": "https://go.backcom.io/ecmarkets?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-ecmarkets",
+    "logo": "https://backcom.io/wp-content/uploads/2026/04/ec-markets.jpeg"
+   },
+   {
+    "name": "IC Markets",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 4,
+    "url": "https://go.backcom.io/icmarkets?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-icmarkets",
+    "logo": "https://backcom.io/wp-content/uploads/2026/08/ICMarkets.png"
+   },
+   {
+    "name": "VTMarkets",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 12.8,
+    "url": "https://go.backcom.io/vtmarkets?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-vtmarkets",
+    "logo": "https://backcom.io/wp-content/uploads/2026/04/vtmarkets.png"
+   },
+   {
+    "name": "Ultima",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 22.4,
+    "url": "https://go.backcom.io/ultima?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-ultima",
+    "logo": "https://backcom.io/wp-content/uploads/2025/12/ultima.jpeg"
+   },
+   {
+    "name": "Tickmill",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 16,
+    "url": "https://go.backcom.io/tickmill?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-tickmill",
+    "logo": "https://backcom.io/media/2026/11/tickmill-logo.webp"
+   },
+   {
+    "name": "TMGM",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18.4,
+    "url": "https://go.backcom.io/tmgm-standard?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-tmgm",
+    "logo": "https://backcom.io/media/2026/11/tmgm-logo.webp"
+   }
+  ]
+ },
+ "calcUi": {
+  "copy": "コピー",
+  "copied": "コピーしました",
+  "more": "もっと見る",
+  "allExchanges": "すべての取引所",
+  "consult": "無料相談を受ける",
+  "calcBroker": "ブローカーを選択",
+  "calcMonth": "月あたり",
+  "calcYear": "年あたり",
+  "calcCta": "リベートを獲得しよう",
+  "perLot": "/lot",
+  "faqCta": "まだ質問がありますか？",
+  "stats": "リアルな数字",
+  "readMore": "読む",
+  "allPosts": "すべての記事",
+  "allBonus": "すべてのキャンペーン",
+  "quick": "クイックリンク",
+  "heroSub": "BackComTraderのパートナーコードで、ForexはIBコミッションの最大100%、暗号資産（Crypto）は取引手数料の最大60%をリベートとして還元。自動・透明・生涯にわたって受け取れます。"
+ },
+ "ex": {
+  "title": "ブローカーを選ぶ",
+  "sub": "BackComTraderのパートナーコードを使ってブローカーに登録すると、IBコミッションの最大100%が戻り、毎日自動で支払われます。",
+  "tabs": [
+   {
+    "key": "forex",
+    "label": "Forex"
+   },
+   {
+    "key": "crypto",
+    "label": "Crypto"
+   }
+  ],
+  "note": {
+   "html": "<b>ご注意：</b>BackComTraderは独立したリベート仲介サービスであり、投資の勧誘やリターンの約束は一切行いません。グローバルプラットフォームとして、お住まいの国の法令を遵守する責任はお客様にあります。Crypto・Forex取引には大きなリスクが伴います。",
+   "more": "/ja/risk-disclaimer",
+   "moreText": "詳しく見る"
+  },
+  "groups": [
+   {
+    "market": "crypto",
+    "cards": [
+     {
+      "name": "OKX",
+      "href": "/ja/exchange/okx",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/06/okx-logo-300x300.png",
+       "webp": null,
+       "alt": "OKX"
+      },
+      "rating": "4.8",
+      "joined": "1,210人以上が参加",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "VIPBACKCOM",
+       "url": "https://www.okx.com/join/VIPBACKCOM",
+       "label": "紹介コード："
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "自動リベート：",
+        "val": "毎時20%",
+        "hi": false
+       },
+       {
+        "label": "週次リベート：",
+        "val": "月曜に30%",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "リベート：",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "毎日",
+       "method": "取引所アカウント",
+       "minimum": "最低額なし",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ 登録",
+        "href": "https://go.backcom.io/okx?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-okx",
+        "primary": true
+       },
+       {
+        "text": "ガイド",
+        "href": "/ja/exchange/okx",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "BackComTraderの紹介リンクからOKXアカウントを登録します（紹介コード：<strong>VIPBACKCOM</strong>）。",
+          "必要に応じて、OKXでKYC（本人確認）を完了します。",
+          "BackComTrader AppでアカウントのUIDを連携し、すべての取引が追跡されるようにします。",
+          "いつもどおり入金して取引すれば、OKXのリベートが自動的に付与されます。"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "BackComTraderの<strong>Reconnect Users</strong>リンクを開き、すでにBackComTraderとの接続に使っているOKXアカウントでログインします：<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Reconnect Usersリンク</span><span class=\"bc-cf-val\"><a href=\"https://okx.com/ul/f1IP61?channelId=25832986&amp;rebindCode=S1XU7W3K\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"okx\" data-track-link=\"rebind\">okx.com/ul/f1IP61?channelId=25832986&amp;rebindCode=S1XU7W3K</a></span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"https://okx.com/ul/f1IP61?channelId=25832986&amp;rebindCode=S1XU7W3K\" data-done=\"Copied\" aria-label=\"コピー：Reconnect Usersリンク\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "接続後、OKXの承認をお待ちください。承認は通常、<strong>15:00 UTC</strong>ごろに完了します。",
+          "BackComTrader AppでアカウントのUIDを連携し、すべての取引が追跡されるようにします。",
+          "いつもどおり取引してください。リンクが確認され次第、リベートの積み上げが始まります。"
+         ]
+        }
+       ],
+       "note": "<strong>ご注意：</strong>ブラウザで登録する場合は、紹介リンクが失われないよう<strong>シークレットタブ</strong>を開いてください。登録時に紹介コード「<strong>VIPBACKCOM</strong>」を入力しておくと安心です。",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Bybit",
+      "href": "/ja/exchange/bybit",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/07/bybit-logo-white-1-300x300.png",
+       "webp": null,
+       "alt": "Bybit"
+      },
+      "rating": "4.8",
+      "joined": "1,000人以上が参加",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "VIPBACKCOM",
+       "url": "https://partner.bybit.com/b/VIPBACKCOM",
+       "label": "紹介コード："
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "自動リベート：",
+        "val": "—",
+        "hi": false
+       },
+       {
+        "label": "週次リベート：",
+        "val": "月曜に50%",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "リベート：",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "毎週月曜",
+       "method": "取引所アカウント",
+       "minimum": "最低額なし",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ 登録",
+        "href": "https://go.backcom.io/bybit?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bybit",
+        "primary": true
+       },
+       {
+        "text": "ガイド",
+        "href": "/ja/exchange/bybit",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "BackComTraderの紹介リンクからBybitアカウントを登録します（紹介コード：<strong>VIPBACKCOM</strong>）。",
+          "必要に応じて、BybitでKYC（本人確認）を完了します。",
+          "BackComTrader AppでアカウントのUIDを連携し、すべての取引が追跡されるようにします。",
+          "いつもどおり入金して取引すれば、Bybitのリベートが自動的に付与されます。"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "<strong>新しいメールアドレス</strong>で、<a href=\"https://go.backcom.io/bybit?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-bybit\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"bybit\" data-track-link=\"have\">BackComTraderのリンク</a>から新しいBybitアカウントを登録します（紹介コード：<strong>VIPBACKCOM</strong>）。",
+          "旧Bybitアカウントから新しいアカウントへ、KYC（本人確認）を移行します。",
+          "BackComTrader AppでアカウントのUIDを連携し、すべての取引が追跡されるようにします。",
+          "いつもどおり取引してください。リンクが確認され次第、リベートの積み上げが始まります。"
+         ]
+        }
+       ],
+       "note": "<strong>ご注意：</strong>ブラウザで登録する場合は、紹介リンクが失われないよう<strong>シークレットタブ</strong>を開いてください。登録時に紹介コード「<strong>VIPBACKCOM</strong>」を入力しておくと安心です。",
+       "haveCodes": [
+        "VIPBACKCOM"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "BingX",
+      "href": "/ja/exchange/bingx",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/bingx-300x300.png",
+       "webp": null,
+       "alt": "BingX"
+      },
+      "rating": "4.6",
+      "joined": "490人以上が参加",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "DEQWVR0B",
+       "url": "https://bingx.com/invite/DEQWVR0B/",
+       "label": "紹介コード："
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "自動リベート：",
+        "val": "毎日50%",
+        "hi": false
+       },
+       {
+        "label": "週次リベート：",
+        "val": "—",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "リベート：",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "毎日",
+       "method": "取引所アカウント",
+       "minimum": "最低額なし",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ 登録",
+        "href": "https://go.backcom.io/bingx?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bingx",
+        "primary": true
+       },
+       {
+        "text": "ガイド",
+        "href": "/ja/exchange/bingx",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "BackComTraderの紹介リンクからBingXアカウントを登録します（紹介コード：<strong>DEQWVR0B</strong>）。",
+          "必要に応じて、BingXでKYC（本人確認）を完了します。",
+          "BackComTrader AppでアカウントのUIDを連携し、すべての取引が追跡されるようにします。",
+          "いつもどおり入金して取引すれば、BingXのリベートが自動的に付与されます。"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "<strong>新しいメールアドレス</strong>で、<a href=\"https://go.backcom.io/bingx?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-bingx\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"bingx\" data-track-link=\"have\">BackComTraderのリンク</a>から新しいBingXアカウントを登録します（紹介コード：<strong>DEQWVR0B</strong>）。",
+          "旧BingXアカウントから新しいアカウントへ、KYC（本人確認）を移行します。",
+          "BackComTrader AppでアカウントのUIDを連携し、すべての取引が追跡されるようにします。",
+          "いつもどおり取引してください。リンクが確認され次第、リベートの積み上げが始まります。"
+         ]
+        }
+       ],
+       "note": "<strong>ご注意：</strong>ブラウザで登録する場合は、紹介リンクが失われないよう<strong>シークレットタブ</strong>を開いてください。登録時に紹介コード「<strong>DEQWVR0B</strong>」を入力しておくと安心です。",
+       "haveCodes": [
+        "DEQWVR0B"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Binance",
+      "href": "/ja/exchange/binance",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/06/binance-square-300x300.png",
+       "webp": null,
+       "alt": "Binance"
+      },
+      "rating": "4.8",
+      "joined": "1,480人以上が参加",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "BCVIP",
+       "url": "https://www.binance.com/join?ref=BCVIP",
+       "label": "紹介コード："
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "自動リベート：",
+        "val": "—",
+        "hi": false
+       },
+       {
+        "label": "週次リベート：",
+        "val": "月曜に30%",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "リベート：",
+       "val": "最大30%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "毎週月曜",
+       "method": "取引所アカウント",
+       "minimum": "最低額なし",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ 登録",
+        "href": "https://go.backcom.io/binance?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-binance",
+        "primary": true
+       },
+       {
+        "text": "ガイド",
+        "href": "/ja/exchange/binance",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "BackComTraderの紹介リンクからBinanceアカウントを登録します（紹介コード：<strong>BCVIP</strong>）。",
+          "必要に応じて、BinanceでKYC（本人確認）を完了します。",
+          "BackComTrader AppでアカウントのUIDを連携し、すべての取引が追跡されるようにします。",
+          "いつもどおり入金して取引すれば、Binanceのリベートが自動的に付与されます。"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ul",
+         "items": [
+          "<strong>登録から30日以内</strong>で、入金・取引・紹介コードの登録がまだない口座：<a href=\"https://www.binance.com/en/activity/referral/bind-ref\" target=\"_blank\" rel=\"nofollow noopener\">Binanceの紹介コード登録ページ</a>を開き、<strong>BCVIP</strong>を入力してください。新しい口座を作る必要はありません。",
+          "<strong>口座開設から90日以上</strong>が経過し、これまで紹介者がおらず、過去90日間に取引がない口座：<a href=\"https://go.backcom.io/binance?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-binance\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"binance\" data-track-link=\"have\">BackComTraderのリンク</a>からログインし、<strong>Bind Now</strong>をタップします。",
+          "<strong>上記以外の場合：</strong>Binanceでは既存の紹介者を変更できません。また、同じ身分証明書で新しい口座を開設すると、Binanceによりリベートが取り消される場合があります。何か操作をする前に、まずBackComTraderにご連絡ください。",
+          "紐付け完了後：BackComTrader AppでアカウントのUIDを連携し、すべての取引が追跡されるようにします。"
+         ]
+        }
+       ],
+       "note": "<strong>ご注意：</strong>ブラウザで登録する場合は、紹介リンクが失われないよう<strong>シークレットタブ</strong>を開いてください。登録時に紹介コード「<strong>BCVIP</strong>」を入力しておくと安心です。",
+       "haveCodes": [
+        "BCVIP"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Bitget",
+      "href": "/ja/exchange/bitget",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/bitget-300x300.png",
+       "webp": null,
+       "alt": "Bitget"
+      },
+      "rating": "4.6",
+      "joined": "740人以上が参加",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "backcom50",
+       "url": "https://partner.bitget.com/bg/backcom50",
+       "label": "紹介コード："
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "自動リベート：",
+        "val": "毎日20%",
+        "hi": false
+       },
+       {
+        "label": "週次リベート：",
+        "val": "月曜に30%",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "リベート：",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "毎日",
+       "method": "取引所アカウント",
+       "minimum": "最低額なし",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ 登録",
+        "href": "https://go.backcom.io/bitget?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bitget",
+        "primary": true
+       },
+       {
+        "text": "ガイド",
+        "href": "/ja/exchange/bitget",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "BackComTraderの紹介リンクからBitgetアカウントを登録します（紹介コード：<strong>BACKCOM50</strong>）。",
+          "必要に応じて、BitgetでKYC（本人確認）を完了します。",
+          "BackComTrader AppでアカウントのUIDを連携し、すべての取引が追跡されるようにします。",
+          "いつもどおり入金して取引すれば、Bitgetのリベートが自動的に付与されます。"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "以前に登録した口座は、通常すでに別の紹介者に紐付いています。多くの場合、BackComTraderのリンク（コード：<strong>BACKCOM50</strong>）から、新しいメールアドレスで新規Bitgetアカウントを作成する必要があります。",
+          "身分証明書／運転免許証／パスポートでKYCを完了します。",
+          "BackComTraderサポートにBitgetのUIDをお送りください。口座が正しく紐付いているかを確認します。",
+          "いつもどおり取引してください。リンクが確認され次第、リベートの積み上げが始まります。"
+         ]
+        }
+       ],
+       "note": "<strong>ご注意：</strong>ブラウザで登録する場合は、紹介リンクが失われないよう<strong>シークレットタブ</strong>を開いてください。登録時に紹介コード「<strong>BACKCOM50</strong>」を入力しておくと安心です。",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "MEXC",
+      "href": "/ja/exchange/mexc",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/mexc-square-300x300.png",
+       "webp": null,
+       "alt": "MEXC"
+      },
+      "rating": "4.4",
+      "joined": "580人以上が参加",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "mexc-backcomio",
+       "url": "https://www.mexc.com/acquisition/custom-sign-up?shareCode=mexc-backcomio",
+       "label": "紹介コード："
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "自動リベート：",
+        "val": "毎日20%",
+        "hi": false
+       },
+       {
+        "label": "週次リベート：",
+        "val": "月曜に30%",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "リベート：",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "毎日",
+       "method": "取引所アカウント",
+       "minimum": "最低額なし",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ 登録",
+        "href": "https://go.backcom.io/mexc?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-mexc",
+        "primary": true
+       },
+       {
+        "text": "ガイド",
+        "href": "/ja/exchange/mexc",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "BackComTraderの紹介リンクからMEXCアカウントを登録します（紹介コード：<strong>mexc-backcomio</strong>）。",
+          "必要に応じて、MEXCでKYC（本人確認）を完了します。",
+          "BackComTrader AppでアカウントのUIDを連携し、すべての取引が追跡されるようにします。",
+          "いつもどおり入金して取引すれば、MEXCのリベートが自動的に付与されます。"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ul",
+         "items": [
+          "<strong>登録から30日以内</strong>で紹介者がいない口座：ヘルプセンター → <a href=\"https://www.mexc.com/support/bind-inviter\" target=\"_blank\" rel=\"nofollow noopener\">紹介者のセルフサービス紐付け</a>に進み、<strong>mexc-backcomio</strong>を入力して<strong>Confirm Linking</strong>をタップし、My Invites → My Referrerで確認します。失敗した場合は、30日目までにMEXCサポートへご連絡ください。",
+          "<strong>古い口座、またはすでに紹介者がいる口座：</strong>別のメールアドレスまたは電話番号を使い、<a href=\"https://go.backcom.io/mexc?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-mexc\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"mexc\" data-track-link=\"have\">BackComTraderのリンク</a>から2つ目のMEXCアカウントを登録し、ご自身の身分証明書でKYCを完了します（MEXCでは1人につき最大2つの本人確認済み口座が認められています）。資金を移し、新しい口座で取引してください。",
+          "BackComTrader AppでアカウントのUIDを連携し、すべての取引が追跡されるようにします。"
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>ご注意：</strong>ご自身のMEXC口座2つの間で取引を行わないでください。"
+        }
+       ],
+       "note": "<strong>ご注意：</strong>ブラウザで登録する場合は、紹介リンクが失われないよう<strong>シークレットタブ</strong>を開いてください。登録時に紹介コード「<strong>mexc-backcomio</strong>」を入力しておくと安心です。",
+       "haveCodes": [
+        "mexc-backcomio"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Gate.io",
+      "href": "/ja/exchange/gate-io",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/12/gateio-300x300.png",
+       "webp": null,
+       "alt": "Gate.io"
+      },
+      "rating": "4.6",
+      "joined": "430人以上が参加",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "BACKCOMTRADER",
+       "url": "https://www.gate.com/share/BCGLOBAL",
+       "label": "紹介コード："
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "自動リベート：",
+        "val": "毎日20%",
+        "hi": false
+       },
+       {
+        "label": "週次リベート：",
+        "val": "月曜に40%",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "リベート：",
+       "val": "60%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "毎日",
+       "method": "取引所アカウント",
+       "minimum": "最低額なし",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ 登録",
+        "href": "https://go.backcom.io/gate?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-gate-io",
+        "primary": true
+       },
+       {
+        "text": "ガイド",
+        "href": "/ja/exchange/gate-io",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "BackComTraderの紹介リンクからGate.ioアカウントを登録します（紹介コード：<strong>BACKCOMTRADER</strong>）。",
+          "必要に応じて、Gate.ioでKYC（本人確認）を完了します。",
+          "BackComTrader AppでアカウントのUIDを連携し、すべての取引が追跡されるようにします。",
+          "いつもどおり入金して取引すれば、Gate.ioのリベートが自動的に付与されます。"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Gateでは、登録後に紹介者を追加・変更することはできません。別のメールアドレスまたは電話番号を使い、<a href=\"https://go.backcom.io/gate?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-gate-io\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"gate-io\" data-track-link=\"have\">BackComTraderのリンク</a>（紹介コード：<strong>BACKCOMTRADER</strong>）から新しいGateアカウントを登録してください。",
+          "新しい口座でKYCを完了します。旧口座で同じ身分証明書がすでに使われているためGateに却下された場合は、全額を出金して旧口座を削除し（Account Center → Security → Manage Account → Delete Account）、あらためてKYCを行ってください。",
+          "BackComTrader AppでアカウントのUIDを連携し、すべての取引が追跡されるようにします。"
+         ]
+        }
+       ],
+       "note": "<strong>ご注意：</strong>ブラウザで登録する場合は、紹介リンクが失われないよう<strong>シークレットタブ</strong>を開いてください。登録時に紹介コード「<strong>BACKCOMTRADER</strong>」を入力しておくと安心です。",
+       "haveCodes": [
+        "BACKCOMTRADER"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Kucoin",
+      "href": "/ja/exchange/kucoin",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/kucoin-square-300x300.png",
+       "webp": null,
+       "alt": "Kucoin"
+      },
+      "rating": "4.6",
+      "joined": "370人以上が参加",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "VIPBACKCOM",
+       "url": "https://www.kucoin.com/r/af/VIPBACKCOM",
+       "label": "紹介コード："
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "自動リベート：",
+        "val": "毎日60%",
+        "hi": false
+       },
+       {
+        "label": "週次リベート：",
+        "val": "—",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "リベート：",
+       "val": "60%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "毎日",
+       "method": "取引所アカウント",
+       "minimum": "最低額なし",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ 登録",
+        "href": "https://go.backcom.io/kucoin?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-kucoin",
+        "primary": true
+       },
+       {
+        "text": "ガイド",
+        "href": "/ja/exchange/kucoin",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "BackComTraderの紹介リンクからKucoinアカウントを登録します（紹介コード：<strong>VIPBACKCOM</strong>）。",
+          "必要に応じて、KucoinでKYC（本人確認）を完了します。",
+          "BackComTrader AppでアカウントのUIDを連携し、すべての取引が追跡されるようにします。",
+          "いつもどおり入金して取引すれば、Kucoinのリベートが自動的に付与されます。"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "<strong>新しいメールアドレス</strong>で、<a href=\"https://go.backcom.io/kucoin?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-kucoin\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"kucoin\" data-track-link=\"have\">BackComTraderのリンク</a>から新しいKuCoinアカウントを登録します（紹介コード：<strong>VIPBACKCOM</strong>）。",
+          "新しい口座でKYC（本人確認）を完了します。",
+          "BackComTrader AppでアカウントのUIDを連携し、すべての取引が追跡されるようにします。",
+          "いつもどおり取引してください。リンクが確認され次第、リベートの積み上げが始まります。"
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>ご注意：</strong>KuCoinでは、1つの身分証明書につき本人確認済みの口座は1つのみです。新しい口座のKYCが却下された場合は、KuCoinサポートにご連絡ください。"
+        }
+       ],
+       "note": "<strong>ご注意：</strong>ブラウザで登録する場合は、紹介リンクが失われないよう<strong>シークレットタブ</strong>を開いてください。登録時に紹介コード「<strong>VIPBACKCOM</strong>」を入力しておくと安心です。",
+       "haveCodes": [
+        "VIPBACKCOM"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Bitunix",
+      "href": "/ja/exchange/bitunix",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/09/bitunix-icon.png",
+       "webp": null,
+       "alt": "Bitunix"
+      },
+      "rating": "",
+      "joined": "",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "vipbackcom",
+       "url": "https://www.bitunix.com/register?vipCode=vipbackcom",
+       "label": "紹介コード："
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "自動リベート：",
+        "val": "即時60%",
+        "hi": false
+       },
+       {
+        "label": "週次リベート：",
+        "val": "—",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "リベート：",
+       "val": "60%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": null,
+       "method": "取引所アカウント",
+       "minimum": "最低額なし",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ 登録",
+        "href": "https://go.backcom.io/bitunix?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bitunix",
+        "primary": true
+       },
+       {
+        "text": "ガイド",
+        "href": "/ja/exchange/bitunix",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "BackComTraderの紹介リンクからBitunixアカウントを登録します（紹介コード：<strong>vipbackcom</strong>）。",
+          "必要に応じて、BitunixでKYC（本人確認）を完了します。",
+          "BackComTrader AppでアカウントのUIDを連携し、すべての取引が追跡されるようにします。",
+          "いつもどおり入金して取引すれば、Bitunixのリベートが自動的に付与されます。"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "<strong>新しいメールアドレス</strong>で、<a href=\"https://go.backcom.io/bitunix?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-bitunix\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"bitunix\" data-track-link=\"have\">BackComTraderのリンク</a>から新しいBitunixアカウントを登録します（紹介コード：<strong>vipbackcom</strong>）。",
+          "新しい口座でKYC（本人確認）を完了します。",
+          "BackComTrader AppでアカウントのUIDを連携し、すべての取引が追跡されるようにします。",
+          "いつもどおり取引してください。リンクが確認され次第、リベートの積み上げが始まります。"
+         ]
+        }
+       ],
+       "note": "<strong>ご注意：</strong>ブラウザで登録する場合は、紹介リンクが失われないよう<strong>シークレットタブ</strong>を開いてください。登録時に紹介コード「<strong>vipbackcom</strong>」を入力しておくと安心です。",
+       "haveCodes": [
+        "vipbackcom"
+       ],
+       "openNew": null
+      },
+      "links": []
+     }
+    ],
+    "notice": null,
+    "all": null
+   },
+   {
+    "market": "forex",
+    "cards": [
+     {
+      "name": "Exness",
+      "href": "/ja/broker/exness",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/01/exness-300x300.jpeg",
+       "webp": null,
+       "alt": "Exness"
+      },
+      "rating": "4.8",
+      "joined": "1,250人以上が参加",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "bc1000",
+       "url": "https://one.toexness.com/a/bc1000",
+       "label": "紹介コード："
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "支払い：",
+        "val": "毎日",
+        "hi": false
+       },
+       {
+        "label": "仕組み：",
+        "val": "最大$34/ロット",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom：",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "マルチアセット",
+       "payout": "毎日",
+       "method": "取引口座",
+       "minimum": "最低額なし",
+       "currency": "USD/USC",
+       "time": "毎日UTC早朝"
+      },
+      "cta": [
+       {
+        "text": "+ 登録",
+        "href": "https://one.toexness.com/a/bc1000",
+        "primary": true
+       },
+       {
+        "text": "ガイド",
+        "href": "/ja/broker/exness",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "bMIuK2nJ0fk",
+        "title": "Exnessの新規口座を登録して、毎日100%リベートを受け取る方法"
+       },
+       "have": {
+        "id": "g_Tc_Kw1SdM",
+        "title": "ExnessのIBをBackComTraderに移行してリベートを受け取る方法"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "BackComTraderの紹介リンクからExnessアカウントを登録します（紹介コード：<strong>bc1000</strong>）。",
+          "次の3種類のいずれかの書類でKYC（本人確認）を完了します：身分証明書、運転免許証、パスポート。",
+          "いつもどおり入金して取引すれば、Exnessのリベートが自動的に、そのまま取引口座へ付与されます。"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "p",
+         "html": "オプション1 — おすすめ：別のメールアドレスで新しい口座を開設"
+        },
+        {
+         "kind": "ol",
+         "items": [
+          "BackComTraderの紹介リンク（コード：<strong>bc1000</strong>）から、新しいメールアドレスで新規Exnessアカウントを登録します。",
+          "身分証明書／運転免許証／パスポートでKYCを完了します。Exnessでは、同じ電話番号と本人確認書類を使って複数のExness口座（メールアドレスは1口座につき1つ）を持てるため、新しいメールアドレスさえあればリベートを受け取り始められます。",
+          "いつもどおり入金して取引します。"
+         ]
+        },
+        {
+         "kind": "p",
+         "html": "オプション2 — 新しい口座を作りたくない場合はパートナーを変更（IBを切り替え）"
+        },
+        {
+         "kind": "ol",
+         "items": [
+          "Exnessアカウントにログインし、<strong>Profile</strong>に進んで<strong>Live Chat</strong>を選択します。",
+          "<strong>“Change partner”</strong>というコマンドを送信して、パートナーコードの変更をリクエストします。",
+          "BOTが送ってくるリンクをクリックしてパートナー変更パネルを開き、Exnessにログインしたあと戻って、もう一度リンクをクリックします。",
+          "理由に<strong>“Trading signals”</strong>を選び、パートナーリンク https://one.toexness.com/a/bc1000 を貼り付けます。",
+          "<strong>Send</strong>をクリックしてExnessの審査を待ちます。結果のメールは通常、3営業日以内に届きます。Exnessがパートナー変更を承認する場合も、却下する場合もあります。",
+          "Exnessが承認したら、新しいMT4/MT5口座を開設して取引すると、Backcomを獲得できます。"
+         ]
+        }
+       ],
+       "note": "<strong>ご注意：</strong>ブラウザで登録する場合は、紹介リンクが失われないよう<strong>シークレットタブ</strong>を開いてください。登録時に<strong>紹介コード「bc1000」を入力</strong>しておくと安心です。",
+       "haveCodes": [
+        "bc1000"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "XM",
+      "href": "/ja/broker/xm",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/12/xm-300x300.png",
+       "webp": null,
+       "alt": "XM"
+      },
+      "rating": "4.6",
+      "joined": "900人以上が参加",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "BACKCOMTRADER",
+       "url": "/ja/go/xm",
+       "label": "紹介コード："
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "支払い：",
+        "val": "毎日",
+        "hi": false
+       },
+       {
+        "label": "仕組み：",
+        "val": "最大$81/ロット",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom：",
+       "val": "90%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "マーケットメーカー",
+       "payout": "毎日",
+       "method": "マイウォレット",
+       "minimum": "最低額なし",
+       "currency": "USD",
+       "time": "毎日01:00～02:00 UTC"
+      },
+      "cta": [
+       {
+        "text": "+ 登録",
+        "href": "/ja/go/xm",
+        "primary": true
+       },
+       {
+        "text": "ガイド",
+        "href": "/ja/broker/xm",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "Tfdsutld3tI",
+        "title": "XMの新規口座を登録してリベートを受け取る方法"
+       },
+       "have": {
+        "id": "mkY9HPpGlGY",
+        "title": "XMで新しいMT4/MT5口座を作成してリベートを受け取る方法"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "BackComTraderの紹介リンクからXMアカウントを登録します（紹介コード：<strong>BACKCOMTRADER</strong>）。",
+          "次の3種類のいずれかの書類で<strong>KYC（本人確認）を完了</strong>します：身分証明書、運転免許証、パスポート。",
+          "口座に入金し、いつもどおり取引します。"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "<strong>Account Overview</strong>セクションで、新しいXM取引口座を開設します。",
+          "取引プラットフォームと口座タイプを選択します。",
+          "口座を設定し、紹介コード<strong>BACKCOMTRADER</strong>を入力して、XMで認められている最大のリベート（IBコミッションの<strong>90%</strong>）を受け取ります。",
+          "新しい取引口座IDのパスワードを作成します。",
+          "Backcom XMプログラムを完了し、確定します。"
+         ]
+        }
+       ],
+       "note": "<strong>ご注意：</strong>ブラウザで登録する場合は、紹介リンクが失われないよう<strong>シークレットタブ</strong>を開いてください。登録時に<strong>紹介コード「BACKCOMTRADER」を入力</strong>しておくと安心です。",
+       "haveCodes": [
+        "BACKCOMTRADER"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Vantage",
+      "href": "/ja/broker/vantage",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/03/idQAXq_VIl_logos.webp",
+       "webp": null,
+       "alt": "Vantage"
+      },
+      "rating": "4.5",
+      "joined": "390人以上が参加",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "backcomtrader",
+       "url": "https://www.vantagemarkets.com/vi/open-live-account/?affid=MzIzNjAxODY=&invitecode=backcomtrader",
+       "label": "紹介コード："
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "支払い：",
+        "val": "毎日",
+        "hi": false
+       },
+       {
+        "label": "仕組み：",
+        "val": "最大$18/ロット",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom：",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "ECN",
+       "payout": "毎日",
+       "method": "取引口座",
+       "minimum": "最低額なし",
+       "currency": "USD",
+       "time": "毎日02:00～04:00 UTC"
+      },
+      "cta": [
+       {
+        "text": "+ 登録",
+        "href": "/ja/go/vantage",
+        "primary": true
+       },
+       {
+        "text": "ガイド",
+        "href": "/ja/broker/vantage",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "eTprwd0wEQs",
+        "title": "Vantageの口座を登録して、毎日最大100%のリベートを受け取る方法"
+       },
+       "have": {
+        "id": "10tATrtWMes",
+        "title": "VantageのIBをBackComTraderに移行して、毎日100%のリベートを受け取る方法"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "BackComTraderの紹介リンクからVantageアカウントを登録します（紹介コード<strong>backcomtrader</strong>）。",
+          "次の3種類のいずれかの書類で<strong>KYC（本人確認）を完了</strong>します：身分証明書、運転免許証、パスポート。",
+          "口座に入金し、いつもどおり取引します。"
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>重要：</strong>Vantageの<strong>Cent</strong>口座はリベートの対象外です。Cent口座をお使いの場合は、Backcomを獲得するために<strong>Standard</strong>または<strong>RAW ECN</strong>口座を追加で開設し、リベートが正しい口座に入るよう、受取口座のIDをサポートチームにお送りください。"
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "<strong>Vantageアカウントに登録されている正確なメールアドレス</strong>から、パートナー変更のメールを送信します（ボタンをタップすると各項目をコピーできます）：<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">宛先</span><span class=\"bc-cf-val\">vietnam.support@vantagemarkets.com</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"vietnam.support@vantagemarkets.com\" data-done=\"Copied\" aria-label=\"コピー：宛先\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">件名</span><span class=\"bc-cf-val\">Change Account Owner</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Change Account Owner\" data-done=\"Copied\" aria-label=\"コピー：件名\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">本文</span><span class=\"bc-cf-val\">Hi team, Please move my account under IB 32360186</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Hi team, Please move my account under IB 32360186\" data-done=\"Copied\" aria-label=\"コピー：本文\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "メール送信後、<strong>お使いのメールアドレスをBackComTraderのサポートチームにお知らせください</strong>。ブローカーと連携して、できるだけ早く承認されるよう対応します。"
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>重要：</strong>Vantageの<strong>Cent</strong>口座はリベートの対象外です。Cent口座をお使いの場合は、Backcomを獲得するために<strong>Standard</strong>または<strong>RAW ECN</strong>口座を追加で開設し、リベートが正しい口座に入るよう、受取口座のIDをサポートチームにお送りください。"
+        }
+       ],
+       "note": "<strong>ご注意：</strong>ブラウザで登録する場合は、紹介リンクが失われないよう<strong>シークレットタブ</strong>を開いてください。登録時に<strong>紹介コード「backcomtrader」を入力</strong>しておくと安心です。",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "standard",
+        "label": "Standard",
+        "spread": "標準",
+        "url": "/ja/go/vantage",
+        "code": "backcomtrader",
+        "perLot": "$10/ロット",
+        "best": false,
+        "ib": "32360186"
+       },
+       {
+        "key": "high_rebate",
+        "label": "高リベート",
+        "spread": "32-36",
+        "url": "/ja/go/vantage",
+        "code": "backcomtrader",
+        "perLot": "$18/ロット",
+        "best": true,
+        "ib": "32360186"
+       }
+      ]
+     },
+     {
+      "name": "HFM",
+      "href": "/ja/broker/hfm",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/05/hfm-300x300.jpg",
+       "webp": null,
+       "alt": "HFM"
+      },
+      "rating": "4.5",
+      "joined": "580人以上が参加",
+      "hot": false,
+      "priority": true,
+      "code": {
+       "code": "p9o7f2ai25",
+       "url": "https://register.hfreg-vn.com/sv/vn/new-live-account/?refid=30513100&acid=p9o7f2ai25",
+       "label": "紹介コード："
+      },
+      "code2": {
+       "code": "30513100",
+       "label": "パートナーコード（IB ID）"
+      },
+      "rows": [
+       {
+        "label": "支払い：",
+        "val": "毎日",
+        "hi": false
+       },
+       {
+        "label": "仕組み：",
+        "val": "最大$18/ロット",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom：",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "ハイブリッド",
+       "payout": "毎日",
+       "method": "取引口座",
+       "minimum": "最低額なし",
+       "currency": "USD",
+       "time": "午前"
+      },
+      "cta": [
+       {
+        "text": "+ 登録",
+        "href": "https://go.backcom.io/hfmmarkup?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-hfm",
+        "primary": true
+       },
+       {
+        "text": "ガイド",
+        "href": "/ja/broker/hfm",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "TQRbnt-2XEQ",
+        "title": "HFMの新規口座を登録してリベートを受け取る方法"
+       },
+       "have": {
+        "id": "m-flMkIyMsM",
+        "title": "HFMのIBをBackComTraderに切り替えてリベートを受け取る方法"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "BackComTraderの紹介リンクからHFMアカウントを登録します。HFMにはスプレッドの異なる<strong>2種類のリンク</strong>があります：<strong>No Markup</strong>（標準スプレッド — Backcom <strong>$12/ロット</strong>）と<strong>Markup 1</strong>（SP43スプレッド — Backcom <strong>$18/ロット</strong>）。取引スタイルに合う方をお選びください。",
+          "次の3種類のいずれかの書類で<strong>KYC（本人確認）を完了</strong>します：身分証明書、運転免許証、パスポート。",
+          "口座に入金し、いつもどおり取引します。"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "HFMアプリを開き、<strong>Set Partner &amp; Campaign ID</strong>に進みます。",
+          "パートナーID <strong>30513100</strong>を入力します。Markup 1リンクのレートにする場合は、キャンペーンID <strong>p9o7f2ai25</strong>も入力し、No Markupリンクの場合は空欄のままにします。確定します。",
+          "そのウォレット内で<strong>新しい取引口座</strong>を開設します。パートナー変更後に開設した口座のみが、HFMリベートの対象です。確認が必要な場合は、WhatsAppまたはTelegram（@backcomtrader_vn）でBackComTraderサポートにご連絡ください。"
+         ]
+        }
+       ],
+       "note": "<strong>ご注意：</strong>ブラウザで登録する場合は、紹介リンクが失われないよう<strong>シークレットタブ</strong>を開いてください。登録時には、Choose Your HFM Rebates Linkで選んだ<strong>リンクタイプの紹介コードを入力</strong>しておくと安心です。",
+       "haveCodes": [
+        "30513100",
+        "p9o7f2ai25"
+       ],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "no_markup",
+        "label": "マークアップなし",
+        "spread": "標準",
+        "url": "https://go.backcom.io/hfm?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-hfm",
+        "code": "30513100",
+        "perLot": "$12/ロット",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_1",
+        "label": "マークアップ1",
+        "spread": "SP43",
+        "url": "https://go.backcom.io/hfmmarkup?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-hfm",
+        "code": "p9o7f2ai25",
+        "perLot": "$18/ロット",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "ECMarkets",
+      "href": "/ja/broker/ecmarkets",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/04/ec-markets-300x300.jpeg",
+       "webp": null,
+       "alt": "ECMarkets"
+      },
+      "rating": "4.4",
+      "joined": "190人以上が参加",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "U4J3H",
+       "url": "https://go.backcom.io/ecmarkets",
+       "label": "紹介コード："
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "支払い：",
+        "val": "即時",
+        "hi": false
+       },
+       {
+        "label": "仕組み：",
+        "val": "最大$38/ロット",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom：",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5"
+       ],
+       "type": "ECN",
+       "payout": "即時",
+       "method": "EC Marketsクライアントポータルのウォレット（IB）",
+       "minimum": "最低額なし",
+       "currency": null,
+       "time": "注文クローズから数分以内"
+      },
+      "cta": [
+       {
+        "text": "+ 登録",
+        "href": "https://go.backcom.io/ecmarkets?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-ecmarkets",
+        "primary": true
+       },
+       {
+        "text": "ガイド",
+        "href": "/ja/broker/ecmarkets",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "djvEbJCScak",
+        "title": "EC Marketsの新規口座を登録してリベートを受け取る方法"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "BackComTraderの紹介リンクからECMarketsアカウントを登録します。ECMarketsにはスプレッドの異なる<strong>3種類のリンク</strong>があります：<strong>No Markup</strong>（リベート<strong>$18/ロット</strong>）、<strong>Markup 1</strong>（+1 pip — <strong>$28/ロット</strong>）、<strong>Markup 2</strong>（+2 pips — <strong>$38/ロット</strong>）。戦略に合うものをお選びください。",
+          "次のいずれかで<strong>KYCを完了</strong>します：身分証明書、運転免許証、パスポート。",
+          "いつもどおり入金して取引します。",
+          "BackComTraderサポートチーム（Telegram）にご連絡いただき、自動リベートの設定を行います。"
+         ]
+        }
+       ],
+       "have": [],
+       "note": "<strong>ご注意：</strong>ブラウザで登録する場合は、紹介リンクが失われないよう<strong>シークレットタブ</strong>を開いてください。登録時には、Choose Backcom Link ECMarketsで選んだ<strong>リンクタイプの紹介コードを入力</strong>しておくと安心です。",
+       "haveCodes": [],
+       "openNew": "EC Marketsでは、1人が複数の口座でKYCを完了できるため、パートナーを切り替える必要はありません。BackComTraderのリンクから新しい口座を開設し、通常どおりKYCを完了すれば、リベートを受け取り始められます。"
+      },
+      "links": [
+       {
+        "key": "no_markup",
+        "label": "マークアップなし",
+        "spread": "標準",
+        "url": "https://go.backcom.io/ecmarkets-no-markup?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ecmarkets",
+        "code": "U4J3H",
+        "perLot": "$18/ロット",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_1",
+        "label": "マークアップ1",
+        "spread": "+1 pip",
+        "url": "https://go.backcom.io/ecmarkets-markup-1?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ecmarkets",
+        "code": "8JKS7",
+        "perLot": "$28/ロット",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_2",
+        "label": "マークアップ2",
+        "spread": "+2 pip",
+        "url": "https://go.backcom.io/ecmarkets?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ecmarkets",
+        "code": "8M5BL",
+        "perLot": "$38/ロット",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "IC Markets",
+      "href": "/ja/broker/icmarkets",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/08/ICMarkets-300x300.png",
+       "webp": null,
+       "alt": "IC Markets"
+      },
+      "rating": "4.6",
+      "joined": "150人以上が参加",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "95095",
+       "url": "https://ic.com/?camp=95095",
+       "label": "紹介コード："
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "支払い：",
+        "val": "毎月",
+        "hi": false
+       },
+       {
+        "label": "仕組み：",
+        "val": "最大$4/ロット",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom：",
+       "val": "$4 / ロット"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "ECN",
+       "payout": "毎月",
+       "method": "BackComTraderウォレット",
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ 登録",
+        "href": "https://go.backcom.io/icmarkets?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-icmarkets",
+        "primary": true
+       },
+       {
+        "text": "ガイド",
+        "href": "/ja/broker/icmarkets",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "HGNA5lq36ro",
+        "title": "IC Marketsの新規口座を登録してリベートを受け取る方法"
+       },
+       "have": {
+        "id": "SL4VmckipVE",
+        "title": "IC MarketsのIBをBackComTraderに切り替えてリベートを受け取る方法"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "BackComTraderの紹介リンクからIC Marketsアカウントを登録します（パートナーコード：<strong>95095</strong>）。",
+          "次のいずれかで<strong>KYCを完了</strong>します：身分証明書、運転免許証、パスポート。",
+          "いつもどおり入金して取引するだけです。リベートの追跡のために、他に必要な操作はありません。",
+          "リベートは、<strong>毎月、月初に</strong>BackComTraderウォレットへ付与されます。"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "<strong>IC Marketsアカウントに登録されている正確なメールアドレス</strong>から、IB移管のリクエストを送信します（クリックでコピー）：<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">送信先</span><span class=\"bc-cf-val\">partners.apac@ic.com</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"partners.apac@ic.com\" data-done=\"Copied\" aria-label=\"コピー：送信先\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">件名</span><span class=\"bc-cf-val\">Request to link IB 95095</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Request to link IB 95095\" data-done=\"Copied\" aria-label=\"コピー：件名\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">本文</span><span class=\"bc-cf-val\">I would like to link my account profile to IB 95095 and unlink it from my current IB (if any).</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"I would like to link my account profile to IB 95095 and unlink it from my current IB (if any).\" data-done=\"Copied\" aria-label=\"コピー：本文\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "メール送信後、<strong>同じメールアドレスをBackComTraderサポートチームにお知らせください</strong>（<a href=\"https://backcom.io/ja/contact-us\">こちらからお問い合わせ</a>）。ブローカーに確認し、迅速に承認されるようフォローします。",
+          "IC MarketsがIB <strong>95095</strong>への紐付けを確認した時点から、クローズされたすべての注文でリベートが発生します。"
+         ]
+        }
+       ],
+       "note": "<strong>ご注意：</strong>ブラウザで登録する場合は、紹介リンクが失われないよう<strong>シークレットタブ</strong>を開いてください。登録時に<strong>紹介コード「95095」を入力</strong>しておくと安心です。",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "VTMarkets",
+      "href": "/ja/broker/vtmarkets",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/04/vtmarkets.png",
+       "webp": null,
+       "alt": "VTMarkets"
+      },
+      "rating": "4.5",
+      "joined": "290人以上が参加",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "0kpZyuRX",
+       "url": "https://vtm.pro/la5-com/vi/0kpZyuRX",
+       "label": "紹介コード："
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "支払い：",
+        "val": "毎日",
+        "hi": false
+       },
+       {
+        "label": "仕組み：",
+        "val": "最大$64/ロット",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom：",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5"
+       ],
+       "type": "ECN",
+       "payout": "毎日",
+       "method": null,
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ 登録",
+        "href": "https://go.backcom.io/vtmarkets?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-vtmarkets",
+        "primary": true
+       },
+       {
+        "text": "ガイド",
+        "href": "/ja/broker/vtmarkets",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "aQRmmTDcdFw",
+        "title": "VT Marketsの新規口座を登録してリベートを受け取る方法"
+       },
+       "have": {
+        "id": "J0FVsGg9o0Y",
+        "title": "VT MarketsのIBをBackComTraderに切り替えてリベートを受け取る方法"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "BackComTraderの紹介リンクからVTMarketsアカウントを登録します。<strong>Choose Backcom Link VTMarkets</strong>の中から<strong>STP</strong>、<strong>MVP</strong>、<strong>EXP</strong>のいずれかのリンクを選んでください。リンクごとに紹介コードが異なります。",
+          "次のいずれかで<strong>KYCを完了</strong>します：身分証明書、運転免許証、パスポート。",
+          "いつもどおり入金して取引します。",
+          "BackComTraderサポートチーム（Telegram）にご連絡いただき、自動リベートの設定を行います。"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "<strong>現在のIBを確認してください</strong>。以前に登録した口座は通常、別のIBに紐付いています。新しい取引口座の開設、またはIBのBackComTraderへの移管が必要になる場合があります。",
+          "VT Markets口座に登録されているメールアドレスを添えて、<strong>BackComTraderサポートチーム</strong>（Telegram）にご連絡ください。ブローカーとの移管手続きを手配します。",
+          "BackComTraderへの紐付けが確認された時点から、クローズされたすべての注文で自動的にリベートが発生します。"
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>重要：</strong><ol><li>移管リクエストを送信する前に、口座の<strong>すべての保有ポジション</strong>をクローズしてください。</li><li>同時に進行できるリクエストは<strong>1件のみ</strong>です。完了または却下されたあとは、<strong>72時間</strong>経過してから新しいリクエストを送信できます。</li><li>各クライアント口座に紐付けられるパートナーリンクは<strong>1つのみ</strong>です。変更や紐付けに使うIB/CPA番号が対象です。</li></ol>"
+        }
+       ],
+       "note": "<strong>ご注意：</strong>ブラウザで登録する場合は、紹介リンクが失われないよう<strong>シークレットタブ</strong>を開いてください。登録時には、Choose Backcom Link VTMarketsで選んだ<strong>リンクタイプの紹介コードを入力</strong>しておくと安心です。",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "stp",
+        "label": "STP",
+        "spread": "22+",
+        "url": "https://go.backcom.io/vtmarkets-stp?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-vtmarkets",
+        "code": "5rOZp2V6",
+        "perLot": "$8.8/ロット",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "mvp",
+        "label": "MVP",
+        "spread": "27+",
+        "url": "https://go.backcom.io/vtmarkets-mvp?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-vtmarkets",
+        "code": "a3FO5Sqx",
+        "perLot": "$10.8/ロット",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "exp",
+        "label": "EXP",
+        "spread": "32+",
+        "url": "https://go.backcom.io/vtmarkets?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-vtmarkets",
+        "code": "0kpZyuRX",
+        "perLot": "$12.8/ロット",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "Ultima",
+      "href": "/ja/broker/ultima",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/12/ultima-300x300.jpeg",
+       "webp": null,
+       "alt": "Ultima"
+      },
+      "rating": "4.4",
+      "joined": "100人以上が参加",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "BX0KiiF3",
+       "url": "https://ultgo.com/la-com/ENGLISH/BX0KiiF3",
+       "label": "紹介コード："
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "支払い：",
+        "val": "毎日",
+        "hi": false
+       },
+       {
+        "label": "仕組み：",
+        "val": "最大$22.4/ロット",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom：",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5"
+       ],
+       "type": "ECN",
+       "payout": "毎日",
+       "method": null,
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ 登録",
+        "href": "https://go.backcom.io/ultima?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-ultima",
+        "primary": true
+       },
+       {
+        "text": "ガイド",
+        "href": "/ja/broker/ultima",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "dPt8TTLh76s",
+        "title": "Ultimaの新規口座を登録してリベートを受け取る方法"
+       },
+       "have": {
+        "id": "arLENB8rMUM",
+        "title": "UltimaのIBをBackComTraderに切り替えてリベートを受け取る方法"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "BackComTraderの紹介リンクからUltimaアカウントを登録します。Ultimaにはスプレッドの異なる<strong>3種類のリンク</strong>があります：<strong>No Markup</strong>（リベート<strong>$6.4/ロット</strong>）、<strong>Markup 1</strong>（+1 pip — <strong>$14.4/ロット</strong>）、<strong>Markup 2</strong>（+2 pips — <strong>$22.4/ロット</strong>）。戦略に合うものをお選びください。",
+          "次のいずれかで<strong>KYCを完了</strong>します：身分証明書、運転免許証、パスポート。",
+          "いつもどおり入金して取引します。",
+          "BackComTraderサポートチーム（Telegram）にご連絡いただき、自動リベートの設定を行います。"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "<strong>Ultimaアカウントに登録されている正確なメールアドレス</strong>から、IB移管のメールを送信します（各項目をクリックしてコピー）：<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">送信先</span><span class=\"bc-cf-val\">vietnam.cs@ultimamarkets.com</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"vietnam.cs@ultimamarkets.com\" data-done=\"Copied\" aria-label=\"コピー：送信先\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">件名</span><span class=\"bc-cf-val\">Please transfer me under IB 22592494</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Please transfer me under IB 22592494\" data-done=\"Copied\" aria-label=\"コピー：件名\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">本文</span><span class=\"bc-cf-val\">Please transfer me under IB 22592494</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Please transfer me under IB 22592494\" data-done=\"Copied\" aria-label=\"コピー：本文\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "メール送信後、<strong>メールアドレスをBackComTraderサポートチーム</strong>（Telegram）にお知らせください。ブローカーに確認し、IB移管ができるだけ早く承認されるようフォローします。"
+         ]
+        }
+       ],
+       "note": "<strong>ご注意：</strong>ブラウザで登録する場合は、紹介リンクが失われないよう<strong>シークレットタブ</strong>を開いてください。登録時には、Choose Backcom Link Ultimaで選んだ<strong>リンクタイプの紹介コードを入力</strong>しておくと安心です。",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "no_markup",
+        "label": "マークアップなし",
+        "spread": "標準",
+        "url": "https://go.backcom.io/ultima-no-markup?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ultima",
+        "code": "yQAiI3Gi",
+        "perLot": "$6.4/ロット",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_1",
+        "label": "マークアップ1",
+        "spread": "+1 pip",
+        "url": "https://go.backcom.io/ultima1pips?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ultima",
+        "code": "P8K42x9R",
+        "perLot": "$14.4/ロット",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_2",
+        "label": "マークアップ2",
+        "spread": "+2 pip",
+        "url": "https://go.backcom.io/ultima2pips?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ultima",
+        "code": "BX0KiiF3",
+        "perLot": "$22.4/ロット",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "Tickmill",
+      "href": "/ja/broker/tickmill",
+      "logo": {
+       "src": "https://backcom.io/media/2026/11/tickmill-logo.webp",
+       "webp": null,
+       "alt": "Tickmill"
+      },
+      "rating": "4.5",
+      "joined": "",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "IB91051307_MT",
+       "url": "https://my.tickmill.com/?utm_campaign=ib_link&utm_content=IB91051307_MT&utm_medium=Open+Account&utm_source=link&lp=https%3A%2F%2Fmy.tickmill.com%2Fvi%2Fsign-up%2F",
+       "label": "紹介コード："
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "支払い：",
+        "val": "毎週月曜",
+        "hi": false
+       },
+       {
+        "label": "仕組み：",
+        "val": "最大$16/ロット",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom：",
+       "val": "—"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "ハイブリッド",
+       "payout": "毎週月曜",
+       "method": "Tickmill取引口座",
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ 登録",
+        "href": "https://go.backcom.io/tickmill?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-tickmill",
+        "primary": true
+       },
+       {
+        "text": "ガイド",
+        "href": "/ja/broker/tickmill",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "BackComTraderの紹介リンクからTickmillアカウントを登録します（IBコード<strong>IB91051307_MT</strong>）。",
+          "Tickmillクライアントエリアで<strong>KYCを完了</strong>します。",
+          "<strong>Classic</strong>（ゴールド<strong>$16/ロット</strong>）または<strong>Raw</strong>（Forexとゴールド<strong>$2/ロット</strong>）の取引口座を開設し、最低$100を入金して、いつもどおり取引します。",
+          "口座番号をWhatsAppまたはTelegramでBackComTraderサポートチームに送り、確認を受けてください。リベートは毎週月曜に、Tickmillの取引口座へ支払われます。"
+         ]
+        }
+       ],
+       "have": [],
+       "note": "<strong>ご注意：</strong>ブラウザで登録する場合は、紹介リンクが失われないよう<strong>シークレットタブ</strong>を使用してください。取引口座を開設する際は、IBコード欄があれば<strong>IB91051307_MT</strong>と表示されているか確認し、空欄の場合は入力してください。",
+       "haveCodes": [],
+       "openNew": "Tickmillでは、すでに他のパートナーに紐付いている口座の移管はほとんど認められません。すでにTickmillで取引している場合は、クライアントエリアで取引口座を追加で開設し、IBコードIB91051307_MTを入力すれば、新たなKYCなしでリベートを受け取り始められます。"
+      },
+      "links": [
+       {
+        "key": "main",
+        "label": "BackComTraderリンク",
+        "spread": "Classic：1.6 pipsから · Raw：0.0 pipsから",
+        "url": "https://go.backcom.io/tickmill?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tickmill",
+        "code": "IB91051307_MT",
+        "perLot": "$16/ロット",
+        "best": false,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "TMGM",
+      "href": "/ja/broker/tmgm",
+      "logo": {
+       "src": "https://backcom.io/media/2026/11/tmgm-logo.webp",
+       "webp": null,
+       "alt": "TMGM"
+      },
+      "rating": "4.4",
+      "joined": "",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "IB1750391361F",
+       "url": "https://portal.tmgm.com/register?r_code=IB1750391361F",
+       "label": "紹介コード："
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "支払い：",
+        "val": "毎日",
+        "hi": false
+       },
+       {
+        "label": "仕組み：",
+        "val": "最大$18.4/ロット",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom：",
+       "val": "—"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": null,
+       "payout": "毎日",
+       "method": "TMGM取引口座",
+       "minimum": "最低額なし",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ 登録",
+        "href": "https://go.backcom.io/tmgm-standard?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-tmgm",
+        "primary": true
+       },
+       {
+        "text": "ガイド",
+        "href": "/ja/broker/tmgm",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "口座タイプに合ったBackComTraderの紹介リンクを選んでください：<strong>Standard</strong>（コード<strong>IB1750391361F</strong>、スプレッドは広め、リベートは高め）、<strong>Classic</strong>（IB1750391361G）、<strong>Edge</strong>（IB1750391361K）、<strong>Pro</strong>（IB1750391361I）。",
+          "portal.tmgm.comでTMGMのプロフィールを登録し、クライアントポータルで<strong>KYCを完了</strong>します。",
+          "リンクの対象となるタイプのMT4またはMT5口座を開設し、入金（ClassicとEdgeは$100から）して、いつもどおり取引します。",
+          "口座番号をWhatsAppまたはTelegramでBackComTraderサポートチームに送り、確認を受けてください。TMGMはリベートを<strong>毎日</strong>取引口座に付与します。"
+         ]
+        }
+       ],
+       "have": [],
+       "note": "<strong>ご注意：</strong>口座タイプごとに<strong>専用のリンクとIBコード</strong>があります（Standard IB1750391361F、Classic IB1750391361G、Edge IB1750391361K、Pro IB1750391361I）。登録前に正しいものを選んでください。ブラウザで登録する場合は、紹介リンクが失われないよう<strong>シークレットタブ</strong>を使用し、パートナーコード欄に、その口座タイプのコードが表示されているか確認してください。",
+       "haveCodes": [],
+       "openNew": "既存のTMGM口座は、BackComTrader経由ではリベートの対象になりません。すでにTMGMで取引している場合は、BackComTraderのリンクから別のメールアドレスで新しいプロフィールを開設し、通常どおりKYCを完了すれば、リベートを受け取り始められます。"
+      },
+      "links": [
+       {
+        "key": "standard",
+        "label": "Standard",
+        "spread": "Classicよりスプレッドは広めで、リベートは高め",
+        "url": "https://go.backcom.io/tmgm-standard?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361F",
+        "perLot": "$18.4/ロット",
+        "best": true,
+        "ib": null
+       },
+       {
+        "key": "classic",
+        "label": "Classic",
+        "spread": "スプレッド1.0 pipから、コミッションなし",
+        "url": "https://go.backcom.io/tmgm-classic?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361G",
+        "perLot": "$3.2/ロット",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "edge",
+        "label": "Edge",
+        "spread": "スプレッド0.0 pipから＋コミッション",
+        "url": "https://go.backcom.io/tmgm-edge?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361K",
+        "perLot": "$1.6/ロット",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "pro",
+        "label": "Pro",
+        "spread": "専用のIBコード経由、ゴールドのスプレッドはClassicより広め",
+        "url": "https://go.backcom.io/tmgm-pro?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361I",
+        "perLot": "$8/ロット",
+        "best": false,
+        "ib": null
+       }
+      ]
+     }
+    ],
+    "notice": null,
+    "all": null
+   }
+  ]
+ },
+ "ui": {
+  "copy": "コピー",
+  "copied": "コピーしました",
+  "more": "もっと見る",
+  "allExchanges": "すべての取引所",
+  "consult": "無料相談を受ける",
+  "calcBroker": "ブローカーを選択",
+  "calcMonth": "月あたり",
+  "calcYear": "年あたり",
+  "calcCta": "リベートを獲得しよう",
+  "perLot": "/lot",
+  "faqCta": "まだ質問がありますか？",
+  "stats": "リアルな数字",
+  "readMore": "読む",
+  "allPosts": "すべての記事",
+  "allBonus": "すべてのキャンペーン",
+  "quick": "クイックリンク",
+  "heroSub": "BackComTraderのパートナーコードで、ForexはIBコミッションの最大100%、暗号資産（Crypto）は取引手数料の最大60%をリベートとして還元。自動・透明・生涯にわたって受け取れます。"
+ },
+ "exAllHref": null,
+ "cmp": {
+  "title": "リベートあり vs なし",
+  "cards": [
+   {
+    "kind": "bad",
+    "eyebrow": "リベートなし",
+    "title": "KOL経由または直接登録",
+    "items": [
+     "KOLのコミッションになります",
+     "すべてブローカーのものになります",
+     "取り戻す手段がありません",
+     "お金を追跡する手段がありません"
+    ],
+    "foot": {
+     "label": "戻ってくる金額",
+     "val": "$0"
+    },
+    "btn": {
+     "text": "損している金額を見る",
+     "href": "#bc-calc"
+    }
+   },
+   {
+    "kind": "good",
+    "eyebrow": "リベート",
+    "title": "BackComTrader経由で登録",
+    "items": [
+     "公式パートナーなので、コミッションが高い",
+     "コミッションの大部分があなたに戻ります",
+     "自動・継続・生涯にわたって",
+     "ダッシュボードでリアルタイムに確認できます"
+    ],
+    "foot": {
+     "label": "戻ってくる金額",
+     "val": "IBコミッションの最大100%を還元"
+    },
+    "btn": {
+     "text": "今すぐリベートを受け取る",
+     "href": "#"
+    }
+   }
+  ],
+  "sub": "同じ取引量でも、リベートを受け取れば1取引あたりのコストを抑えられます。"
+ },
+ "cmpCtaHref": "#san"
+}

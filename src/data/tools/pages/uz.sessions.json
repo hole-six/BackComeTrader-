@@ -1,0 +1,206 @@
+{
+ "title": "Forex bozori soatlari jonli: forex hozir ochiqmi? | BackComTrader",
+ "description": "Forex bozori soatlarini o‘zingizning vaqt mintaqangizda jonli tekshiring: Sidney, Tokio, London va Nyu-York sessiya soatlari, teskari hisob, kesishuvlar, oltin soatlari va 11 ta markaz.",
+ "crumbs": [
+  {
+   "label": "Bosh sahifa",
+   "href": "/uz"
+  },
+  {
+   "label": "Vositalar",
+   "href": "/uz/tools"
+  },
+  {
+   "label": "Forex bozori soatlari: jonli sessiya soati",
+   "href": null
+  }
+ ],
+ "crumbAria": "Vositalar",
+ "h1": "Forex bozori soatlari: jonli sessiya soati",
+ "badge": "",
+ "lead": "Forex bozori hozir ochiqmi? Sidney, Tokio, London va Nyu-York sessiyalarining jonli soati sizning vaqt mintaqangizda — teskari hisob, kesishuvlar va oltin soatlari bilan.",
+ "howto": {
+  "label": "Qanday foydalanish",
+  "href": "#how-to-use"
+ },
+ "toolAttr": "forex-sessions",
+ "guide": {
+  "id": "how-to-use",
+  "h2": "Forex sessiya soatidan qanday foydalanish",
+  "intro": [
+   "<p>Yuqoridagi soat hozir qaysi forex sessiyalari ochiqligini, keyingisi ochilishi yoki yopilishiga qancha vaqt qolganini va bugungi kesishuvlar sizning vaqt mintaqangizda qachonga to‘g‘ri kelishini ko‘rsatadi. To‘liq o‘qish bir daqiqadan kam vaqt oladi.</p>"
+  ],
+  "steps": [
+   {
+    "num": "01",
+    "h3": "Vaqt mintaqangizni tanlang",
+    "html": "<p>Vosita qurilmangizning vaqt mintaqasida ishga tushadi. Boshqa shahar bo‘yicha qayta hisoblash uchun <strong>Vaqt mintaqasi</strong> menyusini oching va <strong>UTC</strong>, <strong>Europe/London</strong> yoki <strong>America/New York</strong> kabi mintaqani tanlang; 14:30 o‘rniga 2:30 PM ko‘rinishini afzal ko‘rsangiz, <strong>24 soatlik</strong> tugmasini o‘chiring.</p>",
+    "img": "/anh/cong-cu/forex-market-hours-pick-time-zone-1280.webp",
+    "alt": "Forex sessiya soatining yuqori o‘ng burchagida och yashil ramkaga olingan Vaqt mintaqasi menyusi: America/New York tanlangan, 24 soatlik tugmasi yoqilgan",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "02",
+    "h3": "24 soatlik sessiya vaqt chizig‘ini o‘qing",
+    "html": "<p>Har bir rangli qator — siz tanlagan vaqt mintaqasidagi 0–23 soatlik chizg‘ichda chizilgan bitta sessiya (Sidney, Tokio, London, Nyu-York); kengroq ekranlarda uning ochilish va yopilish vaqtlari yozib qo‘yiladi. Vaqt belgisi bor yorqin chiziq — hozirgi payt; yopiq sessiya xira ko‘rinadi, yarim kechadan o‘tadigan sessiya esa ikki bo‘lakka bo‘linadi.</p>",
+    "img": "/anh/cong-cu/forex-market-hours-24-hour-session-timeline-1280.webp",
+    "alt": "London vaqti bilan 14:30 dagi 24 soatlik vaqt chizig‘i: London va Nyu-York yorqin, Sidney va Tokio xira, Sidney esa yarim kechada ikki bo‘lakka bo‘lingan",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "03",
+    "h3": "Hozir qaysi bozorlar ochiqligini tekshiring",
+    "html": "<p>To‘rtta sessiya kartasida <strong>Bozor ochiq</strong> yoki <strong>Bozor yopiq</strong> deb yoziladi, o‘sha markazdagi mahalliy vaqt GMT farqi bilan ko‘rsatiladi va keyingi o‘zgarishgacha <strong>Yopilishigacha</strong> yoki <strong>Ochilishigacha</strong> qatorida teskari hisob yuritiladi. Bugun forex bozori ochiqmi degan savolga eng tezkor javob shu.</p>",
+    "img": "/anh/cong-cu/forex-market-hours-session-cards-open-closed-1280.webp",
+    "alt": "London vaqti bilan 14:30 dagi to‘rtta sessiya kartasi: London va Nyu-York kartalarida Bozor ochiq va Yopilishigacha, Sidney va Tokio kartalarida Bozor yopiq deb yozilgan",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "04",
+    "h3": "Eng gavjum kesishuvni toping",
+    "html": "<p><strong>Kun davomidagi faollik</strong> chizig‘i kunni o‘n besh daqiqalik 96 ta ustunga bo‘ladi: ustun qanchalik baland bo‘lsa, EURUSD tik hajmining medianasi shunchalik yuqori, sariq ustun esa — hozirgi payt. Ustun ustiga olib borsangiz, uning kunlik cho‘qqidagi ulushi va nechta sessiya ochiqligi ko‘rinadi; London–Nyu-York kesishuvi (shimoliy yozda 12:00–16:00 UTC, qishda 13:00–17:00 UTC) odatda eng baland oraliq bo‘ladi.</p>",
+    "img": "/anh/cong-cu/forex-market-hours-activity-strip-overlap-1280.webp",
+    "alt": "London vaqti bilan 14:30 dagi Kun davomidagi faollik chizig‘i: hozirgi payt uchun sariq ustun London–Nyu-York kesishuvining baland oralig‘i ichida joylashgan",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "05",
+    "h3": "Bozor tafsilotlari jadvalini ko‘rib chiqing",
+    "html": "<p><strong>Bozor tafsilotlari</strong> 11 ta moliyaviy markazni sanab o‘tadi: to‘rtta asosiy sessiyaga Gonkong, Shanxay, Shenchjen, Mumbay, Frankfurt, Syurix va Toronto qo‘shilgan. Har bir qatorda o‘sha yerdagi joriy vaqt, mahalliy ish soatlari, holati va jarayon chizig‘i bilan <strong>Qolgan vaqt</strong> teskari hisobi ko‘rsatiladi.</p>",
+    "img": "/anh/cong-cu/forex-market-hours-market-details-table-1280.webp",
+    "alt": "Sidneydan Torontogacha 11 ta markazni joriy vaqt, sessiya soatlari, holat va Qolgan vaqt teskari hisobi bilan ko‘rsatuvchi Bozor tafsilotlari jadvali",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "06",
+    "h3": "Dam olish kunlari va yozgi vaqtni tekshiring",
+    "html": "<p>Nyu-York vaqti bilan juma 17:00 dan yakshanba 17:00 gacha (AQSh yozida 21:00 UTC, AQSh qishida 22:00 UTC) to‘rttala kartada ham <strong>Bozor yopiq</strong> deb yoziladi, jadval tagida qayta ochilish vaqti ko‘rsatilgan dam olish kunlari haqida xabar paydo bo‘ladi, Sidney kartasi esa haftalik ochilishgacha teskari hisob yuritadi. Yevropa, AQSh va Avstraliyadagi yozgi vaqt haqiqiy sanadan kelib chiqib qo‘llanadi, shuning uchun o‘zingiz soat qo‘shishingiz yoki ayirishingiz shart emas.</p>",
+    "img": "/anh/cong-cu/forex-market-hours-weekend-closed-notice-1280.webp",
+    "alt": "Shanba kuni ko‘rinishi: 11 ta markazning barchasida Bozor yopiq deb yozilgan, bozor yakshanba kuni 22:00 da qayta ochilishini aytuvchi dam olish kunlari xabari esa och yashil ramkaga olingan",
+    "w": "1280",
+    "h": "800"
+   }
+  ],
+  "tipsLabel": "Maslahatlar",
+  "tips": "<li>Soat ko‘pchilik MT4/MT5 brokerlari qo‘llaydigan banklararo haftaga amal qiladi: u yakshanba kuni Nyu-York vaqti bilan 17:00 da (AQSh yozida 21:00 UTC, AQSh qishida 22:00 UTC) ochiladi va juma kuni Nyu-York vaqti bilan 17:00 da yopiladi. Shu sababli dushanba ertalab Sidney kartasida <strong>Bozor ochiq</strong> faqat o‘sha paytdan boshlab ko‘rsatiladi, garchi Avstraliya yozgi vaqtda bo‘lganda Sidney dilerlik stollari ikki soatgacha erta ishga tushsa ham. Oltin taxminan bir soat keyin qayta ochiladi; aniq daqiqalarni brokeringizning kontrakt xususiyatlaridan tekshiring.</li><li>Bank bayramlari chiqarib tashlanmaydi: Rojdestvo yoki Shukrona kunida sessiyada likvidlik juda past bo‘lsa-da, <strong>Bozor ochiq</strong> deb ko‘rsatilishi mumkin.</li><li>Kesishuvda savdo qilishdan oldin AQSh e’lonlarining vaqtini <a href=\"/uz/tools/economic-calendar\">Iqtisodiy taqvim</a>dan tekshiring. Saqlab qo‘yish uchun mustahkam jadval kerak bo‘lsa, <a href=\"/uz/forex-trading-hours-utc\">UTC bo‘yicha forex savdo soatlari</a> sahifasiga qarang.</li>"
+ },
+ "tocTitle": "",
+ "article": "<nav class=\"bct-toc\" aria-label=\"Mundarija\">\n        <span class=\"bct-toc-t\">Ushbu qo‘llanmada</span>\n        <ol>\n          <li><a href=\"#sessions\">Forex savdo sessiyalari nima?</a></li>\n          <li><a href=\"#open-now\">Forex bozori hozir ochiqmi?</a></li>\n          <li><a href=\"#utc-hours\">Sessiya soatlari UTC bo‘yicha</a></li>\n          <li><a href=\"#local-time\">London–Nyu-York kesishuvi sizning shahringizda</a></li>\n          <li><a href=\"#best-hours\">Savdo qilish uchun qaysi soatlar eng yaxshi?</a></li>\n          <li><a href=\"#dst\">Yozgi va qishki soatlar</a></li>\n          <li><a href=\"#thin-hours\">Bozorda likvidlik qachon eng past bo‘ladi?</a></li>\n          <li><a href=\"#pairs\">Qaysi valyuta juftliklari qaysi sessiyaga mos?</a></li>\n          <li><a href=\"#gold-hours\">Oltin (XAU/USD) savdo soatlari</a></li>\n          <li><a href=\"#killzones\">Killzone nima?</a></li>\n          <li><a href=\"#weekend-gaps\">Dam olish kunlaridagi geplar</a></li>\n          <li><a href=\"#holidays\">Bank bayramlari</a></li>\n          <li><a href=\"#costs\">Soatlar xarajatlaringizga qanday ta’sir qiladi</a></li>\n          <li><a href=\"#faq\">Ko‘p so‘raladigan savollar</a></li>\n        </ol>\n      </nav>\n\n      <h2 id=\"sessions\">Forex savdo sessiyalari nima?</h2>\n      <p>Valyuta bozorida markaziy birja ham, ochilish qo‘ng‘irog‘i ham yo‘q. U yakshanba kechqurundan juma kechqurunigacha kun-u tun ishlaydi, chunki kun g‘arbga siljigan sari savdo bir moliyaviy markazdan keyingisiga o‘tib boradi: avval <b>Sidney</b> ochiladi, so‘ng <b>Tokio</b>, <b>London</b> va nihoyat <b>Nyu-York</b>. “Sessiya” — bu shunchaki o‘sha markazdagi dilerlik stollarining ish kuni.</p>\n      <p>Buyurtmani istalgan soatda berishingiz mumkin, ammo uning narigi tomonida kim turgani kun davomida butunlay o‘zgaradi. Xalqaro hisob-kitoblar banki (BIS) uch yilda bir o‘tkaziladigan so‘rovnomasiga ko‘ra, <b>jahon valyuta aylanmasining qariyb uchdan bir qismini yolg‘iz London bajaradi</b>, Nyu-York esa ikkinchi o‘rinda. Shuning uchun ikkala markaz ham ishlayotgan soatlar kunning boshqa har qanday qismidan muhimroq.</p>\n\n      <h2 id=\"open-now\">Forex bozori hozir ochiqmi?</h2>\n      <p>Istalgan ish kunida — ha. Forex bozori <b>yakshanba kechqurun UTC bo‘yicha boshlanib, juma kuni Nyu-York vaqti bilan 17:00 gacha</b> kun-u tun savdo qiladi va faqat dam olish kunlariga yopiladi. Aynan shu daqiqani tekshirish uchun sahifa tepasidagi to‘rtta sessiya kartasiga qarang: <b>Bozor ochiq</b> deb yozilgan karta hozir savdo qilmoqda, uning <b>Yopilishigacha</b> yoki <b>Ochilishigacha</b> qatori esa keyingi o‘zgarishgacha teskari hisob yuritadi. To‘rttala karta ham <b>Bozor yopiq</b> deb ko‘rsatsa va jadval tagida dam olish kunlari haqida xabar paydo bo‘lsa, bozor yakshanba kuni Nyu-York vaqti bilan 17:00 gacha yopiq bo‘ladi — Osiyoda bu dushanba ertalabga to‘g‘ri keladi.</p>\n      <p>Aksariyat brokerlar savdo haftasini yakshanba kuni Nyu-York vaqti bilan taxminan 17:00 dan juma kuni Nyu-York vaqti bilan 17:00 gacha o‘tkazadi, shuning uchun haftalik ochilish va yopilish mahalliy soatning bir xil vaqtiga to‘g‘ri keladi — biri yakshanba yoki dushanba, ikkinchisi juma yoki shanba kuni. Mashhur savdo vaqt mintaqalarida bu oraliq quyidagicha:</p>\n      <div class=\"bct-tw\">\n        <table class=\"bct-t2\">\n          <thead><tr><th>Shahar</th><th>Savdo haftasi — Yevropa/AQSh yozgi vaqti</th><th>Savdo haftasi — Yevropa/AQSh qishki vaqti</th></tr></thead>\n          <tbody>\n            <tr><td>UTC</td><td>Yak 21:00 – Jum 21:00</td><td>Yak 22:00 – Jum 22:00</td></tr>\n            <tr><td>Nyu-York</td><td>Yak 17:00 – Jum 17:00</td><td>Yak 17:00 – Jum 17:00</td></tr>\n            <tr><td>London</td><td>Yak 22:00 – Jum 22:00</td><td>Yak 22:00 – Jum 22:00</td></tr>\n            <tr><td>Frankfurt (Germaniya)</td><td>Yak 23:00 – Jum 23:00</td><td>Yak 23:00 – Jum 23:00</td></tr>\n            <tr><td>Lagos (Nigeriya)</td><td>Yak 22:00 – Jum 22:00</td><td>Yak 23:00 – Jum 23:00</td></tr>\n            <tr><td>Yoxannesburg (Janubiy Afrika)</td><td>Yak 23:00 – Jum 23:00</td><td>Dush 00:00 – Shan 00:00</td></tr>\n            <tr><td>Dubay (BAA)</td><td>Dush 01:00 – Shan 01:00</td><td>Dush 02:00 – Shan 02:00</td></tr>\n            <tr><td>Mumbay (Hindiston)</td><td>Dush 02:30 – Shan 02:30</td><td>Dush 03:30 – Shan 03:30</td></tr>\n            <tr><td>Kuala-Lumpur / Singapur</td><td>Dush 05:00 – Shan 05:00</td><td>Dush 06:00 – Shan 06:00</td></tr>\n            <tr><td>Tokio</td><td>Dush 06:00 – Shan 06:00</td><td>Dush 07:00 – Shan 07:00</td></tr>\n            <tr><td>Sidney</td><td>Dush 07:00 – Shan 07:00</td><td>Dush 09:00 – Shan 09:00</td></tr>\n          </tbody>\n        </table>\n      </div>\n      <p>Yuqoridagi soat aynan shu oraliqdan foydalanadi: yakshanba kuni Nyu-York vaqti bilan 17:00 dan oldin va juma kuni Nyu-York vaqti bilan 17:00 dan keyin birorta sessiya ochiq hisoblanmaydi. Sidney dilerlik stollari dushanba kuni Sidney vaqti bilan 07:00 da ishga tushadi; Sidney yozgi vaqtda bo‘ladigan oktyabrdan aprel boshigacha bu yakshanba 20:00 UTC ga to‘g‘ri keladi — banklararo hafta ochilib, brokerlar narxlarni uzata boshlashidan bir-ikki soat oldin. Shu sababli bunday dushanba ertalablari soat Sidney haftaning o‘zi bilan birga, Sidney vaqti bilan 08:00 yoki 09:00 da ochilayotganini ko‘rsatadi. Soat o‘zgartiriladigan haftalarda jadval ham siljiydi: mart oyining o‘rtasidan oxirigacha va oktyabrning oxirgi haftasida London va Frankfurt qatorlari bir soat erta ishlaydi, Sidney esa oktyabr boshidan noyabr boshigacha va mart o‘rtasidan aprel boshigacha 08:00 ni ko‘rsatadi. Aniq yopilish vaqtlari brokerdan brokerga bir necha daqiqaga farq qiladi, shuning uchun dushanba ertalabki buyurtma berishdan oldin platformangizning kontrakt xususiyatlarini tekshiring.</p>\n      <figure class=\"bct-figure\"><img src=\"/anh/cong-cu/forex-market-hours-sunday-weekly-open-countdown-1280.webp\" width=\"1280\" height=\"685\" alt=\"Yakshanba kuni 21:30 UTC dagi forex sessiya soati: och yashil ramkaga olingan Sidney kartasida Bozor yopiq va Ochilishigacha 00:30:00 deb yozilgan, Sidneyda esa vaqt 08:30\"><figcaption>2026-yil 15-noyabr, yakshanba kuni 21:30 UTC da Sidneyda allaqachon dushanba 08:30, lekin karta hanuz Bozor yopiq deb ko‘rsatadi va 22:00 UTC dagi haftalik ochilishgacha teskari hisob yuritadi.</figcaption></figure>\n\n      <h2 id=\"utc-hours\">Sessiya soatlari UTC bo‘yicha</h2>\n      <p>Har bir sessiya yil bo‘yi mahalliy vaqt bo‘yicha bir xil soatda ochiladi. O‘zgarib turadigan narsa — o‘sha markaz bilan UTC o‘rtasidagi farq, chunki Yevropa, AQSh va Avstraliya yozgi vaqtga turli sanalarda o‘tadi. Yilning ko‘p qismida ko‘radigan ikkita holat:</p>\n      <div class=\"bct-tw\">\n        <table class=\"bct-t2\">\n          <thead><tr><th>Sessiya</th><th>UTC — Yevropa/AQSh yozgi vaqti</th><th>UTC — Yevropa/AQSh qishki vaqti</th></tr></thead>\n          <tbody>\n            <tr><td>Sidney</td><td>21:00 – 06:00</td><td>20:00 – 05:00</td></tr>\n            <tr><td>Tokio</td><td>00:00 – 09:00</td><td>00:00 – 09:00</td></tr>\n            <tr><td>London</td><td>07:00 – 16:00</td><td>08:00 – 17:00</td></tr>\n            <tr><td>Nyu-York</td><td>12:00 – 21:00</td><td>13:00 – 22:00</td></tr>\n          </tbody>\n        </table>\n      </div>\n      <p>Muhim kesishuvlar ham UTC bo‘yicha: <b>London – Nyu-York</b> yozda <b>12:00 – 16:00</b>, qishda <b>13:00 – 17:00</b>; <b>Tokio – London</b> qisqa — <b>07:00 – 09:00</b> (qishda 08:00 – 09:00); <b>Sidney – Tokio</b> <b>00:00 – 06:00</b> ni qamrab oladi (qishda 00:00 – 05:00).</p>\n      <p class=\"bct-tip\">⚠️ Bu jadval — <b>soddalashtirilgan</b> ko‘rinish. Avstraliya Yevropaga qarama-qarshi yo‘nalishda o‘tadi, Yevropa, AQSh va Avstraliyadagi o‘tish sanalari esa bir-biridan haftalar farq qiladi — shu haftalarda haqiqiy jadval ikkala ustunga ham mos kelmaydi (mart o‘rtalarida London – Nyu-York kesishuvi besh soatgacha cho‘ziladi). Dushanba kunlari Sidney qatori ham haftalik ochilishdan, ya’ni yakshanba 21:00 yoki 22:00 UTC dan boshlanadi, shuning uchun qishki ustundagi 20:00 UTC haftaning birinchi sessiyasiga taalluqli emas. <b>Aniq ma’lumot — sahifa tepasidagi vaqt chizig‘i</b>: u haqiqiy sanadan kelib chiqib, siz tanlagan istalgan vaqt mintaqasida hisoblaydi.</p>\n      <p>Saqlab qo‘yish uchun mustahkam ma’lumotnoma — har bir sessiya batafsil, AQSh ma’lumotlarining UTC bo‘yicha e’lon qilinish vaqtlari va 2026-yilda soat o‘zgartiriladigan sanalar — <a href=\"/uz/forex-trading-hours-utc\">UTC bo‘yicha forex savdo soatlari</a> sahifasida. Bu sahifa — jonli soat, u qo‘llanma esa saqlab qo‘yiladigan jadval.</p>\n\n      <h2 id=\"local-time\">London–Nyu-York kesishuvi sizning shahringizda</h2>\n      <p>Kunning eng foydali oralig‘i yirik savdo shaharlarining mahalliy vaqtiga o‘tkazilgan holda. O‘z shahringizni toping yoki faqat shu kesishuv emas, balki barcha sessiyalar uchun yuqoridagi vositada o‘zingizning vaqt mintaqangizni tanlang:</p>\n      <div class=\"bct-tw\">\n        <table class=\"bct-t2\">\n          <thead><tr><th>Shahar</th><th>Mahalliy vaqt — Yevropa/AQSh yozgi</th><th>Mahalliy vaqt — Yevropa/AQSh qishki</th></tr></thead>\n          <tbody>\n            <tr><td>London</td><td>13:00 – 17:00</td><td>13:00 – 17:00</td></tr>\n            <tr><td>Frankfurt</td><td>14:00 – 18:00</td><td>14:00 – 18:00</td></tr>\n            <tr><td>Yoxannesburg</td><td>14:00 – 18:00</td><td>15:00 – 19:00</td></tr>\n            <tr><td>Dubay</td><td>16:00 – 20:00</td><td>17:00 – 21:00</td></tr>\n            <tr><td>Mumbay</td><td>17:30 – 21:30</td><td>18:30 – 22:30</td></tr>\n            <tr><td>Singapur</td><td>20:00 – 00:00</td><td>21:00 – 01:00</td></tr>\n            <tr><td>Gonkong</td><td>20:00 – 00:00</td><td>21:00 – 01:00</td></tr>\n            <tr><td>Tokio</td><td>21:00 – 01:00</td><td>22:00 – 02:00</td></tr>\n            <tr><td>Sidney</td><td>22:00 – 02:00</td><td>00:00 – 04:00</td></tr>\n            <tr><td>Nyu-York</td><td>08:00 – 12:00</td><td>08:00 – 12:00</td></tr>\n            <tr><td>San-Paulu</td><td>09:00 – 13:00</td><td>10:00 – 14:00</td></tr>\n          </tbody>\n        </table>\n      </div>\n      <p>Uni oraliq kunning qaysi qismiga to‘g‘ri kelishining taxminiy yo‘riqnomasi sifatida o‘qing: Yevropa va Afrika uchun tushdan keyingi blok, Amerika uchun ertalab, Osiyo va Avstraliya uchun esa kechqurun yoki tungi payt. O‘zining yozgi vaqtiga o‘tadigan shaharlar — Sidney, San-Paulu — o‘z sanalarida bir soatga siljiydi, shuning uchun o‘tish haftalarida yuqoridagi vaqt chizig‘i ishonchli manbadir.</p>\n      <p>Faqat kesishuv emas, balki London yoki Nyu-York sessiyasining to‘liq vaqti kerakmi? Quyida yana bir nechta savdo markazi uchun ikkalasi ham mahalliy vaqtda berilgan. Masalan, Germaniyada Nyu-York sessiyasi yilning ko‘p qismida <b>14:00 – 23:00</b> da o‘tadi:</p>\n      <div class=\"bct-tw\">\n        <table class=\"bct-t2\">\n          <thead><tr><th>Shahar</th><th>London — yozda</th><th>London — qishda</th><th>Nyu-York — yozda</th><th>Nyu-York — qishda</th></tr></thead>\n          <tbody>\n            <tr><td>Frankfurt (Germaniya)</td><td>09:00 – 18:00</td><td>09:00 – 18:00</td><td>14:00 – 23:00</td><td>14:00 – 23:00</td></tr>\n            <tr><td>Lagos (Nigeriya)</td><td>08:00 – 17:00</td><td>09:00 – 18:00</td><td>13:00 – 22:00</td><td>14:00 – 23:00</td></tr>\n            <tr><td>Yoxannesburg (Janubiy Afrika)</td><td>09:00 – 18:00</td><td>10:00 – 19:00</td><td>14:00 – 23:00</td><td>15:00 – 00:00</td></tr>\n            <tr><td>Dubay (BAA)</td><td>11:00 – 20:00</td><td>12:00 – 21:00</td><td>16:00 – 01:00</td><td>17:00 – 02:00</td></tr>\n            <tr><td>Mumbay (Hindiston)</td><td>12:30 – 21:30</td><td>13:30 – 22:30</td><td>17:30 – 02:30</td><td>18:30 – 03:30</td></tr>\n            <tr><td>Kuala-Lumpur / Singapur</td><td>15:00 – 00:00</td><td>16:00 – 01:00</td><td>20:00 – 05:00</td><td>21:00 – 06:00</td></tr>\n          </tbody>\n        </table>\n      </div>\n      <p>“Yozda” va “qishda” Yevropa/AQSh yozgi va qishki vaqtini bildiradi. AQSh va Yevropa soatni o‘zgartirish sanalari bir-biriga mos kelmaydigan haftalarda (mart o‘rtasidan oxirigacha va oktyabrning oxirgi haftasida) Nyu-York sessiyasi Yevropa soatlari bo‘yicha bir soat erta boshlanadi — Germaniyada 13:00 – 22:00. Yozgi vaqtga o‘tmaydigan shaharlar Nyu-York sessiyasi uchun AQSh sanalariga (yozgi ustun — mart o‘rtalaridan noyabr boshigacha), London uchun esa Buyuk Britaniya sanalariga (mart oxiridan oktyabr oxirigacha) amal qiladi.</p>\n\n      <h2 id=\"best-hours\">Savdo qilish uchun qaysi soatlar eng yaxshi?</h2>\n      <p>Barcha soatlar bir xil emas. <b>Ikki sessiya kesishganda</b> faol ishtirokchilar ancha ko‘payadi, buyurtmalar kitobi chuqurlashadi va spredlar odatda qisqaradi — natijada har bir savdoni bajarish sizga arzonroq tushadi. Shuning uchun savdoga kirishdan oldin sahifa tepasidagi faollik chizig‘iga bir qarab qo‘yishga arziydi.</p>\n      <figure class=\"bct-figure\"><img src=\"/anh/cong-cu/forex-market-hours-london-new-york-overlap-utc-1280.webp\" width=\"1280\" height=\"916\" alt=\"Iyul oyidagi seshanba kuni 13:30 dagi UTC bo‘yicha sessiya vaqt chizig‘i: London 07:00 – 16:00 va Nyu-York 12:00 – 21:00 ikkalasi ochiq, eng baland faollik ustunlari ularning kesishuvida\"><figcaption>2026-yil 14-iyul, seshanba kuni 13:30 UTC: London va Nyu-York ikkalasi ochiq, faollik chizig‘i ularning 12:00 – 16:00 UTC kesishuvida eng yuqori cho‘qqiga chiqadi.</figcaption></figure>\n      <ul>\n        <li><b>London – Nyu-York</b> (yozda 12:00 – 16:00 UTC, qishda 13:00 – 17:00) — kunning eng gavjum oralig‘i, kunlik hajmning asosiy qismi shu vaqtga to‘g‘ri keladi. AQShning 12:30 yoki 13:30 UTC dagi iqtisodiy e’lonlari ham shu oraliqqa tushadi.</li>\n        <li><b>Tokio – London</b> (07:00 – 09:00 UTC) — Osiyodan Yevropaga o‘tish payti: o‘zgaruvchanlik kuchayadi va Osiyo diapazoni ko‘pincha aynan shu yerda buziladi.</li>\n        <li><b>Sidney – Tokio</b> (00:00 – 06:00 UTC) — Osiyo sessiyasi: odatda tinchroq, diapazonlar tor — trend bo‘yicha savdodan ko‘ra diapazon ichidagi savdoga ko‘proq mos.</li>\n      </ul>\n      <p>Bir narsani ochiq aytish kerak: <b>“eng yaxshi” soat — savdo uslubingizga mos keladigani</b>, eng o‘zgaruvchani emas. Skalperlarga chuqur likvidlik va tor spredlar kerak, shuning uchun ular kesishuvlarni tanlaydi; diapazon treyderlari esa tinchroq Osiyo sessiyasini afzal ko‘radi; pozitsiyalarni kunlab ushlab tursangiz, kirish soatingiz deyarli ahamiyatsiz.</p>\n      <p>AQShning eng muhim ma’lumotlarining aksariyati, jumladan <a href=\"/uz/what-is-nonfarm-payrolls-how-to-read-nfp\">Non-Farm Payrolls</a> va CPI, Nyu-York vaqti bilan 08:30 da — AQSh yozida 12:30 UTC, qishda 13:30 UTC da — ya’ni aynan London – Nyu-York kesishuvi ichida e’lon qilinadi. Har haftaning e’lon vaqtlarini <a href=\"/uz/tools/economic-calendar\">Iqtisodiy taqvim</a>dan tekshiring, skalping qilsangiz esa oraliqni tanlashdan oldin <a href=\"/uz/what-is-scalping-strategies\">skalping nima ekanini</a> o‘qing.</p>\n\n      <h2 id=\"dst\">Yozgi va qishki soatlar — jadval nega o‘zgaradi</h2>\n      <p>Moliyaviy markazlar yil bo‘yi o‘z vaqti bilan ertalab soat 8 da ochiladi. O‘zgaradigan narsa — <b>ularning soati bilan sizning soatingiz orasidagi masofa</b>. Buyuk Britaniya va Yevropa Ittifoqi yozgi vaqtga mart oyining oxirgi yakshanbasida o‘tib, oktyabr oyining oxirgi yakshanbasida qaytadi; AQShda bu mart oyining ikkinchi yakshanbasida boshlanib, noyabr oyining birinchi yakshanbasida tugaydi; <b>Avstraliya esa teskari yo‘nalishda</b> ishlaydi, chunki uning yozi shimoliy yarim sharning qishiga to‘g‘ri keladi. Yaponiya, Xitoy, Hindiston, Singapur va Fors ko‘rfazi mamlakatlari yozgi vaqtga umuman o‘tmaydi.</p>\n      <p>Amalda bu shuni anglatadiki, London va Nyu-York sessiyalari oktyabr oxiridan mart o‘rtasigacha <b>UTC bo‘yicha bir soat kechroq</b>, yilning qolgan qismida esa bir soat erta keladi. Sidney buning teskarisini qiladi. Tokio — hech qachon siljimaydigan yagona yirik sessiya. Yuqoridagi vosita bularning hammasini o‘zi hal qiladi — ichingizda hisoblab o‘tirish shart emas.</p>\n\n      <h2 id=\"thin-hours\">Bozorda likvidlik qachon eng past bo‘ladi?</h2>\n      <p>Forex bozori uzluksiz ishlaydi, lekin har kuni shunday bir oraliq bo‘ladiki, unda to‘rt markazning eng kichigi — Sidneydan boshqa deyarli hech kim ochiq bo‘lmaydi: Nyu-York yopilgandan keyin va Tokio kirib kelguncha, taxminan shimoliy yozda <b>21:00 – 00:00 UTC</b>, qishda <b>22:00 – 00:00 UTC</b>.</p>\n      <figure class=\"bct-figure\"><img src=\"/anh/cong-cu/forex-market-hours-thin-hours-sydney-only-1280.webp\" width=\"1280\" height=\"685\" alt=\"Noyabr oyidagi seshanba kuni 22:30 UTC dagi forex sessiya soati: faqat Sidney kartasida Bozor ochiq deb yozilgan, hozirgi faollik ustuni esa kunning eng past darajasiga yaqin\"><figcaption>2026-yil 10-noyabr, seshanba kuni 22:30 UTC: Nyu-York 22:00 da yopildi, Tokio yarim tunda ochiladi, Sidney esa savdo qilayotgan yagona sessiya.</figcaption></figure>\n      <p>Bu paytda likvidlik past bo‘ladi, spredlar kengayadi va narx bitta yirik buyurtmadan sakrab ketishi mumkin. Agar narxga yaqin turgan kutilayotgan buyurtmalar yoki tor stoplar qoldirgan bo‘lsangiz, ular aynan shu vaqtda ishga tushib qolish ehtimoli eng yuqori. Ko‘plab professionallar bu oraliqda umuman yangi pozitsiya ochmaydi. Brokerning kunlik rollover vaqti, ya’ni svop yechiladigan payt, ham Nyu-York yopilishiga to‘g‘ri keladi.</p>\n\n      <h2 id=\"pairs\">Qaysi valyuta juftliklari qaysi sessiyaga mos?</h2>\n      <p>Juftlik odatda o‘z valyutasi ortidagi moliyaviy markaz ochiq bo‘lgan paytda eng faol bo‘ladi. Ularni tezda moslashtirishning bir yo‘li:</p>\n      <div class=\"bct-tw\">\n        <table class=\"bct-t2\">\n          <thead><tr><th>Sessiya</th><th>Eng faol</th><th>Xususiyati</th></tr></thead>\n          <tbody>\n            <tr><td>Sidney / Tokio</td><td>AUD/USD, NZD/USD, USD/JPY, AUD/JPY</td><td>Tor diapazonlar, ko‘pincha yon harakat</td></tr>\n            <tr><td>London</td><td>EUR/USD, GBP/USD, EUR/GBP, XAU/USD</td><td>Yuqori o‘zgaruvchanlik, kunlik trendni belgilaydi</td></tr>\n            <tr><td>Nyu-York</td><td>USD/CAD, USD/JPY, EUR/USD, XAU/USD</td><td>AQSh iqtisodiy ma’lumotlariga javob beradi</td></tr>\n          </tbody>\n        </table>\n      </div>\n      <p>Oltin (XAU/USD) — alohida holat: u Osiyo sessiyasi davomida deyarli qimirlamaydi, London kirgach jonlanadi va London – Nyu-York kesishuvi davomida eng kuchli harakat qiladi.</p>\n\n      <h2 id=\"gold-hours\">Oltin (XAU/USD) qachon ochiladi va yopiladi?</h2>\n      <p>Spot oltin valyuta haftasiga aynan mos kelmaydi. Aksariyat brokerlarda XAU/USD CME oltin fyuchers jadvalini takrorlaydi: u <b>yakshanba kuni Nyu-York vaqti bilan taxminan 18:00 da</b>, ya’ni valyuta juftliklaridan bir soat keyin qayta ochiladi, har savdo kuni taxminan bir soatga — <b>Nyu-York vaqti bilan 17:00 dan 18:00 gacha</b> — to‘xtaydi va juma kuni Nyu-York vaqti bilan 17:00 da dam olish kunlariga yopiladi. UTC bo‘yicha:</p>\n      <div class=\"bct-tw\">\n        <table class=\"bct-t2\">\n          <thead><tr><th>Oltin (XAU/USD)</th><th>AQSh yozgi vaqti (mart o‘rtasi – noyabr boshi)</th><th>AQSh qishki vaqti (noyabr boshi – mart o‘rtasi)</th></tr></thead>\n          <tbody>\n            <tr><td>Haftalik ochilish</td><td>Yakshanba 22:00 UTC</td><td>Yakshanba 23:00 UTC</td></tr>\n            <tr><td>Kunlik tanaffus</td><td>21:00 – 22:00 UTC</td><td>22:00 – 23:00 UTC</td></tr>\n            <tr><td>Haftalik yopilish</td><td>Juma 21:00 UTC</td><td>Juma 22:00 UTC</td></tr>\n          </tbody>\n        </table>\n      </div>\n      <p>Mahalliy vaqt bo‘yicha oltin Malayziya va Singapurda AQSh yozida dushanba kuni 06:00 da, AQSh qishida esa 07:00 da qayta ochiladi, kunlik tanaffus 05:00 – 06:00 yoki 06:00 – 07:00 da bo‘ladi. Germaniyada u yilning ko‘p qismida yakshanbadan dushanbaga o‘tar tunda, yarim kechada, Hindistonda esa dushanba kuni 03:30 yoki 04:30 da qayta ochiladi. Aniq daqiqalar brokerdan brokerga farq qiladi, shuning uchun ularni platformangizning kontrakt xususiyatlaridan tasdiqlang.</p>\n      <p>Oltin Osiyo sessiyasida eng sokin, London ochilgandan London – Nyu-York kesishuvi oxirigacha esa eng faol, ayniqsa Nyu-York vaqti bilan 08:30 dagi AQSh ma’lumotlari atrofida. Oltin pozitsiyasi hajmini belgilashdan oldin unga qancha marja kerakligini hisoblash uchun <a href=\"/uz/how-to-calculate-margin-forex-xauusd\">forex va XAU/USD da marjani qanday hisoblash</a> maqolasiga qarang.</p>\n\n      <h2 id=\"killzones\">Killzone nima va ular qachon bo‘ladi?</h2>\n      <p><b>Killzone</b> — ICT maktabidan olingan atama bo‘lib, London va Nyu-York sessiyalari boshidagi tor oraliqlarni bildiradi: bu paytda institutsional buyurtmalar oqimi eng kuchli bo‘ladi va narx ko‘pincha burilib ketadi yoki stoplarni yig‘ib oladi. Ular <b>Nyu-York vaqti bilan</b> belgilanadi, shuning uchun UTC bo‘yicha AQShning yozgi vaqtiga qarab siljiydi:</p>\n      <ul>\n        <li><b>London Killzone</b> — Nyu-York vaqti bilan 02:00 – 05:00, ya’ni AQSh yozida <b>06:00 – 09:00 UTC</b>, qishda 07:00 – 10:00 UTC.</li>\n        <li><b>Nyu-York Killzone</b> — Nyu-York vaqti bilan 07:00 – 10:00, ya’ni AQSh yozida <b>11:00 – 14:00 UTC</b>, qishda 12:00 – 15:00 UTC.</li>\n      </ul>\n      <p>Bu — <b>bitta maktabning shartli kelishuvi</b>, birorta birja e’lon qilgan soatlar emas. Ularning foydasi shundaki, ular kun bo‘yi tasodifiy kirishning o‘rniga likvid oraliq ichida savdo qilishga majburlaydi — nomning o‘zi savdoni foydali qilmaydi.</p>\n\n      <h2 id=\"weekend-gaps\">Dam olish kunlaridagi geplar: narx yakshanba ochilishida nega sakraydi</h2>\n      <p>Bozor juma kuni Nyu-York vaqti bilan 17:00 da — yozda 21:00 UTC, qishda 22:00 UTC — Nyu-York ishini tugatganda yopiladi va yakshanba kuni xuddi shu soatda, Nyu-York vaqti bilan 17:00 da, Sidneyda dushanba ertalab boshlanayotganda qayta ochiladi. Aniq yopilish vaqtlari brokerga qarab biroz farq qiladi. Shu ikki kun ichida ham yangiliklar bo‘ladi: saylovlar, markaziy bank bayonotlari, geosiyosiy voqealar. Narx asta-sekin reaksiya bildira olmaydi, shuning uchun ochilish paytida <b>bir zarbda sakraydi</b> — bu gep deb ataladi.</p>\n      <p>Bu xavfni boshqarish uchun bevosita muhim: <b>stop-loss gep paytida sizni himoya qilmaydi</b>, chunki u siz belgilagan narxda emas, qayta ochilish narxida bajariladi. Dam olish kunlari davomida pozitsiyani ushlab tursangiz, hajmni shunga mos kamaytiring — yoki bozor to‘xtashidan oldin yoping.</p>\n      <p>Hajmni taxmin qilmasdan kamaytirish uchun <a href=\"/uz/tools/position-size-calculator\">Pozitsiya hajmi kalkulyatori</a> siz xavf qilishga tayyor summa uchun lot hajmini hisoblab beradi.</p>\n\n      <h2 id=\"holidays\">Bank bayramlari bozor likvidligini pasaytiradi</h2>\n      <p>Ushbu sahifadagi sessiya soatlari oddiy haftani tasvirlaydi. Moliyaviy markaz bayram qilayotganda o‘sha sessiya deyarli bo‘m-bo‘sh bo‘ladi: hajm kamayadi, spredlar kengayadi, narxlar uzatilishda davom etsa-da, o‘zgaruvchanlik yo‘qoladi. Eng muhimlari: <b>Rojdestvo va Yangi yil kuni</b> (deyarli hamma joyda), <b>Katta juma va Pasxadan keyingi dushanba</b> (Buyuk Britaniya va Yevropa), <b>Shukrona kuni</b> (AQSh, noyabrning to‘rtinchi payshanbasi), <b>AQSh Mustaqillik kuni</b>, may va avgustdagi <b>Buyuk Britaniya bank bayramlari</b>, <b>Oltin hafta</b> (Yaponiya, may boshi) va <b>Oy yangi yili</b> (Xitoy, Gonkong, Singapur). Kun uchun London – Nyu-York kesishuvini sokinlashtirishga faqat AQSh yoki Buyuk Britaniya bayramining o‘zi ham yetadi.</p>\n\n      <h2 id=\"costs\">Savdo soatlari xarajatlaringizga qanday ta’sir qiladi?</h2>\n      <p>Bozorda likvidlik past bo‘lganda — Osiyo sessiyasining boshida yoki Nyu-York yopilgandan so‘ng darhol — spredlar kengayadi. U paytda kirish bir xil savdo uchun ko‘proq to‘lashni anglatadi. Likvid oraliqni tanlash strategiyangizni o‘zgartirmasdan xarajatingizni kamaytiradi.</p>\n      <p>Ko‘pchilik treyderlar e’tibordan chetda qoldiradigan yana bir xarajat bor: brokeringizga allaqachon to‘lagan spred va komissiyangiz. Qaysi soatda savdo qilishingizdan qat’i nazar, uning bir qismi <b>BackComTrader orqali rebeyt sifatida sizga qaytadi</b> — faol treyder uchun esa yillik jami summa bir oraliq bilan boshqasi o‘rtasidagi spred farqidan ancha katta.</p>\n      <p>Spred bitta savdoda sizga qanchaga tushishini ko‘rish uchun <a href=\"/uz/what-is-forex-spread\">forex spredi nima ekanini</a> o‘qing; rebeyt stavkalarini brokerlar kesimida solishtirish uchun <a href=\"/uz/so-sanh-hoan-phi-cac-san\">rebeytlarni taqqoslash jadvali</a>dan foydalaning.</p>\n\n      <h2 id=\"faq\">Ko‘p so‘raladigan savollar</h2>\n      <div class=\"bct-faq\">\n        <details class=\"bct-qa\"><summary>Forex bozori qachon ochiladi va yopiladi?</summary><div>Forex haftasi yakshanba kuni Nyu-York vaqti bilan 17:00 da ochiladi va juma kuni Nyu-York vaqti bilan 17:00 da yopiladi: AQSh yozida (mart o‘rtasidan noyabr boshigacha) ikkala kuni ham 21:00 UTC, AQSh qishida esa 22:00 UTC. Sidneyning dushanba ertalabki sessiyasi shu haftalik ochilish bilan boshlanadi, aniq yopilish vaqtlarini esa brokerlar o‘zlari belgilaydi.</div></details><details class=\"bct-qa\"><summary>Forex savdosi uchun eng yaxshi vaqt qaysi?</summary><div>London va Nyu-York kesishuvi — shimoliy yozda 12:00 dan 16:00 gacha UTC, qishda 13:00 dan 17:00 gacha UTC — kunning eng chuqur likvidligi va eng tor spredlariga ega. Bu Yevropada tushdan keyin, Amerikada ertalab, Osiyoda esa kechqurun. Uni o‘zingizning vaqt mintaqangizda ko‘rish uchun sahifa tepasidagi vositadan foydalaning.</div></details><details class=\"bct-qa\"><summary>Sessiya soatlari nega yilda ikki marta o‘zgaradi?</summary><div>Chunki Buyuk Britaniya, Yevropa Ittifoqi, AQSh va Avstraliya yozgi vaqtga turli sanalarda o‘tadi, Yaponiya, Xitoy, Hindiston, Singapur va Fors ko‘rfazi mamlakatlari esa o‘tmaydi. Markazlar baribir o‘z vaqti bilan ertalab soat 8 da ochiladi; faqat UTC va sizning soatingizgacha bo‘lgan masofa o‘zgaradi. Vosita qayta hisoblashni o‘zi bajaradi.</div></details><details class=\"bct-qa\"><summary>Qaysi soatlardan qochishim kerak?</summary><div>Taxminan 21:00 dan 00:00 UTC gacha, Nyu-York yopilgandan keyin va Tokio ochilishidan oldin — kunning eng sust qismi: spredlar kengayadi, narx osongina sakraydi va tor stoplar ishga tushib ketadi. AQSh, Buyuk Britaniya, Yaponiya va Xitoydagi yirik bayramlar ham xuddi shunday ta’sir qiladi.</div></details><details class=\"bct-qa\"><summary>Osiyo sessiyasida savdo qilishga arziydimi?</summary><div>Ha, lekin u boshqacha uslubga mos keladi. Osiyo sessiyasida diapazonlar tor va narx ko‘pincha yon tomonga harakatlanadi, bu trend bo‘yicha savdodan ko‘ra diapazon ichidagi savdoga ko‘proq to‘g‘ri keladi. U yerda JPY, AUD va NZD juftliklari eng faol.</div></details><details class=\"bct-qa\"><summary>Bu vosita mening vaqt mintaqamga amal qiladimi?</summary><div>Ha. U sukut bo‘yicha qurilmangizning vaqt mintaqasini oladi va istalgan paytda boshqasiga o‘tishingiz mumkin. Barcha hisob-kitob, yozgi vaqt ham, brauzeringizda bajariladi, shuning uchun siz sahifani ochgan paytdagi haqiqiy vaqtni ko‘rasiz.</div></details><details class=\"bct-qa\"><summary>Sessiya soatlari oltin va kriptoga ham tegishlimi?</summary><div>Oltinga tegishli: XAU/USD Osiyo sessiyasida deyarli tekis turadi va London ochilgach harakatlana boshlaydi. Kripto 24/7 savdo qiladi, shuning uchun hech qachon yopilmaydi, ammo uning hajmi London va Nyu-York sessiyalarida baribir sezilarli quyuqlashadi.</div></details><details class=\"bct-qa\"><summary>Forex bozori bugun ochiqmi?</summary><div>Dushanbadan jumagacha — ha: bozor yakshanba kuni Nyu-York vaqti bilan 17:00 dan juma kuni Nyu-York vaqti bilan 17:00 gacha kun-u tun savdo qiladi, bu AQSh yozida 21:00 UTC, AQSh qishida esa 22:00 UTC. Shanba kuni va yakshanbaning ko‘p qismida u yopiq. Hozirgi holatni tekshirish uchun sahifa tepasidagi to‘rtta sessiya kartasiga qarang: Bozor ochiq deb yozilgan karta savdo qilmoqda, uning teskari hisobi esa qachon yopilishini ko‘rsatadi.</div></details><details class=\"bct-qa\"><summary>Oltin (XAU/USD) savdo soatlari qanday?</summary><div>Aksariyat brokerlarda spot oltin yakshanba kuni Nyu-York vaqti bilan taxminan 18:00 dan juma kuni Nyu-York vaqti bilan 17:00 gacha savdo qiladi, kunlik tanaffus Nyu-York vaqti bilan 17:00 dan 18:00 gacha taxminan bir soat davom etadi — bu CME oltin fyucherslarini takrorlaydi. UTC bo‘yicha haftalik ochilish AQSh yozida yakshanba 22:00, AQSh qishida 23:00. Aniq daqiqalar brokerdan brokerga farq qiladi, shuning uchun platformangizning kontrakt xususiyatlarini tekshiring.</div></details>      </div>",
+ "articleNested": true,
+ "app": {
+  "eyebrow": "BackComTrader App",
+  "title": "Rebeytlaringizni har kuni kuzating",
+  "text": "Har bir rebeyt broker va kun bo‘yicha ko‘rinadi. Hamyon va pul yechib olishni bitta joyda boshqaring.",
+  "cta": "BackComTrader App’ni ochish",
+  "href": "/app/register"
+ },
+ "more": {
+  "title": "Boshqa vositalar",
+  "items": [
+   {
+    "href": "/uz/tools/position-size-calculator",
+    "label": "Pozitsiya hajmi kalkulyatori",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h12v18H6z\"></path><path d=\"M9 7h6\"></path><path d=\"M9 11h.01\"></path><path d=\"M12 11h.01\"></path><path d=\"M15 11h.01\"></path><path d=\"M9 14.5h.01\"></path><path d=\"M12 14.5h.01\"></path><path d=\"M15 14.5h.01\"></path><path d=\"M9 18h6\"></path></svg>"
+   },
+   {
+    "href": "/uz/tools/economic-calendar",
+    "label": "Iqtisodiy taqvim",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v15H4z\"></path><path d=\"M8 3v4\"></path><path d=\"M16 3v4\"></path><path d=\"M4 10h16\"></path><path d=\"M8 14h3\"></path><path d=\"M8 17h6\"></path></svg>"
+   },
+   {
+    "href": "/uz/tools/candlestick-patterns",
+    "label": "Yapon shamlari naqshlari",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 3v3\"></path><path d=\"M8 15v6\"></path><path d=\"M16 4v5\"></path><path d=\"M16 17v3\"></path><path d=\"M5 6h6v9H5z\"></path><path d=\"M13 9h6v8h-6z\"></path></svg>"
+   },
+   {
+    "href": "/uz/tools/fear-greed-index",
+    "label": "Qo‘rquv va ochko‘zlik indeksi",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 17a8 8 0 1 1 16 0\"></path><path d=\"M12 17l4-5\"></path><path d=\"M4 17h2\"></path><path d=\"M18 17h2\"></path></svg>"
+   },
+   {
+    "href": "/uz/so-sanh-hoan-phi-cac-san",
+    "label": "Brokerlar rebeytlarini taqqoslash",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"></path><path d=\"M6 17v-6\"></path><path d=\"M11 17V6\"></path><path d=\"M16 17v-9\"></path><path d=\"M20 17v-3\"></path></svg>"
+   },
+   {
+    "href": "/uz/tools/account-checker",
+    "label": "Hisobni tekshirish",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>"
+   }
+  ],
+  "all": {
+   "label": "Barcha vositalarni ko‘rish",
+   "href": "/uz/tools"
+  }
+ },
+ "toc": {
+  "label": "Mundarija",
+  "items": [
+   {
+    "href": "#how-to-use",
+    "label": "Forex sessiya soatidan qanday foydalanish"
+   },
+   {
+    "href": "#sessions",
+    "label": "Forex savdo sessiyalari nima?"
+   },
+   {
+    "href": "#open-now",
+    "label": "Forex bozori hozir ochiqmi?"
+   },
+   {
+    "href": "#utc-hours",
+    "label": "Sessiya soatlari UTC bo‘yicha"
+   },
+   {
+    "href": "#local-time",
+    "label": "London–Nyu-York kesishuvi sizning shahringizda"
+   },
+   {
+    "href": "#best-hours",
+    "label": "Savdo qilish uchun qaysi soatlar eng yaxshi?"
+   },
+   {
+    "href": "#dst",
+    "label": "Yozgi va qishki soatlar — jadval nega o‘zgaradi"
+   },
+   {
+    "href": "#thin-hours",
+    "label": "Bozorda likvidlik qachon eng past bo‘ladi?"
+   },
+   {
+    "href": "#pairs",
+    "label": "Qaysi valyuta juftliklari qaysi sessiyaga mos?"
+   },
+   {
+    "href": "#gold-hours",
+    "label": "Oltin (XAU/USD) qachon ochiladi va yopiladi?"
+   },
+   {
+    "href": "#killzones",
+    "label": "Killzone nima va ular qachon bo‘ladi?"
+   },
+   {
+    "href": "#weekend-gaps",
+    "label": "Dam olish kunlaridagi geplar: narx yakshanba ochilishida nega sakraydi"
+   },
+   {
+    "href": "#holidays",
+    "label": "Bank bayramlari bozor likvidligini pasaytiradi"
+   },
+   {
+    "href": "#costs",
+    "label": "Savdo soatlari xarajatlaringizga qanday ta’sir qiladi?"
+   },
+   {
+    "href": "#faq",
+    "label": "Ko‘p so‘raladigan savollar"
+   }
+  ]
+ }
+}

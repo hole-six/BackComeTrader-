@@ -1,10 +1,9 @@
 // T4-tools: /vi/tools/kiem-tra-tai-khoan + /en/tools/account-checker
-import { readJSON, esc, titleCase, crumbs, faqHtml, jsonScript, ROUTES, alts, ICON, toolSeo, toolBand, museImg, kick } from './_shared.mjs';
-// Layout v3 (docs/brand/LAYOUT-V3.md §12.6): idle state of the result hero before the first check (presentation copy only)
-const IDLE = { vi: { t: 'Kết quả hiện ở đây', p: 'Chọn sàn, nhập email hoặc số tài khoản rồi bấm kiểm tra. Kết quả hiện ngay trong khung này.', k: ['Tìm ở đâu', 'Câu hỏi', 'Ứng dụng'] },
-  en: { t: 'Your result appears here', p: 'Pick your broker, enter the email or account number and run the check. The answer shows up right in this panel.', k: ['Where to find it', 'Questions', 'App'] } };
+import { readJSON, esc, titleCase, crumbs, faqHtml, jsonScript, ROUTES, alts, ICON, toolSeo, toolBand, museImg, kick, tt, tl, toolLangs } from './_shared.mjs';
+// Layout v3 (docs/brand/LAYOUT-V3.md §12.6): idle state of the result hero before the first check: ui-tools.json "account.idle.*"
 
 import { filterBrokers, isSupported, venueOf, kindSupported } from '../../config/brokers.mjs';
+import { hrefFor } from '../../lib/i18n.mjs';
 
 const fx = (slug, name, input, mode = 'auto') => ({ slug, api: slug, name, kind: 'forex', mode, input });
 const cx = (slug, name, mode = 'auto') => ({ slug, api: slug, name, kind: 'crypto', mode, input: mode === 'auto' ? 'uid' : 'manual' });
@@ -19,9 +18,9 @@ const SUP_NAMES = BROKERS.filter((b) => b.kind === 'forex').map((b) => b.name);
 // copy written for the full list ("Exness, XM, Vantage, HFM và sàn crypto", "email, UID hoặc số tài khoản") -> the supported list
 function supportedCopy(s, lang) {
   if (typeof s !== 'string' || BROKERS.length === ALL_BROKERS.length) return s;
-  const and = lang === 'vi' ? 'và' : 'and', list = SUP_NAMES.length < 2 ? SUP_NAMES.join('') : `${SUP_NAMES.slice(0, -1).join(', ')} ${and} ${SUP_NAMES[SUP_NAMES.length - 1]}`;
-  let out = s.replace(/\bExness, XM, Vantage, HFM(?: (?:và|or|&) (?:sàn crypto|crypto exchange|Crypto))?(?= |$)/g, (m) => (lang === 'en' && / & Crypto$/.test(m) ? SUP_NAMES.join(', ').replace(/, ([^,]*)$/, ' & $1') : lang === 'en' && / or crypto exchange$/.test(m) ? list.replace(` ${and} `, ' or ') : list));
-  if (!CRYPTO) out = out.replace(/email, UID hoặc số tài khoản/g, 'email hoặc số tài khoản').replace(/email, UID or account number/g, 'email or account number');
+  const T = tl(lang), and = T('common.and'), list = SUP_NAMES.length < 2 ? SUP_NAMES.join('') : `${SUP_NAMES.slice(0, -1).join(', ')} ${and} ${SUP_NAMES[SUP_NAMES.length - 1]}`;
+  let out = s.replace(/\bExness, XM, Vantage, HFM(?: (?:và|or|&) (?:sàn crypto|crypto exchange|Crypto))?(?= |$)/g, (m) => (lang !== 'vi' && / & Crypto$/.test(m) ? SUP_NAMES.join(', ').replace(/, ([^,]*)$/, ' & $1') : lang === 'en' && / or crypto exchange$/.test(m) ? list.replace(` ${and} `, ' or ') : list));
+  if (!CRYPTO) out = out.split(T('account.uid.from')).join(T('account.uid.to')); // the wording of the data text without "UID" (ui-tools.json account.uid.*)
   return out;
 }
 const keepHowTo = (it) => { const v = venueOf(it.broker); return v ? isSupported(v) : CRYPTO || !/crypto/i.test(it.broker); };
@@ -32,16 +31,15 @@ const SEARCH = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stro
 function accountFeatures(lang) {
   const auto = (k) => BROKERS.filter((b) => b.kind === k && b.mode === 'auto');
   const manual = BROKERS.filter((b) => b.mode === 'manual').length;
-  const fxNames = auto('forex').map((b) => b.name).join(', ');
-  const cx = auto('crypto').length;
-  return (lang === 'vi'
-    ? ['Kiểm tra tài khoản sàn đã nằm dưới mã đối tác BackComTrader hay chưa', cx ? `Tự động: ${fxNames} và ${cx} sàn crypto` : `Tự động: ${fxNames}`, manual ? `${manual} sàn còn lại kiểm tra qua đội hỗ trợ` : '', cx ? 'Không cần mật khẩu, chỉ email, số tài khoản hoặc UID' : 'Không cần mật khẩu, chỉ email hoặc số tài khoản']
-    : ['Checks whether a broker account sits under the BackComTrader partner code', cx ? `Automatic: ${fxNames} and ${cx} crypto exchanges` : `Automatic: ${fxNames}`, manual ? `The other ${manual} brokers are checked by the support team` : '', cx ? 'No password needed, only the email, account number or UID' : 'No password needed, only the email or account number']).filter(Boolean);
+  const names = auto('forex').map((b) => b.name).join(', ');
+  const cx = auto('crypto').length, F = tt(lang, 'account.features');
+  const fill = (t, o) => String(t).replace(/\{(\w+)\}/g, (m, k) => o[k]);
+  return [F.head, cx ? fill(F.autoCx, { names, n: cx }) : fill(F.auto, { names }), manual ? fill(F.manual, { n: manual }) : '', cx ? F.noPwCx : F.noPw].filter(Boolean);
 }
 
 export default async function (ctx) {
   const out = [];
-  for (const lang of ctx.langs) {
+  for (const lang of toolLangs(ctx, 'account')) {
     const t0 = readJSON(ctx, `src/data/tools/account.${lang}.json`);
     const d0 = readJSON(ctx, `src/data/tools/pages/${lang}.account.json`);
     const sc = (s) => supportedCopy(s, lang);
@@ -56,9 +54,10 @@ export default async function (ctx) {
     const url = ROUTES.account[lang];
     const brokers = { forex: BROKERS.filter((b) => b.kind === 'forex'), crypto: BROKERS.filter((b) => b.kind === 'crypto') };
     const whereId = lang === 'vi' ? 'tim-o-dau' : 'where-to-find';
-    const app = lang === 'vi' ? '/vi/app' : '/app'; // BackComTrader App on our own domain (old app subdomain retired)
-    const faq = { id: 'cau-hoi-thuong-gap', h2: t.faq.h2, items: t.faq.items.map((it) => ({ q: titleCase(it.q), a: esc(it.a) })) };
-    const I = IDLE[lang];
+    const app = lang === 'vi' ? '/vi/app' : hrefFor(lang, '/app'); // BackComTrader App on our own domain (old app subdomain retired)
+    const tc = lang === 'vi' || lang === 'en' ? titleCase : (x) => x; // Title Case Every Word is the vi / en house style only
+    const faq = { id: 'cau-hoi-thuong-gap', h2: t.faq.h2, items: t.faq.items.map((it) => ({ q: tc(it.q), a: esc(it.a) })) };
+    const I = tt(lang, 'account.idle');
     // v3: header band → instrument panel with the form as the control rail and the result as the hero → numbered sections
     const body = `<main id="main" class="tl-main tl3 tl3--account">
 ${toolBand({ lang, key: 'account', crumbsHtml: crumbs(d.crumbs, d.crumbAria), h1: t.seo.h1, lead: t.seo.lead, kicker: t.seo.badge })}
@@ -78,7 +77,7 @@ ${toolBand({ lang, key: 'account', crumbsHtml: crumbs(d.crumbs, d.crumbAria), h1
 <div class="ac3-hero"><div class="ac-idle" aria-hidden="true">${museImg('account-check', 120, 'ac-idle__img')}<p class="ac-idle__t">${esc(I.t)}</p><p class="ac-idle__p">${esc(I.p)}</p></div><div aria-live="polite" class="ac-out" data-ac="result"></div></div>
 </div></section>
 </div>
-<section class="v3-sec ac-howto" aria-labelledby="${whereId}"><div class="v3-wrap"><div class="v3-head">${kick(1, I.k[0])}<div class="v3-head__row"><h2 id="${whereId}" class="v3-h2">${esc(t.howTo.h2)}</h2></div></div><ul>${t.howTo.items.map((it) => `<li class="v3-panel"><h3>${esc(titleCase(it.broker))}</h3><p class="ac-what v3-inset">${esc(it.what)}</p><p class="ac-where">${esc(it.where)}</p></li>`).join('')}</ul></div></section>
+<section class="v3-sec ac-howto" aria-labelledby="${whereId}"><div class="v3-wrap"><div class="v3-head">${kick(1, I.k[0])}<div class="v3-head__row"><h2 id="${whereId}" class="v3-h2">${esc(t.howTo.h2)}</h2></div></div><ul>${t.howTo.items.map((it) => `<li class="v3-panel"><h3>${esc(tc(it.broker))}</h3><p class="ac-what v3-inset">${esc(it.what)}</p><p class="ac-where">${esc(it.where)}</p></li>`).join('')}</ul></div></section>
 <section class="v3-sec v3-band ac-faqwrap"><div class="v3-wrap">${kick(2, I.k[1])}${faqHtml(faq)}</div></section>
 <section class="v3-sec ac-app3" aria-labelledby="backcom-app" data-md-skip><div class="v3-wrap"><div class="ac-app v3-panel v3-panel--gold"><div class="ac-app-grid"><div class="tl-minw0">${kick(3, I.k[2])}<p class="tl-eyebrow">BackComTrader App</p><h2 id="backcom-app">${esc(t.appCta.h2)}</h2><p>${esc(t.appCta.text)}</p></div>
 <div class="ac-app-btns"><a href="${app}/register" target="_blank" rel="noopener" class="tl-cta ac-app-pri v3-btn v3-btn--gold v3-btn--lg">${esc(t.appCta.register)}${ICON.arrow}</a><a href="${app}/login" target="_blank" rel="noopener" class="ac-app-sec v3-btn v3-btn--line v3-btn--lg">${esc(t.appCta.login)}</a></div>${museImg('app', 160, 'ac-app__img')}</div></div></div></section>

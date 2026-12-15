@@ -1,0 +1,5 @@
+:where(html[dir=rtl]) main.t2-page .bkh ol > li.bk4-card::after{right:auto;left:14px}
+:where(html[dir=rtl]) main.t2-page .bkh ol > li.bk4-card > h3{padding-right:0;padding-left:72px}
+@media (max-width: 39.99rem){:where(html[dir=rtl]) main.t2-page .bkh ol > li.bk4-card::after{right:auto;left:12px}
+:where(html[dir=rtl]) main.t2-page .bkh ol > li.bk4-card > h3{padding-right:0;padding-left:60px}}
+@media (min-width: 64rem){:where(html[dir=rtl]) main.t2-page.t2-compare > div > header::after{right:auto;left:8px}}

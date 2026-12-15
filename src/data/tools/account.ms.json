@@ -1,0 +1,187 @@
+{
+ "seo": {
+  "title": "Penyemak Akaun Rebat — Exness, XM, Vantage, HFM & Kripto",
+  "description": "Masukkan e-mel, UID atau nombor akaun anda untuk menyemak secara percuma sama ada akaun Exness, XM, Vantage, HFM atau bursa kripto anda berada di bawah kod rakan kongsi BackComTrader.",
+  "h1": "Semak Sama Ada Akaun Anda Berada Di Bawah BackComTrader",
+  "lead": "Masukkan e-mel, UID atau nombor akaun anda untuk melihat dengan segera sama ada akaun anda berada di bawah kod rakan kongsi BackComTrader — sebelum anda berdagang atau menghubungi sokongan.",
+  "badge": "Percuma · Tanpa perlu mendaftar",
+  "menuLabel": "Penyemak Akaun",
+  "menuDesc": "Adakah akaun anda di bawah BackComTrader?"
+ },
+ "form": {
+  "forex": "Forex",
+  "crypto": "Kripto",
+  "pickBroker": "Pilih broker yang anda daftar bersamanya",
+  "legendAuto": "Disemak secara automatik, keputusan segera",
+  "legendManual": "Belum ada sambungan langsung — disemak oleh pasukan sokongan kami",
+  "tagAuto": "Segera",
+  "tagManual": "Manual",
+  "viCryptoNote": "",
+  "labelEmail": "E-mel akaun {broker}",
+  "labelXm": "Nombor akaun MT4/MT5 XM",
+  "labelHfm": "Wallet ID atau nombor akaun HFM",
+  "labelUid": "UID {broker}",
+  "labelManual": "E-mel atau nombor akaun {broker}",
+  "hintExness": "Gunakan e-mel tepat yang anda gunakan untuk log masuk ke Exness Personal Area.",
+  "hintVantage": "Gunakan e-mel tepat yang anda gunakan untuk log masuk ke portal pelanggan Vantage.",
+  "hintXm": "XM tidak membenarkan carian melalui e-mel — gunakan nombor akaun dagangan anda.",
+  "hintHfm": "Wallet ID anda terdapat di bawah Wallet dalam kawasan pelanggan HFM.",
+  "hintUid": "Buka apl {broker} dan ketik avatar anda — UID ialah nombor di bawah nama panggilan anda. Gunakan UID akaun utama anda, bukan sub-akaun.",
+  "hintManual": "{broker} belum mempunyai sambungan langsung — hantar butiran anda dan pasukan sokongan kami akan menyemak untuk anda.",
+  "phEmail": "name@example.com",
+  "phAccount": "cth. 310452852",
+  "phUid": "cth. 48291037",
+  "where": "Di mana saya boleh menemuinya?",
+  "captcha": "Sahkan anda manusia",
+  "submit": "Semak Sekarang",
+  "submitManual": "Minta Sokongan Menyemak",
+  "checking": "Menyemak…",
+  "privacy": "Kami tidak pernah meminta kata laluan · tiada nama atau baki dipaparkan",
+  "remaining": "{n}/{max} semakan berbaki dalam 24 jam"
+ },
+ "errors": {
+  "invalidEmail": "E-mel itu kelihatan tidak betul, cth. name@gmail.com.",
+  "invalidAccount": "Nombor akaun hanya mengandungi digit (5–12 digit).",
+  "invalidWallet": "Wallet ID dan nombor akaun hanya mengandungi digit (4–12 digit).",
+  "invalidUid": "UID hanya mengandungi digit (4–20 digit).",
+  "captcha": "Kami tidak dapat mengesahkan bahawa anda manusia. Ketik Semak Sekarang sekali lagi.",
+  "network": "Tidak dapat menyambung. Sila cuba lagi dalam beberapa saat.",
+  "generic": "Sesuatu tidak kena semasa menyemak. Sila cuba lagi."
+ },
+ "result": {
+  "eyebrow": {
+   "da-ve": "Sepadan",
+   "chua-ve": "Tidak sepadan",
+   "dong-bo": "Menyemak",
+   "chua-kiem": "Belum ada keputusan",
+   "het-luot": "Dijeda"
+  },
+  "title": {
+   "da-ve": "Di Bawah BackComTrader",
+   "chua-ve": "Belum Berada Di Bawah BackComTrader",
+   "dong-bo": "Menyegerakkan Dengan {broker}",
+   "chua-kiem": "Tidak Dapat Disemak Secara Automatik",
+   "het-luot": "Tiada Semakan Berbaki"
+  },
+  "text": {
+   "da-ve": "Akaun {broker} ini berada di bawah kod rakan kongsi BackComTrader, jadi ia layak menerima rebat. Buka Apl BackComTrader untuk menjejaki rebat anda mengikut hari dan membuat pengeluaran ke dompet anda.",
+   "chua-ve": "Akaun ini belum berada di bawah kod rakan kongsi BackComTrader, jadi ia tidak memperoleh rebat.",
+   "dong-bo": "E-mel ini belum terdapat dalam senarai pelanggan terkini, jadi kami bertanya semula kepada {broker} — ini biasanya mengambil masa 1 hingga 5 minit. Biarkan halaman ini terbuka; keputusan akan muncul dengan sendirinya.",
+   "chua-kiem": "{broker} belum mempunyai sambungan langsung, atau tidak memberi respons buat masa ini. Kami tidak pernah mengatakan “tidak berada di bawah BackComTrader” tanpa data — hubungi sokongan dan pasukan kami akan menyemak untuk anda.",
+   "het-luot": "Setiap peranti boleh menjalankan {max} semakan setiap 24 jam, supaya tiada sesiapa dapat mencari akaun orang lain. Cuba lagi dalam {wait}, atau hubungi sokongan."
+  },
+  "textLeftIb": "Akaun ini dahulunya berada di bawah BackComTrader tetapi telah berpindah kepada rakan kongsi lain, jadi ia tidak memperoleh rebat buat masa ini.",
+  "textBusy": "Kami sedang mengendalikan banyak semakan {broker} sekarang. Sila cuba lagi dalam beberapa minit, atau hubungi sokongan.",
+  "labelBroker": "Broker",
+  "labelEmail": "E-mel",
+  "labelAccount": "Nombor akaun",
+  "labelWallet": "Wallet ID",
+  "labelUid": "UID",
+  "labelInfo": "Butiran",
+  "labelSource": "Sumber",
+  "labelCheckedAt": "Disemak pada",
+  "sourceLive": "Data langsung daripada {broker}",
+  "sourceManual": "Disemak oleh pasukan sokongan kami",
+  "sourceChecking": "Bertanya kepada {broker}",
+  "guideTitle": "Cara Memindahkan Akaun Anda Ke BackComTrader",
+  "waysExness": [
+   {
+    "title": "Buka akaun baharu",
+    "text": "daftar Exness dengan e-mel yang berbeza melalui pautan BackComTrader; dokumen pengenalan sedia ada anda masih boleh digunakan."
+   },
+   {
+    "title": "Tukar rakan kongsi",
+    "text": "hantar “Change partner” dalam Live Chat Exness, tampal pautan rakan kongsi BackComTrader dan tunggu 24–48 jam."
+   }
+  ],
+  "waysForex": [
+   {
+    "title": "Tukar rakan kongsi",
+    "text": "ikuti panduan menukar rakan kongsi {broker} pada halamannya di BackComTrader."
+   },
+   {
+    "title": "Tanya sokongan",
+    "text": "jika {broker} tidak membenarkan pertukaran, hubungi sokongan sebelum membuka akaun baharu."
+   }
+  ],
+  "waysCrypto": [
+   {
+    "title": "Buka akaun baharu",
+    "text": "daftar {broker} dengan e-mel yang berbeza melalui pautan BackComTrader."
+   },
+   {
+    "title": "Tanya sokongan",
+    "text": "jika {broker} hanya membenarkan satu akaun yang disahkan, hubungi sokongan sebelum anda melakukan apa-apa."
+   }
+  ],
+  "delayTip": "Baru mendaftar dalam beberapa jam yang lalu? Data broker boleh tertangguh — cuba lagi dalam 30 minit.",
+  "syncProgress": "Menunggu {s} saat · menyemak semula setiap 10 saat · sehingga 6 minit",
+  "cta": {
+   "trackApp": "Jejaki Rebat Dalam Apl BackComTrader",
+   "login": "Log Masuk",
+   "register": "Daftar {broker} Bersama BackComTrader",
+   "guide": "Lihat Panduan Menukar Rakan Kongsi",
+   "support": "Hubungi Sokongan",
+   "stop": "Henti Menyemak",
+   "another": "Semak Akaun Lain",
+   "openApp": "Buka Apl BackComTrader"
+  }
+ },
+ "howTo": {
+  "h2": "Di Mana Hendak Mencari E-mel, UID Atau Nombor Akaun Anda",
+  "items": [
+   {
+    "broker": "Exness",
+    "what": "E-mel",
+    "where": "E-mel tepat yang anda gunakan untuk log masuk ke Exness Personal Area."
+   },
+   {
+    "broker": "XM",
+    "what": "Nombor akaun MT4/MT5",
+    "where": "Dalam e-mel alu-aluan XM dan di bahagian atas halaman Account Overview anda."
+   },
+   {
+    "broker": "Vantage",
+    "what": "E-mel",
+    "where": "E-mel tepat yang anda gunakan untuk log masuk ke portal pelanggan Vantage."
+   },
+   {
+    "broker": "HFM",
+    "what": "Wallet ID atau nombor akaun",
+    "where": "Wallet ID terdapat di bawah Wallet dalam kawasan pelanggan; nombor akaun terdapat dalam senarai akaun dagangan anda."
+   },
+   {
+    "broker": "Bursa kripto",
+    "what": "UID",
+    "where": "Buka apl bursa dan ketik avatar anda di bahagian atas — UID ialah nombor di bawah nama panggilan anda."
+   }
+  ]
+ },
+ "faq": {
+  "h2": "Soalan Lazim",
+  "items": [
+   {
+    "q": "Adakah semakan dikenakan bayaran atau memerlukan akaun?",
+    "a": "Tidak. Halaman ini percuma dan tidak memerlukan log masuk. Setiap peranti boleh menjalankan 5 semakan setiap 24 jam."
+   },
+   {
+    "q": "Mengapa paparan menunjukkan Belum Berada Di Bawah BackComTrader sedangkan saya mendaftar melalui pautan BackComTrader?",
+    "a": "Biasanya akaun dibuka sebelum menggunakan pautan, didaftarkan dengan e-mel lain, atau broker belum mengemas kini datanya — Exness dan Vantage boleh tertangguh beberapa jam. Cuba lagi kemudian, atau ikuti langkah dalam keputusan untuk memindahkan akaun anda."
+   },
+   {
+    "q": "Apakah maklumat yang dikumpul oleh halaman ini?",
+    "a": "Halaman ini hanya menggunakan e-mel, UID atau nombor akaun anda untuk bertanya kepada broker dan memaparkan sama ada ia sepadan. Ia tidak pernah meminta kata laluan dan tidak pernah memaparkan nama atau baki."
+   },
+   {
+    "q": "Akaun saya berada di bawah BackComTrader — di mana saya mendapat rebat saya?",
+    "a": "Cipta akaun Apl BackComTrader dan pautkan akaun broker anda untuk melihat rebat mengikut hari dan membuat pengeluaran ke dompet anda."
+   }
+  ]
+ },
+ "appCta": {
+  "h2": "Jejaki Rebat Anda Setiap Hari Dalam Apl BackComTrader",
+  "text": "Akaun sudah berada di bawah BackComTrader? Pautkannya dalam Apl untuk melihat rebat mengikut broker dan mengikut hari, serta membuat pengeluaran ke dompet anda. Sepenuhnya percuma, tiada yuran tersembunyi.",
+  "register": "Cipta Akaun Apl BackComTrader",
+  "login": "Log Masuk"
+ }
+}

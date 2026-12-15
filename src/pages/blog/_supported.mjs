@@ -11,6 +11,7 @@
 //     link", "link hoàn phí"): neutral text (the venue's name), no link
 //   * any other link to a hidden broker / exchange page or partner link: unwrapped (text kept)
 //   * prose sign-up CTAs for a hidden venue through BackComTrader (partner code, "via BackComTrader", App UID linking): the sentence goes
+import { uiTree, tpl } from '../../lib/ui-tree.mjs';
 import { isHiddenHref as isHiddenCore, isSupported, venueOf, VENUES, SUPPORTED } from '../../config/brokers.mjs';
 
 export default async () => [];
@@ -74,7 +75,7 @@ export function supportedPostHtml(html, lang = 'vi') {
     const t = text(inner);
     const name = nameOfHref(href);
     // EN "the official OKX website" (eats a preceding "the "), VI "trang web chính thức của OKX"
-    if (name && SELLS.test(t)) return `\u0000${lang === 'en' ? `the official ${name} website` : `trang web chính thức của ${name}`}`;
+    if (name && SELLS.test(t)) return `\u0000${tpl(uiTree(lang, 'blog.i').officialSite, { n: name })}`;
     return inner;
   });
   return stripCtaProse(out.replace(/\bthe\s+\u0000the /gi, 'the ').replace(/\u0000/g, ''));

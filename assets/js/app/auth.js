@@ -3,7 +3,7 @@
  * auth/logout (REA ledger APP-126…APP-130). All network calls go through api.js (demo fallback included).
  * Pure helpers exported for the parity suite: safeCallback, phoneRule, loginErrors.
  */
-import { api, auth, lang, appHref, ls, ss, rules, isDemo } from './api.js';
+import { api, auth, lang, uiLang, boot, appHref, ls, ss, rules, isDemo } from './api.js';
 import { toast } from './shell.js';
 
 const D = document, W = window;
@@ -150,9 +150,11 @@ async function nextUrl(user, cbOverride) {
   const isAdmin = role === 'admin' || role === 'staff' || role === 'editor' || (u && (u.is_admin || u.root));
   const cb = cbOverride || q.get('callbackUrl');
   if (isAdmin) {
-    if (cb && /^\/(en\/)?admin(\/|$|\?|#)/.test(cb)) return cb;
+    if (cb && /^\/(?:[a-z]{2}\/)?admin(\/|$|\?|#)/.test(cb)) return cb;
     if (cb && CHART_RE.test(cb) && !/\\/.test(cb)) return cb;
-    return /^\/(en|app)\b/.test(location.pathname) && !/^\/vi\//.test(location.pathname) && document.documentElement.lang.startsWith('en') ? '/en/admin' : '/admin';
+    const l = boot.lang;
+    if (l === 'vi' || !l) return /^\/(en|app)\b/.test(location.pathname) && !/^\/vi\//.test(location.pathname) && document.documentElement.lang.startsWith('en') ? '/en/admin' : '/admin';
+    return (boot.adminLangs || []).includes(l) ? `/${l}/admin` : '/en/admin';
   }
   return safeCallback(cb || '');
 }
@@ -280,7 +282,7 @@ function initRegister() {
     if (!el.terms.checked) setErr('terms', m.terms);
     if (!step2Ready()) return;
     const e164 = validate1(); if (!e164) { go(1); return; }
-    const body = { first_name: rules.normName(el.firstName.value), last_name: rules.normName(el.lastName.value), email: el.email.value.trim(), phone: e164, telegram_username: el.telegram_username.value.trim().replace(/^@/, '') || undefined, password: p, password_confirmation: el.confirmPassword.value, referral_code: el.referralCode.value.trim() || undefined, locale: lang };
+    const body = { first_name: rules.normName(el.firstName.value), last_name: rules.normName(el.lastName.value), email: el.email.value.trim(), phone: e164, telegram_username: el.telegram_username.value.trim().replace(/^@/, '') || undefined, password: p, password_confirmation: el.confirmPassword.value, referral_code: el.referralCode.value.trim() || undefined, locale: uiLang };
     submitting = true;
     form.setAttribute('aria-busy', 'true');
     busy(create, true);

@@ -8,10 +8,34 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isHiddenPath } from '../../config/brokers.mjs';
+import { NEW_LANG_CODES } from '../../config/langs.mjs';
+import { isData } from '../../lib/broker-data.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const DIR = join(ROOT, 'src/data/hub/wiki');
 const LANGS = ['vi', 'en'];
+// Translated languages (ko fr id th ja ms ar pt uz hi ur bn am): a language gets its own /data/hub/wiki/<code>.json only when
+// src/data/<code>/wiki-ui.json exists. That file is a flat { key: text } overlay on the ENGLISH content, missing key = English.
+//   meta:title meta:tagline | domain:<id>.t domain:<id>.s | tag:<k> | tool:<k> | <slug>:title <slug>:sum <slug>:body[<i>]
+// Written by scripts/i18n-export-wiki.mjs (src/data/en/wiki-ui.json, src/data/vi/wiki-ui.json); docs/i18n-inventory.md section 4.
+export const wikiDictFile = (code) => `src/data/${code}/wiki-ui.json`;
+const extraLangs = (root) => NEW_LANG_CODES.filter((c) => existsSync(join(root, wikiDictFile(c))));
+/** flat translatable texts of one half ('en' | 'vi') of the wiki source */
+export function wikiTexts(L, root = ROOT) {
+  const { meta, pages } = loadWikiSource(root);
+  const o = {};
+  const put = (k, v) => { if (typeof v === 'string' && v && !isData(v)) o[k] = v; };
+  put('meta:title', meta.title[L]); put('meta:tagline', meta.tagline[L]);
+  for (const d of meta.domains) { put(`domain:${d.id}.t`, d[L]); put(`domain:${d.id}.s`, d['d' + L]); }
+  for (const [k, v] of Object.entries(meta.tags)) put(`tag:${k}`, v[L]);
+  for (const [k, v] of Object.entries(meta.tools)) put(`tool:${k}`, v[L]);
+  for (const p of pages) {
+    const c = p[L]; if (!c) continue;
+    put(`${p.slug}:title`, c.title); put(`${p.slug}:sum`, c.sum);
+    (c.body || []).forEach((line, i) => put(`${p.slug}:body[${i}]`, line));
+  }
+  return o;
+}
 const LINK_RE = /\[\[([a-z0-9-]+)(?:\|([^\]]+))?\]\]/g;
 
 export function loadWikiSource(root = ROOT) {
@@ -27,6 +51,8 @@ export function loadWikiSource(root = ROOT) {
 export function buildWiki(root = ROOT) {
   const { meta, pages } = loadWikiSource(root);
   const errors = [];
+  const extra = extraLangs(root), dict = {};
+  for (const C of extra) { try { dict[C] = JSON.parse(readFileSync(join(root, wikiDictFile(C)), 'utf8')); } catch (e) { console.warn(`! wiki [${C}] ${wikiDictFile(C)} unreadable, language skipped: ${e.message}`); dict[C] = null; } }
   const domainIds = new Set(meta.domains.map((d) => d.id));
   const bySlug = new Map();
   for (const p of pages) {
@@ -47,11 +73,8 @@ export function buildWiki(root = ROOT) {
       }
     }
   }
-  const linksOf = (p, L) => {
-    const out = [];
-    for (const line of p[L] ? p[L].body : []) for (const m of line.matchAll(LINK_RE)) out.push(m[1]);
-    return out;
-  };
+  const linksIn = (lines) => { const out = []; for (const line of lines) for (const m of line.matchAll(LINK_RE)) out.push(m[1]); return out; };
+  const linksOf = (p, L) => linksIn(p[L] ? p[L].body : []);
   for (const p of pages) {
     for (const L of LANGS) for (const s of linksOf(p, L)) if (!bySlug.has(s)) errors.push(`${p.slug} (${L}): broken link [[${s}]]`);
     const a = [...new Set(linksOf(p, 'vi'))].sort().join(','), b = [...new Set(linksOf(p, 'en'))].sort().join(',');
@@ -64,18 +87,35 @@ export function buildWiki(root = ROOT) {
     try { const j = JSON.parse(readFileSync(join(root, 'src/data/library/books', b + '.json'), 'utf8')); return (j[L] && j[L].title) || j.title || b; } catch (e) { return b; }
   };
   const out = {};
-  for (const L of LANGS) {
+  // translated languages: the English page with every key found in src/data/<code>/wiki-ui.json put on top
+  const live = extra.filter((C) => dict[C]), ovPages = {};
+  const linkSet = (lines) => [...new Set(lines.flatMap((l) => [...l.matchAll(LINK_RE)].map((m) => m[1])))].sort().join(',');
+  for (const C of live) {
+    const d = dict[C], str = (k, dflt) => (typeof d[k] === 'string' && d[k] ? d[k] : dflt);
+    ovPages[C] = {};
+    for (const p of pages) {
+      const body = p.en.body.map((line, i) => str(`${p.slug}:body[${i}]`, line));
+      const ok = linkSet(body) === linkSet(p.en.body);
+      if (!ok) console.warn(`! wiki [${C}] ${p.slug}: [[links]] differ from English, English body kept`);
+      ovPages[C][p.slug] = { title: str(`${p.slug}:title`, p.en.title), sum: str(`${p.slug}:sum`, p.en.sum), body: ok ? body : p.en.body };
+    }
+  }
+  const content = (p, L) => (ovPages[L] ? ovPages[L][p.slug] : p[L]);
+  const T = (L, k, dflt) => (ovPages[L] && typeof dict[L][k] === 'string' && dict[L][k] ? dict[L][k] : dflt); // vi / en: dflt
+  const own = (L) => !!ovPages[L];
+  const postHref = (L, s) => (!own(L) || existsSync(join(root, 'src/data', L, 'posts', s + '.json')) ? [L, `/${L}/${s}`] : ['en', `/en/${s}`]); // [title language, href]
+  for (const L of [...LANGS, ...live]) {
     const back = {};
     const idx = {};
     for (const p of pages) {
-      const links = [...new Set(linksOf(p, L))].filter((s) => s !== p.slug);
+      const c = content(p, L);
+      const links = [...new Set(linksIn(c.body))].filter((s) => s !== p.slug);
       for (const s of links) (back[s] = back[s] || []).push(p.slug);
-      const c = p[L];
-      const plain = c.body.join(' ').replace(LINK_RE, (m, s, lab) => lab || (bySlug.get(s)[L].title)).replace(/[*`$#-]/g, ' ');
+      const plain = (own(L) ? p.en : c).body.join(' ').replace(LINK_RE, (m, s, lab) => lab || (bySlug.get(s)[own(L) ? 'en' : L].title)).replace(/[*`$#-]/g, ' ');
       idx[p.slug] = {
         d: p.domain, t: c.title, s: c.sum, tags: p.tags || [], b: c.body, l: links,
-        r: ((p.read && p.read[L]) || []).map((s) => ({ h: `/${L}/${s}`, t: postTitle(L, s) })),
-        k: (p.books || []).map((b) => ({ h: `/${L}/library/${b}`, t: bookTitle(L, b) })),
+        r: ((p.read && p.read[own(L) ? 'en' : L]) || []).map((s) => { const [tl, h] = postHref(L, s); return { h, t: postTitle(tl, s) }; }),
+        k: (p.books || []).map((b) => ({ h: own(L) ? `/en/library/${b}` : `/${L}/library/${b}`, t: bookTitle(own(L) ? 'en' : L, b) })),
         o: p.tools || [],
         w: plain.split(/\s+/).filter(Boolean).length,
       };
@@ -83,12 +123,13 @@ export function buildWiki(root = ROOT) {
     for (const s of Object.keys(idx)) idx[s].bl = (back[s] || []).sort();
     const tags = {};
     for (const s of Object.keys(idx)) for (const t of idx[s].tags) tags[t] = (tags[t] || 0) + 1;
+    const S = own(L) ? 'en' : L; // source half
     out[L] = {
-      v: 1, lang: L, title: meta.title[L], tagline: meta.tagline[L],
-      domains: meta.domains.map((d) => ({ id: d.id, icon: d.icon, t: d[L], s: d['d' + L], n: pages.filter((p) => p.domain === d.id).length })),
-      tagNames: Object.fromEntries(Object.entries(meta.tags).map(([k, v]) => [k, v[L]])),
+      v: 1, lang: L, title: T(L, 'meta:title', meta.title[S]), tagline: T(L, 'meta:tagline', meta.tagline[S]),
+      domains: meta.domains.map((d) => ({ id: d.id, icon: d.icon, t: T(L, `domain:${d.id}.t`, d[S]), s: T(L, `domain:${d.id}.s`, d['d' + S]), n: pages.filter((p) => p.domain === d.id).length })),
+      tagNames: Object.fromEntries(Object.entries(meta.tags).map(([k, v]) => [k, T(L, `tag:${k}`, v[S])])),
       tags,
-      tools: Object.fromEntries(Object.entries(meta.tools).map(([k, v]) => [k, { t: v[L], hub: v.hub || null, h: v.href ? v.href[L] : null }])),
+      tools: Object.fromEntries(Object.entries(meta.tools).map(([k, v]) => [k, { t: T(L, `tool:${k}`, v[S]), hub: v.hub || null, h: v.href ? (own(L) ? v.href.en.replace(/^\/en(?=\/|$)/, `/${L}`) : v.href[L]) : null }])),
       pages: idx,
     };
   }
@@ -98,5 +139,5 @@ export function buildWiki(root = ROOT) {
 export default async function () {
   if (!existsSync(DIR)) return [];
   const w = buildWiki(ROOT);
-  return LANGS.map((L) => ({ url: `/data/hub/wiki/${L}.json`, html: JSON.stringify(w[L]) }));
+  return Object.keys(w).map((L) => ({ url: `/data/hub/wiki/${L}.json`, html: JSON.stringify(w[L]) }));
 }

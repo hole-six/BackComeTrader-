@@ -35,7 +35,8 @@
 (function () {
   'use strict';
   var d = document, de = d.documentElement, w = window;
-  var LANG = (de.lang || 'vi').slice(0, 2) === 'en' ? 'en' : 'vi';
+  var HL = (de.lang || 'vi').slice(0, 2).toLowerCase();   // <html lang> prefix: vi, en, ko, fr, ... (src/config/langs.mjs)
+  var LANG = HL === 'vi' ? 'vi' : 'en';                    // inline tables exist for vi and en only: every other language starts from the English one
   var reduce = function () { return w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches; };
   var ls = {
     get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -43,6 +44,21 @@
   };
   var BC = w.BC = w.BC || {};
   BC.lang = LANG;
+  /* ---- i18n: BC.t(key, vi, en, vars). vi and en text stays inline at the call site (vi / en pages load nothing extra); any other
+     language gets its strings from /assets/i18n/<code>.json (src/data/<code>/ui-js.json, fetched by /assets/js/i18n.js, which only
+     those pages load). Until that file has arrived, and for a key a language does not translate, BC.t returns the English text.
+     BC.i18n.ready(fn) runs fn now (vi, en) or once the dictionary is in. Keys: scripts/i18n-ui-sync.mjs --js lists every BC.t call. ---- */
+  var I18N = BC.i18n = BC.i18n || { lang: HL, dict: {}, loaded: HL === 'vi' || HL === 'en' || !d.querySelector('link[data-bc-i18n]'), q: [] };
+  I18N.set = function (o) {
+    for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) I18N.dict[k] = o[k];
+    I18N.loaded = true; var q = I18N.q.splice(0);
+    for (var i = 0; i < q.length; i++) { try { q[i](); } catch (e) {} }
+  };
+  I18N.ready = function (fn) { if (I18N.loaded) fn(); else I18N.q.push(fn); };
+  BC.t = function (key, vi, en, vars) {
+    var v = I18N.dict[key]; if (v == null) v = LANG === 'vi' ? vi : en; if (v == null) v = en == null ? '' : en;
+    return vars ? String(v).replace(/\{(\w+)\}/g, function (m, k) { return vars[k] == null ? m : vars[k]; }) : String(v);
+  };
 
   /* ---------------- theme ---------------- */
   function setTheme(t) {
@@ -152,7 +168,14 @@
     var a = e.target.closest && e.target.closest('a[data-bc-lang-link]');
     if (!a) return;
     ls.set('bc-lang', a.getAttribute('data-bc-lang-link'));
+    // same page in the other language (not a "language home" fallback): carry the query string and #hash over
+    if (!a.hasAttribute('data-bc-lang-home') && !/[?#]/.test(a.getAttribute('href') || '')) a.href = a.getAttribute('href') + w.location.search + w.location.hash;
   });
+  // the mobile sheet's language list opens inline at the bottom of the sheet: scroll it into view
+  d.addEventListener('toggle', function (e) {
+    var t = e.target;
+    if (t.open && t.classList && t.classList.contains('bc-lang--sheet')) setTimeout(function () { t.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 30);
+  }, true);
 
   /* ---------------- promo bar (ldtb) ---------------- */
   d.addEventListener('click', function (e) {
@@ -231,12 +254,31 @@
   })();
 
   /* ---------------- cookie consent (bc_consent_v1, rev 2, 1 year) ---------------- */
-  (function () {
+  BC.i18n.ready(function () {
     var K = 'bc_consent_v1';
     var T = {
-      vi: { region: 'Thông báo cookie', barTitle: 'Cookie Trên BackComTrader', barText: 'BackComTrader dùng cookie cần thiết và cookie đo lường (Google Analytics) để cải thiện nội dung. Cookie quảng cáo chỉ bật khi bạn đồng ý. Không muốn được đo lường, bấm Từ Chối.', policy: 'Chính Sách Cookie', policyHref: '/vi/chinh-sach-cookie', customize: 'Tuỳ Chỉnh', reject: 'Từ Chối', accept: 'Đồng Ý', panelTitle: 'Tuỳ Chọn Cookie', close: 'Đóng', intro: 'Chọn loại cookie bạn cho phép. Bạn đổi lại được bất cứ lúc nào bằng nút Cài Đặt Cookie ở chân trang.', nec: 'Cần Thiết', necD: 'Ngôn ngữ, bảo mật và ghi nhớ lựa chọn này. Thiếu chúng website không chạy được.', always: 'Luôn bật', an: 'Đo Lường', anD: 'Đếm lượt xem và nút được bấm để cải thiện nội dung (Google Analytics). Bật sẵn, tắt được.', mk: 'Quảng Cáo', mkD: 'Đo hiệu quả quảng cáo trên Facebook và Instagram (Meta Pixel).', rejectAll: 'Từ Chối Tất Cả', acceptAll: 'Đồng Ý Tất Cả', save: 'Lưu Lựa Chọn' },
-      en: { region: 'Cookie notice', barTitle: 'Cookies On BackComTrader', barText: 'BackComTrader uses necessary cookies and measurement cookies (Google Analytics) to improve the content. Advertising cookies only run if you agree. Choose Reject to turn measurement off too.', policy: 'Cookie Policy', policyHref: '/en/cookie-policy', customize: 'Customise', reject: 'Reject', accept: 'Accept', panelTitle: 'Cookie Preferences', close: 'Close', intro: 'Choose which cookies you allow. You can change this at any time with the Cookie Settings button in the footer.', nec: 'Necessary', necD: 'Language, security and remembering this choice. The site cannot work without them.', always: 'Always on', an: 'Measurement', anD: 'Counts page views and clicks so we can improve the content (Google Analytics). On by default; you can turn it off.', mk: 'Advertising', mkD: 'Measures how our ads perform on Facebook and Instagram (Meta Pixel).', rejectAll: 'Reject All', acceptAll: 'Accept All', save: 'Save Choices' },
-    }[LANG];
+      region: BC.t('core.cookie.region', 'Thông báo cookie', 'Cookie notice'),
+      barTitle: BC.t('core.cookie.barTitle', 'Cookie Trên BackComTrader', 'Cookies On BackComTrader'),
+      barText: BC.t('core.cookie.barText', 'BackComTrader dùng cookie cần thiết và cookie đo lường (Google Analytics) để cải thiện nội dung. Cookie quảng cáo chỉ bật khi bạn đồng ý. Không muốn được đo lường, bấm Từ Chối.', 'BackComTrader uses necessary cookies and measurement cookies (Google Analytics) to improve the content. Advertising cookies only run if you agree. Choose Reject to turn measurement off too.'),
+      policy: BC.t('core.cookie.policy', 'Chính Sách Cookie', 'Cookie Policy'),
+      customize: BC.t('core.cookie.customize', 'Tuỳ Chỉnh', 'Customise'),
+      reject: BC.t('core.cookie.reject', 'Từ Chối', 'Reject'),
+      accept: BC.t('core.cookie.accept', 'Đồng Ý', 'Accept'),
+      panelTitle: BC.t('core.cookie.panelTitle', 'Tuỳ Chọn Cookie', 'Cookie Preferences'),
+      close: BC.t('core.cookie.close', 'Đóng', 'Close'),
+      intro: BC.t('core.cookie.intro', 'Chọn loại cookie bạn cho phép. Bạn đổi lại được bất cứ lúc nào bằng nút Cài Đặt Cookie ở chân trang.', 'Choose which cookies you allow. You can change this at any time with the Cookie Settings button in the footer.'),
+      nec: BC.t('core.cookie.nec', 'Cần Thiết', 'Necessary'),
+      necD: BC.t('core.cookie.necD', 'Ngôn ngữ, bảo mật và ghi nhớ lựa chọn này. Thiếu chúng website không chạy được.', 'Language, security and remembering this choice. The site cannot work without them.'),
+      always: BC.t('core.cookie.always', 'Luôn bật', 'Always on'),
+      an: BC.t('core.cookie.an', 'Đo Lường', 'Measurement'),
+      anD: BC.t('core.cookie.anD', 'Đếm lượt xem và nút được bấm để cải thiện nội dung (Google Analytics). Bật sẵn, tắt được.', 'Counts page views and clicks so we can improve the content (Google Analytics). On by default; you can turn it off.'),
+      mk: BC.t('core.cookie.mk', 'Quảng Cáo', 'Advertising'),
+      mkD: BC.t('core.cookie.mkD', 'Đo hiệu quả quảng cáo trên Facebook và Instagram (Meta Pixel).', 'Measures how our ads perform on Facebook and Instagram (Meta Pixel).'),
+      rejectAll: BC.t('core.cookie.rejectAll', 'Từ Chối Tất Cả', 'Reject All'),
+      acceptAll: BC.t('core.cookie.acceptAll', 'Đồng Ý Tất Cả', 'Accept All'),
+      save: BC.t('core.cookie.save', 'Lưu Lựa Chọn', 'Save Choices'),
+      policyHref: LANG === 'vi' ? '/vi/chinh-sach-cookie' : '/' + (HL === 'en' ? 'en' : HL) + '/cookie-policy',
+    };
     var IC = function (p, s) { return '<svg aria-hidden="true" viewBox="0 0 24 24" width="' + (s || 20) + '" height="' + (s || 20) + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>'; };
     var COOKIE = '<path d="M12 2.5a9.5 9.5 0 1 0 9.5 9.5 4 4 0 0 1-4.75-4.75A4 4 0 0 1 12 2.5z"></path><path d="M8.5 8.5h.01M16 15.5h.01M12 12h.01M11 17h.01M7 14h.01" stroke-width="2.6"></path>';
     var TUNE = '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"></path><circle cx="16" cy="7" r="2"></circle><circle cx="8" cy="17" r="2"></circle>';
@@ -250,8 +292,8 @@
         return { analytics: o.analytics === true, marketing: o.marketing === true };
       } catch (e) { return null; }
     }
-    T.previewTag = LANG === 'en' ? 'Preview' : 'Xem trước';
-    T.previewNote = LANG === 'en' ? 'Preview mode: choices made here are not saved.' : 'Chế độ xem trước: lựa chọn ở đây không được lưu.';
+    T.previewTag = BC.t('core.cookie.previewTag', 'Xem trước', 'Preview');
+    T.previewNote = BC.t('core.cookie.previewNote', 'Chế độ xem trước: lựa chọn ở đây không được lưu.', 'Preview mode: choices made here are not saved.');
     var preview = false; try { preview = new URLSearchParams(location.search).has('cookie-preview'); } catch (e) {}
     var saved = read(), cur = saved || { analytics: true, marketing: false };
     BC.consent = function () { return read(); };
@@ -332,7 +374,7 @@
         mo.observe(dc, { attributes: true, attributeFilter: ['hidden'] });
       } else showBar();
     }
-  })();
+  });
 
   /* ---------------- reveal on scroll (RevealRoot port) ---------------- */
   (function () {
@@ -438,7 +480,7 @@
     BC.copy(txt).then(function (ok) {
       if (!ok) return;
       b.classList.add('is-done'); setTimeout(function () { b.classList.remove('is-done'); }, 1600);
-      if (!b.hasAttribute('data-bc-silent')) BC.toast(LANG === 'en' ? 'Copied' : 'Đã sao chép');
+      if (!b.hasAttribute('data-bc-silent')) BC.toast(BC.t('core.copied', 'Đã sao chép', 'Copied'));
     });
   });
 
@@ -569,7 +611,7 @@
       if (GO_RE.test(u.hostname) || u.searchParams.has('camp')) return { name: 'broker_signup', params: { broker: u.hostname === 'go.backcom.io' ? u.pathname.replace(/^\/+|\/+$/g, '') : u.hostname.replace(/^www\./, ''), link_url: u.href } };
       if (u.hostname === 'app.backcom.io') return { name: 'app_open', params: { link_url: u.href } };
       // our own signup redirect pages /{lang}/go/<broker> (PARTNER_GO in src/config/brand.mjs)
-      var gm = (u.hostname === location.hostname || u.hostname === 'localhost' || u.hostname === '127.0.0.1') && u.pathname.match(/^\/(?:vi|en)\/go\/(exness|xm|vantage)\/?$/);
+      var gm = (u.hostname === location.hostname || u.hostname === 'localhost' || u.hostname === '127.0.0.1') && u.pathname.match(/^\/[a-z]{2}\/go\/(exness|xm|vantage)\/?$/);
       if (gm) return { name: 'broker_signup', params: { broker: gm[1], link_url: u.href } };
       var same = u.hostname === location.hostname || u.hostname === 'localhost' || u.hostname === '127.0.0.1';
       if (same && /-checker\/?$/.test(u.pathname)) return { name: 'checker_open', params: { checker: u.pathname.split('/').filter(Boolean).pop() || '' } };

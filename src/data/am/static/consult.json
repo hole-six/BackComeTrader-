@@ -1,0 +1,108 @@
+{
+ "locale": "am",
+ "copy": {
+  "team": "የBackComTrader ቡድን",
+  "tag": "ነፃ የአንድ ለአንድ ምክክር",
+  "title": "ነፃ የሪቤት ምክክር ያግኙ",
+  "intro": "መረጃዎን ያስቀምጡ፤ አሁን በሚነግዱበት መለያ ላይ ሪቤት እንዲያነቁ እንረዳዎታለን።",
+  "close": "ዝጋ",
+  "chatTitle": "መወያየት ይመርጣሉ? በቀጥታ መልዕክት ይላኩልን፦",
+  "channels": [
+   {
+    "name": "Telegram",
+    "href": "/am/go/telegram",
+    "icon": "/brand/support/telegram.svg",
+    "newTab": true
+   },
+   {
+    "name": "WhatsApp",
+    "href": "/am/go/whatsapp",
+    "icon": "/brand/support/whatsapp.svg",
+    "newTab": true
+   },
+   {
+    "name": "ኢሜይል",
+    "href": "mailto:backcomtrader.vn@gmail.com",
+    "icon": null,
+    "newTab": false
+   }
+  ],
+  "trust": [
+   {
+    "val": "10K+",
+    "label": "የተቀላቀሉ ነጋዴዎች"
+   },
+   {
+    "val": "3",
+    "label": "የሪቤት አጋር ብሮከሮች"
+   }
+  ],
+  "form": {
+   "labels": {
+    "name": "ስምዎ",
+    "email": "ኢሜይል",
+    "phone": "ስልክ ቁጥር",
+    "telegram": "Telegram (ካለዎት)",
+    "exchange": "የሚጠቀሙበት ኤክስቼንጅ"
+   },
+   "placeholders": {
+    "name": "Alex Morgan",
+    "email": "you@email.com",
+    "phone": "+1 555 123 4567",
+    "telegram": "@username",
+    "exchange": "ኤክስቼንጅ ይምረጡ"
+   },
+   "exchangeGroups": [
+    {
+     "label": "የፎሬክስ ብሮከሮች",
+     "options": [
+      "Exness",
+      "XM",
+      "Vantage",
+      "HFM",
+      "IC Markets",
+      "EC Markets",
+      "VT Markets",
+      "Ultima Markets",
+      "Tickmill",
+      "TMGM"
+     ]
+    },
+    {
+     "label": "የክሪፕቶ ኤክስቼንጆች",
+     "options": [
+      "Binance",
+      "Bybit",
+      "OKX",
+      "BingX",
+      "Bitget",
+      "MEXC",
+      "Gate.io",
+      "KuCoin",
+      "Bitunix"
+     ]
+    }
+   ],
+   "otherExchange": "ሌላ ኤክስቼንጅ",
+   "submit": "ሪቤቴን አግኝ",
+   "sending": "በመላክ ላይ…",
+   "errors": {
+    "required": "እባክዎ ይህን መስክ ይሙሉ።",
+    "name": "ከ1–80 ያሉ ፊደላትን ይጠቀሙ፤ ሊንኮች አይፈቀዱም።",
+    "email": "እባክዎ ትክክለኛ የኢሜይል አድራሻ ያስገቡ።",
+    "phone": "ስልክ ቁጥር ከ6–15 አሃዞች ሊኖሩት ይገባል።",
+    "telegram": "እባክዎ ትክክለኛ የTelegram የተጠቃሚ ስም ያስገቡ (እስከ 64 ቁምፊዎች፣ ሊንክ የለም)።",
+    "exchange": "እባክዎ ከዝርዝሩ ውስጥ ኤክስቼንጅ ይምረጡ።",
+    "tooFast": "በጣም ፈጣን ነበር። እባክዎ አዝራሩን እንደገና ይጫኑ።",
+    "tooMany": "ብዙ ሙከራዎች ተደርገዋል። እባክዎ ከጥቂት ደቂቃዎች በኋላ እንደገና ይሞክሩ ወይም በቀጥታ መልዕክት ይላኩልን።",
+    "failed": "መረጃዎን መላክ አልቻልንም። እባክዎ እንደገና ይሞክሩ ወይም በቀጥታ መልዕክት ይላኩልን።"
+   },
+   "note": {
+    "text": "ይህን መረጃ የምንጠቀመው በሪቤት ጉዳይ ለመርዳት ብቻ ነው።",
+    "link": "የግላዊነት ፖሊሲ",
+    "href": "/am/privacy-policy"
+   }
+  }
+ },
+ "source": "page"
+}

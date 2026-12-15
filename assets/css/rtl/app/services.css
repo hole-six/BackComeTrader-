@@ -1,0 +1,5 @@
+:where(html[dir=rtl]) .sv-hero-glow{right:auto;left:-6rem}
+:where(html[dir=rtl]) .sv-plan-n{margin-right:0!important;margin-left:auto!important}
+:where(html[dir=rtl]) .sv-qa-chev{margin-left:0;margin-right:auto}
+:where(html[dir=rtl]) select.sv-input{padding-right:0;padding-left:2.25rem;background-position:left .75rem center}
+:where(html[dir=rtl]) .sv-hp{left:auto;right:-9999px}

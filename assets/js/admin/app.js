@@ -3,7 +3,7 @@
  * Router: same-language /admin links are handled with pushState; each screen lives in screens/<mod>.js and exports a
  * function named after its screen key: export async function users(ctx) {...}. ctx = {el, params, query, route, user,
  * nav(path), setTitle, onCleanup(fn), refreshCounts()}. */
-import { $, $$, D, W, esc, L, lang, adminHref, adminPath, appHref, ls, ss, initial, userName } from './core.js';
+import { $, $$, D, W, esc, L, lang, uiLang, tr, boot as adBoot, adminHref, adminPath, appHref, ls, ss, initial, userName } from './core.js';
 import { api, isDemo, listOf } from './api.js';
 import { matchRoute, navActive, navLinks, navLabel, NAV } from './routes.js';
 import { icon, popover, closePopovers, toast, errorBox, openDialog, featureOff } from './ui.js';
@@ -68,12 +68,13 @@ function openUserMenu(btn) {
   const u = state.user || {};
   const p = popover(btn, `<div class="ad-pop-h"><div class="ad-row nw"><span class="ad-av md">${esc(initial(u))}</span><div style="min-width:0"><p class="ad-b ad-trunc">${esc(userName(u))}</p><p class="ad-xs ad-muted ad-trunc">${esc(u.email || '')}</p></div></div><div class="ad-row" style="margin-top:.5rem"><span class="ad-badge t-gold nodot">${esc(u.role === 'editor' ? L('Biên tập viên', 'Editor') : 'Admin')}</span>${u.is_root || u.root_admin ? `<span class="ad-badge t-info nodot">Root admin</span>` : ''}${isDemo() ? `<span class="ad-badge t-warn nodot">Demo</span>` : ''}</div></div>
     <a class="ad-mi" href="${appHref('/dashboard')}">${icon('userCircle')}BackComTrader App</a>
-    <a class="ad-mi" href="${lang === 'en' ? '/en' : '/vi'}">${icon('home')}${L('Trang chủ', 'Home')}</a>
+    <a class="ad-mi" href="/${uiLang}">${icon('home')}${L('Trang chủ', 'Home')}</a>
     <button type="button" class="ad-mi" data-m-theme>${icon(H.dataset.theme === 'light' ? 'moon' : 'sun')}${H.dataset.theme === 'light' ? L('Giao diện tối', 'Dark mode') : L('Giao diện sáng', 'Light mode')}</button>
-    <a class="ad-mi" href="${esc(altLangHref())}">${icon('translate')}${lang === 'vi' ? 'English' : 'Tiếng Việt'}</a>
+    <label class="ad-mi ad-mi-lang">${icon('translate')}<select class="ad-lang-sel" data-m-lang aria-label="${esc(L('Ngôn ngữ', 'Language'))}">${langOptions()}</select></label>
     <div style="height:1px;background:var(--ad-line);margin:.375rem 0"></div>
     <button type="button" class="ad-mi is-danger" data-m-logout>${icon('logout')}Sign out</button>`, { cls: '' });
   p.style.width = '15rem';
+  p.addEventListener('change', (e) => { const sel = e.target.closest('[data-m-lang]'); if (sel) switchLang(sel.value); });
   p.addEventListener('click', async (e) => {
     if (e.target.closest('[data-m-theme]')) { toggleTheme(); closePopovers(); }
     if (e.target.closest('[data-m-logout]')) { await api.post('/api/auth/logout', {}); ss.del('ad_demo_role'); try { sessionStorage.removeItem('bct_me_v1'); } catch (er) { /* site header cache */ } location.href = appHref('/login'); }
@@ -107,12 +108,12 @@ function openCmd() {
   const paint = (users = []) => {
     const q = inp.value.trim().toLowerCase();
     const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
-    const pages = links.filter((l) => !q || norm(navLabel(l.name, lang) + ' ' + (l.parent ? navLabel(l.parent, lang) : '') + ' ' + navLabel(l.group, lang) + ' ' + l.href).includes(norm(q))).slice(0, 12);
+    const pages = links.filter((l) => !q || norm(navLabel(l.name, uiLang, tr) + ' ' + (l.parent ? navLabel(l.parent, uiLang, tr) : '') + ' ' + navLabel(l.group, uiLang, tr) + ' ' + l.href).includes(norm(q))).slice(0, 12);
     const acts = [{ name: H.dataset.theme === 'light' ? L('Chuyển giao diện tối', 'Switch to dark mode') : L('Chuyển giao diện sáng', 'Switch to light mode'), icon: 'sun', run: toggleTheme }, { name: lang === 'vi' ? 'Switch to English' : 'Chuyển sang Tiếng Việt', icon: 'translate', run: () => { location.href = altLangHref(); } }, { name: L('Mở BackComTrader App', 'Open BackComTrader App'), icon: 'userCircle', run: () => { location.href = appHref('/dashboard'); } }, { name: L('Về Trang chủ', 'Go to Home'), icon: 'home', run: () => { location.href = lang === 'en' ? '/en' : '/vi'; } }].filter((a) => !q || norm(a.name).includes(norm(q)));
     items = [...pages.map((l) => ({ kind: 'page', ...l })), ...users.map((u) => ({ kind: 'user', u })), ...acts.map((a) => ({ kind: 'act', ...a }))];
     on = Math.min(on, Math.max(0, items.length - 1));
     let html = ''; let i = 0;
-    if (pages.length) html += `<p class="ad-cmd-g">${L('Trang', 'Pages')}</p>` + pages.map((l) => `<button type="button" class="ad-cmd-i" data-i="${i++}">${icon(l.icon || 'doc')}<span>${esc(l.parent ? navLabel(l.parent, lang) + ' › ' : '')}${esc(navLabel(l.name, lang))}</span><small>${esc(navLabel(l.group, lang))}</small></button>`).join('');
+    if (pages.length) html += `<p class="ad-cmd-g">${L('Trang', 'Pages')}</p>` + pages.map((l) => `<button type="button" class="ad-cmd-i" data-i="${i++}">${icon(l.icon || 'doc')}<span>${esc(l.parent ? navLabel(l.parent, uiLang, tr) + ' › ' : '')}${esc(navLabel(l.name, uiLang, tr))}</span><small>${esc(navLabel(l.group, uiLang, tr))}</small></button>`).join('');
     if (users.length) html += `<p class="ad-cmd-g">${L('Khách hàng', 'Customers')}</p>` + users.map((u) => `<button type="button" class="ad-cmd-i" data-i="${i++}">${icon('user')}<span>${esc(userName(u))}</span><small>${esc(u.email || '')}</small></button>`).join('');
     if (acts.length) html += `<p class="ad-cmd-g">${L('Thao tác', 'Actions')}</p>` + acts.map((a) => `<button type="button" class="ad-cmd-i" data-i="${i++}">${icon(a.icon)}<span>${esc(a.name)}</span></button>`).join('');
     list.innerHTML = html || `<div class="ad-state" style="padding:2rem">${icon('search')}<p>${L('Không tìm thấy', 'No results')}</p></div>`;
@@ -139,9 +140,30 @@ function openCmd() {
 }
 
 // ------------------------------------------------------------------------------------------------ router
-function altLangHref() { const p = location.pathname.replace(/^\/en(?=\/admin)/, ''); return (lang === 'vi' ? '/en' : '') + p + location.search; }
+// ------------------------------------------------------------------------------------------------ language (every language of src/config/langs.mjs)
+// boot.langs = [{ c: code, n: native name, b: 1 when admin pages exist in that language }]. A language without admin pages yet opens the
+// English admin; the choice is still remembered (localStorage bc-lang, the key of the public site switcher, + the account's locale).
+const LANGS = Array.isArray(adBoot.langs) ? adBoot.langs : [];
+function langHref(code) {
+  const built = LANGS.some((l) => l.c === code && l.b);
+  const p = location.pathname.replace(/^\/[a-z]{2}(?=\/admin)/, '');
+  return (code === 'vi' ? '' : '/' + (built ? code : 'en')) + p + location.search;
+}
+function langOptions() { return LANGS.map((l) => `<option value="${esc(l.c)}"${l.c === uiLang ? ' selected' : ''}>${esc(l.n)}${l.b ? '' : ' · EN'}</option>`).join(''); }
+function switchLang(code) {
+  if (!code || code === uiLang) return;
+  ls.set('bc-lang', code);
+  const go = () => location.assign(langHref(code) + location.hash);
+  const saved = api.put('/api/user/profile', { locale: code }).catch(() => null);
+  Promise.race([saved, new Promise((r) => setTimeout(r, 700))]).then(go);
+}
+D.addEventListener('click', (e) => {
+  const a = e.target.closest('[data-langlink]'); if (!a) return;
+  e.preventDefault(); closePopovers(); switchLang(a.getAttribute('data-langlink'));
+});
+D.addEventListener('change', (e) => { const sel = e.target.closest('select[data-lang-sel]'); if (sel) switchLang(sel.value); });
 export function nav(path, { replace = false } = {}) {
-  const url = new URL(adminHref(path.replace(/^\/en(?=\/admin)/, '')), location.origin);
+  const url = new URL(adminHref(path.replace(/^\/[a-z]{2}(?=\/admin)/, '')), location.origin);
   if (replace) history.replaceState({}, '', url.pathname + url.search); else history.pushState({}, '', url.pathname + url.search);
   render();
 }
@@ -151,7 +173,7 @@ function onLinkClick(e) {
   const a = e.target.closest('a[href]'); if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
   const u = new URL(a.getAttribute('href'), location.href);
   if (u.origin !== location.origin) return;
-  const isAdmin = lang === 'en' ? /^\/en\/admin(\/|$)/.test(u.pathname) : /^\/admin(\/|$)/.test(u.pathname);
+  const isAdmin = (uiLang === 'vi' ? /^\/admin(\/|$)/ : new RegExp('^/' + uiLang + '/admin(/|$)')).test(u.pathname);
   if (!isAdmin) return;
   if (u.pathname === location.pathname && u.search === location.search && u.hash) return;
   e.preventDefault();
@@ -180,18 +202,18 @@ async function render() {
   const { route, params } = m;
   const u = state.user;
   paintNav(path.replace(/\/_$/, ''));
-  const crumb = $('[data-crumb]'); if (crumb) crumb.textContent = navLabel(route.title, lang);
-  const cg = $('[data-crumb-g]'); if (cg) { const base = path.replace(/\/_$/, ''); let g = null, best = 0; for (const grp of NAV) for (const it of grp.items) for (const h of it.children ? it.children.map((x) => x.href) : [it.href]) if (h && navActive(base, h) && h.length > best) { best = h.length; g = grp; } cg.textContent = g ? navLabel(g.title, lang) : ''; }
-  const langA = $('[data-lang]'); if (langA) langA.setAttribute('href', altLangHref());
+  const crumb = $('[data-crumb]'); if (crumb) crumb.textContent = navLabel(route.title, uiLang, tr);
+  const cg = $('[data-crumb-g]'); if (cg) { const base = path.replace(/\/_$/, ''); let g = null, best = 0; for (const grp of NAV) for (const it of grp.items) for (const h of it.children ? it.children.map((x) => x.href) : [it.href]) if (h && navActive(base, h) && h.length > best) { best = h.length; g = grp; } cg.textContent = g ? navLabel(g.title, uiLang, tr) : ''; }
+  $$('[data-langlink]').forEach((a) => a.setAttribute('href', langHref(a.getAttribute('data-langlink'))));
   const el = $('#ad-page');
   el.dataset.screen = route.screen;
   el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
   el.innerHTML = `<div class="ad-stack" aria-busy="true"><span class="ad-sk-line h8 w40"></span><span class="ad-sk-line w60"></span><span class="ad-sk-line h8" style="height:7rem"></span><span class="ad-sk-line h8" style="height:14rem"></span></div>`;
   W.scrollTo(0, 0);
-  D.title = `${navLabel(route.title, lang)} - BackComTrader Admin`;
+  D.title = `${navLabel(route.title, uiLang, tr)} - BackComTrader Admin`;
   // crypto-only screen while no crypto venue is offered (Supported brokers): notice instead of the screen
   if (route.crypto && !cryptoOn()) {
-    el.innerHTML = featureOff({ title: navLabel(route.title, lang), names: supportedNames().join(', '), back: `<a class="ad-btn-2 is-sm" href="${esc(adminHref(route.path === '/admin/user-exchanges' ? '/admin/user-forex-exchanges' : '/admin/affiliate-import'))}" data-nav>${esc(route.path === '/admin/user-exchanges' ? L('Mở kết nối Forex', 'Open forex links') : L('Mở nhập file affiliate', 'Open affiliate import'))}</a>` });
+    el.innerHTML = featureOff({ title: navLabel(route.title, uiLang, tr), names: supportedNames().join(', '), back: `<a class="ad-btn-2 is-sm" href="${esc(adminHref(route.path === '/admin/user-exchanges' ? '/admin/user-forex-exchanges' : '/admin/affiliate-import'))}" data-nav>${esc(route.path === '/admin/user-exchanges' ? L('Mở kết nối Forex', 'Open forex links') : L('Mở nhập file affiliate', 'Open affiliate import'))}</a>` });
     W.__adRendered = { screen: route.screen, path, at: Date.now(), disabled: true };
     W.dispatchEvent(new CustomEvent('ad:rendered', { detail: { screen: route.screen, path, disabled: true } }));
     return;

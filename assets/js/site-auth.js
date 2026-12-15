@@ -16,17 +16,23 @@
   'use strict';
   var d = document, w = window;
   var KEY = 'bct_me_v1', TTL = 60000;
-  var EN = (d.documentElement.lang || '').slice(0, 2) === 'en';
-  var L = EN
-    ? { admin: 'Admin panel', app: 'Dashboard', chart: 'Chart', home: 'Home', out: 'Sign out', menu: 'Account menu',
-      gateT: 'Sign in to use the chart', gateP: 'The BackComTrader chart is free for members. Sign in or create an account to continue.',
-      login: 'Sign in', register: 'Sign up', google: 'Continue with Google' }
-    : { admin: 'Trang quản trị', app: 'BackComTrader App', chart: 'Biểu đồ', home: 'Trang chủ', out: 'Đăng xuất', menu: 'Menu tài khoản',
-      gateT: 'Đăng nhập để dùng biểu đồ', gateP: 'Biểu đồ BackComTrader miễn phí cho thành viên. Đăng nhập hoặc tạo tài khoản để tiếp tục.',
-      login: 'Đăng nhập', register: 'Đăng ký', google: 'Tiếp tục với Google' };
-  var HREF = EN
-    ? { admin: '/en/admin', app: '/app/dashboard', chart: '/en/tools/chart', home: '/en', login: '/app/login', register: '/app/register' }
-    : { admin: '/admin', app: '/vi/app/dashboard', chart: '/vi/tools/chart', home: '/vi', login: '/vi/app/login', register: '/vi/app/register' };
+  var HL = (d.documentElement.lang || 'vi').slice(0, 2).toLowerCase(); // vi, en, ko, fr ...
+  var EN = HL !== 'vi'; // inline tables exist for vi and en; any other language reads English + the BC.t dictionary (/assets/i18n/<code>.json)
+  var tt = function (k, vi, en) { return w.BC && w.BC.t ? w.BC.t('auth.' + k, vi, en) : (EN ? en : vi); };
+  var L = {}; // getters: the text is resolved when it is drawn, so a late-arriving dictionary still applies
+  [['admin', 'Trang quản trị', 'Admin panel'], ['app', 'BackComTrader App', 'Dashboard'], ['chart', 'Biểu đồ', 'Chart'], ['home', 'Trang chủ', 'Home'],
+    ['out', 'Đăng xuất', 'Sign out'], ['menu', 'Menu tài khoản', 'Account menu'], ['gateT', 'Đăng nhập để dùng biểu đồ', 'Sign in to use the chart'],
+    ['gateP', 'Biểu đồ BackComTrader miễn phí cho thành viên. Đăng nhập hoặc tạo tài khoản để tiếp tục.', 'The BackComTrader chart is free for members. Sign in or create an account to continue.'],
+    ['login', 'Đăng nhập', 'Sign in'], ['register', 'Đăng ký', 'Sign up'], ['google', 'Tiếp tục với Google', 'Continue with Google'],
+    ['account', 'Tài khoản', 'Account'], ['backLabel', 'Quay lại trang trước trong app', 'Back to the previous app page'], ['back', 'Quay lại', 'Back']].forEach(function (r) {
+    Object.defineProperty(L, r[0], { enumerable: true, get: function () { return tt(r[0], r[1], r[2]); } });
+  });
+  var P = '/' + HL; // URL prefix of the site pages
+  var HREF = HL === 'vi'
+    ? { admin: '/admin', app: '/vi/app/dashboard', chart: '/vi/tools/chart', home: '/vi', login: '/vi/app/login', register: '/vi/app/register' }
+    : HL === 'en'
+      ? { admin: '/en/admin', app: '/app/dashboard', chart: '/en/tools/chart', home: '/en', login: '/app/login', register: '/app/register' }
+      : { admin: '/en/admin', app: P + '/app/dashboard', chart: P + '/tools/chart', home: P, login: P + '/app/login', register: P + '/app/register' };
   var STAFF = { admin: 1, staff: 1, editor: 1 };
 
   /* ---------------- session cache ---------------- */
@@ -77,7 +83,7 @@
   function el(tag, cls, text) { var e = d.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function nameOf(u) {
     var n = String(u.name || [u.first_name, u.last_name].filter(Boolean).join(' ') || u.email || '').trim();
-    return n || (EN ? 'Account' : 'Tài khoản');
+    return n || L.account;
   }
   function initials(n) {
     var p = n.replace(/@.*/, '').split(/[\s._-]+/).filter(Boolean);
@@ -244,9 +250,9 @@
     var old = d.getElementById('bc-appback'); if (old) old.remove();
     if (!u || !url) return;
     var a = el('a', 'bc-appback'); a.id = 'bc-appback'; a.href = url;
-    a.setAttribute('aria-label', EN ? 'Back to the previous app page' : 'Quay lại trang trước trong app');
+    a.setAttribute('aria-label', L.backLabel);
     a.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"></path></svg>';
-    a.appendChild(el('span', 'bc-appback-t', EN ? 'Back' : 'Quay lại'));
+    a.appendChild(el('span', 'bc-appback-t', L.back));
     a.addEventListener('click', function (e) {
       if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault(); goBack(url);

@@ -1,0 +1,211 @@
+{
+ "title": "Bugungi iqtisodiy taqvim sizning vaqt mintaqangizda | BackComTrader",
+ "description": "Vyetnam vaqti yoki o‘zingiz tanlagan vaqt mintaqasida jonli iqtisodiy taqvim: 9 ta valyuta bo‘yicha NFP, CPI, FOMC va GDP e’lonlari, keyingi e’longacha teskari hisob va o‘zi yangilanadigan haqiqiy qiymatlar.",
+ "crumbs": [
+  {
+   "label": "Bosh sahifa",
+   "href": "/uz"
+  },
+  {
+   "label": "Vositalar",
+   "href": "/uz/tools"
+  },
+  {
+   "label": "Bugungi iqtisodiy taqvim — sizning mahalliy vaqtingizda",
+   "href": null
+  }
+ ],
+ "crumbAria": "Vositalar",
+ "h1": "Bugungi iqtisodiy taqvim — sizning mahalliy vaqtingizda",
+ "badge": "",
+ "lead": "Haqiqiy qiymatlari o‘zi yangilanadigan jonli iqtisodiy taqvim: NFP, CPI, FOMC, GDP.",
+ "howto": {
+  "label": "Qanday foydalanish",
+  "href": "#how-to-use"
+ },
+ "toolAttr": "economic-calendar",
+ "guide": {
+  "id": "how-to-use",
+  "h2": "Iqtisodiy taqvimdan qanday foydalanish",
+  "intro": [
+   "<p>BackComTrader iqtisodiy taqvimi o‘tgan haftadan keyingi haftagacha to‘qqizta asosiy valyuta bo‘yicha makroiqtisodiy e’lonlarni ko‘rsatadi va ko‘rib chiqish uchun o‘tgan haftalarni saqlab qo‘yadi. Vaqt sukut bo‘yicha Vyetnam vaqti (GMT+7) bilan ko‘rsatiladi va siz tanlagan istalgan vaqt mintaqasiga o‘tadi. Sahifa har 60 soniyada qayta yuklanadi, shuning uchun savdodan oldingi bir daqiqalik tekshiruv bugun qaysi e’lonlar kutilayotganini, aniq qachon ekanini va keyingisigacha qancha vaqt qolganini ko‘rsatadi.</p>"
+  ],
+  "steps": [
+   {
+    "num": "01",
+    "h3": "Ko‘rmoqchi bo‘lgan kunlarni tanlang",
+    "html": "<p>Taqvim <strong>Bugun</strong> bo‘limida ochiladi. Ko‘rinishni o‘zgartirish uchun <strong>Kecha</strong>, <strong>Ertaga</strong>, <strong>Shu hafta</strong> yoki <strong>Keyingi hafta</strong> tugmasini bosing. Har bir kun alohida blok bo‘lib, uning sana sarlavhasi aylantirganingizda tepada qotib turadi, bugungi kun esa oltin rangli ramka bilan ajratilgan. Yuqoridagi oltin rangli chiziq — jonli teskari hisobli keyingi yuqori ta’sirli e’lon; unga bosib, o‘sha qatorga o‘ting.</p>",
+    "img": "/anh/cong-cu/economic-calendar-pick-days-and-weeks-v2-1280.webp",
+    "alt": "Bugun bo‘limidagi iqtisodiy taqvim: teskari hisobli keyingi yuqori ta’sirli e’lon chizig‘i hamda Kecha, Bugun, Ertaga, Shu hafta, Keyingi hafta, Maxsus tugmalari",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "02",
+    "h3": "Ta’sir darajasi bo‘yicha filtrlang",
+    "html": "<p>Har bir voqea nomidan oldingi uchta chiziq kutilayotgan ta’sirni ko‘rsatadi: bitta kulrang chiziq — past, ikkita to‘q sariq chiziq — o‘rta, uchta qizil chiziq — yuqori. Har bir darajani yoqish yoki o‘chirish uchun <strong>Yuqori</strong>, <strong>O‘rta</strong> va <strong>Past</strong> tugmalaridan foydalaning yoki NFP, CPI va stavka qarorlari kabi bozorni harakatga keltiradigan e’lonlarnigina qoldirish uchun <strong>Faqat yuqori ta’sirli</strong> belgisini qo‘ying.</p>",
+    "img": "/anh/cong-cu/economic-calendar-high-impact-only-filter-v2-1280.webp",
+    "alt": "Faqat yuqori ta’sirli belgilangan: shu haftaning ro‘yxatida faqat uchta qizil chiziqli e’lonlar qoldi",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "03",
+    "h3": "Valyutalarni tanlang va qidiring",
+    "html": "<p>Sukut bo‘yicha to‘qqizta valyuta ko‘rsatiladi: USD, EUR, GBP, JPY, AUD, NZD, CAD, CHF va CNY. Valyutani yashirish yoki ko‘rsatish uchun uning kodini bosing, hammasini tanlash yoki tozalash uchun esa <strong>Hammasi</strong> tugmasini bosing; EURUSD uchun faqat USD va EUR ni qoldiring. Qidiruv maydoni voqea nomi bo‘yicha filtrlaydi, masalan CPI yoki stavka. Tanlovingiz keyingi safar uchun eslab qolinadi.</p>",
+    "img": "/anh/cong-cu/economic-calendar-switch-currency-to-eur-v2-1280.webp",
+    "alt": "Faqat USD va EUR tanlangan valyuta tugmalari hamda qidiruv maydoniga CPI yozilgan",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "04",
+    "h3": "Haqiqiy qiymatni prognoz bilan solishtiring",
+    "html": "<p><strong>Oldingi</strong> — oxirgi ko‘rsatkich (u qayta ko‘rib chiqilsa, yangi qiymat uning tagida paydo bo‘ladi), <strong>Prognoz</strong> — bozor kutayotgan qiymat, <strong>Haqiqiy</strong> esa ko‘rsatkich e’lon qilingandan keyin paydo bo‘ladi. Haqiqiy qiymat valyuta uchun prognozdan yaxshi bo‘lsa yashil, yomon bo‘lsa qizil rangga kiradi; ishsizlik va ishsizlik bo‘yicha arizalarda esa pastroq raqam yaxshiroq hisoblanadi. Prognoz bo‘lmasa, taqvim oldingi ko‘rsatkich bilan solishtiradi. Qiymati hozirgina chiqqan qator <strong>Hozirgina e’lon qilindi</strong> belgisini oladi; <a href=\"/uz/what-is-nonfarm-payrolls-how-to-read-nfp\">NFP hisobotini o‘qish</a> bo‘yicha qo‘llanmamiz haqiqiy e’lonni bosqichma-bosqich ko‘rib chiqadi.</p>",
+    "img": "/anh/cong-cu/economic-calendar-actual-forecast-previous-columns-v2-1280.webp",
+    "alt": "Haqiqiy, Prognoz va Oldingi ustunlari: haqiqiy qiymat prognozdan yaxshi bo‘lsa yashil, yomon bo‘lsa qizil",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "05",
+    "h3": "Tanlangan davrni ko‘rib chiqing",
+    "html": "<p><strong>Maxsus</strong> tugmasini bosing, boshlanish va tugash sanasini tanlang, so‘ng <strong>Ko‘rish</strong> tugmasini bosing. 62 kungacha bo‘lgan istalgan davr ishlaydi — o‘tgan oydagi NFP va CPI e’lonlarini ko‘rib chiqish uchun yetarli, chunki har bir hafta haqiqiy qiymatlari bilan birga saqlanadi.</p>",
+    "img": "/anh/cong-cu/economic-calendar-custom-date-range-v2-1280.webp",
+    "alt": "Maxsus rejim: ikkita sana maydoni, Ko‘rish tugmasi va vaqt mintaqasi tanlagichi",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "06",
+    "h3": "Vaqt mintaqangizni tanlang",
+    "html": "<p>Vaqt sukut bo‘yicha Vyetnam vaqti (GMT+7) bilan ko‘rsatiladi. <strong>Vaqt mintaqasi</strong> maydonidan London, Nyu-York, Tokio, qurilmangizning mintaqasi yoki boshqa shaharni tanlang; kunlar shu mintaqadagi sana bo‘yicha qayta guruhlanadi va tanlovingiz eslab qolinadi.</p>",
+    "img": "/anh/cong-cu/economic-calendar-time-zone-line-local-date-v2-1280.webp",
+    "alt": "Vaqt mintaqasi maydoni Nyu-York qilib o‘rnatilgan, kun bloklari Nyu-York sanasi bo‘yicha qayta guruhlangan",
+    "w": "1280",
+    "h": "800"
+   }
+  ],
+  "tipsLabel": "Maslahatlar",
+  "tips": "<li>Nyu-York vaqti bilan ertalab soat 8:30 ga rejalashtirilgan AQSh ma’lumotlari AQSh yozgi vaqtda (mart oyining ikkinchi yakshanbasidan noyabr oyining birinchi yakshanbasigacha) 12:30 UTC da, qishda esa 13:30 UTC da chiqadi. Taqvim bu o‘tishni o‘zi hisobga oladi.</li><li>Fed stavka qarorlari Nyu-York vaqti bilan tushdan keyin soat 2:00 da e’lon qilinadi, bu yozda 18:00 UTC, qishda esa 19:00 UTC. <a href=\"/uz/what-is-fomc-meeting-schedule-2026\">FOMC yig‘ilishlari bo‘yicha qo‘llanmamizda</a> 2026-yilning barcha sanalari keltirilgan.</li><li>Yuqoridagi keyingi e’lon chizig‘i boshqa kunni ko‘rayotgan bo‘lsangiz ham, tanlangan valyutalar orasidagi eng yaqin yuqori ta’sirli e’longacha doim teskari hisob yuritadi.</li><li>Prognozlar hafta davomida qayta ko‘rib chiqilishi mumkin; sahifa har 60 soniyada qayta yuklanadi, shuning uchun e’lon vaqti yaqinlashganda uni ochiq qoldiring. Qiymatlar birliksiz beriladi: stavkalar foizda, NFP esa ming ish o‘rnida.</li>"
+ },
+ "tocTitle": "Mundarija",
+ "article": "<div>\n\n<h2 id=\"what-is-an-economic-calendar\">Iqtisodiy taqvim nima?</h2>\n\n<p>Iqtisodiy taqvim narxlarni harakatga keltirishi mumkin bo‘lgan kelgusi ma’lumotlar e’lonlari va voqealarni — bandlik hisobotlari, inflyatsiya ko‘rsatkichlari, foiz stavkasi qarorlari, markaziy bank rahbarlarining nutqlarini — ro‘yxatga oladi. Forex va oltin uchun bu <b>o‘zgaruvchanlikning eng katta manbai va vaqti oldindan ma’lum bo‘lgan yagona manbadir</b>.</p>\n\n<p>Texnik tahlildan farqli o‘laroq, taqvim yo‘nalishni bashorat qilmaydi. U bitta savolga javob beradi: <em>bozor qaysi vaqtda sakrashi mumkin?</em> Faqat shuni bilishning o‘zi ham e’lon paytida beixtiyor pozitsiyani ochiq qoldirishdan keladigan hisob zararining ko‘p qismini oldini oladi.</p>\n\n<p>Bu sahifa <b>bugungi iqtisodiy taqvim</b> hamda shu va keyingi haftaning qolgan qismi sifatida ishlaydi: u bugundan ochiladi, Vyetnam vaqti yoki o‘zingiz tanlagan vaqt mintaqasida. Har bir qatorda e’lon vaqti, valyuta, ta’sir darajasi, voqea nomi va uchta qiymat — <b>Haqiqiy</b>, <b>Prognoz</b> va <b>Oldingi</b> ko‘rsatiladi. U to‘qqizta asosiy valyutani (USD, EUR, GBP, JPY, AUD, NZD, CAD, CHF va CNY) qamrab oladi, shuning uchun valyuta juftliklariga ham, oltinga ham xizmat qiladi.</p>\n\n<h2 id=\"how-to-read-the-table\">Jadvalni qanday o‘qish kerak</h2>\n\n<h3>Ta’sir darajasi</h3>\n\n<p>Har bir qatorda voqea nomidan oldingi uchta rangli chiziq voqea qanchalik o‘zgaruvchanlik keltirib chiqarishi kutilayotganini ko‘rsatadi:</p>\n\n<ul>\n<li><b>Qizil — yuqori ta’sir.</b> Narxni bir necha daqiqada o‘nlab yoki yuzlab pipsga siljitishi mumkin. NFP, CPI va Fed stavka qarorlari shu guruhga kiradi. Uchala chiziq ham qizil.</li>\n<li><b>To‘q sariq — o‘rta.</b> Odatda o‘rtacha kattalikdagi qisqa reaksiya. Tegishli valyutada pozitsiyangiz bo‘lsa, e’tiborga olishga arziydi. Dastlabki ikkita chiziq to‘q sariq.</li>\n<li><b>Kulrang — past.</b> Sezilarli harakatni kamdan-kam keltirib chiqaradi. Xavotirsiz filtrlab tashlash mumkin. Faqat birinchi chiziq kulrang.</li>\n</ul>\n\n<p>Faqat qizil guruhni ko‘rish uchun jadval ustidagi <b>Faqat yuqori ta’sirli</b> tugmasini bosing; <b>O‘rta +</b> to‘q sariq guruhni ham qoldiradi, <b>Hammasi</b> esa barcha qatorlarni qaytaradi.</p>\n\n<h3>Prognoz va oldingi qiymat</h3>\n\n<p>Ko‘p treyderlar aynan shu yerda xato qiladi. Bozor <b>mutlaq raqamga reaksiya bildirmaydi</b> — u haqiqiy qiymat bilan prognoz o‘rtasidagi <em>farqqa</em> reaksiya bildiradi.</p>\n\n<div>\n<p>Agar CPI prognozi 3.2% bo‘lib, aynan 3.2% chiqsa, 3.2% yuqori ko‘rsatkich bo‘lsa-da, narx ko‘pincha deyarli qimirlamaydi. Ammo prognoz 3.2% bo‘lib, 3.6% chiqsa, reaksiya keskin bo‘ladi — chunki bu farq narxga hali kiritilmagan edi.</p>\n</div>\n\n<p>Boshqacha aytganda: prognoz e’londan oldin allaqachon narxda aks etgan bo‘ladi. Bozorni harakatga keltiradigan narsa — <b>kutilmagan natija</b>.</p>\n\n<h3>Haqiqiy qiymatni prognoz bilan solishtirib o‘qish</h3>\n\n<p><b>Haqiqiy</b> katakchada e’lon vaqtigacha chiziqcha turadi, ma’lumot manbai yangilangach esa qiymat to‘ldiriladi. Haqiqiy qiymat prognozdan yuqori chiqsa <b>yashil</b>, past chiqsa <b>qizil</b> rangga kiradi. Rang oddiy sonli solishtirish bo‘lib, baho emas: AQShdagi prognozdan yuqori ishsizlik darajasi bozor odatda iqtisodiyot zaiflashayotganining belgisi deb o‘qisa-da, baribir yashil ko‘rinadi.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/economic-calendar-nfp-beat-unemployment-miss-1280.webp\" width=\"1280\" height=\"607\" alt=\"2026-yil 6-noyabr kartasi, yuqori ta’sirli USD e’lonlari bo‘yicha filtrlangan: Non Farm Payrolls haqiqiy 165, prognoz 65 — yashil, Unemployment Rate 4.1, prognoz 4.2 — qizil\"><figcaption>2026-yil 6-noyabrda NFP prognoz 65 ga nisbatan 165 chiqdi va yashil ko‘rinadi; ishsizlik darajasi 4.2 prognoziga nisbatan 4.1 chiqdi va qizil ko‘rinadi, garchi ishsizlikning pasayishi odatda AQSh iqtisodiyoti uchun yaxshi xabar sifatida o‘qilsa ham.</figcaption></figure>\n\n<p>Qiymatlarni o‘qiganda esda tutish kerak bo‘lgan uch narsa:</p>\n\n<ul>\n<li><b>Qiymatlar birliksiz beriladi.</b> Inflyatsiya, foiz stavkalari va ishsizlik darajasi foizda; NFP esa ming ish o‘rnida, shuning uchun 165 taxminan 165,000 ta yangi ish o‘rni degani.</li>\n<li><b>Avval prognoz, keyin oldingi qiymat.</b> Prognozdan farq — kutilmagan natija; oldingi ko‘rsatkich esa qator o‘syaptimi yoki pasayyaptimi, shuni ko‘rsatadi. NFP va GDP uchun yangi hisobot chiqqanda oldingi ko‘rsatkich ko‘pincha qayta ko‘rib chiqiladi.</li>\n<li><b>E’lon qilingan qatorlar xiralashadi.</b> O‘tib ketgan kunlar “E’lon qilingan” belgisini oladi, bugungi karta esa topish oson bo‘lishi uchun ramka bilan ajratilgan.</li>\n</ul>\n\n<p>Buning haqiqiy hisobotlarda qo‘llanishini ko‘rish uchun <a href=\"/uz/what-is-us-cpi-how-to-read-cpi-report\">AQSh CPI hisobotini qanday o‘qish</a> yoki <a href=\"/uz/what-is-nonfarm-payrolls-how-to-read-nfp\">AQSh NFP hisobotini qanday o‘qish</a> haqidagi maqolalarni o‘qing.</p>\n\n<h2 id=\"the-releases-that-matter-most\">Eng muhim e’lonlar</h2>\n\n<div>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>Voqea</th><th>Chastotasi</th><th>Asosan nimaga ta’sir qiladi</th></tr>\n</thead>\n<tbody>\n<tr><td><b>NFP</b> — AQShda qishloq xo‘jaligidan tashqari ish o‘rinlari</td><td>Har oyning birinchi juma kuni</td><td>USD, oltin, AQSh indekslari</td></tr>\n<tr><td><b>CPI</b> — Iste’mol narxlari indeksi</td><td>Har oy</td><td>USD, oltin, stavka kutilmalari</td></tr>\n<tr><td><b>FOMC</b> — Fed stavka qarori</td><td>Yiliga 8 marta</td><td>Hamma narsaga</td></tr>\n<tr><td><b>PCE</b> — Shaxsiy iste’mol xarajatlari</td><td>Har oy</td><td>USD — Fed afzal ko‘radigan ko‘rsatkich</td></tr>\n<tr><td><b>GDP</b> — Iqtisodiy o‘sish</td><td>Har chorakda</td><td>E’lon qilayotgan davlatning valyutasi</td></tr>\n<tr><td><b>PMI</b> — Xarid menejerlari indeksi</td><td>Har oy</td><td>Mahalliy valyuta, o‘rtacha</td></tr>\n<tr><td><b>ECB / BoE / BoJ</b> stavka qarorlari</td><td>Jadval bo‘yicha</td><td>EUR / GBP / JPY</td></tr>\n</tbody>\n</table></div>\n</div>\n\n<p>Yuqoridagi jadvaldagi AQSh FOMC, PCE va GDP voqealari avtomatik ravishda har biri haqidagi tushuntirishlarimizga bog‘langan — tagiga chizilgan voqea nomi bosiladigan havola. Eng yirik e’lonlarni chuqurroq o‘rganish uchun <a href=\"/uz/what-is-nonfarm-payrolls-how-to-read-nfp\">Nonfarm Payrolls nima va uni qanday o‘qish kerak</a>, <a href=\"/uz/what-is-fomc-meeting-schedule-2026\">2026-yilgi FOMC yig‘ilishlarining barcha sakkizta sanasi</a>, <a href=\"/uz/what-is-pce-index-fed-prefers-over-cpi\">Fed nima uchun CPI o‘rniga PCE ni afzal ko‘radi</a> va <a href=\"/uz/what-is-gdp-us-gdp-financial-markets\">bozorlar AQSh GDP siga qanday munosabat bildiradi</a> maqolalarini ko‘ring.</p>\n\n<h2 id=\"three-ways-to-handle-a-major-release\">Yirik e’longa yondashishning uch yo‘li</h2>\n\n<ol>\n<li><b>Chetda turing.</b> E’lon atrofidagi taxminan 15–30 daqiqa davomida pozitsiyalarni yoping yoki yangi kirishlardan saqlaning. Intizomli treyderlarning ko‘pchiligi shunday qiladi — imkoniyatni o‘tkazib yuborish hech narsaga tushmaydi, keskin teskari harakatga tushib qolish esa haqiqiy pulga tushadi.</li>\n<li><b>E’londan keyin kiring.</b> Birinchi sham yopilguncha kuting va bozor yo‘nalishni o‘zi tanlasin. Bu dastlabki 30 soniyada ko‘p uchraydigan ikki tomonlama silkinishdan saqlaydi.</li>\n<li><b>Ushlab turing, lekin kichikroq hajmda.</b> Agar pozitsiyani e’lon orqali olib o‘tishga majbur bo‘lsangiz, hajmni pastroq xavf darajasida qayta hisoblang va stopni shovqindan tashqariga kengaytiring.</li>\n</ol>\n\n<div>\n<p><b>Spredning kengayishi — unutilgan xavf.</b> Yirik e’lonlar atrofida spredlar besh–o‘n baravar kengayishi va buyurtmalar sirpanishi mumkin. 20 pipsli stopingiz 35 da bajarilishi mumkin. Shuning uchun stopni siljitishdan ko‘ra hajmni kamaytirish muhimroq.</p>\n</div>\n\n<p>Agar 3-variantni tanlasangiz, lotlaringizni pastroq xavfda qayta hisoblash uchun <a href=\"/uz/tools/position-size-calculator\">pozitsiya hajmi kalkulyatori</a>dan foydalaning — uni ko‘z bilan chamalamang.</p>\n\n<p>Xususan CPI uchun e’londan oldingi tayyorgarlik, qaysi juftliklarni kuzatish va pipslarga asoslangan stop joylashtirish <a href=\"/uz/how-to-trade-cpi-news\">CPI yangiliklari bilan qanday savdo qilish</a> maqolasida bosqichma-bosqich yoritilgan.</p>\n\n<h2 id=\"how-to-check-today-s-economic-calendar\">Bugungi iqtisodiy taqvimni qanday tekshirish kerak</h2>\n\n<p>Sessiyadan oldingi qisqa tartib yirik e’lonlar sizni ogohlantirmasdan tutib olishining oldini oladi:</p>\n\n<ol>\n<li><b>Bugun, so‘ng Faqat yuqori ta’sirli tugmasini bosing.</b> Qolgan narsa — kun davomida narx keskin sakrashi mumkin bo‘lgan vaqtlar.</li>\n<li><b>O‘zingiz savdo qiladigan valyutalarga o‘ting.</b> Taqvim USD dan boshlanadi; EURUSD uchun EUR ni ham, USDJPY uchun JPY ni ham belgilang, oltin esa asosan USD e’lonlariga reaksiya bildiradi.</li>\n<li><b>Qizil voqealar vaqtini belgilab oling.</b> Bu qiymat chiqishidan oldin ochiq pozitsiyalar, hajm va stoplarni ko‘rib chiqish lahzalaridir.</li>\n<li><b>E’lon vaqti yaqinlashganda qaytib keling.</b> Sahifa har 60 soniyada qayta yuklanadi, prognozlar hafta davomida o‘zgarishi mumkin, Haqiqiy katakcha esa faqat e’londan keyin, odatda bir necha daqiqadan so‘ng to‘ladi.</li>\n</ol>\n\n<p>Amaliy qoida sifatida: Yaponiya, Avstraliya, Yangi Zelandiya va Xitoy ma’lumotlari Osiyo ertalabida, Buyuk Britaniya va yevro hududi ma’lumotlari Yevropa ertalabida, AQSh ma’lumotlari esa Nyu-York ertalabidan to Fedning tushdan keyin soat 2 dagi vaqtigacha chiqadi. Shu sababli Fed qarorlari Osiyodagi treyderlar uchun payshanba kuni tong saharda to‘g‘ri keladi.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/economic-calendar-high-impact-all-currencies-next-week-1280.webp\" width=\"1280\" height=\"1026\" alt=\"2026-yil 16–22-noyabr uchun Faqat yuqori ta’sirli va Hamma valyutalar, London vaqti bilan: Xitoy 02:00 va 07:00 da, Buyuk Britaniya 07:00 da, yevro hududi 10:00 da, AQSh va Kanada 13:30 da\"><figcaption>2026-yil 16–22-noyabrning dastlabki ikki kuni, London vaqti bilan barcha valyutalar bo‘yicha yuqori ta’sirli e’lonlar: Xitoy tunda, Buyuk Britaniya 07:00 da, yevro hududi 10:00 da, AQSh va Kanada 13:30 da, Yaponiya esa yarim tundan sal oldin.</figcaption></figure>\n\n<h2 id=\"mt4-forex-factory-and-investing-com-how-this-calendar-fits\">MT4, Forex Factory va Investing.com: bu taqvim ular orasida qayerda turadi</h2>\n\n<p>MT4 da o‘rnatilgan iqtisodiy taqvim yorlig‘i yo‘q; MT5 da esa Toolbox oynasidagi Calendar yorlig‘i bor. Shu sababli MT4 treyderlari odatda grafik yonida tashqi taqvimni, masalan, mana shu taqvimni ochiq saqlaydi.</p>\n\n<p>Ularni solishtirganda bir narsaga e’tibor bering: MT4 grafiklari sizning mahalliy vaqtingiz bo‘yicha emas, <b>brokeringizning server vaqti</b> bo‘yicha ishlaydi. Ko‘p brokerlar serverlarini qishda GMT+2, yozda GMT+3 ga o‘rnatadi, bu Nyu-York vaqti bilan 8:30 dagi e’lonlarni yozda ham, qishda ham 15:30 shamiga to‘g‘ri keltiradi. Server vaqti Market Watch oynasining sarlavha qatorida ko‘rsatiladi, shuning uchun uning o‘z soatingizdan farqini hisoblash oson.</p>\n\n<p>Forex Factory va Investing.com — uzoq vaqtdan beri mavjud, keng qo‘llaniladigan ikkita taqvim — bilan solishtirganda BackComTrader taqvimi bir necha jihatdan farq qiladi:</p>\n\n<ul>\n<li><b>Mahalliy vaqt — avtomatik.</b> Sahifa yuklanishi bilan vaqt qurilmangizning vaqt mintaqasiga o‘tkaziladi, AQSh va Yevropadagi yozgi vaqtga o‘tish ham hisobga olinadi.</li>\n<li><b>Aniq yo‘naltirilgan.</b> Faqat to‘qqizta asosiy valyuta, sukut bo‘yicha USD ga filtrlangan — oltin va ko‘pchilik asosiy juftliklarni harakatga keltiradigan valyuta.</li>\n<li><b>Bog‘langan tushuntirishlar.</b> AQSh Fed, PCE va GDP e’lonlari to‘g‘ridan-to‘g‘ri har biri haqidagi maqolalarimizga olib boradi.</li>\n</ul>\n\n<p>Evaziga u faqat keyingi haftaning oxirigacha ko‘rsatadi, uning tarixi 2026-yil noyabrining oxiridan boshlanadi va har bir ko‘rsatkich uchun ko‘p yillik tarix sahifasi yo‘q. Agar sizga ular kerak bo‘lsa, Forex Factory va Investing.com ko‘proq imkon beradi, ko‘p treyderlar esa ikkala turdan yonma-yon foydalanadi. Bu yerdagi ma’lumotlar Forex Factory’ning ochiq haftalik taqvimidan (vaqt, ta’sir darajasi, prognoz, oldingi qiymat) va Nasdaq’dan (haqiqiy qiymatlar) olinadi; serverimiz uni har 5 daqiqada, yuqori ta’sirli e’lonlar atrofida esa har daqiqada yangilaydi.</p>\n\n<h2 id=\"release-times-and-time-zones\">E’lon vaqtlari va vaqt mintaqalari</h2>\n\n<p>Yuqoridagi jadval UTC da saqlanadi va <b>brauzeringiz tomonidan o‘zingizning vaqt mintaqangizga o‘tkaziladi</b>, shuning uchun hisob-kitob qilish shart emas. Bitta ogohlantirish: AQSh va Yevropada yozgi vaqtga o‘tiladi, shu sababli bir xil voqea yoz va qish orasida bir soatga siljishi mumkin. Bu taqvim vaqtlarni to‘g‘ridan-to‘g‘ri manbadan oladi, shuning uchun bu siljish allaqachon hisobga olingan.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/economic-calendar-fed-decision-and-us-data-times-1280.webp\" width=\"1280\" height=\"945\" alt=\"2026-yil 26-oktyabrdan 1-noyabrgacha AQShning yuqori ta’sirli e’lonlari London vaqti bilan: Fed foiz stavkasi qarori 28-oktyabr chorshanba kuni 18:00 da, PCE va GDP 29-oktyabrda 12:30 da\"><figcaption>2026-yil oktyabr oxiri, AQSh hali yozgi vaqtda edi: Fed qarori 28-oktyabr chorshanba kuni 18:00 UTC da, Nyu-York vaqti bilan 8:30 dagi PCE va GDP kabi e’lonlar esa 12:30 UTC da ko‘rinadi.</figcaption></figure>\n\n<p>Kunlar UTC sanasi bo‘yicha guruhlanadi, sana chizig‘i ustidagi qator esa brauzeringiz ko‘rsatayotgan vaqt mintaqasini nomlaydi. Voqea sizda boshqa kalendar kunga to‘g‘ri kelsa, uning vaqti ostida kichik mahalliy sana paydo bo‘ladi. AQSh e’lonlari uchun odatiy vaqtlar:</p>\n\n<ul>\n<li><b>Nyu-York vaqti bilan ertalab 8:30</b> — NFP, CPI, PCE, GDP, chakana savdo: AQSh yozgi vaqtda (mart oyining ikkinchi yakshanbasidan noyabr oyining birinchi yakshanbasigacha) 12:30 UTC, qishda 13:30 UTC.</li>\n<li><b>Nyu-York vaqti bilan ertalab 10:00</b> — ISM PMI, JOLTS bo‘sh ish o‘rinlari: yozda 14:00 UTC, qishda 15:00 UTC.</li>\n<li><b>Nyu-York vaqti bilan tushdan keyin 2:00</b> — Fed stavka qarorlari: yozda 18:00 UTC, qishda 19:00 UTC, Fed raisining matbuot anjumani esa 30 daqiqadan keyin.</li>\n</ul>\n\n<p>Yevropa soatlarni mart va oktyabrning oxirgi yakshanbasida o‘zgartiradi, bu AQShdan bir necha hafta farq qiladi, shuning uchun o‘sha o‘tish haftalarida Yevropa va AQSh e’lonlari orasidagi farq odatdagidan bir soat kam yoki ko‘p bo‘lishi mumkin.</p>\n\n</div>",
+ "faq": {
+  "id": "cau-hoi-thuong-gap",
+  "h2": "Ko‘p so‘raladigan savollar",
+  "items": [
+   {
+    "q": "Bu taqvim qanchalik tez-tez yangilanadi?",
+    "a": "Serverimiz taqvimni har 5 daqiqada, yuqori ta’sirli e’lon atrofidagi 15 daqiqa ichida esa har daqiqada yangilaydi; ochiq sahifa har 60 soniyada qayta yuklanadi, so‘nggi yangilanish vaqti esa ro‘yxat ustidagi Jonli qatorida ko‘rsatiladi. Haqiqiy qiymatlar Nasdaq’dan olinadi va e’londan keyin bir necha daqiqadan bir necha o‘n daqiqagacha kechikib kelishi mumkin, prognozlar esa hafta davomida qayta ko‘rib chiqilishi mumkin, shuning uchun yangiliklar bilan savdo qilsangiz, e’lon vaqti yaqinlashganda yana tekshiring."
+   },
+   {
+    "q": "Nega ba’zi voqealarda prognoz yo‘q?",
+    "a": "Ba’zi voqealarda miqdoriy qiymat bo‘lmaydi — masalan, markaziy bank rahbarining nutqi yoki asosiy raqam e’lon qilmaydigan yig‘ilishlar. Bunday voqealarda ta’sir muayyan qiymatdan emas, aytilgan gapdan kelib chiqadi, shuning uchun prognoz qilinadigan narsa yo‘q."
+   },
+   {
+    "q": "Yuqori ta’sirli voqea bozorni doim harakatga keltiradimi?",
+    "a": "Yo‘q. Haqiqiy qiymat prognozga mos kelsa, hamma narsa allaqachon narxga kiritilgani uchun reaksiya ko‘pincha yengil bo‘ladi. Ta’sir darajasi o‘zgaruvchanlik ehtimolini aks ettiradi, uning kafolatini emas."
+   },
+   {
+    "q": "Qaysi valyutalarni kuzatishim kerak?",
+    "a": "Kamida savdo qiladigan juftliklaringizdagi ikkala valyutani. EURUSD bilan savdo qilsangiz, USD va EUR e’lonlari ham dolzarb. Ayniqsa oltinga USD yangiliklari va AQSh foiz stavkasi kutilmalari kuchli ta’sir qiladi, shuning uchun birorta valyuta juftligi bilan savdo qilmasangiz ham AQSh e’lonlari muhim."
+   },
+   {
+    "q": "Bu taqvimni MT4 bilan ishlatsa bo‘ladimi?",
+    "a": "Ha. MT4 da o‘rnatilgan iqtisodiy taqvim yo‘q, shuning uchun bu sahifani grafik yonida ochiq saqlang. Faqat shuni unutmangki, taqvim siz tanlagan vaqt mintaqasini (sukut bo‘yicha Vyetnam vaqti) ko‘rsatadi, MT4 grafiklari esa brokeringizning server vaqti bo‘yicha ishlaydi — e’lon shamini topish uchun Market Watch sarlavhasidagi server soatini tekshiring va farqiga qarab moslang."
+   },
+   {
+    "q": "Nega haqiqiy qiymat ba’zan yashil, ba’zan qizil bo‘ladi?",
+    "a": "Haqiqiy qiymat valyuta uchun prognozdan yaxshi bo‘lsa yashil, yomon bo‘lsa qizil bo‘ladi; prognoz bo‘lmasa, u oldingi ko‘rsatkich bilan solishtiriladi. Pasayishi yaxshi hisoblanadigan ko‘rsatkichlarda, masalan ishsizlik darajasi yoki ishsizlik bo‘yicha arizalarda, prognozdan yuqori qiymat qizil ko‘rinadi. Rang faqat tezkor ishora: muhimi — prognozdan farq qanchalik katta ekani va bozor qaysi ko‘rsatkichni kuzatayotgani."
+   },
+   {
+    "q": "Keyingi hafta ham kiradimi?",
+    "a": "Ha. Kelgusi haftani ko‘rish uchun Keyingi hafta tugmasini bosing; u odatda dam olish kunlari (shanba yoki yakshanba) to‘ladi, undan oldin esa faqat erta rejalashtirilgan bir nechta voqea ko‘rinadi. O‘tgan haftalar Maxsus orqali haqiqiy qiymatlari bilan birga ochiq turadi."
+   }
+  ]
+ },
+ "app": {
+  "eyebrow": "BackComTrader App",
+  "title": "Rebeytlaringizni har kuni kuzating",
+  "text": "Har bir rebeyt broker va kun bo‘yicha ko‘rinadi. Hamyon va pul yechib olishni bitta joyda boshqaring.",
+  "cta": "BackComTrader App’ni ochish",
+  "href": "/app/register"
+ },
+ "more": {
+  "title": "Boshqa vositalar",
+  "items": [
+   {
+    "href": "/uz/tools/forex-market-hours",
+    "label": "Forex bozori soatlari",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z\"></path><path d=\"M12 7v5l3 2\"></path></svg>"
+   },
+   {
+    "href": "/uz/tools/position-size-calculator",
+    "label": "Pozitsiya hajmi kalkulyatori",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h12v18H6z\"></path><path d=\"M9 7h6\"></path><path d=\"M9 11h.01\"></path><path d=\"M12 11h.01\"></path><path d=\"M15 11h.01\"></path><path d=\"M9 14.5h.01\"></path><path d=\"M12 14.5h.01\"></path><path d=\"M15 14.5h.01\"></path><path d=\"M9 18h6\"></path></svg>"
+   },
+   {
+    "href": "/uz/tools/candlestick-patterns",
+    "label": "Yapon shamlari naqshlari",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 3v3\"></path><path d=\"M8 15v6\"></path><path d=\"M16 4v5\"></path><path d=\"M16 17v3\"></path><path d=\"M5 6h6v9H5z\"></path><path d=\"M13 9h6v8h-6z\"></path></svg>"
+   },
+   {
+    "href": "/uz/tools/fear-greed-index",
+    "label": "Qo‘rquv va ochko‘zlik indeksi",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 17a8 8 0 1 1 16 0\"></path><path d=\"M12 17l4-5\"></path><path d=\"M4 17h2\"></path><path d=\"M18 17h2\"></path></svg>"
+   },
+   {
+    "href": "/uz/so-sanh-hoan-phi-cac-san",
+    "label": "Brokerlar rebeytlarini taqqoslash",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"></path><path d=\"M6 17v-6\"></path><path d=\"M11 17V6\"></path><path d=\"M16 17v-9\"></path><path d=\"M20 17v-3\"></path></svg>"
+   },
+   {
+    "href": "/uz/tools/account-checker",
+    "label": "Hisobni tekshirish",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>"
+   }
+  ],
+  "all": {
+   "label": "Barcha vositalarni ko‘rish",
+   "href": "/uz/tools"
+  }
+ },
+ "toc": {
+  "label": "Mundarija",
+  "items": [
+   {
+    "href": "#how-to-use",
+    "label": "Iqtisodiy taqvimdan qanday foydalanish"
+   },
+   {
+    "href": "#what-is-an-economic-calendar",
+    "label": "Iqtisodiy taqvim nima?"
+   },
+   {
+    "href": "#how-to-read-the-table",
+    "label": "Jadvalni qanday o‘qish kerak"
+   },
+   {
+    "href": "#the-releases-that-matter-most",
+    "label": "Eng muhim e’lonlar"
+   },
+   {
+    "href": "#three-ways-to-handle-a-major-release",
+    "label": "Yirik e’longa yondashishning uch yo‘li"
+   },
+   {
+    "href": "#how-to-check-today-s-economic-calendar",
+    "label": "Bugungi iqtisodiy taqvimni qanday tekshirish kerak"
+   },
+   {
+    "href": "#mt4-forex-factory-and-investing-com-how-this-calendar-fits",
+    "label": "MT4, Forex Factory va Investing.com: bu taqvim ular orasida qayerda turadi"
+   },
+   {
+    "href": "#release-times-and-time-zones",
+    "label": "E’lon vaqtlari va vaqt mintaqalari"
+   }
+  ]
+ }
+}

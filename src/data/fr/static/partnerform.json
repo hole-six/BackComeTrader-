@@ -1,0 +1,39 @@
+{
+ "copy": {
+  "locale": "fr",
+  "legend": "Vous êtes",
+  "types": [
+   {"key": "kol", "label": "KOL / Créateur de contenu"},
+   {"key": "community", "label": "Responsable de communauté"},
+   {"key": "ib", "label": "IB / Sub-IB"},
+   {"key": "edu", "label": "Formateur"},
+   {"key": "other", "label": "Autre"}
+  ],
+  "name": "Nom complet",
+  "namePh": "Alex Morgan",
+  "email": "E-mail",
+  "emailPh": "you@email.com",
+  "phone": "Numéro de téléphone",
+  "phonePh": "+1 555 123 4567",
+  "telegram": "Telegram (facultatif)",
+  "telegramPh": "@username",
+  "submit": "Envoyer ma candidature",
+  "sending": "Envoi en cours…",
+  "note": [
+   "Découvrez comment nous traitons vos données dans notre ",
+   {"href": "/fr/privacy-policy", "text": "Politique de confidentialité"},
+   "."
+  ],
+  "okTitle": "Candidature reçue",
+  "okText": "L'équipe partenaires de BackComTrader vous contactera sur Telegram ou par e-mail.",
+  "okMore": [
+   "Besoin d'une réponse plus rapide ? Écrivez à ",
+   {"href": "/fr/go/telegram", "text": "@backcomtrader_vn sur Telegram"},
+   "."
+  ],
+  "errInvalid": "Veuillez vérifier votre nom, votre e-mail et votre numéro de téléphone.",
+  "errTooMany": "Vous avez envoyé plusieurs demandes à l'instant. Réessayez dans quelques minutes ou écrivez à @backcomtrader_vn sur Telegram.",
+  "errFailed": "Nous n'avons pas pu envoyer votre demande. Veuillez réessayer ou écrire à @backcomtrader_vn sur Telegram.",
+  "exchangePrefix": "Partenaire"
+ }
+}

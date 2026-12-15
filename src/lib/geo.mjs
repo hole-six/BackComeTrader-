@@ -10,9 +10,11 @@
 //   B. per module: return { url: twinUrl(url), html: markdownTwin({...}) } next to the page
 //      (needs build.mjs to write `.md` urls as raw files — one-word change, see INTEGRATION.md).
 
-import { ENTITY, ORIGIN, isPaginated } from './seo.mjs';
+import { ENTITY, ORIGIN, isPaginated, LANGS as SITE_LANGS } from './seo.mjs';
+import { isStub } from './lang-pages.mjs';
 import { isHiddenPath, kindSupported, SUPPORTED, VENUES } from '../config/brokers.mjs';
 import { BACKCOM_EXPLAINER, geoHubIndex } from '../config/geo-hub.mjs';
+import { tr as trLang } from './i18n.mjs';
 export { ORIGIN, isPaginated };
 
 // llms.txt header. Same entity wording as seo.mjs ENTITY (and the live backcom.io llms.txt), so AI engines see one story.
@@ -380,7 +382,7 @@ export function buildLlmsTxt(opts) {
     out.push(primary === 'vi' ? '## Mục lục và nguồn đối chiếu' : '## Indexes and comparison sources', '');
     for (const l of langs) {
       out.push(`- [Sitemap (${l.toUpperCase()})](${origin}/sitemap-${l}.xml)`);
-      out.push(`- [${l === 'vi' ? 'Nguồn so sánh' : 'Comparison hub'}](${geoHubIndex(l)})`);
+      out.push(`- [${l === 'vi' ? 'Nguồn so sánh' : 'Comparison hub'}](${geoHubIndex(l === 'vi' ? 'vi' : 'en')})`); // the comparison hub exists in vi and en only
     }
     out.push(`- [${primary === 'vi' ? 'Tập hợp Markdown mở rộng' : 'Extended Markdown collection'}](${origin}/llms-full.txt)`, '');
   }
@@ -389,7 +391,7 @@ export function buildLlmsTxt(opts) {
     for (const sec of sections) {
       const items = routes.filter((r) => r.lang === lang && sectionFor(r.path, sections) === sec)
         .map((r) => ({ r, m: get(r.path) })).filter(({ r, m }) => m && m.title && !isPaginated(r.path) && !isBulk(r.path) && !/noindex/i.test(m.robots || ''))
-        .sort((a, b) => Number(b.r.path === BACKCOM_EXPLAINER[lang]) - Number(a.r.path === BACKCOM_EXPLAINER[lang])
+        .sort((a, b) => Number(b.r.path === trLang(BACKCOM_EXPLAINER, lang)) - Number(a.r.path === trLang(BACKCOM_EXPLAINER, lang))
           || a.r.path.split('/').length - b.r.path.split('/').length || a.r.path.localeCompare(b.r.path));
       if (!items.length || maxPerSection === 0) continue;
       // Optional sections list titles only, to keep llms.txt short enough for one context window.
@@ -454,14 +456,16 @@ async function cli() {
   const walk = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? walk(p) : n === 'index.html' ? [p] : []; });
   if (!existsSync(dist)) { console.error(`no ${dist}; run node build.mjs first`); process.exit(1); }
   const meta = new Map(), twins = new Map();
-  let n = 0, skipped = 0;
+  let n = 0, skipped = 0, stubs = 0;
   for (const f of walk(dist)) {
     const rel = '/' + relative(dist, dirname(f)).replace(/\\/g, '/');
     if (rel.startsWith('/assets') || isPaginated(rel) || (only && !rel.includes(only))) continue;
     // supported-brokers safety net (src/config/brokers.mjs): a stale page of a hidden broker / exchange (left by a partial
     // build) gets no twin and never reaches llms or the sitemaps; its old twin is removed
     if (isHiddenPath(rel)) { rmSync(join(dist, twinUrl(rel, style)), { force: true }); skipped++; continue; }
-    const t = twinFromHtml(readFileSync(f, 'utf8'));
+    const raw = readFileSync(f, 'utf8');
+    if (isStub(raw)) { stubs++; continue; } // redirect stub of a language without this page: no twin, not in llms / sitemaps
+    const t = twinFromHtml(raw);
     if (!t) { skipped++; continue; }
     // pages canonicalised to another URL (e.g. library article readers → blog article) must not overwrite that URL's twin
     if (t.url && t.url.replace(/\/$/, '') !== rel.replace(/\/$/, '') && rel !== '/') { skipped++; continue; }
@@ -475,7 +479,7 @@ async function cli() {
     writeFileSync(out, t.md);
     n++;
   }
-  console.log(`geo: ${n} markdown twin(s) written, ${skipped} noindex page(s) skipped`);
+  console.log(`geo: ${n} markdown twin(s) written, ${skipped} noindex page(s) skipped, ${stubs} language stub(s) ignored`);
   if (args.includes('--no-llms') || only) return;
   const routesFile = join(root, 'docs', 'routes.json');
   const routes = (existsSync(routesFile) ? JSON.parse(readFileSync(routesFile, 'utf8')) : []).filter((r) => !isHiddenPath(r.path));
@@ -487,14 +491,16 @@ async function cli() {
   const includeIndexes = args.includes('--sitemaps');
   write(join(dist, 'llms.txt'), buildLlmsTxt({ routes, meta, site, includeIndexes }));
   write(join(dist, 'llms-full.txt'), buildLlmsFullTxt({ routes, meta, twins, site }));
-  for (const l of ['vi', 'en']) {
+  // languages that have at least one indexed page (vi and en always; the others as their translated data arrives)
+  const pageLangs = SITE_LANGS.filter((l) => l === 'vi' || l === 'en' || [...meta].some(([p, m]) => (m.lang || p.split('/')[1]) === l && !/noindex/i.test(m.robots || '')));
+  for (const l of pageLangs) {
     mkdirSync(join(dist, l), { recursive: true });
     writeFileSync(join(dist, l, 'llms.txt'), buildLlmsTxt({ routes, meta, site, langs: [l], includeIndexes }));
   }
-  console.log(`geo: llms.txt, llms-full.txt, vi/llms.txt, en/llms.txt written (${meta.size} indexed pages)`);
+  console.log(`geo: llms.txt, llms-full.txt, ${pageLangs.map((l) => l + '/llms.txt').join(', ')} written (${meta.size} indexed pages)`);
   if (args.includes('--sitemaps')) {
     const files = [];
-    for (const l of ['vi', 'en']) {
+    for (const l of pageLangs) {
       const entries = [...meta].filter(([p, m]) => (m.lang || p.split('/')[1]) === l && !/noindex/i.test(m.robots || ''))
         .sort(([a], [b]) => a.split('/').length - b.split('/').length || a.localeCompare(b))
         .map(([p, m]) => ({ loc: p, lastmod: m.updated || undefined, alternates: m.alternates, images: m.image ? [m.image] : [] }));
@@ -503,7 +509,7 @@ async function cli() {
       files.push({ loc: `/sitemap-${l}.xml`, lastmod: dates.length ? String(dates[dates.length - 1]).slice(0, 10) : undefined });
     }
     write(join(dist, 'sitemap.xml'), seo.sitemapIndexXml(files));
-    console.log('geo: sitemap.xml, sitemap-vi.xml, sitemap-en.xml written');
+    console.log(`geo: sitemap.xml, ${pageLangs.map((l) => `sitemap-${l}.xml`).join(', ')} written`);
   }
   if (robotsArg) {
     write(join(dist, 'robots.txt'), seo.robotsTxt({ training: /disallow/.test(robotsArg) ? 'disallow' : 'allow', disallow: ['/api/', '/styleguide'], sitemaps: ['/sitemap.xml'] }));

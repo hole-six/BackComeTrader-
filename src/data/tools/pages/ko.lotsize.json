@@ -1,0 +1,223 @@
+{
+ "title": "포지션 크기 계산기: 금과 Forex, 1% 룰 | BackComTrader",
+ "description": "금(XAUUSD)과 Forex용 무료 포지션 크기 계산기: 1% 또는 원하는 리스크를 정하고 핍 또는 가격으로 손절을 입력하면, 안전을 위해 내림 처리한 랏 수를 알려 드립니다.",
+ "crumbs": [
+  {
+   "label": "홈",
+   "href": "/ko"
+  },
+  {
+   "label": "도구",
+   "href": "/ko/tools"
+  },
+  {
+   "label": "포지션 크기 계산기 — 1% 리스크 룰",
+   "href": null
+  }
+ ],
+ "crumbAria": "도구",
+ "h1": "포지션 크기 계산기 — 1% 리스크 룰",
+ "badge": "",
+ "lead": "무료 포지션 크기 계산기: 잔고, 리스크 %, 손절을 입력하면 EURUSD, USDJPY, 금 및 주요 통화쌍의 정확한 랏 크기, 핍 가치, 손절 시 손실액을 알려 드립니다.",
+ "howto": {
+  "label": "사용 방법",
+  "href": "#how-to-use"
+ },
+ "toolAttr": "position-size-calculator",
+ "guide": {
+  "id": "how-to-use",
+  "h2": "포지션 크기 계산기 사용 방법",
+  "intro": [
+   "<p>이 랏 크기 계산기는 가격이 손절에 닿았을 때 계좌에서 정확히 내가 정한 비율만큼만 잃도록 몇 랏을 거래해야 하는지 계산합니다. 왼쪽에 값을 입력하면 오른쪽 결과가 입력하는 대로 바뀝니다. 계산 버튼은 없으며, 처음부터 끝까지 해 보는 데 1분이면 충분합니다.</p>"
+  ],
+  "steps": [
+   {
+    "num": "01",
+    "h3": "계좌 잔고 입력",
+    "html": "<p><strong>계좌 잔고</strong>에 현재 잔고를 미국 달러로 입력하세요. 예를 들어 10000 또는 10,000입니다. 처음 시작한 금액이 아니라 지금 가진 잔고를 사용해야 드로다운 중에는 포지션 크기가 자동으로 줄어듭니다.</p>",
+    "img": "/anh/cong-cu/position-size-calculator-enter-account-balance-1280.webp",
+    "alt": "계좌 잔고 입력란에 $10,000이 표시되고 녹색 테두리와 번호 1이 붙은 계산기 입력 화면",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "02",
+    "h3": "거래당 리스크 선택",
+    "html": "<p><strong>거래당 리스크</strong>에서 <strong>0.5%</strong>, <strong>1%</strong>, <strong>2%</strong>, <strong>3%</strong> 중 하나를 누르거나, %가 표시된 입력란에 다른 값을 직접 입력하세요. 2%를 넘으면 높은 리스크 경고가 나타납니다.</p>",
+    "img": "/anh/cong-cu/position-size-calculator-choose-1-percent-risk-1280.webp",
+    "alt": "거래당 리스크 행: 0.5%, 1%, 2%, 3% 버튼과 % 입력란이 있고 1%가 선택되어 테두리와 번호 2가 표시된 화면",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "03",
+    "h3": "종목 선택",
+    "html": "<p><strong>종목</strong>에서 여덟 개 심볼 중 하나를 선택하세요. EURUSD, GBPUSD, AUDUSD, NZDUSD, USDJPY, USDCHF, USDCAD, XAUUSD(금, 기본값)입니다. USDJPY, USDCHF, USDCAD를 고르면 <strong>현재 가격</strong> 입력란이 나타납니다. 이 통화쌍들의 <a href=\"/ko/what-is-a-pip-in-forex\">핍 가치</a>는 환율에 따라 달라지므로 거래 플랫폼의 실시간 시세를 입력하세요.</p>",
+    "img": "/anh/cong-cu/position-size-calculator-usdjpy-current-price-1280.webp",
+    "alt": "종목이 USDJPY로 설정되고 현재 가격(USDJPY) 입력란에 150.00이 표시되며, 둘 다 테두리와 번호 3이 붙은 화면",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "04",
+    "h3": "손절 거리 설정",
+    "html": "<p><strong>손절</strong>에서 <strong>핍 기준</strong>을 고르고 거리를 입력하거나, <strong>가격 기준</strong>을 고르고 <strong>진입</strong>과 <strong>손절</strong> 가격을 입력해 계산기가 거리를 재게 하세요. 금에서는 1핍이 가격 $0.10이므로, 진입가에서 $5 떨어진 손절은 50핍입니다.</p>",
+    "img": "/anh/cong-cu/position-size-calculator-gold-stop-by-price-1280.webp",
+    "alt": "금 XAUUSD의 손절이 가격 기준으로 설정되어 진입 4000.00, 손절 3995.00, 거리 $5가 표시되고 테두리와 번호 4가 붙은 화면",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "05",
+    "h3": "결과 확인 후 거래하기",
+    "html": "<p><strong>포지션 크기</strong> 아래의 큰 숫자가 브로커에 입력할 랏 크기이며, 리스크를 넘지 않도록 0.01 단위로 내림 처리됩니다. 기본값($10,000, 리스크 1%, XAUUSD, 손절 50핍)에서는 0.20랏이 나오고, <strong>리스크 금액</strong>은 $100.00, 전체 포지션의 <strong>핍 가치</strong>는 $2.00, <strong>손절 시 손실액</strong>은 $100.00입니다.</p>",
+    "img": "/anh/cong-cu/position-size-calculator-default-result-0-20-lots-1280.webp",
+    "alt": "기본값 결과 카드: 0.20랏(20.00 oz), 리스크 금액 $100.00, 핍 가치 $2.00, 손절 시 손실액 $100.00",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "06",
+    "h3": "경고가 나오면 따르기",
+    "html": "<p>결과 아래의 경고는 입력 누락, 2%를 넘는 리스크, 또는 대부분의 브로커에서 최소 단위인 0.01랏 미만의 크기를 알려 줍니다. 최소 단위보다 작게 나오면 거래를 건너뛰거나 자금을 추가하세요. 손절은 차트가 실제로 더 가까운 지점을 뒷받침할 때만 좁히세요.</p>",
+    "img": "/anh/cong-cu/position-size-calculator-below-minimum-lot-warning-1280.webp",
+    "alt": "잔고 $200, 리스크 1%, 금 손절 50핍일 때의 결과 카드: 0.00랏과 0.01랏 미만 경고, 번호 6",
+    "w": "1280",
+    "h": "800"
+   }
+  ],
+  "tipsLabel": "팁",
+  "tips": "<li>결과에는 스프레드, 스왑, 슬리피지가 포함되지 않습니다. 엄격하게 하려면 입력하기 전에 브로커의 평균 스프레드를 손절 거리에 더하세요. 손절 20핍에 스프레드 1.5핍이면 21.5가 됩니다.</li><li>EURUSD, GBPUSD, AUDUSD 매수처럼 여러 USD 통화쌍을 같은 방향으로 보유하면 달러에 거는 하나의 베팅이나 마찬가지입니다. 각각에 1%씩 걸지 말고 그룹 전체에 리스크를 나누세요. <a href=\"/ko/forex-money-management-1-percent-rule-lot-size\">1% 룰과 랏 크기 공식</a>을 참고하세요.</li><li>입력한 값은 <strong>핍 기준</strong>과 <strong>가격 기준</strong>을 오가거나 심볼을 바꿔도 유지되며, <strong>현재 가격</strong>은 통화쌍별로 기억됩니다. 시장이 크게 움직였다면 그때마다 업데이트하세요.</li><li>랏 크기는 리베이트도 결정합니다. 리베이트는 수익 거래와 손실 거래를 가리지 않고 청산된 랏당 지급되기 때문입니다. <a href=\"/ko/so-sanh-hoan-phi-cac-san\">Forex 리베이트 비교표</a>에서 브로커별 랏당 대표 요율을 확인할 수 있습니다.</li>"
+ },
+ "tocTitle": "목차",
+ "article": "<div>\n\n<h2 id=\"what-is-the-1-rule\">1% 룰이란?</h2>\n\n<p>1% 룰은 가격이 손절에 닿았을 때 <b>한 번의 거래로 계좌 잔고의 1%를 넘게 잃어서는 안 된다</b>는 원칙입니다. 계좌가 $10,000이라면 손실 한 번이 $100를 넘으면 안 되며, EURUSD를 거래하든 금을 거래하든, 손절이 15핍 거리든 150핍 거리든 마찬가지입니다.</p>\n\n<p>대부분이 거꾸로 이해하는 부분이 있습니다. 이 룰은 <b>몇 랏을 거래하라고 알려 주지 않습니다</b>. 랏 크기는 잔고, 리스크 비율, 손절 거리라는 세 가지 입력값으로 계산되는 <em>결과</em>입니다. 손절이 넓을수록 포지션은 작아지고, 그 반대도 마찬가지입니다. 바로 이 관계가 서로 다른 셋업에서도 매 거래의 손실을 똑같이 유지해 줍니다.</p>\n\n<div>\n<p><b>랏 크기를 고정해서 거래하는 것이 가장 흔한 실수입니다.</b> 모든 거래를 0.5랏으로 한다면 손절 20핍에서는 $100를 잃고 손절 100핍에서는 $500를 잃습니다. 같은 계좌, 같은 \"전략\"인데 리스크는 다섯 배입니다.</p>\n</div>\n\n<h2 id=\"the-position-size-formula\">포지션 크기 공식</h2>\n\n<p>계산 전체는 세 단계입니다.</p>\n\n<div>\n1. 리스크 금액 = 잔고 × 리스크 %<br>\n2. 1랏당 손실액 = 손절 핍 × 핍 가치<br>\n3. 포지션 크기 = 리스크 금액 ÷ 1랏당 손실액\n</div>\n\n<p>1단계와 3단계는 단순한 산수입니다. 어려움은 모두 2단계의 <b>핍 가치</b>에 있으며, 대부분의 계산이 틀어지는 곳도 바로 여기입니다.</p>\n\n<h2 id=\"pip-value-by-instrument\">종목별 핍 가치</h2>\n\n<p><b>표준 1랏</b>의 핍 가치는 USD가 통화쌍의 어느 쪽에 있느냐에 따라 달라집니다.</p>\n\n<div>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>종목</th><th>1핍</th><th>랏당 핍 가치</th><th>고정?</th></tr>\n</thead>\n<tbody>\n<tr><td>EURUSD, GBPUSD, AUDUSD, NZDUSD</td><td>0.0001</td><td><b>$10.00</b></td><td>고정</td></tr>\n<tr><td>USDJPY</td><td>0.01</td><td><b>$6.67</b>(150.00 기준)</td><td>가격에 따라 변동</td></tr>\n<tr><td>USDCHF</td><td>0.0001</td><td><b>$11.36</b>(0.8800 기준)</td><td>가격에 따라 변동</td></tr>\n<tr><td>USDCAD</td><td>0.0001</td><td><b>$7.25</b>(1.3800 기준)</td><td>가격에 따라 변동</td></tr>\n<tr><td>XAUUSD(금)</td><td>0.1</td><td><b>$10.00</b></td><td>고정</td></tr>\n</tbody>\n</table></div>\n</div>\n\n<p><b>왜 어떤 것은 고정이고 어떤 것은 아닐까요?</b> 손익은 항상 <em>호가 통화</em>, 즉 통화쌍의 오른쪽 통화로 발생합니다. EURUSD는 호가 통화가 이미 USD라서 환산이 필요 없습니다. 0.0001 × 100,000 = 정확히 $10입니다. USDJPY는 손익(P&amp;L)이 엔화로 발생(0.01 × 100,000 = ¥1,000)하므로 USD로 바꾸려면 USDJPY 환율로 나눠야 하는데, 그 환율은 계속 움직입니다.</p>\n\n<p>그래서 위의 계산기는 USDJPY, USDCHF, USDCAD를 선택할 때만 <b>현재 가격</b>을 묻습니다. 나머지 네 개 통화쌍과 금은 결과가 가격에 좌우되지 않기 때문에 필요하지 않습니다.</p>\n\n<h3>금은 특별한 경우입니다</h3>\n\n<p>금은 사람마다 \"핍\"을 다르게 정의해서 가장 혼란을 일으킵니다. 확실한 방법은 <b>핍을 아예 버리고 가격 거리로 계산하는 것</b>입니다.</p>\n\n<div>\n금 1랏 = 100 oz<br>\n가격이 $1.00 움직이면  →  손익 = 100 × 1 = $100<br>\n가격이 $0.10(1핍) 움직이면  →  손익 = $10\n</div>\n\n<p>따라서 0.2랏에 $5.00 손절이면 0.2 × 100 oz × $5.00 = <b>$100</b>를 잃습니다. 위의 계산기는 진입가와 손절가를 직접 받으므로 핍으로 직접 환산할 필요가 없습니다.</p>\n\n<h2 id=\"three-worked-examples\">계산 예시 세 가지</h2>\n\n<div>\n<h3>예시 1 — EURUSD, 계좌 $5,000</h3>\n<p>리스크 1%, 손절 25핍.</p>\n<p>리스크 금액 = 5,000 × 1% = <b>$50</b><br>\n1랏당 손실액 = 25 × $10 = <b>$250</b><br>\n포지션 크기 = 50 ÷ 250 = <b>0.20랏</b></p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/position-size-calculator-example-eurusd-5000-25-pips-1280.webp\" width=\"1280\" height=\"646\" alt=\"EURUSD, 잔고 $5,000, 리스크 1%, 손절 25핍으로 설정된 포지션 크기 계산기: 0.20랏, 핍 가치 $2.00, 손절 시 손실액 $50.00이 표시됨\"><figcaption>계산기에 입력한 예시 1: EURUSD, $5,000, 리스크 1%, 손절 25핍이면 0.20랏이 나오며, 손절에 닿으면 정확히 $50.00을 잃습니다.</figcaption></figure>\n</div>\n\n<div>\n<h3>예시 2 — 금 XAUUSD, 계좌 $10,000</h3>\n<p>리스크 1%, 손절은 진입가에서 $6.00 거리(60핍).</p>\n<p>리스크 금액 = 10,000 × 1% = <b>$100</b><br>\n1랏당 손실액 = 60 × $10 = <b>$600</b><br>\n포지션 크기 = 100 ÷ 600 = 0.1667 → 내림하여 <b>0.16랏</b></p>\n<p>반올림 방향에 주의하세요. 0.1667은 0.17이 아니라 0.16으로 내려야 합니다. 0.17랏을 거래하면 $102를 잃게 되어, 스스로 정한 1% 한도를 이미 넘습니다.</p>\n</div>\n\n<div>\n<h3>예시 3 — USDJPY 149.50, 계좌 $3,000</h3>\n<p>리스크 1%, 손절 30핍.</p>\n<p>리스크 금액 = 3,000 × 1% = <b>$30</b><br>\n핍 가치 = 0.01 × 100,000 ÷ 149.50 = <b>$6.69</b><br>\n1랏당 손실액 = 30 × 6.69 = <b>$200.70</b><br>\n포지션 크기 = 30 ÷ 200.70 = 0.1495 → <b>0.14랏</b></p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/position-size-calculator-example-usdjpy-149-50-30-pips-1280.webp\" width=\"1280\" height=\"765\" alt=\"USDJPY, 현재 가격 149.50, 잔고 $3,000, 리스크 1%, 손절 30핍으로 설정된 포지션 크기 계산기: 0.14랏(14,000 USD)이 표시됨\"><figcaption>계산기에 입력한 예시 3: USDJPY를 고르고 현재 가격에 149.50, 손절에 30핍을 입력하면 손으로 계산한 것과 같은 0.14랏이 나옵니다.</figcaption></figure>\n</div>\n\n<h2 id=\"using-it-as-a-pip-value-and-pip-risk-calculator\">핍 가치 및 핍 리스크 계산기로 사용하기</h2>\n\n<p>결과 아래 네 줄은 핍 리스크 계산기를 열 때 보통 궁금한 것들에 답해 줍니다. <b>리스크 금액</b>은 잔고에 리스크 비율을 곱한 값입니다. <b>핍 가치</b>는 표준 1랏 기준이 아니라 <em>방금 계산된 크기에서</em> 1핍이 얼마의 가치인지로, 핍이 움직일 때마다 이 거래에서 얼마가 늘거나 줄어드는지 알려 줍니다. <b>손절 거리</b>는 입력한 손절을 다시 보여 주고, <b>손절 시 손실액</b>은 내림 처리된 랏 크기에서 핍 가치에 손절까지의 핍 수를 곱한 값입니다.</p>\n\n<p>위의 예시 1을 보세요. EURUSD, $5,000, 리스크 1%, 손절 25핍입니다. 계산기는 <b>0.20랏</b>, 핍 가치 <b>$2.00</b>, 손절 시 손실액 <b>$50.00</b>을 돌려줍니다. 0.20은 내림이 필요 없었으므로 리스크 금액과 정확히 같습니다. 예시 2(금, 손절 60핍)에서는 크기가 0.16랏, 핍 가치가 $1.60, 손절 시 손실액은 리스크 금액 $100보다 4달러 적은 <b>$96.00</b>입니다. 그 차이가 내림 처리의 효과입니다. 실제로 거래하는 크기는 항상 정한 비율 이하로만 리스크를 지고, 절대 넘지 않습니다.</p>\n\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/position-size-calculator-example-gold-60-pips-0-16-lots-1280.webp\" width=\"1280\" height=\"646\" alt=\"XAUUSD, 잔고 $10,000, 리스크 1%, 손절 60핍으로 설정된 포지션 크기 계산기: 0.16랏, 핍 가치 $1.60, 손절 시 손실액 $96.00이 표시됨\"><figcaption>계산기에 입력한 예시 2: 금 손절 60핍이면 0.16랏, 핍 가치 $1.60, 손절 시 손실액 $96.00으로, 리스크 금액 $100보다 조금 적습니다.</figcaption></figure>\n\n<p>이미 보유한 포지션을 점검하는 데도 쓸 수 있습니다. 실제로 걸어 둔 손절을 입력하고, 제안된 크기를 플랫폼에 있는 크기와 비교해 보세요. 내 크기가 더 크다면, 의도했던 비율보다 거래당 실제 리스크가 정확히 같은 비율만큼 더 큰 것입니다.</p>\n\n<h2 id=\"lot-size-calculator-quick-reference\">랏 크기 계산기 빠른 참고표</h2>\n\n<p>EURUSD, GBPUSD, AUDUSD, NZDUSD와 금은 핍 가치가 모두 표준 1랏당 $10으로 같으므로 표 하나로 다섯 개를 모두 다룰 수 있습니다. 다음은 <b>리스크 1%</b>에서 계산기가 돌려주는 크기이며, 0.01랏 단위로 내림한 값입니다.</p>\n\n<div>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>잔고</th><th>손절 10핍</th><th>손절 20핍</th><th>손절 30핍</th><th>손절 50핍</th></tr>\n</thead>\n<tbody>\n<tr><td>$500</td><td>0.05</td><td>0.02</td><td>0.01</td><td>0.01</td></tr>\n<tr><td>$1,000</td><td>0.10</td><td>0.05</td><td>0.03</td><td>0.02</td></tr>\n<tr><td>$5,000</td><td>0.50</td><td>0.25</td><td>0.16</td><td>0.10</td></tr>\n<tr><td>$10,000</td><td>1.00</td><td>0.50</td><td>0.33</td><td>0.20</td></tr>\n<tr><td>$25,000</td><td>2.50</td><td>1.25</td><td>0.83</td><td>0.50</td></tr>\n</tbody>\n</table></div>\n</div>\n\n<p>눈여겨볼 패턴이 두 가지 있습니다. 손절을 두 배로 늘리면 크기가 절반이 되며, 이것이 고정 랏으로 거래하는 대신 리스크로 크기를 정하는 이유 그 자체입니다. 그리고 소액 계좌는 0.01랏이라는 하한에 금방 닿습니다. $500 계좌에서는 손절 30핍과 50핍이 똑같이 0.01랏이 나오므로, 30핍 거래는 실제로는 1%보다 적게 리스크를 지는 셈입니다. 그 밖의 잔고, 리스크 수준, 종목은 위의 계산기가 입력하는 대로 같은 계산을 해 줍니다.</p>\n\n<h3>표준 랏, 미니 랏, 마이크로 랏</h3>\n\n<p>계산기는 MT4와 MT5의 거래량 입력란이 요구하는 형식인 소수점 두 자리의 표준 랏으로 답합니다. <b>1.00랏</b>은 기준 통화 100,000단위(표준 랏), <b>0.10</b>은 10,000단위(미니 랏), <b>0.01</b>은 1,000단위(마이크로 랏, 대부분의 브로커가 받는 가장 작은 크기)입니다. 결과 아래 줄은 크기를 단위로 환산해 줍니다. EURUSD 0.20랏은 20,000 EUR, 금 0.20랏은 20.00 oz로 표시됩니다. 자세한 배경은 <a href=\"/ko/lot-size-in-forex-standard-micro-guide\">Forex 랏 크기 설명</a>과 <a href=\"/ko/what-is-a-pip-in-forex\">핍이란 무엇이며 핍 가치는 어떻게 계산하는가</a>를 참고하세요.</p>\n\n<h2 id=\"a-pre-trade-checklist\">거래 전 체크리스트</h2>\n\n<p>계산기는 거래 크기를 리스크에 맞추는 한 가지 일만 합니다. 그 숫자를 믿을 수 있게 지켜 주는 점검이 주변에 네 가지 있습니다.</p>\n\n<ol>\n<li><b>손절을 먼저 정하세요.</b> 직전 스윙 고점·저점 너머나 평균 실제 범위(ATR)의 배수처럼 거래 아이디어가 틀렸음이 입증되는 지점에 두고, 그다음에 포지션 크기를 정합니다. <a href=\"/ko/how-to-set-stop-loss-invalidation-atr\">무효화 지점과 ATR로 손절 정하기</a> 가이드에 방법이 나와 있습니다.</li>\n<li><b>스프레드를 감안하세요.</b> 매수 포지션은 매도호가(bid)에서 청산되므로, 넓은 스프레드는 사실상 손절을 가까이 당기는 효과가 있습니다. <a href=\"/ko/what-is-forex-spread\">Forex 스프레드를 결정하는 요인</a>을 참고하세요.</li>\n<li><b>증거금을 확인하세요.</b> 계산기는 증거금이 아니라 리스크를 기준으로 크기를 정합니다. 내 레버리지에서 계좌가 그 포지션을 감당할 수 있는지 확인하세요. <a href=\"/ko/how-to-calculate-margin-forex-xauusd\">증거금 계산 방법</a>에 금을 포함한 계산 과정이 나와 있습니다.</li>\n<li><b>캘린더를 확인하세요.</b> 평상시에 맞춘 손절은 NFP나 CPI 같은 중요도 높은 발표로 건너뛰어질 수 있고, 그러면 체결이 그 너머에서 이뤄집니다. <a href=\"/ko/tools/economic-calendar\">경제 캘린더</a>에서 예정된 발표를 볼 수 있습니다.</li>\n</ol>\n\n<h2 id=\"why-1-and-not-5\">왜 5%가 아니라 1%일까요?</h2>\n\n<p>연패는 드문 위험이 아니라 필연이기 때문입니다. 승률 50%인 시스템도 충분히 오래 거래하면 8–10연패를 겪게 됩니다. 연패 후 계좌에 남는 금액은 다음과 같습니다.</p>\n\n<div>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>거래당 리스크</th><th>10연패 후</th><th>20연패 후</th></tr>\n</thead>\n<tbody>\n<tr><td><b>1%</b></td><td>−9.6%</td><td>−18.2%</td></tr>\n<tr><td>2%</td><td>−18.3%</td><td>−33.2%</td></tr>\n<tr><td>5%</td><td>−40.1%</td><td>−64.2%</td></tr>\n<tr><td>10%</td><td>−65.1%</td><td>−87.8%</td></tr>\n</tbody>\n</table></div>\n</div>\n\n<p>더 중요한 숫자는 반대 방향에 있습니다. <b>손실을 만회하려면 손실 자체보다 더 큰 수익이 필요하며</b>, 그 격차는 빠르게 벌어집니다.</p>\n\n<div>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>드로다운</th><th>본전 회복에 필요한 수익</th></tr>\n</thead>\n<tbody>\n<tr><td>10%</td><td>11.1%</td></tr>\n<tr><td>20%</td><td>25.0%</td></tr>\n<tr><td>30%</td><td>42.9%</td></tr>\n<tr><td>50%</td><td><b>100%</b></td></tr>\n<tr><td>70%</td><td><b>233%</b></td></tr>\n</tbody>\n</table></div>\n</div>\n\n<p>1%라면 첫 번째 표의 최악의 경우는 −18.2%이고 회복하려면 22.2%의 수익이 필요한데, 충분히 달성 가능합니다. 10%라면 20연패 후 계좌가 87.8% 줄어 본전만 되찾는 데도 <b>720%</b>가 필요합니다. 이것이 1%를 택하는 이유입니다. 계좌를 빠르게 불려 주기 때문이 아니라, 내 우위가 드러날 때까지 시장에 남아 있게 해 주기 때문입니다.</p>\n\n<h2 id=\"four-common-mistakes\">흔한 실수 네 가지</h2>\n\n<ol>\n<li><b>손절보다 랏 크기를 먼저 정하는 것.</b> 올바른 순서는 반대입니다. 시장 구조가 말해 주는 자리에 손절을 두고, 그다음 내 리스크에 맞게 포지션 크기를 정하세요.</li>\n<li><b>시작 잔고를 기준으로 리스크를 잡는 것.</b> <em>현재</em> 잔고를 사용하세요. 계좌가 줄어들면 포지션 크기도 함께 줄어들며, 이것이 연패에 대한 자동 브레이크가 됩니다.</li>\n<li><b>스프레드와 스왑을 무시하는 것.</b> 스프레드 2핍이 붙은 손절 20핍은 사실상 22핍 손실이며, 의도한 리스크의 110%입니다. 포지션을 밤새 보유하면 스왑이 더해집니다.</li>\n<li><b>상관관계 있는 거래를 쌓는 것.</b> EURUSD, GBPUSD, AUDUSD 매수는 모두 달러 매도 포지션입니다. 셋에 동시에 1%씩 리스크를 걸면 \"달러 강세\" 시나리오 하나에 대략 3%가 걸려 있는 셈입니다.</li>\n</ol>\n\n<h2 id=\"how-rebates-change-the-maths\">리베이트가 계산을 바꾸는 방식</h2>\n\n<p>포지션 크기는 받는 리베이트도 결정합니다. 리베이트는 랏당 지급되기 때문입니다. 같은 전략에 같은 1% 리스크로 거래하는 두 트레이더도, 한 명은 거래 비용의 일부를 돌려받고 다른 한 명은 그렇지 않다면 월말 결과가 달라집니다.</p>\n\n<p>활발한 트레이더에게 이것은 반올림 오차 수준이 아닙니다. 리베이트는 거래가 수익이든 손실이든 상관없이 거래량에 따라 쌓입니다. <a href=\"/ko/broker\">브로커별 리베이트 요율을 비교</a>해 놓치고 있을 수 있는 금액을 확인해 보세요.</p>\n\n<p>금액으로 가늠하려면, 평소 한 달에 거래하는 랏 수에 거래하는 종목의 랏당 요율을 곱하세요. <a href=\"/ko/so-sanh-hoan-phi-cac-san\">Forex 리베이트 비교표</a>에 브로커별 랏당 대표 요율이 나와 있고, <a href=\"/ko/forex-rebate-calculator-per-lot-monthly\">Forex 리베이트 계산기 가이드</a>에서 월별 계산을 차근차근 따라가 볼 수 있습니다. 이 중 어느 것도 크기 규칙을 바꾸지 않습니다. 리베이트는 어차피 하게 될 거래의 비용을 낮춰 줄 뿐, 리스크가 허용하는 것보다 큰 크기로 거래할 이유가 절대 되지 않습니다.</p>\n\n</div>",
+ "faq": {
+  "id": "cau-hoi-thuong-gap",
+  "h2": "자주 묻는 질문",
+  "items": [
+   {
+    "q": "소액 계좌에도 1% 룰이 통할까요?",
+    "a": "네, 한 가지 제약이 있습니다. 바로 브로커의 최소 랏입니다. $200 계좌에서 리스크 1%이면 거래당 $2밖에 잃을 수 없고, EURUSD에서 손절 20핍이면 0.01랏이 나오는데, 이는 대부분의 브로커가 허용하는 정확한 최소 단위입니다. 그 아래로는 손절을 좁히거나, 1%를 넘는 리스크를 받아들이거나, 자금을 추가해야 합니다. 이 상황에 닿으면 위의 계산기가 경고해 줍니다."
+   },
+   {
+    "q": "1%와 2% 중 어느 쪽이 좋을까요?",
+    "a": "거의 모든 사람에게 1%가 안전한 기본값입니다. 2%는 직접 한 수백 번의 거래에서 얻은 실제 통계가 있고 과거 최장 연패 기록을 알고 있을 때에야 정당화할 수 있는 수준이 됩니다. 2%를 넘으면 대부분의 트레이더는 리스크를 관리하는 것이 아니라 도박을 하고 있는 것입니다."
+   },
+   {
+    "q": "손절은 얼마나 멀리 두어야 하나요?",
+    "a": "시장 구조가 정해 주는 곳이면 됩니다. 직전 스윙 저점 아래, 직전 스윙 고점 위, 또는 내 타임프레임의 평소 변동 범위 밖이며, 계산을 쉽게 하려고 고른 딱 떨어지는 숫자가 아닙니다. 더 큰 포지션을 정당화하려고 손절을 좁히는 것은 반복해서 손절당하는 가장 빠른 길입니다."
+   },
+   {
+    "q": "이 계산기에 스프레드가 포함되나요?",
+    "a": "아니요. 입력한 손절 거리에 대한 이론상의 크기를 돌려줍니다. 엄격하게 하려면 입력하기 전에 브로커의 평균 스프레드를 손절에 더하세요. 손절 20핍에 스프레드 1.5핍이면 21.5가 됩니다."
+   },
+   {
+    "q": "계좌가 USD가 아니면 어떻게 하나요?",
+    "a": "계산기는 USD 계좌를 가정합니다. 유로, 파운드, 필리핀 페소, 루피 등 다른 통화 계좌라면 입력하기 전에 오늘 환율로 잔고를 USD로 환산하세요. 랏은 계좌 통화에 좌우되지 않으므로 결과로 나온 랏 크기는 그대로 맞습니다."
+   },
+   {
+    "q": "EURJPY나 GBPJPY 같은 크로스 통화쌍도 계산할 수 있나요?",
+    "a": "이름으로는 안 됩니다. 목록에는 여덟 개 종목이 있습니다. 하지만 엔 크로스는 한 가지만 바꾸면 됩니다. USDJPY를 선택하고, 현재 가격에 EURJPY 가격이 아니라 현재 USDJPY 가격을 입력한 뒤, 손절을 핍으로 입력하세요. 엔 통화쌍의 1핍은 표준 1랏당 ¥1,000이고 USDJPY 환율로 달러로 환산되므로 랏 크기는 맞게 나오며, 그 아래 단위 줄만 엉뚱한 통화를 표시합니다. 프랑 크로스는 USDCHF로, 캐나다 달러 크로스는 USDCAD로 같은 방식으로 대체하면 됩니다."
+   },
+   {
+    "q": "손절 시 손실액이 리스크 금액보다 적은 이유는 무엇인가요?",
+    "a": "랏 크기가 소수점 둘째 자리로 내림되기 때문입니다. 예시 2에서 정확한 값은 0.1667랏이지만 계산기는 0.16을 보여 주므로, 손절이 끝까지 가면 예산인 $100 대신 $96.00이 듭니다. 0.17로 올리면 $102가 들어 정한 한도를 넘게 됩니다. 이 차이는 소액 계좌에서 가장 큰데, 전체 포지션에서 100분의 1랏이 차지하는 비중이 더 크기 때문입니다."
+   }
+  ]
+ },
+ "app": {
+  "eyebrow": "BackComTrader 앱",
+  "title": "리베이트를 매일 추적하세요",
+  "text": "모든 리베이트를 브로커별, 일별로 확인할 수 있습니다. 지갑과 출금도 한곳에서 관리하세요.",
+  "cta": "BackComTrader 앱 열기",
+  "href": "/app/register"
+ },
+ "more": {
+  "title": "다른 도구",
+  "items": [
+   {
+    "href": "/ko/tools/forex-market-hours",
+    "label": "Forex 시장 시간",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z\"></path><path d=\"M12 7v5l3 2\"></path></svg>"
+   },
+   {
+    "href": "/ko/tools/economic-calendar",
+    "label": "경제 캘린더",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v15H4z\"></path><path d=\"M8 3v4\"></path><path d=\"M16 3v4\"></path><path d=\"M4 10h16\"></path><path d=\"M8 14h3\"></path><path d=\"M8 17h6\"></path></svg>"
+   },
+   {
+    "href": "/ko/tools/candlestick-patterns",
+    "label": "캔들스틱 패턴",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 3v3\"></path><path d=\"M8 15v6\"></path><path d=\"M16 4v5\"></path><path d=\"M16 17v3\"></path><path d=\"M5 6h6v9H5z\"></path><path d=\"M13 9h6v8h-6z\"></path></svg>"
+   },
+   {
+    "href": "/ko/tools/fear-greed-index",
+    "label": "공포 & 탐욕 지수",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 17a8 8 0 1 1 16 0\"></path><path d=\"M12 17l4-5\"></path><path d=\"M4 17h2\"></path><path d=\"M18 17h2\"></path></svg>"
+   },
+   {
+    "href": "/ko/so-sanh-hoan-phi-cac-san",
+    "label": "브로커 리베이트 비교",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"></path><path d=\"M6 17v-6\"></path><path d=\"M11 17V6\"></path><path d=\"M16 17v-9\"></path><path d=\"M20 17v-3\"></path></svg>"
+   },
+   {
+    "href": "/ko/tools/account-checker",
+    "label": "계정 확인",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>"
+   }
+  ],
+  "all": {
+   "label": "모든 도구 보기",
+   "href": "/ko/tools"
+  }
+ },
+ "toc": {
+  "label": "목차",
+  "items": [
+   {
+    "href": "#how-to-use",
+    "label": "포지션 크기 계산기 사용 방법"
+   },
+   {
+    "href": "#what-is-the-1-rule",
+    "label": "1% 룰이란?"
+   },
+   {
+    "href": "#the-position-size-formula",
+    "label": "포지션 크기 공식"
+   },
+   {
+    "href": "#pip-value-by-instrument",
+    "label": "종목별 핍 가치"
+   },
+   {
+    "href": "#three-worked-examples",
+    "label": "계산 예시 세 가지"
+   },
+   {
+    "href": "#using-it-as-a-pip-value-and-pip-risk-calculator",
+    "label": "핍 가치 및 핍 리스크 계산기로 사용하기"
+   },
+   {
+    "href": "#lot-size-calculator-quick-reference",
+    "label": "랏 크기 계산기 빠른 참고표"
+   },
+   {
+    "href": "#a-pre-trade-checklist",
+    "label": "거래 전 체크리스트"
+   },
+   {
+    "href": "#why-1-and-not-5",
+    "label": "왜 5%가 아니라 1%일까요?"
+   },
+   {
+    "href": "#four-common-mistakes",
+    "label": "흔한 실수 네 가지"
+   },
+   {
+    "href": "#how-rebates-change-the-maths",
+    "label": "리베이트가 계산을 바꾸는 방식"
+   }
+  ]
+ }
+}

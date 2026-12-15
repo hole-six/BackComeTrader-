@@ -3,6 +3,7 @@ import { randomBytes } from 'node:crypto';
 import { randomId, sha256, hmac, safeEqual } from './crypto.mjs';
 import { OWNER_EMAIL, LOCAL_ADMIN_EMAIL, isLocalAdmin } from './roles.mjs';
 import { ensureAuthSchema } from './sessions.mjs';
+import { normLocale } from './langs.mjs';
 
 export const URL_RE = /(https?:\/\/|www\.|<|>)/i;
 export const EMAIL_RE = /^[^\s@<>()"',;:]+@[^\s@<>()"',;:]+\.[A-Za-z]{2,}$/;
@@ -76,7 +77,7 @@ export class Users {
   create({ email, name = '', firstName = null, lastName = null, avatar = null, passwordHash = null, googleSub = null, locale = 'vi', verified = false }) {
     const t = this.now();
     const r = this.q.insert.run(randomId(12), String(email).trim().toLowerCase(), String(name).trim(), firstName, lastName, avatar,
-      passwordHash, googleSub, locale === 'en' ? 'en' : 'vi', verified ? t : null, t, t);
+      passwordHash, googleSub, normLocale(locale), verified ? t : null, t, t);
     return this.ensureReferralCode(this.byId(Number(r.lastInsertRowid)));
   }
 

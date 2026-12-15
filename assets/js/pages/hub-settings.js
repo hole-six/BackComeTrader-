@@ -116,8 +116,8 @@
 
   // ------------------------------------------------------------------ browser module
   function miniCtx() {
-    var de = document.documentElement, lang = (de.lang || 'vi').slice(0, 2) === 'en' ? 'en' : 'vi';
-    return { lang: lang, t: function (vi, en) { return lang === 'en' ? en : vi; }, theme: function () { return de.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; } };
+    var de = document.documentElement, lang = (de.lang || 'vi').slice(0, 2) === 'vi' ? 'vi' : 'en';
+    return { lang: lang, t: function (vi, en) { return lang !== 'vi' ? en : vi; }, theme: function () { return de.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; } };
   }
   var raw = {
     get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },

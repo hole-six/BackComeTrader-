@@ -1,0 +1,66 @@
+{
+ "locale": "bn",
+ "copy": {
+  "team": "BackComTrader টিম",
+  "tag": "বিনামূল্যে 1-অন-1 পরামর্শ",
+  "title": "বিনামূল্যে রিবেট পরামর্শ নিন",
+  "intro": "আপনার তথ্য দিন, যে অ্যাকাউন্টে আপনি এখন ট্রেড করছেন সেটিতেই রিবেট চালু করতে আমরা সাহায্য করব।",
+  "close": "বন্ধ করুন",
+  "chatTitle": "চ্যাট করতে চান? সরাসরি মেসেজ করুন:",
+  "channels": [
+   {"name": "Telegram", "href": "/bn/go/telegram", "icon": "/brand/support/telegram.svg", "newTab": true},
+   {"name": "WhatsApp", "href": "/bn/go/whatsapp", "icon": "/brand/support/whatsapp.svg", "newTab": true},
+   {"name": "ইমেইল", "href": "mailto:backcomtrader.vn@gmail.com", "icon": null, "newTab": false}
+  ],
+  "trust": [
+   {"val": "10K+", "label": "ট্রেডার যুক্ত হয়েছেন"},
+   {"val": "3", "label": "রিবেট পার্টনার ব্রোকার"}
+  ],
+  "form": {
+   "labels": {
+    "name": "আপনার নাম",
+    "email": "ইমেইল",
+    "phone": "ফোন নম্বর",
+    "telegram": "Telegram (যদি থাকে)",
+    "exchange": "আপনি যে এক্সচেঞ্জ ব্যবহার করেন"
+   },
+   "placeholders": {
+    "name": "Alex Morgan",
+    "email": "you@email.com",
+    "phone": "+1 555 123 4567",
+    "telegram": "@username",
+    "exchange": "এক্সচেঞ্জ বেছে নিন"
+   },
+   "exchangeGroups": [
+    {
+     "label": "Forex ব্রোকার",
+     "options": ["Exness","XM","Vantage","HFM","IC Markets","EC Markets","VT Markets","Ultima Markets","Tickmill","TMGM"]
+    },
+    {
+     "label": "ক্রিপ্টো এক্সচেঞ্জ",
+     "options": ["Binance","Bybit","OKX","BingX","Bitget","MEXC","Gate.io","KuCoin","Bitunix"]
+    }
+   ],
+   "otherExchange": "অন্য এক্সচেঞ্জ",
+   "submit": "আমার রিবেট চালু করুন",
+   "sending": "পাঠানো হচ্ছে…",
+   "errors": {
+    "required": "অনুগ্রহ করে এই ঘরটি পূরণ করুন।",
+    "name": "1–80 অক্ষর ব্যবহার করুন, কোনো লিংক ছাড়া।",
+    "email": "অনুগ্রহ করে একটি সঠিক ইমেইল ঠিকানা দিন।",
+    "phone": "ফোন নম্বরে 6–15টি অঙ্ক থাকতে হবে।",
+    "telegram": "অনুগ্রহ করে একটি সঠিক Telegram ইউজারনেম দিন (সর্বোচ্চ 64 অক্ষর, কোনো লিংক ছাড়া)।",
+    "exchange": "অনুগ্রহ করে তালিকা থেকে একটি এক্সচেঞ্জ বেছে নিন।",
+    "tooFast": "খুব দ্রুত হয়ে গেছে। অনুগ্রহ করে আবার বাটনটি চাপুন।",
+    "tooMany": "অনেকবার চেষ্টা করা হয়েছে। কয়েক মিনিট পরে আবার চেষ্টা করুন, অথবা সরাসরি আমাদের মেসেজ করুন।",
+    "failed": "আপনার তথ্য পাঠানো যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন, অথবা সরাসরি আমাদের মেসেজ করুন।"
+   },
+   "note": {
+    "text": "এই তথ্য শুধু রিবেট সংক্রান্ত সহায়তার জন্য ব্যবহার করা হয়।",
+    "link": "গোপনীয়তা নীতি",
+    "href": "/bn/privacy-policy"
+   }
+  }
+ },
+ "source": "page"
+}

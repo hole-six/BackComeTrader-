@@ -2,8 +2,8 @@
  * OWNER: app builder 2. Ports of pages_dashboard_settings_* (ledger APP-117…APP-122; vectors APP-V200…V210).
  * Demo only until the backend exists: writes go through api.js and land in demoDb in demo mode.
  */
-import { api, auth, t, lang, appHref, registerMock, loadMock, demoDb, fmt, ls } from './api.js';
-import { ready } from './shell.js';
+import { api, auth, t, lang, uiLang, appHref, registerMock, loadMock, demoDb, fmt, ls } from './api.js';
+import { ready, switchLanguage } from './shell.js';
 import { $, $$, h, ok, err, copy, modal, ICON } from './tools.js';
 
 // ============================================================================ pure logic (exact source ports)
@@ -160,6 +160,8 @@ let USER = null;
 // ============================================================================ Profile
 const LIB = ['bc-ic-trophy', 'bc-ic-crypto', 'bc-ic-forex', 'bc-ic-vip', 'bc-ic-rebate', 'bc-ic-coins', 'bc-ic-candlestick', 'bc-ic-ea-bot', 'bc-ic-community', 'bc-ic-lucky-draw'].map((n) => `/assets/img/icons3d/${n}-256.webp`);
 async function initProfile(root) {
+  const langSel = $('[data-st-lang]', root);
+  if (langSel) langSel.addEventListener('change', () => switchLanguage(langSel.value));
   const form = $('[data-st-profile]', root);
   const u = USER || {};
   form.first_name.value = u.first_name || ''; form.last_name.value = u.last_name || ''; form.email.value = u.email || '';
@@ -168,7 +170,7 @@ async function initProfile(root) {
   const sel = form.country;
   const list = (cs.ok && Array.isArray(cs.data) ? cs.data : []).slice().sort((a, b) => a.name.localeCompare(b.name));
   let def = u.country || (geo && geo.ok && geo.data && geo.data.country) || 'US';
-  if (lang === 'vi') { try { const dn = new Intl.DisplayNames(['vi'], { type: 'region' }); list.forEach((c) => { c.label = dn.of(c.code) || c.name; }); list.sort((a, b) => a.label.localeCompare(b.label, 'vi')); } catch (e) {} }
+  if (uiLang !== 'en') { try { const dn = new Intl.DisplayNames([uiLang], { type: 'region' }); list.forEach((c) => { c.label = dn.of(c.code) || c.name; }); list.sort((a, b) => a.label.localeCompare(b.label, 'vi')); } catch (e) {} }
   sel.innerHTML = list.map((c) => `<option value="${h(c.code)}"${c.code === def ? ' selected' : ''}>${h(c.label || c.name)}</option>`).join('');
   // avatar
   const av = $('[data-st-avatar]', root), rm = $('[data-st-avatar-remove]', root);

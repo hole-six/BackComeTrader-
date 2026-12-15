@@ -6,6 +6,9 @@ import { consultConfig, consultChannels } from '../../layout/chrome.mjs';
 import { howTo, itemList, financialService } from '../../lib/seo.mjs';
 import { PARTNER_CODES, PARTNER_GO } from '../../config/brand.mjs';
 import { exnessVideos, brokerVideos, ibBlock } from '../../lib/broker-videos.mjs';
+import { staticLangs, guardLang } from '../../lib/lang-pages.mjs';
+import { hrefFor } from '../../lib/i18n.mjs';
+import { homeT } from './_i18n.mjs';
 
 const KEYS = ['about', 'brand', 'contact', 'partner', 'community', 'signup', 'signupOk', 'referral', 'vip', 'copy', 'mediakit', 'cryptocodes'];
 
@@ -16,6 +19,8 @@ const GO = {
   '/vi/go/facebook': SOCIAL.facebook, '/en/go/facebook': SOCIAL.facebook,
   '/vi/contact': '/vi/contact-us', '/en/contact': '/en/contact-us',
 };
+// the same two redirects in every other language (/ko/go/facebook, /ko/contact)
+const goFor = (p) => GO[p] || (/\/go\/facebook$/.test(p) ? SOCIAL.facebook : /\/contact$/.test(p) ? `${p}-us` : p);
 // (?<![\w.-]): only a URL that starts here, never the tail of an already local /assets/img/home/brand/... path (the media kit
 // download was rewritten twice to /assets/img/home/assets/img/home/brand/kit/... and 404ed)
 const ASSET = /(?<![\w.-])(https?:\/\/(?:www\.)?backcom\.io)?\/(?:brand|brokers|wp-content\/uploads|media)\/[^\s"'),]+/g;
@@ -25,7 +30,7 @@ export function localize(html) {
     .replace(/(\s(?:src|srcset|poster|href|data-src)=")([^"]*)"/g, (m, a, v) => a + v.replace(ASSET, (u) => img(u)) + '"')
     .replace(/url\(([^)]+)\)/g, (m, v) => 'url(' + v.replace(/&quot;|"|'/g, '').replace(ASSET, (u) => img(u)) + ')')
     .replace(/href="https?:\/\/(?:www\.)?backcom\.io(\/(?:vi|en)(?:\/[^"]*)?)"/g, 'href="$1"')
-    .replace(/href="(\/(?:vi|en)\/(?:go\/[a-z]+|contact))\/?"/g, (m, p) => `href="${GO[p] || p}"`)
+    .replace(/href="(\/[a-z]{2}\/(?:go\/[a-z]+|contact))\/?"/g, (m, p) => `href="${goFor(p)}"`)
     .replace(/href="\/(vi|en)\/"/g, 'href="/$1"');
 }
 
@@ -38,7 +43,7 @@ function wire(key, lang, html, ctx) {
     html = html.replace(/href="\/en\/backcom-([a-z0-9-]+)"/g, 'href="/en/exchange/$1"')
       // referral-code buttons (source CodeCopy component): copy the code, data-state idle -> copied
       .replace(/<button type="button" data-state="idle"([^>]*)><span class="([^"]*)">([^<]+)<\/span>/g,
-        (m, a, c, code) => `<button type="button" data-state="idle" data-cc-copy="${code}" aria-label="Copy referral code ${code}"${a}><span class="${c}">${code}</span>`);
+        (m, a, c, code) => `<button type="button" data-state="idle" data-cc-copy="${code}" aria-label="${esc(homeT(lang)('static.crypto.copyAria', { code }))}"${a}><span class="${c}">${code}</span>`);
   }
   if (key === 'signup') {
     const c = data(ctx, lang, 'consult');
@@ -77,20 +82,15 @@ function communitySupported(html) {
 // CSS: assets/css/pages/static-upgrade.css (.su-ic, .su-hero, .su-empty).
 const museImg = (name, size, alt = '', eager = false) => `<img src="/assets/img/icons3d/${name}.webp" alt="${esc(alt)}" width="${size}" height="${size}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
 const VIP_ICONS = ['bc-ic-rebate-256', 'bc-ic-coins-256', 'bc-ic-support-256', 'bc-ic-promo-256']; // max rebate, volume bonus, 1:1 support, VIP gifts
-const VIP_HERO_ALT = {
-  vi: 'Cá voi vàng 3D bên những đồng xu, biểu tượng chương trình ưu đãi Whale/VIP của BackComTrader',
-  en: 'Gold 3D whale over a spill of coins, the symbol of the BackComTrader Whale/VIP programme',
-};
-const COMING_SOON = { vi: 'Sắp ra mắt', en: 'Coming soon' }; // the source shows its unrendered [bc_coming_soon] shortcode here
 function upgrade(key, lang, html) {
   if (key === 'vip') {
     let i = 0;
     html = html.replace(/<span class="st-txt-84"><svg[\s\S]*?<\/svg><\/span>/g, (m) => (i < VIP_ICONS.length ? `<span class="st-txt-84 su-ic">${museImg(VIP_ICONS[i++], 56)}</span>` : m))
-      .replace(/<img src="\/assets\/img\/home\/wp\/2025\/12\/bitcoin-king\.png" alt="[^"]*"([^>]*?)class="st-img-37"/, `<img src="/assets/img/icons3d/bc-hero-vip.webp" alt="${esc(VIP_HERO_ALT[lang])}"$1class="st-img-37 su-hero"`);
+      .replace(/<img src="\/assets\/img\/home\/wp\/2025\/12\/bitcoin-king\.png" alt="[^"]*"([^>]*?)class="st-img-37"/, `<img src="/assets/img/icons3d/bc-hero-vip.webp" alt="${esc(homeT(lang)('static.vip.heroAlt'))}"$1class="st-img-37 su-hero"`);
   }
   if (key === 'copy') {
     html = html.replace(/<span aria-hidden="true" class="st-txt-86"><svg[\s\S]*?<\/svg><\/span><p class="st-text-45">\[bc_coming_soon[^\]]*\]<\/p>/,
-      `<span aria-hidden="true" class="st-txt-86 su-ic">${museImg('bc-ic-copy-trade-256', 96)}</span><p class="st-text-45 su-empty">${esc(COMING_SOON[lang])}</p>`);
+      `<span aria-hidden="true" class="st-txt-86 su-ic">${museImg('bc-ic-copy-trade-256', 96)}</span><p class="st-text-45 su-empty">${esc(homeT(lang)('static.copy.comingSoon'))}</p>`);
   }
   return html;
 }
@@ -114,10 +114,11 @@ function schemaFor(ctx, key, lang, url, html) {
 export default async function (ctx) {
   const out = [];
   for (const key of KEYS) {
-    for (const lang of ['vi', 'en']) {
+    for (const lang of staticLangs(key)) {
       const d = data(ctx, lang, key); if (!d) continue;
+      await guardLang(lang, `static/${key}`, async () => {
       const url = PAGES[key][lang]; const m = meta(ctx, lang, key);
-      if (isHiddenPath(url)) continue; // crypto referral codes: not built while no exchange is supported (src/config/brokers.mjs)
+      if (isHiddenPath(url)) return; // crypto referral codes: not built while no exchange is supported (src/config/brokers.mjs)
       let html = wire(key, lang, localize(d.html), ctx);
       if (key === 'partner') {
         const c = data(ctx, lang, 'partnerform');
@@ -132,6 +133,7 @@ export default async function (ctx) {
       });
       const schema = schemaFor(ctx, key, lang, url, html);
       out.push({ url, html: await seoPage(ctx, page, { key, lang, url, m, alternates: PAGES[key], schema }) });
+      });
     }
   }
   return out;
@@ -222,15 +224,8 @@ function stepIcons(listOuter, icons) {
   let i = 0;
   return listOuter.replace(/(<li\b[^>]*>)/g, (m) => (i < icons.length ? `${m}${mus(icons[i++], 72, '', 'sv3-tl__ic')}` : m));
 }
-const L = {
-  about: { story: ['Câu chuyện', 'Our story'], eco: ['Hệ sinh thái', 'Ecosystem'], how: ['Cách hoạt động', 'How it works'], journey: ['Hành trình', 'Journey'], mission: ['Sứ mệnh', 'Mission'], team: ['Đội ngũ', 'Team'] },
-  contact: { topics: ['Hỗ trợ', 'Support'], faq: ['Hỏi đáp', 'FAQ'] },
-  partner: { who: ['Dành cho ai', 'Who it is for'], get: ['Quyền lợi', 'What you get'], how: ['Quy trình', 'Process'], vs: ['So sánh', 'Compare'], form: ['Đăng ký', 'Apply'], faq: ['Hỏi đáp', 'FAQ'], signUp: ['Đăng ký đối tác IB', 'IB partner signup'] },
-  community: { tg: ['Kênh chính thức', 'Official channels'], all: ['Video', 'Videos'] },
-  referral: { how: ['Cách hoạt động', 'How it works'] },
-  vip: { benefits: ['Đặc quyền', 'Privileges'], volume: ['Thưởng volume', 'Volume bonus'] },
-};
-const lab = (lang, page, k) => L[page][k][lang === 'en' ? 1 : 0];
+// section labels of the static pages: ui-home.json "static.label.<page>.<name>"
+const lab = (lang, page, k) => homeT(lang)(`static.label.${page}.${k}`);
 
 // ---------------------------------------------------------------- about
 function v3About(html, lang) {
@@ -280,18 +275,20 @@ function v3Contact(html, lang) {
   const fHead = kids(inner(faq))[0].outer;
   const help = `<div class="v3-panel sv3-help sv3-sticky">${mus('bc-ic-faq-256', 88, '', 'sv3-help__ic')}${addCls(follow, 'sv3-help__follow')}</div>`;
   const s2 = sec(head(2, lab(lang, 'contact', 'faq'), take(fHead, 'h2'), leadv(opt(fHead, 'p'))) + `<div class="sv3-pane"><div class="sv3-pane__main sv3-faq">${take(faq, '.st-row-21')}</div><div class="sv3-pane__rail">${help}</div></div>`, { attrs: attrsOf(faq), cls: 'sv3-faqsec' });
-  const t = (vi, en) => lang === 'vi' ? vi : en;
+  const tx = homeT(lang); const t = (k) => esc(tx(`static.feedback.${k}`));
+  // the browser script keeps vi / en text inline; any other language gets its messages from the page (src/data/<code>/ui-home.json)
+  const msgs = lang === 'vi' || lang === 'en' ? '' : ` data-msgs='${esc(JSON.stringify(Object.fromEntries(['short', 'sending', 'many', 'fail', 'ok', 'offline'].map((k) => [k, tx(`static.feedback.js.${k}`)]))))}'`;
   const feedback = `<section id="gop-y" class="v3-sec bc-feedback" aria-labelledby="bc-feedback-t">
   <div class="v3-wrap"><div class="v3-panel bc-feedback__panel">
-    <h2 id="bc-feedback-t" class="v3-h2">${t('Góp ý cho BackComTrader', 'Share feedback with BackComTrader')}</h2>
-    <form data-site-feedback action="/api/hub/report" method="post">
-      <label>${t('Loại phản hồi', 'Feedback type')}<select name="kind">
-        <option value="idea">${t('Đề xuất cải thiện', 'Suggestion')}</option>
-        <option value="bug">${t('Báo lỗi', 'Report a problem')}</option>
+    <h2 id="bc-feedback-t" class="v3-h2">${t('title')}</h2>
+    <form data-site-feedback${msgs} action="/api/hub/report" method="post">
+      <label>${t('kind')}<select name="kind">
+        <option value="idea">${t('idea')}</option>
+        <option value="bug">${t('bug')}</option>
       </select></label>
-      <label>${t('Nội dung', 'Message')}<textarea name="message" required minlength="10" maxlength="4000" rows="5"></textarea></label>
-      <label>${t('Email để đội ngũ phản hồi (không bắt buộc)', 'Reply email (optional)')}<input type="email" name="contact" autocomplete="email" maxlength="120"></label>
-      <div class="bc-feedback__actions"><button class="v3-btn v3-btn--gold" type="submit">${t('Gửi góp ý', 'Send feedback')}</button><p role="status"></p></div>
+      <label>${t('message')}<textarea name="message" required minlength="10" maxlength="4000" rows="5"></textarea></label>
+      <label>${t('email')}<input type="email" name="contact" autocomplete="email" maxlength="120"></label>
+      <div class="bc-feedback__actions"><button class="v3-btn v3-btn--gold" type="submit">${t('send')}</button><p role="status"></p></div>
     </form>
   </div></div></section>`;
   return `<div class="sv3-page bc-contact">${top}${s1}${feedback}${s2}</div>`;
@@ -300,12 +297,12 @@ function v3Contact(html, lang) {
 // ---------------------------------------------------------------- partner
 // An IB signup link can be used without a code, as with XM.
 function ibRows(lang) {
-  const vi = lang === 'vi';
+  const vi = lang === 'vi'; const tx = homeT(lang); const app = vi ? '/vi/app' : hrefFor(lang, '/app');
   return Object.entries(PARTNER_CODES).filter(([, c]) => c.ibUrl).map(([slug, c]) => {
     const n = PARTNER_GO[slug]?.name || slug;
-    const copy = c.ib ? `<button type="button" data-copy="${esc(c.ib)}" aria-label="${vi ? `Sao chép mã đối tác IB ${esc(n)} ${esc(c.ib)}` : `Copy ${esc(n)} IB code ${esc(c.ib)}`}" class="st-btn-1 bc-press">${vi ? 'Mã IB' : 'IB code'}: <strong>${esc(c.ib)}</strong></button>` : '';
-    const verify = ['exness', 'xm', 'vantage'].includes(slug) ? `<a class="st-btn-1 bc-press" href="${vi ? '/vi' : ''}/app/bot-ea?broker=${esc(slug)}#check-ib">${vi ? `Xác minh IB ${esc(n)}` : `Verify ${esc(n)} IB`}</a>` : '';
-    return `<div id="ib-signup-${esc(slug)}" class="sv3-ibrow" data-ib-broker="${esc(slug)}"><a href="${esc(c.ibUrl)}" target="_blank" rel="noopener sponsored" data-track="cta_click" data-track-id="partner_hero_${esc(slug)}_ib" class="st-btn-1 bc-press">${vi ? `Đăng Ký Đối Tác IB ${esc(n)}` : `Join As ${slug === 'vantage' ? 'A' : 'An'} ${esc(n)} IB`}</a>${copy}${verify}</div>`;
+    const copy = c.ib ? `<button type="button" data-copy="${esc(c.ib)}" aria-label="${esc(tx('static.ib.copyAria', { n, code: c.ib }))}" class="st-btn-1 bc-press">${esc(tx('static.ib.code'))}: <strong>${esc(c.ib)}</strong></button>` : '';
+    const verify = ['exness', 'xm', 'vantage'].includes(slug) ? `<a class="st-btn-1 bc-press" href="${app}/bot-ea?broker=${esc(slug)}#check-ib">${esc(tx('static.ib.verify', { n }))}</a>` : '';
+    return `<div id="ib-signup-${esc(slug)}" class="sv3-ibrow" data-ib-broker="${esc(slug)}"><a href="${esc(c.ibUrl)}" target="_blank" rel="noopener sponsored" data-track="cta_click" data-track-id="partner_hero_${esc(slug)}_ib" class="st-btn-1 bc-press">${esc(tx(slug === 'vantage' ? 'static.ib.joinA' : 'static.ib.join', { n }))}</a>${copy}${verify}</div>`;
   }).join('');
 }
 function v3Partner(html, lang) {
@@ -316,9 +313,9 @@ function v3Partner(html, lang) {
   const who = by('pt-who'); const get = by('pt-get'); const how = by('pt-how'); const vs = by('pt-vs'); const form = by('pt-form');
   const faq = take(html, 'section.st-sec-11'); const exch = take(html, 'section.st-sec-7');
   const ctas = kids(inner(take(h, '.bc-pt-cta'))).map((n) => n.outer);
-  const ibGuides = `<a class="v3-link" href="#exness-ib-videos">${lang === 'vi' ? 'Video hướng dẫn đối tác IB Exness' : 'Exness IB partner video guides'}</a>`;
+  const ibGuides = `<a class="v3-link" href="#exness-ib-videos">${esc(homeT(lang)('static.ib.videos'))}</a>`;
   const instr = panel(`<div class="sv3-deck"><div class="sv3-deck__art v3-inset">${take(h, '.bc-pt-art')}</div><div class="sv3-deck__side"><div class="sv3-deck__code v3-inset"><p class="v3-kicker">${esc(lab(lang, 'partner', 'signUp'))}</p><div class="sv3-deck__btns sv3-deck__btns--ib">${ibRows(lang)}</div>${ibGuides}</div>${addCls(logos, 'sv3-deck__logos')}</div></div>`, 'sv3-instr__panel');
-  const training = `<a class="v3-btn v3-btn--line" href="${lang === 'vi' ? '/vi/app' : '/app'}/partner-training">${lang === 'vi' ? 'Đào tạo đối tác' : 'Partner training'}</a>`;
+  const training = `<a class="v3-btn v3-btn--line" href="${lang === 'vi' ? '/vi/app' : hrefFor(lang, '/app')}/partner-training">${esc(homeT(lang)('static.ib.training'))}</a>`;
   const top = hero({ key: 'partner', crumb: take(h, 'nav'), chips: chip(take(h, 'p.st-text-1')), h1: take(h, 'h1'), lead: take(h, 'p.bc-pt-lead'), ctas: ctas.slice(0, 2).join('') + training, after: addCls(take(h, 'ul.bc-pt-proof'), 'sv3-proofchips'), instr, scene: 'bc-spot-handshake', attrs: attrsOf(h) });
   const s1 = sec(head(1, lab(lang, 'partner', 'who'), take(who, 'h2'), leadv(opt(who, 'p.st-text-3'))) + addCls(take(who, 'ul'), 'sv3-b4'), { attrs: attrsOf(who), cls: 'sv3-who' });
   // 02 spec sheet: the revenue-share card sticky left, the four perks as index rows right
@@ -373,10 +370,8 @@ function v3Brand(html) {
 // ---------------------------------------------------------------- referral / VIP (WordPress-era pages)
 function v3Referral(html, lang) {
   const h = take(html, 'section.st-box-40'); const g = take(h, '.st-grid-31'); const how = take(html, 'section.st-sec-19');
-  const vi = lang === 'vi';
-  const title = vi ? 'Thưởng Giới Thiệu Khách Hàng' : 'Customer Referral Rewards';
-  const lead = vi ? 'Khách đã liên kết tài khoản sàn và có giao dịch được ghi nhận có thể giới thiệu bạn bè. Thưởng tính theo khối lượng đủ điều kiện của khách được giới thiệu.'
-    : 'Customers with a linked broker account and recorded trading activity can invite friends. Rewards follow the eligible volume traded by those friends.';
+  const title = homeT(lang)('static.referral.title');
+  const lead = homeT(lang)('static.referral.lead');
   const top = hero({ key: 'referral', h1: `<h1>${esc(title)}</h1>`, lead: `<p>${esc(lead)}</p>`, ctas: inner(take(g, '.st-row-61')), scene: 'bc-ic-referral' });
   const hd = take(how, '.st-box-48');
   // the source's lime number artwork gives way to the timeline's outlined numerals + Muse step icons

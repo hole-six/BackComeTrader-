@@ -4,6 +4,7 @@
 // LEDGER KHC-1/KHC-2) in BackComTrader's own words, icons and gold tokens.
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { uiTree } from '../../lib/ui-tree.mjs';
 
 export default async () => [];
 
@@ -47,19 +48,15 @@ const sprite = `<svg class="hub-sprite" xmlns="http://www.w3.org/2000/svg" aria-
 const ic = (k) => `<svg class="hub-ic" aria-hidden="true"><use href="#hubi-${k}"/></svg>`;
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-const L = {
-  vi: { bar: 'Công cụ', tabs: 'Chọn công cụ', back: 'Quay lại', more: 'Khác', moreTitle: 'Công cụ khác', analysis: 'Phân tích', bds: 'BĐS',
-    install: 'Cài đặt app', notify: 'Bật thông báo', settings: 'Cài đặt', blogTip: 'Mở thư viện bài viết' },
-  en: { bar: 'Tools', tabs: 'Choose a tool', back: 'Back', more: 'More', moreTitle: 'More tools', analysis: 'Analysis', bds: 'Real estate',
-    install: 'Install app', notify: 'Turn on alerts', settings: 'Settings', blogTip: 'Open the article library' },
-};
+// Texts: src/data/<code>/ui-misc-chart.json (hub.*, tab names hub.tab.*); any language falls back to English.
+const hubT = (lang) => uiTree(lang, 'hub', 'ui-misc-chart.json');
 
 /** The module host goes next to <main class="ch-app">, inside .hub-shell. */
-export const hubHost = (lang) => `<section class="hub-host" id="hub-host" role="tabpanel" tabindex="-1" hidden aria-label="${esc(L[lang].bar)}"></section>`;
+export const hubHost = (lang) => `<section class="hub-host" id="hub-host" role="tabpanel" tabindex="-1" hidden aria-label="${esc(hubT(lang).bar)}"></section>`;
 
 /** Bottom tab bar + "Khác" popover + scrim. */
 export function hubBar(lang) {
-  const t = L[lang];
+  const t = hubT(lang); const tb = t.tab;
   const tab = (id, text, extra = '') => `<button type="button" role="tab" class="hub-tab${id === 'chart' ? ' is-on' : ''}" id="hub-tab-${id}" data-tab="${id}" aria-selected="${id === 'chart'}" tabindex="${id === 'chart' ? 0 : -1}"${id === 'chart' ? '' : ' aria-controls="hub-host"'}${extra}>${ic(id)}<span class="hub-tl">${text}</span></button>`;
   const item = (go, icon, text, extra = '') => `<button type="button" role="menuitem" class="hub-pop-i" data-go="${go}"${extra}>${ic(icon)}<span class="hub-pop-l">${esc(text)}</span></button>`;
   const mods = builtModules();
@@ -67,23 +64,23 @@ export function hubBar(lang) {
 <nav class="hub-bar" id="hub-bar" aria-label="${esc(t.bar)}" data-md-skip data-mods="${mods.join(',')}" data-css="${builtCss().join(',')}" data-hubdata="${hasHubData() ? 1 : 0}" data-v="${Date.now().toString(36)}">
   <button type="button" class="hub-back" id="hub-back" aria-label="${esc(t.back)}" title="${esc(t.back)}" hidden>${ic('back')}</button>
   <div class="hub-tabs" role="tablist" aria-label="${esc(t.tabs)}">
-    ${tab('chart', 'Chart')}
-    ${tab('signal', 'Signal')}
-    ${tab('structure', '<span class="hub-lw">Market Structure</span><span class="hub-ln">Structure</span>', ' aria-label="Market Structure"')}
+    ${tab('chart', esc(tb.chart))}
+    ${tab('signal', esc(tb.signal))}
+    ${tab('structure', `<span class="hub-lw">${esc(tb.structure)}</span><span class="hub-ln">${esc(tb.structureShort)}</span>`, ` aria-label="${esc(tb.structure)}"`)}
     ${tab('analysis', esc(t.analysis))}
-    ${tab('news', 'News')}
-    ${tab('training', 'Training')}
-    ${tab('quant', 'Quant')}
+    ${tab('news', esc(tb.news))}
+    ${tab('training', esc(tb.training))}
+    ${tab('quant', esc(tb.quant))}
   </div>
   <button type="button" class="hub-more" id="hub-tab-more" aria-haspopup="menu" aria-expanded="false" aria-controls="hub-pop" title="${esc(t.moreTitle)}">${ic('more')}<span class="hub-tl">${esc(t.more)}</span></button>
   <div class="hub-pop" id="hub-pop" role="menu" aria-label="${esc(t.moreTitle)}" hidden>
     <div class="hub-pop-h" role="presentation">${esc(t.moreTitle)}</div>
     ${item('install', 'install', t.install, ' hidden')}
-    ${item('quant', 'quant', 'Quant', ' data-mobile-only')}
+    ${item('quant', 'quant', tb.quant, ' data-mobile-only')}
     ${item('bds', 'bds', t.bds)}
-    ${item('wiki', 'wiki', 'Wiki')}
-    <a role="menuitem" class="hub-pop-i" data-go="blog" href="/${lang}/library" title="${esc(t.blogTip)}">${ic('blog')}<span class="hub-pop-l">Blog</span><span class="hub-pop-ext">${ic('ext')}</span></a>
-    ${lang === 'vi' ? `<a role="menuitem" class="hub-pop-i" href="/vi/blog/kien-thuc/bieu-do-mien-phi">${ic('chart')}<span class="hub-pop-l">Hướng dẫn Chart miễn phí</span><span class="hub-pop-ext">${ic('ext')}</span></a>` : ''}
+    ${item('wiki', 'wiki', tb.wiki)}
+    <a role="menuitem" class="hub-pop-i" data-go="blog" href="/${lang}/library" title="${esc(t.blogTip)}">${ic('blog')}<span class="hub-pop-l">${esc(tb.blog)}</span><span class="hub-pop-ext">${ic('ext')}</span></a>
+    ${lang === 'vi' ? `<a role="menuitem" class="hub-pop-i" href="/vi/blog/kien-thuc/bieu-do-mien-phi">${ic('chart')}<span class="hub-pop-l">${esc(t.freeGuide)}</span><span class="hub-pop-ext">${ic('ext')}</span></a>` : ''}
     ${item('notify', 'bell', t.notify, ' data-state="off"')}
     ${item('settings', 'gear', t.settings)}
   </div>

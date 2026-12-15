@@ -25,17 +25,20 @@ const D = document;
 // ------------------------------------------------------------------------------------------------ boot / i18n
 const readJson = (id) => { try { return JSON.parse(D.getElementById(id).textContent); } catch (e) { return null; } };
 export const boot = readJson('ap-boot') || { lang: (D.documentElement.lang || 'en').slice(0, 2), path: location.pathname, prefix: '/app', alt: {} };
+// `lang` is the language of the inline vi/en strings in the page scripts: 'vi' or 'en' (every other language reads English there).
+// `uiLang` is the real language code of the page (any language of src/config/langs.mjs, e.g. 'ko'); its dictionary is in #ap-i18n.
 export const lang = boot.lang === 'vi' ? 'vi' : 'en';
+export const uiLang = typeof boot.lang === 'string' && /^[a-z]{2}$/.test(boot.lang) ? boot.lang : lang;
 const I18N = readJson('ap-i18n') || {};
 const interp = (s, v) => (v ? String(s).replace(/\{\{\s*(\w+)\s*\}\}/g, (m, k) => (k in v ? v[k] : m)) : s);
 /** t('dashboard:home.kpi.earned', {vars}) — client dictionary embedded by the shell (src/pages/app/_shell.mjs). */
 export function t(key, vars) { const s = I18N[key]; return s === undefined ? key : interp(s, vars); }
 export function addStrings(obj) { Object.assign(I18N, obj || {}); }
 /** App URL for the current language: appHref('/rebates/crypto') -> /app/rebates/crypto | /vi/app/rebates/crypto */
-export const appHref = (p = '') => (lang === 'vi' ? '/vi/app' : '/app') + (p === '/' ? '' : p);
+export const appHref = (p = '') => (boot.prefix || (lang === 'vi' ? '/vi/app' : '/app')) + (p === '/' ? '' : p);
 export const appPath = () => {
   const p = location.pathname.replace(/\/+$/, '');
-  const m = p.match(/^(?:\/vi)?\/app(\/.*)?$/);
+  const m = p.match(/^(?:\/[a-z]{2})?\/app(\/.*)?$/);
   return (m && m[1]) || '/';
 };
 
@@ -295,7 +298,7 @@ async function request0(method, path, opts = {}) {
       const send = () => fetch(full, {
         method,
         credentials: API_BASE ? 'include' : 'same-origin',
-        headers: Object.assign({ Accept: 'application/json', 'X-Locale': lang }, opts.body !== undefined ? { 'Content-Type': 'application/json' } : {}),
+        headers: Object.assign({ Accept: 'application/json', 'X-Locale': uiLang }, opts.body !== undefined ? { 'Content-Type': 'application/json' } : {}),
         body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined,
       });
       try {
@@ -346,7 +349,7 @@ export function me(force) {
   return meCache;
 }
 export function googleStartUrl({ remember = true, ref = '', next = '' } = {}) {
-  const q = new URLSearchParams({ locale: lang, remember: remember ? '1' : '0' });
+  const q = new URLSearchParams({ locale: uiLang, remember: remember ? '1' : '0' });
   if (ref) q.set('ref', ref);
   if (next) q.set('next', next);
   const path = API_BASE ? API_BASE + '/api/auth/google/start' : appHref('/auth/google/start');

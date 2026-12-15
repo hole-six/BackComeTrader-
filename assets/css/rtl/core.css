@@ -1,0 +1,92 @@
+:where(html[dir=rtl]) .bc-prose ul{padding-left:0;padding-right:1.4em}
+:where(html[dir=rtl]) .bc-prose ol{padding-left:0;padding-right:1.4em}
+:where(html[dir=rtl]) .bc-prose blockquote{border-left:0;border-right:3px solid var(--color-accent-edge);padding:.25em 1em .25em 0}
+:where(html[dir=rtl]) .bc-prose th,:where(html[dir=rtl]) .bc-prose td{text-align:right}
+:where(html[dir=rtl]) .bc-skip:focus{left:auto;right:.5rem}
+@media (prefers-reduced-motion: no-preference){html:where([dir=rtl]).bc-rv [data-rv=left]:not(.rv-in){translate:32px}
+html:where([dir=rtl]).bc-rv [data-rv=right]:not(.rv-in){translate:-32px}}
+:where(html[dir=rtl]) .bc-fx-aurora::before{transform:translate(14%, -18%)}
+:where(html[dir=rtl]) .bc-fx-aurora::after{transform:translate(-16%, 10%) scale(.82)}
+:where(html[dir=rtl]) .bc-fx-beam::after{left:auto;right:0;transform:translate(100%)}
+@media (prefers-reduced-motion: no-preference){:where(html[dir=rtl]) .bc-fx-beam:focus-within::after{transform:translate(-222%)}}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine){:where(html[dir=rtl]) .bc-fx-beam:hover::after{transform:translate(-222%)}}
+:where(html[dir=rtl]) .bc-grad-text{background-position:100%}
+:where(html[dir=rtl]) .bc-select{padding-right:0;padding-left:2.25rem;background-position:left .75rem center}
+:where(html[dir=rtl]) .bc-input-group{padding:.375rem 1rem .375rem .375rem}
+:where(html[dir=rtl]) .bc-switch-track::after,:where(html[dir=rtl]) .bc-ck-track::after{left:auto;right:3px}
+:where(html[dir=rtl]) .bc-switch input:checked + .bc-switch-track::after,:where(html[dir=rtl]) .bc-ck-switch input:checked + .bc-ck-track::after{translate:-18px}
+:where(html[dir=rtl]) .bc-faq-a{padding:0 3.5rem 1.75rem 0}
+@media (min-width: 40rem){:where(html[dir=rtl]) .bc-faq-a{padding-right:0;padding-left:3rem}}
+:where(html[dir=rtl]) .bc-table th{text-align:right}
+:where(html[dir=rtl]) .bc-table .is-num{text-align:left}
+:where(html[dir=rtl]) .bc-broker-chip{padding:0 .375rem 0 1rem}
+:where(html[dir=rtl]) .bc-cf-row{padding:7px 12px 7px 7px}
+:where(html[dir=rtl]) .bc-toasts{left:auto;right:50%;transform:translateX(50%)}
+:where(html[dir=rtl]) .bc-logo-link .bc-logo{object-position:right}
+:where(html[dir=rtl]) .bc-hd-actions{margin-left:0;margin-right:auto}
+:where(html[dir=rtl]) .bc-mega{left:auto;right:50%;transform:translateX(50%)}
+:where(html[dir=rtl]) .bc-mi-arrow{translate:6px}
+@keyframes bc-sub-in{0%{opacity:0;translate:-4px}}
+:where(html[dir=rtl]) .bc-lang-menu{right:auto;left:0}
+:where(html[dir=rtl]) .bc-dr-sub{padding-left:0;border-left:0;border-right:1px solid var(--color-hairline);padding-right:.75rem}
+:where(html[dir=rtl]) .bc-drawer-theme{right:auto;left:.75rem}
+:where(html[dir=rtl]) #ldtb{padding:9px 16px 9px 46px}
+:where(html[dir=rtl]) #ldtb.ldtb--turbo::before{left:auto;right:-30%;transform:skew(20deg)}
+@keyframes ldtb-sweep{0%{transform:translate(0) skew(20deg)}to{transform:translate(-560%) skew(20deg)}}
+:where(html[dir=rtl]) .ldtb--turbo .ldtb-go{margin-left:0;margin-right:4px;padding:3px 14px 3px 11px}
+:where(html[dir=rtl]) .ldtb--turbo .ldtb-link:hover .ldtb-go svg{transform:translate(-3px)}
+:where(html[dir=rtl]) .ldtb-x{right:auto;left:10px}
+@media (max-width: 860px){:where(html[dir=rtl]) #ldtb{padding:8px 12px 8px 40px}}
+:where(html[dir=rtl]) .bc-modal-x{right:auto;left:.75rem}
+:where(html[dir=rtl]) .bc-ft-link{text-align:right}
+:where(html[dir=rtl]) .bc-support{right:auto;left:1rem}
+@media (min-width: 40rem){:where(html[dir=rtl]) .bc-support{right:auto;left:1.75rem}}
+:where(html[dir=rtl]) .bc-sup-dot{right:auto;left:.375rem}
+@media (min-width: 40rem){:where(html[dir=rtl]) .bc-ck-bar{padding:14px 16px 14px 14px}}
+:where(html[dir=rtl]) .bc-header--app .bc-nav{margin-left:0;margin-right:1rem}
+:where(html[dir=rtl]) .bc-header--app .bc-mega{left:auto;right:0}
+@media (min-width: 40rem){:where(html[dir=rtl]) .bc-nf-help .bc-btn--cta{margin-left:0;margin-right:auto}}
+:where(html[dir=rtl]) .bc-dr-sub{border-right-color:var(--color-accent-edge)}
+:where(html[dir=rtl]) .v3-new{margin-left:0;margin-right:8px}
+:where(html[dir=rtl]) .exness-videos__play::after{border-width:5px 8px 5px 0}
+:where(html[dir=rtl]) .bc-hd3-util #ldtb{margin-left:0;margin-right:auto;padding:0 4px 0 30px}
+:where(html[dir=rtl]) .bc-hd3-util .ldtb-go{padding:1px 11px 1px 9px}
+:where(html[dir=rtl]) .bc-hd3-util .ldtb-x{right:auto;left:4px}
+:where(html[dir=rtl]) .bc-hd3 .bc-logo-link{padding:0 14px 0 18px}
+:where(html[dir=rtl]) .bc-hd3-actions{padding:0 8px 0 6px}
+@media (min-width: 1024px) and (max-width: 1279.98px){:where(html[dir=rtl]) .bc-hd3 .bc-logo-link{padding:0 10px 0 12px}}
+@media (max-width: 1023.98px){:where(html[dir=rtl]) .bc-hd3-actions{margin-left:0;margin-right:auto}}
+:where(html[dir=rtl]) .bc-mega-feat img{right:auto;left:-8%}
+@keyframes bc-mega3-in{0%{opacity:0;transform:translateX(50%) scale(.98)}}
+:where(html[dir=rtl]) .bc-bottom-nav .bc-quick[open] > summary .bc-bn-ic{transform:rotate(8deg) scale(1.06)}
+:where(html[dir=rtl]) .bc-bottom-nav .bc-dr-sub{margin:6px 8px 8px 0}
+:where(html[dir=rtl]) .bc-ft3-arcs{right:auto;left:-80px}
+:where(html[dir=rtl]) .bc-ft3-soc .bc-arrow{margin-left:0;margin-right:auto}
+:where(html[dir=rtl]) .bc-ft3 .bc-ft-link{text-align:right}
+:where(html[dir=rtl]) .bc-ft3-ib a{padding:0 6px 0 12px}
+:where(html[dir=rtl]) .bc-acct-btn{padding:0 .1875rem 0 .625rem}
+:where(html[dir=rtl]) .bc-acct-menu{right:auto;left:0;text-align:right}
+:where(html[dir=rtl]) .bc-acct-item{text-align:right}
+:where(html[dir=rtl]) .bc-hd3 .bc-acct-btn{padding-left:0;padding-right:4px}
+:where(html[dir=rtl]) .bc-feat-subs{margin:4px .75rem 2px 0}
+:where(html[dir=rtl]) .bc-feat-subrow-t{margin-right:0;margin-left:2px}
+:where(html[dir=rtl]) .bc-appback{padding:0 .625rem 0 .875rem}
+:where(html[dir=rtl]) .bc-appback.is-bar{margin-right:0;margin-left:.25rem}
+:where(html[dir=rtl]) .bc-appback.is-float{left:auto;right:max(12px, env(safe-area-inset-right));padding:0 .875rem 0 1.125rem}
+@media (max-width: 39.99rem){:where(html[dir=rtl]) .bc-appback.is-bar{padding:0 .5rem 0 .625rem}}
+:where(html[dir=rtl]) .ib-broker__about{border-left:0;border-right:3px solid var(--color-gold, #f5c542);border-radius:10px 0 0 10px}
+:where(html[dir=rtl]) .bc-lang-menu{right:auto;left:0}
+:where(html[dir=rtl]) .bcm-x{right:auto;left:12px}
+@media (min-width:640px){:where(html[dir=rtl]) .bcm-x{right:auto;left:16px}}
+:where(html[dir=rtl]) .bcm-team{padding-right:0;padding-left:48px}
+:where(html[dir=rtl]) .bcm-av img{left:auto;right:50%;transform:translateX(50%)}
+:where(html[dir=rtl]) .bcf-field{padding:0 46px 0 14px}
+:where(html[dir=rtl]) .bcf-field.bcf-select{padding-right:0;padding-left:40px}
+:where(html[dir=rtl]) .bcf-icon{left:auto;right:15px}
+:where(html[dir=rtl]) .bcf-chevron{right:auto;left:14px}
+:where(html[dir=rtl]) .bcf-hp{left:auto;right:-10000px}
+:where(html[dir=rtl]) .bca-x{right:auto;left:12px}
+:where(html[dir=rtl]) .bca-kicker{margin:0 0 10px 44px}
+:where(html[dir=rtl]) .bca-card.has-media .bca-kicker{margin-right:0;margin-left:0}
+:where(html[dir=rtl]) .bca-cta:hover svg{transform:translateX(-2px)}
+@container bca (max-width: 560px){:where(html[dir=rtl]) .bca-x{right:auto;left:10px}}

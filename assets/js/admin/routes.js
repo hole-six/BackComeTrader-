@@ -245,4 +245,5 @@ export const EN = {
   'Thông Báo Tổng': 'Announcements', 'Thông Báo Mới': 'New Announcement', 'Sửa Thông Báo': 'Edit Announcement',
   'Chiến Dịch Email': 'Email Campaigns', 'Chiến Dịch Mới': 'New Campaign', 'Sửa Chiến Dịch': 'Edit Campaign', 'Email Tự Động': 'Automated Emails',
 };
-export const navLabel = (s, lang) => (lang === 'en' ? EN[s] || s : s);
+// s = the VI label; lang = 'vi' | 'en' | any other language code (then `tr` maps the English text to it, identity when absent)
+export const navLabel = (s, lang, tr) => (lang === 'vi' ? s : lang === 'en' || !tr ? EN[s] || s : tr(EN[s] || s));

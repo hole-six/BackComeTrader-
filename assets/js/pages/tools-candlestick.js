@@ -14,7 +14,7 @@
     'khoang-trong-giam': { vi: ['Gap giảm', 'Cửa sổ giảm giá'], en: ['Gap down'], ko: ['갭 하락'] }, 'hai-day': { vi: ['Đáy đôi', 'Mô hình chữ W', '2 đáy'], en: ['W pattern'], ko: ['쌍바닥', 'W 패턴'] },
     'hai-dinh': { vi: ['Đỉnh đôi', 'Mô hình chữ M', '2 đỉnh'], en: ['M pattern'], ko: ['쌍봉', 'M 패턴'] }, 'vai-dau-vai': { en: ['Head and shoulders top'], ko: ['헤드 앤 숄더 천장'] },
     'vai-dau-vai-nguoc': { en: ['Head and shoulders bottom'], ko: ['헤드 앤 숄더 바닥'] } };
-  var AKA = { vi: 'Tên gọi khác', en: 'Also known as' };
+  var AKA = { vi: 'Tên gọi khác', en: 'Also known as' }, XS = null; // XS: strings of a translated language (page config "x", ui-tools.json js.cs.*)
   function norm(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd'); }
   function hay(p) { return norm(p.name + ' ' + p.en + ' ' + p.slug.replace(/-/g, ' ')); }
   function aliasHay(slug) { var a = ALIAS[slug]; return a ? norm([].concat(a.vi || [], a.en || [], a.ko || []).join(' | ')) : ''; }
@@ -167,7 +167,7 @@
   function detail(p, isEn, lang, M) {
     var aka = (ALIAS[p.slug] && ALIAS[p.slug][lang]) || [];
     var head = '<div class="cs-dh"><b>' + esc(isEn ? p.en : p.name) + '</b>' + (isEn ? '' : '<i>' + esc(p.en) + '</i>') + badge(p, M).replace('cs-badge ', 'cs-badge cs-badge--end ') +
-      (aka.length ? '<span class="cs-aka">' + esc(AKA[lang] || AKA.en) + ': <span>' + esc(aka.join(', ')) + '</span></span>' : '') + '</div>';
+      (aka.length ? '<span class="cs-aka">' + esc((XS && XS.aka) || AKA[lang] || AKA.en) + ': <span>' + esc(aka.join(', ')) + '</span></span>' : '') + '</div>';
     var S = p.group === 'price' ? priceSeries(p) : candleSeries(p);
     var chart = S ? bigChart(S, { neck: escLabel(M.labelNeck), entry: escLabel(M.labelEntry), sl: escLabel(M.labelSl), tp: escLabel(M.labelTp) }) : '';
     var g = guideKeys(p, dirOf(p)), vars = { name: isEn ? p.en : p.name, moc: p.neck ? M.necklineWord : M.flagWord };
@@ -186,7 +186,7 @@
     var el = document.querySelector('[data-cs-root]');
     if (!el) return;
     var cfg = JSON.parse(document.getElementById('cs-config').textContent);
-    var cards = cfg.cards, M = cfg.m, lang = cfg.lang, isEn = lang !== 'vi';
+    var cards = cfg.cards, M = cfg.m, lang = cfg.lang, isEn = lang === 'en'; XS = cfg.x || null;
     var st = { group: 'all', query: '' }, open = null, opener = null, userClosed = false;
     var dlg = el.querySelector('[data-cs=dialog]'), scrim = el.querySelector('[data-cs=scrim]'), body = el.querySelector('[data-cs=body]'), empty = el.querySelector('[data-cs=empty]');
     var prevOverflow = '';

@@ -13,6 +13,7 @@ import { join, dirname, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import * as seo from '../../src/lib/seo.mjs';
 import * as geo from '../../src/lib/geo.mjs';
+import { LANG_CODES, hreflangOf, isStub } from '../../src/lib/lang-pages.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const args = process.argv.slice(2);
@@ -48,7 +49,7 @@ export function checkPage(html, { file = '', dist, pages } = {}) {
   else if (desc && desc.length < 70) add('warn', 'description', `description ${desc.length} chars < 70`);
 
   // lang
-  if (!/^(vi|en)$/.test(lang)) add('error', 'lang', `<html lang="${htmlEl?.attrs.lang || ''}"> is not vi-VN / en`);
+  if (!LANG_CODES.includes(lang)) add('error', 'lang', `<html lang="${htmlEl?.attrs.lang || ''}"> is not a site language (src/config/langs.mjs)`);
 
   // canonical
   const canon = all((n) => n.tag === 'link' && n.attrs.rel === 'canonical', head).map((n) => n.attrs.href);
@@ -78,16 +79,20 @@ export function checkPage(html, { file = '', dist, pages } = {}) {
   if (!noindex) {
     for (const [l, h] of Object.entries(hl)) {
       if (!/^https:\/\//.test(h)) add('error', 'hreflang', `hreflang ${l} not absolute: ${h}`);
-      if (!['vi', 'en', 'x-default'].includes(l)) add('error', 'hreflang', `unexpected hreflang ${l} (rebuild serves vi/en only)`);
+      if (!['x-default', ...LANG_CODES.map(hreflangOf)].includes(l)) add('error', 'hreflang', `unexpected hreflang ${l} (not a site language)`);
     }
-    if (lang && hl[lang] !== canonical) add('error', 'hreflang', `self hreflang ${lang} (${hl[lang] || 'missing'}) != canonical`);
+    const self = hreflangOf(lang);
+    if (lang && hl[self] !== canonical) add('error', 'hreflang', `self hreflang ${self} (${hl[self] || 'missing'}) != canonical`);
     if (Object.keys(hl).length && !hl['x-default']) add('warn', 'hreflang', 'missing x-default');
     const other = lang === 'vi' ? 'en' : 'vi';
-    if (!hl[other]) add('warn', 'hreflang', `no ${other} alternate (fine only if the page has no translation)`);
-    if (pages && hl[other]) {
-      const target = pages.get(hl[other].replace(seo.ORIGIN, ''));
-      if (target && target.hreflang[lang] !== canonical) add('error', 'hreflang', `not reciprocal: ${hl[other]} does not point back with hreflang=${lang}`);
-      if (!target) add('warn', 'hreflang', `alternate ${hl[other]} not found in dist`);
+    if ((lang === 'vi' || lang === 'en') && !hl[other]) add('warn', 'hreflang', `no ${other} alternate (fine only if the page has no translation)`);
+    // every alternate (any language) must exist as a REAL page (never a redirect stub) and point back at this page
+    if (pages) for (const [l, h] of Object.entries(hl)) {
+      if (l === self || l === 'x-default') continue;
+      const target = pages.get(h.replace(seo.ORIGIN, ''));
+      if (!target) add('warn', 'hreflang', `alternate ${h} not found in dist`);
+      else if (target.stub) add('error', 'hreflang', `alternate ${h} is a redirect stub, not a translated page`);
+      else if (target.hreflang[self] !== canonical) add('error', 'hreflang', `not reciprocal: ${h} does not point back with hreflang=${self}`);
     }
   }
 
@@ -148,7 +153,7 @@ export function checkPage(html, { file = '', dist, pages } = {}) {
     const link = all((n) => n.tag === 'link' && n.attrs.rel === 'alternate' && n.attrs.type === 'text/markdown', head)[0];
     if (!link) add('warn', 'twin', 'no <link rel="alternate" type="text/markdown">');
   }
-  return { url, lang, title, noindex, hreflang: hl, issues: out };
+  return { url, lang, title, noindex, hreflang: hl, stub: isStub(html), issues: out };
 }
 
 // ------------------------------------------------------------------ self-test
@@ -166,7 +171,7 @@ function selfTest() {
   t('abs()', () => { eq(seo.abs('/vi/x'), 'https://backcomtrader.vn/vi/x'); eq(seo.abs('https://x.com/a'), 'https://x.com/a'); });
   t('truncate() cuts on a word boundary', () => { const s = seo.truncate('một hai ba bốn năm sáu bảy tám chín mười', 20); ok(s.length <= 20 && s.endsWith('…'), s); });
   t('formatTitle() adds brand only when it fits', () => { eq(seo.formatTitle('Hoàn phí Exness'), 'Hoàn phí Exness | BackComTrader'); eq(seo.formatTitle('x'.repeat(55)), 'x'.repeat(55)); eq(seo.formatTitle('A | BackComTrader'), 'A | BackComTrader'); });
-  t('normalizeAlternates() keeps vi/en and adds x-default=en', () => eq(seo.normalizeAlternates({ vi: '/vi/a', en: '/en/a', ko: '/ko/a' }), { vi: '/vi/a', en: '/en/a', 'x-default': '/en/a' }));
+  t('normalizeAlternates() keeps site languages (pt -> pt-BR), drops unknown ones and adds x-default=en', () => eq(seo.normalizeAlternates({ vi: '/vi/a', en: '/en/a', ko: '/ko/a', pt: '/pt/a', de: '/de/a' }), { vi: '/vi/a', en: '/en/a', ko: '/ko/a', 'pt-BR': '/pt/a', 'x-default': '/en/a' }));
   t('x-default falls back to the only version', () => eq(seo.normalizeAlternates({ vi: '/vi/a' })['x-default'], '/vi/a'));
   // twitter:site is no longer expected: BackComTrader has no X account (docs/DECISIONS.md "Socials", 2026-12-02)
   t('metaTags() default omits LAYOUT_OWNS tags', () => { const h = seo.metaTags({ lang: 'vi', url: '/vi/a', title: 'T', description: 'D', alternates: { vi: '/vi/a', en: '/en/a' } }); ok(!h.includes('<title>') && !h.includes('rel="canonical"') && !h.includes('hreflang=') && !h.includes('og:title') && h.includes('og:type') && h.includes('og:image" content="https://') && h.includes('og:locale:alternate" content="en_US') && h.includes('twitter:site') && h.includes('text/markdown'), h); });
@@ -239,9 +244,9 @@ function selfTest() {
   });
   t('applySeo({replaceJsonLd}) drops ad-hoc JSON-LD from the head', () => { const html = seo.applySeo('<html><head><title>a</title><script type="application/ld+json">{"@type":"BreadcrumbList"}</script></head><body></body></html>', { url: '/vi/a', title: 'A', replaceJsonLd: true }); eq((html.match(/ld\+json/g) || []).length, 1); });
   t('checkPage() flags rating, foreign hreflang, missing alt, 2 canonicals', () => {
-    const bad = `<html lang="vi-VN"><head><title>t</title><meta name="description" content="d"><link rel="canonical" href="https://backcomtrader.vn/vi/a"><link rel="canonical" href="https://backcomtrader.vn/vi/b"><link rel="alternate" hreflang="ko" href="https://backcomtrader.vn/ko/a"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Review","reviewRating":{"@type":"Rating","ratingValue":"4.8"}}</script></head><body><h1>x</h1><img src="/a.png"></body></html>`;
+    const bad = `<html lang="vi-VN"><head><title>t</title><meta name="description" content="d"><link rel="canonical" href="https://backcomtrader.vn/vi/a"><link rel="canonical" href="https://backcomtrader.vn/vi/b"><link rel="alternate" hreflang="de" href="https://backcomtrader.vn/de/a"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Review","reviewRating":{"@type":"Rating","ratingValue":"4.8"}}</script></head><body><h1>x</h1><img src="/a.png"></body></html>`;
     const rules = checkPage(bad).issues.filter((i) => i.level === 'error').map((i) => i.rule + ':' + i.msg).join(' | ');
-    for (const k of ['canonical:2', 'hreflang ko', 'not allowed', 'without alt']) ok(rules.includes(k), `missing ${k} in ${rules}`);
+    for (const k of ['canonical:2', 'hreflang de', 'not allowed', 'without alt']) ok(rules.includes(k), `missing ${k} in ${rules}`);
   });
   t('noindex may omit marketing metadata, and indexable pages require it', () => {
     const shell = '<html lang="vi"><head><title>Vietnamese app shell</title><meta name="robots" content="noindex"></head><body><h1>App</h1></body></html>';
@@ -306,6 +311,7 @@ async function main() {
     pages.set(path, checkPage(html, { file: f, dist }));
   }
   for (const { f, html } of parsed) {
+    if (isStub(html)) continue; // language redirect stubs (src/lib/lang-pages.mjs): only known to `pages`, verified by scripts/check-links.mjs
     const r = checkPage(html, { file: f, dist, pages: distMode ? pages : null });
     if (only && !r.url.includes(only)) continue;
     results.push({ file: relative(process.cwd(), f).replace(/\\/g, '/'), ...r });

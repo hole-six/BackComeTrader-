@@ -1,0 +1,2 @@
+:where(html[dir=rtl]) .st-gen :is(.st-text-11, .st-h2-4)::before{margin:-2px 0 0 10px}
+:where(html[dir=rtl]) .page-vip .st-img-37.su-hero{object-position:0% 50%}

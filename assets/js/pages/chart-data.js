@@ -73,7 +73,7 @@
     en: 'Live price: Swissquote spot (bid/ask mid, refreshed ~1 s by the BackComTrader server), usually within 0.05% of OANDA:XAUUSD. History candles: Hyperliquid xyz (can differ by ±0.1%). Weekend bars are dropped and daily bars roll at 17:00 New York like TradingView.' };
   const OANDA_NOTE = { vi: 'Giá OANDA (giữa bid/ask) qua máy chủ BackComTrader: cùng nguồn với mã OANDA:* trên TradingView, nến ngày chốt 17:00 New York, giá trực tiếp từ luồng giá OANDA.',
     en: 'OANDA prices (bid/ask mid) through the BackComTrader relay: the same source as TradingView\'s OANDA:* symbols, daily bars roll at 17:00 New York, live from the OANDA price stream.' };
-  const PAXG_EN = typeof document !== 'undefined' && /^en/i.test((document.documentElement && document.documentElement.lang) || '');
+  const PAXG_EN = typeof document !== 'undefined' && !/^vi/i.test((document.documentElement && document.documentElement.lang) || 'vi');
   const HLS = { note: HL_NOTE, session: 'fx' }; // HL xyz perps quoted like TradingView CFDs: forex week, 17:00 NY day
   const US_NOTE = { vi: 'Cổ phiếu Mỹ (dữ liệu sàn qua Yahoo, thời gian thực), phiên chính 09:30–16:00 New York như NASDAQ/NYSE trên TradingView.', en: 'US stock (exchange data via Yahoo, real-time), regular session 09:30–16:00 New York like NASDAQ/NYSE on TradingView.' };
   const USS = (t, name) => C('US:' + t, name, 'stock', 'market', 'US:' + t, { dp: 2, note: US_NOTE, session: 'usstock', exch: 'US', disp: t });
@@ -810,7 +810,7 @@
   const feedState = {}; // symId -> 'fallback'
   // Source + delay badge, the way TradingView names the exchange and its delay. delay: 0 real-time, n = minutes late
   // (measured, SYNC-AUDIT.md), -1 near real-time (seconds), null = the source does not say.
-  const EN = typeof document !== 'undefined' && /^en/i.test((document.documentElement && document.documentElement.lang) || '');
+  const EN = typeof document !== 'undefined' && !/^vi/i.test((document.documentElement && document.documentElement.lang) || 'vi');
   const DELAY_TXT = (d) => (d === 0 ? (EN ? 'real-time' : 'trực tiếp') : d === -1 ? (EN ? 'near real-time' : 'gần trực tiếp') : d > 0 ? (EN ? 'delayed ' + d + ' min' : 'trễ ' + d + ' phút') : (EN ? 'may be delayed' : 'có thể trễ'));
   function sourceOf(sym, provider) {
     if (provider === 'binance') return { name: 'Binance', delay: 0 };
@@ -1134,12 +1134,12 @@
     const w = document.createElement('div'); w.className = 'tradingview-widget-container__widget'; w.style.cssText = 'height:calc(100% - 32px);width:100%';
     const cp = document.createElement('div'); cp.className = 'tradingview-widget-copyright';
     const a = document.createElement('a'); a.href = 'https://www.tradingview.com/'; a.rel = 'noopener nofollow'; a.target = '_blank';
-    a.textContent = lang === 'en' ? 'Track all markets on TradingView' : 'Theo dõi mọi thị trường trên TradingView';
+    a.textContent = lang !== 'vi' ? 'Track all markets on TradingView' : 'Theo dõi mọi thị trường trên TradingView';
     cp.appendChild(a);
     const sc = document.createElement('script'); sc.type = 'text/javascript'; sc.async = true;
     sc.src = 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
     sc.textContent = JSON.stringify({ autosize: true, symbol: tv, interval: TV_IV[tf] || (CORE && CORE.tfSecs(tf) >= 86400 ? 'D' : '60'), timezone: 'Etc/UTC',
-      theme: dark ? 'dark' : 'light', style: '1', locale: lang === 'en' ? 'en' : 'vi_VN', allow_symbol_change: true, calendar: false, support_host: 'https://www.tradingview.com' });
+      theme: dark ? 'dark' : 'light', style: '1', locale: lang !== 'vi' ? 'en' : 'vi_VN', allow_symbol_change: true, calendar: false, support_host: 'https://www.tradingview.com' });
     wrap.appendChild(w); wrap.appendChild(cp); wrap.appendChild(sc); box.appendChild(wrap);
     return tv;
   }

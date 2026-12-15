@@ -1,0 +1,60 @@
+{
+ "locale": "ja",
+ "copy": {
+  "team": "BackComTraderチーム",
+  "tag": "無料の個別相談",
+  "title": "無料リベート相談を受ける",
+  "intro": "ご連絡先をお送りください。現在お取引中の口座でリベートを有効にするお手伝いをします。",
+  "close": "閉じる",
+  "chatTitle": "チャットをご希望の方は、直接メッセージをお送りください。",
+  "channels": [
+   {"name": "Telegram", "href": "/ja/go/telegram", "icon": "/brand/support/telegram.svg", "newTab": true},
+   {"name": "WhatsApp", "href": "/ja/go/whatsapp", "icon": "/brand/support/whatsapp.svg", "newTab": true},
+   {"name": "メール", "href": "mailto:backcomtrader.vn@gmail.com", "icon": null, "newTab": false}
+  ],
+  "trust": [
+   {"val": "10K+", "label": "参加トレーダー"},
+   {"val": "3", "label": "リベート提携ブローカー"}
+  ],
+  "form": {
+   "labels": {
+    "name": "お名前",
+    "email": "メールアドレス",
+    "phone": "電話番号",
+    "telegram": "Telegram(お持ちの場合)",
+    "exchange": "ご利用の取引所"
+   },
+   "placeholders": {
+    "name": "山田 太郎",
+    "email": "you@email.com",
+    "phone": "+1 555 123 4567",
+    "telegram": "@username",
+    "exchange": "取引所を選択"
+   },
+   "exchangeGroups": [
+    {"label": "FXブローカー", "options": ["Exness","XM","Vantage","HFM","IC Markets","EC Markets","VT Markets","Ultima Markets","Tickmill","TMGM"]},
+    {"label": "暗号資産取引所", "options": ["Binance","Bybit","OKX","BingX","Bitget","MEXC","Gate.io","KuCoin","Bitunix"]}
+   ],
+   "otherExchange": "その他の取引所",
+   "submit": "リベートを受け取る",
+   "sending": "送信中…",
+   "errors": {
+    "required": "この項目を入力してください。",
+    "name": "リンクを含めず、1〜80文字で入力してください。",
+    "email": "有効なメールアドレスを入力してください。",
+    "phone": "電話番号は6〜15桁で入力してください。",
+    "telegram": "有効なTelegramユーザー名を入力してください(64文字以内、リンク不可)。",
+    "exchange": "一覧から取引所を選択してください。",
+    "tooFast": "操作が早すぎます。もう一度ボタンを押してください。",
+    "tooMany": "試行回数が多すぎます。数分後にもう一度お試しいただくか、直接メッセージをお送りください。",
+    "failed": "情報を送信できませんでした。もう一度お試しいただくか、直接メッセージをお送りください。"
+   },
+   "note": {
+    "text": "ご入力いただいた情報は、リベートのご案内にのみ使用します。",
+    "link": "プライバシーポリシー",
+    "href": "/ja/privacy-policy"
+   }
+  }
+ },
+ "source": "page"
+}

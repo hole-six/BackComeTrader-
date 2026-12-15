@@ -1,0 +1,66 @@
+{
+ "locale": "ar",
+ "copy": {
+  "team": "فريق BackComTrader",
+  "tag": "استشارة فردية مجانية",
+  "title": "احصل على استشارة ريبيت مجانية",
+  "intro": "اترك بياناتك وسنساعدك على تفعيل الريبيت على الحساب الذي تتداول به حاليًا.",
+  "close": "إغلاق",
+  "chatTitle": "تفضّل المحادثة؟ راسلنا مباشرة:",
+  "channels": [
+   {"name": "Telegram", "href": "/ar/go/telegram", "icon": "/brand/support/telegram.svg", "newTab": true},
+   {"name": "WhatsApp", "href": "/ar/go/whatsapp", "icon": "/brand/support/whatsapp.svg", "newTab": true},
+   {"name": "البريد الإلكتروني", "href": "mailto:backcomtrader.vn@gmail.com", "icon": null, "newTab": false}
+  ],
+  "trust": [
+   {"val": "10K+", "label": "متداول انضموا إلينا"},
+   {"val": "3", "label": "وسطاء شركاء في الريبيت"}
+  ],
+  "form": {
+   "labels": {
+    "name": "اسمك",
+    "email": "البريد الإلكتروني",
+    "phone": "رقم الهاتف",
+    "telegram": "Telegram (إن وُجد)",
+    "exchange": "المنصة التي تستخدمها"
+   },
+   "placeholders": {
+    "name": "أحمد الخالدي",
+    "email": "you@email.com",
+    "phone": "+1 555 123 4567",
+    "telegram": "@username",
+    "exchange": "اختر المنصة"
+   },
+   "exchangeGroups": [
+    {
+     "label": "وسطاء الفوركس",
+     "options": ["Exness", "XM", "Vantage", "HFM", "IC Markets", "EC Markets", "VT Markets", "Ultima Markets", "Tickmill", "TMGM"]
+    },
+    {
+     "label": "منصات العملات الرقمية",
+     "options": ["Binance", "Bybit", "OKX", "BingX", "Bitget", "MEXC", "Gate.io", "KuCoin", "Bitunix"]
+    }
+   ],
+   "otherExchange": "منصة أخرى",
+   "submit": "احصل على الريبيت",
+   "sending": "جارٍ الإرسال…",
+   "errors": {
+    "required": "يرجى تعبئة هذا الحقل.",
+    "name": "استخدم من 1 إلى 80 حرفًا، بدون روابط.",
+    "email": "يرجى إدخال بريد إلكتروني صالح.",
+    "phone": "يجب أن يتكون رقم الهاتف من 6 إلى 15 رقمًا.",
+    "telegram": "يرجى إدخال اسم مستخدم Telegram صالح (حتى 64 حرفًا، بدون روابط).",
+    "exchange": "يرجى اختيار منصة من القائمة.",
+    "tooFast": "كان ذلك سريعًا جدًا. يرجى الضغط على الزر مرة أخرى.",
+    "tooMany": "محاولات كثيرة جدًا. يرجى المحاولة مجددًا بعد بضع دقائق، أو راسلنا مباشرة.",
+    "failed": "تعذّر إرسال بياناتك. يرجى المحاولة مجددًا، أو راسلنا مباشرة."
+   },
+   "note": {
+    "text": "نستخدم هذه البيانات فقط لمساعدتك في الحصول على الريبيت.",
+    "link": "سياسة الخصوصية",
+    "href": "/ar/privacy-policy"
+   }
+  }
+ },
+ "source": "page"
+}

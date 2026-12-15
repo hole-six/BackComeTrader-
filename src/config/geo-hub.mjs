@@ -20,9 +20,11 @@ export const REBATE_GUIDE_SECTIONS = {
 
 export const comparisonId = (first, second) => [first, second].sort().join('-vs-');
 
-export const geoHubIndex = (lang) => `${GEO_HUB_ORIGIN}/html/${lang}/index.html`;
+// the comparison hub (compare.backcomtrader.vn) exists in Vietnamese and English only: every other site language links to the English pages
+export const geoLang = (lang) => (lang === 'vi' ? 'vi' : 'en');
+export const geoHubIndex = (lang) => `${GEO_HUB_ORIGIN}/html/${geoLang(lang)}/index.html`;
 
-export const geoGuideUrl = (lang, guide, section) => `${GEO_HUB_ORIGIN}/html/${lang}/guides/${guide}.html${section ? '#' + section : ''}`;
+export const geoGuideUrl = (lang, guide, section) => `${GEO_HUB_ORIGIN}/html/${geoLang(lang)}/guides/${guide}.html${section ? '#' + section : ''}`;
 
 export const geoComparisonUrl = (lang, first, second) =>
-  `${GEO_HUB_ORIGIN}/html/${lang}/compare/${comparisonId(first, second)}.html`;
+  `${GEO_HUB_ORIGIN}/html/${geoLang(lang)}/compare/${comparisonId(first, second)}.html`;

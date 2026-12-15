@@ -1,0 +1,223 @@
+{
+ "title": "Kalkulator Saiz Posisi: Emas & Forex, Peraturan 1% | BackComTrader",
+ "description": "Kalkulator saiz posisi percuma untuk emas (XAUUSD) dan forex: tetapkan risiko 1% atau tersuai, masukkan stop dalam pip atau harga, dan dapatkan lot yang dibundarkan ke bawah demi keselamatan.",
+ "crumbs": [
+  {
+   "label": "Utama",
+   "href": "/ms"
+  },
+  {
+   "label": "Alat",
+   "href": "/ms/tools"
+  },
+  {
+   "label": "Kalkulator Saiz Posisi — Peraturan Risiko 1%",
+   "href": null
+  }
+ ],
+ "crumbAria": "Alat",
+ "h1": "Kalkulator Saiz Posisi — Peraturan Risiko 1%",
+ "badge": "",
+ "lead": "Kalkulator saiz posisi percuma: masukkan baki, % risiko dan stop loss untuk mendapat saiz lot yang tepat, nilai pip dan kerugian pada stop bagi EURUSD, USDJPY, emas dan pasangan utama.",
+ "howto": {
+  "label": "Cara Menggunakan",
+  "href": "#how-to-use"
+ },
+ "toolAttr": "position-size-calculator",
+ "guide": {
+  "id": "how-to-use",
+  "h2": "Cara Menggunakan Kalkulator Saiz Posisi",
+  "intro": [
+   "<p>Kalkulator saiz lot ini mengira berapa lot yang perlu didagangkan supaya, jika harga mencecah stop loss anda, anda rugi tepat sebahagian akaun yang anda pilih. Isikan input di sebelah kiri dan hasil di sebelah kanan dikemas kini semasa anda menaip — tiada butang kira, dan satu pusingan penuh mengambil masa kurang seminit.</p>"
+  ],
+  "steps": [
+   {
+    "num": "01",
+    "h3": "Masukkan Baki Akaun Anda",
+    "html": "<p>Taipkan baki semasa anda dalam dolar AS ke dalam <strong>Baki akaun</strong>, contohnya 10000 atau 10,000. Gunakan baki yang anda ada sekarang dan bukannya jumlah permulaan anda, supaya saiz posisi anda mengecil secara automatik semasa drawdown.</p>",
+    "img": "/anh/cong-cu/position-size-calculator-enter-account-balance-1280.webp",
+    "alt": "Input kalkulator dengan medan Baki akaun menunjukkan $10,000, bergaris hijau dan bernombor 1",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "02",
+    "h3": "Pilih Risiko Setiap Dagangan",
+    "html": "<p>Di bawah <strong>Risiko setiap dagangan</strong>, ketik <strong>0.5%</strong>, <strong>1%</strong>, <strong>2%</strong> atau <strong>3%</strong>, atau taip angka lain ke dalam kotak bertanda %. Apa-apa angka melebihi 2% akan memaparkan amaran risiko tinggi.</p>",
+    "img": "/anh/cong-cu/position-size-calculator-choose-1-percent-risk-1280.webp",
+    "alt": "Baris Risiko setiap dagangan dengan butang 0.5%, 1%, 2% dan 3% serta kotak %, 1% dipilih, bergaris dan bernombor 2",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "03",
+    "h3": "Pilih Instrumen",
+    "html": "<p>Pilih satu daripada lapan simbol di bawah <strong>Instrumen</strong>: EURUSD, GBPUSD, AUDUSD, NZDUSD, USDJPY, USDCHF, USDCAD atau XAUUSD (emas, lalai). Untuk USDJPY, USDCHF dan USDCAD, kotak <strong>Harga semasa</strong> akan muncul — masukkan sebut harga langsung daripada platform anda, kerana <a href=\"/ms/what-is-a-pip-in-forex\">nilai pip</a> pasangan tersebut bergerak mengikut kadar tukaran.</p>",
+    "img": "/anh/cong-cu/position-size-calculator-usdjpy-current-price-1280.webp",
+    "alt": "Instrumen ditetapkan kepada USDJPY dan kotak Harga semasa (USDJPY) menunjukkan 150.00, kedua-duanya bergaris dan bernombor 3",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "04",
+    "h3": "Tetapkan Jarak Stop Loss Anda",
+    "html": "<p>Di bawah <strong>Stop loss</strong>, pilih <strong>Mengikut pip</strong> dan taip jaraknya, atau pilih <strong>Mengikut harga</strong> dan isi <strong>Kemasukan</strong> dan <strong>Stop</strong> supaya kalkulator mengukurnya. Pada emas satu pip ialah $0.10 harga, jadi stop yang berjarak $5 daripada kemasukan ialah 50 pip.</p>",
+    "img": "/anh/cong-cu/position-size-calculator-gold-stop-by-price-1280.webp",
+    "alt": "Stop loss ditetapkan kepada Mengikut harga untuk emas XAUUSD: Kemasukan 4000.00 dan Stop 3995.00, jarak $5, bergaris dan bernombor 4",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "05",
+    "h3": "Baca Hasil Dan Letakkan Dagangan",
+    "html": "<p>Angka besar di bawah <strong>Saiz posisi</strong> ialah saiz lot untuk dimasukkan pada broker anda, dibundarkan ke bawah kepada 0.01 supaya anda tidak pernah melebihi risiko anda. Dengan nilai lalai ($10,000, risiko 1%, XAUUSD, stop 50 pip) ia menunjukkan 0.20 lot, dengan <strong>Jumlah risiko</strong> $100.00, <strong>Nilai pip</strong> bagi keseluruhan posisi $2.00 dan <strong>Kerugian pada stop</strong> $100.00.</p>",
+    "img": "/anh/cong-cu/position-size-calculator-default-result-0-20-lots-1280.webp",
+    "alt": "Kad hasil dengan nilai lalai: 0.20 lot (20.00 oz), Jumlah risiko $100.00, Nilai pip $2.00, Kerugian pada stop $100.00",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "06",
+    "h3": "Bertindak Atas Sebarang Amaran",
+    "html": "<p>Amaran di bawah hasil menandakan input yang tertinggal, risiko melebihi 2%, atau saiz di bawah 0.01 lot — minimum pada kebanyakan broker. Jika di bawah minimum, langkau dagangan itu atau tambah dana; rapatkan stop hanya jika carta benar-benar menyokong paras yang lebih dekat.</p>",
+    "img": "/anh/cong-cu/position-size-calculator-below-minimum-lot-warning-1280.webp",
+    "alt": "Kad hasil bagi baki $200 pada risiko 1% dengan stop emas 50 pip: 0.00 lot dan amaran di bawah 0.01 lot, bernombor 6",
+    "w": "1280",
+    "h": "800"
+   }
+  ],
+  "tipsLabel": "Petua",
+  "tips": "<li>Hasil tidak termasuk spread, swap dan slippage. Untuk lebih ketat, tambah spread tipikal broker anda pada stop sebelum memasukkannya: stop 20 pip dengan spread 1.5 pip menjadi 21.5.</li><li>Beberapa pasangan USD yang dibuka dalam arah yang sama — katakan posisi long EURUSD, GBPUSD dan AUDUSD — ialah satu pertaruhan ke atas dolar. Bahagikan risiko anda merentas kumpulan itu dan bukannya mempertaruhkan 1% pada setiap satu; lihat <a href=\"/ms/forex-money-management-1-percent-rule-lot-size\">peraturan 1% dan formula saiz lot</a>.</li><li>Apa yang anda taip dikekalkan apabila anda bertukar antara <strong>Mengikut pip</strong> dan <strong>Mengikut harga</strong> atau antara simbol, dan <strong>Harga semasa</strong> diingati bagi setiap pasangan — kemas kininya apabila pasaran telah bergerak jauh.</li><li>Saiz lot juga menentukan rebat anda, kerana rebat dibayar bagi setiap lot yang ditutup, pada dagangan menang dan kalah sama-sama. <a href=\"/ms/so-sanh-hoan-phi-cac-san\">Jadual perbandingan rebat forex</a> menunjukkan kadar utama setiap lot pada setiap broker.</li>"
+ },
+ "tocTitle": "Jadual Kandungan",
+ "article": "<div>\n\n<h2 id=\"what-is-the-1-rule\">Apakah Peraturan 1%?</h2>\n\n<p>Peraturan 1% menyatakan bahawa <b>tiada satu pun dagangan boleh merugikan anda lebih daripada 1% baki akaun anda</b> jika harga mencecah stop loss anda. Pada akaun $10,000, satu dagangan yang rugi tidak boleh melebihi $100 — sama ada anda berdagang EURUSD atau emas, sama ada stop anda 15 pip atau 150 pip jauhnya.</p>\n\n<p>Inilah bahagian yang kebanyakan orang terbalikkan: peraturan itu <b>tidak memberitahu anda berapa lot yang perlu didagangkan</b>. Saiz lot ialah <em>hasil</em>, dikira daripada tiga input — baki, peratusan risiko dan jarak stop. Stop yang lebih jauh menghasilkan posisi yang lebih kecil, dan sebaliknya. Hubungan itulah yang memastikan kerugian setiap dagangan sama walaupun persediaannya sangat berbeza.</p>\n\n<div>\n<p><b>Berdagang dengan saiz lot tetap ialah kesilapan paling lazim.</b> Jika setiap dagangan 0.5 lot, stop 20 pip merugikan $100 manakala stop 100 pip merugikan $500. Akaun yang sama, \"strategi\" yang sama, risiko lima kali ganda.</p>\n</div>\n\n<h2 id=\"the-position-size-formula\">Formula Saiz Posisi</h2>\n\n<p>Keseluruhan pengiraan ialah tiga langkah:</p>\n\n<div>\n1. Jumlah risiko         = Baki × Risiko %<br>\n2. Kerugian bagi 1 lot  = Stop dalam pip × Nilai pip<br>\n3. Saiz posisi          = Jumlah risiko ÷ Kerugian bagi 1 lot\n</div>\n\n<p>Langkah 1 dan 3 ialah aritmetik yang mudah. Segala kesukaran terletak pada langkah 2 — <b>nilai pip</b> — dan di situlah kebanyakan pengiraan tersasar.</p>\n\n<h2 id=\"pip-value-by-instrument\">Nilai Pip Mengikut Instrumen</h2>\n\n<p>Nilai pip bagi <b>satu lot standard</b> bergantung pada sebelah mana pasangan itu USD berada:</p>\n\n<div>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>Instrumen</th><th>1 pip</th><th>Nilai pip / lot</th><th>Tetap?</th></tr>\n</thead>\n<tbody>\n<tr><td>EURUSD, GBPUSD, AUDUSD, NZDUSD</td><td>0.0001</td><td><b>$10.00</b></td><td>Tetap</td></tr>\n<tr><td>USDJPY</td><td>0.01</td><td><b>$6.67</b> (pada 150.00)</td><td>Berubah mengikut harga</td></tr>\n<tr><td>USDCHF</td><td>0.0001</td><td><b>$11.36</b> (pada 0.8800)</td><td>Berubah mengikut harga</td></tr>\n<tr><td>USDCAD</td><td>0.0001</td><td><b>$7.25</b> (pada 1.3800)</td><td>Berubah mengikut harga</td></tr>\n<tr><td>XAUUSD (emas)</td><td>0.1</td><td><b>$10.00</b></td><td>Tetap</td></tr>\n</tbody>\n</table></div>\n</div>\n\n<p><b>Mengapakah ada yang tetap dan ada yang tidak?</b> Untung dan rugi sentiasa timbul dalam <em>mata wang sebut harga</em> — mata wang di sebelah kanan pasangan. Bagi EURUSD, mata wang sebut harganya sudah USD, jadi tiada penukaran diperlukan: 0.0001 × 100,000 = tepat $10. Bagi USDJPY, P&amp;L timbul dalam yen (0.01 × 100,000 = ¥1,000) dan mesti dibahagikan dengan kadar USDJPY untuk menjadi USD — dan kadar itu sentiasa bergerak.</p>\n\n<p>Itulah sebabnya kalkulator di atas hanya meminta <b>harga semasa</b> apabila anda memilih USDJPY, USDCHF atau USDCAD. Empat pasangan lain dan emas tidak memerlukannya, kerana hasilnya tidak bergantung pada harga.</p>\n\n<h3>Emas Ialah Kes Khas</h3>\n\n<p>Emas menimbulkan paling banyak kekeliruan kerana orang mentakrifkan \"pip\"nya secara berbeza. Pendekatan yang boleh dipercayai ialah <b>meninggalkan pip sepenuhnya dan bekerja dengan jarak harga</b>:</p>\n\n<div>\n1 lot emas = 100 oz<br>\nHarga bergerak $1.00  →  P&amp;L = 100 × 1 = $100<br>\nHarga bergerak $0.10 (1 pip)  →  P&amp;L = $10\n</div>\n\n<p>Maka stop $5.00 pada 0.2 lot merugikan 0.2 × 100 oz × $5.00 = <b>$100</b>. Kalkulator di atas menerima harga kemasukan dan harga stop secara terus, jadi anda tidak perlu menukarnya kepada pip sendiri.</p>\n\n<h2 id=\"three-worked-examples\">Tiga Contoh Pengiraan</h2>\n\n<div>\n<h3>Contoh 1 — EURUSD, Akaun $5,000</h3>\n<p>Risiko 1%, stop 25 pip.</p>\n<p>Jumlah risiko = 5,000 × 1% = <b>$50</b><br>\nKerugian setiap lot = 25 × $10 = <b>$250</b><br>\nSaiz posisi = 50 ÷ 250 = <b>0.20 lot</b></p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/position-size-calculator-example-eurusd-5000-25-pips-1280.webp\" width=\"1280\" height=\"646\" alt=\"Kalkulator saiz posisi ditetapkan kepada EURUSD, baki $5,000, risiko 1% dan stop 25 pip, memaparkan 0.20 lot, nilai pip $2.00 dan kerugian pada stop $50.00\"><figcaption>Contoh 1 yang ditaip ke dalam kalkulator: EURUSD, $5,000, risiko 1% dan stop 25 pip memberikan 0.20 lot, dengan tepat $50.00 hilang jika stop dicapai.</figcaption></figure>\n</div>\n\n<div>\n<h3>Contoh 2 — Emas XAUUSD, Akaun $10,000</h3>\n<p>Risiko 1%, stop berjarak $6.00 daripada harga kemasukan (60 pip).</p>\n<p>Jumlah risiko = 10,000 × 1% = <b>$100</b><br>\nKerugian setiap lot = 60 × $10 = <b>$600</b><br>\nSaiz posisi = 100 ÷ 600 = 0.1667 → dibundarkan ke bawah kepada <b>0.16 lot</b></p>\n<p>Perhatikan arah pembundaran: 0.1667 mesti turun kepada 0.16, bukan naik kepada 0.17. Berdagang 0.17 lot akan merugikan $102 — sudah melepasi had 1% yang anda tetapkan sendiri.</p>\n</div>\n\n<div>\n<h3>Contoh 3 — USDJPY Pada 149.50, Akaun $3,000</h3>\n<p>Risiko 1%, stop 30 pip.</p>\n<p>Jumlah risiko = 3,000 × 1% = <b>$30</b><br>\nNilai pip = 0.01 × 100,000 ÷ 149.50 = <b>$6.69</b><br>\nKerugian setiap lot = 30 × 6.69 = <b>$200.70</b><br>\nSaiz posisi = 30 ÷ 200.70 = 0.1495 → <b>0.14 lot</b></p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/position-size-calculator-example-usdjpy-149-50-30-pips-1280.webp\" width=\"1280\" height=\"765\" alt=\"Kalkulator saiz posisi ditetapkan kepada USDJPY dengan harga semasa 149.50, baki $3,000, risiko 1% dan stop 30 pip, memaparkan 0.14 lot (14,000 USD)\"><figcaption>Contoh 3 dalam kalkulator: pilih USDJPY, masukkan 149.50 sebagai harga semasa dan stop 30 pip, dan ia memberikan 0.14 lot yang sama seperti pengiraan manual.</figcaption></figure>\n</div>\n\n<h2 id=\"using-it-as-a-pip-value-and-pip-risk-calculator\">Menggunakannya Sebagai Kalkulator Nilai Pip Dan Risiko Pip</h2>\n\n<p>Empat baris di bawah hasil menjawab soalan yang biasanya menyebabkan kalkulator risiko pip dibuka. <b>Jumlah risiko</b> ialah baki anda didarab peratusan risiko anda. <b>Nilai pip</b> ialah nilai satu pip <em>pada saiz yang baru dikira</em>, bukan setiap lot standard — ia memberitahu anda berapa banyak setiap pip pergerakan menambah atau mengurangkan pada dagangan khusus ini. <b>Jarak stop</b> mengulang stop anda, dan <b>Kerugian pada stop</b> ialah nilai pip didarab bilangan pip ke stop anda, pada saiz lot yang telah dibundarkan.</p>\n\n<p>Ambil Contoh 1 di atas: EURUSD, $5,000, risiko 1%, stop 25 pip. Kalkulator memberikan <b>0.20 lot</b>, nilai pip <b>$2.00</b> dan kerugian pada stop <b>$50.00</b> — tepat jumlah risiko, kerana 0.20 tidak perlu dibundarkan. Dalam Contoh 2 (emas, stop 60 pip) saiznya 0.16 lot, nilai pip $1.60 dan kerugian pada stop <b>$96.00</b>, empat dolar di bawah jumlah risiko $100. Jurang itu ialah pembundaran ke bawah yang berfungsi: saiz yang anda dagangkan sentiasa berisiko pada atau di bawah peratusan yang anda tetapkan, tidak pernah di atasnya.</p>\n\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/position-size-calculator-example-gold-60-pips-0-16-lots-1280.webp\" width=\"1280\" height=\"646\" alt=\"Kalkulator saiz posisi ditetapkan kepada XAUUSD, baki $10,000, risiko 1% dan stop 60 pip, memaparkan 0.16 lot, nilai pip $1.60 dan kerugian pada stop $96.00\"><figcaption>Contoh 2 dalam kalkulator: stop 60 pip pada emas memberikan 0.16 lot, nilai pip $1.60 dan kerugian pada stop $96.00, sedikit di bawah jumlah risiko $100.</figcaption></figure>\n\n<p>Anda juga boleh menggunakan alat ini untuk mengaudit posisi yang sudah anda pegang. Masukkan stop yang sebenarnya anda ada dan bandingkan saiz yang dicadangkan dengan saiz pada platform anda. Jika saiz anda lebih besar, risiko sebenar anda bagi setiap dagangan lebih besar daripada peratusan yang anda maksudkan, dengan nisbah yang sama persis.</p>\n\n<h2 id=\"lot-size-calculator-quick-reference\">Rujukan Pantas Kalkulator Saiz Lot</h2>\n\n<p>EURUSD, GBPUSD, AUDUSD, NZDUSD dan emas semuanya mempunyai nilai pip yang sama — $10 setiap lot standard — jadi satu jadual meliputi kelimanya. Ini ialah saiz yang dikembalikan kalkulator pada <b>risiko 1%</b>, dibundarkan ke bawah kepada 0.01 lot:</p>\n\n<div>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>Baki</th><th>Stop 10 pip</th><th>Stop 20 pip</th><th>Stop 30 pip</th><th>Stop 50 pip</th></tr>\n</thead>\n<tbody>\n<tr><td>$500</td><td>0.05</td><td>0.02</td><td>0.01</td><td>0.01</td></tr>\n<tr><td>$1,000</td><td>0.10</td><td>0.05</td><td>0.03</td><td>0.02</td></tr>\n<tr><td>$5,000</td><td>0.50</td><td>0.25</td><td>0.16</td><td>0.10</td></tr>\n<tr><td>$10,000</td><td>1.00</td><td>0.50</td><td>0.33</td><td>0.20</td></tr>\n<tr><td>$25,000</td><td>2.50</td><td>1.25</td><td>0.83</td><td>0.50</td></tr>\n</tbody>\n</table></div>\n</div>\n\n<p>Dua corak patut diperhatikan. Menggandakan stop mengurangkan saiz separuh, itulah intipati menentukan saiz mengikut risiko dan bukannya berdagang dengan lot tetap. Dan akaun kecil cepat mencecah had minimum 0.01 lot: pada $500, stop 30 pip dan stop 50 pip menghasilkan 0.01 lot yang sama, jadi dagangan 30 pip itu sebenarnya berisiko kurang daripada 1%. Bagi sebarang baki, tahap risiko atau instrumen lain, kalkulator di atas melakukan aritmetik yang sama semasa anda menaip.</p>\n\n<h3>Lot Standard, Mini Dan Mikro</h3>\n\n<p>Kalkulator menjawab dalam lot standard dengan dua tempat perpuluhan, iaitu format yang dijangka MT4 dan MT5 dalam kotak volum. <b>1.00 lot</b> ialah 100,000 unit mata wang asas (lot standard), <b>0.10</b> ialah 10,000 unit (lot mini) dan <b>0.01</b> ialah 1,000 unit (lot mikro, saiz terkecil yang diterima kebanyakan broker). Baris di bawah hasil menukar saiz itu kepada unit untuk anda — 0.20 lot EURUSD dipaparkan sebagai 20,000 EUR, dan 0.20 lot emas sebagai 20.00 oz. Untuk latar belakang penuh, lihat <a href=\"/ms/lot-size-in-forex-standard-micro-guide\">penjelasan saiz lot dalam forex</a> dan <a href=\"/ms/what-is-a-pip-in-forex\">apakah pip dan bagaimana nilai pip dikira</a>.</p>\n\n<h2 id=\"a-pre-trade-checklist\">Senarai Semak Sebelum Berdagang</h2>\n\n<p>Kalkulator mengendalikan satu tugas — menentukan saiz dagangan mengikut risiko anda. Empat semakan di sekelilingnya memastikan nombor itu jujur:</p>\n\n<ol>\n<li><b>Letakkan stop dahulu.</b> Letakkannya di tempat idea dagangan terbukti salah, seperti di luar swing high atau low atau gandaan julat benar purata, dan barulah tentukan saiz posisi. Panduan <a href=\"/ms/how-to-set-stop-loss-invalidation-atr\">menetapkan stop loss mengikut pembatalan dan ATR</a> menerangkan caranya.</li>\n<li><b>Ambil kira spread.</b> Posisi long ditutup pada harga bid, jadi spread yang lebar sebenarnya menggerakkan stop anda lebih dekat. Lihat <a href=\"/ms/what-is-forex-spread\">apa yang mempengaruhi spread forex</a>.</li>\n<li><b>Semak margin.</b> Kalkulator menentukan saiz risiko, bukan margin. Pastikan akaun mampu menampung posisi itu pada leverage anda; <a href=\"/ms/how-to-calculate-margin-forex-xauusd\">cara mengira margin</a> membimbing anda melaluinya, termasuk emas.</li>\n<li><b>Lihat kalendar.</b> Stop yang ditentukan untuk keadaan biasa boleh dilompati oleh keluaran berimpak tinggi seperti NFP atau CPI, dan harga pelaksanaan kemudian jatuh melepasinya. <a href=\"/ms/tools/economic-calendar\">Kalendar ekonomi</a> menunjukkan apa yang akan diumumkan.</li>\n</ol>\n\n<h2 id=\"why-1-and-not-5\">Mengapa 1% Dan Bukan 5%?</h2>\n\n<p>Kerana rentetan kerugian adalah satu kepastian, bukan bahaya yang jarang berlaku. Sistem yang menang 50% daripada masa tetap akan mengalami 8–10 kerugian berturut-turut jika anda berdagang cukup lama. Inilah baki akaun selepas satu rentetan:</p>\n\n<div>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>Risiko setiap dagangan</th><th>Selepas 10 kerugian</th><th>Selepas 20 kerugian</th></tr>\n</thead>\n<tbody>\n<tr><td><b>1%</b></td><td>−9.6%</td><td>−18.2%</td></tr>\n<tr><td>2%</td><td>−18.3%</td><td>−33.2%</td></tr>\n<tr><td>5%</td><td>−40.1%</td><td>−64.2%</td></tr>\n<tr><td>10%</td><td>−65.1%</td><td>−87.8%</td></tr>\n</tbody>\n</table></div>\n</div>\n\n<p>Nombor yang lebih penting berjalan ke arah sebaliknya — <b>memulihkan kerugian memerlukan keuntungan yang lebih besar daripada kerugian itu sendiri</b>, dan jurangnya melebar dengan pantas:</p>\n\n<div>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>Drawdown</th><th>Keuntungan diperlukan untuk pulang modal</th></tr>\n</thead>\n<tbody>\n<tr><td>10%</td><td>11.1%</td></tr>\n<tr><td>20%</td><td>25.0%</td></tr>\n<tr><td>30%</td><td>42.9%</td></tr>\n<tr><td>50%</td><td><b>100%</b></td></tr>\n<tr><td>70%</td><td><b>233%</b></td></tr>\n</tbody>\n</table></div>\n</div>\n\n<p>Pada 1%, kes terburuk dalam jadual pertama ialah −18.2%, memerlukan keuntungan 22.2% untuk pulih — sepenuhnya boleh dicapai. Pada 10%, dua puluh kerugian menyebabkan anda rugi 87.8% dan memerlukan <b>720%</b> semata-mata untuk pulang modal. Itulah hujah untuk 1%: bukan kerana ia menumbuhkan akaun dengan pantas, tetapi kerana ia mengekalkan anda dalam permainan cukup lama untuk kelebihan anda menampakkan diri.</p>\n\n<h2 id=\"four-common-mistakes\">Empat Kesilapan Lazim</h2>\n\n<ol>\n<li><b>Memilih saiz lot sebelum stop.</b> Urutan yang betul ialah sebaliknya: letakkan stop di tempat struktur pasaran menetapkannya, kemudian tentukan saiz posisi mengikut risiko anda.</li>\n<li><b>Mempertaruhkan peratusan baki permulaan.</b> Gunakan baki <em>semasa</em>. Apabila akaun mengecil, saiz posisi turut mengecil — brek automatik pada rentetan kerugian.</li>\n<li><b>Mengabaikan spread dan swap.</b> Stop 20 pip dengan spread 2 pip sebenarnya kerugian 22 pip, 110% daripada risiko yang anda maksudkan. Pegang semalaman dan swap menambah lagi.</li>\n<li><b>Menyusun dagangan berkorelasi.</b> Posisi long EURUSD, GBPUSD dan AUDUSD semuanya posisi short USD. Mempertaruhkan 1% pada setiap satu serentak bermakna kira-kira 3% bergantung pada satu senario \"USD menguat\".</li>\n</ol>\n\n<h2 id=\"how-rebates-change-the-maths\">Cara Rebat Mengubah Pengiraan</h2>\n\n<p>Saiz posisi anda juga menentukan rebat yang anda peroleh, kerana rebat dibayar bagi setiap lot. Dua trader dengan strategi yang sama dan risiko 1% yang sama akan menamatkan bulan dengan hasil yang berbeza jika seorang mendapat semula sebahagian kos dagangan dan seorang lagi tidak.</p>\n\n<p>Bagi trader yang aktif ini bukan ralat pembundaran: rebat terkumpul mengikut volum tanpa mengira sama ada dagangan menang atau kalah. <a href=\"/ms/broker\">Bandingkan kadar rebat mengikut broker</a> untuk melihat apa yang mungkin anda lepaskan.</p>\n\n<p>Untuk meletakkan angka padanya, darabkan lot yang anda dagangkan dalam bulan biasa dengan kadar setiap lot bagi instrumen yang anda dagangkan. <a href=\"/ms/so-sanh-hoan-phi-cac-san\">Jadual perbandingan rebat forex</a> menyenaraikan kadar utama setiap lot pada setiap broker, dan <a href=\"/ms/forex-rebate-calculator-per-lot-monthly\">panduan kalkulator rebat forex</a> menerangkan aritmetik bulanannya. Tiada satu pun daripada ini mengubah peraturan saiz: rebat mengurangkan kos dagangan yang memang akan anda ambil, dan ia tidak pernah menjadi alasan untuk berdagang pada saiz yang lebih besar daripada yang dibenarkan risiko anda.</p>\n\n</div>",
+ "faq": {
+  "id": "cau-hoi-thuong-gap",
+  "h2": "Soalan Lazim",
+  "items": [
+   {
+    "q": "Adakah Peraturan 1% Berfungsi Pada Akaun Kecil?",
+    "a": "Ya, dengan satu kekangan: lot minimum broker. Akaun $200 pada risiko 1% hanya boleh rugi $2 setiap dagangan — pada EURUSD dengan stop 20 pip itu bersamaan 0.01 lot, tepat minimum yang dibenarkan kebanyakan broker. Di bawah ambang itu, anda mesti sama ada merapatkan stop, menerima risiko lebih daripada 1%, atau menambah dana. Kalkulator di atas memberi amaran kepada anda apabila anda mencapai had ini."
+   },
+   {
+    "q": "Patutkah Saya Guna 1% Atau 2%?",
+    "a": "1% ialah lalai yang selamat untuk hampir semua orang. 2% boleh dipertahankan setelah anda mempunyai statistik sebenar daripada beberapa ratus dagangan anda sendiri dan mengetahui rentetan kerugian terpanjang anda dalam sejarah. Di atas 2%, kebanyakan trader sedang berjudi dan bukannya menguruskan risiko."
+   },
+   {
+    "q": "Sejauh Mana Stop Saya Patut Diletakkan?",
+    "a": "Di mana sahaja struktur pasaran meletakkannya — di bawah swing low terkini, di atas swing high terkini, atau di luar julat normal jangka masa anda — bukan pada nombor bulat yang dipilih supaya aritmetiknya mudah. Merapatkan stop semata-mata untuk mewajarkan posisi yang lebih besar ialah jalan terpantas untuk terkena stop berulang kali."
+   },
+   {
+    "q": "Adakah Kalkulator Ini Termasuk Spread?",
+    "a": "Tidak. Ia memberikan saiz teori bagi jarak stop yang anda masukkan. Untuk lebih ketat, tambah spread purata broker anda pada stop sebelum memasukkannya — stop 20 pip dengan spread 1.5 pip menjadi 21.5."
+   },
+   {
+    "q": "Bagaimana Jika Akaun Saya Bukan Dalam USD?",
+    "a": "Kalkulator menganggap akaun USD. Jika akaun anda dalam mata wang lain — euro, pound, peso Filipina, rupee atau apa-apa lagi — tukarkan baki kepada USD pada kadar hari ini sebelum memasukkannya; saiz lot yang terhasil masih betul, kerana lot tidak bergantung pada mata wang akaun anda."
+   },
+   {
+    "q": "Bolehkah Saya Menentukan Saiz Pasangan Silang Seperti EURJPY Atau GBPJPY?",
+    "a": "Tidak mengikut nama — senarai meliputi lapan instrumen — tetapi pasangan silang yen boleh dikira dengan satu penggantian. Pilih USDJPY, taip harga USDJPY semasa (bukan harga EURJPY) ke dalam Harga semasa, dan masukkan stop anda dalam pip. Satu pip pada mana-mana pasangan yen bernilai ¥1,000 setiap lot standard, ditukar kepada dolar pada kadar USDJPY, jadi saiz lot yang terhasil betul; hanya baris unit di bawahnya akan menamakan mata wang yang salah. Penggantian yang sama berfungsi untuk pasangan silang franc dengan USDCHF dan untuk pasangan silang dolar Kanada dengan USDCAD."
+   },
+   {
+    "q": "Mengapa Kerugian Pada Stop Lebih Rendah Daripada Jumlah Risiko Saya?",
+    "a": "Kerana saiz lot dibundarkan ke bawah kepada dua tempat perpuluhan. Dalam Contoh 2 jawapan tepatnya ialah 0.1667 lot; kalkulator menunjukkan 0.16, jadi stop penuh bernilai $96.00 dan bukannya $100 yang diperuntukkan. Membundarkan ke atas kepada 0.17 akan menelan kos $102 dan melanggar had yang anda tetapkan. Jurang itu paling besar pada akaun kecil, di mana satu perseratus lot ialah bahagian yang lebih besar daripada keseluruhan posisi."
+   }
+  ]
+ },
+ "app": {
+  "eyebrow": "Apl BackComTrader",
+  "title": "Jejaki Rebat Anda Setiap Hari",
+  "text": "Setiap rebat boleh dilihat mengikut broker dan mengikut hari. Urus dompet dan pengeluaran anda di satu tempat.",
+  "cta": "Buka Apl BackComTrader",
+  "href": "/app/register"
+ },
+ "more": {
+  "title": "Alat Lain",
+  "items": [
+   {
+    "href": "/ms/tools/forex-market-hours",
+    "label": "Waktu Pasaran Forex",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z\"></path><path d=\"M12 7v5l3 2\"></path></svg>"
+   },
+   {
+    "href": "/ms/tools/economic-calendar",
+    "label": "Kalendar Ekonomi",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v15H4z\"></path><path d=\"M8 3v4\"></path><path d=\"M16 3v4\"></path><path d=\"M4 10h16\"></path><path d=\"M8 14h3\"></path><path d=\"M8 17h6\"></path></svg>"
+   },
+   {
+    "href": "/ms/tools/candlestick-patterns",
+    "label": "Corak Candlestick",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 3v3\"></path><path d=\"M8 15v6\"></path><path d=\"M16 4v5\"></path><path d=\"M16 17v3\"></path><path d=\"M5 6h6v9H5z\"></path><path d=\"M13 9h6v8h-6z\"></path></svg>"
+   },
+   {
+    "href": "/ms/tools/fear-greed-index",
+    "label": "Indeks Ketakutan & Ketamakan",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 17a8 8 0 1 1 16 0\"></path><path d=\"M12 17l4-5\"></path><path d=\"M4 17h2\"></path><path d=\"M18 17h2\"></path></svg>"
+   },
+   {
+    "href": "/ms/so-sanh-hoan-phi-cac-san",
+    "label": "Bandingkan Rebat Broker",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"></path><path d=\"M6 17v-6\"></path><path d=\"M11 17V6\"></path><path d=\"M16 17v-9\"></path><path d=\"M20 17v-3\"></path></svg>"
+   },
+   {
+    "href": "/ms/tools/account-checker",
+    "label": "Penyemak Akaun",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>"
+   }
+  ],
+  "all": {
+   "label": "Lihat Semua Alat",
+   "href": "/ms/tools"
+  }
+ },
+ "toc": {
+  "label": "Jadual Kandungan",
+  "items": [
+   {
+    "href": "#how-to-use",
+    "label": "Cara Menggunakan Kalkulator Saiz Posisi"
+   },
+   {
+    "href": "#what-is-the-1-rule",
+    "label": "Apakah Peraturan 1%?"
+   },
+   {
+    "href": "#the-position-size-formula",
+    "label": "Formula Saiz Posisi"
+   },
+   {
+    "href": "#pip-value-by-instrument",
+    "label": "Nilai Pip Mengikut Instrumen"
+   },
+   {
+    "href": "#three-worked-examples",
+    "label": "Tiga Contoh Pengiraan"
+   },
+   {
+    "href": "#using-it-as-a-pip-value-and-pip-risk-calculator",
+    "label": "Menggunakannya Sebagai Kalkulator Nilai Pip Dan Risiko Pip"
+   },
+   {
+    "href": "#lot-size-calculator-quick-reference",
+    "label": "Rujukan Pantas Kalkulator Saiz Lot"
+   },
+   {
+    "href": "#a-pre-trade-checklist",
+    "label": "Senarai Semak Sebelum Berdagang"
+   },
+   {
+    "href": "#why-1-and-not-5",
+    "label": "Mengapa 1% Dan Bukan 5%?"
+   },
+   {
+    "href": "#four-common-mistakes",
+    "label": "Empat Kesilapan Lazim"
+   },
+   {
+    "href": "#how-rebates-change-the-maths",
+    "label": "Cara Rebat Mengubah Pengiraan"
+   }
+  ]
+ }
+}

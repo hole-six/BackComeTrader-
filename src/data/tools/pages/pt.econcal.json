@@ -1,0 +1,211 @@
+{
+ "title": "Calendário econômico de hoje no seu fuso horário | BackComTrader",
+ "description": "Calendário econômico ao vivo no horário do Vietnã ou no seu próprio fuso horário: divulgações de NFP, CPI, FOMC e PIB de 9 moedas, uma contagem regressiva para a próxima divulgação e valores atuais que se atualizam sozinhos.",
+ "crumbs": [
+  {
+   "label": "Início",
+   "href": "/pt"
+  },
+  {
+   "label": "Ferramentas",
+   "href": "/pt/tools"
+  },
+  {
+   "label": "Calendário econômico de hoje — no seu horário local",
+   "href": null
+  }
+ ],
+ "crumbAria": "Ferramentas",
+ "h1": "Calendário econômico de hoje — no seu horário local",
+ "badge": "",
+ "lead": "Calendário econômico ao vivo com valores atuais que se atualizam sozinhos: NFP, CPI, FOMC, PIB.",
+ "howto": {
+  "label": "Como usar",
+  "href": "#how-to-use"
+ },
+ "toolAttr": "economic-calendar",
+ "guide": {
+  "id": "how-to-use",
+  "h2": "Como usar o calendário econômico",
+  "intro": [
+   "<p>O calendário econômico da BackComTrader lista as divulgações macroeconômicas de nove moedas principais, da semana passada até a próxima, e guarda as semanas anteriores para revisão. Os horários vêm por padrão no horário do Vietnã (GMT+7) e mudam para qualquer fuso horário que você escolher. A página recarrega a cada 60 segundos, então uma checagem de um minuto antes de operar mostra quais divulgações saem hoje, exatamente quando e quanto falta para a próxima.</p>"
+  ],
+  "steps": [
+   {
+    "num": "01",
+    "h3": "Escolha os dias que quer ver",
+    "html": "<p>O calendário abre em <strong>Hoje</strong>. Pressione <strong>Ontem</strong>, <strong>Amanhã</strong>, <strong>Esta semana</strong> ou <strong>Próxima semana</strong> para mudar a visualização. Cada dia é um bloco próprio, cujo cabeçalho de data fica fixo enquanto você rola, e hoje aparece contornado em dourado. A faixa dourada no topo é a próxima divulgação de alto impacto, com uma contagem regressiva ao vivo; toque nela para ir até aquela linha.</p>",
+    "img": "/anh/cong-cu/economic-calendar-pick-days-and-weeks-v2-1280.webp",
+    "alt": "Calendário econômico em Hoje: a faixa da próxima divulgação de alto impacto com sua contagem regressiva e os botões Ontem, Hoje, Amanhã, Esta semana, Próxima semana, Personalizado",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "02",
+    "h3": "Filtre por nível de impacto",
+    "html": "<p>As três barras logo antes do nome de cada evento mostram o impacto esperado: uma barra cinza é baixo, duas barras âmbar são médio, três barras vermelhas são alto. Use os botões <strong>Alta</strong>, <strong>Média</strong> e <strong>Baixa</strong> para ligar ou desligar cada nível, ou marque <strong>Somente alto impacto</strong> para manter só os eventos que movem o mercado, como NFP, CPI e decisões de juros.</p>",
+    "img": "/anh/cong-cu/economic-calendar-high-impact-only-filter-v2-1280.webp",
+    "alt": "Somente alto impacto marcado: a lista desta semana mantém apenas as divulgações de três barras vermelhas",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "03",
+    "h3": "Escolha as moedas e busque",
+    "html": "<p>As nove moedas aparecem por padrão: USD, EUR, GBP, JPY, AUD, NZD, CAD, CHF e CNY. Toque em um código para ocultá-lo ou mostrá-lo, ou em <strong>Todos</strong> para selecionar ou limpar todas; para o EURUSD, mantenha apenas USD e EUR. A caixa de busca filtra pelo nome do evento, por exemplo CPI ou juros. Suas escolhas ficam salvas para a próxima vez.</p>",
+    "img": "/anh/cong-cu/economic-calendar-switch-currency-to-eur-v2-1280.webp",
+    "alt": "Botões de moeda com apenas USD e EUR selecionados e CPI digitado na caixa de busca",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "04",
+    "h3": "Leia o valor atual contra a previsão",
+    "html": "<p><strong>Anterior</strong> é a última leitura (quando ela é revisada, o novo valor aparece logo abaixo), <strong>Previsão</strong> é o que o mercado espera e <strong>Atual</strong> aparece assim que o número sai. O valor atual fica verde quando é melhor que a previsão para a moeda e vermelho quando é pior; para desemprego e pedidos de seguro-desemprego, um número menor é o melhor. Sem previsão, o calendário compara com a leitura anterior. Uma linha que acabou de receber seu número é marcada como <strong>Acabou de ser divulgado</strong>; nosso guia de <a href=\"/pt/what-is-nonfarm-payrolls-how-to-read-nfp\">como ler o relatório de NFP</a> percorre uma divulgação real.</p>",
+    "img": "/anh/cong-cu/economic-calendar-actual-forecast-previous-columns-v2-1280.webp",
+    "alt": "As colunas Atual, Previsão e Anterior: o atual em verde quando melhor que a previsão, em vermelho quando pior",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "05",
+    "h3": "Revise um período personalizado",
+    "html": "<p>Pressione <strong>Personalizado</strong>, escolha uma data inicial e uma final e depois pressione <strong>Mostrar</strong>. Funciona qualquer intervalo de até 62 dias, o bastante para rever os NFP e CPI do mês passado, porque todas as semanas ficam guardadas com seus valores atuais.</p>",
+    "img": "/anh/cong-cu/economic-calendar-custom-date-range-v2-1280.webp",
+    "alt": "Modo Personalizado com os dois campos de data, o botão Mostrar e o seletor de fuso horário",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "06",
+    "h3": "Escolha seu fuso horário",
+    "html": "<p>Os horários vêm por padrão no horário do Vietnã (GMT+7). Escolha Londres, Nova York, Tóquio, o fuso do seu dispositivo ou outra cidade na caixa <strong>Fuso horário</strong>; os dias se reagrupam pela data nesse fuso e sua escolha fica salva.</p>",
+    "img": "/anh/cong-cu/economic-calendar-time-zone-line-local-date-v2-1280.webp",
+    "alt": "Caixa de fuso horário definida como Nova York, com os blocos de dias reagrupados pela data de Nova York",
+    "w": "1280",
+    "h": "800"
+   }
+  ],
+  "tipsLabel": "Dicas",
+  "tips": "<li>Os dados dos EUA marcados para 8h30 da manhã no horário de Nova York saem às 12:30 UTC enquanto os EUA estão no horário de verão (do segundo domingo de março ao primeiro domingo de novembro) e às 13:30 UTC no inverno. O calendário faz essa troca por você.</li><li>As decisões de juros do Fed saem às 2h da tarde no horário de Nova York, o que corresponde a 18:00 UTC no verão e 19:00 UTC no inverno. Nosso <a href=\"/pt/what-is-fomc-meeting-schedule-2026\">guia das reuniões do FOMC</a> lista todas as datas de 2026.</li><li>A faixa da próxima divulgação no topo sempre faz a contagem regressiva até a divulgação de alto impacto mais próxima das moedas selecionadas, mesmo enquanto você olha outro dia.</li><li>As previsões podem ser revisadas durante a semana; a página recarrega a cada 60 segundos, então basta mantê-la aberta perto da divulgação. Os valores não trazem unidades: as taxas estão em porcentagem e o NFP está em milhares de empregos.</li>"
+ },
+ "tocTitle": "Índice",
+ "article": "<div>\n\n<h2 id=\"what-is-an-economic-calendar\">O que é um calendário econômico?</h2>\n\n<p>Um calendário econômico lista as próximas divulgações de dados e eventos que podem mover os preços — relatórios de emprego, números de inflação, decisões de juros, discursos de bancos centrais. Para o Forex e o ouro, esta é <b>a maior fonte de volatilidade, e a única cujo horário você conhece com antecedência</b>.</p>\n\n<p>Ao contrário da análise técnica, um calendário não prevê a direção. Ele responde a uma pergunta: <em>a que horas o mercado pode dar um salto?</em> Só saber isso já evita a maior parte do estrago em contas que vem de manter uma posição aberta sem querer durante uma divulgação.</p>\n\n<p>Esta página funciona como o <b>calendário econômico de hoje</b> mais o restante desta semana e da próxima: ela abre em hoje, no horário do Vietnã ou no fuso horário que você escolher. Cada linha mostra o horário da divulgação, a moeda, o nível de impacto, o nome do evento e três valores — <b>Atual</b>, <b>Previsão</b> e <b>Anterior</b>. Cobre nove moedas principais (USD, EUR, GBP, JPY, AUD, NZD, CAD, CHF e CNY), por isso atende tanto pares de moedas quanto o ouro.</p>\n\n<h2 id=\"how-to-read-the-table\">Como ler a tabela</h2>\n\n<h3>Nível de impacto</h3>\n\n<p>As três barras coloridas logo antes do nome do evento em cada linha mostram quanta volatilidade se espera que o evento produza:</p>\n\n<ul>\n<li><b>Vermelho — alto impacto.</b> Pode mover o preço de dezenas a centenas de pips em minutos. NFP, CPI e decisões de juros do Fed estão aqui. As três barras ficam vermelhas.</li>\n<li><b>Âmbar — médio.</b> Em geral uma reação curta, de tamanho moderado. Vale anotar se você tem posição na moeda relacionada. As duas primeiras barras ficam âmbar.</li>\n<li><b>Cinza — baixo.</b> Raramente produz movimento relevante. Pode filtrar sem medo. Só a primeira barra fica cinza.</li>\n</ul>\n\n<p>Para ver apenas o grupo vermelho, pressione <b>Somente alto impacto</b> acima da tabela; <b>Média +</b> mantém também o grupo âmbar, e <b>Todos</b> traz de volta todas as linhas.</p>\n\n<h3>Previsão e anterior</h3>\n\n<p>É aqui que muitos traders erram. O mercado <b>não reage ao número absoluto</b> — ele reage à <em>diferença</em> entre o valor atual e a previsão.</p>\n\n<div>\n<p>Se o CPI é previsto em 3.2% e sai exatamente 3.2%, o preço muitas vezes quase não se mexe, mesmo que 3.2% seja uma leitura alta. Mas se a previsão era 3.2% e sai 3.6%, a reação é violenta — porque essa diferença ainda não estava precificada.</p>\n</div>\n\n<p>Dito de outra forma: a previsão já está no preço antes da divulgação. O que move o mercado é a <b>surpresa</b>.</p>\n\n<h3>Lendo o valor atual contra a previsão</h3>\n\n<p>A célula <b>Atual</b> mostra um traço até o horário da divulgação e só é preenchida quando a fonte de dados atualiza. O valor atual fica <b>verde</b> quando sai acima da previsão e <b>vermelho</b> quando sai abaixo. A cor é uma comparação numérica simples, não um julgamento: uma taxa de desemprego dos EUA acima da previsão continua verde, mesmo que o mercado normalmente a leia como sinal de uma economia enfraquecendo.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/economic-calendar-nfp-beat-unemployment-miss-1280.webp\" width=\"1280\" height=\"607\" alt=\"Card de 6 de novembro de 2026 filtrado para divulgações de alto impacto do USD: Non Farm Payrolls atual 165 contra previsão de 65, em verde; Taxa de desemprego 4.1 contra 4.2, em vermelho\"><figcaption>Em 6 de novembro de 2026, o NFP saiu em 165 contra uma previsão de 65 e aparece em verde; a taxa de desemprego saiu em 4.1 contra 4.2 e aparece em vermelho, embora um desemprego menor normalmente seja lido como boa notícia para a economia dos EUA.</figcaption></figure>\n\n<p>Três coisas para ter em mente ao ler os valores:</p>\n\n<ul>\n<li><b>Os valores não trazem unidades.</b> Inflação, taxas de juros e taxa de desemprego estão em porcentagem; o NFP está em milhares de empregos, então 165 significa cerca de 165 mil novos empregos.</li>\n<li><b>Primeiro a previsão, depois o anterior.</b> A diferença para a previsão é a surpresa; a leitura anterior diz se a série está subindo ou caindo. No NFP e no PIB, a leitura anterior costuma ser revisada quando o novo relatório sai.</li>\n<li><b>As linhas já divulgadas esmaecem.</b> Os dias que já passaram trazem um selo Divulgado, e o card de hoje fica contornado para ser fácil de achar.</li>\n</ul>\n\n<p>Para ver isso aplicado a relatórios reais, leia <a href=\"/pt/what-is-us-cpi-how-to-read-cpi-report\">como ler o relatório de CPI dos EUA</a> ou <a href=\"/pt/what-is-nonfarm-payrolls-how-to-read-nfp\">como ler o relatório de NFP dos EUA</a>.</p>\n\n<h2 id=\"the-releases-that-matter-most\">As divulgações que mais importam</h2>\n\n<div>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>Evento</th><th>Frequência</th><th>Move principalmente</th></tr>\n</thead>\n<tbody>\n<tr><td><b>NFP</b> — Payroll não agrícola dos EUA</td><td>Primeira sexta-feira do mês</td><td>USD, ouro, índices dos EUA</td></tr>\n<tr><td><b>CPI</b> — Índice de Preços ao Consumidor</td><td>Mensal</td><td>USD, ouro, expectativas de juros</td></tr>\n<tr><td><b>FOMC</b> — Decisão de juros do Fed</td><td>8× por ano</td><td>Tudo</td></tr>\n<tr><td><b>PCE</b> — Despesas de Consumo Pessoal</td><td>Mensal</td><td>USD — o indicador preferido do Fed</td></tr>\n<tr><td><b>PIB</b> — Crescimento econômico</td><td>Trimestral</td><td>A moeda do país que divulga</td></tr>\n<tr><td><b>PMI</b> — Índice de Gerentes de Compras</td><td>Mensal</td><td>Moeda local, de forma moderada</td></tr>\n<tr><td>Decisões de juros do <b>BCE / BoE / BoJ</b></td><td>Programada</td><td>EUR / GBP / JPY</td></tr>\n</tbody>\n</table></div>\n</div>\n\n<p>Os eventos do FOMC, do PCE e do PIB dos EUA na tabela acima são vinculados automaticamente aos nossos explicativos sobre cada um — um nome de evento sublinhado é clicável. Para uma leitura mais aprofundada das maiores divulgações, veja <a href=\"/pt/what-is-nonfarm-payrolls-how-to-read-nfp\">o que é o Nonfarm Payrolls e como lê-lo</a>, <a href=\"/pt/what-is-fomc-meeting-schedule-2026\">as oito datas das reuniões do FOMC em 2026</a>, <a href=\"/pt/what-is-pce-index-fed-prefers-over-cpi\">por que o Fed prefere o PCE ao CPI</a> e <a href=\"/pt/what-is-gdp-us-gdp-financial-markets\">como os mercados reagem ao PIB dos EUA</a>.</p>\n\n<h2 id=\"three-ways-to-handle-a-major-release\">Três formas de lidar com uma grande divulgação</h2>\n\n<ol>\n<li><b>Fique de fora.</b> Feche as posições ou evite novas entradas por cerca de 15–30 minutos em torno da divulgação. É o que a maioria dos traders disciplinados faz — perder uma oportunidade não custa nada, pegar uma reversão violenta custa dinheiro de verdade.</li>\n<li><b>Entre depois da divulgação.</b> Espere o primeiro candle fechar e deixe o mercado escolher uma direção. Isso evita o vaivém nos dois sentidos, comum nos primeiros 30 segundos.</li>\n<li><b>Mantenha, mas com menos.</b> Se você precisa carregar uma posição durante a divulgação, recalcule o tamanho com um nível de risco mais baixo e alargue o stop para além do ruído.</li>\n</ol>\n\n<div>\n<p><b>O alargamento do spread é o risco esquecido.</b> Em torno de grandes divulgações, os spreads podem se alargar de cinco a dez vezes e as ordens sofrem slippage. Seu stop de 20 pips pode ser executado em 35. É por isso que reduzir o tamanho importa mais do que mover o stop.</p>\n</div>\n\n<p>Se você escolher a opção 3, use a <a href=\"/pt/tools/position-size-calculator\">calculadora de tamanho de posição</a> para recalcular seus lotes com o risco menor — não estime no olho.</p>\n\n<p>Para o CPI em particular, a preparação antes da divulgação, quais pares observar e a colocação do stop em pips estão explicadas passo a passo em <a href=\"/pt/how-to-trade-cpi-news\">como operar as notícias do CPI</a>.</p>\n\n<h2 id=\"how-to-check-today-s-economic-calendar\">Como consultar o calendário econômico de hoje</h2>\n\n<p>Uma rotina curta antes da sessão evita que grandes divulgações peguem você de surpresa:</p>\n\n<ol>\n<li><b>Pressione Hoje e depois Somente alto impacto.</b> O que sobra são os horários em que o preço pode dar um salto brusco durante o dia.</li>\n<li><b>Troque para as moedas que você opera.</b> O calendário começa no USD; para o EURUSD, marque também o EUR, para o USDJPY, o JPY, enquanto o ouro reage principalmente às divulgações do USD.</li>\n<li><b>Anote os horários dos eventos vermelhos.</b> São os momentos de revisar posições abertas, tamanho e stops antes de o número sair.</li>\n<li><b>Volte perto da divulgação.</b> A página recarrega a cada 60 segundos, as previsões podem mudar durante a semana, e a célula Atual só é preenchida depois da divulgação, geralmente alguns minutos depois.</li>\n</ol>\n\n<p>Como regra prática, os dados do Japão, da Austrália, da Nova Zelândia e da China saem durante a manhã asiática, os do Reino Unido e da zona do euro durante a manhã europeia, e os dos EUA da manhã de Nova York até o horário das 2h da tarde do Fed. Por isso, as decisões do Fed caem na madrugada de quinta-feira para os traders na Ásia.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/economic-calendar-high-impact-all-currencies-next-week-1280.webp\" width=\"1280\" height=\"1026\" alt=\"Somente alto impacto e Todas as moedas para 16–22 de novembro de 2026 no horário de Londres: China às 02:00 e 07:00, Reino Unido às 07:00, zona do euro às 10:00, EUA e Canadá às 13:30\"><figcaption>Os dois primeiros dias de 16–22 de novembro de 2026, divulgações de alto impacto de todas as moedas no horário de Londres: China de madrugada, Reino Unido às 07:00, zona do euro às 10:00, EUA e Canadá às 13:30 e Japão pouco antes da meia-noite.</figcaption></figure>\n\n<h2 id=\"mt4-forex-factory-and-investing-com-how-this-calendar-fits\">MT4, Forex Factory e Investing.com: como este calendário se encaixa</h2>\n\n<p>O MT4 não tem uma aba de calendário econômico embutida; o MT5 tem, como a aba Calendário na janela Caixa de ferramentas. Por isso, quem opera no MT4 geralmente mantém um calendário externo, como este, aberto ao lado do gráfico.</p>\n\n<p>Um ponto de atenção ao compará-los: os gráficos do MT4 funcionam no <b>horário do servidor da sua corretora</b>, não no seu horário local. Muitas corretoras configuram seus servidores em GMT+2 no inverno e GMT+3 no verão, o que coloca as divulgações das 8h30 da manhã de Nova York no candle das 15:30 tanto no verão quanto no inverno. O horário do servidor aparece na barra de título da janela Observação do Mercado, então a diferença para o seu relógio é fácil de calcular.</p>\n\n<p>Em comparação com o Forex Factory e o Investing.com — dois calendários tradicionais e muito usados —, o calendário da BackComTrader se diferencia em alguns pontos:</p>\n\n<ul>\n<li><b>Horário local, automaticamente.</b> Os horários são convertidos para o fuso horário do seu dispositivo assim que a página carrega, incluindo as mudanças de horário de verão nos EUA e na Europa.</li>\n<li><b>Foco.</b> Apenas nove moedas principais, filtradas por padrão para o USD — a moeda que move o ouro e a maioria dos pares principais.</li>\n<li><b>Explicativos vinculados.</b> As divulgações do Fed, do PCE e do PIB dos EUA levam direto aos nossos artigos sobre cada uma.</li>\n</ul>\n\n<p>Em troca, ele só olha adiante até o fim da próxima semana, seu histórico começa no fim de novembro de 2026 e não há uma página de histórico de vários anos para cada indicador. Se você precisa disso, o Forex Factory e o Investing.com oferecem mais, e muitos traders usam os dois tipos lado a lado. Os dados aqui vêm do calendário semanal público do Forex Factory (horários, impacto, previsão, anterior) e da Nasdaq (valores atuais); nosso servidor os atualiza a cada 5 minutos, e a cada minuto em torno de divulgações de alto impacto.</p>\n\n<h2 id=\"release-times-and-time-zones\">Horários de divulgação e fusos horários</h2>\n\n<p>A tabela acima é armazenada em UTC e <b>convertida para o seu próprio fuso horário pelo seu navegador</b>, então não é preciso fazer conta de cabeça. Uma ressalva: os EUA e a Europa adotam o horário de verão, então o mesmo evento pode mudar uma hora entre o verão e o inverno. Este calendário pega os horários direto da fonte, então essa mudança já está refletida.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/economic-calendar-fed-decision-and-us-data-times-1280.webp\" width=\"1280\" height=\"945\" alt=\"Divulgações de alto impacto dos EUA de 26 de outubro a 1º de novembro de 2026 no horário de Londres: a decisão de juros do Fed às 18:00 na quarta-feira, 28 de outubro, PCE e PIB às 12:30 em 29 de outubro\"><figcaption>Fim de outubro de 2026, quando os EUA ainda estavam no horário de verão: a decisão do Fed aparece às 18:00 UTC na quarta-feira, 28 de outubro, e as divulgações das 8h30 da manhã de Nova York, como PCE e PIB, às 12:30 UTC.</figcaption></figure>\n\n<p>Os dias são agrupados por data UTC, e a linha acima da barra de datas informa o fuso horário que o seu navegador reporta. Quando um evento cai em um dia diferente do calendário onde você está, uma pequena data local aparece abaixo do horário. Para as divulgações dos EUA, os horários habituais são:</p>\n\n<ul>\n<li><b>8h30 da manhã em Nova York</b> — NFP, CPI, PCE, PIB, vendas no varejo: 12:30 UTC enquanto os EUA estão no horário de verão (do segundo domingo de março ao primeiro domingo de novembro), 13:30 UTC no inverno.</li>\n<li><b>10h da manhã em Nova York</b> — PMIs do ISM, vagas de emprego do JOLTS: 14:00 UTC no verão, 15:00 UTC no inverno.</li>\n<li><b>2h da tarde em Nova York</b> — decisões de juros do Fed: 18:00 UTC no verão, 19:00 UTC no inverno, com a coletiva de imprensa do presidente do Fed 30 minutos depois.</li>\n</ul>\n\n<p>A Europa muda os relógios no último domingo de março e de outubro, com algumas semanas de diferença em relação aos EUA, então nessas semanas de transição a diferença entre as divulgações europeias e as americanas pode ser uma hora menor ou maior que o normal.</p>\n\n</div>",
+ "faq": {
+  "id": "cau-hoi-thuong-gap",
+  "h2": "Perguntas frequentes",
+  "items": [
+   {
+    "q": "Com que frequência este calendário é atualizado?",
+    "a": "Nosso servidor atualiza o calendário a cada 5 minutos, e a cada minuto nos 15 minutos em torno de uma divulgação de alto impacto; uma página aberta recarrega a cada 60 segundos, e o horário da última atualização aparece na linha Ao vivo acima da lista. Os valores atuais vêm da Nasdaq e podem chegar de alguns minutos a algumas dezenas de minutos depois da divulgação, e as previsões podem ser revisadas durante a semana, então, se você opera as notícias, confira de novo perto do horário da divulgação."
+   },
+   {
+    "q": "Por que alguns eventos não têm previsão?",
+    "a": "Alguns eventos não têm um número quantitativo — o discurso do presidente de um banco central, por exemplo, ou reuniões que não publicam um número de destaque. Nesses casos, o impacto vem do que é dito, e não de um valor específico, então não há o que prever."
+   },
+   {
+    "q": "Um evento de alto impacto sempre move o mercado?",
+    "a": "Não. Se o valor atual coincide com a previsão, a reação costuma ser branda, porque tudo já estava precificado. A classificação de impacto reflete o potencial de volatilidade, não uma garantia dela."
+   },
+   {
+    "q": "Quais moedas devo acompanhar?",
+    "a": "No mínimo, as duas moedas dos pares que você opera. Se você opera o EURUSD, tanto as divulgações do USD quanto as do EUR são relevantes. O ouro, em particular, é muito influenciado pelas notícias do USD e pelas expectativas de juros dos EUA, então as divulgações dos EUA importam mesmo que você não opere nenhum par de moedas."
+   },
+   {
+    "q": "Posso usar este calendário com o MT4?",
+    "a": "Sim. O MT4 não tem calendário econômico embutido, então mantenha esta página aberta ao lado do gráfico. Só lembre que o calendário mostra o fuso horário que você escolheu (horário do Vietnã por padrão), enquanto os gráficos do MT4 funcionam no horário do servidor da sua corretora — confira o relógio do servidor na barra de título da Observação do Mercado e ajuste pela diferença para achar o candle da divulgação."
+   },
+   {
+    "q": "Por que o valor atual às vezes fica verde e às vezes vermelho?",
+    "a": "O valor atual fica verde quando é melhor que a previsão para a moeda e vermelho quando é pior; quando não há previsão, ele é comparado com a leitura anterior. Para leituras em que menor é melhor, como a taxa de desemprego ou os pedidos de seguro-desemprego, um valor acima da previsão aparece em vermelho. A cor é só uma dica rápida: o que importa é o tamanho da diferença para a previsão e qual indicador o mercado está observando."
+   },
+   {
+    "q": "Inclui a próxima semana?",
+    "a": "Sim. Pressione Próxima semana para ver a semana que vem; ela costuma ser preenchida no fim de semana (sábado ou domingo), e antes disso aparecem apenas alguns eventos agendados com antecedência. As semanas passadas continuam disponíveis em Personalizado, com seus valores atuais."
+   }
+  ]
+ },
+ "app": {
+  "eyebrow": "App BackComTrader",
+  "title": "Acompanhe seus rebates todos os dias",
+  "text": "Cada rebate fica visível por corretora e por dia. Gerencie sua carteira e seus saques em um só lugar.",
+  "cta": "Abrir o App BackComTrader",
+  "href": "/app/register"
+ },
+ "more": {
+  "title": "Mais ferramentas",
+  "items": [
+   {
+    "href": "/pt/tools/forex-market-hours",
+    "label": "Horário do mercado Forex",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z\"></path><path d=\"M12 7v5l3 2\"></path></svg>"
+   },
+   {
+    "href": "/pt/tools/position-size-calculator",
+    "label": "Calculadora de tamanho de posição",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h12v18H6z\"></path><path d=\"M9 7h6\"></path><path d=\"M9 11h.01\"></path><path d=\"M12 11h.01\"></path><path d=\"M15 11h.01\"></path><path d=\"M9 14.5h.01\"></path><path d=\"M12 14.5h.01\"></path><path d=\"M15 14.5h.01\"></path><path d=\"M9 18h6\"></path></svg>"
+   },
+   {
+    "href": "/pt/tools/candlestick-patterns",
+    "label": "Padrões de candlestick",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 3v3\"></path><path d=\"M8 15v6\"></path><path d=\"M16 4v5\"></path><path d=\"M16 17v3\"></path><path d=\"M5 6h6v9H5z\"></path><path d=\"M13 9h6v8h-6z\"></path></svg>"
+   },
+   {
+    "href": "/pt/tools/fear-greed-index",
+    "label": "Índice de Medo e Ganância",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 17a8 8 0 1 1 16 0\"></path><path d=\"M12 17l4-5\"></path><path d=\"M4 17h2\"></path><path d=\"M18 17h2\"></path></svg>"
+   },
+   {
+    "href": "/pt/so-sanh-hoan-phi-cac-san",
+    "label": "Comparar rebates das corretoras",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"></path><path d=\"M6 17v-6\"></path><path d=\"M11 17V6\"></path><path d=\"M16 17v-9\"></path><path d=\"M20 17v-3\"></path></svg>"
+   },
+   {
+    "href": "/pt/tools/account-checker",
+    "label": "Verificador de conta",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>"
+   }
+  ],
+  "all": {
+   "label": "Ver todas as ferramentas",
+   "href": "/pt/tools"
+  }
+ },
+ "toc": {
+  "label": "Índice",
+  "items": [
+   {
+    "href": "#how-to-use",
+    "label": "Como usar o calendário econômico"
+   },
+   {
+    "href": "#what-is-an-economic-calendar",
+    "label": "O que é um calendário econômico?"
+   },
+   {
+    "href": "#how-to-read-the-table",
+    "label": "Como ler a tabela"
+   },
+   {
+    "href": "#the-releases-that-matter-most",
+    "label": "As divulgações que mais importam"
+   },
+   {
+    "href": "#three-ways-to-handle-a-major-release",
+    "label": "Três formas de lidar com uma grande divulgação"
+   },
+   {
+    "href": "#how-to-check-today-s-economic-calendar",
+    "label": "Como consultar o calendário econômico de hoje"
+   },
+   {
+    "href": "#mt4-forex-factory-and-investing-com-how-this-calendar-fits",
+    "label": "MT4, Forex Factory e Investing.com: como este calendário se encaixa"
+   },
+   {
+    "href": "#release-times-and-time-zones",
+    "label": "Horários de divulgação e fusos horários"
+   }
+  ]
+ }
+}

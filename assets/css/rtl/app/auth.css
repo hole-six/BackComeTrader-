@@ -1,0 +1,16 @@
+:where(html[dir=rtl]) .au-bg i:nth-child(1){left:auto;right:-12%}
+:where(html[dir=rtl]) .au-bg i:nth-child(2){left:auto;right:30%}
+:where(html[dir=rtl]) .au-bg i:nth-child(3){right:auto;left:-15%}
+:where(html[dir=rtl]) .au-side::before{left:auto;right:50%;transform:translateX(50%)}
+:where(html[dir=rtl]) .au-pw .au-in{padding-right:0;padding-left:2.75rem}
+:where(html[dir=rtl]) .au-eye{right:auto;left:.5rem}
+:where(html[dir=rtl]) .au-clear{right:auto;left:.625rem}
+:where(html[dir=rtl]) .au-switch-t::after{left:auto;right:2px}
+:where(html[dir=rtl]) .au-switch input:checked + .au-switch-t::after{transform:translateX(-16px)}
+:where(html[dir=rtl]) .au-cc{border-right:0;border-left:1px solid var(--ap-line)}
+:where(html[dir=rtl]) .au-at > span{left:auto;right:.875rem}
+:where(html[dir=rtl]) .au-at .au-in{padding-left:0;padding-right:2rem}
+:where(html[dir=rtl]) .au-hero-fx i:nth-child(1){left:auto;right:-10%;transform:skewX(24deg)}
+:where(html[dir=rtl]) .au-hero-fx i:nth-child(2){left:auto;right:18%}
+:where(html[dir=rtl]) .au-proof{padding:.5rem .5rem .5rem 1.125rem}
+:where(html[dir=rtl]) .au-partners-track > div{padding-right:0;padding-left:2.25rem}

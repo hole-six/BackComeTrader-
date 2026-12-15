@@ -1,14 +1,76 @@
 // T4-tools shared helpers (not a page: default export returns no routes).
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { applySeo, faqPage, howTo, softwareApplication } from '../../lib/seo.mjs';
+import { readableLangFile, uiDict, readDict, hrefFor, normLang, ROOT as I18N_ROOT, STRUCT_RE } from '../../lib/i18n.mjs';
+import { NEW_LANG_CODES, langUrl } from '../../lib/lang-pages.mjs';
 
 export default async function () { return []; }
 
+// ---- language layer of the tools pages --------------------------------------------------------------------------------
+// The wording that used to sit in this folder as { vi, en } tables lives in src/data/<code>/ui-tools.json (flat "dotted.key": "text";
+// English <- the language file, so a key a language does not translate shows English). tt(lang, 'gold') rebuilds the nested object a
+// table had ("a.b.c" -> a.b.c, "x.0 x.1" -> array), tl(lang)('key', vars) reads one string. The long page bodies stay data files:
+// src/data/tools/pages/<code>.<name>.json, messages.<code>.json, account.<code>.json, candlestick.<code>.json.
+export const TOOLS_DICT = 'ui-tools.json';
+const treeCache = new Map();
+const toTree = (flat) => {
+  const root = {};
+  for (const [k, v] of Object.entries(flat)) {
+    const parts = k.split('.'); let o = root;
+    for (let i = 0; i < parts.length - 1; i++) o = (o[parts[i]] && typeof o[parts[i]] === 'object') ? o[parts[i]] : (o[parts[i]] = {});
+    o[parts[parts.length - 1]] = v;
+  }
+  const arr = (n) => {
+    if (!n || typeof n !== 'object') return n;
+    for (const k of Object.keys(n)) n[k] = arr(n[k]);
+    const ks = Object.keys(n);
+    return ks.length && ks.every((k) => /^\d+$/.test(k)) ? ks.sort((a, b) => a - b).map((k) => n[k]) : n;
+  };
+  return arr(root);
+};
+/** The entries "<prefix>.*" of the tools dictionary as the nested object / array the old inline table had. Fresh copy on every call. */
+export function tt(lang, prefix) {
+  const c = normLang(lang), k = c + '|' + prefix;
+  if (!treeCache.has(k)) {
+    const d = uiDict(c, TOOLS_DICT), en = uiDict('en', TOOLS_DICT), p = prefix + '.', flat = {};
+    for (const key of Object.keys(d)) {
+      if (!key.startsWith(p)) continue;
+      // links are structure: a translated language takes the English one and rewrites /en/x -> /<code>/x
+      flat[key.slice(p.length)] = c !== 'en' && c !== 'vi' && STRUCT_RE.test(key) ? hrefFor(c, en[key] ?? d[key]) : d[key];
+    }
+    treeCache.set(k, toTree(flat));
+  }
+  return structuredClone(treeCache.get(k));
+}
+/** page-config block with the strings a browser script holds inline for vi / en: only translated languages carry it ({ x: {...} }), so vi / en pages stay byte-identical. */
+export const jsx = (lang, prefix, extra = {}) => (lang === 'vi' || lang === 'en' ? {} : { x: { ...tt(lang, prefix), ...Object.fromEntries(Object.entries(extra).map(([k, p]) => [k, tt(lang, p)])) } });
+/** t(key, vars) over the tools dictionary ({name} placeholders). A missing key gives ''. */
+export const tl = (lang) => { const d = uiDict(lang, TOOLS_DICT); return (key, vars) => { const v = d[key]; return v === undefined ? '' : vars ? String(v).replace(/\{(\w+)\}/g, (m, n) => (vars[n] === undefined ? m : vars[n])) : v; }; };
+
+// A language other than vi / en gets a tool page when its translated data exists: src/data/tools/pages/<code>.<name>.json
+// (gold price: its own text lives in the dictionary, so a language file with "gold.title" is enough).
+const PAGE_DATA = { hub: 'hub', candlestick: 'candlestick', feargreed: 'feargreed', econcal: 'econcal', sessions: 'sessions', account: 'account', lotsize: 'lotsize' };
+export const toolHas = (code, key) => (key === 'gold' ? Object.hasOwn(readDict(code, TOOLS_DICT), 'gold.title') : !!PAGE_DATA[key] && existsSync(join(I18N_ROOT, 'src/data/tools/pages', `${code}.${PAGE_DATA[key]}.json`)));
+/** Languages a tool page module builds: vi, en (always) + every translated language that has the page's data. */
+export const toolLangs = (ctx, key) => (ctx.langs.includes('vi') && ctx.langs.includes('en') ? [...ctx.langs, ...NEW_LANG_CODES.filter((c) => toolHas(c, key))] : ctx.langs);
+
+const NEWC = new Set(NEW_LANG_CODES);
+// /en/x -> /<code>/x for every translated language inside a data file (whole-string links and href="..." in HTML strings)
+const relink = (v, code) => {
+  if (typeof v === 'string') return hrefFor(code, v).replace(/(href=")(\/(?:en|app)(?:[/?#][^"]*)?)(")/g, (m, a, h, z) => a + hrefFor(code, h) + z);
+  if (Array.isArray(v)) return v.map((x) => relink(x, code));
+  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, relink(x, code)]));
+  return v;
+};
+
 export const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+// per-language files (messages.<lang>.json, pages/<lang>.hub.json ...): a language without its own file reads the English one
 export function readJSON(ctx, rel) {
-  return JSON.parse(readFileSync(join(ctx.root, rel), 'utf8'));
+  const data = JSON.parse(readFileSync(readableLangFile(join(ctx.root, rel)), 'utf8'));
+  const code = (/(?<=[./\\])([a-z]{2})(?=\.)/.exec(rel) || [])[1];
+  return code && NEWC.has(code) ? relink(data, code) : data;
 }
 
 // backcom.io titleCase(): uppercase the first letter of every word (vi-VN locale rules)
@@ -16,8 +78,9 @@ export function titleCase(s) {
   return s ? s.replace(/(?<![\p{L}\p{N}'’])(?<![\p{L}\p{N}]\.)(\p{L})/gu, (c) => c.toLocaleUpperCase('vi-VN')) : s;
 }
 
-// Route map (source slugs differ per language)
-export const ROUTES = {
+// Route map (source slugs differ per language). A translated language uses /<code> + the English path (ROUTES.x.ko).
+const routeView = (o) => new Proxy(o, { get: (t, k) => (k in t || typeof k !== 'string' || !NEWC.has(k) ? t[k] : langUrl(k, t.en)) });
+const ROUTE_TABLE = {
   hub: { vi: '/vi/tools', en: '/en/tools' },
   candlestick: { vi: '/vi/tools/candlestick-patterns', en: '/en/tools/candlestick-patterns' },
   feargreed: { vi: '/vi/tools/chi-so-so-hai-tham-lam', en: '/en/tools/fear-greed-index' },
@@ -28,7 +91,8 @@ export const ROUTES = {
   chart: { vi: '/vi/tools/chart', en: '/en/tools/chart' },
   gold: { vi: '/vi/gia-vang', en: '/en/gold-price' },
 };
-export const alts = (key) => ({ vi: ROUTES[key].vi, en: ROUTES[key].en });
+export const ROUTES = Object.fromEntries(Object.entries(ROUTE_TABLE).map(([k, v]) => [k, routeView(v)]));
+export const alts = (key) => ({ vi: ROUTES[key].vi, en: ROUTES[key].en, ...Object.fromEntries(NEW_LANG_CODES.filter((c) => toolHas(c, key)).map((c) => [c, ROUTES[key][c]])) });
 
 // local image paths for source assets
 export const localImg = (src = '') => src
@@ -52,29 +116,8 @@ export const ICON = {
 };
 
 // featureList for the WebApplication node of each tool (docs/seo/SPEC.md §3 "Tool page"). Plain capability statements:
-// no ratings, no superlatives, no performance claims. Counts that depend on data are computed from the data (functions).
-export const FEATURES = {
-  lotsize: {
-    vi: ['Tính khối lượng lot từ số dư, % rủi ro và cắt lỗ', 'Cắt lỗ theo pip hoặc theo giá vào và giá dừng', 'EURUSD, GBPUSD, AUDUSD, NZDUSD, USDJPY, USDCHF, USDCAD, XAUUSD', 'Số tiền rủi ro, giá trị pip và mức lỗ khi chạm cắt lỗ'],
-    en: ['Lot size from balance, risk % and stop loss', 'Stop by pips or by entry and stop price', 'EURUSD, GBPUSD, AUDUSD, NZDUSD, USDJPY, USDCHF, USDCAD, XAUUSD', 'Risk amount, pip value and loss at the stop'],
-  },
-  econcal: {
-    vi: ['Lịch tin kinh tế trực tiếp, số thực tế tự cập nhật', 'Đếm ngược tới tin tác động cao kế tiếp', 'Lọc theo mức tác động, đồng tiền và tìm theo tên', 'Xem hôm qua, hôm nay, ngày mai, tuần này, tuần sau hoặc khoảng ngày tự chọn', 'Giờ Việt Nam mặc định, đổi được múi giờ'],
-    en: ['Live economic calendar with actuals that update on their own', 'Countdown to the next high-impact release', 'Filter by impact and currency, search by name', 'Yesterday, today, tomorrow, this week, next week or a custom range', 'Vietnam time by default, any time zone on request'],
-  },
-  sessions: {
-    vi: ['Trạng thái phiên Sydney, Tokyo, London, New York', 'Quy đổi theo múi giờ, tự xử lý giờ mùa hè', 'Thời gian giao nhau giữa các phiên và mức hoạt động theo 15 phút', 'Đếm ngược tới giờ mở và đóng phiên'],
-    en: ['Sydney, Tokyo, London and New York session status', 'Converted to any time zone with daylight saving handled', 'Session overlaps and a 15-minute activity profile', 'Countdowns to each open and close'],
-  },
-  candlestick: {
-    vi: (n) => [n + ' mô hình nến và mô hình giá', 'Tìm theo tên tiếng Việt, tiếng Anh và tên gọi khác', 'Biểu đồ ví dụ có điểm vào lệnh, cắt lỗ và chốt lời', 'Mức độ tin cậy và 4 bước giao dịch cho từng mô hình'],
-    en: (n) => [n + ' candlestick and chart patterns', 'Search by Vietnamese or English name and aliases', 'Example chart with entry, stop loss and take profit', 'Reliability level and 4 trading steps for each pattern'],
-  },
-  feargreed: {
-    vi: ['Chỉ số Sợ hãi & Tham lam crypto, cập nhật ~15 phút', 'So sánh với hôm qua, tuần trước và tháng trước', 'Biểu đồ lịch sử 7 ngày, 30 ngày và 1 năm', 'Dữ liệu CoinMarketCap — cùng chỉ số trên Binance'],
-    en: ['Crypto Fear & Greed Index, updated ~every 15 min', 'Comparison with yesterday, last week and last month', 'History chart: 7 days, 30 days and 1 year', 'CoinMarketCap data — the same index Binance shows'],
-  },
-};
+// no ratings, no superlatives, no performance claims. Text: ui-tools.json "features.<tool>.<n>" ({n} = pattern count for candlestick).
+export const featuresFor = (key, lang, n) => { const f = tt(lang, 'features.' + key); return Array.isArray(f) ? f.map((x) => String(x).replace('{n}', n)) : undefined; };
 
 // SEO wiring for one tool page (docs/seo/INTEGRATION.md, T4): WebPage + breadcrumbs + WebApplication + the visible FAQ
 // (+ HowTo when the guide shows numbered steps). The visible title, description and H1 stay exactly as cloned.
@@ -107,8 +150,6 @@ export const museImg = (name, size = 64, cls = '', eager = false) => `<img class
 export const MUSE_KEY = { lotsize: 'position-size', econcal: 'economic-calendar', sessions: 'market-hours', candlestick: 'candlestick', feargreed: 'fear-greed', account: 'account-check' };
 // Section index "01 / Eyebrow" (S2)
 export const kick = (n, label) => `<p class="v3-kicker"><span class="v3-kicker__n">${String(n).padStart(2, '0')} /</span>${esc(label)}</p>`;
-const BAND_CHIPS = { vi: ['Miễn phí', 'Không cần đăng ký', 'Chạy ngay trên trình duyệt'], en: ['Free', 'No sign-up', 'Runs in your browser'] };
-const BAND_KICK = { vi: 'Công cụ BackComTrader', en: 'BackComTrader tool' };
 const CHECK = '<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg>';
 
 // Tool header band (§12.6): full-bleed band, centred crumbs, Muse medallion on a lit ring, centred H1 + lead, pill chips.
@@ -117,9 +158,9 @@ export function toolBand({ lang, key, crumbsHtml, h1, lead, howto, kicker }) {
   return `<header class="tl3-band"><div aria-hidden="true" class="tl3-band__fx"><span class="tl3-band__ring"></span><span class="tl3-band__grid"></span></div>
 <div class="v3-wrap tl3-band__in">${crumbsHtml}
 <div class="tl3-medal" aria-hidden="true">${museImg(MUSE_KEY[key] || 'calculator', 96, 'tl3-medal__img', true)}</div>
-<p class="v3-kicker tl3-band__k"><span class="v3-kicker__n">${esc(lang === 'vi' ? 'Công cụ' : 'Tool')} /</span>${esc(kicker || BAND_KICK[lang])}</p>
+<p class="v3-kicker tl3-band__k"><span class="v3-kicker__n">${esc(tl(lang)('common.tool'))} /</span>${esc(kicker || tl(lang)('common.kicker'))}</p>
 <h1 class="tl3-h1">${esc(h1)}</h1>${lead ? `<p class="tl-lead tl3-lead">${esc(lead)}</p>` : ''}
-<ul class="tl3-chips" data-md-skip>${BAND_CHIPS[lang].map((c) => `<li class="v3-chip">${CHECK}${esc(c)}</li>`).join('')}${howto ? `<li><a href="${esc(howto.href)}" class="tl-howto v3-chip">${esc(howto.label)}${ICON.down}</a></li>` : ''}</ul>
+<ul class="tl3-chips" data-md-skip>${tt(lang, 'common.chips').map((c) => `<li class="v3-chip">${CHECK}${esc(c)}</li>`).join('')}${howto ? `<li><a href="${esc(howto.href)}" class="tl-howto v3-chip">${esc(howto.label)}${ICON.down}</a></li>` : ''}</ul>
 </div></header>`;
 }
 
@@ -158,7 +199,7 @@ export function relatedStrip(d, n = 4) {
 // (control rail + result hero, laid out per tool in tools.css) → 8/4 article + sticky rail → related-tools bento strip.
 // The /app tool pages embed this page's tool by matching `<section class="bct-tool tl-tool"…</section>` directly followed by
 // `<div class="bct-below">` (src/pages/app/tools.mjs), so that class string and adjacency are kept on purpose.
-export function toolPage(ctx, { lang, key, d, tool, toolAttr, js = [], head = '', extraBelow = '', features = FEATURES[key] && FEATURES[key][lang] }) {
+export function toolPage(ctx, { lang, key, d, tool, toolAttr, js = [], head = '', extraBelow = '', features = featuresFor(key, lang) }) {
   const url = ROUTES[key][lang];
   const g = d.guide;
   const mobileToc = (!d.articleNested && d.toc) ? `<div class="tl-mt14"><nav aria-label="${esc(d.tocTitle || d.toc.label)}" class="tl-toc-inline"><p>${esc(d.tocTitle || d.toc.label)}</p><ol class="bct-toc">${d.toc.items.filter((t) => !g || t.href !== '#' + g.id).map((t) => `<li><a href="${esc(t.href)}">${esc(t.label)}</a></li>`).join('')}</ol></nav></div>` : '<div class="tl-mt14"></div>';
@@ -196,7 +237,7 @@ export function supportedText(s, lang) {
   if (typeof s !== 'string') return s;
   let out = s.replace(LIST_RE, (run) => {
     const names = run.replace(/(?:…| and more)$/, '').split(', ').filter((n) => isSupported(n));
-    return names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} ${lang === 'vi' ? 'và' : 'and'} ${names[names.length - 1]}`;
+    return names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} ${tl(lang)('common.and')} ${names[names.length - 1]}`;
   });
   if (!kindSupported('crypto')) {
     out = out.replace(/part of the fees you pay on a linked exchange still <b>comes back to you as a rebate through BackComTrader<\/b>\. See the <a href="\/en\/exchange">list of crypto exchanges with rebates<\/a> for the rate on each one\./,

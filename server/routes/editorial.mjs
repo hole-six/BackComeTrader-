@@ -2,21 +2,27 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { assertValid, body, idParam, requireAdmin } from '../lib/api.mjs';
 import { HttpError, ok, redirect } from '../lib/http.mjs';
+import { LANGS, LANG_CODES } from '../lib/langs.mjs';
 
 const kinds = new Set(['blog', 'library', 'academy']);
-const locales = new Set(['vi', 'en']);
+// every registry language (src/config/langs.mjs); entries of one kind that share translation_group are translations of each other
+const locales = new Set(LANG_CODES);
+const groupRe = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const statuses = new Set(['draft', 'published']);
 const adminPath = '/api/admin/editorial';
 const pagePath = '/api/editorial/:locale/:kind';
 const title = { vi: { blog: 'Bài viết mới', library: 'Sách và tài liệu mới', academy: 'Bài học mới' },
   en: { blog: 'New articles', library: 'New books and resources', academy: 'New lessons' } };
+const titleOf = (locale, kind) => (title[locale] || title.en)[kind];
+// the user app lives at /app (en), /vi/app and /<code>/app
+const appPrefix = (locale) => (locale === 'en' ? '/app' : `/${locale}/app`);
 
 function escape(value) {
   return String(value ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
 }
 
 function catalogUrl(locale, kind) {
-  if (kind === 'academy') return `${locale === 'vi' ? '/vi' : ''}/app/hoc-vien`;
+  if (kind === 'academy') return `${appPrefix(locale)}/hoc-vien`;
   return `/${locale}/${kind === 'library' ? 'library/books' : 'blog'}`;
 }
 
@@ -34,7 +40,7 @@ function renderBlogSearch(rows, query) {
     if (!terms.every((term) => primary.includes(term) || secondary.includes(term))) return [];
     return [{
       titleMatch: terms.every((term) => primary.includes(term)),
-      t: row.title, u: entryUrl(row), e: row.summary, i: `/assets/img/brand/og-home-${row.locale}.jpg`,
+      t: row.title, u: entryUrl(row), e: row.summary, i: `/assets/img/brand/og-home-${LANGS[row.locale]?.full ? row.locale : 'en'}.jpg`,
       d: new Date(row.published_at).toISOString().slice(0, 10),
       m: Math.max(1, Math.ceil(row.content.split(/\s+/).length / 220)),
     }];
@@ -57,11 +63,15 @@ function formatText(text) {
   }).join('\n');
 }
 
+function intlLocale(locale) {
+  try { return new Intl.DateTimeFormat(LANGS[locale]?.html || 'en-GB').resolvedOptions().locale; } catch { return 'en-GB'; }
+}
+
 function renderEntry(entry) {
   const vi = entry.locale === 'vi';
   const back = catalogUrl(entry.locale, entry.kind);
   const when = entry.published_at ? new Date(entry.published_at) : null;
-  const byline = [entry.author, when && new Intl.DateTimeFormat(vi ? 'vi-VN' : 'en-GB', {
+  const byline = [entry.author, when && new Intl.DateTimeFormat(vi ? 'vi-VN' : intlLocale(entry.locale), {
     dateStyle: 'long', timeZone: 'Asia/Ho_Chi_Minh',
   }).format(when)].filter(Boolean).map(escape).join(' · ');
   return `<article><a class="bct-editorial-back" href="${back}">${vi ? '← Về danh mục' : '← Back to catalogue'}</a>
@@ -72,7 +82,7 @@ ${entry.source_url ? `<p><a class="bct-editorial-source" href="${escape(entry.so
 
 function renderCatalog(rows, locale, kind) {
   if (!rows.length) return '';
-  return `<section class="bct-editorial-list"${kind === 'library' ? ' data-catalog-section' : ' '} aria-labelledby="bct-editorial-latest"><h2 id="bct-editorial-latest">${title[locale][kind]}</h2><ul>
+  return `<section class="bct-editorial-list"${kind === 'library' ? ' data-catalog-section' : ' '} aria-labelledby="bct-editorial-latest"><h2 id="bct-editorial-latest">${titleOf(locale, kind)}</h2><ul>
 ${rows.map((row) => `<li data-catalog-item="${escape([row.title, row.author, row.summary].join(' '))}"><a href="${entryUrl(row)}"><strong>${escape(row.title)}</strong><small>${escape(row.summary)}</small></a></li>`).join('\n')}</ul></section>`;
 }
 
@@ -96,10 +106,12 @@ function validateDraft(raw, existing) {
     slug: existing?.slug ?? value('slug'), title: value('title'), summary: value('summary'),
     content: value('content').replace(/\r\n?/g, '\n'), author: value('author'),
     source_url: value('source_url'), status: value('status') || 'draft',
+    translation_group: value('translation_group') || null,
   };
   const errors = {};
   if (!kinds.has(draft.kind)) errors.kind = ['invalid'];
   if (!locales.has(draft.locale)) errors.locale = ['invalid'];
+  if (draft.translation_group && (!groupRe.test(draft.translation_group) || draft.translation_group.length > 100)) errors.translation_group = ['invalid'];
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(draft.slug) || draft.slug.length > 100) errors.slug = ['invalid'];
   if (!draft.title || draft.title.length > 160) errors.title = ['invalid'];
   if (!draft.summary || draft.summary.length > 320) errors.summary = ['invalid'];
@@ -118,7 +130,7 @@ function validateDraft(raw, existing) {
 
 export function registerEditorialRoutes(route, app) {
   const { db, config } = app;
-  const fields = 'id, kind, locale, slug, title, summary, author, status, updated_at, published_at';
+  const fields = 'id, kind, locale, slug, title, summary, author, status, updated_at, published_at, translation_group';
   const byId = db.prepare('SELECT * FROM editorial_entries WHERE id = ?');
   const lookup = (ctx) => {
     const entry = byId.get(idParam(ctx));
@@ -148,6 +160,22 @@ export function registerEditorialRoutes(route, app) {
       .all(...where, perPage, (page - 1) * perPage);
     ok(ctx.res, { entries: rows.map(shape), total, lastPage });
   });
+  // Translation matrix for the admin editor: one row per translation group (and per unlinked entry), one cell per language
+  // that has an entry: { id, slug, title, status }. Languages with no cell are "missing".
+  route('GET', `${adminPath}/translations`, (ctx) => {
+    requireAdmin(app, ctx, 'site.write');
+    const kind = ctx.url.searchParams.get('kind');
+    if (!kinds.has(kind)) throw new HttpError(422, 'invalid_kind');
+    const rows = db.prepare('SELECT id, locale, slug, title, status, translation_group, updated_at FROM editorial_entries WHERE kind = ? ORDER BY updated_at DESC, id DESC LIMIT 2000').all(kind);
+    const groups = new Map();
+    for (const r of rows) {
+      const key = r.translation_group || `#${r.id}`;
+      if (!groups.has(key)) groups.set(key, { group: r.translation_group, langs: {}, updated_at: r.updated_at });
+      const g = groups.get(key);
+      if (!g.langs[r.locale]) g.langs[r.locale] = { id: r.id, slug: r.slug, title: r.title, status: r.status };
+    }
+    ok(ctx.res, { languages: LANG_CODES, groups: [...groups.values()] });
+  });
   route('GET', `${adminPath}/:id`, (ctx) => {
     requireAdmin(app, ctx, 'site.write');
     ok(ctx.res, shape(lookup(ctx)));
@@ -157,9 +185,9 @@ export function registerEditorialRoutes(route, app) {
     const entry = validateDraft(await body(ctx, 768 * 1024));
     const now = app.now();
     const result = db.prepare(`INSERT INTO editorial_entries
-      (kind, locale, slug, title, summary, content, author, source_url, status, created_at, updated_at, published_at)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).run(entry.kind, entry.locale, entry.slug, entry.title, entry.summary,
-      entry.content, entry.author, entry.source_url, entry.status, now, now, entry.status === 'published' ? now : null);
+      (kind, locale, slug, title, summary, content, author, source_url, status, created_at, updated_at, published_at, translation_group)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).run(entry.kind, entry.locale, entry.slug, entry.title, entry.summary,
+      entry.content, entry.author, entry.source_url, entry.status, now, now, entry.status === 'published' ? now : null, entry.translation_group);
     record(ctx, actor, entry.status === 'published' ? 'publish' : 'create', result.lastInsertRowid);
     ok(ctx.res, shape(byId.get(result.lastInsertRowid)), 'created', 201);
   });
@@ -170,9 +198,11 @@ export function registerEditorialRoutes(route, app) {
     const entry = validateDraft(raw, previous);
     const now = app.now();
     const published = entry.status === 'published' ? (previous.published_at ?? now) : null;
+    // translation_group: omitted in the body = keep; '' / null = unlink
+    const group = 'translation_group' in raw ? entry.translation_group : previous.translation_group;
     db.prepare(`UPDATE editorial_entries SET title = ?, summary = ?, content = ?, author = ?, source_url = ?, status = ?,
-      updated_at = ?, published_at = ? WHERE id = ?`).run(entry.title, entry.summary, entry.content, entry.author,
-      entry.source_url, entry.status, now, published, previous.id);
+      updated_at = ?, published_at = ?, translation_group = ? WHERE id = ?`).run(entry.title, entry.summary, entry.content, entry.author,
+      entry.source_url, entry.status, now, published, group, previous.id);
     const action = previous.status === entry.status ? 'update' : entry.status === 'published' ? 'publish' : 'unpublish';
     record(ctx, actor, action, previous.id);
     ok(ctx.res, shape(byId.get(previous.id)), 'updated');
@@ -198,7 +228,7 @@ export function registerEditorialRoutes(route, app) {
     if (kind !== 'academy') return true;
     const session = app.sessions.peek(ctx.cookies);
     const user = session && app.users.byId(session.user_id);
-    const prefix = locale === 'vi' ? '/vi/app' : '/app';
+    const prefix = appPrefix(locale);
     if (!user || user.status !== 'active') {
       redirect(ctx.res, `${prefix}/login?callbackUrl=${encodeURIComponent(next)}`);
       return false;
@@ -230,7 +260,9 @@ export function registerEditorialRoutes(route, app) {
     const entry = db.prepare(`SELECT * FROM editorial_entries WHERE locale = ? AND kind = ? AND slug = ? AND status = 'published'`).get(locale, kind, slug);
     if (!entry) throw new HttpError(404, 'not_found');
     const academy = kind === 'academy';
-    const template = await readFile(join(staticRoot, '_editorial', locale, academy ? 'academy' : 'public', 'index.html'), 'utf8');
+    // a language without its own shell (not built yet) uses the English one
+    const shell = async (l) => readFile(join(staticRoot, '_editorial', l, academy ? 'academy' : 'public', 'index.html'), 'utf8');
+    const template = await shell(locale).catch(async (e) => { if (locale === 'en') throw e; return shell('en'); });
     let html = template.replaceAll('BCT_EDITORIAL_TITLE', () => escape(entry.title))
       .replaceAll('BCT_EDITORIAL_DESCRIPTION', () => escape(entry.summary))
       .replaceAll('/BCT_EDITORIAL_URL', () => url)
@@ -242,8 +274,16 @@ export function registerEditorialRoutes(route, app) {
         dateModified: new Date(entry.updated_at).toISOString(), ...(entry.author ? { author: { '@type': 'Person', name: entry.author } } : {}),
       };
       const ld = JSON.stringify(schema).replace(/</g, '\\u003c');
+      // hreflang between the published translations of one entry (same translation_group)
+      const siblings = entry.translation_group
+        ? db.prepare(`SELECT locale, slug FROM editorial_entries WHERE kind = ? AND translation_group = ? AND status = 'published' ORDER BY locale`).all(kind, entry.translation_group)
+        : [];
+      const alt = siblings.length > 1
+        ? siblings.map((s) => `<link rel="alternate" hreflang="${escape(LANGS[s.locale]?.html || s.locale)}" href="${escape(config.appOrigin + entryUrl({ kind, locale: s.locale, slug: s.slug }))}">`).join('')
+          + (siblings.find((s) => s.locale === 'en') ? `<link rel="alternate" hreflang="x-default" href="${escape(config.appOrigin + entryUrl({ kind, locale: 'en', slug: siblings.find((s) => s.locale === 'en').slug }))}">` : '')
+        : '';
       html = html.replace('<meta name="robots" content="noindex" data-editorial-template>', '')
-        .replace('</head>', () => `<script type="application/ld+json">${ld}</script></head>`);
+        .replace('</head>', () => `${alt}<script type="application/ld+json">${ld}</script></head>`);
     }
     sendPage(ctx.res, html, { privatePage: academy });
   });

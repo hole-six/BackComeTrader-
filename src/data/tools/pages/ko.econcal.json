@@ -1,0 +1,211 @@
+{
+ "title": "오늘의 경제 캘린더, 내 시간대 기준 | BackComTrader",
+ "description": "베트남 시간 또는 원하는 시간대로 보는 실시간 경제 캘린더: 9개 통화의 NFP, CPI, FOMC, GDP 발표, 다음 발표까지 카운트다운, 자동으로 갱신되는 실제 수치.",
+ "crumbs": [
+  {
+   "label": "홈",
+   "href": "/ko"
+  },
+  {
+   "label": "도구",
+   "href": "/ko/tools"
+  },
+  {
+   "label": "오늘의 경제 캘린더 — 내 현지 시간 기준",
+   "href": null
+  }
+ ],
+ "crumbAria": "도구",
+ "h1": "오늘의 경제 캘린더 — 내 현지 시간 기준",
+ "badge": "",
+ "lead": "실제 수치가 자동으로 갱신되는 실시간 경제 캘린더: NFP, CPI, FOMC, GDP.",
+ "howto": {
+  "label": "사용 방법",
+  "href": "#how-to-use"
+ },
+ "toolAttr": "economic-calendar",
+ "guide": {
+  "id": "how-to-use",
+  "h2": "경제 캘린더 사용 방법",
+  "intro": [
+   "<p>BackComTrader 경제 캘린더는 주요 통화 아홉 개의 거시 지표 발표를 지난주부터 다음 주까지 보여 주며, 지난 주차도 복기용으로 보관합니다. 시간은 기본적으로 베트남 시간(GMT+7)이며 선택한 어떤 시간대로도 바꿀 수 있습니다. 페이지는 60초마다 새로고침되므로, 거래 전에 1분만 확인하면 오늘 어떤 발표가 예정되어 있는지, 정확히 언제인지, 다음 발표까지 얼마나 남았는지 알 수 있습니다.</p>"
+  ],
+  "steps": [
+   {
+    "num": "01",
+    "h3": "보고 싶은 날짜 고르기",
+    "html": "<p>캘린더는 <strong>오늘</strong> 화면으로 열립니다. <strong>어제</strong>, <strong>내일</strong>, <strong>이번 주</strong>, <strong>다음 주</strong>를 눌러 보기를 바꾸세요. 하루하루가 하나의 블록이며 스크롤해도 날짜 머리글이 고정되고, 오늘은 금색 테두리로 표시됩니다. 맨 위의 금색 띠는 다음 중요도 높은 발표를 실시간 카운트다운과 함께 보여 주며, 누르면 해당 행으로 이동합니다.</p>",
+    "img": "/anh/cong-cu/economic-calendar-pick-days-and-weeks-v2-1280.webp",
+    "alt": "오늘 화면의 경제 캘린더: 카운트다운이 표시된 다음 중요도 높은 발표 띠와 어제, 오늘, 내일, 이번 주, 다음 주, 직접 설정 버튼",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "02",
+    "h3": "중요도별로 거르기",
+    "html": "<p>각 이벤트 이름 바로 앞의 막대 세 개는 예상되는 영향도를 나타냅니다. 회색 막대 하나는 낮음, 주황색 막대 두 개는 보통, 빨간 막대 세 개는 높음입니다. <strong>높음</strong>, <strong>보통</strong>, <strong>낮음</strong> 버튼으로 단계별로 켜고 끄거나, <strong>중요도 높음만</strong>을 체크해 NFP, CPI, 금리 결정처럼 시장을 움직이는 발표만 남기세요.</p>",
+    "img": "/anh/cong-cu/economic-calendar-high-impact-only-filter-v2-1280.webp",
+    "alt": "중요도 높음만 체크됨: 이번 주 목록에 빨간 막대 세 개짜리 발표만 남아 있습니다",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "03",
+    "h3": "통화 선택과 검색",
+    "html": "<p>기본적으로 USD, EUR, GBP, JPY, AUD, NZD, CAD, CHF, CNY의 아홉 개 통화가 모두 표시됩니다. 코드를 누르면 숨기거나 다시 표시할 수 있고, <strong>전체</strong>를 누르면 모두 선택하거나 해제합니다. EURUSD라면 USD와 EUR만 남기세요. 검색창은 CPI나 금리처럼 이벤트 이름으로 필터링합니다. 선택한 내용은 다음 방문을 위해 기억됩니다.</p>",
+    "img": "/anh/cong-cu/economic-calendar-switch-currency-to-eur-v2-1280.webp",
+    "alt": "USD와 EUR만 선택된 통화 버튼과 검색창에 입력된 CPI",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "04",
+    "h3": "예측 대비 실제 수치 읽기",
+    "html": "<p><strong>이전</strong>은 직전 수치(수정되면 새 수치가 바로 아래에 표시됩니다), <strong>예측</strong>은 시장이 예상하는 값이고, <strong>실제</strong>는 수치가 발표되면 나타납니다. 실제 수치는 해당 통화에 예측보다 좋으면 초록, 나쁘면 빨강으로 바뀌며, 실업률과 실업수당 청구 건수는 낮은 쪽이 좋은 수치입니다. 예측이 없으면 캘린더는 이전 수치와 비교합니다. 수치를 막 받은 행에는 <strong>방금 발표</strong> 태그가 붙으며, <a href=\"/ko/what-is-nonfarm-payrolls-how-to-read-nfp\">NFP 보고서 읽는 법</a> 가이드에서 실제 발표 사례를 따라가 볼 수 있습니다.</p>",
+    "img": "/anh/cong-cu/economic-calendar-actual-forecast-previous-columns-v2-1280.webp",
+    "alt": "실제, 예측, 이전 열: 실제 수치는 예측보다 좋으면 초록, 나쁘면 빨강",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "05",
+    "h3": "원하는 기간 복기하기",
+    "html": "<p><strong>직접 설정</strong>을 누르고 시작일과 종료일을 고른 뒤 <strong>표시</strong>를 누르세요. 최대 62일까지 어떤 기간이든 가능하며, 모든 주차가 실제 수치와 함께 보관되므로 지난달 NFP와 CPI 발표를 복기하기에 충분합니다.</p>",
+    "img": "/anh/cong-cu/economic-calendar-custom-date-range-v2-1280.webp",
+    "alt": "시작일·종료일 입력란 두 개, 표시 버튼, 시간대 선택기가 있는 직접 설정 모드",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "06",
+    "h3": "시간대 고르기",
+    "html": "<p>시간은 기본적으로 베트남 시간(GMT+7)입니다. <strong>시간대</strong> 상자에서 런던, 뉴욕, 도쿄, 내 기기의 시간대 또는 다른 도시를 고르세요. 날짜는 해당 시간대의 날짜 기준으로 다시 묶이며 선택은 기억됩니다.</p>",
+    "img": "/anh/cong-cu/economic-calendar-time-zone-line-local-date-v2-1280.webp",
+    "alt": "시간대가 뉴욕으로 설정되고 날짜 블록이 뉴욕 날짜 기준으로 다시 묶인 화면",
+    "w": "1280",
+    "h": "800"
+   }
+  ],
+  "tipsLabel": "팁",
+  "tips": "<li>뉴욕 시간 오전 8:30에 예정된 미국 지표는 미국이 서머타임인 동안(3월 둘째 일요일부터 11월 첫째 일요일까지) 12:30 UTC에, 겨울에는 13:30 UTC에 나옵니다. 캘린더가 이 전환을 알아서 처리합니다.</li><li>연준 금리 결정은 뉴욕 시간 오후 2:00에 발표되며, 이는 여름에는 18:00 UTC, 겨울에는 19:00 UTC입니다. <a href=\"/ko/what-is-fomc-meeting-schedule-2026\">FOMC 회의 가이드</a>에 2026년의 모든 날짜가 정리되어 있습니다.</li><li>상단의 다음 발표 띠는 다른 날을 보고 있을 때도, 선택한 통화 중 가장 가까운 중요도 높은 발표까지 항상 카운트다운합니다.</li><li>예측은 한 주 동안 수정될 수 있습니다. 페이지는 60초마다 새로고침되므로 발표 시각 가까이에 열어 두기만 하면 됩니다. 수치에는 단위가 표시되지 않습니다. 금리는 퍼센트이고 NFP는 천 명 단위의 일자리 수입니다.</li>"
+ },
+ "tocTitle": "목차",
+ "article": "<div>\n\n<h2 id=\"what-is-an-economic-calendar\">경제 캘린더란?</h2>\n\n<p>경제 캘린더는 가격을 움직일 수 있는 예정된 지표 발표와 이벤트를 나열한 것입니다. 고용 보고서, 인플레이션 수치, 금리 결정, 중앙은행 연설 등이 여기에 해당합니다. Forex와 금에서 이것은 <b>변동성의 가장 큰 원천이자, 시점을 미리 알 수 있는 유일한 원천</b>입니다.</p>\n\n<p>기술적 분석과 달리 캘린더는 방향을 예측하지 않습니다. 대신 한 가지 질문에 답합니다. <em>몇 시에 시장이 튈 수 있는가?</em> 이것만 알아도 실수로 포지션을 발표 시점까지 들고 가서 생기는 계좌 손실 대부분을 막을 수 있습니다.</p>\n\n<p>이 페이지는 <b>오늘의 경제 캘린더</b>이면서 이번 주와 다음 주의 나머지 일정까지 보여 줍니다. 오늘 화면으로 열리며, 시간은 베트남 시간 또는 선택한 시간대 기준입니다. 각 행에는 발표 시간, 통화, 중요도, 이벤트 이름, 그리고 <b>실제</b>, <b>예측</b>, <b>이전</b> 세 가지 수치가 표시됩니다. 주요 9개 통화(USD, EUR, GBP, JPY, AUD, NZD, CAD, CHF, CNY)를 다루므로 통화쌍과 금 모두에 활용할 수 있습니다.</p>\n\n<h2 id=\"how-to-read-the-table\">표 읽는 법</h2>\n\n<h3>중요도</h3>\n\n<p>각 행에서 이벤트 이름 바로 앞에 있는 세 개의 색 막대는 그 이벤트가 얼마나 큰 변동성을 일으킬 것으로 예상되는지 보여 줍니다.</p>\n\n<ul>\n<li><b>빨강 — 중요도 높음.</b> 몇 분 안에 가격을 수십에서 수백 핍까지 움직일 수 있습니다. NFP, CPI, 연준 금리 결정이 여기에 속합니다. 막대 세 개가 모두 빨간색입니다.</li>\n<li><b>주황 — 보통.</b> 보통은 중간 크기의 짧은 반응에 그칩니다. 관련 통화로 포지션을 들고 있다면 눈여겨볼 만합니다. 처음 두 막대가 주황색입니다.</li>\n<li><b>회색 — 낮음.</b> 의미 있는 움직임이 나오는 경우가 드뭅니다. 걸러 내도 안전합니다. 첫 번째 막대만 회색입니다.</li>\n</ul>\n\n<p>빨간 그룹만 보려면 표 위의 <b>중요도 높음만</b>을 누르세요. <b>중간 이상</b>은 주황 그룹까지 함께 남기고, <b>전체</b>는 모든 행을 다시 보여 줍니다.</p>\n\n<h3>예측과 이전</h3>\n\n<p>많은 트레이더가 여기서 실수합니다. 시장은 <b>절대 수치에 반응하지 않고</b> 실제 수치와 예측 사이의 <em>격차</em>에 반응합니다.</p>\n\n<div>\n<p>CPI 예측이 3.2%였고 발표 수치가 정확히 3.2%라면, 3.2%가 높은 수치임에도 가격은 거의 움직이지 않는 경우가 많습니다. 하지만 예측이 3.2%였는데 3.6%가 나오면 반응은 격렬합니다. 그 차이는 아직 가격에 반영되지 않았기 때문입니다.</p>\n</div>\n\n<p>다시 말해 예측은 발표 전에 이미 가격에 들어 있습니다. 시장을 움직이는 것은 <b>서프라이즈</b>입니다.</p>\n\n<h3>예측 대비 실제 수치 읽기</h3>\n\n<p><b>실제</b> 칸은 발표 시각까지 대시로 표시되다가, 데이터 출처가 업데이트되면 채워집니다. 실제 수치가 예측보다 높게 나오면 <b>초록</b>, 낮게 나오면 <b>빨강</b>으로 바뀝니다. 색은 단순한 수치 비교일 뿐 좋고 나쁨의 판단이 아닙니다. 미국 실업률이 예측보다 높아도 초록으로 표시되지만, 시장은 보통 이를 경기 둔화의 신호로 읽습니다.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/economic-calendar-nfp-beat-unemployment-miss-1280.webp\" width=\"1280\" height=\"607\" alt=\"2026년 11월 6일 카드에서 중요도 높은 USD 발표만 필터링한 화면: 비농업 고용(Non Farm Payrolls) 실제 165, 예측 65로 초록, 실업률 4.1, 예측 4.2로 빨강\"><figcaption>2026년 11월 6일, NFP는 예측 65에 대해 165로 발표되어 초록으로 표시되고, 실업률은 예측 4.2에 대해 4.1로 발표되어 빨강으로 표시됩니다. 실업률이 낮은 것은 보통 미국 경제에 좋은 소식으로 읽히는데도 그렇습니다.</figcaption></figure>\n\n<p>수치를 읽을 때 기억해 둘 세 가지:</p>\n\n<ul>\n<li><b>수치에는 단위가 없습니다.</b> 인플레이션, 금리, 실업률은 퍼센트이고, NFP는 천 명 단위의 일자리 수이므로 165는 대략 165,000개의 신규 일자리를 뜻합니다.</li>\n<li><b>예측이 먼저, 이전이 다음입니다.</b> 예측과의 격차가 서프라이즈이고, 이전 수치는 그 지표가 오르는 중인지 내리는 중인지 알려 줍니다. NFP와 GDP는 새 보고서가 나올 때 이전 수치가 수정되는 경우가 많습니다.</li>\n<li><b>발표된 행은 흐려집니다.</b> 이미 지난 날에는 발표됨 배지가 붙고, 오늘 카드는 테두리가 표시되어 쉽게 찾을 수 있습니다.</li>\n</ul>\n\n<p>실제 보고서에 적용된 모습은 <a href=\"/ko/what-is-us-cpi-how-to-read-cpi-report\">미국 CPI 보고서 읽는 법</a>이나 <a href=\"/ko/what-is-nonfarm-payrolls-how-to-read-nfp\">미국 NFP 보고서 읽는 법</a>에서 확인하세요.</p>\n\n<h2 id=\"the-releases-that-matter-most\">가장 중요한 발표들</h2>\n\n<div>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>이벤트</th><th>발표 주기</th><th>주로 영향받는 대상</th></tr>\n</thead>\n<tbody>\n<tr><td><b>NFP</b> — 미국 비농업 고용지수</td><td>매월 첫 번째 금요일</td><td>USD, 금, 미국 지수</td></tr>\n<tr><td><b>CPI</b> — 소비자물가지수</td><td>매월</td><td>USD, 금, 금리 기대</td></tr>\n<tr><td><b>FOMC</b> — 연준 금리 결정</td><td>연 8회</td><td>모든 것</td></tr>\n<tr><td><b>PCE</b> — 개인소비지출</td><td>매월</td><td>USD — 연준이 선호하는 지표</td></tr>\n<tr><td><b>GDP</b> — 경제 성장률</td><td>분기별</td><td>발표 국가의 통화</td></tr>\n<tr><td><b>PMI</b> — 구매관리자지수</td><td>매월</td><td>해당 국가 통화, 영향은 보통</td></tr>\n<tr><td><b>ECB / BoE / BoJ</b> 금리 결정</td><td>일정에 따라</td><td>EUR / GBP / JPY</td></tr>\n</tbody>\n</table></div>\n</div>\n\n<p>위 표의 미국 FOMC, PCE, GDP 이벤트는 각각에 대한 해설 글로 자동 연결되며, 밑줄 친 이벤트 이름을 클릭할 수 있습니다. 가장 큰 발표들을 더 깊이 읽으려면 <a href=\"/ko/what-is-nonfarm-payrolls-how-to-read-nfp\">비농업 고용지수란 무엇이고 어떻게 읽는가</a>, <a href=\"/ko/what-is-fomc-meeting-schedule-2026\">2026년 FOMC 회의 여덟 번의 날짜 전체</a>, <a href=\"/ko/what-is-pce-index-fed-prefers-over-cpi\">연준이 CPI보다 PCE를 선호하는 이유</a>, <a href=\"/ko/what-is-gdp-us-gdp-financial-markets\">미국 GDP에 시장이 반응하는 방식</a>을 참고하세요.</p>\n\n<h2 id=\"three-ways-to-handle-a-major-release\">주요 발표에 대응하는 세 가지 방법</h2>\n\n<ol>\n<li><b>거래하지 않기.</b> 발표 전후 약 15–30분 동안 포지션을 정리하거나 신규 진입을 피합니다. 규율 있는 대부분의 트레이더가 이렇게 합니다. 기회를 놓치는 데에는 비용이 들지 않지만, 격렬한 반전에 걸리면 실제 돈을 잃습니다.</li>\n<li><b>발표 후 진입하기.</b> 첫 번째 캔들이 마감될 때까지 기다려 시장이 방향을 정하게 두세요. 처음 30초 동안 흔히 나타나는 양방향 휩소를 피할 수 있습니다.</li>\n<li><b>보유하되 작게.</b> 발표를 지나 포지션을 들고 가야 한다면, 더 낮은 리스크 수준으로 크기를 다시 계산하고 손절을 노이즈 바깥으로 넓히세요.</li>\n</ol>\n\n<div>\n<p><b>스프레드 확대는 잊기 쉬운 리스크입니다.</b> 주요 발표 전후에는 스프레드가 다섯 배에서 열 배까지 벌어지고 주문에 슬리피지가 생길 수 있습니다. 20핍 손절이 35핍에서 체결될 수도 있습니다. 그래서 손절을 옮기는 것보다 포지션 크기를 줄이는 것이 더 중요합니다.</p>\n</div>\n\n<p>3번 방법을 선택한다면 <a href=\"/ko/tools/position-size-calculator\">포지션 크기 계산기</a>로 더 낮은 리스크에 맞춰 랏을 다시 계산하세요. 감으로 추정하지 마세요.</p>\n\n<p>CPI의 경우, 발표 전 준비와 주시할 통화쌍, 핍 기준 손절 설정은 <a href=\"/ko/how-to-trade-cpi-news\">CPI 뉴스 매매 방법</a>에서 단계별로 다룹니다.</p>\n\n<h2 id=\"how-to-check-today-s-economic-calendar\">오늘의 경제 캘린더 확인하는 방법</h2>\n\n<p>세션 전에 짧은 루틴을 거치면 주요 발표에 허를 찔리는 일을 막을 수 있습니다.</p>\n\n<ol>\n<li><b>오늘을 누른 다음 중요도 높음만을 누르세요.</b> 남는 것이 오늘 중 가격이 급변할 수 있는 시각입니다.</li>\n<li><b>거래하는 통화로 바꾸세요.</b> 캘린더는 USD로 시작합니다. EURUSD라면 EUR도, USDJPY라면 JPY도 확인하세요. 금은 대부분 USD 발표에 반응합니다.</li>\n<li><b>빨간 이벤트의 시각을 메모하세요.</b> 수치가 나오기 전에 열린 포지션, 크기, 손절을 점검해야 할 순간입니다.</li>\n<li><b>발표 가까이에 다시 오세요.</b> 페이지는 60초마다 새로고침되고, 예측은 한 주 동안 바뀔 수 있으며, 실제 칸은 발표 후 보통 몇 분 뒤에야 채워집니다.</li>\n</ol>\n\n<p>경험칙으로, 일본·호주·뉴질랜드·중국 지표는 아시아 오전에, 영국과 유로존 지표는 유럽 오전에, 미국 지표는 뉴욕 오전부터 오후 2시 연준 발표 시간대까지 나옵니다. 그래서 아시아 트레이더에게 연준 결정은 목요일 새벽 시간대에 해당합니다.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/economic-calendar-high-impact-all-currencies-next-week-1280.webp\" width=\"1280\" height=\"1026\" alt=\"중요도 높음만과 전체 통화를 선택한 2026년 11월 16–22일 런던 시간 화면: 중국 02:00과 07:00, 영국 07:00, 유로존 10:00, 미국과 캐나다 13:30\"><figcaption>2026년 11월 16–22일의 첫 이틀, 런던 시간 기준 모든 통화의 중요도 높은 발표: 중국은 한밤중, 영국은 07:00, 유로존은 10:00, 미국과 캐나다는 13:30, 일본은 자정 직전입니다.</figcaption></figure>\n\n<h2 id=\"mt4-forex-factory-and-investing-com-how-this-calendar-fits\">MT4, Forex Factory, Investing.com: 이 캘린더의 위치</h2>\n\n<p>MT4에는 내장 경제 캘린더 탭이 없지만, MT5에는 툴박스(Toolbox) 창의 캘린더(Calendar) 탭으로 있습니다. 그래서 MT4 트레이더는 보통 이 캘린더 같은 외부 캘린더를 차트 옆에 열어 둡니다.</p>\n\n<p>둘을 맞춰 볼 때 주의할 점이 있습니다. MT4 차트는 현지 시간이 아니라 <b>브로커의 서버 시간</b>으로 움직입니다. 많은 브로커가 서버를 겨울에는 GMT+2, 여름에는 GMT+3로 설정하는데, 그러면 뉴욕 시간 오전 8:30 발표가 여름과 겨울 모두 15:30 캔들에 놓입니다. 서버 시간은 시세 표시(Market Watch) 창의 제목 표시줄에 나타나므로 내 시계와의 차이를 쉽게 계산할 수 있습니다.</p>\n\n<p>오래전부터 널리 쓰여 온 두 캘린더인 Forex Factory, Investing.com과 비교하면 BackComTrader 캘린더는 몇 가지가 다릅니다.</p>\n\n<ul>\n<li><b>자동으로 현지 시간.</b> 페이지가 로드되는 즉시 미국과 유럽의 서머타임 전환을 포함해 시간이 내 기기의 시간대로 변환됩니다.</li>\n<li><b>집중형.</b> 주요 9개 통화만 다루며, 금과 대부분의 주요 통화쌍을 움직이는 USD로 기본 필터링되어 있습니다.</li>\n<li><b>연결된 해설.</b> 미국 연준, PCE, GDP 발표는 각각에 대한 글로 바로 연결됩니다.</li>\n</ul>\n\n<p>대신 다음 주 말까지만 내다보고, 기록은 2026년 11월 하순부터 시작하며, 지표별 다년간 기록 페이지는 없습니다. 이런 기능이 필요하다면 Forex Factory와 Investing.com이 더 많이 제공하며, 많은 트레이더가 두 종류를 나란히 사용합니다. 이 캘린더의 데이터는 공개된 Forex Factory 주간 캘린더(시간, 중요도, 예측, 이전 수치)와 Nasdaq(실제 수치)에서 가져오며, 서버가 5분마다, 중요도 높은 발표 전후에는 1분마다 갱신합니다.</p>\n\n<h2 id=\"release-times-and-time-zones\">발표 시간과 시간대</h2>\n\n<p>위 표는 UTC로 저장되어 있으며 <b>브라우저가 내 시간대로 변환해 줍니다</b>. 그래서 머릿속으로 계산할 필요가 없습니다. 한 가지 주의할 점은 미국과 유럽이 서머타임을 적용하기 때문에 같은 이벤트라도 여름과 겨울 사이에 한 시간 이동할 수 있다는 것입니다. 이 캘린더는 출처에서 시간을 그대로 가져오므로 그 이동이 이미 반영되어 있습니다.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/economic-calendar-fed-decision-and-us-data-times-1280.webp\" width=\"1280\" height=\"945\" alt=\"2026년 10월 26일부터 11월 1일까지 런던 시간 기준 미국의 중요도 높은 발표: 10월 28일 수요일 18:00 연준 금리 결정, 10월 29일 12:30 PCE와 GDP\"><figcaption>2026년 10월 하순, 미국이 아직 서머타임이던 때: 연준 결정은 10월 28일 수요일 18:00 UTC에, PCE와 GDP 같은 뉴욕 시간 오전 8:30 발표는 12:30 UTC에 표시됩니다.</figcaption></figure>\n\n<p>날짜는 UTC 날짜로 묶이며, 날짜 바 위의 줄에는 브라우저가 보고하는 시간대 이름이 표시됩니다. 이벤트가 내가 있는 곳에서 다른 날짜에 해당하면 시간 아래에 작은 현지 날짜가 나타납니다. 미국 발표의 일반적인 시간대는 다음과 같습니다.</p>\n\n<ul>\n<li><b>뉴욕 시간 오전 8:30</b> — NFP, CPI, PCE, GDP, 소매판매: 미국이 서머타임인 동안(3월 둘째 일요일부터 11월 첫째 일요일까지) 12:30 UTC, 겨울에는 13:30 UTC.</li>\n<li><b>뉴욕 시간 오전 10:00</b> — ISM PMI, JOLTS 구인 건수: 여름에는 14:00 UTC, 겨울에는 15:00 UTC.</li>\n<li><b>뉴욕 시간 오후 2:00</b> — 연준 금리 결정: 여름에는 18:00 UTC, 겨울에는 19:00 UTC이며, 30분 뒤에 연준 의장의 기자회견이 열립니다.</li>\n</ul>\n\n<p>유럽은 3월과 10월의 마지막 일요일에 시계를 바꾸는데, 이는 미국과 몇 주 차이가 나므로 그 전환 주간에는 유럽과 미국 발표 사이의 간격이 평소보다 한 시간 짧거나 길어질 수 있습니다.</p>\n\n</div>",
+ "faq": {
+  "id": "cau-hoi-thuong-gap",
+  "h2": "자주 묻는 질문",
+  "items": [
+   {
+    "q": "이 캘린더는 얼마나 자주 업데이트되나요?",
+    "a": "서버가 캘린더를 5분마다 새로 고치고, 중요도 높은 발표 전후 15분 동안은 1분마다 새로 고칩니다. 열려 있는 페이지는 60초마다 다시 불러오며, 가장 최근 갱신 시각은 목록 위의 실시간 줄에 표시됩니다. 실제 수치는 Nasdaq에서 오며 발표 후 몇 분에서 수십 분 뒤에 도착할 수 있고, 예측은 한 주 동안 수정될 수 있으므로 뉴스 매매를 한다면 발표 시각 가까이에 다시 확인하세요."
+   },
+   {
+    "q": "일부 이벤트에는 왜 예측이 없나요?",
+    "a": "일부 이벤트에는 수치로 된 값이 없습니다. 예를 들어 중앙은행 총재의 연설이나 대표 수치를 발표하지 않는 회의가 그렇습니다. 이런 이벤트의 영향은 특정 값이 아니라 발언 내용에서 나오기 때문에 예측할 것이 없습니다."
+   },
+   {
+    "q": "중요도 높은 이벤트는 항상 시장을 움직이나요?",
+    "a": "아니요. 실제 수치가 예측과 일치하면 모든 것이 이미 가격에 반영되어 있어 반응이 대체로 약합니다. 중요도 등급은 변동성의 가능성을 나타낼 뿐 변동성을 보장하지는 않습니다."
+   },
+   {
+    "q": "어떤 통화를 지켜봐야 하나요?",
+    "a": "최소한 내가 거래하는 통화쌍의 두 통화는 봐야 합니다. EURUSD를 거래한다면 USD와 EUR 발표가 모두 관련됩니다. 특히 금은 USD 뉴스와 미국 금리 기대에 크게 좌우되므로, 통화쌍을 전혀 거래하지 않더라도 미국 발표는 중요합니다."
+   },
+   {
+    "q": "이 캘린더를 MT4와 함께 쓸 수 있나요?",
+    "a": "네. MT4에는 경제 캘린더가 내장되어 있지 않으므로 차트 옆에 이 페이지를 열어 두세요. 다만 이 캘린더는 선택한 시간대(기본값은 베트남 시간)로 시간을 보여 주는 반면 MT4 차트는 브로커의 서버 시간으로 움직인다는 점을 기억하세요. 시세 표시(Market Watch) 창의 제목 표시줄에서 서버 시계를 확인하고, 그 차이만큼 보정해 발표 시점의 캔들을 찾으세요."
+   },
+   {
+    "q": "실제 수치가 어떤 때는 초록이고 어떤 때는 빨강인 이유는 무엇인가요?",
+    "a": "실제 수치는 해당 통화에 예측보다 좋으면 초록, 나쁘면 빨강입니다. 예측이 없으면 이전 수치와 비교합니다. 실업률이나 실업수당 청구 건수처럼 낮을수록 좋은 수치는 예측보다 높으면 빨강으로 표시됩니다. 색은 빠른 힌트일 뿐이며, 중요한 것은 예측과의 차이가 얼마나 큰지와 시장이 어떤 지표를 주시하고 있는지입니다."
+   },
+   {
+    "q": "다음 주도 포함되나요?",
+    "a": "네. 다음 주를 누르면 다가오는 주를 볼 수 있습니다. 보통 주말(토요일 또는 일요일)에 채워지며, 그 전에는 일찍 예정된 몇몇 이벤트만 나타납니다. 지난 주차는 직접 설정을 통해 실제 수치와 함께 계속 볼 수 있습니다."
+   }
+  ]
+ },
+ "app": {
+  "eyebrow": "BackComTrader 앱",
+  "title": "매일 리베이트 확인하기",
+  "text": "모든 리베이트를 브로커별·일별로 확인하세요. 지갑과 출금도 한곳에서 관리할 수 있습니다.",
+  "cta": "BackComTrader 앱 열기",
+  "href": "/app/register"
+ },
+ "more": {
+  "title": "더 많은 도구",
+  "items": [
+   {
+    "href": "/ko/tools/forex-market-hours",
+    "label": "Forex 시장 시간",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z\"></path><path d=\"M12 7v5l3 2\"></path></svg>"
+   },
+   {
+    "href": "/ko/tools/position-size-calculator",
+    "label": "포지션 크기 계산기",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h12v18H6z\"></path><path d=\"M9 7h6\"></path><path d=\"M9 11h.01\"></path><path d=\"M12 11h.01\"></path><path d=\"M15 11h.01\"></path><path d=\"M9 14.5h.01\"></path><path d=\"M12 14.5h.01\"></path><path d=\"M15 14.5h.01\"></path><path d=\"M9 18h6\"></path></svg>"
+   },
+   {
+    "href": "/ko/tools/candlestick-patterns",
+    "label": "캔들스틱 패턴",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 3v3\"></path><path d=\"M8 15v6\"></path><path d=\"M16 4v5\"></path><path d=\"M16 17v3\"></path><path d=\"M5 6h6v9H5z\"></path><path d=\"M13 9h6v8h-6z\"></path></svg>"
+   },
+   {
+    "href": "/ko/tools/fear-greed-index",
+    "label": "공포 & 탐욕 지수",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 17a8 8 0 1 1 16 0\"></path><path d=\"M12 17l4-5\"></path><path d=\"M4 17h2\"></path><path d=\"M18 17h2\"></path></svg>"
+   },
+   {
+    "href": "/ko/so-sanh-hoan-phi-cac-san",
+    "label": "브로커 리베이트 비교",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"></path><path d=\"M6 17v-6\"></path><path d=\"M11 17V6\"></path><path d=\"M16 17v-9\"></path><path d=\"M20 17v-3\"></path></svg>"
+   },
+   {
+    "href": "/ko/tools/account-checker",
+    "label": "계정 확인",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>"
+   }
+  ],
+  "all": {
+   "label": "모든 도구 보기",
+   "href": "/ko/tools"
+  }
+ },
+ "toc": {
+  "label": "목차",
+  "items": [
+   {
+    "href": "#how-to-use",
+    "label": "경제 캘린더 사용 방법"
+   },
+   {
+    "href": "#what-is-an-economic-calendar",
+    "label": "경제 캘린더란?"
+   },
+   {
+    "href": "#how-to-read-the-table",
+    "label": "표 읽는 법"
+   },
+   {
+    "href": "#the-releases-that-matter-most",
+    "label": "가장 중요한 발표들"
+   },
+   {
+    "href": "#three-ways-to-handle-a-major-release",
+    "label": "주요 발표에 대응하는 세 가지 방법"
+   },
+   {
+    "href": "#how-to-check-today-s-economic-calendar",
+    "label": "오늘의 경제 캘린더 확인하는 방법"
+   },
+   {
+    "href": "#mt4-forex-factory-and-investing-com-how-this-calendar-fits",
+    "label": "MT4, Forex Factory, Investing.com: 이 캘린더의 위치"
+   },
+   {
+    "href": "#release-times-and-time-zones",
+    "label": "발표 시간과 시간대"
+   }
+  ]
+ }
+}

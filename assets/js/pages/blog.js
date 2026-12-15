@@ -20,10 +20,10 @@
   var fill = function (t, p) { return String(t == null ? '' : t).replace(/\{(\w+)\}/g, function (m, k) { return k in p ? String(p[k]) : m; }); };
   var isObj = function (o) { return typeof o === 'object' && o !== null && !Array.isArray(o); };
   var htmlLang = (d.documentElement.getAttribute('lang') || 'vi').slice(0, 2);
-  var SUPPORT = htmlLang === 'en'
+  var SUPPORT = htmlLang !== 'vi'
     ? [['https://t.me/SP_BackComTrader', 'Telegram'], ['https://wa.me/qr/7RCHRXO2AWDYB1', 'WhatsApp'], ['mailto:backcomtrader.vn@gmail.com', 'Email']]
     : [['https://zalo.me/0826016666', 'Zalo 0826016666'], ['https://t.me/SP_BackComTrader', 'Telegram'], ['https://wa.me/qr/7RCHRXO2AWDYB1', 'WhatsApp']];
-  var OFFLINE = htmlLang === 'en' ? 'The data server cannot be reached right now. Message our support team for a manual check:' : 'Chưa kết nối được máy chủ dữ liệu. Bạn có thể nhắn đội hỗ trợ để được kiểm tra thủ công:';
+  var OFFLINE = htmlLang !== 'vi' ? 'The data server cannot be reached right now. Message our support team for a manual check:' : 'Chưa kết nối được máy chủ dữ liệu. Bạn có thể nhắn đội hỗ trợ để được kiểm tra thủ công:';
   function supportHtml() { return '<p class="bcp-ck-off">' + esc(OFFLINE) + '</p><p class="bcp-ck-sup">' + SUPPORT.map(function (s) { return '<a href="' + esc(s[0]) + '" target="_blank" rel="noopener">' + esc(s[1]) + '</a>'; }).join('') + '</p>'; }
 
   function copyText(text) {
@@ -433,7 +433,7 @@
               var synced = rs.filter(function (r) { return r.ok && isObj(r.body) && r.body.synced; });
               if (!synced.length) return error('errReady');
               var found = synced.filter(function (r) { return r.body.found; });
-              if (!found.length) return card('notFound', line('!', esc(T.notFound)) + '<p class="bcp-ck-d">' + esc(v) + ' ' + esc(T.notFoundSub) + '</p>' + cta(htmlLang === 'en' ? 'Open an XM account' : 'Mở tài khoản XM'));
+              if (!found.length) return card('notFound', line('!', esc(T.notFound)) + '<p class="bcp-ck-d">' + esc(v) + ' ' + esc(T.notFoundSub) + '</p>' + cta(htmlLang !== 'vi' ? 'Open an XM account' : 'Mở tài khoản XM'));
               var tr = isObj(found[0].body.trader) ? found[0].body.trader : {};
               card('found', line('✓', esc(T.found)) + '<dl class="bcp-ck-dl">' + (tr.registrationDate ? '<dt>' + esc(T.regDate) + '</dt><dd>' + esc(tr.registrationDate) + '</dd>' : '') + (tr.accountType ? '<dt>' + esc(T.accType) + '</dt><dd>' + esc(tr.accountType) + '</dd>' : '') + '</dl><p class="bcp-ck-d">' + esc(T.shareNote) + '</p>', { found: true });
             });
@@ -719,7 +719,7 @@
       if (!/name="robots"/.test(html)) html = html.replace(/<head>/i, '<head><meta name="robots" content="noindex">');
       d.open(); d.write(html); d.close();
     };
-    fetch(lang === 'en' ? '/en/404.html' : '/404.html').then(function (r) { if (!r.ok && r.status !== 404) throw 0; return r.text(); }).then(paint).catch(function () {
+    fetch(lang !== 'vi' ? '/en/404.html' : '/404.html').then(function (r) { if (!r.ok && r.status !== 404) throw 0; return r.text(); }).then(paint).catch(function () {
       d.documentElement.style.visibility = '';
       var c = $('link[rel=canonical]'); if (c) c.remove();
       var m = d.createElement('meta'); m.name = 'robots'; m.content = 'noindex'; d.head.appendChild(m);

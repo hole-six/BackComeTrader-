@@ -11,6 +11,7 @@
 // headers pointing at POST /api/mail/unsubscribe?t=<token> (server/routes/email.mjs).
 import { hmac, safeEqual } from '../lib/crypto.mjs';
 import { isReservedEmail } from '../lib/roles.mjs';
+import { appBase } from '../lib/langs.mjs';
 
 export const CATEGORIES = Object.freeze(['onboarding', 'activity', 'monthly_report', 'promotions']);
 
@@ -63,7 +64,7 @@ export function bulkMeta(app, user, category, { campaignId = null, automation = 
   const url = `${origin}/api/mail/unsubscribe?t=${unsubToken(app.keys.unsub, user.id, category, ref)}`;
   return {
     unsubscribeUrl: url,
-    prefsUrl: `${origin}${user.locale === 'en' ? '/app' : '/vi/app'}/settings/emails`,
+    prefsUrl: `${origin}${appBase(user.locale)}/settings/emails`,
     headers: { 'List-Unsubscribe': `<${url}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' },
   };
 }

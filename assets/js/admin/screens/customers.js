@@ -1,6 +1,6 @@
 /* Customers: users (ADM-10..16), consult + FB leads (ADM-17/18), crypto + forex links (ADM-20..23), referrals (ADM-53),
  * tickets (ADM-19). OWNER: admin-ui. */
-import { $, $$, esc, L, lang, fmt, cents, adminHref, countryName, flag, rel, date, dateTime, shortAddr, userName, initial, toCents } from '../core.js';
+import { $, $$, esc, L, lang, uiLang, tr, fmt, cents, adminHref, countryName, flag, rel, date, dateTime, shortAddr, userName, initial, toCents } from '../core.js';
 import { api, listOf, errText, requestId } from '../api.js';
 import { navLabel } from '../routes.js';
 import { isSupportedVenue, cryptoOn } from '../venues.js';
@@ -377,7 +377,7 @@ export async function forexExchanges(ctx) {
   const adv = { status: ctx.query.get('status') || '', exchange_id: '', created_from: '', created_to: '' };
   const bulkLabel = L('Đồng bộ hàng loạt', 'Bulk sync');
   el.innerHTML = `<div class="ad-fx-links">${pageHeader({
-    title: navLabel(ctx.route.title, lang),
+    title: navLabel(ctx.route.title, uiLang, tr),
     desc: L('Quản lý và duyệt yêu cầu liên kết tài khoản giao dịch của khách hàng.', 'Review and manage requests to link customer trading accounts.'),
     actions: `<button type="button" class="ad-btn" data-bulk-sync>${icon('refresh')}${bulkLabel}</button>`,
   })}<div data-table></div></div>`;

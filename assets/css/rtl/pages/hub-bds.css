@@ -1,0 +1,7 @@
+:where(html[dir=rtl]) .bd-t th{text-align:right}
+:where(html[dir=rtl]) .bd-t .r{text-align:left}
+:where(html[dir=rtl]) .bd-ddb{text-align:right}
+:where(html[dir=rtl]) .bd-ddp{left:auto;right:0}
+:where(html[dir=rtl]) .bd-ddp button{text-align:right}
+:where(html[dir=rtl]) .bd-tleg button{text-align:right}
+:where(html[dir=rtl]) .bd-tag{margin:0 0 4px 4px}

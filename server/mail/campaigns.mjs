@@ -3,7 +3,7 @@
 // drains slowly over the sending hours (and over several days for big segments). Only verified, active customers who
 // keep "promotions" e-mail on are ever mailed; every mail has a one-click unsubscribe link + List-Unsubscribe headers.
 //
-// Segments: {type, broker?, days?, emails?} + locale filter ('' | 'vi' | 'en')
+// Segments: {type, broker?, days?, emails?} + locale filter ('' = every language, or a registry code from src/config/langs.mjs)
 //   all          every verified customer
 //   not_backcom  verified, no broker account linked (any status): not earning rebates yet
 //   active       a rebate credited in the last 30 days
@@ -13,6 +13,7 @@
 import { HttpError } from '../lib/http.mjs';
 import { allowed, bulkMeta } from './prefs.mjs';
 import { EMAIL_RE } from '../lib/users.mjs';
+import { isLang } from '../lib/langs.mjs';
 
 const DAY = 86_400_000;
 export const SEGMENT_TYPES = Object.freeze(['all', 'not_backcom', 'active', 'broker', 'inactive', 'emails']);
@@ -106,7 +107,7 @@ export function segmentQuery(seg, locale, t) {
       break;
     default: break;
   }
-  if (locale === 'vi' || locale === 'en') { where.push('u.locale = ?'); args.push(locale); }
+  if (isLang(locale)) { where.push('u.locale = ?'); args.push(locale); }
   return { sql: `SELECT u.* FROM users u WHERE ${where.join(' AND ')} ORDER BY u.id`, args };
 }
 
@@ -148,7 +149,7 @@ export function cleanContent(b, prev = null) {
   if (ctaUrl && !ctaLabel) e.cta_label = ['required'];
   if (ctaLabel && ctaLabel.length > LIMITS.cta_label) e.cta_label = ['too_long'];
   const locale = String(pick('locale', '') ?? '');
-  if (!['', 'vi', 'en'].includes(locale)) e.locale = ['invalid'];
+  if (locale !== '' && !isLang(locale)) e.locale = ['invalid'];
   if (Object.keys(e).length) throw new HttpError(422, 'validation_failed', { errors: e });
   return { name, subject, body, image_url: image, cta_label: ctaUrl ? ctaLabel : null, cta_url: ctaUrl, locale };
 }

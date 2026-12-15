@@ -1,24 +1,14 @@
 // T4-tools: /vi/tools + /en/tools (tools hub) — includes cards for the new /{lang}/tools/chart (T6), /{lang}/library (T7) and the
 // gold price hub (/vi/gia-vang, /en/gold-price).
-import { readJSON, supportedDeep, esc, crumbs, jsonScript, localImg, ROUTES, alts, ICON, museImg, museFor, kick } from './_shared.mjs';
+import { readJSON, supportedDeep, esc, crumbs, jsonScript, localImg, ROUTES, alts, ICON, museImg, museFor, kick, tt, tl, jsx, toolLangs } from './_shared.mjs';
 import { CONTACT } from '../../config/brand.mjs';
 import { applySeo, itemList, faqPage } from '../../lib/seo.mjs';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { isSupported } from '../../config/brokers.mjs';
+import { hrefFor } from '../../lib/i18n.mjs';
 
-const CHART = {
-  vi: { title: 'Biểu Đồ Giao Dịch', text: 'Biểu đồ nến trực tiếp cho forex, vàng và crypto: đổi khung thời gian, thêm chỉ báo và vẽ ngay trên trình duyệt.', alt: 'Biểu đồ nến giao dịch XAUUSD với các khung thời gian M15, H1, H4, D1' },
-  en: { title: 'Trading Chart', text: 'Live candlestick charts for forex, gold and crypto: switch timeframes, add indicators and draw right in your browser.', alt: 'XAUUSD candlestick trading chart with M15, H1, H4 and D1 timeframes' },
-};
-const LIBRARY = {
-  vi: { title: 'Thư Viện Trading', text: 'Đọc sách trading kinh điển và bài viết BackComTrader trong trình đọc riêng: chỉnh cỡ chữ, đánh dấu, ghi chú và đọc tiếp đúng chỗ đã dừng.', alt: 'Kệ sách trading và trang đọc với đoạn văn được đánh dấu' },
-  en: { title: 'Trading Library', text: 'Read classic trading books and BackComTrader articles in a focused reader: adjust the text, bookmark, highlight, take notes and pick up where you left off.', alt: 'Trading book shelf and a reader page with a highlighted passage' },
-};
-const MN = {
-  vi: { clock: 'Giờ Việt Nam', sessions: 'Phiên giao dịch', news: 'Tin tác động cao kế tiếp', newsLoading: 'Đang tải lịch tin…', lot: 'Ví dụ tính lot', lotNote: '$1,000 · rủi ro 1% · cắt lỗ 20 pip EURUSD', top: 'Hoàn phí cao nhất' },
-  en: { clock: 'Your time', sessions: 'Trading sessions', news: 'Next high-impact event', newsLoading: 'Loading the calendar…', lot: 'Lot size example', lotNote: '$1,000 · 1% risk · 20-pip stop on EURUSD', top: 'Highest rebate' },
-};
+// Text of the tiles, the market-now card and the section labels: src/data/<code>/ui-tools.json "hub.chart|library|mn|gold|ui.*".
 // "Highest rebate" card: the source's SSR prop was ECMarkets $38 XAUUSD (snapshot 2026-12-01). It is computed from the forex hub
 // table (src/data/brokers.json) among the supported brokers only (docs/DECISIONS.md "Supported brokers" 2026-12-02): the highest
 // gold (XAUUSD) rebate, exact figures before spread-based estimates, then by name.
@@ -33,18 +23,11 @@ function topRebate(ctx) {
 // ---- Layout v3 (docs/brand/LAYOUT-V3.md §12.5): centred display hero + tool-switcher instrument, one asymmetric bento of
 // every tool, a frameless 5-step timeline, an index list of guides and a two-pane FAQ. Hooks kept: data-mn* (market-now
 // script), .mn-s / .mn-mini, .hub-groups a (tool links in source order), .hub-cards, .hub-faq details, #cong-cu, #cau-hoi-thuong-gap.
-const UI = {
-  vi: { k: ['Công cụ', 'Quy trình', 'Đọc thêm', 'Hỏi đáp'], tabs: ['Phiên giao dịch', 'Tin mạnh', 'Tính lot', 'Hoàn phí'], open: 'Mở công cụ', live: 'Trực tiếp',
-    help: 'Cần người hướng dẫn?', helpSub: 'Đội BackComTrader trả lời trong giờ làm việc qua Zalo, Telegram hoặc WhatsApp.', consult: 'Đăng ký tư vấn', consultHref: '/vi/dang-ky-hoan-phi',
-    steps: 'Dùng theo thứ tự trước mỗi lệnh', read: 'Đọc bài' },
-  en: { k: ['Tools', 'Workflow', 'Read next', 'FAQ'], tabs: ['Sessions', 'Big news', 'Lot size', 'Rebates'], open: 'Open the tool', live: 'Live',
-    help: 'Need a hand?', helpSub: 'The BackComTrader team answers during working hours on Zalo, Telegram or WhatsApp.', consult: 'Request a callback', consultHref: '/en/rebate-signup',
-    steps: 'Use them in order before each trade', read: 'Read' },
-};
+// (hub.ui.* in ui-tools.json: section kickers, tab names, help box)
 const CONTACTS = (lang) => [
   { href: `/${lang}/go/zalo`, t: 'Zalo', s: CONTACT.phone },
   { href: CONTACT.telegram, t: 'Telegram', s: '@' + CONTACT.telegram.split('/').at(-1) },
-  { href: `/${lang}/go/whatsapp`, t: 'WhatsApp', s: lang === 'vi' ? 'Nhắn tin trực tiếp' : 'Direct message' },
+  { href: `/${lang}/go/whatsapp`, t: 'WhatsApp', s: tl(lang)('hub.directMessage') },
 ];
 const EXT = '<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>';
 // Bento spans (12 cols ≥ 1024): one XL (chart, live preview), one LG (library scene), then asymmetric rows of MD / SM / WIDE tiles.
@@ -52,12 +35,6 @@ const EXT = '<svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" 
 // width, tools.css .hub3-bento > .hub-app): no orphan tile.
 const SPAN = { chart: 'b-xl', library: 'b-lg', app: 'b-wide', gold: 'b-wide' };
 const keyOf = (href = '') => (/\/tools\/chart/.test(href) ? 'chart' : /\/library/.test(href) ? 'library' : /\/gia-vang|\/gold-price/.test(href) ? 'gold' : /register|\/app/.test(href) ? 'app' : 'tool');
-// Gold price hub (src/pages/tools/gold.mjs): wide tile at the head of the market tools.
-const GOLD = {
-  vi: { title: 'Giá Vàng Hôm Nay', text: 'Giá vàng miếng SJC, nhẫn trơn 9999 của PNJ, Bảo Tín Minh Châu, Phú Quý, Mi Hồng và vàng thế giới quy đổi VND: bảng giá, biểu đồ, chênh lệch và quy đổi lượng, chỉ, gram.' },
-  en: { title: 'Gold Price Today', text: 'SJC gold bars, 9999 rings from PNJ, Bao Tin Minh Chau, Phu Quy and Mi Hong, and spot gold in VND: price tables, charts, the premium over world and a tael, chi, gram converter.' },
-};
-
 function tile(c, group, lang) {
   const k = keyOf(c.href);
   const cls = SPAN[k] || 'b-md';
@@ -74,14 +51,16 @@ function tile(c, group, lang) {
 export default async function (ctx) {
   const out = [];
   const TOP = topRebate(ctx);
-  for (const lang of ctx.langs) {
+  for (const lang of toolLangs(ctx, 'hub')) {
     const d = supportedDeep(readJSON(ctx, `src/data/tools/pages/${lang}.hub.json`), lang); // supported brokers only (src/config/brokers.mjs)
-    const url = ROUTES.hub[lang], m = MN[lang], L = (k) => ROUTES[k][lang], u = UI[lang];
+    const url = ROUTES.hub[lang], m = tt(lang, 'hub.mn'), L = (k) => ROUTES[k][lang], u = tt(lang, 'hub.ui'), T = tl(lang);
+    const consultHref = lang === 'vi' ? '/vi/dang-ky-hoan-phi' : hrefFor(lang, '/en/rebate-signup'); // vi has its own slug
+    const dataLang = lang === 'vi' ? 'vi' : 'en'; // the live calendar files exist for vi and en only
     // + the two new utilities (T6 chart, T7 library): 9 tools instead of the source's 7
     const groups = d.groups.map((g, i) => ({ ...g, cards: g.cards.map((c) => (c.app ? c : { ...c, img: c.img ? localImg(c.img).replace(/\.jpg$/, '.webp') : '' })) }));
-    groups[1].cards.push({ href: L('chart'), img: '/assets/img/tools/hub/trading-chart-768x432.svg', alt: CHART[lang].alt, title: CHART[lang].title, text: CHART[lang].text, open: groups[1].cards[0].open });
-    groups[1].cards.push({ href: `/${lang}/library`, img: '/assets/img/tools/hub/trading-library-768x432.svg', alt: LIBRARY[lang].alt, title: LIBRARY[lang].title, text: LIBRARY[lang].text, open: groups[1].cards[0].open });
-    groups[0].cards.unshift({ href: L('gold'), title: GOLD[lang].title, text: GOLD[lang].text, open: groups[0].cards[0].open });
+    groups[1].cards.push({ href: L('chart'), img: '/assets/img/tools/hub/trading-chart-768x432.svg', alt: tt(lang, 'hub.chart').alt, title: tt(lang, 'hub.chart').title, text: tt(lang, 'hub.chart').text, open: groups[1].cards[0].open });
+    groups[1].cards.push({ href: `/${lang}/library`, img: '/assets/img/tools/hub/trading-library-768x432.svg', alt: tt(lang, 'hub.library').alt, title: tt(lang, 'hub.library').title, text: tt(lang, 'hub.library').text, open: groups[1].cards[0].open });
+    groups[0].cards.unshift({ href: L('gold'), title: tt(lang, 'hub.gold').title, text: tt(lang, 'hub.gold').text, open: groups[0].cards[0].open });
     const eyebrow = d.eyebrow.replace(/^7\b/, '10');
     const faqItems = d.faq.items.map((it, i) => (i === 0 ? { ...it, a: it.a.replace(/\b7\b/, '10') } : it));
     const sessionsLink = { label: d.groups[0].cards[1].title };
@@ -89,7 +68,8 @@ export default async function (ctx) {
     const flat = groups.flatMap((g) => g.cards.map((c) => ({ c, g: g.h3 })));
     const lead2 = flat.filter((x) => ['chart', 'library'].includes(keyOf(x.c.href)) && !x.c.app);
     const rest = flat.filter((x) => !lead2.includes(x));
-    const h1 = esc(d.h1).replace(lang === 'vi' ? /(Miễn Phí)/ : /^(Free)/, '<span class="v3-gold">$1</span>');
+    const hl = esc(T('hub.h1Hl')).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); // the accent word of the headline (hub.h1Hl); English: only at the start
+    const h1 = esc(d.h1).replace(new RegExp(lang === 'en' ? `^(${hl})` : `(${hl})`), '<span class="v3-gold">$1</span>');
     const tabs = [[L('sessions'), 'market-hours'], [L('econcal'), 'economic-calendar'], [L('lotsize'), 'position-size'], [`/${lang}/so-sanh-hoan-phi-cac-san`, 'compare']];
     const openCta = (i) => `<span class="mn-go"><span class="mn-go__ic">${museImg(tabs[i][1], 56, '')}</span><span class="v3-btn v3-btn--line mn-go__btn">${esc(u.open)}${ICON.arrowEm}</span></span>`;
     const body = `<main id="main" class="tl-main tl3 tl3--hub">
@@ -103,7 +83,7 @@ export default async function (ctx) {
 <div class="v3-wrap--wide"><div class="mn hub3-ins v3-panel" data-mn-root data-hub-switch data-md-skip>
 <div class="mn-top"><p class="mn-title"><span aria-hidden="true"></span>${esc(d.marketNow.title)}</p><div role="tablist" aria-label="${esc(d.marketNow.title)}" class="mn-tabs">${u.tabs.map((t, i) => `<button type="button" role="tab" id="mn-tab-${i}" aria-controls="mn-pane-${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" class="mn-tab">${museImg(tabs[i][1], 28, 'mn-tab__ic')}<span>${esc(t)}</span></button>`).join('')}</div><p class="mn-clock">${esc(m.clock)} <span data-mn="clock">--:--</span></p></div>
 <div class="mn-panes">
-<a href="${L('sessions')}" class="mn-box mn-box--first mn-pane" role="tabpanel" id="mn-pane-0" aria-labelledby="mn-tab-0"><span class="mn-k"><span>${esc(m.sessions)}</span><span class="mn-link">${esc(sessionsLink.label)}${ICON.arrowEm}</span></span><span class="mn-sess" data-mn="sessions">${['Sydney', 'Tokyo', 'London', 'New York'].map((n) => `<span class="mn-s"><span class="mn-s-n">${n}</span><span class="mn-s-h">--:--–--:--</span><span class="mn-s-st">—</span></span>`).join('')}</span><span class="mn-next" data-mn="next">—</span>${openCta(0)}</a>
+<a href="${L('sessions')}" class="mn-box mn-box--first mn-pane" role="tabpanel" id="mn-pane-0" aria-labelledby="mn-tab-0"><span class="mn-k"><span>${esc(m.sessions)}</span><span class="mn-link">${esc(sessionsLink.label)}${ICON.arrowEm}</span></span><span class="mn-sess" data-mn="sessions">${['sydney', 'tokyo', 'london', 'newyork'].map((n) => `<span class="mn-s"><span class="mn-s-n">${esc(T('js.fx.market.' + n))}</span><span class="mn-s-h">--:--–--:--</span><span class="mn-s-st">—</span></span>`).join('')}</span><span class="mn-next" data-mn="next">—</span>${openCta(0)}</a>
 <a href="${L('econcal')}" class="mn-box mn-pane" role="tabpanel" id="mn-pane-1" aria-labelledby="mn-tab-1" data-pane-off><span class="mn-k"><span>${esc(m.news)}</span><span class="mn-link">${esc(d.groups[0].cards[0].title)}${ICON.arrowEm}</span></span><span class="mn-news" data-mn="news"><span class="mn-muted">${esc(m.newsLoading)}</span></span>${openCta(1)}</a>
 <a href="${L('lotsize')}" class="mn-box mn-mini mn-pane" role="tabpanel" id="mn-pane-2" aria-labelledby="mn-tab-2" data-pane-off><span class="mn-k">${esc(m.lot)}</span><span class="mn-big">0.05 lot</span><span class="mn-small">${esc(m.lotNote)}</span>${openCta(2)}</a>
 ${TOP ? `<a href="/${lang}/so-sanh-hoan-phi-cac-san" class="mn-box mn-mini mn-pane" role="tabpanel" id="mn-pane-3" aria-labelledby="mn-tab-3" data-pane-off><span class="mn-k">${esc(m.top)}</span><span class="mn-big">${TOP.amount}/lot</span><span class="mn-small">${TOP.name} · ${TOP.symbol}</span>${openCta(3)}</a>` : ''}
@@ -126,9 +106,9 @@ ${TOP ? `<a href="/${lang}/so-sanh-hoan-phi-cac-san" class="mn-box mn-mini mn-pa
 <div class="hub3-faq__grid"><div class="hub-faq-list">${faqItems.map((it, i) => `<details${i === 0 ? ' open' : ''}><summary><span class="hub3-faq__n num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><span class="hub3-faq__q">${esc(it.q)}</span><span aria-hidden="true" class="hub-plus">+</span><span aria-hidden="true" class="hub-minus">−</span></summary><p>${esc(it.a)}</p></details>`).join('')}</div>
 <aside class="v3-panel v3-panel--gold hub3-help" data-md-skip>${museImg('faq', 72, 'hub3-help__img')}<h3 class="v3-h3">${esc(u.help)}</h3><p>${esc(u.helpSub)}</p>
 <ul class="hub3-help__list">${CONTACTS(lang).map((c) => `<li><a href="${esc(c.href)}" target="_blank" rel="noopener" class="hub3-help__row v3-inset"><b>${esc(c.t)}</b><span>${esc(c.s)}</span>${EXT}</a></li>`).join('')}</ul>
-<a href="${u.consultHref}" class="v3-btn v3-btn--gold v3-btn--block">${esc(u.consult)}${ICON.arrowEm}</a></aside></div>
+<a href="${consultHref}" class="v3-btn v3-btn--gold v3-btn--block">${esc(u.consult)}${ICON.arrowEm}</a></aside></div>
 </div></section>
-</main>${jsonScript('mn-config', { lang, live: `/data/econ/econcal.${lang}.json`, snapshot: `${ROUTES.econcal[lang]}/econcal.json` })}`;
+</main>${jsonScript('mn-config', { lang, live: `/data/econ/econcal.${dataLang}.json`, snapshot: `${ROUTES.econcal[dataLang]}/econcal.json`, ...jsx(lang, 'js.hub', { market: 'js.fx.market' }) })}`;
     const html = ctx.renderPage({ lang, url, title: d.title, description: d.description, body, css: ['/assets/css/pages/tools.css'],
       js: ['/assets/js/pages/tools-fxcore.js', '/assets/js/pages/tools-hub.js'], bodyClass: 'page-tools page-tools-hub', chrome: 'full', alternates: alts('hub') });
     // SEO (docs/seo/INTEGRATION.md T4 hub): CollectionPage + ItemList of the tool cards shown + the visible FAQ

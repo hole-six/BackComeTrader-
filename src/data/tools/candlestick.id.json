@@ -1,0 +1,1521 @@
+[
+ {
+  "slug": "bua",
+  "group": "bull",
+  "name": "Palu",
+  "en": "Hammer",
+  "tin": 3,
+  "identify": "Body kecil di bagian atas dengan bayangan bawah minimal dua kali body. Muncul setelah tren turun.",
+  "meaning": "Penjual mendorong harga turun dengan kuat tetapi pembeli menariknya kembali — tekanan jual mulai menipis.",
+  "caution": "Hanya valid di DASAR tren turun. Tunggu candle berikutnya ditutup lebih tinggi sebagai konfirmasi.",
+  "neck": null,
+  "candles": [
+   [
+    70,
+    78,
+    82,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "bua-nguoc",
+  "group": "bull",
+  "name": "Palu Terbalik",
+  "en": "Inverted Hammer",
+  "tin": 2,
+  "identify": "Body kecil di bagian bawah dengan bayangan atas yang panjang, di akhir tren turun.",
+  "meaning": "Pembeli sudah mencoba mendorong harga naik dengan kuat. Meski ditolak, ini adalah sinyal penjajakan dasar.",
+  "caution": "Lebih lemah daripada Palu. Anda harus menunggu candle konfirmasi hijau tepat setelahnya.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    33,
+    85,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "nhan-chim-tang",
+  "group": "bull",
+  "name": "Engulfing Bullish",
+  "en": "Bullish Engulfing",
+  "tin": 3,
+  "identify": "Candle hijau besar yang menelan seluruh body candle merah sebelumnya.",
+  "meaning": "Pembeli mengambil alih sepenuhnya dalam satu sesi. Salah satu pola pembalikan terkuat.",
+  "caution": "Semakin panjang body hijau, semakin kuat sinyalnya. Padukan dengan zona support sebelum entry.",
+  "neck": null,
+  "candles": [
+   [
+    60,
+    45,
+    63,
+    42
+   ],
+   [
+    40,
+    70,
+    73,
+    37
+   ]
+  ]
+ },
+ {
+  "slug": "xuyen-thau",
+  "group": "bull",
+  "name": "Garis Penembus",
+  "en": "Piercing Line",
+  "tin": 2,
+  "identify": "Candle hijau dibuka di bawah low candle merah sebelumnya, lalu ditutup di atas titik tengah body tersebut.",
+  "meaning": "Pembeli merebut kembali lebih dari separuh yang hilang — pembalikan sedang terbentuk.",
+  "caution": "Harus ditutup DI ATAS titik tengah candle merah. Kurang dari itu, pola dianggap batal.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    45,
+    83,
+    42
+   ],
+   [
+    38,
+    65,
+    68,
+    35
+   ]
+  ]
+ },
+ {
+  "slug": "sao-mai",
+  "group": "bull",
+  "name": "Bintang Pagi",
+  "en": "Morning Star",
+  "tin": 3,
+  "identify": "Tiga candle: merah panjang, lalu candle ragu-ragu kecil, lalu hijau panjang. Candle tengah adalah titik keseimbangan.",
+  "meaning": "Penurunan kehabisan tenaga, pasar ragu-ragu, lalu pembeli mengambil alih.",
+  "caution": "Pola pembalikan paling andal. Candle ketiga sebaiknya ditutup di atas titik tengah candle pertama.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    50,
+    83,
+    47
+   ],
+   [
+    42,
+    45,
+    48,
+    38
+   ],
+   [
+    50,
+    78,
+    81,
+    47
+   ]
+  ]
+ },
+ {
+  "slug": "ba-linh-trang",
+  "group": "bull",
+  "name": "Tiga Prajurit Putih",
+  "en": "Three White Soldiers",
+  "tin": 3,
+  "identify": "Tiga candle hijau panjang berturut-turut, masing-masing dibuka di dalam body sebelumnya dan ditutup lebih tinggi.",
+  "meaning": "Pembelian berkelanjutan selama beberapa sesi — tren naik sedang terbentuk.",
+  "caution": "Jika bayangan atas makin panjang, kekuatan beli memudar — hati-hati masuk terlambat.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    45,
+    48,
+    22
+   ],
+   [
+    42,
+    62,
+    65,
+    39
+   ],
+   [
+    59,
+    80,
+    83,
+    56
+   ]
+  ]
+ },
+ {
+  "slug": "harami-tang",
+  "group": "bull",
+  "name": "Harami Bullish",
+  "en": "Bullish Harami",
+  "tin": 2,
+  "identify": "Candle hijau kecil yang berada sepenuhnya di dalam body candle merah panjang sebelumnya.",
+  "meaning": "Momentum jual mendadak tertahan. Ini PERINGATAN pembalikan, bukan konfirmasi.",
+  "caution": "Tunggu candle konfirmasi berikutnya. Lebih cocok dipakai untuk memperketat posisi short daripada membuka posisi long.",
+  "neck": null,
+  "candles": [
+   [
+    75,
+    35,
+    78,
+    32
+   ],
+   [
+    45,
+    58,
+    62,
+    42
+   ]
+  ]
+ },
+ {
+  "slug": "day-nhip",
+  "group": "bull",
+  "name": "Tweezer Bawah",
+  "en": "Tweezer Bottom",
+  "tin": 2,
+  "identify": "Dua candle berturut-turut dengan low yang hampir sama persis.",
+  "meaning": "Zona harga yang sama ditolak dua kali — support bertahan kokoh.",
+  "caution": "Paling kuat bila sejajar dengan zona support atau level Fibonacci yang sudah ada.",
+  "neck": null,
+  "candles": [
+   [
+    70,
+    35,
+    73,
+    25
+   ],
+   [
+    35,
+    68,
+    71,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "doji-chuon-chuon",
+  "group": "bull",
+  "name": "Doji Capung",
+  "en": "Dragonfly Doji",
+  "tin": 2,
+  "identify": "Open dan close hampir sama di dekat high, dengan bayangan bawah yang sangat panjang.",
+  "meaning": "Penjual memaksa harga turun dalam, tetapi kehilangan semuanya sebelum penutupan.",
+  "caution": "Di dasar tren turun ini adalah sinyal beli. Di puncak artinya sebaliknya — hati-hati.",
+  "neck": null,
+  "candles": [
+   [
+    75,
+    75,
+    78,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "nguoi-treo-co",
+  "group": "bear",
+  "name": "Pria Tergantung",
+  "en": "Hanging Man",
+  "tin": 2,
+  "identify": "Bentuknya sama dengan Palu, tetapi muncul di PUNCAK tren naik.",
+  "meaning": "Penjual cukup kuat untuk menyeret harga turun dalam selama sesi — peringatan puncak.",
+  "caution": "Lokasi menentukan segalanya: bentuk yang sama, di dasar adalah Palu (bullish), di puncak adalah Pria Tergantung (bearish).",
+  "neck": null,
+  "candles": [
+   [
+    78,
+    70,
+    82,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "sao-bang",
+  "group": "bear",
+  "name": "Bintang Jatuh",
+  "en": "Shooting Star",
+  "tin": 3,
+  "identify": "Body kecil di bagian bawah, bayangan atas 2–3x body, di puncak tren naik.",
+  "meaning": "Pembeli mendorong harga tinggi lalu terhempas kembali sepenuhnya — tenaga beli habis.",
+  "caution": "Semakin panjang bayangan atas, semakin andal. Letakkan stop Anda di atas sumbu.",
+  "neck": null,
+  "candles": [
+   [
+    33,
+    25,
+    85,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "nhan-chim-giam",
+  "group": "bear",
+  "name": "Engulfing Bearish",
+  "en": "Bearish Engulfing",
+  "tin": 3,
+  "identify": "Candle merah besar yang menelan seluruh body candle hijau sebelumnya.",
+  "meaning": "Penjual mengambil kendali secara tegas. Pembalikan bearish yang kuat.",
+  "caution": "Sangat andal bila muncul setelah kenaikan panjang dan di resistance.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    60,
+    63,
+    42
+   ],
+   [
+    70,
+    40,
+    73,
+    37
+   ]
+  ]
+ },
+ {
+  "slug": "may-den-che-phu",
+  "group": "bear",
+  "name": "Penutup Awan Gelap",
+  "en": "Dark Cloud Cover",
+  "tin": 2,
+  "identify": "Candle merah dibuka di atas high candle hijau sebelumnya, lalu ditutup di bawah titik tengah body tersebut.",
+  "meaning": "Pembukaan yang euforia lalu dijual habis — bull trap klasik.",
+  "caution": "Ini versi \"tidak lengkap\" dari Engulfing Bearish, jadi sinyalnya lebih ringan.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    80,
+    83,
+    42
+   ],
+   [
+    88,
+    60,
+    91,
+    57
+   ]
+  ]
+ },
+ {
+  "slug": "sao-hom",
+  "group": "bear",
+  "name": "Bintang Senja",
+  "en": "Evening Star",
+  "tin": 3,
+  "identify": "Tiga candle: hijau panjang, candle ragu-ragu kecil di puncak, lalu merah panjang.",
+  "meaning": "Kenaikan kehabisan tenaga, pasar ragu-ragu, lalu penjual masuk.",
+  "caution": "Cermin dari Bintang Pagi. Candle ketiga sebaiknya menembus lebih dari separuh body pertama.",
+  "neck": null,
+  "candles": [
+   [
+    50,
+    80,
+    83,
+    47
+   ],
+   [
+    85,
+    88,
+    92,
+    82
+   ],
+   [
+    78,
+    50,
+    81,
+    47
+   ]
+  ]
+ },
+ {
+  "slug": "ba-qua-den",
+  "group": "bear",
+  "name": "Tiga Gagak Hitam",
+  "en": "Three Black Crows",
+  "tin": 3,
+  "identify": "Tiga candle merah panjang berturut-turut, masing-masing ditutup lebih rendah dari sebelumnya.",
+  "meaning": "Tekanan jual berkelanjutan selama beberapa sesi — tren turun telah terbentuk.",
+  "caution": "Setelah tiga candle ini harga biasanya sudah bergerak jauh; masuk terlambat sering justru terjebak pantulan.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    59,
+    83,
+    56
+   ],
+   [
+    62,
+    42,
+    65,
+    39
+   ],
+   [
+    45,
+    25,
+    48,
+    22
+   ]
+  ]
+ },
+ {
+  "slug": "harami-giam",
+  "group": "bear",
+  "name": "Harami Bearish",
+  "en": "Bearish Harami",
+  "tin": 2,
+  "identify": "Candle merah kecil yang berada sepenuhnya di dalam body candle hijau panjang sebelumnya.",
+  "meaning": "Momentum naik mendadak tertahan — peringatan dini, belum pembalikan yang terkonfirmasi.",
+  "caution": "Gunakan untuk merealisasikan profit pada posisi long. Untuk short, tunggu candle konfirmasi.",
+  "neck": null,
+  "candles": [
+   [
+    35,
+    75,
+    78,
+    32
+   ],
+   [
+    58,
+    45,
+    62,
+    42
+   ]
+  ]
+ },
+ {
+  "slug": "dinh-nhip",
+  "group": "bear",
+  "name": "Tweezer Atas",
+  "en": "Tweezer Top",
+  "tin": 2,
+  "identify": "Dua candle berturut-turut dengan high yang hampir sama persis.",
+  "meaning": "Satu zona harga ditolak dua kali berturut-turut — resistance bertahan kokoh.",
+  "caution": "Paling kuat bila sejajar dengan resistance lama atau rekor tertinggi sepanjang masa.",
+  "neck": null,
+  "candles": [
+   [
+    35,
+    70,
+    78,
+    32
+   ],
+   [
+    70,
+    37,
+    78,
+    34
+   ]
+  ]
+ },
+ {
+  "slug": "doji-bia-mo",
+  "group": "bear",
+  "name": "Doji Batu Nisan",
+  "en": "Gravestone Doji",
+  "tin": 2,
+  "identify": "Open dan close hampir sama di dekat low, dengan bayangan atas yang sangat panjang.",
+  "meaning": "Pembeli mendorong harga tinggi lalu dikembalikan sampai ke titik awal — kegagalan total.",
+  "caution": "Di puncak tren naik ini adalah sinyal jual yang jelas.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    25,
+    75,
+    22
+   ]
+  ]
+ },
+ {
+  "slug": "doji",
+  "group": "neutral",
+  "name": "Doji",
+  "en": "Doji",
+  "tin": 1,
+  "identify": "Open dan close hampir identik, menyisakan body yang sangat tipis.",
+  "meaning": "Pembeli dan penjual seimbang. Pasar ragu-ragu, menunggu berita.",
+  "caution": "Doji sendirian TIDAK memberi sinyal beli atau jual. Anda harus membaca lokasinya dan candle berikutnya.",
+  "neck": null,
+  "candles": [
+   [
+    50,
+    50,
+    75,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "con-xoay",
+  "group": "neutral",
+  "name": "Gasing",
+  "en": "Spinning Top",
+  "tin": 1,
+  "identify": "Body kecil di tengah dengan bayangan panjang di kedua sisi.",
+  "meaning": "Harga berayun kuat ke dua arah tetapi sesi berakhir tanpa ke mana-mana — keraguan.",
+  "caution": "Sering menandakan tren mulai tersendat. Hindari membuka posisi baru sampai arah jelas.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    55,
+    80,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "marubozu-tang",
+  "group": "neutral",
+  "name": "Marubozu Bullish",
+  "en": "Bullish Marubozu",
+  "tin": 3,
+  "identify": "Candle hijau padat hampir tanpa bayangan di kedua ujungnya.",
+  "meaning": "Pembeli menguasai sesi dari open hingga close — momentum sangat kuat.",
+  "caution": "Biasanya candle kelanjutan bullish, dan lazim saat resistance tertembus.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    80,
+    80,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "marubozu-giam",
+  "group": "neutral",
+  "name": "Marubozu Bearish",
+  "en": "Bearish Marubozu",
+  "tin": 3,
+  "identify": "Candle merah padat hampir tanpa bayangan di kedua ujungnya.",
+  "meaning": "Penjual mendominasi seluruh sesi — momentum turun sangat kuat.",
+  "caution": "Lazim saat harga menembus support. Jangan mencoba menangkap pisau jatuh tepat setelah candle ini.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    25,
+    80,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "tam-phap-tang",
+  "group": "cont",
+  "name": "Tiga Metode Naik",
+  "en": "Rising Three Methods",
+  "tin": 3,
+  "identify": "Candle hijau panjang, lalu 3 candle pullback kecil di dalam rentangnya, lalu candle hijau panjang yang menembus high.",
+  "meaning": "Jeda untuk mengumpulkan momentum di dalam tren naik, bukan pembalikan.",
+  "caution": "Candle pullback tidak boleh menembus low candle hijau pertama — jika menembus, pola gagal.",
+  "neck": null,
+  "candles": [
+   [
+    30,
+    65,
+    68,
+    27
+   ],
+   [
+    62,
+    55,
+    64,
+    52
+   ],
+   [
+    57,
+    50,
+    59,
+    47
+   ],
+   [
+    52,
+    45,
+    54,
+    42
+   ],
+   [
+    48,
+    80,
+    83,
+    45
+   ]
+  ]
+ },
+ {
+  "slug": "tam-phap-giam",
+  "group": "cont",
+  "name": "Tiga Metode Turun",
+  "en": "Falling Three Methods",
+  "tin": 3,
+  "identify": "Candle merah panjang, lalu 3 candle pantulan kecil di dalam rentangnya, lalu candle merah panjang yang menembus low.",
+  "meaning": "Pantulan teknikal di dalam tren turun, diikuti penjualan lebih lanjut.",
+  "caution": "Inilah bull trap klasik — banyak orang membeli saat harga turun pada tiga candle pantulan.",
+  "neck": null,
+  "candles": [
+   [
+    70,
+    35,
+    73,
+    32
+   ],
+   [
+    38,
+    45,
+    48,
+    36
+   ],
+   [
+    43,
+    50,
+    53,
+    41
+   ],
+   [
+    48,
+    55,
+    58,
+    46
+   ],
+   [
+    52,
+    20,
+    55,
+    17
+   ]
+  ]
+ },
+ {
+  "slug": "pin-bar-tang",
+  "group": "bull",
+  "name": "Pin Bar Bullish",
+  "en": "Bullish Pin Bar",
+  "tin": 3,
+  "identify": "Body yang sangat kecil di dekat high, dengan sumbu bawah yang mengambil minimal dua pertiga dari seluruh candle.",
+  "meaning": "Harga didorong turun dalam dan menolak hampir seluruhnya — area di bawahnya ditolak dengan tegas.",
+  "caution": "Ekor harus menonjol melampaui candle di sekitarnya agar dihitung. Pin Bar di dalam rentang sempit hampir tidak berarti apa-apa.",
+  "neck": null,
+  "candles": [
+   [
+    72,
+    76,
+    80,
+    15
+   ]
+  ]
+ },
+ {
+  "slug": "ba-nen-tang-trong",
+  "group": "bull",
+  "name": "Tiga Dalam Naik",
+  "en": "Three Inside Up",
+  "tin": 3,
+  "identify": "Harami Bullish ditambah candle ketiga yang ditutup di atas high candle merah pertama.",
+  "meaning": "Candle ketiga mengubah peringatan Harami menjadi konfirmasi yang sebenarnya.",
+  "caution": "Ini versi Harami Bullish yang sudah terkonfirmasi, sehingga jauh lebih andal daripada Harami saja.",
+  "neck": null,
+  "candles": [
+   [
+    75,
+    35,
+    78,
+    32
+   ],
+   [
+    45,
+    58,
+    61,
+    42
+   ],
+   [
+    56,
+    82,
+    85,
+    53
+   ]
+  ]
+ },
+ {
+  "slug": "ba-nen-tang-ngoai",
+  "group": "bull",
+  "name": "Tiga Luar Naik",
+  "en": "Three Outside Up",
+  "tin": 3,
+  "identify": "Engulfing Bullish ditambah candle hijau ketiga yang ditutup lebih tinggi lagi.",
+  "meaning": "Tekanan beli tidak hanya mendominasi satu sesi, tetapi berlanjut ke sesi berikutnya.",
+  "caution": "Candle ketiga adalah entry yang lebih aman, dengan konsekuensi harga sudah bergerak cukup jauh.",
+  "neck": null,
+  "candles": [
+   [
+    58,
+    45,
+    61,
+    42
+   ],
+   [
+    40,
+    68,
+    71,
+    37
+   ],
+   [
+    66,
+    88,
+    91,
+    63
+   ]
+  ]
+ },
+ {
+  "slug": "nen-da-tang",
+  "group": "bull",
+  "name": "Kicker Bullish",
+  "en": "Bullish Kicker",
+  "tin": 3,
+  "identify": "Candle merah, lalu candle hijau yang dibuka dengan gap di atas high candle merah dan tidak pernah menutup gap itu.",
+  "meaning": "Pasar berbalik seketika, biasanya karena berita mengejutkan — tidak ada yang bisa bertransaksi di dalam gap.",
+  "caution": "Salah satu pola terkuat yang ada, tetapi masuk terlambat sering berarti membeli di puncak lonjakan.",
+  "neck": null,
+  "candles": [
+   [
+    55,
+    30,
+    58,
+    27
+   ],
+   [
+    62,
+    88,
+    91,
+    60
+   ]
+  ]
+ },
+ {
+  "slug": "that-lung-tang",
+  "group": "bull",
+  "name": "Belt Hold Bullish",
+  "en": "Bullish Belt Hold",
+  "tin": 2,
+  "identify": "Candle hijau panjang yang dibuka tepat di low-nya (tanpa sumbu bawah) dan langsung melesat naik.",
+  "meaning": "Pembeli merebut kendali sejak detik pembukaan dan tidak pernah melepaskannya.",
+  "caution": "Bermakna setelah penurunan panjang. Di dalam tren naik yang sudah ada, ini hanya candle momentum biasa.",
+  "neck": null,
+  "candles": [
+   [
+    22,
+    78,
+    82,
+    22
+   ]
+  ]
+ },
+ {
+  "slug": "em-be-bo-roi-tang",
+  "group": "bull",
+  "name": "Bayi Terlantar Bullish",
+  "en": "Bullish Abandoned Baby",
+  "tin": 3,
+  "identify": "Seperti Bintang Pagi, tetapi candle tengah adalah Doji yang terpisah sepenuhnya dari kedua tetangganya oleh dua gap.",
+  "meaning": "Aksi jual panik diikuti pembalikan tegas, tanpa harga yang tumpang tindih sama sekali.",
+  "caution": "Langka di forex karena pasar berjalan 24/5 dan jarang gap. Lebih umum di saham dan di kripto pada akhir pekan.",
+  "neck": null,
+  "candles": [
+   [
+    78,
+    52,
+    81,
+    49
+   ],
+   [
+    38,
+    38,
+    41,
+    35
+   ],
+   [
+    52,
+    80,
+    83,
+    49
+   ]
+  ]
+ },
+ {
+  "slug": "chim-bo-cau",
+  "group": "bull",
+  "name": "Merpati Pos",
+  "en": "Homing Pigeon",
+  "tin": 2,
+  "identify": "Dua candle merah berturut-turut, yang kedua kecil dan berada di dalam body yang pertama.",
+  "meaning": "Masih candle bearish, tetapi rentangnya jelas menyempit — momentum jual memudar.",
+  "caution": "Kedua candle berwarna merah sehingga kebanyakan orang mengabaikannya. Ini sinyal dini; candle konfirmasi hijau wajib ada.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    40,
+    83,
+    37
+   ],
+   [
+    68,
+    52,
+    71,
+    49
+   ]
+  ]
+ },
+ {
+  "slug": "pin-bar-giam",
+  "group": "bear",
+  "name": "Pin Bar Bearish",
+  "en": "Bearish Pin Bar",
+  "tin": 3,
+  "identify": "Body yang sangat kecil di dekat low, dengan sumbu atas yang mengambil minimal dua pertiga dari seluruh candle.",
+  "meaning": "Harga didorong naik tinggi dan mengembalikan hampir seluruhnya — area di atasnya ditolak dengan tegas.",
+  "caution": "Semakin jauh ekor menonjol melampaui candle di sekitarnya, semakin andal. Letakkan stop tepat di atas ekor.",
+  "neck": null,
+  "candles": [
+   [
+    28,
+    24,
+    85,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "ba-nen-giam-trong",
+  "group": "bear",
+  "name": "Tiga Dalam Turun",
+  "en": "Three Inside Down",
+  "tin": 3,
+  "identify": "Harami Bearish ditambah candle ketiga yang ditutup di bawah low candle hijau pertama.",
+  "meaning": "Candle ketiga mengonfirmasi apa yang baru diperingatkan oleh Harami.",
+  "caution": "Lebih andal daripada Harami Bearish saja. Letakkan stop di atas high candle hijau pertama.",
+  "neck": null,
+  "candles": [
+   [
+    35,
+    75,
+    78,
+    32
+   ],
+   [
+    58,
+    45,
+    61,
+    42
+   ],
+   [
+    46,
+    22,
+    49,
+    19
+   ]
+  ]
+ },
+ {
+  "slug": "ba-nen-giam-ngoai",
+  "group": "bear",
+  "name": "Tiga Luar Turun",
+  "en": "Three Outside Down",
+  "tin": 3,
+  "identify": "Engulfing Bearish ditambah candle merah ketiga yang ditutup lebih rendah lagi.",
+  "meaning": "Penjual mendominasi dan mempertahankan kendali hingga sesi berikutnya.",
+  "caution": "Entry pada candle ketiga lebih aman, tetapi harga sudah turun — pertimbangkan memperkecil ukuran posisi.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    58,
+    61,
+    42
+   ],
+   [
+    68,
+    38,
+    71,
+    35
+   ],
+   [
+    40,
+    15,
+    43,
+    12
+   ]
+  ]
+ },
+ {
+  "slug": "nen-da-giam",
+  "group": "bear",
+  "name": "Kicker Bearish",
+  "en": "Bearish Kicker",
+  "tin": 3,
+  "identify": "Candle hijau, lalu candle merah yang dibuka dengan gap di bawah low candle hijau dan tidak pernah menutup.",
+  "meaning": "Pembalikan seketika karena berita buruk yang mengejutkan — pasar tidak memberi siapa pun kesempatan keluar di antaranya.",
+  "caution": "Sangat kuat, tetapi sangat mudah masuk terlambat. Jika harga menutup kembali gap itu, pola rusak.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    70,
+    73,
+    42
+   ],
+   [
+    38,
+    12,
+    40,
+    9
+   ]
+  ]
+ },
+ {
+  "slug": "that-lung-giam",
+  "group": "bear",
+  "name": "Belt Hold Bearish",
+  "en": "Bearish Belt Hold",
+  "tin": 2,
+  "identify": "Candle merah panjang yang dibuka tepat di high-nya (tanpa sumbu atas) dan langsung terjual turun.",
+  "meaning": "Penjual menguasai sesi dari pembukaan hingga penutupan.",
+  "caution": "Hanya bermakna setelah kenaikan panjang atau di resistance.",
+  "neck": null,
+  "candles": [
+   [
+    78,
+    22,
+    78,
+    18
+   ]
+  ]
+ },
+ {
+  "slug": "em-be-bo-roi-giam",
+  "group": "bear",
+  "name": "Bayi Terlantar Bearish",
+  "en": "Bearish Abandoned Baby",
+  "tin": 3,
+  "identify": "Seperti Bintang Senja, tetapi candle tengah adalah Doji yang terisolasi sepenuhnya oleh dua gap.",
+  "meaning": "Euforia melonjakkan harga lalu langsung runtuh, tanpa harga yang tumpang tindih.",
+  "caution": "Langka di forex; lebih umum di saham ketika berita muncul di luar jam perdagangan.",
+  "neck": null,
+  "candles": [
+   [
+    22,
+    48,
+    51,
+    19
+   ],
+   [
+    62,
+    62,
+    65,
+    59
+   ],
+   [
+    48,
+    20,
+    51,
+    17
+   ]
+  ]
+ },
+ {
+  "slug": "khoi-tien-cong",
+  "group": "bear",
+  "name": "Blok Kemajuan",
+  "en": "Advance Block",
+  "tin": 2,
+  "identify": "Tiga candle hijau berturut-turut dengan body yang makin pendek dan sumbu atas yang makin panjang.",
+  "meaning": "Masih naik, tetapi tiap sesi tertahan lebih awal — kekuatan beli mulai habis.",
+  "caution": "Mudah tertukar dengan Tiga Prajurit Putih. Bedanya: di sini body MENGECIL dan sumbu atas memanjang.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    50,
+    53,
+    22
+   ],
+   [
+    48,
+    65,
+    72,
+    45
+   ],
+   [
+    63,
+    72,
+    85,
+    60
+   ]
+  ]
+ },
+ {
+  "slug": "doji-chan-dai",
+  "group": "neutral",
+  "name": "Doji Kaki Panjang",
+  "en": "Long-legged Doji",
+  "tin": 1,
+  "identify": "Open dan close hampir identik di tengah, dengan sumbu yang sangat panjang di kedua sisi.",
+  "meaning": "Ayunan keras ke dua arah yang berakhir datar — pasar sama sekali tanpa arah.",
+  "caution": "Sering muncul di sekitar berita besar. Tunggu candle berikutnya menembus high atau low-nya sebelum bertindak.",
+  "neck": null,
+  "candles": [
+   [
+    50,
+    50,
+    88,
+    12
+   ]
+  ]
+ },
+ {
+  "slug": "nen-song-cao",
+  "group": "neutral",
+  "name": "Gelombang Tinggi",
+  "en": "High Wave",
+  "tin": 1,
+  "identify": "Body kecil dengan sumbu yang luar biasa panjang di kedua sisi dibandingkan candle di sekitarnya.",
+  "meaning": "Pasar bertarung keras ke dua arah tanpa ada pihak yang menang.",
+  "caution": "Beberapa candle Gelombang Tinggi berturut-turut sering berarti tren lama berakhir. Perkecil ukuran posisi di sini.",
+  "neck": null,
+  "candles": [
+   [
+    46,
+    54,
+    90,
+    10
+   ]
+  ]
+ },
+ {
+  "slug": "khoang-trong-tang",
+  "group": "cont",
+  "name": "Celah Naik",
+  "en": "Rising Window",
+  "tin": 2,
+  "identify": "Dua candle hijau dengan gap harga antara high yang pertama dan low yang kedua.",
+  "meaning": "Pembelian cukup kuat sehingga tidak ada perdagangan sama sekali di dalam gap itu.",
+  "caution": "Gap menjadi zona SUPPORT. Harga sering kembali menguji sebelum melanjutkan — uji ulang itu adalah entry yang lebih baik.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    45,
+    48,
+    22
+   ],
+   [
+    55,
+    78,
+    81,
+    52
+   ]
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "khoang-trong-giam",
+  "group": "cont",
+  "name": "Celah Turun",
+  "en": "Falling Window",
+  "tin": 2,
+  "identify": "Dua candle merah dengan gap harga antara low yang pertama dan high yang kedua.",
+  "meaning": "Penjualan cukup kuat sehingga harga melompati seluruh zona yang tidak diperdagangkan.",
+  "caution": "Gap menjadi zona RESISTANCE. Jika harga menutupnya dan ditutup di atasnya, tren turun terpatahkan.",
+  "neck": null,
+  "candles": [
+   [
+    75,
+    55,
+    78,
+    52
+   ],
+   [
+    45,
+    22,
+    48,
+    19
+   ]
+  ],
+  "dir": "short"
+ },
+ {
+  "slug": "tasuki-tang",
+  "group": "cont",
+  "name": "Tasuki Gap Naik",
+  "en": "Upside Tasuki Gap",
+  "tin": 2,
+  "identify": "Dua candle hijau dengan gap ke atas, lalu candle merah yang turun tetapi TIDAK menutup gap.",
+  "meaning": "Pengambilan profit jangka pendek sementara pembeli menjaga gap tetap utuh — tren naik masih berlaku.",
+  "caution": "Jika candle merah menutup gap sepenuhnya, pola batal dan berubah menjadi peringatan pembalikan.",
+  "neck": null,
+  "candles": [
+   [
+    22,
+    42,
+    45,
+    19
+   ],
+   [
+    52,
+    72,
+    75,
+    49
+   ],
+   [
+    66,
+    50,
+    69,
+    47
+   ]
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "mat-hold",
+  "group": "cont",
+  "name": "Mat Hold",
+  "en": "Mat Hold",
+  "tin": 3,
+  "identify": "Candle hijau panjang, gap kecil, tiga candle pullback yang bertahan di atas titik tengah body pertama, lalu candle hijau panjang yang menembus high.",
+  "meaning": "Pullback yang sangat dangkal di dalam tren naik — pembeli bahkan tidak membiarkan harga turun kembali.",
+  "caution": "Mirip Tiga Metode Naik tetapi dengan pullback yang jauh LEBIH DANGKAL, sehingga sinyal kelanjutannya lebih kuat.",
+  "neck": null,
+  "candles": [
+   [
+    20,
+    55,
+    58,
+    17
+   ],
+   [
+    62,
+    56,
+    65,
+    53
+   ],
+   [
+    56,
+    50,
+    58,
+    47
+   ],
+   [
+    51,
+    46,
+    53,
+    43
+   ],
+   [
+    48,
+    85,
+    88,
+    45
+   ]
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "hai-day",
+  "group": "price",
+  "name": "Dasar Ganda (W)",
+  "en": "Double Bottom",
+  "tin": 3,
+  "identify": "Harga membuat dua low di level yang mirip dengan pantulan di antaranya. Garis yang melintasi high pantulan adalah neckline.",
+  "meaning": "Low ditolak dua kali — penjual tidak bisa lagi mendorong harga lebih rendah.",
+  "caution": "Pola baru selesai ketika harga DITUTUP di atas neckline. Sebelum itu masih bisa menjadi low ketiga.",
+  "neck": 60,
+  "path": [
+   85,
+   32,
+   60,
+   30,
+   88
+  ],
+  "lv": [
+   62,
+   23,
+   92
+  ],
+  "tl": [
+   [
+    1,
+    32,
+    3,
+    30,
+    "l"
+   ]
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "hai-dinh",
+  "group": "price",
+  "name": "Puncak Ganda (M)",
+  "en": "Double Top",
+  "tin": 3,
+  "identify": "Harga membuat dua high di level yang mirip dengan pullback di antaranya. Low pullback itu adalah neckline.",
+  "meaning": "Pembeli dua kali mencoba menembus high dan gagal keduanya — tenaga beli habis.",
+  "caution": "Entry saat harga menembus neckline. Jika high kedua jelas di atas yang pertama, itu bukan lagi Puncak Ganda.",
+  "neck": 40,
+  "path": [
+   15,
+   68,
+   40,
+   70,
+   12
+  ],
+  "lv": [
+   38,
+   77,
+   8
+  ],
+  "tl": [
+   [
+    1,
+    68,
+    3,
+    70,
+    "h"
+   ]
+  ],
+  "dir": "short"
+ },
+ {
+  "slug": "vai-dau-vai",
+  "group": "price",
+  "name": "Kepala dan Bahu",
+  "en": "Head and Shoulders",
+  "tin": 3,
+  "identify": "Tiga puncak: bahu kiri, kepala yang lebih tinggi di tengah, lalu bahu kanan di sekitar ketinggian bahu kiri. Garis yang menghubungkan dua lembah adalah neckline.",
+  "meaning": "Puncak terakhir gagal mencapai yang tengah — tren naik kehilangan struktur higher-high-nya.",
+  "caution": "Target harga kira-kira jarak kepala-ke-neckline yang diproyeksikan dari breakout. Harga sering kembali menguji ulang neckline.",
+  "neck": 38,
+  "path": [
+   15,
+   55,
+   38,
+   78,
+   38,
+   56,
+   12
+  ],
+  "lv": [
+   36,
+   68,
+   8
+  ],
+  "dir": "short"
+ },
+ {
+  "slug": "vai-dau-vai-nguoc",
+  "group": "price",
+  "name": "Kepala dan Bahu Terbalik",
+  "en": "Inverse Head and Shoulders",
+  "tin": 3,
+  "identify": "Tiga lembah: bahu kiri, kepala yang lebih rendah di tengah, lalu bahu kanan di sekitar level bahu kiri. Garis yang menghubungkan dua puncak adalah neckline.",
+  "meaning": "Low terakhir gagal mencapai yang tengah — tren turun kehilangan struktur lower-low-nya.",
+  "caution": "Volume yang naik saat neckline tertembus adalah konfirmasi yang baik. Tanpa volume, false break sering terjadi.",
+  "neck": 62,
+  "path": [
+   85,
+   45,
+   62,
+   22,
+   62,
+   44,
+   88
+  ],
+  "lv": [
+   64,
+   40,
+   92
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "co-tang",
+  "group": "price",
+  "name": "Bendera Bullish",
+  "en": "Bull Flag",
+  "tin": 3,
+  "identify": "Kenaikan tajam (tiang), lalu harga bergerak menyamping atau sedikit turun di dalam kanal sempit (bendera).",
+  "meaning": "Pasar sedang mengambil napas setelah kenaikan kuat, bukan berbalik arah.",
+  "caution": "Bendera tidak boleh retrace terlalu dalam — koreksi lebih dari separuh tiang melemahkan pola secara serius.",
+  "neck": null,
+  "path": [
+   15,
+   72,
+   62,
+   68,
+   56,
+   62,
+   52,
+   92
+  ],
+  "xw": [
+   0.9,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   1
+  ],
+  "lv": [
+   64,
+   48,
+   96
+  ],
+  "tl": [
+   [
+    1,
+    72,
+    5,
+    62,
+    "h"
+   ],
+   [
+    2,
+    62,
+    6,
+    52,
+    "l"
+   ]
+  ],
+  "dir": "long",
+  "nature": "cont"
+ },
+ {
+  "slug": "co-giam",
+  "group": "price",
+  "name": "Bendera Bearish",
+  "en": "Bear Flag",
+  "tin": 3,
+  "identify": "Penurunan tajam, lalu harga memantul sedikit lebih tinggi di dalam kanal sempit yang miring melawan tren.",
+  "meaning": "Pantulan teknikal yang memungkinkan penjual menambah posisi — tren turun belum berakhir.",
+  "caution": "Mudah keliru dikira pembalikan bullish. Selama harga belum menembus high bendera, tren turun tetap berlaku.",
+  "neck": null,
+  "path": [
+   85,
+   28,
+   38,
+   32,
+   44,
+   38,
+   48,
+   8
+  ],
+  "xw": [
+   0.9,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   1
+  ],
+  "lv": [
+   36,
+   52,
+   4
+  ],
+  "tl": [
+   [
+    1,
+    28,
+    5,
+    38,
+    "l"
+   ],
+   [
+    2,
+    38,
+    6,
+    48,
+    "h"
+   ]
+  ],
+  "dir": "short",
+  "nature": "cont"
+ },
+ {
+  "slug": "co-duoi-nheo",
+  "group": "price",
+  "name": "Panji",
+  "en": "Pennant",
+  "tin": 2,
+  "identify": "Setelah kenaikan kuat, rentang mengetat menjadi segitiga kecil yang menyempit.",
+  "meaning": "Kedua pihak sejenak seimbang dan rentang menyusut sebelum berlanjut ke arah semula.",
+  "caution": "Berbeda dengan Bendera Bullish, rentangnya MENYEMPIT, bukan sejajar. Semakin lama tekanannya, semakin tajam breakout-nya.",
+  "neck": null,
+  "path": [
+   15,
+   78,
+   52,
+   72,
+   58,
+   68,
+   62,
+   66,
+   95
+  ],
+  "xw": [
+   0.9,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   1
+  ],
+  "lv": [
+   68,
+   56,
+   98
+  ],
+  "tl": [
+   [
+    1,
+    78,
+    7,
+    66,
+    "h"
+   ],
+   [
+    2,
+    52,
+    6,
+    62,
+    "l"
+   ]
+  ],
+  "dir": "long",
+  "nature": "cont"
+ },
+ {
+  "slug": "tam-giac-tang",
+  "group": "price",
+  "name": "Segitiga Menaik",
+  "en": "Ascending Triangle",
+  "tin": 3,
+  "identify": "Sisi atas datar (resistance kokoh) dengan low yang naik bertahap membentuk sisi bawah yang menanjak.",
+  "meaning": "Pembeli bersedia membayar harga lebih tinggi pada setiap ayunan, menekan harga ke resistance.",
+  "caution": "Anda butuh minimal dua sentuhan pada resistance dan dua low yang naik. Entry saat penutupan DI ATAS sisi datar.",
+  "neck": 70,
+  "path": [
+   25,
+   70,
+   42,
+   70,
+   52,
+   70,
+   58,
+   92
+  ],
+  "xw": [
+   0.8,
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   1
+  ],
+  "lv": [
+   72,
+   55,
+   96
+  ],
+  "tl": [
+   [
+    1,
+    70,
+    5,
+    70,
+    "h"
+   ],
+   [
+    2,
+    42,
+    6,
+    58,
+    "l"
+   ]
+  ],
+  "dir": "long",
+  "nature": "cont"
+ },
+ {
+  "slug": "tam-giac-giam",
+  "group": "price",
+  "name": "Segitiga Menurun",
+  "en": "Descending Triangle",
+  "tin": 3,
+  "identify": "Sisi bawah datar (support kokoh) dengan high yang turun bertahap membentuk sisi atas yang menurun.",
+  "meaning": "Penjual menerima harga lebih rendah pada setiap ayunan, menekan harga turun ke support.",
+  "caution": "Semakin sering support diuji, semakin besar kemungkinan ia tembus — kebalikan dari intuisi \"support kuat\".",
+  "neck": 30,
+  "path": [
+   75,
+   30,
+   58,
+   30,
+   48,
+   30,
+   42,
+   8
+  ],
+  "xw": [
+   0.8,
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   1
+  ],
+  "lv": [
+   28,
+   45,
+   4
+  ],
+  "tl": [
+   [
+    1,
+    30,
+    5,
+    30,
+    "l"
+   ],
+   [
+    2,
+    58,
+    6,
+    42,
+    "h"
+   ]
+  ],
+  "dir": "short",
+  "nature": "cont"
+ }
+]

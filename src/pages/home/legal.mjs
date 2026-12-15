@@ -1,14 +1,16 @@
 // T1 — legal documents: privacy, terms, cookie policy, risk disclaimer (VI + EN).
 // Markup is the source's semantic bc-ldoc document (Tailwind utilities stripped), data in src/data/{lang}/static/<key>.json.
 import { data, meta, PAGES, localizeHtml, seoPage } from './_shared.mjs';
+import { staticLangs, guardLang } from '../../lib/lang-pages.mjs';
 
 const KEYS = ['privacy', 'terms', 'cookie', 'risk'];
 
 export default async function (ctx) {
   const out = [];
   for (const key of KEYS) {
-    for (const lang of ['vi', 'en']) {
+    for (const lang of staticLangs(key)) {
       const d = data(ctx, lang, key); if (!d) continue;
+      await guardLang(lang, `legal/${key}`, async () => {
       const url = PAGES[key][lang]; const m = meta(ctx, lang, key);
       // Layout v3 (docs/brand/LAYOUT-V3.md §12.10): sv3-legal = title band + 8/4 rail page with a sticky numbered side index;
       // data-toc turns on home.js tocSpy() so the side index marks the section being read (aria-current)
@@ -21,6 +23,7 @@ export default async function (ctx) {
           alternates: PAGES[key],
         });
       out.push({ url, html: await seoPage(ctx, page, { key, lang, url, m, alternates: PAGES[key] }) });
+      });
     }
   }
   return out;

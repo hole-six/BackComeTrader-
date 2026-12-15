@@ -1,0 +1,210 @@
+{
+ "title": "Yapon shamlari naqshlari qo‘llanmasi: 44 ta naqsh | BackComTrader",
+ "description": "Interaktiv yapon shamlari naqshlari qo‘llanmasi: 44 ta sham va 9 ta grafik naqshi flesh-kartalar ko‘rinishida, har birida namunaviy grafik, kirish, stop-loss va maqsad.",
+ "crumbs": [
+  {
+   "label": "Bosh sahifa",
+   "href": "/uz"
+  },
+  {
+   "label": "Vositalar",
+   "href": "/uz/tools"
+  },
+  {
+   "label": "Yapon shamlari naqshlari — 44 ta sham va 9 ta grafik naqshi flesh-kartalari",
+   "href": null
+  }
+ ],
+ "crumbAria": "Vositalar",
+ "h1": "Yapon shamlari naqshlari — 44 ta sham va 9 ta grafik naqshi flesh-kartalari",
+ "badge": "",
+ "lead": "44 ta yapon shamlari naqshi va 9 ta grafik naqshini flesh-kartalar yordamida o‘qishni o‘rganing: har biri uchun namunaviy grafiklar, kirish, stop-loss va take-profit.",
+ "howto": {
+  "label": "Qanday foydalanish",
+  "href": "#how-to-use"
+ },
+ "toolAttr": "candlestick-patterns",
+ "guide": {
+  "id": "how-to-use",
+  "h2": "Yapon shamlari naqshlari flesh-kartalaridan qanday foydalanish",
+  "intro": [
+   "<p>To‘plamda 44 ta yapon shamlari naqshi va 9 ta grafik naqshi aylantiriladigan kartalar ko‘rinishida joylashgan: guruhni tanlang, nom bo‘yicha qidiring, so‘ng istalgan kartani oching — unda kirish, stop-loss va take-profit allaqachon chizilgan namunaviy grafik bor. Har bir sessiyada bitta guruh, bir martada o‘n–o‘n besh daqiqadan, barcha 53 tasini aylantirib chiqishdan ko‘ra yaxshiroq yodda qoladi.</p>"
+  ],
+  "steps": [
+   {
+    "num": "01",
+    "h3": "Naqshlar guruhini tanlang",
+    "html": "<p>Kartalar ustidagi oltita tugmadan foydalaning: <strong>Hammasi</strong>, <strong>Ko‘tariluvchi burilish</strong>, <strong>Tushuvchi burilish</strong>, <strong>Davom etuvchi</strong>, <strong>Noaniqlik</strong> va <strong>Grafik naqshlari</strong>. Har bir yorliq yonidagi raqam shu guruhdagi kartalar sonini bildiradi: 16, 16, 6, 6 va 9.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-1-filter-bullish-reversal-1280.webp",
+    "alt": "Ko‘tariluvchi burilish 16 tugmasi tanlangan yapon shamlari to‘plami; oltita guruh tugmasi Bolg‘a, Teskari bolg‘a va Ko‘tariluvchi yutish kartalari ustida 1-qadam sifatida ajratilgan",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "02",
+    "h3": "Nom yoki laqab bo‘yicha qidiring",
+    "html": "<p><strong>Qidirish</strong> maydoniga yozing. Standart nomlar ishlaydi (“engulfing”, “shooting star”), shuningdek keng tarqalgan laqablar ham, masalan “Pinocchio bar”, “rickshaw man”, “M pattern” yoki “gap up”. Guruh filtri hali ham amal qiladi, shuning uchun hech narsa chiqmasa, <strong>Hammasi</strong> ga qayting.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-2-search-pinocchio-bar-1280.webp",
+    "alt": "Qidirish maydoniga Pinocchio bar yozilgan, 2-qadam sifatida ajratilgan; endi to‘rda faqat Ko‘tariluvchi Pin Bar va Tushuvchi Pin Bar kartalari ko‘rinadi",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "03",
+    "h3": "Kartaning old tomonini o‘qing",
+    "html": "<p>Har bir kartada guruh yorlig‘i, naqsh chizmasi (grafik naqshlari narx chizig‘i sifatida chiziladi, bo‘yin chizig‘i sariq punktir bilan), inglizcha nom va uning ostida o‘zbekcha nom ko‘rsatiladi. Uchta chiziq ishonchlilikni 1 dan 3 gacha baholaydi: bu naqsh qanchalik yaxshi hujjatlashtirilganining nisbiy bahosi, g‘alaba foizi emas.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-3-inverted-hammer-card-front-1280.webp",
+    "alt": "3-qadam sifatida ajratilgan Teskari bolg‘a kartasi: Ko‘tariluvchi burilish yorlig‘i, sham chizmasi, inglizcha va o‘zbekcha nomlar, uchta ishonchlilik chizig‘idan ikkitasi yoqilgan",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "04",
+    "h3": "Namunaviy grafikni oching",
+    "html": "<p>Batafsil ko‘rinishni ochish uchun kartani bosing (<strong>Grafik va qo‘llanmani ko‘rish</strong>). Sham naqshlari uchun grafikda naqshga olib kelgan trend, punktir ramka bilan o‘ralgan naqsh va undan keyingi shamlar ko‘rsatiladi; grafik naqshlari trendchiziqlari yoki <strong>Bo‘yin chizig‘i</strong> bilan to‘liq chiziladi. Yo‘nalishli naqshlarda <strong>Kirish</strong>, <strong>Stop-loss</strong> va <strong>Take-profit</strong> chiziqlari ham bo‘ladi.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-4-bullish-pin-bar-example-chart-1280.webp",
+    "alt": "4-qadam sifatida ajratilgan namunaviy grafikli Ko‘tariluvchi Pin Bar tafsilot ko‘rinishi (Pinocchio bar nomi bilan ham tanilgan) va uning kirish, stop-loss va take-profit chiziqlari",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "05",
+    "h3": "Savdo rejasini ko‘rib chiqing",
+    "html": "<p>Grafik ostida <strong>Misol</strong>, <strong>Qanday aniqlash mumkin</strong>, <strong>Nimani anglatadi</strong>, <strong>Qanday savdo qilish kerak</strong> bo‘yicha to‘rtta qadam va naqsh qayerda ishlamay qolishi mumkinligi haqida <strong>Ehtiyot bo‘ling</strong> bloki bor; keng tarqalgan laqabli kartalarda nom ostida qo‘shimcha <strong>Boshqa nomlari</strong> qatori ham chiqadi. Uni × tugmasi, Esc klavishi yoki tashqarini bosish bilan yoping.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-5-bullish-pin-bar-trade-plan-1280.webp",
+    "alt": "5-qadam sifatida ajratilgan Ko‘tariluvchi Pin Bar tafsilot ko‘rinishining pastki yarmi: Misol, Qanday aniqlash mumkin, Nimani anglatadi, Qanday savdo qilish kerak bo‘yicha to‘rtta qadam va Ehtiyot bo‘ling",
+    "w": "1280",
+    "h": "800"
+   }
+  ],
+  "tipsLabel": "Maslahatlar",
+  "tips": "<li>Naqsh — ma’lumot beruvchi signal, buyruq emas: burilish naqshlari oldingi trendni va narx reaksiya beradigan aniq darajani talab qiladi, shuning uchun kontekstni <a href=\"/uz/how-to-draw-trendlines-forex-guide\">trendchiziqlar</a> bilan tekshiring va keyingi sham sizning yo‘nalishingizda yopilishini kuting.</li><li>Kirishdan kartadagi <strong>Stop-loss</strong> chizig‘igacha bo‘lgan masofani o‘lchang va uni <a href=\"/uz/tools/position-size-calculator\">pozitsiya hajmi kalkulyatori</a>ga kiriting, shunda lot hajmi taxmin emas, har bir savdodagi xavfingizga mos keladi.</li><li>Har bir kartaning o‘z havolasi bor: sahifa manziliga #nen- va karta kodini qo‘shing. <a href=\"/uz/tools/candlestick-patterns#nen-harami-tang\">Bu havola</a> Ko‘tariluvchi Haramini darhol ochadi, bu bitta naqshni o‘quv hamkoringiz bilan ulashish uchun qulay.</li>"
+ },
+ "tocTitle": "Mundarija",
+ "article": "<h2 id=\"what-are-japanese-candlestick-patterns\">Yapon shamlari naqshlari nima?</h2>\n<p>Har bir sham bir vaqt oralig‘idagi to‘rtta narxni — <b>ochilish</b>, <b>yopilish</b>, <b>maksimum</b> va <b>minimum</b> narxlarini — bir qarashda o‘qiladigan shaklga siqadi: <b>tana</b> ochilishdan yopilishgacha bo‘lgan oraliqni qamrab oladi, <b>soyalar</b> esa narx orqaga qaytishdan oldin qanchalik uzoqqa borganini ko‘rsatadi. Yashil sham ochilishidan yuqorida yopilgan; qizili esa pastda yopilgan. Sham naqshi — ma’noga ega bo‘lib takrorlanadigan shaklni hosil qiladigan bitta yoki bir nechta qo‘shni sham — u shu davrdagi <b>xaridorlar va sotuvchilar o‘rtasidagi kurashni</b> qayd etadi.</p>\n<p>Bu usul XVIII asr yapon guruch savdosidan kelib chiqqan va G‘arb bozorlariga 1991-yilda Stiv Nison orqali yetib kelgan. Bugun u MetaTrader’dan TradingView’gacha har bir platformadagi asosiy grafik tilidir.</p>\n<p>Har bir sham to‘rtala narxni saqlagani uchun <b>sham grafigi</b> faqat yopilish narxlarini bog‘laydigan chiziqli grafikdan ancha ko‘proq narsani aytib beradi: bir qarashda narx shu davrda qanchalik uzoqqa borganini, qayerda orqaga surilganini va yopilishda qaysi tomon nazoratda bo‘lganini ko‘rasiz.</p>\n\n<h2 id=\"how-to-read-a-candlestick-pattern-in-four-steps\">Sham naqshini to‘rt qadamda qanday o‘qish kerak</h2>\n<p>Sham flesh-kartalari to‘plamidagi har bir karta bir xil o‘qiladi: to‘rtta savol, shu tartibda. Birini o‘tkazib yuborsangiz, darslikdagidek ko‘rinadigan naqshni ham osongina noto‘g‘ri o‘qish mumkin.</p>\n<ol>\n<li><b>Tana davrda kim g‘olib bo‘lganini aytadi.</b> Uzun tana — bir tomon ochilishdan yopilishgacha ustun bo‘lganini; juda kichik tana (Doji, Pirildoq) — xaridorlar va sotuvchilar taxminan teng yakunlaganini bildiradi.</li>\n<li><b>Soyalar narx qayerda rad etilganini aytadi.</b> Uzun pastki soya narx pastga haydalib, keyin yana yuqoriga sotib olinganini; uzun yuqori soya esa yuqori darajalardan qaytib sotib yuborilganini bildiradi.</li>\n<li><b>Joylashuv ma’noni hal qiladi.</b> Pasayish oxirida va aynan qo‘llab-quvvatlashda paydo bo‘lgan bir xil shakl e’tiborga loyiq; yon tomonga ketayotgan oraliq o‘rtasida esa deyarli hech narsani anglatmaydi.</li>\n<li><b>Keyingi sham uni tasdiqlaydi yoki bekor qiladi.</b> Ko‘tariluvchi naqsh keyingi sham naqshning maksimumidan yuqorida yopilgandagina hisoblanadi; tushuvchi naqsh esa minimumdan pastda yopilganda.</li>\n</ol>\n<p><b>Bolg‘a</b>ni oling: tepadagi kichik tana yopilishga kelib xaridorlar nazoratni qaytarib olganini ko‘rsatadi; tanadan kamida ikki baravar uzun pastki soya sotuvchilar qattiq bosganini va rad etilganini ko‘rsatadi; u pasayishdan keyin, qo‘llab-quvvatlash ustida paydo bo‘ladi; keyingi sham esa Bolg‘aning maksimumidan yuqorida yopiladi. To‘rttasi birgalikda uni e’tiborga loyiq ko‘tariluvchi signalga aylantiradi — tasdiqsiz u hamon uzun dumli oddiy sham. Ko‘tariluvchi pin bar aynan shu to‘rt qadamda o‘qiladi; ikkalasi qanday farq qilishi quyidagi Savol-javobda yoritilgan. Narx tuzilmasini o‘qish haqida ko‘proq ma’lumot uchun <a href=\"/uz/blog/technical-analysis\">texnik tahlil qo‘llanmalari</a>ga qarang.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/candlestick-patterns-hammer-chart-and-identification-1280.webp\" width=\"1280\" height=\"959\" alt=\"Flesh-kartalar to‘plamidagi Bolg‘a tafsilot ko‘rinishi: kirish, stop-loss va take-profit chiziqlari bilan namunaviy grafik hamda Qanday aniqlash mumkin va Nimani anglatadi izohlari\"><figcaption>Bolg‘a kartasi: pasayishdan keyin tepada kichik tana va uzun pastki soya, stop-loss esa soyaning uchidan sal pastda.</figcaption></figure>\n\n<h2 id=\"what-is-in-this-deck\">Bu to‘plamda nimalar bor?</h2>\n<p>Beshta guruhdagi 53 ta karta, vosita ustidagi tugmalar bilan filtrlanadi:</p>\n<ul>\n<li><b>Ko‘tariluvchi burilish (16)</b> — pasayish trendining tubida paydo bo‘ladi: Bolg‘a, Ko‘tariluvchi yutish, Tong yulduzi, Uch oq askar.</li>\n<li><b>Tushuvchi burilish (16)</b> — o‘sish trendining cho‘qqisida paydo bo‘ladi: Uchar yulduz, Tushuvchi yutish, Kechki yulduz, Uch qora qarg‘a.</li>\n<li><b>Davom etuvchi (6)</b> — trend to‘xtab, yana davom etadi: Ko‘tariluvchi va Tushuvchi uch usul, Ko‘tariluvchi va Tushuvchi bo‘shliqlar, Mat Hold.</li>\n<li><b>Noaniqlik (6)</b> — bozor hali qaror qilmagan: Doji turlari va Pirildoq.</li>\n<li><b>Grafik naqshlari (9)</b> — kunlar yoki haftalar davomida ko‘plab shamlardan tuziladi: Bosh va yelkalar, Ikki cho‘qqi va Ikki tub, O‘suvchi va Pasayuvchi uchburchaklar, Bayroqlar, Vimpel.</li>\n</ul>\n<p>Har bir kartada <b>1–3 chiziqli ishonchlilik bahosi</b> bor. Bu naqsh qanchalik yaxshi hujjatlashtirilgani va amalda qanchalik tez-tez ishlamay qolishiga asoslangan nisbiy baho — g‘alaba ehtimoli emas.</p>\n\n<h2 id=\"other-names-you-will-see-for-common-patterns\">Keng tarqalgan naqshlarning boshqa nomlari</h2>\n<p>Ko‘p naqshlar kitobga, platformaga yoki o‘rgangan treyderlar jamoasiga qarab bir nechta nom bilan ataladi. Jadval kartalardagi nomlarni siz eng ko‘p uchratadigan laqablar bilan solishtiradi va faqat nufuzli manbalar aynan shu naqsh uchun ishlatadigan nomlarni keltiradi. Oxirgi ustundagi har bir laqab to‘plamning qidiruv maydonida ham ishlaydi, kartani ochganda esa u naqsh nomi ostidagi “Boshqa nomlari” qatorida ko‘rsatiladi.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/candlestick-patterns-double-top-also-known-as-m-pattern-1280.webp\" width=\"1280\" height=\"764\" alt=\"Ikki cho‘qqi tafsilot ko‘rinishi: nom ostida Boshqa nomlari: M pattern qatori, grafikda esa bo‘yin chizig‘i, kirish, stop-loss va take-profit chizilgan\"><figcaption>Ikki cho‘qqi kartasini ochsangiz, uning laqabi — M pattern — nom ostidagi “Boshqa nomlari” qatorida ko‘rinadi.</figcaption></figure>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>Kartadagi nom</th><th>Boshqa nomi</th></tr>\n</thead>\n<tbody>\n<tr><td>Ko‘tariluvchi / Tushuvchi Pin Bar</td><td>Pinocchio bar — uzun soya narx qayerga ketayotgani haqida “yolg‘on gapiradi”</td></tr>\n<tr><td>Uzun oyoqli Doji</td><td>Rickshaw man (qat’iy aytganda, ochilish va yopilish narxlari oraliqning o‘rtasiga yaqin joylashgan uzun oyoqli doji, shu kartada chizilganidek)</td></tr>\n<tr><td>Teshib o‘tish chizig‘i</td><td>Piercing pattern</td></tr>\n<tr><td>Ko‘tariluvchi / Tushuvchi bo‘shliq</td><td>Gap up / gap down</td></tr>\n<tr><td>Ikki cho‘qqi / Ikki tub</td><td>M pattern / W pattern</td></tr>\n<tr><td>Bosh va yelkalar / Teskari bosh va yelkalar</td><td>Head and shoulders top / head and shoulders bottom</td></tr>\n</tbody>\n</table></div>\n<p>Ba’zi nomlar eslab qolishga arziydigan obraz beradi: Harami yaponcha “homilador” degani, chunki birinchi katta sham o‘z tanasi ichida kichik ikkinchi shamni ushlab turadi.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/candlestick-patterns-bullish-harami-example-chart-1280.webp\" width=\"1280\" height=\"725\" alt=\"Ko‘tariluvchi Harami tafsilot ko‘rinishi: uzun qizil sham, undan keyin tanasi uning ichida joylashgan kichik yashil sham, punktir ramka bilan o‘ralgan\"><figcaption>Ko‘tariluvchi Harami kartasida kichik yashil tana o‘zidan oldingi uzun qizil tananing butunlay ichida joylashgan — “homilador” nomi shundan kelib chiqqan.</figcaption></figure>\n\n<h2 id=\"why-does-the-same-pattern-work-one-day-and-fail-the-next\">Nega bir xil naqsh bir kuni ishlab, ertasi kuni ishlamaydi?</h2>\n<p>Naqshning o‘z-o‘zidan qiymati yo‘q — faqat <b>kontekstda</b> bor. Bir necha kunlik sotuvdan keyin qo‘llab-quvvatlashda turgan pasayish trendi oxiridagi Bolg‘aga e’tibor berishga arziydi; yon tomonga ketayotgan oraliq o‘rtasidagi o‘sha sham esa deyarli hech narsani anglatmaydi. Naqshning qiymatini to‘rtta narsa belgilaydi:</p>\n<ul>\n<li><b>Oldingi trend</b> — burilish naqshi burib yuborishi uchun trend kerak; trend bo‘lmasa, burib yuboradigan narsa yo‘q.</li>\n<li><b>Joylashuv</b> — qo‘llab-quvvatlash yoki qarshilikda, <a href=\"/uz/how-to-draw-trendlines-forex-guide\">trendchiziqda</a> yoki kuchli <a href=\"/uz/fibonacci-retracement-forex-how-to-draw-levels\">Fibonachchi darajasida</a> paydo bo‘lgan naqsh ochiq maydondagidan ancha ko‘proq vazn oladi.</li>\n<li><b>Vaqt oralig‘i</b> — kunlik va 4 soatlik grafiklardagi naqshlar 1 daqiqalik grafiklardagidan ancha ishonchliroq, u yerda shovqin signalni bosib ketadi.</li>\n<li><b>Tasdiq</b> — ko‘pchilik naqshlar bo‘yicha faqat keyingi sham bashorat qilingan yo‘nalishda yopilgandan keyin savdo qilish kerak. “Tubni ushlash” uchun bir sham erta kirish — sham bilan savdoda pulni yo‘qotishning eng keng tarqalgan yo‘li.</li>\n</ul>\n<p class=\"bct-tip\">Har bir kartadagi “qanday savdo qilish kerak” bo‘limi kirish, stop-loss va maqsadni namunaviy grafikning o‘zida belgilaydi — e’tibor bering, stop doim naqshdan <b>tashqarida</b> turadi (ko‘tariluvchi setuplarda soyadan pastda, tushuvchilarda yuqorida), chunki narx shu darajadan o‘tgach, naqsh ishlamay qolgan bo‘ladi.</p>\n\n<h2 id=\"how-to-trade-a-candlestick-pattern-properly\">Sham naqshi bilan to‘g‘ri savdo qilish</h2>\n<ul>\n<li><b>Kiring</b> — naqsh paydo bo‘lgan zahoti emas, tasdiqlovchi shamning yopilishida.</li>\n<li><b>Stop-loss</b> naqshning ekstremumidan tashqarida, spred uchun bir necha pips zaxira bilan — <a href=\"/uz/how-to-set-stop-loss-invalidation-atr\">stop-lossni bekor bo‘lish nuqtasiga qanday qo‘yish</a> haqida o‘qing.</li>\n<li><b>Maqsad</b> — eng yaqin qo‘llab-quvvatlash yoki qarshilik, yoki kamida 1:1.5 xavf-daromad nisbati — maqsad juda yaqin bo‘lsa, dunyodagi eng yaxshi naqsh ham savdo qilishga arzimaydi.</li>\n<li><b>Pozitsiya hajmi</b> stop masofasi va hisobingizning belgilangan xavf foizidan hisoblanadi — taxmin qilish o‘rniga <a href=\"/uz/tools/position-size-calculator\">pozitsiya hajmi kalkulyatori</a>dan foydalaning va har bir savdodagi xavfni <a href=\"/uz/forex-money-management-1-percent-rule-lot-size\">1% qoidasi</a> doirasida saqlang.</li>\n<li><b>Yirik e’lonlar arafasida chetda turing</b> — NFP yoki CPI e’loni har qanday sham naqshini bekor qilishi mumkin; avval <a href=\"/uz/tools/economic-calendar\">iqtisodiy taqvim</a>ni tekshiring.</li>\n</ul>\n\n<h2 id=\"four-common-mistakes\">To‘rtta keng tarqalgan xato</h2>\n<ul>\n<li>Grafikning hamma yerida naqsh topib, “bundan oldin trend qanday edi?” deb so‘ramaslik.</li>\n<li>Naqsh shakllangan zahoti, tasdiqni kutmay kirish.</li>\n<li>Stopni naqsh tuzilmasi bo‘yicha emas, dollar miqdori bo‘yicha qo‘yish — va narx to‘g‘ri yo‘nalishda harakatlanishidan sal oldin stop ishlab ketishi.</li>\n<li>Ellikta naqshni yodlab, ularni o‘z bozoringizda hech qachon sinab ko‘rmaslik. Beshtadan yettitagacha tanlang, har biridan ellikta holatni qayd eting va o‘zingiz uchun haqiqiy ustunlik ko‘rsatganlarinigina qoldiring.</li>\n</ul>\n\n<h2 id=\"candlestick-patterns-vs-chart-patterns\">Sham naqshlari va grafik naqshlari</h2>\n<p>Sham naqshlari (Bolg‘a, Yutish, Doji…) bir–uch sham davomida shakllanadi va odatda keyingi bir necha sham uchun <b>qisqa muddatli</b> signal beradi. Grafik naqshlari (Bosh va yelkalar, Ikki tub, Uchburchaklar…) o‘nlab sham davomida shakllanadi va <b>o‘lchanadigan</b> narx maqsadini beradi — masalan, Bosh va yelkalar balandligi bo‘yin chizig‘idan pastga o‘lchab qo‘yiladi. Treyderlar odatda yo‘nalish va zonani tanlash uchun grafik naqshlaridan, aniq kirish vaqtini belgilash uchun esa sham naqshlaridan foydalanadi.</p>\n\n<h2 id=\"how-to-actually-learn-them-with-flashcards\">Ularni flesh-kartalar bilan haqiqatan qanday o‘rganish kerak</h2>\n<p>Barcha 53 tasini birdaniga yodlashga urinmang. Har kuni bitta guruhni filtrlang, har bir kartani oching, aniqlash izohlarini o‘qishdan oldin naqshni o‘z so‘zlaringiz bilan tasvirlab bering, so‘ng haqiqiy grafikni oching va o‘tgan oydan shu naqshning uchta misolini toping. Bir haftadan keyin ularni grafikda o‘ylamasdan taniy boshlaysiz — va aynan shu nuqtada bu to‘plam o‘z vazifasini bajargan bo‘ladi.</p>",
+ "faq": {
+  "id": "cau-hoi-thuong-gap",
+  "h2": "Ko‘p so‘raladigan savollar",
+  "items": [
+   {
+    "q": "Qaysi sham naqshlari eng ishonchli?",
+    "a": "To‘g‘ri kontekstdagi ko‘p shamli naqshlar: Yutish, Tong va Kechki yulduz hamda Uch oq askar / Uch qora qarg‘a eng yaxshi hujjatlashtirilgan. Doji kabi bitta shamli naqshlar noaniqlik belgisi, kirish signali emas."
+   },
+   {
+    "q": "Sham naqshlari kripto va aksiyalarda ishlaydimi?",
+    "a": "Ha. Shamlar xarid va sotuv xatti-harakatini tasvirlaydi, shuning uchun hajmi bor har qanday bozorga qo‘llanadi. Shuni yodda tutingki, kripto 24/7 savdo qilinadi, shuning uchun uning kunlik shami 00:00 UTC da yopiladi, Nyu-York vaqti bo‘yicha yopiladigan forexdan farqli o‘laroq."
+   },
+   {
+    "q": "Qaysi vaqt oralig‘ini ishlatishim kerak?",
+    "a": "4 soatlik va kunlik grafiklardan boshlang. Vaqt oralig‘i qancha kichik bo‘lsa, shovqin tufayli noto‘g‘ri signallar ulushi shuncha yuqori; ko‘plab ichki kunlik treyderlar kirish uchun H1 yoki M15 ga tushishdan oldin yo‘nalishni baribir H4 da tanlaydi."
+   },
+   {
+    "q": "Indikatorlar ham kerakmi?",
+    "a": "Shart emas, lekin hajm, trendchiziqlar va qo‘llab-quvvatlash/qarshilik zonalari ko‘plab noto‘g‘ri naqshlarni saralab tashlaydi. Burilish naqshi bilan birga RSI divergensiyasi mashhur kombinatsiya."
+   },
+   {
+    "q": "To‘plam yangilanadimi?",
+    "a": "Ha. Naqsh qo‘shilganda, filtr tugmalaridagi va shu qo‘llanmadagi sonlar vosita ma’lumotlaridan avtomatik yangilanadi."
+   },
+   {
+    "q": "Pin bar bilan Bolg‘aning farqi nima?",
+    "a": "Ular bir-biriga o‘xshaydi va ko‘plab treyderlar nomlarni almashtirib ishlatadi; farq qoidalarda. Bolg‘a — yapon sham naqshi: tepada kichik tana, tanadan kamida ikki baravar uzun pastki soya va u pasayishdan keyin paydo bo‘lishi kerak. Pin bar esa price action atamasi: soya butun shamning kamida uchdan ikki qismini egallaydi va atrofdagi shamlardan aniq chiqib turishi kerak. Soyasi yetarlicha uzun bo‘lgan va atrofdagi shamlardan chiqib turgan Bolg‘a ayni paytda ko‘tariluvchi pin bar hamdir, cho‘qqidagi Uchar yulduz esa uning tushuvchi ekvivalenti. Qanday bo‘lmasin, savdo bir xil: tasdiqni kuting va stopni soya uchidan tashqarida saqlang."
+   },
+   {
+    "q": "Harami ichki bar (inside bar) bilan bir xilmi?",
+    "a": "To‘liq emas. Harami faqat tanalarni solishtiradi: ikkinchi shamning tanasi birinchi shamning tanasi ichida joylashadi, soyalari esa tashqariga chiqib turishi mumkin. Ichki bar oraliq bo‘yicha qat’iyroq: butun ikkinchi sham, maksimum va minimum bilan, birinchi shamning maksimumi va minimumi ichida joylashadi. Ko‘p ichki barlar ayni paytda Haramidir, lekin har bir Harami ichki bar emas — ikkalasi ham impuls to‘xtayotganining ogohlantirishi, tasdiqlangan burilish emas."
+   }
+  ]
+ },
+ "app": {
+  "eyebrow": "BackComTrader App",
+  "title": "Rebeytlaringizni har kuni kuzating",
+  "text": "Har bir rebeyt broker va kun bo‘yicha ko‘rinadi. Hamyon va pul yechib olishni bitta joyda boshqaring.",
+  "cta": "BackComTrader App’ni ochish",
+  "href": "/app/register"
+ },
+ "more": {
+  "title": "Boshqa vositalar",
+  "items": [
+   {
+    "href": "/uz/tools/forex-market-hours",
+    "label": "Forex bozori soatlari",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z\"></path><path d=\"M12 7v5l3 2\"></path></svg>"
+   },
+   {
+    "href": "/uz/tools/position-size-calculator",
+    "label": "Pozitsiya hajmi kalkulyatori",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h12v18H6z\"></path><path d=\"M9 7h6\"></path><path d=\"M9 11h.01\"></path><path d=\"M12 11h.01\"></path><path d=\"M15 11h.01\"></path><path d=\"M9 14.5h.01\"></path><path d=\"M12 14.5h.01\"></path><path d=\"M15 14.5h.01\"></path><path d=\"M9 18h6\"></path></svg>"
+   },
+   {
+    "href": "/uz/tools/economic-calendar",
+    "label": "Iqtisodiy taqvim",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v15H4z\"></path><path d=\"M8 3v4\"></path><path d=\"M16 3v4\"></path><path d=\"M4 10h16\"></path><path d=\"M8 14h3\"></path><path d=\"M8 17h6\"></path></svg>"
+   },
+   {
+    "href": "/uz/tools/fear-greed-index",
+    "label": "Qo‘rquv va ochko‘zlik indeksi",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 17a8 8 0 1 1 16 0\"></path><path d=\"M12 17l4-5\"></path><path d=\"M4 17h2\"></path><path d=\"M18 17h2\"></path></svg>"
+   },
+   {
+    "href": "/uz/so-sanh-hoan-phi-cac-san",
+    "label": "Brokerlar rebeytlarini taqqoslash",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"></path><path d=\"M6 17v-6\"></path><path d=\"M11 17V6\"></path><path d=\"M16 17v-9\"></path><path d=\"M20 17v-3\"></path></svg>"
+   },
+   {
+    "href": "/uz/tools/account-checker",
+    "label": "Hisobni tekshirish",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>"
+   }
+  ],
+  "all": {
+   "label": "Barcha vositalarni ko‘rish",
+   "href": "/uz/tools"
+  }
+ },
+ "toc": {
+  "label": "Mundarija",
+  "items": [
+   {
+    "href": "#how-to-use",
+    "label": "Yapon shamlari naqshlari flesh-kartalaridan qanday foydalanish"
+   },
+   {
+    "href": "#what-are-japanese-candlestick-patterns",
+    "label": "Yapon shamlari naqshlari nima?"
+   },
+   {
+    "href": "#how-to-read-a-candlestick-pattern-in-four-steps",
+    "label": "Sham naqshini to‘rt qadamda qanday o‘qish kerak"
+   },
+   {
+    "href": "#what-is-in-this-deck",
+    "label": "Bu to‘plamda nimalar bor?"
+   },
+   {
+    "href": "#other-names-you-will-see-for-common-patterns",
+    "label": "Keng tarqalgan naqshlarning boshqa nomlari"
+   },
+   {
+    "href": "#why-does-the-same-pattern-work-one-day-and-fail-the-next",
+    "label": "Nega bir xil naqsh bir kuni ishlab, ertasi kuni ishlamaydi?"
+   },
+   {
+    "href": "#how-to-trade-a-candlestick-pattern-properly",
+    "label": "Sham naqshi bilan to‘g‘ri savdo qilish"
+   },
+   {
+    "href": "#four-common-mistakes",
+    "label": "To‘rtta keng tarqalgan xato"
+   },
+   {
+    "href": "#candlestick-patterns-vs-chart-patterns",
+    "label": "Sham naqshlari va grafik naqshlari"
+   },
+   {
+    "href": "#how-to-actually-learn-them-with-flashcards",
+    "label": "Ularni flesh-kartalar bilan haqiqatan qanday o‘rganish kerak"
+   }
+  ]
+ }
+}

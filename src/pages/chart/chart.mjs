@@ -1,137 +1,13 @@
 // T6-chart-app — BackComTrader trading chart: /vi/tools/chart and /en/tools/chart (?sym=XAUUSD&tf=1m, one-shot deep link)
 // Shell HTML only; everything interactive lives in assets/js/pages/chart*.js on top of vendored lightweight-charts 5.2.
 import { applySeo, softwareApplication } from '../../lib/seo.mjs';
-import { EXTRA } from './_extra-i18n.mjs';
 import { hubBar, hubHost } from './_hub.mjs';
+import { uiTree, uiStr } from '../../lib/ui-tree.mjs';
 
-const TOOL_VI = {
-  cursor: 'Con trỏ', tline: 'Đường xu hướng', ray: 'Tia', extline: 'Đường kéo dài', hray: 'Tia ngang', hline: 'Đường ngang', vline: 'Đường dọc', crossline: 'Đường chữ thập',
-  arrow: 'Mũi tên', infoline: 'Đường thông tin', channel: 'Kênh song song', linreg: 'Kênh hồi quy', avwap: 'VWAP neo', path: 'Đường dẫn', rect: 'Hình chữ nhật', ellipse: 'Hình elip',
-  triangle: 'Tam giác', range: 'Vùng giá & thời gian', arrowup: 'Mũi tên lên', arrowdown: 'Mũi tên xuống', fib: 'Fibonacci thoái lui', fibext: 'Fibonacci mở rộng theo xu hướng',
-  fibfan: 'Quạt Fibonacci', fibtime: 'Vùng thời gian Fibonacci', fibchannel: 'Kênh Fibonacci', pitchfork: 'Pitchfork (Andrews)', schiff: 'Pitchfork Schiff', modschiff: 'Pitchfork Schiff cải tiến',
-  insidefork: 'Pitchfork trong', gannfan: 'Quạt Gann', gannbox: 'Hộp Gann', xabcd: 'Mô hình XABCD', abcd: 'Mô hình ABCD', hns: 'Vai – đầu – vai', elliott: 'Sóng Elliott (12345)',
-  elliottabc: 'Sóng điều chỉnh (ABC)', text: 'Ghi chú', callout: 'Chú thích', pricelabel: 'Nhãn giá', brush: 'Bút vẽ tự do', vprofile: 'Hồ sơ khối lượng (vùng cố định)',
-  long: 'Vị thế mua (Long)', short: 'Vị thế bán (Short)', measure: 'Thước đo', alert: 'Cảnh báo giá',
-};
-const TOOL_EN = {
-  cursor: 'Cursor', tline: 'Trend line', ray: 'Ray', extline: 'Extended line', hray: 'Horizontal ray', hline: 'Horizontal line', vline: 'Vertical line', crossline: 'Cross line',
-  arrow: 'Arrow', infoline: 'Info line', channel: 'Parallel channel', linreg: 'Regression channel', avwap: 'Anchored VWAP', path: 'Path', rect: 'Rectangle', ellipse: 'Ellipse',
-  triangle: 'Triangle', range: 'Price & date range', arrowup: 'Arrow up', arrowdown: 'Arrow down', fib: 'Fib retracement', fibext: 'Trend-based fib extension',
-  fibfan: 'Fib speed fan', fibtime: 'Fib time zones', fibchannel: 'Fib channel', pitchfork: 'Pitchfork (Andrews)', schiff: 'Schiff pitchfork', modschiff: 'Modified Schiff pitchfork',
-  insidefork: 'Inside pitchfork', gannfan: 'Gann fan', gannbox: 'Gann box', xabcd: 'XABCD pattern', abcd: 'ABCD pattern', hns: 'Head and shoulders', elliott: 'Elliott impulse (12345)',
-  elliottabc: 'Elliott correction (ABC)', text: 'Text note', callout: 'Callout', pricelabel: 'Price label', brush: 'Brush', vprofile: 'Fixed range volume profile',
-  long: 'Long position', short: 'Short position', measure: 'Measure', alert: 'Price alert',
-};
-const pre = (o, p) => Object.fromEntries(Object.entries(o).map(([k, v]) => [p + k, v]));
-
-const I18N = {
-  vi: {
-    title: 'Biểu đồ giao dịch XAUUSD, Forex, Crypto trực tuyến | BackComTrader',
-    description: 'Biểu đồ giá realtime miễn phí: vàng XAUUSD, Forex, chỉ số, crypto. 11 kiểu nến (Renko, P&F, Kagi, Line Break), hơn 60 chỉ báo, 45 công cụ vẽ, cảnh báo giá, bố cục nhiều biểu đồ.',
-    h1: 'Biểu đồ giao dịch BackComTrader',
-    about: 'Biểu đồ giá trực tuyến miễn phí cho vàng XAUUSD, Forex, chỉ số và crypto. Dữ liệu công khai: Hyperliquid (mọi hợp đồng vĩnh cửu, kể cả xyz cho vàng, bạc, dầu, Forex, chỉ số), Binance (crypto) và máy chủ BackComTrader cho cổ phiếu Việt Nam (HOSE, HNX, UPCOM), cổ phiếu Mỹ, hợp đồng tương lai CME, Forex và chuỗi vĩ mô. Có nến Nhật, Heikin Ashi, Renko, Point & Figure, Kagi, Line Break; chỉ báo xu hướng, dao động, kênh, biến động, khối lượng, cấu trúc giá (ZigZag, SMC, Pivot) và trạng thái thị trường; công cụ vẽ Fibonacci, Pitchfork, Gann, mô hình hài hòa; cảnh báo giá; tối đa 16 biểu đồ đồng bộ.',
-    wlDefault: 'Danh sách 1', wlDefaultBase: 'Danh sách',
-    symbol: 'Mã giao dịch', searchSymbol: 'Tìm mã… (XAUUSD, HPG, AAPL, BTC, vàng)', all: 'Tất cả', allSrc: 'Mọi nguồn', crypto: 'Crypto', forex: 'Forex', commodity: 'Hàng hóa', index: 'Chỉ số', stock: 'Cổ phiếu', macro: 'Vĩ mô', ratio: 'Tỷ lệ', srcMacro: 'Vĩ mô',
-    timeframe: 'Khung thời gian', moreTf: 'Khung khác · ghim yêu thích', gMINUTES: 'Phút', gHOURS: 'Giờ', gDAYS: 'Ngày', gWEEKS: 'Tuần', gMONTHS: 'Tháng', addTf: 'Thêm:', add: 'Thêm',
-    tfDisabled: 'Mã này không có khung {tf}', tfFallback: 'Mã này không có khung {tf} — đã chuyển khung', badTf: 'Khung thời gian không hợp lệ (vd 7h, 90m, 2d)',
-    chartType: 'Kiểu biểu đồ', t_candles: 'Nến', t_ha: 'Heikin Ashi', t_hollow: 'Nến rỗng', t_bars: 'Thanh (OHLC)', t_line: 'Đường (giá đóng)', t_area: 'Vùng', t_baseline: 'Đường cơ sở',
-    t_renko: 'Renko', t_pnf: 'Point & Figure', t_kagi: 'Kagi', t_linebreak: 'Line Break', ts_candles: 'Nến', ts_ha: 'HA', ts_hollow: 'Hollow', ts_bars: 'Bar', ts_line: 'Line', ts_area: 'Area', ts_baseline: 'Base', ts_renko: 'Renko', ts_pnf: 'P&F', ts_kagi: 'Kagi', ts_linebreak: 'LB',
-    layout: 'Bố cục', sync: 'Đồng bộ trong bố cục', syncSym: 'Mã', syncInt: 'Khung thời gian', syncCross: 'Con trỏ chữ thập', syncTime: 'Thời gian (vùng xem)', syncDraw: 'Hình vẽ', mobilePanes: 'Số biểu đồ trên mobile', maximize: 'Phóng to / thu nhỏ biểu đồ này',
-    indicators: 'Chỉ báo', searchInd: 'Tìm chỉ báo…', tabInd: 'Chỉ báo', tabStruct: 'Cấu trúc', tabRegime: 'Trạng thái', tabActive: 'Đang bật', noActive: 'Chưa bật chỉ báo nào.', hideAllInds: 'Ẩn tất cả chỉ báo', showAllInds: 'Hiện lại tất cả chỉ báo',
-    cat_trend: 'Xu hướng & MA', cat_osc: 'Dao động', cat_band: 'Kênh & dải', cat_vol: 'Biến động', cat_volume: 'Khối lượng', cat_structure: 'Cấu trúc giá', cat_regime: 'Trạng thái / Regime',
-    settings: 'Cài đặt', remove: 'Gỡ', hide: 'Ẩn', show: 'Hiện', inputs: 'Thông số', style: 'Kiểu', visibility: 'Hiển thị theo khung', noInputs: 'Chỉ báo này không có thông số.', bgOpacity: 'Độ đậm nền (%)', lastValue: 'Nhãn giá trị cuối trên trục',
-    apply: 'Áp dụng', cancel: 'Hủy', reset: 'Mặc định', close: 'Đóng', ok: 'OK', save: 'Lưu', edit: 'Sửa', delete: 'Xóa', copy: 'Sao chép', clone: 'Nhân bản',
-    o_close: 'Đóng cửa', o_open: 'Mở cửa', o_high: 'Cao nhất', o_low: 'Thấp nhất', o_session: 'Phiên (ngày)', o_week: 'Tuần', o_month: 'Tháng', o_nbars: 'N nến gần nhất', o_overlay: 'Trong biểu đồ giá', o_pane: 'Khung riêng',
-    screenshot: 'Ảnh', download: 'Tải ảnh PNG', copyImg: 'Sao chép ảnh', openImg: 'Mở ảnh trong tab mới', copied: 'Đã sao chép', saved: 'Đã lưu', shotFail: 'Không chụp được ảnh biểu đồ.',
-    rebate: 'Hoàn phí khi giao dịch', rebateLong: 'Nhận hoàn phí cho mỗi lệnh khi mở tài khoản sàn qua BackComTrader.', rebateCta: 'Xem sàn hoàn phí',
-    theme: 'Giao diện sáng/tối', fullscreen: 'Toàn màn hình', watchlist: 'Danh sách theo dõi', addSymbol: 'Thêm mã', undoT: 'Hoàn tác', redoT: 'Làm lại', help: 'Phím tắt', nothingUndo: 'Không có gì để hoàn tác', nothingRedo: 'Không có gì để làm lại',
-    uDraw: 'hình vẽ', uSym: 'đổi mã', uTf: 'đổi khung', uType: 'đổi kiểu biểu đồ', uLayout: 'đổi bố cục', uFav: 'khung yêu thích', uSync: 'đồng bộ', uWl: 'danh sách theo dõi', uAddInd: 'thêm chỉ báo', uRemoveInd: 'gỡ chỉ báo', uSettings: 'đổi cài đặt',
-    draw: 'Vẽ', more: 'Khác', g_lines: 'Đường', g_shapes: 'Hình', g_fib: 'Fibonacci', g_fork: 'Pitchfork', g_gann: 'Gann', g_patterns: 'Mô hình', g_text: 'Chữ & nhãn', g_position: 'Vị thế',
-    favBar: 'Thanh công cụ yêu thích', favPick: 'Chọn công cụ yêu thích', dragMove: 'Kéo để di chuyển', magnet: 'Nam châm — bám O/H/L/C (giữ Ctrl để đảo)', hideDraw: 'Ẩn/hiện hình vẽ', hideInds: 'Ẩn/hiện chỉ báo', hideAlerts: 'Ẩn/hiện đường cảnh báo', lockAlerts: 'Khóa đường cảnh báo', lockDraw: 'Khóa tất cả hình vẽ', clearDraw: 'Xóa tất cả hình vẽ',
-    clearConfirm: 'Xóa tất cả hình vẽ của biểu đồ này?', bars: 'nến', lineStyle: 'Kiểu nét', editDraw: 'Sửa hình', lockOne: 'Khóa hình này', unlock: 'Mở khóa', lockedDraw: 'Hình đang khóa 🔒 — mở khóa trong Sửa… trước',
-    pathHint: 'Đường dẫn: bấm/chạm để thêm điểm; bấm đúp hoặc Enter để kết thúc. Esc để hủy.', textPrompt: 'Nội dung ghi chú', editDrawing: 'Sửa hình vẽ', color: 'Màu', width: 'Độ dày', solid: 'Liền', dashed: 'Đứt', dotted: 'Chấm',
-    fibLevels: 'Các mức Fibonacci', fibAdd: 'Thêm mức', fibShow: 'Hiện mức này', fibValue: 'Giá trị mức',
-    variant: 'Biến thể', v_andrews: 'Andrews', v_schiff: 'Schiff', v_modschiff: 'Schiff cải tiến', v_inside: 'Trong', text: 'Chữ', fontSize: 'Cỡ chữ', extendRight: 'Kéo dài sang phải', extendLeft: 'Kéo dài sang trái', showInfo: 'Hiện thông tin (Δ giá, %, số nến)', fill: 'Tô nền', bringFront: 'Đưa lên trên',
-    loading: 'Đang tải dữ liệu…', loadFail: 'Không tải được dữ liệu. Thử lại sau.', retry: 'Thử lại', noSymbol: 'Không có mã này',
-    source: 'Nguồn dữ liệu', live: 'Realtime', delayed: 'Theo ngày', proxy: 'Giá thay thế', realtime: 'Về hiện tại', range24: 'Biên 24h', vol24: 'KL 24h',
-    chartSettings: 'Cài đặt biểu đồ', themeTab: '🎨 Giao diện', candlesTab: '🕯️ Nến & màu', scaleTab: '📐 Thang & lưới', otherTab: '⚙️ Khác',
-    presetSite: 'Theo giao diện trang', presetDark: 'Tối · Xanh/Đỏ', presetDarkMono: 'Tối · Đơn sắc', presetLight: 'Sáng · Xanh/Đỏ', presetLightMono: 'Sáng · Đơn sắc', saveTheme: 'Lưu giao diện hiện tại…', themeName: 'Tên giao diện', setDefault: 'Đặt làm mặc định', defaultSaved: 'Đã lưu làm mặc định cho biểu đồ mới',
-    background: 'Màu nền', textColor: 'Màu chữ', upColor: 'Màu nến tăng', downColor: 'Màu nến giảm', border: 'Viền thân nến', borderUp: 'Viền nến tăng', borderDown: 'Viền nến giảm', wick: 'Râu nến', wickUp: 'Râu nến tăng', wickDown: 'Râu nến giảm',
-    boxMode: 'Kích thước hộp (Renko, P&F, Kagi)', boxAtr: 'Tự động — ATR(14)', boxPct: '% giá', boxAbs: 'Giá trị cố định', boxValue: 'Giá trị hộp', pnfRev: 'Số hộp đảo chiều (P&F)', lbLines: 'Số đường (Line Break)',
-    scale: 'Thang giá', scaleNormal: 'Thường', scaleLog: 'Logarit', scalePct: 'Phần trăm', scaleIdx: 'Chỉ số về 100', gridColor: 'Màu lưới', scaleBorder: 'Viền thang giá', gridV: 'Lưới dọc', gridH: 'Lưới ngang', invert: 'Đảo ngược thang giá',
-    volumeBars: 'Cột khối lượng', indLegend: 'Chú giải chỉ báo', lastLine: 'Đường giá cuối', countdown: 'Đếm ngược nến', watermark: 'Watermark tên mã', wmOpacity: 'Độ mờ watermark', follow: 'Tự cuộn theo nến mới', closedOnly: 'Chỉ nến đã đóng',
-    crosshair: 'Con trỏ chữ thập', crossNormal: 'Tự do', crossMagnet: 'Bám giá đóng', crossOhlc: 'Bám O/H/L/C', timezone: 'Múi giờ', tzLocal: 'Giờ máy', resetView: 'Đặt lại khung nhìn', applyAll: 'Áp cho mọi biểu đồ', appliedAll: 'Đã áp cho mọi biểu đồ',
-    alerts: 'Cảnh báo giá', addAlert: 'Tạo cảnh báo', alertCond: 'Điều kiện', alertPrice: 'Mức giá', alertNote: 'Ghi chú', alertRepeat: 'Lặp lại mỗi lần chạm (không tắt sau khi kêu)', alertList: 'Cảnh báo đã tạo', noAlerts: 'Chưa có cảnh báo nào.', alertLog: 'Đã kích hoạt gần đây', alertTest: 'Thử âm thanh & thông báo',
-    cond_cross: 'cắt qua', cond_up: 'vượt lên', cond_down: 'giảm xuống', alertFired: 'Cảnh báo giá', alertCreated: 'Đã tạo cảnh báo {sym} tại {p}', alertMoved: 'Đã dời cảnh báo tới', badAlert: 'Mã hoặc mức giá không hợp lệ', firedN: 'đã kêu {n} lần', pause: 'Tạm dừng', resume: 'Bật lại',
-    notifDenied: 'Trình duyệt đang chặn thông báo; cảnh báo vẫn hiện trên trang và phát âm thanh.',
-    wlManage: 'Quản lý danh sách theo dõi', rename: 'Đổi tên', deleteList: 'Xóa danh sách', deleteListQ: 'Xóa danh sách này?', newList: 'Tạo danh sách mới', bulkImport: 'Nhập nhiều mã (dán danh sách)', bulkHint: 'XAUUSD, EURUSD, BTC…', importBtn: 'Nhập', imported: 'Đã thêm {n} mã',
-    fullName: 'Tên đầy đủ', groups: 'Nhóm', wlEmpty: 'Danh sách trống — bấm + để thêm mã.', clearFlag: 'Bỏ cờ', addSection: 'Thêm nhóm phía trên', renameSection: 'Đổi tên nhóm', removeSection: 'Xóa nhóm', sectionName: 'Tên nhóm',
-    ratioMode: 'Tỷ lệ', ratioHint1: 'Chọn tài sản 1 (tử số)…', ratioHint2: 'Tử số: {a} — chọn tài sản 2 (mẫu số)…', notFound: 'Không tìm thấy',
-    mtf: 'Đa khung', mtf_up: 'Tăng', mtf_down: 'Giảm', mtf_side: 'Đi ngang', mtf_neutral: 'Chưa đủ dữ liệu', mtfNote: 'EMA20/EMA50 trên dữ liệu của chính biểu đồ',
-    shortcuts: 'Phím tắt bàn phím', mWl: 'Danh sách', mShot: 'Ảnh', mRebate: 'Hoàn phí', mAlerts: 'Cảnh báo', chart: 'Biểu đồ',
-    attribution: 'Biểu đồ dùng TradingView Lightweight Charts™', disclaimer: 'Dữ liệu chỉ mang tính tham khảo, không phải lời khuyên đầu tư.',
-    keys: [['Gõ chữ cái', 'Tìm mã giao dịch'], ['Gõ số (vd 5, 1h, 7h) + Enter', 'Đổi khung thời gian'], ['↑ ↓, Space / Shift+Space', 'Mã kế tiếp / trước trong danh sách'], ['← →', 'Khung yêu thích trước / sau'],
-      ['/', 'Mở chỉ báo'], ['Alt+T / R / H / V', 'Xu hướng / Tia / Ngang / Dọc'], ['Alt+B / F / X', 'Hình chữ nhật / Fibonacci / Ghi chú'], ['Alt+M, Shift + kéo', 'Thước đo'], ['Alt+L / Alt+S', 'Vị thế Long / Short'],
-      ['Alt+A', 'Cảnh báo giá'], ['Alt+I', 'Đảo ngược thang giá'], ['Shift+I / D / A', 'Ẩn/hiện chỉ báo / hình vẽ / cảnh báo'], ['Enter', 'Kết thúc đường dẫn nhiều điểm'], ['Esc', 'Hủy / bỏ chọn'],
-      ['Delete, Backspace', 'Xóa hình đang chọn'], ['Ctrl+C / Ctrl+V', 'Sao chép / dán hình vẽ'], ['Ctrl+Z, Ctrl+Y', 'Hoàn tác / làm lại'], ['Ctrl (giữ)', 'Đảo nam châm khi vẽ'], ['Alt + bấm', 'Chọn lần lượt các hình chồng nhau'],
-      ['+ −, Home', 'Phóng to/thu nhỏ, về hiện tại'], ['Shift+F', 'Toàn màn hình'], ['Alt+P', 'Chụp ảnh biểu đồ'], ['Alt+W', 'Ẩn/hiện danh sách theo dõi'], ['?', 'Bảng phím tắt']],
-    ...pre(TOOL_VI, 'tool_'),
-    ...EXTRA.vi,
-  },
-  en: {
-    title: 'Live XAUUSD, Forex & Crypto Trading Chart | BackComTrader',
-    description: 'Free real-time price chart: gold XAUUSD, forex, indices and crypto. 11 chart types (Renko, P&F, Kagi, Line Break), 60+ indicators, 45 drawing tools, price alerts and multi-chart layouts.',
-    h1: 'BackComTrader trading chart',
-    about: 'A free online price chart for gold XAUUSD, forex, indices and crypto. Public data: Hyperliquid (every perpetual, including xyz for gold, silver, oil, forex and indices), Binance (crypto) and the BackComTrader relay for Vietnam stocks (HOSE, HNX, UPCOM), US stocks, CME futures, forex and macro series. Candles, Heikin Ashi, Renko, Point & Figure, Kagi and Line Break; trend, oscillator, channel, volatility, volume, price-structure (ZigZag, SMC, pivots) and regime indicators; Fibonacci, pitchfork, Gann and harmonic drawing tools; price alerts; up to 16 synced charts.',
-    wlDefault: 'Watchlist 1', wlDefaultBase: 'Watchlist',
-    symbol: 'Symbol', searchSymbol: 'Search symbol… (XAUUSD, HPG, AAPL, BTC, gold)', all: 'All', allSrc: 'All sources', crypto: 'Crypto', forex: 'Forex', commodity: 'Commodities', index: 'Indices', stock: 'Stocks', macro: 'Macro', ratio: 'Ratio', srcMacro: 'Macro',
-    timeframe: 'Timeframe', moreTf: 'More timeframes · pin favourites', gMINUTES: 'Minutes', gHOURS: 'Hours', gDAYS: 'Days', gWEEKS: 'Weeks', gMONTHS: 'Months', addTf: 'Add:', add: 'Add',
-    tfDisabled: 'This symbol has no {tf} timeframe', tfFallback: 'No {tf} data for this symbol — switched timeframe', badTf: 'Invalid timeframe (e.g. 7h, 90m, 2d)',
-    chartType: 'Chart type', t_candles: 'Candles', t_ha: 'Heikin Ashi', t_hollow: 'Hollow candles', t_bars: 'Bars (OHLC)', t_line: 'Line (close)', t_area: 'Area', t_baseline: 'Baseline',
-    t_renko: 'Renko', t_pnf: 'Point & Figure', t_kagi: 'Kagi', t_linebreak: 'Line Break', ts_candles: 'Candles', ts_ha: 'HA', ts_hollow: 'Hollow', ts_bars: 'Bar', ts_line: 'Line', ts_area: 'Area', ts_baseline: 'Base', ts_renko: 'Renko', ts_pnf: 'P&F', ts_kagi: 'Kagi', ts_linebreak: 'LB',
-    layout: 'Layout', sync: 'Sync in layout', syncSym: 'Symbol', syncInt: 'Interval', syncCross: 'Crosshair', syncTime: 'Time (visible range)', syncDraw: 'Drawings', mobilePanes: 'Charts on mobile', maximize: 'Maximize / restore this chart',
-    indicators: 'Indicators', searchInd: 'Search indicators…', tabInd: 'Indicators', tabStruct: 'Structure', tabRegime: 'Regime', tabActive: 'Active', noActive: 'No indicators yet.', hideAllInds: 'Hide all indicators', showAllInds: 'Show all indicators',
-    cat_trend: 'Trend & MA', cat_osc: 'Oscillators', cat_band: 'Bands & channels', cat_vol: 'Volatility', cat_volume: 'Volume', cat_structure: 'Price structure', cat_regime: 'Regime',
-    settings: 'Settings', remove: 'Remove', hide: 'Hide', show: 'Show', inputs: 'Inputs', style: 'Style', visibility: 'Visibility', noInputs: 'This indicator has no inputs.', bgOpacity: 'Background opacity (%)', lastValue: 'Last value label on the axis',
-    apply: 'Apply', cancel: 'Cancel', reset: 'Defaults', close: 'Close', ok: 'OK', save: 'Save', edit: 'Edit', delete: 'Delete', copy: 'Copy', clone: 'Clone',
-    o_close: 'Close', o_open: 'Open', o_high: 'High', o_low: 'Low', o_session: 'Session (day)', o_week: 'Week', o_month: 'Month', o_nbars: 'Last N bars', o_overlay: 'Overlay on price', o_pane: 'Separate pane',
-    screenshot: 'Snapshot', download: 'Download PNG', copyImg: 'Copy image', openImg: 'Open image in new tab', copied: 'Copied', saved: 'Saved', shotFail: 'Could not capture the chart.',
-    rebate: 'Get rebates when you trade', rebateLong: 'Earn a rebate on every trade when you open your broker account through BackComTrader.', rebateCta: 'See rebate brokers',
-    theme: 'Light/dark theme', fullscreen: 'Fullscreen', watchlist: 'Watchlist', addSymbol: 'Add symbol', undoT: 'Undo', redoT: 'Redo', help: 'Shortcuts', nothingUndo: 'Nothing to undo', nothingRedo: 'Nothing to redo',
-    uDraw: 'drawing', uSym: 'symbol change', uTf: 'timeframe', uType: 'chart type', uLayout: 'layout', uFav: 'favourite timeframes', uSync: 'sync', uWl: 'watchlist', uAddInd: 'add indicator', uRemoveInd: 'remove indicator', uSettings: 'settings',
-    draw: 'Draw', more: 'More', g_lines: 'Lines', g_shapes: 'Shapes', g_fib: 'Fibonacci', g_fork: 'Pitchforks', g_gann: 'Gann', g_patterns: 'Patterns', g_text: 'Text & labels', g_position: 'Positions',
-    favBar: 'Favourite tools bar', favPick: 'Choose favourite tools', dragMove: 'Drag to move', magnet: 'Magnet — snap to O/H/L/C (hold Ctrl to invert)', hideDraw: 'Hide/show drawings', hideInds: 'Hide/show indicators', hideAlerts: 'Hide/show alert lines', lockAlerts: 'Lock alert lines', lockDraw: 'Lock all drawings', clearDraw: 'Remove all drawings',
-    clearConfirm: 'Remove all drawings on this chart?', bars: 'bars', lineStyle: 'Line style', editDraw: 'Edit drawing', lockOne: 'Lock this drawing', unlock: 'Unlock', lockedDraw: 'Drawing is locked 🔒 — unlock it in Edit… first',
-    pathHint: 'Path: click/tap to add points; double-click or Enter to finish. Esc cancels.', textPrompt: 'Note text', editDrawing: 'Edit drawing', color: 'Colour', width: 'Width', solid: 'Solid', dashed: 'Dashed', dotted: 'Dotted',
-    fibLevels: 'Fibonacci levels', fibAdd: 'Add level', fibShow: 'Show this level', fibValue: 'Level value',
-    variant: 'Variant', v_andrews: 'Andrews', v_schiff: 'Schiff', v_modschiff: 'Modified Schiff', v_inside: 'Inside', text: 'Text', fontSize: 'Font size', extendRight: 'Extend right', extendLeft: 'Extend left', showInfo: 'Show info (Δ price, %, bars)', fill: 'Fill', bringFront: 'Bring to front',
-    loading: 'Loading data…', loadFail: 'Could not load data. Please try again.', retry: 'Retry', noSymbol: 'Unknown symbol',
-    source: 'Data source', live: 'Real-time', delayed: 'Daily', proxy: 'Proxy price', realtime: 'Go to realtime', range24: '24h range', vol24: '24h volume',
-    chartSettings: 'Chart settings', themeTab: '🎨 Theme', candlesTab: '🕯️ Candles & colours', scaleTab: '📐 Scale & grid', otherTab: '⚙️ Other',
-    presetSite: 'Follow site theme', presetDark: 'Dark · Green/Red', presetDarkMono: 'Dark · Mono', presetLight: 'Light · Green/Red', presetLightMono: 'Light · Mono', saveTheme: 'Save current theme…', themeName: 'Theme name', setDefault: 'Set as default', defaultSaved: 'Saved as the default for new charts',
-    background: 'Background', textColor: 'Text colour', upColor: 'Up candle colour', downColor: 'Down candle colour', border: 'Body border', borderUp: 'Up border', borderDown: 'Down border', wick: 'Wicks', wickUp: 'Up wick', wickDown: 'Down wick',
-    boxMode: 'Box size (Renko, P&F, Kagi)', boxAtr: 'Auto — ATR(14)', boxPct: '% of price', boxAbs: 'Fixed value', boxValue: 'Box value', pnfRev: 'Reversal boxes (P&F)', lbLines: 'Lines (Line Break)',
-    scale: 'Price scale', scaleNormal: 'Regular', scaleLog: 'Logarithmic', scalePct: 'Percent', scaleIdx: 'Indexed to 100', gridColor: 'Grid colour', scaleBorder: 'Scale border', gridV: 'Vertical grid', gridH: 'Horizontal grid', invert: 'Invert price scale',
-    volumeBars: 'Volume bars', indLegend: 'Indicator legend', lastLine: 'Last price line', countdown: 'Bar countdown', watermark: 'Symbol watermark', wmOpacity: 'Watermark opacity', follow: 'Follow new bars', closedOnly: 'Closed bars only',
-    crosshair: 'Crosshair', crossNormal: 'Free', crossMagnet: 'Snap to close', crossOhlc: 'Snap to O/H/L/C', timezone: 'Time zone', tzLocal: 'Device', resetView: 'Reset view', applyAll: 'Apply to all charts', appliedAll: 'Applied to all charts',
-    alerts: 'Price alerts', addAlert: 'Create alert', alertCond: 'Condition', alertPrice: 'Price', alertNote: 'Note', alertRepeat: 'Repeat on every touch (stay armed)', alertList: 'Your alerts', noAlerts: 'No alerts yet.', alertLog: 'Recently triggered', alertTest: 'Test sound & notification',
-    cond_cross: 'crossing', cond_up: 'crossing up', cond_down: 'crossing down', alertFired: 'Price alert', alertCreated: 'Alert created for {sym} at {p}', alertMoved: 'Alert moved to', badAlert: 'Invalid symbol or price', firedN: 'fired {n}×', pause: 'Pause', resume: 'Resume',
-    notifDenied: 'Your browser blocks notifications; alerts still show on the page and play a sound.',
-    wlManage: 'Manage watchlists', rename: 'Rename', deleteList: 'Delete list', deleteListQ: 'Delete this list?', newList: 'New list', bulkImport: 'Import many symbols (paste a list)', bulkHint: 'XAUUSD, EURUSD, BTC…', importBtn: 'Import', imported: 'Added {n} symbols',
-    fullName: 'Full names', groups: 'Groups', wlEmpty: 'Empty list — press + to add symbols.', clearFlag: 'Clear flag', addSection: 'Add group above', renameSection: 'Rename group', removeSection: 'Remove group', sectionName: 'Group name',
-    ratioMode: 'Ratio', ratioHint1: 'Pick asset 1 (numerator)…', ratioHint2: 'Numerator: {a} — pick asset 2 (denominator)…', notFound: 'No results',
-    mtf: 'Multi-timeframe', mtf_up: 'Uptrend', mtf_down: 'Downtrend', mtf_side: 'Sideways', mtf_neutral: 'Not enough data', mtfNote: 'EMA20/EMA50 on the chart’s own data',
-    shortcuts: 'Keyboard shortcuts', mWl: 'Watchlist', mShot: 'Snapshot', mRebate: 'Rebates', mAlerts: 'Alerts', chart: 'Chart',
-    attribution: 'Charting by TradingView Lightweight Charts™', disclaimer: 'Data is for reference only and is not investment advice.',
-    keys: [['Type letters', 'Search symbols'], ['Type a number (e.g. 5, 1h, 7h) + Enter', 'Change timeframe'], ['↑ ↓, Space / Shift+Space', 'Next / previous watchlist symbol'], ['← →', 'Previous / next favourite timeframe'],
-      ['/', 'Open indicators'], ['Alt+T / R / H / V', 'Trend / Ray / Horizontal / Vertical'], ['Alt+B / F / X', 'Rectangle / Fibonacci / Text'], ['Alt+M, Shift + drag', 'Measure'], ['Alt+L / Alt+S', 'Long / Short position'],
-      ['Alt+A', 'Price alerts'], ['Alt+I', 'Invert price scale'], ['Shift+I / D / A', 'Hide/show indicators / drawings / alerts'], ['Enter', 'Finish a multi-point path'], ['Esc', 'Cancel / deselect'],
-      ['Delete, Backspace', 'Delete selected drawing'], ['Ctrl+C / Ctrl+V', 'Copy / paste drawing'], ['Ctrl+Z, Ctrl+Y', 'Undo / redo'], ['Ctrl (hold)', 'Invert magnet while drawing'], ['Alt + click', 'Cycle through overlapping drawings'],
-      ['+ −, Home', 'Zoom, jump to realtime'], ['Shift+F', 'Fullscreen'], ['Alt+P', 'Chart snapshot'], ['Alt+W', 'Toggle watchlist'], ['?', 'Shortcut list']],
-    ...pre(TOOL_EN, 'tool_'),
-    ...EXTRA.en,
-  },
-};
+// Every string of the shell (labels, tool names, shortcut list, the extras of _extra-i18n.mjs) lives in src/data/<code>/ui-misc-chart.json:
+// chart.* = the table that is also shipped to the browser as #ch-i18n, shell.* / hub.* / seo.* = page-only strings. Any language falls back to English.
+const DICT = 'ui-misc-chart.json';
+const chartT = (lang) => uiTree(lang, 'chart', DICT);
 
 const P = (d) => `<path d="${d}"/>`;
 const C = (x, y, r = 1.8) => `<circle cx="${x}" cy="${y}" r="${r}"/>`;
@@ -186,7 +62,7 @@ const ic = (k) => `<svg class="ic" aria-hidden="true"><use href="#i-${k}"/></svg
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 function body(lang) {
-  const t = I18N[lang];
+  const t = chartT(lang);
   const broker = `/${lang}/broker`;
   return `${sprite}
 <div class="hub-shell" id="hub-shell">
@@ -231,7 +107,7 @@ function body(lang) {
         <button type="button" class="ch-icon ch-icon-sm ch-show-m" id="ch-wl-close" aria-label="${esc(t.close)}">${ic('x')}</button>
       </div>
       <div class="ch-wl-flags" id="ch-wl-flags" hidden></div>
-      <div class="ch-wl-cols"><span>${esc(t.symbol)}</span><span>Last</span><span>%</span></div>
+      <div class="ch-wl-cols"><span>${esc(t.symbol)}</span><span>${esc(uiStr(lang, 'shell.last', null, DICT))}</span><span>%</span></div>
       <ul class="ch-wl" id="ch-wl"></ul>
       <section class="ch-mtf" id="ch-mtf" aria-label="${esc(t.mtf)}" data-k="neutral">
         <div class="ch-mtf-head"><span class="ch-mtf-dot" aria-hidden="true"></span><b>MTF — <span class="ch-mtf-sym"></span></b><span class="ch-mtf-status"></span><button type="button" class="ch-mtf-toggle" id="ch-mtf-toggle" aria-pressed="true">MTF</button></div>
@@ -283,7 +159,7 @@ function body(lang) {
   <div class="ch-modal" id="ch-dlg" role="dialog" aria-modal="true" hidden data-md-skip><div class="ch-dlg-box" id="ch-dlg-box"></div></div>
   <div class="ch-tfq" id="ch-tfq" hidden></div>
   <div class="ch-toast" id="ch-toast" role="status" hidden></div>
-  <noscript><p class="ch-nojs">JavaScript is required for the chart.</p></noscript>
+  <noscript><p class="ch-nojs">${esc(uiStr(lang, 'shell.noscript', null, DICT))}</p></noscript>
 </main>
 ${hubHost(lang)}
 </div>
@@ -294,7 +170,7 @@ ${hubBar(lang)}
 export default async function (ctx) {
   const alternates = { vi: '/vi/tools/chart', en: '/en/tools/chart' };
   return ctx.langs.map((lang) => {
-    const url = alternates[lang]; const t = I18N[lang];
+    const url = alternates[lang]; const t = chartT(lang);
     const html = ctx.renderPage({
       lang, url, title: t.title, description: t.description,
       body: body(lang), css: ['/assets/css/pages/chart.css', '/assets/css/pages/chart-hub.css'],
@@ -311,16 +187,8 @@ export default async function (ctx) {
       url,
       html: applySeo(htmlFit, {
         lang, url, title: t.title, description: t.description, alternates, pageType: 'WebPage',
-        breadcrumbs: [{ name: lang === 'vi' ? 'Công cụ' : 'Tools', url: `/${lang}/tools` }, { name: t.h1, url }],
-        schema: [softwareApplication({ url, lang, name: t.h1, description: t.description, features: [
-          'Candles, Heikin Ashi, hollow, bars, line, area, baseline, Renko, Point & Figure, Kagi, Line Break',
-          'SMA, EMA, WMA, HMA, VWMA, VWAP, Bollinger, Keltner, Donchian, Ichimoku, Supertrend, Parabolic SAR, RSI, MACD, Stochastic, ATR, ADX, CCI, MFI, OBV',
-          'ZigZag, Smart Money Concepts, pivots, fractals, volume profile, 12 market-regime overlays',
-          'Trend lines, channels, Fibonacci retracement/extension/fan/time/channel, pitchforks, Gann fan and box, harmonic patterns, Elliott waves, position tools',
-          'Price alerts with browser notifications', 'Multi-chart layouts up to 16 panes with symbol, interval, crosshair and time sync', 'Multiple watchlists',
-          'Custom JavaScript indicators with Pine-like helpers, run in a sandboxed worker', 'Sample strategy overlays (EMA cross, RSI reversal, Donchian breakout) with entry/exit markers and stop/target lines',
-          'Divergence detection on RSI, MACD, Stochastic, OBV and MFI', 'Multi-timeframe confluence card', 'Trade-based CVD for crypto', 'High-impact economic events on the price pane',
-          'XAUUSD, forex, indices, commodities, crypto'] })],
+        breadcrumbs: [{ name: uiStr(lang, 'shell.breadcrumbTools', null, DICT), url: `/${lang}/tools` }, { name: t.h1, url }],
+        schema: [softwareApplication({ url, lang, name: t.h1, description: t.description, features: uiTree(lang, 'seo', DICT).features })],
       }),
     };
   });

@@ -50,9 +50,54 @@ body {
 main { display: block; }
 #main { position: relative; isolation: isolate; overflow-x: clip; }
 
-/* per-locale font stacks (from source) */
-html:lang(th) { --font-sans: "Be Vietnam Pro", "Leelawadee UI", "Noto Sans Thai", Tahoma, ui-sans-serif, system-ui, sans-serif; }
-html:lang(ja) { --font-sans: "Be Vietnam Pro", "Hiragino Sans", "Yu Gothic UI", Meiryo, "Noto Sans JP", ui-sans-serif, system-ui, sans-serif; }
+/* per-script font stacks: system fonts only (no webfont download; Be Vietnam Pro still serves the Latin / digits). Each --ff-* is
+   also used on the language-switcher items, whose own lang attribute differs from the page language. */
+:root {
+  --ff-ko: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Nanum Gothic";
+  --ff-ja: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP", "Noto Sans CJK JP";
+  --ff-th: "Leelawadee UI", "Noto Sans Thai", "Thonburi", "Sarabun", Tahoma;
+  --ff-hi: "Nirmala UI", "Noto Sans Devanagari", "Kohinoor Devanagari", "Devanagari Sangam MN", Mangal;
+  --ff-bn: "Nirmala UI", "Noto Sans Bengali", "Bangla Sangam MN", Vrinda;
+  --ff-am: "Nirmala UI", "Noto Sans Ethiopic", "Abyssinica SIL", Kefa;
+  --ff-ar: "Segoe UI", "Noto Sans Arabic", "Geeza Pro", "Noto Naskh Arabic", Tahoma, Arial;
+  --ff-ur: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Urdu Typesetting", "Noto Naskh Arabic", "Segoe UI", "Geeza Pro", Tahoma;
+}
+html:lang(ko) { --font-sans: "Be Vietnam Pro", var(--ff-ko), ui-sans-serif, system-ui, sans-serif; }
+html:lang(ja) { --font-sans: "Be Vietnam Pro", var(--ff-ja), ui-sans-serif, system-ui, sans-serif; }
+html:lang(th) { --font-sans: "Be Vietnam Pro", var(--ff-th), ui-sans-serif, system-ui, sans-serif; }
+html:lang(hi) { --font-sans: "Be Vietnam Pro", var(--ff-hi), ui-sans-serif, system-ui, sans-serif; }
+html:lang(bn) { --font-sans: "Be Vietnam Pro", var(--ff-bn), ui-sans-serif, system-ui, sans-serif; }
+html:lang(am) { --font-sans: "Be Vietnam Pro", var(--ff-am), ui-sans-serif, system-ui, sans-serif; }
+html:lang(ar) { --font-sans: "Be Vietnam Pro", var(--ff-ar), ui-sans-serif, system-ui, sans-serif; }
+html:lang(ur) { --font-sans: "Be Vietnam Pro", var(--ff-ur), ui-sans-serif, system-ui, sans-serif; }
+.bc-lang-opt[lang=ko] { font-family: var(--ff-ko), sans-serif; } .bc-lang-opt[lang=ja] { font-family: var(--ff-ja), sans-serif; }
+.bc-lang-opt[lang=th] { font-family: var(--ff-th), sans-serif; } .bc-lang-opt[lang=hi] { font-family: var(--ff-hi), sans-serif; }
+.bc-lang-opt[lang=bn] { font-family: var(--ff-bn), sans-serif; } .bc-lang-opt[lang=am] { font-family: var(--ff-am), sans-serif; }
+.bc-lang-opt[lang=ar] { font-family: var(--ff-ar), sans-serif; } .bc-lang-opt[lang=ur] { font-family: var(--ff-ur), sans-serif; }
+
+/* Non-Latin scripts: no letter-spacing (it breaks Arabic/Urdu joining and Thai/Indic clusters), no case transforms, no synthesized
+   italics; taller line boxes for the scripts with tall ascenders / stacked marks; Urdu (Nastaliq) the tallest. */
+html:lang(ko), html:lang(ja), html:lang(th), html:lang(hi), html:lang(bn), html:lang(am), html:lang(ar), html:lang(ur) { --lhs: 1.75; --lhh: 1.4; }
+html:lang(ko), html:lang(ja) { --lhs: 1.7; --lhh: 1.35; }
+html:lang(ar) { --lhs: 1.85; --lhh: 1.45; }
+html:lang(ur) { --lhs: 2.1; --lhh: 1.85; }
+html:lang(ko), html:lang(ja), html:lang(th), html:lang(hi), html:lang(bn), html:lang(am), html:lang(ar), html:lang(ur) {
+  --text-xs--line-height: var(--lhs); --text-sm--line-height: var(--lhs); --text-base--line-height: var(--lhs); --text-lg--line-height: var(--lhs); --text-xl--line-height: var(--lhs);
+  --text-2xl--line-height: var(--lhh); --text-3xl--line-height: var(--lhh); --text-4xl--line-height: var(--lhh); --text-6xl--line-height: var(--lhh);
+  --text-display--line-height: var(--lhh); --text-h1--line-height: var(--lhh); --text-article--line-height: var(--lhh); --text-404--line-height: var(--lhh);
+  --text-h2--line-height: var(--lhh); --text-h3--line-height: var(--lhh); --text-h4--line-height: var(--lhh);
+  --text-title--line-height: var(--lhs); --text-lead--line-height: var(--lhs); --text-body--line-height: var(--lhs); --text-small--line-height: var(--lhs);
+  --text-caption--line-height: var(--lhs); --text-micro--line-height: var(--lhs);
+  line-height: var(--lhs);
+}
+:lang(ko) *, :lang(ja) *, :lang(th) *, :lang(hi) *, :lang(bn) *, :lang(am) *, :lang(ar) *, :lang(ur) * {
+  letter-spacing: 0 !important; text-transform: none !important; font-style: normal !important;
+}
+html:is(:lang(ko), :lang(ja), :lang(th), :lang(hi), :lang(bn), :lang(am), :lang(ar), :lang(ur)) :where(h1, h2, h3, h4, h5, h6, .t-display, .t-h1, .t-h2, .t-h3, .t-h4, .t-article) { line-height: var(--lhh) !important; }
+html:is(:lang(ko), :lang(ja), :lang(th), :lang(hi), :lang(bn), :lang(am), :lang(ar), :lang(ur)) :where(p, li, dd, dt, td, th, label, summary, figcaption, blockquote) { line-height: var(--lhs); }
+/* Japanese breaks between characters (kinsoku), Korean keeps words whole; Thai relies on the browser dictionary breaker */
+html:lang(ko) :where(h1, h2, h3, p, li, td, th) { word-break: keep-all; overflow-wrap: break-word; }
+html:lang(ja) :where(h1, h2, h3, p, li, td, th) { line-break: strict; overflow-wrap: break-word; }
 
 /* ---------- links & focus ---------- */
 :-moz-focusring:where(:not(iframe)) { outline: auto; }

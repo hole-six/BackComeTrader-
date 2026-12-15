@@ -1,0 +1,60 @@
+{
+ "copy": {
+  "locale": "ko",
+  "legend": "신청 유형",
+  "types": [
+   {
+    "key": "kol",
+    "label": "KOL / 크리에이터"
+   },
+   {
+    "key": "community",
+    "label": "커뮤니티 운영자"
+   },
+   {
+    "key": "ib",
+    "label": "IB / 서브 IB"
+   },
+   {
+    "key": "edu",
+    "label": "교육자"
+   },
+   {
+    "key": "other",
+    "label": "기타"
+   }
+  ],
+  "name": "이름",
+  "namePh": "홍길동",
+  "email": "이메일",
+  "emailPh": "you@email.com",
+  "phone": "전화번호",
+  "phonePh": "+1 555 123 4567",
+  "telegram": "Telegram (선택)",
+  "telegramPh": "@username",
+  "submit": "신청서 보내기",
+  "sending": "보내는 중…",
+  "note": [
+   "개인정보 처리 방법은 ",
+   {
+    "href": "/ko/privacy-policy",
+    "text": "개인정보처리방침에서 확인하세요"
+   },
+   "."
+  ],
+  "okTitle": "신청이 접수되었습니다",
+  "okText": "BackComTrader 파트너 팀이 Telegram 또는 이메일로 연락드립니다.",
+  "okMore": [
+   "더 빠른 답변이 필요하신가요? ",
+   {
+    "href": "/ko/go/telegram",
+    "text": "Telegram @backcomtrader_vn으로 메시지를 보내 주세요"
+   },
+   "."
+  ],
+  "errInvalid": "이름, 이메일, 전화번호를 확인해 주세요.",
+  "errTooMany": "방금 여러 번 요청하셨습니다. 몇 분 후에 다시 시도하시거나 Telegram @backcomtrader_vn으로 메시지를 보내 주세요.",
+  "errFailed": "전송하지 못했습니다. 다시 시도하시거나 Telegram @backcomtrader_vn으로 메시지를 보내 주세요.",
+  "exchangePrefix": "파트너"
+ }
+}

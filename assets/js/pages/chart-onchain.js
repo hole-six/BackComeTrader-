@@ -142,7 +142,7 @@
 
   function create(h) {
     const { chart, LWC, ctx, T } = h;
-    const LANG = ctx.LANG === 'en' ? 'en' : 'vi';
+    const LANG = ctx.LANG !== 'vi' ? 'en' : 'vi';
     const cell = () => h.cell();
     const esc = ctx.esc, ic = ctx.ic;
     let destroyed = false;
@@ -312,7 +312,7 @@
   // ---------- "Onchain" tab of the indicator menu (chart.js renders it with this) ----------
   /** o: { cell, sym, tf, nonTime, T, LANG, esc, ic } → <li> rows. Checkboxes carry data-oc="<id>", switch buttons data-ocsw. */
   function menuHtml(o) {
-    const { T, esc, ic } = o; const L = o.LANG === 'en' ? 'en' : 'vi';
+    const { T, esc, ic } = o; const L = o.LANG !== 'vi' ? 'en' : 'vi';
     const note = (txt) => `<li class="ch-inote">${ic('info')}<span>${esc(txt)}</span></li>`;
     if (o.nonTime) return note(T.stNonTime);
     const a = assetOf(o.sym); const I = index.cur;

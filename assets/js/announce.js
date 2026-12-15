@@ -31,7 +31,12 @@
     vi: { kicker: 'Thông báo', close: 'Đóng thông báo', details: 'Xem chi tiết', ok: 'Đã hiểu', until: 'Đến hết ', region: 'Thông báo từ BackComTrader' },
     en: { kicker: 'Announcement', close: 'Close announcement', details: 'View details', ok: 'Got it', until: 'Until ', region: 'Announcement from BackComTrader' },
   };
-  var langOf = function () { return (de.lang || '').slice(0, 2) === 'en' ? 'en' : 'vi'; };
+  var HL = (de.lang || '').slice(0, 2).toLowerCase(); // html language; vi and en have inline tables, every other language starts from English + BC.t overlay
+  var langOf = function () { return HL === 'vi' ? 'vi' : 'en'; };
+  var strOf = function (lang) {
+    if (HL === 'vi' || HL === 'en' || !w.BC || !w.BC.t) return STR[lang];
+    var o = {}; Object.keys(STR.en).forEach(function (k) { o[k] = w.BC.t('announce.' + k, STR.vi[k], STR.en[k]); }); return o;
+  };
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -63,8 +68,8 @@
     if (!ms) return '';
     try {
       var dt = new Date(Number(ms) - 1);
-      var s = dt.toLocaleDateString(lang === 'en' ? 'en-GB' : 'vi-VN', { timeZone: TZ, day: '2-digit', month: '2-digit', year: 'numeric' });
-      return STR[lang].until + s;
+      var s = dt.toLocaleDateString(HL && HL !== 'vi' && HL !== 'en' ? HL : lang === 'en' ? 'en-GB' : 'vi-VN', { timeZone: TZ, day: '2-digit', month: '2-digit', year: 'numeric' });
+      return strOf(lang).until + s;
     } catch (e) { return ''; }
   }
   var X_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
@@ -75,7 +80,7 @@
   function render(a, o) {
     o = o || {};
     var lang = o.lang === 'en' || o.lang === 'vi' ? o.lang : langOf();
-    var S = STR[lang];
+    var S = strOf(lang);
     var root = d.createElement('div');
     root.className = 'bca' + (o.preview ? ' is-preview' : '');
     if (o.theme) root.setAttribute('data-bca-theme', o.theme);
@@ -112,7 +117,7 @@
       de.classList.add('ldtb-off');
       return;
     }
-    var s = STR[langOf()];
+    var s = strOf(langOf());
     bar.classList.add('ldtb--announcement');
     bar.setAttribute('aria-label', s.region);
     bar.innerHTML = '<button type="button" class="ldtb-link" aria-haspopup="dialog">'
@@ -158,7 +163,7 @@
     var root = render(a, {});
     var card = root.querySelector('.bca-card');
     var prevFocus = d.activeElement, prevOverflow = de.style.overflow, closed = false;
-    root.setAttribute('aria-label', STR[langOf()].region);
+    root.setAttribute('aria-label', strOf(langOf()).region);
     function close(reason) {
       if (closed) return; closed = true;
       d.removeEventListener('keydown', onKey, true);

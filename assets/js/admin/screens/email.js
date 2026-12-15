@@ -5,7 +5,7 @@
  * Also exports announcementEmailDialog() used by screens/announce.js ("Gửi email" for an announcement).
  * API: /api/admin/email/* (permission broadcast.send). Mail goes out through one Gmail account, so everything is paced:
  * small batches, only between the sending hours, under a daily cap that grows slowly (warm-up). OWNER: email. */
-import { $, $$, esc, L, lang, fmt, adminHref, dateTime, rel, debounce } from '../core.js';
+import { $, $$, esc, L, lang, fmt, adminHref, dateTime, rel, debounce, LANG_OPTIONS } from '../core.js';
 import { api, errText } from '../api.js';
 import { icon, pageHeader, card, kpi, badge, toast, toastErr, confirm, formDialog, openDialog, DataTable, empty, errorBox, loading, fieldHtml, wireFields, showErrors } from '../ui.js';
 
@@ -30,7 +30,8 @@ export const SEG_TYPES = [
   ['emails', L('Danh sách email tự nhập', 'A list of e-mails I type in')],
 ];
 const BROKERS = [['exness', 'Exness'], ['xm', 'XM'], ['vantage', 'Vantage']];
-const LOCALES = [['', L('Mọi ngôn ngữ', 'All languages')], ['vi', 'Tiếng Việt (VI)'], ['en', 'English (EN)']];
+// e-mails exist in Vietnamese and English; every other language reads the English text (server/mail/templates.mjs), so a customer language filter lists all site languages
+const LOCALES = [['', L('Mọi ngôn ngữ', 'All languages')], ...LANG_OPTIONS.map(([c, n]) => [c, `${n} (${c.toUpperCase()})`])];
 const ST = {
   draft: [L('Nháp', 'Draft'), 'muted'], scheduled: [L('Đã hẹn giờ', 'Scheduled'), 'info'], sending: [L('Đang gửi', 'Sending'), 'warn'],
   done: [L('Đã gửi xong', 'Done'), 'success'], cancelled: [L('Đã huỷ', 'Cancelled'), 'danger'],

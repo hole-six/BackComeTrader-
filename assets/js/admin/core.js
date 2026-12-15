@@ -11,13 +11,53 @@ export const $$ = (s, r = D) => Array.from(r.querySelectorAll(s));
 export const esc = (s) => (s === null || s === undefined ? '' : String(s)).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 const readJson = (id) => { try { return JSON.parse(D.getElementById(id).textContent); } catch (e) { return null; } };
 export const boot = readJson('ad-boot') || { lang: (D.documentElement.lang || 'vi').slice(0, 2) };
-export const lang = boot.lang === 'en' ? 'en' : 'vi';
-export const L = (vi, en) => (lang === 'en' && en !== undefined ? en : vi);
+// uiLang = the real admin language (any code of src/config/langs.mjs: vi, en, ko, fr, ...). `lang` stays 'vi' | 'en' for the
+// many inline checks of the screens (every other language reads English there, then L() translates).
+export const uiLang = /^[a-z]{2}$/.test(String(boot.lang)) ? boot.lang : 'vi';
+export const lang = uiLang === 'vi' ? 'vi' : 'en';
+export const RTL = ['ar', 'ur'].includes(uiLang);
+/** Every site language as [code, native name] (the page shell sends the registry as boot.langs); vi + en when absent. */
+export const LANG_OPTIONS = Array.isArray(boot.langs) && boot.langs.length ? boot.langs.map((l) => [l.c, l.n]) : [['vi', 'Tiếng Việt'], ['en', 'English']];
+export const langName = (code) => (LANG_OPTIONS.find(([c]) => c === code) || [code, String(code || '').toUpperCase()])[1];
+
+// Catalogue of a new language: /assets/i18n/<code>/admin-ui.json (build copy of src/data/<code>/admin-ui.json), a flat map
+// { "English source text": "translation" }. A source text with {0} {1} placeholders stands for a template string the screens
+// build with ${...}; it is matched against the finished text. Anything not found keeps its English text.
+let CAT = {};
+const PATS = [];
+if (uiLang !== 'vi' && uiLang !== 'en') {
+  try {
+    const r = await fetch(`/assets/i18n/${uiLang}/admin-ui.json?v=${encodeURIComponent(boot.v || '')}`, { credentials: 'same-origin' });
+    const j = r.ok ? await r.json() : {};
+    if (j && typeof j === 'object') CAT = j;
+  } catch (e) { CAT = {}; }
+  for (const [k, v] of Object.entries(CAT)) {
+    if (typeof v !== 'string' || !v || !/\{\d+\}/.test(k)) continue;
+    if (k.replace(/\{\d+\}/g, '').replace(/[\s.,:;·()\-–—|/]/g, '').length < 2) continue; // would match every string
+    const re = new RegExp('^' + k.split(/\{\d+\}/).map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('([\\s\\S]+?)') + '$');
+    PATS.push({ re, tr: v });
+  }
+}
+const MEMO = new Map();
+/** English source text -> text of the admin language (identity for vi / en and for anything not translated). */
+export const tr = (en) => {
+  if (typeof en !== 'string' || (uiLang === 'vi' || uiLang === 'en')) return en;
+  const hit = CAT[en];
+  if (typeof hit === 'string' && hit) return hit;
+  if (!PATS.length || en.length > 600) return en;
+  if (MEMO.has(en)) return MEMO.get(en);
+  let out = en;
+  for (const p of PATS) { const m = p.re.exec(en); if (m) { out = p.tr.replace(/\{(\d+)\}/g, (x, i) => (m[+i + 1] === undefined ? x : m[+i + 1])); break; } }
+  MEMO.set(en, out);
+  return out;
+};
+/** L(vi, en): the VI string is the source admin's exact text (often already English); every other language is looked up by its EN text. */
+export const L = (vi, en) => (uiLang === 'vi' ? vi : uiLang === 'en' ? (en !== undefined ? en : vi) : tr(en !== undefined ? en : vi));
 /** Admin URL for the current language: VI /admin/... , EN /en/admin/... */
-export const adminHref = (p = '/admin') => (lang === 'en' ? '/en' : '') + (p.startsWith('/admin') ? p : '/admin' + (p.startsWith('/') ? p : '/' + p));
+export const adminHref = (p = '/admin') => (uiLang === 'vi' ? '' : '/' + uiLang) + (p.startsWith('/admin') ? p : '/admin' + (p.startsWith('/') ? p : '/' + p));
 /** Current admin path in VI form (no /en prefix). */
-export const adminPath = (pathname = location.pathname) => (pathname.replace(/^\/en(?=\/admin)/, '').replace(/\/index\.html$/, '').replace(/\/+$/, '') || '/admin');
-export const appHref = (p) => (lang === 'vi' ? '/vi/app' : '/app') + p;
+export const adminPath = (pathname = location.pathname) => (pathname.replace(/^\/[a-z]{2}(?=\/admin)/, '').replace(/\/index\.html$/, '').replace(/\/+$/, '') || '/admin');
+export const appHref = (p) => (uiLang === 'en' ? '/app' : '/' + uiLang + '/app') + p;
 
 export const ls = {
   get(k, d = null) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } },

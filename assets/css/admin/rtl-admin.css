@@ -1,0 +1,13 @@
+/* Hand-written RTL additions for the admin panel (ar, ur). The mirrored overrides of admin.css are generated into
+   assets/css/rtl/admin/admin.css by scripts/gen-rtl.mjs; this file only holds what a generator cannot decide:
+   numbers / code / URLs / e-mail addresses stay left-to-right inside right-to-left text, and directional icons flip. */
+html[dir=rtl] { --ad-dir: rtl; }
+html[dir=rtl] .ad-num, html[dir=rtl] code, html[dir=rtl] kbd, html[dir=rtl] pre, html[dir=rtl] .ad-mono,
+html[dir=rtl] td.ad-r, html[dir=rtl] input[type=email], html[dir=rtl] input[type=url], html[dir=rtl] input[type=tel],
+html[dir=rtl] input[type=number], html[dir=rtl] input[name*=url], html[dir=rtl] input[name*=email], html[dir=rtl] input[name*=slug] { direction: ltr; unicode-bidi: plaintext; }
+html[dir=rtl] input[type=email], html[dir=rtl] input[type=url], html[dir=rtl] input[type=tel], html[dir=rtl] input[type=number] { text-align: right; }
+html[dir=rtl] .ad-chev, html[dir=rtl] .ad-crumb > svg, html[dir=rtl] .ad-pag svg { transform: scaleX(-1); }
+html[dir=rtl] .ad-table th, html[dir=rtl] .ad-table td { text-align: right; }
+html[dir=rtl] .ad-table th.ad-r, html[dir=rtl] .ad-table td.ad-r { text-align: left; }
+html[dir=rtl] .ad-kbd { direction: ltr; }
+html[dir=rtl] .ad-lang-sel { direction: rtl; }

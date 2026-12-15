@@ -1,0 +1,66 @@
+{
+ "locale": "hi",
+ "copy": {
+  "team": "BackComTrader टीम",
+  "tag": "निःशुल्क 1-ऑन-1 परामर्श",
+  "title": "निःशुल्क रिबेट परामर्श पाएं",
+  "intro": "अपनी जानकारी छोड़ें, हम उस अकाउंट पर रिबेट चालू करने में आपकी मदद करेंगे जिस पर आप पहले से ट्रेड करते हैं।",
+  "close": "बंद करें",
+  "chatTitle": "चैट करना पसंद है? हमें सीधे संदेश भेजें:",
+  "channels": [
+   {"name": "Telegram", "href": "/hi/go/telegram", "icon": "/brand/support/telegram.svg", "newTab": true},
+   {"name": "WhatsApp", "href": "/hi/go/whatsapp", "icon": "/brand/support/whatsapp.svg", "newTab": true},
+   {"name": "ईमेल", "href": "mailto:backcomtrader.vn@gmail.com", "icon": null, "newTab": false}
+  ],
+  "trust": [
+   {"val": "10K+", "label": "जुड़े ट्रेडर्स"},
+   {"val": "3", "label": "रिबेट पार्टनर ब्रोकर"}
+  ],
+  "form": {
+   "labels": {
+    "name": "आपका नाम",
+    "email": "ईमेल",
+    "phone": "फ़ोन नंबर",
+    "telegram": "Telegram (यदि हो)",
+    "exchange": "आप जो एक्सचेंज इस्तेमाल करते हैं"
+   },
+   "placeholders": {
+    "name": "Alex Morgan",
+    "email": "you@email.com",
+    "phone": "+1 555 123 4567",
+    "telegram": "@username",
+    "exchange": "एक्सचेंज चुनें"
+   },
+   "exchangeGroups": [
+    {
+     "label": "फ़ॉरेक्स ब्रोकर",
+     "options": ["Exness","XM","Vantage","HFM","IC Markets","EC Markets","VT Markets","Ultima Markets","Tickmill","TMGM"]
+    },
+    {
+     "label": "क्रिप्टो एक्सचेंज",
+     "options": ["Binance","Bybit","OKX","BingX","Bitget","MEXC","Gate.io","KuCoin","Bitunix"]
+    }
+   ],
+   "otherExchange": "अन्य एक्सचेंज",
+   "submit": "मेरे रिबेट पाएं",
+   "sending": "भेजा जा रहा है…",
+   "errors": {
+    "required": "कृपया यह फ़ील्ड भरें।",
+    "name": "1–80 अक्षरों का उपयोग करें, लिंक के बिना।",
+    "email": "कृपया एक मान्य ईमेल पता दर्ज करें।",
+    "phone": "फ़ोन नंबर में 6–15 अंक होने चाहिए।",
+    "telegram": "कृपया एक मान्य Telegram यूज़रनेम दर्ज करें (अधिकतम 64 अक्षर, लिंक नहीं)।",
+    "exchange": "कृपया सूची में से कोई एक्सचेंज चुनें।",
+    "tooFast": "यह बहुत जल्दी हो गया। कृपया बटन दोबारा दबाएं।",
+    "tooMany": "बहुत अधिक प्रयास हो गए। कृपया कुछ मिनट बाद फिर कोशिश करें, या हमें सीधे संदेश भेजें।",
+    "failed": "हम आपकी जानकारी नहीं भेज सके। कृपया फिर कोशिश करें, या हमें सीधे संदेश भेजें।"
+   },
+   "note": {
+    "text": "हम इन जानकारियों का उपयोग केवल रिबेट में आपकी मदद के लिए करते हैं।",
+    "link": "गोपनीयता नीति",
+    "href": "/hi/privacy-policy"
+   }
+  }
+ },
+ "source": "page"
+}

@@ -2,7 +2,8 @@
 // Rebuild of app.backcom.io /login, /register, /forgot-password, /auth/reset-password, /auth/verify-email,
 // /auth/complete-profile, /auth/google, /auth/logout and / (REA ledger APP-1…APP-8, APP-51, APP-126…APP-130).
 // Logic (validation, 2FA step, Google start, redirects) lives in /assets/js/app/auth.js; calls go through api.js.
-import { authPage, both, T, icon, esc, appUrl } from './_shell.mjs';
+import { authPage, both, forLangs, activeLang, T, icon, esc, appUrl } from './_shell.mjs';
+import { LANG_LIST } from '../../config/langs.mjs';
 
 const LOGO = '/assets/img/brand/logo-horizontal-on-dark.svg';
 const LOGO_L = '/assets/img/brand/logo-horizontal-on-light.svg';
@@ -23,10 +24,11 @@ export const COUNTRIES = [
   ['BR', 'Brazil', 'Brazil', '55'],
 ];
 
-function langDd(lang, t) {
-  const names = { en: 'English', vi: 'Tiếng Việt' };
+function langDd(lang0, t) {
+  const lang = activeLang(lang0);
+  const names = Object.fromEntries(LANG_LIST.map((l) => [l.code, l.name]));
   return `<div class="ap-dd au-lang" data-dd><button type="button" class="au-langbtn" aria-haspopup="menu" aria-expanded="false" data-dd-btn aria-label="${esc(t('app:language'))}"><img src="${FLAG(lang)}" alt="" width="20" height="20" class="ap-flag"><span>${names[lang]}</span>${icon('chevronDown')}</button>
-<div class="lg-glass-menu ap-menu ap-menu-lang" role="menu" hidden>${['en', 'vi'].map((c) => `<button type="button" role="menuitemradio" aria-checked="${c === lang}" class="ap-menu-item${c === lang ? ' is-on' : ''}" data-lang="${c}"><img src="${FLAG(c)}" alt="" class="ap-flag" width="20" height="20"><span>${names[c]}</span>${c === lang ? '<span class="ap-dot-on"></span>' : ''}</button>`).join('')}</div></div>`;
+<div class="lg-glass-menu ap-menu ap-menu-lang" role="menu" hidden>${LANG_LIST.map((l) => l.code).map((c) => `<button type="button" role="menuitemradio" aria-checked="${c === lang}" class="ap-menu-item${c === lang ? ' is-on' : ''}" data-lang="${c}"><img src="${FLAG(c)}" alt="" class="ap-flag" width="20" height="20"><span>${names[c]}</span>${c === lang ? '<span class="ap-dot-on"></span>' : ''}</button>`).join('')}</div></div>`;
 }
 
 function hero(t) {
@@ -178,7 +180,7 @@ const page = (ctx, lang, path, title, body, kind) => authPage(ctx, {
 
 export default async (ctx) => {
   const out = [];
-  for (const lang of ['en', 'vi']) {
+  await forLangs((lang) => {
     const t = T(lang);
     out.push(page(ctx, lang, '/login', t('auth/login:meta.title'), loginPage(lang), 'login'));
     out.push(page(ctx, lang, '/register', t('auth/register:title'), registerPage(lang), 'register'));
@@ -189,6 +191,6 @@ export default async (ctx) => {
     out.push(page(ctx, lang, '/auth/google', t('auth/login:google.title'), busyPage(lang, 'google', t('auth/login:google.signing_in')), 'google'));
     for (const p of ['/logout', '/auth/logout']) out.push(page(ctx, lang, p, t('dashboard/navigation:menu.sign_out'), busyPage(lang, 'logout', t('auth/logout:signing_out')), 'logout'));
     out.push(page(ctx, lang, '/', 'BackComTrader App', busyPage(lang, 'root', t('app:loading')), 'root'));
-  }
+  });
   return out;
 };

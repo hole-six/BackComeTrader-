@@ -1,0 +1,1521 @@
+[
+ {
+  "slug": "bua",
+  "group": "bull",
+  "name": "Bolg‘a",
+  "en": "Hammer",
+  "tin": 3,
+  "identify": "Tepada kichik tana va tanadan kamida ikki baravar uzun pastki soya. Pasayish trendidan keyin paydo bo‘ladi.",
+  "meaning": "Sotuvchilar narxni qattiq pastga tushirdi, ammo xaridorlar uni qaytarib tortdi — sotuv bosimi so‘nmoqda.",
+  "caution": "Faqat pasayish trendining PASTKI qismida amal qiladi. Tasdiq sifatida keyingi sham yuqoriroq yopilishini kuting.",
+  "neck": null,
+  "candles": [
+   [
+    70,
+    78,
+    82,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "bua-nguoc",
+  "group": "bull",
+  "name": "Teskari bolg‘a",
+  "en": "Inverted Hammer",
+  "tin": 2,
+  "identify": "Pastda kichik tana va uzun yuqori soya, pasayish trendining oxirida.",
+  "meaning": "Xaridorlar narxni qattiq yuqoriga ko‘tarishga allaqachon urinib ko‘rdi. Rad etilgan bo‘lsa-da, bu tubni sinovchi signal.",
+  "caution": "Bolg‘aga qaraganda kuchsizroq. Darhol keyin yashil tasdiqlovchi sham chiqishini kutishingiz shart.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    33,
+    85,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "nhan-chim-tang",
+  "group": "bull",
+  "name": "Ko‘tariluvchi yutish",
+  "en": "Bullish Engulfing",
+  "tin": 3,
+  "identify": "Oldingi qizil shamning tanasini butunlay yutib yuboruvchi katta yashil sham.",
+  "meaning": "Xaridorlar bitta sessiya ichida nazoratni to‘liq qo‘lga oldi. Eng kuchli burilish naqshlaridan biri.",
+  "caution": "Yashil tana qancha uzun bo‘lsa, signal shuncha kuchli. Kirishdan oldin qo‘llab-quvvatlash zonasi bilan birlashtiring.",
+  "neck": null,
+  "candles": [
+   [
+    60,
+    45,
+    63,
+    42
+   ],
+   [
+    40,
+    70,
+    73,
+    37
+   ]
+  ]
+ },
+ {
+  "slug": "xuyen-thau",
+  "group": "bull",
+  "name": "Teshib o‘tish chizig‘i",
+  "en": "Piercing Line",
+  "tin": 2,
+  "identify": "Yashil sham oldingi qizil shamning minimumidan pastda ochiladi va shu tananing o‘rtasidan yuqorida yopiladi.",
+  "meaning": "Xaridorlar yo‘qotilganning yarmidan ko‘pini qaytarib oldi — burilish shakllanmoqda.",
+  "caution": "U qizil shamning o‘rtasidan YUQORIDA yopilishi shart. Bunga yetmasa, naqsh haqiqiy emas.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    45,
+    83,
+    42
+   ],
+   [
+    38,
+    65,
+    68,
+    35
+   ]
+  ]
+ },
+ {
+  "slug": "sao-mai",
+  "group": "bull",
+  "name": "Tong yulduzi",
+  "en": "Morning Star",
+  "tin": 3,
+  "identify": "Uchta sham: uzun qizil, keyin kichik noaniqlik shami, so‘ng uzun yashil. O‘rtadagisi muvozanat nuqtasi.",
+  "meaning": "Pasayish kuchdan qoladi, bozor ikkilanadi, so‘ng xaridorlar nazoratni egallaydi.",
+  "caution": "Eng ishonchli burilish naqshi. Uchinchi sham birinchi shamning o‘rtasidan yuqorida yopilishi kerak.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    50,
+    83,
+    47
+   ],
+   [
+    42,
+    45,
+    48,
+    38
+   ],
+   [
+    50,
+    78,
+    81,
+    47
+   ]
+  ]
+ },
+ {
+  "slug": "ba-linh-trang",
+  "group": "bull",
+  "name": "Uch oq askar",
+  "en": "Three White Soldiers",
+  "tin": 3,
+  "identify": "Ketma-ket uchta uzun yashil sham, har biri oldingi tana ichida ochiladi va yuqoriroq yopiladi.",
+  "meaning": "Bir necha sessiya davomida barqaror xarid — o‘sish trendi shakllanmoqda.",
+  "caution": "Yuqori soyalar uzayib borsa, xarid kuchi susayyapti — kech kirishdan ehtiyot bo‘ling.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    45,
+    48,
+    22
+   ],
+   [
+    42,
+    62,
+    65,
+    39
+   ],
+   [
+    59,
+    80,
+    83,
+    56
+   ]
+  ]
+ },
+ {
+  "slug": "harami-tang",
+  "group": "bull",
+  "name": "Ko‘tariluvchi Harami",
+  "en": "Bullish Harami",
+  "tin": 2,
+  "identify": "Oldingi uzun qizil shamning tanasi ichida butunlay joylashgan kichik yashil sham.",
+  "meaning": "Sotuv impulsi birdan to‘xtaydi. Bu burilishning OGOHLANTIRISHI, tasdig‘i emas.",
+  "caution": "Yana bitta tasdiqlovchi shamni kuting. Longlarni ochishdan ko‘ra shortlarni qisqartirish uchun foydaliroq.",
+  "neck": null,
+  "candles": [
+   [
+    75,
+    35,
+    78,
+    32
+   ],
+   [
+    45,
+    58,
+    62,
+    42
+   ]
+  ]
+ },
+ {
+  "slug": "day-nhip",
+  "group": "bull",
+  "name": "Pinset tubi",
+  "en": "Tweezer Bottom",
+  "tin": 2,
+  "identify": "Minimumlari deyarli bir xil bo‘lgan ketma-ket ikkita sham.",
+  "meaning": "Bir xil narx zonasi ikki marta rad etildi — qo‘llab-quvvatlash mustahkam turibdi.",
+  "caution": "Mavjud qo‘llab-quvvatlash zonasi yoki Fibonachchi darajasi bilan mos tushganda eng kuchli.",
+  "neck": null,
+  "candles": [
+   [
+    70,
+    35,
+    73,
+    25
+   ],
+   [
+    35,
+    68,
+    71,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "doji-chuon-chuon",
+  "group": "bull",
+  "name": "Ninachi Doji",
+  "en": "Dragonfly Doji",
+  "tin": 2,
+  "identify": "Ochilish va yopilish narxlari maksimum yaqinida deyarli teng, juda uzun pastki soya bilan.",
+  "meaning": "Sotuvchilar narxni chuqur tushirdi, ammo yopilishgacha hammasini boy berdi.",
+  "caution": "Pasayish trendining pastida — sotib olish signali. Cho‘qqida esa teskarisini anglatadi — ehtiyot bo‘ling.",
+  "neck": null,
+  "candles": [
+   [
+    75,
+    75,
+    78,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "nguoi-treo-co",
+  "group": "bear",
+  "name": "Osilgan odam",
+  "en": "Hanging Man",
+  "tin": 2,
+  "identify": "Bolg‘a bilan bir xil shakl, ammo o‘sish trendining CHO‘QQISIDA paydo bo‘ladi.",
+  "meaning": "Sessiya davomida sotuvchilar narxni chuqur tushira oladigan darajada kuchli bo‘ldi — cho‘qqi haqida ogohlantirish.",
+  "caution": "Joylashuv hamma narsani hal qiladi: shakl bir xil, tubida u Bolg‘a (ko‘tariluvchi), cho‘qqisida Osilgan odam (tushuvchi).",
+  "neck": null,
+  "candles": [
+   [
+    78,
+    70,
+    82,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "sao-bang",
+  "group": "bear",
+  "name": "Uchar yulduz",
+  "en": "Shooting Star",
+  "tin": 3,
+  "identify": "Pastda kichik tana, tanadan 2–3 baravar uzun yuqori soya, o‘sish trendining cho‘qqisida.",
+  "meaning": "Xaridorlar narxni baland ko‘tardi, keyin butunlay orqaga tashlandi — xarid kuchi tugadi.",
+  "caution": "Yuqori soya qancha uzun bo‘lsa, shuncha ishonchli. Stopni soyadan yuqoriga qo‘ying.",
+  "neck": null,
+  "candles": [
+   [
+    33,
+    25,
+    85,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "nhan-chim-giam",
+  "group": "bear",
+  "name": "Tushuvchi yutish",
+  "en": "Bearish Engulfing",
+  "tin": 3,
+  "identify": "Oldingi yashil shamning tanasini butunlay yutib yuboruvchi katta qizil sham.",
+  "meaning": "Sotuvchilar nazoratni qat’iy qo‘lga oldi. Kuchli tushuvchi burilish.",
+  "caution": "Uzoq o‘sishdan keyin va qarshilikda paydo bo‘lsa, juda ishonchli.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    60,
+    63,
+    42
+   ],
+   [
+    70,
+    40,
+    73,
+    37
+   ]
+  ]
+ },
+ {
+  "slug": "may-den-che-phu",
+  "group": "bear",
+  "name": "Qora bulut qoplami",
+  "en": "Dark Cloud Cover",
+  "tin": 2,
+  "identify": "Qizil sham oldingi yashil shamning maksimumidan yuqorida ochiladi va shu tananing o‘rtasidan pastda yopiladi.",
+  "meaning": "Eyforik ochilish sotib yuboriladi — klassik buqa tuzog‘i.",
+  "caution": "Bu Tushuvchi yutishning “to‘liqsiz” varianti, shuning uchun signal yumshoqroq.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    80,
+    83,
+    42
+   ],
+   [
+    88,
+    60,
+    91,
+    57
+   ]
+  ]
+ },
+ {
+  "slug": "sao-hom",
+  "group": "bear",
+  "name": "Kechki yulduz",
+  "en": "Evening Star",
+  "tin": 3,
+  "identify": "Uchta sham: uzun yashil, tepada kichik noaniqlik shami, so‘ng uzun qizil.",
+  "meaning": "O‘sish kuchdan qoladi, bozor ikkilanadi, so‘ng sotuvchilar kirib keladi.",
+  "caution": "Tong yulduzining akssi. Uchinchi sham birinchi tananing yarmidan o‘tib ketishi kerak.",
+  "neck": null,
+  "candles": [
+   [
+    50,
+    80,
+    83,
+    47
+   ],
+   [
+    85,
+    88,
+    92,
+    82
+   ],
+   [
+    78,
+    50,
+    81,
+    47
+   ]
+  ]
+ },
+ {
+  "slug": "ba-qua-den",
+  "group": "bear",
+  "name": "Uch qora qarg‘a",
+  "en": "Three Black Crows",
+  "tin": 3,
+  "identify": "Ketma-ket uchta uzun qizil sham, har biri oldingisidan pastroq yopiladi.",
+  "meaning": "Bir necha sessiya davomida davom etgan sotuv bosimi — tushish trendi shakllandi.",
+  "caution": "Shu uch shamdan keyin narx odatda ancha uzoqqa ketgan bo‘ladi; kech kirish ko‘pincha qaytishga tushib qoladi.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    59,
+    83,
+    56
+   ],
+   [
+    62,
+    42,
+    65,
+    39
+   ],
+   [
+    45,
+    25,
+    48,
+    22
+   ]
+  ]
+ },
+ {
+  "slug": "harami-giam",
+  "group": "bear",
+  "name": "Tushuvchi Harami",
+  "en": "Bearish Harami",
+  "tin": 2,
+  "identify": "Oldingi uzun yashil shamning tanasi ichida butunlay joylashgan kichik qizil sham.",
+  "meaning": "O‘sish impulsi birdan to‘xtaydi — dastlabki ogohlantirish, hali tasdiqlangan burilish emas.",
+  "caution": "Longlarda foyda olish uchun foydalaning. Short ochish uchun tasdiqlovchi shamni kuting.",
+  "neck": null,
+  "candles": [
+   [
+    35,
+    75,
+    78,
+    32
+   ],
+   [
+    58,
+    45,
+    62,
+    42
+   ]
+  ]
+ },
+ {
+  "slug": "dinh-nhip",
+  "group": "bear",
+  "name": "Pinset cho‘qqisi",
+  "en": "Tweezer Top",
+  "tin": 2,
+  "identify": "Maksimumlari deyarli bir xil bo‘lgan ketma-ket ikkita sham.",
+  "meaning": "Bitta narx zonasi ketma-ket ikki marta rad etildi — qarshilik mustahkam turibdi.",
+  "caution": "Eski qarshilik yoki barcha vaqtlardagi maksimum bilan mos tushganda eng kuchli.",
+  "neck": null,
+  "candles": [
+   [
+    35,
+    70,
+    78,
+    32
+   ],
+   [
+    70,
+    37,
+    78,
+    34
+   ]
+  ]
+ },
+ {
+  "slug": "doji-bia-mo",
+  "group": "bear",
+  "name": "Qabr toshi Doji",
+  "en": "Gravestone Doji",
+  "tin": 2,
+  "identify": "Ochilish va yopilish narxlari minimum yaqinida deyarli teng, juda uzun yuqori soya bilan.",
+  "meaning": "Xaridorlar narxni baland ko‘tardi, keyin boshlang‘ich nuqtagacha butunlay qaytarib yuborildi — to‘liq muvaffaqiyatsizlik.",
+  "caution": "O‘sish trendining cho‘qqisida bu aniq sotish signali.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    25,
+    75,
+    22
+   ]
+  ]
+ },
+ {
+  "slug": "doji",
+  "group": "neutral",
+  "name": "Doji",
+  "en": "Doji",
+  "tin": 1,
+  "identify": "Ochilish va yopilish narxlari deyarli bir xil, shuning uchun tana juda yupqa.",
+  "meaning": "Xaridorlar va sotuvchilar muvozanatda. Bozor ikkilanib, yangilik kutmoqda.",
+  "caution": "Doji yolg‘iz o‘zi sotib olish yoki sotish signalini BERMAYDI. Uning joylashuvi va keyingi shamni o‘qish kerak.",
+  "neck": null,
+  "candles": [
+   [
+    50,
+    50,
+    75,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "con-xoay",
+  "group": "neutral",
+  "name": "Pirildoq",
+  "en": "Spinning Top",
+  "tin": 1,
+  "identify": "O‘rtada kichik tana va ikki tomonda uzun soyalar.",
+  "meaning": "Narx ikki tomonga qattiq chayqaldi, ammo sessiyani hech qayerga bormay yakunladi — noaniqlik.",
+  "caution": "Ko‘pincha trend to‘xtab qolayotganini bildiradi. Yo‘nalish aniq bo‘lgunicha yangi pozitsiya ochmang.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    55,
+    80,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "marubozu-tang",
+  "group": "neutral",
+  "name": "Ko‘tariluvchi Marubozu",
+  "en": "Bullish Marubozu",
+  "tin": 3,
+  "identify": "Ikkala uchida deyarli soyasi bo‘lmagan to‘liq yashil sham.",
+  "meaning": "Xaridorlar sessiyani ochilishdan yopilishgacha nazorat qildi — juda kuchli impuls.",
+  "caution": "Odatda ko‘tariluvchi davom etuvchi sham, qarshilik buzilganda tez uchraydi.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    80,
+    80,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "marubozu-giam",
+  "group": "neutral",
+  "name": "Tushuvchi Marubozu",
+  "en": "Bearish Marubozu",
+  "tin": 3,
+  "identify": "Ikkala uchida deyarli soyasi bo‘lmagan to‘liq qizil sham.",
+  "meaning": "Sotuvchilar butun sessiyada ustun bo‘ldi — pastga juda kuchli impuls.",
+  "caution": "Narx qo‘llab-quvvatlashni buzganda ko‘p uchraydi. Shu shamdan keyin darhol tushayotgan pichoqni ushlamang.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    25,
+    80,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "tam-phap-tang",
+  "group": "cont",
+  "name": "Ko‘tariluvchi uch usul",
+  "en": "Rising Three Methods",
+  "tin": 3,
+  "identify": "Uzun yashil sham, so‘ng uning oralig‘i ichida 3 ta kichik orqaga qaytish shami, undan keyin maksimumni buzuvchi uzun yashil sham.",
+  "meaning": "O‘sish trendi ichida kuch to‘plash uchun pauza, burilish emas.",
+  "caution": "Orqaga qaytish shamlari birinchi yashil shamning minimumini buzmasligi kerak — buzsa, naqsh ishlamaydi.",
+  "neck": null,
+  "candles": [
+   [
+    30,
+    65,
+    68,
+    27
+   ],
+   [
+    62,
+    55,
+    64,
+    52
+   ],
+   [
+    57,
+    50,
+    59,
+    47
+   ],
+   [
+    52,
+    45,
+    54,
+    42
+   ],
+   [
+    48,
+    80,
+    83,
+    45
+   ]
+  ]
+ },
+ {
+  "slug": "tam-phap-giam",
+  "group": "cont",
+  "name": "Tushuvchi uch usul",
+  "en": "Falling Three Methods",
+  "tin": 3,
+  "identify": "Uzun qizil sham, so‘ng uning oralig‘i ichida 3 ta kichik ko‘tarilish shami, undan keyin minimumni buzuvchi uzun qizil sham.",
+  "meaning": "Tushish trendi ichidagi texnik qaytish, keyin yana sotuv.",
+  "caution": "Bu klassik buqa tuzog‘i — ko‘pchilik uchta qaytish shamida pasayishdan foydalanib xarid qiladi.",
+  "neck": null,
+  "candles": [
+   [
+    70,
+    35,
+    73,
+    32
+   ],
+   [
+    38,
+    45,
+    48,
+    36
+   ],
+   [
+    43,
+    50,
+    53,
+    41
+   ],
+   [
+    48,
+    55,
+    58,
+    46
+   ],
+   [
+    52,
+    20,
+    55,
+    17
+   ]
+  ]
+ },
+ {
+  "slug": "pin-bar-tang",
+  "group": "bull",
+  "name": "Ko‘tariluvchi Pin Bar",
+  "en": "Bullish Pin Bar",
+  "tin": 3,
+  "identify": "Maksimum yaqinida juda kichik tana, butun shamning kamida uchdan ikki qismini egallagan pastki soya.",
+  "meaning": "Narx chuqur pastga itarildi va deyarli hammasi rad etildi — pastdagi hudud qat’iy rad etildi.",
+  "caution": "Hisobga olinishi uchun dumi atrofdagi shamlardan tashqariga chiqib turishi kerak. Tor oraliq ichidagi Pin Bar deyarli hech narsani anglatmaydi.",
+  "neck": null,
+  "candles": [
+   [
+    72,
+    76,
+    80,
+    15
+   ]
+  ]
+ },
+ {
+  "slug": "ba-nen-tang-trong",
+  "group": "bull",
+  "name": "Ko‘tariluvchi ichki uch sham",
+  "en": "Three Inside Up",
+  "tin": 3,
+  "identify": "Ko‘tariluvchi Harami va birinchi qizil shamning maksimumidan yuqorida yopiladigan uchinchi sham.",
+  "meaning": "Uchinchi sham Harami ogohlantirishini haqiqiy tasdiqqa aylantiradi.",
+  "caution": "Bu Ko‘tariluvchi Haramining tasdiqlangan varianti, shuning uchun yolg‘iz Haramidan ancha ishonchliroq.",
+  "neck": null,
+  "candles": [
+   [
+    75,
+    35,
+    78,
+    32
+   ],
+   [
+    45,
+    58,
+    61,
+    42
+   ],
+   [
+    56,
+    82,
+    85,
+    53
+   ]
+  ]
+ },
+ {
+  "slug": "ba-nen-tang-ngoai",
+  "group": "bull",
+  "name": "Ko‘tariluvchi tashqi uch sham",
+  "en": "Three Outside Up",
+  "tin": 3,
+  "identify": "Ko‘tariluvchi yutish va undan ham yuqoriroq yopiladigan uchinchi yashil sham.",
+  "meaning": "Xarid bosimi bitta sessiyada ustun bo‘libgina qolmay, keyingisiga ham o‘tdi.",
+  "caution": "Uchinchi sham xavfsizroq kirish nuqtasi, ammo narx allaqachon biroz uzoqlashgan bo‘ladi.",
+  "neck": null,
+  "candles": [
+   [
+    58,
+    45,
+    61,
+    42
+   ],
+   [
+    40,
+    68,
+    71,
+    37
+   ],
+   [
+    66,
+    88,
+    91,
+    63
+   ]
+  ]
+ },
+ {
+  "slug": "nen-da-tang",
+  "group": "bull",
+  "name": "Ko‘tariluvchi Kicker",
+  "en": "Bullish Kicker",
+  "tin": 3,
+  "identify": "Qizil sham, so‘ng qizil shamning maksimumidan yuqorida bo‘shliq (gap) bilan ochilib, uni hech qachon yopmaydigan yashil sham.",
+  "meaning": "Bozor bir zumda burildi, odatda kutilmagan yangilik tufayli — gap ichida hech kim savdo qila olmadi.",
+  "caution": "Eng kuchli naqshlardan biri, lekin kech kirish ko‘pincha sakrashning cho‘qqisidan sotib olishni anglatadi.",
+  "neck": null,
+  "candles": [
+   [
+    55,
+    30,
+    58,
+    27
+   ],
+   [
+    62,
+    88,
+    91,
+    60
+   ]
+  ]
+ },
+ {
+  "slug": "that-lung-tang",
+  "group": "bull",
+  "name": "Ko‘tariluvchi kamar",
+  "en": "Bullish Belt Hold",
+  "tin": 2,
+  "identify": "O‘zining minimumida (pastki soyasiz) ochilib, to‘g‘ri yuqoriga ko‘tariladigan uzun yashil sham.",
+  "meaning": "Xaridorlar ochilishning birinchi soniyasidan nazoratni qo‘lga oldi va hech qo‘yib yubormadi.",
+  "caution": "Uzoq pasayishdan keyin ahamiyatli. Mavjud o‘sish trendi ichida bu oddiy impuls shami xolos.",
+  "neck": null,
+  "candles": [
+   [
+    22,
+    78,
+    82,
+    22
+   ]
+  ]
+ },
+ {
+  "slug": "em-be-bo-roi-tang",
+  "group": "bull",
+  "name": "Ko‘tariluvchi tashlab ketilgan chaqaloq",
+  "en": "Bullish Abandoned Baby",
+  "tin": 3,
+  "identify": "Tong yulduziga o‘xshaydi, ammo o‘rtadagi sham ikkala qo‘shnisidan ikkita gap bilan to‘liq ajralgan Doji.",
+  "meaning": "Vahimali sotuv, undan keyin qat’iy burilish, narxlar umuman kesishmaydi.",
+  "caution": "Forexda kamdan-kam uchraydi, chunki bozor 24/5 ishlaydi va kamdan-kam gap hosil qiladi. Aksiyalarda va dam olish kunlarida kriptoda ko‘proq uchraydi.",
+  "neck": null,
+  "candles": [
+   [
+    78,
+    52,
+    81,
+    49
+   ],
+   [
+    38,
+    38,
+    41,
+    35
+   ],
+   [
+    52,
+    80,
+    83,
+    49
+   ]
+  ]
+ },
+ {
+  "slug": "chim-bo-cau",
+  "group": "bull",
+  "name": "Uyga qaytuvchi kaptar",
+  "en": "Homing Pigeon",
+  "tin": 2,
+  "identify": "Ketma-ket ikkita qizil sham, ikkinchisi kichik va birinchisining tanasi ichida joylashgan.",
+  "meaning": "Hali ham tushuvchi shamlar, lekin oraliq aniq qisqargan — sotuv impulsi susayyapti.",
+  "caution": "Ikkala sham ham qizil, shuning uchun ko‘pchilik e’tibor bermaydi. Bu erta signal; yashil tasdiqlovchi sham shart.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    40,
+    83,
+    37
+   ],
+   [
+    68,
+    52,
+    71,
+    49
+   ]
+  ]
+ },
+ {
+  "slug": "pin-bar-giam",
+  "group": "bear",
+  "name": "Tushuvchi Pin Bar",
+  "en": "Bearish Pin Bar",
+  "tin": 3,
+  "identify": "Minimum yaqinida juda kichik tana, butun shamning kamida uchdan ikki qismini egallagan yuqori soya.",
+  "meaning": "Narx baland ko‘tarildi va deyarli hammasini qaytarib berdi — yuqoridagi hudud qat’iy rad etildi.",
+  "caution": "Dum qo‘shni shamlardan qancha ko‘proq chiqib tursa, shuncha ishonchli. Stopni dumning aynan tepasiga qo‘ying.",
+  "neck": null,
+  "candles": [
+   [
+    28,
+    24,
+    85,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "ba-nen-giam-trong",
+  "group": "bear",
+  "name": "Tushuvchi ichki uch sham",
+  "en": "Three Inside Down",
+  "tin": 3,
+  "identify": "Tushuvchi Harami va birinchi yashil shamning minimumidan pastda yopiladigan uchinchi sham.",
+  "meaning": "Uchinchi sham Harami faqat ogohlantirgan narsani tasdiqlaydi.",
+  "caution": "Yolg‘iz Tushuvchi Haramidan ishonchliroq. Stopni birinchi yashil shamning maksimumidan yuqoriga qo‘ying.",
+  "neck": null,
+  "candles": [
+   [
+    35,
+    75,
+    78,
+    32
+   ],
+   [
+    58,
+    45,
+    61,
+    42
+   ],
+   [
+    46,
+    22,
+    49,
+    19
+   ]
+  ]
+ },
+ {
+  "slug": "ba-nen-giam-ngoai",
+  "group": "bear",
+  "name": "Tushuvchi tashqi uch sham",
+  "en": "Three Outside Down",
+  "tin": 3,
+  "identify": "Tushuvchi yutish va undan ham pastroq yopiladigan uchinchi qizil sham.",
+  "meaning": "Sotuvchilar ustun bo‘ldi va nazoratni keyingi sessiyaga ham saqlab qoldi.",
+  "caution": "Uchinchi shamda kirish xavfsizroq, lekin narx allaqachon tushib bo‘lgan — hajmni kamaytirishni o‘ylab ko‘ring.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    58,
+    61,
+    42
+   ],
+   [
+    68,
+    38,
+    71,
+    35
+   ],
+   [
+    40,
+    15,
+    43,
+    12
+   ]
+  ]
+ },
+ {
+  "slug": "nen-da-giam",
+  "group": "bear",
+  "name": "Tushuvchi Kicker",
+  "en": "Bearish Kicker",
+  "tin": 3,
+  "identify": "Yashil sham, so‘ng yashil shamning minimumidan pastda bo‘shliq (gap) bilan ochilib, uni hech qachon yopmaydigan qizil sham.",
+  "meaning": "Kutilmagan yomon yangilikda bir zumdagi burilish — bozor orada hech kimga chiqib ketish imkonini bermadi.",
+  "caution": "Juda kuchli, lekin kech kirish juda oson. Narx gapni qaytarib yopsa, naqsh buziladi.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    70,
+    73,
+    42
+   ],
+   [
+    38,
+    12,
+    40,
+    9
+   ]
+  ]
+ },
+ {
+  "slug": "that-lung-giam",
+  "group": "bear",
+  "name": "Tushuvchi kamar",
+  "en": "Bearish Belt Hold",
+  "tin": 2,
+  "identify": "O‘zining maksimumida (yuqori soyasiz) ochilib, to‘g‘ri pastga tushadigan uzun qizil sham.",
+  "meaning": "Sotuvchilar sessiyani ochilishdan to yopilishgacha nazorat qildi.",
+  "caution": "Faqat uzoq o‘sishdan keyin yoki qarshilikda ahamiyatli.",
+  "neck": null,
+  "candles": [
+   [
+    78,
+    22,
+    78,
+    18
+   ]
+  ]
+ },
+ {
+  "slug": "em-be-bo-roi-giam",
+  "group": "bear",
+  "name": "Tushuvchi tashlab ketilgan chaqaloq",
+  "en": "Bearish Abandoned Baby",
+  "tin": 3,
+  "identify": "Kechki yulduzga o‘xshaydi, ammo o‘rtadagi sham ikkita gap bilan to‘liq ajralgan Doji.",
+  "meaning": "Eyforiya narxni yuqoriga sakratdi va u darhol qulab tushdi, narxlar umuman kesishmaydi.",
+  "caution": "Forexda kamdan-kam uchraydi; yangiliklar savdo vaqtidan tashqari chiqqanda aksiyalarda ko‘proq uchraydi.",
+  "neck": null,
+  "candles": [
+   [
+    22,
+    48,
+    51,
+    19
+   ],
+   [
+    62,
+    62,
+    65,
+    59
+   ],
+   [
+    48,
+    20,
+    51,
+    17
+   ]
+  ]
+ },
+ {
+  "slug": "khoi-tien-cong",
+  "group": "bear",
+  "name": "Ilgarilash bloki",
+  "en": "Advance Block",
+  "tin": 2,
+  "identify": "Ketma-ket uchta yashil sham, tanalari borgan sari qisqarib, yuqori soyalari uzayib boradi.",
+  "meaning": "Hali ham ko‘tarilmoqda, lekin har bir sessiya avvalgisidan ertaroq cheklanyapti — xarid kuchi tugamoqda.",
+  "caution": "Uch oq askar bilan osongina adashtiriladi. Farq: bu yerda tanalar QISQARADI, yuqori soyalar esa uzayadi.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    50,
+    53,
+    22
+   ],
+   [
+    48,
+    65,
+    72,
+    45
+   ],
+   [
+    63,
+    72,
+    85,
+    60
+   ]
+  ]
+ },
+ {
+  "slug": "doji-chan-dai",
+  "group": "neutral",
+  "name": "Uzun oyoqli Doji",
+  "en": "Long-legged Doji",
+  "tin": 1,
+  "identify": "O‘rtada deyarli bir xil ochilish va yopilish narxlari, ikki tomonda juda uzun soyalar.",
+  "meaning": "Ikki tomonga qattiq chayqalish tekis yakunlandi — bozorda umuman yo‘nalish yo‘q.",
+  "caution": "Ko‘pincha yirik yangiliklar atrofida paydo bo‘ladi. Harakat qilishdan oldin keyingi sham uning maksimumi yoki minimumini buzishini kuting.",
+  "neck": null,
+  "candles": [
+   [
+    50,
+    50,
+    88,
+    12
+   ]
+  ]
+ },
+ {
+  "slug": "nen-song-cao",
+  "group": "neutral",
+  "name": "Baland to‘lqin",
+  "en": "High Wave",
+  "tin": 1,
+  "identify": "Atrofdagi shamlarga nisbatan ikki tomonda g‘ayrioddiy uzun soyalari bo‘lgan kichik tana.",
+  "meaning": "Bozor ikki yo‘nalishda qattiq kurashmoqda, hech bir tomon g‘olib chiqmayapti.",
+  "caution": "Ketma-ket bir nechta Baland to‘lqin shami ko‘pincha eski trend tugayotganini bildiradi. Bu yerda hajmni kamaytiring.",
+  "neck": null,
+  "candles": [
+   [
+    46,
+    54,
+    90,
+    10
+   ]
+  ]
+ },
+ {
+  "slug": "khoang-trong-tang",
+  "group": "cont",
+  "name": "Ko‘tariluvchi bo‘shliq",
+  "en": "Rising Window",
+  "tin": 2,
+  "identify": "Birinchi maksimum va ikkinchi minimum orasida narx bo‘shlig‘i (gap) bo‘lgan ikkita yashil sham.",
+  "meaning": "Xarid shu qadar kuchli ediki, bu bo‘shliq ichida umuman savdo bo‘lmadi.",
+  "caution": "Bo‘shliq QO‘LLAB-QUVVATLASH zonasiga aylanadi. Narx davom etishdan oldin ko‘pincha uni sinash uchun qaytadi — shu qayta sinash yaxshiroq kirish nuqtasi.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    45,
+    48,
+    22
+   ],
+   [
+    55,
+    78,
+    81,
+    52
+   ]
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "khoang-trong-giam",
+  "group": "cont",
+  "name": "Tushuvchi bo‘shliq",
+  "en": "Falling Window",
+  "tin": 2,
+  "identify": "Birinchi minimum va ikkinchi maksimum orasida narx bo‘shlig‘i (gap) bo‘lgan ikkita qizil sham.",
+  "meaning": "Sotuv shu qadar kuchli ediki, narx savdo qilinmagan butun zonadan sakrab o‘tdi.",
+  "caution": "Bo‘shliq QARSHILIK zonasiga aylanadi. Narx uni to‘ldirib, yuqorida yopilsa, tushish trendi buziladi.",
+  "neck": null,
+  "candles": [
+   [
+    75,
+    55,
+    78,
+    52
+   ],
+   [
+    45,
+    22,
+    48,
+    19
+   ]
+  ],
+  "dir": "short"
+ },
+ {
+  "slug": "tasuki-tang",
+  "group": "cont",
+  "name": "Ko‘tariluvchi Tasuki Gap",
+  "en": "Upside Tasuki Gap",
+  "tin": 2,
+  "identify": "Yuqoriga gap bilan ikkita yashil sham, so‘ng orqaga qaytadigan, lekin gapni YOPMAYDIGAN qizil sham.",
+  "meaning": "Qisqa muddatli foyda olish, xaridorlar esa gapni saqlab turadi — o‘sish trendi hali joyida.",
+  "caution": "Qizil sham gapni to‘liq yopsa, naqsh haqiqiy emas va uning o‘rniga burilish haqida ogohlantirishga aylanadi.",
+  "neck": null,
+  "candles": [
+   [
+    22,
+    42,
+    45,
+    19
+   ],
+   [
+    52,
+    72,
+    75,
+    49
+   ],
+   [
+    66,
+    50,
+    69,
+    47
+   ]
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "mat-hold",
+  "group": "cont",
+  "name": "Mat Hold",
+  "en": "Mat Hold",
+  "tin": 3,
+  "identify": "Uzun yashil sham, kichik gap, birinchi tana o‘rtasidan yuqorida turadigan uchta orqaga qaytish shami, so‘ng maksimumni buzuvchi uzun yashil sham.",
+  "meaning": "O‘sish trendi ichidagi juda sayoz orqaga qaytish — xaridorlar narxning pastga qaytishiga ham yo‘l qo‘ymadi.",
+  "caution": "Ko‘tariluvchi uch usulga o‘xshaydi, lekin orqaga qaytish ancha SAYOZROQ, bu davom etish signalini kuchaytiradi.",
+  "neck": null,
+  "candles": [
+   [
+    20,
+    55,
+    58,
+    17
+   ],
+   [
+    62,
+    56,
+    65,
+    53
+   ],
+   [
+    56,
+    50,
+    58,
+    47
+   ],
+   [
+    51,
+    46,
+    53,
+    43
+   ],
+   [
+    48,
+    85,
+    88,
+    45
+   ]
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "hai-day",
+  "group": "price",
+  "name": "Ikki tub (W)",
+  "en": "Double Bottom",
+  "tin": 3,
+  "identify": "Narx o‘xshash darajada ikkita minimum hosil qiladi, ular orasida ko‘tarilish bor. Ko‘tarilish maksimumidan o‘tgan chiziq — bo‘yin chizig‘i.",
+  "meaning": "Minimumlar ikki marta rad etildi — sotuvchilar narxni endi pastroq tushira olmaydi.",
+  "caution": "Naqsh faqat narx bo‘yin chizig‘idan YUQORIDA YOPILGANDA yakunlanadi. Bundan oldin u hali uchinchi minimumga aylanishi mumkin.",
+  "neck": 60,
+  "path": [
+   85,
+   32,
+   60,
+   30,
+   88
+  ],
+  "lv": [
+   62,
+   23,
+   92
+  ],
+  "tl": [
+   [
+    1,
+    32,
+    3,
+    30,
+    "l"
+   ]
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "hai-dinh",
+  "group": "price",
+  "name": "Ikki cho‘qqi (M)",
+  "en": "Double Top",
+  "tin": 3,
+  "identify": "Narx o‘xshash darajada ikkita maksimum hosil qiladi, ular orasida orqaga qaytish bor. Shu orqaga qaytishning minimumi — bo‘yin chizig‘i.",
+  "meaning": "Xaridorlar maksimumni ikki marta buzishga urindi va ikkalasida ham muvaffaqiyatsiz bo‘ldi — xarid kuchi tugadi.",
+  "caution": "Narx bo‘yin chizig‘ini buzganda kiring. Ikkinchi maksimum birinchisidan aniq yuqori bo‘lsa, bu endi Ikki cho‘qqi emas.",
+  "neck": 40,
+  "path": [
+   15,
+   68,
+   40,
+   70,
+   12
+  ],
+  "lv": [
+   38,
+   77,
+   8
+  ],
+  "tl": [
+   [
+    1,
+    68,
+    3,
+    70,
+    "h"
+   ]
+  ],
+  "dir": "short"
+ },
+ {
+  "slug": "vai-dau-vai",
+  "group": "price",
+  "name": "Bosh va yelkalar",
+  "en": "Head and Shoulders",
+  "tin": 3,
+  "identify": "Uchta cho‘qqi: chap yelka, o‘rtada undan balandroq bosh, so‘ng chap yelka balandligidagi o‘ng yelka. Ikkala pastlikni tutashtiruvchi chiziq — bo‘yin chizig‘i.",
+  "meaning": "So‘nggi cho‘qqi o‘rtadagisiga yeta olmaydi — o‘sish trendi yuqoriroq maksimumlar tuzilmasini yo‘qotdi.",
+  "caution": "Narx maqsadi taxminan bosh bilan bo‘yin chizig‘i orasidagi masofani chiqish nuqtasidan o‘lchab qo‘yish bilan topiladi. Narx ko‘pincha bo‘yin chizig‘ini qayta sinash uchun qaytadi.",
+  "neck": 38,
+  "path": [
+   15,
+   55,
+   38,
+   78,
+   38,
+   56,
+   12
+  ],
+  "lv": [
+   36,
+   68,
+   8
+  ],
+  "dir": "short"
+ },
+ {
+  "slug": "vai-dau-vai-nguoc",
+  "group": "price",
+  "name": "Teskari bosh va yelkalar",
+  "en": "Inverse Head and Shoulders",
+  "tin": 3,
+  "identify": "Uchta pastlik: chap yelka, o‘rtada undan pastroq bosh, so‘ng chap yelka darajasidagi o‘ng yelka. Ikkala cho‘qqini tutashtiruvchi chiziq — bo‘yin chizig‘i.",
+  "meaning": "So‘nggi minimum o‘rtadagisiga yeta olmaydi — pasayish trendi pastroq minimumlar tuzilmasini yo‘qotdi.",
+  "caution": "Bo‘yin chizig‘ini buzishda hajmning oshishi yaxshi tasdiq. Hajmsiz soxta buzilishlar ko‘p uchraydi.",
+  "neck": 62,
+  "path": [
+   85,
+   45,
+   62,
+   22,
+   62,
+   44,
+   88
+  ],
+  "lv": [
+   64,
+   40,
+   92
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "co-tang",
+  "group": "price",
+  "name": "Ko‘tariluvchi bayroq",
+  "en": "Bull Flag",
+  "tin": 3,
+  "identify": "Keskin o‘sish (ustun), so‘ng narx tor kanal (bayroq) ichida yon tomonga yoki sal pastga siljiydi.",
+  "meaning": "Bozor kuchli ko‘tarilishdan keyin nafas rostlash uchun pauza qilmoqda, burilmayapti.",
+  "caution": "Bayroq juda chuqur qaytmasligi kerak — ustunning yarmidan ko‘prog‘iga qaytish naqshni jiddiy zaiflashtiradi.",
+  "neck": null,
+  "path": [
+   15,
+   72,
+   62,
+   68,
+   56,
+   62,
+   52,
+   92
+  ],
+  "xw": [
+   0.9,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   1
+  ],
+  "lv": [
+   64,
+   48,
+   96
+  ],
+  "tl": [
+   [
+    1,
+    72,
+    5,
+    62,
+    "h"
+   ],
+   [
+    2,
+    62,
+    6,
+    52,
+    "l"
+   ]
+  ],
+  "dir": "long",
+  "nature": "cont"
+ },
+ {
+  "slug": "co-giam",
+  "group": "price",
+  "name": "Tushuvchi bayroq",
+  "en": "Bear Flag",
+  "tin": 3,
+  "identify": "Keskin pasayish, so‘ng narx trendga qarshi qiyshaygan tor kanal ichida sal yuqoriga qaytadi.",
+  "meaning": "Sotuvchilarga pozitsiyalarini oshirish imkonini beradigan texnik qaytish — tushish trendi tugamagan.",
+  "caution": "Ko‘tariluvchi burilish bilan osongina adashtiriladi. Narx bayroq maksimumini buzmaguncha tushish trendi saqlanadi.",
+  "neck": null,
+  "path": [
+   85,
+   28,
+   38,
+   32,
+   44,
+   38,
+   48,
+   8
+  ],
+  "xw": [
+   0.9,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   1
+  ],
+  "lv": [
+   36,
+   52,
+   4
+  ],
+  "tl": [
+   [
+    1,
+    28,
+    5,
+    38,
+    "l"
+   ],
+   [
+    2,
+    38,
+    6,
+    48,
+    "h"
+   ]
+  ],
+  "dir": "short",
+  "nature": "cont"
+ },
+ {
+  "slug": "co-duoi-nheo",
+  "group": "price",
+  "name": "Vimpel",
+  "en": "Pennant",
+  "tin": 2,
+  "identify": "Kuchli o‘sishdan keyin oraliq kichik yaqinlashuvchi uchburchakka torayadi.",
+  "meaning": "Ikki tomon qisqa muddat muvozanatlashadi va oraliq dastlabki yo‘nalishda davom etishdan oldin siqiladi.",
+  "caution": "Ko‘tariluvchi bayroqdan farqli o‘laroq, oraliq parallel emas, YAQINLASHADI. Siqilish qancha uzoq bo‘lsa, chiqish shuncha keskin.",
+  "neck": null,
+  "path": [
+   15,
+   78,
+   52,
+   72,
+   58,
+   68,
+   62,
+   66,
+   95
+  ],
+  "xw": [
+   0.9,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   1
+  ],
+  "lv": [
+   68,
+   56,
+   98
+  ],
+  "tl": [
+   [
+    1,
+    78,
+    7,
+    66,
+    "h"
+   ],
+   [
+    2,
+    52,
+    6,
+    62,
+    "l"
+   ]
+  ],
+  "dir": "long",
+  "nature": "cont"
+ },
+ {
+  "slug": "tam-giac-tang",
+  "group": "price",
+  "name": "O‘suvchi uchburchak",
+  "en": "Ascending Triangle",
+  "tin": 3,
+  "identify": "Tekis yuqori chegara (mustahkam qarshilik) va minimumlari borgan sari yuqoriga ko‘tarilib, ko‘tariluvchi pastki chegarani hosil qiladi.",
+  "meaning": "Xaridorlar har bir tebranishda yuqoriroq narx to‘lashga tayyor, narxni qarshilikka siqib qo‘yadi.",
+  "caution": "Qarshilikka kamida ikki marta tegish va ikkita ko‘tarilgan minimum kerak. Tekis chegaradan YUQORIDA yopilganda kiring.",
+  "neck": 70,
+  "path": [
+   25,
+   70,
+   42,
+   70,
+   52,
+   70,
+   58,
+   92
+  ],
+  "xw": [
+   0.8,
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   1
+  ],
+  "lv": [
+   72,
+   55,
+   96
+  ],
+  "tl": [
+   [
+    1,
+    70,
+    5,
+    70,
+    "h"
+   ],
+   [
+    2,
+    42,
+    6,
+    58,
+    "l"
+   ]
+  ],
+  "dir": "long",
+  "nature": "cont"
+ },
+ {
+  "slug": "tam-giac-giam",
+  "group": "price",
+  "name": "Pasayuvchi uchburchak",
+  "en": "Descending Triangle",
+  "tin": 3,
+  "identify": "Tekis pastki chegara (mustahkam qo‘llab-quvvatlash) va maksimumlari borgan sari pastga tushib, pasayuvchi yuqori chegarani hosil qiladi.",
+  "meaning": "Sotuvchilar har bir tebranishda pastroq narxni qabul qiladi, narxni qo‘llab-quvvatlashga qarshi pastga siqadi.",
+  "caution": "Qo‘llab-quvvatlash qancha ko‘p sinalsa, u shuncha ko‘p buziladi — “kuchli qo‘llab-quvvatlash” tushunchasiga teskari.",
+  "neck": 30,
+  "path": [
+   75,
+   30,
+   58,
+   30,
+   48,
+   30,
+   42,
+   8
+  ],
+  "xw": [
+   0.8,
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   1
+  ],
+  "lv": [
+   28,
+   45,
+   4
+  ],
+  "tl": [
+   [
+    1,
+    30,
+    5,
+    30,
+    "l"
+   ],
+   [
+    2,
+    58,
+    6,
+    42,
+    "h"
+   ]
+  ],
+  "dir": "short",
+  "nature": "cont"
+ }
+]

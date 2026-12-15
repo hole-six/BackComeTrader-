@@ -1,11 +1,11 @@
-import { $, esc, L } from '../core.js';
+import { $, esc, L, LANG_OPTIONS, langName } from '../core.js';
 import { api } from '../api.js';
 import { badge, confirm, errorBox, openDialog, pageHeader, toast, toastErr } from '../ui.js';
 
 const endpoint = '/api/admin/partner-training';
 const brokers = { exness: 'Exness', xm: 'XM', vantage: 'Vantage' };
 const general = L('Hướng dẫn chung', 'General guides');
-const language = (key) => key === 'en' ? 'English' : 'Tiếng Việt';
+const language = (key) => langName(key);
 
 function editor(video, maxBytes) {
   const editing = Boolean(video);
@@ -17,7 +17,7 @@ function editor(video, maxBytes) {
     ${field(L('Tiêu đề', 'Title'), `<input class="ad-input" name="title" maxlength="160" required value="${esc(video?.title)}">`)}
     ${field(L('Mô tả', 'Description'), `<textarea class="ad-textarea" name="description" rows="3" maxlength="2500">${esc(video?.description)}</textarea>`)}
     ${field(L('Sàn hoặc chủ đề', 'Broker or topic'), select('broker', { '': general, ...brokers }))}
-    ${field(L('Ngôn ngữ video', 'Video language'), select('language', { vi: 'Tiếng Việt', en: 'English' }))}
+    ${field(L('Ngôn ngữ video', 'Video language'), select('language', Object.fromEntries(LANG_OPTIONS)))}
     ${field(L('Thứ tự hiển thị (số nhỏ đứng trước)', 'Display order (lowest first)'), `<input class="ad-input" type="number" min="0" max="9999" step="1" name="sort_order" required value="${video?.sort_order ?? 0}">`)}
     ${editing && !video.youtube_id ? '' : field(L('Link YouTube', 'YouTube link'), `<input class="ad-input" name="youtube" maxlength="200" placeholder="https://youtu.be/…" value="${video?.youtube_id ? 'https://youtu.be/' + esc(video.youtube_id) : ''}">`)}
     ${editing ? '' : field(L(`Hoặc tải video MP4 (tối đa ${mb} MB)`, `Or upload an MP4 (up to ${mb} MB)`), '<input class="ad-input" type="file" name="video" accept="video/mp4,.mp4">')}

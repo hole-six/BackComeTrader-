@@ -1,0 +1,3 @@
+:where(html[dir=rtl]) .ap-xguide ol{padding-left:0;padding-right:1.125rem}
+:where(html[dir=rtl]) .m-exitem__rate{text-align:left}
+@media (max-width: 639px){:where(html[dir=rtl]) .m-hero__rate{text-align:right}}

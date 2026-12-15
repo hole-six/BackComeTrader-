@@ -28,6 +28,7 @@ import { allowed, bulkMeta, prefsOf } from './prefs.mjs';
 import { COPY } from './templates.mjs';
 import { vnDay, vnHour, VN_OFFSET } from './pacing.mjs';
 import { effectiveNetworks } from '../lib/settings.mjs';
+import { tplLang, appBase } from '../lib/langs.mjs';
 
 const HOUR = 3_600_000;
 const DAY = 86_400_000;
@@ -123,7 +124,7 @@ export class Lifecycle {
   /** Template data overrides (owner text) for a user's locale. */
   textFor(key, locale) {
     const c = this.config(key).custom;
-    const L = locale === 'en' ? 'en' : 'vi';
+    const L = tplLang(locale);
     return { ...(c.subject[L] ? { subject: c.subject[L] } : {}), ...(c.intro[L] ? { intro: c.intro[L] } : {}) };
   }
 
@@ -329,7 +330,7 @@ export class Lifecycle {
     const origin = this.app.config.appOrigin;
     return this.db.prepare(`SELECT title, cta_url FROM announcements WHERE active = 1 AND starts_at <= ? AND ends_at > ? AND audience IN ('all','users')
       ORDER BY priority DESC, starts_at DESC LIMIT 3`).all(t, t)
-      .map((a) => ({ title: a.title, url: a.cta_url ? (a.cta_url.startsWith('/') ? origin + a.cta_url : a.cta_url) : `${origin}${locale === 'en' ? '/app' : '/vi/app'}/dashboard` }));
+      .map((a) => ({ title: a.title, url: a.cta_url ? (a.cta_url.startsWith('/') ? origin + a.cta_url : a.cta_url) : `${origin}${appBase(locale)}/dashboard` }));
   }
 
   // ------------------------------------------------------------------------------------------------ admin

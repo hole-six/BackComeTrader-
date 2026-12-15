@@ -72,7 +72,7 @@ export function venueOf(x) {
   const v = norm(x);
   if (!v) return null;
   if (ALIAS.has(v)) return ALIAS.get(v);
-  const site = v.match(/^(?:https?:\/\/(?:www\.)?(?:backcom\.io|backcomtrader\.vn))?\/(?:vi|en)\/(?:broker|exchange)\/([\w-]+)/);
+  const site = v.match(/^(?:https?:\/\/(?:www\.)?(?:backcom\.io|backcomtrader\.vn))?\/[a-z]{2}\/(?:broker|exchange)\/([\w-]+)/);
   if (site) return ALIAS.get(site[1]) || null;
   const go = v.match(/^(?:https?:)?\/\/go\.backcom\.io\/([^?#]+)/);
   if (go) return venueOfGo(go[1]);
@@ -107,13 +107,13 @@ export function isHiddenPath(path) {
   p = p.replace(/^https?:\/\/(?:www\.)?(?:backcomtrader\.vn|backcom\.io|trade\.wavestore\.id\.vn)/, '');
   if (!p.startsWith('/')) return false;
   p = p.split(/[?#]/)[0].replace(/\/index\.html$/, '').replace(/\.md$/, '').replace(/\/+$/, '');
-  let m = p.match(/^\/(?:vi|en)\/broker\/([\w-]+)$/);
+  let m = p.match(/^\/[a-z]{2}\/broker\/([\w-]+)$/);
   if (m) return !!venueOf(m[1]) ? !isSupported(m[1]) : false;
-  m = p.match(/^\/(?:vi|en)\/exchange(?:\/([\w-]+))?$/);
+  m = p.match(/^\/[a-z]{2}\/exchange(?:\/([\w-]+))?$/);
   if (m) return m[1] ? !isSupported(m[1]) : !kindSupported('crypto');
   m = p.match(/^\/en\/backcom-([\w-]+)$/); // 301 aliases of /en/exchange/<slug> on the source
   if (m && venueOf(m[1]) && VENUES[venueOf(m[1])].kind === 'crypto') return !isSupported(m[1]);
-  m = p.match(/^\/(?:vi|en)\/([\w-]+)$/);
+  m = p.match(/^\/[a-z]{2}\/([\w-]+)$/);
   if (m && VENUE_PAGES[m[1]]) return !isSupported(VENUE_PAGES[m[1]]);
   if (m && KIND_PAGES[m[1]]) return !kindSupported(KIND_PAGES[m[1]]);
   return false;

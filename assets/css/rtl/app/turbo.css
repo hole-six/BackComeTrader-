@@ -1,0 +1,4 @@
+:where(html[dir=rtl]) .m-trules li{padding-left:0;padding-right:.75rem}
+:where(html[dir=rtl]) .m-trules li > span{left:auto;right:0}
+:where(html[dir=rtl]) .m-thero__glow{right:auto;left:-4rem}
+:where(html[dir=rtl]) .m-tplink{text-align:right}

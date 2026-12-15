@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { tx } from './db.mjs';
 import { normalizeSubscription, sendPush } from './webpush.mjs';
 import { hubDataRoot } from '../integrations/hub-jobs.mjs';
+import { tplLang } from './langs.mjs';
 
 const MIN = 60_000, DAY = 1440 * MIN;
 export const SYMBOLS = { btc: 'BTC', eth: 'ETH', sol: 'SOL', gold: 'GOLD', silver: 'SILVER', wti: 'WTI', sp500: 'S&P 500', us100: 'Nasdaq 100', jp225: 'Nikkei 225', hype: 'HYPE', vn30f1m: 'VN30F1M' };
@@ -95,12 +96,12 @@ export class PwaPush {
       const same = old.length === 1 && old[0].endpoint === sub.endpoint && old[0].family === family && old[0].user_id === user.id && old[0].device === device;
       if (same) {
         this.db.prepare('UPDATE pwa_devices SET prefs=?, p256dh=?, auth=?, lang=?, updated_at=?, enabled_at=CASE WHEN invalid_at IS NULL THEN enabled_at ELSE ? END, invalid_at=NULL WHERE id=?')
-          .run(JSON.stringify(prefs), sub.keys.p256dh, sub.keys.auth, input.lang === 'en' ? 'en' : 'vi', now, now, old[0].id);
+          .run(JSON.stringify(prefs), sub.keys.p256dh, sub.keys.auth, tplLang(input.lang) === 'en' ? 'en' : 'vi', now, now, old[0].id);
       } else {
         const remove = this.db.prepare('DELETE FROM pwa_devices WHERE id=?');
         for (const row of old) remove.run(row.id);
         this.db.prepare('INSERT INTO pwa_devices (user_id, family, device, endpoint, p256dh, auth, lang, prefs, enabled_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?)')
-          .run(user.id, family, device, sub.endpoint, sub.keys.p256dh, sub.keys.auth, input.lang === 'en' ? 'en' : 'vi', JSON.stringify(prefs), now, now);
+          .run(user.id, family, device, sub.endpoint, sub.keys.p256dh, sub.keys.auth, tplLang(input.lang) === 'en' ? 'en' : 'vi', JSON.stringify(prefs), now, now);
         this.db.prepare('DELETE FROM pwa_devices WHERE user_id=? AND id NOT IN (SELECT id FROM pwa_devices WHERE user_id=? ORDER BY updated_at DESC,id DESC LIMIT 12)')
           .run(user.id, user.id);
       }

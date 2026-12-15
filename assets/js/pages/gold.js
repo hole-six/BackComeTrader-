@@ -14,7 +14,7 @@
   if (!C || !root || !cfgEl) return;
   var cfg;
   try { cfg = JSON.parse(cfgEl.textContent); } catch (e) { return; }
-  var lang = cfg.lang === 'en' ? 'en' : 'vi', M = cfg.m;
+  var lang = cfg.lang !== 'vi' ? 'en' : 'vi', M = cfg.m, X = cfg.x || null; // X: strings of a translated language (ui-tools.json js.gold.*)
   var num = function (v) { return typeof v === 'number' && isFinite(v); };
   var q = function (k, el) { return (el || root).querySelector('[data-gd="' + k + '"]'); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
@@ -70,7 +70,7 @@
       setText(q(k + '-sell'), C.fmtInt(o.sell, lang));
       chgHtml(q(k + '-chgBuy'), o.chgBuy);
       chgHtml(q(k + '-chgSell'), o.chgSell);
-      setText(q(k + '-src'), o.srcName ? M.srcBy + ': ' + o.srcName + (o.via ? (lang === 'en' ? ' via ' : ' theo ') + o.via : '') + (num(o.t) ? ' · ' + C.fmtTime(o.t, lang) : '') : (S.latest ? '' : M.updatingShort + '…'));
+      setText(q(k + '-src'), o.srcName ? M.srcBy + ': ' + o.srcName + (o.via ? (X && X.via ? ' ' + X.via + ' ' : lang !== 'vi' ? ' via ' : ' theo ') + o.via : '') + (num(o.t) ? ' · ' + C.fmtTime(o.t, lang) : '') : (S.latest ? '' : M.updatingShort + '…'));
       var card = root.querySelector('[data-gd-card="' + k + '"]');
       if (card) card.classList.toggle('is-empty', !num(o.buy) && !num(o.sell));
     });
@@ -116,7 +116,7 @@
     if (banner) banner.hidden = true;
     var up = num(L.updated) ? L.updated : Date.parse(L.generated) / 1000;
     var age = Date.now() / 1000 - up;
-    setText(t, M.updated + ' ' + C.fmtTime(up, lang) + ' · ' + C.ago(up, Date.now(), lang));
+    setText(t, M.updated + ' ' + C.fmtTime(up, lang) + ' · ' + C.ago(up, Date.now(), lang, X));
     if (st) st.setAttribute('data-state', age < 1800 ? 'ok' : 'stale');
   }
 
@@ -149,7 +149,7 @@
       codes.sort(function (a, b) { return (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99); });
       if (S.region && codes.indexOf(S.region) < 0) S.region = '';
       sel.innerHTML = '<option value="">' + esc(cfg.filters.allRegions) + '</option>' + codes.map(function (c) {
-        return '<option value="' + esc(c || '_') + '">' + esc(C.regionLabel(c, lang)) + '</option>';
+        return '<option value="' + esc(c || '_') + '">' + esc(C.regionLabel(c, lang, undefined, X)) + '</option>';
       }).join('');
       sel.value = S.region;
     }
@@ -201,14 +201,14 @@
       var meta = (num(b.t) ? '<time class="gd-brand__t num">' + esc(M.updated + ' ' + C.fmtTime(b.t, lang)) + '</time>' : '') +
         (b.stale || b.ok === false ? '<span class="gd-badge gd-badge--stale">' + esc(M.stale) + '</span>' : '') +
         // republished price (the dealer's own board is not reachable): name the newspaper whose public widget we read
-        (b.via ? (/^https:\/\//.test(b.viaUrl || '') ? '<a class="gd-brand__site gd-brand__via" href="' + esc(b.viaUrl) + '" target="_blank" rel="noopener nofollow">' : '<span class="gd-brand__site gd-brand__via">') + esc((lang === 'en' ? 'via ' : 'theo ') + b.via) + (/^https:\/\//.test(b.viaUrl || '') ? '</a>' : '</span>') : '') +
+        (b.via ? (/^https:\/\//.test(b.viaUrl || '') ? '<a class="gd-brand__site gd-brand__via" href="' + esc(b.viaUrl) + '" target="_blank" rel="noopener nofollow">' : '<span class="gd-brand__site gd-brand__via">') + esc((lang !== 'vi' ? 'via ' : 'theo ') + b.via) + (/^https:\/\//.test(b.viaUrl || '') ? '</a>' : '</span>') : '') +
         (/^https:\/\//.test(b.site || '') ? '<a class="gd-brand__site" href="' + esc(b.site) + '" target="_blank" rel="noopener nofollow" aria-label="' + esc(M.site + ' ' + (b.name || b.id)) + '">' + esc(String(b.site).replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')) + '</a>' : '');
       out += '<section class="gd-brand"><header class="gd-brand__h"><h3 class="gd-brand__n">' + esc(b.name || b.id) + '</h3><span class="gd-brand__u">' + esc(unitLbl) + '</span><span class="gd-brand__meta">' + meta + '</span></header>' +
         '<div class="gd-tbl-wrap"><table class="gd-tbl"><caption class="gd-sr">' + esc((b.name || b.id) + ' · ' + unitLbl) + '</caption>' + head() + '<tbody>' +
         items.map(function (it) {
           var buy = num(it.buy) ? C.fmtInt(it.buy / f, lang) : '—', sell = num(it.sell) ? C.fmtInt(it.sell / f, lang) : '—';
           return '<tr><th scope="row" class="gd-td gd-td--product" data-label="' + esc(cols.product) + '"><span class="gd-prod">' + esc(it.product) + '</span>' + (it.purity && String(it.product || '').indexOf(it.purity) < 0 ? '<span class="gd-purity">' + esc(it.purity) + '</span>' : '') + '</th>' +
-            '<td class="gd-td gd-td--region" data-label="' + esc(cols.region) + '">' + esc(C.regionLabel(it.region, lang, it.regionName)) + '</td>' +
+            '<td class="gd-td gd-td--region" data-label="' + esc(cols.region) + '">' + esc(C.regionLabel(it.region, lang, it.regionName, X)) + '</td>' +
             '<td class="gd-td gd-td--buy num" data-label="' + esc(cols.buy) + '">' + buy + '</td>' +
             '<td class="gd-td gd-td--sell num" data-label="' + esc(cols.sell) + '">' + sell + '</td>' +
             '<td class="gd-td gd-td--chg num" data-label="' + esc(cols.chg) + '">' + chgCell(it, f) + '</td></tr>';
@@ -356,7 +356,7 @@
         timeScale: { borderVisible: false, fixLeftEdge: true, fixRightEdge: true },
         crosshair: { mode: LW.CrosshairMode.Magnet },
         handleScroll: { vertTouchDrag: false },
-        localization: { locale: lang === 'en' ? 'en-US' : 'vi-VN', priceFormatter: function (v) { return CH.tab === 'world' ? C.fmtUsd(v, lang) : C.fmtCompactVnd(v, lang); } },
+        localization: { locale: lang !== 'vi' ? 'en-US' : 'vi-VN', priceFormatter: function (v) { return CH.tab === 'world' ? C.fmtUsd(v, lang) : C.fmtCompactVnd(v, lang); } },
       });
       CH.chart.subscribeCrosshairMove(legend);
       CH.ready = true;
@@ -377,7 +377,7 @@
     if (!order.length) return;
     sel.innerHTML = order.map(function (b) {
       return '<optgroup label="' + esc(b) + '">' + groups[b].map(function (s) {
-        return '<option value="' + esc(s.id) + '"' + (s.id === CH.id ? ' selected' : '') + '>' + esc(b + ' · ' + s.product + (s.region ? ' (' + C.regionLabel(s.region, lang) + ')' : '')) + '</option>';
+        return '<option value="' + esc(s.id) + '"' + (s.id === CH.id ? ' selected' : '') + '>' + esc(b + ' · ' + s.product + (s.region ? ' (' + C.regionLabel(s.region, lang, undefined, X) + ')' : '')) + '</option>';
       }).join('') + '</optgroup>';
     }).join('');
     if (sel.value !== CH.id) { CH.id = sel.value; drawChart(); }
@@ -471,7 +471,7 @@
       var now = Date.now();
       list.innerHTML = items.map(function (it) {
         return '<li class="gd-nw"><a href="' + esc(it.url) + '" target="_blank" rel="noopener nofollow"><span class="gd-nw__t">' + esc(it.title) + '</span><span class="gd-nw__m"><b>' + esc(it.source || '') + '</b>' +
-          (num(it.ts) ? '<time datetime="' + new Date(it.ts * 1000).toISOString() + '" title="' + esc(C.fmtTime(it.ts, lang)) + '">' + esc(C.ago(it.ts, now, lang)) + '</time>' : '') + '</span></a></li>';
+          (num(it.ts) ? '<time datetime="' + new Date(it.ts * 1000).toISOString() + '" title="' + esc(C.fmtTime(it.ts, lang)) + '">' + esc(C.ago(it.ts, now, lang, X)) + '</time>' : '') + '</span></a></li>';
       }).join('');
     }).catch(function () { list.innerHTML = '<li class="gd-empty">' + esc(M.newsErr) + '</li>'; });
   }

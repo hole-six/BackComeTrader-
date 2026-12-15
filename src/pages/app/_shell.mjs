@@ -31,6 +31,7 @@ import { fileURLToPath } from 'node:url';
 import { brandText, PARTNER_GO, PARTNER_CODES, BRAND } from '../../config/brand.mjs';
 import { kindSupported } from '../../config/brokers.mjs';
 import { assetHref } from '../../layout/layout.mjs';
+import { appLangCodes, adminLangCodes, readCatalog, LANGS as REGISTRY, LANG_CODES, isRtl } from '../../config/app-langs.mjs';
 
 const CRYPTO_ON = kindSupported('crypto');
 const CRYPTO_STR = /\bcrypto|\bokx\b|bybit|binance|bitget|bingx|mexc|kucoin|gate\.io|bitunix|blofin|lbank|exchange uids?\b|uid sàn|\bhfm\b|hotforex|ic markets|ec ?markets|vt ?markets|ultima|tickmill|tmgm/i;
@@ -48,9 +49,40 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const I18N_DIR = join(ROOT, 'docs', 'research', 'rea', 'app');
 
 export const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-export const LANGS = ['en', 'vi'];
-export const both = (fn) => LANGS.map((l) => fn(l));
-export const appUrl = (lang, path = '') => (lang === 'vi' ? '/vi/app' : '/app') + (path === '/' ? '' : path);
+// The hand-written dictionaries below (SRC / EXTRA) exist for vi and en only.
+const BASE_LANGS = ['en', 'vi'];
+/** Every language that has real app pages: en, vi and each new language with src/data/<code>/app-ui.json. */
+export const LANGS = appLangCodes();
+
+// Building a NEW language reuses every page module unchanged: both() runs the module's builder with lang 'en' (so its
+// own 'vi'/'en' tables and conditionals keep working, English being the fallback) while BUILD_LANG is set. T(), appUrl()
+// and the shell then resolve 'en' to the language being built. vi / en are built exactly as before.
+let BUILD_LANG = null;
+const eff = (lang) => (lang === 'en' && BUILD_LANG ? BUILD_LANG : lang);
+export const both = (fn) => LANGS.map((l) => {
+  if (BASE_LANGS.includes(l)) return fn(l);
+  BUILD_LANG = l;
+  try { return fn('en'); } finally { BUILD_LANG = null; }
+});
+/** Async loop over every app language (for modules that build pages with await or a plain loop); same semantics as both(). */
+export async function forLangs(fn) {
+  for (const l of LANGS) {
+    if (BASE_LANGS.includes(l)) { await fn(l); continue; }
+    BUILD_LANG = l;
+    try { await fn('en'); } finally { BUILD_LANG = null; }
+  }
+}
+/** App URL: EN /app, VI /vi/app, any other language /<code>/app. */
+const urlOf = (lang, path = '') => (lang === 'en' ? '/app' : `/${lang}/app`) + (path === '/' ? '' : path);
+export const appUrl = (lang, path = '') => urlOf(eff(lang), path);
+/** <html lang>-independent code of the language being rendered ('en' inside a new-language build is that language). */
+export const activeLang = eff;
+/** Catalogues of the new languages (flat "ns:key" -> text), read once per language. */
+const OVERLAY = new Map();
+const overlay = (lang) => {
+  if (!OVERLAY.has(lang)) OVERLAY.set(lang, BASE_LANGS.includes(lang) ? {} : readCatalog(lang, 'app-ui'));
+  return OVERLAY.get(lang);
+};
 export const VERSION = '3'; // '2' was served with a one-year immutable cache for ~2.5 h on 2026-12-03 (nginx ?v= rule, now ?h=): new URLs
 // Trading-account signup links and codes exposed to the app via #ap-boot (boot.partners).
 export const PARTNERS = Object.freeze({
@@ -63,7 +95,7 @@ export const PARTNERS = Object.freeze({
 // i18n: the captured next-i18next stores (28 namespaces) + BackComTrader overrides/additions.
 // ---------------------------------------------------------------------------------------------------------------------
 const SRC = {};
-for (const l of LANGS) {
+for (const l of BASE_LANGS) {
   try { SRC[l] = JSON.parse(readFileSync(join(I18N_DIR, `i18n-${l}.json`), 'utf8')); } catch { SRC[l] = {}; }
 }
 
@@ -371,7 +403,7 @@ const V2 = {
     'dashboard/tasks:v2.r_need_ex': 'Cần {{need}} sàn đã duyệt có khối lượng. Bạn đang có {{have}}.', 'dashboard/tasks:v2.vol_not_connected': 'Chưa có tài khoản được duyệt trên sàn này.',
   },
 };
-for (const l of LANGS) Object.assign(EXTRA[l], V2[l]);
+for (const l of BASE_LANGS) Object.assign(EXTRA[l], V2[l]);
 // Featured sidebar items (owner 2026-12-03): five gold entries right under Overview, then Blog and the library.
 const NAVX = {
   en: { 'app:nav_backcom': 'Backcom', 'app:nav_chart': 'Chart', 'app:nav_signal': 'Signal', 'app:nav_botea': 'Bot EA', 'app:nav_ind': 'Indicators',
@@ -381,7 +413,7 @@ const NAVX = {
     'app:nav_blog': 'Blog', 'app:nav_library': 'Tài liệu', 'app:nav_guides': 'Hướng dẫn', 'app:sec_featured': 'Nổi bật', 'app:nav_loading': 'Đang tải trang…',
     'app:grp_toggle': 'Mở hoặc thu gọn', 'app:nav_ind_mt4': 'Tải Metatrader 4', 'app:nav_ind_mt5': 'Tải Metatrader 5', 'app:nav_ea_free': 'Tặng EA', 'app:nav_vps': 'Thuê VPS', 'app:nav_fund': 'Trade quỹ', 'app:nav_partner_training': 'Đào tạo đối tác' },
 };
-for (const l of LANGS) Object.assign(EXTRA[l], NAVX[l]);
+for (const l of BASE_LANGS) Object.assign(EXTRA[l], NAVX[l]);
 // App audit 2026-12-03 (docs/research/rea/app/AUDIT-2026-12-03.md): check-in day boundary from the API, admin tasks list,
 // events page.
 const AUDIT = {
@@ -394,10 +426,26 @@ const AUDIT = {
     'app:events_failed': 'Không tải được sự kiện. Vui lòng thử lại.', 'app:events_view_all': 'Tất cả sự kiện', 'app:events_ongoing': 'Đang diễn ra', 'app:events_upcoming': 'Sắp diễn ra', 'app:events_ended': 'Đã kết thúc',
     'app:turbo_waiting': 'Tài khoản Exness của bạn đã được kết nối. BackComTrader đối soát Exness Turbo mỗi tháng từ báo cáo lệnh của Exness; lệnh và thưởng của kỳ này sẽ hiện ở đây sau khi đối soát, thưởng trả vào ví trước ngày {{day}} tháng sau.' },
 };
-for (const l of LANGS) Object.assign(EXTRA[l], AUDIT[l]);
+for (const l of BASE_LANGS) Object.assign(EXTRA[l], AUDIT[l]);
+// Language selector (Settings > Profile). The app language is the URL prefix; the choice is also saved on the account.
+const LANGSTR = {
+  en: {
+    'dashboard/settings:language.title': 'Language',
+    'dashboard/settings:language.description': 'Choose the language of the app. It is also used for your e-mails and notifications. Languages without a translated app yet open in English.',
+    'dashboard/settings:language.label': 'App language',
+    'dashboard/settings:language.fallback': 'English',
+  },
+  vi: {
+    'dashboard/settings:language.title': 'Ngôn ngữ',
+    'dashboard/settings:language.description': 'Chọn ngôn ngữ của ứng dụng. Ngôn ngữ này cũng được dùng cho email và thông báo của bạn. Ngôn ngữ chưa có bản dịch ứng dụng sẽ mở bằng tiếng Anh.',
+    'dashboard/settings:language.label': 'Ngôn ngữ ứng dụng',
+    'dashboard/settings:language.fallback': 'Tiếng Anh',
+  },
+};
+for (const l of BASE_LANGS) Object.assign(EXTRA[l], LANGSTR[l]);
 // Withdrawal-wallet strings the captured store lacks (the page showed raw keys): owner-neutral copy, USDT wallets only.
 const WL = {"en":{"title":"Withdrawal Wallets","description":"USDT wallets you own that withdrawals can be sent to.","addresses.title":"Your wallets","addresses.no_addresses":"No wallets yet. Add a USDT wallet below.","addresses.unknown":"Unknown network","addresses.unnamed_address":"Unnamed wallet","add_addresses.title":"Add a wallet","add_addresses.network":"Network","add_addresses.address":"Wallet address","add_addresses.address_placeholder":"Paste your USDT address","add_addresses.label":"Label","add_addresses.address_required":"Please enter a wallet address","add_addresses.label_max":"Label must be 100 characters or fewer","errors.delete_failed":"Could not remove the wallet. Please try again.","errors.email_not_verified":"Verify your email before adding a wallet.","errors.failed_to_send_otp":"Could not send the code. Please try again.","errors.otp_invalid":"Enter the 6-digit code from your email.","errors.verify_failed":"Verification failed. Please try again.","otp_sent":"We sent a 6-digit code to your email.","success":"Wallet added."},"vi":{"title":"Ví Rút Tiền","description":"Các ví USDT của chính bạn mà tiền rút có thể chuyển tới.","addresses.title":"Ví của bạn","addresses.no_addresses":"Chưa có ví nào. Thêm ví USDT ở bên dưới.","addresses.unknown":"Mạng không xác định","addresses.unnamed_address":"Ví chưa đặt tên","add_addresses.title":"Thêm ví","add_addresses.network":"Mạng","add_addresses.address":"Địa chỉ ví","add_addresses.address_placeholder":"Dán địa chỉ USDT của bạn","add_addresses.label":"Nhãn","add_addresses.address_required":"Vui lòng nhập địa chỉ ví","add_addresses.label_max":"Nhãn tối đa 100 ký tự","errors.delete_failed":"Không xoá được ví. Vui lòng thử lại.","errors.email_not_verified":"Hãy xác minh email trước khi thêm ví.","errors.failed_to_send_otp":"Không gửi được mã. Vui lòng thử lại.","errors.otp_invalid":"Nhập mã 6 số trong email của bạn.","errors.verify_failed":"Xác minh thất bại. Vui lòng thử lại.","otp_sent":"Chúng tôi đã gửi mã 6 số tới email của bạn.","success":"Đã thêm ví."}};
-for (const l of LANGS) for (const [k, v] of Object.entries(WL[l])) EXTRA[l]['dashboard/settings:whitelist.' + k] = v;
+for (const l of BASE_LANGS) for (const [k, v] of Object.entries(WL[l])) EXTRA[l]['dashboard/settings:whitelist.' + k] = v;
 // Settings > Security > Signed-in devices (GET/DELETE /api/auth/sessions, POST /api/auth/sessions/revoke-all).
 const SESS = {
   en: {
@@ -425,7 +473,7 @@ const SESS = {
     failed: 'Không đăng xuất được thiết bị. Vui lòng thử lại.', retry: 'Thử lại',
   },
 };
-for (const l of LANGS) for (const [k, v] of Object.entries(SESS[l])) EXTRA[l]['dashboard/settings:tabs.security.sessions.' + k] = v;
+for (const l of BASE_LANGS) for (const [k, v] of Object.entries(SESS[l])) EXTRA[l]['dashboard/settings:tabs.security.sessions.' + k] = v;
 
 // Telegram (our bot, server/lib/telegram-bot.mjs): link with t.me/<bot>?start=<token>, no Mini App and no Telegram login,
 // so the source's "Mini App" / "one-tap login" copy is replaced. docs/research/rea/telegram-bot/LEDGER.md (TG-3, TG-23).
@@ -476,7 +524,7 @@ const TG = {
     'app:ns_telegram_d': 'Nhận báo hoàn phí và rút tiền tức thì qua Telegram.',
   },
 };
-for (const l of LANGS) Object.assign(EXTRA[l], TG[l]);
+for (const l of BASE_LANGS) Object.assign(EXTRA[l], TG[l]);
 // E-mail topics (server/mail): the weekly report became a monthly one; activity reminders were widened.
 const EMAILCAT = {
   en: {
@@ -490,9 +538,10 @@ const EMAILCAT = {
     'dashboard/settings:emails.categories.activity.description': 'Hoàn phí đầu tiên, nhắc rút tiền, tài khoản đang chờ duyệt, mẹo khi chưa có hoàn phí, giới thiệu bạn bè.',
   },
 };
-for (const l of LANGS) Object.assign(EXTRA[l], EMAILCAT[l]);
+for (const l of BASE_LANGS) Object.assign(EXTRA[l], EMAILCAT[l]);
 
 function lookup(lang, key) {
+  if (!BASE_LANGS.includes(lang)) { const o = overlay(lang)[key]; return typeof o === 'string' && o ? o : undefined; } // new language: its catalogue only (T falls back to en)
   if (EXTRA[lang] && key in EXTRA[lang]) return EXTRA[lang][key];
   const i = key.indexOf(':');
   const ns = i < 0 ? 'common' : key.slice(0, i);
@@ -506,15 +555,36 @@ export const interp = (s, vars) => (vars ? String(s).replace(/\{\{\s*(\w+)\s*\}\
 /** T(lang)(key, vars) — falls back to EN, then to the key. Brand wording rule applied (Backcom.io -> BackComTrader). */
 export function T(lang) {
   return (key, vars) => {
-    let s = lookup(lang, key);
+    const L = eff(lang);
+    globalThis.__APP_I18N_USED?.add(key); // scripts/i18n-export-app.mjs: which strings a build really shows
+    let s = lookup(L, key);
     if (s === undefined) s = lookup('en', key);
     if (s === undefined) return key;
     return appBrand(interp(s, vars), key);
   };
 }
 
-/** Flat dictionary of whole namespaces (and EXTRA keys) for the client runtime. */
+/** Flat dictionary of whole namespaces (and EXTRA keys) for the client runtime. A new language = the English dictionary
+ *  with the keys its catalogue translates replaced (English is the fallback for every missing key). */
 export function dict(lang, namespaces = []) {
+  const L = eff(lang);
+  if (BASE_LANGS.includes(L)) { const d = dictBase(L, namespaces); if (globalThis.__APP_I18N_USED) for (const k of Object.keys(d)) globalThis.__APP_I18N_USED.add(k); return d; }
+  const out = dictBase('en', namespaces);
+  const o = overlay(L);
+  for (const k of Object.keys(out)) if (typeof o[k] === 'string' && o[k]) out[k] = appBrand(o[k], k);
+  return out;
+}
+/** Every string the app can show, as the flat catalogue translators work from (scripts/i18n-export-app.mjs ->
+ *  src/data/{en,vi}/app-ui.json). lang 'en' | 'vi'; vi falls back to the English text per key, exactly like T(). */
+export function exportCatalog(lang) {
+  const ns = new Set(Object.keys(SRC.en || {}));
+  for (const k of Object.keys(EXTRA.en)) ns.add(k.slice(0, k.indexOf(':')));
+  const en = dictBase('en', [...ns]);
+  if (lang === 'en') return en;
+  const t = T(lang);
+  return Object.fromEntries(Object.keys(en).map((k) => [k, t(k)]));
+}
+function dictBase(lang, namespaces = []) {
   const out = {};
   const flat = (prefix, o) => {
     for (const [k, v] of Object.entries(o || {})) {
@@ -643,8 +713,8 @@ export const NAV_GROUPS = [
       { key: 'ind-mt4', label: 'app:nav_ind_mt4', href: '/chi-bao/mt4', icon: 'chartLine' },
       { key: 'ind-mt5', label: 'app:nav_ind_mt5', href: '/chi-bao/mt5', icon: 'candles' },
     ] },
-    { key: 'blog', label: 'app:nav_blog', site: (lang) => `/${lang === 'vi' ? 'vi' : 'en'}/blog`, icon: 'blog' },
-    { key: 'library', label: 'app:nav_library', site: (lang) => `/${lang === 'vi' ? 'vi' : 'en'}/library`, icon: 'book' },
+    { key: 'blog', label: 'app:nav_blog', site: (lang) => `/${lang}/blog`, icon: 'blog' },
+    { key: 'library', label: 'app:nav_library', site: (lang) => `/${lang}/library`, icon: 'book' },
   ] },
   { key: 'rebates', label: 'app:sec_rebates', items: [
     { key: 'connect', label: 'app:nav_connect_broker', href: '/rebates/connect?type=forex', icon: 'plus' },
@@ -670,9 +740,9 @@ export const RESOURCES = [
   { key: 'install', label: 'dashboard/navigation:install.menu', href: '/install', icon: 'download' },
   // Cross-links out of the app (same tab): public site home and the admin panel (admin/staff/editor only;
   // rendered hidden with data-admin-link, shell.js reveals it after /me). The chart link is kept for the user menu only.
-  { key: 'home', label: 'app:menu_home', href: (lang) => (lang === 'vi' ? '/vi' : '/en'), icon: 'home', site: true },
+  { key: 'home', label: 'app:menu_home', href: (lang) => `/${lang}`, icon: 'home', site: true },
   { key: 'chart', label: 'app:menu_chart', href: chartHref('?tab=chart'), icon: 'candles', site: true, menuOnly: true },
-  { key: 'admin', label: 'app:menu_admin', href: (lang) => (lang === 'vi' ? '/admin' : '/en/admin'), icon: 'shield', site: true, adminOnly: true },
+  { key: 'admin', label: 'app:menu_admin', href: (lang) => (lang === 'vi' ? '/admin' : adminLangCodes().includes(lang) ? `/${lang}/admin` : '/en/admin'), icon: 'shield', site: true, adminOnly: true },
 ];
 const SITE_LINKS = Object.fromEntries(RESOURCES.filter((r) => r.site).map((r) => [r.key, r]));
 // The last item opens the existing full app menu, including account linking and settings.
@@ -695,8 +765,10 @@ export const isActive = (path, href, match) => {
 const LOGO_DARK = '/assets/img/brand/logo-horizontal-on-dark.svg';
 const LOGO_LIGHT = '/assets/img/brand/logo-horizontal-on-light.svg';
 const LOGO_MARK = '/assets/img/brand/logo-mark.svg';
-const FLAG = (code) => `/assets/img/brand/lang/${code === 'vi' ? 'vi' : 'en'}.svg`;
-const LANG_NAMES = { en: 'English', vi: 'Tiếng Việt' };
+const FLAG = (code) => REGISTRY[code]?.flag || '/assets/img/brand/lang/en.svg';
+const LANG_NAMES = Object.fromEntries(LANG_CODES.map((c) => [c, REGISTRY[c].name]));
+// the language menus list the whole registry: a language without app pages yet links to the redirect stub of the English app
+const MENU_LANGS = LANG_CODES;
 const BROKER_LOGOS = [['exness', 'Exness'], ['xm', 'XM'], ['vantage', 'Vantage']];
 
 const itemOn = (path, it) => !it.site && (isActive(path, it.href, it.match) || (it.prefix && path.startsWith(it.href + '/')));
@@ -760,7 +832,7 @@ ${sideCard(lang, t)}
 }
 
 function langMenu(lang, cls, t) {
-  const opts = LANGS.map((c) => `<button type="button" role="menuitemradio" aria-checked="${c === lang}" class="ap-menu-item${c === lang ? ' is-on' : ''}" data-lang="${c}"><img src="${FLAG(c)}" alt="" class="ap-flag" width="20" height="20"><span>${LANG_NAMES[c]}</span>${c === lang ? '<span class="ap-dot-on"></span>' : ''}</button>`).join('');
+  const opts = MENU_LANGS.map((c) => `<button type="button" role="menuitemradio" aria-checked="${c === lang}" class="ap-menu-item${c === lang ? ' is-on' : ''}" data-lang="${c}"><img src="${FLAG(c)}" alt="" class="ap-flag" width="20" height="20"><span>${LANG_NAMES[c]}</span>${c === lang ? '<span class="ap-dot-on"></span>' : ''}</button>`).join('');
   return `<div class="ap-dd ${cls}" data-dd><button type="button" class="lg-item ap-langbtn" aria-haspopup="menu" aria-expanded="false" data-dd-btn aria-label="${esc(t('app:language'))}"><img src="${FLAG(lang)}" alt="" class="ap-flag" width="20" height="20"><span>${lang.toUpperCase()}</span></button><div class="lg-glass-menu ap-menu ap-menu-lang" role="menu" hidden>${opts}</div></div>`;
 }
 
@@ -794,7 +866,7 @@ ${langMenu(lang, 'ap-dd-lang', t)}${themeBtn(t)}
 }
 
 function mobileTop(lang, t) {
-  const opts = LANGS.map((c) => `<button type="button" role="menuitemradio" aria-checked="${c === lang}" class="ap-menu-item is-sm${c === lang ? ' is-on' : ''}" data-lang="${c}"><img src="${FLAG(c)}" alt="" class="ap-flag is-16" width="16" height="16">${LANG_NAMES[c]}</button>`).join('');
+  const opts = MENU_LANGS.map((c) => `<button type="button" role="menuitemradio" aria-checked="${c === lang}" class="ap-menu-item is-sm${c === lang ? ' is-on' : ''}" data-lang="${c}"><img src="${FLAG(c)}" alt="" class="ap-flag is-16" width="16" height="16">${LANG_NAMES[c]}</button>`).join('');
   return `<div class="ap-mtop" data-mtop><div class="ap-mtop-in"><a href="${appUrl(lang, '/dashboard')}" class="ap-mtop-logo" aria-label="BackComTrader"><img class="ap-logo-d" src="${LOGO_DARK}" alt="BackComTrader" width="118" height="18"><img class="ap-logo-l" src="${LOGO_LIGHT}" alt="BackComTrader" width="118" height="18"></a>
 <div class="ap-mtop-r"><span class="ap-demo is-sm" data-demo-badge hidden title="${esc(t('app:demo_title'))}">Demo</span><div class="ap-dd" data-dd><button type="button" class="ap-mlang" aria-haspopup="menu" aria-expanded="false" data-dd-btn aria-label="${esc(t('app:language'))}"><img src="${FLAG(lang)}" alt="" class="ap-flag is-18" width="18" height="18"><span>${lang.toUpperCase()}</span></button><div class="lg-glass-menu ap-menu ap-menu-mlang" role="menu" hidden>${opts}</div></div>
 ${themeBtn(t)}<a href="${appUrl(lang, '/notifications')}" class="ap-msq" aria-label="${esc(t('dashboard/navigation:notifications.title'))}">${icon('bell')}<span class="ap-badge" data-bell-badge hidden></span></a>
@@ -823,7 +895,7 @@ function drawer(lang, path, t) {
 <a href="${appUrl(lang, '/settings')}" class="ap-dprof">${avatar('is-44')}<span class="ap-dprof-txt"><span class="ap-dprof-row"><span class="ap-dprof-name" data-u-name>&nbsp;</span><span class="ap-dprof-tier" data-u-tierchip hidden></span></span><span class="ap-dprof-mail" data-u-email>&nbsp;</span></span>${icon('chevronRight', 'ap-dprof-chev')}</a>
 <nav class="ap-dnav" aria-label="${esc(t('app:menu'))}">${groups}<p class="ap-dres">${esc(t('dashboard/navigation:menu.resources'))}</p><ul class="ap-dlist">${res}</ul></nav>
 <div class="ap-dver" title="${esc(t('app:version_title'))}">App V2</div>
-<div class="ap-dfoot"><div class="ap-dlang" role="group" aria-label="${esc(t('app:language'))}">${LANGS.map((c) => `<button type="button" data-lang="${c}" aria-pressed="${c === lang}" class="${c === lang ? 'is-on' : ''}"><img src="${FLAG(c)}" alt="" class="ap-flag is-16" width="16" height="16">${c.toUpperCase()}</button>`).join('')}</div>${themeBtn(t)}<a href="${appUrl(lang, '/logout')}" class="ap-dout" data-signout>${icon('logout')}${esc(t('dashboard/navigation:menu.sign_out'))}</a></div>
+<div class="ap-dfoot"><div class="ap-dlang" role="group" aria-label="${esc(t('app:language'))}">${MENU_LANGS.map((c) => `<button type="button" data-lang="${c}" aria-pressed="${c === lang}" class="${c === lang ? 'is-on' : ''}"><img src="${FLAG(c)}" alt="" class="ap-flag is-16" width="16" height="16">${c.toUpperCase()}</button>`).join('')}</div>${themeBtn(t)}<a href="${appUrl(lang, '/logout')}" class="ap-dout" data-signout>${icon('logout')}${esc(t('dashboard/navigation:menu.sign_out'))}</a></div>
 </div></div>`;
 }
 
@@ -855,10 +927,13 @@ function apiMeta() {
 
 /** Shared document builder used by appPage and authPage. */
 function doc(ctx, { lang, path, title, description = '', body, css = [], modules = [], i18n = [], bodyClass = '', head = '', manifest, publicPage = false }) {
+  lang = eff(lang);
   const url = appUrl(lang, path);
-  const alternates = { en: appUrl('en', path), vi: appUrl('vi', path) };
+  // every registry language: the real page, or the redirect stub of the English app (src/lib/lang-pages.mjs)
+  const alt = Object.fromEntries(LANG_CODES.map((c) => [c, urlOf(c, path)]));
+  const alternates = Object.fromEntries(LANGS.map((c) => [c, alt[c]])); // <link rel=alternate>: real pages only (never a stub)
   const namespaces = Array.from(new Set(['common', 'dashboard/navigation', ...i18n]));
-  const boot = { lang, path, prefix: appUrl(lang, ''), alt: alternates, public: !!publicPage, v: VERSION, partners: PARTNERS, support: { email: BRAND.email, telegram: BRAND.handles.telegramSupport } };
+  const boot = { lang, dir: isRtl(lang) ? 'rtl' : 'ltr', path, prefix: appUrl(lang, ''), alt, built: LANGS, adminLangs: adminLangCodes(), public: !!publicPage, v: VERSION, partners: PARTNERS, support: { email: BRAND.email, telegram: BRAND.handles.telegramSupport } };
   const mods = ['/assets/js/app/shell.js', ...modules].map((m) => `<script type="module" src="${assetHref(m)}"></script>`).join('\n');
   const html = ctx.renderPage({
     lang, url, title, description, chrome: 'none', alternates, manifest,
@@ -878,7 +953,8 @@ ${mods}`,
 }
 
 /** Signed-in app page with the full shell (sidebar, header + ticker, mobile top bar, bottom tab bar, drawer). */
-export function appPage(ctx, o) {
+export function appPage(ctx, o0) {
+  const o = { ...o0, lang: eff(o0.lang) };
   const { lang, path, body, wrap = true } = o;
   const t = T(lang);
   const inner = wrap ? `<div class="ap-page">${body}</div>` : body;
@@ -896,7 +972,7 @@ ${drawer(lang, path, t)}
 }
 
 /** Public page (auth screens): no app chrome, no auth guard. Body is the full page content. */
-export function authPage(ctx, o) {
+export function authPage(ctx, o) { // doc() resolves the language
   return doc(ctx, { ...o, publicPage: true, bodyClass: `ap-public ${o.bodyClass || ''}` });
 }
 

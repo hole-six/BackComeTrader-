@@ -6,6 +6,7 @@
 import { INDICATOR_SEEDS } from '../../../server/lib/indicator-seed.mjs';
 import { libraryHtml, detailHtml, describe } from '../../../assets/js/app/indicators-view.js';
 import { mergeLinks } from '../../../server/lib/indicator-links.mjs';
+import { tr as trLang } from '../../lib/i18n.mjs';
 
 const URLS = { vi: '/vi/chi-bao', en: '/en/indicators' };
 // MT4 / MT5 pages (owner 2026-12-05): the same library filtered by platform, with the MetaTrader download block and the
@@ -41,9 +42,9 @@ export default async function (ctx) {
   const items = seedItems();
   const links = mergeLinks(null);
   return PAGES.flatMap((pg) => ctx.langs.map((lang) => {
-    const url = URLS[lang] + pg.path;
-    const seo = pg.seo ? pg.seo[lang] : SEO[lang];
-    const vctx = { lang, mode: 'public', appBase: lang === 'vi' ? '/vi/app' : '/app', platform: pg.pf, links, hrefs: { all: URLS[lang], mt5: URLS[lang] + '/mt5', mt4: URLS[lang] + '/mt4' } };
+    const url = trLang(URLS, lang) + pg.path;
+    const seo = pg.seo ? pg.seo[lang] : trLang(SEO, lang);
+    const vctx = { lang, mode: 'public', appBase: lang === 'vi' ? '/vi/app' : '/app', platform: pg.pf, links, hrefs: { all: trLang(URLS, lang), mt5: trLang(URLS, lang) + '/mt5', mt4: trLang(URLS, lang) + '/mt4' } };
     const shown = pg.pf ? items.filter((it) => (it.platforms || [it.platform]).includes(pg.pf)) : items;
     const ld = {
       '@context': 'https://schema.org', '@type': 'ItemList', name: seo.title,
@@ -58,7 +59,7 @@ export default async function (ctx) {
     };
     const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'BackComTrader', item: `https://backcomtrader.vn/${lang}` },
-      { '@type': 'ListItem', position: 2, name: lang === 'vi' ? 'Chỉ báo' : 'Indicators', item: `https://backcomtrader.vn${URLS[lang]}` },
+      { '@type': 'ListItem', position: 2, name: lang === 'vi' ? 'Chỉ báo' : 'Indicators', item: `https://backcomtrader.vn${trLang(URLS, lang)}` },
       ...(pg.pf ? [{ '@type': 'ListItem', position: 3, name: lang === 'vi' ? `Tải Metatrader ${pg.pf.slice(2)}` : `Download MetaTrader ${pg.pf.slice(2)}`, item: `https://backcomtrader.vn${url}` }] : []),
     ] };
     const safe = (v) => JSON.stringify(v).replace(/</g, '\u003c');

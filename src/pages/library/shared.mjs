@@ -1,6 +1,8 @@
 // T7-reader-app shared helpers + i18n. build.mjs imports every .mjs under src/pages, so this module
 // also exports a no-op default (returns no pages).
 export default async function noPages() { return []; }
+import { uiTree, tpl, uiStr } from '../../lib/ui-tree.mjs';
+import { langView } from '../../lib/i18n.mjs';
 
 const svg = (d, extra = '') => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${extra}>${d}</svg>`;
 export const ICON = {
@@ -33,12 +35,14 @@ export const ICON = {
   logo: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M8 7h7M8 11h5"/><path d="m14 21 2-2 2 2"/></svg>',
 };
 
+// Number / date NUMBER formats are structure (vi-VN, dd.mm.yyyy for Vietnamese; every other language uses the English format).
+// The wording ("giờ" / "h", month names, date order) is in the dictionary: T[lang].fmt.*.
 export const fmtNum = (n, lang) => new Intl.NumberFormat(lang === 'vi' ? 'vi-VN' : 'en-US').format(n);
 export function fmtDuration(min, lang) {
   min = Math.max(1, Math.round(min));
   const h = Math.floor(min / 60), m = min % 60;
-  if (lang === 'vi') return h ? `${h} giờ${m ? ` ${m} phút` : ''}` : `${m} phút`;
-  return h ? `${h} h${m ? ` ${m} min` : ''}` : `${m} min`;
+  const f = T[lang].fmt;
+  return h ? (m ? tpl(f.hourMin, { h, m }) : tpl(f.hour, { h })) : tpl(f.min, { m });
 }
 export function fmtDate(iso, lang) {
   const d = new Date(String(iso).slice(0, 10) + 'T00:00:00Z');
@@ -58,14 +62,15 @@ export const stripHtml = (h) => String(h || '')
   .replace(/[ \t]+/g, ' ').replace(/\s*\n\s*/g, '\n').trim();
 
 // ---------- reading-hub helpers (behaviour of the reference hub, rebuilt) ----------
-const MON_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-/** Month label used in the archive tree: VI "Th11", EN "Nov". */
-export const monthLabel = (m, lang) => (lang === 'vi' ? `Th${+m}` : MON_EN[+m - 1]);
-/** Card date: VI "28 Th10 2026", EN "28 Oct 2026". */
+/** Month label used in the archive tree: VI "Th11", EN "Nov" (dictionary library.fmt.months.0-11). */
+export const monthLabel = (m, lang) => T[lang].fmt.months[+m - 1];
+/** Month + year ("Th11 2026" / "Nov 2026"), word order from library.fmt.monthYear. */
+export const monthYear = (m, y, lang) => tpl(T[lang].fmt.monthYear, { m: monthLabel(m, lang), y });
+/** Card date: VI "28 Th10 2026", EN "28 Oct 2026" (order from library.fmt.hubDate). */
 export function hubDate(iso, lang) {
   const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
   if (!m) return '';
-  return `${+m[3]} ${monthLabel(m[2], lang)} ${m[1]}`;
+  return tpl(T[lang].fmt.hubDate, { d: +m[3], m: monthLabel(m[2], lang), y: m[1] });
 }
 /** Card excerpt: plain text, first 180 characters, "…" when cut (reference rule). */
 export function excerpt(text, max = 180) {
@@ -88,133 +93,41 @@ export function pagerItems(page, total) {
   return out;
 }
 
+// ---------- UI text ----------
+// Every wording lives in src/data/<code>/ui-misc-library.json (prefix "library."): vi and en are complete, any other language code
+// overlays its own file and gets English for every key it lacks (uiTree) - an unknown code never throws.
+// Function-valued entries of the old tables are templates there ("Topic: {l}"), filled by the wrappers below.
+// Kept in code on purpose: the language-switch endonyms (EN / VI) and the labels of the Vietnamese editorial summary (VI_SUMMARY:
+// shown only on the Vietnamese pages, next to the Vietnamese texts they introduce).
 const GUT = (b) => `https://www.gutenberg.org/ebooks/${b.source.ebook}`;
-
-const vi = {
-  hub: {
-    name: 'Thư viện BackComTrader', h1: 'Thư viện Trading: sách kinh điển & bài viết', navLabel: 'Điều hướng thư viện',
-    nav: { home: 'Trang chủ', blog: 'Blog', books: 'Sách', contact: 'Liên hệ' }, langSw: 'EN', langTitle: 'English',
-    searchPh: 'Tìm bài viết…', searchBtn: 'Tìm kiếm', noHits: 'Không thấy bài nào.', foldNote: 'Kết quả khớp khi bỏ dấu:',
-    wFeatured: 'Bài nổi bật', wTopics: 'Chủ đề', wArchive: 'Lưu trữ', next: 'Sau ›', pagerLabel: 'Phân trang', pageWord: 'trang',
-    tagH: (l) => `Chủ đề: ${l}`, archH: (x) => `Lưu trữ: ${x}`, archTitle: (x) => `Lưu trữ ${x}`,
-    kindBook: 'Sách', allPosts: 'Tất cả bài viết', related: 'Bài liên quan', empty: 'Chưa có nội dung.',
-    disclaimer: 'Nội dung trong thư viện chỉ dùng để học tập và tham khảo, không phải khuyến nghị đầu tư. Giao dịch forex, crypto và chứng khoán có rủi ro mất vốn.',
-    booksH1: 'Thư viện sách trading', booksLead: 'Đọc sách trading kinh điển và tài liệu PDF về phân tích kỹ thuật, tâm lý giao dịch và kinh tế. Tìm theo tên sách hoặc tác giả.',
-    booksTitle: 'Thư viện sách trading và tài liệu PDF', contactH1: 'Liên hệ', contactTitle: 'Liên hệ thư viện',
-    contactLead: 'Mọi góp ý về thư viện, đề xuất sách hay báo lỗi văn bản, bạn có thể liên hệ trực tiếp với BackComTrader qua các kênh sau:',
-    contactNote: 'Thư viện không có biểu mẫu liên hệ và không thu thập thông tin của bạn. Tiến độ đọc, đánh dấu và ghi chú chỉ lưu trên trình duyệt của bạn.',
-    viBadge: 'Tóm tắt của BackComTrader', viIntroH: 'Giới thiệu của BackComTrader (tiếng Việt)', viChapterH: 'Chương này nói về',
-    viNote: 'Phần giới thiệu và tóm tắt tiếng Việt do BackComTrader biên soạn để hỗ trợ người đọc, không phải bản dịch của nguyên tác. Văn bản gốc tiếng Anh nằm ngay bên dưới.',
-  },
-  home: 'Trang chủ', library: 'Thư viện', hubTitle: 'Thư Viện Trading: Sách Kinh Điển & Bài Viết | BackComTrader',
-  hubDesc: 'Thư viện đọc miễn phí của BackComTrader: sách trading kinh điển thuộc phạm vi công cộng (Reminiscences of a Stock Operator…) và bài viết BackComTrader, với trình đọc có mục lục, đánh dấu, ghi chú và lưu tiến độ.',
-  heroTitle: 'Thư Viện <span class="lib-accent">Trading</span>',
-  heroLead: 'Sách kinh điển về đầu cơ và tâm lý thị trường (bản gốc tiếng Anh, phạm vi công cộng) cùng các bài viết của BackComTrader — đọc miễn phí với trình đọc tập trung: mục lục, đánh dấu, tô sáng, ghi chú và tự lưu vị trí đang đọc.',
-  booksWord: 'đầu sách', articlesWord: 'bài viết', chapters: 'chương', chaptersCap: 'Chương', wordsCap: 'Số từ', words: 'từ', readTime: 'Thời gian đọc', progress: 'Tiến độ',
-  searchLabel: 'Tìm trong thư viện', searchPh: 'Tìm sách, chương, bài viết…', search: 'Tìm kiếm', suggest: 'Gợi ý',
-  suggestions: ['Livermore', 'panic', 'tâm lý', 'bubble'],
-  filters: 'Bộ lọc', typeLabel: 'Loại', topicLabel: 'Chủ đề', all: 'Tất cả', books: 'Sách', articles: 'Bài viết', article: 'Bài viết',
-  continueReading: 'Đọc tiếp', clear: 'Xoá lịch sử', featuredBook: 'Sách nổi bật', startReading: 'Bắt đầu đọc', details: 'Chi tiết sách',
-  classics: 'Sách trading kinh điển', publicDomain: 'Phạm vi công cộng · Project Gutenberg', publicDomainShort: 'Phạm vi công cộng', englishOriginal: 'Nguyên tác tiếng Anh',
-  seeAll: 'Xem tất cả', results: 'Kết quả', resetFilters: 'Xoá bộ lọc', noResults: 'Không tìm thấy nội dung phù hợp. Thử từ khoá khác hoặc xoá bộ lọc.',
-  loadMore: 'Xem thêm', highlights: 'Nổi bật', topics: 'Chủ đề',
-  noArticlesTitle: 'Bài viết đang được cập nhật', noArticlesBody: 'Các bài viết của BackComTrader sẽ xuất hiện tại đây theo từng bộ sưu tập chủ đề.', openBlog: 'Mở Blog BackComTrader',
-  aboutTitle: 'Về thư viện',
-  aboutBody: 'Các sách đọc theo chương được lấy từ <a href="https://www.gutenberg.org/" rel="noopener" target="_blank">Project Gutenberg</a>. Khi dùng trình đọc BackComTrader, tiến độ, đánh dấu và ghi chú được lưu trên trình duyệt của bạn.',
-  keyChapter: 'Chương trước/sau', keyToc: 'Mục lục', keyFocus: 'Chế độ tập trung', keySearch: 'Tìm kiếm',
-  coverOf: (t) => `Bìa sách ${t}`, by: 'Tác giả', toc: 'Mục lục', resetProgress: 'Xoá tiến độ', yourNotes: 'Đánh dấu & ghi chú của bạn',
-  sourceLicense: 'Nguồn & giấy phép', fullLicense: 'Giấy phép Project Gutenberg (bản đầy đủ)', moreBooks: 'Sách khác',
-  gutenbergAttr: (b) => `Văn bản lấy từ <a href="${GUT(b)}" rel="noopener" target="_blank">Project Gutenberg eBook #${b.source.ebook}</a> — <em>${b.title}</em>, ${b.author} (${b.year}). Tác phẩm thuộc phạm vi công cộng tại Hoa Kỳ; nếu bạn ở ngoài Hoa Kỳ, hãy kiểm tra luật bản quyền nơi bạn sống. BackComTrader chỉ chia chương và trình bày lại, không chỉnh sửa nội dung.`,
-  bookTitle: (b) => `${b.title} — ${b.author} (${b.year}) | Đọc miễn phí | BackComTrader`,
-  readFree: 'Đọc miễn phí trên Thư viện BackComTrader.',
-  reader: {
-    back: 'Quay lại', toc: 'Mục lục', search: 'Tìm trong sách', bookmark: 'Đánh dấu trang', settings: 'Cài đặt hiển thị', focus: 'Chế độ tập trung',
-    exitFocus: 'Thoát tập trung', chapterNav: 'Điều hướng chương', prev: 'Trước', next: 'Tiếp', theEnd: 'Hết', theStart: 'Bắt đầu',
-    bookmarks: 'Đánh dấu', notes: 'Ghi chú', close: 'Đóng', noBookmarks: 'Chưa có đánh dấu. Nhấn biểu tượng dấu trang (B) để lưu vị trí.',
-    noNotes: 'Bôi đen một đoạn văn để tô sáng hoặc thêm ghi chú.', exportNotes: 'Sao chép tất cả',
-    theme: 'Giao diện', themes: { auto: 'Tự động', light: 'Sáng', sepia: 'Giấy', dark: 'Tối' }, font: 'Phông chữ',
-    fonts: { sans: 'Không chân', serif: 'Có chân', mono: 'Đơn cách' }, size: 'Cỡ chữ', lineHeight: 'Giãn dòng', width: 'Độ rộng',
-    align: 'Căn lề', alignLeft: 'Trái', alignJustify: 'Đều', focusDim: 'Làm mờ đoạn ngoài vùng đọc', reset: 'Mặc định',
-    keysHelp: 'Phím tắt: <kbd>←</kbd>/<kbd>→</kbd> chương, <kbd>T</kbd> mục lục, <kbd>/</kbd> tìm, <kbd>B</kbd> đánh dấu, <kbd>F</kbd> tập trung, <kbd>+</kbd>/<kbd>−</kbd> cỡ chữ, <kbd>Esc</kbd> đóng.',
-    searchBook: 'Tìm trong toàn bộ sách…', searchDoc: 'Tìm trong bài…', searchHint: 'Nhập ít nhất 2 ký tự.',
-    highlight: 'Tô sáng', colors: { yellow: 'vàng', green: 'xanh lá', blue: 'xanh dương', pink: 'hồng' }, addNote: 'Thêm ghi chú', note: 'Ghi chú',
-    zoom: 'Xem tranh cỡ lớn', copy: 'Sao chép', findInBook: 'Tìm trong sách', remove: 'Xoá', notePh: 'Viết suy nghĩ của bạn…', cancel: 'Huỷ', save: 'Lưu',
-    chapterOf: (n, total) => `Chương ${n}/${total}`,
-    attribBook: (b) => `Nguồn: <a href="${GUT(b)}" rel="noopener" target="_blank">Project Gutenberg eBook #${b.source.ebook}</a> · Phạm vi công cộng tại Hoa Kỳ · <a href="/vi/library/${b.slug}#lic-t">Giấy phép</a>`,
-    attribPost: (p) => `Bài viết gốc trên BackComTrader: <a href="${p.url}">${p.title}</a>`,
-    js: {
-      pct: '{p}% chương', leftCh: 'còn {t}', leftBook: '{t} cả sách', done: 'Đã đọc xong', resumed: 'Tiếp tục từ vị trí bạn đọc dở',
-      toTop: 'Về đầu', bmAdded: 'Đã đánh dấu trang', bmRemoved: 'Đã bỏ đánh dấu', copied: 'Đã sao chép', hlSaved: 'Đã tô sáng',
-      noteSaved: 'Đã lưu ghi chú', removed: 'Đã xoá', results: '{n} kết quả cho “{q}”', results0: 'Không có kết quả cho “{q}”', loading: 'Đang tải…',
-      searchHint: 'Nhập ít nhất 2 ký tự.', chapter: 'Chương', thisChapter: 'Chương này', min: 'phút', h: 'giờ', exported: 'Đã sao chép ghi chú',
-      swipePrev: 'Chương trước', swipeNext: 'Chương tiếp', focusOn: 'Chế độ tập trung — nhấn F hoặc Esc để thoát', nowAt: 'Vị trí',
-      confirmReset: 'Xoá toàn bộ tiến độ, đánh dấu và ghi chú của cuốn này?', resetDone: 'Đã xoá tiến độ',
-      continueCh: 'Đọc tiếp · {c}', readAgain: 'Đọc lại từ đầu', start: 'Bắt đầu đọc', ago: 'trước',
-    },
-  },
+export const LIB_DICT = 'ui-misc-library.json';
+/** one string of the library dictionary ('' when unknown): libStr(lang, 'other'), libStr(lang, 'cat.memoir'). */
+export const libStr = (lang, key, vars) => uiStr(lang, 'library.' + key, vars, LIB_DICT);
+const SWITCH = { vi: { langSw: 'EN', langTitle: 'English' }, other: { langSw: 'VI', langTitle: 'Tiếng Việt' } };
+const VI_SUMMARY = {
+  viBadge: 'Tóm tắt của BackComTrader', viIntroH: 'Giới thiệu của BackComTrader (tiếng Việt)', viChapterH: 'Chương này nói về',
+  viNote: 'Phần giới thiệu và tóm tắt tiếng Việt do BackComTrader biên soạn để hỗ trợ người đọc, không phải bản dịch của nguyên tác. Văn bản gốc tiếng Anh nằm ngay bên dưới.',
 };
-
-const en = {
-  hub: {
-    name: 'BackComTrader Library', h1: 'Trading library: classic books & articles', navLabel: 'Library navigation',
-    nav: { home: 'Home', blog: 'Blog', books: 'Books', contact: 'Contact' }, langSw: 'VI', langTitle: 'Tiếng Việt',
-    searchPh: 'Search posts…', searchBtn: 'Search', noHits: 'No posts found.', foldNote: 'Matches ignoring accents:',
-    wFeatured: 'Featured', wTopics: 'Topics', wArchive: 'Archive', next: 'Next ›', pagerLabel: 'Pagination', pageWord: 'page',
-    tagH: (l) => `Topic: ${l}`, archH: (x) => `Archive: ${x}`, archTitle: (x) => `Archive ${x}`,
-    kindBook: 'Book', allPosts: 'All posts', related: 'Related', empty: 'Nothing here yet.',
-    disclaimer: 'Library content is for learning and reference only and is not investment advice. Trading forex, crypto and stocks carries a risk of losing capital.',
-    booksH1: 'Trading book library', booksLead: 'Browse trading classics and PDF guides on technical analysis, trading psychology and economics. Find books by title or author.',
-    booksTitle: 'Trading books and PDF guides', contactH1: 'Contact', contactTitle: 'Contact the library',
-    contactLead: 'For feedback about the library, book suggestions or a typo in a text, contact BackComTrader directly:',
-    contactNote: 'The library has no contact form and collects nothing about you. Reading progress, bookmarks and notes stay in your own browser.',
-    viBadge: 'BackComTrader summary', viIntroH: 'BackComTrader introduction', viChapterH: 'This chapter', viNote: '',
-  },
-  home: 'Home', library: 'Library', hubTitle: 'Trading Library: Classic Books & Articles | BackComTrader',
-  hubDesc: 'BackComTrader free reading hub: public-domain trading classics (Reminiscences of a Stock Operator…) and BackComTrader articles, with a reader that has a table of contents, bookmarks, highlights, notes and saved progress.',
-  heroTitle: 'Trading <span class="lib-accent">Library</span>',
-  heroLead: 'Classic books on speculation and market psychology (public domain) plus BackComTrader articles — free to read in a distraction-free reader with contents, bookmarks, highlights, notes and automatic resume.',
-  booksWord: 'books', articlesWord: 'articles', chapters: 'chapters', chaptersCap: 'Chapters', wordsCap: 'Words', words: 'words', readTime: 'Reading time', progress: 'Progress',
-  searchLabel: 'Search the library', searchPh: 'Search books, chapters, articles…', search: 'Search', suggest: 'Try',
-  suggestions: ['Livermore', 'panic', 'psychology', 'bubble'],
-  filters: 'Filters', typeLabel: 'Type', topicLabel: 'Topic', all: 'All', books: 'Books', articles: 'Articles', article: 'Article',
-  continueReading: 'Continue reading', clear: 'Clear history', featuredBook: 'Featured book', startReading: 'Start reading', details: 'Book details',
-  classics: 'Trading classics', publicDomain: 'Public domain · Project Gutenberg', publicDomainShort: 'Public domain', englishOriginal: 'English original',
-  seeAll: 'See all', results: 'Results', resetFilters: 'Clear filters', noResults: 'Nothing matches. Try another keyword or clear the filters.',
-  loadMore: 'Load more', highlights: 'Highlights', topics: 'Topics',
-  noArticlesTitle: 'Articles are on their way', noArticlesBody: 'BackComTrader articles will appear here, grouped into topic collections.', openBlog: 'Open BackComTrader Blog',
-  aboutTitle: 'About the library',
-  aboutBody: 'The chapter-by-chapter books come from <a href="https://www.gutenberg.org/" rel="noopener" target="_blank">Project Gutenberg</a>. The BackComTrader reader stores your progress, bookmarks and notes in your own browser.',
-  keyChapter: 'Previous/next chapter', keyToc: 'Contents', keyFocus: 'Focus mode', keySearch: 'Search',
-  coverOf: (t) => `Cover of ${t}`, by: 'By', toc: 'Contents', resetProgress: 'Reset progress', yourNotes: 'Your bookmarks & notes',
-  sourceLicense: 'Source & license', fullLicense: 'Project Gutenberg License (full text)', moreBooks: 'More books',
-  gutenbergAttr: (b) => `Text from <a href="${GUT(b)}" rel="noopener" target="_blank">Project Gutenberg eBook #${b.source.ebook}</a> — <em>${b.title}</em>, ${b.author} (${b.year}). This work is in the public domain in the USA; if you are outside the USA, check the laws of your country. BackComTrader only splits it into chapters and re-typesets it; the text is unchanged.`,
-  bookTitle: (b) => `${b.title} by ${b.author} (${b.year}) | Read free | BackComTrader`,
-  readFree: 'Read free in the BackComTrader Library.',
-  reader: {
-    back: 'Back', toc: 'Contents', search: 'Search in book', bookmark: 'Bookmark', settings: 'Display settings', focus: 'Focus mode',
-    exitFocus: 'Exit focus', chapterNav: 'Chapter navigation', prev: 'Previous', next: 'Next', theEnd: 'The end', theStart: 'Beginning',
-    bookmarks: 'Bookmarks', notes: 'Notes', close: 'Close', noBookmarks: 'No bookmarks yet. Tap the bookmark icon (B) to save your place.',
-    noNotes: 'Select text to highlight it or add a note.', exportNotes: 'Copy all',
-    theme: 'Theme', themes: { auto: 'Auto', light: 'Light', sepia: 'Paper', dark: 'Dark' }, font: 'Font',
-    fonts: { sans: 'Sans', serif: 'Serif', mono: 'Mono' }, size: 'Text size', lineHeight: 'Line height', width: 'Column width',
-    align: 'Alignment', alignLeft: 'Left', alignJustify: 'Justify', focusDim: 'Dim paragraphs outside reading zone', reset: 'Defaults',
-    keysHelp: 'Shortcuts: <kbd>←</kbd>/<kbd>→</kbd> chapter, <kbd>T</kbd> contents, <kbd>/</kbd> search, <kbd>B</kbd> bookmark, <kbd>F</kbd> focus, <kbd>+</kbd>/<kbd>−</kbd> text size, <kbd>Esc</kbd> close.',
-    searchBook: 'Search the whole book…', searchDoc: 'Search this article…', searchHint: 'Type at least 2 characters.',
-    highlight: 'Highlight', colors: { yellow: 'yellow', green: 'green', blue: 'blue', pink: 'pink' }, addNote: 'Add note', note: 'Note',
-    zoom: 'Full-size illustration', copy: 'Copy', findInBook: 'Find in book', remove: 'Remove', notePh: 'Write your thoughts…', cancel: 'Cancel', save: 'Save',
-    chapterOf: (n, total) => `Chapter ${n} of ${total}`,
-    attribBook: (b) => `Source: <a href="${GUT(b)}" rel="noopener" target="_blank">Project Gutenberg eBook #${b.source.ebook}</a> · Public domain in the USA · <a href="/en/library/${b.slug}#lic-t">License</a>`,
-    attribPost: (p) => `Original article on BackComTrader: <a href="${p.url}">${p.title}</a>`,
-    js: {
-      pct: '{p}% of chapter', leftCh: '{t} left', leftBook: '{t} in book', done: 'Finished', resumed: 'Resumed where you left off',
-      toTop: 'Back to start', bmAdded: 'Bookmark added', bmRemoved: 'Bookmark removed', copied: 'Copied', hlSaved: 'Highlighted',
-      noteSaved: 'Note saved', removed: 'Removed', results: '{n} results for “{q}”', results0: 'No results for “{q}”', loading: 'Loading…',
-      searchHint: 'Type at least 2 characters.', chapter: 'Chapter', thisChapter: 'This chapter', min: 'min', h: 'h', exported: 'Notes copied',
-      swipePrev: 'Previous chapter', swipeNext: 'Next chapter', focusOn: 'Focus mode — press F or Esc to exit', nowAt: 'Position',
-      confirmReset: 'Delete all progress, bookmarks and notes for this book?', resetDone: 'Progress cleared',
-      continueCh: 'Continue · {c}', readAgain: 'Read again', start: 'Start reading', ago: 'ago',
+function buildT(lang) {
+  const d = uiTree(lang, 'library', LIB_DICT); const h = d.hub; const r = d.reader;
+  return {
+    ...d,
+    hub: {
+      ...h, ...VI_SUMMARY, ...(lang === 'vi' ? SWITCH.vi : SWITCH.other),
+      pageN: (n) => tpl(h.pageN, { n }), tagH: (l) => tpl(h.tagH, { l }), archH: (x) => tpl(h.archH, { x }), archTitle: (x) => tpl(h.archTitle, { x }),
+      listDesc: (h1, n) => tpl(h.listDesc, { h1, n, name: h.name }),
     },
-  },
-};
-
-export const T = { vi, en };
+    chaptersN: (n) => tpl(d.chaptersN, { n }), wordsN: (n) => tpl(d.wordsN, { n }),
+    coverOf: (t) => tpl(d.coverOf, { t }),
+    gutenbergAttr: (b) => tpl(d.gutenbergAttr, { url: GUT(b), ebook: b.source.ebook, title: b.title, author: b.author, year: b.year }),
+    bookTitle: (b) => tpl(d.bookTitle, { title: b.title, author: b.author, year: b.year }),
+    reader: {
+      ...r,
+      chapterOf: (n, total) => tpl(r.chapterOf, { n, total }),
+      attribBook: (b) => tpl(r.attribBook, { url: GUT(b), ebook: b.source.ebook, licHref: `/${lang}/library/${b.slug}#lic-t` }),
+      attribPost: (p) => tpl(r.attribPost, { url: p.url, title: p.title }),
+    },
+  };
+}
+/** T[lang] for any language code (memoised); read it with tr(T, lang) or T[lang]. */
+export const T = langView(buildT, 'library');

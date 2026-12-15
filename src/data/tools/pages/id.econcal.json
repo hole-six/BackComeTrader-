@@ -1,0 +1,211 @@
+{
+ "title": "Kalender Ekonomi Hari Ini di Zona Waktu Anda | BackComTrader",
+ "description": "Kalender ekonomi langsung dalam waktu Vietnam atau zona waktu Anda sendiri: rilis NFP, CPI, FOMC, dan PDB dari 9 mata uang, hitung mundur ke rilis berikutnya, dan angka aktual yang diperbarui otomatis.",
+ "crumbs": [
+  {
+   "label": "Beranda",
+   "href": "/id"
+  },
+  {
+   "label": "Alat",
+   "href": "/id/tools"
+  },
+  {
+   "label": "Kalender Ekonomi Hari Ini — dalam Waktu Lokal Anda",
+   "href": null
+  }
+ ],
+ "crumbAria": "Alat",
+ "h1": "Kalender Ekonomi Hari Ini — dalam Waktu Lokal Anda",
+ "badge": "",
+ "lead": "Kalender ekonomi langsung dengan angka aktual yang diperbarui otomatis: NFP, CPI, FOMC, PDB.",
+ "howto": {
+  "label": "Cara Menggunakan",
+  "href": "#how-to-use"
+ },
+ "toolAttr": "economic-calendar",
+ "guide": {
+  "id": "how-to-use",
+  "h2": "Cara Menggunakan Kalender Ekonomi",
+  "intro": [
+   "<p>Kalender ekonomi BackComTrader mencantumkan rilis makro untuk sembilan mata uang utama, dari pekan lalu hingga pekan depan, dan menyimpan pekan-pekan sebelumnya untuk ditinjau. Waktu secara default memakai waktu Vietnam (GMT+7) dan dapat diganti ke zona waktu mana pun yang Anda pilih. Halaman dimuat ulang setiap 60 detik, jadi pengecekan satu menit sebelum Anda trading akan menunjukkan rilis apa yang dijadwalkan hari ini, tepatnya kapan, dan berapa lama lagi rilis berikutnya.</p>"
+  ],
+  "steps": [
+   {
+    "num": "01",
+    "h3": "Pilih Hari yang Ingin Anda Lihat",
+    "html": "<p>Kalender terbuka pada <strong>Hari ini</strong>. Tekan <strong>Kemarin</strong>, <strong>Besok</strong>, <strong>Pekan ini</strong>, atau <strong>Pekan depan</strong> untuk mengubah tampilan. Setiap hari adalah blok tersendiri dengan header tanggal yang tetap menempel saat Anda menggulir, dan hari ini diberi garis tepi emas. Strip emas di bagian atas adalah rilis berdampak tinggi berikutnya dengan hitung mundur langsung; ketuk untuk melompat ke barisnya.</p>",
+    "img": "/anh/cong-cu/economic-calendar-pick-days-and-weeks-v2-1280.webp",
+    "alt": "Kalender ekonomi pada Hari ini: strip rilis berdampak tinggi berikutnya dengan hitung mundurnya dan tombol Kemarin, Hari ini, Besok, Pekan ini, Pekan depan, Kustom",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "02",
+    "h3": "Filter Menurut Tingkat Dampak",
+    "html": "<p>Tiga batang tepat sebelum nama setiap peristiwa menunjukkan perkiraan dampaknya: satu batang abu-abu berarti rendah, dua batang kuning ambar berarti sedang, tiga batang merah berarti tinggi. Gunakan tombol <strong>Tinggi</strong>, <strong>Sedang</strong>, dan <strong>Rendah</strong> untuk menyalakan atau mematikan setiap tingkat, atau centang <strong>Hanya dampak tinggi</strong> untuk menyisakan penggerak pasar saja seperti NFP, CPI, dan keputusan suku bunga.</p>",
+    "img": "/anh/cong-cu/economic-calendar-high-impact-only-filter-v2-1280.webp",
+    "alt": "Hanya dampak tinggi dicentang: daftar pekan ini hanya menyisakan rilis dengan tiga batang merah",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "03",
+    "h3": "Pilih Mata Uang dan Cari",
+    "html": "<p>Secara default kesembilan mata uang ditampilkan: USD, EUR, GBP, JPY, AUD, NZD, CAD, CHF, dan CNY. Ketuk sebuah kode untuk menyembunyikan atau menampilkannya, atau <strong>Semua</strong> untuk memilih atau menghapus semuanya; untuk EURUSD cukup sisakan USD dan EUR. Kotak pencarian menyaring menurut nama peristiwa, misalnya CPI atau suku bunga. Pilihan Anda diingat untuk kunjungan berikutnya.</p>",
+    "img": "/anh/cong-cu/economic-calendar-switch-currency-to-eur-v2-1280.webp",
+    "alt": "Tombol mata uang dengan hanya USD dan EUR yang dipilih dan CPI diketik di kotak pencarian",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "04",
+    "h3": "Baca Angka Aktual terhadap Perkiraan",
+    "html": "<p><strong>Sebelumnya</strong> adalah angka terakhir (bila direvisi, angka barunya muncul tepat di bawahnya), <strong>Perkiraan</strong> adalah yang diharapkan pasar, dan <strong>Aktual</strong> muncul setelah angkanya keluar. Angka aktual berubah hijau bila lebih baik daripada perkiraan bagi mata uang tersebut dan merah bila lebih buruk; untuk pengangguran dan klaim pengangguran, angka yang lebih rendah adalah yang lebih baik. Bila tidak ada perkiraan, kalender membandingkannya dengan angka sebelumnya. Baris yang baru saja menerima angkanya diberi tanda <strong>Baru dirilis</strong>; panduan kami tentang <a href=\"/id/what-is-nonfarm-payrolls-how-to-read-nfp\">cara membaca laporan NFP</a> membahas satu rilis nyata.</p>",
+    "img": "/anh/cong-cu/economic-calendar-actual-forecast-previous-columns-v2-1280.webp",
+    "alt": "Kolom Aktual, Perkiraan, dan Sebelumnya: angka aktual berwarna hijau bila lebih baik daripada perkiraan, merah bila lebih buruk",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "05",
+    "h3": "Tinjau Rentang Kustom",
+    "html": "<p>Tekan <strong>Kustom</strong>, pilih tanggal mulai dan tanggal akhir, lalu tekan <strong>Tampilkan</strong>. Rentang hingga 62 hari dapat dipakai, cukup untuk meninjau angka NFP dan CPI bulan lalu, karena setiap pekan disimpan lengkap dengan angka aktualnya.</p>",
+    "img": "/anh/cong-cu/economic-calendar-custom-date-range-v2-1280.webp",
+    "alt": "Mode Kustom dengan dua kolom tanggal, tombol Tampilkan, dan pemilih zona waktu",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "06",
+    "h3": "Pilih Zona Waktu Anda",
+    "html": "<p>Waktu secara default memakai waktu Vietnam (GMT+7). Pilih London, New York, Tokyo, zona perangkat Anda, atau kota lain di kotak <strong>Zona waktu</strong>; hari akan dikelompokkan ulang menurut tanggal di zona tersebut dan pilihan Anda diingat.</p>",
+    "img": "/anh/cong-cu/economic-calendar-time-zone-line-local-date-v2-1280.webp",
+    "alt": "Kotak zona waktu diatur ke New York, dengan blok hari dikelompokkan ulang menurut tanggal New York",
+    "w": "1280",
+    "h": "800"
+   }
+  ],
+  "tipsLabel": "Tips",
+  "tips": "<li>Data AS yang dijadwalkan pukul 8:30 pagi waktu New York jatuh pada 12:30 UTC selama AS menerapkan waktu musim panas (Minggu kedua Maret hingga Minggu pertama November) dan pada 13:30 UTC di musim dingin. Kalender menangani pergantiannya untuk Anda.</li><li>Keputusan suku bunga Fed dirilis pukul 2:00 siang waktu New York, yaitu 18:00 UTC di musim panas dan 19:00 UTC di musim dingin. <a href=\"/id/what-is-fomc-meeting-schedule-2026\">Panduan rapat FOMC</a> kami mencantumkan setiap tanggal 2026.</li><li>Strip rilis berikutnya di bagian atas selalu menghitung mundur ke rilis berdampak tinggi terdekat dari mata uang yang Anda pilih, bahkan saat Anda melihat hari lain.</li><li>Perkiraan dapat direvisi selama pekan berjalan; halaman dimuat ulang setiap 60 detik, jadi biarkan tetap terbuka menjelang rilis. Angka tidak disertai satuan: suku bunga dalam persen dan NFP dalam ribuan pekerjaan.</li>"
+ },
+ "tocTitle": "Daftar Isi",
+ "article": "<div>\n\n<h2 id=\"what-is-an-economic-calendar\">Apa Itu Kalender Ekonomi?</h2>\n\n<p>Kalender ekonomi mencantumkan rilis data dan peristiwa mendatang yang dapat menggerakkan harga — laporan ketenagakerjaan, angka inflasi, keputusan suku bunga, pidato bank sentral. Untuk forex dan emas, ini adalah <b>sumber volatilitas terbesar, dan satu-satunya yang waktunya sudah Anda ketahui sebelumnya</b>.</p>\n\n<p>Berbeda dengan analisis teknikal, kalender tidak memprediksi arah. Ia menjawab satu pertanyaan: <em>pada jam berapa pasar mungkin melonjak?</em> Mengetahui hal itu saja sudah mencegah sebagian besar kerusakan akun yang timbul karena tanpa sengaja menahan posisi saat rilis.</p>\n\n<p>Halaman ini berfungsi sebagai <b>kalender ekonomi hari ini</b> ditambah sisa pekan ini dan pekan depan: halaman terbuka pada hari ini, dalam waktu Vietnam atau zona waktu yang Anda pilih. Setiap baris menampilkan waktu rilis, mata uang, tingkat dampak, nama peristiwa, dan tiga angka — <b>Aktual</b>, <b>Perkiraan</b>, dan <b>Sebelumnya</b>. Kalender ini mencakup sembilan mata uang utama (USD, EUR, GBP, JPY, AUD, NZD, CAD, CHF, dan CNY), sehingga cocok untuk pasangan mata uang maupun emas.</p>\n\n<h2 id=\"how-to-read-the-table\">Cara Membaca Tabel</h2>\n\n<h3>Tingkat Dampak</h3>\n\n<p>Tiga batang berwarna tepat sebelum nama peristiwa di setiap baris menunjukkan seberapa besar volatilitas yang diperkirakan akan ditimbulkan peristiwa itu:</p>\n\n<ul>\n<li><b>Merah — dampak tinggi.</b> Bisa menggerakkan harga puluhan hingga ratusan pip dalam hitungan menit. NFP, CPI, dan keputusan suku bunga Fed termasuk di sini. Ketiga batang berwarna merah.</li>\n<li><b>Kuning ambar — sedang.</b> Biasanya reaksi singkat dengan ukuran sedang. Layak dicatat bila Anda memegang posisi pada mata uang terkait. Dua batang pertama berwarna kuning ambar.</li>\n<li><b>Abu-abu — rendah.</b> Jarang menghasilkan pergerakan berarti. Aman untuk disaring. Hanya batang pertama yang berwarna abu-abu.</li>\n</ul>\n\n<p>Untuk melihat hanya kelompok merah, tekan <b>Hanya Dampak Tinggi</b> di atas tabel; <b>Sedang +</b> menyertakan juga kelompok kuning ambar, dan <b>Semua</b> menampilkan kembali setiap baris.</p>\n\n<h3>Perkiraan dan Sebelumnya</h3>\n\n<p>Di sinilah banyak trader keliru. Pasar <b>tidak bereaksi terhadap angka absolutnya</b> — pasar bereaksi terhadap <em>selisih</em> antara angka aktual dan perkiraan.</p>\n\n<div>\n<p>Bila CPI diperkirakan 3.2% dan keluar tepat 3.2%, harga sering nyaris tidak bergerak, meskipun 3.2% tergolong tinggi. Namun bila perkiraannya 3.2% dan keluar 3.6%, reaksinya keras — karena selisih itu belum diperhitungkan dalam harga.</p>\n</div>\n\n<p>Dengan kata lain: perkiraan sudah tercermin dalam harga sebelum rilis. Yang menggerakkan pasar adalah <b>kejutannya</b>.</p>\n\n<h3>Membaca Angka Aktual terhadap Perkiraan</h3>\n\n<p>Sel <b>Aktual</b> menampilkan tanda strip hingga waktu rilis, lalu terisi setelah sumber data diperbarui. Angka aktual berubah <b>hijau</b> bila lebih tinggi daripada perkiraan dan <b>merah</b> bila lebih rendah. Warna ini hanyalah perbandingan numerik, bukan penilaian: tingkat pengangguran AS di atas perkiraan tetap tampil hijau, meskipun pasar biasanya membacanya sebagai tanda melemahnya ekonomi.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/economic-calendar-nfp-beat-unemployment-miss-1280.webp\" width=\"1280\" height=\"607\" alt=\"Kartu untuk 6 November 2026 yang difilter ke rilis USD berdampak tinggi: Non Farm Payrolls aktual 165 terhadap perkiraan 65 berwarna hijau, Unemployment Rate 4.1 terhadap 4.2 berwarna merah\"><figcaption>Pada 6 November 2026, NFP keluar di 165 terhadap perkiraan 65 dan tampil hijau; tingkat pengangguran keluar di 4.1 terhadap 4.2 dan tampil merah, meskipun pengangguran yang lebih rendah biasanya dibaca sebagai kabar baik bagi ekonomi AS.</figcaption></figure>\n\n<p>Tiga hal yang perlu diingat saat membaca angka:</p>\n\n<ul>\n<li><b>Angka tidak disertai satuan.</b> Inflasi, suku bunga, dan tingkat pengangguran dalam persen; NFP dalam ribuan pekerjaan, jadi 165 berarti sekitar 165,000 lapangan kerja baru.</li>\n<li><b>Perkiraan dulu, Sebelumnya kemudian.</b> Selisih terhadap perkiraan adalah kejutannya; angka sebelumnya memberi tahu apakah rangkaian data sedang naik atau turun. Untuk NFP dan PDB, angka sebelumnya sering direvisi saat laporan baru terbit.</li>\n<li><b>Baris yang sudah dirilis memudar.</b> Hari yang telah berlalu diberi lencana Dirilis, dan kartu hari ini diberi garis tepi agar mudah ditemukan.</li>\n</ul>\n\n<p>Untuk melihat penerapannya pada laporan nyata, baca <a href=\"/id/what-is-us-cpi-how-to-read-cpi-report\">cara membaca laporan CPI AS</a> atau <a href=\"/id/what-is-nonfarm-payrolls-how-to-read-nfp\">cara membaca laporan NFP AS</a>.</p>\n\n<h2 id=\"the-releases-that-matter-most\">Rilis yang Paling Penting</h2>\n\n<div>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>Peristiwa</th><th>Frekuensi</th><th>Terutama menggerakkan</th></tr>\n</thead>\n<tbody>\n<tr><td><b>NFP</b> — Non-Farm Payrolls AS</td><td>Jumat pertama setiap bulan</td><td>USD, emas, indeks AS</td></tr>\n<tr><td><b>CPI</b> — Indeks Harga Konsumen</td><td>Bulanan</td><td>USD, emas, ekspektasi suku bunga</td></tr>\n<tr><td><b>FOMC</b> — Keputusan suku bunga Fed</td><td>8× per tahun</td><td>Semuanya</td></tr>\n<tr><td><b>PCE</b> — Pengeluaran Konsumsi Pribadi</td><td>Bulanan</td><td>USD — indikator pilihan Fed</td></tr>\n<tr><td><b>PDB</b> — Pertumbuhan ekonomi</td><td>Kuartalan</td><td>Mata uang negara perilis</td></tr>\n<tr><td><b>PMI</b> — Indeks Manajer Pembelian</td><td>Bulanan</td><td>Mata uang domestik, sedang</td></tr>\n<tr><td>Keputusan suku bunga <b>ECB / BoE / BoJ</b></td><td>Terjadwal</td><td>EUR / GBP / JPY</td></tr>\n</tbody>\n</table></div>\n</div>\n\n<p>Peristiwa FOMC, PCE, dan GDP AS pada tabel di atas otomatis ditautkan ke penjelasan kami tentang masing-masing — nama peristiwa yang bergaris bawah dapat diklik. Untuk pembahasan lebih dalam tentang rilis terbesar, lihat <a href=\"/id/what-is-nonfarm-payrolls-how-to-read-nfp\">apa itu Nonfarm Payrolls dan cara membacanya</a>, <a href=\"/id/what-is-fomc-meeting-schedule-2026\">kedelapan tanggal rapat FOMC 2026</a>, <a href=\"/id/what-is-pce-index-fed-prefers-over-cpi\">mengapa Fed lebih menyukai PCE daripada CPI</a>, dan <a href=\"/id/what-is-gdp-us-gdp-financial-markets\">bagaimana pasar bereaksi terhadap PDB AS</a>.</p>\n\n<h2 id=\"three-ways-to-handle-a-major-release\">Tiga Cara Menghadapi Rilis Besar</h2>\n\n<ol>\n<li><b>Menepi.</b> Tutup posisi atau hindari entry baru selama sekitar 15–30 menit di sekitar rilis. Inilah yang dilakukan sebagian besar trader yang disiplin — melewatkan peluang tidak merugikan apa pun, terjebak pembalikan arah yang keras merugikan uang sungguhan.</li>\n<li><b>Entry setelah angka keluar.</b> Tunggu candle pertama selesai dan biarkan pasar memilih arah. Ini menghindari gerakan whipsaw dua arah yang lazim terjadi dalam 30 detik pertama.</li>\n<li><b>Bertahan, tetapi lebih kecil.</b> Bila Anda harus membawa posisi melewati rilis, hitung ulang ukuran posisi pada tingkat risiko yang lebih rendah dan lebarkan stop melampaui noise.</li>\n</ol>\n\n<div>\n<p><b>Pelebaran spread adalah risiko yang terlupakan.</b> Di sekitar rilis besar, spread bisa melebar lima hingga sepuluh kali lipat dan order mengalami slippage. Stop 20 pip Anda bisa tereksekusi di 35. Itulah sebabnya mengurangi ukuran posisi lebih penting daripada menggeser stop.</p>\n</div>\n\n<p>Bila Anda memilih opsi 3, gunakan <a href=\"/id/tools/position-size-calculator\">kalkulator ukuran posisi</a> untuk menghitung ulang lot pada risiko yang lebih rendah — jangan memperkirakannya berdasarkan perasaan.</p>\n\n<p>Khusus untuk CPI, persiapan sebelum rilis, pasangan mata uang yang perlu dipantau, dan penempatan stop berbasis pip dibahas langkah demi langkah dalam <a href=\"/id/how-to-trade-cpi-news\">cara trading berita CPI</a>.</p>\n\n<h2 id=\"how-to-check-today-s-economic-calendar\">Cara Mengecek Kalender Ekonomi Hari Ini</h2>\n\n<p>Rutinitas singkat sebelum sesi Anda mencegah rilis besar mengejutkan Anda:</p>\n\n<ol>\n<li><b>Tekan Hari ini, lalu Hanya Dampak Tinggi.</b> Yang tersisa adalah jam-jam ketika harga bisa melonjak tajam sepanjang hari.</li>\n<li><b>Beralih ke mata uang yang Anda tradingkan.</b> Kalender dimulai pada USD; untuk EURUSD cek juga EUR, untuk USDJPY cek JPY, sedangkan emas sebagian besar bereaksi terhadap rilis USD.</li>\n<li><b>Catat jam peristiwa merah.</b> Itulah saat-saat untuk meninjau posisi terbuka, ukuran, dan stop sebelum angkanya keluar.</li>\n<li><b>Kembali mendekati rilis.</b> Halaman dimuat ulang setiap 60 detik, perkiraan bisa berubah selama pekan berjalan, dan sel Aktual baru terisi setelah rilis, biasanya beberapa menit kemudian.</li>\n</ol>\n\n<p>Sebagai patokan, data dari Jepang, Australia, Selandia Baru, dan China muncul pada pagi hari di Asia, data Inggris dan zona euro pada pagi hari di Eropa, dan data AS dari pagi hari di New York hingga slot Fed pukul 2 siang. Karena itu keputusan Fed jatuh pada dini hari Kamis bagi trader di Asia.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/economic-calendar-high-impact-all-currencies-next-week-1280.webp\" width=\"1280\" height=\"1026\" alt=\"Hanya Dampak Tinggi dan Semua Mata Uang untuk 16–22 November 2026 dalam waktu London: China pukul 02:00 dan 07:00, Inggris pukul 07:00, zona euro pukul 10:00, AS dan Kanada pukul 13:30\"><figcaption>Dua hari pertama dari 16–22 November 2026, rilis berdampak tinggi di setiap mata uang dalam waktu London: China pada dini hari, Inggris pukul 07:00, zona euro pukul 10:00, AS dan Kanada pukul 13:30, dan Jepang tepat sebelum tengah malam.</figcaption></figure>\n\n<h2 id=\"mt4-forex-factory-and-investing-com-how-this-calendar-fits\">MT4, Forex Factory, dan Investing.com: Posisi Kalender Ini</h2>\n\n<p>MT4 tidak memiliki tab kalender ekonomi bawaan; MT5 memilikinya, sebagai tab Calendar di jendela Toolbox. Karena itu trader MT4 biasanya membuka kalender eksternal, seperti yang ini, di samping chart.</p>\n\n<p>Satu hal yang perlu diperhatikan saat menyelaraskannya: chart MT4 berjalan pada <b>waktu server broker Anda</b>, bukan waktu lokal Anda. Banyak broker mengatur server mereka ke GMT+2 di musim dingin dan GMT+3 di musim panas, sehingga rilis pukul 8:30 pagi New York jatuh pada candle 15:30 baik di musim panas maupun musim dingin. Waktu server ditampilkan di bilah judul jendela Market Watch, sehingga selisihnya dengan jam Anda mudah dihitung.</p>\n\n<p>Dibandingkan dengan Forex Factory dan Investing.com — dua kalender lama yang banyak dipakai — kalender BackComTrader berbeda dalam beberapa hal:</p>\n\n<ul>\n<li><b>Waktu lokal, otomatis.</b> Waktu dikonversi ke zona waktu perangkat Anda begitu halaman dimuat, termasuk pergeseran waktu musim panas di AS dan Eropa.</li>\n<li><b>Terfokus.</b> Hanya sembilan mata uang utama, difilter ke USD secara default — mata uang yang menggerakkan emas dan sebagian besar pasangan utama.</li>\n<li><b>Penjelasan tertaut.</b> Rilis Fed, PCE, dan PDB AS langsung ditautkan ke artikel kami tentang masing-masing.</li>\n</ul>\n\n<p>Sebagai gantinya, kalender ini hanya melihat ke depan hingga akhir pekan depan, riwayatnya dimulai pada akhir November 2026, dan tidak ada halaman riwayat multitahun untuk setiap indikator. Bila Anda membutuhkannya, Forex Factory dan Investing.com menawarkan lebih banyak, dan banyak trader memakai kedua jenis ini berdampingan. Data di sini berasal dari kalender mingguan publik Forex Factory (waktu, dampak, perkiraan, sebelumnya) dan Nasdaq (angka aktual); server kami memperbaruinya setiap 5 menit, dan setiap menit di sekitar rilis berdampak tinggi.</p>\n\n<h2 id=\"release-times-and-time-zones\">Waktu Rilis dan Zona Waktu</h2>\n\n<p>Tabel di atas disimpan dalam UTC dan <b>dikonversi ke zona waktu Anda sendiri oleh browser Anda</b>, jadi tidak perlu berhitung di kepala. Satu catatan: AS dan Eropa menerapkan waktu musim panas, sehingga peristiwa yang sama bisa bergeser satu jam antara musim panas dan musim dingin. Kalender ini mengambil waktu langsung dari sumbernya, sehingga pergeseran itu sudah tercermin.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/economic-calendar-fed-decision-and-us-data-times-1280.webp\" width=\"1280\" height=\"945\" alt=\"Rilis AS berdampak tinggi untuk 26 Oktober hingga 1 November 2026 dalam waktu London: keputusan Suku Bunga Fed pukul 18:00 pada Rabu 28 Oktober, PCE dan PDB pukul 12:30 pada 29 Oktober\"><figcaption>Akhir Oktober 2026, saat AS masih menerapkan waktu musim panas: keputusan Fed tampil pada 18:00 UTC hari Rabu 28 Oktober, dan rilis pukul 8:30 pagi New York seperti PCE dan PDB pada 12:30 UTC.</figcaption></figure>\n\n<p>Hari dikelompokkan menurut tanggal UTC, dan baris di atas bilah tanggal menyebutkan zona waktu yang dilaporkan browser Anda. Bila sebuah peristiwa jatuh pada hari kalender yang berbeda di tempat Anda, tanggal lokal kecil muncul di bawah waktunya. Untuk rilis AS, slot yang lazim adalah:</p>\n\n<ul>\n<li><b>8:30 pagi New York</b> — NFP, CPI, PCE, PDB, penjualan ritel: 12:30 UTC selama AS menerapkan waktu musim panas (Minggu kedua Maret hingga Minggu pertama November), 13:30 UTC di musim dingin.</li>\n<li><b>10:00 pagi New York</b> — PMI ISM, lowongan kerja JOLTS: 14:00 UTC di musim panas, 15:00 UTC di musim dingin.</li>\n<li><b>2:00 siang New York</b> — keputusan suku bunga Fed: 18:00 UTC di musim panas, 19:00 UTC di musim dingin, dengan konferensi pers ketua Fed 30 menit kemudian.</li>\n</ul>\n\n<p>Eropa mengubah jamnya pada Minggu terakhir Maret dan Oktober, beberapa pekan berbeda dari AS, sehingga pada pekan-pekan transisi itu selisih antara rilis Eropa dan AS bisa satu jam lebih pendek atau lebih panjang dari biasanya.</p>\n\n</div>",
+ "faq": {
+  "id": "cau-hoi-thuong-gap",
+  "h2": "Pertanyaan yang Sering Diajukan",
+  "items": [
+   {
+    "q": "Seberapa Sering Kalender Ini Diperbarui?",
+    "a": "Server kami memperbarui kalender setiap 5 menit, dan setiap menit selama 15 menit di sekitar rilis berdampak tinggi; halaman yang terbuka dimuat ulang setiap 60 detik, dan waktu pembaruan terakhir ditampilkan pada baris Live di atas daftar. Angka aktual berasal dari Nasdaq dan bisa tiba beberapa menit hingga beberapa puluh menit setelah rilis, dan perkiraan bisa direvisi selama pekan berjalan, jadi bila Anda trading berita, cek kembali mendekati waktu rilis."
+   },
+   {
+    "q": "Mengapa Beberapa Peristiwa Tidak Punya Perkiraan?",
+    "a": "Sebagian peristiwa tidak memiliki angka kuantitatif — misalnya pidato gubernur bank sentral, atau rapat yang tidak menerbitkan angka utama. Untuk peristiwa semacam ini, dampaknya datang dari apa yang disampaikan, bukan dari nilai tertentu, sehingga tidak ada yang bisa diperkirakan."
+   },
+   {
+    "q": "Apakah Peristiwa Berdampak Tinggi Selalu Menggerakkan Pasar?",
+    "a": "Tidak. Bila angka aktual sama dengan perkiraan, reaksinya sering ringan karena semuanya sudah diperhitungkan. Peringkat dampak mencerminkan potensi volatilitas, bukan jaminan terjadinya."
+   },
+   {
+    "q": "Mata Uang Mana yang Sebaiknya Saya Ikuti?",
+    "a": "Minimal kedua mata uang dalam pasangan yang Anda tradingkan. Bila Anda trading EURUSD, rilis USD maupun EUR sama-sama relevan. Emas khususnya sangat dipengaruhi berita USD dan ekspektasi suku bunga AS, sehingga rilis AS penting meskipun Anda tidak trading pasangan mata uang sama sekali."
+   },
+   {
+    "q": "Bisakah Saya Memakai Kalender Ini dengan MT4?",
+    "a": "Ya. MT4 tidak memiliki kalender ekonomi bawaan, jadi biarkan halaman ini terbuka di samping chart Anda. Hanya ingat bahwa kalender menampilkan zona waktu yang Anda pilih (waktu Vietnam secara default) sedangkan chart MT4 berjalan pada waktu server broker Anda — cek jam server di bilah judul Market Watch dan sesuaikan dengan selisihnya untuk menemukan candle rilis."
+   },
+   {
+    "q": "Mengapa Angka Aktual Kadang Hijau dan Kadang Merah?",
+    "a": "Angka aktual berwarna hijau bila lebih baik daripada perkiraan bagi mata uang tersebut dan merah bila lebih buruk; bila tidak ada perkiraan, angka dibandingkan dengan angka sebelumnya. Untuk angka yang lebih rendah lebih baik, seperti tingkat pengangguran atau klaim pengangguran, angka di atas perkiraan tampil merah. Warna hanyalah petunjuk cepat: yang penting adalah seberapa besar selisih terhadap perkiraan dan indikator mana yang sedang dipantau pasar."
+   },
+   {
+    "q": "Apakah Pekan Depan Termasuk?",
+    "a": "Ya. Tekan Pekan depan untuk melihat pekan mendatang; biasanya terisi pada akhir pekan (Sabtu atau Minggu), dan sebelum itu hanya beberapa peristiwa yang dijadwalkan lebih awal yang muncul. Pekan-pekan sebelumnya tetap tersedia lewat Kustom, lengkap dengan angka aktualnya."
+   }
+  ]
+ },
+ "app": {
+  "eyebrow": "Aplikasi BackComTrader",
+  "title": "Pantau Rebate Anda Setiap Hari",
+  "text": "Setiap rebate terlihat per broker dan per hari. Kelola dompet dan penarikan dana Anda di satu tempat.",
+  "cta": "Buka Aplikasi BackComTrader",
+  "href": "/app/register"
+ },
+ "more": {
+  "title": "Alat Lainnya",
+  "items": [
+   {
+    "href": "/id/tools/forex-market-hours",
+    "label": "Jam Pasar Forex",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z\"></path><path d=\"M12 7v5l3 2\"></path></svg>"
+   },
+   {
+    "href": "/id/tools/position-size-calculator",
+    "label": "Kalkulator Ukuran Posisi",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h12v18H6z\"></path><path d=\"M9 7h6\"></path><path d=\"M9 11h.01\"></path><path d=\"M12 11h.01\"></path><path d=\"M15 11h.01\"></path><path d=\"M9 14.5h.01\"></path><path d=\"M12 14.5h.01\"></path><path d=\"M15 14.5h.01\"></path><path d=\"M9 18h6\"></path></svg>"
+   },
+   {
+    "href": "/id/tools/candlestick-patterns",
+    "label": "Pola Candlestick",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 3v3\"></path><path d=\"M8 15v6\"></path><path d=\"M16 4v5\"></path><path d=\"M16 17v3\"></path><path d=\"M5 6h6v9H5z\"></path><path d=\"M13 9h6v8h-6z\"></path></svg>"
+   },
+   {
+    "href": "/id/tools/fear-greed-index",
+    "label": "Indeks Fear & Greed",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 17a8 8 0 1 1 16 0\"></path><path d=\"M12 17l4-5\"></path><path d=\"M4 17h2\"></path><path d=\"M18 17h2\"></path></svg>"
+   },
+   {
+    "href": "/id/so-sanh-hoan-phi-cac-san",
+    "label": "Bandingkan Rebate Broker",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"></path><path d=\"M6 17v-6\"></path><path d=\"M11 17V6\"></path><path d=\"M16 17v-9\"></path><path d=\"M20 17v-3\"></path></svg>"
+   },
+   {
+    "href": "/id/tools/account-checker",
+    "label": "Pengecek Akun",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>"
+   }
+  ],
+  "all": {
+   "label": "Lihat Semua Alat",
+   "href": "/id/tools"
+  }
+ },
+ "toc": {
+  "label": "Daftar Isi",
+  "items": [
+   {
+    "href": "#how-to-use",
+    "label": "Cara Menggunakan Kalender Ekonomi"
+   },
+   {
+    "href": "#what-is-an-economic-calendar",
+    "label": "Apa Itu Kalender Ekonomi?"
+   },
+   {
+    "href": "#how-to-read-the-table",
+    "label": "Cara Membaca Tabel"
+   },
+   {
+    "href": "#the-releases-that-matter-most",
+    "label": "Rilis yang Paling Penting"
+   },
+   {
+    "href": "#three-ways-to-handle-a-major-release",
+    "label": "Tiga Cara Menghadapi Rilis Besar"
+   },
+   {
+    "href": "#how-to-check-today-s-economic-calendar",
+    "label": "Cara Mengecek Kalender Ekonomi Hari Ini"
+   },
+   {
+    "href": "#mt4-forex-factory-and-investing-com-how-this-calendar-fits",
+    "label": "MT4, Forex Factory, dan Investing.com: Posisi Kalender Ini"
+   },
+   {
+    "href": "#release-times-and-time-zones",
+    "label": "Waktu Rilis dan Zona Waktu"
+   }
+  ]
+ }
+}

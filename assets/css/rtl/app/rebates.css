@@ -1,0 +1,29 @@
+:where(html[dir=rtl]) .m-ml-auto{margin-left:0;margin-right:auto}
+:where(html[dir=rtl]) .m-r{text-align:left}
+:where(html[dir=rtl]) .m-tab__n{margin-left:0;margin-right:.375rem}
+:where(html[dir=rtl]) .m-search__ic{left:auto;right:.625rem}
+:where(html[dir=rtl]) :is(.m-root,.m-modal) .m-search__x{right:auto;left:.5rem}
+:where(html[dir=rtl]) .m-select{background:var(--m-w5) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239A9AA0' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat left .6rem center / 1rem;padding:0 .75rem 0 2rem}
+:where(html[dir=rtl]) :is(.m-root,.m-modal) .m-chip{text-align:right}
+:where(html[dir=rtl]) .m-pill-sm{transform-origin:right center}
+:where(html[dir=rtl]) .m-ratebox{text-align:left}
+:where(html[dir=rtl]) .m-card__dl > div + div{border-left:0;border-right:1px solid var(--m-w10)}
+:where(html[dir=rtl]) .m-card__pendv{text-align:left}
+:where(html[dir=rtl]) :is(.m-root,.m-modal) .m-tipbtn{text-align:right}
+:where(html[dir=rtl]) .m-tip{left:auto;right:0;text-align:right}
+:where(html[dir=rtl]) .m-tip--bottom{left:0;right:auto}
+:where(html[dir=rtl]) .m-modal--right .m-modal__box{border-left:0;border-right:1px solid var(--m-w10)}
+@keyframes m-slide{from{transform:translateX(-100%)}}
+:where(html[dir=rtl]) .m-toasts{right:auto;left:1rem}
+:where(html[dir=rtl]) .m-glow--a{right:auto;left:-6rem}
+:where(html[dir=rtl]) .m-glow--b{left:auto;right:25%}
+:where(html[dir=rtl]) .m-dtable th{text-align:right}
+:where(html[dir=rtl]) .m-dtable th.m-r{text-align:left}
+:where(html[dir=rtl]) .m-chart__peak{transform:translateX(50%)}
+:where(html[dir=rtl]) .m-chart__dot{transform:translate(50%, 50%)}
+:where(html[dir=rtl]) .m-chart__tip{transform:translateX(50%)}
+:where(html[dir=rtl]) .m-chart__yaxis{margin-left:0;margin-right:.5rem}
+:where(html[dir=rtl]) .m-chart__yaxis span{right:auto;left:0}
+:where(html[dir=rtl]) .m-chart__xaxis{margin:.5rem 0 0 3.5rem}
+:where(html[dir=rtl]) .m-chart__xaxis .is-mid{transform:translateX(50%)}
+:where(html[dir=rtl]) .m-chart__xaxis .is-end{transform:translateX(100%)}

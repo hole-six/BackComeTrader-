@@ -1,0 +1,42 @@
+:where(html[dir=rtl]) .ap-skip{left:auto;right:-9999px}
+:where(html[dir=rtl]) .ap-skip:focus{left:auto;right:12px}
+@keyframes lg-marquee{0%{transform:translateZ(0)}to{transform:translate3d(50%, 0, 0)}}
+:where(html[dir=rtl]) .bc-shimmer::after,:where(html[dir=rtl]) .ap-shimmer::after{transform:translateX(100%)}
+@keyframes bc-shimmer{to{transform:translateX(-100%)}}
+@media (min-width: 1024px){:where(html[dir=rtl]) .ap-main{padding-left:0;padding-right:16rem}
+:where(html[dir=rtl]) .ap-collapsed .ap-main{padding-left:0;padding-right:5.5rem}}
+@media (min-width: 1024px){:where(html[dir=rtl]) .ap-aside{inset:0 0 0 auto}}
+:where(html[dir=rtl]) .ap-aside-in{border-right:0;border-left:1px solid rgb(255 255 255 / .06)}
+:where(html[dir=rtl]) .ap-nav-item{text-align:right}
+:where(html[dir=rtl]) .ap-nav-item.lg-item-active::after{right:auto;left:.75rem}
+:where(html[dir=rtl]) .ap-nav-badge{margin-left:0;margin-right:auto}
+:where(html[dir=rtl]) .ap-nav-badge.is-icon{margin-left:0;margin-right:auto}
+:where(html[dir=rtl]) .ap-nav-item.lg-item-active .ap-nav-badge.is-icon{margin-right:0;margin-left:1rem}
+:where(html[dir=rtl]) .ap-nav-chev{margin-left:0;margin-right:auto}
+:where(html[dir=rtl]) .ap-nav-ext{margin-left:0;margin-right:auto}
+:where(html[dir=rtl]) .ap-side-logos img + img{margin-left:0;margin-right:-6px}
+:where(html[dir=rtl]) .ap-side-card:hover .ap-side-cta .ap-ic{transform:translateX(-2px)}
+@media (min-width: 1024px){:where(html[dir=rtl]) .ap-header{left:1.25rem;right:16rem;padding:0 1.75rem 0 0;transition:right .3s var(--ap-ease)}
+:where(html[dir=rtl]) .ap-collapsed .ap-header{left:auto;right:5.5rem}}
+:where(html[dir=rtl]) .ap-header-in > .ap-tick{margin-right:0;margin-left:auto;padding:0 .625rem 0 .75rem}
+:where(html[dir=rtl]) .ap-header-in > .ap-demo{margin-right:0;margin-left:.625rem}
+:where(html[dir=rtl]) .ap-header-in > .ap-dd-lang{border-left:0;padding-left:0;margin-left:0;margin-right:.75rem;padding-right:.375rem;border-right:1px solid var(--ap-isle-line);border-radius:0 16px 16px 0}
+:where(html[dir=rtl]) .ap-header-in > .ap-dd-user{border-right:0;padding-right:0;padding-left:.375rem;border-left:1px solid var(--ap-isle-line);border-radius:16px 0 0 16px}
+:where(html[dir=rtl]) .ap-tk-p{margin-left:0;margin-right:.375rem}
+:where(html[dir=rtl]) .ap-tk-c{margin-left:0;margin-right:.125rem}
+:where(html[dir=rtl]) .ap-menu{right:auto;left:0}
+:where(html[dir=rtl]) .ap-menu-item{text-align:right}
+:where(html[dir=rtl]) .ap-dot-on{margin-left:0;margin-right:auto}
+:where(html[dir=rtl]) .ap-badge{right:auto;left:2px}
+:where(html[dir=rtl]) .ap-userbtn{padding:0 .25rem 0 .5rem}
+:where(html[dir=rtl]) .ap-user-txt{text-align:right}
+:where(html[dir=rtl]) .ap-notif{right:auto;left:0}
+:where(html[dir=rtl]) .ap-bnav-flame{right:auto;left:.45rem}
+:where(html[dir=rtl]) .ap-ditem{text-align:right}
+:where(html[dir=rtl]) .ap-ditem .ap-nav-badge{margin-left:0;margin-right:auto}
+:where(html[dir=rtl]) .ap-dout{margin-left:0;margin-right:auto}
+:where(html[dir=rtl]) .ap-splash-dots{right:auto;left:-22px}
+@media (min-width: 1024px){:where(html[dir=rtl]) body.ap-app .bc-ck-bar{right:calc(16rem + 2rem);left:2rem}
+:where(html[dir=rtl]) .ap-collapsed body.ap-app .bc-ck-bar{left:auto;right:calc(5.5rem + 2rem)}}
+:where(html[dir=rtl]) .ap-link-more:hover .ap-ic{transform:translateX(-2px)}
+:where(html[dir=rtl]) .ap-modal-x{right:auto;left:1rem}

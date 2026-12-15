@@ -16,8 +16,8 @@
 (function () {
   'use strict';
   var w = window, d = document;
-  var LANG = (d.documentElement.lang || 'vi').slice(0, 2) === 'en' ? 'en' : 'vi';
-  var T = function (vi, en) { return LANG === 'en' ? en : vi; };
+  var LANG = (d.documentElement.lang || 'vi').slice(0, 2) === 'vi' ? 'vi' : 'en';
+  var T = function (vi, en) { return LANG !== 'vi' ? en : vi; };
   var LS_OFF = 'bc_push_off', LS_DEV = 'bc_hub_notif_device', LS_STATE = 'bc_sync_acct_v1', LS_ALSYNC = 'bc_chart_alerts_sync_v1', KEY_ALERTS = 'bc_chart_alerts_v1';
   var SW_URL = '/sw-hub.js';
   var SYNC_KEYS = ['bc-theme', 'bc_chart_v1', 'bc_chart_code_v1', 'bc_chart_indcats', 'bc_hub_notif_v1', 'bc_hub_settings_fab_hidden',
@@ -327,7 +327,7 @@
   function schedSync(ms) { clearTimeout(sy.timer); sy.timer = setTimeout(function () { syncNow(); }, ms == null ? 2000 : ms); }
 
   // ------------------------------------------------------------------ settings modal section ("Khác → Cài đặt")
-  function fmtT(ms) { return ms ? new Date(ms).toLocaleString(LANG === 'en' ? 'en-GB' : 'vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit', day: '2-digit', month: '2-digit' }) : '—'; }
+  function fmtT(ms) { return ms ? new Date(ms).toLocaleString(LANG !== 'vi' ? 'en-GB' : 'vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit', day: '2-digit', month: '2-digit' }) : '—'; }
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   function labelOf(k) { return LABELS[k] || (DRAW_RE.test(k) ? T('Hình vẽ ', 'Drawings ') + k.slice(14) : k); }
   function mountSettings(host) {

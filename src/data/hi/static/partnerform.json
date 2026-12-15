@@ -1,0 +1,60 @@
+{
+ "copy": {
+  "locale": "hi",
+  "legend": "आप हैं",
+  "types": [
+   {
+    "key": "kol",
+    "label": "KOL / क्रिएटर"
+   },
+   {
+    "key": "community",
+    "label": "कम्युनिटी ओनर"
+   },
+   {
+    "key": "ib",
+    "label": "IB / Sub-IB"
+   },
+   {
+    "key": "edu",
+    "label": "एजुकेटर"
+   },
+   {
+    "key": "other",
+    "label": "अन्य"
+   }
+  ],
+  "name": "पूरा नाम",
+  "namePh": "Alex Morgan",
+  "email": "ईमेल",
+  "emailPh": "you@email.com",
+  "phone": "फ़ोन नंबर",
+  "phonePh": "+1 555 123 4567",
+  "telegram": "Telegram (यदि हो)",
+  "telegramPh": "@username",
+  "submit": "आवेदन भेजें",
+  "sending": "भेजा जा रहा है…",
+  "note": [
+   "हम आपके डेटा को कैसे संभालते हैं, यह जानने के लिए पढ़ें: ",
+   {
+    "href": "/hi/privacy-policy",
+    "text": "गोपनीयता नीति"
+   },
+   "."
+  ],
+  "okTitle": "आवेदन प्राप्त हो गया",
+  "okText": "BackComTrader पार्टनर टीम Telegram या ईमेल पर आपसे संपर्क करेगी।",
+  "okMore": [
+   "जल्दी जवाब चाहिए? संदेश भेजें: ",
+   {
+    "href": "/hi/go/telegram",
+    "text": "Telegram पर @backcomtrader_vn"
+   },
+   "."
+  ],
+  "errInvalid": "कृपया अपना नाम, ईमेल और फ़ोन नंबर जांच लें।",
+  "errTooMany": "आपने अभी कई अनुरोध भेजे हैं। कुछ मिनट बाद फिर कोशिश करें या Telegram पर @backcomtrader_vn को संदेश भेजें।",
+  "errFailed": "हम इसे भेज नहीं सके। कृपया फिर कोशिश करें या Telegram पर @backcomtrader_vn को संदेश भेजें।",
+  "exchangePrefix": "पार्टनर"
+ }
+}

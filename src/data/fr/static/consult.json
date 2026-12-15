@@ -1,0 +1,60 @@
+{
+ "locale": "fr",
+ "copy": {
+  "team": "L'équipe BackComTrader",
+  "tag": "Consultation individuelle gratuite",
+  "title": "Obtenez une consultation gratuite sur les rebates",
+  "intro": "Laissez-nous vos coordonnées et nous vous aiderons à activer les rebates sur le compte avec lequel vous tradez déjà.",
+  "close": "Fermer",
+  "chatTitle": "Vous préférez discuter ? Écrivez-nous directement :",
+  "channels": [
+   {"name": "Telegram", "href": "/fr/go/telegram", "icon": "/brand/support/telegram.svg", "newTab": true},
+   {"name": "WhatsApp", "href": "/fr/go/whatsapp", "icon": "/brand/support/whatsapp.svg", "newTab": true},
+   {"name": "E-mail", "href": "mailto:backcomtrader.vn@gmail.com", "icon": null, "newTab": false}
+  ],
+  "trust": [
+   {"val": "10K+", "label": "Traders inscrits"},
+   {"val": "3", "label": "Brokers partenaires de rebates"}
+  ],
+  "form": {
+   "labels": {
+    "name": "Votre nom",
+    "email": "E-mail",
+    "phone": "Numéro de téléphone",
+    "telegram": "Telegram (facultatif)",
+    "exchange": "Plateforme utilisée"
+   },
+   "placeholders": {
+    "name": "Alex Morgan",
+    "email": "you@email.com",
+    "phone": "+1 555 123 4567",
+    "telegram": "@username",
+    "exchange": "Choisissez une plateforme"
+   },
+   "exchangeGroups": [
+    {"label": "Brokers forex", "options": ["Exness","XM","Vantage","HFM","IC Markets","EC Markets","VT Markets","Ultima Markets","Tickmill","TMGM"]},
+    {"label": "Plateformes crypto", "options": ["Binance","Bybit","OKX","BingX","Bitget","MEXC","Gate.io","KuCoin","Bitunix"]}
+   ],
+   "otherExchange": "Autre plateforme",
+   "submit": "Obtenir mes rebates",
+   "sending": "Envoi en cours…",
+   "errors": {
+    "required": "Veuillez remplir ce champ.",
+    "name": "Utilisez entre 1 et 80 caractères, sans lien.",
+    "email": "Veuillez saisir une adresse e-mail valide.",
+    "phone": "Le numéro de téléphone doit comporter de 6 à 15 chiffres.",
+    "telegram": "Veuillez saisir un nom d'utilisateur Telegram valide (64 caractères maximum, sans lien).",
+    "exchange": "Veuillez choisir une plateforme dans la liste.",
+    "tooFast": "C'était très rapide. Veuillez appuyer à nouveau sur le bouton.",
+    "tooMany": "Trop de tentatives. Veuillez réessayer dans quelques minutes ou nous écrire directement.",
+    "failed": "Nous n'avons pas pu envoyer vos informations. Veuillez réessayer ou nous écrire directement."
+   },
+   "note": {
+    "text": "Nous utilisons ces informations uniquement pour vous aider avec les rebates.",
+    "link": "Politique de confidentialité",
+    "href": "/fr/privacy-policy"
+   }
+  }
+ },
+ "source": "page"
+}

@@ -40,7 +40,7 @@
       return fns;
     }
     function precheck(code, lang) {
-      try { const f = compile(code); if (!f.onBar && !f.evaluateBatch) return { ok: false, msg: lang === 'en' ? 'Missing onBar(bar, ctx)' : 'Thiếu hàm onBar(bar, ctx)', line: null }; return { ok: true, fns: f }; }
+      try { const f = compile(code); if (!f.onBar && !f.evaluateBatch) return { ok: false, msg: lang !== 'vi' ? 'Missing onBar(bar, ctx)' : 'Thiếu hàm onBar(bar, ctx)', line: null }; return { ok: true, fns: f }; }
       catch (e) { const m = String(e.stack || '').match(/(?:<anonymous>|Function):(\d+):\d+/); return { ok: false, msg: e.message, line: m ? Math.max(1, +m[1] - 2) : null }; }
     }
 
@@ -397,7 +397,7 @@ function onBar(bar, ctx) {
   };
 
   function mount(el, ctx) {
-    const L = ctx.lang === 'en' ? 'en' : 'vi'; const T = (vi, en) => (L === 'vi' ? vi : en);
+    const L = ctx.lang !== 'vi' ? 'en' : 'vi'; const T = (vi, en) => (L === 'vi' ? vi : en);
     const LWC = root.LightweightCharts, DATA = root.BCChartData, IND = root.BCIndicators, PINE = root.BCPine;
     const S = ctx.store, sig = ctx.signal; const on = (t, ev, fn, o) => t.addEventListener(ev, fn, Object.assign({ signal: sig }, o || {}));
     const costs0 = S.get('execution-costs', {}) || {}; const tb0 = S.get('toolbar', {}) || {};

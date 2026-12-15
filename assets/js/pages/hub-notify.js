@@ -43,11 +43,11 @@
     return { icon: 'bell', vi: 'Bật thông báo', en: 'Turn on alerts' };
   }
   function blockedText(host, lang) {
-    return lang === 'en' ? 'Notifications are blocked. Allow notifications for ' + host + ' in your browser settings, then try again.'
+    return lang !== 'vi' ? 'Notifications are blocked. Allow notifications for ' + host + ' in your browser settings, then try again.'
       : 'Thông báo đang bị chặn. Hãy bật lại quyền Thông báo cho ' + host + ' trong cài đặt trình duyệt rồi thử lại.';
   }
   function unsupportedText(lang) {
-    return lang === 'en' ? 'This browser does not support push notifications. On iPhone: open the page in Safari → Share → Add to Home Screen, then open the added app.'
+    return lang !== 'vi' ? 'This browser does not support push notifications. On iPhone: open the page in Safari → Share → Add to Home Screen, then open the added app.'
       : 'Trình duyệt chưa hỗ trợ thông báo đẩy. Trên iPhone: mở trang bằng Safari → Chia sẻ → Thêm vào MH chính, rồi mở app vừa thêm.';
   }
   /** H-1 legacy list → per-coin map at the default ≥$250K; map values must be one of the presets. */
@@ -115,8 +115,8 @@
     strSet: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { /* noop */ } }
   };
   function miniCtx() {
-    var de = document.documentElement, lang = (de.lang || 'vi').slice(0, 2) === 'en' ? 'en' : 'vi';
-    return { lang: lang, t: function (vi, en) { return lang === 'en' ? en : vi; }, sym: function () { try { return window.BCChart.layout.sym; } catch (e) { return 'XAUUSD'; } } };
+    var de = document.documentElement, lang = (de.lang || 'vi').slice(0, 2) === 'vi' ? 'vi' : 'en';
+    return { lang: lang, t: function (vi, en) { return lang !== 'vi' ? en : vi; }, sym: function () { try { return window.BCChart.layout.sym; } catch (e) { return 'XAUUSD'; } } };
   }
   function caps() { return { sw: 'serviceWorker' in navigator, push: 'PushManager' in window, notif: 'Notification' in window, permission: 'Notification' in window ? Notification.permission : 'default', hasSub: false }; }
   function currentSub() {
@@ -276,7 +276,7 @@
       h += '<p class="hub-ndesc">' + esc(T('Thông báo đã nhận trên thiết bị này', 'Alerts received on this device')) + '</p><div data-hn-hist><p class="hub-nempty">…</p></div>';
       readHistory().then(function (rows) {
         var box = el.querySelector('[data-hn-hist]'); if (!box) return;
-        box.innerHTML = rows.length ? '<ul class="hn-hist">' + rows.map(function (x) { return '<li' + (x.url ? ' data-url="' + esc(x.url) + '" tabindex="0"' : '') + '><small>' + esc(new Date(x.t).toLocaleString(C.lang === 'en' ? 'en-GB' : 'vi-VN')) + '</small><b>' + esc(x.title) + '</b><span>' + esc(x.body || '') + '</span></li>'; }).join('') + '</ul>'
+        box.innerHTML = rows.length ? '<ul class="hn-hist">' + rows.map(function (x) { return '<li' + (x.url ? ' data-url="' + esc(x.url) + '" tabindex="0"' : '') + '><small>' + esc(new Date(x.t).toLocaleString(C.lang !== 'vi' ? 'en-GB' : 'vi-VN')) + '</small><b>' + esc(x.title) + '</b><span>' + esc(x.body || '') + '</span></li>'; }).join('') + '</ul>'
           : '<p class="hub-nempty">' + esc(T('Chưa có thông báo nào.', 'No alerts yet.')) + '</p>';
       });
     }

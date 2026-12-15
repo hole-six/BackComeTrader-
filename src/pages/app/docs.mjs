@@ -4,7 +4,7 @@
 // Exchange guides are built from our own broker data (src/data/brokers.json, 19 partners) + the guide templates.
 // Source screenshots inside articles carry the old lime UI, so they are not shipped: each figure keeps its caption
 // in a framed placeholder until the screenshots are re-shot from this app (docs/DECISIONS.md, raster artwork rule).
-import { appPage, both, appBrand, PARTNERS } from './_shell.mjs';
+import { appPage, both, forLangs, appBrand, PARTNERS } from './_shell.mjs';
 import { T, esc, icon, readJSON, muse, KIT_CSS, KIT_JS, link } from './tools-kit.mjs';
 import { isSupported, kindSupported } from '../../config/brokers.mjs';
 import { SECTIONS, FOLDERS, CRYPTO_RE, TELEGRAM_DOC } from './_docs-v2.mjs';
@@ -229,7 +229,7 @@ export default async (ctx) => {
   out.push(...both((lang) => page(lang, '/docs/exchanges', `${lang === 'vi' ? 'Hướng Dẫn Theo Sàn' : 'Exchange Guides'} | ${T(lang)('dashboard/docs:title')}`, guidesIndex(lang))));
   for (const x of guideList()) out.push(...both((lang) => page(lang, `/docs/exchanges/${x.slug}`, tx(interp((x.kind === 'forex' ? D(lang).forex_guide : D(lang).exchange_guide).page_title, { exchange: x.name })), guidePage(lang, x))));
   // search index + guide list for the client (search box, live "rates"/"guides" blocks)
-  for (const lang of ['en', 'vi']) {
+  await forLangs((lang) => {
     const idx = [];
     for (const f of folders(lang)) for (const id of f.items) {
       const sec = sectionById(lang, id); if (!sec) continue;
@@ -239,6 +239,6 @@ export default async (ctx) => {
     for (const x of guideList()) idx.push({ href: link(lang, `/docs/exchanges/${x.slug}`), title: tx(interp((x.kind === 'forex' ? D(lang).forex_guide : D(lang).exchange_guide).page_title, { exchange: x.name })), folder: tx(D(lang).exchange_guide.breadcrumb), text: x.name });
     out.push({ url: link(lang, '/docs/search.json'), html: JSON.stringify(idx) });
     out.push({ url: link(lang, '/docs/guides.json'), html: JSON.stringify(guideList().map((x) => ({ slug: x.slug, kind: x.kind, name: x.name, logo: x.logo, rate: x.rate, href: link(lang, `/docs/exchanges/${x.slug}`) }))) });
-  }
+  });
   return out;
 };

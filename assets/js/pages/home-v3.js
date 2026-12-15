@@ -186,7 +186,7 @@
   /* rebate cycle ("Backcom là gì?"): centre = lots × the live $/lot of the default account type; SMIL dots run only in view */
   function cycle(fig) {
     var svg = $('.cy-ring', fig), amt = $('[data-cy-amt]', fig), slug = fig.getAttribute('data-cy-slug'), lots = +fig.getAttribute('data-cy-lots') || 50;
-    var loc = /^en/i.test(d.documentElement.lang) ? 'en-US' : 'vi-VN';
+    var loc = !/^vi/i.test(d.documentElement.lang || 'vi') ? 'en-US' : 'vi-VN';
     if (svg && svg.pauseAnimations) svg.pauseAnimations();
     whenSeen(fig, function () {}, function (on) { fig.classList.toggle('is-live', on); if (svg && svg.pauseAnimations && !reduce()) { if (on) svg.unpauseAnimations(); else svg.pauseAnimations(); } });
     function setAmt(list) {

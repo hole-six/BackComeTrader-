@@ -1,0 +1,25 @@
+:where(html[dir=rtl]) .pk-select select{padding-right:0;padding-left:2.25rem}
+:where(html[dir=rtl]) .pk-select > .ap-ic{right:auto;left:.75rem}
+:where(html[dir=rtl]) .pk-switch > span{left:auto;right:2px}
+:where(html[dir=rtl]) .pk-switch.is-on > span,:where(html[dir=rtl]) .pk-switch[aria-checked=true] > span{transform:translateX(-1.25rem)}
+:where(html[dir=rtl]) .pk-hero-glow{right:auto;left:-4rem}
+:where(html[dir=rtl]) .pk-refcode{padding:0 1rem 0 .5rem}
+:where(html[dir=rtl]) .pk-m-t{padding-right:0;padding-left:2rem}
+:where(html[dir=rtl]) .at-count{margin-left:0;margin-right:.5rem}
+:where(html[dir=rtl]) .at-card:hover .at-open .ap-ic{transform:translateX(-2px)}
+:where(html[dir=rtl]) .dc-hero-glow{left:auto;right:30%}
+:where(html[dir=rtl]) .dc-logos img + img{margin-left:0;margin-right:-6px}
+:where(html[dir=rtl]) .dc-logos-n{margin-left:0;margin-right:.75rem}
+:where(html[dir=rtl]) .dc-side-in{padding:0 0 1.5rem .25rem}
+:where(html[dir=rtl]) .dc-nav-a{border-left:0;border-right:2px solid transparent}
+:where(html[dir=rtl]) .dc-nav-a.is-on{border-right-color:var(--ap-p)}
+:where(html[dir=rtl]) .dc-mnav > summary .ap-ic:last-child{margin-left:0;margin-right:auto}
+:where(html[dir=rtl]) .dc-list{padding-left:0!important;padding-right:1.25rem!important}
+:where(html[dir=rtl]) .dc-tbl th{text-align:right}
+:where(html[dir=rtl]) .dc-tbl .is-r{text-align:left}
+:where(html[dir=rtl]) .dc-pn-a.is-next{text-align:left}
+:where(html[dir=rtl]) .dc-gtotal{text-align:left}
+:where(html[dir=rtl]) .at-cmp-t th,:where(html[dir=rtl]) .at-cmp-t td{text-align:right}
+:where(html[dir=rtl]) .at-cmp-t .is-r{text-align:left}
+:where(html[dir=rtl]) .at-cmp-n{margin-right:0;margin-left:.5rem}
+@media (max-width: 639px){:where(html[dir=rtl]) .at-cmp-n{margin-right:0;margin-left:0}}

@@ -16,6 +16,7 @@
 //   GET|PUT /api/hub/sync, GET /api/hub/sync/versions?k=, POST /api/hub/sync/restore {k, id}   (server/integrations/hub-sync.mjs)
 import { ok, fail, sendJson, HttpError } from '../lib/http.mjs';
 import { requireUser, body, limit, MIN } from '../lib/api.mjs';
+import { isLang, tplLang } from '../lib/langs.mjs';
 import { HubPush, normalizePrefs } from '../integrations/hub-push.mjs';
 import { HubSync } from '../integrations/hub-sync.mjs';
 import { AlertEngine } from '../lib/hub-alerts.mjs';
@@ -77,7 +78,7 @@ export function registerHubRoutes(route, app) {
   route('GET', '/api/hub/push/history', (ctx) => {
     const u = requireUser(ctx);
     const q = ctx.url.searchParams;
-    const lang = q.get('lang') === 'en' ? 'en' : 'vi';
+    const lang = tplLang(q.get('lang'));
     const items = push.history(u, Number(q.get('limit')) || 50).map((r) => {
       const m = (r.langs && (r.langs[lang] || r.langs.vi)) || r;
       return { id: r.id, t: r.t, type: r.type, title: m.title, body: m.body || '', url: m.url || '', acked: r.acked, tg: r.tg };
@@ -90,7 +91,7 @@ export function registerHubRoutes(route, app) {
     noViewAs(ctx);
     limit(app, `hubtest:${u.id}`, 5, 10 * MIN);
     const b = await body(ctx);
-    ok(ctx.res, await push.test(u, { device: b.device ? String(b.device) : null, lang: b.lang === 'en' ? 'en' : b.lang === 'vi' ? 'vi' : null }));
+    ok(ctx.res, await push.test(u, { device: b.device ? String(b.device) : null, lang: isLang(b.lang) ? tplLang(b.lang) : null }));
   });
 
   route('POST', '/api/hub/push/ack', async (ctx) => {

@@ -1,0 +1,14 @@
+:where(html[dir=rtl]) .m-pick__search .m-ic{left:auto;right:.75rem}
+:where(html[dir=rtl]) .m-pick__search .m-input{padding-left:0;padding-right:2.25rem}
+@media (min-width: 1024px){:where(html[dir=rtl]) .m-pick__list{padding-right:0;padding-left:.25rem}}
+:where(html[dir=rtl]) :is(.m-root,.m-modal) .m-exitem{text-align:right}
+:where(html[dir=rtl]) .m-exitem__bar{left:auto;right:0}
+:where(html[dir=rtl]) .m-exitem__ok{right:auto;left:.5rem}
+:where(html[dir=rtl]) .m-hero__glow{left:auto;right:10%}
+:where(html[dir=rtl]) .m-hero__rate{text-align:left}
+:where(html[dir=rtl]) .m-fees th{text-align:right}
+:where(html[dir=rtl]) .m-fees th.m-r{text-align:left}
+:where(html[dir=rtl]) .m-step:not(.is-last)::before{left:auto;right:13px}
+:where(html[dir=rtl]) :is(.m-root,.m-modal) .m-xclose{margin:-.25rem 0 0 -.25rem}
+:where(html[dir=rtl]) :is(.m-root,.m-modal) .m-about__btn{text-align:right}
+:where(html[dir=rtl]) :is(.m-root,.m-modal) .m-vclose{right:auto;left:.5rem}

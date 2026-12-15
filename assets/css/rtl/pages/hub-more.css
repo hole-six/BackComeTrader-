@@ -1,0 +1,23 @@
+:where(html[dir=rtl]) .hw kbd{margin-left:0;margin-right:auto}
+:where(html[dir=rtl]) .hw-reader-pin{float:left;margin:10px 0 0 12px}
+:where(html[dir=rtl]) .hw-left{border-right:0;border-left:1px solid var(--color-hairline)}
+:where(html[dir=rtl]) .hw-sbtn{text-align:right}
+:where(html[dir=rtl]) .hw-count{margin-left:0;margin-right:auto}
+:where(html[dir=rtl]) .hw-fold summary em{margin-left:0;margin-right:auto}
+:where(html[dir=rtl]) .hw-fold ul{border-left:0;margin:2px 13px 8px 0;padding:0 10px 0 0;border-right:1px solid var(--color-hairline)}
+:where(html[dir=rtl]) .hw-rt{margin-left:0;margin-right:auto}
+:where(html[dir=rtl]) .hw-head::after{left:auto;right:0}
+:where(html[dir=rtl]) .hw-body ul{padding-left:0;padding-right:22px}
+:where(html[dir=rtl]) .hw-f{border-left:0;border-right:3px solid var(--color-accent)}
+:where(html[dir=rtl]) .hw-hsearch{text-align:right}
+:where(html[dir=rtl]) .hw-card[data-seen="1"] b::after{margin-left:0;margin-right:8px}
+:where(html[dir=rtl]) .hw-right{border-left:0;border-right:1px solid var(--color-hairline)}
+:where(html[dir=rtl]) .hw-toc{padding:0 4px 0 0}
+:where(html[dir=rtl]) .hw-toc li a{border-left:0;border-right:2px solid var(--color-hairline)}
+:where(html[dir=rtl]) .hw-toc li a:hover{border-right-color:var(--color-accent)}
+:where(html[dir=rtl]) .hw-sin{padding:10px 16px 10px 10px}
+:where(html[dir=rtl]) .hw-res{border-right:0;border-left:1px solid var(--color-hairline)}
+@media (max-width: 768px){:where(html[dir=rtl]) .hw-left,:where(html[dir=rtl]) .hw[data-reader="1"] .hw-left{border-right:0;left:auto;right:0;border-left:1px solid var(--color-edge-soft);transform:translateX(104%)}
+:where(html[dir=rtl]) .hw-rt{margin-left:0;margin-right:0}
+:where(html[dir=rtl]) .hw-res{border-right:0;border-left:0}}
+:where(html[dir=rtl]) .hs-note{border-left:0;border-right:3px solid var(--color-accent)}

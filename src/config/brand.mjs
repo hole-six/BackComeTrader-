@@ -143,7 +143,7 @@ const URL_TAIL = String.raw`(?:(?!&quot;|&#34;|&#39;|&apos;)[^"'\s<>)\\])*`;
 const APP_SUB = { register: 'register', login: 'login', dashboard: 'dashboard', 'dashboard/referral': 'referral', 'dashboard/academy': 'academy' };
 export function scrubLegacy(s, lang = 'vi') {
   if (s == null || !LEGACY_DOMAIN.test(s)) return s;
-  const L = lang === 'en' ? 'en' : 'vi';
+  const L = lang === 'vi' ? 'vi' : 'en';
   const appBase = (l) => (l === 'vi' ? '/vi/app' : '/app');
   return String(s)
     .replace(/[\w.+-]+(@|%40)backcom\.io\b/gi, (m, at) => BRAND.email.replace('@', at))

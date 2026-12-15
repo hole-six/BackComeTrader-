@@ -270,7 +270,7 @@
   };
 
   function mount(el, ctx) {
-    const L = ctx.lang === 'en' ? 'en' : 'vi'; const T = (vi, en) => (L === 'vi' ? vi : en);
+    const L = ctx.lang !== 'vi' ? 'en' : 'vi'; const T = (vi, en) => (L === 'vi' ? vi : en);
     const LWC = root.LightweightCharts, DATA = root.BCChartData, IND = root.BCIndicators;
     const S = ctx.store; const sig = ctx.signal;
     const on = (t, ev, fn, o) => t.addEventListener(ev, fn, Object.assign({ signal: sig }, o || {}));

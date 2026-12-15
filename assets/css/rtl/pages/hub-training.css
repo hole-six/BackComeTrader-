@@ -1,0 +1,41 @@
+:where(html[dir=rtl]) .trn-title{margin-right:0;margin-left:4px}
+:where(html[dir=rtl]) .trn-sel{padding-right:0;padding-left:6px}
+:where(html[dir=rtl]) .trn-status{margin-left:0;margin-right:6px}
+:where(html[dir=rtl]) .trn-badge{margin-left:0;margin-right:auto}
+:where(html[dir=rtl]) .trn-badge::before{margin-right:0;margin-left:6px}
+:where(html[dir=rtl]) .trn-main{border-right:0;border-left:1px solid var(--color-hairline)}
+:where(html[dir=rtl]) .trn-main > .trn-chart,:where(html[dir=rtl]) .trn-main > .trn-sess{left:auto;right:var(--trn-rw)}
+:where(html[dir=rtl]) .trn-tools{border-right:0;left:auto;right:0;border-left:1px solid var(--color-hairline)}
+:where(html[dir=rtl]) .trn-tg{padding-left:0;padding-right:4px}
+:where(html[dir=rtl]) .trn-tools-in > .trn-ta{margin-left:0;margin-right:4px}
+:where(html[dir=rtl]) .trn-tg-more{border-radius:6px 0 0 6px}
+:where(html[dir=rtl]) .trn-fly{left:auto;right:calc(100% + 6px)}
+:where(html[dir=rtl]) .trn-fly-h{padding:4px 8px 6px 4px}
+:where(html[dir=rtl]) .trn-fly-pick{text-align:right}
+:where(html[dir=rtl]) .trn-dhint,:where(html[dir=rtl]) .trn-favs{left:auto;right:calc(var(--trn-rw) + (100% - var(--trn-rw) - 64px) / 2);transform:translateX(50%)}
+:where(html[dir=rtl]) .trn-dhint{padding:4px 10px 4px 4px}
+:where(html[dir=rtl]) .trn-props{left:auto;right:calc(var(--trn-rw) + 8px)}
+:where(html[dir=rtl]) .trn-pos-l [data-act="pos-draw"]{margin-left:0;margin-right:auto}
+:where(html[dir=rtl]) .trn-cd{right:auto;left:64px}
+:where(html[dir=rtl]) .trn-htf{border-right:0;border-left:1px solid var(--color-hairline)}
+:where(html[dir=rtl]) .trn-hpane{border-left:0;border-right:1px solid var(--color-hairline)}
+:where(html[dir=rtl]) .trn-hpane:first-child{border-left:0;border-right:0}
+:where(html[dir=rtl]) .trn-cap{left:auto;right:8px}
+:where(html[dir=rtl]) .trn-app[data-layout="cols"][data-htf="1"] .trn-colrz,:where(html[dir=rtl]) .trn-app[data-layout="cols3"][data-htf="1"] .trn-colrz{border-left:0;border-right:1px solid var(--color-hairline)}
+:where(html[dir=rtl]) .trn-app[data-layout="cols3"] .trn-hpane{border-left:0;border-right:0}
+:where(html[dir=rtl]) .trn-ctx button{text-align:right}
+:where(html[dir=rtl]) .trn-toast{left:auto;right:50%;transform:translateX(50%)}
+@keyframes trn-in{from{opacity:0;transform:translate(50%, 6px)}}
+:where(html[dir=rtl]) .trn-table th{text-align:left}
+:where(html[dir=rtl]) .trn-table td{text-align:left}
+:where(html[dir=rtl]) .trn-set nav{border-right:0;border-left:1px solid var(--color-hairline)}
+:where(html[dir=rtl]) .trn-set nav button{text-align:right}
+@media (max-width: 768px){:where(html[dir=rtl]) .trn-main{border-right:0;border-left:0}
+:where(html[dir=rtl]) .trn-tools{border-right:0;right:auto;left:0;border-left:0}
+:where(html[dir=rtl]) .trn-tg{padding-left:0;padding-right:0}
+:where(html[dir=rtl]) .trn-tools-in > .trn-ta{margin-left:0;margin-right:0}
+:where(html[dir=rtl]) .trn-tb.is-grp::after{right:auto;left:5px;border-left-color:currentColor}
+:where(html[dir=rtl]) .trn-htf{border-right:0;border-left:0}
+:where(html[dir=rtl]) .trn-app[data-mlayout="rows"] .trn-hpane{border-left:0;border-right:0}
+:where(html[dir=rtl]) .trn-side{border-left:0;right:auto;left:0;transform:translateX(-105%);border-right:1px solid var(--color-hairline)}
+:where(html[dir=rtl]) .trn-set nav{border-right:0;border-left:0}}

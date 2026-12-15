@@ -32,6 +32,7 @@ import { cleanPacing, pacingDefaults } from '../mail/pacing.mjs';
 import { AUTOMATIONS, AUTOMATION_KEYS } from '../mail/lifecycle.mjs';
 import { cleanSegment, cleanContent, resolveSegment, CATEGORY } from '../mail/campaigns.mjs';
 import { OWNER_EMAIL, isReservedEmail } from '../lib/roles.mjs';
+import { isLang, tplLang, appBase } from '../lib/langs.mjs';
 
 const PERM = 'broadcast.send';
 
@@ -59,11 +60,11 @@ button,a.b{display:inline-block;font:inherit;font-weight:700;border-radius:12px;
     });
     res.end(doc);
   };
-  const prefsLink = (u) => `${origin}${u.locale === 'en' ? '/app' : '/vi/app'}/settings/emails`;
+  const prefsLink = (u) => `${origin}${appBase(u.locale)}/settings/emails`;
   const tokenUser = (ctx) => {
     const tok = readUnsubToken(app.keys.unsub, ctx.url.searchParams.get('t'));
     const u = tok && app.users.byId(tok.userId);
-    return u ? { tok, u, L: u.locale === 'en' ? 'en' : 'vi' } : null;
+    return u ? { tok, u, L: tplLang(u.locale) } : null;
   };
   const invalid = (ctx) => page(ctx.res, 400, 'vi', 'Liên kết không hợp lệ', `<h1>Liên kết không hợp lệ</h1><p>Liên kết huỷ nhận email đã hỏng hoặc bị cắt. Bạn có thể tắt email trong ứng dụng: Cài đặt → Email.</p><p><small>Invalid unsubscribe link. Turn e-mails off in the app: Settings → Email.</small></p><a class="b p" href="${esc(origin)}/vi/app/settings/emails">Cài đặt email</a>`);
 
@@ -166,7 +167,7 @@ button,a.b{display:inline-block;font:inherit;font-weight:700;border-radius:12px;
   route('GET', '/api/admin/email/automations/:key/preview', (ctx) => {
     const me = requireAdmin(app, ctx, PERM);
     const a = autoKey(ctx);
-    const L = ctx.url.searchParams.get('locale') === 'en' ? 'en' : 'vi';
+    const L = tplLang(ctx.url.searchParams.get('locale'));
     const m = renderAuto(a, L, me.name || 'Minh');
     ok(ctx.res, { subject: m.subject, html: m.html, size_bytes: Buffer.byteLength(m.html) });
   });
@@ -175,7 +176,7 @@ button,a.b{display:inline-block;font:inherit;font-weight:700;border-radius:12px;
     const me = requireAdmin(app, ctx, PERM);
     const a = autoKey(ctx);
     const b = await body(ctx).catch(() => ({}));
-    const L = b.locale === 'en' ? 'en' : 'vi';
+    const L = tplLang(b.locale);
     if (!mailer.configured) throw new HttpError(503, 'mail_not_configured');
     limit(app, `email-test:${me.id}`, 20, 60 * MIN);
     const m = renderAuto(a, L, me.name);
@@ -286,7 +287,7 @@ button,a.b{display:inline-block;font:inherit;font-weight:700;border-radius:12px;
     requireAdmin(app, ctx, PERM);
     const b = await body(ctx, 128 * 1024);
     const seg = cleanSegment(b.segment);
-    const locale = ['vi', 'en'].includes(b.locale) ? b.locale : '';
+    const locale = isLang(b.locale) ? b.locale : '';
     const r = resolveSegment(db, seg, locale, app.now());
     const queued = pacer() ? pacer().queue().total_bulk : 0;
     ok(ctx.res, { recipients: r.users.length, opted_out: r.opted_out, unmatched: r.unmatched, eta_at: iso(pacer()?.eta(queued + r.users.length)) });
@@ -294,7 +295,7 @@ button,a.b{display:inline-block;font:inherit;font-weight:700;border-radius:12px;
 
   const renderCampaign = (b, me) => {
     const v = cleanContent(b);
-    const L = b.locale === 'en' ? 'en' : 'vi';
+    const L = tplLang(b.locale);
     return render('campaign', {
       locale: L, origin, data: { name: me.name || (L === 'en' ? 'there' : 'bạn'), ...app.campaigns.mailData(v), _category: CATEGORY },
       unsubscribeUrl: `${origin}/api/mail/unsubscribe?t=preview`, prefsUrl: `${origin}${L === 'en' ? '/app' : '/vi/app'}/settings/emails`,
@@ -324,7 +325,7 @@ button,a.b{display:inline-block;font:inherit;font-weight:700;border-radius:12px;
     if (!a) return fail(ctx.res, 404, 'not_found');
     const b = await body(ctx, 128 * 1024);
     const seg = cleanSegment(b.segment);
-    const locale = ['vi', 'en'].includes(b.locale) ? b.locale : '';
+    const locale = isLang(b.locale) ? b.locale : '';
     const v = cleanContent({ subject: a.title, name: `Thông báo #${a.id}: ${a.title}`, body: a.body || a.title, image_url: a.image_url, cta_label: a.cta_label, cta_url: a.cta_url, locale });
     limit(app, `campaign:${me.id}`, 10, 60 * MIN);
     const t = app.now();

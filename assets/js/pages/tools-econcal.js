@@ -122,7 +122,7 @@
     function cd(ms) {
       if (ms <= 0) return S.now;
       var s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
-      return (d ? d + (vi ? ' ngày ' : 'd ') : '') + p2(h) + ':' + p2(m) + ':' + p2(x);
+      return (d ? d + (vi ? ' ngày ' : cfg.lang === 'en' ? 'd ' : ' ' + S.left.d + ' ') : '') + p2(h) + ':' + p2(m) + ':' + p2(x);
     }
     function left(ms) {                                  // "còn 1 giờ 12 phút" / "in 1 h 12 min"
       var L = S.left;

@@ -84,7 +84,7 @@
     vi: { pct: 'phân vị 10N', mean: 'TB10N', hi: '+1σ', lo: '−1σ' },
     en: { pct: '10Y pct', mean: '10Y avg', hi: '+1σ', lo: '−1σ' },
   };
-  const tx = (lang) => TXT[lang === 'en' ? 'en' : 'vi'];
+  const tx = (lang) => TXT[lang !== 'vi' ? 'en' : 'vi'];
   const f2 = (v) => (v == null || !Number.isFinite(+v) ? '—' : (+v).toFixed(2));
   /** Pane legend: "P/E · VN-Index 10.45 · phân vị 10N 1%". */
   function valLegend(metric, name, value, pct, lang) {

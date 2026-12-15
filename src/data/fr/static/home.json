@@ -1,0 +1,2954 @@
+{
+ "hero": {
+  "avatars": [
+   "/brand/avatars/bull-trader.webp",
+   "/brand/avatars/whale-trader.webp",
+   "/brand/avatars/fox-scalper.webp",
+   "/brand/avatars/cat-daytrader.webp"
+  ],
+  "badgeCount": "10K+",
+  "badgeText": "traders font confiance à BackComTrader",
+  "h1a": "Rebates",
+  "h1b": "Pour les traders",
+  "h1html": "La plateforme de <span class=\"bc-grad-text\">Rebates</span> de référence<span class=\"hm-h1__b\">pour les traders</span>",
+  "sub": "Jusqu’à 100% de la commission IB reversés sur le Forex et jusqu’à 60% des frais de trading Crypto avec les codes partenaires BackComTrader — automatique, transparent, à vie.",
+  "ctas": [
+   {
+    "text": "Découvrir les brokers compatibles",
+    "href": "#san"
+   },
+   {
+    "text": "Obtenir une consultation gratuite",
+    "href": "/fr/rebate-signup"
+   }
+  ],
+  "stats": [
+   {
+    "label": "Brokers partenaires de rebates",
+    "value": "3"
+   },
+   {
+    "label": "Services de l’écosystème",
+    "value": "12"
+   },
+   {
+    "label": "Langues de l’interface",
+    "value": "15"
+   }
+  ],
+  "calcTitle": "Combien pourriez-vous récupérer ?",
+  "sticky": "Choisissez un broker et obtenez vos rebates"
+ },
+ "what": {
+  "h2": "Qu’est-ce que Backcom ?",
+  "p": [
+   "Backcom (Back Commission) est un programme de rebates pour le trading Forex et Crypto. Les traders se font rembourser une partie de leurs frais de trading par l’intermédiaire du partenaire Introducing Broker (IB) du broker.",
+   "BackComTrader est le service de rebates de trading de référence du marché et le partenaire de nombreuses plateformes d’échange grandes et réputées. Inscrivez-vous à Backcom avec nous pour obtenir des rebates au meilleur taux, sans limite de durée."
+  ],
+  "ctas": [
+   {
+    "text": "Découvrir les brokers compatibles",
+    "href": "#san"
+   },
+   {
+    "text": "Obtenir une consultation gratuite",
+    "href": "/fr/rebate-signup"
+   }
+  ],
+  "readLabel": "Inscription gratuite · Rebates à vie · 19+ brokers partenaires",
+  "read": {
+   "text": "",
+   "href": null
+  },
+  "note": "",
+  "cycleSvg": "<svg aria-hidden=\"true\" viewBox=\"0 0 400 400\"><defs><linearGradient id=\"bc-cycle-grad\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop></linearGradient></defs><g><path d=\"M 61.92 223.11 A 140 140 0 0 1 101.01 101.01\" fill=\"none\" stroke-width=\"10\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-halo\"></path><path d=\"M 61.92 223.11 A 140 140 0 0 1 101.01 101.01\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-ring\"></path><path d=\"M 61.92 223.11 A 140 140 0 0 1 101.01 101.01\" fill=\"none\" stroke-width=\"3.5\" stroke-linecap=\"round\" pathLength=\"100\" class=\"bc-cycle-run\" style=\"animation-delay:0.5s\"></path><path d=\"M -7 -6 L 7 0 L -7 6 Z\" transform=\"translate(96.62 105.60) rotate(312.4)\" fill=\"url(#bc-cycle-grad)\"></path></g><g><path d=\"M 298.99 101.01 A 140 140 0 0 1 338.08 223.11\" fill=\"none\" stroke-width=\"10\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-halo\"></path><path d=\"M 298.99 101.01 A 140 140 0 0 1 338.08 223.11\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-ring\"></path><path d=\"M 298.99 101.01 A 140 140 0 0 1 338.08 223.11\" fill=\"none\" stroke-width=\"3.5\" stroke-linecap=\"round\" pathLength=\"100\" class=\"bc-cycle-run\" style=\"animation-delay:1.7s\"></path><path d=\"M -7 -6 L 7 0 L -7 6 Z\" transform=\"translate(338.99 216.82) rotate(456.9)\" fill=\"url(#bc-cycle-grad)\"></path></g><g><path d=\"M 276.76 317.08 A 140 140 0 0 1 123.24 317.08\" fill=\"none\" stroke-width=\"10\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-halo\"></path><path d=\"M 276.76 317.08 A 140 140 0 0 1 123.24 317.08\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-ring\"></path><path d=\"M 276.76 317.08 A 140 140 0 0 1 123.24 317.08\" fill=\"none\" stroke-width=\"3.5\" stroke-linecap=\"round\" pathLength=\"100\" class=\"bc-cycle-run\" style=\"animation-delay:2.9s\"></path><path d=\"M -7 -6 L 7 0 L -7 6 Z\" transform=\"translate(128.63 320.44) rotate(570.65)\" fill=\"url(#bc-cycle-grad)\"></path></g></svg>",
+  "amount": "+$398",
+  "caption": "/mois · p. ex. 50 lots sur Exness",
+  "chips": [
+   {
+    "text": "Vous tradez et payez des frais",
+    "style": "left:16.666147012485254%;top:39.32974953401963%;transform:translate(-12%, -50%)"
+   },
+   {
+    "text": "Le broker verse la commission IB",
+    "style": "left:83.33385298751475%;top:39.32974953401963%;transform:translate(-88%, -50%)"
+   },
+   {
+    "text": "Jusqu’à 100% pour vous",
+    "style": "left:50.000000000000014%;top:85%;transform:translate(-50%, -50%)"
+   }
+  ],
+  "cards": [
+   {
+    "style": "left:49.99999999999999%;top:15%",
+    "title": "Broker",
+    "desc": "Vos trades génèrent des frais (spread/commission)",
+    "svg": "<svg viewBox=\"4 4 25.5 25.5\" aria-hidden=\"true\"><defs><linearGradient id=\"bc-broker3d-face\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop><stop offset=\"45%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#C99400\" style=\"stop-color:var(--gold-700)\"></stop></linearGradient></defs><g transform=\"translate(1.56 1.56)\" fill=\"hsl(40 100% 16%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.43 1.43)\" fill=\"hsl(40 100% 17%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.30 1.30)\" fill=\"hsl(40 100% 18%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.17 1.17)\" fill=\"hsl(40 100% 20%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.04 1.04)\" fill=\"hsl(40 100% 21%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.91 0.91)\" fill=\"hsl(40 100% 22%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.78 0.78)\" fill=\"hsl(40 100% 23%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.65 0.65)\" fill=\"hsl(40 100% 24%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.52 0.52)\" fill=\"hsl(40 100% 25%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.39 0.39)\" fill=\"hsl(40 100% 27%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.26 0.26)\" fill=\"hsl(40 100% 28%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.13 0.13)\" fill=\"hsl(40 100% 29%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g fill=\"url(#bc-broker3d-face)\" stroke=\"rgb(255 255 255 / 0.45)\" stroke-width=\"0.12\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g></svg>",
+    "avatar": null,
+    "wide": true
+   },
+   {
+    "style": "left:80.31088913245536%;top:67.5%",
+    "title": "BackComTrader",
+    "desc": "IB officiel — le broker verse la commission",
+    "svg": "<svg viewBox=\"2 2 60 60\" aria-hidden=\"true\"><defs><linearGradient id=\"bct-mark-face\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop><stop offset=\"45%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#C99400\" style=\"stop-color:var(--gold-700)\"></stop></linearGradient></defs><g transform=\"translate(1.6 1.8)\" opacity=\".9\"><g fill=\"none\" stroke=\"#5C4508\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"#5C4508\" stroke=\"#5C4508\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></g><g fill=\"none\" stroke=\"url(#bct-mark-face)\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"url(#bct-mark-face)\" stroke=\"url(#bct-mark-face)\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></svg>",
+    "avatar": null,
+    "wide": false
+   },
+   {
+    "style": "left:19.689110867544645%;top:67.5%",
+    "title": "Vous",
+    "desc": "Inscrivez-vous avec un code BackComTrader",
+    "svg": "",
+    "avatar": "/brand/avatars/bull-trader.webp",
+    "wide": false
+   }
+  ]
+ },
+ "exHead": {
+  "allText": "Toutes les plateformes",
+  "allHref": "/fr/broker"
+ },
+ "cmpHead": {
+  "h2": "Avec ou sans rebates",
+  "sub": "Même volume de trading, un coût par trade plus faible grâce aux rebates."
+ },
+ "steps": {
+  "h2": "3 étapes pour obtenir vos rebates",
+  "items": [
+   {
+    "n": "01",
+    "title": "Créez un compte",
+    "desc": "Ouvrez un compte chez un broker avec le code de parrainage de BackComTrader, ou changez de partenaire (IB) pour activer les rebates.",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\"><path d=\"M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM3.5 20a6.5 6.5 0 0 1 11-4.7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"18\" cy=\"17\" r=\"3.6\" fill=\"color-mix(in srgb, var(--color-accent) 22%, transparent)\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><path d=\"M18 15.4v3.2M16.4 17h3.2\" fill=\"none\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>"
+   },
+   {
+    "n": "02",
+    "title": "Associez votre UID",
+    "desc": "Associez l’UID de votre compte broker à l’application BackComTrader — le système calcule et verse automatiquement vos rebates selon le calendrier prévu. Voir le guide",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\"><path d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2\" fill=\"none\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>"
+   },
+   {
+    "n": "03",
+    "title": "Tradez et recevez vos rebates",
+    "desc": "Tradez comme d’habitude et touchez des rebates à vie. Chaque trade donne droit à un rebate — même pour seulement $0.01.",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\"><path d=\"M4 7.5A2.5 2.5 0 0 1 6.5 5H17v3M4 7.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 1 4 7.5Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"16\" cy=\"13.5\" r=\"2.4\" fill=\"color-mix(in srgb, var(--color-accent) 22%, transparent)\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle></svg>"
+   }
+  ],
+  "foot": [
+   "Une seule inscription, des rebates à vie",
+   "configuration en quelques minutes seulement."
+  ]
+ },
+ "app": {
+  "h2": "Des rebates en toute transparence",
+  "sub": "Chaque rebate est visible dans l’application BackComTrader — consultez-le par plateforme et par jour, à tout moment.",
+  "eyebrow": "Plateformes : Web · Android · iOS",
+  "title": "Application BackComTrader",
+  "desc": "Suivez vos rebates en temps réel, consultez les frais et le volume quotidiens, et gérez votre portefeuille et vos retraits au même endroit.",
+  "platforms": [
+   {
+    "name": "Web",
+    "status": "Disponible",
+    "on": true,
+    "img": null,
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"></path></svg>"
+   },
+   {
+    "name": "Android",
+    "status": "Bientôt disponible",
+    "on": false,
+    "img": "/brand/google-play-logo.png",
+    "svg": ""
+   },
+   {
+    "name": "iOS",
+    "status": "Bientôt disponible",
+    "on": false,
+    "img": "/brand/apple-logo.png",
+    "svg": ""
+   }
+  ],
+  "platformsLabel": "Plateformes",
+  "cta": {
+   "text": "Ouvrir l’application BackComTrader",
+   "href": "/app"
+  },
+  "img": "/brand/app-mockup-v2.webp",
+  "alt": "Application BackComTrader sur un téléphone : solde, rebates versés au portefeuille et retraits",
+  "chips": [
+   {
+    "text": "Jusqu’à 100% de commission IB",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><g><circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><path d=\"M9 15l6-6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"9.2\" cy=\"9.2\" r=\"1.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><circle cx=\"14.8\" cy=\"14.8\" r=\"1.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle></g></svg>"
+   },
+   {
+    "text": "Les meilleurs taux de rebate",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><path d=\"M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Zm0 2H4v1a3 3 0 0 0 3 3m10-4h3v1a3 3 0 0 1-3 3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>"
+   },
+   {
+    "text": "Chaque trade donne droit à un rebate",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><g><path d=\"M4 6h9M4 12h9M4 18h9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"m16 6 1.5 1.5L20.5 4.5M16 12l1.5 1.5 3-3M16 18l1.5 1.5 3-3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></g></svg>"
+   },
+   {
+    "text": "Suivi transparent",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><g><path d=\"M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle></g></svg>"
+   }
+  ]
+ },
+ "why": {
+  "h2": "Pourquoi BackComTrader",
+  "sub": "Tout ce qu’il faut pour maximiser vos rebates — transparent, flexible et à vie.",
+  "stats": [
+   {
+    "value": "19+",
+    "sr": "19+",
+    "svg": "",
+    "title": "Compatible avec 19+ plateformes",
+    "desc": "Partenaire officiel de 19+ grands brokers Crypto et Forex — des rebates sur chaque plateforme que vous utilisez."
+   },
+   {
+    "value": "",
+    "sr": "∞",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"24 4 88 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"10\" stroke-linecap=\"round\"><path d=\"M30 28c0-11 8-18 17-18 16 0 23 36 41 36 9 0 17-7 17-18s-8-18-17-18c-18 0-25 36-41 36-9 0-17-7-17-18Z\"></path></svg>",
+    "title": "Rebates à vie",
+    "desc": "Des rebates à vie, sans volume minimum requis — il vous suffit de trader pour être remboursé."
+   },
+   {
+    "value": "24/7",
+    "sr": "",
+    "svg": "",
+    "title": "Support 24h/24, 7j/7",
+    "desc": "Une équipe de support disponible à tout moment — des réponses rapides et chaleureuses."
+   },
+   {
+    "value": "",
+    "sr": "",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle></svg>",
+    "title": "Données transparentes",
+    "desc": "Chaque chiffre de rebate est public — consultez les taux et l’historique à tout moment."
+   }
+  ]
+ },
+ "eco": {
+  "h2a": "Tout ce dont un trader a besoin,",
+  "h2b": "dans un seul écosystème",
+  "p": "Rebates, outils, bots de trading, copy trading, communauté et formation — le tout relié à un seul compte BackComTrader.",
+  "cta": {
+   "text": "Commencer avec BackComTrader",
+   "href": "#san"
+  },
+  "live": "19 brokers et plateformes pris en charge",
+  "stars": [
+   "left:70%;top:8%",
+   "left:78%;top:13%",
+   "left:16%;top:21%",
+   "left:5%;top:46%",
+   "left:96%;top:49%",
+   "left:11%;top:74%",
+   "left:93%;top:78%",
+   "left:36%;top:92%"
+  ],
+  "hubSvg": "<svg viewBox=\"2 2 60 60\" aria-hidden=\"true\"><defs><linearGradient id=\"bct-mark-face-eco\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop><stop offset=\"45%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#C99400\" style=\"stop-color:var(--gold-700)\"></stop></linearGradient></defs><g transform=\"translate(1.6 1.8)\" opacity=\".9\"><g fill=\"none\" stroke=\"#5C4508\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"#5C4508\" stroke=\"#5C4508\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></g><g fill=\"none\" stroke=\"url(#bct-mark-face-eco)\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"url(#bct-mark-face-eco)\" stroke=\"url(#bct-mark-face-eco)\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></svg>",
+  "spokes": [
+   "--a:-90deg;--d:0s",
+   "--a:-30deg;--d:0.55s",
+   "--a:30deg;--d:1.1s",
+   "--a:90deg;--d:1.6500000000000001s",
+   "--a:150deg;--d:2.2s",
+   "--a:210deg;--d:2.75s"
+  ],
+  "nodes": [
+   {
+    "style": "--x:0.0000;--y:-1.0000;--i:0",
+    "img": "/brand/eco-rebates.webp",
+    "name": "Rebates"
+   },
+   {
+    "style": "--x:0.8660;--y:-0.5000;--i:1",
+    "img": "/brand/eco-tools.webp",
+    "name": "Outils"
+   },
+   {
+    "style": "--x:0.8660;--y:0.5000;--i:2",
+    "img": "/brand/eco-ea.webp",
+    "name": "EA Bot"
+   },
+   {
+    "style": "--x:0.0000;--y:1.0000;--i:3",
+    "img": "/brand/eco-copy.webp",
+    "name": "Copy trading"
+   },
+   {
+    "style": "--x:-0.8660;--y:0.5000;--i:4",
+    "img": "/brand/eco-club.webp",
+    "name": "Club privé"
+   },
+   {
+    "style": "--x:-0.8660;--y:-0.5000;--i:5",
+    "img": "/brand/eco-academy.webp",
+    "name": "Académie"
+   }
+  ]
+ },
+ "tw": {
+  "h2": "Ce que disent les traders",
+  "sub": "Des milliers de traders partagent leur expérience sur Facebook, Instagram, X, TikTok…",
+  "joinAvatars": [
+   "/brand/avatars/nft-01.webp",
+   "/brand/avatars/nft-02.webp",
+   "/brand/avatars/nft-03.webp",
+   "/brand/avatars/nft-04.webp"
+  ],
+  "joinCount": "10K+",
+  "joinLabel": "traders inscrits",
+  "cols": [
+   [
+    {
+     "quote": "Je ne trade que de petits lots mais je touche quand même des rebates réguliers — c’est comme une remise permanente sur les frais 😄",
+     "name": "Emma",
+     "role": "Trader Forex",
+     "avatar": "/brand/avatars/nft-07.webp"
+    },
+    {
+     "quote": "Je pensais que la configuration serait compliquée, mais ça a pris 5 minutes. J’ai associé mon UID et je n’y pense plus — l’argent arrive dans mon portefeuille en fin de mois :v trop pratique",
+     "name": "Omar",
+     "role": "Trader MEXC",
+     "avatar": "/brand/avatars/nft-10.webp"
+    },
+    {
+     "quote": "Mon premier retrait m’a stressé, mais j’avais l’argent en 2 minutes =)) maintenant j’ai toute confiance. Vraiment fiable, rien à redire.",
+     "name": "Kenji",
+     "role": "Trader OKX",
+     "avatar": "/brand/avatars/nft-13.webp"
+    },
+    {
+     "quote": "Chaque versement de rebate donne l’impression de trouver de l’argent gratuit 😂 je réalise seulement maintenant combien je dépensais en frais.",
+     "name": "Olivia",
+     "role": "Trader XM",
+     "avatar": "/brand/avatars/nft-16.webp"
+    }
+   ],
+   [
+    {
+     "quote": "Ce que je préfère, c’est l’appli qui suit tous vos rebates — super transparente et claire. L’UX/UI est impeccable et agréable à utiliser.",
+     "name": "Mateo",
+     "role": "Trader OKX",
+     "avatar": "/brand/avatars/nft-02.webp"
+    },
+    {
+     "quote": "Franchement, je n’en attendais pas grand-chose, mais les rebates s’accumulent vite. J’ai retiré directement vers mon portefeuille OKX, aucun souci. Solide.",
+     "name": "Mike R.",
+     "role": "Trader Crypto",
+     "avatar": "/brand/avatars/nft-08.webp"
+    },
+    {
+     "quote": "Je débute dans le trading et les trucs compliqués me font peur, mais l’appli est étonnamment simple. J’ai écrit au support et j’ai eu une réponse immédiate, trop sympa 🥰",
+     "name": "Aisha",
+     "role": "Débutant",
+     "avatar": "/brand/avatars/nft-11.webp"
+    },
+    {
+     "quote": "J’en ai déjà parlé à toute ma bande 😆 si vous tradez beaucoup et que vous ne l’utilisez pas, vous jetez de l’argent. Pourquoi passer à côté d’une inscription en un clic ?",
+     "name": "Daniel",
+     "role": "Trader Bybit",
+     "avatar": "/brand/avatars/nft-14.webp"
+    }
+   ],
+   [
+    {
+     "quote": "Le meilleur taux de cashback que j’aie trouvé pour Bybit et OKX – jusqu’à 60% automatiquement chaque jour. Tableau de bord transparent, retrait rapide !",
+     "name": "Thomas",
+     "role": "Utilisateur international",
+     "avatar": "/brand/avatars/nft-03.webp"
+    },
+    {
+     "quote": "Au début, je pensais à une arnaque =)) mais l’argent est bien réel et arrive chaque mois. Les retraits arrivent en quelques minutes. J’adore !",
+     "name": "Liam",
+     "role": "Trader Bybit",
+     "avatar": "/brand/avatars/nft-06.webp"
+    },
+    {
+     "quote": "Je fais du scalping, donc les frais sont énormes. Récupérer 50% revient à diviser mes coûts par deux — il m’en reste assez pour boire des verres avec les copains chaque mois 🍻",
+     "name": "Noah",
+     "role": "Trader Binance",
+     "avatar": "/brand/avatars/nft-09.webp"
+    },
+    {
+     "quote": "Je l’utilise depuis 6 mois, jamais le moindre retard. Le tableau de bord est clair, on voit exactement ce qu’on gagne. 👍",
+     "name": "David L.",
+     "role": "Utilisateur international",
+     "avatar": "/brand/avatars/nft-12.webp"
+    },
+    {
+     "quote": "Depuis l’Indonésie 🇮🇩 le meilleur cashback que j’aie essayé jusqu’ici, le versement est toujours à l’heure. J’en ai parlé à tous mes amis traders !",
+     "name": "Sari",
+     "role": "Utilisateur international",
+     "avatar": "/brand/avatars/nft-15.webp"
+    }
+   ]
+  ],
+  "note": "Les noms et les avatars ont été modifiés pour protéger la vie privée des auteurs des avis.",
+  "reviewsLabel": "",
+  "reviews": []
+ },
+ "blog": {
+  "h2": "Guides et analyses",
+  "sub": "Les derniers conseils de trading, guides sur les rebates et actualités des marchés.",
+  "links": [
+   {
+    "text": "Commencer à gagner des rebates",
+    "href": "/fr/blog/guides"
+   },
+   {
+    "text": "Tous les articles",
+    "href": "/fr/blog"
+   }
+  ],
+  "posts": [
+   {
+    "href": "/fr/crypto-deposit-memo-tag-explained",
+    "img": "https://backcom.io/media/2026/11/crypto-deposit-memo-tag-explained-thumbnail.webp",
+    "cat": "Bases du trading",
+    "date": "01/12/2026",
+    "title": "Memo et tag de dépôt Crypto : à quoi servent-ils et que se passe-t-il si on les oublie",
+    "desc": "Un memo ou un tag indique à une plateforme à quel compte appartient un dépôt. Ce guide présente les réseaux qui en utilisent un, ce qui se passe quand il manque et à quoi peut ressembler une récupération."
+   },
+   {
+    "href": "/fr/oco-order-crypto-explained",
+    "img": "https://backcom.io/media/2026/11/oco-order-crypto-thumbnail.webp",
+    "cat": "Bases du trading",
+    "date": "30/11/2026",
+    "title": "Guide de l’ordre OCO en Crypto : comment fonctionne le « One-Cancels-The-Other » pour le take profit et le stop loss",
+    "desc": "Un OCO relie un ordre limite de take profit et un ordre stop-limite, de sorte que l’un annule l’autre. Ce guide couvre les règles de prix, un exemple de vente et d’achat, la différence avec le TP/SL des futures et les cas où l’éviter."
+   },
+   {
+    "href": "/fr/average-entry-price-crypto-futures-formula",
+    "img": "https://backcom.io/media/2026/11/average-entry-price-crypto-futures-thumbnail.webp",
+    "cat": "Bases du trading",
+    "date": "30/11/2026",
+    "title": "Prix d’entrée moyen sur les futures Crypto : comment le calculer avec plusieurs ordres",
+    "desc": "Quand vous renforcez une position sur les futures, la plateforme fusionne toutes les exécutions d’ouverture en une moyenne unique. Ce guide présente les formules linéaire et inverse, un exemple de DCA et les erreurs qui font différer votre chiffre de celui affiché à l’écran."
+   },
+   {
+    "href": "/fr/okx-funding-rate-schedule-formula",
+    "img": "https://backcom.io/media/2026/11/okx-funding-rate-thumbnail.webp",
+    "cat": "Bases du trading",
+    "date": "30/11/2026",
+    "title": "Funding rate OKX : horaires de règlement, formule et exemples détaillés",
+    "desc": "OKX règle le funding des contrats perpétuels toutes les 8 heures par défaut, mais certains contrats fonctionnent par cycles de 1, 2 ou 4 heures. Ce guide détaille le calendrier, la formule, le changement automatique de fréquence et ce qu’un rebate ne couvre pas."
+   },
+   {
+    "href": "/fr/sent-crypto-to-wrong-network-recovery",
+    "img": "https://backcom.io/media/2026/11/sent-crypto-to-wrong-network-recovery-thumbnail.webp",
+    "cat": "Guides",
+    "date": "30/11/2026",
+    "title": "Crypto envoyées sur le mauvais réseau ? Ce qui peut être récupéré et comment l’éviter",
+    "desc": "Un transfert sur le mauvais réseau n’est pas toujours perdu, mais la récupération n’est jamais garantie et coûte souvent des frais. Ce guide classe les cas, présente les frais publiés et propose une checklist avant l’envoi."
+   },
+   {
+    "href": "/fr/sideways-market-forex-spot-range-trade",
+    "img": "https://backcom.io/media/2026/11/what-is-a-sideways-market-thumbnail.webp",
+    "cat": "Bases du trading",
+    "date": "29/11/2026",
+    "title": "Guide du marché latéral en Forex : comment repérer un range et 3 façons de le trader",
+    "desc": "Un marché latéral est une période où le prix évolue entre un plafond et un plancher sans créer de nouveaux plus hauts ni plus bas. Ce guide montre comment en repérer un et compare trois façons de le trader sur un range EUR/USD de 39 bougies."
+   },
+   {
+    "href": "/fr/bingx-vs-bitget-fees-comparison",
+    "img": "https://backcom.io/media/2026/11/bingx-vs-bitget-fees-thumbnail.webp",
+    "cat": "Analyse",
+    "date": "29/11/2026",
+    "title": "Frais BingX vs Bitget : taux maker, taker et futures perpétuels comparés",
+    "desc": "BingX et Bitget démarrent tous deux à 0.1% sur le spot, mais leurs taux sur les futures, leurs paliers VIP et leurs remises diffèrent. Ce guide met en regard les deux grilles publiées et chiffre un mois de 1,000,000 USDT sur chacune."
+   },
+   {
+    "href": "/fr/gate-vs-mexc-fees-comparison",
+    "img": "https://backcom.io/media/2026/11/gate-vs-mexc-fees-thumbnail.webp",
+    "cat": "Analyse",
+    "date": "28/11/2026",
+    "title": "Frais Gate vs MEXC : spot, futures et programmes de remise comparés",
+    "desc": "MEXC affiche des makers à frais nuls et une remise de 20% avec MX, tandis que Gate publie un taux spot de base de 0.1% avec une remise GT et des paliers VIP. Ce guide met en regard les deux grilles et chiffre un mois de 1,000,000 USDT sur chacune."
+   },
+   {
+    "href": "/fr/how-to-calculate-roe-futures-crypto",
+    "img": "https://backcom.io/media/2026/11/how-to-calculate-roe-futures-thumbnail.webp",
+    "cat": "Bases du trading",
+    "date": "28/11/2026",
+    "title": "Comment calculer le ROE affiché aux traders de futures : formule et exemples selon le levier",
+    "desc": "Le ROE exprime votre gain sur les futures en pourcentage de la marge engagée, et non de la taille de la position. Ce guide donne la formule, des exemples BTC à plusieurs niveaux de levier, ainsi que les effets des frais et de la liquidation qui modifient le chiffre."
+   }
+  ]
+ },
+ "faq": {
+  "h2": "Questions fréquentes",
+  "sub": "Trouvez ici les réponses dont vous avez besoin.",
+  "contacts": [
+   {
+    "href": "https://t.me/SP_BackComTrader",
+    "title": "Telegram",
+    "desc": "Support 24h/24, 7j/7 — réponse en quelques minutes",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 4 3 11l6 2 2 6 3-4 5 4 2-15ZM9 13l9-7\"></path></svg>"
+   },
+   {
+    "href": "https://wa.me/qr/7RCHRXO2AWDYB1",
+    "title": "WhatsApp",
+    "desc": "Écrivez directement à l’équipe BackComTrader",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v11H8l-4 4V5Z\"></path></svg>"
+   },
+   {
+    "href": "mailto:support%40backcom.io",
+    "title": "backcomtrader.vn@gmail.com",
+    "desc": "Écrivez à notre équipe de support par e-mail",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 6h18v12H3zm0 0 9 7 9-7\"></path></svg>"
+   }
+  ],
+  "items": [
+   {
+    "q": "BackComTrader est-il fiable ?",
+    "a": "<p>BackComTrader est l’un des principaux services de rebates Forex &amp; Crypto du marché, plébiscité par des dizaines de milliers de traders pour ses rebates au meilleur niveau possible — automatiques, transparents et fiables. Consultez les avis de vrais clients pour juger de la qualité par vous-même.</p>"
+   },
+   {
+    "q": "Quels taux de rebate BackComTrader propose-t-il ?",
+    "a": "<p>Sur le Forex, jusqu’à 100% de la commission IB versée par le broker par lot ; sur la Crypto, jusqu’à 60% des frais de trading — selon le broker et le type de compte. Le taux exact de chaque broker figure dans la liste des brokers et dans le calculateur de rebates de cette page.</p>"
+   },
+   {
+    "q": "Pourquoi obtenir des rebates avec BackComTrader ?",
+    "a": "<p>Vous économisez automatiquement jusqu’à 60% sur vos frais de trading. Exemple : 100 USDT de frais — sans Backcom, vous perdez tout ; avec Backcom, vous récupérez 50–60, ce qui ramène votre coût réel à seulement 40–50. Les rebates sont crédités automatiquement et retirables à tout moment. Compatible avec Binance, Bybit, OKX, BingX… transparent, permanent, sans frais cachés.</p>"
+   },
+   {
+    "q": "Qu’est-ce qu’un rebate (Backcom) ?",
+    "a": "<p>Un rebate (backcom, rebates) est de l’argent qui vous est reversé en fonction de votre volume de trading. Chaque ordre passé chez un broker Crypto/Forex génère des frais ; le broker en reverse une partie sous forme de commission à l’Introducing Broker (IB), et BackComTrader vous en restitue la plus grande partie — automatiquement, de façon transparente et à vie.</p>"
+   },
+   {
+    "q": "Recevoir des rebates affecte-t-il le spread ou les conditions de trading ?",
+    "a": "<p>Non. Un rebate est la commission IB reversée — le spread, le levier, la vitesse d’exécution et toutes les conditions de trading chez le broker restent exactement les mêmes. Vous ne faites que gagner ; vous ne perdez rien.</p>"
+   },
+   {
+    "q": "Où et quand les rebates sont-ils versés ?",
+    "a": "<p>Les rebates sont ajoutés automatiquement à votre portefeuille BackComTrader selon un calendrier (de nombreux brokers paient chaque jour). Vous pouvez les suivre en toute transparence et les retirer à tout moment.</p>"
+   },
+   {
+    "q": "Comment suivre mes rebates ?",
+    "a": "<p>L’application et le tableau de bord BackComTrader affichent vos rebates de façon transparente, par broker et par trade — vous savez toujours exactement combien vous recevez et quand.</p>"
+   },
+   {
+    "q": "Comment obtenir des rebates ?",
+    "a": "<p>Il y a deux grandes façons : (1) Vous n’avez pas encore de compte chez un broker — ouvrez un nouveau compte via le lien de parrainage de BackComTrader ou saisissez le code de parrainage lors de l’inscription. (2) Vous avez déjà un compte — passez votre REF/partenaire (IB) à BackComTrader (variable selon le broker ; certains imposent de contacter le support). Consultez les guides détaillés par broker sous « Liste des plateformes » sur la page d’accueil.</p>"
+   },
+   {
+    "q": "Pendant combien de temps reçois-je des rebates ?",
+    "a": "<p>Inscrivez-vous et activez une seule fois : vous recevez des rebates pour toujours (à vie) sur chaque trade du compte associé, tant qu’il reste actif. Les rebates ne s’arrêtent que si le broker met fin à son programme IB (très rare). Une inscription — des gains pour toujours.</p>"
+   },
+   {
+    "q": "L’inscription entraîne-t-elle des frais supplémentaires ?",
+    "a": "<p>C’est entièrement gratuit — aucun frais caché et aucune condition qui affecte votre compte, vos trades ou votre argent.</p>"
+   },
+   {
+    "q": "Quels brokers BackComTrader prend-il en charge ?",
+    "a": "<p>Crypto : Binance, OKX, Bybit, BingX, Bitget, MEXC, Gate.io, Kucoin et bien d’autres. Forex : Exness, XM, Vantage, HFM et d’autres grands brokers — 19 brokers et plateformes au total.</p>"
+   },
+   {
+    "q": "Puis-je obtenir des rebates si j’ai déjà un compte chez un broker ?",
+    "a": "<p>Oui. Il suffit de passer votre partenaire IB à BackComTrader (pour le Forex) ou d’associer votre UID (pour la Crypto), ou d’ouvrir un nouveau compte via BackComTrader. Nous fournissons des guides détaillés pour chaque broker.</p>"
+   },
+   {
+    "q": "Faut-il un capital important ou un volume minimum pour obtenir des rebates ?",
+    "a": "<p>Non. BackComTrader n’exige aucun volume de trading minimum — vous gagnez des rebates dès votre tout premier trade, que vous tradiez peu ou beaucoup.</p>"
+   },
+   {
+    "q": "En quoi les rebates Crypto et les rebates Forex diffèrent-ils ?",
+    "a": "<p>Sur la Crypto, BackComTrader reverse jusqu’à 60% des frais de trading ; sur le Forex, jusqu’à 100% de la commission IB (selon le broker et le type de compte). Dans les deux cas, c’est automatique, transparent et à vie.</p>"
+   }
+  ],
+  "more": "Afficher 8 questions de plus"
+ },
+ "partner": {
+  "h2a": "Devenez partenaire de",
+  "h2b": "BackComTrader",
+  "p": "Devenez notre partenaire pour apporter une vraie valeur à la communauté des traders — et grandir ensemble.",
+  "ctas": [
+   {
+    "text": "Contactez-nous",
+    "href": "/fr/contact-us"
+   },
+   {
+    "text": "Programme partenaire",
+    "href": "/fr/partner"
+   }
+  ],
+  "note": "Pour les IB, les KOL, les communautés de traders et les brokers.",
+  "achvLabel": "Réalisations de nos partenaires",
+  "achv": [
+   {
+    "img": "/brand/users-3d.webp",
+    "b": "10K+ traders",
+    "s": "font confiance à BackComTrader",
+    "year": ""
+   },
+   {
+    "img": "/brand/handshake-3d.webp",
+    "b": "Partenaire officiel",
+    "s": "de grands brokers Forex",
+    "year": ""
+   },
+   {
+    "img": "/brand/trophy-3d.webp",
+    "b": "Top partenaire Exness",
+    "s": "depuis 2024",
+    "year": "2024"
+   }
+  ],
+  "foot": [
+   "Réalisations de nos partenaires",
+   "10+ brokers partenaires"
+  ],
+  "logos": [
+   {
+    "src": "/brokers/wide/exness.svg",
+    "h": 12
+   },
+   {
+    "src": "/brokers/wide/xm.svg",
+    "h": 12
+   },
+   {
+    "src": "/brokers/wide/vantage.png",
+    "h": 15
+   },
+   {
+    "src": "/brokers/wide/hfm.png",
+    "h": 19
+   },
+   {
+    "src": "/brokers/wide/ecmarkets.png",
+    "h": 18
+   },
+   {
+    "src": "/brokers/wide/icmarkets.png",
+    "h": 12
+   },
+   {
+    "src": "/brokers/wide/vtmarkets.png",
+    "h": 14
+   },
+   {
+    "src": "/brokers/wide/ultima.png",
+    "h": 15
+   },
+   {
+    "src": "/brokers/wide/tickmill.png",
+    "h": 11
+   },
+   {
+    "src": "/brokers/wide/tmgm.png",
+    "h": 11
+   }
+  ],
+  "quick": [
+   {
+    "text": "Voir toutes les promotions",
+    "href": "/fr/bonus"
+   }
+  ],
+  "quickLabel": "Liens rapides"
+ },
+ "tools": {
+  "h2": "Outils de trading",
+  "more": {
+   "text": "Voir plus",
+   "href": "/fr/tools"
+  },
+  "items": [
+   {
+    "text": "Horaires du marché Forex : horloge des sessions en direct",
+    "href": "/fr/tools/forex-market-hours"
+   },
+   {
+    "text": "Calculateur de taille de position — règle des 1% de risque",
+    "href": "/fr/tools/position-size-calculator"
+   },
+   {
+    "text": "Calendrier économique du jour — à votre heure locale",
+    "href": "/fr/tools/economic-calendar"
+   },
+   {
+    "text": "Figures de chandeliers — 44 chandeliers et 9 figures graphiques en flashcards",
+    "href": "/fr/tools/candlestick-patterns"
+   },
+   {
+    "text": "Indice Crypto Fear & Greed du jour",
+    "href": "/fr/tools/fear-greed-index"
+   },
+   {
+    "text": "Comparatif des rebates Forex 2026 — rebate par lot selon le broker",
+    "href": "/fr/so-sanh-hoan-phi-cac-san"
+   },
+   {
+    "text": "Vérifiez si votre compte est rattaché à BackComTrader",
+    "href": "/fr/tools/account-checker"
+   }
+  ]
+ },
+ "calc": {
+  "eyebrow": "Calculateur de rebates",
+  "title": "Combien perdez-vous chaque mois ?",
+  "sub": "Choisissez votre broker et saisissez votre volume de trading pour voir combien vous devriez récupérer.",
+  "feeForex": 7,
+  "feeCrypto": 0.0005,
+  "labelForex": "Lots tradés / mois",
+  "labelCrypto": "Volume de trading / mois",
+  "suffixForex": "lots",
+  "barForex": "Votre taux Backcom",
+  "tileForex": "Backcom / mois",
+  "lossMonth": "Vous passez à côté de ce montant chaque mois",
+  "lossYear": "Vous passez à côté de ce montant chaque année",
+  "brokers": [
+   {
+    "name": "OKX",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/okx?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-okx",
+    "logo": "https://backcom.io/wp-content/uploads/2025/06/okx-logo-300x300.png"
+   },
+   {
+    "name": "Bybit",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/bybit?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bybit",
+    "logo": "https://backcom.io/wp-content/uploads/2025/07/bybit-logo-white-1-300x300.png"
+   },
+   {
+    "name": "BingX",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/bingx?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bingx",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/bingx-300x300.png"
+   },
+   {
+    "name": "Binance",
+    "market": "crypto",
+    "rebate": 30,
+    "perLot": null,
+    "url": "https://go.backcom.io/binance?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-binance",
+    "logo": "https://backcom.io/wp-content/uploads/2025/06/binance-square-300x300.png"
+   },
+   {
+    "name": "Bitget",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/bitget?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bitget",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/bitget-300x300.png"
+   },
+   {
+    "name": "MEXC",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/mexc?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-mexc",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/mexc-square-300x300.png"
+   },
+   {
+    "name": "Gate.io",
+    "market": "crypto",
+    "rebate": 60,
+    "perLot": null,
+    "url": "https://go.backcom.io/gate?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-gate-io",
+    "logo": "https://backcom.io/wp-content/uploads/2025/12/gateio-300x300.png"
+   },
+   {
+    "name": "Kucoin",
+    "market": "crypto",
+    "rebate": 60,
+    "perLot": null,
+    "url": "https://go.backcom.io/kucoin?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-kucoin",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/kucoin-square-300x300.png"
+   },
+   {
+    "name": "Bitunix",
+    "market": "crypto",
+    "rebate": 60,
+    "perLot": null,
+    "url": "https://go.backcom.io/bitunix?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bitunix",
+    "logo": "https://backcom.io/wp-content/uploads/2026/09/bitunix-icon.png"
+   },
+   {
+    "name": "Exness",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 7.96,
+    "url": "https://one.toexness.com/a/bc1000",
+    "logo": "https://backcom.io/wp-content/uploads/2026/01/exness.jpeg"
+   },
+   {
+    "name": "XM",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18,
+    "url": "/fr/go/xm",
+    "logo": "https://backcom.io/wp-content/uploads/2025/12/xm.png"
+   },
+   {
+    "name": "Vantage",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18,
+    "url": "/fr/go/vantage",
+    "logo": "https://backcom.io/wp-content/uploads/2026/03/idQAXq_VIl_logos.jpeg"
+   },
+   {
+    "name": "HFM",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18,
+    "url": "https://go.backcom.io/hfmmarkup?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-hfm",
+    "logo": "https://backcom.io/wp-content/uploads/2025/05/hfm.jpg"
+   },
+   {
+    "name": "ECMarkets",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 38,
+    "url": "https://go.backcom.io/ecmarkets?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-ecmarkets",
+    "logo": "https://backcom.io/wp-content/uploads/2026/04/ec-markets.jpeg"
+   },
+   {
+    "name": "IC Markets",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 4,
+    "url": "https://go.backcom.io/icmarkets?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-icmarkets",
+    "logo": "https://backcom.io/wp-content/uploads/2026/08/ICMarkets.png"
+   },
+   {
+    "name": "VTMarkets",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 12.8,
+    "url": "https://go.backcom.io/vtmarkets?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-vtmarkets",
+    "logo": "https://backcom.io/wp-content/uploads/2026/04/vtmarkets.png"
+   },
+   {
+    "name": "Ultima",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 22.4,
+    "url": "https://go.backcom.io/ultima?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-ultima",
+    "logo": "https://backcom.io/wp-content/uploads/2025/12/ultima.jpeg"
+   },
+   {
+    "name": "Tickmill",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 16,
+    "url": "https://go.backcom.io/tickmill?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-tickmill",
+    "logo": "https://backcom.io/media/2026/11/tickmill-logo.webp"
+   },
+   {
+    "name": "TMGM",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18.4,
+    "url": "https://go.backcom.io/tmgm-standard?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-tmgm",
+    "logo": "https://backcom.io/media/2026/11/tmgm-logo.webp"
+   }
+  ]
+ },
+ "calcUi": {
+  "copy": "Copier",
+  "copied": "Copié",
+  "more": "Voir plus",
+  "allExchanges": "Toutes les plateformes",
+  "consult": "Obtenir une consultation gratuite",
+  "calcBroker": "Choisissez un broker",
+  "calcMonth": "Par mois",
+  "calcYear": "Par an",
+  "calcCta": "Commencer à gagner des rebates",
+  "perLot": "/lot",
+  "faqCta": "Une question ?",
+  "stats": "Chiffres réels",
+  "readMore": "Lire",
+  "allPosts": "Tous les articles",
+  "allBonus": "Toutes les promotions",
+  "quick": "Liens rapides",
+  "heroSub": "Jusqu’à 100% de la commission IB reversés sur le Forex et jusqu’à 60% des frais de trading Crypto avec les codes partenaires BackComTrader — automatique, transparent, à vie."
+ },
+ "ex": {
+  "title": "Choisissez votre broker",
+  "sub": "Inscrivez-vous chez un broker avec le code partenaire de BackComTrader et récupérez jusqu’à 100% de la commission IB, versée automatiquement chaque jour.",
+  "tabs": [
+   {
+    "key": "forex",
+    "label": "Forex"
+   },
+   {
+    "key": "crypto",
+    "label": "Crypto"
+   }
+  ],
+  "note": {
+   "html": "<b>Remarque :</b> BackComTrader est un intermédiaire de rebates indépendant ; nous ne sollicitons aucun investissement et ne promettons aucun rendement. En tant que plateforme internationale, vous êtes responsable du respect des lois de votre pays de résidence. Le trading de Crypto &amp; Forex comporte des risques importants.",
+   "more": "/fr/risk-disclaimer",
+   "moreText": "En savoir plus"
+  },
+  "groups": [
+   {
+    "market": "crypto",
+    "cards": [
+     {
+      "name": "OKX",
+      "href": "/fr/exchange/okx",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/06/okx-logo-300x300.png",
+       "webp": null,
+       "alt": "OKX"
+      },
+      "rating": "4.8",
+      "joined": "1,210 + inscrits",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "VIPBACKCOM",
+       "url": "https://www.okx.com/join/VIPBACKCOM",
+       "label": "Code de parrainage :"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Rebates automatiques :",
+        "val": "20% par heure",
+        "hi": false
+       },
+       {
+        "label": "Rebates hebdomadaires :",
+        "val": "30% le lundi",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Rebates :",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "Quotidien",
+       "method": "Compte sur la plateforme",
+       "minimum": "Aucun minimum",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ S’inscrire",
+        "href": "https://go.backcom.io/okx?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-okx",
+        "primary": true
+       },
+       {
+        "text": "Guide",
+        "href": "/fr/exchange/okx",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Créez votre compte OKX via le lien de parrainage de BackComTrader (code de parrainage : <strong>VIPBACKCOM</strong>).",
+          "Effectuez la vérification KYC (vérification du compte) sur OKX si nécessaire.",
+          "Associez l’UID de votre compte dans l’application BackComTrader afin que chaque trade soit suivi.",
+          "Déposez des fonds et tradez comme d’habitude — vos rebates OKX sont crédités automatiquement."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Ouvrez le lien <strong>Reconnect Users</strong> de BackComTrader et connectez-vous avec le compte OKX que vous utilisez déjà pour le relier à BackComTrader :<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Lien Reconnect Users</span><span class=\"bc-cf-val\"><a href=\"https://okx.com/ul/f1IP61?channelId=25832986&amp;rebindCode=S1XU7W3K\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"okx\" data-track-link=\"rebind\">okx.com/ul/f1IP61?channelId=25832986&amp;rebindCode=S1XU7W3K</a></span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"https://okx.com/ul/f1IP61?channelId=25832986&amp;rebindCode=S1XU7W3K\" data-done=\"Copied\" aria-label=\"Copier : Lien Reconnect Users\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "Une fois la connexion effectuée, attendez l’approbation d’OKX — elle intervient généralement vers <strong>15:00 UTC</strong>.",
+          "Associez l’UID de votre compte dans l’application BackComTrader afin que chaque trade soit suivi.",
+          "Tradez comme d’habitude — les rebates commencent à s’accumuler dès que le lien est confirmé."
+         ]
+        }
+       ],
+       "note": "<strong>Remarque :</strong> si vous vous inscrivez depuis un navigateur, ouvrez un <strong>onglet de navigation privée</strong> pour ne pas perdre le lien de parrainage. L’idéal est de saisir le code de parrainage « <strong>VIPBACKCOM</strong> » lors de votre inscription.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Bybit",
+      "href": "/fr/exchange/bybit",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/07/bybit-logo-white-1-300x300.png",
+       "webp": null,
+       "alt": "Bybit"
+      },
+      "rating": "4.8",
+      "joined": "1,000 + inscrits",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "VIPBACKCOM",
+       "url": "https://partner.bybit.com/b/VIPBACKCOM",
+       "label": "Code de parrainage :"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Rebates automatiques :",
+        "val": "—",
+        "hi": false
+       },
+       {
+        "label": "Rebates hebdomadaires :",
+        "val": "50% le lundi",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Rebates :",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "Chaque lundi",
+       "method": "Compte sur la plateforme",
+       "minimum": "Aucun minimum",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ S’inscrire",
+        "href": "https://go.backcom.io/bybit?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bybit",
+        "primary": true
+       },
+       {
+        "text": "Guide",
+        "href": "/fr/exchange/bybit",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Créez votre compte Bybit via le lien de parrainage de BackComTrader (code de parrainage : <strong>VIPBACKCOM</strong>).",
+          "Effectuez la vérification KYC (vérification du compte) sur Bybit si nécessaire.",
+          "Associez l’UID de votre compte dans l’application BackComTrader afin que chaque trade soit suivi.",
+          "Déposez des fonds et tradez comme d’habitude — vos rebates Bybit sont crédités automatiquement."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Créez un nouveau compte Bybit avec <strong>une nouvelle adresse e-mail</strong> via <a href=\"https://go.backcom.io/bybit?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-bybit\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"bybit\" data-track-link=\"have\">le lien de BackComTrader</a> (code de parrainage : <strong>VIPBACKCOM</strong>).",
+          "Transférez votre vérification KYC (vérification d’identité) de votre ancien compte Bybit vers le nouveau.",
+          "Associez l’UID de votre compte dans l’application BackComTrader afin que chaque trade soit suivi.",
+          "Tradez comme d’habitude — les rebates commencent à s’accumuler dès que le lien est confirmé."
+         ]
+        }
+       ],
+       "note": "<strong>Remarque :</strong> si vous vous inscrivez depuis un navigateur, ouvrez un <strong>onglet de navigation privée</strong> pour ne pas perdre le lien de parrainage. L’idéal est de saisir le code de parrainage « <strong>VIPBACKCOM</strong> » lors de votre inscription.",
+       "haveCodes": [
+        "VIPBACKCOM"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "BingX",
+      "href": "/fr/exchange/bingx",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/bingx-300x300.png",
+       "webp": null,
+       "alt": "BingX"
+      },
+      "rating": "4.6",
+      "joined": "490 + inscrits",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "DEQWVR0B",
+       "url": "https://bingx.com/invite/DEQWVR0B/",
+       "label": "Code de parrainage :"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Rebates automatiques :",
+        "val": "50% par jour",
+        "hi": false
+       },
+       {
+        "label": "Rebates hebdomadaires :",
+        "val": "—",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Rebates :",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "Quotidien",
+       "method": "Compte sur la plateforme",
+       "minimum": "Aucun minimum",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ S’inscrire",
+        "href": "https://go.backcom.io/bingx?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bingx",
+        "primary": true
+       },
+       {
+        "text": "Guide",
+        "href": "/fr/exchange/bingx",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Créez votre compte BingX via le lien de parrainage de BackComTrader (code de parrainage : <strong>DEQWVR0B</strong>).",
+          "Effectuez la vérification KYC (vérification du compte) sur BingX si nécessaire.",
+          "Associez l’UID de votre compte dans l’application BackComTrader afin que chaque trade soit suivi.",
+          "Déposez des fonds et tradez comme d’habitude — vos rebates BingX sont crédités automatiquement."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Créez un nouveau compte BingX avec <strong>une nouvelle adresse e-mail</strong> via <a href=\"https://go.backcom.io/bingx?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-bingx\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"bingx\" data-track-link=\"have\">le lien de BackComTrader</a> (code de parrainage : <strong>DEQWVR0B</strong>).",
+          "Transférez votre vérification KYC (vérification d’identité) de votre ancien compte BingX vers le nouveau.",
+          "Associez l’UID de votre compte dans l’application BackComTrader afin que chaque trade soit suivi.",
+          "Tradez comme d’habitude — les rebates commencent à s’accumuler dès que le lien est confirmé."
+         ]
+        }
+       ],
+       "note": "<strong>Remarque :</strong> si vous vous inscrivez depuis un navigateur, ouvrez un <strong>onglet de navigation privée</strong> pour ne pas perdre le lien de parrainage. L’idéal est de saisir le code de parrainage « <strong>DEQWVR0B</strong> » lors de votre inscription.",
+       "haveCodes": [
+        "DEQWVR0B"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Binance",
+      "href": "/fr/exchange/binance",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/06/binance-square-300x300.png",
+       "webp": null,
+       "alt": "Binance"
+      },
+      "rating": "4.8",
+      "joined": "1,480 + inscrits",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "BCVIP",
+       "url": "https://www.binance.com/join?ref=BCVIP",
+       "label": "Code de parrainage :"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Rebates automatiques :",
+        "val": "—",
+        "hi": false
+       },
+       {
+        "label": "Rebates hebdomadaires :",
+        "val": "30% le lundi",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Rebates :",
+       "val": "jusqu’à 30%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "Chaque lundi",
+       "method": "Compte sur la plateforme",
+       "minimum": "Aucun minimum",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ S’inscrire",
+        "href": "https://go.backcom.io/binance?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-binance",
+        "primary": true
+       },
+       {
+        "text": "Guide",
+        "href": "/fr/exchange/binance",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Créez votre compte Binance via le lien de parrainage de BackComTrader (code de parrainage : <strong>BCVIP</strong>).",
+          "Effectuez la vérification KYC (vérification du compte) sur Binance si nécessaire.",
+          "Associez l’UID de votre compte dans l’application BackComTrader afin que chaque trade soit suivi.",
+          "Déposez des fonds et tradez comme d’habitude — vos rebates Binance sont crédités automatiquement."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ul",
+         "items": [
+          "<strong>Compte créé depuis moins de 30 jours</strong>, sans dépôt, sans trade et sans code de parrainage : ouvrez la <a href=\"https://www.binance.com/en/activity/referral/bind-ref\" target=\"_blank\" rel=\"nofollow noopener\">page de rattachement du parrainage de Binance</a> et saisissez <strong>BCVIP</strong> — inutile de créer un nouveau compte.",
+          "<strong>Compte de plus de 90 jours</strong> n’ayant jamais eu de parrain et sans trade au cours des 90 derniers jours : connectez-vous via <a href=\"https://go.backcom.io/binance?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-binance\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"binance\" data-track-link=\"have\">le lien de BackComTrader</a> et appuyez sur <strong>Bind Now</strong>.",
+          "<strong>Tout autre cas :</strong> Binance ne permet pas de changer de parrain existant, et un nouveau compte ouvert avec la même pièce d’identité peut voir ses rebates annulés par Binance. Écrivez à BackComTrader avant toute autre démarche.",
+          "Une fois le rattachement effectué : associez l’UID de votre compte dans l’application BackComTrader afin que chaque trade soit suivi."
+         ]
+        }
+       ],
+       "note": "<strong>Remarque :</strong> si vous vous inscrivez depuis un navigateur, ouvrez un <strong>onglet de navigation privée</strong> pour ne pas perdre le lien de parrainage. L’idéal est de saisir le code de parrainage « <strong>BCVIP</strong> » lors de votre inscription.",
+       "haveCodes": [
+        "BCVIP"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Bitget",
+      "href": "/fr/exchange/bitget",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/bitget-300x300.png",
+       "webp": null,
+       "alt": "Bitget"
+      },
+      "rating": "4.6",
+      "joined": "740 + inscrits",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "backcom50",
+       "url": "https://partner.bitget.com/bg/backcom50",
+       "label": "Code de parrainage :"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Rebates automatiques :",
+        "val": "20% par jour",
+        "hi": false
+       },
+       {
+        "label": "Rebates hebdomadaires :",
+        "val": "30% le lundi",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Rebates :",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "Quotidien",
+       "method": "Compte sur la plateforme",
+       "minimum": "Aucun minimum",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ S’inscrire",
+        "href": "https://go.backcom.io/bitget?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bitget",
+        "primary": true
+       },
+       {
+        "text": "Guide",
+        "href": "/fr/exchange/bitget",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Créez votre compte Bitget via le lien de parrainage de BackComTrader (code de parrainage : <strong>BACKCOM50</strong>).",
+          "Effectuez la vérification KYC (vérification du compte) sur Bitget si nécessaire.",
+          "Associez l’UID de votre compte dans l’application BackComTrader afin que chaque trade soit suivi.",
+          "Déposez des fonds et tradez comme d’habitude — vos rebates Bitget sont crédités automatiquement."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Les comptes créés auparavant sont généralement liés à un autre parrain — dans la plupart des cas, vous devez ouvrir un nouveau compte Bitget via le lien de BackComTrader (code : <strong>BACKCOM50</strong>) avec une nouvelle adresse e-mail.",
+          "Effectuez la vérification KYC avec votre carte d’identité nationale / permis de conduire / passeport.",
+          "Envoyez votre UID Bitget au support BackComTrader afin que nous puissions confirmer que le compte est correctement associé.",
+          "Tradez comme d’habitude — les rebates commencent à s’accumuler dès que le lien est confirmé."
+         ]
+        }
+       ],
+       "note": "<strong>Remarque :</strong> si vous vous inscrivez depuis un navigateur, ouvrez un <strong>onglet de navigation privée</strong> pour ne pas perdre le lien de parrainage. L’idéal est de saisir le code de parrainage « <strong>BACKCOM50</strong> » lors de votre inscription.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "MEXC",
+      "href": "/fr/exchange/mexc",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/mexc-square-300x300.png",
+       "webp": null,
+       "alt": "MEXC"
+      },
+      "rating": "4.4",
+      "joined": "580 + inscrits",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "mexc-backcomio",
+       "url": "https://www.mexc.com/acquisition/custom-sign-up?shareCode=mexc-backcomio",
+       "label": "Code de parrainage :"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Rebates automatiques :",
+        "val": "20% par jour",
+        "hi": false
+       },
+       {
+        "label": "Rebates hebdomadaires :",
+        "val": "30% le lundi",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Rebates :",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "Quotidien",
+       "method": "Compte sur la plateforme",
+       "minimum": "Aucun minimum",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ S’inscrire",
+        "href": "https://go.backcom.io/mexc?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-mexc",
+        "primary": true
+       },
+       {
+        "text": "Guide",
+        "href": "/fr/exchange/mexc",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Créez votre compte MEXC via le lien de parrainage de BackComTrader (code de parrainage : <strong>mexc-backcomio</strong>).",
+          "Effectuez la vérification KYC (vérification du compte) sur MEXC si nécessaire.",
+          "Associez l’UID de votre compte dans l’application BackComTrader afin que chaque trade soit suivi.",
+          "Déposez des fonds et tradez comme d’habitude — vos rebates MEXC sont crédités automatiquement."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ul",
+         "items": [
+          "<strong>Compte créé depuis moins de 30 jours</strong> et sans parrain : allez dans le Centre d’aide → <a href=\"https://www.mexc.com/support/bind-inviter\" target=\"_blank\" rel=\"nofollow noopener\">Rattachement autonome du parrain</a>, saisissez <strong>mexc-backcomio</strong>, appuyez sur <strong>Confirm Linking</strong>, puis vérifiez dans My Invites → My Referrer. En cas d’échec, contactez le support MEXC avant le 30e jour.",
+          "<strong>Compte plus ancien, ou ayant déjà un parrain :</strong> créez un second compte MEXC via <a href=\"https://go.backcom.io/mexc?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-mexc\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"mexc\" data-track-link=\"have\">le lien de BackComTrader</a> avec une autre adresse e-mail ou un autre numéro de téléphone et effectuez la vérification KYC avec votre propre pièce d’identité (MEXC autorise jusqu’à 2 comptes vérifiés par personne). Transférez vos fonds et tradez sur le nouveau compte.",
+          "Associez l’UID de votre compte dans l’application BackComTrader afin que chaque trade soit suivi."
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>Remarque :</strong> ne tradez pas entre vos deux comptes MEXC."
+        }
+       ],
+       "note": "<strong>Remarque :</strong> si vous vous inscrivez depuis un navigateur, ouvrez un <strong>onglet de navigation privée</strong> pour ne pas perdre le lien de parrainage. L’idéal est de saisir le code de parrainage « <strong>mexc-backcomio</strong> » lors de votre inscription.",
+       "haveCodes": [
+        "mexc-backcomio"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Gate.io",
+      "href": "/fr/exchange/gate-io",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/12/gateio-300x300.png",
+       "webp": null,
+       "alt": "Gate.io"
+      },
+      "rating": "4.6",
+      "joined": "430 + inscrits",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "BACKCOMTRADER",
+       "url": "https://www.gate.com/share/BCGLOBAL",
+       "label": "Code de parrainage :"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Rebates automatiques :",
+        "val": "20% par jour",
+        "hi": false
+       },
+       {
+        "label": "Rebates hebdomadaires :",
+        "val": "40% le lundi",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Rebates :",
+       "val": "60%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "Quotidien",
+       "method": "Compte sur la plateforme",
+       "minimum": "Aucun minimum",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ S’inscrire",
+        "href": "https://go.backcom.io/gate?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-gate-io",
+        "primary": true
+       },
+       {
+        "text": "Guide",
+        "href": "/fr/exchange/gate-io",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Créez votre compte Gate.io via le lien de parrainage de BackComTrader (code de parrainage : <strong>BACKCOMTRADER</strong>).",
+          "Effectuez la vérification KYC (vérification du compte) sur Gate.io si nécessaire.",
+          "Associez l’UID de votre compte dans l’application BackComTrader afin que chaque trade soit suivi.",
+          "Déposez des fonds et tradez comme d’habitude — vos rebates Gate.io sont crédités automatiquement."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Gate ne permet pas d’ajouter ni de changer de parrain après l’inscription. Créez un nouveau compte Gate via <a href=\"https://go.backcom.io/gate?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-gate-io\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"gate-io\" data-track-link=\"have\">le lien de BackComTrader</a> (code de parrainage : <strong>BACKCOMTRADER</strong>) avec une autre adresse e-mail ou un autre numéro de téléphone.",
+          "Effectuez la vérification KYC sur le nouveau compte. Si Gate la refuse parce que votre pièce d’identité est déjà utilisée sur l’ancien compte : retirez tous vos fonds, supprimez l’ancien compte (Account Center → Security → Manage Account → Delete Account), puis refaites la vérification KYC.",
+          "Associez l’UID de votre compte dans l’application BackComTrader afin que chaque trade soit suivi."
+         ]
+        }
+       ],
+       "note": "<strong>Remarque :</strong> si vous vous inscrivez depuis un navigateur, ouvrez un <strong>onglet de navigation privée</strong> pour ne pas perdre le lien de parrainage. L’idéal est de saisir le code de parrainage « <strong>BACKCOMTRADER</strong> » lors de votre inscription.",
+       "haveCodes": [
+        "BACKCOMTRADER"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Kucoin",
+      "href": "/fr/exchange/kucoin",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/kucoin-square-300x300.png",
+       "webp": null,
+       "alt": "Kucoin"
+      },
+      "rating": "4.6",
+      "joined": "370 + inscrits",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "VIPBACKCOM",
+       "url": "https://www.kucoin.com/r/af/VIPBACKCOM",
+       "label": "Code de parrainage :"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Rebates automatiques :",
+        "val": "60% par jour",
+        "hi": false
+       },
+       {
+        "label": "Rebates hebdomadaires :",
+        "val": "—",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Rebates :",
+       "val": "60%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "Quotidien",
+       "method": "Compte sur la plateforme",
+       "minimum": "Aucun minimum",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ S’inscrire",
+        "href": "https://go.backcom.io/kucoin?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-kucoin",
+        "primary": true
+       },
+       {
+        "text": "Guide",
+        "href": "/fr/exchange/kucoin",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Créez votre compte Kucoin via le lien de parrainage de BackComTrader (code de parrainage : <strong>VIPBACKCOM</strong>).",
+          "Effectuez la vérification KYC (vérification du compte) sur Kucoin si nécessaire.",
+          "Associez l’UID de votre compte dans l’application BackComTrader afin que chaque trade soit suivi.",
+          "Déposez des fonds et tradez comme d’habitude — vos rebates Kucoin sont crédités automatiquement."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Créez un nouveau compte KuCoin avec <strong>une nouvelle adresse e-mail</strong> via <a href=\"https://go.backcom.io/kucoin?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-kucoin\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"kucoin\" data-track-link=\"have\">le lien de BackComTrader</a> (code de parrainage : <strong>VIPBACKCOM</strong>).",
+          "Effectuez la vérification KYC (vérification d’identité) sur le nouveau compte.",
+          "Associez l’UID de votre compte dans l’application BackComTrader afin que chaque trade soit suivi.",
+          "Tradez comme d’habitude — les rebates commencent à s’accumuler dès que le lien est confirmé."
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>Remarque :</strong> KuCoin n’autorise qu’un seul compte vérifié par pièce d’identité. Si la vérification KYC du nouveau compte est refusée, contactez le support KuCoin."
+        }
+       ],
+       "note": "<strong>Remarque :</strong> si vous vous inscrivez depuis un navigateur, ouvrez un <strong>onglet de navigation privée</strong> pour ne pas perdre le lien de parrainage. L’idéal est de saisir le code de parrainage « <strong>VIPBACKCOM</strong> » lors de votre inscription.",
+       "haveCodes": [
+        "VIPBACKCOM"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Bitunix",
+      "href": "/fr/exchange/bitunix",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/09/bitunix-icon.png",
+       "webp": null,
+       "alt": "Bitunix"
+      },
+      "rating": "",
+      "joined": "",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "vipbackcom",
+       "url": "https://www.bitunix.com/register?vipCode=vipbackcom",
+       "label": "Code de parrainage :"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Rebates automatiques :",
+        "val": "60% instantané",
+        "hi": false
+       },
+       {
+        "label": "Rebates hebdomadaires :",
+        "val": "—",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Rebates :",
+       "val": "60%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": null,
+       "method": "Compte sur la plateforme",
+       "minimum": "Aucun minimum",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ S’inscrire",
+        "href": "https://go.backcom.io/bitunix?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bitunix",
+        "primary": true
+       },
+       {
+        "text": "Guide",
+        "href": "/fr/exchange/bitunix",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Créez votre compte Bitunix via le lien de parrainage de BackComTrader (code de parrainage : <strong>vipbackcom</strong>).",
+          "Effectuez la vérification KYC (vérification du compte) sur Bitunix si nécessaire.",
+          "Associez l’UID de votre compte dans l’application BackComTrader afin que chaque trade soit suivi.",
+          "Déposez des fonds et tradez comme d’habitude — vos rebates Bitunix sont crédités automatiquement."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Créez un nouveau compte Bitunix avec <strong>une nouvelle adresse e-mail</strong> via <a href=\"https://go.backcom.io/bitunix?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-bitunix\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"bitunix\" data-track-link=\"have\">le lien de BackComTrader</a> (code de parrainage : <strong>vipbackcom</strong>).",
+          "Effectuez la vérification KYC (vérification d’identité) sur le nouveau compte.",
+          "Associez l’UID de votre compte dans l’application BackComTrader afin que chaque trade soit suivi.",
+          "Tradez comme d’habitude — les rebates commencent à s’accumuler dès que le lien est confirmé."
+         ]
+        }
+       ],
+       "note": "<strong>Remarque :</strong> si vous vous inscrivez depuis un navigateur, ouvrez un <strong>onglet de navigation privée</strong> pour ne pas perdre le lien de parrainage. L’idéal est de saisir le code de parrainage « <strong>vipbackcom</strong> » lors de votre inscription.",
+       "haveCodes": [
+        "vipbackcom"
+       ],
+       "openNew": null
+      },
+      "links": []
+     }
+    ],
+    "notice": null,
+    "all": null
+   },
+   {
+    "market": "forex",
+    "cards": [
+     {
+      "name": "Exness",
+      "href": "/fr/broker/exness",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/01/exness-300x300.jpeg",
+       "webp": null,
+       "alt": "Exness"
+      },
+      "rating": "4.8",
+      "joined": "1,250 + inscrits",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "bc1000",
+       "url": "https://one.toexness.com/a/bc1000",
+       "label": "Code de parrainage :"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Paiement :",
+        "val": "Quotidien",
+        "hi": false
+       },
+       {
+        "label": "Mécanisme :",
+        "val": "Jusqu’à $34/lot",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom :",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "Multi-actifs",
+       "payout": "Quotidien",
+       "method": "Compte de trading",
+       "minimum": "Aucun minimum",
+       "currency": "USD/USC",
+       "time": "Tôt le matin (UTC), chaque jour"
+      },
+      "cta": [
+       {
+        "text": "+ S’inscrire",
+        "href": "https://one.toexness.com/a/bc1000",
+        "primary": true
+       },
+       {
+        "text": "Guide",
+        "href": "/fr/broker/exness",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "bMIuK2nJ0fk",
+        "title": "Comment ouvrir un nouveau compte Exness pour des rebates quotidiens à 100%"
+       },
+       "have": {
+        "id": "g_Tc_Kw1SdM",
+        "title": "Comment transférer votre IB Exness vers BackComTrader pour obtenir des rebates"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Créez votre compte Exness via le lien de parrainage de BackComTrader (code de parrainage : <strong>bc1000</strong>).",
+          "Effectuez la vérification KYC (vérification du compte) avec l’un de ces trois documents : carte d’identité nationale, permis de conduire ou passeport.",
+          "Déposez des fonds et tradez comme d’habitude — vos rebates Exness sont crédités automatiquement, directement sur votre compte de trading."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "p",
+         "html": "Option 1 — Recommandé : ouvrir un nouveau compte avec une autre adresse e-mail"
+        },
+        {
+         "kind": "ol",
+         "items": [
+          "Créez un nouveau compte Exness via le lien de parrainage de BackComTrader (code : <strong>bc1000</strong>) avec une nouvelle adresse e-mail.",
+          "Effectuez la vérification KYC avec votre carte d’identité nationale / permis de conduire / passeport. Exness vous permet d’utiliser le même numéro de téléphone et les mêmes documents de vérification pour plusieurs comptes Exness (un e-mail par compte) — une nouvelle adresse e-mail suffit donc pour commencer à gagner des rebates.",
+          "Déposez des fonds et tradez comme d’habitude."
+         ]
+        },
+        {
+         "kind": "p",
+         "html": "Option 2 — Changer de partenaire (changement d’IB) si vous ne souhaitez pas de nouveau compte"
+        },
+        {
+         "kind": "ol",
+         "items": [
+          "Connectez-vous à votre compte Exness, allez dans <strong>Profil</strong>, puis choisissez <strong>Live Chat</strong>.",
+          "Envoyez la commande <strong>« Change partner »</strong> pour demander un changement de code partenaire.",
+          "Cliquez sur le lien envoyé par le BOT pour ouvrir le panneau de changement de partenaire ; connectez-vous à Exness, puis revenez et cliquez encore une fois sur le lien.",
+          "Choisissez le motif <strong>« Trading signals »</strong> et collez le lien partenaire : https://one.toexness.com/a/bc1000.",
+          "Cliquez sur <strong>Envoyer</strong> et attendez l’examen par Exness — l’e-mail de résultat arrive généralement sous 3 jours ouvrés. Exness peut approuver ou refuser un changement de partenaire.",
+          "Une fois l’approbation d’Exness obtenue, ouvrez un nouveau compte MT4/MT5 et tradez dessus pour gagner du Backcom."
+         ]
+        }
+       ],
+       "note": "<strong>Remarque :</strong> si vous vous inscrivez depuis un navigateur, ouvrez un <strong>onglet de navigation privée</strong> pour ne pas perdre le lien de parrainage. L’idéal est de <strong>saisir le code de parrainage « bc1000 »</strong> lors de votre inscription.",
+       "haveCodes": [
+        "bc1000"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "XM",
+      "href": "/fr/broker/xm",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/12/xm-300x300.png",
+       "webp": null,
+       "alt": "XM"
+      },
+      "rating": "4.6",
+      "joined": "900 + inscrits",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "BACKCOMTRADER",
+       "url": "/fr/go/xm",
+       "label": "Code de parrainage :"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Paiement :",
+        "val": "Quotidien",
+        "hi": false
+       },
+       {
+        "label": "Mécanisme :",
+        "val": "Jusqu’à $81/lot",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom :",
+       "val": "90%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "Market Maker",
+       "payout": "Quotidien",
+       "method": "Mon portefeuille",
+       "minimum": "Aucun minimum",
+       "currency": "USD",
+       "time": "01:00–02:00 UTC, chaque jour"
+      },
+      "cta": [
+       {
+        "text": "+ S’inscrire",
+        "href": "/fr/go/xm",
+        "primary": true
+       },
+       {
+        "text": "Guide",
+        "href": "/fr/broker/xm",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "Tfdsutld3tI",
+        "title": "Comment ouvrir un nouveau compte XM pour recevoir des rebates"
+       },
+       "have": {
+        "id": "mkY9HPpGlGY",
+        "title": "Comment créer un nouveau compte MT4/MT5 chez XM pour recevoir des rebates"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Créez un compte XM via le lien de parrainage de BackComTrader (code de parrainage : <strong>BACKCOMTRADER</strong>).",
+          "<strong>Effectuez la vérification KYC (vérification du compte)</strong> avec l’un de ces trois documents : carte d’identité nationale, permis de conduire ou passeport.",
+          "Alimentez votre compte et tradez comme d’habitude."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Ouvrez un nouveau compte de trading XM dans la section <strong>Account Overview</strong>.",
+          "Choisissez votre plateforme de trading et votre type de compte.",
+          "Configurez le compte et saisissez le code de parrainage <strong>BACKCOMTRADER</strong> pour recevoir le rebate maximal autorisé par XM (<strong>90%</strong> de la commission IB).",
+          "Créez un mot de passe pour l’ID du nouveau compte de trading.",
+          "Finalisez et confirmez le programme Backcom XM."
+         ]
+        }
+       ],
+       "note": "<strong>Remarque :</strong> si vous vous inscrivez depuis un navigateur, ouvrez un <strong>onglet de navigation privée</strong> pour ne pas perdre le lien de parrainage. L’idéal est de <strong>saisir le code de parrainage « BACKCOMTRADER »</strong> lors de votre inscription.",
+       "haveCodes": [
+        "BACKCOMTRADER"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Vantage",
+      "href": "/fr/broker/vantage",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/03/idQAXq_VIl_logos.webp",
+       "webp": null,
+       "alt": "Vantage"
+      },
+      "rating": "4.5",
+      "joined": "390 + inscrits",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "backcomtrader",
+       "url": "https://www.vantagemarkets.com/vi/open-live-account/?affid=MzIzNjAxODY=&invitecode=backcomtrader",
+       "label": "Code de parrainage :"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Paiement :",
+        "val": "Quotidien",
+        "hi": false
+       },
+       {
+        "label": "Mécanisme :",
+        "val": "Jusqu’à $18/lot",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom :",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "ECN",
+       "payout": "Quotidien",
+       "method": "Compte de trading",
+       "minimum": "Aucun minimum",
+       "currency": "USD",
+       "time": "02:00–04:00 UTC, chaque jour"
+      },
+      "cta": [
+       {
+        "text": "+ S’inscrire",
+        "href": "/fr/go/vantage",
+        "primary": true
+       },
+       {
+        "text": "Guide",
+        "href": "/fr/broker/vantage",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "eTprwd0wEQs",
+        "title": "Comment ouvrir un compte Vantage pour des rebates quotidiens allant jusqu’à 100%"
+       },
+       "have": {
+        "id": "10tATrtWMes",
+        "title": "Comment transférer votre IB Vantage vers BackComTrader pour des rebates quotidiens à 100%"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Créez un compte Vantage via le lien de parrainage de BackComTrader (code de parrainage <strong>backcomtrader</strong>).",
+          "<strong>Effectuez la vérification KYC (vérification du compte)</strong> avec l’un de ces trois documents : carte d’identité nationale, permis de conduire ou passeport.",
+          "Alimentez votre compte et tradez comme d’habitude."
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>Remarque importante :</strong> le compte <strong>Cent</strong> chez Vantage ne prend PAS en charge les rebates. Si vous utilisez un compte Cent, ouvrez un compte <strong>Standard</strong> ou <strong>RAW ECN</strong> supplémentaire pour gagner du Backcom, puis envoyez l’ID du compte récepteur à notre équipe de support afin que le rebate soit versé sur le bon compte."
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Depuis <strong>l’adresse e-mail exacte enregistrée sur votre compte Vantage</strong>, envoyez l’e-mail de changement de partenaire (appuyez sur un bouton pour copier chaque champ) :<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">À</span><span class=\"bc-cf-val\">vietnam.support@vantagemarkets.com</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"vietnam.support@vantagemarkets.com\" data-done=\"Copied\" aria-label=\"Copier : À\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Objet</span><span class=\"bc-cf-val\">Change Account Owner</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Change Account Owner\" data-done=\"Copied\" aria-label=\"Copier : Objet\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Message</span><span class=\"bc-cf-val\">Hi team, Please move my account under IB 32360186</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Hi team, Please move my account under IB 32360186\" data-done=\"Copied\" aria-label=\"Copier : Message\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "Après l’envoi de l’e-mail, <strong>communiquez votre adresse e-mail à l’équipe de support BackComTrader</strong> afin que nous puissions nous coordonner avec le broker et obtenir l’approbation au plus vite."
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>Remarque importante :</strong> le compte <strong>Cent</strong> chez Vantage ne prend PAS en charge les rebates. Si vous utilisez un compte Cent, ouvrez un compte <strong>Standard</strong> ou <strong>RAW ECN</strong> supplémentaire pour gagner du Backcom, puis envoyez l’ID du compte récepteur à notre équipe de support afin que le rebate soit versé sur le bon compte."
+        }
+       ],
+       "note": "<strong>Remarque :</strong> si vous vous inscrivez depuis un navigateur, ouvrez un <strong>onglet de navigation privée</strong> pour ne pas perdre le lien de parrainage. L’idéal est de <strong>saisir le code de parrainage « backcomtrader »</strong> lors de votre inscription.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "standard",
+        "label": "Standard",
+        "spread": "Normal",
+        "url": "/fr/go/vantage",
+        "code": "backcomtrader",
+        "perLot": "$10/lot",
+        "best": false,
+        "ib": "32360186"
+       },
+       {
+        "key": "high_rebate",
+        "label": "Rebate élevé",
+        "spread": "32-36",
+        "url": "/fr/go/vantage",
+        "code": "backcomtrader",
+        "perLot": "$18/lot",
+        "best": true,
+        "ib": "32360186"
+       }
+      ]
+     },
+     {
+      "name": "HFM",
+      "href": "/fr/broker/hfm",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/05/hfm-300x300.jpg",
+       "webp": null,
+       "alt": "HFM"
+      },
+      "rating": "4.5",
+      "joined": "580 + inscrits",
+      "hot": false,
+      "priority": true,
+      "code": {
+       "code": "p9o7f2ai25",
+       "url": "https://register.hfreg-vn.com/sv/vn/new-live-account/?refid=30513100&acid=p9o7f2ai25",
+       "label": "Code de parrainage :"
+      },
+      "code2": {
+       "code": "30513100",
+       "label": "Code partenaire (ID IB)"
+      },
+      "rows": [
+       {
+        "label": "Paiement :",
+        "val": "Quotidien",
+        "hi": false
+       },
+       {
+        "label": "Mécanisme :",
+        "val": "Jusqu’à $18/lot",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom :",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "Hybride",
+       "payout": "Quotidien",
+       "method": "Compte de trading",
+       "minimum": "Aucun minimum",
+       "currency": "USD",
+       "time": "Matin"
+      },
+      "cta": [
+       {
+        "text": "+ S’inscrire",
+        "href": "https://go.backcom.io/hfmmarkup?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-hfm",
+        "primary": true
+       },
+       {
+        "text": "Guide",
+        "href": "/fr/broker/hfm",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "TQRbnt-2XEQ",
+        "title": "Comment ouvrir un nouveau compte HFM pour recevoir des rebates"
+       },
+       "have": {
+        "id": "m-flMkIyMsM",
+        "title": "Comment passer votre IB HFM à BackComTrader pour obtenir des rebates"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Créez un compte HFM via le lien de parrainage de BackComTrader. HFM propose <strong>2 types de liens</strong> avec des spreads différents : <strong>No Markup</strong> (spread standard — Backcom <strong>$12/lot</strong>) et <strong>Markup 1</strong> (spread SP43 — Backcom <strong>$18/lot</strong>) — choisissez celui qui correspond à votre stratégie de trading.",
+          "<strong>Effectuez la vérification KYC (vérification du compte)</strong> avec l’un de ces trois documents : carte d’identité nationale, permis de conduire ou passeport.",
+          "Alimentez votre compte et tradez comme d’habitude."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Ouvrez l’application HFM et allez dans <strong>Set Partner &amp; Campaign ID</strong>.",
+          "Saisissez le Partner ID <strong>30513100</strong>. Pour le taux du lien Markup 1, saisissez aussi le Campaign ID <strong>p9o7f2ai25</strong> ; laissez-le vide pour le lien No Markup. Confirmez.",
+          "Ouvrez un <strong>nouveau compte de trading</strong> dans ce portefeuille — seuls les comptes ouverts après le changement de partenaire donnent droit aux rebates HFM. Besoin d’une vérification ? Écrivez au support BackComTrader sur WhatsApp ou Telegram (@backcomtrader_vn)."
+         ]
+        }
+       ],
+       "note": "<strong>Remarque :</strong> si vous vous inscrivez depuis un navigateur, ouvrez un <strong>onglet de navigation privée</strong> pour ne pas perdre le lien de parrainage. L’idéal est de <strong>saisir le code de parrainage du type de lien choisi</strong> sous Choose Your HFM Rebates Link lors de votre inscription.",
+       "haveCodes": [
+        "30513100",
+        "p9o7f2ai25"
+       ],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "no_markup",
+        "label": "Sans markup",
+        "spread": "Normal",
+        "url": "https://go.backcom.io/hfm?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-hfm",
+        "code": "30513100",
+        "perLot": "$12/lot",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_1",
+        "label": "Markup 1",
+        "spread": "SP43",
+        "url": "https://go.backcom.io/hfmmarkup?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-hfm",
+        "code": "p9o7f2ai25",
+        "perLot": "$18/lot",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "ECMarkets",
+      "href": "/fr/broker/ecmarkets",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/04/ec-markets-300x300.jpeg",
+       "webp": null,
+       "alt": "ECMarkets"
+      },
+      "rating": "4.4",
+      "joined": "190 + inscrits",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "U4J3H",
+       "url": "https://go.backcom.io/ecmarkets",
+       "label": "Code de parrainage :"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Paiement :",
+        "val": "Instantané",
+        "hi": false
+       },
+       {
+        "label": "Mécanisme :",
+        "val": "Jusqu’à $38/lot",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom :",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5"
+       ],
+       "type": "ECN",
+       "payout": "Instantané",
+       "method": "Portefeuille IB dans l’espace client EC Markets",
+       "minimum": "Aucun minimum",
+       "currency": null,
+       "time": "Quelques minutes après la clôture de l’ordre"
+      },
+      "cta": [
+       {
+        "text": "+ S’inscrire",
+        "href": "https://go.backcom.io/ecmarkets?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-ecmarkets",
+        "primary": true
+       },
+       {
+        "text": "Guide",
+        "href": "/fr/broker/ecmarkets",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "djvEbJCScak",
+        "title": "Comment ouvrir un nouveau compte EC Markets pour recevoir des rebates"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Créez un compte ECMarkets via le lien de parrainage de BackComTrader. ECMarkets propose <strong>3 types de liens</strong> avec des spreads différents : <strong>No Markup</strong> (rebate de <strong>$18/lot</strong>), <strong>Markup 1</strong> (+1 pip — <strong>$28/lot</strong>) et <strong>Markup 2</strong> (+2 pips — <strong>$38/lot</strong>) — choisissez celui qui correspond à votre stratégie.",
+          "<strong>Effectuez la vérification KYC</strong> avec l’un de ces documents : carte d’identité nationale, permis de conduire ou passeport.",
+          "Déposez des fonds et tradez comme d’habitude.",
+          "Contactez l’équipe de support BackComTrader (Telegram) pour faire configurer les rebates automatiques."
+         ]
+        }
+       ],
+       "have": [],
+       "note": "<strong>Remarque :</strong> si vous vous inscrivez depuis un navigateur, ouvrez un <strong>onglet de navigation privée</strong> pour ne pas perdre le lien de parrainage. L’idéal est de <strong>saisir le code de parrainage du type de lien choisi</strong> sous Choose Backcom Link ECMarkets lors de votre inscription.",
+       "haveCodes": [],
+       "openNew": "EC Markets permet à une même personne de faire vérifier plusieurs comptes (KYC), il n’est donc pas nécessaire de changer de partenaire. Ouvrez un nouveau compte via le lien BackComTrader et effectuez la vérification KYC comme d’habitude pour commencer à gagner des rebates."
+      },
+      "links": [
+       {
+        "key": "no_markup",
+        "label": "Sans markup",
+        "spread": "Normal",
+        "url": "https://go.backcom.io/ecmarkets-no-markup?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ecmarkets",
+        "code": "U4J3H",
+        "perLot": "$18/lot",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_1",
+        "label": "Markup 1",
+        "spread": "+1 pip",
+        "url": "https://go.backcom.io/ecmarkets-markup-1?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ecmarkets",
+        "code": "8JKS7",
+        "perLot": "$28/lot",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_2",
+        "label": "Markup 2",
+        "spread": "+2 pip",
+        "url": "https://go.backcom.io/ecmarkets?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ecmarkets",
+        "code": "8M5BL",
+        "perLot": "$38/lot",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "IC Markets",
+      "href": "/fr/broker/icmarkets",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/08/ICMarkets-300x300.png",
+       "webp": null,
+       "alt": "IC Markets"
+      },
+      "rating": "4.6",
+      "joined": "150 + inscrits",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "95095",
+       "url": "https://ic.com/?camp=95095",
+       "label": "Code de parrainage :"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Paiement :",
+        "val": "Mensuel",
+        "hi": false
+       },
+       {
+        "label": "Mécanisme :",
+        "val": "Jusqu’à $4/lot",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom :",
+       "val": "$4 / lot"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "ECN",
+       "payout": "Mensuel",
+       "method": "Portefeuille BackComTrader",
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ S’inscrire",
+        "href": "https://go.backcom.io/icmarkets?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-icmarkets",
+        "primary": true
+       },
+       {
+        "text": "Guide",
+        "href": "/fr/broker/icmarkets",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "HGNA5lq36ro",
+        "title": "Comment ouvrir un nouveau compte IC Markets pour recevoir des rebates"
+       },
+       "have": {
+        "id": "SL4VmckipVE",
+        "title": "Comment passer votre IB IC Markets à BackComTrader pour obtenir des rebates"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Créez un compte IC Markets via le lien de parrainage de BackComTrader (code partenaire : <strong>95095</strong>).",
+          "<strong>Effectuez la vérification KYC</strong> avec l’un de ces documents : carte d’identité nationale, permis de conduire ou passeport.",
+          "Déposez des fonds et tradez comme d’habitude — rien d’autre n’est nécessaire pour que les rebates soient suivis.",
+          "Les rebates sont crédités sur votre portefeuille BackComTrader <strong>chaque mois, en début de mois</strong>."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Depuis <strong>l’adresse e-mail exacte enregistrée sur votre compte IC Markets</strong>, envoyez une demande de transfert d’IB (cliquez pour copier) :<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Destinataire</span><span class=\"bc-cf-val\">partners.apac@ic.com</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"partners.apac@ic.com\" data-done=\"Copied\" aria-label=\"Copier : Destinataire\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Objet</span><span class=\"bc-cf-val\">Request to link IB 95095</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Request to link IB 95095\" data-done=\"Copied\" aria-label=\"Copier : Objet\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Message</span><span class=\"bc-cf-val\">I would like to link my account profile to IB 95095 and unlink it from my current IB (if any).</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"I would like to link my account profile to IB 95095 and unlink it from my current IB (if any).\" data-done=\"Copied\" aria-label=\"Copier : Message\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "Après l’envoi de l’e-mail, <strong>communiquez cette même adresse e-mail à l’équipe de support BackComTrader</strong> (<a href=\"https://backcom.io/fr/contact-us\">contactez-nous ici</a>) afin que nous puissions relancer le broker et obtenir une approbation rapide.",
+          "Dès qu’IC Markets confirme le rattachement à l’IB <strong>95095</strong>, chaque ordre clôturé à partir de ce moment donne droit à des rebates."
+         ]
+        }
+       ],
+       "note": "<strong>Remarque :</strong> si vous vous inscrivez depuis un navigateur, ouvrez un <strong>onglet de navigation privée</strong> pour ne pas perdre le lien de parrainage. L’idéal est de <strong>saisir le code de parrainage « 95095 »</strong> lors de votre inscription.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "VTMarkets",
+      "href": "/fr/broker/vtmarkets",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/04/vtmarkets.png",
+       "webp": null,
+       "alt": "VTMarkets"
+      },
+      "rating": "4.5",
+      "joined": "290 + inscrits",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "0kpZyuRX",
+       "url": "https://vtm.pro/la5-com/vi/0kpZyuRX",
+       "label": "Code de parrainage :"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Paiement :",
+        "val": "Quotidien",
+        "hi": false
+       },
+       {
+        "label": "Mécanisme :",
+        "val": "Jusqu’à $64/lot",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom :",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5"
+       ],
+       "type": "ECN",
+       "payout": "Quotidien",
+       "method": null,
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ S’inscrire",
+        "href": "https://go.backcom.io/vtmarkets?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-vtmarkets",
+        "primary": true
+       },
+       {
+        "text": "Guide",
+        "href": "/fr/broker/vtmarkets",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "aQRmmTDcdFw",
+        "title": "Comment ouvrir un nouveau compte VT Markets pour recevoir des rebates"
+       },
+       "have": {
+        "id": "J0FVsGg9o0Y",
+        "title": "Comment passer votre IB VT Markets à BackComTrader pour obtenir des rebates"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Créez un compte VTMarkets via le lien de parrainage de BackComTrader — choisissez le lien <strong>STP</strong>, <strong>MVP</strong> ou <strong>EXP</strong> sous <strong>Choose Backcom Link VTMarkets</strong> ; chaque lien possède son propre code de parrainage.",
+          "<strong>Effectuez la vérification KYC</strong> avec l’un de ces documents : carte d’identité nationale, permis de conduire ou passeport.",
+          "Déposez des fonds et tradez comme d’habitude.",
+          "Contactez l’équipe de support BackComTrader (Telegram) pour faire configurer les rebates automatiques."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "<strong>Vérifiez votre IB actuel</strong> — les comptes créés auparavant sont généralement rattachés à un autre IB ; vous devrez peut-être ouvrir un nouveau compte de trading ou transférer votre IB vers BackComTrader.",
+          "<strong>Contactez l’équipe de support BackComTrader</strong> (Telegram) avec l’adresse e-mail enregistrée sur votre compte VT Markets afin que nous organisions le transfert avec le broker.",
+          "Dès que le rattachement à BackComTrader est confirmé, chaque ordre clôturé à partir de ce moment donne droit automatiquement à des rebates."
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>Important :</strong><ol><li>Clôturez <strong>toutes les positions ouvertes</strong> sur le compte avant de soumettre la demande de transfert.</li><li>Une seule <strong>demande</strong> peut être ouverte à la fois ; une fois qu’elle est traitée ou refusée, une nouvelle demande ne peut être soumise qu’après <strong>72 heures</strong>.</li><li>Chaque compte client ne peut être rattaché qu’à <strong>un seul lien partenaire</strong> — le numéro IB/CPA utilisé pour le changement ou le rattachement.</li></ol>"
+        }
+       ],
+       "note": "<strong>Remarque :</strong> si vous vous inscrivez depuis un navigateur, ouvrez un <strong>onglet de navigation privée</strong> pour ne pas perdre le lien de parrainage. L’idéal est de <strong>saisir le code de parrainage du type de lien choisi</strong> sous Choose Backcom Link VTMarkets lors de votre inscription.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "stp",
+        "label": "STP",
+        "spread": "22+",
+        "url": "https://go.backcom.io/vtmarkets-stp?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-vtmarkets",
+        "code": "5rOZp2V6",
+        "perLot": "$8.8/lot",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "mvp",
+        "label": "MVP",
+        "spread": "27+",
+        "url": "https://go.backcom.io/vtmarkets-mvp?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-vtmarkets",
+        "code": "a3FO5Sqx",
+        "perLot": "$10.8/lot",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "exp",
+        "label": "EXP",
+        "spread": "32+",
+        "url": "https://go.backcom.io/vtmarkets?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-vtmarkets",
+        "code": "0kpZyuRX",
+        "perLot": "$12.8/lot",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "Ultima",
+      "href": "/fr/broker/ultima",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/12/ultima-300x300.jpeg",
+       "webp": null,
+       "alt": "Ultima"
+      },
+      "rating": "4.4",
+      "joined": "100 + inscrits",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "BX0KiiF3",
+       "url": "https://ultgo.com/la-com/ENGLISH/BX0KiiF3",
+       "label": "Code de parrainage :"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Paiement :",
+        "val": "Quotidien",
+        "hi": false
+       },
+       {
+        "label": "Mécanisme :",
+        "val": "Jusqu’à $22.4/lot",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom :",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5"
+       ],
+       "type": "ECN",
+       "payout": "Quotidien",
+       "method": null,
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ S’inscrire",
+        "href": "https://go.backcom.io/ultima?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-ultima",
+        "primary": true
+       },
+       {
+        "text": "Guide",
+        "href": "/fr/broker/ultima",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "dPt8TTLh76s",
+        "title": "Comment ouvrir un nouveau compte Ultima pour recevoir des rebates"
+       },
+       "have": {
+        "id": "arLENB8rMUM",
+        "title": "Comment passer votre IB Ultima à BackComTrader pour obtenir des rebates"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Créez un compte Ultima via le lien de parrainage de BackComTrader. Ultima propose <strong>3 types de liens</strong> avec des spreads différents : <strong>No Markup</strong> (rebate de <strong>$6.4/lot</strong>), <strong>Markup 1</strong> (+1 pip — <strong>$14.4/lot</strong>) et <strong>Markup 2</strong> (+2 pips — <strong>$22.4/lot</strong>) — choisissez celui qui correspond à votre stratégie.",
+          "<strong>Effectuez la vérification KYC</strong> avec l’un de ces documents : carte d’identité nationale, permis de conduire ou passeport.",
+          "Déposez des fonds et tradez comme d’habitude.",
+          "Contactez l’équipe de support BackComTrader (Telegram) pour faire configurer les rebates automatiques."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Depuis <strong>l’adresse e-mail exacte enregistrée sur votre compte Ultima</strong>, envoyez un e-mail de transfert d’IB (cliquez pour copier chaque partie) :<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Destinataire</span><span class=\"bc-cf-val\">vietnam.cs@ultimamarkets.com</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"vietnam.cs@ultimamarkets.com\" data-done=\"Copied\" aria-label=\"Copier : Destinataire\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Objet</span><span class=\"bc-cf-val\">Please transfer me under IB 22592494</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Please transfer me under IB 22592494\" data-done=\"Copied\" aria-label=\"Copier : Objet\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Message</span><span class=\"bc-cf-val\">Please transfer me under IB 22592494</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Please transfer me under IB 22592494\" data-done=\"Copied\" aria-label=\"Copier : Message\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "Après l’envoi de l’e-mail, <strong>communiquez votre adresse e-mail à l’équipe de support BackComTrader</strong> (Telegram) afin que nous relancions le broker et obtenions l’approbation du transfert d’IB au plus vite."
+         ]
+        }
+       ],
+       "note": "<strong>Remarque :</strong> si vous vous inscrivez depuis un navigateur, ouvrez un <strong>onglet de navigation privée</strong> pour ne pas perdre le lien de parrainage. L’idéal est de <strong>saisir le code de parrainage du type de lien choisi</strong> sous Choose Backcom Link Ultima lors de votre inscription.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "no_markup",
+        "label": "Sans markup",
+        "spread": "Normal",
+        "url": "https://go.backcom.io/ultima-no-markup?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ultima",
+        "code": "yQAiI3Gi",
+        "perLot": "$6.4/lot",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_1",
+        "label": "Markup 1",
+        "spread": "+1 pip",
+        "url": "https://go.backcom.io/ultima1pips?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ultima",
+        "code": "P8K42x9R",
+        "perLot": "$14.4/lot",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_2",
+        "label": "Markup 2",
+        "spread": "+2 pip",
+        "url": "https://go.backcom.io/ultima2pips?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ultima",
+        "code": "BX0KiiF3",
+        "perLot": "$22.4/lot",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "Tickmill",
+      "href": "/fr/broker/tickmill",
+      "logo": {
+       "src": "https://backcom.io/media/2026/11/tickmill-logo.webp",
+       "webp": null,
+       "alt": "Tickmill"
+      },
+      "rating": "4.5",
+      "joined": "",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "IB91051307_MT",
+       "url": "https://my.tickmill.com/?utm_campaign=ib_link&utm_content=IB91051307_MT&utm_medium=Open+Account&utm_source=link&lp=https%3A%2F%2Fmy.tickmill.com%2Fvi%2Fsign-up%2F",
+       "label": "Code de parrainage :"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Paiement :",
+        "val": "Chaque lundi",
+        "hi": false
+       },
+       {
+        "label": "Mécanisme :",
+        "val": "Jusqu’à $16/lot",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom :",
+       "val": "—"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "Hybride",
+       "payout": "Chaque lundi",
+       "method": "Votre compte de trading Tickmill",
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ S’inscrire",
+        "href": "https://go.backcom.io/tickmill?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-tickmill",
+        "primary": true
+       },
+       {
+        "text": "Guide",
+        "href": "/fr/broker/tickmill",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Créez un compte Tickmill via le lien de parrainage de BackComTrader (code IB <strong>IB91051307_MT</strong>).",
+          "<strong>Effectuez la vérification KYC</strong> dans l’espace client Tickmill.",
+          "Ouvrez un compte de trading <strong>Classic</strong> (or <strong>$16/lot</strong>) ou <strong>Raw</strong> (forex et or <strong>$2/lot</strong>), déposez au moins $100 et tradez comme d’habitude.",
+          "Envoyez votre numéro de compte à l’équipe de support BackComTrader sur WhatsApp ou Telegram pour vérification. Les rebates sont versés chaque lundi sur votre compte de trading Tickmill."
+         ]
+        }
+       ],
+       "have": [],
+       "note": "<strong>Remarque :</strong> si vous vous inscrivez depuis un navigateur, utilisez un <strong>onglet de navigation privée</strong> pour ne pas perdre le lien de parrainage. Lors de l’ouverture du compte de trading, vérifiez que le champ du code IB, s’il existe, affiche <strong>IB91051307_MT</strong> ; s’il est vide, saisissez-le.",
+       "haveCodes": [],
+       "openNew": "Tickmill déplace rarement un compte appartenant déjà à un autre partenaire. Si vous tradez déjà avec Tickmill, ouvrez un compte de trading supplémentaire dans l’espace client et saisissez le code IB IB91051307_MT pour commencer à gagner des rebates, sans nouvelle vérification KYC."
+      },
+      "links": [
+       {
+        "key": "main",
+        "label": "Lien BackComTrader",
+        "spread": "Classic à partir de 1.6 pips · Raw à partir de 0.0 pips",
+        "url": "https://go.backcom.io/tickmill?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tickmill",
+        "code": "IB91051307_MT",
+        "perLot": "$16/lot",
+        "best": false,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "TMGM",
+      "href": "/fr/broker/tmgm",
+      "logo": {
+       "src": "https://backcom.io/media/2026/11/tmgm-logo.webp",
+       "webp": null,
+       "alt": "TMGM"
+      },
+      "rating": "4.4",
+      "joined": "",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "IB1750391361F",
+       "url": "https://portal.tmgm.com/register?r_code=IB1750391361F",
+       "label": "Code de parrainage :"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Paiement :",
+        "val": "Quotidien",
+        "hi": false
+       },
+       {
+        "label": "Mécanisme :",
+        "val": "Jusqu’à $18.4/lot",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom :",
+       "val": "—"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": null,
+       "payout": "Quotidien",
+       "method": "Compte de trading TMGM",
+       "minimum": "Aucun minimum",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ S’inscrire",
+        "href": "https://go.backcom.io/tmgm-standard?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-tmgm",
+        "primary": true
+       },
+       {
+        "text": "Guide",
+        "href": "/fr/broker/tmgm",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Choisissez le lien de parrainage BackComTrader correspondant à votre type de compte : <strong>Standard</strong> (code <strong>IB1750391361F</strong>, spreads plus larges, rebate plus élevé), <strong>Classic</strong> (IB1750391361G), <strong>Edge</strong> (IB1750391361K) ou <strong>Pro</strong> (IB1750391361I).",
+          "Créez votre profil TMGM sur portal.tmgm.com et <strong>effectuez la vérification KYC</strong> dans le Client Portal.",
+          "Ouvrez un compte MT4 ou MT5 du type correspondant au lien, déposez des fonds (à partir de $100 sur Classic et Edge) et tradez comme d’habitude.",
+          "Envoyez votre numéro de compte à l’équipe de support BackComTrader sur WhatsApp ou Telegram pour vérification. TMGM crédite les rebates sur votre compte de trading <strong>chaque jour</strong>."
+         ]
+        }
+       ],
+       "have": [],
+       "note": "<strong>Remarque :</strong> chaque type de compte possède <strong>son propre lien et son propre code IB</strong> (Standard IB1750391361F, Classic IB1750391361G, Edge IB1750391361K, Pro IB1750391361I) ; choisissez donc le bon avant de vous inscrire. Si vous vous inscrivez depuis un navigateur, utilisez un <strong>onglet de navigation privée</strong> pour ne pas perdre le lien de parrainage, et vérifiez que le champ du code partenaire, s’il existe, affiche le code correspondant à ce type de compte.",
+       "haveCodes": [],
+       "openNew": "Un compte TMGM existant ne donne pas droit à des rebates via BackComTrader. Si vous tradez déjà avec TMGM, ouvrez un nouveau profil avec une autre adresse e-mail via le lien BackComTrader et effectuez la vérification KYC comme d’habitude pour commencer à gagner des rebates."
+      },
+      "links": [
+       {
+        "key": "standard",
+        "label": "Standard",
+        "spread": "Spreads plus larges que Classic, rebate plus élevé",
+        "url": "https://go.backcom.io/tmgm-standard?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361F",
+        "perLot": "$18.4/lot",
+        "best": true,
+        "ib": null
+       },
+       {
+        "key": "classic",
+        "label": "Classic",
+        "spread": "Spread à partir de 1.0 pip, sans commission",
+        "url": "https://go.backcom.io/tmgm-classic?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361G",
+        "perLot": "$3.2/lot",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "edge",
+        "label": "Edge",
+        "spread": "Spread à partir de 0.0 pip + commission",
+        "url": "https://go.backcom.io/tmgm-edge?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361K",
+        "perLot": "$1.6/lot",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "pro",
+        "label": "Pro",
+        "spread": "Via son propre code IB, spread sur l’or plus large que Classic",
+        "url": "https://go.backcom.io/tmgm-pro?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361I",
+        "perLot": "$8/lot",
+        "best": false,
+        "ib": null
+       }
+      ]
+     }
+    ],
+    "notice": null,
+    "all": null
+   }
+  ]
+ },
+ "ui": {
+  "copy": "Copier",
+  "copied": "Copié",
+  "more": "Voir plus",
+  "allExchanges": "Toutes les plateformes",
+  "consult": "Obtenir une consultation gratuite",
+  "calcBroker": "Choisissez un broker",
+  "calcMonth": "Par mois",
+  "calcYear": "Par an",
+  "calcCta": "Commencer à gagner des rebates",
+  "perLot": "/lot",
+  "faqCta": "Une question ?",
+  "stats": "Chiffres réels",
+  "readMore": "Lire",
+  "allPosts": "Tous les articles",
+  "allBonus": "Toutes les promotions",
+  "quick": "Liens rapides",
+  "heroSub": "Jusqu’à 100% de la commission IB reversés sur le Forex et jusqu’à 60% des frais de trading Crypto avec les codes partenaires BackComTrader — automatique, transparent, à vie."
+ },
+ "exAllHref": null,
+ "cmp": {
+  "title": "Avec ou sans rebates",
+  "cards": [
+   {
+    "kind": "bad",
+    "eyebrow": "Sans rebates",
+    "title": "Inscription via un KOL ou en direct",
+    "items": [
+     "Devient la commission du KOL",
+     "Le broker garde tout",
+     "Impossible de les récupérer",
+     "Aucun moyen de suivre l’argent"
+    ],
+    "foot": {
+     "label": "Vous récupérez",
+     "val": "$0"
+    },
+    "btn": {
+     "text": "Voyez combien vous perdez",
+     "href": "#bc-calc"
+    }
+   },
+   {
+    "kind": "good",
+    "eyebrow": "Rebates",
+    "title": "Inscrivez-vous via BackComTrader",
+    "items": [
+     "Partenaire officiel, commission plus élevée",
+     "L’essentiel de la commission vous revient",
+     "Automatique, continu, à vie",
+     "Suivez-le en direct sur votre tableau de bord"
+    ],
+    "foot": {
+     "label": "Vous récupérez",
+     "val": "Jusqu’à 100% de la commission IB reversés"
+    },
+    "btn": {
+     "text": "Obtenir mes rebates maintenant",
+     "href": "#"
+    }
+   }
+  ],
+  "sub": "Même volume de trading, un coût par trade plus faible grâce aux rebates."
+ },
+ "cmpCtaHref": "#san"
+}

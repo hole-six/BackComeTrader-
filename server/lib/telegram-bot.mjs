@@ -18,6 +18,7 @@ import { fmt, num } from './money.mjs';
 import { json } from './api.mjs';
 import { tx } from './db.mjs';
 import { TelegramError } from './telegram.mjs';
+import { isLang, tplLang } from './langs.mjs';
 
 export const LINK_TTL_MS = 10 * 60 * 1000;
 const DAY = 86_400_000;
@@ -140,7 +141,7 @@ const TEXT = {
 };
 
 export function text(lang, key, vars = {}) {
-  const s = (TEXT[lang === 'en' ? 'en' : 'vi'][key] ?? TEXT.vi[key] ?? key);
+  const s = (TEXT[tplLang(lang)][key] ?? TEXT.vi[key] ?? key); // languages without bot texts use English
   return s.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
 }
 
@@ -191,7 +192,7 @@ export class TelegramBot {
   localLink(link, lang) {
     if (!link) return null;
     if (/^https?:\/\//i.test(link)) return link;
-    const p = String(link).replace(/^\/(vi\/)?app(?=\/|$)/, '');
+    const p = String(link).replace(/^\/(?:[a-z]{2}\/)?app(?=\/|$)/, '');
     return this.appUrl(lang, p.startsWith('/') ? p : '/' + p);
   }
   botUrl(token = '') { return `https://t.me/${this.tg.username}${token ? `?start=${encodeURIComponent(token)}` : ''}`; }
@@ -277,12 +278,17 @@ export class TelegramBot {
   }
 
   // ============================================================================================ language
+  /** The chat's language as a registry code (/lang choice, else the site account's locale, else vi). */
+  rawLang(chat, user) {
+    if (isLang(chat?.lang)) return chat.lang;
+    if (isLang(user?.locale)) return user.locale;
+    return 'vi';
+  }
+  /** Language of the bot TEXT: 'vi' or 'en' (every other registry language reads English). */
   chatLang(chat, user, from) {
-    if (chat?.lang === 'vi' || chat?.lang === 'en') return chat.lang;
-    if (user?.locale === 'en' || user?.locale === 'vi') return user.locale;
     // Vietnamese by default (most users run Telegram in English); EN only via /lang or an EN site account.
     void from;
-    return 'vi';
+    return tplLang(this.rawLang(chat, user));
   }
 
   // ============================================================================================ sending
@@ -336,7 +342,7 @@ export class TelegramBot {
   broadcastTargets(locale = null) {
     const rows = this.db.prepare(`SELECT u.*, c.chat_id AS tg_chat_id, c.lang AS tg_lang FROM users u JOIN telegram_chats c ON c.user_id = u.id
       WHERE u.status = 'active' AND u.telegram_id IS NOT NULL AND c.blocked_at IS NULL`).all();
-    return rows.filter((u) => this.prefs(u).announcement && (!locale || this.chatLang({ lang: u.tg_lang }, u) === locale));
+    return rows.filter((u) => this.prefs(u).announcement && (!locale || this.rawLang({ lang: u.tg_lang }, u) === locale));
   }
 
   // ============================================================================================ updates
@@ -622,7 +628,7 @@ export class TelegramBot {
     const [kind, val] = data.split(':');
     if (kind === 'm' && val === 'lang') return this.langPicker(chat);
     if (kind === 'm' && (MENU_KEYS.includes(val) || val === 'unlink')) return this.reply(chat, lang, user, val);
-    if (kind === 'lang' && (val === 'vi' || val === 'en')) {
+    if (kind === 'lang' && (val === 'vi' || val === 'en')) { // the picker offers the two languages the bot has texts for
       this.db.prepare('UPDATE telegram_chats SET lang = ? WHERE chat_id = ?').run(val, chat.chat_id);
       lang = val;
       return this.safeSend(chat.chat_id, text(lang, 'lang_set'), { reply_markup: user ? this.menu(lang, user) : this.linkButton(lang) });

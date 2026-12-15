@@ -1,0 +1,187 @@
+{
+ "seo": {
+  "title": "Rebeyt hisobini tekshirish — Exness, XM, Vantage, HFM va kripto",
+  "description": "Email, UID yoki hisob raqamingizni kiriting va Exness, XM, Vantage, HFM yoki kripto birja hisobingiz BackComTrader hamkor kodi ostida ekanligini bepul tekshiring.",
+  "h1": "Hisobingiz BackComTrader ostidami, tekshiring",
+  "lead": "Hisobingiz BackComTrader hamkor kodi ostida ekanligini darhol bilish uchun email, UID yoki hisob raqamingizni kiriting — savdo qilishdan yoki qo‘llab-quvvatlashga yozishdan oldin.",
+  "badge": "Bepul · Ro‘yxatdan o‘tish shart emas",
+  "menuLabel": "Hisobni tekshirish",
+  "menuDesc": "Hisobingiz BackComTrader ostidami?"
+ },
+ "form": {
+  "forex": "Forex",
+  "crypto": "Kripto",
+  "pickBroker": "Ro‘yxatdan o‘tgan brokeringizni tanlang",
+  "legendAuto": "Avtomatik tekshiriladi, natija bir zumda",
+  "legendManual": "Hozircha jonli ulanish yo‘q — qo‘llab-quvvatlash jamoamiz tekshiradi",
+  "tagAuto": "Bir zumda",
+  "tagManual": "Qo‘lda",
+  "viCryptoNote": "",
+  "labelEmail": "{broker} hisobining emaili",
+  "labelXm": "XM MT4/MT5 hisob raqami",
+  "labelHfm": "HFM Wallet ID yoki hisob raqami",
+  "labelUid": "{broker} UID",
+  "labelManual": "{broker} emaili yoki hisob raqami",
+  "hintExness": "Exness Personal Area’ga kirishda ishlatadigan emailingizni aynan shundayicha kiriting.",
+  "hintVantage": "Vantage mijoz portaliga kirishda ishlatadigan emailingizni aynan shundayicha kiriting.",
+  "hintXm": "XM email bo‘yicha qidirishga ruxsat bermaydi — savdo hisobingiz raqamidan foydalaning.",
+  "hintHfm": "Wallet ID HFM mijoz kabinetidagi Wallet bo‘limida joylashgan.",
+  "hintUid": "{broker} ilovasini oching va avatarni bosing — UID nikingiz ostidagi raqam. Sub-hisobning emas, asosiy hisobingiz UID’sidan foydalaning.",
+  "hintManual": "{broker}’da hozircha jonli ulanish yo‘q — ma’lumotlaringizni yuboring, qo‘llab-quvvatlash jamoamiz siz uchun tekshiradi.",
+  "phEmail": "name@example.com",
+  "phAccount": "masalan, 310452852",
+  "phUid": "masalan, 48291037",
+  "where": "Qayerdan topaman?",
+  "captcha": "Siz robot emasligingizni tasdiqlang",
+  "submit": "Hozir tekshirish",
+  "submitManual": "Qo‘llab-quvvatlashdan tekshirishni so‘rash",
+  "checking": "Tekshirilmoqda…",
+  "privacy": "Parol so‘ramaymiz · ism va balans ko‘rsatilmaydi",
+  "remaining": "24 soat ichida {n}/{max} ta tekshiruv qoldi"
+ },
+ "errors": {
+  "invalidEmail": "Bu email noto‘g‘ri ko‘rinadi, masalan: name@gmail.com.",
+  "invalidAccount": "Hisob raqami faqat raqamlardan iborat bo‘ladi (5–12 ta raqam).",
+  "invalidWallet": "Wallet ID va hisob raqamlari faqat raqamlardan iborat bo‘ladi (4–12 ta raqam).",
+  "invalidUid": "UID faqat raqamlardan iborat bo‘ladi (4–20 ta raqam).",
+  "captcha": "Siz robot emasligingizni tasdiqlay olmadik. Hozir tekshirish tugmasini yana bosing.",
+  "network": "Ulanib bo‘lmadi. Bir necha soniyadan keyin qayta urinib ko‘ring.",
+  "generic": "Tekshirish vaqtida xatolik yuz berdi. Qayta urinib ko‘ring."
+ },
+ "result": {
+  "eyebrow": {
+   "da-ve": "Mos keldi",
+   "chua-ve": "Mos kelmadi",
+   "dong-bo": "Tekshirilmoqda",
+   "chua-kiem": "Natija hali yo‘q",
+   "het-luot": "To‘xtatildi"
+  },
+  "title": {
+   "da-ve": "BackComTrader ostida",
+   "chua-ve": "Hali BackComTrader ostida emas",
+   "dong-bo": "{broker} bilan sinxronlanmoqda",
+   "chua-kiem": "Avtomatik tekshirib bo‘lmadi",
+   "het-luot": "Tekshiruvlar tugadi"
+  },
+  "text": {
+   "da-ve": "Bu {broker} hisobi BackComTrader hamkor kodi ostida, shuning uchun rebeytga ega bo‘ladi. Rebeytlaringizni kunlar bo‘yicha kuzatish va hamyoningizga yechib olish uchun BackComTrader App’ni oching.",
+   "chua-ve": "Bu hisob hali BackComTrader hamkor kodi ostida emas, shuning uchun rebeyt hisoblanmaydi.",
+   "dong-bo": "Bu email so‘nggi mijozlar ro‘yxatida hali yo‘q, shuning uchun {broker}’dan yana so‘rayapmiz — bu odatda 1 dan 5 daqiqagacha vaqt oladi. Sahifani ochiq qoldiring; natija o‘zi paydo bo‘ladi.",
+   "chua-kiem": "{broker}’da hozircha jonli ulanish yo‘q yoki u hozir javob bermayapti. Ma’lumotsiz “BackComTrader ostida emas” deb aytmaymiz — qo‘llab-quvvatlashga murojaat qiling, jamoamiz siz uchun tekshiradi.",
+   "het-luot": "Boshqalarning hisoblarini qidirib bo‘lmasligi uchun har bir qurilmada 24 soat ichida {max} ta tekshiruv mumkin. Qayta urinib ko‘ring (kutish vaqti: {wait}) yoki qo‘llab-quvvatlashga murojaat qiling."
+  },
+  "textLeftIb": "Bu hisob ilgari BackComTrader ostida edi, lekin boshqa hamkorga o‘tgan, shuning uchun hozir rebeyt hisoblanmaydi.",
+  "textBusy": "Hozir {broker} bo‘yicha juda ko‘p tekshiruvlarni bajaryapmiz. Bir necha daqiqadan keyin qayta urinib ko‘ring yoki qo‘llab-quvvatlashga murojaat qiling.",
+  "labelBroker": "Broker",
+  "labelEmail": "Email",
+  "labelAccount": "Hisob raqami",
+  "labelWallet": "Wallet ID",
+  "labelUid": "UID",
+  "labelInfo": "Tafsilotlar",
+  "labelSource": "Manba",
+  "labelCheckedAt": "Tekshirilgan vaqt",
+  "sourceLive": "{broker}’dan jonli ma’lumot",
+  "sourceManual": "Qo‘llab-quvvatlash jamoamiz tekshirdi",
+  "sourceChecking": "{broker}’dan so‘ralmoqda",
+  "guideTitle": "Hisobingizni BackComTrader’ga qanday o‘tkazish mumkin",
+  "waysExness": [
+   {
+    "title": "Yangi hisob ochish",
+    "text": "BackComTrader havolasi orqali Exness’da boshqa email bilan ro‘yxatdan o‘ting; mavjud shaxsni tasdiqlovchi hujjatlaringiz yaroqli bo‘lib qoladi."
+   },
+   {
+    "title": "Hamkorni o‘zgartirish",
+    "text": "Exness Live Chat’ga “Change partner” deb yozing, BackComTrader hamkor havolasini qo‘ying va 24–48 soat kuting."
+   }
+  ],
+  "waysForex": [
+   {
+    "title": "Hamkorni o‘zgartirish",
+    "text": "{broker} bo‘yicha hamkorni almashtirish qo‘llanmasiga uning BackComTrader sahifasidan amal qiling."
+   },
+   {
+    "title": "Qo‘llab-quvvatlashdan so‘rang",
+    "text": "agar {broker} o‘zgartirishga ruxsat bermasa, yangi hisob ochishdan oldin qo‘llab-quvvatlashga murojaat qiling."
+   }
+  ],
+  "waysCrypto": [
+   {
+    "title": "Yangi hisob ochish",
+    "text": "BackComTrader havolasi orqali {broker}’da boshqa email bilan ro‘yxatdan o‘ting."
+   },
+   {
+    "title": "Qo‘llab-quvvatlashdan so‘rang",
+    "text": "agar {broker} faqat bitta tasdiqlangan hisobga ruxsat bersa, biror narsa qilishdan oldin qo‘llab-quvvatlashga murojaat qiling."
+   }
+  ],
+  "delayTip": "Oxirgi bir necha soat ichida ro‘yxatdan o‘tdingizmi? Broker ma’lumotlari kechikishi mumkin — 30 daqiqadan keyin qayta urinib ko‘ring.",
+  "syncProgress": "{s} soniya kutildi · har 10 soniyada qayta tekshiriladi · 6 daqiqagacha",
+  "cta": {
+   "trackApp": "Rebeytlarni BackComTrader App’da kuzatish",
+   "login": "Kirish",
+   "register": "{broker}’da BackComTrader orqali ro‘yxatdan o‘tish",
+   "guide": "Hamkorni almashtirish qo‘llanmasini ko‘rish",
+   "support": "Qo‘llab-quvvatlashga murojaat",
+   "stop": "Tekshirishni to‘xtatish",
+   "another": "Boshqa hisobni tekshirish",
+   "openApp": "BackComTrader App’ni ochish"
+  }
+ },
+ "howTo": {
+  "h2": "Email, UID yoki hisob raqamini qayerdan topish mumkin",
+  "items": [
+   {
+    "broker": "Exness",
+    "what": "Email",
+    "where": "Exness Personal Area’ga kirishda ishlatadigan email — aynan shundayicha."
+   },
+   {
+    "broker": "XM",
+    "what": "MT4/MT5 hisob raqami",
+    "where": "XM’ning xush kelibsiz xatida va Account Overview sahifangizning yuqori qismida."
+   },
+   {
+    "broker": "Vantage",
+    "what": "Email",
+    "where": "Vantage mijoz portaliga kirishda ishlatadigan email — aynan shundayicha."
+   },
+   {
+    "broker": "HFM",
+    "what": "Wallet ID yoki hisob raqami",
+    "where": "Wallet ID mijoz kabinetidagi Wallet bo‘limida; hisob raqamlari savdo hisoblaringiz ro‘yxatida."
+   },
+   {
+    "broker": "Kripto birjalar",
+    "what": "UID",
+    "where": "Birja ilovasini oching va yuqoridagi avatarni bosing — UID nikingiz ostidagi raqam."
+   }
+  ]
+ },
+ "faq": {
+  "h2": "Ko‘p so‘raladigan savollar",
+  "items": [
+   {
+    "q": "Tekshirish pul turadimi yoki hisob kerakmi?",
+    "a": "Yo‘q. Sahifa bepul va kirish talab qilmaydi. Har bir qurilma 24 soatda 5 ta tekshiruv o‘tkaza oladi."
+   },
+   {
+    "q": "BackComTrader havolasi orqali ro‘yxatdan o‘tgan bo‘lsam ham, nega “BackComTrader ostida emas” deyapti?",
+    "a": "Odatda hisob havoladan foydalanishdan oldin ochilgan, boshqa email bilan ro‘yxatdan o‘tkazilgan yoki broker hali yangilamagan bo‘ladi — Exness va Vantage bir necha soatga kechikishi mumkin. Keyinroq qayta urinib ko‘ring yoki hisobingizni o‘tkazish uchun natijadagi qadamlarga amal qiling."
+   },
+   {
+    "q": "Sahifa qanday ma’lumotlarni yig‘adi?",
+    "a": "Sahifa emailingiz, UID yoki hisob raqamingizdan faqat brokerdan so‘rash va mosligini ko‘rsatish uchun foydalanadi. U hech qachon parol so‘ramaydi va ism yoki balansni ko‘rsatmaydi."
+   },
+   {
+    "q": "Hisobim BackComTrader ostida — rebeytlarimni qayerdan olaman?",
+    "a": "BackComTrader App’da hisob yarating va broker hisobingizni ulang — shunda rebeytlarni kunlar bo‘yicha ko‘rasiz va hamyoningizga yechib olasiz."
+   }
+  ]
+ },
+ "appCta": {
+  "h2": "Rebeytlaringizni har kuni BackComTrader App’da kuzating",
+  "text": "Hisobingiz allaqachon BackComTrader ostidami? Uni App’da ulang — rebeytlarni broker va kun bo‘yicha ko‘rasiz va hamyoningizga yechib olasiz. Mutlaqo bepul, yashirin to‘lovlar yo‘q.",
+  "register": "BackComTrader App hisobini yaratish",
+  "login": "Kirish"
+ }
+}

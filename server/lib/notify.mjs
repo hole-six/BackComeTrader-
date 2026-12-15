@@ -2,6 +2,7 @@
 // a Telegram message to a linked user (server/lib/telegram-bot.mjs, per-category opt-out) and Telegram alerts to the
 // admin chats. All channels are best-effort; the in-app row is the record.
 import { OWNER_EMAIL } from './roles.mjs';
+import { tplLang } from './langs.mjs';
 
 const DEVICE_EVENTS = new Set([
   'transaction_approved', 'transaction_rejected', 'transaction_completed', 'withdraw_pending',
@@ -46,7 +47,7 @@ export class Notifier {
 
   title(type, locale) {
     const t = TITLES[type];
-    return t ? t[locale === 'en' ? 'en' : 'vi'] : type;
+    return t ? t[tplLang(locale)] : type;
   }
 
   /** In-app notification. */

@@ -19,6 +19,7 @@
 //   PUT  /api/admin/users/:id/access-grant         { customer, partner, expires_at?: 'YYYY-MM-DD'|null, note? }
 //   DELETE /api/admin/users/:id/access-grant
 import { ok, fail, HttpError } from '../lib/http.mjs';
+import { tplLang } from '../lib/langs.mjs';
 import { requireUser, requireVerified, requireAdmin, body, str, int, idParam, pageParams, pageInfo, limit, iso, likeClause, HOUR } from '../lib/api.mjs';
 
 /** The brokers whose approved accounts make a partner (src/config/brokers.mjs SUPPORTED). */
@@ -248,7 +249,7 @@ export function registerBotEaRoutes(route, app) {
     log(ctx, me, `bot_ea.ib.${b.status}`, id, { user_id: r.user_id, broker: r.broker, ib_account: r.ib_account, from: r.status, reason: reason || null });
     const u = users.byId(r.user_id);
     if (u) {
-      const en = u.locale === 'en';
+      const en = tplLang(u.locale) === 'en';
       const approved = b.status === 'approved';
       const msg = approved
         ? (en ? `Your ${brokerName} IB registration (${r.ib_account}) is approved. Bot EA and Partner Training are now available.` : `Đăng ký IB ${brokerName} (${r.ib_account}) đã được duyệt. Bạn có thể dùng Bot EA và xem Đào tạo đối tác.`)
@@ -323,7 +324,7 @@ export function registerBotEaRoutes(route, app) {
       ON CONFLICT(user_id) DO UPDATE SET customer = excluded.customer, partner = excluded.partner, expires_at = excluded.expires_at,
       note = excluded.note, granted_by = excluded.granted_by, updated_at = excluded.updated_at`).run(id, customer ? 1 : 0, partner ? 1 : 0, expires, note, me.id, t, t);
     audit.log(me, 'access_grant.set', { targetType: 'user', targetId: id, payload: { customer, partner, expires_at: iso(expires), note, before: grantShape(before) }, ip: ctx.ip });
-    const en = u.locale === 'en';
+    const en = tplLang(u.locale) === 'en';
     const what = partner ? (en ? 'partner perks (Bot EA, indicators, resources and Partner Training)' : 'đặc quyền đối tác (Bot EA, indicator, tài nguyên và Đào tạo đối tác)')
       : (en ? 'customer perks (Bot EA, indicators and resources)' : 'đặc quyền khách hàng (Bot EA, indicator và tài nguyên)');
     const until = expires ? (en ? ` until ${new Date(expires - 1 + VN).toISOString().slice(0, 10)}` : ` đến hết ngày ${new Date(expires - 1 + VN).toISOString().slice(0, 10).split('-').reverse().join('/')}`) : '';

@@ -15,7 +15,7 @@ export const LANG = (document.documentElement.lang || 'en').toLowerCase().starts
 export const LOCALE = LANG === 'vi' ? 'vi-VN' : 'en-US';
 export const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 /** App path for the current language: EN at /app/..., VI at /vi/app/... (ROUTEMAP.md). */
-export const appHref = (p) => `${LANG === 'vi' ? '/vi' : ''}/app${p}`;
+export const appHref = (p) => `${(location.pathname.match(/^\/([a-z]{2})\/app(?:\/|$)/) || [])[1] ? '/' + location.pathname.split('/')[1] : ''}/app${p}`;
 export const $ = (sel, el = document) => el.querySelector(sel);
 export const $$ = (sel, el = document) => Array.from(el.querySelectorAll(sel));
 export const reducedMotion = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);

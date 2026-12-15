@@ -9,6 +9,8 @@ import { join } from 'node:path';
 import { esc, img, localizeHtml, ico, BRAND, brandMark } from './_shared.mjs';
 import { SUPPORTED, VENUES, venueOf } from '../../config/brokers.mjs';
 import { geoHubIndex } from '../../config/geo-hub.mjs';
+import { tr as trLang, hrefFor, langView } from '../../lib/i18n.mjs';
+import { homeT, homeView, fill } from './_i18n.mjs';
 
 export default async () => [];
 
@@ -17,76 +19,17 @@ const M = (name, size = 256) => `/assets/img/icons3d/${name}${size === 256 ? '-2
 const muse = (name, px, cls = '', eager = false) => `<img src="${M(name, px > 128 ? 512 : 256)}" alt="" width="${px}" height="${px}"${eager ? '' : ' loading="lazy"'} decoding="async" class="${cls}">`;
 const kick = (n, t) => `<p class="v3-kicker"><span class="v3-kicker__n num">${String(n).padStart(2, '0')} /</span>${esc(t)}</p>`;
 
-const T = {
-  vi: {
-    chips: ['Trả hoàn phí hằng ngày', 'Đối tác IB chính thức'],
-    h1a: 'Backcom Tự Động', h1b: 'Cho Trader Việt', tag: 'Hoàn đến 100% hoa hồng IB / Công cụ và kiến thức miễn phí', // owner hero 2026-12-04
-    note: '(Áp dụng khi giao dịch qua mã đối tác của BackComTrader.vn)', promise: 'Bạn tập trung giao dịch, việc hoàn phí để chúng tôi lo.',
-    lead: 'BackComTrader chia lại hoa hồng IB trên các giao dịch đủ điều kiện theo từng loại tài khoản.',
-    term: { sub: 'Exness · XM · Vantage — tất cả nối về một tài khoản BackComTrader', hint: 'Giao dịch nhiều sàn? Kéo số lot cho từng sàn, tổng hoàn cộng ở giữa.', acct: 'Loại tài khoản', code: 'Mã đối tác', month: 'Hoàn mỗi tháng', year: 'Mỗi năm', pick: 'Chọn', pickAria: 'Sàn đối tác', soon: 'Sắp mở', soonAria: 'Sàn đối tác sắp mở', rateK: 'Mức hoàn ví dụ (USD/lot)', total: 'mỗi tháng', totalSr: 'Tổng hoàn mỗi tháng', yearTot: (v) => `≈ ${v} mỗi năm`, profAria: 'Mức giao dịch mỗi tháng', profiles: ['Giao dịch ít', 'Vừa phải', 'Khối lượng lớn'], foot: 'Mức hoàn tính trên vàng (XAUUSD), theo bảng hoàn của từng sàn. Số thực tế tùy cặp tiền và loại tài khoản.', ofIb: 'hoa hồng IB' },
-    ticker: 'Mức hoàn hiện tại', turbo: 'Exness Turbo: +5% hoa hồng lệnh ≤ 5 phút',
-    hub: { k: 'Hệ sinh thái', h2: 'Hệ Sinh Thái BackComTrader', sub: 'Hoàn phí, biểu đồ, signal, bot EA, học viện và công cụ: mười hai dịch vụ nối về cùng một tài khoản BackComTrader.', core: 'Một tài khoản · 12 dịch vụ', colA: 'Giao dịch', colB: 'Học và công cụ', isNew: 'Mới',
-      rebate: { t: 'Hoàn Phí (Backcom)', d: 'Hoàn đến 100% hoa hồng IB trên Exness, XM, Vantage, trả hằng ngày.' },
-      chart: { t: 'Biểu Đồ', d: 'Giao diện kiểu TradingView: nến, chỉ báo, công cụ vẽ ngay trên trình duyệt.', isNew: true },
-      signal: { t: 'Signal', d: 'Tín hiệu đa khung với giá vào, dừng lỗ và R:R cho vàng, forex, crypto.' },
-      ea: { t: 'Bot EA', d: 'Nhận EA giao dịch tự động, kèm gợi ý VPS để chạy 24/7.' },
-      fund: { t: 'Trade Quỹ', d: 'Giao dịch tài khoản quỹ: luật chơi, rủi ro và tư vấn chọn quỹ.', isNew: true },
-      gold: { t: 'Giá Vàng', d: 'Giá vàng SJC, PNJ, DOJI và thế giới, cập nhật mỗi 5 phút.', isNew: true },
-      academy: { t: 'Học Viện', d: 'Lộ trình CFD cơ bản, có bài kiểm tra, lưu tiến độ.' },
-      lib: { t: 'Thư Viện', d: 'Sách và bài đọc về giao dịch, đọc trực tuyến miễn phí.' },
-      tools: { t: 'Công Cụ Trader', d: 'Khối lượng vào lệnh, giờ giao dịch, lịch kinh tế, mô hình nến.' },
-      ai: { t: 'So Sánh Sàn', d: 'Đối chiếu dữ kiện về sàn và dịch vụ hoàn phí, kèm nguồn.' },
-      cmp: { t: 'So Sánh Hoàn Phí', d: 'Mức hoàn của Exness, XM và Vantage đặt cạnh nhau.' },
-      app: { t: 'BackComTrader App', d: 'Theo dõi hoàn phí theo sàn, theo ngày và rút về ví.' } },
-    cyc: { aria: 'Vòng hoàn phí: sàn trả hoa hồng IB cho BackComTrader, BackComTrader hoàn đến 100% cho bạn, bạn giao dịch và trả phí cho sàn', k: 'Bạn nhận lại', per: '/tháng', cap: (n, b) => `ví dụ ${n} lot trên ${b}`,
-      broker: ['Sàn giao dịch', 'Exness · XM · Vantage'], bct: ['BackComTrader', 'IB chính thức'], you: ['Bạn', 'Đăng ký bằng mã đối tác BackComTrader'],
-      e1: 'Sàn trả hoa hồng IB', e2: 'Hoàn đến 100% cho bạn', e3: 'Bạn giao dịch, nhận lại phí' },
-    how: { k: 'Cách hoạt động', youGet: 'Bạn nhận lại', vol: 'Khối lượng', rate: 'Mức hoàn', rx: 'Phiếu hoàn phí mẫu', paid: 'Trả về tài khoản mỗi ngày' },
-    san: { k: 'Chọn sàn', price: 'Hoàn vàng (XAUUSD)', max: 'Hoàn tối đa', pay: 'Chu kỳ trả', to: 'Nhận vào', plat: 'Nền tảng', min: 'Nạp tối thiểu', sign: 'Đăng Ký', guide: 'Xem hướng dẫn chi tiết', featured: 'Đối Tác Ưu Tiên', guideH: 'Hướng dẫn mở tài khoản từng sàn', guideSub: 'Chọn sàn để xem các bước, mã đối tác và video hướng dẫn.' },
-    cmp: { k: 'So sánh', back: 'Quay về ví bạn', lost: 'Mất vào phí', vs: 'VS' },
-    stats: { k: 'Con số thật' },
-    why: { k: 'Vì sao chọn', brokers: ['Hỗ Trợ 3 Sàn Forex', 'Exness, XM và Vantage: ba sàn đối tác chính thức, hoàn phí tự động trên cả ba.'], life: 'Hoàn Phí Trọn Đời' },
-    tw: { k: 'Trader nói gì', feed: 'Cộng đồng BackComTrader', on: 'đang hoạt động', spot: 'Chia sẻ nổi bật' },
-    blog: { k: 'Kiến thức', all: 'Tất Cả Bài Viết' },
-    faq: { k: 'Hỏi đáp', help: 'Vẫn Còn Câu Hỏi?', helpSub: 'Đội ngũ BackComTrader trả lời trong vài phút qua Telegram, Zalo hoặc email.' },
-    cta: { k: 'Bắt đầu', h2a: 'Bắt Đầu Nhận', h2b: 'Hoàn Phí Hôm Nay', sub: 'Chọn một trong 3 sàn đối tác, mở tài khoản qua mã BackComTrader và nhận hoàn phí ngay từ lot đầu tiên.', pick: 'Chọn sàn của bạn', perLot: 'hoàn vàng / lot' },
-    pt: { k: 'Hợp tác' },
-  },
-  en: {
-    chips: ['Rebates paid daily', 'Official IB partner'],
-    h1a: 'Automatic Backcom', h1b: 'For Traders', tag: 'Up to 100% of the IB commission back / Free tools and knowledge', // owner hero 2026-12-04
-    note: '(Applies when you trade through BackComTrader.vn partner codes)', promise: 'You focus on trading, we take care of your rebates.',
-    lead: 'BackComTrader shares IB commission on eligible trades, with rates that vary by account type.',
-    term: { sub: 'Exness · XM · Vantage — all wired into one BackComTrader account', hint: 'Trade on several brokers? Set the lots for each one; the total adds up in the middle.', acct: 'Account type', code: 'Partner code', month: 'Rebate / month', year: 'Per year', pick: 'Select', pickAria: 'Partner brokers', soon: 'Soon', soonAria: 'Partner brokers coming soon', rateK: 'Sample rebate (USD/lot)', total: 'per month', totalSr: 'Total rebate per month', yearTot: (v) => `≈ ${v} per year`, profAria: 'Monthly trading volume', profiles: ['Light trading', 'Moderate', 'High volume'], foot: 'Rebates are quoted on gold (XAUUSD) from each broker’s rebate table. Actual amount depends on symbol and account type.', ofIb: 'of IB commission' },
-    ticker: 'Current rebates', turbo: 'Exness Turbo: +5% on trades ≤ 5 min',
-    hub: { k: 'Ecosystem', h2: 'The BackComTrader Ecosystem', sub: 'Rebates, charts, signals, EA bots, an academy and trading tools: twelve services wired into one BackComTrader account.', core: 'One account · 12 services', colA: 'Trading', colB: 'Learning and tools', isNew: 'New',
-      rebate: { t: 'Rebates (Backcom)', d: 'Up to 100% of the IB commission on Exness, XM and Vantage, paid daily.' },
-      chart: { t: 'Chart', d: 'A TradingView-style chart: candles, indicators and drawing tools in your browser.', isNew: true },
-      signal: { t: 'Signal', d: 'Multi-timeframe signals with entry, stop loss and R:R for gold, forex and crypto.' },
-      ea: { t: 'EA Bot', d: 'Get an automated trading EA, with VPS suggestions to run it 24/7.' },
-      fund: { t: 'Funded Trading', d: 'Trading a funded account: the rules, the risks and help choosing a program.', isNew: true },
-      gold: { t: 'Gold Price', d: 'SJC, PNJ, DOJI and world gold prices, refreshed every 5 minutes.', isNew: true },
-      academy: { t: 'Academy', d: 'Beginner and intermediate CFD courses with quizzes and saved progress.' },
-      lib: { t: 'Library', d: 'Trading books and reading, free to read online.' },
-      tools: { t: 'Trader Tools', d: 'Position size, market hours, economic calendar, candlestick patterns.' },
-      ai: { t: 'Forex Broker Comparisons', d: 'Compare brokers and rebate services using sourced facts.' },
-      cmp: { t: 'Rebate Comparison', d: 'Exness, XM and Vantage rebates side by side.' },
-      app: { t: 'BackComTrader App', d: 'Track rebates by broker and by day, then withdraw to your wallet.' } },
-    cyc: { aria: 'The rebate cycle: the broker pays the IB commission to BackComTrader, BackComTrader returns up to 100% to you, you trade and pay fees to the broker', k: 'You get back', per: '/month', cap: (n, b) => `e.g. ${n} lots on ${b}`,
-      broker: ['Broker', 'Exness · XM · Vantage'], bct: ['BackComTrader', 'Official IB'], you: ['You', 'Signed up with a BackComTrader partner code'],
-      e1: 'Broker pays the IB commission', e2: 'Up to 100% back to you', e3: 'You trade and get fees back' },
-    how: { k: 'How it works', youGet: 'You get back', vol: 'Volume', rate: 'Rebate rate', rx: 'Sample rebate slip', paid: 'Paid to your account daily' },
-    san: { k: 'Pick a broker', price: 'Gold rebate (XAUUSD)', max: 'Max rebate', pay: 'Payout', to: 'Paid to', plat: 'Platforms', min: 'Minimum deposit', sign: 'Sign Up', guide: 'Read the full guide', featured: 'Priority Partner', guideH: 'Account guide for each broker', guideSub: 'Pick a broker to see the steps, the partner code and the video guide.' },
-    cmp: { k: 'Compare', back: 'Back to your wallet', lost: 'Lost to fees', vs: 'VS' },
-    stats: { k: 'Real numbers' },
-    why: { k: 'Why us', brokers: ['3 Forex Brokers Supported', 'Exness, XM and Vantage: three official partner brokers, rebates paid automatically on all three.'], life: 'Lifetime Rebates' },
-    tw: { k: 'What traders say', feed: 'BackComTrader community', on: 'active now', spot: 'Featured story' },
-    blog: { k: 'Learn', all: 'All Posts' },
-    faq: { k: 'FAQ', help: 'Still Have Questions?', helpSub: 'The BackComTrader team answers within minutes on Telegram or by email.' },
-    cta: { k: 'Get started', h2a: 'Start Getting', h2b: 'Rebates Today', sub: 'Pick one of the 3 partner brokers, open your account with the BackComTrader code and get rebates from your very first lot.', pick: 'Pick your broker', perLot: 'gold rebate / lot' },
-    pt: { k: 'Partners' },
-  },
-};
+// Copy of the page (hero, calculator, ecosystem, sections, CTA): src/data/<code>/ui-home.json "v3.*", English under any language
+// that does not translate a key. Link targets, icons and the "New" flags stay here.
+const T = homeView('v3', 'homeV3');
+const tt = (lang) => homeT(lang);
+const HUB_NEW = new Set(['chart', 'fund', 'gold']);
+// "compare" duel: ui-home.json "cmp.*" as the shape cmpDuel() reads (the same functions also feed the client script through data-cmp)
+const CMP = langView((lang) => {
+  const x = homeT(lang); const n = (p, c) => Array.from({ length: c }, (_, i) => x(`${p}.${i}`));
+  return { compare: x('cmp.compare'), kol: x('cmp.kol'), scale: n('cmp.scale', 3), month: x('cmp.month'), per: x('cmp.per'), lot: x('cmp.lot'),
+    est: (e, r) => x('cmp.est', { name: e, rate: r }), year: (v) => x('cmp.year', { v }), miss: (v) => x('cmp.miss', { v }), crit: n('cmp.crit', 4) };
+}, 'homeCmp');
 
 const ARROW = (s = 16) => ico.arrow({ size: s });
 
@@ -103,7 +46,7 @@ export function terminalBrokers(ctx, d, lang) {
   const cards = (d.ex?.groups || []).flatMap((g) => g.cards || []);
   return SUPPORTED.map((slug) => {
     const rec = recs[slug]; if (!rec) return null;
-    const i = rec.i18n?.[lang] || rec.i18n?.vi || {}; const hub = rec.hub?.[lang] || rec.hub?.vi || {};
+    const i = rec.i18n?.[lang] || rec.i18n?.en || rec.i18n?.vi || {}; const hub = rec.hub?.[lang] || rec.hub?.en || rec.hub?.vi || {};
     const c = calc.find((b) => venueOf(b.name) === slug);
     const card = cards.find((x) => venueOf(x.name) === slug) || null;
     const xau = (i.rebates?.rows || []).find((r) => r.symbol === 'XAUUSD');
@@ -142,9 +85,9 @@ function calcSplit(list, total) {
   return w.map((x) => Math.round((total * x) / sum));
 }
 function terminal(ctx, d, lang, list) {
-  const t = T[lang].term; const ui = d.calcUi; const c = d.calc;
-  const estF = (e) => (lang === 'vi' ? `Ước tính theo mức hoàn ${e}. Số thực tế tùy cặp tiền và loại tài khoản.` : `Estimate at ${e}. Actual amount depends on symbol and account type.`);
-  const ctaWith = (v, n) => (lang === 'vi' ? `Nhận ~${v}/tháng với ${n}` : `Get ~${v}/month with ${n}`);
+  const t = trLang(T, lang).term; const ui = d.calcUi; const c = d.calc; const tx = tt(lang);
+  const estF = (e) => tx('v3.calc.est', { x: e });
+  const ctaWith = (v, n) => tx('v3.calc.cta', { v, n });
   const pay = (O) => Math.max(0.5, Math.min(1.6, 1.6 - 0.32 * Math.log10(1 + O))).toFixed(2) + 's';
   const per = (v) => `$${v}${ui.perLot}`;
   const prof = CALC_PROFILES.map((tot) => calcSplit(list, tot)); const lots0 = prof[1];
@@ -152,9 +95,9 @@ function terminal(ctx, d, lang, list) {
   const color = (b) => VENUES[b.slug]?.color || GOLD;
   const logo = (b) => b.logo || `/assets/img/brand/brokers/${b.slug}.webp`;
   const months = list.map((b, i) => lots0[i] * b.perLot); const total = months.reduce((a, x) => a + x, 0);
-  const cfg = { lang, perLotSuffix: ui.perLot, suffixForex: c.suffixForex, calcCta: ui.calcCta, t: { estF: estF('{x}'), cta: ctaWith('{v}', '{n}'), year: t.yearTot('{v}') },
+  const cfg = { lang, perLotSuffix: ui.perLot, suffixForex: c.suffixForex, calcCta: ui.calcCta, t: { estF: estF('{x}'), cta: ctaWith('{v}', '{n}'), year: t.yearTot },
     brokers: list.map((b) => ({ name: b.name, slug: b.slug, perLot: b.perLot, url: go(b) })) };
-  const copied = lang === 'vi' ? 'Đã Sao Chép' : 'Copied';
+  const copied = tx('ex.copied');
   const slots = Math.max(3, CALC_SLOTS - list.length);
   const node = (b, i) => `<li><button type="button" class="bdx-node${i === 0 ? ' is-sel' : ''}" data-chip="${i}" data-bl="${esc(b.slug)}" aria-pressed="${i === 0}" aria-controls="bdx-row-${esc(b.slug)}" aria-label="${esc(`${t.pick} ${b.name}`)}" style="--bc:${color(b)}">
       <span class="bdx-node__logo"><img src="${esc(logo(b))}" alt="" width="40" height="40" decoding="async" data-bl-f="logo"></span>
@@ -206,7 +149,7 @@ function terminal(ctx, d, lang, list) {
             <p class="bdx-core__brand">${brandMark(18)}<span>${esc(BRAND.name)}</span></p>
             <p class="bdx-core__total num"><span aria-hidden="true" data-calc-total>${fmtInt(total, lang)}</span><span class="sr-only" aria-live="polite" data-calc-total-sr>${esc(`${t.totalSr} ${fmtInt(total, lang)}`)}</span></p>
             <p class="bdx-core__per">${esc(t.total)}</p>
-            <p class="bdx-core__yr num" data-calc-total-year>${esc(t.yearTot(fmtInt(12 * total, lang)))}</p>
+            <p class="bdx-core__yr num" data-calc-total-year>${esc(fill(t.yearTot, { v: fmtInt(12 * total, lang) }))}</p>
           </div>
         </div>
       </div>
@@ -224,28 +167,18 @@ function terminal(ctx, d, lang, list) {
 // (dash particles flow while in view; hover / focus lights the node's wire). Phones: core on top, a 2-column node grid on
 // a gold bus line. Copy Trade is gone on purpose (owner); the tools row keeps the trader-tool links.
 function ecoNodes(lang) {
-  const h = T[lang].hub; const L = (p) => `/${lang}${p}`; const app = (p) => (lang === 'vi' ? `/vi/app${p}` : `/app${p}`);
+  const h = trLang(T, lang).hub; const L = (p) => `/${lang}${p}`; const app = (p) => (lang === 'vi' ? `/vi/app${p}` : hrefFor(lang, `/app${p}`));
   return [
     ['rebate', `/${lang}/broker`, 'bc-ic-rebate'], ['chart', L('/tools/chart'), 'bc-ic-chart-tool'], ['signal', L('/tools/chart?tab=signal'), 'bc-ic-forex'],
-    ['ea', app('/bot-ea'), 'bc-ic-ea-bot'], ['fund', app('/trade-quy'), 'bc-ic-trophy'], ['gold', lang === 'vi' ? '/vi/gia-vang' : '/en/gold-price', 'bc-ic-coins'],
+    ['ea', app('/bot-ea'), 'bc-ic-ea-bot'], ['fund', app('/trade-quy'), 'bc-ic-trophy'], ['gold', lang === 'vi' ? '/vi/gia-vang' : `/${lang}/gold-price`, 'bc-ic-coins'],
     ['academy', app('/hoc-vien'), 'bc-ic-academy'], ['lib', L('/library'), 'bc-ic-library'], ['tools', L('/tools'), 'bc-ic-calculator'],
     ['ai', geoHubIndex(lang), 'bc-ic-brokers'], ['cmp', L('/so-sanh-hoan-phi-cac-san'), 'bc-ic-compare'], ['app', app('/install'), 'bc-ic-app'],
-  ].map(([k, href, icon]) => ({ k, href, icon, ...h[k] }));
+  ].map(([k, href, icon]) => ({ k, href, icon, ...h[k], isNew: HUB_NEW.has(k) }));
 }
 function accessTiers(lang) {
-  const vi = lang === 'vi';
-  const appBase = vi ? '/vi/app' : '/app';
-  const access = vi ? [
-    ['Khách', 'Không cần đăng ký', 'Xem biểu đồ, giá vàng, thư viện, công cụ trader, so sánh sàn, so sánh hoàn phí và hướng dẫn cài App.', 'Khám phá ngay'],
-    ['Thành viên', 'Đăng ký BackComTrader miễn phí', 'Đăng nhập để xem Signal trên Biểu đồ.', 'Đăng ký miễn phí'],
-    ['Trader liên kết', 'Xác minh tài khoản sàn', 'Thêm Bot EA, Học viện và tải tệp chỉ báo.', 'Xác minh tài khoản'],
-    ['Đối tác IB', 'Xác minh IB', 'Mở toàn bộ tài nguyên và video đào tạo riêng cho IB.', 'Đăng ký làm đối tác'],
-  ] : [
-    ['Guest', 'No sign-up required', 'Explore charts, gold prices, the library, trading tools, broker and rebate comparisons, and the app installation guide.', 'Explore now'],
-    ['Member', 'Create a free BackComTrader account', 'Sign in to view signals on the chart.', 'Sign up for free'],
-    ['Linked trader', 'Verify your broker account', 'Unlock the EA bot, the Academy, and indicator downloads.', 'Verify your account'],
-    ['IB partner', 'Verify your IB status', 'Access all resources and dedicated IB training videos.', 'Apply as a partner'],
-  ];
+  const vi = lang === 'vi'; const tx = tt(lang);
+  const appBase = vi ? '/vi/app' : hrefFor(lang, '/app');
+  const access = [0, 1, 2, 3].map((i) => ['title', 'cond', 'text', 'cta'].map((f) => tx(`access.tier.${i}.${f}`)));
   const actions = [
     ['bc-ic-chart-tool', '#h3-hub-t'],
     ['bc-ic-community', `${appBase}/register?skipIntro=true`],
@@ -254,13 +187,13 @@ function accessTiers(lang) {
   ];
   return `<section class="v3-wrap hxe-access" aria-labelledby="hxe-access-title">
     <div class="hxe-access__panel">
-      <h3 id="hxe-access-title">${vi ? 'Đặc quyền theo tài khoản' : 'Access by account type'}</h3>
+      <h3 id="hxe-access-title">${esc(tx('access.title'))}</h3>
       <ol class="hxe-access__tiers" role="list">${access.map(([title, condition, text, cta], i) => {
         const [icon, href] = actions[i];
         return `<li class="hxe-access__tier">
           <div class="hxe-access__top">
             <span class="hxe-access__icon">${muse(icon, 44)}</span>
-            <span class="hxe-access__level">${vi ? 'Cấp' : 'Level'} ${i + 1}</span>
+            <span class="hxe-access__level">${esc(tx('access.level'))} ${i + 1}</span>
           </div>
           <h4>${esc(title)}</h4>
           <p class="hxe-access__condition">${esc(condition)}</p>
@@ -269,15 +202,15 @@ function accessTiers(lang) {
         </li>`;
       }).join('')}</ol>
       <div class="hxe-access__help">
-        <a href="${appBase}/bot-ea#check-account">${vi ? 'Đã có tài khoản sàn? Kiểm tra để dùng Bot EA' : 'Already have a broker account? Check EA access'} ${ARROW(14)}</a>
-        ${vi ? '<a href="/vi/blog/kien-thuc/bieu-do-mien-phi">Hướng dẫn Chart miễn phí ' + ARROW(14) + '</a>' : ''}
+        <a href="${appBase}/bot-ea#check-account">${esc(tx('access.help.ea'))} ${ARROW(14)}</a>
+        ${vi ? '<a href="/vi/blog/kien-thuc/bieu-do-mien-phi">' + esc(tx('access.help.chart')) + ' ' + ARROW(14) + '</a>' : ''}
       </div>
     </div>
   </section>`;
 }
 
 function ecoSection(d, lang) {
-  const h = T[lang].hub; const tl = d.tools; const nodes = ecoNodes(lang); const half = Math.ceil(nodes.length / 2);
+  const h = trLang(T, lang).hub; const tl = d.tools; const nodes = ecoNodes(lang); const half = Math.ceil(nodes.length / 2);
   const node = (n, i) => `<li><a href="${esc(n.href)}" class="hxe-node" data-eco-i="${i}" style="--i:${i % half}">
       <span class="hxe-node__ic">${muse(n.icon, 56, 'hxe-node__img')}</span>
       <span class="hxe-node__body"><span class="hxe-node__t">${esc(n.t)}${n.isNew ? `<em class="v3-new">${esc(h.isNew)}</em>` : ''}</span><span class="hxe-node__d">${esc(n.d)}</span></span>
@@ -306,7 +239,7 @@ function ecoSection(d, lang) {
 // pay fees) → Broker, three nodes on a gold orbit with moving dots; centre = 50 lot × the live Exness $/lot (home-v3.js
 // recomputes it on 'brokers:live'). Phones: the same list stacked vertically on a rail with a loop-back line.
 function cycle(d, lang, list) {
-  const t = T[lang].cyc; const b = list[0]; const lots = 50;
+  const t = trLang(T, lang).cyc; const b = list[0]; const lots = 50;
   const amt = b ? fmtInt(lots * b.perLot, lang) : (d.what.amount || '').replace(/^\+/, '');
   const S = 520; const c = S / 2; const R = 190; const rad = (a) => (a * Math.PI) / 180;
   const pt = (a, r = R) => [c + r * Math.cos(rad(a)), c + r * Math.sin(rad(a))];
@@ -327,7 +260,7 @@ function cycle(d, lang, list) {
           ${arcs.map((p, i) => `<path id="cy-arc-${i}" class="cy-arc" d="${p}"/><path class="cy-arc__glow" d="${p}"/><path class="cy-arc__run" d="${p}" marker-end="url(#cy-arrow)"/>`).join('')}
           ${arcs.map((_, i) => `<circle class="cy-dot" r="4.5"><animateMotion dur="3.2s" begin="${(i * 0.45).toFixed(2)}s" repeatCount="indefinite" rotate="auto"><mpath href="#cy-arc-${i}"/></animateMotion></circle>`).join('')}
         </svg>
-        <div class="cy-center"><p class="cy-center__k">${esc(t.k)}</p><p class="cy-center__amt num"><span data-cy-amt data-countup="+${esc(amt)}">+${esc(amt)}</span><span class="cy-center__per">${esc(t.per)}</span></p><p class="cy-center__cap">${esc(t.cap(lots, b?.name || 'Exness'))}</p></div>
+        <div class="cy-center"><p class="cy-center__k">${esc(t.k)}</p><p class="cy-center__amt num"><span data-cy-amt data-countup="+${esc(amt)}">+${esc(amt)}</span><span class="cy-center__per">${esc(t.per)}</span></p><p class="cy-center__cap">${esc(fill(t.cap, { n: lots, b: b?.name || 'Exness' }))}</p></div>
         <ol class="cy-list">${items.map(([kind, a, k, x]) => (kind === 'node'
           ? `<li class="cy-node cy-node--${k}" style="${pct(a)}">${icon(k)}<span class="cy-node__t">${esc(x[0])}</span><span class="cy-node__s">${esc(x[1])}</span></li>`
           : `<li class="cy-edge" style="${pct(a)}"><span class="cy-edge__arrow" aria-hidden="true">${ARROW(12)}</span>${esc(x)}</li>`)).join('')}</ol>
@@ -339,11 +272,9 @@ function cycle(d, lang, list) {
 // v3 (owner feedback 2026-12-02 #4): no step cards. Each step is a big outlined numeral on a gold rail with its Muse icon.
 // Owner 2026-12-05: the sample rebate slip became the rebate cycle diagram (cycle() above).
 function how(d, lang, list) {
-  const w = d.what; const st = d.steps; const t = T[lang].how;
+  const w = d.what; const st = d.steps; const t = trLang(T, lang).how;
   const icons = ['bc-ic-step-register', 'bc-ic-step-link', 'bc-ic-step-receive'];
-  const rates = lang === 'vi'
-    ? { url: '/vi/forex', text: 'Xem mức hoàn phí Forex và cách đăng ký' }
-    : { url: '/en/so-sanh-hoan-phi-cac-san', text: 'Compare Forex rebate rates' };
+  const rates = { url: lang === 'vi' ? '/vi/forex' : `/${lang}/so-sanh-hoan-phi-cac-san`, text: tt(lang)('v3.how.rates') };
   const cta = (a, i) => `<a href="${esc(a.href)}" class="v3-btn ${i === 0 ? 'v3-btn--gold' : 'v3-btn--line'}">${esc(a.text)}${i === 0 ? ARROW() : ''}</a>`;
   return `<section class="v3-sec v3-band h3-how" aria-labelledby="h3-how-t">
     <div class="v3-wrap h3-how__top">
@@ -362,7 +293,7 @@ function how(d, lang, list) {
 
 // ---------- 03 #san: pricing triptych of the 3 brokers + the per-broker guide (exchange picker) ----------
 function san(d, lang, list, exchangeSection) {
-  const t = T[lang].san; const ui = d.calcUi; const copied = lang === 'vi' ? 'Đã Sao Chép' : 'Copied';
+  const t = trLang(T, lang).san; const ui = d.calcUi; const copied = tt(lang)('ex.copied');
   const feat = Math.max(0, list.findIndex((b) => b.card?.priority)); // one featured column: the first priority partner
   const col = (b, i) => {
     const c = b.card || {}; const f = c.facts || {}; const isF = i === feat;
@@ -371,10 +302,10 @@ function san(d, lang, list, exchangeSection) {
     const rows = [[t.max, hi && hi.replace(/^[^$\d≈~]*?(?=[$\d≈~])/, '')], [t.pay, f.payout], [t.to, f.method], [t.plat, (f.platforms || []).join(' · ')], [t.min, f.minimum]].filter((r) => r[1]);
     return `<li class="v3-panel h3-plan${isF ? ' v3-panel--gold is-featured' : ''}" data-rv="rise" style="--i:${i}" data-bl="${esc(b.slug)}">
       ${isF && c.priority ? `<p class="h3-plan__badge">${esc(t.featured)}</p>` : ''}
-      <div class="h3-plan__head">${b.logo ? `<img src="${esc(b.logo)}" alt="${esc(b.name)}" width="56" height="56" loading="lazy" decoding="async" class="h3-plan__logo">` : ''}<div><h3 class="h3-plan__name">${esc(b.name)}</h3>${c.cashback?.val ? `<p class="h3-plan__sub" data-bl-f="ib">${esc(c.cashback.val)} ${esc(T[lang].term.ofIb)}</p>` : ''}</div></div>
+      <div class="h3-plan__head">${b.logo ? `<img src="${esc(b.logo)}" alt="${esc(b.name)}" width="56" height="56" loading="lazy" decoding="async" class="h3-plan__logo">` : ''}<div><h3 class="h3-plan__name">${esc(b.name)}</h3>${c.cashback?.val ? `<p class="h3-plan__sub" data-bl-f="ib">${esc(c.cashback.val)} ${esc(trLang(T, lang).term.ofIb)}</p>` : ''}</div></div>
       <div class="v3-inset h3-plan__price"><p class="h3-plan__k">${esc(t.price)}</p><p class="h3-plan__v num" data-bl-f="per">$${b.perLot}<span>${esc(ui.perLot)}</span></p>${tier ? `<p class="h3-plan__tier" data-bl-f="tier">${esc(tier.label)}</p>` : ''}</div>
       <dl class="h3-plan__rows">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-      ${b.code ? codeChip(b.code, T[lang].term.code, ui, copied) : ''}
+      ${b.code ? codeChip(b.code, trLang(T, lang).term.code, ui, copied) : ''}
       <a href="${esc(primary)}" target="_blank" rel="nofollow noopener" class="v3-btn ${isF ? 'v3-btn--gold' : 'v3-btn--line'} v3-btn--block">${esc(t.sign)} ${esc(b.name)} ${ARROW()}</a>
       <a href="${esc(b.detail)}" class="h3-plan__more">${esc(t.guide)} ${ARROW(14)}</a>
     </li>`;
@@ -395,19 +326,17 @@ function san(d, lang, list, exchangeSection) {
 // compare(): [data-cmp] config, [data-lots] radios, [data-cmp-scale|month|year|miss]).
 function cmpDuel(d, lang) {
   const cmp = d.cmp; const bad = cmp.cards.find((e) => e.kind === 'bad'); const good = cmp.cards.find((e) => e.kind !== 'bad');
-  const t = T[lang].cmp;
-  const k = lang === 'vi'
-    ? { compare: 'So Sánh', kol: 'Trực Tiếp / KOL', scale: ['Trader cá nhân', 'Trader tích cực', 'Trader chuyên nghiệp'], month: 'Bạn nhận lại mỗi tháng', per: '/tháng', est: (e, x) => `Ước tính · ${e} ${x}/lot`, year: (e) => `≈ ${e} mỗi năm`, miss: (e) => `Bỏ lỡ ≈ ${e} mỗi tháng`, crit: ['Hoa Hồng', 'Phí Giao Dịch', 'Hoàn Lại', 'Minh Bạch'] }
-    : { compare: 'Compare', kol: 'Direct / KOL', scale: ['Casual trader', 'Active trader', 'Pro trader'], month: 'You get back per month', per: '/mo', est: (e, x) => `Estimate · ${e} ${x}/lot`, year: (e) => `≈ ${e} per year`, miss: (e) => `Missing out on ≈ ${e} a month`, crit: ['Commission', 'Your Fees', 'Getting It Back', 'Transparency'] };
+  const t = trLang(T, lang).cmp;
+  const k = trLang(CMP, lang);
   const j = d.calc.brokers.find((e) => e.market === 'forex' && e.perLot);
   const lotsOpts = [10, 50, 200]; const sel = 1; const N = j ? lotsOpts[sel] * j.perLot : null;
   const n = Math.max(bad.items.length, good.items.length);
-  const cfg = { perLot: j?.perLot, lang, scale: k.scale, per: k.per, t: { year: k.year('{v}'), miss: k.miss('{v}'), lot: ' lot' } };
+  const cfg = { perLot: j?.perLot, lang, scale: k.scale, per: k.per, t: { year: k.year('{v}'), miss: k.miss('{v}'), lot: ` ${k.lot}` } };
   const row = (ok, txt, a) => `<li class="cmp-row h3-duel__row"><span class="cmp-ic${ok ? ' is-ok' : ''}">${ok ? ico.check() : ico.x()}</span><span><span class="h3-duel__crit">${esc(k.crit[a] || '')}</span><span class="${ok ? 'cmp-good' : 'cmp-bad'}">${esc(String(txt || '').replace(/\s*→\s*/g, ' → '))}</span></span></li>`;
   return `<div class="cmp h3-duel" data-cmp='${esc(JSON.stringify(cfg))}'>
   <div class="h3-duel__bar">
-    <div class="h3-duel__q"><p class="cmp-title">${esc(k.compare)}</p><p class="cmp-scale" data-cmp-scale>${esc(k.scale[sel])} · ${lotsOpts[sel]} lot${esc(k.per)}</p></div>
-    <div role="radiogroup" aria-label="${esc(k.month)}" class="cmp-seg h3-duel__seg" data-md-skip>${lotsOpts.map((v, i) => `<button type="button" role="radio" aria-checked="${i === sel}" tabindex="${i === sel ? 0 : -1}" title="${esc(k.scale[i])}" data-lots="${v}" data-i="${i}">${v} lot</button>`).join('')}</div>
+    <div class="h3-duel__q"><p class="cmp-title">${esc(k.compare)}</p><p class="cmp-scale" data-cmp-scale>${esc(k.scale[sel])} · ${lotsOpts[sel]} ${esc(k.lot)}${esc(k.per)}</p></div>
+    <div role="radiogroup" aria-label="${esc(k.month)}" class="cmp-seg h3-duel__seg" data-md-skip>${lotsOpts.map((v, i) => `<button type="button" role="radio" aria-checked="${i === sel}" tabindex="${i === sel ? 0 : -1}" title="${esc(k.scale[i])}" data-lots="${v}" data-i="${i}">${v} ${esc(k.lot)}</button>`).join('')}</div>
     ${j?.perLot ? `<p class="cmp-crit__d h3-duel__est" data-cmp-est>${esc(k.est(j.name, `$${j.perLot}`))}</p>` : ''}
   </div>
   <div class="h3-duel__ring">
@@ -431,7 +360,7 @@ function cmpDuel(d, lang) {
 }
 function cmpSection(d, lang) {
   return `<section class="v3-sec h3-cmp" aria-labelledby="h3-cmp-t">
-    <div class="v3-wrap v3-head h3-cmp__head">${kick(4, T[lang].cmp.k)}<h2 id="h3-cmp-t" class="v3-h2" data-rv>${esc(d.cmpHead.h2)}</h2><p class="v3-lead" data-rv>${esc(d.cmpHead.sub)}</p></div>
+    <div class="v3-wrap v3-head h3-cmp__head">${kick(4, trLang(T, lang).cmp.k)}<h2 id="h3-cmp-t" class="v3-h2" data-rv>${esc(d.cmpHead.h2)}</h2><p class="v3-lead" data-rv>${esc(d.cmpHead.sub)}</p></div>
     <div class="v3-wrap" data-rv="rise">${cmpDuel(d, lang)}</div>
   </section>`;
 }
@@ -440,7 +369,7 @@ function cmpSection(d, lang) {
 function statsBand(d, lang) {
   const h = d.hero; const pt = d.partner;
   const top = (pt?.achv || []).find((a) => a.year) || null;
-  return `<section class="v3-band h3-stats" aria-label="${esc(T[lang].stats.k)}">
+  return `<section class="v3-band h3-stats" aria-label="${esc(trLang(T, lang).stats.k)}">
     <div class="v3-wrap--wide h3-stats__in">
       <dl class="hm-stats h3-stats__list">${h.stats.map((s, i) => `<div class="h3-stat${i === 1 ? ' is-key' : ''}" data-rv="rise"><dd class="num">${esc(s.value)}</dd><dt>${esc(s.label)}</dt></div>`).join('')}</dl>
       ${top ? `<div class="h3-stat h3-stat--award" data-rv="rise">${muse('bc-spot-trophy', 64, '')}<p><b>${esc(top.b)}</b><span>${esc(top.s)}</span></p></div>` : ''}
@@ -452,7 +381,7 @@ function statsBand(d, lang) {
 // A sticky intro with a Muse scene on the left; four hairline index rows on the right: big figure, title + text, icon.
 // The broker row names the 3 supported brokers with their logos. Countups stay in .wb-val (core.js data-countup).
 function whySection(d, lang, list) {
-  const why = d.why; const t = T[lang].why; const icons = ['bc-ic-brokers', 'bc-ic-lifetime', 'bc-ic-support', 'bc-ic-transparency'];
+  const why = d.why; const t = trLang(T, lang).why; const icons = ['bc-ic-brokers', 'bc-ic-lifetime', 'bc-ic-support', 'bc-ic-transparency'];
   const stats = why.stats.map((s, i) => (i === 0 ? { ...s, value: String(list.length), sr: String(list.length), title: t.brokers[0], desc: t.brokers[1] } : i === 1 ? { ...s, title: t.life } : s));
   const val = (s) => (s.svg ? s.svg + (s.sr ? `<span class="sr-only">${esc(s.sr)}</span>` : '') : (/^\d/.test(s.value) && !s.value.includes('/') ? `<span data-countup="${esc(s.value)}">${esc(s.value)}</span>` : esc(s.value)));
   const logos = `<span class="h3-why__logos">${list.map((b) => `<a href="${esc(b.detail)}" class="h3-why__logo">${b.logo ? `<img src="${esc(b.logo)}" alt="" width="22" height="22" loading="lazy">` : ''}${esc(b.name)}</a>`).join('')}</span>`;
@@ -470,7 +399,7 @@ function whySection(d, lang, list) {
 // quotes that name the old company ("Backcom" capitalised as a name) and backcom.io's Myfxbook / Trustpilot review
 // links are not shown.
 function twSection(d, lang) {
-  const tw = d.tw; const t = T[lang].tw; const speeds = [24, 30];
+  const tw = d.tw; const t = trLang(T, lang).tw; const speeds = [24, 30];
   const all = tw.cols.flat().filter((f) => !/\bBackcom\b(?!Trader)/.test(f.quote));
   const [spot, ...rest] = all;
   const feed = rest.length >= 4 ? rest : all; // few quotes: the spotlight one also appears in the feed, so the loop does not repeat too soon
@@ -491,7 +420,7 @@ function twSection(d, lang) {
 
 // ---------- 07 blog: magazine (lead + 2 features + index list) ----------
 function blogV3(ctx, d, lang, latestPosts) {
-  const b = d.blog; const posts = latestPosts(ctx, lang, b.posts); const t = T[lang].blog;
+  const b = d.blog; const posts = latestPosts(ctx, lang, b.posts); const t = trLang(T, lang).blog;
   const [lead, f1, f2, ...rest] = posts; const list = rest.slice(0, 4);
   const meta = (p) => `<span class="h3-post__meta"><span class="h3-post__cat">${esc(p.cat)}</span><span class="num">${esc(p.date)}</span></span>`;
   const pic = (p, cls, w = 1200, h = 675) => p.img ? `<img src="${esc(p.img)}" alt="${esc(p.title)}" width="${w}" height="${h}" loading="lazy" decoding="async" class="${cls}">` : `<span class="${cls} bl-ph"></span>`;
@@ -509,7 +438,7 @@ function blogV3(ctx, d, lang, latestPosts) {
 
 // ---------- 08 FAQ: head + contacts on top, questions in two accordion columns ----------
 function faqSection(d, lang) {
-  const fq = d.faq; const t = T[lang].faq;
+  const fq = d.faq; const t = trLang(T, lang).faq;
   return `<section class="v3-sec v3-band h3-faq" aria-labelledby="h3-faq-t">
     <div class="v3-wrap">
       <div class="v3-head h3-faq__head">${kick(8, t.k)}<div class="v3-head__row"><h2 id="h3-faq-t" class="v3-h2" data-rv>${esc(fq.h2)}</h2><p class="v3-lead" data-rv>${esc(fq.sub)}</p></div></div>
@@ -532,7 +461,7 @@ function faqSection(d, lang) {
 // The closing panel is a rebate CTA: copy + the 3 broker quick picks (live $/lot, own signup link and tracking) +
 // CTAs, on a lit stage with the Muse wallet (every lot returns to your wallet).
 function finalCta(ctx, d, lang, list) {
-  const pt = d.partner; const t = T[lang].cta; const ui = d.calcUi;
+  const pt = d.partner; const t = trLang(T, lang).cta; const ui = d.calcUi;
   const pick = (b) => `<li><a href="${esc(b.url)}" target="_blank" rel="nofollow noopener" data-track="broker_signup" data-track-broker="${esc(b.name)}" data-track-id="home_final" class="h3-final__pick" data-bl="${esc(b.slug)}">${b.logo ? `<img src="${esc(b.logo)}" alt="" width="40" height="40" loading="lazy">` : ''}<span><b>${esc(b.name)}</b><span class="num" data-bl-f="per">$${b.perLot}${esc(ui.perLot)}</span></span>${ARROW(16)}</a></li>`;
   return `<section class="v3-sec h3-final" aria-labelledby="h3-final-t">
     <div class="v3-wrap--wide">
@@ -549,10 +478,10 @@ function finalCta(ctx, d, lang, list) {
           <span class="h3-final__halo"></span><span class="h3-final__ring"></span><span class="h3-final__ring h3-final__ring--2"></span>
           <img src="${M('bc-ic-payout', 512)}" alt="" width="512" height="512" loading="lazy" decoding="async" class="h3-final__img" data-v3-depth="0.5">
           <img src="${M('bc-ic-coins', 512)}" alt="" width="512" height="512" loading="lazy" decoding="async" class="h3-final__coin" data-v3-depth="1.1">
-          <p class="h3-final__chip v3-chip"><span class="v3-chip__dot"></span>${esc(T[lang].how.paid)}</p>
+          <p class="h3-final__chip v3-chip"><span class="v3-chip__dot"></span>${esc(trLang(T, lang).how.paid)}</p>
         </div>
       </div>
-      ${pt ? `<div class="v3-panel h3-pt" data-rv="rise"><div class="h3-pt__copy"><p class="v3-kicker">${esc(T[lang].pt.k)}</p><h3 class="v3-h3">${esc(pt.h2a)} <span class="v3-gold">${esc(pt.h2b)}</span></h3><p>${esc(pt.p)}</p></div>
+      ${pt ? `<div class="v3-panel h3-pt" data-rv="rise"><div class="h3-pt__copy"><p class="v3-kicker">${esc(trLang(T, lang).pt.k)}</p><h3 class="v3-h3">${esc(pt.h2a)} <span class="v3-gold">${esc(pt.h2b)}</span></h3><p>${esc(pt.p)}</p></div>
         <ul class="h3-pt__achv">${pt.achv.map((a) => `<li>${a.img ? `<img src="${esc(img(a.img))}" alt="" width="40" height="40" loading="lazy">` : ''}<span><b>${esc(a.b)}</b><span>${esc(a.s)}</span></span></li>`).join('')}</ul>
         <div class="h3-pt__ctas" data-md-skip>${pt.ctas.map((a, i) => `<a href="${esc(a.href)}" class="v3-btn ${i === 0 ? 'v3-btn--gold' : 'v3-btn--line'}">${esc(a.text)}${i === 0 ? ARROW() : ''}</a>`).join('')}</div></div>` : ''}
       ${pt?.quick?.length ? `<nav aria-label="${esc(pt.quickLabel || '')}" class="hm-quick h3-quick">${pt.quick.map((q) => `<a href="${esc(q.href)}">${esc(q.text)}</a>`).join('')}</nav>` : ''}
@@ -562,7 +491,7 @@ function finalCta(ctx, d, lang, list) {
 
 // ---------- hero ----------
 function hero(ctx, d, lang, list) {
-  const h = d.hero; const t = T[lang];
+  const h = d.hero; const t = trLang(T, lang);
   const cta = (a, i) => `<a href="${esc(a.href)}" class="v3-btn ${i === 0 ? 'v3-btn--gold v3-btn--lg' : 'v3-btn--glass v3-btn--lg'}">${esc(a.text)}${i === 0 ? ARROW() : ''}</a>`;
   const ui = d.calcUi;
   const tick = [...list.map((b) => { const tier = b.tiers.find((x) => x.key === b.tier); return `<li data-bl="${esc(b.slug)}"><b>${esc(b.name)}</b>${tier ? ` <span data-bl-f="tier">${esc(tier.label)}</span>` : ''} <span class="num v3-up" data-bl-f="per">$${b.perLot}${esc(ui.perLot)}</span></li>`; }),
@@ -590,7 +519,7 @@ function hero(ctx, d, lang, list) {
 /** The v3 homepage body. parts = helpers from home.mjs that keep the source behaviour (exchange picker, compare, posts). */
 export function homeV3Body(ctx, d, lang, parts) {
   const list = terminalBrokers(ctx, d, lang);
-  const { exchangeSection, compare, latestPosts, videoDialog } = parts;
+  const { exchangeSection, latestPosts, videoDialog } = parts;
   return `<div class="hm h3" data-home>
   <div aria-hidden="true" class="hm-sticky" data-sticky-cta data-md-skip><a href="#san" tabindex="-1" class="hm-btn hm-btn--cta hm-btn--block hm-sticky__a">${esc(d.hero.sticky)} ${ico.arrow()}</a></div>
   ${hero(ctx, d, lang, list)}

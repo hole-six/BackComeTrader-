@@ -7,7 +7,7 @@ import { mountLibrary } from '../app/indicators-ui.js';
 
 const root = document.querySelector('[data-ib-public]');
 if (root) {
-  const lang = root.dataset.lang === 'en' ? 'en' : 'vi';
+  const lang = root.dataset.lang !== 'vi' ? 'en' : 'vi';
   const base = lang === 'vi' ? '/vi/chi-bao' : '/en/indicators';
   const ctx = { lang, mode: 'public', appBase: lang === 'vi' ? '/vi/app' : '/app', platform: root.dataset.platform || '', hrefs: { all: base, mt5: base + '/mt5', mt4: base + '/mt4' }, links: null };
   try { ctx.links = JSON.parse(document.getElementById('ib-links').textContent); } catch (e) { ctx.links = null; }

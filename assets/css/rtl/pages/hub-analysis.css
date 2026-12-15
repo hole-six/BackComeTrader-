@@ -1,0 +1,29 @@
+:where(html[dir=rtl]) .an-ddm{left:auto;right:0}
+:where(html[dir=rtl]) .an-ddm button{text-align:right}
+:where(html[dir=rtl]) .an-search > svg{left:auto;right:11px}
+:where(html[dir=rtl]) .an-search input{padding:0 34px 0 12px}
+:where(html[dir=rtl]) .an-sugg button{text-align:right}
+:where(html[dir=rtl]) .an-t th{text-align:right}
+:where(html[dir=rtl]) .an-t .r{text-align:left}
+:where(html[dir=rtl]) .an-skel{margin-right:0;margin-left:8px}
+:where(html[dir=rtl]) .an-h2{border-left:0;padding-left:0;padding-right:10px;border-right:3px solid var(--color-accent)}
+:where(html[dir=rtl]) .an-pe-w .an-mute{margin-right:0;margin-left:4px}
+:where(html[dir=rtl]) .an-trk i{margin-left:0;margin-right:-1.5px}
+:where(html[dir=rtl]) .an-proxy{margin-left:0;margin-right:4px}
+:where(html[dir=rtl]) .an-chip{padding:3px 10px 3px 4px}
+:where(html[dir=rtl]) .an-symbox svg{left:auto;right:11px}
+:where(html[dir=rtl]) .an-symbox input{padding-left:0;padding-right:34px}
+:where(html[dir=rtl]) .an-drawer-in{border-left:0;border-right:1px solid var(--color-edge-soft)}
+:where(html[dir=rtl]) .an-x{right:auto;left:12px}
+:where(html[dir=rtl]) .an-params{padding-left:0;padding-right:18px}
+:where(html[dir=rtl]) .an-k{margin-left:0;margin-right:6px}
+:where(html[dir=rtl]) .an-ol-strip button{text-align:right}
+:where(html[dir=rtl]) .an-ol-line{border-left:0;border-right:3px solid var(--color-hairline)}
+:where(html[dir=rtl]) .an-ol-line::after{margin-left:0;margin-right:auto}
+:where(html[dir=rtl]) .an-ol-up .an-ol-line{border-right-color:var(--color-up)}
+:where(html[dir=rtl]) .an-ol-dn .an-ol-line{border-right-color:var(--color-down)}
+:where(html[dir=rtl]) .an-ol-why li,:where(html[dir=rtl]) .an-ol-wrong li{padding:0 14px 8px 0}
+:where(html[dir=rtl]) .an-ol-why li::before,:where(html[dir=rtl]) .an-ol-wrong li::before{left:auto;right:0}
+:where(html[dir=rtl]) .an-ol-hist{padding-left:0!important;padding-right:18px!important}
+:where(html[dir=rtl]) .an-ol-hist li{padding:4px 10px 4px 0}
+:where(html[dir=rtl]) .an-ol-hist li::before{left:auto;right:-17px}

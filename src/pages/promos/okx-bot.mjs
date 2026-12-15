@@ -1,17 +1,16 @@
 // /{lang}/okx-bot — OKX Bot landing hero (source: WordPress page rendered by the Next shell). Copy: src/data/promos/okx-bot.json
 // Source defect fixed on purpose: the source CTA is href="#" (dead link, REA PROMO-30). backcom.io has no separate OKX bot
 // destination, so the CTA uses the OKX referral link backcom.io itself uses (home exchange cards: okx.com/join/VIPBACKCOM).
-import { loadData, esc, attr, heroBand, extAttrs, pageCss, pageJs, finish } from './_shared.mjs';
+import { loadData, esc, attr, heroBand, extAttrs, pageCss, pageJs, finish, promoLangs, altsFor, branch, metaOf, tryLang } from './_shared.mjs';
 import { isHiddenPath } from '../../config/brokers.mjs';
 
 const data = loadData('okx-bot.json');
-const meta = loadData('meta.json');
 
 // Not built while OKX is hidden (docs/DECISIONS.md "Supported brokers" 2026-12-02; switch: src/config/brokers.mjs).
-export default async (ctx) => ['vi', 'en'].filter((lang) => !isHiddenPath(`/${lang}/okx-bot`)).map((lang) => {
-  const t = data[lang];
+export default async (ctx) => { const langs = promoLangs(ctx); return langs.filter((lang) => !isHiddenPath(`/${lang}/okx-bot`)).map((lang) => tryLang(lang, 'okx-bot', () => {
+  const t = branch(lang, data, 'okx-bot');
   const url = `/${lang}/okx-bot`;
-  const m = meta[url] || {};
+  const m = metaOf(lang, url);
   const body = `<main id="main" tabindex="-1" class="pr pr-okx"><div class="pr-rel">${heroBand()}
 <section class="okx">
   <div class="pr-band__glow okx__band" aria-hidden="true"></div><div class="pr-band__dots okx__band" aria-hidden="true"></div>
@@ -25,6 +24,6 @@ export default async (ctx) => ['vi', 'en'].filter((lang) => !isHiddenPath(`/${la
   </div>
 </section></div></main>`;
   const page = { lang, url, title: m.title, description: m.description, body, css: pageCss, js: pageJs, bodyClass: 'page-promos page-okx-bot',
-    alternates: { vi: '/vi/okx-bot', en: '/en/okx-bot' } };
+    alternates: altsFor(langs, '/okx-bot') };
   return finish(ctx, page, { meta: m, pageType: 'WebPage', breadcrumbs: [{ name: 'OKX Bot', url }] });
-});
+})).filter(Boolean); };

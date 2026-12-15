@@ -19,7 +19,7 @@
     var el = document.querySelector('[data-bcs-root]');
     if (!el || !FX) return;
     var cfg = JSON.parse(document.getElementById('bcs-config').textContent);
-    var L = cfg.lang, S = cfg.m;
+    var L = cfg.lang, S = cfg.m, XS = cfg.x || null, MN = XS && XS.market; // XS: strings of a translated language (page config "x", ui-tools.json js.sessions.*)
     var viewer = FX.viewerTz(), tz = viewer, h24 = true;
     var sel = el.querySelector('[data-bcs=tz]'), tog = el.querySelector('[data-bcs=h24]');
     var markets = FX.forLocale(L), mk = FX.majors(markets);
@@ -41,7 +41,7 @@
       var rows = markets.map(function (m) {
         var st = FX.state(m, now), p = FX.parts(now, m.tz);
         return { m: m, st: st, clock: fmtC(now, m.tz), off: FX.offsetLabel(FX.offsetMin(now, m.tz)),
-          date: (L === 'vi' ? VI_SHORT[p.weekday] : p.weekdayShort) + ', ' + FX.pad(p.day) + '/' + FX.pad(p.month) + '/' + p.year,
+          date: (XS && XS.dayShort ? XS.dayShort[p.weekday] : L === 'vi' ? VI_SHORT[p.weekday] : p.weekdayShort) + ', ' + FX.pad(p.day) + '/' + FX.pad(p.month) + '/' + p.year,
           prog: Math.round(100 * FX.progress(st, now)) };
       });
       var cd = function (u) { return u === null ? '—' : FX.duration(u - now); };
@@ -52,20 +52,20 @@
       nowEl.firstChild.textContent = fmtC(now, tz);
       // cards (every second for countdowns)
       el.querySelector('.bcs-cards').innerHTML = rows.filter(function (r) { return r.m.major; }).map(function (r) {
-        return '<div class="bcs-card"><div class="bcs-card-top">' + flag(r.m.flag) + '<span class="bcs-card-name">' + esc(FX.marketName(r.m, L)) + '</span>' + pill(r.st.open) + '</div>' +
+        return '<div class="bcs-card"><div class="bcs-card-top">' + flag(r.m.flag) + '<span class="bcs-card-name">' + esc(FX.marketName(r.m, L, MN)) + '</span>' + pill(r.st.open) + '</div>' +
           '<div class="bcs-card-time"><b>' + esc(r.clock) + '</b><span>' + esc(r.off) + '</span></div><div class="bcs-card-meta">' + esc(r.date) + '</div>' +
           '<div class="bcs-card-cd">' + esc(r.st.open ? S.toClose : S.toOpen) + ' <b>' + cd(r.st.until) + '</b></div></div>';
       }).join('');
       // table
       el.querySelector('.bcs-tbl tbody').innerHTML = rows.map(function (r) {
-        return '<tr data-key="' + r.m.key + '" data-offset="' + r.off + '" data-until="' + (r.st.until === null ? '' : new Date(r.st.until).toISOString()) + '"' + (r.m.major ? ' class="is-major"' : '') + '><td><span class="bcs-mk">' + flag(r.m.flag) + esc(FX.marketName(r.m, L)) + '</span></td><td class="bcs-num">' + esc(r.clock) + '</td>' +
+        return '<tr data-key="' + r.m.key + '" data-offset="' + r.off + '" data-until="' + (r.st.until === null ? '' : new Date(r.st.until).toISOString()) + '"' + (r.m.major ? ' class="is-major"' : '') + '><td><span class="bcs-mk">' + flag(r.m.flag) + esc(FX.marketName(r.m, L, MN)) + '</span></td><td class="bcs-num">' + esc(r.clock) + '</td>' +
           '<td class="bcs-num">' + FX.pad(r.m.open) + ':00 – ' + FX.pad(r.m.close) + ':00</td><td>' + pill(r.st.open) + '</td>' +
           '<td><span class="bcs-left"><span class="bcs-bar' + (r.st.open ? '' : ' is-off') + '"><i style="width:' + r.prog + '%"></i></span><span class="bcs-num">' + cd(r.st.until) + '</span></span></td></tr>';
       }).join('');
       if (minute === lastMin) return;
       lastMin = minute;
       // per-minute: segments, activity, overlaps, weekend line
-      var names = {}; markets.forEach(function (m) { names[m.key] = FX.marketName(m, L); });
+      var names = {}; markets.forEach(function (m) { names[m.key] = FX.marketName(m, L, MN); });
       el.querySelector('.bcs-bars').innerHTML = mk.map(function (m) {
         var isOpen = FX.state(m, now).open;
         return '<div class="bcs-row">' + FX.windows(m, now).map(function (w) {
@@ -85,7 +85,7 @@
       ov.setAttribute('aria-label', list ? S.overlapAria.replace('{list}', list) : S.overlapAriaNone);
       var foot = el.querySelector('.bcs-foot'), fw = FX.forexWeek(now);
       foot.dataset.weekOpen = new Date(fw.open).toISOString(); foot.dataset.weekClose = new Date(fw.close).toISOString();
-      if (FX.weekendClosed(now, markets)) { var wo = FX.forexWeek(now).open; foot.textContent = WEEKEND[L === 'vi' ? 'vi' : 'en'](fmtC(wo, tz), FX.parts(wo, tz).weekday); } else foot.textContent = '';
+      if (FX.weekendClosed(now, markets)) { var wo = FX.forexWeek(now).open; foot.textContent = XS && XS.weekend ? XS.weekend.replace('{time}', fmtC(wo, tz)).replace('{day}', (XS.day || [])[FX.parts(wo, tz).weekday] || '') : WEEKEND[L === 'vi' ? 'vi' : 'en'](fmtC(wo, tz), FX.parts(wo, tz).weekday); } else foot.textContent = '';
     }
     zoneOptions(Date.now());
     sel.addEventListener('change', function () { tz = sel.value; lastMin = -1; render(); });

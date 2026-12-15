@@ -1,0 +1,5 @@
+:where(html[dir=rtl]) .ac-cover-t.is-lg{left:auto;right:1.5rem}
+:where(html[dir=rtl]) .ac-level{left:auto;right:.75rem}
+:where(html[dir=rtl]) .ac-les-n{text-align:left}
+:where(html[dir=rtl]) .ac-les-m{text-align:left}
+:where(html[dir=rtl]) .ac-prose ul,:where(html[dir=rtl]) .ac-prose ol{padding-left:0;padding-right:1.25rem}

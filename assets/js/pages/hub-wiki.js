@@ -163,7 +163,7 @@
     g.nodes.forEach(function (s) { pos[s] = [pos[s][0] / mx, pos[s][1] / mx]; });
     return pos;
   }
-  function readMinutes(words, lang) { return Math.max(1, Math.round(words / (lang === 'en' ? 220 : 200))); }
+  function readMinutes(words, lang) { return Math.max(1, Math.round(words / (lang !== 'vi' ? 220 : 200))); }
   /** Route value of the ?w= param: '' (home) | '<slug>' | 'tag:<id>' | 'd:<domain>'. Unknown values fall back to home. */
   function parseRoute(w, data) {
     w = String(w || '');

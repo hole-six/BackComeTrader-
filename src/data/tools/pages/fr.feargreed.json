@@ -1,0 +1,210 @@
+{
+ "title": "Indice Peur et Avidité des cryptos aujourd’hui et historique | BackComTrader",
+ "description": "Suivez l’indice Peur et Avidité des cryptos aujourd’hui selon CoinMarketCap, le même indice que celui affiché par Binance : une jauge de 0 à 100 mise à jour environ toutes les 15 minutes, avec un graphique sur 1 an.",
+ "crumbs": [
+  {
+   "label": "Accueil",
+   "href": "/fr"
+  },
+  {
+   "label": "Outils",
+   "href": "/fr/tools"
+  },
+  {
+   "label": "Indice Peur et Avidité des cryptos aujourd’hui",
+   "href": null
+  }
+ ],
+ "crumbAria": "Outils",
+ "h1": "Indice Peur et Avidité des cryptos aujourd’hui",
+ "badge": "",
+ "lead": "Consultez l’indice Peur et Avidité des cryptos du jour selon CoinMarketCap, le même indice que celui affiché par Binance, sur une jauge de 0 à 100 en direct ; comparez-le à hier, à la semaine dernière et au mois dernier, puis parcourez le graphique de l’historique sur 1 an.",
+ "howto": {
+  "label": "Mode d’emploi",
+  "href": "#how-to-use"
+ },
+ "toolAttr": "fear-greed",
+ "guide": {
+  "id": "how-to-use",
+  "h2": "Comment lire l’indice Peur et Avidité des cryptos",
+  "intro": [
+   "<p>Cet outil indique si le sentiment du marché des cryptos penche aujourd’hui vers la peur ou vers l’avidité, sur une échelle de 0 à 100, avec quatre points de comparaison, le plus haut et le plus bas sur 1 an, et un graphique de l’historique. Il n’y a rien à saisir : la valeur se charge avec la page et s’interprète en moins d’une minute.</p>"
+  ],
+  "steps": [
+   {
+    "num": "01",
+    "h3": "Lisez le nombre et la zone",
+    "html": "<p>La jauge est un demi-cercle de 0 à 100 divisé en cinq zones colorées, de la peur à gauche à l’avidité à droite. L’aiguille et le grand nombre indiquent la dernière valeur, de 0 (peur extrême) à 100 (avidité extrême) ; le mot en dessous, par exemple <strong>Peur</strong>, est le libellé de la zone selon la classification propre à CoinMarketCap.</p>",
+    "img": "/anh/cong-cu/fear-greed-index-reading-on-the-gauge-1280.webp",
+    "alt": "Jauge Peur et Avidité en surbrillance : un demi-cercle de 0 à 100 avec cinq zones colorées, l’aiguille, la grande valeur et le libellé de la zone",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "02",
+    "h3": "Vérifiez l’heure de mise à jour et la source",
+    "html": "<p>Juste sous le libellé, la ligne <strong>Mis à jour HH:MM, J mois AAAA (UTC+7)</strong> indique quand CoinMarketCap a calculé la valeur que vous consultez, suivie de <strong>Source : CoinMarketCap · le même indice que celui affiché par Binance</strong>. CMC recalcule l’indice environ toutes les 15 minutes ; l’heure de mise à jour ne date donc généralement que de quelques minutes. Si la source n’a pas publié de nouvelle valeur depuis plus de 2 heures, un avis orange s’affiche pour vous signaler que vous regardez une valeur plus ancienne.</p>",
+    "img": "/anh/cong-cu/fear-greed-index-data-date-line-1280.webp",
+    "alt": "La ligne Mis à jour avec l’heure et la ligne Source : CoinMarketCap · le même indice que celui affiché par Binance, juste sous la jauge, en surbrillance",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "03",
+    "h3": "Comparez quatre repères dans le temps",
+    "html": "<p>Le panneau à côté de la jauge (en dessous sur mobile) liste <strong>Maintenant</strong>, <strong>Hier</strong>, <strong>La semaine dernière</strong> et <strong>Le mois dernier</strong>, chacun avec une pastille de libellé colorée, sa valeur et l’écart par rapport à maintenant (« +3 », par exemple). Hier, la semaine dernière et le mois dernier correspondent aux valeurs quotidiennes de CMC d’il y a 1, 7 et 30 jours, les mêmes repères que ceux de la page de CoinMarketCap. En dessous figurent le <strong>plus haut sur 1 an</strong> et le <strong>plus bas sur 1 an</strong> avec leurs dates, calculés à partir des valeurs quotidiennes des 365 derniers jours (hors valeur en direct). Les lire ensemble vous indique si le sentiment s’échauffe ou se refroidit, et à quelle distance il se trouve des extrêmes de l’année, plutôt que de juger un nombre isolé.</p>",
+    "img": "/anh/cong-cu/fear-greed-index-four-comparison-points-1280.webp",
+    "alt": "Panneau de comparaison en surbrillance : Maintenant, Hier, La semaine dernière et Le mois dernier, chacun avec une pastille de libellé, sa valeur et l’écart, avec en dessous le plus haut et le plus bas sur 1 an et leurs dates",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "04",
+    "h3": "Associez la valeur aux cinq zones",
+    "html": "<p>La légende reprend les cinq zones de CoinMarketCap : <strong>Peur extrême</strong> 0–19, <strong>Peur</strong> 20–39, <strong>Neutre</strong> 40–59, <strong>Avidité</strong> 60–79 et <strong>Avidité extrême</strong> 80–100. Placez-y le nombre actuel pour voir s’il se situe près d’une limite ou bien à l’intérieur d’une zone.</p>",
+    "img": "/anh/cong-cu/fear-greed-index-five-zone-legend-1280.webp",
+    "alt": "Légende des cinq zones en surbrillance : Peur extrême 0–19, Peur 20–39, Neutre 40–59, Avidité 60–79, Avidité extrême 80–100",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "05",
+    "h3": "Suivez la tendance sur le graphique de l’historique",
+    "html": "<p>Le graphique de l’historique comporte trois onglets : <strong>7J</strong>, <strong>30J</strong> (par défaut) et <strong>1A</strong>. La courbe se déploie sur cinq bandes de zones colorées, avec une valeur quotidienne de CMC par jour et la valeur actuelle comme dernier point. L’en-tête affiche <strong>Plus haut</strong> · <strong>Plus bas</strong> · <strong>Moyenne</strong> pour la période sélectionnée ; survolez (sur ordinateur) ou touchez (sur mobile) un point pour voir sa date, sa valeur et son libellé.</p>",
+    "img": "/anh/cong-cu/fear-greed-index-30-day-trend-chart-1280.webp",
+    "alt": "Graphique de l’historique en surbrillance sur l’onglet 30J, la courbe se déployant sur cinq bandes de zones colorées, avec les onglets 7J, 30J et 1A et Plus haut · Plus bas · Moyenne affichés au-dessus",
+    "w": "1280",
+    "h": "800"
+   }
+  ],
+  "tipsLabel": "Conseils",
+  "tips": "<li>Le libellé textuel suit la classification propre à CoinMarketCap, et les couleurs de la jauge, les bandes du graphique et la légende utilisent cette même échelle de cinq zones : libellé, couleur et légende désignent donc toujours la même zone. Une valeur située juste sur une limite (39 ou 40, par exemple) peut passer dans la zone voisine après une seule mise à jour ; n’accordez donc pas trop d’importance à un mouvement d’un ou deux points.</li><li>La direction et la durée comptent plus qu’une valeur isolée : plusieurs jours dans la même zone en disent plus qu’un pic d’un jour qui s’inverse dès le lendemain.</li><li>L’indice suit le sentiment général des cryptos à partir des plus grosses monnaies, surtout les données de Bitcoin et d’Ethereum ; il dit donc peu de chose d’un altcoin en particulier, et rien du Forex ni de l’or. De grandes publications macroéconomiques peuvent inverser le sentiment en une journée : consultez aussi le <a href=\"/fr/tools/economic-calendar\">calendrier économique</a>.</li><li>C’est une jauge de référence, pas un signal d’achat ou de vente. Si vous tradez en vous y référant, dimensionnez chaque position selon le risque que vous pouvez vous permettre, comme l’explique le <a href=\"/fr/crypto-position-size-calculator-guide\">guide du dimensionnement des positions crypto</a>.</li>"
+ },
+ "tocTitle": "Table des matières",
+ "article": "<h2 id=\"what-is-the-fear-amp-greed-index\">Qu’est-ce que l’indice Peur et Avidité ?</h2>\n<p>L’indice Peur et Avidité condense l’humeur du <b>marché des cryptos</b> en un seul nombre de 0 à 100. Près de 0, le marché est dans la peur extrême — ventes de panique, capitulation ; près de 100, il est dans l’avidité extrême — tout le monde achète par peur de rater le mouvement. La version présentée sur cette page est le CMC Crypto Fear and Greed Index, calculé par CoinMarketCap et également affiché sur Binance ; il s’appuie sur les données des plus grandes cryptomonnaies, Bitcoin et Ethereum jouant le rôle principal parce qu’ils donnent le ton à l’ensemble du marché. Vous le verrez aussi appelé thermomètre de la peur des cryptos ou jauge du sentiment des cryptos ; notez que quelques autres fournisseurs publient des indices du même nom, avec leurs propres formules (voir la section sur la source des données plus bas).</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/fear-greed-index-gauge-0-to-100-scale-1280.webp\" width=\"1280\" height=\"841\" alt=\"Jauge Peur et Avidité des cryptos aujourd’hui : un demi-cercle de 0 à 100 avec cinq zones colorées, l’aiguille, la grande valeur et le libellé de la zone\"><figcaption>La jauge de cette page : l’aiguille et le grand nombre indiquent la dernière valeur, et le libellé en dessous nomme sa zone sur l’échelle de 0 à 100.</figcaption></figure>\n<p>L’idée remonte à la formule de Warren Buffett : <b>« soyez craintif quand les autres sont avides, et avide quand les autres sont craintifs »</b>. L’émotion de la foule tend à dépasser la réalité ; les moments où la jauge se colle à l’une des extrémités de l’échelle sont donc souvent ceux où le marché s’apprête à se retourner — souvent, pas toujours, comme le montre l’historique plus bas.</p>\n\n<h2 id=\"how-is-it-calculated\">Comment est-il calculé ?</h2>\n<p>Selon la méthodologie de CoinMarketCap, l’indice combine cinq groupes de données au moyen de son propre système de pondération ; CMC ne publie pas le poids de chaque groupe :</p>\n<ul>\n<li><b>Dynamique des prix</b> — la performance de prix des 10 premières cryptomonnaies par capitalisation boursière, hors stablecoins.</li>\n<li><b>Volatilité</b> — les indices de volatilité implicite Volmex (BVIV et EVIV) pour Bitcoin et Ethereum, qui mesurent la volatilité attendue par le marché sur les 30 prochains jours.</li>\n<li><b>Marché des produits dérivés</b> — le ratio put/call des options sur Bitcoin et Ethereum, qui montre combien les traders paient pour se couvrir contre une baisse.</li>\n<li><b>Composition du marché</b> — le Stablecoin Supply Ratio (SSR), qui compare la capitalisation de Bitcoin à l’offre de stablecoins en circulation.</li>\n<li><b>Données propriétaires de CMC</b> — recherches de mots-clés sur les tendances sociales et indicateurs d’engagement des utilisateurs sur CoinMarketCap.</li>\n</ul>\n\n<h2 id=\"how-to-read-the-gauge\">Comment lire la jauge</h2>\n<p>Le cadran ci-dessus divise l’échelle en cinq zones : <b>0–19 peur extrême</b>, <b>20–39 peur</b>, <b>40–59 neutre</b>, <b>60–79 avidité</b>, <b>80–100 avidité extrême</b> — la même classification que celle utilisée par CoinMarketCap pour ses libellés. Ce qui compte est rarement une valeur isolée, mais <b>la direction et la durée</b> : un marché resté des semaines dans l’avidité extrême n’a rien à voir avec un marché qui y a fait un pic hier avant de reculer aujourd’hui. Le graphique de l’historique ci-dessus, avec ses onglets 7J, 30J et 1A, sert précisément à répondre à cette question.</p>\n<p class=\"bct-tip\">De grands krachs comme celui de mars 2020, lorsque les marchés se sont effondrés au début de la pandémie, ont fait basculer le sentiment sur les cryptos dans la panique pure, tandis que le sommet du marché haussier du début 2021 s’est accompagné d’une avidité euphorique. Dans les deux cas, la foule s’est trompée précisément à l’extrême.</p>\n<p>Le sentiment a aussi tendance à osciller autour des grandes publications macroéconomiques américaines, comme le <a href=\"/fr/what-is-cpi-impact-on-forex-gold-crypto\">CPI</a> et les <a href=\"/fr/how-nonfarm-news-affects-gold-forex-bitcoin\">Nonfarm Payrolls</a>, et l’indice peut sauter d’une zone entière en un jour. C’est pourquoi de nombreux traders gardent le <a href=\"/fr/tools/economic-calendar\">calendrier économique</a> ouvert à côté de la jauge : il vous dit d’où vient un changement soudain de couleur.</p>\n\n<h2 id=\"crypto-fear-amp-greed-index-history-since-2018\">Historique de l’indice Peur et Avidité des cryptos</h2>\n<p>En plus de la valeur qu’il recalcule tout au long de la journée, CoinMarketCap conserve une valeur par jour, fixée à 00:00 UTC. Le graphique de cette page est construit à partir de ces valeurs quotidiennes, avec la valeur actuelle ajoutée comme dernier point, de sorte que la courbe de l’historique rejoint toujours le nombre affiché sur la jauge. Trois onglets définissent la période : <b>7J</b> pour voir comment le sentiment a tourné au cours de la dernière semaine, <b>30J</b> (par défaut) pour la tendance du mois, et <b>1A</b> pour juger si la valeur actuelle est haute ou basse par rapport à l’année écoulée.</p>\n<p>Derrière la courbe se trouvent cinq bandes de couleur correspondant aux cinq zones de CMC : d’un coup d’œil, vous voyez dans quelle zone le marché s’est trouvé et pendant combien de temps. L’en-tête affiche <b>Plus haut · Plus bas · Moyenne</b> pour la période sélectionnée ; survolez un point sur ordinateur, ou touchez-le sur mobile, pour voir sa date, sa valeur et son libellé. Le plus haut et le plus bas sur 1 an, avec les dates auxquelles ils ont été atteints, figurent aussi dans le panneau de comparaison à côté de la jauge.</p>\n<p>L’enseignement le plus clair de l’historique du sentiment sur les cryptos est que le marché peut rester à une extrémité de l’échelle pendant des semaines, voire des mois : durant le marché baissier de 2022, le sentiment est resté dans la peur pendant la majeure partie de l’année. Une seule visite dans une zone extrême ne suffit donc pas pour annoncer un retournement ; confrontez-la à la vue sur 1 an avant de tirer des conclusions. Le graphique de cette page conserve un an d’historique ; si vous avez besoin d’une série plus longue pour vos recherches, la page de l’indice sur CoinMarketCap propose une vue de tout son historique.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/fear-greed-index-30-day-history-chart-1280.webp\" width=\"1280\" height=\"315\" alt=\"Graphique de l’historique Peur et Avidité sur l’onglet 30J, la courbe quotidienne se déployant sur cinq bandes de zones colorées, avec Plus haut · Plus bas · Moyenne affichés au-dessus\"><figcaption>Le graphique de l’historique de cette page sur son onglet 30J par défaut : une valeur quotidienne de CMC par jour, la valeur actuelle comme dernier point et les cinq zones sous forme de bandes derrière la courbe.</figcaption></figure>\n\n<h2 id=\"three-ways-traders-use-it\">Trois façons de l’utiliser en trading</h2>\n<ul>\n<li><b>Comme signal contrarien :</b> certains investisseurs considèrent une peur extrême prolongée comme le moment d’envisager d’accumuler progressivement, par exemple avec un <a href=\"/fr/dca-crypto-strategy-guide\">plan DCA</a>, et une avidité extrême comme le moment de prendre une partie des bénéfices ou de resserrer le risque — pas d’ajouter du <a href=\"/fr/what-is-leverage-in-crypto-trading\">levier</a>. Aucune garantie n’est offerte : durant le marché baissier de 2022, le sentiment est resté dans la peur pendant la majeure partie de l’année tandis que Bitcoin perdait environ deux tiers de sa valeur.</li>\n<li><b>Comme filtre sur une stratégie existante :</b> de nombreux traders ne prennent les entrées de leur propre système que lorsque le sentiment n’est pas à un extrême, afin d’éviter d’acheter un sommet émotionnel.</li>\n<li><b>Comme contrôle de discipline :</b> si vous remarquez que vous voulez acheter précisément quand l’indice dépasse 80, c’est le moment de vous demander si vous analysez ou si vous suivez la foule.</li>\n</ul>\n\n<h2 id=\"limitations\">Limites</h2>\n<p>Il s’agit d’une mesure du <b>sentiment</b>, pas de la valeur. La plupart de ses entrées reflètent ce qui s’est déjà produit : il est donc en retard ; il repose sur les plus grosses monnaies, surtout Bitcoin et Ethereum, et dit donc peu de chose de chaque altcoin ; et il n’a aucun seuil fixe d’« achat » ou de « vente » — un marché peut rester dans l’avidité pendant des mois lors d’un véritable marché haussier. Considérez-le comme une couche d’information de plus à côté de votre propre analyse, jamais comme un signal autonome.</p>\n<p>Deux autres limites passent facilement inaperçues. Premièrement, la jauge est recalculée environ toutes les 15 minutes, mais l’historique ne garde qu’<b>une valeur par jour</b>, fixée à 00:00 UTC ; un krach ou un rallye brutal en cours de journée apparaît donc sur la jauge mais ne laisse pas de trace distincte sur les jours passés du graphique. Deuxièmement, les entrées de recherches sociales et d’engagement des utilisateurs mesurent l’<b>attention</b>, pas les flux d’argent réels, ce qui explique pourquoi de nombreux traders lisent l’indice en parallèle d’autres données sur les produits dérivés, comme l’<a href=\"/fr/what-is-open-interest-crypto-futures\">open interest</a> et les taux de financement, plutôt que seul.</p>\n\n<h2 id=\"where-the-numbers-on-this-page-come-from\">D’où viennent les chiffres de cette page</h2>\n<p>Chaque chiffre de cette page provient de l’API officielle de <b>CoinMarketCap</b> pour le CMC Crypto Fear and Greed Index, le même indice que celui affiché sur Binance. CMC recalcule l’indice environ toutes les 15 minutes ; le serveur de ce site interroge la source au même rythme, juste après chaque mise à jour de CMC, et la page que vous avez ouverte actualise ses données toutes les 5 minutes, de sorte que la jauge n’est en général en retard sur la source que de quelques minutes. La jauge affiche la dernière valeur ; le panneau de comparaison utilise les valeurs quotidiennes de CMC d’il y a 1, 7 et 30 jours, ainsi que les valeurs quotidiennes les plus hautes et les plus basses des 365 derniers jours ; et le graphique trace la série quotidienne avec la valeur actuelle comme dernier point.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/fear-greed-index-full-tool-overview-1280.webp\" width=\"1280\" height=\"848\" alt=\"Vue complète de l’outil Peur et Avidité : jauge avec l’heure de mise à jour et la ligne de source CoinMarketCap, panneau de comparaison avec le plus haut et le plus bas sur 1 an, légende des cinq zones et graphique de l’historique\"><figcaption>L’outil en entier : la jauge affiche la dernière valeur avec son heure de mise à jour et la source CoinMarketCap, le panneau compare hier, la semaine dernière, le mois dernier ainsi que le plus haut et le plus bas sur 1 an, et le graphique trace l’historique sur l’onglet 7J, 30J ou 1A.</figcaption></figure>\n<p>La page n’ajuste ni ne lisse les chiffres de la source. Si la source n’a pas publié de nouvelle valeur depuis plus de 2 heures, un avis orange apparaît sous la jauge pour vous indiquer que vous regardez une valeur plus ancienne. Si CoinMarketCap ne répond temporairement pas, la page se rabat sur l’indice alternative.me et l’indique clairement comme une source temporaire dont les valeurs peuvent différer de celles de Binance ; si aucune source n’est joignable, la page affiche une erreur plutôt qu’un nombre deviné.</p>\n<p>Les libellés textuels (Peur, Avidité, etc.) suivent la classification propre à CMC : 0–19 peur extrême, 20–39 peur, 40–59 neutre, 60–79 avidité et 80–100 avidité extrême ; les couleurs du cadran, les bandes du graphique et la légende utilisent exactement ces cinq zones, de sorte que le libellé et la couleur désignent toujours la même zone.</p>\n<p>Un dernier point à connaître : plusieurs indices crypto portent le nom Fear &amp; Greed, dont l’indice alternative.me que cette page utilisait auparavant. Chacun a ses propres entrées et limites de zones ; le même jour, ils peuvent donc donner des nombres différents — sur l’année écoulée, les deux différaient d’environ 7.7 points en moyenne. Si vous comparez avec le nombre affiché sur Binance, comparez-le avec l’indice de CMC, tel qu’il est présenté sur cette page.</p>\n\n<h2 id=\"how-it-differs-from-cnn-s-fear-amp-greed-index\">En quoi il diffère de l’indice Fear &amp; Greed de CNN</h2>\n<p>CNN publie un indice du même nom qui mesure les <b>actions américaines</b>, construit à partir de sept entrées très différentes : le ratio put/call, l’indice de volatilité VIX, la demande d’obligations à haut rendement, la dynamique du S&amp;P 500, l’ampleur du marché, la demande de valeurs refuges et la solidité des cours des actions. Les deux ne sont pas interchangeables ; cette page ne suit que la version crypto.</p>\n\n<h2 id=\"sentiment-and-your-trading-costs\">Sentiment du marché et coûts de trading</h2>\n<p>Les valeurs extrêmes coïncident généralement avec une flambée du volume de trading — et donc des frais que vous payez. Que le marché soit craintif ou avide, une partie des frais payés sur une plateforme d’échange liée <b>vous revient sous forme de rebate via BackComTrader</b>. Consultez la <a href=\"/fr/exchange\">liste des plateformes d’échange crypto avec rebates</a> pour connaître le taux de chacune.</p>\n<p>Les phases émotionnelles entraînent aussi davantage de trades, et chaque trade supplémentaire alourdit la note : les frais sont certains, les profits ne le sont pas. Fixer votre risque par trade avant de regarder la jauge évite que l’humeur de la foule ne vous pousse vers des positions surdimensionnées ; le <a href=\"/fr/crypto-position-size-calculator-guide\">guide de la taille de position crypto</a> présente la formule avec des exemples chiffrés.</p>",
+ "faq": {
+  "id": "cau-hoi-thuong-gap",
+  "h2": "Questions fréquentes",
+  "items": [
+   {
+    "q": "À quelle fréquence l’indice est-il mis à jour ?",
+    "a": "CoinMarketCap recalcule l’indice environ toutes les 15 minutes, en continu. Le serveur de ce site récupère chaque nouvelle valeur juste après sa publication par CMC et la page ouverte s’actualise toutes les 5 minutes ; le nombre que vous voyez n’est donc généralement en retard sur la source que de quelques minutes. L’heure de la mise à jour est affichée juste sous la jauge."
+   },
+   {
+    "q": "S’applique-t-il au Forex ou aux actions ?",
+    "a": "Non. Cet indice est propre au marché des cryptos. Les actions américaines ont l’indice du même nom de CNN, avec une méthodologie différente ; le Forex n’a pas d’équivalent largement reconnu."
+   },
+   {
+    "q": "À partir de quelle valeur dois-je acheter ?",
+    "a": "Il n’existe pas de seuil fixe. Une peur extrême prolongée a historiquement coïncidé avec des creux de marché, mais « souvent » ne veut pas dire « toujours » — en 2022, le sentiment du marché est resté dans la peur pendant des mois alors que les prix continuaient de baisser. L’indice est une référence, pas un conseil en investissement ; combinez-le avec votre propre analyse et votre dimensionnement de position."
+   },
+   {
+    "q": "Pourquoi le nombre diffère-t-il d’autres sites ?",
+    "a": "Plusieurs indices crypto portent le même nom, chacun avec ses propres entrées et limites de zones — par exemple l’indice alternative.me que cette page utilisait auparavant, qui différait de celui de CMC d’environ 7.7 points en moyenne sur l’année écoulée. Le nombre de cette page est le CMC Crypto Fear and Greed Index de CoinMarketCap, le même indice que celui affiché sur Binance ; si vous vérifiez par rapport à Binance, comparez donc avec celui de CMC."
+   },
+   {
+    "q": "Puis-je voir plus de 30 jours d’historique ?",
+    "a": "Oui. Le graphique s’ouvre sur 30 jours ; touchez l’onglet 1A pour l’année complète ou 7J pour la dernière semaine. Le panneau de comparaison liste aussi le plus haut et le plus bas sur 1 an avec leurs dates. Si vous avez besoin d’une série plus longue pour vos recherches, la page de l’indice sur CoinMarketCap propose une vue de tout son historique."
+   },
+   {
+    "q": "Quel est l’indice Peur et Avidité des cryptos aujourd’hui ?",
+    "a": "Le grand nombre sur la jauge en haut de cette page est la dernière valeur du CMC Crypto Fear and Greed Index, avec son heure de mise à jour (UTC+7) affichée juste en dessous. C’est le même indice que celui affiché par Binance ; les deux concordent donc normalement, et ne diffèrent que lorsque l’un des deux n’a pas encore pris en compte la dernière mise à jour. Le panneau à côté de la jauge donne hier, la semaine dernière et le mois dernier pour comparaison."
+   },
+   {
+    "q": "Quels sont les plus hauts et les plus bas de l’année écoulée ?",
+    "a": "Le panneau de comparaison à côté de la jauge liste le plus haut et le plus bas sur 1 an avec les dates auxquelles ils ont été atteints, calculés à partir des valeurs quotidiennes de CMC sur les 365 derniers jours (hors valeur en direct), de la même façon que la page de CoinMarketCap les présente. Passez le graphique sur l’onglet 1A pour voir où ces points se situent dans l’année ; l’en-tête du graphique donne aussi la moyenne."
+   }
+  ]
+ },
+ "app": {
+  "eyebrow": "App BackComTrader",
+  "title": "Suivez vos rebates chaque jour",
+  "text": "Chaque rebate est visible par broker et par jour. Gérez votre portefeuille et vos retraits au même endroit.",
+  "cta": "Ouvrir l’App BackComTrader",
+  "href": "/app/register"
+ },
+ "more": {
+  "title": "Plus d’outils",
+  "items": [
+   {
+    "href": "/fr/tools/forex-market-hours",
+    "label": "Horaires du marché Forex",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z\"></path><path d=\"M12 7v5l3 2\"></path></svg>"
+   },
+   {
+    "href": "/fr/tools/position-size-calculator",
+    "label": "Calculateur de taille de position",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h12v18H6z\"></path><path d=\"M9 7h6\"></path><path d=\"M9 11h.01\"></path><path d=\"M12 11h.01\"></path><path d=\"M15 11h.01\"></path><path d=\"M9 14.5h.01\"></path><path d=\"M12 14.5h.01\"></path><path d=\"M15 14.5h.01\"></path><path d=\"M9 18h6\"></path></svg>"
+   },
+   {
+    "href": "/fr/tools/economic-calendar",
+    "label": "Calendrier économique",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v15H4z\"></path><path d=\"M8 3v4\"></path><path d=\"M16 3v4\"></path><path d=\"M4 10h16\"></path><path d=\"M8 14h3\"></path><path d=\"M8 17h6\"></path></svg>"
+   },
+   {
+    "href": "/fr/tools/candlestick-patterns",
+    "label": "Figures de chandeliers",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 3v3\"></path><path d=\"M8 15v6\"></path><path d=\"M16 4v5\"></path><path d=\"M16 17v3\"></path><path d=\"M5 6h6v9H5z\"></path><path d=\"M13 9h6v8h-6z\"></path></svg>"
+   },
+   {
+    "href": "/fr/so-sanh-hoan-phi-cac-san",
+    "label": "Comparer les rebates des brokers",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"></path><path d=\"M6 17v-6\"></path><path d=\"M11 17V6\"></path><path d=\"M16 17v-9\"></path><path d=\"M20 17v-3\"></path></svg>"
+   },
+   {
+    "href": "/fr/tools/account-checker",
+    "label": "Vérificateur de compte",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>"
+   }
+  ],
+  "all": {
+   "label": "Voir tous les outils",
+   "href": "/fr/tools"
+  }
+ },
+ "toc": {
+  "label": "Table des matières",
+  "items": [
+   {
+    "href": "#how-to-use",
+    "label": "Comment lire l’indice Peur et Avidité des cryptos"
+   },
+   {
+    "href": "#what-is-the-fear-amp-greed-index",
+    "label": "Qu’est-ce que l’indice Peur et Avidité ?"
+   },
+   {
+    "href": "#how-is-it-calculated",
+    "label": "Comment est-il calculé ?"
+   },
+   {
+    "href": "#how-to-read-the-gauge",
+    "label": "Comment lire la jauge"
+   },
+   {
+    "href": "#crypto-fear-amp-greed-index-history-since-2018",
+    "label": "Historique de l’indice Peur et Avidité des cryptos"
+   },
+   {
+    "href": "#three-ways-traders-use-it",
+    "label": "Trois façons de l’utiliser en trading"
+   },
+   {
+    "href": "#limitations",
+    "label": "Limites"
+   },
+   {
+    "href": "#where-the-numbers-on-this-page-come-from",
+    "label": "D’où viennent les chiffres de cette page"
+   },
+   {
+    "href": "#how-it-differs-from-cnn-s-fear-amp-greed-index",
+    "label": "En quoi il diffère de l’indice Fear & Greed de CNN"
+   },
+   {
+    "href": "#sentiment-and-your-trading-costs",
+    "label": "Sentiment du marché et coûts de trading"
+   }
+  ]
+ }
+}

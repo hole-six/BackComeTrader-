@@ -1,0 +1,2954 @@
+{
+ "hero": {
+  "avatars": [
+   "/brand/avatars/bull-trader.webp",
+   "/brand/avatars/whale-trader.webp",
+   "/brand/avatars/fox-scalper.webp",
+   "/brand/avatars/cat-daytrader.webp"
+  ],
+  "badgeCount": "10K+",
+  "badgeText": "متداول يثقون بـ BackComTrader",
+  "h1a": "الريبيت",
+  "h1b": "للمتداولين",
+  "h1html": "منصة <span class=\"bc-grad-text\">الريبيت</span> الرائدة<span class=\"hm-h1__b\">للمتداولين</span>",
+  "sub": "استرداد ما يصل إلى 100% من عمولة IB على Forex وما يصل إلى 60% من رسوم تداول Crypto عبر رموز شركاء BackComTrader — تلقائي وشفاف ومدى الحياة.",
+  "ctas": [
+   {
+    "text": "استكشف الوسطاء المدعومين",
+    "href": "#san"
+   },
+   {
+    "text": "احصل على استشارة مجانية",
+    "href": "/ar/rebate-signup"
+   }
+  ],
+  "stats": [
+   {
+    "label": "وسطاء شركاء الريبيت",
+    "value": "3"
+   },
+   {
+    "label": "خدمات المنظومة",
+    "value": "12"
+   },
+   {
+    "label": "لغات الواجهة",
+    "value": "15"
+   }
+  ],
+  "calcTitle": "كم يمكنك استرداده؟",
+  "sticky": "اختر وسيطًا واحصل على الريبيت"
+ },
+ "what": {
+  "h2": "ما هو Backcom؟",
+  "p": [
+   "Backcom (Back Commission) هو برنامج ريبيت لتداول Forex وCrypto، يستردّ فيه المتداولون جزءًا من رسوم تداولهم عبر شريك الوسيط المُعرِّف (IB) التابع للوسيط.",
+   "BackComTrader هي الخدمة الرائدة في السوق لريبيت التداول وشريك للعديد من المنصات الكبرى الموثوقة. سجّل في Backcom معنا لتحصل على الريبيت بأعلى نسبة ودون حد زمني."
+  ],
+  "ctas": [
+   {
+    "text": "استكشف الوسطاء المدعومين",
+    "href": "#san"
+   },
+   {
+    "text": "احصل على استشارة مجانية",
+    "href": "/ar/rebate-signup"
+   }
+  ],
+  "readLabel": "الانضمام مجاني · ريبيت مدى الحياة · أكثر من 19 وسيطًا شريكًا",
+  "read": {
+   "text": "",
+   "href": null
+  },
+  "note": "",
+  "cycleSvg": "<svg aria-hidden=\"true\" viewBox=\"0 0 400 400\"><defs><linearGradient id=\"bc-cycle-grad\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop></linearGradient></defs><g><path d=\"M 61.92 223.11 A 140 140 0 0 1 101.01 101.01\" fill=\"none\" stroke-width=\"10\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-halo\"></path><path d=\"M 61.92 223.11 A 140 140 0 0 1 101.01 101.01\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-ring\"></path><path d=\"M 61.92 223.11 A 140 140 0 0 1 101.01 101.01\" fill=\"none\" stroke-width=\"3.5\" stroke-linecap=\"round\" pathLength=\"100\" class=\"bc-cycle-run\" style=\"animation-delay:0.5s\"></path><path d=\"M -7 -6 L 7 0 L -7 6 Z\" transform=\"translate(96.62 105.60) rotate(312.4)\" fill=\"url(#bc-cycle-grad)\"></path></g><g><path d=\"M 298.99 101.01 A 140 140 0 0 1 338.08 223.11\" fill=\"none\" stroke-width=\"10\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-halo\"></path><path d=\"M 298.99 101.01 A 140 140 0 0 1 338.08 223.11\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-ring\"></path><path d=\"M 298.99 101.01 A 140 140 0 0 1 338.08 223.11\" fill=\"none\" stroke-width=\"3.5\" stroke-linecap=\"round\" pathLength=\"100\" class=\"bc-cycle-run\" style=\"animation-delay:1.7s\"></path><path d=\"M -7 -6 L 7 0 L -7 6 Z\" transform=\"translate(338.99 216.82) rotate(456.9)\" fill=\"url(#bc-cycle-grad)\"></path></g><g><path d=\"M 276.76 317.08 A 140 140 0 0 1 123.24 317.08\" fill=\"none\" stroke-width=\"10\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-halo\"></path><path d=\"M 276.76 317.08 A 140 140 0 0 1 123.24 317.08\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-ring\"></path><path d=\"M 276.76 317.08 A 140 140 0 0 1 123.24 317.08\" fill=\"none\" stroke-width=\"3.5\" stroke-linecap=\"round\" pathLength=\"100\" class=\"bc-cycle-run\" style=\"animation-delay:2.9s\"></path><path d=\"M -7 -6 L 7 0 L -7 6 Z\" transform=\"translate(128.63 320.44) rotate(570.65)\" fill=\"url(#bc-cycle-grad)\"></path></g></svg>",
+  "amount": "+$398",
+  "caption": "/شهريًا · مثلًا 50 لوتًا على Exness",
+  "chips": [
+   {
+    "text": "تتداول وتدفع الرسوم",
+    "style": "left:16.666147012485254%;top:39.32974953401963%;transform:translate(-12%, -50%)"
+   },
+   {
+    "text": "الوسيط يدفع عمولة IB",
+    "style": "left:83.33385298751475%;top:39.32974953401963%;transform:translate(-88%, -50%)"
+   },
+   {
+    "text": "حتى 100% تعود إليك",
+    "style": "left:50.000000000000014%;top:85%;transform:translate(-50%, -50%)"
+   }
+  ],
+  "cards": [
+   {
+    "style": "left:49.99999999999999%;top:15%",
+    "title": "الوسيط",
+    "desc": "صفقاتك تولّد رسومًا (سبريد/عمولة)",
+    "svg": "<svg viewBox=\"4 4 25.5 25.5\" aria-hidden=\"true\"><defs><linearGradient id=\"bc-broker3d-face\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop><stop offset=\"45%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#C99400\" style=\"stop-color:var(--gold-700)\"></stop></linearGradient></defs><g transform=\"translate(1.56 1.56)\" fill=\"hsl(40 100% 16%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.43 1.43)\" fill=\"hsl(40 100% 17%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.30 1.30)\" fill=\"hsl(40 100% 18%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.17 1.17)\" fill=\"hsl(40 100% 20%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.04 1.04)\" fill=\"hsl(40 100% 21%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.91 0.91)\" fill=\"hsl(40 100% 22%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.78 0.78)\" fill=\"hsl(40 100% 23%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.65 0.65)\" fill=\"hsl(40 100% 24%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.52 0.52)\" fill=\"hsl(40 100% 25%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.39 0.39)\" fill=\"hsl(40 100% 27%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.26 0.26)\" fill=\"hsl(40 100% 28%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.13 0.13)\" fill=\"hsl(40 100% 29%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g fill=\"url(#bc-broker3d-face)\" stroke=\"rgb(255 255 255 / 0.45)\" stroke-width=\"0.12\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g></svg>",
+    "avatar": null,
+    "wide": true
+   },
+   {
+    "style": "left:80.31088913245536%;top:67.5%",
+    "title": "BackComTrader",
+    "desc": "IB رسمي — الوسيط يدفع العمولة",
+    "svg": "<svg viewBox=\"2 2 60 60\" aria-hidden=\"true\"><defs><linearGradient id=\"bct-mark-face\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop><stop offset=\"45%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#C99400\" style=\"stop-color:var(--gold-700)\"></stop></linearGradient></defs><g transform=\"translate(1.6 1.8)\" opacity=\".9\"><g fill=\"none\" stroke=\"#5C4508\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"#5C4508\" stroke=\"#5C4508\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></g><g fill=\"none\" stroke=\"url(#bct-mark-face)\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"url(#bct-mark-face)\" stroke=\"url(#bct-mark-face)\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></svg>",
+    "avatar": null,
+    "wide": false
+   },
+   {
+    "style": "left:19.689110867544645%;top:67.5%",
+    "title": "أنت",
+    "desc": "سجّل برمز BackComTrader",
+    "svg": "",
+    "avatar": "/brand/avatars/bull-trader.webp",
+    "wide": false
+   }
+  ]
+ },
+ "exHead": {
+  "allText": "جميع المنصات",
+  "allHref": "/ar/broker"
+ },
+ "cmpHead": {
+  "h2": "مع الريبيت وبدونه",
+  "sub": "حجم التداول نفسه، وتكلفة أقل لكل صفقة عندما تحصل على الريبيت."
+ },
+ "steps": {
+  "h2": "3 خطوات للحصول على الريبيت",
+  "items": [
+   {
+    "n": "01",
+    "title": "سجّل حسابًا",
+    "desc": "افتح حساب وساطة برمز إحالة BackComTrader، أو انقل شريكك (IB) إلى BackComTrader لتفعيل الريبيت.",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\"><path d=\"M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM3.5 20a6.5 6.5 0 0 1 11-4.7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"18\" cy=\"17\" r=\"3.6\" fill=\"color-mix(in srgb, var(--color-accent) 22%, transparent)\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><path d=\"M18 15.4v3.2M16.4 17h3.2\" fill=\"none\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>"
+   },
+   {
+    "n": "02",
+    "title": "اربط UID",
+    "desc": "اربط UID الخاص بحسابك لدى الوسيط بتطبيق BackComTrader — يحتسب النظام ريبيتك ويدفعه تلقائيًا وفق الجدول. عرض الدليل",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\"><path d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2\" fill=\"none\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>"
+   },
+   {
+    "n": "03",
+    "title": "تداول واحصل على الريبيت",
+    "desc": "تداول كالمعتاد واحصل على الريبيت مدى الحياة. كل صفقة تحصل على ريبيت — حتى لو بقيمة $0.01 فقط.",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\"><path d=\"M4 7.5A2.5 2.5 0 0 1 6.5 5H17v3M4 7.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 1 4 7.5Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"16\" cy=\"13.5\" r=\"2.4\" fill=\"color-mix(in srgb, var(--color-accent) 22%, transparent)\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle></svg>"
+   }
+  ],
+  "foot": [
+   "سجّل مرة واحدة واحصل على الريبيت مدى الحياة",
+   "الإعداد يستغرق دقائق قليلة فقط."
+  ]
+ },
+ "app": {
+  "h2": "تجربة ريبيت شفافة",
+  "sub": "كل ريبيت ظاهر في تطبيق BackComTrader — راجعه بحسب المنصة وبحسب اليوم في أي وقت.",
+  "eyebrow": "المنصات: ويب · Android · iOS",
+  "title": "تطبيق BackComTrader",
+  "desc": "تابع الريبيت لحظة بلحظة، واطّلع على الرسوم وحجم التداول اليومي، وأدِر محفظتك وسحوباتك في مكان واحد.",
+  "platforms": [
+   {
+    "name": "ويب",
+    "status": "متاح الآن",
+    "on": true,
+    "img": null,
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"></path></svg>"
+   },
+   {
+    "name": "Android",
+    "status": "قريبًا",
+    "on": false,
+    "img": "/brand/google-play-logo.png",
+    "svg": ""
+   },
+   {
+    "name": "iOS",
+    "status": "قريبًا",
+    "on": false,
+    "img": "/brand/apple-logo.png",
+    "svg": ""
+   }
+  ],
+  "platformsLabel": "المنصات",
+  "cta": {
+   "text": "افتح تطبيق BackComTrader",
+   "href": "/app"
+  },
+  "img": "/brand/app-mockup-v2.webp",
+  "alt": "تطبيق BackComTrader على الهاتف: الرصيد والريبيت إلى المحفظة والسحوبات",
+  "chips": [
+   {
+    "text": "حتى 100% من عمولة IB",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><g><circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><path d=\"M9 15l6-6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"9.2\" cy=\"9.2\" r=\"1.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><circle cx=\"14.8\" cy=\"14.8\" r=\"1.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle></g></svg>"
+   },
+   {
+    "text": "أعلى نسب الريبيت",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><path d=\"M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Zm0 2H4v1a3 3 0 0 0 3 3m10-4h3v1a3 3 0 0 1-3 3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>"
+   },
+   {
+    "text": "ريبيت على كل صفقة",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><g><path d=\"M4 6h9M4 12h9M4 18h9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"m16 6 1.5 1.5L20.5 4.5M16 12l1.5 1.5 3-3M16 18l1.5 1.5 3-3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></g></svg>"
+   },
+   {
+    "text": "تتبّع شفاف",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><g><path d=\"M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle></g></svg>"
+   }
+  ]
+ },
+ "why": {
+  "h2": "لماذا BackComTrader",
+  "sub": "كل ما تحتاجه لتعظيم الريبيت — شفاف ومرن ومدى الحياة.",
+  "stats": [
+   {
+    "value": "19+",
+    "sr": "19+",
+    "svg": "",
+    "title": "يدعم أكثر من 19 منصة",
+    "desc": "شريك رسمي لأكثر من 19 من أبرز وسطاء Crypto وForex — ريبيت على كل منصة تستخدمها."
+   },
+   {
+    "value": "",
+    "sr": "∞",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"24 4 88 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"10\" stroke-linecap=\"round\"><path d=\"M30 28c0-11 8-18 17-18 16 0 23 36 41 36 9 0 17-7 17-18s-8-18-17-18c-18 0-25 36-41 36-9 0-17-7-17-18Z\"></path></svg>",
+    "title": "ريبيت مدى الحياة",
+    "desc": "ريبيت مدى الحياة دون حد أدنى للحجم — فقط تداول واحصل على الريبيت."
+   },
+   {
+    "value": "24/7",
+    "sr": "",
+    "svg": "",
+    "title": "دعم 24/7",
+    "desc": "فريق دعم متاح في أي وقت — إجابات سريعة وودّية."
+   },
+   {
+    "value": "",
+    "sr": "",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle></svg>",
+    "title": "بيانات شفافة",
+    "desc": "كل رقم ريبيت معلن — اطّلع على النسب والسجل في أي وقت."
+   }
+  ]
+ },
+ "eco": {
+  "h2a": "كل ما يحتاجه المتداول،",
+  "h2b": "في منظومة واحدة",
+  "p": "الريبيت والأدوات وروبوتات التداول والتداول بالنسخ والمجتمع والتعليم — كلها مرتبطة بحساب BackComTrader واحد.",
+  "cta": {
+   "text": "ابدأ مع BackComTrader",
+   "href": "#san"
+  },
+  "live": "يدعم 19 وسيطًا ومنصة",
+  "stars": [
+   "left:70%;top:8%",
+   "left:78%;top:13%",
+   "left:16%;top:21%",
+   "left:5%;top:46%",
+   "left:96%;top:49%",
+   "left:11%;top:74%",
+   "left:93%;top:78%",
+   "left:36%;top:92%"
+  ],
+  "hubSvg": "<svg viewBox=\"2 2 60 60\" aria-hidden=\"true\"><defs><linearGradient id=\"bct-mark-face-eco\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop><stop offset=\"45%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#C99400\" style=\"stop-color:var(--gold-700)\"></stop></linearGradient></defs><g transform=\"translate(1.6 1.8)\" opacity=\".9\"><g fill=\"none\" stroke=\"#5C4508\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"#5C4508\" stroke=\"#5C4508\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></g><g fill=\"none\" stroke=\"url(#bct-mark-face-eco)\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"url(#bct-mark-face-eco)\" stroke=\"url(#bct-mark-face-eco)\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></svg>",
+  "spokes": [
+   "--a:-90deg;--d:0s",
+   "--a:-30deg;--d:0.55s",
+   "--a:30deg;--d:1.1s",
+   "--a:90deg;--d:1.6500000000000001s",
+   "--a:150deg;--d:2.2s",
+   "--a:210deg;--d:2.75s"
+  ],
+  "nodes": [
+   {
+    "style": "--x:0.0000;--y:-1.0000;--i:0",
+    "img": "/brand/eco-rebates.webp",
+    "name": "الريبيت"
+   },
+   {
+    "style": "--x:0.8660;--y:-0.5000;--i:1",
+    "img": "/brand/eco-tools.webp",
+    "name": "الأدوات"
+   },
+   {
+    "style": "--x:0.8660;--y:0.5000;--i:2",
+    "img": "/brand/eco-ea.webp",
+    "name": "روبوت EA"
+   },
+   {
+    "style": "--x:0.0000;--y:1.0000;--i:3",
+    "img": "/brand/eco-copy.webp",
+    "name": "التداول بالنسخ"
+   },
+   {
+    "style": "--x:-0.8660;--y:0.5000;--i:4",
+    "img": "/brand/eco-club.webp",
+    "name": "النادي الخاص"
+   },
+   {
+    "style": "--x:-0.8660;--y:-0.5000;--i:5",
+    "img": "/brand/eco-academy.webp",
+    "name": "الأكاديمية"
+   }
+  ]
+ },
+ "tw": {
+  "h2": "ماذا يقول المتداولون",
+  "sub": "آلاف المتداولين يشاركون تجربتهم على Facebook وInstagram وX وTikTok…",
+  "joinAvatars": [
+   "/brand/avatars/nft-01.webp",
+   "/brand/avatars/nft-02.webp",
+   "/brand/avatars/nft-03.webp",
+   "/brand/avatars/nft-04.webp"
+  ],
+  "joinCount": "10K+",
+  "joinLabel": "متداولون انضمّوا",
+  "cols": [
+   [
+    {
+     "quote": "أتداول بلوتات صغيرة فقط ومع ذلك أحصل على ريبيت منتظم — يبدو كخصم دائم على الرسوم 😄",
+     "name": "إيما",
+     "role": "متداول Forex",
+     "avatar": "/brand/avatars/nft-07.webp"
+    },
+    {
+     "quote": "ظننت أن الإعداد معقّد لكنه استغرق 5 دقائق. ربطت UID ونسيت الأمر — والمبلغ يصل إلى محفظتي في نهاية الشهر :v مريح جدًا",
+     "name": "عمر",
+     "role": "متداول على MEXC",
+     "avatar": "/brand/avatars/nft-10.webp"
+    },
+    {
+     "quote": "كان أول سحب مصدر توتر لي، لكن المبلغ وصلني خلال دقيقتين =)) أثق به تمامًا الآن. موثوق فعلًا ولا مأخذ عليه.",
+     "name": "كينجي",
+     "role": "متداول على OKX",
+     "avatar": "/brand/avatars/nft-13.webp"
+    },
+    {
+     "quote": "كل دفعة ريبيت تبدو كأنها مال مجاني 😂 الآن فقط أدركت كم كنت أنفق على الرسوم.",
+     "name": "أوليفيا",
+     "role": "متداول على XM",
+     "avatar": "/brand/avatars/nft-16.webp"
+    }
+   ],
+   [
+    {
+     "quote": "أكثر ما يعجبني هو التطبيق الذي يتتبّع كل ريبيت — شفاف وواضح للغاية. تجربة الاستخدام والواجهة ممتازة ومريحة.",
+     "name": "ماتيو",
+     "role": "متداول على OKX",
+     "avatar": "/brand/avatars/nft-02.webp"
+    },
+    {
+     "quote": "لم أتوقع الكثير بصراحة لكن الريبيت يتراكم بسرعة. سحبت مباشرة إلى محفظتي على OKX دون أي مشكلة. ممتاز.",
+     "name": "مايك ر.",
+     "role": "متداول Crypto",
+     "avatar": "/brand/avatars/nft-08.webp"
+    },
+    {
+     "quote": "بدأت التداول حديثًا وأتحاشى الأمور المعقدة، لكن التطبيق سهل على نحو مفاجئ. راسلت الدعم فجاءني الرد فورًا، لطيف جدًا 🥰",
+     "name": "عائشة",
+     "role": "مبتدئ",
+     "avatar": "/brand/avatars/nft-11.webp"
+    },
+    {
+     "quote": "أخبرت كل أصدقائي 😆 إذا كنت تتداول كثيرًا ولا تستخدم هذا فأنت تحرق المال. لماذا تتخطى تسجيلًا بنقرة واحدة؟",
+     "name": "دانيال",
+     "role": "متداول على Bybit",
+     "avatar": "/brand/avatars/nft-14.webp"
+    }
+   ],
+   [
+    {
+     "quote": "أعلى نسبة كاش باك وجدتها لـ Bybit وOKX – حتى 60% تلقائيًا كل يوم. لوحة بيانات شفافة وسحب سريع!",
+     "name": "توماس",
+     "role": "مستخدم عالمي",
+     "avatar": "/brand/avatars/nft-03.webp"
+    },
+    {
+     "quote": "في البداية ظننتها عملية احتيال =)) لكن المال حقيقي ويصل كل شهر. السحب يصل خلال دقائق. أحببتها!",
+     "name": "ليام",
+     "role": "متداول على Bybit",
+     "avatar": "/brand/avatars/nft-06.webp"
+    },
+    {
+     "quote": "أمارس السكالبينغ فالرسوم مرتفعة جدًا. استرداد 50% يخفّض تكاليفي إلى النصف تقريبًا — ويتبقى ما يكفي لجلسة مع الأصدقاء كل شهر 🍻",
+     "name": "نوح",
+     "role": "متداول على Binance",
+     "avatar": "/brand/avatars/nft-09.webp"
+    },
+    {
+     "quote": "أستخدمها منذ 6 أشهر ولم يحدث أي تأخير. لوحة البيانات واضحة وترى بالضبط ما تكسبه. 👍",
+     "name": "ديفيد ل.",
+     "role": "مستخدم عالمي",
+     "avatar": "/brand/avatars/nft-12.webp"
+    },
+    {
+     "quote": "من إندونيسيا 🇮🇩 أفضل كاش باك جرّبته حتى الآن، والدفع دائمًا في موعده. أخبرت كل زملائي المتداولين!",
+     "name": "ساري",
+     "role": "مستخدم عالمي",
+     "avatar": "/brand/avatars/nft-15.webp"
+    }
+   ]
+  ],
+  "note": "تم تغيير الأسماء والصور الرمزية لحماية خصوصية أصحاب المراجعات.",
+  "reviewsLabel": "",
+  "reviews": []
+ },
+ "blog": {
+  "h2": "أدلة ورؤى",
+  "sub": "أحدث نصائح التداول وأدلة الريبيت وأخبار السوق.",
+  "links": [
+   {
+    "text": "ابدأ كسب الريبيت",
+    "href": "/ar/blog/guides"
+   },
+   {
+    "text": "جميع المقالات",
+    "href": "/ar/blog"
+   }
+  ],
+  "posts": [
+   {
+    "href": "/ar/crypto-deposit-memo-tag-explained",
+    "img": "https://backcom.io/media/2026/11/crypto-deposit-memo-tag-explained-thumbnail.webp",
+    "cat": "أساسيات التداول",
+    "date": "01/12/2026",
+    "title": "Memo وTag في إيداع Crypto: ما هما وماذا يحدث إن أغفلتهما",
+    "desc": "تُعرّف Memo أو Tag المنصة بالحساب الذي ينتمي إليه الإيداع. يوضح هذا الدليل الشبكات التي تستخدمها، وما يحدث عند غيابها، وكيف قد تبدو عملية الاسترجاع."
+   },
+   {
+    "href": "/ar/oco-order-crypto-explained",
+    "img": "https://backcom.io/media/2026/11/oco-order-crypto-thumbnail.webp",
+    "cat": "أساسيات التداول",
+    "date": "30/11/2026",
+    "title": "دليل أمر OCO في Crypto: كيف يعمل «أحدهما يلغي الآخر» لجني الأرباح ووقف الخسارة",
+    "desc": "يربط أمر OCO بين أمر حدّي لجني الربح وأمر وقف-حدّي بحيث يلغي أحدهما الآخر. يغطي هذا الدليل قواعد الأسعار، ومثالًا على البيع وآخر على الشراء، وكيف يختلف عن TP/SL في العقود الآجلة، ومتى تتجنبه."
+   },
+   {
+    "href": "/ar/average-entry-price-crypto-futures-formula",
+    "img": "https://backcom.io/media/2026/11/average-entry-price-crypto-futures-thumbnail.webp",
+    "cat": "أساسيات التداول",
+    "date": "30/11/2026",
+    "title": "متوسط سعر الدخول في العقود الآجلة لـ Crypto: كيف تحسبه مع أوامر متعددة",
+    "desc": "عند الإضافة إلى مركز في العقود الآجلة، تدمج المنصة كل تنفيذات الفتح في متوسط واحد. يعرض هذا الدليل المعادلتين الخطية والعكسية، ومثال DCA، والأخطاء التي تجعل رقمك يختلف عمّا تعرضه الشاشة."
+   },
+   {
+    "href": "/ar/okx-funding-rate-schedule-formula",
+    "img": "https://backcom.io/media/2026/11/okx-funding-rate-thumbnail.webp",
+    "cat": "أساسيات التداول",
+    "date": "30/11/2026",
+    "title": "معدل التمويل في OKX: مواعيد التسوية والمعادلة وأمثلة محسوبة",
+    "desc": "تسوّي OKX تمويل العقود الدائمة كل 8 ساعات افتراضيًا، لكن بعض العقود تعمل بدورات 1 أو 2 أو 4 ساعات. يشرح هذا الدليل الجدول والمعادلة والتغيير التلقائي للتكرار وما لا يغطيه الريبيت."
+   },
+   {
+    "href": "/ar/sent-crypto-to-wrong-network-recovery",
+    "img": "https://backcom.io/media/2026/11/sent-crypto-to-wrong-network-recovery-thumbnail.webp",
+    "cat": "الأدلة",
+    "date": "30/11/2026",
+    "title": "أرسلت Crypto إلى شبكة خاطئة؟ ما الذي يمكن استرجاعه وكيف تتجنب ذلك",
+    "desc": "التحويل إلى شبكة خاطئة ليس ضائعًا دائمًا، لكن الاسترجاع غير مضمون وغالبًا ما يكلّف رسومًا. يصنّف هذا الدليل الحالات، ويعرض الرسوم المنشورة، ويقدّم قائمة تحقق قبل الإرسال."
+   },
+   {
+    "href": "/ar/sideways-market-forex-spot-range-trade",
+    "img": "https://backcom.io/media/2026/11/what-is-a-sideways-market-thumbnail.webp",
+    "cat": "أساسيات التداول",
+    "date": "29/11/2026",
+    "title": "دليل السوق العرضي في Forex: كيف ترصد النطاق و3 طرق لتداوله",
+    "desc": "السوق العرضي هو فترة يتحرك فيها السعر بين سقف وقاع دون تكوين قمم أو قيعان جديدة. يوضح هذا الدليل كيف ترصده ويقارن ثلاث طرق لتداوله على نطاق EUR/USD من 39 شمعة."
+   },
+   {
+    "href": "/ar/bingx-vs-bitget-fees-comparison",
+    "img": "https://backcom.io/media/2026/11/bingx-vs-bitget-fees-thumbnail.webp",
+    "cat": "رؤى",
+    "date": "29/11/2026",
+    "title": "رسوم BingX مقابل Bitget: مقارنة معدلات Maker وTaker والعقود الدائمة",
+    "desc": "تبدأ BingX وBitget بنسبة 0.1% على التداول الفوري، لكن معدلات العقود الآجلة وسلالم VIP والخصومات تختلف. يضع هذا الدليل الجدولين المنشورين جنبًا إلى جنب ويحسب تكلفة شهر بحجم 1,000,000 USDT على كل منهما."
+   },
+   {
+    "href": "/ar/gate-vs-mexc-fees-comparison",
+    "img": "https://backcom.io/media/2026/11/gate-vs-mexc-fees-thumbnail.webp",
+    "cat": "رؤى",
+    "date": "28/11/2026",
+    "title": "رسوم Gate مقابل MEXC: مقارنة التداول الفوري والعقود الآجلة وبرامج الخصم",
+    "desc": "تعرض MEXC رسومًا صفرية لصانعي السوق وخصم 20% عبر MX، بينما تنشر Gate رسمًا أساسيًا 0.1% للتداول الفوري مع خصم GT وسلّم VIP. يضع هذا الدليل الجدولين جنبًا إلى جنب ويحسب تكلفة شهر بحجم 1,000,000 USDT على كل منهما."
+   },
+   {
+    "href": "/ar/how-to-calculate-roe-futures-crypto",
+    "img": "https://backcom.io/media/2026/11/how-to-calculate-roe-futures-thumbnail.webp",
+    "cat": "أساسيات التداول",
+    "date": "28/11/2026",
+    "title": "كيف تحسب ROE الذي يراه متداولو العقود الآجلة: المعادلة وأمثلة الرافعة",
+    "desc": "يعرض ROE ربح عقودك الآجلة كنسبة من الهامش الذي وضعته لا من حجم المركز. يقدّم هذا الدليل المعادلة وأمثلة محسوبة على BTC بعدة مستويات رافعة، وتأثير الرسوم والتصفية في الرقم."
+   }
+  ]
+ },
+ "faq": {
+  "h2": "الأسئلة الشائعة",
+  "sub": "ستجد هنا الإجابات التي تحتاجها.",
+  "contacts": [
+   {
+    "href": "https://t.me/SP_BackComTrader",
+    "title": "Telegram",
+    "desc": "دعم على مدار الساعة — الرد خلال دقائق",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 4 3 11l6 2 2 6 3-4 5 4 2-15ZM9 13l9-7\"></path></svg>"
+   },
+   {
+    "href": "https://wa.me/qr/7RCHRXO2AWDYB1",
+    "title": "WhatsApp",
+    "desc": "راسل فريق BackComTrader مباشرة",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v11H8l-4 4V5Z\"></path></svg>"
+   },
+   {
+    "href": "mailto:support%40backcom.io",
+    "title": "backcomtrader.vn@gmail.com",
+    "desc": "راسل فريق الدعم لدينا",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 6h18v12H3zm0 0 9 7 9-7\"></path></svg>"
+   }
+  ],
+  "items": [
+   {
+    "q": "هل BackComTrader جديرة بالثقة؟",
+    "a": "<p>BackComTrader من الخدمات الرائدة في السوق لريبيت Forex &amp; Crypto، ويثق بها عشرات الآلاف من المتداولين للحصول على أعلى ريبيت ممكن — تلقائي وشفاف وموثوق. اطّلع على آراء العملاء الحقيقية لتتحقق من الجودة بنفسك.</p>"
+   },
+   {
+    "q": "ما نسب الريبيت التي تقدمها BackComTrader؟",
+    "a": "<p>على Forex، حتى 100% من عمولة IB التي يدفعها الوسيط عن كل لوت؛ وعلى Crypto، حتى 60% من رسوم التداول — بحسب الوسيط ونوع الحساب. تجد النسبة الدقيقة لكل وسيط في قائمة الوسطاء وحاسبة الريبيت في هذه الصفحة.</p>"
+   },
+   {
+    "q": "لماذا أحصل على الريبيت عبر BackComTrader؟",
+    "a": "<p>توفّر تلقائيًا حتى 60% من رسوم التداول. مثال: رسوم بقيمة 100 USDT — بدون Backcom تخسرها كلها؛ ومعه تستردّ 50–60 فتصبح تكلفتك الفعلية 40–50 فقط. يُضاف الريبيت تلقائيًا ويمكن سحبه في أي وقت. ندعم Binance وBybit وOKX وBingX… شفافية ودوام ودون رسوم خفية.</p>"
+   },
+   {
+    "q": "ما هو الريبيت (Backcom)؟",
+    "a": "<p>الريبيت (backcom, rebates) هو مبلغ يُعاد إليك بحسب حجم تداولك. كل أمر على وسيط Crypto/Forex تترتب عليه رسوم؛ يدفع الوسيط جزءًا منها كعمولة للوسيط المُعرِّف (IB)، وتعيد BackComTrader معظمها إليك — تلقائيًا وبشفافية ومدى الحياة.</p>"
+   },
+   {
+    "q": "هل يؤثر الحصول على الريبيت في السبريد أو شروط التداول؟",
+    "a": "<p>لا. الريبيت هو عمولة IB المُعادة — أما السبريد والرافعة وسرعة التنفيذ وجميع شروط التداول لدى الوسيط فتبقى كما هي تمامًا. أنت تربح فقط ولا تخسر شيئًا.</p>"
+   },
+   {
+    "q": "أين ومتى يُدفع الريبيت؟",
+    "a": "<p>يُضاف الريبيت تلقائيًا إلى محفظة BackComTrader الخاصة بك وفق جدول (يدفع كثير من الوسطاء يوميًا). يمكنك تتبّعه بشفافية وسحبه في أي وقت.</p>"
+   },
+   {
+    "q": "كيف أتتبّع الريبيت الخاص بي؟",
+    "a": "<p>يعرض تطبيق BackComTrader ولوحة البيانات ريبيتك بشفافية لكل وسيط ولكل صفقة — فتعرف دائمًا كم تتلقى ومتى.</p>"
+   },
+   {
+    "q": "كيف أحصل على الريبيت؟",
+    "a": "<p>هناك طريقتان رئيسيتان: (1) ليس لديك حساب وساطة بعد — افتح حسابًا جديدًا عبر رابط إحالة BackComTrader أو أدخل رمز الإحالة عند التسجيل. (2) لديك حساب بالفعل — انقل REF/الشريك (IB) إلى BackComTrader (يختلف بحسب الوسيط، وبعضهم يتطلب التواصل مع الدعم). راجع أدلة كل وسيط في «قائمة المنصات» على الصفحة الرئيسية.</p>"
+   },
+   {
+    "q": "إلى متى أحصل على الريبيت؟",
+    "a": "<p>سجّل وفعّل مرة واحدة فتحصل على الريبيت إلى الأبد (مدى الحياة) عن كل صفقة في الحساب المرتبط ما دام نشطًا. لا يتوقف الريبيت إلا إذا ألغى الوسيط برنامج IB لديه (نادر جدًا). سجّل مرة واحدة — واكسب دائمًا.</p>"
+   },
+   {
+    "q": "هل هناك رسوم إضافية للتسجيل؟",
+    "a": "<p>مجاني تمامًا — دون رسوم خفية ودون شروط تؤثر في حسابك أو صفقاتك أو أموالك.</p>"
+   },
+   {
+    "q": "ما الوسطاء الذين تدعمهم BackComTrader؟",
+    "a": "<p>Crypto: ‏Binance وOKX وBybit وBingX وBitget وMEXC وGate.io وKucoin وغيرها الكثير. Forex: ‏Exness وXM وVantage وHFM وغيرها من كبار الوسطاء — 19 وسيطًا ومنصة في المجموع.</p>"
+   },
+   {
+    "q": "هل أستطيع الحصول على الريبيت إذا كان لدي حساب وساطة بالفعل؟",
+    "a": "<p>نعم. يكفي أن تنقل شريك IB إلى BackComTrader (في Forex) أو تربط UID (في Crypto)، أو تفتح حسابًا جديدًا عبر BackComTrader. نوفّر أدلة مفصلة لكل وسيط.</p>"
+   },
+   {
+    "q": "هل أحتاج إلى رأس مال كبير أو حجم تداول أدنى للحصول على الريبيت؟",
+    "a": "<p>لا. لا تشترط BackComTrader أي حد أدنى لحجم التداول — تحصل على الريبيت منذ أول صفقة، سواء تداولت قليلًا أو كثيرًا.</p>"
+   },
+   {
+    "q": "ما الفرق بين ريبيت Crypto وريبيت Forex؟",
+    "a": "<p>في Crypto تعيد BackComTrader حتى 60% من رسوم التداول، وفي Forex حتى 100% من عمولة IB (بحسب الوسيط ونوع الحساب). كلاهما تلقائي وشفاف ومدى الحياة.</p>"
+   }
+  ],
+  "more": "عرض 8 أسئلة أخرى"
+ },
+ "partner": {
+  "h2a": "شارِك مع",
+  "h2b": "BackComTrader",
+  "p": "شاركنا لتقديم قيمة حقيقية لمجتمع المتداولين — وننمو معًا.",
+  "ctas": [
+   {
+    "text": "تواصل معنا الآن",
+    "href": "/ar/contact-us"
+   },
+   {
+    "text": "برنامج الشركاء",
+    "href": "/ar/partner"
+   }
+  ],
+  "note": "للوسطاء المُعرِّفين (IB) وصنّاع المحتوى (KOL) ومجتمعات المتداولين والوسطاء.",
+  "achvLabel": "إنجازات الشركاء",
+  "achv": [
+   {
+    "img": "/brand/users-3d.webp",
+    "b": "متداول 10K+",
+    "s": "يثقون بـ BackComTrader",
+    "year": ""
+   },
+   {
+    "img": "/brand/handshake-3d.webp",
+    "b": "شريك رسمي",
+    "s": "لكبار وسطاء Forex",
+    "year": ""
+   },
+   {
+    "img": "/brand/trophy-3d.webp",
+    "b": "من أبرز شركاء Exness",
+    "s": "منذ 2024",
+    "year": "2024"
+   }
+  ],
+  "foot": [
+   "إنجازات الشركاء",
+   "أكثر من 10 وسطاء شركاء"
+  ],
+  "logos": [
+   {
+    "src": "/brokers/wide/exness.svg",
+    "h": 12
+   },
+   {
+    "src": "/brokers/wide/xm.svg",
+    "h": 12
+   },
+   {
+    "src": "/brokers/wide/vantage.png",
+    "h": 15
+   },
+   {
+    "src": "/brokers/wide/hfm.png",
+    "h": 19
+   },
+   {
+    "src": "/brokers/wide/ecmarkets.png",
+    "h": 18
+   },
+   {
+    "src": "/brokers/wide/icmarkets.png",
+    "h": 12
+   },
+   {
+    "src": "/brokers/wide/vtmarkets.png",
+    "h": 14
+   },
+   {
+    "src": "/brokers/wide/ultima.png",
+    "h": 15
+   },
+   {
+    "src": "/brokers/wide/tickmill.png",
+    "h": 11
+   },
+   {
+    "src": "/brokers/wide/tmgm.png",
+    "h": 11
+   }
+  ],
+  "quick": [
+   {
+    "text": "عرض جميع العروض",
+    "href": "/ar/bonus"
+   }
+  ],
+  "quickLabel": "روابط سريعة"
+ },
+ "tools": {
+  "h2": "أدوات التداول",
+  "more": {
+   "text": "عرض المزيد",
+   "href": "/ar/tools"
+  },
+  "items": [
+   {
+    "text": "ساعات سوق Forex: ساعة الجلسات المباشرة",
+    "href": "/ar/tools/forex-market-hours"
+   },
+   {
+    "text": "حاسبة حجم المركز — قاعدة المخاطرة 1%",
+    "href": "/ar/tools/position-size-calculator"
+   },
+   {
+    "text": "التقويم الاقتصادي اليوم — بتوقيتك المحلي",
+    "href": "/ar/tools/economic-calendar"
+   },
+   {
+    "text": "أنماط الشموع — 44 نمط شموع و9 أنماط مخططات في بطاقات تعليمية",
+    "href": "/ar/tools/candlestick-patterns"
+   },
+   {
+    "text": "مؤشر الخوف والطمع في Crypto اليوم",
+    "href": "/ar/tools/fear-greed-index"
+   },
+   {
+    "text": "مقارنة ريبيت Forex لعام 2026 — الريبيت لكل لوت بحسب الوسيط",
+    "href": "/ar/so-sanh-hoan-phi-cac-san"
+   },
+   {
+    "text": "تحقق مما إذا كان حسابك تحت BackComTrader",
+    "href": "/ar/tools/account-checker"
+   }
+  ]
+ },
+ "calc": {
+  "eyebrow": "حاسبة الريبيت",
+  "title": "كم تخسر كل شهر؟",
+  "sub": "اختر وسيطك وأدخل حجم تداولك لترى كم ينبغي أن تستردّ.",
+  "feeForex": 7,
+  "feeCrypto": 0.0005,
+  "labelForex": "اللوتات المتداولة / شهريًا",
+  "labelCrypto": "حجم التداول / شهريًا",
+  "suffixForex": "لوت",
+  "barForex": "نسبة Backcom الخاصة بك",
+  "tileForex": "Backcom / شهريًا",
+  "lossMonth": "تفوّتك هذه المبالغ كل شهر",
+  "lossYear": "تفوّتك هذه المبالغ كل سنة",
+  "brokers": [
+   {
+    "name": "OKX",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/okx?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-okx",
+    "logo": "https://backcom.io/wp-content/uploads/2025/06/okx-logo-300x300.png"
+   },
+   {
+    "name": "Bybit",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/bybit?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bybit",
+    "logo": "https://backcom.io/wp-content/uploads/2025/07/bybit-logo-white-1-300x300.png"
+   },
+   {
+    "name": "BingX",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/bingx?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bingx",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/bingx-300x300.png"
+   },
+   {
+    "name": "Binance",
+    "market": "crypto",
+    "rebate": 30,
+    "perLot": null,
+    "url": "https://go.backcom.io/binance?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-binance",
+    "logo": "https://backcom.io/wp-content/uploads/2025/06/binance-square-300x300.png"
+   },
+   {
+    "name": "Bitget",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/bitget?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bitget",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/bitget-300x300.png"
+   },
+   {
+    "name": "MEXC",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/mexc?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-mexc",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/mexc-square-300x300.png"
+   },
+   {
+    "name": "Gate.io",
+    "market": "crypto",
+    "rebate": 60,
+    "perLot": null,
+    "url": "https://go.backcom.io/gate?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-gate-io",
+    "logo": "https://backcom.io/wp-content/uploads/2025/12/gateio-300x300.png"
+   },
+   {
+    "name": "Kucoin",
+    "market": "crypto",
+    "rebate": 60,
+    "perLot": null,
+    "url": "https://go.backcom.io/kucoin?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-kucoin",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/kucoin-square-300x300.png"
+   },
+   {
+    "name": "Bitunix",
+    "market": "crypto",
+    "rebate": 60,
+    "perLot": null,
+    "url": "https://go.backcom.io/bitunix?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bitunix",
+    "logo": "https://backcom.io/wp-content/uploads/2026/09/bitunix-icon.png"
+   },
+   {
+    "name": "Exness",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 7.96,
+    "url": "https://one.toexness.com/a/bc1000",
+    "logo": "https://backcom.io/wp-content/uploads/2026/01/exness.jpeg"
+   },
+   {
+    "name": "XM",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18,
+    "url": "/ar/go/xm",
+    "logo": "https://backcom.io/wp-content/uploads/2025/12/xm.png"
+   },
+   {
+    "name": "Vantage",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18,
+    "url": "/ar/go/vantage",
+    "logo": "https://backcom.io/wp-content/uploads/2026/03/idQAXq_VIl_logos.jpeg"
+   },
+   {
+    "name": "HFM",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18,
+    "url": "https://go.backcom.io/hfmmarkup?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-hfm",
+    "logo": "https://backcom.io/wp-content/uploads/2025/05/hfm.jpg"
+   },
+   {
+    "name": "ECMarkets",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 38,
+    "url": "https://go.backcom.io/ecmarkets?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-ecmarkets",
+    "logo": "https://backcom.io/wp-content/uploads/2026/04/ec-markets.jpeg"
+   },
+   {
+    "name": "IC Markets",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 4,
+    "url": "https://go.backcom.io/icmarkets?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-icmarkets",
+    "logo": "https://backcom.io/wp-content/uploads/2026/08/ICMarkets.png"
+   },
+   {
+    "name": "VTMarkets",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 12.8,
+    "url": "https://go.backcom.io/vtmarkets?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-vtmarkets",
+    "logo": "https://backcom.io/wp-content/uploads/2026/04/vtmarkets.png"
+   },
+   {
+    "name": "Ultima",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 22.4,
+    "url": "https://go.backcom.io/ultima?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-ultima",
+    "logo": "https://backcom.io/wp-content/uploads/2025/12/ultima.jpeg"
+   },
+   {
+    "name": "Tickmill",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 16,
+    "url": "https://go.backcom.io/tickmill?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-tickmill",
+    "logo": "https://backcom.io/media/2026/11/tickmill-logo.webp"
+   },
+   {
+    "name": "TMGM",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18.4,
+    "url": "https://go.backcom.io/tmgm-standard?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-tmgm",
+    "logo": "https://backcom.io/media/2026/11/tmgm-logo.webp"
+   }
+  ]
+ },
+ "calcUi": {
+  "copy": "نسخ",
+  "copied": "تم النسخ",
+  "more": "عرض المزيد",
+  "allExchanges": "جميع المنصات",
+  "consult": "احصل على استشارة مجانية",
+  "calcBroker": "اختر وسيطًا",
+  "calcMonth": "شهريًا",
+  "calcYear": "سنويًا",
+  "calcCta": "ابدأ كسب الريبيت",
+  "perLot": "/lot",
+  "faqCta": "ما زالت لديك أسئلة؟",
+  "stats": "أرقام حقيقية",
+  "readMore": "اقرأ",
+  "allPosts": "جميع المقالات",
+  "allBonus": "جميع العروض",
+  "quick": "روابط سريعة",
+  "heroSub": "استرداد ما يصل إلى 100% من عمولة IB على Forex وما يصل إلى 60% من رسوم تداول Crypto عبر رموز شركاء BackComTrader — تلقائي وشفاف ومدى الحياة."
+ },
+ "ex": {
+  "title": "اختر وسيطك",
+  "sub": "سجّل لدى وسيط عبر رمز شريك BackComTrader واحصل على ما يصل إلى 100% من عمولة IB، تُدفع تلقائيًا كل يوم.",
+  "tabs": [
+   {
+    "key": "forex",
+    "label": "Forex"
+   },
+   {
+    "key": "crypto",
+    "label": "Crypto"
+   }
+  ],
+  "note": {
+   "html": "<b>ملاحظة:</b> BackComTrader جهة وساطة مستقلة للريبيت؛ لا ندعو إلى الاستثمار ولا نعد بأي عوائد. وبما أنها منصة عالمية، فأنت مسؤول عن الالتزام بقوانين بلد إقامتك. ينطوي تداول Crypto &amp; Forex على مخاطر كبيرة.",
+   "more": "/ar/risk-disclaimer",
+   "moreText": "اعرف المزيد"
+  },
+  "groups": [
+   {
+    "market": "crypto",
+    "cards": [
+     {
+      "name": "OKX",
+      "href": "/ar/exchange/okx",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/06/okx-logo-300x300.png",
+       "webp": null,
+       "alt": "OKX"
+      },
+      "rating": "4.8",
+      "joined": "1,210 + منضم",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "VIPBACKCOM",
+       "url": "https://www.okx.com/join/VIPBACKCOM",
+       "label": "رمز الإحالة:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "ريبيت تلقائي:",
+        "val": "20% كل ساعة",
+        "hi": false
+       },
+       {
+        "label": "ريبيت أسبوعي:",
+        "val": "30% يوم الاثنين",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "الريبيت:",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "ويب",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "يوميًا",
+       "method": "حساب المنصة",
+       "minimum": "بلا حد أدنى",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ سجّل الآن",
+        "href": "https://go.backcom.io/okx?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-okx",
+        "primary": true
+       },
+       {
+        "text": "الدليل",
+        "href": "/ar/exchange/okx",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "سجّل حسابك على OKX عبر رابط إحالة BackComTrader (رمز الإحالة: <strong>VIPBACKCOM</strong>).",
+          "أكمل التحقق من الهوية (KYC) على OKX إن طُلب منك ذلك.",
+          "اربط UID الخاص بحسابك في تطبيق BackComTrader ليتم تتبّع كل صفقة.",
+          "أودع وتداول كالمعتاد — يُضاف ريبيت OKX تلقائيًا."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "افتح رابط <strong>إعادة ربط المستخدمين</strong> من BackComTrader وسجّل الدخول بحساب OKX الذي تستخدمه بالفعل لربطه بـ BackComTrader:<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">رابط إعادة ربط المستخدمين</span><span class=\"bc-cf-val\"><a href=\"https://okx.com/ul/f1IP61?channelId=25832986&amp;rebindCode=S1XU7W3K\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"okx\" data-track-link=\"rebind\">okx.com/ul/f1IP61?channelId=25832986&amp;rebindCode=S1XU7W3K</a></span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"https://okx.com/ul/f1IP61?channelId=25832986&amp;rebindCode=S1XU7W3K\" data-done=\"تم النسخ\" aria-label=\"نسخ: رابط إعادة ربط المستخدمين\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "بعد الربط، انتظر موافقة OKX — تصدر الموافقات عادةً نحو الساعة <strong>15:00 UTC</strong>.",
+          "اربط UID الخاص بحسابك في تطبيق BackComTrader ليتم تتبّع كل صفقة.",
+          "تداول كالمعتاد — يبدأ احتساب الريبيت فور تأكيد الربط."
+         ]
+        }
+       ],
+       "note": "<strong>ملاحظة:</strong> إذا سجّلت عبر المتصفح، فافتح <strong>علامة تبويب التصفح المتخفي</strong> حتى لا يضيع رابط الإحالة. والأفضل إدخال رمز الإحالة «<strong>VIPBACKCOM</strong>» عند التسجيل.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Bybit",
+      "href": "/ar/exchange/bybit",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/07/bybit-logo-white-1-300x300.png",
+       "webp": null,
+       "alt": "Bybit"
+      },
+      "rating": "4.8",
+      "joined": "1,000 + منضم",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "VIPBACKCOM",
+       "url": "https://partner.bybit.com/b/VIPBACKCOM",
+       "label": "رمز الإحالة:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "ريبيت تلقائي:",
+        "val": "—",
+        "hi": false
+       },
+       {
+        "label": "ريبيت أسبوعي:",
+        "val": "50% يوم الاثنين",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "الريبيت:",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "ويب",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "كل يوم اثنين",
+       "method": "حساب المنصة",
+       "minimum": "بلا حد أدنى",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ سجّل الآن",
+        "href": "https://go.backcom.io/bybit?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bybit",
+        "primary": true
+       },
+       {
+        "text": "الدليل",
+        "href": "/ar/exchange/bybit",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "سجّل حسابك على Bybit عبر رابط إحالة BackComTrader (رمز الإحالة: <strong>VIPBACKCOM</strong>).",
+          "أكمل التحقق من الهوية (KYC) على Bybit إن طُلب منك ذلك.",
+          "اربط UID الخاص بحسابك في تطبيق BackComTrader ليتم تتبّع كل صفقة.",
+          "أودع وتداول كالمعتاد — يُضاف ريبيت Bybit تلقائيًا."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "سجّل حسابًا جديدًا على Bybit <strong>ببريد إلكتروني جديد</strong> عبر <a href=\"https://go.backcom.io/bybit?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-bybit\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"bybit\" data-track-link=\"have\">رابط BackComTrader</a> (رمز الإحالة: <strong>VIPBACKCOM</strong>).",
+          "انقل التحقق من هويتك (KYC) من حسابك القديم على Bybit إلى الحساب الجديد.",
+          "اربط UID الخاص بحسابك في تطبيق BackComTrader ليتم تتبّع كل صفقة.",
+          "تداول كالمعتاد — يبدأ احتساب الريبيت فور تأكيد الربط."
+         ]
+        }
+       ],
+       "note": "<strong>ملاحظة:</strong> إذا سجّلت عبر المتصفح، فافتح <strong>علامة تبويب التصفح المتخفي</strong> حتى لا يضيع رابط الإحالة. والأفضل إدخال رمز الإحالة «<strong>VIPBACKCOM</strong>» عند التسجيل.",
+       "haveCodes": [
+        "VIPBACKCOM"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "BingX",
+      "href": "/ar/exchange/bingx",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/bingx-300x300.png",
+       "webp": null,
+       "alt": "BingX"
+      },
+      "rating": "4.6",
+      "joined": "490 + منضم",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "DEQWVR0B",
+       "url": "https://bingx.com/invite/DEQWVR0B/",
+       "label": "رمز الإحالة:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "ريبيت تلقائي:",
+        "val": "50% يوميًا",
+        "hi": false
+       },
+       {
+        "label": "ريبيت أسبوعي:",
+        "val": "—",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "الريبيت:",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "ويب",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "يوميًا",
+       "method": "حساب المنصة",
+       "minimum": "بلا حد أدنى",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ سجّل الآن",
+        "href": "https://go.backcom.io/bingx?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bingx",
+        "primary": true
+       },
+       {
+        "text": "الدليل",
+        "href": "/ar/exchange/bingx",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "سجّل حسابك على BingX عبر رابط إحالة BackComTrader (رمز الإحالة: <strong>DEQWVR0B</strong>).",
+          "أكمل التحقق من الهوية (KYC) على BingX إن طُلب منك ذلك.",
+          "اربط UID الخاص بحسابك في تطبيق BackComTrader ليتم تتبّع كل صفقة.",
+          "أودع وتداول كالمعتاد — يُضاف ريبيت BingX تلقائيًا."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "سجّل حسابًا جديدًا على BingX <strong>ببريد إلكتروني جديد</strong> عبر <a href=\"https://go.backcom.io/bingx?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-bingx\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"bingx\" data-track-link=\"have\">رابط BackComTrader</a> (رمز الإحالة: <strong>DEQWVR0B</strong>).",
+          "انقل التحقق من هويتك (KYC) من حسابك القديم على BingX إلى الحساب الجديد.",
+          "اربط UID الخاص بحسابك في تطبيق BackComTrader ليتم تتبّع كل صفقة.",
+          "تداول كالمعتاد — يبدأ احتساب الريبيت فور تأكيد الربط."
+         ]
+        }
+       ],
+       "note": "<strong>ملاحظة:</strong> إذا سجّلت عبر المتصفح، فافتح <strong>علامة تبويب التصفح المتخفي</strong> حتى لا يضيع رابط الإحالة. والأفضل إدخال رمز الإحالة «<strong>DEQWVR0B</strong>» عند التسجيل.",
+       "haveCodes": [
+        "DEQWVR0B"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Binance",
+      "href": "/ar/exchange/binance",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/06/binance-square-300x300.png",
+       "webp": null,
+       "alt": "Binance"
+      },
+      "rating": "4.8",
+      "joined": "1,480 + منضم",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "BCVIP",
+       "url": "https://www.binance.com/join?ref=BCVIP",
+       "label": "رمز الإحالة:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "ريبيت تلقائي:",
+        "val": "—",
+        "hi": false
+       },
+       {
+        "label": "ريبيت أسبوعي:",
+        "val": "30% يوم الاثنين",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "الريبيت:",
+       "val": "حتى 30%"
+      },
+      "facts": {
+       "platforms": [
+        "ويب",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "كل يوم اثنين",
+       "method": "حساب المنصة",
+       "minimum": "بلا حد أدنى",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ سجّل الآن",
+        "href": "https://go.backcom.io/binance?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-binance",
+        "primary": true
+       },
+       {
+        "text": "الدليل",
+        "href": "/ar/exchange/binance",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "سجّل حسابك على Binance عبر رابط إحالة BackComTrader (رمز الإحالة: <strong>BCVIP</strong>).",
+          "أكمل التحقق من الهوية (KYC) على Binance إن طُلب منك ذلك.",
+          "اربط UID الخاص بحسابك في تطبيق BackComTrader ليتم تتبّع كل صفقة.",
+          "أودع وتداول كالمعتاد — يُضاف ريبيت Binance تلقائيًا."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ul",
+         "items": [
+          "<strong>حساب مسجَّل خلال آخر 30 يومًا</strong> دون إيداع أو صفقات أو رمز إحالة بعد: افتح <a href=\"https://www.binance.com/en/activity/referral/bind-ref\" target=\"_blank\" rel=\"nofollow noopener\">صفحة ربط الإحالة في Binance</a> وأدخل <strong>BCVIP</strong> — لا حاجة إلى حساب جديد.",
+          "<strong>حساب مضى على فتحه أكثر من 90 يومًا</strong> ولم يكن له مُحيل قط ولم يتداول خلال آخر 90 يومًا: سجّل الدخول عبر <a href=\"https://go.backcom.io/binance?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-binance\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"binance\" data-track-link=\"have\">رابط BackComTrader</a> واضغط <strong>Bind Now</strong>.",
+          "<strong>أي حالة أخرى:</strong> لا تسمح Binance بتغيير المُحيل الحالي، وقد تُلغي Binance الريبيت على حساب جديد يُفتح بالهوية نفسها. راسل BackComTrader قبل اتخاذ أي خطوة أخرى.",
+          "بعد الربط: اربط UID حسابك في تطبيق BackComTrader ليتم تتبّع كل صفقة."
+         ]
+        }
+       ],
+       "note": "<strong>ملاحظة:</strong> إذا سجّلت عبر المتصفح، فافتح <strong>علامة تبويب التصفح المتخفي</strong> حتى لا يضيع رابط الإحالة. والأفضل إدخال رمز الإحالة «<strong>BCVIP</strong>» عند التسجيل.",
+       "haveCodes": [
+        "BCVIP"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Bitget",
+      "href": "/ar/exchange/bitget",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/bitget-300x300.png",
+       "webp": null,
+       "alt": "Bitget"
+      },
+      "rating": "4.6",
+      "joined": "740 + منضم",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "backcom50",
+       "url": "https://partner.bitget.com/bg/backcom50",
+       "label": "رمز الإحالة:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "ريبيت تلقائي:",
+        "val": "20% يوميًا",
+        "hi": false
+       },
+       {
+        "label": "ريبيت أسبوعي:",
+        "val": "30% يوم الاثنين",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "الريبيت:",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "ويب",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "يوميًا",
+       "method": "حساب المنصة",
+       "minimum": "بلا حد أدنى",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ سجّل الآن",
+        "href": "https://go.backcom.io/bitget?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bitget",
+        "primary": true
+       },
+       {
+        "text": "الدليل",
+        "href": "/ar/exchange/bitget",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "سجّل حسابك على Bitget عبر رابط إحالة BackComTrader (رمز الإحالة: <strong>BACKCOM50</strong>).",
+          "أكمل التحقق من الهوية (KYC) على Bitget إن طُلب منك ذلك.",
+          "اربط UID الخاص بحسابك في تطبيق BackComTrader ليتم تتبّع كل صفقة.",
+          "أودع وتداول كالمعتاد — يُضاف ريبيت Bitget تلقائيًا."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "عادةً ما تكون الحسابات المسجَّلة سابقًا مرتبطة بمُحيل آخر — وفي معظم الحالات تحتاج إلى حساب Bitget جديد عبر رابط BackComTrader (الرمز: <strong>BACKCOM50</strong>) وببريد إلكتروني جديد.",
+          "أكمل KYC ببطاقة الهوية الوطنية / رخصة القيادة / جواز السفر.",
+          "أرسل UID حسابك على Bitget إلى دعم BackComTrader لنتأكد من ربط الحساب بشكل صحيح.",
+          "تداول كالمعتاد — يبدأ احتساب الريبيت فور تأكيد الربط."
+         ]
+        }
+       ],
+       "note": "<strong>ملاحظة:</strong> إذا سجّلت عبر المتصفح، فافتح <strong>علامة تبويب التصفح المتخفي</strong> حتى لا يضيع رابط الإحالة. والأفضل إدخال رمز الإحالة «<strong>BACKCOM50</strong>» عند التسجيل.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "MEXC",
+      "href": "/ar/exchange/mexc",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/mexc-square-300x300.png",
+       "webp": null,
+       "alt": "MEXC"
+      },
+      "rating": "4.4",
+      "joined": "580 + منضم",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "mexc-backcomio",
+       "url": "https://www.mexc.com/acquisition/custom-sign-up?shareCode=mexc-backcomio",
+       "label": "رمز الإحالة:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "ريبيت تلقائي:",
+        "val": "20% يوميًا",
+        "hi": false
+       },
+       {
+        "label": "ريبيت أسبوعي:",
+        "val": "30% يوم الاثنين",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "الريبيت:",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "ويب",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "يوميًا",
+       "method": "حساب المنصة",
+       "minimum": "بلا حد أدنى",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ سجّل الآن",
+        "href": "https://go.backcom.io/mexc?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-mexc",
+        "primary": true
+       },
+       {
+        "text": "الدليل",
+        "href": "/ar/exchange/mexc",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "سجّل حسابك على MEXC عبر رابط إحالة BackComTrader (رمز الإحالة: <strong>mexc-backcomio</strong>).",
+          "أكمل التحقق من الهوية (KYC) على MEXC إن طُلب منك ذلك.",
+          "اربط UID الخاص بحسابك في تطبيق BackComTrader ليتم تتبّع كل صفقة.",
+          "أودع وتداول كالمعتاد — يُضاف ريبيت MEXC تلقائيًا."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ul",
+         "items": [
+          "<strong>حساب مسجَّل خلال آخر 30 يومًا</strong> دون مُحيل: انتقل إلى مركز المساعدة ← <a href=\"https://www.mexc.com/support/bind-inviter\" target=\"_blank\" rel=\"nofollow noopener\">الربط الذاتي بالمُحيل</a>، وأدخل <strong>mexc-backcomio</strong>، واضغط <strong>Confirm Linking</strong>، ثم تحقق من «دعواتي ← المُحيل الخاص بي». إذا فشل ذلك فتواصل مع دعم MEXC قبل اليوم 30.",
+          "<strong>حساب أقدم، أو حساب له مُحيل بالفعل:</strong> سجّل حساب MEXC ثانيًا عبر <a href=\"https://go.backcom.io/mexc?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-mexc\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"mexc\" data-track-link=\"have\">رابط BackComTrader</a> ببريد إلكتروني أو رقم هاتف مختلف، وأكمل KYC بهويتك الشخصية (تسمح MEXC بحسابين موثّقين كحد أقصى للشخص الواحد). انقل أموالك وتداول على الحساب الجديد.",
+          "اربط UID الخاص بحسابك في تطبيق BackComTrader ليتم تتبّع كل صفقة."
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>ملاحظة:</strong> لا تتداول بين حسابيك على MEXC."
+        }
+       ],
+       "note": "<strong>ملاحظة:</strong> إذا سجّلت عبر المتصفح، فافتح <strong>علامة تبويب التصفح المتخفي</strong> حتى لا يضيع رابط الإحالة. والأفضل إدخال رمز الإحالة «<strong>mexc-backcomio</strong>» عند التسجيل.",
+       "haveCodes": [
+        "mexc-backcomio"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Gate.io",
+      "href": "/ar/exchange/gate-io",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/12/gateio-300x300.png",
+       "webp": null,
+       "alt": "Gate.io"
+      },
+      "rating": "4.6",
+      "joined": "430 + منضم",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "BACKCOMTRADER",
+       "url": "https://www.gate.com/share/BCGLOBAL",
+       "label": "رمز الإحالة:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "ريبيت تلقائي:",
+        "val": "20% يوميًا",
+        "hi": false
+       },
+       {
+        "label": "ريبيت أسبوعي:",
+        "val": "40% يوم الاثنين",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "الريبيت:",
+       "val": "60%"
+      },
+      "facts": {
+       "platforms": [
+        "ويب",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "يوميًا",
+       "method": "حساب المنصة",
+       "minimum": "بلا حد أدنى",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ سجّل الآن",
+        "href": "https://go.backcom.io/gate?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-gate-io",
+        "primary": true
+       },
+       {
+        "text": "الدليل",
+        "href": "/ar/exchange/gate-io",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "سجّل حسابك على Gate.io عبر رابط إحالة BackComTrader (رمز الإحالة: <strong>BACKCOMTRADER</strong>).",
+          "أكمل التحقق من الهوية (KYC) على Gate.io إن طُلب منك ذلك.",
+          "اربط UID الخاص بحسابك في تطبيق BackComTrader ليتم تتبّع كل صفقة.",
+          "أودع وتداول كالمعتاد — يُضاف ريبيت Gate.io تلقائيًا."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "لا تسمح Gate بإضافة مُحيل أو تغييره بعد التسجيل. سجّل حساب Gate جديدًا عبر <a href=\"https://go.backcom.io/gate?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-gate-io\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"gate-io\" data-track-link=\"have\">رابط BackComTrader</a> (رمز الإحالة: <strong>BACKCOMTRADER</strong>) ببريد إلكتروني أو رقم هاتف مختلف.",
+          "أكمل KYC على الحساب الجديد. إذا رفضته Gate لأن هويتك مستخدمة في الحساب القديم: اسحب كل الأموال، واحذف الحساب القديم (مركز الحساب ← الأمان ← إدارة الحساب ← حذف الحساب)، ثم أكمل KYC من جديد.",
+          "اربط UID الخاص بحسابك في تطبيق BackComTrader ليتم تتبّع كل صفقة."
+         ]
+        }
+       ],
+       "note": "<strong>ملاحظة:</strong> إذا سجّلت عبر المتصفح، فافتح <strong>علامة تبويب التصفح المتخفي</strong> حتى لا يضيع رابط الإحالة. والأفضل إدخال رمز الإحالة «<strong>BACKCOMTRADER</strong>» عند التسجيل.",
+       "haveCodes": [
+        "BACKCOMTRADER"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Kucoin",
+      "href": "/ar/exchange/kucoin",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/kucoin-square-300x300.png",
+       "webp": null,
+       "alt": "Kucoin"
+      },
+      "rating": "4.6",
+      "joined": "370 + منضم",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "VIPBACKCOM",
+       "url": "https://www.kucoin.com/r/af/VIPBACKCOM",
+       "label": "رمز الإحالة:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "ريبيت تلقائي:",
+        "val": "60% يوميًا",
+        "hi": false
+       },
+       {
+        "label": "ريبيت أسبوعي:",
+        "val": "—",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "الريبيت:",
+       "val": "60%"
+      },
+      "facts": {
+       "platforms": [
+        "ويب",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "يوميًا",
+       "method": "حساب المنصة",
+       "minimum": "بلا حد أدنى",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ سجّل الآن",
+        "href": "https://go.backcom.io/kucoin?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-kucoin",
+        "primary": true
+       },
+       {
+        "text": "الدليل",
+        "href": "/ar/exchange/kucoin",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "سجّل حسابك على Kucoin عبر رابط إحالة BackComTrader (رمز الإحالة: <strong>VIPBACKCOM</strong>).",
+          "أكمل التحقق من الهوية (KYC) على Kucoin إن طُلب منك ذلك.",
+          "اربط UID الخاص بحسابك في تطبيق BackComTrader ليتم تتبّع كل صفقة.",
+          "أودع وتداول كالمعتاد — يُضاف ريبيت Kucoin تلقائيًا."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "سجّل حسابًا جديدًا على KuCoin <strong>ببريد إلكتروني جديد</strong> عبر <a href=\"https://go.backcom.io/kucoin?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-kucoin\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"kucoin\" data-track-link=\"have\">رابط BackComTrader</a> (رمز الإحالة: <strong>VIPBACKCOM</strong>).",
+          "أكمل KYC (التحقق من الهوية) على الحساب الجديد.",
+          "اربط UID الخاص بحسابك في تطبيق BackComTrader ليتم تتبّع كل صفقة.",
+          "تداول كالمعتاد — يبدأ احتساب الريبيت فور تأكيد الربط."
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>ملاحظة:</strong> تسمح KuCoin بحساب موثّق واحد لكل وثيقة هوية. إذا رُفض KYC على الحساب الجديد فتواصل مع دعم KuCoin."
+        }
+       ],
+       "note": "<strong>ملاحظة:</strong> إذا سجّلت عبر المتصفح، فافتح <strong>علامة تبويب التصفح المتخفي</strong> حتى لا يضيع رابط الإحالة. والأفضل إدخال رمز الإحالة «<strong>VIPBACKCOM</strong>» عند التسجيل.",
+       "haveCodes": [
+        "VIPBACKCOM"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Bitunix",
+      "href": "/ar/exchange/bitunix",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/09/bitunix-icon.png",
+       "webp": null,
+       "alt": "Bitunix"
+      },
+      "rating": "",
+      "joined": "",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "vipbackcom",
+       "url": "https://www.bitunix.com/register?vipCode=vipbackcom",
+       "label": "رمز الإحالة:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "ريبيت تلقائي:",
+        "val": "60% فوريًا",
+        "hi": false
+       },
+       {
+        "label": "ريبيت أسبوعي:",
+        "val": "—",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "الريبيت:",
+       "val": "60%"
+      },
+      "facts": {
+       "platforms": [
+        "ويب",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": null,
+       "method": "حساب المنصة",
+       "minimum": "بلا حد أدنى",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ سجّل الآن",
+        "href": "https://go.backcom.io/bitunix?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bitunix",
+        "primary": true
+       },
+       {
+        "text": "الدليل",
+        "href": "/ar/exchange/bitunix",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "سجّل حسابك على Bitunix عبر رابط إحالة BackComTrader (رمز الإحالة: <strong>vipbackcom</strong>).",
+          "أكمل التحقق من الهوية (KYC) على Bitunix إن طُلب منك ذلك.",
+          "اربط UID الخاص بحسابك في تطبيق BackComTrader ليتم تتبّع كل صفقة.",
+          "أودع وتداول كالمعتاد — يُضاف ريبيت Bitunix تلقائيًا."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "سجّل حسابًا جديدًا على Bitunix <strong>ببريد إلكتروني جديد</strong> عبر <a href=\"https://go.backcom.io/bitunix?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-bitunix\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"bitunix\" data-track-link=\"have\">رابط BackComTrader</a> (رمز الإحالة: <strong>vipbackcom</strong>).",
+          "أكمل KYC (التحقق من الهوية) على الحساب الجديد.",
+          "اربط UID الخاص بحسابك في تطبيق BackComTrader ليتم تتبّع كل صفقة.",
+          "تداول كالمعتاد — يبدأ احتساب الريبيت فور تأكيد الربط."
+         ]
+        }
+       ],
+       "note": "<strong>ملاحظة:</strong> إذا سجّلت عبر المتصفح، فافتح <strong>علامة تبويب التصفح المتخفي</strong> حتى لا يضيع رابط الإحالة. والأفضل إدخال رمز الإحالة «<strong>vipbackcom</strong>» عند التسجيل.",
+       "haveCodes": [
+        "vipbackcom"
+       ],
+       "openNew": null
+      },
+      "links": []
+     }
+    ],
+    "notice": null,
+    "all": null
+   },
+   {
+    "market": "forex",
+    "cards": [
+     {
+      "name": "Exness",
+      "href": "/ar/broker/exness",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/01/exness-300x300.jpeg",
+       "webp": null,
+       "alt": "Exness"
+      },
+      "rating": "4.8",
+      "joined": "1,250 + منضم",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "bc1000",
+       "url": "https://one.toexness.com/a/bc1000",
+       "label": "رمز الإحالة:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "الدفع:",
+        "val": "يوميًا",
+        "hi": false
+       },
+       {
+        "label": "الآلية:",
+        "val": "حتى $34/لوت",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "ويب",
+        "iOS",
+        "Android"
+       ],
+       "type": "متعدد الأصول",
+       "payout": "يوميًا",
+       "method": "حساب التداول",
+       "minimum": "بلا حد أدنى",
+       "currency": "USD/USC",
+       "time": "صباح كل يوم مبكرًا بتوقيت UTC"
+      },
+      "cta": [
+       {
+        "text": "+ سجّل الآن",
+        "href": "https://one.toexness.com/a/bc1000",
+        "primary": true
+       },
+       {
+        "text": "الدليل",
+        "href": "/ar/broker/exness",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "bMIuK2nJ0fk",
+        "title": "كيف تسجّل حساب Exness جديدًا للحصول على ريبيت يومي 100%"
+       },
+       "have": {
+        "id": "g_Tc_Kw1SdM",
+        "title": "كيف تنقل IB الخاص بحسابك على Exness إلى BackComTrader للحصول على الريبيت"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "سجّل حسابك على Exness عبر رابط إحالة BackComTrader (رمز الإحالة: <strong>bc1000</strong>).",
+          "أكمل KYC (التحقق من الحساب) بإحدى ثلاث وثائق: بطاقة الهوية الوطنية أو رخصة القيادة أو جواز السفر.",
+          "أودع وتداول كالمعتاد — يُضاف ريبيت Exness تلقائيًا مباشرة إلى حساب التداول الخاص بك."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "p",
+         "html": "الخيار 1 — موصى به: افتح حسابًا جديدًا ببريد إلكتروني مختلف"
+        },
+        {
+         "kind": "ol",
+         "items": [
+          "سجّل حساب Exness جديدًا عبر رابط إحالة BackComTrader (الرمز: <strong>bc1000</strong>) ببريد إلكتروني جديد.",
+          "أكمل KYC ببطاقة الهوية الوطنية / رخصة القيادة / جواز السفر. تتيح Exness استخدام رقم الهاتف ووثائق التحقق نفسها لعدة حسابات Exness (بريد إلكتروني لكل حساب) — فالبريد الجديد هو كل ما تحتاجه لبدء الحصول على الريبيت.",
+          "أودع وتداول كالمعتاد."
+         ]
+        },
+        {
+         "kind": "p",
+         "html": "الخيار 2 — تغيير الشريك (نقل IB) إن لم ترغب في حساب جديد"
+        },
+        {
+         "kind": "ol",
+         "items": [
+          "سجّل الدخول إلى حساب Exness، وانتقل إلى <strong>الملف الشخصي</strong>، ثم اختر <strong>الدردشة المباشرة</strong>.",
+          "أرسل الأمر <strong>“Change partner”</strong> لطلب تغيير رمز الشريك.",
+          "اضغط على الرابط الذي يرسله البوت لفتح لوحة تغيير الشريك؛ سجّل الدخول إلى Exness ثم عُد واضغط على الرابط مرة أخرى.",
+          "اختر السبب <strong>“Trading signals”</strong> والصق رابط الشريك: https://one.toexness.com/a/bc1000.",
+          "اضغط <strong>Send</strong> وانتظر مراجعة Exness — يصل البريد الإلكتروني بالنتيجة عادةً خلال 3 أيام عمل. قد توافق Exness على تغيير الشريك أو ترفضه.",
+          "بعد موافقة Exness، افتح حساب MT4/MT5 جديدًا وتداول عليه لتحصل على Backcom."
+         ]
+        }
+       ],
+       "note": "<strong>ملاحظة:</strong> إذا سجّلت عبر المتصفح، فافتح <strong>علامة تبويب التصفح المتخفي</strong> حتى لا يضيع رابط الإحالة. والأفضل <strong>إدخال رمز الإحالة «bc1000»</strong> عند التسجيل.",
+       "haveCodes": [
+        "bc1000"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "XM",
+      "href": "/ar/broker/xm",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/12/xm-300x300.png",
+       "webp": null,
+       "alt": "XM"
+      },
+      "rating": "4.6",
+      "joined": "900 + منضم",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "BACKCOMTRADER",
+       "url": "/ar/go/xm",
+       "label": "رمز الإحالة:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "الدفع:",
+        "val": "يوميًا",
+        "hi": false
+       },
+       {
+        "label": "الآلية:",
+        "val": "حتى $81/لوت",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "90%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "ويب",
+        "iOS",
+        "Android"
+       ],
+       "type": "صانع السوق",
+       "payout": "يوميًا",
+       "method": "محفظتي",
+       "minimum": "بلا حد أدنى",
+       "currency": "USD",
+       "time": "01:00–02:00 UTC يوميًا"
+      },
+      "cta": [
+       {
+        "text": "+ سجّل الآن",
+        "href": "/ar/go/xm",
+        "primary": true
+       },
+       {
+        "text": "الدليل",
+        "href": "/ar/broker/xm",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "Tfdsutld3tI",
+        "title": "كيف تسجّل حساب XM جديدًا للحصول على الريبيت"
+       },
+       "have": {
+        "id": "mkY9HPpGlGY",
+        "title": "كيف تنشئ حساب MT4/MT5 جديدًا على XM للحصول على الريبيت"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "سجّل حساب XM عبر رابط إحالة BackComTrader (رمز الإحالة: <strong>BACKCOMTRADER</strong>).",
+          "<strong>أكمل KYC (التحقق من الحساب)</strong> بإحدى ثلاث وثائق: بطاقة الهوية الوطنية أو رخصة القيادة أو جواز السفر.",
+          "أودع في حسابك وتداول كالمعتاد."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "افتح حساب تداول XM جديدًا من قسم <strong>نظرة عامة على الحساب</strong>.",
+          "اختر منصة التداول ونوع الحساب.",
+          "أنشئ الحساب وأدخل رمز الإحالة <strong>BACKCOMTRADER</strong> لتحصل على أقصى ريبيت تسمح به XM (<strong>90%</strong> من عمولة IB).",
+          "أنشئ كلمة مرور لمعرّف حساب التداول الجديد.",
+          "أكمل برنامج Backcom XM وأكّده."
+         ]
+        }
+       ],
+       "note": "<strong>ملاحظة:</strong> إذا سجّلت عبر المتصفح، فافتح <strong>علامة تبويب التصفح المتخفي</strong> حتى لا يضيع رابط الإحالة. والأفضل <strong>إدخال رمز الإحالة «BACKCOMTRADER»</strong> عند التسجيل.",
+       "haveCodes": [
+        "BACKCOMTRADER"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Vantage",
+      "href": "/ar/broker/vantage",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/03/idQAXq_VIl_logos.webp",
+       "webp": null,
+       "alt": "Vantage"
+      },
+      "rating": "4.5",
+      "joined": "390 + منضم",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "backcomtrader",
+       "url": "https://www.vantagemarkets.com/vi/open-live-account/?affid=MzIzNjAxODY=&invitecode=backcomtrader",
+       "label": "رمز الإحالة:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "الدفع:",
+        "val": "يوميًا",
+        "hi": false
+       },
+       {
+        "label": "الآلية:",
+        "val": "حتى $18/لوت",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "ويب",
+        "iOS",
+        "Android"
+       ],
+       "type": "ECN",
+       "payout": "يوميًا",
+       "method": "حساب التداول",
+       "minimum": "بلا حد أدنى",
+       "currency": "USD",
+       "time": "02:00–04:00 UTC يوميًا"
+      },
+      "cta": [
+       {
+        "text": "+ سجّل الآن",
+        "href": "/ar/go/vantage",
+        "primary": true
+       },
+       {
+        "text": "الدليل",
+        "href": "/ar/broker/vantage",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "eTprwd0wEQs",
+        "title": "كيف تسجّل حساب Vantage للحصول على ريبيت يومي يصل إلى 100%"
+       },
+       "have": {
+        "id": "10tATrtWMes",
+        "title": "كيف تنقل IB الخاص بحسابك على Vantage إلى BackComTrader للحصول على ريبيت يومي 100%"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "سجّل حساب Vantage عبر رابط إحالة BackComTrader (رمز الإحالة <strong>backcomtrader</strong>).",
+          "<strong>أكمل KYC (التحقق من الحساب)</strong> بإحدى ثلاث وثائق: بطاقة الهوية الوطنية أو رخصة القيادة أو جواز السفر.",
+          "أودع في حسابك وتداول كالمعتاد."
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>ملاحظة مهمة:</strong> حساب <strong>Cent</strong> على Vantage لا يدعم الريبيت. إذا كنت تستخدم حساب Cent فافتح حسابًا إضافيًا من نوع <strong>Standard</strong> أو <strong>RAW ECN</strong> لتحصل على Backcom، ثم أرسل معرّف الحساب المستقبِل إلى فريق الدعم لدينا ليذهب الريبيت إلى الحساب الصحيح."
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "باستخدام <strong>البريد الإلكتروني نفسه المسجّل في حسابك على Vantage</strong>، أرسل رسالة تغيير الشريك (اضغط على زر لنسخ كل حقل):<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">إلى</span><span class=\"bc-cf-val\">vietnam.support@vantagemarkets.com</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"vietnam.support@vantagemarkets.com\" data-done=\"تم النسخ\" aria-label=\"نسخ: إلى\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">الموضوع</span><span class=\"bc-cf-val\">Change Account Owner</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Change Account Owner\" data-done=\"تم النسخ\" aria-label=\"نسخ: الموضوع\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">نص الرسالة</span><span class=\"bc-cf-val\">Hi team, Please move my account under IB 32360186</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Hi team, Please move my account under IB 32360186\" data-done=\"تم النسخ\" aria-label=\"نسخ: نص الرسالة\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "بعد إرسال الرسالة، <strong>أرسل بريدك الإلكتروني إلى فريق دعم BackComTrader</strong> لنتواصل مع الوسيط ونعتمد الطلب بأسرع وقت."
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>ملاحظة مهمة:</strong> حساب <strong>Cent</strong> على Vantage لا يدعم الريبيت. إذا كنت تستخدم حساب Cent فافتح حسابًا إضافيًا من نوع <strong>Standard</strong> أو <strong>RAW ECN</strong> لتحصل على Backcom، ثم أرسل معرّف الحساب المستقبِل إلى فريق الدعم لدينا ليذهب الريبيت إلى الحساب الصحيح."
+        }
+       ],
+       "note": "<strong>ملاحظة:</strong> إذا سجّلت عبر المتصفح، فافتح <strong>علامة تبويب التصفح المتخفي</strong> حتى لا يضيع رابط الإحالة. والأفضل <strong>إدخال رمز الإحالة «backcomtrader»</strong> عند التسجيل.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "standard",
+        "label": "Standard",
+        "spread": "عادي",
+        "url": "/ar/go/vantage",
+        "code": "backcomtrader",
+        "perLot": "$10/لوت",
+        "best": false,
+        "ib": "32360186"
+       },
+       {
+        "key": "high_rebate",
+        "label": "ريبيت مرتفع",
+        "spread": "32-36",
+        "url": "/ar/go/vantage",
+        "code": "backcomtrader",
+        "perLot": "$18/لوت",
+        "best": true,
+        "ib": "32360186"
+       }
+      ]
+     },
+     {
+      "name": "HFM",
+      "href": "/ar/broker/hfm",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/05/hfm-300x300.jpg",
+       "webp": null,
+       "alt": "HFM"
+      },
+      "rating": "4.5",
+      "joined": "580 + منضم",
+      "hot": false,
+      "priority": true,
+      "code": {
+       "code": "p9o7f2ai25",
+       "url": "https://register.hfreg-vn.com/sv/vn/new-live-account/?refid=30513100&acid=p9o7f2ai25",
+       "label": "رمز الإحالة:"
+      },
+      "code2": {
+       "code": "30513100",
+       "label": "رمز الشريك (IB ID)"
+      },
+      "rows": [
+       {
+        "label": "الدفع:",
+        "val": "يوميًا",
+        "hi": false
+       },
+       {
+        "label": "الآلية:",
+        "val": "حتى $18/لوت",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "ويب",
+        "iOS",
+        "Android"
+       ],
+       "type": "هجين",
+       "payout": "يوميًا",
+       "method": "حساب التداول",
+       "minimum": "بلا حد أدنى",
+       "currency": "USD",
+       "time": "صباحًا"
+      },
+      "cta": [
+       {
+        "text": "+ سجّل الآن",
+        "href": "https://go.backcom.io/hfmmarkup?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-hfm",
+        "primary": true
+       },
+       {
+        "text": "الدليل",
+        "href": "/ar/broker/hfm",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "TQRbnt-2XEQ",
+        "title": "كيف تسجّل حساب HFM جديدًا للحصول على الريبيت"
+       },
+       "have": {
+        "id": "m-flMkIyMsM",
+        "title": "كيف تنقل IB الخاص بحسابك على HFM إلى BackComTrader للحصول على الريبيت"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "سجّل حساب HFM عبر رابط إحالة BackComTrader. تقدّم HFM <strong>نوعين من الروابط</strong> بسبريد مختلف: <strong>No Markup</strong> (سبريد قياسي — Backcom بقيمة <strong>$12/لوت</strong>) و<strong>Markup 1</strong> (سبريد SP43 — Backcom بقيمة <strong>$18/لوت</strong>) — اختر ما يناسب استراتيجيتك في التداول.",
+          "<strong>أكمل KYC (التحقق من الحساب)</strong> بإحدى ثلاث وثائق: بطاقة الهوية الوطنية أو رخصة القيادة أو جواز السفر.",
+          "أودع في حسابك وتداول كالمعتاد."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "افتح تطبيق HFM وانتقل إلى <strong>Set Partner &amp; Campaign ID</strong>.",
+          "أدخل معرّف الشريك <strong>30513100</strong>. وللحصول على نسبة رابط Markup 1 أدخل أيضًا معرّف الحملة <strong>p9o7f2ai25</strong>؛ واتركه فارغًا لرابط No Markup. ثم أكّد.",
+          "افتح <strong>حساب تداول جديدًا</strong> في تلك المحفظة — الحسابات المفتوحة بعد تغيير الشريك فقط هي التي تحصل على ريبيت HFM. تريد التحقق؟ راسل دعم BackComTrader على WhatsApp أو Telegram (@backcomtrader_vn)."
+         ]
+        }
+       ],
+       "note": "<strong>ملاحظة:</strong> إذا سجّلت عبر المتصفح، فافتح <strong>علامة تبويب التصفح المتخفي</strong> حتى لا يضيع رابط الإحالة. والأفضل <strong>إدخال رمز الإحالة الخاص بنوع الرابط الذي اخترته</strong> ضمن «اختر رابط ريبيت HFM» عند التسجيل.",
+       "haveCodes": [
+        "30513100",
+        "p9o7f2ai25"
+       ],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "no_markup",
+        "label": "No Markup",
+        "spread": "عادي",
+        "url": "https://go.backcom.io/hfm?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-hfm",
+        "code": "30513100",
+        "perLot": "$12/لوت",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_1",
+        "label": "Markup 1",
+        "spread": "SP43",
+        "url": "https://go.backcom.io/hfmmarkup?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-hfm",
+        "code": "p9o7f2ai25",
+        "perLot": "$18/لوت",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "ECMarkets",
+      "href": "/ar/broker/ecmarkets",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/04/ec-markets-300x300.jpeg",
+       "webp": null,
+       "alt": "ECMarkets"
+      },
+      "rating": "4.4",
+      "joined": "190 + منضم",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "U4J3H",
+       "url": "https://go.backcom.io/ecmarkets",
+       "label": "رمز الإحالة:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "الدفع:",
+        "val": "فوري",
+        "hi": false
+       },
+       {
+        "label": "الآلية:",
+        "val": "حتى $38/لوت",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5"
+       ],
+       "type": "ECN",
+       "payout": "فوري",
+       "method": "محفظة IB في بوابة عملاء EC Markets",
+       "minimum": "بلا حد أدنى",
+       "currency": null,
+       "time": "خلال دقائق من إغلاق الأمر"
+      },
+      "cta": [
+       {
+        "text": "+ سجّل الآن",
+        "href": "https://go.backcom.io/ecmarkets?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-ecmarkets",
+        "primary": true
+       },
+       {
+        "text": "الدليل",
+        "href": "/ar/broker/ecmarkets",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "djvEbJCScak",
+        "title": "كيف تسجّل حساب EC Markets جديدًا للحصول على الريبيت"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "سجّل حساب ECMarkets عبر رابط إحالة BackComTrader. تقدّم ECMarkets <strong>3 أنواع من الروابط</strong> بسبريد مختلف: <strong>No Markup</strong> (ريبيت <strong>$18/لوت</strong>) و<strong>Markup 1</strong> (+1 بيب — <strong>$28/لوت</strong>) و<strong>Markup 2</strong> (+2 بيب — <strong>$38/لوت</strong>) — اختر ما يناسب استراتيجيتك.",
+          "<strong>أكمل KYC</strong> بإحدى الوثائق: الهوية الوطنية أو رخصة القيادة أو جواز السفر.",
+          "أودع وتداول كالمعتاد.",
+          "تواصل مع فريق دعم BackComTrader (Telegram) لإعداد الريبيت التلقائي."
+         ]
+        }
+       ],
+       "have": [],
+       "note": "<strong>ملاحظة:</strong> إذا سجّلت عبر المتصفح، فافتح <strong>علامة تبويب التصفح المتخفي</strong> حتى لا يضيع رابط الإحالة. والأفضل <strong>إدخال رمز الإحالة الخاص بنوع الرابط الذي اخترته</strong> ضمن «اختر رابط Backcom ECMarkets» عند التسجيل.",
+       "haveCodes": [],
+       "openNew": "تتيح EC Markets لشخص واحد إكمال KYC على أكثر من حساب، فلا حاجة إلى تغيير الشريك. افتح حسابًا جديدًا عبر رابط BackComTrader وأكمل KYC كالمعتاد لتبدأ في الحصول على الريبيت."
+      },
+      "links": [
+       {
+        "key": "no_markup",
+        "label": "No Markup",
+        "spread": "عادي",
+        "url": "https://go.backcom.io/ecmarkets-no-markup?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ecmarkets",
+        "code": "U4J3H",
+        "perLot": "$18/لوت",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_1",
+        "label": "Markup 1",
+        "spread": "+1 بيب",
+        "url": "https://go.backcom.io/ecmarkets-markup-1?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ecmarkets",
+        "code": "8JKS7",
+        "perLot": "$28/لوت",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_2",
+        "label": "Markup 2",
+        "spread": "+2 بيب",
+        "url": "https://go.backcom.io/ecmarkets?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ecmarkets",
+        "code": "8M5BL",
+        "perLot": "$38/لوت",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "IC Markets",
+      "href": "/ar/broker/icmarkets",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/08/ICMarkets-300x300.png",
+       "webp": null,
+       "alt": "IC Markets"
+      },
+      "rating": "4.6",
+      "joined": "150 + منضم",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "95095",
+       "url": "https://ic.com/?camp=95095",
+       "label": "رمز الإحالة:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "الدفع:",
+        "val": "شهريًا",
+        "hi": false
+       },
+       {
+        "label": "الآلية:",
+        "val": "حتى $4/لوت",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "$4 / لوت"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "ويب",
+        "iOS",
+        "Android"
+       ],
+       "type": "ECN",
+       "payout": "شهريًا",
+       "method": "محفظة BackComTrader",
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ سجّل الآن",
+        "href": "https://go.backcom.io/icmarkets?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-icmarkets",
+        "primary": true
+       },
+       {
+        "text": "الدليل",
+        "href": "/ar/broker/icmarkets",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "HGNA5lq36ro",
+        "title": "كيف تسجّل حساب IC Markets جديدًا للحصول على الريبيت"
+       },
+       "have": {
+        "id": "SL4VmckipVE",
+        "title": "كيف تنقل IB الخاص بحسابك على IC Markets إلى BackComTrader للحصول على الريبيت"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "سجّل حساب IC Markets عبر رابط إحالة BackComTrader (رمز الشريك: <strong>95095</strong>).",
+          "<strong>أكمل KYC</strong> بإحدى الوثائق: الهوية الوطنية أو رخصة القيادة أو جواز السفر.",
+          "أودع وتداول كالمعتاد — لا يلزم أي إجراء آخر لتتبّع الريبيت.",
+          "يُضاف الريبيت إلى محفظة BackComTrader <strong>شهريًا، في مطلع كل شهر</strong>."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "باستخدام <strong>البريد الإلكتروني نفسه المسجّل لحساب IC Markets</strong>، أرسل طلب نقل IB (اضغط للنسخ):<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">أرسل إلى</span><span class=\"bc-cf-val\">partners.apac@ic.com</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"partners.apac@ic.com\" data-done=\"تم النسخ\" aria-label=\"نسخ: أرسل إلى\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">الموضوع</span><span class=\"bc-cf-val\">Request to link IB 95095</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Request to link IB 95095\" data-done=\"تم النسخ\" aria-label=\"نسخ: الموضوع\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">نص الرسالة</span><span class=\"bc-cf-val\">I would like to link my account profile to IB 95095 and unlink it from my current IB (if any).</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"I would like to link my account profile to IB 95095 and unlink it from my current IB (if any).\" data-done=\"تم النسخ\" aria-label=\"نسخ: نص الرسالة\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "بعد إرسال الرسالة، <strong>شارك البريد الإلكتروني نفسه مع فريق دعم BackComTrader</strong> (<a href=\"https://backcom.io/ar/contact-us\">تواصل معنا هنا</a>) لنتابع الأمر مع الوسيط ونعتمده سريعًا.",
+          "بعد أن تؤكد IC Markets الربط مع IB <strong>95095</strong>، يحصل كل أمر يُغلق من تلك اللحظة فصاعدًا على ريبيت."
+         ]
+        }
+       ],
+       "note": "<strong>ملاحظة:</strong> إذا سجّلت عبر المتصفح، فافتح <strong>علامة تبويب التصفح المتخفي</strong> حتى لا يضيع رابط الإحالة. والأفضل <strong>إدخال رمز الإحالة «95095»</strong> عند التسجيل.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "VTMarkets",
+      "href": "/ar/broker/vtmarkets",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/04/vtmarkets.png",
+       "webp": null,
+       "alt": "VTMarkets"
+      },
+      "rating": "4.5",
+      "joined": "290 + منضم",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "0kpZyuRX",
+       "url": "https://vtm.pro/la5-com/vi/0kpZyuRX",
+       "label": "رمز الإحالة:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "الدفع:",
+        "val": "يوميًا",
+        "hi": false
+       },
+       {
+        "label": "الآلية:",
+        "val": "حتى $64/لوت",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5"
+       ],
+       "type": "ECN",
+       "payout": "يوميًا",
+       "method": null,
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ سجّل الآن",
+        "href": "https://go.backcom.io/vtmarkets?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-vtmarkets",
+        "primary": true
+       },
+       {
+        "text": "الدليل",
+        "href": "/ar/broker/vtmarkets",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "aQRmmTDcdFw",
+        "title": "كيف تسجّل حساب VT Markets جديدًا للحصول على الريبيت"
+       },
+       "have": {
+        "id": "J0FVsGg9o0Y",
+        "title": "كيف تنقل IB الخاص بحسابك على VT Markets إلى BackComTrader للحصول على الريبيت"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "سجّل حساب VTMarkets عبر رابط إحالة BackComTrader — اختر رابط <strong>STP</strong> أو <strong>MVP</strong> أو <strong>EXP</strong> ضمن <strong>اختر رابط Backcom VTMarkets</strong>؛ ولكل رابط رمز إحالة خاص به.",
+          "<strong>أكمل KYC</strong> بإحدى الوثائق: الهوية الوطنية أو رخصة القيادة أو جواز السفر.",
+          "أودع وتداول كالمعتاد.",
+          "تواصل مع فريق دعم BackComTrader (Telegram) لإعداد الريبيت التلقائي."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "<strong>تحقق من IB الحالي لديك</strong> — عادةً ما ترتبط الحسابات المسجَّلة سابقًا بـ IB آخر؛ وقد تحتاج إلى فتح حساب تداول جديد أو نقل IB الخاص بك إلى BackComTrader.",
+          "<strong>تواصل مع فريق دعم BackComTrader</strong> (Telegram) باستخدام البريد الإلكتروني المسجّل لحساب VT Markets لنرتّب النقل مع الوسيط.",
+          "بعد تأكيد الربط مع BackComTrader، يحصل كل أمر يُغلق من تلك اللحظة فصاعدًا على الريبيت تلقائيًا."
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>مهم:</strong><ol><li>أغلق <strong>جميع المراكز المفتوحة</strong> في الحساب قبل تقديم طلب النقل.</li><li>يمكن أن يكون هناك <strong>طلب واحد</strong> مفتوح فقط في كل مرة؛ وبعد اكتماله أو رفضه لا يمكن تقديم طلب جديد إلا بعد <strong>72 ساعة</strong>.</li><li>يمكن ربط كل حساب عميل <strong>برابط شريك واحد فقط</strong> — رقم IB/CPA المستخدم في التغيير أو الربط.</li></ol>"
+        }
+       ],
+       "note": "<strong>ملاحظة:</strong> إذا سجّلت عبر المتصفح، فافتح <strong>علامة تبويب التصفح المتخفي</strong> حتى لا يضيع رابط الإحالة. والأفضل <strong>إدخال رمز الإحالة الخاص بنوع الرابط الذي اخترته</strong> ضمن «اختر رابط Backcom VTMarkets» عند التسجيل.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "stp",
+        "label": "STP",
+        "spread": "22+",
+        "url": "https://go.backcom.io/vtmarkets-stp?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-vtmarkets",
+        "code": "5rOZp2V6",
+        "perLot": "$8.8/لوت",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "mvp",
+        "label": "MVP",
+        "spread": "27+",
+        "url": "https://go.backcom.io/vtmarkets-mvp?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-vtmarkets",
+        "code": "a3FO5Sqx",
+        "perLot": "$10.8/لوت",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "exp",
+        "label": "EXP",
+        "spread": "32+",
+        "url": "https://go.backcom.io/vtmarkets?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-vtmarkets",
+        "code": "0kpZyuRX",
+        "perLot": "$12.8/لوت",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "Ultima",
+      "href": "/ar/broker/ultima",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/12/ultima-300x300.jpeg",
+       "webp": null,
+       "alt": "Ultima"
+      },
+      "rating": "4.4",
+      "joined": "100 + منضم",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "BX0KiiF3",
+       "url": "https://ultgo.com/la-com/ENGLISH/BX0KiiF3",
+       "label": "رمز الإحالة:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "الدفع:",
+        "val": "يوميًا",
+        "hi": false
+       },
+       {
+        "label": "الآلية:",
+        "val": "حتى $22.4/لوت",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5"
+       ],
+       "type": "ECN",
+       "payout": "يوميًا",
+       "method": null,
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ سجّل الآن",
+        "href": "https://go.backcom.io/ultima?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-ultima",
+        "primary": true
+       },
+       {
+        "text": "الدليل",
+        "href": "/ar/broker/ultima",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "dPt8TTLh76s",
+        "title": "كيف تسجّل حساب Ultima جديدًا للحصول على الريبيت"
+       },
+       "have": {
+        "id": "arLENB8rMUM",
+        "title": "كيف تنقل IB الخاص بحسابك على Ultima إلى BackComTrader للحصول على الريبيت"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "سجّل حساب Ultima عبر رابط إحالة BackComTrader. تقدّم Ultima <strong>3 أنواع من الروابط</strong> بسبريد مختلف: <strong>No Markup</strong> (ريبيت <strong>$6.4/لوت</strong>) و<strong>Markup 1</strong> (+1 بيب — <strong>$14.4/لوت</strong>) و<strong>Markup 2</strong> (+2 بيب — <strong>$22.4/لوت</strong>) — اختر ما يناسب استراتيجيتك.",
+          "<strong>أكمل KYC</strong> بإحدى الوثائق: الهوية الوطنية أو رخصة القيادة أو جواز السفر.",
+          "أودع وتداول كالمعتاد.",
+          "تواصل مع فريق دعم BackComTrader (Telegram) لإعداد الريبيت التلقائي."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "باستخدام <strong>البريد الإلكتروني نفسه المسجّل لحساب Ultima</strong>، أرسل بريد نقل IB (اضغط لنسخ كل جزء):<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">أرسل إلى</span><span class=\"bc-cf-val\">vietnam.cs@ultimamarkets.com</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"vietnam.cs@ultimamarkets.com\" data-done=\"تم النسخ\" aria-label=\"نسخ: أرسل إلى\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">الموضوع</span><span class=\"bc-cf-val\">Please transfer me under IB 22592494</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Please transfer me under IB 22592494\" data-done=\"تم النسخ\" aria-label=\"نسخ: الموضوع\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">نص الرسالة</span><span class=\"bc-cf-val\">Please transfer me under IB 22592494</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Please transfer me under IB 22592494\" data-done=\"تم النسخ\" aria-label=\"نسخ: نص الرسالة\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "بعد إرسال الرسالة، <strong>شارك بريدك الإلكتروني مع فريق دعم BackComTrader</strong> (Telegram) لنتابع الأمر مع الوسيط ونعتمد نقل IB بأسرع وقت."
+         ]
+        }
+       ],
+       "note": "<strong>ملاحظة:</strong> إذا سجّلت عبر المتصفح، فافتح <strong>علامة تبويب التصفح المتخفي</strong> حتى لا يضيع رابط الإحالة. والأفضل <strong>إدخال رمز الإحالة الخاص بنوع الرابط الذي اخترته</strong> ضمن «اختر رابط Backcom Ultima» عند التسجيل.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "no_markup",
+        "label": "No Markup",
+        "spread": "عادي",
+        "url": "https://go.backcom.io/ultima-no-markup?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ultima",
+        "code": "yQAiI3Gi",
+        "perLot": "$6.4/لوت",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_1",
+        "label": "Markup 1",
+        "spread": "+1 بيب",
+        "url": "https://go.backcom.io/ultima1pips?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ultima",
+        "code": "P8K42x9R",
+        "perLot": "$14.4/لوت",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_2",
+        "label": "Markup 2",
+        "spread": "+2 بيب",
+        "url": "https://go.backcom.io/ultima2pips?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ultima",
+        "code": "BX0KiiF3",
+        "perLot": "$22.4/لوت",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "Tickmill",
+      "href": "/ar/broker/tickmill",
+      "logo": {
+       "src": "https://backcom.io/media/2026/11/tickmill-logo.webp",
+       "webp": null,
+       "alt": "Tickmill"
+      },
+      "rating": "4.5",
+      "joined": "",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "IB91051307_MT",
+       "url": "https://my.tickmill.com/?utm_campaign=ib_link&utm_content=IB91051307_MT&utm_medium=Open+Account&utm_source=link&lp=https%3A%2F%2Fmy.tickmill.com%2Fvi%2Fsign-up%2F",
+       "label": "رمز الإحالة:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "الدفع:",
+        "val": "كل يوم اثنين",
+        "hi": false
+       },
+       {
+        "label": "الآلية:",
+        "val": "حتى $16/لوت",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "—"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "ويب",
+        "iOS",
+        "Android"
+       ],
+       "type": "هجين",
+       "payout": "كل يوم اثنين",
+       "method": "حساب التداول الخاص بك على Tickmill",
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ سجّل الآن",
+        "href": "https://go.backcom.io/tickmill?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-tickmill",
+        "primary": true
+       },
+       {
+        "text": "الدليل",
+        "href": "/ar/broker/tickmill",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "سجّل حساب Tickmill عبر رابط إحالة BackComTrader (رمز IB: <strong>IB91051307_MT</strong>).",
+          "<strong>أكمل KYC</strong> في منطقة العميل لدى Tickmill.",
+          "افتح حساب تداول <strong>Classic</strong> (الذهب <strong>$16/لوت</strong>) أو <strong>Raw</strong> (Forex والذهب <strong>$2/لوت</strong>)، وأودع $100 على الأقل وتداول كالمعتاد.",
+          "أرسل رقم حسابك إلى فريق دعم BackComTrader على WhatsApp أو Telegram للتحقق منه. يُدفع الريبيت كل يوم اثنين إلى حساب التداول لديك على Tickmill."
+         ]
+        }
+       ],
+       "have": [],
+       "note": "<strong>ملاحظة:</strong> إذا سجّلت عبر المتصفح فاستخدم <strong>علامة تبويب التصفح المتخفي</strong> حتى لا يضيع رابط الإحالة. وعند فتح حساب التداول تأكد من أن أي حقل لرمز IB يعرض <strong>IB91051307_MT</strong>؛ وإن كان فارغًا فأدخله بنفسك.",
+       "haveCodes": [],
+       "openNew": "نادرًا ما تنقل Tickmill حسابًا يتبع شريكًا آخر. إذا كنت تتداول مع Tickmill بالفعل، فافتح حساب تداول إضافيًا في منطقة العميل وأدخل رمز IB: IB91051307_MT لتبدأ في الحصول على الريبيت دون KYC جديد."
+      },
+      "links": [
+       {
+        "key": "main",
+        "label": "رابط BackComTrader",
+        "spread": "Classic من 1.6 بيب · Raw من 0.0 بيب",
+        "url": "https://go.backcom.io/tickmill?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tickmill",
+        "code": "IB91051307_MT",
+        "perLot": "$16/لوت",
+        "best": false,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "TMGM",
+      "href": "/ar/broker/tmgm",
+      "logo": {
+       "src": "https://backcom.io/media/2026/11/tmgm-logo.webp",
+       "webp": null,
+       "alt": "TMGM"
+      },
+      "rating": "4.4",
+      "joined": "",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "IB1750391361F",
+       "url": "https://portal.tmgm.com/register?r_code=IB1750391361F",
+       "label": "رمز الإحالة:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "الدفع:",
+        "val": "يوميًا",
+        "hi": false
+       },
+       {
+        "label": "الآلية:",
+        "val": "حتى $18.4/لوت",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "—"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "ويب",
+        "iOS",
+        "Android"
+       ],
+       "type": null,
+       "payout": "يوميًا",
+       "method": "حساب التداول على TMGM",
+       "minimum": "بلا حد أدنى",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ سجّل الآن",
+        "href": "https://go.backcom.io/tmgm-standard?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-tmgm",
+        "primary": true
+       },
+       {
+        "text": "الدليل",
+        "href": "/ar/broker/tmgm",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "اختر رابط إحالة BackComTrader المناسب لنوع حسابك: <strong>Standard</strong> (الرمز <strong>IB1750391361F</strong>، سبريد أوسع وريبيت أعلى) أو <strong>Classic</strong> (IB1750391361G) أو <strong>Edge</strong> (IB1750391361K) أو <strong>Pro</strong> (IB1750391361I).",
+          "سجّل ملفك على TMGM عبر portal.tmgm.com و<strong>أكمل KYC</strong> في بوابة العميل.",
+          "افتح حساب MT4 أو MT5 من النوع الذي خُصص له الرابط، وأودع (من $100 في Classic وEdge) وتداول كالمعتاد.",
+          "أرسل رقم حسابك إلى فريق دعم BackComTrader على WhatsApp أو Telegram للتحقق منه. تُضيف TMGM الريبيت إلى حساب التداول لديك <strong>يوميًا</strong>."
+         ]
+        }
+       ],
+       "have": [],
+       "note": "<strong>ملاحظة:</strong> لكل نوع حساب <strong>رابطه ورمز IB الخاص به</strong> (Standard ‏IB1750391361F وClassic ‏IB1750391361G وEdge ‏IB1750391361K وPro ‏IB1750391361I)، فاختر الرابط الصحيح قبل التسجيل. وإذا سجّلت عبر المتصفح فاستخدم <strong>علامة تبويب التصفح المتخفي</strong> حتى لا يضيع رابط الإحالة، وتأكد من أن أي حقل لرمز الشريك يعرض الرمز الخاص بنوع الحساب.",
+       "haveCodes": [],
+       "openNew": "لا يحصل حساب TMGM القائم على ريبيت عبر BackComTrader. إذا كنت تتداول مع TMGM بالفعل، فافتح ملفًا جديدًا ببريد إلكتروني مختلف عبر رابط BackComTrader وأكمل KYC كالمعتاد لتبدأ في الحصول على الريبيت."
+      },
+      "links": [
+       {
+        "key": "standard",
+        "label": "Standard",
+        "spread": "سبريد أوسع من Classic وريبيت أعلى",
+        "url": "https://go.backcom.io/tmgm-standard?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361F",
+        "perLot": "$18.4/لوت",
+        "best": true,
+        "ib": null
+       },
+       {
+        "key": "classic",
+        "label": "Classic",
+        "spread": "سبريد من 1.0 بيب، دون عمولة",
+        "url": "https://go.backcom.io/tmgm-classic?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361G",
+        "perLot": "$3.2/لوت",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "edge",
+        "label": "Edge",
+        "spread": "سبريد من 0.0 بيب + عمولة",
+        "url": "https://go.backcom.io/tmgm-edge?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361K",
+        "perLot": "$1.6/لوت",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "pro",
+        "label": "Pro",
+        "spread": "عبر رمز IB خاص به، وسبريد الذهب أوسع من Classic",
+        "url": "https://go.backcom.io/tmgm-pro?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361I",
+        "perLot": "$8/لوت",
+        "best": false,
+        "ib": null
+       }
+      ]
+     }
+    ],
+    "notice": null,
+    "all": null
+   }
+  ]
+ },
+ "ui": {
+  "copy": "نسخ",
+  "copied": "تم النسخ",
+  "more": "عرض المزيد",
+  "allExchanges": "جميع المنصات",
+  "consult": "احصل على استشارة مجانية",
+  "calcBroker": "اختر وسيطًا",
+  "calcMonth": "شهريًا",
+  "calcYear": "سنويًا",
+  "calcCta": "ابدأ كسب الريبيت",
+  "perLot": "/lot",
+  "faqCta": "ما زالت لديك أسئلة؟",
+  "stats": "أرقام حقيقية",
+  "readMore": "اقرأ",
+  "allPosts": "جميع المقالات",
+  "allBonus": "جميع العروض",
+  "quick": "روابط سريعة",
+  "heroSub": "استرداد ما يصل إلى 100% من عمولة IB على Forex وما يصل إلى 60% من رسوم تداول Crypto عبر رموز شركاء BackComTrader — تلقائي وشفاف ومدى الحياة."
+ },
+ "exAllHref": null,
+ "cmp": {
+  "title": "مع الريبيت وبدونه",
+  "cards": [
+   {
+    "kind": "bad",
+    "eyebrow": "بدون ريبيت",
+    "title": "التسجيل عبر KOL أو مباشرة",
+    "items": [
+     "تصبح عمولة للـ KOL",
+     "يحتفظ بها الوسيط بالكامل",
+     "لا سبيل لاستردادها",
+     "لا سبيل لتتبّع المبلغ"
+    ],
+    "foot": {
+     "label": "ما تستردّه",
+     "val": "$0"
+    },
+    "btn": {
+     "text": "اعرف كم تخسر",
+     "href": "#bc-calc"
+    }
+   },
+   {
+    "kind": "good",
+    "eyebrow": "الريبيت",
+    "title": "التسجيل عبر BackComTrader",
+    "items": [
+     "شريك رسمي وعمولة أعلى",
+     "معظم العمولة تعود إليك",
+     "تلقائي ومستمر ومدى الحياة",
+     "تتبّعه مباشرة على لوحة البيانات"
+    ],
+    "foot": {
+     "label": "ما تستردّه",
+     "val": "حتى 100% من عمولة IB تعود إليك"
+    },
+    "btn": {
+     "text": "احصل على الريبيت الآن",
+     "href": "#"
+    }
+   }
+  ],
+  "sub": "حجم التداول نفسه، وتكلفة أقل لكل صفقة عندما تحصل على الريبيت."
+ },
+ "cmpCtaHref": "#san"
+}

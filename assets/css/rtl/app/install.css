@@ -1,0 +1,3 @@
+:where(html[dir=rtl]) .in-guide-chevron,:where(html[dir=rtl]) .in-help summary > .ap-ic{margin-left:0;margin-right:auto}
+:where(html[dir=rtl]) .in-badge{margin-left:0;margin-right:auto}
+:where(html[dir=rtl]) .in-badge:not([hidden]) + .in-guide-chevron{margin-left:0;margin-right:0}

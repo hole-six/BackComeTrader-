@@ -19,7 +19,16 @@ function walk(dir) {
 }
 
 const { renderPage } = await import(pathToFileURL(join(ROOT, 'src/layout/layout.mjs')).href);
-const ctx = { root: ROOT, renderPage, langs: ['vi', 'en'] };
+// ctx.langs = the fully built-out languages (vi, en): every page module iterates these. Other languages (src/config/langs.mjs) get
+// a page only when their translated data exists; modules ask ctx.langsFor(marker) / ctx.hasStatic(lang, key), and
+// every missing English URL gets a redirect stub at the end of the build (src/lib/lang-pages.mjs).
+const LP = await import(pathToFileURL(join(ROOT, 'src/lib/lang-pages.mjs')).href);
+const ctx = {
+  root: ROOT, renderPage, langs: [...LP.FULL_LANG_CODES],
+  allLangs: [...LP.LANG_CODES], newLangs: [...LP.NEW_LANG_CODES],
+  hasStatic: (lang, key) => LP.hasStatic(lang, key, ROOT),
+  langsFor: (file) => [...LP.FULL_LANG_CODES, ...LP.NEW_LANG_CODES.filter((c) => LP.hasData(c, file, ROOT))],
+};
 // Supported brokers switch (src/config/brokers.mjs, docs/DECISIONS.md 2026-12-02): pages of hidden brokers / exchanges are
 // never written, whatever module returns them (modules also skip them; this is the safety net).
 const { isHiddenPath } = await import(pathToFileURL(join(ROOT, 'src/config/brokers.mjs')).href);
@@ -58,6 +67,16 @@ if (only && existsSync(join(ROOT, 'docs/routes-hidden.json'))) {
   for (const l of ctx.langs) if (isHiddenPath(`/${l}/exchange`)) rmSync(join(DIST, l, 'exchange'), { recursive: true, force: true });
 }
 cpSync(join(ROOT, 'assets'), join(DIST, 'assets'), { recursive: true });
+// browser UI dictionaries of the translated languages: src/data/<code>/ui-js.json -> dist/assets/i18n/<code>.json (src/lib/i18n.mjs)
+{ const { writeJsDicts } = await import(pathToFileURL(join(ROOT, 'src/lib/i18n.mjs')).href); const w = writeJsDicts(DIST, ctx.allLangs || []); if (w.length) console.log('ui-js dictionaries: ' + w.join(' ')); }
 if (existsSync(join(ROOT, 'public'))) cpSync(join(ROOT, 'public'), DIST, { recursive: true });
+// Languages without a translated page: a redirect stub /<code>/<same path> -> the English page for every English URL (skipped on partial builds)
+let stubs = null;
+if (!only) {
+  const t0 = Date.now();
+  stubs = LP.writeLangStubs(DIST);
+  const real = Object.fromEntries(LP.NEW_LANG_CODES.map((c) => [c, [...seen.keys()].filter((u) => u === '/' + c || u.startsWith('/' + c + '/')).length]).filter(([, n]) => n));
+  console.log(`lang stubs: ${stubs.total} redirect pages (${(stubs.bytes / 1024).toFixed(0)} KB) in ${Date.now() - t0} ms; real pages per new language:`, real);
+}
 console.log(`built ${pages} pages${hiddenSkipped ? ` (${hiddenSkipped} hidden-venue pages skipped)` : ""}${failed ? `, ${failed} module(s) FAILED` : ''} -> dist/`);
 if (failed) process.exitCode = 1;

@@ -1,0 +1,187 @@
+{
+ "seo": {
+  "title": "Pengecek Akun Rebate — Exness, XM, Vantage, HFM & Kripto",
+  "description": "Masukkan email, UID, atau nomor akun Anda untuk memeriksa secara gratis apakah akun Exness, XM, Vantage, HFM, atau exchange kripto Anda berada di bawah kode partner BackComTrader.",
+  "h1": "Cek Apakah Akun Anda Berada di Bawah BackComTrader",
+  "lead": "Masukkan email, UID, atau nomor akun Anda untuk langsung melihat apakah akun Anda berada di bawah kode partner BackComTrader — sebelum Anda trading atau menghubungi dukungan.",
+  "badge": "Gratis · Tanpa perlu daftar",
+  "menuLabel": "Pengecek Akun",
+  "menuDesc": "Apakah akun Anda berada di bawah BackComTrader?"
+ },
+ "form": {
+  "forex": "Forex",
+  "crypto": "Kripto",
+  "pickBroker": "Pilih broker tempat Anda mendaftar",
+  "legendAuto": "Diperiksa otomatis, hasil instan",
+  "legendManual": "Belum ada koneksi langsung — diperiksa oleh tim dukungan kami",
+  "tagAuto": "Instan",
+  "tagManual": "Manual",
+  "viCryptoNote": "",
+  "labelEmail": "Email akun {broker}",
+  "labelXm": "Nomor akun XM MT4/MT5",
+  "labelHfm": "Wallet ID atau nomor akun HFM",
+  "labelUid": "UID {broker}",
+  "labelManual": "Email atau nomor akun {broker}",
+  "hintExness": "Gunakan email yang persis sama dengan yang Anda pakai untuk masuk ke Personal Area Exness.",
+  "hintVantage": "Gunakan email yang persis sama dengan yang Anda pakai untuk masuk ke portal klien Vantage.",
+  "hintXm": "XM tidak mengizinkan pencarian lewat email — gunakan nomor akun trading Anda.",
+  "hintHfm": "Wallet ID Anda ada di bawah Wallet di area klien HFM.",
+  "hintUid": "Buka aplikasi {broker} dan ketuk avatar Anda — UID adalah angka di bawah nama panggilan Anda. Gunakan UID akun utama Anda, bukan sub-akun.",
+  "hintManual": "{broker} belum memiliki koneksi langsung — kirimkan data Anda dan tim dukungan kami akan memeriksanya untuk Anda.",
+  "phEmail": "name@example.com",
+  "phAccount": "mis. 310452852",
+  "phUid": "mis. 48291037",
+  "where": "Di mana saya menemukannya?",
+  "captcha": "Verifikasi bahwa Anda manusia",
+  "submit": "Cek Sekarang",
+  "submitManual": "Minta Dukungan untuk Memeriksa",
+  "checking": "Memeriksa…",
+  "privacy": "Kami tidak pernah meminta kata sandi · nama dan saldo tidak ditampilkan",
+  "remaining": "Sisa {n}/{max} pengecekan dalam 24 jam"
+ },
+ "errors": {
+  "invalidEmail": "Email itu tampaknya tidak benar, mis. name@gmail.com.",
+  "invalidAccount": "Nomor akun hanya terdiri dari angka (5–12 digit).",
+  "invalidWallet": "Wallet ID dan nomor akun hanya terdiri dari angka (4–12 digit).",
+  "invalidUid": "UID hanya terdiri dari angka (4–20 digit).",
+  "captcha": "Kami tidak dapat memverifikasi bahwa Anda manusia. Ketuk Cek Sekarang sekali lagi.",
+  "network": "Tidak dapat terhubung. Silakan coba lagi dalam beberapa detik.",
+  "generic": "Terjadi kesalahan saat memeriksa. Silakan coba lagi."
+ },
+ "result": {
+  "eyebrow": {
+   "da-ve": "Cocok",
+   "chua-ve": "Tidak cocok",
+   "dong-bo": "Memeriksa",
+   "chua-kiem": "Belum ada hasil",
+   "het-luot": "Dijeda"
+  },
+  "title": {
+   "da-ve": "Berada di Bawah BackComTrader",
+   "chua-ve": "Belum Berada di Bawah BackComTrader",
+   "dong-bo": "Menyinkronkan dengan {broker}",
+   "chua-kiem": "Tidak Dapat Diperiksa Otomatis",
+   "het-luot": "Pengecekan Habis"
+  },
+  "text": {
+   "da-ve": "Akun {broker} ini berada di bawah kode partner BackComTrader, sehingga memenuhi syarat untuk rebate. Buka Aplikasi BackComTrader untuk memantau rebate Anda per hari dan menarik dana ke dompet Anda.",
+   "chua-ve": "Akun ini belum berada di bawah kode partner BackComTrader, sehingga tidak mendapatkan rebate.",
+   "dong-bo": "Email ini belum ada di daftar klien terbaru, jadi kami bertanya lagi ke {broker} — biasanya memakan waktu 1 hingga 5 menit. Biarkan halaman ini tetap terbuka; hasilnya muncul dengan sendirinya.",
+   "chua-kiem": "{broker} belum memiliki koneksi langsung, atau sedang tidak merespons saat ini. Kami tidak pernah menyatakan “tidak berada di bawah BackComTrader” tanpa data — hubungi dukungan dan tim kami akan memeriksanya untuk Anda.",
+   "het-luot": "Setiap perangkat dapat menjalankan {max} pengecekan setiap 24 jam, sehingga tidak ada yang dapat mencari akun orang lain. Coba lagi dalam {wait}, atau hubungi dukungan."
+  },
+  "textLeftIb": "Akun ini dahulu berada di bawah BackComTrader tetapi telah pindah ke partner lain, sehingga saat ini tidak mendapatkan rebate.",
+  "textBusy": "Kami sedang menangani banyak pengecekan {broker} saat ini. Silakan coba lagi dalam beberapa menit, atau hubungi dukungan.",
+  "labelBroker": "Broker",
+  "labelEmail": "Email",
+  "labelAccount": "Nomor akun",
+  "labelWallet": "Wallet ID",
+  "labelUid": "UID",
+  "labelInfo": "Rincian",
+  "labelSource": "Sumber",
+  "labelCheckedAt": "Diperiksa pada",
+  "sourceLive": "Data langsung dari {broker}",
+  "sourceManual": "Diperiksa oleh tim dukungan kami",
+  "sourceChecking": "Bertanya ke {broker}",
+  "guideTitle": "Cara Memindahkan Akun Anda ke BackComTrader",
+  "waysExness": [
+   {
+    "title": "Buka akun baru",
+    "text": "daftar Exness dengan email yang berbeda lewat tautan BackComTrader; dokumen identitas Anda yang sudah ada tetap berlaku."
+   },
+   {
+    "title": "Ganti partner",
+    "text": "kirim “Change partner” di Live Chat Exness, tempel tautan partner BackComTrader, dan tunggu 24–48 jam."
+   }
+  ],
+  "waysForex": [
+   {
+    "title": "Ganti partner",
+    "text": "ikuti panduan penggantian partner {broker} di halaman BackComTrader-nya."
+   },
+   {
+    "title": "Hubungi dukungan",
+    "text": "jika {broker} tidak mengizinkan penggantian, hubungi dukungan sebelum membuka akun baru."
+   }
+  ],
+  "waysCrypto": [
+   {
+    "title": "Buka akun baru",
+    "text": "daftar {broker} dengan email yang berbeda lewat tautan BackComTrader."
+   },
+   {
+    "title": "Hubungi dukungan",
+    "text": "jika {broker} hanya mengizinkan satu akun terverifikasi, hubungi dukungan sebelum Anda melakukan apa pun."
+   }
+  ],
+  "delayTip": "Baru mendaftar beberapa jam terakhir? Data broker bisa tertunda — coba lagi dalam 30 menit.",
+  "syncProgress": "Menunggu {s} detik · memeriksa ulang setiap 10 detik · hingga 6 menit",
+  "cta": {
+   "trackApp": "Pantau Rebate di Aplikasi BackComTrader",
+   "login": "Masuk",
+   "register": "Daftar {broker} dengan BackComTrader",
+   "guide": "Lihat Panduan Ganti Partner",
+   "support": "Hubungi Dukungan",
+   "stop": "Berhenti Memeriksa",
+   "another": "Cek Akun Lain",
+   "openApp": "Buka Aplikasi BackComTrader"
+  }
+ },
+ "howTo": {
+  "h2": "Di Mana Menemukan Email, UID, atau Nomor Akun Anda",
+  "items": [
+   {
+    "broker": "Exness",
+    "what": "Email",
+    "where": "Email persis yang Anda pakai untuk masuk ke Personal Area Exness."
+   },
+   {
+    "broker": "XM",
+    "what": "Nomor akun MT4/MT5",
+    "where": "Di email selamat datang XM dan di bagian atas halaman Account Overview Anda."
+   },
+   {
+    "broker": "Vantage",
+    "what": "Email",
+    "where": "Email persis yang Anda pakai untuk masuk ke portal klien Vantage."
+   },
+   {
+    "broker": "HFM",
+    "what": "Wallet ID atau nomor akun",
+    "where": "Wallet ID ada di bawah Wallet di area klien; nomor akun ada di daftar akun trading Anda."
+   },
+   {
+    "broker": "Exchange kripto",
+    "what": "UID",
+    "where": "Buka aplikasi exchange dan ketuk avatar Anda di bagian atas — UID adalah angka di bawah nama panggilan Anda."
+   }
+  ]
+ },
+ "faq": {
+  "h2": "Pertanyaan yang Sering Diajukan",
+  "items": [
+   {
+    "q": "Apakah pengecekan berbayar atau memerlukan akun?",
+    "a": "Tidak. Halaman ini gratis dan tidak perlu login. Setiap perangkat dapat menjalankan 5 pengecekan setiap 24 jam."
+   },
+   {
+    "q": "Mengapa hasilnya Belum Berada di Bawah BackComTrader padahal saya mendaftar lewat tautan BackComTrader?",
+    "a": "Biasanya akun dibuka sebelum memakai tautan, didaftarkan dengan email lain, atau broker belum memperbarui datanya — Exness dan Vantage bisa tertunda beberapa jam. Coba lagi nanti, atau ikuti langkah di hasil untuk memindahkan akun Anda."
+   },
+   {
+    "q": "Informasi apa yang dikumpulkan halaman ini?",
+    "a": "Halaman ini hanya memakai email, UID, atau nomor akun Anda untuk bertanya ke broker dan menampilkan apakah datanya cocok. Halaman ini tidak pernah meminta kata sandi dan tidak pernah menampilkan nama atau saldo."
+   },
+   {
+    "q": "Akun saya berada di bawah BackComTrader — di mana saya mendapatkan rebate saya?",
+    "a": "Buat akun Aplikasi BackComTrader dan tautkan akun broker Anda untuk melihat rebate per hari dan menarik dana ke dompet Anda."
+   }
+  ]
+ },
+ "appCta": {
+  "h2": "Pantau Rebate Anda Setiap Hari di Aplikasi BackComTrader",
+  "text": "Akun sudah berada di bawah BackComTrader? Tautkan di Aplikasi untuk melihat rebate per broker dan per hari, lalu tarik dana ke dompet Anda. Sepenuhnya gratis, tanpa biaya tersembunyi.",
+  "register": "Buat Akun Aplikasi BackComTrader",
+  "login": "Masuk"
+ }
+}

@@ -4,10 +4,79 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { applySeo } from '../../lib/seo.mjs';
 import { BRAND, brandHtml, brandText } from '../../config/brand.mjs';
+import { readDict, hrefFor } from '../../lib/i18n.mjs';
+import { LANGS } from '../../config/langs.mjs';
 export { BRAND, brandHtml, brandText };
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 export const loadData = (name) => JSON.parse(readFileSync(join(ROOT, 'src/data/promos', name), 'utf8'));
+
+// ---- languages (docs/i18n-inventory.md section 1, "promos") ----
+// vi and en read their own half of the data files, exactly as before. Any other language is built only when
+// src/data/<code>/promos-ui.json exists (ctx.langsFor, src/lib/lang-pages.mjs): the ENGLISH half of every file, with each text leaf
+// replaced by that language's entry. Keys are "<file>:<path.to.leaf>" (scripts/i18n-export-promos.mjs writes the English catalogue
+// src/data/en/promos-ui.json); a missing key keeps the English text. Links (href leaves) are re-pointed to /<code>.
+export const DICT_FILE = 'promos-ui.json';
+export const isNewLang = (lang) => lang !== 'vi' && lang !== 'en';
+/** [vi, en, ...languages with src/data/<code>/promos-ui.json] (no ctx.langsFor: vi, en). */
+export const promoLangs = (ctx) => (ctx && ctx.langsFor ? ctx.langsFor(DICT_FILE) : ['vi', 'en']);
+/** same for the xm-lucky-draw page, which also needs its own HTML fragment src/data/<code>/promos-lucky-draw.html */
+export const luckyLangs = (ctx) => { const both = ctx && ctx.langsFor ? ctx.langsFor('promos-lucky-draw.html') : ['vi', 'en']; return promoLangs(ctx).filter((l) => both.includes(l)); };
+/** { vi: '/vi/x', en: '/en/x', ko: '/ko/x' } for hreflang */
+export const altsFor = (langs, tail) => Object.fromEntries(langs.map((l) => [l, `/${l}${tail}`]));
+/** Build one language's page; a failure in a translated language drops only that page (vi / en still throw). */
+export function tryLang(lang, what, fn) {
+  try { return fn(); } catch (e) {
+    if (LANGS[lang]?.full) throw e;
+    console.warn(`! ${what} [${lang}] skipped (stub): ${e.message}`);
+    return undefined;
+  }
+}
+
+const LINK_LEAF = /^(href|appHref|brokerHref)$/; // link leaves keep their English target but point to /<code>
+const dictOf = (lang) => readDict(lang, DICT_FILE);
+/** deep copy of the English tree `node` (dictionary path = file + segs) with the language's text; the node itself for vi / en. */
+export function overlay(lang, node, file, segs = []) {
+  if (!isNewLang(lang)) return node;
+  const d = dictOf(lang);
+  const rec = (n, p) => {
+    if (typeof n === 'string') { const v = d[`${file}:${p.join('.')}`]; return typeof v === 'string' && v.trim() ? v : LINK_LEAF.test(p[p.length - 1]) ? hrefFor(lang, n) : n; }
+    if (Array.isArray(n)) return n.map((x, i) => rec(x, [...p, String(i)]));
+    if (n && typeof n === 'object') return Object.fromEntries(Object.entries(n).map(([k, v]) => [k, rec(v, [...p, k])]));
+    return n;
+  };
+  return rec(node, segs);
+}
+/** table = { vi, en, ... }: vi / en return their own branch, any other language the overlaid English one. */
+export const branch = (lang, table, file, segs = []) => (isNewLang(lang) ? overlay(lang, table.en, file, segs) : table[lang]);
+/** meta.json entry of a page (title, description, og). Other languages: the English entry with title / description translated ("meta:/path.title"). */
+let metaAll;
+export function metaOf(lang, url) {
+  const meta = metaAll || (metaAll = loadData('meta.json'));
+  if (!isNewLang(lang)) return meta[url] || {};
+  const tail = url.replace(/^\/[a-z]{2,3}(?=\/|$)/, '');
+  const en = meta[`/en${tail}`];
+  return en ? overlay(lang, en, 'meta', [tail]) : {};
+}
+
+// Strings that live in the page modules (not in the data files). Same keys in src/data/<code>/promos-ui.json.
+export const UI = {
+  en: {
+    'bonus:ui.kick.0': 'Events & offers', 'bonus:ui.kick.1': 'Live now', 'bonus:ui.kick.2': 'Stack them', 'bonus:ui.kick.3': 'Archive',
+    'xm-lucky-draw:ui.before': 'Starts in', 'xm-lucky-draw:ui.running': 'Time remaining', 'xm-lucky-draw:ui.ended': 'Promotion has ended', 'xm-lucky-draw:ui.video': 'Video guide',
+    'lamboea:ui.dlPartner': 'Get the free Bot EA (partners)',
+  },
+  vi: {
+    'bonus:ui.kick.0': 'Sự kiện & ưu đãi', 'bonus:ui.kick.1': 'Đang diễn ra', 'bonus:ui.kick.2': 'Cộng dồn', 'bonus:ui.kick.3': 'Lưu trữ',
+    'xm-lucky-draw:ui.before': 'Sự kiện bắt đầu sau', 'xm-lucky-draw:ui.running': 'Thời gian còn lại', 'xm-lucky-draw:ui.ended': 'Chương trình đã kết thúc', 'xm-lucky-draw:ui.video': 'Video hướng dẫn',
+    'lamboea:ui.dlPartner': 'Nhận Bot EA miễn phí cho đối tác',
+  },
+};
+export const ui = (lang, key) => {
+  if (!isNewLang(lang)) return UI[lang][key];
+  const v = dictOf(lang)[key];
+  return typeof v === 'string' && v.trim() ? v : UI.en[key];
+};
 
 export const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const attr = esc;

@@ -6,7 +6,7 @@
  *   import { ready, getUser, toast, notifIcon, notifHref } from '/assets/js/app/shell.js';
  *   const user = await ready;            // resolves after the guard (never resolves on a redirect)
  */
-import { boot, lang, t, appHref, appPath, api, auth, ls, fmt, isDemo } from './api.js';
+import { boot, lang, uiLang, t, appHref, appPath, api, auth, ls, fmt, isDemo } from './api.js';
 // In-app router (owner 2026-12-03): smooth page swaps with a fixed sidebar; also remembers the app page for the Back
 // button on the chart / blog / library. Evaluated before any page module (they all import this file).
 import './router.js';
@@ -45,13 +45,22 @@ D.addEventListener('click', (e) => {
 applyThemeLabels();
 
 // ----------------------------------------------------------------------------------------------- language (APP-67)
+// Any language of the site registry (boot.alt = the app URL of every language). The choice is remembered on this device
+// (localStorage bc-lang, the same key as the public site switcher) and, when signed in, on the account (users.locale: e-mails, Telegram and push follow it).
+// A language without translated app pages yet opens the redirect stub of the English app.
+export function switchLanguage(code) {
+  if (!code || code === uiLang) return Promise.resolve();
+  const base = (boot.alt && boot.alt[code]) || (code === 'vi' ? '/vi' + location.pathname : location.pathname.replace(/^\/[a-z]{2}(?=\/app)/, ''));
+  ls.set('bc-lang', code);
+  const go = () => location.assign(base + location.search + location.hash);
+  const saved = auth.me().then((u) => (u ? api.put('/api/user/profile', { locale: code }) : null)).catch(() => null);
+  return Promise.race([saved, new Promise((r) => setTimeout(r, 700))]).then(go);
+}
 D.addEventListener('click', (e) => {
   const b = e.target.closest('[data-lang]'); if (!b) return;
   const code = b.getAttribute('data-lang');
-  if (code === lang) { closeAllDd(); return; }
-  const base = (boot.alt && boot.alt[code]) || (code === 'vi' ? '/vi' + location.pathname : location.pathname.replace(/^\/vi/, ''));
-  H.lang = code;
-  location.assign(base + location.search + location.hash);
+  if (code === uiLang) { closeAllDd(); return; }
+  switchLanguage(code);
 });
 
 // ----------------------------------------------------------------------------------------------- dropdowns

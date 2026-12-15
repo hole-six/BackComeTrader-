@@ -1,0 +1,1521 @@
+[
+ {
+  "slug": "bua",
+  "group": "bull",
+  "name": "Marteau",
+  "en": "Hammer",
+  "tin": 3,
+  "identify": "Petit corps en haut avec une ombre inférieure au moins deux fois plus longue que le corps. Apparaît après une tendance baissière.",
+  "meaning": "Les vendeurs ont fait chuter le prix, mais les acheteurs l’ont ramené vers le haut : la pression vendeuse s’épuise.",
+  "caution": "Valable uniquement en BAS d’une tendance baissière. Attendez que la bougie suivante clôture plus haut pour confirmer.",
+  "neck": null,
+  "candles": [
+   [
+    70,
+    78,
+    82,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "bua-nguoc",
+  "group": "bull",
+  "name": "Marteau inversé",
+  "en": "Inverted Hammer",
+  "tin": 2,
+  "identify": "Petit corps en bas avec une longue ombre supérieure, à la fin d’une tendance baissière.",
+  "meaning": "Les acheteurs ont déjà tenté de pousser fortement le prix à la hausse. Même s’ils ont été repoussés, c’est un signal qui sonde un creux.",
+  "caution": "Moins fiable que le Marteau. Vous devez attendre une bougie verte de confirmation juste après.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    33,
+    85,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "nhan-chim-tang",
+  "group": "bull",
+  "name": "Englobante haussière",
+  "en": "Bullish Engulfing",
+  "tin": 3,
+  "identify": "Une grande bougie verte qui englobe entièrement le corps de la bougie rouge précédente.",
+  "meaning": "Les acheteurs ont pris complètement le dessus en une seule séance. L’une des figures de retournement les plus fortes.",
+  "caution": "Plus le corps vert est long, plus le signal est fort. Associez-la à une zone de support avant d’entrer.",
+  "neck": null,
+  "candles": [
+   [
+    60,
+    45,
+    63,
+    42
+   ],
+   [
+    40,
+    70,
+    73,
+    37
+   ]
+  ]
+ },
+ {
+  "slug": "xuyen-thau",
+  "group": "bull",
+  "name": "Ligne perçante",
+  "en": "Piercing Line",
+  "tin": 2,
+  "identify": "Une bougie verte ouvre sous le plus bas de la bougie rouge précédente, puis clôture au-dessus du milieu de son corps.",
+  "meaning": "Les acheteurs ont repris plus de la moitié de ce qui avait été perdu : un retournement se prépare.",
+  "caution": "Elle doit clôturer AU-DESSUS du milieu de la bougie rouge. Sinon, la figure est nulle.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    45,
+    83,
+    42
+   ],
+   [
+    38,
+    65,
+    68,
+    35
+   ]
+  ]
+ },
+ {
+  "slug": "sao-mai",
+  "group": "bull",
+  "name": "Étoile du matin",
+  "en": "Morning Star",
+  "tin": 3,
+  "identify": "Trois bougies : une longue rouge, puis une petite bougie d’indécision, puis une longue verte. Celle du milieu est le point d’équilibre.",
+  "meaning": "La baisse s’essouffle, le marché hésite, puis les acheteurs prennent le relais.",
+  "caution": "La figure de retournement la plus fiable. La troisième bougie doit clôturer au-dessus du milieu de la première.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    50,
+    83,
+    47
+   ],
+   [
+    42,
+    45,
+    48,
+    38
+   ],
+   [
+    50,
+    78,
+    81,
+    47
+   ]
+  ]
+ },
+ {
+  "slug": "ba-linh-trang",
+  "group": "bull",
+  "name": "Trois soldats blancs",
+  "en": "Three White Soldiers",
+  "tin": 3,
+  "identify": "Trois longues bougies vertes consécutives, chacune ouvrant à l’intérieur du corps précédent et clôturant plus haut.",
+  "meaning": "Des achats soutenus sur plusieurs séances : une tendance haussière s’installe.",
+  "caution": "Si les ombres supérieures s’allongent, la force acheteuse faiblit : prudence si vous entrez tard.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    45,
+    48,
+    22
+   ],
+   [
+    42,
+    62,
+    65,
+    39
+   ],
+   [
+    59,
+    80,
+    83,
+    56
+   ]
+  ]
+ },
+ {
+  "slug": "harami-tang",
+  "group": "bull",
+  "name": "Harami haussier",
+  "en": "Bullish Harami",
+  "tin": 2,
+  "identify": "Une petite bougie verte située entièrement à l’intérieur du corps de la longue bougie rouge précédente.",
+  "meaning": "L’élan vendeur s’interrompt brutalement. C’est un AVERTISSEMENT de retournement, pas une confirmation.",
+  "caution": "Attendez une autre bougie de confirmation. Elle sert davantage à resserrer des positions short qu’à ouvrir des positions long.",
+  "neck": null,
+  "candles": [
+   [
+    75,
+    35,
+    78,
+    32
+   ],
+   [
+    45,
+    58,
+    62,
+    42
+   ]
+  ]
+ },
+ {
+  "slug": "day-nhip",
+  "group": "bull",
+  "name": "Pince basse",
+  "en": "Tweezer Bottom",
+  "tin": 2,
+  "identify": "Deux bougies consécutives avec des plus bas presque identiques.",
+  "meaning": "La même zone de prix a été rejetée deux fois : le support tient bon.",
+  "caution": "Plus efficace lorsqu’elle coïncide avec une zone de support existante ou un niveau de Fibonacci.",
+  "neck": null,
+  "candles": [
+   [
+    70,
+    35,
+    73,
+    25
+   ],
+   [
+    35,
+    68,
+    71,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "doji-chuon-chuon",
+  "group": "bull",
+  "name": "Doji libellule",
+  "en": "Dragonfly Doji",
+  "tin": 2,
+  "identify": "L’ouverture et la clôture sont presque égales près du plus haut, avec une très longue ombre inférieure.",
+  "meaning": "Les vendeurs ont fait plonger le prix, mais ont tout perdu avant la clôture.",
+  "caution": "Au bas d’une tendance baissière, c’est un signal d’achat. Au sommet, c’est l’inverse : soyez prudent.",
+  "neck": null,
+  "candles": [
+   [
+    75,
+    75,
+    78,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "nguoi-treo-co",
+  "group": "bear",
+  "name": "Pendu",
+  "en": "Hanging Man",
+  "tin": 2,
+  "identify": "Même forme que le Marteau, mais elle apparaît au SOMMET d’une tendance haussière.",
+  "meaning": "Les vendeurs ont été assez forts pour faire chuter le prix en séance : un avertissement de sommet.",
+  "caution": "L’emplacement décide de tout : même forme, en bas c’est un Marteau (haussier), en haut un Pendu (baissier).",
+  "neck": null,
+  "candles": [
+   [
+    78,
+    70,
+    82,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "sao-bang",
+  "group": "bear",
+  "name": "Étoile filante",
+  "en": "Shooting Star",
+  "tin": 3,
+  "identify": "Petit corps en bas, ombre supérieure de 2–3 fois le corps, au sommet d’une tendance haussière.",
+  "meaning": "Les acheteurs ont poussé le prix très haut avant d’être complètement repoussés : le pouvoir d’achat est épuisé.",
+  "caution": "Plus l’ombre supérieure est longue, plus la figure est fiable. Placez votre stop au-dessus de la mèche.",
+  "neck": null,
+  "candles": [
+   [
+    33,
+    25,
+    85,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "nhan-chim-giam",
+  "group": "bear",
+  "name": "Englobante baissière",
+  "en": "Bearish Engulfing",
+  "tin": 3,
+  "identify": "Une grande bougie rouge qui englobe entièrement le corps de la bougie verte précédente.",
+  "meaning": "Les vendeurs ont pris le contrôle de façon décisive. Un fort retournement baissier.",
+  "caution": "Très fiable lorsqu’elle apparaît après une longue hausse et sur une résistance.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    60,
+    63,
+    42
+   ],
+   [
+    70,
+    40,
+    73,
+    37
+   ]
+  ]
+ },
+ {
+  "slug": "may-den-che-phu",
+  "group": "bear",
+  "name": "Nuage noir",
+  "en": "Dark Cloud Cover",
+  "tin": 2,
+  "identify": "Une bougie rouge ouvre au-dessus du plus haut de la bougie verte précédente, puis clôture sous le milieu de son corps.",
+  "meaning": "Une ouverture euphorique qui se fait vendre : un piège haussier classique.",
+  "caution": "C’est la version « incomplète » de l’Englobante baissière : le signal est donc plus modéré.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    80,
+    83,
+    42
+   ],
+   [
+    88,
+    60,
+    91,
+    57
+   ]
+  ]
+ },
+ {
+  "slug": "sao-hom",
+  "group": "bear",
+  "name": "Étoile du soir",
+  "en": "Evening Star",
+  "tin": 3,
+  "identify": "Trois bougies : une longue verte, une petite bougie d’indécision au sommet, puis une longue rouge.",
+  "meaning": "La hausse s’essouffle, le marché hésite, puis les vendeurs interviennent.",
+  "caution": "Image miroir de l’Étoile du matin. La troisième bougie doit dépasser la moitié du corps de la première.",
+  "neck": null,
+  "candles": [
+   [
+    50,
+    80,
+    83,
+    47
+   ],
+   [
+    85,
+    88,
+    92,
+    82
+   ],
+   [
+    78,
+    50,
+    81,
+    47
+   ]
+  ]
+ },
+ {
+  "slug": "ba-qua-den",
+  "group": "bear",
+  "name": "Trois corbeaux noirs",
+  "en": "Three Black Crows",
+  "tin": 3,
+  "identify": "Trois longues bougies rouges consécutives, chacune clôturant plus bas que la précédente.",
+  "meaning": "Une pression vendeuse soutenue sur plusieurs séances : une tendance baissière s’est formée.",
+  "caution": "Après ces trois bougies, le prix a généralement déjà beaucoup parcouru ; entrer tard revient souvent à tomber sur un rebond.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    59,
+    83,
+    56
+   ],
+   [
+    62,
+    42,
+    65,
+    39
+   ],
+   [
+    45,
+    25,
+    48,
+    22
+   ]
+  ]
+ },
+ {
+  "slug": "harami-giam",
+  "group": "bear",
+  "name": "Harami baissier",
+  "en": "Bearish Harami",
+  "tin": 2,
+  "identify": "Une petite bougie rouge située entièrement à l’intérieur du corps de la longue bougie verte précédente.",
+  "meaning": "L’élan haussier s’interrompt soudainement : un signal d’alerte précoce, pas encore un retournement confirmé.",
+  "caution": "Utilisez-la pour prendre des bénéfices sur vos positions long. Pour passer short, attendez une bougie de confirmation.",
+  "neck": null,
+  "candles": [
+   [
+    35,
+    75,
+    78,
+    32
+   ],
+   [
+    58,
+    45,
+    62,
+    42
+   ]
+  ]
+ },
+ {
+  "slug": "dinh-nhip",
+  "group": "bear",
+  "name": "Pince haute",
+  "en": "Tweezer Top",
+  "tin": 2,
+  "identify": "Deux bougies consécutives avec des plus hauts presque identiques.",
+  "meaning": "Une même zone de prix rejetée deux fois de suite : la résistance tient bon.",
+  "caution": "Plus efficace lorsqu’elle coïncide avec une ancienne résistance ou un plus haut historique.",
+  "neck": null,
+  "candles": [
+   [
+    35,
+    70,
+    78,
+    32
+   ],
+   [
+    70,
+    37,
+    78,
+    34
+   ]
+  ]
+ },
+ {
+  "slug": "doji-bia-mo",
+  "group": "bear",
+  "name": "Doji pierre tombale",
+  "en": "Gravestone Doji",
+  "tin": 2,
+  "identify": "L’ouverture et la clôture sont presque égales près du plus bas, avec une très longue ombre supérieure.",
+  "meaning": "Les acheteurs ont poussé le prix très haut avant d’être renvoyés jusqu’au point de départ : un échec total.",
+  "caution": "Au sommet d’une tendance haussière, c’est un net signal de vente.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    25,
+    75,
+    22
+   ]
+  ]
+ },
+ {
+  "slug": "doji",
+  "group": "neutral",
+  "name": "Doji",
+  "en": "Doji",
+  "tin": 1,
+  "identify": "L’ouverture et la clôture sont presque identiques, ce qui laisse un corps très fin.",
+  "meaning": "Acheteurs et vendeurs s’équilibrent. Le marché hésite, en attente de nouvelles.",
+  "caution": "Un Doji seul ne donne AUCUN signal d’achat ou de vente. Il faut lire son emplacement et la bougie suivante.",
+  "neck": null,
+  "candles": [
+   [
+    50,
+    50,
+    75,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "con-xoay",
+  "group": "neutral",
+  "name": "Toupie",
+  "en": "Spinning Top",
+  "tin": 1,
+  "identify": "Un petit corps au milieu avec de longues ombres de chaque côté.",
+  "meaning": "Le prix a fortement oscillé dans les deux sens mais a terminé la séance sans aller nulle part : de l’indécision.",
+  "caution": "Signale souvent que la tendance s’essouffle. Évitez d’ouvrir de nouvelles positions tant que la direction n’est pas claire.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    55,
+    80,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "marubozu-tang",
+  "group": "neutral",
+  "name": "Marubozu haussier",
+  "en": "Bullish Marubozu",
+  "tin": 3,
+  "identify": "Une bougie verte pleine, presque sans ombre à chaque extrémité.",
+  "meaning": "Les acheteurs ont contrôlé la séance de l’ouverture à la clôture : un élan très fort.",
+  "caution": "Généralement une bougie de continuation haussière, fréquente lors de la cassure d’une résistance.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    80,
+    80,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "marubozu-giam",
+  "group": "neutral",
+  "name": "Marubozu baissier",
+  "en": "Bearish Marubozu",
+  "tin": 3,
+  "identify": "Une bougie rouge pleine, presque sans ombre à chaque extrémité.",
+  "meaning": "Les vendeurs ont dominé toute la séance : un élan baissier très fort.",
+  "caution": "Fréquente lors de la cassure d’un support. N’essayez pas d’attraper un couteau qui tombe juste après cette bougie.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    25,
+    80,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "tam-phap-tang",
+  "group": "cont",
+  "name": "Trois méthodes ascendantes",
+  "en": "Rising Three Methods",
+  "tin": 3,
+  "identify": "Une longue bougie verte, puis 3 petites bougies de repli à l’intérieur de son amplitude, puis une longue bougie verte qui casse le plus haut.",
+  "meaning": "Une pause pour reprendre de l’élan au sein d’une tendance haussière, pas un retournement.",
+  "caution": "Les bougies de repli ne doivent pas casser le plus bas de la première bougie verte ; sinon, la figure échoue.",
+  "neck": null,
+  "candles": [
+   [
+    30,
+    65,
+    68,
+    27
+   ],
+   [
+    62,
+    55,
+    64,
+    52
+   ],
+   [
+    57,
+    50,
+    59,
+    47
+   ],
+   [
+    52,
+    45,
+    54,
+    42
+   ],
+   [
+    48,
+    80,
+    83,
+    45
+   ]
+  ]
+ },
+ {
+  "slug": "tam-phap-giam",
+  "group": "cont",
+  "name": "Trois méthodes descendantes",
+  "en": "Falling Three Methods",
+  "tin": 3,
+  "identify": "Une longue bougie rouge, puis 3 petites bougies de rebond à l’intérieur de son amplitude, puis une longue bougie rouge qui casse le plus bas.",
+  "meaning": "Un rebond technique au sein d’une tendance baissière, suivi de nouvelles ventes.",
+  "caution": "C’est le piège haussier classique : beaucoup achètent la baisse sur les trois bougies de rebond.",
+  "neck": null,
+  "candles": [
+   [
+    70,
+    35,
+    73,
+    32
+   ],
+   [
+    38,
+    45,
+    48,
+    36
+   ],
+   [
+    43,
+    50,
+    53,
+    41
+   ],
+   [
+    48,
+    55,
+    58,
+    46
+   ],
+   [
+    52,
+    20,
+    55,
+    17
+   ]
+  ]
+ },
+ {
+  "slug": "pin-bar-tang",
+  "group": "bull",
+  "name": "Pin bar haussière",
+  "en": "Bullish Pin Bar",
+  "tin": 3,
+  "identify": "Un très petit corps près du plus haut, avec une mèche inférieure occupant au moins les deux tiers de toute la bougie.",
+  "meaning": "Le prix a été poussé très bas et en a rejeté presque la totalité : la zone en dessous a été fermement refusée.",
+  "caution": "La queue doit dépasser les bougies voisines pour compter. Une Pin Bar au milieu d’une fourchette étroite ne signifie presque rien.",
+  "neck": null,
+  "candles": [
+   [
+    72,
+    76,
+    80,
+    15
+   ]
+  ]
+ },
+ {
+  "slug": "ba-nen-tang-trong",
+  "group": "bull",
+  "name": "Trois intérieures haussières",
+  "en": "Three Inside Up",
+  "tin": 3,
+  "identify": "Un Harami haussier plus une troisième bougie qui clôture au-dessus du plus haut de la première bougie rouge.",
+  "meaning": "La troisième bougie transforme l’avertissement du Harami en véritable confirmation.",
+  "caution": "C’est la version confirmée du Harami haussier : elle est donc nettement plus fiable que le Harami seul.",
+  "neck": null,
+  "candles": [
+   [
+    75,
+    35,
+    78,
+    32
+   ],
+   [
+    45,
+    58,
+    61,
+    42
+   ],
+   [
+    56,
+    82,
+    85,
+    53
+   ]
+  ]
+ },
+ {
+  "slug": "ba-nen-tang-ngoai",
+  "group": "bull",
+  "name": "Trois extérieures haussières",
+  "en": "Three Outside Up",
+  "tin": 3,
+  "identify": "Une Englobante haussière plus une troisième bougie verte qui clôture encore plus haut.",
+  "meaning": "La pression acheteuse n’a pas seulement dominé une séance, elle s’est prolongée sur la suivante.",
+  "caution": "La troisième bougie offre l’entrée la plus sûre, mais le prix a déjà parcouru une certaine distance.",
+  "neck": null,
+  "candles": [
+   [
+    58,
+    45,
+    61,
+    42
+   ],
+   [
+    40,
+    68,
+    71,
+    37
+   ],
+   [
+    66,
+    88,
+    91,
+    63
+   ]
+  ]
+ },
+ {
+  "slug": "nen-da-tang",
+  "group": "bull",
+  "name": "Kicker haussier",
+  "en": "Bullish Kicker",
+  "tin": 3,
+  "identify": "Une bougie rouge, puis une bougie verte qui ouvre avec un gap au-dessus du plus haut de la bougie rouge et ne le comble jamais.",
+  "meaning": "Le marché s’est retourné instantanément, généralement sur une nouvelle surprise : personne n’a pu trader dans le gap.",
+  "caution": "L’une des figures les plus puissantes qui existent, mais entrer tard revient souvent à acheter le sommet de la flambée.",
+  "neck": null,
+  "candles": [
+   [
+    55,
+    30,
+    58,
+    27
+   ],
+   [
+    62,
+    88,
+    91,
+    60
+   ]
+  ]
+ },
+ {
+  "slug": "that-lung-tang",
+  "group": "bull",
+  "name": "Ceinture haussière",
+  "en": "Bullish Belt Hold",
+  "tin": 2,
+  "identify": "Une longue bougie verte qui ouvre exactement sur son plus bas (sans mèche inférieure) et grimpe tout droit.",
+  "meaning": "Les acheteurs ont pris le contrôle dès la première seconde de l’ouverture et ne l’ont jamais lâché.",
+  "caution": "Significative après une longue baisse. Au sein d’une tendance haussière existante, ce n’est qu’une bougie d’élan ordinaire.",
+  "neck": null,
+  "candles": [
+   [
+    22,
+    78,
+    82,
+    22
+   ]
+  ]
+ },
+ {
+  "slug": "em-be-bo-roi-tang",
+  "group": "bull",
+  "name": "Bébé abandonné haussier",
+  "en": "Bullish Abandoned Baby",
+  "tin": 3,
+  "identify": "Comme une Étoile du matin, mais la bougie du milieu est un Doji totalement isolé de ses deux voisines par deux gaps.",
+  "meaning": "Une vente paniquée suivie d’un retournement décisif, sans aucun prix qui se chevauche.",
+  "caution": "Rare sur le Forex, car le marché fonctionne 24/5 et fait rarement des gaps. Plus fréquent sur les actions et sur les cryptos pendant les week-ends.",
+  "neck": null,
+  "candles": [
+   [
+    78,
+    52,
+    81,
+    49
+   ],
+   [
+    38,
+    38,
+    41,
+    35
+   ],
+   [
+    52,
+    80,
+    83,
+    49
+   ]
+  ]
+ },
+ {
+  "slug": "chim-bo-cau",
+  "group": "bull",
+  "name": "Pigeon voyageur",
+  "en": "Homing Pigeon",
+  "tin": 2,
+  "identify": "Deux bougies rouges consécutives, la seconde petite et contenue dans le corps de la première.",
+  "meaning": "Ce sont toujours des bougies baissières, mais l’amplitude s’est nettement réduite : l’élan vendeur s’affaiblit.",
+  "caution": "Les deux bougies sont rouges, donc la plupart des gens l’ignorent. C’est un signal précoce ; une bougie verte de confirmation est indispensable.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    40,
+    83,
+    37
+   ],
+   [
+    68,
+    52,
+    71,
+    49
+   ]
+  ]
+ },
+ {
+  "slug": "pin-bar-giam",
+  "group": "bear",
+  "name": "Pin bar baissière",
+  "en": "Bearish Pin Bar",
+  "tin": 3,
+  "identify": "Un très petit corps près du plus bas, avec une mèche supérieure occupant au moins les deux tiers de toute la bougie.",
+  "meaning": "Le prix a été poussé très haut et en a rendu presque la totalité : la zone au-dessus a été fermement refusée.",
+  "caution": "Plus la queue dépasse les bougies voisines, plus la figure est fiable. Placez le stop juste au-dessus de la queue.",
+  "neck": null,
+  "candles": [
+   [
+    28,
+    24,
+    85,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "ba-nen-giam-trong",
+  "group": "bear",
+  "name": "Trois intérieures baissières",
+  "en": "Three Inside Down",
+  "tin": 3,
+  "identify": "Un Harami baissier plus une troisième bougie qui clôture sous le plus bas de la première bougie verte.",
+  "meaning": "La troisième bougie confirme ce que le Harami ne faisait que signaler.",
+  "caution": "Plus fiable qu’un Harami baissier seul. Placez le stop au-dessus du plus haut de la première bougie verte.",
+  "neck": null,
+  "candles": [
+   [
+    35,
+    75,
+    78,
+    32
+   ],
+   [
+    58,
+    45,
+    61,
+    42
+   ],
+   [
+    46,
+    22,
+    49,
+    19
+   ]
+  ]
+ },
+ {
+  "slug": "ba-nen-giam-ngoai",
+  "group": "bear",
+  "name": "Trois extérieures baissières",
+  "en": "Three Outside Down",
+  "tin": 3,
+  "identify": "Une Englobante baissière plus une troisième bougie rouge qui clôture encore plus bas.",
+  "meaning": "Les vendeurs ont dominé et gardé le contrôle lors de la séance suivante.",
+  "caution": "Entrer sur la troisième bougie est plus sûr, mais le prix a déjà baissé : envisagez de réduire la taille de position.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    58,
+    61,
+    42
+   ],
+   [
+    68,
+    38,
+    71,
+    35
+   ],
+   [
+    40,
+    15,
+    43,
+    12
+   ]
+  ]
+ },
+ {
+  "slug": "nen-da-giam",
+  "group": "bear",
+  "name": "Kicker baissier",
+  "en": "Bearish Kicker",
+  "tin": 3,
+  "identify": "Une bougie verte, puis une bougie rouge qui ouvre avec un gap sous le plus bas de la bougie verte et ne le comble jamais.",
+  "meaning": "Un retournement instantané sur une mauvaise nouvelle surprise : le marché n’a laissé à personne la possibilité de sortir entre-temps.",
+  "caution": "Très puissante, mais très facile à prendre en retard. Si le prix comble le gap, la figure est invalidée.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    70,
+    73,
+    42
+   ],
+   [
+    38,
+    12,
+    40,
+    9
+   ]
+  ]
+ },
+ {
+  "slug": "that-lung-giam",
+  "group": "bear",
+  "name": "Ceinture baissière",
+  "en": "Bearish Belt Hold",
+  "tin": 2,
+  "identify": "Une longue bougie rouge qui ouvre exactement sur son plus haut (sans mèche supérieure) et chute tout droit.",
+  "meaning": "Les vendeurs ont contrôlé la séance de l’ouverture jusqu’à la clôture.",
+  "caution": "Significative seulement après une longue hausse ou sur une résistance.",
+  "neck": null,
+  "candles": [
+   [
+    78,
+    22,
+    78,
+    18
+   ]
+  ]
+ },
+ {
+  "slug": "em-be-bo-roi-giam",
+  "group": "bear",
+  "name": "Bébé abandonné baissier",
+  "en": "Bearish Abandoned Baby",
+  "tin": 3,
+  "identify": "Comme une Étoile du soir, mais la bougie du milieu est un Doji totalement isolé par deux gaps.",
+  "meaning": "L’euphorie a fait grimper le prix en flèche, puis il s’est effondré aussitôt, sans aucun prix qui se chevauche.",
+  "caution": "Rare sur le Forex ; plus fréquent sur les actions lorsqu’une nouvelle tombe en dehors des heures de cotation.",
+  "neck": null,
+  "candles": [
+   [
+    22,
+    48,
+    51,
+    19
+   ],
+   [
+    62,
+    62,
+    65,
+    59
+   ],
+   [
+    48,
+    20,
+    51,
+    17
+   ]
+  ]
+ },
+ {
+  "slug": "khoi-tien-cong",
+  "group": "bear",
+  "name": "Bloc d’avancée",
+  "en": "Advance Block",
+  "tin": 2,
+  "identify": "Trois bougies vertes consécutives avec des corps de plus en plus courts et des mèches supérieures de plus en plus longues.",
+  "meaning": "Le prix monte encore, mais chaque séance est plafonnée plus tôt : la force acheteuse s’épuise.",
+  "caution": "Facile à confondre avec les Trois soldats blancs. La différence : ici, les corps RÉTRÉCISSENT et les mèches supérieures s’allongent.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    50,
+    53,
+    22
+   ],
+   [
+    48,
+    65,
+    72,
+    45
+   ],
+   [
+    63,
+    72,
+    85,
+    60
+   ]
+  ]
+ },
+ {
+  "slug": "doji-chan-dai",
+  "group": "neutral",
+  "name": "Doji à longues jambes",
+  "en": "Long-legged Doji",
+  "tin": 1,
+  "identify": "Ouverture et clôture presque identiques au milieu, avec de très longues mèches des deux côtés.",
+  "meaning": "Des oscillations violentes dans les deux sens qui se sont terminées à plat : le marché est totalement sans direction.",
+  "caution": "Apparaît souvent autour des grandes annonces. Attendez que la bougie suivante casse son plus haut ou son plus bas avant d’agir.",
+  "neck": null,
+  "candles": [
+   [
+    50,
+    50,
+    88,
+    12
+   ]
+  ]
+ },
+ {
+  "slug": "nen-song-cao",
+  "group": "neutral",
+  "name": "Haute vague",
+  "en": "High Wave",
+  "tin": 1,
+  "identify": "Un petit corps avec des mèches anormalement longues des deux côtés par rapport aux bougies voisines.",
+  "meaning": "Le marché se bat fortement dans les deux sens sans qu’aucun camp ne l’emporte.",
+  "caution": "Plusieurs bougies Haute vague à la suite signifient souvent que l’ancienne tendance touche à sa fin. Réduisez ici la taille de position.",
+  "neck": null,
+  "candles": [
+   [
+    46,
+    54,
+    90,
+    10
+   ]
+  ]
+ },
+ {
+  "slug": "khoang-trong-tang",
+  "group": "cont",
+  "name": "Fenêtre haussière",
+  "en": "Rising Window",
+  "tin": 2,
+  "identify": "Deux bougies vertes avec un gap de prix entre le plus haut de la première et le plus bas de la seconde.",
+  "meaning": "Les achats ont été assez forts pour qu’aucune transaction n’ait lieu dans ce gap.",
+  "caution": "Le gap devient une zone de SUPPORT. Le prix y revient souvent pour la tester avant de continuer : ce retest est la meilleure entrée.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    45,
+    48,
+    22
+   ],
+   [
+    55,
+    78,
+    81,
+    52
+   ]
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "khoang-trong-giam",
+  "group": "cont",
+  "name": "Fenêtre baissière",
+  "en": "Falling Window",
+  "tin": 2,
+  "identify": "Deux bougies rouges avec un gap de prix entre le plus bas de la première et le plus haut de la seconde.",
+  "meaning": "Les ventes ont été assez fortes pour que le prix saute par-dessus toute une zone sans transactions.",
+  "caution": "Le gap devient une zone de RÉSISTANCE. Si le prix le comble et clôture au-dessus, la tendance baissière est cassée.",
+  "neck": null,
+  "candles": [
+   [
+    75,
+    55,
+    78,
+    52
+   ],
+   [
+    45,
+    22,
+    48,
+    19
+   ]
+  ],
+  "dir": "short"
+ },
+ {
+  "slug": "tasuki-tang",
+  "group": "cont",
+  "name": "Tasuki gap haussier",
+  "en": "Upside Tasuki Gap",
+  "tin": 2,
+  "identify": "Deux bougies vertes avec un gap vers le haut, puis une bougie rouge qui recule mais ne comble PAS le gap.",
+  "meaning": "Des prises de bénéfices à court terme alors que les acheteurs maintiennent le gap intact : la tendance haussière est toujours en place.",
+  "caution": "Si la bougie rouge comble entièrement le gap, la figure est nulle et devient un avertissement de retournement.",
+  "neck": null,
+  "candles": [
+   [
+    22,
+    42,
+    45,
+    19
+   ],
+   [
+    52,
+    72,
+    75,
+    49
+   ],
+   [
+    66,
+    50,
+    69,
+    47
+   ]
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "mat-hold",
+  "group": "cont",
+  "name": "Mat Hold",
+  "en": "Mat Hold",
+  "tin": 3,
+  "identify": "Une longue bougie verte, un petit gap, trois bougies de repli qui restent au-dessus du milieu du premier corps, puis une longue bougie verte qui casse le plus haut.",
+  "meaning": "Un repli très léger au sein d’une tendance haussière : les acheteurs n’ont même pas laissé le prix redescendre.",
+  "caution": "Proche des Trois méthodes ascendantes, mais avec un repli bien MOINS profond, ce qui renforce le signal de continuation.",
+  "neck": null,
+  "candles": [
+   [
+    20,
+    55,
+    58,
+    17
+   ],
+   [
+    62,
+    56,
+    65,
+    53
+   ],
+   [
+    56,
+    50,
+    58,
+    47
+   ],
+   [
+    51,
+    46,
+    53,
+    43
+   ],
+   [
+    48,
+    85,
+    88,
+    45
+   ]
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "hai-day",
+  "group": "price",
+  "name": "Double creux (W)",
+  "en": "Double Bottom",
+  "tin": 3,
+  "identify": "Le prix forme deux plus bas à un niveau similaire avec un rebond entre les deux. La ligne qui passe par le sommet du rebond est la ligne de cou.",
+  "meaning": "Les plus bas ont été rejetés deux fois : les vendeurs ne peuvent plus pousser le prix plus bas.",
+  "caution": "La figure n’est complète que lorsque le prix CLÔTURE au-dessus de la ligne de cou. Avant cela, elle peut encore devenir un troisième creux.",
+  "neck": 60,
+  "path": [
+   85,
+   32,
+   60,
+   30,
+   88
+  ],
+  "lv": [
+   62,
+   23,
+   92
+  ],
+  "tl": [
+   [
+    1,
+    32,
+    3,
+    30,
+    "l"
+   ]
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "hai-dinh",
+  "group": "price",
+  "name": "Double sommet (M)",
+  "en": "Double Top",
+  "tin": 3,
+  "identify": "Le prix forme deux plus hauts à un niveau similaire avec un repli entre les deux. Le plus bas de ce repli est la ligne de cou.",
+  "meaning": "Les acheteurs ont tenté deux fois de casser le plus haut et ont échoué les deux fois : le pouvoir d’achat est épuisé.",
+  "caution": "Entrez lorsque le prix casse la ligne de cou. Si le second sommet est nettement au-dessus du premier, ce n’est plus un Double sommet.",
+  "neck": 40,
+  "path": [
+   15,
+   68,
+   40,
+   70,
+   12
+  ],
+  "lv": [
+   38,
+   77,
+   8
+  ],
+  "tl": [
+   [
+    1,
+    68,
+    3,
+    70,
+    "h"
+   ]
+  ],
+  "dir": "short"
+ },
+ {
+  "slug": "vai-dau-vai",
+  "group": "price",
+  "name": "Tête et épaules",
+  "en": "Head and Shoulders",
+  "tin": 3,
+  "identify": "Trois sommets : une épaule gauche, une tête plus haute au milieu, puis une épaule droite à peu près à la hauteur de l’épaule gauche. La ligne qui joint les deux creux est la ligne de cou.",
+  "meaning": "Le dernier sommet n’atteint pas celui du milieu : la tendance haussière a perdu sa structure de plus hauts successifs.",
+  "caution": "L’objectif de prix correspond à peu près à la distance entre la tête et la ligne de cou, projetée depuis la cassure. Le prix revient souvent retester la ligne de cou.",
+  "neck": 38,
+  "path": [
+   15,
+   55,
+   38,
+   78,
+   38,
+   56,
+   12
+  ],
+  "lv": [
+   36,
+   68,
+   8
+  ],
+  "dir": "short"
+ },
+ {
+  "slug": "vai-dau-vai-nguoc",
+  "group": "price",
+  "name": "Tête et épaules inversée",
+  "en": "Inverse Head and Shoulders",
+  "tin": 3,
+  "identify": "Trois creux : une épaule gauche, une tête plus basse au milieu, puis une épaule droite à peu près au niveau de l’épaule gauche. La ligne qui joint les deux sommets est la ligne de cou.",
+  "meaning": "Le dernier creux n’atteint pas celui du milieu : la tendance baissière a perdu sa structure de plus bas successifs.",
+  "caution": "Un volume en hausse lors de la cassure de la ligne de cou est une bonne confirmation. Sans volume, les fausses cassures sont fréquentes.",
+  "neck": 62,
+  "path": [
+   85,
+   45,
+   62,
+   22,
+   62,
+   44,
+   88
+  ],
+  "lv": [
+   64,
+   40,
+   92
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "co-tang",
+  "group": "price",
+  "name": "Drapeau haussier",
+  "en": "Bull Flag",
+  "tin": 3,
+  "identify": "Une hausse abrupte (le mât), puis le prix dérive à l’horizontale ou légèrement à la baisse dans un canal étroit (le drapeau).",
+  "meaning": "Le marché fait une pause pour reprendre son souffle après une forte progression, sans se retourner.",
+  "caution": "Le drapeau ne doit pas retracer trop profondément : un repli de plus de la moitié du mât affaiblit fortement la figure.",
+  "neck": null,
+  "path": [
+   15,
+   72,
+   62,
+   68,
+   56,
+   62,
+   52,
+   92
+  ],
+  "xw": [
+   0.9,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   1
+  ],
+  "lv": [
+   64,
+   48,
+   96
+  ],
+  "tl": [
+   [
+    1,
+    72,
+    5,
+    62,
+    "h"
+   ],
+   [
+    2,
+    62,
+    6,
+    52,
+    "l"
+   ]
+  ],
+  "dir": "long",
+  "nature": "cont"
+ },
+ {
+  "slug": "co-giam",
+  "group": "price",
+  "name": "Drapeau baissier",
+  "en": "Bear Flag",
+  "tin": 3,
+  "identify": "Une chute abrupte, puis le prix rebondit légèrement dans un canal étroit incliné à contre-tendance.",
+  "meaning": "Un rebond technique qui permet aux vendeurs de renforcer leurs positions : la tendance baissière n’est pas terminée.",
+  "caution": "Facile à prendre pour un retournement haussier. Tant que le prix ne casse pas le plus haut du drapeau, la tendance baissière tient.",
+  "neck": null,
+  "path": [
+   85,
+   28,
+   38,
+   32,
+   44,
+   38,
+   48,
+   8
+  ],
+  "xw": [
+   0.9,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   1
+  ],
+  "lv": [
+   36,
+   52,
+   4
+  ],
+  "tl": [
+   [
+    1,
+    28,
+    5,
+    38,
+    "l"
+   ],
+   [
+    2,
+    38,
+    6,
+    48,
+    "h"
+   ]
+  ],
+  "dir": "short",
+  "nature": "cont"
+ },
+ {
+  "slug": "co-duoi-nheo",
+  "group": "price",
+  "name": "Fanion",
+  "en": "Pennant",
+  "tin": 2,
+  "identify": "Après une forte hausse, la fourchette se resserre en un petit triangle convergent.",
+  "meaning": "Les deux camps s’équilibrent brièvement et la fourchette se comprime avant de repartir dans la direction initiale.",
+  "caution": "Contrairement au Drapeau haussier, la fourchette CONVERGE au lieu d’être parallèle. Plus la compression dure, plus la cassure est vive.",
+  "neck": null,
+  "path": [
+   15,
+   78,
+   52,
+   72,
+   58,
+   68,
+   62,
+   66,
+   95
+  ],
+  "xw": [
+   0.9,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   1
+  ],
+  "lv": [
+   68,
+   56,
+   98
+  ],
+  "tl": [
+   [
+    1,
+    78,
+    7,
+    66,
+    "h"
+   ],
+   [
+    2,
+    52,
+    6,
+    62,
+    "l"
+   ]
+  ],
+  "dir": "long",
+  "nature": "cont"
+ },
+ {
+  "slug": "tam-giac-tang",
+  "group": "price",
+  "name": "Triangle ascendant",
+  "en": "Ascending Triangle",
+  "tin": 3,
+  "identify": "Un bord supérieur plat (résistance solide) avec des plus bas de plus en plus hauts formant un bord inférieur ascendant.",
+  "meaning": "Les acheteurs acceptent de payer plus cher à chaque oscillation, comprimant le prix contre la résistance.",
+  "caution": "Il faut au moins deux touches de la résistance et deux plus bas ascendants. Entrez sur une clôture AU-DESSUS du bord plat.",
+  "neck": 70,
+  "path": [
+   25,
+   70,
+   42,
+   70,
+   52,
+   70,
+   58,
+   92
+  ],
+  "xw": [
+   0.8,
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   1
+  ],
+  "lv": [
+   72,
+   55,
+   96
+  ],
+  "tl": [
+   [
+    1,
+    70,
+    5,
+    70,
+    "h"
+   ],
+   [
+    2,
+    42,
+    6,
+    58,
+    "l"
+   ]
+  ],
+  "dir": "long",
+  "nature": "cont"
+ },
+ {
+  "slug": "tam-giac-giam",
+  "group": "price",
+  "name": "Triangle descendant",
+  "en": "Descending Triangle",
+  "tin": 3,
+  "identify": "Un bord inférieur plat (support solide) avec des plus hauts de plus en plus bas formant un bord supérieur descendant.",
+  "meaning": "Les vendeurs acceptent des prix plus bas à chaque oscillation, comprimant le prix vers le bas contre le support.",
+  "caution": "Plus le support est testé de fois, plus il risque de céder : l’inverse de l’intuition du « support solide ».",
+  "neck": 30,
+  "path": [
+   75,
+   30,
+   58,
+   30,
+   48,
+   30,
+   42,
+   8
+  ],
+  "xw": [
+   0.8,
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   1
+  ],
+  "lv": [
+   28,
+   45,
+   4
+  ],
+  "tl": [
+   [
+    1,
+    30,
+    5,
+    30,
+    "l"
+   ],
+   [
+    2,
+    58,
+    6,
+    42,
+    "h"
+   ]
+  ],
+  "dir": "short",
+  "nature": "cont"
+ }
+]

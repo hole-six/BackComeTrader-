@@ -16,16 +16,24 @@
 
 import { BRAND, CONTACT, brandText, brandTitle, SOCIAL, SAME_AS, FOUNDERS } from '../config/brand.mjs';
 import { filterBrokers, kindSupported } from '../config/brokers.mjs';
+import { LANG_CODES, NEW_LANG_CODES, htmlLang, hreflangOf, ogLocale, hasHome } from './lang-pages.mjs';
+import { langView, uiDict } from './i18n.mjs';
+import { tpl } from './ui-tree.mjs';
+
+// Entity wording lives in src/data/<code>/ui-misc.json "seo.*" (any language code is safe: English fills the gaps).
+const seoT = (lang, key, vars) => { const v = uiDict(lang, 'ui-misc.json')[`seo.${key}`]; return v === undefined ? '' : tpl(v, vars); };
 
 export const ORIGIN = 'https://backcomtrader.vn';
-export const LANGS = ['vi', 'en'];
+// every site language (src/config/langs.mjs); vi and en first, as always. A language has pages only where its translated data exists.
+export const LANGS = ['vi', 'en', ...NEW_LANG_CODES];
 export const X_DEFAULT_LANG = 'en'; // backcom.io: "/" 301 -> /en, and every page's x-default points at the EN URL
-export const HTML_LANG = { vi: 'vi-VN', en: 'en' }; // must match <html lang> printed by renderPage
-export const OG_LOCALE = { vi: 'vi_VN', en: 'en_US' };
+export const HTML_LANG = Object.fromEntries(LANGS.map((l) => [l, htmlLang(l)])); // must match <html lang> printed by renderPage
+export const OG_LOCALE = Object.fromEntries(LANGS.map((l) => [l, ogLocale(l)]));
 
 // ------------------------------------------------------------------ entity: ONE definition of BackCom for every page
 // AI engines merge facts per entity. Same @id, same name, same description, same claims on every page and in llms.txt.
 // Wording of `description` and `nonCustodial` is taken from the live backcom.io llms.txt (2026-12-01).
+const editorialEntity = () => { const names = langView((l) => seoT(l, 'editorial'), 'seo.editorial'); const url = { vi: '/vi/author/backcom', en: '/en/author/backcom' }; return new Proxy({ url }, { get: (t, p) => (p === 'url' ? t.url : names[p]) }); };
 export const ENTITY = {
   id: `${ORIGIN}/#organization`,
   websiteId: `${ORIGIN}/#website`,
@@ -40,21 +48,20 @@ export const ENTITY = {
   email: 'backcomtrader.vn@gmail.com',
   twitter: '@' + SOCIAL.x.split('/').at(-1),
   sameAs: [...SAME_AS], // src/config/brand.mjs SOCIALS: the owner's accounts (docs/DECISIONS.md "Socials")
-  description: {
-    vi: 'BackComTrader là nền tảng hoàn phí giao dịch (rebate) cho trader. Trader mở tài khoản sàn qua mã đối tác của BackComTrader và được hoàn lại một phần hoa hồng IB mà sàn trả cho đối tác.',
-    en: 'BackComTrader is a Forex rebate service. Eligible traders receive part of the introducing broker (IB) commission on trades made through a supported broker account.',
-  },
-  nonCustodial: {
-    vi: 'BackComTrader không giữ tiền, không nhận lệnh và không quản lý tài khoản của khách.',
-    en: 'BackComTrader never holds client funds, takes orders or manages accounts.',
-  },
+  description: langView((l) => seoT(l, 'description'), 'seo.description'),
+  nonCustodial: langView((l) => seoT(l, 'nonCustodial'), 'seo.nonCustodial'),
   // crypto is named only while an exchange is supported (src/config/brokers.mjs, docs/DECISIONS.md "Supported brokers")
-  serviceType: kindSupported('crypto')
-    ? { vi: 'Hoàn phí giao dịch forex và crypto (hoàn hoa hồng IB)', en: 'Forex and crypto trading fee rebates (IB commission rebates)' }
-    : { vi: 'Hoàn phí giao dịch forex (hoàn hoa hồng IB)', en: 'Forex trading fee rebates (IB commission rebates)' },
-  editorial: { vi: 'Ban Biên Tập BackComTrader', en: 'BackComTrader Editorial Team', url: { vi: '/vi/author/backcom', en: '/en/author/backcom' } },
+  serviceType: langView((l) => seoT(l, kindSupported('crypto') ? 'serviceTypeCrypto' : 'serviceType'), 'seo.serviceType'),
+  // .url stays structural (the author page of the language); the name is a view over the dictionary
+  editorial: editorialEntity(),
   defaultImage: { vi: `${ORIGIN}/assets/img/brand/og-home-vi.jpg`, en: `${ORIGIN}/assets/img/brand/og-home-en.jpg`, width: 1200, height: 630 },
 };
+
+// languages without their own copy of the entity wording / images speak the English one (the page text itself is translated)
+for (const c of NEW_LANG_CODES) {
+  ENTITY.defaultImage[c] ??= ENTITY.defaultImage.en;
+  ENTITY.editorial.url[c] ??= ENTITY.editorial.url.en;
+}
 
 // ------------------------------------------------------------------ small utils
 export const esc = (s = '') => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -70,7 +77,11 @@ const clean = (o) => {
   }
   return o === '' || o === null ? undefined : o;
 };
-const langOf = (url, lang) => lang || (String(url || '').startsWith('/en') ? 'en' : 'vi');
+const langOf = (url, lang) => {
+  if (lang) return lang;
+  const c = (/^\/([a-z]{2})(?:[/?#]|$)/.exec(String(url || '')) || [])[1];
+  return LANG_CODES.includes(c) ? c : 'vi';
+};
 const isoDate = (d) => (!d ? undefined : /^\d{4}-\d{2}-\d{2}$/.test(d) ? `${d}T00:00:00+07:00` : String(d));
 
 /** Cut at a word boundary to `max` chars, adding an ellipsis. Titles <=60, descriptions <=160 (SPEC.md). */
@@ -91,11 +102,15 @@ export function formatTitle(title, { brand = ENTITY.name, max = 60 } = {}) {
 }
 
 // ------------------------------------------------------------------ hreflang / meta tags
-/** Normalise alternates to vi/en only (the rebuild serves two languages) and add x-default. */
+const CODE_BY_HREFLANG = Object.fromEntries(LANGS.map((l) => [hreflangOf(l), l]));
+/** Normalise alternates to the site languages and add x-default. Input keys: a language code or its hreflang value (pt-BR);
+ * output keys are hreflang values (vi, en, ko, pt-BR ...). Callers must pass only languages that have a REAL page. */
 export function normalizeAlternates(alternates = {}, { xDefault = X_DEFAULT_LANG } = {}) {
+  const src = {};
+  for (const [k, v] of Object.entries(alternates)) src[CODE_BY_HREFLANG[k] || k] = v;
   const out = {};
-  for (const l of LANGS) if (alternates[l]) out[l] = alternates[l];
-  const xd = alternates['x-default'] || out[xDefault] || out[LANGS[0]];
+  for (const l of LANGS) if (src[l]) out[hreflangOf(l)] = src[l];
+  const xd = alternates['x-default'] || out[hreflangOf(xDefault)] || out[hreflangOf(LANGS[0])];
   if (xd && Object.keys(out).length) out['x-default'] = xd;
   return out;
 }
@@ -138,7 +153,7 @@ export function metaEntries(o = {}) {
   m('robots', robots, 'name');
   if (o.markdownTwin !== false && !/noindex/.test(robots) && !isPaginated(o.url)) E.push({ key: 'markdown', html: `<link rel="alternate" type="text/markdown" href="${esc(abs(twinPath(o.url || `/${lang}`)))}" title="Markdown">` });
   m('og:type', type); m('og:site_name', o.siteName || ENTITY.name); m('og:locale', OG_LOCALE[lang]);
-  for (const l of LANGS) if (l !== lang && alts[l]) m('og:locale:alternate', OG_LOCALE[l]);
+  for (const l of LANGS) if (l !== lang && alts[hreflangOf(l)]) m('og:locale:alternate', OG_LOCALE[l]);
   m('og:url', url); m('og:title', title); m('og:description', desc);
   m('og:image', img); m('og:image:width', imgW); m('og:image:height', imgH); m('og:image:alt', brandText(o.imageAlt) || title);
   m('twitter:card', o.twitterCard || 'summary_large_image', 'name'); m('twitter:site', ENTITY.twitter, 'name');
@@ -257,7 +272,7 @@ export function organization(lang = 'vi') {
 export function website(lang = 'vi', { searchUrl } = {}) {
   return {
     '@type': 'WebSite', '@id': ENTITY.websiteId, url: ORIGIN, name: ENTITY.name, alternateName: ENTITY.alternateName,
-    inLanguage: LANGS.map((l) => HTML_LANG[l]), publisher: ref(ENTITY.id),
+    inLanguage: LANGS.filter((l) => hasHome(l)).map((l) => HTML_LANG[l]), publisher: ref(ENTITY.id),
     potentialAction: searchUrl ? { '@type': 'SearchAction', target: { '@type': 'EntryPoint', urlTemplate: abs(searchUrl) }, 'query-input': 'required name=search_term_string' } : undefined,
   };
 }
@@ -285,7 +300,7 @@ export function webPage(o) {
  */
 export function breadcrumbs(url, items = [], lang) {
   const l = langOf(url, lang);
-  const home = { name: l === 'vi' ? 'Trang chủ' : 'Home', url: `/${l}` };
+  const home = { name: seoT(l, 'home'), url: `/${l}` };
   const list = items.length && (items[0].url === `/${l}` || items[0].url === `/${l}/`) ? items : [home, ...items];
   return {
     '@type': 'BreadcrumbList', '@id': `${abs(url)}#breadcrumb`,
@@ -312,8 +327,8 @@ export function financialService(o = {}) {
     feesAndCommissionsSpecification: o.feesUrl ? abs(o.feesUrl) : undefined, // URL of the public rebate rate table
     isAccessibleForFree: true,
     hasOfferCatalog: o.brokers?.length ? {
-      '@type': 'OfferCatalog', name: lang === 'vi' ? 'Sàn hỗ trợ hoàn phí' : 'Brokers and exchanges supported for rebates',
-      itemListElement: o.brokers.map((b, i) => ({ '@type': 'Offer', position: i + 1, url: abs(b.url), itemOffered: { '@type': 'Service', name: b.service || `${lang === 'vi' ? 'Hoàn phí' : ''} ${b.name}${lang === 'vi' ? '' : ' rebates'}`.trim(), serviceType: ENTITY.serviceType[lang], provider: ref(ENTITY.id) } })),
+      '@type': 'OfferCatalog', name: seoT(lang, 'offerCatalog'),
+      itemListElement: o.brokers.map((b, i) => ({ '@type': 'Offer', position: i + 1, url: abs(b.url), itemOffered: { '@type': 'Service', name: b.service || seoT(lang, 'rebatesOf', { n: b.name }).trim(), serviceType: ENTITY.serviceType[lang], provider: ref(ENTITY.id) } })),
     } : undefined,
   };
 }
@@ -328,15 +343,15 @@ export function rebateOffer(o) {
   const b = o.broker || {};
   const brokerNode = { '@type': 'Organization', '@id': `${abs(o.url)}#${b.type === 'exchange' ? 'exchange' : 'broker'}`, name: b.name, url: b.website, logo: b.logo ? abs(b.logo) : undefined, sameAs: b.website };
   return [brokerNode, {
-    '@type': 'Service', '@id': `${abs(o.url)}#rebate`, name: lang === 'vi' ? `Hoàn phí ${b.name}` : `${b.name} rebates`, url: abs(o.url),
+    '@type': 'Service', '@id': `${abs(o.url)}#rebate`, name: seoT(lang, 'rebatesOf', { n: b.name }), url: abs(o.url),
     serviceType: ENTITY.serviceType[lang], provider: ref(ENTITY.id), about: ref(brokerNode['@id']), areaServed: 'Worldwide', isAccessibleForFree: true,
     description: o.description,
     termsOfService: o.source ? abs(o.source) : undefined,
     additionalProperty: [
-      o.code && { '@type': 'PropertyValue', name: lang === 'vi' ? 'Mã đối tác' : 'Partner code', value: o.code },
-      o.payout && { '@type': 'PropertyValue', name: lang === 'vi' ? 'Lịch trả hoàn phí' : 'Payout schedule', value: o.payout },
+      o.code && { '@type': 'PropertyValue', name: seoT(lang, 'partnerCode'), value: o.code },
+      o.payout && { '@type': 'PropertyValue', name: seoT(lang, 'payoutSchedule'), value: o.payout },
       ...(o.rates || []).map((r) => ({ '@type': 'PropertyValue', name: r.name, value: r.value, unitText: r.unit })),
-      o.checked && { '@type': 'PropertyValue', name: lang === 'vi' ? 'Ngày kiểm tra' : 'Checked on', value: o.checked },
+      o.checked && { '@type': 'PropertyValue', name: seoT(lang, 'checkedOn'), value: o.checked },
     ].filter(Boolean),
   }];
 }

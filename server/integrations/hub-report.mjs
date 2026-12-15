@@ -12,6 +12,7 @@
 // What a route needs: rate limit per IP (e.g. 5 / 10 min), the validation below, then relay to the ops chat through the
 // Telegram bot (TELEGRAM_BOT_TOKEN + TELEGRAM_ADMIN_CHAT_ID, docs/KEYS.md §4) and/or e-mail via server/mail. Never store
 // the user agent longer than needed; never forward it to third parties other than our own ops chat.
+import { isLang } from '../lib/langs.mjs';
 
 export const meta = {
   provider: 'hub-report', name: 'Chart hub feedback relay', kind: 'feedback',
@@ -36,7 +37,7 @@ export function normalizeReport(body) {
       kind: body.kind === 'idea' ? 'idea' : 'bug',
       message: message.slice(0, 4000),
       contact: str(body.contact, 120).trim(),
-      context: { url: str(c.url, 300), tab: str(c.tab, 20), lang: c.lang === 'en' ? 'en' : 'vi', vw: Number(c.vw) | 0, vh: Number(c.vh) | 0, theme: c.theme === 'light' ? 'light' : 'dark', ua: str(c.ua, 200) },
+      context: { url: str(c.url, 300), tab: str(c.tab, 20), lang: isLang(c.lang) ? c.lang : 'vi', vw: Number(c.vw) | 0, vh: Number(c.vh) | 0, theme: c.theme === 'light' ? 'light' : 'dark', ua: str(c.ua, 200) },
     },
   };
 }
