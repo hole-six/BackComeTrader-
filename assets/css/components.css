@@ -1393,4 +1393,38 @@ html[data-theme=light] .bc-gate-box { background: var(--color-white); }
 }
 @media (min-width: 1024px) and (max-width: 1279.98px) { html:not(:lang(en)):not(:lang(vi)) .bc-hd3 .bc-bar-item { padding-inline: 6px; font-size: 12.5px; } }
 .bc-hd3-main > .bc-hd3-pill { min-width: 0; }
+/* Wide desktops, languages other than vi/en: the nav labels are longer (fr "Partenaires", id "Pembayaran"…), and the symmetric 1fr|auto|1fr grid
+   starves the middle pill when the actions column (language + sign-in + CTA text) is wide, so the last group ("Contact") got cut off.
+   Give the pill all the room left between the logo and the actions instead, and trim the item padding a little below 1800px. */
+@media (min-width: 1280px) {
+  html:not(:lang(en)):not(:lang(vi)) .bc-hd3-main { grid-template-columns: auto minmax(0, 1fr) auto; }
+  html:not(:lang(en)):not(:lang(vi)) .bc-hd3-main > .bc-hd3-pill { justify-self: center; max-width: 100%; }
+}
+@media (min-width: 1440px) {
+  html:not(:lang(en)):not(:lang(vi)) .bc-hd3 .bc-bar-item { padding-inline: 11px; font-size: 13.5px; }
+  html:not(:lang(en)):not(:lang(vi)) .bc-hd3 .bc-nav-list { gap: 0; }
+}
+/* vi / en too: from 1536px the three-column grid (1fr auto 1fr) leaves the nav pill only ~670px when the actions column shows the sign-in and CTA
+   texts, so "Blog" and "Contact" were clipped. Same fix: the pill takes all the room between logo and actions, tighter items, star-only trigger above 1600px. */
+@media (min-width: 1536px) {
+  html:is(:lang(en), :lang(vi)) .bc-hd3-main { grid-template-columns: auto minmax(0, 1fr) auto; }
+  html:is(:lang(en), :lang(vi)) .bc-hd3-main > .bc-hd3-pill { justify-self: center; max-width: 100%; }
+  html:is(:lang(en), :lang(vi)) .bc-hd3 .bc-bar-item { padding-inline: 12px; font-size: 13.5px; }
+  html:is(:lang(en), :lang(vi)) .bc-hd3 .bc-nav-list { gap: 0; }
+  html:lang(vi) .bc-hd3 .bc-bar-item { padding-inline: 10px; } /* vi labels are the widest */
+}
+@media (min-width: 1024px) and (max-width: 1279.98px) { html:lang(vi) .bc-hd3 .bc-bar-item { font-size: 13px; } }
+@media (min-width: 1600px) {
+  html:is(:lang(en), :lang(vi)) .bc-hd3 .bc-feat-sum .bc-feat-sum-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  html:is(:lang(en), :lang(vi)) .bc-hd3 .bc-feat-sum { padding-inline: .7rem; }
+  html:is(:lang(en), :lang(vi)) .bc-hd3 .bc-feat-sum .bc-chev { display: none; }
+  html:is(:lang(en), :lang(vi)) .bc-hd3 .bc-feat-sum .bc-feat-star { width: 16px; height: 16px; }
+}
+/* the header wrap stops at 1360px, so above 1600px the featured trigger stays star-only for the longer-label languages too */
+@media (min-width: 1600px) {
+  html:not(:lang(en)):not(:lang(vi)) .bc-hd3 .bc-feat-sum .bc-feat-sum-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  html:not(:lang(en)):not(:lang(vi)) .bc-hd3 .bc-feat-sum { padding-inline: .7rem; }
+  html:not(:lang(en)):not(:lang(vi)) .bc-hd3 .bc-feat-sum .bc-chev { display: none; }
+  html:not(:lang(en)):not(:lang(vi)) .bc-hd3 .bc-feat-sum .bc-feat-star { width: 16px; height: 16px; }
+}
 .bc-header--app:has(details[open]) { z-index: 50; } /* an open menu / language grid stays above the reader / chart toolbars below the slim header */
