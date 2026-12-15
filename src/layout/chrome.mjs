@@ -16,7 +16,8 @@ import { SUPPORTED } from '../config/brokers.mjs';
 import { isSupported } from '../config/brokers.mjs';
 import { brandText, CONTACT, BRAND } from '../config/brand.mjs';
 import { geoHubIndex } from '../config/geo-hub.mjs';
-import { LANG_LIST, LANGS } from '../config/langs.mjs';
+import { LANGS } from '../config/langs.mjs';
+import { liveLangs } from '../config/live-langs.mjs';
 import { STR, ACCT_SHORT, V3, QM } from './ui-tables.mjs'; // chrome strings per language: text in src/data/<code>/ui.json (src/lib/i18n.mjs)
 import { hrefFor } from '../lib/i18n.mjs';
 
@@ -72,12 +73,12 @@ function themeBtn(lang, extra = '') {
 // data-site-auth="out" (markup untouched) or "in" (avatar + name; variant bar = button + dropdown, list = inline drawer block).
 const acctSlot = (inner, variant = 'bar', cls = 'bc-acct') => `<div class="${cls}" data-site-auth="pending" data-site-auth-variant="${variant}">${inner}</div>`;
 
-// The 15-language grid (registry order, row by row). A language that has this exact page links to it (alternates[l]);
+// The language grid: every LIVE language (src/config/live-langs.mjs; up to 28), registry order, row by row. A language that has this exact page links to it (alternates[l]);
 // otherwise it links to that language's home (homeFallback[l] || /{l}) and is marked data-bc-lang-home. Only the two
 // fully built-out languages stay disabled text when the page has no counterpart and no fallback home is known.
 function langItems(lang, alternates = {}, url = '', homeFallback = {}) {
   const known = Object.keys(alternates || {}).length > 0;
-  return LANG_LIST.map((o) => {
+  return liveLangs().map((o) => {
     const l = o.code;
     if (l === lang) return `<li><a lang="${o.html}" aria-current="page" class="bc-lang-opt is-current" href="${esc(alternates[l] || url || `/${l}`)}">${flag(l)}${o.name}</a></li>`;
     const home = homeFallback[l];
@@ -86,7 +87,7 @@ function langItems(lang, alternates = {}, url = '', homeFallback = {}) {
     return `<li><a hreflang="${o.html}" lang="${o.html}" class="bc-lang-opt" data-bc-lang-link="${l}"${exact ? '' : ' data-bc-lang-home'} href="${esc(exact || home || `/${l}`)}">${flag(l)}${o.name}</a></li>`;
   }).join('');
 }
-// variant 'bar' = header dropdown (3 columns); 'sheet' = inline expander inside the mobile bottom sheet (2 columns)
+// variant 'bar' = header dropdown (4 / 3 / 2 columns by width, scrolls when short); 'sheet' = inline expander inside the mobile bottom sheet (2 columns)
 function langSwitcher(lang, alternates, url, homeFallback = {}, variant = 'bar') {
   const label = (STR[lang] || STR.en).langLabel;
   const cls = variant === 'sheet' ? 'bc-lang bc-lang--sheet' : 'bc-lang';
@@ -340,7 +341,7 @@ export function consultFormHtml(lang, prefix = 'p', source = 'popup') {
   const field = (k, type, attrs, half = false) => `<div class="bcf-item${half ? ' bcf-half' : ''}"><div class="bcf-field">${fic(FIELD_IC[k])}<label for="${id(k)}" class="bcf-label">${t(L[k])}</label><input id="${id(k)}" type="${type}" ${attrs} placeholder="${esc(P[k])}" name="${k}" value=""></div></div>`;
   // only the supported brokers can be picked (src/config/brokers.mjs, docs/DECISIONS.md "Supported brokers" 2026-12-02)
   const groups = (f.exchangeGroups || []).map((g) => ({ ...g, options: g.options.filter((o) => isSupported(o)) })).filter((g) => g.options.length).map((g) => `<optgroup label="${esc(g.label)}">${g.options.map((o) => `<option value="${esc(o)}">${t(o)}</option>`).join('')}</optgroup>`).join('');
-  return `<form class="bcf-form" action="/api/consult" method="post" novalidate aria-busy="false" data-consult='${esc(JSON.stringify(consultConfig(lang, source)))}'><div class="bcf-grid">`
+  return `<form class="bcf-form" action="/api/consult" method="post" novalidate aria-busy="false" data-consult='${esc(JSON.stringify(consultConfig(lang, source))).replace(/'/g, '&#39;')}'><div class="bcf-grid">`
     + field('name', 'text', 'autocomplete="name" required')
     + field('email', 'email', 'autocomplete="email" inputmode="email" required')
     + field('phone', 'tel', 'autocomplete="tel" inputmode="tel" required', true)

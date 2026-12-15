@@ -3,7 +3,7 @@
 // /auth/complete-profile, /auth/google, /auth/logout and / (REA ledger APP-1…APP-8, APP-51, APP-126…APP-130).
 // Logic (validation, 2FA step, Google start, redirects) lives in /assets/js/app/auth.js; calls go through api.js.
 import { authPage, both, forLangs, activeLang, T, icon, esc, appUrl } from './_shell.mjs';
-import { LANG_LIST } from '../../config/langs.mjs';
+import { LANG_LIST } from '../../config/app-langs.mjs'; // live languages only
 
 const LOGO = '/assets/img/brand/logo-horizontal-on-dark.svg';
 const LOGO_L = '/assets/img/brand/logo-horizontal-on-light.svg';

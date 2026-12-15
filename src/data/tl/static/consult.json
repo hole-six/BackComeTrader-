@@ -1,0 +1,108 @@
+{
+ "locale": "tl",
+ "copy": {
+  "team": "Ang Team ng BackComTrader",
+  "tag": "Libreng 1-on-1 na konsultasyon",
+  "title": "Kumuha ng Libreng Konsultasyon sa Rebate",
+  "intro": "Iwan ang iyong mga detalye at tutulungan ka naming i-activate ang rebate sa account na kasalukuyan mong ginagamit sa pag-trade.",
+  "close": "Isara",
+  "chatTitle": "Mas gusto mo bang makipag-chat? Mag-message sa amin nang direkta:",
+  "channels": [
+   {
+    "name": "Telegram",
+    "href": "/tl/go/telegram",
+    "icon": "/brand/support/telegram.svg",
+    "newTab": true
+   },
+   {
+    "name": "WhatsApp",
+    "href": "/tl/go/whatsapp",
+    "icon": "/brand/support/whatsapp.svg",
+    "newTab": true
+   },
+   {
+    "name": "Email",
+    "href": "mailto:backcomtrader.vn@gmail.com",
+    "icon": null,
+    "newTab": false
+   }
+  ],
+  "trust": [
+   {
+    "val": "10K+",
+    "label": "Mga Trader na Sumali"
+   },
+   {
+    "val": "3",
+    "label": "Rebate partner broker"
+   }
+  ],
+  "form": {
+   "labels": {
+    "name": "Iyong Pangalan",
+    "email": "Email",
+    "phone": "Numero ng Telepono",
+    "telegram": "Telegram (Kung Mayroon)",
+    "exchange": "Exchange na Ginagamit Mo"
+   },
+   "placeholders": {
+    "name": "Alex Morgan",
+    "email": "you@email.com",
+    "phone": "+1 555 123 4567",
+    "telegram": "@username",
+    "exchange": "Pumili ng exchange"
+   },
+   "exchangeGroups": [
+    {
+     "label": "Mga Forex Broker",
+     "options": [
+      "Exness",
+      "XM",
+      "Vantage",
+      "HFM",
+      "IC Markets",
+      "EC Markets",
+      "VT Markets",
+      "Ultima Markets",
+      "Tickmill",
+      "TMGM"
+     ]
+    },
+    {
+     "label": "Mga Crypto Exchange",
+     "options": [
+      "Binance",
+      "Bybit",
+      "OKX",
+      "BingX",
+      "Bitget",
+      "MEXC",
+      "Gate.io",
+      "KuCoin",
+      "Bitunix"
+     ]
+    }
+   ],
+   "otherExchange": "Ibang Exchange",
+   "submit": "Kunin ang mga Rebate Ko",
+   "sending": "Ipinapadala…",
+   "errors": {
+    "required": "Pakipunan ang field na ito.",
+    "name": "Gumamit ng 1–80 character, walang link.",
+    "email": "Maglagay ng wastong email address.",
+    "phone": "Kailangan ng 6–15 digit ang numero ng telepono.",
+    "telegram": "Maglagay ng wastong Telegram username (hanggang 64 character, walang link).",
+    "exchange": "Pumili ng exchange mula sa listahan.",
+    "tooFast": "Napakabilis nito. Pindutin ulit ang button.",
+    "tooMany": "Masyadong maraming pagsubok. Subukan po ulit pagkalipas ng ilang minuto, o mag-message sa amin nang direkta.",
+    "failed": "Hindi namin naipadala ang iyong mga detalye. Subukan po ulit, o mag-message sa amin nang direkta."
+   },
+   "note": {
+    "text": "Ginagamit lang namin ang mga detalyeng ito para matulungan ka sa mga rebate.",
+    "link": "Patakaran sa Privacy",
+    "href": "/tl/privacy-policy"
+   }
+  }
+ },
+ "source": "page"
+}

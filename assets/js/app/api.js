@@ -24,7 +24,7 @@ const D = document;
 
 // ------------------------------------------------------------------------------------------------ boot / i18n
 const readJson = (id) => { try { return JSON.parse(D.getElementById(id).textContent); } catch (e) { return null; } };
-export const boot = readJson('ap-boot') || { lang: (D.documentElement.lang || 'en').slice(0, 2), path: location.pathname, prefix: '/app', alt: {} };
+export const boot = readJson('ap-boot') || { lang: ({ 'zh-tw': 'tw', fil: 'tl' })[(D.documentElement.lang || 'en').toLowerCase()] || (D.documentElement.lang || 'en').slice(0, 2), path: location.pathname, prefix: '/app', alt: {} };
 // `lang` is the language of the inline vi/en strings in the page scripts: 'vi' or 'en' (every other language reads English there).
 // `uiLang` is the real language code of the page (any language of src/config/langs.mjs, e.g. 'ko'); its dictionary is in #ap-i18n.
 export const lang = boot.lang === 'vi' ? 'vi' : 'en';

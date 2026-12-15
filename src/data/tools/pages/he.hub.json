@@ -1,0 +1,247 @@
+{
+ "title": "כלי פורקס חינמיים: לוח שנה כלכלי, גודל לוט | BackComTrader",
+ "description": "משתמשים ב־6 כלי פורקס חינמיים ללא הרשמה: לוח שנה כלכלי, מחשבון גודל פוזיציה, שעות המסחר בשוק, תבניות נרות יפניים, מדד הפחד והחמדנות ושיעורי ריבייט.",
+ "crumbAria": "כלים",
+ "crumbs": [
+  {
+   "label": "בית",
+   "href": "/he"
+  },
+  {
+   "label": "כלים",
+   "href": null
+  }
+ ],
+ "eyebrow": "7 כלים חינמיים",
+ "h1": "כלי פורקס חינמיים לסוחרים",
+ "lead": "סט כלים חינמיים להתכוננות לפני סשן מסחר ובמהלכו: בודקים את לוח החדשות, בוחרים שעות עם נזילות גבוהה, קובעים את גודל הפוזיציה לפי הסיכון, מזהים תבניות נרות ומשווים ריבייט בין ברוקרים. הכול פועל בדפדפן, בלי צורך בהרשמה.",
+ "chips": [
+  {
+   "text": "חינם וללא הרשמה",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12.5 4.5 4.5L19 7\"></path></svg>"
+  },
+  {
+   "text": "פועל בדפדפן",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12.5 4.5 4.5L19 7\"></path></svg>"
+  },
+  {
+   "text": "מתאים גם לנייד",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12.5 4.5 4.5L19 7\"></path></svg>"
+  }
+ ],
+ "ctas": [
+  {
+   "href": "/he/tools/economic-calendar",
+   "label": "לפתיחת לוח השנה הכלכלי",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 6l6 6-6 6\"></path></svg>"
+  },
+  {
+   "href": "#cong-cu",
+   "label": "לכל הכלים",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 5v14\"></path><path d=\"m6 13 6 6 6-6\"></path></svg>"
+  }
+ ],
+ "secs": [
+  {
+   "id": "cong-cu",
+   "h2": "בוחרים כלי לפי הצורך",
+   "p": "כל כלי אחראי על משימה אחת בשגרת המסחר שלכם."
+  },
+  {
+   "id": "",
+   "h2": "שגרה בת 5 צעדים לפני כל עסקה",
+   "p": "משתמשים בכלים לפי הסדר כדי לצמצם כניסות אימפולסיביות."
+  },
+  {
+   "id": "",
+   "h2": "מדריכים קשורים",
+   "p": ""
+  },
+  {
+   "id": "cau-hoi-thuong-gap",
+   "h2": "שאלות נפוצות",
+   "p": "לא מצאתם תשובה? אפשר לכתוב לצוות התמיכה של BackComTrader ב־Telegram או ב־WhatsApp."
+  }
+ ],
+ "groups": [
+  {
+   "h3": "מעקב אחר השוק",
+   "p": "יודעים מראש מהן החדשות הגדולות ומהן השעות עם הנזילות הגבוהה ביותר.",
+   "cards": [
+    {
+     "href": "/he/tools/economic-calendar",
+     "img": "/tools/forex-economic-calendar-news-events-768x432.jpg",
+     "alt": "לוח שנה כלכלי עם אירועי חדשות שמזיזים את השוק",
+     "icon": "",
+     "title": "לוח שנה כלכלי",
+     "text": "האירועים הכלכליים של היום ושל 30 הימים הקרובים: NFP, CPI, FOMC. אפשר לסנן לפי השפעה ומטבע.",
+     "open": "לפתיחת הכלי"
+    },
+    {
+     "href": "/he/tools/forex-market-hours",
+     "img": "/tools/forex-market-hours-sessions-clock-768x432.jpg",
+     "alt": "שעון שעות המסחר בפורקס עם הסשנים של סידני, טוקיו, לונדון וניו יורק",
+     "icon": "",
+     "title": "שעות המסחר בפורקס",
+     "text": "שעות הפתיחה והסגירה של הסשנים בסידני, בטוקיו, בלונדון ובניו יורק באזור הזמן שלכם, עם ספירה לאחור וחפיפות.",
+     "open": "לפתיחת הכלי"
+    },
+    {
+     "href": "/he/tools/fear-greed-index",
+     "img": "/tools/crypto-fear-greed-index-gauge-768x432.jpg",
+     "alt": "מד מדד הפחד והחמדנות בקריפטו",
+     "icon": "",
+     "title": "מדד הפחד והחמדנות",
+     "text": "סנטימנט שוק הקריפטו של היום, מתעדכן מדי יום, עם היסטוריה של 30 יום והסבר איך לקרוא אותו.",
+     "open": "לפתיחת הכלי"
+    }
+   ]
+  },
+  {
+   "h3": "ניהול סיכונים וניתוח",
+   "p": "נכנסים בגודל הנכון וקוראים איתותי מחיר.",
+   "cards": [
+    {
+     "href": "/he/tools/position-size-calculator",
+     "img": "/tools/forex-position-size-calculator-lot-risk-768x432.jpg",
+     "alt": "מחשבון גודל פוזיציה בפורקס: גודל לוט לפי אחוז סיכון וסטופ לוס",
+     "icon": "",
+     "title": "מחשבון גודל פוזיציה",
+     "text": "מזינים יתרה, אחוז סיכון וסטופ לוס ומקבלים את גודל הלוט הנכון ל־EURUSD, ל־USDJPY ולזהב לפי כלל ה־1%.",
+     "open": "לפתיחת הכלי"
+    },
+    {
+     "href": "/he/tools/candlestick-patterns",
+     "img": "/tools/forex-candlestick-patterns-flashcards-768x432.jpg",
+     "alt": "כרטיסיות לימוד של תבניות נרות: דוג׳י, פטיש, בליעה, כוכב נופל",
+     "icon": "",
+     "title": "תבניות נרות יפניים",
+     "text": "44 תבניות נרות ו־9 תבניות גרף ככרטיסיות לימוד: משמעות, דוגמאות, סטופ לוס וטייק פרופיט.",
+     "open": "לפתיחת הכלי"
+    }
+   ]
+  },
+  {
+   "h3": "הורדת עלויות המסחר",
+   "p": "מקבלים בחזרה חלק מהעלות של כל עסקה באמצעות ריבייט.",
+   "cards": [
+    {
+     "href": "/he/so-sanh-hoan-phi-cac-san",
+     "img": "/tools/compare-forex-broker-rebates-768x432.jpg",
+     "alt": "השוואת ריבייט בין ברוקרי פורקס זה לצד זה ומציאת השיעור הטוב ביותר",
+     "icon": "",
+     "title": "השוואת ריבייט בין ברוקרים",
+     "text": "הריבייט המרבי ב־Exness, ב־XM, ב־HFM, ב־Vantage, ב־ECMarkets ועוד, ממוין ומתעדכן אוטומטית.",
+     "open": "לפתיחת הכלי"
+    },
+    {
+     "href": "/he/tools/account-checker",
+     "img": "",
+     "alt": "",
+     "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>",
+     "title": "בודק חשבון",
+     "text": "האם החשבון שלכם רשום תחת BackComTrader?",
+     "open": "לפתיחת הכלי"
+    },
+    {
+     "app": true,
+     "href": "/app/register",
+     "eyebrow": "אפליקציית BackComTrader",
+     "title": "בודקים את הריבייט באפליקציית BackComTrader",
+     "text": "רואים אם החשבון מקושר ל־BackComTrader ועוקבים אחרי הריבייט לפי ברוקר ולפי יום.",
+     "cta": "לפתיחת אפליקציית BackComTrader"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "n": "01",
+   "h3": "בודקים את החדשות",
+   "p": "נמנעים מכניסה זמן קצר לפני פרסום NFP, CPI או FOMC.",
+   "href": "/he/tools/economic-calendar",
+   "link": "לוח שנה כלכלי"
+  },
+  {
+   "n": "02",
+   "h3": "בוחרים סשן",
+   "p": "סוחרים כשהשוק נזיל, במיוחד בזמן חפיפה בין סשנים.",
+   "href": "/he/tools/forex-market-hours",
+   "link": "שעות המסחר בפורקס"
+  },
+  {
+   "n": "03",
+   "h3": "קובעים את גודל הפוזיציה",
+   "p": "שומרים על הפסד מרבי של כ־1% מהיתרה בכל עסקה.",
+   "href": "/he/tools/position-size-calculator",
+   "link": "מחשבון גודל פוזיציה"
+  },
+  {
+   "n": "04",
+   "h3": "מאשרים את האיתות",
+   "p": "בודקים תבניות נרות ברמות מחיר מרכזיות לפני הכניסה.",
+   "href": "/he/tools/candlestick-patterns",
+   "link": "תבניות נרות יפניים"
+  },
+  {
+   "n": "05",
+   "h3": "מצמצמים את העלות",
+   "p": "סוחרים דרך ברוקר עם ריבייט כדי לקבל בחזרה חלק מהעלות של כל עסקה.",
+   "href": "/he/so-sanh-hoan-phi-cac-san",
+   "link": "השוואת ריבייט בין ברוקרים"
+  }
+ ],
+ "guides": [
+  {
+   "href": "/he/forex-money-management-1-percent-rule-lot-size",
+   "cat": "סיכונים ופסיכולוגיה",
+   "color": "rgb(134, 239, 172)",
+   "title": "ניהול הון בפורקס: נוסחת כלל ה־1% ואיך מחשבים גודל לוט",
+   "with": "משתלב עם מחשבון גודל פוזיציה"
+  },
+  {
+   "href": "/he/what-is-fomc-meeting-schedule-2026",
+   "cat": "ניתוח פונדמנטלי",
+   "color": "rgb(255, 107, 96)",
+   "title": "מהו FOMC? לוח הישיבות ל־2026 ואיך סוחרים אותו",
+   "with": "משתלב עם לוח השנה הכלכלי"
+  },
+  {
+   "href": "/he/what-is-nonfarm-payrolls-how-to-read-nfp",
+   "cat": "ניתוח פונדמנטלי",
+   "color": "rgb(255, 107, 96)",
+   "title": "מהו Nonfarm Payrolls? איך קוראים את דוח ה־NFP של ארה״ב",
+   "with": "משתלב עם לוח השנה הכלכלי"
+  }
+ ],
+ "faq": {
+  "h2": "שאלות נפוצות",
+  "p": "לא מצאתם תשובה? אפשר לכתוב לצוות התמיכה של BackComTrader ב־Telegram או ב־WhatsApp.",
+  "items": [
+   {
+    "q": "האם הכלים של BackComTrader חינמיים?",
+    "a": "כן. כל 7 הכלים חינמיים ופועלים בדפדפן, בלי צורך בחשבון."
+   },
+   {
+    "q": "באיזה אזור זמן משתמש לוח השנה הכלכלי?",
+    "a": "לוח השנה מציג שעות לפי אזור הזמן של הדפדפן שלכם ומציין באיזה אזור הוא משתמש. לכל אירוע מצוינים רמת ההשפעה, התחזית והנתון הקודם."
+   },
+   {
+    "q": "מהו כלל ה־1% לקביעת גודל פוזיציה?",
+    "a": "מסכנים לכל היותר 1% מהיתרה בכל עסקה. המחשבון מחלק את הסכום הזה במרחק הסטופ לוס ובערך הפיפ כדי לקבל את גודל הלוט."
+   },
+   {
+    "q": "האם שעות השוק מתעדכנות לפי שעון קיץ?",
+    "a": "כן. שעות הסשנים מתעדכנות אוטומטית לפי לוחות שעון הקיץ של אוסטרליה, בריטניה וארה״ב."
+   },
+   {
+    "q": "איפה אפשר לבדוק את הריבייט?",
+    "a": "באפליקציית BackComTrader: אפשר לבדוק אם החשבון מקושר ל־BackComTrader ולראות ריבייט לפי ברוקר ולפי יום."
+   }
+  ]
+ },
+ "marketNow": {
+  "title": "השוק כרגע",
+  "top": "הריבייט הגבוה ביותר$38/לוטECMarkets · XAUUSD"
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "locale": "es",
+ "copy": {
+  "team": "El equipo de BackComTrader",
+  "tag": "Consulta individual gratuita",
+  "title": "Solicite una consulta gratuita sobre rebates",
+  "intro": "Déjenos sus datos y le ayudaremos a activar los rebates en la cuenta con la que ya opera.",
+  "close": "Cerrar",
+  "chatTitle": "¿Prefiere chatear? Escríbanos directamente:",
+  "channels": [
+   {"name": "Telegram", "href": "/es/go/telegram", "icon": "/brand/support/telegram.svg", "newTab": true},
+   {"name": "WhatsApp", "href": "/es/go/whatsapp", "icon": "/brand/support/whatsapp.svg", "newTab": true},
+   {"name": "Email", "href": "mailto:backcomtrader.vn@gmail.com", "icon": null, "newTab": false}
+  ],
+  "trust": [
+   {"val": "10K+", "label": "Traders registrados"},
+   {"val": "3", "label": "Brokers asociados con rebates"}
+  ],
+  "form": {
+   "labels": {
+    "name": "Su nombre",
+    "email": "Correo electrónico",
+    "phone": "Número de teléfono",
+    "telegram": "Telegram (si tiene)",
+    "exchange": "Exchange que utiliza"
+   },
+   "placeholders": {
+    "name": "Alex Morgan",
+    "email": "you@email.com",
+    "phone": "+1 555 123 4567",
+    "telegram": "@username",
+    "exchange": "Elija un exchange"
+   },
+   "exchangeGroups": [
+    {
+     "label": "Brokers de Forex",
+     "options": ["Exness", "XM", "Vantage", "HFM", "IC Markets", "EC Markets", "VT Markets", "Ultima Markets", "Tickmill", "TMGM"]
+    },
+    {
+     "label": "Exchanges de cripto",
+     "options": ["Binance", "Bybit", "OKX", "BingX", "Bitget", "MEXC", "Gate.io", "KuCoin", "Bitunix"]
+    }
+   ],
+   "otherExchange": "Otro exchange",
+   "submit": "Obtener mis rebates",
+   "sending": "Enviando…",
+   "errors": {
+    "required": "Complete este campo.",
+    "name": "Use de 1 a 80 caracteres, sin enlaces.",
+    "email": "Introduzca un correo electrónico válido.",
+    "phone": "El número de teléfono debe tener de 6 a 15 dígitos.",
+    "telegram": "Introduzca un nombre de usuario de Telegram válido (hasta 64 caracteres, sin enlaces).",
+    "exchange": "Elija un exchange de la lista.",
+    "tooFast": "Ha sido muy rápido. Vuelva a pulsar el botón.",
+    "tooMany": "Demasiados intentos. Inténtelo de nuevo en unos minutos o escríbanos directamente.",
+    "failed": "No hemos podido enviar sus datos. Inténtelo de nuevo o escríbanos directamente."
+   },
+   "note": {
+    "text": "Solo usamos estos datos para ayudarle con los rebates.",
+    "link": "Política de privacidad",
+    "href": "/es/privacy-policy"
+   }
+  }
+ },
+ "source": "page"
+}

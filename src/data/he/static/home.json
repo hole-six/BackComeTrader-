@@ -1,0 +1,2954 @@
+{
+ "hero": {
+  "avatars": [
+   "/brand/avatars/bull-trader.webp",
+   "/brand/avatars/whale-trader.webp",
+   "/brand/avatars/fox-scalper.webp",
+   "/brand/avatars/cat-daytrader.webp"
+  ],
+  "badgeCount": "10K+",
+  "badgeText": "סוחרים סומכים על BackComTrader",
+  "h1a": "ריבייט",
+  "h1b": "לסוחרים",
+  "h1html": "פלטפורמת <span class=\"bc-grad-text\">הריבייט</span> המובילה<span class=\"hm-h1__b\">לסוחרים</span>",
+  "sub": "בפורקס מקבלים בחזרה עד 100% מעמלת ה־IB, ובקריפטו עד 60% מעמלות המסחר – בעזרת קודי השותף של BackComTrader. אוטומטי, שקוף ולכל החיים.",
+  "ctas": [
+   {
+    "text": "גלו את הברוקרים הנתמכים",
+    "href": "#san"
+   },
+   {
+    "text": "לקבלת ייעוץ ריבייט חינם",
+    "href": "/he/rebate-signup"
+   }
+  ],
+  "stats": [
+   {
+    "label": "ברוקרים שותפים לריבייט",
+    "value": "3"
+   },
+   {
+    "label": "שירותים באקוסיסטם",
+    "value": "12"
+   },
+   {
+    "label": "שפות ממשק",
+    "value": "15"
+   }
+  ],
+  "calcTitle": "כמה אפשר לקבל בחזרה?",
+  "sticky": "בחרו ברוקר וקבלו ריבייט"
+ },
+ "what": {
+  "h2": "מהי תוכנית Backcom?",
+  "p": [
+   "Backcom (Back Commission) היא תוכנית ריבייט למסחר בפורקס ובקריפטו. סוחרים מקבלים בחזרה חלק מעמלות המסחר שלהם דרך שותף ה־Introducing Broker (IB) של הברוקר.",
+   "BackComTrader היא שירות הריבייט למסחר המוביל בשוק ושותפה של בורסות גדולות ובעלות מוניטין. הירשמו אצלנו ל־Backcom וקבלו ריבייט בשיעור הגבוה ביותר, ללא הגבלת זמן."
+  ],
+  "ctas": [
+   {
+    "text": "גלו את הברוקרים הנתמכים",
+    "href": "#san"
+   },
+   {
+    "text": "לקבלת ייעוץ ריבייט חינם",
+    "href": "/he/rebate-signup"
+   }
+  ],
+  "readLabel": "הצטרפות בחינם · ריבייט לכל החיים · 19+ ברוקרים שותפים",
+  "read": {
+   "text": "",
+   "href": null
+  },
+  "note": "",
+  "cycleSvg": "<svg aria-hidden=\"true\" viewBox=\"0 0 400 400\"><defs><linearGradient id=\"bc-cycle-grad\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop></linearGradient></defs><g><path d=\"M 61.92 223.11 A 140 140 0 0 1 101.01 101.01\" fill=\"none\" stroke-width=\"10\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-halo\"></path><path d=\"M 61.92 223.11 A 140 140 0 0 1 101.01 101.01\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-ring\"></path><path d=\"M 61.92 223.11 A 140 140 0 0 1 101.01 101.01\" fill=\"none\" stroke-width=\"3.5\" stroke-linecap=\"round\" pathLength=\"100\" class=\"bc-cycle-run\" style=\"animation-delay:0.5s\"></path><path d=\"M -7 -6 L 7 0 L -7 6 Z\" transform=\"translate(96.62 105.60) rotate(312.4)\" fill=\"url(#bc-cycle-grad)\"></path></g><g><path d=\"M 298.99 101.01 A 140 140 0 0 1 338.08 223.11\" fill=\"none\" stroke-width=\"10\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-halo\"></path><path d=\"M 298.99 101.01 A 140 140 0 0 1 338.08 223.11\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-ring\"></path><path d=\"M 298.99 101.01 A 140 140 0 0 1 338.08 223.11\" fill=\"none\" stroke-width=\"3.5\" stroke-linecap=\"round\" pathLength=\"100\" class=\"bc-cycle-run\" style=\"animation-delay:1.7s\"></path><path d=\"M -7 -6 L 7 0 L -7 6 Z\" transform=\"translate(338.99 216.82) rotate(456.9)\" fill=\"url(#bc-cycle-grad)\"></path></g><g><path d=\"M 276.76 317.08 A 140 140 0 0 1 123.24 317.08\" fill=\"none\" stroke-width=\"10\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-halo\"></path><path d=\"M 276.76 317.08 A 140 140 0 0 1 123.24 317.08\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-ring\"></path><path d=\"M 276.76 317.08 A 140 140 0 0 1 123.24 317.08\" fill=\"none\" stroke-width=\"3.5\" stroke-linecap=\"round\" pathLength=\"100\" class=\"bc-cycle-run\" style=\"animation-delay:2.9s\"></path><path d=\"M -7 -6 L 7 0 L -7 6 Z\" transform=\"translate(128.63 320.44) rotate(570.65)\" fill=\"url(#bc-cycle-grad)\"></path></g></svg>",
+  "amount": "+$398",
+  "caption": "/חודש · לדוגמה 50 לוטים ב־Exness",
+  "chips": [
+   {
+    "text": "אתם סוחרים ומשלמים עמלות",
+    "style": "left:16.666147012485254%;top:39.32974953401963%;transform:translate(-12%, -50%)"
+   },
+   {
+    "text": "הברוקר משלם עמלת IB",
+    "style": "left:83.33385298751475%;top:39.32974953401963%;transform:translate(-88%, -50%)"
+   },
+   {
+    "text": "עד 100% חוזרים אליכם",
+    "style": "left:50.000000000000014%;top:85%;transform:translate(-50%, -50%)"
+   }
+  ],
+  "cards": [
+   {
+    "style": "left:49.99999999999999%;top:15%",
+    "title": "ברוקר",
+    "desc": "העסקאות שלכם יוצרות עמלות (ספרד/עמלה)",
+    "svg": "<svg viewBox=\"4 4 25.5 25.5\" aria-hidden=\"true\"><defs><linearGradient id=\"bc-broker3d-face\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop><stop offset=\"45%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#C99400\" style=\"stop-color:var(--gold-700)\"></stop></linearGradient></defs><g transform=\"translate(1.56 1.56)\" fill=\"hsl(40 100% 16%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.43 1.43)\" fill=\"hsl(40 100% 17%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.30 1.30)\" fill=\"hsl(40 100% 18%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.17 1.17)\" fill=\"hsl(40 100% 20%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.04 1.04)\" fill=\"hsl(40 100% 21%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.91 0.91)\" fill=\"hsl(40 100% 22%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.78 0.78)\" fill=\"hsl(40 100% 23%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.65 0.65)\" fill=\"hsl(40 100% 24%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.52 0.52)\" fill=\"hsl(40 100% 25%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.39 0.39)\" fill=\"hsl(40 100% 27%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.26 0.26)\" fill=\"hsl(40 100% 28%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.13 0.13)\" fill=\"hsl(40 100% 29%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g fill=\"url(#bc-broker3d-face)\" stroke=\"rgb(255 255 255 / 0.45)\" stroke-width=\"0.12\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g></svg>",
+    "avatar": null,
+    "wide": true
+   },
+   {
+    "style": "left:80.31088913245536%;top:67.5%",
+    "title": "BackComTrader",
+    "desc": "IB רשמי – הברוקר משלם עמלה",
+    "svg": "<svg viewBox=\"2 2 60 60\" aria-hidden=\"true\"><defs><linearGradient id=\"bct-mark-face\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop><stop offset=\"45%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#C99400\" style=\"stop-color:var(--gold-700)\"></stop></linearGradient></defs><g transform=\"translate(1.6 1.8)\" opacity=\".9\"><g fill=\"none\" stroke=\"#5C4508\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"#5C4508\" stroke=\"#5C4508\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></g><g fill=\"none\" stroke=\"url(#bct-mark-face)\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"url(#bct-mark-face)\" stroke=\"url(#bct-mark-face)\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></svg>",
+    "avatar": null,
+    "wide": false
+   },
+   {
+    "style": "left:19.689110867544645%;top:67.5%",
+    "title": "אתם",
+    "desc": "נרשמים עם קוד של BackComTrader",
+    "svg": "",
+    "avatar": "/brand/avatars/bull-trader.webp",
+    "wide": false
+   }
+  ]
+ },
+ "exHead": {
+  "allText": "כל הבורסות",
+  "allHref": "/he/broker"
+ },
+ "cmpHead": {
+  "h2": "עם ריבייט ובלי ריבייט",
+  "sub": "אותו נפח מסחר, עלות נמוכה יותר לכל עסקה כשמקבלים ריבייט."
+ },
+ "steps": {
+  "h2": "3 צעדים לריבייט",
+  "items": [
+   {
+    "n": "01",
+    "title": "פתיחת חשבון",
+    "desc": "פותחים חשבון אצל ברוקר עם קוד ההפניה של BackComTrader, או מעבירים את השותף (IB) שלכם כדי להפעיל ריבייט.",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\"><path d=\"M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM3.5 20a6.5 6.5 0 0 1 11-4.7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"18\" cy=\"17\" r=\"3.6\" fill=\"color-mix(in srgb, var(--color-accent) 22%, transparent)\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><path d=\"M18 15.4v3.2M16.4 17h3.2\" fill=\"none\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>"
+   },
+   {
+    "n": "02",
+    "title": "קישור ה־UID",
+    "desc": "מקשרים את ה־UID של הברוקר לאפליקציית BackComTrader – המערכת מחשבת ומשלמת את הריבייט שלכם אוטומטית לפי לוח הזמנים. למדריך",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\"><path d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2\" fill=\"none\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>"
+   },
+   {
+    "n": "03",
+    "title": "מסחר וקבלת ריבייט",
+    "desc": "סוחרים כרגיל ומקבלים ריבייט לכל החיים. כל עסקה מזכה בריבייט – אפילו של $0.01 בלבד.",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\"><path d=\"M4 7.5A2.5 2.5 0 0 1 6.5 5H17v3M4 7.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 1 4 7.5Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"16\" cy=\"13.5\" r=\"2.4\" fill=\"color-mix(in srgb, var(--color-accent) 22%, transparent)\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle></svg>"
+   }
+  ],
+  "foot": [
+   "נרשמים פעם אחת ומקבלים ריבייט לכל החיים",
+   "ההגדרה לוקחת רק כמה דקות."
+  ]
+ },
+ "app": {
+  "h2": "חוויית ריבייט שקופה",
+  "sub": "כל ריבייט גלוי באפליקציית BackComTrader – אפשר לעיין בו לפי בורסה ולפי יום, בכל עת.",
+  "eyebrow": "פלטפורמות: Web · Android · iOS",
+  "title": "אפליקציית BackComTrader",
+  "desc": "עוקבים אחרי הריבייט בזמן אמת, רואים עמלות ונפח מסחר יומיים, ומנהלים את הארנק והמשיכות במקום אחד.",
+  "platforms": [
+   {
+    "name": "Web",
+    "status": "זמין כעת",
+    "on": true,
+    "img": null,
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"></path></svg>"
+   },
+   {
+    "name": "Android",
+    "status": "בקרוב",
+    "on": false,
+    "img": "/brand/google-play-logo.png",
+    "svg": ""
+   },
+   {
+    "name": "iOS",
+    "status": "בקרוב",
+    "on": false,
+    "img": "/brand/apple-logo.png",
+    "svg": ""
+   }
+  ],
+  "platformsLabel": "פלטפורמות",
+  "cta": {
+   "text": "פתיחת אפליקציית BackComTrader",
+   "href": "/app"
+  },
+  "img": "/brand/app-mockup-v2.webp",
+  "alt": "אפליקציית BackComTrader בטלפון: יתרה, ריבייט לארנק ומשיכות",
+  "chips": [
+   {
+    "text": "עד 100% מעמלת ה־IB",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><g><circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><path d=\"M9 15l6-6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"9.2\" cy=\"9.2\" r=\"1.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><circle cx=\"14.8\" cy=\"14.8\" r=\"1.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle></g></svg>"
+   },
+   {
+    "text": "שיעורי הריבייט הגבוהים ביותר",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><path d=\"M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Zm0 2H4v1a3 3 0 0 0 3 3m10-4h3v1a3 3 0 0 1-3 3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>"
+   },
+   {
+    "text": "ריבייט על כל עסקה",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><g><path d=\"M4 6h9M4 12h9M4 18h9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"m16 6 1.5 1.5L20.5 4.5M16 12l1.5 1.5 3-3M16 18l1.5 1.5 3-3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></g></svg>"
+   },
+   {
+    "text": "מעקב שקוף",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><g><path d=\"M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle></g></svg>"
+   }
+  ]
+ },
+ "why": {
+  "h2": "למה BackComTrader",
+  "sub": "כל מה שצריך כדי למקסם את הריבייט – שקוף, גמיש ולכל החיים.",
+  "stats": [
+   {
+    "value": "19+",
+    "sr": "19+",
+    "svg": "",
+    "title": "תמיכה ב־19+ בורסות",
+    "desc": "שותפה רשמית של 19+ ברוקרים ובורסות מובילים בקריפטו ובפורקס – ריבייט בכל בורסה שבה אתם סוחרים."
+   },
+   {
+    "value": "",
+    "sr": "∞",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"24 4 88 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"10\" stroke-linecap=\"round\"><path d=\"M30 28c0-11 8-18 17-18 16 0 23 36 41 36 9 0 17-7 17-18s-8-18-17-18c-18 0-25 36-41 36-9 0-17-7-17-18Z\"></path></svg>",
+    "title": "ריבייט לכל החיים",
+    "desc": "ריבייט לכל החיים, בלי נפח מסחר מינימלי – פשוט סוחרים ומקבלים ריבייט."
+   },
+   {
+    "value": "24/7",
+    "sr": "",
+    "svg": "",
+    "title": "תמיכה 24/7",
+    "desc": "צוות תמיכה זמין בכל שעה – תשובות מהירות וידידותיות."
+   },
+   {
+    "value": "",
+    "sr": "",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle></svg>",
+    "title": "נתונים שקופים",
+    "desc": "כל נתוני הריבייט פומביים – אפשר לבדוק שיעורים והיסטוריה בכל עת."
+   }
+  ]
+ },
+ "eco": {
+  "h2a": "כל מה שסוחרים צריכים,",
+  "h2b": "באקוסיסטם אחד",
+  "p": "ריבייט, כלים, בוטים למסחר, קופי טריידינג, קהילה והדרכה – הכול מחובר לחשבון BackComTrader אחד.",
+  "cta": {
+   "text": "להתחיל עם BackComTrader",
+   "href": "#san"
+  },
+  "live": "19 ברוקרים ובורסות נתמכים",
+  "stars": [
+   "left:70%;top:8%",
+   "left:78%;top:13%",
+   "left:16%;top:21%",
+   "left:5%;top:46%",
+   "left:96%;top:49%",
+   "left:11%;top:74%",
+   "left:93%;top:78%",
+   "left:36%;top:92%"
+  ],
+  "hubSvg": "<svg viewBox=\"2 2 60 60\" aria-hidden=\"true\"><defs><linearGradient id=\"bct-mark-face-eco\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop><stop offset=\"45%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#C99400\" style=\"stop-color:var(--gold-700)\"></stop></linearGradient></defs><g transform=\"translate(1.6 1.8)\" opacity=\".9\"><g fill=\"none\" stroke=\"#5C4508\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"#5C4508\" stroke=\"#5C4508\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></g><g fill=\"none\" stroke=\"url(#bct-mark-face-eco)\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"url(#bct-mark-face-eco)\" stroke=\"url(#bct-mark-face-eco)\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></svg>",
+  "spokes": [
+   "--a:-90deg;--d:0s",
+   "--a:-30deg;--d:0.55s",
+   "--a:30deg;--d:1.1s",
+   "--a:90deg;--d:1.6500000000000001s",
+   "--a:150deg;--d:2.2s",
+   "--a:210deg;--d:2.75s"
+  ],
+  "nodes": [
+   {
+    "style": "--x:0.0000;--y:-1.0000;--i:0",
+    "img": "/brand/eco-rebates.webp",
+    "name": "ריבייט"
+   },
+   {
+    "style": "--x:0.8660;--y:-0.5000;--i:1",
+    "img": "/brand/eco-tools.webp",
+    "name": "כלים"
+   },
+   {
+    "style": "--x:0.8660;--y:0.5000;--i:2",
+    "img": "/brand/eco-ea.webp",
+    "name": "בוט EA"
+   },
+   {
+    "style": "--x:0.0000;--y:1.0000;--i:3",
+    "img": "/brand/eco-copy.webp",
+    "name": "קופי טריידינג"
+   },
+   {
+    "style": "--x:-0.8660;--y:0.5000;--i:4",
+    "img": "/brand/eco-club.webp",
+    "name": "מועדון פרטי"
+   },
+   {
+    "style": "--x:-0.8660;--y:-0.5000;--i:5",
+    "img": "/brand/eco-academy.webp",
+    "name": "אקדמיה"
+   }
+  ]
+ },
+ "tw": {
+  "h2": "מה אומרים הסוחרים",
+  "sub": "אלפי סוחרים משתפים את החוויה שלהם ב־Facebook, ב־Instagram, ב־X, ב־TikTok…",
+  "joinAvatars": [
+   "/brand/avatars/nft-01.webp",
+   "/brand/avatars/nft-02.webp",
+   "/brand/avatars/nft-03.webp",
+   "/brand/avatars/nft-04.webp"
+  ],
+  "joinCount": "10K+",
+  "joinLabel": "סוחרים שהצטרפו",
+  "cols": [
+   [
+    {
+     "quote": "אני סוחרת רק בלוטים קטנים ובכל זאת מקבלת ריבייט קבוע – מרגיש כמו הנחה קבועה על העמלות 😄",
+     "name": "Emma",
+     "role": "סוחרת פורקס",
+     "avatar": "/brand/avatars/nft-07.webp"
+    },
+    {
+     "quote": "חשבתי שההגדרה תהיה מסובכת, אבל זה לקח 5 דקות. קישרתי את ה־UID ושכחתי מזה – הכסף פשוט נוחת לי בארנק בסוף החודש :v כל כך נוח",
+     "name": "Omar",
+     "role": "סוחר MEXC",
+     "avatar": "/brand/avatars/nft-10.webp"
+    },
+    {
+     "quote": "במשיכה הראשונה הייתי לחוץ, אבל הכסף הגיע תוך 2 דקות =)) עכשיו אני סומך על זה לגמרי. באמת אמין, אין לי שום טענה.",
+     "name": "Kenji",
+     "role": "סוחר OKX",
+     "avatar": "/brand/avatars/nft-13.webp"
+    },
+    {
+     "quote": "כל תשלום ריבייט מרגיש כמו למצוא כסף בחינם 😂 רק עכשיו הבנתי כמה כסף הלך לי על עמלות.",
+     "name": "Olivia",
+     "role": "סוחרת XM",
+     "avatar": "/brand/avatars/nft-16.webp"
+    }
+   ],
+   [
+    {
+     "quote": "החלק האהוב עליי הוא האפליקציה שמתעדת את כל הריבייט – שקופה וברורה בטירוף. ה־UX/UI מושלם וממש כיף להשתמש בה.",
+     "name": "Mateo",
+     "role": "סוחר OKX",
+     "avatar": "/brand/avatars/nft-02.webp"
+    },
+    {
+     "quote": "בכנות, לא ציפיתי להרבה, אבל הריבייט מצטבר מהר. משכתי ישר לארנק שלי ב־OKX בלי שום בעיה. סולידי.",
+     "name": "Mike R.",
+     "role": "סוחר קריפטו",
+     "avatar": "/brand/avatars/nft-08.webp"
+    },
+    {
+     "quote": "אני חדשה במסחר ומפחדת מדברים מסובכים, אבל האפליקציה קלה להפליא. כתבתי לתמיכה וקיבלתי תשובה מיד, מתוק כזה 🥰",
+     "name": "Aisha",
+     "role": "מתחילה",
+     "avatar": "/brand/avatars/nft-11.webp"
+    },
+    {
+     "quote": "כבר סיפרתי לכל החבר'ה 😆 מי שסוחר הרבה ולא משתמש בזה פשוט שורף כסף. למה לוותר על הרשמה בקליק אחד?",
+     "name": "Daniel",
+     "role": "סוחר Bybit",
+     "avatar": "/brand/avatars/nft-14.webp"
+    }
+   ],
+   [
+    {
+     "quote": "שיעור הריבייט הגבוה ביותר שמצאתי ל־Bybit ול־OKX – עד 60% אוטומטית מדי יום. לוח בקרה שקוף ומשיכה מהירה!",
+     "name": "Thomas",
+     "role": "משתמש גלובלי",
+     "avatar": "/brand/avatars/nft-03.webp"
+    },
+    {
+     "quote": "בהתחלה חשבתי שזו הונאה =)) אבל הכסף אמיתי ומגיע כל חודש. משיכות מגיעות תוך דקות. אוהב את זה!",
+     "name": "Liam",
+     "role": "סוחר Bybit",
+     "avatar": "/brand/avatars/nft-06.webp"
+    },
+    {
+     "quote": "אני עושה סקאלפינג, אז העמלות אצלי הזויות. לקבל 50% בחזרה זה בערך חצי מהעלויות – ונשאר מספיק לשתות עם החבר'ה כל חודש 🍻",
+     "name": "Noah",
+     "role": "סוחר Binance",
+     "avatar": "/brand/avatars/nft-09.webp"
+    },
+    {
+     "quote": "משתמש כבר 6 חודשים ולא היה אפילו עיכוב אחד. לוח הבקרה נקי ורואים בדיוק כמה מרוויחים. 👍",
+     "name": "David L.",
+     "role": "משתמש גלובלי",
+     "avatar": "/brand/avatars/nft-12.webp"
+    },
+    {
+     "quote": "מאינדונזיה 🇮🇩 הריבייט הכי טוב שניסיתי עד עכשיו, התשלום תמיד בזמן. סיפרתי לכל החברים שלי מהמסחר!",
+     "name": "Sari",
+     "role": "משתמשת גלובלית",
+     "avatar": "/brand/avatars/nft-15.webp"
+    }
+   ]
+  ],
+  "note": "שמות ותמונות הפרופיל שונו כדי להגן על פרטיות הכותבים.",
+  "reviewsLabel": "",
+  "reviews": []
+ },
+ "blog": {
+  "h2": "מדריכים ותובנות",
+  "sub": "טיפים עדכניים למסחר, מדריכי ריבייט וחדשות שוק.",
+  "links": [
+   {
+    "text": "להתחיל לקבל ריבייט",
+    "href": "/he/blog/guides"
+   },
+   {
+    "text": "כל המאמרים",
+    "href": "/he/blog"
+   }
+  ],
+  "posts": [
+   {
+    "href": "/he/crypto-deposit-memo-tag-explained",
+    "img": "https://backcom.io/media/2026/11/crypto-deposit-memo-tag-explained-thumbnail.webp",
+    "cat": "יסודות המסחר",
+    "date": "01/12/2026",
+    "title": "Memo ו־Tag בהפקדות קריפטו: מה הם ומה קורה אם משמיטים אותם",
+    "desc": "Memo או Tag מציינים לבורסה לאיזה חשבון שייכת הפקדה. המדריך מראה אילו רשתות משתמשות בהם, מה קורה כשהם חסרים ואיך נראה תהליך שחזור."
+   },
+   {
+    "href": "/he/oco-order-crypto-explained",
+    "img": "https://backcom.io/media/2026/11/oco-order-crypto-thumbnail.webp",
+    "cat": "יסודות המסחר",
+    "date": "30/11/2026",
+    "title": "מדריך לפקודת OCO בקריפטו: איך פועל מנגנון One-Cancels-The-Other עבור טייק פרופיט וסטופ לוס",
+    "desc": "פקודת OCO מקשרת פקודת לימיט של טייק פרופיט עם פקודת סטופ־לימיט, כך שביצוע של אחת מבטל את השנייה. המדריך מכסה את כללי המחיר, דוגמה למכירה ודוגמה לקנייה, ההבדל מ־TP/SL בחוזים עתידיים ומתי כדאי להימנע ממנה."
+   },
+   {
+    "href": "/he/average-entry-price-crypto-futures-formula",
+    "img": "https://backcom.io/media/2026/11/average-entry-price-crypto-futures-thumbnail.webp",
+    "cat": "יסודות המסחר",
+    "date": "30/11/2026",
+    "title": "מחיר כניסה ממוצע בחוזים עתידיים בקריפטו: איך מחשבים אותו עם כמה פקודות",
+    "desc": "כשמוסיפים לפוזיציה בחוזים עתידיים, הבורסה מחשבת ממוצע אחד מכל ביצועי הפתיחה. המדריך מציג את הנוסחאות לחוזים לינאריים ולחוזים הפוכים (Inverse), דוגמת DCA והטעויות שגורמות למספר שלכם להיות שונה מהמסך."
+   },
+   {
+    "href": "/he/okx-funding-rate-schedule-formula",
+    "img": "https://backcom.io/media/2026/11/okx-funding-rate-thumbnail.webp",
+    "cat": "יסודות המסחר",
+    "date": "30/11/2026",
+    "title": "שיעור המימון ב־OKX: מועדי התחשבנות, נוסחה ודוגמאות מחושבות",
+    "desc": "OKX מבצעת התחשבנות על מימון חוזים תמידיים כל 8 שעות כברירת מחדל, אך חלק מהחוזים פועלים במחזורים של 1, 2 או 4 שעות. המדריך עובר על לוח הזמנים, הנוסחה, שינוי התדירות האוטומטי ומה הריבייט אינו מכסה."
+   },
+   {
+    "href": "/he/sent-crypto-to-wrong-network-recovery",
+    "img": "https://backcom.io/media/2026/11/sent-crypto-to-wrong-network-recovery-thumbnail.webp",
+    "cat": "מדריכים",
+    "date": "30/11/2026",
+    "title": "שלחתם קריפטו ברשת הלא נכונה? מה אפשר לשחזר ואיך נמנעים מכך",
+    "desc": "העברה ברשת שגויה לא תמיד אבודה, אבל שחזור אינו מובטח לעולם ולרוב כרוך בעמלה. המדריך ממיין את המקרים, מציג עמלות שפורסמו ומספק רשימת בדיקה לפני השליחה."
+   },
+   {
+    "href": "/he/sideways-market-forex-spot-range-trade",
+    "img": "https://backcom.io/media/2026/11/what-is-a-sideways-market-thumbnail.webp",
+    "cat": "יסודות המסחר",
+    "date": "29/11/2026",
+    "title": "מדריך לשוק צדדי בפורקס: איך מזהים טווח ו־3 דרכים לסחור בו",
+    "desc": "שוק צדדי הוא קטע שבו המחיר נע בין תקרה לרצפה בלי ליצור שיאים או שפלים חדשים. המדריך מראה איך מזהים אותו ומשווה שלוש דרכים לסחור בו על טווח של 39 נרות ב־EUR/USD."
+   },
+   {
+    "href": "/he/bingx-vs-bitget-fees-comparison",
+    "img": "https://backcom.io/media/2026/11/bingx-vs-bitget-fees-thumbnail.webp",
+    "cat": "תובנות",
+    "date": "29/11/2026",
+    "title": "עמלות BingX מול Bitget: השוואת שיעורי מייקר, טייקר וחוזים תמידיים",
+    "desc": "ב־BingX וב־Bitget העמלה בספוט מתחילה ב־0.1%, אך שיעורי החוזים העתידיים, דרגות ה־VIP וההנחות שונים. המדריך מציב זה מול זה את שני לוחות העמלות שפורסמו ומחשב כמה עולה חודש של 1,000,000 USDT בכל אחת."
+   },
+   {
+    "href": "/he/gate-vs-mexc-fees-comparison",
+    "img": "https://backcom.io/media/2026/11/gate-vs-mexc-fees-thumbnail.webp",
+    "cat": "תובנות",
+    "date": "28/11/2026",
+    "title": "עמלות Gate מול MEXC: השוואת ספוט, חוזים עתידיים ותוכניות הנחה",
+    "desc": "MEXC מפרסמת עמלה אפסית למייקרים והנחה של 20% עם MX, ואילו Gate מפרסמת שיעור בסיס של 0.1% בספוט עם הנחת GT ודרגות VIP. המדריך מציב זה מול זה את שני לוחות העמלות ומחשב כמה עולה חודש של 1,000,000 USDT בכל אחת."
+   },
+   {
+    "href": "/he/how-to-calculate-roe-futures-crypto",
+    "img": "https://backcom.io/media/2026/11/how-to-calculate-roe-futures-thumbnail.webp",
+    "cat": "יסודות המסחר",
+    "date": "28/11/2026",
+    "title": "איך מחשבים את ה־ROE שסוחרי חוזים עתידיים רואים: נוסחה ודוגמאות במינופים שונים",
+    "desc": "ROE מציג את הרווח שלכם בחוזים עתידיים כאחוז מהמרג'ין שהפקדתם, ולא מגודל הפוזיציה. המדריך מציג את הנוסחה, דוגמאות BTC מחושבות במספר רמות מינוף, ואת ההשפעות של עמלות וליקווידציה שעשויות לשנות את המספר."
+   }
+  ]
+ },
+ "faq": {
+  "h2": "שאלות נפוצות",
+  "sub": "את התשובות שחיפשתם תמצאו כאן.",
+  "contacts": [
+   {
+    "href": "https://t.me/SP_BackComTrader",
+    "title": "Telegram",
+    "desc": "תמיכה 24/7 – תשובות תוך דקות",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 4 3 11l6 2 2 6 3-4 5 4 2-15ZM9 13l9-7\"></path></svg>"
+   },
+   {
+    "href": "https://wa.me/qr/7RCHRXO2AWDYB1",
+    "title": "WhatsApp",
+    "desc": "כתבו ישירות לצוות BackComTrader",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v11H8l-4 4V5Z\"></path></svg>"
+   },
+   {
+    "href": "mailto:support%40backcom.io",
+    "title": "backcomtrader.vn@gmail.com",
+    "desc": "שלחו אימייל לצוות התמיכה שלנו",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 6h18v12H3zm0 0 9 7 9-7\"></path></svg>"
+   }
+  ],
+  "items": [
+   {
+    "q": "האם BackComTrader אמינה?",
+    "a": "<p>BackComTrader היא אחד משירותי הריבייט המובילים בשוק לפורקס ולקריפטו, ועשרות אלפי סוחרים סומכים עליה בזכות שיעורי הריבייט הגבוהים ביותר האפשריים – אוטומטי, שקוף ואמין. קראו חוות דעת אמיתיות של לקוחות כדי להתרשם מהאיכות בעצמכם.</p>"
+   },
+   {
+    "q": "אילו שיעורי ריבייט מציעה BackComTrader?",
+    "a": "<p>בפורקס – עד 100% מעמלת ה־IB שהברוקר משלם ללוט; בקריפטו – עד 60% מעמלות המסחר, בהתאם לברוקר ולסוג החשבון. השיעור המדויק של כל ברוקר מופיע ברשימת הברוקרים ובמחשבון הריבייט בעמוד זה.</p>"
+   },
+   {
+    "q": "למה לקבל ריבייט דרך BackComTrader?",
+    "a": "<p>אתם חוסכים אוטומטית עד 60% מעמלות המסחר. לדוגמה: עמלות של 100 USDT – בלי Backcom כל הסכום אובד; עם Backcom מקבלים בחזרה 50–60, כך שהעלות האמיתית היא רק 40–50. הריבייט נזקף אוטומטית וניתן למשיכה בכל עת. תומכת ב־Binance, Bybit, OKX, BingX… שקוף, קבוע וללא עמלות נסתרות.</p>"
+   },
+   {
+    "q": "מהו ריבייט (Backcom)?",
+    "a": "<p>ריבייט (backcom) הוא כסף שמוחזר אליכם בהתאם לנפח המסחר שלכם. כל פקודה אצל ברוקר קריפטו/פורקס כרוכה בעמלה; הברוקר משלם חלק ממנה כעמלה ל־Introducing Broker (IB), ו־BackComTrader מחזירה את רובה אליכם – אוטומטית, בשקיפות ולכל החיים.</p>"
+   },
+   {
+    "q": "האם קבלת ריבייט משפיעה על הספרד או על תנאי המסחר?",
+    "a": "<p>לא. הריבייט הוא עמלת ה־IB שמוחזרת אליכם – הספרד, המינוף, מהירות הביצוע וכל תנאי המסחר אצל הברוקר נשארים בדיוק כפי שהיו. אתם רק מרוויחים ולא מפסידים דבר.</p>"
+   },
+   {
+    "q": "איפה ומתי משולם הריבייט?",
+    "a": "<p>הריבייט נזקף אוטומטית לארנק BackComTrader שלכם לפי לוח זמנים קבוע (ברוקרים רבים משלמים מדי יום). אפשר לעקוב אחרי הכול בשקיפות ולמשוך בכל עת.</p>"
+   },
+   {
+    "q": "איך עוקבים אחרי הריבייט?",
+    "a": "<p>אפליקציית BackComTrader ולוח הבקרה מציגים את הריבייט בשקיפות לפי ברוקר ולפי עסקה – תמיד אפשר לדעת בדיוק כמה מתקבל ומתי.</p>"
+   },
+   {
+    "q": "איך מקבלים ריבייט?",
+    "a": "<p>יש שתי דרכים עיקריות: (1) עדיין אין חשבון ברוקר – פותחים חשבון חדש דרך קישור ההפניה של BackComTrader או מזינים את קוד ההפניה בעת ההרשמה. (2) כבר יש חשבון – מעבירים את ה־REF/השותף (IB) ל־BackComTrader (משתנה בין ברוקרים; חלקם דורשים פנייה לתמיכה). המדריכים המפורטים לכל ברוקר נמצאים תחת “רשימת הבורסות” בעמוד הבית.</p>"
+   },
+   {
+    "q": "עד מתי מקבלים ריבייט?",
+    "a": "<p>נרשמים ומפעילים פעם אחת ומקבלים ריבייט לתמיד (לכל החיים) על כל עסקה בחשבון המקושר, כל עוד הוא פעיל. הריבייט מפסיק רק אם הברוקר מבטל את תוכנית ה־IB שלו (נדיר מאוד). נרשמים פעם אחת – מרוויחים לתמיד.</p>"
+   },
+   {
+    "q": "האם יש עמלות נוספות בהרשמה?",
+    "a": "<p>בחינם לגמרי – בלי עמלות נסתרות ובלי תנאים שמשפיעים על החשבון, על העסקאות או על הכסף שלכם.</p>"
+   },
+   {
+    "q": "אילו ברוקרים נתמכים ב־BackComTrader?",
+    "a": "<p>קריפטו: Binance, OKX, Bybit, BingX, Bitget, MEXC, Gate.io, Kucoin ועוד רבות. פורקס: Exness, XM, Vantage, HFM וברוקרים מובילים נוספים – 19 ברוקרים ובורסות בסך הכול.</p>"
+   },
+   {
+    "q": "האם אפשר לקבל ריבייט אם כבר יש חשבון ברוקר?",
+    "a": "<p>כן. מספיק להעביר את שותף ה־IB ל־BackComTrader (בפורקס) או לקשר את ה־UID (בקריפטו), או לפתוח חשבון חדש דרך BackComTrader. אנחנו מספקים מדריכים מפורטים לכל ברוקר.</p>"
+   },
+   {
+    "q": "האם צריך הון גדול או נפח מסחר מינימלי כדי לקבל ריבייט?",
+    "a": "<p>לא. BackComTrader אינה דורשת נפח מסחר מינימלי – מקבלים ריבייט כבר מהעסקה הראשונה, בין שסוחרים מעט ובין שסוחרים הרבה.</p>"
+   },
+   {
+    "q": "במה שונה הריבייט בקריפטו מהריבייט בפורקס?",
+    "a": "<p>בקריפטו BackComTrader מחזירה עד 60% מעמלות המסחר; בפורקס – עד 100% מעמלת ה־IB (בהתאם לברוקר ולסוג החשבון). בשני המקרים התהליך אוטומטי, שקוף ולכל החיים.</p>"
+   }
+  ],
+  "more": "להצגת 8 שאלות נוספות"
+ },
+ "partner": {
+  "h2a": "שותפות עם",
+  "h2b": "BackComTrader",
+  "p": "הצטרפו אלינו כשותפים כדי להביא ערך אמיתי לקהילת הסוחרים – ולצמוח יחד.",
+  "ctas": [
+   {
+    "text": "צרו קשר עכשיו",
+    "href": "/he/contact-us"
+   },
+   {
+    "text": "תוכנית שותפים",
+    "href": "/he/partner"
+   }
+  ],
+  "note": "עבור שותפי IB, KOL, קהילות סוחרים וברוקרים.",
+  "achvLabel": "הישגי השותפות",
+  "achv": [
+   {
+    "img": "/brand/users-3d.webp",
+    "b": "10K+ סוחרים",
+    "s": "סומכים על BackComTrader",
+    "year": ""
+   },
+   {
+    "img": "/brand/handshake-3d.webp",
+    "b": "שותפה רשמית",
+    "s": "של ברוקרי פורקס מובילים",
+    "year": ""
+   },
+   {
+    "img": "/brand/trophy-3d.webp",
+    "b": "שותפה מובילה של Exness",
+    "s": "מאז 2024",
+    "year": "2024"
+   }
+  ],
+  "foot": [
+   "הישגי השותפות",
+   "10+ ברוקרים שותפים"
+  ],
+  "logos": [
+   {
+    "src": "/brokers/wide/exness.svg",
+    "h": 12
+   },
+   {
+    "src": "/brokers/wide/xm.svg",
+    "h": 12
+   },
+   {
+    "src": "/brokers/wide/vantage.png",
+    "h": 15
+   },
+   {
+    "src": "/brokers/wide/hfm.png",
+    "h": 19
+   },
+   {
+    "src": "/brokers/wide/ecmarkets.png",
+    "h": 18
+   },
+   {
+    "src": "/brokers/wide/icmarkets.png",
+    "h": 12
+   },
+   {
+    "src": "/brokers/wide/vtmarkets.png",
+    "h": 14
+   },
+   {
+    "src": "/brokers/wide/ultima.png",
+    "h": 15
+   },
+   {
+    "src": "/brokers/wide/tickmill.png",
+    "h": 11
+   },
+   {
+    "src": "/brokers/wide/tmgm.png",
+    "h": 11
+   }
+  ],
+  "quick": [
+   {
+    "text": "כל המבצעים",
+    "href": "/he/bonus"
+   }
+  ],
+  "quickLabel": "קישורים מהירים"
+ },
+ "tools": {
+  "h2": "כלי מסחר",
+  "more": {
+   "text": "להצגת עוד",
+   "href": "/he/tools"
+  },
+  "items": [
+   {
+    "text": "שעות המסחר בפורקס: שעון מסחר חי",
+    "href": "/he/tools/forex-market-hours"
+   },
+   {
+    "text": "מחשבון גודל פוזיציה – כלל הסיכון של 1%",
+    "href": "/he/tools/position-size-calculator"
+   },
+   {
+    "text": "לוח שנה כלכלי להיום – בשעון המקומי שלכם",
+    "href": "/he/tools/economic-calendar"
+   },
+   {
+    "text": "תבניות נרות יפניים – 44 כרטיסי לימוד לנרות ו־9 לתבניות גרף",
+    "href": "/he/tools/candlestick-patterns"
+   },
+   {
+    "text": "מדד הפחד והחמדנות בקריפטו היום",
+    "href": "/he/tools/fear-greed-index"
+   },
+   {
+    "text": "השוואת ריבייט בפורקס 2026 – ריבייט ללוט לפי ברוקר",
+    "href": "/he/so-sanh-hoan-phi-cac-san"
+   },
+   {
+    "text": "בדיקה אם החשבון שלכם רשום תחת BackComTrader",
+    "href": "/he/tools/account-checker"
+   }
+  ]
+ },
+ "calc": {
+  "eyebrow": "מחשבון ריבייט",
+  "title": "כמה אתם מפספסים בכל חודש?",
+  "sub": "בחרו ברוקר והזינו את נפח המסחר שלכם כדי לראות כמה אמורים לקבל בחזרה.",
+  "feeForex": 7,
+  "feeCrypto": 0.0005,
+  "labelForex": "לוטים שנסחרו / חודש",
+  "labelCrypto": "נפח מסחר / חודש",
+  "suffixForex": "לוטים",
+  "barForex": "שיעור הריבייט שלכם",
+  "tileForex": "ריבייט / חודש",
+  "lossMonth": "אתם מפספסים בכל חודש",
+  "lossYear": "אתם מפספסים בכל שנה",
+  "brokers": [
+   {
+    "name": "OKX",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/okx?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-okx",
+    "logo": "https://backcom.io/wp-content/uploads/2025/06/okx-logo-300x300.png"
+   },
+   {
+    "name": "Bybit",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/bybit?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bybit",
+    "logo": "https://backcom.io/wp-content/uploads/2025/07/bybit-logo-white-1-300x300.png"
+   },
+   {
+    "name": "BingX",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/bingx?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bingx",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/bingx-300x300.png"
+   },
+   {
+    "name": "Binance",
+    "market": "crypto",
+    "rebate": 30,
+    "perLot": null,
+    "url": "https://go.backcom.io/binance?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-binance",
+    "logo": "https://backcom.io/wp-content/uploads/2025/06/binance-square-300x300.png"
+   },
+   {
+    "name": "Bitget",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/bitget?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bitget",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/bitget-300x300.png"
+   },
+   {
+    "name": "MEXC",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/mexc?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-mexc",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/mexc-square-300x300.png"
+   },
+   {
+    "name": "Gate.io",
+    "market": "crypto",
+    "rebate": 60,
+    "perLot": null,
+    "url": "https://go.backcom.io/gate?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-gate-io",
+    "logo": "https://backcom.io/wp-content/uploads/2025/12/gateio-300x300.png"
+   },
+   {
+    "name": "Kucoin",
+    "market": "crypto",
+    "rebate": 60,
+    "perLot": null,
+    "url": "https://go.backcom.io/kucoin?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-kucoin",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/kucoin-square-300x300.png"
+   },
+   {
+    "name": "Bitunix",
+    "market": "crypto",
+    "rebate": 60,
+    "perLot": null,
+    "url": "https://go.backcom.io/bitunix?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bitunix",
+    "logo": "https://backcom.io/wp-content/uploads/2026/09/bitunix-icon.png"
+   },
+   {
+    "name": "Exness",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 7.96,
+    "url": "https://one.toexness.com/a/bc1000",
+    "logo": "https://backcom.io/wp-content/uploads/2026/01/exness.jpeg"
+   },
+   {
+    "name": "XM",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18,
+    "url": "/he/go/xm",
+    "logo": "https://backcom.io/wp-content/uploads/2025/12/xm.png"
+   },
+   {
+    "name": "Vantage",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18,
+    "url": "/he/go/vantage",
+    "logo": "https://backcom.io/wp-content/uploads/2026/03/idQAXq_VIl_logos.jpeg"
+   },
+   {
+    "name": "HFM",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18,
+    "url": "https://go.backcom.io/hfmmarkup?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-hfm",
+    "logo": "https://backcom.io/wp-content/uploads/2025/05/hfm.jpg"
+   },
+   {
+    "name": "ECMarkets",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 38,
+    "url": "https://go.backcom.io/ecmarkets?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-ecmarkets",
+    "logo": "https://backcom.io/wp-content/uploads/2026/04/ec-markets.jpeg"
+   },
+   {
+    "name": "IC Markets",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 4,
+    "url": "https://go.backcom.io/icmarkets?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-icmarkets",
+    "logo": "https://backcom.io/wp-content/uploads/2026/08/ICMarkets.png"
+   },
+   {
+    "name": "VTMarkets",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 12.8,
+    "url": "https://go.backcom.io/vtmarkets?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-vtmarkets",
+    "logo": "https://backcom.io/wp-content/uploads/2026/04/vtmarkets.png"
+   },
+   {
+    "name": "Ultima",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 22.4,
+    "url": "https://go.backcom.io/ultima?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-ultima",
+    "logo": "https://backcom.io/wp-content/uploads/2025/12/ultima.jpeg"
+   },
+   {
+    "name": "Tickmill",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 16,
+    "url": "https://go.backcom.io/tickmill?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-tickmill",
+    "logo": "https://backcom.io/media/2026/11/tickmill-logo.webp"
+   },
+   {
+    "name": "TMGM",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18.4,
+    "url": "https://go.backcom.io/tmgm-standard?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-tmgm",
+    "logo": "https://backcom.io/media/2026/11/tmgm-logo.webp"
+   }
+  ]
+ },
+ "calcUi": {
+  "copy": "העתקה",
+  "copied": "הועתק",
+  "more": "להצגת עוד",
+  "allExchanges": "כל הבורסות",
+  "consult": "לקבלת ייעוץ ריבייט חינם",
+  "calcBroker": "בחרו ברוקר",
+  "calcMonth": "בחודש",
+  "calcYear": "בשנה",
+  "calcCta": "להתחיל לקבל ריבייט",
+  "perLot": "/lot",
+  "faqCta": "עדיין יש שאלות?",
+  "stats": "מספרים אמיתיים",
+  "readMore": "קריאה",
+  "allPosts": "כל המאמרים",
+  "allBonus": "כל המבצעים",
+  "quick": "קישורים מהירים",
+  "heroSub": "בפורקס מקבלים בחזרה עד 100% מעמלת ה־IB, ובקריפטו עד 60% מעמלות המסחר – בעזרת קודי השותף של BackComTrader. אוטומטי, שקוף ולכל החיים."
+ },
+ "ex": {
+  "title": "בחרו ברוקר",
+  "sub": "הירשמו אצל ברוקר באמצעות קוד השותף של BackComTrader וקבלו בחזרה עד 100% מעמלת ה־IB, בתשלום אוטומטי מדי יום.",
+  "tabs": [
+   {
+    "key": "forex",
+    "label": "פורקס"
+   },
+   {
+    "key": "crypto",
+    "label": "קריפטו"
+   }
+  ],
+  "note": {
+   "html": "<b>שימו לב:</b> BackComTrader היא מתווכת ריבייט עצמאית; איננו מעודדים השקעה ואיננו מבטיחים תשואה כלשהי. כפלטפורמה גלובלית, האחריות לעמוד בחוקי מדינת המגורים שלכם חלה עליכם. מסחר בקריפטו ובפורקס כרוך בסיכון משמעותי.",
+   "more": "/he/risk-disclaimer",
+   "moreText": "למידע נוסף"
+  },
+  "groups": [
+   {
+    "market": "crypto",
+    "cards": [
+     {
+      "name": "OKX",
+      "href": "/he/exchange/okx",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/06/okx-logo-300x300.png",
+       "webp": null,
+       "alt": "OKX"
+      },
+      "rating": "4.8",
+      "joined": "1,210 + הצטרפו",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "VIPBACKCOM",
+       "url": "https://www.okx.com/join/VIPBACKCOM",
+       "label": "קוד הפניה:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "ריבייט אוטומטי:",
+        "val": "20% מדי שעה",
+        "hi": false
+       },
+       {
+        "label": "ריבייט שבועי:",
+        "val": "30% ביום שני",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "ריבייט:",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "מדי יום",
+       "method": "חשבון בבורסה",
+       "minimum": "ללא מינימום",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ להירשם",
+        "href": "https://go.backcom.io/okx?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-okx",
+        "primary": true
+       },
+       {
+        "text": "מדריך",
+        "href": "/he/exchange/okx",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "פתחו חשבון OKX דרך קישור ההפניה של BackComTrader (קוד הפניה: <strong>VIPBACKCOM</strong>).",
+          "השלימו KYC (אימות חשבון) ב־OKX אם נדרש.",
+          "קשרו את ה־UID של החשבון באפליקציית BackComTrader כדי שכל עסקה תיכלל במעקב.",
+          "הפקידו וסחרו כרגיל – הריבייט שלכם מ־OKX נזקף אוטומטית."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "פתחו את קישור <strong>Reconnect Users</strong> של BackComTrader והתחברו עם חשבון OKX שבו אתם כבר משתמשים, כדי לחבר אותו ל־BackComTrader:<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">קישור Reconnect Users</span><span class=\"bc-cf-val\"><a href=\"https://okx.com/ul/f1IP61?channelId=25832986&amp;rebindCode=S1XU7W3K\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"okx\" data-track-link=\"rebind\">okx.com/ul/f1IP61?channelId=25832986&amp;rebindCode=S1XU7W3K</a></span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"https://okx.com/ul/f1IP61?channelId=25832986&amp;rebindCode=S1XU7W3K\" data-done=\"הועתק\" aria-label=\"העתקה: קישור Reconnect Users\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "לאחר החיבור, המתינו לאישור של OKX – האישורים מגיעים בדרך כלל בסביבות <strong>15:00 UTC</strong>.",
+          "קשרו את ה־UID של החשבון באפליקציית BackComTrader כדי שכל עסקה תיכלל במעקב.",
+          "סחרו כרגיל – הריבייט מתחיל להצטבר מרגע אישור הקישור."
+         ]
+        }
+       ],
+       "note": "<strong>שימו לב:</strong> אם נרשמים דרך דפדפן, פתחו <strong>לשונית גלישה בסתר</strong> כדי שקישור ההפניה לא יאבד. מומלץ להזין גם את קוד ההפניה “<strong>VIPBACKCOM</strong>” בעת ההרשמה.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Bybit",
+      "href": "/he/exchange/bybit",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/07/bybit-logo-white-1-300x300.png",
+       "webp": null,
+       "alt": "Bybit"
+      },
+      "rating": "4.8",
+      "joined": "1,000 + הצטרפו",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "VIPBACKCOM",
+       "url": "https://partner.bybit.com/b/VIPBACKCOM",
+       "label": "קוד הפניה:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "ריבייט אוטומטי:",
+        "val": "—",
+        "hi": false
+       },
+       {
+        "label": "ריבייט שבועי:",
+        "val": "50% ביום שני",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "ריבייט:",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "בכל יום שני",
+       "method": "חשבון בבורסה",
+       "minimum": "ללא מינימום",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ להירשם",
+        "href": "https://go.backcom.io/bybit?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bybit",
+        "primary": true
+       },
+       {
+        "text": "מדריך",
+        "href": "/he/exchange/bybit",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "פתחו חשבון Bybit דרך קישור ההפניה של BackComTrader (קוד הפניה: <strong>VIPBACKCOM</strong>).",
+          "השלימו KYC (אימות חשבון) ב־Bybit אם נדרש.",
+          "קשרו את ה־UID של החשבון באפליקציית BackComTrader כדי שכל עסקה תיכלל במעקב.",
+          "הפקידו וסחרו כרגיל – הריבייט שלכם מ־Bybit נזקף אוטומטית."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "פתחו חשבון Bybit חדש עם <strong>כתובת אימייל חדשה</strong> דרך <a href=\"https://go.backcom.io/bybit?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-bybit\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"bybit\" data-track-link=\"have\">הקישור של BackComTrader</a> (קוד הפניה: <strong>VIPBACKCOM</strong>).",
+          "העבירו את ה־KYC (אימות זהות) מחשבון Bybit הישן לחשבון החדש.",
+          "קשרו את ה־UID של החשבון באפליקציית BackComTrader כדי שכל עסקה תיכלל במעקב.",
+          "סחרו כרגיל – הריבייט מתחיל להצטבר מרגע אישור הקישור."
+         ]
+        }
+       ],
+       "note": "<strong>שימו לב:</strong> אם נרשמים דרך דפדפן, פתחו <strong>לשונית גלישה בסתר</strong> כדי שקישור ההפניה לא יאבד. מומלץ להזין גם את קוד ההפניה “<strong>VIPBACKCOM</strong>” בעת ההרשמה.",
+       "haveCodes": [
+        "VIPBACKCOM"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "BingX",
+      "href": "/he/exchange/bingx",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/bingx-300x300.png",
+       "webp": null,
+       "alt": "BingX"
+      },
+      "rating": "4.6",
+      "joined": "490 + הצטרפו",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "DEQWVR0B",
+       "url": "https://bingx.com/invite/DEQWVR0B/",
+       "label": "קוד הפניה:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "ריבייט אוטומטי:",
+        "val": "50% מדי יום",
+        "hi": false
+       },
+       {
+        "label": "ריבייט שבועי:",
+        "val": "—",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "ריבייט:",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "מדי יום",
+       "method": "חשבון בבורסה",
+       "minimum": "ללא מינימום",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ להירשם",
+        "href": "https://go.backcom.io/bingx?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bingx",
+        "primary": true
+       },
+       {
+        "text": "מדריך",
+        "href": "/he/exchange/bingx",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "פתחו חשבון BingX דרך קישור ההפניה של BackComTrader (קוד הפניה: <strong>DEQWVR0B</strong>).",
+          "השלימו KYC (אימות חשבון) ב־BingX אם נדרש.",
+          "קשרו את ה־UID של החשבון באפליקציית BackComTrader כדי שכל עסקה תיכלל במעקב.",
+          "הפקידו וסחרו כרגיל – הריבייט שלכם מ־BingX נזקף אוטומטית."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "פתחו חשבון BingX חדש עם <strong>כתובת אימייל חדשה</strong> דרך <a href=\"https://go.backcom.io/bingx?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-bingx\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"bingx\" data-track-link=\"have\">הקישור של BackComTrader</a> (קוד הפניה: <strong>DEQWVR0B</strong>).",
+          "העבירו את ה־KYC (אימות זהות) מחשבון BingX הישן לחשבון החדש.",
+          "קשרו את ה־UID של החשבון באפליקציית BackComTrader כדי שכל עסקה תיכלל במעקב.",
+          "סחרו כרגיל – הריבייט מתחיל להצטבר מרגע אישור הקישור."
+         ]
+        }
+       ],
+       "note": "<strong>שימו לב:</strong> אם נרשמים דרך דפדפן, פתחו <strong>לשונית גלישה בסתר</strong> כדי שקישור ההפניה לא יאבד. מומלץ להזין גם את קוד ההפניה “<strong>DEQWVR0B</strong>” בעת ההרשמה.",
+       "haveCodes": [
+        "DEQWVR0B"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Binance",
+      "href": "/he/exchange/binance",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/06/binance-square-300x300.png",
+       "webp": null,
+       "alt": "Binance"
+      },
+      "rating": "4.8",
+      "joined": "1,480 + הצטרפו",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "BCVIP",
+       "url": "https://www.binance.com/join?ref=BCVIP",
+       "label": "קוד הפניה:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "ריבייט אוטומטי:",
+        "val": "—",
+        "hi": false
+       },
+       {
+        "label": "ריבייט שבועי:",
+        "val": "30% ביום שני",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "ריבייט:",
+       "val": "עד 30%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "בכל יום שני",
+       "method": "חשבון בבורסה",
+       "minimum": "ללא מינימום",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ להירשם",
+        "href": "https://go.backcom.io/binance?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-binance",
+        "primary": true
+       },
+       {
+        "text": "מדריך",
+        "href": "/he/exchange/binance",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "פתחו חשבון Binance דרך קישור ההפניה של BackComTrader (קוד הפניה: <strong>BCVIP</strong>).",
+          "השלימו KYC (אימות חשבון) ב־Binance אם נדרש.",
+          "קשרו את ה־UID של החשבון באפליקציית BackComTrader כדי שכל עסקה תיכלל במעקב.",
+          "הפקידו וסחרו כרגיל – הריבייט שלכם מ־Binance נזקף אוטומטית."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ul",
+         "items": [
+          "<strong>חשבון שנרשם בתוך 30 הימים האחרונים</strong>, ללא הפקדה, ללא עסקאות וללא קוד הפניה עד כה: פתחו את <a href=\"https://www.binance.com/en/activity/referral/bind-ref\" target=\"_blank\" rel=\"nofollow noopener\">עמוד קישור קוד ההפניה של Binance</a> והזינו <strong>BCVIP</strong> – אין צורך בחשבון חדש.",
+          "<strong>חשבון בן יותר מ־90 יום</strong> שמעולם לא הופנה על ידי אף משתמש ולא בוצעו בו עסקאות ב־90 הימים האחרונים: התחברו דרך <a href=\"https://go.backcom.io/binance?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-binance\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"binance\" data-track-link=\"have\">הקישור של BackComTrader</a> ולחצו על <strong>Bind Now</strong>.",
+          "<strong>בכל מקרה אחר:</strong> Binance אינה מאפשרת להחליף מפנה קיים, ובחשבון חדש שנפתח עם אותו מסמך זיהוי Binance עשויה לבטל את הריבייט. פנו אל BackComTrader לפני כל פעולה אחרת.",
+          "לאחר הקישור: קשרו את ה־UID של החשבון באפליקציית BackComTrader כדי שכל עסקה תיכלל במעקב."
+         ]
+        }
+       ],
+       "note": "<strong>שימו לב:</strong> אם נרשמים דרך דפדפן, פתחו <strong>לשונית גלישה בסתר</strong> כדי שקישור ההפניה לא יאבד. מומלץ להזין גם את קוד ההפניה “<strong>BCVIP</strong>” בעת ההרשמה.",
+       "haveCodes": [
+        "BCVIP"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Bitget",
+      "href": "/he/exchange/bitget",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/bitget-300x300.png",
+       "webp": null,
+       "alt": "Bitget"
+      },
+      "rating": "4.6",
+      "joined": "740 + הצטרפו",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "backcom50",
+       "url": "https://partner.bitget.com/bg/backcom50",
+       "label": "קוד הפניה:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "ריבייט אוטומטי:",
+        "val": "20% מדי יום",
+        "hi": false
+       },
+       {
+        "label": "ריבייט שבועי:",
+        "val": "30% ביום שני",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "ריבייט:",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "מדי יום",
+       "method": "חשבון בבורסה",
+       "minimum": "ללא מינימום",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ להירשם",
+        "href": "https://go.backcom.io/bitget?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bitget",
+        "primary": true
+       },
+       {
+        "text": "מדריך",
+        "href": "/he/exchange/bitget",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "פתחו חשבון Bitget דרך קישור ההפניה של BackComTrader (קוד הפניה: <strong>BACKCOM50</strong>).",
+          "השלימו KYC (אימות חשבון) ב־Bitget אם נדרש.",
+          "קשרו את ה־UID של החשבון באפליקציית BackComTrader כדי שכל עסקה תיכלל במעקב.",
+          "הפקידו וסחרו כרגיל – הריבייט שלכם מ־Bitget נזקף אוטומטית."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "חשבונות שנפתחו קודם לכן קשורים בדרך כלל למפנה אחר – ברוב המקרים צריך לפתוח חשבון Bitget חדש דרך הקישור של BackComTrader (קוד: <strong>BACKCOM50</strong>) עם כתובת אימייל חדשה.",
+          "השלימו KYC באמצעות תעודת זהות / רישיון נהיגה / דרכון.",
+          "שלחו את ה־UID שלכם ב־Bitget לתמיכה של BackComTrader כדי שנוכל לוודא שהחשבון מקושר כראוי.",
+          "סחרו כרגיל – הריבייט מתחיל להצטבר מרגע אישור הקישור."
+         ]
+        }
+       ],
+       "note": "<strong>שימו לב:</strong> אם נרשמים דרך דפדפן, פתחו <strong>לשונית גלישה בסתר</strong> כדי שקישור ההפניה לא יאבד. מומלץ להזין גם את קוד ההפניה “<strong>BACKCOM50</strong>” בעת ההרשמה.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "MEXC",
+      "href": "/he/exchange/mexc",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/mexc-square-300x300.png",
+       "webp": null,
+       "alt": "MEXC"
+      },
+      "rating": "4.4",
+      "joined": "580 + הצטרפו",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "mexc-backcomio",
+       "url": "https://www.mexc.com/acquisition/custom-sign-up?shareCode=mexc-backcomio",
+       "label": "קוד הפניה:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "ריבייט אוטומטי:",
+        "val": "20% מדי יום",
+        "hi": false
+       },
+       {
+        "label": "ריבייט שבועי:",
+        "val": "30% ביום שני",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "ריבייט:",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "מדי יום",
+       "method": "חשבון בבורסה",
+       "minimum": "ללא מינימום",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ להירשם",
+        "href": "https://go.backcom.io/mexc?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-mexc",
+        "primary": true
+       },
+       {
+        "text": "מדריך",
+        "href": "/he/exchange/mexc",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "פתחו חשבון MEXC דרך קישור ההפניה של BackComTrader (קוד הפניה: <strong>mexc-backcomio</strong>).",
+          "השלימו KYC (אימות חשבון) ב־MEXC אם נדרש.",
+          "קשרו את ה־UID של החשבון באפליקציית BackComTrader כדי שכל עסקה תיכלל במעקב.",
+          "הפקידו וסחרו כרגיל – הריבייט שלכם מ־MEXC נזקף אוטומטית."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ul",
+         "items": [
+          "<strong>חשבון שנרשם בתוך 30 הימים האחרונים</strong> ללא מפנה: היכנסו ל־Help Center → <a href=\"https://www.mexc.com/support/bind-inviter\" target=\"_blank\" rel=\"nofollow noopener\">Self-Service Referrer Linking</a>, הזינו <strong>mexc-backcomio</strong>, לחצו על <strong>Confirm Linking</strong> ולאחר מכן בדקו ב־My Invites → My Referrer. אם הפעולה נכשלת, פנו לתמיכה של MEXC לפני היום ה־30.",
+          "<strong>חשבון ישן יותר, או כזה שכבר יש לו מפנה:</strong> פתחו חשבון MEXC שני דרך <a href=\"https://go.backcom.io/mexc?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-mexc\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"mexc\" data-track-link=\"have\">הקישור של BackComTrader</a> עם כתובת אימייל או מספר טלפון אחרים, והשלימו KYC עם מסמך הזיהוי שלכם (MEXC מאפשרת עד 2 חשבונות מאומתים לאדם). העבירו את הכספים וסחרו בחשבון החדש.",
+          "קשרו את ה־UID של החשבון באפליקציית BackComTrader כדי שכל עסקה תיכלל במעקב."
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>שימו לב:</strong> אין לבצע מסחר בין שני חשבונות MEXC שבבעלותכם."
+        }
+       ],
+       "note": "<strong>שימו לב:</strong> אם נרשמים דרך דפדפן, פתחו <strong>לשונית גלישה בסתר</strong> כדי שקישור ההפניה לא יאבד. מומלץ להזין גם את קוד ההפניה “<strong>mexc-backcomio</strong>” בעת ההרשמה.",
+       "haveCodes": [
+        "mexc-backcomio"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Gate.io",
+      "href": "/he/exchange/gate-io",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/12/gateio-300x300.png",
+       "webp": null,
+       "alt": "Gate.io"
+      },
+      "rating": "4.6",
+      "joined": "430 + הצטרפו",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "BACKCOMTRADER",
+       "url": "https://www.gate.com/share/BCGLOBAL",
+       "label": "קוד הפניה:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "ריבייט אוטומטי:",
+        "val": "20% מדי יום",
+        "hi": false
+       },
+       {
+        "label": "ריבייט שבועי:",
+        "val": "40% ביום שני",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "ריבייט:",
+       "val": "60%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "מדי יום",
+       "method": "חשבון בבורסה",
+       "minimum": "ללא מינימום",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ להירשם",
+        "href": "https://go.backcom.io/gate?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-gate-io",
+        "primary": true
+       },
+       {
+        "text": "מדריך",
+        "href": "/he/exchange/gate-io",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "פתחו חשבון Gate.io דרך קישור ההפניה של BackComTrader (קוד הפניה: <strong>BACKCOMTRADER</strong>).",
+          "השלימו KYC (אימות חשבון) ב־Gate.io אם נדרש.",
+          "קשרו את ה־UID של החשבון באפליקציית BackComTrader כדי שכל עסקה תיכלל במעקב.",
+          "הפקידו וסחרו כרגיל – הריבייט שלכם מ־Gate.io נזקף אוטומטית."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Gate אינה מאפשרת להוסיף או להחליף מפנה לאחר ההרשמה. פתחו חשבון Gate חדש דרך <a href=\"https://go.backcom.io/gate?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-gate-io\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"gate-io\" data-track-link=\"have\">הקישור של BackComTrader</a> (קוד הפניה: <strong>BACKCOMTRADER</strong>) עם כתובת אימייל או מספר טלפון אחרים.",
+          "השלימו KYC בחשבון החדש. אם Gate דוחה אותו משום שמסמך הזיהוי שלכם כבר בשימוש בחשבון הישן: משכו את כל הכספים, מחקו את החשבון הישן (Account Center → Security → Manage Account → Delete Account) ואז השלימו KYC שוב.",
+          "קשרו את ה־UID של החשבון באפליקציית BackComTrader כדי שכל עסקה תיכלל במעקב."
+         ]
+        }
+       ],
+       "note": "<strong>שימו לב:</strong> אם נרשמים דרך דפדפן, פתחו <strong>לשונית גלישה בסתר</strong> כדי שקישור ההפניה לא יאבד. מומלץ להזין גם את קוד ההפניה “<strong>BACKCOMTRADER</strong>” בעת ההרשמה.",
+       "haveCodes": [
+        "BACKCOMTRADER"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Kucoin",
+      "href": "/he/exchange/kucoin",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/kucoin-square-300x300.png",
+       "webp": null,
+       "alt": "Kucoin"
+      },
+      "rating": "4.6",
+      "joined": "370 + הצטרפו",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "VIPBACKCOM",
+       "url": "https://www.kucoin.com/r/af/VIPBACKCOM",
+       "label": "קוד הפניה:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "ריבייט אוטומטי:",
+        "val": "60% מדי יום",
+        "hi": false
+       },
+       {
+        "label": "ריבייט שבועי:",
+        "val": "—",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "ריבייט:",
+       "val": "60%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "מדי יום",
+       "method": "חשבון בבורסה",
+       "minimum": "ללא מינימום",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ להירשם",
+        "href": "https://go.backcom.io/kucoin?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-kucoin",
+        "primary": true
+       },
+       {
+        "text": "מדריך",
+        "href": "/he/exchange/kucoin",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "פתחו חשבון Kucoin דרך קישור ההפניה של BackComTrader (קוד הפניה: <strong>VIPBACKCOM</strong>).",
+          "השלימו KYC (אימות חשבון) ב־Kucoin אם נדרש.",
+          "קשרו את ה־UID של החשבון באפליקציית BackComTrader כדי שכל עסקה תיכלל במעקב.",
+          "הפקידו וסחרו כרגיל – הריבייט שלכם מ־Kucoin נזקף אוטומטית."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "פתחו חשבון KuCoin חדש עם <strong>כתובת אימייל חדשה</strong> דרך <a href=\"https://go.backcom.io/kucoin?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-kucoin\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"kucoin\" data-track-link=\"have\">הקישור של BackComTrader</a> (קוד הפניה: <strong>VIPBACKCOM</strong>).",
+          "השלימו KYC (אימות זהות) בחשבון החדש.",
+          "קשרו את ה־UID של החשבון באפליקציית BackComTrader כדי שכל עסקה תיכלל במעקב.",
+          "סחרו כרגיל – הריבייט מתחיל להצטבר מרגע אישור הקישור."
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>שימו לב:</strong> KuCoin מאפשרת חשבון מאומת אחד לכל מסמך זיהוי. אם ה־KYC בחשבון החדש נדחה, פנו לתמיכה של KuCoin."
+        }
+       ],
+       "note": "<strong>שימו לב:</strong> אם נרשמים דרך דפדפן, פתחו <strong>לשונית גלישה בסתר</strong> כדי שקישור ההפניה לא יאבד. מומלץ להזין גם את קוד ההפניה “<strong>VIPBACKCOM</strong>” בעת ההרשמה.",
+       "haveCodes": [
+        "VIPBACKCOM"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Bitunix",
+      "href": "/he/exchange/bitunix",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/09/bitunix-icon.png",
+       "webp": null,
+       "alt": "Bitunix"
+      },
+      "rating": "",
+      "joined": "",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "vipbackcom",
+       "url": "https://www.bitunix.com/register?vipCode=vipbackcom",
+       "label": "קוד הפניה:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "ריבייט אוטומטי:",
+        "val": "60% מיידי",
+        "hi": false
+       },
+       {
+        "label": "ריבייט שבועי:",
+        "val": "—",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "ריבייט:",
+       "val": "60%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": null,
+       "method": "חשבון בבורסה",
+       "minimum": "ללא מינימום",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ להירשם",
+        "href": "https://go.backcom.io/bitunix?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bitunix",
+        "primary": true
+       },
+       {
+        "text": "מדריך",
+        "href": "/he/exchange/bitunix",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "פתחו חשבון Bitunix דרך קישור ההפניה של BackComTrader (קוד הפניה: <strong>vipbackcom</strong>).",
+          "השלימו KYC (אימות חשבון) ב־Bitunix אם נדרש.",
+          "קשרו את ה־UID של החשבון באפליקציית BackComTrader כדי שכל עסקה תיכלל במעקב.",
+          "הפקידו וסחרו כרגיל – הריבייט שלכם מ־Bitunix נזקף אוטומטית."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "פתחו חשבון Bitunix חדש עם <strong>כתובת אימייל חדשה</strong> דרך <a href=\"https://go.backcom.io/bitunix?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-bitunix\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"bitunix\" data-track-link=\"have\">הקישור של BackComTrader</a> (קוד הפניה: <strong>vipbackcom</strong>).",
+          "השלימו KYC (אימות זהות) בחשבון החדש.",
+          "קשרו את ה־UID של החשבון באפליקציית BackComTrader כדי שכל עסקה תיכלל במעקב.",
+          "סחרו כרגיל – הריבייט מתחיל להצטבר מרגע אישור הקישור."
+         ]
+        }
+       ],
+       "note": "<strong>שימו לב:</strong> אם נרשמים דרך דפדפן, פתחו <strong>לשונית גלישה בסתר</strong> כדי שקישור ההפניה לא יאבד. מומלץ להזין גם את קוד ההפניה “<strong>vipbackcom</strong>” בעת ההרשמה.",
+       "haveCodes": [
+        "vipbackcom"
+       ],
+       "openNew": null
+      },
+      "links": []
+     }
+    ],
+    "notice": null,
+    "all": null
+   },
+   {
+    "market": "forex",
+    "cards": [
+     {
+      "name": "Exness",
+      "href": "/he/broker/exness",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/01/exness-300x300.jpeg",
+       "webp": null,
+       "alt": "Exness"
+      },
+      "rating": "4.8",
+      "joined": "1,250 + הצטרפו",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "bc1000",
+       "url": "https://one.toexness.com/a/bc1000",
+       "label": "קוד הפניה:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "תשלום:",
+        "val": "מדי יום",
+        "hi": false
+       },
+       {
+        "label": "מנגנון:",
+        "val": "עד $34/לוט",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "מרובה נכסים",
+       "payout": "מדי יום",
+       "method": "חשבון מסחר",
+       "minimum": "ללא מינימום",
+       "currency": "USD/USC",
+       "time": "מוקדם בבוקר (UTC), מדי יום"
+      },
+      "cta": [
+       {
+        "text": "+ להירשם",
+        "href": "https://one.toexness.com/a/bc1000",
+        "primary": true
+       },
+       {
+        "text": "מדריך",
+        "href": "/he/broker/exness",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "bMIuK2nJ0fk",
+        "title": "איך לפתוח חשבון Exness חדש לקבלת ריבייט יומי של 100%"
+       },
+       "have": {
+        "id": "g_Tc_Kw1SdM",
+        "title": "איך להעביר את ה־IB שלכם ב־Exness ל־BackComTrader כדי לקבל ריבייט"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "פתחו חשבון Exness דרך קישור ההפניה של BackComTrader (קוד הפניה: <strong>bc1000</strong>).",
+          "השלימו KYC (אימות חשבון) באחד משלושה מסמכים: תעודת זהות, רישיון נהיגה או דרכון.",
+          "הפקידו וסחרו כרגיל – הריבייט שלכם מ־Exness נזקף אוטומטית, ישירות לחשבון המסחר."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "p",
+         "html": "אפשרות 1 – מומלצת: לפתוח חשבון חדש עם כתובת אימייל אחרת"
+        },
+        {
+         "kind": "ol",
+         "items": [
+          "פתחו חשבון Exness חדש דרך קישור ההפניה של BackComTrader (קוד: <strong>bc1000</strong>) עם כתובת אימייל חדשה.",
+          "השלימו KYC באמצעות תעודת זהות / רישיון נהיגה / דרכון. Exness מאפשר להשתמש באותו מספר טלפון ובאותם מסמכי אימות לכמה חשבונות Exness (אימייל אחד לכל חשבון) – כך שכתובת אימייל חדשה היא כל מה שצריך כדי להתחיל לקבל ריבייט.",
+          "הפקידו וסחרו כרגיל."
+         ]
+        },
+        {
+         "kind": "p",
+         "html": "אפשרות 2 – החלפת שותף (החלפת IB) אם אתם לא רוצים חשבון חדש"
+        },
+        {
+         "kind": "ol",
+         "items": [
+          "התחברו לחשבון Exness שלכם, היכנסו ל־<strong>Profile</strong> ובחרו <strong>Live Chat</strong>.",
+          "שלחו את הפקודה <strong>“Change partner”</strong> כדי לבקש החלפת קוד שותף.",
+          "לחצו על הקישור שהבוט שולח כדי לפתוח את לוח החלפת השותף; התחברו ל־Exness, חזרו ולחצו על הקישור פעם נוספת.",
+          "בחרו את הסיבה <strong>“Trading signals”</strong> והדביקו את קישור השותף: https://one.toexness.com/a/bc1000",
+          "לחצו על <strong>Send</strong> והמתינו לבדיקה של Exness – אימייל עם התוצאה מגיע בדרך כלל תוך 3 ימי עסקים. Exness עשוי לאשר או לדחות החלפת שותף.",
+          "לאחר שאישור Exness מתקבל, פתחו חשבון MT4/MT5 חדש וסחרו בו כדי לקבל ריבייט."
+         ]
+        }
+       ],
+       "note": "<strong>שימו לב:</strong> אם נרשמים דרך דפדפן, פתחו <strong>לשונית גלישה בסתר</strong> כדי שקישור ההפניה לא יאבד. מומלץ <strong>להזין את קוד ההפניה “bc1000”</strong> בעת ההרשמה.",
+       "haveCodes": [
+        "bc1000"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "XM",
+      "href": "/he/broker/xm",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/12/xm-300x300.png",
+       "webp": null,
+       "alt": "XM"
+      },
+      "rating": "4.6",
+      "joined": "900 + הצטרפו",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "BACKCOMTRADER",
+       "url": "/he/go/xm",
+       "label": "קוד הפניה:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "תשלום:",
+        "val": "מדי יום",
+        "hi": false
+       },
+       {
+        "label": "מנגנון:",
+        "val": "עד $81/לוט",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "90%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "Market Maker",
+       "payout": "מדי יום",
+       "method": "הארנק שלי",
+       "minimum": "ללא מינימום",
+       "currency": "USD",
+       "time": "01:00–02:00 UTC מדי יום"
+      },
+      "cta": [
+       {
+        "text": "+ להירשם",
+        "href": "/he/go/xm",
+        "primary": true
+       },
+       {
+        "text": "מדריך",
+        "href": "/he/broker/xm",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "Tfdsutld3tI",
+        "title": "איך לפתוח חשבון XM חדש כדי לקבל ריבייט"
+       },
+       "have": {
+        "id": "mkY9HPpGlGY",
+        "title": "איך יוצרים חשבון MT4/MT5 חדש ב־XM כדי לקבל ריבייט"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "פתחו חשבון XM דרך קישור ההפניה של BackComTrader (קוד הפניה: <strong>BACKCOMTRADER</strong>).",
+          "<strong>השלימו KYC (אימות חשבון)</strong> באחד משלושה מסמכים: תעודת זהות, רישיון נהיגה או דרכון.",
+          "הפקידו לחשבון וסחרו כרגיל."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "פתחו חשבון מסחר חדש ב־XM בקטע <strong>Account Overview</strong>.",
+          "בחרו את פלטפורמת המסחר ואת סוג החשבון.",
+          "הגדירו את החשבון והזינו את קוד ההפניה <strong>BACKCOMTRADER</strong> כדי לקבל את הריבייט המרבי ש־XM מאפשר (<strong>90%</strong> מעמלת ה־IB).",
+          "צרו סיסמה למזהה חשבון המסחר החדש.",
+          "השלימו ואשרו את תוכנית Backcom של XM."
+         ]
+        }
+       ],
+       "note": "<strong>שימו לב:</strong> אם נרשמים דרך דפדפן, פתחו <strong>לשונית גלישה בסתר</strong> כדי שקישור ההפניה לא יאבד. מומלץ <strong>להזין את קוד ההפניה “BACKCOMTRADER”</strong> בעת ההרשמה.",
+       "haveCodes": [
+        "BACKCOMTRADER"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Vantage",
+      "href": "/he/broker/vantage",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/03/idQAXq_VIl_logos.webp",
+       "webp": null,
+       "alt": "Vantage"
+      },
+      "rating": "4.5",
+      "joined": "390 + הצטרפו",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "backcomtrader",
+       "url": "https://www.vantagemarkets.com/vi/open-live-account/?affid=MzIzNjAxODY=&invitecode=backcomtrader",
+       "label": "קוד הפניה:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "תשלום:",
+        "val": "מדי יום",
+        "hi": false
+       },
+       {
+        "label": "מנגנון:",
+        "val": "עד $18/לוט",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "ECN",
+       "payout": "מדי יום",
+       "method": "חשבון מסחר",
+       "minimum": "ללא מינימום",
+       "currency": "USD",
+       "time": "02:00–04:00 UTC מדי יום"
+      },
+      "cta": [
+       {
+        "text": "+ להירשם",
+        "href": "/he/go/vantage",
+        "primary": true
+       },
+       {
+        "text": "מדריך",
+        "href": "/he/broker/vantage",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "eTprwd0wEQs",
+        "title": "איך לפתוח חשבון Vantage לקבלת ריבייט יומי של עד 100%"
+       },
+       "have": {
+        "id": "10tATrtWMes",
+        "title": "איך להעביר את ה־IB שלכם ב־Vantage ל־BackComTrader לקבלת ריבייט יומי של 100%"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "פתחו חשבון Vantage דרך קישור ההפניה של BackComTrader (קוד הפניה <strong>backcomtrader</strong>).",
+          "<strong>השלימו KYC (אימות חשבון)</strong> באחד משלושה מסמכים: תעודת זהות, רישיון נהיגה או דרכון.",
+          "הפקידו לחשבון וסחרו כרגיל."
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>הערה חשובה:</strong> חשבון <strong>Cent</strong> ב־Vantage אינו תומך בריבייט. מי שמשתמש בחשבון Cent צריך לפתוח חשבון נוסף מסוג <strong>Standard</strong> או <strong>RAW ECN</strong> כדי לקבל ריבייט, ולאחר מכן לשלוח לצוות התמיכה שלנו את מזהה החשבון המקבל, כדי שהריבייט יועבר לחשבון הנכון."
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "מתוך <strong>כתובת האימייל המדויקת שרשומה בחשבון Vantage שלכם</strong>, שלחו את אימייל החלפת השותף (לחצו על כפתור כדי להעתיק כל שדה):<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">אל</span><span class=\"bc-cf-val\">vietnam.support@vantagemarkets.com</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"vietnam.support@vantagemarkets.com\" data-done=\"הועתק\" aria-label=\"העתקה: אל\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">נושא</span><span class=\"bc-cf-val\">Change Account Owner</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Change Account Owner\" data-done=\"הועתק\" aria-label=\"העתקה: נושא\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">תוכן</span><span class=\"bc-cf-val\">Hi team, Please move my account under IB 32360186</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Hi team, Please move my account under IB 32360186\" data-done=\"הועתק\" aria-label=\"העתקה: תוכן\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "לאחר שליחת האימייל, <strong>שלחו את כתובת האימייל שלכם לצוות התמיכה של BackComTrader</strong> כדי שנוכל לפעול מול הברוקר ולהשיג אישור בהקדם האפשרי."
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>הערה חשובה:</strong> חשבון <strong>Cent</strong> ב־Vantage אינו תומך בריבייט. מי שמשתמש בחשבון Cent צריך לפתוח חשבון נוסף מסוג <strong>Standard</strong> או <strong>RAW ECN</strong> כדי לקבל ריבייט, ולאחר מכן לשלוח לצוות התמיכה שלנו את מזהה החשבון המקבל, כדי שהריבייט יועבר לחשבון הנכון."
+        }
+       ],
+       "note": "<strong>שימו לב:</strong> אם נרשמים דרך דפדפן, פתחו <strong>לשונית גלישה בסתר</strong> כדי שקישור ההפניה לא יאבד. מומלץ <strong>להזין את קוד ההפניה “backcomtrader”</strong> בעת ההרשמה.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "standard",
+        "label": "Standard",
+        "spread": "רגיל",
+        "url": "/he/go/vantage",
+        "code": "backcomtrader",
+        "perLot": "$10/לוט",
+        "best": false,
+        "ib": "32360186"
+       },
+       {
+        "key": "high_rebate",
+        "label": "ריבייט גבוה",
+        "spread": "32-36",
+        "url": "/he/go/vantage",
+        "code": "backcomtrader",
+        "perLot": "$18/לוט",
+        "best": true,
+        "ib": "32360186"
+       }
+      ]
+     },
+     {
+      "name": "HFM",
+      "href": "/he/broker/hfm",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/05/hfm-300x300.jpg",
+       "webp": null,
+       "alt": "HFM"
+      },
+      "rating": "4.5",
+      "joined": "580 + הצטרפו",
+      "hot": false,
+      "priority": true,
+      "code": {
+       "code": "p9o7f2ai25",
+       "url": "https://register.hfreg-vn.com/sv/vn/new-live-account/?refid=30513100&acid=p9o7f2ai25",
+       "label": "קוד הפניה:"
+      },
+      "code2": {
+       "code": "30513100",
+       "label": "קוד שותף (מזהה IB)"
+      },
+      "rows": [
+       {
+        "label": "תשלום:",
+        "val": "מדי יום",
+        "hi": false
+       },
+       {
+        "label": "מנגנון:",
+        "val": "עד $18/לוט",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "היברידי",
+       "payout": "מדי יום",
+       "method": "חשבון מסחר",
+       "minimum": "ללא מינימום",
+       "currency": "USD",
+       "time": "בוקר"
+      },
+      "cta": [
+       {
+        "text": "+ להירשם",
+        "href": "https://go.backcom.io/hfmmarkup?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-hfm",
+        "primary": true
+       },
+       {
+        "text": "מדריך",
+        "href": "/he/broker/hfm",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "TQRbnt-2XEQ",
+        "title": "איך לפתוח חשבון HFM חדש כדי לקבל ריבייט"
+       },
+       "have": {
+        "id": "m-flMkIyMsM",
+        "title": "איך להעביר את ה־IB שלכם ב־HFM ל־BackComTrader כדי לקבל ריבייט"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "פתחו חשבון HFM דרך קישור ההפניה של BackComTrader. HFM מציע <strong>2 סוגי קישורים</strong> עם ספרדים שונים: <strong>ללא Markup</strong> (ספרד סטנדרטי – ריבייט של <strong>$12/לוט</strong>) ו־<strong>Markup 1</strong> (ספרד SP43 – ריבייט של <strong>$18/לוט</strong>) – בחרו את הסוג שמתאים לאסטרטגיית המסחר שלכם.",
+          "<strong>השלימו KYC (אימות חשבון)</strong> באחד משלושה מסמכים: תעודת זהות, רישיון נהיגה או דרכון.",
+          "הפקידו לחשבון וסחרו כרגיל."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "פתחו את אפליקציית HFM והיכנסו ל־<strong>Set Partner &amp; Campaign ID</strong>.",
+          "הזינו Partner ID <strong>30513100</strong>. לשיעור של קישור Markup 1 הזינו גם Campaign ID <strong>p9o7f2ai25</strong>; בקישור ללא Markup משאירים אותו ריק. אשרו.",
+          "פתחו <strong>חשבון מסחר חדש</strong> באותו ארנק – רק חשבונות שנפתחו לאחר החלפת השותף מקבלים ריבייט של HFM. רוצים לוודא? כתבו לתמיכה של BackComTrader ב־WhatsApp או ב־Telegram (@backcomtrader_vn)."
+         ]
+        }
+       ],
+       "note": "<strong>שימו לב:</strong> אם נרשמים דרך דפדפן, פתחו <strong>לשונית גלישה בסתר</strong> כדי שקישור ההפניה לא יאבד. מומלץ <strong>להזין את קוד ההפניה של סוג הקישור שבחרתם</strong> תחת Choose Your HFM Rebates Link בעת ההרשמה.",
+       "haveCodes": [
+        "30513100",
+        "p9o7f2ai25"
+       ],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "no_markup",
+        "label": "ללא Markup",
+        "spread": "רגיל",
+        "url": "https://go.backcom.io/hfm?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-hfm",
+        "code": "30513100",
+        "perLot": "$12/לוט",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_1",
+        "label": "Markup 1",
+        "spread": "SP43",
+        "url": "https://go.backcom.io/hfmmarkup?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-hfm",
+        "code": "p9o7f2ai25",
+        "perLot": "$18/לוט",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "ECMarkets",
+      "href": "/he/broker/ecmarkets",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/04/ec-markets-300x300.jpeg",
+       "webp": null,
+       "alt": "ECMarkets"
+      },
+      "rating": "4.4",
+      "joined": "190 + הצטרפו",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "U4J3H",
+       "url": "https://go.backcom.io/ecmarkets",
+       "label": "קוד הפניה:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "תשלום:",
+        "val": "מיידי",
+        "hi": false
+       },
+       {
+        "label": "מנגנון:",
+        "val": "עד $38/לוט",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5"
+       ],
+       "type": "ECN",
+       "payout": "מיידי",
+       "method": "ארנק IB באזור הלקוחות של EC Markets",
+       "minimum": "ללא מינימום",
+       "currency": null,
+       "time": "תוך דקות מסגירת הפקודה"
+      },
+      "cta": [
+       {
+        "text": "+ להירשם",
+        "href": "https://go.backcom.io/ecmarkets?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-ecmarkets",
+        "primary": true
+       },
+       {
+        "text": "מדריך",
+        "href": "/he/broker/ecmarkets",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "djvEbJCScak",
+        "title": "איך לפתוח חשבון EC Markets חדש כדי לקבל ריבייט"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "פתחו חשבון ECMarkets דרך קישור ההפניה של BackComTrader. ECMarkets מציע <strong>3 סוגי קישורים</strong> עם ספרדים שונים: <strong>ללא Markup</strong> (ריבייט של <strong>$18/לוט</strong>), <strong>Markup 1</strong> (‎+1 פיפ – <strong>$28/לוט</strong>) ו־<strong>Markup 2</strong> (‎+2 פיפס – <strong>$38/לוט</strong>) – בחרו את הסוג שמתאים לאסטרטגיה שלכם.",
+          "<strong>השלימו KYC</strong> באחד מהמסמכים הבאים: תעודת זהות, רישיון נהיגה או דרכון.",
+          "הפקידו וסחרו כרגיל.",
+          "פנו לצוות התמיכה של BackComTrader (Telegram) כדי להגדיר ריבייט אוטומטי."
+         ]
+        }
+       ],
+       "have": [],
+       "note": "<strong>שימו לב:</strong> אם נרשמים דרך דפדפן, פתחו <strong>לשונית גלישה בסתר</strong> כדי שקישור ההפניה לא יאבד. מומלץ <strong>להזין את קוד ההפניה של סוג הקישור שבחרתם</strong> תחת Choose Backcom Link ECMarkets בעת ההרשמה.",
+       "haveCodes": [],
+       "openNew": "EC Markets מאפשר לאדם אחד להשלים KYC ביותר מחשבון אחד, ולכן אין צורך להחליף שותף. פתחו חשבון חדש דרך הקישור של BackComTrader והשלימו KYC כרגיל כדי להתחיל לקבל ריבייט."
+      },
+      "links": [
+       {
+        "key": "no_markup",
+        "label": "ללא Markup",
+        "spread": "רגיל",
+        "url": "https://go.backcom.io/ecmarkets-no-markup?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ecmarkets",
+        "code": "U4J3H",
+        "perLot": "$18/לוט",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_1",
+        "label": "Markup 1",
+        "spread": "‎+1 פיפ",
+        "url": "https://go.backcom.io/ecmarkets-markup-1?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ecmarkets",
+        "code": "8JKS7",
+        "perLot": "$28/לוט",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_2",
+        "label": "Markup 2",
+        "spread": "‎+2 פיפס",
+        "url": "https://go.backcom.io/ecmarkets?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ecmarkets",
+        "code": "8M5BL",
+        "perLot": "$38/לוט",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "IC Markets",
+      "href": "/he/broker/icmarkets",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/08/ICMarkets-300x300.png",
+       "webp": null,
+       "alt": "IC Markets"
+      },
+      "rating": "4.6",
+      "joined": "150 + הצטרפו",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "95095",
+       "url": "https://ic.com/?camp=95095",
+       "label": "קוד הפניה:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "תשלום:",
+        "val": "מדי חודש",
+        "hi": false
+       },
+       {
+        "label": "מנגנון:",
+        "val": "עד $4/לוט",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "$4 / לוט"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "ECN",
+       "payout": "מדי חודש",
+       "method": "ארנק BackComTrader",
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ להירשם",
+        "href": "https://go.backcom.io/icmarkets?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-icmarkets",
+        "primary": true
+       },
+       {
+        "text": "מדריך",
+        "href": "/he/broker/icmarkets",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "HGNA5lq36ro",
+        "title": "איך לפתוח חשבון IC Markets חדש כדי לקבל ריבייט"
+       },
+       "have": {
+        "id": "SL4VmckipVE",
+        "title": "איך להעביר את ה־IB שלכם ב־IC Markets ל־BackComTrader כדי לקבל ריבייט"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "פתחו חשבון IC Markets דרך קישור ההפניה של BackComTrader (קוד שותף: <strong>95095</strong>).",
+          "<strong>השלימו KYC</strong> באחד מהמסמכים הבאים: תעודת זהות, רישיון נהיגה או דרכון.",
+          "הפקידו וסחרו כרגיל – אין צורך בשום פעולה נוספת כדי שהריבייט יתועד.",
+          "הריבייט נזקף לארנק BackComTrader שלכם <strong>מדי חודש, בתחילת כל חודש</strong>."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "מתוך <strong>כתובת האימייל המדויקת הרשומה בחשבון IC Markets שלכם</strong>, שלחו בקשה להעברת IB (לחצו כדי להעתיק):<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">שליחה אל</span><span class=\"bc-cf-val\">partners.apac@ic.com</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"partners.apac@ic.com\" data-done=\"הועתק\" aria-label=\"העתקה: שליחה אל\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">נושא</span><span class=\"bc-cf-val\">Request to link IB 95095</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Request to link IB 95095\" data-done=\"הועתק\" aria-label=\"העתקה: נושא\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">תוכן</span><span class=\"bc-cf-val\">I would like to link my account profile to IB 95095 and unlink it from my current IB (if any).</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"I would like to link my account profile to IB 95095 and unlink it from my current IB (if any).\" data-done=\"הועתק\" aria-label=\"העתקה: תוכן\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "לאחר שליחת האימייל, <strong>שתפו את כתובת האימייל הזו עם צוות התמיכה של BackComTrader</strong> (<a href=\"https://backcom.io/he/contact-us\">צרו איתנו קשר כאן</a>) כדי שנוכל לעקוב מול הברוקר ולהשיג אישור במהירות.",
+          "ברגע ש־IC Markets מאשר את הקישור ל־IB <strong>95095</strong>, כל פקודה שנסגרת מאותו רגע מזכה בריבייט."
+         ]
+        }
+       ],
+       "note": "<strong>שימו לב:</strong> אם נרשמים דרך דפדפן, פתחו <strong>לשונית גלישה בסתר</strong> כדי שקישור ההפניה לא יאבד. מומלץ <strong>להזין את קוד ההפניה “95095”</strong> בעת ההרשמה.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "VTMarkets",
+      "href": "/he/broker/vtmarkets",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/04/vtmarkets.png",
+       "webp": null,
+       "alt": "VTMarkets"
+      },
+      "rating": "4.5",
+      "joined": "290 + הצטרפו",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "0kpZyuRX",
+       "url": "https://vtm.pro/la5-com/vi/0kpZyuRX",
+       "label": "קוד הפניה:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "תשלום:",
+        "val": "מדי יום",
+        "hi": false
+       },
+       {
+        "label": "מנגנון:",
+        "val": "עד $64/לוט",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5"
+       ],
+       "type": "ECN",
+       "payout": "מדי יום",
+       "method": null,
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ להירשם",
+        "href": "https://go.backcom.io/vtmarkets?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-vtmarkets",
+        "primary": true
+       },
+       {
+        "text": "מדריך",
+        "href": "/he/broker/vtmarkets",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "aQRmmTDcdFw",
+        "title": "איך לפתוח חשבון VT Markets חדש כדי לקבל ריבייט"
+       },
+       "have": {
+        "id": "J0FVsGg9o0Y",
+        "title": "איך להעביר את ה־IB שלכם ב־VT Markets ל־BackComTrader כדי לקבל ריבייט"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "פתחו חשבון VTMarkets דרך קישור ההפניה של BackComTrader – בחרו את הקישור <strong>STP</strong>, <strong>MVP</strong> או <strong>EXP</strong> תחת <strong>Choose Backcom Link VTMarkets</strong>; לכל קישור קוד הפניה משלו.",
+          "<strong>השלימו KYC</strong> באחד מהמסמכים הבאים: תעודת זהות, רישיון נהיגה או דרכון.",
+          "הפקידו וסחרו כרגיל.",
+          "פנו לצוות התמיכה של BackComTrader (Telegram) כדי להגדיר ריבייט אוטומטי."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "<strong>בדקו מי ה־IB הנוכחי שלכם</strong> – חשבונות שנפתחו קודם לכן משויכים בדרך כלל ל־IB אחר; ייתכן שתצטרכו לפתוח חשבון מסחר חדש או להעביר את ה־IB שלכם ל־BackComTrader.",
+          "<strong>פנו לצוות התמיכה של BackComTrader</strong> (Telegram) עם כתובת האימייל הרשומה בחשבון VT Markets שלכם, כדי שנארגן את ההעברה מול הברוקר.",
+          "לאחר אישור הקישור ל־BackComTrader, כל פקודה שנסגרת מאותו רגע מזכה בריבייט אוטומטית."
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>חשוב:</strong><ol><li>סגרו את <strong>כל הפוזיציות הפתוחות</strong> בחשבון לפני הגשת בקשת ההעברה.</li><li>אפשר להחזיק רק <strong>בקשה אחת</strong> פתוחה בכל פעם; לאחר שהיא הושלמה או נדחתה, אפשר להגיש בקשה חדשה רק לאחר <strong>72 שעות</strong>.</li><li>כל חשבון לקוח יכול להיות מקושר ל<strong>קישור שותף אחד בלבד</strong> – מספר ה־IB/CPA ששימש להחלפה או לקישור.</li></ol>"
+        }
+       ],
+       "note": "<strong>שימו לב:</strong> אם נרשמים דרך דפדפן, פתחו <strong>לשונית גלישה בסתר</strong> כדי שקישור ההפניה לא יאבד. מומלץ <strong>להזין את קוד ההפניה של סוג הקישור שבחרתם</strong> תחת Choose Backcom Link VTMarkets בעת ההרשמה.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "stp",
+        "label": "STP",
+        "spread": "22+",
+        "url": "https://go.backcom.io/vtmarkets-stp?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-vtmarkets",
+        "code": "5rOZp2V6",
+        "perLot": "$8.8/לוט",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "mvp",
+        "label": "MVP",
+        "spread": "27+",
+        "url": "https://go.backcom.io/vtmarkets-mvp?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-vtmarkets",
+        "code": "a3FO5Sqx",
+        "perLot": "$10.8/לוט",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "exp",
+        "label": "EXP",
+        "spread": "32+",
+        "url": "https://go.backcom.io/vtmarkets?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-vtmarkets",
+        "code": "0kpZyuRX",
+        "perLot": "$12.8/לוט",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "Ultima",
+      "href": "/he/broker/ultima",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/12/ultima-300x300.jpeg",
+       "webp": null,
+       "alt": "Ultima"
+      },
+      "rating": "4.4",
+      "joined": "100 + הצטרפו",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "BX0KiiF3",
+       "url": "https://ultgo.com/la-com/ENGLISH/BX0KiiF3",
+       "label": "קוד הפניה:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "תשלום:",
+        "val": "מדי יום",
+        "hi": false
+       },
+       {
+        "label": "מנגנון:",
+        "val": "עד $22.4/לוט",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5"
+       ],
+       "type": "ECN",
+       "payout": "מדי יום",
+       "method": null,
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ להירשם",
+        "href": "https://go.backcom.io/ultima?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-ultima",
+        "primary": true
+       },
+       {
+        "text": "מדריך",
+        "href": "/he/broker/ultima",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "dPt8TTLh76s",
+        "title": "איך לפתוח חשבון Ultima חדש כדי לקבל ריבייט"
+       },
+       "have": {
+        "id": "arLENB8rMUM",
+        "title": "איך להעביר את ה־IB שלכם ב־Ultima ל־BackComTrader כדי לקבל ריבייט"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "פתחו חשבון Ultima דרך קישור ההפניה של BackComTrader. Ultima מציע <strong>3 סוגי קישורים</strong> עם ספרדים שונים: <strong>ללא Markup</strong> (ריבייט של <strong>$6.4/לוט</strong>), <strong>Markup 1</strong> (‎+1 פיפ – <strong>$14.4/לוט</strong>) ו־<strong>Markup 2</strong> (‎+2 פיפס – <strong>$22.4/לוט</strong>) – בחרו את הסוג שמתאים לאסטרטגיה שלכם.",
+          "<strong>השלימו KYC</strong> באחד מהמסמכים הבאים: תעודת זהות, רישיון נהיגה או דרכון.",
+          "הפקידו וסחרו כרגיל.",
+          "פנו לצוות התמיכה של BackComTrader (Telegram) כדי להגדיר ריבייט אוטומטי."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "מתוך <strong>כתובת האימייל המדויקת הרשומה בחשבון Ultima שלכם</strong>, שלחו אימייל להעברת IB (לחצו כדי להעתיק כל חלק):<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">שליחה אל</span><span class=\"bc-cf-val\">vietnam.cs@ultimamarkets.com</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"vietnam.cs@ultimamarkets.com\" data-done=\"הועתק\" aria-label=\"העתקה: שליחה אל\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">נושא</span><span class=\"bc-cf-val\">Please transfer me under IB 22592494</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Please transfer me under IB 22592494\" data-done=\"הועתק\" aria-label=\"העתקה: נושא\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">תוכן</span><span class=\"bc-cf-val\">Please transfer me under IB 22592494</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Please transfer me under IB 22592494\" data-done=\"הועתק\" aria-label=\"העתקה: תוכן\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "לאחר שליחת האימייל, <strong>שתפו את כתובת האימייל שלכם עם צוות התמיכה של BackComTrader</strong> (Telegram) כדי שנוכל לעקוב מול הברוקר ולהשיג אישור להעברת ה־IB בהקדם האפשרי."
+         ]
+        }
+       ],
+       "note": "<strong>שימו לב:</strong> אם נרשמים דרך דפדפן, פתחו <strong>לשונית גלישה בסתר</strong> כדי שקישור ההפניה לא יאבד. מומלץ <strong>להזין את קוד ההפניה של סוג הקישור שבחרתם</strong> תחת Choose Backcom Link Ultima בעת ההרשמה.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "no_markup",
+        "label": "ללא Markup",
+        "spread": "רגיל",
+        "url": "https://go.backcom.io/ultima-no-markup?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ultima",
+        "code": "yQAiI3Gi",
+        "perLot": "$6.4/לוט",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_1",
+        "label": "Markup 1",
+        "spread": "‎+1 פיפ",
+        "url": "https://go.backcom.io/ultima1pips?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ultima",
+        "code": "P8K42x9R",
+        "perLot": "$14.4/לוט",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_2",
+        "label": "Markup 2",
+        "spread": "‎+2 פיפס",
+        "url": "https://go.backcom.io/ultima2pips?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ultima",
+        "code": "BX0KiiF3",
+        "perLot": "$22.4/לוט",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "Tickmill",
+      "href": "/he/broker/tickmill",
+      "logo": {
+       "src": "https://backcom.io/media/2026/11/tickmill-logo.webp",
+       "webp": null,
+       "alt": "Tickmill"
+      },
+      "rating": "4.5",
+      "joined": "",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "IB91051307_MT",
+       "url": "https://my.tickmill.com/?utm_campaign=ib_link&utm_content=IB91051307_MT&utm_medium=Open+Account&utm_source=link&lp=https%3A%2F%2Fmy.tickmill.com%2Fvi%2Fsign-up%2F",
+       "label": "קוד הפניה:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "תשלום:",
+        "val": "בכל יום שני",
+        "hi": false
+       },
+       {
+        "label": "מנגנון:",
+        "val": "עד $16/לוט",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "—"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "היברידי",
+       "payout": "בכל יום שני",
+       "method": "חשבון המסחר שלכם ב־Tickmill",
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ להירשם",
+        "href": "https://go.backcom.io/tickmill?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-tickmill",
+        "primary": true
+       },
+       {
+        "text": "מדריך",
+        "href": "/he/broker/tickmill",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "פתחו חשבון Tickmill דרך קישור ההפניה של BackComTrader (קוד IB <strong>IB91051307_MT</strong>).",
+          "<strong>השלימו KYC</strong> באזור הלקוחות של Tickmill.",
+          "פתחו חשבון מסחר <strong>Classic</strong> (זהב: <strong>$16/לוט</strong>) או <strong>Raw</strong> (פורקס וזהב: <strong>$2/לוט</strong>), הפקידו לפחות $100 וסחרו כרגיל.",
+          "שלחו את מספר החשבון לצוות התמיכה של BackComTrader ב־WhatsApp או ב־Telegram כדי שנוכל לבדוק אותו. הריבייט משולם בכל יום שני לחשבון המסחר שלכם ב־Tickmill."
+         ]
+        }
+       ],
+       "have": [],
+       "note": "<strong>שימו לב:</strong> אם נרשמים דרך דפדפן, השתמשו ב<strong>לשונית גלישה בסתר</strong> כדי שקישור ההפניה לא יאבד. בעת פתיחת חשבון המסחר, ודאו ששדה קוד ה־IB (אם יש) מציג <strong>IB91051307_MT</strong>; אם הוא ריק, הקלידו אותו.",
+       "haveCodes": [],
+       "openNew": "Tickmill כמעט אינו מעביר חשבון ששייך כבר לשותף אחר. מי שכבר סוחר ב־Tickmill יכול לפתוח חשבון מסחר נוסף באזור הלקוחות ולהזין את קוד ה־IB (IB91051307_MT) כדי להתחיל לקבל ריבייט, בלי KYC חדש."
+      },
+      "links": [
+       {
+        "key": "main",
+        "label": "קישור BackComTrader",
+        "spread": "Classic החל מ־1.6 פיפס · Raw החל מ־0.0 פיפס",
+        "url": "https://go.backcom.io/tickmill?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tickmill",
+        "code": "IB91051307_MT",
+        "perLot": "$16/לוט",
+        "best": false,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "TMGM",
+      "href": "/he/broker/tmgm",
+      "logo": {
+       "src": "https://backcom.io/media/2026/11/tmgm-logo.webp",
+       "webp": null,
+       "alt": "TMGM"
+      },
+      "rating": "4.4",
+      "joined": "",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "IB1750391361F",
+       "url": "https://portal.tmgm.com/register?r_code=IB1750391361F",
+       "label": "קוד הפניה:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "תשלום:",
+        "val": "מדי יום",
+        "hi": false
+       },
+       {
+        "label": "מנגנון:",
+        "val": "עד $18.4/לוט",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "—"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": null,
+       "payout": "מדי יום",
+       "method": "חשבון מסחר ב־TMGM",
+       "minimum": "ללא מינימום",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ להירשם",
+        "href": "https://go.backcom.io/tmgm-standard?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-tmgm",
+        "primary": true
+       },
+       {
+        "text": "מדריך",
+        "href": "/he/broker/tmgm",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "בחרו את קישור ההפניה של BackComTrader המתאים לסוג החשבון: <strong>Standard</strong> (קוד <strong>IB1750391361F</strong>, ספרדים רחבים יותר, ריבייט גבוה יותר), <strong>Classic</strong> (IB1750391361G), <strong>Edge</strong> (IB1750391361K) או <strong>Pro</strong> (IB1750391361I).",
+          "צרו פרופיל TMGM בכתובת portal.tmgm.com ו<strong>השלימו KYC</strong> בפורטל הלקוחות.",
+          "פתחו חשבון MT4 או MT5 מהסוג שאליו מיועד הקישור, הפקידו (החל מ־$100 ב־Classic וב־Edge) וסחרו כרגיל.",
+          "שלחו את מספר החשבון לצוות התמיכה של BackComTrader ב־WhatsApp או ב־Telegram כדי שנוכל לבדוק אותו. TMGM מזקף ריבייט לחשבון המסחר שלכם <strong>מדי יום</strong>."
+         ]
+        }
+       ],
+       "have": [],
+       "note": "<strong>שימו לב:</strong> לכל סוג חשבון יש <strong>קישור וקוד IB משלו</strong> (Standard IB1750391361F, Classic IB1750391361G, Edge IB1750391361K, Pro IB1750391361I), לכן בחרו את הנכון לפני ההרשמה. אם נרשמים דרך דפדפן, השתמשו ב<strong>לשונית גלישה בסתר</strong> כדי שקישור ההפניה לא יאבד, וודאו ששדה קוד השותף (אם יש) מציג את הקוד של סוג החשבון.",
+       "haveCodes": [],
+       "openNew": "חשבון TMGM קיים אינו מקבל ריבייט דרך BackComTrader. מי שכבר סוחר ב־TMGM יכול לפתוח פרופיל חדש עם כתובת אימייל אחרת דרך הקישור של BackComTrader ולהשלים KYC כרגיל כדי להתחיל לקבל ריבייט."
+      },
+      "links": [
+       {
+        "key": "standard",
+        "label": "Standard",
+        "spread": "ספרדים רחבים יותר מ־Classic, ריבייט גבוה יותר",
+        "url": "https://go.backcom.io/tmgm-standard?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361F",
+        "perLot": "$18.4/לוט",
+        "best": true,
+        "ib": null
+       },
+       {
+        "key": "classic",
+        "label": "Classic",
+        "spread": "ספרד החל מ־1.0 פיפ, ללא עמלה",
+        "url": "https://go.backcom.io/tmgm-classic?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361G",
+        "perLot": "$3.2/לוט",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "edge",
+        "label": "Edge",
+        "spread": "ספרד החל מ־0.0 פיפס + עמלה",
+        "url": "https://go.backcom.io/tmgm-edge?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361K",
+        "perLot": "$1.6/לוט",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "pro",
+        "label": "Pro",
+        "spread": "דרך קוד IB נפרד, ספרד רחב יותר בזהב מאשר ב־Classic",
+        "url": "https://go.backcom.io/tmgm-pro?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361I",
+        "perLot": "$8/לוט",
+        "best": false,
+        "ib": null
+       }
+      ]
+     }
+    ],
+    "notice": null,
+    "all": null
+   }
+  ]
+ },
+ "ui": {
+  "copy": "העתקה",
+  "copied": "הועתק",
+  "more": "להצגת עוד",
+  "allExchanges": "כל הבורסות",
+  "consult": "לקבלת ייעוץ ריבייט חינם",
+  "calcBroker": "בחרו ברוקר",
+  "calcMonth": "בחודש",
+  "calcYear": "בשנה",
+  "calcCta": "להתחיל לקבל ריבייט",
+  "perLot": "/lot",
+  "faqCta": "עדיין יש שאלות?",
+  "stats": "מספרים אמיתיים",
+  "readMore": "קריאה",
+  "allPosts": "כל המאמרים",
+  "allBonus": "כל המבצעים",
+  "quick": "קישורים מהירים",
+  "heroSub": "בפורקס מקבלים בחזרה עד 100% מעמלת ה־IB, ובקריפטו עד 60% מעמלות המסחר – בעזרת קודי השותף של BackComTrader. אוטומטי, שקוף ולכל החיים."
+ },
+ "exAllHref": null,
+ "cmp": {
+  "title": "עם ריבייט ובלי ריבייט",
+  "cards": [
+   {
+    "kind": "bad",
+    "eyebrow": "בלי ריבייט",
+    "title": "נרשמים דרך KOL או ישירות",
+    "items": [
+     "הופך לעמלה של ה־KOL",
+     "הברוקר שומר הכול לעצמו",
+     "אין דרך לקבל את זה בחזרה",
+     "אין דרך לעקוב אחרי הכסף"
+    ],
+    "foot": {
+     "label": "מקבלים בחזרה",
+     "val": "$0"
+    },
+    "btn": {
+     "text": "לראות כמה מפסידים",
+     "href": "#bc-calc"
+    }
+   },
+   {
+    "kind": "good",
+    "eyebrow": "ריבייט",
+    "title": "נרשמים דרך BackComTrader",
+    "items": [
+     "שותפה רשמית, עמלה גבוהה יותר",
+     "רוב העמלה חוזרת אליכם",
+     "אוטומטי, מתמשך, לכל החיים",
+     "עוקבים בזמן אמת בלוח הבקרה"
+    ],
+    "foot": {
+     "label": "מקבלים בחזרה",
+     "val": "עד 100% מעמלת ה־IB בחזרה"
+    },
+    "btn": {
+     "text": "לקבל ריבייט עכשיו",
+     "href": "#"
+    }
+   }
+  ],
+  "sub": "אותו נפח מסחר, עלות נמוכה יותר לכל עסקה כשמקבלים ריבייט."
+ },
+ "cmpCtaHref": "#san"
+}

@@ -1,0 +1,60 @@
+{
+ "copy": {
+  "locale": "nl",
+  "legend": "U bent",
+  "types": [
+   {
+    "key": "kol",
+    "label": "KOL / Creator"
+   },
+   {
+    "key": "community",
+    "label": "Eigenaar van een community"
+   },
+   {
+    "key": "ib",
+    "label": "IB / Sub-IB"
+   },
+   {
+    "key": "edu",
+    "label": "Educator"
+   },
+   {
+    "key": "other",
+    "label": "Overig"
+   }
+  ],
+  "name": "Volledige naam",
+  "namePh": "Alex de Vries",
+  "email": "E-mail",
+  "emailPh": "you@email.com",
+  "phone": "Telefoonnummer",
+  "phonePh": "+1 555 123 4567",
+  "telegram": "Telegram (indien van toepassing)",
+  "telegramPh": "@username",
+  "submit": "Aanvraag verzenden",
+  "sending": "Verzenden…",
+  "note": [
+   "Lees hoe wij met uw gegevens omgaan in ons ",
+   {
+    "href": "/nl/privacy-policy",
+    "text": "Privacybeleid"
+   },
+   "."
+  ],
+  "okTitle": "Aanvraag ontvangen",
+  "okText": "Het partnerteam van BackComTrader neemt contact met u op via Telegram of e-mail.",
+  "okMore": [
+   "Sneller antwoord nodig? Stuur een bericht naar ",
+   {
+    "href": "/nl/go/telegram",
+    "text": "@backcomtrader_vn op Telegram"
+   },
+   "."
+  ],
+  "errInvalid": "Controleer uw naam, e-mailadres en telefoonnummer.",
+  "errTooMany": "U hebt zojuist meerdere aanvragen verzonden. Probeer het over enkele minuten opnieuw of stuur een bericht naar @backcomtrader_vn op Telegram.",
+  "errFailed": "Het verzenden is niet gelukt. Probeer het opnieuw of stuur een bericht naar @backcomtrader_vn op Telegram.",
+  "exchangePrefix": "Partner"
+ }
+}

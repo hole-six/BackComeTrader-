@@ -1,0 +1,1521 @@
+[
+ {
+  "slug": "bua",
+  "group": "bull",
+  "name": "Martilyo",
+  "en": "Hammer",
+  "tin": 3,
+  "identify": "Maliit na body sa itaas na may lower shadow na hindi bababa sa dalawang beses ang haba ng body. Lumilitaw pagkatapos ng downtrend.",
+  "meaning": "Malakas na ibinaba ng mga seller ang presyo pero hinila ito pabalik ng mga buyer — humihina na ang selling pressure.",
+  "caution": "Valid lang sa ILALIM ng downtrend. Hintayin na mag-close nang mas mataas ang susunod na candle bilang kumpirmasyon.",
+  "neck": null,
+  "candles": [
+   [
+    70,
+    78,
+    82,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "bua-nguoc",
+  "group": "bull",
+  "name": "Baligtad na Martilyo",
+  "en": "Inverted Hammer",
+  "tin": 2,
+  "identify": "Maliit na body sa ibaba na may mahabang upper shadow, sa dulo ng downtrend.",
+  "meaning": "Sinubukan na ng mga buyer na itulak nang malakas ang presyo pataas. Kahit tinanggihan ito, senyales ito ng pagsubok sa ilalim.",
+  "caution": "Mas mahina kaysa sa Hammer. Kailangan mong hintayin ang berdeng candle na kukumpirma kaagad pagkatapos.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    33,
+    85,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "nhan-chim-tang",
+  "group": "bull",
+  "name": "Bullish na Engulfing",
+  "en": "Bullish Engulfing",
+  "tin": 3,
+  "identify": "Isang malaking berdeng candle na ganap na bumabalot sa body ng naunang pulang candle.",
+  "meaning": "Lubusang pumalit ang mga buyer sa loob lang ng isang session. Isa ito sa pinakamalalakas na reversal pattern.",
+  "caution": "Habang mas mahaba ang berdeng body, mas malakas ang signal. Isama sa support zone bago pumasok.",
+  "neck": null,
+  "candles": [
+   [
+    60,
+    45,
+    63,
+    42
+   ],
+   [
+    40,
+    70,
+    73,
+    37
+   ]
+  ]
+ },
+ {
+  "slug": "xuyen-thau",
+  "group": "bull",
+  "name": "Piercing Line",
+  "en": "Piercing Line",
+  "tin": 2,
+  "identify": "Bumubukas ang isang berdeng candle sa ilalim ng low ng naunang pulang candle, saka nagsasara sa itaas ng midpoint ng body nito.",
+  "meaning": "Mahigit kalahati ng nawala ay nabawi ng mga buyer — may nabubuong reversal.",
+  "caution": "Dapat itong mag-close SA ITAAS ng midpoint ng pulang candle. Kapag hindi umabot doon, walang bisa ang pattern.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    45,
+    83,
+    42
+   ],
+   [
+    38,
+    65,
+    68,
+    35
+   ]
+  ]
+ },
+ {
+  "slug": "sao-mai",
+  "group": "bull",
+  "name": "Bituin sa Umaga",
+  "en": "Morning Star",
+  "tin": 3,
+  "identify": "Tatlong candle: mahabang pula, saka maliit na candle ng pag-aalinlangan, saka mahabang berde. Ang nasa gitna ang balance point.",
+  "meaning": "Nauubusan ng lakas ang pagbaba, nag-aalinlangan ang market, saka pumalit ang mga buyer.",
+  "caution": "Ang pinaka-maaasahang reversal pattern. Dapat mag-close ang ikatlong candle sa itaas ng midpoint ng una.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    50,
+    83,
+    47
+   ],
+   [
+    42,
+    45,
+    48,
+    38
+   ],
+   [
+    50,
+    78,
+    81,
+    47
+   ]
+  ]
+ },
+ {
+  "slug": "ba-linh-trang",
+  "group": "bull",
+  "name": "Tatlong Puting Sundalo",
+  "en": "Three White Soldiers",
+  "tin": 3,
+  "identify": "Tatlong magkakasunod na mahabang berdeng candle, bawat isa ay bumubukas sa loob ng nakaraang body at nagsasara nang mas mataas.",
+  "meaning": "Tuloy-tuloy na pagbili sa loob ng ilang session — nabubuo ang isang uptrend.",
+  "caution": "Kapag humahaba ang mga upper shadow, humihina ang lakas ng pagbili — mag-ingat sa huli nang pagpasok.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    45,
+    48,
+    22
+   ],
+   [
+    42,
+    62,
+    65,
+    39
+   ],
+   [
+    59,
+    80,
+    83,
+    56
+   ]
+  ]
+ },
+ {
+  "slug": "harami-tang",
+  "group": "bull",
+  "name": "Bullish na Harami",
+  "en": "Bullish Harami",
+  "tin": 2,
+  "identify": "Isang maliit na berdeng candle na ganap na nasa loob ng body ng naunang mahabang pulang candle.",
+  "meaning": "Biglang humihinto ang momentum ng pagbaba. BABALA ito ng reversal, hindi kumpirmasyon.",
+  "caution": "Maghintay ng isa pang candle na kukumpirma. Mas angkop itong gamitin para higpitan ang mga short kaysa magbukas ng long.",
+  "neck": null,
+  "candles": [
+   [
+    75,
+    35,
+    78,
+    32
+   ],
+   [
+    45,
+    58,
+    62,
+    42
+   ]
+  ]
+ },
+ {
+  "slug": "day-nhip",
+  "group": "bull",
+  "name": "Sipit sa Ilalim",
+  "en": "Tweezer Bottom",
+  "tin": 2,
+  "identify": "Dalawang magkasunod na candle na halos magkapareho ang low.",
+  "meaning": "Dalawang beses na tinanggihan ang parehong price zone — matatag ang support.",
+  "caution": "Pinakamalakas kapag tumutugma ito sa umiiral na support zone o Fibonacci level.",
+  "neck": null,
+  "candles": [
+   [
+    70,
+    35,
+    73,
+    25
+   ],
+   [
+    35,
+    68,
+    71,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "doji-chuon-chuon",
+  "group": "bull",
+  "name": "Doji na Tutubi",
+  "en": "Dragonfly Doji",
+  "tin": 2,
+  "identify": "Halos magkapareho ang open at close malapit sa high, na may napakahabang lower shadow.",
+  "meaning": "Malalim na ibinaba ng mga seller ang presyo pero nawala ang lahat ng iyon bago mag-close.",
+  "caution": "Sa ilalim ng downtrend, buy signal ito. Sa tuktok, kabaligtaran ang ibig sabihin — mag-ingat.",
+  "neck": null,
+  "candles": [
+   [
+    75,
+    75,
+    78,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "nguoi-treo-co",
+  "group": "bear",
+  "name": "Taong Nakabitin",
+  "en": "Hanging Man",
+  "tin": 2,
+  "identify": "Kapareho ng hugis ng Hammer, pero lumilitaw ito sa TUKTOK ng uptrend.",
+  "meaning": "Sapat ang lakas ng mga seller para ibaba nang malalim ang presyo sa loob ng session — babala ng tuktok.",
+  "caution": "Ang lokasyon ang nagpapasya ng lahat: kapareho ang hugis, pero sa ilalim ay Hammer (bullish), sa tuktok ay Hanging Man (bearish).",
+  "neck": null,
+  "candles": [
+   [
+    78,
+    70,
+    82,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "sao-bang",
+  "group": "bear",
+  "name": "Bulalakaw",
+  "en": "Shooting Star",
+  "tin": 3,
+  "identify": "Maliit na body sa ibaba, upper shadow na 2–3x ang haba ng body, sa tuktok ng uptrend.",
+  "meaning": "Mataas na naitulak ng mga buyer ang presyo pero tuluyan silang naibalik — ubos na ang lakas ng pagbili.",
+  "caution": "Habang mas mahaba ang upper shadow, mas maaasahan. Ilagay ang stop sa itaas ng wick.",
+  "neck": null,
+  "candles": [
+   [
+    33,
+    25,
+    85,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "nhan-chim-giam",
+  "group": "bear",
+  "name": "Bearish na Engulfing",
+  "en": "Bearish Engulfing",
+  "tin": 3,
+  "identify": "Isang malaking pulang candle na ganap na bumabalot sa body ng naunang berdeng candle.",
+  "meaning": "Ganap na kinuha ng mga seller ang kontrol. Isang malakas na bearish reversal.",
+  "caution": "Napaka-maaasahan kapag lumabas pagkatapos ng mahabang rally at sa resistance.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    60,
+    63,
+    42
+   ],
+   [
+    70,
+    40,
+    73,
+    37
+   ]
+  ]
+ },
+ {
+  "slug": "may-den-che-phu",
+  "group": "bear",
+  "name": "Dark Cloud Cover",
+  "en": "Dark Cloud Cover",
+  "tin": 2,
+  "identify": "Bumubukas ang isang pulang candle sa itaas ng high ng naunang berdeng candle, saka nagsasara sa ibaba ng midpoint ng body nito.",
+  "meaning": "Masiglang pagbubukas na ibinebenta pababa — klasikong bull trap.",
+  "caution": "Ito ang \"hindi kumpleto\" na bersyon ng Bearish Engulfing, kaya mas banayad ang signal.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    80,
+    83,
+    42
+   ],
+   [
+    88,
+    60,
+    91,
+    57
+   ]
+  ]
+ },
+ {
+  "slug": "sao-hom",
+  "group": "bear",
+  "name": "Bituin sa Gabi",
+  "en": "Evening Star",
+  "tin": 3,
+  "identify": "Tatlong candle: mahabang berde, maliit na candle ng pag-aalinlangan sa tuktok, saka mahabang pula.",
+  "meaning": "Natutuyo ang rally, nag-aalinlangan ang market, saka pumapasok ang mga seller.",
+  "caution": "Salamin ng Morning Star. Dapat lumampas ang ikatlong candle sa kalahati ng una nitong body.",
+  "neck": null,
+  "candles": [
+   [
+    50,
+    80,
+    83,
+    47
+   ],
+   [
+    85,
+    88,
+    92,
+    82
+   ],
+   [
+    78,
+    50,
+    81,
+    47
+   ]
+  ]
+ },
+ {
+  "slug": "ba-qua-den",
+  "group": "bear",
+  "name": "Tatlong Itim na Uwak",
+  "en": "Three Black Crows",
+  "tin": 3,
+  "identify": "Tatlong magkakasunod na mahabang pulang candle, bawat isa ay nagsasara nang mas mababa kaysa sa nauna.",
+  "meaning": "Tuloy-tuloy ang selling pressure sa loob ng ilang session — nabuo na ang downtrend.",
+  "caution": "Pagkatapos ng tatlong candle na ito, kadalasang malayo na ang tinakbo ng presyo; ang huli nang pagpasok ay madalas na sumasalubong sa isang bounce.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    59,
+    83,
+    56
+   ],
+   [
+    62,
+    42,
+    65,
+    39
+   ],
+   [
+    45,
+    25,
+    48,
+    22
+   ]
+  ]
+ },
+ {
+  "slug": "harami-giam",
+  "group": "bear",
+  "name": "Bearish na Harami",
+  "en": "Bearish Harami",
+  "tin": 2,
+  "identify": "Isang maliit na pulang candle na ganap na nasa loob ng body ng naunang mahabang berdeng candle.",
+  "meaning": "Biglang humihinto ang momentum ng pag-akyat — maagang babala, hindi pa kumpirmadong reversal.",
+  "caution": "Gamitin ito para mag-take profit sa mga long. Para mag-short, hintayin ang candle na kukumpirma.",
+  "neck": null,
+  "candles": [
+   [
+    35,
+    75,
+    78,
+    32
+   ],
+   [
+    58,
+    45,
+    62,
+    42
+   ]
+  ]
+ },
+ {
+  "slug": "dinh-nhip",
+  "group": "bear",
+  "name": "Sipit sa Itaas",
+  "en": "Tweezer Top",
+  "tin": 2,
+  "identify": "Dalawang magkasunod na candle na halos magkapareho ang high.",
+  "meaning": "Dalawang beses na magkasunod na tinanggihan ang isang price zone — matatag ang resistance.",
+  "caution": "Pinakamalakas kapag tumutugma sa lumang resistance o all-time high.",
+  "neck": null,
+  "candles": [
+   [
+    35,
+    70,
+    78,
+    32
+   ],
+   [
+    70,
+    37,
+    78,
+    34
+   ]
+  ]
+ },
+ {
+  "slug": "doji-bia-mo",
+  "group": "bear",
+  "name": "Doji na Lapida",
+  "en": "Gravestone Doji",
+  "tin": 2,
+  "identify": "Halos magkapareho ang open at close malapit sa low, na may napakahabang upper shadow.",
+  "meaning": "Mataas na naitulak ng mga buyer ang presyo pero ibinalik silang lahat sa simula — ganap na pagkabigo.",
+  "caution": "Sa tuktok ng uptrend, malinaw itong sell signal.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    25,
+    75,
+    22
+   ]
+  ]
+ },
+ {
+  "slug": "doji",
+  "group": "neutral",
+  "name": "Doji",
+  "en": "Doji",
+  "tin": 1,
+  "identify": "Halos magkapareho ang open at close, kaya napakanipis ng body.",
+  "meaning": "Balanse ang mga buyer at seller. Nag-aalinlangan ang market at naghihintay ng balita.",
+  "caution": "Sa sarili nito, WALANG buy o sell signal ang Doji. Kailangan mong basahin ang lokasyon nito at ang susunod na candle.",
+  "neck": null,
+  "candles": [
+   [
+    50,
+    50,
+    75,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "con-xoay",
+  "group": "neutral",
+  "name": "Trumpo",
+  "en": "Spinning Top",
+  "tin": 1,
+  "identify": "Maliit na body sa gitna na may mahahabang shadow sa magkabilang panig.",
+  "meaning": "Malakas na gumalaw ang presyo sa magkabilang direksyon pero nagtapos ang session nang walang pinuntahan — pag-aalinlangan.",
+  "caution": "Madalas nitong senyales na humihinto ang trend. Iwasang magbukas ng bagong position hanggang malinaw na ang direksyon.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    55,
+    80,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "marubozu-tang",
+  "group": "neutral",
+  "name": "Bullish na Marubozu",
+  "en": "Bullish Marubozu",
+  "tin": 3,
+  "identify": "Isang buong berdeng candle na halos walang shadow sa alinmang dulo.",
+  "meaning": "Kontrolado ng mga buyer ang session mula open hanggang close — napakalakas na momentum.",
+  "caution": "Kadalasang bullish na continuation candle ito, at karaniwan kapag nabasag ang resistance.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    80,
+    80,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "marubozu-giam",
+  "group": "neutral",
+  "name": "Bearish na Marubozu",
+  "en": "Bearish Marubozu",
+  "tin": 3,
+  "identify": "Isang buong pulang candle na halos walang shadow sa alinmang dulo.",
+  "meaning": "Pinangunahan ng mga seller ang buong session — napakalakas na momentum pababa.",
+  "caution": "Karaniwan kapag nabasag ang support. Huwag subukang saluhin ang bumabagsak na kutsilyo pagkatapos ng candle na ito.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    25,
+    80,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "tam-phap-tang",
+  "group": "cont",
+  "name": "Pataas na Tatlong Paraan",
+  "en": "Rising Three Methods",
+  "tin": 3,
+  "identify": "Isang mahabang berdeng candle, saka 3 maliit na pullback candle sa loob ng range nito, saka mahabang berdeng candle na sumisira sa high.",
+  "meaning": "Pahinga para makaipon ng momentum sa loob ng uptrend, hindi reversal.",
+  "caution": "Hindi dapat sirain ng mga pullback candle ang low ng unang berdeng candle — kapag nangyari iyon, bigo ang pattern.",
+  "neck": null,
+  "candles": [
+   [
+    30,
+    65,
+    68,
+    27
+   ],
+   [
+    62,
+    55,
+    64,
+    52
+   ],
+   [
+    57,
+    50,
+    59,
+    47
+   ],
+   [
+    52,
+    45,
+    54,
+    42
+   ],
+   [
+    48,
+    80,
+    83,
+    45
+   ]
+  ]
+ },
+ {
+  "slug": "tam-phap-giam",
+  "group": "cont",
+  "name": "Pababang Tatlong Paraan",
+  "en": "Falling Three Methods",
+  "tin": 3,
+  "identify": "Isang mahabang pulang candle, saka 3 maliit na bounce candle sa loob ng range nito, saka mahabang pulang candle na sumisira sa low.",
+  "meaning": "Isang technical bounce sa loob ng downtrend, na sinusundan ng mas marami pang bentahan.",
+  "caution": "Ito ang klasikong bull trap — maraming bumibili sa dip sa tatlong bounce candle.",
+  "neck": null,
+  "candles": [
+   [
+    70,
+    35,
+    73,
+    32
+   ],
+   [
+    38,
+    45,
+    48,
+    36
+   ],
+   [
+    43,
+    50,
+    53,
+    41
+   ],
+   [
+    48,
+    55,
+    58,
+    46
+   ],
+   [
+    52,
+    20,
+    55,
+    17
+   ]
+  ]
+ },
+ {
+  "slug": "pin-bar-tang",
+  "group": "bull",
+  "name": "Bullish na Pin Bar",
+  "en": "Bullish Pin Bar",
+  "tin": 3,
+  "identify": "Napakaliit na body malapit sa high, na ang lower wick ay kumukuha ng hindi bababa sa dalawang-katlo ng buong candle.",
+  "meaning": "Malalim na naitulak pababa ang presyo pero halos lahat ay tinanggihan — matatag na tinanggihan ang lugar sa ibaba.",
+  "caution": "Dapat lumabas ang buntot lampas sa mga kalapit na candle para mabilang. Halos walang kahulugan ang Pin Bar sa loob ng masikip na range.",
+  "neck": null,
+  "candles": [
+   [
+    72,
+    76,
+    80,
+    15
+   ]
+  ]
+ },
+ {
+  "slug": "ba-nen-tang-trong",
+  "group": "bull",
+  "name": "Three Inside Up",
+  "en": "Three Inside Up",
+  "tin": 3,
+  "identify": "Isang Bullish Harami at ikatlong candle na nagsasara sa itaas ng high ng unang pulang candle.",
+  "meaning": "Ginagawang aktuwal na kumpirmasyon ng ikatlong candle ang babala ng Harami.",
+  "caution": "Ito ang kumpirmadong bersyon ng Bullish Harami, kaya mas maaasahan ito kaysa sa Harami lamang.",
+  "neck": null,
+  "candles": [
+   [
+    75,
+    35,
+    78,
+    32
+   ],
+   [
+    45,
+    58,
+    61,
+    42
+   ],
+   [
+    56,
+    82,
+    85,
+    53
+   ]
+  ]
+ },
+ {
+  "slug": "ba-nen-tang-ngoai",
+  "group": "bull",
+  "name": "Three Outside Up",
+  "en": "Three Outside Up",
+  "tin": 3,
+  "identify": "Isang Bullish Engulfing at ikatlong berdeng candle na nagsasara nang mas mataas pa.",
+  "meaning": "Hindi lang isang session ang pinangunahan ng buying pressure; nagpatuloy pa ito sa susunod.",
+  "caution": "Mas ligtas na entry ang ikatlong candle, kapalit ng medyo malayo na ang nagalaw ng presyo.",
+  "neck": null,
+  "candles": [
+   [
+    58,
+    45,
+    61,
+    42
+   ],
+   [
+    40,
+    68,
+    71,
+    37
+   ],
+   [
+    66,
+    88,
+    91,
+    63
+   ]
+  ]
+ },
+ {
+  "slug": "nen-da-tang",
+  "group": "bull",
+  "name": "Bullish na Kicker",
+  "en": "Bullish Kicker",
+  "tin": 3,
+  "identify": "Isang pulang candle, saka berdeng candle na bumubukas na may gap sa itaas ng high ng pulang candle at hindi na ito pinupunan.",
+  "meaning": "Biglang bumaligtad ang market, kadalasan dahil sa sorpresang balita — walang nakapag-trade sa loob ng gap.",
+  "caution": "Isa sa pinakamalalakas na pattern, pero kadalasang ang huli nang pagpasok ay pagbili sa tuktok ng spike.",
+  "neck": null,
+  "candles": [
+   [
+    55,
+    30,
+    58,
+    27
+   ],
+   [
+    62,
+    88,
+    91,
+    60
+   ]
+  ]
+ },
+ {
+  "slug": "that-lung-tang",
+  "group": "bull",
+  "name": "Bullish na Belt Hold",
+  "en": "Bullish Belt Hold",
+  "tin": 2,
+  "identify": "Isang mahabang berdeng candle na bumubukas mismo sa low nito (walang lower wick) at diretsong umaakyat.",
+  "meaning": "Kinuha ng mga buyer ang kontrol mula pa sa unang segundo ng pagbubukas at hindi na binitawan.",
+  "caution": "Makabuluhan pagkatapos ng mahabang pagbaba. Sa loob ng umiiral na uptrend, karaniwang momentum candle lang ito.",
+  "neck": null,
+  "candles": [
+   [
+    22,
+    78,
+    82,
+    22
+   ]
+  ]
+ },
+ {
+  "slug": "em-be-bo-roi-tang",
+  "group": "bull",
+  "name": "Bullish na Abandoned Baby",
+  "en": "Bullish Abandoned Baby",
+  "tin": 3,
+  "identify": "Tulad ng Morning Star, pero ang candle sa gitna ay isang Doji na ganap na hiwalay sa dalawang katabi nito dahil sa dalawang gap.",
+  "meaning": "Panic selling na sinundan ng mapagpasyang reversal, na walang nagsasapawang presyo.",
+  "caution": "Bihira sa Forex dahil 24/5 ang market at bihirang mag-gap. Mas karaniwan sa stocks at sa crypto tuwing weekend.",
+  "neck": null,
+  "candles": [
+   [
+    78,
+    52,
+    81,
+    49
+   ],
+   [
+    38,
+    38,
+    41,
+    35
+   ],
+   [
+    52,
+    80,
+    83,
+    49
+   ]
+  ]
+ },
+ {
+  "slug": "chim-bo-cau",
+  "group": "bull",
+  "name": "Homing Pigeon",
+  "en": "Homing Pigeon",
+  "tin": 2,
+  "identify": "Dalawang magkasunod na pulang candle, na ang pangalawa ay maliit at nasa loob ng body ng una.",
+  "meaning": "Bearish pa rin ang mga candle, pero malinaw nang lumiit ang range — humihina ang selling momentum.",
+  "caution": "Parehong pula ang dalawang candle kaya hindi ito pinapansin ng karamihan. Maagang signal ito; kailangang may berdeng candle na kukumpirma.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    40,
+    83,
+    37
+   ],
+   [
+    68,
+    52,
+    71,
+    49
+   ]
+  ]
+ },
+ {
+  "slug": "pin-bar-giam",
+  "group": "bear",
+  "name": "Bearish na Pin Bar",
+  "en": "Bearish Pin Bar",
+  "tin": 3,
+  "identify": "Napakaliit na body malapit sa low, na ang upper wick ay kumukuha ng hindi bababa sa dalawang-katlo ng buong candle.",
+  "meaning": "Mataas na naitulak pataas ang presyo pero halos lahat ay naibalik — matatag na tinanggihan ang lugar sa itaas.",
+  "caution": "Habang mas lumalabas ang buntot lampas sa mga kalapit na candle, mas maaasahan. Ilagay ang stop sa itaas lang ng buntot.",
+  "neck": null,
+  "candles": [
+   [
+    28,
+    24,
+    85,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "ba-nen-giam-trong",
+  "group": "bear",
+  "name": "Three Inside Down",
+  "en": "Three Inside Down",
+  "tin": 3,
+  "identify": "Isang Bearish Harami at ikatlong candle na nagsasara sa ibaba ng low ng unang berdeng candle.",
+  "meaning": "Kinukumpirma ng ikatlong candle ang ibinabala lang ng Harami.",
+  "caution": "Mas maaasahan kaysa sa Bearish Harami lamang. Ilagay ang stop sa itaas ng high ng unang berdeng candle.",
+  "neck": null,
+  "candles": [
+   [
+    35,
+    75,
+    78,
+    32
+   ],
+   [
+    58,
+    45,
+    61,
+    42
+   ],
+   [
+    46,
+    22,
+    49,
+    19
+   ]
+  ]
+ },
+ {
+  "slug": "ba-nen-giam-ngoai",
+  "group": "bear",
+  "name": "Three Outside Down",
+  "en": "Three Outside Down",
+  "tin": 3,
+  "identify": "Isang Bearish Engulfing at ikatlong pulang candle na nagsasara nang mas mababa pa.",
+  "meaning": "Nangibabaw ang mga seller at nanatili ang kontrol hanggang sa susunod na session.",
+  "caution": "Mas ligtas ang pagpasok sa ikatlong candle, pero bumaba na ang presyo — isaalang-alang ang mas maliit na size.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    58,
+    61,
+    42
+   ],
+   [
+    68,
+    38,
+    71,
+    35
+   ],
+   [
+    40,
+    15,
+    43,
+    12
+   ]
+  ]
+ },
+ {
+  "slug": "nen-da-giam",
+  "group": "bear",
+  "name": "Bearish na Kicker",
+  "en": "Bearish Kicker",
+  "tin": 3,
+  "identify": "Isang berdeng candle, saka pulang candle na bumubukas na may gap sa ibaba ng low ng berdeng candle at hindi na ito pinupunan.",
+  "meaning": "Agarang reversal dahil sa sorpresang masamang balita — walang binigyan ng pagkakataong lumabas sa pagitan.",
+  "caution": "Napakalakas, pero napakadaling mahuli sa pagpasok. Kapag pinunan ng presyo ang gap, sira na ang pattern.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    70,
+    73,
+    42
+   ],
+   [
+    38,
+    12,
+    40,
+    9
+   ]
+  ]
+ },
+ {
+  "slug": "that-lung-giam",
+  "group": "bear",
+  "name": "Bearish na Belt Hold",
+  "en": "Bearish Belt Hold",
+  "tin": 2,
+  "identify": "Isang mahabang pulang candle na bumubukas mismo sa high nito (walang upper wick) at diretsong bumabagsak.",
+  "meaning": "Kontrolado ng mga seller ang session mula open hanggang close.",
+  "caution": "Makabuluhan lang pagkatapos ng mahabang rally o sa resistance.",
+  "neck": null,
+  "candles": [
+   [
+    78,
+    22,
+    78,
+    18
+   ]
+  ]
+ },
+ {
+  "slug": "em-be-bo-roi-giam",
+  "group": "bear",
+  "name": "Bearish na Abandoned Baby",
+  "en": "Bearish Abandoned Baby",
+  "tin": 3,
+  "identify": "Tulad ng Evening Star, pero ang candle sa gitna ay isang Doji na ganap na nakahiwalay dahil sa dalawang gap.",
+  "meaning": "Tumaas ang presyo dahil sa euphoria at agad na bumagsak, na walang nagsasapawang presyo.",
+  "caution": "Bihira sa Forex; mas karaniwan sa stocks kapag lumabas ang balita sa labas ng oras ng trading.",
+  "neck": null,
+  "candles": [
+   [
+    22,
+    48,
+    51,
+    19
+   ],
+   [
+    62,
+    62,
+    65,
+    59
+   ],
+   [
+    48,
+    20,
+    51,
+    17
+   ]
+  ]
+ },
+ {
+  "slug": "khoi-tien-cong",
+  "group": "bear",
+  "name": "Advance Block",
+  "en": "Advance Block",
+  "tin": 2,
+  "identify": "Tatlong magkakasunod na berdeng candle na paliit nang paliit ang body at humahaba ang upper wick.",
+  "meaning": "Tumataas pa rin, pero bawat session ay mas maaga nang napipigilan — nauubos na ang lakas ng pagbili.",
+  "caution": "Madaling mapagkamalang Three White Soldiers. Ang pagkakaiba: dito ay LUMILIIT ang mga body at humahaba ang mga upper wick.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    50,
+    53,
+    22
+   ],
+   [
+    48,
+    65,
+    72,
+    45
+   ],
+   [
+    63,
+    72,
+    85,
+    60
+   ]
+  ]
+ },
+ {
+  "slug": "doji-chan-dai",
+  "group": "neutral",
+  "name": "Doji na Mahahaba ang Paa",
+  "en": "Long-legged Doji",
+  "tin": 1,
+  "identify": "Halos magkapareho ang open at close sa gitna, na may napakahahabang wick sa magkabilang panig.",
+  "meaning": "Marahas na pag-indayog sa magkabilang direksyon na nagtapos nang patag — walang direksyon ang market.",
+  "caution": "Madalas lumilitaw sa paligid ng malalaking balita. Hintayin na lampasan ng susunod na candle ang high o low nito bago kumilos.",
+  "neck": null,
+  "candles": [
+   [
+    50,
+    50,
+    88,
+    12
+   ]
+  ]
+ },
+ {
+  "slug": "nen-song-cao",
+  "group": "neutral",
+  "name": "High Wave",
+  "en": "High Wave",
+  "tin": 1,
+  "identify": "Maliit na body na may kakaibang haba ng wick sa magkabilang panig kumpara sa mga nakapaligid na candle.",
+  "meaning": "Matinding nag-aagawan ang market sa magkabilang direksyon at walang nananalo.",
+  "caution": "Ang ilang High Wave candle nang sunod-sunod ay kadalasang nangangahulugang tapos na ang lumang trend. Paliitin ang size dito.",
+  "neck": null,
+  "candles": [
+   [
+    46,
+    54,
+    90,
+    10
+   ]
+  ]
+ },
+ {
+  "slug": "khoang-trong-tang",
+  "group": "cont",
+  "name": "Rising Window",
+  "en": "Rising Window",
+  "tin": 2,
+  "identify": "Dalawang berdeng candle na may agwat ng presyo sa pagitan ng high ng una at low ng pangalawa.",
+  "meaning": "Sapat ang lakas ng pagbili kaya walang naganap na trading sa loob ng agwat na iyon.",
+  "caution": "Nagiging SUPPORT zone ang gap. Madalas bumabalik ang presyo para subukan ito bago magpatuloy — mas magandang entry ang retest na iyon.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    45,
+    48,
+    22
+   ],
+   [
+    55,
+    78,
+    81,
+    52
+   ]
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "khoang-trong-giam",
+  "group": "cont",
+  "name": "Falling Window",
+  "en": "Falling Window",
+  "tin": 2,
+  "identify": "Dalawang pulang candle na may agwat ng presyo sa pagitan ng low ng una at high ng pangalawa.",
+  "meaning": "Sapat ang lakas ng bentahan kaya tinalon ng presyo ang isang buong zone na walang naganap na trading.",
+  "caution": "Nagiging RESISTANCE zone ang gap. Kapag pinunan ito ng presyo at nag-close sa itaas, sira na ang downtrend.",
+  "neck": null,
+  "candles": [
+   [
+    75,
+    55,
+    78,
+    52
+   ],
+   [
+    45,
+    22,
+    48,
+    19
+   ]
+  ],
+  "dir": "short"
+ },
+ {
+  "slug": "tasuki-tang",
+  "group": "cont",
+  "name": "Upside Tasuki Gap",
+  "en": "Upside Tasuki Gap",
+  "tin": 2,
+  "identify": "Dalawang berdeng candle na may gap pataas, saka pulang candle na umaatras pero HINDI nagsasara ng gap.",
+  "meaning": "Panandaliang pagkuha ng profit habang pinapanatili ng mga buyer ang gap — nananatili ang uptrend.",
+  "caution": "Kapag ganap na pinunan ng pulang candle ang gap, walang bisa ang pattern at nagiging babala ng reversal.",
+  "neck": null,
+  "candles": [
+   [
+    22,
+    42,
+    45,
+    19
+   ],
+   [
+    52,
+    72,
+    75,
+    49
+   ],
+   [
+    66,
+    50,
+    69,
+    47
+   ]
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "mat-hold",
+  "group": "cont",
+  "name": "Mat Hold",
+  "en": "Mat Hold",
+  "tin": 3,
+  "identify": "Isang mahabang berdeng candle, maliit na gap, tatlong pullback candle na nananatili sa itaas ng midpoint ng unang body, saka mahabang berdeng candle na sumisira sa high.",
+  "meaning": "Napakababaw na pullback sa loob ng uptrend — hindi man lang pinayagan ng mga buyer na bumalik pababa ang presyo.",
+  "caution": "Katulad ng Rising Three Methods pero mas MABABAW ang pullback, kaya mas malakas ang continuation signal.",
+  "neck": null,
+  "candles": [
+   [
+    20,
+    55,
+    58,
+    17
+   ],
+   [
+    62,
+    56,
+    65,
+    53
+   ],
+   [
+    56,
+    50,
+    58,
+    47
+   ],
+   [
+    51,
+    46,
+    53,
+    43
+   ],
+   [
+    48,
+    85,
+    88,
+    45
+   ]
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "hai-day",
+  "group": "price",
+  "name": "Dobleng Ilalim (W)",
+  "en": "Double Bottom",
+  "tin": 3,
+  "identify": "Dalawang low sa magkatulad na level ang nabubuo ng presyo, na may bounce sa pagitan. Ang linya sa high ng bounce ang neckline.",
+  "meaning": "Dalawang beses tinanggihan ang mga low — hindi na maibababa pa ng mga seller ang presyo.",
+  "caution": "Kumpleto lang ang pattern kapag NAG-CLOSE ang presyo sa itaas ng neckline. Bago iyon, maaari pa itong maging ikatlong low.",
+  "neck": 60,
+  "path": [
+   85,
+   32,
+   60,
+   30,
+   88
+  ],
+  "lv": [
+   62,
+   23,
+   92
+  ],
+  "tl": [
+   [
+    1,
+    32,
+    3,
+    30,
+    "l"
+   ]
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "hai-dinh",
+  "group": "price",
+  "name": "Dobleng Tuktok (M)",
+  "en": "Double Top",
+  "tin": 3,
+  "identify": "Dalawang high sa magkatulad na level ang nabubuo ng presyo, na may pullback sa pagitan. Ang low ng pullback na iyon ang neckline.",
+  "meaning": "Dalawang beses sinubukan ng mga buyer na basagin ang high at parehong nabigo — ubos na ang lakas ng pagbili.",
+  "caution": "Pumasok kapag nabasag ng presyo ang neckline. Kung malinaw na mas mataas ang pangalawang high kaysa sa una, hindi na ito Double Top.",
+  "neck": 40,
+  "path": [
+   15,
+   68,
+   40,
+   70,
+   12
+  ],
+  "lv": [
+   38,
+   77,
+   8
+  ],
+  "tl": [
+   [
+    1,
+    68,
+    3,
+    70,
+    "h"
+   ]
+  ],
+  "dir": "short"
+ },
+ {
+  "slug": "vai-dau-vai",
+  "group": "price",
+  "name": "Ulo at mga Balikat",
+  "en": "Head and Shoulders",
+  "tin": 3,
+  "identify": "Tatlong tuktok: kaliwang balikat, mas mataas na ulo sa gitna, saka kanang balikat na halos kapantay ng taas ng kaliwang balikat. Ang linyang nag-uugnay sa dalawang ilalim ang neckline.",
+  "meaning": "Hindi naaabot ng huling tuktok ang nasa gitna — nawala na sa uptrend ang istruktura ng mas matataas na high.",
+  "caution": "Ang price target ay humigit-kumulang ang layo mula ulo hanggang neckline na ipinroyekto mula sa breakout. Madalas bumabalik ang presyo para i-retest ang neckline.",
+  "neck": 38,
+  "path": [
+   15,
+   55,
+   38,
+   78,
+   38,
+   56,
+   12
+  ],
+  "lv": [
+   36,
+   68,
+   8
+  ],
+  "dir": "short"
+ },
+ {
+  "slug": "vai-dau-vai-nguoc",
+  "group": "price",
+  "name": "Baligtad na Ulo at mga Balikat",
+  "en": "Inverse Head and Shoulders",
+  "tin": 3,
+  "identify": "Tatlong ilalim: kaliwang balikat, mas mababang ulo sa gitna, saka kanang balikat na halos kapantay ng level ng kaliwang balikat. Ang linyang nag-uugnay sa dalawang tuktok ang neckline.",
+  "meaning": "Hindi naaabot ng huling low ang nasa gitna — nawala na sa downtrend ang istruktura ng mas mababang low.",
+  "caution": "Magandang kumpirmasyon ang tumataas na volume sa pagbasag ng neckline. Kung walang volume, karaniwan ang mga false break.",
+  "neck": 62,
+  "path": [
+   85,
+   45,
+   62,
+   22,
+   62,
+   44,
+   88
+  ],
+  "lv": [
+   64,
+   40,
+   92
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "co-tang",
+  "group": "price",
+  "name": "Bullish na Bandera",
+  "en": "Bull Flag",
+  "tin": 3,
+  "identify": "Matarik na rally (ang poste), saka gumagalaw nang pa-sideways o bahagyang pababa ang presyo sa loob ng makitid na channel (ang flag).",
+  "meaning": "Humihinto ang market para huminga pagkatapos ng malakas na pag-akyat; hindi ito bumabaligtad.",
+  "caution": "Hindi dapat masyadong malalim ang retrace ng flag — kapag bumaba ito nang higit sa kalahati ng poste, malaki ang pagkakahina ng pattern.",
+  "neck": null,
+  "path": [
+   15,
+   72,
+   62,
+   68,
+   56,
+   62,
+   52,
+   92
+  ],
+  "xw": [
+   0.9,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   1
+  ],
+  "lv": [
+   64,
+   48,
+   96
+  ],
+  "tl": [
+   [
+    1,
+    72,
+    5,
+    62,
+    "h"
+   ],
+   [
+    2,
+    62,
+    6,
+    52,
+    "l"
+   ]
+  ],
+  "dir": "long",
+  "nature": "cont"
+ },
+ {
+  "slug": "co-giam",
+  "group": "price",
+  "name": "Bearish na Bandera",
+  "en": "Bear Flag",
+  "tin": 3,
+  "identify": "Matarik na pagbaba, saka bahagyang tumataas ang presyo sa loob ng makitid na channel na nakahilig laban sa trend.",
+  "meaning": "Isang technical bounce na nagpapahintulot sa mga seller na magdagdag ng position — hindi pa tapos ang downtrend.",
+  "caution": "Madaling mapagkamalang bullish reversal. Hangga't hindi nababasag ng presyo ang high ng flag, nananatili ang downtrend.",
+  "neck": null,
+  "path": [
+   85,
+   28,
+   38,
+   32,
+   44,
+   38,
+   48,
+   8
+  ],
+  "xw": [
+   0.9,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   1
+  ],
+  "lv": [
+   36,
+   52,
+   4
+  ],
+  "tl": [
+   [
+    1,
+    28,
+    5,
+    38,
+    "l"
+   ],
+   [
+    2,
+    38,
+    6,
+    48,
+    "h"
+   ]
+  ],
+  "dir": "short",
+  "nature": "cont"
+ },
+ {
+  "slug": "co-duoi-nheo",
+  "group": "price",
+  "name": "Banderitas",
+  "en": "Pennant",
+  "tin": 2,
+  "identify": "Pagkatapos ng malakas na rally, sumisikip ang range at nagiging maliit na tatsulok na nagtatagpo.",
+  "meaning": "Saglit na nagbabalanse ang magkabilang panig at sumisiksik ang range bago magpatuloy sa orihinal na direksyon.",
+  "caution": "Hindi tulad ng Bull Flag, NAGTATAGPO ang range sa halip na magkahilera. Habang mas matagal ang pagsiksik, mas matalim ang breakout.",
+  "neck": null,
+  "path": [
+   15,
+   78,
+   52,
+   72,
+   58,
+   68,
+   62,
+   66,
+   95
+  ],
+  "xw": [
+   0.9,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   1
+  ],
+  "lv": [
+   68,
+   56,
+   98
+  ],
+  "tl": [
+   [
+    1,
+    78,
+    7,
+    66,
+    "h"
+   ],
+   [
+    2,
+    52,
+    6,
+    62,
+    "l"
+   ]
+  ],
+  "dir": "long",
+  "nature": "cont"
+ },
+ {
+  "slug": "tam-giac-tang",
+  "group": "price",
+  "name": "Pataas na Tatsulok",
+  "en": "Ascending Triangle",
+  "tin": 3,
+  "identify": "Patag na itaas na gilid (matatag na resistance) na may mga low na paunti-unting tumataas para bumuo ng pataas na ibabang gilid.",
+  "meaning": "Handang magbayad ng mas mataas na presyo ang mga buyer sa bawat swing, na idinidiin ang presyo sa resistance.",
+  "caution": "Kailangan mo ng hindi bababa sa dalawang pagtama sa resistance at dalawang tumataas na low. Pumasok sa close SA ITAAS ng patag na gilid.",
+  "neck": 70,
+  "path": [
+   25,
+   70,
+   42,
+   70,
+   52,
+   70,
+   58,
+   92
+  ],
+  "xw": [
+   0.8,
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   1
+  ],
+  "lv": [
+   72,
+   55,
+   96
+  ],
+  "tl": [
+   [
+    1,
+    70,
+    5,
+    70,
+    "h"
+   ],
+   [
+    2,
+    42,
+    6,
+    58,
+    "l"
+   ]
+  ],
+  "dir": "long",
+  "nature": "cont"
+ },
+ {
+  "slug": "tam-giac-giam",
+  "group": "price",
+  "name": "Pababang Tatsulok",
+  "en": "Descending Triangle",
+  "tin": 3,
+  "identify": "Patag na ibabang gilid (matatag na support) na may mga high na paunti-unting bumababa para bumuo ng pababang itaas na gilid.",
+  "meaning": "Tinatanggap ng mga seller ang mas mababang presyo sa bawat swing, na idinidiin ang presyo pababa sa support.",
+  "caution": "Habang dumarami ang pagsubok sa support, mas malamang na mabasag ito — kabaligtaran ng intuwisyong \"matibay ang support\".",
+  "neck": 30,
+  "path": [
+   75,
+   30,
+   58,
+   30,
+   48,
+   30,
+   42,
+   8
+  ],
+  "xw": [
+   0.8,
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   1
+  ],
+  "lv": [
+   28,
+   45,
+   4
+  ],
+  "tl": [
+   [
+    1,
+    30,
+    5,
+    30,
+    "l"
+   ],
+   [
+    2,
+    58,
+    6,
+    42,
+    "h"
+   ]
+  ],
+  "dir": "short",
+  "nature": "cont"
+ }
+]

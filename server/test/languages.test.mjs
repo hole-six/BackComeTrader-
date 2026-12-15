@@ -1,4 +1,4 @@
-// 15-language registry on the server: locale validation (profile, consult, editorial, partner training, e-mail segments),
+// Language registry on the server (28 languages today): locale validation (profile, consult, editorial, partner training, e-mail segments),
 // English fallback of every template for new languages, the 0011 migration and the editorial translation matrix.
 import { test, describe, before, after } from 'node:test';
 import assert from 'node:assert/strict';
@@ -6,7 +6,8 @@ import { mkdtemp, mkdir, rm, writeFile } from 'node:fs/promises';
 import { DatabaseSync } from 'node:sqlite';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { LANG_LIST, LANG_CODES, NEW_LANG_CODES, isLang, tplLang, normLocale, appBase, appLangs, adminLangCodes } from '../lib/langs.mjs';
+import { existsSync } from 'node:fs';
+import { LANG_LIST, LANG_CODES, NEW_LANG_CODES, LIVE_LANG_CODES, isLang, isLiveLang, matchLang, tplLang, normLocale, appBase, appLangs, adminLangCodes } from '../lib/langs.mjs';
 import { pickLocale } from '../routes/auth.mjs';
 import { render, TEMPLATES } from '../mail/templates.mjs';
 import { text as botText } from '../lib/telegram-bot.mjs';
@@ -14,13 +15,39 @@ import { loadMigrations, migrate } from '../lib/db.mjs';
 import { hashPassword } from '../lib/crypto.mjs';
 import { startApp } from './helpers.mjs';
 
-const NEW = ['ko', 'fr', 'id', 'th', 'ja', 'ms', 'ar', 'pt', 'uz', 'hi', 'ur', 'bn', 'am'];
+// preview switches of the site build must not leak into the parity checks below
+delete process.env.BC_LIVE_LANGS; delete process.env.BC_LIVE_ONLY;
+const REPO = join(import.meta.dirname, '..', '..');
+const NEW = NEW_LANG_CODES; // every registry language except vi / en (whatever the registry holds today)
 
 describe('language registry helpers', () => {
-  test('the registry has the 15 languages; vi and en are full', () => {
-    assert.equal(LANG_CODES.length, 15);
-    assert.deepEqual([...NEW_LANG_CODES].sort(), [...NEW].sort());
+  test('the registry is vi + en (full) followed by the translated languages; codes are unique 2-letter codes with a flag file', () => {
+    assert.equal(LANG_CODES.length, 2 + NEW_LANG_CODES.length);
+    assert.ok(LANG_CODES.length >= 28, 'the owner asked for 28 languages');
+    assert.deepEqual(LANG_LIST.filter((l) => l.full).map((l) => l.code).sort(), ['en', 'vi']);
+    assert.equal(new Set(LANG_CODES).size, LANG_CODES.length);
+    for (const l of LANG_LIST) {
+      assert.match(l.code, /^[a-z]{2}$/, l.code);
+      assert.ok(['ltr', 'rtl'].includes(l.dir), l.code);
+      assert.ok(l.html && l.name, l.code);
+      assert.ok(existsSync(join(REPO, 'assets', 'img', 'brand', 'lang', `${l.code}.svg`)), `flag assets/img/brand/lang/${l.code}.svg`);
+    }
+    for (const c of ['zh', 'tw', 'es', 'de', 'ru', 'tr', 'fa', 'he', 'it', 'pl', 'nl', 'uk', 'tl']) assert.ok(isLang(c), c);
+    assert.deepEqual(LANG_LIST.filter((l) => l.dir === 'rtl').map((l) => l.code).sort(), ['ar', 'fa', 'he', 'ur']);
     for (const c of ['vi', 'en', ...NEW]) assert.ok(isLang(c), c);
+  });
+  test('live list: a subset of the registry, vi + en always, never ahead of the site (a language is live only with src/data/<code>/static/home.json)', () => {
+    assert.ok(isLiveLang('vi') && isLiveLang('en'));
+    for (const c of LIVE_LANG_CODES) assert.ok(isLang(c), c);
+    for (const c of LIVE_LANG_CODES.filter((x) => x !== 'vi' && x !== 'en')) assert.ok(existsSync(join(REPO, 'src', 'data', c, 'static', 'home.json')), `${c} is in LIVE_CODES but has no static/home.json`);
+    assert.equal(isLiveLang('klingon'), false);
+  });
+  test('matchLang: browser tags to registry codes (Chinese scripts, Filipino, legacy codes, Norwegian -> English)', () => {
+    const t = (tag) => matchLang(tag);
+    for (const [tag, want] of [['zh', 'zh'], ['zh-CN', 'zh'], ['zh-SG', 'zh'], ['zh-Hans', 'zh'], ['zh-Hans-CN', 'zh'], ['zh-TW', 'tw'], ['zh_TW', 'tw'], ['zh-HK', 'tw'], ['zh-MO', 'tw'], ['zh-Hant', 'tw'], ['zh-Hant-TW', 'tw'],
+      ['fil', 'tl'], ['fil-PH', 'tl'], ['tl', 'tl'], ['tl-PH', 'tl'], ['nb', 'en'], ['nb-NO', 'en'], ['nn', 'en'], ['no', 'en'], ['iw', 'he'], ['in', 'id'],
+      ['pt-BR', 'pt'], ['pt-PT', 'pt'], ['es-419', 'es'], ['de-AT', 'de'], ['uk-UA', 'uk'], ['fa-IR', 'fa'], ['he-IL', 'he'], ['ru', 'ru'], ['tr-TR', 'tr'], ['it-CH', 'it'], ['pl', 'pl'], ['nl-BE', 'nl'], ['vi-VN', 'vi'], ['en-US', 'en'], ['KO', 'ko']]) assert.equal(t(tag), want, tag);
+    for (const bad of ['', '*', 'xx', 'xx-YY', null, undefined, '__proto__', 'constructor', 'toString']) assert.equal(t(bad), '', String(bad));
   });
   test('server/lib/langs.mjs is a copy of the site registry src/config/langs.mjs (the server deploys without src/)', async () => {
     const site = await import('../../src/config/langs.mjs');
@@ -55,12 +82,19 @@ describe('language registry helpers', () => {
     const root = join(tmpdir(), 'bct-no-such-root');
     assert.equal(appBase('ko', root), '/app');
     assert.deepEqual(appLangs(root), ['en', 'vi']);
+    // production (no root): every LIVE language; a registry language that is not live yet is pointed at the English app, never at a 404
+    assert.deepEqual(appLangs(), LIVE_LANG_CODES);
+    for (const c of LIVE_LANG_CODES.filter((x) => x !== 'vi' && x !== 'en')) assert.equal(appBase(c), `/${c}/app`, c);
+    for (const c of LANG_CODES.filter((x) => !LIVE_LANG_CODES.includes(x))) assert.equal(appBase(c), '/app', `${c} is not live`);
   });
   test('appBase points to /<code>/app once src/data/<code>/app-ui.json exists', async (t) => {
     const root = await mkdtemp(join(tmpdir(), 'bct-lang-'));
     t.after(() => rm(root, { recursive: true, force: true }));
     await mkdir(join(root, 'src', 'data', 'ko'), { recursive: true });
     await writeFile(join(root, 'src', 'data', 'ko', 'app-ui.json'), '{}');
+    assert.equal(appBase('ko', root), '/app', 'a catalogue alone does not make a language live (no static/home.json)');
+    await mkdir(join(root, 'src', 'data', 'ko', 'static'), { recursive: true });
+    await writeFile(join(root, 'src', 'data', 'ko', 'static', 'home.json'), '{}');
     assert.equal(appBase('ko', root), '/ko/app');
     assert.equal(appBase('fr', root), '/app');
   });
@@ -73,6 +107,11 @@ describe('language registry helpers', () => {
     assert.equal(pickLocale({}, req('vi-VN,vi;q=0.9,en;q=0.8')), 'vi');
     assert.equal(pickLocale({}, req('xx-YY')), 'vi');
     assert.equal(pickLocale({}, req()), 'vi');
+    assert.equal(pickLocale({}, req('zh-TW,zh;q=0.9,en;q=0.8')), 'tw');
+    assert.equal(pickLocale({}, req('zh-CN,zh;q=0.9')), 'zh');
+    assert.equal(pickLocale({}, req('fil-PH,en;q=0.5')), 'tl');
+    assert.equal(pickLocale({}, req('nb-NO,nb;q=0.9')), 'en');
+    assert.equal(pickLocale({ locale: 'tw' }, req('vi')), 'tw');
   });
 });
 
@@ -96,7 +135,7 @@ describe('templates fall back to English for new languages and never throw', () 
 });
 
 describe('migration 0011 keeps existing rows and lifts the locale CHECKs', () => {
-  test('rows survive and a 15-language code can be stored', () => {
+  test('rows survive and a translated-language code can be stored', () => {
     const db = new DatabaseSync(':memory:');
     try {
       const all = loadMigrations();
@@ -159,7 +198,7 @@ describe('API validation uses the registry', () => {
     assert.equal(m.status, 200, m.text);
     const g = m.body.data.groups.find((x) => x.group === 'hello');
     assert.deepEqual(Object.keys(g.langs).sort(), ['en', 'ko']);
-    assert.equal(m.body.data.languages.length, 15);
+    assert.equal(m.body.data.languages.length, LANG_CODES.length);
     // the published page carries hreflang links to its translations
     const page = await t.client().get('/api/editorial/ko/blog/entry/annyeong');
     assert.equal(page.status, 200, page.text);

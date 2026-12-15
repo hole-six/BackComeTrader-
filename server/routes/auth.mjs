@@ -6,7 +6,7 @@ import { URL_RE, EMAIL_RE } from '../lib/users.mjs';
 import { isLocalAdmin, isReservedEmail, loginEmail } from '../lib/roles.mjs';
 import { fmtTime, describeUa } from '../mail/templates.mjs';
 import { countryOf } from '../lib/sessions.mjs';
-import { isLang, appBase, LANGS } from '../lib/langs.mjs';
+import { isLang, appBase, LANGS, matchLang } from '../lib/langs.mjs';
 
 const VERIFY_TTL_MS = 48 * 3600 * 1000;
 const RESET_TTL_MS = 60 * 60 * 1000;
@@ -29,8 +29,8 @@ const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
 /** First registry language named by an Accept-Language header (or a bare locale such as Google's "pt-BR"), else ''. */
 function firstKnownLang(header) {
   for (const part of String(header || '').split(',')) {
-    const c = part.split(';')[0].trim().toLowerCase().split('-')[0];
-    if (isLang(c)) return c;
+    const c = matchLang(part.split(';')[0]); // zh-TW -> tw, fil -> tl, nb -> en ... (lib/langs.mjs)
+    if (c) return c;
   }
   return '';
 }

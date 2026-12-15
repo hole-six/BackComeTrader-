@@ -1,0 +1,210 @@
+{
+ "title": "Krypto indeks strachu i chciwości dziś i historia | BackComTrader",
+ "description": "Śledź krypto indeks strachu i chciwości z CoinMarketCap – ten sam, który pokazuje Binance: wskaźnik 0–100 aktualizowany co ok. 15 minut oraz wykres z całego roku.",
+ "crumbs": [
+  {
+   "label": "Start",
+   "href": "/pl"
+  },
+  {
+   "label": "Narzędzia",
+   "href": "/pl/tools"
+  },
+  {
+   "label": "Krypto indeks strachu i chciwości dziś",
+   "href": null
+  }
+ ],
+ "crumbAria": "Narzędzia",
+ "h1": "Krypto indeks strachu i chciwości dziś",
+ "badge": "",
+ "lead": "Sprawdź dzisiejszy krypto indeks strachu i chciwości z CoinMarketCap – ten sam, który pokazuje Binance – na wskaźniku 0–100 na żywo, porównaj go z wczoraj, zeszłym tygodniem i zeszłym miesiącem oraz zajrzyj na wykres historii z całego roku.",
+ "howto": {
+  "label": "Jak korzystać",
+  "href": "#how-to-use"
+ },
+ "toolAttr": "fear-greed",
+ "guide": {
+  "id": "how-to-use",
+  "h2": "Jak czytać krypto indeks strachu i chciwości",
+  "intro": [
+   "<p>To narzędzie pokazuje w skali 0–100, czy nastroje na rynku kryptowalut skłaniają się dziś ku strachowi, czy ku chciwości, z czterema punktami porównawczymi, rocznym maksimum i minimum oraz wykresem historii. Nie trzeba niczego wpisywać: odczyt ładuje się razem ze stroną, a jego interpretacja zajmuje mniej niż minutę.</p>"
+  ],
+  "steps": [
+   {
+    "num": "01",
+    "h3": "Odczytaj liczbę i strefę",
+    "html": "<p>Wskaźnik to półkole 0–100 podzielone na pięć kolorowych stref, od strony strachu po lewej do strony chciwości po prawej. Wskazówka i duża liczba pokazują ostatni odczyt, od 0 (skrajny strach) do 100 (skrajna chciwość); słowo pod spodem, na przykład <strong>Strach</strong>, to etykieta strefy według własnej klasyfikacji CoinMarketCap.</p>",
+    "img": "/anh/cong-cu/fear-greed-index-reading-on-the-gauge-1280.webp",
+    "alt": "Wskaźnik strachu i chciwości z zaznaczonym elementem: półkole 0–100 z pięcioma kolorowymi strefami, wskazówką, dużym odczytem i etykietą strefy",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "02",
+    "h3": "Sprawdź czas aktualizacji i źródło",
+    "html": "<p>Tuż pod etykietą wiersz <strong>Zaktualizowano GG:MM, D mies. RRRR (UTC+7)</strong> pokazuje, kiedy CoinMarketCap obliczył oglądany odczyt, a po nim następuje <strong>Źródło: CoinMarketCap · ten sam indeks, który pokazuje Binance</strong>. CMC przelicza indeks mniej więcej co 15 minut, więc od aktualizacji mija zwykle zaledwie kilka minut. Jeśli źródło nie opublikowało nowej wartości od ponad 2 godzin, pojawia się bursztynowe powiadomienie, aby było jasne, że widoczny odczyt jest starszy.</p>",
+    "img": "/anh/cong-cu/fear-greed-index-data-date-line-1280.webp",
+    "alt": "Wiersz z czasem aktualizacji oraz wiersz Źródło: CoinMarketCap · ten sam indeks, który pokazuje Binance, tuż pod wskaźnikiem, zaznaczone",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "03",
+    "h3": "Porównaj cztery punkty w czasie",
+    "html": "<p>Panel obok wskaźnika (pod nim na telefonie) zawiera pozycje <strong>Teraz</strong>, <strong>Wczoraj</strong>, <strong>Zeszły tydzień</strong> i <strong>Zeszły miesiąc</strong>, każdą z kolorową etykietą, wartością i zmianą względem teraz (na przykład „+3”). Wczoraj, zeszły tydzień i zeszły miesiąc to dzienne wartości CMC sprzed 1, 7 i 30 dni, czyli te same punkty, które pokazuje strona CoinMarketCap. Poniżej znajdują się <strong>roczne maksimum</strong> i <strong>roczne minimum</strong> z datami, obliczone z dziennych wartości z ostatnich 365 dni (bez odczytu na żywo). Czytane razem pokazują, czy nastroje się rozgrzewają, czy ochładzają i jak blisko są rocznych ekstremów, zamiast oceniać pojedynczą liczbę.</p>",
+    "img": "/anh/cong-cu/fear-greed-index-four-comparison-points-1280.webp",
+    "alt": "Panel porównawczy z zaznaczonymi pozycjami: Teraz, Wczoraj, Zeszły tydzień i Zeszły miesiąc, każda z etykietą, wartością i zmianą, a poniżej roczne maksimum i minimum z datami",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "04",
+    "h3": "Dopasuj wartość do pięciu stref",
+    "html": "<p>Legenda korzysta z pięciu stref CoinMarketCap: <strong>Skrajny strach</strong> 0–19, <strong>Strach</strong> 20–39, <strong>Neutralnie</strong> 40–59, <strong>Chciwość</strong> 60–79 i <strong>Skrajna chciwość</strong> 80–100. Odnieś do niej bieżącą liczbę, aby zobaczyć, czy leży blisko granicy, czy głęboko w danej strefie.</p>",
+    "img": "/anh/cong-cu/fear-greed-index-five-zone-legend-1280.webp",
+    "alt": "Legenda pięciu stref z zaznaczonymi przedziałami: Skrajny strach 0–19, Strach 20–39, Neutralnie 40–59, Chciwość 60–79, Skrajna chciwość 80–100",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "05",
+    "h3": "Śledź trend na wykresie historii",
+    "html": "<p>Wykres historii ma trzy zakładki: <strong>7 dni</strong>, <strong>30 dni</strong> (domyślna) i <strong>1 rok</strong>. Linia biegnie na tle pięciu kolorowych pasm stref, z jedną dzienną wartością CMC na dzień i bieżącym odczytem jako ostatnim punktem. Nagłówek pokazuje <strong>Maks.</strong> · <strong>Min.</strong> · <strong>Średnia</strong> dla wybranego zakresu; najedź kursorem (na komputerze) lub dotknij (na telefonie) dowolnego punktu, aby zobaczyć jego datę, wartość i etykietę.</p>",
+    "img": "/anh/cong-cu/fear-greed-index-30-day-trend-chart-1280.webp",
+    "alt": "Wykres historii z zaznaczoną zakładką 30 dni, linia biegnąca na tle pięciu kolorowych pasm stref, a nad nią zakładki 7 dni, 30 dni i 1 rok oraz Maks. · Min. · Średnia",
+    "w": "1280",
+    "h": "800"
+   }
+  ],
+  "tipsLabel": "Wskazówki",
+  "tips": "<li>Etykieta tekstowa odpowiada własnej klasyfikacji CoinMarketCap, a kolory wskaźnika, pasma wykresu i legenda używają tej samej pięciostrefowej skali, więc etykieta, kolor i legenda zawsze wskazują tę samą strefę. Odczyt tuż na granicy (na przykład 39 lub 40) po jednej aktualizacji może znaleźć się w sąsiedniej strefie, dlatego nie warto wyciągać zbyt daleko idących wniosków z ruchu o jeden lub dwa punkty.</li><li>Kierunek i czas trwania liczą się bardziej niż pojedynczy odczyt: kilka dni w tej samej strefie mówi więcej niż jednodniowy skok, który następnego dnia się cofa.</li><li>Indeks śledzi ogólne nastroje na rynku kryptowalut na podstawie największych monet, głównie danych o Bitcoinie i Ethereum, więc niewiele mówi o pojedynczym altcoinie i nic o Forexie ani złocie. Duże publikacje makroekonomiczne mogą odwrócić nastroje w ciągu doby, dlatego warto sprawdzać też <a href=\"/pl/tools/economic-calendar\">Kalendarz ekonomiczny</a>.</li><li>To wskaźnik orientacyjny, a nie sygnał kupna ani sprzedaży. Jeśli handel opiera się na nim, wielkość każdej pozycji należy dobrać do ryzyka, na które można sobie pozwolić, jak pokazuje <a href=\"/pl/crypto-position-size-calculator-guide\">poradnik o wielkości pozycji w kryptowalutach</a>.</li>"
+ },
+ "tocTitle": "Spis treści",
+ "article": "<h2 id=\"what-is-the-fear-amp-greed-index\">Czym jest indeks strachu i chciwości?</h2>\n<p>Indeks strachu i chciwości (Fear &amp; Greed Index) sprowadza nastroje <b>rynku kryptowalut</b> do jednej liczby od 0 do 100. Blisko 0 rynek jest w stanie skrajnego strachu – panicznej wyprzedaży, kapitulacji; blisko 100 – w stanie skrajnej chciwości, gdy wszyscy kupują ze strachu, że coś ich ominie. Wersja na tej stronie to CMC Crypto Fear and Greed Index, obliczany przez CoinMarketCap i pokazywany także przez Binance; opiera się na danych o największych kryptowalutach, a główną rolę odgrywają Bitcoin i Ethereum, ponieważ nadają ton całemu rynkowi. Indeks bywa też nazywany miernikiem strachu na rynku krypto lub wskaźnikiem nastrojów na rynku krypto; warto pamiętać, że kilku innych dostawców publikuje indeksy o tej samej nazwie i własnych wzorach (zob. sekcja o źródle danych poniżej).</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/fear-greed-index-gauge-0-to-100-scale-1280.webp\" width=\"1280\" height=\"841\" alt=\"Dzisiejszy wskaźnik krypto indeksu strachu i chciwości: półkole 0–100 z pięcioma kolorowymi strefami, wskazówką, dużym odczytem i etykietą strefy\"><figcaption>Wskaźnik na tej stronie: wskazówka i duża liczba pokazują ostatni odczyt, a etykieta pod nimi nazywa jego strefę na skali 0–100.</figcaption></figure>\n<p>Pomysł wywodzi się z maksymy Warrena Buffetta: <b>„bój się, gdy inni są chciwi, i bądź chciwy, gdy inni się boją”.</b> Emocje tłumu zwykle przesadzają względem rzeczywistości, więc momenty, w których wskaźnik dociska do któregoś końca skali, często bywają momentami, w których rynek zaraz zawróci – często, ale nie zawsze, jak pokazuje historia poniżej.</p>\n\n<h2 id=\"how-is-it-calculated\">Jak jest obliczany?</h2>\n<p>Według metodologii CoinMarketCap indeks łączy pięć grup danych za pomocą własnego systemu wag; CMC nie publikuje wag poszczególnych grup:</p>\n<ul>\n<li><b>Momentum cen</b> – wyniki cenowe 10 największych kryptowalut pod względem kapitalizacji rynkowej, z wyłączeniem stablecoinów.</li>\n<li><b>Zmienność</b> – indeksy zmienności implikowanej Volmex (BVIV i EVIV) dla Bitcoina i Ethereum, które mierzą zmienność oczekiwaną przez rynek w ciągu najbliższych 30 dni.</li>\n<li><b>Rynek instrumentów pochodnych</b> – wskaźnik put/call w opcjach na Bitcoin i Ethereum, który pokazuje, ile traderzy płacą za zabezpieczenie przed spadkiem.</li>\n<li><b>Struktura rynku</b> – Stablecoin Supply Ratio (SSR), który porównuje kapitalizację rynkową Bitcoina z podażą stablecoinów w obiegu.</li>\n<li><b>Własne dane CMC</b> – wyszukiwania słów kluczowych dotyczących trendów w mediach społecznościowych oraz wskaźniki zaangażowania użytkowników w CoinMarketCap.</li>\n</ul>\n\n<h2 id=\"how-to-read-the-gauge\">Jak czytać wskaźnik</h2>\n<p>Tarcza powyżej dzieli skalę na pięć stref: <b>0–19 skrajny strach</b>, <b>20–39 strach</b>, <b>40–59 neutralnie</b>, <b>60–79 chciwość</b>, <b>80–100 skrajna chciwość</b> – według tej samej klasyfikacji, której CoinMarketCap używa do swoich etykiet. Rzadko liczy się pojedynczy odczyt, a raczej <b>kierunek i czas trwania</b>: rynek, który od tygodni tkwi w skrajnej chciwości, to zupełnie inna sytuacja niż rynek, który wskoczył tam wczoraj, a dziś się cofnął. Wykres historii powyżej z zakładkami 7 dni, 30 dni i 1 rok służy właśnie do odpowiedzi na to pytanie.</p>\n<p class=\"bct-tip\">Duże krachy, takie jak ten z marca 2020 roku, gdy rynki załamały się na początku pandemii, wpędziły nastroje na rynku kryptowalut w otwartą panikę, a szczyt hossy z początku 2021 roku przyszedł wraz z euforyczną chciwością. W obu przypadkach tłum mylił się dokładnie na ekstremum.</p>\n<p>Nastroje mają też tendencję do wahań wokół ważnych amerykańskich publikacji makroekonomicznych, takich jak <a href=\"/pl/what-is-cpi-impact-on-forex-gold-crypto\">CPI</a> i <a href=\"/pl/how-nonfarm-news-affects-gold-forex-bitcoin\">Nonfarm Payrolls</a>, a indeks może w ciągu doby przeskoczyć o całą strefę. Dlatego wielu traderów trzyma <a href=\"/pl/tools/economic-calendar\">kalendarz ekonomiczny</a> otwarty obok wskaźnika: pokazuje, skąd wzięła się nagła zmiana koloru.</p>\n\n<h2 id=\"crypto-fear-amp-greed-index-history-since-2018\">Historia krypto indeksu strachu i chciwości</h2>\n<p>Oprócz odczytu, który przelicza w ciągu dnia, CoinMarketCap zapisuje jedną wartość dziennie, ustaloną o 00:00 UTC. Wykres na tej stronie jest zbudowany z tych dziennych wartości, z bieżącym odczytem dodanym jako ostatni punkt, dzięki czemu linia historii zawsze łączy się z liczbą na wskaźniku. Zakres wybiera się trzema zakładkami: <b>7 dni</b>, aby zobaczyć, jak nastroje zmieniały się w ostatnim tygodniu, <b>30 dni</b> (domyślna) dla trendu z miesiąca i <b>1 rok</b>, aby ocenić, czy obecny odczyt jest wysoki, czy niski na tle ostatniego roku.</p>\n<p>Za linią znajduje się pięć kolorowych pasm odpowiadających pięciu strefom CMC, więc jedno spojrzenie wystarcza, by zobaczyć, w jakiej strefie rynek się znajdował i jak długo. Nagłówek pokazuje <b>Maks. · Min. · Średnia</b> dla wybranego zakresu; najedź kursorem na punkt na komputerze lub dotknij go na telefonie, aby zobaczyć jego datę, wartość i etykietę. Roczne maksimum i minimum wraz z datami, w których je osiągnięto, widać także w panelu porównawczym obok wskaźnika.</p>\n<p>Najwyraźniejsza lekcja z historii nastrojów na rynku kryptowalut jest taka, że rynek może tkwić na jednym końcu skali przez tygodnie, a nawet miesiące: podczas bessy w 2022 roku nastroje przez większość roku pozostawały w strefie strachu. Jednorazowe wejście w strefę ekstremalną nie wystarczy więc, by uznać, że rynek zawraca; przed wyciągnięciem wniosków warto zestawić je z widokiem rocznym. Wykres na tej stronie przechowuje rok historii; jeśli do badań potrzebna jest dłuższa seria, strona indeksu w CoinMarketCap oferuje widok całej historii.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/fear-greed-index-30-day-history-chart-1280.webp\" width=\"1280\" height=\"315\" alt=\"Wykres historii strachu i chciwości na zakładce 30 dni, dzienna linia biegnąca na tle pięciu kolorowych pasm stref, a nad nią Maks. · Min. · Średnia\"><figcaption>Wykres historii na tej stronie na domyślnej zakładce 30 dni: jedna dzienna wartość CMC na dzień, bieżący odczyt jako ostatni punkt i pięć stref jako pasma za linią.</figcaption></figure>\n\n<h2 id=\"three-ways-traders-use-it\">Trzy sposoby, w jakie traderzy z niego korzystają</h2>\n<ul>\n<li><b>Jako sygnał kontrariański:</b> niektórzy inwestorzy traktują długotrwały skrajny strach jako moment, by rozważyć stopniowe gromadzenie, na przykład w ramach <a href=\"/pl/dca-crypto-strategy-guide\">planu DCA</a>, a skrajną chciwość jako moment na realizację części zysku lub zaostrzenie kontroli ryzyka – a nie na zwiększanie <a href=\"/pl/what-is-leverage-in-crypto-trading\">dźwigni</a>. Nie ma w tym żadnej gwarancji: podczas bessy w 2022 roku nastroje przez większość roku pozostawały w strefie strachu, a Bitcoin stracił mniej więcej dwie trzecie wartości.</li>\n<li><b>Jako filtr istniejącej strategii:</b> wielu traderów otwiera pozycje według własnego systemu tylko wtedy, gdy nastroje nie są w stanie ekstremalnym, aby uniknąć kupna na emocjonalnym szczycie.</li>\n<li><b>Jako kontrola dyscypliny:</b> jeśli pojawia się chęć kupna dokładnie wtedy, gdy indeks jest powyżej 80, to dobry moment, by zapytać, czy się analizuje, czy podąża za tłumem.</li>\n</ul>\n\n<h2 id=\"limitations\">Ograniczenia</h2>\n<p>To miara <b>nastrojów</b>, a nie wartości. Większość jej danych wejściowych odzwierciedla to, co już się wydarzyło, więc wskaźnik się spóźnia; opiera się na największych monetach, głównie Bitcoinie i Ethereum, więc niewiele mówi o pojedynczym altcoinie; nie ma też stałego progu „kupuj” ani „sprzedaj” – rynek może tkwić w strefie chciwości miesiącami podczas prawdziwej hossy. Należy traktować go jako jedną dodatkową warstwę informacji obok własnej analizy, nigdy jako samodzielny sygnał.</p>\n<p>Łatwo przeoczyć jeszcze dwa ograniczenia. Po pierwsze, wskaźnik jest przeliczany mniej więcej co 15 minut, ale historia zachowuje tylko <b>jedną wartość dziennie</b>, ustaloną o 00:00 UTC, więc gwałtowny krach lub wzrost w ciągu dnia widać na wskaźniku, lecz nie zostawia osobnego śladu we wcześniejszych dniach na wykresie. Po drugie, dane wejściowe dotyczące wyszukiwań w mediach społecznościowych i zaangażowania użytkowników mierzą <b>uwagę</b>, a nie rzeczywiste przepływy pieniędzy, dlatego wielu traderów czyta indeks razem z innymi danymi z rynku instrumentów pochodnych, takimi jak <a href=\"/pl/what-is-open-interest-crypto-futures\">open interest</a> i funding rate, a nie osobno.</p>\n\n<h2 id=\"where-the-numbers-on-this-page-come-from\">Skąd pochodzą liczby na tej stronie</h2>\n<p>Każda liczba na tej stronie pochodzi z oficjalnego API <b>CoinMarketCap</b> dla indeksu CMC Crypto Fear and Greed Index, tego samego, który pokazuje Binance. CMC przelicza indeks mniej więcej co 15 minut; serwer tej witryny sprawdza źródło w tym samym rytmie, tuż po każdej aktualizacji CMC, a otwarta strona odświeża dane co 5 minut, więc wskaźnik zwykle spóźnia się za źródłem tylko o kilka minut. Wskaźnik pokazuje ostatnią wartość; panel porównawczy korzysta z dziennych wartości CMC sprzed 1, 7 i 30 dni oraz z najwyższych i najniższych wartości dziennych z ostatnich 365 dni; a wykres przedstawia serię dzienną z bieżącym odczytem jako ostatnim punktem.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/fear-greed-index-full-tool-overview-1280.webp\" width=\"1280\" height=\"848\" alt=\"Pełny widok narzędzia: wskaźnik z czasem aktualizacji i źródłem CoinMarketCap, panel porównawczy z rocznym maksimum i minimum, legenda pięciu stref i wykres historii\"><figcaption>Całe narzędzie: wskaźnik pokazuje ostatni odczyt z czasem aktualizacji i źródłem CoinMarketCap, panel porównuje wczoraj, zeszły tydzień, zeszły miesiąc oraz roczne maksimum i minimum, a wykres przedstawia historię na zakładce 7 dni, 30 dni lub 1 rok.</figcaption></figure>\n<p>Strona nie koryguje ani nie wygładza liczb ze źródła. Jeśli źródło nie opublikowało nowej wartości od ponad 2 godzin, pod wskaźnikiem pojawia się bursztynowe powiadomienie, aby było jasne, że widoczny odczyt jest starszy. Gdy CoinMarketCap chwilowo nie odpowiada, strona przełącza się na indeks alternative.me i wyraźnie oznacza go jako źródło tymczasowe, którego wartości mogą różnić się od tych na Binance; jeśli nie da się połączyć z żadnym źródłem, strona pokazuje błąd zamiast zgadywanej liczby.</p>\n<p>Etykiety tekstowe (Strach, Chciwość itd.) odpowiadają klasyfikacji CMC: 0–19 skrajny strach, 20–39 strach, 40–59 neutralnie, 60–79 chciwość i 80–100 skrajna chciwość; kolory na tarczy, pasma na wykresie i legenda używają dokładnie tych pięciu stref, więc etykieta i kolor zawsze wskazują tę samą strefę.</p>\n<p>Jeszcze jedna rzecz: kilka indeksów kryptowalut nosi nazwę Fear &amp; Greed, w tym indeks alternative.me, z którego ta strona korzystała wcześniej. Każdy ma własne dane wejściowe i granice stref, więc tego samego dnia mogą dawać różne liczby – w ostatnim roku oba różniły się średnio o około 7.7 punktu. Przy porównaniu z liczbą na Binance należy zestawiać ją z indeksem CMC, tak jak na tej stronie.</p>\n\n<h2 id=\"how-it-differs-from-cnn-s-fear-amp-greed-index\">Czym różni się od indeksu strachu i chciwości CNN</h2>\n<p>CNN publikuje indeks o tej samej nazwie, który mierzy <b>amerykańskie akcje</b>, zbudowany z siedmiu zupełnie innych danych wejściowych: wskaźnika put/call, indeksu zmienności VIX, popytu na obligacje śmieciowe, momentum S&amp;P 500, szerokości rynku, popytu na bezpieczne przystanie i siły cen akcji. Oba indeksy nie są wymienne; ta strona śledzi wyłącznie wersję dla kryptowalut.</p>\n\n<h2 id=\"sentiment-and-your-trading-costs\">Nastroje a koszty handlu</h2>\n<p>Odczyty ekstremalne zwykle zbiegają się ze wzrostem wolumenu obrotu – a wraz z nim ze wzrostem opłat, które się płaci. Niezależnie od tego, czy rynek jest pełen strachu, czy chciwości, część opłat płaconych na powiązanej giełdzie nadal <b>wraca w postaci zwrotu przez BackComTrader</b>. Stawkę na każdej z giełd pokazuje <a href=\"/pl/exchange\">lista giełd kryptowalut ze zwrotami</a>.</p>\n<p>Okresy silnych emocji zwykle oznaczają też więcej transakcji, a każda dodatkowa transakcja podnosi rachunek: opłaty są pewne, zyski nie. Ustalenie ryzyka na transakcję, zanim spojrzy się na wskaźnik, chroni przed tym, by nastrój tłumu nie wepchnął do zbyt dużych pozycji; <a href=\"/pl/crypto-position-size-calculator-guide\">poradnik o wielkości pozycji w kryptowalutach</a> pokazuje wzór wraz z przykładami obliczeń.</p>",
+ "faq": {
+  "id": "cau-hoi-thuong-gap",
+  "h2": "Najczęściej zadawane pytania",
+  "items": [
+   {
+    "q": "Jak często indeks jest aktualizowany?",
+    "a": "CoinMarketCap przelicza indeks mniej więcej co 15 minut, całą dobę. Serwer tej witryny pobiera każdą nową wartość tuż po jej publikacji przez CMC, a otwarta strona odświeża się co 5 minut, więc widoczna liczba zwykle spóźnia się za źródłem tylko o kilka minut. Czas aktualizacji widać tuż pod wskaźnikiem."
+   },
+   {
+    "q": "Czy dotyczy Forexu lub akcji?",
+    "a": "Nie. Ten indeks dotyczy wyłącznie rynku kryptowalut. Dla akcji amerykańskich istnieje indeks CNN o tej samej nazwie i innej metodologii; dla Forexu nie ma powszechnie uznanego odpowiednika."
+   },
+   {
+    "q": "Przy jakiej wartości należy kupować?",
+    "a": "Nie ma stałego progu. Długotrwały skrajny strach historycznie zbiegał się z dołkami rynku, ale „często” nie znaczy „zawsze” – w 2022 roku nastroje na rynku przez miesiące pozostawały w strefie strachu, a ceny nadal spadały. Indeks jest punktem odniesienia, a nie poradą inwestycyjną; warto łączyć go z własną analizą i doborem wielkości pozycji."
+   },
+   {
+    "q": "Dlaczego liczba różni się od tej na innych stronach?",
+    "a": "Kilka indeksów kryptowalut nosi tę samą nazwę, a każdy ma własne dane wejściowe i granice stref – na przykład indeks alternative.me, z którego ta strona korzystała wcześniej i który w ostatnim roku różnił się od indeksu CMC średnio o około 7.7 punktu. Liczba na tej stronie to CMC Crypto Fear and Greed Index z CoinMarketCap, ten sam indeks, który pokazuje Binance, więc przy porównaniu z Binance należy zestawiać go z indeksem CMC."
+   },
+   {
+    "q": "Czy można zobaczyć historię dłuższą niż 30 dni?",
+    "a": "Tak. Wykres otwiera się na 30 dniach; dotknij zakładki 1 rok, aby zobaczyć cały rok, lub 7 dni, aby zobaczyć ostatni tydzień. Panel porównawczy podaje też roczne maksimum i minimum z datami. Jeśli do analiz potrzebna jest dłuższa seria, strona indeksu w CoinMarketCap oferuje widok całej historii."
+   },
+   {
+    "q": "Jaki jest dziś krypto indeks strachu i chciwości?",
+    "a": "Duża liczba na wskaźniku u góry tej strony to ostatni odczyt CMC Crypto Fear and Greed Index, z czasem aktualizacji (UTC+7) tuż pod nią. To ten sam indeks, który wyświetla Binance, więc oba zwykle się zgadzają, różniąc się tylko wtedy, gdy jedna ze stron nie pobrała jeszcze ostatniej aktualizacji. Panel obok wskaźnika podaje wczoraj, zeszły tydzień i zeszły miesiąc dla porównania."
+   },
+   {
+    "q": "Jakie były najwyższe i najniższe odczyty w ostatnim roku?",
+    "a": "Panel porównawczy obok wskaźnika pokazuje roczne maksimum i roczne minimum z datami ich osiągnięcia, na podstawie dziennych wartości CMC z ostatnich 365 dni (bez odczytu na żywo) – tak samo jak na stronie CoinMarketCap. Przełącz wykres na zakładkę 1 rok, aby zobaczyć, gdzie te punkty leżą w roku; nagłówek wykresu podaje też średnią."
+   }
+  ]
+ },
+ "app": {
+  "eyebrow": "Aplikacja BackComTrader",
+  "title": "Śledź zwroty każdego dnia",
+  "text": "Każdy zwrot widać według brokera i dnia. Portfel i wypłaty w jednym miejscu.",
+  "cta": "Otwórz aplikację BackComTrader",
+  "href": "/app/register"
+ },
+ "more": {
+  "title": "Więcej narzędzi",
+  "items": [
+   {
+    "href": "/pl/tools/forex-market-hours",
+    "label": "Godziny sesji Forex",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z\"></path><path d=\"M12 7v5l3 2\"></path></svg>"
+   },
+   {
+    "href": "/pl/tools/position-size-calculator",
+    "label": "Kalkulator wielkości pozycji",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h12v18H6z\"></path><path d=\"M9 7h6\"></path><path d=\"M9 11h.01\"></path><path d=\"M12 11h.01\"></path><path d=\"M15 11h.01\"></path><path d=\"M9 14.5h.01\"></path><path d=\"M12 14.5h.01\"></path><path d=\"M15 14.5h.01\"></path><path d=\"M9 18h6\"></path></svg>"
+   },
+   {
+    "href": "/pl/tools/economic-calendar",
+    "label": "Kalendarz ekonomiczny",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v15H4z\"></path><path d=\"M8 3v4\"></path><path d=\"M16 3v4\"></path><path d=\"M4 10h16\"></path><path d=\"M8 14h3\"></path><path d=\"M8 17h6\"></path></svg>"
+   },
+   {
+    "href": "/pl/tools/candlestick-patterns",
+    "label": "Formacje świecowe",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 3v3\"></path><path d=\"M8 15v6\"></path><path d=\"M16 4v5\"></path><path d=\"M16 17v3\"></path><path d=\"M5 6h6v9H5z\"></path><path d=\"M13 9h6v8h-6z\"></path></svg>"
+   },
+   {
+    "href": "/pl/so-sanh-hoan-phi-cac-san",
+    "label": "Porównanie zwrotów u brokerów",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"></path><path d=\"M6 17v-6\"></path><path d=\"M11 17V6\"></path><path d=\"M16 17v-9\"></path><path d=\"M20 17v-3\"></path></svg>"
+   },
+   {
+    "href": "/pl/tools/account-checker",
+    "label": "Sprawdzanie konta",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>"
+   }
+  ],
+  "all": {
+   "label": "Zobacz wszystkie narzędzia",
+   "href": "/pl/tools"
+  }
+ },
+ "toc": {
+  "label": "Spis treści",
+  "items": [
+   {
+    "href": "#how-to-use",
+    "label": "Jak czytać krypto indeks strachu i chciwości"
+   },
+   {
+    "href": "#what-is-the-fear-amp-greed-index",
+    "label": "Czym jest indeks strachu i chciwości?"
+   },
+   {
+    "href": "#how-is-it-calculated",
+    "label": "Jak jest obliczany?"
+   },
+   {
+    "href": "#how-to-read-the-gauge",
+    "label": "Jak czytać wskaźnik"
+   },
+   {
+    "href": "#crypto-fear-amp-greed-index-history-since-2018",
+    "label": "Historia krypto indeksu strachu i chciwości"
+   },
+   {
+    "href": "#three-ways-traders-use-it",
+    "label": "Trzy sposoby, w jakie traderzy z niego korzystają"
+   },
+   {
+    "href": "#limitations",
+    "label": "Ograniczenia"
+   },
+   {
+    "href": "#where-the-numbers-on-this-page-come-from",
+    "label": "Skąd pochodzą liczby na tej stronie"
+   },
+   {
+    "href": "#how-it-differs-from-cnn-s-fear-amp-greed-index",
+    "label": "Czym różni się od indeksu strachu i chciwości CNN"
+   },
+   {
+    "href": "#sentiment-and-your-trading-costs",
+    "label": "Nastroje a koszty handlu"
+   }
+  ]
+ }
+}

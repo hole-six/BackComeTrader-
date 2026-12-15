@@ -1,0 +1,247 @@
+{
+ "title": "Bezpłatne narzędzia Forex: kalendarz ekonomiczny, wielkość lota | BackComTrader",
+ "description": "6 bezpłatnych narzędzi Forex bez rejestracji: kalendarz ekonomiczny, kalkulator wielkości pozycji, godziny sesji, formacje świecowe, indeks strachu i chciwości oraz stawki zwrotów.",
+ "crumbAria": "Narzędzia",
+ "crumbs": [
+  {
+   "label": "Start",
+   "href": "/pl"
+  },
+  {
+   "label": "Narzędzia",
+   "href": null
+  }
+ ],
+ "eyebrow": "7 bezpłatnych narzędzi",
+ "h1": "Bezpłatne narzędzia Forex dla traderów",
+ "lead": "Zestaw bezpłatnych narzędzi, które pomagają przygotować się przed sesją i w jej trakcie: sprawdź kalendarz wiadomości, wybierz godziny z dużą płynnością, dobierz wielkość pozycji do ryzyka, rozpoznawaj formacje świecowe i porównuj zwroty u brokerów. Działa w przeglądarce, bez rejestracji.",
+ "chips": [
+  {
+   "text": "Bezpłatnie, bez rejestracji",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12.5 4.5 4.5L19 7\"></path></svg>"
+  },
+  {
+   "text": "Działa w przeglądarce",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12.5 4.5 4.5L19 7\"></path></svg>"
+  },
+  {
+   "text": "Działa na urządzeniach mobilnych",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12.5 4.5 4.5L19 7\"></path></svg>"
+  }
+ ],
+ "ctas": [
+  {
+   "href": "/pl/tools/economic-calendar",
+   "label": "Otwórz kalendarz ekonomiczny",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 6l6 6-6 6\"></path></svg>"
+  },
+  {
+   "href": "#cong-cu",
+   "label": "Zobacz wszystkie narzędzia",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 5v14\"></path><path d=\"m6 13 6 6 6-6\"></path></svg>"
+  }
+ ],
+ "secs": [
+  {
+   "id": "cong-cu",
+   "h2": "Wybierz narzędzie według potrzeb",
+   "p": "Każde narzędzie odpowiada za jedno zadanie w rutynie handlowej."
+  },
+  {
+   "id": "",
+   "h2": "5-krokowa rutyna przed każdą transakcją",
+   "p": "Korzystaj z narzędzi po kolei, aby ograniczyć impulsywne wejścia."
+  },
+  {
+   "id": "",
+   "h2": "Powiązane poradniki",
+   "p": ""
+  },
+  {
+   "id": "cau-hoi-thuong-gap",
+   "h2": "Najczęściej zadawane pytania",
+   "p": "Brak odpowiedzi na pytanie? Napisz do zespołu wsparcia BackComTrader przez Telegram lub WhatsApp."
+  }
+ ],
+ "groups": [
+  {
+   "h3": "Śledź rynek",
+   "p": "Poznaj ważne wiadomości i najbardziej płynne godziny z wyprzedzeniem.",
+   "cards": [
+    {
+     "href": "/pl/tools/economic-calendar",
+     "img": "/tools/forex-economic-calendar-news-events-768x432.jpg",
+     "alt": "Kalendarz ekonomiczny z wydarzeniami wpływającymi na rynek",
+     "icon": "",
+     "title": "Kalendarz ekonomiczny",
+     "text": "Wydarzenia ekonomiczne na dziś i kolejne 30 dni: NFP, CPI, FOMC. Filtruj według ważności i waluty.",
+     "open": "Otwórz narzędzie"
+    },
+    {
+     "href": "/pl/tools/forex-market-hours",
+     "img": "/tools/forex-market-hours-sessions-clock-768x432.jpg",
+     "alt": "Zegar godzin sesji Forex z sesjami w Sydney, Tokio, Londynie i Nowym Jorku",
+     "icon": "",
+     "title": "Godziny sesji Forex",
+     "text": "Godziny otwarcia i zamknięcia sesji w Sydney, Tokio, Londynie i Nowym Jorku w wybranej strefie czasowej, z odliczaniem i nakładaniem się sesji.",
+     "open": "Otwórz narzędzie"
+    },
+    {
+     "href": "/pl/tools/fear-greed-index",
+     "img": "/tools/crypto-fear-greed-index-gauge-768x432.jpg",
+     "alt": "Wskaźnik krypto indeksu strachu i chciwości",
+     "icon": "",
+     "title": "Indeks strachu i chciwości",
+     "text": "Dzisiejszy nastrój na rynku kryptowalut, aktualizowany codziennie, z 30-dniową historią i wskazówkami, jak go czytać.",
+     "open": "Otwórz narzędzie"
+    }
+   ]
+  },
+  {
+   "h3": "Zarządzanie ryzykiem i analiza",
+   "p": "Wchodź z właściwą wielkością pozycji i czytaj sygnały cenowe.",
+   "cards": [
+    {
+     "href": "/pl/tools/position-size-calculator",
+     "img": "/tools/forex-position-size-calculator-lot-risk-768x432.jpg",
+     "alt": "Kalkulator wielkości pozycji Forex: wielkość lota na podstawie ryzyka w % i stop loss",
+     "icon": "",
+     "title": "Kalkulator wielkości pozycji",
+     "text": "Wpisz saldo, ryzyko w % i stop loss, aby otrzymać właściwą wielkość lota dla EURUSD, USDJPY i złota według zasady 1%.",
+     "open": "Otwórz narzędzie"
+    },
+    {
+     "href": "/pl/tools/candlestick-patterns",
+     "img": "/tools/forex-candlestick-patterns-flashcards-768x432.jpg",
+     "alt": "Fiszki z formacjami świecowymi: Doji, Młot, Objęcie hossy, Spadająca gwiazda",
+     "icon": "",
+     "title": "Formacje świecowe",
+     "text": "44 formacje świecowe i 9 formacji wykresowych w formie fiszek: znaczenie, przykłady, stop loss i take profit.",
+     "open": "Otwórz narzędzie"
+    }
+   ]
+  },
+  {
+   "h3": "Obniż koszty handlu",
+   "p": "Odzyskuj część kosztu każdej transakcji dzięki zwrotom.",
+   "cards": [
+    {
+     "href": "/pl/so-sanh-hoan-phi-cac-san",
+     "img": "/tools/compare-forex-broker-rebates-768x432.jpg",
+     "alt": "Porównanie zwrotów u brokerów Forex obok siebie – znajdź najlepszą stawkę",
+     "icon": "",
+     "title": "Porównanie zwrotów u brokerów",
+     "text": "Maksymalne zwroty u Exness, XM, HFM, Vantage, ECMarkets i innych brokerów – posortowane i aktualizowane automatycznie.",
+     "open": "Otwórz narzędzie"
+    },
+    {
+     "href": "/pl/tools/account-checker",
+     "img": "",
+     "alt": "",
+     "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>",
+     "title": "Sprawdzanie konta",
+     "text": "Czy konto jest przypisane do BackComTrader?",
+     "open": "Otwórz narzędzie"
+    },
+    {
+     "app": true,
+     "href": "/app/register",
+     "eyebrow": "Aplikacja BackComTrader",
+     "title": "Sprawdzaj zwroty w aplikacji BackComTrader",
+     "text": "Zobacz, czy konto jest połączone z BackComTrader, i śledź zwroty według brokera i dnia.",
+     "cta": "Otwórz aplikację BackComTrader"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "n": "01",
+   "h3": "Sprawdź wiadomości",
+   "p": "Unikaj wejść tuż przed publikacją NFP, CPI lub FOMC.",
+   "href": "/pl/tools/economic-calendar",
+   "link": "Kalendarz ekonomiczny"
+  },
+  {
+   "n": "02",
+   "h3": "Wybierz sesję",
+   "p": "Handluj, gdy rynek jest płynny, zwłaszcza w czasie nakładania się sesji.",
+   "href": "/pl/tools/forex-market-hours",
+   "link": "Godziny sesji Forex"
+  },
+  {
+   "n": "03",
+   "h3": "Dobierz wielkość pozycji",
+   "p": "Utrzymuj maksymalną stratę na transakcję w okolicach 1% salda.",
+   "href": "/pl/tools/position-size-calculator",
+   "link": "Kalkulator wielkości pozycji"
+  },
+  {
+   "n": "04",
+   "h3": "Potwierdź sygnał",
+   "p": "Przed wejściem sprawdź formacje świecowe na kluczowych poziomach cen.",
+   "href": "/pl/tools/candlestick-patterns",
+   "link": "Formacje świecowe"
+  },
+  {
+   "n": "05",
+   "h3": "Obniż koszt",
+   "p": "Handluj u brokera ze zwrotami, aby odzyskać część kosztu każdej transakcji.",
+   "href": "/pl/so-sanh-hoan-phi-cac-san",
+   "link": "Porównanie zwrotów u brokerów"
+  }
+ ],
+ "guides": [
+  {
+   "href": "/pl/forex-money-management-1-percent-rule-lot-size",
+   "cat": "Ryzyko i psychologia",
+   "color": "rgb(134, 239, 172)",
+   "title": "Zarządzanie kapitałem na Forex: wzór reguły 1% i obliczanie wielkości lota",
+   "with": "Powiązane: Kalkulator wielkości pozycji"
+  },
+  {
+   "href": "/pl/what-is-fomc-meeting-schedule-2026",
+   "cat": "Analiza fundamentalna",
+   "color": "rgb(255, 107, 96)",
+   "title": "Czym jest FOMC? Harmonogram posiedzeń na 2026 rok i jak je wykorzystać w tradingu",
+   "with": "Powiązane: Kalendarz ekonomiczny"
+  },
+  {
+   "href": "/pl/what-is-nonfarm-payrolls-how-to-read-nfp",
+   "cat": "Analiza fundamentalna",
+   "color": "rgb(255, 107, 96)",
+   "title": "Czym jest raport Nonfarm Payrolls? Jak czytać amerykański raport NFP",
+   "with": "Powiązane: Kalendarz ekonomiczny"
+  }
+ ],
+ "faq": {
+  "h2": "Najczęściej zadawane pytania",
+  "p": "Brak odpowiedzi na pytanie? Napisz do zespołu wsparcia BackComTrader przez Telegram lub WhatsApp.",
+  "items": [
+   {
+    "q": "Czy narzędzia BackComTrader są bezpłatne?",
+    "a": "Tak. Wszystkie 7 narzędzi jest bezpłatnych i działa w przeglądarce, bez konieczności zakładania konta."
+   },
+   {
+    "q": "Z jakiej strefy czasowej korzysta kalendarz ekonomiczny?",
+    "a": "Polska wersja kalendarza pokazuje godziny w strefie czasowej przeglądarki i podaje, której strefy używa. Przy każdym wydarzeniu widać poziom ważności, prognozę i poprzedni odczyt."
+   },
+   {
+    "q": "Na czym polega reguła 1% przy ustalaniu wielkości pozycji?",
+    "a": "W każdej transakcji ryzykuje się najwyżej 1% salda. Kalkulator dzieli tę kwotę przez odległość stop lossa i wartość pipsa, aby obliczyć wielkość lota."
+   },
+   {
+    "q": "Czy godziny sesji uwzględniają zmianę czasu na letni?",
+    "a": "Tak. Godziny sesji automatycznie uwzględniają harmonogramy czasu letniego w Australii, Wielkiej Brytanii i USA."
+   },
+   {
+    "q": "Gdzie sprawdzić zwroty?",
+    "a": "W aplikacji BackComTrader: sprawdź, czy konto jest połączone z BackComTrader, i zobacz zwroty według brokera i dnia."
+   }
+  ]
+ },
+ "marketNow": {
+  "title": "Rynek w tej chwili",
+  "top": "Najwyższy zwrot$38/lotECMarkets · XAUUSD"
+ }
+}

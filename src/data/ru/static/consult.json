@@ -1,0 +1,108 @@
+{
+ "locale": "ru",
+ "copy": {
+  "team": "Команда BackComTrader",
+  "tag": "Бесплатная персональная консультация",
+  "title": "Получите бесплатную консультацию по ребейтам",
+  "intro": "Оставьте свои данные, и мы поможем активировать ребейт на счёте, которым вы уже пользуетесь.",
+  "close": "Закрыть",
+  "chatTitle": "Удобнее в чате? Напишите нам напрямую:",
+  "channels": [
+   {
+    "name": "Telegram",
+    "href": "/ru/go/telegram",
+    "icon": "/brand/support/telegram.svg",
+    "newTab": true
+   },
+   {
+    "name": "WhatsApp",
+    "href": "/ru/go/whatsapp",
+    "icon": "/brand/support/whatsapp.svg",
+    "newTab": true
+   },
+   {
+    "name": "Email",
+    "href": "mailto:backcomtrader.vn@gmail.com",
+    "icon": null,
+    "newTab": false
+   }
+  ],
+  "trust": [
+   {
+    "val": "10K+",
+    "label": "Трейдеров уже с нами"
+   },
+   {
+    "val": "3",
+    "label": "Брокера-партнёра с ребейтами"
+   }
+  ],
+  "form": {
+   "labels": {
+    "name": "Ваше имя",
+    "email": "Email",
+    "phone": "Номер телефона",
+    "telegram": "Telegram (если есть)",
+    "exchange": "Ваш брокер или биржа"
+   },
+   "placeholders": {
+    "name": "Алексей Морозов",
+    "email": "you@email.com",
+    "phone": "+1 555 123 4567",
+    "telegram": "@username",
+    "exchange": "Выберите брокера или биржу"
+   },
+   "exchangeGroups": [
+    {
+     "label": "Forex-брокеры",
+     "options": [
+      "Exness",
+      "XM",
+      "Vantage",
+      "HFM",
+      "IC Markets",
+      "EC Markets",
+      "VT Markets",
+      "Ultima Markets",
+      "Tickmill",
+      "TMGM"
+     ]
+    },
+    {
+     "label": "Криптобиржи",
+     "options": [
+      "Binance",
+      "Bybit",
+      "OKX",
+      "BingX",
+      "Bitget",
+      "MEXC",
+      "Gate.io",
+      "KuCoin",
+      "Bitunix"
+     ]
+    }
+   ],
+   "otherExchange": "Другой брокер или биржа",
+   "submit": "Получить ребейт",
+   "sending": "Отправка…",
+   "errors": {
+    "required": "Заполните это поле.",
+    "name": "Введите 1–80 символов, без ссылок.",
+    "email": "Введите корректный адрес email.",
+    "phone": "Номер телефона должен содержать 6–15 цифр.",
+    "telegram": "Введите корректное имя пользователя Telegram (до 64 символов, без ссылок).",
+    "exchange": "Выберите брокера или биржу из списка.",
+    "tooFast": "Слишком быстро. Нажмите кнопку ещё раз.",
+    "tooMany": "Слишком много попыток. Повторите через несколько минут или напишите нам напрямую.",
+    "failed": "Не удалось отправить ваши данные. Повторите попытку или напишите нам напрямую."
+   },
+   "note": {
+    "text": "Мы используем эти данные только для помощи с ребейтами.",
+    "link": "Политика конфиденциальности",
+    "href": "/ru/privacy-policy"
+   }
+  }
+ },
+ "source": "page"
+}

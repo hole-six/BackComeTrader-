@@ -1,0 +1,210 @@
+{
+ "title": "Índice de Miedo y Codicia cripto hoy e historial | BackComTrader",
+ "description": "Siga hoy el Índice de Miedo y Codicia de las criptomonedas de CoinMarketCap, el mismo que muestra Binance: un medidor de 0–100 que se actualiza cada 15 minutos aproximadamente, con un gráfico de 1 año.",
+ "crumbs": [
+  {
+   "label": "Inicio",
+   "href": "/es"
+  },
+  {
+   "label": "Herramientas",
+   "href": "/es/tools"
+  },
+  {
+   "label": "Índice de Miedo y Codicia cripto hoy",
+   "href": null
+  }
+ ],
+ "crumbAria": "Herramientas",
+ "h1": "Índice de Miedo y Codicia cripto hoy",
+ "badge": "",
+ "lead": "Consulte el Índice de Miedo y Codicia de las criptomonedas de hoy según CoinMarketCap, el mismo que muestra Binance, en un medidor en vivo de 0–100; compárelo con ayer, la semana pasada y el mes pasado, y revise el gráfico histórico de 1 año.",
+ "howto": {
+  "label": "Cómo se usa",
+  "href": "#how-to-use"
+ },
+ "toolAttr": "fear-greed",
+ "guide": {
+  "id": "how-to-use",
+  "h2": "Cómo leer el Índice de Miedo y Codicia de las criptomonedas",
+  "intro": [
+   "<p>Esta herramienta muestra si el sentimiento del mercado cripto se inclina hoy hacia el miedo o hacia la codicia, en una escala de 0–100, con cuatro puntos de comparación, el máximo y el mínimo de 1 año y un gráfico histórico. No hay nada que introducir: la lectura se carga con la página y se interpreta en menos de un minuto.</p>"
+  ],
+  "steps": [
+   {
+    "num": "01",
+    "h3": "Lea el número y la zona",
+    "html": "<p>El medidor es un semicírculo de 0–100 dividido en cinco zonas de color, que van del lado del miedo, a la izquierda, al lado de la codicia, a la derecha. La aguja y el número grande muestran la última lectura, de 0 (miedo extremo) a 100 (codicia extrema); la palabra de debajo, como <strong>Miedo</strong>, es la etiqueta de la zona según la propia clasificación de CoinMarketCap.</p>",
+    "img": "/anh/cong-cu/fear-greed-index-reading-on-the-gauge-1280.webp",
+    "alt": "Medidor de Miedo y Codicia resaltado: un semicírculo de 0–100 con cinco zonas de color, la aguja, la lectura grande y la etiqueta de la zona",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "02",
+    "h3": "Compruebe la hora de actualización y la fuente",
+    "html": "<p>Justo debajo de la etiqueta, la línea <strong>Actualizado HH:MM, D mes AAAA (UTC+7)</strong> indica cuándo calculó CoinMarketCap la lectura que está viendo, seguida de <strong>Fuente: CoinMarketCap · el mismo índice que muestra Binance</strong>. CMC recalcula el índice cada 15 minutos aproximadamente, por lo que la hora de actualización suele tener solo unos minutos de antigüedad. Si la fuente no ha publicado ningún valor nuevo en más de 2 horas, aparece un aviso ámbar para que sepa que está viendo una lectura más antigua.</p>",
+    "img": "/anh/cong-cu/fear-greed-index-data-date-line-1280.webp",
+    "alt": "La línea de la hora de actualización y la línea Fuente: CoinMarketCap · el mismo índice que muestra Binance, justo debajo del medidor, resaltadas",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "03",
+    "h3": "Compare cuatro momentos",
+    "html": "<p>El panel junto al medidor (debajo de él en un móvil) enumera <strong>Ahora</strong>, <strong>Ayer</strong>, <strong>La semana pasada</strong> y <strong>El mes pasado</strong>, cada uno con una etiqueta de color, su valor y el cambio respecto a ahora (“+3”, por ejemplo). Ayer, la semana pasada y el mes pasado son los valores diarios de CMC de hace 1, 7 y 30 días, los mismos puntos que muestra la propia página de CoinMarketCap. Debajo están el <strong>Máximo de 1 año</strong> y el <strong>Mínimo de 1 año</strong> con sus fechas, tomados de los valores diarios de los últimos 365 días (sin contar la lectura en vivo). Leerlos en conjunto le indica si el sentimiento se está calentando o enfriando y lo cerca que está de los extremos del año, en lugar de juzgar un solo número.</p>",
+    "img": "/anh/cong-cu/fear-greed-index-four-comparison-points-1280.webp",
+    "alt": "Panel de comparación resaltado: Ahora, Ayer, La semana pasada y El mes pasado, cada uno con etiqueta, valor y cambio, y debajo el máximo y el mínimo de 1 año con sus fechas",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "04",
+    "h3": "Ubique el valor en las cinco zonas",
+    "html": "<p>La leyenda usa las cinco zonas de la propia CoinMarketCap: <strong>Miedo extremo</strong> 0–19, <strong>Miedo</strong> 20–39, <strong>Neutral</strong> 40–59, <strong>Codicia</strong> 60–79 y <strong>Codicia extrema</strong> 80–100. Sitúe en ella el número actual para ver si está cerca de un límite o en pleno centro de una zona.</p>",
+    "img": "/anh/cong-cu/fear-greed-index-five-zone-legend-1280.webp",
+    "alt": "Leyenda de cinco zonas resaltada: Miedo extremo 0–19, Miedo 20–39, Neutral 40–59, Codicia 60–79, Codicia extrema 80–100",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "05",
+    "h3": "Siga la tendencia en el gráfico histórico",
+    "html": "<p>El gráfico histórico tiene tres pestañas: <strong>7D</strong>, <strong>30D</strong> (la predeterminada) y <strong>1A</strong>. La línea recorre cinco bandas de zona de color, con un valor diario de CMC por día y la lectura actual como último punto. El encabezado muestra <strong>Máximo</strong> · <strong>Mínimo</strong> · <strong>Promedio</strong> del rango seleccionado; pase el cursor (en un ordenador) o toque (en un móvil) cualquier punto para ver su fecha, su valor y su etiqueta.</p>",
+    "img": "/anh/cong-cu/fear-greed-index-30-day-trend-chart-1280.webp",
+    "alt": "Gráfico histórico resaltado en la pestaña 30D, con la línea sobre cinco bandas de zona de color y, encima, las pestañas 7D, 30D y 1A y Máximo · Mínimo · Promedio",
+    "w": "1280",
+    "h": "800"
+   }
+  ],
+  "tipsLabel": "Consejos",
+  "tips": "<li>La etiqueta de texto sigue la propia clasificación de CoinMarketCap, y los colores del medidor, las bandas del gráfico y la leyenda usan esa misma escala de cinco zonas, por lo que etiqueta, color y leyenda siempre señalan la misma zona. Una lectura justo en un límite (39 o 40, por ejemplo) puede pasar a la zona siguiente tras una sola actualización, así que no dé demasiada importancia a un movimiento de uno o dos puntos.</li><li>La dirección y la duración importan más que cualquier lectura aislada: varios días en la misma zona dicen más que un pico de un día que se revierte al siguiente.</li><li>El índice refleja el sentimiento general de las criptomonedas a partir de las mayores monedas, sobre todo datos de Bitcoin y Ethereum, así que dice poco de una altcoin concreta y nada de Forex ni del oro. Los grandes datos macroeconómicos pueden cambiar el sentimiento en un día, por lo que conviene consultar también el <a href=\"/es/tools/economic-calendar\">Calendario económico</a>.</li><li>Es un indicador de referencia, no una señal de compra ni de venta. Si opera guiándose por él, dimensione cada posición según el riesgo que pueda asumir, como se explica en la <a href=\"/es/crypto-position-size-calculator-guide\">guía de tamaño de posición en cripto</a>.</li>"
+ },
+ "tocTitle": "Índice",
+ "article": "<h2 id=\"what-is-the-fear-amp-greed-index\">¿Qué es el Índice de Miedo y Codicia?</h2>\n<p>El Índice de Miedo y Codicia resume el ánimo del <b>mercado cripto</b> en un único número de 0 a 100. Cerca de 0, el mercado está en miedo extremo: ventas de pánico, capitulación; cerca de 100, está en codicia extrema: todos compran por miedo a quedarse fuera. La versión de esta página es el CMC Crypto Fear and Greed Index, calculado por CoinMarketCap y mostrado también en Binance; se construye con datos de las mayores criptomonedas, en los que Bitcoin y Ethereum tienen el papel principal porque marcan el tono de todo el mercado. También lo verá llamado medidor de miedo cripto o termómetro del sentimiento cripto; tenga en cuenta que otros proveedores publican índices con el mismo nombre y con sus propias fórmulas (véase la sección sobre el origen de los datos más abajo).</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/fear-greed-index-gauge-0-to-100-scale-1280.webp\" width=\"1280\" height=\"841\" alt=\"Medidor de Miedo y Codicia cripto de hoy: un semicírculo de 0–100 con cinco zonas de color, la aguja, la lectura grande y la etiqueta de la zona\"><figcaption>El medidor de esta página: la aguja y el número grande muestran la última lectura, y la etiqueta de debajo indica su zona en la escala de 0–100.</figcaption></figure>\n<p>La idea se remonta a una frase de Warren Buffett: <b>“sea temeroso cuando los demás sean codiciosos, y codicioso cuando los demás sean temerosos”.</b> La emoción de la multitud tiende a exagerar la realidad, así que los momentos en que el medidor se pega a uno de los extremos de la escala suelen coincidir con un giro inminente del mercado, aunque no siempre, como muestra el historial de más abajo.</p>\n\n<h2 id=\"how-is-it-calculated\">¿Cómo se calcula?</h2>\n<p>Según la metodología de CoinMarketCap, el índice combina cinco grupos de datos mediante su propio sistema de ponderación; CMC no publica el peso de cada grupo:</p>\n<ul>\n<li><b>Impulso del precio</b>: la evolución del precio de las 10 principales criptomonedas por capitalización de mercado, sin contar las stablecoins.</li>\n<li><b>Volatilidad</b>: los índices de volatilidad implícita de Volmex (BVIV y EVIV) para Bitcoin y Ethereum, que miden la volatilidad que el mercado espera para los próximos 30 días.</li>\n<li><b>Mercado de derivados</b>: la relación put/call de las opciones sobre Bitcoin y Ethereum, que muestra cuánto pagan los traders por asegurarse contra una caída.</li>\n<li><b>Composición del mercado</b>: el Stablecoin Supply Ratio (SSR), que compara la capitalización de mercado de Bitcoin con la oferta de stablecoins en circulación.</li>\n<li><b>Datos propios de CMC</b>: búsquedas de palabras clave de tendencias sociales y métricas de participación de los usuarios en CoinMarketCap.</li>\n</ul>\n\n<h2 id=\"how-to-read-the-gauge\">Cómo leer el medidor</h2>\n<p>El dial de arriba divide la escala en cinco zonas: <b>0–19 miedo extremo</b>, <b>20–39 miedo</b>, <b>40–59 neutral</b>, <b>60–79 codicia</b>, <b>80–100 codicia extrema</b>, la misma clasificación que usa CoinMarketCap para sus etiquetas. Rara vez importa una sola lectura, sino <b>la dirección y la duración</b>: un mercado que lleva semanas en codicia extrema es muy distinto de uno que ayer se disparó hasta ahí y hoy ha retrocedido. El gráfico histórico de arriba, con sus pestañas 7D, 30D y 1A, existe precisamente para responder a esa pregunta.</p>\n<p class=\"bct-tip\">Grandes desplomes como el de marzo de 2020, cuando los mercados se hundieron al comienzo de la pandemia, llevaron el sentimiento cripto al pánico total, mientras que el máximo del mercado alcista de principios de 2021 llegó con una codicia eufórica. En ambos casos la multitud se equivocó justo en el extremo.</p>\n<p>El sentimiento también tiende a oscilar en torno a las grandes publicaciones macroeconómicas de EE. UU., como el <a href=\"/es/what-is-cpi-impact-on-forex-gold-crypto\">CPI</a> y las <a href=\"/es/how-nonfarm-news-affects-gold-forex-bitcoin\">nóminas no agrícolas (NFP)</a>, y el índice puede saltar una zona entera en un día. Por eso muchos traders mantienen abierto el <a href=\"/es/tools/economic-calendar\">calendario económico</a> junto al medidor: le indica de dónde viene un cambio brusco de color.</p>\n\n<h2 id=\"crypto-fear-amp-greed-index-history-since-2018\">Historial del Índice de Miedo y Codicia cripto</h2>\n<p>Además de la lectura que recalcula a lo largo del día, CoinMarketCap guarda un valor por día, fijado a las 00:00 UTC. El gráfico de esta página se construye con esos valores diarios, con la lectura actual añadida como último punto, de modo que la línea histórica siempre enlaza con el número del medidor. Tres pestañas fijan el rango: <b>7D</b> para ver cómo ha girado el sentimiento durante la última semana, <b>30D</b> (la predeterminada) para la tendencia del mes y <b>1A</b> para juzgar si la lectura actual es alta o baja en el último año.</p>\n<p>Detrás de la línea hay cinco bandas de color que corresponden a las cinco zonas de CMC, de modo que de un vistazo se sabe en qué zona ha estado el mercado y durante cuánto tiempo. El encabezado muestra <b>Máximo · Mínimo · Promedio</b> del rango seleccionado; pase el cursor sobre un punto en un ordenador, o tóquelo en un móvil, para ver su fecha, su valor y su etiqueta. El máximo y el mínimo de 1 año, con las fechas en que se alcanzaron, también aparecen en el panel de comparación junto al medidor.</p>\n<p>La lección más clara del historial del sentimiento cripto es que el mercado puede permanecer en un extremo de la escala durante semanas o incluso meses: durante el mercado bajista de 2022, el sentimiento estuvo en miedo la mayor parte del año. Por eso, una sola visita a una zona extrema no basta para anunciar un giro; contrástela con la vista de 1 año antes de sacar conclusiones. El gráfico de esta página conserva un año de historial; si necesita una serie más larga para investigar, la página del índice en CoinMarketCap ofrece una vista de todo su historial.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/fear-greed-index-30-day-history-chart-1280.webp\" width=\"1280\" height=\"315\" alt=\"Gráfico histórico de Miedo y Codicia en la pestaña 30D, con la línea diaria sobre cinco bandas de zona de color y, encima, Máximo · Mínimo · Promedio\"><figcaption>El gráfico histórico de esta página en su pestaña predeterminada 30D: un valor diario de CMC por día, la lectura actual como último punto y las cinco zonas como bandas detrás de la línea.</figcaption></figure>\n\n<h2 id=\"three-ways-traders-use-it\">Tres formas en que los traders lo usan</h2>\n<ul>\n<li><b>Como señal contraria:</b> algunos inversores consideran que un miedo extremo prolongado es el momento de plantearse acumular de forma gradual, por ejemplo mediante un <a href=\"/es/dca-crypto-strategy-guide\">plan DCA</a>, y que una codicia extrema es el momento de tomar parte de las ganancias o reducir el riesgo, no de añadir <a href=\"/es/what-is-leverage-in-crypto-trading\">apalancamiento</a>. No ofrece garantías: durante el mercado bajista de 2022, el sentimiento estuvo en miedo la mayor parte del año mientras Bitcoin perdía aproximadamente dos tercios de su valor.</li>\n<li><b>Como filtro de una estrategia existente:</b> muchos traders solo toman las entradas de su propio sistema mientras el sentimiento no está en un extremo, para evitar comprar en un máximo emocional.</li>\n<li><b>Como control de disciplina:</b> si nota que quiere comprar justo cuando el índice está por encima de 80, es el momento de preguntarse si está analizando o siguiendo a la multitud.</li>\n</ul>\n\n<h2 id=\"limitations\">Limitaciones</h2>\n<p>Es una medida del <b>sentimiento</b>, no del valor. La mayoría de sus datos reflejan lo que ya ha ocurrido, por lo que llega con retraso; se basa en las mayores monedas, sobre todo Bitcoin y Ethereum, así que dice poco de una altcoin concreta; y no tiene un umbral fijo de “compra” o “venta”: un mercado puede permanecer en codicia durante meses en un mercado alcista genuino. Trátelo como una capa más de información junto a su propio análisis, nunca como una señal independiente.</p>\n<p>Hay otros dos límites que se pasan por alto con facilidad. Primero, el medidor se recalcula cada 15 minutos aproximadamente, pero el historial conserva solo <b>un valor por día</b>, fijado a las 00:00 UTC, de modo que un desplome o un repunte brusco durante el día se ve en el medidor, pero no deja una marca propia en los días pasados del gráfico. Segundo, los datos de búsquedas sociales y de participación de los usuarios miden la <b>atención</b>, no los flujos reales de dinero, por lo que muchos traders leen el índice junto con otros datos de derivados, como el <a href=\"/es/what-is-open-interest-crypto-futures\">interés abierto</a> y las tasas de financiación, en lugar de leerlo por sí solo.</p>\n\n<h2 id=\"where-the-numbers-on-this-page-come-from\">De dónde salen los números de esta página</h2>\n<p>Todos los números de esta página proceden de la API oficial de <b>CoinMarketCap</b> para el CMC Crypto Fear and Greed Index, el mismo índice que muestra Binance. CMC recalcula el índice aproximadamente cada 15 minutos; el servidor de este sitio consulta la fuente con el mismo ritmo, justo después de cada actualización de CMC, y la página que tiene abierta actualiza sus datos cada 5 minutos, por lo que el medidor suele ir solo unos minutos por detrás de la fuente. El medidor muestra el último valor; el panel de comparación usa los valores diarios de CMC de hace 1, 7 y 30 días, además de los valores diarios más alto y más bajo de los últimos 365 días; y el gráfico traza la serie diaria con la lectura actual como último punto.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/fear-greed-index-full-tool-overview-1280.webp\" width=\"1280\" height=\"848\" alt=\"Vista completa de la herramienta de Miedo y Codicia: medidor con la hora de actualización y la línea de fuente de CoinMarketCap, panel de comparación con el máximo y el mínimo de 1 año, leyenda de cinco zonas y gráfico histórico\"><figcaption>La herramienta completa: el medidor muestra la última lectura con su hora de actualización y la fuente CoinMarketCap, el panel compara ayer, la semana pasada, el mes pasado y el máximo y el mínimo de 1 año, y el gráfico traza el historial en la pestaña 7D, 30D o 1A.</figcaption></figure>\n<p>La página no ajusta ni suaviza los números de la fuente. Si la fuente no ha publicado ningún valor nuevo en más de 2 horas, aparece un aviso ámbar bajo el medidor para que sepa que está viendo una lectura más antigua. Si CoinMarketCap no responde temporalmente, la página recurre al índice de alternative.me y lo señala claramente como una fuente temporal cuyos valores pueden diferir de los de Binance; si no se puede acceder a ninguna fuente, la página muestra un error en lugar de un número supuesto.</p>\n<p>Las etiquetas de texto (Miedo, Codicia, etc.) siguen la propia clasificación de CMC: 0–19 miedo extremo, 20–39 miedo, 40–59 neutral, 60–79 codicia y 80–100 codicia extrema; los colores del dial, las bandas del gráfico y la leyenda usan exactamente esas cinco zonas, de modo que la etiqueta y el color siempre señalan la misma zona.</p>\n<p>Una cosa más que conviene saber: varios índices cripto comparten el nombre de “Miedo y Codicia”, incluido el de alternative.me que esta página usaba antes. Cada uno emplea sus propios datos y límites de zona, así que el mismo día pueden dar números distintos: en el último año, ambos difirieron en promedio unos 7.7 puntos. Si compara con el número de Binance, compárelo con el índice de CMC, tal como se muestra en esta página.</p>\n\n<h2 id=\"how-it-differs-from-cnn-s-fear-amp-greed-index\">En qué se diferencia del Índice de Miedo y Codicia de CNN</h2>\n<p>CNN publica un índice con el mismo nombre que mide las <b>acciones de EE. UU.</b> y se construye con siete datos muy distintos: la relación put/call, el índice de volatilidad VIX, la demanda de bonos basura, el impulso del S&amp;P 500, la amplitud del mercado, la demanda de activos refugio y la fortaleza del precio de las acciones. Los dos no son intercambiables; esta página sigue únicamente la versión cripto.</p>\n\n<h2 id=\"sentiment-and-your-trading-costs\">El sentimiento y sus costos de trading</h2>\n<p>Las lecturas extremas suelen coincidir con un aumento del volumen de trading y, con él, de las comisiones que usted paga. Tanto si el mercado tiene miedo como si es codicioso, parte de las comisiones que paga en un exchange vinculado <b>vuelve a usted como rebate a través de BackComTrader</b>. Consulte la <a href=\"/es/exchange\">lista de exchanges de cripto con rebates</a> para ver la tasa de cada uno.</p>\n<p>Las fases emocionales también suelen implicar más operaciones, y cada operación adicional se suma a la factura: las comisiones son seguras, las ganancias no. Fijar su riesgo por operación antes de mirar el medidor evita que el ánimo de la multitud le empuje a posiciones demasiado grandes; la <a href=\"/es/crypto-position-size-calculator-guide\">guía de tamaño de posición en cripto</a> muestra la fórmula con ejemplos resueltos.</p>",
+ "faq": {
+  "id": "cau-hoi-thuong-gap",
+  "h2": "Preguntas frecuentes",
+  "items": [
+   {
+    "q": "¿Cada cuánto se actualiza el índice?",
+    "a": "CoinMarketCap recalcula el índice aproximadamente cada 15 minutos, de forma ininterrumpida. El servidor de este sitio recoge cada valor nuevo justo después de que CMC lo publique y la página abierta se actualiza cada 5 minutos, por lo que el número que ve suele ir solo unos minutos por detrás de la fuente. La hora de la actualización se muestra justo debajo del medidor."
+   },
+   {
+    "q": "¿Sirve para Forex o para acciones?",
+    "a": "No. Este índice es específico del mercado cripto. Las acciones de EE. UU. tienen el índice del mismo nombre de CNN, con otra metodología; Forex no tiene un equivalente ampliamente reconocido."
+   },
+   {
+    "q": "¿Con qué valor debo comprar?",
+    "a": "No hay un umbral fijo. Un miedo extremo prolongado ha coincidido históricamente con mínimos del mercado, pero “a menudo” no es “siempre”: en 2022 el sentimiento del mercado estuvo en miedo durante meses mientras los precios seguían cayendo. El índice es una referencia, no una recomendación de inversión; combínelo con su propio análisis y con el tamaño de sus posiciones."
+   },
+   {
+    "q": "¿Por qué el número difiere del de otros sitios?",
+    "a": "Varios índices cripto comparten el nombre, cada uno con sus propios datos y límites de zona; por ejemplo, el de alternative.me que esta página usaba antes, que en el último año difirió del de CMC en unos 7.7 puntos de promedio. El número de esta página es el CMC Crypto Fear and Greed Index de CoinMarketCap, el mismo índice que muestra Binance, así que si lo contrasta con Binance, compárelo con el de CMC."
+   },
+   {
+    "q": "¿Puedo ver más de 30 días de historial?",
+    "a": "Sí. El gráfico se abre con 30 días; toque la pestaña 1A para ver el año completo o 7D para la última semana. El panel de comparación también muestra el máximo y el mínimo de 1 año con sus fechas. Si necesita una serie más larga para investigar, la página del índice en CoinMarketCap ofrece una vista de todo su historial."
+   },
+   {
+    "q": "¿Cuál es hoy el Índice de Miedo y Codicia cripto?",
+    "a": "El número grande del medidor en la parte superior de esta página es la última lectura del CMC Crypto Fear and Greed Index, con su hora de actualización (UTC+7) justo debajo. Es el mismo índice que muestra Binance, por lo que ambos suelen coincidir y solo difieren cuando uno de los dos aún no ha recogido la última actualización. El panel junto al medidor ofrece ayer, la semana pasada y el mes pasado para comparar."
+   },
+   {
+    "q": "¿Cuáles son las lecturas más alta y más baja del último año?",
+    "a": "El panel de comparación junto al medidor enumera el máximo y el mínimo de 1 año con las fechas en que se alcanzaron, tomados de los valores diarios de CMC de los últimos 365 días (sin contar la lectura en vivo), igual que los muestra la propia página de CoinMarketCap. Cambie el gráfico a la pestaña 1A para ver dónde caen esos puntos dentro del año; el encabezado del gráfico también da el promedio."
+   }
+  ]
+ },
+ "app": {
+  "eyebrow": "App de BackComTrader",
+  "title": "Siga sus rebates cada día",
+  "text": "Cada rebate se ve por broker y por día. Gestione su billetera y sus retiros en un solo lugar.",
+  "cta": "Abrir la App de BackComTrader",
+  "href": "/app/register"
+ },
+ "more": {
+  "title": "Más herramientas",
+  "items": [
+   {
+    "href": "/es/tools/forex-market-hours",
+    "label": "Horarios del mercado Forex",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z\"></path><path d=\"M12 7v5l3 2\"></path></svg>"
+   },
+   {
+    "href": "/es/tools/position-size-calculator",
+    "label": "Calculadora de tamaño de posición",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h12v18H6z\"></path><path d=\"M9 7h6\"></path><path d=\"M9 11h.01\"></path><path d=\"M12 11h.01\"></path><path d=\"M15 11h.01\"></path><path d=\"M9 14.5h.01\"></path><path d=\"M12 14.5h.01\"></path><path d=\"M15 14.5h.01\"></path><path d=\"M9 18h6\"></path></svg>"
+   },
+   {
+    "href": "/es/tools/economic-calendar",
+    "label": "Calendario económico",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v15H4z\"></path><path d=\"M8 3v4\"></path><path d=\"M16 3v4\"></path><path d=\"M4 10h16\"></path><path d=\"M8 14h3\"></path><path d=\"M8 17h6\"></path></svg>"
+   },
+   {
+    "href": "/es/tools/candlestick-patterns",
+    "label": "Patrones de velas japonesas",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 3v3\"></path><path d=\"M8 15v6\"></path><path d=\"M16 4v5\"></path><path d=\"M16 17v3\"></path><path d=\"M5 6h6v9H5z\"></path><path d=\"M13 9h6v8h-6z\"></path></svg>"
+   },
+   {
+    "href": "/es/so-sanh-hoan-phi-cac-san",
+    "label": "Comparar rebates de brokers",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"></path><path d=\"M6 17v-6\"></path><path d=\"M11 17V6\"></path><path d=\"M16 17v-9\"></path><path d=\"M20 17v-3\"></path></svg>"
+   },
+   {
+    "href": "/es/tools/account-checker",
+    "label": "Comprobador de cuenta",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>"
+   }
+  ],
+  "all": {
+   "label": "Ver todas las herramientas",
+   "href": "/es/tools"
+  }
+ },
+ "toc": {
+  "label": "Índice",
+  "items": [
+   {
+    "href": "#how-to-use",
+    "label": "Cómo leer el Índice de Miedo y Codicia de las criptomonedas"
+   },
+   {
+    "href": "#what-is-the-fear-amp-greed-index",
+    "label": "¿Qué es el Índice de Miedo y Codicia?"
+   },
+   {
+    "href": "#how-is-it-calculated",
+    "label": "¿Cómo se calcula?"
+   },
+   {
+    "href": "#how-to-read-the-gauge",
+    "label": "Cómo leer el medidor"
+   },
+   {
+    "href": "#crypto-fear-amp-greed-index-history-since-2018",
+    "label": "Historial del Índice de Miedo y Codicia cripto"
+   },
+   {
+    "href": "#three-ways-traders-use-it",
+    "label": "Tres formas en que los traders lo usan"
+   },
+   {
+    "href": "#limitations",
+    "label": "Limitaciones"
+   },
+   {
+    "href": "#where-the-numbers-on-this-page-come-from",
+    "label": "De dónde salen los números de esta página"
+   },
+   {
+    "href": "#how-it-differs-from-cnn-s-fear-amp-greed-index",
+    "label": "En qué se diferencia del Índice de Miedo y Codicia de CNN"
+   },
+   {
+    "href": "#sentiment-and-your-trading-costs",
+    "label": "El sentimiento y sus costos de trading"
+   }
+  ]
+ }
+}

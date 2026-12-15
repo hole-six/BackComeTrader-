@@ -1,0 +1,223 @@
+{
+ "title": "Position Size Calculator: Ginto at Forex, 1% Rule | BackComTrader",
+ "description": "Libreng position size calculator para sa ginto (XAUUSD) at Forex: itakda ang 1% o sarili mong risk, ilagay ang stop sa pip o presyo, at kunin ang lot na naka-round down para sa kaligtasan.",
+ "crumbs": [
+  {
+   "label": "Home",
+   "href": "/tl"
+  },
+  {
+   "label": "Tools",
+   "href": "/tl/tools"
+  },
+  {
+   "label": "Position Size Calculator — Panuntunan sa 1% Risk",
+   "href": null
+  }
+ ],
+ "crumbAria": "Tools",
+ "h1": "Position Size Calculator — Panuntunan sa 1% Risk",
+ "badge": "",
+ "lead": "Libreng position size calculator: ilagay ang balance, risk % at stop loss para makuha ang eksaktong lot size, pip value at lugi sa stop para sa EURUSD, USDJPY, ginto at mga major.",
+ "howto": {
+  "label": "Paano Gamitin",
+  "href": "#how-to-use"
+ },
+ "toolAttr": "position-size-calculator",
+ "guide": {
+  "id": "how-to-use",
+  "h2": "Paano Gamitin ang Position Size Calculator",
+  "intro": [
+   "<p>Kinakalkula ng lot size calculator na ito kung ilang lot ang dapat i-trade para kung abutin ng presyo ang stop loss mo, eksaktong ang bahagi ng account mo na pinili mo ang mawawala sa iyo. Punan ang mga input sa kaliwa at mag-a-update ang resulta sa kanan habang nagta-type ka — walang calculate button, at wala pang isang minuto ang buong proseso.</p>"
+  ],
+  "steps": [
+   {
+    "num": "01",
+    "h3": "Ilagay ang Balance ng Account Mo",
+    "html": "<p>I-type ang kasalukuyang balance mo sa US dollar sa <strong>Balance ng account</strong>, halimbawa 10000 o 10,000. Gamitin ang balance mo ngayon at hindi ang halagang sinimulan mo, para awtomatikong lumiit ang position size mo habang may drawdown.</p>",
+    "img": "/anh/cong-cu/position-size-calculator-enter-account-balance-1280.webp",
+    "alt": "Mga input ng calculator na may field na Balance ng account na nagpapakita ng $10,000, may berdeng outline at may numerong 1",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "02",
+    "h3": "Piliin ang Risk Kada Trade",
+    "html": "<p>Sa ilalim ng <strong>Risk kada trade</strong>, i-tap ang <strong>0.5%</strong>, <strong>1%</strong>, <strong>2%</strong> o <strong>3%</strong>, o mag-type ng ibang numero sa kahong may markang %. May lalabas na babala sa mataas na risk kapag lampas sa 2%.</p>",
+    "img": "/anh/cong-cu/position-size-calculator-choose-1-percent-risk-1280.webp",
+    "alt": "Hilera ng Risk kada trade na may mga button na 0.5%, 1%, 2% at 3% at ang kahong %, napili ang 1%, may outline at numerong 2",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "03",
+    "h3": "Piliin ang Instrument",
+    "html": "<p>Pumili ng isa sa walong symbol sa ilalim ng <strong>Instrument</strong>: EURUSD, GBPUSD, AUDUSD, NZDUSD, USDJPY, USDCHF, USDCAD o XAUUSD (ginto, ang default). Para sa USDJPY, USDCHF at USDCAD, may lalabas na kahong <strong>Kasalukuyang presyo</strong> — ilagay ang live na quote mula sa platform mo, dahil gumagalaw ang <a href=\"/tl/what-is-a-pip-in-forex\">pip value</a> ng mga pair na iyon kasabay ng exchange rate.</p>",
+    "img": "/anh/cong-cu/position-size-calculator-usdjpy-current-price-1280.webp",
+    "alt": "Naka-set ang Instrument sa USDJPY at ang kahong Kasalukuyang presyo (USDJPY) ay nagpapakita ng 150.00, parehong may outline at numerong 3",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "04",
+    "h3": "Itakda ang Layo ng Stop Loss",
+    "html": "<p>Sa ilalim ng <strong>Stop loss</strong>, piliin ang <strong>Ayon sa pip</strong> at i-type ang layo, o piliin ang <strong>Ayon sa presyo</strong> at punan ang <strong>Entry</strong> at <strong>Stop</strong> para ang calculator na ang sumukat nito. Sa ginto, ang isang pip ay $0.10 ng presyo, kaya ang stop na $5 ang layo sa entry ay 50 pip.</p>",
+    "img": "/anh/cong-cu/position-size-calculator-gold-stop-by-price-1280.webp",
+    "alt": "Naka-set ang Stop loss sa Ayon sa presyo para sa ginto XAUUSD: Entry 4000.00 at Stop 3995.00, layong $5, may outline at numerong 4",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "05",
+    "h3": "Basahin ang Resulta at Mag-place ng Trade",
+    "html": "<p>Ang malaking numero sa ilalim ng <strong>Position size</strong> ang lot size na ilalagay mo sa broker mo, naka-round down sa 0.01 para hindi mo malampasan ang risk mo. Sa mga default ($10,000, 1% risk, XAUUSD, stop na 50 pip), 0.20 lot ang ipinapakita nito, na may <strong>Risk amount</strong> na $100.00, <strong>Pip value</strong> para sa buong position na $2.00 at <strong>Lugi kapag na-stop out</strong> na $100.00.</p>",
+    "img": "/anh/cong-cu/position-size-calculator-default-result-0-20-lots-1280.webp",
+    "alt": "Result card sa mga default: 0.20 lot (20.00 oz), Risk amount $100.00, Pip value $2.00, Lugi kapag na-stop out $100.00",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "06",
+    "h3": "Tugunan ang Anumang Babala",
+    "html": "<p>Ang babala sa ilalim ng resulta ay nagpapakitang may kulang na input, risk na lampas sa 2%, o size na mas mababa sa 0.01 lot — ang minimum sa karamihan ng broker. Kapag mas mababa sa minimum, laktawan ang trade o magdagdag ng pondo; paliitin lang ang stop kung talagang sinusuportahan ng chart ang mas malapit na level.</p>",
+    "img": "/anh/cong-cu/position-size-calculator-below-minimum-lot-warning-1280.webp",
+    "alt": "Result card para sa balance na $200 sa 1% risk na may stop na 50 pip sa ginto: 0.00 lot at babala na mas mababa sa 0.01 lot, may numerong 6",
+    "w": "1280",
+    "h": "800"
+   }
+  ],
+  "tipsLabel": "Mga Tip",
+  "tips": "<li>Hindi kasama sa mga resulta ang spread, swap at slippage. Para maging mahigpit, idagdag sa stop ang karaniwang spread ng broker mo bago ito ilagay: ang stop na 20 pip na may spread na 1.5 pip ay nagiging 21.5.</li><li>Ang ilang USD pair na binuksan sa iisang direksyon — halimbawa mga long sa EURUSD, GBPUSD at AUDUSD — ay iisang taya sa dolyar. Hatiin ang risk mo sa buong grupo sa halip na mag-risk ng 1% sa bawat isa; tingnan ang <a href=\"/tl/forex-money-management-1-percent-rule-lot-size\">1% rule at ang formula ng lot size</a>.</li><li>Nananatili ang mga ini-type mo kapag lumilipat ka sa pagitan ng <strong>Ayon sa pip</strong> at <strong>Ayon sa presyo</strong> o sa pagitan ng mga symbol, at tinatandaan ang <strong>Kasalukuyang presyo</strong> kada pair — i-update ito tuwing malayo na ang nagalaw ng market.</li><li>Ang lot size din ang nagtatakda ng rebate mo, dahil binabayaran ang mga rebate kada saradong lot, panalo man o talo ang trade. Ipinapakita ng <a href=\"/tl/so-sanh-hoan-phi-cac-san\">comparison table ng Forex rebate</a> ang pangunahing rate kada lot sa bawat broker.</li>"
+ },
+ "tocTitle": "Talaan ng Nilalaman",
+ "article": "<div>\n\n<h2 id=\"what-is-the-1-rule\">Ano ang 1% Rule?</h2>\n\n<p>Sinasabi ng 1% rule na <b>walang iisang trade ang dapat magpalugi sa iyo nang higit sa 1% ng balance ng account mo</b> kapag inabot ng presyo ang stop loss mo. Sa account na $10,000, hindi dapat lumampas sa $100 ang isang talong trade — EURUSD man ang tine-trade mo o ginto, 15 pip man o 150 pip ang layo ng stop mo.</p>\n\n<p>Narito ang bahaging baligtad ang pagkaintindi ng karamihan: <b>hindi sinasabi ng rule kung ilang lot ang dapat i-trade</b>. Ang lot size ang <em>resulta</em>, kinakalkula mula sa tatlong input — balance, porsyento ng risk, at layo ng stop. Mas maliit ang position kapag mas malawak ang stop, at kabaligtaran. Iyan mismo ang relasyong nagpapanatiling magkakapareho ang lugi ng bawat trade sa kabila ng napakaraming magkakaibang setup.</p>\n\n<div>\n<p><b>Ang pag-trade ng nakapirming lot size ang pinakakaraniwang pagkakamali.</b> Kung 0.5 lot ang bawat trade, $100 ang mawawala sa stop na 20 pip pero $500 sa stop na 100 pip. Parehong account, parehong \"estratehiya\", limang beses na mas malaking risk.</p>\n</div>\n\n<h2 id=\"the-position-size-formula\">Ang Formula ng Position Size</h2>\n\n<p>Tatlong hakbang ang buong kalkulasyon:</p>\n\n<div>\n1. Risk amount     = Balance × Risk %<br>\n2. Lugi kada 1 lot  = Stop sa pip × Pip value<br>\n3. Position size   = Risk amount ÷ Lugi kada 1 lot\n</div>\n\n<p>Simpleng aritmetika ang mga hakbang 1 at 3. Nasa hakbang 2 ang lahat ng hirap — ang <b>pip value</b> — at doon nagkakamali ang karamihan ng kalkulasyon.</p>\n\n<h2 id=\"pip-value-by-instrument\">Pip Value Ayon sa Instrument</h2>\n\n<p>Nakadepende ang pip value ng <b>isang standard lot</b> sa kung aling panig ng pair ang USD:</p>\n\n<div>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>Instrument</th><th>1 pip</th><th>Pip value / lot</th><th>Nakapirmi ba?</th></tr>\n</thead>\n<tbody>\n<tr><td>EURUSD, GBPUSD, AUDUSD, NZDUSD</td><td>0.0001</td><td><b>$10.00</b></td><td>Nakapirmi</td></tr>\n<tr><td>USDJPY</td><td>0.01</td><td><b>$6.67</b> (sa 150.00)</td><td>Gumagalaw kasabay ng presyo</td></tr>\n<tr><td>USDCHF</td><td>0.0001</td><td><b>$11.36</b> (sa 0.8800)</td><td>Gumagalaw kasabay ng presyo</td></tr>\n<tr><td>USDCAD</td><td>0.0001</td><td><b>$7.25</b> (sa 1.3800)</td><td>Gumagalaw kasabay ng presyo</td></tr>\n<tr><td>XAUUSD (ginto)</td><td>0.1</td><td><b>$10.00</b></td><td>Nakapirmi</td></tr>\n</tbody>\n</table></div>\n</div>\n\n<p><b>Bakit may nakapirmi at may hindi?</b> Palaging nabubuo ang P&amp;L sa <em>quote currency</em> — ang nasa kanan ng pair. Sa EURUSD, USD na ang quote currency, kaya walang kailangang i-convert: 0.0001 × 100,000 = eksaktong $10. Sa USDJPY, nabubuo ang P&amp;L sa yen (0.01 × 100,000 = ¥1,000) at kailangan itong hatiin sa rate ng USDJPY para maging USD — at patuloy na gumagalaw ang rate na iyon.</p>\n\n<p>Kaya hinihingi lang ng calculator sa itaas ang <b>kasalukuyang presyo</b> kapag pinili mo ang USDJPY, USDCHF o USDCAD. Hindi ito kailangan ng ibang apat na pair at ng ginto, dahil hindi nakadepende sa presyo ang resulta.</p>\n\n<h3>Espesyal na Kaso ang Ginto</h3>\n\n<p>Pinakamaraming kalituhan ang ginto dahil magkakaiba ang pagbibigay-kahulugan ng mga tao sa \"pip\" nito. Ang maaasahang paraan ay <b>kalimutan ang pip at gumamit ng layo ng presyo</b>:</p>\n\n<div>\n1 lot ng ginto = 100 oz<br>\nGumalaw ang presyo ng $1.00  →  P&amp;L = 100 × 1 = $100<br>\nGumalaw ang presyo ng $0.10 (1 pip)  →  P&amp;L = $10\n</div>\n\n<p>Kaya ang stop na $5.00 sa 0.2 lot ay nagpapalugi ng 0.2 × 100 oz × $5.00 = <b>$100</b>. Direktang tumatanggap ng mga presyo ng entry at stop ang calculator sa itaas, kaya hindi mo na kailangang mag-convert sa pip nang mag-isa.</p>\n\n<h2 id=\"three-worked-examples\">Tatlong Halimbawa na May Kalkulasyon</h2>\n\n<div>\n<h3>Halimbawa 1 — EURUSD, Account na $5,000</h3>\n<p>1% risk, stop na 25 pip.</p>\n<p>Risk amount = 5,000 × 1% = <b>$50</b><br>\nLugi kada lot = 25 × $10 = <b>$250</b><br>\nPosition size = 50 ÷ 250 = <b>0.20 lot</b></p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/position-size-calculator-example-eurusd-5000-25-pips-1280.webp\" width=\"1280\" height=\"646\" alt=\"Position size calculator na naka-set sa EURUSD, balance na $5,000, 1% risk at stop na 25 pip, na nagpapakita ng 0.20 lot, pip value na $2.00 at lugi kapag na-stop out na $50.00\"><figcaption>Ang Halimbawa 1 na inilagay sa calculator: ang EURUSD, $5,000, 1% risk at stop na 25 pip ay nagbibigay ng 0.20 lot, na eksaktong $50.00 ang mawawala kapag tinamaan ang stop.</figcaption></figure>\n</div>\n\n<div>\n<h3>Halimbawa 2 — Ginto XAUUSD, Account na $10,000</h3>\n<p>1% risk, stop na $6.00 ang layo sa entry (60 pip).</p>\n<p>Risk amount = 10,000 × 1% = <b>$100</b><br>\nLugi kada lot = 60 × $10 = <b>$600</b><br>\nPosition size = 100 ÷ 600 = 0.1667 → naka-round down sa <b>0.16 lot</b></p>\n<p>Pansinin ang direksyon ng pag-round: dapat pababa ang 0.1667 sa 0.16, hindi pataas sa 0.17. Ang pag-trade ng 0.17 lot ay magpapalugi ng $102 — lampas na sa 1% na limitasyong itinakda mo sa sarili mo.</p>\n</div>\n\n<div>\n<h3>Halimbawa 3 — USDJPY sa 149.50, Account na $3,000</h3>\n<p>1% risk, stop na 30 pip.</p>\n<p>Risk amount = 3,000 × 1% = <b>$30</b><br>\nPip value = 0.01 × 100,000 ÷ 149.50 = <b>$6.69</b><br>\nLugi kada lot = 30 × 6.69 = <b>$200.70</b><br>\nPosition size = 30 ÷ 200.70 = 0.1495 → <b>0.14 lot</b></p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/position-size-calculator-example-usdjpy-149-50-30-pips-1280.webp\" width=\"1280\" height=\"765\" alt=\"Position size calculator na naka-set sa USDJPY na may kasalukuyang presyong 149.50, balance na $3,000, 1% risk at stop na 30 pip, na nagpapakita ng 0.14 lot (14,000 USD)\"><figcaption>Ang Halimbawa 3 sa calculator: piliin ang USDJPY, ilagay ang 149.50 bilang kasalukuyang presyo at stop na 30 pip, at ibibigay nito ang kaparehong 0.14 lot ng manu-manong kalkulasyon.</figcaption></figure>\n</div>\n\n<h2 id=\"using-it-as-a-pip-value-and-pip-risk-calculator\">Paggamit Dito Bilang Pip Value at Pip Risk Calculator</h2>\n\n<p>Sinasagot ng apat na linya sa ilalim ng resulta ang mga tanong na kadalasang dahilan kung bakit binubuksan ang isang pip risk calculator. Ang <b>Risk amount</b> ay ang balance mo na pinarami ng porsyento ng risk mo. Ang <b>Pip value</b> ay kung magkano ang halaga ng isang pip <em>sa size na katatapos lang kalkulahin</em>, hindi kada standard lot — sinasabi nito kung magkano ang idinadagdag o binabawas ng bawat pip na galaw sa partikular na trade na ito. Inuulit ng <b>Layo ng stop</b> ang stop mo, at ang <b>Lugi kapag na-stop out</b> ay ang pip value na pinarami ng bilang ng pip hanggang sa stop mo, sa naka-round na lot size.</p>\n\n<p>Kunin ang Halimbawa 1 sa itaas: EURUSD, $5,000, 1% risk, stop na 25 pip. Ibinibigay ng calculator ang <b>0.20 lot</b>, pip value na <b>$2.00</b> at lugi kapag na-stop out na <b>$50.00</b> — eksaktong kapareho ng risk amount, dahil hindi na kailangang i-round ang 0.20. Sa Halimbawa 2 (ginto, stop na 60 pip), 0.16 lot ang size, $1.60 ang pip value at <b>$96.00</b> ang lugi kapag na-stop out, apat na dolyar na mas mababa sa risk amount na $100. Ang agwat na iyan ay epekto ng pag-round down: ang size na itina-trade mo ay laging nagpapa-risk nang katumbas o mas mababa sa porsyentong itinakda mo, hindi kailanman lampas.</p>\n\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/position-size-calculator-example-gold-60-pips-0-16-lots-1280.webp\" width=\"1280\" height=\"646\" alt=\"Position size calculator na naka-set sa XAUUSD, balance na $10,000, 1% risk at stop na 60 pip, na nagpapakita ng 0.16 lot, pip value na $1.60 at lugi kapag na-stop out na $96.00\"><figcaption>Ang Halimbawa 2 sa calculator: ang stop na 60 pip sa ginto ay nagbibigay ng 0.16 lot, pip value na $1.60 at lugi kapag na-stop out na $96.00, bahagyang mas mababa sa risk amount na $100.</figcaption></figure>\n\n<p>Magagamit mo rin ang tool para suriin ang position na hawak mo na. Ilagay ang stop na talagang mayroon ka at ihambing ang iminumungkahing size sa size sa platform mo. Kung mas malaki ang sa iyo, mas malaki ang totoong risk mo kada trade kaysa sa porsyentong balak mong kunin, ayon sa eksaktong parehong ratio.</p>\n\n<h2 id=\"lot-size-calculator-quick-reference\">Mabilis na Reference ng Lot Size Calculator</h2>\n\n<p>Pare-parehong may pip value na $10 kada standard lot ang EURUSD, GBPUSD, AUDUSD, NZDUSD at ginto, kaya isang table lang ang sakop sa lima. Ito ang mga size na ibinibigay ng calculator sa <b>1% risk</b>, naka-round down sa 0.01 lot:</p>\n\n<div>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>Balance</th><th>Stop na 10 pip</th><th>Stop na 20 pip</th><th>Stop na 30 pip</th><th>Stop na 50 pip</th></tr>\n</thead>\n<tbody>\n<tr><td>$500</td><td>0.05</td><td>0.02</td><td>0.01</td><td>0.01</td></tr>\n<tr><td>$1,000</td><td>0.10</td><td>0.05</td><td>0.03</td><td>0.02</td></tr>\n<tr><td>$5,000</td><td>0.50</td><td>0.25</td><td>0.16</td><td>0.10</td></tr>\n<tr><td>$10,000</td><td>1.00</td><td>0.50</td><td>0.33</td><td>0.20</td></tr>\n<tr><td>$25,000</td><td>2.50</td><td>1.25</td><td>0.83</td><td>0.50</td></tr>\n</tbody>\n</table></div>\n</div>\n\n<p>Dalawang pattern ang dapat pansinin. Kapag dinoble ang stop, nahahati sa kalahati ang size, at iyon mismo ang layunin ng pag-size ayon sa risk sa halip na mag-trade ng nakapirming lot. At mabilis na naaabot ng maliliit na account ang floor na 0.01 lot: sa $500, pareho ang 0.01 lot na lumalabas sa stop na 30 pip at 50 pip, kaya ang trade na 30 pip ay mas mababa pala sa 1% ang risk. Para sa anumang ibang balance, antas ng risk o instrument, ginagawa ng calculator sa itaas ang parehong aritmetika habang nagta-type ka.</p>\n\n<h3>Standard, Mini at Micro Lot</h3>\n\n<p>Sumasagot ang calculator sa standard lot na may dalawang decimal, ang format na inaasahan ng MT4 at MT5 sa volume box. Ang <b>1.00 lot</b> ay 100,000 unit ng base currency (standard lot), ang <b>0.10</b> ay 10,000 unit (mini lot) at ang <b>0.01</b> ay 1,000 unit (micro lot, ang pinakamaliit na size na tinatanggap ng karamihan ng broker). Kino-convert ng linya sa ilalim ng resulta ang size sa mga unit para sa iyo — ang 0.20 lot ng EURUSD ay lumalabas bilang 20,000 EUR, at ang 0.20 lot ng ginto bilang 20.00 oz. Para sa buong background, tingnan ang <a href=\"/tl/lot-size-in-forex-standard-micro-guide\">paliwanag tungkol sa lot size sa Forex</a> at ang <a href=\"/tl/what-is-a-pip-in-forex\">kung ano ang pip at paano kinakalkula ang pip value</a>.</p>\n\n<h2 id=\"a-pre-trade-checklist\">Checklist Bago Mag-trade</h2>\n\n<p>Isang trabaho lang ang hawak ng calculator — ang pag-size ng trade ayon sa risk mo. Apat na pagsusuri sa paligid nito ang nagpapanatiling tapat ang numerong iyon:</p>\n\n<ol>\n<li><b>Ilagay muna ang stop.</b> Ilagay ito kung saan napapatunayang mali ang ideya ng trade, gaya ng lampas sa swing high o low o sa multiple ng average true range, at saka pa lang i-size ang position. Saklaw kung paano iyan sa gabay tungkol sa <a href=\"/tl/how-to-set-stop-loss-invalidation-atr\">pagtatakda ng stop loss ayon sa invalidation at ATR</a>.</li>\n<li><b>Isama ang spread.</b> Sa bid isinasara ang long na position, kaya ang malawak na spread ay epektibong naglalapit sa stop mo. Tingnan ang <a href=\"/tl/what-is-forex-spread\">kung ano ang nagtatakda ng Forex spread</a>.</li>\n<li><b>Suriin ang margin.</b> Risk ang sinusukat ng calculator, hindi margin. Siguraduhing kaya ng account na dalhin ang position sa leverage mo; ipinapaliwanag ito ng <a href=\"/tl/how-to-calculate-margin-forex-xauusd\">paano kalkulahin ang margin</a>, kasama ang ginto.</li>\n<li><b>Tingnan ang kalendaryo.</b> Ang stop na sinukat para sa normal na kondisyon ay maaaring lampasan ng high-impact na release gaya ng NFP o CPI, at doon lalagpas ang fill. Ipinapakita ng <a href=\"/tl/tools/economic-calendar\">economic calendar</a> kung ano ang paparating.</li>\n</ol>\n\n<h2 id=\"why-1-and-not-5\">Bakit 1% at Hindi 5%?</h2>\n\n<p>Dahil tiyak ang mga sunod-sunod na talo, hindi ito bihirang panganib. Ang sistemang 50% ang panalo ay makakakuha pa rin ng 8–10 sunod-sunod na talo kung matagal mo itong ita-trade. Narito ang natitira sa account pagkatapos ng ganoong sunod-sunod:</p>\n\n<div>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>Risk kada trade</th><th>Pagkatapos ng 10 talo</th><th>Pagkatapos ng 20 talo</th></tr>\n</thead>\n<tbody>\n<tr><td><b>1%</b></td><td>−9.6%</td><td>−18.2%</td></tr>\n<tr><td>2%</td><td>−18.3%</td><td>−33.2%</td></tr>\n<tr><td>5%</td><td>−40.1%</td><td>−64.2%</td></tr>\n<tr><td>10%</td><td>−65.1%</td><td>−87.8%</td></tr>\n</tbody>\n</table></div>\n</div>\n\n<p>Ang mas mahalagang numero ay kabaligtaran ang takbo — <b>ang pagbawi sa isang pagkalugi ay nangangailangan ng mas malaking kita kaysa sa mismong lugi</b>, at mabilis lumalaki ang agwat:</p>\n\n<div>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>Drawdown</th><th>Kitang kailangan para makabalik sa break-even</th></tr>\n</thead>\n<tbody>\n<tr><td>10%</td><td>11.1%</td></tr>\n<tr><td>20%</td><td>25.0%</td></tr>\n<tr><td>30%</td><td>42.9%</td></tr>\n<tr><td>50%</td><td><b>100%</b></td></tr>\n<tr><td>70%</td><td><b>233%</b></td></tr>\n</tbody>\n</table></div>\n</div>\n\n<p>Sa 1%, ang pinakamasamang kaso sa unang table ay −18.2%, na nangangailangan ng 22.2% na kita para makabawi — lubos na kayang abutin. Sa 10%, ang dalawampung talo ay mag-iiwan sa iyo ng −87.8% at nangangailangan ng <b>720%</b> para lang makabalik sa break-even. Iyan ang katwiran para sa 1%: hindi dahil mabilis nitong napapalaki ang account, kundi dahil pinapanatili ka nitong nasa laro nang sapat na katagalan para lumitaw ang edge mo.</p>\n\n<h2 id=\"four-common-mistakes\">Apat na Karaniwang Pagkakamali</h2>\n\n<ol>\n<li><b>Pagpili ng lot size bago ang stop.</b> Kabaligtaran ang tamang pagkakasunod: ilagay ang stop kung saan ito nararapat ayon sa estruktura ng market, saka i-size ang position ayon sa risk mo.</li>\n<li><b>Pag-risk ng porsyento ng panimulang balance.</b> Gamitin ang <em>kasalukuyang</em> balance. Habang lumiliit ang account, lumiliit din ang mga position size — awtomatikong preno sa sunod-sunod na talo.</li>\n<li><b>Hindi pagpansin sa spread at swap.</b> Ang stop na 20 pip na may spread na 2 pip ay talagang lugi na 22 pip, 110% ng nilayong risk mo. Kung overnight mong hawak, madaragdagan pa ng swap.</li>\n<li><b>Pag-ipon ng magkakaugnay na trade.</b> Pawang short-USD na position ang mga long sa EURUSD, GBPUSD at AUDUSD. Ang sabay na pag-risk ng 1% sa bawat isa ay nangangahulugang humigit-kumulang 3% ang nakataya sa iisang senaryong \"lumalakas ang USD\".</li>\n</ol>\n\n<h2 id=\"how-rebates-change-the-maths\">Paano Binabago ng mga Rebate ang Kalkulasyon</h2>\n\n<p>Ang position size mo rin ang nagtatakda ng rebate na kikitain mo, dahil binabayaran ang mga rebate kada lot. Magkaiba ang kahihinatnan sa katapusan ng buwan ng dalawang trader na pareho ang estratehiya at pareho ang 1% risk kung ang isa ay nakakakuha ng bahagi ng gastos sa trading pabalik at ang isa ay hindi.</p>\n\n<p>Para sa aktibong trader, hindi ito maliit na bilang na puwedeng bale-walain: naiipon ang mga rebate batay sa volume, panalo man o talo ang trade. <a href=\"/tl/broker\">Ihambing ang mga rate ng rebate ayon sa broker</a> para makita kung ano ang maaaring nawawala sa iyo.</p>\n\n<p>Para magkaroon ng konkretong numero, i-multiply ang mga lot na tine-trade mo sa karaniwang buwan sa rate kada lot ng instrument na tine-trade mo. Nakalista sa <a href=\"/tl/so-sanh-hoan-phi-cac-san\">comparison table ng Forex rebate</a> ang pangunahing rate kada lot sa bawat broker, at ipinapakita ng <a href=\"/tl/forex-rebate-calculator-per-lot-monthly\">gabay sa Forex rebate calculator</a> ang buwanang kalkulasyon. Walang binabago rito sa patakaran sa pag-size: ibinababa ng rebate ang gastos ng mga trade na gagawin mo naman talaga, at hindi ito kailanman dahilan para mag-trade ng mas malaking size kaysa sa kaya ng risk mo.</p>\n\n</div>",
+ "faq": {
+  "id": "cau-hoi-thuong-gap",
+  "h2": "Mga Madalas Itanong",
+  "items": [
+   {
+    "q": "Gumagana ba ang 1% Rule sa Maliliit na Account?",
+    "a": "Oo, na may isang limitasyon: ang minimum lot ng broker. Ang account na $200 sa 1% risk ay $2 lang ang puwedeng mawala kada trade — sa EURUSD na may stop na 20 pip, lumalabas itong 0.01 lot, eksaktong minimum na pinapayagan ng karamihan ng broker. Sa ibaba ng threshold na iyon, kailangan mong paliitin ang stop, tanggapin ang risk na higit sa 1%, o magdagdag ng pondo. Binabalaan ka ng calculator sa itaas kapag umabot ka sa puntong ito."
+   },
+   {
+    "q": "Dapat Ko bang Gamitin ang 1% o 2%?",
+    "a": "Ang 1% ang ligtas na default para sa halos lahat. Nagiging katanggap-tanggap ang 2% kapag mayroon ka nang totoong estadistika mula sa ilang daang sarili mong trade at alam mo ang pinakamahaba mong sunod-sunod na talo sa nakaraan. Sa higit sa 2%, pagsusugal na ang ginagawa ng karamihan ng trader sa halip na pamamahala ng risk."
+   },
+   {
+    "q": "Gaano Kalayo Dapat ang Stop Ko?",
+    "a": "Kung saan ito inilalagay ng estruktura ng market — sa ibaba ng kamakailang swing low, sa itaas ng kamakailang swing high, o sa labas ng normal na saklaw ng timeframe mo — hindi sa round number na pinili para madaling kalkulahin. Ang paghigpit ng stop para lang bigyang-katwiran ang mas malaking position ang pinakamabilis na daan para paulit-ulit kang ma-stop out."
+   },
+   {
+    "q": "Kasama ba sa Calculator na Ito ang Spread?",
+    "a": "Hindi. Ibinibigay nito ang teoretikal na size para sa layo ng stop na inilagay mo. Para maging mahigpit, idagdag sa stop ang average na spread ng broker mo bago ito ilagay — ang stop na 20 pip na may spread na 1.5 pip ay nagiging 21.5."
+   },
+   {
+    "q": "Paano Kung Hindi USD ang Account Ko?",
+    "a": "Ipinapalagay ng calculator na USD ang account. Kung nasa ibang currency ang sa iyo — euro, pound, Philippine peso, rupee o anupaman — i-convert ang balance sa USD sa rate ngayon bago ito ilagay; tama pa rin ang lot size na lalabas, dahil hindi nakadepende ang mga lot sa currency ng account mo."
+   },
+   {
+    "q": "Maaari Ko bang I-size ang mga Cross Pair Tulad ng EURJPY o GBPJPY?",
+    "a": "Hindi ayon sa pangalan — walong instrument ang sakop ng listahan — pero gumagana ang mga yen cross sa isang pagpapalit. Piliin ang USDJPY, i-type ang kasalukuyang presyo ng USDJPY (hindi ang presyo ng EURJPY) sa Kasalukuyang presyo, at ilagay ang stop mo sa pip. Ang isang pip sa anumang yen pair ay may halagang ¥1,000 kada standard lot, na kino-convert sa dolyar gamit ang rate ng USDJPY, kaya tama ang lalabas na lot size; ang linya lang ng mga unit sa ilalim nito ang magbabanggit ng maling currency. Gumagana rin ang parehong pagpapalit para sa mga franc cross gamit ang USDCHF at para sa mga Canadian-dollar cross gamit ang USDCAD."
+   },
+   {
+    "q": "Bakit Mas Mababa sa Risk Amount Ko ang Lugi Kapag Na-stop Out?",
+    "a": "Dahil naka-round down sa dalawang decimal ang lot size. Sa Halimbawa 2, 0.1667 lot ang eksaktong sagot; 0.16 ang ipinapakita ng calculator, kaya $96.00 ang magagastos sa buong stop-out sa halip na $100 na nakabadyet. Ang pag-round pataas sa 0.17 ay magkakahalaga ng $102 at lalabag sa limitasyong itinakda mo. Pinakamalaki ang agwat sa maliliit na account, kung saan mas malaking bahagi ng kabuuang position ang pinakamaliit na hakbang ng lot, ang ikasandaang bahagi nito."
+   }
+  ]
+ },
+ "app": {
+  "eyebrow": "BackComTrader App",
+  "title": "Subaybayan ang mga Rebate Mo Araw-araw",
+  "text": "Makikita ang bawat rebate ayon sa broker at ayon sa araw. Pamahalaan ang wallet at mga withdrawal mo sa iisang lugar.",
+  "cta": "Buksan ang BackComTrader App",
+  "href": "/app/register"
+ },
+ "more": {
+  "title": "Iba Pang Tool",
+  "items": [
+   {
+    "href": "/tl/tools/forex-market-hours",
+    "label": "Oras ng Forex Market",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z\"></path><path d=\"M12 7v5l3 2\"></path></svg>"
+   },
+   {
+    "href": "/tl/tools/economic-calendar",
+    "label": "Economic Calendar",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v15H4z\"></path><path d=\"M8 3v4\"></path><path d=\"M16 3v4\"></path><path d=\"M4 10h16\"></path><path d=\"M8 14h3\"></path><path d=\"M8 17h6\"></path></svg>"
+   },
+   {
+    "href": "/tl/tools/candlestick-patterns",
+    "label": "Mga Candlestick Pattern",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 3v3\"></path><path d=\"M8 15v6\"></path><path d=\"M16 4v5\"></path><path d=\"M16 17v3\"></path><path d=\"M5 6h6v9H5z\"></path><path d=\"M13 9h6v8h-6z\"></path></svg>"
+   },
+   {
+    "href": "/tl/tools/fear-greed-index",
+    "label": "Fear & Greed Index",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 17a8 8 0 1 1 16 0\"></path><path d=\"M12 17l4-5\"></path><path d=\"M4 17h2\"></path><path d=\"M18 17h2\"></path></svg>"
+   },
+   {
+    "href": "/tl/so-sanh-hoan-phi-cac-san",
+    "label": "Ihambing ang mga Broker Rebate",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"></path><path d=\"M6 17v-6\"></path><path d=\"M11 17V6\"></path><path d=\"M16 17v-9\"></path><path d=\"M20 17v-3\"></path></svg>"
+   },
+   {
+    "href": "/tl/tools/account-checker",
+    "label": "Account Checker",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>"
+   }
+  ],
+  "all": {
+   "label": "Tingnan ang Lahat ng Tool",
+   "href": "/tl/tools"
+  }
+ },
+ "toc": {
+  "label": "Talaan ng Nilalaman",
+  "items": [
+   {
+    "href": "#how-to-use",
+    "label": "Paano Gamitin ang Position Size Calculator"
+   },
+   {
+    "href": "#what-is-the-1-rule",
+    "label": "Ano ang 1% Rule?"
+   },
+   {
+    "href": "#the-position-size-formula",
+    "label": "Ang Formula ng Position Size"
+   },
+   {
+    "href": "#pip-value-by-instrument",
+    "label": "Pip Value Ayon sa Instrument"
+   },
+   {
+    "href": "#three-worked-examples",
+    "label": "Tatlong Halimbawa na May Kalkulasyon"
+   },
+   {
+    "href": "#using-it-as-a-pip-value-and-pip-risk-calculator",
+    "label": "Paggamit Dito Bilang Pip Value at Pip Risk Calculator"
+   },
+   {
+    "href": "#lot-size-calculator-quick-reference",
+    "label": "Mabilis na Reference ng Lot Size Calculator"
+   },
+   {
+    "href": "#a-pre-trade-checklist",
+    "label": "Checklist Bago Mag-trade"
+   },
+   {
+    "href": "#why-1-and-not-5",
+    "label": "Bakit 1% at Hindi 5%?"
+   },
+   {
+    "href": "#four-common-mistakes",
+    "label": "Apat na Karaniwang Pagkakamali"
+   },
+   {
+    "href": "#how-rebates-change-the-maths",
+    "label": "Paano Binabago ng mga Rebate ang Kalkulasyon"
+   }
+  ]
+ }
+}

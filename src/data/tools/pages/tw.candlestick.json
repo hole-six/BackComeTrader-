@@ -1,0 +1,210 @@
+{
+ "title": "K 線型態速查表：44 種型態 | BackComTrader",
+ "description": "互動式 K 線型態速查表：44 種 K 線型態與 9 種圖表型態字卡，每種都附範例圖表、進場、停損與目標價。",
+ "crumbs": [
+  {
+   "label": "首頁",
+   "href": "/tw"
+  },
+  {
+   "label": "工具",
+   "href": "/tw/tools"
+  },
+  {
+   "label": "K 線型態：44 種 K 線與 9 種圖表型態字卡",
+   "href": null
+  }
+ ],
+ "crumbAria": "工具",
+ "h1": "K 線型態：44 種 K 線與 9 種圖表型態字卡",
+ "badge": "",
+ "lead": "透過字卡學習解讀 44 種日本 K 線型態與 9 種圖表型態：每一種都附範例圖表、進場、停損與停利。",
+ "howto": {
+  "label": "使用方式",
+  "href": "#how-to-use"
+ },
+ "toolAttr": "candlestick-patterns",
+ "guide": {
+  "id": "how-to-use",
+  "h2": "如何使用 K 線型態字卡",
+  "intro": [
+   "<p>這副牌組將 44 種日本 K 線型態與 9 種圖表型態做成翻轉卡片：選擇一個分組、依名稱搜尋，再打開任何一張卡片，就能看到已畫好進場、停損與停利的範例圖表。每次只練習一個分組，每次十到十五分鐘，比一口氣翻完全部 53 張更容易記住。</p>"
+  ],
+  "steps": [
+   {
+    "num": "01",
+    "h3": "選擇型態分組",
+    "html": "<p>使用網格上方的六個按鈕：<strong>全部</strong>、<strong>多頭反轉</strong>、<strong>空頭反轉</strong>、<strong>持續型態</strong>、<strong>猶豫不決</strong>與<strong>圖表型態</strong>。每個標籤旁的數字，是該分組的卡片數量：16、16、6、6 與 9。</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-1-filter-bullish-reversal-1280.webp",
+    "alt": "K 線牌組選取了「多頭反轉 16」按鈕；六個分組按鈕以第 1 步標示，位於鎚子線、倒鎚子線與多頭吞噬卡片上方",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "02",
+    "h3": "依名稱或別名搜尋",
+    "html": "<p>在<strong>搜尋型態…</strong>方塊中輸入。標準名稱（「吞噬」、「流星線」）可以搜尋，常見別名如「Pinocchio bar」、「rickshaw man」、「M pattern」或「gap up」也行。分組篩選仍然有效，因此若沒有任何結果，請切回<strong>全部</strong>。</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-2-search-pinocchio-bar-1280.webp",
+    "alt": "搜尋框輸入了 Pinocchio bar，並以第 2 步標示；網格現在只顯示多頭 Pin Bar 與空頭 Pin Bar 卡片",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "03",
+    "h3": "閱讀卡片正面",
+    "html": "<p>每張卡片會顯示分組標籤、型態圖（圖表型態以價格線繪製，頸線以黃色虛線表示），以及下方的英文名稱與中文名稱。三條橫條代表可靠度，從 1 到 3：這是依型態被文獻記載的完整程度所做的相對判斷，並非勝率。</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-3-inverted-hammer-card-front-1280.webp",
+    "alt": "以第 3 步標示的倒鎚子線卡片：多頭反轉標籤、K 線圖、英文與中文名稱，三條可靠度橫條中亮起兩條",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "04",
+    "h3": "打開範例圖表",
+    "html": "<p>點選卡片（<strong>查看圖表與教學</strong>）即可打開詳情檢視。對於 K 線型態，圖表會顯示進入型態前的趨勢、以虛線框標出的型態，以及隨後的 K 線；圖表型態則完整繪出，並附趨勢線或<strong>頸線</strong>。有方向性的型態還會畫出<strong>進場</strong>、<strong>停損</strong>與<strong>停利</strong>線。</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-4-bullish-pin-bar-example-chart-1280.webp",
+    "alt": "多頭 Pin Bar 的詳情檢視，又稱 Pinocchio bar，範例圖表以第 4 步標示，並附進場、停損與停利線",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "05",
+    "h3": "照著交易計畫操作",
+    "html": "<p>圖表下方有<strong>範例</strong>、<strong>如何辨識</strong>、<strong>代表意義</strong>、四個<strong>如何交易</strong>步驟，以及一個說明該型態容易在哪裡失敗的<strong>注意事項</strong>方塊；帶有常見別名的卡片，會在名稱下方多一行<strong>又稱</strong>。可按 × 按鈕、Esc 鍵，或點選外側來關閉。</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-5-bullish-pin-bar-trade-plan-1280.webp",
+    "alt": "以第 5 步標示的多頭 Pin Bar 詳情檢視下半部：範例、如何辨識、代表意義、四個如何交易步驟與注意事項",
+    "w": "1280",
+    "h": "800"
+   }
+  ],
+  "tipsLabel": "小提醒",
+  "tips": "<li>型態只是參考訊號，並非指令：反轉型態需要有先前的趨勢，以及可供反應的明確價位，因此請先用<a href=\"/tw/how-to-draw-trendlines-forex-guide\">趨勢線</a>檢查背景，並等待下一根 K 線朝您的方向收盤。</li><li>量出進場到卡片上<strong>停損</strong>線的距離，輸入<a href=\"/tw/tools/position-size-calculator\">倉位大小計算機</a>，讓手數符合您的單筆交易風險，而不是憑猜測。</li><li>每張卡片都有專屬連結：在頁面網址後加上 #nen- 與卡片代碼。<a href=\"/tw/tools/candlestick-patterns#nen-harami-tang\">這個連結</a>會直接打開多頭孕線，方便把單一型態分享給一起學習的夥伴。</li>"
+ },
+ "tocTitle": "目錄",
+ "article": "<h2 id=\"what-are-japanese-candlestick-patterns\">什麼是日本 K 線型態？</h2>\n<p>每根 K 線都把一個時間週期內的四個價格（<b>開盤價</b>、<b>收盤價</b>、<b>最高價</b>與<b>最低價</b>）壓縮成一個一眼就能讀懂的形狀：<b>實體</b>從開盤價延伸到收盤價，<b>影線</b>則顯示價格在折返之前走了多遠。綠色 K 線代表收盤價高於開盤價；紅色 K 線代表收盤價低於開盤價（本頁以綠色表示上漲、紅色表示下跌，與台股的紅漲綠跌相反）。K 線型態是由一根或相鄰的幾根 K 線所構成、會反覆出現且具有意義的形狀，它記錄的是該時段內<b>買方與賣方之間的拉鋸戰</b>。</p>\n<p>這套方法源自 18 世紀日本的稻米交易，1991 年經由 Steve Nison 傳入西方市場。如今，從 MetaTrader 到 TradingView，它已是每個平台預設的圖表語言。</p>\n<p>由於每根 K 線都保留了全部四個價格，<b>K 線圖</b>所透露的資訊遠比只連接收盤價的折線圖多：一眼就能看出價格在該時段內走了多遠、在哪裡被擋回，以及收盤時由哪一方掌控局面。</p>\n\n<h2 id=\"how-to-read-a-candlestick-pattern-in-four-steps\">四個步驟讀懂 K 線型態</h2>\n<p>這副 K 線字卡牌組中的每一張卡片，都用同樣的方式解讀：依序回答四個問題。少了其中一個，即使是教科書般的型態也很容易誤判。</p>\n<ol>\n<li><b>實體告訴您誰贏得這個時段。</b>長實體代表其中一方從開盤到收盤都佔上風；很小的實體（十字星、紡錘線）則代表買賣雙方大致打成平手。</li>\n<li><b>影線告訴您價格在哪裡被拒絕。</b>長下影線代表價格被壓低後又被買回；長上影線代表價格從高位被賣回。</li>\n<li><b>位置決定意義。</b>同樣的形狀，出現在跌勢尾聲且正好落在支撐上，值得關注；出現在橫向區間中段，則幾乎沒有意義。</li>\n<li><b>下一根 K 線會確認或推翻它。</b>多頭型態必須等後一根 K 線收盤於型態高點之上才算數；空頭型態則要收盤於型態低點之下。</li>\n</ol>\n<p>以<b>鎚子線</b>為例：靠近頂端的小實體，顯示買方在收盤前已奪回主導權；至少為實體兩倍的下影線，顯示賣方曾用力下壓但被擋下；它出現在下跌之後，並落在支撐上；而下一根 K 線收盤於鎚子線的高點之上。四項條件同時成立，才構成值得考慮的多頭訊號；沒有確認，它仍只是一根拖著長尾巴的 K 線。多頭 Pin Bar 的解讀步驟與此完全相同，兩者的差異請見下方常見問題。若想進一步了解如何解讀價格結構，請參閱<a href=\"/tw/blog/technical-analysis\">技術分析指南</a>。</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/candlestick-patterns-hammer-chart-and-identification-1280.webp\" width=\"1280\" height=\"959\" alt=\"字卡牌組中的鎚子線詳情檢視：附進場、停損與停利線的範例圖表，以及「如何辨識」與「代表意義」說明\"><figcaption>鎚子線卡片：下跌之後出現靠近頂端的小實體與長下影線，停損設在影線尖端的正下方。</figcaption></figure>\n\n<h2 id=\"what-is-in-this-deck\">牌組裡有什麼？</h2>\n<p>53 張卡片分為五個分組，可用工具上方的按鈕篩選：</p>\n<ul>\n<li><b>多頭反轉（16）</b>：出現在下跌趨勢的底部，例如鎚子線、多頭吞噬、晨星、紅三兵。</li>\n<li><b>空頭反轉（16）</b>：出現在上升趨勢的頂部，例如流星線、空頭吞噬、夜星、三隻烏鴉。</li>\n<li><b>持續型態（6）</b>：趨勢暫停後繼續，例如上升三法與下降三法、向上與向下跳空缺口、鋪墊形態。</li>\n<li><b>猶豫不決（6）</b>：市場尚未做出決定，例如各種十字星與紡錘線。</li>\n<li><b>圖表型態（9）</b>：由數天或數週內的許多根 K 線構成，例如頭肩頂與頭肩底、雙重頂與雙重底、上升與下降三角形、旗形、三角旗形。</li>\n</ul>\n<p>每張卡片都附有 <b>1–3 條橫條的可靠度評級</b>。這是依該型態被文獻記載的完整程度，以及實務上失敗的頻率所做的相對判斷，並非勝率。</p>\n\n<h2 id=\"other-names-you-will-see-for-common-patterns\">常見型態的其他名稱</h2>\n<p>許多型態依書籍、平台或您學習時所屬的交易社群不同，會有不只一種名稱。下表將卡片上的名稱對應到您最可能遇到的別名，並且只列出權威資料實際用於該型態的名稱。最後一欄的每個別名也都能在牌組的搜尋框中使用，打開卡片後，名稱下方會以「又稱」一行顯示。</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/candlestick-patterns-double-top-also-known-as-m-pattern-1280.webp\" width=\"1280\" height=\"764\" alt=\"雙重頂詳情檢視：名稱下方有「又稱：M pattern」一行，圖表上畫出頸線、進場、停損與停利\"><figcaption>打開雙重頂卡片，名稱正下方的「又稱」一行會顯示它的別名 M pattern。</figcaption></figure>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>卡片上的名稱</th><th>又稱</th></tr>\n</thead>\n<tbody>\n<tr><td>多頭／空頭 Pin Bar</td><td>Pinocchio bar（長影線會「說謊」，誤導價格的走向）</td></tr>\n<tr><td>長腳十字星</td><td>Rickshaw man（嚴格來說，是開盤價與收盤價位於區間中間附近的長腳十字星，如本卡片所繪）</td></tr>\n<tr><td>貫穿線</td><td>Piercing pattern</td></tr>\n<tr><td>向上／向下跳空缺口</td><td>Gap up / gap down</td></tr>\n<tr><td>雙重頂／雙重底</td><td>M pattern / W pattern</td></tr>\n<tr><td>頭肩頂／頭肩底</td><td>Head and shoulders top / head and shoulders bottom</td></tr>\n</tbody>\n</table></div>\n<p>有些名稱帶有值得記住的畫面：Harami 在日文中是「懷孕」之意，因為較大的第一根 K 線把較小的第二根包在它的實體之內，這也是「孕線」一名的由來。</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/candlestick-patterns-bullish-harami-example-chart-1280.webp\" width=\"1280\" height=\"725\" alt=\"多頭孕線詳情檢視：一根長紅 K 線後接一根小綠 K 線，其實體位於前者之內，並以虛線框標出\"><figcaption>在多頭孕線卡片上，小綠色實體完全位於它前面的長紅色實體之內，「懷孕」這個名稱便由此而來。</figcaption></figure>\n\n<h2 id=\"why-does-the-same-pattern-work-one-day-and-fail-the-next\">為什麼同一個型態今天有效、明天卻失靈？</h2>\n<p>型態本身沒有價值，只有放在<b>脈絡</b>中才有。出現在下跌趨勢尾聲、連續數日賣壓後落在支撐上的鎚子線，值得一看；同一根 K 線出現在橫向區間中段，則幾乎沒有意義。有四件事決定一個型態的價值：</p>\n<ul>\n<li><b>先前的趨勢</b>：反轉型態需要有可反轉的趨勢；沒有趨勢，就沒有東西可以反轉。</li>\n<li><b>位置</b>：出現在支撐或壓力、<a href=\"/tw/how-to-draw-trendlines-forex-guide\">趨勢線</a>，或重要的<a href=\"/tw/fibonacci-retracement-forex-how-to-draw-levels\">費波那契價位</a>上的型態，分量遠大於出現在空曠處的型態。</li>\n<li><b>時間週期</b>：日線與 4 小時圖上的型態，遠比 1 分鐘圖可靠，因為 1 分鐘圖的雜訊會淹沒訊號。</li>\n<li><b>確認</b>：多數型態都應該等到下一根 K 線朝預期方向收盤後才進場。提早一根 K 線進場去「抄底」，是用 K 線賠錢最常見的方式。</li>\n</ul>\n<p class=\"bct-tip\">每張卡片上的「如何交易」區塊，都直接在範例圖表上標出進場、停損與目標價，請留意停損永遠設在型態<b>之外</b>（多頭設在影線下方，空頭設在影線上方），因為價格一旦穿越該價位，就代表型態失敗了。</p>\n\n<h2 id=\"how-to-trade-a-candlestick-pattern-properly\">如何正確交易 K 線型態</h2>\n<ul>\n<li><b>進場</b>：在確認 K 線收盤時進場，而不是型態一出現就進場。</li>\n<li><b>停損</b>：設在型態極值之外，再加上幾點作為點差緩衝，請參閱<a href=\"/tw/how-to-set-stop-loss-invalidation-atr\">如何把停損設在失效點</a>。</li>\n<li><b>目標</b>：設在最近的支撐或壓力，或至少 1:1.5 的報酬風險比；如果目標太近，再好的型態也不值得交易。</li>\n<li><b>倉位大小</b>：依停損距離與固定的帳戶風險百分比計算，請使用<a href=\"/tw/tools/position-size-calculator\">倉位大小計算機</a>而不是憑感覺猜測，並讓單筆交易風險符合 <a href=\"/tw/forex-money-management-1-percent-rule-lot-size\">1% 法則</a>。</li>\n<li><b>重大數據公布前先觀望</b>：NFP 或 CPI 數據公布可能抹去任何 K 線型態，請先查看<a href=\"/tw/tools/economic-calendar\">財經日曆</a>。</li>\n</ul>\n\n<h2 id=\"four-common-mistakes\">四個常見錯誤</h2>\n<ul>\n<li>在圖表上到處看到型態，卻從不問「這之前的趨勢是什麼？」</li>\n<li>型態一形成就進場，不等待確認。</li>\n<li>依金額而非依型態結構設定停損，結果在價格朝正確方向移動之前就被掃出場。</li>\n<li>背下五十種型態，卻從未在自己交易的市場上測試。挑選五到七種，各記錄五十次出現的結果，只保留對您真正有優勢的那幾種。</li>\n</ul>\n\n<h2 id=\"candlestick-patterns-vs-chart-patterns\">K 線型態與圖表型態</h2>\n<p>K 線型態（鎚子線、吞噬、十字星……）由一到三根 K 線構成，提供<b>短期</b>訊號，通常只針對接下來的幾根 K 線。圖表型態（頭肩頂、雙重底、三角形……）則由數十根 K 線構成，並給出<b>可衡量</b>的價格目標，例如把頭肩頂的高度從頸線向下投射。交易者通常先用圖表型態判斷方向與區域，再用 K 線型態精準掌握進場時機。</p>\n\n<h2 id=\"how-to-actually-learn-them-with-flashcards\">如何用字卡真正學會它們</h2>\n<p>不要一次背下全部 53 種。每天篩選一個分組，打開每張卡片，在閱讀辨識說明之前先用自己的話描述該型態，然後打開真實圖表，找出過去一個月內該型態的三個例子。一週後，您不必多想就能在圖表上認出它們，而到了那個時候，這副牌組就完成了它的任務。</p>",
+ "faq": {
+  "id": "cau-hoi-thuong-gap",
+  "h2": "常見問題",
+  "items": [
+   {
+    "q": "哪些 K 線型態最可靠？",
+    "a": "在正確脈絡下的多根 K 線型態：吞噬、晨星與夜星，以及紅三兵／三隻烏鴉，是文獻記載最完整的。十字星這類單根 K 線型態只是猶豫不決的徵兆，不是進場訊號。"
+   },
+   {
+    "q": "K 線型態適用於加密貨幣與股票嗎？",
+    "a": "適用。K 線描述的是買賣行為，因此適用於任何有成交量的市場。請注意，加密貨幣為 24/7 全天候交易，因此其日 K 線在 00:00 UTC 收盤，而 Forex 則以紐約時間收盤。"
+   },
+   {
+    "q": "應該使用哪個時間週期？",
+    "a": "從 4 小時圖與日線圖開始。時間週期越小，因雜訊而產生的假訊號比例越高；許多日內交易者仍會先在 H4 判斷方向，再降到 H1 或 M15 尋找進場點。"
+   },
+   {
+    "q": "我還需要搭配指標嗎？",
+    "a": "不一定，但成交量、趨勢線與支撐／壓力區能過濾掉許多假型態。RSI 背離搭配反轉型態是常見的組合。"
+   },
+   {
+    "q": "牌組會更新嗎？",
+    "a": "會。新增型態時，篩選按鈕與本指南中的數量會依工具資料自動更新。"
+   },
+   {
+    "q": "Pin Bar 與鎚子線有什麼差別？",
+    "a": "兩者外觀相似，許多交易者也交替使用這兩個名稱；差別在於判定規則。鎚子線是日本 K 線型態：靠近頂端的小實體、至少為實體兩倍的下影線，且必須出現在下跌之後。Pin Bar 則是價格行為用語：影線至少佔整根 K 線的三分之二，且必須明顯突出於周圍的 K 線之外。影線夠長、又突出於周圍 K 線之外的鎚子線，同時也是多頭 Pin Bar，而出現在高點的流星線則是對應的空頭版本。無論哪一種，交易方式都相同：等待確認，並把停損設在影線尖端之外。"
+   },
+   {
+    "q": "孕線與 Inside Bar 是一樣的嗎？",
+    "a": "不完全一樣。孕線只比較實體：第二根 K 線的實體落在第一根 K 線的實體之內，影線則可以超出範圍。Inside Bar 對區間的要求更嚴格：整根第二根 K 線的最高點與最低點，都落在第一根 K 線的最高點與最低點之內。許多 Inside Bar 同時也是孕線，但並非每個孕線都是 Inside Bar；兩者都是動能放緩的警訊，而不是已確認的反轉。"
+   }
+  ]
+ },
+ "app": {
+  "eyebrow": "BackComTrader App",
+  "title": "每天追蹤您的返佣",
+  "text": "每一筆返佣都能依經紀商與日期查看。在同一個地方管理您的錢包與提領。",
+  "cta": "開啟 BackComTrader App",
+  "href": "/app/register"
+ },
+ "more": {
+  "title": "更多工具",
+  "items": [
+   {
+    "href": "/tw/tools/forex-market-hours",
+    "label": "Forex 市場時段",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z\"></path><path d=\"M12 7v5l3 2\"></path></svg>"
+   },
+   {
+    "href": "/tw/tools/position-size-calculator",
+    "label": "倉位大小計算機",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h12v18H6z\"></path><path d=\"M9 7h6\"></path><path d=\"M9 11h.01\"></path><path d=\"M12 11h.01\"></path><path d=\"M15 11h.01\"></path><path d=\"M9 14.5h.01\"></path><path d=\"M12 14.5h.01\"></path><path d=\"M15 14.5h.01\"></path><path d=\"M9 18h6\"></path></svg>"
+   },
+   {
+    "href": "/tw/tools/economic-calendar",
+    "label": "財經日曆",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v15H4z\"></path><path d=\"M8 3v4\"></path><path d=\"M16 3v4\"></path><path d=\"M4 10h16\"></path><path d=\"M8 14h3\"></path><path d=\"M8 17h6\"></path></svg>"
+   },
+   {
+    "href": "/tw/tools/fear-greed-index",
+    "label": "恐懼與貪婪指數",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 17a8 8 0 1 1 16 0\"></path><path d=\"M12 17l4-5\"></path><path d=\"M4 17h2\"></path><path d=\"M18 17h2\"></path></svg>"
+   },
+   {
+    "href": "/tw/so-sanh-hoan-phi-cac-san",
+    "label": "經紀商返佣比較",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"></path><path d=\"M6 17v-6\"></path><path d=\"M11 17V6\"></path><path d=\"M16 17v-9\"></path><path d=\"M20 17v-3\"></path></svg>"
+   },
+   {
+    "href": "/tw/tools/account-checker",
+    "label": "帳戶查詢",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>"
+   }
+  ],
+  "all": {
+   "label": "查看所有工具",
+   "href": "/tw/tools"
+  }
+ },
+ "toc": {
+  "label": "目錄",
+  "items": [
+   {
+    "href": "#how-to-use",
+    "label": "如何使用 K 線型態字卡"
+   },
+   {
+    "href": "#what-are-japanese-candlestick-patterns",
+    "label": "什麼是日本 K 線型態？"
+   },
+   {
+    "href": "#how-to-read-a-candlestick-pattern-in-four-steps",
+    "label": "四個步驟讀懂 K 線型態"
+   },
+   {
+    "href": "#what-is-in-this-deck",
+    "label": "牌組裡有什麼？"
+   },
+   {
+    "href": "#other-names-you-will-see-for-common-patterns",
+    "label": "常見型態的其他名稱"
+   },
+   {
+    "href": "#why-does-the-same-pattern-work-one-day-and-fail-the-next",
+    "label": "為什麼同一個型態今天有效、明天卻失靈？"
+   },
+   {
+    "href": "#how-to-trade-a-candlestick-pattern-properly",
+    "label": "如何正確交易 K 線型態"
+   },
+   {
+    "href": "#four-common-mistakes",
+    "label": "四個常見錯誤"
+   },
+   {
+    "href": "#candlestick-patterns-vs-chart-patterns",
+    "label": "K 線型態與圖表型態"
+   },
+   {
+    "href": "#how-to-actually-learn-them-with-flashcards",
+    "label": "如何用字卡真正學會它們"
+   }
+  ]
+ }
+}

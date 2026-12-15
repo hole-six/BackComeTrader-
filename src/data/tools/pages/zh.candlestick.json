@@ -1,0 +1,210 @@
+{
+ "title": "K线形态速查表：44种形态 | BackComTrader",
+ "description": "交互式K线形态速查表：44种K线形态和9种图表形态，以记忆卡呈现，每种都配有示例图表、入场价、止损和目标位。",
+ "crumbs": [
+  {
+   "label": "首页",
+   "href": "/zh"
+  },
+  {
+   "label": "工具",
+   "href": "/zh/tools"
+  },
+  {
+   "label": "K线形态：44种K线形态和9种图表形态记忆卡",
+   "href": null
+  }
+ ],
+ "crumbAria": "工具",
+ "h1": "K线形态：44种K线形态和9种图表形态记忆卡",
+ "badge": "",
+ "lead": "通过记忆卡学习识别44种日本K线形态和9种图表形态：每种都附示例图表、入场价、止损和止盈。",
+ "howto": {
+  "label": "使用方法",
+  "href": "#how-to-use"
+ },
+ "toolAttr": "candlestick-patterns",
+ "guide": {
+  "id": "how-to-use",
+  "h2": "如何使用K线形态记忆卡",
+  "intro": [
+   "<p>这套记忆卡把44种日本K线形态和9种图表形态做成翻转卡片：选择一个分组，按名称搜索，再打开任意一张卡片，即可看到已标出入场价、止损和止盈的示例图表。每次只学一个分组，每次10到15分钟，比一口气翻完全部53张更容易记住。</p>"
+  ],
+  "steps": [
+   {
+    "num": "01",
+    "h3": "选择形态分组",
+    "html": "<p>使用网格上方的6个按钮：<strong>全部</strong>、<strong>看涨反转</strong>、<strong>看跌反转</strong>、<strong>持续形态</strong>、<strong>犹豫形态</strong>和<strong>图表形态</strong>。每个标签旁的数字是该分组中的卡片数量：16、16、6、6和9。</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-1-filter-bullish-reversal-1280.webp",
+    "alt": "已选中“看涨反转 16”按钮的K线卡组；6个分组按钮在锤子线、倒锤子线和看涨吞没卡片上方，以步骤1标出",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "02",
+    "h3": "按名称或别名搜索",
+    "html": "<p>在<strong>搜索形态…</strong>框中输入内容。标准名称（“吞没”“流星线”）和常见别名（如“匹诺曹K线”“人力车夫”“M头”或“向上跳空”）都可以搜索。分组筛选仍然有效，因此如果没有任何结果，请切回<strong>全部</strong>。</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-2-search-pinocchio-bar-1280.webp",
+    "alt": "搜索框中输入了“匹诺曹K线”，以步骤2标出；网格现在只显示看涨Pin Bar和看跌Pin Bar两张卡片",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "03",
+    "h3": "查看卡片正面",
+    "html": "<p>每张卡片都显示其分组标签、形态图示（图表形态以价格线绘制，颈线为黄色虚线），以及下方的英文名称和中文名称。3格条表示可靠度，范围为1到3：这是对该形态资料完善程度的相对判断，而不是胜率。</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-3-inverted-hammer-card-front-1280.webp",
+    "alt": "以步骤3标出的倒锤子线卡片：看涨反转标签、K线图示、英文和中文名称，3格可靠度条点亮了2格",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "04",
+    "h3": "打开示例图表",
+    "html": "<p>点击卡片（<strong>查看图表与指南</strong>）打开详情页。对K线形态，图表会显示形态之前的趋势、以虚线框标出的形态本身，以及随后的K线；图表形态则完整绘出，并带有趋势线或<strong>颈线</strong>。带方向的形态还会标出<strong>入场</strong>、<strong>止损</strong>和<strong>止盈</strong>线。</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-4-bullish-pin-bar-example-chart-1280.webp",
+    "alt": "看涨Pin Bar详情页（又称匹诺曹K线），示例图表以步骤4标出，并带有入场、止损和止盈线",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "05",
+    "h3": "按交易计划逐步操作",
+    "html": "<p>图表下方依次是<strong>示例</strong>、<strong>识别方法</strong>、<strong>含义</strong>、4个<strong>交易方法</strong>步骤，以及说明该形态容易失败之处的<strong>注意事项</strong>框；带有常见别名的卡片会在名称下方多出一行<strong>又称</strong>。点击×按钮、按Esc键或点击窗口外部即可关闭。</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-5-bullish-pin-bar-trade-plan-1280.webp",
+    "alt": "以步骤5标出的看涨Pin Bar详情页下半部分：示例、识别方法、含义、4个交易方法步骤和注意事项",
+    "w": "1280",
+    "h": "800"
+   }
+  ],
+  "tipsLabel": "小贴士",
+  "tips": "<li>形态是参考信号，不是指令：反转形态需要之前存在趋势，并且有明确的价位可供反应，所以请结合<a href=\"/zh/how-to-draw-trendlines-forex-guide\">趋势线</a>确认背景，并等下一根K线朝您的方向收盘。</li><li>测量卡片上从入场到<strong>止损</strong>线的距离，再输入<a href=\"/zh/tools/position-size-calculator\">仓位计算器</a>，让手数与您的单笔风险相匹配，而不是凭猜测。</li><li>每张卡片都有自己的链接：在页面地址后加上#nen-和卡片代码即可。<a href=\"/zh/tools/candlestick-patterns#nen-harami-tang\">这个链接</a>会直接打开看涨孕线，方便把单个形态分享给学习伙伴。</li>"
+ },
+ "tocTitle": "目录",
+ "article": "<h2 id=\"what-are-japanese-candlestick-patterns\">什么是日本K线形态？</h2>\n<p>每根K线把一个时间段内的四个价格，即<b>开盘价</b>、<b>收盘价</b>、<b>最高价</b>和<b>最低价</b>，压缩成一眼就能读懂的形状：<b>实体</b>覆盖从开盘到收盘的范围，<b>影线</b>显示价格回头之前走了多远。绿色K线（阳线）的收盘价高于开盘价，红色K线（阴线）的收盘价低于开盘价。K线形态是由1根或几根相邻K线组成的、反复出现并具有特定含义的形状，它记录了该时间段内<b>买方与卖方的拉锯战</b>。</p>\n<p>这种方法源于18世纪日本的稻米交易，1991年经Steve Nison传入西方市场。如今，从MetaTrader到TradingView，它是每个平台默认的图表语言。</p>\n<p>由于每根K线都保留了全部四个价格，<b>K线图</b>比只连接收盘价的折线图能提供多得多的信息：一眼就能看出价格在该时间段内走了多远、在哪里被打回，以及收盘时哪一方占据主导。</p>\n\n<h2 id=\"how-to-read-a-candlestick-pattern-in-four-steps\">分4步读懂K线形态</h2>\n<p>这套K线记忆卡中的每张卡片都用同样的方式解读：按顺序回答4个问题。漏掉任何一个，即使是教科书式的形态也容易看错。</p>\n<ol>\n<li><b>实体告诉您这个时间段谁赢了。</b>实体很长，说明一方从开盘到收盘一直占据主导；实体很小（十字星、纺锤线），说明买卖双方大致打成平手。</li>\n<li><b>影线告诉您价格在哪里被拒绝。</b>长下影线说明价格被打压下去后又被买了回来；长上影线说明价格从更高的位置被卖了回来。</li>\n<li><b>位置决定含义。</b>同样的形状出现在下跌末端并恰好位于支撑位上，值得关注；出现在横盘区间中间，则几乎没有意义。</li>\n<li><b>下一根K线会确认或否定它。</b>看涨形态只有在随后的K线收盘在形态高点上方时才算数；看跌形态则要在收盘于形态低点下方时才算数。</li>\n</ol>\n<p>以<b>锤子线</b>为例：靠近顶部的小实体说明买方在收盘时已夺回控制权；至少是实体2倍长的下影线说明卖方曾用力打压却被拒绝；它出现在下跌之后，并位于支撑位上；下一根K线收盘在锤子线高点上方。4点同时满足，才构成值得考虑的看涨信号；没有确认，它仍然只是一根带长尾巴的K线。看涨Pin Bar的解读步骤完全相同；下方的常见问题说明了两者的区别。想进一步了解如何解读价格结构，请参阅<a href=\"/zh/blog/technical-analysis\">技术分析指南</a>。</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/candlestick-patterns-hammer-chart-and-identification-1280.webp\" width=\"1280\" height=\"959\" alt=\"记忆卡中的锤子线详情页：带入场、止损和止盈线的示例图表，以及识别方法和含义说明\"><figcaption>锤子线卡片：下跌之后出现靠近顶部的小实体和长下影线，止损设在影线尖端的正下方。</figcaption></figure>\n\n<h2 id=\"what-is-in-this-deck\">这套卡片包含什么？</h2>\n<p>53张卡片，分为5组，可通过工具上方的按钮筛选：</p>\n<ul>\n<li><b>看涨反转（16）</b>：出现在下降趋势的底部，包括锤子线、看涨吞没、启明星、红三兵。</li>\n<li><b>看跌反转（16）</b>：出现在上升趋势的顶部，包括流星线、看跌吞没、黄昏星、三只乌鸦。</li>\n<li><b>持续形态（6）</b>：趋势暂停后继续，包括上升三法和下降三法、上升窗口和下降窗口、铺垫形态。</li>\n<li><b>犹豫形态（6）</b>：市场尚未做出决定，包括十字星的各种变体和纺锤线。</li>\n<li><b>图表形态（9）</b>：由数天或数周内的许多根K线构成，包括头肩顶和头肩底、双顶和双底、上升三角形和下降三角形、旗形、三角旗形。</li>\n</ul>\n<p>每张卡片都带有<b>1至3格的可靠度评级</b>。这是基于该形态的资料完善程度及其在实践中失败频率的相对判断，而不是获胜概率。</p>\n\n<h2 id=\"other-names-you-will-see-for-common-patterns\">常见形态的其他叫法</h2>\n<p>许多形态有不止一个名称，取决于您学习所用的书籍、平台或交易社区。下表把卡片上的名称与您最可能遇到的别名对应起来，只列出权威资料用于该形态的名称。最后一列中的每个别名也都可以在卡组的搜索框中使用，打开卡片后，别名会显示在形态名称下方的“又称”一行中。</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/candlestick-patterns-double-top-also-known-as-m-pattern-1280.webp\" width=\"1280\" height=\"764\" alt=\"双顶详情页：名称下方有“又称：M头”一行，图表上绘出了颈线、入场、止损和止盈\"><figcaption>打开双顶卡片后，其别名M头会显示在名称正下方的“又称”一行中。</figcaption></figure>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>卡片上的名称</th><th>别名</th></tr>\n</thead>\n<tbody>\n<tr><td>看涨 / 看跌Pin Bar</td><td>匹诺曹K线：长影线“谎报”了价格的去向</td></tr>\n<tr><td>长腿十字星</td><td>人力车夫（严格来说，指开盘价和收盘价位于区间中部附近的长腿十字星，即本卡片所绘的样子）</td></tr>\n<tr><td>刺透形态</td><td>曙光初现</td></tr>\n<tr><td>上升窗口 / 下降窗口</td><td>向上跳空 / 向下跳空</td></tr>\n<tr><td>双顶 / 双底</td><td>M头 / W底</td></tr>\n<tr><td>头肩顶 / 头肩底</td><td>顶部头肩形态 / 底部头肩形态</td></tr>\n</tbody>\n</table></div>\n<p>有些名称带有值得记住的画面：孕线（Harami）在日语中意为“怀孕”，因为较大的第一根K线把较小的第二根K线包在自己的实体之内。</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/candlestick-patterns-bullish-harami-example-chart-1280.webp\" width=\"1280\" height=\"725\" alt=\"看涨孕线详情页：一根红色长K线之后是一根绿色小K线，其实体位于前者之内，并以虚线框标出\"><figcaption>在看涨孕线卡片上，绿色的小实体完全位于其前方红色长实体之内，“怀孕”这个名称就是由此而来。</figcaption></figure>\n\n<h2 id=\"why-does-the-same-pattern-work-one-day-and-fail-the-next\">为什么同一个形态有时有效，有时失效？</h2>\n<p>形态本身没有价值，只有放在<b>背景</b>中才有意义。锤子线出现在下降趋势末端、在连续几天下跌后落在支撑位上，值得一看；同样的K线出现在横盘区间中间，则几乎没有意义。以下4点决定了一个形态的价值：</p>\n<ul>\n<li><b>之前的趋势</b>：反转形态需要有趋势可以反转；没有趋势，就没有什么可反转。</li>\n<li><b>位置</b>：出现在支撑位或阻力位、<a href=\"/zh/how-to-draw-trendlines-forex-guide\">趋势线</a>或关键<a href=\"/zh/fibonacci-retracement-forex-how-to-draw-levels\">斐波那契位</a>上的形态，其分量远大于出现在空旷区域的形态。</li>\n<li><b>周期</b>：日线和4小时图上的形态，远比1分钟图上的更可靠，因为在1分钟图上噪音会淹没信号。</li>\n<li><b>确认</b>：大多数形态都应在下一根K线朝预期方向收盘之后才交易。提前一根K线入场去“抄底”，是用K线亏钱最常见的方式。</li>\n</ul>\n<p class=\"bct-tip\">每张卡片上的“交易方法”部分会在示例图表上直接标出入场、止损和目标位。请注意，止损始终位于形态的<b>外侧</b>（看涨形态在影线下方，看跌形态在影线上方），因为一旦价格穿过该价位，形态就失败了。</p>\n\n<h2 id=\"how-to-trade-a-candlestick-pattern-properly\">如何正确交易K线形态</h2>\n<ul>\n<li><b>入场</b>：在确认K线收盘时入场，而不是在形态刚出现的一刻。</li>\n<li><b>止损</b>：设在形态极值之外，再留几点作为点差缓冲，详见<a href=\"/zh/how-to-set-stop-loss-invalidation-atr\">如何把止损设在失效点</a>。</li>\n<li><b>目标位</b>：设在最近的支撑位或阻力位，或至少1:1.5的盈亏比；目标位太近的话，再好的形态也不值得交易。</li>\n<li><b>仓位大小</b>：根据止损距离和账户的固定风险比例确定，请使用<a href=\"/zh/tools/position-size-calculator\">仓位计算器</a>而不是靠猜，并让单笔风险符合<a href=\"/zh/forex-money-management-1-percent-rule-lot-size\">1%规则</a>。</li>\n<li><b>重大数据发布前不要入场</b>：NFP或CPI数据可能让任何K线形态瞬间失效，请先查看<a href=\"/zh/tools/economic-calendar\">经济日历</a>。</li>\n</ul>\n\n<h2 id=\"four-common-mistakes\">4个常见错误</h2>\n<ul>\n<li>在图表上到处找形态，却不问一句“在此之前的趋势是什么？”</li>\n<li>形态一出现就入场，不等待确认。</li>\n<li>按金额而不是按形态结构设置止损，结果在价格朝正确方向运动之前被止损出局。</li>\n<li>背下50种形态，却从未在自己交易的市场上检验。请挑选5到7种，为每种记录50次出现的情况，只保留对您真正有优势的那几种。</li>\n</ul>\n\n<h2 id=\"candlestick-patterns-vs-chart-patterns\">K线形态与图表形态对比</h2>\n<p>K线形态（锤子线、吞没、十字星……）由1到3根K线构成，给出的是<b>短期</b>信号，通常只对随后几根K线有效。图表形态（头肩顶、双底、三角形……）由几十根K线构成，并给出<b>可测量</b>的价格目标，例如把头肩顶的高度从颈线向下投射。交易者通常用图表形态确定方向和区域，再用K线形态把握确切的入场时机。</p>\n\n<h2 id=\"how-to-actually-learn-them-with-flashcards\">如何用记忆卡真正学会这些形态</h2>\n<p>不要试图一次记住全部53种。每天筛选一个分组，打开每一张卡片，在阅读识别说明之前先用自己的话描述这个形态，然后打开真实图表，找出过去一个月内该形态的3个例子。一周之后，您在图表上就能不假思索地认出它们，到那时，这套卡片就完成了它的使命。</p>",
+ "faq": {
+  "id": "cau-hoi-thuong-gap",
+  "h2": "常见问题",
+  "items": [
+   {
+    "q": "哪些K线形态最可靠？",
+    "a": "处于合适背景中的多根K线形态：吞没、启明星和黄昏星、红三兵/三只乌鸦，是资料最完善的几种。十字星这类单根K线形态表示犹豫不决，而不是入场信号。"
+   },
+   {
+    "q": "K线形态适用于加密货币和股票吗？",
+    "a": "适用。K线描述的是买入和卖出行为，因此适用于任何有成交量的市场。需要注意的是，加密货币全天候24/7交易，其日K线在00:00 UTC收盘，而外汇则按纽约时间收盘。"
+   },
+   {
+    "q": "应该使用哪个周期？",
+    "a": "先从4小时图和日线图开始。周期越小，噪音导致的假信号比例越高；许多日内交易者仍然先在H4上确定方向，再切换到H1或M15寻找入场点。"
+   },
+   {
+    "q": "还需要搭配指标吗？",
+    "a": "不一定，但成交量、趋势线和支撑/阻力区域能过滤掉大量虚假形态。反转形态搭配RSI背离是一种常见的组合。"
+   },
+   {
+    "q": "卡组会更新吗？",
+    "a": "会。新增形态后，筛选按钮和本指南中的数量会根据工具的数据自动更新。"
+   },
+   {
+    "q": "Pin Bar和锤子线有什么区别？",
+    "a": "两者外形相似，许多交易者把这两个名称混用；区别在于判定规则。锤子线是日本K线形态：实体较小且靠近顶部，下影线至少是实体的2倍，并且必须出现在下跌之后。Pin Bar是价格行为术语：影线至少占整根K线的2/3，并且必须明显突出于周围的K线之外。影线足够长且突出于周围K线的锤子线，同时也是看涨Pin Bar；位于高位的流星线则是对应的看跌形态。无论哪种，交易方法都一样：等待确认，并把止损放在影线尖端之外。"
+   },
+   {
+    "q": "孕线和内包线（Inside Bar）一样吗？",
+    "a": "不完全一样。孕线只比较实体：第二根K线的实体位于第一根K线的实体之内，其影线可以伸出外面。内包线（Inside Bar）对区间的要求更严格：第二根K线整根（包括最高点和最低点）都位于第一根K线的最高点和最低点之内。许多内包线同时也是孕线，但并非每个孕线都是内包线；两者都是动能正在减弱的警告，而不是已确认的反转。"
+   }
+  ]
+ },
+ "app": {
+  "eyebrow": "BackComTrader App",
+  "title": "每天追踪您的返佣",
+  "text": "每笔返佣都可按经纪商和按日查看。钱包和提现在同一处管理。",
+  "cta": "打开BackComTrader App",
+  "href": "/app/register"
+ },
+ "more": {
+  "title": "更多工具",
+  "items": [
+   {
+    "href": "/zh/tools/forex-market-hours",
+    "label": "外汇交易时段",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z\"></path><path d=\"M12 7v5l3 2\"></path></svg>"
+   },
+   {
+    "href": "/zh/tools/position-size-calculator",
+    "label": "仓位计算器",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h12v18H6z\"></path><path d=\"M9 7h6\"></path><path d=\"M9 11h.01\"></path><path d=\"M12 11h.01\"></path><path d=\"M15 11h.01\"></path><path d=\"M9 14.5h.01\"></path><path d=\"M12 14.5h.01\"></path><path d=\"M15 14.5h.01\"></path><path d=\"M9 18h6\"></path></svg>"
+   },
+   {
+    "href": "/zh/tools/economic-calendar",
+    "label": "经济日历",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v15H4z\"></path><path d=\"M8 3v4\"></path><path d=\"M16 3v4\"></path><path d=\"M4 10h16\"></path><path d=\"M8 14h3\"></path><path d=\"M8 17h6\"></path></svg>"
+   },
+   {
+    "href": "/zh/tools/fear-greed-index",
+    "label": "恐惧与贪婪指数",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 17a8 8 0 1 1 16 0\"></path><path d=\"M12 17l4-5\"></path><path d=\"M4 17h2\"></path><path d=\"M18 17h2\"></path></svg>"
+   },
+   {
+    "href": "/zh/so-sanh-hoan-phi-cac-san",
+    "label": "经纪商返佣对比",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"></path><path d=\"M6 17v-6\"></path><path d=\"M11 17V6\"></path><path d=\"M16 17v-9\"></path><path d=\"M20 17v-3\"></path></svg>"
+   },
+   {
+    "href": "/zh/tools/account-checker",
+    "label": "账户检测",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>"
+   }
+  ],
+  "all": {
+   "label": "查看全部工具",
+   "href": "/zh/tools"
+  }
+ },
+ "toc": {
+  "label": "目录",
+  "items": [
+   {
+    "href": "#how-to-use",
+    "label": "如何使用K线形态记忆卡"
+   },
+   {
+    "href": "#what-are-japanese-candlestick-patterns",
+    "label": "什么是日本K线形态？"
+   },
+   {
+    "href": "#how-to-read-a-candlestick-pattern-in-four-steps",
+    "label": "分4步读懂K线形态"
+   },
+   {
+    "href": "#what-is-in-this-deck",
+    "label": "这套卡片包含什么？"
+   },
+   {
+    "href": "#other-names-you-will-see-for-common-patterns",
+    "label": "常见形态的其他叫法"
+   },
+   {
+    "href": "#why-does-the-same-pattern-work-one-day-and-fail-the-next",
+    "label": "为什么同一个形态有时有效，有时失效？"
+   },
+   {
+    "href": "#how-to-trade-a-candlestick-pattern-properly",
+    "label": "如何正确交易K线形态"
+   },
+   {
+    "href": "#four-common-mistakes",
+    "label": "4个常见错误"
+   },
+   {
+    "href": "#candlestick-patterns-vs-chart-patterns",
+    "label": "K线形态与图表形态对比"
+   },
+   {
+    "href": "#how-to-actually-learn-them-with-flashcards",
+    "label": "如何用记忆卡真正学会这些形态"
+   }
+  ]
+ }
+}

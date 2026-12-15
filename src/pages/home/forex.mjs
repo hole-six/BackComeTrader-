@@ -1,7 +1,7 @@
 // T1 — /vi/forex (VI only; the source has no EN alternate). Legacy Elementor page on backcom.io:
 // an inline-styled SEO article + a "Danh Sách Sàn Forex" broker carousel with registration popups.
 // Data: src/data/vi/static/forex.json (devtools/T1-forexdata.cjs). Carousel behaviour = ElementorRuntime (module 23535).
-import { esc, data, meta, PAGES, img, ico, seoPage, hiddenVenue } from './_shared.mjs';
+import { esc, escq, data, meta, PAGES, img, ico, seoPage, hiddenVenue } from './_shared.mjs';
 import { itemList } from '../../lib/seo.mjs';
 import { localize, v3Find, v3Kids, v3AddCls, v3Hero, v3Sec } from './static.mjs';
 import { BACKCOM_EXPLAINER } from '../../config/geo-hub.mjs';
@@ -59,7 +59,7 @@ export default async function (ctx) {
   const list = `<section class="fx-list" aria-labelledby="fx-list-t">
     <div class="fx-list__head"><h2 id="fx-list-t">${esc(d.title)}</h2><div class="fx-list__more">${esc(d.more)}</div></div>
     <p><a href="${esc(BACKCOM_EXPLAINER.vi)}">Backcom là gì? Xem cách tính chi phí sau hoàn</a></p>
-    <div class="fx-car" data-fx-car='${esc(JSON.stringify(s))}' role="region" aria-roledescription="carousel" aria-label="Carousel">
+    <div class="fx-car" data-fx-car='${escq(JSON.stringify(s))}' role="region" aria-roledescription="carousel" aria-label="Carousel">
       <div class="fx-track" aria-live="off">${d.cards.map((c, i) => card(c, i, d.cards.length)).join('')}</div>
       <div class="fx-dots" role="tablist" data-md-skip>${d.cards.map((c, i) => `<button type="button" class="fx-dot${i === 0 ? ' is-on' : ''}" aria-label="Go to slide ${i + 1}" data-go="${i}"></button>`).join('')}</div>
     </div>

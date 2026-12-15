@@ -1,0 +1,211 @@
+{
+ "title": "今日经济日历：按您所在时区显示 | BackComTrader",
+ "description": "实时经济日历，可按越南时间或您自己的时区显示：涵盖9种货币的NFP、CPI、FOMC和GDP数据发布，附下一次发布的倒计时，公布值自动更新。",
+ "crumbs": [
+  {
+   "label": "首页",
+   "href": "/zh"
+  },
+  {
+   "label": "工具",
+   "href": "/zh/tools"
+  },
+  {
+   "label": "今日经济日历：按您的本地时间显示",
+   "href": null
+  }
+ ],
+ "crumbAria": "工具",
+ "h1": "今日经济日历：按您的本地时间显示",
+ "badge": "",
+ "lead": "实时经济日历，公布值自动更新：NFP、CPI、FOMC、GDP。",
+ "howto": {
+  "label": "使用方法",
+  "href": "#how-to-use"
+ },
+ "toolAttr": "economic-calendar",
+ "guide": {
+  "id": "how-to-use",
+  "h2": "如何使用经济日历",
+  "intro": [
+   "<p>BackComTrader经济日历列出9种主要货币从上周到下周的宏观数据发布，并保留过往各周以供复盘。时间默认为越南时间（GMT+7），可切换到您选择的任意时区。页面每60秒重新加载一次，因此交易前花一分钟查看，就能知道今天有哪些数据发布、具体时间，以及距离下一次发布还有多久。</p>"
+  ],
+  "steps": [
+   {
+    "num": "01",
+    "h3": "选择要查看的日期",
+    "html": "<p>日历默认打开<strong>今天</strong>。点击<strong>昨天</strong>、<strong>明天</strong>、<strong>本周</strong>或<strong>下周</strong>可切换视图。每一天都是独立的区块，滚动时日期标题会固定在顶部，今天以金色边框标出。顶部的金色条是下一个高影响数据发布，带实时倒计时；点击它即可跳转到对应的行。</p>",
+    "img": "/anh/cong-cu/economic-calendar-pick-days-and-weeks-v2-1280.webp",
+    "alt": "停留在“今天”视图的经济日历：显示下一个高影响数据发布及其倒计时的金色条，以及昨天、今天、明天、本周、下周、自定义按钮",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "02",
+    "h3": "按重要性筛选",
+    "html": "<p>每个事件名称前的3格条显示其预期影响：1格灰色为低，2格琥珀色为中，3格红色为高。使用<strong>高</strong>、<strong>中</strong>、<strong>低</strong>按钮可开启或关闭对应级别，或勾选<strong>仅高影响</strong>，只保留NFP、CPI和利率决议等能推动市场的数据。</p>",
+    "img": "/anh/cong-cu/economic-calendar-high-impact-only-filter-v2-1280.webp",
+    "alt": "已勾选“仅高影响”：本周列表只保留3格红色条的数据发布",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "03",
+    "h3": "选择货币并搜索",
+    "html": "<p>默认显示全部9种货币：USD、EUR、GBP、JPY、AUD、NZD、CAD、CHF和CNY。点击货币代码可隐藏或显示，点击<strong>全部</strong>可全选或清除；交易EURUSD时只保留USD和EUR即可。搜索框按事件名称筛选，例如CPI或利率。您的选择会被记住，下次访问时沿用。</p>",
+    "img": "/anh/cong-cu/economic-calendar-switch-currency-to-eur-v2-1280.webp",
+    "alt": "货币按钮中只选中了USD和EUR，搜索框中输入了CPI",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "04",
+    "h3": "对照预测值解读公布值",
+    "html": "<p><strong>前值</strong>是上一次的读数（如被修正，新数值会显示在其正下方），<strong>预测值</strong>是市场的预期，<strong>公布值</strong>在数据发布后出现。公布值优于该货币的预测值时显示为绿色，差于预测值时显示为红色；对于失业率和初请失业金人数，数值越低越好。没有预测值时，日历会与前值对比。刚刚收到数据的行会标记为<strong>刚刚发布</strong>；我们的<a href=\"/zh/what-is-nonfarm-payrolls-how-to-read-nfp\">NFP报告解读指南</a>会带您看一次真实的数据发布。</p>",
+    "img": "/anh/cong-cu/economic-calendar-actual-forecast-previous-columns-v2-1280.webp",
+    "alt": "公布值、预测值和前值各列：公布值优于预测值时为绿色，差于预测值时为红色",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "05",
+    "h3": "回顾自定义日期范围",
+    "html": "<p>点击<strong>自定义</strong>，选择开始和结束日期，然后点击<strong>显示</strong>。最长62天的任意区间都可以，足以回顾上个月的NFP和CPI数据，因为每一周的公布值都会保留。</p>",
+    "img": "/anh/cong-cu/economic-calendar-custom-date-range-v2-1280.webp",
+    "alt": "自定义模式：2个日期输入框、“显示”按钮和时区选择器",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "06",
+    "h3": "选择您的时区",
+    "html": "<p>时间默认为越南时间（GMT+7）。在<strong>时区</strong>框中选择伦敦、纽约、东京、您设备所在的时区或其他城市；日期会按该时区的日期重新分组，您的选择会被记住。</p>",
+    "img": "/anh/cong-cu/economic-calendar-time-zone-line-local-date-v2-1280.webp",
+    "alt": "时区框设为纽约，各日区块按纽约日期重新分组",
+    "w": "1280",
+    "h": "800"
+   }
+  ],
+  "tipsLabel": "小贴士",
+  "tips": "<li>美国数据如定于纽约时间上午8:30发布，在美国实行夏令时期间（3月第2个星期日至11月第1个星期日）对应12:30 UTC，冬季则为13:30 UTC。日历会自动处理这一切换。</li><li>美联储利率决议在纽约时间下午2:00公布，夏季为18:00 UTC，冬季为19:00 UTC。我们的<a href=\"/zh/what-is-fomc-meeting-schedule-2026\">FOMC会议指南</a>列出了2026年的所有日期。</li><li>顶部的下一次发布条始终倒数到您所选货币中最近的高影响数据发布，即使您正在查看其他日期。</li><li>预测值可能在一周内被修正；页面每60秒重新加载一次，所以临近数据发布时保持页面打开即可。数值不带单位：利率以百分比表示，NFP以千个就业岗位为单位。</li>"
+ },
+ "tocTitle": "目录",
+ "article": "<div>\n\n<h2 id=\"what-is-an-economic-calendar\">什么是经济日历？</h2>\n\n<p>经济日历列出即将发布的、可能推动价格的数据和事件：就业报告、通胀数据、利率决议、央行讲话。对外汇和黄金而言，这是<b>最大的波动来源，也是唯一能提前知道时间的波动来源</b>。</p>\n\n<p>与技术分析不同，日历不预测方向。它只回答一个问题：<em>市场可能在几点出现大幅波动？</em>仅凭这一点，就能避免大部分因无意中持仓穿越数据发布而造成的账户损失。</p>\n\n<p>本页既是<b>今日经济日历</b>，也包含本周其余几天和下周：默认打开今天，按越南时间或您选择的时区显示。每一行显示发布时间、货币、重要性、事件名称和3个数值：<b>公布值</b>、<b>预测值</b>和<b>前值</b>。日历涵盖9种主要货币（USD、EUR、GBP、JPY、AUD、NZD、CAD、CHF和CNY），因此货币对和黄金都适用。</p>\n\n<h2 id=\"how-to-read-the-table\">如何阅读表格</h2>\n\n<h3>重要性</h3>\n\n<p>每一行事件名称前的3格彩色条，显示该事件预计会带来多大的波动：</p>\n\n<ul>\n<li><b>红色：高影响。</b>可在几分钟内推动价格波动几十到几百点。NFP、CPI和美联储利率决议属于这一类。3格全部为红色。</li>\n<li><b>琥珀色：中等。</b>通常是幅度适中的短暂反应。如果您持有相关货币的仓位，值得留意。前2格为琥珀色。</li>\n<li><b>灰色：低。</b>很少引起有意义的波动，可以放心过滤掉。只有第1格为灰色。</li>\n</ul>\n\n<p>如只想查看红色一组，请点击表格上方的<b>仅高影响</b>；<b>中等以上</b>会同时保留琥珀色一组，<b>全部</b>则恢复所有行。</p>\n\n<h3>预测值与前值</h3>\n\n<p>这正是许多交易者容易出错的地方。市场<b>并不对数值本身做出反应</b>，而是对公布值与预测值之间的<em>差距</em>做出反应。</p>\n\n<div>\n<p>如果CPI预测为3.2%，公布值恰好是3.2%，价格往往几乎不动，尽管3.2%是一个较高的读数。但如果预测是3.2%，公布值却是3.6%，反应就会很剧烈，因为这个差值尚未被计入价格。</p>\n</div>\n\n<p>换句话说：预测值在数据发布之前就已经反映在价格里了。推动市场的是<b>意外</b>。</p>\n\n<h3>对照预测值解读公布值</h3>\n\n<p><b>公布值</b>单元格在发布时间之前显示横线，数据源更新后才会填入。公布值高于预测值时显示为<b>绿色</b>，低于预测值时显示为<b>红色</b>。颜色只是单纯的数值比较，而不是评价：美国失业率高于预测值时仍显示为绿色，尽管市场通常把它解读为经济走弱的迹象。</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/economic-calendar-nfp-beat-unemployment-miss-1280.webp\" width=\"1280\" height=\"607\" alt=\"筛选为美元高影响数据的2026年11月6日卡片：非农就业人数公布值165，高于预测值65，显示为绿色；失业率公布值4.1，低于预测值4.2，显示为红色\"><figcaption>2026年11月6日，NFP公布值为165，预测值为65，显示为绿色；失业率公布值为4.1，预测值为4.2，显示为红色，尽管失业率下降通常被视为美国经济的利好消息。</figcaption></figure>\n\n<p>解读数值时要记住3点：</p>\n\n<ul>\n<li><b>数值不带单位。</b>通胀、利率和失业率以百分比表示；NFP以千个就业岗位为单位，因此165大约意味着新增165,000个就业岗位。</li>\n<li><b>先看预测值，再看前值。</b>与预测值的差距就是意外；前值则告诉您这一数据系列是在上升还是下降。对于NFP和GDP，新报告发布时，前值往往会被修正。</li>\n<li><b>已发布的行会变淡。</b>已经过去的日期带有“已发布”标记，今天的卡片则带有边框，方便找到。</li>\n</ul>\n\n<p>想看这些如何应用到真实报告中，请阅读<a href=\"/zh/what-is-us-cpi-how-to-read-cpi-report\">如何解读美国CPI报告</a>或<a href=\"/zh/what-is-nonfarm-payrolls-how-to-read-nfp\">如何解读美国NFP报告</a>。</p>\n\n<h2 id=\"the-releases-that-matter-most\">最重要的数据发布</h2>\n\n<div>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>事件</th><th>频率</th><th>主要影响</th></tr>\n</thead>\n<tbody>\n<tr><td><b>NFP</b>：美国非农就业人数</td><td>每月第1个星期五</td><td>美元、黄金、美国股指</td></tr>\n<tr><td><b>CPI</b>：消费者价格指数</td><td>每月</td><td>美元、黄金、利率预期</td></tr>\n<tr><td><b>FOMC</b>：美联储利率决议</td><td>每年8次</td><td>所有品种</td></tr>\n<tr><td><b>PCE</b>：个人消费支出</td><td>每月</td><td>美元，美联储偏好的指标</td></tr>\n<tr><td><b>GDP</b>：经济增长</td><td>每季度</td><td>发布国的货币</td></tr>\n<tr><td><b>PMI</b>：采购经理人指数</td><td>每月</td><td>本国货币，影响中等</td></tr>\n<tr><td><b>ECB / BoE / BoJ</b>利率决议</td><td>按日程</td><td>EUR / GBP / JPY</td></tr>\n</tbody>\n</table></div>\n</div>\n\n<p>上表中的美国FOMC、PCE和GDP事件会自动链接到我们对应的讲解文章，带下划线的事件名称可以点击。如需深入了解最重要的几项数据发布，请参阅<a href=\"/zh/what-is-nonfarm-payrolls-how-to-read-nfp\">什么是非农就业数据以及如何解读</a>、<a href=\"/zh/what-is-fomc-meeting-schedule-2026\">2026年FOMC全部8次会议日期</a>、<a href=\"/zh/what-is-pce-index-fed-prefers-over-cpi\">为什么美联储更看重PCE而非CPI</a>和<a href=\"/zh/what-is-gdp-us-gdp-financial-markets\">市场如何对美国GDP做出反应</a>。</p>\n\n<h2 id=\"three-ways-to-handle-a-major-release\">应对重大数据发布的3种方式</h2>\n\n<ol>\n<li><b>观望。</b>在数据发布前后约15–30分钟内平仓或避免新开仓。大多数有纪律的交易者都这样做：错过一次机会不会有任何损失，而遇上剧烈反转则会真金白银地亏钱。</li>\n<li><b>数据公布后再入场。</b>等第一根K线收盘，让市场选择方向。这样可以避开最初30秒内常见的双向剧烈震荡。</li>\n<li><b>持仓，但减小仓位。</b>如果必须持仓穿越数据发布，请按更低的风险水平重新计算仓位，并把止损放宽到噪音之外。</li>\n</ol>\n\n<div>\n<p><b>点差扩大是被遗忘的风险。</b>在重大数据发布前后，点差可能扩大5到10倍，订单会出现滑点。您设置的20点止损，可能在35点处成交。这就是为什么减小仓位比移动止损更重要。</p>\n</div>\n\n<p>如果您选择第3种方式，请使用<a href=\"/zh/tools/position-size-calculator\">仓位计算器</a>按更低的风险重新计算手数，不要凭感觉估算。</p>\n\n<p>针对CPI，数据发布前的准备、该关注哪些货币对以及按点数设置止损，<a href=\"/zh/how-to-trade-cpi-news\">如何交易CPI数据</a>中有逐步讲解。</p>\n\n<h2 id=\"how-to-check-today-s-economic-calendar\">如何查看今日经济日历</h2>\n\n<p>在交易时段开始前花几分钟走一遍流程，就不会被重大数据发布打个措手不及：</p>\n\n<ol>\n<li><b>先点击今天，再点击仅高影响。</b>留下的就是当天价格可能大幅跳动的时间点。</li>\n<li><b>切换到您交易的货币。</b>日历默认从USD开始；交易EURUSD时请同时勾选EUR，交易USDJPY时勾选JPY，而黄金主要对USD相关数据发布做出反应。</li>\n<li><b>记下红色事件的时间。</b>在数据公布前，这些时间点正是检查持仓、仓位大小和止损的时候。</li>\n<li><b>临近数据发布时再回来看。</b>页面每60秒重新加载一次，预测值可能在一周内变动，而公布值单元格要等数据发布之后才会填入，通常要晚几分钟。</li>\n</ol>\n\n<p>一般而言，日本、澳大利亚、新西兰和中国的数据在亚洲上午发布，英国和欧元区的数据在欧洲上午发布，美国数据则从纽约上午一直到下午2点的美联储时段。因此，对亚洲的交易者来说，美联储决议会出现在星期四的凌晨。</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/economic-calendar-high-impact-all-currencies-next-week-1280.webp\" width=\"1280\" height=\"1026\" alt=\"按伦敦时间显示2026年11月16日至22日的“仅高影响”和“所有货币”视图：中国在02:00和07:00，英国在07:00，欧元区在10:00，美国和加拿大在13:30\"><figcaption>2026年11月16日至22日的前2天，按伦敦时间显示所有货币的高影响数据发布：中国在夜间，英国在07:00，欧元区在10:00，美国和加拿大在13:30，日本在接近午夜时。</figcaption></figure>\n\n<h2 id=\"mt4-forex-factory-and-investing-com-how-this-calendar-fits\">MT4、Forex Factory和Investing.com：本日历如何配合使用</h2>\n\n<p>MT4没有内置的经济日历标签页；MT5有，位于“工具箱”窗口的“日历”标签页。因此MT4交易者通常会在图表旁边打开一个外部日历，例如本页的日历。</p>\n\n<p>对照两者时需要注意：MT4图表使用的是<b>经纪商的服务器时间</b>，而不是您的本地时间。许多经纪商把服务器设为冬季GMT+2、夏季GMT+3，这样无论夏季还是冬季，纽约时间上午8:30的数据发布都对应15:30这根K线。服务器时间显示在“市场报价”窗口的标题栏中，因此很容易算出与您本地时钟的时差。</p>\n\n<p>与Forex Factory和Investing.com这2个历史悠久、使用广泛的日历相比，BackComTrader日历有几点不同：</p>\n\n<ul>\n<li><b>自动换算本地时间。</b>页面加载后，时间会立即换算为您设备所在的时区，包括美国和欧洲的夏令时切换。</li>\n<li><b>聚焦。</b>仅包含9种主要货币，默认筛选为USD，即推动黄金和大多数主要货币对的货币。</li>\n<li><b>链接讲解文章。</b>美联储、PCE和GDP的数据发布会直接链接到我们对应的文章。</li>\n</ul>\n\n<p>相应地，它只展望到下周末，历史数据从2026年11月下旬开始，也没有为每项指标提供多年历史的页面。如果您需要这些，Forex Factory和Investing.com提供得更多，许多交易者会同时使用这两类日历。这里的数据来自Forex Factory公开的每周日历（时间、重要性、预测值、前值）和Nasdaq（公布值）；我们的服务器每5分钟刷新一次，在高影响数据发布前后每分钟刷新一次。</p>\n\n<h2 id=\"release-times-and-time-zones\">发布时间与时区</h2>\n\n<p>上方表格的时间以UTC存储，并由<b>您的浏览器换算为您所在的时区</b>，因此无需心算。有一点需要注意：美国和欧洲实行夏令时，同一事件在夏季和冬季的时间可能相差一小时。本日历直接采用数据源提供的时间，因此这种变化已经体现在其中。</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/economic-calendar-fed-decision-and-us-data-times-1280.webp\" width=\"1280\" height=\"945\" alt=\"按伦敦时间显示2026年10月26日至11月1日的美国高影响数据发布：美联储利率决议在10月28日星期三18:00，PCE和GDP在10月29日12:30\"><figcaption>2026年10月下旬，美国仍处于夏令时：美联储决议显示在10月28日星期三的18:00 UTC，而纽约时间上午8:30发布的PCE和GDP等数据显示在12:30 UTC。</figcaption></figure>\n\n<p>日期按UTC日期分组，日期栏上方的一行会注明您的浏览器所报告的时区。当某个事件在您所在地落在不同的日历日时，其时间下方会显示一个小号的本地日期。美国数据发布的常见时段如下：</p>\n\n<ul>\n<li><b>纽约时间上午8:30</b>：NFP、CPI、PCE、GDP、零售销售；美国实行夏令时期间（3月第2个星期日至11月第1个星期日）为12:30 UTC，冬季为13:30 UTC。</li>\n<li><b>纽约时间上午10:00</b>：ISM PMI、JOLTS职位空缺；夏季为14:00 UTC，冬季为15:00 UTC。</li>\n<li><b>纽约时间下午2:00</b>：美联储利率决议；夏季为18:00 UTC，冬季为19:00 UTC，美联储主席的新闻发布会在30分钟后举行。</li>\n</ul>\n\n<p>欧洲在3月和10月的最后一个星期日调整时钟，与美国相差几周，因此在这些过渡周内，欧洲与美国数据发布之间的间隔可能比平时短一小时或长一小时。</p>\n\n</div>",
+ "faq": {
+  "id": "cau-hoi-thuong-gap",
+  "h2": "常见问题",
+  "items": [
+   {
+    "q": "这个日历多久更新一次？",
+    "a": "我们的服务器每5分钟刷新一次日历，在高影响数据发布前后的15分钟内每分钟刷新一次；已打开的页面每60秒重新加载一次，最近一次刷新的时间显示在列表上方的“实时”一行中。公布值来自Nasdaq，可能在数据发布后几分钟到几十分钟才到达，预测值也可能在一周内被修正，因此如果您交易新闻行情，请在临近发布时间时再确认一次。"
+   },
+   {
+    "q": "为什么有些事件没有预测值？",
+    "a": "有些事件没有量化数值，例如央行行长的讲话，或不公布核心数字的会议。这类事件的影响来自讲话内容，而不是某个具体数值，因此无从预测。"
+   },
+   {
+    "q": "高影响事件一定会推动市场吗？",
+    "a": "不一定。如果公布值与预测值一致，反应往往比较温和，因为所有信息已经计入价格。重要性评级反映的是产生波动的可能性，而不是波动的保证。"
+   },
+   {
+    "q": "应该关注哪些货币？",
+    "a": "至少要关注您所交易货币对中的两种货币。如果您交易EURUSD，USD和EUR的数据发布都相关。黄金尤其受美元消息和美国利率预期的驱动，因此即使您完全不交易货币对，美国的数据发布也很重要。"
+   },
+   {
+    "q": "可以和MT4搭配使用吗？",
+    "a": "可以。MT4没有内置的经济日历，因此请在图表旁边打开本页面。只需记住，日历显示的是您选择的时区（默认为越南时间），而MT4图表使用的是经纪商的服务器时间。请查看“市场报价”标题栏中的服务器时钟，按时差调整，就能找到数据发布对应的那根K线。"
+   },
+   {
+    "q": "为什么公布值有时是绿色，有时是红色？",
+    "a": "公布值优于该货币的预测值时显示为绿色，差于预测值时显示为红色；没有预测值时，则与前值对比。对于数值越低越好的指标，例如失业率或初请失业金人数，高于预测值的数值显示为红色。颜色只是一个快速提示：真正重要的是与预测值的差距有多大，以及市场正在关注哪项指标。"
+   },
+   {
+    "q": "包含下周吗？",
+    "a": "包含。点击“下周”即可查看即将到来的一周；内容通常在周末（星期六或星期日）补全，在此之前只会显示少数提前公布日程的事件。过去的各周可通过“自定义”继续查看，并带有当时的公布值。"
+   }
+  ]
+ },
+ "app": {
+  "eyebrow": "BackComTrader App",
+  "title": "每天追踪您的返佣",
+  "text": "每笔返佣都可按经纪商和按日查看。钱包和提现在同一处管理。",
+  "cta": "打开BackComTrader App",
+  "href": "/app/register"
+ },
+ "more": {
+  "title": "更多工具",
+  "items": [
+   {
+    "href": "/zh/tools/forex-market-hours",
+    "label": "外汇交易时段",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z\"></path><path d=\"M12 7v5l3 2\"></path></svg>"
+   },
+   {
+    "href": "/zh/tools/position-size-calculator",
+    "label": "仓位计算器",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h12v18H6z\"></path><path d=\"M9 7h6\"></path><path d=\"M9 11h.01\"></path><path d=\"M12 11h.01\"></path><path d=\"M15 11h.01\"></path><path d=\"M9 14.5h.01\"></path><path d=\"M12 14.5h.01\"></path><path d=\"M15 14.5h.01\"></path><path d=\"M9 18h6\"></path></svg>"
+   },
+   {
+    "href": "/zh/tools/candlestick-patterns",
+    "label": "K线形态",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 3v3\"></path><path d=\"M8 15v6\"></path><path d=\"M16 4v5\"></path><path d=\"M16 17v3\"></path><path d=\"M5 6h6v9H5z\"></path><path d=\"M13 9h6v8h-6z\"></path></svg>"
+   },
+   {
+    "href": "/zh/tools/fear-greed-index",
+    "label": "恐惧与贪婪指数",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 17a8 8 0 1 1 16 0\"></path><path d=\"M12 17l4-5\"></path><path d=\"M4 17h2\"></path><path d=\"M18 17h2\"></path></svg>"
+   },
+   {
+    "href": "/zh/so-sanh-hoan-phi-cac-san",
+    "label": "经纪商返佣对比",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"></path><path d=\"M6 17v-6\"></path><path d=\"M11 17V6\"></path><path d=\"M16 17v-9\"></path><path d=\"M20 17v-3\"></path></svg>"
+   },
+   {
+    "href": "/zh/tools/account-checker",
+    "label": "账户检测",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>"
+   }
+  ],
+  "all": {
+   "label": "查看全部工具",
+   "href": "/zh/tools"
+  }
+ },
+ "toc": {
+  "label": "目录",
+  "items": [
+   {
+    "href": "#how-to-use",
+    "label": "如何使用经济日历"
+   },
+   {
+    "href": "#what-is-an-economic-calendar",
+    "label": "什么是经济日历？"
+   },
+   {
+    "href": "#how-to-read-the-table",
+    "label": "如何阅读表格"
+   },
+   {
+    "href": "#the-releases-that-matter-most",
+    "label": "最重要的数据发布"
+   },
+   {
+    "href": "#three-ways-to-handle-a-major-release",
+    "label": "应对重大数据发布的3种方式"
+   },
+   {
+    "href": "#how-to-check-today-s-economic-calendar",
+    "label": "如何查看今日经济日历"
+   },
+   {
+    "href": "#mt4-forex-factory-and-investing-com-how-this-calendar-fits",
+    "label": "MT4、Forex Factory和Investing.com：本日历如何配合使用"
+   },
+   {
+    "href": "#release-times-and-time-zones",
+    "label": "发布时间与时区"
+   }
+  ]
+ }
+}

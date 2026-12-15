@@ -6,7 +6,7 @@
 // rebate network calculator, the rebate cycle in "Backcom là gì?" and the ecosystem constellation.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { esc, img, localizeHtml, ico, BRAND, brandMark } from './_shared.mjs';
+import { esc, escq, img, localizeHtml, ico, BRAND, brandMark } from './_shared.mjs';
 import { SUPPORTED, VENUES, venueOf } from '../../config/brokers.mjs';
 import { geoHubIndex } from '../../config/geo-hub.mjs';
 import { tr as trLang, hrefFor, langView } from '../../lib/i18n.mjs';
@@ -132,7 +132,7 @@ function terminal(ctx, d, lang, list) {
     </li>`;
   };
   const R = 84; const C = 2 * Math.PI * R;
-  return `<div class="bct bdx" data-terminal='${esc(JSON.stringify(cfg))}' data-md-skip>
+  return `<div class="bct bdx" data-terminal='${escq(JSON.stringify(cfg))}' data-md-skip>
     <div class="bdx-head">
       <div class="bct-title"><p class="bct-title__t"><span aria-hidden="true" class="bct-live"></span>${esc(d.hero.calcTitle)}</p><p class="bct-title__s">${esc(t.sub)}</p></div>
       <p class="bdx-hint">${esc(t.hint)}</p>
@@ -333,7 +333,7 @@ function cmpDuel(d, lang) {
   const n = Math.max(bad.items.length, good.items.length);
   const cfg = { perLot: j?.perLot, lang, scale: k.scale, per: k.per, t: { year: k.year('{v}'), miss: k.miss('{v}'), lot: ` ${k.lot}` } };
   const row = (ok, txt, a) => `<li class="cmp-row h3-duel__row"><span class="cmp-ic${ok ? ' is-ok' : ''}">${ok ? ico.check() : ico.x()}</span><span><span class="h3-duel__crit">${esc(k.crit[a] || '')}</span><span class="${ok ? 'cmp-good' : 'cmp-bad'}">${esc(String(txt || '').replace(/\s*→\s*/g, ' → '))}</span></span></li>`;
-  return `<div class="cmp h3-duel" data-cmp='${esc(JSON.stringify(cfg))}'>
+  return `<div class="cmp h3-duel" data-cmp='${escq(JSON.stringify(cfg))}'>
   <div class="h3-duel__bar">
     <div class="h3-duel__q"><p class="cmp-title">${esc(k.compare)}</p><p class="cmp-scale" data-cmp-scale>${esc(k.scale[sel])} · ${lotsOpts[sel]} ${esc(k.lot)}${esc(k.per)}</p></div>
     <div role="radiogroup" aria-label="${esc(k.month)}" class="cmp-seg h3-duel__seg" data-md-skip>${lotsOpts.map((v, i) => `<button type="button" role="radio" aria-checked="${i === sel}" tabindex="${i === sel ? 0 : -1}" title="${esc(k.scale[i])}" data-lots="${v}" data-i="${i}">${v} ${esc(k.lot)}</button>`).join('')}</div>

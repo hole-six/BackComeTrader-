@@ -1,0 +1,187 @@
+{
+ "seo": {
+  "title": "Verifica conto per i rebate — Exness, XM, Vantage, HFM e criptovalute",
+  "description": "Inserisca l’e-mail, l’UID o il numero di conto per verificare gratuitamente se il conto Exness, XM, Vantage, HFM o di un exchange cripto è associato al codice partner di BackComTrader.",
+  "h1": "Verifichi se il conto è associato a BackComTrader",
+  "lead": "Inserisca l’e-mail, l’UID o il numero di conto per vedere subito se il conto è associato al codice partner di BackComTrader, prima di fare trading o di contattare l’assistenza.",
+  "badge": "Gratis · Senza registrazione",
+  "menuLabel": "Verifica conto",
+  "menuDesc": "Il conto è associato a BackComTrader?"
+ },
+ "form": {
+  "forex": "Forex",
+  "crypto": "Cripto",
+  "pickBroker": "Scelga il broker con cui ha effettuato la registrazione",
+  "legendAuto": "Verifica automatica, risultato immediato",
+  "legendManual": "Ancora nessun collegamento live: verifica a cura del nostro team di assistenza",
+  "tagAuto": "Immediata",
+  "tagManual": "Manuale",
+  "viCryptoNote": "",
+  "labelEmail": "E-mail del conto {broker}",
+  "labelXm": "Numero di conto XM MT4/MT5",
+  "labelHfm": "Wallet ID o numero di conto HFM",
+  "labelUid": "UID {broker}",
+  "labelManual": "E-mail o numero di conto {broker}",
+  "hintExness": "Usi esattamente l’e-mail con cui accede all’Area personale di Exness.",
+  "hintVantage": "Usi esattamente l’e-mail con cui accede al portale clienti di Vantage.",
+  "hintXm": "XM non consente la ricerca tramite e-mail: usi il numero del conto di trading.",
+  "hintHfm": "Il Wallet ID si trova in Wallet, nell’area clienti di HFM.",
+  "hintUid": "Apra l’app {broker} e tocchi l’avatar: l’UID è il numero sotto il nickname. Usi l’UID del conto principale, non quello di un sottoconto.",
+  "hintManual": "{broker} non ha ancora un collegamento live: invii i dati e il nostro team di assistenza effettuerà la verifica.",
+  "phEmail": "nome@example.com",
+  "phAccount": "es. 310452852",
+  "phUid": "es. 48291037",
+  "where": "Dove trovarlo?",
+  "captcha": "Conferma di non essere un robot",
+  "submit": "Verifichi ora",
+  "submitManual": "Chieda all’assistenza di verificare",
+  "checking": "Verifica in corso…",
+  "privacy": "Non chiediamo mai password · non vengono mostrati nomi o saldi",
+  "remaining": "{n}/{max} verifiche rimaste nelle 24 ore"
+ },
+ "errors": {
+  "invalidEmail": "L’e-mail non sembra corretta, ad es. nome@gmail.com.",
+  "invalidAccount": "I numeri di conto contengono solo cifre (da 5 a 12 cifre).",
+  "invalidWallet": "I Wallet ID e i numeri di conto contengono solo cifre (da 4 a 12 cifre).",
+  "invalidUid": "Gli UID contengono solo cifre (da 4 a 20 cifre).",
+  "captcha": "Non è stato possibile verificare che non sia un robot. Tocchi di nuovo “Verifichi ora”.",
+  "network": "Impossibile connettersi. Riprovi tra qualche secondo.",
+  "generic": "Si è verificato un errore durante la verifica. Riprovi."
+ },
+ "result": {
+  "eyebrow": {
+   "da-ve": "Associato",
+   "chua-ve": "Non associato",
+   "dong-bo": "Verifica in corso",
+   "chua-kiem": "Ancora nessun risultato",
+   "het-luot": "In pausa"
+  },
+  "title": {
+   "da-ve": "Associato a BackComTrader",
+   "chua-ve": "Non ancora associato a BackComTrader",
+   "dong-bo": "Sincronizzazione con {broker}",
+   "chua-kiem": "Impossibile verificare in automatico",
+   "het-luot": "Verifiche esaurite"
+  },
+  "text": {
+   "da-ve": "Questo conto {broker} è associato al codice partner di BackComTrader, quindi ha diritto ai rebate. Apra l’app BackComTrader per monitorare i rebate giorno per giorno e prelevare sul wallet.",
+   "chua-ve": "Questo conto non è ancora associato al codice partner di BackComTrader, quindi non genera rebate.",
+   "dong-bo": "Questa e-mail non è ancora nell’ultimo elenco clienti, perciò stiamo interrogando di nuovo {broker}: di solito servono da 1 a 5 minuti. Tenga aperta questa pagina: il risultato compare da solo.",
+   "chua-kiem": "{broker} non ha ancora un collegamento live oppure in questo momento non risponde. Non diciamo mai “non associato a BackComTrader” senza dati: contatti l’assistenza e il nostro team effettuerà la verifica.",
+   "het-luot": "Ogni dispositivo può eseguire {max} verifiche ogni 24 ore, così nessuno può cercare i conti di altre persone. Riprovi tra {wait} oppure contatti l’assistenza."
+  },
+  "textLeftIb": "Questo conto era associato a BackComTrader ma è passato a un altro partner, quindi al momento non genera rebate.",
+  "textBusy": "In questo momento stiamo gestendo molte verifiche {broker}. Riprovi tra qualche minuto oppure contatti l’assistenza.",
+  "labelBroker": "Broker",
+  "labelEmail": "E-mail",
+  "labelAccount": "Numero di conto",
+  "labelWallet": "Wallet ID",
+  "labelUid": "UID",
+  "labelInfo": "Dettagli",
+  "labelSource": "Fonte",
+  "labelCheckedAt": "Verificato alle",
+  "sourceLive": "Dati live di {broker}",
+  "sourceManual": "Verificato dal nostro team di assistenza",
+  "sourceChecking": "Richiesta a {broker} in corso",
+  "guideTitle": "Come spostare il conto su BackComTrader",
+  "waysExness": [
+   {
+    "title": "Aprire un nuovo conto",
+    "text": "registrarsi su Exness con un’altra e-mail tramite il link di BackComTrader; i documenti di identità attuali restano validi."
+   },
+   {
+    "title": "Cambio partner",
+    "text": "inviare “Change partner” nella Live Chat di Exness, incollare il link partner di BackComTrader e attendere 24–48 ore."
+   }
+  ],
+  "waysForex": [
+   {
+    "title": "Cambio partner",
+    "text": "seguire la guida al cambio partner di {broker} nella relativa pagina di BackComTrader."
+   },
+   {
+    "title": "Chiedere all’assistenza",
+    "text": "se {broker} non consente il cambio, contattare l’assistenza prima di aprire un nuovo conto."
+   }
+  ],
+  "waysCrypto": [
+   {
+    "title": "Aprire un nuovo conto",
+    "text": "registrarsi su {broker} con un’altra e-mail tramite il link di BackComTrader."
+   },
+   {
+    "title": "Chiedere all’assistenza",
+    "text": "se {broker} consente un solo conto verificato, contattare l’assistenza prima di fare qualsiasi altra cosa."
+   }
+  ],
+  "delayTip": "Ha effettuato la registrazione nelle ultime ore? I dati del broker possono avere ritardi: riprovi tra 30 minuti.",
+  "syncProgress": "In attesa da {s} secondi · nuova verifica ogni 10 secondi · fino a 6 minuti",
+  "cta": {
+   "trackApp": "Monitori i rebate nell’app BackComTrader",
+   "login": "Accedi",
+   "register": "Si registri su {broker} con BackComTrader",
+   "guide": "Veda la guida al cambio partner",
+   "support": "Contatti l’assistenza",
+   "stop": "Interrompa la verifica",
+   "another": "Verifichi un altro conto",
+   "openApp": "Apra l’app BackComTrader"
+  }
+ },
+ "howTo": {
+  "h2": "Dove trovare e-mail, UID o numero di conto",
+  "items": [
+   {
+    "broker": "Exness",
+    "what": "E-mail",
+    "where": "L’e-mail esatta con cui accede all’Area personale di Exness."
+   },
+   {
+    "broker": "XM",
+    "what": "Numero di conto MT4/MT5",
+    "where": "Nell’e-mail di benvenuto di XM e nella parte alta della pagina Panoramica del conto."
+   },
+   {
+    "broker": "Vantage",
+    "what": "E-mail",
+    "where": "L’e-mail esatta con cui accede al portale clienti di Vantage."
+   },
+   {
+    "broker": "HFM",
+    "what": "Wallet ID o numero di conto",
+    "where": "Il Wallet ID si trova in Wallet nell’area clienti; i numeri di conto sono nell’elenco dei conti di trading."
+   },
+   {
+    "broker": "Exchange cripto",
+    "what": "UID",
+    "where": "Apra l’app dell’exchange e tocchi l’avatar in alto: l’UID è il numero sotto il nickname."
+   }
+  ]
+ },
+ "faq": {
+  "h2": "Domande frequenti",
+  "items": [
+   {
+    "q": "La verifica ha un costo o richiede un account?",
+    "a": "No. La pagina è gratuita e non richiede l’accesso. Ogni dispositivo può eseguire 5 verifiche ogni 24 ore."
+   },
+   {
+    "q": "Perché risulta “Non associato a BackComTrader” anche se ho effettuato la registrazione tramite il link di BackComTrader?",
+    "a": "Di solito il conto è stato aperto prima di usare il link, è stato registrato con un’altra e-mail oppure il broker non ha ancora aggiornato i dati: Exness e Vantage possono avere un ritardo di qualche ora. Riprovi più tardi oppure segua i passaggi indicati nel risultato per spostare il conto."
+   },
+   {
+    "q": "Quali informazioni raccoglie la pagina?",
+    "a": "La pagina usa soltanto l’e-mail, l’UID o il numero di conto per interrogare il broker e mostrare se c’è corrispondenza. Non chiede mai password e non mostra mai nomi o saldi."
+   },
+   {
+    "q": "Il mio conto è associato a BackComTrader: dove ricevo i rebate?",
+    "a": "Crei un account nell’app BackComTrader e colleghi il conto del broker per vedere i rebate giorno per giorno e prelevare sul wallet."
+   }
+  ]
+ },
+ "appCta": {
+  "h2": "Monitori i rebate ogni giorno nell’app BackComTrader",
+  "text": "Il conto è già associato a BackComTrader? Lo colleghi nell’app per vedere i rebate per broker e per giorno e prelevare sul wallet. Tutto gratuito, senza costi nascosti.",
+  "register": "Crei un account nell’app BackComTrader",
+  "login": "Accedi"
+ }
+}

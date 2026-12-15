@@ -1,0 +1,187 @@
+{
+ "seo": {
+  "title": "返佣账户检测：Exness、XM、Vantage、HFM和加密货币",
+  "description": "输入邮箱、UID或账户号码，免费检测您的Exness、XM、Vantage、HFM或加密货币交易所账户是否在BackComTrader合作伙伴代码名下。",
+  "h1": "检测您的账户是否在BackComTrader名下",
+  "lead": "输入邮箱、UID或账户号码，立即查看您的账户是否在BackComTrader合作伙伴代码名下，交易或联系客服之前先查一下。",
+  "badge": "免费 · 无需注册",
+  "menuLabel": "账户检测",
+  "menuDesc": "您的账户在BackComTrader名下吗？"
+ },
+ "form": {
+  "forex": "外汇",
+  "crypto": "加密货币",
+  "pickBroker": "选择您注册时使用的经纪商",
+  "legendAuto": "自动检测，即时出结果",
+  "legendManual": "暂未接入实时数据，由客服团队人工检测",
+  "tagAuto": "即时",
+  "tagManual": "人工",
+  "viCryptoNote": "",
+  "labelEmail": "{broker}账户邮箱",
+  "labelXm": "XM MT4/MT5账户号码",
+  "labelHfm": "HFM钱包ID或账户号码",
+  "labelUid": "{broker} UID",
+  "labelManual": "{broker}邮箱或账户号码",
+  "hintExness": "请使用您登录Exness个人专区所用的准确邮箱。",
+  "hintVantage": "请使用您登录Vantage客户门户所用的准确邮箱。",
+  "hintXm": "XM不支持按邮箱查询，请使用您的交易账户号码。",
+  "hintHfm": "钱包ID位于HFM客户专区的“钱包”下。",
+  "hintUid": "打开{broker}应用并点击头像，昵称下方的数字就是UID。请使用主账户UID，而不是子账户UID。",
+  "hintManual": "{broker}暂未接入实时数据，请提交您的信息，客服团队会为您检测。",
+  "phEmail": "name@example.com",
+  "phAccount": "例如：310452852",
+  "phUid": "例如：48291037",
+  "where": "在哪里找到？",
+  "captcha": "验证您是真人",
+  "submit": "立即检测",
+  "submitManual": "请客服检测",
+  "checking": "检测中…",
+  "privacy": "我们绝不索要密码 · 不显示姓名和余额",
+  "remaining": "24小时内剩余检测次数：{n}/{max}"
+ },
+ "errors": {
+  "invalidEmail": "邮箱格式不正确，例如：name@gmail.com。",
+  "invalidAccount": "账户号码只能包含数字（5–12位）。",
+  "invalidWallet": "钱包ID和账户号码只能包含数字（4–12位）。",
+  "invalidUid": "UID只能包含数字（4–20位）。",
+  "captcha": "无法验证您是真人，请再次点击“立即检测”。",
+  "network": "无法连接，请几秒后重试。",
+  "generic": "检测时出现问题，请重试。"
+ },
+ "result": {
+  "eyebrow": {
+   "da-ve": "已匹配",
+   "chua-ve": "未匹配",
+   "dong-bo": "检测中",
+   "chua-kiem": "暂无结果",
+   "het-luot": "已暂停"
+  },
+  "title": {
+   "da-ve": "在BackComTrader名下",
+   "chua-ve": "尚未在BackComTrader名下",
+   "dong-bo": "正在与{broker}同步",
+   "chua-kiem": "无法自动检测",
+   "het-luot": "检测次数已用完"
+  },
+  "text": {
+   "da-ve": "该{broker}账户在BackComTrader合作伙伴代码名下，符合获得返佣的条件。打开BackComTrader App，可按日追踪返佣并提现到钱包。",
+   "chua-ve": "该账户尚未在BackComTrader合作伙伴代码名下，因此不产生返佣。",
+   "dong-bo": "该邮箱尚未出现在最新的客户名单中，因此我们正在再次向{broker}查询，通常需要1至5分钟。请保持此页面打开，结果会自动显示。",
+   "chua-kiem": "{broker}暂未接入实时数据，或目前没有响应。没有数据时，我们绝不会提示“不在BackComTrader名下”，请联系客服，我们的团队会为您检测。",
+   "het-luot": "每台设备每24小时可检测{max}次，这样就没有人能查询他人的账户。请在{wait}后重试，或联系客服。"
+  },
+  "textLeftIb": "该账户曾在BackComTrader名下，但已转到其他合作伙伴，因此目前不产生返佣。",
+  "textBusy": "目前{broker}的检测请求较多，请几分钟后重试，或联系客服。",
+  "labelBroker": "经纪商",
+  "labelEmail": "邮箱",
+  "labelAccount": "账户号码",
+  "labelWallet": "钱包ID",
+  "labelUid": "UID",
+  "labelInfo": "详情",
+  "labelSource": "来源",
+  "labelCheckedAt": "检测时间",
+  "sourceLive": "来自{broker}的实时数据",
+  "sourceManual": "由客服团队检测",
+  "sourceChecking": "正在向{broker}查询",
+  "guideTitle": "如何将您的账户转到BackComTrader名下",
+  "waysExness": [
+   {
+    "title": "开设新账户",
+    "text": "使用另一个邮箱，通过BackComTrader链接注册Exness；您现有的身份证明文件仍然有效。"
+   },
+   {
+    "title": "更换合作伙伴",
+    "text": "在Exness在线客服中发送“Change partner”，粘贴BackComTrader合作伙伴链接，并等待24–48小时。"
+   }
+  ],
+  "waysForex": [
+   {
+    "title": "更换合作伙伴",
+    "text": "请按照BackComTrader页面上{broker}的更换合作伙伴指南操作。"
+   },
+   {
+    "title": "咨询客服",
+    "text": "如果{broker}不允许变更，请先联系客服，再开设新账户。"
+   }
+  ],
+  "waysCrypto": [
+   {
+    "title": "开设新账户",
+    "text": "使用另一个邮箱，通过BackComTrader链接注册{broker}。"
+   },
+   {
+    "title": "咨询客服",
+    "text": "如果{broker}只允许一个已验证账户，请先联系客服，再进行任何操作。"
+   }
+  ],
+  "delayTip": "刚在最近几小时内注册？经纪商数据可能有延迟，请30分钟后再试。",
+  "syncProgress": "已等待{s}秒 · 每10秒重新检测一次 · 最长6分钟",
+  "cta": {
+   "trackApp": "在BackComTrader App中追踪返佣",
+   "login": "登录",
+   "register": "通过BackComTrader注册{broker}",
+   "guide": "查看更换合作伙伴指南",
+   "support": "联系客服",
+   "stop": "停止检测",
+   "another": "检测其他账户",
+   "openApp": "打开BackComTrader App"
+  }
+ },
+ "howTo": {
+  "h2": "在哪里找到邮箱、UID或账户号码",
+  "items": [
+   {
+    "broker": "Exness",
+    "what": "邮箱",
+    "where": "您登录Exness个人专区所用的准确邮箱。"
+   },
+   {
+    "broker": "XM",
+    "what": "MT4/MT5账户号码",
+    "where": "在XM欢迎邮件中，以及账户概览页面顶部。"
+   },
+   {
+    "broker": "Vantage",
+    "what": "邮箱",
+    "where": "您登录Vantage客户门户所用的准确邮箱。"
+   },
+   {
+    "broker": "HFM",
+    "what": "钱包ID或账户号码",
+    "where": "钱包ID位于客户专区的“钱包”下；账户号码在您的交易账户列表中。"
+   },
+   {
+    "broker": "加密货币交易所",
+    "what": "UID",
+    "where": "打开交易所App，点击顶部的头像，昵称下方的数字就是UID。"
+   }
+  ]
+ },
+ "faq": {
+  "h2": "常见问题",
+  "items": [
+   {
+    "q": "检测需要付费或注册账户吗？",
+    "a": "不需要。本页面免费，无需登录。每台设备每24小时可检测5次。"
+   },
+   {
+    "q": "我是通过BackComTrader链接注册的，为什么显示“尚未在BackComTrader名下”？",
+    "a": "通常是账户在使用链接之前就已开设，或用的是另一个邮箱注册，或经纪商尚未更新数据，Exness和Vantage可能延迟数小时。请稍后再试，或按检测结果中的步骤转移账户。"
+   },
+   {
+    "q": "本页面会收集哪些信息？",
+    "a": "本页面只使用您的邮箱、UID或账户号码向经纪商查询并显示是否匹配，绝不索要密码，也不会显示姓名或余额。"
+   },
+   {
+    "q": "我的账户已在BackComTrader名下，在哪里领取返佣？",
+    "a": "创建BackComTrader App账户并绑定您的经纪商账户，即可按日查看返佣，并提现到钱包。"
+   }
+  ]
+ },
+ "appCta": {
+  "h2": "在BackComTrader App中每天追踪返佣",
+  "text": "账户已在BackComTrader名下？在App中绑定后，即可按经纪商和按日查看返佣，并提现到钱包。完全免费，无隐藏费用。",
+  "register": "创建BackComTrader App账户",
+  "login": "登录"
+ }
+}

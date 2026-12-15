@@ -6,12 +6,14 @@
 // 3. Every internal href (a, link: canonical, alternate, stylesheet ...) of every page resolves to a file in dist/.
 //    Broken links on pages of the new languages are ERRORs; on vi / en pages they are reported as warnings (--strict: errors),
 //    because those two languages carry legacy links that were never part of this check.
-// 4. deploy/nginx-backcomtrader.vn.conf lists every new language code (home redirect + /go/ shortcuts).
+// 4. deploy/nginx-backcomtrader.vn.conf lists every registry language code (home redirect), scripts/sync-lang-lists.mjs keeps it so.
+// 5. A registry language that is NOT live (no src/data/<code>/static/home.json) leaves no trace in dist: no folder, no sitemap, no .md twin.
+//    "Live" is read from dist itself (a language folder with an index.html), not from src/data, so the check judges the build it is given.
 // Exit code 1 on any error. Output: one table per language, then the broken targets (with one example source page each).
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { LANG_CODES, NEW_LANG_CODES, LANGS, isStub } from '../src/lib/lang-pages.mjs';
+import { ALL_LANG_CODES as LANG_CODES, ALL_NEW_LANG_CODES as NEW_LANG_CODES, LANGS, isStub, liveLangCodesInDist } from '../src/lib/lang-pages.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -21,6 +23,9 @@ const dist = resolve(args.find((a) => !a.startsWith('--')) || join(ROOT, 'dist')
 const maxShow = Number(opt('max', '15'));
 const onlyLang = opt('lang');
 if (!existsSync(dist)) { console.error(`no ${dist}; run node build.mjs first`); process.exit(1); }
+
+const LIVE = liveLangCodesInDist(dist); // vi, en and every language with a folder in dist
+const LIVE_NEW = LIVE.filter((c) => !LANGS[c].full);
 
 // ---- every file in dist (relative, forward slashes)
 const files = new Set();
@@ -71,7 +76,7 @@ for (const rel of htmlFiles) {
   else if (dir === 'app' || dir.startsWith('app/')) enRoutes.push([dir, `/${dir}`]);
 }
 const coverage = {};
-for (const code of NEW_LANG_CODES) {
+for (const code of LIVE_NEW) {
   if (onlyLang && code !== onlyLang) continue;
   const c = (coverage[code] = { real: 0, stub: 0, missing: 0 });
   for (const [sub, enUrl] of enRoutes) {
@@ -118,7 +123,14 @@ for (const b of broken.values()) {
   (isNew || flag('strict') ? errors : warnings).push(`broken link [${b.lang}] ${b.target}  (${b.n} page${b.n > 1 ? 's' : ''}, e.g. ${b.from})`);
 }
 
-// ---- 4: nginx lists every new language
+// ---- 5: languages that are not live leave no trace
+for (const code of LANG_CODES) {
+  if (LIVE.includes(code)) continue;
+  const traces = [...files].filter((p) => p.startsWith(`${code}/`) || p === `sitemap-${code}.xml` || p === `${code}.md`);
+  if (traces.length) errors.push(`language ${code} is not live (no folder with an index.html) but dist has ${traces.length} file(s) for it, e.g. ${traces[0]}`);
+}
+
+// ---- 4: nginx lists every registry language (live or not: a rule for a language without pages matches nothing)
 const nginx = join(ROOT, 'deploy/nginx-backcomtrader.vn.conf');
 if (existsSync(nginx)) {
   const conf = readFileSync(nginx, 'utf8');
@@ -130,12 +142,14 @@ if (existsSync(nginx)) {
 // ---- report
 const pad = (s, n) => String(s).padEnd(n);
 console.log(`${pad('lang', 6)}${pad('name', 20)}${pad('real', 7)}${pad('stubs', 7)}${pad('missing', 9)}${pad('pages*', 8)}${pad('links', 8)}broken`);
-for (const code of LANG_CODES) {
+for (const code of LIVE) {
   if (onlyLang && code !== onlyLang) continue;
   const c = coverage[code] || {}; const s = stats[code] || {};
   console.log(`${pad(code, 6)}${pad(LANGS[code].name, 20)}${pad(c.real ?? (s.pages ?? ''), 7)}${pad(c.stub ?? '', 7)}${pad(c.missing ?? '', 9)}${pad(s.pages ?? 0, 8)}${pad(s.links ?? 0, 8)}${s.broken ?? 0}`);
 }
 console.log('(* pages = non-stub pages crawled for links; real/stubs/missing = the English URL set, dist/en/** + /app/**, per language)');
+const notLive = LANG_CODES.filter((c) => !LIVE.includes(c));
+if (notLive.length) console.log(`not live (invisible, checked above): ${notLive.join(' ')}`);
 const show = (label, list) => { if (!list.length) return; console.log(`\n${label} (${list.length})`); for (const l of list.slice(0, flag('quiet') ? 25 : 200)) console.log('  ' + l); if (flag('quiet') && list.length > 25) console.log(`  ... ${list.length - 25} more`); };
 show('ERRORS', errors);
 show('warnings (legacy vi/en links, use --strict to fail)', warnings);

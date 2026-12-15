@@ -18,11 +18,15 @@ function walk(dir) {
   });
 }
 
+// LIVE-ONLY languages (src/config/live-langs.mjs): a language other than vi / en is built only once src/data/<code>/static/home.json
+// exists. BC_LIVE_LANGS=all|zh,tw forces more of them live for a PREVIEW build (switcher / stub proof); it is never allowed in CI.
+if ((process.env.BC_LIVE_LANGS || process.env.BC_LIVE_ONLY !== undefined) && (process.env.GITHUB_ACTIONS || process.env.CI)) { console.error('BC_LIVE_LANGS / BC_LIVE_ONLY are preview switches and must not be set for a CI / release build'); process.exit(1); }
 const { renderPage } = await import(pathToFileURL(join(ROOT, 'src/layout/layout.mjs')).href);
 // ctx.langs = the fully built-out languages (vi, en): every page module iterates these. Other languages (src/config/langs.mjs) get
 // a page only when their translated data exists; modules ask ctx.langsFor(marker) / ctx.hasStatic(lang, key), and
 // every missing English URL gets a redirect stub at the end of the build (src/lib/lang-pages.mjs).
 const LP = await import(pathToFileURL(join(ROOT, 'src/lib/lang-pages.mjs')).href);
+// allLangs / newLangs are the LIVE languages only (LP.LANG_CODES / LP.NEW_LANG_CODES): a language without home.json is invisible.
 const ctx = {
   root: ROOT, renderPage, langs: [...LP.FULL_LANG_CODES],
   allLangs: [...LP.LANG_CODES], newLangs: [...LP.NEW_LANG_CODES],
@@ -33,6 +37,10 @@ const ctx = {
 // never written, whatever module returns them (modules also skip them; this is the safety net).
 const { isHiddenPath } = await import(pathToFileURL(join(ROOT, 'src/config/brokers.mjs')).href);
 let hiddenSkipped = 0;
+
+console.log(`live languages (${LP.LANG_CODES.length}/${LP.ALL_LANG_CODES.length}): ${LP.LANG_CODES.join(' ')}${process.env.BC_LIVE_LANGS || process.env.BC_LIVE_ONLY !== undefined ? `  [PREVIEW build (BC_LIVE_LANGS=${process.env.BC_LIVE_LANGS || ''} BC_LIVE_ONLY=${process.env.BC_LIVE_ONLY ?? ''}), do not deploy]` : ''}`);
+const notLive = LP.ALL_LANG_CODES.filter((c) => !LP.LANG_CODES.includes(c));
+if (notLive.length) console.log(`not live yet (no src/data/<code>/static/home.json, invisible): ${notLive.join(' ')}`);
 
 if (!only) rmSync(DIST, { recursive: true, force: true });
 mkdirSync(DIST, { recursive: true });

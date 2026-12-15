@@ -1,0 +1,108 @@
+{
+ "locale": "zh",
+ "copy": {
+  "team": "BackComTrader团队",
+  "tag": "免费1对1咨询",
+  "title": "获取免费返佣咨询",
+  "intro": "留下您的联系方式，我们将帮助您为当前使用的账户开通返佣。",
+  "close": "关闭",
+  "chatTitle": "更想直接聊？请直接联系我们：",
+  "channels": [
+   {
+    "name": "Telegram",
+    "href": "/zh/go/telegram",
+    "icon": "/brand/support/telegram.svg",
+    "newTab": true
+   },
+   {
+    "name": "WhatsApp",
+    "href": "/zh/go/whatsapp",
+    "icon": "/brand/support/whatsapp.svg",
+    "newTab": true
+   },
+   {
+    "name": "邮箱",
+    "href": "mailto:backcomtrader.vn@gmail.com",
+    "icon": null,
+    "newTab": false
+   }
+  ],
+  "trust": [
+   {
+    "val": "10K+",
+    "label": "已加入的交易者"
+   },
+   {
+    "val": "3",
+    "label": "返佣合作经纪商"
+   }
+  ],
+  "form": {
+   "labels": {
+    "name": "您的姓名",
+    "email": "邮箱",
+    "phone": "电话号码",
+    "telegram": "Telegram（如有）",
+    "exchange": "您使用的交易所"
+   },
+   "placeholders": {
+    "name": "张伟",
+    "email": "you@email.com",
+    "phone": "+1 555 123 4567",
+    "telegram": "@username",
+    "exchange": "选择交易所"
+   },
+   "exchangeGroups": [
+    {
+     "label": "外汇经纪商",
+     "options": [
+      "Exness",
+      "XM",
+      "Vantage",
+      "HFM",
+      "IC Markets",
+      "EC Markets",
+      "VT Markets",
+      "Ultima Markets",
+      "Tickmill",
+      "TMGM"
+     ]
+    },
+    {
+     "label": "加密货币交易所",
+     "options": [
+      "Binance",
+      "Bybit",
+      "OKX",
+      "BingX",
+      "Bitget",
+      "MEXC",
+      "Gate.io",
+      "KuCoin",
+      "Bitunix"
+     ]
+    }
+   ],
+   "otherExchange": "其他交易所",
+   "submit": "获取我的返佣",
+   "sending": "提交中…",
+   "errors": {
+    "required": "请填写此项。",
+    "name": "请输入1–80个字符，且不含链接。",
+    "email": "请输入有效的邮箱地址。",
+    "phone": "电话号码需为6–15位数字。",
+    "telegram": "请输入有效的Telegram用户名（最多64个字符，不含链接）。",
+    "exchange": "请从列表中选择交易所。",
+    "tooFast": "操作太快了，请再点击一次按钮。",
+    "tooMany": "尝试次数过多。请几分钟后再试，或直接联系我们。",
+    "failed": "未能发送您的信息。请重试，或直接联系我们。"
+   },
+   "note": {
+    "text": "我们仅将这些信息用于协助您获取返佣。",
+    "link": "隐私政策",
+    "href": "/zh/privacy-policy"
+   }
+  }
+ },
+ "source": "page"
+}

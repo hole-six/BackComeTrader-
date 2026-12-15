@@ -1,0 +1,210 @@
+{
+ "title": "Candlestick-Formationen Cheat Sheet: 44 Formationen | BackComTrader",
+ "description": "Interaktives Cheat Sheet zu Candlestick-Formationen: 44 Kerzen- und 9 Chartformationen als Lernkarten, jeweils mit Beispiel-Chart, Einstieg, Stop-Loss und Kursziel.",
+ "crumbs": [
+  {
+   "label": "Startseite",
+   "href": "/de"
+  },
+  {
+   "label": "Tools",
+   "href": "/de/tools"
+  },
+  {
+   "label": "Candlestick-Formationen – 44 Candlestick- und 9 Chartformationen als Lernkarten",
+   "href": null
+  }
+ ],
+ "crumbAria": "Tools",
+ "h1": "Candlestick-Formationen – 44 Candlestick- und 9 Chartformationen als Lernkarten",
+ "badge": "",
+ "lead": "Lernen Sie mit Lernkarten, 44 japanische Candlestick-Formationen und 9 Chartformationen zu lesen: Beispiel-Charts, Einstieg, Stop-Loss und Take-Profit zu jeder einzelnen.",
+ "howto": {
+  "label": "So nutzen Sie es",
+  "href": "#how-to-use"
+ },
+ "toolAttr": "candlestick-patterns",
+ "guide": {
+  "id": "how-to-use",
+  "h2": "So nutzen Sie die Lernkarten zu Candlestick-Formationen",
+  "intro": [
+   "<p>Das Deck zeigt 44 japanische Candlestick-Formationen und 9 Chartformationen als umdrehbare Karten: Wählen Sie eine Gruppe, suchen Sie nach dem Namen und öffnen Sie dann eine beliebige Karte mit einem Beispiel-Chart, in dem Einstieg, Stop-Loss und Take-Profit bereits eingezeichnet sind. Eine Gruppe pro Lerneinheit, jeweils zehn bis fünfzehn Minuten, prägt sich besser ein, als durch alle 53 zu scrollen.</p>"
+  ],
+  "steps": [
+   {
+    "num": "01",
+    "h3": "Eine Formationsgruppe wählen",
+    "html": "<p>Nutzen Sie die sechs Schaltflächen über dem Raster: <strong>Alle</strong>, <strong>Bullische Umkehr</strong>, <strong>Bärische Umkehr</strong>, <strong>Fortsetzung</strong>, <strong>Unentschlossenheit</strong> und <strong>Chartformationen</strong>. Die Zahl neben jeder Bezeichnung gibt an, wie viele Karten in der Gruppe liegen: 16, 16, 6, 6 und 9.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-1-filter-bullish-reversal-1280.webp",
+    "alt": "Candlestick-Deck mit ausgewählter Schaltfläche „Bullische Umkehr 16“; die sechs Gruppenschaltflächen sind als Schritt 1 über den Karten Hammer, Umgekehrter Hammer und Bullisches Engulfing umrandet",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "02",
+    "h3": "Nach Namen oder Spitznamen suchen",
+    "html": "<p>Tippen Sie in das Feld <strong>Formationen durchsuchen…</strong>. Standardnamen funktionieren („Engulfing“, „Shooting Star“), ebenso gängige Spitznamen wie „Pinocchio bar“, „Rickshaw man“, „M pattern“ oder „Gap up“. Der Gruppenfilter gilt weiterhin; wechseln Sie also zurück auf <strong>Alle</strong>, wenn nichts erscheint.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-2-search-pinocchio-bar-1280.webp",
+    "alt": "Suchfeld mit der Eingabe „Pinocchio bar“, als Schritt 2 umrandet; das Raster zeigt jetzt nur noch die Karten Bullische Pin Bar und Bärische Pin Bar",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "03",
+    "h3": "Die Vorderseite einer Karte lesen",
+    "html": "<p>Jede Karte zeigt ihr Gruppenlabel, eine Zeichnung der Formation (Chartformationen sind als Kurslinie gezeichnet, die Nackenlinie gelb gestrichelt), den englischen Namen und darunter den deutschen Namen. Die drei Balken bewerten die Zuverlässigkeit von 1 bis 3: eine relative Einschätzung, wie gut die Formation dokumentiert ist, keine Gewinnquote.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-3-inverted-hammer-card-front-1280.webp",
+    "alt": "Karte „Umgekehrter Hammer“, als Schritt 3 umrandet: Label „Bullische Umkehr“, Kerzenzeichnung, englischer und deutscher Name, zwei von drei Zuverlässigkeitsbalken leuchten",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "04",
+    "h3": "Das Beispiel-Chart öffnen",
+    "html": "<p>Klicken Sie auf eine Karte (<strong>Chart &amp; Anleitung ansehen</strong>), um die Detailansicht zu öffnen. Bei Candlestick-Formationen zeigt das Chart den vorangehenden Trend, die Formation mit gestricheltem Rahmen und die folgenden Kerzen; Chartformationen sind vollständig mit ihren Trendlinien oder der <strong>Nackenlinie</strong> gezeichnet. Richtungsweisende Formationen erhalten zusätzlich Linien für <strong>Einstieg</strong>, <strong>Stop-Loss</strong> und <strong>Take-Profit</strong>.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-4-bullish-pin-bar-example-chart-1280.webp",
+    "alt": "Detailansicht der Bullischen Pin Bar, auch als Pinocchio bar bekannt, mit dem Beispiel-Chart (als Schritt 4 umrandet) und den Linien für Einstieg, Stop-Loss und Take-Profit",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "05",
+    "h3": "Den Handelsplan durchgehen",
+    "html": "<p>Unter dem Chart finden Sie ein <strong>Beispiel</strong>, <strong>So erkennen Sie sie</strong>, <strong>Was sie bedeutet</strong>, vier Schritte unter <strong>So handeln Sie sie</strong> und ein Feld <strong>Achtung</strong> dazu, wo die Formation erfahrungsgemäß scheitert; Karten mit einem gängigen Spitznamen zeigen unter dem Namen zusätzlich eine Zeile <strong>Auch bekannt als</strong>. Schließen Sie die Ansicht mit der ×-Schaltfläche, der Esc-Taste oder einem Klick daneben.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-5-bullish-pin-bar-trade-plan-1280.webp",
+    "alt": "Untere Hälfte der Detailansicht der Bullischen Pin Bar, als Schritt 5 umrandet: Beispiel, So erkennen Sie sie, Was sie bedeutet, vier Schritte unter So handeln Sie sie und Achtung",
+    "w": "1280",
+    "h": "800"
+   }
+  ],
+  "tipsLabel": "Tipps",
+  "tips": "<li>Eine Formation ist ein Orientierungssignal, kein Auftrag: Umkehrformationen brauchen einen vorangehenden Trend und ein klares Niveau, von dem aus der Kurs reagiert. Prüfen Sie den Kontext daher mit <a href=\"/de/how-to-draw-trendlines-forex-guide\">Trendlinien</a> und warten Sie, bis die nächste Kerze in Ihrer Richtung schließt.</li><li>Messen Sie auf der Karte den Abstand vom Einstieg zur <strong>Stop-Loss</strong>-Linie und geben Sie ihn in den <a href=\"/de/tools/position-size-calculator\">Positionsgrößen-Rechner</a> ein, damit die Lotgröße zu Ihrem Risiko pro Trade passt und nicht auf einer Schätzung beruht.</li><li>Jede Karte hat einen eigenen Link: Hängen Sie #nen- plus den Kartencode an die Seitenadresse an. <a href=\"/de/tools/candlestick-patterns#nen-harami-tang\">Dieser Link</a> öffnet direkt das Bullische Harami – praktisch, um eine einzelne Formation mit einem Lernpartner zu teilen.</li>"
+ },
+ "tocTitle": "Inhaltsverzeichnis",
+ "article": "<h2 id=\"what-are-japanese-candlestick-patterns\">Was sind japanische Candlestick-Formationen?</h2>\n<p>Jede Kerze verdichtet vier Kurse einer Zeitperiode – <b>Eröffnung</b>, <b>Schluss</b>, <b>Hoch</b> und <b>Tief</b> – zu einer Form, die Sie auf einen Blick lesen können: Der <b>Körper</b> reicht von der Eröffnung bis zum Schluss, die <b>Dochte</b> zeigen, wie weit der Kurs lief, bevor er umkehrte. Eine grüne Kerze schloss über ihrer Eröffnung, eine rote darunter. Eine Candlestick-Formation besteht aus einer oder wenigen benachbarten Kerzen, die eine wiederkehrende Form mit Bedeutung bilden – sie hält <b>das Tauziehen zwischen Käufern und Verkäufern</b> in dieser Periode fest.</p>\n<p>Die Methode stammt aus dem japanischen Reishandel des 18. Jahrhunderts und gelangte 1991 durch Steve Nison an die westlichen Märkte. Heute ist sie die Standardsprache der Charts auf jeder Plattform, von MetaTrader bis TradingView.</p>\n<p>Weil jede Kerze alle vier Kurse behält, sagt ein <b>Candlestick-Chart</b> weit mehr aus als ein Liniendiagramm, das nur die Schlusskurse verbindet: Auf einen Blick sehen Sie, wie weit der Kurs in der Periode lief, wo er zurückgedrängt wurde und welche Seite beim Schluss die Kontrolle hatte.</p>\n\n<h2 id=\"how-to-read-a-candlestick-pattern-in-four-steps\">Eine Candlestick-Formation in vier Schritten lesen</h2>\n<p>Jede Karte in diesem Kerzen-Lernkartendeck wird auf dieselbe Weise gelesen: vier Fragen, in dieser Reihenfolge. Überspringen Sie eine, und selbst eine Formation wie aus dem Lehrbuch lässt sich leicht falsch deuten.</p>\n<ol>\n<li><b>Der Körper zeigt, wer die Periode gewonnen hat.</b> Ein langer Körper bedeutet, dass eine Seite von der Eröffnung bis zum Schluss dominierte; ein sehr kleiner Körper (Doji, Kreisel) bedeutet, dass Käufer und Verkäufer ungefähr gleichauf endeten.</li>\n<li><b>Die Dochte zeigen, wo der Kurs abgewiesen wurde.</b> Ein langer unterer Docht bedeutet, dass der Kurs nach unten gedrückt und dann wieder hochgekauft wurde; ein langer oberer Docht bedeutet, dass er von höheren Niveaus wieder abverkauft wurde.</li>\n<li><b>Die Lage entscheidet über die Bedeutung.</b> Dieselbe Form am Ende eines Rückgangs und direkt auf einer Unterstützung verdient Aufmerksamkeit; in der Mitte einer Seitwärtsspanne bedeutet sie fast nichts.</li>\n<li><b>Die nächste Kerze bestätigt oder verwirft sie.</b> Eine bullische Formation zählt erst, wenn die folgende Kerze über dem Hoch der Formation schließt; eine bärische, wenn sie unter dem Tief der Formation schließt.</li>\n</ol>\n<p>Nehmen Sie den <b>Hammer</b>: Ein kleiner Körper nahe am oberen Ende zeigt, dass die Käufer sich bis zum Schluss die Kontrolle zurückgeholt hatten; ein unterer Docht von mindestens der doppelten Körperlänge zeigt, dass die Verkäufer hart drückten und abgewiesen wurden; er erscheint nach einem Rückgang auf einer Unterstützung; und die nächste Kerze schließt über dem Hoch des Hammers. Alle vier zusammen machen ihn zu einem bullischen Signal, das eine Überlegung wert ist – ohne Bestätigung bleibt er nur eine Kerze mit langem Schweif. Eine bullische Pin Bar wird in genau denselben vier Schritten gelesen; wie sich beide unterscheiden, erklärt die FAQ unten. Mehr zum Lesen der Kursstruktur finden Sie in den <a href=\"/de/blog/technical-analysis\">Ratgebern zur technischen Analyse</a>.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/candlestick-patterns-hammer-chart-and-identification-1280.webp\" width=\"1280\" height=\"959\" alt=\"Detailansicht des Hammers im Lernkartendeck: Beispiel-Chart mit den Linien für Einstieg, Stop-Loss und Take-Profit sowie den Hinweisen „So erkennen Sie sie“ und „Was sie bedeutet“\"><figcaption>Die Hammer-Karte: ein kleiner Körper nahe am oberen Ende und ein langer unterer Docht nach einem Rückgang, mit dem Stop-Loss knapp unter der Dochtspitze.</figcaption></figure>\n\n<h2 id=\"what-is-in-this-deck\">Was enthält dieses Deck?</h2>\n<p>53 Karten in fünf Gruppen, filterbar über die Schaltflächen oberhalb des Tools:</p>\n<ul>\n<li><b>Bullische Umkehr (16)</b> – erscheinen am Tief eines Abwärtstrends: Hammer, Bullisches Engulfing, Morgenstern, Drei weiße Soldaten.</li>\n<li><b>Bärische Umkehr (16)</b> – erscheinen am Hoch eines Aufwärtstrends: Shooting Star, Bärisches Engulfing, Abendstern, Drei schwarze Krähen.</li>\n<li><b>Fortsetzung (6)</b> – der Trend pausiert und setzt sich fort: Steigende und Fallende Drei Methoden, Aufwärts- und Abwärtslücken, Mat Hold.</li>\n<li><b>Unentschlossenheit (6)</b> – der Markt hat sich nicht entschieden: die Doji-Varianten und der Kreisel.</li>\n<li><b>Chartformationen (9)</b> – aus vielen Kerzen über Tage oder Wochen aufgebaut: Kopf-Schulter-Formation, Doppeltop und Doppelboden, Aufsteigendes und Absteigendes Dreieck, Flaggen, Wimpel.</li>\n</ul>\n<p>Jede Karte trägt eine <b>Zuverlässigkeitsbewertung mit 1–3 Balken</b>. Sie ist eine relative Einschätzung, die darauf beruht, wie gut die Formation dokumentiert ist und wie oft sie in der Praxis scheitert – keine Gewinnwahrscheinlichkeit.</p>\n\n<h2 id=\"other-names-you-will-see-for-common-patterns\">Weitere Namen gängiger Formationen</h2>\n<p>Viele Formationen haben je nach Buch, Plattform oder Trading-Community, bei der Sie gelernt haben, mehr als einen Namen. Die Tabelle ordnet die Namen auf den Karten den Spitznamen zu, denen Sie am wahrscheinlichsten begegnen, und führt nur Namen auf, die etablierte Nachschlagewerke für genau diese Formation verwenden. Jeder Spitzname in der letzten Spalte funktioniert auch im Suchfeld des Decks, und beim Öffnen der Karte erscheint er in einer Zeile „Auch bekannt als“ unter dem Formationsnamen.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/candlestick-patterns-double-top-also-known-as-m-pattern-1280.webp\" width=\"1280\" height=\"764\" alt=\"Detailansicht des Doppeltops mit der Zeile „Auch bekannt als: M pattern“ unter dem Namen sowie der Nackenlinie, dem Einstieg, dem Stop-Loss und dem Take-Profit im Chart\"><figcaption>Beim Öffnen der Karte „Doppeltop“ erscheint ihr Spitzname M pattern in der Zeile „Auch bekannt als“ direkt unter dem Namen.</figcaption></figure>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>Name auf der Karte</th><th>Auch genannt</th></tr>\n</thead>\n<tbody>\n<tr><td>Bullische / Bärische Pin Bar</td><td>Pinocchio bar – der lange Docht „lügt“ darüber, wohin der Kurs lief</td></tr>\n<tr><td>Langbeiniger Doji</td><td>Rickshaw man (genau genommen ein langbeiniger Doji, dessen Eröffnung und Schluss nahe der Mitte der Spanne liegen, wie auf dieser Karte gezeichnet)</td></tr>\n<tr><td>Piercing Line</td><td>Piercing pattern</td></tr>\n<tr><td>Aufwärts- / Abwärtslücke</td><td>Gap up / Gap down</td></tr>\n<tr><td>Doppeltop / Doppelboden</td><td>M pattern / W pattern</td></tr>\n<tr><td>Kopf-Schulter-Formation / Inverse Kopf-Schulter-Formation</td><td>Head and shoulders top / Head and shoulders bottom</td></tr>\n</tbody>\n</table></div>\n<p>Manche Namen tragen ein einprägsames Bild: Harami ist japanisch für „schwanger“, weil die große erste Kerze die kleine zweite in ihrem Körper trägt.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/candlestick-patterns-bullish-harami-example-chart-1280.webp\" width=\"1280\" height=\"725\" alt=\"Detailansicht des Bullischen Harami: eine lange rote Kerze, gefolgt von einer kleinen grünen Kerze, deren Körper innerhalb davon liegt, mit gestricheltem Rahmen\"><figcaption>Auf der Karte „Bullisches Harami“ liegt der kleine grüne Körper vollständig innerhalb des langen roten Körpers davor – daher stammt der Name „schwanger“.</figcaption></figure>\n\n<h2 id=\"why-does-the-same-pattern-work-one-day-and-fail-the-next\">Warum funktioniert dieselbe Formation an einem Tag und scheitert am nächsten?</h2>\n<p>Eine Formation hat für sich allein keinen Wert – nur im <b>Kontext</b>. Ein Hammer am Ende eines Abwärtstrends, auf einer Unterstützung nach mehreren Verkaufstagen, ist einen Blick wert; dieselbe Kerze mitten in einer Seitwärtsspanne bedeutet fast nichts. Vier Dinge bestimmen, wie viel eine Formation wert ist:</p>\n<ul>\n<li><b>Der vorangehende Trend</b> – eine Umkehrformation braucht einen Trend, den sie umkehren kann; ohne ihn gibt es nichts umzukehren.</li>\n<li><b>Die Lage</b> – eine Formation an einer Unterstützung oder einem Widerstand, an einer <a href=\"/de/how-to-draw-trendlines-forex-guide\">Trendlinie</a> oder einem starken <a href=\"/de/fibonacci-retracement-forex-how-to-draw-levels\">Fibonacci-Niveau</a> hat weit mehr Gewicht als eine im freien Raum.</li>\n<li><b>Der Zeitrahmen</b> – Formationen in den Tages- und 4-Stunden-Charts sind weit zuverlässiger als in 1-Minuten-Charts, in denen das Rauschen das Signal übertönt.</li>\n<li><b>Die Bestätigung</b> – die meisten Formationen sollten erst gehandelt werden, nachdem die nächste Kerze in die erwartete Richtung geschlossen hat. Eine Kerze zu früh einzusteigen, um „den Boden zu erwischen“, ist die häufigste Art, mit Candlesticks Geld zu verlieren.</li>\n</ul>\n<p class=\"bct-tip\">Der Abschnitt „So handeln Sie sie“ auf jeder Karte markiert Einstieg, Stop-Loss und Kursziel direkt im Beispiel-Chart – beachten Sie, dass der Stop immer <b>außerhalb</b> der Formation liegt (bei bullischen Setups unter dem Docht, bei bärischen darüber), denn sobald der Kurs durch dieses Niveau läuft, ist die Formation gescheitert.</p>\n\n<h2 id=\"how-to-trade-a-candlestick-pattern-properly\">So handeln Sie eine Candlestick-Formation richtig</h2>\n<ul>\n<li><b>Einstieg</b> beim Schluss der Bestätigungskerze, nicht in dem Moment, in dem die Formation erscheint.</li>\n<li><b>Stop-Loss</b> jenseits des Extrems der Formation, plus ein paar Pips Puffer für den Spread – siehe <a href=\"/de/how-to-set-stop-loss-invalidation-atr\">wie Sie einen Stop-Loss am Invalidierungspunkt setzen</a>.</li>\n<li><b>Kursziel</b> an der nächsten Unterstützung oder dem nächsten Widerstand oder bei einem Chance-Risiko-Verhältnis von mindestens 1:1.5 – die beste Formation der Welt ist nicht handelbar, wenn das Ziel zu nah liegt.</li>\n<li><b>Positionsgröße</b> aus dem Stop-Abstand und einem festen Risikoprozentsatz Ihres Kontos – nutzen Sie den <a href=\"/de/tools/position-size-calculator\">Positionsgrößen-Rechner</a>, statt zu raten, und halten Sie das Risiko pro Trade im Einklang mit der <a href=\"/de/forex-money-management-1-percent-rule-lot-size\">1%-Regel</a>.</li>\n<li><b>Bleiben Sie kurz vor wichtigen Veröffentlichungen draußen</b> – eine NFP- oder CPI-Zahl kann jede Candlestick-Formation auslöschen; prüfen Sie zuerst den <a href=\"/de/tools/economic-calendar\">Wirtschaftskalender</a>.</li>\n</ul>\n\n<h2 id=\"four-common-mistakes\">Vier häufige Fehler</h2>\n<ul>\n<li>Überall im Chart Formationen entdecken, ohne zu fragen: „Wie war der Trend davor?“</li>\n<li>Einsteigen, sobald die Formation entsteht, ohne auf die Bestätigung zu warten.</li>\n<li>Den Stop nach Geldbetrag statt nach der Struktur der Formation setzen – und kurz ausgestoppt werden, bevor der Kurs in die richtige Richtung läuft.</li>\n<li>Fünfzig Formationen auswendig lernen, ohne sie je am eigenen Markt zu testen. Wählen Sie fünf bis sieben, protokollieren Sie fünfzig Vorkommen von jeder, und behalten Sie nur die, die für Sie einen echten Vorteil zeigen.</li>\n</ul>\n\n<h2 id=\"candlestick-patterns-vs-chart-patterns\">Candlestick-Formationen und Chartformationen im Vergleich</h2>\n<p>Candlestick-Formationen (Hammer, Engulfing, Doji …) entstehen über ein bis drei Kerzen und liefern <b>kurzfristige</b> Signale, meist für die nächsten paar Kerzen. Chartformationen (Kopf-Schulter-Formation, Doppelboden, Dreiecke …) entstehen über Dutzende Kerzen und liefern ein <b>messbares</b> Kursziel – zum Beispiel die Höhe einer Kopf-Schulter-Formation, von der Nackenlinie aus nach unten abgetragen. Trader nutzen Chartformationen üblicherweise, um Richtung und Zone zu bestimmen, und Candlestick-Formationen, um den genauen Einstieg zu timen.</p>\n\n<h2 id=\"how-to-actually-learn-them-with-flashcards\">So lernen Sie sie mit Lernkarten wirklich</h2>\n<p>Versuchen Sie nicht, alle 53 auf einmal auswendig zu lernen. Filtern Sie jeden Tag eine Gruppe, öffnen Sie jede Karte, beschreiben Sie die Formation in eigenen Worten, bevor Sie die Erkennungshinweise lesen, und öffnen Sie dann einen echten Chart und finden Sie drei Beispiele dieser Formation aus dem letzten Monat. Nach einer Woche erkennen Sie sie im Chart, ohne nachzudenken – und genau dann hat dieses Deck seine Aufgabe erfüllt.</p>",
+ "faq": {
+  "id": "cau-hoi-thuong-gap",
+  "h2": "Häufig gestellte Fragen",
+  "items": [
+   {
+    "q": "Welche Candlestick-Formationen sind am zuverlässigsten?",
+    "a": "Mehrkerzenformationen im richtigen Kontext: Engulfing, Morgen- und Abendstern sowie Drei weiße Soldaten / Drei schwarze Krähen sind am besten dokumentiert. Einzelkerzen wie der Doji sind Zeichen der Unentschlossenheit, keine Einstiegssignale."
+   },
+   {
+    "q": "Funktionieren Candlestick-Formationen auch bei Krypto und Aktien?",
+    "a": "Ja. Kerzen beschreiben das Kauf- und Verkaufsverhalten und gelten daher für jeden Markt mit Volumen. Beachten Sie, dass Krypto rund um die Uhr gehandelt wird, sodass die Tageskerze um 00:00 UTC schließt – anders als im Forex, wo sie nach New Yorker Zeit schließt."
+   },
+   {
+    "q": "Welchen Zeitrahmen sollte ich verwenden?",
+    "a": "Beginnen Sie mit den 4-Stunden- und Tages-Charts. Je kleiner der Zeitrahmen, desto höher ist wegen des Rauschens die Quote an Fehlsignalen; viele Intraday-Trader legen die Richtung dennoch auf H4 fest, bevor sie für den Einstieg auf H1 oder M15 wechseln."
+   },
+   {
+    "q": "Brauche ich zusätzlich Indikatoren?",
+    "a": "Nicht unbedingt, aber Volumen, Trendlinien und Unterstützungs- und Widerstandszonen filtern viele falsche Formationen heraus. Eine RSI-Divergenz zusammen mit einer Umkehrformation ist eine beliebte Kombination."
+   },
+   {
+    "q": "Wird das Deck aktualisiert?",
+    "a": "Ja. Wird eine Formation hinzugefügt, aktualisieren sich die Zahlen auf den Filterschaltflächen und in dieser Anleitung automatisch anhand der Daten des Tools."
+   },
+   {
+    "q": "Was ist der Unterschied zwischen einer Pin Bar und einem Hammer?",
+    "a": "Sie sehen sich ähnlich, und viele Trader verwenden die Namen austauschbar; der Unterschied liegt in den Regeln. Der Hammer ist eine japanische Candlestick-Formation: ein kleiner Körper nahe am oberen Ende, ein unterer Docht von mindestens der doppelten Körperlänge, und er muss nach einem Rückgang erscheinen. Die Pin Bar ist ein Price-Action-Begriff: Der Docht macht mindestens zwei Drittel der gesamten Kerze aus und muss deutlich über die umliegenden Kerzen hinausragen. Ein Hammer, dessen Docht lang genug ist und über die umliegenden Kerzen hinausragt, ist zugleich eine bullische Pin Bar, und ein Shooting Star an einem Hoch ist das bärische Gegenstück. In beiden Fällen ist der Trade derselbe: auf die Bestätigung warten und den Stop jenseits der Dochtspitze halten."
+   },
+   {
+    "q": "Ist ein Harami dasselbe wie eine Inside Bar?",
+    "a": "Nicht ganz. Ein Harami vergleicht nur die Körper: Der Körper der zweiten Kerze liegt innerhalb des Körpers der ersten, ihre Dochte dürfen darüber hinausragen. Eine Inside Bar ist bei der Spanne strenger: Die gesamte zweite Kerze, Hoch und Tief, liegt innerhalb von Hoch und Tief der ersten. Viele Inside Bars sind auch Haramis, aber nicht jedes Harami ist eine Inside Bar – und beide sind Warnungen, dass das Momentum ins Stocken gerät, keine bestätigten Umkehrungen."
+   }
+  ]
+ },
+ "app": {
+  "eyebrow": "BackComTrader-App",
+  "title": "Verfolgen Sie Ihre Rebates jeden Tag",
+  "text": "Jedes Rebate ist nach Broker und Tag einsehbar. Verwalten Sie Wallet und Abhebungen an einem Ort.",
+  "cta": "BackComTrader-App öffnen",
+  "href": "/app/register"
+ },
+ "more": {
+  "title": "Weitere Tools",
+  "items": [
+   {
+    "href": "/de/tools/forex-market-hours",
+    "label": "Forex-Handelszeiten",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z\"></path><path d=\"M12 7v5l3 2\"></path></svg>"
+   },
+   {
+    "href": "/de/tools/position-size-calculator",
+    "label": "Positionsgrößen-Rechner",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h12v18H6z\"></path><path d=\"M9 7h6\"></path><path d=\"M9 11h.01\"></path><path d=\"M12 11h.01\"></path><path d=\"M15 11h.01\"></path><path d=\"M9 14.5h.01\"></path><path d=\"M12 14.5h.01\"></path><path d=\"M15 14.5h.01\"></path><path d=\"M9 18h6\"></path></svg>"
+   },
+   {
+    "href": "/de/tools/economic-calendar",
+    "label": "Wirtschaftskalender",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v15H4z\"></path><path d=\"M8 3v4\"></path><path d=\"M16 3v4\"></path><path d=\"M4 10h16\"></path><path d=\"M8 14h3\"></path><path d=\"M8 17h6\"></path></svg>"
+   },
+   {
+    "href": "/de/tools/fear-greed-index",
+    "label": "Fear-&-Greed-Index",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 17a8 8 0 1 1 16 0\"></path><path d=\"M12 17l4-5\"></path><path d=\"M4 17h2\"></path><path d=\"M18 17h2\"></path></svg>"
+   },
+   {
+    "href": "/de/so-sanh-hoan-phi-cac-san",
+    "label": "Broker-Rebates vergleichen",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"></path><path d=\"M6 17v-6\"></path><path d=\"M11 17V6\"></path><path d=\"M16 17v-9\"></path><path d=\"M20 17v-3\"></path></svg>"
+   },
+   {
+    "href": "/de/tools/account-checker",
+    "label": "Konto-Checker",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>"
+   }
+  ],
+  "all": {
+   "label": "Alle Tools ansehen",
+   "href": "/de/tools"
+  }
+ },
+ "toc": {
+  "label": "Inhaltsverzeichnis",
+  "items": [
+   {
+    "href": "#how-to-use",
+    "label": "So nutzen Sie die Lernkarten zu Candlestick-Formationen"
+   },
+   {
+    "href": "#what-are-japanese-candlestick-patterns",
+    "label": "Was sind japanische Candlestick-Formationen?"
+   },
+   {
+    "href": "#how-to-read-a-candlestick-pattern-in-four-steps",
+    "label": "Eine Candlestick-Formation in vier Schritten lesen"
+   },
+   {
+    "href": "#what-is-in-this-deck",
+    "label": "Was enthält dieses Deck?"
+   },
+   {
+    "href": "#other-names-you-will-see-for-common-patterns",
+    "label": "Weitere Namen gängiger Formationen"
+   },
+   {
+    "href": "#why-does-the-same-pattern-work-one-day-and-fail-the-next",
+    "label": "Warum funktioniert dieselbe Formation an einem Tag und scheitert am nächsten?"
+   },
+   {
+    "href": "#how-to-trade-a-candlestick-pattern-properly",
+    "label": "So handeln Sie eine Candlestick-Formation richtig"
+   },
+   {
+    "href": "#four-common-mistakes",
+    "label": "Vier häufige Fehler"
+   },
+   {
+    "href": "#candlestick-patterns-vs-chart-patterns",
+    "label": "Candlestick-Formationen und Chartformationen im Vergleich"
+   },
+   {
+    "href": "#how-to-actually-learn-them-with-flashcards",
+    "label": "So lernen Sie sie mit Lernkarten wirklich"
+   }
+  ]
+ }
+}

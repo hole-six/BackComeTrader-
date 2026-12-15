@@ -11,7 +11,7 @@
 //      (needs build.mjs to write `.md` urls as raw files — one-word change, see INTEGRATION.md).
 
 import { ENTITY, ORIGIN, isPaginated, LANGS as SITE_LANGS } from './seo.mjs';
-import { isStub } from './lang-pages.mjs';
+import { isStub, langCodeOfHtml } from './lang-pages.mjs';
 import { isHiddenPath, kindSupported, SUPPORTED, VENUES } from '../config/brokers.mjs';
 import { BACKCOM_EXPLAINER, geoHubIndex } from '../config/geo-hub.mjs';
 import { tr as trLang } from './i18n.mjs';
@@ -78,8 +78,11 @@ export function parseHtml(html = '') {
     const node = { tag, attrs: parseAttrs(m[2] || ''), children: [] };
     top().children.push(node);
     if (RAW.has(tag)) {
-      const end = html.toLowerCase().indexOf(`</${tag}`, i);
-      const stop = end < 0 ? html.length : end;
+      // case-insensitive search from `i` on the ORIGINAL string: html.toLowerCase() changes the length of some letters (Turkish İ
+      // becomes two code units), which shifted every later index and cut JSON-LD blocks of /tr pages in the middle
+      const closeRe = new RegExp(`</${tag}`, 'gi'); closeRe.lastIndex = i;
+      const found = closeRe.exec(html);
+      const stop = found ? found.index : html.length;
       node.children.push({ text: html.slice(i, stop) });
       i = stop; re.lastIndex = stop;
       continue;
@@ -321,7 +324,7 @@ export function pageMeta(html) {
   const titleN = findNode(head, (n) => n.tag === 'title');
   const canonical = findNode(head, (n) => n.tag === 'link' && n.attrs.rel === 'canonical')?.attrs.href || '';
   return {
-    tree, lang: (htmlEl?.attrs.lang || '').slice(0, 2), title: clean(textOf(titleN)).trim(), description: meta('description'),
+    tree, lang: langCodeOfHtml(htmlEl?.attrs.lang) /* zh-TW -> tw, fil -> tl, not the first two letters */, title: clean(textOf(titleN)).trim(), description: meta('description'),
     canonical, url: canonical.replace(/^https?:\/\/[^/]+/, ''), robots: meta('robots'), type: meta('bc:type') || (art ? 'article' : meta('og:type') || ''),
     published: meta('article:published_time') || art?.datePublished || '', updated: meta('article:modified_time') || art?.dateModified || '',
     image: meta('og:image'), author: meta('author') || (art && [].concat(art.author || [])[0]?.name) || '', alternates, types, jsonld: ld,

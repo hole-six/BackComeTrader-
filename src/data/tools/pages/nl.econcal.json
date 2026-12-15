@@ -1,0 +1,211 @@
+{
+ "title": "Economische kalender van vandaag in uw tijdzone | BackComTrader",
+ "description": "Live economische kalender in Vietnamese tijd of uw eigen tijdzone: publicaties van NFP, CPI, FOMC en GDP voor 9 valuta, een aftelling tot de volgende publicatie en werkelijke cijfers die vanzelf worden bijgewerkt.",
+ "crumbs": [
+  {
+   "label": "Home",
+   "href": "/nl"
+  },
+  {
+   "label": "Tools",
+   "href": "/nl/tools"
+  },
+  {
+   "label": "Economische kalender van vandaag – in uw lokale tijd",
+   "href": null
+  }
+ ],
+ "crumbAria": "Tools",
+ "h1": "Economische kalender van vandaag – in uw lokale tijd",
+ "badge": "",
+ "lead": "Live economische kalender met werkelijke cijfers die vanzelf worden bijgewerkt: NFP, CPI, FOMC, GDP.",
+ "howto": {
+  "label": "Zo gebruikt u het",
+  "href": "#how-to-use"
+ },
+ "toolAttr": "economic-calendar",
+ "guide": {
+  "id": "how-to-use",
+  "h2": "Zo gebruikt u de economische kalender",
+  "intro": [
+   "<p>De economische kalender van BackComTrader toont macro-economische publicaties voor negen belangrijke valuta, van vorige week tot en met volgende week, en bewaart eerdere weken ter terugblik. De tijden staan standaard op Vietnamese tijd (GMT+7) en schakelen om naar elke tijdzone die u kiest. De pagina herlaadt elke 60 seconden, dus met een controle van één minuut vóór u gaat traden ziet u welke publicaties vandaag gepland staan, op welk tijdstip precies en hoe lang het nog duurt tot de volgende.</p>"
+  ],
+  "steps": [
+   {
+    "num": "01",
+    "h3": "Kies de dagen die u wilt zien",
+    "html": "<p>De kalender opent op <strong>Vandaag</strong>. Druk op <strong>Gisteren</strong>, <strong>Morgen</strong>, <strong>Deze week</strong> of <strong>Volgende week</strong> om de weergave te wijzigen. Elke dag is een eigen blok waarvan de datumkop vastgepind blijft terwijl u scrolt, en vandaag heeft een gouden rand. De gouden balk bovenaan is de eerstvolgende publicatie met grote impact, met een live aftelling; tik erop om naar die rij te springen.</p>",
+    "img": "/anh/cong-cu/economic-calendar-pick-days-and-weeks-v2-1280.webp",
+    "alt": "De economische kalender op Vandaag: de balk met de volgende publicatie met grote impact en haar aftelling, plus de knoppen Gisteren, Vandaag, Morgen, Deze week, Volgende week en Eigen periode",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "02",
+    "h3": "Filter op impactniveau",
+    "html": "<p>De drie balkjes vlak voor elke gebeurtenisnaam tonen de verwachte impact: één grijs balkje is laag, twee amberkleurige balkjes zijn gemiddeld, drie rode balkjes zijn hoog. Met de knoppen <strong>Hoog</strong>, <strong>Gemiddeld</strong> en <strong>Laag</strong> zet u elk niveau aan of uit. Vink <strong>Alleen hoge impact</strong> aan om alleen de marktbewegers te houden, zoals NFP, CPI en rentebesluiten.</p>",
+    "img": "/anh/cong-cu/economic-calendar-high-impact-only-filter-v2-1280.webp",
+    "alt": "Alleen hoge impact aangevinkt: de lijst van deze week toont alleen de publicaties met drie rode balkjes",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "03",
+    "h3": "Kies valuta’s en zoek",
+    "html": "<p>Standaard worden alle negen valuta’s getoond: USD, EUR, GBP, JPY, AUD, NZD, CAD, CHF en CNY. Tik op een code om die te verbergen of te tonen, of op <strong>Alle</strong> om alles te selecteren of te wissen; houd voor EURUSD alleen USD en EUR over. Het zoekvak filtert op de naam van de gebeurtenis, bijvoorbeeld CPI of rente. Uw keuzes worden onthouden voor de volgende keer.</p>",
+    "img": "/anh/cong-cu/economic-calendar-switch-currency-to-eur-v2-1280.webp",
+    "alt": "Valutaknoppen met alleen USD en EUR geselecteerd en CPI ingetypt in het zoekvak",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "04",
+    "h3": "Lees het werkelijke cijfer naast de verwachting",
+    "html": "<p><strong>Vorige</strong> is de laatste meting (wordt die herzien, dan verschijnt het nieuwe cijfer er direct onder), <strong>Verwacht</strong> is wat de markt verwacht en <strong>Werkelijk</strong> verschijnt zodra het cijfer bekend is. Werkelijk kleurt groen als het gunstiger is dan de verwachting voor de valuta en rood als het ongunstiger is; bij werkloosheid en werkloosheidsaanvragen is een lager cijfer het gunstigere. Is er geen verwachting, dan vergelijkt de kalender met de vorige meting. Een rij die zojuist haar cijfer heeft gekregen krijgt het label <strong>Zojuist gepubliceerd</strong>; in onze handleiding over <a href=\"/nl/what-is-nonfarm-payrolls-how-to-read-nfp\">het lezen van het NFP-rapport</a> doorlopen we een echte publicatie.</p>",
+    "img": "/anh/cong-cu/economic-calendar-actual-forecast-previous-columns-v2-1280.webp",
+    "alt": "De kolommen Werkelijk, Verwacht en Vorige: werkelijk in het groen als het beter is dan de verwachting, in het rood als het slechter is",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "05",
+    "h3": "Bekijk een eigen periode",
+    "html": "<p>Druk op <strong>Eigen periode</strong>, kies een begin- en een einddatum en druk dan op <strong>Tonen</strong>. Elke periode tot 62 dagen werkt, genoeg om de NFP- en CPI-cijfers van vorige maand terug te bekijken, want elke week blijft bewaard met de werkelijke cijfers.</p>",
+    "img": "/anh/cong-cu/economic-calendar-custom-date-range-v2-1280.webp",
+    "alt": "De modus Eigen periode met de twee datumvelden, de knop Tonen en de keuzelijst voor de tijdzone",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "06",
+    "h3": "Kies uw tijdzone",
+    "html": "<p>De tijden staan standaard op Vietnamese tijd (GMT+7). Kies Londen, New York, Tokio, de zone van uw apparaat of een andere stad in het vak <strong>Tijdzone</strong>; de dagen worden opnieuw gegroepeerd op de datum in die zone en uw keuze wordt onthouden.</p>",
+    "img": "/anh/cong-cu/economic-calendar-time-zone-line-local-date-v2-1280.webp",
+    "alt": "Het vak Tijdzone ingesteld op New York, met de dagblokken opnieuw gegroepeerd op de datum van New York",
+    "w": "1280",
+    "h": "800"
+   }
+  ],
+  "tipsLabel": "Tips",
+  "tips": "<li>Amerikaanse gegevens die gepland staan om 8:30 uur ’s ochtends New Yorkse tijd, verschijnen om 12:30 UTC zolang de VS op zomertijd zitten (van de tweede zondag van maart tot de eerste zondag van november) en om 13:30 UTC in de winter. De kalender regelt de overgang voor u.</li><li>Rentebesluiten van de Fed worden gepubliceerd om 2:00 uur ’s middags New Yorkse tijd, dat is 18:00 UTC in de zomer en 19:00 UTC in de winter. In onze <a href=\"/nl/what-is-fomc-meeting-schedule-2026\">gids over de FOMC-vergaderingen</a> staat elke datum van 2026.</li><li>De balk met de volgende publicatie bovenaan telt altijd af naar de eerstvolgende publicatie met grote impact van de geselecteerde valuta’s, ook als u naar een andere dag kijkt.</li><li>Verwachtingen kunnen in de loop van de week worden herzien; de pagina herlaadt elke 60 seconden, dus laat hem gewoon openstaan vlak voor de publicatie. Cijfers hebben geen eenheden: rentes staan in procenten en NFP in duizenden banen.</li>"
+ },
+ "tocTitle": "Inhoudsopgave",
+ "article": "<div>\n\n<h2 id=\"what-is-an-economic-calendar\">Wat is een economische kalender?</h2>\n\n<p>Een economische kalender toont de aankomende publicaties van gegevens en gebeurtenissen die de koersen kunnen bewegen – werkgelegenheidsrapporten, inflatiecijfers, rentebesluiten, toespraken van centrale banken. Voor Forex en goud is dit <b>de grootste bron van volatiliteit en de enige waarvan u het tijdstip vooraf kent</b>.</p>\n\n<p>Anders dan technische analyse voorspelt een kalender geen richting. Hij beantwoordt één vraag: <em>op welk tijdstip kan de markt een sprong maken?</em> Alleen al dat te weten voorkomt het grootste deel van de schade aan uw account die ontstaat doordat u per ongeluk een positie door een publicatie heen aanhoudt.</p>\n\n<p>Deze pagina werkt als <b>de economische kalender van vandaag</b> plus de rest van deze week en de volgende: hij opent op vandaag, in Vietnamese tijd of de tijdzone die u kiest. Elke rij toont het publicatietijdstip, de valuta, het impactniveau, de naam van de gebeurtenis en drie cijfers – <b>Werkelijk</b>, <b>Verwacht</b> en <b>Vorige</b>. De kalender omvat negen belangrijke valuta (USD, EUR, GBP, JPY, AUD, NZD, CAD, CHF en CNY) en is dus bruikbaar voor valutaparen en goud.</p>\n\n<h2 id=\"how-to-read-the-table\">Zo leest u de tabel</h2>\n\n<h3>Impactniveau</h3>\n\n<p>De drie gekleurde balkjes vlak voor de naam van de gebeurtenis in elke rij geven aan hoeveel volatiliteit de gebeurtenis naar verwachting veroorzaakt:</p>\n\n<ul>\n<li><b>Rood – hoge impact.</b> Kan de koers binnen enkele minuten tientallen tot honderden pips bewegen. NFP, CPI en rentebesluiten van de Fed horen hierbij. Alle drie de balkjes zijn rood.</li>\n<li><b>Amber – gemiddeld.</b> Meestal een korte reactie van gemiddelde omvang. De moeite waard om te noteren als u een positie in de betreffende valuta aanhoudt. De eerste twee balkjes zijn amberkleurig.</li>\n<li><b>Grijs – laag.</b> Veroorzaakt zelden een betekenisvolle beweging. Veilig weg te filteren. Alleen het eerste balkje is grijs.</li>\n</ul>\n\n<p>Wilt u alleen de rode groep zien, druk dan boven de tabel op <b>Alleen hoge impact</b>; <b>Gemiddeld +</b> houdt ook de amberkleurige groep, en <b>Alle</b> brengt elke rij terug.</p>\n\n<h3>Verwachting en vorige waarde</h3>\n\n<p>Hier gaan veel traders de fout in. De markt <b>reageert niet op het absolute cijfer</b> – hij reageert op het <em>verschil</em> tussen het werkelijke cijfer en de verwachting.</p>\n\n<div>\n<p>Als de CPI op 3.2% wordt verwacht en precies 3.2% uitkomt, beweegt de koers vaak nauwelijks, ook al is 3.2% een hoge waarde. Maar als de verwachting 3.2% was en het cijfer uitkomt op 3.6%, is de reactie heftig – omdat dat verschil nog niet in de koers was verwerkt.</p>\n</div>\n\n<p>Anders gezegd: de verwachting zit al in de koers vóór de publicatie. Wat de markt beweegt is de <b>verrassing</b>.</p>\n\n<h3>Het werkelijke cijfer naast de verwachting lezen</h3>\n\n<p>De cel <b>Werkelijk</b> toont een streepje tot het publicatietijdstip en vult zich zodra de gegevensbron wordt bijgewerkt. Het werkelijke cijfer kleurt <b>groen</b> als het boven de verwachting uitkomt en <b>rood</b> als het eronder uitkomt. De kleur is een gewone numerieke vergelijking, geen oordeel: een Amerikaans werkloosheidspercentage boven de verwachting kleurt nog steeds groen, ook al leest de markt dat meestal als teken van een verzwakkende economie.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/economic-calendar-nfp-beat-unemployment-miss-1280.webp\" width=\"1280\" height=\"607\" alt=\"Kaart van 6 november 2026, gefilterd op USD-publicaties met grote impact: Non Farm Payrolls werkelijk 165 tegen een verwachting van 65 in het groen, Unemployment Rate 4.1 tegen 4.2 in het rood\"><figcaption>Op 6 november 2026 kwam de NFP uit op 165 tegen een verwachting van 65 en kleurt groen; het werkloosheidspercentage kwam uit op 4.1 tegen 4.2 en kleurt rood, ook al geldt een lagere werkloosheid meestal als goed nieuws voor de Amerikaanse economie.</figcaption></figure>\n\n<p>Drie dingen om in gedachten te houden bij het lezen van de cijfers:</p>\n\n<ul>\n<li><b>Cijfers hebben geen eenheden.</b> Inflatie, rentes en het werkloosheidspercentage staan in procenten; NFP staat in duizenden banen, dus 165 betekent ongeveer 165,000 nieuwe banen.</li>\n<li><b>Eerst de verwachting, dan de vorige waarde.</b> Het verschil met de verwachting is de verrassing; de vorige waarde laat zien of de reeks stijgt of daalt. Bij NFP en GDP wordt de vorige waarde vaak herzien wanneer het nieuwe rapport uitkomt.</li>\n<li><b>Gepubliceerde rijen vervagen.</b> Dagen die al voorbij zijn krijgen het label Gepubliceerd en de kaart van vandaag heeft een rand, zodat u hem makkelijk vindt.</li>\n</ul>\n\n<p>Wilt u dit toegepast zien op echte rapporten, lees dan <a href=\"/nl/what-is-us-cpi-how-to-read-cpi-report\">hoe u het Amerikaanse CPI-rapport leest</a> of <a href=\"/nl/what-is-nonfarm-payrolls-how-to-read-nfp\">hoe u het Amerikaanse NFP-rapport leest</a>.</p>\n\n<h2 id=\"the-releases-that-matter-most\">De belangrijkste publicaties</h2>\n\n<div>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>Gebeurtenis</th><th>Frequentie</th><th>Beweegt vooral</th></tr>\n</thead>\n<tbody>\n<tr><td><b>NFP</b> – Amerikaanse Non-Farm Payrolls</td><td>Elke eerste vrijdag van de maand</td><td>USD, goud, Amerikaanse indices</td></tr>\n<tr><td><b>CPI</b> – consumentenprijsindex</td><td>Maandelijks</td><td>USD, goud, renteverwachtingen</td></tr>\n<tr><td><b>FOMC</b> – rentebesluit van de Fed</td><td>8× per jaar</td><td>Alles</td></tr>\n<tr><td><b>PCE</b> – persoonlijke consumptiebestedingen</td><td>Maandelijks</td><td>USD – de favoriete maatstaf van de Fed</td></tr>\n<tr><td><b>GDP</b> – economische groei</td><td>Per kwartaal</td><td>De valuta van het land dat publiceert</td></tr>\n<tr><td><b>PMI</b> – inkoopmanagersindex</td><td>Maandelijks</td><td>Binnenlandse valuta, gematigd</td></tr>\n<tr><td>Rentebesluiten van <b>ECB / BoE / BoJ</b></td><td>Volgens schema</td><td>EUR / GBP / JPY</td></tr>\n</tbody>\n</table></div>\n</div>\n\n<p>De Amerikaanse FOMC-, PCE- en GDP-gebeurtenissen in de tabel hierboven zijn automatisch gekoppeld aan onze uitleg over elk ervan – een onderstreepte gebeurtenisnaam is aanklikbaar. Voor een diepere blik op de grootste publicaties zie <a href=\"/nl/what-is-nonfarm-payrolls-how-to-read-nfp\">wat Nonfarm Payrolls zijn en hoe u ze leest</a>, <a href=\"/nl/what-is-fomc-meeting-schedule-2026\">alle acht FOMC-vergaderdata van 2026</a>, <a href=\"/nl/what-is-pce-index-fed-prefers-over-cpi\">waarom de Fed de PCE verkiest boven de CPI</a> en <a href=\"/nl/what-is-gdp-us-gdp-financial-markets\">hoe markten reageren op het Amerikaanse GDP</a>.</p>\n\n<h2 id=\"three-ways-to-handle-a-major-release\">Drie manieren om met een grote publicatie om te gaan</h2>\n\n<ol>\n<li><b>Blijf erbuiten.</b> Sluit posities of vermijd nieuwe entries gedurende ongeveer 15–30 minuten rond de publicatie. Dit doen de meeste gedisciplineerde traders – een kans laten liggen kost niets, een heftige omkering meepakken kost echt geld.</li>\n<li><b>Stap in na de publicatie.</b> Wacht tot de eerste candle sluit en laat de markt een richting kiezen. Zo ontwijkt u de heen-en-weerbeweging die gebruikelijk is in de eerste 30 seconden.</li>\n<li><b>Houd vast, maar kleiner.</b> Moet u een positie door de publicatie heen aanhouden, bereken uw grootte dan opnieuw bij een lager risiconiveau en zet de stop verder dan de ruis.</li>\n</ol>\n\n<div>\n<p><b>Een wijdere spread is het vergeten risico.</b> Rond grote publicaties kunnen spreads vijf tot tien keer zo wijd worden en orders slippen. Uw stop van 20 pips kan op 35 worden uitgevoerd. Daarom is kleiner worden belangrijker dan de stop verplaatsen.</p>\n</div>\n\n<p>Kiest u voor optie 3, gebruik dan de <a href=\"/nl/tools/position-size-calculator\">calculator voor positiegrootte</a> om uw lots opnieuw te berekenen bij het lagere risico – schat het niet op gevoel.</p>\n\n<p>Voor de CPI in het bijzonder worden de voorbereiding vóór de publicatie, de paren om in de gaten te houden en het plaatsen van stops op basis van pips stap voor stap behandeld in <a href=\"/nl/how-to-trade-cpi-news\">hoe u CPI-nieuws tradet</a>.</p>\n\n<h2 id=\"how-to-check-today-s-economic-calendar\">Zo bekijkt u de economische kalender van vandaag</h2>\n\n<p>Een korte routine vóór uw sessie zorgt ervoor dat grote publicaties u niet overvallen:</p>\n\n<ol>\n<li><b>Druk op Vandaag en daarna op Alleen hoge impact.</b> Wat overblijft zijn de momenten waarop de koers overdag sterk kan springen.</li>\n<li><b>Schakel over naar de valuta’s waarin u tradet.</b> De kalender start op USD; controleer voor EURUSD ook EUR, voor USDJPY ook JPY, terwijl goud vooral op USD-publicaties reageert.</li>\n<li><b>Noteer de tijden van de rode gebeurtenissen.</b> Dat zijn de momenten om uw open posities, grootte en stops te beoordelen voordat het cijfer bekend is.</li>\n<li><b>Kom vlak voor de publicatie terug.</b> De pagina herlaadt elke 60 seconden, verwachtingen kunnen in de loop van de week veranderen en de cel Werkelijk vult zich pas na de publicatie, meestal een paar minuten later.</li>\n</ol>\n\n<p>Als vuistregel vallen gegevens uit Japan, Australië, Nieuw-Zeeland en China in de Aziatische ochtend, gegevens uit het VK en het eurogebied in de Europese ochtend en Amerikaanse gegevens vanaf de ochtend in New York tot en met het Fed-tijdslot van 2 uur ’s middags. Besluiten van de Fed vallen daarom voor traders in Azië in de vroege uren van donderdag.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/economic-calendar-high-impact-all-currencies-next-week-1280.webp\" width=\"1280\" height=\"1026\" alt=\"Alleen hoge impact en Alle valuta’s voor 16–22 november 2026 in Londense tijd: China om 02:00 en 07:00, het VK om 07:00, het eurogebied om 10:00, de VS en Canada om 13:30\"><figcaption>De eerste twee dagen van 16–22 november 2026, publicaties met grote impact in elke valuta in Londense tijd: China ’s nachts, het VK om 07:00, het eurogebied om 10:00, de VS en Canada om 13:30 en Japan vlak voor middernacht.</figcaption></figure>\n\n<h2 id=\"mt4-forex-factory-and-investing-com-how-this-calendar-fits\">MT4, Forex Factory en Investing.com: zo past deze kalender erbij</h2>\n\n<p>MT4 heeft geen ingebouwd tabblad met een economische kalender; MT5 wel, als het tabblad Calendar in het venster Toolbox. MT4-traders houden daarom meestal een externe kalender, zoals deze, naast de grafiek open.</p>\n\n<p>Let bij het naast elkaar leggen op één ding: MT4-grafieken lopen op de <b>servertijd van uw broker</b>, niet op uw lokale tijd. Veel brokers zetten hun servers in de winter op GMT+2 en in de zomer op GMT+3, waardoor de publicaties van 8:30 uur ’s ochtends New Yorkse tijd zowel in de zomer als in de winter op de candle van 15:30 vallen. De servertijd staat in de titelbalk van het venster Market Watch, dus het verschil met uw eigen klok is eenvoudig te bepalen.</p>\n\n<p>Vergeleken met Forex Factory en Investing.com – twee gevestigde, veelgebruikte kalenders – verschilt de kalender van BackComTrader op een paar punten:</p>\n\n<ul>\n<li><b>Automatisch lokale tijd.</b> Tijden worden omgerekend naar de tijdzone van uw apparaat zodra de pagina laadt, inclusief de zomertijdwisselingen in de VS en Europa.</li>\n<li><b>Gefocust.</b> Alleen negen belangrijke valuta’s, standaard gefilterd op USD – de valuta die goud en de meeste grote paren aanstuurt.</li>\n<li><b>Gekoppelde uitleg.</b> Publicaties van de Amerikaanse Fed, PCE en GDP linken rechtstreeks naar onze artikelen over elk ervan.</li>\n</ul>\n\n<p>In ruil daarvoor kijkt de kalender alleen vooruit tot het einde van volgende week, begint de geschiedenis eind november 2026 en is er geen pagina met meerjarige geschiedenis per indicator. Hebt u die nodig, dan bieden Forex Factory en Investing.com meer, en veel traders gebruiken beide soorten naast elkaar. De gegevens hier komen uit de openbare weekkalender van Forex Factory (tijden, impact, verwachting, vorige waarde) en van Nasdaq (werkelijke cijfers); onze server ververst ze elke 5 minuten, en elke minuut rond publicaties met grote impact.</p>\n\n<h2 id=\"release-times-and-time-zones\">Publicatietijden en tijdzones</h2>\n\n<p>De tabel hierboven wordt opgeslagen in UTC en <b>door uw browser omgerekend naar uw eigen tijdzone</b>, dus hoofdrekenen is niet nodig. Eén kanttekening: de VS en Europa hanteren zomertijd, dus dezelfde gebeurtenis kan tussen zomer en winter een uur verschuiven. Deze kalender neemt de tijden rechtstreeks over uit de bron, dus die verschuiving is al verwerkt.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/economic-calendar-fed-decision-and-us-data-times-1280.webp\" width=\"1280\" height=\"945\" alt=\"Amerikaanse publicaties met grote impact van 26 oktober tot en met 1 november 2026 in Londense tijd: het rentebesluit van de Fed (Fed Interest Rate) om 18:00 op woensdag 28 oktober, PCE en GDP om 12:30 op 29 oktober\"><figcaption>Eind oktober 2026, toen de VS nog op zomertijd zaten: het besluit van de Fed staat om 18:00 UTC op woensdag 28 oktober en publicaties van 8:30 uur ’s ochtends New Yorkse tijd, zoals PCE en GDP, om 12:30 UTC.</figcaption></figure>\n\n<p>Dagen worden gegroepeerd op UTC-datum en de regel boven de datumbalk noemt de tijdzone die uw browser doorgeeft. Valt een gebeurtenis bij u op een andere kalenderdag, dan verschijnt onder het tijdstip een kleine lokale datum. Voor Amerikaanse publicaties zijn de gebruikelijke tijdvakken:</p>\n\n<ul>\n<li><b>8:30 uur ’s ochtends New York</b> – NFP, CPI, PCE, GDP, detailhandelsverkopen: 12:30 UTC zolang de VS op zomertijd zitten (van de tweede zondag van maart tot de eerste zondag van november), 13:30 UTC in de winter.</li>\n<li><b>10:00 uur ’s ochtends New York</b> – ISM PMI’s, JOLTS-vacatures: 14:00 UTC in de zomer, 15:00 UTC in de winter.</li>\n<li><b>2:00 uur ’s middags New York</b> – rentebesluiten van de Fed: 18:00 UTC in de zomer, 19:00 UTC in de winter, met de persconferentie van de Fed-voorzitter 30 minuten later.</li>\n</ul>\n\n<p>Europa verzet de klok op de laatste zondag van maart en oktober, enkele weken eerder of later dan de VS, dus in die overgangsweken kan het verschil tussen Europese en Amerikaanse publicaties een uur korter of langer zijn dan gebruikelijk.</p>\n\n</div>",
+ "faq": {
+  "id": "cau-hoi-thuong-gap",
+  "h2": "Veelgestelde vragen",
+  "items": [
+   {
+    "q": "Hoe vaak wordt deze kalender bijgewerkt?",
+    "a": "Onze server ververst de kalender elke 5 minuten, en elke minuut in de 15 minuten rond een publicatie met grote impact; een geopende pagina herlaadt elke 60 seconden en het tijdstip van de laatste verversing staat in de Live-regel boven de lijst. Werkelijke cijfers komen van Nasdaq en kunnen enkele minuten tot enkele tientallen minuten na de publicatie binnenkomen, en verwachtingen kunnen in de loop van de week worden herzien. Tradet u op het nieuws, controleer dan vlak voor het publicatietijdstip opnieuw."
+   },
+   {
+    "q": "Waarom hebben sommige gebeurtenissen geen verwachting?",
+    "a": "Sommige gebeurtenissen hebben geen kwantitatief cijfer – bijvoorbeeld de toespraak van een gouverneur van een centrale bank, of vergaderingen waarbij geen kopcijfer wordt gepubliceerd. Bij die gebeurtenissen komt de impact voort uit wat er wordt gezegd en niet uit een specifieke waarde, dus er is niets te voorspellen."
+   },
+   {
+    "q": "Beweegt een gebeurtenis met grote impact de markt altijd?",
+    "a": "Nee. Komt het werkelijke cijfer overeen met de verwachting, dan is de reactie vaak mild omdat alles al in de koers was verwerkt. De impactbeoordeling geeft het potentieel voor volatiliteit weer, geen garantie daarvoor."
+   },
+   {
+    "q": "Welke valuta’s moet ik volgen?",
+    "a": "Minimaal beide valuta’s van de paren waarin u tradet. Tradet u EURUSD, dan zijn zowel USD- als EUR-publicaties relevant. Goud wordt in het bijzonder sterk aangestuurd door USD-nieuws en Amerikaanse renteverwachtingen, dus Amerikaanse publicaties tellen ook mee als u helemaal geen valutapaar tradet."
+   },
+   {
+    "q": "Kan ik deze kalender met MT4 gebruiken?",
+    "a": "Ja. MT4 heeft geen ingebouwde economische kalender, dus laat deze pagina naast uw grafiek openstaan. Bedenk wel dat de kalender de tijdzone toont die u hebt gekozen (standaard Vietnamese tijd), terwijl MT4-grafieken op de servertijd van uw broker lopen. Controleer de serverklok in de titelbalk van Market Watch en corrigeer met het verschil om de candle van de publicatie te vinden."
+   },
+   {
+    "q": "Waarom is het werkelijke cijfer soms groen en soms rood?",
+    "a": "Het werkelijke cijfer is groen als het gunstiger is dan de verwachting voor de valuta en rood als het ongunstiger is; is er geen verwachting, dan wordt het vergeleken met de vorige meting. Bij metingen waarbij lager beter is, zoals het werkloosheidspercentage of werkloosheidsaanvragen, kleurt een cijfer boven de verwachting rood. De kleur is slechts een snelle aanwijzing: wat telt is hoe groot het verschil met de verwachting is en welke indicator de markt in de gaten houdt."
+   },
+   {
+    "q": "Is volgende week inbegrepen?",
+    "a": "Ja. Druk op Volgende week om de komende week te zien; die vult zich meestal in het weekend (zaterdag of zondag) en daarvoor verschijnen alleen enkele vroeg geplande gebeurtenissen. Eerdere weken blijven met hun werkelijke cijfers beschikbaar via Eigen periode."
+   }
+  ]
+ },
+ "app": {
+  "eyebrow": "BackComTrader-app",
+  "title": "Volg uw rebates elke dag",
+  "text": "Elke rebate is zichtbaar per broker en per dag. Beheer uw wallet en opnames op één plek.",
+  "cta": "Open de BackComTrader-app",
+  "href": "/app/register"
+ },
+ "more": {
+  "title": "Meer tools",
+  "items": [
+   {
+    "href": "/nl/tools/forex-market-hours",
+    "label": "Openingstijden Forex-markt",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z\"></path><path d=\"M12 7v5l3 2\"></path></svg>"
+   },
+   {
+    "href": "/nl/tools/position-size-calculator",
+    "label": "Calculator voor positiegrootte",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h12v18H6z\"></path><path d=\"M9 7h6\"></path><path d=\"M9 11h.01\"></path><path d=\"M12 11h.01\"></path><path d=\"M15 11h.01\"></path><path d=\"M9 14.5h.01\"></path><path d=\"M12 14.5h.01\"></path><path d=\"M15 14.5h.01\"></path><path d=\"M9 18h6\"></path></svg>"
+   },
+   {
+    "href": "/nl/tools/candlestick-patterns",
+    "label": "Candlestickpatronen",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 3v3\"></path><path d=\"M8 15v6\"></path><path d=\"M16 4v5\"></path><path d=\"M16 17v3\"></path><path d=\"M5 6h6v9H5z\"></path><path d=\"M13 9h6v8h-6z\"></path></svg>"
+   },
+   {
+    "href": "/nl/tools/fear-greed-index",
+    "label": "Fear & Greed-index",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 17a8 8 0 1 1 16 0\"></path><path d=\"M12 17l4-5\"></path><path d=\"M4 17h2\"></path><path d=\"M18 17h2\"></path></svg>"
+   },
+   {
+    "href": "/nl/so-sanh-hoan-phi-cac-san",
+    "label": "Broker-rebates vergelijken",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"></path><path d=\"M6 17v-6\"></path><path d=\"M11 17V6\"></path><path d=\"M16 17v-9\"></path><path d=\"M20 17v-3\"></path></svg>"
+   },
+   {
+    "href": "/nl/tools/account-checker",
+    "label": "Accountcontrole",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>"
+   }
+  ],
+  "all": {
+   "label": "Alle tools bekijken",
+   "href": "/nl/tools"
+  }
+ },
+ "toc": {
+  "label": "Inhoudsopgave",
+  "items": [
+   {
+    "href": "#how-to-use",
+    "label": "Zo gebruikt u de economische kalender"
+   },
+   {
+    "href": "#what-is-an-economic-calendar",
+    "label": "Wat is een economische kalender?"
+   },
+   {
+    "href": "#how-to-read-the-table",
+    "label": "Zo leest u de tabel"
+   },
+   {
+    "href": "#the-releases-that-matter-most",
+    "label": "De belangrijkste publicaties"
+   },
+   {
+    "href": "#three-ways-to-handle-a-major-release",
+    "label": "Drie manieren om met een grote publicatie om te gaan"
+   },
+   {
+    "href": "#how-to-check-today-s-economic-calendar",
+    "label": "Zo bekijkt u de economische kalender van vandaag"
+   },
+   {
+    "href": "#mt4-forex-factory-and-investing-com-how-this-calendar-fits",
+    "label": "MT4, Forex Factory en Investing.com: zo past deze kalender erbij"
+   },
+   {
+    "href": "#release-times-and-time-zones",
+    "label": "Publicatietijden en tijdzones"
+   }
+  ]
+ }
+}

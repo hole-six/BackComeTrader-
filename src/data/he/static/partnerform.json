@@ -1,0 +1,60 @@
+{
+ "copy": {
+  "locale": "he",
+  "legend": "מי אתם?",
+  "types": [
+   {
+    "key": "kol",
+    "label": "KOL / יוצרי תוכן"
+   },
+   {
+    "key": "community",
+    "label": "בעלי קהילה"
+   },
+   {
+    "key": "ib",
+    "label": "IB / Sub-IB"
+   },
+   {
+    "key": "edu",
+    "label": "מדריכי מסחר"
+   },
+   {
+    "key": "other",
+    "label": "אחר"
+   }
+  ],
+  "name": "שם מלא",
+  "namePh": "נועם לוי",
+  "email": "אימייל",
+  "emailPh": "you@email.com",
+  "phone": "מספר טלפון",
+  "phonePh": "+1 555 123 4567",
+  "telegram": "Telegram (אם יש)",
+  "telegramPh": "@username",
+  "submit": "שליחת הבקשה",
+  "sending": "שולח…",
+  "note": [
+   "למידע על אופן הטיפול בנתונים שלכם, ראו את ",
+   {
+    "href": "/he/privacy-policy",
+    "text": "מדיניות הפרטיות"
+   },
+   "."
+  ],
+  "okTitle": "הבקשה התקבלה",
+  "okText": "צוות השותפים של BackComTrader ייצור איתכם קשר ב־Telegram או באימייל.",
+  "okMore": [
+   "רוצים תשובה מהירה יותר? כתבו אל ",
+   {
+    "href": "/he/go/telegram",
+    "text": "@backcomtrader_vn ב־Telegram"
+   },
+   "."
+  ],
+  "errInvalid": "יש לבדוק את השם, האימייל ומספר הטלפון.",
+  "errTooMany": "שלחתם כמה בקשות ברצף. אפשר לנסות שוב בעוד כמה דקות או לכתוב אל @backcomtrader_vn ב־Telegram.",
+  "errFailed": "לא הצלחנו לשלוח. אפשר לנסות שוב או לכתוב אל @backcomtrader_vn ב־Telegram.",
+  "exchangePrefix": "שותף"
+ }
+}

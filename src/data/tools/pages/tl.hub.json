@@ -1,0 +1,247 @@
+{
+ "title": "Mga Libreng Forex Tool: Economic Calendar, Lot Size | BackComTrader",
+ "description": "Gamitin ang 6 na libreng Forex tool nang walang sign-up: economic calendar, position size calculator, oras ng market, mga candlestick pattern, Fear & Greed at mga rebate rate.",
+ "crumbAria": "Tools",
+ "crumbs": [
+  {
+   "label": "Home",
+   "href": "/tl"
+  },
+  {
+   "label": "Tools",
+   "href": null
+  }
+ ],
+ "eyebrow": "7 libreng tool",
+ "h1": "Mga Libreng Forex Tool para sa mga Trader",
+ "lead": "Mga libreng tool na panghanda bago at habang may trading session: tingnan ang news calendar, piliin ang mga oras na mataas ang liquidity, kalkulahin ang laki ng position ayon sa risk, kilalanin ang mga candlestick pattern at ihambing ang mga rebate ng broker. Tumatakbo sa browser mo, walang kailangang sign-up.",
+ "chips": [
+  {
+   "text": "Libre, walang sign-up",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12.5 4.5 4.5L19 7\"></path></svg>"
+  },
+  {
+   "text": "Tumatakbo sa browser mo",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12.5 4.5 4.5L19 7\"></path></svg>"
+  },
+  {
+   "text": "Gumagana sa mobile",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12.5 4.5 4.5L19 7\"></path></svg>"
+  }
+ ],
+ "ctas": [
+  {
+   "href": "/tl/tools/economic-calendar",
+   "label": "Buksan ang Economic Calendar",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 6l6 6-6 6\"></path></svg>"
+  },
+  {
+   "href": "#cong-cu",
+   "label": "Tingnan ang Lahat ng Tool",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 5v14\"></path><path d=\"m6 13 6 6 6-6\"></path></svg>"
+  }
+ ],
+ "secs": [
+  {
+   "id": "cong-cu",
+   "h2": "Pumili ng Tool Ayon sa Kailangan Mo",
+   "p": "May isang tungkulin ang bawat tool sa trading routine mo."
+  },
+  {
+   "id": "",
+   "h2": "5-Hakbang na Routine Bago ang Bawat Trade",
+   "p": "Gamitin ang mga tool nang sunod-sunod para mabawasan ang mga padalos-dalos na entry."
+  },
+  {
+   "id": "",
+   "h2": "Mga Kaugnay na Gabay",
+   "p": ""
+  },
+  {
+   "id": "cau-hoi-thuong-gap",
+   "h2": "Mga Madalas Itanong",
+   "p": "Wala pa rin ang sagot na hinahanap mo? Mag-message sa support team ng BackComTrader sa Telegram o WhatsApp."
+  }
+ ],
+ "groups": [
+  {
+   "h3": "Subaybayan ang Market",
+   "p": "Alamin nang maaga ang mga malalaking balita at ang mga oras na pinakamataas ang liquidity.",
+   "cards": [
+    {
+     "href": "/tl/tools/economic-calendar",
+     "img": "/tools/forex-economic-calendar-news-events-768x432.jpg",
+     "alt": "Economic calendar na may mga balitang nakakagalaw sa market",
+     "icon": "",
+     "title": "Economic Calendar",
+     "text": "Mga economic event ngayon at sa susunod na 30 araw: NFP, CPI, FOMC. I-filter ayon sa impact at currency.",
+     "open": "Buksan ang Tool"
+    },
+    {
+     "href": "/tl/tools/forex-market-hours",
+     "img": "/tools/forex-market-hours-sessions-clock-768x432.jpg",
+     "alt": "Orasan ng Forex market na may mga session ng Sydney, Tokyo, London at New York",
+     "icon": "",
+     "title": "Oras ng Forex Market",
+     "text": "Oras ng pagbubukas at pagsasara ng mga session ng Sydney, Tokyo, London at New York sa time zone mo, may mga countdown at overlap.",
+     "open": "Buksan ang Tool"
+    },
+    {
+     "href": "/tl/tools/fear-greed-index",
+     "img": "/tools/crypto-fear-greed-index-gauge-768x432.jpg",
+     "alt": "Gauge ng Crypto Fear & Greed Index",
+     "icon": "",
+     "title": "Fear & Greed Index",
+     "text": "Sentiment ng crypto market ngayon, ina-update araw-araw, may 30-araw na history at gabay kung paano ito basahin.",
+     "open": "Buksan ang Tool"
+    }
+   ]
+  },
+  {
+   "h3": "Pamamahala ng Risk at Pagsusuri",
+   "p": "Pumasok sa tamang laki ng position at basahin ang mga signal ng presyo.",
+   "cards": [
+    {
+     "href": "/tl/tools/position-size-calculator",
+     "img": "/tools/forex-position-size-calculator-lot-risk-768x432.jpg",
+     "alt": "Position size calculator para sa Forex: lot size mula sa porsyento ng risk at stop loss",
+     "icon": "",
+     "title": "Position Size Calculator",
+     "text": "Ilagay ang balance, risk % at stop loss para makuha ang tamang lot size para sa EURUSD, USDJPY at ginto gamit ang 1% rule.",
+     "open": "Buksan ang Tool"
+    },
+    {
+     "href": "/tl/tools/candlestick-patterns",
+     "img": "/tools/forex-candlestick-patterns-flashcards-768x432.jpg",
+     "alt": "Mga flashcard ng candlestick pattern: Doji, Hammer, Engulfing, Shooting Star",
+     "icon": "",
+     "title": "Mga Candlestick Pattern",
+     "text": "44 candlestick pattern at 9 chart pattern bilang mga flashcard: kahulugan, halimbawa, stop loss at take profit.",
+     "open": "Buksan ang Tool"
+    }
+   ]
+  },
+  {
+   "h3": "Pababain ang Gastos sa Trading",
+   "p": "Maibalik ang bahagi ng gastos ng bawat trade sa pamamagitan ng mga rebate.",
+   "cards": [
+    {
+     "href": "/tl/so-sanh-hoan-phi-cac-san",
+     "img": "/tools/compare-forex-broker-rebates-768x432.jpg",
+     "alt": "Magkatabing paghahambing ng mga rebate ng Forex broker para mahanap ang pinakamagandang rate",
+     "icon": "",
+     "title": "Ihambing ang mga Broker Rebate",
+     "text": "Pinakamataas na rebate sa Exness, XM, HFM, Vantage, ECMarkets at iba pa, nakaayos at awtomatikong ina-update.",
+     "open": "Buksan ang Tool"
+    },
+    {
+     "href": "/tl/tools/account-checker",
+     "img": "",
+     "alt": "",
+     "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>",
+     "title": "Account Checker",
+     "text": "Nasa ilalim ba ng BackComTrader ang account mo?",
+     "open": "Buksan ang Tool"
+    },
+    {
+     "app": true,
+     "href": "/app/register",
+     "eyebrow": "BackComTrader App",
+     "title": "Tingnan ang mga Rebate Mo sa BackComTrader App",
+     "text": "Alamin kung naka-link sa BackComTrader ang account mo at subaybayan ang mga rebate ayon sa broker at ayon sa araw.",
+     "cta": "Buksan ang BackComTrader App"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "n": "01",
+   "h3": "Tingnan ang Balita",
+   "p": "Iwasang pumasok sa trade bago mismo ang release ng NFP, CPI o FOMC.",
+   "href": "/tl/tools/economic-calendar",
+   "link": "Economic Calendar"
+  },
+  {
+   "n": "02",
+   "h3": "Piliin ang Session",
+   "p": "Mag-trade kapag mataas ang liquidity ng market, lalo na tuwing may overlap ang mga session.",
+   "href": "/tl/tools/forex-market-hours",
+   "link": "Oras ng Forex Market"
+  },
+  {
+   "n": "03",
+   "h3": "Tukuyin ang Laki ng Position",
+   "p": "Panatilihin sa humigit-kumulang 1% ng balance mo ang pinakamalaking lugi sa bawat trade.",
+   "href": "/tl/tools/position-size-calculator",
+   "link": "Position Size Calculator"
+  },
+  {
+   "n": "04",
+   "h3": "Kumpirmahin ang Signal",
+   "p": "Suriin ang mga candlestick pattern sa mahahalagang price level bago pumasok.",
+   "href": "/tl/tools/candlestick-patterns",
+   "link": "Mga Candlestick Pattern"
+  },
+  {
+   "n": "05",
+   "h3": "Bawasan ang Gastos",
+   "p": "Mag-trade sa broker na may rebate para maibalik ang bahagi ng gastos ng bawat trade.",
+   "href": "/tl/so-sanh-hoan-phi-cac-san",
+   "link": "Ihambing ang mga Broker Rebate"
+  }
+ ],
+ "guides": [
+  {
+   "href": "/tl/forex-money-management-1-percent-rule-lot-size",
+   "cat": "Risk at Sikolohiya",
+   "color": "rgb(134, 239, 172)",
+   "title": "Forex Money Management: Ang Formula ng 1% Rule at Paano Kalkulahin ang Lot Size",
+   "with": "Kasama ng Position Size Calculator"
+  },
+  {
+   "href": "/tl/what-is-fomc-meeting-schedule-2026",
+   "cat": "Fundamental na Pagsusuri",
+   "color": "rgb(255, 107, 96)",
+   "title": "Ano ang FOMC? Iskedyul ng Meeting sa 2026 at Paano Ito I-trade",
+   "with": "Kasama ng Economic Calendar"
+  },
+  {
+   "href": "/tl/what-is-nonfarm-payrolls-how-to-read-nfp",
+   "cat": "Fundamental na Pagsusuri",
+   "color": "rgb(255, 107, 96)",
+   "title": "Ano ang Nonfarm Payrolls? Paano Basahin ang US NFP Report",
+   "with": "Kasama ng Economic Calendar"
+  }
+ ],
+ "faq": {
+  "h2": "Mga Madalas Itanong",
+  "p": "Wala pa rin ang sagot na hinahanap mo? Mag-message sa support team ng BackComTrader sa Telegram o WhatsApp.",
+  "items": [
+   {
+    "q": "Libre ba ang mga Tool ng BackComTrader?",
+    "a": "Oo. Libre ang lahat ng 7 tool at tumatakbo sa browser mo nang walang kailangang account."
+   },
+   {
+    "q": "Anong Time Zone ang Ginagamit ng Economic Calendar?",
+    "a": "Ipinapakita ng calendar sa Filipino ang mga oras sa time zone ng browser mo at sinasabi kung aling zone ang ginagamit. Nakalista sa bawat event ang impact level, forecast at nakaraang numero."
+   },
+   {
+    "q": "Ano ang 1% Rule sa Position Sizing?",
+    "a": "Hanggang 1% lang ng balance mo ang nanganganib sa bawat trade. Hinahati ng calculator ang halagang iyon sa layo ng stop loss at sa pip value para makuha ang lot size."
+   },
+   {
+    "q": "Naaayon ba sa Daylight Saving Time ang Oras ng Market?",
+    "a": "Oo. Awtomatikong sumusunod ang oras ng mga session sa iskedyul ng daylight saving ng Australia, UK at US."
+   },
+   {
+    "q": "Saan Ko Makikita ang mga Rebate Ko?",
+    "a": "Sa BackComTrader App: alamin kung naka-link sa BackComTrader ang account mo at tingnan ang mga rebate ayon sa broker at ayon sa araw."
+   }
+  ]
+ },
+ "marketNow": {
+  "title": "Market ngayon",
+  "top": "Pinakamataas na rebate$38/lotECMarkets · XAUUSD"
+ }
+}

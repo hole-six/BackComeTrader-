@@ -1,0 +1,39 @@
+{
+ "copy": {
+  "locale": "es",
+  "legend": "Usted es",
+  "types": [
+   {"key": "kol", "label": "KOL / Creador de contenido"},
+   {"key": "community", "label": "Propietario de comunidad"},
+   {"key": "ib", "label": "IB / Sub-IB"},
+   {"key": "edu", "label": "Educador"},
+   {"key": "other", "label": "Otro"}
+  ],
+  "name": "Nombre completo",
+  "namePh": "Alex Morgan",
+  "email": "Correo electrónico",
+  "emailPh": "you@email.com",
+  "phone": "Número de teléfono",
+  "phonePh": "+1 555 123 4567",
+  "telegram": "Telegram (si tiene)",
+  "telegramPh": "@username",
+  "submit": "Enviar solicitud",
+  "sending": "Enviando…",
+  "note": [
+   "Consulte cómo tratamos sus datos en nuestra ",
+   {"href": "/es/privacy-policy", "text": "Política de privacidad"},
+   "."
+  ],
+  "okTitle": "Solicitud recibida",
+  "okText": "El equipo de socios de BackComTrader se pondrá en contacto con usted por Telegram o por correo electrónico.",
+  "okMore": [
+   "¿Quiere una respuesta más rápida? Escriba a ",
+   {"href": "/es/go/telegram", "text": "@backcomtrader_vn en Telegram"},
+   "."
+  ],
+  "errInvalid": "Compruebe su nombre, su correo electrónico y su número de teléfono.",
+  "errTooMany": "Acaba de enviar varias solicitudes. Inténtelo de nuevo en unos minutos o escriba a @backcomtrader_vn en Telegram.",
+  "errFailed": "No hemos podido enviarla. Inténtelo de nuevo o escriba a @backcomtrader_vn en Telegram.",
+  "exchangePrefix": "Socio"
+ }
+}

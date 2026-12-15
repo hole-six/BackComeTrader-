@@ -1,0 +1,1521 @@
+[
+ {
+  "slug": "bua",
+  "group": "bull",
+  "name": "Hammer",
+  "en": "Hammer",
+  "tin": 3,
+  "identify": "Kleine body bovenaan met een onderste wick van minstens twee keer de body. Verschijnt na een neerwaartse trend.",
+  "meaning": "Verkopers duwden de koers hard omlaag, maar kopers trokken hem weer omhoog – de verkoopdruk droogt op.",
+  "caution": "Alleen geldig onderaan een neerwaartse trend. Wacht ter bevestiging tot de volgende candle hoger sluit.",
+  "neck": null,
+  "candles": [
+   [
+    70,
+    78,
+    82,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "bua-nguoc",
+  "group": "bull",
+  "name": "Omgekeerde hammer",
+  "en": "Inverted Hammer",
+  "tin": 2,
+  "identify": "Kleine body onderaan met een lange bovenste wick, aan het einde van een neerwaartse trend.",
+  "meaning": "Kopers probeerden de koers al hard omhoog te duwen. Ook al werd dat afgewezen, het is een signaal dat de bodem wordt afgetast.",
+  "caution": "Zwakker dan de Hammer. U moet direct daarna wachten op een groene bevestigingscandle.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    33,
+    85,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "nhan-chim-tang",
+  "group": "bull",
+  "name": "Bullish engulfing",
+  "en": "Bullish Engulfing",
+  "tin": 3,
+  "identify": "Een grote groene candle die de body van de vorige rode candle volledig omvat.",
+  "meaning": "Kopers namen binnen één sessie volledig het roer over. Een van de sterkste omkeerpatronen.",
+  "caution": "Hoe langer de groene body, hoe sterker het signaal. Combineer met een supportzone voordat u instapt.",
+  "neck": null,
+  "candles": [
+   [
+    60,
+    45,
+    63,
+    42
+   ],
+   [
+    40,
+    70,
+    73,
+    37
+   ]
+  ]
+ },
+ {
+  "slug": "xuyen-thau",
+  "group": "bull",
+  "name": "Piercing line",
+  "en": "Piercing Line",
+  "tin": 2,
+  "identify": "Een groene candle opent onder de low van de vorige rode candle en sluit dan boven het midden van die body.",
+  "meaning": "Kopers wonnen meer dan de helft terug van wat verloren was – er vormt zich een omkering.",
+  "caution": "Hij moet BOVEN het midden van de rode candle sluiten. Blijft hij daaronder, dan is het patroon ongeldig.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    45,
+    83,
+    42
+   ],
+   [
+    38,
+    65,
+    68,
+    35
+   ]
+  ]
+ },
+ {
+  "slug": "sao-mai",
+  "group": "bull",
+  "name": "Morning star",
+  "en": "Morning Star",
+  "tin": 3,
+  "identify": "Drie candles: een lange rode, dan een kleine twijfelcandle, dan een lange groene. De middelste is het evenwichtspunt.",
+  "meaning": "De daling raakt uitgeput, de markt aarzelt en daarna nemen kopers het over.",
+  "caution": "Het betrouwbaarste omkeerpatroon. De derde candle moet boven het midden van de eerste sluiten.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    50,
+    83,
+    47
+   ],
+   [
+    42,
+    45,
+    48,
+    38
+   ],
+   [
+    50,
+    78,
+    81,
+    47
+   ]
+  ]
+ },
+ {
+  "slug": "ba-linh-trang",
+  "group": "bull",
+  "name": "Drie witte soldaten",
+  "en": "Three White Soldiers",
+  "tin": 3,
+  "identify": "Drie opeenvolgende lange groene candles, die elk binnen de vorige body openen en hoger sluiten.",
+  "meaning": "Aanhoudend kopen over meerdere sessies – er wordt een opwaartse trend gevestigd.",
+  "caution": "Worden de bovenste wicks langer, dan vervaagt de koopkracht – wees voorzichtig met laat instappen.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    45,
+    48,
+    22
+   ],
+   [
+    42,
+    62,
+    65,
+    39
+   ],
+   [
+    59,
+    80,
+    83,
+    56
+   ]
+  ]
+ },
+ {
+  "slug": "harami-tang",
+  "group": "bull",
+  "name": "Bullish harami",
+  "en": "Bullish Harami",
+  "tin": 2,
+  "identify": "Een kleine groene candle die volledig binnen de body van de vorige lange rode candle ligt.",
+  "meaning": "Het verkoopmomentum stokt abrupt. Dit is een WAARSCHUWING voor een omkering, geen bevestiging.",
+  "caution": "Wacht op nog een bevestigende candle. Beter geschikt om shorts strakker af te stellen dan om longs te openen.",
+  "neck": null,
+  "candles": [
+   [
+    75,
+    35,
+    78,
+    32
+   ],
+   [
+    45,
+    58,
+    62,
+    42
+   ]
+  ]
+ },
+ {
+  "slug": "day-nhip",
+  "group": "bull",
+  "name": "Tweezer bottom",
+  "en": "Tweezer Bottom",
+  "tin": 2,
+  "identify": "Twee opeenvolgende candles met vrijwel identieke lows.",
+  "meaning": "Dezelfde prijszone werd twee keer afgewezen – de support houdt stand.",
+  "caution": "Het sterkst wanneer hij samenvalt met een bestaande supportzone of een Fibonacci-niveau.",
+  "neck": null,
+  "candles": [
+   [
+    70,
+    35,
+    73,
+    25
+   ],
+   [
+    35,
+    68,
+    71,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "doji-chuon-chuon",
+  "group": "bull",
+  "name": "Dragonfly doji",
+  "en": "Dragonfly Doji",
+  "tin": 2,
+  "identify": "Open en close liggen vrijwel gelijk vlak bij de high, met een zeer lange onderste wick.",
+  "meaning": "Verkopers dreven de koers diep omlaag maar verloren alles weer vóór de close.",
+  "caution": "Onderaan een neerwaartse trend is het een koopsignaal. Bovenaan betekent het het tegenovergestelde – wees voorzichtig.",
+  "neck": null,
+  "candles": [
+   [
+    75,
+    75,
+    78,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "nguoi-treo-co",
+  "group": "bear",
+  "name": "Hanging man",
+  "en": "Hanging Man",
+  "tin": 2,
+  "identify": "Dezelfde vorm als de Hammer, maar verschijnt BOVENAAN een opwaartse trend.",
+  "meaning": "Verkopers waren sterk genoeg om de koers tijdens de sessie diep omlaag te slepen – een waarschuwing voor een top.",
+  "caution": "De locatie bepaalt alles: dezelfde vorm is onderaan een Hammer (bullish), bovenaan een Hanging man (bearish).",
+  "neck": null,
+  "candles": [
+   [
+    78,
+    70,
+    82,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "sao-bang",
+  "group": "bear",
+  "name": "Shooting star",
+  "en": "Shooting Star",
+  "tin": 3,
+  "identify": "Kleine body onderaan, bovenste wick 2–3 keer de body, bovenaan een opwaartse trend.",
+  "meaning": "Kopers duwden de koers hoog op en werden volledig teruggeslagen – de koopkracht is uitgeput.",
+  "caution": "Hoe langer de bovenste wick, hoe betrouwbaarder. Plaats uw stop boven de wick.",
+  "neck": null,
+  "candles": [
+   [
+    33,
+    25,
+    85,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "nhan-chim-giam",
+  "group": "bear",
+  "name": "Bearish engulfing",
+  "en": "Bearish Engulfing",
+  "tin": 3,
+  "identify": "Een grote rode candle die de body van de vorige groene candle volledig omvat.",
+  "meaning": "Verkopers namen beslissend de controle. Een sterke bearish omkering.",
+  "caution": "Zeer betrouwbaar wanneer hij verschijnt na een lange stijging en bij resistance.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    60,
+    63,
+    42
+   ],
+   [
+    70,
+    40,
+    73,
+    37
+   ]
+  ]
+ },
+ {
+  "slug": "may-den-che-phu",
+  "group": "bear",
+  "name": "Dark cloud cover",
+  "en": "Dark Cloud Cover",
+  "tin": 2,
+  "identify": "Een rode candle opent boven de high van de vorige groene candle en sluit dan onder het midden van die body.",
+  "meaning": "Een euforische opening die wordt weggeverkocht – een klassieke bull trap.",
+  "caution": "Dit is de “onvolledige” versie van de Bearish engulfing, dus het signaal is milder.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    80,
+    83,
+    42
+   ],
+   [
+    88,
+    60,
+    91,
+    57
+   ]
+  ]
+ },
+ {
+  "slug": "sao-hom",
+  "group": "bear",
+  "name": "Evening star",
+  "en": "Evening Star",
+  "tin": 3,
+  "identify": "Drie candles: een lange groene, een kleine twijfelcandle bovenaan, dan een lange rode.",
+  "meaning": "De stijging loopt leeg, de markt aarzelt en daarna stappen verkopers in.",
+  "caution": "Spiegelbeeld van de Morning star. De derde candle moet voorbij de helft van de eerste body komen.",
+  "neck": null,
+  "candles": [
+   [
+    50,
+    80,
+    83,
+    47
+   ],
+   [
+    85,
+    88,
+    92,
+    82
+   ],
+   [
+    78,
+    50,
+    81,
+    47
+   ]
+  ]
+ },
+ {
+  "slug": "ba-qua-den",
+  "group": "bear",
+  "name": "Drie zwarte kraaien",
+  "en": "Three Black Crows",
+  "tin": 3,
+  "identify": "Drie opeenvolgende lange rode candles, die elk lager sluiten dan de vorige.",
+  "meaning": "Aanhoudende verkoopdruk over meerdere sessies – er heeft zich een neerwaartse trend gevormd.",
+  "caution": "Na deze drie candles is de koers meestal al ver gelopen; laat instappen vangt vaak een opleving op.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    59,
+    83,
+    56
+   ],
+   [
+    62,
+    42,
+    65,
+    39
+   ],
+   [
+    45,
+    25,
+    48,
+    22
+   ]
+  ]
+ },
+ {
+  "slug": "harami-giam",
+  "group": "bear",
+  "name": "Bearish harami",
+  "en": "Bearish Harami",
+  "tin": 2,
+  "identify": "Een kleine rode candle die volledig binnen de body van de vorige lange groene candle ligt.",
+  "meaning": "Het opwaartse momentum stokt plotseling – een vroege waarschuwing, nog geen bevestigde omkering.",
+  "caution": "Gebruik hem om winst te nemen op longs. Wacht op een bevestigende candle als u short wilt gaan.",
+  "neck": null,
+  "candles": [
+   [
+    35,
+    75,
+    78,
+    32
+   ],
+   [
+    58,
+    45,
+    62,
+    42
+   ]
+  ]
+ },
+ {
+  "slug": "dinh-nhip",
+  "group": "bear",
+  "name": "Tweezer top",
+  "en": "Tweezer Top",
+  "tin": 2,
+  "identify": "Twee opeenvolgende candles met vrijwel identieke highs.",
+  "meaning": "Eén prijszone werd twee keer achter elkaar afgewezen – de resistance houdt stand.",
+  "caution": "Het sterkst wanneer hij samenvalt met oude resistance of een all-time high.",
+  "neck": null,
+  "candles": [
+   [
+    35,
+    70,
+    78,
+    32
+   ],
+   [
+    70,
+    37,
+    78,
+    34
+   ]
+  ]
+ },
+ {
+  "slug": "doji-bia-mo",
+  "group": "bear",
+  "name": "Gravestone doji",
+  "en": "Gravestone Doji",
+  "tin": 2,
+  "identify": "Open en close liggen vrijwel gelijk vlak bij de low, met een zeer lange bovenste wick.",
+  "meaning": "Kopers duwden de koers hoog op en werden helemaal terug naar het begin gestuurd – een volledige mislukking.",
+  "caution": "Bovenaan een opwaartse trend is het een duidelijk verkoopsignaal.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    25,
+    75,
+    22
+   ]
+  ]
+ },
+ {
+  "slug": "doji",
+  "group": "neutral",
+  "name": "Doji",
+  "en": "Doji",
+  "tin": 1,
+  "identify": "Open en close zijn vrijwel identiek, waardoor een zeer dunne body overblijft.",
+  "meaning": "Kopers en verkopers zijn in evenwicht. De markt aarzelt en wacht op nieuws.",
+  "caution": "Een Doji geeft op zichzelf GEEN koop- of verkoopsignaal. U moet de locatie en de volgende candle lezen.",
+  "neck": null,
+  "candles": [
+   [
+    50,
+    50,
+    75,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "con-xoay",
+  "group": "neutral",
+  "name": "Spinning top",
+  "en": "Spinning Top",
+  "tin": 1,
+  "identify": "Een kleine body in het midden met lange wicks aan beide kanten.",
+  "meaning": "De koers zwaaide hard naar beide kanten maar eindigde de sessie nergens – twijfel.",
+  "caution": "Wijst vaak op een stokkende trend. Open geen nieuwe posities totdat de richting duidelijk is.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    55,
+    80,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "marubozu-tang",
+  "group": "neutral",
+  "name": "Bullish marubozu",
+  "en": "Bullish Marubozu",
+  "tin": 3,
+  "identify": "Een massieve groene candle met vrijwel geen wick aan beide uiteinden.",
+  "meaning": "Kopers hadden de sessie van open tot close in handen – zeer sterk momentum.",
+  "caution": "Meestal een bullish voortzettingscandle, en gebruikelijk wanneer resistance breekt.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    80,
+    80,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "marubozu-giam",
+  "group": "neutral",
+  "name": "Bearish marubozu",
+  "en": "Bearish Marubozu",
+  "tin": 3,
+  "identify": "Een massieve rode candle met vrijwel geen wick aan beide uiteinden.",
+  "meaning": "Verkopers domineerden de hele sessie – zeer sterk neerwaarts momentum.",
+  "caution": "Gebruikelijk wanneer de koers support doorbreekt. Probeer direct na deze candle geen vallend mes te vangen.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    25,
+    80,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "tam-phap-tang",
+  "group": "cont",
+  "name": "Rising three methods",
+  "en": "Rising Three Methods",
+  "tin": 3,
+  "identify": "Een lange groene candle, dan 3 kleine terugvalcandles binnen haar range, dan een lange groene candle die de high doorbreekt.",
+  "meaning": "Een pauze om momentum op te bouwen binnen een opwaartse trend, geen omkering.",
+  "caution": "De terugvalcandles mogen de low van de eerste groene candle niet doorbreken – doen ze dat wel, dan faalt het patroon.",
+  "neck": null,
+  "candles": [
+   [
+    30,
+    65,
+    68,
+    27
+   ],
+   [
+    62,
+    55,
+    64,
+    52
+   ],
+   [
+    57,
+    50,
+    59,
+    47
+   ],
+   [
+    52,
+    45,
+    54,
+    42
+   ],
+   [
+    48,
+    80,
+    83,
+    45
+   ]
+  ]
+ },
+ {
+  "slug": "tam-phap-giam",
+  "group": "cont",
+  "name": "Falling three methods",
+  "en": "Falling Three Methods",
+  "tin": 3,
+  "identify": "Een lange rode candle, dan 3 kleine oplevingscandles binnen haar range, dan een lange rode candle die de low doorbreekt.",
+  "meaning": "Een technische opleving binnen een neerwaartse trend, gevolgd door meer verkoop.",
+  "caution": "Dit is de klassieke bull trap – veel mensen kopen de dip op de drie oplevingscandles.",
+  "neck": null,
+  "candles": [
+   [
+    70,
+    35,
+    73,
+    32
+   ],
+   [
+    38,
+    45,
+    48,
+    36
+   ],
+   [
+    43,
+    50,
+    53,
+    41
+   ],
+   [
+    48,
+    55,
+    58,
+    46
+   ],
+   [
+    52,
+    20,
+    55,
+    17
+   ]
+  ]
+ },
+ {
+  "slug": "pin-bar-tang",
+  "group": "bull",
+  "name": "Bullish pin bar",
+  "en": "Bullish Pin Bar",
+  "tin": 3,
+  "identify": "Een zeer kleine body vlak bij de high, met een onderste wick die minstens twee derde van de hele candle beslaat.",
+  "meaning": "De koers werd diep omlaag gedrukt en wees bijna alles af – het gebied eronder werd resoluut geweigerd.",
+  "caution": "De staart moet voorbij de omliggende candles uitsteken om mee te tellen. Een pin bar binnen een nauwe range betekent bijna niets.",
+  "neck": null,
+  "candles": [
+   [
+    72,
+    76,
+    80,
+    15
+   ]
+  ]
+ },
+ {
+  "slug": "ba-nen-tang-trong",
+  "group": "bull",
+  "name": "Three inside up",
+  "en": "Three Inside Up",
+  "tin": 3,
+  "identify": "Een Bullish harami plus een derde candle die boven de high van de eerste rode candle sluit.",
+  "meaning": "De derde candle maakt van de harami-waarschuwing een echte bevestiging.",
+  "caution": "Dit is de bevestigde versie van een Bullish harami, dus aanzienlijk betrouwbaarder dan de harami alleen.",
+  "neck": null,
+  "candles": [
+   [
+    75,
+    35,
+    78,
+    32
+   ],
+   [
+    45,
+    58,
+    61,
+    42
+   ],
+   [
+    56,
+    82,
+    85,
+    53
+   ]
+  ]
+ },
+ {
+  "slug": "ba-nen-tang-ngoai",
+  "group": "bull",
+  "name": "Three outside up",
+  "en": "Three Outside Up",
+  "tin": 3,
+  "identify": "Een Bullish engulfing plus een derde groene candle die nog hoger sluit.",
+  "meaning": "De koopdruk domineerde niet alleen één sessie, maar zette zich door in de volgende.",
+  "caution": "De derde candle is de veiligere entry, ten koste van het feit dat de koers al een stuk is gelopen.",
+  "neck": null,
+  "candles": [
+   [
+    58,
+    45,
+    61,
+    42
+   ],
+   [
+    40,
+    68,
+    71,
+    37
+   ],
+   [
+    66,
+    88,
+    91,
+    63
+   ]
+  ]
+ },
+ {
+  "slug": "nen-da-tang",
+  "group": "bull",
+  "name": "Bullish kicker",
+  "en": "Bullish Kicker",
+  "tin": 3,
+  "identify": "Een rode candle, dan een groene candle die opent met een gap boven de high van de rode candle en die gap nooit opvult.",
+  "meaning": "De markt keerde meteen om, meestal door verrassend nieuws – niemand kon binnen de gap handelen.",
+  "caution": "Een van de sterkste patronen die er zijn, maar laat instappen betekent vaak de top van de piek kopen.",
+  "neck": null,
+  "candles": [
+   [
+    55,
+    30,
+    58,
+    27
+   ],
+   [
+    62,
+    88,
+    91,
+    60
+   ]
+  ]
+ },
+ {
+  "slug": "that-lung-tang",
+  "group": "bull",
+  "name": "Bullish belt hold",
+  "en": "Bullish Belt Hold",
+  "tin": 2,
+  "identify": "Een lange groene candle die precies op haar low opent (geen onderste wick) en recht omhoog loopt.",
+  "meaning": "Kopers grepen vanaf de eerste seconde de macht en lieten niet meer los.",
+  "caution": "Betekenisvol na een langdurige daling. Binnen een bestaande opwaartse trend is het gewoon een normale momentumcandle.",
+  "neck": null,
+  "candles": [
+   [
+    22,
+    78,
+    82,
+    22
+   ]
+  ]
+ },
+ {
+  "slug": "em-be-bo-roi-tang",
+  "group": "bull",
+  "name": "Bullish abandoned baby",
+  "en": "Bullish Abandoned Baby",
+  "tin": 3,
+  "identify": "Zoals een Morning star, maar de middelste candle is een Doji die door twee gaps volledig van beide buren is gescheiden.",
+  "meaning": "Een paniekverkoop gevolgd door een beslissende omkering, zonder enige overlappende koers.",
+  "caution": "Zeldzaam op Forex omdat de markt 24/5 draait en zelden gaps vertoont. Gebruikelijker bij aandelen en bij crypto in het weekend.",
+  "neck": null,
+  "candles": [
+   [
+    78,
+    52,
+    81,
+    49
+   ],
+   [
+    38,
+    38,
+    41,
+    35
+   ],
+   [
+    52,
+    80,
+    83,
+    49
+   ]
+  ]
+ },
+ {
+  "slug": "chim-bo-cau",
+  "group": "bull",
+  "name": "Homing pigeon",
+  "en": "Homing Pigeon",
+  "tin": 2,
+  "identify": "Twee opeenvolgende rode candles, de tweede klein en binnen de body van de eerste.",
+  "meaning": "Nog steeds bearish candles, maar de range is duidelijk gekrompen – het verkoopmomentum vervaagt.",
+  "caution": "Beide candles zijn rood, dus de meeste mensen negeren het. Dit is een vroeg signaal; een groene bevestigingscandle is verplicht.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    40,
+    83,
+    37
+   ],
+   [
+    68,
+    52,
+    71,
+    49
+   ]
+  ]
+ },
+ {
+  "slug": "pin-bar-giam",
+  "group": "bear",
+  "name": "Bearish pin bar",
+  "en": "Bearish Pin Bar",
+  "tin": 3,
+  "identify": "Een zeer kleine body vlak bij de low, met een bovenste wick die minstens twee derde van de hele candle beslaat.",
+  "meaning": "De koers werd hoog opgeduwd en gaf bijna alles terug – het gebied erboven werd resoluut geweigerd.",
+  "caution": "Hoe verder de staart voorbij de naburige candles uitsteekt, hoe betrouwbaarder. Zet de stop net boven de staart.",
+  "neck": null,
+  "candles": [
+   [
+    28,
+    24,
+    85,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "ba-nen-giam-trong",
+  "group": "bear",
+  "name": "Three inside down",
+  "en": "Three Inside Down",
+  "tin": 3,
+  "identify": "Een Bearish harami plus een derde candle die onder de low van de eerste groene candle sluit.",
+  "meaning": "De derde candle bevestigt wat de harami alleen aankondigde.",
+  "caution": "Betrouwbaarder dan een Bearish harami alleen. Plaats de stop boven de high van de eerste groene candle.",
+  "neck": null,
+  "candles": [
+   [
+    35,
+    75,
+    78,
+    32
+   ],
+   [
+    58,
+    45,
+    61,
+    42
+   ],
+   [
+    46,
+    22,
+    49,
+    19
+   ]
+  ]
+ },
+ {
+  "slug": "ba-nen-giam-ngoai",
+  "group": "bear",
+  "name": "Three outside down",
+  "en": "Three Outside Down",
+  "tin": 3,
+  "identify": "Een Bearish engulfing plus een derde rode candle die nog lager sluit.",
+  "meaning": "Verkopers domineerden en hielden de controle vast in de volgende sessie.",
+  "caution": "Instappen op de derde candle is veiliger, maar de koers is al gedaald – overweeg een kleinere positie.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    58,
+    61,
+    42
+   ],
+   [
+    68,
+    38,
+    71,
+    35
+   ],
+   [
+    40,
+    15,
+    43,
+    12
+   ]
+  ]
+ },
+ {
+  "slug": "nen-da-giam",
+  "group": "bear",
+  "name": "Bearish kicker",
+  "en": "Bearish Kicker",
+  "tin": 3,
+  "identify": "Een groene candle, dan een rode candle die opent met een gap onder de low van de groene candle die nooit wordt opgevuld.",
+  "meaning": "Een directe omkering door verrassend slecht nieuws – de markt gaf niemand de kans om er tussendoor uit te stappen.",
+  "caution": "Zeer sterk, maar heel makkelijk te laat in te stappen. Vult de koers de gap weer op, dan is het patroon gebroken.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    70,
+    73,
+    42
+   ],
+   [
+    38,
+    12,
+    40,
+    9
+   ]
+  ]
+ },
+ {
+  "slug": "that-lung-giam",
+  "group": "bear",
+  "name": "Bearish belt hold",
+  "en": "Bearish Belt Hold",
+  "tin": 2,
+  "identify": "Een lange rode candle die precies op haar high opent (geen bovenste wick) en recht omlaag wordt verkocht.",
+  "meaning": "Verkopers hadden de sessie van de opening tot de close in handen.",
+  "caution": "Alleen betekenisvol na een langdurige stijging of bij resistance.",
+  "neck": null,
+  "candles": [
+   [
+    78,
+    22,
+    78,
+    18
+   ]
+  ]
+ },
+ {
+  "slug": "em-be-bo-roi-giam",
+  "group": "bear",
+  "name": "Bearish abandoned baby",
+  "en": "Bearish Abandoned Baby",
+  "tin": 3,
+  "identify": "Zoals een Evening star, maar de middelste candle is een Doji die door twee gaps volledig is geïsoleerd.",
+  "meaning": "Euforie joeg de koers omhoog en hij stortte meteen in, zonder overlappende koers.",
+  "caution": "Zeldzaam op Forex; gebruikelijker bij aandelen wanneer nieuws buiten de handelsuren verschijnt.",
+  "neck": null,
+  "candles": [
+   [
+    22,
+    48,
+    51,
+    19
+   ],
+   [
+    62,
+    62,
+    65,
+    59
+   ],
+   [
+    48,
+    20,
+    51,
+    17
+   ]
+  ]
+ },
+ {
+  "slug": "khoi-tien-cong",
+  "group": "bear",
+  "name": "Advance block",
+  "en": "Advance Block",
+  "tin": 2,
+  "identify": "Drie opeenvolgende groene candles met steeds kortere bodies en langere bovenste wicks.",
+  "meaning": "De koers stijgt nog, maar elke sessie wordt eerder afgetopt – de koopkracht raakt op.",
+  "caution": "Gemakkelijk te verwarren met Drie witte soldaten. Het verschil: hier KRIMPEN de bodies en worden de bovenste wicks langer.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    50,
+    53,
+    22
+   ],
+   [
+    48,
+    65,
+    72,
+    45
+   ],
+   [
+    63,
+    72,
+    85,
+    60
+   ]
+  ]
+ },
+ {
+  "slug": "doji-chan-dai",
+  "group": "neutral",
+  "name": "Long-legged doji",
+  "en": "Long-legged Doji",
+  "tin": 1,
+  "identify": "Open en close vrijwel identiek in het midden, met zeer lange wicks aan beide kanten.",
+  "meaning": "Hevige uitslagen naar beide kanten die vlak eindigden – de markt heeft volledig geen richting.",
+  "caution": "Verschijnt vaak rond groot nieuws. Wacht tot de volgende candle zijn high of low doorbreekt voordat u handelt.",
+  "neck": null,
+  "candles": [
+   [
+    50,
+    50,
+    88,
+    12
+   ]
+  ]
+ },
+ {
+  "slug": "nen-song-cao",
+  "group": "neutral",
+  "name": "High wave",
+  "en": "High Wave",
+  "tin": 1,
+  "identify": "Een kleine body met ongewoon lange wicks aan beide kanten in vergelijking met de omliggende candles.",
+  "meaning": "De markt vecht hard in beide richtingen zonder dat een van beide kanten wint.",
+  "caution": "Meerdere High wave-candles op rij betekenen vaak dat de oude trend eindigt. Verklein hier uw positie.",
+  "neck": null,
+  "candles": [
+   [
+    46,
+    54,
+    90,
+    10
+   ]
+  ]
+ },
+ {
+  "slug": "khoang-trong-tang",
+  "group": "cont",
+  "name": "Rising window",
+  "en": "Rising Window",
+  "tin": 2,
+  "identify": "Twee groene candles met een prijsgap tussen de high van de eerste en de low van de tweede.",
+  "meaning": "Het kopen was sterk genoeg dat er binnen die gap helemaal niet is gehandeld.",
+  "caution": "De gap wordt een SUPPORT-zone. De koers keert vaak terug om hem te testen voordat hij verdergaat – die hertest is de betere entry.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    45,
+    48,
+    22
+   ],
+   [
+    55,
+    78,
+    81,
+    52
+   ]
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "khoang-trong-giam",
+  "group": "cont",
+  "name": "Falling window",
+  "en": "Falling Window",
+  "tin": 2,
+  "identify": "Twee rode candles met een prijsgap tussen de low van de eerste en de high van de tweede.",
+  "meaning": "Het verkopen was sterk genoeg dat de koers over een heel onverhandeld gebied heen sprong.",
+  "caution": "De gap wordt een RESISTANCE-zone. Vult de koers hem op en sluit hij erboven, dan is de neerwaartse trend gebroken.",
+  "neck": null,
+  "candles": [
+   [
+    75,
+    55,
+    78,
+    52
+   ],
+   [
+    45,
+    22,
+    48,
+    19
+   ]
+  ],
+  "dir": "short"
+ },
+ {
+  "slug": "tasuki-tang",
+  "group": "cont",
+  "name": "Upside tasuki gap",
+  "en": "Upside Tasuki Gap",
+  "tin": 2,
+  "identify": "Twee groene candles met een opwaartse gap, dan een rode candle die terugvalt maar de gap NIET sluit.",
+  "meaning": "Winstnemen op korte termijn terwijl kopers de gap intact houden – de opwaartse trend blijft bestaan.",
+  "caution": "Vult de rode candle de gap volledig op, dan is het patroon ongeldig en wordt het in plaats daarvan een omkeerwaarschuwing.",
+  "neck": null,
+  "candles": [
+   [
+    22,
+    42,
+    45,
+    19
+   ],
+   [
+    52,
+    72,
+    75,
+    49
+   ],
+   [
+    66,
+    50,
+    69,
+    47
+   ]
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "mat-hold",
+  "group": "cont",
+  "name": "Mat hold",
+  "en": "Mat Hold",
+  "tin": 3,
+  "identify": "Een lange groene candle, een kleine gap, drie terugvalcandles die boven het midden van de eerste body blijven, dan een lange groene candle die de high doorbreekt.",
+  "meaning": "Een zeer ondiepe terugval binnen een opwaartse trend – kopers lieten de koers niet eens terugkomen.",
+  "caution": "Vergelijkbaar met Rising three methods maar met een veel ONDIEPERE terugval, wat het voortzettingssignaal sterker maakt.",
+  "neck": null,
+  "candles": [
+   [
+    20,
+    55,
+    58,
+    17
+   ],
+   [
+    62,
+    56,
+    65,
+    53
+   ],
+   [
+    56,
+    50,
+    58,
+    47
+   ],
+   [
+    51,
+    46,
+    53,
+    43
+   ],
+   [
+    48,
+    85,
+    88,
+    45
+   ]
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "hai-day",
+  "group": "price",
+  "name": "Dubbele bodem",
+  "en": "Double Bottom",
+  "tin": 3,
+  "identify": "De koers maakt twee lows op een vergelijkbaar niveau met een opleving ertussen. De lijn door de high van de opleving is de neckline.",
+  "meaning": "De lows werden twee keer afgewezen – verkopers kunnen de koers niet verder omlaag duwen.",
+  "caution": "Het patroon is pas voltooid als de koers BOVEN de neckline SLUIT. Daarvoor kan het nog een derde low worden.",
+  "neck": 60,
+  "path": [
+   85,
+   32,
+   60,
+   30,
+   88
+  ],
+  "lv": [
+   62,
+   23,
+   92
+  ],
+  "tl": [
+   [
+    1,
+    32,
+    3,
+    30,
+    "l"
+   ]
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "hai-dinh",
+  "group": "price",
+  "name": "Dubbele top",
+  "en": "Double Top",
+  "tin": 3,
+  "identify": "De koers maakt twee highs op een vergelijkbaar niveau met een terugval ertussen. De low van die terugval is de neckline.",
+  "meaning": "Kopers probeerden de high twee keer te doorbreken en faalden beide keren – de koopkracht is op.",
+  "caution": "Stap in wanneer de koers de neckline doorbreekt. Ligt de tweede high duidelijk boven de eerste, dan is het geen Dubbele top meer.",
+  "neck": 40,
+  "path": [
+   15,
+   68,
+   40,
+   70,
+   12
+  ],
+  "lv": [
+   38,
+   77,
+   8
+  ],
+  "tl": [
+   [
+    1,
+    68,
+    3,
+    70,
+    "h"
+   ]
+  ],
+  "dir": "short"
+ },
+ {
+  "slug": "vai-dau-vai",
+  "group": "price",
+  "name": "Hoofd en schouders",
+  "en": "Head and Shoulders",
+  "tin": 3,
+  "identify": "Drie toppen: een linkerschouder, een hoger hoofd in het midden, dan een rechterschouder rond de hoogte van de linkerschouder. De lijn die de twee dalen verbindt is de neckline.",
+  "meaning": "De laatste top haalt de middelste niet – de opwaartse trend heeft zijn structuur van hogere highs verloren.",
+  "caution": "Het koersdoel is ongeveer de afstand van het hoofd tot de neckline, geprojecteerd vanaf de doorbraak. De koers komt vaak terug om de neckline te hertesten.",
+  "neck": 38,
+  "path": [
+   15,
+   55,
+   38,
+   78,
+   38,
+   56,
+   12
+  ],
+  "lv": [
+   36,
+   68,
+   8
+  ],
+  "dir": "short"
+ },
+ {
+  "slug": "vai-dau-vai-nguoc",
+  "group": "price",
+  "name": "Omgekeerd hoofd en schouders",
+  "en": "Inverse Head and Shoulders",
+  "tin": 3,
+  "identify": "Drie dalen: een linkerschouder, een lager hoofd in het midden, dan een rechterschouder rond het niveau van de linkerschouder. De lijn die de twee toppen verbindt is de neckline.",
+  "meaning": "De laatste low haalt de middelste niet – de neerwaartse trend heeft zijn structuur van lagere lows verloren.",
+  "caution": "Stijgend volume bij de doorbraak van de neckline is een goede bevestiging. Zonder volume komen valse doorbraken vaak voor.",
+  "neck": 62,
+  "path": [
+   85,
+   45,
+   62,
+   22,
+   62,
+   44,
+   88
+  ],
+  "lv": [
+   64,
+   40,
+   92
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "co-tang",
+  "group": "price",
+  "name": "Bull flag",
+  "en": "Bull Flag",
+  "tin": 3,
+  "identify": "Een steile stijging (de paal), dan beweegt de koers zijwaarts of iets lager binnen een smal kanaal (de vlag).",
+  "meaning": "De markt pauzeert om op adem te komen na een sterke stijging, en keert niet om.",
+  "caution": "De vlag mag niet te diep terugvallen – een terugval van meer dan de helft van de paal verzwakt het patroon sterk.",
+  "neck": null,
+  "path": [
+   15,
+   72,
+   62,
+   68,
+   56,
+   62,
+   52,
+   92
+  ],
+  "xw": [
+   0.9,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   1
+  ],
+  "lv": [
+   64,
+   48,
+   96
+  ],
+  "tl": [
+   [
+    1,
+    72,
+    5,
+    62,
+    "h"
+   ],
+   [
+    2,
+    62,
+    6,
+    52,
+    "l"
+   ]
+  ],
+  "dir": "long",
+  "nature": "cont"
+ },
+ {
+  "slug": "co-giam",
+  "group": "price",
+  "name": "Bear flag",
+  "en": "Bear Flag",
+  "tin": 3,
+  "identify": "Een steile daling, dan veert de koers licht op binnen een smal kanaal dat tegen de trend in staat.",
+  "meaning": "Een technische opleving waarmee verkopers hun posities kunnen uitbreiden – de neerwaartse trend is niet voorbij.",
+  "caution": "Gemakkelijk aan te zien voor een bullish omkering. Totdat de koers de high van de vlag doorbreekt, blijft de neerwaartse trend staan.",
+  "neck": null,
+  "path": [
+   85,
+   28,
+   38,
+   32,
+   44,
+   38,
+   48,
+   8
+  ],
+  "xw": [
+   0.9,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   1
+  ],
+  "lv": [
+   36,
+   52,
+   4
+  ],
+  "tl": [
+   [
+    1,
+    28,
+    5,
+    38,
+    "l"
+   ],
+   [
+    2,
+    38,
+    6,
+    48,
+    "h"
+   ]
+  ],
+  "dir": "short",
+  "nature": "cont"
+ },
+ {
+  "slug": "co-duoi-nheo",
+  "group": "price",
+  "name": "Wimpel",
+  "en": "Pennant",
+  "tin": 2,
+  "identify": "Na een sterke stijging trekt de range samen tot een kleine convergerende driehoek.",
+  "meaning": "Beide kanten komen kort in evenwicht en de range wordt samengedrukt voordat de oorspronkelijke richting wordt voortgezet.",
+  "caution": "Anders dan bij een Bull flag CONVERGEERT de range in plaats van parallel te lopen. Hoe langer de knijp, hoe scherper de doorbraak.",
+  "neck": null,
+  "path": [
+   15,
+   78,
+   52,
+   72,
+   58,
+   68,
+   62,
+   66,
+   95
+  ],
+  "xw": [
+   0.9,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   1
+  ],
+  "lv": [
+   68,
+   56,
+   98
+  ],
+  "tl": [
+   [
+    1,
+    78,
+    7,
+    66,
+    "h"
+   ],
+   [
+    2,
+    52,
+    6,
+    62,
+    "l"
+   ]
+  ],
+  "dir": "long",
+  "nature": "cont"
+ },
+ {
+  "slug": "tam-giac-tang",
+  "group": "price",
+  "name": "Stijgende driehoek",
+  "en": "Ascending Triangle",
+  "tin": 3,
+  "identify": "Een vlakke bovenrand (stevige resistance) met lows die steeds hoger komen en zo een stijgende onderrand vormen.",
+  "meaning": "Kopers zijn bereid bij elke swing hogere prijzen te betalen, waardoor de koers tegen de resistance wordt geperst.",
+  "caution": "U wilt minstens twee aanrakingen van de resistance en twee stijgende lows. Stap in op een close BOVEN de vlakke rand.",
+  "neck": 70,
+  "path": [
+   25,
+   70,
+   42,
+   70,
+   52,
+   70,
+   58,
+   92
+  ],
+  "xw": [
+   0.8,
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   1
+  ],
+  "lv": [
+   72,
+   55,
+   96
+  ],
+  "tl": [
+   [
+    1,
+    70,
+    5,
+    70,
+    "h"
+   ],
+   [
+    2,
+    42,
+    6,
+    58,
+    "l"
+   ]
+  ],
+  "dir": "long",
+  "nature": "cont"
+ },
+ {
+  "slug": "tam-giac-giam",
+  "group": "price",
+  "name": "Dalende driehoek",
+  "en": "Descending Triangle",
+  "tin": 3,
+  "identify": "Een vlakke onderrand (stevige support) met highs die steeds lager komen en zo een dalende bovenrand vormen.",
+  "meaning": "Verkopers accepteren bij elke swing lagere prijzen, waardoor de koers tegen de support omlaag wordt geperst.",
+  "caution": "Hoe vaker de support wordt getest, hoe waarschijnlijker hij breekt – het tegenovergestelde van het gevoel van “sterke support”.",
+  "neck": 30,
+  "path": [
+   75,
+   30,
+   58,
+   30,
+   48,
+   30,
+   42,
+   8
+  ],
+  "xw": [
+   0.8,
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   1
+  ],
+  "lv": [
+   28,
+   45,
+   4
+  ],
+  "tl": [
+   [
+    1,
+    30,
+    5,
+    30,
+    "l"
+   ],
+   [
+    2,
+    58,
+    6,
+    42,
+    "h"
+   ]
+  ],
+  "dir": "short",
+  "nature": "cont"
+ }
+]

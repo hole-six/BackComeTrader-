@@ -1,0 +1,1521 @@
+[
+ {
+  "slug": "bua",
+  "group": "bull",
+  "name": "Młot",
+  "en": "Hammer",
+  "tin": 3,
+  "identify": "Mały korpus u góry i dolny cień co najmniej dwukrotnie dłuższy od korpusu. Pojawia się po trendzie spadkowym.",
+  "meaning": "Sprzedający mocno zepchnęli cenę w dół, ale kupujący wciągnęli ją z powrotem – presja podaży słabnie.",
+  "caution": "Ma sens tylko na DOLE trendu spadkowego. Poczekaj na potwierdzenie: następną świecę zamykającą się wyżej.",
+  "neck": null,
+  "candles": [
+   [
+    70,
+    78,
+    82,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "bua-nguoc",
+  "group": "bull",
+  "name": "Odwrócony młot",
+  "en": "Inverted Hammer",
+  "tin": 2,
+  "identify": "Mały korpus u dołu i długi górny cień, na końcu trendu spadkowego.",
+  "meaning": "Kupujący już raz mocno próbowali wypchnąć cenę w górę. Choć zostali odrzuceni, to sygnał wybadania dołka.",
+  "caution": "Słabszy od Młota. Zaraz po nim musi pojawić się zielona świeca potwierdzająca.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    33,
+    85,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "nhan-chim-tang",
+  "group": "bull",
+  "name": "Objęcie hossy",
+  "en": "Bullish Engulfing",
+  "tin": 3,
+  "identify": "Duża zielona świeca, która całkowicie obejmuje korpus poprzedniej czerwonej świecy.",
+  "meaning": "Kupujący przejęli kontrolę w ciągu jednej sesji. Jedna z najsilniejszych formacji odwrócenia.",
+  "caution": "Im dłuższy zielony korpus, tym silniejszy sygnał. Przed wejściem połącz ją ze strefą wsparcia.",
+  "neck": null,
+  "candles": [
+   [
+    60,
+    45,
+    63,
+    42
+   ],
+   [
+    40,
+    70,
+    73,
+    37
+   ]
+  ]
+ },
+ {
+  "slug": "xuyen-thau",
+  "group": "bull",
+  "name": "Przenikanie",
+  "en": "Piercing Line",
+  "tin": 2,
+  "identify": "Zielona świeca otwiera się poniżej minimum poprzedniej czerwonej, a zamyka powyżej połowy jej korpusu.",
+  "meaning": "Kupujący odzyskali ponad połowę strat – formuje się odwrócenie.",
+  "caution": "Musi zamknąć się POWYŻEJ połowy czerwonej świecy. Jeśli nie, formacja jest nieważna.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    45,
+    83,
+    42
+   ],
+   [
+    38,
+    65,
+    68,
+    35
+   ]
+  ]
+ },
+ {
+  "slug": "sao-mai",
+  "group": "bull",
+  "name": "Gwiazda poranna",
+  "en": "Morning Star",
+  "tin": 3,
+  "identify": "Trzy świece: długa czerwona, potem mała świeca niezdecydowania, potem długa zielona. Środkowa jest punktem równowagi.",
+  "meaning": "Spadek traci impet, rynek się waha, a potem kupujący przejmują inicjatywę.",
+  "caution": "Najbardziej wiarygodna formacja odwrócenia. Trzecia świeca powinna zamknąć się powyżej połowy pierwszej.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    50,
+    83,
+    47
+   ],
+   [
+    42,
+    45,
+    48,
+    38
+   ],
+   [
+    50,
+    78,
+    81,
+    47
+   ]
+  ]
+ },
+ {
+  "slug": "ba-linh-trang",
+  "group": "bull",
+  "name": "Trzej biali żołnierze",
+  "en": "Three White Soldiers",
+  "tin": 3,
+  "identify": "Trzy kolejne długie zielone świece, każda otwiera się wewnątrz poprzedniego korpusu i zamyka wyżej.",
+  "meaning": "Trwałe kupowanie przez kilka sesji – kształtuje się trend wzrostowy.",
+  "caution": "Jeśli górne cienie się wydłużają, siła kupujących słabnie – ostrożnie z późnym wejściem.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    45,
+    48,
+    22
+   ],
+   [
+    42,
+    62,
+    65,
+    39
+   ],
+   [
+    59,
+    80,
+    83,
+    56
+   ]
+  ]
+ },
+ {
+  "slug": "harami-tang",
+  "group": "bull",
+  "name": "Harami hossy",
+  "en": "Bullish Harami",
+  "tin": 2,
+  "identify": "Mała zielona świeca leżąca w całości wewnątrz korpusu poprzedniej długiej czerwonej świecy.",
+  "meaning": "Impet spadkowy nagle zamiera. To OSTRZEŻENIE przed odwróceniem, a nie jego potwierdzenie.",
+  "caution": "Poczekaj na kolejną świecę potwierdzającą. Lepiej sprawdza się do zacieśniania pozycji krótkich niż do otwierania długich.",
+  "neck": null,
+  "candles": [
+   [
+    75,
+    35,
+    78,
+    32
+   ],
+   [
+    45,
+    58,
+    62,
+    42
+   ]
+  ]
+ },
+ {
+  "slug": "day-nhip",
+  "group": "bull",
+  "name": "Szczypce dolne",
+  "en": "Tweezer Bottom",
+  "tin": 2,
+  "identify": "Dwie kolejne świece z niemal identycznymi minimami.",
+  "meaning": "Ta sama strefa cenowa została odrzucona dwukrotnie – wsparcie mocno się trzyma.",
+  "caution": "Najsilniejsze, gdy pokrywa się z istniejącą strefą wsparcia lub poziomem Fibonacciego.",
+  "neck": null,
+  "candles": [
+   [
+    70,
+    35,
+    73,
+    25
+   ],
+   [
+    35,
+    68,
+    71,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "doji-chuon-chuon",
+  "group": "bull",
+  "name": "Doji ważka",
+  "en": "Dragonfly Doji",
+  "tin": 2,
+  "identify": "Otwarcie i zamknięcie są niemal równe w pobliżu maksimum, z bardzo długim dolnym cieniem.",
+  "meaning": "Sprzedający zepchnęli cenę głęboko w dół, ale przed zamknięciem stracili wszystko.",
+  "caution": "Na dole trendu spadkowego to sygnał kupna. Na szczycie oznacza coś odwrotnego – ostrożnie.",
+  "neck": null,
+  "candles": [
+   [
+    75,
+    75,
+    78,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "nguoi-treo-co",
+  "group": "bear",
+  "name": "Wisielec",
+  "en": "Hanging Man",
+  "tin": 2,
+  "identify": "Taki sam kształt jak Młot, ale pojawia się na SZCZYCIE trendu wzrostowego.",
+  "meaning": "Sprzedający byli na tyle silni, że w trakcie sesji zepchnęli cenę głęboko w dół – ostrzeżenie przed szczytem.",
+  "caution": "Wszystko zależy od miejsca: ten sam kształt na dole to Młot (sygnał wzrostowy), a na szczycie – Wisielec (sygnał spadkowy).",
+  "neck": null,
+  "candles": [
+   [
+    78,
+    70,
+    82,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "sao-bang",
+  "group": "bear",
+  "name": "Spadająca gwiazda",
+  "en": "Shooting Star",
+  "tin": 3,
+  "identify": "Mały korpus u dołu, górny cień 2–3 razy dłuższy od korpusu, na szczycie trendu wzrostowego.",
+  "meaning": "Kupujący wypchnęli cenę wysoko, ale zostali całkowicie odrzuceni – siła popytu się wyczerpała.",
+  "caution": "Im dłuższy górny cień, tym większa wiarygodność. Stop loss ustaw powyżej knota.",
+  "neck": null,
+  "candles": [
+   [
+    33,
+    25,
+    85,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "nhan-chim-giam",
+  "group": "bear",
+  "name": "Objęcie bessy",
+  "en": "Bearish Engulfing",
+  "tin": 3,
+  "identify": "Duża czerwona świeca, która całkowicie obejmuje korpus poprzedniej zielonej świecy.",
+  "meaning": "Sprzedający zdecydowanie przejęli kontrolę. Silne odwrócenie spadkowe.",
+  "caution": "Bardzo wiarygodne, gdy pojawia się po długim wzroście i na oporze.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    60,
+    63,
+    42
+   ],
+   [
+    70,
+    40,
+    73,
+    37
+   ]
+  ]
+ },
+ {
+  "slug": "may-den-che-phu",
+  "group": "bear",
+  "name": "Zasłona ciemnej chmury",
+  "en": "Dark Cloud Cover",
+  "tin": 2,
+  "identify": "Czerwona świeca otwiera się powyżej maksimum poprzedniej zielonej, a zamyka poniżej połowy jej korpusu.",
+  "meaning": "Euforyczne otwarcie, które zostaje wyprzedane – klasyczna pułapka na kupujących.",
+  "caution": "To „niepełna” wersja Objęcia bessy, więc sygnał jest łagodniejszy.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    80,
+    83,
+    42
+   ],
+   [
+    88,
+    60,
+    91,
+    57
+   ]
+  ]
+ },
+ {
+  "slug": "sao-hom",
+  "group": "bear",
+  "name": "Gwiazda wieczorna",
+  "en": "Evening Star",
+  "tin": 3,
+  "identify": "Trzy świece: długa zielona, mała świeca niezdecydowania na szczycie, potem długa czerwona.",
+  "meaning": "Wzrost wyczerpuje się, rynek się waha, a potem do gry wchodzą sprzedający.",
+  "caution": "Lustrzane odbicie Gwiazdy porannej. Trzecia świeca powinna zejść poniżej połowy pierwszego korpusu.",
+  "neck": null,
+  "candles": [
+   [
+    50,
+    80,
+    83,
+    47
+   ],
+   [
+    85,
+    88,
+    92,
+    82
+   ],
+   [
+    78,
+    50,
+    81,
+    47
+   ]
+  ]
+ },
+ {
+  "slug": "ba-qua-den",
+  "group": "bear",
+  "name": "Trzy czarne wrony",
+  "en": "Three Black Crows",
+  "tin": 3,
+  "identify": "Trzy kolejne długie czerwone świece, każda zamyka się niżej od poprzedniej.",
+  "meaning": "Utrzymująca się presja podaży przez kilka sesji – ukształtował się trend spadkowy.",
+  "caution": "Po tych trzech świecach cena zwykle przeszła już długą drogę; późne wejście często trafia na odbicie.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    59,
+    83,
+    56
+   ],
+   [
+    62,
+    42,
+    65,
+    39
+   ],
+   [
+    45,
+    25,
+    48,
+    22
+   ]
+  ]
+ },
+ {
+  "slug": "harami-giam",
+  "group": "bear",
+  "name": "Harami bessy",
+  "en": "Bearish Harami",
+  "tin": 2,
+  "identify": "Mała czerwona świeca leżąca w całości wewnątrz korpusu poprzedniej długiej zielonej świecy.",
+  "meaning": "Impet wzrostowy nagle zamiera – wczesne ostrzeżenie, jeszcze nie potwierdzone odwrócenie.",
+  "caution": "Wykorzystaj ją do realizacji zysków z pozycji długich. Aby wejść w krótką, poczekaj na świecę potwierdzającą.",
+  "neck": null,
+  "candles": [
+   [
+    35,
+    75,
+    78,
+    32
+   ],
+   [
+    58,
+    45,
+    62,
+    42
+   ]
+  ]
+ },
+ {
+  "slug": "dinh-nhip",
+  "group": "bear",
+  "name": "Szczypce górne",
+  "en": "Tweezer Top",
+  "tin": 2,
+  "identify": "Dwie kolejne świece z niemal identycznymi maksimami.",
+  "meaning": "Jedna strefa cenowa została odrzucona dwa razy z rzędu – opór mocno się trzyma.",
+  "caution": "Najsilniejsze, gdy pokrywa się ze starym oporem lub historycznym maksimum.",
+  "neck": null,
+  "candles": [
+   [
+    35,
+    70,
+    78,
+    32
+   ],
+   [
+    70,
+    37,
+    78,
+    34
+   ]
+  ]
+ },
+ {
+  "slug": "doji-bia-mo",
+  "group": "bear",
+  "name": "Doji nagrobek",
+  "en": "Gravestone Doji",
+  "tin": 2,
+  "identify": "Otwarcie i zamknięcie są niemal równe w pobliżu minimum, z bardzo długim górnym cieniem.",
+  "meaning": "Kupujący wypchnęli cenę wysoko, ale zostali cofnięci aż do punktu wyjścia – całkowita porażka.",
+  "caution": "Na szczycie trendu wzrostowego to wyraźny sygnał sprzedaży.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    25,
+    75,
+    22
+   ]
+  ]
+ },
+ {
+  "slug": "doji",
+  "group": "neutral",
+  "name": "Doji",
+  "en": "Doji",
+  "tin": 1,
+  "identify": "Otwarcie i zamknięcie są prawie identyczne, co daje bardzo cienki korpus.",
+  "meaning": "Kupujący i sprzedający są w równowadze. Rynek się waha i czeka na wiadomości.",
+  "caution": "Samo Doji NIE daje sygnału kupna ani sprzedaży. Trzeba ocenić jego położenie i następną świecę.",
+  "neck": null,
+  "candles": [
+   [
+    50,
+    50,
+    75,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "con-xoay",
+  "group": "neutral",
+  "name": "Bączek",
+  "en": "Spinning Top",
+  "tin": 1,
+  "identify": "Mały korpus pośrodku z długimi cieniami po obu stronach.",
+  "meaning": "Cena mocno wahała się w obie strony, ale sesja skończyła się w miejscu – niezdecydowanie.",
+  "caution": "Często sygnalizuje wyhamowanie trendu. Nie otwieraj nowych pozycji, dopóki kierunek nie stanie się jasny.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    55,
+    80,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "marubozu-tang",
+  "group": "neutral",
+  "name": "Marubozu wzrostowe",
+  "en": "Bullish Marubozu",
+  "tin": 3,
+  "identify": "Pełna zielona świeca niemal bez cieni na obu końcach.",
+  "meaning": "Kupujący kontrolowali sesję od otwarcia do zamknięcia – bardzo silny impet.",
+  "caution": "Zwykle świeca kontynuacji wzrostu, częsta przy przebiciu oporu.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    80,
+    80,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "marubozu-giam",
+  "group": "neutral",
+  "name": "Marubozu spadkowe",
+  "en": "Bearish Marubozu",
+  "tin": 3,
+  "identify": "Pełna czerwona świeca niemal bez cieni na obu końcach.",
+  "meaning": "Sprzedający dominowali przez całą sesję – bardzo silny impet spadkowy.",
+  "caution": "Częsta przy przebiciu wsparcia. Nie próbuj łapać spadającego noża tuż po tej świecy.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    25,
+    80,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "tam-phap-tang",
+  "group": "cont",
+  "name": "Trzy metody wzrostowe",
+  "en": "Rising Three Methods",
+  "tin": 3,
+  "identify": "Długa zielona świeca, potem 3 małe świece korekty wewnątrz jej zakresu, a następnie długa zielona świeca przebijająca maksimum.",
+  "meaning": "Pauza, w której rynek nabiera impetu w trendzie wzrostowym – to nie odwrócenie.",
+  "caution": "Świece korekty nie mogą przebić minimum pierwszej zielonej świecy – jeśli to zrobią, formacja nie zadziałała.",
+  "neck": null,
+  "candles": [
+   [
+    30,
+    65,
+    68,
+    27
+   ],
+   [
+    62,
+    55,
+    64,
+    52
+   ],
+   [
+    57,
+    50,
+    59,
+    47
+   ],
+   [
+    52,
+    45,
+    54,
+    42
+   ],
+   [
+    48,
+    80,
+    83,
+    45
+   ]
+  ]
+ },
+ {
+  "slug": "tam-phap-giam",
+  "group": "cont",
+  "name": "Trzy metody spadkowe",
+  "en": "Falling Three Methods",
+  "tin": 3,
+  "identify": "Długa czerwona świeca, potem 3 małe świece odbicia wewnątrz jej zakresu, a następnie długa czerwona świeca przebijająca minimum.",
+  "meaning": "Techniczne odbicie w trendzie spadkowym, po którym następuje dalsza wyprzedaż.",
+  "caution": "To klasyczna pułapka na kupujących – wielu kupuje dołek na trzech świecach odbicia.",
+  "neck": null,
+  "candles": [
+   [
+    70,
+    35,
+    73,
+    32
+   ],
+   [
+    38,
+    45,
+    48,
+    36
+   ],
+   [
+    43,
+    50,
+    53,
+    41
+   ],
+   [
+    48,
+    55,
+    58,
+    46
+   ],
+   [
+    52,
+    20,
+    55,
+    17
+   ]
+  ]
+ },
+ {
+  "slug": "pin-bar-tang",
+  "group": "bull",
+  "name": "Pin bar wzrostowy",
+  "en": "Bullish Pin Bar",
+  "tin": 3,
+  "identify": "Bardzo mały korpus blisko maksimum i dolny knot zajmujący co najmniej dwie trzecie całej świecy.",
+  "meaning": "Cenę zepchnięto głęboko w dół i odrzucono niemal cały ruch – obszar poniżej został stanowczo odrzucony.",
+  "caution": "Ogon musi wyraźnie wystawać poza sąsiednie świece. Pin bar w wąskim przedziale prawie nic nie znaczy.",
+  "neck": null,
+  "candles": [
+   [
+    72,
+    76,
+    80,
+    15
+   ]
+  ]
+ },
+ {
+  "slug": "ba-nen-tang-trong",
+  "group": "bull",
+  "name": "Trzy wewnętrzne wzrostowe",
+  "en": "Three Inside Up",
+  "tin": 3,
+  "identify": "Harami hossy plus trzecia świeca zamykająca się powyżej maksimum pierwszej czerwonej świecy.",
+  "meaning": "Trzecia świeca zamienia ostrzeżenie Harami w faktyczne potwierdzenie.",
+  "caution": "To potwierdzona wersja Harami hossy, więc jest znacznie wiarygodniejsza niż samo Harami.",
+  "neck": null,
+  "candles": [
+   [
+    75,
+    35,
+    78,
+    32
+   ],
+   [
+    45,
+    58,
+    61,
+    42
+   ],
+   [
+    56,
+    82,
+    85,
+    53
+   ]
+  ]
+ },
+ {
+  "slug": "ba-nen-tang-ngoai",
+  "group": "bull",
+  "name": "Trzy zewnętrzne wzrostowe",
+  "en": "Three Outside Up",
+  "tin": 3,
+  "identify": "Objęcie hossy plus trzecia zielona świeca zamykająca się jeszcze wyżej.",
+  "meaning": "Presja kupujących nie tylko zdominowała jedną sesję, ale przeniosła się na następną.",
+  "caution": "Trzecia świeca to bezpieczniejsze wejście, ale kosztem tego, że cena zdążyła już przejść pewien dystans.",
+  "neck": null,
+  "candles": [
+   [
+    58,
+    45,
+    61,
+    42
+   ],
+   [
+    40,
+    68,
+    71,
+    37
+   ],
+   [
+    66,
+    88,
+    91,
+    63
+   ]
+  ]
+ },
+ {
+  "slug": "nen-da-tang",
+  "group": "bull",
+  "name": "Kicker wzrostowy",
+  "en": "Bullish Kicker",
+  "tin": 3,
+  "identify": "Czerwona świeca, potem zielona, która otwiera się z luką powyżej maksimum czerwonej i nigdy jej nie wypełnia.",
+  "meaning": "Rynek odwrócił się natychmiast, zwykle po niespodziewanych wiadomościach – nikt nie mógł handlować wewnątrz luki.",
+  "caution": "Jedna z najsilniejszych formacji, ale późne wejście często oznacza kupno na szczycie skoku.",
+  "neck": null,
+  "candles": [
+   [
+    55,
+    30,
+    58,
+    27
+   ],
+   [
+    62,
+    88,
+    91,
+    60
+   ]
+  ]
+ },
+ {
+  "slug": "that-lung-tang",
+  "group": "bull",
+  "name": "Belt hold wzrostowy",
+  "en": "Bullish Belt Hold",
+  "tin": 2,
+  "identify": "Długa zielona świeca, która otwiera się dokładnie na swoim minimum (bez dolnego knota) i rośnie prosto w górę.",
+  "meaning": "Kupujący przejęli kontrolę od pierwszej sekundy i nie oddali jej.",
+  "caution": "Ma znaczenie po długim spadku. W istniejącym trendzie wzrostowym to zwykła świeca impetu.",
+  "neck": null,
+  "candles": [
+   [
+    22,
+    78,
+    82,
+    22
+   ]
+  ]
+ },
+ {
+  "slug": "em-be-bo-roi-tang",
+  "group": "bull",
+  "name": "Porzucone dziecko wzrostowe",
+  "en": "Bullish Abandoned Baby",
+  "tin": 3,
+  "identify": "Podobna do Gwiazdy porannej, ale środkowa świeca to Doji, całkowicie oddzielone od obu sąsiadek dwiema lukami.",
+  "meaning": "Panika i wyprzedaż, po których następuje zdecydowane odwrócenie, bez żadnego nakładania się cen.",
+  "caution": "Rzadka na Forex, bo rynek działa w trybie 24/5 i rzadko tworzy luki. Częstsza na akcjach i kryptowalutach w weekendy.",
+  "neck": null,
+  "candles": [
+   [
+    78,
+    52,
+    81,
+    49
+   ],
+   [
+    38,
+    38,
+    41,
+    35
+   ],
+   [
+    52,
+    80,
+    83,
+    49
+   ]
+  ]
+ },
+ {
+  "slug": "chim-bo-cau",
+  "group": "bull",
+  "name": "Gołąb pocztowy",
+  "en": "Homing Pigeon",
+  "tin": 2,
+  "identify": "Dwie kolejne czerwone świece, druga mała i zawarta wewnątrz korpusu pierwszej.",
+  "meaning": "To wciąż świece spadkowe, ale zakres wyraźnie się skurczył – impet sprzedających słabnie.",
+  "caution": "Obie świece są czerwone, więc większość ją pomija. To wczesny sygnał; zielona świeca potwierdzająca jest obowiązkowa.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    40,
+    83,
+    37
+   ],
+   [
+    68,
+    52,
+    71,
+    49
+   ]
+  ]
+ },
+ {
+  "slug": "pin-bar-giam",
+  "group": "bear",
+  "name": "Pin bar spadkowy",
+  "en": "Bearish Pin Bar",
+  "tin": 3,
+  "identify": "Bardzo mały korpus blisko minimum i górny knot zajmujący co najmniej dwie trzecie całej świecy.",
+  "meaning": "Cenę wypchnięto wysoko, ale niemal cały ruch został oddany – obszar powyżej został stanowczo odrzucony.",
+  "caution": "Im dalej ogon wystaje poza sąsiednie świece, tym wiarygodniejszy sygnał. Stop loss ustaw tuż nad ogonem.",
+  "neck": null,
+  "candles": [
+   [
+    28,
+    24,
+    85,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "ba-nen-giam-trong",
+  "group": "bear",
+  "name": "Trzy wewnętrzne spadkowe",
+  "en": "Three Inside Down",
+  "tin": 3,
+  "identify": "Harami bessy plus trzecia świeca zamykająca się poniżej minimum pierwszej zielonej świecy.",
+  "meaning": "Trzecia świeca potwierdza to, przed czym Harami tylko ostrzegało.",
+  "caution": "Wiarygodniejsze niż samo Harami bessy. Stop loss ustaw powyżej maksimum pierwszej zielonej świecy.",
+  "neck": null,
+  "candles": [
+   [
+    35,
+    75,
+    78,
+    32
+   ],
+   [
+    58,
+    45,
+    61,
+    42
+   ],
+   [
+    46,
+    22,
+    49,
+    19
+   ]
+  ]
+ },
+ {
+  "slug": "ba-nen-giam-ngoai",
+  "group": "bear",
+  "name": "Trzy zewnętrzne spadkowe",
+  "en": "Three Outside Down",
+  "tin": 3,
+  "identify": "Objęcie bessy plus trzecia czerwona świeca zamykająca się jeszcze niżej.",
+  "meaning": "Sprzedający zdominowali rynek i utrzymali kontrolę w kolejnej sesji.",
+  "caution": "Wejście na trzeciej świecy jest bezpieczniejsze, ale cena już spadła – rozważ mniejszą wielkość pozycji.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    58,
+    61,
+    42
+   ],
+   [
+    68,
+    38,
+    71,
+    35
+   ],
+   [
+    40,
+    15,
+    43,
+    12
+   ]
+  ]
+ },
+ {
+  "slug": "nen-da-giam",
+  "group": "bear",
+  "name": "Kicker spadkowy",
+  "en": "Bearish Kicker",
+  "tin": 3,
+  "identify": "Zielona świeca, potem czerwona, która otwiera się z luką poniżej minimum zielonej i nigdy jej nie wypełnia.",
+  "meaning": "Natychmiastowe odwrócenie po niespodziewanie złych wiadomościach – rynek nie dał nikomu szansy na wyjście po drodze.",
+  "caution": "Bardzo silna, ale łatwo wejść za późno. Jeśli cena wypełni lukę, formacja przestaje obowiązywać.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    70,
+    73,
+    42
+   ],
+   [
+    38,
+    12,
+    40,
+    9
+   ]
+  ]
+ },
+ {
+  "slug": "that-lung-giam",
+  "group": "bear",
+  "name": "Belt hold spadkowy",
+  "en": "Bearish Belt Hold",
+  "tin": 2,
+  "identify": "Długa czerwona świeca, która otwiera się dokładnie na swoim maksimum (bez górnego knota) i spada prosto w dół.",
+  "meaning": "Sprzedający kontrolowali sesję od otwarcia aż do zamknięcia.",
+  "caution": "Ma znaczenie tylko po długim wzroście lub na oporze.",
+  "neck": null,
+  "candles": [
+   [
+    78,
+    22,
+    78,
+    18
+   ]
+  ]
+ },
+ {
+  "slug": "em-be-bo-roi-giam",
+  "group": "bear",
+  "name": "Porzucone dziecko spadkowe",
+  "en": "Bearish Abandoned Baby",
+  "tin": 3,
+  "identify": "Podobna do Gwiazdy wieczornej, ale środkowa świeca to Doji, całkowicie odizolowane dwiema lukami.",
+  "meaning": "Euforia wywindowała cenę, a ta natychmiast się załamała, bez żadnego nakładania się cen.",
+  "caution": "Rzadka na Forex; częstsza na akcjach, gdy wiadomości pojawiają się poza godzinami handlu.",
+  "neck": null,
+  "candles": [
+   [
+    22,
+    48,
+    51,
+    19
+   ],
+   [
+    62,
+    62,
+    65,
+    59
+   ],
+   [
+    48,
+    20,
+    51,
+    17
+   ]
+  ]
+ },
+ {
+  "slug": "khoi-tien-cong",
+  "group": "bear",
+  "name": "Blokada natarcia",
+  "en": "Advance Block",
+  "tin": 2,
+  "identify": "Trzy kolejne zielone świece z coraz krótszymi korpusami i coraz dłuższymi górnymi knotami.",
+  "meaning": "Cena wciąż rośnie, ale z każdą sesją wzrost jest ucinany coraz wcześniej – siła kupujących się wyczerpuje.",
+  "caution": "Łatwo pomylić z formacją Trzej biali żołnierze. Różnica: tutaj korpusy MALEJĄ, a górne knoty rosną.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    50,
+    53,
+    22
+   ],
+   [
+    48,
+    65,
+    72,
+    45
+   ],
+   [
+    63,
+    72,
+    85,
+    60
+   ]
+  ]
+ },
+ {
+  "slug": "doji-chan-dai",
+  "group": "neutral",
+  "name": "Doji długonogie",
+  "en": "Long-legged Doji",
+  "tin": 1,
+  "identify": "Otwarcie i zamknięcie niemal identyczne pośrodku, z bardzo długimi knotami po obu stronach.",
+  "meaning": "Gwałtowne wahania w obie strony zakończone w miejscu – rynek jest zupełnie pozbawiony kierunku.",
+  "caution": "Często pojawia się wokół ważnych wiadomości. Zanim zadziałasz, poczekaj, aż następna świeca przebije jej maksimum lub minimum.",
+  "neck": null,
+  "candles": [
+   [
+    50,
+    50,
+    88,
+    12
+   ]
+  ]
+ },
+ {
+  "slug": "nen-song-cao",
+  "group": "neutral",
+  "name": "Wysoka fala",
+  "en": "High Wave",
+  "tin": 1,
+  "identify": "Mały korpus z wyjątkowo długimi knotami po obu stronach w porównaniu z sąsiednimi świecami.",
+  "meaning": "Rynek toczy zaciętą walkę w obu kierunkach, a żadna ze stron nie wygrywa.",
+  "caution": "Kilka świec High Wave z rzędu często oznacza koniec dotychczasowego trendu. Zmniejsz tu wielkość pozycji.",
+  "neck": null,
+  "candles": [
+   [
+    46,
+    54,
+    90,
+    10
+   ]
+  ]
+ },
+ {
+  "slug": "khoang-trong-tang",
+  "group": "cont",
+  "name": "Luka wzrostowa",
+  "en": "Rising Window",
+  "tin": 2,
+  "identify": "Dwie zielone świece z luką cenową między maksimum pierwszej a minimum drugiej.",
+  "meaning": "Popyt był na tyle silny, że wewnątrz luki w ogóle nie odbywał się handel.",
+  "caution": "Luka staje się strefą WSPARCIA. Cena często wraca ją przetestować, zanim ruszy dalej – ten powrót to lepsze wejście.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    45,
+    48,
+    22
+   ],
+   [
+    55,
+    78,
+    81,
+    52
+   ]
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "khoang-trong-giam",
+  "group": "cont",
+  "name": "Luka spadkowa",
+  "en": "Falling Window",
+  "tin": 2,
+  "identify": "Dwie czerwone świece z luką cenową między minimum pierwszej a maksimum drugiej.",
+  "meaning": "Podaż była na tyle silna, że cena przeskoczyła całą strefę bez handlu.",
+  "caution": "Luka staje się strefą OPORU. Jeśli cena ją wypełni i zamknie się powyżej, trend spadkowy zostaje przełamany.",
+  "neck": null,
+  "candles": [
+   [
+    75,
+    55,
+    78,
+    52
+   ],
+   [
+    45,
+    22,
+    48,
+    19
+   ]
+  ],
+  "dir": "short"
+ },
+ {
+  "slug": "tasuki-tang",
+  "group": "cont",
+  "name": "Luka Tasuki wzrostowa",
+  "en": "Upside Tasuki Gap",
+  "tin": 2,
+  "identify": "Dwie zielone świece z luką w górę, potem czerwona świeca, która cofa się, ale NIE zamyka luki.",
+  "meaning": "Krótkoterminowa realizacja zysków, podczas gdy kupujący utrzymują lukę – trend wzrostowy nadal trwa.",
+  "caution": "Jeśli czerwona świeca całkowicie wypełni lukę, formacja jest nieważna i staje się ostrzeżeniem przed odwróceniem.",
+  "neck": null,
+  "candles": [
+   [
+    22,
+    42,
+    45,
+    19
+   ],
+   [
+    52,
+    72,
+    75,
+    49
+   ],
+   [
+    66,
+    50,
+    69,
+    47
+   ]
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "mat-hold",
+  "group": "cont",
+  "name": "Mat Hold",
+  "en": "Mat Hold",
+  "tin": 3,
+  "identify": "Długa zielona świeca, niewielka luka, trzy świece korekty utrzymujące się powyżej połowy pierwszego korpusu, a potem długa zielona świeca przebijająca maksimum.",
+  "meaning": "Bardzo płytka korekta w trendzie wzrostowym – kupujący nie pozwolili cenie nawet zejść niżej.",
+  "caution": "Podobna do Trzech metod wzrostowych, ale z dużo PŁYTSZĄ korektą, co wzmacnia sygnał kontynuacji.",
+  "neck": null,
+  "candles": [
+   [
+    20,
+    55,
+    58,
+    17
+   ],
+   [
+    62,
+    56,
+    65,
+    53
+   ],
+   [
+    56,
+    50,
+    58,
+    47
+   ],
+   [
+    51,
+    46,
+    53,
+    43
+   ],
+   [
+    48,
+    85,
+    88,
+    45
+   ]
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "hai-day",
+  "group": "price",
+  "name": "Podwójne dno (W)",
+  "en": "Double Bottom",
+  "tin": 3,
+  "identify": "Cena tworzy dwa dołki na zbliżonym poziomie z odbiciem pomiędzy nimi. Linia przez maksimum odbicia to linia szyi.",
+  "meaning": "Dołki zostały dwukrotnie odrzucone – sprzedający nie są już w stanie zepchnąć ceny niżej.",
+  "caution": "Formacja jest kompletna dopiero, gdy cena ZAMKNIE się powyżej linii szyi. Wcześniej wciąż może powstać trzeci dołek.",
+  "neck": 60,
+  "path": [
+   85,
+   32,
+   60,
+   30,
+   88
+  ],
+  "lv": [
+   62,
+   23,
+   92
+  ],
+  "tl": [
+   [
+    1,
+    32,
+    3,
+    30,
+    "l"
+   ]
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "hai-dinh",
+  "group": "price",
+  "name": "Podwójny szczyt (M)",
+  "en": "Double Top",
+  "tin": 3,
+  "identify": "Cena tworzy dwa szczyty na zbliżonym poziomie z korektą pomiędzy nimi. Minimum tej korekty to linia szyi.",
+  "meaning": "Kupujący dwa razy próbowali przebić szczyt i za każdym razem im się nie udało – siła popytu została wyczerpana.",
+  "caution": "Wejdź, gdy cena przebije linię szyi. Jeśli drugi szczyt jest wyraźnie wyżej niż pierwszy, to już nie jest Podwójny szczyt.",
+  "neck": 40,
+  "path": [
+   15,
+   68,
+   40,
+   70,
+   12
+  ],
+  "lv": [
+   38,
+   77,
+   8
+  ],
+  "tl": [
+   [
+    1,
+    68,
+    3,
+    70,
+    "h"
+   ]
+  ],
+  "dir": "short"
+ },
+ {
+  "slug": "vai-dau-vai",
+  "group": "price",
+  "name": "Głowa z ramionami",
+  "en": "Head and Shoulders",
+  "tin": 3,
+  "identify": "Trzy szczyty: lewe ramię, wyższa głowa pośrodku i prawe ramię mniej więcej na wysokości lewego. Linia łącząca dwa dołki to linia szyi.",
+  "meaning": "Ostatni szczyt nie sięga poziomu środkowego – trend wzrostowy stracił strukturę coraz wyższych szczytów.",
+  "caution": "Cel cenowy to mniej więcej odległość od głowy do linii szyi odłożona od punktu wybicia. Cena często wraca przetestować linię szyi.",
+  "neck": 38,
+  "path": [
+   15,
+   55,
+   38,
+   78,
+   38,
+   56,
+   12
+  ],
+  "lv": [
+   36,
+   68,
+   8
+  ],
+  "dir": "short"
+ },
+ {
+  "slug": "vai-dau-vai-nguoc",
+  "group": "price",
+  "name": "Odwrócona głowa z ramionami",
+  "en": "Inverse Head and Shoulders",
+  "tin": 3,
+  "identify": "Trzy dołki: lewe ramię, niższa głowa pośrodku i prawe ramię mniej więcej na poziomie lewego. Linia łącząca dwa szczyty to linia szyi.",
+  "meaning": "Ostatni dołek nie sięga poziomu środkowego – trend spadkowy stracił strukturę coraz niższych dołków.",
+  "caution": "Rosnący wolumen przy przebiciu linii szyi to dobre potwierdzenie. Bez wolumenu częste są fałszywe wybicia.",
+  "neck": 62,
+  "path": [
+   85,
+   45,
+   62,
+   22,
+   62,
+   44,
+   88
+  ],
+  "lv": [
+   64,
+   40,
+   92
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "co-tang",
+  "group": "price",
+  "name": "Flaga wzrostowa",
+  "en": "Bull Flag",
+  "tin": 3,
+  "identify": "Gwałtowny wzrost (maszt), a potem cena dryfuje bokiem lub lekko w dół w wąskim kanale (flaga).",
+  "meaning": "Rynek robi przerwę po silnym wzroście, a nie odwraca się.",
+  "caution": "Flaga nie może cofnąć się zbyt głęboko – korekta większa niż połowa masztu poważnie osłabia formację.",
+  "neck": null,
+  "path": [
+   15,
+   72,
+   62,
+   68,
+   56,
+   62,
+   52,
+   92
+  ],
+  "xw": [
+   0.9,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   1
+  ],
+  "lv": [
+   64,
+   48,
+   96
+  ],
+  "tl": [
+   [
+    1,
+    72,
+    5,
+    62,
+    "h"
+   ],
+   [
+    2,
+    62,
+    6,
+    52,
+    "l"
+   ]
+  ],
+  "dir": "long",
+  "nature": "cont"
+ },
+ {
+  "slug": "co-giam",
+  "group": "price",
+  "name": "Flaga spadkowa",
+  "en": "Bear Flag",
+  "tin": 3,
+  "identify": "Gwałtowny spadek, a potem cena lekko odbija w górę w wąskim kanale nachylonym przeciwnie do trendu.",
+  "meaning": "Techniczne odbicie, które pozwala sprzedającym zwiększać pozycje – trend spadkowy się nie skończył.",
+  "caution": "Łatwo pomylić z odwróceniem wzrostowym. Dopóki cena nie przebije maksimum flagi, trend spadkowy obowiązuje.",
+  "neck": null,
+  "path": [
+   85,
+   28,
+   38,
+   32,
+   44,
+   38,
+   48,
+   8
+  ],
+  "xw": [
+   0.9,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   1
+  ],
+  "lv": [
+   36,
+   52,
+   4
+  ],
+  "tl": [
+   [
+    1,
+    28,
+    5,
+    38,
+    "l"
+   ],
+   [
+    2,
+    38,
+    6,
+    48,
+    "h"
+   ]
+  ],
+  "dir": "short",
+  "nature": "cont"
+ },
+ {
+  "slug": "co-duoi-nheo",
+  "group": "price",
+  "name": "Chorągiewka",
+  "en": "Pennant",
+  "tin": 2,
+  "identify": "Po silnym wzroście zakres zawęża się w mały zbieżny trójkąt.",
+  "meaning": "Obie strony na krótko się równoważą, a zakres się kurczy przed kontynuacją w pierwotnym kierunku.",
+  "caution": "W odróżnieniu od Flagi wzrostowej zakres SIĘ ZBIEGA, zamiast biec równolegle. Im dłuższe ściskanie, tym gwałtowniejsze wybicie.",
+  "neck": null,
+  "path": [
+   15,
+   78,
+   52,
+   72,
+   58,
+   68,
+   62,
+   66,
+   95
+  ],
+  "xw": [
+   0.9,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   1
+  ],
+  "lv": [
+   68,
+   56,
+   98
+  ],
+  "tl": [
+   [
+    1,
+    78,
+    7,
+    66,
+    "h"
+   ],
+   [
+    2,
+    52,
+    6,
+    62,
+    "l"
+   ]
+  ],
+  "dir": "long",
+  "nature": "cont"
+ },
+ {
+  "slug": "tam-giac-tang",
+  "group": "price",
+  "name": "Trójkąt wzrostowy",
+  "en": "Ascending Triangle",
+  "tin": 3,
+  "identify": "Płaska górna krawędź (mocny opór) i coraz wyższe dołki tworzące rosnącą dolną krawędź.",
+  "meaning": "Kupujący są gotowi płacić coraz więcej przy każdym ruchu, dociskając cenę do oporu.",
+  "caution": "Potrzebne są co najmniej dwa dotknięcia oporu i dwa rosnące dołki. Wejdź po zamknięciu POWYŻEJ płaskiej krawędzi.",
+  "neck": 70,
+  "path": [
+   25,
+   70,
+   42,
+   70,
+   52,
+   70,
+   58,
+   92
+  ],
+  "xw": [
+   0.8,
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   1
+  ],
+  "lv": [
+   72,
+   55,
+   96
+  ],
+  "tl": [
+   [
+    1,
+    70,
+    5,
+    70,
+    "h"
+   ],
+   [
+    2,
+    42,
+    6,
+    58,
+    "l"
+   ]
+  ],
+  "dir": "long",
+  "nature": "cont"
+ },
+ {
+  "slug": "tam-giac-giam",
+  "group": "price",
+  "name": "Trójkąt spadkowy",
+  "en": "Descending Triangle",
+  "tin": 3,
+  "identify": "Płaska dolna krawędź (mocne wsparcie) i coraz niższe szczyty tworzące opadającą górną krawędź.",
+  "meaning": "Sprzedający akceptują coraz niższe ceny przy każdym ruchu, dociskając cenę do wsparcia.",
+  "caution": "Im więcej razy wsparcie jest testowane, tym większe prawdopodobieństwo jego przebicia – wbrew intuicji o „mocnym wsparciu”.",
+  "neck": 30,
+  "path": [
+   75,
+   30,
+   58,
+   30,
+   48,
+   30,
+   42,
+   8
+  ],
+  "xw": [
+   0.8,
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   1
+  ],
+  "lv": [
+   28,
+   45,
+   4
+  ],
+  "tl": [
+   [
+    1,
+    30,
+    5,
+    30,
+    "l"
+   ],
+   [
+    2,
+    58,
+    6,
+    42,
+    "h"
+   ]
+  ],
+  "dir": "short",
+  "nature": "cont"
+ }
+]

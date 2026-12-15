@@ -1,0 +1,1521 @@
+[
+ {
+  "slug": "bua",
+  "group": "bull",
+  "name": "Martillo",
+  "en": "Hammer",
+  "tin": 3,
+  "identify": "Cuerpo pequeño en la parte superior con una mecha inferior de al menos el doble del cuerpo. Aparece después de una tendencia bajista.",
+  "meaning": "Los vendedores empujaron el precio con fuerza hacia abajo, pero los compradores lo devolvieron: la presión vendedora se está agotando.",
+  "caution": "Solo es válido en el MÍNIMO de una tendencia bajista. Espere a que la siguiente vela cierre al alza como confirmación.",
+  "neck": null,
+  "candles": [
+   [
+    70,
+    78,
+    82,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "bua-nguoc",
+  "group": "bull",
+  "name": "Martillo invertido",
+  "en": "Inverted Hammer",
+  "tin": 2,
+  "identify": "Cuerpo pequeño en la parte inferior con una mecha superior larga, al final de una tendencia bajista.",
+  "meaning": "Los compradores ya intentaron empujar el precio al alza con fuerza. Aunque fue rechazado, es una señal de que se está tanteando un suelo.",
+  "caution": "Más débil que el Martillo. Es imprescindible esperar a una vela verde de confirmación justo después.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    33,
+    85,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "nhan-chim-tang",
+  "group": "bull",
+  "name": "Envolvente alcista",
+  "en": "Bullish Engulfing",
+  "tin": 3,
+  "identify": "Una vela verde grande que envuelve por completo el cuerpo de la vela roja anterior.",
+  "meaning": "Los compradores tomaron el control por completo en una sola sesión. Uno de los patrones de reversión más fuertes.",
+  "caution": "Cuanto más largo sea el cuerpo verde, más fuerte es la señal. Combínelo con una zona de soporte antes de entrar.",
+  "neck": null,
+  "candles": [
+   [
+    60,
+    45,
+    63,
+    42
+   ],
+   [
+    40,
+    70,
+    73,
+    37
+   ]
+  ]
+ },
+ {
+  "slug": "xuyen-thau",
+  "group": "bull",
+  "name": "Línea penetrante",
+  "en": "Piercing Line",
+  "tin": 2,
+  "identify": "Una vela verde abre por debajo del mínimo de la vela roja anterior y cierra por encima del punto medio de su cuerpo.",
+  "meaning": "Los compradores recuperaron más de la mitad de lo perdido: se está formando una reversión.",
+  "caution": "Debe cerrar POR ENCIMA del punto medio de la vela roja. Si no llega, el patrón no es válido.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    45,
+    83,
+    42
+   ],
+   [
+    38,
+    65,
+    68,
+    35
+   ]
+  ]
+ },
+ {
+  "slug": "sao-mai",
+  "group": "bull",
+  "name": "Estrella de la mañana",
+  "en": "Morning Star",
+  "tin": 3,
+  "identify": "Tres velas: una roja larga, luego una pequeña de indecisión y luego una verde larga. La del medio es el punto de equilibrio.",
+  "meaning": "La caída se queda sin fuerza, el mercado duda y después los compradores toman el control.",
+  "caution": "El patrón de reversión más fiable. La tercera vela debe cerrar por encima del punto medio de la primera.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    50,
+    83,
+    47
+   ],
+   [
+    42,
+    45,
+    48,
+    38
+   ],
+   [
+    50,
+    78,
+    81,
+    47
+   ]
+  ]
+ },
+ {
+  "slug": "ba-linh-trang",
+  "group": "bull",
+  "name": "Tres soldados blancos",
+  "en": "Three White Soldiers",
+  "tin": 3,
+  "identify": "Tres velas verdes largas consecutivas, cada una abre dentro del cuerpo anterior y cierra más arriba.",
+  "meaning": "Compras sostenidas durante varias sesiones: se está estableciendo una tendencia alcista.",
+  "caution": "Si las mechas superiores se alargan, la fuerza compradora se está desvaneciendo: cuidado con entrar tarde.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    45,
+    48,
+    22
+   ],
+   [
+    42,
+    62,
+    65,
+    39
+   ],
+   [
+    59,
+    80,
+    83,
+    56
+   ]
+  ]
+ },
+ {
+  "slug": "harami-tang",
+  "group": "bull",
+  "name": "Harami alcista",
+  "en": "Bullish Harami",
+  "tin": 2,
+  "identify": "Una vela verde pequeña situada por completo dentro del cuerpo de la vela roja larga anterior.",
+  "meaning": "El impulso vendedor se frena de golpe. Es una ADVERTENCIA de reversión, no una confirmación.",
+  "caution": "Espere otra vela de confirmación. Sirve más para ajustar posiciones cortas que para abrir largas.",
+  "neck": null,
+  "candles": [
+   [
+    75,
+    35,
+    78,
+    32
+   ],
+   [
+    45,
+    58,
+    62,
+    42
+   ]
+  ]
+ },
+ {
+  "slug": "day-nhip",
+  "group": "bull",
+  "name": "Pinzas inferiores",
+  "en": "Tweezer Bottom",
+  "tin": 2,
+  "identify": "Dos velas consecutivas con mínimos casi idénticos.",
+  "meaning": "La misma zona de precios fue rechazada dos veces: el soporte se mantiene firme.",
+  "caution": "Es más fuerte cuando coincide con una zona de soporte existente o con un nivel de Fibonacci.",
+  "neck": null,
+  "candles": [
+   [
+    70,
+    35,
+    73,
+    25
+   ],
+   [
+    35,
+    68,
+    71,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "doji-chuon-chuon",
+  "group": "bull",
+  "name": "Doji libélula",
+  "en": "Dragonfly Doji",
+  "tin": 2,
+  "identify": "La apertura y el cierre son casi iguales cerca del máximo, con una mecha inferior muy larga.",
+  "meaning": "Los vendedores hundieron el precio, pero lo perdieron todo antes del cierre.",
+  "caution": "En el mínimo de una tendencia bajista es una señal de compra. En un máximo significa lo contrario: tenga cuidado.",
+  "neck": null,
+  "candles": [
+   [
+    75,
+    75,
+    78,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "nguoi-treo-co",
+  "group": "bear",
+  "name": "Hombre colgado",
+  "en": "Hanging Man",
+  "tin": 2,
+  "identify": "Misma forma que el Martillo, pero aparece en el MÁXIMO de una tendencia alcista.",
+  "meaning": "Los vendedores tuvieron fuerza suficiente para hundir el precio durante la sesión: una advertencia de techo.",
+  "caution": "La ubicación lo decide todo: la misma forma en un mínimo es un Martillo (alcista) y en un máximo un Hombre colgado (bajista).",
+  "neck": null,
+  "candles": [
+   [
+    78,
+    70,
+    82,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "sao-bang",
+  "group": "bear",
+  "name": "Estrella fugaz",
+  "en": "Shooting Star",
+  "tin": 3,
+  "identify": "Cuerpo pequeño en la parte inferior, mecha superior de 2–3 veces el cuerpo, en el máximo de una tendencia alcista.",
+  "meaning": "Los compradores empujaron el precio muy arriba y luego fueron rechazados por completo: el poder comprador está agotado.",
+  "caution": "Cuanto más larga sea la mecha superior, más fiable es. Coloque su stop por encima de la mecha.",
+  "neck": null,
+  "candles": [
+   [
+    33,
+    25,
+    85,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "nhan-chim-giam",
+  "group": "bear",
+  "name": "Envolvente bajista",
+  "en": "Bearish Engulfing",
+  "tin": 3,
+  "identify": "Una vela roja grande que envuelve por completo el cuerpo de la vela verde anterior.",
+  "meaning": "Los vendedores tomaron un control decisivo. Una fuerte reversión bajista.",
+  "caution": "Muy fiable cuando aparece tras un largo repunte y en una resistencia.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    60,
+    63,
+    42
+   ],
+   [
+    70,
+    40,
+    73,
+    37
+   ]
+  ]
+ },
+ {
+  "slug": "may-den-che-phu",
+  "group": "bear",
+  "name": "Cobertura de nube oscura",
+  "en": "Dark Cloud Cover",
+  "tin": 2,
+  "identify": "Una vela roja abre por encima del máximo de la vela verde anterior y cierra por debajo del punto medio de su cuerpo.",
+  "meaning": "Una apertura eufórica que se vende de inmediato: una clásica trampa alcista.",
+  "caution": "Es la versión “incompleta” del Envolvente bajista, por lo que la señal es más suave.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    80,
+    83,
+    42
+   ],
+   [
+    88,
+    60,
+    91,
+    57
+   ]
+  ]
+ },
+ {
+  "slug": "sao-hom",
+  "group": "bear",
+  "name": "Estrella de la tarde",
+  "en": "Evening Star",
+  "tin": 3,
+  "identify": "Tres velas: una verde larga, una pequeña de indecisión en el máximo y luego una roja larga.",
+  "meaning": "El repunte se agota, el mercado duda y entonces entran los vendedores.",
+  "caution": "Imagen especular de la Estrella de la mañana. La tercera vela debe adentrarse más allá de la mitad del primer cuerpo.",
+  "neck": null,
+  "candles": [
+   [
+    50,
+    80,
+    83,
+    47
+   ],
+   [
+    85,
+    88,
+    92,
+    82
+   ],
+   [
+    78,
+    50,
+    81,
+    47
+   ]
+  ]
+ },
+ {
+  "slug": "ba-qua-den",
+  "group": "bear",
+  "name": "Tres cuervos negros",
+  "en": "Three Black Crows",
+  "tin": 3,
+  "identify": "Tres velas rojas largas consecutivas, cada una cierra más abajo que la anterior.",
+  "meaning": "Presión vendedora sostenida durante varias sesiones: se ha formado una tendencia bajista.",
+  "caution": "Tras estas tres velas el precio suele haber recorrido mucho; entrar tarde suele coincidir con un rebote.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    59,
+    83,
+    56
+   ],
+   [
+    62,
+    42,
+    65,
+    39
+   ],
+   [
+    45,
+    25,
+    48,
+    22
+   ]
+  ]
+ },
+ {
+  "slug": "harami-giam",
+  "group": "bear",
+  "name": "Harami bajista",
+  "en": "Bearish Harami",
+  "tin": 2,
+  "identify": "Una vela roja pequeña situada por completo dentro del cuerpo de la vela verde larga anterior.",
+  "meaning": "El impulso alcista se frena de repente: una advertencia temprana, todavía no una reversión confirmada.",
+  "caution": "Úselo para tomar beneficios en posiciones largas. Para abrir una corta, espere una vela de confirmación.",
+  "neck": null,
+  "candles": [
+   [
+    35,
+    75,
+    78,
+    32
+   ],
+   [
+    58,
+    45,
+    62,
+    42
+   ]
+  ]
+ },
+ {
+  "slug": "dinh-nhip",
+  "group": "bear",
+  "name": "Pinzas superiores",
+  "en": "Tweezer Top",
+  "tin": 2,
+  "identify": "Dos velas consecutivas con máximos casi idénticos.",
+  "meaning": "Una misma zona de precios rechazada dos veces seguidas: la resistencia se mantiene firme.",
+  "caution": "Es más fuerte cuando coincide con una resistencia antigua o con un máximo histórico.",
+  "neck": null,
+  "candles": [
+   [
+    35,
+    70,
+    78,
+    32
+   ],
+   [
+    70,
+    37,
+    78,
+    34
+   ]
+  ]
+ },
+ {
+  "slug": "doji-bia-mo",
+  "group": "bear",
+  "name": "Doji lápida",
+  "en": "Gravestone Doji",
+  "tin": 2,
+  "identify": "La apertura y el cierre son casi iguales cerca del mínimo, con una mecha superior muy larga.",
+  "meaning": "Los compradores empujaron el precio muy arriba y fueron devueltos hasta el punto de partida: un fracaso total.",
+  "caution": "En el máximo de una tendencia alcista es una clara señal de venta.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    25,
+    75,
+    22
+   ]
+  ]
+ },
+ {
+  "slug": "doji",
+  "group": "neutral",
+  "name": "Doji",
+  "en": "Doji",
+  "tin": 1,
+  "identify": "La apertura y el cierre son casi idénticos, lo que deja un cuerpo muy fino.",
+  "meaning": "Compradores y vendedores están equilibrados. El mercado duda, a la espera de noticias.",
+  "caution": "Un Doji por sí solo NO da ninguna señal de compra ni de venta. Hay que leer su ubicación y la vela siguiente.",
+  "neck": null,
+  "candles": [
+   [
+    50,
+    50,
+    75,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "con-xoay",
+  "group": "neutral",
+  "name": "Peonza",
+  "en": "Spinning Top",
+  "tin": 1,
+  "identify": "Un cuerpo pequeño en el centro con mechas largas a ambos lados.",
+  "meaning": "El precio osciló con fuerza en ambas direcciones, pero terminó la sesión sin ir a ninguna parte: indecisión.",
+  "caution": "A menudo indica que la tendencia se está frenando. Evite abrir posiciones nuevas hasta que la dirección esté clara.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    55,
+    80,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "marubozu-tang",
+  "group": "neutral",
+  "name": "Marubozu alcista",
+  "en": "Bullish Marubozu",
+  "tin": 3,
+  "identify": "Una vela verde sólida, casi sin mechas en ninguno de los extremos.",
+  "meaning": "Los compradores controlaron la sesión de la apertura al cierre: un impulso muy fuerte.",
+  "caution": "Suele ser una vela alcista de continuación, y es habitual cuando se rompe una resistencia.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    80,
+    80,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "marubozu-giam",
+  "group": "neutral",
+  "name": "Marubozu bajista",
+  "en": "Bearish Marubozu",
+  "tin": 3,
+  "identify": "Una vela roja sólida, casi sin mechas en ninguno de los extremos.",
+  "meaning": "Los vendedores dominaron toda la sesión: un impulso bajista muy fuerte.",
+  "caution": "Es habitual cuando el precio rompe un soporte. No intente atrapar un cuchillo en caída libre justo después de esta vela.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    25,
+    80,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "tam-phap-tang",
+  "group": "cont",
+  "name": "Tres métodos ascendentes",
+  "en": "Rising Three Methods",
+  "tin": 3,
+  "identify": "Una vela verde larga, luego 3 velas pequeñas de retroceso dentro de su rango y después otra vela verde larga que supera el máximo.",
+  "meaning": "Una pausa para tomar impulso dentro de una tendencia alcista, no una reversión.",
+  "caution": "Las velas de retroceso no deben romper el mínimo de la primera vela verde; si lo hacen, el patrón falla.",
+  "neck": null,
+  "candles": [
+   [
+    30,
+    65,
+    68,
+    27
+   ],
+   [
+    62,
+    55,
+    64,
+    52
+   ],
+   [
+    57,
+    50,
+    59,
+    47
+   ],
+   [
+    52,
+    45,
+    54,
+    42
+   ],
+   [
+    48,
+    80,
+    83,
+    45
+   ]
+  ]
+ },
+ {
+  "slug": "tam-phap-giam",
+  "group": "cont",
+  "name": "Tres métodos descendentes",
+  "en": "Falling Three Methods",
+  "tin": 3,
+  "identify": "Una vela roja larga, luego 3 velas pequeñas de rebote dentro de su rango y después otra vela roja larga que rompe el mínimo.",
+  "meaning": "Un rebote técnico dentro de una tendencia bajista, seguido de más ventas.",
+  "caution": "Es la clásica trampa alcista: mucha gente compra la caída con las tres velas de rebote.",
+  "neck": null,
+  "candles": [
+   [
+    70,
+    35,
+    73,
+    32
+   ],
+   [
+    38,
+    45,
+    48,
+    36
+   ],
+   [
+    43,
+    50,
+    53,
+    41
+   ],
+   [
+    48,
+    55,
+    58,
+    46
+   ],
+   [
+    52,
+    20,
+    55,
+    17
+   ]
+  ]
+ },
+ {
+  "slug": "pin-bar-tang",
+  "group": "bull",
+  "name": "Pin bar alcista",
+  "en": "Bullish Pin Bar",
+  "tin": 3,
+  "identify": "Un cuerpo muy pequeño cerca del máximo, con una mecha inferior que ocupa al menos dos tercios de toda la vela.",
+  "meaning": "El precio fue empujado muy abajo y rechazó casi todo ese recorrido: la zona inferior fue rechazada con firmeza.",
+  "caution": "La cola debe sobresalir de las velas vecinas para que cuente. Un pin bar dentro de un rango estrecho casi no significa nada.",
+  "neck": null,
+  "candles": [
+   [
+    72,
+    76,
+    80,
+    15
+   ]
+  ]
+ },
+ {
+  "slug": "ba-nen-tang-trong",
+  "group": "bull",
+  "name": "Tres por dentro alcista",
+  "en": "Three Inside Up",
+  "tin": 3,
+  "identify": "Un Harami alcista más una tercera vela que cierra por encima del máximo de la primera vela roja.",
+  "meaning": "La tercera vela convierte la advertencia del Harami en una confirmación real.",
+  "caution": "Es la versión confirmada de un Harami alcista, por lo que es bastante más fiable que el Harami solo.",
+  "neck": null,
+  "candles": [
+   [
+    75,
+    35,
+    78,
+    32
+   ],
+   [
+    45,
+    58,
+    61,
+    42
+   ],
+   [
+    56,
+    82,
+    85,
+    53
+   ]
+  ]
+ },
+ {
+  "slug": "ba-nen-tang-ngoai",
+  "group": "bull",
+  "name": "Tres por fuera alcista",
+  "en": "Three Outside Up",
+  "tin": 3,
+  "identify": "Un Envolvente alcista más una tercera vela verde que cierra aún más arriba.",
+  "meaning": "La presión compradora no solo dominó una sesión, sino que se prolongó a la siguiente.",
+  "caution": "La tercera vela es la entrada más segura, a costa de que el precio ya se haya movido cierta distancia.",
+  "neck": null,
+  "candles": [
+   [
+    58,
+    45,
+    61,
+    42
+   ],
+   [
+    40,
+    68,
+    71,
+    37
+   ],
+   [
+    66,
+    88,
+    91,
+    63
+   ]
+  ]
+ },
+ {
+  "slug": "nen-da-tang",
+  "group": "bull",
+  "name": "Kicker alcista",
+  "en": "Bullish Kicker",
+  "tin": 3,
+  "identify": "Una vela roja y después una vela verde que abre con un gap por encima del máximo de la roja y nunca lo cubre.",
+  "meaning": "El mercado dio un giro instantáneo, normalmente por una noticia sorpresa: nadie pudo operar dentro del gap.",
+  "caution": "Uno de los patrones más fuertes que existen, pero entrar tarde suele significar comprar en el máximo del pico.",
+  "neck": null,
+  "candles": [
+   [
+    55,
+    30,
+    58,
+    27
+   ],
+   [
+    62,
+    88,
+    91,
+    60
+   ]
+  ]
+ },
+ {
+  "slug": "that-lung-tang",
+  "group": "bull",
+  "name": "Belt hold alcista",
+  "en": "Bullish Belt Hold",
+  "tin": 2,
+  "identify": "Una vela verde larga que abre justo en su mínimo (sin mecha inferior) y sube en línea recta.",
+  "meaning": "Los compradores tomaron el control desde el primer segundo de la apertura y no lo soltaron.",
+  "caution": "Es significativa tras una caída prolongada. Dentro de una tendencia alcista ya existente es solo una vela de impulso normal.",
+  "neck": null,
+  "candles": [
+   [
+    22,
+    78,
+    82,
+    22
+   ]
+  ]
+ },
+ {
+  "slug": "em-be-bo-roi-tang",
+  "group": "bull",
+  "name": "Bebé abandonado alcista",
+  "en": "Bullish Abandoned Baby",
+  "tin": 3,
+  "identify": "Como una Estrella de la mañana, pero la vela central es un Doji totalmente separado de sus dos vecinas por dos gaps.",
+  "meaning": "Una venta de pánico seguida de una reversión decisiva, sin que se superponga ningún precio.",
+  "caution": "Rara en Forex porque el mercado funciona 24/5 y rara vez presenta gaps. Más común en acciones y en cripto durante los fines de semana.",
+  "neck": null,
+  "candles": [
+   [
+    78,
+    52,
+    81,
+    49
+   ],
+   [
+    38,
+    38,
+    41,
+    35
+   ],
+   [
+    52,
+    80,
+    83,
+    49
+   ]
+  ]
+ },
+ {
+  "slug": "chim-bo-cau",
+  "group": "bull",
+  "name": "Paloma mensajera",
+  "en": "Homing Pigeon",
+  "tin": 2,
+  "identify": "Dos velas rojas consecutivas, la segunda pequeña y contenida dentro del cuerpo de la primera.",
+  "meaning": "Siguen siendo velas bajistas, pero el rango se ha contraído claramente: el impulso vendedor se desvanece.",
+  "caution": "Las dos velas son rojas, por lo que la mayoría la ignora. Es una señal temprana; una vela verde de confirmación es obligatoria.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    40,
+    83,
+    37
+   ],
+   [
+    68,
+    52,
+    71,
+    49
+   ]
+  ]
+ },
+ {
+  "slug": "pin-bar-giam",
+  "group": "bear",
+  "name": "Pin bar bajista",
+  "en": "Bearish Pin Bar",
+  "tin": 3,
+  "identify": "Un cuerpo muy pequeño cerca del mínimo, con una mecha superior que ocupa al menos dos tercios de toda la vela.",
+  "meaning": "El precio fue empujado muy arriba y devolvió casi todo: la zona superior fue rechazada con firmeza.",
+  "caution": "Cuanto más sobresale la cola de las velas vecinas, más fiable es. Ponga el stop justo por encima de la cola.",
+  "neck": null,
+  "candles": [
+   [
+    28,
+    24,
+    85,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "ba-nen-giam-trong",
+  "group": "bear",
+  "name": "Tres por dentro bajista",
+  "en": "Three Inside Down",
+  "tin": 3,
+  "identify": "Un Harami bajista más una tercera vela que cierra por debajo del mínimo de la primera vela verde.",
+  "meaning": "La tercera vela confirma lo que el Harami solo advertía.",
+  "caution": "Más fiable que un Harami bajista solo. Coloque el stop por encima del máximo de la primera vela verde.",
+  "neck": null,
+  "candles": [
+   [
+    35,
+    75,
+    78,
+    32
+   ],
+   [
+    58,
+    45,
+    61,
+    42
+   ],
+   [
+    46,
+    22,
+    49,
+    19
+   ]
+  ]
+ },
+ {
+  "slug": "ba-nen-giam-ngoai",
+  "group": "bear",
+  "name": "Tres por fuera bajista",
+  "en": "Three Outside Down",
+  "tin": 3,
+  "identify": "Un Envolvente bajista más una tercera vela roja que cierra aún más abajo.",
+  "meaning": "Los vendedores dominaron y mantuvieron el control durante la sesión siguiente.",
+  "caution": "Entrar con la tercera vela es más seguro, pero el precio ya ha caído: considere reducir el tamaño.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    58,
+    61,
+    42
+   ],
+   [
+    68,
+    38,
+    71,
+    35
+   ],
+   [
+    40,
+    15,
+    43,
+    12
+   ]
+  ]
+ },
+ {
+  "slug": "nen-da-giam",
+  "group": "bear",
+  "name": "Kicker bajista",
+  "en": "Bearish Kicker",
+  "tin": 3,
+  "identify": "Una vela verde y después una vela roja que abre con un gap por debajo del mínimo de la verde y nunca lo cubre.",
+  "meaning": "Un giro instantáneo por una mala noticia sorpresa: el mercado no dio a nadie la oportunidad de salir entre medias.",
+  "caution": "Muy fuerte, pero es muy fácil entrar tarde. Si el precio vuelve a cubrir el gap, el patrón queda roto.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    70,
+    73,
+    42
+   ],
+   [
+    38,
+    12,
+    40,
+    9
+   ]
+  ]
+ },
+ {
+  "slug": "that-lung-giam",
+  "group": "bear",
+  "name": "Belt hold bajista",
+  "en": "Bearish Belt Hold",
+  "tin": 2,
+  "identify": "Una vela roja larga que abre justo en su máximo (sin mecha superior) y cae en línea recta.",
+  "meaning": "Los vendedores controlaron la sesión desde la apertura hasta el cierre.",
+  "caution": "Solo es significativa tras un repunte prolongado o en una resistencia.",
+  "neck": null,
+  "candles": [
+   [
+    78,
+    22,
+    78,
+    18
+   ]
+  ]
+ },
+ {
+  "slug": "em-be-bo-roi-giam",
+  "group": "bear",
+  "name": "Bebé abandonado bajista",
+  "en": "Bearish Abandoned Baby",
+  "tin": 3,
+  "identify": "Como una Estrella de la tarde, pero la vela central es un Doji totalmente aislado por dos gaps.",
+  "meaning": "La euforia disparó el precio al alza y este se desplomó de inmediato, sin que se superponga ningún precio.",
+  "caution": "Rara en Forex; más común en acciones cuando las noticias salen fuera del horario de negociación.",
+  "neck": null,
+  "candles": [
+   [
+    22,
+    48,
+    51,
+    19
+   ],
+   [
+    62,
+    62,
+    65,
+    59
+   ],
+   [
+    48,
+    20,
+    51,
+    17
+   ]
+  ]
+ },
+ {
+  "slug": "khoi-tien-cong",
+  "group": "bear",
+  "name": "Bloqueo de avance",
+  "en": "Advance Block",
+  "tin": 2,
+  "identify": "Tres velas verdes consecutivas con cuerpos cada vez más cortos y mechas superiores cada vez más largas.",
+  "meaning": "Sigue subiendo, pero cada sesión se ve frenada antes: la fuerza compradora se está agotando.",
+  "caution": "Se confunde fácilmente con los Tres soldados blancos. La diferencia: aquí los cuerpos SE ENCOGEN y las mechas superiores crecen.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    50,
+    53,
+    22
+   ],
+   [
+    48,
+    65,
+    72,
+    45
+   ],
+   [
+    63,
+    72,
+    85,
+    60
+   ]
+  ]
+ },
+ {
+  "slug": "doji-chan-dai",
+  "group": "neutral",
+  "name": "Doji de patas largas",
+  "en": "Long-legged Doji",
+  "tin": 1,
+  "identify": "La apertura y el cierre son casi idénticos en el centro, con mechas muy largas a ambos lados.",
+  "meaning": "Oscilaciones violentas en ambas direcciones que terminaron planas: el mercado no tiene ninguna dirección.",
+  "caution": "Aparece a menudo en torno a noticias importantes. Espere a que la siguiente vela rompa su máximo o su mínimo antes de actuar.",
+  "neck": null,
+  "candles": [
+   [
+    50,
+    50,
+    88,
+    12
+   ]
+  ]
+ },
+ {
+  "slug": "nen-song-cao",
+  "group": "neutral",
+  "name": "Vela de onda alta",
+  "en": "High Wave",
+  "tin": 1,
+  "identify": "Un cuerpo pequeño con mechas inusualmente largas a ambos lados en comparación con las velas vecinas.",
+  "meaning": "El mercado lucha con fuerza en ambas direcciones sin que ningún bando gane.",
+  "caution": "Varias velas de onda alta seguidas suelen indicar que la tendencia anterior termina. Reduzca el tamaño aquí.",
+  "neck": null,
+  "candles": [
+   [
+    46,
+    54,
+    90,
+    10
+   ]
+  ]
+ },
+ {
+  "slug": "khoang-trong-tang",
+  "group": "cont",
+  "name": "Ventana alcista",
+  "en": "Rising Window",
+  "tin": 2,
+  "identify": "Dos velas verdes con un gap de precio entre el máximo de la primera y el mínimo de la segunda.",
+  "meaning": "Las compras fueron tan fuertes que no se negoció nada dentro de ese gap.",
+  "caution": "El gap se convierte en una zona de SOPORTE. El precio suele volver a probarla antes de continuar: esa nueva prueba es la mejor entrada.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    45,
+    48,
+    22
+   ],
+   [
+    55,
+    78,
+    81,
+    52
+   ]
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "khoang-trong-giam",
+  "group": "cont",
+  "name": "Ventana bajista",
+  "en": "Falling Window",
+  "tin": 2,
+  "identify": "Dos velas rojas con un gap de precio entre el mínimo de la primera y el máximo de la segunda.",
+  "meaning": "Las ventas fueron tan fuertes que el precio saltó toda una zona en la que no se operó.",
+  "caution": "El gap se convierte en una zona de RESISTENCIA. Si el precio lo cubre y cierra por encima, la tendencia bajista queda rota.",
+  "neck": null,
+  "candles": [
+   [
+    75,
+    55,
+    78,
+    52
+   ],
+   [
+    45,
+    22,
+    48,
+    19
+   ]
+  ],
+  "dir": "short"
+ },
+ {
+  "slug": "tasuki-tang",
+  "group": "cont",
+  "name": "Tasuki gap alcista",
+  "en": "Upside Tasuki Gap",
+  "tin": 2,
+  "identify": "Dos velas verdes con un gap al alza y después una vela roja que retrocede pero NO cierra el gap.",
+  "meaning": "Toma de beneficios a corto plazo mientras los compradores mantienen el gap intacto: la tendencia alcista sigue vigente.",
+  "caution": "Si la vela roja cubre por completo el gap, el patrón no es válido y pasa a ser una advertencia de reversión.",
+  "neck": null,
+  "candles": [
+   [
+    22,
+    42,
+    45,
+    19
+   ],
+   [
+    52,
+    72,
+    75,
+    49
+   ],
+   [
+    66,
+    50,
+    69,
+    47
+   ]
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "mat-hold",
+  "group": "cont",
+  "name": "Mat hold",
+  "en": "Mat Hold",
+  "tin": 3,
+  "identify": "Una vela verde larga, un pequeño gap, tres velas de retroceso que se mantienen por encima del punto medio del primer cuerpo y después una vela verde larga que rompe el máximo.",
+  "meaning": "Un retroceso muy superficial dentro de una tendencia alcista: los compradores ni siquiera dejaron que el precio volviera a bajar.",
+  "caution": "Parecido a los Tres métodos ascendentes, pero con un retroceso mucho MÁS SUPERFICIAL, lo que refuerza la señal de continuación.",
+  "neck": null,
+  "candles": [
+   [
+    20,
+    55,
+    58,
+    17
+   ],
+   [
+    62,
+    56,
+    65,
+    53
+   ],
+   [
+    56,
+    50,
+    58,
+    47
+   ],
+   [
+    51,
+    46,
+    53,
+    43
+   ],
+   [
+    48,
+    85,
+    88,
+    45
+   ]
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "hai-day",
+  "group": "price",
+  "name": "Doble suelo (W)",
+  "en": "Double Bottom",
+  "tin": 3,
+  "identify": "El precio marca dos mínimos a un nivel similar con un rebote entre ellos. La línea que cruza el máximo del rebote es la línea de cuello.",
+  "meaning": "Los mínimos fueron rechazados dos veces: los vendedores ya no pueden empujar el precio más abajo.",
+  "caution": "El patrón solo se completa cuando el precio CIERRA por encima de la línea de cuello. Antes de eso todavía puede convertirse en un tercer mínimo.",
+  "neck": 60,
+  "path": [
+   85,
+   32,
+   60,
+   30,
+   88
+  ],
+  "lv": [
+   62,
+   23,
+   92
+  ],
+  "tl": [
+   [
+    1,
+    32,
+    3,
+    30,
+    "l"
+   ]
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "hai-dinh",
+  "group": "price",
+  "name": "Doble techo (M)",
+  "en": "Double Top",
+  "tin": 3,
+  "identify": "El precio marca dos máximos a un nivel similar con un retroceso entre ellos. El mínimo de ese retroceso es la línea de cuello.",
+  "meaning": "Los compradores intentaron romper el máximo dos veces y fracasaron en ambas: el poder comprador está agotado.",
+  "caution": "Entre cuando el precio rompa la línea de cuello. Si el segundo máximo está claramente por encima del primero, ya no es un Doble techo.",
+  "neck": 40,
+  "path": [
+   15,
+   68,
+   40,
+   70,
+   12
+  ],
+  "lv": [
+   38,
+   77,
+   8
+  ],
+  "tl": [
+   [
+    1,
+    68,
+    3,
+    70,
+    "h"
+   ]
+  ],
+  "dir": "short"
+ },
+ {
+  "slug": "vai-dau-vai",
+  "group": "price",
+  "name": "Hombro-cabeza-hombro",
+  "en": "Head and Shoulders",
+  "tin": 3,
+  "identify": "Tres picos: un hombro izquierdo, una cabeza más alta en el centro y un hombro derecho a una altura parecida a la del izquierdo. La línea que une los dos valles es la línea de cuello.",
+  "meaning": "El último pico no llega al central: la tendencia alcista ha perdido su estructura de máximos más altos.",
+  "caution": "El objetivo de precio es aproximadamente la distancia de la cabeza a la línea de cuello proyectada desde la ruptura. El precio suele volver para probar la línea de cuello.",
+  "neck": 38,
+  "path": [
+   15,
+   55,
+   38,
+   78,
+   38,
+   56,
+   12
+  ],
+  "lv": [
+   36,
+   68,
+   8
+  ],
+  "dir": "short"
+ },
+ {
+  "slug": "vai-dau-vai-nguoc",
+  "group": "price",
+  "name": "Hombro-cabeza-hombro invertido",
+  "en": "Inverse Head and Shoulders",
+  "tin": 3,
+  "identify": "Tres valles: un hombro izquierdo, una cabeza más baja en el centro y un hombro derecho a un nivel parecido al del izquierdo. La línea que une los dos picos es la línea de cuello.",
+  "meaning": "El último mínimo no llega al central: la tendencia bajista ha perdido su estructura de mínimos más bajos.",
+  "caution": "Un volumen creciente en la ruptura de la línea de cuello es una buena confirmación. Sin volumen, las rupturas falsas son habituales.",
+  "neck": 62,
+  "path": [
+   85,
+   45,
+   62,
+   22,
+   62,
+   44,
+   88
+  ],
+  "lv": [
+   64,
+   40,
+   92
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "co-tang",
+  "group": "price",
+  "name": "Bandera alcista",
+  "en": "Bull Flag",
+  "tin": 3,
+  "identify": "Un repunte empinado (el asta) y luego el precio se mueve de lado o ligeramente a la baja dentro de un canal estrecho (la bandera).",
+  "meaning": "El mercado se detiene a tomar aliento tras un avance fuerte; no está revirtiendo.",
+  "caution": "La bandera no debe retroceder demasiado: un retroceso de más de la mitad del asta debilita mucho el patrón.",
+  "neck": null,
+  "path": [
+   15,
+   72,
+   62,
+   68,
+   56,
+   62,
+   52,
+   92
+  ],
+  "xw": [
+   0.9,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   1
+  ],
+  "lv": [
+   64,
+   48,
+   96
+  ],
+  "tl": [
+   [
+    1,
+    72,
+    5,
+    62,
+    "h"
+   ],
+   [
+    2,
+    62,
+    6,
+    52,
+    "l"
+   ]
+  ],
+  "dir": "long",
+  "nature": "cont"
+ },
+ {
+  "slug": "co-giam",
+  "group": "price",
+  "name": "Bandera bajista",
+  "en": "Bear Flag",
+  "tin": 3,
+  "identify": "Una caída empinada y luego el precio rebota ligeramente dentro de un canal estrecho inclinado contra la tendencia.",
+  "meaning": "Un rebote técnico que permite a los vendedores añadir posiciones: la tendencia bajista no ha terminado.",
+  "caution": "Se confunde fácilmente con una reversión alcista. Hasta que el precio rompa el máximo de la bandera, la tendencia bajista sigue en pie.",
+  "neck": null,
+  "path": [
+   85,
+   28,
+   38,
+   32,
+   44,
+   38,
+   48,
+   8
+  ],
+  "xw": [
+   0.9,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   1
+  ],
+  "lv": [
+   36,
+   52,
+   4
+  ],
+  "tl": [
+   [
+    1,
+    28,
+    5,
+    38,
+    "l"
+   ],
+   [
+    2,
+    38,
+    6,
+    48,
+    "h"
+   ]
+  ],
+  "dir": "short",
+  "nature": "cont"
+ },
+ {
+  "slug": "co-duoi-nheo",
+  "group": "price",
+  "name": "Banderín",
+  "en": "Pennant",
+  "tin": 2,
+  "identify": "Tras un repunte fuerte, el rango se estrecha en un pequeño triángulo convergente.",
+  "meaning": "Ambos bandos se equilibran brevemente y el rango se comprime antes de continuar en la dirección original.",
+  "caution": "A diferencia de la Bandera alcista, el rango CONVERGE en lugar de ir en paralelo. Cuanto más larga es la compresión, más brusca es la ruptura.",
+  "neck": null,
+  "path": [
+   15,
+   78,
+   52,
+   72,
+   58,
+   68,
+   62,
+   66,
+   95
+  ],
+  "xw": [
+   0.9,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   1
+  ],
+  "lv": [
+   68,
+   56,
+   98
+  ],
+  "tl": [
+   [
+    1,
+    78,
+    7,
+    66,
+    "h"
+   ],
+   [
+    2,
+    52,
+    6,
+    62,
+    "l"
+   ]
+  ],
+  "dir": "long",
+  "nature": "cont"
+ },
+ {
+  "slug": "tam-giac-tang",
+  "group": "price",
+  "name": "Triángulo ascendente",
+  "en": "Ascending Triangle",
+  "tin": 3,
+  "identify": "Un borde superior plano (resistencia firme) con mínimos cada vez más altos que forman un borde inferior ascendente.",
+  "meaning": "Los compradores están dispuestos a pagar precios más altos en cada oscilación, apretando el precio contra la resistencia.",
+  "caution": "Se necesitan al menos dos toques de la resistencia y dos mínimos ascendentes. Entre con un cierre POR ENCIMA del borde plano.",
+  "neck": 70,
+  "path": [
+   25,
+   70,
+   42,
+   70,
+   52,
+   70,
+   58,
+   92
+  ],
+  "xw": [
+   0.8,
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   1
+  ],
+  "lv": [
+   72,
+   55,
+   96
+  ],
+  "tl": [
+   [
+    1,
+    70,
+    5,
+    70,
+    "h"
+   ],
+   [
+    2,
+    42,
+    6,
+    58,
+    "l"
+   ]
+  ],
+  "dir": "long",
+  "nature": "cont"
+ },
+ {
+  "slug": "tam-giac-giam",
+  "group": "price",
+  "name": "Triángulo descendente",
+  "en": "Descending Triangle",
+  "tin": 3,
+  "identify": "Un borde inferior plano (soporte firme) con máximos cada vez más bajos que forman un borde superior descendente.",
+  "meaning": "Los vendedores aceptan precios más bajos en cada oscilación, apretando el precio contra el soporte.",
+  "caution": "Cuantas más veces se prueba el soporte, más probable es que se rompa: lo contrario de la intuición del “soporte fuerte”.",
+  "neck": 30,
+  "path": [
+   75,
+   30,
+   58,
+   30,
+   48,
+   30,
+   42,
+   8
+  ],
+  "xw": [
+   0.8,
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   1
+  ],
+  "lv": [
+   28,
+   45,
+   4
+  ],
+  "tl": [
+   [
+    1,
+    30,
+    5,
+    30,
+    "l"
+   ],
+   [
+    2,
+    58,
+    6,
+    42,
+    "h"
+   ]
+  ],
+  "dir": "short",
+  "nature": "cont"
+ }
+]

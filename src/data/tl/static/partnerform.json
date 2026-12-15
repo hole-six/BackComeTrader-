@@ -1,0 +1,60 @@
+{
+ "copy": {
+  "locale": "tl",
+  "legend": "Ikaw ay",
+  "types": [
+   {
+    "key": "kol",
+    "label": "KOL / Creator"
+   },
+   {
+    "key": "community",
+    "label": "May-ari ng Komunidad"
+   },
+   {
+    "key": "ib",
+    "label": "IB / Sub-IB"
+   },
+   {
+    "key": "edu",
+    "label": "Educator"
+   },
+   {
+    "key": "other",
+    "label": "Iba Pa"
+   }
+  ],
+  "name": "Buong Pangalan",
+  "namePh": "Alex Morgan",
+  "email": "Email",
+  "emailPh": "you@email.com",
+  "phone": "Numero ng Telepono",
+  "phonePh": "+1 555 123 4567",
+  "telegram": "Telegram (Kung Mayroon)",
+  "telegramPh": "@username",
+  "submit": "Ipadala ang Application",
+  "sending": "Ipinapadala…",
+  "note": [
+   "Tingnan kung paano namin pinangangasiwaan ang iyong data sa aming ",
+   {
+    "href": "/tl/privacy-policy",
+    "text": "Patakaran sa Privacy"
+   },
+   "."
+  ],
+  "okTitle": "Natanggap ang Application",
+  "okText": "Makikipag-ugnayan sa iyo ang partner team ng BackComTrader sa Telegram o sa email.",
+  "okMore": [
+   "Gusto ng mas mabilis na sagot? Mag-message sa ",
+   {
+    "href": "/tl/go/telegram",
+    "text": "@backcomtrader_vn sa Telegram"
+   },
+   "."
+  ],
+  "errInvalid": "Pakisuri ang iyong pangalan, email at numero ng telepono.",
+  "errTooMany": "Ilang request ang naipadala mo ngayon lang. Subukan po ulit pagkalipas ng ilang minuto o mag-message sa @backcomtrader_vn sa Telegram.",
+  "errFailed": "Hindi namin ito naipadala. Subukan po ulit o mag-message sa @backcomtrader_vn sa Telegram.",
+  "exchangePrefix": "Partner"
+ }
+}

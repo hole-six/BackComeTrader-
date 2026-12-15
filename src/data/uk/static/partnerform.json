@@ -1,0 +1,60 @@
+{
+ "copy": {
+  "locale": "uk",
+  "legend": "Хто ви",
+  "types": [
+   {
+    "key": "kol",
+    "label": "KOL / автор контенту"
+   },
+   {
+    "key": "community",
+    "label": "Власник спільноти"
+   },
+   {
+    "key": "ib",
+    "label": "IB / Sub-IB"
+   },
+   {
+    "key": "edu",
+    "label": "Викладач"
+   },
+   {
+    "key": "other",
+    "label": "Інше"
+   }
+  ],
+  "name": "Прізвище та ім’я",
+  "namePh": "Олексій Мороз",
+  "email": "Електронна пошта",
+  "emailPh": "you@email.com",
+  "phone": "Номер телефону",
+  "phonePh": "+1 555 123 4567",
+  "telegram": "Telegram (за наявності)",
+  "telegramPh": "@username",
+  "submit": "Надіслати заявку",
+  "sending": "Надсилання…",
+  "note": [
+   "Дізнайтеся, як ми обробляємо ваші дані, у нашій ",
+   {
+    "href": "/uk/privacy-policy",
+    "text": "Політиці конфіденційності"
+   },
+   "."
+  ],
+  "okTitle": "Заявку отримано",
+  "okText": "Партнерська команда BackComTrader зв’яжеться з вами через Telegram або електронною поштою.",
+  "okMore": [
+   "Хочете швидшої відповіді? Напишіть ",
+   {
+    "href": "/uk/go/telegram",
+    "text": "@backcomtrader_vn у Telegram"
+   },
+   "."
+  ],
+  "errInvalid": "Перевірте ім’я, електронну пошту та номер телефону.",
+  "errTooMany": "Ви щойно надіслали кілька запитів. Спробуйте ще раз за кілька хвилин або напишіть @backcomtrader_vn у Telegram.",
+  "errFailed": "Не вдалося надіслати заявку. Спробуйте ще раз або напишіть @backcomtrader_vn у Telegram.",
+  "exchangePrefix": "Партнер"
+ }
+}

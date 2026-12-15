@@ -1,0 +1,39 @@
+{
+ "copy": {
+  "locale": "fa",
+  "legend": "نقش شما",
+  "types": [
+   {"key": "kol", "label": "اینفلوئنسر / تولیدکننده محتوا"},
+   {"key": "community", "label": "مدیر کامیونیتی"},
+   {"key": "ib", "label": "IB / Sub-IB"},
+   {"key": "edu", "label": "مدرس"},
+   {"key": "other", "label": "سایر"}
+  ],
+  "name": "نام و نام خانوادگی",
+  "namePh": "علی رضایی",
+  "email": "ایمیل",
+  "emailPh": "you@email.com",
+  "phone": "شماره تلفن",
+  "phonePh": "+1 555 123 4567",
+  "telegram": "Telegram (در صورت وجود)",
+  "telegramPh": "@username",
+  "submit": "ارسال درخواست",
+  "sending": "در حال ارسال…",
+  "note": [
+   "درباره نحوه مدیریت داده‌های شما بیشتر بخوانید: ",
+   {"href": "/fa/privacy-policy", "text": "سیاست حفظ حریم خصوصی"},
+   "."
+  ],
+  "okTitle": "درخواست شما دریافت شد",
+  "okText": "تیم شرکای BackComTrader از طریق Telegram یا ایمیل با شما تماس خواهد گرفت.",
+  "okMore": [
+   "پاسخ سریع‌تر می‌خواهید؟ پیام دهید به ",
+   {"href": "/fa/go/telegram", "text": "@backcomtrader_vn در Telegram"},
+   "."
+  ],
+  "errInvalid": "لطفاً نام، ایمیل و شماره تلفن خود را بررسی کنید.",
+  "errTooMany": "چند درخواست پشت‌سرهم ارسال کردید. چند دقیقه دیگر دوباره تلاش کنید یا در Telegram به @backcomtrader_vn پیام دهید.",
+  "errFailed": "ارسال انجام نشد. لطفاً دوباره تلاش کنید یا در Telegram به @backcomtrader_vn پیام دهید.",
+  "exchangePrefix": "شریک"
+ }
+}

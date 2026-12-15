@@ -1,0 +1,223 @@
+{
+ "title": "Calculator voor positiegrootte: goud en Forex, 1%-regel | BackComTrader",
+ "description": "Gratis calculator voor positiegrootte voor goud (XAUUSD) en Forex: stel 1% of een eigen risico in, voer de stop in pips of koers in en ontvang lots die voor de veiligheid naar beneden worden afgerond.",
+ "crumbs": [
+  {
+   "label": "Home",
+   "href": "/nl"
+  },
+  {
+   "label": "Tools",
+   "href": "/nl/tools"
+  },
+  {
+   "label": "Calculator voor positiegrootte – 1%-risicoregel",
+   "href": null
+  }
+ ],
+ "crumbAria": "Tools",
+ "h1": "Calculator voor positiegrootte – 1%-risicoregel",
+ "badge": "",
+ "lead": "Gratis calculator voor positiegrootte: voer saldo, risico-% en stop-loss in en ontvang de exacte lotgrootte, pipwaarde en het verlies bij de stop voor EURUSD, USDJPY, goud en de belangrijkste valutaparen.",
+ "howto": {
+  "label": "Zo gebruikt u het",
+  "href": "#how-to-use"
+ },
+ "toolAttr": "position-size-calculator",
+ "guide": {
+  "id": "how-to-use",
+  "h2": "Zo gebruikt u de calculator voor positiegrootte",
+  "intro": [
+   "<p>Deze calculator voor lotgrootte berekent hoeveel lots u moet traden, zodat u, als de koers uw stop-loss raakt, precies het aandeel van uw account verliest dat u hebt gekozen. Vul de invoer links in en het resultaat rechts wordt bijgewerkt terwijl u typt – er is geen berekenknop en een volledige berekening duurt minder dan een minuut.</p>"
+  ],
+  "steps": [
+   {
+    "num": "01",
+    "h3": "Voer uw accountsaldo in",
+    "html": "<p>Typ uw huidige saldo in Amerikaanse dollars in het veld <strong>Accountsaldo</strong>, bijvoorbeeld 10000 of 10,000. Gebruik het saldo dat u nu hebt in plaats van het bedrag waarmee u begon, zodat uw positiegrootte tijdens een drawdown vanzelf kleiner wordt.</p>",
+    "img": "/anh/cong-cu/position-size-calculator-enter-account-balance-1280.webp",
+    "alt": "Invoervelden van de calculator met het veld Accountsaldo dat $10,000 toont, groen omlijnd en genummerd met 1",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "02",
+    "h3": "Kies uw risico per trade",
+    "html": "<p>Tik onder <strong>Risico per trade</strong> op <strong>0.5%</strong>, <strong>1%</strong>, <strong>2%</strong> of <strong>3%</strong>, of typ een ander getal in het vak met het %-teken. Alles boven 2% geeft een waarschuwing voor hoog risico.</p>",
+    "img": "/anh/cong-cu/position-size-calculator-choose-1-percent-risk-1280.webp",
+    "alt": "Rij Risico per trade met de knoppen 0.5%, 1%, 2% en 3% en het %-vak, met 1% geselecteerd, omlijnd en genummerd met 2",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "03",
+    "h3": "Kies het instrument",
+    "html": "<p>Selecteer onder <strong>Instrument</strong> een van de acht symbolen: EURUSD, GBPUSD, AUDUSD, NZDUSD, USDJPY, USDCHF, USDCAD of XAUUSD (goud, de standaardkeuze). Voor USDJPY, USDCHF en USDCAD verschijnt een vak <strong>Huidige koers</strong> – voer de live koers van uw platform in, want de <a href=\"/nl/what-is-a-pip-in-forex\">pipwaarde</a> van die paren beweegt mee met de wisselkoers.</p>",
+    "img": "/anh/cong-cu/position-size-calculator-usdjpy-current-price-1280.webp",
+    "alt": "Instrument ingesteld op USDJPY en het vak Huidige koers (USDJPY) met 150.00, beide omlijnd en genummerd met 3",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "04",
+    "h3": "Stel de afstand van uw stop-loss in",
+    "html": "<p>Kies onder <strong>Stop-loss</strong> voor <strong>In pips</strong> en typ de afstand, of kies <strong>Op koers</strong> en vul <strong>Entry</strong> en <strong>Stop</strong> in, zodat de calculator de afstand meet. Bij goud is één pip $0.10 aan koers, dus een stop op $5 afstand van de entry is 50 pips.</p>",
+    "img": "/anh/cong-cu/position-size-calculator-gold-stop-by-price-1280.webp",
+    "alt": "Stop-loss ingesteld op Op koers voor goud XAUUSD: Entry 4000.00 en Stop 3995.00, een afstand van $5, omlijnd en genummerd met 4",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "05",
+    "h3": "Lees het resultaat en plaats de trade",
+    "html": "<p>Het grote getal onder <strong>Positiegrootte</strong> is de lotgrootte die u bij uw broker invoert, naar beneden afgerond op 0.01 zodat u nooit boven uw risico uitkomt. Met de standaardwaarden ($10,000, 1% risico, XAUUSD, stop van 50 pips) toont het 0.20 lots, met een <strong>Risicobedrag</strong> van $100.00, een <strong>Pipwaarde</strong> voor de hele positie van $2.00 en <strong>Verlies als de stop wordt geraakt</strong> van $100.00.</p>",
+    "img": "/anh/cong-cu/position-size-calculator-default-result-0-20-lots-1280.webp",
+    "alt": "Resultaatkaart met de standaardwaarden: 0.20 lots (20.00 oz), Risicobedrag $100.00, Pipwaarde $2.00, Verlies als de stop wordt geraakt $100.00",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "06",
+    "h3": "Handel naar eventuele waarschuwingen",
+    "html": "<p>Een waarschuwing onder het resultaat wijst op een ontbrekende invoer, een risico boven 2% of een grootte onder 0.01 lot – het minimum bij de meeste brokers. Sla onder het minimum de trade over of stort extra geld bij; zet de stop alleen strakker als de grafiek een dichterbij gelegen niveau echt rechtvaardigt.</p>",
+    "img": "/anh/cong-cu/position-size-calculator-below-minimum-lot-warning-1280.webp",
+    "alt": "Resultaatkaart voor een saldo van $200 bij 1% risico met een goudstop van 50 pips: 0.00 lots en een waarschuwing voor minder dan 0.01 lot, genummerd met 6",
+    "w": "1280",
+    "h": "800"
+   }
+  ],
+  "tipsLabel": "Tips",
+  "tips": "<li>De resultaten zijn exclusief spread, swap en slippage. Wilt u het strikt doen, tel dan de gebruikelijke spread van uw broker op bij de stop voordat u die invoert: een stop van 20 pips met een spread van 1.5 pips wordt 21.5.</li><li>Meerdere USD-paren die in dezelfde richting openen – zeg long op EURUSD, GBPUSD en AUDUSD – zijn samen één gok op de dollar. Verdeel uw risico over de groep in plaats van op elk paar 1% te riskeren; zie <a href=\"/nl/forex-money-management-1-percent-rule-lot-size\">de 1%-regel en de formule voor lotgrootte</a>.</li><li>Wat u invoert blijft behouden wanneer u wisselt tussen <strong>In pips</strong> en <strong>Op koers</strong> of tussen symbolen, en de <strong>Huidige koers</strong> wordt per paar onthouden – werk die bij zodra de markt flink is bewogen.</li><li>De lotgrootte bepaalt ook uw rebate, omdat rebates per gesloten lot worden uitbetaald, bij winnende en verliezende trades. De <a href=\"/nl/so-sanh-hoan-phi-cac-san\">vergelijkingstabel voor Forex-rebates</a> toont het hoofdtarief per lot bij elke broker.</li>"
+ },
+ "tocTitle": "Inhoudsopgave",
+ "article": "<div>\n\n<h2 id=\"what-is-the-1-rule\">Wat is de 1%-regel?</h2>\n\n<p>De 1%-regel zegt dat <b>geen enkele trade u meer mag kosten dan 1% van uw accountsaldo</b> als de koers uw stop-loss raakt. Bij een account van $10,000 mag één verliezende trade niet meer dan $100 bedragen – of u nu EURUSD of goud tradet, en of uw stop 15 pips of 150 pips ver weg staat.</p>\n\n<p>Dit is het deel dat de meeste mensen omgekeerd zien: de regel <b>vertelt u niet hoeveel lots u moet traden</b>. De lotgrootte is de <em>uitkomst</em>, berekend uit drie invoerwaarden: saldo, risicopercentage en stopafstand. Een bredere stop geeft een kleinere positie, en andersom. Precies die relatie houdt het verlies van elke trade gelijk bij heel verschillende setups.</p>\n\n<div>\n<p><b>Met een vaste lotgrootte traden is de allerbekendste fout.</b> Als elke trade 0.5 lots is, verliest een stop van 20 pips $100 terwijl een stop van 100 pips $500 verliest. Zelfde account, dezelfde “strategie”, vijf keer zoveel risico.</p>\n</div>\n\n<h2 id=\"the-position-size-formula\">De formule voor positiegrootte</h2>\n\n<p>De hele berekening bestaat uit drie stappen:</p>\n\n<div>\n1. Risicobedrag      = Saldo × Risico %<br>\n2. Verlies per 1 lot = Stop in pips × Pipwaarde<br>\n3. Positiegrootte    = Risicobedrag ÷ Verlies per 1 lot\n</div>\n\n<p>Stap 1 en 3 zijn eenvoudige rekenkunde. Alle moeilijkheid zit in stap 2 – de <b>pipwaarde</b> – en daar gaan de meeste berekeningen mis.</p>\n\n<h2 id=\"pip-value-by-instrument\">Pipwaarde per instrument</h2>\n\n<p>De pipwaarde van <b>één standaardlot</b> hangt ervan af aan welke kant van het paar de USD staat:</p>\n\n<div>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>Instrument</th><th>1 pip</th><th>Pipwaarde / lot</th><th>Vast?</th></tr>\n</thead>\n<tbody>\n<tr><td>EURUSD, GBPUSD, AUDUSD, NZDUSD</td><td>0.0001</td><td><b>$10.00</b></td><td>Vast</td></tr>\n<tr><td>USDJPY</td><td>0.01</td><td><b>$6.67</b> (bij 150.00)</td><td>Beweegt met de koers</td></tr>\n<tr><td>USDCHF</td><td>0.0001</td><td><b>$11.36</b> (bij 0.8800)</td><td>Beweegt met de koers</td></tr>\n<tr><td>USDCAD</td><td>0.0001</td><td><b>$7.25</b> (bij 1.3800)</td><td>Beweegt met de koers</td></tr>\n<tr><td>XAUUSD (goud)</td><td>0.1</td><td><b>$10.00</b></td><td>Vast</td></tr>\n</tbody>\n</table></div>\n</div>\n\n<p><b>Waarom zijn sommige vast en andere niet?</b> Winst en verlies ontstaan altijd in de <em>koersvaluta</em> (quote currency) – de valuta rechts in het paar. Bij EURUSD is de koersvaluta al USD, dus omrekenen is niet nodig: 0.0001 × 100,000 = precies $10. Bij USDJPY ontstaan winst en verlies (P&amp;L) in yen (0.01 × 100,000 = ¥1,000) en moeten die door de USDJPY-koers worden gedeeld om bij USD uit te komen – en die koers blijft bewegen.</p>\n\n<p>Daarom vraagt de calculator hierboven alleen om de <b>huidige koers</b> wanneer u USDJPY, USDCHF of USDCAD selecteert. De andere vier paren en goud hebben die niet nodig, omdat het resultaat niet van de koers afhangt.</p>\n\n<h3>Goud is een bijzonder geval</h3>\n\n<p>Goud zorgt voor de meeste verwarring, omdat mensen de “pip” van goud verschillend definiëren. De betrouwbare aanpak is om <b>pips helemaal los te laten en te werken met de afstand in koers</b>:</p>\n\n<div>\n1 lot goud = 100 oz<br>\nKoers beweegt $1.00  →  P&amp;L = 100 × 1 = $100<br>\nKoers beweegt $0.10 (1 pip)  →  P&amp;L = $10\n</div>\n\n<p>Een stop van $5.00 op 0.2 lots kost dus 0.2 × 100 oz × $5.00 = <b>$100</b>. De calculator hierboven accepteert entry- en stopkoersen rechtstreeks, dus u hoeft zelf nooit naar pips om te rekenen.</p>\n\n<h2 id=\"three-worked-examples\">Drie uitgewerkte voorbeelden</h2>\n\n<div>\n<h3>Voorbeeld 1 – EURUSD, account van $5,000</h3>\n<p>1% risico, stop van 25 pips.</p>\n<p>Risicobedrag = 5,000 × 1% = <b>$50</b><br>\nVerlies per lot = 25 × $10 = <b>$250</b><br>\nPositiegrootte = 50 ÷ 250 = <b>0.20 lots</b></p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/position-size-calculator-example-eurusd-5000-25-pips-1280.webp\" width=\"1280\" height=\"646\" alt=\"Calculator voor positiegrootte ingesteld op EURUSD, saldo van $5,000, 1% risico en een stop van 25 pips, met 0.20 lots, pipwaarde $2.00 en verlies als de stop wordt geraakt $50.00\"><figcaption>Voorbeeld 1 ingevoerd in de calculator: EURUSD, $5,000, 1% risico en een stop van 25 pips leveren 0.20 lots op, met precies $50.00 verlies als de stop wordt geraakt.</figcaption></figure>\n</div>\n\n<div>\n<h3>Voorbeeld 2 – goud XAUUSD, account van $10,000</h3>\n<p>1% risico, stop op $6.00 afstand van de entry (60 pips).</p>\n<p>Risicobedrag = 10,000 × 1% = <b>$100</b><br>\nVerlies per lot = 60 × $10 = <b>$600</b><br>\nPositiegrootte = 100 ÷ 600 = 0.1667 → naar beneden afgerond op <b>0.16 lots</b></p>\n<p>Let op de afrondingsrichting: 0.1667 moet naar beneden naar 0.16, niet naar boven naar 0.17. Met 0.17 lots zou u $102 verliezen – al meer dan het plafond van 1% dat u zelf hebt gesteld.</p>\n</div>\n\n<div>\n<h3>Voorbeeld 3 – USDJPY op 149.50, account van $3,000</h3>\n<p>1% risico, stop van 30 pips.</p>\n<p>Risicobedrag = 3,000 × 1% = <b>$30</b><br>\nPipwaarde = 0.01 × 100,000 ÷ 149.50 = <b>$6.69</b><br>\nVerlies per lot = 30 × 6.69 = <b>$200.70</b><br>\nPositiegrootte = 30 ÷ 200.70 = 0.1495 → <b>0.14 lots</b></p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/position-size-calculator-example-usdjpy-149-50-30-pips-1280.webp\" width=\"1280\" height=\"765\" alt=\"Calculator voor positiegrootte ingesteld op USDJPY met een huidige koers van 149.50, saldo van $3,000, 1% risico en een stop van 30 pips, met 0.14 lots (14,000 USD)\"><figcaption>Voorbeeld 3 in de calculator: kies USDJPY, voer 149.50 in als huidige koers en een stop van 30 pips, en het resultaat is dezelfde 0.14 lots als bij de berekening met de hand.</figcaption></figure>\n</div>\n\n<h2 id=\"using-it-as-a-pip-value-and-pip-risk-calculator\">Gebruik als pipwaarde- en piprisicocalculator</h2>\n\n<p>De vier regels onder het resultaat beantwoorden de vragen waarvoor een piprisicocalculator meestal wordt geopend. <b>Risicobedrag</b> is uw saldo vermenigvuldigd met uw risicopercentage. <b>Pipwaarde</b> is wat één pip waard is <em>bij de zojuist berekende grootte</em>, niet per standaardlot – het laat zien hoeveel elke pip beweging aan deze specifieke trade toevoegt of ervan afhaalt. <b>Stopafstand</b> herhaalt uw stop en <b>Verlies als de stop wordt geraakt</b> is de pipwaarde vermenigvuldigd met het aantal pips tot uw stop, bij de afgeronde lotgrootte.</p>\n\n<p>Neem Voorbeeld 1 hierboven: EURUSD, $5,000, 1% risico, stop van 25 pips. De calculator geeft <b>0.20 lots</b>, een pipwaarde van <b>$2.00</b> en een verlies als de stop wordt geraakt van <b>$50.00</b> – precies het risicobedrag, omdat 0.20 niet hoefde te worden afgerond. In Voorbeeld 2 (goud, stop van 60 pips) is de grootte 0.16 lots, de pipwaarde $1.60 en het verlies als de stop wordt geraakt <b>$96.00</b>, vier dollar onder het risicobedrag van $100. Dat verschil is het naar beneden afronden aan het werk: de grootte waarmee u tradet riskeert altijd het ingestelde percentage of minder, nooit meer.</p>\n\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/position-size-calculator-example-gold-60-pips-0-16-lots-1280.webp\" width=\"1280\" height=\"646\" alt=\"Calculator voor positiegrootte ingesteld op XAUUSD, saldo van $10,000, 1% risico en een stop van 60 pips, met 0.16 lots, pipwaarde $1.60 en verlies als de stop wordt geraakt $96.00\"><figcaption>Voorbeeld 2 in de calculator: een stop van 60 pips op goud geeft 0.16 lots, een pipwaarde van $1.60 en een verlies van $96.00 als de stop wordt geraakt, net onder het risicobedrag van $100.</figcaption></figure>\n\n<p>U kunt de tool ook gebruiken om een positie te controleren die u al hebt. Voer de stop in die u werkelijk hebt en vergelijk de voorgestelde grootte met de grootte op uw platform. Is de uwe groter, dan is uw werkelijke risico per trade groter dan het percentage dat u wilde nemen, precies in dezelfde verhouding.</p>\n\n<h2 id=\"lot-size-calculator-quick-reference\">Snelle referentie voor de calculator voor lotgrootte</h2>\n\n<p>EURUSD, GBPUSD, AUDUSD, NZDUSD en goud hebben allemaal dezelfde pipwaarde – $10 per standaardlot – dus één tabel dekt alle vijf. Dit zijn de groottes die de calculator geeft bij <b>1% risico</b>, naar beneden afgerond op 0.01 lot:</p>\n\n<div>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>Saldo</th><th>Stop van 10 pips</th><th>Stop van 20 pips</th><th>Stop van 30 pips</th><th>Stop van 50 pips</th></tr>\n</thead>\n<tbody>\n<tr><td>$500</td><td>0.05</td><td>0.02</td><td>0.01</td><td>0.01</td></tr>\n<tr><td>$1,000</td><td>0.10</td><td>0.05</td><td>0.03</td><td>0.02</td></tr>\n<tr><td>$5,000</td><td>0.50</td><td>0.25</td><td>0.16</td><td>0.10</td></tr>\n<tr><td>$10,000</td><td>1.00</td><td>0.50</td><td>0.33</td><td>0.20</td></tr>\n<tr><td>$25,000</td><td>2.50</td><td>1.25</td><td>0.83</td><td>0.50</td></tr>\n</tbody>\n</table></div>\n</div>\n\n<p>Twee patronen vallen op. Een stop die twee keer zo groot is, halveert de grootte; dat is precies het punt van dimensioneren op risico in plaats van een vaste lotgrootte te hanteren. En kleine accounts raken snel de ondergrens van 0.01 lot: bij $500 geven een stop van 30 pips en een stop van 50 pips dezelfde 0.01 lot, dus de trade met 30 pips riskeert eigenlijk minder dan 1%. Voor elk ander saldo, risiconiveau of instrument doet de calculator hierboven dezelfde berekening terwijl u typt.</p>\n\n<h3>Standaard-, mini- en microlots</h3>\n\n<p>De calculator geeft antwoord in standaardlots met twee decimalen, het formaat dat MT4 en MT5 in het volumevak verwachten. <b>1.00 lot</b> is 100,000 eenheden van de basisvaluta (een standaardlot), <b>0.10</b> is 10,000 eenheden (een minilot) en <b>0.01</b> is 1,000 eenheden (een microlot, de kleinste grootte die de meeste brokers accepteren). De regel onder het resultaat rekent de grootte voor u om naar eenheden – 0.20 lot EURUSD verschijnt als 20,000 EUR en 0.20 lot goud als 20.00 oz. Voor de volledige achtergrond, zie <a href=\"/nl/lot-size-in-forex-standard-micro-guide\">uitleg over lotgrootte in Forex</a> en <a href=\"/nl/what-is-a-pip-in-forex\">wat een pip is en hoe de pipwaarde wordt berekend</a>.</p>\n\n<h2 id=\"a-pre-trade-checklist\">Checklist vóór de trade</h2>\n\n<p>De calculator doet één ding: de trade dimensioneren op uw risico. Vier controles eromheen houden dat getal eerlijk:</p>\n\n<ol>\n<li><b>Plaats eerst de stop.</b> Zet hem waar het handelsidee ontkracht is, bijvoorbeeld voorbij een swing high of low of een veelvoud van de average true range, en bepaal pas daarna de positiegrootte. De handleiding over <a href=\"/nl/how-to-set-stop-loss-invalidation-atr\">een stop-loss instellen op basis van invalidatie en ATR</a> legt uit hoe.</li>\n<li><b>Houd rekening met de spread.</b> Een long positie wordt gesloten tegen de bid, dus een ruime spread brengt uw stop feitelijk dichterbij. Zie <a href=\"/nl/what-is-forex-spread\">wat de Forex-spread bepaalt</a>.</li>\n<li><b>Controleer de margin.</b> De calculator dimensioneert risico, niet margin. Zorg dat uw account de positie kan dragen bij uw hefboom; <a href=\"/nl/how-to-calculate-margin-forex-xauusd\">hoe u de margin berekent</a> loopt dit door, inclusief goud.</li>\n<li><b>Kijk naar de kalender.</b> Een stop die voor normale omstandigheden is gedimensioneerd, kan door een publicatie met grote impact zoals NFP of CPI worden overgeslagen, waarna de uitvoering voorbij die stop landt. De <a href=\"/nl/tools/economic-calendar\">economische kalender</a> laat zien wat er komt.</li>\n</ol>\n\n<h2 id=\"why-1-and-not-5\">Waarom 1% en niet 5%?</h2>\n\n<p>Omdat reeksen verliezen een zekerheid zijn, geen zeldzaam gevaar. Een systeem dat 50% van de tijd wint, rijgt toch 8–10 verliezen op rij aaneen als u er lang genoeg mee tradet. Dit blijft er na zo’n reeks van het account over:</p>\n\n<div>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>Risico per trade</th><th>Na 10 verliezen</th><th>Na 20 verliezen</th></tr>\n</thead>\n<tbody>\n<tr><td><b>1%</b></td><td>−9.6%</td><td>−18.2%</td></tr>\n<tr><td>2%</td><td>−18.3%</td><td>−33.2%</td></tr>\n<tr><td>5%</td><td>−40.1%</td><td>−64.2%</td></tr>\n<tr><td>10%</td><td>−65.1%</td><td>−87.8%</td></tr>\n</tbody>\n</table></div>\n</div>\n\n<p>Het belangrijkere getal loopt de andere kant op – <b>een verlies terugverdienen vereist een grotere winst dan het verlies zelf</b>, en het verschil groeit snel:</p>\n\n<div>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>Drawdown</th><th>Winst nodig om break-even te komen</th></tr>\n</thead>\n<tbody>\n<tr><td>10%</td><td>11.1%</td></tr>\n<tr><td>20%</td><td>25.0%</td></tr>\n<tr><td>30%</td><td>42.9%</td></tr>\n<tr><td>50%</td><td><b>100%</b></td></tr>\n<tr><td>70%</td><td><b>233%</b></td></tr>\n</tbody>\n</table></div>\n</div>\n\n<p>Bij 1% is het slechtste geval in de eerste tabel −18.2%, waarvoor een winst van 22.2% nodig is om te herstellen – volkomen haalbaar. Bij 10% laten twintig verliezen u 87.8% lager achter, met <b>720%</b> nodig om alleen al break-even te komen. Dat is het pleidooi voor 1%: niet dat het het account snel laat groeien, maar dat het u lang genoeg in het spel houdt om uw edge zichtbaar te laten worden.</p>\n\n<h2 id=\"four-common-mistakes\">Vier veelgemaakte fouten</h2>\n\n<ol>\n<li><b>De lotgrootte kiezen vóór de stop.</b> De juiste volgorde is omgekeerd: plaats de stop waar de marktstructuur zegt dat hij hoort en bepaal daarna de positiegrootte op uw risico.</li>\n<li><b>Een percentage van het startsaldo riskeren.</b> Gebruik het <em>huidige</em> saldo. Naarmate het account krimpt, worden de positiegroottes kleiner – een automatische rem op reeksen verliezen.</li>\n<li><b>Spread en swap negeren.</b> Een stop van 20 pips met een spread van 2 pips is in werkelijkheid een verlies van 22 pips, 110% van uw bedoelde risico. Houdt u de positie een nacht aan, dan komt er swap bij.</li>\n<li><b>Gecorreleerde trades opstapelen.</b> Long op EURUSD, GBPUSD en AUDUSD zijn allemaal short-USD-posities. Op elk tegelijk 1% riskeren betekent ongeveer 3% op één scenario van “USD wordt sterker”.</li>\n</ol>\n\n<h2 id=\"how-rebates-change-the-maths\">Hoe rebates de rekensom veranderen</h2>\n\n<p>Uw positiegrootte bepaalt ook de rebate die u verdient, omdat rebates per lot worden uitbetaald. Twee traders met dezelfde strategie en hetzelfde risico van 1% eindigen de maand verschillend als de ene een deel van de handelskosten terugkrijgt en de andere niet.</p>\n\n<p>Voor een actieve trader is dit geen afrondingsfout: rebates lopen op met het volume, ongeacht of een trade wint of verliest. <a href=\"/nl/broker\">Vergelijk rebatetarieven per broker</a> om te zien wat u mogelijk laat liggen.</p>\n\n<p>Om er een bedrag aan te hangen, vermenigvuldigt u de lots die u in een typische maand tradet met het tarief per lot voor het instrument waarin u tradet. De <a href=\"/nl/so-sanh-hoan-phi-cac-san\">vergelijkingstabel voor Forex-rebates</a> toont het hoofdtarief per lot bij elke broker en de <a href=\"/nl/forex-rebate-calculator-per-lot-monthly\">handleiding voor de Forex-rebatecalculator</a> werkt de maandelijkse berekening uit. Niets hiervan verandert de regel voor dimensioneren: een rebate verlaagt de kosten van trades die u toch al zou nemen en is nooit een reden om met een grotere grootte te traden dan uw risico toestaat.</p>\n\n</div>",
+ "faq": {
+  "id": "cau-hoi-thuong-gap",
+  "h2": "Veelgestelde vragen",
+  "items": [
+   {
+    "q": "Werkt de 1%-regel op kleine accounts?",
+    "a": "Ja, met één beperking: het minimale lot van de broker. Een account van $200 met 1% risico kan maar $2 per trade verliezen – op EURUSD met een stop van 20 pips komt dat neer op 0.01 lot, precies het minimum dat de meeste brokers toestaan. Onder die drempel moet u de stop strakker zetten, meer dan 1% risico accepteren of geld bijstorten. De calculator hierboven waarschuwt u wanneer u dit punt raakt."
+   },
+   {
+    "q": "Moet ik 1% of 2% gebruiken?",
+    "a": "1% is de veilige standaard voor bijna iedereen. 2% wordt verdedigbaar zodra u echte statistieken hebt uit enkele honderden eigen trades en uw langste historische reeks verliezen kent. Boven 2% gokken de meeste traders eerder dan dat ze risico beheren."
+   },
+   {
+    "q": "Hoe ver moet mijn stop staan?",
+    "a": "Waar de marktstructuur hem neerlegt – onder de recente swing low, boven de recente swing high of buiten de normale range van uw timeframe – niet op een rond getal dat is gekozen voor gemakkelijk rekenen. Een stop strakker zetten alleen om een grotere positie te rechtvaardigen is de snelste weg naar herhaaldelijk uitgestopt worden."
+   },
+   {
+    "q": "Houdt deze calculator rekening met de spread?",
+    "a": "Nee. Hij geeft de theoretische grootte voor de stopafstand die u invoert. Wilt u het strikt doen, tel dan de gemiddelde spread van uw broker op bij de stop voordat u die invoert – een stop van 20 pips met een spread van 1.5 pips wordt 21.5."
+   },
+   {
+    "q": "Wat als mijn account niet in USD is?",
+    "a": "De calculator gaat uit van een USD-account. Is het uwe in een andere valuta – euro’s, ponden, Filipijnse peso’s, roepies of iets anders – reken het saldo dan om naar USD tegen de koers van vandaag voordat u het invoert; de berekende lotgrootte klopt nog steeds, omdat lots niet afhangen van de valuta van uw account."
+   },
+   {
+    "q": "Kan ik crosskoersparen zoals EURJPY of GBPJPY dimensioneren?",
+    "a": "Niet bij naam – de lijst bevat acht instrumenten – maar yencrosses werken met één vervanging. Kies USDJPY, typ de huidige USDJPY-koers (niet de EURJPY-koers) in het vak Huidige koers en voer uw stop in pips in. Een pip op elk yenpaar is ¥1,000 per standaardlot waard, omgerekend naar dollars tegen de USDJPY-koers, dus de lotgrootte komt goed uit; alleen de eenhedenregel eronder noemt de verkeerde valuta. Dezelfde vervanging werkt voor frankcrosses met USDCHF en voor crosses met de Canadese dollar met USDCAD."
+   },
+   {
+    "q": "Waarom ligt het verlies als de stop wordt geraakt onder mijn risicobedrag?",
+    "a": "Omdat de lotgrootte naar beneden wordt afgerond op twee decimalen. In Voorbeeld 2 is het exacte antwoord 0.1667 lots; de calculator toont 0.16, dus als de stop volledig wordt geraakt kost dat $96.00 in plaats van de begrote $100. Naar boven afronden op 0.17 zou $102 kosten en de limiet doorbreken die u hebt ingesteld. Het verschil is het grootst bij kleine accounts, waar een honderdste lot een groter deel van de hele positie is."
+   }
+  ]
+ },
+ "app": {
+  "eyebrow": "BackComTrader-app",
+  "title": "Volg uw rebates elke dag",
+  "text": "Elke rebate is zichtbaar per broker en per dag. Beheer uw wallet en opnames op één plek.",
+  "cta": "Open de BackComTrader-app",
+  "href": "/app/register"
+ },
+ "more": {
+  "title": "Meer tools",
+  "items": [
+   {
+    "href": "/nl/tools/forex-market-hours",
+    "label": "Openingstijden Forex-markt",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z\"></path><path d=\"M12 7v5l3 2\"></path></svg>"
+   },
+   {
+    "href": "/nl/tools/economic-calendar",
+    "label": "Economische kalender",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v15H4z\"></path><path d=\"M8 3v4\"></path><path d=\"M16 3v4\"></path><path d=\"M4 10h16\"></path><path d=\"M8 14h3\"></path><path d=\"M8 17h6\"></path></svg>"
+   },
+   {
+    "href": "/nl/tools/candlestick-patterns",
+    "label": "Candlestickpatronen",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 3v3\"></path><path d=\"M8 15v6\"></path><path d=\"M16 4v5\"></path><path d=\"M16 17v3\"></path><path d=\"M5 6h6v9H5z\"></path><path d=\"M13 9h6v8h-6z\"></path></svg>"
+   },
+   {
+    "href": "/nl/tools/fear-greed-index",
+    "label": "Fear & Greed-index",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 17a8 8 0 1 1 16 0\"></path><path d=\"M12 17l4-5\"></path><path d=\"M4 17h2\"></path><path d=\"M18 17h2\"></path></svg>"
+   },
+   {
+    "href": "/nl/so-sanh-hoan-phi-cac-san",
+    "label": "Broker-rebates vergelijken",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"></path><path d=\"M6 17v-6\"></path><path d=\"M11 17V6\"></path><path d=\"M16 17v-9\"></path><path d=\"M20 17v-3\"></path></svg>"
+   },
+   {
+    "href": "/nl/tools/account-checker",
+    "label": "Accountcontrole",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>"
+   }
+  ],
+  "all": {
+   "label": "Alle tools bekijken",
+   "href": "/nl/tools"
+  }
+ },
+ "toc": {
+  "label": "Inhoudsopgave",
+  "items": [
+   {
+    "href": "#how-to-use",
+    "label": "Zo gebruikt u de calculator voor positiegrootte"
+   },
+   {
+    "href": "#what-is-the-1-rule",
+    "label": "Wat is de 1%-regel?"
+   },
+   {
+    "href": "#the-position-size-formula",
+    "label": "De formule voor positiegrootte"
+   },
+   {
+    "href": "#pip-value-by-instrument",
+    "label": "Pipwaarde per instrument"
+   },
+   {
+    "href": "#three-worked-examples",
+    "label": "Drie uitgewerkte voorbeelden"
+   },
+   {
+    "href": "#using-it-as-a-pip-value-and-pip-risk-calculator",
+    "label": "Gebruik als pipwaarde- en piprisicocalculator"
+   },
+   {
+    "href": "#lot-size-calculator-quick-reference",
+    "label": "Snelle referentie voor de calculator voor lotgrootte"
+   },
+   {
+    "href": "#a-pre-trade-checklist",
+    "label": "Checklist vóór de trade"
+   },
+   {
+    "href": "#why-1-and-not-5",
+    "label": "Waarom 1% en niet 5%?"
+   },
+   {
+    "href": "#four-common-mistakes",
+    "label": "Vier veelgemaakte fouten"
+   },
+   {
+    "href": "#how-rebates-change-the-maths",
+    "label": "Hoe rebates de rekensom veranderen"
+   }
+  ]
+ }
+}

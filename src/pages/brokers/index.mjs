@@ -13,7 +13,7 @@ import { brokerVideos } from '../../lib/broker-videos.mjs';
 import { tr as trLang } from '../../lib/i18n.mjs';
 import { bt, plural, joinNames as joinNamesT } from '../../lib/broker-i18n.mjs';
 import { loadBrokerData } from '../../lib/broker-data.mjs';
-import { NEW_LANG_CODES } from '../../config/langs.mjs';
+import { NEW_LANG_CODES } from '../../lib/lang-pages.mjs'; // live languages only
 
 const IMG = '/assets/img/brokers';
 const localize = (s) => s

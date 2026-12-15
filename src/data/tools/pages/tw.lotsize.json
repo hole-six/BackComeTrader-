@@ -1,0 +1,223 @@
+{
+ "title": "倉位大小計算機：黃金與 Forex，1% 法則 | BackComTrader",
+ "description": "免費的黃金（XAUUSD）與 Forex 倉位大小計算機：設定 1% 或自訂風險，以點數或價格輸入停損，並取得為求安全而捨去後的手數。",
+ "crumbs": [
+  {
+   "label": "首頁",
+   "href": "/tw"
+  },
+  {
+   "label": "工具",
+   "href": "/tw/tools"
+  },
+  {
+   "label": "倉位大小計算機：1% 風險法則",
+   "href": null
+  }
+ ],
+ "crumbAria": "工具",
+ "h1": "倉位大小計算機：1% 風險法則",
+ "badge": "",
+ "lead": "免費的倉位大小計算機：輸入帳戶餘額、風險 % 與停損，即可得出 EURUSD、USDJPY、黃金與主要貨幣對的精確手數、點值與觸及停損時的虧損。",
+ "howto": {
+  "label": "使用方式",
+  "href": "#how-to-use"
+ },
+ "toolAttr": "position-size-calculator",
+ "guide": {
+  "id": "how-to-use",
+  "h2": "如何使用倉位大小計算機",
+  "intro": [
+   "<p>這個手數計算機會算出該交易幾手，讓價格一旦觸及您的停損，您損失的剛好是您所選擇的帳戶比例。請在左側填入各項輸入資料，右側的結果會隨著您輸入即時更新，沒有計算按鈕，完整操作不到一分鐘。</p>"
+  ],
+  "steps": [
+   {
+    "num": "01",
+    "h3": "輸入帳戶餘額",
+    "html": "<p>在<strong>帳戶餘額</strong>欄位以美元輸入您目前的餘額，例如 10000 或 10,000。請使用現在的餘額，而不是起始金額，這樣在回撤期間，倉位大小會自動縮小。</p>",
+    "img": "/anh/cong-cu/position-size-calculator-enter-account-balance-1280.webp",
+    "alt": "計算機的輸入區，帳戶餘額欄位顯示 $10,000，以綠色框線標出並標上編號 1",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "02",
+    "h3": "選擇單筆交易風險",
+    "html": "<p>在<strong>單筆交易風險</strong>下，點選 <strong>0.5%</strong>、<strong>1%</strong>、<strong>2%</strong> 或 <strong>3%</strong>，或在標有 % 的方框中輸入其他數字。超過 2% 時會出現高風險警告。</p>",
+    "img": "/anh/cong-cu/position-size-calculator-choose-1-percent-risk-1280.webp",
+    "alt": "單筆交易風險一列，含 0.5%、1%、2%、3% 按鈕與 % 輸入框，已選取 1%，以框線標出並標上編號 2",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "03",
+    "h3": "選擇交易商品",
+    "html": "<p>在<strong>交易商品</strong>下，從八個品種中擇一：EURUSD、GBPUSD、AUDUSD、NZDUSD、USDJPY、USDCHF、USDCAD 或 XAUUSD（黃金，預設值）。選擇 USDJPY、USDCHF 或 USDCAD 時會出現<strong>目前價格</strong>欄位，請輸入您交易平台上的即時報價，因為這幾組貨幣對每一點（pip）的價值，也就是<a href=\"/tw/what-is-a-pip-in-forex\">點值</a>，會隨匯率變動。</p>",
+    "img": "/anh/cong-cu/position-size-calculator-usdjpy-current-price-1280.webp",
+    "alt": "交易商品設為 USDJPY，目前價格（USDJPY）欄位顯示 150.00，兩者都以框線標出並標上編號 3",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "04",
+    "h3": "設定停損距離",
+    "html": "<p>在<strong>停損</strong>下，選擇<strong>依點數</strong>並輸入距離，或選擇<strong>依價格</strong>並填入<strong>進場</strong>與<strong>停損</strong>，讓計算機自行測量。黃金的一點是 $0.10 的價格變動，因此距離進場價 $5 的停損就是 50 點。</p>",
+    "img": "/anh/cong-cu/position-size-calculator-gold-stop-by-price-1280.webp",
+    "alt": "黃金 XAUUSD 的停損設為依價格：進場 4000.00、停損 3995.00，距離 $5，以框線標出並標上編號 4",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "05",
+    "h3": "讀取結果並下單",
+    "html": "<p><strong>倉位大小</strong>下方的大數字，就是要在經紀商輸入的手數，已捨去至 0.01，確保您不會超出自己的風險。以預設值（$10,000、1% 風險、XAUUSD、50 點停損）計算，會顯示 0.20 手，<strong>風險金額</strong>為 $100.00，整個倉位的<strong>點值</strong>為 $2.00，<strong>觸及停損時的虧損</strong>為 $100.00。</p>",
+    "img": "/anh/cong-cu/position-size-calculator-default-result-0-20-lots-1280.webp",
+    "alt": "預設值的結果卡片：0.20 手（20.00 oz）、風險金額 $100.00、點值 $2.00、觸及停損時的虧損 $100.00",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "06",
+    "h3": "留意任何警告",
+    "html": "<p>結果下方的警告會提示缺少輸入、風險超過 2%，或手數低於 0.01（多數經紀商的最小手數）。低於最小手數時，請放棄這筆交易或補充資金；只有在圖表確實支持更近的位置時，才縮小停損。</p>",
+    "img": "/anh/cong-cu/position-size-calculator-below-minimum-lot-warning-1280.webp",
+    "alt": "餘額 $200、風險 1%、黃金停損 50 點的結果卡片：0.00 手，並出現低於 0.01 手的警告，標上編號 6",
+    "w": "1280",
+    "h": "800"
+   }
+  ],
+  "tipsLabel": "小提醒",
+  "tips": "<li>結果不含點差、隔夜利息與滑價。若要更嚴謹，請在輸入停損之前，先加上經紀商一般的點差：20 點的停損加上 1.5 點的點差，應輸入 21.5。</li><li>同時朝同一方向開出的多組美元貨幣對，例如 EURUSD、GBPUSD 與 AUDUSD 的多單，其實是對美元的同一個押注。請把風險分散到整組倉位，而不是每一組各冒 1% 的風險；請參考<a href=\"/tw/forex-money-management-1-percent-rule-lot-size\">1% 法則與手數公式</a>。</li><li>在<strong>依點數</strong>與<strong>依價格</strong>之間切換，或在不同品種之間切換時，您輸入的內容都會保留，而且每個貨幣對的<strong>目前價格</strong>也會分別記住；當市場大幅波動之後，請記得更新。</li><li>手數也決定了您的返佣，因為返佣是依每筆已平倉的手數發放，不論該筆交易獲利或虧損。<a href=\"/tw/so-sanh-hoan-phi-cac-san\">Forex 返佣比較表</a>列出各經紀商每手的主打比例。</li>"
+ },
+ "tocTitle": "目錄",
+ "article": "<div>\n\n<h2 id=\"what-is-the-1-rule\">什麼是 1% 法則？</h2>\n\n<p>1% 法則指出：如果價格觸及您的停損，<b>單筆交易的虧損不得超過帳戶餘額的 1%</b>。在 $10,000 的帳戶中，一筆虧損交易不可超過 $100，不論您交易的是 EURUSD 還是黃金，也不論停損距離是 15 點還是 150 點。</p>\n\n<p>多數人在這裡剛好搞反了：這條法則<b>並沒有告訴您該交易幾手</b>。手數是<em>輸出的結果</em>，由三項輸入計算而來：帳戶餘額、風險百分比與停損距離。停損越寬，倉位越小；反之亦然。正是這層關係，讓每筆交易的虧損在截然不同的交易設定下都保持一致。</p>\n\n<div>\n<p><b>固定手數交易，是最常見的單一錯誤。</b>如果每筆交易都是 0.5 手，20 點的停損會虧 $100，100 點的停損卻會虧 $500。同一個帳戶、同一個「策略」，風險卻差了五倍。</p>\n</div>\n\n<h2 id=\"the-position-size-formula\">倉位大小公式</h2>\n\n<p>整個計算只有三個步驟：</p>\n\n<div>\n1. 風險金額 = 帳戶餘額 × 風險 %<br>\n2. 每 1 手虧損 = 停損點數 × 點值<br>\n3. 倉位大小 = 風險金額 ÷ 每 1 手虧損\n</div>\n\n<p>步驟 1 與 3 只是簡單的算術。所有的難度都在步驟 2，也就是<b>點值</b>，而大多數的計算正是在這裡出錯。</p>\n\n<h2 id=\"pip-value-by-instrument\">各商品的點值</h2>\n\n<p><b>一個標準手</b>的點值，取決於美元位於貨幣對的哪一側：</p>\n\n<div>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>商品</th><th>1 點</th><th>每手點值</th><th>是否固定？</th></tr>\n</thead>\n<tbody>\n<tr><td>EURUSD, GBPUSD, AUDUSD, NZDUSD</td><td>0.0001</td><td><b>$10.00</b></td><td>固定</td></tr>\n<tr><td>USDJPY</td><td>0.01</td><td><b>$6.67</b>（150.00 時）</td><td>隨價格變動</td></tr>\n<tr><td>USDCHF</td><td>0.0001</td><td><b>$11.36</b>（0.8800 時）</td><td>隨價格變動</td></tr>\n<tr><td>USDCAD</td><td>0.0001</td><td><b>$7.25</b>（1.3800 時）</td><td>隨價格變動</td></tr>\n<tr><td>XAUUSD（黃金）</td><td>0.1</td><td><b>$10.00</b></td><td>固定</td></tr>\n</tbody>\n</table></div>\n</div>\n\n<p><b>為什麼有些固定，有些不固定？</b>損益一律以<em>報價貨幣</em>（貨幣對右側的那一個）計算。以 EURUSD 來說，報價貨幣本來就是美元，不需要換算：0.0001 × 100,000 = 剛好 $10。至於 USDJPY，損益是以日圓計算（0.01 × 100,000 = ¥1,000），必須除以 USDJPY 的匯率才能換成美元，而這個匯率一直在變動。</p>\n\n<p>這就是為什麼上方的計算機只有在您選擇 USDJPY、USDCHF 或 USDCAD 時，才會要求輸入<b>目前價格</b>。其他四組貨幣對與黃金不需要，因為結果與價格無關。</p>\n\n<h3>黃金是特例</h3>\n\n<p>黃金最容易造成混淆，因為每個人對它的「點」定義不同。可靠的做法是<b>完全捨棄點數，直接以價格距離來計算</b>：</p>\n\n<div>\n1 手黃金 = 100 盎司<br>\n價格波動 $1.00  →  損益 = 100 × 1 = $100<br>\n價格波動 $0.10（1 點）  →  損益 = $10\n</div>\n\n<p>因此，0.2 手、停損距離 $5.00 的交易，虧損為 0.2 × 100 盎司 × $5.00 = <b>$100</b>。上方的計算機可以直接輸入進場價與停損價，您不必自己換算成點數。</p>\n\n<h2 id=\"three-worked-examples\">三個計算範例</h2>\n\n<div>\n<h3>範例 1：EURUSD、$5,000 帳戶</h3>\n<p>1% 風險，25 點停損。</p>\n<p>風險金額 = 5,000 × 1% = <b>$50</b><br>\n每手虧損 = 25 × $10 = <b>$250</b><br>\n倉位大小 = 50 ÷ 250 = <b>0.20 手</b></p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/position-size-calculator-example-eurusd-5000-25-pips-1280.webp\" width=\"1280\" height=\"646\" alt=\"倉位大小計算機設定為 EURUSD、餘額 $5,000、風險 1%、停損 25 點，顯示 0.20 手、點值 $2.00，觸及停損時的虧損為 $50.00\"><figcaption>範例 1 輸入計算機的結果：EURUSD、$5,000、1% 風險與 25 點停損，得出 0.20 手，觸及停損時剛好虧損 $50.00。</figcaption></figure>\n</div>\n\n<div>\n<h3>範例 2：黃金 XAUUSD、$10,000 帳戶</h3>\n<p>1% 風險，停損距離進場價 $6.00（60 點）。</p>\n<p>風險金額 = 10,000 × 1% = <b>$100</b><br>\n每手虧損 = 60 × $10 = <b>$600</b><br>\n倉位大小 = 100 ÷ 600 = 0.1667 → 無條件捨去為 <b>0.16 手</b></p>\n<p>請留意進位方向：0.1667 必須捨去為 0.16，而不是進位為 0.17。交易 0.17 手會虧損 $102，已經超過您為自己設下的 1% 上限。</p>\n</div>\n\n<div>\n<h3>範例 3：USDJPY 於 149.50、$3,000 帳戶</h3>\n<p>1% 風險，30 點停損。</p>\n<p>風險金額 = 3,000 × 1% = <b>$30</b><br>\n點值 = 0.01 × 100,000 ÷ 149.50 = <b>$6.69</b><br>\n每手虧損 = 30 × 6.69 = <b>$200.70</b><br>\n倉位大小 = 30 ÷ 200.70 = 0.1495 → <b>0.14 手</b></p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/position-size-calculator-example-usdjpy-149-50-30-pips-1280.webp\" width=\"1280\" height=\"765\" alt=\"倉位大小計算機設定為 USDJPY，目前價格 149.50、餘額 $3,000、風險 1%、停損 30 點，顯示 0.14 手（14,000 USD）\"><figcaption>計算機中的範例 3：選擇 USDJPY，輸入 149.50 作為目前價格並設定 30 點停損，得出的 0.14 手與手算結果相同。</figcaption></figure>\n</div>\n\n<h2 id=\"using-it-as-a-pip-value-and-pip-risk-calculator\">當作點值與點數風險計算機使用</h2>\n\n<p>結果下方的四行數字，回答了使用點值與點數風險計算機時最常見的疑問。<b>風險金額</b>是帳戶餘額乘以風險百分比。<b>點值</b>是指<em>依剛算出的手數</em>計算時每一點的價值，而不是每標準手的點值；它告訴您價格每波動一點，這筆交易會增加或減少多少。<b>停損距離</b>重複顯示您輸入的停損，<b>觸及停損時的虧損</b>則是以捨去後的手數，將點值乘以到停損的點數。</p>\n\n<p>以上方的範例 1 為例：EURUSD、$5,000、1% 風險、25 點停損。計算機得出 <b>0.20 手</b>、點值 <b>$2.00</b>，觸及停損時的虧損為 <b>$50.00</b>，正好等於風險金額，因為 0.20 不需要捨去。在範例 2（黃金、60 點停損）中，手數為 0.16、點值 $1.60，觸及停損時的虧損為 <b>$96.00</b>，比 $100 的風險金額少了 $4。這個差距就是捨去造成的：您實際交易的手數，其風險永遠等於或低於您設定的百分比，絕不會高於它。</p>\n\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/position-size-calculator-example-gold-60-pips-0-16-lots-1280.webp\" width=\"1280\" height=\"646\" alt=\"倉位大小計算機設定為 XAUUSD、餘額 $10,000、風險 1%、停損 60 點，顯示 0.16 手、點值 $1.60，觸及停損時的虧損為 $96.00\"><figcaption>計算機中的範例 2：黃金 60 點的停損得出 0.16 手、$1.60 的點值與 $96.00 的停損虧損，略低於 $100 的風險金額。</figcaption></figure>\n\n<p>您也可以用這項工具檢視已經持有的倉位：輸入您實際設定的停損，並將建議的手數與您交易平台上的手數比較。如果您的手數較大，您實際的單筆交易風險就比原本打算承擔的百分比高，而且高出的比例與手數的差距完全相同。</p>\n\n<h2 id=\"lot-size-calculator-quick-reference\">手數計算快速對照表</h2>\n\n<p>EURUSD、GBPUSD、AUDUSD、NZDUSD 與黃金的點值都相同，每標準手 $10，所以一張表就涵蓋這五種商品。以下是計算機在 <b>1% 風險</b>下得出的手數，捨去至 0.01 手：</p>\n\n<div>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>帳戶餘額</th><th>10 點停損</th><th>20 點停損</th><th>30 點停損</th><th>50 點停損</th></tr>\n</thead>\n<tbody>\n<tr><td>$500</td><td>0.05</td><td>0.02</td><td>0.01</td><td>0.01</td></tr>\n<tr><td>$1,000</td><td>0.10</td><td>0.05</td><td>0.03</td><td>0.02</td></tr>\n<tr><td>$5,000</td><td>0.50</td><td>0.25</td><td>0.16</td><td>0.10</td></tr>\n<tr><td>$10,000</td><td>1.00</td><td>0.50</td><td>0.33</td><td>0.20</td></tr>\n<tr><td>$25,000</td><td>2.50</td><td>1.25</td><td>0.83</td><td>0.50</td></tr>\n</tbody>\n</table></div>\n</div>\n\n<p>有兩個規律值得注意。停損加倍，手數就減半，這正是依風險決定手數、而不是固定手數交易的意義所在。另外，小額帳戶很快就會碰到 0.01 手的下限：$500 的帳戶在 30 點停損與 50 點停損下，得出的都是 0.01 手，所以 30 點的那筆交易實際承擔的風險低於 1%。對於任何其他的帳戶餘額、風險水準或商品，上方的計算機會在您輸入的同時進行相同的運算。</p>\n\n<h3>標準手、迷你手與微型手</h3>\n\n<p>計算機以標準手為單位，並顯示到小數點後兩位，這也是 MT4 與 MT5 在交易量欄位中要求的格式。<b>1.00 手</b>是 100,000 單位的基礎貨幣（標準手），<b>0.10</b> 是 10,000 單位（迷你手），<b>0.01</b> 則是 1,000 單位（微型手，也是多數經紀商接受的最小手數）。結果下方的那一行會幫您把手數換算成單位數：0.20 手的 EURUSD 顯示為 20,000 EUR，0.20 手的黃金則顯示為 20.00 oz。完整的背景說明，請參考<a href=\"/tw/lot-size-in-forex-standard-micro-guide\">Forex 手數詳解</a>與<a href=\"/tw/what-is-a-pip-in-forex\">什麼是點，以及點值如何計算</a>。</p>\n\n<h2 id=\"a-pre-trade-checklist\">交易前檢查清單</h2>\n\n<p>計算機只負責一件事：依您的風險決定交易的大小。再搭配以下四項檢查，才能讓這個數字站得住腳：</p>\n\n<ol>\n<li><b>先決定停損。</b>把它放在交易想法被證明錯誤的位置，例如波段高點或低點之外，或平均真實波幅的倍數處，然後才決定倉位大小。<a href=\"/tw/how-to-set-stop-loss-invalidation-atr\">依失效位置與 ATR 設定停損</a>的指南有完整說明。</li>\n<li><b>把點差算進去。</b>多單是以賣價（Bid）平倉，所以點差越寬，等於把您的停損拉得越近。請參考<a href=\"/tw/what-is-forex-spread\">哪些因素會影響 Forex 點差</a>。</li>\n<li><b>確認保證金。</b>計算機計算的是風險，而不是保證金。請確認您的帳戶在所用的槓桿下足以負擔該倉位；<a href=\"/tw/how-to-calculate-margin-forex-xauusd\">如何計算保證金</a>有逐步說明，也包含黃金。</li>\n<li><b>查看日曆。</b>依一般行情設定的停損，可能被 NFP 或 CPI 這類高影響力數據公布時的跳空越過，成交價便落在停損之外。<a href=\"/tw/tools/economic-calendar\">財經日曆</a>會列出即將公布的數據。</li>\n</ol>\n\n<h2 id=\"why-1-and-not-5\">為什麼是 1%，而不是 5%？</h2>\n\n<p>因為連續虧損是必然會發生的，而不是罕見的意外。一套勝率 50% 的系統，只要交易的時間夠長，仍然會連續出現 8–10 次虧損。以下是連續虧損之後，帳戶受到的影響：</p>\n\n<div>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>單筆交易風險</th><th>10 次虧損後</th><th>20 次虧損後</th></tr>\n</thead>\n<tbody>\n<tr><td><b>1%</b></td><td>−9.6%</td><td>−18.2%</td></tr>\n<tr><td>2%</td><td>−18.3%</td><td>−33.2%</td></tr>\n<tr><td>5%</td><td>−40.1%</td><td>−64.2%</td></tr>\n<tr><td>10%</td><td>−65.1%</td><td>−87.8%</td></tr>\n</tbody>\n</table></div>\n</div>\n\n<p>更重要的數字則是反方向的：<b>要回本，所需的獲利必須大於虧損本身</b>，而且差距會迅速擴大：</p>\n\n<div>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>回撤</th><th>回本所需的獲利</th></tr>\n</thead>\n<tbody>\n<tr><td>10%</td><td>11.1%</td></tr>\n<tr><td>20%</td><td>25.0%</td></tr>\n<tr><td>30%</td><td>42.9%</td></tr>\n<tr><td>50%</td><td><b>100%</b></td></tr>\n<tr><td>70%</td><td><b>233%</b></td></tr>\n</tbody>\n</table></div>\n</div>\n\n<p>在 1% 的風險下，第一張表中最糟的情況是 −18.2%，需要 22.2% 的獲利才能回本，這完全做得到。在 10% 的風險下，連續 20 次虧損會讓您虧掉 87.8%，光是要回本就需要 <b>720%</b> 的獲利。這就是選擇 1% 的理由：不是因為它能讓帳戶快速成長，而是因為它能讓您留在場上夠久，等到您的優勢發揮出來。</p>\n\n<h2 id=\"four-common-mistakes\">四個常見錯誤</h2>\n\n<ol>\n<li><b>先決定手數，再決定停損。</b>正確的順序恰好相反：先把停損放在市場結構顯示它該在的位置，再依您的風險決定倉位大小。</li>\n<li><b>以起始餘額計算風險百分比。</b>請使用<em>目前</em>的餘額。帳戶縮水時，倉位大小也會跟著縮小，這是連續虧損時的自動煞車。</li>\n<li><b>忽略點差與隔夜利息。</b>20 點的停損加上 2 點的點差，實際上是 22 點的虧損，等於您預期風險的 110%。若持倉過夜，隔夜利息還會再增加成本。</li>\n<li><b>疊加高度相關的交易。</b>EURUSD、GBPUSD 與 AUDUSD 的多單，全都是做空美元的倉位。同時對每一筆都承擔 1% 的風險，就等於約 3% 的風險押在單一的「美元走強」情境上。</li>\n</ol>\n\n<h2 id=\"how-rebates-change-the-maths\">返佣如何改變計算結果</h2>\n\n<p>您的倉位大小也會決定您能賺到多少返佣，因為返佣是依手數發放的。兩位交易者採用相同的策略、承擔相同的 1% 風險，如果其中一位能拿回一部分交易成本，另一位沒有，到了月底的結果就會不同。</p>\n\n<p>對活躍的交易者來說，這不是可以忽略的零頭：不論交易是獲利還是虧損，返佣都會依交易量累計。<a href=\"/tw/broker\">依經紀商比較返佣比例</a>，看看您可能錯過了多少。</p>\n\n<p>想算出具體數字，只要把您一般一個月的交易手數，乘以您所交易商品的每手返佣比例即可。<a href=\"/tw/so-sanh-hoan-phi-cac-san\">Forex 返佣比較表</a>列出各經紀商每手的主打比例，<a href=\"/tw/forex-rebate-calculator-per-lot-monthly\">Forex 返佣計算機指南</a>則逐步說明每月的計算方式。這一切都不會改變倉位大小的原則：返佣降低的，是您本來就會進行的交易的成本，絕不是交易超過風險所允許的大手數的理由。</p>\n\n</div>",
+ "faq": {
+  "id": "cau-hoi-thuong-gap",
+  "h2": "常見問題",
+  "items": [
+   {
+    "q": "1% 法則適用於小額帳戶嗎？",
+    "a": "適用，但有一項限制：經紀商的最小手數。$200 的帳戶以 1% 風險計算，每筆交易只能虧損 $2；以 EURUSD 的 20 點停損來算，結果是 0.01 手，正好是多數經紀商允許的最小手數。低於這個門檻，您就必須縮小停損、接受超過 1% 的風險，或補充資金。碰到這種情況時，上方的計算機會發出警告。"
+   },
+   {
+    "q": "該用 1% 還是 2%？",
+    "a": "對幾乎所有人來說，1% 都是安全的預設值。等您累積了數百筆自己的交易所得出的真實統計，並了解自己歷史上最長的連續虧損之後，2% 才站得住腳。超過 2%，多數交易者就已經是在賭博，而不是在管理風險。"
+   },
+   {
+    "q": "停損應該設多遠？",
+    "a": "設在市場結構所在的位置：近期波段低點之下、近期波段高點之上，或您所用時間週期的正常波動區間之外，而不是為了好算而挑的整數價位。僅僅為了替更大的倉位找理由而縮小停損，是反覆觸及停損最快的途徑。"
+   },
+   {
+    "q": "這個計算機有把點差算進去嗎？",
+    "a": "沒有。它是依您輸入的停損距離，得出理論上的手數。若要更嚴謹，請在輸入停損之前，先加上經紀商的平均點差：20 點的停損加上 1.5 點的點差，應輸入 21.5。"
+   },
+   {
+    "q": "如果我的帳戶不是美元怎麼辦？",
+    "a": "計算機假設的是美元帳戶。如果您的帳戶以其他貨幣計價，例如歐元、英鎊、菲律賓披索、盧比或其他貨幣，請先依今天的匯率將餘額換算成美元再輸入；得出的手數仍然正確，因為手數與您的帳戶幣別無關。"
+   },
+   {
+    "q": "可以計算 EURJPY 或 GBPJPY 這類交叉貨幣對的倉位嗎？",
+    "a": "無法直接以名稱選擇，因為清單只涵蓋八種商品，但日圓交叉盤只要做一個替換就能計算。請選擇 USDJPY，在目前價格欄位輸入目前的 USDJPY 價格（不是 EURJPY 的價格），並以點數輸入停損。任何日圓貨幣對每一標準手的一點價值都是 ¥1,000，再以 USDJPY 匯率換算成美元，所以得出的手數是正確的；只有結果下方的單位那一行，會顯示錯誤的貨幣。瑞士法郎交叉盤可以用 USDCHF、加幣交叉盤可以用 USDCAD，以同樣的方式替換。"
+   },
+   {
+    "q": "為什麼觸及停損時的虧損低於我的風險金額？",
+    "a": "因為手數會被捨去到小數點後兩位。在範例 2 中，精確答案是 0.1667 手；計算機顯示 0.16，所以完全觸及停損的虧損是 $96.00，而不是預算的 $100。進位成 0.17 會虧損 $102，破壞您所設的上限。這個差距在小額帳戶上最大，因為一手的百分之一，占整個倉位的比例更大。"
+   }
+  ]
+ },
+ "app": {
+  "eyebrow": "BackComTrader App",
+  "title": "每天追蹤您的返佣",
+  "text": "每一筆返佣都可依經紀商與日期查看。在同一處管理您的錢包與提領。",
+  "cta": "開啟 BackComTrader App",
+  "href": "/app/register"
+ },
+ "more": {
+  "title": "更多工具",
+  "items": [
+   {
+    "href": "/tw/tools/forex-market-hours",
+    "label": "Forex 市場時段",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z\"></path><path d=\"M12 7v5l3 2\"></path></svg>"
+   },
+   {
+    "href": "/tw/tools/economic-calendar",
+    "label": "財經日曆",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v15H4z\"></path><path d=\"M8 3v4\"></path><path d=\"M16 3v4\"></path><path d=\"M4 10h16\"></path><path d=\"M8 14h3\"></path><path d=\"M8 17h6\"></path></svg>"
+   },
+   {
+    "href": "/tw/tools/candlestick-patterns",
+    "label": "K 線型態",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 3v3\"></path><path d=\"M8 15v6\"></path><path d=\"M16 4v5\"></path><path d=\"M16 17v3\"></path><path d=\"M5 6h6v9H5z\"></path><path d=\"M13 9h6v8h-6z\"></path></svg>"
+   },
+   {
+    "href": "/tw/tools/fear-greed-index",
+    "label": "恐懼與貪婪指數",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 17a8 8 0 1 1 16 0\"></path><path d=\"M12 17l4-5\"></path><path d=\"M4 17h2\"></path><path d=\"M18 17h2\"></path></svg>"
+   },
+   {
+    "href": "/tw/so-sanh-hoan-phi-cac-san",
+    "label": "經紀商返佣比較",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"></path><path d=\"M6 17v-6\"></path><path d=\"M11 17V6\"></path><path d=\"M16 17v-9\"></path><path d=\"M20 17v-3\"></path></svg>"
+   },
+   {
+    "href": "/tw/tools/account-checker",
+    "label": "帳戶查詢",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>"
+   }
+  ],
+  "all": {
+   "label": "查看所有工具",
+   "href": "/tw/tools"
+  }
+ },
+ "toc": {
+  "label": "目錄",
+  "items": [
+   {
+    "href": "#how-to-use",
+    "label": "如何使用倉位大小計算機"
+   },
+   {
+    "href": "#what-is-the-1-rule",
+    "label": "什麼是 1% 法則？"
+   },
+   {
+    "href": "#the-position-size-formula",
+    "label": "倉位大小公式"
+   },
+   {
+    "href": "#pip-value-by-instrument",
+    "label": "各商品的點值"
+   },
+   {
+    "href": "#three-worked-examples",
+    "label": "三個計算範例"
+   },
+   {
+    "href": "#using-it-as-a-pip-value-and-pip-risk-calculator",
+    "label": "當作點值與點數風險計算機使用"
+   },
+   {
+    "href": "#lot-size-calculator-quick-reference",
+    "label": "手數計算快速對照表"
+   },
+   {
+    "href": "#a-pre-trade-checklist",
+    "label": "交易前檢查清單"
+   },
+   {
+    "href": "#why-1-and-not-5",
+    "label": "為什麼是 1%，而不是 5%？"
+   },
+   {
+    "href": "#four-common-mistakes",
+    "label": "四個常見錯誤"
+   },
+   {
+    "href": "#how-rebates-change-the-maths",
+    "label": "返佣如何改變計算結果"
+   }
+  ]
+ }
+}

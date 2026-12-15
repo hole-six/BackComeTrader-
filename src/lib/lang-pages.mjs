@@ -1,16 +1,27 @@
 // Language routing helpers shared by build.mjs, the page modules, seo.mjs and the post-build scripts.
-// Registry: src/config/langs.mjs. Rules (docs/DECISIONS.md "15 languages"):
+// Registry: src/config/langs.mjs (every language the site can have). Rules (docs/DECISIONS.md "15 languages"):
 //   - vi and en ("full" languages) build every page type.
-//   - every other language gets a REAL page only when its translated data exists (src/data/<code>/...), e.g. a static page
+//   - LIVE-ONLY (src/config/live-langs.mjs): any other language exists on the site only once src/data/<code>/static/home.json
+//     exists. LANG_LIST, LANG_CODES and NEW_LANG_CODES exported here are the LIVE lists, so every module that iterates them (pages,
+//     switcher, hreflang, sitemaps, stubs ...) skips a language that is not live yet; hasStatic / hasData / hasHome answer false
+//     for it. The whole registry stays available as ALL_LANG_LIST / ALL_LANG_CODES / ALL_NEW_LANG_CODES / LANGS.
+//   - a live language gets a REAL page only when its translated data exists (src/data/<code>/...), e.g. a static page
 //     when src/data/<code>/static/<name>.json exists. The URL is /<code> + the English path (/ko/about-us, /ko/privacy-policy).
 //   - for every other English URL a tiny noindex stub /<code>/<same path> redirects to the English page, so nothing 404s.
 //     Stubs are never hreflang alternates, never in a sitemap, llms.txt or Markdown twin.
 import { existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync, statSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { LANG_LIST, LANGS, LANG_CODES, NEW_LANG_CODES } from '../config/langs.mjs';
+import { LANG_LIST as ALL_LANG_LIST, LANGS, LANG_CODES as ALL_LANG_CODES, NEW_LANG_CODES as ALL_NEW_LANG_CODES } from '../config/langs.mjs';
+import { liveLangs, isLiveLang, resetLiveLangs } from '../config/live-langs.mjs';
 
-export { LANG_LIST, LANGS, LANG_CODES, NEW_LANG_CODES };
+export { ALL_LANG_LIST, LANGS, ALL_LANG_CODES, ALL_NEW_LANG_CODES };
+export { liveLangs, liveLangCodes, liveNewLangCodes, isLiveLang, liveLangCodesInDist, resetLiveLangs } from '../config/live-langs.mjs';
+/** LIVE languages (see the header): registry order, evaluated once per process. */
+export const LANG_LIST = liveLangs();
+export const LANG_CODES = LANG_LIST.map((l) => l.code);
+/** LIVE languages that are not vi / en. */
+export const NEW_LANG_CODES = LANG_LIST.filter((l) => !l.full).map((l) => l.code);
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const ORIGIN = 'https://backcomtrader.vn';
 /** Fully built-out languages, in the build order the page modules have always used. */
@@ -20,9 +31,22 @@ export const FULL_LANG_CODES = ['vi', 'en'].filter((c) => LANGS[c]?.full);
 const HTML_LANG_OVERRIDE = { vi: 'vi-VN' };
 export const htmlLang = (code) => HTML_LANG_OVERRIDE[code] || LANGS[code]?.html || 'en';
 export const hreflangOf = (code) => (code === 'x-default' ? code : LANGS[code]?.html || code);
-export const OG_LOCALES = { vi: 'vi_VN', en: 'en_US', ko: 'ko_KR', fr: 'fr_FR', id: 'id_ID', th: 'th_TH', ja: 'ja_JP', ms: 'ms_MY', ar: 'ar_AR', pt: 'pt_BR', uz: 'uz_UZ', hi: 'hi_IN', ur: 'ur_PK', bn: 'bn_BD', am: 'am_ET' };
+export const OG_LOCALES = {
+  vi: 'vi_VN', en: 'en_US', ko: 'ko_KR', fr: 'fr_FR', id: 'id_ID', th: 'th_TH', ja: 'ja_JP', ms: 'ms_MY', ar: 'ar_AR', pt: 'pt_BR', uz: 'uz_UZ', hi: 'hi_IN', ur: 'ur_PK', bn: 'bn_BD', am: 'am_ET',
+  zh: 'zh_CN', tw: 'zh_TW', es: 'es_ES', de: 'de_DE', ru: 'ru_RU', tr: 'tr_TR', fa: 'fa_IR', he: 'he_IL', it: 'it_IT', pl: 'pl_PL', nl: 'nl_NL', uk: 'uk_UA', tl: 'fil_PH',
+};
 export const ogLocale = (code) => OG_LOCALES[code] || 'en_US';
 export const dirOf = (code) => LANGS[code]?.dir || 'ltr';
+/** Site language code of an <html lang> value: vi-VN -> vi, zh-TW -> tw, fil -> tl, pt-BR -> pt (registry html value first, else the part before "-"). */
+export function langCodeOfHtml(tag) {
+  const t = String(tag || '').trim().toLowerCase();
+  if (!t) return '';
+  if (t === 'vi' || t.startsWith('vi-')) return 'vi';
+  const exact = ALL_LANG_LIST.find((l) => l.html.toLowerCase() === t);
+  if (exact) return exact.code;
+  const head = t.split(/[-_]/)[0];
+  return ALL_LANG_LIST.find((l) => l.code === head)?.code || head.slice(0, 2);
+}
 
 /** /en/about-us -> /ko/about-us ; /en -> /ko */
 export const langUrl = (code, enUrl) => `/${code}${String(enUrl).replace(/^\/en(?=\/|$)/, '')}`;
@@ -34,17 +58,17 @@ function list(dir) {
   return dirCache.get(dir);
 }
 /** Forget cached directory listings (tests / watch mode). */
-export const resetLangCache = () => dirCache.clear();
-/** src/data/<code>/static/<name>.json exists. */
-export const hasStatic = (code, name, root = ROOT) => list(join(root, 'src/data', code, 'static')).has(`${name}.json`);
-/** src/data/<code>/<file> exists (e.g. 'blog-index.json'). */
-export const hasData = (code, file, root = ROOT) => list(join(root, 'src/data', code)).has(file);
-/** The home page of a language is real (vi / en always; others once static/home.json exists). */
-export const hasHome = (code, root = ROOT) => LANGS[code]?.full || hasStatic(code, 'home', root);
-/** Languages whose translated home page exists: the switcher falls back to these when the current page has no counterpart. */
+export const resetLangCache = () => { dirCache.clear(); resetLiveLangs(); };
+/** src/data/<code>/static/<name>.json exists (always false for a language that is not live: its data is invisible until static/home.json exists). */
+export const hasStatic = (code, name, root = ROOT) => isLiveLang(code, root) && list(join(root, 'src/data', code, 'static')).has(`${name}.json`);
+/** src/data/<code>/<file> exists (e.g. 'blog-index.json'); false for a language that is not live. */
+export const hasData = (code, file, root = ROOT) => isLiveLang(code, root) && list(join(root, 'src/data', code)).has(file);
+/** The home page of a language is real (vi / en always; others once static/home.json exists = the language is live). */
+export const hasHome = (code, root = ROOT) => !!LANGS[code] && isLiveLang(code, root);
+/** Live languages and their home: the switcher falls back to these when the current page has no counterpart. */
 export function homeFallbacks(root = ROOT) {
   const o = {};
-  for (const c of LANG_CODES) if (hasHome(c, root)) o[c] = `/${c}`;
+  for (const l of liveLangs(root)) o[l.code] = `/${l.code}`;
   return o;
 }
 /** Languages that have a translated static page `key` (vi / en are decided by their own data files, as before). */
@@ -67,7 +91,7 @@ const walkIndex = (dir) => (existsSync(dir) ? readdirSync(dir).flatMap((n) => {
 /**
  * Write a redirect stub for every English page (dist/en/** and the English app, which lives at /app/**) that a language
  * does not have as a real page. Returns { total, perLang, bytes }.
- * dist: build output dir. codes: languages to stub (default: all non-full languages).
+ * dist: build output dir. codes: languages to stub (default: every LIVE non-full language; a language that is not live gets nothing).
  */
 export function writeLangStubs(dist, { codes = NEW_LANG_CODES } = {}) {
   const sources = []; // [path under dist/<code>, English url]

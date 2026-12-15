@@ -56,7 +56,7 @@ const own = (lang) => lang === 'vi' || lang === 'en';
 const cname = (code, lang) => { const c = COUNTRIES[code]; if (!c) return code; return own(lang) ? c[lang] : tl(lang)('econcal.country.' + code) || c.en; };
 const infoOf = (key, lang) => (own(lang) ? INFO[key][lang] : tl(lang)('econcal.info.' + key) || INFO[key].en);
 // TradingView widget locale per site language (en for a language it does not offer)
-const TV_LOCALE = { vi: 'vi_VN', ko: 'kr', fr: 'fr', id: 'id', th: 'th_TH', ja: 'ja', ms: 'ms_MY', ar: 'ar_AE', pt: 'br', hi: 'in' };
+const TV_LOCALE = { vi: 'vi_VN', ko: 'kr', fr: 'fr', id: 'id', th: 'th_TH', ja: 'ja', ms: 'ms_MY', ar: 'ar_AE', pt: 'br', hi: 'in', zh: 'zh_CN', tw: 'zh_TW', es: 'es', de: 'de_DE', ru: 'ru', tr: 'tr', fa: 'fa', he: 'he_IL', it: 'it', pl: 'pl', nl: 'nl_NL' };
 
 const IMPN = { low: 1, med: 2, high: 3, hol: 0 };
 

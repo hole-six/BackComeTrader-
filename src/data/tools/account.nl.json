@@ -1,0 +1,187 @@
+{
+ "seo": {
+  "title": "Rebate-accountcontrole – Exness, XM, Vantage, HFM en crypto",
+  "description": "Voer uw e-mailadres, UID of accountnummer in en controleer gratis of uw account bij Exness, XM, Vantage, HFM of een crypto-exchange onder de partnercode van BackComTrader valt.",
+  "h1": "Controleer of uw account onder BackComTrader valt",
+  "lead": "Voer uw e-mailadres, UID of accountnummer in en zie direct of uw account onder de partnercode van BackComTrader valt – voordat u gaat traden of contact opneemt met support.",
+  "badge": "Gratis · Geen registratie nodig",
+  "menuLabel": "Accountcontrole",
+  "menuDesc": "Valt uw account onder BackComTrader?"
+ },
+ "form": {
+  "forex": "Forex",
+  "crypto": "Crypto",
+  "pickBroker": "Kies de broker waarbij u zich hebt geregistreerd",
+  "legendAuto": "Automatisch gecontroleerd, direct resultaat",
+  "legendManual": "Nog geen live koppeling – gecontroleerd door ons supportteam",
+  "tagAuto": "Direct",
+  "tagManual": "Handmatig",
+  "viCryptoNote": "",
+  "labelEmail": "E-mailadres van uw {broker}-account",
+  "labelXm": "XM MT4/MT5-accountnummer",
+  "labelHfm": "HFM Wallet ID of accountnummer",
+  "labelUid": "{broker} UID",
+  "labelManual": "E-mailadres of accountnummer bij {broker}",
+  "hintExness": "Gebruik precies het e-mailadres waarmee u inlogt op het Exness Personal Area.",
+  "hintVantage": "Gebruik precies het e-mailadres waarmee u inlogt op het clientportaal van Vantage.",
+  "hintXm": "XM staat geen zoekopdrachten op e-mailadres toe – gebruik uw tradingaccountnummer.",
+  "hintHfm": "Uw Wallet ID staat onder Wallet in het clientgebied van HFM.",
+  "hintUid": "Open de {broker}-app en tik op uw avatar – de UID is het nummer onder uw bijnaam. Gebruik de UID van uw hoofdaccount, niet van een subaccount.",
+  "hintManual": "{broker} heeft nog geen live koppeling – stuur uw gegevens en ons supportteam controleert het voor u.",
+  "phEmail": "naam@example.com",
+  "phAccount": "bijv. 310452852",
+  "phUid": "bijv. 48291037",
+  "where": "Waar vind ik het?",
+  "captcha": "Bevestig dat u geen robot bent",
+  "submit": "Nu controleren",
+  "submitManual": "Laat support controleren",
+  "checking": "Bezig met controleren…",
+  "privacy": "We vragen nooit om wachtwoorden · geen namen of saldi zichtbaar",
+  "remaining": "Nog {n}/{max} controles in 24 uur"
+ },
+ "errors": {
+  "invalidEmail": "Dat e-mailadres lijkt niet te kloppen, bijv. naam@gmail.com.",
+  "invalidAccount": "Accountnummers bevatten alleen cijfers (5–12 cijfers).",
+  "invalidWallet": "Wallet ID’s en accountnummers bevatten alleen cijfers (4–12 cijfers).",
+  "invalidUid": "UID’s bevatten alleen cijfers (4–20 cijfers).",
+  "captcha": "We konden niet verifiëren dat u geen robot bent. Tik opnieuw op Nu controleren.",
+  "network": "Geen verbinding. Probeer het over enkele seconden opnieuw.",
+  "generic": "Er ging iets mis bij het controleren. Probeer het opnieuw."
+ },
+ "result": {
+  "eyebrow": {
+   "da-ve": "Match",
+   "chua-ve": "Geen match",
+   "dong-bo": "Controleren",
+   "chua-kiem": "Nog geen resultaat",
+   "het-luot": "Gepauzeerd"
+  },
+  "title": {
+   "da-ve": "Onder BackComTrader",
+   "chua-ve": "Nog niet onder BackComTrader",
+   "dong-bo": "Synchroniseren met {broker}",
+   "chua-kiem": "Kon niet automatisch controleren",
+   "het-luot": "Geen controles meer"
+  },
+  "text": {
+   "da-ve": "Dit {broker}-account valt onder de partnercode van BackComTrader en komt dus in aanmerking voor rebates. Open de BackComTrader-app om uw rebates per dag te volgen en naar uw wallet op te nemen.",
+   "chua-ve": "Dit account valt nog niet onder de partnercode van BackComTrader en verdient dus geen rebates.",
+   "dong-bo": "Dit e-mailadres staat nog niet in de nieuwste klantenlijst, dus we vragen het opnieuw aan {broker} – dit duurt meestal 1 tot 5 minuten. Houd deze pagina open; het resultaat verschijnt vanzelf.",
+   "chua-kiem": "{broker} heeft nog geen live koppeling of reageert nu niet. We zeggen nooit “niet onder BackComTrader” zonder gegevens – neem contact op met support en ons team controleert het voor u.",
+   "het-luot": "Elk apparaat kan {max} controles per 24 uur uitvoeren, zodat niemand de accounts van anderen kan opzoeken. Probeer het over {wait} opnieuw, of neem contact op met support."
+  },
+  "textLeftIb": "Dit account viel eerder onder BackComTrader maar is overgestapt naar een andere partner en verdient daarom nu geen rebates.",
+  "textBusy": "We verwerken nu veel {broker}-controles. Probeer het over enkele minuten opnieuw, of neem contact op met support.",
+  "labelBroker": "Broker",
+  "labelEmail": "E-mailadres",
+  "labelAccount": "Accountnummer",
+  "labelWallet": "Wallet ID",
+  "labelUid": "UID",
+  "labelInfo": "Details",
+  "labelSource": "Bron",
+  "labelCheckedAt": "Gecontroleerd om",
+  "sourceLive": "Live gegevens van {broker}",
+  "sourceManual": "Gecontroleerd door ons supportteam",
+  "sourceChecking": "Opvragen bij {broker}",
+  "guideTitle": "Zo verplaatst u uw account naar BackComTrader",
+  "waysExness": [
+   {
+    "title": "Open een nieuw account",
+    "text": "registreer u bij Exness met een ander e-mailadres via de link van BackComTrader; uw bestaande identiteitsdocumenten blijven geldig."
+   },
+   {
+    "title": "Partner wijzigen",
+    "text": "stuur “Change partner” in de Exness Live Chat, plak de partnerlink van BackComTrader en wacht 24–48 uur."
+   }
+  ],
+  "waysForex": [
+   {
+    "title": "Partner wijzigen",
+    "text": "volg de handleiding voor het wijzigen van partner van {broker} op de BackComTrader-pagina ervan."
+   },
+   {
+    "title": "Vraag support",
+    "text": "als {broker} geen wijziging toestaat, neem dan contact op met support voordat u een nieuw account opent."
+   }
+  ],
+  "waysCrypto": [
+   {
+    "title": "Open een nieuw account",
+    "text": "registreer u bij {broker} met een ander e-mailadres via de link van BackComTrader."
+   },
+   {
+    "title": "Vraag support",
+    "text": "als {broker} slechts één geverifieerd account toestaat, neem dan contact op met support voordat u iets doet."
+   }
+  ],
+  "delayTip": "Zich de afgelopen uren geregistreerd? Gegevens van brokers kunnen achterlopen – probeer het over 30 minuten opnieuw.",
+  "syncProgress": "{s} seconden gewacht · elke 10 seconden opnieuw gecontroleerd · maximaal 6 minuten",
+  "cta": {
+   "trackApp": "Volg rebates in de BackComTrader-app",
+   "login": "Inloggen",
+   "register": "Registreer bij {broker} via BackComTrader",
+   "guide": "Bekijk de handleiding voor partnerwijziging",
+   "support": "Neem contact op met support",
+   "stop": "Stop met controleren",
+   "another": "Controleer een ander account",
+   "openApp": "Open de BackComTrader-app"
+  }
+ },
+ "howTo": {
+  "h2": "Waar vindt u uw e-mailadres, UID of accountnummer",
+  "items": [
+   {
+    "broker": "Exness",
+    "what": "E-mailadres",
+    "where": "Precies het e-mailadres waarmee u inlogt op het Exness Personal Area."
+   },
+   {
+    "broker": "XM",
+    "what": "MT4/MT5-accountnummer",
+    "where": "In de welkomstmail van XM en bovenaan uw pagina Account Overview."
+   },
+   {
+    "broker": "Vantage",
+    "what": "E-mailadres",
+    "where": "Precies het e-mailadres waarmee u inlogt op het clientportaal van Vantage."
+   },
+   {
+    "broker": "HFM",
+    "what": "Wallet ID of accountnummer",
+    "where": "De Wallet ID staat onder Wallet in het clientgebied; accountnummers staan in de lijst met uw tradingaccounts."
+   },
+   {
+    "broker": "Crypto-exchanges",
+    "what": "UID",
+    "where": "Open de app van de exchange en tik bovenaan op uw avatar – de UID is het nummer onder uw bijnaam."
+   }
+  ]
+ },
+ "faq": {
+  "h2": "Veelgestelde vragen",
+  "items": [
+   {
+    "q": "Kost controleren iets of heb ik een account nodig?",
+    "a": "Nee. De pagina is gratis en vereist geen login. Elk apparaat kan 5 controles per 24 uur uitvoeren."
+   },
+   {
+    "q": "Waarom staat er Nog niet onder BackComTrader terwijl ik me via de link van BackComTrader heb geregistreerd?",
+    "a": "Meestal is het account geopend vóór het gebruik van de link, met een ander e-mailadres geregistreerd, of heeft de broker nog niet bijgewerkt – bij Exness en Vantage kan dat enkele uren duren. Probeer het later opnieuw, of volg de stappen in het resultaat om uw account over te zetten."
+   },
+   {
+    "q": "Welke informatie verzamelt de pagina?",
+    "a": "De pagina gebruikt uw e-mailadres, UID of accountnummer alleen om de broker te raadplegen en te tonen of het overeenkomt. Ze vraagt nooit om wachtwoorden en toont nooit namen of saldi."
+   },
+   {
+    "q": "Mijn account valt onder BackComTrader – waar ontvang ik mijn rebates?",
+    "a": "Maak een account aan in de BackComTrader-app en koppel uw brokeraccount om rebates per dag te zien en naar uw wallet op te nemen."
+   }
+  ]
+ },
+ "appCta": {
+  "h2": "Volg uw rebates elke dag in de BackComTrader-app",
+  "text": "Valt uw account al onder BackComTrader? Koppel het in de app om rebates per broker en per dag te zien en naar uw wallet op te nemen. Volledig gratis, geen verborgen kosten.",
+  "register": "Maak een account aan in de BackComTrader-app",
+  "login": "Inloggen"
+ }
+}

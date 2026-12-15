@@ -1,0 +1,223 @@
+{
+ "title": "Calcolatore della dimensione della posizione: oro e Forex, regola dell’1% | BackComTrader",
+ "description": "Calcolatore gratuito della dimensione della posizione per oro (XAUUSD) e Forex: imposti un rischio dell’1% o personalizzato, inserisca lo stop in pip o in prezzo e ottenga i lotti arrotondati per difetto, per maggiore sicurezza.",
+ "crumbs": [
+  {
+   "label": "Home",
+   "href": "/it"
+  },
+  {
+   "label": "Strumenti",
+   "href": "/it/tools"
+  },
+  {
+   "label": "Calcolatore della dimensione della posizione — regola del rischio dell’1%",
+   "href": null
+  }
+ ],
+ "crumbAria": "Strumenti",
+ "h1": "Calcolatore della dimensione della posizione — regola del rischio dell’1%",
+ "badge": "",
+ "lead": "Calcolatore gratuito della dimensione della posizione: inserisca saldo, % di rischio e stop loss per ottenere la dimensione esatta del lotto, il valore del pip e la perdita allo stop per EURUSD, USDJPY, oro e le principali coppie.",
+ "howto": {
+  "label": "Come si usa",
+  "href": "#how-to-use"
+ },
+ "toolAttr": "position-size-calculator",
+ "guide": {
+  "id": "how-to-use",
+  "h2": "Come usare il Calcolatore della dimensione della posizione",
+  "intro": [
+   "<p>Questo calcolatore della dimensione del lotto determina quanti lotti operare in modo che, se il prezzo raggiunge lo stop loss, si perda esattamente la quota del conto scelta. Compili i campi a sinistra e il risultato a destra si aggiorna mentre digita: non c’è alcun pulsante di calcolo e un’operazione completa richiede meno di un minuto.</p>"
+  ],
+  "steps": [
+   {
+    "num": "01",
+    "h3": "Inserire il saldo del conto",
+    "html": "<p>Digiti il saldo attuale in dollari statunitensi in <strong>Saldo del conto</strong>, ad esempio 10000 o 10,000. Usi il saldo di adesso e non l’importo iniziale, così la dimensione della posizione si riduce automaticamente durante un drawdown.</p>",
+    "img": "/anh/cong-cu/position-size-calculator-enter-account-balance-1280.webp",
+    "alt": "Campi del calcolatore con il campo Saldo del conto che mostra $10,000, evidenziato in verde e numerato 1",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "02",
+    "h3": "Scegliere il rischio per operazione",
+    "html": "<p>In <strong>Rischio per operazione</strong>, tocchi <strong>0.5%</strong>, <strong>1%</strong>, <strong>2%</strong> o <strong>3%</strong>, oppure digiti un altro valore nel campo contrassegnato da %. Qualsiasi valore oltre il 2% fa comparire un avviso di rischio elevato.</p>",
+    "img": "/anh/cong-cu/position-size-calculator-choose-1-percent-risk-1280.webp",
+    "alt": "Riga Rischio per operazione con i pulsanti 0.5%, 1%, 2% e 3% e il campo %, con 1% selezionato, evidenziato e numerato 2",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "03",
+    "h3": "Scegliere lo strumento",
+    "html": "<p>Selezioni uno degli otto simboli in <strong>Strumento</strong>: EURUSD, GBPUSD, AUDUSD, NZDUSD, USDJPY, USDCHF, USDCAD o XAUUSD (oro, quello predefinito). Per USDJPY, USDCHF e USDCAD compare un campo <strong>Prezzo attuale</strong>: vi inserisca la quotazione in tempo reale della piattaforma, perché il <a href=\"/it/what-is-a-pip-in-forex\">valore del pip</a> di queste coppie varia con il tasso di cambio.</p>",
+    "img": "/anh/cong-cu/position-size-calculator-usdjpy-current-price-1280.webp",
+    "alt": "Strumento impostato su USDJPY e campo Prezzo attuale (USDJPY) con 150.00, entrambi evidenziati e numerati 3",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "04",
+    "h3": "Impostare la distanza dello stop loss",
+    "html": "<p>In <strong>Stop loss</strong>, scelga <strong>In pip</strong> e digiti la distanza, oppure scelga <strong>Da prezzo</strong> e compili <strong>Ingresso</strong> e <strong>Stop</strong> per lasciare che sia il calcolatore a misurarla. Sull’oro un pip equivale a $0.10 di prezzo, quindi uno stop a $5 dall’ingresso vale 50 pip.</p>",
+    "img": "/anh/cong-cu/position-size-calculator-gold-stop-by-price-1280.webp",
+    "alt": "Stop loss impostato su Da prezzo per l’oro XAUUSD: Ingresso 4000.00 e Stop 3995.00, una distanza di $5, evidenziati e numerati 4",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "05",
+    "h3": "Leggere il risultato e aprire l’operazione",
+    "html": "<p>La cifra grande sotto <strong>Dimensione della posizione</strong> è la dimensione del lotto da inserire presso il broker, arrotondata per difetto a 0.01 in modo da non superare mai il rischio impostato. Con i valori predefiniti ($10,000, rischio dell’1%, XAUUSD, stop di 50 pip) mostra 0.20 lotti, con <strong>Importo a rischio</strong> $100.00, <strong>Valore del pip</strong> dell’intera posizione $2.00 e <strong>Perdita allo stop</strong> $100.00.</p>",
+    "img": "/anh/cong-cu/position-size-calculator-default-result-0-20-lots-1280.webp",
+    "alt": "Scheda del risultato con i valori predefiniti: 0.20 lotti (20.00 oz), Importo a rischio $100.00, Valore del pip $2.00, Perdita allo stop $100.00",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "06",
+    "h3": "Tenere conto di ogni avviso",
+    "html": "<p>Un avviso sotto il risultato segnala un dato mancante, un rischio oltre il 2% o una dimensione inferiore a 0.01 lotti, il minimo presso la maggior parte dei broker. Sotto il minimo, rinunci all’operazione o aggiunga fondi; riduca la distanza dello stop solo se il grafico sostiene davvero un livello più vicino.</p>",
+    "img": "/anh/cong-cu/position-size-calculator-below-minimum-lot-warning-1280.webp",
+    "alt": "Scheda del risultato per un saldo di $200 con rischio dell’1% e stop di 50 pip sull’oro: 0.00 lotti e un avviso di dimensione inferiore a 0.01 lotti, numerata 6",
+    "w": "1280",
+    "h": "800"
+   }
+  ],
+  "tipsLabel": "Suggerimenti",
+  "tips": "<li>I risultati escludono spread, swap e slippage. Per maggiore rigore, aggiunga allo stop lo spread tipico del broker prima di inserirlo: uno stop di 20 pip con spread di 1.5 pip diventa 21.5.</li><li>Più coppie in USD aperte nella stessa direzione, ad esempio posizioni long su EURUSD, GBPUSD e AUDUSD, equivalgono a un’unica scommessa sul dollaro. Ripartisca il rischio tra il gruppo invece di rischiare l’1% su ciascuna; veda <a href=\"/it/forex-money-management-1-percent-rule-lot-size\">la regola dell’1% e la formula della dimensione del lotto</a>.</li><li>Quanto digitato viene conservato quando si passa da <strong>In pip</strong> a <strong>Da prezzo</strong> o da un simbolo all’altro, e il <strong>Prezzo attuale</strong> viene ricordato per ogni coppia: lo aggiorni ogni volta che il mercato si è mosso molto.</li><li>La dimensione del lotto determina anche il rebate, perché i rebate vengono pagati per lotto chiuso, sia sulle operazioni in guadagno sia su quelle in perdita. La <a href=\"/it/so-sanh-hoan-phi-cac-san\">tabella di confronto dei rebate Forex</a> mostra il rebate per lotto pubblicato da ciascun broker.</li>"
+ },
+ "tocTitle": "Indice",
+ "article": "<div>\n\n<h2 id=\"what-is-the-1-rule\">Che cos’è la regola dell’1%?</h2>\n\n<p>La regola dell’1% stabilisce che <b>nessuna singola operazione può costare più dell’1% del saldo del conto</b> se il prezzo raggiunge lo stop loss. Su un conto da $10,000, una singola operazione in perdita non deve superare $100, sia che si operi su EURUSD o sull’oro, sia che lo stop disti 15 pip o 150 pip.</p>\n\n<p>Ecco la parte che la maggior parte delle persone capisce al contrario: la regola <b>non dice quanti lotti operare</b>. La dimensione del lotto è il <em>risultato</em>, calcolato a partire da tre input: saldo, percentuale di rischio e distanza dello stop. Uno stop più ampio produce una posizione più piccola, e viceversa. È proprio questa relazione a mantenere identica la perdita di ogni operazione, anche in impostazioni molto diverse.</p>\n\n<div>\n<p><b>Operare con una dimensione di lotto fissa è l’errore più comune in assoluto.</b> Se ogni operazione è da 0.5 lotti, uno stop di 20 pip fa perdere $100, mentre uno stop di 100 pip ne fa perdere $500. Stesso conto, stessa “strategia”, rischio cinque volte maggiore.</p>\n</div>\n\n<h2 id=\"the-position-size-formula\">La formula della dimensione della posizione</h2>\n\n<p>L’intero calcolo si svolge in tre passaggi:</p>\n\n<div>\n1. Importo a rischio        = Saldo × % di rischio<br>\n2. Perdita per 1 lotto      = Stop in pip × Valore del pip<br>\n3. Dimensione della posizione = Importo a rischio ÷ Perdita per 1 lotto\n</div>\n\n<p>I passaggi 1 e 3 sono semplice aritmetica. Tutta la difficoltà sta nel passaggio 2, il <b>valore del pip</b>, ed è lì che la maggior parte dei calcoli va storta.</p>\n\n<h2 id=\"pip-value-by-instrument\">Valore del pip per strumento</h2>\n\n<p>Il valore del pip di <b>un lotto standard</b> dipende da quale lato della coppia occupa l’USD:</p>\n\n<div>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>Strumento</th><th>1 pip</th><th>Valore del pip / lotto</th><th>Fisso?</th></tr>\n</thead>\n<tbody>\n<tr><td>EURUSD, GBPUSD, AUDUSD, NZDUSD</td><td>0.0001</td><td><b>$10.00</b></td><td>Fisso</td></tr>\n<tr><td>USDJPY</td><td>0.01</td><td><b>$6.67</b> (a 150.00)</td><td>Varia con il prezzo</td></tr>\n<tr><td>USDCHF</td><td>0.0001</td><td><b>$11.36</b> (a 0.8800)</td><td>Varia con il prezzo</td></tr>\n<tr><td>USDCAD</td><td>0.0001</td><td><b>$7.25</b> (a 1.3800)</td><td>Varia con il prezzo</td></tr>\n<tr><td>XAUUSD (oro)</td><td>0.1</td><td><b>$10.00</b></td><td>Fisso</td></tr>\n</tbody>\n</table></div>\n</div>\n\n<p><b>Perché alcuni sono fissi e altri no?</b> Profitti e perdite maturano sempre nella <em>valuta di quotazione</em>, cioè quella a destra nella coppia. Per EURUSD la valuta di quotazione è già l’USD, quindi non serve alcuna conversione: 0.0001 × 100,000 = esattamente $10. Per USDJPY, il P&amp;L matura in yen (0.01 × 100,000 = ¥1,000) e deve essere diviso per il tasso USDJPY per arrivare in USD, e quel tasso continua a muoversi.</p>\n\n<p>Ecco perché il calcolatore qui sopra chiede il <b>prezzo attuale</b> solo quando si seleziona USDJPY, USDCHF o USDCAD. Le altre quattro coppie e l’oro non ne hanno bisogno, perché il risultato non dipende dal prezzo.</p>\n\n<h3>L’oro è un caso particolare</h3>\n\n<p>L’oro genera la maggior confusione perché ognuno definisce il suo “pip” in modo diverso. L’approccio affidabile è <b>abbandonare del tutto i pip e ragionare in distanza di prezzo</b>:</p>\n\n<div>\n1 lotto di oro = 100 oz<br>\nIl prezzo si muove di $1.00  →  P&amp;L = 100 × 1 = $100<br>\nIl prezzo si muove di $0.10 (1 pip)  →  P&amp;L = $10\n</div>\n\n<p>Quindi uno stop di $5.00 su 0.2 lotti fa perdere 0.2 × 100 oz × $5.00 = <b>$100</b>. Il calcolatore qui sopra accetta direttamente i prezzi di ingresso e di stop, perciò non occorre mai convertire in pip da soli.</p>\n\n<h2 id=\"three-worked-examples\">Tre esempi svolti</h2>\n\n<div>\n<h3>Esempio 1 — EURUSD, conto da $5,000</h3>\n<p>Rischio dell’1%, stop di 25 pip.</p>\n<p>Importo a rischio = 5,000 × 1% = <b>$50</b><br>\nPerdita per lotto = 25 × $10 = <b>$250</b><br>\nDimensione della posizione = 50 ÷ 250 = <b>0.20 lotti</b></p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/position-size-calculator-example-eurusd-5000-25-pips-1280.webp\" width=\"1280\" height=\"646\" alt=\"Calcolatore della dimensione della posizione impostato su EURUSD, saldo di $5,000, rischio dell’1% e stop di 25 pip, con 0.20 lotti, valore del pip $2.00 e perdita allo stop $50.00\"><figcaption>L’esempio 1 inserito nel calcolatore: EURUSD, $5,000, rischio dell’1% e stop di 25 pip restituiscono 0.20 lotti, con una perdita esatta di $50.00 se lo stop viene colpito.</figcaption></figure>\n</div>\n\n<div>\n<h3>Esempio 2 — oro XAUUSD, conto da $10,000</h3>\n<p>Rischio dell’1%, stop a $6.00 dall’ingresso (60 pip).</p>\n<p>Importo a rischio = 10,000 × 1% = <b>$100</b><br>\nPerdita per lotto = 60 × $10 = <b>$600</b><br>\nDimensione della posizione = 100 ÷ 600 = 0.1667 → arrotondata per difetto a <b>0.16 lotti</b></p>\n<p>Si noti il verso dell’arrotondamento: 0.1667 deve scendere a 0.16, non salire a 0.17. Operare con 0.17 lotti farebbe perdere $102, già oltre il limite dell’1% che ci si è dati.</p>\n</div>\n\n<div>\n<h3>Esempio 3 — USDJPY a 149.50, conto da $3,000</h3>\n<p>Rischio dell’1%, stop di 30 pip.</p>\n<p>Importo a rischio = 3,000 × 1% = <b>$30</b><br>\nValore del pip = 0.01 × 100,000 ÷ 149.50 = <b>$6.69</b><br>\nPerdita per lotto = 30 × 6.69 = <b>$200.70</b><br>\nDimensione della posizione = 30 ÷ 200.70 = 0.1495 → <b>0.14 lotti</b></p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/position-size-calculator-example-usdjpy-149-50-30-pips-1280.webp\" width=\"1280\" height=\"765\" alt=\"Calcolatore della dimensione della posizione impostato su USDJPY con prezzo attuale 149.50, saldo di $3,000, rischio dell’1% e stop di 30 pip, con 0.14 lotti (14,000 USD)\"><figcaption>L’esempio 3 nel calcolatore: selezioni USDJPY, inserisca 149.50 come prezzo attuale e uno stop di 30 pip, e il calcolatore restituisce gli stessi 0.14 lotti del calcolo a mano.</figcaption></figure>\n</div>\n\n<h2 id=\"using-it-as-a-pip-value-and-pip-risk-calculator\">Usarlo come calcolatore del valore del pip e del rischio per pip</h2>\n\n<p>Le quattro righe sotto il risultato rispondono alle domande per cui di solito si apre un calcolatore del rischio per pip. L’<b>Importo a rischio</b> è il saldo moltiplicato per la percentuale di rischio. Il <b>Valore del pip</b> è quanto vale un pip <em>alla dimensione appena calcolata</em>, non per lotto standard: indica di quanto ogni pip di movimento aumenta o riduce questa specifica operazione. La <b>Distanza dello stop</b> ripete lo stop e la <b>Perdita allo stop</b> è il valore del pip moltiplicato per il numero di pip fino allo stop, alla dimensione di lotto arrotondata.</p>\n\n<p>Si prenda l’esempio 1 qui sopra: EURUSD, $5,000, rischio dell’1%, stop di 25 pip. Il calcolatore restituisce <b>0.20 lotti</b>, un valore del pip di <b>$2.00</b> e una perdita allo stop di <b>$50.00</b>, esattamente l’importo a rischio, perché 0.20 non ha richiesto alcun arrotondamento. Nell’esempio 2 (oro, stop di 60 pip) la dimensione è 0.16 lotti, il valore del pip $1.60 e la perdita allo stop <b>$96.00</b>, quattro dollari in meno dell’importo a rischio di $100. Questo scarto è l’arrotondamento per difetto all’opera: la dimensione con cui si opera rischia sempre una percentuale pari o inferiore a quella impostata, mai superiore.</p>\n\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/position-size-calculator-example-gold-60-pips-0-16-lots-1280.webp\" width=\"1280\" height=\"646\" alt=\"Calcolatore della dimensione della posizione impostato su XAUUSD, saldo di $10,000, rischio dell’1% e stop di 60 pip, con 0.16 lotti, valore del pip $1.60 e perdita allo stop $96.00\"><figcaption>L’esempio 2 nel calcolatore: uno stop di 60 pip sull’oro dà 0.16 lotti, un valore del pip di $1.60 e una perdita allo stop di $96.00, appena sotto l’importo a rischio di $100.</figcaption></figure>\n\n<p>Lo strumento può servire anche a verificare una posizione già aperta. Inserisca lo stop effettivo e confronti la dimensione suggerita con quella presente sulla piattaforma. Se la propria è maggiore, il rischio reale per operazione è maggiore della percentuale che si intendeva assumere, nello stesso identico rapporto.</p>\n\n<h2 id=\"lot-size-calculator-quick-reference\">Calcolatore del lotto: tabella di riferimento rapido</h2>\n\n<p>EURUSD, GBPUSD, AUDUSD, NZDUSD e l’oro hanno tutti lo stesso valore del pip — $10 per lotto standard — perciò una sola tabella li copre tutti e cinque. Queste sono le dimensioni che il calcolatore restituisce con un <b>rischio dell’1%</b>, arrotondate per difetto a 0.01 lotti:</p>\n\n<div>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>Saldo</th><th>Stop di 10 pip</th><th>Stop di 20 pip</th><th>Stop di 30 pip</th><th>Stop di 50 pip</th></tr>\n</thead>\n<tbody>\n<tr><td>$500</td><td>0.05</td><td>0.02</td><td>0.01</td><td>0.01</td></tr>\n<tr><td>$1,000</td><td>0.10</td><td>0.05</td><td>0.03</td><td>0.02</td></tr>\n<tr><td>$5,000</td><td>0.50</td><td>0.25</td><td>0.16</td><td>0.10</td></tr>\n<tr><td>$10,000</td><td>1.00</td><td>0.50</td><td>0.33</td><td>0.20</td></tr>\n<tr><td>$25,000</td><td>2.50</td><td>1.25</td><td>0.83</td><td>0.50</td></tr>\n</tbody>\n</table></div>\n</div>\n\n<p>Vale la pena notare due schemi. Raddoppiare lo stop dimezza la dimensione, ed è proprio questo il senso di dimensionare in base al rischio invece di operare con un lotto fisso. Inoltre i conti piccoli raggiungono in fretta il minimo di 0.01 lotti: con $500 uno stop di 30 pip e uno di 50 pip producono lo stesso 0.01 lotti, quindi l’operazione con stop di 30 pip rischia in realtà meno dell’1%. Per qualsiasi altro saldo, livello di rischio o strumento, il calcolatore qui sopra esegue la stessa aritmetica mentre si digita.</p>\n\n<h3>Lotti standard, mini e micro</h3>\n\n<p>Il calcolatore risponde in lotti standard con due decimali, il formato che MT4 e MT5 si aspettano nel campo del volume. <b>1.00 lotto</b> equivale a 100,000 unità della valuta base (un lotto standard), <b>0.10</b> a 10,000 unità (un mini lotto) e <b>0.01</b> a 1,000 unità (un micro lotto, la dimensione minima accettata dalla maggior parte dei broker). La riga sotto il risultato converte la dimensione in unità: 0.20 lotti di EURUSD compaiono come 20,000 EUR e 0.20 lotti di oro come 20.00 oz. Per l’approfondimento completo, vedere <a href=\"/it/lot-size-in-forex-standard-micro-guide\">la guida alla dimensione del lotto nel Forex</a> e <a href=\"/it/what-is-a-pip-in-forex\">che cos’è un pip e come si calcola il valore del pip</a>.</p>\n\n<h2 id=\"a-pre-trade-checklist\">Checklist prima di operare</h2>\n\n<p>Il calcolatore svolge un solo compito: dimensionare l’operazione sul rischio. Quattro controlli intorno ad esso mantengono affidabile quel numero:</p>\n\n<ol>\n<li><b>Posizionare prima lo stop.</b> Lo collochi dove l’idea di trading risulta smentita, ad esempio oltre un massimo o un minimo di swing o a un multiplo dell’average true range, e solo dopo dimensioni la posizione. La guida a <a href=\"/it/how-to-set-stop-loss-invalidation-atr\">come impostare lo stop loss per invalidazione e con l’ATR</a> spiega come fare.</li>\n<li><b>Tenere conto dello spread.</b> Una posizione long si chiude al prezzo bid, quindi uno spread ampio avvicina di fatto lo stop. Vedere <a href=\"/it/what-is-forex-spread\">che cosa determina lo spread nel Forex</a>.</li>\n<li><b>Verificare il margine.</b> Il calcolatore dimensiona il rischio, non il margine. Si accerti che il conto possa sostenere la posizione con la leva scelta; <a href=\"/it/how-to-calculate-margin-forex-xauusd\">come calcolare il margine</a> lo spiega passo per passo, oro compreso.</li>\n<li><b>Consultare il calendario.</b> Uno stop dimensionato per condizioni normali può essere saltato da una pubblicazione ad alto impatto come NFP o CPI, e l’esecuzione avviene allora oltre il livello. Il <a href=\"/it/tools/economic-calendar\">calendario economico</a> mostra cosa è in arrivo.</li>\n</ol>\n\n<h2 id=\"why-1-and-not-5\">Perché l’1% e non il 5%?</h2>\n\n<p>Perché le serie di perdite sono una certezza, non un rischio raro. Un sistema che vince il 50% delle volte metterà comunque insieme 8–10 perdite consecutive se lo si opera abbastanza a lungo. Ecco cosa resta del conto dopo una serie:</p>\n\n<div>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>Rischio per operazione</th><th>Dopo 10 perdite</th><th>Dopo 20 perdite</th></tr>\n</thead>\n<tbody>\n<tr><td><b>1%</b></td><td>−9.6%</td><td>−18.2%</td></tr>\n<tr><td>2%</td><td>−18.3%</td><td>−33.2%</td></tr>\n<tr><td>5%</td><td>−40.1%</td><td>−64.2%</td></tr>\n<tr><td>10%</td><td>−65.1%</td><td>−87.8%</td></tr>\n</tbody>\n</table></div>\n</div>\n\n<p>Il numero più importante va nella direzione opposta: <b>recuperare una perdita richiede un guadagno maggiore della perdita stessa</b>, e il divario cresce rapidamente:</p>\n\n<div>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>Drawdown</th><th>Guadagno necessario per tornare in pari</th></tr>\n</thead>\n<tbody>\n<tr><td>10%</td><td>11.1%</td></tr>\n<tr><td>20%</td><td>25.0%</td></tr>\n<tr><td>30%</td><td>42.9%</td></tr>\n<tr><td>50%</td><td><b>100%</b></td></tr>\n<tr><td>70%</td><td><b>233%</b></td></tr>\n</tbody>\n</table></div>\n</div>\n\n<p>Con l’1%, il caso peggiore della prima tabella è −18.2% e richiede un guadagno del 22.2% per recuperare: un obiettivo del tutto raggiungibile. Con il 10%, venti perdite lasciano il conto in calo dell’87.8% e richiedono un guadagno del <b>720%</b> solo per tornare in pari. È questo il motivo a favore dell’1%: non che faccia crescere il conto in fretta, ma che permetta di restare in gioco abbastanza a lungo perché il proprio vantaggio statistico emerga.</p>\n\n<h2 id=\"four-common-mistakes\">Quattro errori comuni</h2>\n\n<ol>\n<li><b>Scegliere la dimensione del lotto prima dello stop.</b> L’ordine corretto è l’inverso: collocare lo stop dove lo indica la struttura del mercato, poi dimensionare la posizione in base al proprio rischio.</li>\n<li><b>Rischiare una percentuale del saldo iniziale.</b> Si usi il saldo <em>attuale</em>. Quando il conto si riduce, si riducono anche le dimensioni delle posizioni: un freno automatico alle serie di perdite.</li>\n<li><b>Ignorare spread e swap.</b> Uno stop di 20 pip con uno spread di 2 pip è in realtà una perdita di 22 pip, il 110% del rischio previsto. Mantenendo la posizione overnight, lo swap aggiunge altro costo.</li>\n<li><b>Accumulare operazioni correlate.</b> Le posizioni long su EURUSD, GBPUSD e AUDUSD sono tutte posizioni short sull’USD. Rischiare l’1% su ciascuna contemporaneamente significa circa il 3% esposto a un unico scenario di “USD che si rafforza”.</li>\n</ol>\n\n<h2 id=\"how-rebates-change-the-maths\">Come i rebate cambiano i conti</h2>\n\n<p>La dimensione della posizione determina anche il rebate che si ottiene, perché i rebate vengono pagati per lotto. Due trader con la stessa strategia e lo stesso rischio dell’1% chiuderanno il mese in modo diverso se uno recupera una parte dei costi di trading e l’altro no.</p>\n\n<p>Per un trader attivo non è un arrotondamento trascurabile: i rebate maturano sul volume, a prescindere dal fatto che un’operazione sia in guadagno o in perdita. <a href=\"/it/broker\">Confronti le percentuali di rebate dei broker</a> per vedere cosa si rischia di lasciare sul tavolo.</p>\n\n<p>Per dare un numero, si moltiplichino i lotti operati in un mese tipico per il rebate per lotto dello strumento negoziato. La <a href=\"/it/so-sanh-hoan-phi-cac-san\">tabella di confronto dei rebate Forex</a> riporta il rebate per lotto pubblicato da ciascun broker e la <a href=\"/it/forex-rebate-calculator-per-lot-monthly\">guida al calcolatore di rebate Forex</a> svolge l’aritmetica mensile. Niente di tutto ciò cambia la regola di dimensionamento: un rebate riduce il costo di operazioni che si aprirebbero comunque e non è mai una ragione per operare con una dimensione maggiore di quella consentita dal proprio rischio.</p>\n\n</div>",
+ "faq": {
+  "id": "cau-hoi-thuong-gap",
+  "h2": "Domande frequenti",
+  "items": [
+   {
+    "q": "La regola dell’1% funziona sui conti piccoli?",
+    "a": "Sì, con un vincolo: il lotto minimo del broker. Un conto da $200 con rischio dell’1% può perdere solo $2 per operazione: su EURUSD con stop di 20 pip equivale a 0.01 lotti, esattamente il minimo consentito dalla maggior parte dei broker. Sotto questa soglia occorre restringere lo stop, accettare un rischio superiore all’1% o aggiungere fondi. Il calcolatore qui sopra segnala quando si arriva a questo limite."
+   },
+   {
+    "q": "Conviene usare l’1% o il 2%?",
+    "a": "L’1% è l’impostazione predefinita più prudente per quasi tutti. Il 2% diventa difendibile quando si dispone di statistiche reali su qualche centinaio di operazioni proprie e si conosce la propria più lunga serie storica di perdite. Oltre il 2%, la maggior parte dei trader sta scommettendo più che gestendo il rischio."
+   },
+   {
+    "q": "A che distanza deve stare lo stop?",
+    "a": "Dove lo colloca la struttura del mercato: sotto il minimo di swing recente, sopra il massimo di swing recente o fuori dal range normale del proprio timeframe, non su un numero tondo scelto per comodità di calcolo. Restringere uno stop solo per giustificare una posizione più grande è la via più rapida per vedere lo stop colpito ripetutamente."
+   },
+   {
+    "q": "Questo calcolatore include lo spread?",
+    "a": "No. Restituisce la dimensione teorica per la distanza dello stop inserita. Per maggiore rigore, aggiunga allo stop lo spread medio del broker prima di inserirlo: uno stop di 20 pip con spread di 1.5 pip diventa 21.5."
+   },
+   {
+    "q": "E se il mio conto non è in USD?",
+    "a": "Il calcolatore presuppone un conto in USD. Se il conto è denominato in un’altra valuta, come euro, sterline, pesos filippini, rupie o altro, converta il saldo in USD al tasso di oggi prima di inserirlo: la dimensione del lotto risultante resta corretta, perché i lotti non dipendono dalla valuta del conto."
+   },
+   {
+    "q": "Posso dimensionare cross come EURJPY o GBPJPY?",
+    "a": "Non per nome, perché l’elenco copre otto strumenti, ma i cross sullo yen funzionano con una sola sostituzione. Scelga USDJPY, digiti il prezzo attuale di USDJPY (non quello di EURJPY) in Prezzo attuale e inserisca lo stop in pip. Un pip su qualsiasi coppia sullo yen vale ¥1,000 per lotto standard, convertito in dollari al tasso USDJPY, quindi la dimensione del lotto risulta corretta; solo la riga delle unità sotto indicherà la valuta sbagliata. La stessa sostituzione vale per i cross sul franco con USDCHF e per quelli sul dollaro canadese con USDCAD."
+   },
+   {
+    "q": "Perché la perdita allo stop è inferiore all’importo a rischio?",
+    "a": "Perché la dimensione del lotto viene arrotondata per difetto a due decimali. Nell’esempio 2 la risposta esatta è 0.1667 lotti; il calcolatore mostra 0.16, quindi uno stop completo costa $96.00 invece dei $100 previsti. Arrotondare per eccesso a 0.17 costerebbe $102 e supererebbe il limite impostato. Lo scarto è maggiore sui conti piccoli, dove un centesimo di lotto è una quota più grande dell’intera posizione."
+   }
+  ]
+ },
+ "app": {
+  "eyebrow": "App BackComTrader",
+  "title": "Monitori i rebate ogni giorno",
+  "text": "Ogni rebate è visibile per broker e per giorno. Gestisca wallet e prelievi in un unico posto.",
+  "cta": "Apra l’app BackComTrader",
+  "href": "/app/register"
+ },
+ "more": {
+  "title": "Altri strumenti",
+  "items": [
+   {
+    "href": "/it/tools/forex-market-hours",
+    "label": "Orari del mercato Forex",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z\"></path><path d=\"M12 7v5l3 2\"></path></svg>"
+   },
+   {
+    "href": "/it/tools/economic-calendar",
+    "label": "Calendario economico",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v15H4z\"></path><path d=\"M8 3v4\"></path><path d=\"M16 3v4\"></path><path d=\"M4 10h16\"></path><path d=\"M8 14h3\"></path><path d=\"M8 17h6\"></path></svg>"
+   },
+   {
+    "href": "/it/tools/candlestick-patterns",
+    "label": "Pattern a candele giapponesi",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 3v3\"></path><path d=\"M8 15v6\"></path><path d=\"M16 4v5\"></path><path d=\"M16 17v3\"></path><path d=\"M5 6h6v9H5z\"></path><path d=\"M13 9h6v8h-6z\"></path></svg>"
+   },
+   {
+    "href": "/it/tools/fear-greed-index",
+    "label": "Indice Fear & Greed",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 17a8 8 0 1 1 16 0\"></path><path d=\"M12 17l4-5\"></path><path d=\"M4 17h2\"></path><path d=\"M18 17h2\"></path></svg>"
+   },
+   {
+    "href": "/it/so-sanh-hoan-phi-cac-san",
+    "label": "Confronta i rebate dei broker",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"></path><path d=\"M6 17v-6\"></path><path d=\"M11 17V6\"></path><path d=\"M16 17v-9\"></path><path d=\"M20 17v-3\"></path></svg>"
+   },
+   {
+    "href": "/it/tools/account-checker",
+    "label": "Verifica conto",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>"
+   }
+  ],
+  "all": {
+   "label": "Tutti gli strumenti",
+   "href": "/it/tools"
+  }
+ },
+ "toc": {
+  "label": "Indice",
+  "items": [
+   {
+    "href": "#how-to-use",
+    "label": "Come usare il Calcolatore della dimensione della posizione"
+   },
+   {
+    "href": "#what-is-the-1-rule",
+    "label": "Che cos’è la regola dell’1%?"
+   },
+   {
+    "href": "#the-position-size-formula",
+    "label": "La formula della dimensione della posizione"
+   },
+   {
+    "href": "#pip-value-by-instrument",
+    "label": "Valore del pip per strumento"
+   },
+   {
+    "href": "#three-worked-examples",
+    "label": "Tre esempi svolti"
+   },
+   {
+    "href": "#using-it-as-a-pip-value-and-pip-risk-calculator",
+    "label": "Usarlo come calcolatore del valore del pip e del rischio per pip"
+   },
+   {
+    "href": "#lot-size-calculator-quick-reference",
+    "label": "Calcolatore del lotto: tabella di riferimento rapido"
+   },
+   {
+    "href": "#a-pre-trade-checklist",
+    "label": "Checklist prima di operare"
+   },
+   {
+    "href": "#why-1-and-not-5",
+    "label": "Perché l’1% e non il 5%?"
+   },
+   {
+    "href": "#four-common-mistakes",
+    "label": "Quattro errori comuni"
+   },
+   {
+    "href": "#how-rebates-change-the-maths",
+    "label": "Come i rebate cambiano i conti"
+   }
+  ]
+ }
+}

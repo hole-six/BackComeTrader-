@@ -20,6 +20,7 @@
 // A key that ends in a LINK property (.href .rel .icon .img ...) is structural: en and vi carry them, translated languages do not.
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { NEW_LANG_CODES as NEW_REGISTRY_CODES } from '../config/langs.mjs';
 
 export const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 export const BASE_LANG = 'en';
@@ -221,7 +222,8 @@ export function writeJsDicts(dist, codes) {
 }
 
 // ---------- data loaders: English fallback for languages without their own data file ----------
-const NEW_CODE_RE = /(?<=[./\\])(ko|fr|id|th|ja|ms|ar|pt|uz|hi|ur|bn|am)(?=\.)/;
+// every registry language except vi / en (built from src/config/langs.mjs: a new language needs no edit here)
+const NEW_CODE_RE = new RegExp(`(?<=[./\\\\])(${NEW_REGISTRY_CODES.join('|')})(?=\\.)`);
 /**
  * Path of a per-language data file that exists. A path naming a translated language (".ko.", "/ko.", "pages/ko.hub.json") whose
  * file is missing falls back to the English twin (same path with "en"), so a loader never crashes or yields an empty page.

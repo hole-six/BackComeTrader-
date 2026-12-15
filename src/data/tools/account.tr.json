@@ -1,0 +1,187 @@
+{
+ "seo": {
+  "title": "Rebate Hesap Kontrolü — Exness, XM, Vantage, HFM ve Kripto",
+  "description": "E-postanızı, UID'nizi veya hesap numaranızı girerek Exness, XM, Vantage, HFM veya kripto borsası hesabınızın BackComTrader partner kodu altında olup olmadığını ücretsiz kontrol edin.",
+  "h1": "Hesabınızın BackComTrader Altında Olup Olmadığını Kontrol Edin",
+  "lead": "E-postanızı, UID'nizi veya hesap numaranızı girerek hesabınızın BackComTrader partner kodu altında olup olmadığını hemen görün — işlem yapmadan veya destekle iletişime geçmeden önce.",
+  "badge": "Ücretsiz · Kayıt gerekmez",
+  "menuLabel": "Hesap Kontrolü",
+  "menuDesc": "Hesabınız BackComTrader altında mı?"
+ },
+ "form": {
+  "forex": "Forex",
+  "crypto": "Kripto",
+  "pickBroker": "Kaydolduğunuz broker'ı seçin",
+  "legendAuto": "Otomatik kontrol edilir, anında sonuç",
+  "legendManual": "Henüz canlı bağlantı yok — destek ekibimiz tarafından kontrol edilir",
+  "tagAuto": "Anında",
+  "tagManual": "Manuel",
+  "viCryptoNote": "",
+  "labelEmail": "{broker} hesap e-postası",
+  "labelXm": "XM MT4/MT5 hesap numarası",
+  "labelHfm": "HFM Wallet ID veya hesap numarası",
+  "labelUid": "{broker} UID",
+  "labelManual": "{broker} e-postası veya hesap numarası",
+  "hintExness": "Exness Kişisel Alanı'nda oturum açmak için kullandığınız e-postanın aynısını girin.",
+  "hintVantage": "Vantage müşteri portalında oturum açmak için kullandığınız e-postanın aynısını girin.",
+  "hintXm": "XM e-posta ile sorgulamaya izin vermez — işlem hesabı numaranızı kullanın.",
+  "hintHfm": "Wallet ID'niz, HFM müşteri alanında Wallet bölümünün altında yer alır.",
+  "hintUid": "{broker} uygulamasını açın ve avatarınıza dokunun — UID, takma adınızın altındaki numaradır. Alt hesabın değil, ana hesabınızın UID'sini kullanın.",
+  "hintManual": "{broker} için henüz canlı bağlantı yok — bilgilerinizi gönderin, destek ekibimiz sizin için kontrol etsin.",
+  "phEmail": "name@example.com",
+  "phAccount": "ör. 310452852",
+  "phUid": "ör. 48291037",
+  "where": "Nerede bulabilirim?",
+  "captcha": "İnsan olduğunuzu doğrulayın",
+  "submit": "Şimdi Kontrol Et",
+  "submitManual": "Destekten Kontrol İste",
+  "checking": "Kontrol ediliyor…",
+  "privacy": "Asla şifre istemeyiz · ad veya bakiye gösterilmez",
+  "remaining": "24 saatte {n}/{max} kontrol hakkınız kaldı"
+ },
+ "errors": {
+  "invalidEmail": "Bu e-posta doğru görünmüyor, ör. name@gmail.com.",
+  "invalidAccount": "Hesap numaraları yalnızca rakamlardan oluşur (5–12 rakam).",
+  "invalidWallet": "Wallet ID'ler ve hesap numaraları yalnızca rakamlardan oluşur (4–12 rakam).",
+  "invalidUid": "UID'ler yalnızca rakamlardan oluşur (4–20 rakam).",
+  "captcha": "İnsan olduğunuzu doğrulayamadık. Şimdi Kontrol Et düğmesine tekrar dokunun.",
+  "network": "Bağlantı kurulamadı. Lütfen birkaç saniye sonra tekrar deneyin.",
+  "generic": "Kontrol sırasında bir sorun oluştu. Lütfen tekrar deneyin."
+ },
+ "result": {
+  "eyebrow": {
+   "da-ve": "Eşleşti",
+   "chua-ve": "Eşleşmedi",
+   "dong-bo": "Kontrol ediliyor",
+   "chua-kiem": "Henüz sonuç yok",
+   "het-luot": "Duraklatıldı"
+  },
+  "title": {
+   "da-ve": "BackComTrader Altında",
+   "chua-ve": "Henüz BackComTrader Altında Değil",
+   "dong-bo": "{broker} ile Senkronize Ediliyor",
+   "chua-kiem": "Otomatik Kontrol Edilemedi",
+   "het-luot": "Kontrol Hakkı Kalmadı"
+  },
+  "text": {
+   "da-ve": "Bu {broker} hesabı BackComTrader partner kodu altında olduğu için rebate almaya hak kazanır. Rebate'lerinizi günlük takip etmek ve cüzdanınıza çekmek için BackComTrader Uygulamasını açın.",
+   "chua-ve": "Bu hesap henüz BackComTrader partner kodu altında olmadığı için rebate kazanmıyor.",
+   "dong-bo": "Bu e-posta henüz en güncel müşteri listesinde yok; bu nedenle {broker} tarafında yeniden sorguluyoruz — bu genellikle 1 ila 5 dakika sürer. Bu sayfayı açık tutun; sonuç kendiliğinden görünür.",
+   "chua-kiem": "{broker} için henüz canlı bağlantı yok veya şu anda yanıt vermiyor. Veri olmadan asla “BackComTrader altında değil” demeyiz — destekle iletişime geçin, ekibimiz sizin için kontrol etsin.",
+   "het-luot": "Her cihaz 24 saatte {max} kontrol yapabilir; böylece kimse başkalarının hesaplarını sorgulayamaz. {wait} sonra tekrar deneyin veya destekle iletişime geçin."
+  },
+  "textLeftIb": "Bu hesap daha önce BackComTrader altındaydı ancak başka bir iş ortağına geçti; bu nedenle şu anda rebate kazanmıyor.",
+  "textBusy": "Şu anda çok sayıda {broker} kontrolü işliyoruz. Lütfen birkaç dakika sonra tekrar deneyin veya destekle iletişime geçin.",
+  "labelBroker": "Broker",
+  "labelEmail": "E-posta",
+  "labelAccount": "Hesap numarası",
+  "labelWallet": "Wallet ID",
+  "labelUid": "UID",
+  "labelInfo": "Ayrıntılar",
+  "labelSource": "Kaynak",
+  "labelCheckedAt": "Kontrol zamanı",
+  "sourceLive": "{broker} kaynağından canlı veri",
+  "sourceManual": "Destek ekibimiz tarafından kontrol edildi",
+  "sourceChecking": "{broker} tarafına soruluyor",
+  "guideTitle": "Hesabınızı BackComTrader'a Nasıl Taşırsınız",
+  "waysExness": [
+   {
+    "title": "Yeni hesap açın",
+    "text": "BackComTrader bağlantısı üzerinden farklı bir e-postayla Exness'e kaydolun; mevcut kimlik belgeleriniz yine geçerlidir."
+   },
+   {
+    "title": "IB ortağınızı değiştirin",
+    "text": "Exness Live Chat'e “Change partner” yazın, BackComTrader partner bağlantısını yapıştırın ve 24–48 saat bekleyin."
+   }
+  ],
+  "waysForex": [
+   {
+    "title": "IB ortağınızı değiştirin",
+    "text": "{broker} için BackComTrader sayfasındaki iş ortağı değiştirme rehberini izleyin."
+   },
+   {
+    "title": "Destek isteyin",
+    "text": "{broker} değişikliğe izin vermiyorsa, yeni hesap açmadan önce destekle iletişime geçin."
+   }
+  ],
+  "waysCrypto": [
+   {
+    "title": "Yeni hesap açın",
+    "text": "{broker} için BackComTrader bağlantısı üzerinden farklı bir e-postayla kaydolun."
+   },
+   {
+    "title": "Destek isteyin",
+    "text": "{broker} yalnızca tek bir doğrulanmış hesaba izin veriyorsa, herhangi bir işlem yapmadan önce destekle iletişime geçin."
+   }
+  ],
+  "delayTip": "Son birkaç saat içinde mi kaydoldunuz? Broker verileri gecikebilir — 30 dakika sonra tekrar deneyin.",
+  "syncProgress": "{s} saniye beklendi · her 10 saniyede bir yeniden kontrol ediliyor · en fazla 6 dakika",
+  "cta": {
+   "trackApp": "Rebate'leri BackComTrader Uygulamasında Takip Edin",
+   "login": "Giriş Yap",
+   "register": "BackComTrader ile {broker} İçin Kaydolun",
+   "guide": "İş Ortağı Değiştirme Rehberini Gör",
+   "support": "Destek ile İletişime Geçin",
+   "stop": "Kontrolü Durdur",
+   "another": "Başka Bir Hesabı Kontrol Et",
+   "openApp": "BackComTrader Uygulamasını Açın"
+  }
+ },
+ "howTo": {
+  "h2": "E-postanızı, UID'nizi veya Hesap Numaranızı Nerede Bulursunuz",
+  "items": [
+   {
+    "broker": "Exness",
+    "what": "E-posta",
+    "where": "Exness Kişisel Alanı'nda oturum açmak için kullandığınız e-postanın aynısı."
+   },
+   {
+    "broker": "XM",
+    "what": "MT4/MT5 hesap numarası",
+    "where": "XM karşılama e-postasında ve Hesap Genel Bakışı sayfanızın üst kısmında."
+   },
+   {
+    "broker": "Vantage",
+    "what": "E-posta",
+    "where": "Vantage müşteri portalında oturum açmak için kullandığınız e-postanın aynısı."
+   },
+   {
+    "broker": "HFM",
+    "what": "Wallet ID veya hesap numarası",
+    "where": "Wallet ID, müşteri alanında Wallet bölümünün altındadır; hesap numaraları işlem hesapları listenizdedir."
+   },
+   {
+    "broker": "Kripto borsaları",
+    "what": "UID",
+    "where": "Borsa uygulamasını açın ve üstteki avatarınıza dokunun — UID, takma adınızın altındaki numaradır."
+   }
+  ]
+ },
+ "faq": {
+  "h2": "Sık Sorulan Sorular",
+  "items": [
+   {
+    "q": "Kontrol ücretli mi veya hesap gerektiriyor mu?",
+    "a": "Hayır. Sayfa ücretsizdir ve giriş gerektirmez. Her cihaz 24 saatte 5 kontrol yapabilir."
+   },
+   {
+    "q": "BackComTrader bağlantısıyla kaydolduğum halde neden “Henüz BackComTrader Altında Değil” yazıyor?",
+    "a": "Genellikle hesap bağlantı kullanılmadan önce açılmıştır, başka bir e-postayla kaydedilmiştir veya broker henüz güncellememiştir — Exness ve Vantage birkaç saat gecikebilir. Daha sonra tekrar deneyin ya da hesabınızı taşımak için sonuçtaki adımları izleyin."
+   },
+   {
+    "q": "Sayfa hangi bilgileri topluyor?",
+    "a": "Sayfa, e-postanızı, UID'nizi veya hesap numaranızı yalnızca broker'a sorup eşleşip eşleşmediğini göstermek için kullanır. Asla şifre istemez, ad veya bakiye göstermez."
+   },
+   {
+    "q": "Hesabım BackComTrader altında — rebate'lerimi nereden alırım?",
+    "a": "Bir BackComTrader Uygulaması hesabı oluşturun ve broker hesabınızı bağlayın; rebate'leri güne göre görün ve cüzdanınıza çekin."
+   }
+  ]
+ },
+ "appCta": {
+  "h2": "Rebate'lerinizi Her Gün BackComTrader Uygulamasında Takip Edin",
+  "text": "Hesabınız zaten BackComTrader altında mı? Uygulamada bağlayın; rebate'leri broker'a ve güne göre görün ve cüzdanınıza çekin. Tamamen ücretsiz, gizli ücret yok.",
+  "register": "BackComTrader Uygulaması Hesabı Oluşturun",
+  "login": "Giriş Yap"
+ }
+}

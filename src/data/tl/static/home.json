@@ -1,0 +1,2954 @@
+{
+ "hero": {
+  "avatars": [
+   "/brand/avatars/bull-trader.webp",
+   "/brand/avatars/whale-trader.webp",
+   "/brand/avatars/fox-scalper.webp",
+   "/brand/avatars/cat-daytrader.webp"
+  ],
+  "badgeCount": "10K+",
+  "badgeText": "trader ang nagtitiwala sa BackComTrader",
+  "h1a": "Rebate",
+  "h1b": "para sa mga Trader",
+  "h1html": "Ang Nangungunang <span class=\"bc-grad-text\">Rebate</span> Platform<span class=\"hm-h1__b\">para sa mga Trader</span>",
+  "sub": "Ibinabalik sa iyo ang hanggang 100% ng IB commission sa Forex at hanggang 60% ng trading fee sa Crypto gamit ang mga partner code ng BackComTrader — awtomatiko, transparent, habambuhay.",
+  "ctas": [
+   {
+    "text": "Tuklasin ang mga Sinusuportahang Broker",
+    "href": "#san"
+   },
+   {
+    "text": "Kumuha ng Libreng Konsultasyon",
+    "href": "/tl/rebate-signup"
+   }
+  ],
+  "stats": [
+   {
+    "label": "Rebate partner broker",
+    "value": "3"
+   },
+   {
+    "label": "Serbisyo sa ecosystem",
+    "value": "12"
+   },
+   {
+    "label": "Wika ng interface",
+    "value": "15"
+   }
+  ],
+  "calcTitle": "Magkano ang Maibabalik sa Iyo?",
+  "sticky": "Pumili ng Broker at Kumuha ng Rebate"
+ },
+ "what": {
+  "h2": "Ano ang Backcom?",
+  "p": [
+   "Ang Backcom (Back Commission) ay isang rebate program para sa Forex at Crypto trading. Nakakakuha ang mga trader ng bahagi ng kanilang trading fee na ibinabalik sa pamamagitan ng Introducing Broker (IB) partner ng broker.",
+   "Ang BackComTrader ang nangungunang trading rebate service sa market at partner ng maraming malalaki at kagalang-galang na exchange. Mag-sign up sa Backcom sa amin para makakuha ng rebate sa pinakamataas na rate, nang walang limitasyon sa oras."
+  ],
+  "ctas": [
+   {
+    "text": "Tuklasin ang mga Sinusuportahang Broker",
+    "href": "#san"
+   },
+   {
+    "text": "Kumuha ng Libreng Konsultasyon",
+    "href": "/tl/rebate-signup"
+   }
+  ],
+  "readLabel": "Libre ang pagsali · Habambuhay na rebate · 19+ partner broker",
+  "read": {
+   "text": "",
+   "href": null
+  },
+  "note": "",
+  "cycleSvg": "<svg aria-hidden=\"true\" viewBox=\"0 0 400 400\"><defs><linearGradient id=\"bc-cycle-grad\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop></linearGradient></defs><g><path d=\"M 61.92 223.11 A 140 140 0 0 1 101.01 101.01\" fill=\"none\" stroke-width=\"10\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-halo\"></path><path d=\"M 61.92 223.11 A 140 140 0 0 1 101.01 101.01\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-ring\"></path><path d=\"M 61.92 223.11 A 140 140 0 0 1 101.01 101.01\" fill=\"none\" stroke-width=\"3.5\" stroke-linecap=\"round\" pathLength=\"100\" class=\"bc-cycle-run\" style=\"animation-delay:0.5s\"></path><path d=\"M -7 -6 L 7 0 L -7 6 Z\" transform=\"translate(96.62 105.60) rotate(312.4)\" fill=\"url(#bc-cycle-grad)\"></path></g><g><path d=\"M 298.99 101.01 A 140 140 0 0 1 338.08 223.11\" fill=\"none\" stroke-width=\"10\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-halo\"></path><path d=\"M 298.99 101.01 A 140 140 0 0 1 338.08 223.11\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-ring\"></path><path d=\"M 298.99 101.01 A 140 140 0 0 1 338.08 223.11\" fill=\"none\" stroke-width=\"3.5\" stroke-linecap=\"round\" pathLength=\"100\" class=\"bc-cycle-run\" style=\"animation-delay:1.7s\"></path><path d=\"M -7 -6 L 7 0 L -7 6 Z\" transform=\"translate(338.99 216.82) rotate(456.9)\" fill=\"url(#bc-cycle-grad)\"></path></g><g><path d=\"M 276.76 317.08 A 140 140 0 0 1 123.24 317.08\" fill=\"none\" stroke-width=\"10\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-halo\"></path><path d=\"M 276.76 317.08 A 140 140 0 0 1 123.24 317.08\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-ring\"></path><path d=\"M 276.76 317.08 A 140 140 0 0 1 123.24 317.08\" fill=\"none\" stroke-width=\"3.5\" stroke-linecap=\"round\" pathLength=\"100\" class=\"bc-cycle-run\" style=\"animation-delay:2.9s\"></path><path d=\"M -7 -6 L 7 0 L -7 6 Z\" transform=\"translate(128.63 320.44) rotate(570.65)\" fill=\"url(#bc-cycle-grad)\"></path></g></svg>",
+  "amount": "+$398",
+  "caption": "/buwan · hal. 50 lot sa Exness",
+  "chips": [
+   {
+    "text": "Nagte-trade ka, nagbabayad ng fee",
+    "style": "left:16.666147012485254%;top:39.32974953401963%;transform:translate(-12%, -50%)"
+   },
+   {
+    "text": "Nagbabayad ang broker ng IB commission",
+    "style": "left:83.33385298751475%;top:39.32974953401963%;transform:translate(-88%, -50%)"
+   },
+   {
+    "text": "Hanggang 100% ang ibinabalik sa iyo",
+    "style": "left:50.000000000000014%;top:85%;transform:translate(-50%, -50%)"
+   }
+  ],
+  "cards": [
+   {
+    "style": "left:49.99999999999999%;top:15%",
+    "title": "Broker",
+    "desc": "Nagkakaroon ng fee (spread/commission) ang mga trade mo",
+    "svg": "<svg viewBox=\"4 4 25.5 25.5\" aria-hidden=\"true\"><defs><linearGradient id=\"bc-broker3d-face\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop><stop offset=\"45%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#C99400\" style=\"stop-color:var(--gold-700)\"></stop></linearGradient></defs><g transform=\"translate(1.56 1.56)\" fill=\"hsl(40 100% 16%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.43 1.43)\" fill=\"hsl(40 100% 17%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.30 1.30)\" fill=\"hsl(40 100% 18%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.17 1.17)\" fill=\"hsl(40 100% 20%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.04 1.04)\" fill=\"hsl(40 100% 21%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.91 0.91)\" fill=\"hsl(40 100% 22%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.78 0.78)\" fill=\"hsl(40 100% 23%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.65 0.65)\" fill=\"hsl(40 100% 24%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.52 0.52)\" fill=\"hsl(40 100% 25%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.39 0.39)\" fill=\"hsl(40 100% 27%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.26 0.26)\" fill=\"hsl(40 100% 28%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.13 0.13)\" fill=\"hsl(40 100% 29%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g fill=\"url(#bc-broker3d-face)\" stroke=\"rgb(255 255 255 / 0.45)\" stroke-width=\"0.12\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g></svg>",
+    "avatar": null,
+    "wide": true
+   },
+   {
+    "style": "left:80.31088913245536%;top:67.5%",
+    "title": "BackComTrader",
+    "desc": "Opisyal na IB — ang broker ang nagbabayad ng commission",
+    "svg": "<svg viewBox=\"2 2 60 60\" aria-hidden=\"true\"><defs><linearGradient id=\"bct-mark-face\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop><stop offset=\"45%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#C99400\" style=\"stop-color:var(--gold-700)\"></stop></linearGradient></defs><g transform=\"translate(1.6 1.8)\" opacity=\".9\"><g fill=\"none\" stroke=\"#5C4508\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"#5C4508\" stroke=\"#5C4508\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></g><g fill=\"none\" stroke=\"url(#bct-mark-face)\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"url(#bct-mark-face)\" stroke=\"url(#bct-mark-face)\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></svg>",
+    "avatar": null,
+    "wide": false
+   },
+   {
+    "style": "left:19.689110867544645%;top:67.5%",
+    "title": "Ikaw",
+    "desc": "Mag-sign up gamit ang code ng BackComTrader",
+    "svg": "",
+    "avatar": "/brand/avatars/bull-trader.webp",
+    "wide": false
+   }
+  ]
+ },
+ "exHead": {
+  "allText": "Lahat ng Exchange",
+  "allHref": "/tl/broker"
+ },
+ "cmpHead": {
+  "h2": "May Rebate vs Walang Rebate",
+  "sub": "Parehong trading volume, mas mababang gastos kada trade kapag may rebate."
+ },
+ "steps": {
+  "h2": "3 Hakbang para sa Rebate",
+  "items": [
+   {
+    "n": "01",
+    "title": "Gumawa ng Account",
+    "desc": "Magbukas ng broker account gamit ang referral code ng BackComTrader, o ilipat ang iyong partner (IB) para ma-activate ang rebate.",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\"><path d=\"M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM3.5 20a6.5 6.5 0 0 1 11-4.7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"18\" cy=\"17\" r=\"3.6\" fill=\"color-mix(in srgb, var(--color-accent) 22%, transparent)\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><path d=\"M18 15.4v3.2M16.4 17h3.2\" fill=\"none\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>"
+   },
+   {
+    "n": "02",
+    "title": "I-link ang UID",
+    "desc": "I-link ang UID ng iyong broker sa BackComTrader App — awtomatikong kakalkulahin at babayaran ng system ang iyong rebate ayon sa iskedyul. Tingnan ang gabay",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\"><path d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2\" fill=\"none\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>"
+   },
+   {
+    "n": "03",
+    "title": "Mag-trade at Kumuha ng Rebate",
+    "desc": "Mag-trade gaya ng dati at kumita ng rebate habambuhay. May rebate ang bawat trade — kahit $0.01 lang.",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\"><path d=\"M4 7.5A2.5 2.5 0 0 1 6.5 5H17v3M4 7.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 1 4 7.5Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"16\" cy=\"13.5\" r=\"2.4\" fill=\"color-mix(in srgb, var(--color-accent) 22%, transparent)\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle></svg>"
+   }
+  ],
+  "foot": [
+   "Mag-sign up nang isang beses, may rebate habambuhay",
+   "naka-set up sa loob lang ng ilang minuto."
+  ]
+ },
+ "app": {
+  "h2": "Isang Transparent na Karanasan sa Rebate",
+  "sub": "Makikita sa BackComTrader App ang bawat rebate — suriin ito ayon sa exchange at araw, anumang oras.",
+  "eyebrow": "Mga Platform: Web · Android · iOS",
+  "title": "BackComTrader App",
+  "desc": "Subaybayan ang mga rebate nang real time, tingnan ang araw-araw na fee at volume, at pamahalaan ang wallet at mga withdrawal mo sa iisang lugar.",
+  "platforms": [
+   {
+    "name": "Web",
+    "status": "Available na",
+    "on": true,
+    "img": null,
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"></path></svg>"
+   },
+   {
+    "name": "Android",
+    "status": "Malapit na",
+    "on": false,
+    "img": "/brand/google-play-logo.png",
+    "svg": ""
+   },
+   {
+    "name": "iOS",
+    "status": "Malapit na",
+    "on": false,
+    "img": "/brand/apple-logo.png",
+    "svg": ""
+   }
+  ],
+  "platformsLabel": "Mga Platform",
+  "cta": {
+   "text": "Buksan ang BackComTrader App",
+   "href": "/app"
+  },
+  "img": "/brand/app-mockup-v2.webp",
+  "alt": "BackComTrader App sa Telepono: Balance, Rebate papunta sa Wallet at mga Withdrawal",
+  "chips": [
+   {
+    "text": "Hanggang 100% IB Commission",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><g><circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><path d=\"M9 15l6-6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"9.2\" cy=\"9.2\" r=\"1.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><circle cx=\"14.8\" cy=\"14.8\" r=\"1.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle></g></svg>"
+   },
+   {
+    "text": "Pinakamataas na Rebate Rate",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><path d=\"M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Zm0 2H4v1a3 3 0 0 0 3 3m10-4h3v1a3 3 0 0 1-3 3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>"
+   },
+   {
+    "text": "May Rebate ang Bawat Trade",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><g><path d=\"M4 6h9M4 12h9M4 18h9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"m16 6 1.5 1.5L20.5 4.5M16 12l1.5 1.5 3-3M16 18l1.5 1.5 3-3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></g></svg>"
+   },
+   {
+    "text": "Transparent na Pagsubaybay",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><g><path d=\"M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle></g></svg>"
+   }
+  ]
+ },
+ "why": {
+  "h2": "Bakit BackComTrader",
+  "sub": "Lahat ng kailangan mo para mapalaki ang rebate — transparent, flexible at habambuhay.",
+  "stats": [
+   {
+    "value": "19+",
+    "sr": "19+",
+    "svg": "",
+    "title": "Sumusuporta sa 19+ Exchange",
+    "desc": "Opisyal na partner ng 19+ nangungunang Crypto at Forex broker — may rebate sa bawat exchange na ginagamit mo."
+   },
+   {
+    "value": "",
+    "sr": "∞",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"24 4 88 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"10\" stroke-linecap=\"round\"><path d=\"M30 28c0-11 8-18 17-18 16 0 23 36 41 36 9 0 17-7 17-18s-8-18-17-18c-18 0-25 36-41 36-9 0-17-7-17-18Z\"></path></svg>",
+    "title": "Habambuhay na Rebate",
+    "desc": "Habambuhay ang rebate, walang kinakailangang minimum volume — mag-trade ka lang at makakakuha ka ng rebate."
+   },
+   {
+    "value": "24/7",
+    "sr": "",
+    "svg": "",
+    "title": "24/7 na Suporta",
+    "desc": "May support team na available anumang oras — mabilis at magiliw ang mga sagot."
+   },
+   {
+    "value": "",
+    "sr": "",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle></svg>",
+    "title": "Transparent na Data",
+    "desc": "Pampubliko ang bawat rebate figure — tingnan ang mga rate at history anumang oras."
+   }
+  ]
+ },
+ "eco": {
+  "h2a": "Lahat ng Kailangan ng Trader,",
+  "h2b": "sa Iisang Ecosystem",
+  "p": "Rebate, tools, trading bot, copy trading, komunidad at edukasyon — lahat ay konektado sa iisang BackComTrader account.",
+  "cta": {
+   "text": "Magsimula sa BackComTrader",
+   "href": "#san"
+  },
+  "live": "Sinusuportahan ang 19 broker at exchange",
+  "stars": [
+   "left:70%;top:8%",
+   "left:78%;top:13%",
+   "left:16%;top:21%",
+   "left:5%;top:46%",
+   "left:96%;top:49%",
+   "left:11%;top:74%",
+   "left:93%;top:78%",
+   "left:36%;top:92%"
+  ],
+  "hubSvg": "<svg viewBox=\"2 2 60 60\" aria-hidden=\"true\"><defs><linearGradient id=\"bct-mark-face-eco\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop><stop offset=\"45%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#C99400\" style=\"stop-color:var(--gold-700)\"></stop></linearGradient></defs><g transform=\"translate(1.6 1.8)\" opacity=\".9\"><g fill=\"none\" stroke=\"#5C4508\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"#5C4508\" stroke=\"#5C4508\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></g><g fill=\"none\" stroke=\"url(#bct-mark-face-eco)\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"url(#bct-mark-face-eco)\" stroke=\"url(#bct-mark-face-eco)\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></svg>",
+  "spokes": [
+   "--a:-90deg;--d:0s",
+   "--a:-30deg;--d:0.55s",
+   "--a:30deg;--d:1.1s",
+   "--a:90deg;--d:1.6500000000000001s",
+   "--a:150deg;--d:2.2s",
+   "--a:210deg;--d:2.75s"
+  ],
+  "nodes": [
+   {
+    "style": "--x:0.0000;--y:-1.0000;--i:0",
+    "img": "/brand/eco-rebates.webp",
+    "name": "Rebate"
+   },
+   {
+    "style": "--x:0.8660;--y:-0.5000;--i:1",
+    "img": "/brand/eco-tools.webp",
+    "name": "Tools"
+   },
+   {
+    "style": "--x:0.8660;--y:0.5000;--i:2",
+    "img": "/brand/eco-ea.webp",
+    "name": "Bot EA"
+   },
+   {
+    "style": "--x:0.0000;--y:1.0000;--i:3",
+    "img": "/brand/eco-copy.webp",
+    "name": "Copy Trading"
+   },
+   {
+    "style": "--x:-0.8660;--y:0.5000;--i:4",
+    "img": "/brand/eco-club.webp",
+    "name": "Private Club"
+   },
+   {
+    "style": "--x:-0.8660;--y:-0.5000;--i:5",
+    "img": "/brand/eco-academy.webp",
+    "name": "Academy"
+   }
+  ]
+ },
+ "tw": {
+  "h2": "Ano ang Sinasabi ng mga Trader",
+  "sub": "Libo-libong trader ang nagbabahagi ng kanilang karanasan sa Facebook, Instagram, X, TikTok…",
+  "joinAvatars": [
+   "/brand/avatars/nft-01.webp",
+   "/brand/avatars/nft-02.webp",
+   "/brand/avatars/nft-03.webp",
+   "/brand/avatars/nft-04.webp"
+  ],
+  "joinCount": "10K+",
+  "joinLabel": "Trader na Sumali",
+  "cols": [
+   [
+    {
+     "quote": "Maliliit na lot lang ang ginagamit ko sa pag-trade pero tuloy-tuloy pa rin ang rebate — parang permanenteng discount sa fee 😄",
+     "name": "Emma",
+     "role": "Forex Trader",
+     "avatar": "/brand/avatars/nft-07.webp"
+    },
+    {
+     "quote": "Akala ko magiging komplikado ang setup pero 5 minuto lang. Na-link ko ang UID ko tapos nakalimutan ko na — kusang pumapasok sa wallet ko ang pera pagdating ng katapusan ng buwan :v ang dali talaga",
+     "name": "Omar",
+     "role": "MEXC Trader",
+     "avatar": "/brand/avatars/nft-10.webp"
+    },
+    {
+     "quote": "Kinabahan ako sa unang withdrawal, pero 2 minuto lang nasa akin na ang pera =)) buo na ang tiwala ko ngayon. Talagang maaasahan, wala akong masabi.",
+     "name": "Kenji",
+     "role": "OKX Trader",
+     "avatar": "/brand/avatars/nft-13.webp"
+    },
+    {
+     "quote": "Parang nakakahanap ng libreng pera ang bawat rebate payout 😂 ngayon ko lang napagtanto kung gaano karami ang nagagastos ko sa fee.",
+     "name": "Olivia",
+     "role": "XM Trader",
+     "avatar": "/brand/avatars/nft-16.webp"
+    }
+   ],
+   [
+    {
+     "quote": "Paborito ko ang app na nagta-track ng lahat ng rebate mo — sobrang transparent at malinaw. Walang kapintasan ang UX/UI at masarap gamitin.",
+     "name": "Mateo",
+     "role": "OKX Trader",
+     "avatar": "/brand/avatars/nft-02.webp"
+    },
+    {
+     "quote": "Hindi ako masyadong umasa, tbh, pero mabilis mag-ipon ang mga rebate. Nag-withdraw ako diretso sa OKX wallet ko, walang naging problema. Solid.",
+     "name": "Mike R.",
+     "role": "Crypto Trader",
+     "avatar": "/brand/avatars/nft-08.webp"
+    },
+    {
+     "quote": "Bago ako sa trading at takot ako sa mga komplikadong bagay, pero nakakagulat na madali ang app. Nag-message ako sa suporta at agad silang sumagot, ang bait 🥰",
+     "name": "Aisha",
+     "role": "Baguhan",
+     "avatar": "/brand/avatars/nft-11.webp"
+    },
+    {
+     "quote": "Nasabihan ko na ang buong barkada 😆 kung madalas kang mag-trade at hindi mo ito ginagamit, sinusunog mo lang ang pera mo. Bakit palalampasin ang one-click sign-up?",
+     "name": "Daniel",
+     "role": "Bybit Trader",
+     "avatar": "/brand/avatars/nft-14.webp"
+    }
+   ],
+   [
+    {
+     "quote": "Pinakamataas na cashback rate na nahanap ko para sa Bybit at OKX – hanggang 60% awtomatiko araw-araw. Transparent na dashboard, mabilis na withdrawal!",
+     "name": "Thomas",
+     "role": "Global User",
+     "avatar": "/brand/avatars/nft-03.webp"
+    },
+    {
+     "quote": "Akala ko noong una ay scam =)) pero totoo ang pera at dumarating kada buwan. Ilang minuto lang ang withdrawal. Love it!",
+     "name": "Liam",
+     "role": "Bybit Trader",
+     "avatar": "/brand/avatars/nft-06.webp"
+    },
+    {
+     "quote": "Scalper ako, kaya sobrang laki ng fee. Kapag 50% ang ibinalik, halos kalahati na lang ang gastos ko — may matitira pa para sa inuman kasama ang mga tropa kada buwan 🍻",
+     "name": "Noah",
+     "role": "Binance Trader",
+     "avatar": "/brand/avatars/nft-09.webp"
+    },
+    {
+     "quote": "6 na buwan ko nang ginagamit at wala pang kahit isang delay. Malinis ang dashboard, kitang-kita mo kung magkano ang kinikita mo. 👍",
+     "name": "David L.",
+     "role": "Global User",
+     "avatar": "/brand/avatars/nft-12.webp"
+    },
+    {
+     "quote": "Mula sa Indonesia 🇮🇩 pinakamagandang cashback na nasubukan ko sa ngayon, laging on time ang payout. Nasabihan ko na lahat ng trading buddies ko!",
+     "name": "Sari",
+     "role": "Global User",
+     "avatar": "/brand/avatars/nft-15.webp"
+    }
+   ]
+  ],
+  "note": "Binago ang mga pangalan at avatar para protektahan ang privacy ng mga nagbigay ng review.",
+  "reviewsLabel": "",
+  "reviews": []
+ },
+ "blog": {
+  "h2": "Mga Gabay at Insight",
+  "sub": "Ang mga pinakabagong tip sa trading, gabay sa rebate at balita sa market.",
+  "links": [
+   {
+    "text": "Simulang Kumuha ng Rebate",
+    "href": "/tl/blog/guides"
+   },
+   {
+    "text": "Lahat ng Artikulo",
+    "href": "/tl/blog"
+   }
+  ],
+  "posts": [
+   {
+    "href": "/tl/crypto-deposit-memo-tag-explained",
+    "img": "https://backcom.io/media/2026/11/crypto-deposit-memo-tag-explained-thumbnail.webp",
+    "cat": "Mga Batayan ng Trading",
+    "date": "01/12/2026",
+    "title": "Crypto Deposit Memo Tag: Ano Ito at Ano ang Mangyayari Kapag Hindi Mo Ito Inilagay",
+    "desc": "Sinasabi ng memo o tag sa exchange kung aling account ang pinagmumulan ng isang deposit. Ipinapakita ng gabay na ito kung aling mga network ang gumagamit nito, ano ang mangyayari kapag wala ito at kung ano ang puwedeng maging proseso ng recovery."
+   },
+   {
+    "href": "/tl/oco-order-crypto-explained",
+    "img": "https://backcom.io/media/2026/11/oco-order-crypto-thumbnail.webp",
+    "cat": "Mga Batayan ng Trading",
+    "date": "30/11/2026",
+    "title": "OCO Order Crypto Guide: Paano Gumagana ang One-Cancels-The-Other para sa Take Profit at Stop Loss",
+    "desc": "Pinag-uugnay ng OCO ang isang take-profit limit order at isang stop-limit order para makansela ng isa ang isa pa. Saklaw ng gabay na ito ang mga patakaran sa presyo, isang halimbawa ng sell at buy, kung paano ito naiiba sa TP/SL ng futures at kung kailan ito dapat iwasan."
+   },
+   {
+    "href": "/tl/average-entry-price-crypto-futures-formula",
+    "img": "https://backcom.io/media/2026/11/average-entry-price-crypto-futures-thumbnail.webp",
+    "cat": "Mga Batayan ng Trading",
+    "date": "30/11/2026",
+    "title": "Average Entry Price sa Crypto Futures: Paano Ito Kalkulahin Gamit ang Maraming Order",
+    "desc": "Kapag nagdagdag ka sa isang futures position, pinagsasama-sama ng exchange ang bawat opening fill sa isang average. Ipinapakita ng gabay na ito ang mga linear at inverse na formula, isang halimbawa ng DCA at ang mga pagkakamaling nagiging dahilan kung bakit iba ang numero mo sa nasa screen."
+   },
+   {
+    "href": "/tl/okx-funding-rate-schedule-formula",
+    "img": "https://backcom.io/media/2026/11/okx-funding-rate-thumbnail.webp",
+    "cat": "Mga Batayan ng Trading",
+    "date": "30/11/2026",
+    "title": "OKX Funding Rate: Oras ng Settlement, Formula at mga Halimbawa ng Kalkulasyon",
+    "desc": "Sine-settle ng OKX ang perpetual funding kada 8 oras bilang default, pero may ilang contract na tumatakbo sa 1, 2 o 4-oras na cycle. Tinatalakay ng gabay na ito ang iskedyul, ang formula, ang awtomatikong pagbabago ng frequency at kung ano ang hindi saklaw ng rebate."
+   },
+   {
+    "href": "/tl/sent-crypto-to-wrong-network-recovery",
+    "img": "https://backcom.io/media/2026/11/sent-crypto-to-wrong-network-recovery-thumbnail.webp",
+    "cat": "Mga Gabay",
+    "date": "30/11/2026",
+    "title": "Nagpadala ng Crypto sa Maling Network? Ano ang Maaaring Mabawi at Paano Ito Maiiwasan",
+    "desc": "Hindi laging nawawala ang transfer sa maling network, pero hindi kailanman garantisado ang recovery at madalas ay may bayad ito. Inaayos ng gabay na ito ang mga kaso, ipinapakita ang mga nailathalang fee at nagbibigay ng checklist bago magpadala."
+   },
+   {
+    "href": "/tl/sideways-market-forex-spot-range-trade",
+    "img": "https://backcom.io/media/2026/11/what-is-a-sideways-market-thumbnail.webp",
+    "cat": "Mga Batayan ng Trading",
+    "date": "29/11/2026",
+    "title": "Gabay sa Sideways Market sa Forex: Paano Matukoy ang Range at 3 Paraan para I-trade Ito",
+    "desc": "Ang sideways market ay yugto kung saan gumagalaw ang presyo sa pagitan ng isang kisame at sahig nang hindi gumagawa ng bagong high o low. Ipinapakita ng gabay na ito kung paano ito matutukoy at inihahambing ang tatlong paraan para i-trade ito sa isang 39-candle na EUR/USD range."
+   },
+   {
+    "href": "/tl/bingx-vs-bitget-fees-comparison",
+    "img": "https://backcom.io/media/2026/11/bingx-vs-bitget-fees-thumbnail.webp",
+    "cat": "Insight",
+    "date": "29/11/2026",
+    "title": "BingX vs Bitget Fee: Paghahambing ng Maker, Taker at Perpetual Futures Rate",
+    "desc": "Parehong nagsisimula sa 0.1% sa spot ang BingX at Bitget, pero magkaiba ang kanilang futures rate, VIP ladder at mga discount. Inihahanay ng gabay na ito ang parehong nailathalang iskedyul at kinakalkula ang gastos ng isang buwan na 1,000,000 USDT sa bawat isa."
+   },
+   {
+    "href": "/tl/gate-vs-mexc-fees-comparison",
+    "img": "https://backcom.io/media/2026/11/gate-vs-mexc-fees-thumbnail.webp",
+    "cat": "Insight",
+    "date": "28/11/2026",
+    "title": "Gate vs MEXC Fee: Paghahambing ng Spot, Futures at mga Discount Program",
+    "desc": "Naglilista ang MEXC ng zero-fee na maker at 20% MX discount, habang naglalathala naman ang Gate ng 0.1% spot base rate na may GT discount at VIP ladder. Inihahanay ng gabay na ito ang parehong iskedyul at kinakalkula ang gastos ng isang buwan na 1,000,000 USDT sa bawat isa."
+   },
+   {
+    "href": "/tl/how-to-calculate-roe-futures-crypto",
+    "img": "https://backcom.io/media/2026/11/how-to-calculate-roe-futures-thumbnail.webp",
+    "cat": "Mga Batayan ng Trading",
+    "date": "28/11/2026",
+    "title": "Paano Kalkulahin ang ROE na Nakikita ng mga Futures Trader: Formula at mga Halimbawa ng Leverage",
+    "desc": "Ipinapakita ng ROE ang kita mo sa futures bilang porsiyento ng margin na inilagay mo, hindi ng laki ng position. Ibinibigay ng gabay na ito ang formula, mga halimbawang kalkulasyon sa BTC sa iba't ibang antas ng leverage, at ang epekto ng fee at liquidation na nagbabago sa numero."
+   }
+  ]
+ },
+ "faq": {
+  "h2": "Mga Madalas Itanong",
+  "sub": "Narito ang mga sagot na hinahanap mo.",
+  "contacts": [
+   {
+    "href": "https://t.me/SP_BackComTrader",
+    "title": "Telegram",
+    "desc": "24/7 na suporta — sumasagot sa loob ng ilang minuto",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 4 3 11l6 2 2 6 3-4 5 4 2-15ZM9 13l9-7\"></path></svg>"
+   },
+   {
+    "href": "https://wa.me/qr/7RCHRXO2AWDYB1",
+    "title": "WhatsApp",
+    "desc": "Mag-message nang direkta sa team ng BackComTrader",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v11H8l-4 4V5Z\"></path></svg>"
+   },
+   {
+    "href": "mailto:support%40backcom.io",
+    "title": "backcomtrader.vn@gmail.com",
+    "desc": "Mag-email sa aming support team",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 6h18v12H3zm0 0 9 7 9-7\"></path></svg>"
+   }
+  ],
+  "items": [
+   {
+    "q": "Mapagkakatiwalaan ba ang BackComTrader?",
+    "a": "<p>Ang BackComTrader ay isa sa mga nangungunang Forex at Crypto rebate service sa market, pinagkakatiwalaan ng sampu-sampung libong trader na may pinakamataas na posibleng rebate — awtomatiko, transparent at maaasahan. Tingnan ang mga totoong review ng customer para makita mismo ang kalidad.</p>"
+   },
+   {
+    "q": "Anong mga Rebate Rate ang Inaalok ng BackComTrader?",
+    "a": "<p>Para sa Forex, hanggang 100% ng IB commission na binabayaran ng broker kada lot; para sa Crypto, hanggang 60% ng trading fee — depende sa broker at uri ng account. Makikita ang eksaktong rate ng bawat broker sa listahan ng broker at rebate calculator sa pahinang ito.</p>"
+   },
+   {
+    "q": "Bakit Kumuha ng Rebate sa BackComTrader?",
+    "a": "<p>Awtomatiko kang nakakatipid ng hanggang 60% sa trading fee. Halimbawa: 100 USDT na fee — kung walang Backcom, mawawala sa iyo ang lahat; kung may Backcom, 50–60 ang ibabalik sa iyo, kaya 40–50 na lang ang tunay mong gastos. Awtomatikong ikinikredito ang mga rebate at puwedeng i-withdraw anumang oras. Sinusuportahan ang Binance, Bybit, OKX, BingX… transparent, permanente, walang nakatagong fee.</p>"
+   },
+   {
+    "q": "Ano ang Rebate (Backcom)?",
+    "a": "<p>Ang rebate (backcom, rebates) ay perang ibinabalik sa iyo batay sa iyong trading volume. May fee ang bawat order sa isang Crypto/Forex broker; ibinabayad ng broker ang bahagi nito bilang commission sa introducing broker (IB), at ibinabalik sa iyo ng BackComTrader ang karamihan nito — awtomatiko, transparent at habambuhay.</p>"
+   },
+   {
+    "q": "Naaapektuhan ba ng Pagtanggap ng Rebate ang Spread o mga Kondisyon sa Trading?",
+    "a": "<p>Hindi. Ang rebate ay ang IB commission na ibinabalik sa iyo — nananatiling eksaktong pareho ang spread, leverage, bilis ng execution at lahat ng kondisyon sa trading sa broker. Ikaw lang ang makikinabang; wala kang mawawala.</p>"
+   },
+   {
+    "q": "Saan at Kailan Binabayaran ang mga Rebate?",
+    "a": "<p>Awtomatikong idinaragdag ang mga rebate sa iyong BackComTrader wallet ayon sa iskedyul (maraming broker ang nagbabayad araw-araw). Maaari mo itong subaybayan nang transparent at mag-withdraw anumang oras.</p>"
+   },
+   {
+    "q": "Paano Ko Masusubaybayan ang mga Rebate Ko?",
+    "a": "<p>Ipinapakita nang transparent ng BackComTrader App at dashboard ang iyong mga rebate kada broker at kada trade — alam mo palagi kung magkano ang natatanggap mo at kailan.</p>"
+   },
+   {
+    "q": "Paano Ako Kukuha ng Rebate?",
+    "a": "<p>May dalawang pangunahing paraan: (1) Wala ka pang broker account — magbukas ng bagong account gamit ang referral link ng BackComTrader o ilagay ang referral code sa pag-sign up. (2) May account ka na — ilipat ang iyong REF/partner (IB) sa BackComTrader (iba-iba depende sa broker; may ilang nangangailangan ng pakikipag-ugnayan sa suporta). Tingnan ang mga detalyadong gabay kada broker sa ilalim ng \"Listahan ng Exchange\" sa homepage.</p>"
+   },
+   {
+    "q": "Hanggang Kailan Ako Makakatanggap ng Rebate?",
+    "a": "<p>Mag-sign up at mag-activate nang isang beses at makakatanggap ka ng rebate habambuhay (lifetime) sa bawat trade sa naka-link na account, hangga't nananatiling aktibo ito. Titigil lang ang mga rebate kung kanselahin ng broker ang IB program nito (napakabihira). Mag-sign up nang isang beses — kumita habambuhay.</p>"
+   },
+   {
+    "q": "May Karagdagang Fee ba sa Pag-sign up?",
+    "a": "<p>Ganap na libre — walang nakatagong fee at walang kondisyong makakaapekto sa iyong account, mga trade o pera.</p>"
+   },
+   {
+    "q": "Aling mga Broker ang Sinusuportahan ng BackComTrader?",
+    "a": "<p>Crypto: Binance, OKX, Bybit, BingX, Bitget, MEXC, Gate.io, Kucoin at marami pang iba. Forex: Exness, XM, Vantage, HFM at iba pang malalaking broker — 19 broker at exchange sa kabuuan.</p>"
+   },
+   {
+    "q": "Makakakuha ba Ako ng Rebate kung May Broker Account na Ako?",
+    "a": "<p>Oo. Ilipat lang ang iyong IB partner sa BackComTrader (para sa Forex) o i-link ang iyong UID (para sa Crypto), o magbukas ng bagong account sa ilalim ng BackComTrader. May mga detalyadong gabay kami para sa bawat broker.</p>"
+   },
+   {
+    "q": "Kailangan Ko ba ng Malaking Kapital o Minimum Volume para Makakuha ng Rebate?",
+    "a": "<p>Hindi. Walang minimum trading volume na kinakailangan sa BackComTrader — kumikita ka ng rebate mula sa pinakaunang trade mo, kaunti man o marami ang trade mo.</p>"
+   },
+   {
+    "q": "Paano Nagkakaiba ang Crypto Rebate at Forex Rebate?",
+    "a": "<p>Sa Crypto, ibinabalik ng BackComTrader ang hanggang 60% ng trading fee; sa Forex, hanggang 100% ng IB commission (depende sa broker at uri ng account). Parehong awtomatiko, transparent at habambuhay.</p>"
+   }
+  ],
+  "more": "Ipakita ang 8 pang tanong"
+ },
+ "partner": {
+  "h2a": "Makipag-partner sa",
+  "h2b": "BackComTrader",
+  "p": "Makipag-partner sa amin para magdala ng tunay na halaga sa komunidad ng mga trader — at sabay-sabay na umunlad.",
+  "ctas": [
+   {
+    "text": "Makipag-ugnayan Ngayon",
+    "href": "/tl/contact-us"
+   },
+   {
+    "text": "Partner Program",
+    "href": "/tl/partner"
+   }
+  ],
+  "note": "Para sa mga IB, KOL, komunidad ng mga trader at mga broker.",
+  "achvLabel": "Mga tagumpay ng partner",
+  "achv": [
+   {
+    "img": "/brand/users-3d.webp",
+    "b": "10K+ trader",
+    "s": "ang nagtitiwala sa BackComTrader",
+    "year": ""
+   },
+   {
+    "img": "/brand/handshake-3d.webp",
+    "b": "Opisyal na partner",
+    "s": "ng mga nangungunang forex broker",
+    "year": ""
+   },
+   {
+    "img": "/brand/trophy-3d.webp",
+    "b": "Top Exness Partner",
+    "s": "mula pa noong 2024",
+    "year": "2024"
+   }
+  ],
+  "foot": [
+   "Mga tagumpay ng partner",
+   "10+ partner broker"
+  ],
+  "logos": [
+   {
+    "src": "/brokers/wide/exness.svg",
+    "h": 12
+   },
+   {
+    "src": "/brokers/wide/xm.svg",
+    "h": 12
+   },
+   {
+    "src": "/brokers/wide/vantage.png",
+    "h": 15
+   },
+   {
+    "src": "/brokers/wide/hfm.png",
+    "h": 19
+   },
+   {
+    "src": "/brokers/wide/ecmarkets.png",
+    "h": 18
+   },
+   {
+    "src": "/brokers/wide/icmarkets.png",
+    "h": 12
+   },
+   {
+    "src": "/brokers/wide/vtmarkets.png",
+    "h": 14
+   },
+   {
+    "src": "/brokers/wide/ultima.png",
+    "h": 15
+   },
+   {
+    "src": "/brokers/wide/tickmill.png",
+    "h": 11
+   },
+   {
+    "src": "/brokers/wide/tmgm.png",
+    "h": 11
+   }
+  ],
+  "quick": [
+   {
+    "text": "Tingnan ang Lahat ng Promo",
+    "href": "/tl/bonus"
+   }
+  ],
+  "quickLabel": "Mga Mabilisang Link"
+ },
+ "tools": {
+  "h2": "Mga Trading Tool",
+  "more": {
+   "text": "Tingnan Pa",
+   "href": "/tl/tools"
+  },
+  "items": [
+   {
+    "text": "Oras ng Forex Market: Live na Session Clock",
+    "href": "/tl/tools/forex-market-hours"
+   },
+   {
+    "text": "Position Size Calculator — 1% Risk Rule",
+    "href": "/tl/tools/position-size-calculator"
+   },
+   {
+    "text": "Economic Calendar Ngayon — sa Iyong Lokal na Oras",
+    "href": "/tl/tools/economic-calendar"
+   },
+   {
+    "text": "Mga Candlestick Pattern — 44 Candlestick at 9 Chart Pattern na Flashcard",
+    "href": "/tl/tools/candlestick-patterns"
+   },
+   {
+    "text": "Crypto Fear & Greed Index Ngayon",
+    "href": "/tl/tools/fear-greed-index"
+   },
+   {
+    "text": "Paghahambing ng Forex Rebate 2026 — Rebate Kada Lot ayon sa Broker",
+    "href": "/tl/so-sanh-hoan-phi-cac-san"
+   },
+   {
+    "text": "Suriin kung Nasa Ilalim ng BackComTrader ang Iyong Account",
+    "href": "/tl/tools/account-checker"
+   }
+  ]
+ },
+ "calc": {
+  "eyebrow": "Rebate Calculator",
+  "title": "Magkano ang nawawala sa iyo kada buwan?",
+  "sub": "Piliin ang iyong broker at ilagay ang trading volume mo para makita kung magkano dapat ang naibabalik sa iyo.",
+  "feeForex": 7,
+  "feeCrypto": 0.0005,
+  "labelForex": "Na-trade na lot / buwan",
+  "labelCrypto": "Trading volume / buwan",
+  "suffixForex": "lot",
+  "barForex": "Backcom rate mo",
+  "tileForex": "Backcom / buwan",
+  "lossMonth": "Nawawala sa iyo kada buwan",
+  "lossYear": "Nawawala sa iyo kada taon",
+  "brokers": [
+   {
+    "name": "OKX",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/okx?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-okx",
+    "logo": "https://backcom.io/wp-content/uploads/2025/06/okx-logo-300x300.png"
+   },
+   {
+    "name": "Bybit",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/bybit?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bybit",
+    "logo": "https://backcom.io/wp-content/uploads/2025/07/bybit-logo-white-1-300x300.png"
+   },
+   {
+    "name": "BingX",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/bingx?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bingx",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/bingx-300x300.png"
+   },
+   {
+    "name": "Binance",
+    "market": "crypto",
+    "rebate": 30,
+    "perLot": null,
+    "url": "https://go.backcom.io/binance?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-binance",
+    "logo": "https://backcom.io/wp-content/uploads/2025/06/binance-square-300x300.png"
+   },
+   {
+    "name": "Bitget",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/bitget?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bitget",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/bitget-300x300.png"
+   },
+   {
+    "name": "MEXC",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/mexc?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-mexc",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/mexc-square-300x300.png"
+   },
+   {
+    "name": "Gate.io",
+    "market": "crypto",
+    "rebate": 60,
+    "perLot": null,
+    "url": "https://go.backcom.io/gate?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-gate-io",
+    "logo": "https://backcom.io/wp-content/uploads/2025/12/gateio-300x300.png"
+   },
+   {
+    "name": "Kucoin",
+    "market": "crypto",
+    "rebate": 60,
+    "perLot": null,
+    "url": "https://go.backcom.io/kucoin?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-kucoin",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/kucoin-square-300x300.png"
+   },
+   {
+    "name": "Bitunix",
+    "market": "crypto",
+    "rebate": 60,
+    "perLot": null,
+    "url": "https://go.backcom.io/bitunix?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bitunix",
+    "logo": "https://backcom.io/wp-content/uploads/2026/09/bitunix-icon.png"
+   },
+   {
+    "name": "Exness",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 7.96,
+    "url": "https://one.toexness.com/a/bc1000",
+    "logo": "https://backcom.io/wp-content/uploads/2026/01/exness.jpeg"
+   },
+   {
+    "name": "XM",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18,
+    "url": "/tl/go/xm",
+    "logo": "https://backcom.io/wp-content/uploads/2025/12/xm.png"
+   },
+   {
+    "name": "Vantage",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18,
+    "url": "/tl/go/vantage",
+    "logo": "https://backcom.io/wp-content/uploads/2026/03/idQAXq_VIl_logos.jpeg"
+   },
+   {
+    "name": "HFM",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18,
+    "url": "https://go.backcom.io/hfmmarkup?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-hfm",
+    "logo": "https://backcom.io/wp-content/uploads/2025/05/hfm.jpg"
+   },
+   {
+    "name": "ECMarkets",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 38,
+    "url": "https://go.backcom.io/ecmarkets?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-ecmarkets",
+    "logo": "https://backcom.io/wp-content/uploads/2026/04/ec-markets.jpeg"
+   },
+   {
+    "name": "IC Markets",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 4,
+    "url": "https://go.backcom.io/icmarkets?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-icmarkets",
+    "logo": "https://backcom.io/wp-content/uploads/2026/08/ICMarkets.png"
+   },
+   {
+    "name": "VTMarkets",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 12.8,
+    "url": "https://go.backcom.io/vtmarkets?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-vtmarkets",
+    "logo": "https://backcom.io/wp-content/uploads/2026/04/vtmarkets.png"
+   },
+   {
+    "name": "Ultima",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 22.4,
+    "url": "https://go.backcom.io/ultima?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-ultima",
+    "logo": "https://backcom.io/wp-content/uploads/2025/12/ultima.jpeg"
+   },
+   {
+    "name": "Tickmill",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 16,
+    "url": "https://go.backcom.io/tickmill?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-tickmill",
+    "logo": "https://backcom.io/media/2026/11/tickmill-logo.webp"
+   },
+   {
+    "name": "TMGM",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18.4,
+    "url": "https://go.backcom.io/tmgm-standard?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-tmgm",
+    "logo": "https://backcom.io/media/2026/11/tmgm-logo.webp"
+   }
+  ]
+ },
+ "calcUi": {
+  "copy": "Kopyahin",
+  "copied": "Nakopya",
+  "more": "Tingnan Pa",
+  "allExchanges": "Lahat ng Exchange",
+  "consult": "Kumuha ng Libreng Konsultasyon",
+  "calcBroker": "Pumili ng Broker",
+  "calcMonth": "Kada Buwan",
+  "calcYear": "Kada Taon",
+  "calcCta": "Simulang Kumuha ng Rebate",
+  "perLot": "/lot",
+  "faqCta": "May Tanong Ka Pa Ba?",
+  "stats": "Mga Totoong Numero",
+  "readMore": "Basahin",
+  "allPosts": "Lahat ng Artikulo",
+  "allBonus": "Lahat ng Promo",
+  "quick": "Mga Mabilisang Link",
+  "heroSub": "Ibinabalik sa iyo ang hanggang 100% ng IB commission sa Forex at hanggang 60% ng trading fee sa Crypto gamit ang mga partner code ng BackComTrader — awtomatiko, transparent, habambuhay."
+ },
+ "ex": {
+  "title": "Pumili ng Broker",
+  "sub": "Mag-sign up sa isang broker gamit ang partner code ng BackComTrader at makakuha ng hanggang 100% ng IB commission pabalik — awtomatikong binabayaran araw-araw.",
+  "tabs": [
+   {
+    "key": "forex",
+    "label": "Forex"
+   },
+   {
+    "key": "crypto",
+    "label": "Crypto"
+   }
+  ],
+  "note": {
+   "html": "<b>Paalala:</b> Ang BackComTrader ay isang independiyenteng rebate intermediary; hindi kami nanghihikayat ng pamumuhunan at hindi kami nangangako ng anumang kita. Bilang isang pandaigdigang platform, responsibilidad mo po ang pagsunod sa mga batas ng bansang tinitirhan mo. May malaking panganib ang trading ng Crypto at Forex.",
+   "more": "/tl/risk-disclaimer",
+   "moreText": "Alamin Pa"
+  },
+  "groups": [
+   {
+    "market": "crypto",
+    "cards": [
+     {
+      "name": "OKX",
+      "href": "/tl/exchange/okx",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/06/okx-logo-300x300.png",
+       "webp": null,
+       "alt": "OKX"
+      },
+      "rating": "4.8",
+      "joined": "1,210 + Sumali",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "VIPBACKCOM",
+       "url": "https://www.okx.com/join/VIPBACKCOM",
+       "label": "Referral Code:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Auto Rebate:",
+        "val": "20% kada oras",
+        "hi": false
+       },
+       {
+        "label": "Lingguhang Rebate:",
+        "val": "30% tuwing Lunes",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Rebate:",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "Araw-araw",
+       "method": "Account sa exchange",
+       "minimum": "Walang minimum",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Mag-sign up",
+        "href": "https://go.backcom.io/okx?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-okx",
+        "primary": true
+       },
+       {
+        "text": "Gabay",
+        "href": "/tl/exchange/okx",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Mag-sign up ng OKX account gamit ang referral link ng BackComTrader (referral code: <strong>VIPBACKCOM</strong>).",
+          "Kumpletuhin ang KYC (beripikasyon ng account) sa OKX kung kinakailangan.",
+          "I-link ang UID ng iyong account sa BackComTrader App para ma-track ang bawat trade.",
+          "Mag-deposit at mag-trade gaya ng dati — awtomatikong ikinikredito ang iyong mga OKX rebate."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Buksan ang <strong>Reconnect Users</strong> link ng BackComTrader at mag-log in gamit ang OKX account na ginagamit mo na para ikonekta ito sa BackComTrader:<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Link ng Reconnect Users</span><span class=\"bc-cf-val\"><a href=\"https://okx.com/ul/f1IP61?channelId=25832986&amp;rebindCode=S1XU7W3K\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"okx\" data-track-link=\"rebind\">okx.com/ul/f1IP61?channelId=25832986&amp;rebindCode=S1XU7W3K</a></span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"https://okx.com/ul/f1IP61?channelId=25832986&amp;rebindCode=S1XU7W3K\" data-done=\"Nakopya\" aria-label=\"Kopyahin: Link ng Reconnect Users\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "Pagkatapos ikonekta, hintayin ang pag-apruba ng OKX — karaniwang lumalabas ang mga pag-apruba nang bandang <strong>15:00 UTC</strong>.",
+          "I-link ang UID ng iyong account sa BackComTrader App para ma-track ang bawat trade.",
+          "Mag-trade gaya ng dati — magsisimulang mag-accrue ang mga rebate sa sandaling makumpirma ang link."
+         ]
+        }
+       ],
+       "note": "<strong>Paalala:</strong> Kung mag-sign up ka sa pamamagitan ng browser, magbukas ng <strong>Incognito tab</strong> para hindi mawala ang referral link. Mas mainam na ilagay ang referral code na “<strong>VIPBACKCOM</strong>” kapag nag-sign up ka.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Bybit",
+      "href": "/tl/exchange/bybit",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/07/bybit-logo-white-1-300x300.png",
+       "webp": null,
+       "alt": "Bybit"
+      },
+      "rating": "4.8",
+      "joined": "1,000 + Sumali",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "VIPBACKCOM",
+       "url": "https://partner.bybit.com/b/VIPBACKCOM",
+       "label": "Referral Code:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Auto Rebate:",
+        "val": "—",
+        "hi": false
+       },
+       {
+        "label": "Lingguhang Rebate:",
+        "val": "50% tuwing Lunes",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Rebate:",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "Tuwing Lunes",
+       "method": "Account sa exchange",
+       "minimum": "Walang minimum",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Mag-sign up",
+        "href": "https://go.backcom.io/bybit?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bybit",
+        "primary": true
+       },
+       {
+        "text": "Gabay",
+        "href": "/tl/exchange/bybit",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Mag-sign up ng Bybit account gamit ang referral link ng BackComTrader (referral code: <strong>VIPBACKCOM</strong>).",
+          "Kumpletuhin ang KYC (beripikasyon ng account) sa Bybit kung kinakailangan.",
+          "I-link ang UID ng iyong account sa BackComTrader App para ma-track ang bawat trade.",
+          "Mag-deposit at mag-trade gaya ng dati — awtomatikong ikinikredito ang iyong mga Bybit rebate."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Mag-sign up ng bagong Bybit account gamit ang <strong>bagong email address</strong> sa pamamagitan ng <a href=\"https://go.backcom.io/bybit?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-bybit\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"bybit\" data-track-link=\"have\">link ng BackComTrader</a> (referral code: <strong>VIPBACKCOM</strong>).",
+          "Ilipat ang iyong KYC (beripikasyon ng pagkakakilanlan) mula sa luma mong Bybit account papunta sa bago.",
+          "I-link ang UID ng iyong account sa BackComTrader App para ma-track ang bawat trade.",
+          "Mag-trade gaya ng dati — magsisimulang mag-accrue ang mga rebate sa sandaling makumpirma ang link."
+         ]
+        }
+       ],
+       "note": "<strong>Paalala:</strong> Kung mag-sign up ka sa pamamagitan ng browser, magbukas ng <strong>Incognito tab</strong> para hindi mawala ang referral link. Mas mainam na ilagay ang referral code na “<strong>VIPBACKCOM</strong>” kapag nag-sign up ka.",
+       "haveCodes": [
+        "VIPBACKCOM"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "BingX",
+      "href": "/tl/exchange/bingx",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/bingx-300x300.png",
+       "webp": null,
+       "alt": "BingX"
+      },
+      "rating": "4.6",
+      "joined": "490 + Sumali",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "DEQWVR0B",
+       "url": "https://bingx.com/invite/DEQWVR0B/",
+       "label": "Referral Code:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Auto Rebate:",
+        "val": "50% araw-araw",
+        "hi": false
+       },
+       {
+        "label": "Lingguhang Rebate:",
+        "val": "—",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Rebate:",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "Araw-araw",
+       "method": "Account sa exchange",
+       "minimum": "Walang minimum",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Mag-sign up",
+        "href": "https://go.backcom.io/bingx?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bingx",
+        "primary": true
+       },
+       {
+        "text": "Gabay",
+        "href": "/tl/exchange/bingx",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Mag-sign up ng BingX account gamit ang referral link ng BackComTrader (referral code: <strong>DEQWVR0B</strong>).",
+          "Kumpletuhin ang KYC (beripikasyon ng account) sa BingX kung kinakailangan.",
+          "I-link ang UID ng iyong account sa BackComTrader App para ma-track ang bawat trade.",
+          "Mag-deposit at mag-trade gaya ng dati — awtomatikong ikinikredito ang iyong mga BingX rebate."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Mag-sign up ng bagong BingX account gamit ang <strong>bagong email address</strong> sa pamamagitan ng <a href=\"https://go.backcom.io/bingx?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-bingx\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"bingx\" data-track-link=\"have\">link ng BackComTrader</a> (referral code: <strong>DEQWVR0B</strong>).",
+          "Ilipat ang iyong KYC (beripikasyon ng pagkakakilanlan) mula sa luma mong BingX account papunta sa bago.",
+          "I-link ang UID ng iyong account sa BackComTrader App para ma-track ang bawat trade.",
+          "Mag-trade gaya ng dati — magsisimulang mag-accrue ang mga rebate sa sandaling makumpirma ang link."
+         ]
+        }
+       ],
+       "note": "<strong>Paalala:</strong> Kung mag-sign up ka sa pamamagitan ng browser, magbukas ng <strong>Incognito tab</strong> para hindi mawala ang referral link. Mas mainam na ilagay ang referral code na “<strong>DEQWVR0B</strong>” kapag nag-sign up ka.",
+       "haveCodes": [
+        "DEQWVR0B"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Binance",
+      "href": "/tl/exchange/binance",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/06/binance-square-300x300.png",
+       "webp": null,
+       "alt": "Binance"
+      },
+      "rating": "4.8",
+      "joined": "1,480 + Sumali",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "BCVIP",
+       "url": "https://www.binance.com/join?ref=BCVIP",
+       "label": "Referral Code:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Auto Rebate:",
+        "val": "—",
+        "hi": false
+       },
+       {
+        "label": "Lingguhang Rebate:",
+        "val": "30% tuwing Lunes",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Rebate:",
+       "val": "hanggang 30%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "Tuwing Lunes",
+       "method": "Account sa exchange",
+       "minimum": "Walang minimum",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Mag-sign up",
+        "href": "https://go.backcom.io/binance?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-binance",
+        "primary": true
+       },
+       {
+        "text": "Gabay",
+        "href": "/tl/exchange/binance",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Mag-sign up ng Binance account gamit ang referral link ng BackComTrader (referral code: <strong>BCVIP</strong>).",
+          "Kumpletuhin ang KYC (beripikasyon ng account) sa Binance kung kinakailangan.",
+          "I-link ang UID ng iyong account sa BackComTrader App para ma-track ang bawat trade.",
+          "Mag-deposit at mag-trade gaya ng dati — awtomatikong ikinikredito ang iyong mga Binance rebate."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ul",
+         "items": [
+          "<strong>Account na binuksan sa loob ng huling 30 araw</strong>, na wala pang deposit, trade o referral code: buksan ang <a href=\"https://www.binance.com/en/activity/referral/bind-ref\" target=\"_blank\" rel=\"nofollow noopener\">referral binding page ng Binance</a> at ilagay ang <strong>BCVIP</strong> — hindi na kailangan ng bagong account.",
+          "<strong>Account na mas matanda sa 90 araw</strong>, na hindi pa nagkaroon ng referrer at hindi nag-trade sa nakalipas na 90 araw: mag-log in sa pamamagitan ng <a href=\"https://go.backcom.io/binance?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-binance\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"binance\" data-track-link=\"have\">link ng BackComTrader</a> at i-tap ang <strong>Bind Now</strong>.",
+          "<strong>Anumang ibang kaso:</strong> Hindi pinapayagan ng Binance na palitan ang kasalukuyang referrer, at maaaring kanselahin ng Binance ang mga rebate ng bagong account na binuksan gamit ang parehong ID. Makipag-ugnayan po muna sa BackComTrader bago gumawa ng anumang iba pa.",
+          "Kapag na-bind na: i-link ang UID ng iyong account sa BackComTrader App para ma-track ang bawat trade."
+         ]
+        }
+       ],
+       "note": "<strong>Paalala:</strong> Kung mag-sign up ka sa pamamagitan ng browser, magbukas ng <strong>Incognito tab</strong> para hindi mawala ang referral link. Mas mainam na ilagay ang referral code na “<strong>BCVIP</strong>” kapag nag-sign up ka.",
+       "haveCodes": [
+        "BCVIP"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Bitget",
+      "href": "/tl/exchange/bitget",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/bitget-300x300.png",
+       "webp": null,
+       "alt": "Bitget"
+      },
+      "rating": "4.6",
+      "joined": "740 + Sumali",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "backcom50",
+       "url": "https://partner.bitget.com/bg/backcom50",
+       "label": "Referral Code:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Auto Rebate:",
+        "val": "20% araw-araw",
+        "hi": false
+       },
+       {
+        "label": "Lingguhang Rebate:",
+        "val": "30% tuwing Lunes",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Rebate:",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "Araw-araw",
+       "method": "Account sa exchange",
+       "minimum": "Walang minimum",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Mag-sign up",
+        "href": "https://go.backcom.io/bitget?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bitget",
+        "primary": true
+       },
+       {
+        "text": "Gabay",
+        "href": "/tl/exchange/bitget",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Mag-sign up ng Bitget account gamit ang referral link ng BackComTrader (referral code: <strong>BACKCOM50</strong>).",
+          "Kumpletuhin ang KYC (beripikasyon ng account) sa Bitget kung kinakailangan.",
+          "I-link ang UID ng iyong account sa BackComTrader App para ma-track ang bawat trade.",
+          "Mag-deposit at mag-trade gaya ng dati — awtomatikong ikinikredito ang iyong mga Bitget rebate."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Karaniwang nakatali na sa ibang referrer ang mga account na ginawa noon pa — sa karamihan ng kaso, kailangan mo ng bagong Bitget account sa pamamagitan ng link ng BackComTrader (code: <strong>BACKCOM50</strong>) na may bagong email address.",
+          "Kumpletuhin ang KYC gamit ang iyong national ID card / driver’s license / passport.",
+          "Ipadala ang iyong Bitget UID sa suporta ng BackComTrader para makumpirma namin na tama ang pagkaka-link ng account.",
+          "Mag-trade gaya ng dati — magsisimulang mag-accrue ang mga rebate sa sandaling makumpirma ang link."
+         ]
+        }
+       ],
+       "note": "<strong>Paalala:</strong> Kung mag-sign up ka sa pamamagitan ng browser, magbukas ng <strong>Incognito tab</strong> para hindi mawala ang referral link. Mas mainam na ilagay ang referral code na “<strong>BACKCOM50</strong>” kapag nag-sign up ka.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "MEXC",
+      "href": "/tl/exchange/mexc",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/mexc-square-300x300.png",
+       "webp": null,
+       "alt": "MEXC"
+      },
+      "rating": "4.4",
+      "joined": "580 + Sumali",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "mexc-backcomio",
+       "url": "https://www.mexc.com/acquisition/custom-sign-up?shareCode=mexc-backcomio",
+       "label": "Referral Code:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Auto Rebate:",
+        "val": "20% araw-araw",
+        "hi": false
+       },
+       {
+        "label": "Lingguhang Rebate:",
+        "val": "30% tuwing Lunes",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Rebate:",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "Araw-araw",
+       "method": "Account sa exchange",
+       "minimum": "Walang minimum",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Mag-sign up",
+        "href": "https://go.backcom.io/mexc?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-mexc",
+        "primary": true
+       },
+       {
+        "text": "Gabay",
+        "href": "/tl/exchange/mexc",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Mag-sign up ng MEXC account gamit ang referral link ng BackComTrader (referral code: <strong>mexc-backcomio</strong>).",
+          "Kumpletuhin ang KYC (beripikasyon ng account) sa MEXC kung kinakailangan.",
+          "I-link ang UID ng iyong account sa BackComTrader App para ma-track ang bawat trade.",
+          "Mag-deposit at mag-trade gaya ng dati — awtomatikong ikinikredito ang iyong mga MEXC rebate."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ul",
+         "items": [
+          "<strong>Account na binuksan sa loob ng huling 30 araw</strong> na walang referrer: pumunta sa Help Center → <a href=\"https://www.mexc.com/support/bind-inviter\" target=\"_blank\" rel=\"nofollow noopener\">Self-Service Referrer Linking</a>, ilagay ang <strong>mexc-backcomio</strong>, i-tap ang <strong>Confirm Linking</strong>, tapos tingnan ang My Invites → My Referrer. Kung hindi ito gumana, makipag-ugnayan sa suporta ng MEXC bago ang ika-30 araw.",
+          "<strong>Mas matandang account, o account na may referrer na:</strong> gumawa ng pangalawang MEXC account sa pamamagitan ng <a href=\"https://go.backcom.io/mexc?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-mexc\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"mexc\" data-track-link=\"have\">link ng BackComTrader</a> gamit ang ibang email o numero ng telepono at kumpletuhin ang KYC gamit ang sarili mong ID (pinapayagan ng MEXC ang hanggang 2 na-verify na account kada tao). Ilipat ang iyong mga pondo at mag-trade sa bagong account.",
+          "I-link ang UID ng iyong account sa BackComTrader App para ma-track ang bawat trade."
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>Paalala:</strong> Huwag mag-trade sa pagitan ng sarili mong dalawang MEXC account."
+        }
+       ],
+       "note": "<strong>Paalala:</strong> Kung mag-sign up ka sa pamamagitan ng browser, magbukas ng <strong>Incognito tab</strong> para hindi mawala ang referral link. Mas mainam na ilagay ang referral code na “<strong>mexc-backcomio</strong>” kapag nag-sign up ka.",
+       "haveCodes": [
+        "mexc-backcomio"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Gate.io",
+      "href": "/tl/exchange/gate-io",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/12/gateio-300x300.png",
+       "webp": null,
+       "alt": "Gate.io"
+      },
+      "rating": "4.6",
+      "joined": "430 + Sumali",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "BACKCOMTRADER",
+       "url": "https://www.gate.com/share/BCGLOBAL",
+       "label": "Referral Code:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Auto Rebate:",
+        "val": "20% araw-araw",
+        "hi": false
+       },
+       {
+        "label": "Lingguhang Rebate:",
+        "val": "40% tuwing Lunes",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Rebate:",
+       "val": "60%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "Araw-araw",
+       "method": "Account sa exchange",
+       "minimum": "Walang minimum",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Mag-sign up",
+        "href": "https://go.backcom.io/gate?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-gate-io",
+        "primary": true
+       },
+       {
+        "text": "Gabay",
+        "href": "/tl/exchange/gate-io",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Mag-sign up ng Gate.io account gamit ang referral link ng BackComTrader (referral code: <strong>BACKCOMTRADER</strong>).",
+          "Kumpletuhin ang KYC (beripikasyon ng account) sa Gate.io kung kinakailangan.",
+          "I-link ang UID ng iyong account sa BackComTrader App para ma-track ang bawat trade.",
+          "Mag-deposit at mag-trade gaya ng dati — awtomatikong ikinikredito ang iyong mga Gate.io rebate."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Hindi pinapayagan ng Gate ang pagdaragdag o pagpapalit ng referrer pagkatapos mag-sign up. Mag-sign up ng bagong Gate account sa pamamagitan ng <a href=\"https://go.backcom.io/gate?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-gate-io\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"gate-io\" data-track-link=\"have\">link ng BackComTrader</a> (referral code: <strong>BACKCOMTRADER</strong>) gamit ang ibang email o numero ng telepono.",
+          "Kumpletuhin ang KYC sa bagong account. Kung tatanggihan ito ng Gate dahil ginagamit na ang ID mo sa lumang account: i-withdraw ang lahat ng pondo, tanggalin ang lumang account (Account Center → Security → Manage Account → Delete Account), pagkatapos ay kumpletuhin muli ang KYC.",
+          "I-link ang UID ng iyong account sa BackComTrader App para ma-track ang bawat trade."
+         ]
+        }
+       ],
+       "note": "<strong>Paalala:</strong> Kung mag-sign up ka sa pamamagitan ng browser, magbukas ng <strong>Incognito tab</strong> para hindi mawala ang referral link. Mas mainam na ilagay ang referral code na “<strong>BACKCOMTRADER</strong>” kapag nag-sign up ka.",
+       "haveCodes": [
+        "BACKCOMTRADER"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Kucoin",
+      "href": "/tl/exchange/kucoin",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/kucoin-square-300x300.png",
+       "webp": null,
+       "alt": "Kucoin"
+      },
+      "rating": "4.6",
+      "joined": "370 + Sumali",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "VIPBACKCOM",
+       "url": "https://www.kucoin.com/r/af/VIPBACKCOM",
+       "label": "Referral Code:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Auto Rebate:",
+        "val": "60% araw-araw",
+        "hi": false
+       },
+       {
+        "label": "Lingguhang Rebate:",
+        "val": "—",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Rebate:",
+       "val": "60%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "Araw-araw",
+       "method": "Account sa exchange",
+       "minimum": "Walang minimum",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Mag-sign up",
+        "href": "https://go.backcom.io/kucoin?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-kucoin",
+        "primary": true
+       },
+       {
+        "text": "Gabay",
+        "href": "/tl/exchange/kucoin",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Mag-sign up ng Kucoin account gamit ang referral link ng BackComTrader (referral code: <strong>VIPBACKCOM</strong>).",
+          "Kumpletuhin ang KYC (beripikasyon ng account) sa Kucoin kung kinakailangan.",
+          "I-link ang UID ng iyong account sa BackComTrader App para ma-track ang bawat trade.",
+          "Mag-deposit at mag-trade gaya ng dati — awtomatikong ikinikredito ang iyong mga Kucoin rebate."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Mag-sign up ng bagong KuCoin account gamit ang <strong>bagong email address</strong> sa pamamagitan ng <a href=\"https://go.backcom.io/kucoin?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-kucoin\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"kucoin\" data-track-link=\"have\">link ng BackComTrader</a> (referral code: <strong>VIPBACKCOM</strong>).",
+          "Kumpletuhin ang KYC (beripikasyon ng pagkakakilanlan) sa bagong account.",
+          "I-link ang UID ng iyong account sa BackComTrader App para ma-track ang bawat trade.",
+          "Mag-trade gaya ng dati — magsisimulang mag-accrue ang mga rebate sa sandaling makumpirma ang link."
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>Paalala:</strong> Isang na-verify na account lang kada ID document ang pinapayagan ng KuCoin. Kung tatanggihan ang KYC sa bagong account, makipag-ugnayan sa suporta ng KuCoin."
+        }
+       ],
+       "note": "<strong>Paalala:</strong> Kung mag-sign up ka sa pamamagitan ng browser, magbukas ng <strong>Incognito tab</strong> para hindi mawala ang referral link. Mas mainam na ilagay ang referral code na “<strong>VIPBACKCOM</strong>” kapag nag-sign up ka.",
+       "haveCodes": [
+        "VIPBACKCOM"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Bitunix",
+      "href": "/tl/exchange/bitunix",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/09/bitunix-icon.png",
+       "webp": null,
+       "alt": "Bitunix"
+      },
+      "rating": "",
+      "joined": "",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "vipbackcom",
+       "url": "https://www.bitunix.com/register?vipCode=vipbackcom",
+       "label": "Referral Code:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Auto Rebate:",
+        "val": "60% instant",
+        "hi": false
+       },
+       {
+        "label": "Lingguhang Rebate:",
+        "val": "—",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Rebate:",
+       "val": "60%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": null,
+       "method": "Account sa exchange",
+       "minimum": "Walang minimum",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Mag-sign up",
+        "href": "https://go.backcom.io/bitunix?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bitunix",
+        "primary": true
+       },
+       {
+        "text": "Gabay",
+        "href": "/tl/exchange/bitunix",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Mag-sign up ng Bitunix account gamit ang referral link ng BackComTrader (referral code: <strong>vipbackcom</strong>).",
+          "Kumpletuhin ang KYC (beripikasyon ng account) sa Bitunix kung kinakailangan.",
+          "I-link ang UID ng iyong account sa BackComTrader App para ma-track ang bawat trade.",
+          "Mag-deposit at mag-trade gaya ng dati — awtomatikong ikinikredito ang iyong mga Bitunix rebate."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Mag-sign up ng bagong Bitunix account gamit ang <strong>bagong email address</strong> sa pamamagitan ng <a href=\"https://go.backcom.io/bitunix?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-bitunix\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"bitunix\" data-track-link=\"have\">link ng BackComTrader</a> (referral code: <strong>vipbackcom</strong>).",
+          "Kumpletuhin ang KYC (beripikasyon ng pagkakakilanlan) sa bagong account.",
+          "I-link ang UID ng iyong account sa BackComTrader App para ma-track ang bawat trade.",
+          "Mag-trade gaya ng dati — magsisimulang mag-accrue ang mga rebate sa sandaling makumpirma ang link."
+         ]
+        }
+       ],
+       "note": "<strong>Paalala:</strong> Kung mag-sign up ka sa pamamagitan ng browser, magbukas ng <strong>Incognito tab</strong> para hindi mawala ang referral link. Mas mainam na ilagay ang referral code na “<strong>vipbackcom</strong>” kapag nag-sign up ka.",
+       "haveCodes": [
+        "vipbackcom"
+       ],
+       "openNew": null
+      },
+      "links": []
+     }
+    ],
+    "notice": null,
+    "all": null
+   },
+   {
+    "market": "forex",
+    "cards": [
+     {
+      "name": "Exness",
+      "href": "/tl/broker/exness",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/01/exness-300x300.jpeg",
+       "webp": null,
+       "alt": "Exness"
+      },
+      "rating": "4.8",
+      "joined": "1,250 + Sumali",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "bc1000",
+       "url": "https://one.toexness.com/a/bc1000",
+       "label": "Referral Code:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Payout:",
+        "val": "Araw-araw",
+        "hi": false
+       },
+       {
+        "label": "Mekanismo:",
+        "val": "Hanggang $34/lot",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "Multi-Asset",
+       "payout": "Araw-araw",
+       "method": "Trading account",
+       "minimum": "Walang minimum",
+       "currency": "USD/USC",
+       "time": "Madaling-araw UTC, araw-araw"
+      },
+      "cta": [
+       {
+        "text": "+ Mag-sign up",
+        "href": "https://one.toexness.com/a/bc1000",
+        "primary": true
+       },
+       {
+        "text": "Gabay",
+        "href": "/tl/broker/exness",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "bMIuK2nJ0fk",
+        "title": "Paano Mag-sign up ng Bagong Exness Account para sa 100% Araw-araw na Rebate"
+       },
+       "have": {
+        "id": "g_Tc_Kw1SdM",
+        "title": "Paano Ilipat ang Iyong Exness IB sa BackComTrader para sa Rebate"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Mag-sign up ng Exness account gamit ang referral link ng BackComTrader (referral code: <strong>bc1000</strong>).",
+          "Kumpletuhin ang KYC (beripikasyon ng account) gamit ang isa sa tatlong dokumento: national ID card, driver’s license o passport.",
+          "Mag-deposit at mag-trade gaya ng dati — awtomatikong ikinikredito ang iyong mga Exness rebate, diretso sa iyong trading account."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "p",
+         "html": "Opsyon 1 — Inirerekomenda: magbukas ng bagong account gamit ang ibang email"
+        },
+        {
+         "kind": "ol",
+         "items": [
+          "Mag-sign up ng bagong Exness account gamit ang referral link ng BackComTrader (code: <strong>bc1000</strong>) at bagong email address.",
+          "Kumpletuhin ang KYC gamit ang iyong national ID card / driver’s license / passport. Pinapayagan ng Exness na gamitin ang parehong numero ng telepono at verification document sa maraming Exness account (isang email bawat isa) — kaya bagong email lang ang kailangan mo para makapagsimulang kumuha ng rebate.",
+          "Mag-deposit at mag-trade gaya ng dati."
+         ]
+        },
+        {
+         "kind": "p",
+         "html": "Opsyon 2 — Palitan ang partner (ilipat ang IB) kung ayaw mo ng bagong account"
+        },
+        {
+         "kind": "ol",
+         "items": [
+          "Mag-log in sa iyong Exness account, pumunta sa <strong>Profile</strong>, tapos piliin ang <strong>Live Chat</strong>.",
+          "Ipadala ang command na <strong>“Change partner”</strong> para humiling ng pagpapalit ng partner code.",
+          "I-click ang link na ipapadala ng BOT para buksan ang partner-change panel; mag-log in sa Exness, bumalik, at i-click muli ang link.",
+          "Piliin ang dahilang <strong>“Trading signals”</strong> at i-paste ang partner link: https://one.toexness.com/a/bc1000.",
+          "I-click ang <strong>Send</strong> at hintayin ang review ng Exness — karaniwang dumarating ang email ng resulta sa loob ng 3 working day. Maaaring aprubahan o tanggihan ng Exness ang pagpapalit ng partner.",
+          "Kapag naaprubahan na ng Exness, magbukas ng bagong MT4/MT5 account at mag-trade rito para makakuha ng Backcom."
+         ]
+        }
+       ],
+       "note": "<strong>Paalala:</strong> Kung mag-sign up ka sa pamamagitan ng browser, magbukas ng <strong>Incognito tab</strong> para hindi mawala ang referral link. Mas mainam na <strong>ilagay ang referral code na “bc1000”</strong> kapag nag-sign up ka.",
+       "haveCodes": [
+        "bc1000"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "XM",
+      "href": "/tl/broker/xm",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/12/xm-300x300.png",
+       "webp": null,
+       "alt": "XM"
+      },
+      "rating": "4.6",
+      "joined": "900 + Sumali",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "BACKCOMTRADER",
+       "url": "/tl/go/xm",
+       "label": "Referral Code:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Payout:",
+        "val": "Araw-araw",
+        "hi": false
+       },
+       {
+        "label": "Mekanismo:",
+        "val": "Hanggang $81/lot",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "90%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "Market Maker",
+       "payout": "Araw-araw",
+       "method": "My Wallet",
+       "minimum": "Walang minimum",
+       "currency": "USD",
+       "time": "01:00–02:00 UTC araw-araw"
+      },
+      "cta": [
+       {
+        "text": "+ Mag-sign up",
+        "href": "/tl/go/xm",
+        "primary": true
+       },
+       {
+        "text": "Gabay",
+        "href": "/tl/broker/xm",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "Tfdsutld3tI",
+        "title": "Paano Mag-sign up ng Bagong XM Account para Makakuha ng Rebate"
+       },
+       "have": {
+        "id": "mkY9HPpGlGY",
+        "title": "Paano Gumawa ng Bagong MT4/MT5 Account sa XM para Makakuha ng Rebate"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Mag-sign up ng XM account gamit ang referral link ng BackComTrader (referral code: <strong>BACKCOMTRADER</strong>).",
+          "<strong>Kumpletuhin ang KYC (beripikasyon ng account)</strong> gamit ang isa sa tatlong dokumento: national ID card, driver’s license o passport.",
+          "Mag-deposit sa iyong account at mag-trade gaya ng dati."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Magbukas ng bagong XM trading account sa seksyong <strong>Account Overview</strong>.",
+          "Piliin ang iyong trading platform at uri ng account.",
+          "I-set up ang account at ilagay ang referral code na <strong>BACKCOMTRADER</strong> para makuha ang pinakamataas na rebate na pinapayagan ng XM (<strong>90%</strong> ng IB commission).",
+          "Gumawa ng password para sa ID ng bagong trading account.",
+          "Kumpletuhin at kumpirmahin ang Backcom XM program."
+         ]
+        }
+       ],
+       "note": "<strong>Paalala:</strong> Kung mag-sign up ka sa pamamagitan ng browser, magbukas ng <strong>Incognito tab</strong> para hindi mawala ang referral link. Mas mainam na <strong>ilagay ang referral code na “BACKCOMTRADER”</strong> kapag nag-sign up ka.",
+       "haveCodes": [
+        "BACKCOMTRADER"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Vantage",
+      "href": "/tl/broker/vantage",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/03/idQAXq_VIl_logos.webp",
+       "webp": null,
+       "alt": "Vantage"
+      },
+      "rating": "4.5",
+      "joined": "390 + Sumali",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "backcomtrader",
+       "url": "https://www.vantagemarkets.com/vi/open-live-account/?affid=MzIzNjAxODY=&invitecode=backcomtrader",
+       "label": "Referral Code:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Payout:",
+        "val": "Araw-araw",
+        "hi": false
+       },
+       {
+        "label": "Mekanismo:",
+        "val": "Hanggang $18/lot",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "ECN",
+       "payout": "Araw-araw",
+       "method": "Trading account",
+       "minimum": "Walang minimum",
+       "currency": "USD",
+       "time": "02:00–04:00 UTC araw-araw"
+      },
+      "cta": [
+       {
+        "text": "+ Mag-sign up",
+        "href": "/tl/go/vantage",
+        "primary": true
+       },
+       {
+        "text": "Gabay",
+        "href": "/tl/broker/vantage",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "eTprwd0wEQs",
+        "title": "Paano Mag-sign up ng Vantage Account para sa Hanggang 100% Araw-araw na Rebate"
+       },
+       "have": {
+        "id": "10tATrtWMes",
+        "title": "Paano Ilipat ang Iyong Vantage IB sa BackComTrader para sa 100% Araw-araw na Rebate"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Mag-sign up ng Vantage account gamit ang referral link ng BackComTrader (referral code <strong>backcomtrader</strong>).",
+          "<strong>Kumpletuhin ang KYC (beripikasyon ng account)</strong> gamit ang isa sa tatlong dokumento: national ID card, driver’s license o passport.",
+          "Mag-deposit sa iyong account at mag-trade gaya ng dati."
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>Mahalagang paalala:</strong> HINDI sinusuportahan ng <strong>Cent</strong> account sa Vantage ang mga rebate. Kung gumagamit ka ng Cent account, magbukas ng karagdagang <strong>Standard</strong> o <strong>RAW ECN</strong> account para makakuha ng Backcom, tapos ipadala ang ID ng account na tatanggap ng rebate sa aming support team para mapunta ang rebate sa tamang account."
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Gamit ang <strong>eksaktong email na ginamit mo sa pag-sign up ng iyong Vantage account</strong>, ipadala ang email para sa pagpapalit ng partner (i-tap ang button para kopyahin ang bawat field):<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Sa</span><span class=\"bc-cf-val\">vietnam.support@vantagemarkets.com</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"vietnam.support@vantagemarkets.com\" data-done=\"Nakopya\" aria-label=\"Kopyahin: Sa\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Paksa</span><span class=\"bc-cf-val\">Change Account Owner</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Change Account Owner\" data-done=\"Nakopya\" aria-label=\"Kopyahin: Paksa\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Mensahe</span><span class=\"bc-cf-val\">Hi team, Please move my account under IB 32360186</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Hi team, Please move my account under IB 32360186\" data-done=\"Nakopya\" aria-label=\"Kopyahin: Mensahe\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "Pagkatapos ipadala ang email, <strong>ipadala ang iyong email address sa support team ng BackComTrader</strong> para makipag-ugnayan kami sa broker at maaprubahan ito sa lalong madaling panahon."
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>Mahalagang paalala:</strong> HINDI sinusuportahan ng <strong>Cent</strong> account sa Vantage ang mga rebate. Kung gumagamit ka ng Cent account, magbukas ng karagdagang <strong>Standard</strong> o <strong>RAW ECN</strong> account para makakuha ng Backcom, tapos ipadala ang ID ng account na tatanggap ng rebate sa aming support team para mapunta ang rebate sa tamang account."
+        }
+       ],
+       "note": "<strong>Paalala:</strong> Kung mag-sign up ka sa pamamagitan ng browser, magbukas ng <strong>Incognito tab</strong> para hindi mawala ang referral link. Mas mainam na <strong>ilagay ang referral code na “backcomtrader”</strong> kapag nag-sign up ka.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "standard",
+        "label": "Standard",
+        "spread": "Normal",
+        "url": "/tl/go/vantage",
+        "code": "backcomtrader",
+        "perLot": "$10/lot",
+        "best": false,
+        "ib": "32360186"
+       },
+       {
+        "key": "high_rebate",
+        "label": "Mataas na Rebate",
+        "spread": "32-36",
+        "url": "/tl/go/vantage",
+        "code": "backcomtrader",
+        "perLot": "$18/lot",
+        "best": true,
+        "ib": "32360186"
+       }
+      ]
+     },
+     {
+      "name": "HFM",
+      "href": "/tl/broker/hfm",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/05/hfm-300x300.jpg",
+       "webp": null,
+       "alt": "HFM"
+      },
+      "rating": "4.5",
+      "joined": "580 + Sumali",
+      "hot": false,
+      "priority": true,
+      "code": {
+       "code": "p9o7f2ai25",
+       "url": "https://register.hfreg-vn.com/sv/vn/new-live-account/?refid=30513100&acid=p9o7f2ai25",
+       "label": "Referral Code:"
+      },
+      "code2": {
+       "code": "30513100",
+       "label": "Partner Code (IB ID)"
+      },
+      "rows": [
+       {
+        "label": "Payout:",
+        "val": "Araw-araw",
+        "hi": false
+       },
+       {
+        "label": "Mekanismo:",
+        "val": "Hanggang $18/lot",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "Hybrid",
+       "payout": "Araw-araw",
+       "method": "Trading account",
+       "minimum": "Walang minimum",
+       "currency": "USD",
+       "time": "Umaga"
+      },
+      "cta": [
+       {
+        "text": "+ Mag-sign up",
+        "href": "https://go.backcom.io/hfmmarkup?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-hfm",
+        "primary": true
+       },
+       {
+        "text": "Gabay",
+        "href": "/tl/broker/hfm",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "TQRbnt-2XEQ",
+        "title": "Paano Mag-sign up ng Bagong HFM Account para Makakuha ng Rebate"
+       },
+       "have": {
+        "id": "m-flMkIyMsM",
+        "title": "Paano Ilipat ang Iyong HFM IB sa BackComTrader para sa Rebate"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Mag-sign up ng HFM account gamit ang referral link ng BackComTrader. May <strong>2 uri ng link</strong> ang HFM na may magkaibang spread: <strong>No Markup</strong> (standard spread — Backcom na <strong>$12/lot</strong>) at <strong>Markup 1</strong> (SP43 spread — Backcom na <strong>$18/lot</strong>) — piliin ang akma sa iyong trading strategy.",
+          "<strong>Kumpletuhin ang KYC (beripikasyon ng account)</strong> gamit ang isa sa tatlong dokumento: national ID card, driver’s license o passport.",
+          "Mag-deposit sa iyong account at mag-trade gaya ng dati."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Buksan ang HFM app at pumunta sa <strong>Set Partner &amp; Campaign ID</strong>.",
+          "Ilagay ang Partner ID na <strong>30513100</strong>. Para sa Markup 1 na link rate, ilagay din ang Campaign ID na <strong>p9o7f2ai25</strong>; iwanang walang laman para sa No Markup na link. Kumpirmahin.",
+          "Magbukas ng <strong>bagong trading account</strong> sa wallet na iyon — ang mga account lang na binuksan pagkatapos ng pagpapalit ng partner ang nakakakuha ng HFM Rebates. Kailangan mo ba ng pag-check? Mag-message sa suporta ng BackComTrader sa WhatsApp o Telegram (@backcomtrader_vn)."
+         ]
+        }
+       ],
+       "note": "<strong>Paalala:</strong> Kung mag-sign up ka sa pamamagitan ng browser, magbukas ng <strong>Incognito tab</strong> para hindi mawala ang referral link. Mas mainam na <strong>ilagay ang referral code ng uri ng link na pinili mo</strong> sa ilalim ng Choose Your HFM Rebates Link kapag nag-sign up ka.",
+       "haveCodes": [
+        "30513100",
+        "p9o7f2ai25"
+       ],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "no_markup",
+        "label": "No Markup",
+        "spread": "Normal",
+        "url": "https://go.backcom.io/hfm?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-hfm",
+        "code": "30513100",
+        "perLot": "$12/lot",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_1",
+        "label": "Markup 1",
+        "spread": "SP43",
+        "url": "https://go.backcom.io/hfmmarkup?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-hfm",
+        "code": "p9o7f2ai25",
+        "perLot": "$18/lot",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "ECMarkets",
+      "href": "/tl/broker/ecmarkets",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/04/ec-markets-300x300.jpeg",
+       "webp": null,
+       "alt": "ECMarkets"
+      },
+      "rating": "4.4",
+      "joined": "190 + Sumali",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "U4J3H",
+       "url": "https://go.backcom.io/ecmarkets",
+       "label": "Referral Code:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Payout:",
+        "val": "Instant",
+        "hi": false
+       },
+       {
+        "label": "Mekanismo:",
+        "val": "Hanggang $38/lot",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5"
+       ],
+       "type": "ECN",
+       "payout": "Instant",
+       "method": "IB wallet sa client portal ng EC Markets",
+       "minimum": "Walang minimum",
+       "currency": null,
+       "time": "Sa loob ng ilang minuto matapos magsara ang order"
+      },
+      "cta": [
+       {
+        "text": "+ Mag-sign up",
+        "href": "https://go.backcom.io/ecmarkets?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-ecmarkets",
+        "primary": true
+       },
+       {
+        "text": "Gabay",
+        "href": "/tl/broker/ecmarkets",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "djvEbJCScak",
+        "title": "Paano Mag-sign up ng Bagong EC Markets Account para Makakuha ng Rebate"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Mag-sign up ng ECMarkets account gamit ang referral link ng BackComTrader. May <strong>3 uri ng link</strong> ang ECMarkets na may magkaibang spread: <strong>No Markup</strong> (rebate na <strong>$18/lot</strong>), <strong>Markup 1</strong> (+1 pip — <strong>$28/lot</strong>) at <strong>Markup 2</strong> (+2 pip — <strong>$38/lot</strong>) — piliin ang akma sa iyong strategy.",
+          "<strong>Kumpletuhin ang KYC</strong> gamit ang isa sa mga ito: national ID, driving licence o passport.",
+          "Mag-deposit at mag-trade gaya ng dati.",
+          "Makipag-ugnayan sa support team ng BackComTrader (Telegram) para ma-set up ang awtomatikong rebate."
+         ]
+        }
+       ],
+       "have": [],
+       "note": "<strong>Paalala:</strong> Kung mag-sign up ka sa pamamagitan ng browser, magbukas ng <strong>Incognito tab</strong> para hindi mawala ang referral link. Mas mainam na <strong>ilagay ang referral code ng uri ng link na pinili mo</strong> sa ilalim ng Choose Backcom Link ECMarkets kapag nag-sign up ka.",
+       "haveCodes": [],
+       "openNew": "Pinapayagan ng EC Markets ang isang tao na kumpletuhin ang KYC sa higit sa isang account, kaya hindi na kailangang ilipat ang partner. Magbukas ng bagong account sa pamamagitan ng link ng BackComTrader at kumpletuhin ang KYC gaya ng dati para makapagsimulang kumuha ng rebate."
+      },
+      "links": [
+       {
+        "key": "no_markup",
+        "label": "No Markup",
+        "spread": "Normal",
+        "url": "https://go.backcom.io/ecmarkets-no-markup?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ecmarkets",
+        "code": "U4J3H",
+        "perLot": "$18/lot",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_1",
+        "label": "Markup 1",
+        "spread": "+1 pip",
+        "url": "https://go.backcom.io/ecmarkets-markup-1?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ecmarkets",
+        "code": "8JKS7",
+        "perLot": "$28/lot",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_2",
+        "label": "Markup 2",
+        "spread": "+2 pip",
+        "url": "https://go.backcom.io/ecmarkets?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ecmarkets",
+        "code": "8M5BL",
+        "perLot": "$38/lot",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "IC Markets",
+      "href": "/tl/broker/icmarkets",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/08/ICMarkets-300x300.png",
+       "webp": null,
+       "alt": "IC Markets"
+      },
+      "rating": "4.6",
+      "joined": "150 + Sumali",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "95095",
+       "url": "https://ic.com/?camp=95095",
+       "label": "Referral Code:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Payout:",
+        "val": "Buwanan",
+        "hi": false
+       },
+       {
+        "label": "Mekanismo:",
+        "val": "Hanggang $4/lot",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "$4 / lot"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "ECN",
+       "payout": "Buwanan",
+       "method": "BackComTrader wallet",
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Mag-sign up",
+        "href": "https://go.backcom.io/icmarkets?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-icmarkets",
+        "primary": true
+       },
+       {
+        "text": "Gabay",
+        "href": "/tl/broker/icmarkets",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "HGNA5lq36ro",
+        "title": "Paano Mag-sign up ng Bagong IC Markets Account para Makakuha ng Rebate"
+       },
+       "have": {
+        "id": "SL4VmckipVE",
+        "title": "Paano Ilipat ang Iyong IC Markets IB sa BackComTrader para sa Rebate"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Mag-sign up ng IC Markets account gamit ang referral link ng BackComTrader (partner code: <strong>95095</strong>).",
+          "<strong>Kumpletuhin ang KYC</strong> gamit ang isa sa mga ito: national ID, driving licence o passport.",
+          "Mag-deposit at mag-trade gaya ng dati — wala nang ibang kailangan para ma-track ang mga rebate.",
+          "Ikinikredito ang mga rebate sa iyong BackComTrader wallet <strong>buwan-buwan, sa simula ng bawat buwan</strong>."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Gamit ang <strong>eksaktong email na ginamit mo sa pag-sign up ng iyong IC Markets account</strong>, magpadala ng IB-transfer request (i-click para kopyahin):<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Ipadala sa</span><span class=\"bc-cf-val\">partners.apac@ic.com</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"partners.apac@ic.com\" data-done=\"Nakopya\" aria-label=\"Kopyahin: Ipadala sa\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Paksa</span><span class=\"bc-cf-val\">Request to link IB 95095</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Request to link IB 95095\" data-done=\"Nakopya\" aria-label=\"Kopyahin: Paksa\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Mensahe</span><span class=\"bc-cf-val\">I would like to link my account profile to IB 95095 and unlink it from my current IB (if any).</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"I would like to link my account profile to IB 95095 and unlink it from my current IB (if any).\" data-done=\"Nakopya\" aria-label=\"Kopyahin: Mensahe\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "Pagkatapos ipadala ang email, <strong>ibahagi ang parehong email address sa support team ng BackComTrader</strong> (<a href=\"https://backcom.io/tl/contact-us\">makipag-ugnayan sa amin dito</a>) para makapag-follow up kami sa broker at mabilis itong maaprubahan.",
+          "Kapag nakumpirma na ng IC Markets ang link sa IB <strong>95095</strong>, may rebate ang bawat order na magsasara mula sa sandaling iyon."
+         ]
+        }
+       ],
+       "note": "<strong>Paalala:</strong> Kung mag-sign up ka sa pamamagitan ng browser, magbukas ng <strong>Incognito tab</strong> para hindi mawala ang referral link. Mas mainam na <strong>ilagay ang referral code na “95095”</strong> kapag nag-sign up ka.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "VTMarkets",
+      "href": "/tl/broker/vtmarkets",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/04/vtmarkets.png",
+       "webp": null,
+       "alt": "VTMarkets"
+      },
+      "rating": "4.5",
+      "joined": "290 + Sumali",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "0kpZyuRX",
+       "url": "https://vtm.pro/la5-com/vi/0kpZyuRX",
+       "label": "Referral Code:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Payout:",
+        "val": "Araw-araw",
+        "hi": false
+       },
+       {
+        "label": "Mekanismo:",
+        "val": "Hanggang $64/lot",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5"
+       ],
+       "type": "ECN",
+       "payout": "Araw-araw",
+       "method": null,
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Mag-sign up",
+        "href": "https://go.backcom.io/vtmarkets?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-vtmarkets",
+        "primary": true
+       },
+       {
+        "text": "Gabay",
+        "href": "/tl/broker/vtmarkets",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "aQRmmTDcdFw",
+        "title": "Paano Mag-sign up ng Bagong VT Markets Account para Makakuha ng Rebate"
+       },
+       "have": {
+        "id": "J0FVsGg9o0Y",
+        "title": "Paano Ilipat ang Iyong VT Markets IB sa BackComTrader para sa Rebate"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Mag-sign up ng VTMarkets account gamit ang referral link ng BackComTrader — piliin ang <strong>STP</strong>, <strong>MVP</strong> o <strong>EXP</strong> na link sa ilalim ng <strong>Choose Backcom Link VTMarkets</strong>; may sariling referral code ang bawat link.",
+          "<strong>Kumpletuhin ang KYC</strong> gamit ang isa sa mga ito: national ID, driving licence o passport.",
+          "Mag-deposit at mag-trade gaya ng dati.",
+          "Makipag-ugnayan sa support team ng BackComTrader (Telegram) para ma-set up ang awtomatikong rebate."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "<strong>Suriin ang kasalukuyan mong IB</strong> — karaniwang nakakabit sa ibang IB ang mga account na ginawa noon pa; maaaring kailangan mong magbukas ng bagong trading account o ilipat ang iyong IB sa BackComTrader.",
+          "<strong>Makipag-ugnayan sa support team ng BackComTrader</strong> (Telegram) gamit ang email na ginamit mo sa pag-sign up ng iyong VT Markets account para maisaayos namin ang transfer sa broker.",
+          "Kapag nakumpirma na ang link sa BackComTrader, awtomatikong may rebate ang bawat order na magsasara mula sa sandaling iyon."
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>Mahalaga:</strong><ol><li>Isara ang <strong>lahat ng bukas na position</strong> sa account bago isumite ang transfer request.</li><li>Isang <strong>request</strong> lang ang puwedeng bukas sa isang pagkakataon; kapag natapos o tinanggihan ito, makakapagsumite lang ng bago pagkatapos ng <strong>72 oras</strong>.</li><li>Maaari lang i-link ang bawat client account sa <strong>isang partner link</strong> — ang IB/CPA number na ginamit para sa pagpapalit o pag-link.</li></ol>"
+        }
+       ],
+       "note": "<strong>Paalala:</strong> Kung mag-sign up ka sa pamamagitan ng browser, magbukas ng <strong>Incognito tab</strong> para hindi mawala ang referral link. Mas mainam na <strong>ilagay ang referral code ng uri ng link na pinili mo</strong> sa ilalim ng Choose Backcom Link VTMarkets kapag nag-sign up ka.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "stp",
+        "label": "STP",
+        "spread": "22+",
+        "url": "https://go.backcom.io/vtmarkets-stp?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-vtmarkets",
+        "code": "5rOZp2V6",
+        "perLot": "$8.8/lot",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "mvp",
+        "label": "MVP",
+        "spread": "27+",
+        "url": "https://go.backcom.io/vtmarkets-mvp?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-vtmarkets",
+        "code": "a3FO5Sqx",
+        "perLot": "$10.8/lot",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "exp",
+        "label": "EXP",
+        "spread": "32+",
+        "url": "https://go.backcom.io/vtmarkets?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-vtmarkets",
+        "code": "0kpZyuRX",
+        "perLot": "$12.8/lot",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "Ultima",
+      "href": "/tl/broker/ultima",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/12/ultima-300x300.jpeg",
+       "webp": null,
+       "alt": "Ultima"
+      },
+      "rating": "4.4",
+      "joined": "100 + Sumali",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "BX0KiiF3",
+       "url": "https://ultgo.com/la-com/ENGLISH/BX0KiiF3",
+       "label": "Referral Code:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Payout:",
+        "val": "Araw-araw",
+        "hi": false
+       },
+       {
+        "label": "Mekanismo:",
+        "val": "Hanggang $22.4/lot",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5"
+       ],
+       "type": "ECN",
+       "payout": "Araw-araw",
+       "method": null,
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Mag-sign up",
+        "href": "https://go.backcom.io/ultima?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-ultima",
+        "primary": true
+       },
+       {
+        "text": "Gabay",
+        "href": "/tl/broker/ultima",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "dPt8TTLh76s",
+        "title": "Paano Mag-sign up ng Bagong Ultima Account para Makakuha ng Rebate"
+       },
+       "have": {
+        "id": "arLENB8rMUM",
+        "title": "Paano Ilipat ang Iyong Ultima IB sa BackComTrader para sa Rebate"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Mag-sign up ng Ultima account gamit ang referral link ng BackComTrader. May <strong>3 uri ng link</strong> ang Ultima na may magkaibang spread: <strong>No Markup</strong> (rebate na <strong>$6.4/lot</strong>), <strong>Markup 1</strong> (+1 pip — <strong>$14.4/lot</strong>) at <strong>Markup 2</strong> (+2 pip — <strong>$22.4/lot</strong>) — piliin ang akma sa iyong strategy.",
+          "<strong>Kumpletuhin ang KYC</strong> gamit ang isa sa mga ito: national ID, driving licence o passport.",
+          "Mag-deposit at mag-trade gaya ng dati.",
+          "Makipag-ugnayan sa support team ng BackComTrader (Telegram) para ma-set up ang awtomatikong rebate."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Gamit ang <strong>eksaktong email na ginamit mo sa pag-sign up ng iyong Ultima account</strong>, magpadala ng IB-transfer email (i-click para kopyahin ang bawat bahagi):<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Ipadala sa</span><span class=\"bc-cf-val\">vietnam.cs@ultimamarkets.com</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"vietnam.cs@ultimamarkets.com\" data-done=\"Nakopya\" aria-label=\"Kopyahin: Ipadala sa\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Paksa</span><span class=\"bc-cf-val\">Please transfer me under IB 22592494</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Please transfer me under IB 22592494\" data-done=\"Nakopya\" aria-label=\"Kopyahin: Paksa\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Mensahe</span><span class=\"bc-cf-val\">Please transfer me under IB 22592494</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Please transfer me under IB 22592494\" data-done=\"Nakopya\" aria-label=\"Kopyahin: Mensahe\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "Pagkatapos ipadala ang email, <strong>ibahagi ang iyong email address sa support team ng BackComTrader</strong> (Telegram) para makapag-follow up kami sa broker at maaprubahan ang IB transfer sa lalong madaling panahon."
+         ]
+        }
+       ],
+       "note": "<strong>Paalala:</strong> Kung mag-sign up ka sa pamamagitan ng browser, magbukas ng <strong>Incognito tab</strong> para hindi mawala ang referral link. Mas mainam na <strong>ilagay ang referral code ng uri ng link na pinili mo</strong> sa ilalim ng Choose Backcom Link Ultima kapag nag-sign up ka.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "no_markup",
+        "label": "No Markup",
+        "spread": "Normal",
+        "url": "https://go.backcom.io/ultima-no-markup?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ultima",
+        "code": "yQAiI3Gi",
+        "perLot": "$6.4/lot",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_1",
+        "label": "Markup 1",
+        "spread": "+1 pip",
+        "url": "https://go.backcom.io/ultima1pips?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ultima",
+        "code": "P8K42x9R",
+        "perLot": "$14.4/lot",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_2",
+        "label": "Markup 2",
+        "spread": "+2 pip",
+        "url": "https://go.backcom.io/ultima2pips?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ultima",
+        "code": "BX0KiiF3",
+        "perLot": "$22.4/lot",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "Tickmill",
+      "href": "/tl/broker/tickmill",
+      "logo": {
+       "src": "https://backcom.io/media/2026/11/tickmill-logo.webp",
+       "webp": null,
+       "alt": "Tickmill"
+      },
+      "rating": "4.5",
+      "joined": "",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "IB91051307_MT",
+       "url": "https://my.tickmill.com/?utm_campaign=ib_link&utm_content=IB91051307_MT&utm_medium=Open+Account&utm_source=link&lp=https%3A%2F%2Fmy.tickmill.com%2Fvi%2Fsign-up%2F",
+       "label": "Referral Code:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Payout:",
+        "val": "Tuwing Lunes",
+        "hi": false
+       },
+       {
+        "label": "Mekanismo:",
+        "val": "Hanggang $16/lot",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "—"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "Hybrid",
+       "payout": "Tuwing Lunes",
+       "method": "Iyong Tickmill trading account",
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Mag-sign up",
+        "href": "https://go.backcom.io/tickmill?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-tickmill",
+        "primary": true
+       },
+       {
+        "text": "Gabay",
+        "href": "/tl/broker/tickmill",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Mag-sign up ng Tickmill account gamit ang referral link ng BackComTrader (IB code <strong>IB91051307_MT</strong>).",
+          "<strong>Kumpletuhin ang KYC</strong> sa Tickmill Client Area.",
+          "Magbukas ng <strong>Classic</strong> (ginto <strong>$16/lot</strong>) o <strong>Raw</strong> (Forex at ginto <strong>$2/lot</strong>) na trading account, mag-deposit ng hindi bababa sa $100 at mag-trade gaya ng dati.",
+          "Ipadala ang account number mo sa support team ng BackComTrader sa WhatsApp o Telegram para ma-check ito. Binabayaran ang mga rebate tuwing Lunes papunta sa iyong Tickmill trading account."
+         ]
+        }
+       ],
+       "have": [],
+       "note": "<strong>Paalala:</strong> Kung mag-sign up ka sa browser, gumamit ng <strong>Incognito tab</strong> para hindi mawala ang referral link. Pagbukas mo ng trading account, tiyaking nakasulat na <strong>IB91051307_MT</strong> ang anumang IB code field; kung walang laman, i-type ito.",
+       "haveCodes": [],
+       "openNew": "Bihirang ilipat ng Tickmill ang account na pag-aari na ng ibang partner. Kung nagte-trade ka na sa Tickmill, magbukas ng karagdagang trading account sa Client Area at ilagay ang IB code na IB91051307_MT para makapagsimulang kumuha ng rebate, nang walang bagong KYC."
+      },
+      "links": [
+       {
+        "key": "main",
+        "label": "Link ng BackComTrader",
+        "spread": "Classic mula 1.6 pip · Raw mula 0.0 pip",
+        "url": "https://go.backcom.io/tickmill?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tickmill",
+        "code": "IB91051307_MT",
+        "perLot": "$16/lot",
+        "best": false,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "TMGM",
+      "href": "/tl/broker/tmgm",
+      "logo": {
+       "src": "https://backcom.io/media/2026/11/tmgm-logo.webp",
+       "webp": null,
+       "alt": "TMGM"
+      },
+      "rating": "4.4",
+      "joined": "",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "IB1750391361F",
+       "url": "https://portal.tmgm.com/register?r_code=IB1750391361F",
+       "label": "Referral Code:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Payout:",
+        "val": "Araw-araw",
+        "hi": false
+       },
+       {
+        "label": "Mekanismo:",
+        "val": "Hanggang $18.4/lot",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "—"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": null,
+       "payout": "Araw-araw",
+       "method": "TMGM trading account",
+       "minimum": "Walang minimum",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Mag-sign up",
+        "href": "https://go.backcom.io/tmgm-standard?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-tmgm",
+        "primary": true
+       },
+       {
+        "text": "Gabay",
+        "href": "/tl/broker/tmgm",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Piliin ang referral link ng BackComTrader para sa uri ng iyong account: <strong>Standard</strong> (code <strong>IB1750391361F</strong>, mas malawak na spread, mas mataas na rebate), <strong>Classic</strong> (IB1750391361G), <strong>Edge</strong> (IB1750391361K) o <strong>Pro</strong> (IB1750391361I).",
+          "Gumawa ng TMGM profile sa portal.tmgm.com at <strong>kumpletuhin ang KYC</strong> sa Client Portal.",
+          "Magbukas ng MT4 o MT5 account ng uri na para sa link, mag-deposit (mula $100 sa Classic at Edge) at mag-trade gaya ng dati.",
+          "Ipadala ang account number mo sa support team ng BackComTrader sa WhatsApp o Telegram para ma-check ito. Ikinikredito ng TMGM ang mga rebate sa iyong trading account <strong>araw-araw</strong>."
+         ]
+        }
+       ],
+       "have": [],
+       "note": "<strong>Paalala:</strong> May <strong>sariling link at IB code</strong> ang bawat uri ng account (Standard IB1750391361F, Classic IB1750391361G, Edge IB1750391361K, Pro IB1750391361I), kaya piliin ang tama bago mag-sign up. Kung magrerehistro ka sa browser, gumamit ng <strong>Incognito tab</strong> para hindi mawala ang referral link, at tiyaking ang code para sa uri ng account na iyon ang lumalabas sa anumang partner code field.",
+       "haveCodes": [],
+       "openNew": "Hindi nakakakuha ng rebate sa pamamagitan ng BackComTrader ang kasalukuyang TMGM account. Kung nagte-trade ka na sa TMGM, gumawa ng bagong profile gamit ang ibang email sa pamamagitan ng link ng BackComTrader at kumpletuhin ang KYC gaya ng dati para makapagsimulang kumuha ng rebate."
+      },
+      "links": [
+       {
+        "key": "standard",
+        "label": "Standard",
+        "spread": "Mas malawak na spread kaysa sa Classic, mas mataas na rebate",
+        "url": "https://go.backcom.io/tmgm-standard?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361F",
+        "perLot": "$18.4/lot",
+        "best": true,
+        "ib": null
+       },
+       {
+        "key": "classic",
+        "label": "Classic",
+        "spread": "Spread mula 1.0 pip, walang commission",
+        "url": "https://go.backcom.io/tmgm-classic?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361G",
+        "perLot": "$3.2/lot",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "edge",
+        "label": "Edge",
+        "spread": "Spread mula 0.0 pip + commission",
+        "url": "https://go.backcom.io/tmgm-edge?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361K",
+        "perLot": "$1.6/lot",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "pro",
+        "label": "Pro",
+        "spread": "Sa pamamagitan ng sarili nitong IB code, mas malawak na spread sa ginto kaysa sa Classic",
+        "url": "https://go.backcom.io/tmgm-pro?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361I",
+        "perLot": "$8/lot",
+        "best": false,
+        "ib": null
+       }
+      ]
+     }
+    ],
+    "notice": null,
+    "all": null
+   }
+  ]
+ },
+ "ui": {
+  "copy": "Kopyahin",
+  "copied": "Nakopya",
+  "more": "Tingnan Pa",
+  "allExchanges": "Lahat ng Exchange",
+  "consult": "Kumuha ng Libreng Konsultasyon",
+  "calcBroker": "Pumili ng Broker",
+  "calcMonth": "Kada Buwan",
+  "calcYear": "Kada Taon",
+  "calcCta": "Simulang Kumuha ng Rebate",
+  "perLot": "/lot",
+  "faqCta": "May Tanong Ka Pa Ba?",
+  "stats": "Mga Totoong Numero",
+  "readMore": "Basahin",
+  "allPosts": "Lahat ng Artikulo",
+  "allBonus": "Lahat ng Promo",
+  "quick": "Mga Mabilisang Link",
+  "heroSub": "Ibinabalik sa iyo ang hanggang 100% ng IB commission sa Forex at hanggang 60% ng trading fee sa Crypto gamit ang mga partner code ng BackComTrader — awtomatiko, transparent, habambuhay."
+ },
+ "exAllHref": null,
+ "cmp": {
+  "title": "May Rebate vs Walang Rebate",
+  "cards": [
+   {
+    "kind": "bad",
+    "eyebrow": "Walang Rebate",
+    "title": "Mag-sign up sa pamamagitan ng isang KOL o nang direkta",
+    "items": [
+     "Nagiging commission ng KOL",
+     "Sa broker napupunta ang lahat",
+     "Walang paraan para maibalik ito",
+     "Walang paraan para masubaybayan ang pera"
+    ],
+    "foot": {
+     "label": "Ibinabalik sa iyo",
+     "val": "$0"
+    },
+    "btn": {
+     "text": "Tingnan kung magkano ang nawawala sa iyo",
+     "href": "#bc-calc"
+    }
+   },
+   {
+    "kind": "good",
+    "eyebrow": "Rebate",
+    "title": "Mag-sign up sa pamamagitan ng BackComTrader",
+    "items": [
+     "Opisyal na partner, mas mataas na commission",
+     "Karamihan ng commission ay ibinabalik sa iyo",
+     "Awtomatiko, tuloy-tuloy, habambuhay",
+     "Subaybayan nang live sa iyong dashboard"
+    ],
+    "foot": {
+     "label": "Ibinabalik sa iyo",
+     "val": "Hanggang 100% ng IB commission ang ibinabalik sa iyo"
+    },
+    "btn": {
+     "text": "Kumuha ng Rebate Ngayon",
+     "href": "#"
+    }
+   }
+  ],
+  "sub": "Parehong trading volume, mas mababang gastos kada trade kapag may rebate."
+ },
+ "cmpCtaHref": "#san"
+}

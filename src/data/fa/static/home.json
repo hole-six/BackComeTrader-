@@ -1,0 +1,2954 @@
+{
+ "hero": {
+  "avatars": [
+   "/brand/avatars/bull-trader.webp",
+   "/brand/avatars/whale-trader.webp",
+   "/brand/avatars/fox-scalper.webp",
+   "/brand/avatars/cat-daytrader.webp"
+  ],
+  "badgeCount": "10K+",
+  "badgeText": "معامله‌گر به BackComTrader اعتماد دارند",
+  "h1a": "ریبیت",
+  "h1b": "برای معامله‌گران",
+  "h1html": "پلتفرم پیشروی <span class=\"bc-grad-text\">ریبیت</span><span class=\"hm-h1__b\">برای معامله‌گران</span>",
+  "sub": "تا 100% کمیسیون IB در فارکس و تا 60% کارمزد معاملات کریپتو را با کدهای شریک BackComTrader بازپس بگیرید — خودکار، شفاف و مادام‌العمر.",
+  "ctas": [
+   {
+    "text": "مشاهده بروکرهای پشتیبانی‌شده",
+    "href": "#san"
+   },
+   {
+    "text": "دریافت مشاوره رایگان",
+    "href": "/fa/rebate-signup"
+   }
+  ],
+  "stats": [
+   {
+    "label": "بروکرهای شریک ریبیت",
+    "value": "3"
+   },
+   {
+    "label": "خدمات اکوسیستم",
+    "value": "12"
+   },
+   {
+    "label": "زبان‌های رابط کاربری",
+    "value": "15"
+   }
+  ],
+  "calcTitle": "چقدر می‌توانید بازپس بگیرید؟",
+  "sticky": "بروکر را انتخاب کنید و ریبیت بگیرید"
+ },
+ "what": {
+  "h2": "Backcom چیست؟",
+  "p": [
+   "Backcom (Back Commission) یک برنامه ریبیت برای معاملات فارکس و کریپتو است. معامله‌گران بخشی از کارمزد معاملات خود را از طریق شریک بروکر معرف (IB) آن بروکر بازپس می‌گیرند.",
+   "BackComTrader خدمات ریبیت معاملاتی پیشرو در بازار و شریک بسیاری از صرافی‌ها و بروکرهای بزرگ و معتبر است. با ثبت‌نام در Backcom از طریق ما، ریبیت را با بالاترین نرخ و بدون محدودیت زمانی دریافت کنید."
+  ],
+  "ctas": [
+   {
+    "text": "مشاهده بروکرهای پشتیبانی‌شده",
+    "href": "#san"
+   },
+   {
+    "text": "دریافت مشاوره رایگان",
+    "href": "/fa/rebate-signup"
+   }
+  ],
+  "readLabel": "عضویت رایگان · ریبیت مادام‌العمر · 19+ بروکر شریک",
+  "read": {
+   "text": "",
+   "href": null
+  },
+  "note": "",
+  "cycleSvg": "<svg aria-hidden=\"true\" viewBox=\"0 0 400 400\"><defs><linearGradient id=\"bc-cycle-grad\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop></linearGradient></defs><g><path d=\"M 61.92 223.11 A 140 140 0 0 1 101.01 101.01\" fill=\"none\" stroke-width=\"10\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-halo\"></path><path d=\"M 61.92 223.11 A 140 140 0 0 1 101.01 101.01\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-ring\"></path><path d=\"M 61.92 223.11 A 140 140 0 0 1 101.01 101.01\" fill=\"none\" stroke-width=\"3.5\" stroke-linecap=\"round\" pathLength=\"100\" class=\"bc-cycle-run\" style=\"animation-delay:0.5s\"></path><path d=\"M -7 -6 L 7 0 L -7 6 Z\" transform=\"translate(96.62 105.60) rotate(312.4)\" fill=\"url(#bc-cycle-grad)\"></path></g><g><path d=\"M 298.99 101.01 A 140 140 0 0 1 338.08 223.11\" fill=\"none\" stroke-width=\"10\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-halo\"></path><path d=\"M 298.99 101.01 A 140 140 0 0 1 338.08 223.11\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-ring\"></path><path d=\"M 298.99 101.01 A 140 140 0 0 1 338.08 223.11\" fill=\"none\" stroke-width=\"3.5\" stroke-linecap=\"round\" pathLength=\"100\" class=\"bc-cycle-run\" style=\"animation-delay:1.7s\"></path><path d=\"M -7 -6 L 7 0 L -7 6 Z\" transform=\"translate(338.99 216.82) rotate(456.9)\" fill=\"url(#bc-cycle-grad)\"></path></g><g><path d=\"M 276.76 317.08 A 140 140 0 0 1 123.24 317.08\" fill=\"none\" stroke-width=\"10\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-halo\"></path><path d=\"M 276.76 317.08 A 140 140 0 0 1 123.24 317.08\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-ring\"></path><path d=\"M 276.76 317.08 A 140 140 0 0 1 123.24 317.08\" fill=\"none\" stroke-width=\"3.5\" stroke-linecap=\"round\" pathLength=\"100\" class=\"bc-cycle-run\" style=\"animation-delay:2.9s\"></path><path d=\"M -7 -6 L 7 0 L -7 6 Z\" transform=\"translate(128.63 320.44) rotate(570.65)\" fill=\"url(#bc-cycle-grad)\"></path></g></svg>",
+  "amount": "+$398",
+  "caption": "/ماه · مثلاً 50 لات در Exness",
+  "chips": [
+   {
+    "text": "شما معامله می‌کنید و کارمزد می‌پردازید",
+    "style": "left:16.666147012485254%;top:39.32974953401963%;transform:translate(-12%, -50%)"
+   },
+   {
+    "text": "بروکر کمیسیون IB می‌پردازد",
+    "style": "left:83.33385298751475%;top:39.32974953401963%;transform:translate(-88%, -50%)"
+   },
+   {
+    "text": "تا 100% به شما بازمی‌گردد",
+    "style": "left:50.000000000000014%;top:85%;transform:translate(-50%, -50%)"
+   }
+  ],
+  "cards": [
+   {
+    "style": "left:49.99999999999999%;top:15%",
+    "title": "بروکر",
+    "desc": "معاملات شما کارمزد ایجاد می‌کند (اسپرد/کمیسیون)",
+    "svg": "<svg viewBox=\"4 4 25.5 25.5\" aria-hidden=\"true\"><defs><linearGradient id=\"bc-broker3d-face\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop><stop offset=\"45%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#C99400\" style=\"stop-color:var(--gold-700)\"></stop></linearGradient></defs><g transform=\"translate(1.56 1.56)\" fill=\"hsl(40 100% 16%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.43 1.43)\" fill=\"hsl(40 100% 17%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.30 1.30)\" fill=\"hsl(40 100% 18%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.17 1.17)\" fill=\"hsl(40 100% 20%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.04 1.04)\" fill=\"hsl(40 100% 21%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.91 0.91)\" fill=\"hsl(40 100% 22%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.78 0.78)\" fill=\"hsl(40 100% 23%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.65 0.65)\" fill=\"hsl(40 100% 24%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.52 0.52)\" fill=\"hsl(40 100% 25%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.39 0.39)\" fill=\"hsl(40 100% 27%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.26 0.26)\" fill=\"hsl(40 100% 28%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.13 0.13)\" fill=\"hsl(40 100% 29%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g fill=\"url(#bc-broker3d-face)\" stroke=\"rgb(255 255 255 / 0.45)\" stroke-width=\"0.12\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g></svg>",
+    "avatar": null,
+    "wide": true
+   },
+   {
+    "style": "left:80.31088913245536%;top:67.5%",
+    "title": "BackComTrader",
+    "desc": "IB رسمی — بروکر کمیسیون می‌پردازد",
+    "svg": "<svg viewBox=\"2 2 60 60\" aria-hidden=\"true\"><defs><linearGradient id=\"bct-mark-face\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop><stop offset=\"45%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#C99400\" style=\"stop-color:var(--gold-700)\"></stop></linearGradient></defs><g transform=\"translate(1.6 1.8)\" opacity=\".9\"><g fill=\"none\" stroke=\"#5C4508\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"#5C4508\" stroke=\"#5C4508\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></g><g fill=\"none\" stroke=\"url(#bct-mark-face)\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"url(#bct-mark-face)\" stroke=\"url(#bct-mark-face)\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></svg>",
+    "avatar": null,
+    "wide": false
+   },
+   {
+    "style": "left:19.689110867544645%;top:67.5%",
+    "title": "شما",
+    "desc": "ثبت‌نام با کد BackComTrader",
+    "svg": "",
+    "avatar": "/brand/avatars/bull-trader.webp",
+    "wide": false
+   }
+  ]
+ },
+ "exHead": {
+  "allText": "همه صرافی‌ها",
+  "allHref": "/fa/broker"
+ },
+ "cmpHead": {
+  "h2": "با ریبیت در برابر بدون ریبیت",
+  "sub": "با دریافت ریبیت، با همان حجم معاملات، هزینه هر معامله کمتر می‌شود."
+ },
+ "steps": {
+  "h2": "3 مرحله تا دریافت ریبیت",
+  "items": [
+   {
+    "n": "01",
+    "title": "افتتاح حساب",
+    "desc": "با کد معرف BackComTrader یک حساب بروکر افتتاح کنید یا شریک (IB) خود را تغییر دهید تا ریبیت فعال شود.",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\"><path d=\"M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM3.5 20a6.5 6.5 0 0 1 11-4.7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"18\" cy=\"17\" r=\"3.6\" fill=\"color-mix(in srgb, var(--color-accent) 22%, transparent)\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><path d=\"M18 15.4v3.2M16.4 17h3.2\" fill=\"none\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>"
+   },
+   {
+    "n": "02",
+    "title": "UID خود را متصل کنید",
+    "desc": "UID بروکر خود را به اپلیکیشن BackComTrader متصل کنید — سیستم ریبیت شما را به‌صورت خودکار محاسبه می‌کند و طبق زمان‌بندی پرداخت می‌کند. مشاهده راهنما",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\"><path d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2\" fill=\"none\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>"
+   },
+   {
+    "n": "03",
+    "title": "معامله کنید و ریبیت بگیرید",
+    "desc": "مثل همیشه معامله کنید و مادام‌العمر ریبیت بگیرید. هر معامله ریبیت دارد — حتی اگر فقط $0.01 باشد.",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\"><path d=\"M4 7.5A2.5 2.5 0 0 1 6.5 5H17v3M4 7.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 1 4 7.5Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"16\" cy=\"13.5\" r=\"2.4\" fill=\"color-mix(in srgb, var(--color-accent) 22%, transparent)\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle></svg>"
+   }
+  ],
+  "foot": [
+   "یک بار ثبت‌نام کنید، مادام‌العمر ریبیت بگیرید",
+   "راه‌اندازی تنها در چند دقیقه."
+  ]
+ },
+ "app": {
+  "h2": "تجربه‌ای شفاف از ریبیت",
+  "sub": "هر ریبیت در اپلیکیشن BackComTrader قابل مشاهده است — هر زمان بر اساس صرافی و روز آن را بررسی کنید.",
+  "eyebrow": "پلتفرم‌ها: وب · Android · iOS",
+  "title": "اپلیکیشن BackComTrader",
+  "desc": "ریبیت‌ها را به‌صورت لحظه‌ای پیگیری کنید، کارمزد و حجم روزانه را ببینید و کیف پول و برداشت‌ها را در یک‌جا مدیریت کنید.",
+  "platforms": [
+   {
+    "name": "وب",
+    "status": "هم‌اکنون در دسترس",
+    "on": true,
+    "img": null,
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"></path></svg>"
+   },
+   {
+    "name": "Android",
+    "status": "به‌زودی",
+    "on": false,
+    "img": "/brand/google-play-logo.png",
+    "svg": ""
+   },
+   {
+    "name": "iOS",
+    "status": "به‌زودی",
+    "on": false,
+    "img": "/brand/apple-logo.png",
+    "svg": ""
+   }
+  ],
+  "platformsLabel": "پلتفرم‌ها",
+  "cta": {
+   "text": "باز کردن اپلیکیشن BackComTrader",
+   "href": "/app"
+  },
+  "img": "/brand/app-mockup-v2.webp",
+  "alt": "اپلیکیشن BackComTrader روی گوشی: موجودی، ریبیت به کیف پول و برداشت‌ها",
+  "chips": [
+   {
+    "text": "تا 100% کمیسیون IB",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><g><circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><path d=\"M9 15l6-6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"9.2\" cy=\"9.2\" r=\"1.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><circle cx=\"14.8\" cy=\"14.8\" r=\"1.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle></g></svg>"
+   },
+   {
+    "text": "بالاترین نرخ ریبیت",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><path d=\"M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Zm0 2H4v1a3 3 0 0 0 3 3m10-4h3v1a3 3 0 0 1-3 3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>"
+   },
+   {
+    "text": "ریبیت برای هر معامله",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><g><path d=\"M4 6h9M4 12h9M4 18h9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"m16 6 1.5 1.5L20.5 4.5M16 12l1.5 1.5 3-3M16 18l1.5 1.5 3-3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></g></svg>"
+   },
+   {
+    "text": "پیگیری شفاف",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><g><path d=\"M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle></g></svg>"
+   }
+  ]
+ },
+ "why": {
+  "h2": "چرا BackComTrader",
+  "sub": "هر آنچه برای حداکثر کردن ریبیت لازم دارید — شفاف، انعطاف‌پذیر و مادام‌العمر.",
+  "stats": [
+   {
+    "value": "19+",
+    "sr": "19+",
+    "svg": "",
+    "title": "پشتیبانی از 19+ صرافی",
+    "desc": "شریک رسمی 19+ بروکر و صرافی برتر کریپتو و فارکس — ریبیت در هر صرافی که استفاده می‌کنید."
+   },
+   {
+    "value": "",
+    "sr": "∞",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"24 4 88 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"10\" stroke-linecap=\"round\"><path d=\"M30 28c0-11 8-18 17-18 16 0 23 36 41 36 9 0 17-7 17-18s-8-18-17-18c-18 0-25 36-41 36-9 0-17-7-17-18Z\"></path></svg>",
+    "title": "ریبیت مادام‌العمر",
+    "desc": "ریبیت مادام‌العمر و بدون نیاز به حداقل حجم — فقط معامله کنید و ریبیت بگیرید."
+   },
+   {
+    "value": "24/7",
+    "sr": "",
+    "svg": "",
+    "title": "پشتیبانی 24/7",
+    "desc": "تیم پشتیبانی در هر زمان در دسترس است — پاسخ‌های سریع و صمیمانه."
+   },
+   {
+    "value": "",
+    "sr": "",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle></svg>",
+    "title": "داده‌های شفاف",
+    "desc": "همه ارقام ریبیت عمومی است — نرخ‌ها و تاریخچه را هر زمان ببینید."
+   }
+  ]
+ },
+ "eco": {
+  "h2a": "هر آنچه یک معامله‌گر لازم دارد،",
+  "h2b": "در یک اکوسیستم",
+  "p": "ریبیت، ابزارها، ربات‌های معاملاتی، کپی تریدینگ، کامیونیتی و آموزش — همه در یک حساب BackComTrader.",
+  "cta": {
+   "text": "شروع با BackComTrader",
+   "href": "#san"
+  },
+  "live": "19 بروکر و صرافی پشتیبانی‌شده",
+  "stars": [
+   "left:70%;top:8%",
+   "left:78%;top:13%",
+   "left:16%;top:21%",
+   "left:5%;top:46%",
+   "left:96%;top:49%",
+   "left:11%;top:74%",
+   "left:93%;top:78%",
+   "left:36%;top:92%"
+  ],
+  "hubSvg": "<svg viewBox=\"2 2 60 60\" aria-hidden=\"true\"><defs><linearGradient id=\"bct-mark-face-eco\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop><stop offset=\"45%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#C99400\" style=\"stop-color:var(--gold-700)\"></stop></linearGradient></defs><g transform=\"translate(1.6 1.8)\" opacity=\".9\"><g fill=\"none\" stroke=\"#5C4508\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"#5C4508\" stroke=\"#5C4508\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></g><g fill=\"none\" stroke=\"url(#bct-mark-face-eco)\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"url(#bct-mark-face-eco)\" stroke=\"url(#bct-mark-face-eco)\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></svg>",
+  "spokes": [
+   "--a:-90deg;--d:0s",
+   "--a:-30deg;--d:0.55s",
+   "--a:30deg;--d:1.1s",
+   "--a:90deg;--d:1.6500000000000001s",
+   "--a:150deg;--d:2.2s",
+   "--a:210deg;--d:2.75s"
+  ],
+  "nodes": [
+   {
+    "style": "--x:0.0000;--y:-1.0000;--i:0",
+    "img": "/brand/eco-rebates.webp",
+    "name": "ریبیت"
+   },
+   {
+    "style": "--x:0.8660;--y:-0.5000;--i:1",
+    "img": "/brand/eco-tools.webp",
+    "name": "ابزارها"
+   },
+   {
+    "style": "--x:0.8660;--y:0.5000;--i:2",
+    "img": "/brand/eco-ea.webp",
+    "name": "ربات EA"
+   },
+   {
+    "style": "--x:0.0000;--y:1.0000;--i:3",
+    "img": "/brand/eco-copy.webp",
+    "name": "کپی تریدینگ"
+   },
+   {
+    "style": "--x:-0.8660;--y:0.5000;--i:4",
+    "img": "/brand/eco-club.webp",
+    "name": "کلاب خصوصی"
+   },
+   {
+    "style": "--x:-0.8660;--y:-0.5000;--i:5",
+    "img": "/brand/eco-academy.webp",
+    "name": "آکادمی"
+   }
+  ]
+ },
+ "tw": {
+  "h2": "معامله‌گران چه می‌گویند",
+  "sub": "هزاران معامله‌گر تجربه خود را در Facebook، Instagram، X، TikTok و… به اشتراک می‌گذارند.",
+  "joinAvatars": [
+   "/brand/avatars/nft-01.webp",
+   "/brand/avatars/nft-02.webp",
+   "/brand/avatars/nft-03.webp",
+   "/brand/avatars/nft-04.webp"
+  ],
+  "joinCount": "10K+",
+  "joinLabel": "معامله‌گر عضو",
+  "cols": [
+   [
+    {
+     "quote": "من فقط با لات‌های کوچک معامله می‌کنم، اما باز هم ریبیت ثابتی می‌گیرم — انگار روی کارمزدها تخفیف دائمی دارم 😄",
+     "name": "اِما",
+     "role": "معامله‌گر فارکس",
+     "avatar": "/brand/avatars/nft-07.webp"
+    },
+    {
+     "quote": "فکر می‌کردم راه‌اندازی پیچیده است، اما فقط 5 دقیقه طول کشید. UID را متصل کردم و دیگر به آن فکر نکردم — پول آخر ماه خودبه‌خود به کیف پول من می‌نشیند 😂 خیلی راحت است",
+     "name": "عمر",
+     "role": "معامله‌گر MEXC",
+     "avatar": "/brand/avatars/nft-10.webp"
+    },
+    {
+     "quote": "اولین برداشت من پراسترس بود، اما ظرف 2 دقیقه پول را داشتم 😂 حالا کاملاً به آن اعتماد دارم. واقعاً قابل اعتماد است و جای هیچ ایرادی نیست.",
+     "name": "کنجی",
+     "role": "معامله‌گر OKX",
+     "avatar": "/brand/avatars/nft-13.webp"
+    },
+    {
+     "quote": "هر بار که ریبیت واریز می‌شود، انگار پول مجانی پیدا کرده‌ام 😂 تازه فهمیدم چقدر برای کارمزد خرج می‌کردم.",
+     "name": "اولیویا",
+     "role": "معامله‌گر XM",
+     "avatar": "/brand/avatars/nft-16.webp"
+    }
+   ],
+   [
+    {
+     "quote": "بخش مورد علاقه من اپلیکیشنی است که همه ریبیت‌ها را پیگیری می‌کند — فوق‌العاده شفاف و روشن. UX/UI بی‌نقص است و کار کردن با آن لذت دارد.",
+     "name": "ماتئو",
+     "role": "معامله‌گر OKX",
+     "avatar": "/brand/avatars/nft-02.webp"
+    },
+    {
+     "quote": "راستش توقع زیادی نداشتم، اما ریبیت‌ها سریع جمع می‌شوند. مستقیم به کیف پول OKX خودم برداشت کردم، بدون هیچ مشکلی. عالی است.",
+     "name": "مایک آر.",
+     "role": "معامله‌گر کریپتو",
+     "avatar": "/brand/avatars/nft-08.webp"
+    },
+    {
+     "quote": "در معامله‌گری تازه‌کارم و از چیزهای پیچیده می‌ترسم، اما اپلیکیشن به‌طرز عجیبی ساده است. به پشتیبانی پیام دادم و فوراً جواب گرفتم، خیلی لطف داشتند 🥰",
+     "name": "عایشه",
+     "role": "تازه‌کار",
+     "avatar": "/brand/avatars/nft-11.webp"
+    },
+    {
+     "quote": "همه دوستانم را خبر کرده‌ام 😆 اگر زیاد معامله می‌کنید و از این استفاده نمی‌کنید، دارید پول می‌سوزانید. چرا ثبت‌نام یک‌کلیکی را رد کنید؟",
+     "name": "دانیل",
+     "role": "معامله‌گر Bybit",
+     "avatar": "/brand/avatars/nft-14.webp"
+    }
+   ],
+   [
+    {
+     "quote": "بالاترین نرخ کش‌بک که برای Bybit و OKX پیدا کرده‌ام — تا 60% و خودکار هر روز. داشبورد شفاف و برداشت سریع!",
+     "name": "توماس",
+     "role": "کاربر جهانی",
+     "avatar": "/brand/avatars/nft-03.webp"
+    },
+    {
+     "quote": "اول فکر می‌کردم کلاهبرداری است 😂 اما پول واقعی است و هر ماه می‌رسد. برداشت‌ها در چند دقیقه انجام می‌شود. عاشقش شدم!",
+     "name": "لیام",
+     "role": "معامله‌گر Bybit",
+     "avatar": "/brand/avatars/nft-06.webp"
+    },
+    {
+     "quote": "من اسکالپ می‌کنم و کارمزدها سرسام‌آور است. با بازگشت 50%، هزینه‌ها تقریباً نصف می‌شود — هر ماه آن‌قدر می‌ماند که با رفقا یک دورهمی بزنیم 🍻",
+     "name": "نوح",
+     "role": "معامله‌گر Binance",
+     "avatar": "/brand/avatars/nft-09.webp"
+    },
+    {
+     "quote": "6 ماه است که استفاده می‌کنم و حتی یک بار هم تأخیر نداشته‌ام. داشبورد تمیز است و دقیقاً می‌بینید چقدر به دست می‌آورید. 👍",
+     "name": "دیوید ال.",
+     "role": "کاربر جهانی",
+     "avatar": "/brand/avatars/nft-12.webp"
+    },
+    {
+     "quote": "از اندونزی 🇮🇩 بهترین کش‌بکی که تا امروز امتحان کرده‌ام؛ پرداخت همیشه سر وقت است. به همه دوستان معامله‌گر خود گفتم!",
+     "name": "ساری",
+     "role": "کاربر جهانی",
+     "avatar": "/brand/avatars/nft-15.webp"
+    }
+   ]
+  ],
+  "note": "نام‌ها و آواتارها برای حفظ حریم خصوصی نظردهندگان تغییر داده شده‌اند.",
+  "reviewsLabel": "",
+  "reviews": []
+ },
+ "blog": {
+  "h2": "راهنماها و تحلیل‌ها",
+  "sub": "آخرین نکته‌های معاملاتی، راهنمای ریبیت و اخبار بازار.",
+  "links": [
+   {
+    "text": "شروع دریافت ریبیت",
+    "href": "/fa/blog/guides"
+   },
+   {
+    "text": "همه مقالات",
+    "href": "/fa/blog"
+   }
+  ],
+  "posts": [
+   {
+    "href": "/fa/crypto-deposit-memo-tag-explained",
+    "img": "https://backcom.io/media/2026/11/crypto-deposit-memo-tag-explained-thumbnail.webp",
+    "cat": "مبانی معامله‌گری",
+    "date": "01/12/2026",
+    "title": "ممو و تگ واریز کریپتو: چیست و اگر آن را وارد نکنید چه می‌شود",
+    "desc": "ممو یا تگ به صرافی می‌گوید یک واریز متعلق به کدام حساب است. این راهنما نشان می‌دهد کدام شبکه‌ها از آن استفاده می‌کنند، نبودن آن چه پیامدی دارد و بازیابی چه شکلی می‌تواند داشته باشد."
+   },
+   {
+    "href": "/fa/oco-order-crypto-explained",
+    "img": "https://backcom.io/media/2026/11/oco-order-crypto-thumbnail.webp",
+    "cat": "مبانی معامله‌گری",
+    "date": "30/11/2026",
+    "title": "راهنمای سفارش OCO در کریپتو: چگونه «یکی دیگری را لغو می‌کند» برای حد سود و حد ضرر کار می‌کند",
+    "desc": "سفارش OCO یک سفارش لیمیت حد سود و یک سفارش استاپ‌لیمیت را به هم متصل می‌کند تا یکی دیگری را لغو کند. این راهنما قوانین قیمت، یک مثال فروش و یک مثال خرید، تفاوت آن با TP/SL در فیوچرز و زمان‌هایی را که باید از آن پرهیز کرد پوشش می‌دهد."
+   },
+   {
+    "href": "/fa/average-entry-price-crypto-futures-formula",
+    "img": "https://backcom.io/media/2026/11/average-entry-price-crypto-futures-thumbnail.webp",
+    "cat": "مبانی معامله‌گری",
+    "date": "30/11/2026",
+    "title": "میانگین قیمت ورود در فیوچرز کریپتو: چگونه با چند سفارش محاسبه می‌شود",
+    "desc": "وقتی به یک پوزیشن فیوچرز اضافه می‌کنید، صرافی همه اجراهای بازشدن را در یک میانگین ترکیب می‌کند. این راهنما فرمول‌های خطی و معکوس، یک مثال DCA و اشتباه‌هایی را نشان می‌دهد که باعث می‌شوند عدد شما با صفحه نمایش تفاوت داشته باشد."
+   },
+   {
+    "href": "/fa/okx-funding-rate-schedule-formula",
+    "img": "https://backcom.io/media/2026/11/okx-funding-rate-thumbnail.webp",
+    "cat": "مبانی معامله‌گری",
+    "date": "30/11/2026",
+    "title": "نرخ فاندینگ OKX: زمان‌های تسویه، فرمول و مثال‌های عملی",
+    "desc": "OKX به‌طور پیش‌فرض فاندینگ قراردادهای دائمی را هر 8 ساعت تسویه می‌کند، اما برخی قراردادها چرخه‌های 1، 2 یا 4 ساعته دارند. این راهنما زمان‌بندی، فرمول، تغییر خودکار فرکانس و مواردی را که ریبیت پوشش نمی‌دهد توضیح می‌دهد."
+   },
+   {
+    "href": "/fa/sent-crypto-to-wrong-network-recovery",
+    "img": "https://backcom.io/media/2026/11/sent-crypto-to-wrong-network-recovery-thumbnail.webp",
+    "cat": "راهنماها",
+    "date": "30/11/2026",
+    "title": "کریپتو را به شبکه اشتباه فرستاده‌اید؟ چه چیزی قابل بازیابی است و چگونه از آن جلوگیری کنید",
+    "desc": "انتقال به شبکه اشتباه همیشه از دست نمی‌رود، اما بازیابی هرگز تضمین‌شده نیست و اغلب هزینه دارد. این راهنما حالت‌ها را دسته‌بندی می‌کند، کارمزدهای اعلام‌شده را نشان می‌دهد و یک چک‌لیست پیش از ارسال ارائه می‌دهد."
+   },
+   {
+    "href": "/fa/sideways-market-forex-spot-range-trade",
+    "img": "https://backcom.io/media/2026/11/what-is-a-sideways-market-thumbnail.webp",
+    "cat": "مبانی معامله‌گری",
+    "date": "29/11/2026",
+    "title": "راهنمای بازار رنج در فارکس: چگونه محدوده را تشخیص دهیم و 3 روش معامله در آن",
+    "desc": "بازار رنج دوره‌ای است که قیمت بین یک سقف و یک کف حرکت می‌کند و سقف یا کف جدیدی نمی‌سازد. این راهنما نشان می‌دهد چگونه آن را تشخیص دهید و سه روش معامله در آن را روی یک محدوده 39 کندلی EUR/USD مقایسه می‌کند."
+   },
+   {
+    "href": "/fa/bingx-vs-bitget-fees-comparison",
+    "img": "https://backcom.io/media/2026/11/bingx-vs-bitget-fees-thumbnail.webp",
+    "cat": "تحلیل",
+    "date": "29/11/2026",
+    "title": "مقایسه کارمزد BingX و Bitget: نرخ‌های میکر، تیکر و فیوچرز دائمی",
+    "desc": "BingX و Bitget هر دو در بازار اسپات از 0.1% شروع می‌کنند، اما نرخ‌های فیوچرز، پله‌های VIP و تخفیف‌ها در این دو صرافی متفاوت است. این راهنما دو جدول کارمزد اعلام‌شده را کنار هم می‌گذارد و هزینه یک ماه معامله به حجم 1,000,000 USDT را در هر کدام محاسبه می‌کند."
+   },
+   {
+    "href": "/fa/gate-vs-mexc-fees-comparison",
+    "img": "https://backcom.io/media/2026/11/gate-vs-mexc-fees-thumbnail.webp",
+    "cat": "تحلیل",
+    "date": "28/11/2026",
+    "title": "مقایسه کارمزد Gate و MEXC: اسپات، فیوچرز و برنامه‌های تخفیف",
+    "desc": "MEXC میکرهای بدون کارمزد و 20% تخفیف MX را اعلام کرده است، در حالی که Gate نرخ پایه اسپات 0.1% را همراه با تخفیف GT و پله‌های VIP منتشر می‌کند. این راهنما هر دو جدول را کنار هم می‌گذارد و هزینه یک ماه معامله به حجم 1,000,000 USDT را در هر کدام محاسبه می‌کند."
+   },
+   {
+    "href": "/fa/how-to-calculate-roe-futures-crypto",
+    "img": "https://backcom.io/media/2026/11/how-to-calculate-roe-futures-thumbnail.webp",
+    "cat": "مبانی معامله‌گری",
+    "date": "28/11/2026",
+    "title": "نحوه محاسبه ROE که معامله‌گران فیوچرز می‌بینند: فرمول و مثال‌هایی با اهرم‌های مختلف",
+    "desc": "ROE سود فیوچرز شما را به‌صورت درصدی از مارجینی که گذاشته‌اید نشان می‌دهد، نه از اندازه پوزیشن. این راهنما فرمول، مثال‌های عملی BTC در چند سطح اهرم و اثر کارمزد و لیکوئید شدن را که عدد را تغییر می‌دهند توضیح می‌دهد."
+   }
+  ]
+ },
+ "faq": {
+  "h2": "پرسش‌های متداول",
+  "sub": "پاسخ‌های مورد نیاز خود را همین‌جا پیدا کنید.",
+  "contacts": [
+   {
+    "href": "https://t.me/SP_BackComTrader",
+    "title": "Telegram",
+    "desc": "پشتیبانی 24/7 — پاسخ ظرف چند دقیقه",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 4 3 11l6 2 2 6 3-4 5 4 2-15ZM9 13l9-7\"></path></svg>"
+   },
+   {
+    "href": "https://wa.me/qr/7RCHRXO2AWDYB1",
+    "title": "WhatsApp",
+    "desc": "مستقیماً به تیم BackComTrader پیام دهید",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v11H8l-4 4V5Z\"></path></svg>"
+   },
+   {
+    "href": "mailto:support%40backcom.io",
+    "title": "backcomtrader.vn@gmail.com",
+    "desc": "به تیم پشتیبانی ما ایمیل بزنید",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 6h18v12H3zm0 0 9 7 9-7\"></path></svg>"
+   }
+  ],
+  "items": [
+   {
+    "q": "آیا BackComTrader قابل اعتماد است؟",
+    "a": "<p>BackComTrader یکی از پیشروترین خدمات ریبیت فارکس و کریپتو در بازار است و ده‌ها هزار معامله‌گر با بالاترین ریبیت ممکن به آن اعتماد کرده‌اند — خودکار، شفاف و قابل اعتماد. نظرات واقعی مشتریان را ببینید تا خودتان کیفیت را بسنجید.</p>"
+   },
+   {
+    "q": "BackComTrader چه نرخ‌های ریبیتی ارائه می‌دهد؟",
+    "a": "<p>در فارکس تا 100% کمیسیون IB که بروکر به‌ازای هر لات می‌پردازد؛ در کریپتو تا 60% کارمزد معاملات — بسته به بروکر و نوع حساب. نرخ دقیق هر بروکر در فهرست بروکرها و ماشین‌حساب ریبیت همین صفحه آمده است.</p>"
+   },
+   {
+    "q": "چرا با BackComTrader ریبیت بگیریم؟",
+    "a": "<p>به‌طور خودکار تا 60% از کارمزد معاملات خود صرفه‌جویی می‌کنید. برای مثال: 100 USDT کارمزد — بدون Backcom همه آن را از دست می‌دهید؛ با Backcom، 50–60 را پس می‌گیرید و هزینه واقعی شما فقط 40–50 است. ریبیت‌ها به‌صورت خودکار واریز می‌شوند و هر زمان قابل برداشت‌اند. پشتیبانی از Binance، Bybit، OKX، BingX و… — شفاف، دائمی و بدون کارمزد پنهان.</p>"
+   },
+   {
+    "q": "ریبیت (Backcom) چیست؟",
+    "a": "<p>ریبیت (Backcom) مبلغی است که بر اساس حجم معاملات شما، به شما بازگردانده می‌شود. هر سفارش در یک بروکر کریپتو/فارکس کارمزدی دارد؛ بروکر بخشی از آن را به‌عنوان کمیسیون به بروکر معرف (IB) می‌پردازد و BackComTrader بیشتر آن را به شما برمی‌گرداند — خودکار، شفاف و مادام‌العمر.</p>"
+   },
+   {
+    "q": "آیا دریافت ریبیت روی اسپرد یا شرایط معاملاتی تأثیر می‌گذارد؟",
+    "a": "<p>خیر. ریبیت همان کمیسیون IB بازگشتی است — اسپرد، اهرم، سرعت اجرای سفارش و همه شرایط معاملاتی نزد بروکر دقیقاً مثل قبل می‌ماند. شما فقط به دست می‌آورید و چیزی از دست نمی‌دهید.</p>"
+   },
+   {
+    "q": "ریبیت کجا و چه زمانی پرداخت می‌شود؟",
+    "a": "<p>ریبیت‌ها طبق زمان‌بندی به‌صورت خودکار به کیف پول BackComTrader شما اضافه می‌شوند (بسیاری از بروکرها روزانه پرداخت می‌کنند). می‌توانید آن را شفاف پیگیری کنید و هر زمان برداشت کنید.</p>"
+   },
+   {
+    "q": "ریبیت‌های خود را چگونه پیگیری کنم؟",
+    "a": "<p>اپلیکیشن و داشبورد BackComTrader ریبیت شما را به‌صورت شفاف به تفکیک بروکر و معامله گزارش می‌دهند — همیشه دقیقاً می‌دانید چه مبلغی و چه زمانی دریافت می‌کنید.</p>"
+   },
+   {
+    "q": "چگونه ریبیت دریافت کنم؟",
+    "a": "<p>دو راه اصلی وجود دارد: (1) هنوز حساب بروکر ندارید — از طریق لینک معرفی BackComTrader یک حساب جدید افتتاح کنید یا هنگام ثبت‌نام کد معرف را وارد کنید. (2) از قبل حساب دارید — REF/شریک (IB) خود را به BackComTrader تغییر دهید (بسته به بروکر متفاوت است؛ برخی نیاز به تماس با پشتیبانی دارند). راهنماهای کامل هر بروکر را در بخش «فهرست صرافی‌ها» صفحه اصلی ببینید.</p>"
+   },
+   {
+    "q": "تا چه مدت ریبیت دریافت می‌کنم؟",
+    "a": "<p>یک بار ثبت‌نام و فعال‌سازی کنید و تا همیشه (مادام‌العمر) برای هر معامله در حساب متصل‌شده ریبیت دریافت می‌کنید، مادام که حساب فعال بماند. ریبیت فقط زمانی متوقف می‌شود که بروکر برنامه IB خود را لغو کند (بسیار نادر). یک بار ثبت‌نام کنید — تا همیشه ریبیت بگیرید.</p>"
+   },
+   {
+    "q": "آیا برای ثبت‌نام هزینه اضافی وجود دارد؟",
+    "a": "<p>کاملاً رایگان — بدون هزینه پنهان و بدون هیچ شرطی که روی حساب، معاملات یا پول شما تأثیر بگذارد.</p>"
+   },
+   {
+    "q": "BackComTrader از کدام بروکرها پشتیبانی می‌کند؟",
+    "a": "<p>کریپتو: Binance، OKX، Bybit، BingX، Bitget، MEXC، Gate.io، Kucoin و بسیاری دیگر. فارکس: Exness، XM، Vantage، HFM و سایر بروکرهای بزرگ — در مجموع 19 بروکر و صرافی.</p>"
+   },
+   {
+    "q": "اگر از قبل حساب بروکر دارم، می‌توانم ریبیت بگیرم؟",
+    "a": "<p>بله. کافی است شریک IB خود را به BackComTrader تغییر دهید (برای فارکس) یا UID خود را متصل کنید (برای کریپتو)، یا یک حساب جدید زیرمجموعه BackComTrader افتتاح کنید. برای هر بروکر راهنمای کامل ارائه می‌دهیم.</p>"
+   },
+   {
+    "q": "برای دریافت ریبیت به سرمایه زیاد یا حداقل حجم نیاز دارم؟",
+    "a": "<p>خیر. BackComTrader هیچ حداقل حجم معاملاتی نمی‌خواهد — از همان اولین معامله ریبیت دریافت می‌کنید، چه کم معامله کنید چه زیاد.</p>"
+   },
+   {
+    "q": "ریبیت کریپتو و ریبیت فارکس چه تفاوتی دارند؟",
+    "a": "<p>در کریپتو، BackComTrader تا 60% کارمزد معاملات را بازمی‌گرداند؛ در فارکس تا 100% کمیسیون IB (بسته به بروکر و نوع حساب). هر دو خودکار، شفاف و مادام‌العمر هستند.</p>"
+   }
+  ],
+  "more": "مشاهده 8 پرسش دیگر"
+ },
+ "partner": {
+  "h2a": "همکاری با",
+  "h2b": "BackComTrader",
+  "p": "با ما همکاری کنید تا ارزشی واقعی برای کامیونیتی معامله‌گران ایجاد کنید — و با هم رشد کنیم.",
+  "ctas": [
+   {
+    "text": "همین حالا با ما تماس بگیرید",
+    "href": "/fa/contact-us"
+   },
+   {
+    "text": "برنامه شراکت",
+    "href": "/fa/partner"
+   }
+  ],
+  "note": "برای IB‌ها، اینفلوئنسرها، کامیونیتی‌های معامله‌گران و بروکرها.",
+  "achvLabel": "دستاوردهای شراکت",
+  "achv": [
+   {
+    "img": "/brand/users-3d.webp",
+    "b": "10K+ معامله‌گر",
+    "s": "به BackComTrader اعتماد دارند",
+    "year": ""
+   },
+   {
+    "img": "/brand/handshake-3d.webp",
+    "b": "شریک رسمی",
+    "s": "بروکرهای پیشرو فارکس",
+    "year": ""
+   },
+   {
+    "img": "/brand/trophy-3d.webp",
+    "b": "شریک برتر Exness",
+    "s": "از سال 2024",
+    "year": "2024"
+   }
+  ],
+  "foot": [
+   "دستاوردهای شراکت",
+   "10+ بروکر شریک"
+  ],
+  "logos": [
+   {
+    "src": "/brokers/wide/exness.svg",
+    "h": 12
+   },
+   {
+    "src": "/brokers/wide/xm.svg",
+    "h": 12
+   },
+   {
+    "src": "/brokers/wide/vantage.png",
+    "h": 15
+   },
+   {
+    "src": "/brokers/wide/hfm.png",
+    "h": 19
+   },
+   {
+    "src": "/brokers/wide/ecmarkets.png",
+    "h": 18
+   },
+   {
+    "src": "/brokers/wide/icmarkets.png",
+    "h": 12
+   },
+   {
+    "src": "/brokers/wide/vtmarkets.png",
+    "h": 14
+   },
+   {
+    "src": "/brokers/wide/ultima.png",
+    "h": 15
+   },
+   {
+    "src": "/brokers/wide/tickmill.png",
+    "h": 11
+   },
+   {
+    "src": "/brokers/wide/tmgm.png",
+    "h": 11
+   }
+  ],
+  "quick": [
+   {
+    "text": "مشاهده همه پیشنهادهای ویژه",
+    "href": "/fa/bonus"
+   }
+  ],
+  "quickLabel": "لینک‌های سریع"
+ },
+ "tools": {
+  "h2": "ابزارهای معاملاتی",
+  "more": {
+   "text": "مشاهده بیشتر",
+   "href": "/fa/tools"
+  },
+  "items": [
+   {
+    "text": "ساعات بازار فارکس: ساعت زنده سشن‌ها",
+    "href": "/fa/tools/forex-market-hours"
+   },
+   {
+    "text": "ماشین‌حساب اندازه پوزیشن — قانون ریسک 1%",
+    "href": "/fa/tools/position-size-calculator"
+   },
+   {
+    "text": "تقویم اقتصادی امروز — به وقت محلی شما",
+    "href": "/fa/tools/economic-calendar"
+   },
+   {
+    "text": "الگوهای کندل‌استیک — فلش‌کارت 44 الگوی کندل‌استیک و 9 الگوی چارت",
+    "href": "/fa/tools/candlestick-patterns"
+   },
+   {
+    "text": "شاخص ترس و طمع کریپتو امروز",
+    "href": "/fa/tools/fear-greed-index"
+   },
+   {
+    "text": "مقایسه ریبیت فارکس 2026 — ریبیت هر لات به تفکیک بروکر",
+    "href": "/fa/so-sanh-hoan-phi-cac-san"
+   },
+   {
+    "text": "بررسی کنید حساب شما زیرمجموعه BackComTrader است",
+    "href": "/fa/tools/account-checker"
+   }
+  ]
+ },
+ "calc": {
+  "eyebrow": "ماشین‌حساب ریبیت",
+  "title": "هر ماه چقدر از دست می‌دهید؟",
+  "sub": "بروکر خود را انتخاب کنید و حجم معاملات خود را وارد کنید تا ببینید چه مبلغی باید به شما بازگردد.",
+  "feeForex": 7,
+  "feeCrypto": 0.0005,
+  "labelForex": "لات معامله‌شده در ماه",
+  "labelCrypto": "حجم معاملات در ماه",
+  "suffixForex": "لات",
+  "barForex": "نرخ Backcom شما",
+  "tileForex": "Backcom ماهانه",
+  "lossMonth": "هر ماه این مبلغ را از دست می‌دهید",
+  "lossYear": "هر سال این مبلغ را از دست می‌دهید",
+  "brokers": [
+   {
+    "name": "OKX",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/okx?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-okx",
+    "logo": "https://backcom.io/wp-content/uploads/2025/06/okx-logo-300x300.png"
+   },
+   {
+    "name": "Bybit",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/bybit?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bybit",
+    "logo": "https://backcom.io/wp-content/uploads/2025/07/bybit-logo-white-1-300x300.png"
+   },
+   {
+    "name": "BingX",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/bingx?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bingx",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/bingx-300x300.png"
+   },
+   {
+    "name": "Binance",
+    "market": "crypto",
+    "rebate": 30,
+    "perLot": null,
+    "url": "https://go.backcom.io/binance?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-binance",
+    "logo": "https://backcom.io/wp-content/uploads/2025/06/binance-square-300x300.png"
+   },
+   {
+    "name": "Bitget",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/bitget?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bitget",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/bitget-300x300.png"
+   },
+   {
+    "name": "MEXC",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/mexc?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-mexc",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/mexc-square-300x300.png"
+   },
+   {
+    "name": "Gate.io",
+    "market": "crypto",
+    "rebate": 60,
+    "perLot": null,
+    "url": "https://go.backcom.io/gate?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-gate-io",
+    "logo": "https://backcom.io/wp-content/uploads/2025/12/gateio-300x300.png"
+   },
+   {
+    "name": "Kucoin",
+    "market": "crypto",
+    "rebate": 60,
+    "perLot": null,
+    "url": "https://go.backcom.io/kucoin?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-kucoin",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/kucoin-square-300x300.png"
+   },
+   {
+    "name": "Bitunix",
+    "market": "crypto",
+    "rebate": 60,
+    "perLot": null,
+    "url": "https://go.backcom.io/bitunix?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bitunix",
+    "logo": "https://backcom.io/wp-content/uploads/2026/09/bitunix-icon.png"
+   },
+   {
+    "name": "Exness",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 7.96,
+    "url": "https://one.toexness.com/a/bc1000",
+    "logo": "https://backcom.io/wp-content/uploads/2026/01/exness.jpeg"
+   },
+   {
+    "name": "XM",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18,
+    "url": "/fa/go/xm",
+    "logo": "https://backcom.io/wp-content/uploads/2025/12/xm.png"
+   },
+   {
+    "name": "Vantage",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18,
+    "url": "/fa/go/vantage",
+    "logo": "https://backcom.io/wp-content/uploads/2026/03/idQAXq_VIl_logos.jpeg"
+   },
+   {
+    "name": "HFM",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18,
+    "url": "https://go.backcom.io/hfmmarkup?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-hfm",
+    "logo": "https://backcom.io/wp-content/uploads/2025/05/hfm.jpg"
+   },
+   {
+    "name": "ECMarkets",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 38,
+    "url": "https://go.backcom.io/ecmarkets?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-ecmarkets",
+    "logo": "https://backcom.io/wp-content/uploads/2026/04/ec-markets.jpeg"
+   },
+   {
+    "name": "IC Markets",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 4,
+    "url": "https://go.backcom.io/icmarkets?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-icmarkets",
+    "logo": "https://backcom.io/wp-content/uploads/2026/08/ICMarkets.png"
+   },
+   {
+    "name": "VTMarkets",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 12.8,
+    "url": "https://go.backcom.io/vtmarkets?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-vtmarkets",
+    "logo": "https://backcom.io/wp-content/uploads/2026/04/vtmarkets.png"
+   },
+   {
+    "name": "Ultima",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 22.4,
+    "url": "https://go.backcom.io/ultima?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-ultima",
+    "logo": "https://backcom.io/wp-content/uploads/2025/12/ultima.jpeg"
+   },
+   {
+    "name": "Tickmill",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 16,
+    "url": "https://go.backcom.io/tickmill?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-tickmill",
+    "logo": "https://backcom.io/media/2026/11/tickmill-logo.webp"
+   },
+   {
+    "name": "TMGM",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18.4,
+    "url": "https://go.backcom.io/tmgm-standard?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-tmgm",
+    "logo": "https://backcom.io/media/2026/11/tmgm-logo.webp"
+   }
+  ]
+ },
+ "calcUi": {
+  "copy": "کپی",
+  "copied": "کپی شد",
+  "more": "مشاهده بیشتر",
+  "allExchanges": "همه صرافی‌ها",
+  "consult": "دریافت مشاوره رایگان",
+  "calcBroker": "انتخاب بروکر",
+  "calcMonth": "ماهانه",
+  "calcYear": "سالانه",
+  "calcCta": "شروع دریافت ریبیت",
+  "perLot": "/lot",
+  "faqCta": "هنوز پرسشی دارید؟",
+  "stats": "اعداد واقعی",
+  "readMore": "مطالعه",
+  "allPosts": "همه مقالات",
+  "allBonus": "همه پیشنهادهای ویژه",
+  "quick": "لینک‌های سریع",
+  "heroSub": "تا 100% کمیسیون IB در فارکس و تا 60% کارمزد معاملات کریپتو را با کدهای شریک BackComTrader بازپس بگیرید — خودکار، شفاف و مادام‌العمر."
+ },
+ "ex": {
+  "title": "بروکر خود را انتخاب کنید",
+  "sub": "با کد شریک BackComTrader در یک بروکر ثبت‌نام کنید و تا 100% کمیسیون IB را بازپس بگیرید که هر روز به‌صورت خودکار پرداخت می‌شود.",
+  "tabs": [
+   {
+    "key": "forex",
+    "label": "فارکس"
+   },
+   {
+    "key": "crypto",
+    "label": "کریپتو"
+   }
+  ],
+  "note": {
+   "html": "<b>توجه:</b> BackComTrader یک واسطه مستقل ریبیت است؛ ما به سرمایه‌گذاری دعوت نمی‌کنیم و هیچ بازدهی را وعده نمی‌دهیم. به‌عنوان یک پلتفرم جهانی، رعایت قوانین کشور محل اقامت بر عهده شماست. معامله در کریپتو و فارکس ریسک قابل‌توجهی دارد.",
+   "more": "/fa/risk-disclaimer",
+   "moreText": "بیشتر بدانید"
+  },
+  "groups": [
+   {
+    "market": "crypto",
+    "cards": [
+     {
+      "name": "OKX",
+      "href": "/fa/exchange/okx",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/06/okx-logo-300x300.png",
+       "webp": null,
+       "alt": "OKX"
+      },
+      "rating": "4.8",
+      "joined": "1,210 + عضو",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "VIPBACKCOM",
+       "url": "https://www.okx.com/join/VIPBACKCOM",
+       "label": "کد معرف:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "ریبیت خودکار:",
+        "val": "20% ساعتی",
+        "hi": false
+       },
+       {
+        "label": "ریبیت هفتگی:",
+        "val": "30% هر دوشنبه",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "ریبیت:",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "وب",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "روزانه",
+       "method": "حساب صرافی",
+       "minimum": "بدون حداقل",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ ثبت‌نام",
+        "href": "https://go.backcom.io/okx?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-okx",
+        "primary": true
+       },
+       {
+        "text": "راهنما",
+        "href": "/fa/exchange/okx",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "حساب OKX خود را از طریق لینک معرفی BackComTrader ثبت کنید (کد معرف: <strong>VIPBACKCOM</strong>).",
+          "در صورت نیاز، احراز هویت (KYC) را در OKX تکمیل کنید.",
+          "UID حساب خود را در اپلیکیشن BackComTrader متصل کنید تا هر معامله پیگیری شود.",
+          "واریز کنید و مثل همیشه معامله کنید — ریبیت OKX شما به‌صورت خودکار افزوده می‌شود."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "لینک <strong>اتصال مجدد کاربران</strong> BackComTrader را باز کنید و با حساب OKX که از قبل استفاده می‌کنید وارد شوید تا آن را به BackComTrader متصل کنید:<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">لینک اتصال مجدد کاربران</span><span class=\"bc-cf-val\"><a href=\"https://okx.com/ul/f1IP61?channelId=25832986&amp;rebindCode=S1XU7W3K\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"okx\" data-track-link=\"rebind\">okx.com/ul/f1IP61?channelId=25832986&amp;rebindCode=S1XU7W3K</a></span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"https://okx.com/ul/f1IP61?channelId=25832986&amp;rebindCode=S1XU7W3K\" data-done=\"کپی شد\" aria-label=\"کپی: لینک اتصال مجدد کاربران\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "پس از اتصال، منتظر تأیید OKX بمانید — تأییدها معمولاً حدود ساعت <strong>15:00 UTC</strong> صادر می‌شوند.",
+          "UID حساب خود را در اپلیکیشن BackComTrader متصل کنید تا هر معامله پیگیری شود.",
+          "مثل همیشه معامله کنید — به‌محض تأیید اتصال، ریبیت شروع به جمع شدن می‌کند."
+         ]
+        }
+       ],
+       "note": "<strong>توجه:</strong> اگر از طریق مرورگر ثبت‌نام می‌کنید، یک <strong>تب ناشناس</strong> باز کنید تا لینک معرفی از بین نرود. بهتر است هنگام ثبت‌نام کد معرف «<strong>VIPBACKCOM</strong>» را وارد کنید.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Bybit",
+      "href": "/fa/exchange/bybit",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/07/bybit-logo-white-1-300x300.png",
+       "webp": null,
+       "alt": "Bybit"
+      },
+      "rating": "4.8",
+      "joined": "1,000 + عضو",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "VIPBACKCOM",
+       "url": "https://partner.bybit.com/b/VIPBACKCOM",
+       "label": "کد معرف:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "ریبیت خودکار:",
+        "val": "—",
+        "hi": false
+       },
+       {
+        "label": "ریبیت هفتگی:",
+        "val": "50% هر دوشنبه",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "ریبیت:",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "وب",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "هر دوشنبه",
+       "method": "حساب صرافی",
+       "minimum": "بدون حداقل",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ ثبت‌نام",
+        "href": "https://go.backcom.io/bybit?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bybit",
+        "primary": true
+       },
+       {
+        "text": "راهنما",
+        "href": "/fa/exchange/bybit",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "حساب Bybit خود را از طریق لینک معرفی BackComTrader ثبت کنید (کد معرف: <strong>VIPBACKCOM</strong>).",
+          "در صورت نیاز، احراز هویت (KYC) را در Bybit تکمیل کنید.",
+          "UID حساب خود را در اپلیکیشن BackComTrader متصل کنید تا هر معامله پیگیری شود.",
+          "واریز کنید و مثل همیشه معامله کنید — ریبیت Bybit شما به‌صورت خودکار افزوده می‌شود."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "یک حساب Bybit جدید با <strong>یک آدرس ایمیل جدید</strong> از طریق <a href=\"https://go.backcom.io/bybit?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-bybit\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"bybit\" data-track-link=\"have\">لینک BackComTrader</a> ثبت کنید (کد معرف: <strong>VIPBACKCOM</strong>).",
+          "احراز هویت (KYC) خود را از حساب قدیمی Bybit به حساب جدید منتقل کنید.",
+          "UID حساب خود را در اپلیکیشن BackComTrader متصل کنید تا هر معامله پیگیری شود.",
+          "مثل همیشه معامله کنید — به‌محض تأیید اتصال، ریبیت شروع به جمع شدن می‌کند."
+         ]
+        }
+       ],
+       "note": "<strong>توجه:</strong> اگر از طریق مرورگر ثبت‌نام می‌کنید، یک <strong>تب ناشناس</strong> باز کنید تا لینک معرفی از بین نرود. بهتر است هنگام ثبت‌نام کد معرف «<strong>VIPBACKCOM</strong>» را وارد کنید.",
+       "haveCodes": [
+        "VIPBACKCOM"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "BingX",
+      "href": "/fa/exchange/bingx",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/bingx-300x300.png",
+       "webp": null,
+       "alt": "BingX"
+      },
+      "rating": "4.6",
+      "joined": "490 + عضو",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "DEQWVR0B",
+       "url": "https://bingx.com/invite/DEQWVR0B/",
+       "label": "کد معرف:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "ریبیت خودکار:",
+        "val": "50% روزانه",
+        "hi": false
+       },
+       {
+        "label": "ریبیت هفتگی:",
+        "val": "—",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "ریبیت:",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "وب",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "روزانه",
+       "method": "حساب صرافی",
+       "minimum": "بدون حداقل",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ ثبت‌نام",
+        "href": "https://go.backcom.io/bingx?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bingx",
+        "primary": true
+       },
+       {
+        "text": "راهنما",
+        "href": "/fa/exchange/bingx",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "حساب BingX خود را از طریق لینک معرفی BackComTrader ثبت کنید (کد معرف: <strong>DEQWVR0B</strong>).",
+          "در صورت نیاز، احراز هویت (KYC) را در BingX تکمیل کنید.",
+          "UID حساب خود را در اپلیکیشن BackComTrader متصل کنید تا هر معامله پیگیری شود.",
+          "واریز کنید و مثل همیشه معامله کنید — ریبیت BingX شما به‌صورت خودکار افزوده می‌شود."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "یک حساب BingX جدید با <strong>یک آدرس ایمیل جدید</strong> از طریق <a href=\"https://go.backcom.io/bingx?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-bingx\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"bingx\" data-track-link=\"have\">لینک BackComTrader</a> ثبت کنید (کد معرف: <strong>DEQWVR0B</strong>).",
+          "احراز هویت (KYC) خود را از حساب قدیمی BingX به حساب جدید منتقل کنید.",
+          "UID حساب خود را در اپلیکیشن BackComTrader متصل کنید تا هر معامله پیگیری شود.",
+          "مثل همیشه معامله کنید — به‌محض تأیید اتصال، ریبیت شروع به جمع شدن می‌کند."
+         ]
+        }
+       ],
+       "note": "<strong>توجه:</strong> اگر از طریق مرورگر ثبت‌نام می‌کنید، یک <strong>تب ناشناس</strong> باز کنید تا لینک معرفی از بین نرود. بهتر است هنگام ثبت‌نام کد معرف «<strong>DEQWVR0B</strong>» را وارد کنید.",
+       "haveCodes": [
+        "DEQWVR0B"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Binance",
+      "href": "/fa/exchange/binance",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/06/binance-square-300x300.png",
+       "webp": null,
+       "alt": "Binance"
+      },
+      "rating": "4.8",
+      "joined": "1,480 + عضو",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "BCVIP",
+       "url": "https://www.binance.com/join?ref=BCVIP",
+       "label": "کد معرف:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "ریبیت خودکار:",
+        "val": "—",
+        "hi": false
+       },
+       {
+        "label": "ریبیت هفتگی:",
+        "val": "30% هر دوشنبه",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "ریبیت:",
+       "val": "تا 30%"
+      },
+      "facts": {
+       "platforms": [
+        "وب",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "هر دوشنبه",
+       "method": "حساب صرافی",
+       "minimum": "بدون حداقل",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ ثبت‌نام",
+        "href": "https://go.backcom.io/binance?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-binance",
+        "primary": true
+       },
+       {
+        "text": "راهنما",
+        "href": "/fa/exchange/binance",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "حساب Binance خود را از طریق لینک معرفی BackComTrader ثبت کنید (کد معرف: <strong>BCVIP</strong>).",
+          "در صورت نیاز، احراز هویت (KYC) را در Binance تکمیل کنید.",
+          "UID حساب خود را در اپلیکیشن BackComTrader متصل کنید تا هر معامله پیگیری شود.",
+          "واریز کنید و مثل همیشه معامله کنید — ریبیت Binance شما به‌صورت خودکار افزوده می‌شود."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ul",
+         "items": [
+          "<strong>حساب ثبت‌شده در 30 روز گذشته</strong> که هنوز واریز، معامله و کد معرف ندارد: <a href=\"https://www.binance.com/en/activity/referral/bind-ref\" target=\"_blank\" rel=\"nofollow noopener\">صفحه اتصال معرف Binance</a> را باز کنید و <strong>BCVIP</strong> را وارد کنید — نیازی به حساب جدید نیست.",
+          "<strong>حساب قدیمی‌تر از 90 روز</strong> که هرگز معرف نداشته و در 90 روز گذشته معامله نکرده است: از طریق <a href=\"https://go.backcom.io/binance?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-binance\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"binance\" data-track-link=\"have\">لینک BackComTrader</a> وارد شوید و روی <strong>Bind Now</strong> بزنید.",
+          "<strong>هر حالت دیگر:</strong> Binance تغییر معرف فعلی را مجاز نمی‌داند و ممکن است ریبیت حساب جدیدی را که با همان شناسه (ID) باز شده لغو کند. پیش از هر اقدام دیگری به BackComTrader پیام دهید.",
+          "پس از اتصال: UID حساب خود را در اپلیکیشن BackComTrader متصل کنید تا هر معامله پیگیری شود."
+         ]
+        }
+       ],
+       "note": "<strong>توجه:</strong> اگر از طریق مرورگر ثبت‌نام می‌کنید، یک <strong>تب ناشناس</strong> باز کنید تا لینک معرفی از بین نرود. بهتر است هنگام ثبت‌نام کد معرف «<strong>BCVIP</strong>» را وارد کنید.",
+       "haveCodes": [
+        "BCVIP"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Bitget",
+      "href": "/fa/exchange/bitget",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/bitget-300x300.png",
+       "webp": null,
+       "alt": "Bitget"
+      },
+      "rating": "4.6",
+      "joined": "740 + عضو",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "backcom50",
+       "url": "https://partner.bitget.com/bg/backcom50",
+       "label": "کد معرف:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "ریبیت خودکار:",
+        "val": "20% روزانه",
+        "hi": false
+       },
+       {
+        "label": "ریبیت هفتگی:",
+        "val": "30% هر دوشنبه",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "ریبیت:",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "وب",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "روزانه",
+       "method": "حساب صرافی",
+       "minimum": "بدون حداقل",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ ثبت‌نام",
+        "href": "https://go.backcom.io/bitget?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bitget",
+        "primary": true
+       },
+       {
+        "text": "راهنما",
+        "href": "/fa/exchange/bitget",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "حساب Bitget خود را از طریق لینک معرفی BackComTrader ثبت کنید (کد معرف: <strong>BACKCOM50</strong>).",
+          "در صورت نیاز، احراز هویت (KYC) را در Bitget تکمیل کنید.",
+          "UID حساب خود را در اپلیکیشن BackComTrader متصل کنید تا هر معامله پیگیری شود.",
+          "واریز کنید و مثل همیشه معامله کنید — ریبیت Bitget شما به‌صورت خودکار افزوده می‌شود."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "حساب‌هایی که پیش‌تر ثبت شده‌اند معمولاً به معرف دیگری وابسته‌اند — در بیشتر موارد باید با یک ایمیل جدید از طریق لینک BackComTrader (کد: <strong>BACKCOM50</strong>) یک حساب Bitget جدید بسازید.",
+          "احراز هویت (KYC) را با کارت ملی / گواهینامه رانندگی / پاسپورت تکمیل کنید.",
+          "UID حساب Bitget خود را برای پشتیبانی BackComTrader بفرستید تا تأیید کنیم حساب به‌درستی متصل شده است.",
+          "مثل همیشه معامله کنید — به‌محض تأیید اتصال، ریبیت شروع به جمع شدن می‌کند."
+         ]
+        }
+       ],
+       "note": "<strong>توجه:</strong> اگر از طریق مرورگر ثبت‌نام می‌کنید، یک <strong>تب ناشناس</strong> باز کنید تا لینک معرفی از بین نرود. بهتر است هنگام ثبت‌نام کد معرف «<strong>BACKCOM50</strong>» را وارد کنید.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "MEXC",
+      "href": "/fa/exchange/mexc",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/mexc-square-300x300.png",
+       "webp": null,
+       "alt": "MEXC"
+      },
+      "rating": "4.4",
+      "joined": "580 + عضو",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "mexc-backcomio",
+       "url": "https://www.mexc.com/acquisition/custom-sign-up?shareCode=mexc-backcomio",
+       "label": "کد معرف:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "ریبیت خودکار:",
+        "val": "20% روزانه",
+        "hi": false
+       },
+       {
+        "label": "ریبیت هفتگی:",
+        "val": "30% هر دوشنبه",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "ریبیت:",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "وب",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "روزانه",
+       "method": "حساب صرافی",
+       "minimum": "بدون حداقل",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ ثبت‌نام",
+        "href": "https://go.backcom.io/mexc?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-mexc",
+        "primary": true
+       },
+       {
+        "text": "راهنما",
+        "href": "/fa/exchange/mexc",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "حساب MEXC خود را از طریق لینک معرفی BackComTrader ثبت کنید (کد معرف: <strong>mexc-backcomio</strong>).",
+          "در صورت نیاز، احراز هویت (KYC) را در MEXC تکمیل کنید.",
+          "UID حساب خود را در اپلیکیشن BackComTrader متصل کنید تا هر معامله پیگیری شود.",
+          "واریز کنید و مثل همیشه معامله کنید — ریبیت MEXC شما به‌صورت خودکار افزوده می‌شود."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ul",
+         "items": [
+          "<strong>حساب ثبت‌شده در 30 روز گذشته</strong> بدون معرف: به Help Center → <a href=\"https://www.mexc.com/support/bind-inviter\" target=\"_blank\" rel=\"nofollow noopener\">Self-Service Referrer Linking</a> بروید، <strong>mexc-backcomio</strong> را وارد کنید، روی <strong>Confirm Linking</strong> بزنید و سپس My Invites → My Referrer را بررسی کنید. اگر انجام نشد، پیش از روز 30 با پشتیبانی MEXC تماس بگیرید.",
+          "<strong>حساب قدیمی‌تر یا حسابی که از قبل معرف دارد:</strong> یک حساب دوم MEXC از طریق <a href=\"https://go.backcom.io/mexc?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-mexc\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"mexc\" data-track-link=\"have\">لینک BackComTrader</a> با ایمیل یا شماره تلفن متفاوت ثبت کنید و احراز هویت (KYC) را با مدرک شناسایی شخصی خود تکمیل کنید (MEXC تا 2 حساب تأییدشده برای هر نفر مجاز می‌داند). وجوه خود را منتقل کنید و با حساب جدید معامله کنید.",
+          "UID حساب خود را در اپلیکیشن BackComTrader متصل کنید تا هر معامله پیگیری شود."
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>توجه:</strong> بین دو حساب MEXC خود معامله نکنید."
+        }
+       ],
+       "note": "<strong>توجه:</strong> اگر از طریق مرورگر ثبت‌نام می‌کنید، یک <strong>تب ناشناس</strong> باز کنید تا لینک معرفی از بین نرود. بهتر است هنگام ثبت‌نام کد معرف «<strong>mexc-backcomio</strong>» را وارد کنید.",
+       "haveCodes": [
+        "mexc-backcomio"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Gate.io",
+      "href": "/fa/exchange/gate-io",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/12/gateio-300x300.png",
+       "webp": null,
+       "alt": "Gate.io"
+      },
+      "rating": "4.6",
+      "joined": "430 + عضو",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "BACKCOMTRADER",
+       "url": "https://www.gate.com/share/BCGLOBAL",
+       "label": "کد معرف:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "ریبیت خودکار:",
+        "val": "20% روزانه",
+        "hi": false
+       },
+       {
+        "label": "ریبیت هفتگی:",
+        "val": "40% هر دوشنبه",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "ریبیت:",
+       "val": "60%"
+      },
+      "facts": {
+       "platforms": [
+        "وب",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "روزانه",
+       "method": "حساب صرافی",
+       "minimum": "بدون حداقل",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ ثبت‌نام",
+        "href": "https://go.backcom.io/gate?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-gate-io",
+        "primary": true
+       },
+       {
+        "text": "راهنما",
+        "href": "/fa/exchange/gate-io",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "حساب Gate.io خود را از طریق لینک معرفی BackComTrader ثبت کنید (کد معرف: <strong>BACKCOMTRADER</strong>).",
+          "در صورت نیاز، احراز هویت (KYC) را در Gate.io تکمیل کنید.",
+          "UID حساب خود را در اپلیکیشن BackComTrader متصل کنید تا هر معامله پیگیری شود.",
+          "واریز کنید و مثل همیشه معامله کنید — ریبیت Gate.io شما به‌صورت خودکار افزوده می‌شود."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Gate پس از ثبت‌نام اجازه افزودن یا تغییر معرف را نمی‌دهد. یک حساب جدید Gate را با ایمیل یا شماره تلفن متفاوت از طریق <a href=\"https://go.backcom.io/gate?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-gate-io\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"gate-io\" data-track-link=\"have\">لینک BackComTrader</a> (کد معرف: <strong>BACKCOMTRADER</strong>) ثبت کنید.",
+          "احراز هویت (KYC) را در حساب جدید تکمیل کنید. اگر Gate آن را رد کرد چون مدرک شناسایی شما قبلاً در حساب قدیمی استفاده شده است: همه وجوه را برداشت کنید، حساب قدیمی را حذف کنید (Account Center → Security → Manage Account → Delete Account) و دوباره احراز هویت را تکمیل کنید.",
+          "UID حساب خود را در اپلیکیشن BackComTrader متصل کنید تا هر معامله پیگیری شود."
+         ]
+        }
+       ],
+       "note": "<strong>توجه:</strong> اگر از طریق مرورگر ثبت‌نام می‌کنید، یک <strong>تب ناشناس</strong> باز کنید تا لینک معرفی از بین نرود. بهتر است هنگام ثبت‌نام کد معرف «<strong>BACKCOMTRADER</strong>» را وارد کنید.",
+       "haveCodes": [
+        "BACKCOMTRADER"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Kucoin",
+      "href": "/fa/exchange/kucoin",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/kucoin-square-300x300.png",
+       "webp": null,
+       "alt": "Kucoin"
+      },
+      "rating": "4.6",
+      "joined": "370 + عضو",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "VIPBACKCOM",
+       "url": "https://www.kucoin.com/r/af/VIPBACKCOM",
+       "label": "کد معرف:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "ریبیت خودکار:",
+        "val": "60% روزانه",
+        "hi": false
+       },
+       {
+        "label": "ریبیت هفتگی:",
+        "val": "—",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "ریبیت:",
+       "val": "60%"
+      },
+      "facts": {
+       "platforms": [
+        "وب",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "روزانه",
+       "method": "حساب صرافی",
+       "minimum": "بدون حداقل",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ ثبت‌نام",
+        "href": "https://go.backcom.io/kucoin?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-kucoin",
+        "primary": true
+       },
+       {
+        "text": "راهنما",
+        "href": "/fa/exchange/kucoin",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "حساب Kucoin خود را از طریق لینک معرفی BackComTrader ثبت کنید (کد معرف: <strong>VIPBACKCOM</strong>).",
+          "در صورت نیاز، احراز هویت (KYC) را در Kucoin تکمیل کنید.",
+          "UID حساب خود را در اپلیکیشن BackComTrader متصل کنید تا هر معامله پیگیری شود.",
+          "واریز کنید و مثل همیشه معامله کنید — ریبیت Kucoin شما به‌صورت خودکار افزوده می‌شود."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "یک حساب KuCoin جدید با <strong>یک آدرس ایمیل جدید</strong> از طریق <a href=\"https://go.backcom.io/kucoin?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-kucoin\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"kucoin\" data-track-link=\"have\">لینک BackComTrader</a> ثبت کنید (کد معرف: <strong>VIPBACKCOM</strong>).",
+          "احراز هویت (KYC) را در حساب جدید تکمیل کنید.",
+          "UID حساب خود را در اپلیکیشن BackComTrader متصل کنید تا هر معامله پیگیری شود.",
+          "مثل همیشه معامله کنید — به‌محض تأیید اتصال، ریبیت شروع به جمع شدن می‌کند."
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>توجه:</strong> KuCoin برای هر مدرک شناسایی فقط یک حساب تأییدشده مجاز می‌داند. اگر احراز هویت در حساب جدید رد شد، با پشتیبانی KuCoin تماس بگیرید."
+        }
+       ],
+       "note": "<strong>توجه:</strong> اگر از طریق مرورگر ثبت‌نام می‌کنید، یک <strong>تب ناشناس</strong> باز کنید تا لینک معرفی از بین نرود. بهتر است هنگام ثبت‌نام کد معرف «<strong>VIPBACKCOM</strong>» را وارد کنید.",
+       "haveCodes": [
+        "VIPBACKCOM"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Bitunix",
+      "href": "/fa/exchange/bitunix",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/09/bitunix-icon.png",
+       "webp": null,
+       "alt": "Bitunix"
+      },
+      "rating": "",
+      "joined": "",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "vipbackcom",
+       "url": "https://www.bitunix.com/register?vipCode=vipbackcom",
+       "label": "کد معرف:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "ریبیت خودکار:",
+        "val": "60% آنی",
+        "hi": false
+       },
+       {
+        "label": "ریبیت هفتگی:",
+        "val": "—",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "ریبیت:",
+       "val": "60%"
+      },
+      "facts": {
+       "platforms": [
+        "وب",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": null,
+       "method": "حساب صرافی",
+       "minimum": "بدون حداقل",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ ثبت‌نام",
+        "href": "https://go.backcom.io/bitunix?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bitunix",
+        "primary": true
+       },
+       {
+        "text": "راهنما",
+        "href": "/fa/exchange/bitunix",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "حساب Bitunix خود را از طریق لینک معرفی BackComTrader ثبت کنید (کد معرف: <strong>vipbackcom</strong>).",
+          "در صورت نیاز، احراز هویت (KYC) را در Bitunix تکمیل کنید.",
+          "UID حساب خود را در اپلیکیشن BackComTrader متصل کنید تا هر معامله پیگیری شود.",
+          "واریز کنید و مثل همیشه معامله کنید — ریبیت Bitunix شما به‌صورت خودکار افزوده می‌شود."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "یک حساب Bitunix جدید با <strong>یک آدرس ایمیل جدید</strong> از طریق <a href=\"https://go.backcom.io/bitunix?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-bitunix\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"bitunix\" data-track-link=\"have\">لینک BackComTrader</a> ثبت کنید (کد معرف: <strong>vipbackcom</strong>).",
+          "احراز هویت (KYC) را در حساب جدید تکمیل کنید.",
+          "UID حساب خود را در اپلیکیشن BackComTrader متصل کنید تا هر معامله پیگیری شود.",
+          "مثل همیشه معامله کنید — به‌محض تأیید اتصال، ریبیت شروع به جمع شدن می‌کند."
+         ]
+        }
+       ],
+       "note": "<strong>توجه:</strong> اگر از طریق مرورگر ثبت‌نام می‌کنید، یک <strong>تب ناشناس</strong> باز کنید تا لینک معرفی از بین نرود. بهتر است هنگام ثبت‌نام کد معرف «<strong>vipbackcom</strong>» را وارد کنید.",
+       "haveCodes": [
+        "vipbackcom"
+       ],
+       "openNew": null
+      },
+      "links": []
+     }
+    ],
+    "notice": null,
+    "all": null
+   },
+   {
+    "market": "forex",
+    "cards": [
+     {
+      "name": "Exness",
+      "href": "/fa/broker/exness",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/01/exness-300x300.jpeg",
+       "webp": null,
+       "alt": "Exness"
+      },
+      "rating": "4.8",
+      "joined": "1,250 + عضو",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "bc1000",
+       "url": "https://one.toexness.com/a/bc1000",
+       "label": "کد معرف:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "پرداخت:",
+        "val": "روزانه",
+        "hi": false
+       },
+       {
+        "label": "سازوکار:",
+        "val": "تا $34/لات",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "وب",
+        "iOS",
+        "Android"
+       ],
+       "type": "چنددارایی",
+       "payout": "روزانه",
+       "method": "حساب معاملاتی",
+       "minimum": "بدون حداقل",
+       "currency": "USD/USC",
+       "time": "هر روز صبح زود (UTC)"
+      },
+      "cta": [
+       {
+        "text": "+ ثبت‌نام",
+        "href": "https://one.toexness.com/a/bc1000",
+        "primary": true
+       },
+       {
+        "text": "راهنما",
+        "href": "/fa/broker/exness",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "bMIuK2nJ0fk",
+        "title": "نحوه ثبت حساب جدید Exness برای ریبیت روزانه 100%"
+       },
+       "have": {
+        "id": "g_Tc_Kw1SdM",
+        "title": "نحوه انتقال IB حساب Exness به BackComTrader برای دریافت ریبیت"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "حساب Exness خود را از طریق لینک معرفی BackComTrader ثبت کنید (کد معرف: <strong>bc1000</strong>).",
+          "احراز هویت (KYC) را با یکی از سه مدرک تکمیل کنید: کارت ملی، گواهینامه رانندگی یا پاسپورت.",
+          "واریز کنید و مثل همیشه معامله کنید — ریبیت Exness شما به‌صورت خودکار و مستقیماً به حساب معاملاتی شما افزوده می‌شود."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "p",
+         "html": "گزینه 1 — توصیه‌شده: با ایمیل متفاوت یک حساب جدید باز کنید"
+        },
+        {
+         "kind": "ol",
+         "items": [
+          "یک حساب جدید Exness را با یک ایمیل جدید از طریق لینک معرفی BackComTrader (کد: <strong>bc1000</strong>) ثبت کنید.",
+          "احراز هویت (KYC) را با کارت ملی / گواهینامه رانندگی / پاسپورت تکمیل کنید. Exness اجازه می‌دهد از یک شماره تلفن و مدارک تأیید یکسان برای چند حساب Exness (هر کدام با یک ایمیل) استفاده کنید — پس برای شروع دریافت ریبیت فقط یک ایمیل جدید لازم است.",
+          "واریز کنید و مثل همیشه معامله کنید."
+         ]
+        },
+        {
+         "kind": "p",
+         "html": "گزینه 2 — اگر حساب جدید نمی‌خواهید، شریک را تغییر دهید (تغییر IB)"
+        },
+        {
+         "kind": "ol",
+         "items": [
+          "وارد حساب Exness خود شوید، به بخش <strong>Profile</strong> بروید و <strong>Live Chat</strong> را انتخاب کنید.",
+          "دستور <strong>«Change partner»</strong> را بفرستید تا درخواست تغییر کد شریک ثبت شود.",
+          "روی لینکی که ربات (BOT) می‌فرستد کلیک کنید تا پنل تغییر شریک باز شود؛ وارد Exness شوید، سپس برگردید و یک بار دیگر روی لینک کلیک کنید.",
+          "دلیل <strong>«Trading signals»</strong> را انتخاب کنید و لینک شریک را جای‌گذاری کنید: https://one.toexness.com/a/bc1000.",
+          "روی <strong>Send</strong> کلیک کنید و منتظر بررسی Exness بمانید — ایمیل نتیجه معمولاً ظرف 3 روز کاری می‌رسد. Exness ممکن است تغییر شریک را تأیید یا رد کند.",
+          "پس از تأیید Exness، یک حساب MT4/MT5 جدید باز کنید و روی آن معامله کنید تا Backcom دریافت کنید."
+         ]
+        }
+       ],
+       "note": "<strong>توجه:</strong> اگر از طریق مرورگر ثبت‌نام می‌کنید، یک <strong>تب ناشناس</strong> باز کنید تا لینک معرفی از بین نرود. بهتر است هنگام ثبت‌نام <strong>کد معرف «bc1000» را وارد کنید</strong>.",
+       "haveCodes": [
+        "bc1000"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "XM",
+      "href": "/fa/broker/xm",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/12/xm-300x300.png",
+       "webp": null,
+       "alt": "XM"
+      },
+      "rating": "4.6",
+      "joined": "900 + عضو",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "BACKCOMTRADER",
+       "url": "/fa/go/xm",
+       "label": "کد معرف:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "پرداخت:",
+        "val": "روزانه",
+        "hi": false
+       },
+       {
+        "label": "سازوکار:",
+        "val": "تا $81/لات",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "90%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "وب",
+        "iOS",
+        "Android"
+       ],
+       "type": "مارکت میکر",
+       "payout": "روزانه",
+       "method": "My Wallet",
+       "minimum": "بدون حداقل",
+       "currency": "USD",
+       "time": "هر روز 01:00–02:00 UTC"
+      },
+      "cta": [
+       {
+        "text": "+ ثبت‌نام",
+        "href": "/fa/go/xm",
+        "primary": true
+       },
+       {
+        "text": "راهنما",
+        "href": "/fa/broker/xm",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "Tfdsutld3tI",
+        "title": "نحوه ثبت حساب جدید XM برای دریافت ریبیت"
+       },
+       "have": {
+        "id": "mkY9HPpGlGY",
+        "title": "نحوه ایجاد حساب MT4/MT5 جدید در XM برای دریافت ریبیت"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "یک حساب XM را از طریق لینک معرفی BackComTrader ثبت کنید (کد معرف: <strong>BACKCOMTRADER</strong>).",
+          "<strong>احراز هویت (KYC) را تکمیل کنید</strong> با یکی از سه مدرک: کارت ملی، گواهینامه رانندگی یا پاسپورت.",
+          "به حساب خود واریز کنید و مثل همیشه معامله کنید."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "در بخش <strong>Account Overview</strong> یک حساب معاملاتی جدید XM باز کنید.",
+          "پلتفرم معاملاتی و نوع حساب را انتخاب کنید.",
+          "حساب را تنظیم کنید و کد معرف <strong>BACKCOMTRADER</strong> را وارد کنید تا بیشترین ریبیتی را که XM اجازه می‌دهد دریافت کنید (<strong>90%</strong> کمیسیون IB).",
+          "برای شناسه حساب معاملاتی جدید یک رمز عبور بسازید.",
+          "برنامه Backcom XM را تکمیل و تأیید کنید."
+         ]
+        }
+       ],
+       "note": "<strong>توجه:</strong> اگر از طریق مرورگر ثبت‌نام می‌کنید، یک <strong>تب ناشناس</strong> باز کنید تا لینک معرفی از بین نرود. بهتر است هنگام ثبت‌نام <strong>کد معرف «BACKCOMTRADER» را وارد کنید</strong>.",
+       "haveCodes": [
+        "BACKCOMTRADER"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Vantage",
+      "href": "/fa/broker/vantage",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/03/idQAXq_VIl_logos.webp",
+       "webp": null,
+       "alt": "Vantage"
+      },
+      "rating": "4.5",
+      "joined": "390 + عضو",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "backcomtrader",
+       "url": "https://www.vantagemarkets.com/vi/open-live-account/?affid=MzIzNjAxODY=&invitecode=backcomtrader",
+       "label": "کد معرف:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "پرداخت:",
+        "val": "روزانه",
+        "hi": false
+       },
+       {
+        "label": "سازوکار:",
+        "val": "تا $18/لات",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "وب",
+        "iOS",
+        "Android"
+       ],
+       "type": "ECN",
+       "payout": "روزانه",
+       "method": "حساب معاملاتی",
+       "minimum": "بدون حداقل",
+       "currency": "USD",
+       "time": "هر روز 02:00–04:00 UTC"
+      },
+      "cta": [
+       {
+        "text": "+ ثبت‌نام",
+        "href": "/fa/go/vantage",
+        "primary": true
+       },
+       {
+        "text": "راهنما",
+        "href": "/fa/broker/vantage",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "eTprwd0wEQs",
+        "title": "نحوه ثبت حساب Vantage برای ریبیت روزانه تا 100%"
+       },
+       "have": {
+        "id": "10tATrtWMes",
+        "title": "نحوه انتقال IB حساب Vantage به BackComTrader برای ریبیت روزانه 100%"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "یک حساب Vantage را از طریق لینک معرفی BackComTrader ثبت کنید (کد معرف <strong>backcomtrader</strong>).",
+          "<strong>احراز هویت (KYC) را تکمیل کنید</strong> با یکی از سه مدرک: کارت ملی، گواهینامه رانندگی یا پاسپورت.",
+          "به حساب خود واریز کنید و مثل همیشه معامله کنید."
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>نکته مهم:</strong> حساب <strong>Cent</strong> در Vantage از ریبیت پشتیبانی نمی‌کند. اگر از حساب Cent استفاده می‌کنید، یک حساب <strong>Standard</strong> یا <strong>RAW ECN</strong> اضافی باز کنید تا Backcom دریافت کنید، سپس شناسه حساب دریافت‌کننده را برای تیم پشتیبانی ما بفرستید تا ریبیت به حساب درست برود."
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "با استفاده از <strong>همان ایمیلی که با آن حساب Vantage شما ثبت شده است</strong>، ایمیل تغییر شریک را بفرستید (برای کپی هر فیلد روی دکمه بزنید):<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">به</span><span class=\"bc-cf-val\">vietnam.support@vantagemarkets.com</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"vietnam.support@vantagemarkets.com\" data-done=\"کپی شد\" aria-label=\"کپی: به\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">موضوع</span><span class=\"bc-cf-val\">Change Account Owner</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Change Account Owner\" data-done=\"کپی شد\" aria-label=\"کپی: موضوع\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">متن ایمیل</span><span class=\"bc-cf-val\">Hi team, Please move my account under IB 32360186</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Hi team, Please move my account under IB 32360186\" data-done=\"کپی شد\" aria-label=\"کپی: متن ایمیل\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "پس از ارسال ایمیل، <strong>آدرس ایمیل خود را برای تیم پشتیبانی BackComTrader بفرستید</strong> تا با بروکر هماهنگ کنیم و هرچه زودتر تأیید شود."
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>نکته مهم:</strong> حساب <strong>Cent</strong> در Vantage از ریبیت پشتیبانی نمی‌کند. اگر از حساب Cent استفاده می‌کنید، یک حساب <strong>Standard</strong> یا <strong>RAW ECN</strong> اضافی باز کنید تا Backcom دریافت کنید، سپس شناسه حساب دریافت‌کننده را برای تیم پشتیبانی ما بفرستید تا ریبیت به حساب درست برود."
+        }
+       ],
+       "note": "<strong>توجه:</strong> اگر از طریق مرورگر ثبت‌نام می‌کنید، یک <strong>تب ناشناس</strong> باز کنید تا لینک معرفی از بین نرود. بهتر است هنگام ثبت‌نام <strong>کد معرف «backcomtrader» را وارد کنید</strong>.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "standard",
+        "label": "Standard",
+        "spread": "معمولی",
+        "url": "/fa/go/vantage",
+        "code": "backcomtrader",
+        "perLot": "$10/لات",
+        "best": false,
+        "ib": "32360186"
+       },
+       {
+        "key": "high_rebate",
+        "label": "ریبیت بالا",
+        "spread": "32-36",
+        "url": "/fa/go/vantage",
+        "code": "backcomtrader",
+        "perLot": "$18/لات",
+        "best": true,
+        "ib": "32360186"
+       }
+      ]
+     },
+     {
+      "name": "HFM",
+      "href": "/fa/broker/hfm",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/05/hfm-300x300.jpg",
+       "webp": null,
+       "alt": "HFM"
+      },
+      "rating": "4.5",
+      "joined": "580 + عضو",
+      "hot": false,
+      "priority": true,
+      "code": {
+       "code": "p9o7f2ai25",
+       "url": "https://register.hfreg-vn.com/sv/vn/new-live-account/?refid=30513100&acid=p9o7f2ai25",
+       "label": "کد معرف:"
+      },
+      "code2": {
+       "code": "30513100",
+       "label": "کد شریک (IB ID)"
+      },
+      "rows": [
+       {
+        "label": "پرداخت:",
+        "val": "روزانه",
+        "hi": false
+       },
+       {
+        "label": "سازوکار:",
+        "val": "تا $18/لات",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "وب",
+        "iOS",
+        "Android"
+       ],
+       "type": "هیبرید",
+       "payout": "روزانه",
+       "method": "حساب معاملاتی",
+       "minimum": "بدون حداقل",
+       "currency": "USD",
+       "time": "صبح"
+      },
+      "cta": [
+       {
+        "text": "+ ثبت‌نام",
+        "href": "https://go.backcom.io/hfmmarkup?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-hfm",
+        "primary": true
+       },
+       {
+        "text": "راهنما",
+        "href": "/fa/broker/hfm",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "TQRbnt-2XEQ",
+        "title": "نحوه ثبت حساب جدید HFM برای دریافت ریبیت"
+       },
+       "have": {
+        "id": "m-flMkIyMsM",
+        "title": "نحوه تغییر IB حساب HFM به BackComTrader برای دریافت ریبیت"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "یک حساب HFM را از طریق لینک معرفی BackComTrader ثبت کنید. HFM <strong>2 نوع لینک</strong> با اسپرد متفاوت ارائه می‌دهد: <strong>No Markup</strong> (اسپرد استاندارد — Backcom <strong>$12/لات</strong>) و <strong>Markup 1</strong> (اسپرد SP43 — Backcom <strong>$18/لات</strong>) — مورد مناسب استراتژی معاملاتی خود را انتخاب کنید.",
+          "<strong>احراز هویت (KYC) را تکمیل کنید</strong> با یکی از سه مدرک: کارت ملی، گواهینامه رانندگی یا پاسپورت.",
+          "به حساب خود واریز کنید و مثل همیشه معامله کنید."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "اپلیکیشن HFM را باز کنید و به <strong>Set Partner &amp; Campaign ID</strong> بروید.",
+          "شناسه شریک (Partner ID) <strong>30513100</strong> را وارد کنید. برای نرخ لینک Markup 1، شناسه کمپین (Campaign ID) <strong>p9o7f2ai25</strong> را هم وارد کنید؛ برای لینک No Markup آن را خالی بگذارید. تأیید کنید.",
+          "در همان کیف پول یک <strong>حساب معاملاتی جدید</strong> باز کنید — فقط حساب‌هایی که پس از تغییر شریک باز شوند ریبیت HFM دریافت می‌کنند. نیاز به بررسی دارید؟ از طریق WhatsApp یا Telegram (@backcomtrader_vn) به پشتیبانی BackComTrader پیام دهید."
+         ]
+        }
+       ],
+       "note": "<strong>توجه:</strong> اگر از طریق مرورگر ثبت‌نام می‌کنید، یک <strong>تب ناشناس</strong> باز کنید تا لینک معرفی از بین نرود. بهتر است هنگام ثبت‌نام، زیر «Choose Your HFM Rebates Link»، <strong>کد معرف نوع لینکی را که انتخاب کرده‌اید وارد کنید</strong>.",
+       "haveCodes": [
+        "30513100",
+        "p9o7f2ai25"
+       ],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "no_markup",
+        "label": "No Markup",
+        "spread": "معمولی",
+        "url": "https://go.backcom.io/hfm?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-hfm",
+        "code": "30513100",
+        "perLot": "$12/لات",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_1",
+        "label": "Markup 1",
+        "spread": "SP43",
+        "url": "https://go.backcom.io/hfmmarkup?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-hfm",
+        "code": "p9o7f2ai25",
+        "perLot": "$18/لات",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "ECMarkets",
+      "href": "/fa/broker/ecmarkets",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/04/ec-markets-300x300.jpeg",
+       "webp": null,
+       "alt": "ECMarkets"
+      },
+      "rating": "4.4",
+      "joined": "190 + عضو",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "U4J3H",
+       "url": "https://go.backcom.io/ecmarkets",
+       "label": "کد معرف:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "پرداخت:",
+        "val": "آنی",
+        "hi": false
+       },
+       {
+        "label": "سازوکار:",
+        "val": "تا $38/لات",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5"
+       ],
+       "type": "ECN",
+       "payout": "آنی",
+       "method": "کیف پول IB در پورتال مشتریان EC Markets",
+       "minimum": "بدون حداقل",
+       "currency": null,
+       "time": "ظرف چند دقیقه پس از بستن سفارش"
+      },
+      "cta": [
+       {
+        "text": "+ ثبت‌نام",
+        "href": "https://go.backcom.io/ecmarkets?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-ecmarkets",
+        "primary": true
+       },
+       {
+        "text": "راهنما",
+        "href": "/fa/broker/ecmarkets",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "djvEbJCScak",
+        "title": "نحوه ثبت حساب جدید EC Markets برای دریافت ریبیت"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "یک حساب ECMarkets را از طریق لینک معرفی BackComTrader ثبت کنید. ECMarkets <strong>3 نوع لینک</strong> با اسپرد متفاوت ارائه می‌دهد: <strong>No Markup</strong> (ریبیت <strong>$18/لات</strong>)، <strong>Markup 1</strong> (+1 پیپ — <strong>$28/لات</strong>) و <strong>Markup 2</strong> (+2 پیپ — <strong>$38/لات</strong>) — مورد مناسب استراتژی خود را انتخاب کنید.",
+          "<strong>احراز هویت (KYC) را تکمیل کنید</strong> با یکی از این مدارک: کارت ملی، گواهینامه رانندگی یا پاسپورت.",
+          "واریز کنید و مثل همیشه معامله کنید.",
+          "برای راه‌اندازی ریبیت خودکار با تیم پشتیبانی BackComTrader (Telegram) تماس بگیرید."
+         ]
+        }
+       ],
+       "have": [],
+       "note": "<strong>توجه:</strong> اگر از طریق مرورگر ثبت‌نام می‌کنید، یک <strong>تب ناشناس</strong> باز کنید تا لینک معرفی از بین نرود. بهتر است هنگام ثبت‌نام، زیر «انتخاب لینک Backcom ECMarkets»، <strong>کد معرف نوع لینکی را که انتخاب کرده‌اید وارد کنید</strong>.",
+       "haveCodes": [],
+       "openNew": "EC Markets اجازه می‌دهد یک نفر احراز هویت (KYC) را برای بیش از یک حساب انجام دهد، بنابراین نیازی به تغییر شریک نیست. از طریق لینک BackComTrader یک حساب جدید باز کنید و مثل همیشه احراز هویت را تکمیل کنید تا ریبیت دریافت کنید."
+      },
+      "links": [
+       {
+        "key": "no_markup",
+        "label": "No Markup",
+        "spread": "معمولی",
+        "url": "https://go.backcom.io/ecmarkets-no-markup?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ecmarkets",
+        "code": "U4J3H",
+        "perLot": "$18/لات",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_1",
+        "label": "Markup 1",
+        "spread": "+1 پیپ",
+        "url": "https://go.backcom.io/ecmarkets-markup-1?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ecmarkets",
+        "code": "8JKS7",
+        "perLot": "$28/لات",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_2",
+        "label": "Markup 2",
+        "spread": "+2 پیپ",
+        "url": "https://go.backcom.io/ecmarkets?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ecmarkets",
+        "code": "8M5BL",
+        "perLot": "$38/لات",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "IC Markets",
+      "href": "/fa/broker/icmarkets",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/08/ICMarkets-300x300.png",
+       "webp": null,
+       "alt": "IC Markets"
+      },
+      "rating": "4.6",
+      "joined": "150 + عضو",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "95095",
+       "url": "https://ic.com/?camp=95095",
+       "label": "کد معرف:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "پرداخت:",
+        "val": "ماهانه",
+        "hi": false
+       },
+       {
+        "label": "سازوکار:",
+        "val": "تا $4/لات",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "$4 / لات"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "وب",
+        "iOS",
+        "Android"
+       ],
+       "type": "ECN",
+       "payout": "ماهانه",
+       "method": "کیف پول BackComTrader",
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ ثبت‌نام",
+        "href": "https://go.backcom.io/icmarkets?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-icmarkets",
+        "primary": true
+       },
+       {
+        "text": "راهنما",
+        "href": "/fa/broker/icmarkets",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "HGNA5lq36ro",
+        "title": "نحوه ثبت حساب جدید IC Markets برای دریافت ریبیت"
+       },
+       "have": {
+        "id": "SL4VmckipVE",
+        "title": "نحوه تغییر IB حساب IC Markets به BackComTrader برای دریافت ریبیت"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "یک حساب IC Markets را از طریق لینک معرفی BackComTrader ثبت کنید (کد شریک: <strong>95095</strong>).",
+          "<strong>احراز هویت (KYC) را تکمیل کنید</strong> با یکی از این مدارک: کارت ملی، گواهینامه رانندگی یا پاسپورت.",
+          "واریز کنید و مثل همیشه معامله کنید — برای پیگیری ریبیت به هیچ کار دیگری نیاز نیست.",
+          "ریبیت‌ها <strong>ماهانه و در ابتدای هر ماه</strong> به کیف پول BackComTrader شما واریز می‌شوند."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "با استفاده از <strong>همان ایمیلی که با آن حساب IC Markets شما ثبت شده است</strong>، درخواست انتقال IB را بفرستید (برای کپی کلیک کنید):<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">ارسال به</span><span class=\"bc-cf-val\">partners.apac@ic.com</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"partners.apac@ic.com\" data-done=\"کپی شد\" aria-label=\"کپی: ارسال به\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">موضوع</span><span class=\"bc-cf-val\">Request to link IB 95095</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Request to link IB 95095\" data-done=\"کپی شد\" aria-label=\"کپی: موضوع\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">متن ایمیل</span><span class=\"bc-cf-val\">I would like to link my account profile to IB 95095 and unlink it from my current IB (if any).</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"I would like to link my account profile to IB 95095 and unlink it from my current IB (if any).\" data-done=\"کپی شد\" aria-label=\"کپی: متن ایمیل\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "پس از ارسال ایمیل، <strong>همان آدرس ایمیل را با تیم پشتیبانی BackComTrader به اشتراک بگذارید</strong> (<a href=\"https://backcom.io/fa/contact-us\">از اینجا با ما تماس بگیرید</a>) تا با بروکر پیگیری کنیم و سریع تأیید شود.",
+          "پس از آنکه IC Markets اتصال به IB <strong>95095</strong> را تأیید کرد، هر سفارشی که از آن لحظه بسته شود ریبیت دریافت می‌کند."
+         ]
+        }
+       ],
+       "note": "<strong>توجه:</strong> اگر از طریق مرورگر ثبت‌نام می‌کنید، یک <strong>تب ناشناس</strong> باز کنید تا لینک معرفی از بین نرود. بهتر است هنگام ثبت‌نام <strong>کد معرف «95095» را وارد کنید</strong>.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "VTMarkets",
+      "href": "/fa/broker/vtmarkets",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/04/vtmarkets.png",
+       "webp": null,
+       "alt": "VTMarkets"
+      },
+      "rating": "4.5",
+      "joined": "290 + عضو",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "0kpZyuRX",
+       "url": "https://vtm.pro/la5-com/vi/0kpZyuRX",
+       "label": "کد معرف:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "پرداخت:",
+        "val": "روزانه",
+        "hi": false
+       },
+       {
+        "label": "سازوکار:",
+        "val": "تا $64/لات",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5"
+       ],
+       "type": "ECN",
+       "payout": "روزانه",
+       "method": null,
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ ثبت‌نام",
+        "href": "https://go.backcom.io/vtmarkets?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-vtmarkets",
+        "primary": true
+       },
+       {
+        "text": "راهنما",
+        "href": "/fa/broker/vtmarkets",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "aQRmmTDcdFw",
+        "title": "نحوه ثبت حساب جدید VT Markets برای دریافت ریبیت"
+       },
+       "have": {
+        "id": "J0FVsGg9o0Y",
+        "title": "نحوه تغییر IB حساب VT Markets به BackComTrader برای دریافت ریبیت"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "یک حساب VTMarkets را از طریق لینک معرفی BackComTrader ثبت کنید — لینک <strong>STP</strong>، <strong>MVP</strong> یا <strong>EXP</strong> را زیر <strong>انتخاب لینک Backcom VTMarkets</strong> انتخاب کنید؛ هر لینک کد معرف مخصوص خود را دارد.",
+          "<strong>احراز هویت (KYC) را تکمیل کنید</strong> با یکی از این مدارک: کارت ملی، گواهینامه رانندگی یا پاسپورت.",
+          "واریز کنید و مثل همیشه معامله کنید.",
+          "برای راه‌اندازی ریبیت خودکار با تیم پشتیبانی BackComTrader (Telegram) تماس بگیرید."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "<strong>IB فعلی خود را بررسی کنید</strong> — حساب‌هایی که پیش‌تر ثبت شده‌اند معمولاً به IB دیگری وابسته‌اند؛ ممکن است لازم باشد یک حساب معاملاتی جدید باز کنید یا IB خود را به BackComTrader منتقل کنید.",
+          "با ایمیلی که حساب VT Markets شما با آن ثبت شده است، <strong>با تیم پشتیبانی BackComTrader تماس بگیرید</strong> (Telegram) تا انتقال را با بروکر هماهنگ کنیم.",
+          "پس از تأیید اتصال به BackComTrader، هر سفارشی که از آن لحظه بسته شود به‌صورت خودکار ریبیت دریافت می‌کند."
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>مهم:</strong><ol><li>پیش از ثبت درخواست انتقال، <strong>همه پوزیشن‌های باز</strong> حساب را ببندید.</li><li>در هر زمان فقط <strong>یک درخواست</strong> می‌تواند باز باشد؛ پس از تکمیل یا رد شدن آن، درخواست جدید فقط بعد از <strong>72 ساعت</strong> قابل ثبت است.</li><li>هر حساب مشتری فقط می‌تواند به <strong>یک لینک شریک</strong> متصل باشد — شماره IB/CPA که برای تغییر یا اتصال استفاده شده است.</li></ol>"
+        }
+       ],
+       "note": "<strong>توجه:</strong> اگر از طریق مرورگر ثبت‌نام می‌کنید، یک <strong>تب ناشناس</strong> باز کنید تا لینک معرفی از بین نرود. بهتر است هنگام ثبت‌نام، زیر «انتخاب لینک Backcom VTMarkets»، <strong>کد معرف نوع لینکی را که انتخاب کرده‌اید وارد کنید</strong>.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "stp",
+        "label": "STP",
+        "spread": "22+",
+        "url": "https://go.backcom.io/vtmarkets-stp?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-vtmarkets",
+        "code": "5rOZp2V6",
+        "perLot": "$8.8/لات",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "mvp",
+        "label": "MVP",
+        "spread": "27+",
+        "url": "https://go.backcom.io/vtmarkets-mvp?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-vtmarkets",
+        "code": "a3FO5Sqx",
+        "perLot": "$10.8/لات",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "exp",
+        "label": "EXP",
+        "spread": "32+",
+        "url": "https://go.backcom.io/vtmarkets?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-vtmarkets",
+        "code": "0kpZyuRX",
+        "perLot": "$12.8/لات",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "Ultima",
+      "href": "/fa/broker/ultima",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/12/ultima-300x300.jpeg",
+       "webp": null,
+       "alt": "Ultima"
+      },
+      "rating": "4.4",
+      "joined": "100 + عضو",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "BX0KiiF3",
+       "url": "https://ultgo.com/la-com/ENGLISH/BX0KiiF3",
+       "label": "کد معرف:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "پرداخت:",
+        "val": "روزانه",
+        "hi": false
+       },
+       {
+        "label": "سازوکار:",
+        "val": "تا $22.4/لات",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5"
+       ],
+       "type": "ECN",
+       "payout": "روزانه",
+       "method": null,
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ ثبت‌نام",
+        "href": "https://go.backcom.io/ultima?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-ultima",
+        "primary": true
+       },
+       {
+        "text": "راهنما",
+        "href": "/fa/broker/ultima",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "dPt8TTLh76s",
+        "title": "نحوه ثبت حساب جدید Ultima برای دریافت ریبیت"
+       },
+       "have": {
+        "id": "arLENB8rMUM",
+        "title": "نحوه تغییر IB حساب Ultima به BackComTrader برای دریافت ریبیت"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "یک حساب Ultima را از طریق لینک معرفی BackComTrader ثبت کنید. Ultima <strong>3 نوع لینک</strong> با اسپرد متفاوت ارائه می‌دهد: <strong>No Markup</strong> (ریبیت <strong>$6.4/لات</strong>)، <strong>Markup 1</strong> (+1 پیپ — <strong>$14.4/لات</strong>) و <strong>Markup 2</strong> (+2 پیپ — <strong>$22.4/لات</strong>) — مورد مناسب استراتژی خود را انتخاب کنید.",
+          "<strong>احراز هویت (KYC) را تکمیل کنید</strong> با یکی از این مدارک: کارت ملی، گواهینامه رانندگی یا پاسپورت.",
+          "واریز کنید و مثل همیشه معامله کنید.",
+          "برای راه‌اندازی ریبیت خودکار با تیم پشتیبانی BackComTrader (Telegram) تماس بگیرید."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "با استفاده از <strong>همان ایمیلی که با آن حساب Ultima شما ثبت شده است</strong>، ایمیل انتقال IB را بفرستید (برای کپی هر بخش کلیک کنید):<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">ارسال به</span><span class=\"bc-cf-val\">vietnam.cs@ultimamarkets.com</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"vietnam.cs@ultimamarkets.com\" data-done=\"کپی شد\" aria-label=\"کپی: ارسال به\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">موضوع</span><span class=\"bc-cf-val\">Please transfer me under IB 22592494</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Please transfer me under IB 22592494\" data-done=\"کپی شد\" aria-label=\"کپی: موضوع\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">متن ایمیل</span><span class=\"bc-cf-val\">Please transfer me under IB 22592494</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Please transfer me under IB 22592494\" data-done=\"کپی شد\" aria-label=\"کپی: متن ایمیل\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "پس از ارسال ایمیل، <strong>آدرس ایمیل خود را برای تیم پشتیبانی BackComTrader بفرستید</strong> (Telegram) تا با بروکر پیگیری کنیم و انتقال IB هرچه زودتر تأیید شود."
+         ]
+        }
+       ],
+       "note": "<strong>توجه:</strong> اگر از طریق مرورگر ثبت‌نام می‌کنید، یک <strong>تب ناشناس</strong> باز کنید تا لینک معرفی از بین نرود. بهتر است هنگام ثبت‌نام، زیر «انتخاب لینک Backcom Ultima»، <strong>کد معرف نوع لینکی را که انتخاب کرده‌اید وارد کنید</strong>.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "no_markup",
+        "label": "No Markup",
+        "spread": "معمولی",
+        "url": "https://go.backcom.io/ultima-no-markup?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ultima",
+        "code": "yQAiI3Gi",
+        "perLot": "$6.4/لات",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_1",
+        "label": "Markup 1",
+        "spread": "+1 پیپ",
+        "url": "https://go.backcom.io/ultima1pips?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ultima",
+        "code": "P8K42x9R",
+        "perLot": "$14.4/لات",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_2",
+        "label": "Markup 2",
+        "spread": "+2 پیپ",
+        "url": "https://go.backcom.io/ultima2pips?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ultima",
+        "code": "BX0KiiF3",
+        "perLot": "$22.4/لات",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "Tickmill",
+      "href": "/fa/broker/tickmill",
+      "logo": {
+       "src": "https://backcom.io/media/2026/11/tickmill-logo.webp",
+       "webp": null,
+       "alt": "Tickmill"
+      },
+      "rating": "4.5",
+      "joined": "",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "IB91051307_MT",
+       "url": "https://my.tickmill.com/?utm_campaign=ib_link&utm_content=IB91051307_MT&utm_medium=Open+Account&utm_source=link&lp=https%3A%2F%2Fmy.tickmill.com%2Fvi%2Fsign-up%2F",
+       "label": "کد معرف:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "پرداخت:",
+        "val": "هر دوشنبه",
+        "hi": false
+       },
+       {
+        "label": "سازوکار:",
+        "val": "تا $16/لات",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "—"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "وب",
+        "iOS",
+        "Android"
+       ],
+       "type": "هیبرید",
+       "payout": "هر دوشنبه",
+       "method": "حساب معاملاتی Tickmill شما",
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ ثبت‌نام",
+        "href": "https://go.backcom.io/tickmill?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-tickmill",
+        "primary": true
+       },
+       {
+        "text": "راهنما",
+        "href": "/fa/broker/tickmill",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "یک حساب Tickmill را از طریق لینک معرفی BackComTrader ثبت کنید (کد IB <strong>IB91051307_MT</strong>).",
+          "در Tickmill Client Area <strong>احراز هویت (KYC) را تکمیل کنید</strong>.",
+          "یک حساب معاملاتی <strong>Classic</strong> (طلا <strong>$16/لات</strong>) یا <strong>Raw</strong> (فارکس و طلا <strong>$2/لات</strong>) باز کنید، حداقل $100 واریز کنید و مثل همیشه معامله کنید.",
+          "شماره حساب خود را در WhatsApp یا Telegram برای تیم پشتیبانی BackComTrader بفرستید تا بررسی شود. ریبیت‌ها هر دوشنبه به حساب معاملاتی Tickmill شما پرداخت می‌شوند."
+         ]
+        }
+       ],
+       "have": [],
+       "note": "<strong>توجه:</strong> اگر در مرورگر ثبت‌نام می‌کنید، از یک <strong>تب ناشناس</strong> استفاده کنید تا لینک معرفی از بین نرود. هنگام باز کردن حساب معاملاتی بررسی کنید که فیلد کد IB (در صورت وجود) <strong>IB91051307_MT</strong> را نشان دهد؛ اگر خالی بود، آن را وارد کنید.",
+       "haveCodes": [],
+       "openNew": "Tickmill به‌ندرت حسابی را که قبلاً متعلق به شریک دیگری است منتقل می‌کند. اگر از قبل با Tickmill معامله می‌کنید، در Client Area یک حساب معاملاتی اضافی باز کنید و کد IB91051307_MT را وارد کنید تا بدون نیاز به احراز هویت (KYC) جدید، ریبیت دریافت کنید."
+      },
+      "links": [
+       {
+        "key": "main",
+        "label": "لینک BackComTrader",
+        "spread": "Classic از 1.6 پیپ · Raw از 0.0 پیپ",
+        "url": "https://go.backcom.io/tickmill?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tickmill",
+        "code": "IB91051307_MT",
+        "perLot": "$16/لات",
+        "best": false,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "TMGM",
+      "href": "/fa/broker/tmgm",
+      "logo": {
+       "src": "https://backcom.io/media/2026/11/tmgm-logo.webp",
+       "webp": null,
+       "alt": "TMGM"
+      },
+      "rating": "4.4",
+      "joined": "",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "IB1750391361F",
+       "url": "https://portal.tmgm.com/register?r_code=IB1750391361F",
+       "label": "کد معرف:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "پرداخت:",
+        "val": "روزانه",
+        "hi": false
+       },
+       {
+        "label": "سازوکار:",
+        "val": "تا $18.4/لات",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "—"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "وب",
+        "iOS",
+        "Android"
+       ],
+       "type": null,
+       "payout": "روزانه",
+       "method": "حساب معاملاتی TMGM",
+       "minimum": "بدون حداقل",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ ثبت‌نام",
+        "href": "https://go.backcom.io/tmgm-standard?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-tmgm",
+        "primary": true
+       },
+       {
+        "text": "راهنما",
+        "href": "/fa/broker/tmgm",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "لینک معرفی BackComTrader مناسب نوع حساب خود را انتخاب کنید: <strong>Standard</strong> (کد <strong>IB1750391361F</strong>، اسپرد بیشتر، ریبیت بالاتر)، <strong>Classic</strong> (IB1750391361G)، <strong>Edge</strong> (IB1750391361K) یا <strong>Pro</strong> (IB1750391361I).",
+          "پروفایل TMGM خود را در portal.tmgm.com ثبت کنید و در Client Portal <strong>احراز هویت (KYC) را تکمیل کنید</strong>.",
+          "یک حساب MT4 یا MT5 از نوعی که لینک برای آن است باز کنید، واریز کنید (از $100 در Classic و Edge) و مثل همیشه معامله کنید.",
+          "شماره حساب خود را در WhatsApp یا Telegram برای تیم پشتیبانی BackComTrader بفرستید تا بررسی شود. TMGM ریبیت‌ها را <strong>روزانه</strong> به حساب معاملاتی شما واریز می‌کند."
+         ]
+        }
+       ],
+       "have": [],
+       "note": "<strong>توجه:</strong> هر نوع حساب <strong>لینک و کد IB مخصوص خود</strong> را دارد (Standard IB1750391361F، Classic IB1750391361G، Edge IB1750391361K، Pro IB1750391361I)، پس پیش از ثبت‌نام مورد درست را انتخاب کنید. اگر در مرورگر ثبت‌نام می‌کنید، از یک <strong>تب ناشناس</strong> استفاده کنید تا لینک معرفی از بین نرود و بررسی کنید که فیلد کد شریک (در صورت وجود) کد مربوط به همان نوع حساب را نشان دهد.",
+       "haveCodes": [],
+       "openNew": "حساب موجود TMGM از طریق BackComTrader ریبیت دریافت نمی‌کند. اگر از قبل با TMGM معامله می‌کنید، با یک ایمیل متفاوت از طریق لینک BackComTrader یک پروفایل جدید باز کنید و مثل همیشه احراز هویت (KYC) را تکمیل کنید تا ریبیت دریافت کنید."
+      },
+      "links": [
+       {
+        "key": "standard",
+        "label": "Standard",
+        "spread": "اسپرد بیشتر از Classic، ریبیت بالاتر",
+        "url": "https://go.backcom.io/tmgm-standard?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361F",
+        "perLot": "$18.4/لات",
+        "best": true,
+        "ib": null
+       },
+       {
+        "key": "classic",
+        "label": "Classic",
+        "spread": "اسپرد از 1.0 پیپ، بدون کمیسیون",
+        "url": "https://go.backcom.io/tmgm-classic?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361G",
+        "perLot": "$3.2/لات",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "edge",
+        "label": "Edge",
+        "spread": "اسپرد از 0.0 پیپ + کمیسیون",
+        "url": "https://go.backcom.io/tmgm-edge?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361K",
+        "perLot": "$1.6/لات",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "pro",
+        "label": "Pro",
+        "spread": "از طریق کد IB مخصوص خود، اسپرد طلا بیشتر از Classic",
+        "url": "https://go.backcom.io/tmgm-pro?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361I",
+        "perLot": "$8/لات",
+        "best": false,
+        "ib": null
+       }
+      ]
+     }
+    ],
+    "notice": null,
+    "all": null
+   }
+  ]
+ },
+ "ui": {
+  "copy": "کپی",
+  "copied": "کپی شد",
+  "more": "مشاهده بیشتر",
+  "allExchanges": "همه صرافی‌ها",
+  "consult": "دریافت مشاوره رایگان",
+  "calcBroker": "انتخاب بروکر",
+  "calcMonth": "ماهانه",
+  "calcYear": "سالانه",
+  "calcCta": "شروع دریافت ریبیت",
+  "perLot": "/lot",
+  "faqCta": "هنوز پرسشی دارید؟",
+  "stats": "اعداد واقعی",
+  "readMore": "مطالعه",
+  "allPosts": "همه مقالات",
+  "allBonus": "همه پیشنهادهای ویژه",
+  "quick": "لینک‌های سریع",
+  "heroSub": "تا 100% کمیسیون IB در فارکس و تا 60% کارمزد معاملات کریپتو را با کدهای شریک BackComTrader بازپس بگیرید — خودکار، شفاف و مادام‌العمر."
+ },
+ "exAllHref": null,
+ "cmp": {
+  "title": "با ریبیت در برابر بدون ریبیت",
+  "cards": [
+   {
+    "kind": "bad",
+    "eyebrow": "بدون ریبیت",
+    "title": "ثبت‌نام از طریق اینفلوئنسر یا مستقیم",
+    "items": [
+     "تبدیل به کمیسیون اینفلوئنسر می‌شود",
+     "بروکر همه آن را نگه می‌دارد",
+     "راهی برای بازپس‌گیری وجود ندارد",
+     "راهی برای پیگیری پول وجود ندارد"
+    ],
+    "foot": {
+     "label": "شما بازپس می‌گیرید",
+     "val": "$0"
+    },
+    "btn": {
+     "text": "ببینید چقدر از دست می‌دهید",
+     "href": "#bc-calc"
+    }
+   },
+   {
+    "kind": "good",
+    "eyebrow": "ریبیت",
+    "title": "ثبت‌نام از طریق BackComTrader",
+    "items": [
+     "شریک رسمی با کمیسیون بالاتر",
+     "بیشتر کمیسیون به شما بازمی‌گردد",
+     "خودکار، مداوم و مادام‌العمر",
+     "پیگیری زنده در داشبورد شما"
+    ],
+    "foot": {
+     "label": "شما بازپس می‌گیرید",
+     "val": "بازگشت تا 100% کمیسیون IB"
+    },
+    "btn": {
+     "text": "همین حالا ریبیت بگیرید",
+     "href": "#"
+    }
+   }
+  ],
+  "sub": "با دریافت ریبیت، با همان حجم معاملات، هزینه هر معامله کمتر می‌شود."
+ },
+ "cmpCtaHref": "#san"
+}

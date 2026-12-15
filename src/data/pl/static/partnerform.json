@@ -1,0 +1,60 @@
+{
+ "copy": {
+  "locale": "pl",
+  "legend": "Kim jesteś",
+  "types": [
+   {
+    "key": "kol",
+    "label": "KOL / twórca"
+   },
+   {
+    "key": "community",
+    "label": "Właściciel społeczności"
+   },
+   {
+    "key": "ib",
+    "label": "IB / Sub-IB"
+   },
+   {
+    "key": "edu",
+    "label": "Edukator"
+   },
+   {
+    "key": "other",
+    "label": "Inne"
+   }
+  ],
+  "name": "Imię i nazwisko",
+  "namePh": "Jan Kowalski",
+  "email": "E-mail",
+  "emailPh": "you@email.com",
+  "phone": "Numer telefonu",
+  "phonePh": "+1 555 123 4567",
+  "telegram": "Telegram (jeśli masz)",
+  "telegramPh": "@username",
+  "submit": "Wyślij zgłoszenie",
+  "sending": "Wysyłanie…",
+  "note": [
+   "Zasady przetwarzania danych znajdziesz w naszej ",
+   {
+    "href": "/pl/privacy-policy",
+    "text": "polityce prywatności"
+   },
+   "."
+  ],
+  "okTitle": "Zgłoszenie przyjęte",
+  "okText": "Zespół partnerski BackComTrader skontaktuje się przez Telegram lub e-mail.",
+  "okMore": [
+   "Chcesz szybszej odpowiedzi? Napisz do nas: ",
+   {
+    "href": "/pl/go/telegram",
+    "text": "@backcomtrader_vn na Telegramie"
+   },
+   "."
+  ],
+  "errInvalid": "Sprawdź imię i nazwisko, adres e-mail oraz numer telefonu.",
+  "errTooMany": "Przed chwilą wysłano kilka zgłoszeń. Spróbuj ponownie za kilka minut lub napisz na Telegramie: @backcomtrader_vn.",
+  "errFailed": "Nie udało się wysłać zgłoszenia. Spróbuj ponownie lub napisz na Telegramie: @backcomtrader_vn.",
+  "exchangePrefix": "Partner"
+ }
+}

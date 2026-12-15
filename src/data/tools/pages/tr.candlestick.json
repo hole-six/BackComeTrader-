@@ -1,0 +1,210 @@
+{
+ "title": "Mum Formasyonları Özet Rehberi: 44 Formasyon | BackComTrader",
+ "description": "Etkileşimli mum formasyonları özet rehberi: bilgi kartları olarak 44 mum ve 9 grafik formasyonu; her birinde örnek grafik, giriş, stop loss ve hedef var.",
+ "crumbs": [
+  {
+   "label": "Ana Sayfa",
+   "href": "/tr"
+  },
+  {
+   "label": "Araçlar",
+   "href": "/tr/tools"
+  },
+  {
+   "label": "Mum Formasyonları — 44 Mum ve 9 Grafik Formasyonu Bilgi Kartı",
+   "href": null
+  }
+ ],
+ "crumbAria": "Araçlar",
+ "h1": "Mum Formasyonları — 44 Mum ve 9 Grafik Formasyonu Bilgi Kartı",
+ "badge": "",
+ "lead": "44 Japon mum formasyonunu ve 9 grafik formasyonunu bilgi kartlarıyla okumayı öğrenin: her biri için örnek grafik, giriş, stop loss ve take profit.",
+ "howto": {
+  "label": "Nasıl Kullanılır",
+  "href": "#how-to-use"
+ },
+ "toolAttr": "candlestick-patterns",
+ "guide": {
+  "id": "how-to-use",
+  "h2": "Mum Formasyonu Bilgi Kartları Nasıl Kullanılır",
+  "intro": [
+   "<p>Deste, 44 Japon mum formasyonunu ve 9 grafik formasyonunu çevrilebilir kartlar olarak sunar: bir grup seçin, ada göre arayın, ardından giriş, stop loss ve take profit seviyeleri hazır çizilmiş bir örnek grafik için herhangi bir kartı açın. Oturum başına tek grup, her seferinde on ila on beş dakika, 53 kartın hepsinde gezinmekten daha kalıcı öğrenme sağlar.</p>"
+  ],
+  "steps": [
+   {
+    "num": "01",
+    "h3": "Bir Formasyon Grubu Seçin",
+    "html": "<p>Izgaranın üzerindeki altı düğmeyi kullanın: <strong>Tümü</strong>, <strong>Yükseliş dönüşü</strong>, <strong>Düşüş dönüşü</strong>, <strong>Devam</strong>, <strong>Kararsızlık</strong> ve <strong>Grafik formasyonları</strong>. Her etiketin yanındaki sayı, o grupta kaç kart bulunduğunu gösterir: 16, 16, 6, 6 ve 9.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-1-filter-bullish-reversal-1280.webp",
+    "alt": "Yükseliş dönüşü 16 düğmesi seçili mum destesi; altı grup düğmesi, Çekiç, Ters Çekiç ve Yutan Boğa kartlarının üzerinde 1. adım olarak çerçevelenmiş",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "02",
+    "h3": "Ada veya Takma Ada Göre Arayın",
+    "html": "<p><strong>Formasyon ara…</strong> kutusuna yazın. Standart adlar işe yarar (“engulfing”, “shooting star”); “Pinocchio bar”, “rickshaw man”, “M pattern” veya “gap up” gibi yaygın takma adlar da öyle. Grup filtresi geçerliliğini korur; hiçbir şey görünmüyorsa <strong>Tümü</strong> seçeneğine dönün.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-2-search-pinocchio-bar-1280.webp",
+    "alt": "Arama kutusuna Pinocchio bar yazılmış, 2. adım olarak çerçevelenmiş; ızgarada artık yalnızca Yükseliş Pin Bar ve Düşüş Pin Bar kartları görünüyor",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "03",
+    "h3": "Kartın Ön Yüzünü Okuyun",
+    "html": "<p>Her kart; grup etiketini, formasyonun çizimini (grafik formasyonları fiyat çizgisi olarak çizilir, boyun çizgisi sarı kesik çizgiyle gösterilir), İngilizce adı ve altında Türkçe adı gösterir. Üç çubuk güvenilirliği 1 ile 3 arasında derecelendirir: bu, formasyonun ne kadar iyi belgelendiğine dair göreli bir değerlendirmedir, kazanma oranı değildir.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-3-inverted-hammer-card-front-1280.webp",
+    "alt": "3. adım olarak çerçevelenmiş Ters Çekiç kartı: Yükseliş dönüşü etiketi, mum çizimi, İngilizce ve Türkçe adlar, üç güvenilirlik çubuğundan ikisi yanık",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "04",
+    "h3": "Örnek Grafiği Açın",
+    "html": "<p>Ayrıntı görünümünü açmak için bir karta (<strong>Grafiği ve rehberi gör</strong>) tıklayın. Mum formasyonlarında grafik, öncesindeki trendi, kesik çizgili bir çerçeveyle işaretlenmiş formasyonu ve ardından gelen mumları gösterir; grafik formasyonları ise trend çizgileri veya <strong>Boyun çizgisi</strong> ile eksiksiz çizilir. Yönlü formasyonlarda ayrıca <strong>Giriş</strong>, <strong>Stop loss</strong> ve <strong>Take profit</strong> çizgileri bulunur.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-4-bullish-pin-bar-example-chart-1280.webp",
+    "alt": "Pinocchio bar olarak da bilinen Yükseliş Pin Bar ayrıntı görünümü; 4. adım olarak çerçevelenmiş örnek grafik ile giriş, stop loss ve take profit çizgileri",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "05",
+    "h3": "İşlem Planını İnceleyin",
+    "html": "<p>Grafiğin altında bir <strong>Örnek</strong>, <strong>Nasıl tanınır</strong>, <strong>Ne anlama gelir</strong>, dört adımlı <strong>Nasıl işlem yapılır</strong> bölümü ve formasyonun nerede başarısız olma eğiliminde olduğunu anlatan bir <strong>Dikkat</strong> kutusu bulunur; yaygın bir takma adı olan kartlarda adın altına ayrıca bir <strong>Diğer adları</strong> satırı eklenir. × düğmesi, Esc tuşu veya dışarıya tıklama ile kapatabilirsiniz.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-5-bullish-pin-bar-trade-plan-1280.webp",
+    "alt": "5. adım olarak çerçevelenmiş Yükseliş Pin Bar ayrıntı görünümünün alt yarısı: Örnek, Nasıl tanınır, Ne anlama gelir, dört adımlı Nasıl işlem yapılır ve Dikkat",
+    "w": "1280",
+    "h": "800"
+   }
+  ],
+  "tipsLabel": "İpuçları",
+  "tips": "<li>Bir formasyon emir değil, referans sinyalidir: dönüş formasyonları öncesinde bir trend ve tepki verilecek net bir seviye gerektirir; bu yüzden bağlamı <a href=\"/tr/how-to-draw-trendlines-forex-guide\">trend çizgileri</a> ile kontrol edin ve sonraki mumun sizin yönünüzde kapanmasını bekleyin.</li><li>Karttaki girişten <strong>Stop loss</strong> çizgisine olan mesafeyi ölçün ve <a href=\"/tr/tools/position-size-calculator\">pozisyon büyüklüğü hesaplayıcı</a>ya girin; böylece lot büyüklüğü tahmine değil, işlem başına riskinize uyar.</li><li>Her kartın kendi bağlantısı vardır: sayfa adresine #nen- ve kart kodunu ekleyin. <a href=\"/tr/tools/candlestick-patterns#nen-harami-tang\">Bu bağlantı</a> Yükseliş Harami kartını doğrudan açar; tek bir formasyonu çalışma arkadaşınızla paylaşmak için kullanışlıdır.</li>"
+ },
+ "tocTitle": "İçindekiler",
+ "article": "<h2 id=\"what-are-japanese-candlestick-patterns\">Japon Mum Formasyonları Nedir?</h2>\n<p>Her mum, bir zaman dilimindeki dört fiyatı — <b>açılış</b>, <b>kapanış</b>, <b>en yüksek</b> ve <b>en düşük</b> — bir bakışta okunabilen bir şekle sığdırır: <b>gövde</b> açılıştan kapanışa kadar olan aralığı kaplar, <b>fitiller</b> ise fiyatın geri dönmeden önce ne kadar yol aldığını gösterir. Yeşil mum açılışının üzerinde, kırmızı mum ise altında kapanmıştır. Mum formasyonu, bir veya birkaç bitişik mumun anlam taşıyacak biçimde tekrar eden bir şekil oluşturmasıdır; o dönemdeki <b>alıcılarla satıcılar arasındaki çekişmeyi</b> kaydeder.</p>\n<p>Yöntem 18. yüzyıl Japon pirinç ticaretinden gelir ve 1991 yılında Steve Nison aracılığıyla Batı piyasalarına ulaşmıştır. Bugün MetaTrader'dan TradingView'a kadar her platformda varsayılan grafik dilidir.</p>\n<p>Her mum dört fiyatın tamamını sakladığı için <b>mum grafiği</b>, yalnızca kapanışları birleştiren çizgi grafikten çok daha fazlasını anlatır: bir bakışta fiyatın dönem içinde ne kadar yol aldığını, nerede geri itildiğini ve kapanışta hangi tarafın kontrolü elinde tuttuğunu görebilirsiniz.</p>\n\n<h2 id=\"how-to-read-a-candlestick-pattern-in-four-steps\">Bir Mum Formasyonu Dört Adımda Nasıl Okunur</h2>\n<p>Bu mum bilgi kartı destesindeki her kart aynı şekilde okunur: dört soru, şu sırayla. Birini atlarsanız, ders kitabından çıkmış gibi görünen bir formasyon bile kolayca yanlış okunur.</p>\n<ol>\n<li><b>Gövde, dönemi kimin kazandığını söyler.</b> Uzun bir gövde, bir tarafın açılıştan kapanışa kadar hâkim olduğu anlamına gelir; çok küçük bir gövde (Doji, Topaç) alıcıların ve satıcıların kabaca aynı seviyede bitirdiğini gösterir.</li>\n<li><b>Fitiller, fiyatın nerede reddedildiğini söyler.</b> Uzun bir alt fitil, fiyatın aşağı itilip sonra yeniden yukarı alındığını; uzun bir üst fitil ise daha yüksek seviyelerden geri satıldığını gösterir.</li>\n<li><b>Konum anlamı belirler.</b> Aynı şekil, bir düşüşün sonunda ve tam destek üzerinde dikkat hak eder; yatay bir aralığın ortasında ise neredeyse hiçbir şey ifade etmez.</li>\n<li><b>Sonraki mum onaylar veya iptal eder.</b> Yükseliş formasyonu ancak sonraki mum formasyonun zirvesinin üzerinde kapandığında geçerli sayılır; düşüş formasyonu ise formasyonun dibinin altında kapandığında.</li>\n</ol>\n<p><b>Çekiç</b> örneğini ele alalım: üst kısma yakın küçük bir gövde, alıcıların kapanışa kadar kontrolü geri aldığını gösterir; gövdenin en az iki katı uzunluğundaki alt fitil, satıcıların sert bastırdığını ve reddedildiğini gösterir; formasyon bir düşüşün ardından, destek üzerinde oluşur; sonraki mum ise Çekiç mumunun zirvesinin üzerinde kapanır. Dördü bir arada onu dikkate değer bir yükseliş sinyali yapar — onay olmadan hâlâ uzun kuyruklu sıradan bir mumdur. Yükseliş pin bar tam olarak aynı dört adımla okunur; ikisinin nasıl farklılaştığı aşağıdaki SSS bölümünde anlatılıyor. Fiyat yapısını okuma hakkında daha fazlası için <a href=\"/tr/blog/technical-analysis\">teknik analiz rehberlerine</a> bakın.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/candlestick-patterns-hammer-chart-and-identification-1280.webp\" width=\"1280\" height=\"959\" alt=\"Bilgi kartı destesindeki Çekiç ayrıntı görünümü: giriş, stop loss ve take profit çizgileri olan örnek grafik ile Nasıl tanınır ve Ne anlama gelir notları\"><figcaption>Çekiç kartı: bir düşüşün ardından üst kısma yakın küçük bir gövde ve uzun bir alt fitil; stop loss fitil ucunun hemen altında.</figcaption></figure>\n\n<h2 id=\"what-is-in-this-deck\">Bu Destede Neler Var?</h2>\n<p>Beş grupta 53 kart; aracın üzerindeki düğmelerle filtrelenebilir:</p>\n<ul>\n<li><b>Yükseliş dönüşü (16)</b> — düşüş trendinin dibinde ortaya çıkar: Çekiç (Hammer), Yutan Boğa (Bullish Engulfing), Sabah Yıldızı (Morning Star), Üç Beyaz Asker (Three White Soldiers).</li>\n<li><b>Düşüş dönüşü (16)</b> — yükseliş trendinin tepesinde ortaya çıkar: Kayan Yıldız (Shooting Star), Yutan Ayı (Bearish Engulfing), Akşam Yıldızı (Evening Star), Üç Kara Karga (Three Black Crows).</li>\n<li><b>Devam (6)</b> — trend duraklar ve yeniden başlar: Yükselen ve Düşen Üç Yöntem (Rising and Falling Three Methods), Yükselen ve Düşen Boşluk (Rising and Falling Windows), Mat Hold.</li>\n<li><b>Kararsızlık (6)</b> — piyasa henüz karar vermemiştir: Doji çeşitleri ve Topaç (Spinning Top).</li>\n<li><b>Grafik formasyonları (9)</b> — günler veya haftalar boyunca birçok mumdan oluşur: Omuz Baş Omuz (Head and Shoulders), Çift Tepe ve Çift Dip (Double Top and Bottom), Yükselen ve Düşen Üçgenler (Ascending and Descending Triangles), Bayraklar (Flags), Flama (Pennant).</li>\n</ul>\n<p>Her kart <b>1–3 çubuklu bir güvenilirlik derecesi</b> taşır. Bu, formasyonun ne kadar iyi belgelendiğine ve pratikte ne sıklıkla başarısız olduğuna dayanan göreli bir değerlendirmedir — kazanma olasılığı değildir.</p>\n\n<h2 id=\"other-names-you-will-see-for-common-patterns\">Yaygın Formasyonlar İçin Göreceğiniz Diğer Adlar</h2>\n<p>Birçok formasyon, öğrendiğiniz kitaba, platforma veya trader topluluğuna göre birden fazla adla anılır. Tablo, kartlardaki adları karşılaşma olasılığınız en yüksek takma adlarla eşleştirir ve yalnızca yerleşik kaynakların tam olarak o formasyon için kullandığı adları listeler. Son sütundaki her takma ad destenin arama kutusunda da çalışır; kartı açtığınızda ise formasyon adının altındaki “Diğer adları” satırında görünür.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/candlestick-patterns-double-top-also-known-as-m-pattern-1280.webp\" width=\"1280\" height=\"764\" alt=\"Adın altında Diğer adları: M pattern satırı bulunan ve grafikte boyun çizgisi, giriş, stop loss ve take profit çizilmiş Çift Tepe ayrıntı görünümü\"><figcaption>Çift Tepe kartını açtığınızda takma adı olan M pattern, adın hemen altındaki “Diğer adları” satırında görünür.</figcaption></figure>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>Kartta yazan ad</th><th>Takma ad</th></tr>\n</thead>\n<tbody>\n<tr><td>Yükseliş / Düşüş Pin Bar</td><td>Pinocchio bar — uzun fitil, fiyatın nereye gittiği konusunda “yalan söyler”</td></tr>\n<tr><td>Uzun Bacaklı Doji</td><td>Rickshaw man (kesin olarak, açılış ve kapanışı aralığın ortasına yakın olan uzun bacaklı doji; bu kartta çizildiği gibi)</td></tr>\n<tr><td>Delici Çizgi</td><td>Piercing pattern</td></tr>\n<tr><td>Yükselen / Düşen Boşluk</td><td>Gap up / gap down</td></tr>\n<tr><td>Çift Tepe / Çift Dip</td><td>M pattern / W pattern</td></tr>\n<tr><td>Omuz Baş Omuz / Ters Omuz Baş Omuz</td><td>Head and shoulders top / head and shoulders bottom</td></tr>\n</tbody>\n</table></div>\n<p>Bazı adlar akılda kalmaya değer bir görüntü taşır: Harami, Japoncada “hamile” anlamına gelir; çünkü büyük ilk mum, küçük ikinci mumu gövdesinin içinde tutar.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/candlestick-patterns-bullish-harami-example-chart-1280.webp\" width=\"1280\" height=\"725\" alt=\"Yükseliş Harami ayrıntı görünümü: uzun bir kırmızı mum ve ardından gövdesi onun içinde duran, kesik çizgili bir çerçeveyle işaretlenmiş küçük bir yeşil mum\"><figcaption>Yükseliş Harami kartında küçük yeşil gövde, öncesindeki uzun kırmızı gövdenin tamamen içinde yer alır; “hamile” adı buradan gelir.</figcaption></figure>\n\n<h2 id=\"why-does-the-same-pattern-work-one-day-and-fail-the-next\">Aynı Formasyon Neden Bir Gün Çalışıp Ertesi Gün Başarısız Olur?</h2>\n<p>Bir formasyonun tek başına değeri yoktur — yalnızca <b>bağlam</b> içinde anlam kazanır. Birkaç günlük satışın ardından destek üzerinde oturan, düşüş trendinin sonundaki bir Çekiç dikkate değerdir; yatay bir aralığın ortasındaki aynı mum neredeyse hiçbir şey ifade etmez. Bir formasyonun değerini dört şey belirler:</p>\n<ul>\n<li><b>Önceki trend</b> — dönüş formasyonunun tersine çevirebileceği bir trende ihtiyacı vardır; trend yoksa tersine çevrilecek bir şey de yoktur.</li>\n<li><b>Konum</b> — destek veya dirençte, bir <a href=\"/tr/how-to-draw-trendlines-forex-guide\">trend çizgisinde</a> ya da güçlü bir <a href=\"/tr/fibonacci-retracement-forex-how-to-draw-levels\">Fibonacci seviyesinde</a> oluşan formasyon, boş alanda oluşandan çok daha fazla ağırlık taşır.</li>\n<li><b>Zaman dilimi</b> — günlük ve 4 saatlik grafiklerdeki formasyonlar, gürültünün sinyali boğduğu 1 dakikalık grafiklere göre çok daha güvenilirdir.</li>\n<li><b>Onay</b> — çoğu formasyonla ancak sonraki mum öngörülen yönde kapandıktan sonra işlem yapılmalıdır. “Dibi yakalamak” için bir mum erken girmek, mumlarla para kaybetmenin en yaygın yoludur.</li>\n</ul>\n<p class=\"bct-tip\">Her kartın “nasıl işlem yapılır” bölümü giriş, stop loss ve hedefi örnek grafiğin üzerinde işaretler — stop seviyesinin her zaman formasyonun <b>dışında</b> durduğuna dikkat edin (yükseliş kurulumlarında fitilin altında, düşüş kurulumlarında üstünde); çünkü fiyat bu seviyeden geçtiğinde formasyon başarısız olmuştur.</p>\n\n<h2 id=\"how-to-trade-a-candlestick-pattern-properly\">Bir Mum Formasyonuyla Doğru İşlem Nasıl Yapılır</h2>\n<ul>\n<li><b>Girişi</b> formasyon belirdiği anda değil, onay mumunun kapanışında yapın.</li>\n<li><b>Stop loss</b> formasyonun uç noktasının ötesine, spread için birkaç pip tampon eklenerek yerleştirilir — bkz. <a href=\"/tr/how-to-set-stop-loss-invalidation-atr\">stop loss geçersizleşme noktasına nasıl yerleştirilir</a>.</li>\n<li><b>Hedef</b> en yakın destek veya direnç, ya da en az 1:1.5 kazanç/risk oranıdır — hedef çok yakınsa dünyanın en iyi formasyonu bile işlem yapmaya değmez.</li>\n<li><b>Pozisyon büyüklüğünü</b> stop mesafesinden ve hesabınızın sabit bir risk yüzdesinden hesaplayın — tahmin etmek yerine <a href=\"/tr/tools/position-size-calculator\">pozisyon büyüklüğü hesaplayıcıyı</a> kullanın ve işlem başına riski <a href=\"/tr/forex-money-management-1-percent-rule-lot-size\">1% kuralı</a> ile uyumlu tutun.</li>\n<li><b>Büyük veri açıklamalarından hemen önce işlem dışında kalın</b> — bir NFP veya CPI verisi her mum formasyonunu silebilir; önce <a href=\"/tr/tools/economic-calendar\">ekonomik takvime</a> bakın.</li>\n</ul>\n\n<h2 id=\"four-common-mistakes\">Dört Yaygın Hata</h2>\n<ul>\n<li>Grafiğin her yerinde formasyon görüp “bundan önceki trend neydi?” diye sormamak.</li>\n<li>Onayı beklemeden, formasyon oluştuğu anda işleme girmek.</li>\n<li>Stop loss'u formasyon yapısına göre değil, dolar tutarına göre yerleştirmek — ve fiyat doğru yöne gitmeden hemen önce stop olmak.</li>\n<li>Elli formasyonu kendi piyasanızda hiç test etmeden ezberlemek. Beş ila yedi tanesini seçin, her birinin elli örneğini kaydedin ve yalnızca sizin için gerçek bir avantaj gösterenleri tutun.</li>\n</ul>\n\n<h2 id=\"candlestick-patterns-vs-chart-patterns\">Mum Formasyonları ve Grafik Formasyonları</h2>\n<p>Mum formasyonları (Çekiç, Yutan, Doji…) bir ila üç mumda oluşur ve genellikle sonraki birkaç mum için <b>kısa vadeli</b> sinyaller verir. Grafik formasyonları (Omuz Baş Omuz, Çift Dip, Üçgenler…) onlarca mumda oluşur ve <b>ölçülebilir</b> bir fiyat hedefi verir — örneğin Omuz Baş Omuz formasyonunun yüksekliğinin boyun çizgisinden aşağı doğru yansıtılması. Trader'lar genellikle yönü ve bölgeyi belirlemek için grafik formasyonlarını, tam girişin zamanlamasını yapmak için ise mum formasyonlarını kullanır.</p>\n\n<h2 id=\"how-to-actually-learn-them-with-flashcards\">Bilgi Kartlarıyla Gerçekten Nasıl Öğrenilir</h2>\n<p>53 kartın hepsini bir anda ezberlemeye çalışmayın. Her gün bir grubu filtreleyin, her kartı açın, tanıma notlarını okumadan önce formasyonu kendi sözlerinizle tarif edin, ardından gerçek bir grafik açıp son bir aydan o formasyonun üç örneğini bulun. Bir hafta sonra bunları grafikte düşünmeden tanıyacaksınız — bu destenin işini yapmış olduğu an da budur.</p>",
+ "faq": {
+  "id": "cau-hoi-thuong-gap",
+  "h2": "Sık Sorulan Sorular",
+  "items": [
+   {
+    "q": "En Güvenilir Mum Formasyonları Hangileridir?",
+    "a": "Doğru bağlamdaki çok mumlu formasyonlar: Yutan formasyonlar, Sabah ve Akşam Yıldızı ile Üç Beyaz Asker / Üç Kara Karga en iyi belgelenmiş olanlardır. Doji gibi tek mumlu formasyonlar kararsızlık işaretidir, giriş sinyali değildir."
+   },
+   {
+    "q": "Mum Formasyonları Kriptoda ve Hisse Senetlerinde de Çalışır mı?",
+    "a": "Evet. Mumlar alım ve satım davranışını tanımlar; bu nedenle hacmi olan her piyasada geçerlidir. Kripto 24/7 işlem gördüğü için günlük mumunun 00:00 UTC'de kapandığını, Forex'te ise New York saatine göre kapandığını unutmayın."
+   },
+   {
+    "q": "Hangi Zaman Dilimini Kullanmalıyım?",
+    "a": "4 saatlik ve günlük grafiklerle başlayın. Zaman dilimi ne kadar küçükse, gürültü nedeniyle yanlış sinyal oranı o kadar yüksektir; birçok gün içi trader yine de yönü H4'te belirleyip giriş için H1 veya M15'e iner."
+   },
+   {
+    "q": "Göstergelere de İhtiyacım Var mı?",
+    "a": "Mutlaka değil, ancak hacim, trend çizgileri ve destek/direnç bölgeleri birçok yanlış formasyonu eler. Bir dönüş formasyonunun yanında RSI uyuşmazlığı (divergence) popüler bir kombinasyondur."
+   },
+   {
+    "q": "Deste Güncelleniyor mu?",
+    "a": "Evet. Bir formasyon eklendiğinde, filtre düğmelerindeki ve bu rehberdeki sayılar aracın verilerinden otomatik olarak güncellenir."
+   },
+   {
+    "q": "Pin Bar ile Çekiç Arasındaki Fark Nedir?",
+    "a": "Birbirine benzerler ve birçok trader bu adları birbirinin yerine kullanır; fark kurallardadır. Çekiç bir Japon mum formasyonudur: üst kısma yakın küçük bir gövde, gövdenin en az iki katı uzunluğunda bir alt fitil ve bir düşüşün ardından ortaya çıkma şartı. Pin bar ise bir fiyat hareketi (price action) terimidir: fitil tüm mumun en az üçte ikisini kaplar ve çevredeki mumların ötesine belirgin biçimde uzanmalıdır. Fitili yeterince uzun olan ve çevredeki mumların ötesine uzanan bir Çekiç aynı zamanda yükseliş pin bar'dır; zirvedeki bir Kayan Yıldız ise düşüş karşılığıdır. Her iki durumda da işlem aynıdır: onayı bekleyin ve stop loss'u fitil ucunun ötesinde tutun."
+   },
+   {
+    "q": "Harami ile Inside Bar Aynı Şey mi?",
+    "a": "Tam olarak değil. Harami yalnızca gövdeleri karşılaştırır: ikinci mumun gövdesi birinci mumun gövdesinin içinde yer alır, fitilleri ise dışarı taşabilir. Inside bar aralık konusunda daha katıdır: ikinci mumun tamamı, yani en yükseği ve en düşüğü, birinci mumun en yükseği ile en düşüğünün içinde kalır. Birçok inside bar aynı zamanda Harami formasyonudur, ancak her Harami bir inside bar değildir — ve ikisi de onaylanmış dönüşler değil, ivmenin durakladığına dair uyarılardır."
+   }
+  ]
+ },
+ "app": {
+  "eyebrow": "BackComTrader Uygulaması",
+  "title": "Rebate'lerinizi Her Gün Takip Edin",
+  "text": "Her rebate, broker ve gün bazında görünür. Cüzdanınızı ve para çekme işlemlerinizi tek yerden yönetin.",
+  "cta": "BackComTrader Uygulamasını Açın",
+  "href": "/app/register"
+ },
+ "more": {
+  "title": "Diğer Araçlar",
+  "items": [
+   {
+    "href": "/tr/tools/forex-market-hours",
+    "label": "Forex Piyasa Saatleri",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z\"></path><path d=\"M12 7v5l3 2\"></path></svg>"
+   },
+   {
+    "href": "/tr/tools/position-size-calculator",
+    "label": "Pozisyon Büyüklüğü Hesaplayıcı",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h12v18H6z\"></path><path d=\"M9 7h6\"></path><path d=\"M9 11h.01\"></path><path d=\"M12 11h.01\"></path><path d=\"M15 11h.01\"></path><path d=\"M9 14.5h.01\"></path><path d=\"M12 14.5h.01\"></path><path d=\"M15 14.5h.01\"></path><path d=\"M9 18h6\"></path></svg>"
+   },
+   {
+    "href": "/tr/tools/economic-calendar",
+    "label": "Ekonomik Takvim",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v15H4z\"></path><path d=\"M8 3v4\"></path><path d=\"M16 3v4\"></path><path d=\"M4 10h16\"></path><path d=\"M8 14h3\"></path><path d=\"M8 17h6\"></path></svg>"
+   },
+   {
+    "href": "/tr/tools/fear-greed-index",
+    "label": "Korku ve Açgözlülük Endeksi",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 17a8 8 0 1 1 16 0\"></path><path d=\"M12 17l4-5\"></path><path d=\"M4 17h2\"></path><path d=\"M18 17h2\"></path></svg>"
+   },
+   {
+    "href": "/tr/so-sanh-hoan-phi-cac-san",
+    "label": "Broker Rebate'lerini Karşılaştırın",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"></path><path d=\"M6 17v-6\"></path><path d=\"M11 17V6\"></path><path d=\"M16 17v-9\"></path><path d=\"M20 17v-3\"></path></svg>"
+   },
+   {
+    "href": "/tr/tools/account-checker",
+    "label": "Hesap Kontrolü",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>"
+   }
+  ],
+  "all": {
+   "label": "Tüm Araçları Gör",
+   "href": "/tr/tools"
+  }
+ },
+ "toc": {
+  "label": "İçindekiler",
+  "items": [
+   {
+    "href": "#how-to-use",
+    "label": "Mum Formasyonu Bilgi Kartları Nasıl Kullanılır"
+   },
+   {
+    "href": "#what-are-japanese-candlestick-patterns",
+    "label": "Japon Mum Formasyonları Nedir?"
+   },
+   {
+    "href": "#how-to-read-a-candlestick-pattern-in-four-steps",
+    "label": "Bir Mum Formasyonu Dört Adımda Nasıl Okunur"
+   },
+   {
+    "href": "#what-is-in-this-deck",
+    "label": "Bu Destede Neler Var?"
+   },
+   {
+    "href": "#other-names-you-will-see-for-common-patterns",
+    "label": "Yaygın Formasyonlar İçin Göreceğiniz Diğer Adlar"
+   },
+   {
+    "href": "#why-does-the-same-pattern-work-one-day-and-fail-the-next",
+    "label": "Aynı Formasyon Neden Bir Gün Çalışıp Ertesi Gün Başarısız Olur?"
+   },
+   {
+    "href": "#how-to-trade-a-candlestick-pattern-properly",
+    "label": "Bir Mum Formasyonuyla Doğru İşlem Nasıl Yapılır"
+   },
+   {
+    "href": "#four-common-mistakes",
+    "label": "Dört Yaygın Hata"
+   },
+   {
+    "href": "#candlestick-patterns-vs-chart-patterns",
+    "label": "Mum Formasyonları ve Grafik Formasyonları"
+   },
+   {
+    "href": "#how-to-actually-learn-them-with-flashcards",
+    "label": "Bilgi Kartlarıyla Gerçekten Nasıl Öğrenilir"
+   }
+  ]
+ }
+}

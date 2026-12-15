@@ -16,7 +16,7 @@
   'use strict';
   var d = document, w = window;
   var KEY = 'bct_me_v1', TTL = 60000;
-  var HL = (d.documentElement.lang || 'vi').slice(0, 2).toLowerCase(); // vi, en, ko, fr ...
+  var HL = (function (t) { t = (t || 'vi').toLowerCase(); return t === 'zh-tw' ? 'tw' : t === 'fil' ? 'tl' : t.slice(0, 2); })(d.documentElement.lang); // site language code: vi, en, ko, ... zh-TW -> tw, fil -> tl (src/config/langs.mjs)
   var EN = HL !== 'vi'; // inline tables exist for vi and en; any other language reads English + the BC.t dictionary (/assets/i18n/<code>.json)
   var tt = function (k, vi, en) { return w.BC && w.BC.t ? w.BC.t('auth.' + k, vi, en) : (EN ? en : vi); };
   var L = {}; // getters: the text is resolved when it is drawn, so a late-arriving dictionary still applies

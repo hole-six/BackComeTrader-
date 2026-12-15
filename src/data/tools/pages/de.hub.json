@@ -1,0 +1,247 @@
+{
+ "title": "Kostenlose Forex-Tools: Wirtschaftskalender, Lotgröße | BackComTrader",
+ "description": "Nutzen Sie 6 kostenlose Forex-Tools ohne Registrierung: Wirtschaftskalender, Positionsgrößen-Rechner, Handelszeiten, Candlestick-Formationen, Fear & Greed und Rebate-Sätze.",
+ "crumbAria": "Tools",
+ "crumbs": [
+  {
+   "label": "Startseite",
+   "href": "/de"
+  },
+  {
+   "label": "Tools",
+   "href": null
+  }
+ ],
+ "eyebrow": "7 kostenlose Tools",
+ "h1": "Kostenlose Forex-Tools für Trader",
+ "lead": "Eine Sammlung kostenloser Tools für die Vorbereitung vor und während einer Handelssession: Nachrichtenkalender prüfen, liquide Handelszeiten wählen, Positionen nach Risiko dimensionieren, Candlestick-Formationen erkennen und Broker-Rebates vergleichen. Läuft in Ihrem Browser, keine Registrierung nötig.",
+ "chips": [
+  {
+   "text": "Kostenlos, ohne Registrierung",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12.5 4.5 4.5L19 7\"></path></svg>"
+  },
+  {
+   "text": "Läuft in Ihrem Browser",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12.5 4.5 4.5L19 7\"></path></svg>"
+  },
+  {
+   "text": "Funktioniert auch mobil",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12.5 4.5 4.5L19 7\"></path></svg>"
+  }
+ ],
+ "ctas": [
+  {
+   "href": "/de/tools/economic-calendar",
+   "label": "Wirtschaftskalender öffnen",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 6l6 6-6 6\"></path></svg>"
+  },
+  {
+   "href": "#cong-cu",
+   "label": "Alle Tools ansehen",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 5v14\"></path><path d=\"m6 13 6 6 6-6\"></path></svg>"
+  }
+ ],
+ "secs": [
+  {
+   "id": "cong-cu",
+   "h2": "Das passende Tool für Ihren Bedarf",
+   "p": "Jedes Tool übernimmt eine Aufgabe in Ihrer Trading-Routine."
+  },
+  {
+   "id": "",
+   "h2": "Ein Ablauf in 5 Schritten vor jedem Trade",
+   "p": "Nutzen Sie die Tools der Reihe nach, um impulsive Einstiege zu reduzieren."
+  },
+  {
+   "id": "",
+   "h2": "Passende Ratgeber",
+   "p": ""
+  },
+  {
+   "id": "cau-hoi-thuong-gap",
+   "h2": "Häufig gestellte Fragen",
+   "p": "Ihre Antwort fehlt? Schreiben Sie dem Support-Team von BackComTrader auf Telegram oder WhatsApp."
+  }
+ ],
+ "groups": [
+  {
+   "h3": "Den Markt im Blick",
+   "p": "Kennen Sie wichtige Nachrichten und die liquidesten Handelszeiten schon im Voraus.",
+   "cards": [
+    {
+     "href": "/de/tools/economic-calendar",
+     "img": "/tools/forex-economic-calendar-news-events-768x432.jpg",
+     "alt": "Wirtschaftskalender mit marktbewegenden Nachrichten und Ereignissen",
+     "icon": "",
+     "title": "Wirtschaftskalender",
+     "text": "Wirtschaftsereignisse von heute und den nächsten 30 Tagen: NFP, CPI, FOMC. Filtern Sie nach Auswirkung und Währung.",
+     "open": "Tool öffnen"
+    },
+    {
+     "href": "/de/tools/forex-market-hours",
+     "img": "/tools/forex-market-hours-sessions-clock-768x432.jpg",
+     "alt": "Uhr der Forex-Handelszeiten mit den Sessions in Sydney, Tokio, London und New York",
+     "icon": "",
+     "title": "Forex-Handelszeiten",
+     "text": "Öffnungs- und Schlusszeiten der Sessions in Sydney, Tokio, London und New York in Ihrer Zeitzone, mit Countdowns und Überschneidungen.",
+     "open": "Tool öffnen"
+    },
+    {
+     "href": "/de/tools/fear-greed-index",
+     "img": "/tools/crypto-fear-greed-index-gauge-768x432.jpg",
+     "alt": "Anzeige des Krypto-Fear-&-Greed-Index",
+     "icon": "",
+     "title": "Fear-&-Greed-Index",
+     "text": "Die aktuelle Stimmung am Kryptomarkt, täglich aktualisiert, mit 30-Tage-Verlauf und Hinweisen zum richtigen Lesen.",
+     "open": "Tool öffnen"
+    }
+   ]
+  },
+  {
+   "h3": "Risikomanagement & Analyse",
+   "p": "Steigen Sie mit der richtigen Größe ein und lesen Sie Kurssignale.",
+   "cards": [
+    {
+     "href": "/de/tools/position-size-calculator",
+     "img": "/tools/forex-position-size-calculator-lot-risk-768x432.jpg",
+     "alt": "Forex-Positionsgrößen-Rechner: Lotgröße aus Risiko in Prozent und Stop-Loss",
+     "icon": "",
+     "title": "Positionsgrößen-Rechner",
+     "text": "Geben Sie Kontostand, Risiko in % und Stop-Loss ein und erhalten Sie nach der 1%-Regel die passende Lotgröße für EURUSD, USDJPY und Gold.",
+     "open": "Tool öffnen"
+    },
+    {
+     "href": "/de/tools/candlestick-patterns",
+     "img": "/tools/forex-candlestick-patterns-flashcards-768x432.jpg",
+     "alt": "Lernkarten zu Candlestick-Formationen: Doji, Hammer, Engulfing, Shooting Star",
+     "icon": "",
+     "title": "Candlestick-Formationen",
+     "text": "44 Candlestick-Formationen und 9 Chartformationen als Lernkarten: Bedeutung, Beispiele, Stop-Loss und Take-Profit.",
+     "open": "Tool öffnen"
+    }
+   ]
+  },
+  {
+   "h3": "Handelskosten senken",
+   "p": "Holen Sie sich über Rebates einen Teil der Kosten jedes Trades zurück.",
+   "cards": [
+    {
+     "href": "/de/so-sanh-hoan-phi-cac-san",
+     "img": "/tools/compare-forex-broker-rebates-768x432.jpg",
+     "alt": "Forex-Broker-Rebates nebeneinander vergleichen und den besten Satz finden",
+     "icon": "",
+     "title": "Broker-Rebates vergleichen",
+     "text": "Maximale Rebates bei Exness, XM, HFM, Vantage, ECMarkets und weiteren Brokern, automatisch sortiert und aktualisiert.",
+     "open": "Tool öffnen"
+    },
+    {
+     "href": "/de/tools/account-checker",
+     "img": "",
+     "alt": "",
+     "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>",
+     "title": "Konto-Checker",
+     "text": "Läuft Ihr Konto über BackComTrader?",
+     "open": "Tool öffnen"
+    },
+    {
+     "app": true,
+     "href": "/app/register",
+     "eyebrow": "BackComTrader-App",
+     "title": "Rebates in der BackComTrader-App prüfen",
+     "text": "Sehen Sie, ob Ihr Konto mit BackComTrader verknüpft ist, und verfolgen Sie Ihre Rebates nach Broker und Tag.",
+     "cta": "BackComTrader-App öffnen"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "n": "01",
+   "h3": "Nachrichten prüfen",
+   "p": "Steigen Sie nicht kurz vor NFP-, CPI- oder FOMC-Veröffentlichungen ein.",
+   "href": "/de/tools/economic-calendar",
+   "link": "Wirtschaftskalender"
+  },
+  {
+   "n": "02",
+   "h3": "Session wählen",
+   "p": "Handeln Sie, wenn der Markt liquide ist, vor allem bei Überschneidungen der Sessions.",
+   "href": "/de/tools/forex-market-hours",
+   "link": "Forex-Handelszeiten"
+  },
+  {
+   "n": "03",
+   "h3": "Positionsgröße bestimmen",
+   "p": "Halten Sie den maximalen Verlust pro Trade bei etwa 1% Ihres Kontostands.",
+   "href": "/de/tools/position-size-calculator",
+   "link": "Positionsgrößen-Rechner"
+  },
+  {
+   "n": "04",
+   "h3": "Signal bestätigen",
+   "p": "Prüfen Sie vor dem Einstieg Candlestick-Formationen an wichtigen Kursniveaus.",
+   "href": "/de/tools/candlestick-patterns",
+   "link": "Candlestick-Formationen"
+  },
+  {
+   "n": "05",
+   "h3": "Kosten senken",
+   "p": "Handeln Sie über einen Broker mit Rebates, um einen Teil der Kosten jedes Trades zurückzuerhalten.",
+   "href": "/de/so-sanh-hoan-phi-cac-san",
+   "link": "Broker-Rebates vergleichen"
+  }
+ ],
+ "guides": [
+  {
+   "href": "/de/forex-money-management-1-percent-rule-lot-size",
+   "cat": "Risiko & Psychologie",
+   "color": "rgb(134, 239, 172)",
+   "title": "Forex-Money-Management: Die 1%-Regel, ihre Formel und die Berechnung der Lotgröße",
+   "with": "Passt zum Positionsgrößen-Rechner"
+  },
+  {
+   "href": "/de/what-is-fomc-meeting-schedule-2026",
+   "cat": "Fundamentalanalyse",
+   "color": "rgb(255, 107, 96)",
+   "title": "Was ist der FOMC? Der Sitzungskalender 2026 und wie man ihn handelt",
+   "with": "Passt zum Wirtschaftskalender"
+  },
+  {
+   "href": "/de/what-is-nonfarm-payrolls-how-to-read-nfp",
+   "cat": "Fundamentalanalyse",
+   "color": "rgb(255, 107, 96)",
+   "title": "Was sind die Nonfarm Payrolls? So lesen Sie den US-NFP-Bericht",
+   "with": "Passt zum Wirtschaftskalender"
+  }
+ ],
+ "faq": {
+  "h2": "Häufig gestellte Fragen",
+  "p": "Ihre Antwort fehlt? Schreiben Sie dem Support-Team von BackComTrader auf Telegram oder WhatsApp.",
+  "items": [
+   {
+    "q": "Sind die BackComTrader-Tools kostenlos?",
+    "a": "Ja. Alle 7 Tools sind kostenlos und laufen in Ihrem Browser, ohne dass ein Konto nötig ist."
+   },
+   {
+    "q": "Welche Zeitzone verwendet der Wirtschaftskalender?",
+    "a": "Der deutschsprachige Kalender zeigt die Zeiten in der Zeitzone Ihres Browsers und nennt die verwendete Zone. Zu jedem Ereignis gibt es die Wichtigkeitsstufe, die Prognose und den vorherigen Wert."
+   },
+   {
+    "q": "Was ist die 1%-Regel bei der Positionsgröße?",
+    "a": "Sie riskieren pro Trade höchstens 1% Ihres Kontostands. Der Rechner teilt diesen Betrag durch den Stop-Loss-Abstand und den Pip-Wert und ermittelt so die Lotgröße."
+   },
+   {
+    "q": "Passen sich die Handelszeiten an die Sommerzeit an?",
+    "a": "Ja. Die Sessionzeiten folgen automatisch den Sommerzeitregelungen von Australien, Großbritannien und den USA."
+   },
+   {
+    "q": "Wo kann ich meine Rebates prüfen?",
+    "a": "In der BackComTrader-App: Prüfen Sie, ob Ihr Konto mit BackComTrader verknüpft ist, und sehen Sie Ihre Rebates nach Broker und Tag."
+   }
+  ]
+ },
+ "marketNow": {
+  "title": "Der Markt jetzt",
+  "top": "Höchstes Rebate$38/LotECMarkets · XAUUSD"
+ }
+}

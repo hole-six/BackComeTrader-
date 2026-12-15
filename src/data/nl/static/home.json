@@ -1,0 +1,2954 @@
+{
+ "hero": {
+  "avatars": [
+   "/brand/avatars/bull-trader.webp",
+   "/brand/avatars/whale-trader.webp",
+   "/brand/avatars/fox-scalper.webp",
+   "/brand/avatars/cat-daytrader.webp"
+  ],
+  "badgeCount": "10K+",
+  "badgeText": "traders vertrouwen op BackComTrader",
+  "h1a": "Rebates",
+  "h1b": "voor traders",
+  "h1html": "Het toonaangevende <span class=\"bc-grad-text\">rebateplatform</span><span class=\"hm-h1__b\">voor traders</span>",
+  "sub": "Ontvang tot 100% van de IB-commissie terug op Forex en tot 60% van de handelskosten bij crypto met de partnercodes van BackComTrader – automatisch, transparant en levenslang.",
+  "ctas": [
+   {
+    "text": "Bekijk ondersteunde brokers",
+    "href": "#san"
+   },
+   {
+    "text": "Vraag een gratis consult aan",
+    "href": "/nl/rebate-signup"
+   }
+  ],
+  "stats": [
+   {
+    "label": "Partnerbrokers met rebates",
+    "value": "3"
+   },
+   {
+    "label": "Ecosysteemdiensten",
+    "value": "12"
+   },
+   {
+    "label": "Interfacetalen",
+    "value": "15"
+   }
+  ],
+  "calcTitle": "Hoeveel kunt u terugkrijgen?",
+  "sticky": "Kies een broker en ontvang rebates"
+ },
+ "what": {
+  "h2": "Wat is Backcom?",
+  "p": [
+   "Backcom (Back Commission) is een rebateprogramma voor handel in Forex en crypto. Traders krijgen een deel van hun handelskosten terug via de IB-partner (Introducing Broker) van de broker.",
+   "BackComTrader is de marktleidende rebatedienst voor traders en partner van veel grote, gerenommeerde exchanges. Registreer u via ons voor Backcom en ontvang rebates tegen het hoogste tarief, zonder tijdslimiet."
+  ],
+  "ctas": [
+   {
+    "text": "Bekijk ondersteunde brokers",
+    "href": "#san"
+   },
+   {
+    "text": "Vraag een gratis consult aan",
+    "href": "/nl/rebate-signup"
+   }
+  ],
+  "readLabel": "Gratis deelname · Levenslange rebates · 19+ partnerbrokers",
+  "read": {
+   "text": "",
+   "href": null
+  },
+  "note": "",
+  "cycleSvg": "<svg aria-hidden=\"true\" viewBox=\"0 0 400 400\"><defs><linearGradient id=\"bc-cycle-grad\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop></linearGradient></defs><g><path d=\"M 61.92 223.11 A 140 140 0 0 1 101.01 101.01\" fill=\"none\" stroke-width=\"10\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-halo\"></path><path d=\"M 61.92 223.11 A 140 140 0 0 1 101.01 101.01\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-ring\"></path><path d=\"M 61.92 223.11 A 140 140 0 0 1 101.01 101.01\" fill=\"none\" stroke-width=\"3.5\" stroke-linecap=\"round\" pathLength=\"100\" class=\"bc-cycle-run\" style=\"animation-delay:0.5s\"></path><path d=\"M -7 -6 L 7 0 L -7 6 Z\" transform=\"translate(96.62 105.60) rotate(312.4)\" fill=\"url(#bc-cycle-grad)\"></path></g><g><path d=\"M 298.99 101.01 A 140 140 0 0 1 338.08 223.11\" fill=\"none\" stroke-width=\"10\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-halo\"></path><path d=\"M 298.99 101.01 A 140 140 0 0 1 338.08 223.11\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-ring\"></path><path d=\"M 298.99 101.01 A 140 140 0 0 1 338.08 223.11\" fill=\"none\" stroke-width=\"3.5\" stroke-linecap=\"round\" pathLength=\"100\" class=\"bc-cycle-run\" style=\"animation-delay:1.7s\"></path><path d=\"M -7 -6 L 7 0 L -7 6 Z\" transform=\"translate(338.99 216.82) rotate(456.9)\" fill=\"url(#bc-cycle-grad)\"></path></g><g><path d=\"M 276.76 317.08 A 140 140 0 0 1 123.24 317.08\" fill=\"none\" stroke-width=\"10\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-halo\"></path><path d=\"M 276.76 317.08 A 140 140 0 0 1 123.24 317.08\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-ring\"></path><path d=\"M 276.76 317.08 A 140 140 0 0 1 123.24 317.08\" fill=\"none\" stroke-width=\"3.5\" stroke-linecap=\"round\" pathLength=\"100\" class=\"bc-cycle-run\" style=\"animation-delay:2.9s\"></path><path d=\"M -7 -6 L 7 0 L -7 6 Z\" transform=\"translate(128.63 320.44) rotate(570.65)\" fill=\"url(#bc-cycle-grad)\"></path></g></svg>",
+  "amount": "+$398",
+  "caption": "/maand · bijv. 50 lots bij Exness",
+  "chips": [
+   {
+    "text": "U tradet en betaalt kosten",
+    "style": "left:16.666147012485254%;top:39.32974953401963%;transform:translate(-12%, -50%)"
+   },
+   {
+    "text": "Broker betaalt IB-commissie",
+    "style": "left:83.33385298751475%;top:39.32974953401963%;transform:translate(-88%, -50%)"
+   },
+   {
+    "text": "Tot 100% terug naar u",
+    "style": "left:50.000000000000014%;top:85%;transform:translate(-50%, -50%)"
+   }
+  ],
+  "cards": [
+   {
+    "style": "left:49.99999999999999%;top:15%",
+    "title": "Broker",
+    "desc": "Uw trades leveren kosten op (spread/commissie)",
+    "svg": "<svg viewBox=\"4 4 25.5 25.5\" aria-hidden=\"true\"><defs><linearGradient id=\"bc-broker3d-face\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop><stop offset=\"45%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#C99400\" style=\"stop-color:var(--gold-700)\"></stop></linearGradient></defs><g transform=\"translate(1.56 1.56)\" fill=\"hsl(40 100% 16%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.43 1.43)\" fill=\"hsl(40 100% 17%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.30 1.30)\" fill=\"hsl(40 100% 18%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.17 1.17)\" fill=\"hsl(40 100% 20%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.04 1.04)\" fill=\"hsl(40 100% 21%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.91 0.91)\" fill=\"hsl(40 100% 22%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.78 0.78)\" fill=\"hsl(40 100% 23%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.65 0.65)\" fill=\"hsl(40 100% 24%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.52 0.52)\" fill=\"hsl(40 100% 25%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.39 0.39)\" fill=\"hsl(40 100% 27%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.26 0.26)\" fill=\"hsl(40 100% 28%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.13 0.13)\" fill=\"hsl(40 100% 29%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g fill=\"url(#bc-broker3d-face)\" stroke=\"rgb(255 255 255 / 0.45)\" stroke-width=\"0.12\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g></svg>",
+    "avatar": null,
+    "wide": true
+   },
+   {
+    "style": "left:80.31088913245536%;top:67.5%",
+    "title": "BackComTrader",
+    "desc": "Officiële IB – de broker betaalt commissie",
+    "svg": "<svg viewBox=\"2 2 60 60\" aria-hidden=\"true\"><defs><linearGradient id=\"bct-mark-face\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop><stop offset=\"45%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#C99400\" style=\"stop-color:var(--gold-700)\"></stop></linearGradient></defs><g transform=\"translate(1.6 1.8)\" opacity=\".9\"><g fill=\"none\" stroke=\"#5C4508\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"#5C4508\" stroke=\"#5C4508\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></g><g fill=\"none\" stroke=\"url(#bct-mark-face)\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"url(#bct-mark-face)\" stroke=\"url(#bct-mark-face)\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></svg>",
+    "avatar": null,
+    "wide": false
+   },
+   {
+    "style": "left:19.689110867544645%;top:67.5%",
+    "title": "U",
+    "desc": "Registreer met een BackComTrader-code",
+    "svg": "",
+    "avatar": "/brand/avatars/bull-trader.webp",
+    "wide": false
+   }
+  ]
+ },
+ "exHead": {
+  "allText": "Alle exchanges",
+  "allHref": "/nl/broker"
+ },
+ "cmpHead": {
+  "h2": "Met versus zonder rebates",
+  "sub": "Hetzelfde handelsvolume, lagere kosten per trade zodra u rebates ontvangt."
+ },
+ "steps": {
+  "h2": "3 stappen naar rebates",
+  "items": [
+   {
+    "n": "01",
+    "title": "Registreer een account",
+    "desc": "Open een brokeraccount met de referralcode van BackComTrader of stap over naar BackComTrader als uw partner (IB) om rebates te activeren.",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\"><path d=\"M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM3.5 20a6.5 6.5 0 0 1 11-4.7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"18\" cy=\"17\" r=\"3.6\" fill=\"color-mix(in srgb, var(--color-accent) 22%, transparent)\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><path d=\"M18 15.4v3.2M16.4 17h3.2\" fill=\"none\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>"
+   },
+   {
+    "n": "02",
+    "title": "Koppel uw UID",
+    "desc": "Koppel de UID van uw broker aan de BackComTrader-app – het systeem berekent uw rebates automatisch en betaalt ze volgens schema uit. Bekijk de handleiding",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\"><path d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2\" fill=\"none\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>"
+   },
+   {
+    "n": "03",
+    "title": "Trade en ontvang rebates",
+    "desc": "Trade zoals u gewend bent en ontvang levenslange rebates. Op elke trade krijgt u rebate – al is het maar $0.01.",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\"><path d=\"M4 7.5A2.5 2.5 0 0 1 6.5 5H17v3M4 7.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 1 4 7.5Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"16\" cy=\"13.5\" r=\"2.4\" fill=\"color-mix(in srgb, var(--color-accent) 22%, transparent)\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle></svg>"
+   }
+  ],
+  "foot": [
+   "Registreer één keer en ontvang levenslange rebates",
+   "ingesteld in slechts een paar minuten."
+  ]
+ },
+ "app": {
+  "h2": "Een transparante rebate-ervaring",
+  "sub": "Elke rebate is zichtbaar in de BackComTrader-app – bekijk ze per exchange en per dag, op elk moment.",
+  "eyebrow": "Platforms: Web · Android · iOS",
+  "title": "BackComTrader-app",
+  "desc": "Volg uw rebates in realtime, bekijk de dagelijkse kosten en het volume en beheer uw wallet en opnames op één plek.",
+  "platforms": [
+   {
+    "name": "Web",
+    "status": "Nu beschikbaar",
+    "on": true,
+    "img": null,
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"></path></svg>"
+   },
+   {
+    "name": "Android",
+    "status": "Binnenkort beschikbaar",
+    "on": false,
+    "img": "/brand/google-play-logo.png",
+    "svg": ""
+   },
+   {
+    "name": "iOS",
+    "status": "Binnenkort beschikbaar",
+    "on": false,
+    "img": "/brand/apple-logo.png",
+    "svg": ""
+   }
+  ],
+  "platformsLabel": "Platforms",
+  "cta": {
+   "text": "Open de BackComTrader-app",
+   "href": "/app"
+  },
+  "img": "/brand/app-mockup-v2.webp",
+  "alt": "BackComTrader-app op een telefoon: saldo, rebates naar wallet en opnames",
+  "chips": [
+   {
+    "text": "Tot 100% IB-commissie",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><g><circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><path d=\"M9 15l6-6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"9.2\" cy=\"9.2\" r=\"1.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><circle cx=\"14.8\" cy=\"14.8\" r=\"1.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle></g></svg>"
+   },
+   {
+    "text": "Hoogste rebatetarieven",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><path d=\"M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Zm0 2H4v1a3 3 0 0 0 3 3m10-4h3v1a3 3 0 0 1-3 3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>"
+   },
+   {
+    "text": "Rebate op elke trade",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><g><path d=\"M4 6h9M4 12h9M4 18h9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"m16 6 1.5 1.5L20.5 4.5M16 12l1.5 1.5 3-3M16 18l1.5 1.5 3-3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></g></svg>"
+   },
+   {
+    "text": "Transparante tracking",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><g><path d=\"M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle></g></svg>"
+   }
+  ]
+ },
+ "why": {
+  "h2": "Waarom BackComTrader",
+  "sub": "Alles wat u nodig hebt om uw rebates te maximaliseren – transparant, flexibel en levenslang.",
+  "stats": [
+   {
+    "value": "19+",
+    "sr": "19+",
+    "svg": "",
+    "title": "Ondersteunt 19+ exchanges",
+    "desc": "Officiële partner van 19+ toonaangevende crypto- en Forex-brokers – rebates op elke exchange die u gebruikt."
+   },
+   {
+    "value": "",
+    "sr": "∞",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"24 4 88 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"10\" stroke-linecap=\"round\"><path d=\"M30 28c0-11 8-18 17-18 16 0 23 36 41 36 9 0 17-7 17-18s-8-18-17-18c-18 0-25 36-41 36-9 0-17-7-17-18Z\"></path></svg>",
+    "title": "Levenslange rebates",
+    "desc": "Levenslange rebates, zonder minimumvolume – trade gewoon en ontvang uw rebates."
+   },
+   {
+    "value": "24/7",
+    "sr": "",
+    "svg": "",
+    "title": "24/7 support",
+    "desc": "Een supportteam dat altijd bereikbaar is – snelle, vriendelijke antwoorden."
+   },
+   {
+    "value": "",
+    "sr": "",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle></svg>",
+    "title": "Transparante data",
+    "desc": "Elk rebatecijfer is openbaar – bekijk tarieven en historie wanneer u maar wilt."
+   }
+  ]
+ },
+ "eco": {
+  "h2a": "Alles wat een trader nodig heeft,",
+  "h2b": "in één ecosysteem",
+  "p": "Rebates, tools, tradingbots, copytrading, community en educatie – alles gekoppeld aan één BackComTrader-account.",
+  "cta": {
+   "text": "Aan de slag met BackComTrader",
+   "href": "#san"
+  },
+  "live": "19 brokers en exchanges ondersteund",
+  "stars": [
+   "left:70%;top:8%",
+   "left:78%;top:13%",
+   "left:16%;top:21%",
+   "left:5%;top:46%",
+   "left:96%;top:49%",
+   "left:11%;top:74%",
+   "left:93%;top:78%",
+   "left:36%;top:92%"
+  ],
+  "hubSvg": "<svg viewBox=\"2 2 60 60\" aria-hidden=\"true\"><defs><linearGradient id=\"bct-mark-face-eco\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop><stop offset=\"45%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#C99400\" style=\"stop-color:var(--gold-700)\"></stop></linearGradient></defs><g transform=\"translate(1.6 1.8)\" opacity=\".9\"><g fill=\"none\" stroke=\"#5C4508\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"#5C4508\" stroke=\"#5C4508\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></g><g fill=\"none\" stroke=\"url(#bct-mark-face-eco)\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"url(#bct-mark-face-eco)\" stroke=\"url(#bct-mark-face-eco)\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></svg>",
+  "spokes": [
+   "--a:-90deg;--d:0s",
+   "--a:-30deg;--d:0.55s",
+   "--a:30deg;--d:1.1s",
+   "--a:90deg;--d:1.6500000000000001s",
+   "--a:150deg;--d:2.2s",
+   "--a:210deg;--d:2.75s"
+  ],
+  "nodes": [
+   {
+    "style": "--x:0.0000;--y:-1.0000;--i:0",
+    "img": "/brand/eco-rebates.webp",
+    "name": "Rebates"
+   },
+   {
+    "style": "--x:0.8660;--y:-0.5000;--i:1",
+    "img": "/brand/eco-tools.webp",
+    "name": "Tools"
+   },
+   {
+    "style": "--x:0.8660;--y:0.5000;--i:2",
+    "img": "/brand/eco-ea.webp",
+    "name": "EA-bot"
+   },
+   {
+    "style": "--x:0.0000;--y:1.0000;--i:3",
+    "img": "/brand/eco-copy.webp",
+    "name": "Copytrading"
+   },
+   {
+    "style": "--x:-0.8660;--y:0.5000;--i:4",
+    "img": "/brand/eco-club.webp",
+    "name": "Privéclub"
+   },
+   {
+    "style": "--x:-0.8660;--y:-0.5000;--i:5",
+    "img": "/brand/eco-academy.webp",
+    "name": "Academy"
+   }
+  ]
+ },
+ "tw": {
+  "h2": "Wat traders zeggen",
+  "sub": "Duizenden traders delen hun ervaring op Facebook, Instagram, X, TikTok…",
+  "joinAvatars": [
+   "/brand/avatars/nft-01.webp",
+   "/brand/avatars/nft-02.webp",
+   "/brand/avatars/nft-03.webp",
+   "/brand/avatars/nft-04.webp"
+  ],
+  "joinCount": "10K+",
+  "joinLabel": "Aangesloten traders",
+  "cols": [
+   [
+    {
+     "quote": "Ik trade alleen met kleine lots en krijg toch gestaag rebates – het voelt als een permanente korting op de kosten 😄",
+     "name": "Emma",
+     "role": "Forex-trader",
+     "avatar": "/brand/avatars/nft-07.webp"
+    },
+    {
+     "quote": "Dacht dat het instellen ingewikkeld zou zijn, maar het was in 5 minuten klaar. UID gekoppeld en er niet meer naar omgekeken – het geld komt gewoon aan het eind van de maand in mijn wallet :v zo handig",
+     "name": "Omar",
+     "role": "MEXC-trader",
+     "avatar": "/brand/avatars/nft-10.webp"
+    },
+    {
+     "quote": "De eerste opname was best spannend, maar ik had het geld binnen 2 minuten =)) vertrouw het nu volledig. Echt betrouwbaar, niks op aan te merken.",
+     "name": "Kenji",
+     "role": "OKX-trader",
+     "avatar": "/brand/avatars/nft-13.webp"
+    },
+    {
+     "quote": "Elke rebate-uitbetaling voelt als gratis geld vinden 😂 pas nu zie ik hoeveel ik aan kosten kwijt was.",
+     "name": "Olivia",
+     "role": "XM-trader",
+     "avatar": "/brand/avatars/nft-16.webp"
+    }
+   ],
+   [
+    {
+     "quote": "Mijn favoriete onderdeel is de app die al je rebates bijhoudt – super transparant en duidelijk. De UX/UI is vlekkeloos en een plezier om te gebruiken.",
+     "name": "Mateo",
+     "role": "OKX-trader",
+     "avatar": "/brand/avatars/nft-02.webp"
+    },
+    {
+     "quote": "Verwachtte eerlijk gezegd niet veel, maar de rebates stapelen zich snel op. Direct opgenomen naar mijn OKX-wallet, zonder gedoe. Solide.",
+     "name": "Mike R.",
+     "role": "Cryptotrader",
+     "avatar": "/brand/avatars/nft-08.webp"
+    },
+    {
+     "quote": "Ik ben nieuw met traden en bang voor ingewikkelde dingen, maar de app is verrassend makkelijk. Support een berichtje gestuurd en meteen antwoord, zo lief 🥰",
+     "name": "Aisha",
+     "role": "Beginner",
+     "avatar": "/brand/avatars/nft-11.webp"
+    },
+    {
+     "quote": "Heb het al aan mijn hele groep verteld 😆 als je veel tradet en dit niet gebruikt, gooi je geld weg. Waarom een registratie met één klik laten liggen?",
+     "name": "Daniel",
+     "role": "Bybit-trader",
+     "avatar": "/brand/avatars/nft-14.webp"
+    }
+   ],
+   [
+    {
+     "quote": "Hoogste cashbackpercentage dat ik voor Bybit en OKX heb gevonden – tot 60%, automatisch en dagelijks. Transparant dashboard, snelle opname!",
+     "name": "Thomas",
+     "role": "Gebruiker wereldwijd",
+     "avatar": "/brand/avatars/nft-03.webp"
+    },
+    {
+     "quote": "Eerst dacht ik dat het oplichting was =)) maar het geld is echt en komt elke maand binnen. Opnames staan binnen een paar minuten klaar. Top!",
+     "name": "Liam",
+     "role": "Bybit-trader",
+     "avatar": "/brand/avatars/nft-06.webp"
+    },
+    {
+     "quote": "Ik scalp, dus de kosten zijn absurd. 50% terugkrijgen halveert mijn kosten vrijwel – genoeg over voor elke maand een borrel met de jongens 🍻",
+     "name": "Noah",
+     "role": "Binance-trader",
+     "avatar": "/brand/avatars/nft-09.webp"
+    },
+    {
+     "quote": "Gebruik het al 6 maanden en nog nooit één vertraging gehad. Het dashboard is overzichtelijk, je ziet precies wat je verdient. 👍",
+     "name": "David L.",
+     "role": "Gebruiker wereldwijd",
+     "avatar": "/brand/avatars/nft-12.webp"
+    },
+    {
+     "quote": "Vanuit Indonesië 🇮🇩 de beste cashback die ik tot nu toe heb geprobeerd, uitbetaling altijd op tijd. Al mijn tradingvrienden ingelicht!",
+     "name": "Sari",
+     "role": "Gebruiker wereldwijd",
+     "avatar": "/brand/avatars/nft-15.webp"
+    }
+   ]
+  ],
+  "note": "Namen en avatars zijn gewijzigd om de privacy van de beoordelaars te beschermen.",
+  "reviewsLabel": "",
+  "reviews": []
+ },
+ "blog": {
+  "h2": "Gidsen en inzichten",
+  "sub": "De nieuwste tradingtips, gidsen over rebates en marktnieuws.",
+  "links": [
+   {
+    "text": "Begin met rebates verdienen",
+    "href": "/nl/blog/guides"
+   },
+   {
+    "text": "Alle artikelen",
+    "href": "/nl/blog"
+   }
+  ],
+  "posts": [
+   {
+    "href": "/nl/crypto-deposit-memo-tag-explained",
+    "img": "https://backcom.io/media/2026/11/crypto-deposit-memo-tag-explained-thumbnail.webp",
+    "cat": "Tradingbasis",
+    "date": "01/12/2026",
+    "title": "Memo/tag bij een cryptostorting: wat het is en wat er gebeurt als u het weglaat",
+    "desc": "Een memo of tag geeft een exchange aan bij welk account een storting hoort. Deze gids laat zien welke netwerken er een gebruiken, wat er gebeurt als het ontbreekt en hoe herstel eruit kan zien."
+   },
+   {
+    "href": "/nl/oco-order-crypto-explained",
+    "img": "https://backcom.io/media/2026/11/oco-order-crypto-thumbnail.webp",
+    "cat": "Tradingbasis",
+    "date": "30/11/2026",
+    "title": "OCO-order in crypto: zo werkt one-cancels-the-other voor take-profit en stop-loss",
+    "desc": "Een OCO koppelt een take-profit-limietorder en een stop-limietorder, zodat de een de ander annuleert. Deze gids behandelt de prijsregels, een verkoop- en een koopvoorbeeld, het verschil met TP/SL bij futures en wanneer u het beter vermijdt."
+   },
+   {
+    "href": "/nl/average-entry-price-crypto-futures-formula",
+    "img": "https://backcom.io/media/2026/11/average-entry-price-crypto-futures-thumbnail.webp",
+    "cat": "Tradingbasis",
+    "date": "30/11/2026",
+    "title": "Gemiddelde instapprijs bij crypto futures: zo berekent u die bij meerdere orders",
+    "desc": "Als u een futurespositie uitbreidt, middelt de exchange elke openingsuitvoering tot één gemiddelde. Deze gids toont de lineaire en inverse formules, een DCA-voorbeeld en de fouten waardoor uw getal afwijkt van wat het scherm toont."
+   },
+   {
+    "href": "/nl/okx-funding-rate-schedule-formula",
+    "img": "https://backcom.io/media/2026/11/okx-funding-rate-thumbnail.webp",
+    "cat": "Tradingbasis",
+    "date": "30/11/2026",
+    "title": "OKX-fundingrate: afrekentijden, formule en uitgewerkte voorbeelden",
+    "desc": "OKX rekent de funding van perpetuals standaard elke 8 uur af, maar sommige contracten werken met cycli van 1, 2 of 4 uur. Deze gids loopt het schema, de formule, de automatische frequentiewijziging en wat een rebate niet dekt stap voor stap door."
+   },
+   {
+    "href": "/nl/sent-crypto-to-wrong-network-recovery",
+    "img": "https://backcom.io/media/2026/11/sent-crypto-to-wrong-network-recovery-thumbnail.webp",
+    "cat": "Gidsen",
+    "date": "30/11/2026",
+    "title": "Crypto naar het verkeerde netwerk verstuurd? Wat u kunt terugkrijgen en hoe u het voorkomt",
+    "desc": "Een transactie via het verkeerde netwerk is niet altijd verloren, maar herstel is nooit gegarandeerd en kost vaak een vergoeding. Deze gids zet de gevallen op een rij, toont gepubliceerde kosten en bevat een checklist voor het versturen."
+   },
+   {
+    "href": "/nl/sideways-market-forex-spot-range-trade",
+    "img": "https://backcom.io/media/2026/11/what-is-a-sideways-market-thumbnail.webp",
+    "cat": "Tradingbasis",
+    "date": "29/11/2026",
+    "title": "Zijwaartse markt in Forex: zo herkent u een range en 3 manieren om erin te traden",
+    "desc": "Een zijwaartse markt is een periode waarin de koers tussen een plafond en een bodem beweegt zonder nieuwe hoogte- of laagtepunten te maken. Deze gids laat zien hoe u er een herkent en vergelijkt drie manieren om erin te traden aan de hand van een EUR/USD-range van 39 candles."
+   },
+   {
+    "href": "/nl/bingx-vs-bitget-fees-comparison",
+    "img": "https://backcom.io/media/2026/11/bingx-vs-bitget-fees-thumbnail.webp",
+    "cat": "Inzicht",
+    "date": "29/11/2026",
+    "title": "BingX versus Bitget-kosten: maker-, taker- en perpetual-futurestarieven vergeleken",
+    "desc": "BingX en Bitget beginnen allebei bij 0.1% op spot, maar hun futurestarieven, VIP-niveaus en kortingen verschillen. Deze gids zet beide gepubliceerde schema’s naast elkaar en rekent een maand van 1,000,000 USDT door op elk van beide."
+   },
+   {
+    "href": "/nl/gate-vs-mexc-fees-comparison",
+    "img": "https://backcom.io/media/2026/11/gate-vs-mexc-fees-thumbnail.webp",
+    "cat": "Inzicht",
+    "date": "28/11/2026",
+    "title": "Gate versus MEXC-kosten: spot, futures en kortingsprogramma’s vergeleken",
+    "desc": "MEXC hanteert makers zonder kosten en een MX-korting van 20%, terwijl Gate een basistarief van 0.1% op spot publiceert met een GT-korting en VIP-niveaus. Deze gids zet beide schema’s naast elkaar en rekent een maand van 1,000,000 USDT door op elk van beide."
+   },
+   {
+    "href": "/nl/how-to-calculate-roe-futures-crypto",
+    "img": "https://backcom.io/media/2026/11/how-to-calculate-roe-futures-thumbnail.webp",
+    "cat": "Tradingbasis",
+    "date": "28/11/2026",
+    "title": "Zo berekent u de ROE die futurestraders zien: formule en voorbeelden met hefboom",
+    "desc": "ROE toont uw futureswinst als percentage van de margin die u hebt ingelegd, niet van de positiegrootte. Deze gids geeft de formule, uitgewerkte BTC-voorbeelden bij verschillende hefboomniveaus en de effecten van kosten en liquidatie die het getal veranderen."
+   }
+  ]
+ },
+ "faq": {
+  "h2": "Veelgestelde vragen",
+  "sub": "Vind hier de antwoorden die u nodig hebt.",
+  "contacts": [
+   {
+    "href": "https://t.me/SP_BackComTrader",
+    "title": "Telegram",
+    "desc": "24/7 support – reactie binnen enkele minuten",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 4 3 11l6 2 2 6 3-4 5 4 2-15ZM9 13l9-7\"></path></svg>"
+   },
+   {
+    "href": "https://wa.me/qr/7RCHRXO2AWDYB1",
+    "title": "WhatsApp",
+    "desc": "Stuur het BackComTrader-team direct een bericht",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v11H8l-4 4V5Z\"></path></svg>"
+   },
+   {
+    "href": "mailto:support%40backcom.io",
+    "title": "backcomtrader.vn@gmail.com",
+    "desc": "Stuur een e-mail naar ons supportteam",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 6h18v12H3zm0 0 9 7 9-7\"></path></svg>"
+   }
+  ],
+  "items": [
+   {
+    "q": "Is BackComTrader betrouwbaar?",
+    "a": "<p>BackComTrader is een van de toonaangevende rebatediensten voor Forex en crypto op de markt, vertrouwd door tienduizenden traders, met de hoogst mogelijke rebates – automatisch, transparant en betrouwbaar. Lees echte klantbeoordelingen en overtuig u zelf van de kwaliteit.</p>"
+   },
+   {
+    "q": "Welke rebatetarieven biedt BackComTrader?",
+    "a": "<p>Bij Forex tot 100% van de IB-commissie die de broker per lot betaalt; bij crypto tot 60% van de handelskosten – afhankelijk van de broker en het accounttype. Het exacte tarief van elke broker staat in de brokerlijst en de rebatecalculator op deze pagina.</p>"
+   },
+   {
+    "q": "Waarom rebates ontvangen via BackComTrader?",
+    "a": "<p>U bespaart automatisch tot 60% op handelskosten. Een voorbeeld: 100 USDT aan kosten – zonder Backcom bent u alles kwijt; met Backcom krijgt u 50–60 terug, dus uw werkelijke kosten bedragen slechts 40–50. Rebates worden automatisch bijgeschreven en u kunt ze op elk moment opnemen. Ondersteunt Binance, Bybit, OKX, BingX… transparant, permanent, zonder verborgen kosten.</p>"
+   },
+   {
+    "q": "Wat is een rebate (Backcom)?",
+    "a": "<p>Een rebate (backcom, rebates) is geld dat u terugkrijgt op basis van uw handelsvolume. Elke order bij een crypto- of Forex-broker brengt kosten met zich mee; de broker betaalt een deel daarvan als commissie aan de Introducing Broker (IB), en BackComTrader geeft het grootste deel daarvan aan u terug – automatisch, transparant en levenslang.</p>"
+   },
+   {
+    "q": "Heeft het ontvangen van rebates invloed op de spread of de handelsvoorwaarden?",
+    "a": "<p>Nee. Een rebate is de teruggegeven IB-commissie. De spread, de hefboom, de uitvoeringssnelheid en alle andere handelsvoorwaarden bij uw broker blijven precies hetzelfde. U kunt er alleen op vooruitgaan; u verliest niets.</p>"
+   },
+   {
+    "q": "Waar en wanneer worden rebates uitbetaald?",
+    "a": "<p>Rebates worden volgens een vast schema automatisch bijgeschreven in uw BackComTrader-wallet (veel brokers betalen dagelijks uit). U kunt alles transparant volgen en op elk moment opnemen.</p>"
+   },
+   {
+    "q": "Hoe volg ik mijn rebates?",
+    "a": "<p>De BackComTrader-app en het dashboard tonen uw rebates transparant per broker en per trade – u weet altijd precies hoeveel u ontvangt en wanneer.</p>"
+   },
+   {
+    "q": "Hoe ontvang ik rebates?",
+    "a": "<p>Er zijn twee hoofdwegen: (1) Nog geen brokeraccount – open een nieuw account via de referrallink van BackComTrader of voer de referralcode in bij het registreren. (2) Al een account – stap met uw REF/partner (IB) over naar BackComTrader (verschilt per broker; sommige vereisen contact met support). Zie de gedetailleerde handleidingen per broker onder “Exchangelijst” op de homepage.</p>"
+   },
+   {
+    "q": "Hoe lang ontvang ik rebates?",
+    "a": "<p>Registreer en activeer één keer en u ontvangt levenslange rebates op elke trade in het gekoppelde account, zolang het actief blijft. Rebates stoppen alleen als de broker zijn IB-programma beëindigt (zeer zeldzaam). Eén keer registreren – voor altijd verdienen.</p>"
+   },
+   {
+    "q": "Zijn er extra kosten voor de registratie?",
+    "a": "<p>Het is volledig gratis: geen verborgen kosten en geen voorwaarden die van invloed zijn op uw account, uw trades of uw geld.</p>"
+   },
+   {
+    "q": "Welke brokers ondersteunt BackComTrader?",
+    "a": "<p>Crypto: Binance, OKX, Bybit, BingX, Bitget, MEXC, Gate.io, Kucoin en nog veel meer. Forex: Exness, XM, Vantage, HFM en andere grote brokers – in totaal 19 brokers en exchanges.</p>"
+   },
+   {
+    "q": "Kan ik rebates krijgen als ik al een brokeraccount heb?",
+    "a": "<p>Ja. Stap gewoon met uw IB-partner over naar BackComTrader (voor Forex) of koppel uw UID (voor crypto), of open een nieuw account via BackComTrader. Voor elke broker hebben we gedetailleerde handleidingen.</p>"
+   },
+   {
+    "q": "Heb ik veel kapitaal of een minimumvolume nodig om rebates te ontvangen?",
+    "a": "<p>Nee. BackComTrader vereist geen minimaal handelsvolume – u verdient rebates vanaf uw allereerste trade, of u nu weinig of veel tradet.</p>"
+   },
+   {
+    "q": "Wat is het verschil tussen crypto-rebates en Forex-rebates?",
+    "a": "<p>Bij crypto geeft BackComTrader tot 60% van de handelskosten terug; bij Forex tot 100% van de IB-commissie (afhankelijk van de broker en het accounttype). Beide zijn automatisch, transparant en levenslang.</p>"
+   }
+  ],
+  "more": "Toon nog 8 vragen"
+ },
+ "partner": {
+  "h2a": "Word partner van",
+  "h2b": "BackComTrader",
+  "p": "Werk met ons samen en breng echte waarde naar de tradercommunity – om samen te groeien.",
+  "ctas": [
+   {
+    "text": "Neem nu contact met ons op",
+    "href": "/nl/contact-us"
+   },
+   {
+    "text": "Partnerprogramma",
+    "href": "/nl/partner"
+   }
+  ],
+  "note": "Voor IB’s, KOL’s, tradercommunity’s en brokers.",
+  "achvLabel": "Partnerprestaties",
+  "achv": [
+   {
+    "img": "/brand/users-3d.webp",
+    "b": "10K+ traders",
+    "s": "vertrouwen op BackComTrader",
+    "year": ""
+   },
+   {
+    "img": "/brand/handshake-3d.webp",
+    "b": "Officiële partner",
+    "s": "van toonaangevende Forex-brokers",
+    "year": ""
+   },
+   {
+    "img": "/brand/trophy-3d.webp",
+    "b": "Top Exness-partner",
+    "s": "sinds 2024",
+    "year": "2024"
+   }
+  ],
+  "foot": [
+   "Partnerprestaties",
+   "10+ partnerbrokers"
+  ],
+  "logos": [
+   {
+    "src": "/brokers/wide/exness.svg",
+    "h": 12
+   },
+   {
+    "src": "/brokers/wide/xm.svg",
+    "h": 12
+   },
+   {
+    "src": "/brokers/wide/vantage.png",
+    "h": 15
+   },
+   {
+    "src": "/brokers/wide/hfm.png",
+    "h": 19
+   },
+   {
+    "src": "/brokers/wide/ecmarkets.png",
+    "h": 18
+   },
+   {
+    "src": "/brokers/wide/icmarkets.png",
+    "h": 12
+   },
+   {
+    "src": "/brokers/wide/vtmarkets.png",
+    "h": 14
+   },
+   {
+    "src": "/brokers/wide/ultima.png",
+    "h": 15
+   },
+   {
+    "src": "/brokers/wide/tickmill.png",
+    "h": 11
+   },
+   {
+    "src": "/brokers/wide/tmgm.png",
+    "h": 11
+   }
+  ],
+  "quick": [
+   {
+    "text": "Bekijk alle promoties",
+    "href": "/nl/bonus"
+   }
+  ],
+  "quickLabel": "Snelle links"
+ },
+ "tools": {
+  "h2": "Tradingtools",
+  "more": {
+   "text": "Toon meer",
+   "href": "/nl/tools"
+  },
+  "items": [
+   {
+    "text": "Openingstijden Forex-markt: live sessieklok",
+    "href": "/nl/tools/forex-market-hours"
+   },
+   {
+    "text": "Calculator voor positiegrootte – de 1%-risicoregel",
+    "href": "/nl/tools/position-size-calculator"
+   },
+   {
+    "text": "Economische kalender vandaag – in uw lokale tijd",
+    "href": "/nl/tools/economic-calendar"
+   },
+   {
+    "text": "Candlestickpatronen – flashcards voor 44 candlestick- en 9 grafiekpatronen",
+    "href": "/nl/tools/candlestick-patterns"
+   },
+   {
+    "text": "Crypto Fear & Greed-index vandaag",
+    "href": "/nl/tools/fear-greed-index"
+   },
+   {
+    "text": "Forex-rebatevergelijking 2026 – rebates per lot per broker",
+    "href": "/nl/so-sanh-hoan-phi-cac-san"
+   },
+   {
+    "text": "Controleer of uw account onder BackComTrader valt",
+    "href": "/nl/tools/account-checker"
+   }
+  ]
+ },
+ "calc": {
+  "eyebrow": "Rebatecalculator",
+  "title": "Hoeveel loopt u elke maand mis?",
+  "sub": "Kies uw broker en vul uw handelsvolume in om te zien hoeveel u terug zou moeten krijgen.",
+  "feeForex": 7,
+  "feeCrypto": 0.0005,
+  "labelForex": "Verhandelde lots / maand",
+  "labelCrypto": "Handelsvolume / maand",
+  "suffixForex": "lots",
+  "barForex": "Uw rebatetarief",
+  "tileForex": "Rebate / maand",
+  "lossMonth": "U loopt elke maand mis",
+  "lossYear": "U loopt elk jaar mis",
+  "brokers": [
+   {
+    "name": "OKX",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/okx?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-okx",
+    "logo": "https://backcom.io/wp-content/uploads/2025/06/okx-logo-300x300.png"
+   },
+   {
+    "name": "Bybit",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/bybit?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bybit",
+    "logo": "https://backcom.io/wp-content/uploads/2025/07/bybit-logo-white-1-300x300.png"
+   },
+   {
+    "name": "BingX",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/bingx?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bingx",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/bingx-300x300.png"
+   },
+   {
+    "name": "Binance",
+    "market": "crypto",
+    "rebate": 30,
+    "perLot": null,
+    "url": "https://go.backcom.io/binance?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-binance",
+    "logo": "https://backcom.io/wp-content/uploads/2025/06/binance-square-300x300.png"
+   },
+   {
+    "name": "Bitget",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/bitget?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bitget",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/bitget-300x300.png"
+   },
+   {
+    "name": "MEXC",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/mexc?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-mexc",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/mexc-square-300x300.png"
+   },
+   {
+    "name": "Gate.io",
+    "market": "crypto",
+    "rebate": 60,
+    "perLot": null,
+    "url": "https://go.backcom.io/gate?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-gate-io",
+    "logo": "https://backcom.io/wp-content/uploads/2025/12/gateio-300x300.png"
+   },
+   {
+    "name": "Kucoin",
+    "market": "crypto",
+    "rebate": 60,
+    "perLot": null,
+    "url": "https://go.backcom.io/kucoin?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-kucoin",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/kucoin-square-300x300.png"
+   },
+   {
+    "name": "Bitunix",
+    "market": "crypto",
+    "rebate": 60,
+    "perLot": null,
+    "url": "https://go.backcom.io/bitunix?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bitunix",
+    "logo": "https://backcom.io/wp-content/uploads/2026/09/bitunix-icon.png"
+   },
+   {
+    "name": "Exness",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 7.96,
+    "url": "https://one.toexness.com/a/bc1000",
+    "logo": "https://backcom.io/wp-content/uploads/2026/01/exness.jpeg"
+   },
+   {
+    "name": "XM",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18,
+    "url": "/nl/go/xm",
+    "logo": "https://backcom.io/wp-content/uploads/2025/12/xm.png"
+   },
+   {
+    "name": "Vantage",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18,
+    "url": "/nl/go/vantage",
+    "logo": "https://backcom.io/wp-content/uploads/2026/03/idQAXq_VIl_logos.jpeg"
+   },
+   {
+    "name": "HFM",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18,
+    "url": "https://go.backcom.io/hfmmarkup?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-hfm",
+    "logo": "https://backcom.io/wp-content/uploads/2025/05/hfm.jpg"
+   },
+   {
+    "name": "ECMarkets",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 38,
+    "url": "https://go.backcom.io/ecmarkets?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-ecmarkets",
+    "logo": "https://backcom.io/wp-content/uploads/2026/04/ec-markets.jpeg"
+   },
+   {
+    "name": "IC Markets",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 4,
+    "url": "https://go.backcom.io/icmarkets?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-icmarkets",
+    "logo": "https://backcom.io/wp-content/uploads/2026/08/ICMarkets.png"
+   },
+   {
+    "name": "VTMarkets",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 12.8,
+    "url": "https://go.backcom.io/vtmarkets?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-vtmarkets",
+    "logo": "https://backcom.io/wp-content/uploads/2026/04/vtmarkets.png"
+   },
+   {
+    "name": "Ultima",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 22.4,
+    "url": "https://go.backcom.io/ultima?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-ultima",
+    "logo": "https://backcom.io/wp-content/uploads/2025/12/ultima.jpeg"
+   },
+   {
+    "name": "Tickmill",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 16,
+    "url": "https://go.backcom.io/tickmill?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-tickmill",
+    "logo": "https://backcom.io/media/2026/11/tickmill-logo.webp"
+   },
+   {
+    "name": "TMGM",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18.4,
+    "url": "https://go.backcom.io/tmgm-standard?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-tmgm",
+    "logo": "https://backcom.io/media/2026/11/tmgm-logo.webp"
+   }
+  ]
+ },
+ "calcUi": {
+  "copy": "Kopiëren",
+  "copied": "Gekopieerd",
+  "more": "Toon meer",
+  "allExchanges": "Alle exchanges",
+  "consult": "Vraag een gratis consult aan",
+  "calcBroker": "Kies een broker",
+  "calcMonth": "Per maand",
+  "calcYear": "Per jaar",
+  "calcCta": "Begin met rebates verdienen",
+  "perLot": "/lot",
+  "faqCta": "Nog vragen?",
+  "stats": "Echte cijfers",
+  "readMore": "Lees",
+  "allPosts": "Alle artikelen",
+  "allBonus": "Alle promoties",
+  "quick": "Snelle links",
+  "heroSub": "Ontvang tot 100% van de IB-commissie terug op Forex en tot 60% van de handelskosten bij crypto met de partnercodes van BackComTrader – automatisch, transparant en levenslang."
+ },
+ "ex": {
+  "title": "Kies uw broker",
+  "sub": "Registreer u bij een broker met de partnercode van BackComTrader en ontvang tot 100% van de IB-commissie terug, dagelijks automatisch uitbetaald.",
+  "tabs": [
+   {
+    "key": "forex",
+    "label": "Forex"
+   },
+   {
+    "key": "crypto",
+    "label": "Crypto"
+   }
+  ],
+  "note": {
+   "html": "<b>Opmerking:</b> BackComTrader is een onafhankelijke rebate-intermediair; wij zetten niet aan tot beleggen en beloven geen rendement. Als wereldwijd platform bent u zelf verantwoordelijk voor de naleving van de wetten van uw land van verblijf. Handelen in crypto en Forex brengt aanzienlijke risico’s met zich mee.",
+   "more": "/nl/risk-disclaimer",
+   "moreText": "Meer informatie"
+  },
+  "groups": [
+   {
+    "market": "crypto",
+    "cards": [
+     {
+      "name": "OKX",
+      "href": "/nl/exchange/okx",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/06/okx-logo-300x300.png",
+       "webp": null,
+       "alt": "OKX"
+      },
+      "rating": "4.8",
+      "joined": "1,210 + aangesloten",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "VIPBACKCOM",
+       "url": "https://www.okx.com/join/VIPBACKCOM",
+       "label": "Referralcode:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Automatische rebates:",
+        "val": "20% per uur",
+        "hi": false
+       },
+       {
+        "label": "Wekelijkse rebates:",
+        "val": "30% op maandag",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Rebates:",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "Dagelijks",
+       "method": "Account bij de exchange",
+       "minimum": "Geen minimum",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Registreren",
+        "href": "https://go.backcom.io/okx?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-okx",
+        "primary": true
+       },
+       {
+        "text": "Handleiding",
+        "href": "/nl/exchange/okx",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Registreer uw OKX-account via de referrallink van BackComTrader (referralcode: <strong>VIPBACKCOM</strong>).",
+          "Voltooi indien nodig de KYC (identiteitsverificatie) bij OKX.",
+          "Koppel de UID van uw account in de BackComTrader-app, zodat elke trade wordt gevolgd.",
+          "Stort en trade zoals u gewend bent – uw OKX-rebates worden automatisch bijgeschreven."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Open de <strong>Reconnect Users</strong>-link van BackComTrader en log in met het OKX-account dat u al gebruikt om het aan BackComTrader te koppelen:<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Reconnect Users-link</span><span class=\"bc-cf-val\"><a href=\"https://okx.com/ul/f1IP61?channelId=25832986&amp;rebindCode=S1XU7W3K\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"okx\" data-track-link=\"rebind\">okx.com/ul/f1IP61?channelId=25832986&amp;rebindCode=S1XU7W3K</a></span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"https://okx.com/ul/f1IP61?channelId=25832986&amp;rebindCode=S1XU7W3K\" data-done=\"Gekopieerd\" aria-label=\"Kopiëren: Reconnect Users-link\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "Wacht na het koppelen op de goedkeuring van OKX – goedkeuringen komen meestal rond <strong>15:00 UTC</strong> binnen.",
+          "Koppel de UID van uw account in de BackComTrader-app, zodat elke trade wordt gevolgd.",
+          "Trade zoals u gewend bent – rebates beginnen zich op te bouwen zodra de koppeling is bevestigd."
+         ]
+        }
+       ],
+       "note": "<strong>Opmerking:</strong> Registreert u zich via een browser, open dan een <strong>incognitotabblad</strong>, zodat de referrallink niet verloren gaat. Het beste is om bij het registreren de referralcode “<strong>VIPBACKCOM</strong>” in te voeren.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Bybit",
+      "href": "/nl/exchange/bybit",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/07/bybit-logo-white-1-300x300.png",
+       "webp": null,
+       "alt": "Bybit"
+      },
+      "rating": "4.8",
+      "joined": "1,000 + aangesloten",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "VIPBACKCOM",
+       "url": "https://partner.bybit.com/b/VIPBACKCOM",
+       "label": "Referralcode:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Automatische rebates:",
+        "val": "—",
+        "hi": false
+       },
+       {
+        "label": "Wekelijkse rebates:",
+        "val": "50% op maandag",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Rebates:",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "Elke maandag",
+       "method": "Account bij de exchange",
+       "minimum": "Geen minimum",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Registreren",
+        "href": "https://go.backcom.io/bybit?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bybit",
+        "primary": true
+       },
+       {
+        "text": "Handleiding",
+        "href": "/nl/exchange/bybit",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Registreer uw Bybit-account via de referrallink van BackComTrader (referralcode: <strong>VIPBACKCOM</strong>).",
+          "Voltooi indien nodig de KYC (identiteitsverificatie) bij Bybit.",
+          "Koppel de UID van uw account in de BackComTrader-app, zodat elke trade wordt gevolgd.",
+          "Stort en trade zoals u gewend bent – uw Bybit-rebates worden automatisch bijgeschreven."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Registreer een nieuw Bybit-account met <strong>een nieuw e-mailadres</strong> via <a href=\"https://go.backcom.io/bybit?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-bybit\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"bybit\" data-track-link=\"have\">de link van BackComTrader</a> (referralcode: <strong>VIPBACKCOM</strong>).",
+          "Draag uw KYC (identiteitsverificatie) over van uw oude Bybit-account naar het nieuwe.",
+          "Koppel de UID van uw account in de BackComTrader-app, zodat elke trade wordt gevolgd.",
+          "Trade zoals u gewend bent – rebates beginnen zich op te bouwen zodra de koppeling is bevestigd."
+         ]
+        }
+       ],
+       "note": "<strong>Opmerking:</strong> Registreert u zich via een browser, open dan een <strong>incognitotabblad</strong>, zodat de referrallink niet verloren gaat. Het beste is om bij het registreren de referralcode “<strong>VIPBACKCOM</strong>” in te voeren.",
+       "haveCodes": [
+        "VIPBACKCOM"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "BingX",
+      "href": "/nl/exchange/bingx",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/bingx-300x300.png",
+       "webp": null,
+       "alt": "BingX"
+      },
+      "rating": "4.6",
+      "joined": "490 + aangesloten",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "DEQWVR0B",
+       "url": "https://bingx.com/invite/DEQWVR0B/",
+       "label": "Referralcode:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Automatische rebates:",
+        "val": "50% dagelijks",
+        "hi": false
+       },
+       {
+        "label": "Wekelijkse rebates:",
+        "val": "—",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Rebates:",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "Dagelijks",
+       "method": "Account bij de exchange",
+       "minimum": "Geen minimum",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Registreren",
+        "href": "https://go.backcom.io/bingx?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bingx",
+        "primary": true
+       },
+       {
+        "text": "Handleiding",
+        "href": "/nl/exchange/bingx",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Registreer uw BingX-account via de referrallink van BackComTrader (referralcode: <strong>DEQWVR0B</strong>).",
+          "Voltooi indien nodig de KYC (identiteitsverificatie) bij BingX.",
+          "Koppel de UID van uw account in de BackComTrader-app, zodat elke trade wordt gevolgd.",
+          "Stort en trade zoals u gewend bent – uw BingX-rebates worden automatisch bijgeschreven."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Registreer een nieuw BingX-account met <strong>een nieuw e-mailadres</strong> via <a href=\"https://go.backcom.io/bingx?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-bingx\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"bingx\" data-track-link=\"have\">de link van BackComTrader</a> (referralcode: <strong>DEQWVR0B</strong>).",
+          "Draag uw KYC (identiteitsverificatie) over van uw oude BingX-account naar het nieuwe.",
+          "Koppel de UID van uw account in de BackComTrader-app, zodat elke trade wordt gevolgd.",
+          "Trade zoals u gewend bent – rebates beginnen zich op te bouwen zodra de koppeling is bevestigd."
+         ]
+        }
+       ],
+       "note": "<strong>Opmerking:</strong> Registreert u zich via een browser, open dan een <strong>incognitotabblad</strong>, zodat de referrallink niet verloren gaat. Het beste is om bij het registreren de referralcode “<strong>DEQWVR0B</strong>” in te voeren.",
+       "haveCodes": [
+        "DEQWVR0B"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Binance",
+      "href": "/nl/exchange/binance",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/06/binance-square-300x300.png",
+       "webp": null,
+       "alt": "Binance"
+      },
+      "rating": "4.8",
+      "joined": "1,480 + aangesloten",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "BCVIP",
+       "url": "https://www.binance.com/join?ref=BCVIP",
+       "label": "Referralcode:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Automatische rebates:",
+        "val": "—",
+        "hi": false
+       },
+       {
+        "label": "Wekelijkse rebates:",
+        "val": "30% op maandag",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Rebates:",
+       "val": "tot 30%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "Elke maandag",
+       "method": "Account bij de exchange",
+       "minimum": "Geen minimum",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Registreren",
+        "href": "https://go.backcom.io/binance?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-binance",
+        "primary": true
+       },
+       {
+        "text": "Handleiding",
+        "href": "/nl/exchange/binance",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Registreer uw Binance-account via de referrallink van BackComTrader (referralcode: <strong>BCVIP</strong>).",
+          "Voltooi indien nodig de KYC (identiteitsverificatie) bij Binance.",
+          "Koppel de UID van uw account in de BackComTrader-app, zodat elke trade wordt gevolgd.",
+          "Stort en trade zoals u gewend bent – uw Binance-rebates worden automatisch bijgeschreven."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ul",
+         "items": [
+          "<strong>Account dat in de afgelopen 30 dagen is geregistreerd</strong>, nog zonder storting, trades of referralcode: open <a href=\"https://www.binance.com/en/activity/referral/bind-ref\" target=\"_blank\" rel=\"nofollow noopener\">de pagina van Binance voor het koppelen van een referral</a> en voer <strong>BCVIP</strong> in – een nieuw account is niet nodig.",
+          "<strong>Account ouder dan 90 dagen</strong> dat nooit een referrer heeft gehad en de afgelopen 90 dagen niet is gebruikt om te traden: log in via <a href=\"https://go.backcom.io/binance?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-binance\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"binance\" data-track-link=\"have\">de link van BackComTrader</a> en tik op <strong>Bind Now</strong>.",
+          "<strong>Elk ander geval:</strong> Binance staat niet toe dat een bestaande referrer wordt gewijzigd, en bij een nieuw account met dezelfde ID kan Binance de rebates annuleren. Stuur BackComTrader een bericht voordat u iets anders doet.",
+          "Zodra de koppeling is gelegd: koppel de UID van uw account in de BackComTrader-app, zodat elke trade wordt gevolgd."
+         ]
+        }
+       ],
+       "note": "<strong>Opmerking:</strong> Registreert u zich via een browser, open dan een <strong>incognitotabblad</strong>, zodat de referrallink niet verloren gaat. Het beste is om bij het registreren de referralcode “<strong>BCVIP</strong>” in te voeren.",
+       "haveCodes": [
+        "BCVIP"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Bitget",
+      "href": "/nl/exchange/bitget",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/bitget-300x300.png",
+       "webp": null,
+       "alt": "Bitget"
+      },
+      "rating": "4.6",
+      "joined": "740 + aangesloten",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "backcom50",
+       "url": "https://partner.bitget.com/bg/backcom50",
+       "label": "Referralcode:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Automatische rebates:",
+        "val": "20% dagelijks",
+        "hi": false
+       },
+       {
+        "label": "Wekelijkse rebates:",
+        "val": "30% op maandag",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Rebates:",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "Dagelijks",
+       "method": "Account bij de exchange",
+       "minimum": "Geen minimum",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Registreren",
+        "href": "https://go.backcom.io/bitget?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bitget",
+        "primary": true
+       },
+       {
+        "text": "Handleiding",
+        "href": "/nl/exchange/bitget",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Registreer uw Bitget-account via de referrallink van BackComTrader (referralcode: <strong>BACKCOM50</strong>).",
+          "Voltooi indien nodig de KYC (identiteitsverificatie) bij Bitget.",
+          "Koppel de UID van uw account in de BackComTrader-app, zodat elke trade wordt gevolgd.",
+          "Stort en trade zoals u gewend bent – uw Bitget-rebates worden automatisch bijgeschreven."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Eerder geregistreerde accounts zijn meestal aan een andere referrer gekoppeld – in de meeste gevallen hebt u een nieuw Bitget-account nodig via de link van BackComTrader (code: <strong>BACKCOM50</strong>) met een nieuw e-mailadres.",
+          "Voltooi de KYC met uw nationale identiteitskaart / rijbewijs / paspoort.",
+          "Stuur uw Bitget-UID naar BackComTrader-support, zodat wij kunnen bevestigen dat het account correct is gekoppeld.",
+          "Trade zoals u gewend bent – rebates beginnen zich op te bouwen zodra de koppeling is bevestigd."
+         ]
+        }
+       ],
+       "note": "<strong>Opmerking:</strong> Registreert u zich via een browser, open dan een <strong>incognitotabblad</strong>, zodat de referrallink niet verloren gaat. Het beste is om bij het registreren de referralcode “<strong>BACKCOM50</strong>” in te voeren.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "MEXC",
+      "href": "/nl/exchange/mexc",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/mexc-square-300x300.png",
+       "webp": null,
+       "alt": "MEXC"
+      },
+      "rating": "4.4",
+      "joined": "580 + aangesloten",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "mexc-backcomio",
+       "url": "https://www.mexc.com/acquisition/custom-sign-up?shareCode=mexc-backcomio",
+       "label": "Referralcode:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Automatische rebates:",
+        "val": "20% dagelijks",
+        "hi": false
+       },
+       {
+        "label": "Wekelijkse rebates:",
+        "val": "30% op maandag",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Rebates:",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "Dagelijks",
+       "method": "Account bij de exchange",
+       "minimum": "Geen minimum",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Registreren",
+        "href": "https://go.backcom.io/mexc?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-mexc",
+        "primary": true
+       },
+       {
+        "text": "Handleiding",
+        "href": "/nl/exchange/mexc",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Registreer uw MEXC-account via de referrallink van BackComTrader (referralcode: <strong>mexc-backcomio</strong>).",
+          "Voltooi indien nodig de KYC (identiteitsverificatie) bij MEXC.",
+          "Koppel de UID van uw account in de BackComTrader-app, zodat elke trade wordt gevolgd.",
+          "Stort en trade zoals u gewend bent – uw MEXC-rebates worden automatisch bijgeschreven."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ul",
+         "items": [
+          "<strong>Account dat in de afgelopen 30 dagen is geregistreerd</strong> en nog geen referrer heeft: ga naar Help Center → <a href=\"https://www.mexc.com/support/bind-inviter\" target=\"_blank\" rel=\"nofollow noopener\">Self-Service Referrer Linking</a>, voer <strong>mexc-backcomio</strong> in, tik op <strong>Confirm Linking</strong> en controleer daarna My Invites → My Referrer. Mislukt het, neem dan vóór dag 30 contact op met MEXC-support.",
+          "<strong>Ouder account, of een account dat al een referrer heeft:</strong> registreer een tweede MEXC-account via <a href=\"https://go.backcom.io/mexc?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-mexc\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"mexc\" data-track-link=\"have\">de link van BackComTrader</a> met een ander e-mailadres of telefoonnummer en voltooi de KYC met uw eigen identiteitsbewijs (MEXC staat maximaal 2 geverifieerde accounts per persoon toe). Verplaats uw tegoeden en trade op het nieuwe account.",
+          "Koppel de UID van uw account in de BackComTrader-app, zodat elke trade wordt gevolgd."
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>Opmerking:</strong> Trade niet tussen uw eigen twee MEXC-accounts."
+        }
+       ],
+       "note": "<strong>Opmerking:</strong> Registreert u zich via een browser, open dan een <strong>incognitotabblad</strong>, zodat de referrallink niet verloren gaat. Het beste is om bij het registreren de referralcode “<strong>mexc-backcomio</strong>” in te voeren.",
+       "haveCodes": [
+        "mexc-backcomio"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Gate.io",
+      "href": "/nl/exchange/gate-io",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/12/gateio-300x300.png",
+       "webp": null,
+       "alt": "Gate.io"
+      },
+      "rating": "4.6",
+      "joined": "430 + aangesloten",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "BACKCOMTRADER",
+       "url": "https://www.gate.com/share/BCGLOBAL",
+       "label": "Referralcode:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Automatische rebates:",
+        "val": "20% dagelijks",
+        "hi": false
+       },
+       {
+        "label": "Wekelijkse rebates:",
+        "val": "40% op maandag",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Rebates:",
+       "val": "60%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "Dagelijks",
+       "method": "Account bij de exchange",
+       "minimum": "Geen minimum",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Registreren",
+        "href": "https://go.backcom.io/gate?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-gate-io",
+        "primary": true
+       },
+       {
+        "text": "Handleiding",
+        "href": "/nl/exchange/gate-io",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Registreer uw Gate.io-account via de referrallink van BackComTrader (referralcode: <strong>BACKCOMTRADER</strong>).",
+          "Voltooi indien nodig de KYC (identiteitsverificatie) bij Gate.io.",
+          "Koppel de UID van uw account in de BackComTrader-app, zodat elke trade wordt gevolgd.",
+          "Stort en trade zoals u gewend bent – uw Gate.io-rebates worden automatisch bijgeschreven."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Gate staat niet toe dat na de registratie een referrer wordt toegevoegd of gewijzigd. Registreer een nieuw Gate-account via <a href=\"https://go.backcom.io/gate?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-gate-io\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"gate-io\" data-track-link=\"have\">de link van BackComTrader</a> (referralcode: <strong>BACKCOMTRADER</strong>) met een ander e-mailadres of telefoonnummer.",
+          "Voltooi de KYC op het nieuwe account. Wijst Gate dit af omdat uw identiteitsbewijs al op het oude account is gebruikt: neem alle tegoeden op, verwijder het oude account (Account Center → Security → Manage Account → Delete Account) en voltooi de KYC opnieuw.",
+          "Koppel de UID van uw account in de BackComTrader-app, zodat elke trade wordt gevolgd."
+         ]
+        }
+       ],
+       "note": "<strong>Opmerking:</strong> Registreert u zich via een browser, open dan een <strong>incognitotabblad</strong>, zodat de referrallink niet verloren gaat. Het beste is om bij het registreren de referralcode “<strong>BACKCOMTRADER</strong>” in te voeren.",
+       "haveCodes": [
+        "BACKCOMTRADER"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Kucoin",
+      "href": "/nl/exchange/kucoin",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/kucoin-square-300x300.png",
+       "webp": null,
+       "alt": "Kucoin"
+      },
+      "rating": "4.6",
+      "joined": "370 + aangesloten",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "VIPBACKCOM",
+       "url": "https://www.kucoin.com/r/af/VIPBACKCOM",
+       "label": "Referralcode:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Automatische rebates:",
+        "val": "60% dagelijks",
+        "hi": false
+       },
+       {
+        "label": "Wekelijkse rebates:",
+        "val": "—",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Rebates:",
+       "val": "60%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "Dagelijks",
+       "method": "Account bij de exchange",
+       "minimum": "Geen minimum",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Registreren",
+        "href": "https://go.backcom.io/kucoin?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-kucoin",
+        "primary": true
+       },
+       {
+        "text": "Handleiding",
+        "href": "/nl/exchange/kucoin",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Registreer uw Kucoin-account via de referrallink van BackComTrader (referralcode: <strong>VIPBACKCOM</strong>).",
+          "Voltooi indien nodig de KYC (identiteitsverificatie) bij Kucoin.",
+          "Koppel de UID van uw account in de BackComTrader-app, zodat elke trade wordt gevolgd.",
+          "Stort en trade zoals u gewend bent – uw Kucoin-rebates worden automatisch bijgeschreven."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Registreer een nieuw KuCoin-account met <strong>een nieuw e-mailadres</strong> via <a href=\"https://go.backcom.io/kucoin?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-kucoin\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"kucoin\" data-track-link=\"have\">de link van BackComTrader</a> (referralcode: <strong>VIPBACKCOM</strong>).",
+          "Voltooi de KYC (identiteitsverificatie) op het nieuwe account.",
+          "Koppel de UID van uw account in de BackComTrader-app, zodat elke trade wordt gevolgd.",
+          "Trade zoals u gewend bent – rebates beginnen zich op te bouwen zodra de koppeling is bevestigd."
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>Opmerking:</strong> KuCoin staat één geverifieerd account per identiteitsdocument toe. Wordt de KYC op het nieuwe account afgewezen, neem dan contact op met KuCoin-support."
+        }
+       ],
+       "note": "<strong>Opmerking:</strong> Registreert u zich via een browser, open dan een <strong>incognitotabblad</strong>, zodat de referrallink niet verloren gaat. Het beste is om bij het registreren de referralcode “<strong>VIPBACKCOM</strong>” in te voeren.",
+       "haveCodes": [
+        "VIPBACKCOM"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Bitunix",
+      "href": "/nl/exchange/bitunix",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/09/bitunix-icon.png",
+       "webp": null,
+       "alt": "Bitunix"
+      },
+      "rating": "",
+      "joined": "",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "vipbackcom",
+       "url": "https://www.bitunix.com/register?vipCode=vipbackcom",
+       "label": "Referralcode:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Automatische rebates:",
+        "val": "60% direct",
+        "hi": false
+       },
+       {
+        "label": "Wekelijkse rebates:",
+        "val": "—",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Rebates:",
+       "val": "60%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": null,
+       "method": "Account bij de exchange",
+       "minimum": "Geen minimum",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Registreren",
+        "href": "https://go.backcom.io/bitunix?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bitunix",
+        "primary": true
+       },
+       {
+        "text": "Handleiding",
+        "href": "/nl/exchange/bitunix",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Registreer uw Bitunix-account via de referrallink van BackComTrader (referralcode: <strong>vipbackcom</strong>).",
+          "Voltooi indien nodig de KYC (identiteitsverificatie) bij Bitunix.",
+          "Koppel de UID van uw account in de BackComTrader-app, zodat elke trade wordt gevolgd.",
+          "Stort en trade zoals u gewend bent – uw Bitunix-rebates worden automatisch bijgeschreven."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Registreer een nieuw Bitunix-account met <strong>een nieuw e-mailadres</strong> via <a href=\"https://go.backcom.io/bitunix?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-bitunix\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"bitunix\" data-track-link=\"have\">de link van BackComTrader</a> (referralcode: <strong>vipbackcom</strong>).",
+          "Voltooi de KYC (identiteitsverificatie) op het nieuwe account.",
+          "Koppel de UID van uw account in de BackComTrader-app, zodat elke trade wordt gevolgd.",
+          "Trade zoals u gewend bent – rebates beginnen zich op te bouwen zodra de koppeling is bevestigd."
+         ]
+        }
+       ],
+       "note": "<strong>Opmerking:</strong> Registreert u zich via een browser, open dan een <strong>incognitotabblad</strong>, zodat de referrallink niet verloren gaat. Het beste is om bij het registreren de referralcode “<strong>vipbackcom</strong>” in te voeren.",
+       "haveCodes": [
+        "vipbackcom"
+       ],
+       "openNew": null
+      },
+      "links": []
+     }
+    ],
+    "notice": null,
+    "all": null
+   },
+   {
+    "market": "forex",
+    "cards": [
+     {
+      "name": "Exness",
+      "href": "/nl/broker/exness",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/01/exness-300x300.jpeg",
+       "webp": null,
+       "alt": "Exness"
+      },
+      "rating": "4.8",
+      "joined": "1,250 + aangesloten",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "bc1000",
+       "url": "https://one.toexness.com/a/bc1000",
+       "label": "Referralcode:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Uitbetaling:",
+        "val": "Dagelijks",
+        "hi": false
+       },
+       {
+        "label": "Mechanisme:",
+        "val": "Tot $34/lot",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "Multi-asset",
+       "payout": "Dagelijks",
+       "method": "Tradingaccount",
+       "minimum": "Geen minimum",
+       "currency": "USD/USC",
+       "time": "Dagelijks in de vroege ochtend (UTC)"
+      },
+      "cta": [
+       {
+        "text": "+ Registreren",
+        "href": "https://one.toexness.com/a/bc1000",
+        "primary": true
+       },
+       {
+        "text": "Handleiding",
+        "href": "/nl/broker/exness",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "bMIuK2nJ0fk",
+        "title": "Een nieuw Exness-account registreren voor 100% dagelijkse rebates"
+       },
+       "have": {
+        "id": "g_Tc_Kw1SdM",
+        "title": "Uw Exness-IB overzetten naar BackComTrader voor rebates"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Registreer uw Exness-account via de referrallink van BackComTrader (referralcode: <strong>bc1000</strong>).",
+          "Voltooi de KYC (identiteitsverificatie) met een van deze drie documenten: nationale identiteitskaart, rijbewijs of paspoort.",
+          "Stort en trade zoals u gewend bent – uw Exness-rebates worden automatisch rechtstreeks op uw tradingaccount bijgeschreven."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "p",
+         "html": "Optie 1 – aanbevolen: open een nieuw account met een ander e-mailadres"
+        },
+        {
+         "kind": "ol",
+         "items": [
+          "Registreer een nieuw Exness-account via de referrallink van BackComTrader (code: <strong>bc1000</strong>) met een nieuw e-mailadres.",
+          "Voltooi de KYC met uw nationale identiteitskaart / rijbewijs / paspoort. Exness staat toe dat u hetzelfde telefoonnummer en dezelfde verificatiedocumenten gebruikt voor meerdere Exness-accounts (elk met een eigen e-mailadres) – een nieuw e-mailadres is dus alles wat u nodig hebt om rebates te gaan verdienen.",
+          "Stort en trade zoals u gewend bent."
+         ]
+        },
+        {
+         "kind": "p",
+         "html": "Optie 2 – “Change partner” (IB overzetten) als u geen nieuw account wilt"
+        },
+        {
+         "kind": "ol",
+         "items": [
+          "Log in op uw Exness-account, ga naar <strong>Profile</strong> en kies <strong>Live Chat</strong>.",
+          "Stuur het commando <strong>“Change partner”</strong> om een wijziging van de partnercode aan te vragen.",
+          "Klik op de link die de BOT stuurt om het paneel voor partnerwijziging te openen; log in bij Exness, keer terug en klik nogmaals op de link.",
+          "Kies de reden <strong>“Trading signals”</strong> en plak de partnerlink: https://one.toexness.com/a/bc1000.",
+          "Klik op <strong>Send</strong> en wacht tot Exness het beoordeelt – de e-mail met het resultaat komt meestal binnen 3 werkdagen binnen. Exness kan een partnerwijziging goedkeuren of afwijzen.",
+          "Zodra Exness het goedkeurt, opent u een nieuw MT4/MT5-account en tradet u daarop om Backcom te verdienen."
+         ]
+        }
+       ],
+       "note": "<strong>Opmerking:</strong> Registreert u zich via een browser, open dan een <strong>incognitotabblad</strong>, zodat de referrallink niet verloren gaat. Het beste is om bij het registreren <strong>de referralcode “bc1000” in te voeren</strong>.",
+       "haveCodes": [
+        "bc1000"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "XM",
+      "href": "/nl/broker/xm",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/12/xm-300x300.png",
+       "webp": null,
+       "alt": "XM"
+      },
+      "rating": "4.6",
+      "joined": "900 + aangesloten",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "BACKCOMTRADER",
+       "url": "/nl/go/xm",
+       "label": "Referralcode:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Uitbetaling:",
+        "val": "Dagelijks",
+        "hi": false
+       },
+       {
+        "label": "Mechanisme:",
+        "val": "Tot $81/lot",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "90%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "Market maker",
+       "payout": "Dagelijks",
+       "method": "My Wallet",
+       "minimum": "Geen minimum",
+       "currency": "USD",
+       "time": "Dagelijks 01:00–02:00 UTC"
+      },
+      "cta": [
+       {
+        "text": "+ Registreren",
+        "href": "/nl/go/xm",
+        "primary": true
+       },
+       {
+        "text": "Handleiding",
+        "href": "/nl/broker/xm",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "Tfdsutld3tI",
+        "title": "Een nieuw XM-account registreren om rebates te ontvangen"
+       },
+       "have": {
+        "id": "mkY9HPpGlGY",
+        "title": "Een nieuw MT4/MT5-account aanmaken bij XM om rebates te ontvangen"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Registreer een XM-account via de referrallink van BackComTrader (referralcode: <strong>BACKCOMTRADER</strong>).",
+          "<strong>Voltooi de KYC (identiteitsverificatie)</strong> met een van deze drie documenten: nationale identiteitskaart, rijbewijs of paspoort.",
+          "Stort op uw account en trade zoals u gewend bent."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Open een nieuw XM-tradingaccount in het gedeelte <strong>Account Overview</strong>.",
+          "Kies uw tradingplatform en accounttype.",
+          "Stel het account in en voer referralcode <strong>BACKCOMTRADER</strong> in om de maximale rebate te ontvangen die XM toestaat (<strong>90%</strong> van de IB-commissie).",
+          "Maak een wachtwoord aan voor de nieuwe tradingaccount-ID.",
+          "Voltooi en bevestig het Backcom XM-programma."
+         ]
+        }
+       ],
+       "note": "<strong>Opmerking:</strong> Registreert u zich via een browser, open dan een <strong>incognitotabblad</strong>, zodat de referrallink niet verloren gaat. Het beste is om bij het registreren <strong>de referralcode “BACKCOMTRADER” in te voeren</strong>.",
+       "haveCodes": [
+        "BACKCOMTRADER"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Vantage",
+      "href": "/nl/broker/vantage",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/03/idQAXq_VIl_logos.webp",
+       "webp": null,
+       "alt": "Vantage"
+      },
+      "rating": "4.5",
+      "joined": "390 + aangesloten",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "backcomtrader",
+       "url": "https://www.vantagemarkets.com/vi/open-live-account/?affid=MzIzNjAxODY=&invitecode=backcomtrader",
+       "label": "Referralcode:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Uitbetaling:",
+        "val": "Dagelijks",
+        "hi": false
+       },
+       {
+        "label": "Mechanisme:",
+        "val": "Tot $18/lot",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "ECN",
+       "payout": "Dagelijks",
+       "method": "Tradingaccount",
+       "minimum": "Geen minimum",
+       "currency": "USD",
+       "time": "Dagelijks 02:00–04:00 UTC"
+      },
+      "cta": [
+       {
+        "text": "+ Registreren",
+        "href": "/nl/go/vantage",
+        "primary": true
+       },
+       {
+        "text": "Handleiding",
+        "href": "/nl/broker/vantage",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "eTprwd0wEQs",
+        "title": "Een Vantage-account registreren voor dagelijkse rebates tot 100%"
+       },
+       "have": {
+        "id": "10tATrtWMes",
+        "title": "Uw Vantage-IB overzetten naar BackComTrader voor 100% dagelijkse rebates"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Registreer een Vantage-account via de referrallink van BackComTrader (referralcode <strong>backcomtrader</strong>).",
+          "<strong>Voltooi de KYC (identiteitsverificatie)</strong> met een van deze drie documenten: nationale identiteitskaart, rijbewijs of paspoort.",
+          "Stort op uw account en trade zoals u gewend bent."
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>Belangrijke opmerking:</strong> het <strong>Cent</strong>-account bij Vantage ondersteunt GEEN rebates. Gebruikt u een Cent-account, open dan een extra <strong>Standard</strong>- of <strong>RAW ECN</strong>-account om Backcom te verdienen en stuur daarna de ID van uw ontvangende account naar ons supportteam, zodat de rebate op het juiste account terechtkomt."
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Verstuur vanaf <strong>exact het e-mailadres waarmee uw Vantage-account is geregistreerd</strong> de e-mail voor de partnerwijziging (tik op een knop om elk veld te kopiëren):<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Aan</span><span class=\"bc-cf-val\">vietnam.support@vantagemarkets.com</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"vietnam.support@vantagemarkets.com\" data-done=\"Gekopieerd\" aria-label=\"Kopiëren: Aan\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Onderwerp</span><span class=\"bc-cf-val\">Change Account Owner</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Change Account Owner\" data-done=\"Gekopieerd\" aria-label=\"Kopiëren: Onderwerp\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Bericht</span><span class=\"bc-cf-val\">Hi team, Please move my account under IB 32360186</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Hi team, Please move my account under IB 32360186\" data-done=\"Gekopieerd\" aria-label=\"Kopiëren: Bericht\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "Stuur na het versturen van de e-mail <strong>uw e-mailadres naar het BackComTrader-supportteam</strong>, zodat wij met de broker kunnen samenwerken en het zo snel mogelijk kunnen laten goedkeuren."
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>Belangrijke opmerking:</strong> het <strong>Cent</strong>-account bij Vantage ondersteunt GEEN rebates. Gebruikt u een Cent-account, open dan een extra <strong>Standard</strong>- of <strong>RAW ECN</strong>-account om Backcom te verdienen en stuur daarna de ID van uw ontvangende account naar ons supportteam, zodat de rebate op het juiste account terechtkomt."
+        }
+       ],
+       "note": "<strong>Opmerking:</strong> Registreert u zich via een browser, open dan een <strong>incognitotabblad</strong>, zodat de referrallink niet verloren gaat. Het beste is om bij het registreren <strong>de referralcode “backcomtrader” in te voeren</strong>.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "standard",
+        "label": "Standard",
+        "spread": "Normaal",
+        "url": "/nl/go/vantage",
+        "code": "backcomtrader",
+        "perLot": "$10/lot",
+        "best": false,
+        "ib": "32360186"
+       },
+       {
+        "key": "high_rebate",
+        "label": "Hoge rebate",
+        "spread": "32-36",
+        "url": "/nl/go/vantage",
+        "code": "backcomtrader",
+        "perLot": "$18/lot",
+        "best": true,
+        "ib": "32360186"
+       }
+      ]
+     },
+     {
+      "name": "HFM",
+      "href": "/nl/broker/hfm",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/05/hfm-300x300.jpg",
+       "webp": null,
+       "alt": "HFM"
+      },
+      "rating": "4.5",
+      "joined": "580 + aangesloten",
+      "hot": false,
+      "priority": true,
+      "code": {
+       "code": "p9o7f2ai25",
+       "url": "https://register.hfreg-vn.com/sv/vn/new-live-account/?refid=30513100&acid=p9o7f2ai25",
+       "label": "Referralcode:"
+      },
+      "code2": {
+       "code": "30513100",
+       "label": "Partnercode (IB-ID)"
+      },
+      "rows": [
+       {
+        "label": "Uitbetaling:",
+        "val": "Dagelijks",
+        "hi": false
+       },
+       {
+        "label": "Mechanisme:",
+        "val": "Tot $18/lot",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "Hybride",
+       "payout": "Dagelijks",
+       "method": "Tradingaccount",
+       "minimum": "Geen minimum",
+       "currency": "USD",
+       "time": "Ochtend"
+      },
+      "cta": [
+       {
+        "text": "+ Registreren",
+        "href": "https://go.backcom.io/hfmmarkup?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-hfm",
+        "primary": true
+       },
+       {
+        "text": "Handleiding",
+        "href": "/nl/broker/hfm",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "TQRbnt-2XEQ",
+        "title": "Een nieuw HFM-account registreren om rebates te ontvangen"
+       },
+       "have": {
+        "id": "m-flMkIyMsM",
+        "title": "Uw HFM-IB overzetten naar BackComTrader voor rebates"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Registreer een HFM-account via de referrallink van BackComTrader. HFM biedt <strong>2 linktypen</strong> met verschillende spreads: <strong>No Markup</strong> (standaardspread – Backcom <strong>$12/lot</strong>) en <strong>Markup 1</strong> (SP43-spread – Backcom <strong>$18/lot</strong>) – kies het type dat bij uw tradingstrategie past.",
+          "<strong>Voltooi de KYC (identiteitsverificatie)</strong> met een van deze drie documenten: nationale identiteitskaart, rijbewijs of paspoort.",
+          "Stort op uw account en trade zoals u gewend bent."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Open de HFM-app en ga naar <strong>Set Partner &amp; Campaign ID</strong>.",
+          "Voer Partner ID <strong>30513100</strong> in. Voer voor het Markup 1-linktarief ook Campaign ID <strong>p9o7f2ai25</strong> in; laat dit leeg voor de No Markup-link. Bevestig.",
+          "Open een <strong>nieuw tradingaccount</strong> in die wallet – alleen accounts die na de partnerwijziging zijn geopend, verdienen HFM-rebates. Wilt u dit laten controleren? Stuur BackComTrader-support een bericht via WhatsApp of Telegram (@backcomtrader_vn)."
+         ]
+        }
+       ],
+       "note": "<strong>Opmerking:</strong> Registreert u zich via een browser, open dan een <strong>incognitotabblad</strong>, zodat de referrallink niet verloren gaat. Het beste is om bij het registreren <strong>de referralcode van het gekozen linktype in te voeren</strong> onder Choose Your HFM Rebates Link.",
+       "haveCodes": [
+        "30513100",
+        "p9o7f2ai25"
+       ],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "no_markup",
+        "label": "No Markup",
+        "spread": "Normaal",
+        "url": "https://go.backcom.io/hfm?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-hfm",
+        "code": "30513100",
+        "perLot": "$12/lot",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_1",
+        "label": "Markup 1",
+        "spread": "SP43",
+        "url": "https://go.backcom.io/hfmmarkup?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-hfm",
+        "code": "p9o7f2ai25",
+        "perLot": "$18/lot",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "ECMarkets",
+      "href": "/nl/broker/ecmarkets",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/04/ec-markets-300x300.jpeg",
+       "webp": null,
+       "alt": "ECMarkets"
+      },
+      "rating": "4.4",
+      "joined": "190 + aangesloten",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "U4J3H",
+       "url": "https://go.backcom.io/ecmarkets",
+       "label": "Referralcode:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Uitbetaling:",
+        "val": "Direct",
+        "hi": false
+       },
+       {
+        "label": "Mechanisme:",
+        "val": "Tot $38/lot",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5"
+       ],
+       "type": "ECN",
+       "payout": "Direct",
+       "method": "IB-wallet in het klantenportaal van EC Markets",
+       "minimum": "Geen minimum",
+       "currency": null,
+       "time": "Binnen enkele minuten na het sluiten van de order"
+      },
+      "cta": [
+       {
+        "text": "+ Registreren",
+        "href": "https://go.backcom.io/ecmarkets?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-ecmarkets",
+        "primary": true
+       },
+       {
+        "text": "Handleiding",
+        "href": "/nl/broker/ecmarkets",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "djvEbJCScak",
+        "title": "Een nieuw EC Markets-account registreren om rebates te ontvangen"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Registreer een ECMarkets-account via de referrallink van BackComTrader. ECMarkets biedt <strong>3 linktypen</strong> met verschillende spreads: <strong>No Markup</strong> (rebate <strong>$18/lot</strong>), <strong>Markup 1</strong> (+1 pip – <strong>$28/lot</strong>) en <strong>Markup 2</strong> (+2 pips – <strong>$38/lot</strong>) – kies het type dat bij uw strategie past.",
+          "<strong>Voltooi de KYC</strong> met een van de volgende documenten: nationale identiteitskaart, rijbewijs of paspoort.",
+          "Stort en trade zoals u gewend bent.",
+          "Neem contact op met het BackComTrader-supportteam (Telegram) om automatische rebates te laten instellen."
+         ]
+        }
+       ],
+       "have": [],
+       "note": "<strong>Opmerking:</strong> Registreert u zich via een browser, open dan een <strong>incognitotabblad</strong>, zodat de referrallink niet verloren gaat. Het beste is om bij het registreren <strong>de referralcode van het gekozen linktype in te voeren</strong> onder Choose Backcom Link ECMarkets.",
+       "haveCodes": [],
+       "openNew": "Bij EC Markets kan één persoon de KYC voor meerdere accounts voltooien, dus u hoeft niet van partner te wisselen. Open een nieuw account via de link van BackComTrader en voltooi de KYC zoals gebruikelijk om rebates te gaan verdienen."
+      },
+      "links": [
+       {
+        "key": "no_markup",
+        "label": "No Markup",
+        "spread": "Normaal",
+        "url": "https://go.backcom.io/ecmarkets-no-markup?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ecmarkets",
+        "code": "U4J3H",
+        "perLot": "$18/lot",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_1",
+        "label": "Markup 1",
+        "spread": "+1 pip",
+        "url": "https://go.backcom.io/ecmarkets-markup-1?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ecmarkets",
+        "code": "8JKS7",
+        "perLot": "$28/lot",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_2",
+        "label": "Markup 2",
+        "spread": "+2 pip",
+        "url": "https://go.backcom.io/ecmarkets?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ecmarkets",
+        "code": "8M5BL",
+        "perLot": "$38/lot",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "IC Markets",
+      "href": "/nl/broker/icmarkets",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/08/ICMarkets-300x300.png",
+       "webp": null,
+       "alt": "IC Markets"
+      },
+      "rating": "4.6",
+      "joined": "150 + aangesloten",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "95095",
+       "url": "https://ic.com/?camp=95095",
+       "label": "Referralcode:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Uitbetaling:",
+        "val": "Maandelijks",
+        "hi": false
+       },
+       {
+        "label": "Mechanisme:",
+        "val": "Tot $4/lot",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "$4 / lot"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "ECN",
+       "payout": "Maandelijks",
+       "method": "BackComTrader-wallet",
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Registreren",
+        "href": "https://go.backcom.io/icmarkets?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-icmarkets",
+        "primary": true
+       },
+       {
+        "text": "Handleiding",
+        "href": "/nl/broker/icmarkets",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "HGNA5lq36ro",
+        "title": "Een nieuw IC Markets-account registreren om rebates te ontvangen"
+       },
+       "have": {
+        "id": "SL4VmckipVE",
+        "title": "Uw IC Markets-IB overzetten naar BackComTrader voor rebates"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Registreer een IC Markets-account via de referrallink van BackComTrader (partnercode: <strong>95095</strong>).",
+          "<strong>Voltooi de KYC</strong> met een van de volgende documenten: nationale identiteitskaart, rijbewijs of paspoort.",
+          "Stort en trade zoals u gewend bent – meer is niet nodig om uw rebates te laten bijhouden.",
+          "Rebates worden <strong>maandelijks, aan het begin van elke maand</strong>, op uw BackComTrader-wallet bijgeschreven."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Verstuur vanaf <strong>exact het e-mailadres waarmee uw IC Markets-account is geregistreerd</strong> een verzoek om IB-overdracht (klik om te kopiëren):<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Verzenden naar</span><span class=\"bc-cf-val\">partners.apac@ic.com</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"partners.apac@ic.com\" data-done=\"Gekopieerd\" aria-label=\"Kopiëren: Verzenden naar\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Onderwerp</span><span class=\"bc-cf-val\">Request to link IB 95095</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Request to link IB 95095\" data-done=\"Gekopieerd\" aria-label=\"Kopiëren: Onderwerp\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Bericht</span><span class=\"bc-cf-val\">I would like to link my account profile to IB 95095 and unlink it from my current IB (if any).</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"I would like to link my account profile to IB 95095 and unlink it from my current IB (if any).\" data-done=\"Gekopieerd\" aria-label=\"Kopiëren: Bericht\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "Deel na het versturen van de e-mail <strong>datzelfde e-mailadres met het BackComTrader-supportteam</strong> (<a href=\"https://backcom.io/nl/contact-us\">neem hier contact met ons op</a>), zodat wij het bij de broker kunnen opvolgen en snel laten goedkeuren.",
+          "Zodra IC Markets de koppeling met IB <strong>95095</strong> bevestigt, levert elke order die vanaf dat moment wordt gesloten rebates op."
+         ]
+        }
+       ],
+       "note": "<strong>Opmerking:</strong> Registreert u zich via een browser, open dan een <strong>incognitotabblad</strong>, zodat de referrallink niet verloren gaat. Het beste is om bij het registreren <strong>de referralcode “95095” in te voeren</strong>.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "VTMarkets",
+      "href": "/nl/broker/vtmarkets",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/04/vtmarkets.png",
+       "webp": null,
+       "alt": "VTMarkets"
+      },
+      "rating": "4.5",
+      "joined": "290 + aangesloten",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "0kpZyuRX",
+       "url": "https://vtm.pro/la5-com/vi/0kpZyuRX",
+       "label": "Referralcode:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Uitbetaling:",
+        "val": "Dagelijks",
+        "hi": false
+       },
+       {
+        "label": "Mechanisme:",
+        "val": "Tot $64/lot",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5"
+       ],
+       "type": "ECN",
+       "payout": "Dagelijks",
+       "method": null,
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Registreren",
+        "href": "https://go.backcom.io/vtmarkets?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-vtmarkets",
+        "primary": true
+       },
+       {
+        "text": "Handleiding",
+        "href": "/nl/broker/vtmarkets",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "aQRmmTDcdFw",
+        "title": "Een nieuw VT Markets-account registreren om rebates te ontvangen"
+       },
+       "have": {
+        "id": "J0FVsGg9o0Y",
+        "title": "Uw VT Markets-IB overzetten naar BackComTrader voor rebates"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Registreer een VTMarkets-account via de referrallink van BackComTrader – kies de <strong>STP</strong>-, <strong>MVP</strong>- of <strong>EXP</strong>-link onder <strong>Choose Backcom Link VTMarkets</strong>; elke link heeft een eigen referralcode.",
+          "<strong>Voltooi de KYC</strong> met een van de volgende documenten: nationale identiteitskaart, rijbewijs of paspoort.",
+          "Stort en trade zoals u gewend bent.",
+          "Neem contact op met het BackComTrader-supportteam (Telegram) om automatische rebates te laten instellen."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "<strong>Controleer uw huidige IB</strong> – eerder geregistreerde accounts zijn meestal aan een andere IB gekoppeld; mogelijk moet u een nieuw tradingaccount openen of uw IB naar BackComTrader overzetten.",
+          "<strong>Neem contact op met het BackComTrader-supportteam</strong> (Telegram) met het e-mailadres dat bij uw VT Markets-account is geregistreerd, zodat wij de overdracht met de broker kunnen regelen.",
+          "Zodra de koppeling met BackComTrader is bevestigd, levert elke order die vanaf dat moment wordt gesloten automatisch rebates op."
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>Belangrijk:</strong><ol><li>Sluit <strong>alle open posities</strong> op het account voordat het overdrachtsverzoek wordt ingediend.</li><li>Er kan slechts <strong>één verzoek</strong> tegelijk openstaan; zodra het is afgerond of afgewezen, kan pas na <strong>72 uur</strong> een nieuw verzoek worden ingediend.</li><li>Elk klantaccount kan aan <strong>slechts één partnerlink</strong> worden gekoppeld – het IB/CPA-nummer dat voor de wijziging of koppeling is gebruikt.</li></ol>"
+        }
+       ],
+       "note": "<strong>Opmerking:</strong> Registreert u zich via een browser, open dan een <strong>incognitotabblad</strong>, zodat de referrallink niet verloren gaat. Het beste is om bij het registreren <strong>de referralcode van het gekozen linktype in te voeren</strong> onder Choose Backcom Link VTMarkets.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "stp",
+        "label": "STP",
+        "spread": "22+",
+        "url": "https://go.backcom.io/vtmarkets-stp?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-vtmarkets",
+        "code": "5rOZp2V6",
+        "perLot": "$8.8/lot",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "mvp",
+        "label": "MVP",
+        "spread": "27+",
+        "url": "https://go.backcom.io/vtmarkets-mvp?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-vtmarkets",
+        "code": "a3FO5Sqx",
+        "perLot": "$10.8/lot",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "exp",
+        "label": "EXP",
+        "spread": "32+",
+        "url": "https://go.backcom.io/vtmarkets?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-vtmarkets",
+        "code": "0kpZyuRX",
+        "perLot": "$12.8/lot",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "Ultima",
+      "href": "/nl/broker/ultima",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/12/ultima-300x300.jpeg",
+       "webp": null,
+       "alt": "Ultima"
+      },
+      "rating": "4.4",
+      "joined": "100 + aangesloten",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "BX0KiiF3",
+       "url": "https://ultgo.com/la-com/ENGLISH/BX0KiiF3",
+       "label": "Referralcode:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Uitbetaling:",
+        "val": "Dagelijks",
+        "hi": false
+       },
+       {
+        "label": "Mechanisme:",
+        "val": "Tot $22.4/lot",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5"
+       ],
+       "type": "ECN",
+       "payout": "Dagelijks",
+       "method": null,
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Registreren",
+        "href": "https://go.backcom.io/ultima?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-ultima",
+        "primary": true
+       },
+       {
+        "text": "Handleiding",
+        "href": "/nl/broker/ultima",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "dPt8TTLh76s",
+        "title": "Een nieuw Ultima-account registreren om rebates te ontvangen"
+       },
+       "have": {
+        "id": "arLENB8rMUM",
+        "title": "Uw Ultima-IB overzetten naar BackComTrader voor rebates"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Registreer een Ultima-account via de referrallink van BackComTrader. Ultima biedt <strong>3 linktypen</strong> met verschillende spreads: <strong>No Markup</strong> (rebate <strong>$6.4/lot</strong>), <strong>Markup 1</strong> (+1 pip – <strong>$14.4/lot</strong>) en <strong>Markup 2</strong> (+2 pips – <strong>$22.4/lot</strong>) – kies het type dat bij uw strategie past.",
+          "<strong>Voltooi de KYC</strong> met een van de volgende documenten: nationale identiteitskaart, rijbewijs of paspoort.",
+          "Stort en trade zoals u gewend bent.",
+          "Neem contact op met het BackComTrader-supportteam (Telegram) om automatische rebates te laten instellen."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Verstuur vanaf <strong>exact het e-mailadres waarmee uw Ultima-account is geregistreerd</strong> een e-mail voor IB-overdracht (klik om elk onderdeel te kopiëren):<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Verzenden naar</span><span class=\"bc-cf-val\">vietnam.cs@ultimamarkets.com</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"vietnam.cs@ultimamarkets.com\" data-done=\"Gekopieerd\" aria-label=\"Kopiëren: Verzenden naar\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Onderwerp</span><span class=\"bc-cf-val\">Please transfer me under IB 22592494</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Please transfer me under IB 22592494\" data-done=\"Gekopieerd\" aria-label=\"Kopiëren: Onderwerp\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Bericht</span><span class=\"bc-cf-val\">Please transfer me under IB 22592494</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Please transfer me under IB 22592494\" data-done=\"Gekopieerd\" aria-label=\"Kopiëren: Bericht\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "Deel na het versturen van de e-mail <strong>uw e-mailadres met het BackComTrader-supportteam</strong> (Telegram), zodat wij het bij de broker kunnen opvolgen en de IB-overdracht zo snel mogelijk kunnen laten goedkeuren."
+         ]
+        }
+       ],
+       "note": "<strong>Opmerking:</strong> Registreert u zich via een browser, open dan een <strong>incognitotabblad</strong>, zodat de referrallink niet verloren gaat. Het beste is om bij het registreren <strong>de referralcode van het gekozen linktype in te voeren</strong> onder Choose Backcom Link Ultima.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "no_markup",
+        "label": "No Markup",
+        "spread": "Normaal",
+        "url": "https://go.backcom.io/ultima-no-markup?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ultima",
+        "code": "yQAiI3Gi",
+        "perLot": "$6.4/lot",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_1",
+        "label": "Markup 1",
+        "spread": "+1 pip",
+        "url": "https://go.backcom.io/ultima1pips?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ultima",
+        "code": "P8K42x9R",
+        "perLot": "$14.4/lot",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_2",
+        "label": "Markup 2",
+        "spread": "+2 pip",
+        "url": "https://go.backcom.io/ultima2pips?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ultima",
+        "code": "BX0KiiF3",
+        "perLot": "$22.4/lot",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "Tickmill",
+      "href": "/nl/broker/tickmill",
+      "logo": {
+       "src": "https://backcom.io/media/2026/11/tickmill-logo.webp",
+       "webp": null,
+       "alt": "Tickmill"
+      },
+      "rating": "4.5",
+      "joined": "",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "IB91051307_MT",
+       "url": "https://my.tickmill.com/?utm_campaign=ib_link&utm_content=IB91051307_MT&utm_medium=Open+Account&utm_source=link&lp=https%3A%2F%2Fmy.tickmill.com%2Fvi%2Fsign-up%2F",
+       "label": "Referralcode:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Uitbetaling:",
+        "val": "Elke maandag",
+        "hi": false
+       },
+       {
+        "label": "Mechanisme:",
+        "val": "Tot $16/lot",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "—"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "Hybride",
+       "payout": "Elke maandag",
+       "method": "Uw Tickmill-tradingaccount",
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Registreren",
+        "href": "https://go.backcom.io/tickmill?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-tickmill",
+        "primary": true
+       },
+       {
+        "text": "Handleiding",
+        "href": "/nl/broker/tickmill",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Registreer een Tickmill-account via de referrallink van BackComTrader (IB-code <strong>IB91051307_MT</strong>).",
+          "<strong>Voltooi de KYC</strong> in de Tickmill Client Area.",
+          "Open een tradingaccount van het type <strong>Classic</strong> (goud <strong>$16/lot</strong>) of <strong>Raw</strong> (Forex en goud <strong>$2/lot</strong>), stort minimaal $100 en trade zoals u gewend bent.",
+          "Stuur uw accountnummer via WhatsApp of Telegram naar het BackComTrader-supportteam, zodat het kan worden gecontroleerd. Rebates worden elke maandag op uw Tickmill-tradingaccount uitbetaald."
+         ]
+        }
+       ],
+       "have": [],
+       "note": "<strong>Opmerking:</strong> Registreert u zich in een browser, gebruik dan een <strong>incognitotabblad</strong>, zodat de referrallink niet verloren gaat. Controleer bij het openen van het tradingaccount of een eventueel IB-codeveld <strong>IB91051307_MT</strong> toont; is het leeg, typ de code dan zelf in.",
+       "haveCodes": [],
+       "openNew": "Tickmill draagt een account dat al bij een andere partner hoort zelden over. Tradet u al bij Tickmill, open dan in de Client Area een extra tradingaccount en voer IB-code IB91051307_MT in om rebates te gaan verdienen, zonder nieuwe KYC."
+      },
+      "links": [
+       {
+        "key": "main",
+        "label": "BackComTrader-link",
+        "spread": "Classic vanaf 1.6 pips · Raw vanaf 0.0 pips",
+        "url": "https://go.backcom.io/tickmill?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tickmill",
+        "code": "IB91051307_MT",
+        "perLot": "$16/lot",
+        "best": false,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "TMGM",
+      "href": "/nl/broker/tmgm",
+      "logo": {
+       "src": "https://backcom.io/media/2026/11/tmgm-logo.webp",
+       "webp": null,
+       "alt": "TMGM"
+      },
+      "rating": "4.4",
+      "joined": "",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "IB1750391361F",
+       "url": "https://portal.tmgm.com/register?r_code=IB1750391361F",
+       "label": "Referralcode:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Uitbetaling:",
+        "val": "Dagelijks",
+        "hi": false
+       },
+       {
+        "label": "Mechanisme:",
+        "val": "Tot $18.4/lot",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "—"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": null,
+       "payout": "Dagelijks",
+       "method": "TMGM-tradingaccount",
+       "minimum": "Geen minimum",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Registreren",
+        "href": "https://go.backcom.io/tmgm-standard?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-tmgm",
+        "primary": true
+       },
+       {
+        "text": "Handleiding",
+        "href": "/nl/broker/tmgm",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Kies de referrallink van BackComTrader voor uw accounttype: <strong>Standard</strong> (code <strong>IB1750391361F</strong>, bredere spreads, hogere rebate), <strong>Classic</strong> (IB1750391361G), <strong>Edge</strong> (IB1750391361K) of <strong>Pro</strong> (IB1750391361I).",
+          "Registreer uw TMGM-profiel op portal.tmgm.com en <strong>voltooi de KYC</strong> in het Client Portal.",
+          "Open een MT4- of MT5-account van het type waarvoor de link bedoeld is, stort (vanaf $100 bij Classic en Edge) en trade zoals u gewend bent.",
+          "Stuur uw accountnummer via WhatsApp of Telegram naar het BackComTrader-supportteam, zodat het kan worden gecontroleerd. TMGM schrijft rebates <strong>dagelijks</strong> bij op uw tradingaccount."
+         ]
+        }
+       ],
+       "have": [],
+       "note": "<strong>Opmerking:</strong> Elk accounttype heeft <strong>een eigen link en IB-code</strong> (Standard IB1750391361F, Classic IB1750391361G, Edge IB1750391361K, Pro IB1750391361I); kies dus de juiste voordat u zich registreert. Registreert u zich in een browser, gebruik dan een <strong>incognitotabblad</strong>, zodat de referrallink niet verloren gaat, en controleer of een eventueel partnercodeveld de code van dat accounttype toont.",
+       "haveCodes": [],
+       "openNew": "Een bestaand TMGM-account verdient geen rebates via BackComTrader. Tradet u al bij TMGM, open dan via de link van BackComTrader een nieuw profiel met een ander e-mailadres en voltooi de KYC zoals gebruikelijk om rebates te gaan verdienen."
+      },
+      "links": [
+       {
+        "key": "standard",
+        "label": "Standard",
+        "spread": "Bredere spreads dan Classic, hogere rebate",
+        "url": "https://go.backcom.io/tmgm-standard?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361F",
+        "perLot": "$18.4/lot",
+        "best": true,
+        "ib": null
+       },
+       {
+        "key": "classic",
+        "label": "Classic",
+        "spread": "Spread vanaf 1.0 pip, geen commissie",
+        "url": "https://go.backcom.io/tmgm-classic?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361G",
+        "perLot": "$3.2/lot",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "edge",
+        "label": "Edge",
+        "spread": "Spread vanaf 0.0 pips + commissie",
+        "url": "https://go.backcom.io/tmgm-edge?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361K",
+        "perLot": "$1.6/lot",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "pro",
+        "label": "Pro",
+        "spread": "Via een eigen IB-code, bredere goudspread dan Classic",
+        "url": "https://go.backcom.io/tmgm-pro?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361I",
+        "perLot": "$8/lot",
+        "best": false,
+        "ib": null
+       }
+      ]
+     }
+    ],
+    "notice": null,
+    "all": null
+   }
+  ]
+ },
+ "ui": {
+  "copy": "Kopiëren",
+  "copied": "Gekopieerd",
+  "more": "Toon meer",
+  "allExchanges": "Alle exchanges",
+  "consult": "Vraag een gratis consult aan",
+  "calcBroker": "Kies een broker",
+  "calcMonth": "Per maand",
+  "calcYear": "Per jaar",
+  "calcCta": "Begin met rebates verdienen",
+  "perLot": "/lot",
+  "faqCta": "Nog vragen?",
+  "stats": "Echte cijfers",
+  "readMore": "Lees",
+  "allPosts": "Alle artikelen",
+  "allBonus": "Alle promoties",
+  "quick": "Snelle links",
+  "heroSub": "Ontvang tot 100% van de IB-commissie terug op Forex en tot 60% van de handelskosten bij crypto met de partnercodes van BackComTrader – automatisch, transparant en levenslang."
+ },
+ "exAllHref": null,
+ "cmp": {
+  "title": "Met versus zonder rebates",
+  "cards": [
+   {
+    "kind": "bad",
+    "eyebrow": "Geen rebates",
+    "title": "Registreren via een KOL of rechtstreeks",
+    "items": [
+     "Wordt de commissie van de KOL",
+     "De broker houdt alles zelf",
+     "Geen manier om het terug te krijgen",
+     "Geen manier om het geld te volgen"
+    ],
+    "foot": {
+     "label": "U krijgt terug",
+     "val": "$0"
+    },
+    "btn": {
+     "text": "Bekijk hoeveel u misloopt",
+     "href": "#bc-calc"
+    }
+   },
+   {
+    "kind": "good",
+    "eyebrow": "Rebates",
+    "title": "Registreren via BackComTrader",
+    "items": [
+     "Officiële partner, hogere commissie",
+     "Het grootste deel van de commissie komt naar u terug",
+     "Automatisch, doorlopend en levenslang",
+     "Volg het live op uw dashboard"
+    ],
+    "foot": {
+     "label": "U krijgt terug",
+     "val": "Tot 100% van de IB-commissie terug"
+    },
+    "btn": {
+     "text": "Ontvang nu rebates",
+     "href": "#"
+    }
+   }
+  ],
+  "sub": "Hetzelfde handelsvolume, lagere kosten per trade zodra u rebates ontvangt."
+ },
+ "cmpCtaHref": "#san"
+}

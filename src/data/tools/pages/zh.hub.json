@@ -1,0 +1,247 @@
+{
+ "title": "免费外汇工具：经济日历、手数计算 | BackComTrader",
+ "description": "无需注册即可使用6款免费外汇工具：经济日历、仓位计算器、交易时段、K线形态、恐惧与贪婪指数和返佣费率。",
+ "crumbAria": "工具",
+ "crumbs": [
+  {
+   "label": "首页",
+   "href": "/zh"
+  },
+  {
+   "label": "工具",
+   "href": null
+  }
+ ],
+ "eyebrow": "7 免费工具",
+ "h1": "面向交易者的免费外汇工具",
+ "lead": "一组免费工具，帮助您在交易前和交易中做好准备：查看新闻日历、选择流动性好的时段、按风险确定仓位大小、识别K线形态、对比经纪商返佣。在浏览器中运行，无需注册。",
+ "chips": [
+  {
+   "text": "免费，无需注册",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12.5 4.5 4.5L19 7\"></path></svg>"
+  },
+  {
+   "text": "在浏览器中运行",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12.5 4.5 4.5L19 7\"></path></svg>"
+  },
+  {
+   "text": "支持手机使用",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12.5 4.5 4.5L19 7\"></path></svg>"
+  }
+ ],
+ "ctas": [
+  {
+   "href": "/zh/tools/economic-calendar",
+   "label": "打开经济日历",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 6l6 6-6 6\"></path></svg>"
+  },
+  {
+   "href": "#cong-cu",
+   "label": "查看全部工具",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 5v14\"></path><path d=\"m6 13 6 6 6-6\"></path></svg>"
+  }
+ ],
+ "secs": [
+  {
+   "id": "cong-cu",
+   "h2": "按需求选择工具",
+   "p": "每个工具负责交易流程中的一个环节。"
+  },
+  {
+   "id": "",
+   "h2": "每次交易前的5步流程",
+   "p": "按顺序使用这些工具，减少冲动入场。"
+  },
+  {
+   "id": "",
+   "h2": "相关指南",
+   "p": ""
+  },
+  {
+   "id": "cau-hoi-thuong-gap",
+   "h2": "常见问题",
+   "p": "没有找到答案？请通过Telegram或WhatsApp联系BackComTrader客服团队。"
+  }
+ ],
+ "groups": [
+  {
+   "h3": "跟踪市场",
+   "p": "提前了解重大消息和流动性最好的时段。",
+   "cards": [
+    {
+     "href": "/zh/tools/economic-calendar",
+     "img": "/tools/forex-economic-calendar-news-events-768x432.jpg",
+     "alt": "带有影响市场的新闻事件的经济日历",
+     "icon": "",
+     "title": "经济日历",
+     "text": "今日及未来30天的经济事件：NFP、CPI、FOMC。可按重要性和货币筛选。",
+     "open": "打开工具"
+    },
+    {
+     "href": "/zh/tools/forex-market-hours",
+     "img": "/tools/forex-market-hours-sessions-clock-768x432.jpg",
+     "alt": "显示悉尼、东京、伦敦和纽约时段的外汇交易时段时钟",
+     "icon": "",
+     "title": "外汇交易时段",
+     "text": "按您所在时区显示悉尼、东京、伦敦和纽约时段的开盘和收盘时间，附倒计时和时段重叠。",
+     "open": "打开工具"
+    },
+    {
+     "href": "/zh/tools/fear-greed-index",
+     "img": "/tools/crypto-fear-greed-index-gauge-768x432.jpg",
+     "alt": "加密货币恐惧与贪婪指数仪表盘",
+     "icon": "",
+     "title": "恐惧与贪婪指数",
+     "text": "今日加密货币市场情绪，每日更新，附30天历史记录和解读方法。",
+     "open": "打开工具"
+    }
+   ]
+  },
+  {
+   "h3": "风险管理与分析",
+   "p": "以合适的仓位入场，读懂价格信号。",
+   "cards": [
+    {
+     "href": "/zh/tools/position-size-calculator",
+     "img": "/tools/forex-position-size-calculator-lot-risk-768x432.jpg",
+     "alt": "外汇仓位计算器：根据风险比例和止损计算手数",
+     "icon": "",
+     "title": "仓位计算器",
+     "text": "输入余额、风险比例和止损，按1%规则得出EURUSD、USDJPY和黄金的合适手数。",
+     "open": "打开工具"
+    },
+    {
+     "href": "/zh/tools/candlestick-patterns",
+     "img": "/tools/forex-candlestick-patterns-flashcards-768x432.jpg",
+     "alt": "K线形态记忆卡：十字星、锤子线、吞没、流星线",
+     "icon": "",
+     "title": "K线形态",
+     "text": "44种K线形态和9种图表形态记忆卡：含义、示例、止损和止盈。",
+     "open": "打开工具"
+    }
+   ]
+  },
+  {
+   "h3": "降低交易成本",
+   "p": "通过返佣拿回每笔交易的一部分成本。",
+   "cards": [
+    {
+     "href": "/zh/so-sanh-hoan-phi-cac-san",
+     "img": "/tools/compare-forex-broker-rebates-768x432.jpg",
+     "alt": "并排对比外汇经纪商返佣，找到最优费率",
+     "icon": "",
+     "title": "经纪商返佣对比",
+     "text": "Exness、XM、HFM、Vantage、ECMarkets等经纪商的最高返佣，自动排序并更新。",
+     "open": "打开工具"
+    },
+    {
+     "href": "/zh/tools/account-checker",
+     "img": "",
+     "alt": "",
+     "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>",
+     "title": "账户检测",
+     "text": "您的账户在BackComTrader名下吗？",
+     "open": "打开工具"
+    },
+    {
+     "app": true,
+     "href": "/app/register",
+     "eyebrow": "BackComTrader App",
+     "title": "在BackComTrader App中查看您的返佣",
+     "text": "查看您的账户是否已绑定BackComTrader，并按经纪商和按日追踪返佣。",
+     "cta": "打开BackComTrader App"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "n": "01",
+   "h3": "查看新闻",
+   "p": "避免在NFP、CPI或FOMC公布前入场。",
+   "href": "/zh/tools/economic-calendar",
+   "link": "经济日历"
+  },
+  {
+   "n": "02",
+   "h3": "选择时段",
+   "p": "在市场流动性好的时候交易，尤其是时段重叠期间。",
+   "href": "/zh/tools/forex-market-hours",
+   "link": "外汇交易时段"
+  },
+  {
+   "n": "03",
+   "h3": "确定仓位大小",
+   "p": "将单笔交易的最大亏损控制在余额的1%左右。",
+   "href": "/zh/tools/position-size-calculator",
+   "link": "仓位计算器"
+  },
+  {
+   "n": "04",
+   "h3": "确认信号",
+   "p": "入场前，在关键价位确认K线形态。",
+   "href": "/zh/tools/candlestick-patterns",
+   "link": "K线形态"
+  },
+  {
+   "n": "05",
+   "h3": "降低成本",
+   "p": "通过提供返佣的经纪商交易，拿回每笔交易的一部分成本。",
+   "href": "/zh/so-sanh-hoan-phi-cac-san",
+   "link": "经纪商返佣对比"
+  }
+ ],
+ "guides": [
+  {
+   "href": "/zh/forex-money-management-1-percent-rule-lot-size",
+   "cat": "风险与心理",
+   "color": "rgb(134, 239, 172)",
+   "title": "外汇资金管理：1%规则公式与手数计算方法",
+   "with": "搭配仓位计算器使用"
+  },
+  {
+   "href": "/zh/what-is-fomc-meeting-schedule-2026",
+   "cat": "基本面分析",
+   "color": "rgb(255, 107, 96)",
+   "title": "什么是FOMC？2026年会议日程与交易方法",
+   "with": "搭配经济日历使用"
+  },
+  {
+   "href": "/zh/what-is-nonfarm-payrolls-how-to-read-nfp",
+   "cat": "基本面分析",
+   "color": "rgb(255, 107, 96)",
+   "title": "什么是非农就业数据？如何解读美国NFP报告",
+   "with": "搭配经济日历使用"
+  }
+ ],
+ "faq": {
+  "h2": "常见问题",
+  "p": "没有找到答案？请通过Telegram或WhatsApp联系BackComTrader客服团队。",
+  "items": [
+   {
+    "q": "BackComTrader工具免费吗？",
+    "a": "是的。全部7款工具均免费，直接在浏览器中运行，无需账户。"
+   },
+   {
+    "q": "经济日历使用哪个时区？",
+    "a": "中文日历按您浏览器所在的时区显示时间，并注明所用时区。每个事件都列出重要性、预测值和前值。"
+   },
+   {
+    "q": "仓位管理中的1%规则是什么？",
+    "a": "每笔交易最多只承担余额1%的风险。计算器会用这一金额除以止损距离和点值，得出手数。"
+   },
+   {
+    "q": "交易时段会随夏令时调整吗？",
+    "a": "会。各时段的时间会自动遵循澳大利亚、英国和美国的夏令时安排。"
+   },
+   {
+    "q": "在哪里查看我的返佣？",
+    "a": "在BackComTrader App中：查看您的账户是否已绑定BackComTrader，并按经纪商和按日查看返佣。"
+   }
+  ]
+ },
+ "marketNow": {
+  "title": "当前市场",
+  "top": "最高返佣$38/手ECMarkets · XAUUSD"
+ }
+}

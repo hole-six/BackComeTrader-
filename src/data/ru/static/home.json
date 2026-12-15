@@ -1,0 +1,2954 @@
+{
+ "hero": {
+  "avatars": [
+   "/brand/avatars/bull-trader.webp",
+   "/brand/avatars/whale-trader.webp",
+   "/brand/avatars/fox-scalper.webp",
+   "/brand/avatars/cat-daytrader.webp"
+  ],
+  "badgeCount": "10K+",
+  "badgeText": "трейдеров доверяют BackComTrader",
+  "h1a": "Ребейты",
+  "h1b": "для трейдеров",
+  "h1html": "Ведущая платформа <span class=\"bc-grad-text\">ребейтов</span><span class=\"hm-h1__b\">для трейдеров</span>",
+  "sub": "Возврат до 100% IB-комиссии на Forex и до 60% торговых комиссий на крипторынке по партнёрским кодам BackComTrader — автоматически, прозрачно, пожизненно.",
+  "ctas": [
+   {
+    "text": "Изучить поддерживаемых брокеров",
+    "href": "#san"
+   },
+   {
+    "text": "Получить бесплатную консультацию",
+    "href": "/ru/rebate-signup"
+   }
+  ],
+  "stats": [
+   {
+    "label": "Брокеры-партнёры с ребейтами",
+    "value": "3"
+   },
+   {
+    "label": "Сервисы экосистемы",
+    "value": "12"
+   },
+   {
+    "label": "Языки интерфейса",
+    "value": "15"
+   }
+  ],
+  "calcTitle": "Сколько вы могли бы получить обратно?",
+  "sticky": "Выберите брокера и получайте ребейт"
+ },
+ "what": {
+  "h2": "Что такое Backcom?",
+  "p": [
+   "Backcom (Back Commission) — это программа ребейтов для торговли на Forex и на крипторынке. Трейдеры получают обратно часть торговых комиссий через IB-партнёра (Introducing Broker) брокера.",
+   "BackComTrader — ведущий на рынке сервис ребейтов для трейдеров и партнёр многих крупных, авторитетных бирж. Подключайтесь к Backcom вместе с нами и получайте ребейт по максимальной ставке без ограничения по времени."
+  ],
+  "ctas": [
+   {
+    "text": "Изучить поддерживаемых брокеров",
+    "href": "#san"
+   },
+   {
+    "text": "Получить бесплатную консультацию",
+    "href": "/ru/rebate-signup"
+   }
+  ],
+  "readLabel": "Бесплатное подключение · Пожизненные ребейты · 19+ брокеров-партнёров",
+  "read": {
+   "text": "",
+   "href": null
+  },
+  "note": "",
+  "cycleSvg": "<svg aria-hidden=\"true\" viewBox=\"0 0 400 400\"><defs><linearGradient id=\"bc-cycle-grad\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop></linearGradient></defs><g><path d=\"M 61.92 223.11 A 140 140 0 0 1 101.01 101.01\" fill=\"none\" stroke-width=\"10\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-halo\"></path><path d=\"M 61.92 223.11 A 140 140 0 0 1 101.01 101.01\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-ring\"></path><path d=\"M 61.92 223.11 A 140 140 0 0 1 101.01 101.01\" fill=\"none\" stroke-width=\"3.5\" stroke-linecap=\"round\" pathLength=\"100\" class=\"bc-cycle-run\" style=\"animation-delay:0.5s\"></path><path d=\"M -7 -6 L 7 0 L -7 6 Z\" transform=\"translate(96.62 105.60) rotate(312.4)\" fill=\"url(#bc-cycle-grad)\"></path></g><g><path d=\"M 298.99 101.01 A 140 140 0 0 1 338.08 223.11\" fill=\"none\" stroke-width=\"10\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-halo\"></path><path d=\"M 298.99 101.01 A 140 140 0 0 1 338.08 223.11\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-ring\"></path><path d=\"M 298.99 101.01 A 140 140 0 0 1 338.08 223.11\" fill=\"none\" stroke-width=\"3.5\" stroke-linecap=\"round\" pathLength=\"100\" class=\"bc-cycle-run\" style=\"animation-delay:1.7s\"></path><path d=\"M -7 -6 L 7 0 L -7 6 Z\" transform=\"translate(338.99 216.82) rotate(456.9)\" fill=\"url(#bc-cycle-grad)\"></path></g><g><path d=\"M 276.76 317.08 A 140 140 0 0 1 123.24 317.08\" fill=\"none\" stroke-width=\"10\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-halo\"></path><path d=\"M 276.76 317.08 A 140 140 0 0 1 123.24 317.08\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-ring\"></path><path d=\"M 276.76 317.08 A 140 140 0 0 1 123.24 317.08\" fill=\"none\" stroke-width=\"3.5\" stroke-linecap=\"round\" pathLength=\"100\" class=\"bc-cycle-run\" style=\"animation-delay:2.9s\"></path><path d=\"M -7 -6 L 7 0 L -7 6 Z\" transform=\"translate(128.63 320.44) rotate(570.65)\" fill=\"url(#bc-cycle-grad)\"></path></g></svg>",
+  "amount": "+$398",
+  "caption": "/мес. · например, 50 лотов на Exness",
+  "chips": [
+   {
+    "text": "Вы торгуете и платите комиссии",
+    "style": "left:16.666147012485254%;top:39.32974953401963%;transform:translate(-12%, -50%)"
+   },
+   {
+    "text": "Брокер платит IB-комиссию",
+    "style": "left:83.33385298751475%;top:39.32974953401963%;transform:translate(-88%, -50%)"
+   },
+   {
+    "text": "До 100% возвращается вам",
+    "style": "left:50.000000000000014%;top:85%;transform:translate(-50%, -50%)"
+   }
+  ],
+  "cards": [
+   {
+    "style": "left:49.99999999999999%;top:15%",
+    "title": "Брокер",
+    "desc": "Ваши сделки порождают издержки (спред/комиссия)",
+    "svg": "<svg viewBox=\"4 4 25.5 25.5\" aria-hidden=\"true\"><defs><linearGradient id=\"bc-broker3d-face\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop><stop offset=\"45%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#C99400\" style=\"stop-color:var(--gold-700)\"></stop></linearGradient></defs><g transform=\"translate(1.56 1.56)\" fill=\"hsl(40 100% 16%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.43 1.43)\" fill=\"hsl(40 100% 17%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.30 1.30)\" fill=\"hsl(40 100% 18%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.17 1.17)\" fill=\"hsl(40 100% 20%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.04 1.04)\" fill=\"hsl(40 100% 21%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.91 0.91)\" fill=\"hsl(40 100% 22%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.78 0.78)\" fill=\"hsl(40 100% 23%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.65 0.65)\" fill=\"hsl(40 100% 24%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.52 0.52)\" fill=\"hsl(40 100% 25%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.39 0.39)\" fill=\"hsl(40 100% 27%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.26 0.26)\" fill=\"hsl(40 100% 28%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.13 0.13)\" fill=\"hsl(40 100% 29%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g fill=\"url(#bc-broker3d-face)\" stroke=\"rgb(255 255 255 / 0.45)\" stroke-width=\"0.12\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g></svg>",
+    "avatar": null,
+    "wide": true
+   },
+   {
+    "style": "left:80.31088913245536%;top:67.5%",
+    "title": "BackComTrader",
+    "desc": "Официальный IB — брокер платит комиссию",
+    "svg": "<svg viewBox=\"2 2 60 60\" aria-hidden=\"true\"><defs><linearGradient id=\"bct-mark-face\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop><stop offset=\"45%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#C99400\" style=\"stop-color:var(--gold-700)\"></stop></linearGradient></defs><g transform=\"translate(1.6 1.8)\" opacity=\".9\"><g fill=\"none\" stroke=\"#5C4508\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"#5C4508\" stroke=\"#5C4508\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></g><g fill=\"none\" stroke=\"url(#bct-mark-face)\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"url(#bct-mark-face)\" stroke=\"url(#bct-mark-face)\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></svg>",
+    "avatar": null,
+    "wide": false
+   },
+   {
+    "style": "left:19.689110867544645%;top:67.5%",
+    "title": "Вы",
+    "desc": "Регистрируетесь по коду BackComTrader",
+    "svg": "",
+    "avatar": "/brand/avatars/bull-trader.webp",
+    "wide": false
+   }
+  ]
+ },
+ "exHead": {
+  "allText": "Все брокеры и биржи",
+  "allHref": "/ru/broker"
+ },
+ "cmpHead": {
+  "h2": "С ребейтом и без него",
+  "sub": "Тот же объём торгов, но затраты на каждую сделку ниже, если вы получаете ребейт."
+ },
+ "steps": {
+  "h2": "3 шага к ребейту",
+  "items": [
+   {
+    "n": "01",
+    "title": "Зарегистрируйте счёт",
+    "desc": "Откройте счёт у брокера по реферальному коду BackComTrader или смените IB-партнёра, чтобы активировать ребейты.",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\"><path d=\"M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM3.5 20a6.5 6.5 0 0 1 11-4.7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"18\" cy=\"17\" r=\"3.6\" fill=\"color-mix(in srgb, var(--color-accent) 22%, transparent)\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><path d=\"M18 15.4v3.2M16.4 17h3.2\" fill=\"none\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>"
+   },
+   {
+    "n": "02",
+    "title": "Привяжите UID",
+    "desc": "Привяжите UID брокера к приложению BackComTrader — система автоматически рассчитывает и выплачивает ваши ребейты по расписанию. Смотреть руководство",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\"><path d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2\" fill=\"none\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>"
+   },
+   {
+    "n": "03",
+    "title": "Торгуйте и получайте ребейт",
+    "desc": "Торгуйте как обычно и получайте ребейты пожизненно. Каждая сделка приносит ребейт — даже на $0.01.",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\"><path d=\"M4 7.5A2.5 2.5 0 0 1 6.5 5H17v3M4 7.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 1 4 7.5Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"16\" cy=\"13.5\" r=\"2.4\" fill=\"color-mix(in srgb, var(--color-accent) 22%, transparent)\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle></svg>"
+   }
+  ],
+  "foot": [
+   "Зарегистрируйтесь один раз — и получайте ребейты пожизненно",
+   "настройка занимает всего несколько минут."
+  ]
+ },
+ "app": {
+  "h2": "Прозрачная работа с ребейтами",
+  "sub": "Каждый ребейт виден в приложении BackComTrader — смотрите его по биржам и по дням в любое время.",
+  "eyebrow": "Платформы: Web · Android · iOS",
+  "title": "Приложение BackComTrader",
+  "desc": "Отслеживайте ребейты в реальном времени, смотрите ежедневные комиссии и объём торгов, управляйте кошельком и выводом средств — всё в одном месте.",
+  "platforms": [
+   {
+    "name": "Web",
+    "status": "Доступно сейчас",
+    "on": true,
+    "img": null,
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"></path></svg>"
+   },
+   {
+    "name": "Android",
+    "status": "Скоро",
+    "on": false,
+    "img": "/brand/google-play-logo.png",
+    "svg": ""
+   },
+   {
+    "name": "iOS",
+    "status": "Скоро",
+    "on": false,
+    "img": "/brand/apple-logo.png",
+    "svg": ""
+   }
+  ],
+  "platformsLabel": "Платформы",
+  "cta": {
+   "text": "Открыть приложение BackComTrader",
+   "href": "/app"
+  },
+  "img": "/brand/app-mockup-v2.webp",
+  "alt": "Приложение BackComTrader на телефоне: баланс, ребейты на кошелёк и вывод средств",
+  "chips": [
+   {
+    "text": "До 100% IB-комиссии",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><g><circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><path d=\"M9 15l6-6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"9.2\" cy=\"9.2\" r=\"1.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><circle cx=\"14.8\" cy=\"14.8\" r=\"1.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle></g></svg>"
+   },
+   {
+    "text": "Максимальные ставки ребейта",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><path d=\"M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Zm0 2H4v1a3 3 0 0 0 3 3m10-4h3v1a3 3 0 0 1-3 3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>"
+   },
+   {
+    "text": "Ребейт с каждой сделки",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><g><path d=\"M4 6h9M4 12h9M4 18h9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"m16 6 1.5 1.5L20.5 4.5M16 12l1.5 1.5 3-3M16 18l1.5 1.5 3-3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></g></svg>"
+   },
+   {
+    "text": "Прозрачный учёт",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><g><path d=\"M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle></g></svg>"
+   }
+  ]
+ },
+ "why": {
+  "h2": "Почему BackComTrader",
+  "sub": "Всё, чтобы получать максимум ребейтов — прозрачно, гибко и пожизненно.",
+  "stats": [
+   {
+    "value": "19+",
+    "sr": "19+",
+    "svg": "",
+    "title": "Поддержка 19+ бирж",
+    "desc": "Официальный партнёр 19+ ведущих криптобирж и Forex-брокеров — ребейты на каждой бирже, которой вы пользуетесь."
+   },
+   {
+    "value": "",
+    "sr": "∞",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"24 4 88 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"10\" stroke-linecap=\"round\"><path d=\"M30 28c0-11 8-18 17-18 16 0 23 36 41 36 9 0 17-7 17-18s-8-18-17-18c-18 0-25 36-41 36-9 0-17-7-17-18Z\"></path></svg>",
+    "title": "Пожизненные ребейты",
+    "desc": "Ребейты пожизненно, без минимального объёма — просто торгуйте и получайте ребейт."
+   },
+   {
+    "value": "24/7",
+    "sr": "",
+    "svg": "",
+    "title": "Поддержка 24/7",
+    "desc": "Служба поддержки на связи в любое время — быстрые и доброжелательные ответы."
+   },
+   {
+    "value": "",
+    "sr": "",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle></svg>",
+    "title": "Прозрачные данные",
+    "desc": "Все цифры по ребейтам открыты — ставки и историю можно посмотреть в любой момент."
+   }
+  ]
+ },
+ "eco": {
+  "h2a": "Всё, что нужно трейдеру,",
+  "h2b": "в одной экосистеме",
+  "p": "Ребейты, инструменты, торговые роботы, копитрейдинг, сообщество и обучение — всё в одном аккаунте BackComTrader.",
+  "cta": {
+   "text": "Начать с BackComTrader",
+   "href": "#san"
+  },
+  "live": "Поддерживаются 19 брокеров и бирж",
+  "stars": [
+   "left:70%;top:8%",
+   "left:78%;top:13%",
+   "left:16%;top:21%",
+   "left:5%;top:46%",
+   "left:96%;top:49%",
+   "left:11%;top:74%",
+   "left:93%;top:78%",
+   "left:36%;top:92%"
+  ],
+  "hubSvg": "<svg viewBox=\"2 2 60 60\" aria-hidden=\"true\"><defs><linearGradient id=\"bct-mark-face-eco\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop><stop offset=\"45%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#C99400\" style=\"stop-color:var(--gold-700)\"></stop></linearGradient></defs><g transform=\"translate(1.6 1.8)\" opacity=\".9\"><g fill=\"none\" stroke=\"#5C4508\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"#5C4508\" stroke=\"#5C4508\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></g><g fill=\"none\" stroke=\"url(#bct-mark-face-eco)\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"url(#bct-mark-face-eco)\" stroke=\"url(#bct-mark-face-eco)\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></svg>",
+  "spokes": [
+   "--a:-90deg;--d:0s",
+   "--a:-30deg;--d:0.55s",
+   "--a:30deg;--d:1.1s",
+   "--a:90deg;--d:1.6500000000000001s",
+   "--a:150deg;--d:2.2s",
+   "--a:210deg;--d:2.75s"
+  ],
+  "nodes": [
+   {
+    "style": "--x:0.0000;--y:-1.0000;--i:0",
+    "img": "/brand/eco-rebates.webp",
+    "name": "Ребейты"
+   },
+   {
+    "style": "--x:0.8660;--y:-0.5000;--i:1",
+    "img": "/brand/eco-tools.webp",
+    "name": "Инструменты"
+   },
+   {
+    "style": "--x:0.8660;--y:0.5000;--i:2",
+    "img": "/brand/eco-ea.webp",
+    "name": "Бот EA"
+   },
+   {
+    "style": "--x:0.0000;--y:1.0000;--i:3",
+    "img": "/brand/eco-copy.webp",
+    "name": "Копитрейдинг"
+   },
+   {
+    "style": "--x:-0.8660;--y:0.5000;--i:4",
+    "img": "/brand/eco-club.webp",
+    "name": "Закрытый клуб"
+   },
+   {
+    "style": "--x:-0.8660;--y:-0.5000;--i:5",
+    "img": "/brand/eco-academy.webp",
+    "name": "Академия"
+   }
+  ]
+ },
+ "tw": {
+  "h2": "Что говорят трейдеры",
+  "sub": "Тысячи трейдеров делятся опытом в Facebook, Instagram, X, TikTok…",
+  "joinAvatars": [
+   "/brand/avatars/nft-01.webp",
+   "/brand/avatars/nft-02.webp",
+   "/brand/avatars/nft-03.webp",
+   "/brand/avatars/nft-04.webp"
+  ],
+  "joinCount": "10K+",
+  "joinLabel": "трейдеров присоединились",
+  "cols": [
+   [
+    {
+     "quote": "Я торгую только небольшими лотами, но ребейт всё равно приходит регулярно — как постоянная скидка на комиссии 😄",
+     "name": "Emma",
+     "role": "Forex-трейдер",
+     "avatar": "/brand/avatars/nft-07.webp"
+    },
+    {
+     "quote": "Думал, что настройка будет сложной, а на деле заняло 5 минут. Привязал UID и забыл — деньги просто приходят на кошелёк в конце месяца :v очень удобно",
+     "name": "Omar",
+     "role": "Трейдер MEXC",
+     "avatar": "/brand/avatars/nft-10.webp"
+    },
+    {
+     "quote": "Первый вывод средств был нервным, но деньги пришли за 2 минуты =)) теперь полностью доверяю. Действительно надёжно, придраться не к чему.",
+     "name": "Kenji",
+     "role": "Трейдер OKX",
+     "avatar": "/brand/avatars/nft-13.webp"
+    },
+    {
+     "quote": "Каждая выплата ребейта — как найденные деньги 😂 только сейчас поняла, сколько я тратила на комиссии.",
+     "name": "Olivia",
+     "role": "Трейдер XM",
+     "avatar": "/brand/avatars/nft-16.webp"
+    }
+   ],
+   [
+    {
+     "quote": "Больше всего мне нравится приложение, где отображаются все ребейты, — очень прозрачно и понятно. UX/UI безупречный, пользоваться одно удовольствие.",
+     "name": "Mateo",
+     "role": "Трейдер OKX",
+     "avatar": "/brand/avatars/nft-02.webp"
+    },
+    {
+     "quote": "Честно, особо ничего не ждал, но ребейты копятся быстро. Вывел прямо на кошелёк OKX — без проблем. Надёжно.",
+     "name": "Mike R.",
+     "role": "Криптотрейдер",
+     "avatar": "/brand/avatars/nft-08.webp"
+    },
+    {
+     "quote": "Я новичок в трейдинге и боюсь всего сложного, но приложение оказалось на удивление простым. Написала в поддержку — ответили мгновенно, так приятно 🥰",
+     "name": "Aisha",
+     "role": "Новичок",
+     "avatar": "/brand/avatars/nft-11.webp"
+    },
+    {
+     "quote": "Уже рассказал всей своей компании 😆 если вы много торгуете и не пользуетесь этим — вы просто сжигаете деньги. Зачем отказываться от регистрации в один клик?",
+     "name": "Daniel",
+     "role": "Трейдер Bybit",
+     "avatar": "/brand/avatars/nft-14.webp"
+    }
+   ],
+   [
+    {
+     "quote": "Самая высокая ставка кэшбэка на Bybit и OKX из всех, что я находил, — до 60% автоматически каждый день. Прозрачный кабинет, быстрый вывод!",
+     "name": "Thomas",
+     "role": "Международный пользователь",
+     "avatar": "/brand/avatars/nft-03.webp"
+    },
+    {
+     "quote": "Сначала думал, что это развод =)) но деньги настоящие и приходят каждый месяц. Вывод занимает минуты. Нравится!",
+     "name": "Liam",
+     "role": "Трейдер Bybit",
+     "avatar": "/brand/avatars/nft-06.webp"
+    },
+    {
+     "quote": "Я занимаюсь скальпингом, поэтому комиссии огромные. Возврат 50% фактически вдвое сокращает мои расходы — хватает ещё и на посиделки с друзьями каждый месяц 🍻",
+     "name": "Noah",
+     "role": "Трейдер Binance",
+     "avatar": "/brand/avatars/nft-09.webp"
+    },
+    {
+     "quote": "Пользуюсь уже 6 месяцев, ни одной задержки. Кабинет аккуратный, чётко видно, сколько ты зарабатываешь. 👍",
+     "name": "David L.",
+     "role": "Международный пользователь",
+     "avatar": "/brand/avatars/nft-12.webp"
+    },
+    {
+     "quote": "Из Индонезии 🇮🇩 лучший кэшбэк из всех, что я пробовала, выплаты всегда вовремя. Рассказала всем знакомым трейдерам!",
+     "name": "Sari",
+     "role": "Международный пользователь",
+     "avatar": "/brand/avatars/nft-15.webp"
+    }
+   ]
+  ],
+  "note": "Имена и аватары изменены для защиты конфиденциальности авторов отзывов.",
+  "reviewsLabel": "",
+  "reviews": []
+ },
+ "blog": {
+  "h2": "Руководства и аналитика",
+  "sub": "Свежие советы по трейдингу, руководства по ребейтам и новости рынка.",
+  "links": [
+   {
+    "text": "Начать получать ребейт",
+    "href": "/ru/blog/guides"
+   },
+   {
+    "text": "Все статьи",
+    "href": "/ru/blog"
+   }
+  ],
+  "posts": [
+   {
+    "href": "/ru/crypto-deposit-memo-tag-explained",
+    "img": "https://backcom.io/media/2026/11/crypto-deposit-memo-tag-explained-thumbnail.webp",
+    "cat": "Основы трейдинга",
+    "date": "01/12/2026",
+    "title": "Memo и tag при депозите в криптовалюте: что это такое и что будет, если их не указать",
+    "desc": "Memo или tag сообщает бирже, какому аккаунту принадлежит депозит. В этом руководстве: в каких сетях он используется, что происходит, если его нет, и как может проходить восстановление средств."
+   },
+   {
+    "href": "/ru/oco-order-crypto-explained",
+    "img": "https://backcom.io/media/2026/11/oco-order-crypto-thumbnail.webp",
+    "cat": "Основы трейдинга",
+    "date": "30/11/2026",
+    "title": "Ордер OCO в крипто: как работает схема «одно отменяет другое» для тейк-профита и стоп-лосса",
+    "desc": "Ордер OCO связывает лимитный ордер тейк-профита и стоп-лимитный ордер так, что исполнение одного отменяет другой. В руководстве: правила цен, примеры на продажу и на покупку, отличия от TP/SL на фьючерсах и случаи, когда OCO лучше не использовать."
+   },
+   {
+    "href": "/ru/average-entry-price-crypto-futures-formula",
+    "img": "https://backcom.io/media/2026/11/average-entry-price-crypto-futures-thumbnail.webp",
+    "cat": "Основы трейдинга",
+    "date": "30/11/2026",
+    "title": "Средняя цена входа по криптофьючерсам: как рассчитать, если ордеров несколько",
+    "desc": "Когда вы наращиваете фьючерсную позицию, биржа усредняет все исполнения на открытие в одну цену. В руководстве: формулы для линейных и инверсных контрактов, пример с усреднением (DCA) и ошибки, из-за которых ваш расчёт расходится с цифрой на экране."
+   },
+   {
+    "href": "/ru/okx-funding-rate-schedule-formula",
+    "img": "https://backcom.io/media/2026/11/okx-funding-rate-thumbnail.webp",
+    "cat": "Основы трейдинга",
+    "date": "30/11/2026",
+    "title": "Ставка финансирования OKX: время расчётов, формула и примеры",
+    "desc": "По умолчанию OKX рассчитывает финансирование бессрочных контрактов каждые 8 часов, но у некоторых контрактов цикл составляет 1, 2 или 4 часа. В руководстве разобраны расписание, формула, автоматическая смена частоты и то, что ребейт не покрывает."
+   },
+   {
+    "href": "/ru/sent-crypto-to-wrong-network-recovery",
+    "img": "https://backcom.io/media/2026/11/sent-crypto-to-wrong-network-recovery-thumbnail.webp",
+    "cat": "Руководства",
+    "date": "30/11/2026",
+    "title": "Отправили криптовалюту не в ту сеть? Что можно вернуть и как этого избежать",
+    "desc": "Перевод не в ту сеть не всегда означает потерю средств, но возврат никогда не гарантирован и часто платный. В руководстве разобраны возможные случаи, опубликованные комиссии и чек-лист перед отправкой."
+   },
+   {
+    "href": "/ru/sideways-market-forex-spot-range-trade",
+    "img": "https://backcom.io/media/2026/11/what-is-a-sideways-market-thumbnail.webp",
+    "cat": "Основы трейдинга",
+    "date": "29/11/2026",
+    "title": "Боковик на Forex: как определить диапазон и 3 способа торговать в нём",
+    "desc": "Боковой рынок — это участок, где цена движется между верхней и нижней границей, не обновляя максимумы и минимумы. В руководстве: как его распознать и сравнение трёх способов торговли на примере диапазона EUR/USD из 39 свечей."
+   },
+   {
+    "href": "/ru/bingx-vs-bitget-fees-comparison",
+    "img": "https://backcom.io/media/2026/11/bingx-vs-bitget-fees-thumbnail.webp",
+    "cat": "Аналитика",
+    "date": "29/11/2026",
+    "title": "Комиссии BingX и Bitget: сравнение ставок мейкера, тейкера и бессрочных фьючерсов",
+    "desc": "На споте BingX и Bitget начинают с 0.1%, но ставки по фьючерсам, VIP-уровни и скидки у них различаются. В руководстве сопоставлены опубликованные тарифы обеих бирж и посчитана стоимость месяца с оборотом 1,000,000 USDT на каждой."
+   },
+   {
+    "href": "/ru/gate-vs-mexc-fees-comparison",
+    "img": "https://backcom.io/media/2026/11/gate-vs-mexc-fees-thumbnail.webp",
+    "cat": "Аналитика",
+    "date": "28/11/2026",
+    "title": "Комиссии Gate и MEXC: спот, фьючерсы и программы скидок",
+    "desc": "MEXC указывает нулевую комиссию для мейкеров и скидку 20% при оплате в MX, а Gate публикует базовую ставку 0.1% на споте со скидкой при оплате в GT и лестницей VIP-уровней. В руководстве сопоставлены оба тарифа и посчитана стоимость месяца с оборотом 1,000,000 USDT на каждой."
+   },
+   {
+    "href": "/ru/how-to-calculate-roe-futures-crypto",
+    "img": "https://backcom.io/media/2026/11/how-to-calculate-roe-futures-thumbnail.webp",
+    "cat": "Основы трейдинга",
+    "date": "28/11/2026",
+    "title": "Как рассчитать ROE, который видят фьючерсные трейдеры: формула и примеры с плечом",
+    "desc": "ROE показывает прибыль по фьючерсам в процентах от внесённой маржи, а не от размера позиции. В руководстве: формула, примеры с BTC при разных значениях плеча и влияние комиссий и ликвидации, из-за которых цифра меняется."
+   }
+  ]
+ },
+ "faq": {
+  "h2": "Часто задаваемые вопросы",
+  "sub": "Ответы на нужные вопросы — прямо здесь.",
+  "contacts": [
+   {
+    "href": "https://t.me/SP_BackComTrader",
+    "title": "Telegram",
+    "desc": "Поддержка 24/7 — ответ в течение нескольких минут",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 4 3 11l6 2 2 6 3-4 5 4 2-15ZM9 13l9-7\"></path></svg>"
+   },
+   {
+    "href": "https://wa.me/qr/7RCHRXO2AWDYB1",
+    "title": "WhatsApp",
+    "desc": "Напишите команде BackComTrader напрямую",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v11H8l-4 4V5Z\"></path></svg>"
+   },
+   {
+    "href": "mailto:support%40backcom.io",
+    "title": "backcomtrader.vn@gmail.com",
+    "desc": "Напишите в нашу службу поддержки по email",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 6h18v12H3zm0 0 9 7 9-7\"></path></svg>"
+   }
+  ],
+  "items": [
+   {
+    "q": "Можно ли доверять BackComTrader?",
+    "a": "<p>BackComTrader — один из ведущих сервисов ребейтов для Forex и крипторынка: ему доверяют десятки тысяч трейдеров, а ребейты здесь максимально возможные — автоматические, прозрачные и надёжные. Прочитайте реальные отзывы клиентов и оцените качество сами.</p>"
+   },
+   {
+    "q": "Какие ставки ребейта предлагает BackComTrader?",
+    "a": "<p>На Forex — до 100% IB-комиссии, которую брокер платит за лот; на крипторынке — до 60% торговых комиссий, в зависимости от брокера и типа счёта. Точная ставка каждого брокера указана в списке брокеров и в калькуляторе ребейтов на этой странице.</p>"
+   },
+   {
+    "q": "Зачем получать ребейт через BackComTrader?",
+    "a": "<p>Вы автоматически экономите до 60% на торговых комиссиях. Например: комиссии составили 100 USDT — без Backcom вы теряете их полностью, а с Backcom получаете обратно 50–60, и ваши реальные затраты — всего 40–50. Ребейты зачисляются автоматически, и их можно вывести в любой момент. Поддерживаются Binance, Bybit, OKX, BingX… — прозрачно, постоянно, без скрытых комиссий.</p>"
+   },
+   {
+    "q": "Что такое ребейт (Backcom)?",
+    "a": "<p>Ребейт (также кэшбэк) — это деньги, которые возвращаются вам в зависимости от объёма торгов. За каждый ордер на криптобирже или у Forex-брокера взимается комиссия; часть её брокер выплачивает как комиссию IB-партнёру (Introducing Broker), а BackComTrader возвращает большую часть этой суммы вам — автоматически, прозрачно и пожизненно.</p>"
+   },
+   {
+    "q": "Влияет ли получение ребейта на спред или торговые условия?",
+    "a": "<p>Нет. Ребейт — это возвращённая IB-комиссия: спред, плечо, скорость исполнения и все торговые условия у брокера остаются прежними. Вы выигрываете, а не теряете.</p>"
+   },
+   {
+    "q": "Где и когда выплачиваются ребейты?",
+    "a": "<p>Ребейты автоматически зачисляются на кошелёк BackComTrader по расписанию (многие брокеры выплачивают ежедневно). Вы прозрачно отслеживаете их в приложении и можете вывести средства в любой момент.</p>"
+   },
+   {
+    "q": "Как отслеживать свои ребейты?",
+    "a": "<p>Приложение и личный кабинет BackComTrader прозрачно показывают ваши ребейты по каждому брокеру и по каждой сделке — вы всегда точно знаете, сколько получаете и когда.</p>"
+   },
+   {
+    "q": "Как получать ребейт?",
+    "a": "<p>Есть два основных способа: (1) у вас ещё нет счёта у брокера — откройте новый счёт по реферальной ссылке BackComTrader или введите реферальный код при регистрации. (2) Счёт уже есть — смените REF/партнёра (IB) на BackComTrader (порядок зависит от брокера; у некоторых для этого нужно обратиться в поддержку). Подробные инструкции по каждому брокеру смотрите в разделе «Список бирж» на главной странице.</p>"
+   },
+   {
+    "q": "Как долго я буду получать ребейт?",
+    "a": "<p>Зарегистрируйтесь и активируйте один раз — и вы будете получать ребейты всегда (пожизненно) с каждой сделки на привязанном счёте, пока он остаётся активным. Ребейты прекращаются, только если брокер закроет свою IB-программу (это случается очень редко). Зарегистрируйтесь один раз — и получайте ребейт всегда.</p>"
+   },
+   {
+    "q": "Есть ли дополнительные платежи за регистрацию?",
+    "a": "<p>Совершенно бесплатно — никаких скрытых комиссий и условий, влияющих на ваш счёт, ваши сделки или ваши деньги.</p>"
+   },
+   {
+    "q": "Каких брокеров поддерживает BackComTrader?",
+    "a": "<p>Крипто: Binance, OKX, Bybit, BingX, Bitget, MEXC, Gate.io, Kucoin и многие другие. Forex: Exness, XM, Vantage, HFM и другие крупные брокеры — всего 19 брокеров и бирж.</p>"
+   },
+   {
+    "q": "Можно ли получать ребейт, если у меня уже есть счёт у брокера?",
+    "a": "<p>Да. Достаточно сменить IB-партнёра на BackComTrader (для Forex) или привязать UID (для крипторынка) либо открыть новый счёт по партнёрскому коду BackComTrader. По каждому брокеру у нас есть подробные руководства.</p>"
+   },
+   {
+    "q": "Нужен ли крупный капитал или минимальный объём, чтобы получать ребейт?",
+    "a": "<p>Нет. BackComTrader не требует минимального объёма торгов — вы получаете ребейт уже с первой сделки, торгуете вы много или мало.</p>"
+   },
+   {
+    "q": "Чем отличаются ребейты на крипторынке и на Forex?",
+    "a": "<p>На крипторынке BackComTrader возвращает до 60% торговых комиссий, на Forex — до 100% IB-комиссии (в зависимости от брокера и типа счёта). И то и другое — автоматически, прозрачно и пожизненно.</p>"
+   }
+  ],
+  "more": "Показать ещё 8 вопросов"
+ },
+ "partner": {
+  "h2a": "Станьте партнёром",
+  "h2b": "BackComTrader",
+  "p": "Станьте нашим партнёром, чтобы приносить реальную пользу сообществу трейдеров — и развиваться вместе.",
+  "ctas": [
+   {
+    "text": "Связаться с нами",
+    "href": "/ru/contact-us"
+   },
+   {
+    "text": "Партнёрская программа",
+    "href": "/ru/partner"
+   }
+  ],
+  "note": "Для IB-партнёров, лидеров мнений (KOL), сообществ трейдеров и брокеров.",
+  "achvLabel": "Партнёрские достижения",
+  "achv": [
+   {
+    "img": "/brand/users-3d.webp",
+    "b": "10K+ трейдеров",
+    "s": "доверяют BackComTrader",
+    "year": ""
+   },
+   {
+    "img": "/brand/handshake-3d.webp",
+    "b": "Официальный партнёр",
+    "s": "ведущих Forex-брокеров",
+    "year": ""
+   },
+   {
+    "img": "/brand/trophy-3d.webp",
+    "b": "Топ-партнёр Exness",
+    "s": "с 2024 г.",
+    "year": "2024"
+   }
+  ],
+  "foot": [
+   "Партнёрские достижения",
+   "10+ брокеров-партнёров"
+  ],
+  "logos": [
+   {
+    "src": "/brokers/wide/exness.svg",
+    "h": 12
+   },
+   {
+    "src": "/brokers/wide/xm.svg",
+    "h": 12
+   },
+   {
+    "src": "/brokers/wide/vantage.png",
+    "h": 15
+   },
+   {
+    "src": "/brokers/wide/hfm.png",
+    "h": 19
+   },
+   {
+    "src": "/brokers/wide/ecmarkets.png",
+    "h": 18
+   },
+   {
+    "src": "/brokers/wide/icmarkets.png",
+    "h": 12
+   },
+   {
+    "src": "/brokers/wide/vtmarkets.png",
+    "h": 14
+   },
+   {
+    "src": "/brokers/wide/ultima.png",
+    "h": 15
+   },
+   {
+    "src": "/brokers/wide/tickmill.png",
+    "h": 11
+   },
+   {
+    "src": "/brokers/wide/tmgm.png",
+    "h": 11
+   }
+  ],
+  "quick": [
+   {
+    "text": "Смотреть все акции",
+    "href": "/ru/bonus"
+   }
+  ],
+  "quickLabel": "Быстрые ссылки"
+ },
+ "tools": {
+  "h2": "Инструменты трейдера",
+  "more": {
+   "text": "Показать ещё",
+   "href": "/ru/tools"
+  },
+  "items": [
+   {
+    "text": "Часы работы рынка Forex: торговые сессии онлайн",
+    "href": "/ru/tools/forex-market-hours"
+   },
+   {
+    "text": "Калькулятор размера позиции — правило риска 1%",
+    "href": "/ru/tools/position-size-calculator"
+   },
+   {
+    "text": "Экономический календарь на сегодня — в вашем часовом поясе",
+    "href": "/ru/tools/economic-calendar"
+   },
+   {
+    "text": "Свечные паттерны — 44 свечных паттерна и 9 графических фигур в виде карточек",
+    "href": "/ru/tools/candlestick-patterns"
+   },
+   {
+    "text": "Индекс страха и жадности крипторынка сегодня",
+    "href": "/ru/tools/fear-greed-index"
+   },
+   {
+    "text": "Сравнение ребейтов Forex 2026 — ребейт за лот по брокерам",
+    "href": "/ru/so-sanh-hoan-phi-cac-san"
+   },
+   {
+    "text": "Проверьте, закреплён ли ваш счёт за BackComTrader",
+    "href": "/ru/tools/account-checker"
+   }
+  ]
+ },
+ "calc": {
+  "eyebrow": "Калькулятор ребейтов",
+  "title": "Сколько вы теряете каждый месяц?",
+  "sub": "Выберите брокера и введите объём торгов, чтобы увидеть, сколько вам должно возвращаться.",
+  "feeForex": 7,
+  "feeCrypto": 0.0005,
+  "labelForex": "Лоты за месяц",
+  "labelCrypto": "Объём торгов за месяц",
+  "suffixForex": "лотов",
+  "barForex": "Ваша ставка ребейта",
+  "tileForex": "Backcom в месяц",
+  "lossMonth": "Каждый месяц вы упускаете",
+  "lossYear": "Каждый год вы упускаете",
+  "brokers": [
+   {
+    "name": "OKX",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/okx?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-okx",
+    "logo": "https://backcom.io/wp-content/uploads/2025/06/okx-logo-300x300.png"
+   },
+   {
+    "name": "Bybit",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/bybit?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bybit",
+    "logo": "https://backcom.io/wp-content/uploads/2025/07/bybit-logo-white-1-300x300.png"
+   },
+   {
+    "name": "BingX",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/bingx?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bingx",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/bingx-300x300.png"
+   },
+   {
+    "name": "Binance",
+    "market": "crypto",
+    "rebate": 30,
+    "perLot": null,
+    "url": "https://go.backcom.io/binance?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-binance",
+    "logo": "https://backcom.io/wp-content/uploads/2025/06/binance-square-300x300.png"
+   },
+   {
+    "name": "Bitget",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/bitget?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bitget",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/bitget-300x300.png"
+   },
+   {
+    "name": "MEXC",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/mexc?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-mexc",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/mexc-square-300x300.png"
+   },
+   {
+    "name": "Gate.io",
+    "market": "crypto",
+    "rebate": 60,
+    "perLot": null,
+    "url": "https://go.backcom.io/gate?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-gate-io",
+    "logo": "https://backcom.io/wp-content/uploads/2025/12/gateio-300x300.png"
+   },
+   {
+    "name": "Kucoin",
+    "market": "crypto",
+    "rebate": 60,
+    "perLot": null,
+    "url": "https://go.backcom.io/kucoin?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-kucoin",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/kucoin-square-300x300.png"
+   },
+   {
+    "name": "Bitunix",
+    "market": "crypto",
+    "rebate": 60,
+    "perLot": null,
+    "url": "https://go.backcom.io/bitunix?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bitunix",
+    "logo": "https://backcom.io/wp-content/uploads/2026/09/bitunix-icon.png"
+   },
+   {
+    "name": "Exness",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 7.96,
+    "url": "https://one.toexness.com/a/bc1000",
+    "logo": "https://backcom.io/wp-content/uploads/2026/01/exness.jpeg"
+   },
+   {
+    "name": "XM",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18,
+    "url": "/ru/go/xm",
+    "logo": "https://backcom.io/wp-content/uploads/2025/12/xm.png"
+   },
+   {
+    "name": "Vantage",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18,
+    "url": "/ru/go/vantage",
+    "logo": "https://backcom.io/wp-content/uploads/2026/03/idQAXq_VIl_logos.jpeg"
+   },
+   {
+    "name": "HFM",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18,
+    "url": "https://go.backcom.io/hfmmarkup?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-hfm",
+    "logo": "https://backcom.io/wp-content/uploads/2025/05/hfm.jpg"
+   },
+   {
+    "name": "ECMarkets",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 38,
+    "url": "https://go.backcom.io/ecmarkets?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-ecmarkets",
+    "logo": "https://backcom.io/wp-content/uploads/2026/04/ec-markets.jpeg"
+   },
+   {
+    "name": "IC Markets",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 4,
+    "url": "https://go.backcom.io/icmarkets?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-icmarkets",
+    "logo": "https://backcom.io/wp-content/uploads/2026/08/ICMarkets.png"
+   },
+   {
+    "name": "VTMarkets",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 12.8,
+    "url": "https://go.backcom.io/vtmarkets?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-vtmarkets",
+    "logo": "https://backcom.io/wp-content/uploads/2026/04/vtmarkets.png"
+   },
+   {
+    "name": "Ultima",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 22.4,
+    "url": "https://go.backcom.io/ultima?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-ultima",
+    "logo": "https://backcom.io/wp-content/uploads/2025/12/ultima.jpeg"
+   },
+   {
+    "name": "Tickmill",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 16,
+    "url": "https://go.backcom.io/tickmill?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-tickmill",
+    "logo": "https://backcom.io/media/2026/11/tickmill-logo.webp"
+   },
+   {
+    "name": "TMGM",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18.4,
+    "url": "https://go.backcom.io/tmgm-standard?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-tmgm",
+    "logo": "https://backcom.io/media/2026/11/tmgm-logo.webp"
+   }
+  ]
+ },
+ "calcUi": {
+  "copy": "Копировать",
+  "copied": "Скопировано",
+  "more": "Показать ещё",
+  "allExchanges": "Все брокеры и биржи",
+  "consult": "Получить бесплатную консультацию",
+  "calcBroker": "Выберите брокера",
+  "calcMonth": "В месяц",
+  "calcYear": "В год",
+  "calcCta": "Начать получать ребейт",
+  "perLot": "/lot",
+  "faqCta": "Остались вопросы?",
+  "stats": "Реальные цифры",
+  "readMore": "Читать",
+  "allPosts": "Все статьи",
+  "allBonus": "Все акции",
+  "quick": "Быстрые ссылки",
+  "heroSub": "Возврат до 100% IB-комиссии на Forex и до 60% торговых комиссий на крипторынке по партнёрским кодам BackComTrader — автоматически, прозрачно, пожизненно."
+ },
+ "ex": {
+  "title": "Выберите брокера",
+  "sub": "Зарегистрируйтесь у брокера по партнёрскому коду BackComTrader и получайте обратно до 100% IB-комиссии — выплата происходит автоматически каждый день.",
+  "tabs": [
+   {
+    "key": "forex",
+    "label": "Forex"
+   },
+   {
+    "key": "crypto",
+    "label": "Крипто"
+   }
+  ],
+  "note": {
+   "html": "<b>Примечание:</b> BackComTrader — независимый посредник по выплате ребейтов; мы не привлекаем инвестиции и не обещаем никакой доходности. Поскольку платформа работает по всему миру, вы сами отвечаете за соблюдение законов страны вашего проживания. Торговля на крипторынке и на Forex сопряжена со значительным риском.",
+   "more": "/ru/risk-disclaimer",
+   "moreText": "Подробнее"
+  },
+  "groups": [
+   {
+    "market": "crypto",
+    "cards": [
+     {
+      "name": "OKX",
+      "href": "/ru/exchange/okx",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/06/okx-logo-300x300.png",
+       "webp": null,
+       "alt": "OKX"
+      },
+      "rating": "4.8",
+      "joined": "1,210 + присоединились",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "VIPBACKCOM",
+       "url": "https://www.okx.com/join/VIPBACKCOM",
+       "label": "Реферальный код:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Автоматические ребейты:",
+        "val": "20% каждый час",
+        "hi": false
+       },
+       {
+        "label": "Еженедельные ребейты:",
+        "val": "30% по понедельникам",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Ребейт:",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "Ежедневно",
+       "method": "Аккаунт на бирже",
+       "minimum": "Без минимума",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Регистрация",
+        "href": "https://go.backcom.io/okx?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-okx",
+        "primary": true
+       },
+       {
+        "text": "Руководство",
+        "href": "/ru/exchange/okx",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Зарегистрируйте аккаунт на бирже OKX по реферальной ссылке BackComTrader (реферальный код: <strong>VIPBACKCOM</strong>).",
+          "Пройдите верификацию (KYC) на OKX, если она требуется.",
+          "Привяжите UID аккаунта в приложении BackComTrader, чтобы учитывалась каждая сделка.",
+          "Пополните счёт и торгуйте как обычно — ребейты с OKX начисляются автоматически."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Откройте ссылку <strong>Reconnect Users</strong> от BackComTrader и войдите в тот аккаунт OKX, которым вы уже пользуетесь, чтобы подключить его к BackComTrader:<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Ссылка Reconnect Users</span><span class=\"bc-cf-val\"><a href=\"https://okx.com/ul/f1IP61?channelId=25832986&amp;rebindCode=S1XU7W3K\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"okx\" data-track-link=\"rebind\">okx.com/ul/f1IP61?channelId=25832986&amp;rebindCode=S1XU7W3K</a></span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"https://okx.com/ul/f1IP61?channelId=25832986&amp;rebindCode=S1XU7W3K\" data-done=\"Скопировано\" aria-label=\"Копировать: ссылка Reconnect Users\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "После подключения дождитесь одобрения со стороны OKX — обычно оно приходит около <strong>15:00 UTC</strong>.",
+          "Привяжите UID аккаунта в приложении BackComTrader, чтобы учитывалась каждая сделка.",
+          "Торгуйте как обычно — ребейты начинают начисляться сразу после подтверждения привязки."
+         ]
+        }
+       ],
+       "note": "<strong>Примечание:</strong> если вы регистрируетесь через браузер, откройте <strong>вкладку в режиме инкогнито</strong>, чтобы реферальная ссылка не потерялась. Лучше всего ввести реферальный код «<strong>VIPBACKCOM</strong>» при регистрации.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Bybit",
+      "href": "/ru/exchange/bybit",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/07/bybit-logo-white-1-300x300.png",
+       "webp": null,
+       "alt": "Bybit"
+      },
+      "rating": "4.8",
+      "joined": "1,000 + присоединились",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "VIPBACKCOM",
+       "url": "https://partner.bybit.com/b/VIPBACKCOM",
+       "label": "Реферальный код:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Автоматические ребейты:",
+        "val": "—",
+        "hi": false
+       },
+       {
+        "label": "Еженедельные ребейты:",
+        "val": "50% по понедельникам",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Ребейт:",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "Каждый понедельник",
+       "method": "Аккаунт на бирже",
+       "minimum": "Без минимума",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Регистрация",
+        "href": "https://go.backcom.io/bybit?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bybit",
+        "primary": true
+       },
+       {
+        "text": "Руководство",
+        "href": "/ru/exchange/bybit",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Зарегистрируйте аккаунт на бирже Bybit по реферальной ссылке BackComTrader (реферальный код: <strong>VIPBACKCOM</strong>).",
+          "Пройдите верификацию (KYC) на Bybit, если она требуется.",
+          "Привяжите UID аккаунта в приложении BackComTrader, чтобы учитывалась каждая сделка.",
+          "Пополните счёт и торгуйте как обычно — ребейты с Bybit начисляются автоматически."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Зарегистрируйте новый аккаунт на бирже Bybit с <strong>новым адресом email</strong> по <a href=\"https://go.backcom.io/bybit?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-bybit\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"bybit\" data-track-link=\"have\">ссылке BackComTrader</a> (реферальный код: <strong>VIPBACKCOM</strong>).",
+          "Перенесите KYC (верификацию личности) со старого аккаунта Bybit на новый.",
+          "Привяжите UID аккаунта в приложении BackComTrader, чтобы учитывалась каждая сделка.",
+          "Торгуйте как обычно — ребейты начинают начисляться сразу после подтверждения привязки."
+         ]
+        }
+       ],
+       "note": "<strong>Примечание:</strong> если вы регистрируетесь через браузер, откройте <strong>вкладку в режиме инкогнито</strong>, чтобы реферальная ссылка не потерялась. Лучше всего ввести реферальный код «<strong>VIPBACKCOM</strong>» при регистрации.",
+       "haveCodes": [
+        "VIPBACKCOM"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "BingX",
+      "href": "/ru/exchange/bingx",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/bingx-300x300.png",
+       "webp": null,
+       "alt": "BingX"
+      },
+      "rating": "4.6",
+      "joined": "490 + присоединились",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "DEQWVR0B",
+       "url": "https://bingx.com/invite/DEQWVR0B/",
+       "label": "Реферальный код:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Автоматические ребейты:",
+        "val": "50% ежедневно",
+        "hi": false
+       },
+       {
+        "label": "Еженедельные ребейты:",
+        "val": "—",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Ребейт:",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "Ежедневно",
+       "method": "Аккаунт на бирже",
+       "minimum": "Без минимума",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Регистрация",
+        "href": "https://go.backcom.io/bingx?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bingx",
+        "primary": true
+       },
+       {
+        "text": "Руководство",
+        "href": "/ru/exchange/bingx",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Зарегистрируйте аккаунт на бирже BingX по реферальной ссылке BackComTrader (реферальный код: <strong>DEQWVR0B</strong>).",
+          "Пройдите верификацию (KYC) на BingX, если она требуется.",
+          "Привяжите UID аккаунта в приложении BackComTrader, чтобы учитывалась каждая сделка.",
+          "Пополните счёт и торгуйте как обычно — ребейты с BingX начисляются автоматически."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Зарегистрируйте новый аккаунт на бирже BingX с <strong>новым адресом email</strong> по <a href=\"https://go.backcom.io/bingx?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-bingx\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"bingx\" data-track-link=\"have\">ссылке BackComTrader</a> (реферальный код: <strong>DEQWVR0B</strong>).",
+          "Перенесите KYC (верификацию личности) со старого аккаунта BingX на новый.",
+          "Привяжите UID аккаунта в приложении BackComTrader, чтобы учитывалась каждая сделка.",
+          "Торгуйте как обычно — ребейты начинают начисляться сразу после подтверждения привязки."
+         ]
+        }
+       ],
+       "note": "<strong>Примечание:</strong> если вы регистрируетесь через браузер, откройте <strong>вкладку в режиме инкогнито</strong>, чтобы реферальная ссылка не потерялась. Лучше всего ввести реферальный код «<strong>DEQWVR0B</strong>» при регистрации.",
+       "haveCodes": [
+        "DEQWVR0B"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Binance",
+      "href": "/ru/exchange/binance",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/06/binance-square-300x300.png",
+       "webp": null,
+       "alt": "Binance"
+      },
+      "rating": "4.8",
+      "joined": "1,480 + присоединились",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "BCVIP",
+       "url": "https://www.binance.com/join?ref=BCVIP",
+       "label": "Реферальный код:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Автоматические ребейты:",
+        "val": "—",
+        "hi": false
+       },
+       {
+        "label": "Еженедельные ребейты:",
+        "val": "30% по понедельникам",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Ребейт:",
+       "val": "до 30%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "Каждый понедельник",
+       "method": "Аккаунт на бирже",
+       "minimum": "Без минимума",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Регистрация",
+        "href": "https://go.backcom.io/binance?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-binance",
+        "primary": true
+       },
+       {
+        "text": "Руководство",
+        "href": "/ru/exchange/binance",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Зарегистрируйте аккаунт на бирже Binance по реферальной ссылке BackComTrader (реферальный код: <strong>BCVIP</strong>).",
+          "Пройдите верификацию (KYC) на Binance, если она требуется.",
+          "Привяжите UID аккаунта в приложении BackComTrader, чтобы учитывалась каждая сделка.",
+          "Пополните счёт и торгуйте как обычно — ребейты с Binance начисляются автоматически."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ul",
+         "items": [
+          "<strong>Аккаунт зарегистрирован не более 30 дней назад</strong>, без депозитов, сделок и реферального кода: откройте <a href=\"https://www.binance.com/en/activity/referral/bind-ref\" target=\"_blank\" rel=\"nofollow noopener\">страницу привязки реферала Binance</a> и введите <strong>BCVIP</strong> — новый аккаунт не нужен.",
+          "<strong>Аккаунт старше 90 дней</strong>, у которого никогда не было реферера и по которому не было торговли за последние 90 дней: войдите по <a href=\"https://go.backcom.io/binance?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-binance\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"binance\" data-track-link=\"have\">ссылке BackComTrader</a> и нажмите <strong>Bind Now</strong>.",
+          "<strong>Любой другой случай:</strong> Binance не позволяет менять существующего реферера, а у нового аккаунта, открытого на тот же документ, Binance может аннулировать ребейты. Прежде чем что-либо делать, напишите команде BackComTrader.",
+          "После этого привяжите UID аккаунта в приложении BackComTrader, чтобы учитывалась каждая сделка."
+         ]
+        }
+       ],
+       "note": "<strong>Примечание:</strong> если вы регистрируетесь через браузер, откройте <strong>вкладку в режиме инкогнито</strong>, чтобы реферальная ссылка не потерялась. Лучше всего ввести реферальный код «<strong>BCVIP</strong>» при регистрации.",
+       "haveCodes": [
+        "BCVIP"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Bitget",
+      "href": "/ru/exchange/bitget",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/bitget-300x300.png",
+       "webp": null,
+       "alt": "Bitget"
+      },
+      "rating": "4.6",
+      "joined": "740 + присоединились",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "backcom50",
+       "url": "https://partner.bitget.com/bg/backcom50",
+       "label": "Реферальный код:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Автоматические ребейты:",
+        "val": "20% ежедневно",
+        "hi": false
+       },
+       {
+        "label": "Еженедельные ребейты:",
+        "val": "30% по понедельникам",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Ребейт:",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "Ежедневно",
+       "method": "Аккаунт на бирже",
+       "minimum": "Без минимума",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Регистрация",
+        "href": "https://go.backcom.io/bitget?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bitget",
+        "primary": true
+       },
+       {
+        "text": "Руководство",
+        "href": "/ru/exchange/bitget",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Зарегистрируйте аккаунт на бирже Bitget по реферальной ссылке BackComTrader (реферальный код: <strong>BACKCOM50</strong>).",
+          "Пройдите верификацию (KYC) на Bitget, если она требуется.",
+          "Привяжите UID аккаунта в приложении BackComTrader, чтобы учитывалась каждая сделка.",
+          "Пополните счёт и торгуйте как обычно — ребейты с Bitget начисляются автоматически."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Ранее зарегистрированные аккаунты обычно привязаны к другому рефереру — в большинстве случаев нужен новый аккаунт Bitget, открытый по ссылке BackComTrader (код: <strong>BACKCOM50</strong>) с новым адресом email.",
+          "Пройдите KYC, используя удостоверение личности / водительские права / паспорт.",
+          "Отправьте UID Bitget в поддержку BackComTrader, чтобы мы подтвердили правильность привязки аккаунта.",
+          "Торгуйте как обычно — ребейты начинают начисляться сразу после подтверждения привязки."
+         ]
+        }
+       ],
+       "note": "<strong>Примечание:</strong> если вы регистрируетесь через браузер, откройте <strong>вкладку в режиме инкогнито</strong>, чтобы реферальная ссылка не потерялась. Лучше всего ввести реферальный код «<strong>BACKCOM50</strong>» при регистрации.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "MEXC",
+      "href": "/ru/exchange/mexc",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/mexc-square-300x300.png",
+       "webp": null,
+       "alt": "MEXC"
+      },
+      "rating": "4.4",
+      "joined": "580 + присоединились",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "mexc-backcomio",
+       "url": "https://www.mexc.com/acquisition/custom-sign-up?shareCode=mexc-backcomio",
+       "label": "Реферальный код:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Автоматические ребейты:",
+        "val": "20% ежедневно",
+        "hi": false
+       },
+       {
+        "label": "Еженедельные ребейты:",
+        "val": "30% по понедельникам",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Ребейт:",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "Ежедневно",
+       "method": "Аккаунт на бирже",
+       "minimum": "Без минимума",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Регистрация",
+        "href": "https://go.backcom.io/mexc?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-mexc",
+        "primary": true
+       },
+       {
+        "text": "Руководство",
+        "href": "/ru/exchange/mexc",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Зарегистрируйте аккаунт на бирже MEXC по реферальной ссылке BackComTrader (реферальный код: <strong>mexc-backcomio</strong>).",
+          "Пройдите верификацию (KYC) на MEXC, если она требуется.",
+          "Привяжите UID аккаунта в приложении BackComTrader, чтобы учитывалась каждая сделка.",
+          "Пополните счёт и торгуйте как обычно — ребейты с MEXC начисляются автоматически."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ul",
+         "items": [
+          "<strong>Аккаунт зарегистрирован не более 30 дней назад</strong> и без реферера: перейдите в Help Center → <a href=\"https://www.mexc.com/support/bind-inviter\" target=\"_blank\" rel=\"nofollow noopener\">Self-Service Referrer Linking</a>, введите <strong>mexc-backcomio</strong>, нажмите <strong>Confirm Linking</strong>, затем проверьте My Invites → My Referrer. Если не получилось, обратитесь в поддержку MEXC до истечения 30-го дня.",
+          "<strong>Более старый аккаунт или аккаунт, у которого уже есть реферер:</strong> зарегистрируйте второй аккаунт MEXC по <a href=\"https://go.backcom.io/mexc?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-mexc\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"mexc\" data-track-link=\"have\">ссылке BackComTrader</a> с другим адресом email или номером телефона и пройдите KYC по собственному документу (MEXC разрешает до 2 верифицированных аккаунтов на человека). Переведите средства и торгуйте на новом аккаунте.",
+          "Привяжите UID аккаунта в приложении BackComTrader, чтобы учитывалась каждая сделка."
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>Примечание:</strong> не совершайте сделки между двумя своими аккаунтами MEXC."
+        }
+       ],
+       "note": "<strong>Примечание:</strong> если вы регистрируетесь через браузер, откройте <strong>вкладку в режиме инкогнито</strong>, чтобы реферальная ссылка не потерялась. Лучше всего ввести реферальный код «<strong>mexc-backcomio</strong>» при регистрации.",
+       "haveCodes": [
+        "mexc-backcomio"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Gate.io",
+      "href": "/ru/exchange/gate-io",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/12/gateio-300x300.png",
+       "webp": null,
+       "alt": "Gate.io"
+      },
+      "rating": "4.6",
+      "joined": "430 + присоединились",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "BACKCOMTRADER",
+       "url": "https://www.gate.com/share/BCGLOBAL",
+       "label": "Реферальный код:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Автоматические ребейты:",
+        "val": "20% ежедневно",
+        "hi": false
+       },
+       {
+        "label": "Еженедельные ребейты:",
+        "val": "40% по понедельникам",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Ребейт:",
+       "val": "60%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "Ежедневно",
+       "method": "Аккаунт на бирже",
+       "minimum": "Без минимума",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Регистрация",
+        "href": "https://go.backcom.io/gate?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-gate-io",
+        "primary": true
+       },
+       {
+        "text": "Руководство",
+        "href": "/ru/exchange/gate-io",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Зарегистрируйте аккаунт на бирже Gate.io по реферальной ссылке BackComTrader (реферальный код: <strong>BACKCOMTRADER</strong>).",
+          "Пройдите верификацию (KYC) на Gate.io, если она требуется.",
+          "Привяжите UID аккаунта в приложении BackComTrader, чтобы учитывалась каждая сделка.",
+          "Пополните счёт и торгуйте как обычно — ребейты с Gate.io начисляются автоматически."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Gate не позволяет добавить или изменить реферера после регистрации. Зарегистрируйте новый аккаунт Gate по <a href=\"https://go.backcom.io/gate?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-gate-io\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"gate-io\" data-track-link=\"have\">ссылке BackComTrader</a> (реферальный код: <strong>BACKCOMTRADER</strong>) с другим адресом email или номером телефона.",
+          "Пройдите KYC на новом аккаунте. Если Gate отклоняет его, потому что ваш документ уже используется на старом аккаунте: выведите все средства, удалите старый аккаунт (Account Center → Security → Manage Account → Delete Account), затем пройдите KYC ещё раз.",
+          "Привяжите UID аккаунта в приложении BackComTrader, чтобы учитывалась каждая сделка."
+         ]
+        }
+       ],
+       "note": "<strong>Примечание:</strong> если вы регистрируетесь через браузер, откройте <strong>вкладку в режиме инкогнито</strong>, чтобы реферальная ссылка не потерялась. Лучше всего ввести реферальный код «<strong>BACKCOMTRADER</strong>» при регистрации.",
+       "haveCodes": [
+        "BACKCOMTRADER"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Kucoin",
+      "href": "/ru/exchange/kucoin",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/kucoin-square-300x300.png",
+       "webp": null,
+       "alt": "Kucoin"
+      },
+      "rating": "4.6",
+      "joined": "370 + присоединились",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "VIPBACKCOM",
+       "url": "https://www.kucoin.com/r/af/VIPBACKCOM",
+       "label": "Реферальный код:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Автоматические ребейты:",
+        "val": "60% ежедневно",
+        "hi": false
+       },
+       {
+        "label": "Еженедельные ребейты:",
+        "val": "—",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Ребейт:",
+       "val": "60%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "Ежедневно",
+       "method": "Аккаунт на бирже",
+       "minimum": "Без минимума",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Регистрация",
+        "href": "https://go.backcom.io/kucoin?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-kucoin",
+        "primary": true
+       },
+       {
+        "text": "Руководство",
+        "href": "/ru/exchange/kucoin",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Зарегистрируйте аккаунт на бирже Kucoin по реферальной ссылке BackComTrader (реферальный код: <strong>VIPBACKCOM</strong>).",
+          "Пройдите верификацию (KYC) на Kucoin, если она требуется.",
+          "Привяжите UID аккаунта в приложении BackComTrader, чтобы учитывалась каждая сделка.",
+          "Пополните счёт и торгуйте как обычно — ребейты с Kucoin начисляются автоматически."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Зарегистрируйте новый аккаунт на бирже KuCoin с <strong>новым адресом email</strong> по <a href=\"https://go.backcom.io/kucoin?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-kucoin\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"kucoin\" data-track-link=\"have\">ссылке BackComTrader</a> (реферальный код: <strong>VIPBACKCOM</strong>).",
+          "Пройдите KYC (верификацию личности) на новом аккаунте.",
+          "Привяжите UID аккаунта в приложении BackComTrader, чтобы учитывалась каждая сделка.",
+          "Торгуйте как обычно — ребейты начинают начисляться сразу после подтверждения привязки."
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>Примечание:</strong> KuCoin разрешает один верифицированный аккаунт на один документ, удостоверяющий личность. Если KYC на новом аккаунте отклонён, обратитесь в поддержку KuCoin."
+        }
+       ],
+       "note": "<strong>Примечание:</strong> если вы регистрируетесь через браузер, откройте <strong>вкладку в режиме инкогнито</strong>, чтобы реферальная ссылка не потерялась. Лучше всего ввести реферальный код «<strong>VIPBACKCOM</strong>» при регистрации.",
+       "haveCodes": [
+        "VIPBACKCOM"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Bitunix",
+      "href": "/ru/exchange/bitunix",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/09/bitunix-icon.png",
+       "webp": null,
+       "alt": "Bitunix"
+      },
+      "rating": "",
+      "joined": "",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "vipbackcom",
+       "url": "https://www.bitunix.com/register?vipCode=vipbackcom",
+       "label": "Реферальный код:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Автоматические ребейты:",
+        "val": "60% мгновенно",
+        "hi": false
+       },
+       {
+        "label": "Еженедельные ребейты:",
+        "val": "—",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Ребейт:",
+       "val": "60%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": null,
+       "method": "Аккаунт на бирже",
+       "minimum": "Без минимума",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Регистрация",
+        "href": "https://go.backcom.io/bitunix?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bitunix",
+        "primary": true
+       },
+       {
+        "text": "Руководство",
+        "href": "/ru/exchange/bitunix",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Зарегистрируйте аккаунт на бирже Bitunix по реферальной ссылке BackComTrader (реферальный код: <strong>vipbackcom</strong>).",
+          "Пройдите верификацию (KYC) на Bitunix, если она требуется.",
+          "Привяжите UID аккаунта в приложении BackComTrader, чтобы учитывалась каждая сделка.",
+          "Пополните счёт и торгуйте как обычно — ребейты с Bitunix начисляются автоматически."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Зарегистрируйте новый аккаунт на бирже Bitunix с <strong>новым адресом email</strong> по <a href=\"https://go.backcom.io/bitunix?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-bitunix\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"bitunix\" data-track-link=\"have\">ссылке BackComTrader</a> (реферальный код: <strong>vipbackcom</strong>).",
+          "Пройдите KYC (верификацию личности) на новом аккаунте.",
+          "Привяжите UID аккаунта в приложении BackComTrader, чтобы учитывалась каждая сделка.",
+          "Торгуйте как обычно — ребейты начинают начисляться сразу после подтверждения привязки."
+         ]
+        }
+       ],
+       "note": "<strong>Примечание:</strong> если вы регистрируетесь через браузер, откройте <strong>вкладку в режиме инкогнито</strong>, чтобы реферальная ссылка не потерялась. Лучше всего ввести реферальный код «<strong>vipbackcom</strong>» при регистрации.",
+       "haveCodes": [
+        "vipbackcom"
+       ],
+       "openNew": null
+      },
+      "links": []
+     }
+    ],
+    "notice": null,
+    "all": null
+   },
+   {
+    "market": "forex",
+    "cards": [
+     {
+      "name": "Exness",
+      "href": "/ru/broker/exness",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/01/exness-300x300.jpeg",
+       "webp": null,
+       "alt": "Exness"
+      },
+      "rating": "4.8",
+      "joined": "1,250 + присоединились",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "bc1000",
+       "url": "https://one.toexness.com/a/bc1000",
+       "label": "Реферальный код:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Выплата:",
+        "val": "Ежедневно",
+        "hi": false
+       },
+       {
+        "label": "Расчёт:",
+        "val": "До $34/лот",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "Мультиактивный",
+       "payout": "Ежедневно",
+       "method": "Торговый счёт",
+       "minimum": "Без минимума",
+       "currency": "USD/USC",
+       "time": "Ежедневно рано утром (UTC)"
+      },
+      "cta": [
+       {
+        "text": "+ Регистрация",
+        "href": "https://one.toexness.com/a/bc1000",
+        "primary": true
+       },
+       {
+        "text": "Руководство",
+        "href": "/ru/broker/exness",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "bMIuK2nJ0fk",
+        "title": "Как зарегистрировать новый счёт Exness и получать 100% ребейта ежедневно"
+       },
+       "have": {
+        "id": "g_Tc_Kw1SdM",
+        "title": "Как сменить IB-партнёра Exness на BackComTrader, чтобы получать ребейт"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Зарегистрируйте счёт у брокера Exness по реферальной ссылке BackComTrader (реферальный код: <strong>bc1000</strong>).",
+          "Пройдите KYC (верификацию счёта) по одному из трёх документов: удостоверение личности, водительские права или паспорт.",
+          "Пополните счёт и торгуйте как обычно — ребейты Exness начисляются автоматически прямо на ваш торговый счёт."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "p",
+         "html": "Вариант 1 (рекомендуется): открыть новый счёт с другим адресом email"
+        },
+        {
+         "kind": "ol",
+         "items": [
+          "Зарегистрируйте новый счёт Exness по реферальной ссылке BackComTrader (код: <strong>bc1000</strong>), указав новый адрес email.",
+          "Пройдите KYC по удостоверению личности / водительским правам / паспорту. Exness позволяет использовать один и тот же номер телефона и документы для верификации на нескольких аккаунтах Exness (на каждый — свой email), так что для начала получения ребейта достаточно нового email.",
+          "Пополните счёт и торгуйте как обычно."
+         ]
+        },
+        {
+         "kind": "p",
+         "html": "Вариант 2: сменить партнёра (IB), если вы не хотите открывать новый счёт"
+        },
+        {
+         "kind": "ol",
+         "items": [
+          "Войдите в личный кабинет Exness, откройте <strong>Profile</strong>, затем выберите <strong>Live Chat</strong>.",
+          "Отправьте команду <strong>«Change partner»</strong>, чтобы запросить смену партнёрского кода.",
+          "Нажмите на ссылку, которую пришлёт бот, чтобы открыть панель смены партнёра; войдите в Exness, затем вернитесь и нажмите на ссылку ещё раз.",
+          "Выберите причину <strong>«Trading signals»</strong> и вставьте партнёрскую ссылку: https://one.toexness.com/a/bc1000.",
+          "Нажмите <strong>Send</strong> и дождитесь рассмотрения заявки в Exness — письмо с результатом обычно приходит в течение 3 рабочих дней. Exness может одобрить или отклонить смену партнёра.",
+          "После одобрения Exness откройте новый счёт MT4/MT5 и торгуйте на нём, чтобы получать ребейт по программе Backcom."
+         ]
+        }
+       ],
+       "note": "<strong>Примечание:</strong> если вы регистрируетесь через браузер, откройте <strong>вкладку в режиме инкогнито</strong>, чтобы реферальная ссылка не потерялась. Лучше всего <strong>ввести реферальный код «bc1000»</strong> при регистрации.",
+       "haveCodes": [
+        "bc1000"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "XM",
+      "href": "/ru/broker/xm",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/12/xm-300x300.png",
+       "webp": null,
+       "alt": "XM"
+      },
+      "rating": "4.6",
+      "joined": "900 + присоединились",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "BACKCOMTRADER",
+       "url": "/ru/go/xm",
+       "label": "Реферальный код:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Выплата:",
+        "val": "Ежедневно",
+        "hi": false
+       },
+       {
+        "label": "Расчёт:",
+        "val": "До $81/лот",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "90%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "Маркет-мейкер",
+       "payout": "Ежедневно",
+       "method": "My Wallet",
+       "minimum": "Без минимума",
+       "currency": "USD",
+       "time": "Ежедневно 01:00–02:00 UTC"
+      },
+      "cta": [
+       {
+        "text": "+ Регистрация",
+        "href": "/ru/go/xm",
+        "primary": true
+       },
+       {
+        "text": "Руководство",
+        "href": "/ru/broker/xm",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "Tfdsutld3tI",
+        "title": "Как зарегистрировать новый счёт XM, чтобы получать ребейт"
+       },
+       "have": {
+        "id": "mkY9HPpGlGY",
+        "title": "Как создать новый счёт MT4/MT5 в XM, чтобы получать ребейт"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Зарегистрируйте счёт у брокера XM по реферальной ссылке BackComTrader (реферальный код: <strong>BACKCOMTRADER</strong>).",
+          "<strong>Пройдите KYC (верификацию счёта)</strong> по одному из трёх документов: удостоверение личности, водительские права или паспорт.",
+          "Пополните счёт и торгуйте как обычно."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Откройте новый торговый счёт XM в разделе <strong>Account Overview</strong>.",
+          "Выберите торговую платформу и тип счёта.",
+          "Настройте счёт и введите реферальный код <strong>BACKCOMTRADER</strong>, чтобы получать максимальный ребейт, который допускает XM (<strong>90%</strong> IB-комиссии).",
+          "Задайте пароль для нового торгового счёта (ID).",
+          "Завершите и подтвердите участие в программе Backcom XM."
+         ]
+        }
+       ],
+       "note": "<strong>Примечание:</strong> если вы регистрируетесь через браузер, откройте <strong>вкладку в режиме инкогнито</strong>, чтобы реферальная ссылка не потерялась. Лучше всего <strong>ввести реферальный код «BACKCOMTRADER»</strong> при регистрации.",
+       "haveCodes": [
+        "BACKCOMTRADER"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Vantage",
+      "href": "/ru/broker/vantage",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/03/idQAXq_VIl_logos.webp",
+       "webp": null,
+       "alt": "Vantage"
+      },
+      "rating": "4.5",
+      "joined": "390 + присоединились",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "backcomtrader",
+       "url": "https://www.vantagemarkets.com/vi/open-live-account/?affid=MzIzNjAxODY=&invitecode=backcomtrader",
+       "label": "Реферальный код:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Выплата:",
+        "val": "Ежедневно",
+        "hi": false
+       },
+       {
+        "label": "Расчёт:",
+        "val": "До $18/лот",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "ECN",
+       "payout": "Ежедневно",
+       "method": "Торговый счёт",
+       "minimum": "Без минимума",
+       "currency": "USD",
+       "time": "Ежедневно 02:00–04:00 UTC"
+      },
+      "cta": [
+       {
+        "text": "+ Регистрация",
+        "href": "/ru/go/vantage",
+        "primary": true
+       },
+       {
+        "text": "Руководство",
+        "href": "/ru/broker/vantage",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "eTprwd0wEQs",
+        "title": "Как зарегистрировать счёт Vantage и получать ежедневный ребейт до 100%"
+       },
+       "have": {
+        "id": "10tATrtWMes",
+        "title": "Как сменить IB-партнёра Vantage на BackComTrader и получать ежедневный ребейт 100%"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Зарегистрируйте счёт у брокера Vantage по реферальной ссылке BackComTrader (реферальный код: <strong>backcomtrader</strong>).",
+          "<strong>Пройдите KYC (верификацию счёта)</strong> по одному из трёх документов: удостоверение личности, водительские права или паспорт.",
+          "Пополните счёт и торгуйте как обычно."
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>Важное примечание:</strong> центовый счёт <strong>Cent</strong> у Vantage НЕ поддерживает ребейты. Если вы используете счёт Cent, откройте дополнительный счёт <strong>Standard</strong> или <strong>RAW ECN</strong>, чтобы получать ребейт по программе Backcom, а затем отправьте нашей службе поддержки ID счёта, на который должен поступать ребейт, чтобы выплата пришла на нужный счёт."
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Используя <strong>тот самый адрес email, на который зарегистрирован ваш счёт Vantage</strong>, отправьте письмо о смене партнёра (нажмите на кнопку, чтобы скопировать каждое поле):<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Кому</span><span class=\"bc-cf-val\">vietnam.support@vantagemarkets.com</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"vietnam.support@vantagemarkets.com\" data-done=\"Скопировано\" aria-label=\"Копировать: Кому\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Тема</span><span class=\"bc-cf-val\">Change Account Owner</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Change Account Owner\" data-done=\"Скопировано\" aria-label=\"Копировать: Тема\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Текст</span><span class=\"bc-cf-val\">Hi team, Please move my account under IB 32360186</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Hi team, Please move my account under IB 32360186\" data-done=\"Скопировано\" aria-label=\"Копировать: Текст\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "После отправки письма <strong>сообщите свой адрес email службе поддержки BackComTrader</strong>, чтобы мы связались с брокером и как можно быстрее добились одобрения."
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>Важное примечание:</strong> центовый счёт <strong>Cent</strong> у Vantage НЕ поддерживает ребейты. Если вы используете счёт Cent, откройте дополнительный счёт <strong>Standard</strong> или <strong>RAW ECN</strong>, чтобы получать ребейт по программе Backcom, а затем отправьте нашей службе поддержки ID счёта, на который должен поступать ребейт, чтобы выплата пришла на нужный счёт."
+        }
+       ],
+       "note": "<strong>Примечание:</strong> если вы регистрируетесь через браузер, откройте <strong>вкладку в режиме инкогнито</strong>, чтобы реферальная ссылка не потерялась. Лучше всего <strong>ввести реферальный код «backcomtrader»</strong> при регистрации.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "standard",
+        "label": "Standard",
+        "spread": "Обычный",
+        "url": "/ru/go/vantage",
+        "code": "backcomtrader",
+        "perLot": "$10/лот",
+        "best": false,
+        "ib": "32360186"
+       },
+       {
+        "key": "high_rebate",
+        "label": "Высокий ребейт",
+        "spread": "32-36",
+        "url": "/ru/go/vantage",
+        "code": "backcomtrader",
+        "perLot": "$18/лот",
+        "best": true,
+        "ib": "32360186"
+       }
+      ]
+     },
+     {
+      "name": "HFM",
+      "href": "/ru/broker/hfm",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/05/hfm-300x300.jpg",
+       "webp": null,
+       "alt": "HFM"
+      },
+      "rating": "4.5",
+      "joined": "580 + присоединились",
+      "hot": false,
+      "priority": true,
+      "code": {
+       "code": "p9o7f2ai25",
+       "url": "https://register.hfreg-vn.com/sv/vn/new-live-account/?refid=30513100&acid=p9o7f2ai25",
+       "label": "Реферальный код:"
+      },
+      "code2": {
+       "code": "30513100",
+       "label": "Партнёрский код (IB ID)"
+      },
+      "rows": [
+       {
+        "label": "Выплата:",
+        "val": "Ежедневно",
+        "hi": false
+       },
+       {
+        "label": "Расчёт:",
+        "val": "До $18/лот",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "Гибридный",
+       "payout": "Ежедневно",
+       "method": "Торговый счёт",
+       "minimum": "Без минимума",
+       "currency": "USD",
+       "time": "Утром"
+      },
+      "cta": [
+       {
+        "text": "+ Регистрация",
+        "href": "https://go.backcom.io/hfmmarkup?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-hfm",
+        "primary": true
+       },
+       {
+        "text": "Руководство",
+        "href": "/ru/broker/hfm",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "TQRbnt-2XEQ",
+        "title": "Как зарегистрировать новый счёт HFM, чтобы получать ребейт"
+       },
+       "have": {
+        "id": "m-flMkIyMsM",
+        "title": "Как сменить IB-партнёра HFM на BackComTrader, чтобы получать ребейт"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Зарегистрируйте счёт у брокера HFM по реферальной ссылке BackComTrader. У HFM <strong>2 типа ссылок</strong> с разными спредами: <strong>No Markup</strong> (стандартный спред — Backcom <strong>$12/лот</strong>) и <strong>Markup 1</strong> (спред SP43 — Backcom <strong>$18/лот</strong>) — выберите тот, который подходит вашей торговой стратегии.",
+          "<strong>Пройдите KYC (верификацию счёта)</strong> по одному из трёх документов: удостоверение личности, водительские права или паспорт.",
+          "Пополните счёт и торгуйте как обычно."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Откройте приложение HFM и перейдите в раздел <strong>Set Partner &amp; Campaign ID</strong>.",
+          "Введите Partner ID <strong>30513100</strong>. Для ставки по ссылке Markup 1 также введите Campaign ID <strong>p9o7f2ai25</strong>; для ссылки No Markup оставьте поле пустым. Подтвердите.",
+          "Откройте <strong>новый торговый счёт</strong> в этом кошельке — ребейты HFM начисляются только на счета, открытые после смены партнёра. Нужна проверка? Напишите в поддержку BackComTrader в WhatsApp или Telegram (@backcomtrader_vn)."
+         ]
+        }
+       ],
+       "note": "<strong>Примечание:</strong> если вы регистрируетесь через браузер, откройте <strong>вкладку в режиме инкогнито</strong>, чтобы реферальная ссылка не потерялась. Лучше всего при регистрации <strong>ввести реферальный код выбранного типа ссылки</strong> из раздела «Выберите ссылку ребейта HFM».",
+       "haveCodes": [
+        "30513100",
+        "p9o7f2ai25"
+       ],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "no_markup",
+        "label": "No Markup",
+        "spread": "Обычный",
+        "url": "https://go.backcom.io/hfm?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-hfm",
+        "code": "30513100",
+        "perLot": "$12/лот",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_1",
+        "label": "Markup 1",
+        "spread": "SP43",
+        "url": "https://go.backcom.io/hfmmarkup?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-hfm",
+        "code": "p9o7f2ai25",
+        "perLot": "$18/лот",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "ECMarkets",
+      "href": "/ru/broker/ecmarkets",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/04/ec-markets-300x300.jpeg",
+       "webp": null,
+       "alt": "ECMarkets"
+      },
+      "rating": "4.4",
+      "joined": "190 + присоединились",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "U4J3H",
+       "url": "https://go.backcom.io/ecmarkets",
+       "label": "Реферальный код:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Выплата:",
+        "val": "Мгновенно",
+        "hi": false
+       },
+       {
+        "label": "Расчёт:",
+        "val": "До $38/лот",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5"
+       ],
+       "type": "ECN",
+       "payout": "Мгновенно",
+       "method": "IB-кошелёк в клиентском портале EC Markets",
+       "minimum": "Без минимума",
+       "currency": null,
+       "time": "В течение нескольких минут после закрытия ордера"
+      },
+      "cta": [
+       {
+        "text": "+ Регистрация",
+        "href": "https://go.backcom.io/ecmarkets?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-ecmarkets",
+        "primary": true
+       },
+       {
+        "text": "Руководство",
+        "href": "/ru/broker/ecmarkets",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "djvEbJCScak",
+        "title": "Как зарегистрировать новый счёт EC Markets, чтобы получать ребейт"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Зарегистрируйте счёт у брокера ECMarkets по реферальной ссылке BackComTrader. У ECMarkets <strong>3 типа ссылок</strong> с разными спредами: <strong>No Markup</strong> (ребейт <strong>$18/лот</strong>), <strong>Markup 1</strong> (+1 пипс — <strong>$28/лот</strong>) и <strong>Markup 2</strong> (+2 пипса — <strong>$38/лот</strong>) — выберите подходящий вашей стратегии.",
+          "<strong>Пройдите KYC</strong> по одному из документов: удостоверение личности, водительские права или паспорт.",
+          "Пополните счёт и торгуйте как обычно.",
+          "Обратитесь в службу поддержки BackComTrader (Telegram), чтобы настроить автоматические ребейты."
+         ]
+        }
+       ],
+       "have": [],
+       "note": "<strong>Примечание:</strong> если вы регистрируетесь через браузер, откройте <strong>вкладку в режиме инкогнито</strong>, чтобы реферальная ссылка не потерялась. Лучше всего при регистрации <strong>ввести реферальный код выбранного типа ссылки</strong> из раздела «Выберите ссылку Backcom ECMarkets».",
+       "haveCodes": [],
+       "openNew": "EC Markets позволяет одному человеку проходить KYC на нескольких аккаунтах, поэтому менять партнёра не нужно. Откройте новый счёт по ссылке BackComTrader и пройдите KYC как обычно, чтобы начать получать ребейт."
+      },
+      "links": [
+       {
+        "key": "no_markup",
+        "label": "No Markup",
+        "spread": "Обычный",
+        "url": "https://go.backcom.io/ecmarkets-no-markup?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ecmarkets",
+        "code": "U4J3H",
+        "perLot": "$18/лот",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_1",
+        "label": "Markup 1",
+        "spread": "+1 пипс",
+        "url": "https://go.backcom.io/ecmarkets-markup-1?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ecmarkets",
+        "code": "8JKS7",
+        "perLot": "$28/лот",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_2",
+        "label": "Markup 2",
+        "spread": "+2 пипса",
+        "url": "https://go.backcom.io/ecmarkets?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ecmarkets",
+        "code": "8M5BL",
+        "perLot": "$38/лот",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "IC Markets",
+      "href": "/ru/broker/icmarkets",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/08/ICMarkets-300x300.png",
+       "webp": null,
+       "alt": "IC Markets"
+      },
+      "rating": "4.6",
+      "joined": "150 + присоединились",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "95095",
+       "url": "https://ic.com/?camp=95095",
+       "label": "Реферальный код:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Выплата:",
+        "val": "Ежемесячно",
+        "hi": false
+       },
+       {
+        "label": "Расчёт:",
+        "val": "До $4/лот",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "$4 / лот"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "ECN",
+       "payout": "Ежемесячно",
+       "method": "Кошелёк BackComTrader",
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Регистрация",
+        "href": "https://go.backcom.io/icmarkets?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-icmarkets",
+        "primary": true
+       },
+       {
+        "text": "Руководство",
+        "href": "/ru/broker/icmarkets",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "HGNA5lq36ro",
+        "title": "Как зарегистрировать новый счёт IC Markets, чтобы получать ребейт"
+       },
+       "have": {
+        "id": "SL4VmckipVE",
+        "title": "Как сменить IB-партнёра IC Markets на BackComTrader, чтобы получать ребейт"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Зарегистрируйте счёт у брокера IC Markets по реферальной ссылке BackComTrader (партнёрский код: <strong>95095</strong>).",
+          "<strong>Пройдите KYC</strong> по одному из документов: удостоверение личности, водительские права или паспорт.",
+          "Пополните счёт и торгуйте как обычно — для учёта ребейтов больше ничего не требуется.",
+          "Ребейты зачисляются на кошелёк BackComTrader <strong>ежемесячно, в начале каждого месяца</strong>."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Используя <strong>тот самый адрес email, на который зарегистрирован ваш счёт IC Markets</strong>, отправьте запрос на смену IB (нажмите, чтобы скопировать):<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Кому</span><span class=\"bc-cf-val\">partners.apac@ic.com</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"partners.apac@ic.com\" data-done=\"Скопировано\" aria-label=\"Копировать: Кому\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Тема</span><span class=\"bc-cf-val\">Request to link IB 95095</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Request to link IB 95095\" data-done=\"Скопировано\" aria-label=\"Копировать: Тема\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Текст</span><span class=\"bc-cf-val\">I would like to link my account profile to IB 95095 and unlink it from my current IB (if any).</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"I would like to link my account profile to IB 95095 and unlink it from my current IB (if any).\" data-done=\"Скопировано\" aria-label=\"Копировать: Текст\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "После отправки письма <strong>сообщите этот же адрес email службе поддержки BackComTrader</strong> (<a href=\"https://backcom.io/ru/contact-us\">свяжитесь с нами здесь</a>), чтобы мы связались с брокером и быстро добились одобрения.",
+          "Когда IC Markets подтвердит привязку к IB <strong>95095</strong>, ребейт будет начисляться за каждый ордер, закрытый с этого момента."
+         ]
+        }
+       ],
+       "note": "<strong>Примечание:</strong> если вы регистрируетесь через браузер, откройте <strong>вкладку в режиме инкогнито</strong>, чтобы реферальная ссылка не потерялась. Лучше всего <strong>ввести реферальный код «95095»</strong> при регистрации.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "VTMarkets",
+      "href": "/ru/broker/vtmarkets",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/04/vtmarkets.png",
+       "webp": null,
+       "alt": "VTMarkets"
+      },
+      "rating": "4.5",
+      "joined": "290 + присоединились",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "0kpZyuRX",
+       "url": "https://vtm.pro/la5-com/vi/0kpZyuRX",
+       "label": "Реферальный код:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Выплата:",
+        "val": "Ежедневно",
+        "hi": false
+       },
+       {
+        "label": "Расчёт:",
+        "val": "До $64/лот",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5"
+       ],
+       "type": "ECN",
+       "payout": "Ежедневно",
+       "method": null,
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Регистрация",
+        "href": "https://go.backcom.io/vtmarkets?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-vtmarkets",
+        "primary": true
+       },
+       {
+        "text": "Руководство",
+        "href": "/ru/broker/vtmarkets",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "aQRmmTDcdFw",
+        "title": "Как зарегистрировать новый счёт VT Markets, чтобы получать ребейт"
+       },
+       "have": {
+        "id": "J0FVsGg9o0Y",
+        "title": "Как сменить IB-партнёра VT Markets на BackComTrader, чтобы получать ребейт"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Зарегистрируйте счёт у брокера VTMarkets по реферальной ссылке BackComTrader — выберите ссылку <strong>STP</strong>, <strong>MVP</strong> или <strong>EXP</strong> в разделе <strong>Выберите ссылку Backcom VTMarkets</strong>; у каждой ссылки свой реферальный код.",
+          "<strong>Пройдите KYC</strong> по одному из документов: удостоверение личности, водительские права или паспорт.",
+          "Пополните счёт и торгуйте как обычно.",
+          "Обратитесь в службу поддержки BackComTrader (Telegram), чтобы настроить автоматические ребейты."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "<strong>Проверьте текущего IB-партнёра</strong> — ранее зарегистрированные счета обычно привязаны к другому IB; возможно, потребуется открыть новый торговый счёт или сменить IB-партнёра на BackComTrader.",
+          "<strong>Свяжитесь со службой поддержки BackComTrader</strong> (Telegram), указав адрес email, на который зарегистрирован ваш счёт VT Markets, чтобы мы согласовали перевод с брокером.",
+          "Когда привязка к BackComTrader подтверждена, ребейт автоматически начисляется за каждый ордер, закрытый с этого момента."
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>Важно:</strong><ol><li>Перед подачей запроса на перевод закройте <strong>все открытые позиции</strong> на счёте.</li><li>Одновременно может быть открыт только <strong>один запрос</strong>; после его выполнения или отклонения новый можно подать лишь через <strong>72 часа</strong>.</li><li>Каждый клиентский счёт можно привязать только к <strong>одной партнёрской ссылке</strong> — номеру IB/CPA, использованному для смены или привязки.</li></ol>"
+        }
+       ],
+       "note": "<strong>Примечание:</strong> если вы регистрируетесь через браузер, откройте <strong>вкладку в режиме инкогнито</strong>, чтобы реферальная ссылка не потерялась. Лучше всего при регистрации <strong>ввести реферальный код выбранного типа ссылки</strong> из раздела «Выберите ссылку Backcom VTMarkets».",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "stp",
+        "label": "STP",
+        "spread": "22+",
+        "url": "https://go.backcom.io/vtmarkets-stp?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-vtmarkets",
+        "code": "5rOZp2V6",
+        "perLot": "$8.8/лот",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "mvp",
+        "label": "MVP",
+        "spread": "27+",
+        "url": "https://go.backcom.io/vtmarkets-mvp?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-vtmarkets",
+        "code": "a3FO5Sqx",
+        "perLot": "$10.8/лот",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "exp",
+        "label": "EXP",
+        "spread": "32+",
+        "url": "https://go.backcom.io/vtmarkets?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-vtmarkets",
+        "code": "0kpZyuRX",
+        "perLot": "$12.8/лот",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "Ultima",
+      "href": "/ru/broker/ultima",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/12/ultima-300x300.jpeg",
+       "webp": null,
+       "alt": "Ultima"
+      },
+      "rating": "4.4",
+      "joined": "100 + присоединились",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "BX0KiiF3",
+       "url": "https://ultgo.com/la-com/ENGLISH/BX0KiiF3",
+       "label": "Реферальный код:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Выплата:",
+        "val": "Ежедневно",
+        "hi": false
+       },
+       {
+        "label": "Расчёт:",
+        "val": "До $22.4/лот",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5"
+       ],
+       "type": "ECN",
+       "payout": "Ежедневно",
+       "method": null,
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Регистрация",
+        "href": "https://go.backcom.io/ultima?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-ultima",
+        "primary": true
+       },
+       {
+        "text": "Руководство",
+        "href": "/ru/broker/ultima",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "dPt8TTLh76s",
+        "title": "Как зарегистрировать новый счёт Ultima, чтобы получать ребейт"
+       },
+       "have": {
+        "id": "arLENB8rMUM",
+        "title": "Как сменить IB-партнёра Ultima на BackComTrader, чтобы получать ребейт"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Зарегистрируйте счёт у брокера Ultima по реферальной ссылке BackComTrader. У Ultima <strong>3 типа ссылок</strong> с разными спредами: <strong>No Markup</strong> (ребейт <strong>$6.4/лот</strong>), <strong>Markup 1</strong> (+1 пипс — <strong>$14.4/лот</strong>) и <strong>Markup 2</strong> (+2 пипса — <strong>$22.4/лот</strong>) — выберите подходящий вашей стратегии.",
+          "<strong>Пройдите KYC</strong> по одному из документов: удостоверение личности, водительские права или паспорт.",
+          "Пополните счёт и торгуйте как обычно.",
+          "Обратитесь в службу поддержки BackComTrader (Telegram), чтобы настроить автоматические ребейты."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Используя <strong>тот самый адрес email, на который зарегистрирован ваш счёт Ultima</strong>, отправьте письмо о смене IB (нажмите, чтобы скопировать каждую часть):<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Кому</span><span class=\"bc-cf-val\">vietnam.cs@ultimamarkets.com</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"vietnam.cs@ultimamarkets.com\" data-done=\"Скопировано\" aria-label=\"Копировать: Кому\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Тема</span><span class=\"bc-cf-val\">Please transfer me under IB 22592494</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Please transfer me under IB 22592494\" data-done=\"Скопировано\" aria-label=\"Копировать: Тема\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Текст</span><span class=\"bc-cf-val\">Please transfer me under IB 22592494</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Please transfer me under IB 22592494\" data-done=\"Скопировано\" aria-label=\"Копировать: Текст\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "После отправки письма <strong>сообщите свой адрес email службе поддержки BackComTrader</strong> (Telegram), чтобы мы связались с брокером и как можно быстрее добились одобрения смены IB."
+         ]
+        }
+       ],
+       "note": "<strong>Примечание:</strong> если вы регистрируетесь через браузер, откройте <strong>вкладку в режиме инкогнито</strong>, чтобы реферальная ссылка не потерялась. Лучше всего при регистрации <strong>ввести реферальный код выбранного типа ссылки</strong> из раздела «Выберите ссылку Backcom Ultima».",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "no_markup",
+        "label": "No Markup",
+        "spread": "Обычный",
+        "url": "https://go.backcom.io/ultima-no-markup?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ultima",
+        "code": "yQAiI3Gi",
+        "perLot": "$6.4/лот",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_1",
+        "label": "Markup 1",
+        "spread": "+1 пипс",
+        "url": "https://go.backcom.io/ultima1pips?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ultima",
+        "code": "P8K42x9R",
+        "perLot": "$14.4/лот",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_2",
+        "label": "Markup 2",
+        "spread": "+2 пипса",
+        "url": "https://go.backcom.io/ultima2pips?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ultima",
+        "code": "BX0KiiF3",
+        "perLot": "$22.4/лот",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "Tickmill",
+      "href": "/ru/broker/tickmill",
+      "logo": {
+       "src": "https://backcom.io/media/2026/11/tickmill-logo.webp",
+       "webp": null,
+       "alt": "Tickmill"
+      },
+      "rating": "4.5",
+      "joined": "",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "IB91051307_MT",
+       "url": "https://my.tickmill.com/?utm_campaign=ib_link&utm_content=IB91051307_MT&utm_medium=Open+Account&utm_source=link&lp=https%3A%2F%2Fmy.tickmill.com%2Fvi%2Fsign-up%2F",
+       "label": "Реферальный код:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Выплата:",
+        "val": "Каждый понедельник",
+        "hi": false
+       },
+       {
+        "label": "Расчёт:",
+        "val": "До $16/лот",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "—"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "Гибридный",
+       "payout": "Каждый понедельник",
+       "method": "Ваш торговый счёт Tickmill",
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Регистрация",
+        "href": "https://go.backcom.io/tickmill?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-tickmill",
+        "primary": true
+       },
+       {
+        "text": "Руководство",
+        "href": "/ru/broker/tickmill",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Зарегистрируйте счёт у брокера Tickmill по реферальной ссылке BackComTrader (IB-код <strong>IB91051307_MT</strong>).",
+          "<strong>Пройдите KYC</strong> в личном кабинете Tickmill (Client Area).",
+          "Откройте торговый счёт <strong>Classic</strong> (золото — <strong>$16/лот</strong>) или <strong>Raw</strong> (Forex и золото — <strong>$2/лот</strong>), пополните его минимум на $100 и торгуйте как обычно.",
+          "Отправьте номер счёта службе поддержки BackComTrader в WhatsApp или Telegram для проверки. Ребейты выплачиваются каждый понедельник на ваш торговый счёт Tickmill."
+         ]
+        }
+       ],
+       "have": [],
+       "note": "<strong>Примечание:</strong> если вы регистрируетесь в браузере, используйте <strong>вкладку в режиме инкогнито</strong>, чтобы реферальная ссылка не потерялась. При открытии торгового счёта проверьте, что в поле IB-кода указано <strong>IB91051307_MT</strong>; если поле пустое, введите код вручную.",
+       "haveCodes": [],
+       "openNew": "Tickmill редко переводит счёт, который уже принадлежит другому партнёру. Если вы уже торгуете у Tickmill, откройте дополнительный торговый счёт в Client Area и введите IB-код IB91051307_MT, чтобы начать получать ребейт — без повторного KYC."
+      },
+      "links": [
+       {
+        "key": "main",
+        "label": "Ссылка BackComTrader",
+        "spread": "Classic от 1.6 пипса · Raw от 0.0 пипса",
+        "url": "https://go.backcom.io/tickmill?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tickmill",
+        "code": "IB91051307_MT",
+        "perLot": "$16/лот",
+        "best": false,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "TMGM",
+      "href": "/ru/broker/tmgm",
+      "logo": {
+       "src": "https://backcom.io/media/2026/11/tmgm-logo.webp",
+       "webp": null,
+       "alt": "TMGM"
+      },
+      "rating": "4.4",
+      "joined": "",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "IB1750391361F",
+       "url": "https://portal.tmgm.com/register?r_code=IB1750391361F",
+       "label": "Реферальный код:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Выплата:",
+        "val": "Ежедневно",
+        "hi": false
+       },
+       {
+        "label": "Расчёт:",
+        "val": "До $18.4/лот",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "—"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": null,
+       "payout": "Ежедневно",
+       "method": "Торговый счёт TMGM",
+       "minimum": "Без минимума",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Регистрация",
+        "href": "https://go.backcom.io/tmgm-standard?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-tmgm",
+        "primary": true
+       },
+       {
+        "text": "Руководство",
+        "href": "/ru/broker/tmgm",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Выберите реферальную ссылку BackComTrader для вашего типа счёта: <strong>Standard</strong> (код <strong>IB1750391361F</strong>, спреды шире, ребейт выше), <strong>Classic</strong> (IB1750391361G), <strong>Edge</strong> (IB1750391361K) или <strong>Pro</strong> (IB1750391361I).",
+          "Зарегистрируйте профиль TMGM на portal.tmgm.com и <strong>пройдите KYC</strong> в клиентском портале (Client Portal).",
+          "Откройте счёт MT4 или MT5 того типа, для которого предназначена ссылка, пополните его (от $100 для Classic и Edge) и торгуйте как обычно.",
+          "Отправьте номер счёта службе поддержки BackComTrader в WhatsApp или Telegram для проверки. TMGM зачисляет ребейты на ваш торговый счёт <strong>ежедневно</strong>."
+         ]
+        }
+       ],
+       "have": [],
+       "note": "<strong>Примечание:</strong> у каждого типа счёта <strong>своя ссылка и свой IB-код</strong> (Standard IB1750391361F, Classic IB1750391361G, Edge IB1750391361K, Pro IB1750391361I), поэтому выберите нужную до регистрации. Если вы регистрируетесь в браузере, используйте <strong>вкладку в режиме инкогнито</strong>, чтобы реферальная ссылка не потерялась, и проверьте, что в поле партнёрского кода указан код для вашего типа счёта.",
+       "haveCodes": [],
+       "openNew": "Существующий счёт TMGM не получает ребейт через BackComTrader. Если вы уже торгуете у TMGM, откройте новый профиль с другим адресом email по ссылке BackComTrader и пройдите KYC как обычно, чтобы начать получать ребейт."
+      },
+      "links": [
+       {
+        "key": "standard",
+        "label": "Standard",
+        "spread": "Спреды шире, чем у Classic, ребейт выше",
+        "url": "https://go.backcom.io/tmgm-standard?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361F",
+        "perLot": "$18.4/лот",
+        "best": true,
+        "ib": null
+       },
+       {
+        "key": "classic",
+        "label": "Classic",
+        "spread": "Спред от 1.0 пипса, без комиссии",
+        "url": "https://go.backcom.io/tmgm-classic?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361G",
+        "perLot": "$3.2/лот",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "edge",
+        "label": "Edge",
+        "spread": "Спред от 0.0 пипса + комиссия",
+        "url": "https://go.backcom.io/tmgm-edge?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361K",
+        "perLot": "$1.6/лот",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "pro",
+        "label": "Pro",
+        "spread": "Через собственный IB-код, спред по золоту шире, чем у Classic",
+        "url": "https://go.backcom.io/tmgm-pro?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361I",
+        "perLot": "$8/лот",
+        "best": false,
+        "ib": null
+       }
+      ]
+     }
+    ],
+    "notice": null,
+    "all": null
+   }
+  ]
+ },
+ "ui": {
+  "copy": "Копировать",
+  "copied": "Скопировано",
+  "more": "Показать ещё",
+  "allExchanges": "Все брокеры и биржи",
+  "consult": "Получить бесплатную консультацию",
+  "calcBroker": "Выберите брокера",
+  "calcMonth": "В месяц",
+  "calcYear": "В год",
+  "calcCta": "Начать получать ребейт",
+  "perLot": "/lot",
+  "faqCta": "Остались вопросы?",
+  "stats": "Реальные цифры",
+  "readMore": "Читать",
+  "allPosts": "Все статьи",
+  "allBonus": "Все акции",
+  "quick": "Быстрые ссылки",
+  "heroSub": "Возврат до 100% IB-комиссии на Forex и до 60% торговых комиссий на крипторынке по партнёрским кодам BackComTrader — автоматически, прозрачно, пожизненно."
+ },
+ "exAllHref": null,
+ "cmp": {
+  "title": "С ребейтом и без него",
+  "cards": [
+   {
+    "kind": "bad",
+    "eyebrow": "Без ребейта",
+    "title": "Регистрация через KOL или напрямую",
+    "items": [
+     "Комиссия достаётся KOL",
+     "Брокер оставляет всё себе",
+     "Вернуть её невозможно",
+     "Отследить деньги нельзя"
+    ],
+    "foot": {
+     "label": "Вам возвращается",
+     "val": "$0"
+    },
+    "btn": {
+     "text": "Узнайте, сколько вы теряете",
+     "href": "#bc-calc"
+    }
+   },
+   {
+    "kind": "good",
+    "eyebrow": "С ребейтом",
+    "title": "Регистрация через BackComTrader",
+    "items": [
+     "Официальный партнёр — комиссия выше",
+     "Большая часть комиссии возвращается вам",
+     "Автоматически, постоянно, пожизненно",
+     "Отслеживайте в реальном времени в личном кабинете"
+    ],
+    "foot": {
+     "label": "Вам возвращается",
+     "val": "До 100% IB-комиссии возвращается вам"
+    },
+    "btn": {
+     "text": "Получить ребейт",
+     "href": "#"
+    }
+   }
+  ],
+  "sub": "Тот же объём торгов, но затраты на каждую сделку ниже, если вы получаете ребейт."
+ },
+ "cmpCtaHref": "#san"
+}

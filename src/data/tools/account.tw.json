@@ -1,0 +1,187 @@
+{
+ "seo": {
+  "title": "返佣帳戶查詢：Exness、XM、Vantage、HFM 與加密貨幣",
+  "description": "輸入您的電子郵件、UID 或帳號，免費查詢您的 Exness、XM、Vantage、HFM 或加密貨幣交易所帳戶是否隸屬於 BackComTrader 合作夥伴代碼。",
+  "h1": "查詢您的帳戶是否隸屬於 BackComTrader",
+  "lead": "輸入您的電子郵件、UID 或帳號，即可立即確認帳戶是否隸屬於 BackComTrader 合作夥伴代碼，讓您在交易或聯絡客服之前就先掌握狀況。",
+  "badge": "免費 · 無須註冊",
+  "menuLabel": "帳戶查詢",
+  "menuDesc": "您的帳戶是否隸屬於 BackComTrader？"
+ },
+ "form": {
+  "forex": "Forex",
+  "crypto": "加密貨幣",
+  "pickBroker": "選擇您註冊時使用的經紀商",
+  "legendAuto": "自動查詢，即時顯示結果",
+  "legendManual": "尚未建立即時連線，由客服團隊人工查詢",
+  "tagAuto": "即時",
+  "tagManual": "人工",
+  "viCryptoNote": "",
+  "labelEmail": "{broker} 帳戶電子郵件",
+  "labelXm": "XM MT4/MT5 帳號",
+  "labelHfm": "HFM 錢包 ID 或帳號",
+  "labelUid": "{broker} UID",
+  "labelManual": "{broker} 電子郵件或帳號",
+  "hintExness": "請輸入您登入 Exness 個人專區所使用的完整電子郵件。",
+  "hintVantage": "請輸入您登入 Vantage 客戶入口網站所使用的完整電子郵件。",
+  "hintXm": "XM 不支援以電子郵件查詢，請改用您的交易帳號。",
+  "hintHfm": "您的錢包 ID 位於 HFM 客戶專區的「錢包」頁面。",
+  "hintUid": "開啟 {broker} App 並點選您的大頭貼，暱稱下方的數字即為 UID。請使用主帳戶的 UID，而非子帳戶。",
+  "hintManual": "{broker} 尚未建立即時連線，請送出您的資料，我們的客服團隊會為您查詢。",
+  "phEmail": "name@example.com",
+  "phAccount": "例如 310452852",
+  "phUid": "例如 48291037",
+  "where": "要去哪裡找？",
+  "captcha": "請驗證您是真人",
+  "submit": "立即查詢",
+  "submitManual": "請客服協助查詢",
+  "checking": "查詢中…",
+  "privacy": "我們絕不索取密碼 · 不會顯示姓名或餘額",
+  "remaining": "24 小時內剩餘 {n}/{max} 次查詢"
+ },
+ "errors": {
+  "invalidEmail": "電子郵件格式似乎不正確，例如 name@gmail.com。",
+  "invalidAccount": "帳號僅能包含數字（5–12 位數）。",
+  "invalidWallet": "錢包 ID 與帳號僅能包含數字（4–12 位數）。",
+  "invalidUid": "UID 僅能包含數字（4–20 位數）。",
+  "captcha": "無法驗證您是真人，請再次點選「立即查詢」。",
+  "network": "無法連線，請過幾秒後再試一次。",
+  "generic": "查詢時發生問題，請再試一次。"
+ },
+ "result": {
+  "eyebrow": {
+   "da-ve": "已符合",
+   "chua-ve": "未符合",
+   "dong-bo": "查詢中",
+   "chua-kiem": "尚無結果",
+   "het-luot": "已暫停"
+  },
+  "title": {
+   "da-ve": "隸屬於 BackComTrader",
+   "chua-ve": "尚未隸屬於 BackComTrader",
+   "dong-bo": "正在與 {broker} 同步",
+   "chua-kiem": "無法自動查詢",
+   "het-luot": "查詢次數已用完"
+  },
+  "text": {
+   "da-ve": "此 {broker} 帳戶隸屬於 BackComTrader 合作夥伴代碼，因此符合領取返佣的資格。開啟 BackComTrader App，即可依日追蹤返佣並提領至錢包。",
+   "chua-ve": "此帳戶尚未隸屬於 BackComTrader 合作夥伴代碼，因此不會產生返佣。",
+   "dong-bo": "此電子郵件尚未出現在最新的客戶名單中，因此我們正再次向 {broker} 查詢，通常需要 1 至 5 分鐘。請保持此頁面開啟，結果會自動顯示。",
+   "chua-kiem": "{broker} 尚未建立即時連線，或目前沒有回應。在沒有資料的情況下，我們絕不會顯示「未隸屬於 BackComTrader」，請聯絡客服，我們的團隊會為您查詢。",
+   "het-luot": "每台裝置每 24 小時最多可查詢 {max} 次，以避免任何人查詢他人的帳戶。請於 {wait} 後再試，或聯絡客服。"
+  },
+  "textLeftIb": "此帳戶先前隸屬於 BackComTrader，但已轉移至其他合作夥伴，因此目前不會產生返佣。",
+  "textBusy": "目前 {broker} 的查詢量很大，請數分鐘後再試，或聯絡客服。",
+  "labelBroker": "經紀商",
+  "labelEmail": "電子郵件",
+  "labelAccount": "帳號",
+  "labelWallet": "錢包 ID",
+  "labelUid": "UID",
+  "labelInfo": "詳細資訊",
+  "labelSource": "資料來源",
+  "labelCheckedAt": "查詢時間",
+  "sourceLive": "來自 {broker} 的即時資料",
+  "sourceManual": "由客服團隊查詢",
+  "sourceChecking": "正在向 {broker} 查詢",
+  "guideTitle": "如何將帳戶轉移至 BackComTrader",
+  "waysExness": [
+   {
+    "title": "開立新帳戶",
+    "text": "透過 BackComTrader 連結，以不同的電子郵件註冊 Exness；您現有的身分證件仍可使用。"
+   },
+   {
+    "title": "更換合作夥伴",
+    "text": "在 Exness 線上客服中傳送「Change partner」，貼上 BackComTrader 合作夥伴連結，並等待 24–48 小時。"
+   }
+  ],
+  "waysForex": [
+   {
+    "title": "更換合作夥伴",
+    "text": "請依照 BackComTrader 頁面上的 {broker} 更換合作夥伴教學操作。"
+   },
+   {
+    "title": "聯絡客服",
+    "text": "若 {broker} 不允許更換，請先聯絡客服，再考慮開立新帳戶。"
+   }
+  ],
+  "waysCrypto": [
+   {
+    "title": "開立新帳戶",
+    "text": "透過 BackComTrader 連結，以不同的電子郵件註冊 {broker}。"
+   },
+   {
+    "title": "聯絡客服",
+    "text": "若 {broker} 僅允許一個已驗證的帳戶，請在採取任何動作之前先聯絡客服。"
+   }
+  ],
+  "delayTip": "是幾個小時前才註冊的嗎？經紀商的資料可能有延遲，請於 30 分鐘後再試。",
+  "syncProgress": "已等待 {s} 秒 · 每 10 秒自動重新查詢 · 最長 6 分鐘",
+  "cta": {
+   "trackApp": "在 BackComTrader App 追蹤返佣",
+   "login": "登入",
+   "register": "透過 BackComTrader 註冊 {broker}",
+   "guide": "查看更換合作夥伴教學",
+   "support": "聯絡客服",
+   "stop": "停止查詢",
+   "another": "查詢其他帳戶",
+   "openApp": "開啟 BackComTrader App"
+  }
+ },
+ "howTo": {
+  "h2": "在哪裡找到您的電子郵件、UID 或帳號",
+  "items": [
+   {
+    "broker": "Exness",
+    "what": "電子郵件",
+    "where": "您登入 Exness 個人專區所使用的完整電子郵件。"
+   },
+   {
+    "broker": "XM",
+    "what": "MT4/MT5 帳號",
+    "where": "在 XM 的歡迎郵件中，以及帳戶總覽頁面的頂端。"
+   },
+   {
+    "broker": "Vantage",
+    "what": "電子郵件",
+    "where": "您登入 Vantage 客戶入口網站所使用的完整電子郵件。"
+   },
+   {
+    "broker": "HFM",
+    "what": "錢包 ID 或帳號",
+    "where": "錢包 ID 位於客戶專區的「錢包」頁面；帳號則列在您的交易帳戶清單中。"
+   },
+   {
+    "broker": "加密貨幣交易所",
+    "what": "UID",
+    "where": "開啟交易所 App 並點選頂端的大頭貼，暱稱下方的數字即為 UID。"
+   }
+  ]
+ },
+ "faq": {
+  "h2": "常見問題",
+  "items": [
+   {
+    "q": "查詢需要付費或註冊嗎？",
+    "a": "不需要。本頁面完全免費，也無須登入。每台裝置每 24 小時可查詢 5 次。"
+   },
+   {
+    "q": "我是透過 BackComTrader 連結註冊的，為什麼顯示「尚未隸屬於 BackComTrader」？",
+    "a": "通常是因為帳戶在使用連結之前就已開立、註冊時使用了其他電子郵件，或經紀商尚未更新資料；Exness 與 Vantage 的資料可能延遲數小時。請稍後再試，或依查詢結果中的步驟轉移您的帳戶。"
+   },
+   {
+    "q": "本頁面會收集哪些資訊？",
+    "a": "本頁面只會使用您的電子郵件、UID 或帳號向經紀商查詢，並顯示是否相符。我們絕不索取密碼，也不會顯示姓名或餘額。"
+   },
+   {
+    "q": "我的帳戶已隸屬於 BackComTrader，要去哪裡領取返佣？",
+    "a": "建立 BackComTrader App 帳戶並綁定您的經紀商帳戶，即可查看每日返佣，並提領至錢包。"
+   }
+  ]
+ },
+ "appCta": {
+  "h2": "在 BackComTrader App 每天追蹤您的返佣",
+  "text": "帳戶已隸屬於 BackComTrader 了嗎？在 App 中綁定帳戶，即可依經紀商與日期查看返佣，並提領至錢包。完全免費，沒有隱藏費用。",
+  "register": "建立 BackComTrader App 帳戶",
+  "login": "登入"
+ }
+}

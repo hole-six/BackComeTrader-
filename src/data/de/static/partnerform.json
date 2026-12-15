@@ -1,0 +1,60 @@
+{
+ "copy": {
+  "locale": "de",
+  "legend": "Sie sind",
+  "types": [
+   {
+    "key": "kol",
+    "label": "Influencer / Creator"
+   },
+   {
+    "key": "community",
+    "label": "Community-Betreiber"
+   },
+   {
+    "key": "ib",
+    "label": "IB / Sub-IB"
+   },
+   {
+    "key": "edu",
+    "label": "Trading-Educator"
+   },
+   {
+    "key": "other",
+    "label": "Sonstiges"
+   }
+  ],
+  "name": "Vollständiger Name",
+  "namePh": "Max Mustermann",
+  "email": "E-Mail",
+  "emailPh": "you@email.com",
+  "phone": "Telefonnummer",
+  "phonePh": "+1 555 123 4567",
+  "telegram": "Telegram (falls vorhanden)",
+  "telegramPh": "@username",
+  "submit": "Bewerbung senden",
+  "sending": "Wird gesendet…",
+  "note": [
+   "Wie wir mit Ihren Daten umgehen, erfahren Sie in unserer ",
+   {
+    "href": "/de/privacy-policy",
+    "text": "Datenschutzerklärung"
+   },
+   "."
+  ],
+  "okTitle": "Bewerbung eingegangen",
+  "okText": "Das BackComTrader-Partnerteam meldet sich per Telegram oder E-Mail bei Ihnen.",
+  "okMore": [
+   "Sie möchten schneller eine Antwort? Schreiben Sie uns per ",
+   {
+    "href": "/de/go/telegram",
+    "text": "Telegram an @backcomtrader_vn"
+   },
+   "."
+  ],
+  "errInvalid": "Bitte überprüfen Sie Ihren Namen, Ihre E-Mail-Adresse und Ihre Telefonnummer.",
+  "errTooMany": "Sie haben gerade mehrere Anfragen gesendet. Versuchen Sie es in einigen Minuten erneut oder schreiben Sie uns per Telegram an @backcomtrader_vn.",
+  "errFailed": "Das Senden hat leider nicht geklappt. Bitte versuchen Sie es erneut oder schreiben Sie uns per Telegram an @backcomtrader_vn.",
+  "exchangePrefix": "Partner"
+ }
+}

@@ -1,0 +1,2954 @@
+{
+ "hero": {
+  "avatars": [
+   "/brand/avatars/bull-trader.webp",
+   "/brand/avatars/whale-trader.webp",
+   "/brand/avatars/fox-scalper.webp",
+   "/brand/avatars/cat-daytrader.webp"
+  ],
+  "badgeCount": "10K+",
+  "badgeText": "位交易者信赖BackComTrader",
+  "h1a": "返佣",
+  "h1b": "专为交易者打造",
+  "h1html": "领先的<span class=\"bc-grad-text\">返佣</span>平台<span class=\"hm-h1__b\">专为交易者打造</span>",
+  "sub": "使用BackComTrader合作伙伴代码，外汇交易最高返还100%的IB佣金，加密货币交易最高返还60%的交易手续费。自动、透明、终身有效。",
+  "ctas": [
+   {
+    "text": "查看支持的经纪商",
+    "href": "#san"
+   },
+   {
+    "text": "获取免费咨询",
+    "href": "/zh/rebate-signup"
+   }
+  ],
+  "stats": [
+   {
+    "label": "返佣合作经纪商",
+    "value": "3"
+   },
+   {
+    "label": "生态系统服务",
+    "value": "12"
+   },
+   {
+    "label": "界面语言",
+    "value": "15"
+   }
+  ],
+  "calcTitle": "您能拿回多少？",
+  "sticky": "选择经纪商，获取返佣"
+ },
+ "what": {
+  "h2": "什么是Backcom？",
+  "p": [
+   "Backcom（Back Commission）是面向外汇和加密货币交易的返佣计划。交易者可以通过经纪商的介绍经纪商（IB）合作伙伴，拿回一部分交易手续费。",
+   "BackComTrader是市场领先的交易返佣服务，也是多家大型知名交易所的合作伙伴。通过我们注册Backcom，即可获得最高比例的返佣，且没有时间限制。"
+  ],
+  "ctas": [
+   {
+    "text": "查看支持的经纪商",
+    "href": "#san"
+   },
+   {
+    "text": "获取免费咨询",
+    "href": "/zh/rebate-signup"
+   }
+  ],
+  "readLabel": "免费加入 · 终身返佣 · 19+家合作经纪商",
+  "read": {
+   "text": "",
+   "href": null
+  },
+  "note": "",
+  "cycleSvg": "<svg aria-hidden=\"true\" viewBox=\"0 0 400 400\"><defs><linearGradient id=\"bc-cycle-grad\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop></linearGradient></defs><g><path d=\"M 61.92 223.11 A 140 140 0 0 1 101.01 101.01\" fill=\"none\" stroke-width=\"10\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-halo\"></path><path d=\"M 61.92 223.11 A 140 140 0 0 1 101.01 101.01\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-ring\"></path><path d=\"M 61.92 223.11 A 140 140 0 0 1 101.01 101.01\" fill=\"none\" stroke-width=\"3.5\" stroke-linecap=\"round\" pathLength=\"100\" class=\"bc-cycle-run\" style=\"animation-delay:0.5s\"></path><path d=\"M -7 -6 L 7 0 L -7 6 Z\" transform=\"translate(96.62 105.60) rotate(312.4)\" fill=\"url(#bc-cycle-grad)\"></path></g><g><path d=\"M 298.99 101.01 A 140 140 0 0 1 338.08 223.11\" fill=\"none\" stroke-width=\"10\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-halo\"></path><path d=\"M 298.99 101.01 A 140 140 0 0 1 338.08 223.11\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-ring\"></path><path d=\"M 298.99 101.01 A 140 140 0 0 1 338.08 223.11\" fill=\"none\" stroke-width=\"3.5\" stroke-linecap=\"round\" pathLength=\"100\" class=\"bc-cycle-run\" style=\"animation-delay:1.7s\"></path><path d=\"M -7 -6 L 7 0 L -7 6 Z\" transform=\"translate(338.99 216.82) rotate(456.9)\" fill=\"url(#bc-cycle-grad)\"></path></g><g><path d=\"M 276.76 317.08 A 140 140 0 0 1 123.24 317.08\" fill=\"none\" stroke-width=\"10\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-halo\"></path><path d=\"M 276.76 317.08 A 140 140 0 0 1 123.24 317.08\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-ring\"></path><path d=\"M 276.76 317.08 A 140 140 0 0 1 123.24 317.08\" fill=\"none\" stroke-width=\"3.5\" stroke-linecap=\"round\" pathLength=\"100\" class=\"bc-cycle-run\" style=\"animation-delay:2.9s\"></path><path d=\"M -7 -6 L 7 0 L -7 6 Z\" transform=\"translate(128.63 320.44) rotate(570.65)\" fill=\"url(#bc-cycle-grad)\"></path></g></svg>",
+  "amount": "+$398",
+  "caption": "/月 · 例如在Exness交易50手",
+  "chips": [
+   {
+    "text": "您交易并支付手续费",
+    "style": "left:16.666147012485254%;top:39.32974953401963%;transform:translate(-12%, -50%)"
+   },
+   {
+    "text": "经纪商支付IB佣金",
+    "style": "left:83.33385298751475%;top:39.32974953401963%;transform:translate(-88%, -50%)"
+   },
+   {
+    "text": "最高100%返还给您",
+    "style": "left:50.000000000000014%;top:85%;transform:translate(-50%, -50%)"
+   }
+  ],
+  "cards": [
+   {
+    "style": "left:49.99999999999999%;top:15%",
+    "title": "经纪商",
+    "desc": "您的交易会产生费用（点差/佣金）",
+    "svg": "<svg viewBox=\"4 4 25.5 25.5\" aria-hidden=\"true\"><defs><linearGradient id=\"bc-broker3d-face\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop><stop offset=\"45%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#C99400\" style=\"stop-color:var(--gold-700)\"></stop></linearGradient></defs><g transform=\"translate(1.56 1.56)\" fill=\"hsl(40 100% 16%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.43 1.43)\" fill=\"hsl(40 100% 17%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.30 1.30)\" fill=\"hsl(40 100% 18%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.17 1.17)\" fill=\"hsl(40 100% 20%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.04 1.04)\" fill=\"hsl(40 100% 21%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.91 0.91)\" fill=\"hsl(40 100% 22%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.78 0.78)\" fill=\"hsl(40 100% 23%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.65 0.65)\" fill=\"hsl(40 100% 24%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.52 0.52)\" fill=\"hsl(40 100% 25%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.39 0.39)\" fill=\"hsl(40 100% 27%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.26 0.26)\" fill=\"hsl(40 100% 28%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.13 0.13)\" fill=\"hsl(40 100% 29%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g fill=\"url(#bc-broker3d-face)\" stroke=\"rgb(255 255 255 / 0.45)\" stroke-width=\"0.12\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g></svg>",
+    "avatar": null,
+    "wide": true
+   },
+   {
+    "style": "left:80.31088913245536%;top:67.5%",
+    "title": "BackComTrader",
+    "desc": "官方IB，经纪商向其支付佣金",
+    "svg": "<svg viewBox=\"2 2 60 60\" aria-hidden=\"true\"><defs><linearGradient id=\"bct-mark-face\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop><stop offset=\"45%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#C99400\" style=\"stop-color:var(--gold-700)\"></stop></linearGradient></defs><g transform=\"translate(1.6 1.8)\" opacity=\".9\"><g fill=\"none\" stroke=\"#5C4508\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"#5C4508\" stroke=\"#5C4508\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></g><g fill=\"none\" stroke=\"url(#bct-mark-face)\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"url(#bct-mark-face)\" stroke=\"url(#bct-mark-face)\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></svg>",
+    "avatar": null,
+    "wide": false
+   },
+   {
+    "style": "left:19.689110867544645%;top:67.5%",
+    "title": "您",
+    "desc": "使用BackComTrader代码注册",
+    "svg": "",
+    "avatar": "/brand/avatars/bull-trader.webp",
+    "wide": false
+   }
+  ]
+ },
+ "exHead": {
+  "allText": "全部交易所",
+  "allHref": "/zh/broker"
+ },
+ "cmpHead": {
+  "h2": "有返佣与无返佣",
+  "sub": "相同的交易量，有返佣时每笔交易的成本更低。"
+ },
+ "steps": {
+  "h2": "3步获得返佣",
+  "items": [
+   {
+    "n": "01",
+    "title": "注册账户",
+    "desc": "使用BackComTrader的推荐码开立经纪商账户，或更换您的合作伙伴（IB）以激活返佣。",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\"><path d=\"M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM3.5 20a6.5 6.5 0 0 1 11-4.7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"18\" cy=\"17\" r=\"3.6\" fill=\"color-mix(in srgb, var(--color-accent) 22%, transparent)\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><path d=\"M18 15.4v3.2M16.4 17h3.2\" fill=\"none\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>"
+   },
+   {
+    "n": "02",
+    "title": "绑定UID",
+    "desc": "将您的经纪商UID绑定到BackComTrader App，系统会自动计算并按时发放返佣。查看指南",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\"><path d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2\" fill=\"none\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>"
+   },
+   {
+    "n": "03",
+    "title": "交易并获得返佣",
+    "desc": "照常交易，终身获得返佣。每一笔交易都有返佣，哪怕只有$0.01。",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\"><path d=\"M4 7.5A2.5 2.5 0 0 1 6.5 5H17v3M4 7.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 1 4 7.5Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"16\" cy=\"13.5\" r=\"2.4\" fill=\"color-mix(in srgb, var(--color-accent) 22%, transparent)\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle></svg>"
+   }
+  ],
+  "foot": [
+   "一次注册，终身返佣",
+   "几分钟即可完成设置。"
+  ]
+ },
+ "app": {
+  "h2": "透明的返佣体验",
+  "sub": "每一笔返佣都能在BackComTrader App中查看，可随时按交易所和按日回顾。",
+  "eyebrow": "平台：网页版 · Android · iOS",
+  "title": "BackComTrader App",
+  "desc": "实时追踪返佣，查看每日手续费和交易量，并在同一处管理钱包和提现。",
+  "platforms": [
+   {
+    "name": "网页版",
+    "status": "现已上线",
+    "on": true,
+    "img": null,
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"></path></svg>"
+   },
+   {
+    "name": "Android",
+    "status": "即将推出",
+    "on": false,
+    "img": "/brand/google-play-logo.png",
+    "svg": ""
+   },
+   {
+    "name": "iOS",
+    "status": "即将推出",
+    "on": false,
+    "img": "/brand/apple-logo.png",
+    "svg": ""
+   }
+  ],
+  "platformsLabel": "平台",
+  "cta": {
+   "text": "打开BackComTrader App",
+   "href": "/app"
+  },
+  "img": "/brand/app-mockup-v2.webp",
+  "alt": "手机上的BackComTrader App：余额、返佣入账钱包与提现",
+  "chips": [
+   {
+    "text": "最高100%的IB佣金",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><g><circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><path d=\"M9 15l6-6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"9.2\" cy=\"9.2\" r=\"1.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><circle cx=\"14.8\" cy=\"14.8\" r=\"1.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle></g></svg>"
+   },
+   {
+    "text": "最高返佣比例",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><path d=\"M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Zm0 2H4v1a3 3 0 0 0 3 3m10-4h3v1a3 3 0 0 1-3 3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>"
+   },
+   {
+    "text": "每笔交易都有返佣",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><g><path d=\"M4 6h9M4 12h9M4 18h9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"m16 6 1.5 1.5L20.5 4.5M16 12l1.5 1.5 3-3M16 18l1.5 1.5 3-3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></g></svg>"
+   },
+   {
+    "text": "透明追踪",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><g><path d=\"M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle></g></svg>"
+   }
+  ]
+ },
+ "why": {
+  "h2": "为什么选择BackComTrader",
+  "sub": "最大化返佣所需的一切，透明、灵活、终身有效。",
+  "stats": [
+   {
+    "value": "19+",
+    "sr": "19+",
+    "svg": "",
+    "title": "支持19+家交易所",
+    "desc": "19+家顶级加密货币与外汇经纪商的官方合作伙伴，您使用的每家交易所都有返佣。"
+   },
+   {
+    "value": "",
+    "sr": "∞",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"24 4 88 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"10\" stroke-linecap=\"round\"><path d=\"M30 28c0-11 8-18 17-18 16 0 23 36 41 36 9 0 17-7 17-18s-8-18-17-18c-18 0-25 36-41 36-9 0-17-7-17-18Z\"></path></svg>",
+    "title": "终身返佣",
+    "desc": "终身返佣，无最低交易量要求，只要交易就有返佣。"
+   },
+   {
+    "value": "24/7",
+    "sr": "",
+    "svg": "",
+    "title": "24/7客服支持",
+    "desc": "客服团队随时在线，回复快速、友好。"
+   },
+   {
+    "value": "",
+    "sr": "",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle></svg>",
+    "title": "数据透明",
+    "desc": "每一项返佣数据都公开透明，随时可查看费率和历史记录。"
+   }
+  ]
+ },
+ "eco": {
+  "h2a": "交易者所需的一切，",
+  "h2b": "尽在一个生态系统",
+  "p": "返佣、工具、交易机器人、跟单交易、社区和教学，全部连接到同一个BackComTrader账户。",
+  "cta": {
+   "text": "立即开始使用BackComTrader",
+   "href": "#san"
+  },
+  "live": "支持19家经纪商和交易所",
+  "stars": [
+   "left:70%;top:8%",
+   "left:78%;top:13%",
+   "left:16%;top:21%",
+   "left:5%;top:46%",
+   "left:96%;top:49%",
+   "left:11%;top:74%",
+   "left:93%;top:78%",
+   "left:36%;top:92%"
+  ],
+  "hubSvg": "<svg viewBox=\"2 2 60 60\" aria-hidden=\"true\"><defs><linearGradient id=\"bct-mark-face-eco\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop><stop offset=\"45%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#C99400\" style=\"stop-color:var(--gold-700)\"></stop></linearGradient></defs><g transform=\"translate(1.6 1.8)\" opacity=\".9\"><g fill=\"none\" stroke=\"#5C4508\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"#5C4508\" stroke=\"#5C4508\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></g><g fill=\"none\" stroke=\"url(#bct-mark-face-eco)\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"url(#bct-mark-face-eco)\" stroke=\"url(#bct-mark-face-eco)\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></svg>",
+  "spokes": [
+   "--a:-90deg;--d:0s",
+   "--a:-30deg;--d:0.55s",
+   "--a:30deg;--d:1.1s",
+   "--a:90deg;--d:1.6500000000000001s",
+   "--a:150deg;--d:2.2s",
+   "--a:210deg;--d:2.75s"
+  ],
+  "nodes": [
+   {
+    "style": "--x:0.0000;--y:-1.0000;--i:0",
+    "img": "/brand/eco-rebates.webp",
+    "name": "返佣"
+   },
+   {
+    "style": "--x:0.8660;--y:-0.5000;--i:1",
+    "img": "/brand/eco-tools.webp",
+    "name": "工具"
+   },
+   {
+    "style": "--x:0.8660;--y:0.5000;--i:2",
+    "img": "/brand/eco-ea.webp",
+    "name": "EA机器人"
+   },
+   {
+    "style": "--x:0.0000;--y:1.0000;--i:3",
+    "img": "/brand/eco-copy.webp",
+    "name": "跟单交易"
+   },
+   {
+    "style": "--x:-0.8660;--y:0.5000;--i:4",
+    "img": "/brand/eco-club.webp",
+    "name": "私人俱乐部"
+   },
+   {
+    "style": "--x:-0.8660;--y:-0.5000;--i:5",
+    "img": "/brand/eco-academy.webp",
+    "name": "学院"
+   }
+  ]
+ },
+ "tw": {
+  "h2": "交易者怎么说",
+  "sub": "数千名交易者在Facebook、Instagram、X、TikTok等平台分享他们的使用体验。",
+  "joinAvatars": [
+   "/brand/avatars/nft-01.webp",
+   "/brand/avatars/nft-02.webp",
+   "/brand/avatars/nft-03.webp",
+   "/brand/avatars/nft-04.webp"
+  ],
+  "joinCount": "10K+",
+  "joinLabel": "位交易者已加入",
+  "cols": [
+   [
+    {
+     "quote": "我只交易小手数，也能稳定拿到返佣，感觉就像手续费永久打折 😄",
+     "name": "Emma",
+     "role": "外汇交易者",
+     "avatar": "/brand/avatars/nft-07.webp"
+    },
+    {
+     "quote": "本以为设置会很复杂，结果5分钟就搞定了。绑定UID之后就不用管了，月底钱自己就到钱包里了 :v 太方便了",
+     "name": "Omar",
+     "role": "MEXC交易者",
+     "avatar": "/brand/avatars/nft-10.webp"
+    },
+    {
+     "quote": "第一次提现的时候挺紧张的，结果2分钟钱就到账了 =)) 现在完全放心了。真的很靠谱，挑不出毛病。",
+     "name": "Kenji",
+     "role": "OKX交易者",
+     "avatar": "/brand/avatars/nft-13.webp"
+    },
+    {
+     "quote": "每次返佣到账都像捡到钱一样 😂 到现在我才发现自己以前在手续费上花了多少。",
+     "name": "Olivia",
+     "role": "XM交易者",
+     "avatar": "/brand/avatars/nft-16.webp"
+    }
+   ],
+   [
+    {
+     "quote": "我最喜欢的是那个能追踪全部返佣的App，超级透明清晰。UX/UI无可挑剔，用起来很舒服。",
+     "name": "Mateo",
+     "role": "OKX交易者",
+     "avatar": "/brand/avatars/nft-02.webp"
+    },
+    {
+     "quote": "说实话本来没抱太大期望，没想到返佣积累得这么快。直接提现到我的OKX钱包，一点问题都没有。稳。",
+     "name": "Mike R.",
+     "role": "加密货币交易者",
+     "avatar": "/brand/avatars/nft-08.webp"
+    },
+    {
+     "quote": "我刚开始接触交易，一看到复杂的东西就发怵，但这个App出乎意料地简单。给客服发了消息，马上就有回复，太贴心了 🥰",
+     "name": "Aisha",
+     "role": "新手",
+     "avatar": "/brand/avatars/nft-11.webp"
+    },
+    {
+     "quote": "已经跟我所有朋友都说了 😆 交易量大还不用这个，就是在烧钱。一键就能注册，何必错过？",
+     "name": "Daniel",
+     "role": "Bybit交易者",
+     "avatar": "/brand/avatars/nft-14.webp"
+    }
+   ],
+   [
+    {
+     "quote": "我找到的Bybit和OKX返现比例最高的，最高60%，每天自动到账。后台透明，提现很快！",
+     "name": "Thomas",
+     "role": "全球用户",
+     "avatar": "/brand/avatars/nft-03.webp"
+    },
+    {
+     "quote": "一开始我还以为是骗人的 =)) 结果钱是真的，每个月都到账。提现几分钟就到。太喜欢了！",
+     "name": "Liam",
+     "role": "Bybit交易者",
+     "avatar": "/brand/avatars/nft-06.webp"
+    },
+    {
+     "quote": "我做剥头皮，手续费高得吓人。返还50%基本上等于成本减半，每个月还能剩下一笔钱和兄弟们喝酒 🍻",
+     "name": "Noah",
+     "role": "Binance交易者",
+     "avatar": "/brand/avatars/nft-09.webp"
+    },
+    {
+     "quote": "用了6个月，从来没有延迟过。后台界面清爽，能清楚看到自己赚了多少。👍",
+     "name": "David L.",
+     "role": "全球用户",
+     "avatar": "/brand/avatars/nft-12.webp"
+    },
+    {
+     "quote": "来自印度尼西亚 🇮🇩 目前用过的返现里最好的，每次都准时发放。已经推荐给所有交易伙伴了！",
+     "name": "Sari",
+     "role": "全球用户",
+     "avatar": "/brand/avatars/nft-15.webp"
+    }
+   ]
+  ],
+  "note": "为保护评价者的隐私，姓名和头像均已更改。",
+  "reviewsLabel": "",
+  "reviews": []
+ },
+ "blog": {
+  "h2": "指南与洞察",
+  "sub": "最新的交易技巧、返佣指南和市场资讯。",
+  "links": [
+   {
+    "text": "开始获得返佣",
+    "href": "/zh/blog/guides"
+   },
+   {
+    "text": "全部文章",
+    "href": "/zh/blog"
+   }
+  ],
+  "posts": [
+   {
+    "href": "/zh/crypto-deposit-memo-tag-explained",
+    "img": "https://backcom.io/media/2026/11/crypto-deposit-memo-tag-explained-thumbnail.webp",
+    "cat": "交易基础",
+    "date": "01/12/2026",
+    "title": "加密货币充币Memo/Tag：它们是什么，漏填会怎样",
+    "desc": "Memo或Tag用来告诉交易所一笔充币属于哪个账户。本文介绍哪些网络需要填写、缺失时会发生什么，以及找回的大致流程。"
+   },
+   {
+    "href": "/zh/oco-order-crypto-explained",
+    "img": "https://backcom.io/media/2026/11/oco-order-crypto-thumbnail.webp",
+    "cat": "交易基础",
+    "date": "30/11/2026",
+    "title": "加密货币OCO订单指南：“二选一”机制如何用于止盈和止损",
+    "desc": "OCO订单把一个止盈限价单和一个止损限价单关联起来，其中一个成交后，另一个会自动取消。本文介绍价格规则、卖出和买入各一个示例、它与合约止盈/止损的区别，以及哪些情况下不宜使用。"
+   },
+   {
+    "href": "/zh/average-entry-price-crypto-futures-formula",
+    "img": "https://backcom.io/media/2026/11/average-entry-price-crypto-futures-thumbnail.webp",
+    "cat": "交易基础",
+    "date": "30/11/2026",
+    "title": "加密货币合约平均入场价：多笔订单如何计算",
+    "desc": "加仓时，交易所会把所有开仓成交合并为一个平均价。本文介绍正向合约和反向合约的计算公式、一个DCA示例，以及导致您算出的数字与屏幕显示不一致的常见错误。"
+   },
+   {
+    "href": "/zh/okx-funding-rate-schedule-formula",
+    "img": "https://backcom.io/media/2026/11/okx-funding-rate-thumbnail.webp",
+    "cat": "交易基础",
+    "date": "30/11/2026",
+    "title": "OKX资金费率：结算时间、公式与计算示例",
+    "desc": "OKX默认每8小时结算一次永续合约资金费，但部分合约按1小时、2小时或4小时的周期结算。本文讲解结算时间表、计算公式、频率自动调整，以及返佣不涵盖的内容。"
+   },
+   {
+    "href": "/zh/sent-crypto-to-wrong-network-recovery",
+    "img": "https://backcom.io/media/2026/11/sent-crypto-to-wrong-network-recovery-thumbnail.webp",
+    "cat": "指南",
+    "date": "30/11/2026",
+    "title": "加密货币转错网络了？哪些可以找回，以及如何避免",
+    "desc": "转错网络的资产不一定会丢失，但找回没有任何保证，而且往往需要支付费用。本文梳理各种情形，列出已公布的费用，并提供转账前检查清单。"
+   },
+   {
+    "href": "/zh/sideways-market-forex-spot-range-trade",
+    "img": "https://backcom.io/media/2026/11/what-is-a-sideways-market-thumbnail.webp",
+    "cat": "交易基础",
+    "date": "29/11/2026",
+    "title": "外汇横盘行情指南：如何识别区间，以及3种交易方法",
+    "desc": "横盘行情是指价格在上沿和下沿之间波动、不再创出新高或新低的阶段。本文介绍如何识别横盘，并以一段39根K线的EUR/USD区间为例，对比3种交易方法。"
+   },
+   {
+    "href": "/zh/bingx-vs-bitget-fees-comparison",
+    "img": "https://backcom.io/media/2026/11/bingx-vs-bitget-fees-thumbnail.webp",
+    "cat": "洞察",
+    "date": "29/11/2026",
+    "title": "BingX与Bitget手续费对比：Maker、Taker与永续合约费率",
+    "desc": "BingX和Bitget的现货费率起点均为0.1%，但合约费率、VIP阶梯和折扣各不相同。本文并排列出双方公布的费率表，并以每月1,000,000 USDT的交易量分别核算成本。"
+   },
+   {
+    "href": "/zh/gate-vs-mexc-fees-comparison",
+    "img": "https://backcom.io/media/2026/11/gate-vs-mexc-fees-thumbnail.webp",
+    "cat": "洞察",
+    "date": "28/11/2026",
+    "title": "Gate与MEXC手续费对比：现货、合约与折扣计划",
+    "desc": "MEXC公布了Maker零手续费和20%的MX折扣，而Gate公布的现货基础费率为0.1%，并提供GT折扣和VIP阶梯。本文并排列出双方的费率表，并以每月1,000,000 USDT的交易量分别核算成本。"
+   },
+   {
+    "href": "/zh/how-to-calculate-roe-futures-crypto",
+    "img": "https://backcom.io/media/2026/11/how-to-calculate-roe-futures-thumbnail.webp",
+    "cat": "交易基础",
+    "date": "28/11/2026",
+    "title": "合约交易者看到的ROE如何计算：公式与杠杆示例",
+    "desc": "ROE以您投入的保证金（而非仓位规模）为基数，显示合约盈亏的百分比。本文给出计算公式、几种杠杆倍数下的BTC计算示例，以及会改变该数值的手续费和强平影响。"
+   }
+  ]
+ },
+ "faq": {
+  "h2": "常见问题",
+  "sub": "您需要的答案都在这里。",
+  "contacts": [
+   {
+    "href": "https://t.me/SP_BackComTrader",
+    "title": "Telegram",
+    "desc": "24/7客服支持，几分钟内回复",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 4 3 11l6 2 2 6 3-4 5 4 2-15ZM9 13l9-7\"></path></svg>"
+   },
+   {
+    "href": "https://wa.me/qr/7RCHRXO2AWDYB1",
+    "title": "WhatsApp",
+    "desc": "直接联系BackComTrader团队",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v11H8l-4 4V5Z\"></path></svg>"
+   },
+   {
+    "href": "mailto:support%40backcom.io",
+    "title": "backcomtrader.vn@gmail.com",
+    "desc": "给我们的客服团队发送邮件",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 6h18v12H3zm0 0 9 7 9-7\"></path></svg>"
+   }
+  ],
+  "items": [
+   {
+    "q": "BackComTrader可靠吗？",
+    "a": "<p>BackComTrader是市场上领先的外汇与加密货币返佣服务之一，受到数万名交易者的信赖，提供尽可能高的返佣，自动、透明、可靠。您可以查看真实的客户评价，亲自了解服务质量。</p>"
+   },
+   {
+    "q": "BackComTrader提供多少返佣比例？",
+    "a": "<p>外汇方面，最高返还经纪商每手支付的IB佣金的100%；加密货币方面，最高返还交易手续费的60%，具体取决于经纪商和账户类型。各经纪商的确切比例见本页的经纪商列表和返佣计算器。</p>"
+   },
+   {
+    "q": "为什么要通过BackComTrader获取返佣？",
+    "a": "<p>您可以自动节省最高60%的交易手续费。例如：产生100 USDT手续费，没有Backcom的话全部损失；有了Backcom，您可以拿回50–60，实际成本只有40–50。返佣自动到账，可随时提现。支持Binance、Bybit、OKX、BingX……透明、永久，无隐藏费用。</p>"
+   },
+   {
+    "q": "什么是返佣（Backcom）？",
+    "a": "<p>返佣（Backcom）是根据您的交易量返还给您的资金。在加密货币/外汇经纪商下的每笔订单都会产生费用，经纪商会把其中一部分作为佣金支付给介绍经纪商（IB），BackComTrader再把其中大部分返还给您，自动、透明、终身有效。</p>"
+   },
+   {
+    "q": "获得返佣会影响点差或交易条件吗？",
+    "a": "<p>不会。返佣是返还的IB佣金，经纪商的点差、杠杆、成交速度以及所有交易条件都保持不变。您只会多得，不会损失任何东西。</p>"
+   },
+   {
+    "q": "返佣在哪里、何时发放？",
+    "a": "<p>返佣会按计划自动记入您的BackComTrader钱包（许多经纪商每日发放）。您可以随时透明地追踪，并随时提现。</p>"
+   },
+   {
+    "q": "如何追踪我的返佣？",
+    "a": "<p>BackComTrader App和仪表盘会按经纪商和按笔交易透明地展示您的返佣，您随时清楚自己收到多少、何时收到。</p>"
+   },
+   {
+    "q": "如何获得返佣？",
+    "a": "<p>主要有两种方式：（1）还没有经纪商账户：通过BackComTrader的推荐链接开立新账户，或在注册时输入推荐码。（2）已有账户：将您的REF/合作伙伴（IB）变更为BackComTrader（因经纪商而异，部分需要联系客服）。各经纪商的详细指南请见首页的“交易所列表”。</p>"
+   },
+   {
+    "q": "返佣能持续多久？",
+    "a": "<p>只需注册并激活一次，只要关联账户保持有效，您就能在该账户的每笔交易上终身获得返佣。仅当经纪商取消其IB计划时（极为罕见），返佣才会停止。一次注册，终身受益。</p>"
+   },
+   {
+    "q": "注册需要额外费用吗？",
+    "a": "<p>完全免费，没有隐藏费用，也没有任何会影响您的账户、交易或资金的条件。</p>"
+   },
+   {
+    "q": "BackComTrader支持哪些经纪商？",
+    "a": "<p>加密货币：Binance、OKX、Bybit、BingX、Bitget、MEXC、Gate.io、Kucoin等多家交易所。外汇：Exness、XM、Vantage、HFM等主要经纪商。合计19家经纪商和交易所。</p>"
+   },
+   {
+    "q": "我已有经纪商账户，还能获得返佣吗？",
+    "a": "<p>可以。只需把您的IB合作伙伴变更为BackComTrader（外汇），或绑定您的UID（加密货币），也可以在BackComTrader名下开立新账户。我们为每家经纪商都提供了详细指南。</p>"
+   },
+   {
+    "q": "获得返佣需要大额资金或最低交易量吗？",
+    "a": "<p>不需要。BackComTrader没有最低交易量要求，从第一笔交易起您就能获得返佣，无论交易多少。</p>"
+   },
+   {
+    "q": "加密货币返佣与外汇返佣有何不同？",
+    "a": "<p>加密货币方面，BackComTrader最高返还60%的交易手续费；外汇方面，最高返还100%的IB佣金（取决于经纪商和账户类型）。两者都自动、透明、终身有效。</p>"
+   }
+  ],
+  "more": "再显示8个问题"
+ },
+ "partner": {
+  "h2a": "携手",
+  "h2b": "BackComTrader",
+  "p": "与我们合作，为交易者社区创造真正的价值，共同成长。",
+  "ctas": [
+   {
+    "text": "立即联系我们",
+    "href": "/zh/contact-us"
+   },
+   {
+    "text": "合作伙伴计划",
+    "href": "/zh/partner"
+   }
+  ],
+  "note": "面向IB、KOL、交易者社区和经纪商。",
+  "achvLabel": "合作成就",
+  "achv": [
+   {
+    "img": "/brand/users-3d.webp",
+    "b": "10K+位交易者",
+    "s": "信赖BackComTrader",
+    "year": ""
+   },
+   {
+    "img": "/brand/handshake-3d.webp",
+    "b": "官方合作伙伴",
+    "s": "合作对象为领先的外汇经纪商",
+    "year": ""
+   },
+   {
+    "img": "/brand/trophy-3d.webp",
+    "b": "Exness顶级合作伙伴",
+    "s": "自2024年起",
+    "year": "2024"
+   }
+  ],
+  "foot": [
+   "合作成就",
+   "10+家合作经纪商"
+  ],
+  "logos": [
+   {
+    "src": "/brokers/wide/exness.svg",
+    "h": 12
+   },
+   {
+    "src": "/brokers/wide/xm.svg",
+    "h": 12
+   },
+   {
+    "src": "/brokers/wide/vantage.png",
+    "h": 15
+   },
+   {
+    "src": "/brokers/wide/hfm.png",
+    "h": 19
+   },
+   {
+    "src": "/brokers/wide/ecmarkets.png",
+    "h": 18
+   },
+   {
+    "src": "/brokers/wide/icmarkets.png",
+    "h": 12
+   },
+   {
+    "src": "/brokers/wide/vtmarkets.png",
+    "h": 14
+   },
+   {
+    "src": "/brokers/wide/ultima.png",
+    "h": 15
+   },
+   {
+    "src": "/brokers/wide/tickmill.png",
+    "h": 11
+   },
+   {
+    "src": "/brokers/wide/tmgm.png",
+    "h": 11
+   }
+  ],
+  "quick": [
+   {
+    "text": "查看全部优惠活动",
+    "href": "/zh/bonus"
+   }
+  ],
+  "quickLabel": "快速链接"
+ },
+ "tools": {
+  "h2": "交易工具",
+  "more": {
+   "text": "查看更多",
+   "href": "/zh/tools"
+  },
+  "items": [
+   {
+    "text": "外汇交易时段：实时时段时钟",
+    "href": "/zh/tools/forex-market-hours"
+   },
+   {
+    "text": "仓位计算器：1%风险法则",
+    "href": "/zh/tools/position-size-calculator"
+   },
+   {
+    "text": "今日经济日历：按您的本地时间显示",
+    "href": "/zh/tools/economic-calendar"
+   },
+   {
+    "text": "K线形态：44种K线与9种图表形态记忆卡",
+    "href": "/zh/tools/candlestick-patterns"
+   },
+   {
+    "text": "今日加密货币恐惧与贪婪指数",
+    "href": "/zh/tools/fear-greed-index"
+   },
+   {
+    "text": "2026年外汇返佣对比：各经纪商每手返佣",
+    "href": "/zh/so-sanh-hoan-phi-cac-san"
+   },
+   {
+    "text": "检测您的账户是否在BackComTrader名下",
+    "href": "/zh/tools/account-checker"
+   }
+  ]
+ },
+ "calc": {
+  "eyebrow": "返佣计算器",
+  "title": "您每个月损失了多少？",
+  "sub": "选择经纪商并输入交易量，看看您本该拿回多少。",
+  "feeForex": 7,
+  "feeCrypto": 0.0005,
+  "labelForex": "每月交易手数",
+  "labelCrypto": "每月交易量",
+  "suffixForex": "手",
+  "barForex": "您的Backcom返佣比例",
+  "tileForex": "Backcom/月",
+  "lossMonth": "您每个月都在错失",
+  "lossYear": "您每年都在错失",
+  "brokers": [
+   {
+    "name": "OKX",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/okx?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-okx",
+    "logo": "https://backcom.io/wp-content/uploads/2025/06/okx-logo-300x300.png"
+   },
+   {
+    "name": "Bybit",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/bybit?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bybit",
+    "logo": "https://backcom.io/wp-content/uploads/2025/07/bybit-logo-white-1-300x300.png"
+   },
+   {
+    "name": "BingX",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/bingx?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bingx",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/bingx-300x300.png"
+   },
+   {
+    "name": "Binance",
+    "market": "crypto",
+    "rebate": 30,
+    "perLot": null,
+    "url": "https://go.backcom.io/binance?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-binance",
+    "logo": "https://backcom.io/wp-content/uploads/2025/06/binance-square-300x300.png"
+   },
+   {
+    "name": "Bitget",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/bitget?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bitget",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/bitget-300x300.png"
+   },
+   {
+    "name": "MEXC",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/mexc?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-mexc",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/mexc-square-300x300.png"
+   },
+   {
+    "name": "Gate.io",
+    "market": "crypto",
+    "rebate": 60,
+    "perLot": null,
+    "url": "https://go.backcom.io/gate?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-gate-io",
+    "logo": "https://backcom.io/wp-content/uploads/2025/12/gateio-300x300.png"
+   },
+   {
+    "name": "Kucoin",
+    "market": "crypto",
+    "rebate": 60,
+    "perLot": null,
+    "url": "https://go.backcom.io/kucoin?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-kucoin",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/kucoin-square-300x300.png"
+   },
+   {
+    "name": "Bitunix",
+    "market": "crypto",
+    "rebate": 60,
+    "perLot": null,
+    "url": "https://go.backcom.io/bitunix?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bitunix",
+    "logo": "https://backcom.io/wp-content/uploads/2026/09/bitunix-icon.png"
+   },
+   {
+    "name": "Exness",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 7.96,
+    "url": "https://one.toexness.com/a/bc1000",
+    "logo": "https://backcom.io/wp-content/uploads/2026/01/exness.jpeg"
+   },
+   {
+    "name": "XM",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18,
+    "url": "/zh/go/xm",
+    "logo": "https://backcom.io/wp-content/uploads/2025/12/xm.png"
+   },
+   {
+    "name": "Vantage",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18,
+    "url": "/zh/go/vantage",
+    "logo": "https://backcom.io/wp-content/uploads/2026/03/idQAXq_VIl_logos.jpeg"
+   },
+   {
+    "name": "HFM",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18,
+    "url": "https://go.backcom.io/hfmmarkup?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-hfm",
+    "logo": "https://backcom.io/wp-content/uploads/2025/05/hfm.jpg"
+   },
+   {
+    "name": "ECMarkets",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 38,
+    "url": "https://go.backcom.io/ecmarkets?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-ecmarkets",
+    "logo": "https://backcom.io/wp-content/uploads/2026/04/ec-markets.jpeg"
+   },
+   {
+    "name": "IC Markets",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 4,
+    "url": "https://go.backcom.io/icmarkets?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-icmarkets",
+    "logo": "https://backcom.io/wp-content/uploads/2026/08/ICMarkets.png"
+   },
+   {
+    "name": "VTMarkets",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 12.8,
+    "url": "https://go.backcom.io/vtmarkets?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-vtmarkets",
+    "logo": "https://backcom.io/wp-content/uploads/2026/04/vtmarkets.png"
+   },
+   {
+    "name": "Ultima",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 22.4,
+    "url": "https://go.backcom.io/ultima?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-ultima",
+    "logo": "https://backcom.io/wp-content/uploads/2025/12/ultima.jpeg"
+   },
+   {
+    "name": "Tickmill",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 16,
+    "url": "https://go.backcom.io/tickmill?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-tickmill",
+    "logo": "https://backcom.io/media/2026/11/tickmill-logo.webp"
+   },
+   {
+    "name": "TMGM",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18.4,
+    "url": "https://go.backcom.io/tmgm-standard?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-tmgm",
+    "logo": "https://backcom.io/media/2026/11/tmgm-logo.webp"
+   }
+  ]
+ },
+ "calcUi": {
+  "copy": "复制",
+  "copied": "已复制",
+  "more": "查看更多",
+  "allExchanges": "全部交易所",
+  "consult": "获取免费咨询",
+  "calcBroker": "选择经纪商",
+  "calcMonth": "每月",
+  "calcYear": "每年",
+  "calcCta": "开始获得返佣",
+  "perLot": "/lot",
+  "faqCta": "还有疑问？",
+  "stats": "真实数据",
+  "readMore": "阅读",
+  "allPosts": "全部文章",
+  "allBonus": "全部优惠活动",
+  "quick": "快速链接",
+  "heroSub": "使用BackComTrader合作伙伴代码，外汇交易最高返还100%的IB佣金，加密货币交易最高返还60%的交易手续费。自动、透明、终身有效。"
+ },
+ "ex": {
+  "title": "选择您的经纪商",
+  "sub": "通过BackComTrader合作伙伴代码注册经纪商，最高返还100%的IB佣金，每日自动发放。",
+  "tabs": [
+   {
+    "key": "forex",
+    "label": "外汇"
+   },
+   {
+    "key": "crypto",
+    "label": "加密货币"
+   }
+  ],
+  "note": {
+   "html": "<b>注意：</b>BackComTrader是独立的返佣中介，我们不招揽投资，也不承诺任何收益。作为全球性平台，您需自行遵守所在国家/地区的法律。加密货币与外汇交易存在重大风险。",
+   "more": "/zh/risk-disclaimer",
+   "moreText": "了解更多"
+  },
+  "groups": [
+   {
+    "market": "crypto",
+    "cards": [
+     {
+      "name": "OKX",
+      "href": "/zh/exchange/okx",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/06/okx-logo-300x300.png",
+       "webp": null,
+       "alt": "OKX"
+      },
+      "rating": "4.8",
+      "joined": "1,210+人已加入",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "VIPBACKCOM",
+       "url": "https://www.okx.com/join/VIPBACKCOM",
+       "label": "推荐码："
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "自动返佣：",
+        "val": "每小时20%",
+        "hi": false
+       },
+       {
+        "label": "每周返佣：",
+        "val": "周一30%",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "返佣：",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "网页版",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "每日",
+       "method": "交易所账户",
+       "minimum": "无最低要求",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ 注册",
+        "href": "https://go.backcom.io/okx?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-okx",
+        "primary": true
+       },
+       {
+        "text": "指南",
+        "href": "/zh/exchange/okx",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "通过BackComTrader的推荐链接注册您的OKX账户（推荐码：<strong>VIPBACKCOM</strong>）。",
+          "如有需要，请在OKX完成KYC（账户验证）。",
+          "在BackComTrader App中绑定您的账户UID，确保每笔交易都被追踪。",
+          "照常充值和交易，您的OKX返佣将自动到账。"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "打开BackComTrader的<strong>重新连接用户</strong>链接，并登录您已用来连接BackComTrader的OKX账户：<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">重新连接用户链接</span><span class=\"bc-cf-val\"><a href=\"https://okx.com/ul/f1IP61?channelId=25832986&amp;rebindCode=S1XU7W3K\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"okx\" data-track-link=\"rebind\">okx.com/ul/f1IP61?channelId=25832986&amp;rebindCode=S1XU7W3K</a></span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"https://okx.com/ul/f1IP61?channelId=25832986&amp;rebindCode=S1XU7W3K\" data-done=\"已复制\" aria-label=\"复制：重新连接用户链接\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "连接后请等待OKX批准，批准通常在<strong>15:00 UTC</strong>前后完成。",
+          "在BackComTrader App中绑定您的账户UID，确保每笔交易都被追踪。",
+          "照常交易，绑定一经确认，返佣即开始累计。"
+         ]
+        }
+       ],
+       "note": "<strong>注意：</strong>如果通过浏览器注册，请打开<strong>无痕窗口</strong>，以免推荐链接丢失。最好在注册时输入推荐码“<strong>VIPBACKCOM</strong>”。",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Bybit",
+      "href": "/zh/exchange/bybit",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/07/bybit-logo-white-1-300x300.png",
+       "webp": null,
+       "alt": "Bybit"
+      },
+      "rating": "4.8",
+      "joined": "1,000+人已加入",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "VIPBACKCOM",
+       "url": "https://partner.bybit.com/b/VIPBACKCOM",
+       "label": "推荐码："
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "自动返佣：",
+        "val": "—",
+        "hi": false
+       },
+       {
+        "label": "每周返佣：",
+        "val": "周一50%",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "返佣：",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "网页版",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "每周一",
+       "method": "交易所账户",
+       "minimum": "无最低要求",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ 注册",
+        "href": "https://go.backcom.io/bybit?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bybit",
+        "primary": true
+       },
+       {
+        "text": "指南",
+        "href": "/zh/exchange/bybit",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "通过BackComTrader的推荐链接注册您的Bybit账户（推荐码：<strong>VIPBACKCOM</strong>）。",
+          "如有需要，请在Bybit完成KYC（账户验证）。",
+          "在BackComTrader App中绑定您的账户UID，确保每笔交易都被追踪。",
+          "照常充值和交易，您的Bybit返佣将自动到账。"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "使用<strong>新的邮箱地址</strong>，通过<a href=\"https://go.backcom.io/bybit?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-bybit\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"bybit\" data-track-link=\"have\">BackComTrader的链接</a>注册一个新的Bybit账户（推荐码：<strong>VIPBACKCOM</strong>）。",
+          "将您旧Bybit账户的KYC（身份验证）转移到新账户。",
+          "在BackComTrader App中绑定您的账户UID，确保每笔交易都被追踪。",
+          "照常交易，绑定一经确认，返佣即开始累计。"
+         ]
+        }
+       ],
+       "note": "<strong>注意：</strong>如果通过浏览器注册，请打开<strong>无痕窗口</strong>，以免推荐链接丢失。最好在注册时输入推荐码“<strong>VIPBACKCOM</strong>”。",
+       "haveCodes": [
+        "VIPBACKCOM"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "BingX",
+      "href": "/zh/exchange/bingx",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/bingx-300x300.png",
+       "webp": null,
+       "alt": "BingX"
+      },
+      "rating": "4.6",
+      "joined": "490+人已加入",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "DEQWVR0B",
+       "url": "https://bingx.com/invite/DEQWVR0B/",
+       "label": "推荐码："
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "自动返佣：",
+        "val": "每日50%",
+        "hi": false
+       },
+       {
+        "label": "每周返佣：",
+        "val": "—",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "返佣：",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "网页版",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "每日",
+       "method": "交易所账户",
+       "minimum": "无最低要求",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ 注册",
+        "href": "https://go.backcom.io/bingx?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bingx",
+        "primary": true
+       },
+       {
+        "text": "指南",
+        "href": "/zh/exchange/bingx",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "通过BackComTrader的推荐链接注册您的BingX账户（推荐码：<strong>DEQWVR0B</strong>）。",
+          "如有需要，请在BingX完成KYC（账户验证）。",
+          "在BackComTrader App中绑定您的账户UID，确保每笔交易都被追踪。",
+          "照常充值和交易，您的BingX返佣将自动到账。"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "使用<strong>新的邮箱地址</strong>，通过<a href=\"https://go.backcom.io/bingx?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-bingx\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"bingx\" data-track-link=\"have\">BackComTrader的链接</a>注册一个新的BingX账户（推荐码：<strong>DEQWVR0B</strong>）。",
+          "将您旧BingX账户的KYC（身份验证）转移到新账户。",
+          "在BackComTrader App中绑定您的账户UID，确保每笔交易都被追踪。",
+          "照常交易，绑定一经确认，返佣即开始累计。"
+         ]
+        }
+       ],
+       "note": "<strong>注意：</strong>如果通过浏览器注册，请打开<strong>无痕窗口</strong>，以免推荐链接丢失。最好在注册时输入推荐码“<strong>DEQWVR0B</strong>”。",
+       "haveCodes": [
+        "DEQWVR0B"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Binance",
+      "href": "/zh/exchange/binance",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/06/binance-square-300x300.png",
+       "webp": null,
+       "alt": "Binance"
+      },
+      "rating": "4.8",
+      "joined": "1,480+人已加入",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "BCVIP",
+       "url": "https://www.binance.com/join?ref=BCVIP",
+       "label": "推荐码："
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "自动返佣：",
+        "val": "—",
+        "hi": false
+       },
+       {
+        "label": "每周返佣：",
+        "val": "周一30%",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "返佣：",
+       "val": "最高30%"
+      },
+      "facts": {
+       "platforms": [
+        "网页版",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "每周一",
+       "method": "交易所账户",
+       "minimum": "无最低要求",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ 注册",
+        "href": "https://go.backcom.io/binance?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-binance",
+        "primary": true
+       },
+       {
+        "text": "指南",
+        "href": "/zh/exchange/binance",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "通过BackComTrader的推荐链接注册您的Binance账户（推荐码：<strong>BCVIP</strong>）。",
+          "如有需要，请在Binance完成KYC（账户验证）。",
+          "在BackComTrader App中绑定您的账户UID，确保每笔交易都被追踪。",
+          "照常充值和交易，您的Binance返佣将自动到账。"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ul",
+         "items": [
+          "<strong>近30天内注册的账户</strong>，且尚未充值、尚未交易、也没有推荐码：打开<a href=\"https://www.binance.com/en/activity/referral/bind-ref\" target=\"_blank\" rel=\"nofollow noopener\">Binance的推荐码绑定页面</a>并输入<strong>BCVIP</strong>，无需新开账户。",
+          "<strong>注册超过90天的账户</strong>，从未有过推荐人且过去90天内没有交易：通过<a href=\"https://go.backcom.io/binance?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-binance\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"binance\" data-track-link=\"have\">BackComTrader的链接</a>登录，并点击<strong>立即绑定</strong>（Bind Now）。",
+          "<strong>其他情况：</strong>Binance不允许更改已有的推荐人，使用同一证件开立的新账户，其返佣可能被Binance取消。请在进行任何操作之前先联系BackComTrader。",
+          "绑定完成后：在BackComTrader App中绑定您的账户UID，确保每笔交易都被追踪。"
+         ]
+        }
+       ],
+       "note": "<strong>注意：</strong>如果通过浏览器注册，请打开<strong>无痕窗口</strong>，以免推荐链接丢失。最好在注册时输入推荐码“<strong>BCVIP</strong>”。",
+       "haveCodes": [
+        "BCVIP"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Bitget",
+      "href": "/zh/exchange/bitget",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/bitget-300x300.png",
+       "webp": null,
+       "alt": "Bitget"
+      },
+      "rating": "4.6",
+      "joined": "740+人已加入",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "backcom50",
+       "url": "https://partner.bitget.com/bg/backcom50",
+       "label": "推荐码："
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "自动返佣：",
+        "val": "每日20%",
+        "hi": false
+       },
+       {
+        "label": "每周返佣：",
+        "val": "周一30%",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "返佣：",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "网页版",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "每日",
+       "method": "交易所账户",
+       "minimum": "无最低要求",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ 注册",
+        "href": "https://go.backcom.io/bitget?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bitget",
+        "primary": true
+       },
+       {
+        "text": "指南",
+        "href": "/zh/exchange/bitget",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "通过BackComTrader的推荐链接注册您的Bitget账户（推荐码：<strong>BACKCOM50</strong>）。",
+          "如有需要，请在Bitget完成KYC（账户验证）。",
+          "在BackComTrader App中绑定您的账户UID，确保每笔交易都被追踪。",
+          "照常充值和交易，您的Bitget返佣将自动到账。"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "较早注册的账户通常已绑定其他推荐人，大多数情况下，您需要使用新的邮箱地址，通过BackComTrader的链接（代码：<strong>BACKCOM50</strong>）注册一个新的Bitget账户。",
+          "使用身份证/驾驶证/护照完成KYC。",
+          "请把您的Bitget UID发送给BackComTrader客服，以便我们确认账户已正确绑定。",
+          "照常交易，绑定一经确认，返佣即开始累计。"
+         ]
+        }
+       ],
+       "note": "<strong>注意：</strong>如果通过浏览器注册，请打开<strong>无痕窗口</strong>，以免推荐链接丢失。最好在注册时输入推荐码“<strong>BACKCOM50</strong>”。",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "MEXC",
+      "href": "/zh/exchange/mexc",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/mexc-square-300x300.png",
+       "webp": null,
+       "alt": "MEXC"
+      },
+      "rating": "4.4",
+      "joined": "580+人已加入",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "mexc-backcomio",
+       "url": "https://www.mexc.com/acquisition/custom-sign-up?shareCode=mexc-backcomio",
+       "label": "推荐码："
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "自动返佣：",
+        "val": "每日20%",
+        "hi": false
+       },
+       {
+        "label": "每周返佣：",
+        "val": "周一30%",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "返佣：",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "网页版",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "每日",
+       "method": "交易所账户",
+       "minimum": "无最低要求",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ 注册",
+        "href": "https://go.backcom.io/mexc?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-mexc",
+        "primary": true
+       },
+       {
+        "text": "指南",
+        "href": "/zh/exchange/mexc",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "通过BackComTrader的推荐链接注册您的MEXC账户（推荐码：<strong>mexc-backcomio</strong>）。",
+          "如有需要，请在MEXC完成KYC（账户验证）。",
+          "在BackComTrader App中绑定您的账户UID，确保每笔交易都被追踪。",
+          "照常充值和交易，您的MEXC返佣将自动到账。"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ul",
+         "items": [
+          "<strong>近30天内注册且没有推荐人的账户</strong>：进入帮助中心 → <a href=\"https://www.mexc.com/support/bind-inviter\" target=\"_blank\" rel=\"nofollow noopener\">自助绑定推荐人</a>，输入<strong>mexc-backcomio</strong>，点击<strong>确认绑定</strong>，然后在“我的邀请”→“我的推荐人”中核对。如果失败，请在第30天之前联系MEXC客服。",
+          "<strong>较早注册的账户，或已有推荐人的账户：</strong>请使用不同的邮箱或手机号，通过<a href=\"https://go.backcom.io/mexc?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-mexc\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"mexc\" data-track-link=\"have\">BackComTrader的链接</a>注册第二个MEXC账户，并用您本人的证件完成KYC（MEXC允许每人最多拥有2个已验证账户）。把资金转过去，并在新账户上交易。",
+          "在BackComTrader App中绑定您的账户UID，确保每笔交易都被追踪。"
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>注意：</strong>请勿在您自己的两个MEXC账户之间互相交易。"
+        }
+       ],
+       "note": "<strong>注意：</strong>如果通过浏览器注册，请打开<strong>无痕窗口</strong>，以免推荐链接丢失。最好在注册时输入推荐码“<strong>mexc-backcomio</strong>”。",
+       "haveCodes": [
+        "mexc-backcomio"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Gate.io",
+      "href": "/zh/exchange/gate-io",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/12/gateio-300x300.png",
+       "webp": null,
+       "alt": "Gate.io"
+      },
+      "rating": "4.6",
+      "joined": "430+人已加入",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "BACKCOMTRADER",
+       "url": "https://www.gate.com/share/BCGLOBAL",
+       "label": "推荐码："
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "自动返佣：",
+        "val": "每日20%",
+        "hi": false
+       },
+       {
+        "label": "每周返佣：",
+        "val": "周一40%",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "返佣：",
+       "val": "60%"
+      },
+      "facts": {
+       "platforms": [
+        "网页版",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "每日",
+       "method": "交易所账户",
+       "minimum": "无最低要求",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ 注册",
+        "href": "https://go.backcom.io/gate?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-gate-io",
+        "primary": true
+       },
+       {
+        "text": "指南",
+        "href": "/zh/exchange/gate-io",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "通过BackComTrader的推荐链接注册您的Gate.io账户（推荐码：<strong>BACKCOMTRADER</strong>）。",
+          "如有需要，请在Gate.io完成KYC（账户验证）。",
+          "在BackComTrader App中绑定您的账户UID，确保每笔交易都被追踪。",
+          "照常充值和交易，您的Gate.io返佣将自动到账。"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Gate不允许在注册后添加或更改推荐人。请使用不同的邮箱或手机号，通过<a href=\"https://go.backcom.io/gate?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-gate-io\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"gate-io\" data-track-link=\"have\">BackComTrader的链接</a>（推荐码：<strong>BACKCOMTRADER</strong>）注册一个新的Gate账户。",
+          "在新账户上完成KYC。如果Gate因您的证件已在旧账户上使用而拒绝：请提出所有资金，删除旧账户（账户中心 → 安全 → 管理账户 → 删除账户），然后重新完成KYC。",
+          "在BackComTrader App中绑定您的账户UID，确保每笔交易都被追踪。"
+         ]
+        }
+       ],
+       "note": "<strong>注意：</strong>如果通过浏览器注册，请打开<strong>无痕窗口</strong>，以免推荐链接丢失。最好在注册时输入推荐码“<strong>BACKCOMTRADER</strong>”。",
+       "haveCodes": [
+        "BACKCOMTRADER"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Kucoin",
+      "href": "/zh/exchange/kucoin",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/kucoin-square-300x300.png",
+       "webp": null,
+       "alt": "Kucoin"
+      },
+      "rating": "4.6",
+      "joined": "370+人已加入",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "VIPBACKCOM",
+       "url": "https://www.kucoin.com/r/af/VIPBACKCOM",
+       "label": "推荐码："
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "自动返佣：",
+        "val": "每日60%",
+        "hi": false
+       },
+       {
+        "label": "每周返佣：",
+        "val": "—",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "返佣：",
+       "val": "60%"
+      },
+      "facts": {
+       "platforms": [
+        "网页版",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "每日",
+       "method": "交易所账户",
+       "minimum": "无最低要求",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ 注册",
+        "href": "https://go.backcom.io/kucoin?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-kucoin",
+        "primary": true
+       },
+       {
+        "text": "指南",
+        "href": "/zh/exchange/kucoin",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "通过BackComTrader的推荐链接注册您的Kucoin账户（推荐码：<strong>VIPBACKCOM</strong>）。",
+          "如有需要，请在Kucoin完成KYC（账户验证）。",
+          "在BackComTrader App中绑定您的账户UID，确保每笔交易都被追踪。",
+          "照常充值和交易，您的Kucoin返佣将自动到账。"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "使用<strong>新的邮箱地址</strong>，通过<a href=\"https://go.backcom.io/kucoin?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-kucoin\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"kucoin\" data-track-link=\"have\">BackComTrader的链接</a>注册一个新的KuCoin账户（推荐码：<strong>VIPBACKCOM</strong>）。",
+          "在新账户上完成KYC（身份验证）。",
+          "在BackComTrader App中绑定您的账户UID，确保每笔交易都被追踪。",
+          "照常交易，绑定一经确认，返佣即开始累计。"
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>注意：</strong>KuCoin每份证件只允许对应一个已验证账户。如果新账户的KYC被拒绝，请联系KuCoin客服。"
+        }
+       ],
+       "note": "<strong>注意：</strong>如果通过浏览器注册，请打开<strong>无痕窗口</strong>，以免推荐链接丢失。最好在注册时输入推荐码“<strong>VIPBACKCOM</strong>”。",
+       "haveCodes": [
+        "VIPBACKCOM"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Bitunix",
+      "href": "/zh/exchange/bitunix",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/09/bitunix-icon.png",
+       "webp": null,
+       "alt": "Bitunix"
+      },
+      "rating": "",
+      "joined": "",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "vipbackcom",
+       "url": "https://www.bitunix.com/register?vipCode=vipbackcom",
+       "label": "推荐码："
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "自动返佣：",
+        "val": "即时60%",
+        "hi": false
+       },
+       {
+        "label": "每周返佣：",
+        "val": "—",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "返佣：",
+       "val": "60%"
+      },
+      "facts": {
+       "platforms": [
+        "网页版",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": null,
+       "method": "交易所账户",
+       "minimum": "无最低要求",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ 注册",
+        "href": "https://go.backcom.io/bitunix?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bitunix",
+        "primary": true
+       },
+       {
+        "text": "指南",
+        "href": "/zh/exchange/bitunix",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "通过BackComTrader的推荐链接注册您的Bitunix账户（推荐码：<strong>vipbackcom</strong>）。",
+          "如有需要，请在Bitunix完成KYC（账户验证）。",
+          "在BackComTrader App中绑定您的账户UID，确保每笔交易都被追踪。",
+          "照常充值和交易，您的Bitunix返佣将自动到账。"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "使用<strong>新的邮箱地址</strong>，通过<a href=\"https://go.backcom.io/bitunix?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-bitunix\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"bitunix\" data-track-link=\"have\">BackComTrader的链接</a>注册一个新的Bitunix账户（推荐码：<strong>vipbackcom</strong>）。",
+          "在新账户上完成KYC（身份验证）。",
+          "在BackComTrader App中绑定您的账户UID，确保每笔交易都被追踪。",
+          "照常交易，绑定一经确认，返佣即开始累计。"
+         ]
+        }
+       ],
+       "note": "<strong>注意：</strong>如果通过浏览器注册，请打开<strong>无痕窗口</strong>，以免推荐链接丢失。最好在注册时输入推荐码“<strong>vipbackcom</strong>”。",
+       "haveCodes": [
+        "vipbackcom"
+       ],
+       "openNew": null
+      },
+      "links": []
+     }
+    ],
+    "notice": null,
+    "all": null
+   },
+   {
+    "market": "forex",
+    "cards": [
+     {
+      "name": "Exness",
+      "href": "/zh/broker/exness",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/01/exness-300x300.jpeg",
+       "webp": null,
+       "alt": "Exness"
+      },
+      "rating": "4.8",
+      "joined": "1,250+人已加入",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "bc1000",
+       "url": "https://one.toexness.com/a/bc1000",
+       "label": "推荐码："
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "发放周期：",
+        "val": "每日",
+        "hi": false
+       },
+       {
+        "label": "返佣方式：",
+        "val": "最高$34/手",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom返佣：",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "网页版",
+        "iOS",
+        "Android"
+       ],
+       "type": "多资产",
+       "payout": "每日",
+       "method": "交易账户",
+       "minimum": "无最低要求",
+       "currency": "USD/USC",
+       "time": "每日UTC清晨"
+      },
+      "cta": [
+       {
+        "text": "+ 注册",
+        "href": "https://one.toexness.com/a/bc1000",
+        "primary": true
+       },
+       {
+        "text": "指南",
+        "href": "/zh/broker/exness",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "bMIuK2nJ0fk",
+        "title": "如何注册新的Exness账户，获得100%每日返佣"
+       },
+       "have": {
+        "id": "g_Tc_Kw1SdM",
+        "title": "如何将您的Exness IB转移到BackComTrader以获得返佣"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "通过BackComTrader的推荐链接注册您的Exness账户（推荐码：<strong>bc1000</strong>）。",
+          "使用身份证、驾驶证或护照这三种证件之一完成KYC（账户验证）。",
+          "照常入金和交易，您的Exness返佣将自动直接记入您的交易账户。"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "p",
+         "html": "方案1（推荐）：使用不同的邮箱开立新账户"
+        },
+        {
+         "kind": "ol",
+         "items": [
+          "使用新的邮箱地址，通过BackComTrader的推荐链接（代码：<strong>bc1000</strong>）注册一个新的Exness账户。",
+          "使用身份证/驾驶证/护照完成KYC。Exness允许多个Exness账户（每个账户使用一个邮箱）使用同一个手机号码和验证文件，因此您只需要一个新邮箱，就可以开始获得返佣。",
+          "照常入金和交易。"
+         ]
+        },
+        {
+         "kind": "p",
+         "html": "方案2：如果不想开立新账户，可更换合作伙伴（变更IB）"
+        },
+        {
+         "kind": "ol",
+         "items": [
+          "登录您的Exness账户，进入<strong>个人资料</strong>，然后选择<strong>在线聊天</strong>。",
+          "发送指令<strong>“Change partner”</strong>，申请变更合作伙伴代码。",
+          "点击机器人发送的链接，打开合作伙伴变更面板；登录Exness后，返回并再次点击该链接。",
+          "选择原因<strong>“Trading signals”</strong>（交易信号），并粘贴合作伙伴链接：https://one.toexness.com/a/bc1000。",
+          "点击<strong>发送</strong>，等待Exness审核，结果邮件通常会在3个工作日内送达。Exness可能批准，也可能拒绝合作伙伴变更。",
+          "Exness批准后，请开立新的MT4/MT5账户并在其上交易，即可获得Backcom返佣。"
+         ]
+        }
+       ],
+       "note": "<strong>注意：</strong>如果通过浏览器注册，请打开<strong>无痕窗口</strong>，以免推荐链接丢失。最好在注册时<strong>输入推荐码“bc1000”</strong>。",
+       "haveCodes": [
+        "bc1000"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "XM",
+      "href": "/zh/broker/xm",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/12/xm-300x300.png",
+       "webp": null,
+       "alt": "XM"
+      },
+      "rating": "4.6",
+      "joined": "900+人已加入",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "BACKCOMTRADER",
+       "url": "/zh/go/xm",
+       "label": "推荐码："
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "发放周期：",
+        "val": "每日",
+        "hi": false
+       },
+       {
+        "label": "返佣方式：",
+        "val": "最高$81/手",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom返佣：",
+       "val": "90%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "网页版",
+        "iOS",
+        "Android"
+       ],
+       "type": "做市商",
+       "payout": "每日",
+       "method": "我的钱包",
+       "minimum": "无最低要求",
+       "currency": "USD",
+       "time": "每日01:00–02:00 UTC"
+      },
+      "cta": [
+       {
+        "text": "+ 注册",
+        "href": "/zh/go/xm",
+        "primary": true
+       },
+       {
+        "text": "指南",
+        "href": "/zh/broker/xm",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "Tfdsutld3tI",
+        "title": "如何注册新的XM账户以获得返佣"
+       },
+       "have": {
+        "id": "mkY9HPpGlGY",
+        "title": "如何在XM开立新的MT4/MT5账户以获得返佣"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "通过BackComTrader的推荐链接注册XM账户（推荐码：<strong>BACKCOMTRADER</strong>）。",
+          "使用身份证、驾驶证或护照这三种证件之一，<strong>完成KYC（账户验证）</strong>。",
+          "向您的账户入金，并照常交易。"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "在<strong>账户总览</strong>部分开立一个新的XM交易账户。",
+          "选择您的交易平台和账户类型。",
+          "设置账户并输入推荐码<strong>BACKCOMTRADER</strong>，即可获得XM允许的最高返佣（IB佣金的<strong>90%</strong>）。",
+          "为新的交易账户ID设置密码。",
+          "完成并确认XM的Backcom计划。"
+         ]
+        }
+       ],
+       "note": "<strong>注意：</strong>如果通过浏览器注册，请打开<strong>无痕窗口</strong>，以免推荐链接丢失。最好在注册时<strong>输入推荐码“BACKCOMTRADER”</strong>。",
+       "haveCodes": [
+        "BACKCOMTRADER"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Vantage",
+      "href": "/zh/broker/vantage",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/03/idQAXq_VIl_logos.webp",
+       "webp": null,
+       "alt": "Vantage"
+      },
+      "rating": "4.5",
+      "joined": "390+人已加入",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "backcomtrader",
+       "url": "https://www.vantagemarkets.com/vi/open-live-account/?affid=MzIzNjAxODY=&invitecode=backcomtrader",
+       "label": "推荐码："
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "发放周期：",
+        "val": "每日",
+        "hi": false
+       },
+       {
+        "label": "返佣方式：",
+        "val": "最高$18/手",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom返佣：",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "网页版",
+        "iOS",
+        "Android"
+       ],
+       "type": "ECN",
+       "payout": "每日",
+       "method": "交易账户",
+       "minimum": "无最低要求",
+       "currency": "USD",
+       "time": "每日02:00–04:00 UTC"
+      },
+      "cta": [
+       {
+        "text": "+ 注册",
+        "href": "/zh/go/vantage",
+        "primary": true
+       },
+       {
+        "text": "指南",
+        "href": "/zh/broker/vantage",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "eTprwd0wEQs",
+        "title": "如何注册Vantage账户，获得最高100%的每日返佣"
+       },
+       "have": {
+        "id": "10tATrtWMes",
+        "title": "如何将您的Vantage IB转移到BackComTrader，获得100%每日返佣"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "通过BackComTrader的推荐链接注册Vantage账户（推荐码：<strong>backcomtrader</strong>）。",
+          "使用身份证、驾驶证或护照这三种证件之一，<strong>完成KYC（账户验证）</strong>。",
+          "向您的账户入金，并照常交易。"
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>重要提示：</strong>Vantage的<strong>Cent</strong>账户不支持返佣。如果您使用Cent账户，请另外开立<strong>Standard</strong>或<strong>RAW ECN</strong>账户以获得Backcom返佣，然后把您的收款账户ID发送给我们的客服团队，以便返佣记入正确的账户。"
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "请使用<strong>您Vantage账户注册时所用的完全相同的邮箱</strong>发送变更合作伙伴的邮件（点按按钮即可复制每个字段）：<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">收件人</span><span class=\"bc-cf-val\">vietnam.support@vantagemarkets.com</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"vietnam.support@vantagemarkets.com\" data-done=\"已复制\" aria-label=\"复制：收件人\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">主题</span><span class=\"bc-cf-val\">Change Account Owner</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Change Account Owner\" data-done=\"已复制\" aria-label=\"复制：主题\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">正文</span><span class=\"bc-cf-val\">Hi team, Please move my account under IB 32360186</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Hi team, Please move my account under IB 32360186\" data-done=\"已复制\" aria-label=\"复制：正文\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "发送邮件后，请<strong>把您的邮箱地址发送给BackComTrader客服团队</strong>，以便我们与经纪商协作，尽快完成批准。"
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>重要提示：</strong>Vantage的<strong>Cent</strong>账户不支持返佣。如果您使用Cent账户，请另外开立<strong>Standard</strong>或<strong>RAW ECN</strong>账户以获得Backcom返佣，然后把您的收款账户ID发送给我们的客服团队，以便返佣记入正确的账户。"
+        }
+       ],
+       "note": "<strong>注意：</strong>如果通过浏览器注册，请打开<strong>无痕窗口</strong>，以免推荐链接丢失。最好在注册时<strong>输入推荐码“backcomtrader”</strong>。",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "standard",
+        "label": "Standard",
+        "spread": "常规",
+        "url": "/zh/go/vantage",
+        "code": "backcomtrader",
+        "perLot": "$10/手",
+        "best": false,
+        "ib": "32360186"
+       },
+       {
+        "key": "high_rebate",
+        "label": "高返佣",
+        "spread": "32-36",
+        "url": "/zh/go/vantage",
+        "code": "backcomtrader",
+        "perLot": "$18/手",
+        "best": true,
+        "ib": "32360186"
+       }
+      ]
+     },
+     {
+      "name": "HFM",
+      "href": "/zh/broker/hfm",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/05/hfm-300x300.jpg",
+       "webp": null,
+       "alt": "HFM"
+      },
+      "rating": "4.5",
+      "joined": "580+人已加入",
+      "hot": false,
+      "priority": true,
+      "code": {
+       "code": "p9o7f2ai25",
+       "url": "https://register.hfreg-vn.com/sv/vn/new-live-account/?refid=30513100&acid=p9o7f2ai25",
+       "label": "推荐码："
+      },
+      "code2": {
+       "code": "30513100",
+       "label": "合作伙伴代码（IB ID）"
+      },
+      "rows": [
+       {
+        "label": "发放周期：",
+        "val": "每日",
+        "hi": false
+       },
+       {
+        "label": "返佣方式：",
+        "val": "最高$18/手",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom返佣：",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "网页版",
+        "iOS",
+        "Android"
+       ],
+       "type": "混合型",
+       "payout": "每日",
+       "method": "交易账户",
+       "minimum": "无最低要求",
+       "currency": "USD",
+       "time": "上午"
+      },
+      "cta": [
+       {
+        "text": "+ 注册",
+        "href": "https://go.backcom.io/hfmmarkup?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-hfm",
+        "primary": true
+       },
+       {
+        "text": "指南",
+        "href": "/zh/broker/hfm",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "TQRbnt-2XEQ",
+        "title": "如何注册新的HFM账户以获得返佣"
+       },
+       "have": {
+        "id": "m-flMkIyMsM",
+        "title": "如何将您的HFM IB更换为BackComTrader以获得返佣"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "通过BackComTrader的推荐链接注册HFM账户。HFM提供<strong>2种链接类型</strong>，点差各不相同：<strong>无加点</strong>（标准点差，Backcom返佣<strong>$12/手</strong>）和<strong>加点1</strong>（SP43点差，Backcom返佣<strong>$18/手</strong>），请选择适合您交易策略的一种。",
+          "使用身份证、驾驶证或护照这三种证件之一，<strong>完成KYC（账户验证）</strong>。",
+          "向您的账户入金，并照常交易。"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "打开HFM App，进入<strong>Set Partner &amp; Campaign ID</strong>（设置合作伙伴和活动ID）。",
+          "输入合作伙伴ID：<strong>30513100</strong>。若要使用加点1链接的返佣比例，还需输入活动ID：<strong>p9o7f2ai25</strong>；无加点链接则留空。然后确认。",
+          "在该钱包中开立<strong>新的交易账户</strong>，只有在合作伙伴变更之后开立的账户才能获得HFM返佣。需要核实？请通过WhatsApp或Telegram（@backcomtrader_vn）联系BackComTrader客服。"
+         ]
+        }
+       ],
+       "note": "<strong>注意：</strong>如果通过浏览器注册，请打开<strong>无痕窗口</strong>，以免推荐链接丢失。最好在注册时<strong>输入您在“选择您的HFM返佣链接”下所选链接类型对应的推荐码</strong>。",
+       "haveCodes": [
+        "30513100",
+        "p9o7f2ai25"
+       ],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "no_markup",
+        "label": "无加点",
+        "spread": "常规",
+        "url": "https://go.backcom.io/hfm?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-hfm",
+        "code": "30513100",
+        "perLot": "$12/手",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_1",
+        "label": "加点1",
+        "spread": "SP43",
+        "url": "https://go.backcom.io/hfmmarkup?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-hfm",
+        "code": "p9o7f2ai25",
+        "perLot": "$18/手",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "ECMarkets",
+      "href": "/zh/broker/ecmarkets",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/04/ec-markets-300x300.jpeg",
+       "webp": null,
+       "alt": "ECMarkets"
+      },
+      "rating": "4.4",
+      "joined": "190+人已加入",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "U4J3H",
+       "url": "https://go.backcom.io/ecmarkets",
+       "label": "推荐码："
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "发放周期：",
+        "val": "即时",
+        "hi": false
+       },
+       {
+        "label": "返佣方式：",
+        "val": "最高$38/手",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom返佣：",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5"
+       ],
+       "type": "ECN",
+       "payout": "即时",
+       "method": "EC Markets客户门户中的IB钱包",
+       "minimum": "无最低要求",
+       "currency": null,
+       "time": "订单平仓后数分钟内"
+      },
+      "cta": [
+       {
+        "text": "+ 注册",
+        "href": "https://go.backcom.io/ecmarkets?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-ecmarkets",
+        "primary": true
+       },
+       {
+        "text": "指南",
+        "href": "/zh/broker/ecmarkets",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "djvEbJCScak",
+        "title": "如何注册新的EC Markets账户以获得返佣"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "通过BackComTrader的推荐链接注册ECMarkets账户。ECMarkets提供<strong>3种链接类型</strong>，点差各不相同：<strong>无加点</strong>（返佣<strong>$18/手</strong>）、<strong>加点1</strong>（+1点，<strong>$28/手</strong>）和<strong>加点2</strong>（+2点，<strong>$38/手</strong>），请选择适合您策略的一种。",
+          "使用身份证、驾驶证或护照之一<strong>完成KYC</strong>。",
+          "照常入金和交易。",
+          "联系BackComTrader客服团队（Telegram），开通自动返佣。"
+         ]
+        }
+       ],
+       "have": [],
+       "note": "<strong>注意：</strong>如果通过浏览器注册，请打开<strong>无痕窗口</strong>，以免推荐链接丢失。最好在注册时<strong>输入您在“选择ECMarkets的Backcom链接”下所选链接类型对应的推荐码</strong>。",
+       "haveCodes": [],
+       "openNew": "EC Markets允许同一个人用多个账户完成KYC，因此无需更换合作伙伴。通过BackComTrader链接开立新账户，并照常完成KYC，即可开始获得返佣。"
+      },
+      "links": [
+       {
+        "key": "no_markup",
+        "label": "无加点",
+        "spread": "常规",
+        "url": "https://go.backcom.io/ecmarkets-no-markup?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ecmarkets",
+        "code": "U4J3H",
+        "perLot": "$18/手",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_1",
+        "label": "加点1",
+        "spread": "+1点",
+        "url": "https://go.backcom.io/ecmarkets-markup-1?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ecmarkets",
+        "code": "8JKS7",
+        "perLot": "$28/手",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_2",
+        "label": "加点2",
+        "spread": "+2点",
+        "url": "https://go.backcom.io/ecmarkets?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ecmarkets",
+        "code": "8M5BL",
+        "perLot": "$38/手",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "IC Markets",
+      "href": "/zh/broker/icmarkets",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/08/ICMarkets-300x300.png",
+       "webp": null,
+       "alt": "IC Markets"
+      },
+      "rating": "4.6",
+      "joined": "150+人已加入",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "95095",
+       "url": "https://ic.com/?camp=95095",
+       "label": "推荐码："
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "发放周期：",
+        "val": "每月",
+        "hi": false
+       },
+       {
+        "label": "返佣方式：",
+        "val": "最高$4/手",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom返佣：",
+       "val": "$4 / 手"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "网页版",
+        "iOS",
+        "Android"
+       ],
+       "type": "ECN",
+       "payout": "每月",
+       "method": "BackComTrader钱包",
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ 注册",
+        "href": "https://go.backcom.io/icmarkets?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-icmarkets",
+        "primary": true
+       },
+       {
+        "text": "指南",
+        "href": "/zh/broker/icmarkets",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "HGNA5lq36ro",
+        "title": "如何注册新的IC Markets账户以获得返佣"
+       },
+       "have": {
+        "id": "SL4VmckipVE",
+        "title": "如何将您的IC Markets IB更换为BackComTrader以获得返佣"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "通过BackComTrader的推荐链接注册IC Markets账户（合作伙伴代码：<strong>95095</strong>）。",
+          "使用身份证、驾驶证或护照之一<strong>完成KYC</strong>。",
+          "照常入金和交易，无需任何其他操作，返佣即可被追踪。",
+          "返佣<strong>按月于每月月初</strong>记入您的BackComTrader钱包。"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "请使用<strong>您IC Markets账户注册时所用的完全相同的邮箱</strong>发送IB转移申请（点击即可复制）：<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">收件人</span><span class=\"bc-cf-val\">partners.apac@ic.com</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"partners.apac@ic.com\" data-done=\"已复制\" aria-label=\"复制：收件人\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">主题</span><span class=\"bc-cf-val\">Request to link IB 95095</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Request to link IB 95095\" data-done=\"已复制\" aria-label=\"复制：主题\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">正文</span><span class=\"bc-cf-val\">I would like to link my account profile to IB 95095 and unlink it from my current IB (if any).</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"I would like to link my account profile to IB 95095 and unlink it from my current IB (if any).\" data-done=\"已复制\" aria-label=\"复制：正文\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "发送邮件后，请<strong>把同一个邮箱地址告知BackComTrader客服团队</strong>（<a href=\"https://backcom.io/zh/contact-us\">在此联系我们</a>），以便我们向经纪商跟进，尽快获得批准。",
+          "IC Markets确认关联到IB <strong>95095</strong>后，从那一刻起每笔平仓订单都会获得返佣。"
+         ]
+        }
+       ],
+       "note": "<strong>注意：</strong>如果通过浏览器注册，请打开<strong>无痕窗口</strong>，以免推荐链接丢失。最好在注册时<strong>输入推荐码“95095”</strong>。",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "VTMarkets",
+      "href": "/zh/broker/vtmarkets",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/04/vtmarkets.png",
+       "webp": null,
+       "alt": "VTMarkets"
+      },
+      "rating": "4.5",
+      "joined": "290+人已加入",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "0kpZyuRX",
+       "url": "https://vtm.pro/la5-com/vi/0kpZyuRX",
+       "label": "推荐码："
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "发放周期：",
+        "val": "每日",
+        "hi": false
+       },
+       {
+        "label": "返佣方式：",
+        "val": "最高$64/手",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom返佣：",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5"
+       ],
+       "type": "ECN",
+       "payout": "每日",
+       "method": null,
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ 注册",
+        "href": "https://go.backcom.io/vtmarkets?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-vtmarkets",
+        "primary": true
+       },
+       {
+        "text": "指南",
+        "href": "/zh/broker/vtmarkets",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "aQRmmTDcdFw",
+        "title": "如何注册新的VT Markets账户以获得返佣"
+       },
+       "have": {
+        "id": "J0FVsGg9o0Y",
+        "title": "如何将您的VT Markets IB更换为BackComTrader以获得返佣"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "通过BackComTrader的推荐链接注册VTMarkets账户：在<strong>选择VTMarkets的Backcom链接</strong>下选择<strong>STP</strong>、<strong>MVP</strong>或<strong>EXP</strong>链接，每种链接都有各自的推荐码。",
+          "使用身份证、驾驶证或护照之一<strong>完成KYC</strong>。",
+          "照常入金和交易。",
+          "联系BackComTrader客服团队（Telegram），开通自动返佣。"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "<strong>请先确认您当前的IB</strong>：较早注册的账户通常已绑定其他IB，您可能需要开立新的交易账户，或把IB转移到BackComTrader。",
+          "请使用您VT Markets账户注册的邮箱，<strong>联系BackComTrader客服团队</strong>（Telegram），以便我们与经纪商安排转移。",
+          "与BackComTrader的关联确认后，从那一刻起每笔平仓订单都会自动获得返佣。"
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>重要事项：</strong><ol><li>提交转移申请前，请先平掉账户上的<strong>所有持仓</strong>。</li><li>同一时间只能有<strong>一个申请</strong>处于处理中；申请完成或被拒绝后，需等待<strong>72小时</strong>才能提交新的申请。</li><li>每个客户账户只能关联<strong>一个合作伙伴链接</strong>，即用于变更或关联的IB/CPA编号。</li></ol>"
+        }
+       ],
+       "note": "<strong>注意：</strong>如果通过浏览器注册，请打开<strong>无痕窗口</strong>，以免推荐链接丢失。最好在注册时<strong>输入您在“选择VTMarkets的Backcom链接”下所选链接类型对应的推荐码</strong>。",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "stp",
+        "label": "STP",
+        "spread": "22+",
+        "url": "https://go.backcom.io/vtmarkets-stp?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-vtmarkets",
+        "code": "5rOZp2V6",
+        "perLot": "$8.8/手",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "mvp",
+        "label": "MVP",
+        "spread": "27+",
+        "url": "https://go.backcom.io/vtmarkets-mvp?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-vtmarkets",
+        "code": "a3FO5Sqx",
+        "perLot": "$10.8/手",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "exp",
+        "label": "EXP",
+        "spread": "32+",
+        "url": "https://go.backcom.io/vtmarkets?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-vtmarkets",
+        "code": "0kpZyuRX",
+        "perLot": "$12.8/手",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "Ultima",
+      "href": "/zh/broker/ultima",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/12/ultima-300x300.jpeg",
+       "webp": null,
+       "alt": "Ultima"
+      },
+      "rating": "4.4",
+      "joined": "100+人已加入",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "BX0KiiF3",
+       "url": "https://ultgo.com/la-com/ENGLISH/BX0KiiF3",
+       "label": "推荐码："
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "发放周期：",
+        "val": "每日",
+        "hi": false
+       },
+       {
+        "label": "返佣方式：",
+        "val": "最高$22.4/手",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom返佣：",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5"
+       ],
+       "type": "ECN",
+       "payout": "每日",
+       "method": null,
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ 注册",
+        "href": "https://go.backcom.io/ultima?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-ultima",
+        "primary": true
+       },
+       {
+        "text": "指南",
+        "href": "/zh/broker/ultima",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "dPt8TTLh76s",
+        "title": "如何注册新的Ultima账户以获得返佣"
+       },
+       "have": {
+        "id": "arLENB8rMUM",
+        "title": "如何将您的Ultima IB更换为BackComTrader以获得返佣"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "通过BackComTrader的推荐链接注册Ultima账户。Ultima提供<strong>3种链接类型</strong>，点差各不相同：<strong>无加点</strong>（返佣<strong>$6.4/手</strong>）、<strong>加点1</strong>（+1点，<strong>$14.4/手</strong>）和<strong>加点2</strong>（+2点，<strong>$22.4/手</strong>），请选择适合您策略的一种。",
+          "使用身份证、驾驶证或护照之一<strong>完成KYC</strong>。",
+          "照常入金和交易。",
+          "联系BackComTrader客服团队（Telegram），开通自动返佣。"
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "请使用<strong>您Ultima账户注册时所用的完全相同的邮箱</strong>发送IB转移邮件（点击即可复制每一部分）：<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">收件人</span><span class=\"bc-cf-val\">vietnam.cs@ultimamarkets.com</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"vietnam.cs@ultimamarkets.com\" data-done=\"已复制\" aria-label=\"复制：收件人\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">主题</span><span class=\"bc-cf-val\">Please transfer me under IB 22592494</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Please transfer me under IB 22592494\" data-done=\"已复制\" aria-label=\"复制：主题\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">正文</span><span class=\"bc-cf-val\">Please transfer me under IB 22592494</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Please transfer me under IB 22592494\" data-done=\"已复制\" aria-label=\"复制：正文\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "发送邮件后，请<strong>把您的邮箱地址告知BackComTrader客服团队</strong>（Telegram），以便我们向经纪商跟进，尽快批准IB转移。"
+         ]
+        }
+       ],
+       "note": "<strong>注意：</strong>如果通过浏览器注册，请打开<strong>无痕窗口</strong>，以免推荐链接丢失。最好在注册时<strong>输入您在“选择Ultima的Backcom链接”下所选链接类型对应的推荐码</strong>。",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "no_markup",
+        "label": "无加点",
+        "spread": "常规",
+        "url": "https://go.backcom.io/ultima-no-markup?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ultima",
+        "code": "yQAiI3Gi",
+        "perLot": "$6.4/手",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_1",
+        "label": "加点1",
+        "spread": "+1点",
+        "url": "https://go.backcom.io/ultima1pips?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ultima",
+        "code": "P8K42x9R",
+        "perLot": "$14.4/手",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_2",
+        "label": "加点2",
+        "spread": "+2点",
+        "url": "https://go.backcom.io/ultima2pips?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ultima",
+        "code": "BX0KiiF3",
+        "perLot": "$22.4/手",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "Tickmill",
+      "href": "/zh/broker/tickmill",
+      "logo": {
+       "src": "https://backcom.io/media/2026/11/tickmill-logo.webp",
+       "webp": null,
+       "alt": "Tickmill"
+      },
+      "rating": "4.5",
+      "joined": "",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "IB91051307_MT",
+       "url": "https://my.tickmill.com/?utm_campaign=ib_link&utm_content=IB91051307_MT&utm_medium=Open+Account&utm_source=link&lp=https%3A%2F%2Fmy.tickmill.com%2Fvi%2Fsign-up%2F",
+       "label": "推荐码："
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "发放周期：",
+        "val": "每周一",
+        "hi": false
+       },
+       {
+        "label": "返佣方式：",
+        "val": "最高$16/手",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom返佣：",
+       "val": "—"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "网页版",
+        "iOS",
+        "Android"
+       ],
+       "type": "混合型",
+       "payout": "每周一",
+       "method": "您的Tickmill交易账户",
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ 注册",
+        "href": "https://go.backcom.io/tickmill?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-tickmill",
+        "primary": true
+       },
+       {
+        "text": "指南",
+        "href": "/zh/broker/tickmill",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "通过BackComTrader的推荐链接注册Tickmill账户（IB代码<strong>IB91051307_MT</strong>）。",
+          "在Tickmill客户专区<strong>完成KYC</strong>。",
+          "开立<strong>Classic</strong>（黄金<strong>$16/手</strong>）或<strong>Raw</strong>（外汇和黄金<strong>$2/手</strong>）交易账户，至少入金$100，然后照常交易。",
+          "请通过WhatsApp或Telegram把您的账号发送给BackComTrader客服团队以便核实。返佣每周一发放到您的Tickmill交易账户。"
+         ]
+        }
+       ],
+       "have": [],
+       "note": "<strong>注意：</strong>如果在浏览器中注册，请使用<strong>无痕窗口</strong>，以免推荐链接丢失。开立交易账户时，请检查IB代码栏是否显示<strong>IB91051307_MT</strong>；如果为空，请手动输入。",
+       "haveCodes": [],
+       "openNew": "Tickmill很少转移已隶属于其他合作伙伴的账户。如果您已在Tickmill交易，请在客户专区另外开立一个交易账户并输入IB代码IB91051307_MT，即可开始获得返佣，无需重新KYC。"
+      },
+      "links": [
+       {
+        "key": "main",
+        "label": "BackComTrader链接",
+        "spread": "Classic 1.6点起 · Raw 0.0点起",
+        "url": "https://go.backcom.io/tickmill?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tickmill",
+        "code": "IB91051307_MT",
+        "perLot": "$16/手",
+        "best": false,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "TMGM",
+      "href": "/zh/broker/tmgm",
+      "logo": {
+       "src": "https://backcom.io/media/2026/11/tmgm-logo.webp",
+       "webp": null,
+       "alt": "TMGM"
+      },
+      "rating": "4.4",
+      "joined": "",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "IB1750391361F",
+       "url": "https://portal.tmgm.com/register?r_code=IB1750391361F",
+       "label": "推荐码："
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "发放周期：",
+        "val": "每日",
+        "hi": false
+       },
+       {
+        "label": "返佣方式：",
+        "val": "最高$18.4/手",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom返佣：",
+       "val": "—"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "网页版",
+        "iOS",
+        "Android"
+       ],
+       "type": null,
+       "payout": "每日",
+       "method": "TMGM交易账户",
+       "minimum": "无最低要求",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ 注册",
+        "href": "https://go.backcom.io/tmgm-standard?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-tmgm",
+        "primary": true
+       },
+       {
+        "text": "指南",
+        "href": "/zh/broker/tmgm",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "请按您的账户类型选择BackComTrader推荐链接：<strong>Standard</strong>（代码<strong>IB1750391361F</strong>，点差较宽，返佣较高）、<strong>Classic</strong>（IB1750391361G）、<strong>Edge</strong>（IB1750391361K）或<strong>Pro</strong>（IB1750391361I）。",
+          "在portal.tmgm.com注册您的TMGM用户资料，并在客户门户中<strong>完成KYC</strong>。",
+          "开立与链接对应类型的MT4或MT5账户，入金（Classic和Edge账户起始$100），然后照常交易。",
+          "请通过WhatsApp或Telegram把您的账号发送给BackComTrader客服团队以便核实。TMGM<strong>每日</strong>将返佣记入您的交易账户。"
+         ]
+        }
+       ],
+       "have": [],
+       "note": "<strong>注意：</strong>每种账户类型都有<strong>各自的链接和IB代码</strong>（Standard IB1750391361F、Classic IB1750391361G、Edge IB1750391361K、Pro IB1750391361I），请在注册前选对。如果在浏览器中注册，请使用<strong>无痕窗口</strong>，以免推荐链接丢失，并检查合作伙伴代码栏显示的是该账户类型对应的代码。",
+       "haveCodes": [],
+       "openNew": "已有的TMGM账户无法通过BackComTrader获得返佣。如果您已在TMGM交易，请使用不同的邮箱，通过BackComTrader链接开立新的用户资料，并照常完成KYC，即可开始获得返佣。"
+      },
+      "links": [
+       {
+        "key": "standard",
+        "label": "Standard",
+        "spread": "点差比Classic更宽，返佣更高",
+        "url": "https://go.backcom.io/tmgm-standard?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361F",
+        "perLot": "$18.4/手",
+        "best": true,
+        "ib": null
+       },
+       {
+        "key": "classic",
+        "label": "Classic",
+        "spread": "点差1.0点起，无佣金",
+        "url": "https://go.backcom.io/tmgm-classic?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361G",
+        "perLot": "$3.2/手",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "edge",
+        "label": "Edge",
+        "spread": "点差0.0点起 + 佣金",
+        "url": "https://go.backcom.io/tmgm-edge?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361K",
+        "perLot": "$1.6/手",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "pro",
+        "label": "Pro",
+        "spread": "使用独立的IB代码，黄金点差比Classic更宽",
+        "url": "https://go.backcom.io/tmgm-pro?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361I",
+        "perLot": "$8/手",
+        "best": false,
+        "ib": null
+       }
+      ]
+     }
+    ],
+    "notice": null,
+    "all": null
+   }
+  ]
+ },
+ "ui": {
+  "copy": "复制",
+  "copied": "已复制",
+  "more": "查看更多",
+  "allExchanges": "全部交易所",
+  "consult": "获取免费咨询",
+  "calcBroker": "选择经纪商",
+  "calcMonth": "每月",
+  "calcYear": "每年",
+  "calcCta": "开始获得返佣",
+  "perLot": "/lot",
+  "faqCta": "还有疑问？",
+  "stats": "真实数据",
+  "readMore": "阅读",
+  "allPosts": "全部文章",
+  "allBonus": "全部优惠活动",
+  "quick": "快速链接",
+  "heroSub": "使用BackComTrader合作伙伴代码，外汇交易最高返还100%的IB佣金，加密货币交易最高返还60%的交易手续费。自动、透明、终身有效。"
+ },
+ "exAllHref": null,
+ "cmp": {
+  "title": "有返佣与无返佣",
+  "cards": [
+   {
+    "kind": "bad",
+    "eyebrow": "无返佣",
+    "title": "通过KOL或直接注册",
+    "items": [
+     "成为KOL的佣金",
+     "全部由经纪商留存",
+     "无法拿回",
+     "无法追踪这笔资金"
+    ],
+    "foot": {
+     "label": "您拿回",
+     "val": "$0"
+    },
+    "btn": {
+     "text": "查看您损失了多少",
+     "href": "#bc-calc"
+    }
+   },
+   {
+    "kind": "good",
+    "eyebrow": "返佣",
+    "title": "通过BackComTrader注册",
+    "items": [
+     "官方合作伙伴，佣金更高",
+     "大部分佣金返还给您",
+     "自动、持续、终身有效",
+     "在仪表盘实时追踪"
+    ],
+    "foot": {
+     "label": "您拿回",
+     "val": "最高返还100%的IB佣金"
+    },
+    "btn": {
+     "text": "立即获取返佣",
+     "href": "#"
+    }
+   }
+  ],
+  "sub": "相同的交易量，有返佣时每笔交易的成本更低。"
+ },
+ "cmpCtaHref": "#san"
+}

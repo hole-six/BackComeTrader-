@@ -1,7 +1,7 @@
 // T1 — static pages built from the source's server-rendered markup (src/data/{lang}/static/<key>.json, produced by
 // devtools/T1-twc.cjs): about, brand assets, contact, partner, community, rebate signup (+ thank-you), referral, VIP,
 // copy trading, media kit. Utility class lists were re-expressed as named st-* classes (CSS in home.css, @twc region).
-import { esc, data, meta, PAGES, img, seoPage, stepsFromHtml, linksFromHtml, brokersFromData, socialsStatic, hiddenVenue, isHiddenHref, isHiddenPath, SOCIAL, SOCIALS } from './_shared.mjs';
+import { esc, escq, data, meta, PAGES, img, seoPage, stepsFromHtml, linksFromHtml, brokersFromData, socialsStatic, hiddenVenue, isHiddenHref, isHiddenPath, SOCIAL, SOCIALS } from './_shared.mjs';
 import { consultConfig, consultChannels } from '../../layout/chrome.mjs';
 import { howTo, itemList, financialService } from '../../lib/seo.mjs';
 import { PARTNER_CODES, PARTNER_GO } from '../../config/brand.mjs';
@@ -48,16 +48,16 @@ function wire(key, lang, html, ctx) {
   if (key === 'signup') {
     const c = data(ctx, lang, 'consult');
     const cfg = c ? consultConfig(lang, 'page', { thanks: PAGES.signupOk[lang] }) : {};
-    html = html.replace('<form class="bcf-form"', `<form class="bcf-form" action="/api/consult" method="post" novalidate data-consult='${esc(JSON.stringify(cfg))}'`);
+    html = html.replace('<form class="bcf-form"', `<form class="bcf-form" action="/api/consult" method="post" novalidate data-consult='${escq(JSON.stringify(cfg))}'`);
   }
   if (key === 'brand') {
     for (const cb of data(ctx, lang, 'brandcopy') || []) {
-      html = html.replace(`aria-label="${esc(cb.label)}"`, `aria-label="${esc(cb.label)}" data-cb='${esc(JSON.stringify({ text: cb.text, idle: cb.idle, done: cb.done, failed: cb.failed }))}'`);
+      html = html.replace(`aria-label="${esc(cb.label)}"`, `aria-label="${esc(cb.label)}" data-cb='${escq(JSON.stringify({ text: cb.text, idle: cb.idle, done: cb.done, failed: cb.failed }))}'`);
     }
   }
   if (key === 'partner') {
     const c = data(ctx, lang, 'partnerform');
-    if (c) html = html.replace(/<form class="([^"]*)"/, `<form class="$1" action="/api/consult" method="post" data-partner-form='${esc(JSON.stringify(c.copy))}' data-channels='${esc(JSON.stringify(consultChannels(lang)))}' data-ok="pt-form-ok"`);
+    if (c) html = html.replace(/<form class="([^"]*)"/, `<form class="$1" action="/api/consult" method="post" data-partner-form='${escq(JSON.stringify(c.copy))}' data-channels='${escq(JSON.stringify(consultChannels(lang)))}' data-ok="pt-form-ok"`);
   }
   if (key === 'community') html = communitySupported(html);
   return socialsStatic(upgrade(key, lang, html));
@@ -277,7 +277,7 @@ function v3Contact(html, lang) {
   const s2 = sec(head(2, lab(lang, 'contact', 'faq'), take(fHead, 'h2'), leadv(opt(fHead, 'p'))) + `<div class="sv3-pane"><div class="sv3-pane__main sv3-faq">${take(faq, '.st-row-21')}</div><div class="sv3-pane__rail">${help}</div></div>`, { attrs: attrsOf(faq), cls: 'sv3-faqsec' });
   const tx = homeT(lang); const t = (k) => esc(tx(`static.feedback.${k}`));
   // the browser script keeps vi / en text inline; any other language gets its messages from the page (src/data/<code>/ui-home.json)
-  const msgs = lang === 'vi' || lang === 'en' ? '' : ` data-msgs='${esc(JSON.stringify(Object.fromEntries(['short', 'sending', 'many', 'fail', 'ok', 'offline'].map((k) => [k, tx(`static.feedback.js.${k}`)]))))}'`;
+  const msgs = lang === 'vi' || lang === 'en' ? '' : ` data-msgs='${escq(JSON.stringify(Object.fromEntries(['short', 'sending', 'many', 'fail', 'ok', 'offline'].map((k) => [k, tx(`static.feedback.js.${k}`)]))))}'`;
   const feedback = `<section id="gop-y" class="v3-sec bc-feedback" aria-labelledby="bc-feedback-t">
   <div class="v3-wrap"><div class="v3-panel bc-feedback__panel">
     <h2 id="bc-feedback-t" class="v3-h2">${t('title')}</h2>

@@ -35,7 +35,7 @@
 (function () {
   'use strict';
   var d = document, de = d.documentElement, w = window;
-  var HL = (de.lang || 'vi').slice(0, 2).toLowerCase();   // <html lang> prefix: vi, en, ko, fr, ... (src/config/langs.mjs)
+  var HL = (function (t) { t = (t || 'vi').toLowerCase(); return t === 'zh-tw' ? 'tw' : t === 'fil' ? 'tl' : t.slice(0, 2); })(de.lang);   // site language code of <html lang>: vi, en, ko, ... (src/config/langs.mjs); zh-TW -> tw, fil -> tl (not the first two letters)
   var LANG = HL === 'vi' ? 'vi' : 'en';                    // inline tables exist for vi and en only: every other language starts from the English one
   var reduce = function () { return w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches; };
   var ls = {

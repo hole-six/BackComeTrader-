@@ -1,0 +1,223 @@
+{
+ "title": "Pozisyon Büyüklüğü Hesaplayıcı: Altın ve Forex, 1% Kuralı | BackComTrader",
+ "description": "Altın (XAUUSD) ve forex için ücretsiz pozisyon büyüklüğü hesaplayıcı: 1% veya özel bir risk belirleyin, stop mesafesini pip veya fiyat olarak girin ve güvenlik için aşağı yuvarlanmış lot büyüklüğünü alın.",
+ "crumbs": [
+  {
+   "label": "Ana Sayfa",
+   "href": "/tr"
+  },
+  {
+   "label": "Araçlar",
+   "href": "/tr/tools"
+  },
+  {
+   "label": "Pozisyon Büyüklüğü Hesaplayıcı — 1% Risk Kuralı",
+   "href": null
+  }
+ ],
+ "crumbAria": "Araçlar",
+ "h1": "Pozisyon Büyüklüğü Hesaplayıcı — 1% Risk Kuralı",
+ "badge": "",
+ "lead": "Ücretsiz pozisyon büyüklüğü hesaplayıcı: bakiyenizi, risk yüzdenizi ve stop loss'unuzu girin; EURUSD, USDJPY, altın ve majör pariteler için tam lot büyüklüğünü, pip değerini ve stop'taki zararı alın.",
+ "howto": {
+  "label": "Nasıl Kullanılır",
+  "href": "#how-to-use"
+ },
+ "toolAttr": "position-size-calculator",
+ "guide": {
+  "id": "how-to-use",
+  "h2": "Pozisyon Büyüklüğü Hesaplayıcı Nasıl Kullanılır",
+  "intro": [
+   "<p>Bu lot büyüklüğü hesaplayıcı, fiyat stop loss'unuza ulaşırsa hesabınızın tam olarak seçtiğiniz kadarını kaybedecek şekilde kaç lot işlem yapmanız gerektiğini hesaplar. Soldaki girdileri doldurun, sağdaki sonuç siz yazdıkça güncellenir — hesapla düğmesi yoktur ve tam bir hesaplama bir dakikadan kısa sürer.</p>"
+  ],
+  "steps": [
+   {
+    "num": "01",
+    "h3": "Hesap Bakiyenizi Girin",
+    "html": "<p>Güncel bakiyenizi ABD doları cinsinden <strong>Hesap bakiyesi</strong> alanına yazın, örneğin 10000 veya 10,000. Başlangıçtaki tutarı değil, şu anki bakiyenizi kullanın; böylece pozisyon büyüklüğünüz drawdown (sermaye erimesi) sırasında otomatik olarak küçülür.</p>",
+    "img": "/anh/cong-cu/position-size-calculator-enter-account-balance-1280.webp",
+    "alt": "Hesap bakiyesi alanında $10,000 görünen, yeşil çerçeveli ve 1 numaralı hesaplayıcı girdileri",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "02",
+    "h3": "İşlem Başına Riskinizi Seçin",
+    "html": "<p><strong>İşlem başına risk</strong> altında <strong>0.5%</strong>, <strong>1%</strong>, <strong>2%</strong> veya <strong>3%</strong> düğmesine dokunun ya da % işaretli kutuya başka bir değer yazın. Risk 2% değerini aşarsa yüksek risk uyarısı görünür.</p>",
+    "img": "/anh/cong-cu/position-size-calculator-choose-1-percent-risk-1280.webp",
+    "alt": "İşlem başına risk satırı: 0.5%, 1%, 2% ve 3% düğmeleri ile % kutusu; 1% seçili, çerçeveli ve 2 numaralı",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "03",
+    "h3": "Enstrümanı Seçin",
+    "html": "<p><strong>Enstrüman</strong> altından sekiz sembolden birini seçin: EURUSD, GBPUSD, AUDUSD, NZDUSD, USDJPY, USDCHF, USDCAD veya XAUUSD (altın, varsayılan). USDJPY, USDCHF ve USDCAD için bir <strong>Güncel fiyat</strong> kutusu görünür — platformunuzdaki canlı kotasyonu girin, çünkü bu paritelerin <a href=\"/tr/what-is-a-pip-in-forex\">pip değeri</a> döviz kuruyla birlikte değişir.</p>",
+    "img": "/anh/cong-cu/position-size-calculator-usdjpy-current-price-1280.webp",
+    "alt": "Enstrüman USDJPY olarak ayarlı ve 150.00 gösteren Güncel fiyat (USDJPY) kutusu; ikisi de çerçeveli ve 3 numaralı",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "04",
+    "h3": "Stop Loss Mesafenizi Belirleyin",
+    "html": "<p><strong>Stop loss</strong> altında <strong>Pip olarak</strong> seçeneğini seçip mesafeyi yazın ya da <strong>Fiyat olarak</strong> seçeneğini seçip hesaplayıcının mesafeyi kendisinin ölçmesi için <strong>Giriş</strong> ve <strong>Stop</strong> alanlarını doldurun. Altında bir pip, fiyatta $0.10 hareket demektir; dolayısıyla girişten $5 uzaktaki bir stop 50 pip eder.</p>",
+    "img": "/anh/cong-cu/position-size-calculator-gold-stop-by-price-1280.webp",
+    "alt": "XAUUSD altın için Stop loss, Fiyat olarak ayarlı: Giriş 4000.00 ve Stop 3995.00, $5 mesafe; çerçeveli ve 4 numaralı",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "05",
+    "h3": "Sonucu Okuyun ve İşlemi Açın",
+    "html": "<p><strong>Pozisyon büyüklüğü</strong> altındaki büyük rakam, broker'ınızda girmeniz gereken lot büyüklüğüdür; riskinizi asla aşmamanız için 0.01 hassasiyetine aşağı yuvarlanır. Varsayılan değerlerle ($10,000, 1% risk, XAUUSD, 50 pip stop) 0.20 lot gösterir; <strong>Risk tutarı</strong> $100.00, tüm pozisyon için <strong>Pip değeri</strong> $2.00 ve <strong>Stop tetiklenirse zarar</strong> $100.00 olur.</p>",
+    "img": "/anh/cong-cu/position-size-calculator-default-result-0-20-lots-1280.webp",
+    "alt": "Varsayılan değerlerle sonuç kartı: 0.20 lot (20.00 oz), Risk tutarı $100.00, Pip değeri $2.00, Stop tetiklenirse zarar $100.00",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "06",
+    "h3": "Her Uyarıya Göre Hareket Edin",
+    "html": "<p>Sonucun altındaki bir uyarı; eksik bir girdiyi, 2% değerini aşan bir riski ya da çoğu broker'da asgari büyüklük olan 0.01 lot'un altında kalan bir büyüklüğü işaretler. Asgarinin altındaysanız işlemi atlayın veya bakiyenize para ekleyin; stop'u yalnızca grafik gerçekten daha yakın bir seviyeyi destekliyorsa daraltın.</p>",
+    "img": "/anh/cong-cu/position-size-calculator-below-minimum-lot-warning-1280.webp",
+    "alt": "1% riskle $200 bakiye ve 50 pip altın stop'u için sonuç kartı: 0.00 lot ve 0.01 lot altı uyarısı; 6 numaralı",
+    "w": "1280",
+    "h": "800"
+   }
+  ],
+  "tipsLabel": "İpuçları",
+  "tips": "<li>Sonuçlar spread, swap ve slippage (fiyat kayması) içermez. Titiz olmak için girmeden önce stop'a broker'ınızın tipik spread'ini ekleyin: 1.5 pip spread'li bir 20 pip stop 21.5 olur.</li><li>Aynı yönde açılan birkaç USD paritesi — örneğin EURUSD, GBPUSD ve AUDUSD alım pozisyonları — dolara karşı tek bir bahistir. Her birinde 1% risk almak yerine riskinizi gruba bölün; bkz. <a href=\"/tr/forex-money-management-1-percent-rule-lot-size\">1% kuralı ve lot büyüklüğü formülü</a>.</li><li>Yazdıklarınız, <strong>Pip olarak</strong> ve <strong>Fiyat olarak</strong> arasında ya da semboller arasında geçiş yaptığınızda korunur; <strong>Güncel fiyat</strong> ise parite başına hatırlanır — piyasa çok hareket ettiğinde güncelleyin.</li><li>Lot büyüklüğü rebate'inizi de belirler, çünkü rebate'ler kazançlı ve zararlı işlemlerde aynı şekilde, kapanan lot başına ödenir. <a href=\"/tr/so-sanh-hoan-phi-cac-san\">Forex rebate karşılaştırma tablosu</a>, her broker'daki lot başına ana oranı gösterir.</li>"
+ },
+ "tocTitle": "İçindekiler",
+ "article": "<div>\n\n<h2 id=\"what-is-the-1-rule\">1% Kuralı Nedir?</h2>\n\n<p>1% kuralı şunu söyler: fiyat stop loss'unuza ulaşırsa <b>hiçbir tek işlem size hesap bakiyenizin 1% değerinden fazlasına mal olmamalıdır</b>. $10,000 bakiyeli bir hesapta kaybeden tek bir işlem $100 tutarını aşmamalıdır — ister EURUSD ister altın işlem yapın, ister stop'unuz 15 pip ister 150 pip uzaklıkta olsun.</p>\n\n<p>İşte çoğu kişinin tersten anladığı kısım: kural <b>kaç lot işlem yapacağınızı söylemez</b>. Lot büyüklüğü bir <em>çıktıdır</em>; üç girdiden hesaplanır — bakiye, risk yüzdesi ve stop mesafesi. Daha geniş bir stop daha küçük bir pozisyon üretir, tersi de geçerlidir. Her işlemin zararını, birbirinden çok farklı kurulumlarda bile aynı tutan tam olarak bu ilişkidir.</p>\n\n<div>\n<p><b>Sabit lot büyüklüğüyle işlem yapmak, en yaygın tek hatadır.</b> Her işlem 0.5 lot ise 20 pip stop $100 kaybettirir, 100 pip stop ise $500. Aynı hesap, aynı “strateji”, beş kat risk.</p>\n</div>\n\n<h2 id=\"the-position-size-formula\">Pozisyon Büyüklüğü Formülü</h2>\n\n<p>Hesaplamanın tamamı üç adımdır:</p>\n\n<div>\n1. Risk tutarı        = Bakiye × Risk %<br>\n2. 1 lot başına zarar = Pip cinsinden stop × Pip değeri<br>\n3. Pozisyon büyüklüğü = Risk tutarı ÷ 1 lot başına zarar\n</div>\n\n<p>1. ve 3. adımlar basit aritmetiktir. Bütün zorluk 2. adımda — <b>pip değerinde</b> — yatar ve hesaplamaların çoğu da burada yanlış gider.</p>\n\n<h2 id=\"pip-value-by-instrument\">Enstrümana Göre Pip Değeri</h2>\n\n<p>Pip değeri, <b>bir standart lot</b> için USD'nin paritenin hangi tarafında olduğuna bağlıdır:</p>\n\n<div>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>Enstrüman</th><th>1 pip</th><th>Lot başına pip değeri</th><th>Sabit mi?</th></tr>\n</thead>\n<tbody>\n<tr><td>EURUSD, GBPUSD, AUDUSD, NZDUSD</td><td>0.0001</td><td><b>$10.00</b></td><td>Sabit</td></tr>\n<tr><td>USDJPY</td><td>0.01</td><td><b>$6.67</b> (fiyat 150.00 iken)</td><td>Fiyatla değişir</td></tr>\n<tr><td>USDCHF</td><td>0.0001</td><td><b>$11.36</b> (fiyat 0.8800 iken)</td><td>Fiyatla değişir</td></tr>\n<tr><td>USDCAD</td><td>0.0001</td><td><b>$7.25</b> (fiyat 1.3800 iken)</td><td>Fiyatla değişir</td></tr>\n<tr><td>XAUUSD (altın)</td><td>0.1</td><td><b>$10.00</b></td><td>Sabit</td></tr>\n</tbody>\n</table></div>\n</div>\n\n<p><b>Neden bazıları sabit, bazıları değil?</b> Kâr ve zarar her zaman <em>karşı para biriminde</em> — paritenin sağındaki para biriminde — oluşur. EURUSD'de karşı para birimi zaten USD'dir, dolayısıyla dönüşüm gerekmez: 0.0001 × 100,000 = tam olarak $10. USDJPY'de ise K/Z yen cinsinden oluşur (0.01 × 100,000 = ¥1,000) ve USD'ye ulaşmak için USDJPY kuruna bölünmelidir — ve bu kur sürekli hareket eder.</p>\n\n<p>Yukarıdaki hesaplayıcının yalnızca USDJPY, USDCHF veya USDCAD seçtiğinizde <b>güncel fiyatı</b> istemesinin nedeni budur. Diğer dört parite ve altın buna ihtiyaç duymaz, çünkü sonuç fiyata bağlı değildir.</p>\n\n<h3>Altın Özel Bir Durumdur</h3>\n\n<p>Altın en çok karışıklığa yol açar, çünkü insanlar onun “pip”ini farklı tanımlar. Güvenilir yaklaşım, <b>pipleri tamamen bırakıp fiyat mesafesiyle çalışmaktır</b>:</p>\n\n<div>\n1 lot altın = 100 oz<br>\nFiyat $1.00 hareket eder  →  K/Z = 100 × 1 = $100<br>\nFiyat $0.10 hareket eder (1 pip)  →  K/Z = $10\n</div>\n\n<p>Yani 0.2 lot üzerinde $5.00 stop, 0.2 × 100 oz × $5.00 = <b>$100</b> kaybettirir. Yukarıdaki hesaplayıcı giriş ve stop fiyatlarını doğrudan kabul eder; bu yüzden pip cinsine kendiniz çevirmek zorunda kalmazsınız.</p>\n\n<h2 id=\"three-worked-examples\">Çözümlü Üç Örnek</h2>\n\n<div>\n<h3>Örnek 1 — EURUSD, $5,000 Hesap</h3>\n<p>1% risk, 25 pip stop.</p>\n<p>Risk tutarı = 5,000 × 1% = <b>$50</b><br>\nLot başına zarar = 25 × $10 = <b>$250</b><br>\nPozisyon büyüklüğü = 50 ÷ 250 = <b>0.20 lot</b></p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/position-size-calculator-example-eurusd-5000-25-pips-1280.webp\" width=\"1280\" height=\"646\" alt=\"EURUSD, $5,000 bakiye, 1% risk ve 25 pip stop için ayarlanmış pozisyon büyüklüğü hesaplayıcı; 0.20 lot, $2.00 pip değeri ve stop tetiklenirse $50.00 zarar gösteriyor\"><figcaption>Hesaplayıcıya yazılmış Örnek 1: EURUSD, $5,000, 1% risk ve 25 pip stop 0.20 lot verir; stop'a ulaşılırsa tam olarak $50.00 kaybedilir.</figcaption></figure>\n</div>\n\n<div>\n<h3>Örnek 2 — Altın XAUUSD, $10,000 Hesap</h3>\n<p>1% risk, girişten $6.00 uzakta stop (60 pip).</p>\n<p>Risk tutarı = 10,000 × 1% = <b>$100</b><br>\nLot başına zarar = 60 × $10 = <b>$600</b><br>\nPozisyon büyüklüğü = 100 ÷ 600 = 0.1667 → aşağı yuvarlanarak <b>0.16 lot</b></p>\n<p>Yuvarlama yönüne dikkat edin: 0.1667 aşağı yuvarlanıp 0.16 olmalı, yukarı yuvarlanıp 0.17 olmamalıdır. 0.17 lot işlem yapmak $102 kaybettirir — kendiniz için belirlediğiniz 1% tavanını zaten aşar.</p>\n</div>\n\n<div>\n<h3>Örnek 3 — USDJPY 149.50 Seviyesinde, $3,000 Hesap</h3>\n<p>1% risk, 30 pip stop.</p>\n<p>Risk tutarı = 3,000 × 1% = <b>$30</b><br>\nPip değeri = 0.01 × 100,000 ÷ 149.50 = <b>$6.69</b><br>\nLot başına zarar = 30 × 6.69 = <b>$200.70</b><br>\nPozisyon büyüklüğü = 30 ÷ 200.70 = 0.1495 → <b>0.14 lot</b></p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/position-size-calculator-example-usdjpy-149-50-30-pips-1280.webp\" width=\"1280\" height=\"765\" alt=\"Güncel fiyatı 149.50, bakiyesi $3,000, riski 1% ve stop'u 30 pip olarak USDJPY için ayarlanmış pozisyon büyüklüğü hesaplayıcı; 0.14 lot (14,000 USD) gösteriyor\"><figcaption>Hesaplayıcıda Örnek 3: USDJPY'yi seçin, güncel fiyat olarak 149.50 ve stop olarak 30 pip girin; elle hesaplamayla aynı 0.14 lot sonucunu verir.</figcaption></figure>\n</div>\n\n<h2 id=\"using-it-as-a-pip-value-and-pip-risk-calculator\">Pip Değeri ve Pip Riski Hesaplayıcısı Olarak Kullanma</h2>\n\n<p>Sonucun altındaki dört satır, bir pip risk hesaplayıcısının genellikle hangi sorular için açıldığını yanıtlar. <b>Risk tutarı</b>, bakiyenizin risk yüzdenizle çarpımıdır. <b>Pip değeri</b>, bir pipin standart lot başına değil, <em>az önce hesaplanan büyüklükte</em> ne kadar değerde olduğudur; hareketin her pipinin bu işleme ne kadar ekleyip çıkardığını söyler. <b>Stop mesafesi</b> stop'unuzu tekrarlar, <b>Stop tetiklenirse zarar</b> ise yuvarlanmış lot büyüklüğünde pip değeri ile stop'a kadar olan pip sayısının çarpımıdır.</p>\n\n<p>Yukarıdaki ilk örneğe bakın: EURUSD, $5,000, 1% risk, 25 pip stop. Hesaplayıcı <b>0.20 lot</b>, <b>$2.00</b> pip değeri ve stop tetiklenirse <b>$50.00</b> zarar gösterir — tam olarak risk tutarı, çünkü 0.20 yuvarlama gerektirmedi. İkinci örnekte (altın, 60 pip stop) büyüklük 0.16 lot, pip değeri $1.60 ve stop tetiklenirse zarar <b>$96.00</b> olur; yani risk tutarının dört dolar altında. Bu fark, aşağı yuvarlamanın işleyişidir: işlem yaptığınız büyüklük her zaman belirlediğiniz yüzdeye eşit ya da altında risk taşır, asla üstünde değil.</p>\n\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/position-size-calculator-example-gold-60-pips-0-16-lots-1280.webp\" width=\"1280\" height=\"646\" alt=\"XAUUSD, $10,000 bakiye, 1% risk ve 60 pip stop için ayarlanmış pozisyon büyüklüğü hesaplayıcı; 0.16 lot, $1.60 pip değeri ve stop tetiklenirse $96.00 zarar gösteriyor\"><figcaption>Hesaplayıcıda ikinci örnek: altında 60 pip stop, 0.16 lot, $1.60 pip değeri ve stop tetiklenirse $96.00 zarar verir; $100 risk tutarının hemen altında.</figcaption></figure>\n\n<p>Aracı, zaten elinizde olan bir pozisyonu denetlemek için de kullanabilirsiniz. Gerçekte kullandığınız stop'u girin ve önerilen büyüklüğü platformunuzdaki büyüklükle karşılaştırın. Sizinki daha büyükse, işlem başına gerçek riskiniz almak istediğiniz yüzdeden tam olarak aynı oranda büyüktür.</p>\n\n<h2 id=\"lot-size-calculator-quick-reference\">Lot Büyüklüğü Hesaplayıcı Hızlı Başvuru</h2>\n\n<p>EURUSD, GBPUSD, AUDUSD, NZDUSD ve altının hepsinin pip değeri aynıdır — standart lot başına $10 — bu yüzden tek bir tablo beşini de kapsar. Aşağıdakiler, hesaplayıcının <b>1% riskte</b> döndürdüğü ve 0.01 lot hassasiyetinde aşağı yuvarlanan büyüklüklerdir:</p>\n\n<div>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>Bakiye</th><th>10 pip stop</th><th>20 pip stop</th><th>30 pip stop</th><th>50 pip stop</th></tr>\n</thead>\n<tbody>\n<tr><td>$500</td><td>0.05</td><td>0.02</td><td>0.01</td><td>0.01</td></tr>\n<tr><td>$1,000</td><td>0.10</td><td>0.05</td><td>0.03</td><td>0.02</td></tr>\n<tr><td>$5,000</td><td>0.50</td><td>0.25</td><td>0.16</td><td>0.10</td></tr>\n<tr><td>$10,000</td><td>1.00</td><td>0.50</td><td>0.33</td><td>0.20</td></tr>\n<tr><td>$25,000</td><td>2.50</td><td>1.25</td><td>0.83</td><td>0.50</td></tr>\n</tbody>\n</table></div>\n</div>\n\n<p>Dikkate değer iki örüntü var. Stop'u iki katına çıkarmak büyüklüğü yarıya düşürür; sabit lot yerine riske göre büyüklük belirlemenin tüm amacı budur. Ve küçük hesaplar 0.01 lot tabanına hızla çarpar: $500 bakiyede 30 pip stop ile 50 pip stop aynı 0.01 lotu üretir, dolayısıyla 30 pip stoplu işlem aslında 1% değerinden azını riske atar. Başka herhangi bir bakiye, risk düzeyi veya enstrüman için yukarıdaki hesaplayıcı siz yazdıkça aynı aritmetiği yapar.</p>\n\n<h3>Standart, Mini ve Mikro Lotlar</h3>\n\n<p>Hesaplayıcı, MT4 ve MT5'in hacim kutusunda beklediği biçim olan iki ondalıklı standart lot cinsinden yanıt verir. <b>1.00 lot</b>, baz para biriminin 100,000 birimidir (standart lot); <b>0.10</b>, 10,000 birimdir (mini lot) ve <b>0.01</b>, 1,000 birimdir (çoğu broker'ın kabul ettiği en küçük büyüklük olan mikro lot). Sonucun altındaki satır büyüklüğü sizin için birime çevirir — 0.20 lot EURUSD 20,000 EUR, 0.20 lot altın ise 20.00 oz olarak görünür. Tüm arka plan için <a href=\"/tr/lot-size-in-forex-standard-micro-guide\">forex'te lot büyüklüğü açıklaması</a> ve <a href=\"/tr/what-is-a-pip-in-forex\">pip nedir ve pip değeri nasıl hesaplanır</a> yazılarına bakın.</p>\n\n<h2 id=\"a-pre-trade-checklist\">İşlem Öncesi Kontrol Listesi</h2>\n\n<p>Hesaplayıcı tek bir işi yapar — işlemi riskinize göre boyutlandırmak. Çevresindeki dört kontrol bu sayıyı dürüst tutar:</p>\n\n<ol>\n<li><b>Önce stop'u yerleştirin.</b> İşlem fikrinin yanlışlandığı yere, örneğin bir swing yüksek veya alçağın ötesine ya da ortalama gerçek aralığın (ATR) bir katına koyun ve ancak sonra pozisyonu boyutlandırın. <a href=\"/tr/how-to-set-stop-loss-invalidation-atr\">Stop loss'u geçersizleşme ve ATR'ye göre belirleme</a> rehberi bunun nasıl yapılacağını anlatır.</li>\n<li><b>Spread'i hesaba katın.</b> Alım pozisyonu bid fiyatından kapatılır, bu nedenle geniş bir spread stop'unuzu fiilen yaklaştırır. <a href=\"/tr/what-is-forex-spread\">Forex spread'ini neyin belirlediği</a> yazısına bakın.</li>\n<li><b>Marjini kontrol edin.</b> Hesaplayıcı marjin (teminat) değil, riski boyutlandırır. Hesabın pozisyonu kaldıracınızla taşıyabildiğinden emin olun; <a href=\"/tr/how-to-calculate-margin-forex-xauusd\">marjin nasıl hesaplanır</a> yazısı, altın dahil, adım adım gösterir.</li>\n<li><b>Takvime bakın.</b> Normal koşullar için boyutlandırılmış bir stop, NFP veya CPI gibi yüksek etkili bir veri açıklamasıyla atlanabilir ve gerçekleşme onun ötesinde olur. <a href=\"/tr/tools/economic-calendar\">Ekonomik takvim</a> neyin beklendiğini gösterir.</li>\n</ol>\n\n<h2 id=\"why-1-and-not-5\">Neden 5% Değil de 1%?</h2>\n\n<p>Çünkü kayıp serileri nadir bir tehlike değil, kesin bir gerçektir. Kazanma oranı 50% olan bir sistem bile, yeterince uzun işlem yapılırsa üst üste 8–10 kayıp yaşar. İşte bir seriden sonra hesaptan geriye kalanlar:</p>\n\n<div>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>İşlem başına risk</th><th>10 kayıptan sonra</th><th>20 kayıptan sonra</th></tr>\n</thead>\n<tbody>\n<tr><td><b>1%</b></td><td>−9.6%</td><td>−18.2%</td></tr>\n<tr><td>2%</td><td>−18.3%</td><td>−33.2%</td></tr>\n<tr><td>5%</td><td>−40.1%</td><td>−64.2%</td></tr>\n<tr><td>10%</td><td>−65.1%</td><td>−87.8%</td></tr>\n</tbody>\n</table></div>\n</div>\n\n<p>Daha önemli sayı ters yönde işler — <b>bir kaybı geri kazanmak, kaybın kendisinden daha büyük bir kazanç gerektirir</b> ve bu fark hızla açılır:</p>\n\n<div>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>Drawdown</th><th>Başabaş için gereken kazanç</th></tr>\n</thead>\n<tbody>\n<tr><td>10%</td><td>11.1%</td></tr>\n<tr><td>20%</td><td>25.0%</td></tr>\n<tr><td>30%</td><td>42.9%</td></tr>\n<tr><td>50%</td><td><b>100%</b></td></tr>\n<tr><td>70%</td><td><b>233%</b></td></tr>\n</tbody>\n</table></div>\n</div>\n\n<p>1% riskte, ilk tablodaki en kötü durum −18.2% olup toparlanmak için 22.2% kazanç gerekir — tamamen ulaşılabilir. 10% riskte ise yirmi kayıp sizi 87.8% aşağıda bırakır ve yalnızca başabaş için <b>720%</b> gerekir. 1% savunusu budur: hesabı hızla büyüttüğü için değil, üstünlüğünüzün ortaya çıkması için sizi oyunda yeterince uzun tuttuğu için.</p>\n\n<h2 id=\"four-common-mistakes\">Dört Yaygın Hata</h2>\n\n<ol>\n<li><b>Lot büyüklüğünü stop'tan önce seçmek.</b> Doğru sıra tersidir: stop'u piyasa yapısının gerektirdiği yere koyun, sonra pozisyonu riskinize uyacak şekilde boyutlandırın.</li>\n<li><b>Başlangıç bakiyesinin yüzdesini riske atmak.</b> <em>Güncel</em> bakiyeyi kullanın. Hesap küçüldükçe pozisyon büyüklükleri de küçülür — kayıp serilerine karşı otomatik bir fren.</li>\n<li><b>Spread ve swap'ı göz ardı etmek.</b> 2 pip spread'li 20 pip stop, gerçekte 22 pip kayıptır; yani amaçladığınız riskin 110% değerine denk gelir. Pozisyonu gece boyunca taşırsanız swap daha fazlasını ekler.</li>\n<li><b>İlişkili işlemleri üst üste yığmak.</b> EURUSD, GBPUSD ve AUDUSD alımlarının hepsi dolar satışı pozisyonlarıdır. Her birinde aynı anda 1% riske girmek, tek bir “USD güçlenir” senaryosunun üzerinde kabaca 3% riskin durması demektir.</li>\n</ol>\n\n<h2 id=\"how-rebates-change-the-maths\">Rebate'ler Hesabı Nasıl Değiştirir</h2>\n\n<p>Pozisyon büyüklüğünüz, kazandığınız rebate'i de belirler, çünkü rebate'ler lot başına ödenir. Aynı stratejiye ve aynı 1% riske sahip iki trader'dan biri işlem maliyetlerinin bir kısmını geri alıyor, diğeri almıyorsa ayı farklı noktada bitirirler.</p>\n\n<p>Aktif bir trader için bu bir yuvarlama hatası değildir: rebate'ler, işlemin kazanıp kazanmadığına bakılmaksızın hacim üzerinden birikir. Masada neyi bırakıyor olabileceğinizi görmek için <a href=\"/tr/broker\">broker'lara göre rebate oranlarını karşılaştırın</a>.</p>\n\n<p>Buna bir rakam koymak için, tipik bir ayda işlem yaptığınız lot sayısını işlem yaptığınız enstrümanın lot başına oranıyla çarpın. <a href=\"/tr/so-sanh-hoan-phi-cac-san\">Forex rebate karşılaştırma tablosu</a> her broker'daki lot başına ana oranı listeler, <a href=\"/tr/forex-rebate-calculator-per-lot-monthly\">forex rebate hesaplayıcı rehberi</a> ise aylık aritmetiği adım adım gösterir. Bunların hiçbiri boyutlandırma kuralını değiştirmez: rebate, zaten yapacağınız işlemlerin maliyetini düşürür ve riskinizin izin verdiğinden büyük bir büyüklükte işlem yapmak için asla bir neden değildir.</p>\n\n</div>",
+ "faq": {
+  "id": "cau-hoi-thuong-gap",
+  "h2": "Sık Sorulan Sorular",
+  "items": [
+   {
+    "q": "1% Kuralı Küçük Hesaplarda İşe Yarar mı?",
+    "a": "Evet, tek bir kısıtla: broker'ın minimum lotu. $200 bakiyeli bir hesap 1% riskle işlem başına yalnızca $2 kaybedebilir — EURUSD'de 20 pip stop ile bu, çoğu broker'ın izin verdiği asgari değer olan tam 0.01 lot eder. Bu eşiğin altında ya stop'u daraltmalı, ya 1% değerinden fazla riski kabul etmeli ya da hesaba para eklemelisiniz. Yukarıdaki hesaplayıcı bu noktaya geldiğinizde sizi uyarır."
+   },
+   {
+    "q": "1% mi 2% mi Kullanmalıyım?",
+    "a": "1%, hemen herkes için güvenli varsayılandır. 2%, kendi birkaç yüz işleminizden gerçek istatistikleriniz olduğunda ve geçmişteki en uzun kayıp serinizi bildiğinizde savunulabilir hale gelir. 2% değerinin üzerinde çoğu trader risk yönetmek yerine kumar oynar."
+   },
+   {
+    "q": "Stop'um Ne Kadar Uzakta Olmalı?",
+    "a": "Piyasa yapısının koyduğu yerde — son swing dibinin altında, son swing zirvesinin üstünde veya zaman diliminizin normal aralığının dışında — kolay aritmetik için seçilmiş yuvarlak bir sayıda değil. Stop'u yalnızca daha büyük bir pozisyonu haklı çıkarmak için daraltmak, tekrar tekrar stop olmanın en hızlı yoludur."
+   },
+   {
+    "q": "Bu Hesaplayıcı Spread'i Dahil Ediyor mu?",
+    "a": "Hayır. Girdiğiniz stop mesafesi için kuramsal büyüklüğü döndürür. Titiz olmak için girmeden önce stop'a broker'ınızın ortalama spread'ini ekleyin — 1.5 pip spread'li bir 20 pip stop 21.5 olur."
+   },
+   {
+    "q": "Hesabım USD Cinsinden Değilse Ne Olur?",
+    "a": "Hesaplayıcı USD cinsinden bir hesap varsayar. Hesabınız başka bir para biriminde — euro, sterlin, Filipin pesosu, rupi veya başka bir şey — ise girmeden önce bakiyeyi bugünkü kurdan USD'ye çevirin; elde edilen lot büyüklüğü yine doğrudur, çünkü lot hesap para biriminize bağlı değildir."
+   },
+   {
+    "q": "EURJPY veya GBPJPY Gibi Çapraz Pariteleri Boyutlandırabilir miyim?",
+    "a": "Adıyla değil — liste sekiz enstrümanı kapsar — ancak yen çaprazları tek bir ikameyle çalışır. USDJPY'yi seçin, Güncel fiyat alanına güncel USDJPY fiyatını (EURJPY fiyatını değil) yazın ve stop'unuzu pip cinsinden girin. Herhangi bir yen paritesinde bir pip, standart lot başına ¥1,000 değerindedir ve USDJPY kuruyla dolara çevrilir; bu yüzden lot büyüklüğü doğru çıkar, yalnızca altındaki birim satırı yanlış para biriminin adını verir. Aynı ikame, frank çaprazları için USDCHF ile, Kanada doları çaprazları için USDCAD ile de çalışır."
+   },
+   {
+    "q": "Stop Tetiklenirse Zarar Neden Risk Tutarımın Altında?",
+    "a": "Çünkü lot büyüklüğü iki ondalığa aşağı yuvarlanır. İkinci örnekte kesin yanıt 0.1667 lottur; hesaplayıcı 0.16 gösterir, dolayısıyla stop'a tam takılmak, bütçelenen $100 yerine $96.00 kaybettirir. Yukarı yuvarlayıp 0.17 lot işlem yapmak $102 kaybettirir ve belirlediğiniz sınırı aşar. Fark küçük hesaplarda en büyüktür; orada lotun yüzde biri tüm pozisyonun daha büyük bir payıdır."
+   }
+  ]
+ },
+ "app": {
+  "eyebrow": "BackComTrader Uygulaması",
+  "title": "Rebate'lerinizi Her Gün Takip Edin",
+  "text": "Her rebate, broker ve gün bazında görünür. Cüzdanınızı ve para çekme işlemlerinizi tek yerden yönetin.",
+  "cta": "BackComTrader Uygulamasını Açın",
+  "href": "/app/register"
+ },
+ "more": {
+  "title": "Diğer Araçlar",
+  "items": [
+   {
+    "href": "/tr/tools/forex-market-hours",
+    "label": "Forex Piyasa Saatleri",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z\"></path><path d=\"M12 7v5l3 2\"></path></svg>"
+   },
+   {
+    "href": "/tr/tools/economic-calendar",
+    "label": "Ekonomik Takvim",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v15H4z\"></path><path d=\"M8 3v4\"></path><path d=\"M16 3v4\"></path><path d=\"M4 10h16\"></path><path d=\"M8 14h3\"></path><path d=\"M8 17h6\"></path></svg>"
+   },
+   {
+    "href": "/tr/tools/candlestick-patterns",
+    "label": "Mum Formasyonları",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 3v3\"></path><path d=\"M8 15v6\"></path><path d=\"M16 4v5\"></path><path d=\"M16 17v3\"></path><path d=\"M5 6h6v9H5z\"></path><path d=\"M13 9h6v8h-6z\"></path></svg>"
+   },
+   {
+    "href": "/tr/tools/fear-greed-index",
+    "label": "Korku ve Açgözlülük Endeksi",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 17a8 8 0 1 1 16 0\"></path><path d=\"M12 17l4-5\"></path><path d=\"M4 17h2\"></path><path d=\"M18 17h2\"></path></svg>"
+   },
+   {
+    "href": "/tr/so-sanh-hoan-phi-cac-san",
+    "label": "Broker Rebate'lerini Karşılaştırın",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"></path><path d=\"M6 17v-6\"></path><path d=\"M11 17V6\"></path><path d=\"M16 17v-9\"></path><path d=\"M20 17v-3\"></path></svg>"
+   },
+   {
+    "href": "/tr/tools/account-checker",
+    "label": "Hesap Kontrolü",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>"
+   }
+  ],
+  "all": {
+   "label": "Tüm Araçları Gör",
+   "href": "/tr/tools"
+  }
+ },
+ "toc": {
+  "label": "İçindekiler",
+  "items": [
+   {
+    "href": "#how-to-use",
+    "label": "Pozisyon Büyüklüğü Hesaplayıcı Nasıl Kullanılır"
+   },
+   {
+    "href": "#what-is-the-1-rule",
+    "label": "1% Kuralı Nedir?"
+   },
+   {
+    "href": "#the-position-size-formula",
+    "label": "Pozisyon Büyüklüğü Formülü"
+   },
+   {
+    "href": "#pip-value-by-instrument",
+    "label": "Enstrümana Göre Pip Değeri"
+   },
+   {
+    "href": "#three-worked-examples",
+    "label": "Çözümlü Üç Örnek"
+   },
+   {
+    "href": "#using-it-as-a-pip-value-and-pip-risk-calculator",
+    "label": "Pip Değeri ve Pip Riski Hesaplayıcısı Olarak Kullanma"
+   },
+   {
+    "href": "#lot-size-calculator-quick-reference",
+    "label": "Lot Büyüklüğü Hesaplayıcı Hızlı Başvuru"
+   },
+   {
+    "href": "#a-pre-trade-checklist",
+    "label": "İşlem Öncesi Kontrol Listesi"
+   },
+   {
+    "href": "#why-1-and-not-5",
+    "label": "Neden 5% Değil de 1%?"
+   },
+   {
+    "href": "#four-common-mistakes",
+    "label": "Dört Yaygın Hata"
+   },
+   {
+    "href": "#how-rebates-change-the-maths",
+    "label": "Rebate'ler Hesabı Nasıl Değiştirir"
+   }
+  ]
+ }
+}

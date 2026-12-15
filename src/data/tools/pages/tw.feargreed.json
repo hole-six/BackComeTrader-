@@ -1,0 +1,210 @@
+{
+ "title": "加密貨幣恐懼與貪婪指數：今日與歷史走勢 | BackComTrader",
+ "description": "追蹤 CoinMarketCap 今日的加密貨幣恐懼與貪婪指數，與 Binance 顯示的是同一指數：0–100 儀表約每 15 分鐘更新一次，並附 1 年走勢圖。",
+ "crumbs": [
+  {
+   "label": "首頁",
+   "href": "/tw"
+  },
+  {
+   "label": "工具",
+   "href": "/tw/tools"
+  },
+  {
+   "label": "今日加密貨幣恐懼與貪婪指數",
+   "href": null
+  }
+ ],
+ "crumbAria": "工具",
+ "h1": "今日加密貨幣恐懼與貪婪指數",
+ "badge": "",
+ "lead": "查看 CoinMarketCap 今日的加密貨幣恐懼與貪婪指數（與 Binance 顯示的是同一指數），以即時 0–100 儀表呈現，並與昨天、上週、上個月比較，還能查看 1 年歷史走勢圖。",
+ "howto": {
+  "label": "使用方式",
+  "href": "#how-to-use"
+ },
+ "toolAttr": "fear-greed",
+ "guide": {
+  "id": "how-to-use",
+  "h2": "如何解讀加密貨幣恐懼與貪婪指數",
+  "intro": [
+   "<p>這項工具以 0–100 的刻度顯示今天加密貨幣市場情緒偏向恐懼還是貪婪，並提供四個比較時間點、1 年高低點與歷史走勢圖。無須輸入任何資料：數值會隨頁面載入，不到一分鐘就能看懂。</p>"
+  ],
+  "steps": [
+   {
+    "num": "01",
+    "h3": "讀懂數字與區間",
+    "html": "<p>儀表是 0–100 的半圓，分成五個彩色區間，左側為恐懼，右側為貪婪。指針與大數字顯示最新數值，範圍從 0（極度恐懼）到 100（極度貪婪）；下方的文字（例如<strong>恐懼</strong>）是依 CoinMarketCap 自己的分類標示的區間名稱。</p>",
+    "img": "/anh/cong-cu/fear-greed-index-reading-on-the-gauge-1280.webp",
+    "alt": "已標示重點的恐懼與貪婪儀表：0–100 的半圓、五個彩色區間、指針、大數字與區間名稱",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "02",
+    "h3": "確認更新時間與資料來源",
+    "html": "<p>區間名稱正下方的 <strong>HH:MM, D Mon YYYY 更新 (UTC+7)</strong> 一行，顯示 CoinMarketCap 計算出您所看到數值的時間，接著是 <strong>資料來源：CoinMarketCap · 與 Binance 顯示的是同一指數</strong>。CMC 約每 15 分鐘重新計算一次指數，因此更新時間通常只在幾分鐘前。如果資料來源超過 2 小時沒有發布新數值，會出現琥珀色提示，讓您知道目前看到的是較舊的數值。</p>",
+    "img": "/anh/cong-cu/fear-greed-index-data-date-line-1280.webp",
+    "alt": "已標示重點的更新時間一行，以及儀表正下方的「資料來源：CoinMarketCap · 與 Binance 顯示的是同一指數」一行",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "03",
+    "h3": "比較四個時間點",
+    "html": "<p>儀表旁的面板（手機版在儀表下方）列出<strong>現在</strong>、<strong>昨天</strong>、<strong>上週</strong>與<strong>上個月</strong>，每一項都附有彩色標籤、數值，以及與現在相比的變化（例如「+3」）。昨天、上週與上個月是 CMC 在 1、7 與 30 天前的每日數值，與 CoinMarketCap 自家頁面顯示的時間點相同。下方是附有日期的 <strong>1 年高點</strong>與 <strong>1 年低點</strong>，取自過去 365 天的每日數值（不含即時數值）。把這些數字放在一起看，比只看單一數值更能判斷情緒是在升溫還是降溫，以及離一年來的極端值有多近。</p>",
+    "img": "/anh/cong-cu/fear-greed-index-four-comparison-points-1280.webp",
+    "alt": "已標示重點的比較面板：現在、昨天、上週與上個月，各附標籤、數值與變化，下方是 1 年高點與 1 年低點及其日期",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "04",
+    "h3": "對照五個區間",
+    "html": "<p>圖例採用 CoinMarketCap 自己的五個區間：<strong>極度恐懼</strong> 0–19、<strong>恐懼</strong> 20–39、<strong>中立</strong> 40–59、<strong>貪婪</strong> 60–79 與<strong>極度貪婪</strong> 80–100。把目前的數值對照上去，就能看出它是靠近區間邊界，還是已深入某個區間。</p>",
+    "img": "/anh/cong-cu/fear-greed-index-five-zone-legend-1280.webp",
+    "alt": "已標示重點的五區間圖例：極度恐懼 0–19、恐懼 20–39、中立 40–59、貪婪 60–79、極度貪婪 80–100",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "05",
+    "h3": "從歷史走勢圖追蹤趨勢",
+    "html": "<p>歷史走勢圖有三個分頁：<strong>7 天</strong>、<strong>30 天</strong>（預設）與 <strong>1 年</strong>。折線疊在五個彩色區間色帶上，每天一個 CMC 每日數值，最後一點則是目前的數值。標題列顯示所選範圍的<strong>最高</strong> · <strong>最低</strong> · <strong>平均</strong>；將游標移到（桌機）或點選（手機）任一點，即可看到它的日期、數值與標籤。</p>",
+    "img": "/anh/cong-cu/fear-greed-index-30-day-trend-chart-1280.webp",
+    "alt": "已標示重點的 30 天分頁歷史走勢圖：折線疊在五個彩色區間色帶上，上方顯示 7 天、30 天、1 年分頁與最高 · 最低 · 平均",
+    "w": "1280",
+    "h": "800"
+   }
+  ],
+  "tipsLabel": "小提醒",
+  "tips": "<li>文字標籤依照 CoinMarketCap 自己的分類，儀表顏色、圖表色帶與圖例也都使用同一套五區間刻度，因此標籤、顏色與圖例永遠指向同一個區間。剛好落在邊界的數值（例如 39 或 40）在一次更新後就可能進入相鄰區間，所以不必過度解讀一、兩點的變動。</li><li>方向與持續時間比任何單一數值更重要：連續數天停留在同一區間，比一天的急漲、隔天就反轉更能說明問題。</li><li>此指數追蹤的是整體加密貨幣市場情緒，資料來自市值最大的幣種，以比特幣與以太幣為主，因此對任何單一山寨幣的參考價值有限，對 Forex 或黃金更是毫無參考價值。重大總經數據可能在一天之內扭轉情緒，請一併查看<a href=\"/tw/tools/economic-calendar\">財經日曆</a>。</li><li>它是參考用的儀表，不是買賣訊號。如果您確實依此交易，請依您能承受的風險決定每筆倉位大小，作法請見<a href=\"/tw/crypto-position-size-calculator-guide\">加密貨幣倉位大小指南</a>。</li>"
+ },
+ "tocTitle": "目錄",
+ "article": "<h2 id=\"what-is-the-fear-amp-greed-index\">什麼是恐懼與貪婪指數？</h2>\n<p>恐懼與貪婪指數把<b>加密貨幣市場</b>的情緒濃縮成 0 到 100 之間的一個數字。接近 0 時，市場處於極度恐懼（恐慌性拋售、投降式賣出）；接近 100 時，則處於極度貪婪（因為害怕錯過行情，所有人都在買進）。本頁使用的是 CMC Crypto Fear and Greed Index，由 CoinMarketCap 計算，Binance 也顯示同一指數；它依據市值最大的加密貨幣資料編製，其中比特幣與以太幣影響最大，因為它們決定了整個市場的基調。您也會看到它被稱為加密貨幣恐懼儀表或加密貨幣情緒儀表；請注意，另有幾家資料提供者發布了同名但公式各異的指數（詳見下方資料來源一節）。</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/fear-greed-index-gauge-0-to-100-scale-1280.webp\" width=\"1280\" height=\"841\" alt=\"今日加密貨幣恐懼與貪婪儀表：0–100 的半圓、五個彩色區間、指針、大數字與區間名稱\"><figcaption>本頁的儀表：指針與大數字顯示最新數值，下方的標籤則標出它在 0–100 刻度上所屬的區間。</figcaption></figure>\n<p>這個概念源自巴菲特的名言：<b>「在別人貪婪時恐懼，在別人恐懼時貪婪。」</b>群眾情緒往往會超出現實，因此儀表被推到刻度任一端的時刻，常常就是市場即將轉向的時刻；但只是常常，並非每次，下方的歷史走勢就是明證。</p>\n\n<h2 id=\"how-is-it-calculated\">指數如何計算？</h2>\n<p>依據 CoinMarketCap 的方法論，指數透過自己的加權系統綜合五組資料；CMC 並未公布各組資料的權重：</p>\n<ul>\n<li><b>價格動能</b>：市值前 10 大的加密貨幣（不含穩定幣）的價格表現。</li>\n<li><b>波動性</b>：比特幣與以太幣的 Volmex 隱含波動率指數（BVIV 與 EVIV），用來衡量市場預期未來 30 天的波動程度。</li>\n<li><b>衍生性商品市場</b>：比特幣與以太幣選擇權的賣權／買權比率，顯示交易者願意付出多少成本來為下跌投保。</li>\n<li><b>市場組成</b>：穩定幣供應比率（Stablecoin Supply Ratio，SSR），將比特幣市值與流通中的穩定幣供應量相比。</li>\n<li><b>CMC 專有資料</b>：社群趨勢關鍵字搜尋，以及 CoinMarketCap 上的使用者參與度指標。</li>\n</ul>\n\n<h2 id=\"how-to-read-the-gauge\">如何解讀儀表</h2>\n<p>上方的儀表把刻度分成五個區間：<b>0–19 極度恐懼</b>、<b>20–39 恐懼</b>、<b>40–59 中立</b>、<b>60–79 貪婪</b>、<b>80–100 極度貪婪</b>，與 CoinMarketCap 標示標籤時使用的分類相同。重點很少是單一數值，而是<b>方向與持續時間</b>：連續數週處於極度貪婪的市場，和昨天才衝到該區、今天又回落的市場，完全是兩回事。上方的歷史走勢圖附有 7 天、30 天與 1 年分頁，正是為了回答這個問題。</p>\n<p class=\"bct-tip\">像 2020年3月這類大崩盤，當時疫情初起、市場全面崩跌，把加密貨幣情緒推入徹底的恐慌；而 2021年初牛市的高點，則伴隨著狂熱的貪婪。兩次群眾都恰恰在極端時點判斷錯誤。</p>\n<p>市場情緒也常在美國重要總經數據公布前後大幅擺盪，例如 <a href=\"/tw/what-is-cpi-impact-on-forex-gold-crypto\">CPI</a> 與<a href=\"/tw/how-nonfarm-news-affects-gold-forex-bitcoin\">非農就業</a>，指數一天之內就可能跳過一整個區間。這就是許多交易者會在儀表旁開著<a href=\"/tw/tools/economic-calendar\">財經日曆</a>的原因：它能告訴您顏色突然改變是從哪裡來的。</p>\n\n<h2 id=\"crypto-fear-amp-greed-index-history-since-2018\">加密貨幣恐懼與貪婪指數歷史走勢</h2>\n<p>除了全天持續重新計算的即時數值，CoinMarketCap 每天還會儲存一個固定在 00:00 UTC 的數值。本頁的圖表就是依這些每日數值繪製，並把目前的數值加為最後一點，因此歷史折線一定會與儀表上的數字銜接。三個分頁用來切換範圍：<b>7 天</b>可看過去一週情緒如何轉向，<b>30 天</b>（預設）看整個月的趨勢，<b>1 年</b>則用來判斷目前的數值相對於過去一年是偏高還是偏低。</p>\n<p>折線後方是對應 CMC 五個區間的五條色帶，一眼就能看出市場待在哪個區間、待了多久。標題列顯示所選範圍的<b>最高 · 最低 · 平均</b>；在桌機上將游標移到某一點，或在手機上點選它，即可看到其日期、數值與標籤。1 年高點與低點及其出現日期，也顯示在儀表旁的比較面板中。</p>\n<p>加密貨幣情緒歷史最清楚的一課，是市場可能連續數週甚至數月停留在刻度的某一端：在 2022年的熊市期間，情緒有大半年都停留在恐懼區間。因此，只是進入一次極端區間，並不足以斷定轉折；下結論之前，請先對照 1 年的檢視。本頁圖表保留一年的歷史；如果您需要更長的資料序列來做研究，CoinMarketCap 上的指數頁面提供完整歷史的檢視。</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/fear-greed-index-30-day-history-chart-1280.webp\" width=\"1280\" height=\"315\" alt=\"30 天分頁的恐懼與貪婪歷史走勢圖：每日折線疊在五個彩色區間色帶上，上方顯示最高 · 最低 · 平均\"><figcaption>本頁的歷史走勢圖停在預設的 30 天分頁：每天一個 CMC 每日數值，最後一點為目前的數值，五個區間則以色帶呈現在折線後方。</figcaption></figure>\n\n<h2 id=\"three-ways-traders-use-it\">交易者的三種用法</h2>\n<ul>\n<li><b>當作逆向訊號：</b>有些投資人把長期極度恐懼視為可以考慮逐步累積的時機，例如透過 <a href=\"/tw/dca-crypto-strategy-guide\">DCA 定期定額計畫</a>；把極度貪婪視為可以部分獲利了結或收緊風險的時機，而不是加碼<a href=\"/tw/what-is-leverage-in-crypto-trading\">槓桿</a>。這並沒有任何保證：在 2022年的熊市期間，情緒有大半年都停留在恐懼區間，比特幣的價值卻下跌了約三分之二。</li>\n<li><b>當作現有策略的過濾條件：</b>許多交易者只在情緒未處於極端時，才採用自己系統給出的進場訊號，以避免在情緒化的高點買進。</li>\n<li><b>當作紀律檢查：</b>如果您發現自己偏偏在指數高於 80 時特別想買進，那正是該自問的時刻：您是在分析，還是在跟著群眾走。</li>\n</ul>\n\n<h2 id=\"limitations\">限制</h2>\n<p>這是衡量<b>情緒</b>的指標，而不是衡量價值的指標。它的大部分輸入資料反映的是已經發生的事，所以具有落後性；它以市值最大的幣種為基礎，主要是比特幣與以太幣，因此對任何單一山寨幣的參考價值有限；而且它沒有固定的「買進」或「賣出」門檻，在真正的牛市中，市場可能連續數月停留在貪婪區間。請把它當作您自己的分析之外的另一層資訊，切勿當作單獨的訊號。</p>\n<p>另外還有兩項限制很容易被忽略。第一，儀表約每 15 分鐘重新計算一次，但歷史只保留<b>每天一個數值</b>，固定在 00:00 UTC，因此當天的劇烈崩跌或急漲會顯示在儀表上，卻不會在圖表的過往日期留下獨立的標記。第二，社群搜尋與使用者參與度這兩項輸入衡量的是<b>關注度</b>，而不是實際的資金流向，這也是許多交易者會把指數與<a href=\"/tw/what-is-open-interest-crypto-futures\">未平倉量</a>、資金費率等其他衍生性商品數據搭配著看，而不是單獨使用的原因。</p>\n\n<h2 id=\"where-the-numbers-on-this-page-come-from\">本頁數據的來源</h2>\n<p>本頁的每一個數字，都來自 <b>CoinMarketCap</b> 官方的 CMC Crypto Fear and Greed Index API，也就是 Binance 顯示的同一指數。CMC 約每 15 分鐘重新計算一次指數；本站伺服器以相同的節奏在每次 CMC 更新後隨即檢查資料來源，而您開啟的頁面每 5 分鐘會重新整理一次資料，因此儀表通常只比資料來源慢幾分鐘。儀表顯示的是最新數值；比較面板使用 CMC 在 1、7 與 30 天前的每日數值，以及過去 365 天每日數值中的最高與最低值；圖表則繪出每日序列，並以目前的數值作為最後一點。</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/fear-greed-index-full-tool-overview-1280.webp\" width=\"1280\" height=\"848\" alt=\"完整的恐懼與貪婪工具畫面：附更新時間與 CoinMarketCap 資料來源的儀表、含 1 年高低點的比較面板、五區間圖例與歷史走勢圖\"><figcaption>完整的工具畫面：儀表顯示最新數值及其更新時間與 CoinMarketCap 資料來源，面板比較昨天、上週、上個月與 1 年高低點，圖表則在 7 天、30 天或 1 年分頁繪出歷史走勢。</figcaption></figure>\n<p>本頁不會調整或平滑資料來源的數字。如果資料來源超過 2 小時沒有發布新數值，儀表下方會出現琥珀色提示，讓您知道目前看到的是較舊的數值。如果 CoinMarketCap 暫時沒有回應，頁面會改用 alternative.me 的指數，並明確標示這是暫時的資料來源，其數值可能與 Binance 不同；如果所有資料來源都無法連線，頁面會顯示錯誤訊息，而不是猜測的數字。</p>\n<p>文字標籤（恐懼、貪婪等）依照 CMC 自己的分類：0–19 極度恐懼、20–39 恐懼、40–59 中立、60–79 貪婪、80–100 極度貪婪；儀表上的顏色、圖表的色帶與圖例都使用完全相同的這五個區間，因此標籤與顏色永遠指向同一個區間。</p>\n<p>還有一點值得知道：有好幾個加密貨幣指數都叫恐懼與貪婪指數，包括本頁先前使用的 alternative.me 指數。它們各有自己的輸入資料與區間界線，所以同一天可能給出不同的數字，過去一年這兩者平均相差約 7.7 點。如果您要與 Binance 上的數字比較，請對照 CMC 的指數，也就是本頁所顯示的這一個。</p>\n\n<h2 id=\"how-it-differs-from-cnn-s-fear-amp-greed-index\">與 CNN 恐懼與貪婪指數有何不同</h2>\n<p>CNN 發布了一個同名的指數，衡量的是<b>美國股市</b>，由七項截然不同的輸入資料構成：賣權／買權比率、VIX 波動率指數、垃圾債券需求、S&amp;P 500 動能、市場廣度、避險需求與股價強度。兩者無法互相替代；本頁只追蹤加密貨幣版本。</p>\n\n<h2 id=\"sentiment-and-your-trading-costs\">市場情緒與您的交易成本</h2>\n<p>極端的數值通常伴隨著交易量暴增，您支付的手續費也會跟著暴增。無論市場是恐懼還是貪婪，您在已綁定的交易所所支付的手續費，仍有一部分會<b>透過 BackComTrader 以返佣的形式回到您手中</b>。各交易所的比例請見<a href=\"/tw/exchange\">提供返佣的加密貨幣交易所清單</a>。</p>\n<p>情緒化的階段通常也代表交易更頻繁，而每多一筆交易，帳單就多一分：手續費是確定的，獲利卻不是。先在看儀表之前就固定好每筆交易的風險，就能避免群眾的情緒把您推向過大的倉位；<a href=\"/tw/crypto-position-size-calculator-guide\">加密貨幣倉位大小指南</a>附有範例，說明計算公式。</p>",
+ "faq": {
+  "id": "cau-hoi-thuong-gap",
+  "h2": "常見問題",
+  "items": [
+   {
+    "q": "指數多久更新一次？",
+    "a": "CoinMarketCap 約每 15 分鐘全天候重新計算一次指數。本站伺服器會在 CMC 發布後隨即取得每個新數值，開啟中的頁面則每 5 分鐘重新整理一次，因此您看到的數字通常只比資料來源慢幾分鐘。更新時間顯示在儀表正下方。"
+   },
+   {
+    "q": "適用於 Forex 或股票嗎？",
+    "a": "不適用。這項指數專屬於加密貨幣市場。美股有 CNN 發布的同名指數，但計算方法不同；Forex 則沒有廣為認可的同類指數。"
+   },
+   {
+    "q": "數值多少時該買進？",
+    "a": "沒有固定的門檻。長期處於極度恐懼，歷史上常與市場底部同時出現，但「常常」不等於「一定」：2022 年市場情緒連續數月停留在恐懼區間，價格仍持續下跌。這項指數僅供參考，不構成投資建議；請結合您自己的分析與倉位大小管理。"
+   },
+   {
+    "q": "為什麼這裡的數字和其他網站不一樣？",
+    "a": "多個加密貨幣指數使用相同的名稱，但各自的輸入資料與區間界線不同，例如本頁先前使用的 alternative.me 指數，過去一年與 CMC 的數值平均相差約 7.7 點。本頁的數字是 CoinMarketCap 的 CMC Crypto Fear and Greed Index，與 Binance 顯示的是同一指數，所以若要與 Binance 核對，請以 CMC 的指數為準。"
+   },
+   {
+    "q": "可以查看超過 30 天的歷史嗎？",
+    "a": "可以。圖表預設顯示 30 天；點選 1 年分頁可查看整整一年，點選 7 天則可查看最近一週。比較面板也列出附有日期的 1 年高點與低點。如果您需要更長的資料序列來做研究，CoinMarketCap 上的指數頁面提供完整歷史的檢視。"
+   },
+   {
+    "q": "今日加密貨幣恐懼與貪婪指數是多少？",
+    "a": "本頁最上方儀表中的大數字，就是最新的 CMC Crypto Fear and Greed Index 數值，更新時間 (UTC+7) 顯示在它的正下方。這與 Binance 顯示的是同一指數，所以兩者通常一致，只有在其中一邊尚未取得最新更新時才會出現差異。儀表旁的面板另外提供昨天、上週與上個月的數值供您比較。"
+   },
+   {
+    "q": "過去一年的最高與最低數值是多少？",
+    "a": "儀表旁的比較面板列出 1 年高點與 1 年低點及其日期，取自 CMC 過去 365 天的每日數值（不含即時數值），與 CoinMarketCap 自家頁面的呈現方式相同。把圖表切換到 1 年分頁，就能看出這些點落在一年中的哪個位置；圖表標題列也會顯示平均值。"
+   }
+  ]
+ },
+ "app": {
+  "eyebrow": "BackComTrader App",
+  "title": "每天追蹤您的返佣",
+  "text": "每一筆返佣都可依經紀商與日期查看。在同一處管理您的錢包與提領。",
+  "cta": "開啟 BackComTrader App",
+  "href": "/app/register"
+ },
+ "more": {
+  "title": "更多工具",
+  "items": [
+   {
+    "href": "/tw/tools/forex-market-hours",
+    "label": "Forex 市場時段",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z\"></path><path d=\"M12 7v5l3 2\"></path></svg>"
+   },
+   {
+    "href": "/tw/tools/position-size-calculator",
+    "label": "倉位大小計算機",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h12v18H6z\"></path><path d=\"M9 7h6\"></path><path d=\"M9 11h.01\"></path><path d=\"M12 11h.01\"></path><path d=\"M15 11h.01\"></path><path d=\"M9 14.5h.01\"></path><path d=\"M12 14.5h.01\"></path><path d=\"M15 14.5h.01\"></path><path d=\"M9 18h6\"></path></svg>"
+   },
+   {
+    "href": "/tw/tools/economic-calendar",
+    "label": "財經日曆",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v15H4z\"></path><path d=\"M8 3v4\"></path><path d=\"M16 3v4\"></path><path d=\"M4 10h16\"></path><path d=\"M8 14h3\"></path><path d=\"M8 17h6\"></path></svg>"
+   },
+   {
+    "href": "/tw/tools/candlestick-patterns",
+    "label": "K 線型態",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 3v3\"></path><path d=\"M8 15v6\"></path><path d=\"M16 4v5\"></path><path d=\"M16 17v3\"></path><path d=\"M5 6h6v9H5z\"></path><path d=\"M13 9h6v8h-6z\"></path></svg>"
+   },
+   {
+    "href": "/tw/so-sanh-hoan-phi-cac-san",
+    "label": "經紀商返佣比較",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"></path><path d=\"M6 17v-6\"></path><path d=\"M11 17V6\"></path><path d=\"M16 17v-9\"></path><path d=\"M20 17v-3\"></path></svg>"
+   },
+   {
+    "href": "/tw/tools/account-checker",
+    "label": "帳戶查詢",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>"
+   }
+  ],
+  "all": {
+   "label": "查看所有工具",
+   "href": "/tw/tools"
+  }
+ },
+ "toc": {
+  "label": "目錄",
+  "items": [
+   {
+    "href": "#how-to-use",
+    "label": "如何解讀加密貨幣恐懼與貪婪指數"
+   },
+   {
+    "href": "#what-is-the-fear-amp-greed-index",
+    "label": "什麼是恐懼與貪婪指數？"
+   },
+   {
+    "href": "#how-is-it-calculated",
+    "label": "指數如何計算？"
+   },
+   {
+    "href": "#how-to-read-the-gauge",
+    "label": "如何解讀儀表"
+   },
+   {
+    "href": "#crypto-fear-amp-greed-index-history-since-2018",
+    "label": "加密貨幣恐懼與貪婪指數歷史走勢"
+   },
+   {
+    "href": "#three-ways-traders-use-it",
+    "label": "交易者的三種用法"
+   },
+   {
+    "href": "#limitations",
+    "label": "限制"
+   },
+   {
+    "href": "#where-the-numbers-on-this-page-come-from",
+    "label": "本頁數據的來源"
+   },
+   {
+    "href": "#how-it-differs-from-cnn-s-fear-amp-greed-index",
+    "label": "與 CNN 恐懼與貪婪指數有何不同"
+   },
+   {
+    "href": "#sentiment-and-your-trading-costs",
+    "label": "市場情緒與您的交易成本"
+   }
+  ]
+ }
+}

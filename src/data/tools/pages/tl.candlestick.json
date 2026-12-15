@@ -1,0 +1,210 @@
+{
+ "title": "Cheat Sheet ng mga Candlestick Pattern: 44 Pattern | BackComTrader",
+ "description": "Interactive na cheat sheet ng mga candlestick pattern: 44 candle at 9 chart pattern bilang mga flashcard, bawat isa ay may halimbawang chart, entry, stop loss at target.",
+ "crumbs": [
+  {
+   "label": "Home",
+   "href": "/tl"
+  },
+  {
+   "label": "Tools",
+   "href": "/tl/tools"
+  },
+  {
+   "label": "Mga Candlestick Pattern — 44 Candlestick at 9 Chart Pattern na Flashcard",
+   "href": null
+  }
+ ],
+ "crumbAria": "Tools",
+ "h1": "Mga Candlestick Pattern — 44 Candlestick at 9 Chart Pattern na Flashcard",
+ "badge": "",
+ "lead": "Matutong bumasa ng 44 Japanese candlestick pattern at 9 chart pattern gamit ang mga flashcard: may halimbawang chart, entry, stop loss at take profit ang bawat isa.",
+ "howto": {
+  "label": "Paano Gamitin",
+  "href": "#how-to-use"
+ },
+ "toolAttr": "candlestick-patterns",
+ "guide": {
+  "id": "how-to-use",
+  "h2": "Paano Gamitin ang mga Flashcard ng Candlestick Pattern",
+  "intro": [
+   "<p>Inilalatag ng deck ang 44 Japanese candlestick pattern at 9 chart pattern bilang mga flip card: pumili ng grupo, maghanap ayon sa pangalan, saka magbukas ng anumang card para makita ang halimbawang chart na may naka-drawing nang entry, stop loss at take profit. Mas tumatatak ang isang grupo kada session, sampu hanggang labinlimang minuto bawat beses, kaysa sa pag-scroll sa lahat ng 53.</p>"
+  ],
+  "steps": [
+   {
+    "num": "01",
+    "h3": "Pumili ng Grupo ng Pattern",
+    "html": "<p>Gamitin ang anim na button sa itaas ng grid: <strong>Lahat</strong>, <strong>Bullish na reversal</strong>, <strong>Bearish na reversal</strong>, <strong>Pagpapatuloy</strong>, <strong>Pag-aalinlangan</strong> at <strong>Mga chart pattern</strong>. Ang numero sa tabi ng bawat label ay ang dami ng card sa grupong iyon: 16, 16, 6, 6 at 9.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-1-filter-bullish-reversal-1280.webp",
+    "alt": "Candlestick deck na may napiling button na Bullish na reversal 16; naka-outline bilang hakbang 1 ang anim na button ng grupo sa itaas ng mga card na Hammer, Inverted Hammer at Bullish Engulfing",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "02",
+    "h3": "Maghanap Ayon sa Pangalan o Palayaw",
+    "html": "<p>Mag-type sa kahon na <strong>Maghanap ng mga pattern…</strong>. Gumagana ang mga karaniwang pangalan (\"engulfing\", \"shooting star\"), pati ang mga karaniwang palayaw tulad ng \"Pinocchio bar\", \"rickshaw man\", \"M pattern\" o \"gap up\". Umiiral pa rin ang filter ng grupo, kaya bumalik sa <strong>Lahat</strong> kung walang lumabas.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-2-search-pinocchio-bar-1280.webp",
+    "alt": "Search box na may nakasulat na Pinocchio bar, naka-outline bilang hakbang 2; ang mga card na Bullish Pin Bar at Bearish Pin Bar na lang ang ipinapakita ng grid",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "03",
+    "h3": "Basahin ang Harap ng Card",
+    "html": "<p>Ipinapakita ng bawat card ang tag ng grupo nito, drawing ng pattern (iginuguhit bilang price line ang mga chart pattern, na may putol-putol na dilaw na neckline), ang pangalan sa English at ang pangalan sa Filipino sa ilalim nito. Ang tatlong bar ay nagre-rate ng reliability mula 1 hanggang 3: relatibong paghatol kung gaano kahusay na naidokumento ang pattern, hindi win rate.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-3-inverted-hammer-card-front-1280.webp",
+    "alt": "Card ng Inverted Hammer na naka-outline bilang hakbang 3: tag na Bullish na reversal, drawing ng candle, mga pangalan sa English at Filipino, dalawa sa tatlong reliability bar ang naka-ilaw",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "04",
+    "h3": "Buksan ang Halimbawang Chart",
+    "html": "<p>Mag-click sa card (<strong>Tingnan ang chart at gabay</strong>) para buksan ang detail view. Para sa mga candlestick pattern, ipinapakita ng chart ang trend na nauna, ang pattern na nakakahon sa putol-putol na outline at ang mga candle na sumunod; ang mga chart pattern ay iginuguhit nang buo kasama ang mga trendline o ang <strong>Neckline</strong>. Ang mga pattern na may direksyon ay may mga linya ring <strong>Entry</strong>, <strong>Stop loss</strong> at <strong>Take profit</strong>.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-4-bullish-pin-bar-example-chart-1280.webp",
+    "alt": "Detail view ng Bullish Pin Bar, kilala rin bilang Pinocchio bar, na ang halimbawang chart ay naka-outline bilang hakbang 4 kasama ang mga linya ng entry, stop loss at take profit",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "05",
+    "h3": "Sundan ang Trade Plan",
+    "html": "<p>Sa ibaba ng chart makikita mo ang <strong>Halimbawa</strong>, <strong>Paano ito makikilala</strong>, <strong>Ano ang ibig sabihin nito</strong>, apat na hakbang ng <strong>Paano ito i-trade</strong> at isang kahon na <strong>Mag-ingat</strong> kung saan madalas pumapalya ang pattern; ang mga card na may karaniwang palayaw ay may dagdag na linyang <strong>Kilala rin bilang</strong> sa ilalim ng pangalan. Isara ito gamit ang × button, ang Esc key o sa pag-click sa labas.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-5-bullish-pin-bar-trade-plan-1280.webp",
+    "alt": "Ibabang kalahati ng detail view ng Bullish Pin Bar na naka-outline bilang hakbang 5: Halimbawa, Paano ito makikilala, Ano ang ibig sabihin nito, apat na hakbang ng Paano ito i-trade at Mag-ingat",
+    "w": "1280",
+    "h": "800"
+   }
+  ],
+  "tipsLabel": "Mga Tip",
+  "tips": "<li>Pang-reference na signal ang pattern, hindi order: kailangan ng mga reversal pattern ng naunang trend at ng malinaw na level kung saan puwedeng bumaligtad ang presyo, kaya suriin ang konteksto gamit ang <a href=\"/tl/how-to-draw-trendlines-forex-guide\">mga trendline</a> at hintayin na mag-close ang susunod na candle sa direksyon mo.</li><li>Sukatin ang layo mula entry hanggang sa linya ng <strong>Stop loss</strong> sa card at ilagay ito sa <a href=\"/tl/tools/position-size-calculator\">position size calculator</a>, para tumugma ang lot size sa risk kada trade mo sa halip na hula lang.</li><li>May sariling link ang bawat card: idagdag ang #nen- at ang code ng card sa address ng page. Agad na bubuksan ng <a href=\"/tl/tools/candlestick-patterns#nen-harami-tang\">link na ito</a> ang Bullish Harami, na madaling gamitin para ibahagi ang isang pattern sa kasama mong nag-aaral.</li>"
+ },
+ "tocTitle": "Talaan ng Nilalaman",
+ "article": "<h2 id=\"what-are-japanese-candlestick-patterns\">Ano ang mga Japanese Candlestick Pattern?</h2>\n<p>Pinagsasama ng bawat candle ang apat na presyo mula sa isang yugto ng panahon — ang <b>open</b>, <b>close</b>, <b>high</b> at <b>low</b> — sa isang hugis na mababasa mo sa isang sulyap: ang <b>body</b> ay mula open hanggang close, at ipinapakita ng mga <b>wick</b> kung gaano kalayo ang narating ng presyo bago ito bumalik. Ang berdeng candle ay nag-close sa itaas ng open nito; ang pula ay nag-close sa ibaba. Ang candlestick pattern ay isa o ilang magkakatabing candle na bumubuo ng hugis na paulit-ulit na may kahulugan — itinatala nito ang <b>paghihilahan ng mga buyer at seller</b> sa panahong iyon.</p>\n<p>Nagmula ang paraang ito sa kalakalan ng bigas sa Japan noong ika-18 siglo at nakarating sa mga Western market sa pamamagitan ni Steve Nison noong 1991. Ngayon, ito na ang default na wika ng chart sa bawat platform, mula MetaTrader hanggang TradingView.</p>\n<p>Dahil iniingatan ng bawat candle ang lahat ng apat na presyo, mas marami ang sinasabi sa iyo ng <b>candlestick chart</b> kaysa sa line chart na nagdurugtong lang ng mga close: sa isang sulyap, makikita mo kung gaano kalayo ang tinakbo ng presyo sa yugto, kung saan ito itinulak pabalik, at kung aling panig ang may kontrol sa close.</p>\n\n<h2 id=\"how-to-read-a-candlestick-pattern-in-four-steps\">Paano Basahin ang Candlestick Pattern sa Apat na Hakbang</h2>\n<p>Pare-pareho ang pagbasa sa bawat card sa candle flashcard deck na ito: apat na tanong, sa ganitong pagkakasunod. Kapag may nilaktawan ka, madaling mabasa nang mali kahit ang pattern na mukhang galing sa libro.</p>\n<ol>\n<li><b>Sinasabi ng body kung sino ang nanalo sa yugto.</b> Ang mahabang body ay nangangahulugang isang panig ang nangibabaw mula open hanggang close; ang napakaliit na body (Doji, Spinning Top) ay nangangahulugang halos magkapantay ang kinalabasan ng mga buyer at seller.</li>\n<li><b>Sinasabi ng mga wick kung saan tinanggihan ang presyo.</b> Ang mahabang lower wick ay nangangahulugang ibinaba ang presyo at saka binili pabalik pataas; ang mahabang upper wick ay nangangahulugang ibinenta ito pabalik pababa mula sa mas matataas na level.</li>\n<li><b>Ang lokasyon ang nagpapasya ng kahulugan.</b> Ang parehong hugis sa dulo ng pagbaba at mismong nasa support ay dapat bigyang-pansin; sa gitna ng sideways na range, halos wala itong ibig sabihin.</li>\n<li><b>Kinukumpirma o kinakansela ito ng susunod na candle.</b> Nabibilang lang ang bullish na pattern kapag nag-close ang sumunod na candle sa itaas ng high ng pattern; ang bearish naman kapag nag-close ito sa ibaba ng low ng pattern.</li>\n</ol>\n<p>Kunin ang <b>Hammer</b>: ang maliit na body malapit sa itaas ay nagpapakitang nabawi ng mga buyer ang kontrol pagsapit ng close; ang lower wick na hindi bababa sa dalawang beses ng body ay nagpapakitang malakas na itinulak ng mga seller at tinanggihan sila; lumilitaw ito pagkatapos ng pagbaba, nakapatong sa support; at nag-close ang susunod na candle sa itaas ng high ng Hammer. Kapag nagsama ang apat na ito, nagiging bullish na signal itong dapat pag-isipan — kung walang kumpirmasyon, candle lang itong may mahabang buntot. Binabasa ang bullish na pin bar sa eksaktong parehong apat na hakbang; ipinapaliwanag sa FAQ sa ibaba kung paano naiiba ang dalawa. Para sa higit pa tungkol sa pagbasa ng price structure, tingnan ang <a href=\"/tl/blog/technical-analysis\">mga gabay sa technical analysis</a>.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/candlestick-patterns-hammer-chart-and-identification-1280.webp\" width=\"1280\" height=\"959\" alt=\"Detail view ng Hammer sa flashcard deck: halimbawang chart na may mga linya ng entry, stop loss at take profit, at ang mga tala na Paano ito makikilala at Ano ang ibig sabihin nito\"><figcaption>Ang card ng Hammer: maliit na body malapit sa itaas at mahabang lower wick pagkatapos ng pagbaba, na ang stop loss ay nasa ibaba lang ng dulo ng wick.</figcaption></figure>\n\n<h2 id=\"what-is-in-this-deck\">Ano ang Laman ng Deck na Ito?</h2>\n<p>53 card sa limang grupo, na puwedeng i-filter gamit ang mga button sa itaas ng tool:</p>\n<ul>\n<li><b>Bullish na reversal (16)</b> — lumilitaw sa ilalim ng downtrend: Hammer, Bullish Engulfing, Morning Star, Three White Soldiers.</li>\n<li><b>Bearish na reversal (16)</b> — lumilitaw sa tuktok ng uptrend: Shooting Star, Bearish Engulfing, Evening Star, Three Black Crows.</li>\n<li><b>Pagpapatuloy (6)</b> — humihinto at nagpapatuloy ang trend: Rising at Falling Three Methods, Rising at Falling Window, Mat Hold.</li>\n<li><b>Pag-aalinlangan (6)</b> — hindi pa nakakapagpasya ang market: ang mga variant ng Doji at ang Spinning Top.</li>\n<li><b>Mga chart pattern (9)</b> — binubuo ng maraming candle sa loob ng mga araw o linggo: Head and Shoulders, Double Top at Bottom, Ascending at Descending Triangle, mga Flag, Pennant.</li>\n</ul>\n<p>May <b>reliability rating na 1–3 bar</b> ang bawat card. Isa itong relatibong paghatol batay sa kung gaano kahusay na naidokumento ang pattern at kung gaano ito kadalas pumalya sa praktika — hindi ito probability ng panalo.</p>\n\n<h2 id=\"other-names-you-will-see-for-common-patterns\">Iba Pang Pangalan na Makikita Mo para sa mga Karaniwang Pattern</h2>\n<p>Maraming pattern ang may higit sa isang pangalan depende sa aklat, platform o trading community kung saan ka natuto. Ipinapakita ng talahanayan ang mga pangalan sa mga card kasama ang mga palayaw na pinakamalamang mong makasalubong, at ang nakalista lang ay mga pangalang ginagamit ng mga kilalang sanggunian para sa eksaktong pattern na iyon. Gumagana rin sa search box ng deck ang bawat palayaw sa huling column, at kapag binuksan ang card, makikita ito sa linyang \"Kilala rin bilang\" sa ilalim ng pangalan ng pattern.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/candlestick-patterns-double-top-also-known-as-m-pattern-1280.webp\" width=\"1280\" height=\"764\" alt=\"Detail view ng Double Top na may linyang Kilala rin bilang: M pattern sa ilalim ng pangalan, at ang neckline, entry, stop loss at take profit na iginuhit sa chart\"><figcaption>Kapag binuksan ang card ng Double Top, makikita ang palayaw nitong M pattern sa linyang \"Kilala rin bilang\" mismo sa ilalim ng pangalan.</figcaption></figure>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>Pangalan sa card</th><th>Tinatawag ding</th></tr>\n</thead>\n<tbody>\n<tr><td>Bullish / Bearish na Pin Bar</td><td>Pinocchio bar — \"nagsisinungaling\" ang mahabang wick tungkol sa kung saan papunta ang presyo</td></tr>\n<tr><td>Doji na Mahahaba ang Paa</td><td>Rickshaw man (sa mahigpit na kahulugan, isang long-legged doji na ang open at close ay nasa malapit sa gitna ng range, gaya ng iginuhit sa card na ito)</td></tr>\n<tr><td>Piercing Line</td><td>Piercing pattern</td></tr>\n<tr><td>Rising / Falling Window</td><td>Gap up / gap down</td></tr>\n<tr><td>Dobleng Tuktok / Dobleng Ilalim</td><td>M pattern / W pattern</td></tr>\n<tr><td>Ulo at mga Balikat / Baligtad na Ulo at mga Balikat</td><td>Head and shoulders top / head and shoulders bottom</td></tr>\n</tbody>\n</table></div>\n<p>May mga pangalang may larawang sulit tandaan: ang Harami ay Japanese para sa \"buntis\", dahil hawak ng malaking unang candle ang maliit na pangalawa sa loob ng body nito.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/candlestick-patterns-bullish-harami-example-chart-1280.webp\" width=\"1280\" height=\"725\" alt=\"Detail view ng Bullish Harami: mahabang pulang candle na sinusundan ng maliit na berdeng candle na ang body ay nasa loob nito, nakakahon sa putol-putol na outline\"><figcaption>Sa card ng Bullish Harami, ganap na nasa loob ng mahabang pulang body na nauna ang maliit na berdeng body, at doon nagmula ang pangalang \"buntis\".</figcaption></figure>\n\n<h2 id=\"why-does-the-same-pattern-work-one-day-and-fail-the-next\">Bakit Gumagana ang Parehong Pattern Isang Araw at Pumapalya sa Susunod?</h2>\n<p>Walang halaga ang pattern sa sarili nito — nasa <b>konteksto</b> lang ito may halaga. Ang Hammer sa dulo ng downtrend, nakapatong sa support pagkatapos ng ilang araw na bentahan, ay sulit tingnan; ang parehong candle sa gitna ng sideways na range ay halos walang ibig sabihin. Apat na bagay ang nagpapasya kung gaano kahalaga ang isang pattern:</p>\n<ul>\n<li><b>Ang naunang trend</b> — kailangan ng reversal pattern ng trend na babaligtarin; kung wala, walang babaligtarin.</li>\n<li><b>Lokasyon</b> — mas mabigat ang timbang ng pattern na nasa support o resistance, sa isang <a href=\"/tl/how-to-draw-trendlines-forex-guide\">trendline</a> o sa matibay na <a href=\"/tl/fibonacci-retracement-forex-how-to-draw-levels\">Fibonacci level</a> kaysa sa nasa bukas na espasyo.</li>\n<li><b>Timeframe</b> — mas maaasahan ang mga pattern sa daily at 4-hour chart kaysa sa 1-minute chart, kung saan nilulunod ng ingay ang signal.</li>\n<li><b>Kumpirmasyon</b> — dapat i-trade ang karamihan ng pattern pagkatapos lang mag-close ang susunod na candle sa inaasahang direksyon. Ang pagpasok nang isang candle nang maaga para \"saluhin ang ilalim\" ang pinakakaraniwang paraan ng pagkalugi sa candlestick.</li>\n</ul>\n<p class=\"bct-tip\">Minamarkahan ng seksyong \"paano ito i-trade\" sa bawat card ang entry, stop-loss at target sa mismong halimbawang chart — pansinin na laging nasa <b>labas</b> ng pattern ang stop (sa ibaba ng wick para sa mga bullish na setup, sa itaas nito para sa mga bearish), dahil kapag nalampasan ng presyo ang level na iyon, bigo na ang pattern.</p>\n\n<h2 id=\"how-to-trade-a-candlestick-pattern-properly\">Paano I-trade nang Wasto ang Candlestick Pattern</h2>\n<ul>\n<li><b>Pumasok</b> sa close ng confirmation candle, hindi sa sandaling lumitaw ang pattern.</li>\n<li><b>Stop-loss</b> sa lampas ng dulo ng pattern, dagdag ang ilang pip na buffer para sa spread — tingnan ang <a href=\"/tl/how-to-set-stop-loss-invalidation-atr\">paano maglagay ng stop loss sa invalidation point</a>.</li>\n<li><b>Target</b> ang pinakamalapit na support o resistance, o minimum na reward-to-risk na 1:1.5 — hindi sulit i-trade ang pinakamahusay na pattern sa mundo kung masyadong malapit ang target.</li>\n<li><b>Position size</b> mula sa layo ng stop at isang takdang porsyento ng risk ng account mo — gamitin ang <a href=\"/tl/tools/position-size-calculator\">position size calculator</a> sa halip na manghula, at panatilihing alinsunod sa <a href=\"/tl/forex-money-management-1-percent-rule-lot-size\">1% rule</a> ang risk kada trade.</li>\n<li><b>Huwag pumasok bago mismo ang malalaking release</b> — kayang burahin ng NFP o CPI print ang anumang candlestick pattern; tingnan muna ang <a href=\"/tl/tools/economic-calendar\">economic calendar</a>.</li>\n</ul>\n\n<h2 id=\"four-common-mistakes\">Apat na Karaniwang Pagkakamali</h2>\n<ul>\n<li>Pagtuklas ng mga pattern sa kung saan-saan sa chart nang hindi tinatanong kung \"ano ang trend bago nito?\"</li>\n<li>Pagpasok sa mismong sandaling nabubuo ang pattern, nang hindi naghihintay ng kumpirmasyon.</li>\n<li>Paglalagay ng stop ayon sa halaga sa dolyar sa halip na ayon sa istruktura ng pattern — at na-stop out bago pa gumalaw ang presyo sa tamang direksyon.</li>\n<li>Pagmemorya ng limampung pattern nang hindi kailanman sinusubukan sa sarili mong market. Pumili ng lima hanggang pito, itala ang limampung paglitaw ng bawat isa, at panatilihin lang ang mga nagpapakita ng tunay na edge para sa iyo.</li>\n</ul>\n\n<h2 id=\"candlestick-patterns-vs-chart-patterns\">Candlestick Pattern Laban sa Chart Pattern</h2>\n<p>Nabubuo ang mga candlestick pattern (Hammer, Engulfing, Doji…) sa loob ng isa hanggang tatlong candle at nagbibigay ng <b>panandaliang</b> signal, kadalasan para sa susunod na ilang candle. Nabubuo ang mga chart pattern (Head and Shoulders, Double Bottom, mga Triangle…) sa loob ng dose-dosenang candle at nagbibigay ng <b>nasusukat</b> na price target — halimbawa ang taas ng Head and Shoulders na ipinroyekto pababa mula sa neckline. Karaniwang ginagamit ng mga trader ang mga chart pattern para piliin ang direksyon at ang zone, saka ang mga candlestick pattern para itiyempo ang eksaktong entry.</p>\n\n<h2 id=\"how-to-actually-learn-them-with-flashcards\">Paano Talagang Matutunan ang mga Ito Gamit ang mga Flashcard</h2>\n<p>Huwag subukang imemorya ang lahat ng 53 nang sabay-sabay. Bawat araw, mag-filter ng isang grupo, buksan ang bawat card, ilarawan ang pattern sa sarili mong mga salita bago basahin ang mga tala ng pagkilala, saka magbukas ng totoong chart at humanap ng tatlong halimbawa ng pattern na iyon mula sa nakaraang buwan. Pagkalipas ng isang linggo, makikilala mo na ang mga ito sa chart nang hindi nag-iisip — at doon natupad ng deck na ito ang trabaho nito.</p>",
+ "faq": {
+  "id": "cau-hoi-thuong-gap",
+  "h2": "Mga Madalas Itanong",
+  "items": [
+   {
+    "q": "Aling mga Candlestick Pattern ang Pinakamaaasahan?",
+    "a": "Ang mga pattern na may maraming candle sa tamang konteksto: pinakamahusay na naidokumento ang Engulfing, Morning at Evening Star, at Three White Soldiers / Three Black Crows. Ang mga pattern na may iisang candle, tulad ng Doji, ay senyales ng pag-aalinlangan, hindi entry signal."
+   },
+   {
+    "q": "Gumagana ba ang mga Candlestick Pattern sa Crypto at Stocks?",
+    "a": "Oo. Inilalarawan ng mga candle ang gawi ng pagbili at pagbebenta, kaya naaangkop ang mga ito sa anumang market na may volume. Tandaan na 24/7 ang trading ng crypto, kaya nagsasara ang daily candle nito sa 00:00 UTC, hindi tulad ng Forex na nagsasara ayon sa oras ng New York."
+   },
+   {
+    "q": "Anong Timeframe ang Dapat Kong Gamitin?",
+    "a": "Magsimula sa 4-hour at daily chart. Habang mas maliit ang timeframe, mas mataas ang rate ng maling signal dahil sa ingay; maraming intraday trader ang pumipili pa rin ng direksyon sa H4 bago bumaba sa H1 o M15 para sa entry."
+   },
+   {
+    "q": "Kailangan Ko Rin Ba ng mga Indicator?",
+    "a": "Hindi naman kailangan, pero nasasala ng volume, mga trendline at mga support/resistance zone ang maraming maling pattern. Popular na kombinasyon ang RSI divergence kasabay ng reversal pattern."
+   },
+   {
+    "q": "Ina-update Ba ang Deck?",
+    "a": "Oo. Kapag may idinagdag na pattern, awtomatikong nag-a-update ang mga bilang sa mga filter button at sa gabay na ito mula sa datos ng tool."
+   },
+   {
+    "q": "Ano ang Pagkakaiba ng Pin Bar at Hammer?",
+    "a": "Magkamukha sila at maraming trader ang gumagamit sa mga pangalan nang palitan; nasa mga panuntunan ang pagkakaiba. Ang Hammer ay isang Japanese candlestick pattern: maliit na body malapit sa itaas, lower shadow na hindi bababa sa dalawang beses ng body, at dapat itong lumitaw pagkatapos ng pagbaba. Ang pin bar naman ay termino sa price action: kumukuha ang wick ng hindi bababa sa dalawang-katlo ng buong candle at dapat malinaw na lumabas lampas sa mga nakapaligid na candle. Ang Hammer na sapat ang haba ng wick at lumalabas lampas sa mga nakapaligid na candle ay isa ring bullish na pin bar, at ang Shooting Star sa tuktok ang bearish na katumbas. Sa alinmang kaso, pareho ang trade: hintayin ang kumpirmasyon at ilagay ang stop sa lampas ng dulo ng wick."
+   },
+   {
+    "q": "Pareho Ba ang Harami at Inside Bar?",
+    "a": "Hindi eksakto. Body lang ang pinaghahambing ng Harami: nasa loob ng body ng unang candle ang body ng pangalawang candle, at maaaring lumabas ang mga wick nito. Mas mahigpit ang inside bar tungkol sa range: ang buong pangalawang candle, high at low, ay nasa loob ng high at low ng una. Maraming inside bar ang Harami rin, pero hindi lahat ng Harami ay inside bar — at pareho silang babala na humihinto ang momentum, hindi mga kumpirmadong reversal."
+   }
+  ]
+ },
+ "app": {
+  "eyebrow": "BackComTrader App",
+  "title": "Subaybayan ang mga Rebate Mo Araw-araw",
+  "text": "Makikita ang bawat rebate ayon sa broker at ayon sa araw. Pamahalaan ang wallet at mga withdrawal mo sa iisang lugar.",
+  "cta": "Buksan ang BackComTrader App",
+  "href": "/app/register"
+ },
+ "more": {
+  "title": "Iba Pang Tool",
+  "items": [
+   {
+    "href": "/tl/tools/forex-market-hours",
+    "label": "Oras ng Forex Market",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z\"></path><path d=\"M12 7v5l3 2\"></path></svg>"
+   },
+   {
+    "href": "/tl/tools/position-size-calculator",
+    "label": "Position Size Calculator",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h12v18H6z\"></path><path d=\"M9 7h6\"></path><path d=\"M9 11h.01\"></path><path d=\"M12 11h.01\"></path><path d=\"M15 11h.01\"></path><path d=\"M9 14.5h.01\"></path><path d=\"M12 14.5h.01\"></path><path d=\"M15 14.5h.01\"></path><path d=\"M9 18h6\"></path></svg>"
+   },
+   {
+    "href": "/tl/tools/economic-calendar",
+    "label": "Economic Calendar",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v15H4z\"></path><path d=\"M8 3v4\"></path><path d=\"M16 3v4\"></path><path d=\"M4 10h16\"></path><path d=\"M8 14h3\"></path><path d=\"M8 17h6\"></path></svg>"
+   },
+   {
+    "href": "/tl/tools/fear-greed-index",
+    "label": "Fear & Greed Index",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 17a8 8 0 1 1 16 0\"></path><path d=\"M12 17l4-5\"></path><path d=\"M4 17h2\"></path><path d=\"M18 17h2\"></path></svg>"
+   },
+   {
+    "href": "/tl/so-sanh-hoan-phi-cac-san",
+    "label": "Ihambing ang mga Broker Rebate",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"></path><path d=\"M6 17v-6\"></path><path d=\"M11 17V6\"></path><path d=\"M16 17v-9\"></path><path d=\"M20 17v-3\"></path></svg>"
+   },
+   {
+    "href": "/tl/tools/account-checker",
+    "label": "Account Checker",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>"
+   }
+  ],
+  "all": {
+   "label": "Tingnan ang Lahat ng Tool",
+   "href": "/tl/tools"
+  }
+ },
+ "toc": {
+  "label": "Talaan ng Nilalaman",
+  "items": [
+   {
+    "href": "#how-to-use",
+    "label": "Paano Gamitin ang mga Flashcard ng Candlestick Pattern"
+   },
+   {
+    "href": "#what-are-japanese-candlestick-patterns",
+    "label": "Ano ang mga Japanese Candlestick Pattern?"
+   },
+   {
+    "href": "#how-to-read-a-candlestick-pattern-in-four-steps",
+    "label": "Paano Basahin ang Candlestick Pattern sa Apat na Hakbang"
+   },
+   {
+    "href": "#what-is-in-this-deck",
+    "label": "Ano ang Laman ng Deck na Ito?"
+   },
+   {
+    "href": "#other-names-you-will-see-for-common-patterns",
+    "label": "Iba Pang Pangalan na Makikita Mo para sa mga Karaniwang Pattern"
+   },
+   {
+    "href": "#why-does-the-same-pattern-work-one-day-and-fail-the-next",
+    "label": "Bakit Gumagana ang Parehong Pattern Isang Araw at Pumapalya sa Susunod?"
+   },
+   {
+    "href": "#how-to-trade-a-candlestick-pattern-properly",
+    "label": "Paano I-trade nang Wasto ang Candlestick Pattern"
+   },
+   {
+    "href": "#four-common-mistakes",
+    "label": "Apat na Karaniwang Pagkakamali"
+   },
+   {
+    "href": "#candlestick-patterns-vs-chart-patterns",
+    "label": "Candlestick Pattern Laban sa Chart Pattern"
+   },
+   {
+    "href": "#how-to-actually-learn-them-with-flashcards",
+    "label": "Paano Talagang Matutunan ang mga Ito Gamit ang mga Flashcard"
+   }
+  ]
+ }
+}

@@ -1,0 +1,108 @@
+{
+ "locale": "pl",
+ "copy": {
+  "team": "Zespół BackComTrader",
+  "tag": "Bezpłatna konsultacja indywidualna",
+  "title": "Umów bezpłatną konsultację dotyczącą zwrotów",
+  "intro": "Zostaw swoje dane, a pomożemy aktywować zwroty na koncie, na którym już handlujesz.",
+  "close": "Zamknij",
+  "chatTitle": "Wolisz porozmawiać? Napisz do nas bezpośrednio:",
+  "channels": [
+   {
+    "name": "Telegram",
+    "href": "/pl/go/telegram",
+    "icon": "/brand/support/telegram.svg",
+    "newTab": true
+   },
+   {
+    "name": "WhatsApp",
+    "href": "/pl/go/whatsapp",
+    "icon": "/brand/support/whatsapp.svg",
+    "newTab": true
+   },
+   {
+    "name": "E-mail",
+    "href": "mailto:backcomtrader.vn@gmail.com",
+    "icon": null,
+    "newTab": false
+   }
+  ],
+  "trust": [
+   {
+    "val": "10K+",
+    "label": "traderów dołączyło"
+   },
+   {
+    "val": "3",
+    "label": "Brokerzy partnerscy ze zwrotami"
+   }
+  ],
+  "form": {
+   "labels": {
+    "name": "Imię",
+    "email": "E-mail",
+    "phone": "Numer telefonu",
+    "telegram": "Telegram (jeśli masz)",
+    "exchange": "Używany broker lub giełda"
+   },
+   "placeholders": {
+    "name": "Jan Kowalski",
+    "email": "you@email.com",
+    "phone": "+1 555 123 4567",
+    "telegram": "@username",
+    "exchange": "Wybierz brokera lub giełdę"
+   },
+   "exchangeGroups": [
+    {
+     "label": "Brokerzy Forex",
+     "options": [
+      "Exness",
+      "XM",
+      "Vantage",
+      "HFM",
+      "IC Markets",
+      "EC Markets",
+      "VT Markets",
+      "Ultima Markets",
+      "Tickmill",
+      "TMGM"
+     ]
+    },
+    {
+     "label": "Giełdy kryptowalut",
+     "options": [
+      "Binance",
+      "Bybit",
+      "OKX",
+      "BingX",
+      "Bitget",
+      "MEXC",
+      "Gate.io",
+      "KuCoin",
+      "Bitunix"
+     ]
+    }
+   ],
+   "otherExchange": "Inny broker lub giełda",
+   "submit": "Odbierz zwroty",
+   "sending": "Wysyłanie…",
+   "errors": {
+    "required": "Uzupełnij to pole.",
+    "name": "Użyj 1–80 znaków, bez linków.",
+    "email": "Podaj prawidłowy adres e-mail.",
+    "phone": "Numer telefonu musi mieć 6–15 cyfr.",
+    "telegram": "Podaj prawidłową nazwę użytkownika Telegram (do 64 znaków, bez linków).",
+    "exchange": "Wybierz brokera lub giełdę z listy.",
+    "tooFast": "To było bardzo szybko. Naciśnij przycisk jeszcze raz.",
+    "tooMany": "Zbyt wiele prób. Spróbuj ponownie za kilka minut lub napisz do nas bezpośrednio.",
+    "failed": "Nie udało się wysłać danych. Spróbuj ponownie lub napisz do nas bezpośrednio."
+   },
+   "note": {
+    "text": "Wykorzystujemy te dane wyłącznie po to, aby pomóc w sprawie zwrotów.",
+    "link": "Polityka prywatności",
+    "href": "/pl/privacy-policy"
+   }
+  }
+ },
+ "source": "page"
+}

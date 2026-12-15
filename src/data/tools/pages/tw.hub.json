@@ -1,0 +1,247 @@
+{
+ "title": "免費 Forex 工具：財經日曆、手數計算 | BackComTrader",
+ "description": "無須註冊，即可使用 6 款免費 Forex 工具：財經日曆、倉位大小計算機、Forex 市場時段、K 線型態、恐懼與貪婪指數及返佣比率。",
+ "crumbAria": "工具",
+ "crumbs": [
+  {
+   "label": "首頁",
+   "href": "/tw"
+  },
+  {
+   "label": "工具",
+   "href": null
+  }
+ ],
+ "eyebrow": "7 款免費工具",
+ "h1": "專為交易者打造的免費 Forex 工具",
+ "lead": "一組免費工具，協助您在交易時段前與交易期間做好準備：查看新聞日曆、挑選流動性高的時段、依風險計算倉位大小、辨識 K 線型態，並比較各家經紀商的返佣。直接在瀏覽器中執行，無須註冊。",
+ "chips": [
+  {
+   "text": "免費，無須註冊",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12.5 4.5 4.5L19 7\"></path></svg>"
+  },
+  {
+   "text": "在瀏覽器中執行",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12.5 4.5 4.5L19 7\"></path></svg>"
+  },
+  {
+   "text": "手機也能順暢使用",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12.5 4.5 4.5L19 7\"></path></svg>"
+  }
+ ],
+ "ctas": [
+  {
+   "href": "/tw/tools/economic-calendar",
+   "label": "開啟財經日曆",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 6l6 6-6 6\"></path></svg>"
+  },
+  {
+   "href": "#cong-cu",
+   "label": "查看所有工具",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 5v14\"></path><path d=\"m6 13 6 6 6-6\"></path></svg>"
+  }
+ ],
+ "secs": [
+  {
+   "id": "cong-cu",
+   "h2": "依需求選擇工具",
+   "p": "每項工具負責交易流程中的一項工作。"
+  },
+  {
+   "id": "",
+   "h2": "每次交易前的 5 步驟流程",
+   "p": "依序使用這些工具，減少衝動進場。"
+  },
+  {
+   "id": "",
+   "h2": "相關指南",
+   "p": ""
+  },
+  {
+   "id": "cau-hoi-thuong-gap",
+   "h2": "常見問題",
+   "p": "找不到答案嗎？請透過 Telegram 或 WhatsApp 聯絡 BackComTrader 客服團隊。"
+  }
+ ],
+ "groups": [
+  {
+   "h3": "掌握市場動態",
+   "p": "提前掌握重大新聞與流動性最高的時段。",
+   "cards": [
+    {
+     "href": "/tw/tools/economic-calendar",
+     "img": "/tools/forex-economic-calendar-news-events-768x432.jpg",
+     "alt": "財經日曆，列出會影響市場的新聞事件",
+     "icon": "",
+     "title": "財經日曆",
+     "text": "今天與未來 30 天的經濟事件：NFP、CPI、FOMC，可依影響程度與幣別篩選。",
+     "open": "開啟工具"
+    },
+    {
+     "href": "/tw/tools/forex-market-hours",
+     "img": "/tools/forex-market-hours-sessions-clock-768x432.jpg",
+     "alt": "Forex 市場時段時鐘，顯示雪梨、東京、倫敦與紐約交易時段",
+     "icon": "",
+     "title": "Forex 市場時段",
+     "text": "雪梨、東京、倫敦與紐約交易時段在您所在時區的開盤與收盤時間，並附倒數計時與重疊時段。",
+     "open": "開啟工具"
+    },
+    {
+     "href": "/tw/tools/fear-greed-index",
+     "img": "/tools/crypto-fear-greed-index-gauge-768x432.jpg",
+     "alt": "加密貨幣恐懼與貪婪指數儀表",
+     "icon": "",
+     "title": "恐懼與貪婪指數",
+     "text": "每日更新的今日加密貨幣市場情緒，附 30 天歷史與解讀方式。",
+     "open": "開啟工具"
+    }
+   ]
+  },
+  {
+   "h3": "風險管理與分析",
+   "p": "以正確的倉位大小進場，並解讀價格訊號。",
+   "cards": [
+    {
+     "href": "/tw/tools/position-size-calculator",
+     "img": "/tools/forex-position-size-calculator-lot-risk-768x432.jpg",
+     "alt": "Forex 倉位大小計算機：依風險百分比與停損計算手數",
+     "icon": "",
+     "title": "倉位大小計算機",
+     "text": "輸入餘額、風險 % 與停損，依 1% 法則算出 EURUSD、USDJPY 與黃金的合適手數。",
+     "open": "開啟工具"
+    },
+    {
+     "href": "/tw/tools/candlestick-patterns",
+     "img": "/tools/forex-candlestick-patterns-flashcards-768x432.jpg",
+     "alt": "K 線型態字卡：十字星、鎚子線、吞噬、流星線",
+     "icon": "",
+     "title": "K 線型態",
+     "text": "44 種 K 線型態與 9 種圖表型態字卡：含意、範例、停損與停利。",
+     "open": "開啟工具"
+    }
+   ]
+  },
+  {
+   "h3": "降低交易成本",
+   "p": "透過返佣，把每筆交易的部分成本拿回來。",
+   "cards": [
+    {
+     "href": "/tw/so-sanh-hoan-phi-cac-san",
+     "img": "/tools/compare-forex-broker-rebates-768x432.jpg",
+     "alt": "並排比較 Forex 經紀商返佣，找出最佳比例",
+     "icon": "",
+     "title": "經紀商返佣比較",
+     "text": "Exness、XM、HFM、Vantage、ECMarkets 等經紀商的最高返佣，自動排序並持續更新。",
+     "open": "開啟工具"
+    },
+    {
+     "href": "/tw/tools/account-checker",
+     "img": "",
+     "alt": "",
+     "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>",
+     "title": "帳戶查詢",
+     "text": "您的帳戶是否隸屬於 BackComTrader？",
+     "open": "開啟工具"
+    },
+    {
+     "app": true,
+     "href": "/app/register",
+     "eyebrow": "BackComTrader App",
+     "title": "在 BackComTrader App 查看您的返佣",
+     "text": "查看您的帳戶是否已綁定 BackComTrader，並依經紀商與日期追蹤返佣。",
+     "cta": "開啟 BackComTrader App"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "n": "01",
+   "h3": "查看新聞",
+   "p": "避免在 NFP、CPI 或 FOMC 公布前夕進場。",
+   "href": "/tw/tools/economic-calendar",
+   "link": "財經日曆"
+  },
+  {
+   "n": "02",
+   "h3": "挑選交易時段",
+   "p": "在市場流動性高的時候交易，尤其是交易時段重疊期間。",
+   "href": "/tw/tools/forex-market-hours",
+   "link": "Forex 市場時段"
+  },
+  {
+   "n": "03",
+   "h3": "計算倉位大小",
+   "p": "將單筆交易的最大虧損控制在帳戶餘額的 1% 左右。",
+   "href": "/tw/tools/position-size-calculator",
+   "link": "倉位大小計算機"
+  },
+  {
+   "n": "04",
+   "h3": "確認訊號",
+   "p": "進場前，先在關鍵價位檢查 K 線型態。",
+   "href": "/tw/tools/candlestick-patterns",
+   "link": "K 線型態"
+  },
+  {
+   "n": "05",
+   "h3": "降低成本",
+   "p": "透過提供返佣的經紀商交易，把每筆交易的部分成本拿回來。",
+   "href": "/tw/so-sanh-hoan-phi-cac-san",
+   "link": "經紀商返佣比較"
+  }
+ ],
+ "guides": [
+  {
+   "href": "/tw/forex-money-management-1-percent-rule-lot-size",
+   "cat": "風險與心理",
+   "color": "rgb(134, 239, 172)",
+   "title": "Forex 資金管理：1% 法則公式與手數計算方法",
+   "with": "搭配倉位大小計算機使用"
+  },
+  {
+   "href": "/tw/what-is-fomc-meeting-schedule-2026",
+   "cat": "基本面分析",
+   "color": "rgb(255, 107, 96)",
+   "title": "什麼是 FOMC？2026 年會議時程與交易方式",
+   "with": "搭配財經日曆使用"
+  },
+  {
+   "href": "/tw/what-is-nonfarm-payrolls-how-to-read-nfp",
+   "cat": "基本面分析",
+   "color": "rgb(255, 107, 96)",
+   "title": "什麼是非農就業？如何解讀美國 NFP 報告",
+   "with": "搭配財經日曆使用"
+  }
+ ],
+ "faq": {
+  "h2": "常見問題",
+  "p": "找不到答案嗎？請透過 Telegram 或 WhatsApp 聯絡 BackComTrader 客服團隊。",
+  "items": [
+   {
+    "q": "BackComTrader 的工具免費嗎？",
+    "a": "是的。全部 7 款工具都免費，直接在瀏覽器中執行，無須建立帳戶。"
+   },
+   {
+    "q": "財經日曆使用哪個時區？",
+    "a": "本日曆會依您瀏覽器的時區顯示時間，並標明所使用的時區。每個事件都列出影響程度、預測值與前值。"
+   },
+   {
+    "q": "倉位大小的 1% 法則是什麼？",
+    "a": "每筆交易最多只承擔帳戶餘額 1% 的風險。計算機會將該金額除以停損距離與點值，得出手數。"
+   },
+   {
+    "q": "市場時段會依夏令時間調整嗎？",
+    "a": "會。交易時段時間會自動依澳洲、英國與美國的夏令時間時程調整。"
+   },
+   {
+    "q": "我可以在哪裡查看我的返佣？",
+    "a": "在 BackComTrader App 中：查看您的帳戶是否已綁定 BackComTrader，並依經紀商與日期查看返佣。"
+   }
+  ]
+ },
+ "marketNow": {
+  "title": "市場現況",
+  "top": "最高返佣 $38/手 ECMarkets · XAUUSD"
+ }
+}

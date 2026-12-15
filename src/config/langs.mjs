@@ -22,6 +22,19 @@ export const LANG_LIST = [
   { code: 'ur', name: 'اردو', html: 'ur', dir: 'rtl' },
   { code: 'bn', name: 'বাংলা', html: 'bn', dir: 'ltr' },
   { code: 'am', name: 'አማርኛ', html: 'am', dir: 'ltr' },
+  { code: 'zh', name: '简体中文', html: 'zh-CN', dir: 'ltr' },
+  { code: 'tw', name: '繁體中文', html: 'zh-TW', dir: 'ltr' },
+  { code: 'es', name: 'Español', html: 'es', dir: 'ltr' },
+  { code: 'de', name: 'Deutsch', html: 'de', dir: 'ltr' },
+  { code: 'ru', name: 'Русский', html: 'ru', dir: 'ltr' },
+  { code: 'tr', name: 'Türkçe', html: 'tr', dir: 'ltr' },
+  { code: 'fa', name: 'فارسی', html: 'fa', dir: 'rtl' },
+  { code: 'he', name: 'עברית', html: 'he', dir: 'rtl' },
+  { code: 'it', name: 'Italiano', html: 'it', dir: 'ltr' },
+  { code: 'pl', name: 'Polski', html: 'pl', dir: 'ltr' },
+  { code: 'nl', name: 'Nederlands', html: 'nl', dir: 'ltr' },
+  { code: 'uk', name: 'Українська', html: 'uk', dir: 'ltr' },
+  { code: 'tl', name: 'Filipino', html: 'fil', dir: 'ltr' },
 ].map((l) => ({ ...l, flag: `/assets/img/brand/lang/${l.code}.svg` }));
 
 export const LANGS = Object.fromEntries(LANG_LIST.map((l) => [l.code, l]));

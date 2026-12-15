@@ -1,0 +1,210 @@
+{
+ "title": "Guía rápida de patrones de velas: 44 patrones | BackComTrader",
+ "description": "Guía rápida interactiva de patrones de velas: 44 patrones de velas y 9 de gráfico en forma de tarjetas, cada uno con un gráfico de ejemplo, entrada, stop loss y objetivo.",
+ "crumbs": [
+  {
+   "label": "Inicio",
+   "href": "/es"
+  },
+  {
+   "label": "Herramientas",
+   "href": "/es/tools"
+  },
+  {
+   "label": "Patrones de velas: 44 tarjetas de velas y 9 de patrones de gráfico",
+   "href": null
+  }
+ ],
+ "crumbAria": "Herramientas",
+ "h1": "Patrones de velas: 44 tarjetas de velas y 9 de patrones de gráfico",
+ "badge": "",
+ "lead": "Aprenda a leer 44 patrones de velas japonesas y 9 patrones de gráfico con tarjetas: gráficos de ejemplo, entrada, stop loss y take profit para cada uno.",
+ "howto": {
+  "label": "Cómo usar",
+  "href": "#how-to-use"
+ },
+ "toolAttr": "candlestick-patterns",
+ "guide": {
+  "id": "how-to-use",
+  "h2": "Cómo usar las tarjetas de patrones de velas",
+  "intro": [
+   "<p>La baraja presenta 44 patrones de velas japonesas y 9 patrones de gráfico como tarjetas giratorias: elija un grupo, busque por nombre y abra cualquier tarjeta para ver un gráfico de ejemplo con la entrada, el stop loss y el take profit ya dibujados. Estudiar un grupo por sesión, de diez a quince minutos cada vez, se fija mejor que recorrer las 53 tarjetas de una vez.</p>"
+  ],
+  "steps": [
+   {
+    "num": "01",
+    "h3": "Elija un grupo de patrones",
+    "html": "<p>Use los seis botones situados sobre la cuadrícula: <strong>Todos</strong>, <strong>Reversión alcista</strong>, <strong>Reversión bajista</strong>, <strong>Continuación</strong>, <strong>Indecisión</strong> y <strong>Patrones de gráfico</strong>. El número junto a cada etiqueta es la cantidad de tarjetas de ese grupo: 16, 16, 6, 6 y 9.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-1-filter-bullish-reversal-1280.webp",
+    "alt": "Baraja de velas con el botón Reversión alcista 16 seleccionado; los seis botones de grupo aparecen resaltados como paso 1 sobre las tarjetas Martillo, Martillo invertido y Envolvente alcista",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "02",
+    "h3": "Busque por nombre o por apodo",
+    "html": "<p>Escriba en el cuadro <strong>Buscar patrones…</strong>. Funcionan los nombres estándar (“envolvente”, “estrella fugaz”) y también los apodos habituales, como “Pinocchio bar”, “rickshaw man”, “M pattern” o “gap up”. El filtro de grupo sigue aplicándose, así que vuelva a <strong>Todos</strong> si no aparece nada.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-2-search-pinocchio-bar-1280.webp",
+    "alt": "Cuadro de búsqueda con Pinocchio bar escrito, resaltado como paso 2; la cuadrícula muestra ahora solo las tarjetas Pin bar alcista y Pin bar bajista",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "03",
+    "h3": "Lea el anverso de una tarjeta",
+    "html": "<p>Cada tarjeta muestra la etiqueta de su grupo, un dibujo del patrón (los patrones de gráfico se dibujan como una línea de precio, con la línea de cuello punteada en amarillo), el nombre en inglés y, debajo, el nombre en español. Las tres barras valoran la fiabilidad de 1 a 3: un juicio relativo de lo bien documentado que está el patrón, no una tasa de aciertos.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-3-inverted-hammer-card-front-1280.webp",
+    "alt": "Tarjeta Martillo invertido resaltada como paso 3: etiqueta de reversión alcista, dibujo de la vela, nombres en inglés y en español, dos de las tres barras de fiabilidad encendidas",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "04",
+    "h3": "Abra el gráfico de ejemplo",
+    "html": "<p>Haga clic en una tarjeta (<strong>Ver gráfico y guía</strong>) para abrir la vista de detalle. En los patrones de velas, el gráfico muestra la tendencia previa, el patrón enmarcado con un contorno punteado y las velas que siguieron; los patrones de gráfico se dibujan completos, con sus líneas de tendencia o su <strong>Cuello</strong>. Los patrones direccionales muestran además las líneas de <strong>Entrada</strong>, <strong>Stop loss</strong> y <strong>Take profit</strong>.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-4-bullish-pin-bar-example-chart-1280.webp",
+    "alt": "Vista de detalle del Pin bar alcista, también conocido como Pinocchio bar, con el gráfico de ejemplo resaltado como paso 4 y sus líneas de entrada, stop loss y take profit",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "05",
+    "h3": "Siga el plan de operación",
+    "html": "<p>Bajo el gráfico encontrará un <strong>Ejemplo</strong>, <strong>Cómo reconocerlo</strong>, <strong>Qué significa</strong>, cuatro pasos de <strong>Cómo operarlo</strong> y un recuadro de <strong>Precaución</strong> sobre dónde suele fallar el patrón; las tarjetas con un apodo habitual añaden una línea <strong>También conocido como</strong> bajo el nombre. Ciérrela con el botón ×, la tecla Esc o un clic fuera de ella.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-5-bullish-pin-bar-trade-plan-1280.webp",
+    "alt": "Mitad inferior de la vista de detalle del Pin bar alcista resaltada como paso 5: Ejemplo, Cómo reconocerlo, Qué significa, cuatro pasos de Cómo operarlo y Precaución",
+    "w": "1280",
+    "h": "800"
+   }
+  ],
+  "tipsLabel": "Consejos",
+  "tips": "<li>Un patrón es una señal de referencia, no una orden: los patrones de reversión necesitan una tendencia previa y un nivel claro desde el que reaccionar, así que compruebe el contexto con las <a href=\"/es/how-to-draw-trendlines-forex-guide\">líneas de tendencia</a> y espere a que la siguiente vela cierre en su dirección.</li><li>Mida la distancia entre la entrada y la línea de <strong>Stop loss</strong> de la tarjeta y pásela por la <a href=\"/es/tools/position-size-calculator\">calculadora de tamaño de posición</a>, para que el tamaño del lote se ajuste a su riesgo por operación y no a una conjetura.</li><li>Cada tarjeta tiene su propio enlace: añada #nen- más el código de la tarjeta a la dirección de la página. <a href=\"/es/tools/candlestick-patterns#nen-harami-tang\">Este enlace</a> abre directamente el Harami alcista, lo que resulta práctico para compartir un solo patrón con un compañero de estudio.</li>"
+ },
+ "tocTitle": "Índice de contenidos",
+ "article": "<h2 id=\"what-are-japanese-candlestick-patterns\">¿Qué son los patrones de velas japonesas?</h2>\n<p>Cada vela comprime cuatro precios de un mismo período —la <b>apertura</b>, el <b>cierre</b>, el <b>máximo</b> y el <b>mínimo</b>— en una forma que se lee de un vistazo: el <b>cuerpo</b> va de la apertura al cierre y las <b>mechas</b> muestran hasta dónde llegó el precio antes de dar marcha atrás. Una vela verde cerró por encima de su apertura; una roja, por debajo. Un patrón de velas es una vela, o unas pocas velas contiguas, que forman una figura que se repite con un significado: registra <b>el tira y afloja entre compradores y vendedores</b> en ese período.</p>\n<p>El método nació en el comercio japonés de arroz del siglo XVIII y llegó a los mercados occidentales de la mano de Steve Nison en 1991. Hoy es el lenguaje gráfico por defecto en todas las plataformas, desde MetaTrader hasta TradingView.</p>\n<p>Como cada vela conserva los cuatro precios, un <b>gráfico de velas</b> aporta mucha más información que un gráfico de líneas que solo une los cierres: de un vistazo se ve hasta dónde llegó el precio en el período, dónde fue frenado y qué bando controlaba el cierre.</p>\n\n<h2 id=\"how-to-read-a-candlestick-pattern-in-four-steps\">Cómo leer un patrón de velas en cuatro pasos</h2>\n<p>Todas las tarjetas de esta baraja de velas se leen igual: cuatro preguntas, en este orden. Si se omite una, incluso un patrón de manual puede interpretarse mal.</p>\n<ol>\n<li><b>El cuerpo indica quién ganó el período.</b> Un cuerpo largo significa que un bando dominó de la apertura al cierre; un cuerpo muy pequeño (Doji, Peonza) significa que compradores y vendedores terminaron más o menos igualados.</li>\n<li><b>Las mechas indican dónde fue rechazado el precio.</b> Una mecha inferior larga significa que el precio bajó y luego volvió a subir por las compras; una mecha superior larga significa que desde niveles más altos volvió a bajar por las ventas.</li>\n<li><b>La ubicación decide el significado.</b> La misma forma al final de una caída y justo sobre un soporte merece atención; en medio de un rango lateral casi no significa nada.</li>\n<li><b>La vela siguiente lo confirma o lo anula.</b> Un patrón alcista solo cuenta cuando la vela siguiente cierra por encima del máximo del patrón; uno bajista, cuando cierra por debajo de su mínimo.</li>\n</ol>\n<p>Tome el <b>Martillo</b>: un cuerpo pequeño cerca del máximo muestra que los compradores habían recuperado el control al cierre; una mecha inferior de al menos el doble del cuerpo muestra que los vendedores empujaron con fuerza y fueron rechazados; aparece tras una caída, apoyado en un soporte; y la vela siguiente cierra por encima del máximo del Martillo. Los cuatro factores juntos lo convierten en una señal alcista digna de consideración; sin confirmación, sigue siendo solo una vela con una cola larga. Un pin bar alcista se lee exactamente con los mismos cuatro pasos; las preguntas frecuentes de más abajo explican en qué se diferencian. Para saber más sobre cómo leer la estructura del precio, consulte las <a href=\"/es/blog/technical-analysis\">guías de análisis técnico</a>.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/candlestick-patterns-hammer-chart-and-identification-1280.webp\" width=\"1280\" height=\"959\" alt=\"Vista de detalle del Martillo en la baraja de tarjetas: gráfico de ejemplo con las líneas de entrada, stop loss y take profit, junto con las notas Cómo reconocerlo y Qué significa\"><figcaption>La tarjeta del Martillo: un cuerpo pequeño cerca del máximo y una mecha inferior larga tras una caída, con el stop loss justo por debajo de la punta de la mecha.</figcaption></figure>\n\n<h2 id=\"what-is-in-this-deck\">¿Qué contiene esta baraja?</h2>\n<p>53 tarjetas en cinco grupos, que se pueden filtrar con los botones situados sobre la herramienta:</p>\n<ul>\n<li><b>Reversión alcista (16)</b>: aparecen en el mínimo de una tendencia bajista: Martillo, Envolvente alcista, Estrella de la mañana, Tres soldados blancos.</li>\n<li><b>Reversión bajista (16)</b>: aparecen en el máximo de una tendencia alcista: Estrella fugaz, Envolvente bajista, Estrella de la tarde, Tres cuervos negros.</li>\n<li><b>Continuación (6)</b>: la tendencia se detiene y se reanuda: Tres métodos ascendentes y descendentes, Ventanas alcistas y bajistas, Mat hold.</li>\n<li><b>Indecisión (6)</b>: el mercado no se ha decidido: las variantes del Doji y la Peonza.</li>\n<li><b>Patrones de gráfico (9)</b>: formados por muchas velas a lo largo de días o semanas: Hombro-cabeza-hombro, Doble techo y Doble suelo, Triángulos ascendentes y descendentes, Banderas, Banderín.</li>\n</ul>\n<p>Cada tarjeta lleva una <b>valoración de fiabilidad de 1 a 3 barras</b>. Es un juicio relativo basado en lo bien documentado que está el patrón y en la frecuencia con que falla en la práctica, no una probabilidad de acierto.</p>\n\n<h2 id=\"other-names-you-will-see-for-common-patterns\">Otros nombres con los que verá los patrones más comunes</h2>\n<p>Muchos patrones tienen más de un nombre según el libro, la plataforma o la comunidad de trading de la que aprendió. La tabla relaciona los nombres de las tarjetas con los apodos que es más probable que encuentre, y solo incluye nombres que las referencias consolidadas usan para ese patrón exacto. Cada apodo de la última columna también funciona en el cuadro de búsqueda de la baraja, y al abrir la tarjeta aparece en una línea “También conocido como” bajo el nombre del patrón.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/candlestick-patterns-double-top-also-known-as-m-pattern-1280.webp\" width=\"1280\" height=\"764\" alt=\"Vista de detalle del Doble techo con la línea También conocido como: M pattern bajo el nombre, y la línea de cuello, la entrada, el stop loss y el take profit dibujados en el gráfico\"><figcaption>Al abrir la tarjeta del Doble techo se muestra su apodo, M pattern, en la línea “También conocido como” justo bajo el nombre.</figcaption></figure>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>Nombre en la tarjeta</th><th>También llamado</th></tr>\n</thead>\n<tbody>\n<tr><td>Pin bar alcista / bajista</td><td>Pinocchio bar: la mecha larga “miente” sobre hacia dónde iba el precio</td></tr>\n<tr><td>Doji de patas largas</td><td>Rickshaw man (en rigor, un doji de patas largas cuya apertura y cierre quedan cerca del centro del rango, como se dibuja en esta tarjeta)</td></tr>\n<tr><td>Línea penetrante</td><td>Piercing pattern</td></tr>\n<tr><td>Ventana alcista / bajista</td><td>Gap up / gap down</td></tr>\n<tr><td>Doble techo / Doble suelo</td><td>M pattern / W pattern</td></tr>\n<tr><td>Hombro-cabeza-hombro / Hombro-cabeza-hombro invertido</td><td>Head and shoulders top / head and shoulders bottom</td></tr>\n</tbody>\n</table></div>\n<p>Algunos nombres encierran una imagen que merece recordarse: Harami significa “embarazada” en japonés, porque la primera vela, grande, contiene en su cuerpo a la segunda, pequeña.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/candlestick-patterns-bullish-harami-example-chart-1280.webp\" width=\"1280\" height=\"725\" alt=\"Vista de detalle del Harami alcista: una vela roja larga seguida de una vela verde pequeña cuyo cuerpo queda dentro de ella, enmarcada con un contorno punteado\"><figcaption>En la tarjeta del Harami alcista, el cuerpo verde pequeño queda por completo dentro del cuerpo rojo largo que lo precede, de ahí el nombre “embarazada”.</figcaption></figure>\n\n<h2 id=\"why-does-the-same-pattern-work-one-day-and-fail-the-next\">¿Por qué el mismo patrón funciona un día y falla al siguiente?</h2>\n<p>Un patrón no tiene valor por sí solo, solo en su <b>contexto</b>. Un Martillo al final de una tendencia bajista, apoyado en un soporte tras varios días de ventas, merece atención; la misma vela en medio de un rango lateral casi no significa nada. Cuatro factores deciden cuánto vale un patrón:</p>\n<ul>\n<li><b>La tendencia previa</b>: un patrón de reversión necesita una tendencia que revertir; sin ella, no hay nada que revertir.</li>\n<li><b>La ubicación</b>: un patrón en un soporte o una resistencia, en una <a href=\"/es/how-to-draw-trendlines-forex-guide\">línea de tendencia</a> o en un <a href=\"/es/fibonacci-retracement-forex-how-to-draw-levels\">nivel de Fibonacci</a> fuerte pesa mucho más que uno en campo abierto.</li>\n<li><b>El marco temporal</b>: los patrones de los gráficos diarios y de 4 horas son mucho más fiables que los de 1 minuto, donde el ruido ahoga la señal.</li>\n<li><b>La confirmación</b>: la mayoría de los patrones solo debe operarse después de que la vela siguiente cierre en la dirección prevista. Entrar una vela antes para “atrapar el suelo” es la forma más común de perder dinero con las velas.</li>\n</ul>\n<p class=\"bct-tip\">La sección “cómo operarlo” de cada tarjeta marca la entrada, el stop loss y el objetivo en el propio gráfico de ejemplo; observe que el stop siempre queda <b>fuera</b> del patrón (por debajo de la mecha en los escenarios alcistas, por encima en los bajistas), porque cuando el precio atraviesa ese nivel, el patrón ha fallado.</p>\n\n<h2 id=\"how-to-trade-a-candlestick-pattern-properly\">Cómo operar correctamente un patrón de velas</h2>\n<ul>\n<li><b>Entre</b> al cierre de la vela de confirmación, no en el momento en que aparece el patrón.</li>\n<li><b>Stop loss</b> más allá del extremo del patrón, más unos pocos pips de margen para el spread; consulte <a href=\"/es/how-to-set-stop-loss-invalidation-atr\">cómo fijar un stop loss en el punto de invalidación</a>.</li>\n<li><b>Objetivo</b>: el soporte o la resistencia más cercanos, o una relación beneficio-riesgo mínima de 1:1.5; el mejor patrón del mundo no vale la pena si el objetivo está demasiado cerca.</li>\n<li><b>Tamaño de posición</b> a partir de la distancia del stop y de un porcentaje de riesgo fijo de su cuenta: use la <a href=\"/es/tools/position-size-calculator\">calculadora de tamaño de posición</a> en lugar de adivinar, y mantenga el riesgo por operación en línea con la <a href=\"/es/forex-money-management-1-percent-rule-lot-size\">regla del 1%</a>.</li>\n<li><b>Manténgase al margen justo antes de las publicaciones importantes</b>: una cifra del NFP o del CPI puede borrar cualquier patrón de velas; consulte antes el <a href=\"/es/tools/economic-calendar\">calendario económico</a>.</li>\n</ul>\n\n<h2 id=\"four-common-mistakes\">Cuatro errores comunes</h2>\n<ul>\n<li>Ver patrones por todas partes del gráfico sin preguntarse “¿cuál era la tendencia antes de esto?”.</li>\n<li>Entrar en el momento en que se forma el patrón, sin esperar la confirmación.</li>\n<li>Colocar el stop según un importe en dólares y no según la estructura del patrón, y quedar fuera justo antes de que el precio se mueva en la dirección correcta.</li>\n<li>Memorizar cincuenta patrones sin ponerlos a prueba nunca en su propio mercado. Elija entre cinco y siete, registre cincuenta apariciones de cada uno y quédese solo con los que le den una ventaja real.</li>\n</ul>\n\n<h2 id=\"candlestick-patterns-vs-chart-patterns\">Patrones de velas frente a patrones de gráfico</h2>\n<p>Los patrones de velas (Martillo, Envolvente, Doji…) se forman con una a tres velas y dan señales a <b>corto plazo</b>, normalmente para las siguientes velas. Los patrones de gráfico (Hombro-cabeza-hombro, Doble suelo, Triángulos…) se forman con decenas de velas y ofrecen un objetivo de precio <b>medible</b>, por ejemplo la altura de un Hombro-cabeza-hombro proyectada hacia abajo desde la línea de cuello. Los traders suelen usar los patrones de gráfico para elegir la dirección y la zona, y después los patrones de velas para afinar el momento exacto de la entrada.</p>\n\n<h2 id=\"how-to-actually-learn-them-with-flashcards\">Cómo aprenderlos de verdad con las tarjetas</h2>\n<p>No intente memorizar las 53 de una vez. Cada día filtre un grupo, abra todas las tarjetas, describa el patrón con sus propias palabras antes de leer las notas de identificación, y después abra un gráfico real y busque tres ejemplos de ese patrón del último mes. Pasada una semana los reconocerá en un gráfico sin pensar, y ese es el punto en el que esta baraja habrá cumplido su función.</p>",
+ "faq": {
+  "id": "cau-hoi-thuong-gap",
+  "h2": "Preguntas frecuentes",
+  "items": [
+   {
+    "q": "¿Qué patrones de velas son los más fiables?",
+    "a": "Los patrones de varias velas en el contexto adecuado: el Envolvente, la Estrella de la mañana y de la tarde, y los Tres soldados blancos / Tres cuervos negros son los mejor documentados. Los patrones de una sola vela, como el Doji, son señales de indecisión, no de entrada."
+   },
+   {
+    "q": "¿Funcionan los patrones de velas en cripto y en acciones?",
+    "a": "Sí. Las velas describen el comportamiento de compra y de venta, por lo que se aplican a cualquier mercado con volumen. Tenga en cuenta que el mercado cripto opera 24/7, por lo que su vela diaria cierra a las 00:00 UTC, a diferencia del Forex, que cierra según la hora de Nueva York."
+   },
+   {
+    "q": "¿Qué marco temporal debo usar?",
+    "a": "Empiece con los gráficos de 4 horas y diarios. Cuanto más pequeño es el marco temporal, mayor es la tasa de señales falsas por el ruido; muchos traders intradía eligen la dirección en H4 antes de bajar a H1 o M15 para la entrada."
+   },
+   {
+    "q": "¿Necesito también indicadores?",
+    "a": "No necesariamente, pero el volumen, las líneas de tendencia y las zonas de soporte/resistencia filtran muchos patrones falsos. La divergencia del RSI junto a un patrón de reversión es una combinación popular."
+   },
+   {
+    "q": "¿Se actualiza la baraja?",
+    "a": "Sí. Cuando se añade un patrón, los recuentos de los botones de filtro y de esta guía se actualizan automáticamente a partir de los datos de la herramienta."
+   },
+   {
+    "q": "¿Cuál es la diferencia entre un pin bar y un Martillo?",
+    "a": "Se parecen y muchos traders usan ambos nombres como sinónimos; la diferencia está en las reglas. El Martillo es un patrón de velas japonesas: un cuerpo pequeño cerca del máximo, una mecha inferior de al menos el doble del cuerpo, y debe aparecer después de una caída. El pin bar es un término de price action: la mecha ocupa al menos dos tercios de toda la vela y debe sobresalir con claridad de las velas vecinas. Un Martillo cuya mecha es lo bastante larga y sobresale de las velas vecinas es también un pin bar alcista, y una Estrella fugaz en un máximo es el equivalente bajista. En cualquier caso, la operación es la misma: espere la confirmación y mantenga el stop más allá de la punta de la mecha."
+   },
+   {
+    "q": "¿Un Harami es lo mismo que una inside bar?",
+    "a": "No exactamente. Un Harami solo compara cuerpos: el cuerpo de la segunda vela queda dentro del cuerpo de la primera, y sus mechas pueden sobresalir. Una inside bar es más estricta con el rango: toda la segunda vela, con su máximo y su mínimo, queda dentro del máximo y el mínimo de la primera. Muchas inside bars son también Haramis, pero no todo Harami es una inside bar; ambos son advertencias de que el impulso se está frenando, no reversiones confirmadas."
+   }
+  ]
+ },
+ "app": {
+  "eyebrow": "App de BackComTrader",
+  "title": "Siga sus rebates cada día",
+  "text": "Cada rebate se ve por broker y por día. Gestione su billetera y sus retiros en un solo lugar.",
+  "cta": "Abrir la App de BackComTrader",
+  "href": "/app/register"
+ },
+ "more": {
+  "title": "Más herramientas",
+  "items": [
+   {
+    "href": "/es/tools/forex-market-hours",
+    "label": "Horarios del mercado Forex",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z\"></path><path d=\"M12 7v5l3 2\"></path></svg>"
+   },
+   {
+    "href": "/es/tools/position-size-calculator",
+    "label": "Calculadora de tamaño de posición",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h12v18H6z\"></path><path d=\"M9 7h6\"></path><path d=\"M9 11h.01\"></path><path d=\"M12 11h.01\"></path><path d=\"M15 11h.01\"></path><path d=\"M9 14.5h.01\"></path><path d=\"M12 14.5h.01\"></path><path d=\"M15 14.5h.01\"></path><path d=\"M9 18h6\"></path></svg>"
+   },
+   {
+    "href": "/es/tools/economic-calendar",
+    "label": "Calendario económico",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v15H4z\"></path><path d=\"M8 3v4\"></path><path d=\"M16 3v4\"></path><path d=\"M4 10h16\"></path><path d=\"M8 14h3\"></path><path d=\"M8 17h6\"></path></svg>"
+   },
+   {
+    "href": "/es/tools/fear-greed-index",
+    "label": "Índice de Miedo y Codicia",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 17a8 8 0 1 1 16 0\"></path><path d=\"M12 17l4-5\"></path><path d=\"M4 17h2\"></path><path d=\"M18 17h2\"></path></svg>"
+   },
+   {
+    "href": "/es/so-sanh-hoan-phi-cac-san",
+    "label": "Comparar rebates de brokers",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"></path><path d=\"M6 17v-6\"></path><path d=\"M11 17V6\"></path><path d=\"M16 17v-9\"></path><path d=\"M20 17v-3\"></path></svg>"
+   },
+   {
+    "href": "/es/tools/account-checker",
+    "label": "Comprobador de cuenta",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>"
+   }
+  ],
+  "all": {
+   "label": "Ver todas las herramientas",
+   "href": "/es/tools"
+  }
+ },
+ "toc": {
+  "label": "Índice de contenidos",
+  "items": [
+   {
+    "href": "#how-to-use",
+    "label": "Cómo usar las tarjetas de patrones de velas"
+   },
+   {
+    "href": "#what-are-japanese-candlestick-patterns",
+    "label": "¿Qué son los patrones de velas japonesas?"
+   },
+   {
+    "href": "#how-to-read-a-candlestick-pattern-in-four-steps",
+    "label": "Cómo leer un patrón de velas en cuatro pasos"
+   },
+   {
+    "href": "#what-is-in-this-deck",
+    "label": "¿Qué contiene esta baraja?"
+   },
+   {
+    "href": "#other-names-you-will-see-for-common-patterns",
+    "label": "Otros nombres con los que verá los patrones más comunes"
+   },
+   {
+    "href": "#why-does-the-same-pattern-work-one-day-and-fail-the-next",
+    "label": "¿Por qué el mismo patrón funciona un día y falla al siguiente?"
+   },
+   {
+    "href": "#how-to-trade-a-candlestick-pattern-properly",
+    "label": "Cómo operar correctamente un patrón de velas"
+   },
+   {
+    "href": "#four-common-mistakes",
+    "label": "Cuatro errores comunes"
+   },
+   {
+    "href": "#candlestick-patterns-vs-chart-patterns",
+    "label": "Patrones de velas frente a patrones de gráfico"
+   },
+   {
+    "href": "#how-to-actually-learn-them-with-flashcards",
+    "label": "Cómo aprenderlos de verdad con las tarjetas"
+   }
+  ]
+ }
+}

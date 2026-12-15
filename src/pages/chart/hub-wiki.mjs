@@ -8,18 +8,18 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isHiddenPath } from '../../config/brokers.mjs';
-import { NEW_LANG_CODES } from '../../config/langs.mjs';
+import { liveNewLangCodes } from '../../config/live-langs.mjs';
 import { isData } from '../../lib/broker-data.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const DIR = join(ROOT, 'src/data/hub/wiki');
 const LANGS = ['vi', 'en'];
-// Translated languages (ko fr id th ja ms ar pt uz hi ur bn am): a language gets its own /data/hub/wiki/<code>.json only when
+// Translated languages (the live ones, src/config/live-langs.mjs): a language gets its own /data/hub/wiki/<code>.json only when
 // src/data/<code>/wiki-ui.json exists. That file is a flat { key: text } overlay on the ENGLISH content, missing key = English.
 //   meta:title meta:tagline | domain:<id>.t domain:<id>.s | tag:<k> | tool:<k> | <slug>:title <slug>:sum <slug>:body[<i>]
 // Written by scripts/i18n-export-wiki.mjs (src/data/en/wiki-ui.json, src/data/vi/wiki-ui.json); docs/i18n-inventory.md section 4.
 export const wikiDictFile = (code) => `src/data/${code}/wiki-ui.json`;
-const extraLangs = (root) => NEW_LANG_CODES.filter((c) => existsSync(join(root, wikiDictFile(c))));
+const extraLangs = (root) => liveNewLangCodes(root).filter((c) => existsSync(join(root, wikiDictFile(c))));
 /** flat translatable texts of one half ('en' | 'vi') of the wiki source */
 export function wikiTexts(L, root = ROOT) {
   const { meta, pages } = loadWikiSource(root);

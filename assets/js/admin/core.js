@@ -10,12 +10,12 @@ export const $ = (s, r = D) => r.querySelector(s);
 export const $$ = (s, r = D) => Array.from(r.querySelectorAll(s));
 export const esc = (s) => (s === null || s === undefined ? '' : String(s)).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 const readJson = (id) => { try { return JSON.parse(D.getElementById(id).textContent); } catch (e) { return null; } };
-export const boot = readJson('ad-boot') || { lang: (D.documentElement.lang || 'vi').slice(0, 2) };
+export const boot = readJson('ad-boot') || { lang: ({ 'zh-tw': 'tw', fil: 'tl' })[(D.documentElement.lang || 'vi').toLowerCase()] || (D.documentElement.lang || 'vi').slice(0, 2) };
 // uiLang = the real admin language (any code of src/config/langs.mjs: vi, en, ko, fr, ...). `lang` stays 'vi' | 'en' for the
 // many inline checks of the screens (every other language reads English there, then L() translates).
 export const uiLang = /^[a-z]{2}$/.test(String(boot.lang)) ? boot.lang : 'vi';
 export const lang = uiLang === 'vi' ? 'vi' : 'en';
-export const RTL = ['ar', 'ur'].includes(uiLang);
+export const RTL = boot.dir ? boot.dir === 'rtl' : ['ar', 'ur', 'fa', 'he'].includes(uiLang); // boot.dir comes from the registry (src/config/langs.mjs)
 /** Every site language as [code, native name] (the page shell sends the registry as boot.langs); vi + en when absent. */
 export const LANG_OPTIONS = Array.isArray(boot.langs) && boot.langs.length ? boot.langs.map((l) => [l.c, l.n]) : [['vi', 'Tiếng Việt'], ['en', 'English']];
 export const langName = (code) => (LANG_OPTIONS.find(([c]) => c === code) || [code, String(code || '').toUpperCase()])[1];

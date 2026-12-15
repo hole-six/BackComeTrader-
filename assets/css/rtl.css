@@ -1,4 +1,4 @@
-/* Right-to-left layer (ar, ur). Loaded ONLY when <html dir="rtl"> (src/layout/layout.mjs), after the generated mirrors in
+/* Right-to-left layer (ar, ur, fa, he: every registry language with dir "rtl" gets it, src/config/langs.mjs). Loaded ONLY when <html dir="rtl"> (src/layout/layout.mjs), after the generated mirrors in
    assets/css/rtl/** (scripts/gen-rtl.mjs mirrors every left/right/margin/padding/border/translate rule of the LTR sheets).
    This file holds what a mechanical mirror cannot do: icon flips, bidi isolation of numbers / Latin names, form controls. */
 
@@ -20,7 +20,7 @@ input[type=range] { direction: ltr; }
 canvas, svg.bc-chart, [data-chart], .tv-lightweight-charts { direction: ltr; }
 
 /* ---- header / sheets ---- */
-.bc-lang-menu { direction: ltr; } /* the 15-language grid keeps registry order whatever the page direction */
+.bc-lang-menu { direction: ltr; } /* the language grid (up to 28) keeps registry order whatever the page direction */
 .bc-lang-sum, .bc-lang-name { unicode-bidi: plaintext; }
 .bc-sheet-grip { margin-inline: auto; }
 
@@ -30,3 +30,9 @@ canvas, svg.bc-chart, [data-chart], .tv-lightweight-charts { direction: ltr; }
 
 /* ---- lists inside prose: bullets / numbers on the right ---- */
 .bc-prose ul, .bc-prose ol, .xp-html ul, .xp-html ol { padding-inline-start: 1.4em; padding-inline-end: 0; }
+
+/* ---- Persian (fa) and Hebrew (he): same treatment as ar / ur through dir="rtl" (generated mirrors + everything above). What they add:
+        Latin brand names, tickers and badges stay left-to-right and isolated from the surrounding right-to-left run (a "(XM)", "Exness - XM"
+        or "-12.5%" inside Hebrew / Persian text must not reorder or flip its punctuation); paragraphs are never justified or hyphenated ---- */
+:is(:lang(fa), :lang(he)) :is([data-bl-f=name], .ldtb-tag, .bc-badge-new, .bc-lang-opt) { unicode-bidi: isolate; }
+:is(:lang(fa), :lang(he)) :is(p, li, td, th, dd, blockquote) { text-align: start; hyphens: manual; }

@@ -1,4 +1,4 @@
-// Broker / exchange page data + the per-language text overlay (translated languages: ko fr id th ja ms ar pt uz hi ur bn am).
+// Broker / exchange page data + the per-language text overlay (translated languages: the live ones of src/config/live-langs.mjs).
 //
 //   loadBrokerData(root)   = JSON.parse(src/data/brokers.json) for the build. vi / en are returned untouched (byte-identical output).
 //                            For every translated language whose  src/data/<code>/brokers-ui.json  exists it also
@@ -22,7 +22,7 @@ import { readFileSync, existsSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { NEW_LANG_CODES } from '../config/langs.mjs';
+import { liveNewLangCodes } from '../config/live-langs.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const EN_FILE = 'src/data/en/brokers-ui.json';
@@ -216,7 +216,7 @@ if (process.env.BC_BROKERS_EXPORT) {
 
 export function loadBrokerData(root = ROOT) {
   const data = JSON.parse(readFileSync(join(root, 'src/data/brokers.json'), 'utf8'));
-  const codes = NEW_LANG_CODES.filter((c) => existsSync(join(root, dictFile(c))));
+  const codes = liveNewLangCodes(root).filter((c) => existsSync(join(root, dictFile(c)))); // a language that is not live is ignored
   const langs = {}, revs = {};
   const en = existsSync(join(root, EN_FILE)) ? JSON.parse(readFileSync(join(root, EN_FILE), 'utf8')) : null;
   for (const code of codes) {

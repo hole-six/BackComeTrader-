@@ -1,0 +1,206 @@
+{
+ "title": "Canlı Forex Piyasa Saatleri: Forex Şu An Açık mı? | BackComTrader",
+ "description": "Forex piyasa saatlerini kendi saat diliminizde canlı kontrol edin: Sidney, Tokyo, Londra ve New York seans saatleri, geri sayımlar, çakışmalar, altın saatleri ve 11 merkez.",
+ "crumbs": [
+  {
+   "label": "Ana Sayfa",
+   "href": "/tr"
+  },
+  {
+   "label": "Araçlar",
+   "href": "/tr/tools"
+  },
+  {
+   "label": "Forex Piyasa Saatleri: Canlı Seans Saati",
+   "href": null
+  }
+ ],
+ "crumbAria": "Araçlar",
+ "h1": "Forex Piyasa Saatleri: Canlı Seans Saati",
+ "badge": "",
+ "lead": "Forex piyasası şu an açık mı? Sidney, Tokyo, Londra ve New York seanslarının kendi saat diliminizdeki canlı saati; geri sayımlar, çakışmalar ve altın saatleriyle birlikte.",
+ "howto": {
+  "label": "Nasıl Kullanılır",
+  "href": "#how-to-use"
+ },
+ "toolAttr": "forex-sessions",
+ "guide": {
+  "id": "how-to-use",
+  "h2": "Forex Seans Saati Nasıl Kullanılır",
+  "intro": [
+   "<p>Yukarıdaki saat, şu anda hangi forex seanslarının açık olduğunu, bir sonrakinin açılmasına veya kapanmasına ne kadar kaldığını ve bugünkü çakışmaların kendi saat diliminizde ne zaman olduğunu gösterir. Tam bir okuma bir dakikadan kısa sürer.</p>"
+  ],
+  "steps": [
+   {
+    "num": "01",
+    "h3": "Saat Diliminizi Seçin",
+    "html": "<p>Araç, cihazınızın saat dilimiyle başlar. Başka bir şehir için dönüştürmek üzere <strong>Saat dilimi</strong> menüsünü açın ve <strong>UTC</strong>, <strong>Europe/London</strong> veya <strong>America/New York</strong> gibi bir bölge seçin; 14:30 yerine 2:30 PM tercih ediyorsanız <strong>24 saat</strong> seçeneğini kapatın.</p>",
+    "img": "/anh/cong-cu/forex-market-hours-pick-time-zone-1280.webp",
+    "alt": "Forex seans saatinin sağ üstünde limon yeşiliyle çerçevelenmiş, 24 saat anahtarı açık ve America/New York olarak ayarlı Saat dilimi menüsü",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "02",
+    "h3": "24 Saatlik Seans Zaman Çizelgesini Okuyun",
+    "html": "<p>Her renkli satır bir seanstır (Sidney, Tokyo, Londra, New York); seçtiğiniz saat diliminde 0–23 saatlik bir cetvel üzerine çizilir ve geniş ekranlarda açılış ve kapanış saatleri etiketlenir. Saat etiketli parlak çizgi şu anı gösterir; kapalı bir seans soluktur, gece yarısını aşan bir seans ise iki parçaya bölünür.</p>",
+    "img": "/anh/cong-cu/forex-market-hours-24-hour-session-timeline-1280.webp",
+    "alt": "14:30 Londra saatinde 24 saatlik zaman çizelgesi: Londra ve New York parlak, Sidney ve Tokyo soluk; Sidney gece yarısında iki parçaya bölünmüş",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "03",
+    "h3": "Şu An Hangi Piyasaların Açık Olduğunu Kontrol Edin",
+    "html": "<p>Dört seans kartı <strong>Piyasa açık</strong> veya <strong>Piyasa kapalı</strong> yazar, o merkezdeki yerel saati GMT farkıyla gösterir ve bir sonraki değişime <strong>Kapanışa kalan</strong> veya <strong>Açılışa kalan</strong> ile geri sayar. Forex piyasasının bugün açık olup olmadığına en hızlı yanıt budur.</p>",
+    "img": "/anh/cong-cu/forex-market-hours-session-cards-open-closed-1280.webp",
+    "alt": "14:30 Londra saatinde dört seans kartı: Londra ve New York Piyasa açık ve Kapanışa kalan gösteriyor, Sidney ve Tokyo Piyasa kapalı yazıyor",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "04",
+    "h3": "En Yoğun Çakışmayı Bulun",
+    "html": "<p><strong>Gün içindeki hareketlilik</strong> şeridi günü 96 adet on beş dakikalık çubuğa böler: daha uzun çubuklar daha yüksek medyan EURUSD tick hacmi anlamına gelir ve sarı çubuk şu andır. Günlük zirvedeki payını ve kaç seansın açık olduğunu görmek için bir çubuğun üzerine gelin; Londra–New York çakışması (kuzey yarım kürenin yazında 12:00–16:00 UTC, kışın 13:00–17:00 UTC) genellikle en uzun kesimdir.</p>",
+    "img": "/anh/cong-cu/forex-market-hours-activity-strip-overlap-1280.webp",
+    "alt": "14:30 Londra saatinde Gün içindeki hareketlilik şeridi; şimdiyi gösteren sarı çubuk, uzun Londra–New York çakışma kesiminin içinde",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "05",
+    "h3": "Piyasa Ayrıntıları Tablosunu Tarayın",
+    "html": "<p><strong>Piyasa Ayrıntıları</strong>, dört ana seansa Hong Kong, Şanghay, Shenzhen, Mumbai, Frankfurt, Zürih ve Toronto'yu ekleyerek 11 finans merkezini listeler. Her satır oradaki güncel saati, yerel çalışma saatlerini, durumunu ve ilerleme çubuklu bir <strong>Kalan</strong> geri sayımını gösterir.</p>",
+    "img": "/anh/cong-cu/forex-market-hours-market-details-table-1280.webp",
+    "alt": "Sidney'den Toronto'ya 11 merkezi güncel saat, seans saatleri, durum ve Kalan geri sayımıyla listeleyen Piyasa Ayrıntıları tablosu",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "06",
+    "h3": "Hafta Sonlarını ve Yaz Saati Uygulamasını Kontrol Edin",
+    "html": "<p>New York saatiyle Cuma 17:00 ile Pazar 17:00 arasında (ABD yazında 21:00 UTC, ABD kışında 22:00 UTC) dört kartın hepsi <strong>Piyasa kapalı</strong> yazar, tablonun altında yeniden açılış saatini içeren bir hafta sonu bildirimi görünür ve Sidney kartı haftalık açılışa geri sayar. Avrupa, ABD ve Avustralya'daki yaz saati uygulaması gerçek tarihten hesaplanır; bu yüzden kendiniz bir saat eklemeniz veya çıkarmanız gerekmez.</p>",
+    "img": "/anh/cong-cu/forex-market-hours-weekend-closed-notice-1280.webp",
+    "alt": "Cumartesi görünümü: 11 merkezin hepsi Piyasa kapalı yazıyor ve piyasanın Pazar günü 22:00 itibarıyla yeniden açılacağını belirten hafta sonu bildirimi limon yeşiliyle çerçevelenmiş",
+    "w": "1280",
+    "h": "800"
+   }
+  ],
+  "tipsLabel": "İpuçları",
+  "tips": "<li>Saat, çoğu MT4/MT5 broker'ının kullandığı bankalar arası haftayı izler: Pazar günü New York saatiyle 17:00 itibarıyla açılır (ABD yazında 21:00 UTC, ABD kışında 22:00 UTC) ve Cuma günü New York saatiyle 17:00 itibarıyla kapanır. Bu yüzden Pazartesi sabahı Sidney kartı, Avustralya yaz saatindeyken Sidney masaları iki saate kadar daha erken başlasa bile, yalnızca o andan itibaren <strong>Piyasa açık</strong> yazar. Altın yaklaşık bir saat sonra yeniden açılır; kesin dakikalar için broker'ınızın sözleşme özelliklerine bakın.</li><li>Resmi tatiller dışarıda bırakılmaz: Noel'de veya Şükran Günü'nde bir seans, likidite çok zayıfken bile <strong>Piyasa açık</strong> gösterebilir.</li><li>Bir çakışmada işlem yapmadan önce ABD veri açıklama saatleri için <a href=\"/tr/tools/economic-calendar\">Ekonomik Takvim</a> sayfasına bakın. Saklayabileceğiniz sabit bir tablo için <a href=\"/tr/forex-trading-hours-utc\">UTC Cinsinden Forex İşlem Saatleri</a> yazısına bakın.</li>"
+ },
+ "tocTitle": "",
+ "article": "<nav class=\"bct-toc\" aria-label=\"İçindekiler\">\n        <span class=\"bct-toc-t\">Bu rehberde</span>\n        <ol>\n          <li><a href=\"#sessions\">Forex İşlem Seansları Nedir?</a></li>\n          <li><a href=\"#open-now\">Forex Piyasası Şu An Açık mı?</a></li>\n          <li><a href=\"#utc-hours\">UTC Cinsinden Seans Saatleri</a></li>\n          <li><a href=\"#local-time\">Londra–New York Çakışması Sizin Şehrinizde</a></li>\n          <li><a href=\"#best-hours\">Hangi Saatlerde İşlem Yapmak En İyi?</a></li>\n          <li><a href=\"#dst\">Yaz ve Kış Saatleri</a></li>\n          <li><a href=\"#thin-hours\">Piyasa Ne Zaman En İnce?</a></li>\n          <li><a href=\"#pairs\">Hangi Pariteler Hangi Seansa Uygun?</a></li>\n          <li><a href=\"#gold-hours\">Altın (XAU/USD) İşlem Saatleri</a></li>\n          <li><a href=\"#killzones\">Killzone Nedir?</a></li>\n          <li><a href=\"#weekend-gaps\">Hafta Sonu Boşlukları</a></li>\n          <li><a href=\"#holidays\">Resmi Tatiller</a></li>\n          <li><a href=\"#costs\">Saatler Maliyetlerinizi Nasıl Etkiler?</a></li>\n          <li><a href=\"#faq\">Sık Sorulan Sorular</a></li>\n        </ol>\n      </nav>\n\n      <h2 id=\"sessions\">Forex İşlem Seansları Nedir?</h2>\n      <p>Döviz piyasasının merkezi bir borsası ve açılış zili yoktur. Gün batıya doğru ilerledikçe işlem bir finans merkezinden diğerine geçtiği için Pazar akşamından Cuma akşamına kadar günün her saati işler: önce <b>Sidney</b> açılır, ardından <b>Tokyo</b>, sonra <b>Londra</b> ve en son <b>New York</b>. “Seans”, o merkezdeki işlem masalarının iş gününden başka bir şey değildir.</p>\n      <p>Gün içinde her saatte emir verebilirsiniz; ancak emrin karşı tarafındaki kişiler gün boyunca tamamen değişir. Uluslararası Ödemeler Bankası'nın (BIS) üç yılda bir yaptığı ankete göre <b>yalnızca Londra, küresel döviz işlem hacminin kabaca üçte birini yönetir</b>, New York ikinci sıradadır. Bu yüzden bu iki merkezin aynı anda çalıştığı saatler günün diğer bölümlerinden daha önemlidir.</p>\n\n      <h2 id=\"open-now\">Forex Piyasası Şu An Açık mı?</h2>\n      <p>Hafta içi her gün, evet. Forex piyasası <b>Pazar akşamı UTC'den Cuma günü New York saatiyle 17:00 olana kadar</b> günün her saati işler ve yalnızca hafta sonu kapanır. Tam şu anı kontrol etmek için sayfanın üstündeki dört seans kartına bakın: <b>Piyasa açık</b> yazan bir kart şu anda işlem görür ve <b>Kapanışa kalan</b> veya <b>Açılışa kalan</b> satırı bir sonraki değişime geri sayar. Dört kart da <b>Piyasa kapalı</b> yazdığında ve tablonun altında bir hafta sonu bildirimi göründüğünde, piyasa Pazar günü New York saatiyle 17:00 olana kadar, yani Asya'da Pazartesi sabahına kadar kapalıdır.</p>\n      <p>Çoğu broker işlem haftasını Pazar günü yaklaşık 17:00 New York saatinde başlatıp Cuma günü 17:00 New York saatinde bitirir; böylece haftalık açılış ve kapanış aynı yerel saatte gerçekleşir — biri Pazar veya Pazartesi, diğeri Cuma veya Cumartesi. Bu pencere popüler işlem saat dilimlerinde şöyledir:</p>\n      <div class=\"bct-tw\">\n        <table class=\"bct-t2\">\n          <thead><tr><th>Şehir</th><th>İşlem haftası — Avrupa/ABD yaz saati</th><th>İşlem haftası — Avrupa/ABD kış saati</th></tr></thead>\n          <tbody>\n            <tr><td>UTC</td><td>Paz 21:00 – Cum 21:00</td><td>Paz 22:00 – Cum 22:00</td></tr>\n            <tr><td>New York</td><td>Paz 17:00 – Cum 17:00</td><td>Paz 17:00 – Cum 17:00</td></tr>\n            <tr><td>Londra</td><td>Paz 22:00 – Cum 22:00</td><td>Paz 22:00 – Cum 22:00</td></tr>\n            <tr><td>Frankfurt (Almanya)</td><td>Paz 23:00 – Cum 23:00</td><td>Paz 23:00 – Cum 23:00</td></tr>\n            <tr><td>Lagos (Nijerya)</td><td>Paz 22:00 – Cum 22:00</td><td>Paz 23:00 – Cum 23:00</td></tr>\n            <tr><td>Johannesburg (Güney Afrika)</td><td>Paz 23:00 – Cum 23:00</td><td>Pzt 00:00 – Cmt 00:00</td></tr>\n            <tr><td>Dubai (BAE)</td><td>Pzt 01:00 – Cmt 01:00</td><td>Pzt 02:00 – Cmt 02:00</td></tr>\n            <tr><td>Mumbai (Hindistan)</td><td>Pzt 02:30 – Cmt 02:30</td><td>Pzt 03:30 – Cmt 03:30</td></tr>\n            <tr><td>Kuala Lumpur / Singapur</td><td>Pzt 05:00 – Cmt 05:00</td><td>Pzt 06:00 – Cmt 06:00</td></tr>\n            <tr><td>Tokyo</td><td>Pzt 06:00 – Cmt 06:00</td><td>Pzt 07:00 – Cmt 07:00</td></tr>\n            <tr><td>Sidney</td><td>Pzt 07:00 – Cmt 07:00</td><td>Pzt 09:00 – Cmt 09:00</td></tr>\n          </tbody>\n        </table>\n      </div>\n      <p>Yukarıdaki saat tam olarak bu pencereyi kullanır: Pazar günü New York saatiyle 17:00 öncesinde veya Cuma günü New York saatiyle 17:00 sonrasında hiçbir seans açık sayılmaz. Sidney'in masaları Sidney saatiyle Pazartesi 07:00 itibarıyla başlar; bu saat, Sidney yaz saatindeyken (Ekim'den Nisan başına kadar) Pazar 20:00 UTC'ye denk gelir — bankalar arası hafta açılmadan ve broker'lar fiyat akışı vermeden bir ila iki saat önce. Bu nedenle o Pazartesi sabahlarında saat, Sidney'in haftayla birlikte, Sidney saatiyle 08:00 veya 09:00 olarak açıldığını gösterir. Saat değişikliği haftalarında tablo da kayar: Londra ve Frankfurt satırları Mart ortasından sonuna kadar ve Ekim'in son haftasında bir saat erken kayar, Sidney ise Ekim başından Kasım başına kadar ve Mart ortasından Nisan başına kadar 08:00 gösterir. Kesin kapanış saatleri ayrıca broker'dan broker'a birkaç dakika değişir; bu yüzden Pazartesi sabahı bir emir vermeden önce platformunuzun sözleşme özelliklerini kontrol edin.</p>\n      <figure class=\"bct-figure\"><img src=\"/anh/cong-cu/forex-market-hours-sunday-weekly-open-countdown-1280.webp\" width=\"1280\" height=\"685\" alt=\"21:30 UTC'de bir Pazar günü forex seans saati: limon yeşiliyle çerçevelenmiş Sidney kartı, Sidney'de saat 08:30 iken Piyasa kapalı ve Açılışa kalan 00:30:00 yazıyor\"><figcaption>15 Kasım 2026 Pazar günü 21:30 UTC'de Sidney'de Pazartesi sabahı saat 08:30 olmuştur, ancak kart hâlâ Piyasa kapalı yazar ve 22:00 UTC'deki haftalık açılışa geri sayar.</figcaption></figure>\n\n      <h2 id=\"utc-hours\">UTC Cinsinden Seans Saatleri</h2>\n      <p>Her seans yıl boyunca aynı yerel saatte açılır. Değişen, o merkez ile UTC arasındaki farktır; çünkü Avrupa, ABD ve Avustralya yaz saati uygulamasını farklı tarihlerde uygular. Yılın büyük bölümünde göreceğiniz iki durum:</p>\n      <div class=\"bct-tw\">\n        <table class=\"bct-t2\">\n          <thead><tr><th>Seans</th><th>UTC — Avrupa/ABD yaz saati</th><th>UTC — Avrupa/ABD kış saati</th></tr></thead>\n          <tbody>\n            <tr><td>Sidney</td><td>21:00 – 06:00</td><td>20:00 – 05:00</td></tr>\n            <tr><td>Tokyo</td><td>00:00 – 09:00</td><td>00:00 – 09:00</td></tr>\n            <tr><td>Londra</td><td>07:00 – 16:00</td><td>08:00 – 17:00</td></tr>\n            <tr><td>New York</td><td>12:00 – 21:00</td><td>13:00 – 22:00</td></tr>\n          </tbody>\n        </table>\n      </div>\n      <p>Önemli çakışmalar, yine UTC cinsinden: <b>Londra – New York</b> yazın <b>12:00 – 16:00</b>, kışın <b>13:00 – 17:00</b>; <b>Tokyo – Londra</b> kısa bir <b>07:00 – 09:00</b> (kışın 08:00 – 09:00); <b>Sidney – Tokyo</b> <b>00:00 – 06:00</b> (kışın 00:00 – 05:00).</p>\n      <p class=\"bct-tip\">⚠️ Bu tablo bir <b>sadeleştirmedir</b>. Avustralya, Avrupa'nın tersi yönde saat değiştirir ve Avrupa, ABD ve Avustralya'daki geçiş tarihleri haftalar arayla gerçekleşir — o haftalarda gerçek program iki sütunla da eşleşmez (Mart ortasında Londra – New York çakışması beş saate uzar). Pazartesi günleri Sidney satırı ayrıca haftalık açılışta, yani Pazar 21:00 veya 22:00 UTC'de başlar; bu yüzden kış sütunundaki 20:00 UTC, haftanın ilk seansı için geçerli değildir. <b>Bu sayfanın üstündeki zaman çizelgesi doğru olandır</b>: seçtiğiniz saat diliminde, gerçek tarihe göre hesaplar.</p>\n      <p>Saklamak üzere sabit bir başvuru için — her seans ayrıntılı, UTC cinsinden ABD veri açıklama saatleri ve 2026 saat değişikliği tarihleri — <a href=\"/tr/forex-trading-hours-utc\">UTC cinsinden forex işlem saatleri</a> yazısına bakın. Bu sayfa canlı saattir; o rehber ise kaydedeceğiniz tablodur.</p>\n\n      <h2 id=\"local-time\">Londra–New York Çakışması Sizin Şehrinizde</h2>\n      <p>Günün en yararlı tek penceresi, büyük işlem şehirlerinin yerel saatine çevrilmiş olarak. Şehrinizi seçin ya da yalnızca bu seans için değil, tüm seanslar için yukarıdaki araçta kendi saat diliminizi ayarlayın:</p>\n      <div class=\"bct-tw\">\n        <table class=\"bct-t2\">\n          <thead><tr><th>Şehir</th><th>Yerel saat — Avrupa/ABD yazı</th><th>Yerel saat — Avrupa/ABD kışı</th></tr></thead>\n          <tbody>\n            <tr><td>Londra</td><td>13:00 – 17:00</td><td>13:00 – 17:00</td></tr>\n            <tr><td>Frankfurt</td><td>14:00 – 18:00</td><td>14:00 – 18:00</td></tr>\n            <tr><td>Johannesburg</td><td>14:00 – 18:00</td><td>15:00 – 19:00</td></tr>\n            <tr><td>Dubai</td><td>16:00 – 20:00</td><td>17:00 – 21:00</td></tr>\n            <tr><td>Mumbai</td><td>17:30 – 21:30</td><td>18:30 – 22:30</td></tr>\n            <tr><td>Singapur</td><td>20:00 – 00:00</td><td>21:00 – 01:00</td></tr>\n            <tr><td>Hong Kong</td><td>20:00 – 00:00</td><td>21:00 – 01:00</td></tr>\n            <tr><td>Tokyo</td><td>21:00 – 01:00</td><td>22:00 – 02:00</td></tr>\n            <tr><td>Sidney</td><td>22:00 – 02:00</td><td>00:00 – 04:00</td></tr>\n            <tr><td>New York</td><td>08:00 – 12:00</td><td>08:00 – 12:00</td></tr>\n            <tr><td>São Paulo</td><td>09:00 – 13:00</td><td>10:00 – 14:00</td></tr>\n          </tbody>\n        </table>\n      </div>\n      <p>Bunu, pencerenin gününüzün neresine düştüğüne dair kaba bir kılavuz olarak okuyun: Avrupa ve Afrika için öğleden sonra, Amerika için sabah, Asya ve Avustralya için akşam veya gece geç saatler. Kendi yaz saati uygulamasına sahip şehirler — Sidney, São Paulo — kendi tarihlerinde bir saat kayar; bu yüzden geçiş haftalarında yukarıdaki zaman çizelgesi güvenilir kaynaktır.</p>\n      <p>Yalnızca çakışmayı değil, tam bir Londra veya New York seansını mı istiyorsunuz? İşte birkaç işlem merkezi daha için ikisi de yerel saatle. Örneğin Almanya'da New York seansı yılın büyük bölümünde <b>14:00 – 23:00</b> arasında sürer:</p>\n      <div class=\"bct-tw\">\n        <table class=\"bct-t2\">\n          <thead><tr><th>Şehir</th><th>Londra — yaz</th><th>Londra — kış</th><th>New York — yaz</th><th>New York — kış</th></tr></thead>\n          <tbody>\n            <tr><td>Frankfurt (Almanya)</td><td>09:00 – 18:00</td><td>09:00 – 18:00</td><td>14:00 – 23:00</td><td>14:00 – 23:00</td></tr>\n            <tr><td>Lagos (Nijerya)</td><td>08:00 – 17:00</td><td>09:00 – 18:00</td><td>13:00 – 22:00</td><td>14:00 – 23:00</td></tr>\n            <tr><td>Johannesburg (Güney Afrika)</td><td>09:00 – 18:00</td><td>10:00 – 19:00</td><td>14:00 – 23:00</td><td>15:00 – 00:00</td></tr>\n            <tr><td>Dubai (BAE)</td><td>11:00 – 20:00</td><td>12:00 – 21:00</td><td>16:00 – 01:00</td><td>17:00 – 02:00</td></tr>\n            <tr><td>Mumbai (Hindistan)</td><td>12:30 – 21:30</td><td>13:30 – 22:30</td><td>17:30 – 02:30</td><td>18:30 – 03:30</td></tr>\n            <tr><td>Kuala Lumpur / Singapur</td><td>15:00 – 00:00</td><td>16:00 – 01:00</td><td>20:00 – 05:00</td><td>21:00 – 06:00</td></tr>\n          </tbody>\n        </table>\n      </div>\n      <p>“Yaz” ve “kış”, Avrupa/ABD yaz ve kış saatini ifade eder. ABD ile Avrupa'nın uyumsuz olduğu haftalarda (Mart ortasından sonuna ve Ekim'in son haftasında) New York seansı Avrupa saatlerinde bir saat erken başlar — Almanya'da 13:00 – 22:00. Yaz saati uygulaması olmayan şehirler, New York seansı için ABD tarihlerini (Mart ortasından Kasım başına kadar yaz sütunu), Londra için ise Birleşik Krallık tarihlerini (Mart sonundan Ekim sonuna kadar) izler.</p>\n\n      <h2 id=\"best-hours\">Hangi Saatlerde İşlem Yapmak En İyi?</h2>\n      <p>Her saat eşit değildir. <b>İki seans çakıştığında</b> çok daha fazla katılımcı aktiftir, emir defterleri derinleşir ve spread'ler genellikle daralır — bu yüzden her işlemin gerçekleşmesi size daha az maliyetli olur. Girmeden önce sayfanın üstündeki hareketlilik çubuğuna göz atmaya değmesinin nedeni budur.</p>\n      <figure class=\"bct-figure\"><img src=\"/anh/cong-cu/forex-market-hours-london-new-york-overlap-utc-1280.webp\" width=\"1280\" height=\"916\" alt=\"Temmuz ayında bir Salı günü 13:30'da UTC cinsinden seans zaman çizelgesi: Londra 07:00 – 16:00 ve New York 12:00 – 21:00 açık, en uzun hareketlilik çubukları çakıştıkları yerde\"><figcaption>14 Temmuz 2026 Salı günü 13:30 UTC: Londra ve New York ikisi de açık ve hareketlilik şeridi 12:00 – 16:00 UTC çakışmaları boyunca zirve yapıyor.</figcaption></figure>\n      <ul>\n        <li><b>Londra – New York</b> (yazın 12:00 – 16:00 UTC, kışın 13:00 – 17:00) günün en yoğun penceresidir ve günlük hacmin büyük bölümünü taşır. 12:30 veya 13:30 UTC'deki ABD ekonomik veri açıklamaları bunun içine düşer.</li>\n        <li><b>Tokyo – Londra</b> (07:00 – 09:00 UTC) Asya'dan Avrupa'ya devir tesliminin yapıldığı penceredir: volatilite artar ve Asya aralığı çoğu zaman burada kırılır.</li>\n        <li><b>Sidney – Tokyo</b> (00:00 – 06:00 UTC) Asya seansıdır: genellikle daha sakin, daha dar aralıklarla — trend takibinden çok aralık işlemine uygundur.</li>\n      </ul>\n      <p>Açıkça söylemeye değer bir şey: <b>“en iyi” saat, en volatil olan değil, işlem tarzınıza uyan saattir</b>. Scalping yapanlar derinliğe ve dar spread'lere ihtiyaç duyar, bu yüzden çakışmaları seçer; aralık trader'ları daha sakin Asya seansını tercih eder; pozisyonları günlerce taşıyorsanız da giriş saatiniz neredeyse hiç önemli değildir.</p>\n      <p><a href=\"/tr/what-is-nonfarm-payrolls-how-to-read-nfp\">Non-Farm Payrolls</a> ve CPI dahil çoğu üst düzey ABD verisi New York saatiyle 08:30 olarak — ABD yazında 12:30 UTC, kışında 13:30 UTC — tam Londra – New York çakışmasının içinde açıklanır. Her haftanın açıklama saatlerini <a href=\"/tr/tools/economic-calendar\">Ekonomik Takvim</a> sayfasında kontrol edin ve scalping yapıyorsanız bir pencereye karar vermeden önce <a href=\"/tr/what-is-scalping-strategies\">scalping nedir</a> yazısını okuyun.</p>\n\n      <h2 id=\"dst\">Yaz ve Kış Saatleri — Program Neden Kayar</h2>\n      <p>Finans merkezleri yıl boyunca kendi saatleriyle sabah 8'de açılır. Değişen, <b>onların saati ile sizin saatiniz arasındaki mesafedir</b>. Birleşik Krallık ve AB yaz saatine Mart'ın son Pazar günü geçer ve Ekim'in son Pazar günü geri döner; ABD Mart'ın ikinci Pazar günü başlar ve Kasım'ın ilk Pazar günü biter; <b>Avustralya ise ters yönde işler</b>, çünkü onun yazı kuzey yarım kürenin kışıdır. Japonya, Çin, Hindistan, Singapur ve Körfez ülkeleri yaz saati uygulamasını hiç kullanmaz.</p>\n      <p>Pratikte bu, Londra ve New York seanslarının Ekim sonundan Mart ortasına kadar UTC'ye göre <b>bir saat geç</b>, yılın geri kalanında ise bir saat erken geldiği anlamına gelir. Sidney tam tersini yapar. Tokyo, hiç kaymayan tek büyük seanstır. Yukarıdaki araç bunların hepsini halleder — zihinden hesap yapmanız gerekmez.</p>\n\n      <h2 id=\"thin-hours\">Piyasa Ne Zaman En İnce?</h2>\n      <p>Forex piyasası kesintisiz işler; ancak her günün bir bölümünde dört merkezin en küçüğü olan Sidney'den fazlası açık değildir: kuzey yazında kabaca <b>21:00 – 00:00 UTC</b>, kışın <b>22:00 – 00:00 UTC</b>, yani New York kapandıktan sonra ve Tokyo gelmeden önce.</p>\n      <figure class=\"bct-figure\"><img src=\"/anh/cong-cu/forex-market-hours-thin-hours-sydney-only-1280.webp\" width=\"1280\" height=\"685\" alt=\"Kasım ayında bir Salı günü 22:30 UTC'de forex seans saati: yalnızca Sidney kartı Piyasa açık yazıyor ve şimdiyi gösteren hareketlilik çubuğu günün en düşük seviyesine yakın duruyor\"><figcaption>10 Kasım 2026 Salı günü 22:30 UTC: New York 22:00 itibarıyla kapandı, Tokyo gece yarısı açılıyor ve işlem gören tek seans Sidney.</figcaption></figure>\n      <p>Orada likidite zayıftır, spread'ler genişler ve fiyat tek bir büyük emirle sıçrayabilir. Fiyata yakın bekleyen emirler veya dar stop'lar bırakırsanız, bunların alınma olasılığı en yüksek zaman budur. Birçok profesyonel o pencerede yeni pozisyon açmaz. Swap'ın tahsil edildiği günlük broker rollover'ı da New York kapanışına denk gelir.</p>\n\n      <h2 id=\"pairs\">Hangi Pariteler Hangi Seansa Uygun?</h2>\n      <p>Bir parite genellikle para biriminin arkasındaki finans merkezi açıkken en aktiftir. Eşleştirmenin hızlı bir yolu:</p>\n      <div class=\"bct-tw\">\n        <table class=\"bct-t2\">\n          <thead><tr><th>Seans</th><th>En aktif</th><th>Karakter</th></tr></thead>\n          <tbody>\n            <tr><td>Sidney / Tokyo</td><td>AUD/USD, NZD/USD, USD/JPY, AUD/JPY</td><td>Dar aralıklar, çoğu zaman yatay</td></tr>\n            <tr><td>Londra</td><td>EUR/USD, GBP/USD, EUR/GBP, XAU/USD</td><td>Yüksek volatilite, günlük trendi belirler</td></tr>\n            <tr><td>New York</td><td>USD/CAD, USD/JPY, EUR/USD, XAU/USD</td><td>ABD ekonomik verilerine tepki verir</td></tr>\n          </tbody>\n        </table>\n      </div>\n      <p>Altın (XAU/USD) özel bir durumdur: Asya seansı boyunca neredeyse hiç hareket etmez, Londra devreye girince yukarı hareketlenir ve Londra – New York çakışması boyunca en güçlüdür.</p>\n\n      <h2 id=\"gold-hours\">Altın (XAU/USD) Ne Zaman Açılır ve Kapanır?</h2>\n      <p>Spot altın, döviz haftasını tam olarak izlemez. Çoğu broker'da XAU/USD, CME altın vadelilerinin programını yansıtır: <b>Pazar günü New York saatiyle yaklaşık 18:00</b> itibarıyla, döviz paritelerinden bir saat sonra yeniden açılır, her işlem gününde <b>New York saatiyle 17:00 ile 18:00 arasında</b> yaklaşık bir saat ara verir ve hafta sonu için Cuma günü New York saatiyle 17:00 itibarıyla kapanır. UTC cinsinden:</p>\n      <div class=\"bct-tw\">\n        <table class=\"bct-t2\">\n          <thead><tr><th>Altın (XAU/USD)</th><th>ABD yaz saati (Mart ortası – Kasım başı)</th><th>ABD kış saati (Kasım başı – Mart ortası)</th></tr></thead>\n          <tbody>\n            <tr><td>Haftalık açılış</td><td>Pazar 22:00 UTC</td><td>Pazar 23:00 UTC</td></tr>\n            <tr><td>Günlük ara</td><td>21:00 – 22:00 UTC</td><td>22:00 – 23:00 UTC</td></tr>\n            <tr><td>Haftalık kapanış</td><td>Cuma 21:00 UTC</td><td>Cuma 22:00 UTC</td></tr>\n          </tbody>\n        </table>\n      </div>\n      <p>Yerel saatle altın, Malezya ve Singapur'da Pazartesi günü ABD yazında 06:00, ABD kışında 07:00 olduğunda yeniden açılır; günlük ara ise 05:00 – 06:00 veya 06:00 – 07:00 arasındadır. Almanya'da yılın büyük bölümünde Pazar ile Pazartesi arasındaki gece yarısı yeniden açılır; Hindistan'da ise Pazartesi 03:30 veya 04:30 olduğunda. Kesin dakikalar broker'a göre değişir; bu yüzden bunları platformunuzun sözleşme özelliklerinde doğrulayın.</p>\n      <p>Altın en sakin Asya seansında, en hareketli ise Londra açılışından Londra – New York çakışması boyunca, özellikle New York saatiyle 08:30 olarak açıklanan ABD verileri çevresinde olur. Bir altın pozisyonunun ne kadar marjin gerektirdiğini boyutlandırmadan önce hesaplamak için <a href=\"/tr/how-to-calculate-margin-forex-xauusd\">forex ve XAU/USD'de marjin nasıl hesaplanır</a> yazısına bakın.</p>\n\n      <h2 id=\"killzones\">Killzone Nedir ve Ne Zaman Gerçekleşir?</h2>\n      <p><b>Killzone</b>, Londra ve New York seanslarının başındaki, kurumsal emir akışının en yoğun olduğu ve fiyatın çoğu zaman döndüğü veya stop'ları avladığı dar pencereler için ICT ekolünden gelen bir terimdir. <b>New York saatiyle</b> tanımlanırlar; bu yüzden UTC cinsinden ABD yaz saati uygulamasıyla birlikte kayarlar:</p>\n      <ul>\n        <li><b>Londra Killzone</b> — New York saatiyle 02:00 – 05:00, yani ABD yazında <b>06:00 – 09:00 UTC</b>, kışın 07:00 – 10:00 UTC.</li>\n        <li><b>New York Killzone</b> — New York saatiyle 07:00 – 10:00, yani ABD yazında <b>11:00 – 14:00 UTC</b>, kışın 12:00 – 15:00 UTC.</li>\n      </ul>\n      <p>Bunlar hiçbir borsanın yayımladığı saatler değil, <b>tek bir ekolün kuralıdır</b>. Değerleri, gün boyunca rastgele girmek yerine sizi likit bir pencerenin içinde işlem yapmaya zorlamalarıdır — etiketin kendisi bir işlemi kazandırmaz.</p>\n\n      <h2 id=\"weekend-gaps\">Hafta Sonu Boşlukları: Fiyat Pazar Açılışında Neden Sıçrar</h2>\n      <p>Piyasa, Cuma günü New York'ta saat 17:00 olduğunda — yazın 21:00 UTC, kışın 22:00 UTC — kapanır ve Pazar günü aynı saatte (New York saatiyle 17:00), Sidney'de Pazartesi sabahı başlarken yeniden açılır. Kesin kapanış saatleri broker'a göre biraz değişir. Bu iki günde haberler yine de gerçekleşir: seçimler, merkez bankası açıklamaları, jeopolitik olaylar. Fiyat kademeli olarak tepki veremez; bu yüzden yeniden açılışta <b>tek adımda sıçrar</b> — buna boşluk (gap) denir.</p>\n      <p>Bu, risk yönetimi için doğrudan önemlidir: <b>stop loss bir boşluğun ötesinde sizi korumaz</b>, çünkü belirlediğiniz fiyattan değil, yeniden açılış fiyatından gerçekleşir. Hafta sonu pozisyon taşıyorsanız buna göre küçültün — ya da piyasa dinlenmeden önce kapatın.</p>\n      <p>Tahmine dayanmadan küçültmek için, <a href=\"/tr/tools/position-size-calculator\">Pozisyon Büyüklüğü Hesaplayıcı</a> riske atmaya razı olduğunuz tutar için lot büyüklüğünü hesaplar.</p>\n\n      <h2 id=\"holidays\">Resmi Tatiller Piyasayı İncelter</h2>\n      <p>Bu sayfadaki seans saatleri normal bir haftayı anlatır. Bir finans merkezi tatildeyse o seans neredeyse boştur: kotasyonlar akmaya devam etse de hacim düşer, spread'ler genişler ve volatilite kaybolur. En önemlileri: <b>Noel ve Yılbaşı</b> (neredeyse her yerde), <b>Kutsal Cuma ve Paskalya Pazartesisi</b> (Birleşik Krallık ve Avrupa), <b>Şükran Günü</b> (ABD, Kasım'ın dördüncü Perşembesi), <b>ABD Bağımsızlık Günü</b>, Mayıs ve Ağustos'taki <b>Birleşik Krallık resmi tatilleri</b>, <b>Altın Hafta</b> (Japonya, Mayıs başı) ve <b>Ay Yeni Yılı</b> (Çin, Hong Kong, Singapur). Tek başına bir ABD veya Birleşik Krallık tatili, Londra – New York çakışmasını o gün için düzleştirmeye yeter.</p>\n\n      <h2 id=\"costs\">İşlem Saatleri Maliyetlerinizi Nasıl Etkiler?</h2>\n      <p>Piyasa inceldiğinde — Asya seansının başında veya New York kapandıktan hemen sonra — spread'ler genişler. O saatte girmek, aynı işlem için daha fazla ödemek demektir. Likit bir pencere seçmek, stratejinizi değiştirmeden maliyetinizi düşürür.</p>\n      <p>Çoğu trader'ın gözden kaçırdığı bir maliyet daha var: broker'ınıza zaten ödediğiniz spread ve komisyon. Hangi saatte işlem yaparsanız yapın, bunun bir kısmı <b>BackComTrader üzerinden rebate olarak size geri döner</b> — ve aktif bir trader için yıllık toplam, bir pencere ile diğeri arasındaki spread farkını gölgede bırakır.</p>\n      <p>Spread'in tek bir işlemde size neye mal olduğunu görmek için <a href=\"/tr/what-is-forex-spread\">forex spread'i nedir</a> yazısını okuyun; rebate oranlarını broker broker karşılaştırmak için <a href=\"/tr/so-sanh-hoan-phi-cac-san\">rebate karşılaştırma tablosunu</a> kullanın.</p>\n\n      <h2 id=\"faq\">Sık Sorulan Sorular</h2>\n      <div class=\"bct-faq\">\n        <details class=\"bct-qa\"><summary>Forex Piyasası Ne Zaman Açılır ve Kapanır?</summary><div>Forex haftası Pazar günü New York saatiyle 17:00 itibarıyla açılır ve Cuma günü New York saatiyle 17:00 itibarıyla kapanır: ABD yazında (Mart ortasından Kasım başına kadar) her iki günde 21:00 UTC, ABD kışında 22:00 UTC. Sidney'in Pazartesi sabahı seansı bu haftalık açılışla başlar ve broker'lar kendi kesin kapanış saatlerini belirler.</div></details><details class=\"bct-qa\"><summary>Forex İşlem Yapmak İçin En İyi Zaman Ne?</summary><div>Kuzey yazında 12:00 ile 16:00 UTC, kışın 13:00 ile 17:00 UTC arasındaki Londra ve New York çakışması, günün en derin likiditesine ve en dar spread'lerine sahiptir. Bu, Avrupa'da öğleden sonra, Amerika'da sabah ve Asya'da akşamdır. Kendi saat diliminizde görmek için bu sayfanın üstündeki aracı kullanın.</div></details><details class=\"bct-qa\"><summary>Seans Saatleri Neden Yılda İki Kez Değişir?</summary><div>Çünkü Birleşik Krallık, AB, ABD ve Avustralya yaz saati uygulamasını farklı tarihlerde uygularken Japonya, Çin, Hindistan, Singapur ve Körfez ülkeleri uygulamaz. Merkezler yine de kendi saatleriyle sabah 8'de açılır; yalnızca UTC'ye ve sizin saatinize olan mesafe değişir. Araç dönüştürmeyi otomatik yapar.</div></details><details class=\"bct-qa\"><summary>Hangi Saatlerden Kaçınmalıyım?</summary><div>Kabaca New York kapandıktan sonra ve Tokyo açılmadan önceki 21:00 ile 00:00 UTC, günün en ince bölümüdür: spread'ler genişler, fiyat kolayca sıçrar ve dar stop'lar alınır. ABD, Birleşik Krallık, Japonya ve Çin'deki büyük tatiller de aynı etkiyi yaratır.</div></details><details class=\"bct-qa\"><summary>Asya Seansında İşlem Yapmaya Değer mi?</summary><div>Evet, ancak farklı bir tarza uygundur. Asya seansında aralıklar dardır ve genellikle yatay seyreder; bu, trend takibinden çok aralık işlemine uyar. JPY, AUD ve NZD pariteleri orada en aktif olanlardır.</div></details><details class=\"bct-qa\"><summary>Bu Araç Benim Saat Dilimimi Takip Ediyor mu?</summary><div>Evet. Varsayılan olarak cihazınızın saat dilimini kullanır ve istediğiniz zaman başka birine geçebilirsiniz. Tüm hesaplamalar, yaz saati uygulaması dahil, tarayıcınızda çalışır; bu yüzden gördüğünüz, sayfayı açtığınız andaki gerçek saattir.</div></details><details class=\"bct-qa\"><summary>Seans Saatleri Altın ve Kripto İçin Geçerli mi?</summary><div>Altın için evet: XAU/USD Asya seansı boyunca neredeyse düzdür ve Londra açılınca hareketlenir. Kripto 24/7 işlem gördüğü için hiç kapanmaz; ancak hacmi Londra ve New York seansları boyunca belirgin biçimde artar.</div></details><details class=\"bct-qa\"><summary>Forex Piyasası Bugün Açık mı?</summary><div>Pazartesiden Cumaya kadar evet: piyasa, Pazar günü New York saatiyle 17:00 olduğundan Cuma günü New York saatiyle 17:00 olana kadar kesintisiz işler; bu, ABD yazında 21:00 UTC, ABD kışında 22:00 UTC'dir. Cumartesi ve Pazar günlerinin büyük bölümünde kapalıdır. Tam şu an için kontrol etmek istiyorsanız bu sayfanın üstündeki dört seans kartına bakın: Piyasa açık yazan bir kart işlem görür ve geri sayımı ne zaman kapanacağını gösterir.</div></details><details class=\"bct-qa\"><summary>Altın (XAU/USD) İşlem Saatleri Nedir?</summary><div>Çoğu broker'da spot altın, Pazar günü New York saatiyle yaklaşık 18:00 olduğundan Cuma günü New York saatiyle 17:00 olana kadar işlem görür; CME altın vadelilerini yansıtan, New York saatiyle 17:00 ile 18:00 arasında yaklaşık bir saatlik günlük bir ara vardır. UTC cinsinden haftalık açılış, ABD yazında Pazar 22:00, ABD kışında 23:00 UTC'dir. Kesin dakikalar broker'a göre değişir; bu yüzden platformunuzun sözleşme özelliklerini kontrol edin.</div></details>      </div>",
+ "articleNested": true,
+ "app": {
+  "eyebrow": "BackComTrader Uygulaması",
+  "title": "Rebate'lerinizi Her Gün Takip Edin",
+  "text": "Her rebate, broker ve gün bazında görünür. Cüzdanınızı ve para çekme işlemlerinizi tek yerden yönetin.",
+  "cta": "BackComTrader Uygulamasını Açın",
+  "href": "/app/register"
+ },
+ "more": {
+  "title": "Diğer Araçlar",
+  "items": [
+   {
+    "href": "/tr/tools/position-size-calculator",
+    "label": "Pozisyon Büyüklüğü Hesaplayıcı",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h12v18H6z\"></path><path d=\"M9 7h6\"></path><path d=\"M9 11h.01\"></path><path d=\"M12 11h.01\"></path><path d=\"M15 11h.01\"></path><path d=\"M9 14.5h.01\"></path><path d=\"M12 14.5h.01\"></path><path d=\"M15 14.5h.01\"></path><path d=\"M9 18h6\"></path></svg>"
+   },
+   {
+    "href": "/tr/tools/economic-calendar",
+    "label": "Ekonomik Takvim",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v15H4z\"></path><path d=\"M8 3v4\"></path><path d=\"M16 3v4\"></path><path d=\"M4 10h16\"></path><path d=\"M8 14h3\"></path><path d=\"M8 17h6\"></path></svg>"
+   },
+   {
+    "href": "/tr/tools/candlestick-patterns",
+    "label": "Mum Formasyonları",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 3v3\"></path><path d=\"M8 15v6\"></path><path d=\"M16 4v5\"></path><path d=\"M16 17v3\"></path><path d=\"M5 6h6v9H5z\"></path><path d=\"M13 9h6v8h-6z\"></path></svg>"
+   },
+   {
+    "href": "/tr/tools/fear-greed-index",
+    "label": "Korku ve Açgözlülük Endeksi",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 17a8 8 0 1 1 16 0\"></path><path d=\"M12 17l4-5\"></path><path d=\"M4 17h2\"></path><path d=\"M18 17h2\"></path></svg>"
+   },
+   {
+    "href": "/tr/so-sanh-hoan-phi-cac-san",
+    "label": "Broker Rebate'lerini Karşılaştırın",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"></path><path d=\"M6 17v-6\"></path><path d=\"M11 17V6\"></path><path d=\"M16 17v-9\"></path><path d=\"M20 17v-3\"></path></svg>"
+   },
+   {
+    "href": "/tr/tools/account-checker",
+    "label": "Hesap Kontrolü",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>"
+   }
+  ],
+  "all": {
+   "label": "Tüm Araçları Gör",
+   "href": "/tr/tools"
+  }
+ },
+ "toc": {
+  "label": "İçindekiler",
+  "items": [
+   {
+    "href": "#how-to-use",
+    "label": "Forex Seans Saati Nasıl Kullanılır"
+   },
+   {
+    "href": "#sessions",
+    "label": "Forex İşlem Seansları Nedir?"
+   },
+   {
+    "href": "#open-now",
+    "label": "Forex Piyasası Şu An Açık mı?"
+   },
+   {
+    "href": "#utc-hours",
+    "label": "UTC Cinsinden Seans Saatleri"
+   },
+   {
+    "href": "#local-time",
+    "label": "Londra–New York Çakışması Sizin Şehrinizde"
+   },
+   {
+    "href": "#best-hours",
+    "label": "Hangi Saatlerde İşlem Yapmak En İyi?"
+   },
+   {
+    "href": "#dst",
+    "label": "Yaz ve Kış Saatleri — Program Neden Kayar"
+   },
+   {
+    "href": "#thin-hours",
+    "label": "Piyasa Ne Zaman En İnce?"
+   },
+   {
+    "href": "#pairs",
+    "label": "Hangi Pariteler Hangi Seansa Uygun?"
+   },
+   {
+    "href": "#gold-hours",
+    "label": "Altın (XAU/USD) Ne Zaman Açılır ve Kapanır?"
+   },
+   {
+    "href": "#killzones",
+    "label": "Killzone Nedir ve Ne Zaman Gerçekleşir?"
+   },
+   {
+    "href": "#weekend-gaps",
+    "label": "Hafta Sonu Boşlukları: Fiyat Pazar Açılışında Neden Sıçrar"
+   },
+   {
+    "href": "#holidays",
+    "label": "Resmi Tatiller Piyasayı İncelter"
+   },
+   {
+    "href": "#costs",
+    "label": "İşlem Saatleri Maliyetlerinizi Nasıl Etkiler?"
+   },
+   {
+    "href": "#faq",
+    "label": "Sık Sorulan Sorular"
+   }
+  ]
+ }
+}

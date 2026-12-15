@@ -1,4 +1,6 @@
-// Generates the right-to-left override stylesheets (ar, ur) from the LTR sources: assets/css/rtl/**.
+// Generates the right-to-left override stylesheets from the LTR sources: assets/css/rtl/**. They are language independent: src/layout/layout.mjs
+// loads them for EVERY registry language whose dir is "rtl" (ar, ur, fa, he today; src/config/langs.mjs), so a new RTL language needs no
+// change here, only dir: 'rtl' in the registry (and font / bidi touches in assets/css/base.css and the hand-written assets/css/rtl.css).
 //   RTL_TOOLS=<dir with node_modules/{rtlcss,postcss}>  node scripts/gen-rtl.mjs
 //   (e.g. mkdir /tmp/rtl && cd /tmp/rtl && npm i rtlcss postcss)
 // For every source rule, rtlcss mirrors a clone; only the declarations that changed are emitted, as an override scoped with
@@ -20,7 +22,7 @@ const rtlcss = req('rtlcss');
 const CSS = join(ROOT, 'assets/css');
 const OUT = join(CSS, 'rtl');
 const CORE = ['base.css', 'components.css', 'consult.css', 'announce.css', 'editorial.css'];
-const SKIP_DIR = new Set(['rtl']); // admin is mirrored too (assets/css/rtl/admin/admin.css, loaded by src/pages/admin/index.mjs for ar / ur)
+const SKIP_DIR = new Set(['rtl']); // admin is mirrored too (assets/css/rtl/admin/admin.css, loaded by src/pages/admin/index.mjs for every rtl language)
 const IGNORE_PROPS = new Set(['direction', 'unicode-bidi']); // never touch: numbers / code stay LTR
 // cosmetic light-direction flips (gradients, shadows) are not worth the bytes; rotations are handled by hand in rtl.css
 const HAS_URL = /url\(/;

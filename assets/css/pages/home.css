@@ -1190,7 +1190,7 @@ html[dir=rtl] .bc-ldoc-bullets li:before{left:auto;right:0}
 html[dir=rtl] .bc-ldoc-sec ul{padding-left:0;padding-right:22px}
 html[dir=rtl] .bc-ldoc-tw th{text-align:right}
 html[dir=rtl] :is(.bc-ldoc-no,.bc-ldoc-tocno,.bc-ldoc-hv){direction:ltr;unicode-bidi:isolate}
-html:is(:lang(ar),:lang(ur),:lang(th),:lang(hi),:lang(bn),:lang(am),:lang(ja)) :is(.bc-ldoc-toc>b,.bc-ldoc-flag-label,.bc-ldoc-tw th){letter-spacing:0;text-transform:none}
+html:is(:lang(ar),:lang(ur),:lang(th),:lang(hi),:lang(bn),:lang(am),:lang(ja),:lang(zh-CN),:lang(zh-TW),:lang(fa),:lang(he)) :is(.bc-ldoc-toc>b,.bc-ldoc-flag-label,.bc-ldoc-tw th){letter-spacing:0;text-transform:none}
 .bc-cm-logo{background:#0F0F11}
 @media (max-width:639.98px){
 .bc-cm-videos>li:nth-child(n+4){display:none}

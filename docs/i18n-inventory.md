@@ -1,8 +1,22 @@
 # i18n inventory: what is still English / Vietnamese only (state after the UI-string layer, agent I3)
 
-Languages: `src/config/langs.mjs` (vi, en = full; ko fr id th ja ms ar pt uz hi ur bn am = translated on demand).
+Languages: `src/config/langs.mjs` = the registry of every language the site can have, 28 today (vi, en = full; the other 26 = translated on demand).
 Routing rule (I1, `src/lib/lang-pages.mjs`): a translated language gets a real page only when its data exists, URL = `/<code>` + English path; every
 other English URL gets a noindex redirect stub. This file lists what a translator must still produce per source, and how each loader behaves now.
+
+**Live-only rule** (`src/config/live-langs.mjs`): a language other than vi / en is LIVE only when `src/data/<code>/static/home.json` exists. A language that
+is not live is invisible: no pages, no redirect stubs, not in the language switcher, hreflang / og:locale, sitemaps, llms.txt, the app / admin menus, and
+no CI smoke check, so translators can fill `src/data/<code>/` for weeks without the site noticing. The day `static/home.json` is written the language
+switches on everywhere at once, so **write `home.json` last**. nginx rules and `server/lib/langs.mjs` carry the whole registry (harmless for a language
+without pages). Preview of the full 28-language UI: `BC_LIVE_LANGS=all BUILD_OUT=dist-preview node build.mjs` (never for a deploy; refused under CI);
+`BC_LIVE_ONLY=ko,fr node build.mjs` pins the live set to exactly those languages.
+
+**Add a language later (checklist)**
+1. Add its row to `src/config/langs.mjs` (code, native name, `html`, `dir`), a flag `assets/img/brand/lang/<code>.svg` (<2 KB, 640x480 viewBox) + its `.bc-flag--<code>` line in `assets/css/components.css`, an `OG_LOCALES` entry in `src/lib/lang-pages.mjs`.
+2. Non-Latin script or RTL: font stack + line-height in `assets/css/base.css` (`--ff-<code>`, `html:lang(...)`), bidi touches in `assets/css/rtl.css`; `dir: 'rtl'` in the registry is all an RTL language needs (layout loads the generated mirrors).
+3. `node scripts/sync-lang-lists.mjs` rewrites the language lists of nginx, `deploy.yml` and `server/lib/langs.mjs` from the registry (`--check` runs in CI and in `server/test/nginx.test.mjs`).
+4. Translate `src/data/<code>/**` (`node scripts/i18n-check.mjs <code>`, `i18n-check-ui.mjs <code>`), `static/home.json` LAST.
+5. `node build.mjs`, `node src/lib/geo.mjs dist --sitemaps --robots`, `node scripts/check-links.mjs dist --quiet`, `node scripts/seo/check.mjs --dist dist --quiet`, `cd server && npm test`; before the next API deploy run `node scripts/sync-lang-lists.mjs` again so `LIVE_CODES` lists the new language.
 
 ## 0. Done / ready (nothing left to plan)
 

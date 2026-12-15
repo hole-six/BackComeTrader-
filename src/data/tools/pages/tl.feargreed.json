@@ -1,0 +1,210 @@
+{
+ "title": "Crypto Fear & Greed Index Ngayon at History | BackComTrader",
+ "description": "Subaybayan ang crypto Fear & Greed Index ngayon mula sa CoinMarketCap, ang kaparehong index na ipinapakita ng Binance: 0–100 na gauge na ina-update kada 15 minuto, kasama ang chart ng 1 taon.",
+ "crumbs": [
+  {
+   "label": "Home",
+   "href": "/tl"
+  },
+  {
+   "label": "Tools",
+   "href": "/tl/tools"
+  },
+  {
+   "label": "Crypto Fear & Greed Index Ngayon",
+   "href": null
+  }
+ ],
+ "crumbAria": "Tools",
+ "h1": "Crypto Fear & Greed Index Ngayon",
+ "badge": "",
+ "lead": "Tingnan ang crypto Fear & Greed Index ngayon mula sa CoinMarketCap, ang kaparehong index na ipinapakita ng Binance, sa live na 0–100 na gauge. Ihambing ito sa kahapon, nakaraang linggo at nakaraang buwan, at silipin ang history chart ng 1 taon.",
+ "howto": {
+  "label": "Paano Gamitin",
+  "href": "#how-to-use"
+ },
+ "toolAttr": "fear-greed",
+ "guide": {
+  "id": "how-to-use",
+  "h2": "Paano Basahin ang Crypto Fear & Greed Index",
+  "intro": [
+   "<p>Ipinapakita ng tool na ito kung ang sentiment ng crypto market ngayon ay papunta sa takot o sa kasakiman, sa scale na 0–100, kasama ang apat na puntos ng paghahambing, ang pinakamataas at pinakamababa sa 1 taon, at isang history chart. Wala kang kailangang i-type: awtomatikong naglo-load ang reading kasabay ng page, at wala pang isang minuto ang pagbasa nito.</p>"
+  ],
+  "steps": [
+   {
+    "num": "01",
+    "h3": "Basahin ang Numero at ang Zone",
+    "html": "<p>Ang gauge ay isang 0–100 na semicircle na hinati sa limang kulay na zone, mula sa panig ng takot sa kaliwa hanggang sa panig ng kasakiman sa kanan. Ipinapakita ng karayom at ng malaking numero ang pinakabagong reading, mula 0 (matinding takot) hanggang 100 (matinding kasakiman); ang salita sa ilalim, tulad ng <strong>Takot</strong>, ay ang label ng zone ayon sa sariling klasipikasyon ng CoinMarketCap.</p>",
+    "img": "/anh/cong-cu/fear-greed-index-reading-on-the-gauge-1280.webp",
+    "alt": "Naka-highlight ang Fear & Greed gauge: 0–100 na semicircle na may limang kulay na zone, ang karayom, ang malaking reading at ang label ng zone",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "02",
+    "h3": "Tingnan ang Oras ng Update at ang Pinagmulan",
+    "html": "<p>Sa ilalim lang ng label, ipinapakita ng linyang <strong>Na-update HH:MM, D Mon YYYY (UTC+7)</strong> kung kailan kinalkula ng CoinMarketCap ang reading na tinitingnan mo, kasunod ang <strong>Pinagmulan: CoinMarketCap · kaparehong index na ipinapakita ng Binance</strong>. Kinakalkula ulit ng CMC ang index mga kada 15 minuto, kaya karaniwang ilang minuto lang ang tanda ng oras ng update. Kung mahigit 2 oras nang walang inilalathalang bagong halaga ang pinagmulan, may lalabas na amber na paalala para malaman mong mas luma na ang reading na nakikita mo.</p>",
+    "img": "/anh/cong-cu/fear-greed-index-data-date-line-1280.webp",
+    "alt": "Naka-highlight ang linya ng oras ng update at ang linyang Pinagmulan: CoinMarketCap · kaparehong index na ipinapakita ng Binance, sa ilalim lang ng gauge",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "03",
+    "h3": "Ihambing ang Apat na Punto sa Panahon",
+    "html": "<p>Nakalista sa panel sa tabi ng gauge (nasa ilalim nito sa phone) ang <strong>Ngayon</strong>, <strong>Kahapon</strong>, <strong>Nakaraang linggo</strong> at <strong>Nakaraang buwan</strong>, bawat isa ay may kulay na label chip, halaga at pagbabago kumpara sa ngayon (halimbawa, \"+3\"). Ang kahapon, nakaraang linggo at nakaraang buwan ay ang mga araw-araw na halaga ng CMC mula 1, 7 at 30 araw na ang nakalipas, ang parehong mga puntos na ipinapakita ng sariling page ng CoinMarketCap. Sa ibaba ng mga ito ang <strong>Pinakamataas sa 1 taon</strong> at <strong>Pinakamababa sa 1 taon</strong> kasama ang mga petsa nila, na kinuha sa mga araw-araw na halaga ng nakaraang 365 araw (hindi kasama ang live na reading). Kapag sabay mong binasa ang lahat ng ito, malalaman mo kung umiinit o lumalamig ang sentiment at gaano ito kalapit sa mga sukdulan ng taon, sa halip na humusga batay sa iisang numero.</p>",
+    "img": "/anh/cong-cu/fear-greed-index-four-comparison-points-1280.webp",
+    "alt": "Naka-highlight ang comparison panel: Ngayon, Kahapon, Nakaraang linggo at Nakaraang buwan, bawat isa ay may label chip, halaga at pagbabago, at nasa ibaba ang pinakamataas at pinakamababa sa 1 taon kasama ang mga petsa nila",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "04",
+    "h3": "Itapat ang Halaga sa Limang Zone",
+    "html": "<p>Ginagamit ng legend ang sariling limang zone ng CoinMarketCap: <strong>Matinding takot</strong> 0–19, <strong>Takot</strong> 20–39, <strong>Neutral</strong> 40–59, <strong>Kasakiman</strong> 60–79 at <strong>Matinding kasakiman</strong> 80–100. Itapat dito ang kasalukuyang numero para makita kung malapit ito sa hangganan o nasa loob na mismo ng isang zone.</p>",
+    "img": "/anh/cong-cu/fear-greed-index-five-zone-legend-1280.webp",
+    "alt": "Naka-highlight ang legend ng limang zone: Matinding takot 0–19, Takot 20–39, Neutral 40–59, Kasakiman 60–79, Matinding kasakiman 80–100",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "05",
+    "h3": "Sundan ang Trend sa History Chart",
+    "html": "<p>May tatlong tab ang history chart: <strong>7D</strong>, <strong>30D</strong> (ang default) at <strong>1Y</strong>. Tumatakbo ang linya sa ibabaw ng limang kulay na zone band, na may isang araw-araw na halaga ng CMC kada araw at ang kasalukuyang reading bilang huling punto. Ipinapakita ng header ang <strong>Pinakamataas</strong> · <strong>Pinakamababa</strong> · <strong>Average</strong> para sa napiling saklaw; i-hover (sa desktop) o i-tap (sa phone) ang anumang punto para makita ang petsa, halaga at label nito.</p>",
+    "img": "/anh/cong-cu/fear-greed-index-30-day-trend-chart-1280.webp",
+    "alt": "Naka-highlight ang history chart sa tab na 30D, ang linya sa ibabaw ng limang kulay na zone band, at ang mga tab na 7D, 30D at 1Y at ang Pinakamataas · Pinakamababa · Average sa itaas nito",
+    "w": "1280",
+    "h": "800"
+   }
+  ],
+  "tipsLabel": "Mga Tip",
+  "tips": "<li>Sumusunod ang text label sa sariling klasipikasyon ng CoinMarketCap, at ginagamit din ng mga kulay ng gauge, ng mga band ng chart at ng legend ang parehong scale ng limang zone, kaya laging iisang zone ang itinuturo ng label, kulay at legend. Ang reading na nasa mismong hangganan (39 o 40, halimbawa) ay maaaring mapunta sa susunod na zone pagkatapos ng isang update, kaya huwag masyadong bigyang-kahulugan ang pagbabagong isa o dalawang puntos lang.</li><li>Mas mahalaga ang direksyon at tagal kaysa sa anumang iisang reading: mas marami kang malalaman sa ilang araw na nasa iisang zone kaysa sa isang araw na biglang pagtaas na bumabaliktad kinabukasan.</li><li>Sinusubaybayan ng index ang pangkalahatang sentiment ng crypto mula sa pinakamalalaking coin, pangunahin ang datos ng Bitcoin at Ethereum, kaya kakaunti ang sinasabi nito tungkol sa isang partikular na altcoin at wala itong sinasabi tungkol sa Forex o ginto. Kayang baliktarin ng malalaking macro release ang sentiment sa loob ng isang araw, kaya tingnan din ang <a href=\"/tl/tools/economic-calendar\">Economic Calendar</a>.</li><li>Pang-reference na gauge ito, hindi signal para bumili o magbenta. Kung magte-trade ka man batay dito, itakda ang laki ng bawat position ayon sa risk na kaya mong sagutin, gaya ng ipinapakita sa <a href=\"/tl/crypto-position-size-calculator-guide\">gabay sa crypto position sizing</a>.</li>"
+ },
+ "tocTitle": "Talaan ng Nilalaman",
+ "article": "<h2 id=\"what-is-the-fear-amp-greed-index\">Ano ang Fear &amp; Greed Index?</h2>\n<p>Ibinubuod ng Fear &amp; Greed Index ang mood ng <b>crypto market</b> sa iisang numero mula 0 hanggang 100. Malapit sa 0, nasa matinding takot ang market — panic selling, capitulation; malapit sa 100, nasa matinding kasakiman ito — bumibili ang lahat dahil natatakot silang mahuli sa pagkakataon. Ang bersyon sa page na ito ay ang CMC Crypto Fear and Greed Index, na kinakalkula ng CoinMarketCap at ipinapakita rin ng Binance; binuo ito mula sa datos ng pinakamalalaking cryptocurrency, kung saan Bitcoin at Ethereum ang may pangunahing papel dahil sila ang nagtatakda ng tono ng buong market. Maaari mo rin itong makitang tawaging crypto fear meter o crypto sentiment gauge; tandaan na may ilang ibang provider na naglalathala ng mga index na magkapareho ang pangalan pero may sarili silang formula (tingnan ang seksyon tungkol sa pinagmulan ng datos sa ibaba).</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/fear-greed-index-gauge-0-to-100-scale-1280.webp\" width=\"1280\" height=\"841\" alt=\"Crypto Fear and Greed gauge ngayon: 0–100 na semicircle na may limang kulay na zone, ang karayom, ang malaking reading at ang label ng zone\"><figcaption>Ang gauge sa page na ito: ipinapakita ng karayom at ng malaking numero ang pinakabagong reading, at ang label sa ilalim ang nagsasabi ng zone nito sa scale na 0–100.</figcaption></figure>\n<p>Nagmula ang ideya sa sinabi ni Warren Buffett: <b>\"matakot kapag sakim ang iba, at maging sakim kapag takot ang iba.\"</b> Madalas lumampas ang emosyon ng karamihan sa totoong kalagayan, kaya ang mga sandaling dumidikit ang gauge sa alinmang dulo ng scale ay madalas ding ang mga sandaling malapit nang bumaliktad ang market — madalas, hindi palagi, gaya ng ipinapakita ng history sa ibaba.</p>\n\n<h2 id=\"how-is-it-calculated\">Paano Ito Kinakalkula?</h2>\n<p>Ayon sa methodology ng CoinMarketCap, pinagsasama ng index ang limang grupo ng datos gamit ang sarili nitong sistema ng pagtitimbang; hindi inilalathala ng CMC ang bigat ng bawat grupo:</p>\n<ul>\n<li><b>Price momentum</b> — ang performance ng presyo ng top 10 cryptocurrency ayon sa market capitalization, hindi kasama ang mga stablecoin.</li>\n<li><b>Volatility</b> — ang mga implied volatility index ng Volmex (BVIV at EVIV) para sa Bitcoin at Ethereum, na sumusukat sa volatility na inaasahan ng market sa susunod na 30 araw.</li>\n<li><b>Derivatives market</b> — ang put/call ratio sa mga option ng Bitcoin at Ethereum, na nagpapakita kung magkano ang handang bayaran ng mga trader para magseguro laban sa pagbagsak.</li>\n<li><b>Market composition</b> — ang Stablecoin Supply Ratio (SSR), na naghahambing sa market cap ng Bitcoin at sa supply ng mga stablecoin na umiikot.</li>\n<li><b>Sariling datos ng CMC</b> — mga paghahanap ng keyword sa social trend at mga sukatan ng user engagement sa CoinMarketCap.</li>\n</ul>\n\n<h2 id=\"how-to-read-the-gauge\">Paano Basahin ang Gauge</h2>\n<p>Hinahati ng dial sa itaas ang scale sa limang zone: <b>0–19 matinding takot</b>, <b>20–39 takot</b>, <b>40–59 neutral</b>, <b>60–79 kasakiman</b>, <b>80–100 matinding kasakiman</b> — ang parehong klasipikasyon na ginagamit ng CoinMarketCap para sa mga label nito. Bihirang iisang reading ang mahalaga; ang mahalaga ay <b>ang direksyon at ang tagal</b>: ibang-iba ang market na ilang linggo nang nasa matinding kasakiman sa market na biglang tumaas doon kahapon at bumagsak ulit ngayon. Para sagutin mismo ang tanong na iyon ang history chart sa itaas, kasama ang mga tab na 7D, 30D at 1Y.</p>\n<p class=\"bct-tip\">Ang malalaking pagbagsak gaya ng Marso 2020, nang bumagsak ang mga market sa simula ng pandemya, ay nagtulak sa sentiment ng crypto sa tahasang panic, samantalang ang tuktok ng bull run noong simula ng 2021 ay sinabayan ng euphoric na kasakiman. Sa parehong kaso, mali ang karamihan sa mismong sukdulan.</p>\n<p>Madalas ding magbago ang sentiment sa paligid ng malalaking US macro release gaya ng <a href=\"/tl/what-is-cpi-impact-on-forex-gold-crypto\">CPI</a> at <a href=\"/tl/how-nonfarm-news-affects-gold-forex-bitcoin\">Nonfarm Payrolls</a>, at puwedeng tumalon ang index ng buong zone sa loob ng isang araw. Kaya maraming trader ang nakabukas ang <a href=\"/tl/tools/economic-calendar\">economic calendar</a> sa tabi ng gauge: sinasabi nito kung saan nanggaling ang biglaang pagbabago ng kulay.</p>\n\n<h2 id=\"crypto-fear-amp-greed-index-history-since-2018\">History ng Crypto Fear &amp; Greed Index</h2>\n<p>Bukod sa reading na kinakalkula nito ulit buong araw, nag-iimbak ang CoinMarketCap ng isang halaga kada araw, nakatakda sa 00:00 UTC. Ang chart sa page na ito ay binuo mula sa mga araw-araw na halagang iyon, at idinagdag ang kasalukuyang reading bilang huling punto, kaya laging nagtatagpo ang linya ng history at ang numero sa gauge. Tatlong tab ang nagtatakda ng saklaw: <b>7D</b> para makita kung paano nagbago ang sentiment sa nakaraang linggo, <b>30D</b> (ang default) para sa trend ng buwan, at <b>1Y</b> para husgahan kung mataas o mababa ang kasalukuyang reading sa nakaraang taon.</p>\n<p>Sa likod ng linya ang limang kulay na band na tumutugma sa limang zone ng CMC, kaya sa isang sulyap makikita mo kung aling zone ang kinaroroonan ng market at gaano na katagal. Ipinapakita ng header ang <b>Pinakamataas · Pinakamababa · Average</b> para sa napiling saklaw; i-hover ang isang punto sa desktop, o i-tap ito sa phone, para makita ang petsa, halaga at label nito. Ipinapakita rin sa comparison panel sa tabi ng gauge ang pinakamataas at pinakamababa sa 1 taon, kasama ang mga petsa kung kailan naabot ang mga ito.</p>\n<p>Ang pinakamalinaw na aral mula sa history ng sentiment ng crypto ay puwedeng manatili ang market sa isang dulo ng scale nang ilang linggo o kahit ilang buwan: sa buong bear market ng 2022, nanatili sa takot ang sentiment sa halos buong taon. Kaya hindi sapat ang minsanang pagpunta sa sukdulang zone para masabing may pagbaliktad; itapat ito sa view na 1 taon bago magbuo ng konklusyon. Isang taon ng history ang nasa chart sa page na ito; kung kailangan mo ng mas mahabang serye para sa pananaliksik, may view ng buong history ang index page sa CoinMarketCap.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/fear-greed-index-30-day-history-chart-1280.webp\" width=\"1280\" height=\"315\" alt=\"History chart ng Fear and Greed sa tab na 30D, ang araw-araw na linya sa ibabaw ng limang kulay na zone band, na may Pinakamataas · Pinakamababa · Average sa itaas nito\"><figcaption>Ang history chart sa page na ito sa default nitong tab na 30D: isang araw-araw na halaga ng CMC kada araw, ang kasalukuyang reading bilang huling punto, at ang limang zone bilang mga band sa likod ng linya.</figcaption></figure>\n\n<h2 id=\"three-ways-traders-use-it\">Tatlong Paraan ng Paggamit Nito ng mga Trader</h2>\n<ul>\n<li><b>Bilang contrarian na signal:</b> may mga investor na itinuturing ang matagal na matinding takot bilang panahon para isaalang-alang ang unti-unting pag-ipon, halimbawa sa pamamagitan ng <a href=\"/tl/dca-crypto-strategy-guide\">DCA plan</a>, at ang matinding kasakiman bilang panahon para kumuha ng bahagi ng profit o higpitan ang risk — hindi para magdagdag ng <a href=\"/tl/what-is-leverage-in-crypto-trading\">leverage</a>. Walang garantiya: sa buong bear market ng 2022, nanatili sa takot ang sentiment sa halos buong taon habang nawalan ang Bitcoin ng halos dalawang-katlo ng halaga nito.</li>\n<li><b>Bilang filter sa kasalukuyang estratehiya:</b> maraming trader ang kumukuha lang ng mga entry mula sa sarili nilang sistema habang wala sa sukdulan ang sentiment, para maiwasang bumili sa emosyonal na tuktok.</li>\n<li><b>Bilang pagsusuri ng disiplina:</b> kung mapansin mong gusto mong bumili mismo kapag nasa itaas ng 80 ang index, iyon ang sandali para itanong kung nagsusuri ka ba o sumusunod lang sa karamihan.</li>\n</ul>\n\n<h2 id=\"limitations\">Mga Limitasyon</h2>\n<p>Sukatan ito ng <b>sentiment</b>, hindi ng halaga. Karamihan sa mga input nito ay sumasalamin sa nangyari na, kaya nahuhuli ito; binuo ito mula sa pinakamalalaking coin, pangunahin ang Bitcoin at Ethereum, kaya kakaunti ang sinasabi nito tungkol sa isang indibidwal na altcoin; at wala itong takdang threshold para sa \"buy\" o \"sell\" — puwedeng manatili ang market sa kasakiman nang ilang buwan sa panahon ng totoong bull run. Ituring itong isa pang patong ng impormasyon bukod sa sarili mong pagsusuri, hindi kailanman bilang nag-iisang signal.</p>\n<p>May dalawa pang limitasyon na madaling makaligtaan. Una, kinakalkula ulit ang gauge mga kada 15 minuto, pero <b>isang halaga lang kada araw</b> ang iniingatan ng history, nakatakda sa 00:00 UTC, kaya ang matinding pagbagsak o pagtaas sa loob ng araw ay makikita sa gauge pero hindi mag-iiwan ng hiwalay na bakas sa mga nakaraang araw sa chart. Ikalawa, sinusukat ng mga input na social search at user engagement ang <b>atensyon</b>, hindi ang aktuwal na daloy ng pera, kaya binabasa ng maraming trader ang index kasabay ng iba pang datos ng derivatives gaya ng <a href=\"/tl/what-is-open-interest-crypto-futures\">open interest</a> at mga funding rate sa halip na mag-isa lang.</p>\n\n<h2 id=\"where-the-numbers-on-this-page-come-from\">Saan Galing ang mga Numero sa Page na Ito</h2>\n<p>Ang bawat numero sa page na ito ay galing sa opisyal na API ng <b>CoinMarketCap</b> para sa CMC Crypto Fear and Greed Index, ang kaparehong index na ipinapakita ng Binance. Kinakalkula ulit ng CMC ang index mga kada 15 minuto; sinusuri ng server ng site na ito ang pinagmulan sa parehong ritmo, kasunod ng bawat update ng CMC, at nire-refresh ng bukas mong page ang datos nito kada 5 minuto, kaya karaniwang ilang minuto lang ang pagkaantala ng gauge sa pinagmulan. Ipinapakita ng gauge ang pinakabagong halaga; gumagamit ang comparison panel ng mga araw-araw na halaga ng CMC mula 1, 7 at 30 araw na ang nakalipas, kasama ang pinakamataas at pinakamababang araw-araw na halaga sa nakaraang 365 araw; at ipinapakita ng chart ang araw-araw na serye na may kasalukuyang reading bilang huling punto.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/fear-greed-index-full-tool-overview-1280.webp\" width=\"1280\" height=\"848\" alt=\"Buong view ng Fear and Greed tool: gauge na may oras ng update at linya ng pinagmulang CoinMarketCap, comparison panel na may pinakamataas at pinakamababa sa 1 taon, legend ng limang zone at history chart\"><figcaption>Ang buong tool: ipinapakita ng gauge ang pinakabagong reading kasama ang oras ng update at ang pinagmulang CoinMarketCap, inihahambing ng panel ang kahapon, nakaraang linggo, nakaraang buwan at ang pinakamataas at pinakamababa sa 1 taon, at ipinapakita ng chart ang history sa tab na 7D, 30D o 1Y.</figcaption></figure>\n<p>Hindi inaayos o pinakikinis ng page ang mga numero ng pinagmulan. Kung mahigit 2 oras nang walang inilalathalang bagong halaga ang pinagmulan, may lalabas na amber na paalala sa ilalim ng gauge para malaman mong mas luma na ang reading na nakikita mo. Kung pansamantalang hindi sumasagot ang CoinMarketCap, babalik ang page sa alternative.me index at malinaw itong lalagyan ng label bilang pansamantalang pinagmulan na maaaring iba ang mga halaga kaysa sa Binance; kung walang maabot na pinagmulan, error ang ipapakita ng page sa halip na hinulaang numero.</p>\n<p>Sumusunod ang mga text label (Takot, Kasakiman at iba pa) sa sariling klasipikasyon ng CMC: 0–19 matinding takot, 20–39 takot, 40–59 neutral, 60–79 kasakiman at 80–100 matinding kasakiman; ang mga kulay sa dial, ang mga band sa chart at ang legend ay gumagamit ng eksaktong limang zone na iyon, kaya laging iisang zone ang itinuturo ng label at ng kulay.</p>\n<p>Isa pang dapat malaman: maraming crypto index ang gumagamit ng pangalang Fear &amp; Greed, kabilang ang alternative.me index na dating ginamit ng page na ito. May sarili silang mga input at hangganan ng zone, kaya sa iisang araw ay puwede silang magbigay ng magkaibang numero — sa nakaraang taon, nagkaiba ang dalawa nang mga 7.7 puntos sa average. Kung ikinukumpara mo ito sa numero sa Binance, ihambing ito sa index ng CMC, gaya ng ipinapakita sa page na ito.</p>\n\n<h2 id=\"how-it-differs-from-cnn-s-fear-amp-greed-index\">Paano Ito Naiiba sa Fear &amp; Greed Index ng CNN</h2>\n<p>Naglalathala ang CNN ng index na may parehong pangalan na sumusukat sa <b>mga US equity</b>, binuo mula sa pitong magkakaibang input: ang put/call ratio, ang VIX volatility index, demand sa junk bond, momentum ng S&amp;P 500, market breadth, demand sa safe haven at lakas ng presyo ng mga stock. Hindi magkapalit ang dalawa; ang bersyon para sa crypto lang ang sinusubaybayan ng page na ito.</p>\n\n<h2 id=\"sentiment-and-your-trading-costs\">Sentiment at ang mga Gastos Mo sa Trading</h2>\n<p>Karaniwang kasabay ng pagtaas ng trading volume ang mga sukdulang reading — at kasama nito, ang pagtaas ng mga fee na binabayaran mo. Takot man o sakim ang market, bahagi pa rin ng mga fee na binabayaran mo sa naka-link na exchange ang <b>ibinabalik sa iyo bilang rebate sa pamamagitan ng BackComTrader</b>. Tingnan ang <a href=\"/tl/exchange\">listahan ng mga crypto exchange na may rebate</a> para sa rate ng bawat isa.</p>\n<p>Kadalasang nangangahulugan din ng mas maraming trade ang mga emosyonal na yugto, at bawat dagdag na trade ay dumadagdag sa singil: tiyak ang mga fee, hindi ang mga profit. Kapag itinakda mo ang risk kada trade bago ka tumingin sa gauge, hindi ka maitutulak ng mood ng karamihan sa sobrang laking position; ipinapakita ng <a href=\"/tl/crypto-position-size-calculator-guide\">gabay sa crypto position size</a> ang formula kasama ang mga halimbawa.</p>",
+ "faq": {
+  "id": "cau-hoi-thuong-gap",
+  "h2": "Mga Madalas Itanong",
+  "items": [
+   {
+    "q": "Gaano Kadalas Ina-update ang Index?",
+    "a": "Kinakalkula ulit ng CoinMarketCap ang index mga kada 15 minuto, buong araw at gabi. Kinukuha ng server ng site na ito ang bawat bagong halaga pagkatapos itong ilathala ng CMC at nire-refresh ang bukas na page kada 5 minuto, kaya karaniwang ilang minuto lang ang pagkaantala ng numerong nakikita mo kumpara sa pinagmulan. Nakasaad sa ilalim lang ng gauge ang oras ng update."
+   },
+   {
+    "q": "Para ba Ito sa Forex o Stocks?",
+    "a": "Hindi. Para lang sa crypto market ang index na ito. May sariling index na may parehong pangalan ang CNN para sa mga US equity, pero magkaiba ang methodology nito; walang malawakang kinikilalang katumbas ang Forex."
+   },
+   {
+    "q": "Sa Anong Halaga Dapat Akong Bumili?",
+    "a": "Walang takdang threshold. Sa kasaysayan, madalas na kasabay ng mga bottom ng market ang matagal na matinding takot, pero ang \"madalas\" ay hindi \"palagi\" — noong 2022, ilang buwang nasa takot ang sentiment ng market habang patuloy na bumabagsak ang mga presyo. Reference lang ang index at hindi payo sa pamumuhunan; samahan ito ng sarili mong pagsusuri at position sizing."
+   },
+   {
+    "q": "Bakit Iba ang Numero Kumpara sa Ibang Site?",
+    "a": "Maraming crypto index ang magkapareho ng pangalan, at bawat isa ay may sariling input at hangganan ng zone — halimbawa ang alternative.me index na dating ginamit ng page na ito, na sa nakaraang taon ay may average na pagkakaiba na mga 7.7 puntos kumpara sa CMC. Ang numero sa page na ito ay ang CMC Crypto Fear and Greed Index ng CoinMarketCap, ang kaparehong index na ipinapakita ng Binance, kaya kung ikinukumpara mo ito sa Binance, ihambing ito sa index ng CMC."
+   },
+   {
+    "q": "Makikita Ko ba ang History na Higit sa 30 Araw?",
+    "a": "Oo. Nagbubukas ang chart sa 30 araw; i-tap ang tab na 1Y para sa buong taon o ang 7D para sa pinakabagong linggo. Nakalista rin sa comparison panel ang pinakamataas at pinakamababa sa 1 taon kasama ang mga petsa nila. Kung kailangan mo ng mas mahabang serye para sa pananaliksik, may view ng buong history ang index page sa CoinMarketCap."
+   },
+   {
+    "q": "Ano ang Crypto Fear & Greed Index Ngayon?",
+    "a": "Ang malaking numero sa gauge sa itaas ng page na ito ang pinakabagong reading ng CMC Crypto Fear and Greed Index, at nasa ilalim lang nito ang oras ng update (UTC+7). Ito rin ang index na ipinapakita ng Binance, kaya karaniwang magkapareho ang dalawa at nagkakaiba lang kapag hindi pa nakukuha ng isang panig ang pinakabagong update. Ibinibigay ng panel sa tabi ng gauge ang kahapon, nakaraang linggo at nakaraang buwan para sa paghahambing."
+   },
+   {
+    "q": "Ano ang Pinakamataas at Pinakamababang Reading sa Nakaraang Taon?",
+    "a": "Nakalista sa comparison panel sa tabi ng gauge ang pinakamataas at pinakamababa sa 1 taon kasama ang mga petsa kung kailan naabot ang mga ito, kinuha mula sa mga araw-araw na halaga ng CMC sa nakaraang 365 araw (hindi kasama ang live na reading), gaya ng ipinapakita rin ng sariling page ng CoinMarketCap. Ilipat ang chart sa tab na 1Y para makita kung saan napupunta ang mga puntong iyon sa loob ng taon; ibinibigay rin ng header ng chart ang average."
+   }
+  ]
+ },
+ "app": {
+  "eyebrow": "BackComTrader App",
+  "title": "Subaybayan ang mga Rebate Mo Araw-araw",
+  "text": "Makikita ang bawat rebate ayon sa broker at ayon sa araw. Pamahalaan ang wallet at mga withdrawal mo sa iisang lugar.",
+  "cta": "Buksan ang BackComTrader App",
+  "href": "/app/register"
+ },
+ "more": {
+  "title": "Iba Pang Tool",
+  "items": [
+   {
+    "href": "/tl/tools/forex-market-hours",
+    "label": "Oras ng Forex Market",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z\"></path><path d=\"M12 7v5l3 2\"></path></svg>"
+   },
+   {
+    "href": "/tl/tools/position-size-calculator",
+    "label": "Position Size Calculator",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h12v18H6z\"></path><path d=\"M9 7h6\"></path><path d=\"M9 11h.01\"></path><path d=\"M12 11h.01\"></path><path d=\"M15 11h.01\"></path><path d=\"M9 14.5h.01\"></path><path d=\"M12 14.5h.01\"></path><path d=\"M15 14.5h.01\"></path><path d=\"M9 18h6\"></path></svg>"
+   },
+   {
+    "href": "/tl/tools/economic-calendar",
+    "label": "Economic Calendar",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v15H4z\"></path><path d=\"M8 3v4\"></path><path d=\"M16 3v4\"></path><path d=\"M4 10h16\"></path><path d=\"M8 14h3\"></path><path d=\"M8 17h6\"></path></svg>"
+   },
+   {
+    "href": "/tl/tools/candlestick-patterns",
+    "label": "Mga Candlestick Pattern",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 3v3\"></path><path d=\"M8 15v6\"></path><path d=\"M16 4v5\"></path><path d=\"M16 17v3\"></path><path d=\"M5 6h6v9H5z\"></path><path d=\"M13 9h6v8h-6z\"></path></svg>"
+   },
+   {
+    "href": "/tl/so-sanh-hoan-phi-cac-san",
+    "label": "Ihambing ang mga Broker Rebate",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"></path><path d=\"M6 17v-6\"></path><path d=\"M11 17V6\"></path><path d=\"M16 17v-9\"></path><path d=\"M20 17v-3\"></path></svg>"
+   },
+   {
+    "href": "/tl/tools/account-checker",
+    "label": "Account Checker",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>"
+   }
+  ],
+  "all": {
+   "label": "Tingnan ang Lahat ng Tool",
+   "href": "/tl/tools"
+  }
+ },
+ "toc": {
+  "label": "Talaan ng Nilalaman",
+  "items": [
+   {
+    "href": "#how-to-use",
+    "label": "Paano Basahin ang Crypto Fear & Greed Index"
+   },
+   {
+    "href": "#what-is-the-fear-amp-greed-index",
+    "label": "Ano ang Fear & Greed Index?"
+   },
+   {
+    "href": "#how-is-it-calculated",
+    "label": "Paano Ito Kinakalkula?"
+   },
+   {
+    "href": "#how-to-read-the-gauge",
+    "label": "Paano Basahin ang Gauge"
+   },
+   {
+    "href": "#crypto-fear-amp-greed-index-history-since-2018",
+    "label": "History ng Crypto Fear & Greed Index"
+   },
+   {
+    "href": "#three-ways-traders-use-it",
+    "label": "Tatlong Paraan ng Paggamit Nito ng mga Trader"
+   },
+   {
+    "href": "#limitations",
+    "label": "Mga Limitasyon"
+   },
+   {
+    "href": "#where-the-numbers-on-this-page-come-from",
+    "label": "Saan Galing ang mga Numero sa Page na Ito"
+   },
+   {
+    "href": "#how-it-differs-from-cnn-s-fear-amp-greed-index",
+    "label": "Paano Ito Naiiba sa Fear & Greed Index ng CNN"
+   },
+   {
+    "href": "#sentiment-and-your-trading-costs",
+    "label": "Sentiment at ang mga Gastos Mo sa Trading"
+   }
+  ]
+ }
+}

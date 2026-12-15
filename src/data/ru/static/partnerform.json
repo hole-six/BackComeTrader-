@@ -1,0 +1,60 @@
+{
+ "copy": {
+  "locale": "ru",
+  "legend": "Вы",
+  "types": [
+   {
+    "key": "kol",
+    "label": "Лидер мнений / автор контента"
+   },
+   {
+    "key": "community",
+    "label": "Владелец сообщества"
+   },
+   {
+    "key": "ib",
+    "label": "IB / Sub-IB"
+   },
+   {
+    "key": "edu",
+    "label": "Преподаватель"
+   },
+   {
+    "key": "other",
+    "label": "Другое"
+   }
+  ],
+  "name": "Полное имя",
+  "namePh": "Алексей Морозов",
+  "email": "Email",
+  "emailPh": "you@email.com",
+  "phone": "Номер телефона",
+  "phonePh": "+1 555 123 4567",
+  "telegram": "Telegram (если есть)",
+  "telegramPh": "@username",
+  "submit": "Отправить заявку",
+  "sending": "Отправка…",
+  "note": [
+   "Как мы обрабатываем ваши данные, читайте в нашей ",
+   {
+    "href": "/ru/privacy-policy",
+    "text": "Политике конфиденциальности"
+   },
+   "."
+  ],
+  "okTitle": "Заявка получена",
+  "okText": "Команда партнёрской программы BackComTrader свяжется с вами в Telegram или по email.",
+  "okMore": [
+   "Хотите получить ответ быстрее? Напишите ",
+   {
+    "href": "/ru/go/telegram",
+    "text": "@backcomtrader_vn в Telegram"
+   },
+   "."
+  ],
+  "errInvalid": "Проверьте имя, email и номер телефона.",
+  "errTooMany": "Вы только что отправили несколько запросов. Повторите попытку через несколько минут или напишите @backcomtrader_vn в Telegram.",
+  "errFailed": "Не удалось отправить заявку. Повторите попытку или напишите @backcomtrader_vn в Telegram.",
+  "exchangePrefix": "Партнёр"
+ }
+}

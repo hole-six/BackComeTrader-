@@ -1,0 +1,108 @@
+{
+ "locale": "fa",
+ "copy": {
+  "team": "تیم BackComTrader",
+  "tag": "مشاوره رایگان یک‌به‌یک",
+  "title": "دریافت مشاوره رایگان ریبیت",
+  "intro": "اطلاعات خود را بگذارید تا ریبیت را روی حسابی که هم‌اکنون با آن معامله می‌کنید برایتان فعال کنیم.",
+  "close": "بستن",
+  "chatTitle": "ترجیح می‌دهید گفتگو کنید؟ مستقیماً به ما پیام دهید:",
+  "channels": [
+   {
+    "name": "Telegram",
+    "href": "/fa/go/telegram",
+    "icon": "/brand/support/telegram.svg",
+    "newTab": true
+   },
+   {
+    "name": "WhatsApp",
+    "href": "/fa/go/whatsapp",
+    "icon": "/brand/support/whatsapp.svg",
+    "newTab": true
+   },
+   {
+    "name": "ایمیل",
+    "href": "mailto:backcomtrader.vn@gmail.com",
+    "icon": null,
+    "newTab": false
+   }
+  ],
+  "trust": [
+   {
+    "val": "10K+",
+    "label": "معامله‌گران عضو"
+   },
+   {
+    "val": "3",
+    "label": "بروکرهای شریک ریبیت"
+   }
+  ],
+  "form": {
+   "labels": {
+    "name": "نام شما",
+    "email": "ایمیل",
+    "phone": "شماره تلفن",
+    "telegram": "Telegram (در صورت وجود)",
+    "exchange": "بروکر یا صرافی مورد استفاده شما"
+   },
+   "placeholders": {
+    "name": "علی رضایی",
+    "email": "you@email.com",
+    "phone": "+1 555 123 4567",
+    "telegram": "@username",
+    "exchange": "بروکر یا صرافی را انتخاب کنید"
+   },
+   "exchangeGroups": [
+    {
+     "label": "بروکرهای فارکس",
+     "options": [
+      "Exness",
+      "XM",
+      "Vantage",
+      "HFM",
+      "IC Markets",
+      "EC Markets",
+      "VT Markets",
+      "Ultima Markets",
+      "Tickmill",
+      "TMGM"
+     ]
+    },
+    {
+     "label": "صرافی‌های ارز دیجیتال",
+     "options": [
+      "Binance",
+      "Bybit",
+      "OKX",
+      "BingX",
+      "Bitget",
+      "MEXC",
+      "Gate.io",
+      "KuCoin",
+      "Bitunix"
+     ]
+    }
+   ],
+   "otherExchange": "بروکر یا صرافی دیگر",
+   "submit": "دریافت ریبیت",
+   "sending": "در حال ارسال…",
+   "errors": {
+    "required": "لطفاً این فیلد را پر کنید.",
+    "name": "نام باید 1–80 نویسه باشد و لینک نداشته باشد.",
+    "email": "لطفاً یک آدرس ایمیل معتبر وارد کنید.",
+    "phone": "شماره تلفن باید 6–15 رقم باشد.",
+    "telegram": "لطفاً یک نام کاربری معتبر Telegram وارد کنید (تا 64 نویسه، بدون لینک).",
+    "exchange": "لطفاً یک بروکر یا صرافی را از فهرست انتخاب کنید.",
+    "tooFast": "این خیلی سریع بود. لطفاً دوباره دکمه را بزنید.",
+    "tooMany": "تعداد تلاش‌ها بیش از حد است. چند دقیقه دیگر دوباره تلاش کنید یا مستقیماً به ما پیام دهید.",
+    "failed": "ارسال اطلاعات شما انجام نشد. لطفاً دوباره تلاش کنید یا مستقیماً به ما پیام دهید."
+   },
+   "note": {
+    "text": "از این اطلاعات فقط برای کمک به شما در زمینه ریبیت استفاده می‌کنیم.",
+    "link": "سیاست حفظ حریم خصوصی",
+    "href": "/fa/privacy-policy"
+   }
+  }
+ },
+ "source": "page"
+}

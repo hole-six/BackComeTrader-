@@ -6,7 +6,7 @@
 import { readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { NEW_LANG_CODES } from '../src/config/langs.mjs';
+import { NEW_LANG_CODES, LANGS } from '../src/config/langs.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const langs = process.argv.slice(2).length ? process.argv.slice(2) : NEW_LANG_CODES;
 let changed = 0;
@@ -16,7 +16,7 @@ for (const lang of langs) {
   for (const f of readdirSync(dir).filter((x) => x.endsWith('.json'))) {
     const p = join(dir, f);
     const a = readFileSync(p, 'utf8');
-    const b = a.replace(/(backcom\.io)\/en\//g, `$1/${lang}/`).replace(/\blang=\\"en\\"/g, `lang=\\"${lang}\\"`);
+    const b = a.replace(/(backcom\.io)\/en\//g, `$1/${lang}/`).replace(/\blang=\\"en\\"/g, `lang=\\"${LANGS[lang].html}\\"`).replace(new RegExp(String.raw`\blang=\\"${lang}\\"`, 'g'), `lang=\\"${LANGS[lang].html}\\"`);
     if (a !== b) { writeFileSync(p, b); changed++; console.log(`fixed ${lang}/${f}`); }
   }
 }

@@ -1,0 +1,2954 @@
+{
+ "hero": {
+  "avatars": [
+   "/brand/avatars/bull-trader.webp",
+   "/brand/avatars/whale-trader.webp",
+   "/brand/avatars/fox-scalper.webp",
+   "/brand/avatars/cat-daytrader.webp"
+  ],
+  "badgeCount": "10K+",
+  "badgeText": "trader BackComTrader'a güveniyor",
+  "h1a": "Rebate'ler",
+  "h1b": "Trader'lar İçin",
+  "h1html": "Önde Gelen <span class=\"bc-grad-text\">Rebate</span> Platformu<span class=\"hm-h1__b\">Trader'lar İçin</span>",
+  "sub": "BackComTrader partner kodlarıyla Forex'te en fazla 100% IB komisyonu iadesi, kriptoda en fazla 60% işlem ücreti iadesi — otomatik, şeffaf ve ömür boyu.",
+  "ctas": [
+   {
+    "text": "Desteklenen Broker'ları Keşfedin",
+    "href": "#san"
+   },
+   {
+    "text": "Ücretsiz Görüşme Talep Edin",
+    "href": "/tr/rebate-signup"
+   }
+  ],
+  "stats": [
+   {
+    "label": "Rebate iş ortağı broker",
+    "value": "3"
+   },
+   {
+    "label": "Ekosistem hizmeti",
+    "value": "12"
+   },
+   {
+    "label": "Arayüz dili",
+    "value": "15"
+   }
+  ],
+  "calcTitle": "Ne Kadar Geri Alabilirsiniz?",
+  "sticky": "Broker Seçin ve Rebate Alın"
+ },
+ "what": {
+  "h2": "Backcom Nedir?",
+  "p": [
+   "Backcom (Back Commission), Forex ve kripto işlemleri için bir rebate programıdır. Trader'lar, işlem ücretlerinin bir kısmını broker'ın Introducing Broker (IB) ortağı aracılığıyla iade alır.",
+   "BackComTrader, piyasanın önde gelen işlem rebate hizmetidir ve birçok büyük, saygın borsanın iş ortağıdır. Bizimle Backcom'a kaydolarak süre sınırı olmadan en yüksek oranda rebate alın."
+  ],
+  "ctas": [
+   {
+    "text": "Desteklenen Broker'ları Keşfedin",
+    "href": "#san"
+   },
+   {
+    "text": "Ücretsiz Görüşme Talep Edin",
+    "href": "/tr/rebate-signup"
+   }
+  ],
+  "readLabel": "Ücretsiz katılım · Ömür boyu rebate · 19+ iş ortağı broker",
+  "read": {
+   "text": "",
+   "href": null
+  },
+  "note": "",
+  "cycleSvg": "<svg aria-hidden=\"true\" viewBox=\"0 0 400 400\"><defs><linearGradient id=\"bc-cycle-grad\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop></linearGradient></defs><g><path d=\"M 61.92 223.11 A 140 140 0 0 1 101.01 101.01\" fill=\"none\" stroke-width=\"10\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-halo\"></path><path d=\"M 61.92 223.11 A 140 140 0 0 1 101.01 101.01\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-ring\"></path><path d=\"M 61.92 223.11 A 140 140 0 0 1 101.01 101.01\" fill=\"none\" stroke-width=\"3.5\" stroke-linecap=\"round\" pathLength=\"100\" class=\"bc-cycle-run\" style=\"animation-delay:0.5s\"></path><path d=\"M -7 -6 L 7 0 L -7 6 Z\" transform=\"translate(96.62 105.60) rotate(312.4)\" fill=\"url(#bc-cycle-grad)\"></path></g><g><path d=\"M 298.99 101.01 A 140 140 0 0 1 338.08 223.11\" fill=\"none\" stroke-width=\"10\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-halo\"></path><path d=\"M 298.99 101.01 A 140 140 0 0 1 338.08 223.11\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-ring\"></path><path d=\"M 298.99 101.01 A 140 140 0 0 1 338.08 223.11\" fill=\"none\" stroke-width=\"3.5\" stroke-linecap=\"round\" pathLength=\"100\" class=\"bc-cycle-run\" style=\"animation-delay:1.7s\"></path><path d=\"M -7 -6 L 7 0 L -7 6 Z\" transform=\"translate(338.99 216.82) rotate(456.9)\" fill=\"url(#bc-cycle-grad)\"></path></g><g><path d=\"M 276.76 317.08 A 140 140 0 0 1 123.24 317.08\" fill=\"none\" stroke-width=\"10\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-halo\"></path><path d=\"M 276.76 317.08 A 140 140 0 0 1 123.24 317.08\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke=\"url(#bc-cycle-grad)\" class=\"bc-cycle-ring\"></path><path d=\"M 276.76 317.08 A 140 140 0 0 1 123.24 317.08\" fill=\"none\" stroke-width=\"3.5\" stroke-linecap=\"round\" pathLength=\"100\" class=\"bc-cycle-run\" style=\"animation-delay:2.9s\"></path><path d=\"M -7 -6 L 7 0 L -7 6 Z\" transform=\"translate(128.63 320.44) rotate(570.65)\" fill=\"url(#bc-cycle-grad)\"></path></g></svg>",
+  "amount": "+$398",
+  "caption": "/ay · örn. Exness'te 50 lot",
+  "chips": [
+   {
+    "text": "İşlem yapar, ücret ödersiniz",
+    "style": "left:16.666147012485254%;top:39.32974953401963%;transform:translate(-12%, -50%)"
+   },
+   {
+    "text": "Broker IB komisyonu öder",
+    "style": "left:83.33385298751475%;top:39.32974953401963%;transform:translate(-88%, -50%)"
+   },
+   {
+    "text": "En fazla 100% size iade",
+    "style": "left:50.000000000000014%;top:85%;transform:translate(-50%, -50%)"
+   }
+  ],
+  "cards": [
+   {
+    "style": "left:49.99999999999999%;top:15%",
+    "title": "Broker",
+    "desc": "İşlemleriniz ücret doğurur (spread/komisyon)",
+    "svg": "<svg viewBox=\"4 4 25.5 25.5\" aria-hidden=\"true\"><defs><linearGradient id=\"bc-broker3d-face\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop><stop offset=\"45%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#C99400\" style=\"stop-color:var(--gold-700)\"></stop></linearGradient></defs><g transform=\"translate(1.56 1.56)\" fill=\"hsl(40 100% 16%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.43 1.43)\" fill=\"hsl(40 100% 17%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.30 1.30)\" fill=\"hsl(40 100% 18%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.17 1.17)\" fill=\"hsl(40 100% 20%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(1.04 1.04)\" fill=\"hsl(40 100% 21%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.91 0.91)\" fill=\"hsl(40 100% 22%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.78 0.78)\" fill=\"hsl(40 100% 23%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.65 0.65)\" fill=\"hsl(40 100% 24%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.52 0.52)\" fill=\"hsl(40 100% 25%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.39 0.39)\" fill=\"hsl(40 100% 27%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.26 0.26)\" fill=\"hsl(40 100% 28%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g transform=\"translate(0.13 0.13)\" fill=\"hsl(40 100% 29%)\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g><g fill=\"url(#bc-broker3d-face)\" stroke=\"rgb(255 255 255 / 0.45)\" stroke-width=\"0.12\" stroke-linejoin=\"round\"><polygon points=\"16,4.6 27,10.6 5,10.6\"></polygon><rect x=\"5.6\" y=\"11.4\" width=\"20.8\" height=\"2.0\" rx=\"0.6\"></rect><rect x=\"7.2\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"11.75\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"16.3\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"20.85\" y=\"14.2\" width=\"3.0\" height=\"8.6\" rx=\"0.7\"></rect><rect x=\"5.6\" y=\"23.6\" width=\"20.8\" height=\"1.9\" rx=\"0.6\"></rect><rect x=\"4.4\" y=\"26.2\" width=\"23.2\" height=\"1.9\" rx=\"0.6\"></rect></g></svg>",
+    "avatar": null,
+    "wide": true
+   },
+   {
+    "style": "left:80.31088913245536%;top:67.5%",
+    "title": "BackComTrader",
+    "desc": "Resmi IB — komisyonu broker öder",
+    "svg": "<svg viewBox=\"2 2 60 60\" aria-hidden=\"true\"><defs><linearGradient id=\"bct-mark-face\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop><stop offset=\"45%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#C99400\" style=\"stop-color:var(--gold-700)\"></stop></linearGradient></defs><g transform=\"translate(1.6 1.8)\" opacity=\".9\"><g fill=\"none\" stroke=\"#5C4508\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"#5C4508\" stroke=\"#5C4508\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></g><g fill=\"none\" stroke=\"url(#bct-mark-face)\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"url(#bct-mark-face)\" stroke=\"url(#bct-mark-face)\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></svg>",
+    "avatar": null,
+    "wide": false
+   },
+   {
+    "style": "left:19.689110867544645%;top:67.5%",
+    "title": "Siz",
+    "desc": "BackComTrader koduyla kaydolun",
+    "svg": "",
+    "avatar": "/brand/avatars/bull-trader.webp",
+    "wide": false
+   }
+  ]
+ },
+ "exHead": {
+  "allText": "Tüm Borsalar",
+  "allHref": "/tr/broker"
+ },
+ "cmpHead": {
+  "h2": "Rebate'li ve Rebate'siz",
+  "sub": "Aynı işlem hacmi, rebate aldığınızda işlem başına daha düşük maliyet."
+ },
+ "steps": {
+  "h2": "Rebate İçin 3 Adım",
+  "items": [
+   {
+    "n": "01",
+    "title": "Hesap Açın",
+    "desc": "BackComTrader'ın referans koduyla bir broker hesabı açın veya rebate'leri etkinleştirmek için IB ortağınızı değiştirin.",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\"><path d=\"M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM3.5 20a6.5 6.5 0 0 1 11-4.7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"18\" cy=\"17\" r=\"3.6\" fill=\"color-mix(in srgb, var(--color-accent) 22%, transparent)\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><path d=\"M18 15.4v3.2M16.4 17h3.2\" fill=\"none\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>"
+   },
+   {
+    "n": "02",
+    "title": "UID'nizi Bağlayın",
+    "desc": "Broker UID'nizi BackComTrader uygulamasına bağlayın — sistem rebate'lerinizi otomatik olarak hesaplar ve zamanında öder. Rehbere göz atın",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\"><path d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2\" fill=\"none\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>"
+   },
+   {
+    "n": "03",
+    "title": "İşlem Yapın ve Rebate Alın",
+    "desc": "Her zamanki gibi işlem yapın ve ömür boyu rebate kazanın. Her işlem için rebate alırsınız — yalnızca $0.01 olsa bile.",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\"><path d=\"M4 7.5A2.5 2.5 0 0 1 6.5 5H17v3M4 7.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 1 4 7.5Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"16\" cy=\"13.5\" r=\"2.4\" fill=\"color-mix(in srgb, var(--color-accent) 22%, transparent)\" stroke=\"var(--color-accent)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle></svg>"
+   }
+  ],
+  "foot": [
+   "Bir kez kaydolun, ömür boyu rebate alın",
+   "yalnızca birkaç dakikada hazır."
+  ]
+ },
+ "app": {
+  "h2": "Şeffaf Bir Rebate Deneyimi",
+  "sub": "Her rebate BackComTrader uygulamasında görünür — borsa ve gün bazında dilediğiniz zaman inceleyin.",
+  "eyebrow": "Platformlar: Web · Android · iOS",
+  "title": "BackComTrader Uygulaması",
+  "desc": "Rebate'leri gerçek zamanlı takip edin, günlük ücretleri ve hacmi görün, cüzdanınızı ve para çekme işlemlerinizi tek yerden yönetin.",
+  "platforms": [
+   {
+    "name": "Web",
+    "status": "Şimdi Mevcut",
+    "on": true,
+    "img": null,
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18\"></path></svg>"
+   },
+   {
+    "name": "Android",
+    "status": "Yakında",
+    "on": false,
+    "img": "/brand/google-play-logo.png",
+    "svg": ""
+   },
+   {
+    "name": "iOS",
+    "status": "Yakında",
+    "on": false,
+    "img": "/brand/apple-logo.png",
+    "svg": ""
+   }
+  ],
+  "platformsLabel": "Platformlar",
+  "cta": {
+   "text": "BackComTrader Uygulamasını Açın",
+   "href": "/app"
+  },
+  "img": "/brand/app-mockup-v2.webp",
+  "alt": "Telefonda BackComTrader Uygulaması: Bakiye, Cüzdana Aktarılan Rebate'ler ve Para Çekme İşlemleri",
+  "chips": [
+   {
+    "text": "En Fazla 100% IB Komisyonu",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><g><circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><path d=\"M9 15l6-6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"9.2\" cy=\"9.2\" r=\"1.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle><circle cx=\"14.8\" cy=\"14.8\" r=\"1.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle></g></svg>"
+   },
+   {
+    "text": "En Yüksek Rebate Oranları",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><path d=\"M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Zm0 2H4v1a3 3 0 0 0 3 3m10-4h3v1a3 3 0 0 1-3 3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>"
+   },
+   {
+    "text": "Her İşlemde Rebate",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><g><path d=\"M4 6h9M4 12h9M4 18h9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><path d=\"m16 6 1.5 1.5L20.5 4.5M16 12l1.5 1.5 3-3M16 18l1.5 1.5 3-3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></g></svg>"
+   },
+   {
+    "text": "Şeffaf Takip",
+    "svg": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><g><path d=\"M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path><circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></circle></g></svg>"
+   }
+  ]
+ },
+ "why": {
+  "h2": "Neden BackComTrader",
+  "sub": "Rebate'lerinizi en üst düzeye çıkarmak için ihtiyacınız olan her şey — şeffaf, esnek ve ömür boyu.",
+  "stats": [
+   {
+    "value": "19+",
+    "sr": "19+",
+    "svg": "",
+    "title": "19+ Borsa Desteği",
+    "desc": "19+ üst düzey kripto ve Forex broker'ının resmi iş ortağı — kullandığınız her borsada rebate."
+   },
+   {
+    "value": "",
+    "sr": "∞",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"24 4 88 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"10\" stroke-linecap=\"round\"><path d=\"M30 28c0-11 8-18 17-18 16 0 23 36 41 36 9 0 17-7 17-18s-8-18-17-18c-18 0-25 36-41 36-9 0-17-7-17-18Z\"></path></svg>",
+    "title": "Ömür Boyu Rebate",
+    "desc": "Ömür boyu rebate, minimum hacim şartı yok — yalnızca işlem yapın ve rebate alın."
+   },
+   {
+    "value": "24/7",
+    "sr": "",
+    "svg": "",
+    "title": "24/7 Destek",
+    "desc": "Her an ulaşılabilir bir destek ekibi — hızlı ve samimi yanıtlar."
+   },
+   {
+    "value": "",
+    "sr": "",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle></svg>",
+    "title": "Şeffaf Veriler",
+    "desc": "Tüm rebate rakamları herkese açıktır — oranları ve geçmişi dilediğiniz zaman inceleyin."
+   }
+  ]
+ },
+ "eco": {
+  "h2a": "Bir Trader'ın İhtiyacı Olan Her Şey,",
+  "h2b": "Tek Bir Ekosistemde",
+  "p": "Rebate'ler, araçlar, işlem botları, copy trading, topluluk ve eğitim — hepsi tek bir BackComTrader hesabına bağlı.",
+  "cta": {
+   "text": "BackComTrader ile Hemen Başlayın",
+   "href": "#san"
+  },
+  "live": "19 broker ve borsa destekleniyor",
+  "stars": [
+   "left:70%;top:8%",
+   "left:78%;top:13%",
+   "left:16%;top:21%",
+   "left:5%;top:46%",
+   "left:96%;top:49%",
+   "left:11%;top:74%",
+   "left:93%;top:78%",
+   "left:36%;top:92%"
+  ],
+  "hubSvg": "<svg viewBox=\"2 2 60 60\" aria-hidden=\"true\"><defs><linearGradient id=\"bct-mark-face-eco\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#FFDF85\" style=\"stop-color:var(--gold-200)\"></stop><stop offset=\"45%\" stop-color=\"#FFC72C\" style=\"stop-color:var(--gold-500)\"></stop><stop offset=\"100%\" stop-color=\"#C99400\" style=\"stop-color:var(--gold-700)\"></stop></linearGradient></defs><g transform=\"translate(1.6 1.8)\" opacity=\".9\"><g fill=\"none\" stroke=\"#5C4508\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"#5C4508\" stroke=\"#5C4508\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></g><g fill=\"none\" stroke=\"url(#bct-mark-face-eco)\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17.5 10.5V54\"/><path stroke-linecap=\"butt\" d=\"M20.34 44.79A14 14 0 1 0 37.38 26.54\"/></g><path fill=\"url(#bct-mark-face-eco)\" stroke=\"url(#bct-mark-face-eco)\" stroke-width=\"2\" stroke-linejoin=\"round\" d=\"M39.07 17.69L27.46 24.07L34.71 35.15Z\"/></svg>",
+  "spokes": [
+   "--a:-90deg;--d:0s",
+   "--a:-30deg;--d:0.55s",
+   "--a:30deg;--d:1.1s",
+   "--a:90deg;--d:1.6500000000000001s",
+   "--a:150deg;--d:2.2s",
+   "--a:210deg;--d:2.75s"
+  ],
+  "nodes": [
+   {
+    "style": "--x:0.0000;--y:-1.0000;--i:0",
+    "img": "/brand/eco-rebates.webp",
+    "name": "Rebate'ler"
+   },
+   {
+    "style": "--x:0.8660;--y:-0.5000;--i:1",
+    "img": "/brand/eco-tools.webp",
+    "name": "Araçlar"
+   },
+   {
+    "style": "--x:0.8660;--y:0.5000;--i:2",
+    "img": "/brand/eco-ea.webp",
+    "name": "EA Botu"
+   },
+   {
+    "style": "--x:0.0000;--y:1.0000;--i:3",
+    "img": "/brand/eco-copy.webp",
+    "name": "Copy Trade"
+   },
+   {
+    "style": "--x:-0.8660;--y:0.5000;--i:4",
+    "img": "/brand/eco-club.webp",
+    "name": "Özel Kulüp"
+   },
+   {
+    "style": "--x:-0.8660;--y:-0.5000;--i:5",
+    "img": "/brand/eco-academy.webp",
+    "name": "Akademi"
+   }
+  ]
+ },
+ "tw": {
+  "h2": "Trader'lar Ne Diyor",
+  "sub": "Binlerce trader deneyimlerini Facebook, Instagram, X ve TikTok gibi platformlarda paylaşıyor…",
+  "joinAvatars": [
+   "/brand/avatars/nft-01.webp",
+   "/brand/avatars/nft-02.webp",
+   "/brand/avatars/nft-03.webp",
+   "/brand/avatars/nft-04.webp"
+  ],
+  "joinCount": "10K+",
+  "joinLabel": "Trader Katıldı",
+  "cols": [
+   [
+    {
+     "quote": "Yalnızca küçük lot'larla işlem yapıyorum ama yine de düzenli rebate alıyorum — ücretlerde kalıcı bir indirim gibi 😄",
+     "name": "Emma",
+     "role": "Forex trader'ı",
+     "avatar": "/brand/avatars/nft-07.webp"
+    },
+    {
+     "quote": "Kurulumun karmaşık olacağını düşünmüştüm ama 5 dakika sürdü. UID'mi bağladım ve unuttum — para ay sonunda kendiliğinden cüzdanıma düşüyor :v çok pratik",
+     "name": "Omar",
+     "role": "MEXC trader'ı",
+     "avatar": "/brand/avatars/nft-10.webp"
+    },
+    {
+     "quote": "İlk para çekme işlemi sinir bozucuydu ama paraya 2 dakikada ulaştım =)) artık tamamen güveniyorum. Gerçekten güvenilir, diyecek bir şey yok.",
+     "name": "Kenji",
+     "role": "OKX trader'ı",
+     "avatar": "/brand/avatars/nft-13.webp"
+    },
+    {
+     "quote": "Her rebate ödemesi bedava para bulmak gibi 😂 ücretlere ne kadar harcadığımı ancak şimdi fark ediyorum.",
+     "name": "Olivia",
+     "role": "XM trader'ı",
+     "avatar": "/brand/avatars/nft-16.webp"
+    }
+   ],
+   [
+    {
+     "quote": "En sevdiğim yan, tüm rebate'lerinizi takip eden uygulama — son derece şeffaf ve anlaşılır. UX/UI kusursuz ve kullanması bir zevk.",
+     "name": "Mateo",
+     "role": "OKX trader'ı",
+     "avatar": "/brand/avatars/nft-02.webp"
+    },
+    {
+     "quote": "Açıkçası pek bir şey beklemiyordum ama rebate'ler hızla birikiyor. Doğrudan OKX cüzdanıma çektim, hiçbir sorun yaşamadım. Sağlam.",
+     "name": "Mike R.",
+     "role": "Kripto trader'ı",
+     "avatar": "/brand/avatars/nft-08.webp"
+    },
+    {
+     "quote": "İşlem yapmaya yeni başladım ve karmaşık şeylerden korkuyorum ama uygulama şaşırtıcı derecede kolay. Desteğe yazdım, anında yanıt aldım, çok naziklerdi 🥰",
+     "name": "Aisha",
+     "role": "Yeni başlayan",
+     "avatar": "/brand/avatars/nft-11.webp"
+    },
+    {
+     "quote": "Bütün ekibime söyledim bile 😆 çok işlem yapıp bunu kullanmıyorsanız para yakıyorsunuz. Tek tıkla kayıt olmayı neden atlayasınız?",
+     "name": "Daniel",
+     "role": "Bybit trader'ı",
+     "avatar": "/brand/avatars/nft-14.webp"
+    }
+   ],
+   [
+    {
+     "quote": "Bybit ve OKX için bulduğum en yüksek cashback oranı – günlük otomatik en fazla 60%. Şeffaf panel, hızlı para çekme!",
+     "name": "Thomas",
+     "role": "Global kullanıcı",
+     "avatar": "/brand/avatars/nft-03.webp"
+    },
+    {
+     "quote": "İlk başta dolandırıcılık sandım =)) ama para gerçek ve her ay hesabıma geliyor. Para çekme işlemleri dakikalar içinde ulaşıyor. Bayıldım!",
+     "name": "Liam",
+     "role": "Bybit trader'ı",
+     "avatar": "/brand/avatars/nft-06.webp"
+    },
+    {
+     "quote": "Scalping yapıyorum, bu yüzden ücretler inanılmaz. 50% iade almak maliyetlerimi neredeyse yarıya indiriyor — her ay arkadaşlarla içki parası bile artıyor 🍻",
+     "name": "Noah",
+     "role": "Binance trader'ı",
+     "avatar": "/brand/avatars/nft-09.webp"
+    },
+    {
+     "quote": "6 aydır kullanıyorum, tek bir gecikme yaşamadım. Panel sade, ne kazandığınızı tam olarak görüyorsunuz. 👍",
+     "name": "David L.",
+     "role": "Global kullanıcı",
+     "avatar": "/brand/avatars/nft-12.webp"
+    },
+    {
+     "quote": "Endonezya'dan 🇮🇩 şimdiye kadar denediğim en iyi cashback, ödeme her zaman zamanında. Tüm trader arkadaşlarıma söyledim!",
+     "name": "Sari",
+     "role": "Global kullanıcı",
+     "avatar": "/brand/avatars/nft-15.webp"
+    }
+   ]
+  ],
+  "note": "Yorum yapanların gizliliğini korumak için isimler ve avatarlar değiştirilmiştir.",
+  "reviewsLabel": "",
+  "reviews": []
+ },
+ "blog": {
+  "h2": "Rehberler ve Analizler",
+  "sub": "En güncel işlem ipuçları, rebate rehberleri ve piyasa haberleri.",
+  "links": [
+   {
+    "text": "Rebate Kazanmaya Başlayın",
+    "href": "/tr/blog/guides"
+   },
+   {
+    "text": "Tüm Makaleler",
+    "href": "/tr/blog"
+   }
+  ],
+  "posts": [
+   {
+    "href": "/tr/crypto-deposit-memo-tag-explained",
+    "img": "https://backcom.io/media/2026/11/crypto-deposit-memo-tag-explained-thumbnail.webp",
+    "cat": "İşlem Temelleri",
+    "date": "01/12/2026",
+    "title": "Kripto para yatırma memo tag'i: Nedir ve girmezseniz ne olur",
+    "desc": "Memo veya tag, borsaya bir para yatırma işleminin hangi hesaba ait olduğunu bildirir. Bu rehber hangi ağların bunu kullandığını, eksik olduğunda ne olduğunu ve kurtarma sürecinin nasıl işleyebileceğini gösterir."
+   },
+   {
+    "href": "/tr/oco-order-crypto-explained",
+    "img": "https://backcom.io/media/2026/11/oco-order-crypto-thumbnail.webp",
+    "cat": "İşlem Temelleri",
+    "date": "30/11/2026",
+    "title": "OCO emri rehberi: One-Cancels-The-Other, take profit ve stop loss için nasıl çalışır",
+    "desc": "OCO, bir take profit limit emrini ve bir stop-limit emrini birbirine bağlar; biri gerçekleştiğinde diğeri iptal olur. Bu rehber fiyat kurallarını, bir satış ve bir alış örneğini, futures TP/SL'den farkını ve ne zaman kullanılmaması gerektiğini ele alır."
+   },
+   {
+    "href": "/tr/average-entry-price-crypto-futures-formula",
+    "img": "https://backcom.io/media/2026/11/average-entry-price-crypto-futures-thumbnail.webp",
+    "cat": "İşlem Temelleri",
+    "date": "30/11/2026",
+    "title": "Kripto futures ortalama giriş fiyatı: Birden fazla emirle nasıl hesaplanır",
+    "desc": "Bir futures pozisyonuna ekleme yaptığınızda borsa, tüm açılış gerçekleşmelerini tek bir ortalamada birleştirir. Bu rehber doğrusal ve ters formülleri, bir DCA örneğini ve hesapladığınız rakamın ekrandakinden farklı çıkmasına yol açan hataları gösterir."
+   },
+   {
+    "href": "/tr/okx-funding-rate-schedule-formula",
+    "img": "https://backcom.io/media/2026/11/okx-funding-rate-thumbnail.webp",
+    "cat": "İşlem Temelleri",
+    "date": "30/11/2026",
+    "title": "OKX fonlama oranı: Uzlaşma saatleri, formül ve çözümlü örnekler",
+    "desc": "OKX, perpetual fonlamayı varsayılan olarak her 8 saatte bir uzlaştırır, ancak bazı sözleşmeler 1, 2 veya 4 saatlik döngülerle çalışır. Bu rehber takvimi, formülü, otomatik sıklık değişikliğini ve rebate'in neleri kapsamadığını adım adım anlatır."
+   },
+   {
+    "href": "/tr/sent-crypto-to-wrong-network-recovery",
+    "img": "https://backcom.io/media/2026/11/sent-crypto-to-wrong-network-recovery-thumbnail.webp",
+    "cat": "Rehberler",
+    "date": "30/11/2026",
+    "title": "Kriptoyu yanlış ağa mı gönderdiniz? Nelerin geri alınabileceği ve nasıl önlenir",
+    "desc": "Yanlış ağa yapılan bir transfer her zaman kaybolmaz, ancak geri alma hiçbir zaman garanti edilmez ve çoğu zaman ücrete tabidir. Bu rehber durumları sınıflandırır, yayımlanmış ücretleri gösterir ve göndermeden önce bir kontrol listesi sunar."
+   },
+   {
+    "href": "/tr/sideways-market-forex-spot-range-trade",
+    "img": "https://backcom.io/media/2026/11/what-is-a-sideways-market-thumbnail.webp",
+    "cat": "İşlem Temelleri",
+    "date": "29/11/2026",
+    "title": "Yatay piyasa Forex rehberi: Aralığı nasıl tespit edersiniz ve 3 işlem yöntemi",
+    "desc": "Yatay piyasa, fiyatın yeni zirve veya dip yapmadan bir tavan ile bir taban arasında hareket ettiği dönemdir. Bu rehber bunu nasıl tespit edeceğinizi gösterir ve 39 mumdan oluşan bir EUR/USD aralığında üç işlem yöntemini karşılaştırır."
+   },
+   {
+    "href": "/tr/bingx-vs-bitget-fees-comparison",
+    "img": "https://backcom.io/media/2026/11/bingx-vs-bitget-fees-thumbnail.webp",
+    "cat": "Analiz",
+    "date": "29/11/2026",
+    "title": "BingX ve Bitget ücretleri: Maker, taker ve perpetual futures oranları karşılaştırması",
+    "desc": "BingX ve Bitget spotta 0.1% ile başlar, ancak futures oranları, VIP kademeleri ve indirimleri farklıdır. Bu rehber yayımlanan iki ücret tarifesini yan yana koyar ve her birinde 1,000,000 USDT hacimli bir ayın maliyetini hesaplar."
+   },
+   {
+    "href": "/tr/gate-vs-mexc-fees-comparison",
+    "img": "https://backcom.io/media/2026/11/gate-vs-mexc-fees-thumbnail.webp",
+    "cat": "Analiz",
+    "date": "28/11/2026",
+    "title": "Gate ve MEXC ücretleri: Spot, futures ve indirim programları karşılaştırması",
+    "desc": "MEXC sıfır ücretli maker işlemlerini ve 20% MX indirimini listeler; Gate ise GT indirimi ve VIP kademeleriyle birlikte 0.1% spot taban oranı yayımlar. Bu rehber iki tarifeyi yan yana koyar ve her birinde 1,000,000 USDT hacimli bir ayın maliyetini hesaplar."
+   },
+   {
+    "href": "/tr/how-to-calculate-roe-futures-crypto",
+    "img": "https://backcom.io/media/2026/11/how-to-calculate-roe-futures-thumbnail.webp",
+    "cat": "İşlem Temelleri",
+    "date": "28/11/2026",
+    "title": "Futures trader'ların gördüğü ROE nasıl hesaplanır: Formül ve kaldıraç örnekleri",
+    "desc": "ROE, futures kârınızı pozisyon büyüklüğünün değil, yatırdığınız marjinin yüzdesi olarak gösterir. Bu rehber formülü, birkaç kaldıraç seviyesinde çözümlü BTC örneklerini ve rakamı değiştiren ücret ile likidasyon etkilerini sunar."
+   }
+  ]
+ },
+ "faq": {
+  "h2": "Sık Sorulan Sorular",
+  "sub": "İhtiyacınız olan yanıtları burada bulabilirsiniz.",
+  "contacts": [
+   {
+    "href": "https://t.me/SP_BackComTrader",
+    "title": "Telegram",
+    "desc": "24/7 destek — dakikalar içinde yanıt",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 4 3 11l6 2 2 6 3-4 5 4 2-15ZM9 13l9-7\"></path></svg>"
+   },
+   {
+    "href": "https://wa.me/qr/7RCHRXO2AWDYB1",
+    "title": "WhatsApp",
+    "desc": "BackComTrader ekibine doğrudan mesaj gönderin",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v11H8l-4 4V5Z\"></path></svg>"
+   },
+   {
+    "href": "mailto:support%40backcom.io",
+    "title": "backcomtrader.vn@gmail.com",
+    "desc": "Destek ekibimize e-posta gönderin",
+    "svg": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 6h18v12H3zm0 0 9 7 9-7\"></path></svg>"
+   }
+  ],
+  "items": [
+   {
+    "q": "BackComTrader güvenilir mi?",
+    "a": "<p>BackComTrader, piyasadaki önde gelen Forex ve kripto rebate hizmetlerinden biridir; en yüksek rebate'lerle on binlerce trader'ın güvendiği otomatik, şeffaf ve güvenilir bir hizmet sunar. Kaliteyi kendiniz görmek için gerçek müşteri yorumlarına göz atın.</p>"
+   },
+   {
+    "q": "BackComTrader hangi rebate oranlarını sunuyor?",
+    "a": "<p>Forex'te broker'ın lot başına ödediği IB komisyonunda en fazla 100% iade; kriptoda işlem ücretlerinde en fazla 60% iade — broker'a ve hesap türüne göre değişir. Her broker'ın kesin oranı bu sayfadaki broker listesinde ve rebate hesaplayıcıda yer alır.</p>"
+   },
+   {
+    "q": "BackComTrader ile neden rebate almalısınız?",
+    "a": "<p>İşlem ücretlerinde otomatik olarak en fazla 60% tasarruf edersiniz. Örneğin: 100 USDT ücret — Backcom olmadan hepsini kaybedersiniz; Backcom ile 50–60 geri alırsınız, yani gerçek maliyetiniz yalnızca 40–50 olur. Rebate'ler otomatik olarak hesabınıza eklenir ve istediğiniz zaman çekilebilir. Binance, Bybit, OKX, BingX… desteklenir; şeffaf, kalıcı, gizli ücret yok.</p>"
+   },
+   {
+    "q": "Rebate (Backcom) nedir?",
+    "a": "<p>Rebate (backcom, rebate'ler), işlem hacminize göre size iade edilen paradır. Kripto/Forex broker'ındaki her emir bir ücret doğurur; broker bunun bir kısmını introducing broker'a (IB) komisyon olarak öder ve BackComTrader bunun büyük bölümünü size geri verir — otomatik, şeffaf ve ömür boyu.</p>"
+   },
+   {
+    "q": "Rebate almak spread'i veya işlem koşullarını etkiler mi?",
+    "a": "<p>Hayır. Rebate, iade edilen IB komisyonudur — broker'daki spread, kaldıraç, emir gerçekleşme hızı ve tüm işlem koşulları aynen kalır. Yalnızca kazanırsınız; hiçbir şey kaybetmezsiniz.</p>"
+   },
+   {
+    "q": "Rebate'ler nerede ve ne zaman ödenir?",
+    "a": "<p>Rebate'ler, belirli bir takvime göre BackComTrader cüzdanınıza otomatik olarak eklenir (birçok broker günlük ödeme yapar). Bunu şeffaf biçimde takip edebilir ve dilediğiniz zaman para çekebilirsiniz.</p>"
+   },
+   {
+    "q": "Rebate'lerimi nasıl takip ederim?",
+    "a": "<p>BackComTrader uygulaması ve paneli, rebate'lerinizi broker ve işlem bazında şeffaf biçimde raporlar — ne kadar ve ne zaman aldığınızı her zaman tam olarak bilirsiniz.</p>"
+   },
+   {
+    "q": "Rebate'leri nasıl alırım?",
+    "a": "<p>İki ana yol vardır: (1) Henüz broker hesabınız yok — BackComTrader'ın referans bağlantısıyla yeni bir hesap açın veya kayıt sırasında referans kodunu girin. (2) Zaten bir hesabınız var — REF/IB ortağınızı BackComTrader olarak değiştirin (broker'a göre değişir; bazıları destekle iletişime geçmenizi gerektirir). Ana sayfadaki “Borsa Listesi” bölümünde broker bazında ayrıntılı rehberlere bakın.</p>"
+   },
+   {
+    "q": "Rebate'leri ne kadar süre alırım?",
+    "a": "<p>Bir kez kaydolup etkinleştirdiğinizde, bağlı hesabınız aktif kaldığı sürece her işlem için ömür boyu rebate alırsınız. Rebate'ler yalnızca broker IB programını sonlandırırsa durur (çok nadir). Bir kez kaydolun — ömür boyu kazanın.</p>"
+   },
+   {
+    "q": "Kayıt için ek ücret var mı?",
+    "a": "<p>Tamamen ücretsiz — gizli ücret yok; hesabınızı, işlemlerinizi veya paranızı etkileyecek hiçbir koşul yok.</p>"
+   },
+   {
+    "q": "BackComTrader hangi broker'ları destekliyor?",
+    "a": "<p>Kripto: Binance, OKX, Bybit, BingX, Bitget, MEXC, Gate.io, Kucoin ve diğer birçok borsa. Forex: Exness, XM, Vantage, HFM ve diğer büyük broker'lar — toplamda 19 broker ve borsa.</p>"
+   },
+   {
+    "q": "Zaten bir broker hesabım varsa rebate alabilir miyim?",
+    "a": "<p>Evet. IB ortağınızı BackComTrader olarak değiştirmeniz (Forex için), UID'nizi bağlamanız (kripto için) veya BackComTrader üzerinden yeni bir hesap açmanız yeterlidir. Her broker için ayrıntılı rehberler sunuyoruz.</p>"
+   },
+   {
+    "q": "Rebate almak için yüksek sermaye veya minimum hacim gerekir mi?",
+    "a": "<p>Hayır. BackComTrader minimum işlem hacmi şartı koşmaz — az ya da çok işlem yapın, ilk işleminizden itibaren rebate kazanırsınız.</p>"
+   },
+   {
+    "q": "Kripto rebate'leri ile Forex rebate'leri arasındaki fark nedir?",
+    "a": "<p>Kriptoda BackComTrader işlem ücretlerinde en fazla 60% iade eder; Forex'te IB komisyonunda en fazla 100% iade eder (broker'a ve hesap türüne göre). İkisi de otomatik, şeffaf ve ömür boyu geçerlidir.</p>"
+   }
+  ],
+  "more": "8 soru daha göster"
+ },
+ "partner": {
+  "h2a": "İş Ortağı Olun:",
+  "h2b": "BackComTrader",
+  "p": "Bizimle iş ortağı olun, trader topluluğuna gerçek değer katın — ve birlikte büyüyelim.",
+  "ctas": [
+   {
+    "text": "Hemen Bize Ulaşın",
+    "href": "/tr/contact-us"
+   },
+   {
+    "text": "Ortaklık Programı",
+    "href": "/tr/partner"
+   }
+  ],
+  "note": "IB'ler, KOL'ler, trader toplulukları ve broker'lar için.",
+  "achvLabel": "İş ortağı başarıları",
+  "achv": [
+   {
+    "img": "/brand/users-3d.webp",
+    "b": "10K+ trader",
+    "s": "BackComTrader'a güveniyor",
+    "year": ""
+   },
+   {
+    "img": "/brand/handshake-3d.webp",
+    "b": "Resmi iş ortağı",
+    "s": "önde gelen Forex broker'larıyla",
+    "year": ""
+   },
+   {
+    "img": "/brand/trophy-3d.webp",
+    "b": "Exness'in En İyi İş Ortağı",
+    "s": "2024 yılından beri",
+    "year": "2024"
+   }
+  ],
+  "foot": [
+   "İş ortağı başarıları",
+   "10+ iş ortağı broker"
+  ],
+  "logos": [
+   {
+    "src": "/brokers/wide/exness.svg",
+    "h": 12
+   },
+   {
+    "src": "/brokers/wide/xm.svg",
+    "h": 12
+   },
+   {
+    "src": "/brokers/wide/vantage.png",
+    "h": 15
+   },
+   {
+    "src": "/brokers/wide/hfm.png",
+    "h": 19
+   },
+   {
+    "src": "/brokers/wide/ecmarkets.png",
+    "h": 18
+   },
+   {
+    "src": "/brokers/wide/icmarkets.png",
+    "h": 12
+   },
+   {
+    "src": "/brokers/wide/vtmarkets.png",
+    "h": 14
+   },
+   {
+    "src": "/brokers/wide/ultima.png",
+    "h": 15
+   },
+   {
+    "src": "/brokers/wide/tickmill.png",
+    "h": 11
+   },
+   {
+    "src": "/brokers/wide/tmgm.png",
+    "h": 11
+   }
+  ],
+  "quick": [
+   {
+    "text": "Tüm Kampanyaları Görün",
+    "href": "/tr/bonus"
+   }
+  ],
+  "quickLabel": "Hızlı Bağlantılar"
+ },
+ "tools": {
+  "h2": "İşlem Araçları",
+  "more": {
+   "text": "Daha Fazla Gör",
+   "href": "/tr/tools"
+  },
+  "items": [
+   {
+    "text": "Forex Piyasa Saatleri: Canlı Seans Saati",
+    "href": "/tr/tools/forex-market-hours"
+   },
+   {
+    "text": "Pozisyon Büyüklüğü Hesaplayıcı — 1% Risk Kuralı",
+    "href": "/tr/tools/position-size-calculator"
+   },
+   {
+    "text": "Bugünkü Ekonomik Takvim — Yerel Saatinizle",
+    "href": "/tr/tools/economic-calendar"
+   },
+   {
+    "text": "Mum Formasyonları — 44 Mum ve 9 Grafik Formasyonu Bilgi Kartı",
+    "href": "/tr/tools/candlestick-patterns"
+   },
+   {
+    "text": "Bugünkü Kripto Korku ve Açgözlülük Endeksi",
+    "href": "/tr/tools/fear-greed-index"
+   },
+   {
+    "text": "2026 Forex Rebate Karşılaştırması — Broker Bazında Lot Başına Rebate",
+    "href": "/tr/so-sanh-hoan-phi-cac-san"
+   },
+   {
+    "text": "Hesabınızın BackComTrader Altında Olup Olmadığını Kontrol Edin",
+    "href": "/tr/tools/account-checker"
+   }
+  ]
+ },
+ "calc": {
+  "eyebrow": "Rebate Hesaplayıcı",
+  "title": "Her ay ne kadar kaybediyorsunuz?",
+  "sub": "Broker'ınızı seçin ve işlem hacminizi girin; ne kadar geri almanız gerektiğini görün.",
+  "feeForex": 7,
+  "feeCrypto": 0.0005,
+  "labelForex": "Aylık işlem yapılan lot",
+  "labelCrypto": "Aylık işlem hacmi",
+  "suffixForex": "lot",
+  "barForex": "Backcom oranınız",
+  "tileForex": "Aylık Backcom",
+  "lossMonth": "Her ay kaçırıyorsunuz",
+  "lossYear": "Her yıl kaçırıyorsunuz",
+  "brokers": [
+   {
+    "name": "OKX",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/okx?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-okx",
+    "logo": "https://backcom.io/wp-content/uploads/2025/06/okx-logo-300x300.png"
+   },
+   {
+    "name": "Bybit",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/bybit?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bybit",
+    "logo": "https://backcom.io/wp-content/uploads/2025/07/bybit-logo-white-1-300x300.png"
+   },
+   {
+    "name": "BingX",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/bingx?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bingx",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/bingx-300x300.png"
+   },
+   {
+    "name": "Binance",
+    "market": "crypto",
+    "rebate": 30,
+    "perLot": null,
+    "url": "https://go.backcom.io/binance?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-binance",
+    "logo": "https://backcom.io/wp-content/uploads/2025/06/binance-square-300x300.png"
+   },
+   {
+    "name": "Bitget",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/bitget?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bitget",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/bitget-300x300.png"
+   },
+   {
+    "name": "MEXC",
+    "market": "crypto",
+    "rebate": 50,
+    "perLot": null,
+    "url": "https://go.backcom.io/mexc?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-mexc",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/mexc-square-300x300.png"
+   },
+   {
+    "name": "Gate.io",
+    "market": "crypto",
+    "rebate": 60,
+    "perLot": null,
+    "url": "https://go.backcom.io/gate?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-gate-io",
+    "logo": "https://backcom.io/wp-content/uploads/2025/12/gateio-300x300.png"
+   },
+   {
+    "name": "Kucoin",
+    "market": "crypto",
+    "rebate": 60,
+    "perLot": null,
+    "url": "https://go.backcom.io/kucoin?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-kucoin",
+    "logo": "https://backcom.io/wp-content/uploads/2025/09/kucoin-square-300x300.png"
+   },
+   {
+    "name": "Bitunix",
+    "market": "crypto",
+    "rebate": 60,
+    "perLot": null,
+    "url": "https://go.backcom.io/bitunix?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-bitunix",
+    "logo": "https://backcom.io/wp-content/uploads/2026/09/bitunix-icon.png"
+   },
+   {
+    "name": "Exness",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 7.96,
+    "url": "https://one.toexness.com/a/bc1000",
+    "logo": "https://backcom.io/wp-content/uploads/2026/01/exness.jpeg"
+   },
+   {
+    "name": "XM",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18,
+    "url": "/tr/go/xm",
+    "logo": "https://backcom.io/wp-content/uploads/2025/12/xm.png"
+   },
+   {
+    "name": "Vantage",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18,
+    "url": "/tr/go/vantage",
+    "logo": "https://backcom.io/wp-content/uploads/2026/03/idQAXq_VIl_logos.jpeg"
+   },
+   {
+    "name": "HFM",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18,
+    "url": "https://go.backcom.io/hfmmarkup?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-hfm",
+    "logo": "https://backcom.io/wp-content/uploads/2025/05/hfm.jpg"
+   },
+   {
+    "name": "ECMarkets",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 38,
+    "url": "https://go.backcom.io/ecmarkets?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-ecmarkets",
+    "logo": "https://backcom.io/wp-content/uploads/2026/04/ec-markets.jpeg"
+   },
+   {
+    "name": "IC Markets",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 4,
+    "url": "https://go.backcom.io/icmarkets?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-icmarkets",
+    "logo": "https://backcom.io/wp-content/uploads/2026/08/ICMarkets.png"
+   },
+   {
+    "name": "VTMarkets",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 12.8,
+    "url": "https://go.backcom.io/vtmarkets?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-vtmarkets",
+    "logo": "https://backcom.io/wp-content/uploads/2026/04/vtmarkets.png"
+   },
+   {
+    "name": "Ultima",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 22.4,
+    "url": "https://go.backcom.io/ultima?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-ultima",
+    "logo": "https://backcom.io/wp-content/uploads/2025/12/ultima.jpeg"
+   },
+   {
+    "name": "Tickmill",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 16,
+    "url": "https://go.backcom.io/tickmill?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-tickmill",
+    "logo": "https://backcom.io/media/2026/11/tickmill-logo.webp"
+   },
+   {
+    "name": "TMGM",
+    "market": "forex",
+    "rebate": 100,
+    "perLot": 18.4,
+    "url": "https://go.backcom.io/tmgm-standard?utm_source=web-en&utm_medium=home_calc&utm_campaign=broker-tmgm",
+    "logo": "https://backcom.io/media/2026/11/tmgm-logo.webp"
+   }
+  ]
+ },
+ "calcUi": {
+  "copy": "Kopyala",
+  "copied": "Kopyalandı",
+  "more": "Daha Fazla Gör",
+  "allExchanges": "Tüm Borsalar",
+  "consult": "Ücretsiz Görüşme Talep Edin",
+  "calcBroker": "Broker Seçin",
+  "calcMonth": "Aylık",
+  "calcYear": "Yıllık",
+  "calcCta": "Rebate Kazanmaya Başlayın",
+  "perLot": "/lot",
+  "faqCta": "Hâlâ Sorunuz mu Var?",
+  "stats": "Gerçek Rakamlar",
+  "readMore": "Oku",
+  "allPosts": "Tüm Makaleler",
+  "allBonus": "Tüm Kampanyalar",
+  "quick": "Hızlı Bağlantılar",
+  "heroSub": "BackComTrader partner kodlarıyla Forex'te en fazla 100% IB komisyonu iadesi, kriptoda en fazla 60% işlem ücreti iadesi — otomatik, şeffaf ve ömür boyu."
+ },
+ "ex": {
+  "title": "Broker'ınızı Seçin",
+  "sub": "BackComTrader partner koduyla bir broker'a kaydolun ve her gün otomatik ödenen en fazla 100% IB komisyonu iadesi alın.",
+  "tabs": [
+   {
+    "key": "forex",
+    "label": "Forex"
+   },
+   {
+    "key": "crypto",
+    "label": "Kripto"
+   }
+  ],
+  "note": {
+   "html": "<b>Not:</b> BackComTrader bağımsız bir rebate aracısıdır; yatırım çağrısı yapmaz ve herhangi bir getiri vaat etmez. Küresel bir platform olarak, ikamet ettiğiniz ülkenin yasalarına uymaktan siz sorumlusunuz. Kripto ve Forex işlemleri önemli ölçüde risk taşır.",
+   "more": "/tr/risk-disclaimer",
+   "moreText": "Daha Fazla Bilgi"
+  },
+  "groups": [
+   {
+    "market": "crypto",
+    "cards": [
+     {
+      "name": "OKX",
+      "href": "/tr/exchange/okx",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/06/okx-logo-300x300.png",
+       "webp": null,
+       "alt": "OKX"
+      },
+      "rating": "4.8",
+      "joined": "1,210+ katıldı",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "VIPBACKCOM",
+       "url": "https://www.okx.com/join/VIPBACKCOM",
+       "label": "Referans Kodu:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Otomatik Rebate'ler:",
+        "val": "Saatlik 20%",
+        "hi": false
+       },
+       {
+        "label": "Haftalık Rebate'ler:",
+        "val": "Pazartesi 30%",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Rebate'ler:",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "Günlük",
+       "method": "Borsa hesabı",
+       "minimum": "Minimum yok",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Kayıt Ol",
+        "href": "https://go.backcom.io/okx?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-okx",
+        "primary": true
+       },
+       {
+        "text": "Rehber",
+        "href": "/tr/exchange/okx",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "OKX hesabınızı BackComTrader'ın referans bağlantısı üzerinden açın (referans kodu: <strong>VIPBACKCOM</strong>).",
+          "Gerekirse OKX üzerinde KYC (kimlik doğrulama) işlemini tamamlayın.",
+          "Her işlemin takip edilmesi için hesap UID'nizi BackComTrader uygulamasına bağlayın.",
+          "Her zamanki gibi para yatırın ve işlem yapın — OKX rebate'leriniz otomatik olarak hesabınıza eklenir."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "BackComTrader'ın <strong>Reconnect Users</strong> bağlantısını açın ve BackComTrader'a bağlamak için kullandığınız mevcut OKX hesabınızla giriş yapın:<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Reconnect Users bağlantısı</span><span class=\"bc-cf-val\"><a href=\"https://okx.com/ul/f1IP61?channelId=25832986&amp;rebindCode=S1XU7W3K\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"okx\" data-track-link=\"rebind\">okx.com/ul/f1IP61?channelId=25832986&amp;rebindCode=S1XU7W3K</a></span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"https://okx.com/ul/f1IP61?channelId=25832986&amp;rebindCode=S1XU7W3K\" data-done=\"Kopyalandı\" aria-label=\"Kopyala: Reconnect Users bağlantısı\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "Bağlantı kurulduktan sonra OKX'in onaylamasını bekleyin — onaylar genellikle <strong>15:00 UTC</strong> civarında gelir.",
+          "Her işlemin takip edilmesi için hesap UID'nizi BackComTrader uygulamasına bağlayın.",
+          "Her zamanki gibi işlem yapın — bağlantı onaylanır onaylanmaz rebate'ler birikmeye başlar."
+         ]
+        }
+       ],
+       "note": "<strong>Not:</strong> Tarayıcı üzerinden kaydolacaksanız, referans bağlantısının kaybolmaması için bir <strong>gizli sekme</strong> açın. En iyisi, kayıt sırasında “<strong>VIPBACKCOM</strong>” referans kodunu da girmenizdir.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Bybit",
+      "href": "/tr/exchange/bybit",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/07/bybit-logo-white-1-300x300.png",
+       "webp": null,
+       "alt": "Bybit"
+      },
+      "rating": "4.8",
+      "joined": "1,000+ katıldı",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "VIPBACKCOM",
+       "url": "https://partner.bybit.com/b/VIPBACKCOM",
+       "label": "Referans Kodu:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Otomatik Rebate'ler:",
+        "val": "—",
+        "hi": false
+       },
+       {
+        "label": "Haftalık Rebate'ler:",
+        "val": "Pazartesi 50%",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Rebate'ler:",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "Her Pazartesi",
+       "method": "Borsa hesabı",
+       "minimum": "Minimum yok",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Kayıt Ol",
+        "href": "https://go.backcom.io/bybit?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bybit",
+        "primary": true
+       },
+       {
+        "text": "Rehber",
+        "href": "/tr/exchange/bybit",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Bybit hesabınızı BackComTrader'ın referans bağlantısı üzerinden açın (referans kodu: <strong>VIPBACKCOM</strong>).",
+          "Gerekirse Bybit üzerinde KYC (kimlik doğrulama) işlemini tamamlayın.",
+          "Her işlemin takip edilmesi için hesap UID'nizi BackComTrader uygulamasına bağlayın.",
+          "Her zamanki gibi para yatırın ve işlem yapın — Bybit rebate'leriniz otomatik olarak hesabınıza eklenir."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Yeni bir Bybit hesabını, <strong>yeni bir e-posta adresiyle</strong> <a href=\"https://go.backcom.io/bybit?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-bybit\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"bybit\" data-track-link=\"have\">BackComTrader bağlantısı</a> üzerinden açın (referans kodu: <strong>VIPBACKCOM</strong>).",
+          "KYC'nizi (kimlik doğrulama) eski Bybit hesabınızdan yenisine aktarın.",
+          "Her işlemin takip edilmesi için hesap UID'nizi BackComTrader uygulamasına bağlayın.",
+          "Her zamanki gibi işlem yapın — bağlantı onaylanır onaylanmaz rebate'ler birikmeye başlar."
+         ]
+        }
+       ],
+       "note": "<strong>Not:</strong> Tarayıcı üzerinden kaydolacaksanız, referans bağlantısının kaybolmaması için bir <strong>gizli sekme</strong> açın. En iyisi, kayıt sırasında “<strong>VIPBACKCOM</strong>” referans kodunu da girmenizdir.",
+       "haveCodes": [
+        "VIPBACKCOM"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "BingX",
+      "href": "/tr/exchange/bingx",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/bingx-300x300.png",
+       "webp": null,
+       "alt": "BingX"
+      },
+      "rating": "4.6",
+      "joined": "490+ katıldı",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "DEQWVR0B",
+       "url": "https://bingx.com/invite/DEQWVR0B/",
+       "label": "Referans Kodu:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Otomatik Rebate'ler:",
+        "val": "Günlük 50%",
+        "hi": false
+       },
+       {
+        "label": "Haftalık Rebate'ler:",
+        "val": "—",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Rebate'ler:",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "Günlük",
+       "method": "Borsa hesabı",
+       "minimum": "Minimum yok",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Kayıt Ol",
+        "href": "https://go.backcom.io/bingx?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bingx",
+        "primary": true
+       },
+       {
+        "text": "Rehber",
+        "href": "/tr/exchange/bingx",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "BingX hesabınızı BackComTrader'ın referans bağlantısı üzerinden açın (referans kodu: <strong>DEQWVR0B</strong>).",
+          "Gerekirse BingX üzerinde KYC (kimlik doğrulama) işlemini tamamlayın.",
+          "Her işlemin takip edilmesi için hesap UID'nizi BackComTrader uygulamasına bağlayın.",
+          "Her zamanki gibi para yatırın ve işlem yapın — BingX rebate'leriniz otomatik olarak hesabınıza eklenir."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Yeni bir BingX hesabını, <strong>yeni bir e-posta adresiyle</strong> <a href=\"https://go.backcom.io/bingx?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-bingx\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"bingx\" data-track-link=\"have\">BackComTrader bağlantısı</a> üzerinden açın (referans kodu: <strong>DEQWVR0B</strong>).",
+          "KYC'nizi (kimlik doğrulama) eski BingX hesabınızdan yenisine aktarın.",
+          "Her işlemin takip edilmesi için hesap UID'nizi BackComTrader uygulamasına bağlayın.",
+          "Her zamanki gibi işlem yapın — bağlantı onaylanır onaylanmaz rebate'ler birikmeye başlar."
+         ]
+        }
+       ],
+       "note": "<strong>Not:</strong> Tarayıcı üzerinden kaydolacaksanız, referans bağlantısının kaybolmaması için bir <strong>gizli sekme</strong> açın. En iyisi, kayıt sırasında “<strong>DEQWVR0B</strong>” referans kodunu da girmenizdir.",
+       "haveCodes": [
+        "DEQWVR0B"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Binance",
+      "href": "/tr/exchange/binance",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/06/binance-square-300x300.png",
+       "webp": null,
+       "alt": "Binance"
+      },
+      "rating": "4.8",
+      "joined": "1,480+ katıldı",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "BCVIP",
+       "url": "https://www.binance.com/join?ref=BCVIP",
+       "label": "Referans Kodu:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Otomatik Rebate'ler:",
+        "val": "—",
+        "hi": false
+       },
+       {
+        "label": "Haftalık Rebate'ler:",
+        "val": "Pazartesi 30%",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Rebate'ler:",
+       "val": "en fazla 30%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "Her Pazartesi",
+       "method": "Borsa hesabı",
+       "minimum": "Minimum yok",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Kayıt Ol",
+        "href": "https://go.backcom.io/binance?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-binance",
+        "primary": true
+       },
+       {
+        "text": "Rehber",
+        "href": "/tr/exchange/binance",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Binance hesabınızı BackComTrader'ın referans bağlantısı üzerinden açın (referans kodu: <strong>BCVIP</strong>).",
+          "Gerekirse Binance üzerinde KYC (kimlik doğrulama) işlemini tamamlayın.",
+          "Her işlemin takip edilmesi için hesap UID'nizi BackComTrader uygulamasına bağlayın.",
+          "Her zamanki gibi para yatırın ve işlem yapın — Binance rebate'leriniz otomatik olarak hesabınıza eklenir."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ul",
+         "items": [
+          "<strong>Son 30 gün içinde açılmış hesap</strong>, henüz para yatırma, işlem veya referans kodu yoksa: <a href=\"https://www.binance.com/en/activity/referral/bind-ref\" target=\"_blank\" rel=\"nofollow noopener\">Binance referans bağlama sayfasını</a> açın ve <strong>BCVIP</strong> kodunu girin — yeni hesap gerekmez.",
+          "<strong>90 günden eski hesap</strong>, hiç referansı olmayan ve son 90 günde işlem yapmamış hesap: <a href=\"https://go.backcom.io/binance?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-binance\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"binance\" data-track-link=\"have\">BackComTrader bağlantısı</a> üzerinden giriş yapın ve <strong>Bind Now</strong> düğmesine dokunun.",
+          "<strong>Diğer tüm durumlar:</strong> Binance mevcut bir referansın değiştirilmesine izin vermez ve aynı kimlikle açılan yeni bir hesabın rebate'leri Binance tarafından iptal edilebilir. Başka bir şey yapmadan önce BackComTrader'a mesaj gönderin.",
+          "Bağlama tamamlandığında: her işlemin takip edilmesi için hesap UID'nizi BackComTrader uygulamasına bağlayın."
+         ]
+        }
+       ],
+       "note": "<strong>Not:</strong> Tarayıcı üzerinden kaydolacaksanız, referans bağlantısının kaybolmaması için bir <strong>gizli sekme</strong> açın. En iyisi, kayıt sırasında “<strong>BCVIP</strong>” referans kodunu da girmenizdir.",
+       "haveCodes": [
+        "BCVIP"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Bitget",
+      "href": "/tr/exchange/bitget",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/bitget-300x300.png",
+       "webp": null,
+       "alt": "Bitget"
+      },
+      "rating": "4.6",
+      "joined": "740+ katıldı",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "backcom50",
+       "url": "https://partner.bitget.com/bg/backcom50",
+       "label": "Referans Kodu:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Otomatik Rebate'ler:",
+        "val": "Günlük 20%",
+        "hi": false
+       },
+       {
+        "label": "Haftalık Rebate'ler:",
+        "val": "Pazartesi 30%",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Rebate'ler:",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "Günlük",
+       "method": "Borsa hesabı",
+       "minimum": "Minimum yok",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Kayıt Ol",
+        "href": "https://go.backcom.io/bitget?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bitget",
+        "primary": true
+       },
+       {
+        "text": "Rehber",
+        "href": "/tr/exchange/bitget",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Bitget hesabınızı BackComTrader'ın referans bağlantısı üzerinden açın (referans kodu: <strong>BACKCOM50</strong>).",
+          "Gerekirse Bitget üzerinde KYC (kimlik doğrulama) işlemini tamamlayın.",
+          "Her işlemin takip edilmesi için hesap UID'nizi BackComTrader uygulamasına bağlayın.",
+          "Her zamanki gibi para yatırın ve işlem yapın — Bitget rebate'leriniz otomatik olarak hesabınıza eklenir."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Daha önce açılmış hesaplar genellikle başka bir referansa bağlıdır — çoğu durumda yeni bir e-posta adresiyle BackComTrader'ın bağlantısı üzerinden (kod: <strong>BACKCOM50</strong>) yeni bir Bitget hesabı açmanız gerekir.",
+          "KYC işlemini kimlik kartınız / ehliyetiniz / pasaportunuzla tamamlayın.",
+          "Hesabın doğru şekilde bağlandığını doğrulayabilmemiz için Bitget UID'nizi BackComTrader destek ekibine gönderin.",
+          "Her zamanki gibi işlem yapın — bağlantı onaylanır onaylanmaz rebate'ler birikmeye başlar."
+         ]
+        }
+       ],
+       "note": "<strong>Not:</strong> Tarayıcı üzerinden kaydolacaksanız, referans bağlantısının kaybolmaması için bir <strong>gizli sekme</strong> açın. En iyisi, kayıt sırasında “<strong>BACKCOM50</strong>” referans kodunu da girmenizdir.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "MEXC",
+      "href": "/tr/exchange/mexc",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/mexc-square-300x300.png",
+       "webp": null,
+       "alt": "MEXC"
+      },
+      "rating": "4.4",
+      "joined": "580+ katıldı",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "mexc-backcomio",
+       "url": "https://www.mexc.com/acquisition/custom-sign-up?shareCode=mexc-backcomio",
+       "label": "Referans Kodu:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Otomatik Rebate'ler:",
+        "val": "Günlük 20%",
+        "hi": false
+       },
+       {
+        "label": "Haftalık Rebate'ler:",
+        "val": "Pazartesi 30%",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Rebate'ler:",
+       "val": "50%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "Günlük",
+       "method": "Borsa hesabı",
+       "minimum": "Minimum yok",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Kayıt Ol",
+        "href": "https://go.backcom.io/mexc?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-mexc",
+        "primary": true
+       },
+       {
+        "text": "Rehber",
+        "href": "/tr/exchange/mexc",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "MEXC hesabınızı BackComTrader'ın referans bağlantısı üzerinden açın (referans kodu: <strong>mexc-backcomio</strong>).",
+          "Gerekirse MEXC üzerinde KYC (kimlik doğrulama) işlemini tamamlayın.",
+          "Her işlemin takip edilmesi için hesap UID'nizi BackComTrader uygulamasına bağlayın.",
+          "Her zamanki gibi para yatırın ve işlem yapın — MEXC rebate'leriniz otomatik olarak hesabınıza eklenir."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ul",
+         "items": [
+          "<strong>Son 30 gün içinde açılmış hesap</strong>, referansı yoksa: Help Center → <a href=\"https://www.mexc.com/support/bind-inviter\" target=\"_blank\" rel=\"nofollow noopener\">Self-Service Referrer Linking</a> bölümüne gidin, <strong>mexc-backcomio</strong> kodunu girin, <strong>Confirm Linking</strong> düğmesine dokunun, ardından My Invites → My Referrer bölümünü kontrol edin. Başarısız olursa 30. gün dolmadan MEXC destek ekibiyle iletişime geçin.",
+          "<strong>Daha eski bir hesap veya zaten referansı olan hesap:</strong> farklı bir e-posta veya telefon numarasıyla <a href=\"https://go.backcom.io/mexc?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-mexc\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"mexc\" data-track-link=\"have\">BackComTrader bağlantısı</a> üzerinden ikinci bir MEXC hesabı açın ve KYC işlemini kendi kimliğinizle tamamlayın (MEXC kişi başına en fazla 2 doğrulanmış hesaba izin verir). Fonlarınızı yeni hesaba taşıyın ve orada işlem yapın.",
+          "Her işlemin takip edilmesi için hesap UID'nizi BackComTrader uygulamasına bağlayın."
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>Not:</strong> Kendi iki MEXC hesabınız arasında işlem yapmayın."
+        }
+       ],
+       "note": "<strong>Not:</strong> Tarayıcı üzerinden kaydolacaksanız, referans bağlantısının kaybolmaması için bir <strong>gizli sekme</strong> açın. En iyisi, kayıt sırasında “<strong>mexc-backcomio</strong>” referans kodunu da girmenizdir.",
+       "haveCodes": [
+        "mexc-backcomio"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Gate.io",
+      "href": "/tr/exchange/gate-io",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/12/gateio-300x300.png",
+       "webp": null,
+       "alt": "Gate.io"
+      },
+      "rating": "4.6",
+      "joined": "430+ katıldı",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "BACKCOMTRADER",
+       "url": "https://www.gate.com/share/BCGLOBAL",
+       "label": "Referans Kodu:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Otomatik Rebate'ler:",
+        "val": "Günlük 20%",
+        "hi": false
+       },
+       {
+        "label": "Haftalık Rebate'ler:",
+        "val": "Pazartesi 40%",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Rebate'ler:",
+       "val": "60%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "Günlük",
+       "method": "Borsa hesabı",
+       "minimum": "Minimum yok",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Kayıt Ol",
+        "href": "https://go.backcom.io/gate?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-gate-io",
+        "primary": true
+       },
+       {
+        "text": "Rehber",
+        "href": "/tr/exchange/gate-io",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Gate.io hesabınızı BackComTrader'ın referans bağlantısı üzerinden açın (referans kodu: <strong>BACKCOMTRADER</strong>).",
+          "Gerekirse Gate.io üzerinde KYC (kimlik doğrulama) işlemini tamamlayın.",
+          "Her işlemin takip edilmesi için hesap UID'nizi BackComTrader uygulamasına bağlayın.",
+          "Her zamanki gibi para yatırın ve işlem yapın — Gate.io rebate'leriniz otomatik olarak hesabınıza eklenir."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Gate, kayıttan sonra referans eklenmesine veya değiştirilmesine izin vermez. Farklı bir e-posta veya telefon numarasıyla <a href=\"https://go.backcom.io/gate?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-gate-io\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"gate-io\" data-track-link=\"have\">BackComTrader bağlantısı</a> üzerinden (referans kodu: <strong>BACKCOMTRADER</strong>) yeni bir Gate hesabı açın.",
+          "Yeni hesapta KYC işlemini tamamlayın. Gate, kimliğiniz eski hesapta zaten kullanıldığı için reddederse: tüm fonları çekin, eski hesabı silin (Account Center → Security → Manage Account → Delete Account), ardından KYC işlemini yeniden tamamlayın.",
+          "Her işlemin takip edilmesi için hesap UID'nizi BackComTrader uygulamasına bağlayın."
+         ]
+        }
+       ],
+       "note": "<strong>Not:</strong> Tarayıcı üzerinden kaydolacaksanız, referans bağlantısının kaybolmaması için bir <strong>gizli sekme</strong> açın. En iyisi, kayıt sırasında “<strong>BACKCOMTRADER</strong>” referans kodunu da girmenizdir.",
+       "haveCodes": [
+        "BACKCOMTRADER"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Kucoin",
+      "href": "/tr/exchange/kucoin",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/09/kucoin-square-300x300.png",
+       "webp": null,
+       "alt": "Kucoin"
+      },
+      "rating": "4.6",
+      "joined": "370+ katıldı",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "VIPBACKCOM",
+       "url": "https://www.kucoin.com/r/af/VIPBACKCOM",
+       "label": "Referans Kodu:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Otomatik Rebate'ler:",
+        "val": "Günlük 60%",
+        "hi": false
+       },
+       {
+        "label": "Haftalık Rebate'ler:",
+        "val": "—",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Rebate'ler:",
+       "val": "60%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": "Günlük",
+       "method": "Borsa hesabı",
+       "minimum": "Minimum yok",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Kayıt Ol",
+        "href": "https://go.backcom.io/kucoin?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-kucoin",
+        "primary": true
+       },
+       {
+        "text": "Rehber",
+        "href": "/tr/exchange/kucoin",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Kucoin hesabınızı BackComTrader'ın referans bağlantısı üzerinden açın (referans kodu: <strong>VIPBACKCOM</strong>).",
+          "Gerekirse Kucoin üzerinde KYC (kimlik doğrulama) işlemini tamamlayın.",
+          "Her işlemin takip edilmesi için hesap UID'nizi BackComTrader uygulamasına bağlayın.",
+          "Her zamanki gibi para yatırın ve işlem yapın — Kucoin rebate'leriniz otomatik olarak hesabınıza eklenir."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Yeni bir KuCoin hesabını, <strong>yeni bir e-posta adresiyle</strong> <a href=\"https://go.backcom.io/kucoin?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-kucoin\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"kucoin\" data-track-link=\"have\">BackComTrader bağlantısı</a> üzerinden açın (referans kodu: <strong>VIPBACKCOM</strong>).",
+          "Yeni hesapta KYC (kimlik doğrulama) işlemini tamamlayın.",
+          "Her işlemin takip edilmesi için hesap UID'nizi BackComTrader uygulamasına bağlayın.",
+          "Her zamanki gibi işlem yapın — bağlantı onaylanır onaylanmaz rebate'ler birikmeye başlar."
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>Not:</strong> KuCoin, kimlik belgesi başına bir doğrulanmış hesaba izin verir. Yeni hesaptaki KYC reddedilirse KuCoin destek ekibiyle iletişime geçin."
+        }
+       ],
+       "note": "<strong>Not:</strong> Tarayıcı üzerinden kaydolacaksanız, referans bağlantısının kaybolmaması için bir <strong>gizli sekme</strong> açın. En iyisi, kayıt sırasında “<strong>VIPBACKCOM</strong>” referans kodunu da girmenizdir.",
+       "haveCodes": [
+        "VIPBACKCOM"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Bitunix",
+      "href": "/tr/exchange/bitunix",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/09/bitunix-icon.png",
+       "webp": null,
+       "alt": "Bitunix"
+      },
+      "rating": "",
+      "joined": "",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "vipbackcom",
+       "url": "https://www.bitunix.com/register?vipCode=vipbackcom",
+       "label": "Referans Kodu:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Otomatik Rebate'ler:",
+        "val": "Anında 60%",
+        "hi": false
+       },
+       {
+        "label": "Haftalık Rebate'ler:",
+        "val": "—",
+        "hi": false
+       }
+      ],
+      "cashback": {
+       "label": "Rebate'ler:",
+       "val": "60%"
+      },
+      "facts": {
+       "platforms": [
+        "Web",
+        "iOS",
+        "Android",
+        "API"
+       ],
+       "type": null,
+       "payout": null,
+       "method": "Borsa hesabı",
+       "minimum": "Minimum yok",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Kayıt Ol",
+        "href": "https://go.backcom.io/bitunix?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-bitunix",
+        "primary": true
+       },
+       {
+        "text": "Rehber",
+        "href": "/tr/exchange/bitunix",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Bitunix hesabınızı BackComTrader'ın referans bağlantısı üzerinden açın (referans kodu: <strong>vipbackcom</strong>).",
+          "Gerekirse Bitunix üzerinde KYC (kimlik doğrulama) işlemini tamamlayın.",
+          "Her işlemin takip edilmesi için hesap UID'nizi BackComTrader uygulamasına bağlayın.",
+          "Her zamanki gibi para yatırın ve işlem yapın — Bitunix rebate'leriniz otomatik olarak hesabınıza eklenir."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "Yeni bir Bitunix hesabını, <strong>yeni bir e-posta adresiyle</strong> <a href=\"https://go.backcom.io/bitunix?utm_source=web-en&amp;utm_medium=home_picker&amp;utm_campaign=broker-bitunix\" target=\"_blank\" rel=\"nofollow noopener\" data-track=\"broker_signup\" data-track-broker=\"bitunix\" data-track-link=\"have\">BackComTrader bağlantısı</a> üzerinden açın (referans kodu: <strong>vipbackcom</strong>).",
+          "Yeni hesapta KYC (kimlik doğrulama) işlemini tamamlayın.",
+          "Her işlemin takip edilmesi için hesap UID'nizi BackComTrader uygulamasına bağlayın.",
+          "Her zamanki gibi işlem yapın — bağlantı onaylanır onaylanmaz rebate'ler birikmeye başlar."
+         ]
+        }
+       ],
+       "note": "<strong>Not:</strong> Tarayıcı üzerinden kaydolacaksanız, referans bağlantısının kaybolmaması için bir <strong>gizli sekme</strong> açın. En iyisi, kayıt sırasında “<strong>vipbackcom</strong>” referans kodunu da girmenizdir.",
+       "haveCodes": [
+        "vipbackcom"
+       ],
+       "openNew": null
+      },
+      "links": []
+     }
+    ],
+    "notice": null,
+    "all": null
+   },
+   {
+    "market": "forex",
+    "cards": [
+     {
+      "name": "Exness",
+      "href": "/tr/broker/exness",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/01/exness-300x300.jpeg",
+       "webp": null,
+       "alt": "Exness"
+      },
+      "rating": "4.8",
+      "joined": "1,250+ katıldı",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "bc1000",
+       "url": "https://one.toexness.com/a/bc1000",
+       "label": "Referans Kodu:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Ödeme:",
+        "val": "Günlük",
+        "hi": false
+       },
+       {
+        "label": "Hesaplama:",
+        "val": "En fazla lot başına $34",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "Çoklu Varlık",
+       "payout": "Günlük",
+       "method": "İşlem hesabı",
+       "minimum": "Minimum yok",
+       "currency": "USD/USC",
+       "time": "Her gün erken saatlerde (UTC)"
+      },
+      "cta": [
+       {
+        "text": "+ Kayıt Ol",
+        "href": "https://one.toexness.com/a/bc1000",
+        "primary": true
+       },
+       {
+        "text": "Rehber",
+        "href": "/tr/broker/exness",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "bMIuK2nJ0fk",
+        "title": "100% günlük rebate için yeni Exness hesabı nasıl açılır"
+       },
+       "have": {
+        "id": "g_Tc_Kw1SdM",
+        "title": "Rebate için Exness IB'nizi BackComTrader'a nasıl aktarırsınız"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Exness hesabınızı BackComTrader'ın referans bağlantısı üzerinden açın (referans kodu: <strong>bc1000</strong>).",
+          "KYC (kimlik doğrulama) işlemini üç belgeden biriyle tamamlayın: kimlik kartı, ehliyet veya pasaport.",
+          "Her zamanki gibi para yatırın ve işlem yapın — Exness rebate'leriniz otomatik olarak doğrudan işlem hesabınıza eklenir."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "p",
+         "html": "Seçenek 1 — Önerilen: farklı bir e-postayla yeni hesap açın"
+        },
+        {
+         "kind": "ol",
+         "items": [
+          "Yeni bir e-posta adresi kullanarak BackComTrader'ın referans bağlantısı üzerinden (kod: <strong>bc1000</strong>) yeni bir Exness hesabı açın.",
+          "KYC işlemini kimlik kartınız / ehliyetiniz / pasaportunuzla tamamlayın. Exness, birden fazla Exness hesabı için aynı telefon numarasını ve doğrulama belgelerini kullanmanıza izin verir (her hesap için ayrı e-posta) — yani rebate kazanmaya başlamak için yalnızca yeni bir e-posta yeterlidir.",
+          "Her zamanki gibi para yatırın ve işlem yapın."
+         ]
+        },
+        {
+         "kind": "p",
+         "html": "Seçenek 2 — Yeni hesap istemiyorsanız IB ortağınızı değiştirin"
+        },
+        {
+         "kind": "ol",
+         "items": [
+          "Exness hesabınıza giriş yapın, <strong>Profile</strong> bölümüne gidin, ardından <strong>Live Chat</strong> seçeneğini seçin.",
+          "Partner kodunu değiştirmek için <strong>“Change partner”</strong> komutunu gönderin.",
+          "BOT'un gönderdiği bağlantıya tıklayarak partner değiştirme panelini açın; Exness'e giriş yapın, ardından geri dönüp bağlantıya bir kez daha tıklayın.",
+          "Gerekçe olarak <strong>“Trading signals”</strong> seçeneğini seçin ve partner bağlantısını yapıştırın: https://one.toexness.com/a/bc1000.",
+          "<strong>Send</strong> düğmesine tıklayın ve Exness'in incelemesini bekleyin — sonuç e-postası genellikle 3 iş günü içinde gelir. Exness bir partner değişikliğini onaylayabilir veya reddedebilir.",
+          "Exness onayladıktan sonra yeni bir MT4/MT5 hesabı açın ve Backcom kazanmak için bu hesapta işlem yapın."
+         ]
+        }
+       ],
+       "note": "<strong>Not:</strong> Tarayıcı üzerinden kaydolacaksanız, referans bağlantısının kaybolmaması için bir <strong>gizli sekme</strong> açın. En iyisi, kayıt sırasında <strong>“bc1000” referans kodunu girmenizdir</strong>.",
+       "haveCodes": [
+        "bc1000"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "XM",
+      "href": "/tr/broker/xm",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/12/xm-300x300.png",
+       "webp": null,
+       "alt": "XM"
+      },
+      "rating": "4.6",
+      "joined": "900+ katıldı",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "BACKCOMTRADER",
+       "url": "/tr/go/xm",
+       "label": "Referans Kodu:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Ödeme:",
+        "val": "Günlük",
+        "hi": false
+       },
+       {
+        "label": "Hesaplama:",
+        "val": "En fazla lot başına $81",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "90%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "Market Maker",
+       "payout": "Günlük",
+       "method": "My Wallet",
+       "minimum": "Minimum yok",
+       "currency": "USD",
+       "time": "Her gün 01:00–02:00 UTC"
+      },
+      "cta": [
+       {
+        "text": "+ Kayıt Ol",
+        "href": "/tr/go/xm",
+        "primary": true
+       },
+       {
+        "text": "Rehber",
+        "href": "/tr/broker/xm",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "Tfdsutld3tI",
+        "title": "Rebate almak için yeni XM hesabı nasıl açılır"
+       },
+       "have": {
+        "id": "mkY9HPpGlGY",
+        "title": "Rebate almak için XM'de yeni MT4/MT5 hesabı nasıl oluşturulur"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "XM hesabınızı BackComTrader'ın referans bağlantısı üzerinden açın (referans kodu: <strong>BACKCOMTRADER</strong>).",
+          "<strong>KYC (kimlik doğrulama) işlemini tamamlayın</strong> — üç belgeden biriyle: kimlik kartı, ehliyet veya pasaport.",
+          "Hesabınıza para yatırın ve her zamanki gibi işlem yapın."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "<strong>Account Overview</strong> bölümünden yeni bir XM işlem hesabı açın.",
+          "İşlem platformunuzu ve hesap türünüzü seçin.",
+          "XM'in izin verdiği en yüksek rebate'i (<strong>90%</strong> IB komisyonu iadesi) almak için hesabı oluşturun ve <strong>BACKCOMTRADER</strong> referans kodunu girin.",
+          "Yeni işlem hesabı kimliği için bir şifre belirleyin.",
+          "Backcom XM programını tamamlayın ve onaylayın."
+         ]
+        }
+       ],
+       "note": "<strong>Not:</strong> Tarayıcı üzerinden kaydolacaksanız, referans bağlantısının kaybolmaması için bir <strong>gizli sekme</strong> açın. En iyisi, kayıt sırasında <strong>“BACKCOMTRADER” referans kodunu girmenizdir</strong>.",
+       "haveCodes": [
+        "BACKCOMTRADER"
+       ],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "Vantage",
+      "href": "/tr/broker/vantage",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/03/idQAXq_VIl_logos.webp",
+       "webp": null,
+       "alt": "Vantage"
+      },
+      "rating": "4.5",
+      "joined": "390+ katıldı",
+      "hot": true,
+      "priority": true,
+      "code": {
+       "code": "backcomtrader",
+       "url": "https://www.vantagemarkets.com/vi/open-live-account/?affid=MzIzNjAxODY=&invitecode=backcomtrader",
+       "label": "Referans Kodu:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Ödeme:",
+        "val": "Günlük",
+        "hi": false
+       },
+       {
+        "label": "Hesaplama:",
+        "val": "En fazla lot başına $18",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "ECN",
+       "payout": "Günlük",
+       "method": "İşlem hesabı",
+       "minimum": "Minimum yok",
+       "currency": "USD",
+       "time": "Her gün 02:00–04:00 UTC"
+      },
+      "cta": [
+       {
+        "text": "+ Kayıt Ol",
+        "href": "/tr/go/vantage",
+        "primary": true
+       },
+       {
+        "text": "Rehber",
+        "href": "/tr/broker/vantage",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "eTprwd0wEQs",
+        "title": "En fazla 100% günlük rebate için Vantage hesabı nasıl açılır"
+       },
+       "have": {
+        "id": "10tATrtWMes",
+        "title": "100% günlük rebate için Vantage IB'nizi BackComTrader'a nasıl aktarırsınız"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Vantage hesabınızı BackComTrader'ın referans bağlantısı üzerinden açın (referans kodu <strong>backcomtrader</strong>).",
+          "<strong>KYC (kimlik doğrulama) işlemini tamamlayın</strong> — üç belgeden biriyle: kimlik kartı, ehliyet veya pasaport.",
+          "Hesabınıza para yatırın ve her zamanki gibi işlem yapın."
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>Önemli not:</strong> Vantage'ta <strong>Cent</strong> hesap rebate'leri desteklemez. Cent hesap kullanıyorsanız, Backcom kazanmak için ek bir <strong>Standard</strong> veya <strong>RAW ECN</strong> hesabı açın, ardından rebate'in doğru hesaba ulaşması için rebate alacağınız hesabın kimliğini destek ekibimize gönderin."
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "<strong>Vantage hesabınıza kayıtlı e-posta adresini aynen kullanarak</strong> partner değişikliği e-postasını gönderin (her alanı kopyalamak için bir düğmeye dokunun):<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Kime</span><span class=\"bc-cf-val\">vietnam.support@vantagemarkets.com</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"vietnam.support@vantagemarkets.com\" data-done=\"Kopyalandı\" aria-label=\"Kopyala: Kime\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Konu</span><span class=\"bc-cf-val\">Change Account Owner</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Change Account Owner\" data-done=\"Kopyalandı\" aria-label=\"Kopyala: Konu\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Mesaj</span><span class=\"bc-cf-val\">Hi team, Please move my account under IB 32360186</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Hi team, Please move my account under IB 32360186\" data-done=\"Kopyalandı\" aria-label=\"Kopyala: Mesaj\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "E-postayı gönderdikten sonra, broker ile çalışıp en kısa sürede onaylatabilmemiz için <strong>e-posta adresinizi BackComTrader destek ekibine gönderin</strong>."
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>Önemli not:</strong> Vantage'ta <strong>Cent</strong> hesap rebate'leri desteklemez. Cent hesap kullanıyorsanız, Backcom kazanmak için ek bir <strong>Standard</strong> veya <strong>RAW ECN</strong> hesabı açın, ardından rebate'in doğru hesaba ulaşması için rebate alacağınız hesabın kimliğini destek ekibimize gönderin."
+        }
+       ],
+       "note": "<strong>Not:</strong> Tarayıcı üzerinden kaydolacaksanız, referans bağlantısının kaybolmaması için bir <strong>gizli sekme</strong> açın. En iyisi, kayıt sırasında <strong>“backcomtrader” referans kodunu girmenizdir</strong>.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "standard",
+        "label": "Standard",
+        "spread": "Normal",
+        "url": "/tr/go/vantage",
+        "code": "backcomtrader",
+        "perLot": "lot başına $10",
+        "best": false,
+        "ib": "32360186"
+       },
+       {
+        "key": "high_rebate",
+        "label": "Yüksek Rebate",
+        "spread": "32-36",
+        "url": "/tr/go/vantage",
+        "code": "backcomtrader",
+        "perLot": "lot başına $18",
+        "best": true,
+        "ib": "32360186"
+       }
+      ]
+     },
+     {
+      "name": "HFM",
+      "href": "/tr/broker/hfm",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/05/hfm-300x300.jpg",
+       "webp": null,
+       "alt": "HFM"
+      },
+      "rating": "4.5",
+      "joined": "580+ katıldı",
+      "hot": false,
+      "priority": true,
+      "code": {
+       "code": "p9o7f2ai25",
+       "url": "https://register.hfreg-vn.com/sv/vn/new-live-account/?refid=30513100&acid=p9o7f2ai25",
+       "label": "Referans Kodu:"
+      },
+      "code2": {
+       "code": "30513100",
+       "label": "Partner Kodu (IB ID)"
+      },
+      "rows": [
+       {
+        "label": "Ödeme:",
+        "val": "Günlük",
+        "hi": false
+       },
+       {
+        "label": "Hesaplama:",
+        "val": "En fazla lot başına $18",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "Hibrit",
+       "payout": "Günlük",
+       "method": "İşlem hesabı",
+       "minimum": "Minimum yok",
+       "currency": "USD",
+       "time": "Sabah"
+      },
+      "cta": [
+       {
+        "text": "+ Kayıt Ol",
+        "href": "https://go.backcom.io/hfmmarkup?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-hfm",
+        "primary": true
+       },
+       {
+        "text": "Rehber",
+        "href": "/tr/broker/hfm",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "TQRbnt-2XEQ",
+        "title": "Rebate almak için yeni HFM hesabı nasıl açılır"
+       },
+       "have": {
+        "id": "m-flMkIyMsM",
+        "title": "Rebate için HFM IB'nizi BackComTrader'a nasıl geçirirsiniz"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "HFM hesabınızı BackComTrader'ın referans bağlantısı üzerinden açın. HFM, farklı spread'lere sahip <strong>2 bağlantı türü</strong> sunar: <strong>No Markup</strong> (standart spread — Backcom: lot başına <strong>$12</strong>) ve <strong>Markup 1</strong> (SP43 spread — Backcom: lot başına <strong>$18</strong>) — işlem stratejinize uygun olanı seçin.",
+          "<strong>KYC (kimlik doğrulama) işlemini tamamlayın</strong> — üç belgeden biriyle: kimlik kartı, ehliyet veya pasaport.",
+          "Hesabınıza para yatırın ve her zamanki gibi işlem yapın."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "HFM uygulamasını açın ve <strong>Set Partner &amp; Campaign ID</strong> bölümüne gidin.",
+          "Partner ID olarak <strong>30513100</strong> girin. Markup 1 bağlantı oranı için ayrıca Campaign ID olarak <strong>p9o7f2ai25</strong> girin; No Markup bağlantısı için boş bırakın. Onaylayın.",
+          "O cüzdanda <strong>yeni bir işlem hesabı</strong> açın — yalnızca partner değişikliğinden sonra açılan hesaplar HFM Rebates kazanır. Kontrol mü gerekiyor? WhatsApp veya Telegram üzerinden BackComTrader destek ekibine yazın (@backcomtrader_vn)."
+         ]
+        }
+       ],
+       "note": "<strong>Not:</strong> Tarayıcı üzerinden kaydolacaksanız, referans bağlantısının kaybolmaması için bir <strong>gizli sekme</strong> açın. En iyisi, kayıt sırasında Choose Your HFM Rebates Link bölümünde <strong>seçtiğiniz bağlantı türünün referans kodunu girmenizdir</strong>.",
+       "haveCodes": [
+        "30513100",
+        "p9o7f2ai25"
+       ],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "no_markup",
+        "label": "No Markup",
+        "spread": "Normal",
+        "url": "https://go.backcom.io/hfm?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-hfm",
+        "code": "30513100",
+        "perLot": "lot başına $12",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_1",
+        "label": "Markup 1",
+        "spread": "SP43",
+        "url": "https://go.backcom.io/hfmmarkup?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-hfm",
+        "code": "p9o7f2ai25",
+        "perLot": "lot başına $18",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "ECMarkets",
+      "href": "/tr/broker/ecmarkets",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/04/ec-markets-300x300.jpeg",
+       "webp": null,
+       "alt": "ECMarkets"
+      },
+      "rating": "4.4",
+      "joined": "190+ katıldı",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "U4J3H",
+       "url": "https://go.backcom.io/ecmarkets",
+       "label": "Referans Kodu:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Ödeme:",
+        "val": "Anında",
+        "hi": false
+       },
+       {
+        "label": "Hesaplama:",
+        "val": "En fazla lot başına $38",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5"
+       ],
+       "type": "ECN",
+       "payout": "Anında",
+       "method": "EC Markets müşteri portalındaki IB cüzdanı",
+       "minimum": "Minimum yok",
+       "currency": null,
+       "time": "Emir kapandıktan dakikalar içinde"
+      },
+      "cta": [
+       {
+        "text": "+ Kayıt Ol",
+        "href": "https://go.backcom.io/ecmarkets?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-ecmarkets",
+        "primary": true
+       },
+       {
+        "text": "Rehber",
+        "href": "/tr/broker/ecmarkets",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "djvEbJCScak",
+        "title": "Rebate almak için yeni EC Markets hesabı nasıl açılır"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "BackComTrader referans bağlantısı üzerinden bir ECMarkets hesabı açın. ECMarkets, farklı spread'lere sahip <strong>3 bağlantı türü</strong> sunar: <strong>No Markup</strong> (rebate: lot başına <strong>$18</strong>), <strong>Markup 1</strong> (+1 pip — lot başına <strong>$28</strong>) ve <strong>Markup 2</strong> (+2 pip — lot başına <strong>$38</strong>) — stratejinize uygun olanı seçin.",
+          "<strong>KYC işlemini tamamlayın</strong> — şunlardan biriyle: kimlik kartı, ehliyet veya pasaport.",
+          "Her zamanki gibi para yatırın ve işlem yapın.",
+          "Otomatik rebate'lerin kurulması için BackComTrader destek ekibiyle (Telegram) iletişime geçin."
+         ]
+        }
+       ],
+       "have": [],
+       "note": "<strong>Not:</strong> Tarayıcı üzerinden kaydolacaksanız, referans bağlantısının kaybolmaması için bir <strong>gizli sekme</strong> açın. En iyisi, kayıt sırasında Choose Backcom Link ECMarkets bölümünde <strong>seçtiğiniz bağlantı türünün referans kodunu girmenizdir</strong>.",
+       "haveCodes": [],
+       "openNew": "EC Markets, bir kişinin birden fazla hesapta KYC tamamlamasına izin verir; bu nedenle partner değiştirmeye gerek yoktur. BackComTrader bağlantısı üzerinden yeni bir hesap açın ve rebate kazanmaya başlamak için KYC işlemini her zamanki gibi tamamlayın."
+      },
+      "links": [
+       {
+        "key": "no_markup",
+        "label": "No Markup",
+        "spread": "Normal",
+        "url": "https://go.backcom.io/ecmarkets-no-markup?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ecmarkets",
+        "code": "U4J3H",
+        "perLot": "lot başına $18",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_1",
+        "label": "Markup 1",
+        "spread": "+1 pip",
+        "url": "https://go.backcom.io/ecmarkets-markup-1?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ecmarkets",
+        "code": "8JKS7",
+        "perLot": "lot başına $28",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_2",
+        "label": "Markup 2",
+        "spread": "+2 pip",
+        "url": "https://go.backcom.io/ecmarkets?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ecmarkets",
+        "code": "8M5BL",
+        "perLot": "lot başına $38",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "IC Markets",
+      "href": "/tr/broker/icmarkets",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/08/ICMarkets-300x300.png",
+       "webp": null,
+       "alt": "IC Markets"
+      },
+      "rating": "4.6",
+      "joined": "150+ katıldı",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "95095",
+       "url": "https://ic.com/?camp=95095",
+       "label": "Referans Kodu:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Ödeme:",
+        "val": "Aylık",
+        "hi": false
+       },
+       {
+        "label": "Hesaplama:",
+        "val": "En fazla lot başına $4",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "lot başına $4"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "ECN",
+       "payout": "Aylık",
+       "method": "BackComTrader cüzdanı",
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Kayıt Ol",
+        "href": "https://go.backcom.io/icmarkets?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-icmarkets",
+        "primary": true
+       },
+       {
+        "text": "Rehber",
+        "href": "/tr/broker/icmarkets",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "HGNA5lq36ro",
+        "title": "Rebate almak için yeni IC Markets hesabı nasıl açılır"
+       },
+       "have": {
+        "id": "SL4VmckipVE",
+        "title": "Rebate için IC Markets IB'nizi BackComTrader'a nasıl geçirirsiniz"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "BackComTrader referans bağlantısı üzerinden bir IC Markets hesabı açın (partner kodu: <strong>95095</strong>).",
+          "<strong>KYC işlemini tamamlayın</strong> — şunlardan biriyle: kimlik kartı, ehliyet veya pasaport.",
+          "Her zamanki gibi para yatırın ve işlem yapın — rebate'lerin takip edilmesi için başka bir şey gerekmez.",
+          "Rebate'ler BackComTrader cüzdanınıza <strong>aylık olarak, her ayın başında</strong> eklenir."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "<strong>IC Markets hesabınıza kayıtlı e-posta adresini aynen kullanarak</strong> bir IB aktarım talebi gönderin (kopyalamak için tıklayın):<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Kime</span><span class=\"bc-cf-val\">partners.apac@ic.com</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"partners.apac@ic.com\" data-done=\"Kopyalandı\" aria-label=\"Kopyala: Kime\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Konu</span><span class=\"bc-cf-val\">Request to link IB 95095</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Request to link IB 95095\" data-done=\"Kopyalandı\" aria-label=\"Kopyala: Konu\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Mesaj</span><span class=\"bc-cf-val\">I would like to link my account profile to IB 95095 and unlink it from my current IB (if any).</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"I would like to link my account profile to IB 95095 and unlink it from my current IB (if any).\" data-done=\"Kopyalandı\" aria-label=\"Kopyala: Mesaj\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "E-postayı gönderdikten sonra, broker ile iletişime geçip hızlıca onaylatabilmemiz için <strong>aynı e-posta adresini BackComTrader destek ekibiyle paylaşın</strong> (<a href=\"https://backcom.io/tr/contact-us\">buradan bize ulaşın</a>).",
+          "IC Markets <strong>95095</strong> numaralı IB ile bağlantıyı onayladığı andan itibaren kapanan her emir rebate kazanır."
+         ]
+        }
+       ],
+       "note": "<strong>Not:</strong> Tarayıcı üzerinden kaydolacaksanız, referans bağlantısının kaybolmaması için bir <strong>gizli sekme</strong> açın. En iyisi, kayıt sırasında <strong>“95095” referans kodunu girmenizdir</strong>.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": []
+     },
+     {
+      "name": "VTMarkets",
+      "href": "/tr/broker/vtmarkets",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2026/04/vtmarkets.png",
+       "webp": null,
+       "alt": "VTMarkets"
+      },
+      "rating": "4.5",
+      "joined": "290+ katıldı",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "0kpZyuRX",
+       "url": "https://vtm.pro/la5-com/vi/0kpZyuRX",
+       "label": "Referans Kodu:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Ödeme:",
+        "val": "Günlük",
+        "hi": false
+       },
+       {
+        "label": "Hesaplama:",
+        "val": "En fazla lot başına $64",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5"
+       ],
+       "type": "ECN",
+       "payout": "Günlük",
+       "method": null,
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Kayıt Ol",
+        "href": "https://go.backcom.io/vtmarkets?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-vtmarkets",
+        "primary": true
+       },
+       {
+        "text": "Rehber",
+        "href": "/tr/broker/vtmarkets",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "aQRmmTDcdFw",
+        "title": "Rebate almak için yeni VT Markets hesabı nasıl açılır"
+       },
+       "have": {
+        "id": "J0FVsGg9o0Y",
+        "title": "Rebate için VT Markets IB'nizi BackComTrader'a nasıl geçirirsiniz"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "BackComTrader referans bağlantısı üzerinden bir VTMarkets hesabı açın — <strong>Choose Backcom Link VTMarkets</strong> bölümünden <strong>STP</strong>, <strong>MVP</strong> veya <strong>EXP</strong> bağlantısını seçin; her bağlantının kendi referans kodu vardır.",
+          "<strong>KYC işlemini tamamlayın</strong> — şunlardan biriyle: kimlik kartı, ehliyet veya pasaport.",
+          "Her zamanki gibi para yatırın ve işlem yapın.",
+          "Otomatik rebate'lerin kurulması için BackComTrader destek ekibiyle (Telegram) iletişime geçin."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "<strong>Mevcut IB'nizi kontrol edin</strong> — daha önce açılmış hesaplar genellikle başka bir IB'ye bağlıdır; yeni bir işlem hesabı açmanız veya IB'nizi BackComTrader'a aktarmanız gerekebilir.",
+          "<strong>BackComTrader destek ekibiyle iletişime geçin</strong> (Telegram) — aktarımı broker ile ayarlayabilmemiz için VT Markets hesabınıza kayıtlı e-postayı kullanın.",
+          "BackComTrader bağlantısı onaylandığı andan itibaren kapanan her emir otomatik olarak rebate kazanır."
+         ]
+        },
+        {
+         "kind": "note",
+         "html": "<strong>Önemli:</strong><ol><li>Aktarım talebi gönderilmeden önce hesaptaki <strong>tüm açık pozisyonları</strong> kapatın.</li><li>Aynı anda yalnızca <strong>bir talep</strong> açık olabilir; tamamlandıktan veya reddedildikten sonra yeni bir talep yalnızca <strong>72 saat</strong> sonra gönderilebilir.</li><li>Her müşteri hesabı <strong>yalnızca bir partner bağlantısına</strong> bağlanabilir — değişiklik veya bağlantı için kullanılan IB/CPA numarası.</li></ol>"
+        }
+       ],
+       "note": "<strong>Not:</strong> Tarayıcı üzerinden kaydolacaksanız, referans bağlantısının kaybolmaması için bir <strong>gizli sekme</strong> açın. En iyisi, kayıt sırasında Choose Backcom Link VTMarkets bölümünde <strong>seçtiğiniz bağlantı türünün referans kodunu girmenizdir</strong>.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "stp",
+        "label": "STP",
+        "spread": "22+",
+        "url": "https://go.backcom.io/vtmarkets-stp?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-vtmarkets",
+        "code": "5rOZp2V6",
+        "perLot": "lot başına $8.8",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "mvp",
+        "label": "MVP",
+        "spread": "27+",
+        "url": "https://go.backcom.io/vtmarkets-mvp?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-vtmarkets",
+        "code": "a3FO5Sqx",
+        "perLot": "lot başına $10.8",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "exp",
+        "label": "EXP",
+        "spread": "32+",
+        "url": "https://go.backcom.io/vtmarkets?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-vtmarkets",
+        "code": "0kpZyuRX",
+        "perLot": "lot başına $12.8",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "Ultima",
+      "href": "/tr/broker/ultima",
+      "logo": {
+       "src": "https://backcom.io/wp-content/uploads/2025/12/ultima-300x300.jpeg",
+       "webp": null,
+       "alt": "Ultima"
+      },
+      "rating": "4.4",
+      "joined": "100+ katıldı",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "BX0KiiF3",
+       "url": "https://ultgo.com/la-com/ENGLISH/BX0KiiF3",
+       "label": "Referans Kodu:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Ödeme:",
+        "val": "Günlük",
+        "hi": false
+       },
+       {
+        "label": "Hesaplama:",
+        "val": "En fazla lot başına $22.4",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "100%"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5"
+       ],
+       "type": "ECN",
+       "payout": "Günlük",
+       "method": null,
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Kayıt Ol",
+        "href": "https://go.backcom.io/ultima?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-ultima",
+        "primary": true
+       },
+       {
+        "text": "Rehber",
+        "href": "/tr/broker/ultima",
+        "primary": false
+       }
+      ],
+      "videos": {
+       "fresh": {
+        "id": "dPt8TTLh76s",
+        "title": "Rebate almak için yeni Ultima hesabı nasıl açılır"
+       },
+       "have": {
+        "id": "arLENB8rMUM",
+        "title": "Rebate için Ultima IB'nizi BackComTrader'a nasıl geçirirsiniz"
+       }
+      },
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "BackComTrader referans bağlantısı üzerinden bir Ultima hesabı açın. Ultima, farklı spread'lere sahip <strong>3 bağlantı türü</strong> sunar: <strong>No Markup</strong> (rebate: lot başına <strong>$6.4</strong>), <strong>Markup 1</strong> (+1 pip — lot başına <strong>$14.4</strong>) ve <strong>Markup 2</strong> (+2 pip — lot başına <strong>$22.4</strong>) — stratejinize uygun olanı seçin.",
+          "<strong>KYC işlemini tamamlayın</strong> — şunlardan biriyle: kimlik kartı, ehliyet veya pasaport.",
+          "Her zamanki gibi para yatırın ve işlem yapın.",
+          "Otomatik rebate'lerin kurulması için BackComTrader destek ekibiyle (Telegram) iletişime geçin."
+         ]
+        }
+       ],
+       "have": [
+        {
+         "kind": "ol",
+         "items": [
+          "<strong>Ultima hesabınıza kayıtlı e-posta adresini aynen kullanarak</strong> bir IB aktarım e-postası gönderin (her bölümü kopyalamak için tıklayın):<span class=\"bc-cf\"><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Kime</span><span class=\"bc-cf-val\">vietnam.cs@ultimamarkets.com</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"vietnam.cs@ultimamarkets.com\" data-done=\"Kopyalandı\" aria-label=\"Kopyala: Kime\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Konu</span><span class=\"bc-cf-val\">Please transfer me under IB 22592494</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Please transfer me under IB 22592494\" data-done=\"Kopyalandı\" aria-label=\"Kopyala: Konu\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span><span class=\"bc-cf-row\"><span class=\"bc-cf-lbl\">Mesaj</span><span class=\"bc-cf-val\">Please transfer me under IB 22592494</span><button type=\"button\" class=\"bc-cf-copy\" data-copy=\"Please transfer me under IB 22592494\" data-done=\"Kopyalandı\" aria-label=\"Kopyala: Mesaj\"><svg class=\"bc-cf-ic\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h10\"/></svg><svg class=\"bc-cf-ok\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" aria-hidden=\"true\"><path d=\"M20 6L9 17l-5-5\"/></svg></button></span></span>",
+          "E-postayı gönderdikten sonra, broker ile iletişime geçip IB aktarımını en kısa sürede onaylatabilmemiz için <strong>e-posta adresinizi BackComTrader destek ekibiyle paylaşın</strong> (Telegram)."
+         ]
+        }
+       ],
+       "note": "<strong>Not:</strong> Tarayıcı üzerinden kaydolacaksanız, referans bağlantısının kaybolmaması için bir <strong>gizli sekme</strong> açın. En iyisi, kayıt sırasında Choose Backcom Link Ultima bölümünde <strong>seçtiğiniz bağlantı türünün referans kodunu girmenizdir</strong>.",
+       "haveCodes": [],
+       "openNew": null
+      },
+      "links": [
+       {
+        "key": "no_markup",
+        "label": "No Markup",
+        "spread": "Normal",
+        "url": "https://go.backcom.io/ultima-no-markup?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ultima",
+        "code": "yQAiI3Gi",
+        "perLot": "lot başına $6.4",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_1",
+        "label": "Markup 1",
+        "spread": "+1 pip",
+        "url": "https://go.backcom.io/ultima1pips?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ultima",
+        "code": "P8K42x9R",
+        "perLot": "lot başına $14.4",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "markup_2",
+        "label": "Markup 2",
+        "spread": "+2 pip",
+        "url": "https://go.backcom.io/ultima2pips?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-ultima",
+        "code": "BX0KiiF3",
+        "perLot": "lot başına $22.4",
+        "best": true,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "Tickmill",
+      "href": "/tr/broker/tickmill",
+      "logo": {
+       "src": "https://backcom.io/media/2026/11/tickmill-logo.webp",
+       "webp": null,
+       "alt": "Tickmill"
+      },
+      "rating": "4.5",
+      "joined": "",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "IB91051307_MT",
+       "url": "https://my.tickmill.com/?utm_campaign=ib_link&utm_content=IB91051307_MT&utm_medium=Open+Account&utm_source=link&lp=https%3A%2F%2Fmy.tickmill.com%2Fvi%2Fsign-up%2F",
+       "label": "Referans Kodu:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Ödeme:",
+        "val": "Her Pazartesi",
+        "hi": false
+       },
+       {
+        "label": "Hesaplama:",
+        "val": "En fazla lot başına $16",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "—"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": "Hibrit",
+       "payout": "Her Pazartesi",
+       "method": "Tickmill işlem hesabınız",
+       "minimum": null,
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Kayıt Ol",
+        "href": "https://go.backcom.io/tickmill?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-tickmill",
+        "primary": true
+       },
+       {
+        "text": "Rehber",
+        "href": "/tr/broker/tickmill",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "BackComTrader referans bağlantısı üzerinden bir Tickmill hesabı açın (IB kodu <strong>IB91051307_MT</strong>).",
+          "Tickmill Client Area içinde <strong>KYC işlemini tamamlayın</strong>.",
+          "Bir <strong>Classic</strong> (altın: lot başına <strong>$16</strong>) veya <strong>Raw</strong> (Forex ve altın: lot başına <strong>$2</strong>) işlem hesabı açın, en az $100 yatırın ve her zamanki gibi işlem yapın.",
+          "Kontrol edilebilmesi için hesap numaranızı WhatsApp veya Telegram üzerinden BackComTrader destek ekibine gönderin. Rebate'ler her Pazartesi Tickmill işlem hesabınıza ödenir."
+         ]
+        }
+       ],
+       "have": [],
+       "note": "<strong>Not:</strong> Tarayıcıda kaydolacaksanız, referans bağlantısının kaybolmaması için bir <strong>gizli sekme</strong> kullanın. İşlem hesabını açarken IB kodu alanında <strong>IB91051307_MT</strong> yazdığından emin olun; boşsa kendiniz girin.",
+       "haveCodes": [],
+       "openNew": "Tickmill, başka bir iş ortağına ait olan bir hesabı nadiren taşır. Zaten Tickmill'de işlem yapıyorsanız, Client Area içinde ek bir işlem hesabı açın ve rebate kazanmaya başlamak için IB91051307_MT IB kodunu girin; yeni KYC gerekmez."
+      },
+      "links": [
+       {
+        "key": "main",
+        "label": "BackComTrader Bağlantısı",
+        "spread": "Classic 1.6 pip'ten · Raw 0.0 pip'ten",
+        "url": "https://go.backcom.io/tickmill?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tickmill",
+        "code": "IB91051307_MT",
+        "perLot": "lot başına $16",
+        "best": false,
+        "ib": null
+       }
+      ]
+     },
+     {
+      "name": "TMGM",
+      "href": "/tr/broker/tmgm",
+      "logo": {
+       "src": "https://backcom.io/media/2026/11/tmgm-logo.webp",
+       "webp": null,
+       "alt": "TMGM"
+      },
+      "rating": "4.4",
+      "joined": "",
+      "hot": false,
+      "priority": false,
+      "code": {
+       "code": "IB1750391361F",
+       "url": "https://portal.tmgm.com/register?r_code=IB1750391361F",
+       "label": "Referans Kodu:"
+      },
+      "code2": null,
+      "rows": [
+       {
+        "label": "Ödeme:",
+        "val": "Günlük",
+        "hi": false
+       },
+       {
+        "label": "Hesaplama:",
+        "val": "En fazla lot başına $18.4",
+        "hi": true
+       }
+      ],
+      "cashback": {
+       "label": "Backcom:",
+       "val": "—"
+      },
+      "facts": {
+       "platforms": [
+        "MT4",
+        "MT5",
+        "Web",
+        "iOS",
+        "Android"
+       ],
+       "type": null,
+       "payout": "Günlük",
+       "method": "TMGM işlem hesabı",
+       "minimum": "Minimum yok",
+       "currency": null,
+       "time": null
+      },
+      "cta": [
+       {
+        "text": "+ Kayıt Ol",
+        "href": "https://go.backcom.io/tmgm-standard?utm_source=web-en&utm_medium=home_picker&utm_campaign=broker-tmgm",
+        "primary": true
+       },
+       {
+        "text": "Rehber",
+        "href": "/tr/broker/tmgm",
+        "primary": false
+       }
+      ],
+      "guide": {
+       "fresh": [
+        {
+         "kind": "ol",
+         "items": [
+          "Hesap türünüze uygun BackComTrader referans bağlantısını seçin: <strong>Standard</strong> (kod <strong>IB1750391361F</strong>, daha geniş spread'ler, daha yüksek rebate), <strong>Classic</strong> (IB1750391361G), <strong>Edge</strong> (IB1750391361K) veya <strong>Pro</strong> (IB1750391361I).",
+          "TMGM profilinizi portal.tmgm.com adresinde oluşturun ve Client Portal içinde <strong>KYC işlemini tamamlayın</strong>.",
+          "Bağlantının ait olduğu türde bir MT4 veya MT5 hesabı açın, para yatırın (Classic ve Edge için en az $100) ve her zamanki gibi işlem yapın.",
+          "Kontrol edilebilmesi için hesap numaranızı WhatsApp veya Telegram üzerinden BackComTrader destek ekibine gönderin. TMGM rebate'leri işlem hesabınıza <strong>günlük</strong> olarak ekler."
+         ]
+        }
+       ],
+       "have": [],
+       "note": "<strong>Not:</strong> Her hesap türünün <strong>kendi bağlantısı ve IB kodu</strong> vardır (Standard IB1750391361F, Classic IB1750391361G, Edge IB1750391361K, Pro IB1750391361I); bu yüzden kaydolmadan önce doğru olanı seçin. Tarayıcıda kaydolacaksanız referans bağlantısının kaybolmaması için bir <strong>gizli sekme</strong> kullanın ve partner kodu alanında o hesap türüne ait kodun göründüğünden emin olun.",
+       "haveCodes": [],
+       "openNew": "Mevcut bir TMGM hesabı BackComTrader üzerinden rebate kazanmaz. Zaten TMGM'de işlem yapıyorsanız, BackComTrader bağlantısı üzerinden farklı bir e-postayla yeni bir profil açın ve rebate kazanmaya başlamak için KYC işlemini her zamanki gibi tamamlayın."
+      },
+      "links": [
+       {
+        "key": "standard",
+        "label": "Standard",
+        "spread": "Classic'ten daha geniş spread'ler, daha yüksek rebate",
+        "url": "https://go.backcom.io/tmgm-standard?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361F",
+        "perLot": "lot başına $18.4",
+        "best": true,
+        "ib": null
+       },
+       {
+        "key": "classic",
+        "label": "Classic",
+        "spread": "1.0 pip'ten başlayan spread, komisyon yok",
+        "url": "https://go.backcom.io/tmgm-classic?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361G",
+        "perLot": "lot başına $3.2",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "edge",
+        "label": "Edge",
+        "spread": "0.0 pip'ten başlayan spread + komisyon",
+        "url": "https://go.backcom.io/tmgm-edge?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361K",
+        "perLot": "lot başına $1.6",
+        "best": false,
+        "ib": null
+       },
+       {
+        "key": "pro",
+        "label": "Pro",
+        "spread": "Kendi IB koduyla, Classic'ten daha geniş altın spread'i",
+        "url": "https://go.backcom.io/tmgm-pro?utm_source=web-en&utm_medium=home_popup&utm_campaign=broker-tmgm",
+        "code": "IB1750391361I",
+        "perLot": "lot başına $8",
+        "best": false,
+        "ib": null
+       }
+      ]
+     }
+    ],
+    "notice": null,
+    "all": null
+   }
+  ]
+ },
+ "ui": {
+  "copy": "Kopyala",
+  "copied": "Kopyalandı",
+  "more": "Daha Fazla Gör",
+  "allExchanges": "Tüm Borsalar",
+  "consult": "Ücretsiz Görüşme Talep Edin",
+  "calcBroker": "Broker Seçin",
+  "calcMonth": "Aylık",
+  "calcYear": "Yıllık",
+  "calcCta": "Rebate Kazanmaya Başlayın",
+  "perLot": "/lot",
+  "faqCta": "Hâlâ Sorunuz mu Var?",
+  "stats": "Gerçek Rakamlar",
+  "readMore": "Oku",
+  "allPosts": "Tüm Makaleler",
+  "allBonus": "Tüm Kampanyalar",
+  "quick": "Hızlı Bağlantılar",
+  "heroSub": "BackComTrader partner kodlarıyla Forex'te en fazla 100% IB komisyonu iadesi, kriptoda en fazla 60% işlem ücreti iadesi — otomatik, şeffaf ve ömür boyu."
+ },
+ "exAllHref": null,
+ "cmp": {
+  "title": "Rebate'li ve Rebate'siz",
+  "cards": [
+   {
+    "kind": "bad",
+    "eyebrow": "Rebate Yok",
+    "title": "Bir KOL üzerinden veya doğrudan kaydolun",
+    "items": [
+     "KOL'ün komisyonu olur",
+     "Hepsi broker'da kalır",
+     "Geri almanın yolu yok",
+     "Parayı takip etmenin yolu yok"
+    ],
+    "foot": {
+     "label": "Geri alırsınız",
+     "val": "$0"
+    },
+    "btn": {
+     "text": "Ne kadar kaybettiğinizi görün",
+     "href": "#bc-calc"
+    }
+   },
+   {
+    "kind": "good",
+    "eyebrow": "Rebate'ler",
+    "title": "BackComTrader üzerinden kaydolun",
+    "items": [
+     "Resmi iş ortağı, daha yüksek komisyon",
+     "Komisyonun büyük bölümü size geri döner",
+     "Otomatik, sürekli, ömür boyu",
+     "Panelinizden canlı takip edin"
+    ],
+    "foot": {
+     "label": "Geri alırsınız",
+     "val": "En fazla 100% IB komisyonu iadesi"
+    },
+    "btn": {
+     "text": "Hemen Rebate Alın",
+     "href": "#"
+    }
+   }
+  ],
+  "sub": "Aynı işlem hacmi, rebate aldığınızda işlem başına daha düşük maliyet."
+ },
+ "cmpCtaHref": "#san"
+}

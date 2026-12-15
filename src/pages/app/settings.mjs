@@ -2,7 +2,7 @@
 // Tabs: profile (default), security, wallets, telegram, emails + Cookie Settings (opens the site consent panel).
 // Demo only until the backend exists; every form validates with the source rules (assets/js/app/settings.js).
 import { appPage, both, activeLang, LANGS as APP_LANGS } from './_shell.mjs';
-import { LANG_LIST } from '../../config/langs.mjs';
+import { LANG_LIST } from '../../config/app-langs.mjs'; // live languages only
 import { T, esc, icon, skel, KIT_CSS, KIT_JS, link, refCodeCard } from './tools-kit.mjs';
 import { pushBody, pushTitle } from './_push.mjs';
 

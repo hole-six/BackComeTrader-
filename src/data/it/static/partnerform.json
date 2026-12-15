@@ -1,0 +1,60 @@
+{
+ "copy": {
+  "locale": "it",
+  "legend": "Il suo profilo",
+  "types": [
+   {
+    "key": "kol",
+    "label": "KOL / Creator"
+   },
+   {
+    "key": "community",
+    "label": "Responsabile di community"
+   },
+   {
+    "key": "ib",
+    "label": "IB / Sub-IB"
+   },
+   {
+    "key": "edu",
+    "label": "Docente di trading"
+   },
+   {
+    "key": "other",
+    "label": "Altro"
+   }
+  ],
+  "name": "Nome e cognome",
+  "namePh": "Mario Rossi",
+  "email": "E-mail",
+  "emailPh": "you@email.com",
+  "phone": "Numero di telefono",
+  "phonePh": "+1 555 123 4567",
+  "telegram": "Telegram (facoltativo)",
+  "telegramPh": "@username",
+  "submit": "Invia richiesta",
+  "sending": "Invio in corso…",
+  "note": [
+   "Scopra come trattiamo i dati nella nostra ",
+   {
+    "href": "/it/privacy-policy",
+    "text": "Informativa sulla privacy"
+   },
+   "."
+  ],
+  "okTitle": "Richiesta ricevuta",
+  "okText": "Il team partner di BackComTrader la contatterà su Telegram o via e-mail.",
+  "okMore": [
+   "Desidera una risposta più rapida? Scriva a ",
+   {
+    "href": "/it/go/telegram",
+    "text": "@backcomtrader_vn su Telegram"
+   },
+   "."
+  ],
+  "errInvalid": "Controlli nome, e-mail e numero di telefono.",
+  "errTooMany": "Ha inviato più richieste poco fa. Riprovi tra qualche minuto oppure scriva a @backcomtrader_vn su Telegram.",
+  "errFailed": "Non è stato possibile inviare la richiesta. Riprovi oppure scriva a @backcomtrader_vn su Telegram.",
+  "exchangePrefix": "Partner"
+ }
+}

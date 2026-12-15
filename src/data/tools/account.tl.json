@@ -1,0 +1,187 @@
+{
+ "seo": {
+  "title": "Rebate Account Checker — Exness, XM, Vantage, HFM at Crypto",
+  "description": "Ilagay ang email, UID o account number mo para libreng malaman kung nasa ilalim ng partner code ng BackComTrader ang Exness, XM, Vantage, HFM o crypto exchange account mo.",
+  "h1": "Alamin Kung Nasa Ilalim ng BackComTrader ang Account Mo",
+  "lead": "Ilagay ang email, UID o account number mo para makita agad kung nasa ilalim ng partner code ng BackComTrader ang account mo — bago ka mag-trade o makipag-ugnayan sa suporta.",
+  "badge": "Libre · Walang kailangang sign-up",
+  "menuLabel": "Account Checker",
+  "menuDesc": "Nasa ilalim ba ng BackComTrader ang account mo?"
+ },
+ "form": {
+  "forex": "Forex",
+  "crypto": "Crypto",
+  "pickBroker": "Piliin ang broker kung saan ka nag-sign up",
+  "legendAuto": "Awtomatikong sinusuri, instant ang resulta",
+  "legendManual": "Wala pang live na koneksyon — sinusuri ng support team namin",
+  "tagAuto": "Instant",
+  "tagManual": "Manual",
+  "viCryptoNote": "",
+  "labelEmail": "Email ng {broker} account",
+  "labelXm": "Account number ng XM MT4/MT5",
+  "labelHfm": "Wallet ID o account number ng HFM",
+  "labelUid": "UID ng {broker}",
+  "labelManual": "Email o account number ng {broker}",
+  "hintExness": "Gamitin ang eksaktong email na ginagamit mo sa pag-log in sa Exness Personal Area.",
+  "hintVantage": "Gamitin ang eksaktong email na ginagamit mo sa pag-log in sa client portal ng Vantage.",
+  "hintXm": "Hindi pinapayagan ng XM ang paghahanap gamit ang email — gamitin ang trading account number mo.",
+  "hintHfm": "Makikita ang Wallet ID mo sa Wallet sa client area ng HFM.",
+  "hintUid": "Buksan ang app ng {broker} at i-tap ang avatar mo — ang UID ay ang numerong nasa ilalim ng nickname mo. Gamitin ang UID ng main account mo, hindi ng sub-account.",
+  "hintManual": "Wala pang live na koneksyon ang {broker} — ipadala ang mga detalye mo at ang support team namin ang magsusuri para sa iyo.",
+  "phEmail": "name@example.com",
+  "phAccount": "hal. 310452852",
+  "phUid": "hal. 48291037",
+  "where": "Saan ito makikita?",
+  "captcha": "Patunayang tao ka",
+  "submit": "Suriin Ngayon",
+  "submitManual": "Ipasuri sa Suporta",
+  "checking": "Sinusuri…",
+  "privacy": "Hindi kami humihingi ng password · walang ipinapakitang pangalan o balance",
+  "remaining": "{n}/{max} na pagsusuri na lang ang natitira sa loob ng 24 oras"
+ },
+ "errors": {
+  "invalidEmail": "Mukhang hindi tama ang email na iyon, hal. name@gmail.com.",
+  "invalidAccount": "Mga digit lang ang laman ng account number (5–12 digit).",
+  "invalidWallet": "Mga digit lang ang laman ng Wallet ID at account number (4–12 digit).",
+  "invalidUid": "Mga digit lang ang laman ng UID (4–20 digit).",
+  "captcha": "Hindi namin ma-verify na tao ka. I-tap ulit ang Suriin Ngayon.",
+  "network": "Hindi makakonekta. Subukan po ulit sa loob ng ilang segundo.",
+  "generic": "May nangyaring mali habang sinusuri. Subukan po ulit."
+ },
+ "result": {
+  "eyebrow": {
+   "da-ve": "Tugma",
+   "chua-ve": "Hindi tugma",
+   "dong-bo": "Sinusuri",
+   "chua-kiem": "Wala pang resulta",
+   "het-luot": "Naka-pause"
+  },
+  "title": {
+   "da-ve": "Nasa Ilalim ng BackComTrader",
+   "chua-ve": "Wala Pa sa Ilalim ng BackComTrader",
+   "dong-bo": "Nagsi-sync sa {broker}",
+   "chua-kiem": "Hindi Awtomatikong Nasuri",
+   "het-luot": "Wala Nang Natitirang Pagsusuri"
+  },
+  "text": {
+   "da-ve": "Nasa ilalim ng partner code ng BackComTrader ang {broker} account na ito, kaya kwalipikado ito sa mga rebate. Buksan ang BackComTrader App para subaybayan ang mga rebate mo araw-araw at mag-withdraw sa wallet mo.",
+   "chua-ve": "Wala pa sa ilalim ng partner code ng BackComTrader ang account na ito, kaya hindi ito kumikita ng mga rebate.",
+   "dong-bo": "Wala pa ang email na ito sa pinakabagong listahan ng mga client, kaya tinatanong namin ulit ang {broker} — kadalasang tumatagal ito ng 1 hanggang 5 minuto. Panatilihing bukas ang page na ito; kusang lalabas ang resulta.",
+   "chua-kiem": "Wala pang live na koneksyon ang {broker}, o hindi ito sumasagot ngayon. Hindi namin sinasabing “wala sa ilalim ng BackComTrader” nang walang datos — makipag-ugnayan sa suporta at susuriin ito ng team namin para sa iyo.",
+   "het-luot": "Hanggang {max} pagsusuri lang kada 24 oras ang magagawa ng bawat device, para walang makapaghanap ng account ng ibang tao. Subukan ulit sa loob ng {wait}, o makipag-ugnayan sa suporta."
+  },
+  "textLeftIb": "Dating nasa ilalim ng BackComTrader ang account na ito pero lumipat na sa ibang partner, kaya hindi ito kumikita ng rebate sa ngayon.",
+  "textBusy": "Maraming pagsusuri sa {broker} ang inaasikaso namin ngayon. Subukan po ulit sa loob ng ilang minuto, o makipag-ugnayan sa suporta.",
+  "labelBroker": "Broker",
+  "labelEmail": "Email",
+  "labelAccount": "Account number",
+  "labelWallet": "Wallet ID",
+  "labelUid": "UID",
+  "labelInfo": "Mga Detalye",
+  "labelSource": "Pinagmulan",
+  "labelCheckedAt": "Sinuri noong",
+  "sourceLive": "Live na datos mula sa {broker}",
+  "sourceManual": "Sinuri ng support team namin",
+  "sourceChecking": "Nagtatanong sa {broker}",
+  "guideTitle": "Paano Ilipat ang Account Mo sa BackComTrader",
+  "waysExness": [
+   {
+    "title": "Magbukas ng bagong account",
+    "text": "mag-sign up sa Exness gamit ang ibang email sa pamamagitan ng link ng BackComTrader; magagamit pa rin ang mga ID document mo."
+   },
+   {
+    "title": "Palitan ang partner",
+    "text": "ipadala ang “Change partner” sa Live Chat ng Exness, i-paste ang partner link ng BackComTrader at maghintay ng 24–48 oras."
+   }
+  ],
+  "waysForex": [
+   {
+    "title": "Palitan ang partner",
+    "text": "sundin ang gabay sa pagpapalit ng partner ng {broker} sa BackComTrader page nito."
+   },
+   {
+    "title": "Magtanong sa suporta",
+    "text": "kung hindi pinapayagan ng {broker} ang pagpapalit, makipag-ugnayan sa suporta bago magbukas ng bagong account."
+   }
+  ],
+  "waysCrypto": [
+   {
+    "title": "Magbukas ng bagong account",
+    "text": "mag-sign up sa {broker} gamit ang ibang email sa pamamagitan ng link ng BackComTrader."
+   },
+   {
+    "title": "Magtanong sa suporta",
+    "text": "kung isang na-verify na account lang ang pinapayagan ng {broker}, makipag-ugnayan sa suporta bago gumawa ng anumang hakbang."
+   }
+  ],
+  "delayTip": "Nag-sign up ka ba nitong nakaraang ilang oras? Maaaring may delay ang datos ng broker — subukan ulit pagkalipas ng 30 minuto.",
+  "syncProgress": "Naghintay ng {s} segundo · muling sinusuri kada 10 segundo · hanggang 6 na minuto",
+  "cta": {
+   "trackApp": "Subaybayan ang mga Rebate sa BackComTrader App",
+   "login": "Mag-log in",
+   "register": "Mag-sign up sa {broker} gamit ang BackComTrader",
+   "guide": "Tingnan ang Gabay sa Pagpapalit ng Partner",
+   "support": "Makipag-ugnayan sa Suporta",
+   "stop": "Itigil ang Pagsusuri",
+   "another": "Suriin ang Ibang Account",
+   "openApp": "Buksan ang BackComTrader App"
+  }
+ },
+ "howTo": {
+  "h2": "Saan Makikita ang Email, UID o Account Number Mo",
+  "items": [
+   {
+    "broker": "Exness",
+    "what": "Email",
+    "where": "Ang eksaktong email na ginagamit mo sa pag-log in sa Exness Personal Area."
+   },
+   {
+    "broker": "XM",
+    "what": "Account number ng MT4/MT5",
+    "where": "Sa welcome email ng XM at sa itaas ng Account Overview page mo."
+   },
+   {
+    "broker": "Vantage",
+    "what": "Email",
+    "where": "Ang eksaktong email na ginagamit mo sa pag-log in sa client portal ng Vantage."
+   },
+   {
+    "broker": "HFM",
+    "what": "Wallet ID o account number",
+    "where": "Makikita ang Wallet ID sa Wallet sa client area; nasa listahan ng mga trading account mo ang mga account number."
+   },
+   {
+    "broker": "Mga crypto exchange",
+    "what": "UID",
+    "where": "Buksan ang app ng exchange at i-tap ang avatar mo sa itaas — ang UID ay ang numerong nasa ilalim ng nickname mo."
+   }
+  ]
+ },
+ "faq": {
+  "h2": "Mga Madalas Itanong",
+  "items": [
+   {
+    "q": "May bayad ba o kailangan ba ng account para makapagsuri?",
+    "a": "Wala. Libre ang page at hindi kailangang mag-log in. Hanggang 5 pagsusuri kada 24 oras ang puwedeng gawin ng bawat device."
+   },
+   {
+    "q": "Bakit sinasabing Wala Pa sa Ilalim ng BackComTrader kahit nag-sign up ako gamit ang link ng BackComTrader?",
+    "a": "Kadalasan, nabuksan ang account bago ginamit ang link, nairehistro ito gamit ang ibang email, o hindi pa nag-a-update ang broker — maaaring may delay na ilang oras ang Exness at Vantage. Subukan ulit mamaya, o sundin ang mga hakbang sa resulta para ilipat ang account mo."
+   },
+   {
+    "q": "Anong impormasyon ang kinokolekta ng page?",
+    "a": "Ginagamit lang ng page ang email, UID o account number mo para magtanong sa broker at ipakita kung tugma ito. Hindi ito humihingi ng password at hindi nagpapakita ng pangalan o balance."
+   },
+   {
+    "q": "Nasa ilalim ng BackComTrader ang account ko — saan ko makukuha ang mga rebate ko?",
+    "a": "Gumawa ng account sa BackComTrader App at i-link ang broker account mo para makita ang mga rebate araw-araw at mag-withdraw sa wallet mo."
+   }
+  ]
+ },
+ "appCta": {
+  "h2": "Subaybayan ang mga Rebate Mo Araw-araw sa BackComTrader App",
+  "text": "Nasa ilalim na ng BackComTrader ang account mo? I-link ito sa App para makita ang mga rebate ayon sa broker at ayon sa araw, at mag-withdraw sa wallet mo. Libre talaga, walang nakatagong fee.",
+  "register": "Gumawa ng BackComTrader App Account",
+  "login": "Mag-log in"
+ }
+}

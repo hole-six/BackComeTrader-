@@ -1,0 +1,108 @@
+{
+ "locale": "nl",
+ "copy": {
+  "team": "Het BackComTrader-team",
+  "tag": "Gratis 1-op-1-consult",
+  "title": "Vraag een gratis rebateconsult aan",
+  "intro": "Laat uw gegevens achter en wij helpen u rebates te activeren op het account waarmee u al handelt.",
+  "close": "Sluiten",
+  "chatTitle": "Liever chatten? Stuur ons direct een bericht:",
+  "channels": [
+   {
+    "name": "Telegram",
+    "href": "/nl/go/telegram",
+    "icon": "/brand/support/telegram.svg",
+    "newTab": true
+   },
+   {
+    "name": "WhatsApp",
+    "href": "/nl/go/whatsapp",
+    "icon": "/brand/support/whatsapp.svg",
+    "newTab": true
+   },
+   {
+    "name": "E-mail",
+    "href": "mailto:backcomtrader.vn@gmail.com",
+    "icon": null,
+    "newTab": false
+   }
+  ],
+  "trust": [
+   {
+    "val": "10K+",
+    "label": "Aangesloten traders"
+   },
+   {
+    "val": "3",
+    "label": "Partnerbrokers met rebates"
+   }
+  ],
+  "form": {
+   "labels": {
+    "name": "Uw naam",
+    "email": "E-mail",
+    "phone": "Telefoonnummer",
+    "telegram": "Telegram (indien van toepassing)",
+    "exchange": "Exchange die u gebruikt"
+   },
+   "placeholders": {
+    "name": "Alex de Vries",
+    "email": "you@email.com",
+    "phone": "+1 555 123 4567",
+    "telegram": "@username",
+    "exchange": "Kies een exchange"
+   },
+   "exchangeGroups": [
+    {
+     "label": "Forex-brokers",
+     "options": [
+      "Exness",
+      "XM",
+      "Vantage",
+      "HFM",
+      "IC Markets",
+      "EC Markets",
+      "VT Markets",
+      "Ultima Markets",
+      "Tickmill",
+      "TMGM"
+     ]
+    },
+    {
+     "label": "Cryptoexchanges",
+     "options": [
+      "Binance",
+      "Bybit",
+      "OKX",
+      "BingX",
+      "Bitget",
+      "MEXC",
+      "Gate.io",
+      "KuCoin",
+      "Bitunix"
+     ]
+    }
+   ],
+   "otherExchange": "Andere exchange",
+   "submit": "Ontvang mijn rebates",
+   "sending": "Verzenden…",
+   "errors": {
+    "required": "Vul dit veld in.",
+    "name": "Gebruik 1–80 tekens, zonder links.",
+    "email": "Voer een geldig e-mailadres in.",
+    "phone": "Telefoonnummers moeten 6–15 cijfers bevatten.",
+    "telegram": "Voer een geldige Telegram-gebruikersnaam in (maximaal 64 tekens, geen links).",
+    "exchange": "Kies een exchange uit de lijst.",
+    "tooFast": "Dat ging erg snel. Druk nogmaals op de knop.",
+    "tooMany": "Te veel pogingen. Probeer het over enkele minuten opnieuw of stuur ons direct een bericht.",
+    "failed": "We konden uw gegevens niet verzenden. Probeer het opnieuw of stuur ons direct een bericht."
+   },
+   "note": {
+    "text": "Wij gebruiken deze gegevens alleen om u te helpen met rebates.",
+    "link": "Privacybeleid",
+    "href": "/nl/privacy-policy"
+   }
+  }
+ },
+ "source": "page"
+}

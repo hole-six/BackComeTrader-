@@ -1,0 +1,187 @@
+{
+ "seo": {
+  "title": "Rebate-Konto-Checker – Exness, XM, Vantage, HFM & Krypto",
+  "description": "Geben Sie Ihre E-Mail, UID oder Kontonummer ein und prüfen Sie kostenlos, ob Ihr Konto bei Exness, XM, Vantage, HFM oder einer Krypto-Börse unter dem BackComTrader-Partnercode läuft.",
+  "h1": "Prüfen, ob Ihr Konto über BackComTrader läuft",
+  "lead": "Geben Sie Ihre E-Mail, UID oder Kontonummer ein und sehen Sie sofort, ob Ihr Konto unter dem BackComTrader-Partnercode läuft – bevor Sie traden oder den Support kontaktieren.",
+  "badge": "Kostenlos · Ohne Registrierung",
+  "menuLabel": "Konto-Checker",
+  "menuDesc": "Läuft Ihr Konto über BackComTrader?"
+ },
+ "form": {
+  "forex": "Forex",
+  "crypto": "Krypto",
+  "pickBroker": "Wählen Sie den Broker, bei dem Sie sich registriert haben",
+  "legendAuto": "Automatische Prüfung, sofortiges Ergebnis",
+  "legendManual": "Noch keine Live-Anbindung – Prüfung durch unser Support-Team",
+  "tagAuto": "Sofort",
+  "tagManual": "Manuell",
+  "viCryptoNote": "",
+  "labelEmail": "E-Mail-Adresse des {broker}-Kontos",
+  "labelXm": "XM-MT4/MT5-Kontonummer",
+  "labelHfm": "HFM-Wallet-ID oder Kontonummer",
+  "labelUid": "{broker}-UID",
+  "labelManual": "E-Mail oder Kontonummer bei {broker}",
+  "hintExness": "Verwenden Sie genau die E-Mail-Adresse, mit der Sie sich im Exness Personal Area anmelden.",
+  "hintVantage": "Verwenden Sie genau die E-Mail-Adresse, mit der Sie sich im Vantage-Kundenportal anmelden.",
+  "hintXm": "XM erlaubt keine Suche per E-Mail – verwenden Sie Ihre Handelskontonummer.",
+  "hintHfm": "Ihre Wallet-ID finden Sie im HFM-Kundenbereich unter „Wallet“.",
+  "hintUid": "Öffnen Sie die {broker}-App und tippen Sie auf Ihren Avatar – die UID ist die Zahl unter Ihrem Nickname. Verwenden Sie die UID Ihres Hauptkontos, nicht die eines Unterkontos.",
+  "hintManual": "{broker} hat noch keine Live-Anbindung – senden Sie uns Ihre Angaben, und unser Support-Team prüft sie für Sie.",
+  "phEmail": "name@example.com",
+  "phAccount": "z. B. 310452852",
+  "phUid": "z. B. 48291037",
+  "where": "Wo finde ich das?",
+  "captcha": "Bestätigen Sie, dass Sie ein Mensch sind",
+  "submit": "Jetzt prüfen",
+  "submitManual": "Support um Prüfung bitten",
+  "checking": "Prüfung läuft…",
+  "privacy": "Wir fragen nie nach Passwörtern · es werden keine Namen oder Kontostände angezeigt",
+  "remaining": "Noch {n}/{max} Prüfungen in 24 Stunden"
+ },
+ "errors": {
+  "invalidEmail": "Diese E-Mail-Adresse sieht nicht richtig aus, z. B. name@gmail.com.",
+  "invalidAccount": "Kontonummern bestehen nur aus Ziffern (5–12 Ziffern).",
+  "invalidWallet": "Wallet-IDs und Kontonummern bestehen nur aus Ziffern (4–12 Ziffern).",
+  "invalidUid": "UIDs bestehen nur aus Ziffern (4–20 Ziffern).",
+  "captcha": "Wir konnten nicht bestätigen, dass Sie ein Mensch sind. Tippen Sie erneut auf „Jetzt prüfen“.",
+  "network": "Verbindung fehlgeschlagen. Bitte versuchen Sie es in wenigen Sekunden erneut.",
+  "generic": "Bei der Prüfung ist etwas schiefgelaufen. Bitte versuchen Sie es erneut."
+ },
+ "result": {
+  "eyebrow": {
+   "da-ve": "Zugeordnet",
+   "chua-ve": "Nicht zugeordnet",
+   "dong-bo": "Wird geprüft",
+   "chua-kiem": "Noch kein Ergebnis",
+   "het-luot": "Pausiert"
+  },
+  "title": {
+   "da-ve": "Über BackComTrader",
+   "chua-ve": "Noch nicht über BackComTrader",
+   "dong-bo": "Abgleich mit {broker}",
+   "chua-kiem": "Automatische Prüfung nicht möglich",
+   "het-luot": "Keine Prüfungen mehr"
+  },
+  "text": {
+   "da-ve": "Dieses {broker}-Konto läuft unter dem BackComTrader-Partnercode und ist daher für Rebates berechtigt. Öffnen Sie die BackComTrader-App, um Ihre Rebates tageweise zu verfolgen und auf Ihr Wallet abzuheben.",
+   "chua-ve": "Dieses Konto läuft noch nicht unter dem BackComTrader-Partnercode und erhält daher keine Rebates.",
+   "dong-bo": "Diese E-Mail-Adresse steht noch nicht in der aktuellen Kundenliste, deshalb fragen wir erneut bei {broker} nach – das dauert in der Regel 1 bis 5 Minuten. Lassen Sie diese Seite geöffnet; das Ergebnis erscheint von selbst.",
+   "chua-kiem": "{broker} hat noch keine Live-Anbindung oder antwortet gerade nicht. Wir sagen nie „nicht über BackComTrader“, wenn uns Daten fehlen – kontaktieren Sie den Support, und unser Team prüft es für Sie.",
+   "het-luot": "Jedes Gerät kann alle 24 Stunden {max} Prüfungen durchführen, damit niemand die Konten anderer Personen abfragen kann. Versuchen Sie es in {wait} erneut oder kontaktieren Sie den Support."
+  },
+  "textLeftIb": "Dieses Konto lief früher über BackComTrader, ist aber zu einem anderen Partner gewechselt und erhält daher derzeit keine Rebates.",
+  "textBusy": "Wir bearbeiten gerade viele Prüfungen für {broker}. Bitte versuchen Sie es in einigen Minuten erneut oder kontaktieren Sie den Support.",
+  "labelBroker": "Broker",
+  "labelEmail": "E-Mail",
+  "labelAccount": "Kontonummer",
+  "labelWallet": "Wallet-ID",
+  "labelUid": "UID",
+  "labelInfo": "Details",
+  "labelSource": "Quelle",
+  "labelCheckedAt": "Geprüft am",
+  "sourceLive": "Live-Daten von {broker}",
+  "sourceManual": "Geprüft durch unser Support-Team",
+  "sourceChecking": "Anfrage an {broker}",
+  "guideTitle": "So wechseln Sie mit Ihrem Konto zu BackComTrader",
+  "waysExness": [
+   {
+    "title": "Neues Konto eröffnen",
+    "text": "Registrieren Sie sich über den BackComTrader-Link mit einer anderen E-Mail-Adresse bei Exness; Ihre vorhandenen Ausweisdokumente können Sie weiterverwenden."
+   },
+   {
+    "title": "Partner wechseln",
+    "text": "Senden Sie „Change partner“ im Exness Live Chat, fügen Sie den BackComTrader-Partnerlink ein und warten Sie 24–48 Stunden."
+   }
+  ],
+  "waysForex": [
+   {
+    "title": "Partner wechseln",
+    "text": "Folgen Sie der Anleitung zum Partnerwechsel bei {broker} auf der zugehörigen BackComTrader-Seite."
+   },
+   {
+    "title": "Support fragen",
+    "text": "Wenn {broker} keinen Wechsel erlaubt, wenden Sie sich an den Support, bevor Sie ein neues Konto eröffnen."
+   }
+  ],
+  "waysCrypto": [
+   {
+    "title": "Neues Konto eröffnen",
+    "text": "Registrieren Sie sich über den BackComTrader-Link mit einer anderen E-Mail-Adresse bei {broker}."
+   },
+   {
+    "title": "Support fragen",
+    "text": "Wenn {broker} nur ein verifiziertes Konto zulässt, wenden Sie sich an den Support, bevor Sie etwas unternehmen."
+   }
+  ],
+  "delayTip": "Erst vor wenigen Stunden registriert? Die Broker-Daten können verzögert sein – versuchen Sie es in 30 Minuten erneut.",
+  "syncProgress": "{s} Sekunden gewartet · erneute Prüfung alle 10 Sekunden · bis zu 6 Minuten",
+  "cta": {
+   "trackApp": "Rebates in der BackComTrader-App verfolgen",
+   "login": "Anmelden",
+   "register": "Bei {broker} über BackComTrader registrieren",
+   "guide": "Anleitung zum Partnerwechsel ansehen",
+   "support": "Support kontaktieren",
+   "stop": "Prüfung beenden",
+   "another": "Weiteres Konto prüfen",
+   "openApp": "BackComTrader-App öffnen"
+  }
+ },
+ "howTo": {
+  "h2": "Wo Sie E-Mail, UID oder Kontonummer finden",
+  "items": [
+   {
+    "broker": "Exness",
+    "what": "E-Mail",
+    "where": "Genau die E-Mail-Adresse, mit der Sie sich im Exness Personal Area anmelden."
+   },
+   {
+    "broker": "XM",
+    "what": "MT4/MT5-Kontonummer",
+    "where": "In der Willkommens-E-Mail von XM und oben auf der Seite „Kontoübersicht“."
+   },
+   {
+    "broker": "Vantage",
+    "what": "E-Mail",
+    "where": "Genau die E-Mail-Adresse, mit der Sie sich im Vantage-Kundenportal anmelden."
+   },
+   {
+    "broker": "HFM",
+    "what": "Wallet-ID oder Kontonummer",
+    "where": "Die Wallet-ID steht im Kundenbereich unter „Wallet“; die Kontonummern finden Sie in der Liste Ihrer Handelskonten."
+   },
+   {
+    "broker": "Krypto-Börsen",
+    "what": "UID",
+    "where": "Öffnen Sie die App der Börse und tippen Sie oben auf Ihren Avatar – die UID ist die Zahl unter Ihrem Nickname."
+   }
+  ]
+ },
+ "faq": {
+  "h2": "Häufig gestellte Fragen",
+  "items": [
+   {
+    "q": "Kostet die Prüfung etwas oder ist ein Konto nötig?",
+    "a": "Nein. Die Seite ist kostenlos und erfordert keine Anmeldung. Jedes Gerät kann alle 24 Stunden 5 Prüfungen durchführen."
+   },
+   {
+    "q": "Warum steht dort „Noch nicht über BackComTrader“, obwohl ich mich über den BackComTrader-Link registriert habe?",
+    "a": "Meist wurde das Konto vor der Nutzung des Links eröffnet, mit einer anderen E-Mail-Adresse registriert oder der Broker hat die Daten noch nicht aktualisiert – bei Exness und Vantage kann das einige Stunden dauern. Versuchen Sie es später erneut oder folgen Sie den Schritten im Ergebnis, um Ihr Konto zu wechseln."
+   },
+   {
+    "q": "Welche Informationen erfasst die Seite?",
+    "a": "Die Seite verwendet Ihre E-Mail, UID oder Kontonummer nur, um beim Broker nachzufragen und anzuzeigen, ob sie übereinstimmt. Sie fragt nie nach Passwörtern und zeigt nie Namen oder Kontostände an."
+   },
+   {
+    "q": "Mein Konto läuft über BackComTrader – wo erhalte ich meine Rebates?",
+    "a": "Erstellen Sie ein Konto in der BackComTrader-App und verknüpfen Sie Ihr Broker-Konto, um Ihre Rebates tageweise zu sehen und auf Ihr Wallet abzuheben."
+   }
+  ]
+ },
+ "appCta": {
+  "h2": "Verfolgen Sie Ihre Rebates täglich in der BackComTrader-App",
+  "text": "Ihr Konto läuft schon über BackComTrader? Verknüpfen Sie es in der App, um Ihre Rebates nach Broker und Tag zu sehen und auf Ihr Wallet abzuheben. Völlig kostenlos, keine versteckten Gebühren.",
+  "register": "Konto in der BackComTrader-App erstellen",
+  "login": "Anmelden"
+ }
+}

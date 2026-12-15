@@ -1,0 +1,247 @@
+{
+ "title": "Herramientas Forex gratis: calendario económico, tamaño del lote | BackComTrader",
+ "description": "Utilice 6 herramientas Forex gratuitas y sin registro: calendario económico, calculadora de tamaño de posición, horarios del mercado, patrones de velas, Miedo y Codicia y tasas de rebate.",
+ "crumbAria": "Herramientas",
+ "crumbs": [
+  {
+   "label": "Inicio",
+   "href": "/es"
+  },
+  {
+   "label": "Herramientas",
+   "href": null
+  }
+ ],
+ "eyebrow": "7 herramientas gratuitas",
+ "h1": "Herramientas Forex gratis para traders",
+ "lead": "Un conjunto de herramientas gratuitas para prepararse antes y durante una sesión de trading: consulte el calendario de noticias, elija las horas con más liquidez, calcule el tamaño de sus posiciones según el riesgo, reconozca patrones de velas y compare los rebates de los brokers. Funciona en su navegador, sin necesidad de registro.",
+ "chips": [
+  {
+   "text": "Gratis, sin registro",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12.5 4.5 4.5L19 7\"></path></svg>"
+  },
+  {
+   "text": "Funciona en su navegador",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12.5 4.5 4.5L19 7\"></path></svg>"
+  },
+  {
+   "text": "Funciona en móviles",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12.5 4.5 4.5L19 7\"></path></svg>"
+  }
+ ],
+ "ctas": [
+  {
+   "href": "/es/tools/economic-calendar",
+   "label": "Abrir el calendario económico",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 6l6 6-6 6\"></path></svg>"
+  },
+  {
+   "href": "#cong-cu",
+   "label": "Ver todas las herramientas",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 5v14\"></path><path d=\"m6 13 6 6 6-6\"></path></svg>"
+  }
+ ],
+ "secs": [
+  {
+   "id": "cong-cu",
+   "h2": "Elija una herramienta según lo que necesite",
+   "p": "Cada herramienta se ocupa de una tarea de su rutina de trading."
+  },
+  {
+   "id": "",
+   "h2": "Una rutina de 5 pasos antes de cada operación",
+   "p": "Use las herramientas en orden para reducir las entradas impulsivas."
+  },
+  {
+   "id": "",
+   "h2": "Guías relacionadas",
+   "p": ""
+  },
+  {
+   "id": "cau-hoi-thuong-gap",
+   "h2": "Preguntas frecuentes",
+   "p": "¿No encuentra su respuesta? Escriba al equipo de soporte de BackComTrader por Telegram o WhatsApp."
+  }
+ ],
+ "groups": [
+  {
+   "h3": "Siga el mercado",
+   "p": "Conozca de antemano las noticias importantes y las horas con más liquidez.",
+   "cards": [
+    {
+     "href": "/es/tools/economic-calendar",
+     "img": "/tools/forex-economic-calendar-news-events-768x432.jpg",
+     "alt": "Calendario económico con los eventos de noticias que mueven el mercado",
+     "icon": "",
+     "title": "Calendario económico",
+     "text": "Los eventos económicos de hoy y de los próximos 30 días: NFP, CPI, FOMC. Filtre por impacto y por divisa.",
+     "open": "Abrir la herramienta"
+    },
+    {
+     "href": "/es/tools/forex-market-hours",
+     "img": "/tools/forex-market-hours-sessions-clock-768x432.jpg",
+     "alt": "Reloj de los horarios del mercado Forex con las sesiones de Sídney, Tokio, Londres y Nueva York",
+     "icon": "",
+     "title": "Horarios del mercado Forex",
+     "text": "Horas de apertura y cierre de las sesiones de Sídney, Tokio, Londres y Nueva York en su zona horaria, con cuentas regresivas y solapamientos.",
+     "open": "Abrir la herramienta"
+    },
+    {
+     "href": "/es/tools/fear-greed-index",
+     "img": "/tools/crypto-fear-greed-index-gauge-768x432.jpg",
+     "alt": "Medidor del Índice de Miedo y Codicia de las criptomonedas",
+     "icon": "",
+     "title": "Índice de Miedo y Codicia",
+     "text": "El sentimiento actual del mercado cripto, actualizado a diario, con el historial de 30 días y cómo interpretarlo.",
+     "open": "Abrir la herramienta"
+    }
+   ]
+  },
+  {
+   "h3": "Gestión del riesgo y análisis",
+   "p": "Entre con el tamaño adecuado y lea las señales del precio.",
+   "cards": [
+    {
+     "href": "/es/tools/position-size-calculator",
+     "img": "/tools/forex-position-size-calculator-lot-risk-768x432.jpg",
+     "alt": "Calculadora de tamaño de posición en Forex: tamaño del lote a partir del porcentaje de riesgo y el stop loss",
+     "icon": "",
+     "title": "Calculadora de tamaño de posición",
+     "text": "Ingrese el balance, el % de riesgo y el stop loss para obtener el tamaño de lote adecuado en EURUSD, USDJPY y oro con la regla del 1%.",
+     "open": "Abrir la herramienta"
+    },
+    {
+     "href": "/es/tools/candlestick-patterns",
+     "img": "/tools/forex-candlestick-patterns-flashcards-768x432.jpg",
+     "alt": "Tarjetas de patrones de velas: Doji, Martillo, Envolvente, Estrella fugaz",
+     "icon": "",
+     "title": "Patrones de velas",
+     "text": "44 patrones de velas y 9 patrones de gráfico en forma de tarjetas: significado, ejemplos, stop loss y take profit.",
+     "open": "Abrir la herramienta"
+    }
+   ]
+  },
+  {
+   "h3": "Reduzca sus costos de trading",
+   "p": "Recupere una parte del costo de cada operación con los rebates.",
+   "cards": [
+    {
+     "href": "/es/so-sanh-hoan-phi-cac-san",
+     "img": "/tools/compare-forex-broker-rebates-768x432.jpg",
+     "alt": "Compare lado a lado los rebates de los brokers de Forex y encuentre la mejor tasa",
+     "icon": "",
+     "title": "Comparar rebates de brokers",
+     "text": "Rebates máximos en Exness, XM, HFM, Vantage, ECMarkets y más, ordenados y actualizados automáticamente.",
+     "open": "Abrir la herramienta"
+    },
+    {
+     "href": "/es/tools/account-checker",
+     "img": "",
+     "alt": "",
+     "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>",
+     "title": "Comprobador de cuenta",
+     "text": "¿Su cuenta está bajo BackComTrader?",
+     "open": "Abrir la herramienta"
+    },
+    {
+     "app": true,
+     "href": "/app/register",
+     "eyebrow": "App de BackComTrader",
+     "title": "Revise sus rebates en la App de BackComTrader",
+     "text": "Compruebe si su cuenta está vinculada a BackComTrader y siga sus rebates por broker y por día.",
+     "cta": "Abrir la App de BackComTrader"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "n": "01",
+   "h3": "Revise las noticias",
+   "p": "Evite entrar justo antes de las publicaciones del NFP, el CPI o el FOMC.",
+   "href": "/es/tools/economic-calendar",
+   "link": "Calendario económico"
+  },
+  {
+   "n": "02",
+   "h3": "Elija la sesión",
+   "p": "Opere cuando el mercado tenga liquidez, sobre todo durante los solapamientos de sesiones.",
+   "href": "/es/tools/forex-market-hours",
+   "link": "Horarios del mercado Forex"
+  },
+  {
+   "n": "03",
+   "h3": "Calcule el tamaño de la posición",
+   "p": "Mantenga la pérdida máxima por operación en torno al 1% de su balance.",
+   "href": "/es/tools/position-size-calculator",
+   "link": "Calculadora de tamaño de posición"
+  },
+  {
+   "n": "04",
+   "h3": "Confirme la señal",
+   "p": "Revise los patrones de velas en los niveles de precio clave antes de entrar.",
+   "href": "/es/tools/candlestick-patterns",
+   "link": "Patrones de velas"
+  },
+  {
+   "n": "05",
+   "h3": "Reduzca el costo",
+   "p": "Opere con un broker que ofrezca rebates para recuperar una parte del costo de cada operación.",
+   "href": "/es/so-sanh-hoan-phi-cac-san",
+   "link": "Comparar rebates de brokers"
+  }
+ ],
+ "guides": [
+  {
+   "href": "/es/forex-money-management-1-percent-rule-lot-size",
+   "cat": "Riesgo y psicología",
+   "color": "rgb(134, 239, 172)",
+   "title": "Gestión del dinero en Forex: la fórmula de la regla del 1% y cómo calcular el tamaño del lote",
+   "with": "Va junto con la calculadora de tamaño de posición"
+  },
+  {
+   "href": "/es/what-is-fomc-meeting-schedule-2026",
+   "cat": "Análisis fundamental",
+   "color": "rgb(255, 107, 96)",
+   "title": "¿Qué es el FOMC? Calendario de reuniones de 2026 y cómo operarlo",
+   "with": "Va junto con el calendario económico"
+  },
+  {
+   "href": "/es/what-is-nonfarm-payrolls-how-to-read-nfp",
+   "cat": "Análisis fundamental",
+   "color": "rgb(255, 107, 96)",
+   "title": "¿Qué son las nóminas no agrícolas? Cómo leer el informe NFP de Estados Unidos",
+   "with": "Va junto con el calendario económico"
+  }
+ ],
+ "faq": {
+  "h2": "Preguntas frecuentes",
+  "p": "¿No encuentra su respuesta? Escriba al equipo de soporte de BackComTrader por Telegram o WhatsApp.",
+  "items": [
+   {
+    "q": "¿Son gratuitas las herramientas de BackComTrader?",
+    "a": "Sí. Las 7 herramientas son gratuitas y funcionan en su navegador, sin necesidad de cuenta."
+   },
+   {
+    "q": "¿Qué zona horaria usa el calendario económico?",
+    "a": "El calendario muestra las horas en la zona horaria de su navegador e indica cuál está usando. Cada evento incluye su nivel de impacto, la previsión y la cifra anterior."
+   },
+   {
+    "q": "¿Qué es la regla del 1% para calcular el tamaño de una posición?",
+    "a": "Usted arriesga como máximo el 1% de su balance en cada operación. La calculadora divide esa cantidad entre la distancia del stop loss y el valor del pip para obtener el tamaño del lote."
+   },
+   {
+    "q": "¿Los horarios del mercado se ajustan al horario de verano?",
+    "a": "Sí. Los horarios de las sesiones siguen automáticamente los calendarios de horario de verano de Australia, el Reino Unido y Estados Unidos."
+   },
+   {
+    "q": "¿Dónde puedo consultar mis rebates?",
+    "a": "En la App de BackComTrader: compruebe si su cuenta está vinculada a BackComTrader y consulte sus rebates por broker y por día."
+   }
+  ]
+ },
+ "marketNow": {
+  "title": "El mercado ahora mismo",
+  "top": "Rebate más alto$38/loteECMarkets · XAUUSD"
+ }
+}

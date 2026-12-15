@@ -1,0 +1,247 @@
+{
+ "title": "Ücretsiz Forex Araçları: Ekonomik Takvim, Lot Büyüklüğü | BackComTrader",
+ "description": "Kayıt gerektirmeyen 6 ücretsiz forex aracını kullanın: ekonomik takvim, pozisyon büyüklüğü hesaplayıcı, piyasa saatleri, mum formasyonları, Korku ve Açgözlülük Endeksi ve rebate oranları.",
+ "crumbAria": "Araçlar",
+ "crumbs": [
+  {
+   "label": "Ana Sayfa",
+   "href": "/tr"
+  },
+  {
+   "label": "Araçlar",
+   "href": null
+  }
+ ],
+ "eyebrow": "7 ücretsiz araç",
+ "h1": "Trader'lar İçin Ücretsiz Forex Araçları",
+ "lead": "İşlem seansından önce ve seans sırasında hazırlanmanız için ücretsiz bir araç seti: haber takvimini kontrol edin, likiditenin yüksek olduğu saatleri seçin, pozisyonları riske göre boyutlandırın, mum formasyonlarını tespit edin ve broker rebate'lerini karşılaştırın. Tarayıcınızda çalışır, kayıt gerekmez.",
+ "chips": [
+  {
+   "text": "Ücretsiz, kayıt gerekmez",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12.5 4.5 4.5L19 7\"></path></svg>"
+  },
+  {
+   "text": "Tarayıcınızda çalışır",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12.5 4.5 4.5L19 7\"></path></svg>"
+  },
+  {
+   "text": "Mobilde çalışır",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12.5 4.5 4.5L19 7\"></path></svg>"
+  }
+ ],
+ "ctas": [
+  {
+   "href": "/tr/tools/economic-calendar",
+   "label": "Ekonomik Takvimi Aç",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 6l6 6-6 6\"></path></svg>"
+  },
+  {
+   "href": "#cong-cu",
+   "label": "Tüm Araçları Gör",
+   "icon": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 5v14\"></path><path d=\"m6 13 6 6 6-6\"></path></svg>"
+  }
+ ],
+ "secs": [
+  {
+   "id": "cong-cu",
+   "h2": "İhtiyacınıza Göre Araç Seçin",
+   "p": "Her araç, işlem rutininizdeki tek bir işi üstlenir."
+  },
+  {
+   "id": "",
+   "h2": "Her İşlemden Önce 5 Adımlık Rutin",
+   "p": "Aceleyle yapılan girişleri azaltmak için araçları sırayla kullanın."
+  },
+  {
+   "id": "",
+   "h2": "İlgili Rehberler",
+   "p": ""
+  },
+  {
+   "id": "cau-hoi-thuong-gap",
+   "h2": "Sık Sorulan Sorular",
+   "p": "Yanıtınızı bulamadınız mı? BackComTrader destek ekibine Telegram veya WhatsApp üzerinden yazın."
+  }
+ ],
+ "groups": [
+  {
+   "h3": "Piyasayı Takip Edin",
+   "p": "Büyük haberleri ve en likit saatleri önceden bilin.",
+   "cards": [
+    {
+     "href": "/tr/tools/economic-calendar",
+     "img": "/tools/forex-economic-calendar-news-events-768x432.jpg",
+     "alt": "Piyasayı hareketlendiren haber olaylarının yer aldığı ekonomik takvim",
+     "icon": "",
+     "title": "Ekonomik Takvim",
+     "text": "Bugünün ve önümüzdeki 30 günün ekonomik olayları: NFP, CPI, FOMC. Etkiye ve para birimine göre filtreleyin.",
+     "open": "Aracı Aç"
+    },
+    {
+     "href": "/tr/tools/forex-market-hours",
+     "img": "/tools/forex-market-hours-sessions-clock-768x432.jpg",
+     "alt": "Sydney, Tokyo, Londra ve New York seanslarının yer aldığı forex piyasa saatleri göstergesi",
+     "icon": "",
+     "title": "Forex Piyasa Saatleri",
+     "text": "Sydney, Tokyo, Londra ve New York seanslarının açılış ve kapanış saatleri, saat diliminize göre; geri sayım ve örtüşmelerle birlikte.",
+     "open": "Aracı Aç"
+    },
+    {
+     "href": "/tr/tools/fear-greed-index",
+     "img": "/tools/crypto-fear-greed-index-gauge-768x432.jpg",
+     "alt": "Kripto Korku ve Açgözlülük Endeksi göstergesi",
+     "icon": "",
+     "title": "Korku ve Açgözlülük Endeksi",
+     "text": "Bugünün kripto piyasa duyarlılığı, her gün güncellenir; 30 günlük geçmişi ve nasıl okunacağıyla birlikte.",
+     "open": "Aracı Aç"
+    }
+   ]
+  },
+  {
+   "h3": "Risk Yönetimi ve Analiz",
+   "p": "Doğru büyüklükle girin ve fiyat sinyallerini okuyun.",
+   "cards": [
+    {
+     "href": "/tr/tools/position-size-calculator",
+     "img": "/tools/forex-position-size-calculator-lot-risk-768x432.jpg",
+     "alt": "Forex pozisyon büyüklüğü hesaplayıcı: risk yüzdesi ve stop loss'tan lot büyüklüğü",
+     "icon": "",
+     "title": "Pozisyon Büyüklüğü Hesaplayıcı",
+     "text": "Bakiyenizi, risk yüzdesini ve stop loss'u girin; 1% kuralıyla EURUSD, USDJPY ve altın için doğru lot büyüklüğünü alın.",
+     "open": "Aracı Aç"
+    },
+    {
+     "href": "/tr/tools/candlestick-patterns",
+     "img": "/tools/forex-candlestick-patterns-flashcards-768x432.jpg",
+     "alt": "Mum formasyonu bilgi kartları: Doji, Çekiç, Yutan Boğa, Kayan Yıldız",
+     "icon": "",
+     "title": "Mum Formasyonları",
+     "text": "Bilgi kartları olarak 44 mum formasyonu ve 9 grafik formasyonu: anlamı, örnekleri, stop loss ve take profit.",
+     "open": "Aracı Aç"
+    }
+   ]
+  },
+  {
+   "h3": "İşlem Maliyetlerinizi Düşürün",
+   "p": "Rebate'ler sayesinde her işlemin maliyetinin bir kısmını geri alın.",
+   "cards": [
+    {
+     "href": "/tr/so-sanh-hoan-phi-cac-san",
+     "img": "/tools/compare-forex-broker-rebates-768x432.jpg",
+     "alt": "Forex broker rebate'lerini yan yana karşılaştırın ve en iyi oranı bulun",
+     "icon": "",
+     "title": "Broker Rebate'lerini Karşılaştırın",
+     "text": "Exness, XM, HFM, Vantage, ECMarkets ve daha fazlasında en yüksek rebate'ler; sıralı ve otomatik olarak güncel.",
+     "open": "Aracı Aç"
+    },
+    {
+     "href": "/tr/tools/account-checker",
+     "img": "",
+     "alt": "",
+     "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>",
+     "title": "Hesap Kontrolü",
+     "text": "Hesabınız BackComTrader altında mı?",
+     "open": "Aracı Aç"
+    },
+    {
+     "app": true,
+     "href": "/app/register",
+     "eyebrow": "BackComTrader Uygulaması",
+     "title": "Rebate'lerinizi BackComTrader Uygulamasında Kontrol Edin",
+     "text": "Hesabınızın BackComTrader'a bağlı olup olmadığını görün ve rebate'leri broker'a ve güne göre takip edin.",
+     "cta": "BackComTrader Uygulamasını Açın"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "n": "01",
+   "h3": "Haberleri Kontrol Edin",
+   "p": "NFP, CPI veya FOMC açıklamalarından hemen önce işleme girmekten kaçının.",
+   "href": "/tr/tools/economic-calendar",
+   "link": "Ekonomik Takvim"
+  },
+  {
+   "n": "02",
+   "h3": "Seansı Seçin",
+   "p": "Piyasa likitken, özellikle seans örtüşmeleri sırasında işlem yapın.",
+   "href": "/tr/tools/forex-market-hours",
+   "link": "Forex Piyasa Saatleri"
+  },
+  {
+   "n": "03",
+   "h3": "Pozisyonu Boyutlandırın",
+   "p": "İşlem başına azami zararı bakiyenizin yaklaşık 1% düzeyinde tutun.",
+   "href": "/tr/tools/position-size-calculator",
+   "link": "Pozisyon Büyüklüğü Hesaplayıcı"
+  },
+  {
+   "n": "04",
+   "h3": "Sinyali Doğrulayın",
+   "p": "Girmeden önce kilit fiyat seviyelerinde mum formasyonlarını kontrol edin.",
+   "href": "/tr/tools/candlestick-patterns",
+   "link": "Mum Formasyonları"
+  },
+  {
+   "n": "05",
+   "h3": "Maliyeti Düşürün",
+   "p": "Her işlemin maliyetinin bir kısmını geri almak için rebate sunan bir broker üzerinden işlem yapın.",
+   "href": "/tr/so-sanh-hoan-phi-cac-san",
+   "link": "Broker Rebate'lerini Karşılaştırın"
+  }
+ ],
+ "guides": [
+  {
+   "href": "/tr/forex-money-management-1-percent-rule-lot-size",
+   "cat": "Risk ve Psikoloji",
+   "color": "rgb(134, 239, 172)",
+   "title": "Forex Para Yönetimi: 1% Kuralı Formülü ve Lot Büyüklüğü Nasıl Hesaplanır",
+   "with": "Pozisyon Büyüklüğü Hesaplayıcı ile birlikte kullanın"
+  },
+  {
+   "href": "/tr/what-is-fomc-meeting-schedule-2026",
+   "cat": "Temel Analiz",
+   "color": "rgb(255, 107, 96)",
+   "title": "FOMC Nedir? 2026 Toplantı Takvimi ve Nasıl İşlem Yapılır",
+   "with": "Ekonomik Takvim ile birlikte kullanın"
+  },
+  {
+   "href": "/tr/what-is-nonfarm-payrolls-how-to-read-nfp",
+   "cat": "Temel Analiz",
+   "color": "rgb(255, 107, 96)",
+   "title": "Tarım Dışı İstihdam (NFP) Nedir? ABD NFP Raporu Nasıl Okunur",
+   "with": "Ekonomik Takvim ile birlikte kullanın"
+  }
+ ],
+ "faq": {
+  "h2": "Sık Sorulan Sorular",
+  "p": "Yanıtınızı bulamadınız mı? BackComTrader destek ekibine Telegram veya WhatsApp üzerinden yazın.",
+  "items": [
+   {
+    "q": "BackComTrader Araçları Ücretsiz mi?",
+    "a": "Evet. 7 aracın tamamı ücretsizdir ve hesap gerekmeden tarayıcınızda çalışır."
+   },
+   {
+    "q": "Ekonomik Takvim Hangi Saat Dilimini Kullanıyor?",
+    "a": "Takvim, saatleri tarayıcınızın saat diliminde gösterir ve hangi saat dilimini kullandığını belirtir. Her olayda etki düzeyi, beklenti ve önceki değer yer alır."
+   },
+   {
+    "q": "Pozisyon Büyüklüğünde 1% Kuralı Nedir?",
+    "a": "Her işlemde bakiyenizin en fazla 1% kadarını riske atarsınız. Hesaplayıcı bu tutarı stop loss mesafesine ve pip değerine bölerek lot büyüklüğünü bulur."
+   },
+   {
+    "q": "Piyasa Saatleri Yaz Saati Uygulamasına Göre Ayarlanıyor mu?",
+    "a": "Evet. Seans saatleri Avustralya, Birleşik Krallık ve ABD'nin yaz saati takvimlerini otomatik olarak izler."
+   },
+   {
+    "q": "Rebate'lerimi Nereden Kontrol Edebilirim?",
+    "a": "BackComTrader Uygulamasında: hesabınızın BackComTrader'a bağlı olup olmadığını kontrol edin ve rebate'leri broker'a ve güne göre görün."
+   }
+  ]
+ },
+ "marketNow": {
+  "title": "Piyasa şu anda",
+  "top": "En yüksek rebate$38/lotECMarkets · XAUUSD"
+ }
+}

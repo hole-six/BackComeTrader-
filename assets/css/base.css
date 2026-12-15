@@ -61,6 +61,16 @@ main { display: block; }
   --ff-am: "Nirmala UI", "Noto Sans Ethiopic", "Abyssinica SIL", Kefa;
   --ff-ar: "Segoe UI", "Noto Sans Arabic", "Geeza Pro", "Noto Naskh Arabic", Tahoma, Arial;
   --ff-ur: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Urdu Typesetting", "Noto Naskh Arabic", "Segoe UI", "Geeza Pro", Tahoma;
+  /* Simplified / Traditional Chinese: two separate stacks (the same code point has different glyph shapes), system CJK fonts only */
+  --ff-zh: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "WenQuanYi Micro Hei", "Heiti SC";
+  --ff-tw: "PingFang TC", "Microsoft JhengHei UI", "Microsoft JhengHei", "Noto Sans TC", "Noto Sans CJK TC", "Source Han Sans TC", "Heiti TC";
+  /* Persian (Arabic script, Naskh-style): Vazirmatn when installed, else the platform Arabic faces. Hebrew: the platform Hebrew sans. */
+  --ff-fa: "Vazirmatn", "Segoe UI", Tahoma, "Noto Naskh Arabic", "Noto Sans Arabic", "Geeza Pro", Arial;
+  --ff-he: "Arial Hebrew", "Segoe UI", "Noto Sans Hebrew", Heebo, Arial, Tahoma;
+  /* Cyrillic (ru, uk): Be Vietnam Pro ships latin / latin-ext / vietnamese only (no Cyrillic), so Cyrillic letters come from the
+     size-adjusted Arial / Roboto fallback faces of fonts.css (same x-height as Be Vietnam Pro), then the platform sans. Latin-extended
+     letters of tr, pl, de, nl, es, it, tl (ğ ş İ ı ą ć ę ł ń ś ź ż ß ñ ĳ ...) are covered by Be Vietnam Pro latin / latin-ext. */
+  --ff-cyr: "Be Vietnam Pro Fallback", "Be Vietnam Pro Fallback Roboto", "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans";
 }
 html:lang(ko) { --font-sans: "Be Vietnam Pro", var(--ff-ko), ui-sans-serif, system-ui, sans-serif; }
 html:lang(ja) { --font-sans: "Be Vietnam Pro", var(--ff-ja), ui-sans-serif, system-ui, sans-serif; }
@@ -70,18 +80,28 @@ html:lang(bn) { --font-sans: "Be Vietnam Pro", var(--ff-bn), ui-sans-serif, syst
 html:lang(am) { --font-sans: "Be Vietnam Pro", var(--ff-am), ui-sans-serif, system-ui, sans-serif; }
 html:lang(ar) { --font-sans: "Be Vietnam Pro", var(--ff-ar), ui-sans-serif, system-ui, sans-serif; }
 html:lang(ur) { --font-sans: "Be Vietnam Pro", var(--ff-ur), ui-sans-serif, system-ui, sans-serif; }
+html:lang(zh-CN) { --font-sans: "Be Vietnam Pro", var(--ff-zh), ui-sans-serif, system-ui, sans-serif; }
+html:lang(zh-TW) { --font-sans: "Be Vietnam Pro", var(--ff-tw), ui-sans-serif, system-ui, sans-serif; }
+html:lang(fa) { --font-sans: "Be Vietnam Pro", var(--ff-fa), ui-sans-serif, system-ui, sans-serif; }
+html:lang(he) { --font-sans: "Be Vietnam Pro", var(--ff-he), ui-sans-serif, system-ui, sans-serif; }
+html:lang(ru), html:lang(uk) { --font-sans: "Be Vietnam Pro", var(--ff-cyr), ui-sans-serif, system-ui, sans-serif; }
 .bc-lang-opt[lang=ko] { font-family: var(--ff-ko), sans-serif; } .bc-lang-opt[lang=ja] { font-family: var(--ff-ja), sans-serif; }
 .bc-lang-opt[lang=th] { font-family: var(--ff-th), sans-serif; } .bc-lang-opt[lang=hi] { font-family: var(--ff-hi), sans-serif; }
 .bc-lang-opt[lang=bn] { font-family: var(--ff-bn), sans-serif; } .bc-lang-opt[lang=am] { font-family: var(--ff-am), sans-serif; }
 .bc-lang-opt[lang=ar] { font-family: var(--ff-ar), sans-serif; } .bc-lang-opt[lang=ur] { font-family: var(--ff-ur), sans-serif; }
+.bc-lang-opt[lang=zh-CN] { font-family: var(--ff-zh), sans-serif; } .bc-lang-opt[lang=zh-TW] { font-family: var(--ff-tw), sans-serif; }
+.bc-lang-opt[lang=fa] { font-family: var(--ff-fa), sans-serif; } .bc-lang-opt[lang=he] { font-family: var(--ff-he), sans-serif; }
+.bc-lang-opt[lang=ru], .bc-lang-opt[lang=uk] { font-family: var(--ff-cyr), sans-serif; }
 
-/* Non-Latin scripts: no letter-spacing (it breaks Arabic/Urdu joining and Thai/Indic clusters), no case transforms, no synthesized
-   italics; taller line boxes for the scripts with tall ascenders / stacked marks; Urdu (Nastaliq) the tallest. */
-html:lang(ko), html:lang(ja), html:lang(th), html:lang(hi), html:lang(bn), html:lang(am), html:lang(ar), html:lang(ur) { --lhs: 1.75; --lhh: 1.4; }
-html:lang(ko), html:lang(ja) { --lhs: 1.7; --lhh: 1.35; }
+/* Non-Latin scripts (ko ja th hi bn am ar ur zh tw fa he): no letter-spacing (it breaks Arabic / Persian / Urdu joining and Thai / Indic
+   clusters; Chinese and Hebrew have no tracking), no case transforms, no synthesized italics; taller line boxes for the scripts with tall ascenders / stacked marks; Urdu (Nastaliq) the tallest. */
+html:lang(ko), html:lang(ja), html:lang(th), html:lang(hi), html:lang(bn), html:lang(am), html:lang(ar), html:lang(ur), html:lang(zh-CN), html:lang(zh-TW), html:lang(fa), html:lang(he) { --lhs: 1.75; --lhh: 1.4; }
+html:lang(ko), html:lang(ja), html:lang(zh-CN), html:lang(zh-TW) { --lhs: 1.7; --lhh: 1.35; }
 html:lang(ar) { --lhs: 1.85; --lhh: 1.45; }
 html:lang(ur) { --lhs: 2.1; --lhh: 1.85; }
-html:lang(ko), html:lang(ja), html:lang(th), html:lang(hi), html:lang(bn), html:lang(am), html:lang(ar), html:lang(ur) {
+html:lang(fa) { --lhs: 1.9; --lhh: 1.5; }
+html:lang(he) { --lhs: 1.7; --lhh: 1.4; }
+html:lang(ko), html:lang(ja), html:lang(th), html:lang(hi), html:lang(bn), html:lang(am), html:lang(ar), html:lang(ur), html:lang(zh-CN), html:lang(zh-TW), html:lang(fa), html:lang(he) {
   --text-xs--line-height: var(--lhs); --text-sm--line-height: var(--lhs); --text-base--line-height: var(--lhs); --text-lg--line-height: var(--lhs); --text-xl--line-height: var(--lhs);
   --text-2xl--line-height: var(--lhh); --text-3xl--line-height: var(--lhh); --text-4xl--line-height: var(--lhh); --text-6xl--line-height: var(--lhh);
   --text-display--line-height: var(--lhh); --text-h1--line-height: var(--lhh); --text-article--line-height: var(--lhh); --text-404--line-height: var(--lhh);
@@ -90,14 +110,16 @@ html:lang(ko), html:lang(ja), html:lang(th), html:lang(hi), html:lang(bn), html:
   --text-caption--line-height: var(--lhs); --text-micro--line-height: var(--lhs);
   line-height: var(--lhs);
 }
-:lang(ko) *, :lang(ja) *, :lang(th) *, :lang(hi) *, :lang(bn) *, :lang(am) *, :lang(ar) *, :lang(ur) * {
+:lang(ko) *, :lang(ja) *, :lang(th) *, :lang(hi) *, :lang(bn) *, :lang(am) *, :lang(ar) *, :lang(ur) *, :lang(zh-CN) *, :lang(zh-TW) *, :lang(fa) *, :lang(he) * {
   letter-spacing: 0 !important; text-transform: none !important; font-style: normal !important;
 }
-html:is(:lang(ko), :lang(ja), :lang(th), :lang(hi), :lang(bn), :lang(am), :lang(ar), :lang(ur)) :where(h1, h2, h3, h4, h5, h6, .t-display, .t-h1, .t-h2, .t-h3, .t-h4, .t-article) { line-height: var(--lhh) !important; }
-html:is(:lang(ko), :lang(ja), :lang(th), :lang(hi), :lang(bn), :lang(am), :lang(ar), :lang(ur)) :where(p, li, dd, dt, td, th, label, summary, figcaption, blockquote) { line-height: var(--lhs); }
+html:is(:lang(ko), :lang(ja), :lang(th), :lang(hi), :lang(bn), :lang(am), :lang(ar), :lang(ur), :lang(zh-CN), :lang(zh-TW), :lang(fa), :lang(he)) :where(h1, h2, h3, h4, h5, h6, .t-display, .t-h1, .t-h2, .t-h3, .t-h4, .t-article) { line-height: var(--lhh) !important; }
+html:is(:lang(ko), :lang(ja), :lang(th), :lang(hi), :lang(bn), :lang(am), :lang(ar), :lang(ur), :lang(zh-CN), :lang(zh-TW), :lang(fa), :lang(he)) :where(p, li, dd, dt, td, th, label, summary, figcaption, blockquote) { line-height: var(--lhs); }
 /* Japanese breaks between characters (kinsoku), Korean keeps words whole; Thai relies on the browser dictionary breaker */
 html:lang(ko) :where(h1, h2, h3, p, li, td, th) { word-break: keep-all; overflow-wrap: break-word; }
 html:lang(ja) :where(h1, h2, h3, p, li, td, th) { line-break: strict; overflow-wrap: break-word; }
+/* Chinese breaks between any two characters (kinsoku punctuation rules); full-width punctuation stays in the Chinese glyph set */
+html:is(:lang(zh-CN), :lang(zh-TW)) :where(h1, h2, h3, p, li, td, th) { line-break: strict; overflow-wrap: break-word; }
 
 /* ---------- links & focus ---------- */
 :-moz-focusring:where(:not(iframe)) { outline: auto; }

@@ -5,6 +5,8 @@ import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { NEW_LANG_CODES } from '../lib/langs.mjs';
+import { checkAll } from '../../scripts/sync-lang-lists.mjs';
 
 const CONF = new URL('../../deploy/nginx-backcomtrader.vn.conf', import.meta.url);
 
@@ -41,7 +43,7 @@ describe('nginx: public chart and protected resources', { skip: !existsSync(CONF
   });
 
   test('partner resources check eligibility while signal files check sign-in', () => {
-    const resources = block(src, '~ ^/((vi|ko|fr|id|th|ja|ms|ar|pt|uz|hi|ur|bn|am)/)?app/(hoc-vien|academy|trade-quy|vps)(/|$)');
+    const resources = block(src, `~ ^/((${['vi', ...NEW_LANG_CODES].join('|')})/)?app/(hoc-vien|academy|trade-quy|vps)(/|$)`);
     const signals = block(src, '^~ /data/hub/signals/');
     assert.match(resources, /auth_request\s+\/_bct_resource_check;/);
     assert.match(resources, /error_page\s+403\s+=\s+@resource_access;/);
@@ -66,6 +68,21 @@ describe('nginx: public chart and protected resources', { skip: !existsSync(CONF
     assert.ok(b);
     assert.match(b, /rewrite\s+\^\s+\/api\/auth\/gate\s+break;/);
     assert.match(b, /proxy_set_header\s+X-Original-URI\s+\$request_uri;/);
+  });
+
+  test('language lists (home redirect, /go/, editorial, academy, admin, app gate) are the whole registry (vi and en first, then registry order)', () => {
+    const rule = (re) => [...src.matchAll(re)].map((m) => m[1]);
+    const all = ['vi', 'en', ...NEW_LANG_CODES].join('|'), nonVi = ['vi', ...NEW_LANG_CODES].join('|'), nonEn = NEW_LANG_CODES.join('|');
+    assert.deepEqual(rule(/\?<home_lang>([a-z|]+)\)/g), [nonEn]);
+    assert.deepEqual(rule(/\?<editorial_locale>([a-z|]+)\)/g), [all, all]);
+    assert.deepEqual(rule(/\?<hv_lang>([a-z|]+)\)/g), [nonVi]);
+    assert.deepEqual(rule(/\?<adm_lang>([a-z|]+)\)/g), [nonEn]);
+    assert.equal((src.match(/\^\/\(\?:(?:[a-z]{2}\|)+[a-z]{2}\)\/go\/\w+\$/g) || []).length, 6, 'six /<code>/go/<target> shortcuts');
+  });
+
+  test('every language list of the static files is in step with src/config/langs.mjs (scripts/sync-lang-lists.mjs --check)', () => {
+    const { drift } = checkAll();
+    assert.deepEqual(drift, [], 'run: node scripts/sync-lang-lists.mjs');
   });
 
   test('nginx -t on the server', { skip: !process.env.BCT_NGINX_SSH && 'set BCT_NGINX_SSH to run nginx -t on the VPS' }, () => {

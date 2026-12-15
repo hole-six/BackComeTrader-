@@ -1,0 +1,108 @@
+{
+ "locale": "it",
+ "copy": {
+  "team": "Il team di BackComTrader",
+  "tag": "Consulenza individuale gratuita",
+  "title": "Richieda una consulenza gratuita sui rebate",
+  "intro": "Lasci i dati e la aiuteremo ad attivare i rebate sul conto con cui fa già trading.",
+  "close": "Chiudi",
+  "chatTitle": "Preferisce chattare? Ci scriva direttamente:",
+  "channels": [
+   {
+    "name": "Telegram",
+    "href": "/it/go/telegram",
+    "icon": "/brand/support/telegram.svg",
+    "newTab": true
+   },
+   {
+    "name": "WhatsApp",
+    "href": "/it/go/whatsapp",
+    "icon": "/brand/support/whatsapp.svg",
+    "newTab": true
+   },
+   {
+    "name": "E-mail",
+    "href": "mailto:backcomtrader.vn@gmail.com",
+    "icon": null,
+    "newTab": false
+   }
+  ],
+  "trust": [
+   {
+    "val": "10K+",
+    "label": "Trader iscritti"
+   },
+   {
+    "val": "3",
+    "label": "Broker partner per i rebate"
+   }
+  ],
+  "form": {
+   "labels": {
+    "name": "Nome",
+    "email": "E-mail",
+    "phone": "Numero di telefono",
+    "telegram": "Telegram (facoltativo)",
+    "exchange": "Exchange o broker utilizzato"
+   },
+   "placeholders": {
+    "name": "Mario Rossi",
+    "email": "you@email.com",
+    "phone": "+1 555 123 4567",
+    "telegram": "@username",
+    "exchange": "Scelga l’exchange"
+   },
+   "exchangeGroups": [
+    {
+     "label": "Broker Forex",
+     "options": [
+      "Exness",
+      "XM",
+      "Vantage",
+      "HFM",
+      "IC Markets",
+      "EC Markets",
+      "VT Markets",
+      "Ultima Markets",
+      "Tickmill",
+      "TMGM"
+     ]
+    },
+    {
+     "label": "Exchange cripto",
+     "options": [
+      "Binance",
+      "Bybit",
+      "OKX",
+      "BingX",
+      "Bitget",
+      "MEXC",
+      "Gate.io",
+      "KuCoin",
+      "Bitunix"
+     ]
+    }
+   ],
+   "otherExchange": "Altro exchange",
+   "submit": "Ottenga i rebate",
+   "sending": "Invio in corso…",
+   "errors": {
+    "required": "Compili questo campo.",
+    "name": "Usi da 1 a 80 caratteri, senza link.",
+    "email": "Inserisca un indirizzo e-mail valido.",
+    "phone": "Il numero di telefono deve contenere da 6 a 15 cifre.",
+    "telegram": "Inserisca un nome utente Telegram valido (fino a 64 caratteri, senza link).",
+    "exchange": "Scelga un exchange dall’elenco.",
+    "tooFast": "L’invio è stato troppo rapido. Prema di nuovo il pulsante.",
+    "tooMany": "Troppi tentativi. Riprovi tra qualche minuto oppure ci scriva direttamente.",
+    "failed": "Non è stato possibile inviare i dati. Riprovi oppure ci scriva direttamente."
+   },
+   "note": {
+    "text": "Utilizziamo questi dati solo per assisterla con i rebate.",
+    "link": "Informativa sulla privacy",
+    "href": "/it/privacy-policy"
+   }
+  }
+ },
+ "source": "page"
+}

@@ -1,0 +1,1521 @@
+[
+ {
+  "slug": "bua",
+  "group": "bull",
+  "name": "Hammer",
+  "en": "Hammer",
+  "tin": 3,
+  "identify": "Kleiner Körper am oberen Ende mit einem unteren Docht, der mindestens doppelt so lang ist wie der Körper. Erscheint nach einem Abwärtstrend.",
+  "meaning": "Die Verkäufer drückten den Kurs kräftig nach unten, doch die Käufer zogen ihn zurück – der Verkaufsdruck lässt nach.",
+  "caution": "Nur am TIEF eines Abwärtstrends gültig. Warten Sie als Bestätigung, bis die nächste Kerze höher schließt.",
+  "neck": null,
+  "candles": [
+   [
+    70,
+    78,
+    82,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "bua-nguoc",
+  "group": "bull",
+  "name": "Umgekehrter Hammer",
+  "en": "Inverted Hammer",
+  "tin": 2,
+  "identify": "Kleiner Körper am unteren Ende mit einem langen oberen Docht, am Ende eines Abwärtstrends.",
+  "meaning": "Die Käufer haben bereits versucht, den Kurs kräftig nach oben zu treiben. Auch wenn der Vorstoß abgewiesen wurde, ist dies ein Signal für eine Bodenbildung.",
+  "caution": "Schwächer als der Hammer. Sie müssen unmittelbar danach eine grüne Bestätigungskerze abwarten.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    33,
+    85,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "nhan-chim-tang",
+  "group": "bull",
+  "name": "Bullisches Engulfing",
+  "en": "Bullish Engulfing",
+  "tin": 3,
+  "identify": "Eine große grüne Kerze, die den Körper der vorherigen roten Kerze vollständig umschließt.",
+  "meaning": "Die Käufer haben innerhalb einer einzigen Periode die Kontrolle komplett übernommen. Eine der stärksten Umkehrformationen.",
+  "caution": "Je länger der grüne Körper, desto stärker das Signal. Kombinieren Sie sie vor dem Einstieg mit einer Unterstützungszone.",
+  "neck": null,
+  "candles": [
+   [
+    60,
+    45,
+    63,
+    42
+   ],
+   [
+    40,
+    70,
+    73,
+    37
+   ]
+  ]
+ },
+ {
+  "slug": "xuyen-thau",
+  "group": "bull",
+  "name": "Piercing Line",
+  "en": "Piercing Line",
+  "tin": 2,
+  "identify": "Eine grüne Kerze eröffnet unter dem Tief der vorherigen roten Kerze und schließt dann über der Mitte von deren Körper.",
+  "meaning": "Die Käufer holen mehr als die Hälfte des Verlusts zurück – eine Umkehr bahnt sich an.",
+  "caution": "Sie muss ÜBER der Mitte der roten Kerze schließen. Andernfalls ist die Formation ungültig.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    45,
+    83,
+    42
+   ],
+   [
+    38,
+    65,
+    68,
+    35
+   ]
+  ]
+ },
+ {
+  "slug": "sao-mai",
+  "group": "bull",
+  "name": "Morgenstern",
+  "en": "Morning Star",
+  "tin": 3,
+  "identify": "Drei Kerzen: eine lange rote, dann eine kleine Kerze der Unentschlossenheit, dann eine lange grüne. Die mittlere ist der Wendepunkt.",
+  "meaning": "Der Rückgang verliert an Kraft, der Markt zögert, dann übernehmen die Käufer.",
+  "caution": "Die zuverlässigste Umkehrformation. Die dritte Kerze sollte über der Mitte der ersten schließen.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    50,
+    83,
+    47
+   ],
+   [
+    42,
+    45,
+    48,
+    38
+   ],
+   [
+    50,
+    78,
+    81,
+    47
+   ]
+  ]
+ },
+ {
+  "slug": "ba-linh-trang",
+  "group": "bull",
+  "name": "Drei weiße Soldaten",
+  "en": "Three White Soldiers",
+  "tin": 3,
+  "identify": "Drei aufeinanderfolgende lange grüne Kerzen, die jeweils innerhalb des vorherigen Körpers eröffnen und höher schließen.",
+  "meaning": "Anhaltende Käufe über mehrere Perioden – ein Aufwärtstrend etabliert sich.",
+  "caution": "Werden die oberen Dochte länger, lässt die Kaufkraft nach – Vorsicht bei einem späten Einstieg.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    45,
+    48,
+    22
+   ],
+   [
+    42,
+    62,
+    65,
+    39
+   ],
+   [
+    59,
+    80,
+    83,
+    56
+   ]
+  ]
+ },
+ {
+  "slug": "harami-tang",
+  "group": "bull",
+  "name": "Bullisches Harami",
+  "en": "Bullish Harami",
+  "tin": 2,
+  "identify": "Eine kleine grüne Kerze liegt vollständig innerhalb des Körpers der vorherigen langen roten Kerze.",
+  "meaning": "Der Verkaufsimpuls gerät abrupt ins Stocken. Das ist eine WARNUNG vor einer Umkehr, keine Bestätigung.",
+  "caution": "Warten Sie auf eine weitere bestätigende Kerze. Eher geeignet, Short-Positionen enger abzusichern, als Long-Positionen zu eröffnen.",
+  "neck": null,
+  "candles": [
+   [
+    75,
+    35,
+    78,
+    32
+   ],
+   [
+    45,
+    58,
+    62,
+    42
+   ]
+  ]
+ },
+ {
+  "slug": "day-nhip",
+  "group": "bull",
+  "name": "Tweezer Bottom",
+  "en": "Tweezer Bottom",
+  "tin": 2,
+  "identify": "Zwei aufeinanderfolgende Kerzen mit nahezu identischen Tiefs.",
+  "meaning": "Dieselbe Preiszone wurde zweimal abgewiesen – die Unterstützung hält.",
+  "caution": "Am stärksten, wenn sie mit einer bestehenden Unterstützungszone oder einem Fibonacci-Niveau zusammenfällt.",
+  "neck": null,
+  "candles": [
+   [
+    70,
+    35,
+    73,
+    25
+   ],
+   [
+    35,
+    68,
+    71,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "doji-chuon-chuon",
+  "group": "bull",
+  "name": "Libellen-Doji",
+  "en": "Dragonfly Doji",
+  "tin": 2,
+  "identify": "Eröffnungs- und Schlusskurs sind nahezu gleich und liegen nahe am Hoch, mit einem sehr langen unteren Docht.",
+  "meaning": "Die Verkäufer drückten den Kurs tief nach unten, verloren aber bis zum Schluss alles wieder.",
+  "caution": "Am Tief eines Abwärtstrends ist es ein Kaufsignal. An einem Hoch bedeutet es das Gegenteil – Vorsicht.",
+  "neck": null,
+  "candles": [
+   [
+    75,
+    75,
+    78,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "nguoi-treo-co",
+  "group": "bear",
+  "name": "Hängender Mann",
+  "en": "Hanging Man",
+  "tin": 2,
+  "identify": "Gleiche Form wie der Hammer, erscheint aber am HOCH eines Aufwärtstrends.",
+  "meaning": "Die Verkäufer waren stark genug, den Kurs während der Periode tief nach unten zu ziehen – eine Warnung vor einem Hoch.",
+  "caution": "Der Ort entscheidet alles: gleiche Form, an einem Tief ein Hammer (bullisch), an einem Hoch ein Hängender Mann (bärisch).",
+  "neck": null,
+  "candles": [
+   [
+    78,
+    70,
+    82,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "sao-bang",
+  "group": "bear",
+  "name": "Shooting Star",
+  "en": "Shooting Star",
+  "tin": 3,
+  "identify": "Kleiner Körper am unteren Ende, oberer Docht 2–3-mal so lang wie der Körper, am Hoch eines Aufwärtstrends.",
+  "meaning": "Die Käufer trieben den Kurs hoch, wurden dann aber vollständig zurückgeworfen – die Kaufkraft ist erschöpft.",
+  "caution": "Je länger der obere Docht, desto zuverlässiger. Setzen Sie Ihren Stop über den Docht.",
+  "neck": null,
+  "candles": [
+   [
+    33,
+    25,
+    85,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "nhan-chim-giam",
+  "group": "bear",
+  "name": "Bärisches Engulfing",
+  "en": "Bearish Engulfing",
+  "tin": 3,
+  "identify": "Eine große rote Kerze, die den Körper der vorherigen grünen Kerze vollständig umschließt.",
+  "meaning": "Die Verkäufer haben entschlossen die Kontrolle übernommen. Eine starke bärische Umkehr.",
+  "caution": "Sehr zuverlässig, wenn sie nach einem langen Anstieg und an einem Widerstand erscheint.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    60,
+    63,
+    42
+   ],
+   [
+    70,
+    40,
+    73,
+    37
+   ]
+  ]
+ },
+ {
+  "slug": "may-den-che-phu",
+  "group": "bear",
+  "name": "Dunkle Wolkendecke",
+  "en": "Dark Cloud Cover",
+  "tin": 2,
+  "identify": "Eine rote Kerze eröffnet über dem Hoch der vorherigen grünen Kerze und schließt dann unter der Mitte von deren Körper.",
+  "meaning": "Eine euphorische Eröffnung, die abverkauft wird – eine klassische Bullenfalle.",
+  "caution": "Dies ist die „unvollständige“ Variante des Bärischen Engulfing, daher ist das Signal milder.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    80,
+    83,
+    42
+   ],
+   [
+    88,
+    60,
+    91,
+    57
+   ]
+  ]
+ },
+ {
+  "slug": "sao-hom",
+  "group": "bear",
+  "name": "Abendstern",
+  "en": "Evening Star",
+  "tin": 3,
+  "identify": "Drei Kerzen: eine lange grüne, eine kleine Kerze der Unentschlossenheit am Hoch, dann eine lange rote.",
+  "meaning": "Der Anstieg läuft aus, der Markt zögert, dann treten die Verkäufer auf den Plan.",
+  "caution": "Spiegelbild des Morgensterns. Die dritte Kerze sollte über die Hälfte des ersten Körpers hinausreichen.",
+  "neck": null,
+  "candles": [
+   [
+    50,
+    80,
+    83,
+    47
+   ],
+   [
+    85,
+    88,
+    92,
+    82
+   ],
+   [
+    78,
+    50,
+    81,
+    47
+   ]
+  ]
+ },
+ {
+  "slug": "ba-qua-den",
+  "group": "bear",
+  "name": "Drei schwarze Krähen",
+  "en": "Three Black Crows",
+  "tin": 3,
+  "identify": "Drei aufeinanderfolgende lange rote Kerzen, die jeweils tiefer schließen als die vorherige.",
+  "meaning": "Anhaltender Verkaufsdruck über mehrere Perioden – ein Abwärtstrend hat sich gebildet.",
+  "caution": "Nach diesen drei Kerzen ist der Kurs meist schon weit gelaufen; ein später Einstieg erwischt oft eine Gegenbewegung.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    59,
+    83,
+    56
+   ],
+   [
+    62,
+    42,
+    65,
+    39
+   ],
+   [
+    45,
+    25,
+    48,
+    22
+   ]
+  ]
+ },
+ {
+  "slug": "harami-giam",
+  "group": "bear",
+  "name": "Bärisches Harami",
+  "en": "Bearish Harami",
+  "tin": 2,
+  "identify": "Eine kleine rote Kerze liegt vollständig innerhalb des Körpers der vorherigen langen grünen Kerze.",
+  "meaning": "Der Aufwärtsimpuls gerät plötzlich ins Stocken – eine frühe Warnung, noch keine bestätigte Umkehr.",
+  "caution": "Nutzen Sie sie, um Gewinne bei Long-Positionen mitzunehmen. Für einen Short-Einstieg warten Sie auf eine bestätigende Kerze.",
+  "neck": null,
+  "candles": [
+   [
+    35,
+    75,
+    78,
+    32
+   ],
+   [
+    58,
+    45,
+    62,
+    42
+   ]
+  ]
+ },
+ {
+  "slug": "dinh-nhip",
+  "group": "bear",
+  "name": "Tweezer Top",
+  "en": "Tweezer Top",
+  "tin": 2,
+  "identify": "Zwei aufeinanderfolgende Kerzen mit nahezu identischen Hochs.",
+  "meaning": "Eine Preiszone wurde zweimal hintereinander abgewiesen – der Widerstand hält.",
+  "caution": "Am stärksten, wenn sie mit einem alten Widerstand oder einem Allzeithoch zusammenfällt.",
+  "neck": null,
+  "candles": [
+   [
+    35,
+    70,
+    78,
+    32
+   ],
+   [
+    70,
+    37,
+    78,
+    34
+   ]
+  ]
+ },
+ {
+  "slug": "doji-bia-mo",
+  "group": "bear",
+  "name": "Grabstein-Doji",
+  "en": "Gravestone Doji",
+  "tin": 2,
+  "identify": "Eröffnungs- und Schlusskurs sind nahezu gleich und liegen nahe am Tief, mit einem sehr langen oberen Docht.",
+  "meaning": "Die Käufer trieben den Kurs hoch, wurden dann aber bis zum Ausgangspunkt zurückgeschickt – ein vollständiges Scheitern.",
+  "caution": "Am Hoch eines Aufwärtstrends ist es ein klares Verkaufssignal.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    25,
+    75,
+    22
+   ]
+  ]
+ },
+ {
+  "slug": "doji",
+  "group": "neutral",
+  "name": "Doji",
+  "en": "Doji",
+  "tin": 1,
+  "identify": "Eröffnungs- und Schlusskurs sind nahezu identisch, der Körper ist daher sehr dünn.",
+  "meaning": "Käufer und Verkäufer halten sich die Waage. Der Markt zögert und wartet auf Nachrichten.",
+  "caution": "Ein Doji allein liefert KEIN Kauf- oder Verkaufssignal. Sie müssen seine Lage und die nächste Kerze lesen.",
+  "neck": null,
+  "candles": [
+   [
+    50,
+    50,
+    75,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "con-xoay",
+  "group": "neutral",
+  "name": "Kreisel",
+  "en": "Spinning Top",
+  "tin": 1,
+  "identify": "Ein kleiner Körper in der Mitte mit langen Dochten auf beiden Seiten.",
+  "meaning": "Der Kurs schwankte stark in beide Richtungen, ging aber am Ende der Periode nirgendwohin – Unentschlossenheit.",
+  "caution": "Deutet oft darauf hin, dass der Trend ins Stocken gerät. Eröffnen Sie keine neuen Positionen, bis die Richtung klar ist.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    55,
+    80,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "marubozu-tang",
+  "group": "neutral",
+  "name": "Bullisches Marubozu",
+  "en": "Bullish Marubozu",
+  "tin": 3,
+  "identify": "Eine volle grüne Kerze mit nahezu keinen Dochten an beiden Enden.",
+  "meaning": "Die Käufer kontrollierten die Periode von der Eröffnung bis zum Schluss – sehr starkes Momentum.",
+  "caution": "Meist eine bullische Fortsetzungskerze und häufig beim Bruch eines Widerstands zu sehen.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    80,
+    80,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "marubozu-giam",
+  "group": "neutral",
+  "name": "Bärisches Marubozu",
+  "en": "Bearish Marubozu",
+  "tin": 3,
+  "identify": "Eine volle rote Kerze mit nahezu keinen Dochten an beiden Enden.",
+  "meaning": "Die Verkäufer dominierten die gesamte Periode – sehr starkes Abwärtsmomentum.",
+  "caution": "Häufig beim Bruch einer Unterstützung. Greifen Sie nach dieser Kerze nicht ins fallende Messer.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    25,
+    80,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "tam-phap-tang",
+  "group": "cont",
+  "name": "Steigende Drei Methoden",
+  "en": "Rising Three Methods",
+  "tin": 3,
+  "identify": "Eine lange grüne Kerze, dann 3 kleine Rücksetzerkerzen innerhalb ihrer Spanne, dann eine lange grüne Kerze, die das Hoch durchbricht.",
+  "meaning": "Eine Pause, um in einem Aufwärtstrend Schwung zu holen, keine Umkehr.",
+  "caution": "Die Rücksetzerkerzen dürfen das Tief der ersten grünen Kerze nicht durchbrechen – tun sie es doch, scheitert die Formation.",
+  "neck": null,
+  "candles": [
+   [
+    30,
+    65,
+    68,
+    27
+   ],
+   [
+    62,
+    55,
+    64,
+    52
+   ],
+   [
+    57,
+    50,
+    59,
+    47
+   ],
+   [
+    52,
+    45,
+    54,
+    42
+   ],
+   [
+    48,
+    80,
+    83,
+    45
+   ]
+  ]
+ },
+ {
+  "slug": "tam-phap-giam",
+  "group": "cont",
+  "name": "Fallende Drei Methoden",
+  "en": "Falling Three Methods",
+  "tin": 3,
+  "identify": "Eine lange rote Kerze, dann 3 kleine Gegenbewegungskerzen innerhalb ihrer Spanne, dann eine lange rote Kerze, die das Tief durchbricht.",
+  "meaning": "Eine technische Gegenbewegung in einem Abwärtstrend, gefolgt von weiteren Verkäufen.",
+  "caution": "Das ist die klassische Bullenfalle – viele kaufen den Rücksetzer bei den drei Gegenbewegungskerzen.",
+  "neck": null,
+  "candles": [
+   [
+    70,
+    35,
+    73,
+    32
+   ],
+   [
+    38,
+    45,
+    48,
+    36
+   ],
+   [
+    43,
+    50,
+    53,
+    41
+   ],
+   [
+    48,
+    55,
+    58,
+    46
+   ],
+   [
+    52,
+    20,
+    55,
+    17
+   ]
+  ]
+ },
+ {
+  "slug": "pin-bar-tang",
+  "group": "bull",
+  "name": "Bullische Pin Bar",
+  "en": "Bullish Pin Bar",
+  "tin": 3,
+  "identify": "Ein sehr kleiner Körper nahe am Hoch, mit einem unteren Docht, der mindestens zwei Drittel der gesamten Kerze ausmacht.",
+  "meaning": "Der Kurs wurde tief nach unten gedrückt und hat fast alles davon abgewiesen – der Bereich darunter wurde klar abgelehnt.",
+  "caution": "Der Schweif muss über die umliegenden Kerzen hinausragen, damit die Formation zählt. Eine Pin Bar in einer engen Spanne bedeutet fast nichts.",
+  "neck": null,
+  "candles": [
+   [
+    72,
+    76,
+    80,
+    15
+   ]
+  ]
+ },
+ {
+  "slug": "ba-nen-tang-trong",
+  "group": "bull",
+  "name": "Three Inside Up",
+  "en": "Three Inside Up",
+  "tin": 3,
+  "identify": "Ein Bullisches Harami plus eine dritte Kerze, die über dem Hoch der ersten roten Kerze schließt.",
+  "meaning": "Die dritte Kerze macht aus der Warnung des Harami eine echte Bestätigung.",
+  "caution": "Dies ist die bestätigte Variante eines Bullischen Harami und daher deutlich zuverlässiger als das Harami allein.",
+  "neck": null,
+  "candles": [
+   [
+    75,
+    35,
+    78,
+    32
+   ],
+   [
+    45,
+    58,
+    61,
+    42
+   ],
+   [
+    56,
+    82,
+    85,
+    53
+   ]
+  ]
+ },
+ {
+  "slug": "ba-nen-tang-ngoai",
+  "group": "bull",
+  "name": "Three Outside Up",
+  "en": "Three Outside Up",
+  "tin": 3,
+  "identify": "Ein Bullisches Engulfing plus eine dritte grüne Kerze, die noch höher schließt.",
+  "meaning": "Der Kaufdruck dominierte nicht nur eine Periode, sondern setzte sich in der nächsten fort.",
+  "caution": "Die dritte Kerze ist der sicherere Einstieg – um den Preis, dass der Kurs bereits ein Stück gelaufen ist.",
+  "neck": null,
+  "candles": [
+   [
+    58,
+    45,
+    61,
+    42
+   ],
+   [
+    40,
+    68,
+    71,
+    37
+   ],
+   [
+    66,
+    88,
+    91,
+    63
+   ]
+  ]
+ },
+ {
+  "slug": "nen-da-tang",
+  "group": "bull",
+  "name": "Bullischer Kicker",
+  "en": "Bullish Kicker",
+  "tin": 3,
+  "identify": "Eine rote Kerze, dann eine grüne Kerze, die mit einer Lücke über dem Hoch der roten Kerze eröffnet und diese Lücke nie schließt.",
+  "meaning": "Der Markt drehte schlagartig, meist wegen überraschender Nachrichten – innerhalb der Lücke konnte niemand handeln.",
+  "caution": "Eine der stärksten Formationen überhaupt, doch ein später Einstieg bedeutet oft, das Hoch des Ausschlags zu kaufen.",
+  "neck": null,
+  "candles": [
+   [
+    55,
+    30,
+    58,
+    27
+   ],
+   [
+    62,
+    88,
+    91,
+    60
+   ]
+  ]
+ },
+ {
+  "slug": "that-lung-tang",
+  "group": "bull",
+  "name": "Bullischer Belt Hold",
+  "en": "Bullish Belt Hold",
+  "tin": 2,
+  "identify": "Eine lange grüne Kerze, die genau an ihrem Tief eröffnet (kein unterer Docht) und direkt nach oben läuft.",
+  "meaning": "Die Käufer übernahmen ab der ersten Sekunde die Kontrolle und gaben sie nie wieder ab.",
+  "caution": "Aussagekräftig nach einem ausgedehnten Rückgang. Innerhalb eines bestehenden Aufwärtstrends ist sie nur eine normale Momentumkerze.",
+  "neck": null,
+  "candles": [
+   [
+    22,
+    78,
+    82,
+    22
+   ]
+  ]
+ },
+ {
+  "slug": "em-be-bo-roi-tang",
+  "group": "bull",
+  "name": "Bullisches Verlassenes Baby",
+  "en": "Bullish Abandoned Baby",
+  "tin": 3,
+  "identify": "Wie ein Morgenstern, doch die mittlere Kerze ist ein Doji, der durch zwei Kurslücken vollständig von beiden Nachbarkerzen getrennt ist.",
+  "meaning": "Ein panischer Ausverkauf, gefolgt von einer entschlossenen Umkehr – ganz ohne sich überlappende Kurse.",
+  "caution": "Im Forex selten, weil der Markt 24/5 läuft und kaum Lücken bildet. Häufiger bei Aktien und am Wochenende im Kryptohandel.",
+  "neck": null,
+  "candles": [
+   [
+    78,
+    52,
+    81,
+    49
+   ],
+   [
+    38,
+    38,
+    41,
+    35
+   ],
+   [
+    52,
+    80,
+    83,
+    49
+   ]
+  ]
+ },
+ {
+  "slug": "chim-bo-cau",
+  "group": "bull",
+  "name": "Brieftaube",
+  "en": "Homing Pigeon",
+  "tin": 2,
+  "identify": "Zwei aufeinanderfolgende rote Kerzen, die zweite klein und innerhalb des Körpers der ersten.",
+  "meaning": "Es sind noch bärische Kerzen, aber die Spanne hat sich deutlich verengt – der Verkaufsimpuls lässt nach.",
+  "caution": "Beide Kerzen sind rot, daher ignorieren die meisten sie. Es ist ein frühes Signal; eine grüne Bestätigungskerze ist Pflicht.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    40,
+    83,
+    37
+   ],
+   [
+    68,
+    52,
+    71,
+    49
+   ]
+  ]
+ },
+ {
+  "slug": "pin-bar-giam",
+  "group": "bear",
+  "name": "Bärische Pin Bar",
+  "en": "Bearish Pin Bar",
+  "tin": 3,
+  "identify": "Ein sehr kleiner Körper nahe am Tief, mit einem oberen Docht, der mindestens zwei Drittel der gesamten Kerze ausmacht.",
+  "meaning": "Der Kurs wurde hoch getrieben und gab fast alles wieder ab – der Bereich darüber wurde klar abgelehnt.",
+  "caution": "Je weiter der Schweif über die Nachbarkerzen hinausragt, desto zuverlässiger. Setzen Sie den Stop knapp über den Schweif.",
+  "neck": null,
+  "candles": [
+   [
+    28,
+    24,
+    85,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "ba-nen-giam-trong",
+  "group": "bear",
+  "name": "Three Inside Down",
+  "en": "Three Inside Down",
+  "tin": 3,
+  "identify": "Ein Bärisches Harami plus eine dritte Kerze, die unter dem Tief der ersten grünen Kerze schließt.",
+  "meaning": "Die dritte Kerze bestätigt, wovor das Harami nur gewarnt hat.",
+  "caution": "Zuverlässiger als ein Bärisches Harami allein. Setzen Sie den Stop über das Hoch der ersten grünen Kerze.",
+  "neck": null,
+  "candles": [
+   [
+    35,
+    75,
+    78,
+    32
+   ],
+   [
+    58,
+    45,
+    61,
+    42
+   ],
+   [
+    46,
+    22,
+    49,
+    19
+   ]
+  ]
+ },
+ {
+  "slug": "ba-nen-giam-ngoai",
+  "group": "bear",
+  "name": "Three Outside Down",
+  "en": "Three Outside Down",
+  "tin": 3,
+  "identify": "Ein Bärisches Engulfing plus eine dritte rote Kerze, die noch tiefer schließt.",
+  "meaning": "Die Verkäufer dominierten und behielten auch in der folgenden Periode die Kontrolle.",
+  "caution": "Ein Einstieg bei der dritten Kerze ist sicherer, doch der Kurs ist bereits gefallen – erwägen Sie eine kleinere Positionsgröße.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    58,
+    61,
+    42
+   ],
+   [
+    68,
+    38,
+    71,
+    35
+   ],
+   [
+    40,
+    15,
+    43,
+    12
+   ]
+  ]
+ },
+ {
+  "slug": "nen-da-giam",
+  "group": "bear",
+  "name": "Bärischer Kicker",
+  "en": "Bearish Kicker",
+  "tin": 3,
+  "identify": "Eine grüne Kerze, dann eine rote Kerze, die mit einer Lücke unter dem Tief der grünen Kerze eröffnet und diese Lücke nie schließt.",
+  "meaning": "Eine sofortige Umkehr bei überraschend schlechten Nachrichten – der Markt gab niemandem die Chance, zwischendurch auszusteigen.",
+  "caution": "Sehr stark, aber leicht zu spät betreten. Füllt der Kurs die Lücke wieder auf, ist die Formation gebrochen.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    70,
+    73,
+    42
+   ],
+   [
+    38,
+    12,
+    40,
+    9
+   ]
+  ]
+ },
+ {
+  "slug": "that-lung-giam",
+  "group": "bear",
+  "name": "Bärischer Belt Hold",
+  "en": "Bearish Belt Hold",
+  "tin": 2,
+  "identify": "Eine lange rote Kerze, die genau an ihrem Hoch eröffnet (kein oberer Docht) und direkt nach unten abverkauft wird.",
+  "meaning": "Die Verkäufer kontrollierten die Periode von der Eröffnung bis zum Schluss.",
+  "caution": "Nur nach einem ausgedehnten Anstieg oder an einem Widerstand aussagekräftig.",
+  "neck": null,
+  "candles": [
+   [
+    78,
+    22,
+    78,
+    18
+   ]
+  ]
+ },
+ {
+  "slug": "em-be-bo-roi-giam",
+  "group": "bear",
+  "name": "Bärisches Verlassenes Baby",
+  "en": "Bearish Abandoned Baby",
+  "tin": 3,
+  "identify": "Wie ein Abendstern, doch die mittlere Kerze ist ein Doji, der durch zwei Kurslücken vollständig isoliert ist.",
+  "meaning": "Euphorie trieb den Kurs nach oben, und er brach sofort ein – ganz ohne sich überlappende Kurse.",
+  "caution": "Im Forex selten; häufiger bei Aktien, wenn Nachrichten außerhalb der Handelszeiten erscheinen.",
+  "neck": null,
+  "candles": [
+   [
+    22,
+    48,
+    51,
+    19
+   ],
+   [
+    62,
+    62,
+    65,
+    59
+   ],
+   [
+    48,
+    20,
+    51,
+    17
+   ]
+  ]
+ },
+ {
+  "slug": "khoi-tien-cong",
+  "group": "bear",
+  "name": "Advance Block",
+  "en": "Advance Block",
+  "tin": 2,
+  "identify": "Drei aufeinanderfolgende grüne Kerzen mit zunehmend kürzeren Körpern und längeren oberen Dochten.",
+  "meaning": "Der Kurs steigt noch, doch jede Periode wird früher gedeckelt – die Kaufkraft geht zur Neige.",
+  "caution": "Leicht mit den Drei weißen Soldaten zu verwechseln. Der Unterschied: Hier SCHRUMPFEN die Körper und die oberen Dochte wachsen.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    50,
+    53,
+    22
+   ],
+   [
+    48,
+    65,
+    72,
+    45
+   ],
+   [
+    63,
+    72,
+    85,
+    60
+   ]
+  ]
+ },
+ {
+  "slug": "doji-chan-dai",
+  "group": "neutral",
+  "name": "Langbeiniger Doji",
+  "en": "Long-legged Doji",
+  "tin": 1,
+  "identify": "Eröffnungs- und Schlusskurs nahezu identisch in der Mitte, mit sehr langen Dochten auf beiden Seiten.",
+  "meaning": "Heftige Schwankungen in beide Richtungen, die flach endeten – der Markt hat völlig die Richtung verloren.",
+  "caution": "Erscheint oft rund um wichtige Nachrichten. Warten Sie, bis die nächste Kerze ihr Hoch oder Tief durchbricht, bevor Sie handeln.",
+  "neck": null,
+  "candles": [
+   [
+    50,
+    50,
+    88,
+    12
+   ]
+  ]
+ },
+ {
+  "slug": "nen-song-cao",
+  "group": "neutral",
+  "name": "High Wave",
+  "en": "High Wave",
+  "tin": 1,
+  "identify": "Ein kleiner Körper mit im Vergleich zu den umliegenden Kerzen ungewöhnlich langen Dochten auf beiden Seiten.",
+  "meaning": "Der Markt kämpft heftig in beide Richtungen, ohne dass eine Seite gewinnt.",
+  "caution": "Mehrere High-Wave-Kerzen in Folge bedeuten oft, dass der alte Trend endet. Reduzieren Sie hier Ihre Positionsgröße.",
+  "neck": null,
+  "candles": [
+   [
+    46,
+    54,
+    90,
+    10
+   ]
+  ]
+ },
+ {
+  "slug": "khoang-trong-tang",
+  "group": "cont",
+  "name": "Aufwärtslücke",
+  "en": "Rising Window",
+  "tin": 2,
+  "identify": "Zwei grüne Kerzen mit einer Kurslücke zwischen dem Hoch der ersten und dem Tief der zweiten.",
+  "meaning": "Die Käufe waren so stark, dass innerhalb dieser Lücke überhaupt nicht gehandelt wurde.",
+  "caution": "Die Lücke wird zur UNTERSTÜTZUNGSzone. Der Kurs kehrt oft zurück, um sie zu testen, bevor es weitergeht – dieser Retest ist der bessere Einstieg.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    45,
+    48,
+    22
+   ],
+   [
+    55,
+    78,
+    81,
+    52
+   ]
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "khoang-trong-giam",
+  "group": "cont",
+  "name": "Abwärtslücke",
+  "en": "Falling Window",
+  "tin": 2,
+  "identify": "Zwei rote Kerzen mit einer Kurslücke zwischen dem Tief der ersten und dem Hoch der zweiten.",
+  "meaning": "Die Verkäufe waren so stark, dass der Kurs eine ganze ungehandelte Zone übersprungen hat.",
+  "caution": "Die Lücke wird zur WIDERSTANDSzone. Füllt der Kurs sie und schließt darüber, ist der Abwärtstrend gebrochen.",
+  "neck": null,
+  "candles": [
+   [
+    75,
+    55,
+    78,
+    52
+   ],
+   [
+    45,
+    22,
+    48,
+    19
+   ]
+  ],
+  "dir": "short"
+ },
+ {
+  "slug": "tasuki-tang",
+  "group": "cont",
+  "name": "Aufwärts-Tasuki-Lücke",
+  "en": "Upside Tasuki Gap",
+  "tin": 2,
+  "identify": "Zwei grüne Kerzen mit einer Aufwärtslücke, dann eine rote Kerze, die zurückläuft, die Lücke aber NICHT schließt.",
+  "meaning": "Kurzfristige Gewinnmitnahmen, während die Käufer die Lücke intakt halten – der Aufwärtstrend besteht weiter.",
+  "caution": "Füllt die rote Kerze die Lücke vollständig, ist die Formation ungültig und wird stattdessen zur Umkehrwarnung.",
+  "neck": null,
+  "candles": [
+   [
+    22,
+    42,
+    45,
+    19
+   ],
+   [
+    52,
+    72,
+    75,
+    49
+   ],
+   [
+    66,
+    50,
+    69,
+    47
+   ]
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "mat-hold",
+  "group": "cont",
+  "name": "Mat Hold",
+  "en": "Mat Hold",
+  "tin": 3,
+  "identify": "Eine lange grüne Kerze, eine kleine Lücke, drei Rücksetzerkerzen oberhalb der Mitte des ersten Körpers, dann eine lange grüne Kerze, die das Hoch durchbricht.",
+  "meaning": "Ein sehr flacher Rücksetzer in einem Aufwärtstrend – die Käufer ließen den Kurs nicht einmal zurückkommen.",
+  "caution": "Ähnlich den Steigenden Drei Methoden, aber mit einem deutlich FLACHEREN Rücksetzer, was das Fortsetzungssignal stärker macht.",
+  "neck": null,
+  "candles": [
+   [
+    20,
+    55,
+    58,
+    17
+   ],
+   [
+    62,
+    56,
+    65,
+    53
+   ],
+   [
+    56,
+    50,
+    58,
+    47
+   ],
+   [
+    51,
+    46,
+    53,
+    43
+   ],
+   [
+    48,
+    85,
+    88,
+    45
+   ]
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "hai-day",
+  "group": "price",
+  "name": "Doppelboden (W)",
+  "en": "Double Bottom",
+  "tin": 3,
+  "identify": "Der Kurs bildet zwei Tiefs auf ähnlichem Niveau mit einer Erholung dazwischen. Die Linie über dem Hoch der Erholung ist die Nackenlinie.",
+  "meaning": "Die Tiefs wurden zweimal abgewiesen – die Verkäufer können den Kurs nicht weiter drücken.",
+  "caution": "Die Formation ist erst abgeschlossen, wenn der Kurs ÜBER der Nackenlinie SCHLIESST. Davor kann daraus noch ein drittes Tief werden.",
+  "neck": 60,
+  "path": [
+   85,
+   32,
+   60,
+   30,
+   88
+  ],
+  "lv": [
+   62,
+   23,
+   92
+  ],
+  "tl": [
+   [
+    1,
+    32,
+    3,
+    30,
+    "l"
+   ]
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "hai-dinh",
+  "group": "price",
+  "name": "Doppeltop (M)",
+  "en": "Double Top",
+  "tin": 3,
+  "identify": "Der Kurs bildet zwei Hochs auf ähnlichem Niveau mit einem Rücksetzer dazwischen. Das Tief dieses Rücksetzers ist die Nackenlinie.",
+  "meaning": "Die Käufer versuchten zweimal, das Hoch zu durchbrechen, und scheiterten beide Male – die Kaufkraft ist erschöpft.",
+  "caution": "Steigen Sie ein, wenn der Kurs die Nackenlinie bricht. Liegt das zweite Hoch deutlich über dem ersten, ist es kein Doppeltop mehr.",
+  "neck": 40,
+  "path": [
+   15,
+   68,
+   40,
+   70,
+   12
+  ],
+  "lv": [
+   38,
+   77,
+   8
+  ],
+  "tl": [
+   [
+    1,
+    68,
+    3,
+    70,
+    "h"
+   ]
+  ],
+  "dir": "short"
+ },
+ {
+  "slug": "vai-dau-vai",
+  "group": "price",
+  "name": "Kopf-Schulter-Formation",
+  "en": "Head and Shoulders",
+  "tin": 3,
+  "identify": "Drei Spitzen: eine linke Schulter, ein höherer Kopf in der Mitte, dann eine rechte Schulter etwa auf Höhe der linken. Die Linie, die die beiden Täler verbindet, ist die Nackenlinie.",
+  "meaning": "Die letzte Spitze erreicht die mittlere nicht – dem Aufwärtstrend fehlt die Struktur höherer Hochs.",
+  "caution": "Das Kursziel entspricht etwa dem Abstand zwischen Kopf und Nackenlinie, vom Ausbruch aus abgetragen. Oft kehrt der Kurs zurück, um die Nackenlinie erneut zu testen.",
+  "neck": 38,
+  "path": [
+   15,
+   55,
+   38,
+   78,
+   38,
+   56,
+   12
+  ],
+  "lv": [
+   36,
+   68,
+   8
+  ],
+  "dir": "short"
+ },
+ {
+  "slug": "vai-dau-vai-nguoc",
+  "group": "price",
+  "name": "Inverse Kopf-Schulter-Formation",
+  "en": "Inverse Head and Shoulders",
+  "tin": 3,
+  "identify": "Drei Täler: eine linke Schulter, ein tieferer Kopf in der Mitte, dann eine rechte Schulter etwa auf Höhe der linken. Die Linie, die die beiden Spitzen verbindet, ist die Nackenlinie.",
+  "meaning": "Das letzte Tief erreicht das mittlere nicht – dem Abwärtstrend fehlt die Struktur tieferer Tiefs.",
+  "caution": "Steigendes Volumen beim Bruch der Nackenlinie ist eine gute Bestätigung. Ohne Volumen sind Fehlausbrüche häufig.",
+  "neck": 62,
+  "path": [
+   85,
+   45,
+   62,
+   22,
+   62,
+   44,
+   88
+  ],
+  "lv": [
+   64,
+   40,
+   92
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "co-tang",
+  "group": "price",
+  "name": "Bullische Flagge",
+  "en": "Bull Flag",
+  "tin": 3,
+  "identify": "Ein steiler Anstieg (die Fahnenstange), dann driftet der Kurs seitwärts oder leicht abwärts in einem engen Kanal (die Flagge).",
+  "meaning": "Der Markt legt nach einem starken Anstieg eine Verschnaufpause ein, statt umzukehren.",
+  "caution": "Die Flagge darf nicht zu tief zurücksetzen – ein Rücksetzer um mehr als die Hälfte der Fahnenstange schwächt die Formation erheblich.",
+  "neck": null,
+  "path": [
+   15,
+   72,
+   62,
+   68,
+   56,
+   62,
+   52,
+   92
+  ],
+  "xw": [
+   0.9,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   1
+  ],
+  "lv": [
+   64,
+   48,
+   96
+  ],
+  "tl": [
+   [
+    1,
+    72,
+    5,
+    62,
+    "h"
+   ],
+   [
+    2,
+    62,
+    6,
+    52,
+    "l"
+   ]
+  ],
+  "dir": "long",
+  "nature": "cont"
+ },
+ {
+  "slug": "co-giam",
+  "group": "price",
+  "name": "Bärische Flagge",
+  "en": "Bear Flag",
+  "tin": 3,
+  "identify": "Ein steiler Rückgang, dann erholt sich der Kurs leicht in einem engen Kanal, der gegen den Trend geneigt ist.",
+  "meaning": "Eine technische Gegenbewegung, mit der Verkäufer ihre Positionen aufstocken können – der Abwärtstrend ist nicht vorbei.",
+  "caution": "Leicht mit einer bullischen Umkehr zu verwechseln. Bis der Kurs das Hoch der Flagge durchbricht, besteht der Abwärtstrend.",
+  "neck": null,
+  "path": [
+   85,
+   28,
+   38,
+   32,
+   44,
+   38,
+   48,
+   8
+  ],
+  "xw": [
+   0.9,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   1
+  ],
+  "lv": [
+   36,
+   52,
+   4
+  ],
+  "tl": [
+   [
+    1,
+    28,
+    5,
+    38,
+    "l"
+   ],
+   [
+    2,
+    38,
+    6,
+    48,
+    "h"
+   ]
+  ],
+  "dir": "short",
+  "nature": "cont"
+ },
+ {
+  "slug": "co-duoi-nheo",
+  "group": "price",
+  "name": "Wimpel",
+  "en": "Pennant",
+  "tin": 2,
+  "identify": "Nach einem starken Anstieg zieht sich die Spanne zu einem kleinen, konvergierenden Dreieck zusammen.",
+  "meaning": "Beide Seiten gleichen sich kurz aus, und die Spanne verengt sich, bevor es in die ursprüngliche Richtung weitergeht.",
+  "caution": "Anders als bei der Bullischen Flagge KONVERGIERT die Spanne, statt parallel zu verlaufen. Je länger die Verengung, desto schärfer der Ausbruch.",
+  "neck": null,
+  "path": [
+   15,
+   78,
+   52,
+   72,
+   58,
+   68,
+   62,
+   66,
+   95
+  ],
+  "xw": [
+   0.9,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   1
+  ],
+  "lv": [
+   68,
+   56,
+   98
+  ],
+  "tl": [
+   [
+    1,
+    78,
+    7,
+    66,
+    "h"
+   ],
+   [
+    2,
+    52,
+    6,
+    62,
+    "l"
+   ]
+  ],
+  "dir": "long",
+  "nature": "cont"
+ },
+ {
+  "slug": "tam-giac-tang",
+  "group": "price",
+  "name": "Aufsteigendes Dreieck",
+  "en": "Ascending Triangle",
+  "tin": 3,
+  "identify": "Eine flache obere Kante (fester Widerstand), dazu Tiefs, die schrittweise höher steigen und eine ansteigende untere Kante bilden.",
+  "meaning": "Die Käufer zahlen bei jedem Swing höhere Preise und pressen den Kurs gegen den Widerstand.",
+  "caution": "Sie brauchen mindestens zwei Berührungen des Widerstands und zwei steigende Tiefs. Steigen Sie bei einem Schlusskurs ÜBER der flachen Kante ein.",
+  "neck": 70,
+  "path": [
+   25,
+   70,
+   42,
+   70,
+   52,
+   70,
+   58,
+   92
+  ],
+  "xw": [
+   0.8,
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   1
+  ],
+  "lv": [
+   72,
+   55,
+   96
+  ],
+  "tl": [
+   [
+    1,
+    70,
+    5,
+    70,
+    "h"
+   ],
+   [
+    2,
+    42,
+    6,
+    58,
+    "l"
+   ]
+  ],
+  "dir": "long",
+  "nature": "cont"
+ },
+ {
+  "slug": "tam-giac-giam",
+  "group": "price",
+  "name": "Absteigendes Dreieck",
+  "en": "Descending Triangle",
+  "tin": 3,
+  "identify": "Eine flache untere Kante (feste Unterstützung), dazu Hochs, die schrittweise sinken und eine fallende obere Kante bilden.",
+  "meaning": "Die Verkäufer akzeptieren bei jedem Swing niedrigere Preise und pressen den Kurs gegen die Unterstützung.",
+  "caution": "Je öfter die Unterstützung getestet wird, desto wahrscheinlicher bricht sie – das Gegenteil der Intuition von der „starken Unterstützung“.",
+  "neck": 30,
+  "path": [
+   75,
+   30,
+   58,
+   30,
+   48,
+   30,
+   42,
+   8
+  ],
+  "xw": [
+   0.8,
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   1
+  ],
+  "lv": [
+   28,
+   45,
+   4
+  ],
+  "tl": [
+   [
+    1,
+    30,
+    5,
+    30,
+    "l"
+   ],
+   [
+    2,
+    58,
+    6,
+    42,
+    "h"
+   ]
+  ],
+  "dir": "short",
+  "nature": "cont"
+ }
+]

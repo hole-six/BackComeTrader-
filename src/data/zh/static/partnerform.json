@@ -1,0 +1,60 @@
+{
+ "copy": {
+  "locale": "zh",
+  "legend": "您的身份",
+  "types": [
+   {
+    "key": "kol",
+    "label": "KOL / 创作者"
+   },
+   {
+    "key": "community",
+    "label": "社群主"
+   },
+   {
+    "key": "ib",
+    "label": "IB / 子IB"
+   },
+   {
+    "key": "edu",
+    "label": "交易教育者"
+   },
+   {
+    "key": "other",
+    "label": "其他"
+   }
+  ],
+  "name": "姓名",
+  "namePh": "张伟",
+  "email": "邮箱",
+  "emailPh": "you@email.com",
+  "phone": "电话号码",
+  "phonePh": "+1 555 123 4567",
+  "telegram": "Telegram（如有）",
+  "telegramPh": "@username",
+  "submit": "提交申请",
+  "sending": "提交中…",
+  "note": [
+   "了解我们如何处理您的数据，请查看",
+   {
+    "href": "/zh/privacy-policy",
+    "text": "隐私政策"
+   },
+   "."
+  ],
+  "okTitle": "已收到您的申请",
+  "okText": "BackComTrader合作伙伴团队将通过Telegram或邮箱与您联系。",
+  "okMore": [
+   "想更快得到回复？请联系",
+   {
+    "href": "/zh/go/telegram",
+    "text": "Telegram上的@backcomtrader_vn"
+   },
+   "."
+  ],
+  "errInvalid": "请检查您的姓名、邮箱和电话号码。",
+  "errTooMany": "您刚才发送了多次请求。请几分钟后再试，或通过Telegram联系@backcomtrader_vn。",
+  "errFailed": "发送失败。请重试，或通过Telegram联系@backcomtrader_vn。",
+  "exchangePrefix": "合作伙伴"
+ }
+}

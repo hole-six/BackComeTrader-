@@ -1,0 +1,1521 @@
+[
+ {
+  "slug": "bua",
+  "group": "bull",
+  "name": "Çekiç",
+  "en": "Hammer",
+  "tin": 3,
+  "identify": "Üstte küçük bir gövde ve gövdenin en az iki katı uzunluğunda bir alt fitil. Bir düşüş trendinin ardından ortaya çıkar.",
+  "meaning": "Satıcılar fiyatı sert biçimde aşağı itti ama alıcılar geri çekti — satış baskısı tükeniyor.",
+  "caution": "Yalnızca bir düşüş trendinin DİBİNDE geçerlidir. Onay olarak sonraki mumun daha yüksek kapanmasını bekleyin.",
+  "neck": null,
+  "candles": [
+   [
+    70,
+    78,
+    82,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "bua-nguoc",
+  "group": "bull",
+  "name": "Ters Çekiç",
+  "en": "Inverted Hammer",
+  "tin": 2,
+  "identify": "Altta küçük bir gövde ve uzun bir üst fitil; bir düşüş trendinin sonunda.",
+  "meaning": "Alıcılar fiyatı yukarı çekmek için zaten sert bir deneme yaptı. Reddedilmiş olsa da bu, dip arayışına işaret eden bir sinyaldir.",
+  "caution": "Çekiç formasyonundan daha zayıftır. Hemen ardından gelen yeşil bir onay mumunu beklemelisiniz.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    33,
+    85,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "nhan-chim-tang",
+  "group": "bull",
+  "name": "Yutan Boğa",
+  "en": "Bullish Engulfing",
+  "tin": 3,
+  "identify": "Önceki kırmızı mumun gövdesini tamamen yutan büyük bir yeşil mum.",
+  "meaning": "Alıcılar tek bir seansta kontrolü tamamen ele geçirdi. En güçlü dönüş formasyonlarından biridir.",
+  "caution": "Yeşil gövde ne kadar uzunsa sinyal o kadar güçlüdür. Girmeden önce bir destek bölgesiyle birlikte değerlendirin.",
+  "neck": null,
+  "candles": [
+   [
+    60,
+    45,
+    63,
+    42
+   ],
+   [
+    40,
+    70,
+    73,
+    37
+   ]
+  ]
+ },
+ {
+  "slug": "xuyen-thau",
+  "group": "bull",
+  "name": "Delici Çizgi",
+  "en": "Piercing Line",
+  "tin": 2,
+  "identify": "Yeşil bir mum önceki kırmızı mumun dibinin altında açılır, ardından o gövdenin orta noktasının üzerinde kapanır.",
+  "meaning": "Alıcılar kaybedilenin yarısından fazlasını geri kazandı — bir dönüş oluşuyor.",
+  "caution": "Kırmızı mumun orta noktasının ÜZERİNDE kapanmalıdır. Buna ulaşamazsa formasyon geçersizdir.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    45,
+    83,
+    42
+   ],
+   [
+    38,
+    65,
+    68,
+    35
+   ]
+  ]
+ },
+ {
+  "slug": "sao-mai",
+  "group": "bull",
+  "name": "Sabah Yıldızı",
+  "en": "Morning Star",
+  "tin": 3,
+  "identify": "Üç mum: uzun kırmızı, ardından küçük bir kararsızlık mumu, ardından uzun yeşil. Ortadaki mum denge noktasıdır.",
+  "meaning": "Düşüş gücünü yitirir, piyasa tereddüt eder, ardından alıcılar kontrolü devralır.",
+  "caution": "En güvenilir dönüş formasyonudur. Üçüncü mum, birinci mumun orta noktasının üzerinde kapanmalıdır.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    50,
+    83,
+    47
+   ],
+   [
+    42,
+    45,
+    48,
+    38
+   ],
+   [
+    50,
+    78,
+    81,
+    47
+   ]
+  ]
+ },
+ {
+  "slug": "ba-linh-trang",
+  "group": "bull",
+  "name": "Üç Beyaz Asker",
+  "en": "Three White Soldiers",
+  "tin": 3,
+  "identify": "Art arda üç uzun yeşil mum; her biri önceki gövdenin içinde açılır ve daha yüksekte kapanır.",
+  "meaning": "Birkaç seans boyunca süren alım — bir yükseliş trendi oluşuyor.",
+  "caution": "Üst fitiller uzamaya başlarsa alım gücü zayıflıyordur — geç girmeye dikkat edin.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    45,
+    48,
+    22
+   ],
+   [
+    42,
+    62,
+    65,
+    39
+   ],
+   [
+    59,
+    80,
+    83,
+    56
+   ]
+  ]
+ },
+ {
+  "slug": "harami-tang",
+  "group": "bull",
+  "name": "Yükseliş Harami",
+  "en": "Bullish Harami",
+  "tin": 2,
+  "identify": "Önceki uzun kırmızı mumun gövdesinin tamamen içinde duran küçük bir yeşil mum.",
+  "meaning": "Satış ivmesi aniden durur. Bu bir dönüş UYARISIDIR, onay değil.",
+  "caution": "Bir onay mumu daha bekleyin. Long pozisyon açmaktan çok short pozisyonları sıkılaştırmak için kullanılması daha iyidir.",
+  "neck": null,
+  "candles": [
+   [
+    75,
+    35,
+    78,
+    32
+   ],
+   [
+    45,
+    58,
+    62,
+    42
+   ]
+  ]
+ },
+ {
+  "slug": "day-nhip",
+  "group": "bull",
+  "name": "Cımbız Dip",
+  "en": "Tweezer Bottom",
+  "tin": 2,
+  "identify": "Dipleri neredeyse aynı olan art arda iki mum.",
+  "meaning": "Aynı fiyat bölgesi iki kez reddedildi — destek sağlam duruyor.",
+  "caution": "Mevcut bir destek bölgesiyle veya Fibonacci seviyesiyle çakıştığında en güçlüdür.",
+  "neck": null,
+  "candles": [
+   [
+    70,
+    35,
+    73,
+    25
+   ],
+   [
+    35,
+    68,
+    71,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "doji-chuon-chuon",
+  "group": "bull",
+  "name": "Yusufçuk Doji",
+  "en": "Dragonfly Doji",
+  "tin": 2,
+  "identify": "Açılış ve kapanış neredeyse eşittir ve zirveye yakındır; çok uzun bir alt fitil vardır.",
+  "meaning": "Satıcılar fiyatı çok aşağı itti ama kapanıştan önce hepsini kaybetti.",
+  "caution": "Düşüş trendinin dibinde bir alım sinyalidir. Tepede ise tersi anlama gelir — dikkatli olun.",
+  "neck": null,
+  "candles": [
+   [
+    75,
+    75,
+    78,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "nguoi-treo-co",
+  "group": "bear",
+  "name": "Asılı Adam",
+  "en": "Hanging Man",
+  "tin": 2,
+  "identify": "Çekiçle aynı şekil, ancak bir yükseliş trendinin TEPESİNDE ortaya çıkar.",
+  "meaning": "Satıcılar seans içinde fiyatı derinlere çekecek kadar güçlüydü — bir tepe uyarısı.",
+  "caution": "Her şeyi konum belirler: aynı şekil dipte Çekiç olur (yükseliş), tepede Asılı Adam olur (düşüş).",
+  "neck": null,
+  "candles": [
+   [
+    78,
+    70,
+    82,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "sao-bang",
+  "group": "bear",
+  "name": "Kayan Yıldız",
+  "en": "Shooting Star",
+  "tin": 3,
+  "identify": "Altta küçük bir gövde ve gövdenin 2–3 katı uzunluğunda üst fitil; yükseliş trendinin tepesinde.",
+  "meaning": "Alıcılar fiyatı yükseğe itti, ardından tamamen geri püskürtüldü — alım gücü tükendi.",
+  "caution": "Üst fitil ne kadar uzunsa o kadar güvenilirdir. Stop loss'unuzu fitilin üzerine yerleştirin.",
+  "neck": null,
+  "candles": [
+   [
+    33,
+    25,
+    85,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "nhan-chim-giam",
+  "group": "bear",
+  "name": "Yutan Ayı",
+  "en": "Bearish Engulfing",
+  "tin": 3,
+  "identify": "Önceki yeşil mumun gövdesini tamamen yutan büyük bir kırmızı mum.",
+  "meaning": "Satıcılar kararlı biçimde kontrolü aldı. Güçlü bir düşüş dönüşü.",
+  "caution": "Uzun bir yükselişin ardından ve dirençte ortaya çıktığında çok güvenilirdir.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    60,
+    63,
+    42
+   ],
+   [
+    70,
+    40,
+    73,
+    37
+   ]
+  ]
+ },
+ {
+  "slug": "may-den-che-phu",
+  "group": "bear",
+  "name": "Kara Bulut Örtüsü",
+  "en": "Dark Cloud Cover",
+  "tin": 2,
+  "identify": "Kırmızı bir mum önceki yeşil mumun zirvesinin üzerinde açılır, ardından o gövdenin orta noktasının altında kapanır.",
+  "meaning": "Coşkulu bir açılış satışla karşılanır — klasik bir boğa tuzağı.",
+  "caution": "Bu, Yutan Ayı formasyonunun “eksik” versiyonudur; bu nedenle sinyal daha hafiftir.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    80,
+    83,
+    42
+   ],
+   [
+    88,
+    60,
+    91,
+    57
+   ]
+  ]
+ },
+ {
+  "slug": "sao-hom",
+  "group": "bear",
+  "name": "Akşam Yıldızı",
+  "en": "Evening Star",
+  "tin": 3,
+  "identify": "Üç mum: uzun yeşil, tepede küçük bir kararsızlık mumu, ardından uzun kırmızı.",
+  "meaning": "Yükseliş kurur, piyasa tereddüt eder, ardından satıcılar devreye girer.",
+  "caution": "Sabah Yıldızı formasyonunun ayna görüntüsüdür. Üçüncü mum, birinci gövdenin yarısını geçmelidir.",
+  "neck": null,
+  "candles": [
+   [
+    50,
+    80,
+    83,
+    47
+   ],
+   [
+    85,
+    88,
+    92,
+    82
+   ],
+   [
+    78,
+    50,
+    81,
+    47
+   ]
+  ]
+ },
+ {
+  "slug": "ba-qua-den",
+  "group": "bear",
+  "name": "Üç Kara Karga",
+  "en": "Three Black Crows",
+  "tin": 3,
+  "identify": "Art arda üç uzun kırmızı mum; her biri bir öncekinden daha düşükte kapanır.",
+  "meaning": "Birkaç seans boyunca süren satış baskısı — bir düşüş trendi oluştu.",
+  "caution": "Bu üç mumdan sonra fiyat genellikle çok yol almış olur; geç girmek çoğu zaman bir tepki yükselişine denk gelir.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    59,
+    83,
+    56
+   ],
+   [
+    62,
+    42,
+    65,
+    39
+   ],
+   [
+    45,
+    25,
+    48,
+    22
+   ]
+  ]
+ },
+ {
+  "slug": "harami-giam",
+  "group": "bear",
+  "name": "Düşüş Harami",
+  "en": "Bearish Harami",
+  "tin": 2,
+  "identify": "Önceki uzun yeşil mumun gövdesinin tamamen içinde duran küçük bir kırmızı mum.",
+  "meaning": "Yükseliş ivmesi birden durur — erken bir uyarı, henüz onaylanmış bir dönüş değil.",
+  "caution": "Long pozisyonlarda kâr almak için kullanın. Short açmak için bir onay mumu bekleyin.",
+  "neck": null,
+  "candles": [
+   [
+    35,
+    75,
+    78,
+    32
+   ],
+   [
+    58,
+    45,
+    62,
+    42
+   ]
+  ]
+ },
+ {
+  "slug": "dinh-nhip",
+  "group": "bear",
+  "name": "Cımbız Tepe",
+  "en": "Tweezer Top",
+  "tin": 2,
+  "identify": "Tepeleri neredeyse aynı olan art arda iki mum.",
+  "meaning": "Tek bir fiyat bölgesi üst üste iki kez reddedildi — direnç sağlam duruyor.",
+  "caution": "Eski bir direnç veya tüm zamanların zirvesiyle çakıştığında en güçlüdür.",
+  "neck": null,
+  "candles": [
+   [
+    35,
+    70,
+    78,
+    32
+   ],
+   [
+    70,
+    37,
+    78,
+    34
+   ]
+  ]
+ },
+ {
+  "slug": "doji-bia-mo",
+  "group": "bear",
+  "name": "Mezar Taşı Doji",
+  "en": "Gravestone Doji",
+  "tin": 2,
+  "identify": "Açılış ve kapanış neredeyse eşittir ve dibe yakındır; çok uzun bir üst fitil vardır.",
+  "meaning": "Alıcılar fiyatı yükseğe itti, sonra başlangıç noktasına kadar geri gönderildi — tam bir başarısızlık.",
+  "caution": "Yükseliş trendinin tepesinde net bir satış sinyalidir.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    25,
+    75,
+    22
+   ]
+  ]
+ },
+ {
+  "slug": "doji",
+  "group": "neutral",
+  "name": "Doji",
+  "en": "Doji",
+  "tin": 1,
+  "identify": "Açılış ve kapanış neredeyse aynıdır, geriye çok ince bir gövde kalır.",
+  "meaning": "Alıcılar ve satıcılar dengededir. Piyasa tereddüt ediyor, haber bekliyor.",
+  "caution": "Doji tek başına alım veya satım sinyali VERMEZ. Konumunu ve sonraki mumu okumalısınız.",
+  "neck": null,
+  "candles": [
+   [
+    50,
+    50,
+    75,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "con-xoay",
+  "group": "neutral",
+  "name": "Topaç",
+  "en": "Spinning Top",
+  "tin": 1,
+  "identify": "Ortada küçük bir gövde ve iki yanda uzun fitiller.",
+  "meaning": "Fiyat iki yöne de sert salındı ama seansı hiçbir yere varmadan bitirdi — kararsızlık.",
+  "caution": "Çoğu zaman trendin durakladığını gösterir. Yön netleşene kadar yeni pozisyon açmaktan kaçının.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    55,
+    80,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "marubozu-tang",
+  "group": "neutral",
+  "name": "Yükseliş Marubozu",
+  "en": "Bullish Marubozu",
+  "tin": 3,
+  "identify": "İki uçta da neredeyse hiç fitili olmayan dolgun bir yeşil mum.",
+  "meaning": "Alıcılar seansı açılıştan kapanışa kadar kontrol etti — çok güçlü ivme.",
+  "caution": "Genellikle bir yükseliş devam mumudur ve direnç kırıldığında sık görülür.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    80,
+    80,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "marubozu-giam",
+  "group": "neutral",
+  "name": "Düşüş Marubozu",
+  "en": "Bearish Marubozu",
+  "tin": 3,
+  "identify": "İki uçta da neredeyse hiç fitili olmayan dolgun bir kırmızı mum.",
+  "meaning": "Satıcılar tüm seansa hâkim oldu — çok güçlü düşüş ivmesi.",
+  "caution": "Fiyat desteği kırdığında sık görülür. Bu mumun hemen ardından “düşen bıçağı tutmaya” çalışmayın.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    25,
+    80,
+    25
+   ]
+  ]
+ },
+ {
+  "slug": "tam-phap-tang",
+  "group": "cont",
+  "name": "Yükselen Üç Yöntem",
+  "en": "Rising Three Methods",
+  "tin": 3,
+  "identify": "Uzun bir yeşil mum, ardından aralığının içinde 3 küçük geri çekilme mumu, ardından zirveyi kıran uzun bir yeşil mum.",
+  "meaning": "Bir yükseliş trendi içinde ivme toplamak için verilen bir ara; dönüş değil.",
+  "caution": "Geri çekilme mumları ilk yeşil mumun dibini kırmamalıdır — kırarlarsa formasyon başarısız olur.",
+  "neck": null,
+  "candles": [
+   [
+    30,
+    65,
+    68,
+    27
+   ],
+   [
+    62,
+    55,
+    64,
+    52
+   ],
+   [
+    57,
+    50,
+    59,
+    47
+   ],
+   [
+    52,
+    45,
+    54,
+    42
+   ],
+   [
+    48,
+    80,
+    83,
+    45
+   ]
+  ]
+ },
+ {
+  "slug": "tam-phap-giam",
+  "group": "cont",
+  "name": "Düşen Üç Yöntem",
+  "en": "Falling Three Methods",
+  "tin": 3,
+  "identify": "Uzun bir kırmızı mum, ardından aralığının içinde 3 küçük tepki mumu, ardından dibi kıran uzun bir kırmızı mum.",
+  "meaning": "Bir düşüş trendi içinde teknik bir tepki yükselişi, ardından daha fazla satış.",
+  "caution": "Klasik boğa tuzağıdır — birçok kişi üç tepki mumunda düşüşten alım yapar.",
+  "neck": null,
+  "candles": [
+   [
+    70,
+    35,
+    73,
+    32
+   ],
+   [
+    38,
+    45,
+    48,
+    36
+   ],
+   [
+    43,
+    50,
+    53,
+    41
+   ],
+   [
+    48,
+    55,
+    58,
+    46
+   ],
+   [
+    52,
+    20,
+    55,
+    17
+   ]
+  ]
+ },
+ {
+  "slug": "pin-bar-tang",
+  "group": "bull",
+  "name": "Yükseliş Pin Bar",
+  "en": "Bullish Pin Bar",
+  "tin": 3,
+  "identify": "Zirveye yakın çok küçük bir gövde ve tüm mumun en az üçte ikisini kaplayan bir alt fitil.",
+  "meaning": "Fiyat çok aşağı itildi ve neredeyse tamamı reddedildi — aşağıdaki bölge kararlılıkla reddedildi.",
+  "caution": "Sayılması için kuyruğun çevredeki mumların ötesine uzanması gerekir. Dar bir aralığın içindeki Pin Bar neredeyse hiçbir şey ifade etmez.",
+  "neck": null,
+  "candles": [
+   [
+    72,
+    76,
+    80,
+    15
+   ]
+  ]
+ },
+ {
+  "slug": "ba-nen-tang-trong",
+  "group": "bull",
+  "name": "Üç İçeride Yükseliş",
+  "en": "Three Inside Up",
+  "tin": 3,
+  "identify": "Bir Yükseliş Harami artı, ilk kırmızı mumun zirvesinin üzerinde kapanan üçüncü bir mum.",
+  "meaning": "Üçüncü mum, Harami uyarısını gerçek bir onaya dönüştürür.",
+  "caution": "Bu, Yükseliş Harami formasyonunun onaylanmış versiyonudur; bu yüzden tek başına Harami formasyonundan önemli ölçüde daha güvenilirdir.",
+  "neck": null,
+  "candles": [
+   [
+    75,
+    35,
+    78,
+    32
+   ],
+   [
+    45,
+    58,
+    61,
+    42
+   ],
+   [
+    56,
+    82,
+    85,
+    53
+   ]
+  ]
+ },
+ {
+  "slug": "ba-nen-tang-ngoai",
+  "group": "bull",
+  "name": "Üç Dışarıda Yükseliş",
+  "en": "Three Outside Up",
+  "tin": 3,
+  "identify": "Bir Yutan Boğa artı daha da yüksekte kapanan üçüncü bir yeşil mum.",
+  "meaning": "Alım baskısı yalnızca bir seansa hâkim olmakla kalmadı, bir sonrakine de taşındı.",
+  "caution": "Üçüncü mumda girmek daha güvenlidir; bedeli, fiyatın zaten biraz yol almış olmasıdır.",
+  "neck": null,
+  "candles": [
+   [
+    58,
+    45,
+    61,
+    42
+   ],
+   [
+    40,
+    68,
+    71,
+    37
+   ],
+   [
+    66,
+    88,
+    91,
+    63
+   ]
+  ]
+ },
+ {
+  "slug": "nen-da-tang",
+  "group": "bull",
+  "name": "Yükseliş Kicker",
+  "en": "Bullish Kicker",
+  "tin": 3,
+  "identify": "Bir kırmızı mum, ardından kırmızı mumun zirvesinin üzerinde boşlukla açılan ve bu boşluğu hiç kapatmayan bir yeşil mum.",
+  "meaning": "Piyasa anında yön değiştirdi, genellikle sürpriz bir haber nedeniyle — kimse boşluğun içinde işlem yapamadı.",
+  "caution": "Var olan en güçlü formasyonlardan biridir, ancak geç girmek çoğu zaman yükselişin zirvesinden almak anlamına gelir.",
+  "neck": null,
+  "candles": [
+   [
+    55,
+    30,
+    58,
+    27
+   ],
+   [
+    62,
+    88,
+    91,
+    60
+   ]
+  ]
+ },
+ {
+  "slug": "that-lung-tang",
+  "group": "bull",
+  "name": "Yükseliş Belt Hold",
+  "en": "Bullish Belt Hold",
+  "tin": 2,
+  "identify": "Tam dibinde açılan (alt fitili olmayan) ve doğrudan yukarı yükselen uzun bir yeşil mum.",
+  "meaning": "Alıcılar açılışın ilk saniyesinden itibaren kontrolü ele geçirdi ve hiç bırakmadı.",
+  "caution": "Uzun süren bir düşüşün ardından anlamlıdır. Mevcut bir yükseliş trendi içinde yalnızca normal bir ivme mumudur.",
+  "neck": null,
+  "candles": [
+   [
+    22,
+    78,
+    82,
+    22
+   ]
+  ]
+ },
+ {
+  "slug": "em-be-bo-roi-tang",
+  "group": "bull",
+  "name": "Yükseliş Terk Edilmiş Bebek",
+  "en": "Bullish Abandoned Baby",
+  "tin": 3,
+  "identify": "Sabah Yıldızı gibi, ancak ortadaki mum iki boşlukla her iki komşusundan tamamen ayrılmış bir Doji'dir.",
+  "meaning": "Panik satışını kararlı bir dönüş izler; üst üste binen hiç fiyat yoktur.",
+  "caution": "Piyasa 24/5 çalıştığı ve nadiren boşluk bıraktığı için Forex'te nadirdir. Hisse senetlerinde ve hafta sonları kriptoda daha yaygındır.",
+  "neck": null,
+  "candles": [
+   [
+    78,
+    52,
+    81,
+    49
+   ],
+   [
+    38,
+    38,
+    41,
+    35
+   ],
+   [
+    52,
+    80,
+    83,
+    49
+   ]
+  ]
+ },
+ {
+  "slug": "chim-bo-cau",
+  "group": "bull",
+  "name": "Posta Güvercini",
+  "en": "Homing Pigeon",
+  "tin": 2,
+  "identify": "Art arda iki kırmızı mum; ikincisi küçüktür ve birincinin gövdesinin içinde yer alır.",
+  "meaning": "Mumlar hâlâ düşüş yönlü, ancak aralık belirgin biçimde daraldı — satış ivmesi zayıflıyor.",
+  "caution": "İki mum da kırmızı olduğu için çoğu kişi bunu görmezden gelir. Bu erken bir sinyaldir; yeşil bir onay mumu şarttır.",
+  "neck": null,
+  "candles": [
+   [
+    80,
+    40,
+    83,
+    37
+   ],
+   [
+    68,
+    52,
+    71,
+    49
+   ]
+  ]
+ },
+ {
+  "slug": "pin-bar-giam",
+  "group": "bear",
+  "name": "Düşüş Pin Bar",
+  "en": "Bearish Pin Bar",
+  "tin": 3,
+  "identify": "Dibe yakın çok küçük bir gövde ve tüm mumun en az üçte ikisini kaplayan bir üst fitil.",
+  "meaning": "Fiyat çok yükseğe itildi ve neredeyse tamamını geri verdi — yukarıdaki bölge kararlılıkla reddedildi.",
+  "caution": "Kuyruk komşu mumların ötesine ne kadar çok uzanırsa o kadar güvenilirdir. Stop loss'u kuyruğun hemen üzerine koyun.",
+  "neck": null,
+  "candles": [
+   [
+    28,
+    24,
+    85,
+    20
+   ]
+  ]
+ },
+ {
+  "slug": "ba-nen-giam-trong",
+  "group": "bear",
+  "name": "Üç İçeride Düşüş",
+  "en": "Three Inside Down",
+  "tin": 3,
+  "identify": "Bir Düşüş Harami artı, ilk yeşil mumun dibinin altında kapanan üçüncü bir mum.",
+  "meaning": "Üçüncü mum, Harami formasyonunun yalnızca uyardığı şeyi doğrular.",
+  "caution": "Tek başına Düşüş Harami formasyonundan daha güvenilirdir. Stop loss'u ilk yeşil mumun zirvesinin üzerine yerleştirin.",
+  "neck": null,
+  "candles": [
+   [
+    35,
+    75,
+    78,
+    32
+   ],
+   [
+    58,
+    45,
+    61,
+    42
+   ],
+   [
+    46,
+    22,
+    49,
+    19
+   ]
+  ]
+ },
+ {
+  "slug": "ba-nen-giam-ngoai",
+  "group": "bear",
+  "name": "Üç Dışarıda Düşüş",
+  "en": "Three Outside Down",
+  "tin": 3,
+  "identify": "Bir Yutan Ayı artı daha da düşükte kapanan üçüncü bir kırmızı mum.",
+  "meaning": "Satıcılar hâkim oldu ve kontrolü bir sonraki seansta da korudu.",
+  "caution": "Üçüncü mumda girmek daha güvenlidir, ancak fiyat zaten düştü — pozisyon büyüklüğünü azaltmayı düşünün.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    58,
+    61,
+    42
+   ],
+   [
+    68,
+    38,
+    71,
+    35
+   ],
+   [
+    40,
+    15,
+    43,
+    12
+   ]
+  ]
+ },
+ {
+  "slug": "nen-da-giam",
+  "group": "bear",
+  "name": "Düşüş Kicker",
+  "en": "Bearish Kicker",
+  "tin": 3,
+  "identify": "Bir yeşil mum, ardından yeşil mumun dibinin altında boşlukla açılan ve bu boşluğu hiç kapatmayan bir kırmızı mum.",
+  "meaning": "Sürpriz kötü haberle anında dönüş — piyasa arada kimseye çıkış şansı vermedi.",
+  "caution": "Çok güçlüdür, ancak geç girmesi çok kolaydır. Fiyat boşluğu geri doldurursa formasyon bozulur.",
+  "neck": null,
+  "candles": [
+   [
+    45,
+    70,
+    73,
+    42
+   ],
+   [
+    38,
+    12,
+    40,
+    9
+   ]
+  ]
+ },
+ {
+  "slug": "that-lung-giam",
+  "group": "bear",
+  "name": "Düşüş Belt Hold",
+  "en": "Bearish Belt Hold",
+  "tin": 2,
+  "identify": "Tam zirvesinde açılan (üst fitili olmayan) ve doğrudan aşağı satılan uzun bir kırmızı mum.",
+  "meaning": "Satıcılar seansı açılıştan kapanışa kadar kontrol etti.",
+  "caution": "Yalnızca uzun süren bir yükselişin ardından veya dirençte anlamlıdır.",
+  "neck": null,
+  "candles": [
+   [
+    78,
+    22,
+    78,
+    18
+   ]
+  ]
+ },
+ {
+  "slug": "em-be-bo-roi-giam",
+  "group": "bear",
+  "name": "Düşüş Terk Edilmiş Bebek",
+  "en": "Bearish Abandoned Baby",
+  "tin": 3,
+  "identify": "Akşam Yıldızı gibi, ancak ortadaki mum iki boşlukla tamamen yalıtılmış bir Doji'dir.",
+  "meaning": "Coşku fiyatı yukarı fırlattı ve fiyat hemen çöktü; üst üste binen hiç fiyat yok.",
+  "caution": "Forex'te nadirdir; haberler işlem saatleri dışında geldiğinde hisse senetlerinde daha yaygındır.",
+  "neck": null,
+  "candles": [
+   [
+    22,
+    48,
+    51,
+    19
+   ],
+   [
+    62,
+    62,
+    65,
+    59
+   ],
+   [
+    48,
+    20,
+    51,
+    17
+   ]
+  ]
+ },
+ {
+  "slug": "khoi-tien-cong",
+  "group": "bear",
+  "name": "İlerleme Bloğu",
+  "en": "Advance Block",
+  "tin": 2,
+  "identify": "Gövdeleri giderek kısalan ve üst fitilleri uzayan art arda üç yeşil mum.",
+  "meaning": "Fiyat hâlâ yükseliyor, ancak her seans daha erken sınırlanıyor — alım gücü tükeniyor.",
+  "caution": "Üç Beyaz Asker ile kolayca karıştırılır. Fark: burada gövdeler KÜÇÜLÜR ve üst fitiller uzar.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    50,
+    53,
+    22
+   ],
+   [
+    48,
+    65,
+    72,
+    45
+   ],
+   [
+    63,
+    72,
+    85,
+    60
+   ]
+  ]
+ },
+ {
+  "slug": "doji-chan-dai",
+  "group": "neutral",
+  "name": "Uzun Bacaklı Doji",
+  "en": "Long-legged Doji",
+  "tin": 1,
+  "identify": "Açılış ve kapanış ortada neredeyse aynıdır; iki yanda çok uzun fitiller vardır.",
+  "meaning": "İki yöne de sert salınımlar yaşandı ve fiyat başladığı yerde bitti — piyasa tamamen yönsüz.",
+  "caution": "Genellikle büyük haberlerin çevresinde görülür. Harekete geçmeden önce sonraki mumun zirvesini veya dibini kırmasını bekleyin.",
+  "neck": null,
+  "candles": [
+   [
+    50,
+    50,
+    88,
+    12
+   ]
+  ]
+ },
+ {
+  "slug": "nen-song-cao",
+  "group": "neutral",
+  "name": "Yüksek Dalga",
+  "en": "High Wave",
+  "tin": 1,
+  "identify": "Çevredeki mumlara kıyasla iki yanda alışılmadık derecede uzun fitilleri olan küçük bir gövde.",
+  "meaning": "Piyasa iki yönde de sert mücadele ediyor ve hiçbir taraf kazanmıyor.",
+  "caution": "Arka arkaya birkaç Yüksek Dalga mumu çoğu zaman eski trendin bittiğini gösterir. Burada pozisyon büyüklüğünü küçültün.",
+  "neck": null,
+  "candles": [
+   [
+    46,
+    54,
+    90,
+    10
+   ]
+  ]
+ },
+ {
+  "slug": "khoang-trong-tang",
+  "group": "cont",
+  "name": "Yükselen Boşluk",
+  "en": "Rising Window",
+  "tin": 2,
+  "identify": "İlk mumun zirvesi ile ikinci mumun dibi arasında fiyat boşluğu bulunan iki yeşil mum.",
+  "meaning": "Alım o kadar güçlüydü ki bu boşluğun içinde hiç işlem gerçekleşmedi.",
+  "caution": "Boşluk bir DESTEK bölgesi olur. Fiyat devam etmeden önce çoğu zaman onu test etmeye döner — bu yeniden test daha iyi bir giriş noktasıdır.",
+  "neck": null,
+  "candles": [
+   [
+    25,
+    45,
+    48,
+    22
+   ],
+   [
+    55,
+    78,
+    81,
+    52
+   ]
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "khoang-trong-giam",
+  "group": "cont",
+  "name": "Düşen Boşluk",
+  "en": "Falling Window",
+  "tin": 2,
+  "identify": "İlk mumun dibi ile ikinci mumun zirvesi arasında fiyat boşluğu bulunan iki kırmızı mum.",
+  "meaning": "Satış o kadar güçlüydü ki fiyat, işlem görmemiş bir bölgenin tamamını atladı.",
+  "caution": "Boşluk bir DİRENÇ bölgesi olur. Fiyat onu doldurup üzerinde kapanırsa düşüş trendi kırılmış olur.",
+  "neck": null,
+  "candles": [
+   [
+    75,
+    55,
+    78,
+    52
+   ],
+   [
+    45,
+    22,
+    48,
+    19
+   ]
+  ],
+  "dir": "short"
+ },
+ {
+  "slug": "tasuki-tang",
+  "group": "cont",
+  "name": "Yukarı Tasuki Boşluğu",
+  "en": "Upside Tasuki Gap",
+  "tin": 2,
+  "identify": "Yukarı boşluklu iki yeşil mum, ardından geri çekilen ama boşluğu KAPATMAYAN bir kırmızı mum.",
+  "meaning": "Alıcılar boşluğu korurken kısa vadeli kâr realizasyonu yapılıyor — yükseliş trendi hâlâ yerinde.",
+  "caution": "Kırmızı mum boşluğu tamamen doldurursa formasyon geçersiz olur ve bunun yerine bir dönüş uyarısına dönüşür.",
+  "neck": null,
+  "candles": [
+   [
+    22,
+    42,
+    45,
+    19
+   ],
+   [
+    52,
+    72,
+    75,
+    49
+   ],
+   [
+    66,
+    50,
+    69,
+    47
+   ]
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "mat-hold",
+  "group": "cont",
+  "name": "Mat Hold",
+  "en": "Mat Hold",
+  "tin": 3,
+  "identify": "Uzun bir yeşil mum, küçük bir boşluk, ilk gövdenin orta noktasının üzerinde tutunan üç geri çekilme mumu, ardından zirveyi kıran uzun bir yeşil mum.",
+  "meaning": "Yükseliş trendi içinde çok sığ bir geri çekilme — alıcılar fiyatın aşağı dönmesine bile izin vermedi.",
+  "caution": "Yükselen Üç Yöntem formasyonuna benzer, ancak geri çekilmesi çok daha SIĞDIR; bu da devam sinyalini güçlendirir.",
+  "neck": null,
+  "candles": [
+   [
+    20,
+    55,
+    58,
+    17
+   ],
+   [
+    62,
+    56,
+    65,
+    53
+   ],
+   [
+    56,
+    50,
+    58,
+    47
+   ],
+   [
+    51,
+    46,
+    53,
+    43
+   ],
+   [
+    48,
+    85,
+    88,
+    45
+   ]
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "hai-day",
+  "group": "price",
+  "name": "Çift Dip",
+  "en": "Double Bottom",
+  "tin": 3,
+  "identify": "Fiyat, aralarında bir tepki yükselişi olacak şekilde benzer seviyede iki dip yapar. Tepki yükselişinin zirvesinden geçen çizgi boyun çizgisidir.",
+  "meaning": "Dipler iki kez reddedildi — satıcılar fiyatı artık daha aşağı itemiyor.",
+  "caution": "Formasyon yalnızca fiyat boyun çizgisinin ÜZERİNDE KAPANDIĞINDA tamamlanır. Ondan önce üçüncü bir dibe dönüşebilir.",
+  "neck": 60,
+  "path": [
+   85,
+   32,
+   60,
+   30,
+   88
+  ],
+  "lv": [
+   62,
+   23,
+   92
+  ],
+  "tl": [
+   [
+    1,
+    32,
+    3,
+    30,
+    "l"
+   ]
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "hai-dinh",
+  "group": "price",
+  "name": "Çift Tepe",
+  "en": "Double Top",
+  "tin": 3,
+  "identify": "Fiyat, aralarında bir geri çekilme olacak şekilde benzer seviyede iki tepe yapar. O geri çekilmenin dibi boyun çizgisidir.",
+  "meaning": "Alıcılar zirveyi iki kez kırmaya çalıştı ve ikisinde de başarısız oldu — alım gücü tükendi.",
+  "caution": "Fiyat boyun çizgisini kırdığında girin. İkinci tepe birinciden belirgin biçimde yüksekse artık Çift Tepe değildir.",
+  "neck": 40,
+  "path": [
+   15,
+   68,
+   40,
+   70,
+   12
+  ],
+  "lv": [
+   38,
+   77,
+   8
+  ],
+  "tl": [
+   [
+    1,
+    68,
+    3,
+    70,
+    "h"
+   ]
+  ],
+  "dir": "short"
+ },
+ {
+  "slug": "vai-dau-vai",
+  "group": "price",
+  "name": "Omuz Baş Omuz",
+  "en": "Head and Shoulders",
+  "tin": 3,
+  "identify": "Üç tepe: sol omuz, ortada daha yüksek bir baş, ardından sol omuz yüksekliği civarında bir sağ omuz. İki dibi birleştiren çizgi boyun çizgisidir.",
+  "meaning": "Son tepe ortadakine ulaşamaz — yükseliş trendi daha yüksek tepe yapısını kaybetmiştir.",
+  "caution": "Fiyat hedefi, baştan boyun çizgisine olan mesafenin kırılma noktasından yansıtılmasıyla yaklaşık olarak bulunur. Fiyat çoğu zaman boyun çizgisini yeniden test etmeye geri döner.",
+  "neck": 38,
+  "path": [
+   15,
+   55,
+   38,
+   78,
+   38,
+   56,
+   12
+  ],
+  "lv": [
+   36,
+   68,
+   8
+  ],
+  "dir": "short"
+ },
+ {
+  "slug": "vai-dau-vai-nguoc",
+  "group": "price",
+  "name": "Ters Omuz Baş Omuz",
+  "en": "Inverse Head and Shoulders",
+  "tin": 3,
+  "identify": "Üç dip: sol omuz, ortada daha düşük bir baş, ardından sol omuz seviyesi civarında bir sağ omuz. İki tepeyi birleştiren çizgi boyun çizgisidir.",
+  "meaning": "Son dip ortadakine ulaşamaz — düşüş trendi daha düşük dip yapısını kaybetmiştir.",
+  "caution": "Boyun çizgisi kırılırken hacmin artması iyi bir onaydır. Hacim yoksa sahte kırılmalar yaygındır.",
+  "neck": 62,
+  "path": [
+   85,
+   45,
+   62,
+   22,
+   62,
+   44,
+   88
+  ],
+  "lv": [
+   64,
+   40,
+   92
+  ],
+  "dir": "long"
+ },
+ {
+  "slug": "co-tang",
+  "group": "price",
+  "name": "Boğa Bayrağı",
+  "en": "Bull Flag",
+  "tin": 3,
+  "identify": "Dik bir yükseliş (bayrak direği), ardından fiyatın dar bir kanal içinde yatay veya hafif aşağı doğru kayması (bayrak).",
+  "meaning": "Piyasa güçlü bir yükselişin ardından nefes alıyor, dönmüyor.",
+  "caution": "Bayrak çok derin geri çekilmemelidir — direğin yarısından fazlasını geri vermek formasyonu ciddi biçimde zayıflatır.",
+  "neck": null,
+  "path": [
+   15,
+   72,
+   62,
+   68,
+   56,
+   62,
+   52,
+   92
+  ],
+  "xw": [
+   0.9,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   1
+  ],
+  "lv": [
+   64,
+   48,
+   96
+  ],
+  "tl": [
+   [
+    1,
+    72,
+    5,
+    62,
+    "h"
+   ],
+   [
+    2,
+    62,
+    6,
+    52,
+    "l"
+   ]
+  ],
+  "dir": "long",
+  "nature": "cont"
+ },
+ {
+  "slug": "co-giam",
+  "group": "price",
+  "name": "Ayı Bayrağı",
+  "en": "Bear Flag",
+  "tin": 3,
+  "identify": "Dik bir düşüş, ardından fiyatın trende ters yönde eğimli dar bir kanal içinde hafifçe yukarı toparlanması.",
+  "meaning": "Satıcıların pozisyonlarını artırmasına izin veren teknik bir tepki — düşüş trendi bitmedi.",
+  "caution": "Kolayca yükseliş dönüşü sanılabilir. Fiyat bayrağın zirvesini kırana kadar düşüş trendi geçerlidir.",
+  "neck": null,
+  "path": [
+   85,
+   28,
+   38,
+   32,
+   44,
+   38,
+   48,
+   8
+  ],
+  "xw": [
+   0.9,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   0.55,
+   1
+  ],
+  "lv": [
+   36,
+   52,
+   4
+  ],
+  "tl": [
+   [
+    1,
+    28,
+    5,
+    38,
+    "l"
+   ],
+   [
+    2,
+    38,
+    6,
+    48,
+    "h"
+   ]
+  ],
+  "dir": "short",
+  "nature": "cont"
+ },
+ {
+  "slug": "co-duoi-nheo",
+  "group": "price",
+  "name": "Flama",
+  "en": "Pennant",
+  "tin": 2,
+  "identify": "Güçlü bir yükselişin ardından aralık, küçük ve yakınsayan bir üçgene daralır.",
+  "meaning": "İki taraf kısa süreliğine dengelenir ve aralık, asıl yönde devam etmeden önce sıkışır.",
+  "caution": "Boğa Bayrağı formasyonundan farklı olarak aralık paralel gitmek yerine YAKINSAR. Sıkışma ne kadar uzunsa kırılma o kadar sert olur.",
+  "neck": null,
+  "path": [
+   15,
+   78,
+   52,
+   72,
+   58,
+   68,
+   62,
+   66,
+   95
+  ],
+  "xw": [
+   0.9,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   1
+  ],
+  "lv": [
+   68,
+   56,
+   98
+  ],
+  "tl": [
+   [
+    1,
+    78,
+    7,
+    66,
+    "h"
+   ],
+   [
+    2,
+    52,
+    6,
+    62,
+    "l"
+   ]
+  ],
+  "dir": "long",
+  "nature": "cont"
+ },
+ {
+  "slug": "tam-giac-tang",
+  "group": "price",
+  "name": "Yükselen Üçgen",
+  "en": "Ascending Triangle",
+  "tin": 3,
+  "identify": "Düz bir üst kenar (sağlam direnç) ve yükselen bir alt kenar oluşturacak biçimde giderek yükselen dipler.",
+  "meaning": "Alıcılar her dalgada daha yüksek fiyat ödemeye hazır; fiyatı dirence doğru sıkıştırıyor.",
+  "caution": "Dirençte en az iki temas ve iki yükselen dip istersiniz. Düz kenarın ÜZERİNDE bir kapanışta girin.",
+  "neck": 70,
+  "path": [
+   25,
+   70,
+   42,
+   70,
+   52,
+   70,
+   58,
+   92
+  ],
+  "xw": [
+   0.8,
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   1
+  ],
+  "lv": [
+   72,
+   55,
+   96
+  ],
+  "tl": [
+   [
+    1,
+    70,
+    5,
+    70,
+    "h"
+   ],
+   [
+    2,
+    42,
+    6,
+    58,
+    "l"
+   ]
+  ],
+  "dir": "long",
+  "nature": "cont"
+ },
+ {
+  "slug": "tam-giac-giam",
+  "group": "price",
+  "name": "Düşen Üçgen",
+  "en": "Descending Triangle",
+  "tin": 3,
+  "identify": "Düz bir alt kenar (sağlam destek) ve düşen bir üst kenar oluşturacak biçimde giderek alçalan tepeler.",
+  "meaning": "Satıcılar her dalgada daha düşük fiyatı kabul ediyor; fiyatı desteğe doğru aşağı sıkıştırıyor.",
+  "caution": "Destek ne kadar çok test edilirse kırılma olasılığı o kadar artar — “güçlü destek” sezgisinin tam tersi.",
+  "neck": 30,
+  "path": [
+   75,
+   30,
+   58,
+   30,
+   48,
+   30,
+   42,
+   8
+  ],
+  "xw": [
+   0.8,
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   1
+  ],
+  "lv": [
+   28,
+   45,
+   4
+  ],
+  "tl": [
+   [
+    1,
+    30,
+    5,
+    30,
+    "l"
+   ],
+   [
+    2,
+    58,
+    6,
+    42,
+    "h"
+   ]
+  ],
+  "dir": "short",
+  "nature": "cont"
+ }
+]

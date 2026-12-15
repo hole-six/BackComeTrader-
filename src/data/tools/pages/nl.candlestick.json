@@ -1,0 +1,210 @@
+{
+ "title": "Cheat sheet candlestickpatronen: 44 patronen | BackComTrader",
+ "description": "Interactieve cheat sheet met candlestickpatronen: 44 candle- en 9 grafiekpatronen als flashcards, elk met een voorbeeldgrafiek, entry, stop-loss en koersdoel.",
+ "crumbs": [
+  {
+   "label": "Home",
+   "href": "/nl"
+  },
+  {
+   "label": "Tools",
+   "href": "/nl/tools"
+  },
+  {
+   "label": "Candlestickpatronen – flashcards voor 44 candlestick- en 9 grafiekpatronen",
+   "href": null
+  }
+ ],
+ "crumbAria": "Tools",
+ "h1": "Candlestickpatronen – flashcards voor 44 candlestick- en 9 grafiekpatronen",
+ "badge": "",
+ "lead": "Leer 44 Japanse candlestickpatronen en 9 grafiekpatronen lezen met flashcards: voorbeeldgrafieken, entry, stop-loss en take-profit bij elk patroon.",
+ "howto": {
+  "label": "Zo gebruikt u het",
+  "href": "#how-to-use"
+ },
+ "toolAttr": "candlestick-patterns",
+ "guide": {
+  "id": "how-to-use",
+  "h2": "Zo gebruikt u de flashcards met candlestickpatronen",
+  "intro": [
+   "<p>Het kaartspel toont 44 Japanse candlestickpatronen en 9 grafiekpatronen als omdraaikaarten: kies een groep, zoek op naam en open dan een willekeurige kaart voor een voorbeeldgrafiek waarin entry, stop-loss en take-profit al zijn getekend. Eén groep per sessie, telkens tien tot vijftien minuten, blijft beter hangen dan door alle 53 heen scrollen.</p>"
+  ],
+  "steps": [
+   {
+    "num": "01",
+    "h3": "Kies een patroongroep",
+    "html": "<p>Gebruik de zes knoppen boven het raster: <strong>Alle</strong>, <strong>Bullish omkering</strong>, <strong>Bearish omkering</strong>, <strong>Voortzetting</strong>, <strong>Twijfel</strong> en <strong>Grafiekpatronen</strong>. Het getal naast elk label is het aantal kaarten in die groep: 16, 16, 6, 6 en 9.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-1-filter-bullish-reversal-1280.webp",
+    "alt": "Candlestick-kaartspel met de knop Bullish omkering 16 geselecteerd; de zes groepsknoppen zijn omlijnd als stap 1 boven de kaarten Hammer, Omgekeerde hammer en Bullish engulfing",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "02",
+    "h3": "Zoek op naam of bijnaam",
+    "html": "<p>Typ in het vak <strong>Zoek patronen…</strong>. Standaardnamen werken (“engulfing”, “shooting star”), en gangbare bijnamen zoals “Pinocchio bar”, “rickshaw man”, “M pattern” of “gap up” ook. Het groepsfilter blijft gelden, dus schakel terug naar <strong>Alle</strong> als er niets verschijnt.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-2-search-pinocchio-bar-1280.webp",
+    "alt": "Zoekvak met Pinocchio bar ingetypt, omlijnd als stap 2; het raster toont nu alleen de kaarten Bullish pin bar en Bearish pin bar",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "03",
+    "h3": "Lees de voorkant van een kaart",
+    "html": "<p>Elke kaart toont haar groepslabel, een tekening van het patroon (grafiekpatronen worden als prijslijn getekend, met de neckline als gele stippellijn), de Engelse naam en daaronder de Nederlandse naam. De drie balkjes geven de betrouwbaarheid van 1 tot 3 aan: een relatief oordeel over hoe goed het patroon is gedocumenteerd, geen winstpercentage.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-3-inverted-hammer-card-front-1280.webp",
+    "alt": "Kaart Omgekeerde hammer, omlijnd als stap 3: label Bullish omkering, candletekening, Engelse en Nederlandse naam, twee van de drie betrouwbaarheidsbalkjes verlicht",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "04",
+    "h3": "Open de voorbeeldgrafiek",
+    "html": "<p>Klik op een kaart (<strong>Bekijk grafiek en handleiding</strong>) om de detailweergave te openen. Bij candlestickpatronen toont de grafiek de trend die eraan voorafging, het patroon omkaderd met een stippellijn en de candles die erop volgden; grafiekpatronen worden volledig getekend, met hun trendlijnen of <strong>Neckline</strong>. Patronen met een richting krijgen ook de lijnen <strong>Entry</strong>, <strong>Stop-loss</strong> en <strong>Take-profit</strong>.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-4-bullish-pin-bar-example-chart-1280.webp",
+    "alt": "Detailweergave van de Bullish pin bar, ook bekend als Pinocchio bar, met de voorbeeldgrafiek omlijnd als stap 4 en de lijnen voor entry, stop-loss en take-profit",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "05",
+    "h3": "Werk het tradingplan door",
+    "html": "<p>Onder de grafiek vindt u een <strong>Voorbeeld</strong>, <strong>Zo herkent u het</strong>, <strong>Wat het betekent</strong>, vier stappen onder <strong>Zo tradet u het</strong> en een kader <strong>Let op</strong> over waar het patroon vaak faalt; kaarten met een gangbare bijnaam krijgen onder de naam een regel <strong>Ook bekend als</strong>. Sluit de weergave met de knop ×, de Esc-toets of een klik buiten het venster.</p>",
+    "img": "/anh/cong-cu/candlestick-patterns-step-5-bullish-pin-bar-trade-plan-1280.webp",
+    "alt": "Onderste helft van de detailweergave van de Bullish pin bar, omlijnd als stap 5: Voorbeeld, Zo herkent u het, Wat het betekent, vier stappen onder Zo tradet u het en Let op",
+    "w": "1280",
+    "h": "800"
+   }
+  ],
+  "tipsLabel": "Tips",
+  "tips": "<li>Een patroon is een referentiesignaal, geen order: omkeerpatronen hebben een voorafgaande trend en een duidelijk niveau nodig om vanuit te reageren, dus controleer de context met <a href=\"/nl/how-to-draw-trendlines-forex-guide\">trendlijnen</a> en wacht tot de volgende candle in uw richting sluit.</li><li>Meet de afstand van de entry tot de lijn <strong>Stop-loss</strong> op de kaart en voer die in de <a href=\"/nl/tools/position-size-calculator\">calculator voor positiegrootte</a> in, zodat de lotgrootte past bij uw risico per trade in plaats van bij een gok.</li><li>Elke kaart heeft een eigen link: voeg #nen- plus de kaartcode toe aan het paginaadres. <a href=\"/nl/tools/candlestick-patterns#nen-harami-tang\">Deze link</a> opent direct de Bullish harami, handig om één patroon met een studiegenoot te delen.</li>"
+ },
+ "tocTitle": "Inhoudsopgave",
+ "article": "<h2 id=\"what-are-japanese-candlestick-patterns\">Wat zijn Japanse candlestickpatronen?</h2>\n<p>Elke candle vat vier koersen uit één tijdsperiode samen – de <b>open</b>, de <b>close</b>, de <b>high</b> en de <b>low</b> – in een vorm die u in één oogopslag leest: de <b>body</b> loopt van open tot close, de <b>wicks</b> laten zien hoe ver de koers kwam voordat hij weer omkeerde. Een groene candle sloot boven zijn open; een rode sloot eronder. Een candlestickpatroon is één candle of een paar aangrenzende candles die samen een vorm aannemen die terugkeert en iets betekent – het legt <b>het touwtrekken tussen kopers en verkopers</b> in die periode vast.</p>\n<p>De methode komt uit de Japanse rijsthandel van de 18e eeuw en bereikte de westerse markten in 1991 via Steve Nison. Tegenwoordig is het de standaardgrafiektaal op elk platform, van MetaTrader tot TradingView.</p>\n<p>Omdat elke candle alle vier de koersen bewaart, vertelt een <b>candlestickgrafiek</b> veel meer dan een lijngrafiek die alleen de slotkoersen verbindt: in één oogopslag ziet u hoe ver de koers in de periode reisde, waar hij werd teruggedrongen en welke kant bij de close de controle had.</p>\n\n<h2 id=\"how-to-read-a-candlestick-pattern-in-four-steps\">Zo leest u een candlestickpatroon in vier stappen</h2>\n<p>Elke kaart in dit candle-kaartspel wordt op dezelfde manier gelezen: vier vragen, in deze volgorde. Sla er één over en zelfs een patroon dat er als in het leerboek uitziet, is gemakkelijk verkeerd te lezen.</p>\n<ol>\n<li><b>De body vertelt wie de periode won.</b> Een lange body betekent dat één kant van open tot close domineerde; een heel kleine body (Doji, Spinning top) betekent dat kopers en verkopers ongeveer gelijk eindigden.</li>\n<li><b>De wicks vertellen waar de koers werd afgewezen.</b> Een lange onderste wick betekent dat de koers omlaag werd gedreven en daarna weer omhoog werd gekocht; een lange bovenste wick betekent dat hij vanaf hogere niveaus weer omlaag werd verkocht.</li>\n<li><b>De locatie bepaalt de betekenis.</b> Dezelfde vorm aan het einde van een daling en precies op support verdient aandacht; midden in een zijwaartse range betekent hij bijna niets.</li>\n<li><b>De volgende candle bevestigt of annuleert het patroon.</b> Een bullish patroon telt pas als de volgende candle boven de high van het patroon sluit; een bearish patroon pas als hij onder de low van het patroon sluit.</li>\n</ol>\n<p>Neem de <b>Hammer</b>: een kleine body vlak bij de top laat zien dat kopers bij de close de controle hadden teruggewonnen; een onderste wick van minstens twee keer de body laat zien dat verkopers hard duwden en werden afgewezen; hij verschijnt na een daling, op support; en de volgende candle sluit boven de high van de Hammer. Alle vier samen maken er een bullish signaal van dat het overwegen waard is – zonder bevestiging is het nog steeds gewoon een candle met een lange staart. Een bullish pin bar wordt met precies dezelfde vier stappen gelezen; in de veelgestelde vragen hieronder staat hoe de twee verschillen. Meer over het lezen van de prijsstructuur vindt u in de <a href=\"/nl/blog/technical-analysis\">gidsen over technische analyse</a>.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/candlestick-patterns-hammer-chart-and-identification-1280.webp\" width=\"1280\" height=\"959\" alt=\"Detailweergave van de Hammer in het kaartspel: voorbeeldgrafiek met lijnen voor entry, stop-loss en take-profit, plus de notities Zo herkent u het en Wat het betekent\"><figcaption>De kaart Hammer: een kleine body vlak bij de top en een lange onderste wick na een daling, met de stop-loss net onder de punt van de wick.</figcaption></figure>\n\n<h2 id=\"what-is-in-this-deck\">Wat zit er in dit kaartspel?</h2>\n<p>53 kaarten in vijf groepen, te filteren met de knoppen boven de tool:</p>\n<ul>\n<li><b>Bullish omkering (16)</b> – verschijnen onderaan een neerwaartse trend: Hammer, Bullish engulfing, Morning star, Drie witte soldaten.</li>\n<li><b>Bearish omkering (16)</b> – verschijnen bovenaan een opwaartse trend: Shooting star, Bearish engulfing, Evening star, Drie zwarte kraaien.</li>\n<li><b>Voortzetting (6)</b> – de trend pauzeert en gaat verder: Rising en Falling three methods, Rising en Falling window, Mat hold.</li>\n<li><b>Twijfel (6)</b> – de markt heeft nog niet besloten: de doji-varianten en de Spinning top.</li>\n<li><b>Grafiekpatronen (9)</b> – opgebouwd uit veel candles over dagen of weken: Hoofd en schouders, Dubbele top en bodem, Stijgende en Dalende driehoek, Flags, Wimpel.</li>\n</ul>\n<p>Elke kaart heeft een <b>betrouwbaarheidsbeoordeling van 1–3 balkjes</b>. Dat is een relatief oordeel op basis van hoe goed het patroon is gedocumenteerd en hoe vaak het in de praktijk faalt – geen winstkans.</p>\n\n<h2 id=\"other-names-you-will-see-for-common-patterns\">Andere namen die u voor gangbare patronen tegenkomt</h2>\n<p>Veel patronen hebben meer dan één naam, afhankelijk van het boek, het platform of de tradinggemeenschap waarvan u leerde. De tabel koppelt de namen op de kaarten aan de bijnamen die u het vaakst tegenkomt en vermeldt alleen namen die gevestigde bronnen voor precies dat patroon gebruiken. Elke bijnaam in de laatste kolom werkt ook in het zoekvak van het kaartspel, en als u de kaart opent, staat hij op een regel “Ook bekend als” onder de patroonnaam.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/candlestick-patterns-double-top-also-known-as-m-pattern-1280.webp\" width=\"1280\" height=\"764\" alt=\"Detailweergave van de Dubbele top met de regel Ook bekend als: M pattern onder de naam, en de neckline, entry, stop-loss en take-profit getekend op de grafiek\"><figcaption>Als u de kaart Dubbele top opent, staat de bijnaam, M pattern, op de regel “Ook bekend als” direct onder de naam.</figcaption></figure>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>Naam op de kaart</th><th>Ook genoemd</th></tr>\n</thead>\n<tbody>\n<tr><td>Bullish / Bearish pin bar</td><td>Pinocchio bar – de lange wick “liegt” over waar de koers heen ging</td></tr>\n<tr><td>Long-legged doji</td><td>Rickshaw man (strikt genomen een long-legged doji waarvan de open en de close vlak bij het midden van de range liggen, zoals getekend op deze kaart)</td></tr>\n<tr><td>Piercing line</td><td>Piercing pattern</td></tr>\n<tr><td>Rising / Falling window</td><td>Gap up / gap down</td></tr>\n<tr><td>Dubbele top / Dubbele bodem</td><td>M pattern / W pattern</td></tr>\n<tr><td>Hoofd en schouders / Omgekeerd hoofd en schouders</td><td>Head and shoulders top / head and shoulders bottom</td></tr>\n</tbody>\n</table></div>\n<p>Sommige namen dragen een beeld dat het onthouden waard is: Harami is Japans voor “zwanger”, omdat de grote eerste candle de kleine tweede binnen haar body houdt.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/candlestick-patterns-bullish-harami-example-chart-1280.webp\" width=\"1280\" height=\"725\" alt=\"Detailweergave van de Bullish harami: een lange rode candle gevolgd door een kleine groene candle waarvan de body erbinnen ligt, omkaderd met een stippellijn\"><figcaption>Op de kaart Bullish harami ligt de kleine groene body volledig binnen de lange rode body ervoor, waar de naam “zwanger” vandaan komt.</figcaption></figure>\n\n<h2 id=\"why-does-the-same-pattern-work-one-day-and-fail-the-next\">Waarom werkt hetzelfde patroon de ene dag en faalt het de volgende?</h2>\n<p>Een patroon heeft op zichzelf geen waarde – alleen in <b>context</b>. Een Hammer aan het einde van een neerwaartse trend, op support na meerdere dagen verkoop, is het bekijken waard; dezelfde candle midden in een zijwaartse range betekent bijna niets. Vier dingen bepalen hoeveel een patroon waard is:</p>\n<ul>\n<li><b>De voorafgaande trend</b> – een omkeerpatroon heeft een trend nodig om om te keren; zonder trend valt er niets om te keren.</li>\n<li><b>Locatie</b> – een patroon op support of resistance, een <a href=\"/nl/how-to-draw-trendlines-forex-guide\">trendlijn</a> of een sterk <a href=\"/nl/fibonacci-retracement-forex-how-to-draw-levels\">Fibonacci-niveau</a> heeft veel meer gewicht dan een patroon in open ruimte.</li>\n<li><b>Timeframe</b> – patronen op de dagelijkse en de 4-uursgrafiek zijn veel betrouwbaarder dan op 1-minuutgrafieken, waar ruis het signaal overstemt.</li>\n<li><b>Bevestiging</b> – de meeste patronen moet u pas traden nadat de volgende candle in de voorspelde richting sluit. Een candle te vroeg instappen om “de bodem te pakken” is de meest voorkomende manier om geld te verliezen met candlesticks.</li>\n</ul>\n<p class=\"bct-tip\">In het onderdeel “Zo tradet u het” op elke kaart staan entry, stop-loss en koersdoel op de voorbeeldgrafiek zelf – merk op dat de stop altijd <b>buiten</b> het patroon staat (onder de wick bij bullish opstellingen, erboven bij bearish), omdat het patroon is mislukt zodra de koers door dat niveau gaat.</p>\n\n<h2 id=\"how-to-trade-a-candlestick-pattern-properly\">Zo tradet u een candlestickpatroon goed</h2>\n<ul>\n<li><b>Stap in</b> op de close van de bevestigingscandle, niet op het moment dat het patroon verschijnt.</li>\n<li><b>Stop-loss</b> voorbij het uiterste van het patroon, plus een paar pips buffer voor de spread – zie <a href=\"/nl/how-to-set-stop-loss-invalidation-atr\">hoe u een stop-loss plaatst op het ongeldigheidspunt</a>.</li>\n<li><b>Koersdoel</b>: de dichtstbijzijnde support of resistance, of een minimale risk-rewardratio van 1:1.5 – het beste patroon ter wereld is het traden niet waard als het doel te dichtbij ligt.</li>\n<li><b>Positiegrootte</b> op basis van de stopafstand en een vast risicopercentage van uw account – gebruik de <a href=\"/nl/tools/position-size-calculator\">calculator voor positiegrootte</a> in plaats van te gokken, en houd het risico per trade in lijn met de <a href=\"/nl/forex-money-management-1-percent-rule-lot-size\">1%-regel</a>.</li>\n<li><b>Blijf erbuiten vlak voor grote publicaties</b> – een NFP- of CPI-cijfer kan elk candlestickpatroon uitwissen; bekijk eerst de <a href=\"/nl/tools/economic-calendar\">economische kalender</a>.</li>\n</ul>\n\n<h2 id=\"four-common-mistakes\">Vier veelgemaakte fouten</h2>\n<ul>\n<li>Overal op de grafiek patronen zien zonder u af te vragen: “wat was de trend hiervoor?”</li>\n<li>Instappen op het moment dat het patroon zich vormt, zonder op bevestiging te wachten.</li>\n<li>De stop plaatsen op basis van een bedrag in dollars in plaats van op basis van de patroonstructuur – en uitgestopt worden vlak voordat de koers de goede kant op beweegt.</li>\n<li>Vijftig patronen uit het hoofd leren zonder ze ooit op uw eigen markt te testen. Kies er vijf tot zeven, noteer vijftig voorkomens van elk en houd alleen de patronen over die voor u een echte edge laten zien.</li>\n</ul>\n\n<h2 id=\"candlestick-patterns-vs-chart-patterns\">Candlestickpatronen versus grafiekpatronen</h2>\n<p>Candlestickpatronen (Hammer, Engulfing, Doji…) vormen zich over één tot drie candles en geven signalen voor de <b>korte termijn</b>, meestal voor de eerstvolgende candles. Grafiekpatronen (Hoofd en schouders, Dubbele bodem, driehoeken…) vormen zich over tientallen candles en geven een <b>meetbaar</b> koersdoel – bijvoorbeeld de hoogte van een Hoofd en schouders, vanaf de neckline naar beneden geprojecteerd. Traders gebruiken grafiekpatronen vaak om de richting en de zone te bepalen en candlestickpatronen om de exacte entry te timen.</p>\n\n<h2 id=\"how-to-actually-learn-them-with-flashcards\">Zo leert u ze echt met flashcards</h2>\n<p>Probeer niet alle 53 tegelijk uit het hoofd te leren. Filter elke dag één groep, open elke kaart, beschrijf het patroon in uw eigen woorden voordat u de herkenningsnotities leest, open dan een echte grafiek en zoek drie voorbeelden van dat patroon uit de afgelopen maand. Na een week herkent u ze op een grafiek zonder erbij na te denken – en dat is het punt waarop dit kaartspel zijn werk heeft gedaan.</p>",
+ "faq": {
+  "id": "cau-hoi-thuong-gap",
+  "h2": "Veelgestelde vragen",
+  "items": [
+   {
+    "q": "Welke candlestickpatronen zijn het betrouwbaarst?",
+    "a": "Patronen van meerdere candles in de juiste context: Engulfing, Morning en Evening star en Drie witte soldaten / Drie zwarte kraaien zijn het best gedocumenteerd. Patronen van één candle, zoals de Doji, wijzen op twijfel en zijn geen entrysignalen."
+   },
+   {
+    "q": "Werken candlestickpatronen ook bij crypto en aandelen?",
+    "a": "Ja. Candles beschrijven koop- en verkoopgedrag, dus ze zijn toepasbaar op elke markt met volume. Let wel: crypto wordt 24/7 verhandeld, dus de dagcandle sluit om 00:00 UTC, anders dan bij Forex, dat sluit op New Yorkse tijd."
+   },
+   {
+    "q": "Welk timeframe moet ik gebruiken?",
+    "a": "Begin met de 4-uurs- en de dagelijkse grafiek. Hoe kleiner het timeframe, hoe hoger het aantal valse signalen door ruis; veel intradaytraders bepalen de richting toch op H4 voordat ze voor de entry naar H1 of M15 gaan."
+   },
+   {
+    "q": "Heb ik ook indicatoren nodig?",
+    "a": "Niet per se, maar volume, trendlijnen en support-/resistancezones filteren veel valse patronen weg. RSI-divergentie naast een omkeerpatroon is een populaire combinatie."
+   },
+   {
+    "q": "Wordt het kaartspel bijgewerkt?",
+    "a": "Ja. Wordt er een patroon toegevoegd, dan worden de aantallen op de filterknoppen en in deze gids automatisch bijgewerkt op basis van de gegevens van de tool."
+   },
+   {
+    "q": "Wat is het verschil tussen een pin bar en een hammer?",
+    "a": "Ze lijken op elkaar en veel traders gebruiken de namen door elkaar; het verschil zit in de regels. De Hammer is een Japans candlestickpatroon: een kleine body vlak bij de top, een onderste wick van minstens twee keer de body, en hij moet na een daling verschijnen. De pin bar is een price-actionterm: de wick beslaat minstens twee derde van de hele candle en moet duidelijk uitsteken voorbij de omliggende candles. Een Hammer waarvan de wick lang genoeg is en voorbij de omliggende candles uitsteekt, is ook een bullish pin bar, en een Shooting star op een hoogtepunt is het bearish equivalent. In beide gevallen is de trade hetzelfde: wacht op bevestiging en houd de stop voorbij de punt van de wick."
+   },
+   {
+    "q": "Is een harami hetzelfde als een inside bar?",
+    "a": "Niet helemaal. Een harami vergelijkt alleen de bodies: de body van de tweede candle ligt binnen de body van de eerste en haar wicks mogen erbuiten steken. Een inside bar is strenger over de range: de hele tweede candle, high en low, ligt binnen de high en low van de eerste. Veel inside bars zijn ook harami’s, maar niet elke harami is een inside bar – en beide zijn waarschuwingen dat het momentum stokt in plaats van bevestigde omkeringen."
+   }
+  ]
+ },
+ "app": {
+  "eyebrow": "BackComTrader-app",
+  "title": "Volg uw rebates elke dag",
+  "text": "Elke rebate is zichtbaar per broker en per dag. Beheer uw wallet en opnames op één plek.",
+  "cta": "Open de BackComTrader-app",
+  "href": "/app/register"
+ },
+ "more": {
+  "title": "Meer tools",
+  "items": [
+   {
+    "href": "/nl/tools/forex-market-hours",
+    "label": "Openingstijden Forex-markt",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z\"></path><path d=\"M12 7v5l3 2\"></path></svg>"
+   },
+   {
+    "href": "/nl/tools/position-size-calculator",
+    "label": "Calculator voor positiegrootte",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h12v18H6z\"></path><path d=\"M9 7h6\"></path><path d=\"M9 11h.01\"></path><path d=\"M12 11h.01\"></path><path d=\"M15 11h.01\"></path><path d=\"M9 14.5h.01\"></path><path d=\"M12 14.5h.01\"></path><path d=\"M15 14.5h.01\"></path><path d=\"M9 18h6\"></path></svg>"
+   },
+   {
+    "href": "/nl/tools/economic-calendar",
+    "label": "Economische kalender",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v15H4z\"></path><path d=\"M8 3v4\"></path><path d=\"M16 3v4\"></path><path d=\"M4 10h16\"></path><path d=\"M8 14h3\"></path><path d=\"M8 17h6\"></path></svg>"
+   },
+   {
+    "href": "/nl/tools/fear-greed-index",
+    "label": "Fear & Greed-index",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 17a8 8 0 1 1 16 0\"></path><path d=\"M12 17l4-5\"></path><path d=\"M4 17h2\"></path><path d=\"M18 17h2\"></path></svg>"
+   },
+   {
+    "href": "/nl/so-sanh-hoan-phi-cac-san",
+    "label": "Broker-rebates vergelijken",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"></path><path d=\"M6 17v-6\"></path><path d=\"M11 17V6\"></path><path d=\"M16 17v-9\"></path><path d=\"M20 17v-3\"></path></svg>"
+   },
+   {
+    "href": "/nl/tools/account-checker",
+    "label": "Accountcontrole",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>"
+   }
+  ],
+  "all": {
+   "label": "Alle tools bekijken",
+   "href": "/nl/tools"
+  }
+ },
+ "toc": {
+  "label": "Inhoudsopgave",
+  "items": [
+   {
+    "href": "#how-to-use",
+    "label": "Zo gebruikt u de flashcards met candlestickpatronen"
+   },
+   {
+    "href": "#what-are-japanese-candlestick-patterns",
+    "label": "Wat zijn Japanse candlestickpatronen?"
+   },
+   {
+    "href": "#how-to-read-a-candlestick-pattern-in-four-steps",
+    "label": "Zo leest u een candlestickpatroon in vier stappen"
+   },
+   {
+    "href": "#what-is-in-this-deck",
+    "label": "Wat zit er in dit kaartspel?"
+   },
+   {
+    "href": "#other-names-you-will-see-for-common-patterns",
+    "label": "Andere namen die u voor gangbare patronen tegenkomt"
+   },
+   {
+    "href": "#why-does-the-same-pattern-work-one-day-and-fail-the-next",
+    "label": "Waarom werkt hetzelfde patroon de ene dag en faalt het de volgende?"
+   },
+   {
+    "href": "#how-to-trade-a-candlestick-pattern-properly",
+    "label": "Zo tradet u een candlestickpatroon goed"
+   },
+   {
+    "href": "#four-common-mistakes",
+    "label": "Vier veelgemaakte fouten"
+   },
+   {
+    "href": "#candlestick-patterns-vs-chart-patterns",
+    "label": "Candlestickpatronen versus grafiekpatronen"
+   },
+   {
+    "href": "#how-to-actually-learn-them-with-flashcards",
+    "label": "Zo leert u ze echt met flashcards"
+   }
+  ]
+ }
+}

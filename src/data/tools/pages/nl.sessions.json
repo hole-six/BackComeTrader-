@@ -1,0 +1,206 @@
+{
+ "title": "Openingstijden Forex-markt live: is de Forex-markt nu open? | BackComTrader",
+ "description": "Bekijk de live openingstijden van de Forex-markt in uw tijdzone: sessieklokken van Sydney, Tokio, Londen en New York, aftellers, overlappen, goudtijden en 11 handelscentra.",
+ "crumbs": [
+  {
+   "label": "Home",
+   "href": "/nl"
+  },
+  {
+   "label": "Tools",
+   "href": "/nl/tools"
+  },
+  {
+   "label": "Openingstijden Forex-markt: live sessieklok",
+   "href": null
+  }
+ ],
+ "crumbAria": "Tools",
+ "h1": "Openingstijden Forex-markt: live sessieklok",
+ "badge": "",
+ "lead": "Is de Forex-markt nu open? Live klok voor de sessies van Sydney, Tokio, Londen en New York in uw tijdzone, met aftellers, overlappen en goudtijden.",
+ "howto": {
+  "label": "Zo gebruikt u het",
+  "href": "#how-to-use"
+ },
+ "toolAttr": "forex-sessions",
+ "guide": {
+  "id": "how-to-use",
+  "h2": "Zo gebruikt u de klok met openingstijden van de Forex-markt",
+  "intro": [
+   "<p>De klok hierboven laat zien welke Forex-sessies nu open zijn, hoe lang het duurt tot de volgende opent of sluit en wanneer de overlappen van vandaag in uw eigen tijdzone vallen. Alles lezen kost minder dan een minuut.</p>"
+  ],
+  "steps": [
+   {
+    "num": "01",
+    "h3": "Kies uw tijdzone",
+    "html": "<p>De tool start in de tijdzone van uw apparaat. Om voor een andere stad om te rekenen, opent u het menu <strong>Tijdzone</strong> en kiest u een zone zoals <strong>UTC</strong>, <strong>Europe/London</strong> of <strong>America/New York</strong>; zet <strong>24 uur</strong> uit als u 2:30 PM liever hebt dan 14:30.</p>",
+    "img": "/anh/cong-cu/forex-market-hours-pick-time-zone-1280.webp",
+    "alt": "Menu Tijdzone ingesteld op America/New York met de schakelaar 24 uur aan, limoengroen omlijnd rechtsboven in de sessieklok van de Forex-markt",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "02",
+    "h3": "Lees de tijdlijn met 24-uurssessies",
+    "html": "<p>Elke gekleurde rij is één sessie (Sydney, Tokio, Londen, New York), getekend op een liniaal van 0–23 uur in de gekozen tijdzone, met de open- en sluitingstijden erbij op bredere schermen. De heldere lijn met een tijdlabel is nu; een gesloten sessie is gedimd en een sessie die over middernacht gaat, is in twee stukken gesplitst.</p>",
+    "img": "/anh/cong-cu/forex-market-hours-24-hour-session-timeline-1280.webp",
+    "alt": "Tijdlijn van 24 uur om 14:30 Londense tijd: Londen en New York helder, Sydney en Tokio gedimd, en Sydney om middernacht in twee stukken gesplitst",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "03",
+    "h3": "Zie welke markten nu open zijn",
+    "html": "<p>De vier sessiekaarten tonen <strong>De markt is open</strong> of <strong>De markt is gesloten</strong>, geven de lokale tijd in dat centrum met het GMT-verschil en tellen af naar de volgende wijziging met <strong>Sluit over</strong> of <strong>Opent over</strong>. Dat is het snelste antwoord op de vraag of de Forex-markt vandaag open is.</p>",
+    "img": "/anh/cong-cu/forex-market-hours-session-cards-open-closed-1280.webp",
+    "alt": "Vier sessiekaarten om 14:30 Londense tijd: Londen en New York tonen De markt is open met Sluit over, Sydney en Tokio tonen De markt is gesloten",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "04",
+    "h3": "Vind de drukste overlap",
+    "html": "<p>De strook <strong>Activiteit gedurende de dag</strong> verdeelt de dag in 96 balken van vijftien minuten: hogere balken betekenen een hoger mediaan tickvolume voor EURUSD en de gele balk is nu. Houd de muis boven een balk om het aandeel van de dagpiek te zien en hoeveel sessies er open zijn; de overlap Londen–New York (12:00–16:00 UTC in de noordelijke zomer, 13:00–17:00 UTC in de winter) is meestal het hoogste stuk.</p>",
+    "img": "/anh/cong-cu/forex-market-hours-activity-strip-overlap-1280.webp",
+    "alt": "Strook Activiteit gedurende de dag om 14:30 Londense tijd, met de gele balk voor nu midden in de hoge overlap Londen–New York",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "05",
+    "h3": "Bekijk de tabel met marktdetails",
+    "html": "<p><strong>Marktdetails</strong> toont 11 financiële centra: naast de vier hoofdsessies ook Hongkong, Shanghai, Shenzhen, Mumbai, Frankfurt, Zürich en Toronto. Elke rij toont de huidige tijd daar, de lokale werkuren, de status en een aftelling <strong>Resterend</strong> met een voortgangsbalk.</p>",
+    "img": "/anh/cong-cu/forex-market-hours-market-details-table-1280.webp",
+    "alt": "Tabel Marktdetails met 11 centra van Sydney tot Toronto, met huidige tijd, sessietijden, status en een aftelling Resterend",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "06",
+    "h3": "Controleer weekenden en zomertijd",
+    "html": "<p>Van vrijdag 17:00 tot zondag 17:00 New Yorkse tijd (21:00 UTC in de Amerikaanse zomer, 22:00 UTC in de Amerikaanse winter) tonen alle vier de kaarten <strong>De markt is gesloten</strong>, verschijnt onder de tabel een weekendmelding met het heropeningstijdstip en telt de kaart van Sydney af naar de wekelijkse opening. Zomertijd in Europa, de VS en Australië wordt toegepast op basis van de werkelijke datum, dus u hoeft zelf geen uur op te tellen of af te trekken.</p>",
+    "img": "/anh/cong-cu/forex-market-hours-weekend-closed-notice-1280.webp",
+    "alt": "Weergave op zaterdag: alle 11 centra tonen De markt is gesloten en de weekendmelding dat de markt zondag om 22:00 heropent is limoengroen omlijnd",
+    "w": "1280",
+    "h": "800"
+   }
+  ],
+  "tipsLabel": "Tips",
+  "tips": "<li>De klok volgt de interbancaire week die de meeste MT4/MT5-brokers hanteren: hij opent op zondag om 17:00 New Yorkse tijd (21:00 UTC in de Amerikaanse zomer, 22:00 UTC in de Amerikaanse winter) en sluit op vrijdag om 17:00 New Yorkse tijd. Op maandagochtend toont de kaart van Sydney daarom pas vanaf dat moment <strong>De markt is open</strong>, ook al starten de desks in Sydney tot twee uur eerder zolang Australië op zomertijd zit. Goud heropent ongeveer een uur later; controleer de contractspecificaties van uw broker voor de exacte minuten.</li><li>Feestdagen bij banken worden niet weggehaald: op Eerste Kerstdag of Thanksgiving kan een sessie nog steeds <strong>De markt is open</strong> tonen terwijl de liquiditeit zeer dun is.</li><li>Controleer vóór het traden van een overlap de <a href=\"/nl/tools/economic-calendar\">Economische kalender</a> voor de tijden van Amerikaanse publicaties. Voor een vaste tabel om te bewaren, zie <a href=\"/nl/forex-trading-hours-utc\">Forex-handelsuren in UTC</a>.</li>"
+ },
+ "tocTitle": "",
+ "article": "<nav class=\"bct-toc\" aria-label=\"Inhoud\">\n        <span class=\"bct-toc-t\">In deze gids</span>\n        <ol>\n          <li><a href=\"#sessions\">Wat zijn Forex-handelssessies?</a></li>\n          <li><a href=\"#open-now\">Is de Forex-markt nu open?</a></li>\n          <li><a href=\"#utc-hours\">Sessietijden in UTC</a></li>\n          <li><a href=\"#local-time\">De overlap Londen–New York in uw stad</a></li>\n          <li><a href=\"#best-hours\">Welke uren zijn het best om te traden?</a></li>\n          <li><a href=\"#dst\">Zomer- en wintertijd</a></li>\n          <li><a href=\"#thin-hours\">Wanneer is de markt het dunst?</a></li>\n          <li><a href=\"#pairs\">Welke paren passen bij welke sessie?</a></li>\n          <li><a href=\"#gold-hours\">Handelstijden van goud (XAU/USD)</a></li>\n          <li><a href=\"#killzones\">Wat zijn killzones?</a></li>\n          <li><a href=\"#weekend-gaps\">Weekendgaps</a></li>\n          <li><a href=\"#holidays\">Feestdagen bij banken</a></li>\n          <li><a href=\"#costs\">Hoe handelsuren uw kosten beïnvloeden</a></li>\n          <li><a href=\"#faq\">Veelgestelde vragen</a></li>\n        </ol>\n      </nav>\n\n      <h2 id=\"sessions\">Wat zijn Forex-handelssessies?</h2>\n      <p>De valutamarkt kent geen centrale beurs en geen openingsbel. Ze draait de klok rond van zondagavond tot vrijdagavond, omdat de handel van het ene financiële centrum naar het volgende gaat naarmate de dag westwaarts schuift: eerst opent <b>Sydney</b>, dan <b>Tokio</b>, dan <b>Londen</b> en ten slotte <b>New York</b>. Een “sessie” is gewoon de werkdag van de dealingdesks in dat centrum.</p>\n      <p>U kunt op elk uur een order plaatsen, maar wie er aan de andere kant zit, verandert de hele dag door volledig. Volgens het driejaarlijkse onderzoek van de Bank voor Internationale Betalingen (BIS) verwerkt <b>alleen Londen al ongeveer een derde van de wereldwijde FX-omzet</b>, met New York op de tweede plaats. Daarom zijn de uren waarop die twee centra allebei aan het werk zijn belangrijker dan elk ander deel van de dag.</p>\n\n      <h2 id=\"open-now\">Is de Forex-markt nu open?</h2>\n      <p>Op elke werkdag: ja. De Forex-markt handelt de klok rond van <b>zondagavond UTC tot vrijdag 17:00 New Yorkse tijd</b> en sluit alleen voor het weekend. Om dit precies nu te controleren, kijkt u naar de vier sessiekaarten bovenaan de pagina: een kaart met <b>De markt is open</b> handelt nu en de regel <b>Sluit over</b> of <b>Opent over</b> telt af naar de volgende wijziging. Als alle vier de kaarten <b>De markt is gesloten</b> tonen en onder de tabel een weekendmelding verschijnt, is de markt gesloten tot zondag 17:00 New Yorkse tijd, wat in Azië maandagochtend is.</p>\n      <p>De meeste brokers laten hun handelsweek lopen van zondag ongeveer 17:00 New Yorkse tijd tot vrijdag 17:00 New Yorkse tijd, dus de wekelijkse opening en sluiting vallen op dezelfde lokale kloktijd – de ene op zondag of maandag, de andere op vrijdag of zaterdag. Hier is dat venster in populaire handelstijdzones:</p>\n      <div class=\"bct-tw\">\n        <table class=\"bct-t2\">\n          <thead><tr><th>Stad</th><th>Handelsweek – Europese/Amerikaanse zomertijd</th><th>Handelsweek – Europese/Amerikaanse wintertijd</th></tr></thead>\n          <tbody>\n            <tr><td>UTC</td><td>zo 21:00 – vr 21:00</td><td>zo 22:00 – vr 22:00</td></tr>\n            <tr><td>New York</td><td>zo 17:00 – vr 17:00</td><td>zo 17:00 – vr 17:00</td></tr>\n            <tr><td>Londen</td><td>zo 22:00 – vr 22:00</td><td>zo 22:00 – vr 22:00</td></tr>\n            <tr><td>Frankfurt (Duitsland)</td><td>zo 23:00 – vr 23:00</td><td>zo 23:00 – vr 23:00</td></tr>\n            <tr><td>Lagos (Nigeria)</td><td>zo 22:00 – vr 22:00</td><td>zo 23:00 – vr 23:00</td></tr>\n            <tr><td>Johannesburg (Zuid-Afrika)</td><td>zo 23:00 – vr 23:00</td><td>ma 00:00 – za 00:00</td></tr>\n            <tr><td>Dubai (VAE)</td><td>ma 01:00 – za 01:00</td><td>ma 02:00 – za 02:00</td></tr>\n            <tr><td>Mumbai (India)</td><td>ma 02:30 – za 02:30</td><td>ma 03:30 – za 03:30</td></tr>\n            <tr><td>Kuala Lumpur / Singapore</td><td>ma 05:00 – za 05:00</td><td>ma 06:00 – za 06:00</td></tr>\n            <tr><td>Tokio</td><td>ma 06:00 – za 06:00</td><td>ma 07:00 – za 07:00</td></tr>\n            <tr><td>Sydney</td><td>ma 07:00 – za 07:00</td><td>ma 09:00 – za 09:00</td></tr>\n          </tbody>\n        </table>\n      </div>\n      <p>De klok hierboven gebruikt precies dit venster: geen enkele sessie telt als open vóór zondag 17:00 New Yorkse tijd of na vrijdag 17:00 New Yorkse tijd. De desks van Sydney starten op maandag om 07:00 Sydneytijd, wat van oktober tot begin april, terwijl Sydney op zomertijd zit, zondag 20:00 UTC is – een tot twee uur vóórdat de interbancaire week opent en brokers koersen streamen. Op die maandagochtenden toont de klok Sydney daarom openen samen met de week, om 08:00 of 09:00 Sydneytijd. In de weken waarin de klok wordt verzet, verschuift de tabel ook: de rijen van Londen en Frankfurt lopen een uur eerder van half tot eind maart en in de laatste week van oktober, en Sydney toont 08:00 van begin oktober tot begin november en van half maart tot begin april. Exacte afkappunten verschillen ook enkele minuten per broker, dus controleer de contractspecificaties van uw platform voordat u op maandagochtend een order plaatst.</p>\n      <figure class=\"bct-figure\"><img src=\"/anh/cong-cu/forex-market-hours-sunday-weekly-open-countdown-1280.webp\" width=\"1280\" height=\"685\" alt=\"Forex-sessieklok om 21:30 UTC op een zondag: de kaart van Sydney, limoengroen omlijnd, toont De markt is gesloten en Opent over 00:30:00 terwijl het in Sydney 08:30 is\"><figcaption>Op zondag 15 november 2026 om 21:30 UTC is het in Sydney al maandag 08:30, maar de kaart toont nog steeds De markt is gesloten en telt af naar de wekelijkse opening van 22:00 UTC.</figcaption></figure>\n\n      <h2 id=\"utc-hours\">Sessietijden in UTC</h2>\n      <p>Elke sessie opent het hele jaar op hetzelfde lokale uur. Wat verschuift, is het verschil tussen dat centrum en UTC, omdat Europa, de VS en Australië op verschillende data zomertijd hanteren. De twee toestanden die u het grootste deel van het jaar ziet:</p>\n      <div class=\"bct-tw\">\n        <table class=\"bct-t2\">\n          <thead><tr><th>Sessie</th><th>UTC – Europese/Amerikaanse zomertijd</th><th>UTC – Europese/Amerikaanse wintertijd</th></tr></thead>\n          <tbody>\n            <tr><td>Sydney</td><td>21:00 – 06:00</td><td>20:00 – 05:00</td></tr>\n            <tr><td>Tokio</td><td>00:00 – 09:00</td><td>00:00 – 09:00</td></tr>\n            <tr><td>Londen</td><td>07:00 – 16:00</td><td>08:00 – 17:00</td></tr>\n            <tr><td>New York</td><td>12:00 – 21:00</td><td>13:00 – 22:00</td></tr>\n          </tbody>\n        </table>\n      </div>\n      <p>De overlappen die ertoe doen, ook in UTC: <b>Londen – New York</b> loopt van <b>12:00 – 16:00</b> in de zomer en <b>13:00 – 17:00</b> in de winter; <b>Tokio – Londen</b> is een korte <b>07:00 – 09:00</b> (08:00 – 09:00 in de winter); <b>Sydney – Tokio</b> beslaat <b>00:00 – 06:00</b> (00:00 – 05:00 in de winter).</p>\n      <p class=\"bct-tip\">⚠️ Deze tabel is een <b>vereenvoudiging</b>. Australië schakelt in de tegenovergestelde richting van Europa en de omschakeldata in Europa, de VS en Australië liggen weken uit elkaar – in die weken komt het werkelijke schema met geen van beide kolommen overeen (rond half maart loopt de overlap Londen – New York op tot vijf uur). Op maandagen begint de rij van Sydney bovendien bij de wekelijkse opening, zondag 21:00 of 22:00 UTC, dus de 20:00 UTC in de winterkolom geldt niet voor de eerste sessie van de week. <b>De tijdlijn bovenaan deze pagina is de nauwkeurige</b>: die rekent vanaf de werkelijke datum, in elke tijdzone die u kiest.</p>\n      <p>Voor een vaste referentie om te bewaren – elke sessie in detail, tijden van Amerikaanse datapublicaties in UTC en de data van de klokwijzigingen in 2026 – zie <a href=\"/nl/forex-trading-hours-utc\">Forex-handelsuren in UTC</a>. Deze pagina is de live klok; die gids is de tabel om op te slaan.</p>\n\n      <h2 id=\"local-time\">De overlap Londen–New York in uw stad</h2>\n      <p>Het nuttigste venster van de dag, omgerekend naar lokale tijd in grote handelssteden. Kies uw stad, of stel in de tool hierboven uw eigen tijdzone in voor elke sessie, niet alleen deze:</p>\n      <div class=\"bct-tw\">\n        <table class=\"bct-t2\">\n          <thead><tr><th>Stad</th><th>Lokale tijd – Europese/Amerikaanse zomer</th><th>Lokale tijd – Europese/Amerikaanse winter</th></tr></thead>\n          <tbody>\n            <tr><td>Londen</td><td>13:00 – 17:00</td><td>13:00 – 17:00</td></tr>\n            <tr><td>Frankfurt</td><td>14:00 – 18:00</td><td>14:00 – 18:00</td></tr>\n            <tr><td>Johannesburg</td><td>14:00 – 18:00</td><td>15:00 – 19:00</td></tr>\n            <tr><td>Dubai</td><td>16:00 – 20:00</td><td>17:00 – 21:00</td></tr>\n            <tr><td>Mumbai</td><td>17:30 – 21:30</td><td>18:30 – 22:30</td></tr>\n            <tr><td>Singapore</td><td>20:00 – 00:00</td><td>21:00 – 01:00</td></tr>\n            <tr><td>Hongkong</td><td>20:00 – 00:00</td><td>21:00 – 01:00</td></tr>\n            <tr><td>Tokio</td><td>21:00 – 01:00</td><td>22:00 – 02:00</td></tr>\n            <tr><td>Sydney</td><td>22:00 – 02:00</td><td>00:00 – 04:00</td></tr>\n            <tr><td>New York</td><td>08:00 – 12:00</td><td>08:00 – 12:00</td></tr>\n            <tr><td>São Paulo</td><td>09:00 – 13:00</td><td>10:00 – 14:00</td></tr>\n          </tbody>\n        </table>\n      </div>\n      <p>Lees het als een ruwe aanwijzing waar het venster in uw dag valt: een middagblok voor Europa en Afrika, de ochtend voor Amerika en de avond of late nacht voor Azië en Australië. Steden met hun eigen zomertijd – Sydney, São Paulo – verschuiven een uur op hun eigen data, dus de tijdlijn hierboven is de betrouwbare bron in overgangsweken.</p>\n      <p>Hebt u een hele Londense of New Yorkse sessie nodig in plaats van alleen de overlap? Hier staan beide in lokale tijd voor nog enkele handelscentra. In Duitsland bijvoorbeeld loopt de New Yorkse sessie het grootste deel van het jaar van <b>14:00 – 23:00</b>:</p>\n      <div class=\"bct-tw\">\n        <table class=\"bct-t2\">\n          <thead><tr><th>Stad</th><th>Londen – zomer</th><th>Londen – winter</th><th>New York – zomer</th><th>New York – winter</th></tr></thead>\n          <tbody>\n            <tr><td>Frankfurt (Duitsland)</td><td>09:00 – 18:00</td><td>09:00 – 18:00</td><td>14:00 – 23:00</td><td>14:00 – 23:00</td></tr>\n            <tr><td>Lagos (Nigeria)</td><td>08:00 – 17:00</td><td>09:00 – 18:00</td><td>13:00 – 22:00</td><td>14:00 – 23:00</td></tr>\n            <tr><td>Johannesburg (Zuid-Afrika)</td><td>09:00 – 18:00</td><td>10:00 – 19:00</td><td>14:00 – 23:00</td><td>15:00 – 00:00</td></tr>\n            <tr><td>Dubai (VAE)</td><td>11:00 – 20:00</td><td>12:00 – 21:00</td><td>16:00 – 01:00</td><td>17:00 – 02:00</td></tr>\n            <tr><td>Mumbai (India)</td><td>12:30 – 21:30</td><td>13:30 – 22:30</td><td>17:30 – 02:30</td><td>18:30 – 03:30</td></tr>\n            <tr><td>Kuala Lumpur / Singapore</td><td>15:00 – 00:00</td><td>16:00 – 01:00</td><td>20:00 – 05:00</td><td>21:00 – 06:00</td></tr>\n          </tbody>\n        </table>\n      </div>\n      <p>“Zomer” en “winter” betekenen Europese/Amerikaanse zomer- en wintertijd. In de weken waarin de VS en Europa uit de pas lopen (half tot eind maart en de laatste week van oktober) begint de New Yorkse sessie op Europese klokken een uur eerder – 13:00 – 22:00 in Duitsland. Steden zonder zomertijd volgen voor de New Yorkse sessie de Amerikaanse data (zomerkolom van half maart tot begin november) en voor Londen de Britse data (eind maart tot eind oktober).</p>\n\n      <h2 id=\"best-hours\">Welke uren zijn het best om te traden?</h2>\n      <p>Niet elk uur is gelijk. Wanneer <b>twee sessies overlappen</b>, zijn er veel meer deelnemers actief, worden orderboeken dieper en worden spreads meestal krapper – dus elke trade kost u minder om uit te voeren. Daarom is de activiteitsbalk bovenaan de pagina een blik waard voordat u instapt.</p>\n      <figure class=\"bct-figure\"><img src=\"/anh/cong-cu/forex-market-hours-london-new-york-overlap-utc-1280.webp\" width=\"1280\" height=\"916\" alt=\"Sessietijdlijn in UTC om 13:30 op een dinsdag in juli: Londen 07:00 – 16:00 en New York 12:00 – 21:00 zijn allebei open, met de hoogste activiteitsbalken waar ze overlappen\"><figcaption>13:30 UTC op dinsdag 14 juli 2026: Londen en New York zijn allebei open en de activiteitsstrook piekt over hun overlap van 12:00 – 16:00 UTC.</figcaption></figure>\n      <ul>\n        <li><b>Londen – New York</b> (12:00 – 16:00 UTC in de zomer, 13:00 – 17:00 in de winter) is het drukste venster van de dag en draagt het grootste deel van het dagvolume. Amerikaanse economische publicaties om 12:30 of 13:30 UTC vallen erin.</li>\n        <li><b>Tokio – Londen</b> (07:00 – 09:00 UTC) is de overdracht van Azië naar Europa: de volatiliteit trekt aan en de Aziatische range wordt hier vaak doorbroken.</li>\n        <li><b>Sydney – Tokio</b> (00:00 – 06:00 UTC) is de Aziatische sessie: meestal rustiger, met smallere ranges – beter geschikt voor range trading dan voor trendvolgen.</li>\n      </ul>\n      <p>Eén ding moet eerlijk gezegd worden: <b>het “beste” uur is het uur dat past bij hoe u tradet</b>, niet het meest volatiele. Scalpers hebben diepte en krappe spreads nodig, dus zij kiezen de overlappen; range traders geven de voorkeur aan de rustigere Aziatische sessie; en als u posities dagenlang aanhoudt, maakt uw instapuur nauwelijks uit.</p>\n      <p>De meeste belangrijke Amerikaanse data, waaronder <a href=\"/nl/what-is-nonfarm-payrolls-how-to-read-nfp\">Non-Farm Payrolls</a> en CPI, wordt om 08:30 New Yorkse tijd gepubliceerd – 12:30 UTC in de Amerikaanse zomer en 13:30 UTC in de winter – midden in de overlap Londen – New York. Bekijk de publicatietijden van elke week in de <a href=\"/nl/tools/economic-calendar\">Economische kalender</a> en lees, als u scalpt, <a href=\"/nl/what-is-scalping-strategies\">wat scalping is</a> voordat u een venster kiest.</p>\n\n      <h2 id=\"dst\">Zomer- en wintertijd – waarom het schema verschuift</h2>\n      <p>Financiële centra openen het hele jaar om 8 uur ’s ochtends hun eigen tijd. Wat verandert, is <b>de afstand tussen hun klok en de uwe</b>. Het VK en de EU gaan op de laatste zondag van maart over op zomertijd en op de laatste zondag van oktober weer terug; de VS begint op de tweede zondag van maart en eindigt op de eerste zondag van november; en <b>Australië loopt de andere kant op</b>, omdat de zomer daar de winter van het noordelijk halfrond is. Japan, China, India, Singapore en de Golfstaten hanteren helemaal geen zomertijd.</p>\n      <p>In de praktijk betekent dit dat de sessies van Londen en New York van eind oktober tot half maart <b>een uur later in UTC</b> aankomen en de rest van het jaar een uur eerder. Sydney doet het tegenovergestelde. Tokio is de enige grote sessie die nooit verschuift. De tool hierboven regelt dat allemaal – u hoeft niet zelf te rekenen.</p>\n\n      <h2 id=\"thin-hours\">Wanneer is de markt het dunst?</h2>\n      <p>De Forex-markt draait continu, maar elke dag is er een stuk waarin vrijwel alleen Sydney – het kleinste van de vier centra – open is: ruwweg <b>21:00 – 00:00 UTC</b> in de noordelijke zomer en <b>22:00 – 00:00 UTC</b> in de winter, nadat New York sluit en voordat Tokio erbij komt.</p>\n      <figure class=\"bct-figure\"><img src=\"/anh/cong-cu/forex-market-hours-thin-hours-sydney-only-1280.webp\" width=\"1280\" height=\"685\" alt=\"Forex-sessieklok om 22:30 UTC op een dinsdag in november: alleen de kaart van Sydney toont De markt is open en de activiteitsbalk voor nu zit bij het dalpunt van de dag\"><figcaption>22:30 UTC op dinsdag 10 november 2026: New York sloot om 22:00, Tokio opent om middernacht en Sydney is de enige sessie die handelt.</figcaption></figure>\n      <p>De liquiditeit is daar dun, spreads lopen op en de koers kan springen bij één grote order. Als u pending orders of krappe stops dicht bij de koers laat staan, is dit het moment waarop ze het meest waarschijnlijk worden geraakt. Veel professionals openen in dat venster simpelweg geen nieuwe posities. De dagelijkse rollover van brokers, waarbij swap wordt berekend, valt ook op de sluiting van New York.</p>\n\n      <h2 id=\"pairs\">Welke paren passen bij welke sessie?</h2>\n      <p>Een paar is meestal het actiefst terwijl het financiële centrum achter de valuta open is. Een snelle manier om ze te koppelen:</p>\n      <div class=\"bct-tw\">\n        <table class=\"bct-t2\">\n          <thead><tr><th>Sessie</th><th>Meest actief</th><th>Karakter</th></tr></thead>\n          <tbody>\n            <tr><td>Sydney / Tokio</td><td>AUD/USD, NZD/USD, USD/JPY, AUD/JPY</td><td>Smalle ranges, vaak zijwaarts</td></tr>\n            <tr><td>Londen</td><td>EUR/USD, GBP/USD, EUR/GBP, XAU/USD</td><td>Hoge volatiliteit, bepaalt de dagtrend</td></tr>\n            <tr><td>New York</td><td>USD/CAD, USD/JPY, EUR/USD, XAU/USD</td><td>Reageert op Amerikaanse economische data</td></tr>\n          </tbody>\n        </table>\n      </div>\n      <p>Goud (XAU/USD) is een bijzonder geval: het beweegt nauwelijks tijdens de Aziatische sessie, trekt aan zodra Londen binnen is en is het sterkst tijdens de overlap Londen – New York.</p>\n\n      <h2 id=\"gold-hours\">Wanneer opent en sluit goud (XAU/USD)?</h2>\n      <p>Spotgoud volgt de valutaweek niet precies. Bij de meeste brokers volgt XAU/USD het schema van de CME-goudfutures: het heropent om ongeveer <b>18:00 New Yorkse tijd op zondag</b>, een uur na de valutaparen, pauzeert elke handelsdag ongeveer een uur van <b>17:00 tot 18:00 New Yorkse tijd</b> en sluit voor het weekend op vrijdag om 17:00 New Yorkse tijd. In UTC:</p>\n      <div class=\"bct-tw\">\n        <table class=\"bct-t2\">\n          <thead><tr><th>Goud (XAU/USD)</th><th>Amerikaanse zomertijd (half maart – begin november)</th><th>Amerikaanse wintertijd (begin november – half maart)</th></tr></thead>\n          <tbody>\n            <tr><td>Wekelijkse opening</td><td>zondag 22:00 UTC</td><td>zondag 23:00 UTC</td></tr>\n            <tr><td>Dagelijkse pauze</td><td>21:00 – 22:00 UTC</td><td>22:00 – 23:00 UTC</td></tr>\n            <tr><td>Wekelijkse sluiting</td><td>vrijdag 21:00 UTC</td><td>vrijdag 22:00 UTC</td></tr>\n          </tbody>\n        </table>\n      </div>\n      <p>In lokale tijd heropent goud op maandag om 06:00 in Maleisië en Singapore tijdens de Amerikaanse zomer en om 07:00 tijdens de Amerikaanse winter, met de dagelijkse pauze om 05:00 – 06:00 of 06:00 – 07:00. In Duitsland heropent het het grootste deel van het jaar om middernacht tussen zondag en maandag en in India op maandag om 03:30 of 04:30. De exacte minuten verschillen per broker, dus bevestig ze in de contractspecificaties van uw platform.</p>\n      <p>Goud is het rustigst in de Aziatische sessie en het actiefst vanaf de opening van Londen tot en met de overlap Londen – New York, vooral rond Amerikaanse data om 08:30 New Yorkse tijd. Om te berekenen hoeveel margin een goudpositie nodig heeft voordat u de grootte bepaalt, zie <a href=\"/nl/how-to-calculate-margin-forex-xauusd\">hoe u de margin berekent bij Forex en XAU/USD</a>.</p>\n\n      <h2 id=\"killzones\">Wat zijn killzones en wanneer vallen ze?</h2>\n      <p><b>Killzone</b> is een term uit de ICT-school voor de smalle vensters aan het begin van de sessies van Londen en New York – wanneer de institutionele orderstroom het zwaarst is en de koers vaak omkeert of stops opzoekt. Ze worden gedefinieerd <b>in New Yorkse tijd</b>, dus in UTC verschuiven ze mee met de Amerikaanse zomertijd:</p>\n      <ul>\n        <li><b>Londense killzone</b> – 02:00 – 05:00 New Yorkse tijd, d.w.z. <b>06:00 – 09:00 UTC</b> in de Amerikaanse zomer en 07:00 – 10:00 UTC in de winter.</li>\n        <li><b>New Yorkse killzone</b> – 07:00 – 10:00 New Yorkse tijd, d.w.z. <b>11:00 – 14:00 UTC</b> in de Amerikaanse zomer en 12:00 – 15:00 UTC in de winter.</li>\n      </ul>\n      <p>Dit is <b>de conventie van één school</b>, geen uren die door een beurs worden gepubliceerd. Hun waarde is dat ze u dwingen binnen een liquide venster te traden in plaats van de hele dag lukraak in te stappen – het label zelf laat geen trade winnen.</p>\n\n      <h2 id=\"weekend-gaps\">Weekendgaps: waarom de koers springt bij de opening op zondag</h2>\n      <p>De markt sluit wanneer New York op vrijdag om 17:00 New Yorkse tijd klaar is – 21:00 UTC in de zomer, 22:00 UTC in de winter – en heropent op zondag op hetzelfde uur, 17:00 New Yorkse tijd, terwijl in Sydney de maandagochtend begint. De exacte afkaptijden verschillen licht per broker. Gedurende die twee dagen gebeurt er nog steeds nieuws: verkiezingen, uitspraken van centrale banken, geopolitieke gebeurtenissen. De koers kan niet geleidelijk reageren, dus hij <b>springt in één keer</b> bij de heropening – dat is een gap.</p>\n      <p>Dit raakt direct het risicobeheer: <b>een stop-loss beschermt u niet over een gap heen</b>, omdat hij wordt uitgevoerd tegen de koers bij de heropening, niet tegen de koers die u hebt ingesteld. Houdt u over het weekend posities aan, verklein dan de grootte dienovereenkomstig – of sluit vóórdat de markt rust.</p>\n      <p>Om te verkleinen zonder te gokken, berekent de <a href=\"/nl/tools/position-size-calculator\">Calculator voor positiegrootte</a> de lotgrootte voor het bedrag dat u wilt riskeren.</p>\n\n      <h2 id=\"holidays\">Feestdagen bij banken maken de markt dunner</h2>\n      <p>De sessietijden op deze pagina beschrijven een normale week. Wanneer een financieel centrum vrij is, is die sessie vrijwel leeg: het volume zakt, spreads lopen op en de volatiliteit verdwijnt, ook al blijven de koersen stromen. De belangrijkste: <b>Kerstmis en Nieuwjaarsdag</b> (bijna overal), <b>Goede Vrijdag en Tweede Paasdag</b> (VK en Europa), <b>Thanksgiving</b> (VS, vierde donderdag van november), de <b>Amerikaanse Onafhankelijkheidsdag</b>, de <b>Britse bankholidays</b> in mei en augustus, <b>Golden Week</b> (Japan, begin mei) en <b>Maannieuwjaar</b> (China, Hongkong, Singapore). Een Amerikaanse of Britse feestdag alleen is genoeg om de overlap Londen – New York voor die dag plat te maken.</p>\n\n      <h2 id=\"costs\">Hoe beïnvloeden handelsuren uw kosten?</h2>\n      <p>Spreads lopen op wanneer de markt dun is – vroeg in de Aziatische sessie of vlak nadat New York sluit. Dan instappen betekent meer betalen voor dezelfde trade. Een liquide venster kiezen verlaagt uw kosten zonder dat uw strategie verandert.</p>\n      <p>Er is nog één kostenpost die de meeste traders over het hoofd zien: de spread en commissie die u uw broker al hebt betaald. Op welk uur u ook tradet, een deel daarvan <b>komt via BackComTrader als rebate bij u terug</b> – en voor een actieve trader overtreft het jaarbedrag het spreadverschil tussen het ene venster en het andere ruimschoots.</p>\n      <p>Om te zien wat de spread u kost bij één trade, leest u <a href=\"/nl/what-is-forex-spread\">wat een Forex-spread is</a>; om rebatetarieven per broker te vergelijken, gebruikt u de <a href=\"/nl/so-sanh-hoan-phi-cac-san\">rebatevergelijkingstabel</a>.</p>\n\n      <h2 id=\"faq\">Veelgestelde vragen</h2>\n      <div class=\"bct-faq\">\n        <details class=\"bct-qa\"><summary>Wanneer opent en sluit de Forex-markt?</summary><div>De Forex-week opent op zondag om 17:00 New Yorkse tijd en sluit op vrijdag om 17:00 New Yorkse tijd: op beide dagen 21:00 UTC in de Amerikaanse zomer (half maart tot begin november) en 22:00 UTC in de Amerikaanse winter. De maandagochtendsessie van Sydney begint met die wekelijkse opening en brokers bepalen zelf hun exacte afkappunten.</div></details><details class=\"bct-qa\"><summary>Wat is de beste tijd om Forex te traden?</summary><div>De overlap van Londen en New York, 12:00 tot 16:00 UTC in de noordelijke zomer en 13:00 tot 17:00 UTC in de winter, heeft de diepste liquiditeit en de krapste spreads van de dag. Dat is de middag in Europa, de ochtend in Amerika en de avond in Azië. Gebruik de tool bovenaan deze pagina om het in uw eigen tijdzone te zien.</div></details><details class=\"bct-qa\"><summary>Waarom veranderen de sessietijden twee keer per jaar?</summary><div>Omdat het VK, de EU, de VS en Australië op verschillende data zomertijd hanteren, terwijl Japan, China, India, Singapore en de Golfstaten dat niet doen. De centra openen nog steeds om 8 uur hun tijd; alleen de afstand tot UTC en tot uw klok verandert. De tool regelt de omrekening automatisch.</div></details><details class=\"bct-qa\"><summary>Welke uren moet ik vermijden?</summary><div>Ruwweg 21:00 tot 00:00 UTC, nadat New York sluit en voordat Tokio opent, is het dunste deel van de dag: spreads lopen op, de koers springt snel en krappe stops worden geraakt. Grote feestdagen in de VS, het VK, Japan en China hebben hetzelfde effect.</div></details><details class=\"bct-qa\"><summary>Is het de moeite waard om in de Aziatische sessie te traden?</summary><div>Ja, maar het past bij een andere stijl. De Aziatische sessie heeft smalle ranges en beweegt vaak zijwaarts, wat beter past bij range trading dan bij trendvolgen. Paren met JPY, AUD en NZD zijn daar het actiefst.</div></details><details class=\"bct-qa\"><summary>Volgt deze tool mijn eigen tijdzone?</summary><div>Ja. Hij gebruikt standaard de tijdzone van uw apparaat en u kunt op elk moment naar een andere overschakelen. Alle berekeningen draaien in uw browser, zomertijd inbegrepen, dus wat u ziet is de werkelijke tijd op het moment dat u de pagina opent.</div></details><details class=\"bct-qa\"><summary>Gelden sessietijden ook voor goud en crypto?</summary><div>Voor goud wel: XAU/USD is vrijwel vlak tijdens de Aziatische sessie en beweegt zodra Londen opent. Crypto handelt 24/7 en sluit dus nooit, maar het volume neemt tijdens de sessies van Londen en New York toch merkbaar toe.</div></details><details class=\"bct-qa\"><summary>Is de Forex-markt vandaag open?</summary><div>Van maandag tot en met vrijdag: ja, de markt handelt de klok rond van zondag 17:00 New Yorkse tijd tot vrijdag 17:00 New Yorkse tijd, wat 21:00 UTC is in de Amerikaanse zomer en 22:00 UTC in de Amerikaanse winter. Op zaterdag en het grootste deel van zondag is hij gesloten. Om nu te controleren, kijkt u naar de vier sessiekaarten bovenaan deze pagina: een kaart met De markt is open handelt en de aftelling toont wanneer die sluit.</div></details><details class=\"bct-qa\"><summary>Wat zijn de handelstijden van goud (XAU/USD)?</summary><div>Bij de meeste brokers handelt spotgoud van ongeveer zondag 18:00 New Yorkse tijd tot vrijdag 17:00 New Yorkse tijd, met een dagelijkse pauze van ongeveer een uur van 17:00 tot 18:00 New Yorkse tijd, naar het voorbeeld van de CME-goudfutures. In UTC is de wekelijkse opening zondag 22:00 in de Amerikaanse zomer en 23:00 in de Amerikaanse winter. De exacte minuten verschillen per broker, dus controleer de contractspecificaties van uw platform.</div></details>      </div>",
+ "articleNested": true,
+ "app": {
+  "eyebrow": "BackComTrader-app",
+  "title": "Volg uw rebates elke dag",
+  "text": "Elke rebate is zichtbaar per broker en per dag. Beheer uw wallet en opnames op één plek.",
+  "cta": "Open de BackComTrader-app",
+  "href": "/app/register"
+ },
+ "more": {
+  "title": "Meer tools",
+  "items": [
+   {
+    "href": "/nl/tools/position-size-calculator",
+    "label": "Calculator voor positiegrootte",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h12v18H6z\"></path><path d=\"M9 7h6\"></path><path d=\"M9 11h.01\"></path><path d=\"M12 11h.01\"></path><path d=\"M15 11h.01\"></path><path d=\"M9 14.5h.01\"></path><path d=\"M12 14.5h.01\"></path><path d=\"M15 14.5h.01\"></path><path d=\"M9 18h6\"></path></svg>"
+   },
+   {
+    "href": "/nl/tools/economic-calendar",
+    "label": "Economische kalender",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v15H4z\"></path><path d=\"M8 3v4\"></path><path d=\"M16 3v4\"></path><path d=\"M4 10h16\"></path><path d=\"M8 14h3\"></path><path d=\"M8 17h6\"></path></svg>"
+   },
+   {
+    "href": "/nl/tools/candlestick-patterns",
+    "label": "Candlestickpatronen",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 3v3\"></path><path d=\"M8 15v6\"></path><path d=\"M16 4v5\"></path><path d=\"M16 17v3\"></path><path d=\"M5 6h6v9H5z\"></path><path d=\"M13 9h6v8h-6z\"></path></svg>"
+   },
+   {
+    "href": "/nl/tools/fear-greed-index",
+    "label": "Fear & Greed-index",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 17a8 8 0 1 1 16 0\"></path><path d=\"M12 17l4-5\"></path><path d=\"M4 17h2\"></path><path d=\"M18 17h2\"></path></svg>"
+   },
+   {
+    "href": "/nl/so-sanh-hoan-phi-cac-san",
+    "label": "Broker-rebates vergelijken",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"></path><path d=\"M6 17v-6\"></path><path d=\"M11 17V6\"></path><path d=\"M16 17v-9\"></path><path d=\"M20 17v-3\"></path></svg>"
+   },
+   {
+    "href": "/nl/tools/account-checker",
+    "label": "Accountcontrole",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>"
+   }
+  ],
+  "all": {
+   "label": "Alle tools bekijken",
+   "href": "/nl/tools"
+  }
+ },
+ "toc": {
+  "label": "Inhoudsopgave",
+  "items": [
+   {
+    "href": "#how-to-use",
+    "label": "Zo gebruikt u de klok met openingstijden van de Forex-markt"
+   },
+   {
+    "href": "#sessions",
+    "label": "Wat zijn Forex-handelssessies?"
+   },
+   {
+    "href": "#open-now",
+    "label": "Is de Forex-markt nu open?"
+   },
+   {
+    "href": "#utc-hours",
+    "label": "Sessietijden in UTC"
+   },
+   {
+    "href": "#local-time",
+    "label": "De overlap Londen–New York in uw stad"
+   },
+   {
+    "href": "#best-hours",
+    "label": "Welke uren zijn het best om te traden?"
+   },
+   {
+    "href": "#dst",
+    "label": "Zomer- en wintertijd – waarom het schema verschuift"
+   },
+   {
+    "href": "#thin-hours",
+    "label": "Wanneer is de markt het dunst?"
+   },
+   {
+    "href": "#pairs",
+    "label": "Welke paren passen bij welke sessie?"
+   },
+   {
+    "href": "#gold-hours",
+    "label": "Wanneer opent en sluit goud (XAU/USD)?"
+   },
+   {
+    "href": "#killzones",
+    "label": "Wat zijn killzones en wanneer vallen ze?"
+   },
+   {
+    "href": "#weekend-gaps",
+    "label": "Weekendgaps: waarom de koers springt bij de opening op zondag"
+   },
+   {
+    "href": "#holidays",
+    "label": "Feestdagen bij banken maken de markt dunner"
+   },
+   {
+    "href": "#costs",
+    "label": "Hoe beïnvloeden handelsuren uw kosten?"
+   },
+   {
+    "href": "#faq",
+    "label": "Veelgestelde vragen"
+   }
+  ]
+ }
+}

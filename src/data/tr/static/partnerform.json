@@ -1,0 +1,60 @@
+{
+ "copy": {
+  "locale": "tr",
+  "legend": "Siz Kimsiniz?",
+  "types": [
+   {
+    "key": "kol",
+    "label": "KOL / İçerik Üreticisi"
+   },
+   {
+    "key": "community",
+    "label": "Topluluk Sahibi"
+   },
+   {
+    "key": "ib",
+    "label": "IB / Sub-IB"
+   },
+   {
+    "key": "edu",
+    "label": "Eğitmen"
+   },
+   {
+    "key": "other",
+    "label": "Diğer"
+   }
+  ],
+  "name": "Ad Soyad",
+  "namePh": "Ahmet Yılmaz",
+  "email": "E-posta",
+  "emailPh": "you@email.com",
+  "phone": "Telefon Numarası",
+  "phonePh": "+1 555 123 4567",
+  "telegram": "Telegram (Varsa)",
+  "telegramPh": "@username",
+  "submit": "Başvuruyu Gönder",
+  "sending": "Gönderiliyor…",
+  "note": [
+   "Verilerinizi nasıl işlediğimizi ",
+   {
+    "href": "/tr/privacy-policy",
+    "text": "Gizlilik Politikamızdan öğrenebilirsiniz"
+   },
+   "."
+  ],
+  "okTitle": "Başvurunuz Alındı",
+  "okText": "BackComTrader iş ortağı ekibi sizinle Telegram veya e-posta üzerinden iletişime geçecek.",
+  "okMore": [
+   "Daha hızlı yanıt mı istiyorsunuz? ",
+   {
+    "href": "/tr/go/telegram",
+    "text": "Telegram'dan @backcomtrader_vn hesabına yazın"
+   },
+   "."
+  ],
+  "errInvalid": "Lütfen adınızı, e-posta adresinizi ve telefon numaranızı kontrol edin.",
+  "errTooMany": "Az önce birkaç istek gönderdiniz. Birkaç dakika sonra tekrar deneyin veya Telegram'dan @backcomtrader_vn hesabına yazın.",
+  "errFailed": "Başvurunuz gönderilemedi. Lütfen tekrar deneyin veya Telegram'dan @backcomtrader_vn hesabına yazın.",
+  "exchangePrefix": "İş Ortağı"
+ }
+}

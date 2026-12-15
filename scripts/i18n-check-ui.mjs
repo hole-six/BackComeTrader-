@@ -12,11 +12,12 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { NEW_LANG_CODES } from '../src/config/langs.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const lang = process.argv[2]; const partial = process.argv.includes('--allow-partial');
 if (!lang || lang.startsWith('--')) { console.error('usage: i18n-check-ui.mjs <lang> [--allow-partial]'); process.exit(2); }
-if (!/^[a-z]{2,3}$/.test(lang) || lang === 'en' || lang === 'vi') { console.error(`"${lang}" is not a translated language code (ko fr id th ja ms ar pt uz hi ur bn am)`); process.exit(2); }
+if (!NEW_LANG_CODES.includes(lang)) { console.error(`"${lang}" is not a translated language code of src/config/langs.mjs (${NEW_LANG_CODES.join(' ')})`); process.exit(2); }
 
 const STRUCT_RE = /\.(href|rel|icon|img|logo|target|path|ctaHref|contactHref)$/; // keep in sync with src/lib/i18n.mjs
 const BRANDS = ['BackComTrader', 'Backcom.io', 'Backcom', 'Exness', 'XM', 'Vantage', 'HFM', 'EC Markets', 'IC Markets', 'VT Markets', 'Ultima Markets', 'Tickmill', 'TMGM',

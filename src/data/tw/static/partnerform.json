@@ -1,0 +1,60 @@
+{
+ "copy": {
+  "locale": "tw",
+  "legend": "您的身分",
+  "types": [
+   {
+    "key": "kol",
+    "label": "KOL／創作者"
+   },
+   {
+    "key": "community",
+    "label": "社群經營者"
+   },
+   {
+    "key": "ib",
+    "label": "IB／Sub-IB"
+   },
+   {
+    "key": "edu",
+    "label": "交易教育者"
+   },
+   {
+    "key": "other",
+    "label": "其他"
+   }
+  ],
+  "name": "姓名",
+  "namePh": "王小明",
+  "email": "電子郵件",
+  "emailPh": "you@email.com",
+  "phone": "手機號碼",
+  "phonePh": "+1 555 123 4567",
+  "telegram": "Telegram（若有）",
+  "telegramPh": "@username",
+  "submit": "送出申請",
+  "sending": "傳送中…",
+  "note": [
+   "了解我們如何處理您的資料，請參閱",
+   {
+    "href": "/tw/privacy-policy",
+    "text": "隱私權政策"
+   },
+   "."
+  ],
+  "okTitle": "已收到您的申請",
+  "okText": "BackComTrader 合作夥伴團隊將透過 Telegram 或電子郵件與您聯絡。",
+  "okMore": [
+   "想更快獲得回覆？請傳訊息給 ",
+   {
+    "href": "/tw/go/telegram",
+    "text": "Telegram 上的 @backcomtrader_vn"
+   },
+   "."
+  ],
+  "errInvalid": "請檢查您的姓名、電子郵件與手機號碼。",
+  "errTooMany": "您剛才傳送了多次請求，請於幾分鐘後再試，或透過 Telegram 聯絡 @backcomtrader_vn。",
+  "errFailed": "無法送出，請再試一次，或透過 Telegram 聯絡 @backcomtrader_vn。",
+  "exchangePrefix": "合作夥伴"
+ }
+}

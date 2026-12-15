@@ -10,6 +10,8 @@ export { BRAND, brandHtml, brandText, SOCIAL, SOCIALS, SUPPORTED, VENUES, isSupp
 export default async () => [];
 
 export const esc = (s = '') => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// for attributes written with single quotes (data-*='{json}'): an apostrophe in translated copy (tr, fr, it ...) must not end the value
+export const escq = (s = '') => esc(s).replace(/'/g, '&#39;');
 
 // Map a backcom.io asset URL (absolute or root-relative) to its local copy under /assets/img/home/.
 // Mirrors devtools/T1-assets.cjs#localFor. Foreign hosts are returned unchanged.

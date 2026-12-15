@@ -1,0 +1,210 @@
+{
+ "title": "Bugünkü Kripto Korku ve Açgözlülük Endeksi ve Geçmişi | BackComTrader",
+ "description": "Bugünkü kripto Korku ve Açgözlülük Endeksini CoinMarketCap'ten takip edin; Binance'te görünen endeksle aynıdır: yaklaşık her 15 dakikada güncellenen 0–100 ölçer ve 1 yıllık grafik.",
+ "crumbs": [
+  {
+   "label": "Ana Sayfa",
+   "href": "/tr"
+  },
+  {
+   "label": "Araçlar",
+   "href": "/tr/tools"
+  },
+  {
+   "label": "Bugünkü Kripto Korku ve Açgözlülük Endeksi",
+   "href": null
+  }
+ ],
+ "crumbAria": "Araçlar",
+ "h1": "Bugünkü Kripto Korku ve Açgözlülük Endeksi",
+ "badge": "",
+ "lead": "Binance'te gösterilen endeksle aynı olan, CoinMarketCap kaynaklı bugünkü kripto Korku ve Açgözlülük Endeksini canlı 0–100 ölçerde görün, dün, geçen hafta ve geçen ayla karşılaştırın ve 1 yıllık geçmiş grafiğine göz atın.",
+ "howto": {
+  "label": "Nasıl Kullanılır",
+  "href": "#how-to-use"
+ },
+ "toolAttr": "fear-greed",
+ "guide": {
+  "id": "how-to-use",
+  "h2": "Kripto Korku ve Açgözlülük Endeksi Nasıl Okunur",
+  "intro": [
+   "<p>Bu araç, kripto piyasası duyarlılığının bugün korkuya mı yoksa açgözlülüğe mi yöneldiğini 0–100 ölçeğinde; dört karşılaştırma noktası, 1 yıllık zirve ve dip değerleri ile bir geçmiş grafiğiyle gösterir. Girmeniz gereken bir şey yok: okuma sayfayla birlikte yüklenir ve yorumlamak bir dakikadan kısa sürer.</p>"
+  ],
+  "steps": [
+   {
+    "num": "01",
+    "h3": "Sayıyı ve Bölgeyi Okuyun",
+    "html": "<p>Ölçer, solda korku tarafından sağda açgözlülük tarafına uzanan ve beş renkli bölgeye ayrılmış 0–100 aralıklı bir yarım dairedir. İbre ve büyük sayı en son okumayı gösterir: 0 (aşırı korku) ile 100 (aşırı açgözlülük) arasında bir değer. Altındaki sözcük, örneğin <strong>Korku</strong>, CoinMarketCap'in kendi sınıflandırmasına göre bölge etiketidir.</p>",
+    "img": "/anh/cong-cu/fear-greed-index-reading-on-the-gauge-1280.webp",
+    "alt": "Vurgulanan Korku ve Açgözlülük ölçeri: beş renkli bölgeli 0–100 yarım daire, ibre, büyük okuma değeri ve bölge etiketi",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "02",
+    "h3": "Güncelleme Saatini ve Kaynağı Kontrol Edin",
+    "html": "<p>Etiketin hemen altındaki <strong>SS:DD, G Ay YYYY güncellendi (UTC+7)</strong> satırı, baktığınız okumayı CoinMarketCap'in ne zaman hesapladığını gösterir; hemen ardından <strong>Kaynak: CoinMarketCap · Binance'in gösterdiği endeksle aynı</strong> yazar. CMC endeksi yaklaşık her 15 dakikada yeniden hesapladığından güncelleme saati genellikle yalnızca birkaç dakika öncesine aittir. Kaynak 2 saatten uzun süredir yeni bir değer yayımlamadıysa kehribar renkli bir uyarı görünür; böylece eski bir okumaya baktığınızı bilirsiniz.</p>",
+    "img": "/anh/cong-cu/fear-greed-index-data-date-line-1280.webp",
+    "alt": "Ölçerin hemen altında vurgulanan güncelleme saati satırı ile Kaynak: CoinMarketCap · Binance'in gösterdiği endeksle aynı satırı",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "03",
+    "h3": "Dört Zaman Noktasını Karşılaştırın",
+    "html": "<p>Ölçerin yanındaki panel (telefonda altındaki panel); her biri renkli bir etiket, değer ve şimdiye göre değişimle (örneğin “+3”) <strong>Şimdi</strong>, <strong>Dün</strong>, <strong>Geçen hafta</strong> ve <strong>Geçen ay</strong> satırlarını listeler. Dün, geçen hafta ve geçen ay; CMC'nin 1, 7 ve 30 gün önceki günlük değerleridir ve CoinMarketCap'in kendi sayfasında gösterilen noktalarla aynıdır. Bunların altında, tarihleriyle birlikte <strong>1 yıllık zirve</strong> ve <strong>1 yıllık dip</strong> değerleri yer alır; bunlar son 365 günün günlük değerlerinden (canlı okuma hariç) alınır. Hepsini birlikte okumak, tek bir sayıya bakmak yerine duyarlılığın ısınıp ısınmadığını ve yılın uç noktalarına ne kadar yakın olduğunu söyler.</p>",
+    "img": "/anh/cong-cu/fear-greed-index-four-comparison-points-1280.webp",
+    "alt": "Vurgulanan karşılaştırma paneli: Şimdi, Dün, Geçen hafta ve Geçen ay satırlarının her birinde etiket, değer ve değişim; altında 1 yıllık zirve ve 1 yıllık dip değerleri ile tarihleri",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "04",
+    "h3": "Değeri Beş Bölgeyle Eşleştirin",
+    "html": "<p>Renk açıklaması CoinMarketCap'in kendi beş bölgesini kullanır: <strong>Aşırı korku</strong> 0–19, <strong>Korku</strong> 20–39, <strong>Nötr</strong> 40–59, <strong>Açgözlülük</strong> 60–79 ve <strong>Aşırı açgözlülük</strong> 80–100. Güncel sayıyı bunun üzerinde konumlandırarak bir sınıra yakın mı yoksa bölgenin içinde mi olduğunu görün.</p>",
+    "img": "/anh/cong-cu/fear-greed-index-five-zone-legend-1280.webp",
+    "alt": "Vurgulanan beş bölgeli renk açıklaması: Aşırı korku 0–19, Korku 20–39, Nötr 40–59, Açgözlülük 60–79, Aşırı açgözlülük 80–100",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "05",
+    "h3": "Geçmiş Grafiğinde Eğilimi Takip Edin",
+    "html": "<p>Geçmiş grafiğinin üç sekmesi vardır: <strong>7G</strong>, <strong>30G</strong> (varsayılan) ve <strong>1Y</strong>. Çizgi, beş renkli bölge bandının üzerinden geçer; her gün için bir CMC günlük değeri çizilir ve güncel okuma son noktadır. Üstbilgi, seçili aralık için <strong>En yüksek</strong> · <strong>En düşük</strong> · <strong>Ortalama</strong> değerlerini gösterir; herhangi bir noktanın tarihini, değerini ve etiketini görmek için üzerine gelin (masaüstünde) veya dokunun (telefonda).</p>",
+    "img": "/anh/cong-cu/fear-greed-index-30-day-trend-chart-1280.webp",
+    "alt": "30G sekmesinde vurgulanan geçmiş grafiği: beş renkli bölge bandının üzerinden geçen çizgi; üstte 7G, 30G ve 1Y sekmeleri ile En yüksek · En düşük · Ortalama",
+    "w": "1280",
+    "h": "800"
+   }
+  ],
+  "tipsLabel": "İpuçları",
+  "tips": "<li>Metin etiketi CoinMarketCap'in kendi sınıflandırmasını izler; ölçer renkleri, grafik bantları ve renk açıklaması da aynı beş bölgeli ölçeği kullanır. Bu yüzden etiket, renk ve açıklama her zaman aynı bölgeyi gösterir. Tam bir sınırdaki okuma (örneğin 39 veya 40) tek bir güncellemeyle bir sonraki bölgeye geçebilir; bir ya da iki puanlık harekete fazla anlam yüklemeyin.</li><li>Yön ve süre, tek bir okumadan daha önemlidir: aynı bölgede geçen birkaç gün, ertesi gün tersine dönen tek günlük bir sıçramadan daha fazla şey anlatır.</li><li>Endeks, ağırlıklı olarak Bitcoin ve Ethereum verilerine dayanarak en büyük coinlerden genel kripto duyarlılığını izler; dolayısıyla tek bir altcoin hakkında çok az şey, forex veya altın hakkında ise hiçbir şey söylemez. Büyük makro veri açıklamaları duyarlılığı bir gün içinde tersine çevirebilir; bu yüzden <a href=\"/tr/tools/economic-calendar\">Ekonomik Takvim</a> sayfasına da göz atın.</li><li>Bu bir referans ölçerdir, al veya sat sinyali değildir. Buna göre işlem yaparsanız her pozisyonu, <a href=\"/tr/crypto-position-size-calculator-guide\">kripto pozisyon büyüklüğü rehberinde</a> gösterildiği gibi karşılayabileceğiniz riske göre boyutlandırın.</li>"
+ },
+ "tocTitle": "İçindekiler",
+ "article": "<h2 id=\"what-is-the-fear-amp-greed-index\">Korku ve Açgözlülük Endeksi Nedir?</h2>\n<p>Korku ve Açgözlülük Endeksi, <b>kripto piyasasının</b> ruh halini 0 ile 100 arasında tek bir sayıya indirger. 0'a yakın değerlerde piyasa aşırı korku içindedir — panik satışları, teslimiyet; 100'e yakın değerlerde ise aşırı açgözlülük içindedir — herkes fırsatı kaçırma korkusuyla alım yapar. Bu sayfadaki sürüm, CoinMarketCap tarafından hesaplanan ve Binance'te de gösterilen CMC Kripto Korku ve Açgözlülük Endeksidir; en büyük kripto paraların verilerinden oluşturulur ve tüm piyasanın tonunu belirledikleri için ana rolü Bitcoin ve Ethereum oynar. Ona kripto korku ölçer veya kripto duyarlılık ölçer dendiğini de görürsünüz; aynı ada sahip ve kendi formüllerini kullanan birkaç başka sağlayıcının da endeks yayımladığını unutmayın (aşağıdaki veri kaynağı bölümüne bakın).</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/fear-greed-index-gauge-0-to-100-scale-1280.webp\" width=\"1280\" height=\"841\" alt=\"Bugünkü kripto Korku ve Açgözlülük ölçeri: beş renkli bölgeli 0–100 yarım daire, ibre, büyük okuma değeri ve bölge etiketi\"><figcaption>Bu sayfadaki ölçer: ibre ve büyük sayı en son okumayı gösterir, altındaki etiket de 0–100 ölçeğindeki bölgesini adlandırır.</figcaption></figure>\n<p>Fikir, Warren Buffett'ın ünlü sözüne dayanır: <b>“başkaları açgözlü olduğunda korkulu, başkaları korktuğunda açgözlü olun.”</b> Kalabalığın duyguları gerçekliği aşma eğilimindedir; bu yüzden ölçerin ölçeğin iki ucundan birine dayandığı anlar çoğu zaman piyasanın dönmek üzere olduğu anlardır — çoğu zaman, her zaman değil; aşağıdaki geçmiş de bunu gösteriyor.</p>\n\n<h2 id=\"how-is-it-calculated\">Nasıl Hesaplanır?</h2>\n<p>CoinMarketCap'in metodolojisine göre endeks, kendi ağırlıklandırma sistemiyle beş veri grubunu harmanlar; CMC her grubun ağırlığını yayımlamaz:</p>\n<ul>\n<li><b>Fiyat momentumu</b> — stablecoin'ler hariç, piyasa değerine göre ilk 10 kripto paranın fiyat performansı.</li>\n<li><b>Volatilite</b> — Bitcoin ve Ethereum için, piyasanın önümüzdeki 30 gün boyunca beklediği volatiliteyi ölçen Volmex implied volatility endeksleri (BVIV ve EVIV).</li>\n<li><b>Türev piyasası</b> — Bitcoin ve Ethereum opsiyonlarındaki put/call oranı; trader'ların düşüşe karşı sigorta için ne kadar ödediğini gösterir.</li>\n<li><b>Piyasa bileşimi</b> — Bitcoin'in piyasa değerini dolaşımdaki stablecoin arzıyla karşılaştıran Stablecoin Arz Oranı (SSR).</li>\n<li><b>CMC'ye özel veriler</b> — sosyal trend anahtar kelime aramaları ve CoinMarketCap'teki kullanıcı etkileşim metrikleri.</li>\n</ul>\n\n<h2 id=\"how-to-read-the-gauge\">Ölçer Nasıl Okunur</h2>\n<p>Yukarıdaki kadran ölçeği beş bölgeye ayırır: <b>0–19 aşırı korku</b>, <b>20–39 korku</b>, <b>40–59 nötr</b>, <b>60–79 açgözlülük</b>, <b>80–100 aşırı açgözlülük</b> — CoinMarketCap'in etiketleri için kullandığı sınıflandırmanın aynısı. Önemli olan nadiren tek bir okumadır; asıl önemli olan <b>yön ve süredir</b>: haftalardır aşırı açgözlülükte duran bir piyasa, dün oraya fırlayıp bugün geri düşen bir piyasadan çok farklı bir durumdadır. Yukarıdaki 7G, 30G ve 1Y sekmeli geçmiş grafiği tam da bu soruyu yanıtlamak için vardır.</p>\n<p class=\"bct-tip\">Pandeminin başında piyasaların çöktüğü Mart 2020 gibi büyük çöküşler kripto duyarlılığını düpedüz paniğe sürüklerken, 2021 başındaki yükseliş döneminin zirvesi coşkulu bir açgözlülükle geldi. Her iki durumda da kalabalık tam da uç noktada yanıldı.</p>\n<p>Duyarlılık ayrıca <a href=\"/tr/what-is-cpi-impact-on-forex-gold-crypto\">CPI</a> ve <a href=\"/tr/how-nonfarm-news-affects-gold-forex-bitcoin\">Nonfarm Payrolls</a> gibi büyük ABD makro veri açıklamalarının çevresinde dalgalanma eğilimindedir ve endeks bir günde tam bir bölge atlayabilir. Birçok trader'ın <a href=\"/tr/tools/economic-calendar\">ekonomik takvimi</a> ölçerin yanında açık tutmasının nedeni budur: ani bir renk değişiminin nereden geldiğini söyler.</p>\n\n<h2 id=\"crypto-fear-amp-greed-index-history-since-2018\">Kripto Korku ve Açgözlülük Endeksi Geçmişi</h2>\n<p>Gün boyunca yeniden hesapladığı okumanın yanı sıra CoinMarketCap, 00:00 UTC'de sabitlenen günde bir değer saklar. Bu sayfadaki grafik bu günlük değerlerden oluşturulur ve güncel okuma son nokta olarak eklenir; böylece geçmiş çizgisi her zaman ölçerdeki sayıyla birleşir. Üç sekme aralığı belirler: son hafta içinde duyarlılığın nasıl döndüğünü görmek için <b>7G</b>, ayın eğilimi için <b>30G</b> (varsayılan) ve güncel okumanın geçen yıla göre yüksek mi düşük mü olduğuna karar vermek için <b>1Y</b>.</p>\n<p>Çizginin arkasında CMC'nin beş bölgesine karşılık gelen beş renk bandı bulunur; böylece piyasanın hangi bölgede ve ne kadar süredir olduğu tek bakışta anlaşılır. Üstbilgi, seçili aralık için <b>En yüksek · En düşük · Ortalama</b> değerlerini gösterir; tarihini, değerini ve etiketini görmek için masaüstünde bir noktanın üzerine gelin ya da telefonda dokunun. 1 yıllık zirve ve dip değerleri, ulaşıldıkları tarihlerle birlikte ölçerin yanındaki karşılaştırma panelinde de gösterilir.</p>\n<p>Kripto duyarlılık geçmişinin en net dersi, piyasanın haftalarca, hatta aylarca ölçeğin bir ucunda kalabilmesidir: 2022 ayı piyasası boyunca duyarlılık yılın büyük bölümünde korkuda kaldı. Bu nedenle bir uç bölgeye tek bir uğrama, dönüşü ilan etmek için yeterli değildir; sonuç çıkarmadan önce 1 yıllık görünümün yanına koyun. Bu sayfadaki grafik bir yıllık geçmişi tutar; araştırma için daha uzun bir seriye ihtiyacınız varsa CoinMarketCap'teki endeks sayfası tüm geçmişinin bir görünümünü sunar.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/fear-greed-index-30-day-history-chart-1280.webp\" width=\"1280\" height=\"315\" alt=\"30G sekmesindeki Korku ve Açgözlülük geçmiş grafiği: beş renkli bölge bandının üzerinden geçen günlük çizgi; üstte En yüksek · En düşük · Ortalama\"><figcaption>Bu sayfadaki geçmiş grafiği varsayılan 30G sekmesinde: günde bir CMC günlük değeri, son nokta olarak güncel okuma ve çizginin arkasında bant olarak beş bölge.</figcaption></figure>\n\n<h2 id=\"three-ways-traders-use-it\">Trader'ların Kullandığı Üç Yöntem</h2>\n<ul>\n<li><b>Ters yönlü sinyal olarak:</b> bazı yatırımcılar uzun süren aşırı korkuyu, örneğin bir <a href=\"/tr/dca-crypto-strategy-guide\">DCA planı</a> aracılığıyla kademeli olarak birikim yapmayı düşünme zamanı; aşırı açgözlülüğü ise kârın bir kısmını alma veya riski azaltma zamanı olarak görür — <a href=\"/tr/what-is-leverage-in-crypto-trading\">kaldıraç</a> eklemek için değil. Hiçbir garantisi yoktur: 2022 ayı piyasası boyunca duyarlılık yılın büyük bölümünde korkuda kalırken Bitcoin değerinin kabaca üçte ikisini kaybetti.</li>\n<li><b>Mevcut bir stratejiye filtre olarak:</b> birçok trader, duygusal bir zirveden alım yapmamak için kendi sisteminin girişlerini yalnızca duyarlılık uç noktada değilken alır.</li>\n<li><b>Disiplin kontrolü olarak:</b> tam da endeks 80'in üzerindeyken almak istediğinizi fark ederseniz, analiz mi yaptığınızı yoksa kalabalığı mı takip ettiğinizi sormanın zamanı gelmiştir.</li>\n</ul>\n\n<h2 id=\"limitations\">Sınırlamalar</h2>\n<p>Bu, değerin değil <b>duyarlılığın</b> bir ölçüsüdür. Girdilerinin çoğu zaten olmuş olanı yansıttığından geriden gelir; ağırlıklı olarak Bitcoin ve Ethereum olmak üzere en büyük coinler üzerine kurulduğundan tek tek altcoin'ler hakkında çok az şey söyler; ve sabit bir “al” veya “sat” eşiği yoktur — gerçek bir yükseliş döneminde piyasa aylarca açgözlülükte kalabilir. Onu kendi analizinizin yanında bir bilgi katmanı daha olarak görün, asla tek başına bir sinyal olarak değil.</p>\n<p>Gözden kaçması kolay iki sınır daha var. Birincisi, ölçer yaklaşık her 15 dakikada yeniden hesaplanır ancak geçmiş yalnızca 00:00 UTC'de sabitlenen <b>günde bir değer</b> tutar; bu yüzden gün içindeki sert bir çöküş veya yükseliş ölçerde görünür ama grafikte geçmiş günlerde ayrı bir iz bırakmaz. İkincisi, sosyal arama ve kullanıcı etkileşimi girdileri gerçek para akışlarını değil <b>ilgiyi</b> ölçer; bu yüzden birçok trader endeksi tek başına değil, <a href=\"/tr/what-is-open-interest-crypto-futures\">açık pozisyon (open interest)</a> ve fonlama oranları gibi diğer türev verileriyle birlikte okur.</p>\n\n<h2 id=\"where-the-numbers-on-this-page-come-from\">Bu Sayfadaki Sayılar Nereden Geliyor?</h2>\n<p>Bu sayfadaki her sayı, Binance'te gösterilen endeksle aynı olan CMC Kripto Korku ve Açgözlülük Endeksi için resmi <b>CoinMarketCap</b> API'sinden gelir. CMC endeksi yaklaşık her 15 dakikada yeniden hesaplar; bu sitenin sunucusu kaynağı aynı ritimde, her CMC güncellemesinden hemen sonra kontrol eder ve açık sayfanız verilerini her 5 dakikada bir yeniler; bu yüzden ölçer genellikle kaynağın yalnızca birkaç dakika gerisindedir. Ölçer en son değeri gösterir; karşılaştırma paneli CMC'nin 1, 7 ve 30 gün önceki günlük değerlerini ve son 365 günün en yüksek ile en düşük günlük değerlerini kullanır; grafik ise günlük seriyi, son nokta olarak güncel okumayla birlikte çizer.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/fear-greed-index-full-tool-overview-1280.webp\" width=\"1280\" height=\"848\" alt=\"Korku ve Açgözlülük aracının tam görünümü: güncelleme saati ve CoinMarketCap kaynak satırıyla ölçer, 1 yıllık zirve ve dip değerlerini içeren karşılaştırma paneli, beş bölgeli renk açıklaması ve geçmiş grafiği\"><figcaption>Aracın tamamı: ölçer en son okumayı güncelleme saati ve CoinMarketCap kaynağıyla gösterir, panel dünü, geçen haftayı, geçen ayı ve 1 yıllık zirve ile dip değerlerini karşılaştırır, grafik de geçmişi 7G, 30G veya 1Y sekmesinde çizer.</figcaption></figure>\n<p>Sayfa, kaynağın sayılarını ayarlamaz veya yumuşatmaz. Kaynak 2 saatten uzun süredir yeni bir değer yayımlamadıysa ölçerin altında kehribar renkli bir uyarı görünür; böylece eski bir okumaya baktığınızı bilirsiniz. CoinMarketCap geçici olarak yanıt vermiyorsa sayfa alternative.me endeksine döner ve bunu, değerleri Binance'ten farklı olabilen geçici bir kaynak olarak açıkça etiketler; hiçbir kaynağa ulaşılamazsa sayfa tahmini bir sayı yerine hata gösterir.</p>\n<p>Metin etiketleri (Korku, Açgözlülük vb.) CMC'nin kendi sınıflandırmasını izler: 0–19 aşırı korku, 20–39 korku, 40–59 nötr, 60–79 açgözlülük ve 80–100 aşırı açgözlülük; kadrandaki renkler, grafikteki bantlar ve renk açıklaması tam olarak bu beş bölgeyi kullanır; bu yüzden etiket ve renk her zaman aynı bölgeyi gösterir.</p>\n<p>Bilmeniz gereken bir şey daha: bu sayfanın daha önce kullandığı alternative.me endeksi dahil, birçok kripto endeksi Korku ve Açgözlülük adını paylaşır. Her biri kendi girdilerini ve bölge sınırlarını kullanır; bu yüzden aynı günde farklı sayılar verebilirler — geçen yıl ikisi ortalama yaklaşık 7.7 puan farklıydı. Binance'teki sayıyla karşılaştırıyorsanız, bu sayfada gösterildiği gibi CMC'nin endeksiyle karşılaştırın.</p>\n\n<h2 id=\"how-it-differs-from-cnn-s-fear-amp-greed-index\">CNN'in Korku ve Açgözlülük Endeksinden Farkı</h2>\n<p>CNN, <b>ABD hisse senetlerini</b> ölçen aynı adlı bir endeks yayımlar; put/call oranı, VIX volatilite endeksi, yüksek getirili tahvil talebi, S&amp;P 500 momentumu, piyasa genişliği, güvenli liman talebi ve hisse fiyat gücü olmak üzere birbirinden çok farklı yedi girdiyle oluşturulur. İkisi birbirinin yerine kullanılamaz; bu sayfa yalnızca kripto sürümünü izler.</p>\n\n<h2 id=\"sentiment-and-your-trading-costs\">Duyarlılık ve İşlem Maliyetleriniz</h2>\n<p>Uç okumalar genellikle işlem hacmindeki bir artışla — ve onunla birlikte ödediğiniz ücretlerdeki bir artışla — aynı zamana denk gelir. Piyasa ister korkulu ister açgözlü olsun, bağlı bir borsada ödediğiniz ücretlerin bir kısmı yine de <b>BackComTrader üzerinden rebate olarak size geri döner</b>. Her borsadaki oran için <a href=\"/tr/exchange\">rebate sunan kripto borsaları listesine</a> bakın.</p>\n<p>Duygusal dönemler genellikle daha fazla işlem anlamına da gelir ve her ek işlem faturaya ekleme yapar: ücretler kesindir, kârlar değil. İşlem başına riskinizi ölçere bakmadan önce belirlemek, kalabalığın ruh halinin sizi aşırı büyük pozisyonlara itmesini önler; <a href=\"/tr/crypto-position-size-calculator-guide\">kripto pozisyon büyüklüğü rehberi</a> formülü çözümlü örneklerle gösterir.</p>",
+ "faq": {
+  "id": "cau-hoi-thuong-gap",
+  "h2": "Sık Sorulan Sorular",
+  "items": [
+   {
+    "q": "Endeks Ne Sıklıkla Güncellenir?",
+    "a": "CoinMarketCap endeksi günün her saati yaklaşık her 15 dakikada yeniden hesaplar. Sitemizin sunucusu her yeni değeri CMC yayımladıktan hemen sonra alır ve açık sayfa her 5 dakikada bir yenilenir; bu yüzden gördüğünüz sayı genellikle kaynaktan yalnızca birkaç dakika geridedir. Güncelleme saati ölçerin hemen altında gösterilir."
+   },
+   {
+    "q": "Forex veya Hisse Senetleri İçin Geçerli mi?",
+    "a": "Hayır. Bu endeks yalnızca kripto piyasasına özgüdür. ABD hisse senetlerinin, farklı bir metodolojiyle hazırlanan ve aynı adı taşıyan bir CNN endeksi vardır; forex için yaygın kabul gören bir karşılığı yoktur."
+   },
+   {
+    "q": "Hangi Değerde Almalıyım?",
+    "a": "Sabit bir eşik yoktur. Uzun süren aşırı korku tarihsel olarak piyasa diplerine denk gelmiştir; ancak “sık sık” demek “her zaman” demek değildir — 2022'de fiyatlar düşmeye devam ederken piyasa duyarlılığı aylarca korkuda kaldı. Endeks bir referanstır, yatırım tavsiyesi değildir; kendi analiziniz ve pozisyon büyüklüğünüzle birlikte kullanın."
+   },
+   {
+    "q": "Sayı Neden Diğer Sitelerden Farklı?",
+    "a": "Birçok kripto endeksi aynı adı taşır ve her birinin kendi girdileri ile bölge sınırları vardır — örneğin bu sayfanın daha önce kullandığı alternative.me endeksi, geçen yıl CMC'nin endeksinden ortalama yaklaşık 7.7 puan farklıydı. Bu sayfadaki sayı, Binance'te gösterilen endeksle aynı olan CoinMarketCap'in CMC Kripto Korku ve Açgözlülük Endeksidir; yani Binance ile karşılaştırıyorsanız CMC'nin endeksiyle karşılaştırın."
+   },
+   {
+    "q": "30 Günden Uzun Geçmişi Görebilir miyim?",
+    "a": "Evet. Grafik 30 günle açılır; tüm yıl için 1Y sekmesine, son hafta için 7G sekmesine dokunun. Karşılaştırma paneli ayrıca 1 yıllık zirve ve dip değerlerini tarihleriyle listeler. Araştırma için daha uzun bir seriye ihtiyacınız varsa CoinMarketCap'teki endeks sayfası tüm geçmişinin bir görünümünü sunar."
+   },
+   {
+    "q": "Bugünkü Kripto Korku ve Açgözlülük Endeksi Nedir?",
+    "a": "Bu sayfanın üstündeki ölçerde yer alan büyük sayı, en son CMC Kripto Korku ve Açgözlülük Endeksi okumasıdır; güncelleme saati (UTC+7) hemen altında gösterilir. Binance'in gösterdiği endeksle aynıdır; bu yüzden ikisi normalde eşleşir, yalnızca bir taraf son güncellemeyi henüz almamışsa farklılaşır. Ölçerin yanındaki panel karşılaştırma için dünü, geçen haftayı ve geçen ayı verir."
+   },
+   {
+    "q": "Geçen Yılın En Yüksek ve En Düşük Okumaları Nelerdir?",
+    "a": "Ölçerin yanındaki karşılaştırma paneli, 1 yıllık zirve ve 1 yıllık dip değerlerini ulaşıldıkları tarihlerle listeler; bunlar CMC'nin son 365 günlük günlük değerlerinden (canlı okuma hariç) alınır ve CoinMarketCap'in kendi sayfasında da aynı şekilde gösterilir. Bu noktaların yılın neresine düştüğünü görmek için grafiği 1Y sekmesine geçirin; grafik üstbilgisi ortalamayı da verir."
+   }
+  ]
+ },
+ "app": {
+  "eyebrow": "BackComTrader Uygulaması",
+  "title": "Rebate'lerinizi Her Gün Takip Edin",
+  "text": "Her rebate, broker ve gün bazında görünür. Cüzdanınızı ve para çekme işlemlerinizi tek yerden yönetin.",
+  "cta": "BackComTrader Uygulamasını Açın",
+  "href": "/app/register"
+ },
+ "more": {
+  "title": "Diğer Araçlar",
+  "items": [
+   {
+    "href": "/tr/tools/forex-market-hours",
+    "label": "Forex Piyasa Saatleri",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z\"></path><path d=\"M12 7v5l3 2\"></path></svg>"
+   },
+   {
+    "href": "/tr/tools/position-size-calculator",
+    "label": "Pozisyon Büyüklüğü Hesaplayıcı",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h12v18H6z\"></path><path d=\"M9 7h6\"></path><path d=\"M9 11h.01\"></path><path d=\"M12 11h.01\"></path><path d=\"M15 11h.01\"></path><path d=\"M9 14.5h.01\"></path><path d=\"M12 14.5h.01\"></path><path d=\"M15 14.5h.01\"></path><path d=\"M9 18h6\"></path></svg>"
+   },
+   {
+    "href": "/tr/tools/economic-calendar",
+    "label": "Ekonomik Takvim",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v15H4z\"></path><path d=\"M8 3v4\"></path><path d=\"M16 3v4\"></path><path d=\"M4 10h16\"></path><path d=\"M8 14h3\"></path><path d=\"M8 17h6\"></path></svg>"
+   },
+   {
+    "href": "/tr/tools/candlestick-patterns",
+    "label": "Mum Formasyonları",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 3v3\"></path><path d=\"M8 15v6\"></path><path d=\"M16 4v5\"></path><path d=\"M16 17v3\"></path><path d=\"M5 6h6v9H5z\"></path><path d=\"M13 9h6v8h-6z\"></path></svg>"
+   },
+   {
+    "href": "/tr/so-sanh-hoan-phi-cac-san",
+    "label": "Broker Rebate'lerini Karşılaştırın",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"></path><path d=\"M6 17v-6\"></path><path d=\"M11 17V6\"></path><path d=\"M16 17v-9\"></path><path d=\"M20 17v-3\"></path></svg>"
+   },
+   {
+    "href": "/tr/tools/account-checker",
+    "label": "Hesap Kontrolü",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>"
+   }
+  ],
+  "all": {
+   "label": "Tüm Araçları Gör",
+   "href": "/tr/tools"
+  }
+ },
+ "toc": {
+  "label": "İçindekiler",
+  "items": [
+   {
+    "href": "#how-to-use",
+    "label": "Kripto Korku ve Açgözlülük Endeksi Nasıl Okunur"
+   },
+   {
+    "href": "#what-is-the-fear-amp-greed-index",
+    "label": "Korku ve Açgözlülük Endeksi Nedir?"
+   },
+   {
+    "href": "#how-is-it-calculated",
+    "label": "Nasıl Hesaplanır?"
+   },
+   {
+    "href": "#how-to-read-the-gauge",
+    "label": "Ölçer Nasıl Okunur"
+   },
+   {
+    "href": "#crypto-fear-amp-greed-index-history-since-2018",
+    "label": "Kripto Korku ve Açgözlülük Endeksi Geçmişi"
+   },
+   {
+    "href": "#three-ways-traders-use-it",
+    "label": "Trader'ların Kullandığı Üç Yöntem"
+   },
+   {
+    "href": "#limitations",
+    "label": "Sınırlamalar"
+   },
+   {
+    "href": "#where-the-numbers-on-this-page-come-from",
+    "label": "Bu Sayfadaki Sayılar Nereden Geliyor?"
+   },
+   {
+    "href": "#how-it-differs-from-cnn-s-fear-amp-greed-index",
+    "label": "CNN'in Korku ve Açgözlülük Endeksinden Farkı"
+   },
+   {
+    "href": "#sentiment-and-your-trading-costs",
+    "label": "Duyarlılık ve İşlem Maliyetleriniz"
+   }
+  ]
+ }
+}

@@ -1,0 +1,210 @@
+{
+ "title": "Crypto Fear & Greed-index vandaag en geschiedenis | BackComTrader",
+ "description": "Volg de crypto Fear & Greed-index van vandaag van CoinMarketCap, dezelfde index die Binance toont: een meter van 0–100 die ongeveer elke 15 minuten wordt bijgewerkt, plus een grafiek van 1 jaar.",
+ "crumbs": [
+  {
+   "label": "Home",
+   "href": "/nl"
+  },
+  {
+   "label": "Tools",
+   "href": "/nl/tools"
+  },
+  {
+   "label": "Crypto Fear & Greed-index vandaag",
+   "href": null
+  }
+ ],
+ "crumbAria": "Tools",
+ "h1": "Crypto Fear & Greed-index vandaag",
+ "badge": "",
+ "lead": "Bekijk de crypto Fear & Greed-index van vandaag van CoinMarketCap, dezelfde index die Binance toont, op een live meter van 0–100, vergelijk hem met gisteren, vorige week en vorige maand en bekijk de grafiek met de geschiedenis van 1 jaar.",
+ "howto": {
+  "label": "Zo gebruikt u het",
+  "href": "#how-to-use"
+ },
+ "toolAttr": "fear-greed",
+ "guide": {
+  "id": "how-to-use",
+  "h2": "Zo leest u de crypto Fear & Greed-index",
+  "intro": [
+   "<p>Deze tool laat zien of het sentiment op de cryptomarkt vandaag naar angst of hebzucht neigt, op een schaal van 0–100, met vier vergelijkingspunten, de hoogste en laagste stand van 1 jaar en een grafiek met de geschiedenis. U hoeft niets in te voeren: de stand wordt samen met de pagina geladen en is in minder dan een minuut te duiden.</p>"
+  ],
+  "steps": [
+   {
+    "num": "01",
+    "h3": "Lees het getal en de zone",
+    "html": "<p>De meter is een halve cirkel van 0–100, verdeeld in vijf gekleurde zones, van de angstkant links naar de hebzuchtkant rechts. De naald en het grote getal tonen de laatste stand, van 0 (extreme angst) tot 100 (extreme hebzucht); het woord eronder, zoals <strong>Angst</strong>, is het zonelabel volgens de eigen indeling van CoinMarketCap.</p>",
+    "img": "/anh/cong-cu/fear-greed-index-reading-on-the-gauge-1280.webp",
+    "alt": "Fear & Greed-meter gemarkeerd: een halve cirkel van 0–100 met vijf gekleurde zones, de naald, de grote stand en het zonelabel",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "02",
+    "h3": "Controleer het tijdstip van de update en de bron",
+    "html": "<p>Direct onder het label toont de regel <strong>Bijgewerkt UU:MM, D mmm JJJJ (UTC+7)</strong> wanneer CoinMarketCap de stand heeft berekend die u ziet, gevolgd door <strong>Bron: CoinMarketCap · dezelfde index die Binance toont</strong>. CMC berekent de index ongeveer elke 15 minuten opnieuw, dus het tijdstip van de update is meestal maar enkele minuten oud. Als de bron al meer dan 2 uur geen nieuwe waarde heeft gepubliceerd, verschijnt er een oranje melding, zodat u weet dat u naar een oudere stand kijkt.</p>",
+    "img": "/anh/cong-cu/fear-greed-index-data-date-line-1280.webp",
+    "alt": "De regel Bijgewerkt met het tijdstip en de regel Bron: CoinMarketCap · dezelfde index die Binance toont, direct onder de meter, gemarkeerd",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "03",
+    "h3": "Vergelijk vier momenten",
+    "html": "<p>Het paneel naast de meter (op een telefoon eronder) toont <strong>Nu</strong>, <strong>Gisteren</strong>, <strong>Vorige week</strong> en <strong>Vorige maand</strong>, elk met een gekleurd label, de waarde en het verschil met nu (bijvoorbeeld “+3”). Gisteren, vorige week en vorige maand zijn de dagwaarden van CMC van 1, 7 en 30 dagen eerder, dezelfde punten die de eigen pagina van CoinMarketCap toont. Daaronder staan de <strong>Hoogste van 1 jaar</strong> en de <strong>Laagste van 1 jaar</strong> met hun datums, afkomstig uit de dagwaarden van de afgelopen 365 dagen (exclusief de live stand). Door ze samen te lezen ziet u of het sentiment oploopt of afkoelt en hoe dicht het bij de uitersten van het jaar zit, in plaats van dat u één getal beoordeelt.</p>",
+    "img": "/anh/cong-cu/fear-greed-index-four-comparison-points-1280.webp",
+    "alt": "Vergelijkingspaneel gemarkeerd: Nu, Gisteren, Vorige week en Vorige maand, elk met label, waarde en verschil, met daaronder de hoogste en laagste stand van 1 jaar en hun datums",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "04",
+    "h3": "Leg de waarde langs de vijf zones",
+    "html": "<p>De legenda gebruikt de vijf eigen zones van CoinMarketCap: <strong>Extreme angst</strong> 0–19, <strong>Angst</strong> 20–39, <strong>Neutraal</strong> 40–59, <strong>Hebzucht</strong> 60–79 en <strong>Extreme hebzucht</strong> 80–100. Leg het huidige getal ernaast om te zien of het dicht bij een grens ligt of diep in een zone.</p>",
+    "img": "/anh/cong-cu/fear-greed-index-five-zone-legend-1280.webp",
+    "alt": "Legenda met vijf zones gemarkeerd: Extreme angst 0–19, Angst 20–39, Neutraal 40–59, Hebzucht 60–79, Extreme hebzucht 80–100",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "05",
+    "h3": "Volg de trend in de geschiedenisgrafiek",
+    "html": "<p>De geschiedenisgrafiek heeft drie tabbladen: <strong>7D</strong>, <strong>30D</strong> (de standaardkeuze) en <strong>1J</strong>. De lijn loopt over vijf gekleurde zonebanden, met per dag één dagwaarde van CMC en de huidige stand als laatste punt. De kop toont <strong>Hoogste</strong> · <strong>Laagste</strong> · <strong>Gemiddelde</strong> voor de gekozen periode; houd de muis boven een punt (op een desktop) of tik erop (op een telefoon) om de datum, waarde en het label te zien.</p>",
+    "img": "/anh/cong-cu/fear-greed-index-30-day-trend-chart-1280.webp",
+    "alt": "Geschiedenisgrafiek gemarkeerd op het tabblad 30D, met de lijn over vijf gekleurde zonebanden en daarboven de tabbladen 7D, 30D en 1J en Hoogste · Laagste · Gemiddelde",
+    "w": "1280",
+    "h": "800"
+   }
+  ],
+  "tipsLabel": "Tips",
+  "tips": "<li>Het tekstlabel volgt de eigen indeling van CoinMarketCap en de kleuren van de meter, de banden van de grafiek en de legenda gebruiken dezelfde schaal met vijf zones, dus label, kleur en legenda wijzen altijd naar dezelfde zone. Een stand precies op een grens (bijvoorbeeld 39 of 40) kan na één update in de volgende zone vallen, dus lees niet te veel in een beweging van een of twee punten.</li><li>Richting en duur zijn belangrijker dan één enkele stand: meerdere dagen in dezelfde zone zeggen meer dan een piek van één dag die de volgende dag weer omkeert.</li><li>De index volgt het algemene cryptosentiment op basis van de grootste coins, vooral gegevens van Bitcoin en Ethereum, dus hij zegt weinig over een afzonderlijke altcoin en niets over Forex of goud. Grote macrocijfers kunnen het sentiment binnen een dag omdraaien, dus bekijk ook de <a href=\"/nl/tools/economic-calendar\">Economische kalender</a>.</li><li>Het is een referentiemeter, geen koop- of verkoopsignaal. Als u er toch op handelt, bepaal dan de grootte van elke positie op basis van het risico dat u kunt dragen, zoals uitgelegd in de <a href=\"/nl/crypto-position-size-calculator-guide\">handleiding voor positiegrootte bij crypto</a>.</li>"
+ },
+ "tocTitle": "Inhoudsopgave",
+ "article": "<h2 id=\"what-is-the-fear-amp-greed-index\">Wat is de Fear &amp; Greed-index?</h2>\n<p>De Fear &amp; Greed-index vat de stemming op de <b>cryptomarkt</b> samen in één getal van 0 tot 100. Rond 0 heerst extreme angst – paniekverkopen, capitulatie; rond 100 heerst extreme hebzucht – iedereen koopt uit angst iets te missen. De versie op deze pagina is de CMC Crypto Fear and Greed Index, die CoinMarketCap berekent en die ook bij Binance wordt getoond; hij is opgebouwd uit gegevens van de grootste cryptovaluta, waarbij Bitcoin en Ethereum de hoofdrol spelen omdat zij de toon zetten voor de hele markt. U ziet hem ook wel een cryptoangstmeter of cryptosentimentmeter genoemd; let op dat enkele andere aanbieders indexen met dezelfde naam publiceren, met hun eigen formules (zie het onderdeel over de gegevensbron hieronder).</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/fear-greed-index-gauge-0-to-100-scale-1280.webp\" width=\"1280\" height=\"841\" alt=\"Crypto Fear and Greed-meter vandaag: een halve cirkel van 0–100 met vijf gekleurde zones, de naald, de grote stand en het zonelabel\"><figcaption>De meter op deze pagina: de naald en het grote getal tonen de laatste stand en het label eronder noemt de zone op de schaal van 0–100.</figcaption></figure>\n<p>Het idee gaat terug op een uitspraak van Warren Buffett: <b>“wees bang wanneer anderen hebzuchtig zijn en hebzuchtig wanneer anderen bang zijn.”</b> De emotie van de massa schiet vaak door ten opzichte van de werkelijkheid, dus de momenten waarop de meter tegen een van de uiteinden van de schaal aan zit, zijn vaak de momenten waarop de markt op het punt staat te keren – vaak, niet altijd, zoals de geschiedenis hieronder laat zien.</p>\n\n<h2 id=\"how-is-it-calculated\">Hoe wordt hij berekend?</h2>\n<p>Volgens de methodologie van CoinMarketCap combineert de index vijf groepen gegevens via een eigen weegsysteem; CMC publiceert het gewicht van elke groep niet:</p>\n<ul>\n<li><b>Koersmomentum</b> – de koersontwikkeling van de top 10 cryptovaluta naar marktkapitalisatie, exclusief stablecoins.</li>\n<li><b>Volatiliteit</b> – de Volmex-indices voor impliciete volatiliteit (BVIV en EVIV) voor Bitcoin en Ethereum, die de volatiliteit meten die de markt de komende 30 dagen verwacht.</li>\n<li><b>Derivatenmarkt</b> – de put/call-ratio van Bitcoin- en Ethereum-opties, die laat zien hoeveel traders betalen om zich tegen een daling in te dekken.</li>\n<li><b>Marktsamenstelling</b> – de Stablecoin Supply Ratio (SSR), die de marktkapitalisatie van Bitcoin vergelijkt met het aanbod aan stablecoins in omloop.</li>\n<li><b>Eigen gegevens van CMC</b> – zoekopdrachten op sociale trendwoorden en gebruikersbetrokkenheid op CoinMarketCap.</li>\n</ul>\n\n<h2 id=\"how-to-read-the-gauge\">Zo leest u de meter</h2>\n<p>De wijzerplaat hierboven verdeelt de schaal in vijf zones: <b>0–19 extreme angst</b>, <b>20–39 angst</b>, <b>40–59 neutraal</b>, <b>60–79 hebzucht</b>, <b>80–100 extreme hebzucht</b> – dezelfde indeling die CoinMarketCap voor zijn labels gebruikt. Wat telt is zelden één enkele stand, maar <b>de richting en de duur</b>: een markt die wekenlang in extreme hebzucht zit, is iets heel anders dan een markt die er gisteren naartoe schoot en vandaag weer terugviel. De geschiedenisgrafiek hierboven, met de tabbladen 7D, 30D en 1J, bestaat precies om die vraag te beantwoorden.</p>\n<p class=\"bct-tip\">Grote crashes, zoals maart 2020, toen de markten aan het begin van de pandemie instortten, joegen het cryptosentiment regelrecht in paniek, terwijl de piek van de bullrun begin 2021 gepaard ging met euforische hebzucht. In beide gevallen zat de massa er precies op het uiterste naast.</p>\n<p>Het sentiment slaat ook vaak om rond belangrijke Amerikaanse macrocijfers zoals de <a href=\"/nl/what-is-cpi-impact-on-forex-gold-crypto\">CPI</a> en de <a href=\"/nl/how-nonfarm-news-affects-gold-forex-bitcoin\">Nonfarm Payrolls</a>, en de index kan in één dag een hele zone opschuiven. Daarom houden veel traders de <a href=\"/nl/tools/economic-calendar\">economische kalender</a> naast de meter open: die vertelt waar een plotselinge kleurwisseling vandaan kwam.</p>\n\n<h2 id=\"crypto-fear-amp-greed-index-history-since-2018\">Geschiedenis van de crypto Fear &amp; Greed-index</h2>\n<p>Naast de stand die de index de hele dag opnieuw berekent, slaat CoinMarketCap één waarde per dag op, vastgelegd om 00:00 UTC. De grafiek op deze pagina is opgebouwd uit die dagwaarden, met de huidige stand als laatste punt, zodat de geschiedenislijn altijd aansluit op het getal op de meter. Drie tabbladen bepalen de periode: <b>7D</b> om te zien hoe het sentiment de afgelopen week is gedraaid, <b>30D</b> (de standaardkeuze) voor de trend van de maand en <b>1J</b> om te beoordelen of de huidige stand hoog of laag is voor het afgelopen jaar.</p>\n<p>Achter de lijn liggen vijf kleurbanden die overeenkomen met de vijf zones van CMC, zodat u in één oogopslag ziet in welke zone de markt zat en hoe lang. De kop toont <b>Hoogste · Laagste · Gemiddelde</b> voor de gekozen periode; houd de muis boven een punt op een desktop, of tik erop op een telefoon, om de datum, waarde en het label te zien. De hoogste en laagste stand van 1 jaar, met de datums waarop ze werden bereikt, staan ook in het vergelijkingspaneel naast de meter.</p>\n<p>De duidelijkste les uit de geschiedenis van het cryptosentiment is dat de markt weken of zelfs maanden aan één kant van de schaal kan blijven zitten: in de bearmarkt van 2022 bleef het sentiment het grootste deel van het jaar in angst. Eén bezoek aan een uiterste zone is dus niet genoeg om een keerpunt aan te wijzen; leg het naast het overzicht van 1 jaar voordat u conclusies trekt. De grafiek op deze pagina bewaart een jaar aan geschiedenis; als u voor onderzoek een langere reeks nodig hebt, biedt de indexpagina van CoinMarketCap een weergave van de volledige geschiedenis.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/fear-greed-index-30-day-history-chart-1280.webp\" width=\"1280\" height=\"315\" alt=\"Geschiedenisgrafiek van Fear and Greed op het tabblad 30D, met de dagelijkse lijn over vijf gekleurde zonebanden en daarboven Hoogste · Laagste · Gemiddelde\"><figcaption>De geschiedenisgrafiek op deze pagina op het standaardtabblad 30D: één dagwaarde van CMC per dag, de huidige stand als laatste punt en de vijf zones als banden achter de lijn.</figcaption></figure>\n\n<h2 id=\"three-ways-traders-use-it\">Drie manieren waarop traders hem gebruiken</h2>\n<ul>\n<li><b>Als contrarian-signaal:</b> sommige beleggers zien langdurige extreme angst als een moment om geleidelijk te gaan opbouwen, bijvoorbeeld via een <a href=\"/nl/dca-crypto-strategy-guide\">DCA-plan</a>, en extreme hebzucht als een moment om een deel van de winst te nemen of het risico terug te brengen – niet om meer <a href=\"/nl/what-is-leverage-in-crypto-trading\">hefboom</a> toe te voegen. Er is geen garantie: in de bearmarkt van 2022 bleef het sentiment het grootste deel van het jaar in angst, terwijl Bitcoin ongeveer twee derde van zijn waarde verloor.</li>\n<li><b>Als filter op een bestaande strategie:</b> veel traders nemen alleen entries uit hun eigen systeem zolang het sentiment niet op een uiterste staat, om te voorkomen dat ze een emotionele top kopen.</li>\n<li><b>Als controle op uw discipline:</b> als u merkt dat u precies wilt kopen wanneer de index boven 80 staat, is dat het moment om u af te vragen of u analyseert of de massa volgt.</li>\n</ul>\n\n<h2 id=\"limitations\">Beperkingen</h2>\n<p>Dit is een maatstaf voor <b>sentiment</b>, niet voor waarde. De meeste invoergegevens weerspiegelen wat al is gebeurd, dus de index loopt achter; hij is gebaseerd op de grootste coins, vooral Bitcoin en Ethereum, dus hij zegt weinig over een afzonderlijke altcoin; en hij kent geen vaste “koop”- of “verkoop”-drempel – een markt kan maandenlang in hebzucht zitten tijdens een echte bullrun. Zie hem als één extra laag informatie naast uw eigen analyse, nooit als zelfstandig signaal.</p>\n<p>Twee andere beperkingen zijn gemakkelijk te missen. Ten eerste wordt de meter ongeveer elke 15 minuten opnieuw berekend, maar bewaart de geschiedenis slechts <b>één waarde per dag</b>, vastgelegd om 00:00 UTC, dus een scherpe crash of rally gedurende de dag is op de meter te zien maar laat in de grafiek geen aparte sporen na op eerdere dagen. Ten tweede meten de invoergegevens over sociale zoekopdrachten en gebruikersbetrokkenheid <b>aandacht</b>, geen werkelijke geldstromen, en daarom lezen veel traders de index naast andere derivatengegevens, zoals <a href=\"/nl/what-is-open-interest-crypto-futures\">open interest</a> en funding rates, in plaats van afzonderlijk.</p>\n\n<h2 id=\"where-the-numbers-on-this-page-come-from\">Waar de cijfers op deze pagina vandaan komen</h2>\n<p>Elk cijfer op deze pagina komt uit de officiële <b>CoinMarketCap</b>-API voor de CMC Crypto Fear and Greed Index, dezelfde index die Binance toont. CMC berekent de index ongeveer elke 15 minuten opnieuw; de server van deze site controleert de bron in hetzelfde ritme, direct na elke update van CMC, en de pagina die u hebt geopend ververst haar gegevens elke 5 minuten, dus de meter loopt meestal slechts enkele minuten achter op de bron. De meter toont de laatste waarde; het vergelijkingspaneel gebruikt de dagwaarden van CMC van 1, 7 en 30 dagen eerder, plus de hoogste en laagste dagwaarden van de afgelopen 365 dagen; en de grafiek zet de dagelijkse reeks uit met de huidige stand als laatste punt.</p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/fear-greed-index-full-tool-overview-1280.webp\" width=\"1280\" height=\"848\" alt=\"Volledig overzicht van de Fear and Greed-tool: meter met het tijdstip van de update en de bronregel van CoinMarketCap, vergelijkingspaneel met de hoogste en laagste stand van 1 jaar, legenda met vijf zones en geschiedenisgrafiek\"><figcaption>De hele tool: de meter toont de laatste stand met het tijdstip van de update en de bron CoinMarketCap, het paneel vergelijkt gisteren, vorige week, vorige maand en de hoogste en laagste stand van 1 jaar, en de grafiek zet de geschiedenis uit op het tabblad 7D, 30D of 1J.</figcaption></figure>\n<p>De pagina past de cijfers van de bron niet aan en egaliseert ze niet. Als de bron al meer dan 2 uur geen nieuwe waarde heeft gepubliceerd, verschijnt er een oranje melding onder de meter, zodat u weet dat u naar een oudere stand kijkt. Als CoinMarketCap tijdelijk niet reageert, valt de pagina terug op de index van alternative.me en geeft die duidelijk aan als tijdelijke bron waarvan de waarden kunnen afwijken van Binance; als geen enkele bron bereikbaar is, toont de pagina een foutmelding in plaats van een geraden getal.</p>\n<p>De tekstlabels (Angst, Hebzucht enzovoort) volgen de eigen indeling van CMC: 0–19 extreme angst, 20–39 angst, 40–59 neutraal, 60–79 hebzucht en 80–100 extreme hebzucht; de kleuren op de wijzerplaat, de banden in de grafiek en de legenda gebruiken precies die vijf zones, dus label en kleur wijzen altijd naar dezelfde zone.</p>\n<p>Nog iets om te weten: meerdere cryptoindexen hebben de naam Fear &amp; Greed, waaronder de index van alternative.me die deze pagina eerder gebruikte. Elke index heeft eigen invoer en zonegrenzen, dus op dezelfde dag kunnen ze verschillende getallen geven – over het afgelopen jaar verschilden de twee gemiddeld ongeveer 7.7 punten. Als u vergelijkt met het getal op Binance, vergelijk het dan met de index van CMC, zoals getoond op deze pagina.</p>\n\n<h2 id=\"how-it-differs-from-cnn-s-fear-amp-greed-index\">Hoe hij verschilt van de Fear &amp; Greed-index van CNN</h2>\n<p>CNN publiceert een index met dezelfde naam die <b>Amerikaanse aandelen</b> meet, opgebouwd uit zeven heel andere invoergegevens: de put/call-ratio, de volatiliteitsindex VIX, de vraag naar junkbonds, het momentum van de S&amp;P 500, de marktbreedte, de vraag naar veilige havens en de koerssterkte van aandelen. De twee zijn niet uitwisselbaar; deze pagina volgt alleen de cryptoversie.</p>\n\n<h2 id=\"sentiment-and-your-trading-costs\">Sentiment en uw handelskosten</h2>\n<p>Extreme standen vallen meestal samen met een piek in het handelsvolume – en daarmee een piek in de kosten die u betaalt. Of de markt nu angstig of hebzuchtig is, een deel van de kosten die u op een gekoppelde exchange betaalt <b>komt via BackComTrader als rebate bij u terug</b>. Bekijk de <a href=\"/nl/exchange\">lijst met cryptoexchanges met rebates</a> voor het tarief van elk van hen.</p>\n<p>Emotionele fases betekenen ook vaak meer trades, en elke extra trade verhoogt de rekening: kosten zijn zeker, winst niet. Als u uw risico per trade vastlegt voordat u naar de meter kijkt, voorkomt u dat de stemming van de massa u tot te grote posities aanzet; de <a href=\"/nl/crypto-position-size-calculator-guide\">handleiding voor positiegrootte bij crypto</a> toont de formule met uitgewerkte voorbeelden.</p>",
+ "faq": {
+  "id": "cau-hoi-thuong-gap",
+  "h2": "Veelgestelde vragen",
+  "items": [
+   {
+    "q": "Hoe vaak wordt de index bijgewerkt?",
+    "a": "CoinMarketCap berekent de index ongeveer elke 15 minuten opnieuw, de klok rond. De server van deze site pakt elke nieuwe waarde direct op nadat CMC die publiceert en de geopende pagina ververst elke 5 minuten, dus het getal dat u ziet loopt meestal slechts enkele minuten achter op de bron. Het tijdstip van de update staat direct onder de meter."
+   },
+   {
+    "q": "Geldt hij ook voor Forex of aandelen?",
+    "a": "Nee. Deze index is specifiek voor de cryptomarkt. Amerikaanse aandelen hebben de index van CNN met dezelfde naam en een andere methodologie; voor Forex bestaat geen algemeen erkend equivalent."
+   },
+   {
+    "q": "Bij welke waarde moet ik kopen?",
+    "a": "Er is geen vaste drempel. Langdurige extreme angst viel in het verleden vaak samen met bodems in de markt, maar “vaak” is niet “altijd” – in 2022 zat het marktsentiment maandenlang in angst terwijl de koersen bleven dalen. De index is een referentie en vormt geen beleggingsadvies; combineer hem met uw eigen analyse en positiegrootte."
+   },
+   {
+    "q": "Waarom wijkt het getal af van andere sites?",
+    "a": "Meerdere cryptoindexen hebben dezelfde naam, elk met eigen invoer en zonegrenzen – bijvoorbeeld de index van alternative.me die deze pagina eerder gebruikte en die over het afgelopen jaar gemiddeld ongeveer 7.7 punten afweek van die van CMC. Het getal op deze pagina is de CMC Crypto Fear and Greed Index van CoinMarketCap, dezelfde index die Binance toont. Als u dus met Binance vergelijkt, vergelijk het dan met die van CMC."
+   },
+   {
+    "q": "Kan ik meer dan 30 dagen geschiedenis zien?",
+    "a": "Ja. De grafiek opent op 30 dagen; tik op het tabblad 1J voor het hele jaar of op 7D voor de laatste week. Het vergelijkingspaneel toont ook de hoogste en laagste stand van 1 jaar met hun datums. Als u voor onderzoek een langere reeks nodig hebt, biedt de indexpagina van CoinMarketCap een weergave van de volledige geschiedenis."
+   },
+   {
+    "q": "Wat is de crypto Fear & Greed-index vandaag?",
+    "a": "Het grote getal op de meter bovenaan deze pagina is de laatste stand van de CMC Crypto Fear and Greed Index, met direct eronder het tijdstip van de update (UTC+7). Het is dezelfde index die Binance toont, dus de twee komen normaal overeen en verschillen alleen wanneer de ene kant de laatste update nog niet heeft opgepikt. Het paneel naast de meter toont ter vergelijking gisteren, vorige week en vorige maand."
+   },
+   {
+    "q": "Wat zijn de hoogste en laagste stand van het afgelopen jaar?",
+    "a": "Het vergelijkingspaneel naast de meter toont de hoogste en laagste stand van 1 jaar met de datums waarop ze werden bereikt, afkomstig uit de dagwaarden van CMC over de afgelopen 365 dagen (exclusief de live stand), op dezelfde manier als de eigen pagina van CoinMarketCap ze toont. Schakel de grafiek naar het tabblad 1J om te zien waar die punten in het jaar liggen; de kop van de grafiek geeft ook het gemiddelde."
+   }
+  ]
+ },
+ "app": {
+  "eyebrow": "BackComTrader-app",
+  "title": "Volg uw rebates elke dag",
+  "text": "Elke rebate is zichtbaar per broker en per dag. Beheer uw wallet en opnames op één plek.",
+  "cta": "Open de BackComTrader-app",
+  "href": "/app/register"
+ },
+ "more": {
+  "title": "Meer tools",
+  "items": [
+   {
+    "href": "/nl/tools/forex-market-hours",
+    "label": "Openingstijden Forex-markt",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z\"></path><path d=\"M12 7v5l3 2\"></path></svg>"
+   },
+   {
+    "href": "/nl/tools/position-size-calculator",
+    "label": "Calculator voor positiegrootte",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h12v18H6z\"></path><path d=\"M9 7h6\"></path><path d=\"M9 11h.01\"></path><path d=\"M12 11h.01\"></path><path d=\"M15 11h.01\"></path><path d=\"M9 14.5h.01\"></path><path d=\"M12 14.5h.01\"></path><path d=\"M15 14.5h.01\"></path><path d=\"M9 18h6\"></path></svg>"
+   },
+   {
+    "href": "/nl/tools/economic-calendar",
+    "label": "Economische kalender",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v15H4z\"></path><path d=\"M8 3v4\"></path><path d=\"M16 3v4\"></path><path d=\"M4 10h16\"></path><path d=\"M8 14h3\"></path><path d=\"M8 17h6\"></path></svg>"
+   },
+   {
+    "href": "/nl/tools/candlestick-patterns",
+    "label": "Candlestickpatronen",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 3v3\"></path><path d=\"M8 15v6\"></path><path d=\"M16 4v5\"></path><path d=\"M16 17v3\"></path><path d=\"M5 6h6v9H5z\"></path><path d=\"M13 9h6v8h-6z\"></path></svg>"
+   },
+   {
+    "href": "/nl/so-sanh-hoan-phi-cac-san",
+    "label": "Broker-rebates vergelijken",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"></path><path d=\"M6 17v-6\"></path><path d=\"M11 17V6\"></path><path d=\"M16 17v-9\"></path><path d=\"M20 17v-3\"></path></svg>"
+   },
+   {
+    "href": "/nl/tools/account-checker",
+    "label": "Accountcontrole",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>"
+   }
+  ],
+  "all": {
+   "label": "Alle tools bekijken",
+   "href": "/nl/tools"
+  }
+ },
+ "toc": {
+  "label": "Inhoudsopgave",
+  "items": [
+   {
+    "href": "#how-to-use",
+    "label": "Zo leest u de crypto Fear & Greed-index"
+   },
+   {
+    "href": "#what-is-the-fear-amp-greed-index",
+    "label": "Wat is de Fear & Greed-index?"
+   },
+   {
+    "href": "#how-is-it-calculated",
+    "label": "Hoe wordt hij berekend?"
+   },
+   {
+    "href": "#how-to-read-the-gauge",
+    "label": "Zo leest u de meter"
+   },
+   {
+    "href": "#crypto-fear-amp-greed-index-history-since-2018",
+    "label": "Geschiedenis van de crypto Fear & Greed-index"
+   },
+   {
+    "href": "#three-ways-traders-use-it",
+    "label": "Drie manieren waarop traders hem gebruiken"
+   },
+   {
+    "href": "#limitations",
+    "label": "Beperkingen"
+   },
+   {
+    "href": "#where-the-numbers-on-this-page-come-from",
+    "label": "Waar de cijfers op deze pagina vandaan komen"
+   },
+   {
+    "href": "#how-it-differs-from-cnn-s-fear-amp-greed-index",
+    "label": "Hoe hij verschilt van de Fear & Greed-index van CNN"
+   },
+   {
+    "href": "#sentiment-and-your-trading-costs",
+    "label": "Sentiment en uw handelskosten"
+   }
+  ]
+ }
+}

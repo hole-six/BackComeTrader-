@@ -38,6 +38,11 @@ jobs:
         with:
           node-version: 24
 
+      - name: Language lists match the registry
+        # nginx, this workflow and server/lib/langs.mjs carry the language registry (src/config/langs.mjs) between BCT-LANGS markers;
+        # fix drift with: node scripts/sync-lang-lists.mjs
+        run: node scripts/sync-lang-lists.mjs --check
+
       - name: Routes
         run: node scripts/make-routes.mjs
 
@@ -69,7 +74,8 @@ jobs:
         run: node scripts/seo/check.mjs --dist dist --quiet
 
       - name: Language links (no 404 in any language)
-        # every internal link of every language page resolves; every English URL exists in all 15 languages (real page or redirect stub)
+        # every internal link of every language page resolves; every English URL exists in every LIVE language (real page or redirect stub);
+        # a language that is not live (no src/data/<code>/static/home.json) must leave no trace in dist
         run: node scripts/check-links.mjs dist --quiet
 
       - name: Brand Telegram guard
@@ -83,7 +89,9 @@ jobs:
           grep -rlIE 'facebook\.com/(backcom\.?io|share/1Bhr6mVALj)|tiktok\.com/@backcom\.io|youtube\.com/@backcom(io|global)|(x|twitter)\.com/backcom_?io|Website:</span>backcom.io' dist | xargs -r perl -0777 -i -p deploy/guards/socials.pl
           # login / app links go to our /app, never app.backcom.io (docs/DECISIONS.md)
           grep -rlI 'app.backcom.io' dist/en 2>/dev/null | xargs -r env APPBASE=/app perl -0777 -i -p deploy/guards/applinks.pl
-          for l in ko fr id th ja ms ar pt uz hi ur bn am; do grep -rlI 'app.backcom.io' "dist/$l" 2>/dev/null | xargs -r env APPBASE="/$l/app" perl -0777 -i -p deploy/guards/applinks.pl; done
+          # BCT-LANGS-BEGIN words:new
+          for l in ko fr id th ja ms ar pt uz hi ur bn am zh tw es de ru tr fa he it pl nl uk tl; do grep -rlI 'app.backcom.io' "dist/$l" 2>/dev/null | xargs -r env APPBASE="/$l/app" perl -0777 -i -p deploy/guards/applinks.pl; done
+          # BCT-LANGS-END
           grep -rlI 'app.backcom.io' dist | xargs -r env APPBASE=/vi/app perl -0777 -i -p deploy/guards/applinks.pl
           # owner email (docs/DECISIONS.md)
           grep -rlI 'support@backcom\.io' dist | xargs -r sed -i 's#support@backcom\.io#backcomtrader.vn@gmail.com#g'
@@ -97,12 +105,17 @@ jobs:
           [ -f dist/index.html ] || printf '%s' '<!doctype html><meta charset=utf-8><meta http-equiv=refresh content="0;url=/vi"><link rel=canonical href="/vi"><a href="/vi">BackComTrader</a>' > dist/index.html
 
       - name: Pack
-        run: tar -C dist -czf site.tgz . && ls -lh site.tgz
+        run: |
+          tar -C dist -czf site.tgz . && ls -lh site.tgz
+          # the languages this release serves (vi, en + every language folder of dist): the smoke test of the deploy job reads it
+          node scripts/sync-lang-lists.mjs --print-live dist | tee live-langs.txt
 
       - uses: actions/upload-artifact@v4
         with:
           name: site
-          path: site.tgz
+          path: |
+            site.tgz
+            live-langs.txt
           retention-days: 7
 
   deploy:
@@ -183,6 +196,12 @@ jobs:
           for p in /ko /fr/about-us /ja/blog /ar/tools/chart /pt/broker/exness; do
             code=$(curl -s --max-time 30 --retry 2 --retry-delay 3 --retry-all-errors -o /dev/null -w '%{http_code}' "$SITE_URL$p")
             echo "$p -> $code"; [ "$code" = "200" ] || FAIL=1
+          done
+          # ... and the home page of every language this release made live (live-langs.txt from the build job; a language that is not
+          # live has no pages and no smoke check)
+          for l in $(cat live-langs.txt 2>/dev/null); do
+            code=$(curl -s --max-time 30 --retry 2 --retry-delay 3 --retry-all-errors -o /dev/null -w '%{http_code}' "$SITE_URL/$l")
+            echo "/$l -> $code"; [ "$code" = "200" ] || FAIL=1
           done
           GEO_URL=https://compare.backcomtrader.vn
           geo_sitemap=$(curl -fsS --max-time 30 --retry 2 --retry-delay 3 --retry-all-errors "$GEO_URL/sitemap.xml") || FAIL=1

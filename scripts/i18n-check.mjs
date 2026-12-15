@@ -24,6 +24,7 @@ const skeleton = (s) => (s.match(/<\/?[a-zA-Z][^>]*>/g) || []).map((tag) => {
 const placeholders = (s) => (s.match(/\{\{?[^{}]*\}?\}|%[sd]|\$\{[^}]*\}/g) || []).sort().join('|');
 // a string needs translating only if it holds >= 2 consecutive latin letters outside tags and is not a url/path/token
 const translatable = (s) => {
+  if (s === '/lot') return true; // per-lot suffix ("/lote", "/Lot", "/手") is wording, not a path
   if (/^(https?:|mailto:|tel:|#)\S*$/.test(s) || /^(\/|\.\/)\S*$/.test(s)) return false;
   // data-like tokens (slug, id, file name, hex, number) are not text; plain words such as "Copy" or "Close" are text
   if (/^[a-z0-9_.:\/#?&=%@+,;-]+$/.test(s) && /[-_.\/:0-9@#]/.test(s)) return false;

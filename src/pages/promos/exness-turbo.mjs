@@ -94,7 +94,7 @@ ${heroBand()}
   <aside class="tb-ladder" aria-labelledby="tb-ladder">
     <h2 id="tb-ladder" class="pr-t-title">${esc(t.ladder.title)}</h2>
     <p class="tb-ladder__sub">${esc(t.ladder.sub)}</p>
-    <div class="tb-gauge" data-turbo-gauge data-rate="${rate}" data-example="${attr(g.example)}" data-rows='${attr(JSON.stringify(g.rows))}' data-over="${attr(g.over)}" data-boost="${attr(g.boost)}" data-off="${attr(g.off)}" data-unit="${attr(g.unit)}">
+    <div class="tb-gauge" data-turbo-gauge data-rate="${rate}" data-example="${attr(g.example)}" data-rows='${attr(JSON.stringify(g.rows)).replace(/'/g, '&#39;')}' data-over="${attr(g.over)}" data-boost="${attr(g.boost)}" data-off="${attr(g.off)}" data-unit="${attr(g.unit)}">
       <div class="tb-gauge__dial">
         <div class="tb-gauge__wash" aria-hidden="true" data-wash style="opacity:1"></div>
         ${gaugeSvg(GEARS[0])}
@@ -147,7 +147,7 @@ ${heroBand()}
 <section class="tb-sec" id="uoc-tinh" aria-labelledby="tb-calc">
   ${eyebrow(t.calc.eyebrow)}
   <h2 id="tb-calc" class="tb-h2 pr-t-h2">${esc(t.calc.h2)}</h2>
-  <div class="tb-calc" data-turbo-calc data-rates='${attr(JSON.stringify({ std: rates.std, pro: rates.pro, raw: rates.raw }))}'>
+  <div class="tb-calc" data-turbo-calc data-rates='${attr(JSON.stringify({ std: rates.std, pro: rates.pro, raw: rates.raw })).replace(/'/g, '&#39;')}'>
     <div class="tb-calc__in" data-md-skip>
       <div class="tb-calc__group"><label for="tb-lots" class="tb-calc__lbl">${esc(cc.lots)}</label>
         <div class="tb-calc__range"><input id="tb-lots" type="range" min="1" max="300" step="1" value="20" data-lots><output for="tb-lots" data-lots-out>20 ${esc(cc.lotUnit)}</output></div></div>

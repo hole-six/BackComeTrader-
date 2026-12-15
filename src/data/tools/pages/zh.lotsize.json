@@ -1,0 +1,223 @@
+{
+ "title": "仓位计算器：黄金与外汇，1%规则 | BackComTrader",
+ "description": "免费的黄金（XAUUSD）和外汇仓位计算器：设置1%或自定义风险，以点数或价格输入止损，得出向下舍入以确保安全的手数。",
+ "crumbs": [
+  {
+   "label": "首页",
+   "href": "/zh"
+  },
+  {
+   "label": "工具",
+   "href": "/zh/tools"
+  },
+  {
+   "label": "仓位计算器：1%风险规则",
+   "href": null
+  }
+ ],
+ "crumbAria": "工具",
+ "h1": "仓位计算器：1%风险规则",
+ "badge": "",
+ "lead": "免费仓位计算器：输入余额、风险比例和止损，即可得出EURUSD、USDJPY、黄金和主要货币对的精确手数、点值以及触发止损时的亏损。",
+ "howto": {
+  "label": "使用方法",
+  "href": "#how-to-use"
+ },
+ "toolAttr": "position-size-calculator",
+ "guide": {
+  "id": "how-to-use",
+  "h2": "如何使用仓位计算器",
+  "intro": [
+   "<p>这个手数计算器会算出应该交易多少手，使价格触及止损时，您恰好亏损所选比例的账户资金。填写左侧的输入项，右侧的结果会随输入实时更新，没有“计算”按钮，完整走一遍不到1分钟。</p>"
+  ],
+  "steps": [
+   {
+    "num": "01",
+    "h3": "输入账户余额",
+    "html": "<p>在<strong>账户余额</strong>中输入您当前的美元余额，例如10000或10,000。请使用现在的余额，而不是起始资金，这样在回撤期间仓位大小会自动缩小。</p>",
+    "img": "/anh/cong-cu/position-size-calculator-enter-account-balance-1280.webp",
+    "alt": "计算器输入区，账户余额一栏显示$10,000，以绿色框标出并标注序号1",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "02",
+    "h3": "选择单笔风险",
+    "html": "<p>在<strong>单笔风险</strong>下，点按<strong>0.5%</strong>、<strong>1%</strong>、<strong>2%</strong>或<strong>3%</strong>，或在标有%的输入框中输入其他数字。高于2%时会出现高风险提示。</p>",
+    "img": "/anh/cong-cu/position-size-calculator-choose-1-percent-risk-1280.webp",
+    "alt": "单笔风险一行，含0.5%、1%、2%、3%按钮和%输入框，已选中1%，以框标出并标注序号2",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "03",
+    "h3": "选择交易品种",
+    "html": "<p>在<strong>交易品种</strong>下选择8个品种之一：EURUSD、GBPUSD、AUDUSD、NZDUSD、USDJPY、USDCHF、USDCAD或XAUUSD（黄金，默认）。选择USDJPY、USDCHF和USDCAD时会出现<strong>当前价格</strong>输入框，请输入交易平台上的实时报价，因为这些货币对的<a href=\"/zh/what-is-a-pip-in-forex\">点值</a>会随汇率变动。</p>",
+    "img": "/anh/cong-cu/position-size-calculator-usdjpy-current-price-1280.webp",
+    "alt": "交易品种设为USDJPY，当前价格（USDJPY）输入框显示150.00，均以框标出并标注序号3",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "04",
+    "h3": "设置止损距离",
+    "html": "<p>在<strong>止损</strong>下，选择<strong>按点数</strong>并输入距离，或选择<strong>按价格</strong>并填写<strong>入场价</strong>和<strong>止损价</strong>，由计算器自动测算距离。黄金的1点等于价格变动$0.10，因此距离入场价$5的止损就是50点。</p>",
+    "img": "/anh/cong-cu/position-size-calculator-gold-stop-by-price-1280.webp",
+    "alt": "黄金XAUUSD的止损设为按价格：入场价4000.00，止损价3995.00，距离$5，以框标出并标注序号4",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "05",
+    "h3": "查看结果并下单",
+    "html": "<p><strong>仓位大小</strong>下的大号数字，就是在经纪商处输入的手数，已向下舍入到0.01，因此永远不会超出您的风险。按默认值（$10,000、1%风险、XAUUSD、50点止损），它显示0.20手，其中<strong>风险金额</strong>为$100.00，整个仓位的<strong>点值</strong>为$2.00，<strong>触发止损时的亏损</strong>为$100.00。</p>",
+    "img": "/anh/cong-cu/position-size-calculator-default-result-0-20-lots-1280.webp",
+    "alt": "默认值下的结果卡片：0.20手（20.00盎司），风险金额$100.00，点值$2.00，触发止损时的亏损$100.00",
+    "w": "1280",
+    "h": "800"
+   },
+   {
+    "num": "06",
+    "h3": "留意任何提示",
+    "html": "<p>结果下方的提示会指出缺少输入项、风险高于2%，或手数低于0.01手（大多数经纪商的最小手数）。低于最小手数时，请放弃这笔交易或追加资金；只有当图表确实支持更近的止损位时，才缩小止损。</p>",
+    "img": "/anh/cong-cu/position-size-calculator-below-minimum-lot-warning-1280.webp",
+    "alt": "余额$200、风险1%、黄金止损50点的结果卡片：0.00手，并显示低于0.01手的提示，标注序号6",
+    "w": "1280",
+    "h": "800"
+   }
+  ],
+  "tipsLabel": "提示",
+  "tips": "<li>结果不含点差、隔夜利息和滑点。要更严谨，请在输入止损前，先加上经纪商的常见点差：20点止损加1.5点点差，应输入21.5。</li><li>同方向开出的几个美元货币对，比如EURUSD、GBPUSD和AUDUSD的多单，本质上是对美元的同一个押注。请把风险在这一组仓位之间分摊，而不要每个都承担1%；参见<a href=\"/zh/forex-money-management-1-percent-rule-lot-size\">1%规则与手数公式</a>。</li><li>在<strong>按点数</strong>与<strong>按价格</strong>之间切换，或在不同品种之间切换时，您输入的内容都会保留，<strong>当前价格</strong>则按货币对分别记忆；行情大幅波动后，请及时更新。</li><li>手数也决定您的返佣，因为无论盈利还是亏损，返佣都按已平仓手数发放。<a href=\"/zh/so-sanh-hoan-phi-cac-san\">外汇返佣对比表</a>列出了各经纪商公布的每手返佣费率。</li>"
+ },
+ "tocTitle": "目录",
+ "article": "<div>\n\n<h2 id=\"what-is-the-1-rule\">什么是1%规则？</h2>\n\n<p>1%规则是指：如果价格触及止损，<b>任何一笔交易的亏损都不得超过账户余额的1%</b>。在$10,000的账户上，一笔亏损的交易不得超过$100，无论您交易的是EURUSD还是黄金，也无论止损距离是15点还是150点。</p>\n\n<p>大多数人恰恰把这一点弄反了：这条规则<b>并不告诉您该交易多少手</b>。手数是<em>输出结果</em>，由3个输入项算出：余额、风险比例和止损距离。止损越宽，仓位越小，反之亦然。正是这种关系，让每笔交易的亏损在各种差异很大的交易设置下都保持一致。</p>\n\n<div>\n<p><b>固定手数交易是最常见的单一错误。</b>如果每笔交易都是0.5手，那么20点止损亏$100，而100点止损亏$500。同一个账户，同一套“策略”，风险却是5倍。</p>\n</div>\n\n<h2 id=\"the-position-size-formula\">仓位大小公式</h2>\n\n<p>整个计算只有3步：</p>\n\n<div>\n1. 风险金额 = 余额 × 风险比例<br>\n2. 每1手亏损 = 止损点数 × 点值<br>\n3. 仓位大小 = 风险金额 ÷ 每1手亏损\n</div>\n\n<p>第1步和第3步只是简单的算术。所有的难点都在第2步，也就是<b>点值</b>，大多数计算正是在这里出错。</p>\n\n<h2 id=\"pip-value-by-instrument\">各品种的点值</h2>\n\n<p><b>1标准手</b>的点值取决于USD在货币对的哪一侧：</p>\n\n<div>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>交易品种</th><th>1点</th><th>每手点值</th><th>是否固定？</th></tr>\n</thead>\n<tbody>\n<tr><td>EURUSD、GBPUSD、AUDUSD、NZDUSD</td><td>0.0001</td><td><b>$10.00</b></td><td>固定</td></tr>\n<tr><td>USDJPY</td><td>0.01</td><td><b>$6.67</b>（价格为150.00时）</td><td>随价格变动</td></tr>\n<tr><td>USDCHF</td><td>0.0001</td><td><b>$11.36</b>（价格为0.8800时）</td><td>随价格变动</td></tr>\n<tr><td>USDCAD</td><td>0.0001</td><td><b>$7.25</b>（价格为1.3800时）</td><td>随价格变动</td></tr>\n<tr><td>XAUUSD（黄金）</td><td>0.1</td><td><b>$10.00</b></td><td>固定</td></tr>\n</tbody>\n</table></div>\n</div>\n\n<p><b>为什么有的固定，有的不固定？</b>盈亏总是以<em>报价货币</em>（货币对右侧的那个货币）产生。对于EURUSD，报价货币本身就是USD，无需换算：0.0001 × 100,000 = 恰好$10。对于USDJPY，盈亏以日元产生（0.01 × 100,000 = ¥1,000），必须除以USDJPY汇率才能换成USD，而这个汇率一直在变动。</p>\n\n<p>这就是为什么只有选择USDJPY、USDCHF或USDCAD时，上方计算器才会要求输入<b>当前价格</b>。其余4个货币对和黄金不需要，因为结果不取决于价格。</p>\n\n<h3>黄金是特例</h3>\n\n<p>黄金最容易引起混淆，因为人们对它的“点”定义各不相同。可靠的做法是<b>完全放弃点数，直接按价格距离计算</b>：</p>\n\n<div>\n1手黄金 = 100盎司<br>\n价格变动$1.00 → 盈亏 = 100 × 1 = $100<br>\n价格变动$0.10（1点）→ 盈亏 = $10\n</div>\n\n<p>因此，0.2手、止损$5.00的交易，亏损为0.2 × 100盎司 × $5.00 = <b>$100</b>。上方计算器可以直接接受入场价和止损价，您无需自己换算成点数。</p>\n\n<h2 id=\"three-worked-examples\">3个计算示例</h2>\n\n<div>\n<h3>示例1：EURUSD，$5,000账户</h3>\n<p>风险1%，止损25点。</p>\n<p>风险金额 = 5,000 × 1% = <b>$50</b><br>\n每手亏损 = 25 × $10 = <b>$250</b><br>\n仓位大小 = 50 ÷ 250 = <b>0.20手</b></p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/position-size-calculator-example-eurusd-5000-25-pips-1280.webp\" width=\"1280\" height=\"646\" alt=\"仓位计算器设为EURUSD、余额$5,000、风险1%、止损25点，显示0.20手、点值$2.00、触发止损时的亏损$50.00\"><figcaption>示例1输入计算器的结果：EURUSD、$5,000、风险1%、止损25点，得出0.20手，触及止损时恰好亏损$50.00。</figcaption></figure>\n</div>\n\n<div>\n<h3>示例2：黄金XAUUSD，$10,000账户</h3>\n<p>风险1%，止损距入场价$6.00（60点）。</p>\n<p>风险金额 = 10,000 × 1% = <b>$100</b><br>\n每手亏损 = 60 × $10 = <b>$600</b><br>\n仓位大小 = 100 ÷ 600 = 0.1667 → 向下舍入为<b>0.16手</b></p>\n<p>请注意舍入方向：0.1667必须向下舍为0.16，而不是向上舍为0.17。交易0.17手会亏损$102，已经超出您为自己设定的1%上限。</p>\n</div>\n\n<div>\n<h3>示例3：USDJPY价格149.50，$3,000账户</h3>\n<p>风险1%，止损30点。</p>\n<p>风险金额 = 3,000 × 1% = <b>$30</b><br>\n点值 = 0.01 × 100,000 ÷ 149.50 = <b>$6.69</b><br>\n每手亏损 = 30 × 6.69 = <b>$200.70</b><br>\n仓位大小 = 30 ÷ 200.70 = 0.1495 → <b>0.14手</b></p>\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/position-size-calculator-example-usdjpy-149-50-30-pips-1280.webp\" width=\"1280\" height=\"765\" alt=\"仓位计算器设为USDJPY，当前价格149.50，余额$3,000、风险1%、止损30点，显示0.14手（14,000 USD）\"><figcaption>计算器中的示例3：选择USDJPY，输入149.50作为当前价格，止损30点，得出的结果与手工计算一样，也是0.14手。</figcaption></figure>\n</div>\n\n<h2 id=\"using-it-as-a-pip-value-and-pip-risk-calculator\">用作点值和点数风险计算器</h2>\n\n<p>结果下方的4行，回答了人们打开点数风险计算器时通常想问的问题。<b>风险金额</b>是您的余额乘以风险比例。<b>点值</b>是<em>按刚算出的仓位大小</em>计算的1点价值，而不是每标准手的点值，它告诉您每波动1点会给这笔交易增加或减少多少。<b>止损距离</b>重复您的止损，<b>触发止损时的亏损</b>则是点值乘以到止损的点数，按舍入后的手数计算。</p>\n\n<p>以上面的示例1为例：EURUSD、$5,000、风险1%、止损25点。计算器返回<b>0.20手</b>，点值<b>$2.00</b>，触发止损时的亏损<b>$50.00</b>，恰好等于风险金额，因为0.20无需舍入。在示例2中（黄金，止损60点），仓位大小为0.16手，点值$1.60，触发止损时的亏损为<b>$96.00</b>，比$100的风险金额少了4美元。这个差额就是向下舍入在起作用：您所交易的仓位，其风险始终等于或低于您设定的比例，绝不会高于它。</p>\n\n<figure class=\"bct-figure\"><img src=\"/anh/cong-cu/position-size-calculator-example-gold-60-pips-0-16-lots-1280.webp\" width=\"1280\" height=\"646\" alt=\"仓位计算器设为XAUUSD、余额$10,000、风险1%、止损60点，显示0.16手、点值$1.60、触发止损时的亏损$96.00\"><figcaption>计算器中的示例2：黄金止损60点，得出0.16手、$1.60的点值和$96.00的触发止损亏损，略低于$100的风险金额。</figcaption></figure>\n\n<p>您也可以用这个工具检查已持有的仓位。输入您实际设置的止损，把建议的仓位大小与交易平台上的大小作比较。如果您的更大，那么您每笔交易的实际风险，就比您打算承担的比例更大，放大的倍数与之完全一致。</p>\n\n<h2 id=\"lot-size-calculator-quick-reference\">手数计算器速查表</h2>\n\n<p>EURUSD、GBPUSD、AUDUSD、NZDUSD和黄金的点值都相同，每标准手$10，所以一张表就能涵盖这5个品种。下表是计算器在<b>风险1%</b>时返回的手数，已向下舍入到0.01手：</p>\n\n<div>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>余额</th><th>止损10点</th><th>止损20点</th><th>止损30点</th><th>止损50点</th></tr>\n</thead>\n<tbody>\n<tr><td>$500</td><td>0.05</td><td>0.02</td><td>0.01</td><td>0.01</td></tr>\n<tr><td>$1,000</td><td>0.10</td><td>0.05</td><td>0.03</td><td>0.02</td></tr>\n<tr><td>$5,000</td><td>0.50</td><td>0.25</td><td>0.16</td><td>0.10</td></tr>\n<tr><td>$10,000</td><td>1.00</td><td>0.50</td><td>0.33</td><td>0.20</td></tr>\n<tr><td>$25,000</td><td>2.50</td><td>1.25</td><td>0.83</td><td>0.50</td></tr>\n</tbody>\n</table></div>\n</div>\n\n<p>有两个规律值得注意。止损加倍，仓位就减半，这正是按风险确定仓位、而不是固定手数交易的意义所在。而且小账户很快就会触及0.01手的下限：余额$500时，30点止损和50点止损得出的都是0.01手，所以30点的那笔交易实际风险低于1%。对于其他任何余额、风险水平或品种，上方计算器会在您输入时做同样的计算。</p>\n\n<h3>标准手、迷你手和微型手</h3>\n\n<p>计算器以标准手为单位，保留2位小数，这正是MT4和MT5的交易量输入框所要求的格式。<b>1.00手</b>是100,000个基础货币单位（标准手），<b>0.10手</b>是10,000个单位（迷你手），<b>0.01手</b>是1,000个单位（微型手，大多数经纪商接受的最小仓位）。结果下方的一行会自动帮您换算成单位数：0.20手EURUSD显示为20,000 EUR，0.20手黄金显示为20.00盎司。完整背景请参阅<a href=\"/zh/lot-size-in-forex-standard-micro-guide\">外汇手数详解</a>和<a href=\"/zh/what-is-a-pip-in-forex\">什么是点以及点值如何计算</a>。</p>\n\n<h2 id=\"a-pre-trade-checklist\">交易前检查清单</h2>\n\n<p>计算器只负责一件事：按您的风险确定仓位大小。围绕它的4项检查，能让这个数字保持可靠：</p>\n\n<ol>\n<li><b>先设止损。</b>把它放在交易想法被证伪的位置，例如波段高点或低点之外，或平均真实波幅（ATR）的若干倍，然后再确定仓位。<a href=\"/zh/how-to-set-stop-loss-invalidation-atr\">按失效位和ATR设置止损</a>的指南介绍了具体方法。</li>\n<li><b>把点差算进去。</b>多单按买价（Bid）平仓，所以较大的点差实际上会让您的止损更近。参见<a href=\"/zh/what-is-forex-spread\">外汇点差由什么决定</a>。</li>\n<li><b>检查保证金。</b>计算器计算的是风险，不是保证金。请确认账户在您的杠杆下能承担这个仓位；<a href=\"/zh/how-to-calculate-margin-forex-xauusd\">如何计算保证金</a>有详细讲解，包括黄金。</li>\n<li><b>看一眼日历。</b>按正常行情设置的止损，可能被NFP或CPI等高影响数据发布跳过，成交价会落在止损之外。<a href=\"/zh/tools/economic-calendar\">经济日历</a>会告诉您接下来有什么数据。</li>\n</ol>\n\n<h2 id=\"why-1-and-not-5\">为什么是1%而不是5%？</h2>\n\n<p>因为连续亏损是必然，而不是罕见的风险。一个胜率50%的系统，只要交易得足够久，仍然会连续亏损8–10笔。下面是一轮连亏之后账户剩下的情况：</p>\n\n<div>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>单笔风险</th><th>连亏10笔后</th><th>连亏20笔后</th></tr>\n</thead>\n<tbody>\n<tr><td><b>1%</b></td><td>−9.6%</td><td>−18.2%</td></tr>\n<tr><td>2%</td><td>−18.3%</td><td>−33.2%</td></tr>\n<tr><td>5%</td><td>−40.1%</td><td>−64.2%</td></tr>\n<tr><td>10%</td><td>−65.1%</td><td>−87.8%</td></tr>\n</tbody>\n</table></div>\n</div>\n\n<p>更重要的数字则是反过来的：<b>弥补一笔亏损所需的收益，比亏损本身更大</b>，而且差距扩大得很快：</p>\n\n<div>\n<div class=\"bct-tw\"><table class=\"bct-t2\">\n<thead>\n<tr><th>回撤</th><th>回本所需收益</th></tr>\n</thead>\n<tbody>\n<tr><td>10%</td><td>11.1%</td></tr>\n<tr><td>20%</td><td>25.0%</td></tr>\n<tr><td>30%</td><td>42.9%</td></tr>\n<tr><td>50%</td><td><b>100%</b></td></tr>\n<tr><td>70%</td><td><b>233%</b></td></tr>\n</tbody>\n</table></div>\n</div>\n\n<p>在1%的风险下，第一张表中最糟糕的情形是−18.2%，需要22.2%的收益才能恢复，完全可以做到。在10%的风险下，连亏20笔会让您亏损87.8%，仅仅回本就需要<b>720%</b>。这就是选择1%的理由：不是因为它能让账户快速增长，而是因为它能让您留在场内足够长的时间，让您的优势得以显现。</p>\n\n<h2 id=\"four-common-mistakes\">4个常见错误</h2>\n\n<ol>\n<li><b>先定手数，后定止损。</b>正确的顺序恰恰相反：先把止损放在市场结构所指示的位置，再让仓位大小适应您的风险。</li>\n<li><b>按起始余额计算风险比例。</b>请使用<em>当前</em>余额。账户缩水时，仓位也随之缩小，这是应对连续亏损的自动刹车。</li>\n<li><b>忽略点差和隔夜利息。</b>20点止损加2点点差，实际上是22点的亏损，达到您预期风险的110%。隔夜持仓，隔夜利息还会进一步增加成本。</li>\n<li><b>叠加相关性高的交易。</b>EURUSD、GBPUSD和AUDUSD的多单，全都是做空美元的仓位。同时在每一单上承担1%风险，意味着大约有3%的风险押在“美元走强”这一个情景上。</li>\n</ol>\n\n<h2 id=\"how-rebates-change-the-maths\">返佣如何改变这笔账</h2>\n\n<p>您的仓位大小也决定了您能获得多少返佣，因为返佣按手数发放。两位交易者策略相同、风险同为1%，如果一位拿回了部分交易成本，另一位没有，月底的结果就会不同。</p>\n\n<p>对于活跃的交易者，这并不是四舍五入的误差：无论一笔交易盈利还是亏损，返佣都按交易量累计。<a href=\"/zh/broker\">对比各经纪商的返佣比例</a>，看看您可能错过了多少。</p>\n\n<p>要算出具体数字，请把您典型的一个月交易的手数，乘以您所交易品种的每手返佣费率。<a href=\"/zh/so-sanh-hoan-phi-cac-san\">外汇返佣对比表</a>列出了各经纪商公布的每手返佣费率，<a href=\"/zh/forex-rebate-calculator-per-lot-monthly\">外汇返佣计算器指南</a>演示了按月的计算方法。这些都不会改变仓位规则：返佣降低的是您本来就要做的交易的成本，绝不是交易比风险允许的更大仓位的理由。</p>\n\n</div>",
+ "faq": {
+  "id": "cau-hoi-thuong-gap",
+  "h2": "常见问题",
+  "items": [
+   {
+    "q": "1%规则适用于小账户吗？",
+    "a": "适用，但有一个限制：经纪商的最小手数。$200的账户按1%风险，每笔最多只能亏$2，在EURUSD上止损20点，换算下来是0.01手，恰好是大多数经纪商允许的最小值。低于这个门槛，您只能缩小止损、接受高于1%的风险，或追加资金。触及这一点时，上方计算器会给出提示。"
+   },
+   {
+    "q": "应该用1%还是2%？",
+    "a": "1%是几乎所有人的稳妥默认值。当您拥有几百笔自己交易的真实统计数据，并清楚自己历史上最长的连续亏损时，2%才站得住脚。高于2%，大多数交易者是在赌博，而不是在管理风险。"
+   },
+   {
+    "q": "止损应该设多远？",
+    "a": "设在市场结构所指示的位置，例如近期波段低点之下、近期波段高点之上，或您所用周期正常波动范围之外，而不是为了方便计算而选的整数位。仅仅为了给更大的仓位找理由而收紧止损，是反复被止损出局的最快途径。"
+   },
+   {
+    "q": "这个计算器包含点差吗？",
+    "a": "不包含。它返回的是按您输入的止损距离算出的理论仓位。要更严谨，请在输入止损前，先加上经纪商的平均点差：20点止损加1.5点点差，应输入21.5。"
+   },
+   {
+    "q": "如果我的账户不是美元账户怎么办？",
+    "a": "计算器假设为美元账户。如果您的账户以其他货币计价（欧元、英镑、菲律宾比索、卢比或其他任何货币），请先按今天的汇率把余额换算成美元再输入；得出的手数仍然正确，因为手数与账户币种无关。"
+   },
+   {
+    "q": "可以计算EURJPY或GBPJPY这样的交叉盘吗？",
+    "a": "不能直接按名称选择，因为列表只涵盖8个品种，但日元交叉盘只需做一个替换就能计算。选择USDJPY，在当前价格中输入当前的USDJPY价格（而不是EURJPY价格），并以点数输入止损。任何日元货币对的1点，每标准手都值¥1,000，按USDJPY汇率换算成美元，所以手数的结果是对的；只有其下的单位行会显示错误的货币。同样的替换也适用于：瑞郎交叉盘用USDCHF，加元交叉盘用USDCAD。"
+   },
+   {
+    "q": "为什么触发止损时的亏损低于我的风险金额？",
+    "a": "因为手数向下舍入到2位小数。在示例2中，精确结果是0.1667手；计算器显示0.16，所以完全触发止损的成本是$96.00，而不是预算的$100。向上舍入为0.17会花费$102，突破您设定的上限。差额在小账户上最大，因为0.01手在整个仓位中占的比重更大。"
+   }
+  ]
+ },
+ "app": {
+  "eyebrow": "BackComTrader App",
+  "title": "每天追踪您的返佣",
+  "text": "每笔返佣都可按经纪商和按日查看。在一个地方管理您的钱包和提现。",
+  "cta": "打开BackComTrader App",
+  "href": "/app/register"
+ },
+ "more": {
+  "title": "更多工具",
+  "items": [
+   {
+    "href": "/zh/tools/forex-market-hours",
+    "label": "外汇交易时段",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z\"></path><path d=\"M12 7v5l3 2\"></path></svg>"
+   },
+   {
+    "href": "/zh/tools/economic-calendar",
+    "label": "经济日历",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v15H4z\"></path><path d=\"M8 3v4\"></path><path d=\"M16 3v4\"></path><path d=\"M4 10h16\"></path><path d=\"M8 14h3\"></path><path d=\"M8 17h6\"></path></svg>"
+   },
+   {
+    "href": "/zh/tools/candlestick-patterns",
+    "label": "K线形态",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 3v3\"></path><path d=\"M8 15v6\"></path><path d=\"M16 4v5\"></path><path d=\"M16 17v3\"></path><path d=\"M5 6h6v9H5z\"></path><path d=\"M13 9h6v8h-6z\"></path></svg>"
+   },
+   {
+    "href": "/zh/tools/fear-greed-index",
+    "label": "恐惧与贪婪指数",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 17a8 8 0 1 1 16 0\"></path><path d=\"M12 17l4-5\"></path><path d=\"M4 17h2\"></path><path d=\"M18 17h2\"></path></svg>"
+   },
+   {
+    "href": "/zh/so-sanh-hoan-phi-cac-san",
+    "label": "经纪商返佣对比",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"></path><path d=\"M6 17v-6\"></path><path d=\"M11 17V6\"></path><path d=\"M16 17v-9\"></path><path d=\"M20 17v-3\"></path></svg>"
+   },
+   {
+    "href": "/zh/tools/account-checker",
+    "label": "账户检测",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>"
+   }
+  ],
+  "all": {
+   "label": "查看全部工具",
+   "href": "/zh/tools"
+  }
+ },
+ "toc": {
+  "label": "目录",
+  "items": [
+   {
+    "href": "#how-to-use",
+    "label": "如何使用仓位计算器"
+   },
+   {
+    "href": "#what-is-the-1-rule",
+    "label": "什么是1%规则？"
+   },
+   {
+    "href": "#the-position-size-formula",
+    "label": "仓位大小公式"
+   },
+   {
+    "href": "#pip-value-by-instrument",
+    "label": "各品种的点值"
+   },
+   {
+    "href": "#three-worked-examples",
+    "label": "3个计算示例"
+   },
+   {
+    "href": "#using-it-as-a-pip-value-and-pip-risk-calculator",
+    "label": "用作点值和点数风险计算器"
+   },
+   {
+    "href": "#lot-size-calculator-quick-reference",
+    "label": "手数计算器速查表"
+   },
+   {
+    "href": "#a-pre-trade-checklist",
+    "label": "交易前检查清单"
+   },
+   {
+    "href": "#why-1-and-not-5",
+    "label": "为什么是1%而不是5%？"
+   },
+   {
+    "href": "#four-common-mistakes",
+    "label": "4个常见错误"
+   },
+   {
+    "href": "#how-rebates-change-the-maths",
+    "label": "返佣如何改变这笔账"
+   }
+  ]
+ }
+}
