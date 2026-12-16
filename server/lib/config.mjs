@@ -153,6 +153,7 @@ export function buildConfig(vars = {}) {
       botToken: String(vars.TELEGRAM_BOT_TOKEN || '').trim(),
       botUsername: String(vars.TELEGRAM_BOT_USERNAME || '').trim().replace(/^@/, ''),
       adminChatId: vars.TELEGRAM_ADMIN_CHAT_ID || '',
+      ptktChatId: /^-100\d+$/.test(vars.TELEGRAM_PTKT_CHAT_ID || '') ? vars.TELEGRAM_PTKT_CHAT_ID : '',
       webhookSecret: String(vars.TELEGRAM_WEBHOOK_SECRET || '').trim(),
       mode: ['webhook', 'polling', 'off'].includes(vars.TELEGRAM_MODE) ? vars.TELEGRAM_MODE : 'webhook',
       apiBase: vars.TELEGRAM_API_BASE || 'https://api.telegram.org',

@@ -335,7 +335,45 @@ export class TelegramBot {
     const lang = this.chatLang({ lang: chat.chat_lang }, chat);
     const { title, body, url } = payload[lang];
     const keyboard = { inline_keyboard: [[{ text: text(lang, 'details'), url: new URL(url, this.origin).href }]] };
-    return this.safeSend(chat.chat_id, `🔔 <b>${esc(title)}</b>\n${esc(body)}`, { reply_markup: keyboard });
+    const topic = chat.thread_id ? { message_thread_id: chat.thread_id } : {};
+    return this.safeSend(chat.chat_id, `🔔 <b>${esc(title)}</b>\n${esc(body)}`, { reply_markup: keyboard, ...topic });
+  }
+
+  ptktDestination() {
+    const chatId = this.app.config.telegram?.ptktChatId;
+    if (!chatId) return null;
+    let saved;
+    try { saved = JSON.parse(this.meta('ptkt_signals') || 'null'); } catch { return null; }
+    if (!saved?.enabled || saved.chat_id !== chatId || !Number.isSafeInteger(saved.thread_id)
+      || saved.thread_id <= 1 || !Number.isSafeInteger(saved.enabled_at)) return null;
+    return saved;
+  }
+
+  ptktThread(msg) {
+    const chatId = this.app.config.telegram?.ptktChatId;
+    const thread = msg.message_thread_id;
+    return msg.chat?.type === 'supergroup' && String(msg.chat.id) === chatId
+      && msg.is_topic_message && Number.isSafeInteger(thread) && thread > 1 ? thread : null;
+  }
+
+  savePtktDestination(msg, thread, enabled) {
+    this.setMeta('ptkt_signals', JSON.stringify({
+      enabled, chat_id: String(msg.chat.id), thread_id: thread, enabled_at: this.now,
+    }));
+  }
+
+  async ptktCommand(msg, enable) {
+    const thread = this.ptktThread(msg);
+    if (!thread || !(await this.isGroupAdmin(msg))) return;
+    const chatId = String(msg.chat.id);
+    const where = { message_thread_id: thread };
+    const current = this.ptktDestination();
+    if (!enable && current?.thread_id !== thread) return;
+    if (!enable) this.savePtktDestination(msg, thread, false);
+    const sent = await this.safeSend(chatId, enable
+      ? '✅ Bot đã nhận chủ đề này để đăng tín hiệu LONG/SHORT mới từ BackComTrader Chart.'
+      : '🔕 Đã tắt tín hiệu LONG/SHORT tự động trong chủ đề này.', where);
+    if (enable && sent && current?.thread_id !== thread) this.savePtktDestination(msg, thread, true);
   }
 
   /** Linked users who keep announcements on (admin broadcast), optionally one language. */
@@ -581,6 +619,10 @@ export class TelegramBot {
     const [, cmd0, at, arg = ''] = m;
     if (at && this.tg.username && at.toLowerCase() !== this.tg.username.toLowerCase()) return; // addressed to another bot
     const cmd = cmd0.toLowerCase();
+    if (!isPrivate && (cmd === 'batptkt' || cmd === 'tatptkt')) {
+      if (!this.ptktThread(msg) || this.limited(chat.chat_id, lang)) return;
+      return this.ptktCommand(msg, cmd === 'batptkt');
+    }
     if (!isPrivate && (cmd === 'chaomung' || cmd === 'tatchaomung')) {
       if (this.limited(chat.chat_id, lang)) return;
       return this.welcomeCommand(msg, cmd === 'chaomung');

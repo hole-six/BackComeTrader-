@@ -514,6 +514,60 @@ describe('telegram bot', () => {
     }
   });
 
+  test('PTKT copies new confirmed Chart signals to the configured topic only', async () => {
+    const groupId = -1003456789;
+    const thread = 23;
+    const { pwaPush: push, config, bot } = t.app;
+    const post = (text, user = 9001, topic = thread, id = groupId, extra = {}) => hook({ message: {
+      chat: { id, type: 'supergroup' }, from: from(user),
+      is_topic_message: true, message_thread_id: topic, text, ...extra,
+    } });
+    const bundle = (side, age) => {
+      const now = t.app.now();
+      return { u: now, engine: 'bct-pivot-v2', coins: { gold: { g: [{ s: side, p: 2500, t: now - age * 60_000 }] } } };
+    };
+    config.telegram.ptktChatId = String(groupId);
+    try {
+      await post('/batptkt', 9002);
+      await post('/batptkt', 9001, 1);
+      await post('/batptkt', 9001, thread, groupId - 1);
+      assert.equal(bot.ptktDestination(), null);
+      assert.equal(tg.sent().length, 0);
+
+      await post('/batptkt@backcomtrader_bot');
+      assert.equal(tg.last(groupId).message_thread_id, thread);
+      tg.clear();
+      push.importSignal(bundle(1, 6), t.app.now()); // already closed when the topic was enabled
+      assert.equal(await push.flushTelegramSignals(), 0);
+      t.advance(7 * 60_000);
+      push.importSignal(bundle(1, 4), t.app.now()); // candle forming
+      assert.equal(await push.flushTelegramSignals(), 0);
+      for (const side of [1, 0]) {
+        const signal = bundle(side, 6);
+        push.importSignal(signal, t.app.now());
+        push.importSignal(signal, t.app.now());
+        assert.equal(await push.flushTelegramSignals(), 1);
+      }
+      const messages = tg.sent(groupId).map(call => call.params);
+      assert.equal(messages.length, 2);
+      assert.deepEqual(messages.map(msg => msg.message_thread_id), [thread, thread]);
+      assert.match(messages[0].text, /GOLD LONG/);
+      assert.match(messages[1].text, /GOLD SHORT/);
+      assert.equal(tg.sent('-1001111').length, 0);
+
+      t.advance(7 * 60_000);
+      push.importSignal(bundle(0, 6), t.app.now());
+      await post('/tatptkt');
+      assert.equal(bot.ptktDestination(), null);
+      await post('', 9001, thread, groupId, { forum_topic_edited: { name: '🔥 PTKT Gold' } });
+      assert.equal(await push.flushTelegramSignals(), 0);
+      assert.equal(bot.ptktDestination(), null);
+    } finally {
+      config.telegram.ptktChatId = '';
+      t.app.db.prepare("DELETE FROM telegram_meta WHERE key='ptkt_signals'").run();
+    }
+  });
+
   test('admin alerts go to every TELEGRAM_ADMIN_CHAT_ID: new consult lead, withdrawal, UID link, failed job, failed mail', async () => {
     const r = await t.client().req('POST', '/api/consult', { json: { name: 'Lead A', email: 'lead@x.co', phone: '0912345678', telegram: '@lead', exchange: 'Exness', website: '', locale: 'vi', source: 'page', page: '/vi/dang-ky-hoan-phi', fillMs: 6700 } });
     assert.equal(r.status, 201);

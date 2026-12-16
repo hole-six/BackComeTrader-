@@ -79,6 +79,13 @@ export class PwaPush {
         PRIMARY KEY(event_id, chat_id)
       );
       CREATE INDEX IF NOT EXISTS telegram_sr_admin_due ON telegram_sr_admin_delivery(status, next_at);
+      CREATE TABLE IF NOT EXISTS telegram_ptkt_delivery (
+        event_id TEXT NOT NULL REFERENCES pwa_events(id) ON DELETE CASCADE,
+        chat_id TEXT NOT NULL, thread_id INTEGER NOT NULL, attempts INTEGER NOT NULL DEFAULT 0,
+        next_at INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'queued',
+        PRIMARY KEY(event_id, chat_id)
+      );
+      CREATE INDEX IF NOT EXISTS telegram_ptkt_due ON telegram_ptkt_delivery(status, next_at);
     `);
   }
 
@@ -131,6 +138,11 @@ export class PwaPush {
       let count = 0;
       for (const row of rows) if (this.eligible(row.prefs, topic, symbol)) { put.run(id, row.id, now); count++; }
       if (topic === 'signal' && this.app.bot?.configured) {
+        const ptkt = this.app.bot.ptktDestination();
+        if (ptkt && ptkt.enabled_at <= at) {
+          this.db.prepare('INSERT INTO telegram_ptkt_delivery (event_id, chat_id, thread_id, next_at) VALUES (?,?,?,?)')
+            .run(id, ptkt.chat_id, ptkt.thread_id, now);
+        }
         if (srEntry) {
           const putAdmin = this.db.prepare('INSERT OR IGNORE INTO telegram_sr_admin_delivery (event_id, chat_id, next_at) VALUES (?,?,?)');
           for (const chatId of this.app.telegram?.adminChatIds || []) putAdmin.run(id, String(chatId), now);
@@ -293,7 +305,7 @@ export class PwaPush {
       WHERE c.chat_id=? AND u.id=? AND u.telegram_linked_at<=? AND ${TELEGRAM_SIGNAL}`);
     const admins = new Set((this.app.telegram?.adminChatIds || []).map(String));
     const now = this.app.now();
-    const due = ['telegram_sr_admin_delivery', 'telegram_signal_delivery'].flatMap(table => {
+    const due = ['telegram_sr_admin_delivery', 'telegram_signal_delivery', 'telegram_ptkt_delivery'].flatMap(table => {
       this.db.prepare(`UPDATE ${table} SET status='failed' WHERE status='queued'
         AND event_id IN (SELECT id FROM pwa_events WHERE expires_at<=?)`).run(now);
       const mark = this.db.prepare(`UPDATE ${table} SET status=?,next_at=?,attempts=? WHERE event_id=? AND chat_id=?`);
@@ -302,14 +314,24 @@ export class PwaPush {
       const rows = this.db.prepare(`SELECT q.*, e.source_at,e.expires_at,e.payload
         FROM ${table} q JOIN pwa_events e ON e.id=q.event_id
         WHERE q.status='queued' AND q.next_at<=? AND e.expires_at>? ORDER BY q.next_at LIMIT 120`).all(now, now);
-      return rows.map(row => ({ row, mark, claim, admin: table === 'telegram_sr_admin_delivery' }));
+      return rows.map(row => ({ row, mark, claim, table }));
     }).sort((a, b) => a.row.next_at - b.row.next_at).slice(0, 120);
     let sent = 0;
-    for (const { row, mark, claim, admin } of due) {
+    for (const { row, mark, claim, table } of due) {
       const at = this.app.now();
-      const chat = at < row.expires_at && (admin
-        ? admins.has(row.chat_id) && { chat_id: row.chat_id, locale: 'vi' }
-        : select.get(row.chat_id, row.user_id, row.source_at));
+      let chat = null;
+      if (at < row.expires_at) {
+        if (table === 'telegram_ptkt_delivery') {
+          const ptkt = this.app.bot.ptktDestination();
+          if (ptkt?.chat_id === row.chat_id && ptkt.thread_id === row.thread_id && ptkt.enabled_at <= row.source_at) {
+            chat = { chat_id: row.chat_id, thread_id: row.thread_id, locale: 'vi' };
+          }
+        } else if (table === 'telegram_sr_admin_delivery') {
+          if (admins.has(row.chat_id)) chat = { chat_id: row.chat_id, locale: 'vi' };
+        } else {
+          chat = select.get(row.chat_id, row.user_id, row.source_at);
+        }
+      }
       if (!chat) { mark.run('failed', at, row.attempts, row.event_id, row.chat_id); continue; }
       const attempts = row.attempts + 1;
       const next = at + attempts * 2 * MIN;
