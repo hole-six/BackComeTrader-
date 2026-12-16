@@ -30,6 +30,8 @@ export const WELCOME_TOPIC = 'Hỏi Đáp - Buôn Chuyện';
 const fold = (v) => String(v || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const WELCOME_IMAGE_V = 1; // bump after re-rendering devtools/tg-welcome
 const IN = (m) => m && (m.status === 'member' || m.status === 'administrator' || m.status === 'creator' || (m.status === 'restricted' && m.is_member));
+// Telegram's reserved internal users (core.telegram.org/api/peers), including the service user 777000.
+const TELEGRAM_INTERNAL_USERS = new Set([777000, 1271266957, 1087968824, 136817688, 5434988373]);
 
 // The owner's contacts (docs/DECISIONS.md "Socials").
 export const SUPPORT = { zalo: '0826.016.666', zaloUrl: 'https://zalo.me/0826016666', email: 'backcomtrader.vn@gmail.com', telegram: 'https://t.me/SP_BackComTrader' };
@@ -498,12 +500,14 @@ export class TelegramBot {
 
   /** Queue new members of the welcome group; one greeting per batch window. */
   onJoined(chat, members) {
+    const people = members.filter((user) => user?.is_bot === false && Number.isSafeInteger(user.id)
+      && user.id > 0 && !TELEGRAM_INTERNAL_USERS.has(user.id));
+    if (!people.length) return;
     const c = this.autoWelcome(chat);
     if (!c?.enabled || c.chat_id !== String(chat.id)) return;
     const t = this.now;
     for (const [k, at] of this.joined) if (t - at > 10 * 60_000) this.joined.delete(k);
-    for (const m of members || []) {
-      if (!m || m.is_bot) continue;
+    for (const m of people) {
       const key = `${chat.id}:${m.id}`;
       if (this.joined.has(key)) continue;
       this.joined.set(key, t);

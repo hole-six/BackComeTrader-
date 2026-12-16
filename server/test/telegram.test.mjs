@@ -312,8 +312,14 @@ describe('telegram bot', () => {
     assert.match(tg.last(G).text, /Đã bật/);
     assert.equal(tg.last(G).message_thread_id, 77);
     tg.clear();
+    const serviceUser = from(777000, { first_name: 'Telegram', is_bot: false });
+    await hook({ message: { message_id: ++upd, date: 1, chat: group, from: boss, new_chat_members: [serviceUser] } });
+    await hook({ chat_member: { chat: group, from: boss, date: 1, old_chat_member: { status: 'left', user: serviceUser }, new_chat_member: { status: 'member', user: serviceUser } } });
+    assert.equal(t.app.bot.pendingJoins.length, 0);
+    await t.app.bot.flushJoins();
+    assert.equal(tg.calls.length, 0, 'system accounts trigger neither a greeting nor an admin alert');
     // two joins (one seen twice: service message + chat_member update) and a bot -> one greeting in the topic
-    await hook({ message: { message_id: ++upd, date: 1, chat: group, from: from(5002, { first_name: 'Lan' }), new_chat_members: [from(5002, { first_name: 'Lan' }), { id: 6000, is_bot: true, first_name: 'SpamBot' }] } });
+    await hook({ message: { message_id: ++upd, date: 1, chat: group, from: from(5002, { first_name: 'Lan' }), new_chat_members: [from(5002, { first_name: 'Lan' }), { id: 6000, is_bot: true, first_name: 'SpamBot' }, serviceUser] } });
     await hook({ chat_member: { chat: group, from: from(5002), date: 1, old_chat_member: { status: 'left', user: from(5002) }, new_chat_member: { status: 'member', user: from(5002, { first_name: 'Lan' }) } } });
     await hook({ chat_member: { chat: group, from: from(5003), date: 1, old_chat_member: { status: 'left', user: from(5003) }, new_chat_member: { status: 'member', user: from(5003, { first_name: 'Minh', username: 'minh_fx' }) } } });
     await hook({ chat_member: { chat: group, from: from(5004), date: 1, old_chat_member: { status: 'member', user: from(5004) }, new_chat_member: { status: 'left', user: from(5004) } } });
@@ -328,6 +334,7 @@ describe('telegram bot', () => {
     assert.equal(g.message_thread_id, 77);
     assert.equal(g.photo, 'AgACachedBanner', 'the uploaded banner is reused by file_id');
     assert.match(g.caption, /Chào mừng .*Lan.*Minh/s);
+    assert.doesNotMatch(g.caption, /Telegram/);
     assert.ok(g.caption.length < 250 && !g.caption.includes('\n') && !g.caption.toLowerCase().includes('backcomtrader.vn'), g.caption);
     assert.ok(g.caption.endsWith('đến với cộng đồng <b>BackComTrader</b>') && !g.caption.includes('SpamBot'));
     const buttons = g.reply_markup.inline_keyboard.flat();
