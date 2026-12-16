@@ -15,6 +15,7 @@ rmSync(OUT, { recursive: true, force: true });
 cpSync(SRC, OUT, { recursive: true });
 writeFileSync(join(OUT, 'index.html'), `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="msvalidate.01" content="8C6C40E464245DDF60549134BBB0742D">
 <title>BackComTrader comparison hub</title><meta name="robots" content="noindex,follow">
 <meta http-equiv="refresh" content="0; url=html/index.html"><link rel="canonical" href="html/index.html">
 <style>:root{color-scheme:light dark}body{font:16px/1.5 system-ui,sans-serif;margin:0;padding:24px 16px;background:Canvas;color:CanvasText}</style>

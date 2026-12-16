@@ -2388,6 +2388,7 @@ function htmlDoc(lang, p, page, path) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="msvalidate.01" content="8C6C40E464245DDF60549134BBB0742D">
 <title>${hEsc(page.title)}</title>
 <meta name="description" content="${hEsc(page.desc)}">
 <link rel="canonical" href="${abs(lang)}">
@@ -2610,7 +2611,7 @@ for (const p of plan) {
 
 // root html index (language chooser)
 W('html/index.html', `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${hEsc(HUB_NAME.en)}</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="msvalidate.01" content="8C6C40E464245DDF60549134BBB0742D"><title>${hEsc(HUB_NAME.en)}</title>
 <meta name="description" content="${hEsc(HUB_DESCRIPTION.chooser)}"><link rel="canonical" href="${chooserUrl}">
 <link rel="alternate" hreflang="vi" href="${HUB_BASE}/html/vi/index.html"><link rel="alternate" hreflang="en" href="${HUB_BASE}/html/en/index.html"><link rel="alternate" hreflang="x-default" href="${chooserUrl}">
 <link rel="stylesheet" href="assets/hub.css"></head>
