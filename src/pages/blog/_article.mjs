@@ -384,7 +384,7 @@ ${rev ? `<div class="bcp-abox-rev"><img src="${esc(AVATARS[rev.slug] || rev.avat
 <p class="bcp-com-p">${esc(s.comDesc)}</p>
 <div class="bcp-com-btns">${s.comBtns.map((b) => `<a href="${esc(b.href)}" target="_blank" rel="noopener" class="bcp-com-btn">${I.tgSolid('bcp-ic16')}<span>${esc(b.label)}</span></a>`).join('')}</div>
 <div class="bcp-com-soc"><span>${esc(s.follow)}</span>${s.socials.map(([h, l, k]) => `<a href="${esc(h)}" target="_blank" rel="noopener" aria-label="${esc(l)}">${socIcon[k]('bcp-ic16')}</a>`).join('')}</div></div>
-<img src="/assets/img/blog/mascot.webp" alt="BackComTrader mascot" width="300" height="300" loading="lazy" decoding="async" class="bcp-com-mascot"></section>`;
+<img src="/assets/img/home/brand/blog-badge.svg" alt="" width="300" height="300" loading="lazy" decoding="async" class="bcp-com-mascot"></section>`;
 
   const app = (extra) => `<div class="bcp-app${extra}" data-md-skip><p class="bcp-kicker bcp-kicker--plain">${esc(t.app ? t.app.kicker : 'BackComTrader App')}</p><p class="bcp-app-t">${t2h(t.app.title)}</p><p class="bcp-app-d">${t2h(t.app.desc)}</p>
 <a href="${esc(t.app.href)}" target="_blank" rel="noopener" data-track="cta_click" data-track-id="blog_post_app" class="bc-cta bcp-app-btn">${t2h(t.app.cta)}${I.arrowR('bcp-ic16')}</a></div>`;

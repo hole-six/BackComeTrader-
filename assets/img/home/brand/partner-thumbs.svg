@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 175 260" width="175" height="260" fill="none" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="42%" r="55%">
+      <stop offset="0" stop-color="#FFC72C" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#FFC72C" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="87.5" cy="118" rx="84" ry="112" fill="url(#glow)"/>
+  <ellipse cx="87.5" cy="238" rx="48" ry="8" fill="#000" opacity=".35"/>
+  <rect x="22" y="40" width="131" height="131" rx="38" fill="#FFC72C"/>
+  <rect x="22" y="40" width="131" height="131" rx="38" stroke="#fff" stroke-opacity=".25" stroke-width="2"/>
+  <!-- thumbs-up glyph (Feather Icons, MIT) -->
+  <g transform="translate(51 69) scale(3.1)" stroke="#0e1015" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/>
+  </g>
+  <!-- rating stars -->
+  <g fill="#FFC72C">
+    <path d="M45 203l4.2 8.5 9.4 1.4-6.8 6.6 1.6 9.3-8.4-4.4-8.4 4.4 1.6-9.3-6.8-6.6 9.4-1.4z" transform="translate(5 -8)"/>
+    <path d="M87.5 203l4.2 8.5 9.4 1.4-6.8 6.6 1.6 9.3-8.4-4.4-8.4 4.4 1.6-9.3-6.8-6.6 9.4-1.4z" transform="translate(0 -8)"/>
+    <path d="M130 203l4.2 8.5 9.4 1.4-6.8 6.6 1.6 9.3-8.4-4.4-8.4 4.4 1.6-9.3-6.8-6.6 9.4-1.4z" transform="translate(-5 -8)"/>
+  </g>
+  <path d="M150 22l2 5.2 5.2 2-5.2 2-2 5.2-2-5.2-5.2-2 5.2-2z" fill="#FFC72C" opacity=".85"/>
+  <path d="M18 70l1.5 3.8 3.8 1.5-3.8 1.5-1.5 3.8-1.5-3.8-3.8-1.5 3.8-1.5z" fill="#FFC72C" opacity=".7"/>
+</svg>

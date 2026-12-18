@@ -549,3 +549,6 @@ html[data-theme=light] .sv3.fx-page .sv3-read .bc-seo-page > ol.sv3-tl > li::bef
 @media (min-width: 1024px) { .sv3 .sv3-b4 > :nth-child(1) .su-ic { position: absolute; top: 28px; right: 32px; width: 180px !important; height: 180px !important; } }
 /* brand art instrument: the gold-on-dark lockup needs its dark stage in both themes */
 .sv3 .sv3-art, html[data-theme=light] .sv3 .sv3-art { background: radial-gradient(70% 80% at 50% 0%, color-mix(in srgb, var(--gold-500) 18%, transparent), transparent 70%), #0B0B0C; border-color: color-mix(in srgb, var(--gold-500) 30%, #0B0B0C); }
+
+/* the bull-and-bear artwork (mascot-duo-*.webp) is a framed picture on a black ground */
+.sv3 .sv3-board__agent .bc-ct-mascot, .sv3 .sv3-deck__art .bc-pt-mascot { border-radius: 20px; box-shadow: 0 12px 40px rgba(0, 0, 0, .45); }
