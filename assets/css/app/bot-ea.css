@@ -97,6 +97,10 @@
 .be-input { width: 100%; box-sizing: border-box; min-height: 2.75rem; padding: .625rem .75rem; border-radius: var(--ap-r-ctl, 10px); border: 1px solid var(--ap-line-strong, rgb(255 255 255 / .14)); background: var(--ap-w3, rgb(255 255 255 / .03)); color: var(--ap-text); font: inherit; font-size: 16px; resize: vertical; }
 .be-input:focus { outline: none; border-color: rgb(var(--ap-p-rgb) / .7); box-shadow: 0 0 0 3px rgb(var(--ap-p-rgb) / .15); }
 .be-form-err { font-size: .8125rem; color: #FF8A8A; }
+.be-act[hidden] { display: none; }
+.be-ack { display: flex; gap: .625rem; align-items: flex-start; font-size: .8125rem; line-height: 1.25rem; color: var(--ap-g300); cursor: pointer; }
+.be-ack input { flex: none; width: 1.125rem; height: 1.125rem; margin: .125rem 0 0; accent-color: rgb(var(--ap-p-rgb)); }
+.be-input[readonly] { opacity: .7; cursor: default; }
 .be-submit { width: 100%; height: 2.75rem !important; }
 @media (min-width: 640px) { .be-submit { width: auto; justify-self: start; } }
 .be-ib-state { display: flex; gap: .75rem; align-items: flex-start; padding: .875rem; border-radius: 12px; border: 1px solid var(--ap-line); background: var(--ap-w3, rgb(255 255 255 / .03)); margin-bottom: .875rem; }

@@ -26,8 +26,6 @@ function page(lang) {
   const a = (k, v) => esc(t('app:' + k, v));
   const qa = [
     ['/rebates/connect?type=forex', 'plus', a('qa_connect')],
-    ['/rebates/withdraw', 'download', h('home.actions.withdraw')],
-    ['/rebates/transactions', 'history', h('home.actions.history')],
     ['/referral', 'users', h('home.actions.referral')],
     ['/exness-turbo', 'bolt', a('qa_turbo')],
   ];
@@ -49,12 +47,10 @@ function page(lang) {
         <button type="button" class="dw-uid" data-uid hidden data-l-copied="${h('home.uid_copied')}"><span>UID <span data-uid-v></span></span><span data-uid-ic>${icon('copy')}</span></button>
       </div>
     </div>
-    <div class="db-main">
+    <div class="db-main" hidden> <!-- balance card hidden (owner 2026-12-17): deposits / withdrawals are hidden, money goes straight to the broker -->
       <div class="db-head"><p class="db-title">${h('home.balance.title')}</p><button type="button" class="db-eye" data-eye aria-pressed="false" aria-label="${h('home.balance.hide')}" data-l-hide="${h('home.balance.hide')}" data-l-show="${h('home.balance.show')}"><span data-eye-ic>${icon('eye')}</span></button></div>
       <div class="db-amt font-display" data-bal-wrap>${sk('db-sk')}</div>
-      <div class="db-grid"><div><p class="db-k">${h('home.balance.withdrawn')}</p><p class="db-v" data-withdrawn>${sk('db-sk-s')}</p></div><div><p class="db-k">${h('home.balance.pending_withdraw')}</p><p class="db-v is-amber" data-withdrawing>${sk('db-sk-s')}</p></div></div>
-      <div class="db-btns"><a href="${appUrl(lang, '/rebates/withdraw')}" class="ap-btn db-wd">${icon('download')}${h('home.balance.withdraw')}</a><a href="${appUrl(lang, '/rebates/transactions')}" class="ap-btn-ghost db-hist">${icon('history')}${h('home.balance.history')}</a></div>
-    </div>
+          </div>
     <nav class="dqa" aria-label="${h('index.quick_actions')}">${qa.map(([href, ic, label]) => `<a href="${appUrl(lang, href)}" class="dqa-item"><span class="dqa-ic">${icon(ic)}</span><span class="dqa-l">${label}</span></a>`).join('')}</nav>
   </section>
 
@@ -81,7 +77,7 @@ function page(lang) {
   </section>
 
   <section class="ap-card dact" data-activity>
-    <header class="ap-card-h"><h2>${h('home.activity.title')}</h2><a href="${appUrl(lang, '/rebates/transactions')}" class="ap-link-more">${h('home.activity.view_all')}${icon('arrowRight')}</a></header>
+    <header class="ap-card-h"><h2>${h('home.activity.title')}</h2></header>
     <div class="ap-card-b dact-b" data-act-body data-l-withdraw="${h('home.activity.withdraw')}" data-l-referral="${h('home.activity.referral_reward')}" data-l-cashback="${h('home.activity.cashback')}" data-l-today="${h('home.activity.today')}" data-l-yesterday="${h('home.activity.yesterday')}" data-st-completed="${h('index.recent_transactions.status.completed')}" data-st-pending="${h('index.recent_transactions.status.pending')}" data-st-approved="${h('index.recent_transactions.status.approved')}" data-st-failed="${h('index.recent_transactions.status.failed')}" data-empty="${h('home.activity.empty')}" data-empty-d="${a('empty_activity_d')}" data-l-error="${a('load_error')}" data-l-retry="${a('retry')}">
       <div class="dact-sk">${sk('dact-sk-row')}${sk('dact-sk-row')}${sk('dact-sk-row')}${sk('dact-sk-row')}${sk('dact-sk-row')}</div>
     </div>

@@ -259,6 +259,16 @@
   users, never in static HTML/JS. Code: server/routes/bot-ea.mjs, src/pages/app/bot-ea.mjs, assets/js/app/bot-ea.js,
   assets/js/admin/screens/botea.js; tests server/test/bot-ea.test.mjs. Public /lamboea download CTAs open /{vi/}app/bot-ea.
 
+- **Bot EA activation (owner 2026-12-17):** the two bots (Super Profit, Nam Anh One Click, `.ex5`, MT5 only) check a Google
+  Sheet of MT5 account numbers by themselves and cannot be changed by us, so activation stays a manual sheet edit. An
+  ELIGIBLE user (rule above) sends one MT5 account number on /{vi/}app/bot-ea (platform fixed MT5, must tick "cannot change
+  or withdraw it myself"); table `bot_ea_activations` (pending / active / rejected, one live request per account, newest per
+  user counts). The admin opens /admin/bot-ea (tab "Kích hoạt EA", default), copies the number into the sheet, then presses ✓
+  ("Đã thêm vào trang tính?" confirm) which marks it active and notifies the user; ✗ rejects or revokes with a reason (remove the
+  number from the sheet by hand). The sheet link is an admin setting (`bot_ea`.sheet_url, https://docs.google.com/spreadsheets
+  only), shown to admins only. No automatic write to the sheet. Code: server/routes/bot-ea.mjs, src/pages/app/bot-ea.mjs,
+  assets/js/app/bot-ea.js, assets/js/admin/screens/botea.js; test "activation" in server/test/bot-ea.test.mjs.
+
 - **Announcement banner (owner 2026-12-03):** one admin-written programme / promotion notice ("Thông Báo Tổng",
   /admin/announcements, permission campaigns.write, audit-logged) shown as a centred card (phone: bottom sheet) over a
   blurred backdrop when people open the site or the app, only between its start and end (Vietnam time in the admin,
@@ -374,3 +384,29 @@
 - **"forex" is kept where it is searched for (owner, 2026-12-08, narrows the 2026-12-07 rule):** blog and library pages,
   the comparison hub, llms files, Markdown twins and data files keep the word; home, product, app, admin pages, e-mails
   and the header/footer of content pages keep saying "CFD" (`scripts/brand/no-forex.mjs`).
+
+- **No payouts or history in the menus (owner 2026-12-17):** rebates are received through the broker, not paid out in the app,
+  so "Lịch Sử" (/rebates/transactions) and "Rút Tiền" (/rebates/withdraw) are removed from the user sidebar / drawer, the dashboard
+  quick actions, balance buttons, "view all" link and the PWA shortcut; "Yêu Cầu Rút Tiền" (/admin/requests) and "Giao Dịch"
+  (/admin/transactions) are removed from the admin sidebar and palette. Only the entries were removed: the pages, routes, API,
+  e-mails and notifications that point at them still exist (restore the entries in `src/pages/app/_shell.mjs` NAV_GROUPS and
+  `assets/js/admin/routes.js` NAV to show them again). Browser parity suites in devtools/ that click these menu items now fail by design.
+
+- **Deposits and withdrawals hidden (owner 2026-12-17, temporary):** money goes straight to the broker and users do not care about
+  in-app payouts, so everything about deposit / withdrawal is hidden, not deleted. User app: History and Withdraw pages
+  (/rebates/transactions, /rebates/withdraw) and Settings "Withdrawal wallets" (/settings/wallets) are tiny redirects (to the broker
+  rebates list / profile, same helper as the crypto redirect, `cryptoRedirect` in src/pages/app/rebates.mjs); menu entries, dashboard
+  "withdrawn / pending withdrawal" figures and buttons, activity "view all", the withdraw support category, the PWA shortcut and the
+  reward "go to withdraw" button are gone. Admin: sidebar and palette drop Withdrawals, Transactions and Wallet reviews, and the
+  overview drops the withdrawals task, "withdrawals paid today" and the 30-day cash flow card. To bring it back, restore the original
+  pages from git history (commit before this change), the menu entries and the dashboard block. Server API, e-mails, the Telegram bot's
+  /withdraw command, the admin screens (still reachable by URL), the help articles and admin settings (min withdrawal etc.) are untouched.
+
+  **Update 2026-12-17 (hide everything about deposits / withdrawals):** also hidden: the dashboard balance card (`.db-main[hidden]`, kept in the DOM so the
+  script still runs), the Help-centre articles Balance / Withdraw / Withdrawal wallets and every paragraph, list item, step or FAQ that talks about
+  withdrawing, wallets or balances (filter `PAYOUT_RE` in src/pages/app/docs.mjs), the Telegram bot's /balance and /withdraw commands (not listed, not
+  accepted; handlers kept in server/lib/telegram-bot.mjs), the Telegram "withdrawal status" toggle in Settings, wording about withdrawals in the Telegram
+  link sheet, onboarding and e-mail settings strings (vi / en only), and in the admin: the Withdrawals, Transactions, Wallet reviews and Request audit
+  routes (`hidden: true` in assets/js/admin/routes.js shows a "Hidden for now" notice), the customers' wallet column / wallet total / wallet balance, and the
+  "Withdrawals" settings group. Still there: the server API and e-mail templates, the Reward Hub (vouchers credit a balance), the "Rebate to wallet" KPI
+  on the dashboard, other languages' translated strings, admin e-mail template choices and server-side admin alert counts.

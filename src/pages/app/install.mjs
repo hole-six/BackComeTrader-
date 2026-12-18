@@ -118,7 +118,7 @@ export default async (ctx) => {
     ...base, id: '/vi/app/', lang: 'vi',
     description: 'BackComTrader: hoàn phí Exness, XM, Vantage và rút tiền.',
     start_url: '/vi/app/dashboard?source=pwa', scope: '/vi/app/',
-    shortcuts: [{ name: 'Tổng quan', url: '/vi/app/dashboard?source=pwa' }, { name: 'Rút tiền', url: '/vi/app/rebates/withdraw?source=pwa' }],
+    shortcuts: [{ name: 'Tổng quan', url: '/vi/app/dashboard?source=pwa' }],
   };
   return [
     ...both((lang) => authPage(ctx, {

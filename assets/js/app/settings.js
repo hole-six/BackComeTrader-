@@ -567,7 +567,7 @@ function initTelegram(root) {
     if (st.linked) {
       body.innerHTML = `<div class="st-tg-on"><span class="st-verified">${ICON.check}${h(G('status.connected'))}</span>${st.telegram_username ? `<span class="st-tg-user">@${h(st.telegram_username)}</span>` : ''}${st.bot_url ? `<a class="ap-btn-ghost is-sm" href="${h(st.bot_url)}" target="_blank" rel="noopener">${SEND}${h(C('open_bot'))}</a>` : ''}</div>`
         + (st.blocked ? `<p class="st-note st-mt">${h(C('blocked'))}</p>` : '')
-        + `<p class="st-tg-h st-mt">${h(C('prefs'))}</p><div data-tg-cats>${(st.categories || []).map((c) => `<div class="st-cat"><div class="pk-minw0"><p class="st-cat-t">${h(C('cat.' + c.key))}</p></div><button type="button" class="pk-switch" role="switch" aria-checked="${c.enabled}" aria-label="${h(C('cat.' + c.key))}" data-tg-cat="${h(c.key)}"><span></span></button></div>`).join('')}</div>`
+        + `<p class="st-tg-h st-mt">${h(C('prefs'))}</p><div data-tg-cats>${(st.categories || []).filter((c) => c.key !== 'withdraw').map((c) => `<div class="st-cat"><div class="pk-minw0"><p class="st-cat-t">${h(C('cat.' + c.key))}</p></div><button type="button" class="pk-switch" role="switch" aria-checked="${c.enabled}" aria-label="${h(C('cat.' + c.key))}" data-tg-cat="${h(c.key)}"><span></span></button></div>`).join('')}</div>`
         + `<button type="button" class="ap-btn-ghost is-sm st-mt" data-unlink>${h(G('status.disconnect'))}</button>`;
       $$('[data-tg-cat]', body).forEach((b) => sw(b, b.getAttribute('aria-checked') === 'true'));
     } else {

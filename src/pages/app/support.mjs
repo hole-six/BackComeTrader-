@@ -8,7 +8,7 @@ import { T, esc, icon, pageHead, skel, mock, KIT_CSS, KIT_JS, link } from './too
 const NS = ['dashboard/support'];
 const CSS = [KIT_CSS, '/assets/css/app/support.css'];
 const JS = [KIT_JS, '/assets/js/app/support.js'];
-const CATS = ['general', 'account', 'withdraw', 'rebate'];
+const CATS = ['general', 'account', 'rebate']; // 'withdraw' hidden (owner 2026-12-17)
 
 function listBody(lang) {
   const t = T(lang);

@@ -380,7 +380,7 @@ ${!isCash && st === 'ok' ? `<label class="pk-field rw-m-addr"><span class="ap-la
     delete m.el.dataset.busy;
     if (r.ok) {
       m.body.innerHTML = `<div class="rw-m is-done">${ICON.check.replace('ap-ic', 'ap-ic rw-done-ic')}<h2 class="rw-m-t">${h(RW('v2.done_title'))}</h2><p class="rw-m-d">${h(RW('v2.done_name', { name: rewardName(item) }))}</p><p class="rw-m-note">${h(isCash ? RW('v2.done_cash', { amount: (r.data && r.data.cash_amount) ?? item.cash_amount }) : RW('v2.done_swag'))}</p>
-<div class="rw-m-2"><a class="ap-btn-ghost" href="${isCash ? appHref('/rebates/withdraw') : `${appHref('/rewards/shop')}?tab=history`}">${h(isCash ? RW('v2.go_withdraw') : RW('v2.go_history'))}</a><button type="button" class="ap-btn" data-pk-close>${h(RW('v2.close'))}</button></div></div>`;
+<div class="rw-m-2"><a class="ap-btn-ghost" href="${appHref('/rewards/shop')}?tab=history">${h(RW('v2.go_history'))}</a><button type="button" class="ap-btn" data-pk-close>${h(RW('v2.close'))}</button></div></div>`;
       await loadPoints(); if (rerender) rerender(); const hEl = $('[data-rw-history]'); if (hEl) delete hEl.dataset.loaded;
     } else {
       btn.disabled = false; btn.textContent = RW('v2.confirm', { points: ptsFmt(item.point) });

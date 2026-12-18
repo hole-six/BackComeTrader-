@@ -6,7 +6,7 @@
 import { $, $$, D, W, esc, L, lang, uiLang, tr, boot as adBoot, adminHref, adminPath, appHref, ls, ss, initial, userName } from './core.js';
 import { api, isDemo, listOf } from './api.js';
 import { matchRoute, navActive, navLinks, navLabel, NAV } from './routes.js';
-import { icon, popover, closePopovers, toast, errorBox, openDialog, featureOff } from './ui.js';
+import { icon, popover, closePopovers, toast, errorBox, openDialog, featureOff, pageHeader } from './ui.js';
 import { cryptoOn, supportedNames } from './venues.js';
 
 const H = D.documentElement;
@@ -211,6 +211,13 @@ async function render() {
   el.innerHTML = `<div class="ad-stack" aria-busy="true"><span class="ad-sk-line h8 w40"></span><span class="ad-sk-line w60"></span><span class="ad-sk-line h8" style="height:7rem"></span><span class="ad-sk-line h8" style="height:14rem"></span></div>`;
   W.scrollTo(0, 0);
   D.title = `${navLabel(route.title, uiLang, tr)} - BackComTrader Admin`;
+  // Owner 2026-12-17: deposit / withdrawal screens are hidden for now (routes flagged hidden: true in routes.js); the data is kept
+  if (route.hidden) {
+    el.innerHTML = `${pageHeader({ title: navLabel(route.title, uiLang, tr) })}<section class="ad-card"><div class="ad-state" data-feature-off>${icon('lock')}<p class="ad-state-t">${esc(L('Tạm ẩn', 'Hidden for now'))}</p><p style="max-width:34rem">${esc(L('Nạp và rút tiền đang tạm ẩn vì tiền hoàn phí về thẳng sàn. Dữ liệu cũ vẫn được giữ nguyên.', 'Deposits and withdrawals are hidden for now because rebates go straight to the broker. Existing data is kept.'))}</p><a class="ad-btn-2 is-sm" href="${esc(adminHref('/admin'))}" data-nav>${esc(L('Về Trung Tâm Điều Hành', 'Back to Control Center'))}</a></div></section>`;
+    W.__adRendered = { screen: route.screen, path, at: Date.now(), disabled: true };
+    W.dispatchEvent(new CustomEvent('ad:rendered', { detail: { screen: route.screen, path, disabled: true } }));
+    return;
+  }
   // crypto-only screen while no crypto venue is offered (Supported brokers): notice instead of the screen
   if (route.crypto && !cryptoOn()) {
     el.innerHTML = featureOff({ title: navLabel(route.title, uiLang, tr), names: supportedNames().join(', '), back: `<a class="ad-btn-2 is-sm" href="${esc(adminHref(route.path === '/admin/user-exchanges' ? '/admin/user-forex-exchanges' : '/admin/affiliate-import'))}" data-nav>${esc(route.path === '/admin/user-exchanges' ? L('Mở kết nối Forex', 'Open forex links') : L('Mở nhập file affiliate', 'Open affiliate import'))}</a>` });

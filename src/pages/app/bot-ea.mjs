@@ -45,6 +45,14 @@ const S = {
     fPendingT: 'Yêu cầu đang chờ duyệt', fPendingD: 'Đã gửi {date} · IB {account}',
     fRejectedT: 'Yêu cầu trước chưa được duyệt', fRejectedD: 'Lý do: {reason}. Bạn có thể kiểm tra lại và gửi yêu cầu mới.',
     fApprovedT: 'Đăng ký IB đã được duyệt', fApprovedD: 'IB {account}',
+    actTitle: 'Kích hoạt Bot EA cho tài khoản MT5', actSub: 'Gắn số tài khoản MT5 sẽ chạy bot. Admin kiểm tra rồi kích hoạt số này, bạn sẽ nhận thông báo khi xong.',
+    actPlatform: 'Nền tảng', actAccount: 'Số tài khoản MT5', actAccountPh: 'VD: 12345678',
+    actAck: 'Tôi hiểu: số tài khoản đã gắn thì tôi không tự đổi hoặc thu hồi được.',
+    actSubmit: 'Gửi yêu cầu kích hoạt', actSending: 'Đang gửi…', actSent: 'Đã gửi yêu cầu kích hoạt. Admin sẽ duyệt sớm.',
+    actErrAccount: 'Nhập số tài khoản MT5 (5–12 chữ số).', actErrAck: 'Hãy đánh dấu xác nhận trước khi gửi.', actErrTaken: 'Số tài khoản này đã được gắn cho một yêu cầu khác.',
+    actPendingT: 'Yêu cầu kích hoạt đang chờ duyệt', actPendingD: 'Đã gửi {date} · MT5 {account}',
+    actActiveT: 'Bot EA đã kích hoạt', actActiveD: 'MT5 {account}. Mở MT5, gắn bot vào biểu đồ và bật Algo Trading.',
+    actRejectedT: 'Yêu cầu kích hoạt chưa được duyệt', actRejectedD: 'Lý do: {reason}. Bạn có thể gửi số tài khoản khác.',
     risk: 'Giao dịch CFD và forex có đòn bẩy, rủi ro mất vốn cao. Bot EA là công cụ hỗ trợ, không đảm bảo lợi nhuận. Hãy chạy thử trên tài khoản demo trước.',
     err: 'Không tải được trạng thái. Thử lại sau.', retry: 'Thử lại',
   },
@@ -80,13 +88,21 @@ const S = {
     fPendingT: 'Request awaiting review', fPendingD: 'Sent {date} · IB {account}',
     fRejectedT: 'Your last request was not approved', fRejectedD: 'Reason: {reason}. You can check and send a new request.',
     fApprovedT: 'IB registration approved', fApprovedD: 'IB {account}',
+    actTitle: 'Activate the Bot EA for your MT5 account', actSub: 'Bind the MT5 account that will run the bot. An admin checks and activates it, and you are notified when it is done.',
+    actPlatform: 'Platform', actAccount: 'MT5 account number', actAccountPh: 'e.g. 12345678',
+    actAck: 'I understand: once an account is bound I cannot change or withdraw it myself.',
+    actSubmit: 'Send activation request', actSending: 'Sending…', actSent: 'Activation request sent. An admin will review it soon.',
+    actErrAccount: 'Enter your MT5 account number (5–12 digits).', actErrAck: 'Tick the confirmation before sending.', actErrTaken: 'This account number is already bound to another request.',
+    actPendingT: 'Activation request awaiting review', actPendingD: 'Sent {date} · MT5 {account}',
+    actActiveT: 'Bot EA activated', actActiveD: 'MT5 {account}. Open MT5, attach the bot to a chart and turn on Algo Trading.',
+    actRejectedT: 'Activation request not approved', actRejectedD: 'Reason: {reason}. You can send a different account number.',
     risk: 'CFD and forex trading is leveraged and carries a high risk of losing money. The Bot EA is a tool and does not guarantee profit. Try it on a demo account first.',
     err: 'Could not load your status. Try again later.', retry: 'Retry',
   },
 };
 
 /** Client strings (the runtime fills the status, the form states and the CTA). */
-const CLIENT_KEYS = ['locked', 'unlocked', 'checking', 'ctaOn', 'ctaOff', 'ctaHintOn', 'ctaHintOff', 'condBroker', 'condBrokerNone', 'condIb', 'condIbNone', 'ibPending', 'ibRejected', 'ibApproved', 'resultOn', 'resultOff', 'fSubmit', 'fSending', 'fSent', 'fErrAccount', 'fErr', 'fPendingT', 'fPendingD', 'fRejectedT', 'fRejectedD', 'fApprovedT', 'fApprovedD', 'err', 'retry'];
+const CLIENT_KEYS = ['locked', 'unlocked', 'checking', 'ctaOn', 'ctaOff', 'ctaHintOn', 'ctaHintOff', 'condBroker', 'condBrokerNone', 'condIb', 'condIbNone', 'ibPending', 'ibRejected', 'ibApproved', 'resultOn', 'resultOff', 'fSubmit', 'fSending', 'fSent', 'fErrAccount', 'fErr', 'fPendingT', 'fPendingD', 'fRejectedT', 'fRejectedD', 'fApprovedT', 'fApprovedD', 'actSubmit', 'actSending', 'actSent', 'actErrAccount', 'actErrAck', 'actErrTaken', 'actPendingT', 'actPendingD', 'actActiveT', 'actActiveD', 'actRejectedT', 'actRejectedD', 'err', 'retry'];
 
 function body(lang) {
   const s = S[lang];
@@ -128,6 +144,18 @@ function body(lang) {
       <a class="ap-btn-ghost be-btn" href="${appUrl(lang, '/rebates/forex')}">${t('Quản lý tài khoản sàn', 'Manage linked accounts')}</a>
     </div>
   </div>
+</section>
+
+<section class="ap-card be-act" id="kich-hoat" data-botea-act hidden aria-labelledby="be-act-h">
+  <header class="be-sec-h"><h2 id="be-act-h" class="be-h2">${esc(s.actTitle)}</h2><p class="be-sub">${esc(s.actSub)}</p></header>
+  <div class="be-ib-state" data-botea-act-state hidden></div>
+  <form class="be-form" data-botea-act-form novalidate>
+    <label class="be-field"><span class="be-label">${esc(s.actPlatform)}</span><input class="be-input" value="MT5" readonly aria-readonly="true"></label>
+    <label class="be-field"><span class="be-label">${esc(s.actAccount)} <b aria-hidden="true">*</b></span><input class="be-input" name="account" inputmode="numeric" autocomplete="off" maxlength="12" required placeholder="${esc(s.actAccountPh)}"></label>
+    <label class="be-ack"><input type="checkbox" name="ack"><span>${esc(s.actAck)}</span></label>
+    <p class="be-form-err" data-botea-act-err role="alert" hidden></p>
+    <button type="submit" class="ap-btn be-submit">${icon('send')}<span>${esc(s.actSubmit)}</span></button>
+  </form>
 </section>
 
 <section class="be-ways" aria-labelledby="be-ways-h">

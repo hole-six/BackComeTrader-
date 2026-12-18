@@ -68,13 +68,14 @@ html[data-theme=light] .db { box-shadow: inset 0 1px 0 rgb(255 240 190 / .12), 0
 .db-v.is-amber { color: var(--ap-amber); }
 .db-mask { display: inline-block; user-select: auto; will-change: filter; transform-origin: left center; transition-property: filter, opacity, transform; transition-timing-function: ease-out; }
 .db-mask.is-hidden { filter: blur(10px); opacity: .75; transform: scale(.97); user-select: none; }
+.db-main[hidden] { display: none; }
 .db-btns { margin-top: 1.125rem; display: flex; gap: .5rem; }
 .db-wd { flex: 1; max-width: 14rem; }
 .db-hist { padding: 0 1rem; }
 .db .ap-btn-ghost { border-color: rgb(255 255 255 / .16); background: rgb(255 255 255 / .05); color: #EDECE7; }
 .db .ap-btn-ghost:hover { border-color: rgb(var(--ap-p-rgb) / .45); background: rgb(var(--ap-p-rgb) / .08); }
 .dqa { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin-top: auto; padding-top: 1rem; border-top: 1px solid rgb(255 255 255 / .08); }
-@media (min-width: 640px) { .dqa { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+@media (min-width: 640px) { .dqa { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .dqa-item { display: flex; flex-direction: column; align-items: center; gap: .4rem; border-radius: 14px; padding: .625rem .25rem; text-align: center; transition: background .15s, transform .15s; }
 .dqa-item:hover { background: rgb(var(--ap-p-rgb) / .08); }
 .dqa-item:active { transform: scale(.97); }

@@ -138,7 +138,9 @@ describe('telegram bot', () => {
     assert.equal(t.app.telegram.username, 'backcomtrader_bot');
     assert.equal((await t.client().get('/api/health')).body.data.telegram, 'configured');
     assert.deepEqual(COMMANDS.vi.map((c) => c[0]), COMMANDS.en.map((c) => c[0]));
-    for (const c of ['start', 'help', 'balance', 'rebates', 'accounts', 'withdraw', 'ref', 'support', 'lang', 'unlink']) assert.ok(COMMANDS.vi.some((x) => x[0] === c), c);
+    for (const c of ['start', 'help', 'rebates', 'accounts', 'ref', 'support', 'lang', 'unlink']) assert.ok(COMMANDS.vi.some((x) => x[0] === c), c);
+    // Owner 2026-12-17: /balance and /withdraw are hidden (not listed, not accepted).
+    for (const c of ['balance', 'withdraw']) assert.ok(!COMMANDS.vi.some((x) => x[0] === c) && !COMMANDS.en.some((x) => x[0] === c), c);
     for (const cat of Object.values(TYPE_CATEGORY)) assert.ok(CATEGORIES.includes(cat));
   });
 
@@ -166,10 +168,11 @@ describe('telegram bot', () => {
     assert.match(w.text, /Chào mừng bạn đến với BackComTrader Bot/);
     assert.equal(w.parse_mode, 'HTML');
     assert.equal(w.reply_markup.inline_keyboard[0][0].url, `${ORIGIN}/vi/app/settings/telegram`);
-    for (const c of ['/balance', '/rebates', '/accounts', '/withdraw', '/ref', '/unlink']) {
+    for (const c of ['/rebates', '/accounts', '/ref', '/unlink']) {
       const m = await say(c);
       assert.match(m.text, /chưa liên kết tài khoản BackComTrader/, c);
     }
+    for (const c of ['/balance', '/withdraw']) assert.match((await say(c)).text, /chưa hiểu lệnh/, c);
     // An English Telegram client still gets Vietnamese (EN only via /lang or an EN site account)
     const en = await say('/start', 888, from(888, { language_code: 'en' }));
     assert.match(en.text, /Chào mừng bạn đến với BackComTrader Bot/);
@@ -193,7 +196,7 @@ describe('telegram bot', () => {
     const ok = await say(`/start ${r2.body.data.token}`);
     assert.match(ok.text, /Liên kết thành công/);
     assert.match(ok.text, /al\*\*\*@example\.com/);
-    assert.ok(ok.reply_markup.inline_keyboard.flat().some((b) => b.callback_data === 'm:balance'));
+    assert.ok(ok.reply_markup.inline_keyboard.flat().some((b) => b.callback_data === 'm:rebates'));
     assert.match((await say(`/start ${r2.body.data.token}`)).text, /không hợp lệ/); // single use
     const p = (await alice.get('/api/user/profile')).body.data;
     assert.equal(p.telegram_id, String(CHAT));
@@ -214,16 +217,14 @@ describe('telegram bot', () => {
     assert.equal((await alice.post('/api/auth/create-telegram-link-token', {})).status, 429);
   });
 
-  test('/balance, /rebates (3 brokers, 7/30 days), /accounts, /withdraw, /ref, /help, /lang', async () => {
+  test('/rebates (3 brokers, 7/30 days), /accounts, /ref, /help, /lang; /balance and /withdraw are not accepted', async () => {
     const u = t.app.users.byId(aliceId);
     t.app.money.credit(u, { type: 'cashback', amountCents: 1234, idemKey: 'tg-test-1', source: 'file_import', exchangeId: exnessId });
     t.app.money.credit(u, { type: 'cashback', amountCents: 500, idemKey: 'tg-test-2', source: 'file_import', exchangeId: xmId });
     t.advance(10 * 86_400_000);
     t.app.money.credit(u, { type: 'cashback', amountCents: 300, idemKey: 'tg-test-3', source: 'file_import', exchangeId: exnessId });
-    const bal = await say('/balance');
-    assert.match(bal.text, /Có thể rút: <b>20\.34 USDT<\/b>/);
-    assert.match(bal.text, /Đang rút: 0\.00 USDT/);
-    assert.match(bal.text, /Đã rút: 0\.00 USDT/);
+    // Owner 2026-12-17: /balance and /withdraw are hidden (not listed, not accepted).
+    assert.match((await say('/balance')).text, /chưa hiểu lệnh/);
     const reb = await say('/rebates');
     assert.match(reb.text, /<b>Exness<\/b>: 7 ngày 3\.00 · 30 ngày 15\.34/);
     assert.match(reb.text, /<b>XM<\/b>: 7 ngày 0\.00 · 30 ngày 5\.00/);
@@ -234,13 +235,7 @@ describe('telegram bot', () => {
     const fx = await alice.post('/api/user/user-forex-exchanges', { exchange_id: xmId, connection_data: { mt5_account: '880011' } });
     assert.ok([200, 201].includes(fx.status), JSON.stringify(fx.body));
     assert.match((await say('/accounts')).text, /<b>XM<\/b> 880011: Đang chờ duyệt/);
-    assert.match((await say('/withdraw')).text, /chưa có lệnh rút nào/);
-    t.app.db.prepare(`INSERT INTO transactions (tx_uid, user_id, wallet_id, type, amount_cents, direction, status, network, source, created_at, updated_at)
-      VALUES ('TX-TGTEST', ?, (SELECT id FROM wallets WHERE user_id = ?), 'withdraw', 1000, -1, 'completed', 'TRC20', 'user', ?, ?)`).run(aliceId, aliceId, t.app.now(), t.app.now());
-    const wd = await say('/withdraw');
-    assert.match(wd.text, /10\.00 USDT<\/b> · TRC20 · Hoàn tất/);
-    assert.match(wd.text, /Bot không thực hiện giao dịch/);
-    assert.match((await say('/balance')).text, /Đã rút: 10\.00 USDT/);
+    assert.match((await say('/withdraw')).text, /chưa hiểu lệnh/);
     const ref = await say('/ref');
     const code = (await alice.get('/api/user/profile')).body.data.referral_code;
     assert.ok(ref.text.includes(`${ORIGIN}/app/register?ref=${code}`));
@@ -252,7 +247,7 @@ describe('telegram bot', () => {
     const pick = await say('/lang');
     assert.deepEqual(pick.reply_markup.inline_keyboard[0].map((b) => b.callback_data), ['lang:vi', 'lang:en']);
     assert.match((await tap('lang:en')).text, /Switched to English/);
-    assert.match((await say('/balance')).text, /Available: <b>20\.34 USDT<\/b>/);
+    assert.match((await say('/balance')).text, /I did not get that/);
     assert.match((await tap('m:rebates')).text, /<b>Exness<\/b>: 7 days 3\.00/);
     assert.ok(tg.calls.some((c) => c.method === 'answerCallbackQuery'));
     await tap('lang:vi');
@@ -270,8 +265,8 @@ describe('telegram bot', () => {
 
   test('groups: /id answers with the chat id (admin chat id helper); personal commands are private-only', async () => {
     assert.match((await say('/id', -1003333, from(1), 'supergroup')).text, /Chat ID: <code>-1003333<\/code>/);
-    assert.match((await say('/balance@backcomtrader_bot', -1003333, from(1), 'supergroup')).text, /chỉ dùng trong chat riêng/);
-    await say('/balance@other_bot', -1003333, from(1), 'supergroup');
+    assert.match((await say('/rebates@backcomtrader_bot', -1003333, from(1), 'supergroup')).text, /chỉ dùng trong chat riêng/);
+    await say('/rebates@other_bot', -1003333, from(1), 'supergroup');
     assert.equal(tg.sent(-1003333).length, 2);
     await say('just chatting', -1003333, from(1), 'supergroup');
     assert.equal(tg.sent(-1003333).length, 2);
@@ -620,7 +615,7 @@ describe('telegram bot', () => {
     assert.equal(set.secret_token, SECRET);
     const cmds = tg.calls.filter((c) => c.method === 'setMyCommands');
     assert.equal(cmds.length, 3);
-    assert.equal(cmds.find((c) => c.params.language_code === 'vi').params.commands[1].description, 'Số dư ví');
+    assert.equal(cmds.find((c) => c.params.language_code === 'vi').params.commands[1].description, 'Hoàn phí 7 và 30 ngày');
     assert.ok(wh.body.data.webhook_set_at);
     tg.clear();
     const tst = await root.post('/api/admin/telegram/test', {});
@@ -661,7 +656,7 @@ describe('telegram bot', () => {
     assert.match((await tap('unlink:no')).text, /Đã giữ liên kết/);
     assert.match((await tap('unlink:yes')).text, /Đã hủy liên kết/);
     assert.equal((await alice.get('/api/user/profile')).body.data.telegram_id, null);
-    assert.match((await say('/balance')).text, /chưa liên kết/);
+    assert.match((await say('/rebates')).text, /chưa liên kết/);
     // link again, then unlink from the web
     await linkAlice();
     assert.equal((await alice.post('/api/auth/unlink-telegram', {})).status, 422);

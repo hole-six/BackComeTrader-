@@ -315,17 +315,17 @@ const V2 = {
     'app:brk_view': 'View rebates', 'app:brk_connect': 'Connect', 'app:brk_open': 'Open account', 'app:brk_code': 'Partner code', 'app:brk_turbo': 'Exness Turbo',
     'app:brk_copy': 'Copy partner code', 'app:brk_copied': 'Partner code copied', 'app:brk_pending_owner': 'Official site (partner link coming soon)',
     'app:ns_title': 'Next steps', 'app:ns_sub': 'Finish these to get the most out of your rebates', 'app:ns_done': 'All set: you are earning rebates on every trade.',
-    'app:ns_verify': 'Verify your email', 'app:ns_verify_d': 'Needed for withdrawals and security alerts.',
+    'app:ns_verify': 'Verify your email', 'app:ns_verify_d': 'Needed for security alerts.',
     'app:ns_connect': 'Connect your first broker', 'app:ns_connect_d': 'Exness, XM or Vantage: rebates start with your next trade.',
     'app:ns_more': 'Connect another broker', 'app:ns_more_d': '{{n}} of 3 supported brokers connected.',
     'app:ns_telegram': 'Link Telegram', 'app:ns_telegram_d': 'One-tap login and instant rebate alerts.',
     'app:ns_wallet': 'Add a USDT payout wallet', 'app:ns_wallet_d': 'TRC20 or BEP20 address for withdrawals.',
-    'app:ns_2fa': 'Turn on two-factor authentication', 'app:ns_2fa_d': 'Protect your balance with an authenticator app.',
+    'app:ns_2fa': 'Turn on two-factor authentication', 'app:ns_2fa_d': 'Protect your account with an authenticator app.',
     'app:ns_refer': 'Invite a friend', 'app:ns_refer_d': 'Earn USDT on your friends’ trading volume.',
     'app:kpi_lots': 'Lots Traded', 'app:kpi_lots_hint': 'Across Exness, XM and Vantage', 'app:kpi_accounts_hint': '{{n}} of 3 brokers connected',
     'app:qa_connect': 'Connect broker', 'app:qa_turbo': 'Exness Turbo',
     'app:acc_title': 'Accounts', 'app:fy_title': 'For you', 'app:retry': 'Try again', 'app:load_error': 'We could not load this section.',
-    'app:empty_activity_d': 'Rebates, rewards and withdrawals will appear here.', 'app:chart_legend': 'By broker',
+    'app:empty_activity_d': 'Rebates and rewards will appear here.', 'app:chart_legend': 'By broker',
     'app:balance_sub': 'Available to withdraw', 'app:support_title': 'Need help?', 'app:support_text': 'Telegram, Zalo or email: we answer every day.',
     'app:ex_change_title': 'Already have an Exness account? Change your partner', 'app:ex_change_1': 'Open Exness live chat (Personal Area → Support) and ask to "Change partner".',
     'app:ex_change_2': 'When the form asks for the partner link, paste {{link}} (partner code {{code}}).', 'app:ex_change_3': 'Wait for the confirmation email from Exness, then connect the account here with the same email.',
@@ -366,17 +366,17 @@ const V2 = {
     'app:brk_view': 'Xem hoàn phí', 'app:brk_connect': 'Kết nối', 'app:brk_open': 'Mở tài khoản', 'app:brk_code': 'Mã đối tác', 'app:brk_turbo': 'Exness Turbo',
     'app:brk_copy': 'Sao chép mã đối tác', 'app:brk_copied': 'Đã sao chép mã đối tác', 'app:brk_pending_owner': 'Trang chính thức (link đối tác sắp có)',
     'app:ns_title': 'Bước tiếp theo', 'app:ns_sub': 'Hoàn tất để nhận hoàn phí tốt nhất', 'app:ns_done': 'Đã xong: bạn đang nhận hoàn phí trên mọi lệnh.',
-    'app:ns_verify': 'Xác minh email', 'app:ns_verify_d': 'Cần để rút tiền và nhận cảnh báo bảo mật.',
+    'app:ns_verify': 'Xác minh email', 'app:ns_verify_d': 'Cần để nhận cảnh báo bảo mật.',
     'app:ns_connect': 'Kết nối sàn đầu tiên', 'app:ns_connect_d': 'Exness, XM hoặc Vantage: hoàn phí bắt đầu từ lệnh tiếp theo.',
     'app:ns_more': 'Kết nối thêm sàn', 'app:ns_more_d': 'Đã kết nối {{n}}/3 sàn được hỗ trợ.',
     'app:ns_telegram': 'Liên kết Telegram', 'app:ns_telegram_d': 'Đăng nhập một chạm và nhận thông báo hoàn phí ngay.',
     'app:ns_wallet': 'Thêm ví nhận USDT', 'app:ns_wallet_d': 'Địa chỉ TRC20 hoặc BEP20 để rút tiền.',
-    'app:ns_2fa': 'Bật xác thực hai lớp', 'app:ns_2fa_d': 'Bảo vệ số dư bằng ứng dụng xác thực.',
+    'app:ns_2fa': 'Bật xác thực hai lớp', 'app:ns_2fa_d': 'Bảo vệ tài khoản bằng ứng dụng xác thực.',
     'app:ns_refer': 'Mời bạn bè', 'app:ns_refer_d': 'Nhận USDT theo khối lượng giao dịch của bạn bè.',
     'app:kpi_lots': 'Số Lot Đã Giao Dịch', 'app:kpi_lots_hint': 'Tổng Exness, XM và Vantage', 'app:kpi_accounts_hint': 'Đã kết nối {{n}}/3 sàn',
     'app:qa_connect': 'Kết nối sàn', 'app:qa_turbo': 'Exness Turbo',
     'app:acc_title': 'Tài khoản', 'app:fy_title': 'Dành cho bạn', 'app:retry': 'Thử lại', 'app:load_error': 'Không tải được mục này.',
-    'app:empty_activity_d': 'Hoàn phí, phần thưởng và lệnh rút sẽ hiện ở đây.', 'app:chart_legend': 'Theo sàn',
+    'app:empty_activity_d': 'Hoàn phí và phần thưởng sẽ hiện ở đây.', 'app:chart_legend': 'Theo sàn',
     'app:balance_sub': 'Có thể rút', 'app:support_title': 'Cần hỗ trợ?', 'app:support_text': 'Telegram, Zalo hoặc email: chúng tôi trả lời mỗi ngày.',
     'app:ex_change_title': 'Đã có tài khoản Exness? Đổi đối tác', 'app:ex_change_1': 'Mở live chat Exness (Khu vực cá nhân → Hỗ trợ) và yêu cầu "Đổi đối tác".',
     'app:ex_change_2': 'Khi biểu mẫu hỏi link đối tác, dán {{link}} (mã đối tác {{code}}).', 'app:ex_change_3': 'Chờ Exness xác nhận qua email, rồi quay lại đây kết nối tài khoản bằng chính email đó.',
@@ -479,32 +479,32 @@ for (const l of BASE_LANGS) for (const [k, v] of Object.entries(SESS[l])) EXTRA[
 // so the source's "Mini App" / "one-tap login" copy is replaced. docs/research/rea/telegram-bot/LEDGER.md (TG-3, TG-23).
 const TG = {
   en: {
-    'common:telegram_link.description': 'Get rebate, withdrawal and account updates on Telegram, and check your balance with one command.',
-    'common:telegram_link.quick_login': 'Instant rebate and withdrawal alerts', 'common:telegram_link.benefit_1': 'Broker account approvals and support replies',
-    'common:telegram_link.benefit_2': '/balance, /rebates and /ref right in the chat', 'common:telegram_link.link_button': 'Link now',
+    'common:telegram_link.description': 'Get rebate and account updates on Telegram, and look up your rebates with one command.',
+    'common:telegram_link.quick_login': 'Instant rebate alerts', 'common:telegram_link.benefit_1': 'Broker account approvals and support replies',
+    'common:telegram_link.benefit_2': '/rebates and /ref right in the chat', 'common:telegram_link.link_button': 'Link now',
     'dashboard/settings:nav.telegram_desc': 'Link Telegram to get notifications from the BackComTrader bot',
-    'dashboard/settings:tabs.notifications.telegram.description': 'Link Telegram to get rebate, withdrawal and account notifications from the BackComTrader bot.',
+    'dashboard/settings:tabs.notifications.telegram.description': 'Link Telegram to get rebate and account notifications from the BackComTrader bot.',
     'dashboard/settings:modals.telegram.title': 'Link Telegram', 'dashboard/settings:modals.telegram.heading': 'Open the bot to finish',
     'dashboard/settings:modals.telegram.description': 'Tap the button to open the BackComTrader bot in Telegram, then tap Start. The link code works once, for 10 minutes.',
     'dashboard/settings:modals.telegram.link': 'Open Telegram', 'dashboard/settings:modals.telegram.waiting': 'Waiting for Telegram… this page updates by itself.',
     'dashboard/settings:modals.telegram.expired': 'The link code expired. Close this window and tap "Link Telegram" again.',
-    'dashboard/settings:tg.benefits': 'Benefits of linking:', 'dashboard/settings:tg.b1': 'Instant rebate and withdrawal alerts',
-    'dashboard/settings:tg.b2': 'Broker account approvals and support replies', 'dashboard/settings:tg.b3': 'Balance, rebates and referral stats with /balance, /rebates, /ref',
+    'dashboard/settings:tg.benefits': 'Benefits of linking:', 'dashboard/settings:tg.b1': 'Instant rebate alerts',
+    'dashboard/settings:tg.b2': 'Broker account approvals and support replies', 'dashboard/settings:tg.b3': 'Rebates and referral stats with /rebates, /ref',
     'dashboard/settings:tg.not_configured': 'The BackComTrader Telegram bot is being set up. Please check back soon.',
     'dashboard/settings:tg.prefs': 'Notifications on Telegram', 'dashboard/settings:tg.saved': 'Saved',
     'dashboard/settings:tg.blocked': 'Telegram reports that the bot is blocked. Open the bot and tap Start (or /start) to receive notifications again.',
     'dashboard/settings:tg.open_bot': 'Open the bot', 'dashboard/settings:tg.cat.rebate': 'Rebates credited',
-    'dashboard/settings:tg.cat.withdraw': 'Withdrawal status', 'dashboard/settings:tg.cat.account': 'Broker account and wallet reviews',
+    'dashboard/settings:tg.cat.withdraw': 'Withdrawal status', 'dashboard/settings:tg.cat.account': 'Broker account reviews',
     'dashboard/settings:tg.cat.ticket': 'Support replies', 'dashboard/settings:tg.cat.reward': 'Rewards', 'dashboard/settings:tg.cat.announcement': 'News and announcements',
     'dashboard/settings:tg.cat.signal': 'Chart signals (LONG / SHORT)',
-    'app:ns_telegram_d': 'Instant rebate and withdrawal alerts on Telegram.',
+    'app:ns_telegram_d': 'Instant rebate alerts on Telegram.',
   },
   vi: {
-    'common:telegram_link.description': 'Nhận thông báo hoàn phí, rút tiền và tài khoản ngay trên Telegram, xem số dư chỉ bằng một lệnh.',
-    'common:telegram_link.quick_login': 'Báo hoàn phí và rút tiền tức thì', 'common:telegram_link.benefit_1': 'Báo duyệt tài khoản sàn và phản hồi hỗ trợ',
-    'common:telegram_link.benefit_2': 'Lệnh /balance, /rebates, /ref ngay trong chat', 'common:telegram_link.link_button': 'Liên kết ngay',
+    'common:telegram_link.description': 'Nhận thông báo hoàn phí và tài khoản ngay trên Telegram, xem hoàn phí chỉ bằng một lệnh.',
+    'common:telegram_link.quick_login': 'Báo hoàn phí tức thì', 'common:telegram_link.benefit_1': 'Báo duyệt tài khoản sàn và phản hồi hỗ trợ',
+    'common:telegram_link.benefit_2': 'Lệnh /rebates, /ref ngay trong chat', 'common:telegram_link.link_button': 'Liên kết ngay',
     'dashboard/settings:nav.telegram_desc': 'Liên kết Telegram để nhận thông báo từ bot BackComTrader',
-    'dashboard/settings:tabs.notifications.telegram.description': 'Liên kết Telegram để nhận thông báo hoàn phí, rút tiền và tài khoản từ bot BackComTrader.',
+    'dashboard/settings:tabs.notifications.telegram.description': 'Liên kết Telegram để nhận thông báo hoàn phí và tài khoản từ bot BackComTrader.',
     'dashboard/settings:modals.telegram.title': 'Liên kết Telegram', 'dashboard/settings:modals.telegram.heading': 'Mở bot để hoàn tất',
     'dashboard/settings:modals.telegram.description': 'Bấm nút bên dưới để mở bot BackComTrader trong Telegram, rồi bấm Start. Mã liên kết dùng một lần trong 10 phút.',
     'dashboard/settings:modals.telegram.link': 'Mở Telegram', 'dashboard/settings:modals.telegram.waiting': 'Đang chờ Telegram… trang sẽ tự cập nhật.',
@@ -512,16 +512,16 @@ const TG = {
     'dashboard/settings:tabs.notifications.telegram.status.connect': 'Liên kết Telegram', 'dashboard/settings:tabs.notifications.telegram.status.disconnect': 'Hủy liên kết',
     'dashboard/settings:tabs.notifications.telegram.disconnect.confirm.button': 'Hủy liên kết', 'dashboard/settings:tabs.notifications.telegram.disconnect.confirm.title': 'Hủy liên kết Telegram?',
     'dashboard/settings:tabs.notifications.telegram.toast.disconnected': 'Đã hủy liên kết Telegram',
-    'dashboard/settings:tg.benefits': 'Lợi ích khi liên kết:', 'dashboard/settings:tg.b1': 'Báo hoàn phí và rút tiền tức thì',
-    'dashboard/settings:tg.b2': 'Báo duyệt tài khoản sàn và phản hồi hỗ trợ', 'dashboard/settings:tg.b3': 'Xem số dư, hoàn phí, giới thiệu bằng /balance, /rebates, /ref',
+    'dashboard/settings:tg.benefits': 'Lợi ích khi liên kết:', 'dashboard/settings:tg.b1': 'Báo hoàn phí tức thì',
+    'dashboard/settings:tg.b2': 'Báo duyệt tài khoản sàn và phản hồi hỗ trợ', 'dashboard/settings:tg.b3': 'Xem hoàn phí, giới thiệu bằng /rebates, /ref',
     'dashboard/settings:tg.not_configured': 'Bot Telegram BackComTrader đang được thiết lập. Vui lòng quay lại sau.',
     'dashboard/settings:tg.prefs': 'Thông báo qua Telegram', 'dashboard/settings:tg.saved': 'Đã lưu',
     'dashboard/settings:tg.blocked': 'Telegram báo bot đang bị chặn. Mở bot và bấm Start (hoặc /start) để nhận thông báo lại.',
     'dashboard/settings:tg.open_bot': 'Mở bot', 'dashboard/settings:tg.cat.rebate': 'Hoàn phí được cộng',
-    'dashboard/settings:tg.cat.withdraw': 'Trạng thái rút tiền', 'dashboard/settings:tg.cat.account': 'Duyệt tài khoản sàn và ví',
+    'dashboard/settings:tg.cat.withdraw': 'Trạng thái rút tiền', 'dashboard/settings:tg.cat.account': 'Duyệt tài khoản sàn',
     'dashboard/settings:tg.cat.ticket': 'Phản hồi hỗ trợ', 'dashboard/settings:tg.cat.reward': 'Đổi thưởng', 'dashboard/settings:tg.cat.announcement': 'Tin tức và thông báo chung',
     'dashboard/settings:tg.cat.signal': 'Tín hiệu Chart (LONG / SHORT)',
-    'app:ns_telegram_d': 'Nhận báo hoàn phí và rút tiền tức thì qua Telegram.',
+    'app:ns_telegram_d': 'Nhận báo hoàn phí tức thì qua Telegram.',
   },
 };
 for (const l of BASE_LANGS) Object.assign(EXTRA[l], TG[l]);
@@ -529,13 +529,13 @@ for (const l of BASE_LANGS) Object.assign(EXTRA[l], TG[l]);
 const EMAILCAT = {
   en: {
     'dashboard/settings:emails.categories.monthly_report.title': 'Monthly Rebate Report',
-    'dashboard/settings:emails.categories.monthly_report.description': "On the 1st: last month's rebates by broker, balance and referrals.",
-    'dashboard/settings:emails.categories.activity.description': 'First rebate, withdrawal reminders, accounts awaiting approval, tips when no rebate yet, referrals.',
+    'dashboard/settings:emails.categories.monthly_report.description': "On the 1st: last month's rebates by broker and referrals.",
+    'dashboard/settings:emails.categories.activity.description': 'First rebate, accounts awaiting approval, tips when no rebate yet, referrals.',
   },
   vi: {
     'dashboard/settings:emails.categories.monthly_report.title': 'Báo Cáo Hoàn Phí Hằng Tháng',
-    'dashboard/settings:emails.categories.monthly_report.description': 'Ngày 1 mỗi tháng: hoàn phí tháng trước theo từng sàn, số dư và giới thiệu.',
-    'dashboard/settings:emails.categories.activity.description': 'Hoàn phí đầu tiên, nhắc rút tiền, tài khoản đang chờ duyệt, mẹo khi chưa có hoàn phí, giới thiệu bạn bè.',
+    'dashboard/settings:emails.categories.monthly_report.description': 'Ngày 1 mỗi tháng: hoàn phí tháng trước theo từng sàn và giới thiệu.',
+    'dashboard/settings:emails.categories.activity.description': 'Hoàn phí đầu tiên, tài khoản đang chờ duyệt, mẹo khi chưa có hoàn phí, giới thiệu bạn bè.',
   },
 };
 for (const l of BASE_LANGS) Object.assign(EXTRA[l], EMAILCAT[l]);
@@ -718,8 +718,10 @@ export const NAV_GROUPS = [
   ] },
   { key: 'rebates', label: 'app:sec_rebates', items: [
     { key: 'connect', label: 'app:nav_connect_broker', href: '/rebates/connect?type=forex', icon: 'plus' },
-    { key: 'transactions', label: 'dashboard/navigation:transactions', href: '/rebates/transactions', icon: 'arrows' },
-    { key: 'withdraw', label: 'dashboard/navigation:withdraw', href: '/rebates/withdraw', icon: 'wallet' },
+    // Owner 2026-12-17: History (/rebates/transactions) and Withdraw (/rebates/withdraw) are removed from the menus: rebates are
+    // received through the broker, not paid out here. The pages and API still exist; to bring the entries back, restore
+    // { key: 'transactions', label: 'dashboard/navigation:transactions', href: '/rebates/transactions', icon: 'arrows' } and
+    // { key: 'withdraw', label: 'dashboard/navigation:withdraw', href: '/rebates/withdraw', icon: 'wallet' }.
     { key: 'turbo', label: 'dashboard/navigation:exness_turbo', href: '/exness-turbo', icon: 'bolt', highlight: 'exness', badge: { text: 'dashboard/navigation:badge_new', cls: 'lg-exness-badge' } },
   ] },
   { key: 'learn', label: 'app:sec_learn', items: [
@@ -859,7 +861,7 @@ ${langMenu(lang, 'ap-dd-lang', t)}${themeBtn(t)}
 <div class="ap-dd ap-dd-user" data-dd><button type="button" class="lg-item ap-userbtn" aria-haspopup="menu" aria-expanded="false" data-dd-btn>${avatar('is-36')}<span class="ap-user-txt"><span class="ap-user-name" data-u-name>&nbsp;</span><span class="ap-user-mail" data-u-email>&nbsp;</span></span>${icon('chevronDown', 'ap-user-chev')}</button>
 <div class="lg-glass-menu ap-menu ap-menu-user" role="menu" hidden><div class="ap-menu-head">${avatar('is-44')}<div class="ap-menu-who"><p class="ap-user-name" data-u-name>&nbsp;</p><p class="ap-user-mail" data-u-email>&nbsp;</p><p class="ap-menu-meta"><span class="ap-menu-tier" data-u-tierchip hidden></span><span class="ap-menu-uid" data-u-uid></span></p></div></div>
 <p class="ap-menu-note" data-legacy-admin-note hidden>${esc(t('app:menu_legacy_admin'))}</p>
-<div class="ap-menu-body">${mi('/settings/profile', 'user', t('app:menu_profile'))}${mi('/settings/security', 'shield', t('app:menu_security'))}${mi('/settings/wallets', 'wallet', t('app:menu_wallets'))}${mi('/support', 'support', t('app:menu_support'))}</div>
+<div class="ap-menu-body">${mi('/settings/profile', 'user', t('app:menu_profile'))}${mi('/settings/security', 'shield', t('app:menu_security'))}${mi('/support', 'support', t('app:menu_support'))}</div>
 <div class="ap-menu-body is-foot">${si('admin')}${si('home')}${si('chart')}</div>
 <div class="ap-menu-body is-foot">${mi('/settings', 'settings', t('dashboard/navigation:menu.settings'))}${mi('/logout', 'logout', t('dashboard/navigation:menu.sign_out'), ' data-signout').replace('class="ap-menu-item"', 'class="ap-menu-item is-danger"')}</div></div></div>
 </div></header>`;

@@ -12,7 +12,12 @@
 //   GET  /api/admin/bot-ea/ib-requests             ?status=&search=&page=&per_page= -> { ib_requests, pagination, counts }
 //   PATCH /api/admin/bot-ea/ib-requests/:id/status { status: approved|rejected, reject_reason? } (audit + user notified)
 //   GET  /api/admin/bot-ea/eligible                ?search=&page= -> { users:[{…, reasons}], pagination }
-//   GET|PUT /api/admin/bot-ea/settings             { telegram_url }
+//   GET|PUT /api/admin/bot-ea/settings             { telegram_url, sheet_url? } (sheet_url = the Google Sheet the admin adds accounts to)
+//   Activation (owner 2026-12-17): the bot itself checks a Google Sheet of MT5 account numbers, so an eligible user sends the
+//   MT5 account to bind (bot_ea_activations); an admin adds that number to the sheet by hand and marks the request active.
+//   POST /api/user/bot-ea/activation               { account, ack: true } -> pending (eligible users only; GET shows `activation`)
+//   GET  /api/admin/bot-ea/activations             ?status=&search=&page=&per_page= -> { activations, pagination, counts, sheet_url }
+//   PATCH /api/admin/bot-ea/activations/:id/status { status: active|rejected, reject_reason? } (audit + user notified)
 //   (c) an admin granted the perks by hand (owner 2026-12-11, access_grants): customer perks (Bot EA, indicators,
 //       resources) and / or partner perks (plus Partner Training), until an optional end date.
 //   GET  /api/admin/access-grants                  ?search=&page= -> { grants, pagination }
@@ -34,7 +39,13 @@ const TRANSITIONS = { pending: ['approved', 'rejected'], approved: ['rejected'],
 const IB_ACCOUNT_RE = /^[A-Za-z0-9@._+-]{3,64}$/;
 const URL_RE = /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(\/[\w\-./?=&%+#~]*)?$/i;
 
+const ACT_ACCOUNT_RE = /^\d{5,12}$/; // an MT5 login
+const ACT_STATUS = ['pending', 'active', 'rejected'];
+const ACT_TRANSITIONS = { pending: ['active', 'rejected'], active: ['rejected'], rejected: ['active'] };
+const SHEET_RE = /^https:\/\/docs\.google\.com\/spreadsheets\/d\/[\w-]+(\/[\w\-./?=&%+#~]*)?$/;
+
 export const validTelegramUrl = (v) => typeof v === 'string' && v.length <= 300 && URL_RE.test(v.trim());
+export const validSheetUrl = (v) => typeof v === 'string' && v.length <= 400 && SHEET_RE.test(v.trim());
 
 export function registerBotEaRoutes(route, app) {
   const { db, users, settings, audit, notifier } = app;
@@ -79,6 +90,22 @@ export function registerBotEaRoutes(route, app) {
     } catch (e) { db.exec('ROLLBACK'); throw e; }
   }
   db.exec('CREATE INDEX IF NOT EXISTS bot_ea_ib_user_broker ON bot_ea_ib_requests(user_id, broker, id)');
+  // MT5 accounts bound to a user for the bot (the .ex5 only runs on MT5). One live (pending / active) binding per account.
+  db.exec(`CREATE TABLE IF NOT EXISTS bot_ea_activations (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    platform TEXT NOT NULL DEFAULT 'mt5' CHECK (platform IN ('mt5')),
+    account TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'active', 'rejected')),
+    reject_reason TEXT,
+    decided_by INTEGER,
+    decided_at INTEGER,
+    created_at INTEGER NOT NULL,
+    updated_at INTEGER NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS bot_ea_act_user ON bot_ea_activations(user_id, id);
+  CREATE INDEX IF NOT EXISTS bot_ea_act_status ON bot_ea_activations(status, created_at);
+  CREATE UNIQUE INDEX IF NOT EXISTS bot_ea_act_live ON bot_ea_activations(account) WHERE status IN ('pending', 'active');`);
   db.exec(`CREATE TABLE IF NOT EXISTS access_grants (
     user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
     customer INTEGER NOT NULL DEFAULT 0,
@@ -111,6 +138,13 @@ export function registerBotEaRoutes(route, app) {
   );
   const ibShape = (r, { admin = false } = {}) => (r ? {
     id: r.id, broker: r.broker, ib_account: r.ib_account, note: r.note, status: r.status, reject_reason: r.reject_reason,
+    created_at: iso(r.created_at), updated_at: iso(r.updated_at), decided_at: iso(r.decided_at),
+    ...(admin ? { user: { id: r.user_id, name: r.u_name ?? null, email: r.u_email ?? null }, decided_by: r.decided_by } : {}),
+  } : null);
+
+  const latestAct = (userId) => P('SELECT * FROM bot_ea_activations WHERE user_id = ? ORDER BY id DESC LIMIT 1').get(userId);
+  const actShape = (r, { admin = false } = {}) => (r ? {
+    id: r.id, platform: r.platform, account: r.account, status: r.status, reject_reason: r.reject_reason,
     created_at: iso(r.created_at), updated_at: iso(r.updated_at), decided_at: iso(r.decided_at),
     ...(admin ? { user: { id: r.user_id, name: r.u_name ?? null, email: r.u_email ?? null }, decided_by: r.decided_by } : {}),
   } : null);
@@ -151,7 +185,8 @@ export function registerBotEaRoutes(route, app) {
     resourceAccess: (u) => Boolean(u?.email_verified_at && (app.roles.can(u, 'settings.write') || eligibility(u.id).eligible)),
     trainingAccess: (u) => Boolean(u?.email_verified_at && (app.roles.can(u, 'settings.write') || latestIbRows(u.id).some((request) => request.status === 'approved') || Boolean(grantOf(u.id)?.partner))),
     grant: (userId) => grantShape(P('SELECT * FROM access_grants g WHERE g.user_id = ?').get(userId)),
-    pendingCount: () => P(`SELECT COUNT(*) AS n FROM bot_ea_ib_requests WHERE status = 'pending'`).get().n,
+    pendingCount: () => P(`SELECT COUNT(*) AS n FROM bot_ea_ib_requests WHERE status = 'pending'`).get().n
+      + P(`SELECT COUNT(*) AS n FROM bot_ea_activations WHERE status = 'pending'`).get().n,
   };
 
   // ============================================================================================== user
@@ -163,6 +198,7 @@ export function registerBotEaRoutes(route, app) {
       ib_links: recruitmentLinks(),
       brokers: brokerSlugs(), linked_accounts: linkedAccounts(u.id), ib_link: IB_LINK, ib_code: 'doitacsan',
     };
+    if (e.eligible) out.activation = actShape(latestAct(u.id));
     // The group link is the reward: only eligible users ever receive it.
     if (e.eligible) out.telegram_url = telegramUrl();
     ctx.res.setHeader('Cache-Control', 'no-store');
@@ -201,7 +237,92 @@ export function registerBotEaRoutes(route, app) {
     ok(ctx.res, ibShape(P('SELECT * FROM bot_ea_ib_requests WHERE id = ?').get(id)), 'created', 201);
   });
 
+  // Activation request: an eligible user binds one MT5 account; an admin adds it to the bot's Google Sheet and marks it active.
+  route('POST', '/api/user/bot-ea/activation', async (ctx) => {
+    const u = requireVerified(ctx);
+    limit(app, 'botea-act:' + u.id, 10, HOUR); // typos count too
+    const b = await body(ctx);
+    if (!eligibility(u.id).eligible) throw new HttpError(403, 'not_eligible');
+    const account = str(b.account).replace(/\s+/g, '');
+    if (!ACT_ACCOUNT_RE.test(account)) throw new HttpError(422, 'validation_failed', { errors: { account: [account ? 'invalid' : 'required'] } });
+    if (b.ack !== true) throw new HttpError(422, 'validation_failed', { errors: { ack: ['required'] } });
+    const last = latestAct(u.id);
+    if (last && last.status === 'pending') throw new HttpError(409, 'activation_pending', { data: actShape(last) });
+    if (last && last.status === 'active') throw new HttpError(409, 'activation_active', { data: actShape(last) });
+    if (P(`SELECT 1 FROM bot_ea_activations WHERE account = ? AND status IN ('pending', 'active')`).get(account)) throw new HttpError(409, 'account_taken');
+    const t = app.now();
+    let id;
+    try {
+      id = Number(P('INSERT INTO bot_ea_activations (user_id, platform, account, status, created_at, updated_at) VALUES (?,?,?,?,?,?)')
+        .run(u.id, 'mt5', account, 'pending', t, t).lastInsertRowid);
+    } catch (e) { throw new HttpError(409, 'account_taken'); } // lost a race on the unique index
+    const who = `${u.name || '—'} · ${u.email}`;
+    notifier.admin(`Yêu cầu kích hoạt Bot EA #${id}: ${who} · MT5 ${account}`);
+    notifier.ownerMail(`[BackComTrader] Yêu cầu kích hoạt Bot EA: MT5 ${account}`, [
+      'Một đối tác đủ điều kiện gửi số tài khoản MT5 để kích hoạt Bot EA.',
+      `Khách: ${who} (ID ${u.id})`,
+      `Số tài khoản MT5: ${account}`,
+      'Thêm số này vào trang tính kích hoạt của bot, rồi bấm "Đã kích hoạt" trong trang duyệt.',
+    ].join('\n\n'), { ctaUrl: `${origin}/admin/bot-ea?view=activations`, ctaLabel: 'Mở trang duyệt kích hoạt', replyTo: u.email });
+    ok(ctx.res, actShape(P('SELECT * FROM bot_ea_activations WHERE id = ?').get(id)), 'created', 201);
+  });
+
   // ============================================================================================== admin
+  const ACT_JOIN = `SELECT r.*, u.name AS u_name, u.email AS u_email FROM bot_ea_activations r JOIN users u ON u.id = r.user_id`;
+  const sheetUrl = () => { const v = (settings.get(BOT_EA_SETTING) || {}).sheet_url; return validSheetUrl(v) ? v.trim() : null; };
+  route('GET', '/api/admin/bot-ea/activations', (ctx) => {
+    requireAdmin(app, ctx, 'links.read');
+    const q = ctx.url.searchParams;
+    const where = [];
+    const args = [];
+    if (ACT_STATUS.includes(q.get('status'))) { where.push('r.status = ?'); args.push(q.get('status')); }
+    if (int(q.get('user_id'))) { where.push('r.user_id = ?'); args.push(int(q.get('user_id'))); }
+    const s = str(q.get('search'));
+    if (s) { const l = likeClause(['u.email', 'u.name', 'r.account'], s); where.push(l.sql); args.push(...l.args); }
+    const { page, perPage, offset } = pageParams(q, { perPage: 20 });
+    const w = where.length ? 'WHERE ' + where.join(' AND ') : '';
+    const total = P(`SELECT COUNT(*) AS n FROM bot_ea_activations r JOIN users u ON u.id = r.user_id ${w}`).get(...args).n;
+    const rows = P(`${ACT_JOIN} ${w} ORDER BY r.id DESC LIMIT ? OFFSET ?`).all(...args, perPage, offset);
+    const counts = Object.fromEntries(ACT_STATUS.map((x) => [x, 0]));
+    for (const c of P('SELECT status, COUNT(*) AS n FROM bot_ea_activations GROUP BY status').all()) counts[c.status] = c.n;
+    ok(ctx.res, { activations: rows.map((r) => actShape(r, { admin: true })), pagination: pageInfo(total, page, perPage, rows.length), counts, sheet_url: sheetUrl() });
+  });
+
+  route('PATCH', '/api/admin/bot-ea/activations/:id/status', async (ctx) => {
+    const me = requireAdmin(app, ctx, 'links.decide');
+    const id = idParam(ctx);
+    const b = await body(ctx);
+    const r = P(`${ACT_JOIN} WHERE r.id = ?`).get(id);
+    if (!r) return fail(ctx.res, 404, 'not_found');
+    const reason = str(b.reject_reason).slice(0, 1000);
+    if (!['active', 'rejected'].includes(b.status)) throw new HttpError(422, 'validation_failed', { errors: { status: ['invalid'] } });
+    if (b.status === 'rejected' && !reason) throw new HttpError(422, 'validation_failed', { errors: { reject_reason: ['required'] } });
+    if (!(ACT_TRANSITIONS[r.status] || []).includes(b.status)) throw new HttpError(409, 'invalid_transition', { data: { from: r.status, to: b.status } });
+    if (latestAct(r.user_id).id !== r.id) throw new HttpError(409, 'superseded');
+    const t = app.now();
+    let upd;
+    try {
+      upd = P(`UPDATE bot_ea_activations SET status = ?, reject_reason = ?, decided_by = ?, decided_at = ?, updated_at = ? WHERE id = ? AND status = ?`)
+        .run(b.status, b.status === 'rejected' ? reason : null, me.id, t, t, id, r.status);
+    } catch (e) { throw new HttpError(409, 'account_taken'); } // re-activating an account that another request now holds
+    if (!upd.changes) throw new HttpError(409, 'invalid_transition');
+    audit.log(me, `bot_ea.activation.${b.status}`, { targetType: 'bot_ea_activation', targetId: id, payload: { user_id: r.user_id, account: r.account, from: r.status, reason: reason || null }, ip: ctx.ip });
+    const u = users.byId(r.user_id);
+    if (u) {
+      const en = tplLang(u.locale) === 'en';
+      const activated = b.status === 'active';
+      const msg = activated
+        ? (en ? `MT5 account ${r.account} is activated for the Bot EA. Open MT5, attach the bot to a chart and turn on Algo Trading.` : `Số tài khoản MT5 ${r.account} đã được kích hoạt Bot EA. Mở MT5, gắn bot vào biểu đồ và bật Algo Trading.`)
+        : (en ? `MT5 account ${r.account} was not activated: ${reason}` : `Số tài khoản MT5 ${r.account} chưa được kích hoạt: ${reason}`);
+      const subject = activated ? (en ? 'Bot EA activated' : 'Bot EA đã kích hoạt') : (en ? 'Bot EA activation not approved' : 'Yêu cầu kích hoạt Bot EA chưa được duyệt');
+      notifier.user(u, activated ? 'bot_ea_approved' : 'bot_ea_rejected', msg, {
+        link: '/app/bot-ea', force: true,
+        mail: { template: 'generic', data: { subject, title: subject, body: msg, ctaUrl: `${origin}${en ? '' : '/vi'}/app/bot-ea`, ctaLabel: en ? 'Open Bot EA' : 'Mở trang Bot EA' } },
+      });
+    }
+    ok(ctx.res, actShape(P(`${ACT_JOIN} WHERE r.id = ?`).get(id), { admin: true }), 'updated');
+  });
+
   const IB_JOIN = `SELECT r.*, u.name AS u_name, u.email AS u_email FROM bot_ea_ib_requests r JOIN users u ON u.id = r.user_id`;
   route('GET', '/api/admin/bot-ea/ib-requests', (ctx) => {
     requireAdmin(app, ctx, 'links.read');
@@ -344,17 +465,26 @@ export function registerBotEaRoutes(route, app) {
 
   route('GET', '/api/admin/bot-ea/settings', (ctx) => {
     requireAdmin(app, ctx, 'settings.read');
-    ok(ctx.res, { telegram_url: telegramUrl(), default_telegram_url: DEFAULT_TELEGRAM_URL, ib_link: IB_LINK, ib_links: recruitmentLinks(), brokers: brokerSlugs() });
+    ok(ctx.res, { telegram_url: telegramUrl(), default_telegram_url: DEFAULT_TELEGRAM_URL, sheet_url: sheetUrl(), ib_link: IB_LINK, ib_links: recruitmentLinks(), brokers: brokerSlugs() });
   });
   route('PUT', '/api/admin/bot-ea/settings', async (ctx) => {
     const me = requireAdmin(app, ctx, 'settings.write');
     const b = await body(ctx);
-    const url = str(b.telegram_url);
-    if (!validTelegramUrl(url)) throw new HttpError(422, 'validation_failed', { errors: { telegram_url: ['invalid'] } });
     const before = settings.get(BOT_EA_SETTING);
-    const value = { ...(before || {}), telegram_url: url };
+    const value = { ...(before || {}) };
+    const hasSheet = Object.prototype.hasOwnProperty.call(b, 'sheet_url');
+    if (!hasSheet || Object.prototype.hasOwnProperty.call(b, 'telegram_url')) {
+      const url = str(b.telegram_url);
+      if (!validTelegramUrl(url)) throw new HttpError(422, 'validation_failed', { errors: { telegram_url: ['invalid'] } });
+      value.telegram_url = url;
+    }
+    if (hasSheet) {
+      const sheet = str(b.sheet_url);
+      if (sheet && !validSheetUrl(sheet)) throw new HttpError(422, 'validation_failed', { errors: { sheet_url: ['invalid'] } });
+      if (sheet) value.sheet_url = sheet; else delete value.sheet_url;
+    }
     settings.set(BOT_EA_SETTING, value, me.id);
     audit.log(me, 'settings.update', { targetType: 'setting', targetId: BOT_EA_SETTING, payload: { before, after: value }, ip: ctx.ip });
-    ok(ctx.res, { telegram_url: telegramUrl(), default_telegram_url: DEFAULT_TELEGRAM_URL }, 'saved');
+    ok(ctx.res, { telegram_url: telegramUrl(), default_telegram_url: DEFAULT_TELEGRAM_URL, sheet_url: sheetUrl() }, 'saved');
   });
 }

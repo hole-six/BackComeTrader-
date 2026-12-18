@@ -227,4 +227,58 @@ describe('Bot EA partner gate', () => {
     assert.ok(after.ib_requests.some((r) => r.broker === 'vantage' && r.status === 'approved'));
     assert.match(t.app.db.prepare("SELECT sql FROM sqlite_master WHERE name = 'bot_ea_ib_requests'").get().sql, /'vantage'/);
   });
+
+  test('activation: an eligible user binds one MT5 account; the admin adds it to the sheet and marks it active', async () => {
+    const send = (client, body) => client.post('/api/user/bot-ea/activation', body);
+    await verified(t, 'erin@example.com');
+    const erin = await login(t, 'erin@example.com');
+    assert.equal((await send(t.client(), { account: '12345678', ack: true })).status, 401);
+    assert.equal((await send(erin, { account: '12345678', ack: true })).status, 403, 'not a partner yet');
+    assert.ok(!('activation' in (await erin.get('/api/user/bot-ea')).body.data));
+    assert.equal((await send(alice, { account: 'abc12', ack: true })).status, 422, 'digits only');
+    assert.equal((await send(alice, { account: '1234', ack: true })).status, 422, 'too short');
+    assert.equal((await send(alice, { account: '55667788' })).status, 422, 'the "cannot change" notice must be accepted');
+    const n0 = (await t.mails()).length;
+    const c = await send(alice, { account: ' 55667788 ', ack: true });
+    assert.equal(c.status, 201, JSON.stringify(c.body));
+    assert.deepEqual([c.body.data.status, c.body.data.platform, c.body.data.account], ['pending', 'mt5', '55667788']);
+    assert.match((await t.mails()).slice(n0).find((m) => /kích hoạt Bot EA/.test(m.subject)).text, /55667788/, 'owner mailed');
+    assert.equal((await send(alice, { account: '55667790', ack: true })).status, 409, 'one request at a time');
+    assert.equal((await send(bob, { account: '55667788', ack: true })).status, 409, 'an account binds to one user');
+    assert.equal((await alice.get('/api/user/bot-ea')).body.data.activation.status, 'pending');
+
+    const list = (await admin.get('/api/admin/bot-ea/activations?status=pending')).body.data;
+    assert.deepEqual(list.activations.map((x) => [x.account, x.user.email]), [['55667788', 'alice@example.com']]);
+    assert.equal(list.counts.pending, 1);
+    assert.equal(list.sheet_url, null);
+    assert.equal((await alice.get('/api/admin/bot-ea/activations')).status, 403);
+
+    const id = c.body.data.id;
+    const patch = (client, json) => client.req('PATCH', `/api/admin/bot-ea/activations/${id}/status`, { json });
+    assert.equal((await patch(alice, { status: 'active' })).status, 403, 'a customer cannot approve');
+    assert.equal((await patch(admin, { status: 'rejected' })).status, 422, 'reason required');
+    // the sheet link is an admin-only setting, https Google Sheets only
+    const put = (sheet_url) => admin.req('PUT', '/api/admin/bot-ea/settings', { json: { sheet_url } });
+    assert.equal((await put('https://evil.example/spreadsheets/d/abc')).status, 422);
+    const sheet = 'https://docs.google.com/spreadsheets/d/abc_DEF-123/edit?gid=0#gid=0';
+    assert.equal((await put(sheet)).status, 200);
+    assert.equal((await admin.get('/api/admin/bot-ea/activations')).body.data.sheet_url, sheet);
+    assert.equal((await admin.get('/api/admin/bot-ea/settings')).body.data.telegram_url, 'https://t.me/+NamAnhEA_group', 'telegram link untouched');
+    assert.ok(!(await alice.get('/api/user/bot-ea')).text.includes('docs.google.com'), 'the sheet link never reaches a customer');
+
+    const n1 = (await t.mails()).length;
+    const ap = await patch(admin, { status: 'active' });
+    assert.equal(ap.status, 200, JSON.stringify(ap.body));
+    assert.equal((await alice.get('/api/user/bot-ea')).body.data.activation.status, 'active');
+    assert.equal((await alice.get('/api/user/notifications')).body.data[0].type, 'bot_ea_approved');
+    assert.ok((await t.mails()).slice(n1).find((m) => m.to === 'alice@example.com'), 'user mailed on activation');
+    assert.ok(t.app.db.prepare("SELECT 1 FROM audit_log WHERE action = 'bot_ea.activation.active'").get());
+    assert.equal((await send(alice, { account: '55667790', ack: true })).status, 409, 'already active');
+
+    // revoke: the number is free again, and a newer request supersedes the old row
+    assert.equal((await patch(admin, { status: 'rejected', reject_reason: 'Khách yêu cầu đổi tài khoản' })).status, 200);
+    assert.equal((await send(bob, { account: '55667788', ack: true })).status, 201, 'a revoked number can be bound by someone else');
+    assert.equal((await send(alice, { account: '55667790', ack: true })).status, 201, 'the user can send a new account after a revoke');
+    assert.equal((await patch(admin, { status: 'active' })).status, 409, 'the older row is superseded or taken');
+  });
 });

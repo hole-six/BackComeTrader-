@@ -192,8 +192,8 @@ function renderBalance(k) {
   const wrap = $('[data-bal-wrap]');
   wrap.innerHTML = '<span class="db-cur">$</span><span data-bal></span>';
   maskEl($('[data-bal]', wrap), money(k.available), k.available);
-  const wd = $('[data-withdrawn]'); wd.innerHTML = '<span>$</span><span></span>'; maskEl(wd.lastChild, money(k.withdrawn));
-  const wi = $('[data-withdrawing]'); wi.innerHTML = '<span>$</span><span></span>'; maskEl(wi.lastChild, money(k.withdrawing));
+  const wd = $('[data-withdrawn]'); if (wd) { wd.innerHTML = '<span>$</span><span></span>'; maskEl(wd.lastChild, money(k.withdrawn)); } // block hidden (owner 2026-12-17)
+  const wi = $('[data-withdrawing]'); if (wi) { wi.innerHTML = '<span>$</span><span></span>'; maskEl(wi.lastChild, money(k.withdrawing)); }
 }
 $('[data-eye]').addEventListener('click', () => {
   hidden = !hidden; ls.set('dashboard_balance_hidden', hidden ? '1' : '0');

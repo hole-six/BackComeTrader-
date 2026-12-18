@@ -27,8 +27,8 @@ export function moneyPage(ctx, lang, { path, title, body, css = [], modules = []
 
 // Supported brokers (docs/DECISIONS.md, owner 2026-12-02): while no crypto venue is supported, /rebates/crypto and its
 // detail page are tiny redirects to the broker (forex) rebates list, so old links and bookmarks keep working.
-function cryptoRedirect(ctx, lang, path) {
-  const to = appUrl(lang, '/rebates/forex');
+export function cryptoRedirect(ctx, lang, path, target = '/rebates/forex') {
+  const to = appUrl(lang, target);
   const html = ctx.renderPage({ lang, url: appUrl(lang, path), title: 'BackComTrader', description: '', chrome: 'none', bodyClass: 'ap ap-public', css: [], js: [],
     head: `<meta name="robots" content="noindex, nofollow"><meta http-equiv="refresh" content="0;url=${to}"><meta property="og:image" content="https://backcomtrader.vn/assets/img/brand/og-home-${lang === 'vi' ? 'vi' : 'en'}.jpg">`,
     body: `<script>location.replace(${JSON.stringify(to)} + location.hash)</script><p style="padding:2rem;font-family:sans-serif"><a href="${to}">${to}</a></p>` });

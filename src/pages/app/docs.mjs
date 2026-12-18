@@ -37,6 +37,28 @@ for (const l of ['en', 'vi']) {
   const D0 = SRC[l]; if (!D0) continue;
   D0.sections = (Array.isArray(D0.sections) ? D0.sections : Object.values(D0.sections || {})).map((s) => (s.id === 'telegram' ? TELEGRAM_DOC[l] : s));
 }
+// Owner 2026-12-17: deposits / withdrawals are hidden for now (money goes straight to the broker). The guide drops the Balance,
+// Withdraw and Withdrawal wallets articles, the "Wallet & Withdrawals" folder, and every block / list item / step / FAQ item that
+// talks about withdrawing, wallets, balances or the transaction history. The source text stays in docs/research.
+const PAYOUT_ID = new Set(['balance', 'withdraw', 'wallets']);
+const PAYOUT_RE = /withdraw|rút tiền|lệnh rút|ví rút|ví usdt|usdt wallet|\bwallets?\b|số dư|\bbalance\b|transaction history|lịch sử giao dịch|\/dashboard\/(?:transactions|withdraw)|settings\/wallets|payout/i;
+for (const l of ['en', 'vi']) {
+  const D0 = SRC[l]; if (!D0) continue;
+  const off = (x) => PAYOUT_RE.test(typeof x === 'string' ? x : JSON.stringify(x));
+  D0.sections = D0.sections.filter((x) => !PAYOUT_ID.has(x.id)).map((x) => {
+    const blocks = [];
+    for (const b of x.blocks || []) {
+      if (b.t === 'list' || b.t === 'steps' || b.t === 'faq') { const items = b.items.filter((it) => !off(it)); if (items.length) blocks.push({ ...b, items }); continue; }
+      if (b.t === 'live' && b.k === 'networks') continue;
+      if (!off(b)) blocks.push(b);
+    }
+    const clean = blocks.filter((b, i) => b.t !== 'h' || (blocks[i + 1] && blocks[i + 1].t !== 'h'));
+    // lead: keep only the sentences that do not talk about payouts
+    const lead = String(x.lead || '').split(/(?<=[.!?])\s+/).filter((t) => t && !off(t)).join(' ');
+    return { ...x, lead, blocks: clean };
+  });
+  D0.folders = (D0.folders || []).filter((f) => f.id !== 'wallet');
+}
 const BROKERS = readJSON('src/data/brokers.json').brokers;
 const FOLDER_IC = { start: 'bolt', rebates: 'arrows', exchanges: 'layers', wallet: 'wallet', account: 'shield', rewards: 'gift', help: 'support' };
 const CSS = [KIT_CSS];

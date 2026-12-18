@@ -11,7 +11,10 @@ import { ready } from './shell.js';
 registerMock('GET', '/api/user/bot-ea', async () => ({ data: { eligible: false, reasons: { broker_approved: [], ib_approved: false }, ib_request: null, brokers: ['exness', 'xm', 'vantage'] } }));
 registerMock('POST', '/api/user/bot-ea/ib-request', async ({ body }) => ({ status: 201, data: { id: 1, broker: body.broker, ib_account: body.ib_account, note: body.note || null, status: 'pending', reject_reason: null, created_at: new Date().toISOString() } }));
 
+registerMock('POST', '/api/user/bot-ea/activation', async ({ body }) => ({ status: 201, data: { id: 1, platform: 'mt5', account: body.account, status: 'pending', reject_reason: null, created_at: new Date().toISOString() } }));
+
 const ACCOUNT_RE = /^[A-Za-z0-9@._+-]{3,64}$/;
+const MT_RE = /^\d{5,12}$/;
 const ICON = {
   clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>',
   ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9"/></svg>',
@@ -28,7 +31,7 @@ export function viewModel(d) {
   const ib = (d && d.ib_request) || null;
   const url = d && d.eligible ? safeUrl(d.telegram_url) : null;
   const ibRequests = Array.isArray(d?.ib_requests) ? d.ib_requests : ib ? [ib] : [];
-  return { eligible: Boolean(d && d.eligible && url), url, brokers, ib, ibRequests, ibLinks: d?.ib_links, ibApproved: Boolean(r.ib_approved), accounts: Array.isArray(d?.linked_accounts) ? d.linked_accounts : [] };
+  return { eligible: Boolean(d && d.eligible && url), url, brokers, ib, ibRequests, ibLinks: d?.ib_links, ibApproved: Boolean(r.ib_approved), accounts: Array.isArray(d?.linked_accounts) ? d.linked_accounts : [], activation: d && d.eligible ? d.activation || null : null };
 }
 
 let active = null; // { root, abort } of the wired page
@@ -65,6 +68,10 @@ export async function init(rootArg) {
   const accountStatus = lang === 'vi'
     ? { pending: 'Đang xác minh', approved: 'Đã duyệt', rejected: 'Chưa được duyệt' }
     : { pending: 'Under review', approved: 'Approved', rejected: 'Not approved' };
+  const act = $('[data-botea-act]');
+  const actForm = $('[data-botea-act-form]');
+  const actState = $('[data-botea-act-state]');
+  const actErr = $('[data-botea-act-err]');
   let latestView;
   const brokerLabel = (broker) => ({ xm: 'XM', vantage: 'Vantage' }[broker] || 'Exness');
 
@@ -109,6 +116,19 @@ export async function init(rootArg) {
       }
     }
     paintIb(vm);
+    paintAct(vm);
+  }
+
+  // Activation box: only for eligible users. Form when there is no request or the last one was rejected.
+  function paintAct(vm) {
+    act.hidden = !vm.eligible;
+    if (!vm.eligible) return;
+    const a = vm.activation;
+    const show = (cls, ic, t, d) => { actState.className = `be-ib-state ${cls}`; actState.innerHTML = `${ic}<div><p class="be-ib-state-t">${esc(t)}</p><p class="be-ib-state-d">${esc(d)}</p></div>`; actState.hidden = false; };
+    if (a && a.status === 'pending') { show('is-pending', ICON.clock, S.actPendingT, fill(S.actPendingD, { date: dateFmt(a.created_at), account: a.account })); actForm.hidden = true; }
+    else if (a && a.status === 'active') { show('is-approved', ICON.ok, S.actActiveT, fill(S.actActiveD, { account: a.account })); actForm.hidden = true; }
+    else if (a && a.status === 'rejected') { show('is-rejected', ICON.x, S.actRejectedT, fill(S.actRejectedD, { reason: a.reject_reason || '—' })); actForm.hidden = false; }
+    else { actState.hidden = true; actForm.hidden = false; }
   }
 
   function paintIb(vm) {
@@ -159,6 +179,26 @@ export async function init(rootArg) {
       formErr.textContent = r.errors && r.errors.ib_account ? S.fErrAccount : S.fErr; formErr.hidden = false; return;
     }
     if (r.ok) { form.reset(); if (window.BC && window.BC.toast) window.BC.toast(S.fSent); }
+    await load();
+  });
+
+  on(actForm, 'submit', async (e) => {
+    e.preventDefault();
+    const account = actForm.account.value.replace(/\s+/g, '');
+    actErr.hidden = true;
+    const fail = (text, field) => { actErr.textContent = text; actErr.hidden = false; if (field) field.focus(); };
+    if (!MT_RE.test(account)) return fail(S.actErrAccount, actForm.account);
+    if (!actForm.ack.checked) return fail(S.actErrAck, actForm.ack);
+    const btn = actForm.querySelector('[type=submit]'); const label = btn.querySelector('span');
+    btn.disabled = true; label.textContent = S.actSending;
+    let r;
+    try { r = await api.post('/api/user/bot-ea/activation', { account, ack: true }); } catch (err) { r = { ok: false }; }
+    if (abort.signal.aborted) return;
+    btn.disabled = false; label.textContent = S.actSubmit;
+    const code = r && r.message;
+    if (!r.ok && r.status !== 409) return fail(r.errors && r.errors.account ? S.actErrAccount : r.errors && r.errors.ack ? S.actErrAck : S.fErr);
+    if (!r.ok && code === 'account_taken') return fail(S.actErrTaken, actForm.account);
+    if (r.ok) { actForm.reset(); if (window.BC && window.BC.toast) window.BC.toast(S.actSent); }
     await load();
   });
 

@@ -25,7 +25,7 @@ export async function dashboard(ctx) {
     const H = home.value && home.value.ok ? home.value.data : null;
     if (!H) { el.innerHTML = pageHeader({ title: L('Trung Tâm Điều Hành', 'Control Center') }) + `<div class="ad-card">${errorBox(errText(home.value, L))}</div>`; $('[data-retry]', el).onclick = draw; return; }
     const P = H.pending;
-    const nPend = P.withdrawals.count + P.forex_connections.count + (P.ib_requests?.count || 0) + (P.tickets?.count || 0)
+    const nPend = P.forex_connections.count + (P.ib_requests?.count || 0) + (P.tickets?.count || 0)
       + (cryptoOn() ? P.crypto_batches.count + P.crypto_connections.count : 0);
     const task = (n, label, sub, href, ic, tn) => `<a class="ad-card ad-task ad-spot ${n ? (tn || 'tone-warn') : 'is-zero'}" href="${adminHref(href)}" data-nav>${icon('chevronRight', 'go')}<span class="ad-kpi-ic ${n ? (tn === 'tone-err' ? 'err' : 'warn') : ''}">${icon(ic)}</span><span class="ad-task-n">${n}</span><span class="ad-task-l">${esc(label)}</span><span class="ad-task-s">${sub}</span></a>`;
     const T = H.today;
@@ -33,16 +33,14 @@ export async function dashboard(ctx) {
     el.innerHTML = `${pageHeader({ title: L('Trung Tâm Điều Hành', 'Control Center'), desc: nPend ? L(`${nPend} việc đang chờ xử lý.`, `${nPend} items waiting for action.`) : L('Không có việc nào đang chờ.', 'Nothing is waiting.'), actions: `<span class="ad-xs ad-muted">${L('Cập nhật', 'Updated')} ${time(new Date())}</span><button type="button" class="ad-btn-2 is-sm" data-refresh>${icon('refresh')}${L('Làm mới', 'Refresh')}</button>` })}
 <div class="ad-stack">
   <section aria-label="${L('Việc chờ xử lý', 'Pending work')}" class="ad-grid ${cryptoOn() ? 'ad-g5' : 'ad-g3'} keep2">
-    ${task(P.withdrawals.count, L('Lệnh rút chờ duyệt', 'Withdrawals awaiting approval'), P.withdrawals.count ? `${fmt.money(P.withdrawals.total_cents)} USDT · ${L('cũ nhất', 'oldest')} ${rel(P.withdrawals.oldest_at)}` : L('Không có lệnh chờ', 'None waiting'), P.withdrawals.href, 'banknotes')}
     ${cryptoOn() ? task(P.crypto_batches.count, L('Đợt hoàn phí crypto chờ duyệt', 'Crypto rebate batches to approve'), P.crypto_batches.count ? `${fmt.money(P.crypto_batches.total_cents)} USDT · ${esc(P.crypto_batches.exchanges.join(', '))}` : '—', P.crypto_batches.href, 'coins') : ''}
     ${cryptoOn() ? task(P.crypto_connections.count, L('Kết nối sàn crypto chờ duyệt', 'Crypto links to review'), P.crypto_connections.count ? `${L('cũ nhất', 'oldest')} ${rel(P.crypto_connections.oldest_at)}` : '—', P.crypto_connections.href, 'link') : ''}
     ${task(P.forex_connections.count, L('Kết nối forex chờ duyệt', 'Forex links to review'), P.forex_connections.count ? `${L('cũ nhất', 'oldest')} ${rel(P.forex_connections.oldest_at)}` : '—', P.forex_connections.href, 'chart')}
     ${P.ib_requests ? task(P.ib_requests.count, L('Đối tác IB chờ duyệt', 'IB partner requests'), L('Mở hàng chờ duyệt IB', 'Open IB review queue'), P.ib_requests.href, 'users') : ''}
     ${P.tickets ? task(P.tickets.count, L('Hỗ trợ chờ trả lời', 'Tickets awaiting replies'), L('Mở hộp thư hỗ trợ', 'Open support inbox'), P.tickets.href, 'lifebuoy') : ''}
   </section>
-  <section class="ad-grid ad-g4 keep2" aria-label="${L('Hôm nay', 'Today')}">
+  <section class="ad-grid ad-g3 keep2" aria-label="${L('Hôm nay', 'Today')}">
     ${kpi({ label: L('Cashback cộng hôm nay', 'Cashback credited today'), value: `${cu(T.cashback.value_cents, 'money')}<small>USDT</small>`, sub: L(`${T.cashback.count} khoản · so với hôm qua (${fmt.money(T.cashback.prev_cents)})`, `${T.cashback.count} credits · vs yesterday (${fmt.money(T.cashback.prev_cents)})`), ic: 'coins', delta: pctDelta(T.cashback.value_cents, T.cashback.prev_cents) })}
-    ${kpi({ label: L('Rút đã chi hôm nay', 'Withdrawals paid today'), value: `${cu(T.paid_out.value_cents, 'money')}<small>USDT</small>`, sub: L(`${T.paid_out.requests} lệnh rút mới tạo hôm nay`, `${T.paid_out.requests} new requests today`), ic: 'banknotes', tn: 'info', delta: pctDelta(T.paid_out.value_cents, T.paid_out.prev_cents) })}
     ${kpi({ label: L('Khách mới hôm nay', 'New customers today'), value: cu(T.new_users.value), sub: L(`${T.new_users.logged_in} khách đã đăng nhập hôm nay`, `${T.new_users.logged_in} customers signed in today`), ic: 'users', tn: 'ok', delta: pctDelta(T.new_users.value, T.new_users.prev) })}
     ${kpi({ label: L('Kết nối sàn mới hôm nay', 'New exchange links today'), value: cu(T.new_connections.value), sub: (cryptoOn() ? L('crypto + forex · so với hôm qua', 'crypto + forex · vs yesterday') : L('forex · so với hôm qua', 'forex · vs yesterday')) + ` (${T.new_connections.prev})`, ic: 'link', delta: pctDelta(T.new_connections.value, T.new_connections.prev) })}
   </section>
@@ -52,7 +50,6 @@ export async function dashboard(ctx) {
     <div class="ad-row ad-sm ad-muted" style="gap:1.25rem"><span>RAM <b class="ad-num" style="color:var(--ad-text)">${s.ram_pct}%</b></span><span>${L('Đĩa', 'Disk')} <b class="ad-num" style="color:var(--ad-text)">${s.disk_pct}%</b></span><span>${L('Tải', 'Load')} <b class="ad-num" style="color:var(--ad-text)">${s.load}</b></span><span>${L('Hàng đợi', 'Queue')} <b class="ad-num" style="color:var(--ad-text)">${s.queue && typeof s.queue === 'object' ? (s.queue_waiting ?? s.queue.waiting) : s.queue}</b></span><span>${L('lỗi/24h', 'errors/24h')} <b class="ad-num t-err">${s.errors_24h}</b></span><span>${L('Chờ duyệt:', 'Pending:')} <b class="ad-num" style="color:var(--ad-text)">${s.pending}</b></span><span>${L('Phiên chưa kết nối:', 'Sessions down:')} <b class="ad-num t-warn">${s.sessions_disconnected}</b></span></div>
     <a class="ad-link ad-sm" href="${adminHref('/admin/system')}" data-nav>${L('Chi tiết →', 'Details →')}</a></div></section>` : ''}
   <div class="ad-grid ad-g-2-1">
-    ${card({ title: L('Dòng tiền 30 ngày', 'Cash flow · 30 days'), sub: `${L('vào', 'in')} <b class="ad-num t-ok">${fmt.money(H.flow_30d.reduce((a, r) => a + r.in_cents, 0))}</b> · ${L('ra', 'out')} <b class="ad-num t-err">${fmt.money(H.flow_30d.reduce((a, r) => a + r.out_cents, 0))}</b> USDT`, actions: `${legend([[L('vào', 'in'), 'var(--ad-in)'], [L('ra', 'out'), 'var(--ad-out)']])}<a class="ad-link ad-xs" href="${adminHref('/admin/transactions')}" data-nav>${L('chi tiết', 'details')}</a>`, body: bars(H.flow_30d.map((r) => ({ ...r, in: r.in_cents / 100, out: r.out_cents / 100, label: r.date.slice(8) + '/' + r.date.slice(5, 7) })), { keys: [{ key: 'in', label: L('vào', 'in'), cls: 'bar-in' }, { key: 'out', label: L('ra', 'out'), cls: 'bar-out' }], h: 200 }) })}
     ${card({ title: L('Cashback theo sàn · 30 ngày', 'Cashback by exchange · 30 days'), body: hbars(H.by_exchange.slice(0, 8).map((x) => ({ label: x.exchange, logo: null, value: x.cashback_cents, display: fmt.money(x.cashback_cents), sub: L(`${x.users} khách`, `${x.users} users`) }))) })}
   </div>
   <div class="ad-grid ad-g-2-1">

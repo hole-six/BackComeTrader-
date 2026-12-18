@@ -52,13 +52,13 @@ export const TYPE_CATEGORY = {
 /** setMyCommands lists (VI for language_code "vi", EN as the default and for "en"). /id stays unlisted. */
 export const COMMANDS = {
   vi: [
-    ['start', 'Bắt đầu và liên kết tài khoản'], ['balance', 'Số dư ví'], ['rebates', 'Hoàn phí 7 và 30 ngày'],
-    ['accounts', 'Tài khoản sàn đã liên kết'], ['withdraw', 'Trạng thái rút tiền'], ['ref', 'Link giới thiệu và thống kê'],
+    ['start', 'Bắt đầu và liên kết tài khoản'], ['rebates', 'Hoàn phí 7 và 30 ngày'],
+    ['accounts', 'Tài khoản sàn đã liên kết'], ['ref', 'Link giới thiệu và thống kê'],
     ['support', 'Liên hệ hỗ trợ'], ['lang', 'Đổi ngôn ngữ'], ['unlink', 'Hủy liên kết Telegram'], ['help', 'Hướng dẫn'],
   ],
   en: [
-    ['start', 'Start and link your account'], ['balance', 'Wallet balance'], ['rebates', 'Rebates, last 7 and 30 days'],
-    ['accounts', 'Linked broker accounts'], ['withdraw', 'Withdrawal status'], ['ref', 'Referral link and stats'],
+    ['start', 'Start and link your account'], ['rebates', 'Rebates, last 7 and 30 days'],
+    ['accounts', 'Linked broker accounts'], ['ref', 'Referral link and stats'],
     ['support', 'Contact support'], ['lang', 'Change language'], ['unlink', 'Unlink Telegram'], ['help', 'Help'],
   ],
 };
@@ -75,13 +75,13 @@ const STATUS = {
 // Texts. {x} placeholders are replaced with already-escaped values.
 const TEXT = {
   vi: {
-    welcome: '👋 <b>Chào mừng bạn đến với BackComTrader Bot!</b>\n\nBot gửi thông báo hoàn phí, trạng thái rút tiền và tài khoản sàn của bạn ngay trên Telegram, và cho bạn xem nhanh số dư.\n\n<b>Cách liên kết:</b>\n1. Đăng nhập backcomtrader.vn → App → Cài đặt → Telegram.\n2. Bấm "Liên kết Telegram", rồi bấm Start trong bot.',
+    welcome: '👋 <b>Chào mừng bạn đến với BackComTrader Bot!</b>\n\nBot gửi thông báo hoàn phí và tài khoản sàn của bạn ngay trên Telegram.\n\n<b>Cách liên kết:</b>\n1. Đăng nhập backcomtrader.vn → App → Cài đặt → Telegram.\n2. Bấm "Liên kết Telegram", rồi bấm Start trong bot.',
     welcome_linked: '👋 Xin chào <b>{name}</b>! Tài khoản BackComTrader của bạn đã được liên kết. Chọn một mục bên dưới.',
-    linked: '✅ <b>Liên kết thành công</b> với tài khoản {email}.\n\nTừ giờ bạn sẽ nhận thông báo hoàn phí, rút tiền và tài khoản sàn tại đây. Gõ /help để xem các lệnh.',
+    linked: '✅ <b>Liên kết thành công</b> với tài khoản {email}.\n\nTừ giờ bạn sẽ nhận thông báo hoàn phí và tài khoản sàn tại đây. Gõ /help để xem các lệnh.',
     link_bad: '⚠️ Mã liên kết không hợp lệ hoặc đã hết hạn (mỗi mã chỉ dùng một lần trong 10 phút).\n\nVào App → Cài đặt → Telegram và bấm "Liên kết Telegram" để lấy mã mới.',
     link_private: 'Vui lòng mở chat riêng với bot để liên kết tài khoản.',
     not_linked: '🔒 Bạn chưa liên kết tài khoản BackComTrader.\n\nVào App → Cài đặt → Telegram → "Liên kết Telegram", rồi bấm Start trong bot.',
-    help: '<b>BackComTrader Bot</b>\n\n/balance: số dư ví\n/rebates: hoàn phí 7 và 30 ngày theo sàn\n/accounts: tài khoản sàn đã liên kết\n/withdraw: trạng thái các lệnh rút gần nhất\n/ref: link giới thiệu và thống kê\n/support: liên hệ hỗ trợ\n/lang: đổi ngôn ngữ\n/unlink: hủy liên kết Telegram\n\nBot chỉ để xem thông tin và nhận thông báo; rút tiền và mọi thao tác tiền đều làm trong App.',
+    help: '<b>BackComTrader Bot</b>\n\n/rebates: hoàn phí 7 và 30 ngày theo sàn\n/accounts: tài khoản sàn đã liên kết\n/ref: link giới thiệu và thống kê\n/support: liên hệ hỗ trợ\n/lang: đổi ngôn ngữ\n/unlink: hủy liên kết Telegram\n\nBot chỉ để xem thông tin và nhận thông báo.',
     balance: '💰 <b>Số dư ví</b>\n\nCó thể rút: <b>{available} USDT</b>\nĐang rút: {withdrawing} USDT\nĐã rút: {withdrawn} USDT',
     rebates: '📈 <b>Hoàn phí</b> (USDT)\n\n{rows}\n\n<b>Tổng</b>: 7 ngày {t7} · 30 ngày {t30}',
     rebate_row: '<b>{broker}</b>: 7 ngày {d7} · 30 ngày {d30}',
@@ -108,13 +108,13 @@ const TEXT = {
     test_alert: '✅ Tin thử từ BackComTrader: cảnh báo admin qua Telegram đã hoạt động.',
   },
   en: {
-    welcome: '👋 <b>Welcome to the BackComTrader Bot!</b>\n\nThe bot sends your rebate, withdrawal and broker-account updates right here on Telegram, and shows your balance at a glance.\n\n<b>How to link:</b>\n1. Sign in at backcomtrader.vn → App → Settings → Telegram.\n2. Tap "Link Telegram", then tap Start in the bot.',
+    welcome: '👋 <b>Welcome to the BackComTrader Bot!</b>\n\nThe bot sends your rebate and broker-account updates right here on Telegram.\n\n<b>How to link:</b>\n1. Sign in at backcomtrader.vn → App → Settings → Telegram.\n2. Tap "Link Telegram", then tap Start in the bot.',
     welcome_linked: '👋 Hi <b>{name}</b>! Your BackComTrader account is linked. Pick an option below.',
-    linked: '✅ <b>Linked</b> to the account {email}.\n\nYou will now get rebate, withdrawal and broker-account updates here. Type /help for the commands.',
+    linked: '✅ <b>Linked</b> to the account {email}.\n\nYou will now get rebate and broker-account updates here. Type /help for the commands.',
     link_bad: '⚠️ This link code is invalid or expired (each code works once, within 10 minutes).\n\nGo to App → Settings → Telegram and tap "Link Telegram" for a new one.',
     link_private: 'Please open a private chat with the bot to link your account.',
     not_linked: '🔒 Your BackComTrader account is not linked yet.\n\nGo to App → Settings → Telegram → "Link Telegram", then tap Start in the bot.',
-    help: '<b>BackComTrader Bot</b>\n\n/balance: wallet balance\n/rebates: rebates for the last 7 and 30 days by broker\n/accounts: linked broker accounts\n/withdraw: latest withdrawal requests\n/ref: referral link and stats\n/support: contact support\n/lang: change language\n/unlink: unlink Telegram\n\nThe bot is read-only and sends notifications; withdrawals and every money action happen in the App.',
+    help: '<b>BackComTrader Bot</b>\n\n/rebates: rebates for the last 7 and 30 days by broker\n/accounts: linked broker accounts\n/ref: referral link and stats\n/support: contact support\n/lang: change language\n/unlink: unlink Telegram\n\nThe bot is read-only and sends notifications.',
     balance: '💰 <b>Wallet balance</b>\n\nAvailable: <b>{available} USDT</b>\nWithdrawing: {withdrawing} USDT\nWithdrawn: {withdrawn} USDT',
     rebates: '📈 <b>Rebates</b> (USDT)\n\n{rows}\n\n<b>Total</b>: 7 days {t7} · 30 days {t30}',
     rebate_row: '<b>{broker}</b>: 7 days {d7} · 30 days {d30}',
@@ -147,9 +147,10 @@ export function text(lang, key, vars = {}) {
   return s.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
 }
 
-const MENU_KEYS = ['balance', 'rebates', 'accounts', 'withdraw', 'ref', 'support'];
-const COMMAND_SET = new Set(['start', 'help', 'menu', 'balance', 'rebates', 'accounts', 'withdraw', 'ref', 'support', 'lang', 'unlink', 'id']);
-const PRIVATE_ONLY = new Set(['balance', 'rebates', 'accounts', 'withdraw', 'ref', 'unlink']);
+// balance and withdraw are hidden (owner 2026-12-17): the handlers below stay, but the commands are not listed or accepted
+const MENU_KEYS = ['rebates', 'accounts', 'ref', 'support'];
+const COMMAND_SET = new Set(['start', 'help', 'menu', 'rebates', 'accounts', 'ref', 'support', 'lang', 'unlink', 'id']);
+const PRIVATE_ONLY = new Set(['rebates', 'accounts', 'ref', 'unlink']);
 
 export class TelegramBot {
   constructor(app) {

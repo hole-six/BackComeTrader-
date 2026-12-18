@@ -5,12 +5,13 @@ import { appPage, both, activeLang, LANGS as APP_LANGS } from './_shell.mjs';
 import { LANG_LIST } from '../../config/app-langs.mjs'; // live languages only
 import { T, esc, icon, skel, KIT_CSS, KIT_JS, link, refCodeCard } from './tools-kit.mjs';
 import { pushBody, pushTitle } from './_push.mjs';
+import { cryptoRedirect } from './rebates.mjs';
 
 const NS = ['dashboard/settings', 'dashboard/referral', 'auth/register'];
 const TABS = [
   { key: 'profile', ic: 'user' },
   { key: 'security', ic: 'shield' },
-  { key: 'wallets', ic: 'wallet' },
+  // 'wallets' (withdrawal wallets) tab hidden: Owner 2026-12-17: deposits / withdrawals are hidden for now (money goes straight to the broker). See docs/DECISIONS.md "Deposits and withdrawals hidden".
   { key: 'telegram', ic: 'send' },
   { key: 'push', ic: 'bell' },
   { key: 'emails', ic: 'mail' },
@@ -112,5 +113,7 @@ export default async (ctx) => {
   const page = (lang, path, tab) => appPage(ctx, { wrap: false, lang, path, title: tab === 'push' ? pushTitle(lang) : TITLE[tab](T(lang)), body: body(lang, tab), css: [KIT_CSS, '/assets/css/app/settings.css'], modules: [KIT_JS, '/assets/js/app/settings.js', ...(tab === 'push' ? ['/assets/js/app/pwa-push.js'] : [])], i18n: NS });
   out.push(...both((lang) => page(lang, '/settings', 'profile')));
   for (const x of TABS) out.push(...both((lang) => page(lang, `/settings/${x.key}`, x.key)));
+  // withdrawal wallets hidden (owner 2026-12-17): the old URL redirects to the profile tab (help articles still link to it)
+  out.push(...both((lang) => cryptoRedirect(ctx, lang, '/settings/wallets', '/settings/profile')));
   return out;
 };

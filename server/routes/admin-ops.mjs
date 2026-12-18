@@ -102,7 +102,7 @@ export function registerAdminOpsRoutes(route, app) {
     add(tk, '/admin/tickets', 'lifebuoy', 'info', `${tk} ticket chờ trả lời`, `${tk} tickets awaiting a reply`);
     add(leads, '/admin/leads', 'inbox', 'info', `${leads} lead mới`, `${leads} new leads`);
     add(rh, '/admin/reward-histories', 'gift', 'info', `${rh} lượt đổi thưởng chờ giao`, `${rh} redemptions to deliver`);
-    add(be, '/admin/bot-ea', 'sparkles', 'info', `${be} yêu cầu Bot EA (IB) chờ duyệt`, `${be} Bot EA (IB) requests to review`);
+    add(be, '/admin/bot-ea', 'sparkles', 'info', `${be} yêu cầu Bot EA chờ duyệt (IB / kích hoạt)`, `${be} Bot EA requests to review (IB / activation)`);
     add(jobs, '/admin/system', 'alert', 'err', `${jobs} job lỗi trong 24 giờ`, `${jobs} failed jobs in 24 h`);
     ok(ctx.res, { items, counts, total: items.reduce((a, x) => a + x.count, 0) });
   });

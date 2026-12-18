@@ -27,9 +27,9 @@ export const NAV = [
     { name: 'Hộp Thư', href: '/admin/inbox', icon: 'inbox' },
   ] },
   { id: 'finance', title: 'Hoàn Phí & Chi Trả', items: [
-    { name: 'Yêu Cầu Rút Tiền', href: '/admin/requests', icon: 'banknotes' },
-    { name: 'Duyệt Ví', href: '/admin/wallet-reviews', icon: 'shieldCheck' },
-    { name: 'Giao Dịch', href: '/admin/transactions', icon: 'arrows' },
+    // Owner 2026-12-17: "Yêu Cầu Rút Tiền" (/admin/requests) and "Giao Dịch" (/admin/transactions) are out of the sidebar and palette
+    // (no payouts are made here). The screens and routes below stay; add the two entries back here to show them again.
+    // "Duyệt Ví" (/admin/wallet-reviews) hidden too (owner 2026-12-17).
     { name: 'Sàn & Hoàn Phí', href: '/admin/exchanges', icon: 'building' },
     { name: 'Dữ Liệu Affiliate', icon: 'table', children: [
       { name: 'Nhập File', href: '/admin/affiliate-import' },
@@ -94,10 +94,10 @@ export const ROUTES = [
   { path: '/admin/tickets', screen: 'tickets', mod: 'customers', title: 'Ticket Hỗ Trợ' },
   { path: '/admin/tickets/:id', screen: 'ticketDetail', mod: 'customers', title: 'Ticket Hỗ Trợ' },
   // 3. Finance
-  { path: '/admin/requests', screen: 'requests', mod: 'finance', title: 'Payout Requests' },
-  { path: '/admin/requests/:id', screen: 'requestAudit', mod: 'finance', title: 'Kiểm Toán Yêu Cầu Rút' },
-  { path: '/admin/wallet-reviews', screen: 'walletReviews', mod: 'finance', title: 'Duyệt Ví On-Chain' },
-  { path: '/admin/transactions', screen: 'transactions', mod: 'finance', title: 'Giao Dịch' },
+  { path: '/admin/requests', screen: 'requests', mod: 'finance', title: 'Payout Requests', hidden: true },
+  { path: '/admin/requests/:id', screen: 'requestAudit', mod: 'finance', title: 'Kiểm Toán Yêu Cầu Rút', hidden: true },
+  { path: '/admin/wallet-reviews', screen: 'walletReviews', mod: 'finance', title: 'Duyệt Ví On-Chain', hidden: true },
+  { path: '/admin/transactions', screen: 'transactions', mod: 'finance', title: 'Giao Dịch', hidden: true },
   { path: '/admin/crypto-payouts', screen: 'cryptoPayouts', mod: 'finance', title: 'Duyệt Hoàn Phí Crypto', crypto: true },
   { path: '/admin/exness-turbo', screen: 'exnessTurbo', mod: 'finance', title: 'Exness Turbo' },
   { path: '/admin/affiliate-import', screen: 'affiliateImport', mod: 'finance', title: 'Affiliate Import' },
