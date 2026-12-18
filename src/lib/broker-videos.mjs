@@ -8,11 +8,13 @@ import { bt } from './broker-i18n.mjs';
 // src/data/<code>/ui-brokers.json ("video.<broker>.<client|ib>.<id>"); sw = the "switch your IB partner" video.
 const GUIDES = {
   exness: {
-    client: [{ id: 'f8z331KGI2Q' }, { id: 'Wrn13rCg8dk' }, { id: '-zed6CAAxt4' }, { id: 'IxT7Qvn8fDs' }, { id: 'HwzJhi_Xo-g' }],
+    // + owner 2026-12-18: "check BackCom received" and "check the account was registered / moved under the BackComTrader code"
+    client: [{ id: 'f8z331KGI2Q' }, { id: 'Wrn13rCg8dk' }, { id: 'Ir0pWv_klh0' }, { id: 'S8U-6lkg_qE' }, { id: '-zed6CAAxt4' }, { id: 'IxT7Qvn8fDs' }, { id: 'HwzJhi_Xo-g' }],
     ib: [{ id: 'KmlZz_2G_8U' }, { id: 'DimWeVRkeBY', sw: true }],
   },
   xm: {
-    client: [{ id: 'tHps9eGJyqU' }, { id: 'P61A0EHDvlM' }, { id: '4ogZRPx44I4' }],
+    // + owner 2026-12-18: check the account was registered / moved under the BackComTrader code
+    client: [{ id: 'tHps9eGJyqU' }, { id: 'P61A0EHDvlM' }, { id: 'VaCmZQ5ypGs' }, { id: '4ogZRPx44I4' }],
     ib: [],
   },
   // owner's list 2026-12-13: the first two cover customers (Backcom) and IB partners alike
