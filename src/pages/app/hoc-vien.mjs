@@ -20,6 +20,7 @@ const JS = ['/assets/js/app/hoc-vien.js'];
 
 export const S = {
   vi: {
+    soon: 'Khóa học mới đang được biên soạn và sẽ sớm có mặt tại đây.',
     title: 'Học viện', h1: 'Học viện BackComTrader', sub: 'Lộ trình học giao dịch CFD miễn phí: từ an toàn, mở tài khoản và đặt lệnh trên MT5 đến phân tích kỹ thuật và chiến lược.',
     chapters: 'chương', lessons: 'bài học', free: 'Miễn phí', start: 'Bắt đầu học', resume: 'Học tiếp', review: 'Xem lại từ đầu',
     done_of: '{x}/{n} bài hoàn thành', all: 'Tất cả', lesson: 'Bài', back_home: 'Học viện', toc: 'Nội dung lộ trình', filter: 'Lọc theo chương',
@@ -31,6 +32,7 @@ export const S = {
     all_done: 'Bạn đã hoàn thành lộ trình này!', note: '', lessons_of: '{n} bài', min: 'phút', questions: 'câu hỏi',
   },
   en: {
+    soon: 'A new course is being prepared and will be available here soon.',
     title: 'Academy', h1: 'BackComTrader Academy', sub: 'Free CFD trading courses: safety, opening an account and placing orders on MT5, then technical analysis and strategy.',
     chapters: 'chapters', lessons: 'lessons', free: 'Free', start: 'Start learning', resume: 'Continue', review: 'Start over',
     done_of: '{x}/{n} lessons completed', all: 'All', lesson: 'Lesson', back_home: 'Academy', toc: 'Course contents', filter: 'Filter by chapter',
@@ -68,7 +70,7 @@ function home(lang, courses) {
 <header class="hv-head"><p class="hv-eyebrow">${icon('academy')}${esc(s.title)}</p><h1 class="hv-h1">${esc(s.h1)}</h1><p class="hv-sub">${esc(s.sub)}</p></header>
 ${note(s)}
 <!--BCT-EDITORIAL-CATALOG-->
-<div class="hv-courses">${cards}</div>
+${courses.length ? `<div class="hv-courses">${cards}</div>` : `<p class="hv-note">${icon('book')}<span>${esc(s.soon)}</span></p>`}
 ${dataBlob(courses, lang)}
 </div>`;
 }
@@ -183,8 +185,9 @@ ${dataBlob(courses, lang)}
 // ------------------------------------------------------------------------------------------------ build
 export default async (ctx) => {
   const idx = read('index.json');
-  // Owner 2026-12-03: only the first course is published; add slugs here to bring the others back.
-  const SHOW = new Set(['lo-trinh-cfd-co-ban']);
+  // Owner 2026-12-03: only the first course was published. Owner 2026-12-18: unpublished it (a new course is being written);
+  // add slugs here to publish a course (the data files stay in src/data/academy).
+  const SHOW = new Set([]);
   const courses = idx.courses.filter((c) => SHOW.has(c.slug));
   const out = [];
   const page = (lang, path, title, body, description = '') => appPage(ctx, { wrap: false, lang, path, title, description, body, css: CSS, modules: JS, bodyClass: 'hv-page' });
