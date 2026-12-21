@@ -1409,8 +1409,12 @@ ${manage ? '<div class="sig-pk-list"></div>' : ''}<div class="sig-pk-cands"></di
       crosshair: { mode: LWC.CrosshairMode.Normal }, rightPriceScale: { scaleMargins: { top: 0.05, bottom: volumeShown ? 0.25 : 0.08 } },
       timeScale: { timeVisible: VIEW_INTERVALS[chartInterval][0] < 86400, secondsVisible: false, rightOffset: 6, tickMarkFormatter: (t, type) => { const d = localDate(t); return type <= 2 ? `${P(d.getDate())}/${P(d.getMonth() + 1)}` : `${P(d.getHours())}:${P(d.getMinutes())}`; } },
       localization: { timeFormatter: (t) => { const d = localDate(t); return `${P(d.getDate())}/${P(d.getMonth() + 1)} ${P(d.getHours())}:${P(d.getMinutes())}`; }, priceFormatter: (p) => C.fmtNum(p, p >= 1000 ? 2 : p >= 1 ? 3 : 6) },
-      handleScroll: { vertTouchDrag: window.innerWidth >= 700 }, handleScale: { axisPressedMouseMove: { price: window.innerWidth >= 700, time: true } },
+      handleScroll: { vertTouchDrag: window.innerWidth >= 700 }, handleScale: { axisPressedMouseMove: { price: true, time: true }, axisDoubleClickReset: { price: true, time: true } },
     });
+    // Phones: a vertical swipe on the chart scrolls the page, but a swipe that starts on the price ruler drags the price scale (as on the Chart tab).
+    if (box._axisTouch) box.removeEventListener('touchstart', box._axisTouch, true);
+    box._axisTouch = (e) => { const t = e.touches && e.touches[0]; if (!t) return; const w = chart.priceScale('right').width(); chart.applyOptions({ handleScroll: { vertTouchDrag: window.innerWidth >= 700 || t.clientX >= box.getBoundingClientRect().right - w } }); };
+    box.addEventListener('touchstart', box._axisTouch, { capture: true, passive: true });
     series = chart.addSeries(LWC.CandlestickSeries, { borderVisible: false, priceLineVisible: true, lastValueVisible: true });
     vol = chart.addSeries(LWC.HistogramSeries, { priceScaleId: 'vol', priceFormat: { type: 'volume' }, lastValueVisible: false, priceLineVisible: false, visible: volumeShown });
     chart.priceScale('vol').applyOptions({ scaleMargins: { top: 0.8, bottom: 0 } });

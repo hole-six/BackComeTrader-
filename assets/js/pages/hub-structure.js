@@ -533,8 +533,12 @@
       autoSize: true, layout: { attributionLogo: true, fontFamily: 'Inter, "Be Vietnam Pro", system-ui, sans-serif', fontSize: 11, panes: { separatorColor: cssv('--color-hairline') } },
       crosshair: { mode: LWC.CrosshairMode.Normal }, timeScale: { timeVisible: true, secondsVisible: false, rightOffset: 8, tickMarkFormatter: (t, type) => { const d = new Date(t * 1000); return type <= 2 ? `${P(d.getDate())}/${P(d.getMonth() + 1)}` : `${P(d.getHours())}:${P(d.getMinutes())}`; } },
       localization: { timeFormatter: (t) => { const d = new Date(t * 1000); return `${P(d.getDate())}/${P(d.getMonth() + 1)} ${P(d.getHours())}:${P(d.getMinutes())}`; } },
-      handleScroll: { vertTouchDrag: window.innerWidth >= 700 }, handleScale: { axisPressedMouseMove: { price: window.innerWidth >= 700, time: true } },
+      handleScroll: { vertTouchDrag: window.innerWidth >= 700 }, handleScale: { axisPressedMouseMove: { price: true, time: true }, axisDoubleClickReset: { price: true, time: true } },
     });
+    // Phones: a vertical swipe on the chart scrolls the page, but a swipe that starts on the price ruler drags the price scale (as on the Chart tab).
+    if (box._axisTouch) box.removeEventListener('touchstart', box._axisTouch, true);
+    box._axisTouch = (e) => { const t = e.touches && e.touches[0]; if (!t) return; const w = ch.priceScale('right').width(); ch.applyOptions({ handleScroll: { vertTouchDrag: window.innerWidth >= 700 || t.clientX >= box.getBoundingClientRect().right - w } }); };
+    box.addEventListener('touchstart', box._axisTouch, { capture: true, passive: true });
     R.chart = ch;
     R.candle = ch.addSeries(LWC.CandlestickSeries, { borderVisible: false, priceLineVisible: true });
     R.liqvol = ch.addSeries(LWC.HistogramSeries, { priceScaleId: 'liqvol', lastValueVisible: false, priceLineVisible: false, priceFormat: { type: 'custom', formatter: (v) => K.usd(v) } });
