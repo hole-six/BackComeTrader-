@@ -37,6 +37,7 @@ const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 // exness-api.com documents client_uid as "first eight characters" in the rewards / accounts / affiliation answers, but the
 // live API returns the full 36-character UID there and in the Clients report. Compare UIDs by prefix so either length matches.
 const UID_PREFIX = (a, b) => `(${a} = ${b} OR (length(${b}) >= 8 AND length(${a}) > length(${b}) AND substr(${a}, 1, length(${b})) = ${b}) OR (length(${a}) >= 8 AND length(${b}) > length(${a}) AND substr(${b}, 1, length(${a})) = ${a}))`;
+const CLIENT_REFRESH_MS = 3 * 3_600_000; // full Clients report re-read (live lots / reward per client)
 const LOOKBACK = 2; // days re-read before the cursor by the daily job (late report rows)
 
 export const utcDay = (ms) => new Date(ms).toISOString().slice(0, 10);
@@ -401,8 +402,10 @@ export class ExnessSync {
   async pullClients() {
     const t = this.app.now();
     const st = this.state();
-    // the first pull lists every client under the partner account (once); later ones only new registrations
-    const regFrom = st.clients_all ? (st.clients_cursor || utcDay(t - 30 * DAY)) : null;
+    // a full pull lists every client under the partner account with its CURRENT volume_lots / reward_usd (those totals keep
+    // growing, so they are re-read every 3 hours); in between only new registrations are pulled
+    const full = !st.clients_all || !st.clients_full_at || t - st.clients_full_at >= CLIENT_REFRESH_MS;
+    const regFrom = full ? null : (st.clients_cursor || utcDay(t - 30 * DAY));
     const rows = await this.client.clients({ regFrom });
     let fresh = 0;
     const ins = this.db.prepare(`INSERT INTO exness_clients (client_uid, reg_date, country, info, first_seen_at, updated_at) VALUES (?,?,?,?,?,?)
@@ -414,8 +417,27 @@ export class ExnessSync {
         if (!had) fresh++;
       }
     });
-    this.saveState({ clients_cursor: utcDay(t - DAY), clients_all: true });
+    this.saveState({ clients_cursor: utcDay(t - DAY), clients_all: true, ...(full ? { clients_full_at: t } : {}) });
     return fresh;
+  }
+
+  /**
+   * Real trading numbers of one web user from the Exness API (admin user page): lots and the reward Exness pays us (Clients
+   * report, refreshed every 3 h) and what Exness itself already paid back to the customer's accounts (autorebates).
+   * Null when no Exness client is matched to the user.
+   */
+  userStats(userId) {
+    const clients = this.db.prepare('SELECT client_uid, info, updated_at FROM exness_clients WHERE matched_user_id = ?').all(userId);
+    if (!clients.length) return null;
+    let lots = 0, reward = 0, updated = 0, paid = 0;
+    const rb = this.db.prepare(`SELECT COALESCE(SUM(paid_cents), 0) AS c FROM exness_broker_rebates WHERE ${UID_PREFIX('client_uid', ':uid')}`);
+    for (const c of clients) {
+      let info = {}; try { info = JSON.parse(c.info) || {}; } catch { /* keep {} */ }
+      lots += Number(info.volume_lots) || 0; reward += Number(info.reward_usd) || 0; updated = Math.max(updated, c.updated_at || 0);
+      paid += Number(rb.get({ uid: c.client_uid }).c) || 0;
+    }
+    const r2 = (n) => Math.round(n * 100) / 100;
+    return { clients: clients.length, lots: r2(lots), reward_usd: r2(reward), paid_by_exness_usd: r2(paid / 100), updated_at: updated ? iso(updated) : null };
   }
 
   usersToCheck(limit, recentWindowMs) {

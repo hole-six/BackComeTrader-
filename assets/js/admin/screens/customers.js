@@ -107,6 +107,11 @@ async function userDetail(u0, table) {
 ${detail.email_verified ? '' : `<p class="ad-xs ad-muted">${L('Khách chưa xác minh email: quyền chỉ có hiệu lực sau khi khách xác minh.', 'E-mail not verified yet: the access works once the customer verifies it.')}</p>`}
 <h3>${L('Tài khoản sàn', 'Broker accounts')}</h3>
 ${detail.accounts.length ? `<ul>${detail.accounts.map((account) => `<li>${esc(account.name)} · ${esc(account.account)} · ${badge(account.status)} · ${fmt.usdt(account.rebate_earned_cents)}</li>`).join('')}</ul>` : `<p class="ad-muted">${L('Khách chưa liên kết tài khoản sàn.', 'The customer has no linked broker account.')}</p>`}
+${detail.exness ? `<h3>${L('Giao dịch thật tại Exness', 'Real trading at Exness')}</h3>
+<dl class="ad-kv"><dt>${L('Tổng lot', 'Total lots')}</dt><dd><b>${esc(Number(detail.exness.lots).toLocaleString(L('vi-VN', 'en-US'), { maximumFractionDigits: 2 }))}</b></dd>
+<dt>${L('Exness đã tự hoàn cho khách', 'Already paid back by Exness')}</dt><dd>${fmt.usdt(Math.round(detail.exness.paid_by_exness_usd * 100))}</dd>
+<dt>${L('Hoa hồng Exness trả BackComTrader', 'Commission Exness pays BackComTrader')}</dt><dd>${fmt.usdt(Math.round(detail.exness.reward_usd * 100))}</dd></dl>
+<p class="ad-xs ad-muted">${L('Số liệu lấy trực tiếp từ API Exness, làm mới mỗi 3 giờ', 'Read from the Exness API, refreshed every 3 hours')}${detail.exness.updated_at ? ` · ${esc(String(detail.exness.updated_at).slice(0, 16).replace('T', ' '))} UTC` : ''}</p>` : ''}
 <h3>${L('Hỗ trợ gần đây', 'Recent support')}</h3>
 ${detail.tickets.length ? `<ul>${detail.tickets.map((ticket) => `<li><a class="ad-link" data-customer-nav href="${adminHref(`/admin/tickets/${ticket.id}`)}">${esc(ticket.subject)}</a> · ${badge(ticket.status)}</li>`).join('')}</ul>` : `<p class="ad-muted">${L('Chưa có yêu cầu hỗ trợ.', 'There are no support tickets.')}</p>`}</div>`
     : `<p class="ad-muted">${L('Chưa có dữ liệu dịch vụ.', 'Service data is unavailable.')}</p>`; };

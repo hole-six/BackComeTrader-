@@ -194,8 +194,9 @@ export function registerAdminCoreRoutes(route, app) {
       f.rebate_earned_cents, f.trading_lots FROM user_forex_exchanges f JOIN exchanges e ON e.id = f.exchange_id
       WHERE f.user_id = ? ORDER BY f.updated_at DESC, f.id DESC`).all(u.id).filter((row) => app.venues.has(row.broker));
     const tickets = P('SELECT id, subject, status FROM tickets WHERE user_id = ? ORDER BY updated_at DESC, id DESC LIMIT 5').all(u.id);
+    const exness = app.exness?.configured ? app.exness.userStats(u.id) : null; // live Exness API numbers (lots, reward, paid by Exness)
     ok(ctx.res, { ...adminUser(u), wallet: { id: w.id, balance: fmt(w.balance_cents), hold: fmt(w.hold_cents) }, points: app.rewards.points(u.id),
-      service: { accounts, tickets, ib_status: access.ib?.status ?? null,
+      service: { accounts, exness, tickets, ib_status: access.ib?.status ?? null,
         resources: u.status === 'active' && app.botEa.resourceAccess(u), training: u.status === 'active' && app.botEa.trainingAccess(u), grant: app.botEa.grant(u.id), email_verified: Boolean(u.email_verified_at) },
       referrals_count: P('SELECT COUNT(*) AS n FROM users WHERE referred_by = ?').get(u.id).n });
   });

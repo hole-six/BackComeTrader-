@@ -347,8 +347,12 @@ export function registerUserRoutes(route, app) {
   });
 
   // ---------------------------------------------------------------------------------------------- withdraw (+ e-mail OTP)
+  // Owner 2026-12-21: no withdrawals for now (the wallet only shows the balance; the money is paid straight to the customer's
+  // trading account). The screens are hidden, and this is the server-side lock: WITHDRAWALS_ENABLED=1 in api.env opens it again.
+  const withdrawalsOpen = () => /^(1|true|yes)$/i.test(String(app.config.env?.WITHDRAWALS_ENABLED || '').trim());
   const createWithdrawDraft = async (ctx) => {
     const u = requireVerified(ctx);
+    if (!withdrawalsOpen()) throw new HttpError(403, 'withdrawals_disabled');
     const b = await body(ctx);
     limit(app, `wd-req:${u.id}`, 10, 60 * MIN);
     if (b.type && b.type !== 'withdraw') throw new HttpError(422, 'validation_failed', { errors: { type: ['invalid'] } });
@@ -380,6 +384,7 @@ export function registerUserRoutes(route, app) {
 
   route('POST', '/api/user/withdraw/verify-otp', async (ctx) => {
     const u = requireVerified(ctx);
+    if (!withdrawalsOpen()) throw new HttpError(403, 'withdrawals_disabled');
     const b = await body(ctx);
     limit(app, `wd-otp:${u.id}`, 10, 15 * MIN);
     const d = P('SELECT * FROM withdraw_drafts WHERE user_id = ? AND transaction_id IS NULL ORDER BY id DESC LIMIT 1').get(u.id);

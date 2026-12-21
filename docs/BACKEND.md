@@ -113,6 +113,7 @@ Read from `/etc/backcomtrader/api.env` (server) or `server/.env` (dev). Real env
 | `JOBS` | `true` | `false` disables the scheduler |
 | `API_RATE_LIMIT_PER_MIN` | `600` | Global per-IP limit for `/api/*` |
 | Partner API keys | empty | See "Partner-API connectors" below |
+| `WITHDRAWALS_ENABLED` | empty (locked) | Owner 2026-12-21: no withdrawals for now. Without `1`, `POST /api/user/payout-requests`, `/api/user/transactions` and `/api/user/withdraw/verify-otp` answer 403 `withdrawals_disabled`. The wallet still shows balances (crediting from the Exness sync is allowed). |
 
 Optional: `HOST` (default `127.0.0.1`), `TRUST_PROXY` (default `true`, loopback only), `STATIC_DIR` (dev only: also
 serve `dist/`), `CONFIG_FILE` (explicit env-file path).

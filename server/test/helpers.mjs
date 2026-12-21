@@ -131,6 +131,7 @@ export async function startApp({ env = {}, google = true, smtp = true } = {}) {
     SESSION_SECRET: 'test-secret-'.padEnd(64, 'x'),
     DB_PATH: ':memory:',
     ADMIN_EMAILS: 'admin@example.com, boss@example.com',
+    WITHDRAWALS_ENABLED: '1', // production keeps withdrawals locked (routes/user.mjs); the withdrawal suites run with them open
     ...(google ? {
       GOOGLE_CLIENT_ID: CLIENT_ID, GOOGLE_CLIENT_SECRET: 'test-secret',
       GOOGLE_TOKEN_URL: g.base + '/token', GOOGLE_JWKS_URL: g.base + '/jwks',
