@@ -273,6 +273,8 @@
 
 - **Customer referral hidden (owner 2026-12-21):** "giới thiệu khách" / referral code is gone from the app UI: menu item, /referral (now a redirect to the dashboard), dashboard shortcut, banner and "next step", the code card in Settings, and the visible code field on sign-up (a hidden field still takes ?ref= / ?referral_code=). The API, stored codes and the personal XM / Vantage links stay on the server, so it can be switched back on. Customers also see no refund amounts on the broker check, the CFD accounts page or the dashboard broker cards: they only check whether their account is under our link.
 
+- **Referral also closed on the public site (owner 2026-12-21):** the footer link "Chương Trình Giới Thiệu" is gone in all 28 languages, /vi/chuong-trinh-gioi-thieu and /en/refer-a-friend (and the other languages) are noindex redirect stubs to the partner page, and the "referral vs partner" block of the partner page is removed. The CFD accounts page (/app/rebates/forex) no longer lists lots, volume or refund amounts (only the connection state); the per-account detail page is unchanged.
+
 - **Announcement banner (owner 2026-12-03):** one admin-written programme / promotion notice ("Thông Báo Tổng",
   /admin/announcements, permission campaigns.write, audit-logged) shown as a centred card (phone: bottom sheet) over a
   blurred backdrop when people open the site or the app, only between its start and end (Vietnam time in the admin,

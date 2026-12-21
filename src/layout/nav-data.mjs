@@ -605,10 +605,6 @@ const FOOTER_EN = {
       "href": "/en/lamboea"
      },
      {
-      "label": "Referral Program",
-      "href": "/en/refer-a-friend"
-     },
-     {
       "label": "VIP/Whale Perks",
       "href": "/en/vip"
      },

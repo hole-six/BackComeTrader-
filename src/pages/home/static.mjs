@@ -118,6 +118,13 @@ export default async function (ctx) {
       const d = data(ctx, lang, key); if (!d) continue;
       await guardLang(lang, `static/${key}`, async () => {
       const url = PAGES[key][lang]; const m = meta(ctx, lang, key);
+      if (key === 'referral') { // owner 2026-12-21: the customer referral programme is closed; the old URL goes to the partner page
+        const to = (PAGES.partner && (PAGES.partner[lang] || PAGES.partner.en)) || '/en/partner';
+        out.push({ url, html: ctx.renderPage({ lang, url, title: 'BackComTrader', description: '', chrome: 'none', bodyClass: 'ap-public', css: [], js: [],
+          head: `<meta name="robots" content="noindex, nofollow"><meta http-equiv="refresh" content="0;url=${to}">`,
+          body: `<script>location.replace(${JSON.stringify(to)})</script><p style="padding:2rem;font-family:sans-serif"><a href="${to}">${to}</a></p>` }) });
+        return;
+      }
       if (isHiddenPath(url)) return; // crypto referral codes: not built while no exchange is supported (src/config/brokers.mjs)
       let html = wire(key, lang, localize(d.html), ctx);
       if (key === 'partner') {
@@ -310,7 +317,7 @@ function v3Partner(html, lang) {
   const logos = take(html, 'section.st-sec-10');
   const secs = findAll(html, 'section.st-sec-2').map((n) => n.outer);
   const by = (id) => need(secs.find((s) => s.includes(`id="${id}"`)), id);
-  const who = by('pt-who'); const get = by('pt-get'); const how = by('pt-how'); const vs = by('pt-vs'); const form = by('pt-form');
+  const who = by('pt-who'); const get = by('pt-get'); const how = by('pt-how'); const form = by('pt-form');
   const faq = take(html, 'section.st-sec-11'); const exch = take(html, 'section.st-sec-7');
   const ctas = kids(inner(take(h, '.bc-pt-cta'))).map((n) => n.outer);
   const ibGuides = `<a class="v3-link" href="#exness-ib-videos">${esc(homeT(lang)('static.ib.videos'))}</a>`;
@@ -324,13 +331,11 @@ function v3Partner(html, lang) {
   const s3 = sec(head(3, lab(lang, 'partner', 'how'), take(how, 'h2')) + addCls(take(how, 'ol'), 'sv3-tl sv3-tl--4'), { attrs: attrsOf(how), cls: 'sv3-how' });
   // IB blocks per broker (menu Đối tác > Exness / Vantage / XM opens each)
   const ibExness = sec(ibBlock('exness', lang) + exnessVideos(lang, { partnersOnly: true }) + ibBlock('vantage', lang) + brokerVideos('vantage', lang, { partnersOnly: true }) + ibBlock('xm', lang), { cls: 'sv3-ibex' });
-  // 04 duel (S11): referral (dim) vs partner programme (gold), VS medallion
-  const d = kids(inner(take(vs, '.st-grid-19'))).map((n) => n.outer);
-  const s4 = sec(head(4, lab(lang, 'partner', 'vs'), take(vs, 'h2'), leadv(opt(vs, 'p.st-text-25'))) + `<div class="sv3-duel">${addCls(d[0], 'sv3-duel__a')}<span class="sv3-duel__vs" aria-hidden="true">VS</span>${addCls(d[1], 'v3-panel--gold sv3-duel__b')}</div>`, { attrs: attrsOf(vs), band: true, cls: 'sv3-vs' });
-  const s5 = sec(`<div class="v3-head sv3-head">${kick(5, lab(lang, 'partner', 'form'))}</div>${addCls(take(form, '.st-card-27'), 'v3-panel sv3-formcard')}`, { attrs: keepAttrs(find(form, 'section').open), cls: 'sv3-form' });
+  // (the 04 "referral vs partner" duel was removed with the referral programme, owner 2026-12-21)
+  const s5 = sec(`<div class="v3-head sv3-head">${kick(4, lab(lang, 'partner', 'form'))}</div>${addCls(take(form, '.st-card-27'), 'v3-panel sv3-formcard')}`, { attrs: keepAttrs(find(form, 'section').open), cls: 'sv3-form' });
   const fHead = kids(inner(faq))[0].outer;
-  const s6 = sec(head(6, lab(lang, 'partner', 'faq'), take(fHead, 'h2'), leadv(opt(fHead, 'p'))) + `<div class="sv3-pane"><div class="sv3-pane__main sv3-faq">${take(faq, '.st-row-21')}</div><div class="sv3-pane__rail"><div class="v3-panel sv3-help sv3-sticky">${mus('bc-ic-partner-256', 88, '', 'sv3-help__ic')}${addCls(exch, 'sv3-help__exch')}</div></div></div>`, { attrs: attrsOf(faq), cls: 'sv3-faqsec' });
-  return `<div class="sv3-page bc-partner">${top}${ibExness}${s1}${s2}${s3}${s4}${s5}${s6}</div>`;
+  const s6 = sec(head(5, lab(lang, 'partner', 'faq'), take(fHead, 'h2'), leadv(opt(fHead, 'p'))) + `<div class="sv3-pane"><div class="sv3-pane__main sv3-faq">${take(faq, '.st-row-21')}</div><div class="sv3-pane__rail"><div class="v3-panel sv3-help sv3-sticky">${mus('bc-ic-partner-256', 88, '', 'sv3-help__ic')}${addCls(exch, 'sv3-help__exch')}</div></div></div>`, { attrs: attrsOf(faq), cls: 'sv3-faqsec' });
+  return `<div class="sv3-page bc-partner">${top}${ibExness}${s1}${s2}${s3}${s5}${s6}</div>`;
 }
 
 // ---------------------------------------------------------------- community
