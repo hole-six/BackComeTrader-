@@ -4,10 +4,11 @@
  * Router contract: export init(root?) -> cleanup and cleanup(); the module also runs itself on a direct page load.
  * init is idempotent per root, so a client router that imports this module and then calls init() does not double-wire.
  */
-import { api, lang, registerMock } from './api.js';
+import { api, lang, registerMock, appHref } from './api.js';
 import { ready } from './shell.js';
 
 // Demo mode (static host without the API): always the locked state, never a link.
+registerMock('GET', '/api/user/indicators', async () => ({ data: { partner: false, email_verified: true, items: [], links: {} } }));
 registerMock('GET', '/api/user/bot-ea', async () => ({ data: { eligible: false, reasons: { broker_approved: [], ib_approved: false }, ib_request: null, brokers: ['exness', 'xm', 'vantage'] } }));
 registerMock('POST', '/api/user/bot-ea/ib-request', async ({ body }) => ({ status: 201, data: { id: 1, broker: body.broker, ib_account: body.ib_account, note: body.note || null, status: 'pending', reject_reason: null, created_at: new Date().toISOString() } }));
 
@@ -120,10 +121,30 @@ export async function init(rootArg) {
     paintAct(vm);
   }
 
+  // Download list: every library item tagged "Bot EA" (Admin → Chỉ báo & Bot EA, Loại = Bot EA), so a new bot appears here by itself.
+  let botsLoaded = false;
+  async function paintBots() {
+    const grid = $('[data-botea-dl-grid]');
+    if (!grid || botsLoaded) return;
+    botsLoaded = true;
+    let r; try { r = await api.get('/api/user/indicators'); } catch (e) { r = null; }
+    const items = ((r && r.data && r.data.items) || []).filter((i) => (i.tags || []).some((tg) => String(tg).toLowerCase() === 'bot ea'));
+    const vi = lang === 'vi';
+    if (!items.length) { botsLoaded = false; const d = $('[data-botea-dl]'); if (d) d.hidden = true; return; }
+    const esc2 = (x) => String(x == null ? '' : x).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    grid.innerHTML = items.map((i) => {
+      const c = (i.content && (vi ? i.content.vi : (i.content.en && i.content.en.summary ? i.content.en : i.content.vi))) || {};
+      const name = (vi ? i.name : i.name_en || i.name) || '';
+      const short = i.short_name || name;
+      return '<a class="be-dl-card" href="' + esc2(appHref('/chi-bao') + '#' + i.slug) + '" data-track="cta_click" data-track-id="botea_dl_' + esc2(i.slug) + '"><span class="be-dl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M4.5 19.5h15"/></svg></span><span class="be-dl-b"><span class="be-dl-t">' + esc2(short) + (i.version ? ' <span class="be-dl-v">v' + esc2(i.version) + '</span>' : '') + '</span><span class="be-dl-d">' + esc2(c.summary || '') + '</span><span class="be-dl-go">' + esc2(S.dlCta || '') + '</span></span></a>';
+    }).join('');
+  }
+
   // Activation box: only for eligible users. Form when there is no request or the last one was rejected.
   function paintAct(vm) {
     act.hidden = !vm.eligible;
     if (dl) dl.hidden = !vm.eligible;
+    if (vm.eligible) paintBots();
     if (!vm.eligible) return;
     const a = vm.activation;
     const show = (cls, ic, t, d) => { actState.className = `be-ib-state ${cls}`; actState.innerHTML = `${ic}<div><p class="be-ib-state-t">${esc(t)}</p><p class="be-ib-state-d">${esc(d)}</p></div>`; actState.hidden = false; };

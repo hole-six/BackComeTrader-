@@ -14,6 +14,7 @@ import { $, $$, esc, L, adminHref, dateTime, num } from '../core.js';
 import { api, refreshSession } from '../api.js';
 import { badge, confirm, errorBox, icon, openDialog, pageHeader, toast, toastErr } from '../ui.js';
 import { renderMd } from '../../app/indicator-md.js';
+import { docxToMarkdown } from '../docx-md.js';
 
 const EP = '/api/admin/indicators';
 const MAX = 20 * 1024 * 1024;
@@ -135,14 +136,15 @@ export async function indicators(ctx) {
   const { el } = ctx;
   let tab = ['MT5', 'MT4'].includes(String(ctx.query?.get?.('platform') || '').toUpperCase()) ? String(ctx.query.get('platform')).toUpperCase() : '';
   el.innerHTML = pageHeader({
-    title: L('Chỉ báo', 'Indicators'),
-    desc: L('Thư viện chỉ báo MT4/MT5 cho thành viên tải miễn phí (trang App → Chỉ báo, trang công khai /vi/chi-bao).', 'The MT4/MT5 indicator library members download for free (app → Indicators, public page /en/indicators).'),
+    title: L('Chỉ báo & Bot EA', 'Indicators & Bot EAs'),
+    desc: L('Thư viện chỉ báo và Bot EA MT4/MT5 (thêm bot mới ở đây: chọn Loại = Bot EA). Thư viện chỉ báo MT4/MT5 cho thành viên tải miễn phí (trang App → Chỉ báo, trang công khai /vi/chi-bao).', 'The MT4/MT5 indicator library members download for free (app → Indicators, public page /en/indicators).'),
     actions: `<a class="ad-btn-2" href="/vi/chi-bao" target="_blank" rel="noopener">${icon('external')}${L('Xem trang công khai', 'View public page')}</a>`,
   }) + `<section class="ad-card ad-ind-quick" aria-labelledby="ind-add-t">
-  <header class="ad-card-h"><div><h2 class="ad-card-t" id="ind-add-t">${icon('plus')} ${L('Thêm chỉ báo', 'Add an indicator')}</h2><p class="ad-card-s">${L('Nhập tên, rồi điền khối MT5 và / hoặc MT4: mỗi khối có link YouTube và file riêng. Bấm Lưu là thành viên thấy ngay.', 'Enter the name, then fill the MT5 and / or MT4 block: each has its own YouTube link and file. Save and members see it at once.')}</p></div></header>
+  <header class="ad-card-h"><div><h2 class="ad-card-t" id="ind-add-t">${icon('plus')} ${L('Thêm chỉ báo / Bot EA', 'Add an indicator / Bot EA')}</h2><p class="ad-card-s">${L('Nhập tên, rồi điền khối MT5 và / hoặc MT4: mỗi khối có link YouTube và file riêng. Bấm Lưu là thành viên thấy ngay.', 'Enter the name, then fill the MT5 and / or MT4 block: each has its own YouTube link and file. Save and members see it at once.')}</p></div></header>
   <form class="ad-card-b ad-form ad-ind-form" data-add novalidate>
     <div class="ad-ind-steps">
-      <div class="ad-ind-step"><span class="ad-ind-n">1</span>${field(L('Tên chỉ báo', 'Indicator name') + ' *', `<input class="ad-input" name="name" maxlength="200" required placeholder="${L('VD: Supply Demand XAUUSD: Chỉ Báo Tự Vẽ Vùng Cung Cầu Đa Khung', 'e.g. Supply Demand XAUUSD: Multi-Timeframe Zones')}">`)}</div>
+      <div class="ad-ind-step"><span class="ad-ind-n">0</span>${field(L('Loại', 'Type'), `<select class="ad-input" name="kind"><option value="indicator">${L('Chỉ báo', 'Indicator')}</option><option value="ea">${L('Bot EA (hiện ở trang Bot EA, chỉ đối tác tải)', 'Bot EA (listed on the Bot EA page, partners download)')}</option></select>`, L('Chọn Bot EA: tự gắn thẻ "Bot EA", đặt quyền xem "Đánh dấu đối tác" (ẩn hướng dẫn với người ngoài) và dùng mẫu cài đặt cho EA.', 'Bot EA: adds the "Bot EA" tag, sets the visibility to "Partner label" (guide hidden from outsiders) and uses the EA install template.'))}</div>
+      <div class="ad-ind-step"><span class="ad-ind-n">1</span>${field(L('Tên chỉ báo / Bot EA', 'Indicator / Bot EA name') + ' *', `<input class="ad-input" name="name" maxlength="200" required placeholder="${L('VD: Supply Demand XAUUSD: Chỉ Báo Tự Vẽ Vùng Cung Cầu Đa Khung', 'e.g. Supply Demand XAUUSD: Multi-Timeframe Zones')}">`)}</div>
       <div class="ad-ind-step"><span class="ad-ind-n">2</span><div class="ad-ind-blocks">${blockHtml('MT5')}${blockHtml('MT4')}</div></div>
     </div>
     <details class="ad-ind-more"><summary>${icon('chevronDown')}${L('Tuỳ chọn thêm (không bắt buộc): mô tả, ảnh bìa, thẻ, quyền xem', 'More options (optional): description, cover, tags, visibility')}</summary>
@@ -174,6 +176,8 @@ export async function indicators(ctx) {
   const tabsBox = $('[data-tabs]', el);
   let items = [];
 
+  // Bot EA: partners-only by default (the guide stays hidden from outsiders)
+  form.kind.addEventListener('change', () => { if (form.kind.value === 'ea') form.visibility.value = 'partners'; else if (form.visibility.value === 'partners') form.visibility.value = 'all'; });
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     msg.textContent = '';
@@ -194,9 +198,10 @@ export async function indicators(ctx) {
       if (b.version()) fd.set(`version_${k}`, b.version());
     }
     const v = (n) => (form[n] ? form[n].value.trim() : '');
+    const isEa = form.kind.value === 'ea';
     const extra = {
-      name_en: v('name_en'), author: v('author'), symbol: v('symbol'), tags: v('tags'), visibility: form.visibility.value, cover_url: v('cover_url'),
-      featured: form.featured.checked, content_vi: template('vi', v('summary_vi'), files), content_en: template('en', v('summary_en'), files),
+      name_en: v('name_en'), author: v('author'), symbol: v('symbol'), tags: withEaTag(v('tags'), isEa), visibility: form.visibility.value, cover_url: v('cover_url'),
+      featured: form.featured.checked, content_vi: template('vi', v('summary_vi'), files, isEa), content_en: template('en', v('summary_en'), files, isEa),
     };
     fd.set('data', JSON.stringify(extra));
     const btn = $('button[type=submit]', form); btn.disabled = true;
@@ -331,8 +336,41 @@ async function quickEdit(ctx, item, focus = '') {
 }
 
 
+/** Tags with the "Bot EA" tag added (the Bot EA page lists every library item that carries it). */
+const withEaTag = (tags, isEa) => { const list = String(tags || '').split(',').map((x) => x.trim()).filter(Boolean); if (isEa && !list.some((x) => x.toLowerCase() === 'bot ea')) list.unshift('Bot EA'); return list.join(', '); };
+
+/** Install steps of a Bot EA (Experts folder, WebRequest, Algo Trading). */
+function eaTemplate(lang, summary, files) {
+  const mt4 = files.length && files.every((f) => extOf(f.name) === 'ex4');
+  const P = mt4 ? 'MetaTrader 4' : 'MetaTrader 5'; const X = mt4 ? '.ex4' : '.ex5'; const Q = mt4 ? 'MQL4' : 'MQL5';
+  const vi = lang !== 'en';
+  return {
+    summary,
+    steps: (vi ? [
+      { title: 'Tải file bot', body: `Bấm nút tải (${X}) trên trang này.` },
+      { title: `Chép file vào ${P}`, body: `Trong ${P}, vào **File → Open Data Folder**, mở **${Q} → Experts** và dán file vào. Nhấn **Ctrl + N**, chuột phải **Expert Advisors → Refresh**.` },
+      { title: 'Cho phép bot kết nối kích hoạt', body: 'Vào **Tools → Options → Expert Advisors**, tích **Allow algorithmic trading** và **Allow WebRequest for listed URL**, thêm các địa chỉ mà hướng dẫn của bot yêu cầu.' },
+      { title: 'Gắn bot lên biểu đồ', body: 'Kéo bot từ Navigator thả vào biểu đồ, ở tab **Common** tích **Allow Algo Trading**, rồi bật nút **Algo Trading** (màu xanh).' },
+      { title: 'Kích hoạt tài khoản', body: 'Gửi số tài khoản MT5 ở trang Bot EA để admin kích hoạt, rồi kiểm tra tab **Experts** không báo lỗi.' },
+    ] : [
+      { title: 'Download the bot', body: `Press the download button (${X}) on this page.` },
+      { title: `Copy the file into ${P}`, body: `In ${P} choose **File → Open Data Folder**, open **${Q} → Experts** and paste the file. Press **Ctrl + N**, right-click **Expert Advisors → Refresh**.` },
+      { title: 'Let the bot reach its activation check', body: 'Open **Tools → Options → Expert Advisors**, tick **Allow algorithmic trading** and **Allow WebRequest for listed URL**, and add the addresses the bot guide asks for.' },
+      { title: 'Attach the bot to a chart', body: 'Drag the bot from the Navigator onto the chart, tick **Allow Algo Trading** on the **Common** tab, then turn on the **Algo Trading** button (green).' },
+      { title: 'Activate the account', body: 'Send your MT5 account number on the Bot EA page so an admin can activate it, then check that the **Experts** tab shows no error.' },
+    ]).map((s) => ({ ...s, image: '' })),
+    faq: vi
+      ? [{ q: 'Bot chạy trên điện thoại được không?', a: `Không. File \`${X}\` chỉ chạy trên **${P}** cài trên máy tính Windows hoặc VPS.` }]
+      : [{ q: 'Does it run on a phone?', a: `No. The \`${X}\` file only runs on **${P}** installed on a Windows PC or VPS.` }],
+    disclaimer: vi
+      ? '**Cảnh báo rủi ro.** Giao dịch CFD, vàng và tiền tệ có đòn bẩy, bạn có thể mất một phần hoặc toàn bộ vốn. EA là công cụ hỗ trợ, **không đảm bảo lợi nhuận**. Hãy chạy thử trên tài khoản demo trước.'
+      : '**Risk warning.** CFD, gold and currency trading is leveraged and you can lose some or all of your capital. An EA is a tool and **does not guarantee profit**. Try it on a demo account first.',
+  };
+}
+
 /** Default texts for a new item: a 6-step MT5/MT4 install guide, FAQ and risk note the admin can edit later. */
-function template(lang, summary, files) {
+function template(lang, summary, files, isEa = false) {
+  if (isEa) return eaTemplate(lang, summary, files);
   const mt4 = files.length && files.every((f) => extOf(f.name) === 'ex4');
   const P = mt4 ? 'MetaTrader 4' : 'MetaTrader 5'; const X = mt4 ? '.ex4' : '.ex5'; const Q = mt4 ? 'MQL4' : 'MQL5';
   if (lang === 'en') {
@@ -410,9 +448,10 @@ async function fileDialog(ctx, item, pf = 'MT5') {
 
 // ------------------------------------------------------------------------------------------------ full editor
 const MD_TOOLS = [['h', '## ', L('Tiêu đề', 'Heading')], ['b', '**', L('Đậm', 'Bold')], ['ul', '- ', L('Gạch đầu dòng', 'Bullet')], ['ol', '1. ', L('Danh sách số', 'Numbered')], ['a', 'link', L('Liên kết', 'Link')], ['img', 'img', L('Ảnh', 'Image')]];
-function mdField(name, label, value, rows = 6, hint = '') {
+function mdField(name, label, value, rows = 6, hint = '', docx = false) {
   return `<div class="ad-field ad-ind-md"><span class="ad-label">${label}</span>
     <div class="ad-ind-mdbar" role="toolbar" aria-label="${esc(label)}">${MD_TOOLS.map(([k, , t]) => `<button type="button" class="ad-btn-2 is-sm" data-md="${k}" title="${esc(t)}">${k === 'h' ? 'H' : k === 'b' ? '<b>B</b>' : k === 'ul' ? '•' : k === 'ol' ? '1.' : k === 'a' ? icon('link') : icon('photo')}</button>`).join('')}<button type="button" class="ad-btn-2 is-sm" data-md-prev>${icon('eye')}${L('Xem trước', 'Preview')}</button></div>
+    ${docx ? `<div class="ad-row" style="margin:.25rem 0"><button type="button" class="ad-btn-2 is-sm" data-docx>${icon('upload')}${L('Nhập từ file Word (.docx)', 'Import from a Word file (.docx)')}</button><span class="ad-xs ad-muted">${L('Chuyển file hướng dẫn Word thành văn bản có định dạng, rồi bạn sửa lại nếu cần.', 'Turns a Word guide into formatted text; edit it afterwards if needed.')}</span></div>` : ''}
     <textarea class="ad-textarea ad-mono" name="${name}" rows="${rows}">${esc(value || '')}</textarea>
     <div class="ad-ind-preview ib-md" data-prev hidden></div>${hint ? `<span class="ad-hint ad-xs ad-muted">${hint}</span>` : ''}</div>`;
 }
@@ -428,6 +467,20 @@ async function uploadImage() {
 }
 function wireMd(root) {
   root.addEventListener('click', async (e) => {
+    const dx = e.target.closest('[data-docx]');
+    if (dx) {
+      const box0 = dx.closest('.ad-ind-md'); const ta0 = $('textarea', box0);
+      const pick = document.createElement('input'); pick.type = 'file'; pick.accept = '.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+      const file = await new Promise((res) => { pick.onchange = () => res(pick.files[0] || null); pick.click(); });
+      if (!file) return;
+      if (file.size > 10 * 1024 * 1024) { toast(L('File Word tối đa 10 MB.', 'Word files up to 10 MB.'), 'err'); return; }
+      let r; try { r = await docxToMarkdown(await file.arrayBuffer()); } catch { toast(L('Không đọc được file. Hãy dùng file Word .docx.', 'Could not read the file. Use a Word .docx file.'), 'err'); return; }
+      if (!r.markdown) { toast(L('File không có nội dung.', 'The file has no text.'), 'err'); return; }
+      if (ta0.value.trim() && !(await confirm({ title: L('Thay nội dung hướng dẫn?', 'Replace the guide text?'), desc: L('Nội dung hiện tại sẽ bị thay bằng nội dung từ file Word.', 'The current text will be replaced by the Word file.'), tone: 'warn', confirmLabel: L('Thay', 'Replace') }))) return;
+      ta0.value = r.markdown; const pv0 = $('[data-prev]', box0); if (pv0 && !pv0.hidden) pv0.innerHTML = renderMd(ta0.value);
+      toast(L(`Đã nhập ${r.stats.headings} tiêu đề, ${r.stats.bullets} dòng, ${r.stats.tables} bảng (bảng thành danh sách). Hãy xem lại rồi bấm Lưu.`, `Imported ${r.stats.headings} headings, ${r.stats.bullets} bullets, ${r.stats.tables} tables (as lists). Review, then Save.`));
+      return;
+    }
     const b = e.target.closest('[data-md]'); const pv = e.target.closest('[data-md-prev]');
     const box = (b || pv) && (b || pv).closest('.ad-ind-md'); if (!box) return;
     const ta = $('textarea', box);
@@ -456,7 +509,7 @@ function langPanel(lang, c = {}) {
     ${field(L('Điểm nổi bật (mỗi dòng một ý, hiện dấu ✓ vàng)', 'Highlights (one per line, gold ✓ bullets)'), `<textarea class="ad-textarea" data-c="features" rows="4">${esc((c.features || []).join('\n'))}</textarea>`)}
     ${mdField(`about_${lang}`, L('Giới thiệu', 'About'), c.about, 6)}
     <div class="ad-field"><span class="ad-label">${L('Các bước cài đặt (dòng thời gian đánh số)', 'Install steps (numbered timeline)')}</span><ol class="ad-ind-reps" data-steps>${(c.steps || []).map(stepRow).join('')}</ol><button type="button" class="ad-btn-2 is-sm" data-add-step>${icon('plus')}${L('Thêm bước', 'Add a step')}</button></div>
-    ${mdField(`guide_${lang}`, L('Hướng dẫn sử dụng (khung thời gian, cách đọc, mẹo)', 'How to use (timeframes, reading, tips)'), c.guide, 10, L('## tạo tiêu đề mục, - tạo gạch đầu dòng.', '## makes a section heading, - makes a bullet.'))}
+    ${mdField(`guide_${lang}`, L('Hướng dẫn sử dụng (khung thời gian, cách đọc, mẹo)', 'How to use (timeframes, reading, tips)'), c.guide, 10, L('## tạo tiêu đề mục, - tạo gạch đầu dòng.', '## makes a section heading, - makes a bullet.'), true)}
     <div class="ad-field"><span class="ad-label">${L('Hỏi đáp (FAQ)', 'FAQ')}</span><ol class="ad-ind-reps" data-faqs>${(c.faq || []).map(faqRow).join('')}</ol><button type="button" class="ad-btn-2 is-sm" data-add-faq>${icon('plus')}${L('Thêm câu hỏi', 'Add a question')}</button></div>
     ${mdField(`disclaimer_${lang}`, L('Cảnh báo rủi ro', 'Risk warning'), c.disclaimer, 3)}
   </div>`;

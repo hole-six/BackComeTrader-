@@ -14,7 +14,7 @@ export async function botEa(ctx) {
   let view = ['eligible', 'requests'].includes(query.get('view')) ? query.get('view') : 'activations';
   let sheetUrl = null;
   let broker = '';
-  el.innerHTML = `${pageHeader({ title: L('Bot EA (Đối Tác)', 'Bot EA (Partners)'), desc: L('Duyệt yêu cầu kích hoạt Bot EA (số MT5), hồ sơ IB và xem khách đủ điều kiện. Khách có tài khoản giao dịch đã duyệt được dùng Bot EA.', 'Review Bot EA activation requests (MT5 numbers), IB applications and eligible customers. Customers with an approved trading account can use Bot EA.') })}
+  el.innerHTML = `${pageHeader({ title: L('Bot EA (Đối Tác)', 'Bot EA (Partners)'), desc: L('Duyệt yêu cầu kích hoạt Bot EA (số MT5), hồ sơ IB và xem khách đủ điều kiện. Khách có tài khoản giao dịch đã duyệt được dùng Bot EA.', 'Review Bot EA activation requests (MT5 numbers), IB applications and eligible customers. Customers with an approved trading account can use Bot EA.'), actions: `<a class="ad-btn-2" href="/admin/indicators" data-nav>${icon('plus')}${L('Thêm / sửa bot và hướng dẫn', 'Add / edit bots and guides')}</a>` })}
   <div class="ad-stack"><div class="ad-grid ad-g4 keep2" data-k></div><div data-set></div><div data-tabs></div><div data-bar></div><div data-t></div></div>`;
 
   // ---------------------------------------------------------------- KPIs

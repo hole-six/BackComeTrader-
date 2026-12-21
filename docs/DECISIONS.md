@@ -275,6 +275,8 @@
 
 - **Referral also closed on the public site (owner 2026-12-21):** the footer link "Chương Trình Giới Thiệu" is gone in all 28 languages, /vi/chuong-trinh-gioi-thieu and /en/refer-a-friend (and the other languages) are noindex redirect stubs to the partner page, and the "referral vs partner" block of the partner page is removed. The CFD accounts page (/app/rebates/forex) no longer lists lots, volume or refund amounts (only the connection state); the per-account detail page is unchanged.
 
+- **Adding Bot EAs without a developer (owner 2026-12-21):** a bot is a library item of type "Bot EA": Admin → Chỉ Báo & Bot EA → Thêm → Loại = Bot EA (adds the tag "Bot EA", visibility "Partner label", EA install-step template), upload the .ex5, then "Sửa chi tiết" for the guide (Markdown editor, or "Nhập từ file Word (.docx)" which converts a Word guide: assets/js/admin/docx-md.js, tables become lists, pictures are not imported). The Bot EA page lists every item tagged "Bot EA" for eligible partners (assets/js/app/bot-ea.js), so a new bot shows up by itself; new versions go through "Thay file". The two seeded bots (server/lib/bot-ea-seed.mjs) are ordinary items from then on.
+
 - **Announcement banner (owner 2026-12-03):** one admin-written programme / promotion notice ("Thông Báo Tổng",
   /admin/announcements, permission campaigns.write, audit-logged) shown as a centred card (phone: bottom sheet) over a
   blurred backdrop when people open the site or the app, only between its start and end (Vietnam time in the admin,

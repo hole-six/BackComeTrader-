@@ -107,6 +107,7 @@
 .be-dl-b { display: grid; gap: .25rem; min-width: 0; }
 .be-dl-t { font-size: .9375rem; font-weight: 800; color: var(--ap-text); }
 .be-dl-d { font-size: .8125rem; line-height: 1.25rem; color: var(--ap-g300); }
+.be-dl-v { font-size: .6875rem; font-weight: 700; color: var(--ap-pt); margin-left: .25rem; }
 .be-dl-go { font-size: .8125rem; font-weight: 700; color: var(--ap-pt); }
 .be-ack { display: flex; gap: .625rem; align-items: flex-start; font-size: .8125rem; line-height: 1.25rem; color: var(--ap-g300); cursor: pointer; }
 .be-ack input { flex: none; width: 1.125rem; height: 1.125rem; margin: .125rem 0 0; accent-color: rgb(var(--ap-p-rgb)); }
