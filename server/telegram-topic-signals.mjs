@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
 
-const markets = { gold: 'XAUUSD', silver: 'XAGUSD', btc: 'BTCUSD', wti: 'WTI (OIL)' };
+export const markets = { gold: 'XAUUSD', silver: 'XAGUSD', btc: 'BTCUSD', wti: 'WTI (OIL)' };
 const minute = 60_000;
 const vietnamTime = new Intl.DateTimeFormat('vi-VN', {
   timeZone: 'Asia/Ho_Chi_Minh', dateStyle: 'short', timeStyle: 'short',
@@ -59,7 +59,7 @@ export function deliverSignals(source, state, { chat, thread, now, send, log = c
   if (!pending) log.log(`Topic ${thread}: no new confirmed signals due`);
 }
 
-function sendTelegram(token, chat, thread, message) {
+export function sendTelegram(token, chat, thread, message) {
   const url = `https://api.telegram.org/bot${token}/sendMessage`;
   const payload = JSON.stringify({ chat_id: chat, message_thread_id: thread, text: message,
     link_preview_options: { is_disabled: true } });

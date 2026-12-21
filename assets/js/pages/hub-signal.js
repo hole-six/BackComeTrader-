@@ -886,6 +886,15 @@
   // fresh; otherwise the page computes the same engine on the raw public candles. Chart candles are always raw
   // Hyperliquid (perps) or Binance (spot) bars, the same feed the numbers are computed from.
   const ENGINE_V2 = 'bct-pivot-v2';
+  const LIVE_SIGNALS = new Set(['gold', 'silver', 'btc', 'wti']);
+  const currentSignals = () => M.srv('signals/live.json', 7 * 60000, 8500);
+  function liveSignalState(st, snapshot, asset) {
+    const row = snapshot?.engine === ENGINE_V2 ? snapshot.coins?.[asset.slug] : null;
+    if (!row || !Number.isFinite(row.through) || row.through < (st.through || 0)
+        || Date.now() - row.through > 7 * 60000 || !Array.isArray(row.g)) return st;
+    const g = row.g.length ? C.mergeHistory(st.g, row.g, row.g[0].t) : st.g;
+    return { ...st, ...row, g };
+  }
   const sparkOf = (d1) => { const dc = d1.map((b) => b.close); return { 7: dc.slice(-7), 30: dc.slice(-30), 365: C.downsample(dc.slice(-365), 52) }; };
   // light = the board's fallback: 2 000 × 15m + 1 500 × 5m bars give the same open state (checked on the reference
   // snapshot, GAP §Numeric parity); the asset page asks for the full 5 000-bar windows (longer history)
@@ -902,7 +911,10 @@
         if (!symbol) throw new Error('Unknown signal symbol ' + a.chart);
         a.hl = symbol.ref; a.name = symbol.name;
       }
-      const bundle = await M.srv('signals/bundle.json', 20 * 60000, force ? 1 : 30000);
+      const [bundle, confirmed] = await Promise.all([
+        M.srv('signals/bundle.json', 20 * 60000, force ? 1 : 30000),
+        LIVE_SIGNALS.has(a.slug) ? currentSignals() : null,
+      ]);
       const row = bundle && bundle.engine === ENGINE_V2 && bundle.coins && bundle.coins[a.slug];
       const [b1h, b1d] = await Promise.all([M.hlCandles(a.hl, '1h', 1500), M.hlCandles(a.hl, '1d', 400)]);
       if (!b1h.length) throw new Error('No hourly bars ' + a.hl);
@@ -917,6 +929,7 @@
       if (!st.sp || st.src === 'client') st.sp = C.perpSpark(b1h, b4h, b1d);
       st.prevClose = b1d.length > 1 ? b1d[b1d.length - 2].close : st.prevClose;
       st.p = b1h.length ? b1h[b1h.length - 1].close : st.p;
+      st = liveSignalState(st, confirmed, a);
       return { bars1h: b1h, bars1d: b1d, st };
     })();
     STATE[a.slug] = { at: Date.now(), p };
@@ -1552,6 +1565,18 @@ ${manage ? '<div class="sig-pk-list"></div>' : ''}<div class="sig-pk-cands"></di
     const now = Date.now(), next = Math.ceil((now + 1) / 900000) * 900000 + 5000;
     later(() => { if (!document.hidden) boot(true); scheduleBoundary(); }, next - now);
   }
+  async function refreshLiveSignal() {
+    const a = A, g = runGen;
+    if (!LIVE_SIGNALS.has(a.slug) || !data?.st) return;
+    const snapshot = await currentSignals();
+    if (A !== a || g !== runGen || !root?.isConnected || !data?.st) return;
+    const old = data.st;
+    const updated = liveSignalState(old, snapshot, a);
+    if (old.through === updated.through && old.stoppedAt === updated.stoppedAt) return;
+    data.st = updated;
+    if (old.nt !== updated.nt || old.n !== updated.n) paintChartData();
+    paintPanel();
+  }
   function onLiveBar(b) {
     if (!data || !series) return; const arr = data.bars1h, last = arr[arr.length - 1];
     if (last && b.time < last.time) return;
@@ -1650,9 +1675,9 @@ ${manage ? '<div class="sig-pk-list"></div>' : ''}<div class="sig-pk-cands"></di
   function paintPanel() { paintOpen(); paintHist(); }
   function paintOpen() {
     const box = root && root.querySelector('[data-pane-b="pos"]'); if (!box) return; const st = data && data.st;
-    const daily = data && data.daily, hasOpen = st && (daily ? st.n === 1 : st.n === 1 || st.n === 0) && st.ne != null;
+    const daily = data && data.daily, hasOpen = st && !st.stoppedAt && (daily ? st.n === 1 : st.n === 1 || st.n === 0) && st.ne != null;
     q('nOpen').textContent = hasOpen ? '(1)' : '';
-    if (!hasOpen) { box.innerHTML = `<p class="sig-empty">${esc(T.noOpen)}</p>`; return; }
+    if (!hasOpen) { box.innerHTML = `<p class="sig-empty">${esc(st?.stoppedAt ? (ctx.lang === 'vi' ? 'Tín hiệu đã chạm SL' : 'The signal hit its stop') : T.noOpen)}</p>`; return; }
     const g = st.g, mark = live.px != null ? live.px : st.p, pn = C.openPnl(st.n, st.ne, mark, g.length ? g[g.length - 1].x : null);
     const cls = (v) => (v == null ? '' : v >= 0 ? 'is-up' : 'is-down');
     box.innerHTML = `<table class="sig-tbl"><thead><tr><th>${esc(T.side)}</th><th class="r">${esc(T.entry)}</th><th class="r">${esc(T.price)}</th><th class="r">${esc(T.stop)}</th><th class="r">${esc(T.pnlPct)}</th><th class="r">${esc(T.pnlR)}</th><th>${esc(T.opened)}</th><th>${esc(T.hold)}</th></tr></thead>
@@ -1696,6 +1721,7 @@ ${manage ? '<div class="sig-pk-list"></div>' : ''}<div class="sig-pk-cands"></di
     const a = A;
     every(() => { positionCountdown(); paintOpen(); }, 1000);
     scheduleBoundary();
+    every(refreshLiveSignal, 10000);
     if (a.server) return paintOutlook(a); // VN30F1M: no live cards yet, the macro outlook line still applies
     if (a.daily) return startDailyCards(a);
     // large taker trades: live public trade streams (since page open)

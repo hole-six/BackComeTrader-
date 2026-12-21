@@ -1,0 +1,23 @@
+[Unit]
+Description=Live Chart signal, stop updates and stop touches for Telegram Signal
+Wants=network-online.target
+After=network-online.target backcomtrader-api.service
+
+[Service]
+Type=simple
+User=deploy
+EnvironmentFile=/etc/backcomtrader/api.env
+EnvironmentFile=/etc/backcomtrader/telegram-routing.env
+StateDirectory=backcomtrader-topic-signals
+StateDirectoryMode=0700
+ExecStart=/opt/node24/bin/node /opt/backcomtrader-topic-signals/telegram-signal-live.mjs
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/backcomtrader/data/hub/signals
+
+[Install]
+WantedBy=multi-user.target
