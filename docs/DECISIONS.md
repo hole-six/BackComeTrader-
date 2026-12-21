@@ -269,6 +269,8 @@
   only), shown to admins only. No automatic write to the sheet. Code: server/routes/bot-ea.mjs, src/pages/app/bot-ea.mjs,
   assets/js/app/bot-ea.js, assets/js/admin/screens/botea.js; test "activation" in server/test/bot-ea.test.mjs.
 
+- **Bot EA files on the web (owner 2026-12-21):** the two bots (EA Super Profit `EASP0826016666.ex5`, EA Nam Anh One Click `NamAnh_One_Click.ex5`) are partners-only items of the indicator library (tag "Bot EA", slugs `bot-ea-super-profit`, `bot-ea-one-click`): same signed download, versions and admin upload as the indicators, same partner rule as the Bot EA page. Seeds in server/lib/bot-ea-seed.mjs (binaries are not in git: copy to UPLOAD_DIR/indicators/seed/<name> on the VPS, size + SHA-256 must match). The Super Profit guide is the owner's docx (v3.62) as Markdown (tables as lists); One Click has install steps only. For a partners-only item the public API and the app answer to non-partners without guide / steps / FAQ, and the item is never prerendered. The Bot EA page shows a download section to eligible users; the Telegram group stays for questions.
+
 - **Announcement banner (owner 2026-12-03):** one admin-written programme / promotion notice ("Thông Báo Tổng",
   /admin/announcements, permission campaigns.write, audit-logged) shown as a centred card (phone: bottom sheet) over a
   blurred backdrop when people open the site or the app, only between its start and end (Vietnam time in the admin,

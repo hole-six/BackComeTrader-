@@ -17,10 +17,10 @@ const S = {
     title: 'Bot EA',
     eyebrow: 'Bot EA · dành cho đối tác',
     h1a: 'Bot EA miễn phí', h1b: 'dành cho đối tác',
-    lead: 'Kết nối tài khoản sàn qua link của BackComTrader hoặc đăng ký IB. Khi được duyệt, bạn vào nhóm Telegram của BackComTrader để tải bot miễn phí.',
+    lead: 'Kết nối tài khoản sàn qua link của BackComTrader hoặc đăng ký IB. Khi được duyệt, bạn tải bot miễn phí ngay trên trang này, kèm hướng dẫn sử dụng.',
     locked: 'Chưa mở khoá', unlocked: 'Đã mở khoá', checking: 'Đang kiểm tra…',
-    ctaOn: 'Tham gia nhóm Telegram tải Bot EA', ctaOff: 'Cần trở thành đối tác',
-    ctaHintOn: 'Bot được tải miễn phí trong nhóm Telegram của BackComTrader.',
+    ctaOn: 'Tham gia nhóm Telegram BackComTrader', ctaOff: 'Cần trở thành đối tác',
+    ctaHintOn: 'Tải bot ở mục bên dưới. Nhóm Telegram để hỏi đáp và nhận cập nhật.',
     ctaHintOff: 'Hoàn thành 1 trong 2 cách bên dưới để mở khoá.',
     statusTitle: 'Trạng thái của bạn', statusSub: 'Chỉ cần đạt 1 trong 2 điều kiện.',
     condBroker: 'Tài khoản sàn đối tác đã được duyệt', condBrokerNone: 'Chưa có tài khoản Exness, XM hoặc Vantage nào được duyệt',
@@ -45,6 +45,8 @@ const S = {
     fPendingT: 'Yêu cầu đang chờ duyệt', fPendingD: 'Đã gửi {date} · IB {account}',
     fRejectedT: 'Yêu cầu trước chưa được duyệt', fRejectedD: 'Lý do: {reason}. Bạn có thể kiểm tra lại và gửi yêu cầu mới.',
     fApprovedT: 'Đăng ký IB đã được duyệt', fApprovedD: 'IB {account}',
+    dlTitle: 'Tải Bot EA và hướng dẫn', dlSub: 'Tải file bot (.ex5) và đọc hướng dẫn sử dụng. Bot chỉ chạy trên tài khoản MT5 đã được kích hoạt (mục bên dưới).',
+    dlSuper: 'EA Super Profit', dlSuperD: 'Bot lưới Grid/DCA cho MT5, có hướng dẫn sử dụng đầy đủ.', dlOne: 'EA Nam Anh One Click', dlOneD: 'Bot EA cho MT5 của Nam Anh Investor.', dlCta: 'Tải bot và xem hướng dẫn',
     actTitle: 'Kích hoạt Bot EA cho tài khoản MT5', actSub: 'Gắn số tài khoản MT5 sẽ chạy bot. Admin kiểm tra rồi kích hoạt số này, bạn sẽ nhận thông báo khi xong.',
     actPlatform: 'Nền tảng', actAccount: 'Số tài khoản MT5', actAccountPh: 'VD: 12345678',
     actAck: 'Tôi hiểu: số tài khoản đã gắn thì tôi không tự đổi hoặc thu hồi được.',
@@ -60,10 +62,10 @@ const S = {
     title: 'Bot EA',
     eyebrow: 'Bot EA · for partners',
     h1a: 'Free Bot EA', h1b: 'for partners',
-    lead: 'Link a broker account opened with the BackComTrader link, or register as an IB. Once approved, join the BackComTrader Telegram group to download the bot for free.',
+    lead: 'Link a broker account opened with the BackComTrader link, or register as an IB. Once approved, you download the bot for free right on this page, with its user guide.',
     locked: 'Locked', unlocked: 'Unlocked', checking: 'Checking…',
-    ctaOn: 'Join the Telegram group to get the Bot EA', ctaOff: 'Become a partner first',
-    ctaHintOn: 'The bot is downloaded free in the BackComTrader Telegram group.',
+    ctaOn: 'Join the BackComTrader Telegram group', ctaOff: 'Become a partner first',
+    ctaHintOn: 'Download the bots in the section below. The Telegram group is for questions and updates.',
     ctaHintOff: 'Complete one of the two ways below to unlock it.',
     statusTitle: 'Your status', statusSub: 'You only need one of the two.',
     condBroker: 'Partner broker account approved', condBrokerNone: 'No approved Exness, XM or Vantage account yet',
@@ -88,6 +90,8 @@ const S = {
     fPendingT: 'Request awaiting review', fPendingD: 'Sent {date} · IB {account}',
     fRejectedT: 'Your last request was not approved', fRejectedD: 'Reason: {reason}. You can check and send a new request.',
     fApprovedT: 'IB registration approved', fApprovedD: 'IB {account}',
+    dlTitle: 'Download the Bot EA and its guide', dlSub: 'Download the bot file (.ex5) and read the user guide. The bot only runs on an activated MT5 account (section below).',
+    dlSuper: 'EA Super Profit', dlSuperD: 'Grid/DCA bot for MT5 with a full user guide (in Vietnamese).', dlOne: 'EA Nam Anh One Click', dlOneD: 'Bot EA for MT5 by Nam Anh Investor.', dlCta: 'Download and read the guide',
     actTitle: 'Activate the Bot EA for your MT5 account', actSub: 'Bind the MT5 account that will run the bot. An admin checks and activates it, and you are notified when it is done.',
     actPlatform: 'Platform', actAccount: 'MT5 account number', actAccountPh: 'e.g. 12345678',
     actAck: 'I understand: once an account is bound I cannot change or withdraw it myself.',
@@ -143,6 +147,13 @@ function body(lang) {
       <a class="ap-btn be-btn" href="${appUrl(lang, '/rebates/connect?type=forex')}">${esc(s.linkCta)}</a>
       <a class="ap-btn-ghost be-btn" href="${appUrl(lang, '/rebates/forex')}">${t('Quản lý tài khoản sàn', 'Manage linked accounts')}</a>
     </div>
+  </div>
+</section>
+
+<section class="ap-card be-dl" id="tai-bot" data-botea-dl hidden aria-labelledby="be-dl-h">
+  <header class="be-sec-h"><h2 id="be-dl-h" class="be-h2">${esc(s.dlTitle)}</h2><p class="be-sub">${esc(s.dlSub)}</p></header>
+  <div class="be-dl-grid">
+    ${[['bot-ea-super-profit', s.dlSuper, s.dlSuperD], ['bot-ea-one-click', s.dlOne, s.dlOneD]].map(([slug, name, d]) => `<a class="be-dl-card" href="${appUrl(lang, '/chi-bao')}#${slug}" data-track="cta_click" data-track-id="botea_dl_${slug}"><span class="be-dl-ic">${icon('download')}</span><span class="be-dl-b"><span class="be-dl-t">${esc(name)}</span><span class="be-dl-d">${esc(d)}</span><span class="be-dl-go">${esc(s.dlCta)}</span></span></a>`).join('')}
   </div>
 </section>
 

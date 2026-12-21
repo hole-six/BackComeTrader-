@@ -69,6 +69,7 @@ export async function init(rootArg) {
     ? { pending: 'Đang xác minh', approved: 'Đã duyệt', rejected: 'Chưa được duyệt' }
     : { pending: 'Under review', approved: 'Approved', rejected: 'Not approved' };
   const act = $('[data-botea-act]');
+  const dl = $('[data-botea-dl]');
   const actForm = $('[data-botea-act-form]');
   const actState = $('[data-botea-act-state]');
   const actErr = $('[data-botea-act-err]');
@@ -122,6 +123,7 @@ export async function init(rootArg) {
   // Activation box: only for eligible users. Form when there is no request or the last one was rejected.
   function paintAct(vm) {
     act.hidden = !vm.eligible;
+    if (dl) dl.hidden = !vm.eligible;
     if (!vm.eligible) return;
     const a = vm.activation;
     const show = (cls, ic, t, d) => { actState.className = `be-ib-state ${cls}`; actState.innerHTML = `${ic}<div><p class="be-ib-state-t">${esc(t)}</p><p class="be-ib-state-d">${esc(d)}</p></div>`; actState.hidden = false; };

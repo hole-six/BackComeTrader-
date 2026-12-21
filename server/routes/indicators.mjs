@@ -22,6 +22,7 @@ import { tx } from '../lib/db.mjs';
 import { deriveKey, sign, unsign } from '../lib/crypto.mjs';
 import { assertValid, body, idParam, int, iso, json, limit, requireAdmin, requireUser, requireVerified, slugify, str, SLUG_RE, DAY, HOUR, MIN } from '../lib/api.mjs';
 import { INDICATOR_SEEDS, SEED_DIR } from '../lib/indicator-seed.mjs';
+import { BOT_EA_SEEDS } from '../lib/bot-ea-seed.mjs';
 import { LINKS_SETTING, mergeLinks, validateLinks, youtubeId } from '../lib/indicator-links.mjs';
 
 export const MAX_FILE_BYTES = 20 * 1024 * 1024;
@@ -179,6 +180,8 @@ export function registerIndicatorRoutes(route, app) {
   } : null);
   /** Public / member shape. Never carries a storage path or a file URL. */
   function shape(r, { user = null, isPartner = false, admin = false } = {}) {
+    const gated = r.visibility === 'partners' && !isPartner && !admin; // guide, steps and FAQ of a partners-only item are not public
+    const lang = (c) => (gated ? { ...c, steps: [], guide: '', faq: [] } : c);
     const cur = currents(r.id);
     const f = primary(cur);
     const platforms = FILE_PLATFORMS.filter((p) => cur[p]);
@@ -193,7 +196,7 @@ export function registerIndicatorRoutes(route, app) {
       visibility: r.visibility, partners_only: r.visibility === 'partners', downloads: r.downloads,
       is_new: Boolean(fresh && app.now() - fresh < NEW_MS),
       version: f?.version || '', file: fileShape(f, admin), files_by_platform: Object.fromEntries(platforms.filter((p) => cur[p]).map((p) => [p, fileShape(cur[p], admin)])), changelog,
-      content: { vi: json(r.content_vi, {}), en: json(r.content_en, {}) },
+      content: { vi: lang(json(r.content_vi, {})), en: lang(json(r.content_en, {})) },
       ...(user ? { locked, can_download: Boolean(f) && !locked && Boolean(user.email_verified_at) } : {}),
       ...(admin ? { short_name: r.short_name, sort_order: r.sort_order, published_at: iso(r.published_at), created_at: iso(r.created_at), updated_at: iso(r.updated_at) } : {}),
     };
@@ -205,7 +208,7 @@ export function registerIndicatorRoutes(route, app) {
   // -------------------------------------------------------------------------------------------- seed (idempotent)
   function seed() {
     const done = [];
-    for (const s of INDICATOR_SEEDS) {
+    for (const s of [...INDICATOR_SEEDS, ...BOT_EA_SEEDS]) { // the Bot EAs are partners-only and are never prerendered (src/pages/indicators)
       const rel = `${SEED_DIR}/${s.file.name}`;
       const data = storage.read(rel);
       if (!data) continue; // the binary is placed on the server by hand; nothing to register yet
