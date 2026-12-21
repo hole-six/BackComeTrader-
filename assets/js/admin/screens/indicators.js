@@ -144,8 +144,10 @@ export async function indicators(ctx) {
   <form class="ad-card-b ad-form ad-ind-form" data-add novalidate>
     <div class="ad-ind-steps">
       <div class="ad-ind-step"><span class="ad-ind-n">0</span>${field(L('Loại', 'Type'), `<select class="ad-input" name="kind"><option value="indicator">${L('Chỉ báo', 'Indicator')}</option><option value="ea">${L('Bot EA (hiện ở trang Bot EA, chỉ đối tác tải)', 'Bot EA (listed on the Bot EA page, partners download)')}</option></select>`, L('Chọn Bot EA: tự gắn thẻ "Bot EA", đặt quyền xem "Đánh dấu đối tác" (ẩn hướng dẫn với người ngoài) và dùng mẫu cài đặt cho EA.', 'Bot EA: adds the "Bot EA" tag, sets the visibility to "Partner label" (guide hidden from outsiders) and uses the EA install template.'))}</div>
+      <div class="ad-ind-step" data-ea-only hidden><span class="ad-ind-n">!</span><div class="ad-field"><p class="ad-sm"><b>${L('Thêm Bot EA gồm 4 việc:', 'Adding a Bot EA takes 4 things:')}</b> ${L('(1) nhập tên, (2) tải file bot .ex5 ở ô "File MT5" bên dưới, (3) dán hoặc nhập hướng dẫn từ file Word ở ô "Hướng dẫn sử dụng", (4) bấm Lưu. Khách đủ điều kiện thấy bot ở trang Bot EA ngay.', '(1) enter the name, (2) upload the .ex5 in the "MT5 file" box below, (3) paste or import the guide from a Word file in "How to use", (4) Save. Eligible customers see the bot on the Bot EA page at once.')}</p></div></div>
       <div class="ad-ind-step"><span class="ad-ind-n">1</span>${field(L('Tên chỉ báo / Bot EA', 'Indicator / Bot EA name') + ' *', `<input class="ad-input" name="name" maxlength="200" required placeholder="${L('VD: Supply Demand XAUUSD: Chỉ Báo Tự Vẽ Vùng Cung Cầu Đa Khung', 'e.g. Supply Demand XAUUSD: Multi-Timeframe Zones')}">`)}</div>
       <div class="ad-ind-step"><span class="ad-ind-n">2</span><div class="ad-ind-blocks">${blockHtml('MT5')}${blockHtml('MT4')}</div></div>
+      <div class="ad-ind-step" data-ea-only hidden><span class="ad-ind-n">3</span>${mdField('guide_vi', L('Hướng dẫn sử dụng bot (tiếng Việt)', 'How to use the bot (Vietnamese)'), '', 8, L('Bấm "Nhập từ file Word" để lấy hướng dẫn từ file .docx, hoặc tự gõ. Chỉ đối tác thấy phần này.', 'Use "Import from a Word file" or type it. Only partners see this.'), true)}</div>
     </div>
     <details class="ad-ind-more"><summary>${icon('chevronDown')}${L('Tuỳ chọn thêm (không bắt buộc): mô tả, ảnh bìa, thẻ, quyền xem', 'More options (optional): description, cover, tags, visibility')}</summary>
       <div class="ad-ind-grid">
@@ -177,7 +179,16 @@ export async function indicators(ctx) {
   let items = [];
 
   // Bot EA: partners-only by default (the guide stays hidden from outsiders)
-  form.kind.addEventListener('change', () => { if (form.kind.value === 'ea') form.visibility.value = 'partners'; else if (form.visibility.value === 'partners') form.visibility.value = 'all'; });
+  const onKind = () => {
+    const ea = form.kind.value === 'ea';
+    if (ea) form.visibility.value = 'partners'; else if (form.visibility.value === 'partners') form.visibility.value = 'all';
+    $$('[data-ea-only]', form).forEach((n) => { n.hidden = !ea; });
+    const mt4 = $('[data-block="MT4"]', form); if (mt4) mt4.hidden = ea; // a Bot EA is an .ex5 (MT5); an MT4 build can be added later in the full editor
+    const more = $('.ad-ind-more', form); if (more && ea) more.open = true;
+    const wrap = $('.ad-ind-blocks', form); if (wrap) wrap.style.gridTemplateColumns = ea ? 'minmax(0, 1fr)' : '';
+  };
+  form.kind.addEventListener('change', onKind);
+  wireMd(form);
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     msg.textContent = '';
@@ -203,6 +214,7 @@ export async function indicators(ctx) {
       name_en: v('name_en'), author: v('author'), symbol: v('symbol'), tags: withEaTag(v('tags'), isEa), visibility: form.visibility.value, cover_url: v('cover_url'),
       featured: form.featured.checked, content_vi: template('vi', v('summary_vi'), files, isEa), content_en: template('en', v('summary_en'), files, isEa),
     };
+    if (isEa && form.guide_vi && form.guide_vi.value.trim()) extra.content_vi.guide = form.guide_vi.value.trim();
     fd.set('data', JSON.stringify(extra));
     const btn = $('button[type=submit]', form); btn.disabled = true;
     setProg(form, files.length ? 0 : null);
@@ -212,6 +224,7 @@ export async function indicators(ctx) {
     if (!r.ok) { msg.textContent = errMsg(r); return; }
     toast(L('Đã thêm chỉ báo. Thành viên đã thấy trên trang Chỉ báo.', 'Indicator added. Members can see it now.'));
     form.reset(); blocks.forEach((b) => { b.drop.clear(); $('[data-yt]', b.el).innerHTML = ''; });
+    onKind();
     await load();
   });
 
