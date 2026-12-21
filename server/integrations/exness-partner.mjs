@@ -31,6 +31,8 @@ export const PATHS = Object.freeze({
   affiliation: '/v1/partnership/affiliation',
   rebateClients: '/v1/partnership/autorebates/clients',
   rebateGroups: '/v1/partnership/autorebates/groups',
+  partnerState: '/v1/partnership/partner-tier/partner-state',
+  lotCommission: '/v1/partnership/lot-commission',
 });
 const PKCS8_ED25519_PREFIX = Buffer.from('302e020100300506032b657004220420', 'hex');
 const EMPTY_HASH = createHash('sha256').update('').digest('base64url'); // 47DEQpj8HBSa-_TImW-5JCeuQeRkm5NMpJWZG3hSuFU
@@ -209,6 +211,25 @@ export function createExnessClient({ env = {}, fetchImpl = globalThis.fetch, now
         // reward_usd first (the wallet is in USDT); `reward` is in the partner account currency
         reward: x.reward_usd ?? (String(x.currency || 'USD').toUpperCase() === 'USD' ? x.reward : null), currency: 'USD', email: null,
       }));
+    },
+
+    /** The partner's current tier (GET /partner-tier/partner-state): { tier_id, tier_name, tier_key (lower case, matches the lot-commission keys) }. */
+    async partnerTier() {
+      const r = await request('GET', PATHS.partnerState);
+      const name = String(r?.tier_name || '').trim();
+      return { tier_id: r?.tier_id ?? null, tier_name: name || null, tier_key: name.toLowerCase() || null };
+    },
+
+    /**
+     * Reward per lot by tier for one instrument and account type (GET /lot-commission). `multipliers` is keyed by the lower-case
+     * tier name; a missing key means "no rate in this answer" (not zero). Returns { symbol, account_type, multipliers }.
+     */
+    async lotCommission({ symbol, accountType }) {
+      const r = await request('GET', PATHS.lotCommission + query({ symbol, account_type: accountType }));
+      const m = r && typeof r.multipliers === 'object' && r.multipliers ? r.multipliers : {};
+      const multipliers = {};
+      for (const [k, v] of Object.entries(m)) { const n = Number(v); if (Number.isFinite(n)) multipliers[String(k).toLowerCase()] = n; }
+      return { symbol: r?.symbol || symbol, account_type: r?.account_type || accountType, multipliers };
     },
 
     /**

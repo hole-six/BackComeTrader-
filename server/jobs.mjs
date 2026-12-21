@@ -10,6 +10,8 @@
 //   exness_sync     daily after 09:00 ICT (Admin setting): Exness Partnership API rewards per account per UTC day ->
 //                   wallet cashback (dry run by default), catch-up of missed days, backoff after a failure
 //                   (server/integrations/exness-sync.mjs). Registered only when the Exness API key is configured.
+//   exness_rates    every 6 h: partner reward per lot of our tier -> exchanges.account_types[].per_lot_usd (the $/lot shown on the site)
+//                   (server/integrations/exness-rates.mjs). Registered only when the Exness API key is configured.
 //   exness_detect   every 20 min: Clients report (new clients) + POST /affiliation for verified users without an Exness
 //                   link: a match creates the link (pending, or approved with the owner's auto-approve toggle).
 //   exness_verify   every 30 min: ask the Exness API whether pending Exness links are under our partner codes.
@@ -23,6 +25,7 @@
 // venue is offered (default: Exness, XM, Vantage are forex). uid_autocheck and the API sync skip hidden venues.
 import { iso } from './lib/api.mjs';
 import { startHubData } from './integrations/hub-jobs.mjs';
+import { syncExnessRates } from './integrations/exness-rates.mjs';
 
 const VN = 7 * 3_600_000;
 
@@ -53,6 +56,7 @@ export class Jobs {
       cleanup: { name: 'Cleanup', schedule: 'hourly', desc: 'Hourly: expire old withdraw drafts and abandoned wallet reviews', due: (t, last) => !last || t - last >= 3_600_000, run: () => this.cleanup() },
       ...(app.exness?.configured ? {
         exness_sync: { name: 'Exness rebate sync', schedule: 'daily (ICT, Admin setting)', desc: 'Exness Partnership API: partner reward per account per day -> wallet cashback (dry run until the owner turns it off)', due: (t, last) => app.exness.due(t, last), run: () => app.exness.daily() },
+        exness_rates: { name: 'Exness $/lot rates', schedule: 'every 6 hours', desc: 'Exness Partnership API: the partner reward per lot of our tier (XAUUSD Standard / Pro / Raw) -> the $/lot shown on the site (a change over 35% is only reported, never applied)', due: (t, last) => !last || t - last >= 6 * 3_600_000, run: () => syncExnessRates(app, app.exness.client) },
         exness_detect: { name: 'Exness auto-detect', schedule: 'every 20 min', desc: 'Exness Partnership API: new clients under our codes -> link them to the BackComTrader user with the same verified e-mail', due: (t, last) => !last || t - last >= 20 * 60_000, run: () => app.exness.autoDetect() },
         exness_verify: { name: 'Exness account check', schedule: 'every 30 min', desc: 'Exness Partnership API: are pending Exness links under bc1000 / doitacsan?', due: (t, last) => !last || t - last >= 30 * 60_000, run: () => app.exness.verifyPending() },
       } : {}),
@@ -118,6 +122,7 @@ export class Jobs {
     if (key === 'pwa_push') return lastAt ? Math.max(t, lastAt + 60_000) : t + 60_000;
     if (key === 'email_lifecycle') return lastAt ? Math.max(t, lastAt + 15 * 60_000) : t + 60_000;
     if (key === 'exness_sync') return this.app.exness.nextAt(t);
+    if (key === 'exness_rates') return lastAt ? Math.max(t, lastAt + 6 * 3_600_000) : t + 60_000;
     if (key === 'exness_detect') return lastAt ? Math.max(t, lastAt + 20 * 60_000) : t + 60_000;
     if (key === 'exness_verify') return lastAt ? Math.max(t, lastAt + 30 * 60_000) : t + 60_000;
     if (key === 'partner_rematch') return lastAt ? Math.max(t, lastAt + 30 * 60_000) : t + 60_000;

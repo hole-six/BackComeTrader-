@@ -98,3 +98,16 @@ Compared with the current docs (OpenAPI 1.1.0, request-signing, limits, reports 
   `bc1000` was ours; `doitacsan` is **not** a link of this partner account (`GET /partner/links`). Owner decision needed.
 - Exness itself pays most accounts (auto-rebate groups "Bc1000" AUTO 100 %, "BC100" 100 %, "BC95" 95 %...): 384 of 620
   listed accounts are already paid by the broker, so the web only credits accounts Exness does not pay.
+
+## $/lot shown on the site (2026-12-21)
+
+`server/integrations/exness-rates.mjs` (job `exness_rates`, every 6 h) writes the partner's reward per lot into
+`exchanges.account_types[].per_lot_usd`. Verified against the live API with our key (read-only probe from the VPS):
+
+- `GET /partner-tier/partner-state` -> tier **Brilliant** (tier_id 5, is_ib true).
+- `GET /lot-commission?symbol=<symbol>&account_type=<type>` -> `multipliers` keyed by lower-case tier
+  (`common`, `common advanced`, `bronze`, `silver`, `gold`, `brilliant`). Brilliant: **XAUUSD Standard 8**, **XAUUSD Pro 3.5**,
+  **XAUUSDr Raw Spread 3**, XAUUSDz Zero 3. The symbol is the instrument of that account type (Standard/Pro: no suffix, Raw: r, Zero: z);
+  XAUUSDm / XAUUSDc / EURUSDm answer 404 "Ticks for … not found"; "Standard Plus" answers an empty object.
+- The hand-typed site values were 7.96 / 3.47 / 3.00 (a snapshot of 2026-12-01); the API says 8 / 3.5 / 3.
+- Exness calls revenue-share amounts an estimate that can vary with spread.

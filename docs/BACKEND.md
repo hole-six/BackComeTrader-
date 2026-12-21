@@ -195,7 +195,8 @@ or unset, never its value.
 | Gate.io | `GET /api/v4/rebate/partner/commission_history`, `GET /api/v4/rebate/user/sub_relation` | `GATE_PARTNER_API_KEY`, `GATE_PARTNER_API_SECRET` | UID check + weekly commission sync (USDT records) → crypto batches |
 | MEXC | `GET /api/v3/rebate/affiliate/commission`, `GET /api/v3/rebate/affiliate/referral` | `MEXC_AFFILIATE_API_KEY`, `MEXC_AFFILIATE_API_SECRET` | UID check + weekly commission sync → crypto batches |
 | Binance, Bitget, BingX, KuCoin, Bitunix | none used | `*_PARTNER_API_KEY` placeholders listed on the status page | CSV/XLSX import. BingX, KuCoin and Bitunix pay their users themselves (auto mode). |
-| Exness, XM, Vantage, HFM, ECMarkets, IC Markets, VT Markets, Ultima, Tickmill, TMGM | none (no public partner API) | placeholders | CSV/XLSX export from each partner portal → `/admin/affiliate-import` |
+| Exness | Partnership API (`/v1/partnership/…`, Ed25519 signed): clients, rewards, affiliation, autorebates, `partner-tier/partner-state`, `lot-commission` | `EXNESS_PARTNER_API_KEY`, `EXNESS_PARTNER_API_SECRET`, `EXNESS_PARTNER_API_BASE` (installed by `exness-setup.mjs`) | Account check, auto-detection, daily rebate sync, and the **$/lot shown on the site** (job `exness_rates`, every 6 h: tier from `partner-state`, rate from `lot-commission` for XAUUSD Standard / Pro / Raw; cent = standard / 100; a change over 35 % is reported, not applied; `standard_plus` is not published by the API and stays an admin value). Details: `docs/research/exness-api/README.md` |
+| XM, Vantage, HFM, ECMarkets, IC Markets, VT Markets, Ultima, Tickmill, TMGM | none (no public partner API) | placeholders | CSV/XLSX export from each partner portal → `/admin/affiliate-import` |
 
 Signatures follow each provider's documentation and are unit-tested against the documented algorithm:
 
