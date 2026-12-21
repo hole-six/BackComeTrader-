@@ -23,7 +23,7 @@ export const NAV = [
     { name: 'Hồ Sơ Khách', href: '/admin/users', icon: 'users' },
     { name: 'Duyệt Tài Khoản Sàn', href: '/admin/user-forex-exchanges', icon: 'link' },
     { name: 'Đối Tác IB & Bot EA', href: '/admin/bot-ea', icon: 'sparkles' },
-    { name: 'Thưởng Giới Thiệu Khách', href: '/admin/referrals', icon: 'share' },
+    // Owner 2026-12-21: customer referral rewards are out of the sidebar (customer referral is closed). The screen and route stay.
     { name: 'Góp ý & Tư vấn', href: '/admin/inbox', icon: 'inbox' },
   ] },
   { id: 'finance', title: 'Hoàn Phí & Chi Trả', items: [
