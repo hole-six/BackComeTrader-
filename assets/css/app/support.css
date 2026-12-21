@@ -62,7 +62,6 @@
 .sc-latest { margin-block-start: .4rem; }
 .sc-status { font-size: .8125rem; color: var(--ap-g400, var(--ad-muted, currentColor)); }
 .sc-status:empty, .sc-file-error:empty, .sc-selected:empty, .sc-latest[hidden], .sp [hidden] { display: none !important; }
-.sc-text { white-space: pre-wrap; overflow-wrap: anywhere; }
 .sc-attach { display: flex; align-items: center; flex-wrap: wrap; column-gap: .75rem; color: var(--ap-g400, var(--ad-muted, currentColor)); font-size: .8125rem; }
 .sc-pick { position: relative; display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; cursor: pointer; color: var(--ap-text, var(--ad-text, currentColor)); }
 .sc-pick:focus-within { outline: 2px solid currentColor; outline-offset: 2px; border-radius: .3rem; }
@@ -77,17 +76,9 @@
 .sc-file:hover { text-decoration: underline; }
 .sc-file img { display: block; inline-size: min(100%, 13rem); block-size: auto; aspect-ratio: 8 / 5; object-fit: contain; border-radius: .4rem; }
 .sc-file span { max-inline-size: 100%; overflow-wrap: anywhere; font-size: .75rem; }
-.sc-admin-reply { margin-block-start: .6rem; }
-.sc-admin-reply .ad-row { flex-wrap: wrap; gap: .5rem; }
 @media (max-width: 639px) {
   .sp .sp-row { gap: .5rem; padding-inline: .65rem; }
   .sc-avatar { inline-size: 2.25rem; block-size: 2.25rem; }
   .sc-panel textarea, .sp-form input:not([type="file"]), .sp-form textarea, .sc-filters input[type="search"] { font-size: 1rem; }
   .sc-thread { padding-inline: 0; }
-  .sc-admin-inbox .ad-table, .sc-admin-inbox tbody { display: block; min-inline-size: 0; inline-size: 100%; }
-  .sc-admin-inbox thead { display: none; }
-  .sc-admin-inbox .ad-table tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding: .5rem; border-block-end: 1px solid var(--ad-line); }
-  .sc-admin-inbox .ad-table td { display: block; min-inline-size: 0; padding: .25rem .35rem; border: 0; overflow-wrap: anywhere; }
-  .sc-admin-inbox .ad-table :is(.sc-inbox-subject, .sc-inbox-person, td[colspan]) { grid-column: 1 / -1; }
-  .sc-admin-inbox .ad-table .sc-inbox-time { grid-column: 1 / -1; }
 }

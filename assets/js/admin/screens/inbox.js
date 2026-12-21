@@ -1,10 +1,11 @@
 import { $, L, esc, adminHref } from '../core.js';
-import { consult, tickets } from './customers.js';
+import { consult } from './customers.js';
+import { supportInbox } from './support.js';
 import { feedback } from './extra.js';
 
 export function inbox(ctx) {
   const tabs = [
-    ['tickets', L('Yêu cầu hỗ trợ', 'Support tickets'), tickets],
+    ['tickets', L('Yêu cầu hỗ trợ', 'Support tickets'), supportInbox],
     ['feedback', L('Góp ý website', 'Website feedback'), feedback],
     ['consult', L('Đăng ký tư vấn', 'Consult requests'), consult],
   ];

@@ -1,10 +1,9 @@
 /* Customers: users (ADM-10..16), consult + FB leads (ADM-17/18), crypto + forex links (ADM-20..23), referrals (ADM-53),
  * tickets (ADM-19). OWNER: admin-ui. */
 import { $, $$, esc, L, lang, uiLang, tr, fmt, cents, adminHref, countryName, flag, rel, date, dateTime, shortAddr, userName, initial, toCents } from '../core.js';
-import { api, listOf, errText, request, requestId } from '../api.js';
+import { api, listOf, errText, requestId } from '../api.js';
 import { navLabel } from '../routes.js';
 import { isSupportedVenue, cryptoOn } from '../venues.js';
-import { composeAttachments, messageFiles, supportSendError, watchSupport } from '../../app/support-composer.js';
 import { icon, pageHeader, card, kpi, badge, tag, empty, errorBox, toast, toastErr, confirm, openDialog, formDialog, fieldsHtml, readFields, wireFields, showErrors, otpBlock, wireOtp, DataTable, tabsHtml, chipsHtml, selectHtml, searchHtml, userCell, exCell, exLogo, copyBtn, spark, hbars, money, loading } from '../ui.js';
 
 // venue pickers list only the offered brokers (Supported brokers: src/config/brokers.mjs via assets/js/admin/venues.js)
@@ -566,126 +565,4 @@ export async function referralDetail(ctx) {
     $('[data-edit]', el).onclick = async () => { const v = await formDialog({ title: L('Cấu hình thưởng giới thiệu', 'Referral Reward Settings'), size: 'sm', grid: false, fields: [{ name: 'reward_per_million', label: L('Thưởng mỗi triệu khối lượng (USDT)', 'Reward per Million (USDT)'), type: 'number', min: 0, required: true, hint: L('Số USDT thưởng cho mỗi triệu khối lượng giao dịch.', 'Reward in USDT per million of trading volume.'), value: d.config.reward_per_million }, { name: 'max_volume_millions', label: L('Khối lượng tối đa (triệu)', 'Max Volume (Millions)'), type: 'number', min: 0, required: true, hint: L('Giới hạn khối lượng dùng để tính thưởng, tính theo triệu.', 'Maximum volume used to calculate rewards, in millions.'), value: d.config.max_volume_millions }], submitLabel: L('Lưu', 'Save'), onSubmit: (v) => api.put(`/api/admin/referrals/user/${id}/config`, v) }); if (v) { toast(L('Đã lưu cấu hình thưởng', 'Reward settings saved')); draw(); } };
   };
   await draw();
-}
-
-// ================================================================================================ /admin/tickets (+ /[id])
-const TK_ST = { open: [L('Chờ trả lời', 'Awaiting reply'), 'warn'], pending: [L('Chờ khách', 'Awaiting customer'), 'info'], closed: [L('Đã xong', 'Closed'), 'muted'] };
-const TK_CAT = { general: L('Chung', 'General'), account: L('Tài khoản', 'Account'), withdraw: L('Rút tiền', 'Withdrawals'), rebate: L('Hoàn phí', 'Rebates'), wallet_verify: L('Xác minh ví', 'Wallet verification') };
-export async function tickets(ctx) {
-  const { el } = ctx;
-  el.innerHTML = `${pageHeader({ title: L('Hỗ trợ trực tuyến', 'Online support'), actions: `<a class="ad-btn-2" data-nav href="${adminHref('/admin/announcements')}">${icon('bell')}${L('Thông báo tổng', 'Announcements')}</a>` })}<div data-table class="sc-admin-inbox"></div>`;
-  const table = new DataTable($('[data-table]', el), {
-    id: 'tickets', exportName: 'tickets', columnChooser: false, search: { placeholder: L('Tiêu đề, email, #id', 'Subject, e-mail, #id') },
-    tabs: { key: 'status', items: [['', L('Tất cả', 'All')], ['unread', L('Chưa đọc', 'Unread')], ['open', L('Chờ trả lời', 'Awaiting reply')], ['pending', L('Chờ khách', 'Awaiting customer')], ['closed', L('Đã xong', 'Closed')]], value: '' },
-    filters: [{ key: 'category', label: L('Chủ đề', 'Topic'), options: [['', L('Mọi chủ đề', 'All topics')], ...Object.entries(TK_CAT)] }],
-    toolbarRight: `<button type="button" class="ad-btn-2 is-sm" data-reload>${icon('refresh')}</button>`,
-    empty: L('Không có ticket nào.', 'No tickets.'),
-    fetch: async (s) => { const r = await api.get('/api/admin/tickets', { page: s.page, per_page: s.perPage, status: s.tab === 'unread' ? '' : s.tab, unread: s.tab === 'unread' ? '1' : '', category: s.filters.category, q: s.q }); if (!r.ok) return { error: errText(r, L) }; const l = listOf(r, 'tickets'); return { rows: l.rows, total: l.total, lastPage: l.lastPage }; },
-    columns: [
-      { key: 'subject', cls: 'sc-inbox-subject', label: L('Cuộc trò chuyện', 'Conversation'), nohide: true, render: (t) => `<a class="ad-link ad-b" data-nav href="${adminHref('/admin/tickets/' + t.id)}">#${t.id} · ${esc(t.subject)}</a> ${t.unread ? badge('new', L('Tin mới', 'New'), 'info') : ''}<p class="ad-xs ad-muted ad-trunc" style="max-width:28rem">${esc(t.last_message?.content || (t.last_content === '' ? L('Tệp đính kèm', 'Attachment') : ''))}</p>` },
-      { key: 'user', cls: 'sc-inbox-person', label: L('Khách', 'Customer'), render: (t) => `<span class="ad-sm">${esc(userName(t.user))}</span><br><span class="ad-xs ad-muted">${esc(t.user && t.user.email)}</span>`, csv: (t) => t.user && t.user.email },
-      { key: 'category', cls: 'sc-inbox-category', label: L('Chủ đề', 'Topic'), render: (t) => tag(TK_CAT[t.category] || t.category), csv: (t) => t.category },
-      { key: 'status', cls: 'sc-inbox-state', label: L('Trạng thái', 'Status'), render: (t) => badge(t.status, TK_ST[t.status][0], TK_ST[t.status][1]), csv: (t) => t.status },
-      { key: 'updated_at', cls: 'sc-inbox-time', label: L('Thời gian', 'Time'), render: (t) => `<span class="ad-xs ad-nowrap" title="${dateTime(t.updated_at)}">${rel(t.updated_at)}</span>` },
-    ],
-    rowClick: (t) => ctx.nav('/admin/tickets/' + t.id),
-  });
-  el.addEventListener('click', (e) => { if (e.target.closest('[data-reload]')) table.reload(); });
-  ctx.onCleanup(watchSupport(() => {
-    if (!el.contains(document.activeElement)) return table.reload();
-  }, { ms: 12000 }));
-}
-export async function ticketDetail(ctx) {
-  const { el, params } = ctx;
-  const endpoint = `/api/admin/tickets/${params.id}`;
-  let alive = true, busy = false, ticket;
-  ctx.onCleanup(() => { alive = false; });
-  const who = m => m.author === 'staff' ? m.name || 'BackComTrader' : m.author === 'system' ? L('Hệ thống', 'System') : L('Khách', 'Customer');
-  const statusChip = t => badge(t.status, TK_ST[t.status][0], TK_ST[t.status][1]);
-  const bubble = (m, i, list) => `<div class="ad-msg ${m.author === 'staff' ? 'me' : m.author === 'system' ? 'sys' : 'cust'}"><div class="ad-msg-h"><span>${esc(who(m))}</span><time datetime="${esc(m.created_at)}">${dateTime(m.created_at)}</time></div>${m.content ? `<p class="sc-text">${esc(m.content)}</p>` : ''}${messageFiles(m, esc, i >= list.length - 4)}</div>`;
-  const draw = (t) => {
-    const wr = t.wallet_review;
-    ctx.setTitle(`#${t.id} ${t.subject}`);
-    el.innerHTML = `${pageHeader({ title: `#${t.id} · ${t.subject}`, badge: ` <span data-sc-chip>${statusChip(t)}</span>`, desc: `${esc(TK_CAT[t.category] || t.category)} · ${dateTime(t.created_at)}`, crumb: { href: adminHref('/admin/tickets'), label: L('Hộp thư hỗ trợ', 'Support inbox') } })}
-    <div class="ad-split sc-admin"><div class="ad-stack g4"><section class="ad-card pad sc-panel"><div class="ad-thread sc-thread" role="log" tabindex="0" aria-label="${L('Lịch sử tin nhắn', 'Message history')}"></div>
-    <button type="button" class="ad-btn-2 is-sm sc-latest" data-sc-latest hidden>${L('Xem tin nhắn mới ↓', 'View newest messages ↓')}</button>
-    <p class="sc-status" data-sc-status role="status"></p>
-    <form data-reply class="ad-stack g3 sc-admin-reply"><textarea class="ad-textarea" name="content" maxlength="5000" rows="2" aria-label="${L('Trả lời khách', 'Reply to customer')}" placeholder="${L('Trả lời khách…', 'Reply to the customer…')}"></textarea><div class="ad-row sb"><label class="ad-check"><input type="checkbox" name="close"> ${L('Đóng sau khi gửi', 'Close after sending')}</label><button type="submit" class="ad-btn" data-send disabled>${icon('send')}<span>${L('Gửi', 'Send')}</span></button></div></form></section></div>
-    <aside class="ad-side-panel ad-stack g4">${card({ title: L('Khách', 'Customer'), body: `${userCell(t.user)}<a class="ad-link ad-xs" style="display:inline-block;margin-top:.75rem" href="${adminHref('/admin/users?q=' + encodeURIComponent(t.user.email))}" data-nav>${L('Mở hồ sơ khách →', 'Open customer →')}</a>` })}
-    ${wr ? card({ title: L('Ví cần xác minh', 'Wallet to verify'), body: `<dl class="ad-kv"><dt>${L('Mạng', 'Network')}</dt><dd>${esc(wr.network)}</dd><dt>${L('Địa chỉ', 'Address')}</dt><dd class="ad-mono">${esc(shortAddr(wr.address, 8, 6))}</dd><dt>${L('Trạng thái', 'Status')}</dt><dd>${badge(wr.status, { awaiting_video: L('Chờ khách quay', 'Awaiting video'), pending: L('Chờ duyệt video', 'Video awaiting review'), approved: L('Đã duyệt', 'Approved'), rejected: L('Đã từ chối', 'Rejected'), expired: L('Bỏ dở', 'Abandoned') }[wr.status])}</dd></dl><a class="ad-btn-2 is-sm" style="margin-top:.875rem" href="${adminHref('/admin/wallet-reviews')}" data-nav>${icon('shieldCheck')}${L('Mở trang Duyệt Ví', 'Open Wallet Reviews')}</a>` }) : t.wallet_review_id ? card({ title: L('Ví cần xác minh', 'Wallet to verify'), body: `<p class="ad-sm ad-muted">${L('Khách đã xoá ví này.', 'The customer deleted this wallet.')}</p>` }) : ''}
-    ${card({ title: L('Trạng thái', 'Status'), body: selectHtml('status', Object.entries(TK_ST).map(([k, v]) => [k, v[0]]), t.status, { attrs: 'data-status' }) })}</aside></div>`;
-    const form = $('[data-reply]', el); const btn = $('[data-send]', el); const ta = $('textarea', form); const cb = $('[name=close]', form);
-    const selector = $('[data-status]', el);
-    const validate = () => { btn.disabled = busy || !(ta.value.trim() || files.count); };
-    const files = composeAttachments(form, { label: L, change: validate });
-    ta.addEventListener('input', validate);
-    cb.addEventListener('change', () => { $('span', btn).textContent = cb.checked ? L('Gửi & đóng', 'Send & close') : L('Gửi', 'Send'); });
-    ta.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); form.requestSubmit(); } });
-    form.addEventListener('submit', async e => {
-      e.preventDefault();
-      if (btn.disabled) return;
-      busy = true; validate(); files.lock(true); cb.disabled = selector.disabled = true;
-      const r = await request('POST', endpoint + '/contents', files.request({ content: ta.value.trim(), close: cb.checked }));
-      if (!alive) return;
-      busy = false; files.lock(false); cb.disabled = selector.disabled = false;
-      const status = $('[data-sc-status]', el);
-      if (r.ok) {
-        status.textContent = '';
-        ta.value = ''; files.clear(); cb.checked = false; cb.dispatchEvent(new Event('change'));
-        if (r.data?.id) apply(r.data, true); else await load();
-        ctx.refreshCounts();
-      } else status.textContent = supportSendError(r, L);
-      validate();
-    });
-    selector.addEventListener('change', async e => {
-      if (busy) return;
-      busy = true; selector.disabled = true; validate();
-      const r = await api.put(endpoint, { status: e.target.value });
-      if (!alive) return;
-      busy = false; selector.disabled = false; validate();
-      if (r.ok && r.data?.id) apply(r.data);
-      else if (r.ok) await load();
-      else { selector.value = ticket.status; toastErr(r); }
-    });
-    const latest = $('[data-sc-latest]', el);
-    latest.onclick = () => {
-      const thread = $('.sc-thread', el);
-      thread.scrollTop = thread.scrollHeight;
-      latest.hidden = true;
-    };
-  };
-  const apply = (next, force = false) => {
-    if (!ticket) draw(next);
-    const thread = $('.sc-thread', el);
-    const latest = $('[data-sc-latest]', el);
-    const bottom = !ticket || thread.scrollHeight - thread.scrollTop - thread.clientHeight < 80;
-    const seen = new Set(ticket?.messages.map(m => m.id));
-    const additions = next.messages.filter(m => !seen.has(m.id));
-    if (additions.length) thread.insertAdjacentHTML('beforeend', additions.map(bubble).join(''));
-    if (bottom || force) latest.click();
-    else if (additions.length) latest.hidden = false;
-    if (!ticket || ticket.status !== next.status) {
-      $('[data-sc-chip]', el).innerHTML = statusChip(next);
-      $('[data-status]', el).value = next.status;
-    }
-    ticket = next;
-  };
-  const load = async () => {
-    if (!alive || busy) return;
-    const r = await api.get(endpoint);
-    if (!alive || busy) return;
-    if (!r.ok) {
-      const status = $('[data-sc-status]', el);
-      if (status) { status.dataset.offline = '1'; status.textContent = L('Kết nối gián đoạn. Đang thử lại…', 'Connection interrupted. Reconnecting…'); }
-      else el.innerHTML = pageHeader({ title: L('Hỗ trợ trực tuyến', 'Online support'), crumb: { href: adminHref('/admin/tickets'), label: L('Hộp thư hỗ trợ', 'Support inbox') } }) + `<div class="ad-card">${errorBox(errText(r, L))}</div>`;
-      return;
-    }
-    const before = ticket?.messages.at(-1)?.id;
-    apply(r.data);
-    if (!before || before !== r.data.messages.at(-1)?.id) ctx.refreshCounts();
-    const status = $('[data-sc-status]', el);
-    if (status.dataset.offline) { status.textContent = ''; delete status.dataset.offline; }
-  };
-  ctx.onCleanup(watchSupport(load));
-  await load();
 }

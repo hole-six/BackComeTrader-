@@ -17,6 +17,7 @@ import { registerFeedbackRoutes } from './routes/feedback.mjs';
 import { registerAdminRoutes } from './routes/admin.mjs';
 import { isLang } from './lib/langs.mjs';
 import { registerUserRoutes } from './routes/user.mjs';
+import { registerGuestSupportRoutes } from './routes/guest-support.mjs';
 import { registerPublicRoutes } from './routes/public.mjs';
 import { registerTwoFactorRoutes } from './routes/twofa.mjs';
 import { registerAdminCoreRoutes } from './routes/admin-core.mjs';
@@ -230,6 +231,7 @@ export function createApp({ config, mailTransport = null, now = Date.now, fetchI
   registerAdminRoutes(route, app);
   registerPublicRoutes(route, app);
   registerUserRoutes(route, app);
+  registerGuestSupportRoutes(route, app);
   registerTwoFactorRoutes(route, app);
   registerAdminCoreRoutes(route, app);
   registerAdminFinanceRoutes(route, app);

@@ -81,6 +81,7 @@ export function renderPage(o) {
     .map(([l, href]) => `<link rel="alternate" hreflang="${hreflangOf(l)}" href="https://backcomtrader.vn${href}">`).join('\n');
   const xdef = alternates.en ? `\n<link rel="alternate" hreflang="x-default" href="https://backcomtrader.vn${alternates.en}">` : '';
   const hasOg = /property="og:image"/.test(head);
+  const guestSupport = chrome === 'full' || chrome === 'app';
   // Brand wording rule (src/config/brand.mjs): "Backcom.io"/products -> BackComTrader, the generic word "Backcom" stays;
   // URLs, e-mails, codes, handles and channel names untouched. One site suffix in the title.
   const T = brandTitle(title); const D = brandText(description);
@@ -117,6 +118,7 @@ ${lang === 'vi' ? '<link rel="preload" href="/assets/fonts/be-vietnam-pro-400-vi
 <link rel="stylesheet" href="/assets/css/base.css">
 <link rel="stylesheet" href="/assets/css/components.css">
 ${css.map((h) => `<link rel="stylesheet" href="${h}">`).join('\n')}
+${guestSupport ? '<link rel="stylesheet" href="/assets/css/app/support.css"><link rel="stylesheet" href="/assets/css/app/support-widget.css">' : ''}
 ${LANGS[lang]?.dir === 'rtl' ? rtlSheets(css) : ''}${jsDictTags(lang).head}${brandHtml(head)}
 </head>
 <body class="${esc(bodyClass)} chrome-${chrome}">
@@ -126,7 +128,7 @@ ${chrome === 'full' ? footer({ lang, url }) : ''}
 ${overlays({ lang, url, chrome })}`))}
 <script src="/assets/js/core.js" defer></script>
 ${jsDictTags(lang).script}${chrome === 'none' ? '' : '<script src="/assets/js/site-auth.js" defer></script>\n'}${js.map((s) => `<script src="${s}" defer></script>`).join('\n')}
-${chrome === 'full' ? '<script src="/assets/js/broker-live.js" defer></script>\n' : ''}${chrome === 'none' ? '' : '<script src="/assets/js/announce.js" defer></script>\n'}</body>
+${chrome === 'full' ? '<script src="/assets/js/broker-live.js" defer></script>\n' : ''}${chrome === 'none' ? '' : '<script src="/assets/js/announce.js" defer></script>\n'}${guestSupport ? `<script type="module" src="${assetHref('/assets/js/guest-support.js')}"></script>` : ''}</body>
 </html>`);
 }
 

@@ -6,14 +6,14 @@ const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({
 const chatIcon = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5.5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-9l-5 3v-3a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z" stroke-linejoin="round"/><path d="M7 10h10M7 13.5h7" stroke-linecap="round"/></svg>';
 const backIcon = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m14 6-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-export function mountSupportWidget({ api, write, label: L, href, staff = false, refreshUnread }) {
+export function mountSupportWidget({ api, write, label: L, href, staff = false, guestAccess, refreshUnread }) {
   const title = L('Hỗ trợ trực tuyến', 'Online support');
   const inboxLabel = L('Cuộc trò chuyện', 'Conversations');
   const newLabel = L('Tin nhắn mới', 'New conversation');
   const minimize = L('Thu nhỏ cửa sổ chat', 'Minimize support chat');
-  const base = staff ? '/api/admin/tickets' : '/api/user/tickets';
+  const base = staff ? '/api/admin/tickets' : guestAccess ? '/api/support/guest/tickets' : '/api/user/tickets';
   const host = document.createElement('div');
-  host.className = 'sw-host';
+  host.className = `sw-host${guestAccess ? ' sw-public' : ''}`;
   host.innerHTML = `<button class="sw-launch" type="button" aria-haspopup="dialog" aria-controls="bct-support-chat" aria-expanded="false">
     ${chatIcon}<span>${esc(L('Hỗ trợ', 'Support'))}</span><b class="sw-badge" hidden></b></button>
     <dialog id="bct-support-chat" class="sw-dialog" aria-labelledby="sw-heading">
@@ -32,6 +32,7 @@ export function mountSupportWidget({ api, write, label: L, href, staff = false, 
   const statusText = L('Kết nối gián đoạn. Đang thử lại…', 'Connection interrupted. Reconnecting…');
   const note = text => `<p class="sw-note" role="status">${esc(text)}</p>`;
   const composer = (create) => `<form class="sw-composer"${create ? '' : ' hidden'}>
+    ${create && guestAccess ? `<label for="sw-name">${esc(L('Tên của bạn (không bắt buộc)', 'Your name (optional)'))}</label><input id="sw-name" name="name" maxlength="80" autocomplete="name">` : ''}
     ${create ? `<label for="sw-subject">${esc(L('Chủ đề', 'Subject'))}</label><input id="sw-subject" name="subject" maxlength="200" placeholder="${esc(L('Ví dụ: Kiểm tra hoàn phí', 'Example: Check my rebate'))}">` : ''}
     <textarea name="content" rows="${create ? 3 : 2}" maxlength="5000" placeholder="${esc(L('Nhập tin nhắn…', 'Type your message…'))}" aria-label="${esc(L('Tin nhắn', 'Message'))}"></textarea>
     <div class="sw-send-row"><p role="status" data-sw-error></p><button type="submit" disabled>${esc(L('Gửi', 'Send'))}</button></div></form>`;
@@ -54,20 +55,39 @@ export function mountSupportWidget({ api, write, label: L, href, staff = false, 
   function show(next) {
     generation++;
     view = next;
+    dialog.dataset.view = next;
     busy = false;
     listFingerprint = undefined;
-    back.hidden = next === 'list';
-    viewLabel.hidden = next !== 'list';
-    viewLabel.textContent = inboxLabel;
+    back.hidden = next === 'list' || next === 'welcome';
+    viewLabel.hidden = next !== 'list' && next !== 'welcome';
+    viewLabel.textContent = next === 'welcome' ? L('Liên hệ hỗ trợ', 'Contact support') : inboxLabel;
     full.href = href(typeof next === 'number' ? next : null);
-    if (next === 'list') {
+    if (guestAccess) { full.textContent = L('Đăng nhập', 'Sign in'); full.hidden = next === 'welcome'; }
+    if (next === 'welcome') {
+      content.innerHTML = `<div class="sw-public-welcome"><span class="sw-head-icon">${chatIcon}</span>
+        <h3>${esc(L('Bạn cần hỗ trợ gì?', 'How can we help?'))}</h3><p>${esc(L('Đăng nhập để xem lịch sử trong tài khoản, hoặc gửi tin nhắn với tư cách khách.', 'Sign in to see your account history, or message us as a guest.'))}</p>
+        <button type="button" data-sw-guest>${esc(L('Nhắn với tư cách khách', 'Message as a guest'))}</button>
+        <a href="${esc(guestAccess.href)}">${esc(L('Đăng nhập', 'Sign in'))}</a><p data-sw-session-error role="status"></p>
+        ${guestAccess.channels?.length ? `<div class="sw-channels">${guestAccess.channels.map(channel => `<a href="${esc(channel.href)}" target="_blank" rel="noopener">${esc(channel.name)}</a>`).join('')}</div>` : ''}</div>`;
+      const begin = $('[data-sw-guest]');
+      begin.onclick = async () => {
+        const current = generation;
+        begin.disabled = true;
+        const response = await guestAccess.begin();
+        if (current !== generation) return;
+        begin.disabled = false;
+        if (!response.ok) { $('[data-sw-session-error]').textContent = supportSendError(response, L); return; }
+        show('new');
+        $('#sw-name')?.focus();
+      };
+    } else if (next === 'list') {
       content.innerHTML = `<div class="sw-list">${note(loadText)}</div>${staff ? '' : `<div class="sw-new"><button type="button" data-sw-new>+ ${esc(newLabel)}</button></div>`}`;
       $('[data-sw-new]')?.addEventListener('click', () => {
         show('new');
         $('#sw-subject').focus();
       });
     } else if (next === 'new') {
-      content.innerHTML = `<div class="sw-welcome"><h3>${esc(newLabel)}</h3></div>${composer(true)}`;
+      content.innerHTML = `<div class="sw-welcome"><h3>${esc(newLabel)}</h3>${guestAccess ? `<p>${esc(L('Lịch sử chat với tư cách khách được lưu cho trình duyệt này.', 'Your guest chat history stays available in this browser.'))}</p>` : ''}</div>${composer(true)}`;
       bindComposer(true);
     } else {
       content.innerHTML = `<h3 class="sw-subject"></h3><p class="sw-status" role="status">${esc(loadText)}</p>
@@ -82,6 +102,7 @@ export function mountSupportWidget({ api, write, label: L, href, staff = false, 
   function bindComposer(create) {
     const form = $('.sw-composer');
     const text = form.elements.content, subject = form.elements.subject;
+    const name = form.elements.name;
     const send = form.querySelector('[type="submit"]');
     const error = $('[data-sw-error]');
     const validate = () => { send.disabled = busy || !(text.value.trim() || files.count) || Boolean(create && !subject.value.trim()); };
@@ -99,14 +120,17 @@ export function mountSupportWidget({ api, write, label: L, href, staff = false, 
       back.disabled = true;
       files.lock(true);
       if (subject) subject.readOnly = true;
+      if (name) name.readOnly = true;
       error.textContent = '';
-      const fields = { content: text.value.trim(), ...(create ? { subject: subject.value.trim(), category: 'general' } : {}) };
+      const fields = { content: text.value.trim(), ...(create ? { subject: subject.value.trim(), category: 'general' } : {}),
+        ...(name ? { name: name.value.trim() } : {}) };
       const response = await write(create ? base : `${base}/${view}/contents`, files.request(fields));
       if (current !== generation) return;
       busy = false;
       back.disabled = false;
       files.lock(false);
       if (subject) subject.readOnly = false;
+      if (name) name.readOnly = false;
       if (response.ok) {
         text.value = '';
         files.clear();
@@ -127,7 +151,8 @@ export function mountSupportWidget({ api, write, label: L, href, staff = false, 
     if (!tickets.length) { list.innerHTML = note(L('Chưa có cuộc trò chuyện.', 'No conversations yet.')); return; }
     list.innerHTML = tickets.map(t => {
       const last = staff ? t.last_message?.content || t.last_content : t.last_message;
-      const sub = staff ? t.user?.name || t.user?.email : last;
+      const person = t.user?.name || t.user?.email;
+      const sub = staff ? (t.guest ? [person, L('Khách vãng lai', 'Guest visitor')].filter(Boolean).join(' · ') : person) : last;
       return `<button class="sw-row" type="button" data-sw-ticket="${esc(t.id)}"><span class="sw-row-icon">${chatIcon}</span>
         <span><strong>${esc(t.subject)}</strong>${sub ? `<small>${esc(sub)}</small>` : ''}</span>
         ${t.unread ? `<span class="sw-dot" aria-label="${esc(L('Chưa đọc', 'Unread'))}"></span>` : ''}</button>`;
@@ -135,7 +160,7 @@ export function mountSupportWidget({ api, write, label: L, href, staff = false, 
   }
 
   function paintThread(ticket, force = false) {
-    $('.sw-subject').textContent = ticket.subject;
+    $('.sw-subject').textContent = staff && ticket.guest ? `${ticket.subject} · ${L('Khách vãng lai', 'Guest visitor')}` : ticket.subject;
     status.textContent = '';
     $('.sw-composer').hidden = false;
     const near = thread.scrollHeight - thread.scrollTop - thread.clientHeight < 70;
@@ -157,13 +182,14 @@ export function mountSupportWidget({ api, write, label: L, href, staff = false, 
   }
 
   async function refresh(chooseRecent = false) {
-    if (!dialog.open || busy || view === 'new') return;
+    if (!dialog.open || busy || view === 'new' || view === 'welcome') return;
     const current = generation;
     const request = ++requestSequence;
     const isList = view === 'list';
     const response = await api.get(isList ? base : `${base}/${view}`, isList && staff ? { per_page: 30 } : undefined);
     if (!dialog.open || generation !== current || request !== requestSequence || busy) return;
     if (!response.ok) {
+      if (isList && guestAccess && response.status === 401) { show('welcome'); return; }
       if (isList && listFingerprint === undefined) $('.sw-list').textContent = statusText;
       if (!isList) status.textContent = response.status === 404 ? L('Không tìm thấy cuộc trò chuyện.', 'Conversation unavailable.') : statusText;
       return;

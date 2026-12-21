@@ -517,7 +517,9 @@ export function registerAdminCoreRoutes(route, app) {
   });
 
   // ---------------------------------------------------------------------------------------------- tickets
-  const ticketRow = (t) => ({ id: t.id, subject: t.subject, category: t.category, status: t.status, user: { id: t.user_id, name: t.u_name, email: t.u_email },
+  const guestJoin = 'LEFT JOIN support_guest_tickets g ON g.ticket_id=t.id';
+  const ticketRow = (t) => ({ id: t.id, subject: t.subject, category: t.category, status: t.status, guest: Boolean(t.g_name),
+    user: t.g_name ? { id: null, name: t.g_name === 'Guest visitor' ? `Guest #${t.id}` : t.g_name, email: null } : { id: t.user_id, name: t.u_name, email: t.u_email },
     unread: Boolean(t.staff_unread), last_content: t.last_content ?? null,
     created_at: iso(t.created_at), updated_at: iso(t.updated_at) });
   route('GET', '/api/admin/tickets', (ctx) => {
@@ -526,23 +528,26 @@ export function registerAdminCoreRoutes(route, app) {
     const where = [];
     const args = [me.id];
     if (q.get('unread') === '1') where.push(unreadForStaff);
+    if (q.get('visitor') === '1') where.push('g.ticket_id IS NOT NULL');
     if (['open', 'pending', 'closed'].includes(q.get('status'))) { where.push('t.status = ?'); args.push(q.get('status')); }
     if (q.get('category')) { where.push('t.category = ?'); args.push(q.get('category')); }
     const s = str(q.get('q'));
     if (s) {
-      if (/^#?\d+$/.test(s)) { where.push('t.id = ?'); args.push(Number(s.replace('#', ''))); } else { const l = likeClause(['t.subject', 'u.email'], s); where.push(l.sql); args.push(...l.args); }
+      if (/^#?\d+$/.test(s)) { where.push('t.id = ?'); args.push(Number(s.replace('#', ''))); } else { const l = likeClause(['t.subject', 'u.email', 'u.name', 'g.display_name'], s); where.push(l.sql); args.push(...l.args); }
     }
     const { page, perPage, offset } = pageParams(q, { perPage: 30 });
     const w = where.length ? 'WHERE ' + where.join(' AND ') : '';
-    const from = `FROM tickets t JOIN users u ON u.id = t.user_id ${staffReadJoin}`;
+    const from = `FROM tickets t JOIN users u ON u.id = t.user_id ${staffReadJoin} ${guestJoin}`;
+    const order = q.get('sort') === 'activity' ? 't.updated_at DESC, t.id DESC' : "staff_unread DESC, t.status='open' DESC, t.updated_at DESC, t.id DESC";
     const total = P(`SELECT COUNT(*) AS n ${from} ${w}`).get(...args).n;
-    const rows = P(`SELECT t.*, u.name AS u_name, u.email AS u_email, ${unreadForStaff} AS staff_unread,
+    const rows = P(`SELECT t.*, u.name AS u_name, u.email AS u_email, g.display_name AS g_name, ${unreadForStaff} AS staff_unread,
       (SELECT substr(c.content,1,180) FROM ticket_contents c WHERE c.ticket_id=t.id ORDER BY c.id DESC LIMIT 1) AS last_content
-      ${from} ${w} ORDER BY staff_unread DESC, t.status='open' DESC, t.updated_at DESC, t.id DESC LIMIT ? OFFSET ?`).all(...args, perPage, offset);
+      ${from} ${w} ORDER BY ${order} LIMIT ? OFFSET ?`).all(...args, perPage, offset);
     ok(ctx.res, { tickets: rows.map(ticketRow), pagination: pageInfo(total, page, perPage, rows.length) });
   });
   const ticketDetail = (id) => {
-    const t = P('SELECT t.*, u.name AS u_name, u.email AS u_email FROM tickets t JOIN users u ON u.id = t.user_id WHERE t.id = ?').get(id);
+    const t = P(`SELECT t.*, u.name AS u_name, u.email AS u_email, g.display_name AS g_name
+      FROM tickets t JOIN users u ON u.id = t.user_id ${guestJoin} WHERE t.id = ?`).get(id);
     if (!t) throw new HttpError(404, 'not_found');
     const wr = P('SELECT * FROM wallet_reviews WHERE ticket_id = ?').get(t.id);
     return { ...ticketRow(t), contents: supportContents(db, id, '/api/admin/tickets').map((c) => ({ id: c.id, author: c.author, content: c.content, attachments: c.attachments, created_at: iso(c.created_at) })),
@@ -577,7 +582,7 @@ export function registerAdminCoreRoutes(route, app) {
       markTicketRead(id, me.id, last);
       P('UPDATE tickets SET status = ?, user_unread = 1, updated_at = ? WHERE id = ?').run(bool(b.close) ? 'closed' : 'pending', now, id);
     });
-    const user = users.byId(t.user_id);
+    const user = P('SELECT 1 FROM support_guest_tickets WHERE ticket_id=?').get(id) ? null : users.byId(t.user_id);
     if (user) {
       notifier.user(user, 'ticket_reply', user.locale === 'en' ? `Support replied to "${t.subject}".` : `Hỗ trợ đã trả lời "${t.subject}".`, {
         link: `/app/support/ticket?id=${id}`,

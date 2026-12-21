@@ -92,8 +92,8 @@ export const ROUTES = [
   { path: '/admin/partner-training', screen: 'partnerTraining', mod: 'partner-training', title: 'Đào tạo đối tác', added: true },
   { path: '/admin/referrals', screen: 'referrals', mod: 'customers', title: 'Thưởng Giới Thiệu Khách' },
   { path: '/admin/referrals/:userId', screen: 'referralDetail', mod: 'customers', title: 'Chi tiết giới thiệu' },
-  { path: '/admin/tickets', screen: 'tickets', mod: 'customers', title: 'Hỗ Trợ Trực Tuyến' },
-  { path: '/admin/tickets/:id', screen: 'ticketDetail', mod: 'customers', title: 'Hỗ Trợ Trực Tuyến' },
+  { path: '/admin/tickets', screen: 'supportInbox', mod: 'support', title: 'Hỗ Trợ Trực Tuyến' },
+  { path: '/admin/tickets/:id', screen: 'supportInbox', mod: 'support', title: 'Hỗ Trợ Trực Tuyến' },
   // 3. Finance
   { path: '/admin/requests', screen: 'requests', mod: 'finance', title: 'Payout Requests', hidden: true },
   { path: '/admin/requests/:id', screen: 'requestAudit', mod: 'finance', title: 'Kiểm Toán Yêu Cầu Rút', hidden: true },
