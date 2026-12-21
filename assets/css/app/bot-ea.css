@@ -44,7 +44,7 @@
 }
 
 /* ------------------------------------------------------------------ status checklist */
-.be-status, .be-act, .be-dl { padding: 1.125rem; }
+.be-status, .be-act, .be-dl, .be-guide { padding: 1.125rem; }
 .be-conds { list-style: none; margin: 0; padding: 0; display: grid; gap: .625rem; }
 @media (min-width: 768px) { .be-conds { grid-template-columns: 1fr 1fr; } }
 .be-cond { display: flex; gap: .75rem; align-items: flex-start; padding: .875rem; border-radius: 12px; border: 1px solid var(--ap-line); background: var(--ap-w3, rgb(255 255 255 / .03)); }

@@ -45,6 +45,11 @@ const S = {
     fPendingT: 'Yêu cầu đang chờ duyệt', fPendingD: 'Đã gửi {date} · IB {account}',
     fRejectedT: 'Yêu cầu trước chưa được duyệt', fRejectedD: 'Lý do: {reason}. Bạn có thể kiểm tra lại và gửi yêu cầu mới.',
     fApprovedT: 'Đăng ký IB đã được duyệt', fApprovedD: 'IB {account}',
+    gdTitle: 'Cách nhận Bot EA', gdSub: 'Bot EA miễn phí cho đối tác BackComTrader. Làm theo 4 bước:',
+    gd1: 'Trở thành đối tác', gd1d: 'Mở tài khoản Exness, XM hoặc Vantage qua link của BackComTrader, hoặc đăng ký làm đối tác IB (xem mục "2 cách mở khoá Bot EA" bên dưới).',
+    gd2: 'Liên kết tài khoản và chờ duyệt', gd2d: 'Liên kết tài khoản sàn trong App (hoặc gửi yêu cầu IB). Admin duyệt xong, Bot EA tự mở khoá trên trang này.',
+    gd3: 'Gửi số tài khoản MT5 để kích hoạt', gd3d: 'Nhập số tài khoản MT5 sẽ chạy bot ở mục "Kích hoạt Bot EA". Admin kích hoạt xong bạn nhận thông báo.',
+    gd4: 'Tải bot và cài vào MT5', gd4d: 'Tải file bot (.ex5) ở mục "Tải Bot EA và hướng dẫn", đọc hướng dẫn, chép vào MT5, bật Algo Trading. Bot chỉ chạy trên MetaTrader 5 (Windows hoặc VPS).',
     dlTitle: 'Tải Bot EA và hướng dẫn', dlSub: 'Tải file bot (.ex5) và đọc hướng dẫn sử dụng. Bot chỉ chạy trên tài khoản MT5 đã được kích hoạt (mục bên dưới).',
     dlSuper: 'EA Super Profit', dlSuperD: 'Bot lưới Grid/DCA cho MT5, có hướng dẫn sử dụng đầy đủ.', dlOne: 'EA Nam Anh One Click', dlOneD: 'Bot EA cho MT5 của Nam Anh Investor.', dlCta: 'Tải bot và xem hướng dẫn',
     actTitle: 'Kích hoạt Bot EA cho tài khoản MT5', actSub: 'Gắn số tài khoản MT5 sẽ chạy bot. Admin kiểm tra rồi kích hoạt số này, bạn sẽ nhận thông báo khi xong.',
@@ -90,6 +95,11 @@ const S = {
     fPendingT: 'Request awaiting review', fPendingD: 'Sent {date} · IB {account}',
     fRejectedT: 'Your last request was not approved', fRejectedD: 'Reason: {reason}. You can check and send a new request.',
     fApprovedT: 'IB registration approved', fApprovedD: 'IB {account}',
+    gdTitle: 'How to get the Bot EA', gdSub: 'The Bot EA is free for BackComTrader partners. Four steps:',
+    gd1: 'Become a partner', gd1d: 'Open an Exness, XM or Vantage account with the BackComTrader link, or register as an IB partner (see "2 ways to unlock Bot EA" below).',
+    gd2: 'Link your account and wait for approval', gd2d: 'Link your broker account in the app (or send an IB request). Once an admin approves it, the Bot EA unlocks on this page.',
+    gd3: 'Send your MT5 account number to activate', gd3d: 'Enter the MT5 account number that will run the bot in "Activate the Bot EA". You are notified once an admin has activated it.',
+    gd4: 'Download the bot and install it in MT5', gd4d: 'Download the bot file (.ex5) in "Download the Bot EA and its guide", read the guide, copy it into MT5 and turn on Algo Trading. The bot only runs on MetaTrader 5 (Windows or VPS).',
     dlTitle: 'Download the Bot EA and its guide', dlSub: 'Download the bot file (.ex5) and read the user guide. The bot only runs on an activated MT5 account (section below).',
     dlSuper: 'EA Super Profit', dlSuperD: 'Grid/DCA bot for MT5 with a full user guide (in Vietnamese).', dlOne: 'EA Nam Anh One Click', dlOneD: 'Bot EA for MT5 by Nam Anh Investor.', dlCta: 'Download and read the guide',
     actTitle: 'Activate the Bot EA for your MT5 account', actSub: 'Bind the MT5 account that will run the bot. An admin checks and activates it, and you are notified when it is done.',
@@ -134,6 +144,16 @@ function body(lang) {
   </div>
 </section>
 
+<section class="ap-card be-guide" id="cach-nhan" aria-labelledby="be-gd-h">
+  <header class="be-sec-h"><h2 id="be-gd-h" class="be-h2">${esc(s.gdTitle)}</h2><p class="be-sub">${esc(s.gdSub)}</p></header>
+  <ol class="be-steps">
+    ${step(1, s.gd1, s.gd1d)}
+    ${step(2, s.gd2, s.gd2d)}
+    ${step(3, s.gd3, s.gd3d)}
+    ${step(4, s.gd4, s.gd4d)}
+  </ol>
+</section>
+
 <section class="ap-card be-status" id="check-account" aria-labelledby="be-st-h">
   <header class="be-sec-h"><h2 id="be-st-h" class="be-h2">${esc(s.statusTitle)}</h2><p class="be-sub">${esc(s.statusSub)}</p></header>
   <ul class="be-conds">${cond('broker')}${cond('ib')}</ul>
@@ -169,7 +189,7 @@ function body(lang) {
   </form>
 </section>
 
-<section class="be-ways" aria-labelledby="be-ways-h">
+<section class="be-ways" id="cach-mo-khoa" aria-labelledby="be-ways-h">
   <header class="be-sec-h"><h2 id="be-ways-h" class="be-h2">${esc(s.waysTitle)}</h2><p class="be-sub">${esc(s.waysSub)}</p></header>
   <div class="be-ways-grid">
     <article class="ap-card be-way" data-way="broker">

@@ -862,7 +862,7 @@ const FEATURED_EN = [
   { key: 'chart', title: 'Chart', desc: 'Free trading chart', href: '/en/tools/chart?tab=chart' },
   { key: 'signal', title: 'Signal', desc: 'Per-asset signal board', href: '/en/tools/chart?tab=signal' },
   { key: 'botea', title: 'Bot EA', desc: 'Automated trading bots', href: '/app/bot-ea', children: [
-    { title: 'Free EA', href: '/app/bot-ea' }, { title: 'VPS rental', href: '/app/vps' }, { title: 'Funded trading', href: '/app/trade-quy' }] },
+    { title: 'Free EA', href: '/app/bot-ea' }, { key: 'how-to-get', title: 'How to get the EA', href: '/app/bot-ea#cach-nhan' }, { title: 'VPS rental', href: '/app/vps' }, { title: 'Funded trading', href: '/app/trade-quy' }] },
   { key: 'indicators', title: 'Indicators', desc: 'Free MT4 & MT5 indicator library', href: '/en/indicators', children: [
     { title: 'Download MetaTrader 4', href: '/app/chi-bao/mt4' }, { title: 'Download MetaTrader 5', href: '/app/chi-bao/mt5' }] },
 ];
