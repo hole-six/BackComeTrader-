@@ -13,14 +13,29 @@ const validPrice = (v) => Number.isFinite(v) && v > 0;
 const validSide = (s) => s === 0 || s === 1;
 const crossed = (side, price, stop) => side === 1 ? price <= stop : price >= stop;
 const bounds = (side, candle) => side === 1 ? candle.low : candle.high;
+const favorableBound = (side, candle) => side === 1 ? candle.high : candle.low;
+const sign = (side) => side === 1 ? 1 : -1;
 const direction = (s) => s === 1 ? 'LONG' : 'SHORT';
+const BREAKEVEN_EPSILON = 1e-8;
 const formatPrice = new Intl.NumberFormat('vi-VN', { maximumSignificantDigits: 12 }).format;
 const formatTime = new Intl.DateTimeFormat('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', dateStyle: 'short', timeStyle: 'medium' }).format;
 
 export function stopClass(side, entry, stop) {
-  const pnl = (stop - entry) * (side === 1 ? 1 : -1);
-  if (Math.abs(pnl) < 1e-8) return 'SL hòa vốn';
+  const pnl = (stop - entry) * sign(side);
+  if (Math.abs(pnl) < BREAKEVEN_EPSILON) return 'SL hòa vốn';
   return pnl > 0 ? 'SL dương · khóa lãi theo giá' : 'SL âm · còn dưới hòa vốn';
+}
+
+function riskAtStop(side, entry, stop) {
+  if (!validSide(side) || !validPrice(entry) || !validPrice(stop)) return 0;
+  const risk = (entry - stop) * sign(side);
+  return risk >= BREAKEVEN_EPSILON ? risk : 0;
+}
+
+function positionRisk(position, engine) {
+  const initial = engine.nt === position.opened && engine.n === position.side ? engine.x : null;
+  return position.risk ?? (riskAtStop(position.side, position.entry, position.stop)
+    || riskAtStop(position.side, position.entry, initial));
 }
 
 function touch(position, at, seen, precision) {
@@ -29,42 +44,75 @@ function touch(position, at, seen, precision) {
     entry: position.entry, stop: position.stop, seen, precision };
 }
 
-export function tradeTouch(position, trade, now) {
-  if (!position || !validSide(position.side) || position.stoppedAt || !validPrice(position.stop)
+function takeProfits(position, at, price, precision) {
+  const { opened, side, entry, risk } = position;
+  const events = [];
+  if (!validPrice(price) || !validPrice(risk)) return events;
+  for (let level = (position.tpReached ?? 0) + 1; level <= 3; level++) {
+    const target = entry + sign(side) * risk * level;
+    const rounding = Number.EPSILON * Math.max(entry, price, target) * 4;
+    if (!validPrice(target) || (price - target) * sign(side) < -rounding) break;
+    position.tpReached = level;
+    events.push({ id: `${opened}:${side}:tp:${level}`, type: 'tp', level, at, side, entry,
+      target, risk, seen: precision === 'trade' ? price : null, precision });
+  }
+  return events;
+}
+
+export function tradeEvents(position, trade, now) {
+  if (!position || !validSide(position.side) || position.stoppedAt
       || !validPrice(trade.price) || !Number.isSafeInteger(trade.time)
       || trade.time < position.through || trade.time >= position.through + M5
-      || trade.time < now - 60_000 || trade.time > now + 3_000) return null;
-  return crossed(position.side, trade.price, position.stop) ? touch(position, trade.time, trade.price, 'trade') : null;
+      || trade.time < now - 60_000 || trade.time > now + 3_000) return [];
+  if (validPrice(position.stop) && crossed(position.side, trade.price, position.stop)) {
+    return [touch(position, trade.time, trade.price, 'trade')];
+  }
+  return takeProfits(position, trade.time, trade.price, 'trade');
 }
 
 export function advancePosition(position, engine, previousCandle, boundary) {
-  if (position?.through >= boundary) return { position, events: [] };
+  if (position?.through >= boundary) {
+    return { position: { ...position, risk: positionRisk(position, engine) }, events: [] };
+  }
   const events = [];
-  const next = position ? { ...position, through: boundary } : { through: boundary };
-  if (previousCandle && validSide(next.side) && !next.stoppedAt && validPrice(next.stop)) {
+  const next = position ? { ...position, through: boundary, risk: positionRisk(position, engine) } : { through: boundary };
+  if (previousCandle && validSide(next.side) && !next.stoppedAt) {
     const extreme = bounds(next.side, previousCandle);
-    if (validPrice(extreme) && crossed(next.side, extreme, next.stop)) {
+    if (validPrice(next.stop) && validPrice(extreme) && crossed(next.side, extreme, next.stop)) {
+      // A closed candle cannot tell which level was touched first.
       events.push(touch(next, boundary, null, 'candle'));
+    } else {
+      events.push(...takeProfits(next, boundary, favorableBound(next.side, previousCandle), 'candle'));
     }
   }
   if (!validSide(engine.n) || !validPrice(engine.ne) || !Number.isSafeInteger(engine.nt)) return { position: next, events };
   const stop = validPrice(engine.ns) ? engine.ns : null;
   const trade = engine.g.at(-1);
   if (engine.nt !== next.opened || engine.n !== next.side) {
-    const opened = { through: boundary, opened: engine.nt, side: engine.n, entry: engine.ne, stop, stoppedAt: null };
+    const opened = { through: boundary, opened: engine.nt, side: engine.n, entry: engine.ne, stop, stoppedAt: null, tpReached: 0 };
+    opened.risk = positionRisk(opened, engine);
     // On first startup establish the current trade, without publishing historical entries.
     if (position && engine.nt + M5 === boundary && trade?.t === engine.nt && trade.s === engine.n) {
       events.push({ id: `${opened.opened}:${opened.side}:entry`, type: 'entry', at: boundary,
-        side: opened.side, entry: opened.entry, stop, initial: trade.x, price: trade.p });
+        side: opened.side, entry: opened.entry, stop, initial: trade.x, price: trade.p, risk: opened.risk });
     }
     return { position: opened, events };
   }
   if (!next.stoppedAt && stop !== null && stop !== next.stop) {
+    next.risk = riskAtStop(next.side, next.entry, stop) || next.risk;
     events.push({ id: `${next.opened}:${next.side}:stop:${boundary}`, type: 'stop', at: boundary,
-      side: next.side, entry: next.entry, before: next.stop, stop });
+      side: next.side, entry: next.entry, before: next.stop, stop, risk: next.risk });
     next.stop = stop;
   }
   return { position: next, events };
+}
+
+export function recoverPosition(saved, engine, boundary) {
+  const sameTrade = saved && saved.opened === engine.nt && saved.side === engine.n;
+  // Reconcile the latest stop for a known trade without inferring touches during the outage.
+  const result = advancePosition(sameTrade ? saved : null, engine, null, boundary);
+  for (const event of result.events) event.precision = 'resync';
+  return result;
 }
 
 export function alertText(symbol, e) {
@@ -80,13 +128,21 @@ export function alertText(symbol, e) {
   } else if (e.type === 'stop') {
     lines.push(`🔁 Cập nhật SL · ${name}`, `SL: ${price(e.before)} → ${price(e.stop)}`,
       `Điểm vào S/R: ${price(e.entry)}`, stopClass(e.side, e.entry, e.stop));
-  } else {
+  } else if (e.type === 'tp') {
+    lines.push(`🎯 Chạm TP${e.level} · ${name}`, `Mức TP${e.level}: ${price(e.target)} (${e.level}R)`,
+      `Điểm vào S/R: ${price(e.entry)}`);
+    if (e.precision === 'candle') lines.push(`Nến M5 đã đóng xác nhận giá chạm hoặc vượt TP${e.level}`);
+  } else if (e.type === 'hit') {
     lines.push(`🛑 Chạm SL · ${name}`, `Mức SL: ${price(e.stop)}`, `Điểm vào S/R: ${price(e.entry)}`,
       stopClass(e.side, e.entry, e.stop));
-    if (e.precision === 'trade') lines.push(`Giá giao dịch quan sát: ${price(e.seen)}`);
-    else lines.push('Mức SL nằm trong biên độ nến M5 đã đóng');
+    if (e.precision === 'candle') lines.push('Nến M5 đã đóng xác nhận giá chạm hoặc vượt SL');
+  } else {
+    throw Error('Unconfigured Signal event');
   }
-  return [...lines, `${e.precision === 'candle' ? 'Nến đóng' : 'Thời điểm'}: ${formatTime(e.at)} (giờ Việt Nam)`,
+  if (validPrice(e.risk)) lines.push(`Khoảng rủi ro 1R: ${price(e.risk)}`);
+  if (e.precision === 'trade') lines.push(`Giá giao dịch quan sát: ${price(e.seen)}`);
+  const timeLabel = e.precision === 'candle' ? 'Nến đóng' : e.precision === 'resync' ? 'Đồng bộ lúc' : 'Thời điểm';
+  return [...lines, `${timeLabel}: ${formatTime(e.at)} (giờ Việt Nam)`,
     `https://backcomtrader.vn/vi/tools/chart?tab=signal&sig=${symbol}`].join('\n');
 }
 
@@ -124,7 +180,12 @@ function main() {
       created_at INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'queued', next_at INTEGER NOT NULL DEFAULT 0, message_id INTEGER);`);
   const update = data.prepare('INSERT INTO live_positions VALUES (?,?) ON CONFLICT(symbol) DO UPDATE SET body=excluded.body');
   const add = data.prepare('INSERT OR IGNORE INTO live_outbox (id,symbol,payload,created_at) VALUES (?,?,?,?)');
-  const due = data.prepare("SELECT * FROM live_outbox WHERE status='queued' AND next_at<=? AND created_at>? ORDER BY rowid LIMIT 1");
+  const due = data.prepare(`SELECT item.* FROM live_outbox item
+    WHERE item.status='queued' AND item.next_at<=$now AND item.created_at>$cutoff
+      AND NOT EXISTS (SELECT 1 FROM live_outbox earlier
+        WHERE earlier.symbol=item.symbol AND earlier.rowid<item.rowid AND earlier.status='queued'
+          AND earlier.created_at>$cutoff)
+    ORDER BY item.rowid LIMIT 1`);
   const mark = data.prepare('UPDATE live_outbox SET status=?, next_at=?, message_id=? WHERE id=?');
   const positions = new Map(data.prepare('SELECT symbol,body FROM live_positions').all().map(r => [r.symbol, JSON.parse(r.body)]));
   const caches = new Map(Object.keys(coins).map(symbol => [symbol, { p15: [], t5: [], through: 0, p15At: 0, retryAt: 0 }]));
@@ -168,10 +229,10 @@ function main() {
       return;
     }
     const next = { ...position };
-    const hit = tradeTouch(next, trade, Date.now());
-    if (!hit) return;
-    persist(symbol, next, [hit]);
-    if (publicState[symbol]) { publicState[symbol].stoppedAt = next.stoppedAt; publish(); }
+    const events = tradeEvents(next, trade, Date.now());
+    if (!events.length) return;
+    persist(symbol, next, events);
+    if (next.stoppedAt && publicState[symbol]) { publicState[symbol].stoppedAt = next.stoppedAt; publish(); }
   };
   const refreshMarket = async (symbol, boundary) => {
     const cache = caches.get(symbol);
@@ -195,18 +256,22 @@ function main() {
     const events = [];
     for (let at = start; at <= boundary; at += M5) {
       engine = evaluate(at);
-      const next = advancePosition(pos, engine, current ? barMap.get(at) : null, at);
+      const next = current ? advancePosition(pos, engine, barMap.get(at), at) : recoverPosition(saved, engine, at);
       pos = next.position;
       events.push(...next.events);
     }
-    engine ||= evaluate(boundary); // resume inside a boundary already processed before restart
+    if (!engine) {
+      // Resume inside a boundary already processed before restart, including rows saved before TP tracking.
+      engine = evaluate(boundary);
+      pos = advancePosition(pos, engine, null, boundary).position;
+    }
     persist(symbol, pos, events);
     cache.through = boundary;
     const { n, ne, nt, ns, x, nb, g } = engine;
     publicState[symbol] = { n, ne, nt, ns, x, nb, g: g.slice(-16), through: boundary, stoppedAt: pos.stoppedAt || null };
     const pending = quoteBuffer.get(symbol);
     quoteBuffer.set(symbol, []);
-    for (const trade of pending) if (trade.time >= boundary) onTrade(symbol, trade);
+    for (const trade of pending.sort((a, b) => a.time - b.time)) if (trade.time >= boundary) onTrade(symbol, trade);
     console.log(JSON.stringify({ market: markets[symbol], through: new Date(boundary).toISOString(), engine: engine.engine,
       side: validSide(n) ? direction(n) : null, sl: ns, stopped: Boolean(pos.stoppedAt), events: events.map(e => e.type) }));
   };
@@ -271,7 +336,7 @@ function main() {
 
   const flush = () => {
     const now = Date.now();
-    const row = due.get(now, now - LIVE_WINDOW);
+    const row = due.get({ now, cutoff: now - LIVE_WINDOW });
     if (!row) return;
     const event = JSON.parse(row.payload);
     const text = alertText(row.symbol, event);
