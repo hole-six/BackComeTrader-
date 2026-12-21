@@ -1,11 +1,38 @@
 import { $, esc, L, LANG_OPTIONS, langName } from '../core.js';
 import { api } from '../api.js';
-import { badge, confirm, errorBox, openDialog, pageHeader, toast, toastErr } from '../ui.js';
+import { badge, confirm, empty, errorBox, icon, openDialog, pageHeader, searchHtml, toast, toastErr } from '../ui.js';
 
 const endpoint = '/api/admin/partner-training';
 const brokers = { exness: 'Exness', xm: 'XM', vantage: 'Vantage' };
 const general = L('Hướng dẫn chung', 'General guides');
 const language = (key) => langName(key);
+
+function lessonCard(video) {
+  const broker = brokers[video.broker] || general;
+  const active = video.published;
+  const type = video.youtube_id ? 'YouTube' : 'MP4';
+  const action = (id, label, ic, cls = 'ad-btn-2') =>
+    `<button type="button" class="${cls}" data-training-action="${id}" data-id="${video.id}">${icon(ic)}${esc(label)}</button>`;
+  return `<article class="ad-training-lesson">
+    <button type="button" class="ad-training-cover" data-training-action="preview" data-id="${video.id}"
+      aria-label="${esc(L('Xem trước', 'Preview') + ' · ' + video.title)}">
+      ${video.youtube_id ? `<img src="https://i.ytimg.com/vi/${encodeURIComponent(video.youtube_id)}/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">` : ''}
+      <span class="ad-training-source">${type}</span><span class="ad-training-play">${icon('play')}</span>
+      <span class="ad-training-preview">${L('Xem trước', 'Preview')}</span>
+    </button>
+    <div class="ad-training-content">
+      <div class="ad-training-meta">${badge(active ? 'published' : 'draft', active ? L('Đã xuất bản', 'Published') : L('Bản nháp', 'Draft'), active ? 'ok' : 'muted')}
+        <span>${L('Thứ tự', 'Order')} ${video.sort_order}</span></div>
+      <h2>${esc(video.title)}</h2>
+      <p>${esc(broker)} · ${esc(language(video.language))}</p>
+    </div>
+    <footer class="ad-training-actions">
+      ${action('edit', L('Sửa', 'Edit'), 'pencil')}
+      ${action('toggle', active ? L('Ẩn video', 'Unpublish') : L('Xuất bản', 'Publish'), active ? 'eye' : 'check', active ? 'ad-btn-2' : 'ad-btn')}
+      ${action('delete', L('Xóa', 'Delete'), 'trash', 'ad-btn-danger')}
+    </footer>
+  </article>`;
+}
 
 function editor(video, maxBytes) {
   const editing = Boolean(video);
@@ -67,37 +94,57 @@ export async function partnerTraining(ctx) {
   const title = L('Đào tạo đối tác', 'Partner training');
   const create = L('Thêm video', 'Add video');
   el.innerHTML = pageHeader({ title,
-    desc: L('Thêm link YouTube hoặc tệp MP4 làm bản nháp, xem trước rồi xuất bản cho đối tác đã được duyệt.', 'Add a YouTube link or an MP4 as a draft, preview it and publish it for approved partners.'),
-    actions: `<button class="ad-btn" type="button" data-training-create disabled>${create}</button>`,
-  }) + `<section class="ad-card ad-pad"><div data-training-list aria-live="polite">${L('Đang tải…', 'Loading…')}</div></section>`;
+    actions: `<button class="ad-btn" type="button" data-training-create disabled>${icon('plus')}${create}</button>`,
+  }) + `<section class="ad-training">
+    <div class="ad-training-toolbar" hidden>
+      ${searchHtml(L('Tìm bài học…', 'Find a lesson…'))}
+      <select class="ad-input" data-training-filter aria-label="${L('Trạng thái xuất bản', 'Publication status')}">
+        <option value="">${L('Mọi trạng thái', 'All statuses')}</option>
+        <option value="published">${L('Đã xuất bản', 'Published')}</option>
+        <option value="draft">${L('Bản nháp', 'Draft')}</option>
+      </select>
+    </div>
+    <div data-training-list aria-busy="true">${L('Đang tải video…', 'Loading videos…')}</div>
+  </section>`;
   const list = $('[data-training-list]', el);
   const upload = $('[data-training-create]', el);
+  const toolbar = $('.ad-training-toolbar', el);
+  const search = $('[data-search]', toolbar);
+  const filter = $('[data-training-filter]', toolbar);
   let videos = [];
   let maxBytes = 0;
+
+  function paint() {
+    const query = search.value.trim().toLocaleLowerCase();
+    const matches = videos.filter(video => (!filter.value || video.published === (filter.value === 'published'))
+      && [video.title, brokers[video.broker] || general, language(video.language)].some(value => value.toLocaleLowerCase().includes(query)));
+    $('[data-search-clear]', toolbar).hidden = !search.value;
+    list.innerHTML = matches.length ? `<div class="ad-training-grid">${matches.map(lessonCard).join('')}</div>`
+      : `<div class="ad-card">${empty(videos.length ? L('Không có bài học phù hợp.', 'No matching lessons.') : L('Chưa có video đào tạo.', 'No training videos yet.'))}</div>`;
+  }
 
   async function load() {
     const result = await api.get(endpoint);
     if (!ctx.alive()) return;
+    list.setAttribute('aria-busy', 'false');
     if (!result.ok || !Array.isArray(result.data?.videos)) {
       upload.disabled = true;
+      toolbar.hidden = true;
       list.innerHTML = errorBox(L('Chưa tải được danh sách video.', 'Could not load training videos.'));
+      $('[data-retry]', list).onclick = load;
       return;
     }
     videos = result.data.videos;
     maxBytes = result.data.max_bytes;
     upload.disabled = false;
-    list.innerHTML = videos.length ? `<ul class="ad-list">${videos.map((video) =>
-      `<li class="ad-row sb"><div><strong>${esc(video.title)}</strong>
-         <p class="ad-muted">${esc(brokers[video.broker] || general)} · ${language(video.language)} · ${L('Thứ tự', 'Order')} ${video.sort_order}</p></div>
-         <div class="ad-row">
-           ${video.published ? badge('published', L('Đã xuất bản', 'Published'), 'ok') : badge('draft', L('Bản nháp', 'Draft'), 'muted')}
-           <button type="button" class="ad-btn-2" data-training-action="preview" data-id="${video.id}">${L('Xem trước', 'Preview')}</button>
-           <button type="button" class="ad-btn-2" data-training-action="edit" data-id="${video.id}">${L('Sửa', 'Edit')}</button>
-           <button type="button" class="ad-btn-2" data-training-action="toggle" data-id="${video.id}">${video.published ? L('Ẩn video', 'Unpublish') : L('Xuất bản', 'Publish')}</button>
-           <button type="button" class="ad-btn-2" data-training-action="delete" data-id="${video.id}">${L('Xóa', 'Delete')}</button>
-         </div></li>`).join('')}</ul>` : `<p class="ad-muted">${L('Chưa có video. Chọn “Tải video” để thêm bài học đầu tiên.', 'No videos yet. Select “Upload video” to add the first lesson.')}</p>`;
+    toolbar.hidden = !videos.length;
+    paint();
   }
 
+  search.addEventListener('input', paint);
+  filter.addEventListener('change', paint);
+  $('[data-search-clear]', toolbar).onclick = () => { search.value = ''; paint(); search.focus(); };
+  list.addEventListener('error', event => { if (event.target.matches('.ad-training-cover img')) event.target.remove(); }, true);
   async function edit(video) {
     const dialog = editor(video, maxBytes);
     ctx.onCleanup(() => dialog.close(false));

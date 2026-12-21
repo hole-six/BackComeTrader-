@@ -49,7 +49,7 @@ const widget = mountSupportWidget({
   } },
   refreshUnread: updateUnread,
 });
-if (channels.length) document.documentElement.classList.add('sw-public-ready');
+if (legacy) document.documentElement.classList.add('sw-public-contacts');
 updateUnread();
 setInterval(updateUnread, 14000);
 window.addEventListener('focus', updateUnread);

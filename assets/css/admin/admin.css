@@ -900,7 +900,8 @@ html { font-size: 15px; }
 .ad-side-foot { padding: .5rem 1rem; }
 .ad-main { padding: 1.25rem 0 2rem; }
 .ad-page { padding: 0 1.25rem; max-width: 120rem; }
-.ad-search { height: 2.125rem; flex-basis: 18rem; }
+.ad-search { height: 2.125rem; }
+@media (min-width: 640px) { .ad-search { flex-basis: 18rem; } }
 .ad-ib { width: 2rem; height: 2rem; }
 .ad-pill { padding: .1875rem .625rem .1875rem .1875rem; }
 .ad-av { width: 1.5rem; height: 1.5rem; }
@@ -960,6 +961,43 @@ button.ad-st { cursor: pointer; } button.ad-st:hover { background: var(--ad-hove
 @media (max-width: 560px) { .ad-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ad-st:nth-child(odd) { border-left: 0; } .ad-st:nth-child(n+3) { border-top: 1px solid var(--ad-line); } .ad-st:nth-child(4) { border-left: 1px solid var(--ad-line); } }
 .ad-nav-a { white-space: nowrap; }
 .ad-nav-a > span:not(.ad-nav-new):not(.ad-nav-cnt) { overflow: hidden; text-overflow: ellipsis; }
+
+.ad-inbox-tabs { margin-block-end: 1.2rem; flex-wrap: wrap; }
+.ad-inbox-tabs .ad-tab { gap: .4rem; min-height: 2.35rem; text-decoration: none; }
+.ad-inbox-tabs .ad-tab[aria-current="page"] { background: var(--ad-p); color: var(--ad-p-ink); }
+
+.ad-training { max-inline-size: 88rem; }
+.ad-training-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; margin-block-end: 1rem; }
+.ad-training-toolbar[hidden] { display: none; }
+.ad-training-toolbar .ad-inwrap { flex: 0 1 24rem; }
+.ad-training-toolbar :is(input, select) { min-block-size: 2.5rem; }
+.ad-training-toolbar select { inline-size: auto; }
+.ad-training-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: 1rem; }
+.ad-training-lesson { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--ad-line-2); border-radius: 1rem; background: var(--ad-raised); }
+.ad-training-cover { display: grid; place-items: center; position: relative; isolation: isolate; inline-size: 100%; aspect-ratio: 16/9; overflow: hidden; background: radial-gradient(ellipse at 55% 55%, #4b3b17, #161512 68%); }
+.ad-training-cover img { position: absolute; inset: 0; z-index: -2; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.ad-training-cover::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(transparent 50%, rgb(0 0 0 / .75)); }
+.ad-training-source, .ad-training-preview { position: absolute; inset-inline-start: .7rem; padding: .13rem .48rem; border-radius: .38rem; background: rgb(10 10 10 / .8); color: #fff; font-size: .7rem; font-weight: 650; }
+.ad-training-source { inset-block-start: .7rem; }
+.ad-training-preview { inset-block-end: .7rem; }
+.ad-training-play { display: grid; place-items: center; inline-size: 3rem; block-size: 3rem; border-radius: 50%; background: var(--ad-p); color: var(--ad-p-ink); transition: scale .16s ease; }
+.ad-training-play .ad-ic { inline-size: 1.3rem; block-size: 1.3rem; }
+.ad-training-cover:hover .ad-training-play { scale: 1.12; }
+.ad-training-cover:focus-visible { outline: 2px solid var(--ad-p); outline-offset: -3px; }
+.ad-training-content { display: grid; gap: .5rem; align-content: start; flex: 1; padding: .85rem 1rem; }
+.ad-training-meta { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
+.ad-training-content h2 { margin: 0; color: var(--ad-text); font-size: .99rem; line-height: 1.45; font-weight: 650; overflow-wrap: anywhere; }
+.ad-training-content p, .ad-training-meta > span:last-child { margin: 0; color: var(--ad-muted); font-size: .76rem; }
+.ad-training-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem; padding: .65rem 1rem; border-block-start: 1px solid var(--ad-line); }
+.ad-training-actions > button { min-block-size: 2.5rem; }
+.ad-training-actions > :last-child { margin-inline-start: auto; }
+
+.ad-user-actions { gap: .32rem; }
+.ad-user-actions button { min-block-size: 2.5rem; min-inline-size: 2.5rem; white-space: nowrap; }
+@media (max-width: 640px) {
+  .ad-training-toolbar .ad-inwrap { flex: 1 1 12rem; }
+  .ad-user-actions button { min-block-size: 2.75rem; min-inline-size: 2.75rem; }
+}
 .ad-nav-new { padding: .0625rem .3125rem; }
 .ad-nav-cnt { min-width: 1.125rem; height: 1.125rem; font-size: .6875rem; }
 .ad-table td, .ad-table th { white-space: nowrap; }

@@ -24,7 +24,7 @@ export const NAV = [
     { name: 'Duyệt Tài Khoản Sàn', href: '/admin/user-forex-exchanges', icon: 'link' },
     { name: 'Đối Tác IB & Bot EA', href: '/admin/bot-ea', icon: 'sparkles' },
     { name: 'Thưởng Giới Thiệu Khách', href: '/admin/referrals', icon: 'share' },
-    { name: 'Hộp Thư', href: '/admin/inbox', icon: 'inbox' },
+    { name: 'Góp ý & Tư vấn', href: '/admin/inbox', icon: 'inbox' },
   ] },
   { id: 'finance', title: 'Hoàn Phí & Chi Trả', items: [
     { name: 'Sàn & Hoàn Phí', href: '/admin/exchanges', icon: 'building' },
@@ -51,7 +51,7 @@ export const isSitePath = (p) => p === '/admin/site' || p.startsWith('/admin/sit
 // Screen module per screen key (assets/js/admin/screens/<module>.js).
 // title = VI page title (source), the client translates it for EN.
 export const ROUTES = [
-  { path: '/admin/inbox', screen: 'inbox', mod: 'inbox', title: 'Hộp Thư' },
+  { path: '/admin/inbox', screen: 'inbox', mod: 'inbox', title: 'Góp ý & Tư vấn' },
   { path: '/admin/editorial', screen: 'editorial', mod: 'editorial', title: 'Blog, Học Viện & Thư Viện' },
   // 1. Overview
   { path: '/admin', screen: 'dashboard', mod: 'overview', title: 'Trung Tâm Điều Hành' },
@@ -195,7 +195,7 @@ export function navLinks(opts) {
  * which is already English for the source's English-only screens ("Payout Requests", "Events Management", ...). */
 export const EN = {
   'Việc Cần Xử Lý': 'Work Queue', 'Hồ Sơ Khách': 'Customer Profiles', 'Duyệt Tài Khoản Sàn': 'Broker Account Reviews',
-  'Đối Tác IB & Bot EA': 'IB Partners & Bot EA', 'Thưởng Giới Thiệu Khách': 'Customer Referral Rewards', 'Hộp Thư': 'Inbox',
+  'Đối Tác IB & Bot EA': 'IB Partners & Bot EA', 'Thưởng Giới Thiệu Khách': 'Customer Referral Rewards', 'Góp ý & Tư vấn': 'Feedback & Consultations',
   'Chi tiết giới thiệu': 'Referral Details', 'Thêm sàn giao dịch': 'Add Exchange', 'Chỉnh sửa sàn giao dịch': 'Edit Exchange',
   'Hoàn Phí & Chi Trả': 'Rebates & Payouts', 'Nội Dung & Thông Báo': 'Content & Announcements',
   'Blog, Học Viện & Thư Viện': 'Blog, Academy & Library', 'Nâng Cao': 'Advanced',

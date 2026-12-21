@@ -40,13 +40,21 @@ export async function users(ctx) {
       { key: 'exchanges', label: L('Sàn', 'Exchanges'), csv: (u) => `${u.approved_exchanges_count}/${u.exchanges_count}/${u.forex_connections}`, render: (u) => (cryptoOn() ? `<span class="ad-sm">${L(`<b>${u.approved_exchanges_count}</b> sàn crypto đã duyệt`, `<b>${u.approved_exchanges_count}</b> crypto approved`)}</span><br><span class="ad-xs ad-muted">${u.exchanges_count} ${L('kết nối', 'links')} · ${u.forex_connections} forex</span>` : `<span class="ad-sm ad-nowrap"><b>${u.forex_connections}</b> forex</span>`) },
       { key: 'activity', label: L('Hoạt động', 'Activity'), csv: (u) => u.last_login_at || '', render: (u) => `<span class="ad-sm ad-nowrap">${u.last_login_at ? rel(u.last_login_at) : L('chưa từng', 'never')}</span><br><span class="ad-xs ad-muted">${L('tham gia', 'joined')} ${date(u.created_at)}</span>` },
       { key: 'contact', label: L('Liên hệ', 'Contact'), hidden: true, csv: (u) => [u.telegram_username, u.zalo, u.facebook].filter(Boolean).join(' '), render: (u) => `<div class="ad-acts">${u.telegram_username ? `<a class="ad-act" href="https://t.me/${esc(u.telegram_username)}" target="_blank" rel="noopener" title="Telegram @${esc(u.telegram_username)}">${icon('send')}</a>` : ''}${u.zalo ? `<a class="ad-act" href="https://zalo.me/${esc(u.zalo)}" target="_blank" rel="noopener" title="Zalo ${esc(u.zalo)}">${icon('chat')}</a>` : ''}${u.facebook ? `<a class="ad-act" href="${esc(u.facebook)}" target="_blank" rel="noopener" title="Facebook">${icon('globe')}</a>` : ''}${u.email ? copyBtn(u.email, '', L('Chép email', 'Copy e-mail')) : ''}</div>` },
-      { key: 'actions', label: '', cls: 'c-act', nohide: true, render: (u) => `<div class="ad-acts"><button type="button" class="ad-act" data-act="viewas" title="${L('Xem như khách', 'View as customer')}">${icon('eye')}</button><button type="button" class="ad-act ${u.role === 'editor' ? 'gold' : ''}" data-act="editor" title="${u.role === 'editor' ? L('Biên tập viên', 'Editor') : L('Đặt biên tập', 'Make editor')}">${icon('pencil')}</button><button type="button" class="ad-act ${u.ban ? 'ok' : 'err'}" data-act="ban" title="${u.ban ? L('Mở khoá', 'Unban') : L('Khoá tài khoản', 'Ban')}">${icon(u.ban ? 'check' : 'lock')}</button></div>` },
+      { key: 'actions', label: L('Thao tác', 'Actions'), cls: 'c-act', nohide: true, render: (u) => {
+        const action = (key, text, ic, cls = 'ad-btn-2') => `<button type="button" class="${cls}" data-act="${key}">${icon(ic)}${esc(text)}</button>`;
+        const customer = u.role !== 'admin' && u.id !== ctx.user.id;
+        return `<div class="ad-acts ad-user-actions">
+          ${customer && ctx.user.is_root ? action('viewas', L('Xem nh? khách', 'View as customer'), 'eye') : ''}
+          ${action('edit', L('Sửa hồ sơ', 'Edit profile'), 'pencil')}
+          ${customer ? action('ban', u.ban ? L('Mở khóa', 'Unban') : L('Khóa', 'Ban'), u.ban ? 'check' : 'lock', u.ban ? 'ad-btn-2' : 'ad-btn-danger') : ''}
+        </div>`;
+      } },
     ],
     rowClick: (u) => userDetail(u, table),
     onAction: {
-      detail: (u) => userDetail(u, table),
+      edit: (u) => userDetail(u, table, true),
       ban: (u) => banDialog(u, table),
-      viewas: async (u) => { if (!(await confirm({ title: L('Xem như khách?', 'View as this customer?'), desc: L(`Mở tab mới ở chế độ chỉ đọc 30 phút với tài khoản ${esc(u.email)}. Mọi lượt xem được ghi nhật ký.`, `Opens a new tab with a 30-minute read-only session as ${esc(u.email)}. Every use is logged.`), confirmLabel: L('Xem như khách', 'View as customer') }))) return; const r = await api.post(`/api/admin/users/${u.id}/view-as`, {}); if (!r.ok) return toastErr(r); window.open(r.data.url || `/vi/app/dashboard?view_as=${encodeURIComponent(r.data.token)}`, '_blank', 'noopener'); },
+      viewas: viewAsCustomer,
     },
   });
   const paintOv = async () => {
@@ -82,11 +90,30 @@ const grantText = (g) => {
   const end = g.expires_at ? L(`đến ${date(new Date(Date.parse(g.expires_at) - 1).toISOString())}`, `until ${date(new Date(Date.parse(g.expires_at) - 1).toISOString())}`) : L('không thời hạn', 'no end');
   return `${badge(g.active ? 'approved' : 'expired', `${lvl} · ${end}`, g.active ? 'success' : 'neutral')}${g.note ? ` <span class="ad-xs ad-muted">${esc(g.note)}</span>` : ''}`;
 };
-async function userDetail(u0, table) {
+async function viewAsCustomer(user) {
+  await confirm({
+    title: L('Xem như khách?', 'View as this customer?'),
+    desc: L('Mở tab chỉ đọc trong 30 phút cho', 'Open a 30-minute read-only tab for') + ' ' + esc(user.email) + '.',
+    confirmLabel: L('Xem nh? khách', 'View as customer'),
+    run: async () => {
+      const tab = window.open('about:blank', '_blank');
+      if (!tab) return { ok: false, message: L('Trình duyệt đang chặn tab mới.', 'Your browser blocked the new tab.') };
+      tab.opener = null;
+      const result = await api.post(`/api/admin/users/${user.id}/view-as`, {});
+      if (!result.ok || !result.data?.url) {
+        tab.close();
+        return result.ok ? { ok: false, message: L('Không mở được phiên xem.', 'Could not open the view session.') } : result;
+      }
+      tab.location.replace(result.data.url);
+      return result;
+    },
+  });
+}
+async function userDetail(u0, table, startEditing = false) {
   const d = openDialog({ title: L('User details', 'User details'), desc: esc(u0.email), size: 'lg', body: loading(5), footer: `<button type="button" class="ad-btn-2" data-email-ch>${icon('mail')}${L('Đổi Email', 'Change e-mail')}</button><span style="flex:1"></span><button type="button" class="ad-btn-2" data-close>${L('Cancel', 'Cancel')}</button><button type="button" class="ad-btn" data-edit>${icon('pencil')}${L('Edit User', 'Edit user')}</button>` });
   const [r, at] = await Promise.all([api.get(`/api/admin/users/${u0.id}`), api.get(`/api/admin/users/${u0.id}/attribution`)]);
   if (!r.ok) { d.body.innerHTML = errorBox(errText(r, L), false); return; }
-  const u = r.data; let tab = 'services'; let editing = false;
+  const u = r.data; let tab = startEditing ? 'personal' : 'services'; let editing = startEditing;
   const F = {
     personal: [{ name: 'first_name', label: 'First Name', maxLen: 100 }, { name: 'last_name', label: 'Last Name', maxLen: 100 }, { name: 'gender', label: 'Gender', type: 'select', options: [['', '—'], ['male', 'Male'], ['female', 'Female'], ['other', 'Other']] }, { name: 'birth', label: 'Birth Date', type: 'date' }, { name: 'country', label: 'Country', maxLen: 10, hint: 'ISO code, e.g. VN' }],
     contact: [{ name: 'email', label: 'Email', readonly: true }, { name: 'phone', label: 'Phone', maxLen: 20 }, { name: 'telegram_id', label: 'Telegram ID' }, { name: 'telegram_username', label: 'Telegram Username' }, { name: 'email_notifications', label: 'Email Notifications', type: 'select', options: [['true', 'Enabled'], ['false', 'Disabled']] }, { name: 'zalo', label: 'Zalo', maxLen: 20, pattern: [/^\+?\d{8,15}$/, L('Zalo phải là số điện thoại', 'Zalo must be a phone number')] }, { name: 'facebook', label: 'Facebook', type: 'url', maxLen: 500 }, { name: 'address', label: 'Address', maxLen: 500, span: 2 }],
@@ -158,7 +185,7 @@ ${detail.tickets.length ? `<ul>${detail.tickets.map((ticket) => `<li><a class="a
     const t = e.target.closest('[data-utab]');
     if (t) { if (editing && !collect()) return; tab = t.dataset.utab; paint(); }
   });
-  const pending = {};
+  let pending = {};
   const collect = () => { const f = $('form', d.body); if (!f || !F[tab]) return true; const { values, ok } = readFields(f, F[tab].filter((x) => !x.readonly)); if (!ok) return false; Object.assign(pending, values); Object.assign(vals, values); return true; };
   $('[data-edit]', d.el).addEventListener('click', async (e) => {
     const b = e.currentTarget;
@@ -168,8 +195,8 @@ ${detail.tickets.length ? `<ul>${detail.tickets.map((ticket) => `<li><a class="a
     b.disabled = true; b.textContent = L('Saving...', 'Saving...');
     const r2 = await api.put(`/api/admin/users/${u.id}`, body);
     b.disabled = false;
-    if (!r2.ok) { if (r2.errors) { const f = $('form', d.body); if (f) showErrors(f, r2.errors); } toastErr(r2); paint(); return; }
-    toast(L('User updated successfully', 'User updated successfully')); Object.assign(u, r2.data); editing = false; paint(); table.reload();
+    if (!r2.ok) { if (r2.errors) { const f = $('form', d.body); if (f) showErrors(f, r2.errors); } toastErr(r2); b.textContent = L('Lưu thay đổi', 'Save changes'); return; }
+    toast(L('Đã lưu hồ sơ', 'Profile saved')); Object.assign(u, r2.data); pending = {}; editing = false; paint(); table.reload();
   });
   $('[data-email-ch]', d.el).addEventListener('click', () => changeEmail(u, table, d));
   paint();
@@ -184,10 +211,14 @@ function changeEmail(u, table, parent) {
 }
 async function banDialog(u, table) {
   const r = await api.get(`/api/admin/users/${u.id}/ban`);
-  const h = r.ok ? r.data : { ban: u.ban, history: [] }; const ban = !h.ban;
+  if (!r.ok) { toastErr(r); return; }
+  const h = r.data;
+  const ban = !(h.banned ?? h.ban);
+  const reason = h.reason ?? h.ban?.reason;
+  const bannedAt = h.at ?? h.ban?.at;
   const hist = h.history && h.history.length ? `<p class="ad-label" style="margin-top:1rem">${L('Lịch Sử', 'History')}</p><ul class="ad-list">${h.history.map((x) => `<li class="ad-sm">${badge(x.action === 'ban' ? 'banned' : 'active', x.action === 'ban' ? L('Khoá', 'Ban') : L('Mở', 'Unban'))}<span style="flex:1">${esc(x.reason || '—')}${x.note ? ` <span class="ad-muted">· ${esc(x.note)}</span>` : ''}</span><span class="ad-xs ad-muted">${dateTime(x.at)}</span></li>`).join('')}</ul>` : '';
   formDialog({ title: ban ? L('Khoá Nick', 'Ban account') : L('Mở Khoá Nick', 'Unban account'), size: 'sm', grid: false, tone: ban ? 'danger' : 'ok',
-    top: `<p class="ad-sm ad-muted" style="margin-bottom:1rem">${ban ? L('Khoá sẽ đăng xuất khách và chặn đăng nhập bằng mật khẩu, Google và Telegram. Ví và dữ liệu được giữ nguyên.', 'Banning signs the customer out and blocks password, Google and Telegram sign-in. Wallet and data are kept.') : L(`Đang Khoá Vì <b>${esc(h.ban.reason)}</b> từ ${dateTime(h.ban.at)}`, `Banned for <b>${esc(h.ban.reason)}</b> since ${dateTime(h.ban.at)}`)}</p>`,
+    top: `<p class="ad-sm ad-muted" style="margin-bottom:1rem">${ban ? L('Khoá sẽ đăng xuất khách và chặn đăng nhập bằng mật khẩu, Google và Telegram. Ví và dữ liệu được giữ nguyên.', 'Banning signs the customer out and blocks password, Google and Telegram sign-in. Wallet and data are kept.') : L(`Đang Khoá Vì <b>${esc(reason)}</b> từ ${dateTime(bannedAt)}`, `Banned for <b>${esc(reason)}</b> since ${dateTime(bannedAt)}`)}</p>`,
     fields: [...(ban ? [{ name: 'reason', label: L('Lý Do Khoá', 'Ban reason'), type: 'chips', presets: BAN_PRESETS, required: true, minLen: 3 }] : []), { name: 'note', label: L('Ghi Chú (tuỳ chọn)', 'Note (optional)'), type: 'textarea', rows: 2 }, { name: '_h', type: 'html', html: hist }],
     submitLabel: ban ? L('Khoá Nick', 'Ban account') : L('Mở Khoá', 'Unban'),
     onSubmit: async (v) => { const r2 = await api.post(`/api/admin/users/${u.id}/ban`, { action: ban ? 'ban' : 'unban', reason: v.reason, note: v.note }); if (r2.ok) { toast(ban ? L('Đã khoá nick', 'Account banned') : L('Đã mở khoá', 'Account unbanned')); table.reload(); } return r2; },

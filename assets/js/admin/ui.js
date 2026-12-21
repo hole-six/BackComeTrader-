@@ -520,20 +520,58 @@ export class DataTable {
   setFilter(k, v) { this.state.filters[k] = v; const s = $(`[data-dt-filter="${CSS.escape(k)}"]`, this.el); if (s) s.value = v; this.state.page = 1; this.load(); }
   reload() { return this.load(); }
   colMenu(btn) {
+    if (btn.getAttribute('aria-expanded') === 'true') { closePopovers(); return; }
     const p = popover(btn, `<div class="ad-pop-h ad-xs ad-muted">${L('Hiện / ẩn cột', 'Show / hide columns')}</div>${this.o.columns.filter((c) => c.label && !c.nohide).map((c) => `<label class="ad-check"><input type="checkbox" data-col="${esc(c.key)}" ${this.hidden.has(c.key) ? '' : 'checked'}> ${esc(c.label)}</label>`).join('')}<div style="padding:.375rem .5rem 0"><button type="button" class="ad-btn-ghost is-xs" data-col-reset>${L('Mặc định', 'Reset')}</button></div>`, { cls: 'ad-colmenu' });
+    const anchor = btn.getBoundingClientRect();
+    const below = W.innerHeight - anchor.bottom - 8;
+    const above = anchor.top - 8;
+    if (p.offsetHeight > below && above > below) {
+      p.style.maxHeight = `${above - 6}px`;
+      p.style.top = `${anchor.top + W.scrollY - p.offsetHeight - 6}px`;
+    } else {
+      p.style.maxHeight = `${Math.max(0, below - 6)}px`;
+    }
+    $('input, button', p)?.focus({ preventScroll: true });
+    p.addEventListener('keydown', (e) => { if (e.key === 'Escape') btn.focus(); });
     p.addEventListener('change', (e) => { const k = e.target.dataset.col; if (!k) return; if (e.target.checked) this.hidden.delete(k); else this.hidden.add(k); if (this.o.id) ls.setJson('ad-cols:' + this.o.id, [...this.hidden]); this.renderHead(); this.paintBody(); });
-    p.addEventListener('click', (e) => { if (e.target.closest('[data-col-reset]')) { this.hidden = new Set(this.o.columns.filter((c) => c.hidden).map((c) => c.key)); if (this.o.id) ls.del('ad-cols:' + this.o.id); this.renderHead(); this.paintBody(); closePopovers(); } });
+    p.addEventListener('click', (e) => { if (e.target.closest('[data-col-reset]')) { this.hidden = new Set(this.o.columns.filter((c) => c.hidden).map((c) => c.key)); if (this.o.id) ls.del('ad-cols:' + this.o.id); this.renderHead(); this.paintBody(); closePopovers(); btn.focus(); } });
   }
   async csv(btn) {
+    if (this.loading) return toast(L('Đang tải bảng. Hãy thử lại sau khi tải xong.', 'The table is still loading. Try again once it is ready.'), 'warn');
+    if (this.error) return toast(this.error, 'err');
+    if (!this.total) return toast(L('Không có dòng để xuất.', 'There are no rows to export.'));
     btn.disabled = true;
-    let rows = this.rows;
-    try {
-      if (this.o.client) rows = this.all || this.rows;
-      else if (this.total > this.rows.length) { const r = await this.o.fetch({ ...this.state, page: 1, perPage: Math.min(1000, this.total) }); if (r && r.rows) rows = r.rows; }
-    } finally { btn.disabled = false; }
+    btn.setAttribute('aria-busy', 'true');
+    const total = this.total;
+    const limit = 1000;
     const cols = this.cols().filter((c) => c.label && c.key !== 'actions').map((c) => ({ label: c.label, value: (r) => (c.csv ? c.csv(r) : r[c.key] !== undefined && typeof r[c.key] !== 'object' ? r[c.key] : String(c.render ? c.render(r, this) : '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()) }));
-    download(`${this.o.exportName}-${new Date().toISOString().slice(0, 10)}.csv`, toCsv(rows, cols));
-    toast(L(`Đã xuất ${rows.length} dòng`, `Exported ${rows.length} rows`));
+    try {
+      let rows = this.o.client ? this.all || this.rows : this.rows;
+      if (!this.o.client && total > rows.length) {
+        const state = { ...this.state, filters: { ...this.state.filters }, perPage: 100 };
+        const target = Math.min(total, limit);
+        rows = [];
+        for (let page = 1; rows.length < target; page++) {
+          const result = await this.o.fetch({ ...state, page });
+          if (result?.error || !result?.rows?.length || (result.page && result.page !== page)) {
+            throw new Error(result?.error || L('Không tải đủ dữ liệu để xuất CSV. Vui lòng thử lại.', 'Could not load the rows for CSV export. Please try again.'));
+          }
+          rows.push(...result.rows);
+          if (result.lastPage === page) break;
+        }
+        rows = rows.slice(0, target);
+      }
+      if (!btn.isConnected) return;
+      download(`${this.o.exportName}-${new Date().toISOString().slice(0, 10)}.csv`, toCsv(rows, cols));
+      toast(total > limit && rows.length === limit
+        ? L(`Đã xuất ${limit} / ${total} dòng. Lọc thêm để xuất các dòng còn lại.`, `Exported ${limit} of ${total} rows. Narrow the filters to export the remaining rows.`)
+        : L(`Đã xuất ${rows.length} dòng`, `Exported ${rows.length} rows`));
+    } catch (error) {
+      if (btn.isConnected) toast(error.message || L('Không xuất được CSV.', 'Could not export CSV.'), 'err');
+    } finally {
+      btn.disabled = false;
+      btn.removeAttribute('aria-busy');
+    }
   }
 }
 /** Helper: a server fetch adapter for DataTable from an endpoint + param mapper. */

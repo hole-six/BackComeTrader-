@@ -8,18 +8,19 @@ const backIcon = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" st
 
 export function mountSupportWidget({ api, write, label: L, href, staff = false, guestAccess, refreshUnread }) {
   const title = L('Hỗ trợ trực tuyến', 'Online support');
-  const inboxLabel = L('Cuộc trò chuyện', 'Conversations');
+  const launchLabel = guestAccess ? L('Chat với BackComTrader', 'Chat with BackComTrader') : title;
+  const inboxLabel = L('Hội thoại', 'Conversations');
   const newLabel = L('Tin nhắn mới', 'New conversation');
   const minimize = L('Thu nhỏ cửa sổ chat', 'Minimize support chat');
   const base = staff ? '/api/admin/tickets' : guestAccess ? '/api/support/guest/tickets' : '/api/user/tickets';
   const host = document.createElement('div');
   host.className = `sw-host${guestAccess ? ' sw-public' : ''}`;
   host.innerHTML = `<button class="sw-launch" type="button" aria-haspopup="dialog" aria-controls="bct-support-chat" aria-expanded="false">
-    ${chatIcon}<span>${esc(L('Hỗ trợ', 'Support'))}</span><b class="sw-badge" hidden></b></button>
+    ${chatIcon}<span>${esc(guestAccess ? 'Chat' : L('Hỗ trợ', 'Support'))}</span><b class="sw-badge" hidden></b></button>
     <dialog id="bct-support-chat" class="sw-dialog" aria-labelledby="sw-heading">
       <header class="sw-head"><span class="sw-head-icon">${chatIcon}</span><div><h2 id="sw-heading">${esc(title)}</h2><span>BackComTrader</span></div>
       <button class="sw-close" type="button" aria-label="${esc(minimize)}" title="${esc(minimize)}" autofocus>−</button></header>
-      <nav class="sw-bar" aria-label="${esc(title)}"><button type="button" data-sw-back hidden>${backIcon}${esc(inboxLabel)}</button><strong data-sw-view></strong><a data-sw-full href="${esc(href())}">${esc(L('Mở trang đầy đủ', 'Open full page'))} ↗</a></nav>
+      <nav class="sw-bar" aria-label="${esc(title)}"><button type="button" data-sw-back hidden>${backIcon}${esc(inboxLabel)}</button><strong data-sw-view></strong><a data-sw-full href="${esc(href())}">${esc(staff ? L('Mở hỗ trợ', 'Open inbox') : L('Mở trang hỗ trợ', 'Open support page'))} ↗</a></nav>
       <div class="sw-content"></div>
     </dialog>`;
   document.body.append(host);
@@ -42,7 +43,7 @@ export function mountSupportWidget({ api, write, label: L, href, staff = false, 
     badge.hidden = !unread;
     badge.textContent = unread > 99 ? '99+' : unread || '';
     launch.setAttribute('aria-label', unread
-      ? L(`${title}, ${unread} chưa đọc`, `${title}, ${unread} unread`) : title);
+      ? L(`${launchLabel}, ${unread} chưa đọc`, `${launchLabel}, ${unread} unread`) : launchLabel);
   }
 
   function sizeDialog() {

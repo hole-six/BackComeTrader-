@@ -29,6 +29,7 @@ export async function dashboard(ctx) {
       + (cryptoOn() ? P.crypto_batches.count + P.crypto_connections.count : 0);
     const task = (n, label, sub, href, ic, tn) => `<a class="ad-card ad-task ad-spot ${n ? (tn || 'tone-warn') : 'is-zero'}" href="${adminHref(href)}" data-nav>${icon('chevronRight', 'go')}<span class="ad-kpi-ic ${n ? (tn === 'tone-err' ? 'err' : 'warn') : ''}">${icon(ic)}</span><span class="ad-task-n">${n}</span><span class="ad-task-l">${esc(label)}</span><span class="ad-task-s">${sub}</span></a>`;
     const T = H.today;
+    const analytics = gaCards(gaRt.value, gaWk.value);
     el.innerHTML = `${pageHeader({ title: L('Trung Tâm Điều Hành', 'Control Center'), desc: nPend ? L(`${nPend} việc đang chờ xử lý.`, `${nPend} items waiting for action.`) : L('Không có việc nào đang chờ.', 'Nothing is waiting.'), actions: `<span class="ad-xs ad-muted">${L('Cập nhật', 'Updated')} ${time(new Date())}</span><button type="button" class="ad-btn-2 is-sm" data-refresh>${icon('refresh')}${L('Làm mới', 'Refresh')}</button>` })}
 <div class="ad-stack">
   <section aria-label="${L('Việc chờ xử lý', 'Pending work')}" class="ad-grid ${cryptoOn() ? 'ad-g5' : 'ad-g3'} keep2">
@@ -36,7 +37,7 @@ export async function dashboard(ctx) {
     ${cryptoOn() ? task(P.crypto_connections.count, L('Kết nối sàn crypto chờ duyệt', 'Crypto links to review'), P.crypto_connections.count ? `${L('cũ nhất', 'oldest')} ${rel(P.crypto_connections.oldest_at)}` : '—', P.crypto_connections.href, 'link') : ''}
     ${task(P.forex_connections.count, L('Kết nối forex chờ duyệt', 'Forex links to review'), P.forex_connections.count ? `${L('cũ nhất', 'oldest')} ${rel(P.forex_connections.oldest_at)}` : '—', P.forex_connections.href, 'chart')}
     ${P.ib_requests ? task(P.ib_requests.count, L('Đối tác IB chờ duyệt', 'IB partner requests'), L('Mở hàng chờ duyệt IB', 'Open IB review queue'), P.ib_requests.href, 'users') : ''}
-    ${P.tickets ? task(P.tickets.count, L('Hỗ trợ chờ trả lời', 'Tickets awaiting replies'), L('Mở hộp thư hỗ trợ', 'Open support inbox'), P.tickets.href, 'lifebuoy') : ''}
+    ${P.tickets ? task(P.tickets.count, L('Hỗ trợ chờ trả lời', 'Tickets awaiting replies'), L('Mở hỗ trợ trực tuyến', 'Open support inbox'), '/admin/tickets', 'lifebuoy') : ''}
   </section>
   <section class="ad-grid ad-g3 keep2" aria-label="${L('Hôm nay', 'Today')}">
     ${kpi({ label: L('Cashback cộng hôm nay', 'Cashback credited today'), value: `${cu(T.cashback.value_cents, 'money')}<small>USDT</small>`, sub: L(`${T.cashback.count} khoản · so với hôm qua (${fmt.money(T.cashback.prev_cents)})`, `${T.cashback.count} credits · vs yesterday (${fmt.money(T.cashback.prev_cents)})`), ic: 'coins', delta: pctDelta(T.cashback.value_cents, T.cashback.prev_cents) })}
@@ -51,7 +52,7 @@ export async function dashboard(ctx) {
     ${card({ title: L('Mới nhất', 'Latest'), sub: L('khách mới, giao dịch, kết nối sàn', 'new customers, transactions, exchange links'), body: `<ul class="ad-list">${H.recent.map((r) => `<li><span class="ad-notif-ic ${r.kind === 'transaction' ? (r.amount_cents < 0 ? 'err' : '') : r.kind === 'connection' ? 'info' : 'warn'}">${icon(r.kind === 'new_user' ? 'user' : r.kind === 'connection' ? 'link' : 'arrows', 's4')}</span><a href="${adminHref(r.href)}" data-nav style="min-width:0;flex:1"><p class="ad-sm ad-trunc" style="color:var(--ad-text)">${esc(r.text)}</p><p class="ad-xs ad-muted ad-trunc">${esc(r.sub || '')}</p></a><span class="ad-xs ad-dim ad-nowrap">${rel(r.at)}</span></li>`).join('')}</ul>` })}
   </div>
   ${card({ title: L('Từ trước tới nay', 'All time'), sub: L('cache 5 phút', 'cached 5 min'), body: `<div class="ad-grid ad-g3" style="gap:0">${[[L('Khách', 'Customers'), cu(H.lifetime.customers)], [L('Kết nối sàn đang chạy', 'Active exchange links'), cu(H.lifetime.active_connections)], [L('Tổng volume', 'Total volume'), '$' + fmt.compact(H.lifetime.total_volume)], [L('Tổng cashback', 'Total cashback'), `${cu(H.lifetime.total_cashback_cents, 'money')} <small class="ad-muted ad-xs">USDT</small>`], [L('BackComTrader đã trả', 'Paid by BackComTrader'), `${cu(H.lifetime.backcom_paid_cents, 'money')} <small class="ad-muted ad-xs">USDT</small>`], [L('Sàn tự hoàn', 'Rebated by exchanges'), `${cu(H.lifetime.exchange_rebated_cents, 'money')} <small class="ad-muted ad-xs">USDT</small>`]].map(([l, v]) => `<div style="padding:.875rem 1rem;border-bottom:1px solid var(--ad-line)"><p class="ad-kpi-l">${l}</p><p class="ad-kpi-v" style="font-size:1.25rem">${v}</p></div>`).join('')}</div>` })}
-  <div class="ad-grid ad-g2">${gaCards(gaRt.value, gaWk.value)}</div>
+  ${analytics ? `<div class="ad-grid ad-g2">${analytics}</div>` : ''}
   ${forexCard(forex.value)}
 </div>`;
     countUp(el);
@@ -65,9 +66,7 @@ function gaRealtime(d) {
   return `<div data-ga-rt><div class="ad-row" style="align-items:baseline"><span class="ad-kpi-v" style="font-size:2rem">${d.active_users}</span><span class="ad-sm ad-muted">${L('người đang online', 'people online now')}</span></div><div style="margin:.75rem 0">${sparkBars(d.per_minute, { h: 56 })}</div><p class="ad-xs ad-muted" style="margin-bottom:.375rem">${L('Theo quốc gia', 'By country')}</p>${d.countries.map((c) => `<div class="ad-stat-row"><span>${flag(c.country)} ${esc(countryName(c.country))}</span><b>${c.users}</b></div>`).join('')}</div>`;
 }
 function gaCards(rt, wk) {
-  if (!rt || !rt.ok || (rt.data && rt.data.error)) {
-    return card({ title: L('Khách đang xem web', 'Visitors on the site'), cls: 'tone-gold', body: `<p class="ad-sm" style="margin-bottom:.75rem">${L('Chưa nối Google Analytics. Cần 3 bước một lần:', 'Google Analytics is not connected. Three one-time steps:')}</p><ol class="ad-sm ad-muted" style="margin:0;padding-left:1.25rem;display:grid;gap:.375rem"><li>${L('Tạo service account trong Google Cloud và tải file JSON.', 'Create a Google Cloud service account and download its JSON key.')}</li><li>${L('Thêm email service account vào GA4 với quyền Viewer.', 'Add the service account e-mail to GA4 as Viewer.')}</li><li>${L('Điền GA4_PROPERTY_ID và GA_SERVICE_ACCOUNT_FILE trong api.env.', 'Set GA4_PROPERTY_ID and GA_SERVICE_ACCOUNT_FILE in api.env.')}</li></ol>` }) + '<div></div>';
-  }
+  if (!rt?.ok || !rt.data || rt.data.error) return '';
   const w = wk && wk.ok ? wk.data : null;
   return card({ title: `<span class="ad-live-dot"></span> ${L('Khách đang xem web', 'Visitors on the site')}`, sub: L('30 phút gần nhất · tự cập nhật 30 giây', 'last 30 minutes · refreshes every 30 s'), body: gaRealtime(rt.data) })
     + card({ title: L('7 ngày qua', 'Last 7 days'), sub: w ? `${fmt.num(w.users)} ${L('người dùng', 'users')} · ${fmt.num(w.sessions)} ${L('phiên', 'sessions')} · ${fmt.num(w.new_users)} ${L('mới', 'new')}` : '', body: w ? `<p class="ad-xs ad-muted" style="margin-bottom:.375rem">${L('Nguồn truy cập', 'Traffic sources')}</p>${hbars(w.sources.map((s) => ({ label: s.source, value: s.sessions, display: fmt.num(s.sessions) })))}<p class="ad-xs ad-muted" style="margin:.875rem 0 .375rem">${L('Quốc gia (7 ngày)', 'Countries (7 days)')}</p>${w.countries.map((c) => `<div class="ad-stat-row"><span>${flag(c.country)} ${esc(countryName(c.country))}</span><b>${fmt.num(c.users)}</b></div>`).join('')}` : empty() });

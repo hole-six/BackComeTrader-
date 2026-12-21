@@ -192,6 +192,10 @@ async function render() {
   runCleanup();
   const path = adminPath();
   const query = new URLSearchParams(location.search);
+  if (path === '/admin/inbox' && query.get('tab') === 'tickets') {
+    nav('/admin/tickets', { replace: true });
+    return;
+  }
   const legacy = [
     [/^\/admin\/(?:blog|categories|site\/(?:posts|categories))(?:\/|$)/, '/admin/editorial'],
     [/^\/admin\/academy(?:\/|$)/, '/admin/editorial?kind=academy'],
