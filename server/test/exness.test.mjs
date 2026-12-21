@@ -634,6 +634,11 @@ describe('Exness end to end: only our codes, never twice, nobody else\'s money',
     assert.equal((await approve(a)).status, 200);
     assert.equal((await approve(b)).status, 200);
     webId = row(a).user_id; autoId = row(b).user_id;
+    // the customer's page and dashboard also get the lots traded (Exness clients matched to the user), once
+    assert.equal((await mine(auto))[0].broker_lots, 0, 'nothing known yet');
+    t.app.db.prepare('INSERT INTO exness_clients (client_uid, reg_date, country, info, matched_user_id, first_seen_at, updated_at) VALUES (?,?,?,?,?,?,?)').run('uid00002', '2026-11-01', 'VN', JSON.stringify({ volume_lots: 7.25 }), autoId, 1, 1);
+    assert.equal((await mine(auto))[0].broker_lots, 7.25);
+    assert.equal((await mine(web))[0].broker_lots, undefined, 'only accounts Exness pays itself');
   });
 
   test('live sync pays only what is ours and not already paid by Exness; a manual import cannot pay it either', async () => {

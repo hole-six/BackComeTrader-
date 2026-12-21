@@ -676,9 +676,15 @@ export function registerUserRoutes(route, app) {
   // ============================================================================================== forex accounts
   route('GET', '/api/user/user-forex-exchanges', (ctx) => {
     const u = requireUser(ctx);
+    // Exness pays these customers itself (nothing is credited to the wallet), so the page shows what Exness paid back and the
+    // lots traded: broker_paid_usd per link, broker_lots (all of the customer's Exness clients) once, on the first such link.
+    let lotsShown = false;
     ok(ctx.res, P(`${FX_JOIN} WHERE f.user_id = ? ORDER BY f.created_at DESC`).all(u.id).map((r) => {
       const state = app.exness?.customerState(r, u.email) || app.xm?.customerState(r);
-      return state ? { ...forexShape(r), broker_check: state, ...(state === 'broker_pays' ? { broker_paid_usd: app.exness.brokerPaidFor(r.id) } : {}) } : forexShape(r);
+      if (state !== 'broker_pays') return state ? { ...forexShape(r), broker_check: state } : forexShape(r);
+      const lots = lotsShown ? 0 : (app.exness.userStats(u.id)?.lots || 0);
+      lotsShown = true;
+      return { ...forexShape(r), broker_check: state, broker_paid_usd: app.exness.brokerPaidFor(r.id), broker_lots: lots };
     }));
   });
   route('GET', '/api/user/user-forex-exchanges/available-exchanges', (ctx) => {
