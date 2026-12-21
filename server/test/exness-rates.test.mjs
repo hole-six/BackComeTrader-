@@ -34,7 +34,13 @@ describe('Exness $/lot sync', () => {
   before(async () => { t = await startApp(); });
   after(async () => { await t.close(); });
 
-  test('starts from the seeded hand-typed numbers', () => {
+  test('the seed already carries the API numbers of tier Brilliant (2026-12-21)', () => {
+    assert.deepEqual(types(t), { standard: 8, standard_plus: 13.5, pro: 3.5, raw: 3, standard_cent: 0.08 });
+  });
+
+  test('stale hand-typed numbers (the 2026-12-01 snapshot) are put right', async () => {
+    const stale = accountTypes(t.app.db.prepare("SELECT * FROM exchanges WHERE slug = 'exness'").get()).map((x) => ({ ...x, per_lot_usd: { standard: 7.96, pro: 3.47, standard_cent: 0.0796 }[x.key] ?? x.per_lot_usd }));
+    t.app.db.prepare("UPDATE exchanges SET account_types = ? WHERE slug = 'exness'").run(JSON.stringify(stale));
     assert.deepEqual(types(t), { standard: 7.96, standard_plus: 13.5, pro: 3.47, raw: 3, standard_cent: 0.0796 });
   });
 

@@ -46,8 +46,8 @@ Gold (XAUUSD) commission per lot that Exness pays under the Backcom.io partner c
 {
   "symbol": "XAUUSD",
   "unit": "USD/lot",
-  "std": 7.96,
-  "pro": 3.47,
+  "std": 8,
+  "pro": 3.5,
   "raw": 3,
   "at": "2026-12-01T03:10:00Z",
   "liveAt": "10:10 01/12/2026"
@@ -57,7 +57,7 @@ Gold (XAUUSD) commission per lot that Exness pays under the Backcom.io partner c
 - `raw` covers "Raw & Zero".
 - `liveAt` is pre-formatted for the language: VI in Vietnam time `HH:MM DD/MM/YYYY`, EN in UTC `HH:MM UTC, D Mon YYYY`
   (e.g. `03:10 UTC, 1 Dec 2026`). `at` is the same instant in ISO 8601.
-- The Standard rate also drives the hero "02" card and the gauge example ("1 lot vàng Standard giữ {secs} giây: hoa hồng $7.96 …").
+- The Standard rate also drives the hero "02" card and the gauge example ("1 lot vàng Standard giữ {secs} giây: hoa hồng $8 …").
 
 ### Errors
 - `503 { "error": "upstream_unavailable", "at": "<last good ISO>" }` when the Exness table cannot be read. The server then renders the

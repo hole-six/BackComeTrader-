@@ -34,7 +34,7 @@ describe('broker display: seed + migration 0004', () => {
     const ex = by.exness.display;
     assert.equal(by.exness.ref_code, 'bc1000');
     assert.equal(by.exness.auto_link, 'https://one.toexness.com/a/bc1000');
-    assert.deepEqual(ex.account_types.map((t) => [t.key, t.per_lot_usd, t.default]), [['standard', 7.96, true], ['standard_plus', 13.5, false], ['pro', 3.47, false], ['raw', 3, false], ['standard_cent', 0.0796, false]]);
+    assert.deepEqual(ex.account_types.map((t) => [t.key, t.per_lot_usd, t.default]), [['standard', 8, true], ['standard_plus', 13.5, false], ['pro', 3.5, false], ['raw', 3, false], ['standard_cent', 0.08, false]]);
     assert.equal(ex.ib_share_pct, 100);
     assert.equal(ex.payout_cadence, 'daily');
     assert.deepEqual([ex.ib_code, ex.ib_url], ['doitacsan', 'https://one.toexness.com/a/doitacsan']);
@@ -119,7 +119,7 @@ describe('broker display: seed + migration 0004', () => {
     assert.equal(db.prepare(`SELECT account_types FROM exchanges WHERE slug = 'exness'`).get().account_types, null);
     assert.equal(seedDisplay(db, { now: () => 2 }), 3);
     const ex = db.prepare(`SELECT * FROM exchanges WHERE slug = 'exness'`).get();
-    assert.equal(JSON.parse(ex.account_types)[0].per_lot_usd, 7.96);
+    assert.equal(JSON.parse(ex.account_types)[0].per_lot_usd, 8);
     assert.equal(ex.ib_code, 'doitacsan');
     // an admin save is never overwritten by the next start
     db.prepare(`UPDATE exchanges SET account_types = '[]', ib_share_pct = 50 WHERE slug = 'exness'`).run();
@@ -159,7 +159,7 @@ describe('GET /api/public/brokers + admin display edits', () => {
     const list = r.body.data.brokers;
     assert.deepEqual(list.map((b) => b.slug), ['exness', 'xm', 'vantage']);
     const ex = list[0];
-    assert.deepEqual([ex.name, ex.partner_code, ex.signup_url, ex.per_lot_usd, ex.ib_share_pct, ex.payout_cadence], ['Exness', 'bc1000', 'https://one.toexness.com/a/bc1000', 7.96, 100, 'daily']);
+    assert.deepEqual([ex.name, ex.partner_code, ex.signup_url, ex.per_lot_usd, ex.ib_share_pct, ex.payout_cadence], ['Exness', 'bc1000', 'https://one.toexness.com/a/bc1000', 8, 100, 'daily']);
     assert.deepEqual([ex.ib_code, ex.ib_url], ['doitacsan', 'https://one.toexness.com/a/doitacsan']);
     assert.equal(ex.account_types.length, 5);
     assert.deepEqual([list[1].partner_code, list[1].per_lot_usd, list[2].partner_code, list[2].per_lot_usd], ['BACKCOMTRADER', 18, 'backcomtrader', 18]);

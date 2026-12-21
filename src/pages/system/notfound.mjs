@@ -15,7 +15,7 @@ const I = {
   search: '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>',
 };
 const P = '/assets/img/brand/partners/';
-const PARTNERS = [['exness', 'Exness', 'exness-300x300.jpeg', '$7.96'], ['xm', 'XM', 'xm-300x300.png', '$18'], ['hfm', 'HFM', 'hfm-300x300.jpg', '$18'], ['vantage', 'Vantage', 'idQAXq_VIl_logos.webp', '$18']];
+const PARTNERS = [['exness', 'Exness', 'exness-300x300.jpeg', '$8'], ['xm', 'XM', 'xm-300x300.png', '$18'], ['hfm', 'HFM', 'hfm-300x300.jpg', '$18'], ['vantage', 'Vantage', 'idQAXq_VIl_logos.webp', '$18']];
 
 // Wording: src/data/<code>/ui-misc.json "nf.*" (any language falls back to English). Links / icons / the article choice stay here.
 const NF_LINKS = {

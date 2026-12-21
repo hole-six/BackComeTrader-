@@ -241,7 +241,7 @@
      "n": "02",
      "h": "Hoa Hồng Của Chính Lệnh Đó",
      "p": "Exness vẫn trả hoa hồng vào tài khoản giao dịch như trước. Phần này không đổi.",
-     "chip": "$7.96 / lot vàng Standard",
+     "chip": "$8 / lot vàng Standard",
      "hi": false
     },
     {
@@ -410,14 +410,14 @@
     "rev": "Nhấn Ga",
     "revAria": "Chạy lại kim từ 0 tới 6 phút"
    },
-   "rate": 7.96
+   "rate": 8
   },
   "calcProps": {
    "rates": {
-    "std": 7.96,
-    "pro": 3.47,
+    "std": 8,
+    "pro": 3.5,
     "raw": 3,
-    "liveAt": "10:10 01/12/2026"
+    "liveAt": "09:19 21/12/2026"
    },
    "copy": {
     "lots": "Lot vàng đóng trong 5 phút mỗi tháng",
@@ -790,7 +790,7 @@
      "n": "02",
      "h": "The Rebate Of That Trade",
      "p": "Exness keeps paying your rebate into your trading account as before. Nothing changes there.",
-     "chip": "$7.96 / lot gold Standard",
+     "chip": "$8 / lot gold Standard",
      "hi": false
     },
     {
@@ -955,12 +955,12 @@
     "rev": "Rev It",
     "revAria": "Replay the needle from 0 to 6 minutes"
    },
-   "rate": 7.96
+   "rate": 8
   },
   "calcProps": {
    "rates": {
-    "std": 7.96,
-    "pro": 3.47,
+    "std": 8,
+    "pro": 3.5,
     "raw": 3,
     "liveAt": "03:10 UTC, 1 Dec 2026"
    },

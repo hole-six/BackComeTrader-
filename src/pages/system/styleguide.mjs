@@ -17,7 +17,7 @@ export default async function (ctx) {
     .map((c) => `<div class="sg-sw"><span style="background:var(--color-${c})"></span><code>--color-${c}</code></div>`).join('');
   const ramp = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900].map((k) => `<div class="sg-sw"><span style="background:var(--gold-${k})"></span><code>--gold-${k}</code></div>`).join('')
     + ['cta', 'brand', 'text'].map((g) => `<div class="sg-sw" style="width:16rem"><span style="width:5rem;background:var(--bc-grad-${g})"></span><code>--bc-grad-${g}</code></div>`).join('');
-  const type = [['t-display', 'Display 84'], ['t-h1', 'Heading 1'], ['t-h2', 'Heading 2'], ['t-h3', 'Heading 3'], ['t-h4', 'Heading 4'], ['t-title', 'Title'], ['t-lead', 'Lead paragraph'], ['t-body', 'Body text — Hoàn phí giao dịch tự động'], ['t-small', 'Small text'], ['t-caption', 'Caption'], ['t-micro', 'Micro'], ['t-eyebrow', 'Eyebrow label'], ['t-mono', 'bc1000 · XAUUSD'], ['t-num t-h3', '$7.96/lot · 1,234.50 · 8.2M+']]
+  const type = [['t-display', 'Display 84'], ['t-h1', 'Heading 1'], ['t-h2', 'Heading 2'], ['t-h3', 'Heading 3'], ['t-h4', 'Heading 4'], ['t-title', 'Title'], ['t-lead', 'Lead paragraph'], ['t-body', 'Body text — Hoàn phí giao dịch tự động'], ['t-small', 'Small text'], ['t-caption', 'Caption'], ['t-micro', 'Micro'], ['t-eyebrow', 'Eyebrow label'], ['t-mono', 'bc1000 · XAUUSD'], ['t-num t-h3', '$8/lot · 1,234.50 · 8.2M+']]
     .map(([c, x]) => `<p class="${c} t-ink">${x} <code class="t-micro t-dim">.${c}</code></p>`).join('');
   const body = `<main id="main" class="bc-container sg">
 <style>
@@ -47,7 +47,7 @@ ${demo('Chips, pills & badges', `
 <button class="bc-chip bc-chip--sm" type="button">Small chip</button>
 <span class="bc-pill">10K+ trader tin dùng</span>
 <span class="bc-badge">Default</span><span class="bc-badge bc-badge--accent">Mới</span><span class="bc-badge bc-badge--nav">Soon</span>
-<span class="bc-badge bc-badge--warn">Rủi ro</span><span class="bc-badge bc-badge--down">-2.4%</span><span class="bc-badge bc-badge--mono">$7.96/lot</span>
+<span class="bc-badge bc-badge--warn">Rủi ro</span><span class="bc-badge bc-badge--down">-2.4%</span><span class="bc-badge bc-badge--mono">$8/lot</span>
 <span class="bc-dot bc-dot--live"></span>`, '.bc-chip (.bc-chip-on / aria-pressed=true), .bc-pill, .bc-badge--accent|nav|warn|down|outline|mono, .bc-dot--live')}
 ${demo('Cards & stats', `
 <div class="sg-grid">
@@ -80,7 +80,7 @@ ${demo('Tabs', `
 <div data-bc-tabs class="bc-tabs bc-tabs--pill"><div role="tablist" class="bc-tabs-list"><button role="tab" class="bc-tab" aria-controls="sg-q1" aria-selected="true">Tháng</button><button role="tab" class="bc-tab" aria-controls="sg-q2">Năm</button></div><div role="tabpanel" class="bc-tab-panel" id="sg-q1">Monthly</div><div role="tabpanel" class="bc-tab-panel" id="sg-q2" hidden>Yearly</div></div>`, '[data-bc-tabs] with role=tablist/tab/tabpanel; .bc-tabs--pill variant')}
 ${demo('Table', `
 <div class="bc-table-wrap" style="width:100%"><table class="bc-table"><thead><tr><th>Sàn</th><th>Tài khoản</th><th class="is-num">Hoàn / lot</th></tr></thead><tbody>
-<tr><td class="is-strong"><span style="display:inline-flex;align-items:center;gap:.5rem"><span class="bc-logo-tile" style="--s:28px"><img src="${B}exness.webp" alt=""></span>Exness</span></td><td>Standard</td><td class="is-num">$7.96</td></tr>
+<tr><td class="is-strong"><span style="display:inline-flex;align-items:center;gap:.5rem"><span class="bc-logo-tile" style="--s:28px"><img src="${B}exness.webp" alt=""></span>Exness</span></td><td>Standard</td><td class="is-num">$8</td></tr>
 <tr><td class="is-strong"><span style="display:inline-flex;align-items:center;gap:.5rem"><span class="bc-logo-tile" style="--s:28px"><img src="${B}xm.webp" alt=""></span>XM</span></td><td>Standard</td><td class="is-num">$18.00</td></tr>
 </tbody></table></div>`)}
 ${demo('Section heading, rating, broker tiles', `
@@ -88,7 +88,7 @@ ${demo('Section heading, rating, broker tiles', `
 <span class="bc-rating"><span class="bc-stars" style="--v:4.6"></span><b>4.6</b> / 5</span>
 <a class="bc-broker-chip is-on" href="#"><img src="${B}exness.webp" alt="">Exness</a><a class="bc-broker-chip" href="#"><img src="${B}vantage.webp" alt="">Vantage</a>
 <span class="bc-logo-tile"><img src="${B}hfm.webp" alt="HFM"></span><span class="bc-logo-tile bc-logo-tile--round"><img src="${B}okx.webp" alt="OKX"></span>
-<ul style="width:100%;max-width:420px"><li><a class="bc-broker-row" href="#"><img src="/assets/img/brand/partners/exness-300x300.jpeg" alt=""><span class="bc-broker-row-name">Exness</span><span class="bc-broker-row-val">Hoàn tới <b>$7.96</b>/lot</span></a></li></ul>`)}
+<ul style="width:100%;max-width:420px"><li><a class="bc-broker-row" href="#"><img src="/assets/img/brand/partners/exness-300x300.jpeg" alt=""><span class="bc-broker-row-name">Exness</span><span class="bc-broker-row-val">Hoàn tới <b>$8</b>/lot</span></a></li></ul>`)}
 ${demo('Copy rows, toast, modal', `
 <div class="bc-cf" style="width:100%;max-width:520px"><div class="bc-cf-row"><span class="bc-cf-lbl">Mã đối tác</span><span class="bc-cf-val">backcom</span><button type="button" class="bc-cf-copy" data-bc-copy="backcom" aria-label="Sao chép">${COPY_IC}</button></div></div>
 <button class="bc-btn bc-btn--surface bc-btn--md" type="button" data-bc-toast="Đã lưu lựa chọn">Show toast</button>

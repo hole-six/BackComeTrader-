@@ -46,7 +46,7 @@
       "key": "standard",
       "name": "Standard",
       "name_en": "Standard",
-      "per_lot_usd": 7.96,
+      "per_lot_usd": 8,
       "note": "40% spread",
       "note_en": "40% of spread",
       "default": true
@@ -64,7 +64,7 @@
       "key": "pro",
       "name": "Pro",
       "name_en": "Pro",
-      "per_lot_usd": 3.47,
+      "per_lot_usd": 3.5,
       "note": "",
       "note_en": "",
       "default": false
@@ -82,7 +82,7 @@
       "key": "standard_cent",
       "name": "Standard Cent",
       "name_en": "Standard Cent",
-      "per_lot_usd": 0.0796,
+      "per_lot_usd": 0.08,
       "note": "",
       "note_en": "",
       "default": false
