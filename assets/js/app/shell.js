@@ -7,6 +7,7 @@
  *   const user = await ready;            // resolves after the guard (never resolves on a redirect)
  */
 import { boot, lang, uiLang, t, appHref, appPath, api, auth, ls, fmt, isDemo } from './api.js';
+import { mountSupportWidget } from './support-widget.js';
 // In-app router (owner 2026-12-03): smooth page swaps with a fixed sidebar; also remembers the app page for the Back
 // button on the chart / blog / library. Evaluated before any page module (they all import this file).
 import './router.js';
@@ -246,6 +247,7 @@ function showAdminEntry(u) {
   role0.forEach((e) => { e.textContent = role === 'admin' ? 'Admin' : e.textContent; });
 }
 
+let supportWidget;
 export const ready = new Promise((resolve) => {
   if (boot.public) { finishBoot(); resolve(null); return; }
   auth.me().then((u) => {
@@ -261,6 +263,12 @@ export const ready = new Promise((resolve) => {
     W.BCTApp.user = u;
     W.dispatchEvent(new CustomEvent('app:user', { detail: u }));
     resolve(u);
+    supportWidget = mountSupportWidget({
+      api, write: (path, payload) => api.request('POST', path, payload),
+      label: (vi, en) => lang === 'vi' ? vi : en,
+      href: id => appHref(id ? `/support/ticket?id=${id}` : '/support'),
+      refreshUnread: () => notifications.refresh?.(),
+    });
     startNotifications();
   }).catch(() => { finishBoot(); resolve(null); });
 });
@@ -454,8 +462,10 @@ function startNotifications() {
     const items = notifications.items; const unread = items.filter((n) => n.read !== true).length; notifications.unread = unread;
     const b = badgeText(unread);
     $$('[data-bell-badge]').forEach((e) => { e.hidden = !b; e.textContent = b || ''; });
-    const supportBadge = badgeText(items.filter(n => !n.read && n.type === 'ticket_reply').length);
+    const supportUnread = items.filter(n => !n.read && n.type === 'ticket_reply').length;
+    const supportBadge = badgeText(supportUnread);
     $$('[data-support-badge]').forEach(e => { e.hidden = !supportBadge; e.textContent = supportBadge || ''; });
+    supportWidget?.updateBadge(supportUnread);
     if (count) { count.hidden = !unread; count.textContent = count.dataset.tpl.replace('{n}', unread); }
     if (all) all.hidden = !unread;
     if (list && notifications.loaded) list.innerHTML = items.length ? items.slice(0, 6).map((n) => notifItemHtml(n)).join('') : `<div class="ap-notif-empty"><span class="ap-notif-empty-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 16.5V11a6 6 0 1 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg></span><p>${escH(list.dataset.empty)}</p></div>`;

@@ -4,13 +4,15 @@
  * function named after its screen key: export async function users(ctx) {...}. ctx = {el, params, query, route, user,
  * nav(path), setTitle, onCleanup(fn), refreshCounts()}. */
 import { $, $$, D, W, esc, L, lang, uiLang, tr, boot as adBoot, adminHref, adminPath, appHref, ls, ss, initial, userName } from './core.js';
-import { api, isDemo, listOf } from './api.js';
+import { api, isDemo, listOf, request } from './api.js';
 import { matchRoute, navActive, navLinks, navLabel, NAV } from './routes.js';
 import { icon, popover, closePopovers, toast, errorBox, openDialog, featureOff, pageHeader } from './ui.js';
 import { cryptoOn, supportedNames } from './venues.js';
+import { mountSupportWidget } from '../app/support-widget.js';
 
 const H = D.documentElement;
 const state = { user: null, cleanup: [], seq: 0, counts: {} };
+let supportWidget;
 W.__adState = state;
 
 // ------------------------------------------------------------------------------------------------ theme
@@ -93,6 +95,7 @@ async function refreshCounts() {
   const dot = $('[data-notif-dot]'); if (dot) dot.hidden = !(Array.isArray(items) && items.length);
   const counts = (r.ok && r.data && r.data.counts) || {};
   state.counts = counts;
+  supportWidget?.updateBadge(counts['/admin/tickets']);
   $$('[data-count]').forEach((el) => { const n = counts[el.dataset.count]; el.hidden = !n; el.textContent = n > 99 ? '99+' : n || ''; });
 }
 
@@ -294,6 +297,10 @@ async function boot() {
   H.classList.remove('ad-checking');
   W.__adUser = user;
   await render();
+  supportWidget = mountSupportWidget({
+    api, write: (path, payload) => request('POST', path, payload), label: L, staff: true,
+    href: id => adminHref(id ? '/admin/tickets/' + id : '/admin/tickets'), refreshUnread: refreshCounts,
+  });
   const update = () => { if (!D.hidden) refreshCounts(); };
   update();
   setInterval(update, 12000);
