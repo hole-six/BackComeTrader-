@@ -729,7 +729,6 @@ export const NAV_GROUPS = [
     { key: 'tools', label: 'dashboard/navigation:tools', href: '/tools', icon: 'tools', prefix: true },
   ] },
   { key: 'account', label: 'app:sec_account', items: [
-    { key: 'referral', label: 'dashboard/navigation:referral', href: '/referral', icon: 'users' },
     { key: 'support', label: 'dashboard/navigation:support', href: '/support', icon: 'support', prefix: true },
     { key: 'settings', label: 'dashboard/navigation:settings', href: '/settings', icon: 'settings', prefix: true },
   ] },

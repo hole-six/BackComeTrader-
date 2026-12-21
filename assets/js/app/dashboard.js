@@ -102,7 +102,6 @@ export function nextSteps(u, forex, supported = SUPPORTED) {
     linked ? { key: 'more', ic: 'plus', done: linked >= brokers, n: linked, hrefKey: 'connect' } : { key: 'connect', ic: 'plus', done: false },
     { key: 'telegram', ic: 'send', done: !!user.telegram_id },
     { key: 'twofa', ic: 'shield', done: !!user.two_factor_enabled },
-    { key: 'refer', ic: 'users', done: false },
   ];
   return [...list.filter((x) => !x.done), ...list.filter((x) => x.done)];
 }

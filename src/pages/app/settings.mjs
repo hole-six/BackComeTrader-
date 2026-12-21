@@ -3,7 +3,7 @@
 // Demo only until the backend exists; every form validates with the source rules (assets/js/app/settings.js).
 import { appPage, both, activeLang, LANGS as APP_LANGS } from './_shell.mjs';
 import { LANG_LIST } from '../../config/app-langs.mjs'; // live languages only
-import { T, esc, icon, skel, KIT_CSS, KIT_JS, link, refCodeCard } from './tools-kit.mjs';
+import { T, esc, icon, skel, KIT_CSS, KIT_JS, link } from './tools-kit.mjs';
 import { pushBody, pushTitle } from './_push.mjs';
 import { cryptoRedirect } from './rebates.mjs';
 
@@ -34,7 +34,6 @@ const head = (title, sub, right = '') => `<header class="st-head"><div class="pk
 function profile(lang, t) {
   const f = (k) => t(`dashboard/settings:tabs.profile.fields.${k}`);
   return `${head(t('dashboard/settings:tabs.profile.title'), t('dashboard/settings:tabs.profile.description'))}
-${refCodeCard(lang, { view: true })}
 <section class="ap-card st-card" aria-labelledby="st-av-h"><h2 id="st-av-h" class="pk-h2">${esc(t('dashboard/settings:avatar.title'))}</h2>
 <div class="st-avatar-row"><span class="st-avatar" data-st-avatar><span data-st-initial>U</span></span><div class="pk-minw0"><p class="st-avatar-hint">${esc(t('dashboard/settings:avatar.hint'))}</p>
 <div class="st-avatar-btns"><button type="button" class="ap-btn is-sm" data-st-avatar-lib>${icon('gift')}${esc(t('dashboard/settings:avatar.choose'))}</button><label class="ap-btn-ghost is-sm">${icon('download', 'is-flip-y')}${esc(t('dashboard/settings:avatar.upload'))}<input type="file" accept="image/jpeg,image/png,image/webp" hidden data-st-avatar-file></label><button type="button" class="pk-btn-text is-sm" data-st-avatar-remove hidden>${esc(t('dashboard/settings:avatar.remove'))}</button></div></div></div></section>

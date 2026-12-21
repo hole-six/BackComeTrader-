@@ -25,7 +25,6 @@ function page(lang) {
   const a = (k, v) => esc(t('app:' + k, v));
   const qa = [
     ['/rebates/connect?type=forex', 'plus', a('qa_connect')],
-    ['/referral', 'users', h('home.actions.referral')],
     ['/exness-turbo', 'bolt', a('qa_turbo')],
   ];
   const kpi = (id, ic, label, accent) => `<div class="ap-card dk-card" data-kpi="${id}"><div class="dk-head"><span class="dk-ic${accent ? ' is-accent' : ''}">${icon(ic)}</span><span class="dk-label">${label}</span></div><div class="dk-val${accent ? ' is-accent' : ''} font-display" data-v>${sk('dk-sk')}</div><p class="dk-hint" data-h>&nbsp;</p></div>`;
@@ -101,10 +100,8 @@ function page(lang) {
     <div class="ap-card-b dfy-b">
       <div class="dfy-car" data-carousel aria-roledescription="carousel">
         <div class="dfy-track">
-          <a href="${appUrl(lang, '/referral')}" class="dfy-slide is-on is-ref" data-slide><img src="/assets/img/icons3d/bc-ic-community-256.webp" alt="" width="64" height="64" loading="lazy"><span class="dfy-s-t">${esc(t('app:banner_ref_1'))}</span><span class="dfy-s-d">${esc(t('app:banner_ref_2'))}</span></a>
-          <a href="${appUrl(lang, '/exness-turbo')}" class="dfy-slide is-turbo" data-slide aria-hidden="true" tabindex="-1"><img src="/assets/img/icons3d/bc-ic-instant-256.webp" alt="" width="64" height="64" loading="lazy"><span class="dfy-s-t">${esc(t('app:banner_turbo_1'))}</span><span class="dfy-s-d">${esc(t('app:banner_turbo_2'))}</span></a>
+          <a href="${appUrl(lang, '/exness-turbo')}" class="dfy-slide is-on is-turbo" data-slide><img src="/assets/img/icons3d/bc-ic-instant-256.webp" alt="" width="64" height="64" loading="lazy"><span class="dfy-s-t">${esc(t('app:banner_turbo_1'))}</span><span class="dfy-s-d">${esc(t('app:banner_turbo_2'))}</span></a>
         </div>
-        <div class="dfy-dots">${[1, 2].map((n) => `<button type="button" class="dfy-dot${n === 1 ? ' is-on' : ''}" data-dot="${n - 1}" aria-label="Go to banner ${n}"></button>`).join('')}</div>
       </div>
       <div class="dfy-side"><p class="dfy-cap dfy-cap-row"><span>${h('home.promo.campaigns')}</span><a class="dfy-all" href="${appUrl(lang, '/events')}">${esc(t('app:events_view_all'))}</a></p>
       <div data-camps data-empty="${h('home.promo.no_campaigns')}"><div class="dfy-sk">${sk('dfy-sk-row')}${sk('dfy-sk-row')}</div></div></div>

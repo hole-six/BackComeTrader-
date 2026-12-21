@@ -102,7 +102,7 @@ function registerPage(lang) {
   ${pwField('password', 'password', t('auth/register:form.password.label'), t('auth/register:form.password.placeholder'), 'new-password')}
   <ul class="au-rules" data-rules aria-label="${R('form.password.requirements')}">${pw}</ul>
   ${pwField('confirmPassword', 'confirmPassword', t('auth/register:form.confirm_password.label'), t('auth/register:form.confirm_password.placeholder'), 'new-password')}
-  <div class="au-f"><label class="ap-label" for="referralCode">${R('form.referral_code.label')} <small>${R('form.referral_code.optional')}</small></label><input class="ap-input au-in" id="referralCode" name="referralCode" autocomplete="off" placeholder="${R('form.referral_code.placeholder')}"></div>
+  <input type="hidden" id="referralCode" name="referralCode" autocomplete="off">
   <label class="au-check"><input type="checkbox" name="terms" data-terms><span class="au-check-b" aria-hidden="true">${icon('check')}</span><span>${R('form.terms')}</span></label>${err('terms')}
 </div>`;
   const form = `<form class="au-form" data-register novalidate>${step1}${step2}
