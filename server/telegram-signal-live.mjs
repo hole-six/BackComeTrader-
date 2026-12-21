@@ -1,5 +1,5 @@
 import { createRequire } from 'node:module';
-import { readFileSync, writeFileSync, renameSync } from 'node:fs';
+import { realpathSync, writeFileSync, renameSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
@@ -131,7 +131,20 @@ function main() {
   const quoteBuffer = new Map(Object.keys(coins).map(symbol => [symbol, []]));
   const publicState = {};
   const published = env.TELEGRAM_SIGNAL_SNAPSHOT || '/var/lib/backcomtrader/data/hub/signals/live.json';
-  const core = createRequire(import.meta.url)(env.HUB_SIGNAL_CORE || '/var/www/backcomtrader/current/assets/js/pages/hub-signal.js');
+  const require = createRequire(import.meta.url);
+  const coreFile = env.HUB_SIGNAL_CORE || '/var/www/backcomtrader/current/assets/js/pages/hub-signal.js';
+  let loadedPath, core;
+  const signalCore = () => {
+    const path = realpathSync(coreFile);
+    if (path !== loadedPath) {
+      const loaded = require(path);
+      if (typeof loaded.engine2 !== 'function') throw Error('Chart Signal engine unavailable');
+      if (loadedPath) delete require.cache[loadedPath];
+      loadedPath = path;
+      core = loaded;
+    }
+    return core;
+  };
   const persist = (symbol, position, events) => {
     data.exec('BEGIN IMMEDIATE');
     try {
@@ -175,8 +188,9 @@ function main() {
     const saved = positions.get(symbol);
     const current = saved && boundary - saved.through <= LIVE_WINDOW ? saved : null;
     const start = current ? current.through + M5 : boundary;
-    const evaluate = at => core.engine2(p15.filter(b => b.time * 1000 + M15 <= at),
-      t5.filter(b => b.time * 1000 + M5 <= at), { ...core.PIVOT.perp, includeEntry: true });
+    const clock = signalCore();
+    const evaluate = at => clock.engine2(p15.filter(b => b.time * 1000 + M15 <= at),
+      t5.filter(b => b.time * 1000 + M5 <= at), { ...clock.PIVOT.perp, includeEntry: true });
     let engine, pos = current;
     const events = [];
     for (let at = start; at <= boundary; at += M5) {
@@ -234,7 +248,12 @@ function main() {
       lastMessage = Date.now();
       let msg;
       try { msg = JSON.parse(event.data); } catch { return; }
-      if (msg.channel === 'subscriptionResponse') { delay = 1000; return; }
+      if (msg.channel === 'subscriptionResponse') {
+        const symbol = byCoin.get(msg.data?.subscription?.coin);
+        if (symbol && msg.data.subscription.type === 'trades') console.log(`Signal live trades subscribed: ${markets[symbol]}`);
+        delay = 1000;
+        return;
+      }
       if (msg.channel !== 'trades' || !Array.isArray(msg.data)) return;
       for (const trade of msg.data) {
         const symbol = byCoin.get(trade.coin);
