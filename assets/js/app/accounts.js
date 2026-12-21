@@ -125,7 +125,6 @@ async function connectPage() {
     const waiting = s === 'checking' && rechecks < 5;
     if (waiting) { rechecks++; setTimeout(() => loadFx().then(render), 3000); }
     const vi = LANG !== 'en';
-    const paid = Number(c.broker_paid_usd || 0).toFixed(2);
     const xm = norm(g.slug) === 'xm';
     if (xm && (s === 'found' || s === 'not_found')) {
       const t2 = s === 'found'
@@ -135,7 +134,7 @@ async function connectPage() {
     }
     const text = {
       other_code: vi ? `✗ Tài khoản này đang thuộc link giới thiệu khác của ${g.name}, không thuộc chương trình hoàn phí trên web.` : `✗ This account belongs to a different ${g.name} referral link and is not part of this rebate programme.`,
-      broker_pays: vi ? `✓ ${g.name} xác nhận. Hoàn phí được ${g.name} trả thẳng vào tài khoản giao dịch của bạn hằng ngày, web không cộng thêm vào ví. ${g.name} đã trả: ${paid} USD.` : `✓ Confirmed by ${g.name}. ${g.name} pays your rebate straight into your trading account every day, so nothing is added to your wallet here. Paid by ${g.name}: ${paid} USD.`,
+      broker_pays: vi ? `✓ ${g.name} xác nhận tài khoản này thuộc link của BackComTrader.` : `✓ ${g.name} confirms this account is under the BackComTrader link.`,
       found: vi ? `✓ ${g.name} xác nhận email này thuộc đối tác của chúng tôi. Yêu cầu đang chờ duyệt.` : `✓ ${g.name} confirms this e-mail is under our partner account. Your request is waiting for approval.`,
       not_found: vi ? `✗ ${g.name} chưa thấy email này thuộc đối tác của chúng tôi. Hãy dùng đúng email đã đăng ký ${g.name}, hoặc chuyển đối tác theo hướng dẫn ở mục "Tôi đã có tài khoản".` : `✗ ${g.name} does not list this e-mail under our partner account. Use the e-mail you registered at ${g.name}, or change partner as shown under "I already have an account".`,
       checking: waiting ? (vi ? `Đang hỏi ${g.name}…` : `Asking ${g.name}…`) : (vi ? `Chưa hỏi được ${g.name}. Hệ thống sẽ tự kiểm tra lại, bạn không cần làm gì thêm.` : `${g.name} could not be asked yet. We will check again automatically.`),

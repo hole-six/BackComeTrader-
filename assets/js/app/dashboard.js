@@ -292,8 +292,6 @@ function renderBrokers(forex) {
     card.dataset.status = r.status;
     $('[data-st]', card).innerHTML = `<span class="ap-chip is-${st[0]}">${esc(st[1])}</span>`;
     $('[data-ref]', card).textContent = r.accounts.length ? `${r.ref}${r.accounts.length > 1 ? ' · ' + L.lAccounts.replace('{n}', r.accounts.length) : ''}` : '—';
-    $('[data-earned]', card).textContent = '$' + money(r.earned);
-    $('[data-lots]', card).textContent = money(r.lots);
     const main = $('[data-main]', card);
     if (r.status === 'verified' || r.status === 'pending') { main.textContent = main.dataset.lView; main.href = r.id != null && r.status === 'verified' ? appHref('/rebates/forex/detail') + '?id=' + encodeURIComponent(r.id) : main.dataset.hrefView; }
     else main.textContent = main.dataset.lConnect;

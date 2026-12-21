@@ -610,12 +610,6 @@ async function forexPage() {
     const connect = btnPrimary(t('forex.connect'), 'data-connect');
     let html = pageHead({ title: t('forex.title'), desc: t('forex.description'), count: st.loading ? undefined : Z.length, action: connect });
     html += `<div class="m-kpis">${kpi({ icon: 'money', accent: true, label: t('forex.kpi.rebate'), loading: st.loading, value: `$${CZ(ec.rebate)}`, count: ec.rebate, format: 'money', hint: ec.rebatePending > 0.004 ? t('forex.kpi.rebate_hint_pending', { amount: CZ(ec.rebatePending) }) : t('forex.kpi.rebate_hint') })}${kpi({ icon: 'trend', label: t('forex.kpi.volume'), loading: st.loading, value: volumeCompact(ec.volume), count: ec.volume, format: 'vol' })}${kpi({ icon: 'coinsSwap', label: t('forex.kpi.lots'), loading: st.loading, value: CZ(ec.lots), count: ec.lots, format: 'num2', hint: t('forex.kpi.lots_hint') })}${kpi({ icon: 'grid', label: t('forex.kpi.accounts'), loading: st.loading, value: String(ec.active), count: ec.active, format: 'int', hint: t('forex.kpi.accounts_hint', { n: ec.pending }) })}</div>`;
-    // links the broker rebates by itself show 0 here: say where the money goes
-    const direct = Z.filter((e) => e.broker_check === 'broker_pays');
-    if (direct.length) {
-      const paid = direct.reduce((sum, e) => sum + Number(e.broker_paid_usd || 0), 0).toFixed(2);
-      html += `<div class="m-lockbox" role="status">${icon('info', 'm-ic m-ic--5')}<span><b>${esc(LANG !== 'en' ? 'Exness trả hoàn phí thẳng vào tài khoản giao dịch của bạn.' : 'Exness pays your rebate straight into your trading account.')}</b> ${esc(LANG !== 'en' ? `Khoản này không cộng vào ví trên web. Exness đã trả: ${paid} USD.` : `It is not added to your wallet here. Paid by Exness: ${paid} USD.`)}</span></div>`;
-    }
     if (st.loading) html += listSkeleton(st.view === 'grid' ? 'grid' : 'table');
     else if (!Z.length) html += emptyState({ ic: 'candles', title: t('forex.empty_title'), desc: t('forex.empty_description'), action: connect });
     else {
