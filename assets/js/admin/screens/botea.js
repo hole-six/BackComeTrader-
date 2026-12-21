@@ -1,9 +1,9 @@
 /* BackComTrader admin: /admin/bot-ea — Bot EA (Nam Anh EA) for partners (docs/DECISIONS.md "Bot EA partner rule").
- * Exness and XM IB requests, the eligible-customer list and the Telegram group link setting.
+ * IB requests, EA activations and the eligible-customer list.
  * API: server/routes/bot-ea.mjs (/api/admin/bot-ea/*). OWNER: bot-ea. */
 import { $, esc, L, rel, dateTime, userName } from '../core.js';
 import { api, listOf, errText } from '../api.js';
-import { icon, pageHeader, card, kpi, badge, toast, toastErr, confirm, DataTable, tabsHtml, empty, copyBtn } from '../ui.js';
+import { icon, pageHeader, kpi, badge, toast, confirm, DataTable, tabsHtml, empty, copyBtn } from '../ui.js';
 
 const ST = { pending: [L('Chờ duyệt', 'Pending'), 'warn'], approved: [L('Đã duyệt', 'Approved'), 'success'], rejected: [L('Từ chối', 'Rejected'), 'danger'] };
 const BROKER = { exness: 'Exness', xm: 'XM', vantage: 'Vantage' };
@@ -15,7 +15,7 @@ export async function botEa(ctx) {
   let sheetUrl = null;
   let broker = '';
   el.innerHTML = `${pageHeader({ title: L('Bot EA (Đối Tác)', 'Bot EA (Partners)'), desc: L('Duyệt yêu cầu kích hoạt Bot EA (số MT5), hồ sơ IB và xem khách đủ điều kiện. Khách có tài khoản giao dịch đã duyệt được dùng Bot EA.', 'Review Bot EA activation requests (MT5 numbers), IB applications and eligible customers. Customers with an approved trading account can use Bot EA.'), actions: `<a class="ad-btn-2" href="/admin/indicators" data-nav>${icon('plus')}${L('Thêm / sửa bot và hướng dẫn', 'Add / edit bots and guides')}</a>` })}
-  <div class="ad-stack"><div class="ad-grid ad-g4 keep2" data-k></div><div data-set></div><div data-tabs></div><div data-bar></div><div data-t></div></div>`;
+  <div class="ad-stack"><div class="ad-grid ad-g4 keep2" data-k></div><div data-tabs></div><div data-bar></div><div data-t></div></div>`;
 
   // ---------------------------------------------------------------- KPIs
   let actPending = 0;
@@ -30,27 +30,6 @@ export async function botEa(ctx) {
       + kpi({ label: L('Khách đủ điều kiện', 'Eligible customers'), value: c.eligible ?? '—', ic: 'users', tn: 'info' });
   };
 
-  // ---------------------------------------------------------------- Telegram link setting
-  const settingsBox = async () => {
-    const box = $('[data-set]', el);
-    const r = await api.get('/api/admin/bot-ea/settings'); if (!ctx.alive() || !box) return;
-    if (!r.ok) { box.innerHTML = ''; return; }
-    const d = r.data || {};
-    box.innerHTML = card({ title: L('Link nhóm Telegram tải Bot EA', 'Bot EA Telegram group link'), sub: L('Chỉ gửi cho khách đủ điều kiện qua API đã đăng nhập (không nằm trong HTML/JS công khai).', 'Sent only to eligible customers through the signed-in API (never in public HTML/JS).'),
-      body: `<form class="ad-row" style="gap:.5rem;flex-wrap:wrap" data-tg novalidate><input class="ad-input" style="flex:1 1 18rem" name="telegram_url" type="url" maxlength="300" value="${esc(d.telegram_url || '')}" placeholder="https://t.me/…" aria-label="Telegram URL"><button type="submit" class="ad-btn">${icon('check')}${L('Lưu', 'Save')}</button>${d.telegram_url !== d.default_telegram_url ? `<button type="button" class="ad-btn-2" data-tg-reset>${L('Về mặc định', 'Reset to default')}</button>` : ''}</form><form class="ad-row" style="gap:.5rem;flex-wrap:wrap;margin-top:.75rem" data-sheet novalidate><input class="ad-input" style="flex:1 1 18rem" name="sheet_url" type="url" maxlength="400" value="${esc(d.sheet_url || '')}" placeholder="https://docs.google.com/spreadsheets/d/…" aria-label="Google Sheet URL"><button type="submit" class="ad-btn-2">${icon('check')}${L('Lưu link trang tính kích hoạt', 'Save activation sheet link')}</button></form><p class="ad-xs ad-muted" style="margin-top:.5rem">${L('Link tuyển IB', 'IB recruitment links')} ${Object.entries(d.ib_links || { exness: d.ib_link }).filter(([, url]) => url).map(([key, url]) => `<a class="ad-link" href="${esc(url)}" target="_blank" rel="noopener">${esc(BROKER[key])}</a>${copyBtn(url)}`).join(' · ')}</p>` });
-    const form = $('[data-tg]', box);
-    const save = async (url) => { const s = await api.put('/api/admin/bot-ea/settings', { telegram_url: url }); if (!s.ok) return toastErr(s); toast(L('Đã lưu link Telegram', 'Telegram link saved')); settingsBox(); };
-    form.addEventListener('submit', (e) => { e.preventDefault(); const v = form.telegram_url.value.trim(); if (!/^https:\/\//i.test(v)) return toast(L('Link phải bắt đầu bằng https://', 'The link must start with https://'), 'err'); save(v); });
-    const rs = $('[data-tg-reset]', box); if (rs) rs.onclick = () => save(d.default_telegram_url);
-    const sheetForm = $('[data-sheet]', box);
-    sheetForm.addEventListener('submit', async (e) => {
-      e.preventDefault(); const v = sheetForm.sheet_url.value.trim();
-      if (v && !/^https:\/\/docs\.google\.com\/spreadsheets\/d\//i.test(v)) return toast(L('Link phải là Google Sheets (https://docs.google.com/spreadsheets/d/…)', 'The link must be a Google Sheet (https://docs.google.com/spreadsheets/d/…)'), 'err');
-      const s = await api.put('/api/admin/bot-ea/settings', { sheet_url: v }); if (!s.ok) return toastErr(s);
-      toast(L('Đã lưu link trang tính', 'Sheet link saved')); sheetUrl = (s.data && s.data.sheet_url) || null; settingsBox(); draw();
-    });
-  };
-
   // ---------------------------------------------------------------- tables
   let table = null;
   const draw = () => {
@@ -59,7 +38,7 @@ export async function botEa(ctx) {
     const filter = $('[data-ib-broker]', el);
     if (filter) { filter.value = broker; filter.onchange = () => { broker = filter.value; table.state.page = 1; table.reload(); }; }
     $('[data-bar]', el).innerHTML = view === 'activations'
-      ? `<p class="ad-sm ad-muted" style="margin:.5rem 0">${L('Thêm số MT5 vào trang tính kích hoạt của bot rồi bấm ✓. Khách nhận thông báo ngay khi bạn bấm.', 'Add the MT5 number to the bot activation sheet, then press ✓. The customer is notified as soon as you do.')} ${sheetUrl ? `<a class="ad-btn-2" href="${esc(sheetUrl)}" target="_blank" rel="noopener">${icon('external')}${L('Mở trang tính', 'Open sheet')}</a>` : L('(Chưa đặt link trang tính ở khung phía trên.)', '(No sheet link set in the box above.)')}</p>`
+      ? `<p class="ad-sm ad-muted" style="margin:.5rem 0">${L('Thêm số MT5 vào trang tính kích hoạt của bot rồi bấm ✓. Khách nhận thông báo ngay khi bạn bấm.', 'Add the MT5 number to the bot activation sheet, then press ✓. The customer is notified as soon as you do.')} ${sheetUrl ? `<a class="ad-btn-2" href="${esc(sheetUrl)}" target="_blank" rel="noopener">${icon('external')}${L('Mở trang tính', 'Open sheet')}</a>` : L('(Chưa có link trang tính kích hoạt.)', '(No activation sheet link configured.)')}</p>`
       : '';
     $('[data-t]', el).innerHTML = '';
     table = view === 'activations' ? activationsTable() : view === 'requests' ? requestsTable() : eligibleTable();
@@ -138,5 +117,5 @@ export async function botEa(ctx) {
     rowClick: (x) => ctx.nav(`/admin/users?search=${encodeURIComponent(x.email)}`),
   });
 
-  kpis(); settingsBox(); draw();
+  kpis(); draw();
 }

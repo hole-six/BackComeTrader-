@@ -20,7 +20,7 @@ const cu = (v, kind = 'num') => `<span data-cu="${v}" data-kind="${kind}">${kind
 export async function dashboard(ctx) {
   const { el } = ctx;
   const draw = async () => {
-    const [home, forex, gaRt, gaWk, sys] = await Promise.allSettled([api.get('/api/admin/dashboard/home'), api.get('/api/admin/dashboard/forex'), api.get('/api/admin/analytics/ga', { part: 'realtime' }), api.get('/api/admin/analytics/ga', { part: 'week' }), api.get('/api/admin/system', { light: 1 })]);
+    const [home, forex, gaRt, gaWk] = await Promise.allSettled([api.get('/api/admin/dashboard/home'), api.get('/api/admin/dashboard/forex'), api.get('/api/admin/analytics/ga', { part: 'realtime' }), api.get('/api/admin/analytics/ga', { part: 'week' })]);
     if (!ctx.alive()) return;
     const H = home.value && home.value.ok ? home.value.data : null;
     if (!H) { el.innerHTML = pageHeader({ title: L('Trung Tâm Điều Hành', 'Control Center') }) + `<div class="ad-card">${errorBox(errText(home.value, L))}</div>`; $('[data-retry]', el).onclick = draw; return; }
@@ -29,7 +29,6 @@ export async function dashboard(ctx) {
       + (cryptoOn() ? P.crypto_batches.count + P.crypto_connections.count : 0);
     const task = (n, label, sub, href, ic, tn) => `<a class="ad-card ad-task ad-spot ${n ? (tn || 'tone-warn') : 'is-zero'}" href="${adminHref(href)}" data-nav>${icon('chevronRight', 'go')}<span class="ad-kpi-ic ${n ? (tn === 'tone-err' ? 'err' : 'warn') : ''}">${icon(ic)}</span><span class="ad-task-n">${n}</span><span class="ad-task-l">${esc(label)}</span><span class="ad-task-s">${sub}</span></a>`;
     const T = H.today;
-    const s = sys.value && sys.value.ok ? sys.value.data : null;
     el.innerHTML = `${pageHeader({ title: L('Trung Tâm Điều Hành', 'Control Center'), desc: nPend ? L(`${nPend} việc đang chờ xử lý.`, `${nPend} items waiting for action.`) : L('Không có việc nào đang chờ.', 'Nothing is waiting.'), actions: `<span class="ad-xs ad-muted">${L('Cập nhật', 'Updated')} ${time(new Date())}</span><button type="button" class="ad-btn-2 is-sm" data-refresh>${icon('refresh')}${L('Làm mới', 'Refresh')}</button>` })}
 <div class="ad-stack">
   <section aria-label="${L('Việc chờ xử lý', 'Pending work')}" class="ad-grid ${cryptoOn() ? 'ad-g5' : 'ad-g3'} keep2">
@@ -44,11 +43,6 @@ export async function dashboard(ctx) {
     ${kpi({ label: L('Khách mới hôm nay', 'New customers today'), value: cu(T.new_users.value), sub: L(`${T.new_users.logged_in} khách đã đăng nhập hôm nay`, `${T.new_users.logged_in} customers signed in today`), ic: 'users', tn: 'ok', delta: pctDelta(T.new_users.value, T.new_users.prev) })}
     ${kpi({ label: L('Kết nối sàn mới hôm nay', 'New exchange links today'), value: cu(T.new_connections.value), sub: (cryptoOn() ? L('crypto + forex · so với hôm qua', 'crypto + forex · vs yesterday') : L('forex · so với hôm qua', 'forex · vs yesterday')) + ` (${T.new_connections.prev})`, ic: 'link', delta: pctDelta(T.new_connections.value, T.new_connections.prev) })}
   </section>
-  ${s ? `<section class="ad-card" aria-label="System"><div class="ad-row sb" style="padding:.875rem 1.25rem;gap:1rem">
-    <div class="ad-row" style="gap:1rem"><span class="ad-row nw"><span class="ad-live-dot ${s.status.err ? 'err' : s.status.warn ? 'warn' : ''}"></span><b class="ad-sm">${L('Hệ thống', 'System')}</b></span>
-    <span class="ad-sm"><b class="t-ok">${s.status.ok}</b> ${L('ổn', 'ok')} · <b class="t-warn">${s.status.warn}</b> ${L('cảnh báo', 'warnings')} · <b class="t-err">${s.status.err}</b> ${L('lỗi', 'errors')}</span></div>
-    <div class="ad-row ad-sm ad-muted" style="gap:1.25rem"><span>RAM <b class="ad-num" style="color:var(--ad-text)">${s.ram_pct}%</b></span><span>${L('Đĩa', 'Disk')} <b class="ad-num" style="color:var(--ad-text)">${s.disk_pct}%</b></span><span>${L('Tải', 'Load')} <b class="ad-num" style="color:var(--ad-text)">${s.load}</b></span><span>${L('Hàng đợi', 'Queue')} <b class="ad-num" style="color:var(--ad-text)">${s.queue && typeof s.queue === 'object' ? (s.queue_waiting ?? s.queue.waiting) : s.queue}</b></span><span>${L('lỗi/24h', 'errors/24h')} <b class="ad-num t-err">${s.errors_24h}</b></span><span>${L('Chờ duyệt:', 'Pending:')} <b class="ad-num" style="color:var(--ad-text)">${s.pending}</b></span><span>${L('Phiên chưa kết nối:', 'Sessions down:')} <b class="ad-num t-warn">${s.sessions_disconnected}</b></span></div>
-    <a class="ad-link ad-sm" href="${adminHref('/admin/system')}" data-nav>${L('Chi tiết →', 'Details →')}</a></div></section>` : ''}
   <div class="ad-grid ad-g-2-1">
     ${card({ title: L('Cashback theo sàn · 30 ngày', 'Cashback by exchange · 30 days'), body: hbars(H.by_exchange.slice(0, 8).map((x) => ({ label: x.exchange, logo: null, value: x.cashback_cents, display: fmt.money(x.cashback_cents), sub: L(`${x.users} khách`, `${x.users} users`) }))) })}
   </div>
@@ -72,7 +66,7 @@ function gaRealtime(d) {
 }
 function gaCards(rt, wk) {
   if (!rt || !rt.ok || (rt.data && rt.data.error)) {
-    return card({ title: L('Khách đang xem web', 'Visitors on the site'), cls: 'tone-gold', body: `<p class="ad-sm" style="margin-bottom:.75rem">${L('Chưa nối Google Analytics. Cần 3 bước một lần:', 'Google Analytics is not connected. Three one-time steps:')}</p><ol class="ad-sm ad-muted" style="margin:0;padding-left:1.25rem;display:grid;gap:.375rem"><li>${L('Tạo service account trong Google Cloud và tải file JSON.', 'Create a Google Cloud service account and download its JSON key.')}</li><li>${L('Thêm email service account vào GA4 với quyền Viewer.', 'Add the service account e-mail to GA4 as Viewer.')}</li><li>${L('Điền GA4_PROPERTY_ID và GA_SERVICE_ACCOUNT_FILE trong api.env.', 'Set GA4_PROPERTY_ID and GA_SERVICE_ACCOUNT_FILE in api.env.')}</li></ol><a class="ad-btn-2 is-sm" style="margin-top:1rem" href="${adminHref('/admin/integrations')}" data-nav>${icon('key')}${L('Mở Tích Hợp & Khoá', 'Open Integrations & Keys')}</a>` }) + '<div></div>';
+    return card({ title: L('Khách đang xem web', 'Visitors on the site'), cls: 'tone-gold', body: `<p class="ad-sm" style="margin-bottom:.75rem">${L('Chưa nối Google Analytics. Cần 3 bước một lần:', 'Google Analytics is not connected. Three one-time steps:')}</p><ol class="ad-sm ad-muted" style="margin:0;padding-left:1.25rem;display:grid;gap:.375rem"><li>${L('Tạo service account trong Google Cloud và tải file JSON.', 'Create a Google Cloud service account and download its JSON key.')}</li><li>${L('Thêm email service account vào GA4 với quyền Viewer.', 'Add the service account e-mail to GA4 as Viewer.')}</li><li>${L('Điền GA4_PROPERTY_ID và GA_SERVICE_ACCOUNT_FILE trong api.env.', 'Set GA4_PROPERTY_ID and GA_SERVICE_ACCOUNT_FILE in api.env.')}</li></ol>` }) + '<div></div>';
   }
   const w = wk && wk.ok ? wk.data : null;
   return card({ title: `<span class="ad-live-dot"></span> ${L('Khách đang xem web', 'Visitors on the site')}`, sub: L('30 phút gần nhất · tự cập nhật 30 giây', 'last 30 minutes · refreshes every 30 s'), body: gaRealtime(rt.data) })

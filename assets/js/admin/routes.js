@@ -27,17 +27,7 @@ export const NAV = [
     { name: 'Hộp Thư', href: '/admin/inbox', icon: 'inbox' },
   ] },
   { id: 'finance', title: 'Hoàn Phí & Chi Trả', items: [
-    // Owner 2026-12-17: "Yêu Cầu Rút Tiền" (/admin/requests) and "Giao Dịch" (/admin/transactions) are out of the sidebar and palette
-    // (no payouts are made here). The screens and routes below stay; add the two entries back here to show them again.
-    // "Duyệt Ví" (/admin/wallet-reviews) hidden too (owner 2026-12-17).
     { name: 'Sàn & Hoàn Phí', href: '/admin/exchanges', icon: 'building' },
-    { name: 'Dữ Liệu Affiliate', icon: 'table', children: [
-      { name: 'Nhập File', href: '/admin/affiliate-import' },
-      { name: 'Đã Nhập', href: '/admin/affiliate-data' },
-    ] },
-    { name: 'Exness Turbo', href: '/admin/exness-turbo', icon: 'bolt' },
-    { name: 'Kết Nối Sàn Crypto', href: '/admin/user-exchanges', icon: 'link', crypto: true },
-    { name: 'Chi Trả Crypto', href: '/admin/crypto-payouts', icon: 'coins', crypto: true },
   ] },
   { id: 'content', title: 'Nội Dung & Thông Báo', items: [
     { name: 'Blog, Học Viện & Thư Viện', href: '/admin/editorial', icon: 'doc' },
@@ -45,20 +35,6 @@ export const NAV = [
     { name: 'Chỉ Báo & Bot EA', href: '/admin/indicators', icon: 'chart' },
     { name: 'Thông Báo Tổng', href: '/admin/announcements', icon: 'bell' },
     { name: 'Hỗ Trợ Trực Tuyến', href: '/admin/tickets', icon: 'lifebuoy' },
-  ] },
-  { id: 'advanced', title: 'Nâng Cao', collapsed: true, items: [
-    { name: 'Email Marketing', icon: 'mail', children: [
-      { name: 'Chiến Dịch Email', href: '/admin/marketing/campaigns' },
-      { name: 'Mẫu Email', href: '/admin/marketing/templates' },
-      { name: 'Email Tự Động', href: '/admin/marketing/automations' },
-      { name: 'Danh Bạ', href: '/admin/marketing/audience' },
-      { name: 'Hiệu Suất Email', href: '/admin/marketing/performance' },
-      { name: 'Gửi Email Hàng Loạt', href: '/admin/broadcast' },
-    ] },
-    { name: 'Trạng Thái Hệ Thống', href: '/admin/system', icon: 'server' },
-    { name: 'Cài Đặt', href: '/admin/settings', icon: 'cog' },
-    { name: 'Tích Hợp & Khoá', href: '/admin/integrations', icon: 'key' },
-    { name: 'Nhật Ký Admin', href: '/admin/audit-log', icon: 'clipboard' },
   ] },
 ];
 
