@@ -89,8 +89,8 @@ export const ROUTES = [
   { path: '/admin/user-forex-exchanges', screen: 'forexExchanges', mod: 'customers', title: 'Duyệt Tài Khoản Sàn' },
   { path: '/admin/bot-ea', screen: 'botEa', mod: 'botea', title: 'Bot EA (Đối Tác)', added: true },
   { path: '/admin/partner-training', screen: 'partnerTraining', mod: 'partner-training', title: 'Đào tạo đối tác', added: true },
-  { path: '/admin/referrals', screen: 'referrals', mod: 'customers', title: 'Referrals Management' },
-  { path: '/admin/referrals/:userId', screen: 'referralDetail', mod: 'customers', title: 'Referral Details' },
+  { path: '/admin/referrals', screen: 'referrals', mod: 'customers', title: 'Thưởng Giới Thiệu Khách' },
+  { path: '/admin/referrals/:userId', screen: 'referralDetail', mod: 'customers', title: 'Chi tiết giới thiệu' },
   { path: '/admin/tickets', screen: 'tickets', mod: 'customers', title: 'Ticket Hỗ Trợ' },
   { path: '/admin/tickets/:id', screen: 'ticketDetail', mod: 'customers', title: 'Ticket Hỗ Trợ' },
   // 3. Finance
@@ -164,9 +164,9 @@ export const ROUTES = [
   { path: '/admin/site/categories', screen: 'siteCategories', mod: 'site', title: 'Chuyên Mục', editor: true },
   { path: '/admin/site/media', screen: 'siteMedia', mod: 'site', title: 'Ảnh', editor: true },
   // 7. Configuration
-  { path: '/admin/exchanges', screen: 'exchanges', mod: 'config', title: 'Exchanges' },
-  { path: '/admin/exchanges/add', screen: 'exchangeForm', mod: 'config', title: 'Add Exchange' },
-  { path: '/admin/exchanges/edit/:id', screen: 'exchangeForm', mod: 'config', title: 'Edit Exchange' },
+  { path: '/admin/exchanges', screen: 'exchanges', mod: 'config', title: 'Sàn Giao Dịch' },
+  { path: '/admin/exchanges/add', screen: 'exchangeForm', mod: 'config', title: 'Thêm sàn giao dịch' },
+  { path: '/admin/exchanges/edit/:id', screen: 'exchangeForm', mod: 'config', title: 'Chỉnh sửa sàn giao dịch' },
   { path: '/admin/exchanges/display/:id', screen: 'exchangeDisplay', mod: 'config', title: 'Hiển Thị Trên Website', added: true },
   { path: '/admin/settings', screen: 'settings', mod: 'config', title: 'Cài Đặt' },
   { path: '/admin/integrations', screen: 'integrations', mod: 'extra', title: 'Tích Hợp & Khoá', added: true },
@@ -219,6 +219,7 @@ export function navLinks(opts) {
 export const EN = {
   'Việc Cần Xử Lý': 'Work Queue', 'Hồ Sơ Khách': 'Customer Profiles', 'Duyệt Tài Khoản Sàn': 'Broker Account Reviews',
   'Đối Tác IB & Bot EA': 'IB Partners & Bot EA', 'Thưởng Giới Thiệu Khách': 'Customer Referral Rewards', 'Hộp Thư': 'Inbox',
+  'Chi tiết giới thiệu': 'Referral Details', 'Thêm sàn giao dịch': 'Add Exchange', 'Chỉnh sửa sàn giao dịch': 'Edit Exchange',
   'Hoàn Phí & Chi Trả': 'Rebates & Payouts', 'Nội Dung & Thông Báo': 'Content & Announcements',
   'Blog, Học Viện & Thư Viện': 'Blog, Academy & Library', 'Nâng Cao': 'Advanced',
   'Tổng Quan': 'Overview', 'Khách Hàng': 'Customers', 'Tài Chính': 'Finance', 'Nội Dung': 'Content', 'Cấu Hình': 'Configuration',

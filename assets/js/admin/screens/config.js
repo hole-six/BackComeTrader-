@@ -1,34 +1,52 @@
 /* Configuration: exchange catalogue (ADM-24) and settings (ADM-65). OWNER: admin-ui. */
-import { $, $$, esc, L, lang, adminHref, dateTime, date } from '../core.js';
+import { $, $$, esc, L, lang, adminHref, dateTime, date, fmt } from '../core.js';
 import { api, listOf, errText } from '../api.js';
 import { cryptoOn, supportedNames } from '../venues.js';
 
 // Supported brokers (docs/DECISIONS.md): the catalogue lists only the offered venues (the API filters, ?include_hidden=1
 // shows the rest); crypto types, crypto rebate rules and the crypto settings group appear only while crypto is offered.
-const TYPE_OPTS = () => (cryptoOn() ? [['crypto', 'Crypto'], ['forex', 'Forex']] : [['forex', 'Forex']]);
+const exchangeType = (value) => ({ forex: 'CFD', crypto: L('Tiền mã hóa', 'Crypto') })[value] || '—';
+const TYPE_OPTS = () => (cryptoOn() ? ['crypto', 'forex'] : ['forex']).map((value) => [value, exchangeType(value)]);
+const EXCHANGE_STATUS = [['active', L('Đang hoạt động', 'Active')], ['inactive', L('Ngừng hoạt động', 'Inactive')]];
+const exchangeStatus = (value) => EXCHANGE_STATUS.find(([key]) => key === value)?.[1] || '—';
+const RATE_FIELDS = {
+  auto_cashback_rate: L('Hoàn phí tự động', 'Auto Cashback'),
+  auto_profit_rate: L('Lợi nhuận tự động', 'Auto Profit'),
+  manual_cashback_rate: L('Hoàn phí thủ công', 'Manual Cashback'),
+  manual_profit_rate: L('Lợi nhuận thủ công', 'Manual Profit'),
+};
 import { icon, pageHeader, badge, tag, toast, toastErr, confirm, formDialog, fieldsHtml, readFields, wireFields, showErrors, exLogo, errorBox, loading, empty } from '../ui.js';
 import { listPage, formPage, del } from './_kit.js';
 
 export async function exchanges(ctx) {
   const br = await api.get('/api/admin/brokers'); const brokers = br.ok ? listOf(br).rows : [];
   const adv = {};
-  const table = listPage(ctx, { title: 'Exchanges', desc: L(`Sàn khách được kết nối. BackComTrader hiện chỉ hỗ trợ ${supportedNames().join(', ')}; các sàn khác đang ẩn.`, `Brokers customers can connect. BackComTrader currently supports only ${supportedNames().join(', ')}; other venues are hidden.`), actions: `<a class="ad-btn is-sm" href="${adminHref('/admin/exchanges/add')}" data-nav>${icon('plus')}Add Exchange</a>`, api: '/api/admin/exchanges', key: 'exchanges', mapQuery: () => adv,
-    table: { id: 'exchanges', exportName: 'exchanges', search: { placeholder: 'Search exchanges...' }, toolbarRight: `<button type="button" class="ad-btn-2 is-sm" data-adv>${icon('filter')} Filter</button>`,
+  const table = listPage(ctx, { title: L('Sàn Giao Dịch', 'Exchanges'), desc: L(`Quản lý các sàn khách có thể kết nối. Danh sách hỗ trợ hiện tại gồm ${supportedNames().join(', ')}.`, `Manage the brokers customers can connect. The currently supported brokers are ${supportedNames().join(', ')}.`), actions: `<a class="ad-btn is-sm" href="${adminHref('/admin/exchanges/add')}" data-nav>${icon('plus')}${L('Thêm sàn giao dịch', 'Add Exchange')}</a>`, api: '/api/admin/exchanges', key: 'exchanges', mapQuery: () => adv,
+    table: { id: 'exchanges', exportName: 'exchanges', search: { placeholder: L('Tìm sàn giao dịch…', 'Search exchanges…') }, toolbarRight: `<button type="button" class="ad-btn-2 is-sm" data-adv>${icon('filter')}${L('Bộ lọc', 'Filter')}</button>`,
       columns: [
-        { key: 'name', label: 'Exchange', nohide: true, sort: true, render: (e) => `<div class="ad-cell-ex">${exLogo(e.name, e.logo)}<div><b style="color:var(--ad-text)">${esc(e.name)}</b><br><span class="ad-xs ad-muted">#${e.id}</span></div></div>` },
-        { key: 'broker', label: 'Broker', render: (e) => esc(e.broker || '—') }, { key: 'broker_type', label: 'Type', render: (e) => tag(e.broker_type) },
-        { key: 'status', label: 'Status', sort: true, render: (e) => `<button type="button" data-act="toggle" title="${L('Bấm để đổi trạng thái', 'Click to toggle')}">${badge(e.status)}</button>` },
-        { key: 'auto_cashback_rate', label: 'Auto Cashback', cls: 'c-num', render: (e) => (e.auto_cashback_rate == null ? '—' : e.auto_cashback_rate + '%') }, { key: 'auto_profit_rate', label: 'Auto Profit', cls: 'c-num', render: (e) => (e.auto_profit_rate == null ? '—' : e.auto_profit_rate + '%') },
-        { key: 'manual_cashback_rate', label: 'Manual Cashback', cls: 'c-num', render: (e) => (e.manual_cashback_rate == null ? '—' : e.manual_cashback_rate + '%') }, { key: 'manual_profit_rate', label: 'Manual Profit', cls: 'c-num', render: (e) => (e.manual_profit_rate == null ? '—' : e.manual_profit_rate + '%') },
-        { key: 'actions', label: 'Actions', cls: 'c-act', nohide: true, render: (e) => `<div class="ad-acts"><a class="ad-act gold" href="${adminHref('/admin/exchanges/display/' + e.id)}" data-nav data-display-link title="${L('Hiển thị trên website ($/lot, mã đối tác, link)', 'Shown on the website ($/lot, partner code, links)')}" aria-label="${L('Hiển thị trên website', 'Shown on the website')}">${icon('eye')}</a><a class="ad-act" href="${adminHref('/admin/exchanges/edit/' + e.id)}" data-nav title="Edit">${icon('pencil')}</a><button type="button" class="ad-act err" data-act="del" title="Delete">${icon('trash')}</button></div>` },
+        { key: 'name', label: L('Sàn giao dịch', 'Exchange'), nohide: true, sort: true, render: (e) => `<div class="ad-cell-ex">${exLogo(e.name, e.logo)}<div><b style="color:var(--ad-text)">${esc(e.name)}</b><br><span class="ad-xs ad-muted">#${e.id}</span></div></div>` },
+        { key: 'broker', label: L('Nhà môi giới', 'Broker'), render: (e) => esc(e.broker || '—') }, { key: 'broker_type', label: L('Loại sàn', 'Type'), render: (e) => tag(exchangeType(e.broker_type)) },
+        { key: 'status', label: L('Trạng thái', 'Status'), sort: true, render: (e) => `<button type="button" data-act="toggle" title="${L('Bấm để đổi trạng thái', 'Click to toggle')}">${badge(e.status, exchangeStatus(e.status))}</button>` },
+        ...Object.entries(RATE_FIELDS).map(([key, label]) => ({ key, label, cls: 'c-num', render: (e) => e[key] == null ? '—' : `${fmt.num(e[key])}%` })),
+        { key: 'actions', label: L('Thao tác', 'Actions'), cls: 'c-act', nohide: true, render: (e) => `<div class="ad-acts"><a class="ad-act gold" href="${adminHref('/admin/exchanges/display/' + e.id)}" data-nav data-display-link title="${L('Hiển thị trên website ($/lot, mã đối tác, link)', 'Shown on the website ($/lot, partner code, links)')}" aria-label="${L('Hiển thị trên website', 'Shown on the website')}">${icon('eye')}</a><a class="ad-act" href="${adminHref('/admin/exchanges/edit/' + e.id)}" data-nav title="${L('Chỉnh sửa', 'Edit')}" aria-label="${L('Chỉnh sửa', 'Edit')}">${icon('pencil')}</a><button type="button" class="ad-act err" data-act="del" title="${L('Xóa', 'Delete')}" aria-label="${L('Xóa', 'Delete')}">${icon('trash')}</button></div>` },
       ],
       onAction: {
-        toggle: async (e, b, t) => { const to = e.status === 'active' ? 'inactive' : 'active'; if (!(await confirm({ title: L(`Đổi ${e.name} sang ${to}?`, `Set ${e.name} to ${to}?`), desc: to === 'inactive' ? L('Khách sẽ không kết nối mới được với sàn này.', 'Customers will not be able to link this exchange.') : '', tone: to === 'inactive' ? 'danger' : 'ok', confirmLabel: L('Đổi trạng thái', 'Change status'), run: () => api.patch(`/api/admin/exchanges/${e.id}/status`, { status: to }) }))) return; toast(L('Đã đổi trạng thái', 'Status changed')); t.reload(); },
+        toggle: async (e, b, t) => { const to = e.status === 'active' ? 'inactive' : 'active'; if (!(await confirm({ title: to === 'inactive' ? L(`Ngừng hoạt động sàn ${e.name}?`, `Deactivate ${e.name}?`) : L(`Bật lại sàn ${e.name}?`, `Reactivate ${e.name}?`), desc: to === 'inactive' ? L('Khách sẽ không kết nối mới được với sàn này.', 'Customers will not be able to link this exchange.') : '', tone: to === 'inactive' ? 'danger' : 'ok', confirmLabel: L('Đổi trạng thái', 'Change status'), run: () => api.patch(`/api/admin/exchanges/${e.id}/status`, { status: to }) }))) return; toast(L('Đã đổi trạng thái', 'Status changed')); t.reload(); },
         del: (e) => del(`/api/admin/exchanges/${e.id}`, e.name, () => table.reload()),
       } } });
   ctx.el.addEventListener('click', async (ev) => {
     if (!ev.target.closest('[data-adv]')) return;
-    const v = await formDialog({ title: 'Filter', fields: [{ name: 'broker_id', label: 'Broker', type: 'select', options: [['', 'All'], ...brokers.map((b) => [b.id, b.name])] }, { name: 'status', label: 'Status', type: 'select', options: [['', 'All'], ['active', 'Active'], ['inactive', 'Inactive']] }, { name: 'broker_type', label: 'Broker Type', type: 'select', options: [['', 'All'], ...TYPE_OPTS()] }, { name: 'sort_by', label: 'Sort By', type: 'select', options: [['id', 'ID'], ['name', 'Name'], ['created_at', 'Created At']] }, { name: 'sort_direction', label: 'Sort Direction', type: 'select', options: [['asc', 'Ascending'], ['desc', 'Descending']] }, { name: 'created_from', label: 'Created From', type: 'date' }, { name: 'created_to', label: 'Created To', type: 'date' }, { name: 'per_page', label: 'Items Per Page', type: 'select', options: [['15', '15'], ['30', '30'], ['50', '50']] }], values: { ...adv, per_page: String(table.state.perPage) }, submitLabel: 'Apply Filters' });
+    const all = ['', L('Tất cả', 'All')];
+    const v = await formDialog({ title: L('Bộ lọc sàn giao dịch', 'Exchange Filters'), fields: [
+      { name: 'broker_id', label: L('Nhà môi giới', 'Broker'), type: 'select', options: [all, ...brokers.map((b) => [b.id, b.name])] },
+      { name: 'status', label: L('Trạng thái', 'Status'), type: 'select', options: [all, ...EXCHANGE_STATUS] },
+      { name: 'broker_type', label: L('Loại sàn', 'Broker Type'), type: 'select', options: [all, ...TYPE_OPTS()] },
+      { name: 'sort_by', label: L('Sắp xếp theo', 'Sort By'), type: 'select', options: [['id', 'ID'], ['name', L('Tên sàn', 'Name')], ['created_at', L('Ngày tạo', 'Creation date')]] },
+      { name: 'sort_direction', label: L('Thứ tự', 'Sort Order'), type: 'select', options: [['asc', L('Tăng dần', 'Ascending')], ['desc', L('Giảm dần', 'Descending')]] },
+      { name: 'created_from', label: L('Ngày tạo từ', 'Created From'), type: 'date' },
+      { name: 'created_to', label: L('Ngày tạo đến', 'Created To'), type: 'date' },
+      { name: 'per_page', label: L('Số dòng mỗi trang', 'Rows Per Page'), type: 'select', options: [['15', '15'], ['30', '30'], ['50', '50']] },
+    ], values: { ...adv, per_page: String(table.state.perPage) }, submitLabel: L('Áp dụng bộ lọc', 'Apply Filters') });
     if (v) { const { per_page, ...rest } = v; Object.keys(adv).forEach((k) => delete adv[k]); Object.entries(rest).forEach(([k, x]) => { if (x) adv[k] = x; }); table.state.perPage = +per_page; table.state.page = 1; table.reload(); }
   });
 }
@@ -36,7 +54,10 @@ export async function exchangeForm(ctx) {
   const id = ctx.params.id; const br = await api.get('/api/admin/brokers'); const brokers = br.ok ? listOf(br).rows : [];
   const pct = (name, label) => ({ name, label, type: 'number', min: 0, max: 100, hint: '%' });
   const dispHref = id ? adminHref('/admin/exchanges/display/' + id) : '';
-  await formPage(ctx, { title: id ? 'Edit Exchange' : 'Add Exchange', crumb: { href: adminHref('/admin/exchanges'), label: 'Exchanges' }, submitLabel: id ? 'Save Changes' : 'Add Exchange',
+  await formPage(ctx, { title: id ? L('Chỉnh sửa sàn giao dịch', 'Edit Exchange') : L('Thêm sàn giao dịch', 'Add Exchange'),
+    crumb: { href: adminHref('/admin/exchanges'), label: L('Sàn Giao Dịch', 'Exchanges') },
+    submitLabel: id ? L('Lưu thay đổi', 'Save Changes') : L('Thêm sàn giao dịch', 'Add Exchange'),
+    successLabel: id ? L('Đã lưu thay đổi', 'Changes saved') : L('Đã thêm sàn giao dịch', 'Exchange added'),
     // the website display (homepage Rebate Terminal: $/lot, account types, partner code, signup link) has its own editor
     desc: id ? `${L('Số $/lot, loại tài khoản, mã đối tác và link đăng ký mà khách thấy trên website được sửa ở', 'The $/lot, account types, partner code and signup link customers see on the website are edited in')} <a class="ad-link" href="${dispHref}" data-nav>${L('Hiển thị trên website', 'Shown on the website')}</a>.` : '',
     actions: id ? `<a class="ad-btn is-sm" href="${dispHref}" data-nav data-display-link>${icon('eye')}${L('Hiển thị trên website', 'Shown on the website')}</a>` : '',
@@ -45,10 +66,10 @@ export async function exchangeForm(ctx) {
     load: id ? async () => { const r = await api.get(`/api/admin/exchanges/${id}`); if (r.ok && r.data) { const R = r.data.rules || {}; r.data = { ...r.data, payout_mode: R.mode || r.data.payout_mode || (r.data.broker_type === 'forex' ? 'import' : 'approve'), rr_backcom_pct: R.backcom_pct, rr_exchange_pct: R.exchange_pct, rr_commission_pct: R.commission_pct, rr_ib_share_pct: R.ib_share_pct, rr_per_lot_usd: R.per_lot_usd }; } return r; }
       : async () => ({ status: 'active', broker_type: cryptoOn() ? 'crypto' : 'forex', allow_connect: true, payout_mode: cryptoOn() ? 'approve' : 'import', rr_backcom_pct: 100, rr_exchange_pct: 0, rr_commission_pct: 100, rr_ib_share_pct: 100 }),
     sections: [
-      { title: L('Thông tin sàn', 'Exchange'), fields: [{ name: 'name', label: 'Name', required: true, maxLen: 255 }, { name: 'broker_id', label: 'Broker', type: 'select', options: [['', '—'], ...brokers.map((b) => [b.id, b.name])] }, { name: 'broker_type', label: 'Broker Type', type: 'select', options: TYPE_OPTS() }, { name: 'status', label: 'Status', type: 'select', options: [['active', 'Active'], ['inactive', 'Inactive']] }, { name: 'allow_connect', label: L('Cho phép khách kết nối', 'Allow customers to connect'), type: 'switch' }, { name: 'logo', label: 'Logo URL', type: 'url' }, { name: 'description', label: 'Description', type: 'textarea', maxLen: 5000, rows: 3, span: 2 }] },
-      { title: L('Tỷ lệ hoàn', 'Rates'), fields: [pct('auto_cashback_rate', 'Auto Cashback'), pct('auto_profit_rate', 'Auto Profit'), pct('manual_cashback_rate', 'Manual Cashback'), pct('manual_profit_rate', 'Manual Profit'), { name: 'payout_mode', label: L('Chế độ chi trả', 'Payout mode'), type: 'select', options: [['approve', L('API · duyệt rồi cộng ví', 'API · approve then credit')], ['auto', L('API · tự ghi (sàn tự hoàn)', 'API · record only (exchange pays)')], ['import', L('Import tay', 'Manual import')], ['api', 'Forex API']] }] },
-      { title: L('Quy tắc hoàn phí', 'Rebate rules'), fields: [...(cryptoOn() ? [pct('rr_backcom_pct', L('Crypto · % BackComTrader trả khách', 'Crypto · % BackComTrader pays')), pct('rr_exchange_pct', L('Crypto · % sàn tự hoàn', 'Crypto · % the exchange pays')), pct('rr_commission_pct', L('Crypto · hoa hồng sàn trả ta (% phí)', 'Crypto · our commission (% of fees)'))] : []), pct('rr_ib_share_pct', L('Forex · % hoa hồng IB trả khách', 'Forex · % of IB commission paid')), { name: 'rr_per_lot_usd', label: L('Forex · USD / lot (tuỳ chọn)', 'Forex · USD per lot (optional)'), type: 'number', min: 0, max: 1000 }] },
-      { title: L('Kết nối', 'Connection'), fields: [{ name: 'referral_link', label: L('Link giới thiệu', 'Referral link'), type: 'url', span: 2 }, { name: 'connection_fields', label: 'connection_fields (JSON)', type: 'json', rows: 4, span: 2, hint: L('Các ô khách phải điền khi kết nối, ví dụ [{"key":"uid","label":"UID"}]', 'Fields customers fill when linking, e.g. [{"key":"uid","label":"UID"}]') }] },
+      { title: L('Thông tin sàn', 'Exchange details'), fields: [{ name: 'name', label: L('Tên sàn', 'Name'), required: true, maxLen: 255 }, { name: 'broker_id', label: L('Nhà môi giới', 'Broker'), type: 'select', options: [['', '—'], ...brokers.map((b) => [b.id, b.name])] }, { name: 'broker_type', label: L('Loại sàn', 'Broker Type'), type: 'select', options: TYPE_OPTS() }, { name: 'status', label: L('Trạng thái', 'Status'), type: 'select', options: EXCHANGE_STATUS }, { name: 'allow_connect', label: L('Cho phép khách kết nối', 'Allow customers to connect'), type: 'switch' }, { name: 'logo', label: L('Đường dẫn logo', 'Logo URL'), type: 'url' }, { name: 'description', label: L('Mô tả', 'Description'), type: 'textarea', maxLen: 5000, rows: 3, span: 2 }] },
+      { title: L('Tỷ lệ hoàn', 'Rates'), fields: [...Object.entries(RATE_FIELDS).map(([key, label]) => pct(key, label)), { name: 'payout_mode', label: L('Chế độ chi trả', 'Payout mode'), type: 'select', options: [['approve', L('API · duyệt rồi cộng ví', 'API · approve then credit')], ['auto', L('API · tự ghi (sàn tự hoàn)', 'API · record only (exchange pays)')], ['import', L('Nhập dữ liệu thủ công', 'Manual import')], ['api', L('API sàn CFD', 'CFD Broker API')]] }] },
+      { title: L('Quy tắc hoàn phí', 'Rebate rules'), fields: [...(cryptoOn() ? [pct('rr_backcom_pct', L('Tiền mã hóa · % BackComTrader trả khách', 'Crypto · % BackComTrader pays')), pct('rr_exchange_pct', L('Tiền mã hóa · % sàn tự hoàn', 'Crypto · % the exchange pays')), pct('rr_commission_pct', L('Tiền mã hóa · hoa hồng sàn trả (% phí)', 'Crypto · our commission (% of fees)'))] : []), pct('rr_ib_share_pct', L('CFD · % hoa hồng IB hoàn cho khách', 'CFD · Share of IB commission paid to customers (%)')), { name: 'rr_per_lot_usd', label: L('CFD · USD mỗi lot (tùy chọn)', 'CFD · USD per lot (optional)'), type: 'number', min: 0, max: 1000 }] },
+      { title: L('Kết nối', 'Connection'), fields: [{ name: 'referral_link', label: L('Link giới thiệu', 'Referral link'), type: 'url', span: 2 }, { name: 'connection_fields', label: L('Trường thông tin kết nối (JSON)', 'Connection fields (JSON)'), type: 'json', rows: 4, span: 2, hint: L('Các ô khách phải điền khi kết nối, ví dụ [{"key":"uid","label":"UID"}]', 'Fields customers fill when linking, e.g. [{"key":"uid","label":"UID"}]') }] },
     ],
     transform: (v) => {
       const o = { ...v, connection_fields: v.connection_fields || [] };
@@ -99,8 +120,8 @@ function displayErrors(errors) {
 
 export async function exchangeDisplay(ctx) {
   const { el, params } = ctx; const id = params.id;
-  const crumb = { href: adminHref('/admin/exchanges'), label: 'Exchanges' };
-  const TITLE = L('Hiển thị trên website', 'Shown on the website');
+  const crumb = { href: adminHref('/admin/exchanges'), label: L('Sàn Giao Dịch', 'Exchanges') };
+  const TITLE = L('Hiển Thị Trên Website', 'Shown on the Website');
   el.innerHTML = `${pageHeader({ title: TITLE, crumb })}<div class="ad-card pad">${loading(8)}</div>`;
   const r = await api.get(`/api/admin/exchanges/${encodeURIComponent(id)}/display`);
   if (!ctx.alive()) return;

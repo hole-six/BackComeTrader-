@@ -19,7 +19,7 @@ export function listPage(ctx, o) {
   return new DataTable($('[data-table]', el), { ...o.table, fetch });
 }
 
-/** formPage(ctx, {title, desc, crumb, sections:[{title, fields}], load, save, submitLabel, onSaved}) */
+/** formPage(ctx, {title, desc, crumb, sections:[{title, fields}], load, save, submitLabel, successLabel, onSaved}) */
 export async function formPage(ctx, o) {
   const { el } = ctx;
   el.innerHTML = `${pageHeader({ title: o.title, desc: o.desc, crumb: o.crumb })}<div class="ad-card pad">${loading(6)}</div>`;
@@ -37,7 +37,7 @@ export async function formPage(ctx, o) {
     const r = await o.save(o.transform ? o.transform(v, values) : v);
     b.disabled = false; b.innerHTML = old;
     if (!r.ok) { if (r.errors) showErrors(form, r.errors); return toastErr(r); }
-    toast(r.message && !/^ok$/i.test(r.message) ? r.message : L('Đã lưu', 'Saved'));
+    toast(o.successLabel || (r.message && !/^ok$/i.test(r.message) ? r.message : L('Đã lưu', 'Saved')));
     if (o.onSaved) o.onSaved(r.data);
   });
 }

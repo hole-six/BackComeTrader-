@@ -42,8 +42,8 @@ export function card({ title = '', sub = '', body = '', actions = '', cls = '', 
 export function featureOff({ title, what = '', names = 'Exness, XM, Vantage', back = '' } = {}) {
   return `${pageHeader({ title })}<section class="ad-card"><div class="ad-state" data-feature-off>${icon('lock')}<p class="ad-state-t">${esc(L('Tính năng đang tắt', 'Feature disabled'))}</p><p style="max-width:34rem">${esc(L(`BackComTrader hiện chỉ hỗ trợ ${names}. ${what || 'Màn hình này chỉ dùng cho sàn crypto'} nên đang tắt; dữ liệu cũ vẫn được giữ nguyên.`, `BackComTrader currently supports only ${names}. ${what || 'This screen is for crypto exchanges only'}, so it is turned off; existing data is kept.`))}</p>${back}</div></section>`;
 }
-export const empty = (text = L('No data found', 'No data found'), ic = 'inbox', extra = '') => `<div class="ad-state">${icon(ic)}<p>${esc(text)}</p>${extra}</div>`;
-export const errorBox = (msg, retry = true) => `<div class="ad-state err">${icon('xCircle')}<p>${esc(msg || L('Không tải được dữ liệu', 'Could not load data'))}</p>${retry ? `<button type="button" class="ad-btn-2 is-sm" data-retry>${icon('refresh')} ${L('Retry', 'Retry')}</button>` : ''}</div>`;
+export const empty = (text = L('Không có dữ liệu', 'No data found'), ic = 'inbox', extra = '') => `<div class="ad-state">${icon(ic)}<p>${esc(text)}</p>${extra}</div>`;
+export const errorBox = (msg, retry = true) => `<div class="ad-state err">${icon('xCircle')}<p>${esc(msg || L('Không tải được dữ liệu', 'Could not load data'))}</p>${retry ? `<button type="button" class="ad-btn-2 is-sm" data-retry>${icon('refresh')} ${L('Thử lại', 'Retry')}</button>` : ''}</div>`;
 export const loading = (n = 3) => `<div class="ad-stack g3" aria-busy="true">${Array.from({ length: n }, (_, i) => `<span class="ad-sk-line ${i === 0 ? 'w40 h6' : i % 2 ? 'w80' : 'w60'}"></span>`).join('')}</div>`;
 export const exLogo = (name, logo, cls = '') => {
   const slug = String(name || '').toLowerCase().replace(/\.io$/, '').replace(/[^a-z0-9]+/g, '-');
@@ -52,7 +52,7 @@ export const exLogo = (name, logo, cls = '') => {
   return src ? `<img class="ad-exlogo ${cls}" src="${esc(src)}" alt="" loading="lazy" width="28" height="28">` : `<span class="ad-exlogo ph ${cls}">${esc(String(name || '?').slice(0, 2).toUpperCase())}</span>`;
 };
 export const exCell = (name, sub = '', logo) => `<div class="ad-cell-ex">${exLogo(name, logo)}<div class="ad-stack g2" style="gap:0"><span class="ad-b">${esc(name || '—')}</span>${sub ? `<span class="ad-xs ad-muted">${sub}</span>` : ''}</div></div>`;
-export const userCell = (u, extra = '') => `<div class="ad-cell-user"><span class="ad-av md">${esc(initial(u))}</span><div style="min-width:0"><div class="n ad-trunc">${esc(userName(u))}</div><div class="e ad-trunc">${esc((u && u.email) || L('No email', 'No email'))}</div>${extra}</div></div>`;
+export const userCell = (u, extra = '') => `<div class="ad-cell-user"><span class="ad-av md">${esc(initial(u))}</span><div style="min-width:0"><div class="n ad-trunc">${esc(userName(u))}</div><div class="e ad-trunc">${esc((u && u.email) || L('Chưa có email', 'No email'))}</div>${extra}</div></div>`;
 export const copyBtn = (text, label = '', title = L('Sao chép', 'Copy')) => `<button type="button" class="ad-copy" data-copy="${esc(text)}" title="${esc(title)}">${label ? `<span>${esc(label)}</span>` : ''}${icon('copy')}</button>`;
 export const money = (c, unit = '') => `<span class="ad-num">${fmt.money(c)}${unit ? ` <span class="ad-muted ad-xs">${unit}</span>` : ''}</span>`;
 export function tabsHtml(items, active, attr = 'data-tab', cls = 'ad-tabs') {
@@ -62,7 +62,7 @@ export const chipsHtml = (items, active, attr = 'data-chip') => `<div class="ad-
 export function selectHtml(name, options, value, { cls = 'ad-select', attrs = '', label = '' } = {}) {
   return `<select class="${cls}" name="${esc(name)}" ${label ? `aria-label="${esc(label)}"` : ''} ${attrs}>${options.map(([v, l]) => `<option value="${esc(v)}"${String(v) === String(value ?? '') ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
 }
-export const searchHtml = (placeholder = L('Search...', 'Search...'), value = '', name = 'q') => `<label class="ad-inwrap">${icon('search')}<span class="ad-sr">${esc(placeholder)}</span><input class="ad-input" type="search" name="${esc(name)}" placeholder="${esc(placeholder)}" value="${esc(value)}" autocomplete="off" data-search><button type="button" class="ad-in-x" data-search-clear aria-label="${L('Clear search', 'Clear search')}" ${value ? '' : 'hidden'}>${icon('x', 's4')}</button></label>`;
+export const searchHtml = (placeholder = L('Tìm kiếm…', 'Search...'), value = '', name = 'q') => `<label class="ad-inwrap">${icon('search')}<span class="ad-sr">${esc(placeholder)}</span><input class="ad-input" type="search" name="${esc(name)}" placeholder="${esc(placeholder)}" value="${esc(value)}" autocomplete="off" data-search><button type="button" class="ad-in-x" data-search-clear aria-label="${L('Xóa từ khóa', 'Clear search')}" ${value ? '' : 'hidden'}>${icon('x', 's4')}</button></label>`;
 
 // ------------------------------------------------------------------------------------------------ toasts
 export function toast(msg, t = 'ok', ms = 3800) {
@@ -410,7 +410,7 @@ export const legend = (items) => `<div class="ad-legend">${items.map(([l, c]) =>
  *   sort:{key,dir}, compact, toolbarLeft, toolbarRight, counter(total)->html, client:true, rowCls(row)}) */
 export class DataTable {
   constructor(el, o) {
-    this.el = el; this.o = Object.assign({ perPage: 15, selectable: false, rowId: (r) => r.id, empty: L('No data found', 'No data found'), search: false, filters: [], columnChooser: true }, o);
+    this.el = el; this.o = Object.assign({ perPage: 15, selectable: false, rowId: (r) => r.id, empty: L('Không có dữ liệu', 'No data found'), search: false, filters: [], columnChooser: true }, o);
     const hiddenSaved = this.o.id ? ls.json('ad-cols:' + this.o.id, null) : null;
     this.hidden = new Set(hiddenSaved || this.o.columns.filter((c) => c.hidden).map((c) => c.key));
     this.state = { page: 1, perPage: this.o.perPage, q: (this.o.search && this.o.search.value) || '', sort: (this.o.sort && this.o.sort.key) || '', dir: (this.o.sort && this.o.sort.dir) || 'desc', filters: {}, tab: this.o.tabs ? this.o.tabs.value : '' };
