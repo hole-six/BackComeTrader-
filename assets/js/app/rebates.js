@@ -200,7 +200,7 @@ export const sortHead = (label, k, sort, align = 'left') => { const on = sort.ke
 /** Exchange chips Ne (radiogroup, shown when 2+ exchanges). */
 export function exChips(items, value, allLabel, total) {
   if (items.length < 2) return '';
-  return `<div class="m-chips" role="radiogroup"><button type="button" role="radio" aria-checked="${value === 'all'}" data-chip="all" class="m-chip${value === 'all' ? ' is-on' : ''}"><span class="m-chip__all">${esc(allLabel)}</span><span class="m-chip__n">${total}</span></button>${items.map((e) => { const on = value === e.name; return `<button type="button" role="radio" aria-checked="${on}" data-chip="${esc(e.name)}" class="m-chip${on ? ' is-on' : ''}">${exLogo(e.logo, e.name, 22)}<span class="m-chip__txt"><span class="m-chip__name">${esc(e.name)} <span class="m-chip__cnt">· ${e.count}</span></span><span class="m-chip__sub">$${CZ(e.earned)}</span></span></button>`; }).join('')}</div>`;
+  return `<div class="m-chips" role="radiogroup"><button type="button" role="radio" aria-checked="${value === 'all'}" data-chip="all" class="m-chip${value === 'all' ? ' is-on' : ''}"><span class="m-chip__all">${esc(allLabel)}</span><span class="m-chip__n">${total}</span></button>${items.map((e) => { const on = value === e.name; return `<button type="button" role="radio" aria-checked="${on}" data-chip="${esc(e.name)}" class="m-chip${on ? ' is-on' : ''}">${exLogo(e.logo, e.name, 22)}<span class="m-chip__txt"><span class="m-chip__name">${esc(e.name)} <span class="m-chip__cnt">· ${e.count}</span></span></span></button>`; }).join('')}</div>`;
 }
 export const remember = { get(k, d) { try { return localStorage.getItem(k) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
 

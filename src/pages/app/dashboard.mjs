@@ -27,7 +27,9 @@ function page(lang) {
     ['/rebates/connect?type=forex', 'plus', a('qa_connect')],
     ['/exness-turbo', 'bolt', a('qa_turbo')],
   ];
-  const kpi = (id, ic, label, accent) => `<div class="ap-card dk-card" data-kpi="${id}"><div class="dk-head"><span class="dk-ic${accent ? ' is-accent' : ''}">${icon(ic)}</span><span class="dk-label">${label}</span></div><div class="dk-val${accent ? ' is-accent' : ''} font-display" data-v>${sk('dk-sk')}</div><p class="dk-hint" data-h>&nbsp;</p></div>`;
+  // owner 2026-12-21: refund / wallet amounts are not shown to customers (money goes straight to the broker): these cards stay in the markup, hidden
+  const HIDDEN_KPI = new Set(['earned', 'forex', 'lots']);
+  const kpi = (id, ic, label, accent) => `<div class="ap-card dk-card" data-kpi="${id}"${HIDDEN_KPI.has(id) ? ' hidden' : ''}><div class="dk-head"><span class="dk-ic${accent ? ' is-accent' : ''}">${icon(ic)}</span><span class="dk-label">${label}</span></div><div class="dk-val${accent ? ' is-accent' : ''} font-display" data-v>${sk('dk-sk')}</div><p class="dk-hint" data-h>&nbsp;</p></div>`;
   const brokers = SUPPORTED.filter((s) => PARTNERS[s]);
 
   return `
@@ -52,7 +54,7 @@ function page(lang) {
     <nav class="dqa" aria-label="${h('index.quick_actions')}">${qa.map(([href, ic, label]) => `<a href="${appUrl(lang, href)}" class="dqa-item"><span class="dqa-ic">${icon(ic)}</span><span class="dqa-l">${label}</span></a>`).join('')}</nav>
   </section>
 
-  <section class="ap-card dc" data-chart data-l-other="${h('home.chart.other')}">
+  <section class="ap-card dc" data-chart hidden data-l-other="${h('home.chart.other')}">
     <header class="ap-card-h"><div><h2 class="ap-card-title">${h('home.chart.title')}</h2><p class="ap-card-sub">${h('home.chart.subtitle')}</p></div>
       <div role="tablist" aria-label="${h('home.chart.title')}" class="ap-tabs">${['3m', '6m', '1y'].map((p) => `<button role="tab" type="button" class="ap-tab" data-period="${p}" aria-selected="${p === '6m'}">${p}</button>`).join('')}</div></header>
     <div class="ap-card-b">
@@ -62,7 +64,7 @@ function page(lang) {
     </div>
   </section>
 
-  <div class="dk">
+  <div class="dk" hidden>
     ${kpi('earned', 'cash', h('home.kpi.earned'), true)}
     ${kpi('forex', 'chartLine', h('home.kpi.forex'), false)}
     ${kpi('lots', 'layers', a('kpi_lots'), false)}
@@ -74,7 +76,7 @@ function page(lang) {
     <div class="ap-card-b dbk-grid">${brokers.map((s) => brokerCard(lang, t, s)).join('')}</div>
   </section>
 
-  <section class="ap-card dact" data-activity>
+  <section class="ap-card dact" data-activity hidden>
     <header class="ap-card-h"><h2>${h('home.activity.title')}</h2></header>
     <div class="ap-card-b dact-b" data-act-body data-l-withdraw="${h('home.activity.withdraw')}" data-l-referral="${h('home.activity.referral_reward')}" data-l-cashback="${h('home.activity.cashback')}" data-l-today="${h('home.activity.today')}" data-l-yesterday="${h('home.activity.yesterday')}" data-st-completed="${h('index.recent_transactions.status.completed')}" data-st-pending="${h('index.recent_transactions.status.pending')}" data-st-approved="${h('index.recent_transactions.status.approved')}" data-st-failed="${h('index.recent_transactions.status.failed')}" data-empty="${h('home.activity.empty')}" data-empty-d="${a('empty_activity_d')}" data-l-error="${a('load_error')}" data-l-retry="${a('retry')}">
       <div class="dact-sk">${sk('dact-sk-row')}${sk('dact-sk-row')}${sk('dact-sk-row')}${sk('dact-sk-row')}${sk('dact-sk-row')}</div>

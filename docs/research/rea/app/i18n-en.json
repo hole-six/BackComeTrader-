@@ -758,8 +758,8 @@
    },
    {
     "id": "rewards",
-    "title": "Rewards & Referrals",
-    "desc": "Reward Hub, check-ins, redemptions and inviting friends.",
+    "title": "Rewards",
+    "desc": "Reward Hub, check-ins and redemptions.",
     "items": [
      "referral",
      "rewards"
@@ -4779,7 +4779,7 @@
    "emails": "Email",
    "emails_desc": "Choose which emails you get from Backcom.io",
    "profile": "Profile",
-   "profile_desc": "Name, country and referral code",
+   "profile_desc": "Name and country",
    "security": "Security",
    "security_desc": "Password, email and two-factor",
    "telegram": "Telegram",

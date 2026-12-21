@@ -40,11 +40,12 @@ for (const l of ['en', 'vi']) {
 // Owner 2026-12-17: deposits / withdrawals are hidden for now (money goes straight to the broker). The guide drops the Balance,
 // Withdraw and Withdrawal wallets articles, the "Wallet & Withdrawals" folder, and every block / list item / step / FAQ item that
 // talks about withdrawing, wallets, balances or the transaction history. The source text stays in docs/research.
-const PAYOUT_ID = new Set(['balance', 'withdraw', 'wallets']);
+const PAYOUT_ID = new Set(['balance', 'withdraw', 'wallets', 'referral']); // 'referral': customer referral closed (owner 2026-12-21)
+const REFERRAL_RE = /\/dashboard\/referral|docs\/referral|\/app\/referral|referral (?:code|reward|page|program)|mã giới thiệu của bạn|thưởng giới thiệu|trang giới thiệu|chương trình giới thiệu/i;
 const PAYOUT_RE = /withdraw|rút tiền|lệnh rút|ví rút|ví usdt|usdt wallet|\bwallets?\b|số dư|\bbalance\b|transaction history|lịch sử giao dịch|\/dashboard\/(?:transactions|withdraw)|settings\/wallets|payout/i;
 for (const l of ['en', 'vi']) {
   const D0 = SRC[l]; if (!D0) continue;
-  const off = (x) => PAYOUT_RE.test(typeof x === 'string' ? x : JSON.stringify(x));
+  const off = (x) => { const t = typeof x === 'string' ? x : JSON.stringify(x); return PAYOUT_RE.test(t) || REFERRAL_RE.test(t); };
   D0.sections = D0.sections.filter((x) => !PAYOUT_ID.has(x.id)).map((x) => {
     const blocks = [];
     for (const b of x.blocks || []) {
@@ -57,7 +58,7 @@ for (const l of ['en', 'vi']) {
     const lead = String(x.lead || '').split(/(?<=[.!?])\s+/).filter((t) => t && !off(t)).join(' ');
     return { ...x, lead, blocks: clean };
   });
-  D0.folders = (D0.folders || []).filter((f) => f.id !== 'wallet');
+  D0.folders = (D0.folders || []).filter((f) => f.id !== 'wallet').map((f) => (f.id === 'rewards' ? { ...f, items: (f.items || []).filter((i) => i !== 'referral'), title: String(f.title || '').replace(/s*&s*(Giới Thiệu|Referralw*)/i, ''), desc: String(f.desc || '').replace(/,? (và|and) (giới thiệu bạn bè|referrals?)/i, '') } : f));
 }
 const BROKERS = readJSON('src/data/brokers.json').brokers;
 const FOLDER_IC = { start: 'bolt', rebates: 'arrows', exchanges: 'layers', wallet: 'wallet', account: 'shield', rewards: 'gift', help: 'support' };
