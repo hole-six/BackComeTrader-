@@ -1404,16 +1404,29 @@ ${manage ? '<div class="sig-pk-list"></div>' : ''}<div class="sig-pk-cands"></di
   function buildChart() {
     const LWC = window.LightweightCharts; const box = q('chart'); if (!LWC || !box) return;
     const P = (n) => String(n).padStart(2, '0');
+    const vertTouchDrag = window.innerWidth >= 700;
     chart = LWC.createChart(box, {
       autoSize: true, layout: { attributionLogo: true, fontFamily: 'Inter, "Be Vietnam Pro", system-ui, sans-serif', fontSize: 11 },
       crosshair: { mode: LWC.CrosshairMode.Normal }, rightPriceScale: { scaleMargins: { top: 0.05, bottom: volumeShown ? 0.25 : 0.08 } },
       timeScale: { timeVisible: VIEW_INTERVALS[chartInterval][0] < 86400, secondsVisible: false, rightOffset: 6, tickMarkFormatter: (t, type) => { const d = localDate(t); return type <= 2 ? `${P(d.getDate())}/${P(d.getMonth() + 1)}` : `${P(d.getHours())}:${P(d.getMinutes())}`; } },
       localization: { timeFormatter: (t) => { const d = localDate(t); return `${P(d.getDate())}/${P(d.getMonth() + 1)} ${P(d.getHours())}:${P(d.getMinutes())}`; }, priceFormatter: (p) => C.fmtNum(p, p >= 1000 ? 2 : p >= 1 ? 3 : 6) },
-      handleScroll: { vertTouchDrag: window.innerWidth >= 700 }, handleScale: { axisPressedMouseMove: { price: window.innerWidth >= 700, time: true } },
+      handleScroll: { vertTouchDrag }, handleScale: { axisPressedMouseMove: true },
     });
     series = chart.addSeries(LWC.CandlestickSeries, { borderVisible: false, priceLineVisible: true, lastValueVisible: true });
     vol = chart.addSeries(LWC.HistogramSeries, { priceScaleId: 'vol', priceFormat: { type: 'volume' }, lastValueVisible: false, priceLineVisible: false, visible: volumeShown });
     chart.priceScale('vol').applyOptions({ scaleMargins: { top: 0.8, bottom: 0 } });
+    // Lightweight Charts also checks vertTouchDrag for price-axis gestures.
+    const priceAxis = box.querySelector('.tv-lightweight-charts tr:first-child > td:last-child > div');
+    priceAxis?.classList.add('sig-price-touch');
+    if (!vertTouchDrag && priceAxis) {
+      const instance = chart;
+      const allowDrag = (enabled) => {
+        if (chart === instance) instance.applyOptions({ handleScroll: { vertTouchDrag: enabled } });
+      };
+      priceAxis.addEventListener('touchstart', () => allowDrag(true), { passive: true });
+      priceAxis.addEventListener('touchend', () => allowDrag(false), { passive: true });
+      priceAxis.addEventListener('touchcancel', () => allowDrag(false), { passive: true });
+    }
     markers = LWC.createSeriesMarkers ? LWC.createSeriesMarkers(series, []) : null;
     applyChartTheme();
     chart.subscribeCrosshairMove((p) => {
