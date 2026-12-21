@@ -1003,3 +1003,27 @@ button.ad-st { cursor: pointer; } button.ad-st:hover { background: var(--ad-hove
 .ad-table td, .ad-table th { white-space: nowrap; }
 .ad-table td.wrap, .ad-table td .ad-wrap-ok { white-space: normal; }
 .ad-tw { overflow-x: auto; }
+
+/* ===== Mobile fixes (2026-12-21) ===== */
+@media (hover: none) { .ad-table tbody tr:hover td { background: transparent; } .ad-table tbody tr.is-click:active td { background: var(--ad-hover); } }
+@container (max-width: 77rem) {
+  .ad-fx-links .ad-table :is(th, td) { white-space: normal; }
+  .ad-fx-links .ad-table tbody tr:hover td { background: transparent; }
+  .ad-fx-links .ad-table thead tr { width: 100%; background: var(--ad-card-2); }
+  .ad-fx-links .ad-table thead th { background: transparent; }
+  .ad-fx-links .ad-table td * { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+}
+@media (max-width: 767px) {
+  .ad-page { padding: 0 .75rem; }
+  .ad-main { padding-top: .75rem; }
+  .ad-ph { margin-bottom: .75rem; }
+  .ad-ph-l { flex-basis: 100%; }
+  .ad-ph-a { width: 100%; } .ad-ph-a .ad-btn, .ad-ph-a .ad-btn-2 { flex: 1 1 auto; justify-content: center; }
+  .ad-tb .ad-inwrap { flex-basis: 100%; max-width: none; }
+  .ad-tb .ad-select { flex: 1 1 8rem; min-width: 0; }
+  .ad-tb-r { margin-left: 0; width: 100%; }
+  .ad-tb-r > * { flex: 1 1 auto; justify-content: center; }
+  .ad-table td, .ad-table th { padding-inline: .625rem; }
+  .ad-tw { -webkit-overflow-scrolling: touch; }
+  .ad-card-t, .ad-card-s { overflow-wrap: anywhere; }
+}
