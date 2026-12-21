@@ -76,7 +76,7 @@ export function kpis(summary, stats, forex, crypto) {
   const available = summary ? parseFloat(summary.balance && summary.balance.current) || 0 : 0;
   const earned = summary ? Number(summary.balance && summary.balance.total_earned) || 0 : 0;
   const pending = v(stats && stats.pending_cashback), volume = v(stats && stats.total_volume);
-  const fx = (forex || []).reduce((a, f) => ({ rebate: a.rebate + num(f.rebate_earned) + num(f.broker_paid_usd), lots: a.lots + num(f.trading_lots) + num(f.broker_lots) }), { rebate: 0, lots: 0 });
+  const fx = (forex || []).reduce((a, f) => ({ rebate: a.rebate + num(f.rebate_earned), lots: a.lots + num(f.trading_lots) }), { rebate: 0, lots: 0 });
   const vc = (crypto || []).filter((e) => fmt.statusGroup(e.status) === 'verified').length;
   const vf = (forex || []).filter((e) => fmt.statusGroup(e.status) === 'verified').length;
   return {
@@ -90,7 +90,7 @@ export function brokerRows(forex, supported = SUPPORTED) {
   return supported.filter((s) => !CRYPTO_SLUGS.includes(s)).map((slug) => {
     const acc = (forex || []).filter((e) => slugOf(e.exchange && (e.exchange.slug || e.exchange.name)) === slug);
     const best = acc.map((e) => fmt.statusGroup(e.status)).sort((a, b) => rank[b] - rank[a])[0] || 'none';
-    return { slug, accounts: acc, status: best, earned: acc.reduce((a, e) => a + num(e.rebate_earned) + num(e.broker_paid_usd), 0), lots: acc.reduce((a, e) => a + num(e.trading_lots) + num(e.broker_lots), 0), ref: acc[0] ? forexRef(acc[0].connection_data) : '', id: acc[0] && acc[0].id };
+    return { slug, accounts: acc, status: best, earned: acc.reduce((a, e) => a + num(e.rebate_earned), 0), lots: acc.reduce((a, e) => a + num(e.trading_lots), 0), ref: acc[0] ? forexRef(acc[0].connection_data) : '', id: acc[0] && acc[0].id };
   });
 }
 /** Next steps (v2): ordered checklist from the profile and the linked brokers; done items move to the end. */
@@ -110,7 +110,7 @@ export function nextSteps(u, forex, supported = SUPPORTED) {
 export function accountRows(crypto, forex) {
   const rows = [
     ...(crypto || []).map((e) => ({ kind: 'crypto', id: e.id, name: (e.exchange && e.exchange.name) || '—', logo: e.exchange && e.exchange.logo, ref: e.uid ? `UID ${e.uid}` : '', earned: num(e.total_exchange_cashback_amount) + num(e.total_backcom_cashback_amount), status: e.status })),
-    ...(forex || []).map((e) => ({ kind: 'forex', id: e.id, name: (e.exchange && e.exchange.name) || '—', logo: e.exchange && e.exchange.logo, ref: forexRef(e.connection_data), earned: num(e.rebate_earned) + num(e.broker_paid_usd), status: e.status })),
+    ...(forex || []).map((e) => ({ kind: 'forex', id: e.id, name: (e.exchange && e.exchange.name) || '—', logo: e.exchange && e.exchange.logo, ref: forexRef(e.connection_data), earned: num(e.rebate_earned), status: e.status })),
   ];
   return rows.sort((a, b) => b.earned - a.earned).slice(0, 5);
 }
