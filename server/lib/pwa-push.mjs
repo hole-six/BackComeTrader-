@@ -8,6 +8,7 @@ import { tplLang } from './langs.mjs';
 
 const MIN = 60_000, DAY = 1440 * MIN;
 export const SYMBOLS = { btc: 'BTC', eth: 'ETH', sol: 'SOL', gold: 'GOLD', silver: 'SILVER', wti: 'WTI', sp500: 'S&P 500', us100: 'Nasdaq 100', jp225: 'Nikkei 225', hype: 'HYPE', vn30f1m: 'VN30F1M' };
+const PTKT_TICKERS = { gold: 'XAUUSD', silver: 'XAGUSD', btc: 'BTCUSD', wti: 'WTI (OIL)' };
 const TOPICS = ['chart', 'gold', 'announcement', 'partner', 'account'];
 export const DEVICE = /^[a-zA-Z0-9_-]{16,64}$/;
 const LIVE = "u.status = 'active' AND d.invalid_at IS NULL AND f.revoked_at IS NULL AND f.expires_at > ?";
@@ -139,7 +140,7 @@ export class PwaPush {
       for (const row of rows) if (this.eligible(row.prefs, topic, symbol)) { put.run(id, row.id, now); count++; }
       if (topic === 'signal' && this.app.bot?.configured) {
         const ptkt = this.app.bot.ptktDestination();
-        if (ptkt && ptkt.enabled_at <= at) {
+        if (ptkt && ptkt.enabled_at <= at && Object.hasOwn(PTKT_TICKERS, symbol)) {
           this.db.prepare('INSERT INTO telegram_ptkt_delivery (event_id, chat_id, thread_id, next_at) VALUES (?,?,?,?)')
             .run(id, ptkt.chat_id, ptkt.thread_id, now);
         }
@@ -311,7 +312,7 @@ export class PwaPush {
       const mark = this.db.prepare(`UPDATE ${table} SET status=?,next_at=?,attempts=? WHERE event_id=? AND chat_id=?`);
       const claim = this.db.prepare(`UPDATE ${table} SET next_at=?,attempts=attempts+1
         WHERE event_id=? AND chat_id=? AND status='queued' AND next_at<=? AND attempts=?`);
-      const rows = this.db.prepare(`SELECT q.*, e.source_at,e.expires_at,e.payload
+      const rows = this.db.prepare(`SELECT q.*, e.source_at,e.expires_at,e.topic,e.symbol,e.payload
         FROM ${table} q JOIN pwa_events e ON e.id=q.event_id
         WHERE q.status='queued' AND q.next_at<=? AND e.expires_at>? ORDER BY q.next_at LIMIT 120`).all(now, now);
       return rows.map(row => ({ row, mark, claim, table }));
@@ -323,7 +324,8 @@ export class PwaPush {
       if (at < row.expires_at) {
         if (table === 'telegram_ptkt_delivery') {
           const ptkt = this.app.bot.ptktDestination();
-          if (ptkt?.chat_id === row.chat_id && ptkt.thread_id === row.thread_id && ptkt.enabled_at <= row.source_at) {
+          if (row.topic === 'signal' && Object.hasOwn(PTKT_TICKERS, row.symbol)
+              && ptkt?.chat_id === row.chat_id && ptkt.thread_id === row.thread_id && ptkt.enabled_at <= row.source_at) {
             chat = { chat_id: row.chat_id, thread_id: row.thread_id, locale: 'vi' };
           }
         } else if (table === 'telegram_sr_admin_delivery') {
@@ -336,7 +338,12 @@ export class PwaPush {
       const attempts = row.attempts + 1;
       const next = at + attempts * 2 * MIN;
       if (!claim.run(next, row.event_id, row.chat_id, at, row.attempts).changes) continue;
-      const result = await this.app.bot.sendChartSignal(chat, JSON.parse(row.payload));
+      const payload = JSON.parse(row.payload);
+      if (table === 'telegram_ptkt_delivery') {
+        const ticker = PTKT_TICKERS[row.symbol];
+        payload.vi.title = payload.vi.title.replace(/ · .+ (LONG|SHORT)$/, ` · ${ticker} $1`);
+      }
+      const result = await this.app.bot.sendChartSignal(chat, payload);
       if (result) sent++;
       mark.run(result ? 'sent' : attempts < 3 ? 'queued' : 'failed', next, attempts, row.event_id, row.chat_id);
     }

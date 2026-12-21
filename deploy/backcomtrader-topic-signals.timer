@@ -1,0 +1,10 @@
+[Unit]
+Description=Check for new confirmed BackComTrader Chart signals every minute
+
+[Timer]
+OnCalendar=minutely
+AccuracySec=5s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

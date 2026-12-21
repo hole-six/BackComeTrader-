@@ -524,9 +524,9 @@ describe('telegram bot', () => {
       chat: { id, type: 'supergroup' }, from: from(user),
       is_topic_message: true, message_thread_id: topic, text, ...extra,
     } });
-    const bundle = (side, age) => {
+    const bundle = (side, age, symbol = 'gold') => {
       const now = t.app.now();
-      return { u: now, engine: 'bct-pivot-v2', coins: { gold: { g: [{ s: side, p: 2500, t: now - age * 60_000 }] } } };
+      return { u: now, engine: 'bct-pivot-v2', coins: { [symbol]: { g: [{ s: side, p: 2500, t: now - age * 60_000 }] } } };
     };
     config.telegram.ptktChatId = String(groupId);
     try {
@@ -553,9 +553,25 @@ describe('telegram bot', () => {
       const messages = tg.sent(groupId).map(call => call.params);
       assert.equal(messages.length, 2);
       assert.deepEqual(messages.map(msg => msg.message_thread_id), [thread, thread]);
-      assert.match(messages[0].text, /GOLD LONG/);
-      assert.match(messages[1].text, /GOLD SHORT/);
+      assert.match(messages[0].text, /XAUUSD LONG/);
+      assert.match(messages[1].text, /XAUUSD SHORT/);
       assert.equal(tg.sent('-1001111').length, 0);
+
+      t.advance(7 * 60_000);
+      const tickers = { silver: 'XAGUSD', btc: 'BTCUSD', wti: 'WTI (OIL)' };
+      for (const symbol of [...Object.keys(tickers), 'eth', 'us100']) push.importSignal(bundle(1, 6, symbol), t.app.now());
+      const excluded = t.app.db.prepare("SELECT id FROM pwa_events WHERE topic='signal' AND symbol='eth' ORDER BY source_at DESC LIMIT 1").get().id;
+      const queue = t.app.db.prepare('SELECT status FROM telegram_ptkt_delivery WHERE event_id=? AND chat_id=?');
+      assert.equal(queue.get(excluded, String(groupId)), undefined);
+      // A delivery queued before this filter was installed must also be blocked.
+      t.app.db.prepare('INSERT INTO telegram_ptkt_delivery (event_id, chat_id, thread_id, next_at) VALUES (?,?,?,?)')
+        .run(excluded, String(groupId), thread, t.app.now());
+      assert.equal(await push.flushTelegramSignals(), 3);
+      assert.equal(queue.get(excluded, String(groupId)).status, 'failed');
+      const added = tg.sent(groupId).slice(2).map(call => call.params);
+      assert.equal(added.length, 3);
+      assert(added.every(msg => msg.message_thread_id === thread));
+      for (const label of Object.values(tickers)) assert(added.some(msg => msg.text.includes(`${label} LONG`)));
 
       t.advance(7 * 60_000);
       push.importSignal(bundle(0, 6), t.app.now());
