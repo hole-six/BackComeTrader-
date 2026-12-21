@@ -20,6 +20,7 @@ import { passwordErrors } from './auth.mjs';
 import { isLang, tplLang, appBase } from '../lib/langs.mjs';
 import { effectiveNetworks } from '../lib/settings.mjs';
 import { CATEGORIES } from '../mail/prefs.mjs';
+import { appendSupportMessage, readSupportMessage, serveSupportAttachment, supportContents } from '../lib/support.mjs';
 
 const UID_RE = /^[A-Za-z0-9_.@-]{3,64}$/;
 const ADDRESS_RE = /^[A-Za-z0-9:_-]{3,128}$/;
@@ -941,30 +942,33 @@ export function registerUserRoutes(route, app) {
   // ============================================================================================== tickets
   const ticketShape = (t, contents) => ({ id: t.id, subject: t.subject, category: t.category, status: t.status, unread: Boolean(t.user_unread),
     created_at: iso(t.created_at), updated_at: iso(t.updated_at),
-    ...(contents ? { contents: contents.map((c) => ({ id: c.id, author: c.author === 'customer' ? 'you' : c.author, content: c.content, created_at: iso(c.created_at) })) } : {}) });
+    last_message: t.last_message ?? null,
+    ...(contents ? { contents: contents.map((c) => ({ id: c.id, author: c.author === 'customer' ? 'you' : c.author, content: c.content, attachments: c.attachments, created_at: iso(c.created_at) })) } : {}) });
+  const ticketMessages = (id) => supportContents(db, id, '/api/user/tickets');
   route('GET', '/api/user/tickets', (ctx) => {
     const u = requireUser(ctx);
-    const rows = P('SELECT * FROM tickets WHERE user_id = ? ORDER BY updated_at DESC LIMIT 200').all(u.id);
+    const rows = P(`SELECT t.*, (SELECT substr(c.content,1,180) FROM ticket_contents c WHERE c.ticket_id=t.id ORDER BY c.id DESC LIMIT 1)
+      AS last_message FROM tickets t WHERE user_id = ? ORDER BY updated_at DESC, id DESC LIMIT 200`).all(u.id);
     ok(ctx.res, { tickets: rows.map((t) => ticketShape(t)), unread: rows.filter((t) => t.user_unread).length });
   });
   route('POST', '/api/user/tickets', async (ctx) => {
-    const u = requireVerified(ctx);
-    const b = await body(ctx);
+    const u = requireUser(ctx);
     limit(app, `ticket:${u.id}`, 10, 60 * MIN);
+    const message = await readSupportMessage(ctx);
+    const b = message.fields;
     const e = {};
-    const subject = str(b.subject), content = str(b.content);
+    const subject = str(b.subject);
     const category = TICKET_CATEGORIES.includes(b.category) ? b.category : 'general';
     if (!subject || subject.length > 200) e.subject = ['invalid'];
-    if (!content || content.length > 5000) e.content = ['invalid'];
     assertValid(e);
     const t = app.now();
     const id = tx(db, () => {
       const tid = Number(P('INSERT INTO tickets (user_id, subject, category, status, created_at, updated_at) VALUES (?,?,?,\'open\',?,?)').run(u.id, subject, category, t, t).lastInsertRowid);
-      P(`INSERT INTO ticket_contents (ticket_id, author, author_id, content, created_at) VALUES (?,'customer',?,?,?)`).run(tid, u.id, content, t);
+      appendSupportMessage(db, tid, 'customer', u.id, t, message);
       return tid;
     });
     notifier.admin(`Ticket hỗ trợ mới #${id} (${category}) · ${u.email}: ${subject}`);
-    ok(ctx.res, ticketShape(P('SELECT * FROM tickets WHERE id = ?').get(id), P('SELECT * FROM ticket_contents WHERE ticket_id = ? ORDER BY id').all(id)), 'created', 201);
+    ok(ctx.res, ticketShape(P('SELECT * FROM tickets WHERE id = ?').get(id), ticketMessages(id)), 'created', 201);
   });
   const myTicket = (ctx, u) => {
     const t = P('SELECT * FROM tickets WHERE id = ? AND user_id = ?').get(idParam(ctx), u.id);
@@ -974,21 +978,29 @@ export function registerUserRoutes(route, app) {
   route('GET', '/api/user/tickets/:id', (ctx) => {
     const u = requireUser(ctx);
     const t = myTicket(ctx, u);
-    if (t.user_unread && !ctx.viewAs) P('UPDATE tickets SET user_unread = 0 WHERE id = ?').run(t.id);
+    if (t.user_unread && !ctx.viewAs) tx(db, () => {
+      P('UPDATE tickets SET user_unread = 0 WHERE id = ?').run(t.id);
+      P(`UPDATE notifications SET read_at=? WHERE user_id=? AND type='ticket_reply' AND read_at IS NULL AND link IN (?,?)`)
+        .run(app.now(), u.id, `/app/support/${t.id}`, `/app/support/ticket?id=${t.id}`);
+    });
     const review = P('SELECT * FROM wallet_reviews WHERE ticket_id = ?').get(t.id);
-    ok(ctx.res, { ...ticketShape(t, P('SELECT * FROM ticket_contents WHERE ticket_id = ? ORDER BY id').all(t.id)), wallet_review: review ? reviewShape(review) : null });
+    ok(ctx.res, { ...ticketShape(t, ticketMessages(t.id)), wallet_review: review ? reviewShape(review) : null });
+  });
+  route('GET', '/api/user/tickets/:id/attachments/:fileId', (ctx) => {
+    const ticket = myTicket(ctx, requireUser(ctx));
+    serveSupportAttachment(ctx, db, ticket.id);
   });
   route('POST', '/api/user/tickets/:id/contents', async (ctx) => {
     const u = requireUser(ctx);
     const t = myTicket(ctx, u);
-    const b = await body(ctx);
-    const content = str(b.content);
-    if (!content || content.length > 5000) throw new HttpError(422, 'validation_failed', { errors: { content: ['invalid'] } });
     limit(app, `ticket-reply:${u.id}`, 30, 60 * MIN);
+    const message = await readSupportMessage(ctx);
     const now = app.now();
-    P(`INSERT INTO ticket_contents (ticket_id, author, author_id, content, created_at) VALUES (?,'customer',?,?,?)`).run(t.id, u.id, content, now);
-    P(`UPDATE tickets SET status = 'open', updated_at = ? WHERE id = ?`).run(now, t.id);
-    ok(ctx.res, ticketShape(P('SELECT * FROM tickets WHERE id = ?').get(t.id), P('SELECT * FROM ticket_contents WHERE ticket_id = ? ORDER BY id').all(t.id)), 'replied', 201);
+    tx(db, () => {
+      appendSupportMessage(db, t.id, 'customer', u.id, now, message);
+      P(`UPDATE tickets SET status = 'open', updated_at = ? WHERE id = ?`).run(now, t.id);
+    });
+    ok(ctx.res, ticketShape(P('SELECT * FROM tickets WHERE id = ?').get(t.id), ticketMessages(t.id)), 'replied', 201);
   });
   route('PUT', '/api/user/tickets/:id', async (ctx) => {
     const u = requireUser(ctx);

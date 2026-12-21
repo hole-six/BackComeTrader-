@@ -308,6 +308,7 @@ const V2 = {
     'app:menu_legacy_admin': 'This legacy account opens the customer app. To open the admin panel, sign out and sign in with the configured admin email.',
     'app:menu_home': 'Home', 'app:menu_chart': 'Chart', 'app:menu_admin': 'Admin panel',
     'app:bn_home': 'Home', 'app:bn_overview': 'Overview', 'app:bn_more': 'More', 'app:bn_rebates': 'Rebates', 'app:bn_connect': 'Connect', 'app:nav_connect_broker': 'Link broker account', 'app:bn_history': 'History', 'app:bn_rewards': 'Rewards',
+    'app:nav_announcements': 'Announcements', 'app:nav_live_support': 'Online support',
     'app:hero_proof': 'Rebates on Exness · XM · Vantage', 'dashboard/tools:categories.sentiment': 'Sentiment', 'dashboard/support:create.subject_ph': 'e.g. My Exness rebate for last week is missing', 'dashboard/settings:nav.wallets_desc': 'Whitelisted USDT wallets', 'dashboard/transactions:wd.subtitle': 'Send your rebates in USDT to a whitelisted wallet you own', 'dashboard/transactions:v2.search': 'Search ID, broker, account, amount', 'dashboard/exchanges/connect:v2.search': 'Search brokers…', 'app:hero_partners': 'Supported brokers',
     'app:hero_text': 'Receive rebates on eligible trades through your linked broker account.',
     'app:brk_title': 'Your brokers', 'app:brk_sub': 'Exness, XM and Vantage: status, rebates and quick actions', 'app:brk_connected': 'Connected', 'app:brk_pending': 'Pending review',
@@ -359,6 +360,7 @@ const V2 = {
     'app:menu_legacy_admin': 'Đây là tài khoản cũ dùng để vào app khách hàng. Để vào trang quản trị, hãy đăng xuất và đăng nhập bằng email quản trị đã cấu hình.',
     'app:menu_home': 'Trang chủ', 'app:menu_chart': 'Biểu đồ', 'app:menu_admin': 'Trang quản trị',
     'app:bn_home': 'Trang chủ', 'app:bn_overview': 'Tổng quan', 'app:bn_more': 'Thêm', 'app:bn_rebates': 'Hoàn phí', 'app:bn_connect': 'Kết nối', 'app:nav_connect_broker': 'Kết nối tài khoản sàn', 'app:bn_history': 'Lịch sử', 'app:bn_rewards': 'Thưởng',
+    'app:nav_announcements': 'Thông báo tổng', 'app:nav_live_support': 'Hỗ trợ trực tuyến',
     'app:hero_proof': 'Hoàn phí Exness · XM · Vantage', 'dashboard/tools:categories.sentiment': 'Tâm lý thị trường', 'dashboard/support:create.subject_ph': 'Ví dụ: Thiếu hoàn phí Exness tuần trước', 'dashboard/settings:nav.wallets_desc': 'Ví USDT đã whitelist', 'dashboard/transactions:wd.subtitle': 'Chuyển hoàn phí bằng USDT về ví whitelist của chính bạn', 'dashboard/transactions:v2.search': 'Tìm mã, sàn, tài khoản, số tiền', 'dashboard/exchanges/connect:v2.search': 'Tìm sàn…', 'app:hero_partners': 'Sàn được hỗ trợ',
     'app:hero_text': 'Nhận hoàn phí cho giao dịch đủ điều kiện qua tài khoản sàn đã liên kết.',
     'app:brk_title': 'Sàn của bạn', 'app:brk_sub': 'Exness, XM và Vantage: trạng thái, hoàn phí và thao tác nhanh', 'app:brk_connected': 'Đã kết nối', 'app:brk_pending': 'Đang duyệt',
@@ -729,7 +731,8 @@ export const NAV_GROUPS = [
     { key: 'tools', label: 'dashboard/navigation:tools', href: '/tools', icon: 'tools', prefix: true },
   ] },
   { key: 'account', label: 'app:sec_account', items: [
-    { key: 'support', label: 'dashboard/navigation:support', href: '/support', icon: 'support', prefix: true },
+    { key: 'announcements', label: 'app:nav_announcements', href: '/notifications', icon: 'bell' },
+    { key: 'support', label: 'app:nav_live_support', href: '/support', icon: 'support', prefix: true },
     { key: 'settings', label: 'dashboard/navigation:settings', href: '/settings', icon: 'settings', prefix: true },
   ] },
 ];
@@ -808,7 +811,7 @@ function navItem(lang, path, t, it, kind) {
   const ic = kind === 'drawer' ? `<span class="ap-dsq${on ? ' is-on' : ''}${ex ? ' lg-exness-chip' : ''}${it.gold ? ' ap-gold-sq' : ''}">${icon(it.icon)}</span>` : icon(it.icon, 'ap-nav-ic');
   // site items leave the app (chart / blog / library): data-app-out lets shell.js remember this app page for the Back button
   const href = it.site ? it.site(lang) : appUrl(lang, it.href);
-  return `<li><a href="${href}" class="${base} ${cls}"${on ? ' aria-current="page"' : ''}${it.site ? ' data-app-out' : ''} data-nav="${it.key}"${kind === 'drawer' ? '' : ` title="${esc(t(it.label))}"`}>${ic}<span class="ap-nav-label${ex ? ' lg-exness-text' : ''}">${esc(t(it.label))}</span>${flame}${badge}</a></li>`;
+  return `<li><a href="${href}" class="${base} ${cls}"${on ? ' aria-current="page"' : ''}${it.site ? ' data-app-out' : ''} data-nav="${it.key}"${kind === 'drawer' ? '' : ` title="${esc(t(it.label))}"`}>${ic}<span class="ap-nav-label${ex ? ' lg-exness-text' : ''}">${esc(t(it.label))}</span>${flame}${badge}${it.key === 'support' ? '<span class="ap-nav-badge" data-support-badge hidden></span>' : ''}</a></li>`;
 }
 
 function sideCard(lang, t) {

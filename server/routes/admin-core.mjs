@@ -13,6 +13,8 @@ import {
 } from '../lib/api.mjs';
 import { txShape, TX_JOIN } from '../lib/shapes.mjs';
 import { allowed as mailAllowed, bulkMeta } from '../mail/prefs.mjs';
+import { appendSupportMessage, readSupportMessage, serveSupportAttachment, staffReadJoin, supportContents, unreadForStaff } from '../lib/support.mjs';
+import { appBase } from '../lib/langs.mjs';
 
 const BAN_PRESETS = ['Giả Mạo BackComTrader', 'Lừa Đảo Khách', 'Spam / Quảng Cáo', 'Gian Lận Hoàn Phí', 'Nick Ảo / Nick Trùng'];
 const LEAD_STATUS = ['new', 'contacted', 'done', 'spam'];
@@ -516,12 +518,14 @@ export function registerAdminCoreRoutes(route, app) {
 
   // ---------------------------------------------------------------------------------------------- tickets
   const ticketRow = (t) => ({ id: t.id, subject: t.subject, category: t.category, status: t.status, user: { id: t.user_id, name: t.u_name, email: t.u_email },
+    unread: Boolean(t.staff_unread), last_content: t.last_content ?? null,
     created_at: iso(t.created_at), updated_at: iso(t.updated_at) });
   route('GET', '/api/admin/tickets', (ctx) => {
-    requireAdmin(app, ctx, 'tickets.read');
+    const me = requireAdmin(app, ctx, 'tickets.read');
     const q = ctx.url.searchParams;
     const where = [];
-    const args = [];
+    const args = [me.id];
+    if (q.get('unread') === '1') where.push(unreadForStaff);
     if (['open', 'pending', 'closed'].includes(q.get('status'))) { where.push('t.status = ?'); args.push(q.get('status')); }
     if (q.get('category')) { where.push('t.category = ?'); args.push(q.get('category')); }
     const s = str(q.get('q'));
@@ -530,34 +534,54 @@ export function registerAdminCoreRoutes(route, app) {
     }
     const { page, perPage, offset } = pageParams(q, { perPage: 30 });
     const w = where.length ? 'WHERE ' + where.join(' AND ') : '';
-    const total = P(`SELECT COUNT(*) AS n FROM tickets t JOIN users u ON u.id = t.user_id ${w}`).get(...args).n;
-    const rows = P(`SELECT t.*, u.name AS u_name, u.email AS u_email FROM tickets t JOIN users u ON u.id = t.user_id ${w} ORDER BY t.status = 'open' DESC, t.updated_at DESC LIMIT ? OFFSET ?`).all(...args, perPage, offset);
+    const from = `FROM tickets t JOIN users u ON u.id = t.user_id ${staffReadJoin}`;
+    const total = P(`SELECT COUNT(*) AS n ${from} ${w}`).get(...args).n;
+    const rows = P(`SELECT t.*, u.name AS u_name, u.email AS u_email, ${unreadForStaff} AS staff_unread,
+      (SELECT substr(c.content,1,180) FROM ticket_contents c WHERE c.ticket_id=t.id ORDER BY c.id DESC LIMIT 1) AS last_content
+      ${from} ${w} ORDER BY staff_unread DESC, t.status='open' DESC, t.updated_at DESC, t.id DESC LIMIT ? OFFSET ?`).all(...args, perPage, offset);
     ok(ctx.res, { tickets: rows.map(ticketRow), pagination: pageInfo(total, page, perPage, rows.length) });
   });
   const ticketDetail = (id) => {
     const t = P('SELECT t.*, u.name AS u_name, u.email AS u_email FROM tickets t JOIN users u ON u.id = t.user_id WHERE t.id = ?').get(id);
     if (!t) throw new HttpError(404, 'not_found');
     const wr = P('SELECT * FROM wallet_reviews WHERE ticket_id = ?').get(t.id);
-    return { ...ticketRow(t), contents: P('SELECT * FROM ticket_contents WHERE ticket_id = ? ORDER BY id').all(t.id).map((c) => ({ id: c.id, author: c.author, content: c.content, created_at: iso(c.created_at) })),
+    return { ...ticketRow(t), contents: supportContents(db, id, '/api/admin/tickets').map((c) => ({ id: c.id, author: c.author, content: c.content, attachments: c.attachments, created_at: iso(c.created_at) })),
       wallet_review: wr ? { id: wr.id, status: wr.status, network: wr.network, address: wr.address, decided_at: iso(wr.decided_at) } : null };
   };
-  route('GET', '/api/admin/tickets/:id', (ctx) => { requireAdmin(app, ctx, 'tickets.read'); ok(ctx.res, ticketDetail(idParam(ctx))); });
+  const markTicketRead = (ticketId, staffId, throughId) => {
+    if (!throughId) return;
+    P(`INSERT INTO ticket_staff_reads(ticket_id,staff_id,through_id) VALUES (?,?,?)
+      ON CONFLICT(ticket_id,staff_id) DO UPDATE SET through_id=MAX(through_id,excluded.through_id)`).run(ticketId, staffId, throughId);
+  };
+  route('GET', '/api/admin/tickets/:id', (ctx) => {
+    const me = requireAdmin(app, ctx, 'tickets.read');
+    const ticket = ticketDetail(idParam(ctx));
+    if (!ctx.viewAs) markTicketRead(ticket.id, me.id, ticket.contents.at(-1)?.id);
+    ok(ctx.res, ticket);
+  });
+  route('GET', '/api/admin/tickets/:id/attachments/:fileId', (ctx) => {
+    requireAdmin(app, ctx, 'tickets.read');
+    serveSupportAttachment(ctx, db, idParam(ctx));
+  });
   route('POST', '/api/admin/tickets/:id/contents', async (ctx) => {
     const me = requireAdmin(app, ctx, 'tickets.write');
     const id = idParam(ctx);
-    const b = await body(ctx);
-    const content = str(b.content);
-    if (!content || content.length > 5000) throw new HttpError(422, 'validation_failed', { errors: { content: ['invalid'] } });
+    limit(app, `staff-ticket-reply:${me.id}`, 180, 60 * MIN);
     const t = P('SELECT * FROM tickets WHERE id = ?').get(id);
     if (!t) return fail(ctx.res, 404, 'not_found');
+    const message = await readSupportMessage(ctx);
+    const { fields: b, content } = message;
     const now = app.now();
-    P(`INSERT INTO ticket_contents (ticket_id, author, author_id, content, created_at) VALUES (?,'staff',?,?,?)`).run(id, me.id, content, now);
-    P('UPDATE tickets SET status = ?, user_unread = 1, updated_at = ? WHERE id = ?').run(bool(b.close) ? 'closed' : 'pending', now, id);
+    tx(db, () => {
+      const last = appendSupportMessage(db, id, 'staff', me.id, now, message);
+      markTicketRead(id, me.id, last);
+      P('UPDATE tickets SET status = ?, user_unread = 1, updated_at = ? WHERE id = ?').run(bool(b.close) ? 'closed' : 'pending', now, id);
+    });
     const user = users.byId(t.user_id);
     if (user) {
       notifier.user(user, 'ticket_reply', user.locale === 'en' ? `Support replied to "${t.subject}".` : `Hỗ trợ đã trả lời "${t.subject}".`, {
-        link: `/app/support/${id}`,
-        mail: { template: 'generic', data: { subject: user.locale === 'en' ? `Support reply: ${t.subject}` : `Phản hồi hỗ trợ: ${t.subject}`, body: content, ctaUrl: `${app.config.appOrigin}/app/support/${id}` } },
+        link: `/app/support/ticket?id=${id}`,
+        mail: { template: 'generic', data: { subject: user.locale === 'en' ? `Support reply: ${t.subject}` : `Phản hồi hỗ trợ: ${t.subject}`, body: content || (user.locale === 'en' ? 'Open the conversation to view the attachment.' : 'Mở cuộc trò chuyện để xem tệp đính kèm.'), ctaUrl: `${app.config.appOrigin}${appBase(user.locale)}/support/ticket?id=${id}` } },
         force: true,
       });
     }

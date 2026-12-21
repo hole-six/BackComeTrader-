@@ -128,7 +128,7 @@ function batch(b) {
 function exch(e) { return e && typeof e === 'object' ? { ...e, auto_cashback_rate: e.auto_cashback_rate ?? e.auto_rate, auto_profit_rate: e.auto_profit_rate ?? e.auto_profit, manual_cashback_rate: e.manual_cashback_rate ?? e.manual_rate, manual_profit_rate: e.manual_profit_rate ?? e.manual_profit, payout_mode: e.payout_mode || (e.rebate_rules && e.rebate_rules.mode), referral_link: e.referral_link || e.auto_link } : e; }
 function ticket(t) {
   if (!t || typeof t !== 'object') return t;
-  const msgs = t.messages || (t.contents || t.thread || []).map((m, i) => ({ id: m.id || i, author: m.author || (m.is_admin || m.author_type === 'admin' || m.sender === 'staff' ? 'staff' : m.author_type === 'system' || m.sender === 'system' ? 'system' : 'customer'), name: m.name || m.author_name || (m.user && m.user.name) || '', content: m.content || m.body || '', created_at: m.created_at }));
+  const msgs = t.messages || (t.contents || t.thread || []).map((m, i) => ({ ...m, id: m.id || i, author: m.author || (m.is_admin || m.author_type === 'admin' || m.sender === 'staff' ? 'staff' : m.author_type === 'system' || m.sender === 'system' ? 'system' : 'customer'), name: m.name || m.author_name || (m.user && m.user.name) || '', content: m.content || m.body || '', created_at: m.created_at }));
   return { ...t, messages: msgs, user: uLite(t.user) };
 }
 /** Find the adapter for a method + path (":id" matches one segment). */

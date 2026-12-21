@@ -13,6 +13,7 @@ import { num } from '../lib/money.mjs';
 import { ok } from '../lib/http.mjs';
 import { sha256 } from '../lib/crypto.mjs';
 import { requireAdmin, str, pageParams, pageInfo, likeClause, iso, json, DAY, MIN } from '../lib/api.mjs';
+import { staffReadJoin, unreadForStaff } from '../lib/support.mjs';
 
 const LEAD_STATUS = ['new', 'contacted', 'done', 'spam'];
 const RANGES = { '5m': 5 * MIN, '1h': 60 * MIN, '24h': DAY, '7d': 7 * DAY };
@@ -75,14 +76,15 @@ export function registerAdminOpsRoutes(route, app) {
 
   // ---------------------------------------------------------------------------------------------- notifications
   route('GET', '/api/admin/notifications', (ctx) => {
-    requireAdmin(app, ctx, 'dashboard.read');
+    const me = requireAdmin(app, ctx, 'dashboard.read');
     const t = app.now();
     const wd = P(`SELECT COUNT(*) AS n, COALESCE(SUM(amount_cents),0) AS s FROM transactions WHERE type = 'withdraw' AND source = 'user' AND status = 'pending'`).get();
     const cb = P(`SELECT COUNT(*) AS n FROM crypto_payouts WHERE status = 'pending'`).get().n;
     const ue = P(`SELECT COUNT(*) AS n FROM user_exchanges WHERE status = 'pending'`).get().n;
     const fx = P(`SELECT COUNT(*) AS n FROM user_forex_exchanges WHERE status = 'pending'`).get().n;
     const wr = P(`SELECT COUNT(*) AS n FROM wallet_reviews WHERE status = 'pending'`).get().n;
-    const tk = P(`SELECT COUNT(*) AS n FROM tickets WHERE status = 'open'`).get().n;
+    const tk = app.roles.can(me, 'tickets.read')
+      ? P(`SELECT COUNT(*) AS n FROM tickets t ${staffReadJoin} WHERE ${unreadForStaff}`).get(me.id).n : 0;
     const leads = P(`SELECT COUNT(*) AS n FROM consult_leads WHERE status = 'new'`).get().n + P(`SELECT COUNT(*) AS n FROM fb_leads WHERE status = 'new'`).get().n;
     const rh = P(`SELECT COUNT(*) AS n FROM reward_histories WHERE status = 'Pending'`).get().n;
     const be = app.botEa ? app.botEa.pendingCount() : 0;
@@ -99,7 +101,7 @@ export function registerAdminOpsRoutes(route, app) {
     add(ue, '/admin/user-exchanges', 'link', 'info', `${ue} kết nối sàn crypto chờ duyệt`, `${ue} crypto links to review`);
     add(fx, '/admin/user-forex-exchanges', 'chart', 'info', `${fx} kết nối CFD chờ duyệt`, `${fx} CFD links to review`);
     add(wr, '/admin/wallet-reviews', 'shieldCheck', 'warn', `${wr} ví on-chain chờ duyệt`, `${wr} on-chain wallets to review`);
-    add(tk, '/admin/tickets', 'lifebuoy', 'info', `${tk} ticket chờ trả lời`, `${tk} tickets awaiting a reply`);
+    add(tk, '/admin/tickets', 'lifebuoy', 'info', `${tk} cuộc trò chuyện có tin nhắn mới`, `${tk} conversations with new messages`);
     add(leads, '/admin/leads', 'inbox', 'info', `${leads} lead mới`, `${leads} new leads`);
     add(rh, '/admin/reward-histories', 'gift', 'info', `${rh} lượt đổi thưởng chờ giao`, `${rh} redemptions to deliver`);
     add(be, '/admin/bot-ea', 'sparkles', 'info', `${be} yêu cầu Bot EA chờ duyệt (IB / kích hoạt)`, `${be} Bot EA requests to review (IB / activation)`);

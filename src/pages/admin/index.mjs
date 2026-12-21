@@ -131,7 +131,7 @@ ${ADMIN_LANGS.map((l) => `<link rel="alternate" hreflang="${l === 'vi' ? 'vi' : 
 <link rel="preload" href="/assets/fonts/be-vietnam-pro-400-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${assetHref('/assets/css/fonts.css')}">
 <link rel="stylesheet" href="${assetHref('/assets/css/tokens.css')}">
-<link rel="stylesheet" href="${assetHref('/assets/css/admin/admin.css')}">${isRtl(lang) ? `<link rel="stylesheet" href="${assetHref('/assets/css/rtl/admin/admin.css')}"><link rel="stylesheet" href="${assetHref('/assets/css/admin/rtl-admin.css')}">` : ''}
+<link rel="stylesheet" href="${assetHref('/assets/css/admin/admin.css')}"><link rel="stylesheet" href="${assetHref('/assets/css/app/support.css')}">${isRtl(lang) ? `<link rel="stylesheet" href="${assetHref('/assets/css/rtl/admin/admin.css')}"><link rel="stylesheet" href="${assetHref('/assets/css/admin/rtl-admin.css')}">` : ''}
 <link rel="modulepreload" href="/assets/js/admin/app.js?v=${V}">
 ${HEAD_BOOT}
 ${supportedScript()}

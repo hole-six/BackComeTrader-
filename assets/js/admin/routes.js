@@ -44,6 +44,7 @@ export const NAV = [
     { name: 'Đào tạo đối tác', href: '/admin/partner-training', icon: 'video' },
     { name: 'Chỉ Báo & Bot EA', href: '/admin/indicators', icon: 'chart' },
     { name: 'Thông Báo Tổng', href: '/admin/announcements', icon: 'bell' },
+    { name: 'Hỗ Trợ Trực Tuyến', href: '/admin/tickets', icon: 'lifebuoy' },
   ] },
   { id: 'advanced', title: 'Nâng Cao', collapsed: true, items: [
     { name: 'Email Marketing', icon: 'mail', children: [
@@ -91,8 +92,8 @@ export const ROUTES = [
   { path: '/admin/partner-training', screen: 'partnerTraining', mod: 'partner-training', title: 'Đào tạo đối tác', added: true },
   { path: '/admin/referrals', screen: 'referrals', mod: 'customers', title: 'Thưởng Giới Thiệu Khách' },
   { path: '/admin/referrals/:userId', screen: 'referralDetail', mod: 'customers', title: 'Chi tiết giới thiệu' },
-  { path: '/admin/tickets', screen: 'tickets', mod: 'customers', title: 'Ticket Hỗ Trợ' },
-  { path: '/admin/tickets/:id', screen: 'ticketDetail', mod: 'customers', title: 'Ticket Hỗ Trợ' },
+  { path: '/admin/tickets', screen: 'tickets', mod: 'customers', title: 'Hỗ Trợ Trực Tuyến' },
+  { path: '/admin/tickets/:id', screen: 'ticketDetail', mod: 'customers', title: 'Hỗ Trợ Trực Tuyến' },
   // 3. Finance
   { path: '/admin/requests', screen: 'requests', mod: 'finance', title: 'Payout Requests', hidden: true },
   { path: '/admin/requests/:id', screen: 'requestAudit', mod: 'finance', title: 'Kiểm Toán Yêu Cầu Rút', hidden: true },
@@ -243,7 +244,7 @@ export const EN = {
   'Đào tạo đối tác': 'Partner training',
   'Chỉ Báo & Bot EA': 'Indicators & Bot EAs',
   'Sửa Chỉ Báo': 'Edit indicator',
-  'Thông Báo Tổng': 'Announcements', 'Thông Báo Mới': 'New Announcement', 'Sửa Thông Báo': 'Edit Announcement',
+  'Thông Báo Tổng': 'Announcements', 'Hỗ Trợ Trực Tuyến': 'Online Support', 'Thông Báo Mới': 'New Announcement', 'Sửa Thông Báo': 'Edit Announcement',
   'Chiến Dịch Email': 'Email Campaigns', 'Chiến Dịch Mới': 'New Campaign', 'Sửa Chiến Dịch': 'Edit Campaign', 'Email Tự Động': 'Automated Emails',
 };
 // s = the VI label; lang = 'vi' | 'en' | any other language code (then `tr` maps the English text to it, identity when absent)

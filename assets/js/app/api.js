@@ -298,8 +298,8 @@ async function request0(method, path, opts = {}) {
       const send = () => fetch(full, {
         method,
         credentials: API_BASE ? 'include' : 'same-origin',
-        headers: Object.assign({ Accept: 'application/json', 'X-Locale': uiLang }, opts.body !== undefined ? { 'Content-Type': 'application/json' } : {}),
-        body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined,
+        headers: Object.assign({ Accept: 'application/json', 'X-Locale': uiLang }, !opts.form && opts.body !== undefined ? { 'Content-Type': 'application/json' } : {}),
+        body: opts.form || (opts.body !== undefined ? JSON.stringify(opts.body) : undefined),
       });
       try {
         res = await send();

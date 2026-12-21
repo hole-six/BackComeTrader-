@@ -884,3 +884,4 @@ html[data-theme=light] .ad-bprev-sel select { background: var(--ad-card-2); }
 .ad-pill { flex: 0 1 auto; min-width: 0; }
 .ad-lang-sel { max-width: 7rem; }
 @media (max-width: 1280px) { .ad-kbd { display: none; } }
+@media (max-width: 639px) { .ad-top-r .ad-langsel { display: none; } }

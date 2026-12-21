@@ -17,7 +17,7 @@
 import { ok, fail, HttpError } from '../lib/http.mjs';
 import { readMultipart } from '../lib/multipart.mjs';
 import { sniff } from '../lib/storage.mjs';
-import { requireAdmin, body, str, bool, int, idParam, iso, toMs } from '../lib/api.mjs';
+import { requireAdmin, requireUser, body, str, bool, int, idParam, iso, toMs } from '../lib/api.mjs';
 
 export const AUDIENCES = Object.freeze(['all', 'visitors', 'users']);
 const PERM = 'campaigns.write';
@@ -133,6 +133,14 @@ export function registerAnnouncementRoutes(route, app) {
       AND audience IN (${aud.map(() => '?').join(',')}) ORDER BY priority DESC, starts_at DESC, id DESC LIMIT 1`).get(t, t, ...aud);
     ctx.res.setHeader('Cache-Control', 'public, max-age=60');
     ok(ctx.res, row ? publicShape(row) : null);
+  });
+
+  route('GET', '/api/user/announcements', (ctx) => {
+    requireUser(ctx);
+    const now = app.now();
+    const rows = P(`SELECT * FROM announcements WHERE active=1 AND starts_at<=? AND ends_at>?
+      AND audience IN ('all','users') ORDER BY priority DESC, starts_at DESC, id DESC LIMIT 100`).all(now, now);
+    ok(ctx.res, { announcements: rows.map(publicShape) });
   });
 
   // ---------------------------------------------------------------------------------------------- admin

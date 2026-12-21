@@ -1,15 +1,13 @@
 /* BackComTrader /app — Support tickets runtime (/support, /support/new, /support/<id>). OWNER: app builder 2.
  * Port of pages_dashboard_support / _create / _[id] (ledger APP-116; vectors APP-V33…V35, V226…V228).
- * Demo only until the backend exists: tickets you create live in demoDb (this browser) and nobody receives them.
+ * Live conversations use the authenticated ticket API. Demo fixtures stay in this browser.
  */
 import { api, t, lang, appHref, registerMock, loadMock, demoDb, isDemo } from './api.js';
-import { ready } from './shell.js';
-import { $, $$, h, ok, err, seg, ICON } from './tools.js';
+import { ready, notifications } from './shell.js';
+import { $, h, ok, err, seg, ICON } from './tools.js';
+import { composeAttachments, messageFiles, supportSendError, watchSupport } from './support-composer.js';
 
-// Ticket URL. The backend rewrites /app/support/<id> to the /support/_ticket template; the static build only has pages for
-// the demo fixtures, so tickets created in demo mode (ids >= 2000, kept in this browser) open the template with ?id=.
-// Only the demo tickets have their own static page; a real ticket opens the generic page by query (no server rewrite
-// exists for /app/support/<id>, so a path link would 404 on a direct load).
+// Only fixture IDs have prebuilt numeric routes. Use the generic detail page for live conversations.
 const ticketHref = (id) => appHref(isDemo() && Number(id) < 2000 ? `/support/${id}` : `/support/ticket?id=${encodeURIComponent(id)}`);
 
 // ============================================================================ pure logic
@@ -66,34 +64,63 @@ registerMock('PUT', '/api/user/tickets/{id}', async ({ params, body }) => { cons
 
 // ============================================================================ UI
 const S = (k, v) => t(`dashboard/support:${k}`, v);
+const L = (vi, en) => lang === 'vi' ? vi : en;
 const chip = (status) => `<span class="sp-st is-${h(['open', 'pending', 'closed'].includes(status) ? status : 'closed')}">${h(S(`status.${status}`))}</span>`;
 const cat = (c) => `<span class="sp-cat">${h(S(`category.${c}`) === `dashboard/support:category.${c}` ? c : S(`category.${c}`))}</span>`;
 
 async function initList(root) {
   const box = $('[data-sp-list]', root);
-  const r = await api.get('/api/user/tickets');
-  const list = (r.ok && r.data && r.data.tickets) || [];
-  if (!list.length) {
-    box.innerHTML = `<div class="sp-empty"><span class="sp-empty-ic">${ICON.chat}</span><p class="sp-empty-t">${h(S('empty_title'))}</p><p class="sp-empty-d">${h(S('empty_hint'))}</p></div>`;
-    return;
-  }
-  box.innerHTML = `<ul class="ap-card sp-list">${list.map((x) => `<li><a class="sp-row" href="${ticketHref(x.id)}"><div class="pk-minw0 sp-row-m"><div class="sp-row-t">${x.unread ? `<span class="sp-dot" title="${h(S('unread'))}"></span>` : ''}<p class="sp-subj">${h(x.subject)}</p></div><div class="sp-row-s">${cat(x.category)}<span>#${h(x.id)}</span><span>·</span><span>${h(ticketRel(x.last_reply_at || x.created_at))}</span></div></div>${x.unread ? `<span class="sp-new">${h(S('unread'))}</span>` : ''}${chip(x.status)}</a></li>`).join('')}</ul>`;
+  const input = $('[data-sp-search]', root);
+  const unread = $('[data-sp-unread]', root);
+  let list = [], previous;
+  const draw = () => {
+    const query = input.value.trim().toLocaleLowerCase();
+    const rows = list.filter(x => (!unread.checked || x.unread) &&
+      (!query || `${x.subject} #${x.id} ${x.last_message || ''}`.toLocaleLowerCase().includes(query)));
+    if (!rows.length) {
+      box.innerHTML = `<div class="sp-empty"><span class="sp-empty-ic">${ICON.chat}</span><p class="sp-empty-t">${h(query || unread.checked ? L('Không có cuộc trò chuyện phù hợp', 'No matching conversations') : S('empty_title'))}</p>${!query && !unread.checked ? `<p class="sp-empty-d">${h(S('empty_hint'))}</p>` : ''}</div>`;
+      return;
+    }
+    box.innerHTML = `<ul class="ap-card sp-list">${rows.map(x => `<li><a class="sp-row" href="${ticketHref(x.id)}"><span class="sc-avatar">${ICON.chat}</span><div class="pk-minw0 sp-row-m"><div class="sp-row-t">${x.unread ? `<span class="sp-dot" title="${h(S('unread'))}"></span>` : ''}<p class="sp-subj">${h(x.subject)}</p></div>${x.last_message !== null && x.last_message !== undefined ? `<p class="sp-preview">${h(x.last_message || L('Tệp đính kèm', 'Attachment'))}</p>` : ''}<div class="sp-row-s">${cat(x.category)}<span>#${h(x.id)}</span><span>·</span><span>${h(ticketRel(x.updated_at || x.last_reply_at || x.created_at))}</span></div></div>${chip(x.status)}</a></li>`).join('')}</ul>`;
+  };
+  const load = async () => {
+    if (!root.isConnected) return;
+    const r = await api.get('/api/user/tickets');
+    if (!r.ok) {
+      if (!previous) box.textContent = L('Chưa tải được hỗ trợ. Đang thử lại…', 'Could not load support. Retrying…');
+      return;
+    }
+    const next = r.data?.tickets || [];
+    const fingerprint = JSON.stringify(next);
+    if (fingerprint === previous) return;
+    previous = fingerprint;
+    list = next;
+    draw();
+  };
+  input.addEventListener('input', draw);
+  unread.addEventListener('change', draw);
+  watchSupport(load, { ms: 12000 });
+  await load();
 }
 
 function initCreate(root) {
   const form = $('[data-sp-form]', root);
   const btn = $('[data-sp-submit]', form);
+  const submitLabel = btn.textContent;
   let category = 'general';
   seg($('.sp-cats', form), 'data-cat', (v) => { category = v; });
-  const check = () => { btn.disabled = !supportReady(form.subject.value, form.content.value); };
+  let sending = false;
+  const check = () => { btn.disabled = sending || form.elements.subject.value.trim().length < 3
+    || !(files.count || form.elements.content.value.trim().length >= 5); };
+  const files = composeAttachments(form, { label: L, change: check });
   form.addEventListener('input', check);
   form.addEventListener('submit', async (e) => {
     e.preventDefault(); check(); if (btn.disabled) return;
-    btn.disabled = true; btn.innerHTML = `${ICON.spin}${h(S('create.submit'))}`;
-    const r = await api.post('/api/user/tickets', { subject: form.subject.value.trim(), category, content: form.content.value.trim() });
+    sending = true; files.lock(true); btn.disabled = true; btn.innerHTML = `${ICON.spin}${h(submitLabel)}`;
+    const r = await api.request('POST', '/api/user/tickets', files.request({ subject: form.elements.subject.value.trim(), category, content: form.elements.content.value.trim() }));
     if (r.ok) { ok(S('create.created')); const id = r.data && r.data.id; location.href = id ? ticketHref(id) : appHref('/support'); return; }
-    err(r.message && typeof r.message === 'string' && r.message !== 'validation_failed' ? r.message : S('failed'));
-    btn.textContent = S('create.submit'); check();
+    err(supportSendError(r, L));
+    sending = false; files.lock(false); btn.textContent = submitLabel; check();
   });
 }
 
@@ -101,40 +128,89 @@ async function initDetail(root) {
   const box = $('[data-sp-thread]', root);
   let id = root.dataset.id || new URLSearchParams(location.search).get('id') || location.pathname.replace(/\/+$/, '').split('/').pop();
   if (!validTicketId(id)) { box.innerHTML = `<p class="pk-dash">${h(S('not_found'))}</p>`; return; }
-  let ticket = null, timer = null;
-  const draw = () => {
-    const tk = ticket;
-    const msgs = (tk.contents || []).map((c) => {
-      const role = c.sender || c.role || 'customer';
-      if (role === 'system') return `<li class="sp-sys"><p>${h(c.content)}</p></li>`;
-      const me = role === 'customer';
-      return `<li class="sp-msg${me ? ' is-me' : ''}"><div class="sp-bubble"><p class="sp-who">${h(me ? S('you') : S('staff'))} · <span>${h(ticketRel(c.created_at))}</span></p><p class="sp-txt">${h(c.content)}</p></div></li>`;
-    }).join('');
-    box.innerHTML = `<header class="sp-dhead"><div class="pk-minw0"><h1 class="pk-h1 sp-dtitle">${h(tk.subject)}</h1><div class="sp-row-s">${cat(tk.category)}<span>#${h(tk.id)}</span>${chip(tk.status)}</div></div>${tk.status !== 'closed' ? `<button type="button" class="ap-btn-ghost is-sm" data-sp-close>${ICON.check}${h(S('close'))}</button>` : ''}</header>
-<ul class="sp-thread">${msgs}</ul>
-${tk.status === 'closed' ? `<p class="sp-closed">${h(S('closed_note'))}</p>` : ''}
-<form class="sp-reply" data-sp-reply><textarea rows="3" name="content" placeholder="${h(S('reply_placeholder'))}" aria-label="${h(S('reply_placeholder'))}"></textarea><div class="sp-reply-f"><span class="pk-hint">Ctrl + Enter</span><button type="submit" class="ap-btn is-sm" data-sp-send disabled>${h(S('send'))}</button></div></form>`;
-    const f = $('[data-sp-reply]', box);
-    const ta = f.content, send = $('[data-sp-send]', f);
-    ta.addEventListener('input', () => { send.disabled = !ta.value.trim(); });
-    ta.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); f.requestSubmit(); } });
-    f.addEventListener('submit', async (e) => {
-      e.preventDefault(); const v = ta.value.trim(); if (!v) return;
-      send.disabled = true; send.innerHTML = ICON.spin;
-      const r = await api.post(`/api/user/tickets/${id}/contents`, { content: v });
-      if (r.ok) { ok(S('sent')); await load(); } else { err(S('failed')); send.disabled = false; send.textContent = S('send'); }
-    });
-    const c = $('[data-sp-close]', box);
-    if (c) c.addEventListener('click', async () => { c.disabled = true; const r = await api.put(`/api/user/tickets/${id}`, { status: 'closed' }); if (r.ok) { ok(S('closed_ok')); await load(); } else { err(S('failed')); c.disabled = false; } });
+  const endpoint = `/api/user/tickets/${id}`;
+  let sending = false, closing = false, newest = 0, gotData = false;
+  box.classList.add('sc-panel');
+  box.innerHTML = `<header class="sp-dhead"><div class="pk-minw0"><h1 class="pk-h1 sp-dtitle"></h1><div class="sp-row-s" data-sc-info></div></div>
+    <button type="button" class="ap-btn-ghost is-sm" data-sp-close hidden>${ICON.check}${h(S('close'))}</button></header>
+    <p data-sc-status class="sc-status" role="status"></p>
+    <ul class="sp-thread sc-thread" role="log" tabindex="0" aria-label="${h(L('Lịch sử tin nhắn', 'Message history'))}"></ul>
+    <button type="button" class="ap-btn-ghost is-sm sc-latest" data-sc-latest hidden>${h(L('Xem tin nhắn mới ↓', 'View newest messages ↓'))}</button>
+    <p class="sp-closed" data-sc-closed hidden>${h(S('closed_note'))}</p>
+    <form class="sp-reply" data-sp-reply hidden><textarea rows="2" maxlength="5000" name="content" placeholder="${h(S('reply_placeholder'))}" aria-label="${h(S('reply_placeholder'))}"></textarea>
+    <div class="sp-reply-f"><span class="pk-hint">Ctrl + Enter</span><button type="submit" class="ap-btn is-sm" data-sp-send disabled>${h(S('send'))}</button></div></form>`;
+  const thread = $('.sp-thread', box);
+  const form = $('[data-sp-reply]', box);
+  const ta = form.elements.content;
+  const send = $('[data-sp-send]', form);
+  const close = $('[data-sp-close]', box);
+  const latest = $('[data-sc-latest]', box);
+  const status = $('[data-sc-status]', box);
+  const jump = () => { thread.scrollTop = thread.scrollHeight; latest.hidden = true; };
+  latest.onclick = jump;
+  const updateSend = () => { send.disabled = sending || !(ta.value.trim() || files.count); };
+  const files = composeAttachments(form, { label: L, change: updateSend });
+  const apply = (tk, forceScroll = false) => {
+    const nearBottom = !gotData || thread.scrollHeight - thread.scrollTop - thread.clientHeight < 80;
+    const contents = tk.contents || [];
+    const next = contents.filter(m => Number(m.id) > newest);
+    if (next.length) {
+      thread.insertAdjacentHTML('beforeend', next.map((c, i) => {
+        const role = c.author || c.sender || c.role || 'customer';
+        if (role === 'system') return `<li class="sp-sys"><p>${h(c.content)}</p></li>`;
+        const me = role === 'you' || role === 'customer';
+        return `<li class="sp-msg${me ? ' is-me' : ''}"><div class="sp-bubble"><p class="sp-who">${h(me ? S('you') : S('staff'))} · <span title="${h(new Date(c.created_at).toLocaleString(lang))}">${h(ticketRel(c.created_at))}</span></p>${c.content ? `<p class="sp-txt">${h(c.content)}</p>` : ''}${messageFiles(c, h, i >= next.length - 4)}</div></li>`;
+      }).join(''));
+      newest = Math.max(newest, ...next.map(m => Number(m.id)));
+      if (nearBottom || forceScroll) jump(); else latest.hidden = false;
+    }
+    gotData = true;
+    $('.sp-dtitle', box).textContent = tk.subject;
+    $('[data-sc-info]', box).innerHTML = `${cat(tk.category)}<span>#${h(tk.id)}</span>${chip(tk.status)}`;
+    $('[data-sc-closed]', box).hidden = tk.status !== 'closed';
+    close.hidden = tk.status === 'closed';
+    form.hidden = false;
+    status.textContent = '';
   };
   const load = async () => {
-    const r = await api.get(`/api/user/tickets/${id}`);
-    if (!r.ok || !r.data) { clearInterval(timer); box.innerHTML = `<p class="pk-dash">${h(S('not_found'))}</p>`; return false; }
-    const typing = document.activeElement && document.activeElement.name === 'content' && document.activeElement.value;
-    ticket = r.data; if (!typing) draw();
-    return true;
+    if (!root.isConnected || sending || closing) return;
+    const r = await api.get(endpoint);
+    if (!r.ok || !r.data) {
+      status.textContent = r.status === 404 ? S('not_found') : L('Kết nối gián đoạn. Đang thử lại…', 'Connection interrupted. Reconnecting…');
+      if (r.status === 404) stop();
+      return;
+    }
+    if (!root.isConnected || sending || closing) return;
+    apply(r.data);
+    if (r.data.unread) notifications.refresh?.();
   };
-  if (await load()) timer = setInterval(() => { if (!document.hidden) load(); }, 30000);
+  const stop = watchSupport(load);
+  ta.addEventListener('input', updateSend);
+  ta.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); form.requestSubmit(); } });
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (send.disabled) return;
+    sending = true;
+    files.lock(true);
+    updateSend();
+    const r = await api.request('POST', endpoint + '/contents', files.request({ content: ta.value.trim() }));
+    sending = false;
+    files.lock(false);
+    if (r.ok) {
+      ta.value = ''; files.clear();
+      if (r.data?.id) apply(r.data, true); else { await load(); jump(); }
+    } else err(supportSendError(r, L));
+    updateSend();
+  });
+  close.onclick = async () => {
+    closing = true;
+    close.disabled = true;
+    const r = await api.put(endpoint, { status: 'closed' });
+    closing = false;
+    close.disabled = false;
+    if (r.ok) { ok(S('closed_ok')); if (r.data?.id) apply(r.data); else await load(); } else err(S('failed'));
+  };
+  await load();
 }
 
 const root = $('[data-sp]');

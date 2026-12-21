@@ -454,6 +454,8 @@ function startNotifications() {
     const items = notifications.items; const unread = items.filter((n) => n.read !== true).length; notifications.unread = unread;
     const b = badgeText(unread);
     $$('[data-bell-badge]').forEach((e) => { e.hidden = !b; e.textContent = b || ''; });
+    const supportBadge = badgeText(items.filter(n => !n.read && n.type === 'ticket_reply').length);
+    $$('[data-support-badge]').forEach(e => { e.hidden = !supportBadge; e.textContent = supportBadge || ''; });
     if (count) { count.hidden = !unread; count.textContent = count.dataset.tpl.replace('{n}', unread); }
     if (all) all.hidden = !unread;
     if (list && notifications.loaded) list.innerHTML = items.length ? items.slice(0, 6).map((n) => notifItemHtml(n)).join('') : `<div class="ap-notif-empty"><span class="ap-notif-empty-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 16.5V11a6 6 0 1 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg></span><p>${escH(list.dataset.empty)}</p></div>`;
@@ -461,7 +463,10 @@ function startNotifications() {
   };
   notifications.refresh = async () => {
     const r = await api.get('/api/user/notifications');
-    if (r.ok && Array.isArray(r.data)) { notifications.items = r.data; notifications.loaded = true; paint(); }
+    if (r.ok && Array.isArray(r.data)) {
+      if (notifications.loaded && JSON.stringify(notifications.items) === JSON.stringify(r.data)) return;
+      notifications.items = r.data; notifications.loaded = true; paint();
+    }
     else if (!notifications.loaded) { notifications.loaded = true; paint(); }
   };
   notifications.markRead = async (id) => {
@@ -475,7 +480,7 @@ function startNotifications() {
   });
   D.addEventListener('dd:open', (e) => { if (e.target.matches('[data-bell]')) notifications.refresh(); });
   notifications.refresh();
-  setInterval(() => { if (!D.hidden) notifications.refresh(); }, 60000);
+  setInterval(() => { if (!D.hidden) notifications.refresh(); }, 12000);
   W.addEventListener('focus', () => notifications.refresh());
   D.addEventListener('visibilitychange', () => { if (!D.hidden) notifications.refresh(); });
 }

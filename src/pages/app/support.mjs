@@ -1,7 +1,5 @@
 // BackComTrader /app — Support tickets (source /dashboard/support, /create, /[id]). Ledger APP-33…APP-35, APP-116.
-// Demo only until the backend exists: tickets come from GET /api/user/tickets (mock/support.json in demo mode).
-// Ticket detail pages are generated for the demo ids plus "1" (observed "Ticket not found." state) and a generic
-// /support/_ticket template that reads the id from ?id= (backend rewrite target for /app/support/<id>).
+// Ticket content comes from authenticated APIs. Demo and older links also have static entry templates.
 import { appPage, both } from './_shell.mjs';
 import { T, esc, icon, pageHead, skel, mock, KIT_CSS, KIT_JS, link } from './tools-kit.mjs';
 
@@ -11,10 +9,10 @@ const JS = [KIT_JS, '/assets/js/app/support.js'];
 const CATS = ['general', 'account', 'rebate']; // 'withdraw' hidden (owner 2026-12-17)
 
 function listBody(lang) {
-  const t = T(lang);
-  const s = (k) => t(`dashboard/support:${k}`);
   return `<div class="ap-page sp" data-sp="list">
-${pageHead({ title: s('title'), sub: s('subtitle'), right: `<a class="ap-btn" href="${link(lang, '/support/new')}">${icon('plus')}<span>${esc(s('new'))}</span></a>` })}
+${pageHead({ title: lang === 'vi' ? 'Hỗ trợ trực tuyến' : 'Online support', right: `<a class="ap-btn" href="${link(lang, '/support/new')}">${icon('plus')}<span>${lang === 'vi' ? 'Nhắn tin hỗ trợ' : 'Message support'}</span></a>` })}
+<nav class="sc-nav" aria-label="${lang === 'vi' ? 'Thông báo và hỗ trợ' : 'Announcements and support'}"><a href="${link(lang, '/notifications')}" class="ap-btn-ghost">${lang === 'vi' ? 'Thông báo tổng' : 'Announcements'}</a><a href="${link(lang, '/support')}" class="ap-btn-ghost" aria-current="page">${lang === 'vi' ? 'Hỗ trợ trực tuyến' : 'Online support'}</a></nav>
+<div class="sc-filters"><label><input class="ap-input" type="search" data-sp-search aria-label="${lang === 'vi' ? 'Tìm cuộc trò chuyện' : 'Find conversations'}" placeholder="${lang === 'vi' ? 'Tìm cuộc trò chuyện…' : 'Find conversations…'}"></label><label class="sc-unread"><input type="checkbox" data-sp-unread> ${lang === 'vi' ? 'Chưa đọc' : 'Unread'}</label></div>
 <div data-sp-list><div class="pk-stack">${skel('is-h16 is-wfull')}${skel('is-h16 is-wfull')}</div></div>
 </div>`;
 }
@@ -28,8 +26,9 @@ function createBody(lang) {
 <form class="ap-card sp-form" data-sp-form novalidate>
 <label class="pk-field"><span class="ap-label">${esc(c('subject'))}</span><input class="ap-input" name="subject" maxlength="200" placeholder="${esc(c('subject_ph'))}" autocomplete="off"></label>
 <div class="pk-field"><span class="ap-label" id="sp-cat-l">${esc(c('category'))}</span><div class="sp-cats" role="radiogroup" aria-labelledby="sp-cat-l">${CATS.map((k, i) => `<button type="button" role="radio" class="pk-chipbtn${i === 0 ? ' is-on' : ''}" aria-checked="${i === 0}" data-cat="${k}">${esc(t(`dashboard/support:category.${k}`))}</button>`).join('')}</div></div>
-<label class="pk-field"><span class="ap-label">${esc(c('message'))}</span><textarea class="ap-input sp-msgbox" name="content" rows="6" placeholder="${esc(c('message_ph'))}"></textarea></label>
-<div class="sp-form-foot"><button type="submit" class="ap-btn" data-sp-submit disabled>${esc(c('submit'))}</button></div>
+<label for="sp-content" class="ap-label">${esc(c('message'))}</label>
+<textarea class="ap-input sp-msgbox" id="sp-content" name="content" rows="6" maxlength="5000" placeholder="${esc(c('message_ph'))}"></textarea>
+<div class="sp-form-foot"><button type="submit" class="ap-btn" data-sp-submit disabled>${lang === 'vi' ? 'Gửi tin nhắn' : 'Send message'}</button></div>
 </form></div>`;
 }
 

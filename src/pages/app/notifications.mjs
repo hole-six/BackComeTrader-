@@ -8,10 +8,13 @@ function notificationsBody(lang) {
   const t = T(lang);
   const n = (k) => esc(t(`dashboard/notifications:page.${k}`));
   return `<div class="ap-page nf" data-nf>
-<header class="nf-head"><div class="nf-head-l"><h1 class="nf-h1">${n('title')}</h1><p class="nf-sub">${n('description')}</p></div>
+<header class="nf-head"><div class="nf-head-l"><h1 class="nf-h1">${lang === 'vi' ? 'Thông báo' : 'Notifications'}</h1></div>
 <div class="ap-push-links"><a class="ap-btn-ghost is-sm" href="${appUrl(lang, '/settings/push')}">${icon('bell')}${lang === 'vi' ? 'Thông báo trên thiết bị' : 'Device notifications'}</a>
-<button type="button" class="ap-btn-ghost is-sm nf-all" data-nf-readall disabled>${icon('check')}<span>${n('mark_all_read')}</span></button></div></header>
+</div></header>
+<nav class="sc-nav" aria-label="${lang === 'vi' ? 'Thông báo và hỗ trợ' : 'Announcements and support'}"><a href="${appUrl(lang, '/notifications')}" class="ap-btn-ghost" aria-current="page">${lang === 'vi' ? 'Thông báo tổng' : 'Announcements'}</a><a href="${appUrl(lang, '/support')}" class="ap-btn-ghost">${lang === 'vi' ? 'Hỗ trợ trực tuyến' : 'Online support'}</a></nav>
 <article class="ap-card nf-notice" data-nf-notice hidden aria-live="polite"><h2></h2><p></p><a class="ap-btn is-sm" hidden></a></article>
+<section class="nf-broadcast" aria-labelledby="nf-broadcast-title"><h2 id="nf-broadcast-title">${lang === 'vi' ? 'Thông báo tổng' : 'Announcements'}</h2><div class="nf-announcements" data-nf-announcements><p class="nf-loading">${n('loading')}</p></div></section>
+<div class="nf-personal-head"><h2>${lang === 'vi' ? 'Thông báo tài khoản' : 'Account notifications'}</h2><button type="button" class="ap-btn-ghost is-sm nf-all" data-nf-readall disabled>${icon('check')}<span>${n('mark_all_read')}</span></button></div>
 <section class="nf-box" data-nf-list aria-live="polite" data-empty="${n('no_notifications')}"><p class="nf-loading">${n('loading')}</p></section>
 </div>`;
 }
@@ -32,7 +35,7 @@ export default async (ctx) => [
   ...both((lang) => appPage(ctx, {
     lang, path: '/notifications', title: T(lang)('dashboard/notifications:page.title'),
     body: notificationsBody(lang), wrap: false,
-    css: ['/assets/css/app/notifications.css'], modules: ['/assets/js/app/notifications.js'],
+    css: ['/assets/css/app/notifications.css', '/assets/css/app/support.css'], modules: ['/assets/js/app/notifications.js'],
     i18n: ['dashboard/notifications'],
   })),
   ...both((lang) => appPage(ctx, {

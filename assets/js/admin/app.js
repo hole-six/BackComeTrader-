@@ -193,7 +193,6 @@ async function render() {
     [/^\/admin\/(?:blog|categories|site\/(?:posts|categories))(?:\/|$)/, '/admin/editorial'],
     [/^\/admin\/academy(?:\/|$)/, '/admin/editorial?kind=academy'],
     [/^\/admin\/site\/(?:exchanges|account-types)(?:\/|$)/, '/admin/exchanges'],
-    [/^\/admin\/tickets$/, '/admin/inbox?tab=tickets'],
     [/^\/admin\/feedback$/, '/admin/inbox?tab=feedback'],
     [/^\/admin\/(?:consult|leads)$/, '/admin/inbox?tab=consult'],
   ].find(([pattern]) => pattern.test(path));
@@ -295,6 +294,9 @@ async function boot() {
   H.classList.remove('ad-checking');
   W.__adUser = user;
   await render();
-  if (user.role === 'admin') { refreshCounts(); const t = setInterval(refreshCounts, 60000); W.addEventListener('pagehide', () => clearInterval(t)); }
+  const update = () => { if (!D.hidden) refreshCounts(); };
+  update();
+  setInterval(update, 12000);
+  D.addEventListener('visibilitychange', update);
 }
 boot();

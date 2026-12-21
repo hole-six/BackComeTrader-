@@ -138,7 +138,7 @@ describe('migration 0011 keeps existing rows and lifts the locale CHECKs', () =>
   test('rows survive and a translated-language code can be stored', () => {
     const db = new DatabaseSync(':memory:');
     try {
-      const all = loadMigrations();
+      const all = loadMigrations().filter(m => m.version <= 11);
       migrate(db, all.filter((m) => m.version <= 10));
       db.exec(`INSERT INTO editorial_entries (kind, locale, slug, title, summary, created_at, updated_at) VALUES ('blog','vi','a','A','s',1,1), ('blog','en','a','A','s',1,1)`);
       db.exec(`INSERT INTO site_feedback (kind, message, locale, created_at) VALUES ('bug','m','en',1)`);

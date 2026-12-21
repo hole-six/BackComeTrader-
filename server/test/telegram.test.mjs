@@ -375,7 +375,7 @@ describe('telegram bot', () => {
     await flush();
     m = tg.last(CHAT);
     assert.match(m.text, /Hỗ trợ đã trả lời/);
-    assert.equal(m.reply_markup.inline_keyboard[0][0].url, `${ORIGIN}/vi/app/support/${tkId}`);
+    assert.equal(m.reply_markup.inline_keyboard[0][0].url, `${ORIGIN}/vi/app/support/ticket?id=${tkId}`);
     // withdrawal status + reward update (the notifier types the admin routes send)
     t.app.notifier.user(u(), 'transaction_rejected', 'Yêu cầu rút bị từ chối, tiền đã hoàn về ví: 10.00 USDT', { link: '/app/wallet' });
     await flush();
