@@ -417,3 +417,5 @@
   routes (`hidden: true` in assets/js/admin/routes.js shows a "Hidden for now" notice), the customers' wallet column / wallet total / wallet balance, and the
   "Withdrawals" settings group. Still there: the server API and e-mail templates, the Reward Hub (vouchers credit a balance), the "Rebate to wallet" KPI
   on the dashboard, other languages' translated strings, admin e-mail template choices and server-side admin alert counts.
+
+- **No refund amounts or lots anywhere customers look (owner 2026-12-22):** the broker pays the refund; customers only check that their account is under our link (XM: Trader Verification API says "found" / "not found"). The per-account forex refund page (`/rebates/forex/detail`) is closed: its links are gone (forex list, accounts page, dashboard button) and the page redirects to the forex list. The API still returns the figures (admin uses them); only the customer UI hides them.
