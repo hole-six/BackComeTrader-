@@ -21,7 +21,7 @@
   'use strict';
   var w = window, d = document, de = d.documentElement;
   if (w.BCAnnounce) return;
-  var CSS = '/assets/css/announce.css?v=2';
+  var CSS = '/assets/css/announce.css?v=3';
   var AREA = d.body && d.body.classList.contains('ap') ? 'app' : 'site'; // inside the app shell, or the public site
   var SKEY = 'bc_ann_visit:' + AREA;
   var HKEY = 'bc_ann_header_visit:' + AREA;
