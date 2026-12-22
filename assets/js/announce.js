@@ -21,7 +21,7 @@
   'use strict';
   var w = window, d = document, de = d.documentElement;
   if (w.BCAnnounce) return;
-  var CSS = '/assets/css/announce.css?v=3';
+  var CSS = '/assets/css/announce.css?v=4';
   var AREA = d.body && d.body.classList.contains('ap') ? 'app' : 'site'; // inside the app shell, or the public site
   var SKEY = 'bc_ann_visit:' + AREA;
   var HKEY = 'bc_ann_header_visit:' + AREA;
@@ -75,6 +75,16 @@
   var ARROW = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   var MEGA = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5v3a1 1 0 0 0 1 1h3l9 4.5V5L7 9.5H4a1 1 0 0 0-1 1z"/><path d="M19.5 9.5a3.5 3.5 0 0 1 0 5"/></svg>';
 
+  /** Gold sparks drifting up inside the card (decorative; pure CSS motion, hidden for reduced motion). */
+  function sparks() {
+    var s = '<span class="bca-sparks" aria-hidden="true">';
+    for (var i = 0; i < 16; i++) {
+      var x = Math.round((i * 37 + 11) % 97), dl = ((i * 0.53) % 5).toFixed(2), du = (3.6 + (i % 5) * 0.9).toFixed(1), sz = 4 + (i % 5);
+      s += '<i style="--x:' + x + '%;--d:' + dl + 's;--t:' + du + 's;--z:' + sz + 'px"></i>';
+    }
+    return s + '</span>';
+  }
+
   /** Build the overlay element (not attached). o: {lang, preview, theme: 'light'|'dark'}. */
   function render(a, o) {
     o = o || {};
@@ -91,7 +101,7 @@
     var body = fmtBody(a.body);
     root.innerHTML = '<div class="bca-scrim" data-bca-close></div>'
       + '<div class="bca-card' + (img ? ' has-media' : '') + '" role="dialog" aria-modal="' + (o.preview ? 'false' : 'true') + '" aria-labelledby="bca-t" ' + (body ? 'aria-describedby="bca-b" ' : '') + 'tabindex="-1">'
-      + '<span class="bca-glow" aria-hidden="true"></span>'
+      + '<span class="bca-glow" aria-hidden="true"></span>' + sparks()
       + '<button type="button" class="bca-x" data-bca-close aria-label="' + esc(S.close) + '">' + X_SVG + '</button>'
       + img
       + '<div class="bca-body">'
