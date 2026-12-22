@@ -281,10 +281,9 @@
   /admin/announcements, permission campaigns.write, audit-logged) shown as a centred card (phone: bottom sheet) over a
   blurred backdrop when people open the site or the app, only between its start and end (Vietnam time in the admin,
   epoch ms in the DB, window [starts_at, ends_at)). Several may run: the highest priority wins per audience
-  (all / visitors / users). Public GET /api/public/announcement?for=visitor|user (cached 60 s). Closing stores "id:version"
-  in localStorage: signed-out `bc_ann_seen`, signed-in `ann_seen_user:<uid>` (+ the visitor list), so a visitor who
-  closed it is reminded exactly once more after signing in; every admin edit bumps the version (shown again once),
-  on/off does not. Body = plain text with only **bold**, [text](url) and line breaks; links / CTA https:// or
+  (all / visitors / users). Public GET /api/public/announcement?for=visitor|user (cached 60 s). **Frequency changed 2026-12-22 (owner):** it shows on every visit, once on the public site and once
+  inside the app; closing is remembered only for that visit (sessionStorage `bc_ann_visit:site|app`), never for good, so it
+  comes back on the next visit for everyone (signed in or not). Edits and on/off behave as before. Body = plain text with only **bold**, [text](url) and line breaks; links / CTA https:// or
   site-relative only; image = own upload (jpg/png/webp <= 2 MB, /api/storage-file/announcements/…). Never on /admin or
   the sign-in pages; waits for the cookie bar, the risk disclaimer and any open modal (chart sign-in gate). Table created at
   startup (no migration number). Code: server/routes/announcements.mjs, assets/js/announce.js, assets/css/announce.css,

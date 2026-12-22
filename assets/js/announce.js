@@ -7,10 +7,9 @@
  * soft blurred backdrop (a bottom sheet on phones): image, title, body (**bold** and [links](url) only), CTA,
  * close and "Đã hiểu". Focus is trapped, Escape closes, the page behind does not scroll.
  *
- * Dismissal (localStorage, try/catch): closing stores "id:version".
- *   signed out -> bc_ann_seen                       never shown again to this browser while signed out
- *   signed in  -> ann_seen_user:<uid> (+ bc_ann_seen) so a visitor who closed it is reminded once more after sign-in
- * An edit in the admin bumps the version, so an edited announcement shows again.
+ * Frequency (owner 2026-12-22): it shows on EVERY visit, once outside the web (public site pages) and once inside the app.
+ * Closing stores "id:version" per area in sessionStorage (try/catch), so it stays closed while that visit lasts (page
+ * changes and reloads) and comes back on the next visit (new tab, browser reopened). Nothing is remembered for good.
  * Never on /admin or the sign-in / sign-up pages. Waits while the cookie bar, the risk disclaimer or any other modal
  * dialog is open (the chart's sign-in panel included), and while the tab is hidden. Once per page load: the app's
  * client router swaps only <main>, and window.BCAnnounce guards against a second copy of this script.
@@ -23,9 +22,9 @@
   var w = window, d = document, de = d.documentElement;
   if (w.BCAnnounce) return;
   var CSS = '/assets/css/announce.css?v=2';
-  var VKEY = 'bc_ann_seen';
-  var UKEY = 'ann_seen_user:';
-  var HKEY = 'bc_ann_header_seen';
+  var AREA = d.body && d.body.classList.contains('ap') ? 'app' : 'site'; // inside the app shell, or the public site
+  var SKEY = 'bc_ann_visit:' + AREA;
+  var HKEY = 'bc_ann_header_visit:' + AREA;
   var TZ = 'Asia/Ho_Chi_Minh';
   var STR = {
     vi: { kicker: 'Thông báo', close: 'Đóng thông báo', details: 'Xem chi tiết', ok: 'Đã hiểu', until: 'Đến hết ', region: 'Thông báo từ BackComTrader' },
@@ -105,9 +104,9 @@
   }
 
   /* ---------------- storage ---------------- */
-  function readList(k) { try { var v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+  function readList(k) { try { var v = JSON.parse(sessionStorage.getItem(k) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
   function addTo(k, key) {
-    try { var l = readList(k).filter(function (x) { return x !== key; }); l.push(key); localStorage.setItem(k, JSON.stringify(l.slice(-20))); } catch (e) { /* storage blocked */ }
+    try { var l = readList(k).filter(function (x) { return x !== key; }); l.push(key); sessionStorage.setItem(k, JSON.stringify(l.slice(-20))); } catch (e) { /* storage blocked */ }
   }
 
   function showInHeader(a, key, remember) {
@@ -240,9 +239,9 @@
           if (a.audience === 'visitors' && signed) return;
           if (a.audience === 'users' && !signed) return;
           var key = a.key || (a.id + ':' + a.version);
-          var mine = signed ? UKEY + uid : VKEY;
+          var mine = SKEY;
           var dismissed = false;
-          var remember = function () { dismissed = true; addTo(mine, key); if (signed) addTo(VKEY, key); };
+          var remember = function () { dismissed = true; addTo(mine, key); };
           showInHeader(a, key, remember);
           if (readList(mine).indexOf(key) >= 0) return;
           return Promise.all([loadCss(), preload(a.image)]).then(function (r) {
