@@ -38,7 +38,16 @@ test('seed data: partners-only Bot EA items with a real file description and a g
   assert.match(guide, /Allow WebRequest/);
   assert.match(guide, /0\.66/);
   assert.doesNotMatch(guide, /\[ Chèn ảnh/, 'picture placeholders of the document are dropped');
-  assert.ok(BOT_EA_SEEDS[1].content_vi.steps.length >= 4, 'One Click has the install steps (no guide of its own yet)');
+  // the owner's bilingual guides of 2026-12-22: both bots have a Vietnamese and an English guide, install steps inside it
+  for (const s of BOT_EA_SEEDS) for (const lang of ['content_vi', 'content_en']) {
+    assert.ok(s[lang].guide.length > 3000 && s[lang].guide.length < 30000, `${s.slug} ${lang} guide fits the 30000 limit`);
+    assert.deepEqual(s[lang].steps, [], 'install steps are part of the guide');
+    assert.ok(s[lang].guide.includes('wa.me/84826016666'), 'WhatsApp contact');
+    assert.ok(!s[lang].guide.includes('{N}') && !/\[ (Chèn ảnh|Insert image)/.test(s[lang].guide), 'no placeholders left');
+  }
+  assert.match(BOT_EA_SEEDS[0].content_en.guide, /Allow WebRequest/);
+  assert.match(BOT_EA_SEEDS[1].content_vi.guide, /Set SL/);
+  assert.match(BOT_EA_SEEDS[1].content_en.guide, /Quick rules to remember/);
 });
 
 test('Bot EA items: registered once, guide hidden from the public and non-partners, download for partners', async (context) => {
