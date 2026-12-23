@@ -29,6 +29,7 @@ Site production: `https://backcomtrader.vn`, VPS `14.225.255.110`. API chạy b�
 | 4b | OANDA (chart gold/FX) | Giá XAUUSD, XAGUSD, FX (và CFD OANDA) trên /vi/tools/chart khớp mã OANDA:* của TradingView | `OANDA_API_TOKEN`, `OANDA_ACCOUNT_ID`, `OANDA_ENV` (lệnh cài đặt tự điền 2 biến sau) | Tuỳ chọn [v1] | Miễn phí (tài khoản Practice/demo) |
 | 4c | Claude API (tóm tắt vĩ mô bằng AI) | Tiêu đề + đoạn tóm tắt do AI viết trên thẻ "Nhận định vĩ mô" (Phân tích → Vĩ mô); không có khoá thì vẫn chạy bằng văn bản quy tắc | `ANTHROPIC_API_KEY` (`OUTLOOK_AI_MODEL`, `OUTLOOK_AI_BUDGET_USD` do lệnh cài đặt điền) | Tuỳ chọn | ≈ 6–7 USD/tháng (Sonnet 5.5), trần mặc định 10 USD |
 | 4d | CoinMarketCap API (Fear & Greed) | Chỉ số Sợ hãi & Tham lam (cùng chỉ số Binance hiển thị) lấy bằng khoá riêng thay vì API công khai không khoá; không có khoá vẫn chạy y hệt | `CMC_API_KEY` | Tuỳ chọn | Miễn phí (gói Basic 10 000 credit/tháng; dùng ≈ 3 000) |
+| 4e | Deploy API (DeepSeek V4.1 Flash) — trợ lý AI Lisa | Trợ lý chăm sóc khách hàng trên mọi trang + trang quản trị (docs/ai-assistant.md) | `DEPLOY_API_KEY` (tuỳ chọn `AI_CHAT_MODEL`, `AI_CHAT=off`) | Tuỳ chọn | ≈ 0,0005–0,001 USD/câu trả lời; ngân sách đặt trong Admin → Trợ Lý AI (mặc định 20 USD, "đã chi" = chi phí thực × 2) |
 | 5 | Cổng IB/partner các sàn forex | Đồng bộ/nhập hoa hồng để hoàn phí cho khách | `EXNESS_PARTNER_API_KEY`, `EXNESS_PARTNER_API_SECRET` (các sàn khác: nhập file) | [PLANNED] | Miễn phí |
 | 6 | Affiliate API các sàn crypto | Đồng bộ UID được mời + hoa hồng | `OKX_AFF_*`, `BYBIT_AFF_*`, `BINANCE_AFF_*`, `BITGET_AFF_*`, `BINGX_AFF_*`, `MEXC_AFF_*`, `GATE_AFF_*`, `KUCOIN_AFF_*` | [PLANNED] | Miễn phí |
 | 7 | Phương thức chi trả rút tiền | Chi trả rút tiền cho khách | `PAYOUT_MODE` (+ `PAYOUT_*` nếu tự động) | [PLANNED] | Phí mạng/sàn |
@@ -455,6 +456,12 @@ sudo /opt/node24/bin/node /var/www/backcomtrader/api/cmc-setup.mjs
 120/tháng) ≈ 3 000 / 10 000 credit. Khoá hết credit hoặc bị từ chối → máy chủ tự quay về API không khoá, trang không gián đoạn.
 **Tắt / lộ khoá:** xoá `CMC_API_KEY` trong `/etc/backcomtrader/api.env` rồi `sudo systemctl restart backcomtrader-api`;
 lộ khoá thì vào Dashboard → API Key → tạo khoá mới và chạy lại lệnh trên.
+
+## 4e. Deploy API — trợ lý AI Lisa [tuỳ chọn]
+
+Trợ lý chăm sóc khách hàng (docs/ai-assistant.md). Khoá lấy ở tài khoản Deploy (docs.deploy.com), model `deepseek-ai/deepseek-v4.1-flash-1214`.
+Đặt `DEPLOY_API_KEY=<khoá>` trong `/etc/backcomtrader/api.env` (mode 600) rồi `sudo systemctl restart backcomtrader-api`. Không có khoá thì
+trợ lý không hiện. Ngân sách, hệ số tính phí (mặc định ×2), bật/tắt từng trang: Admin → Trợ Lý AI → Cài đặt. Tắt hẳn: `AI_CHAT=off`.
 
 ## 5. Cổng IB/partner của các sàn forex [PLANNED]
 
@@ -906,6 +913,7 @@ Production: `https://backcomtrader.vn`, VPS `14.225.255.110`. The API runs on it
 | 4b | OANDA (chart gold/FX) | XAUUSD, XAGUSD, FX (and OANDA CFDs) on /vi/tools/chart priced like TradingView's OANDA:* symbols | `OANDA_API_TOKEN`, `OANDA_ACCOUNT_ID`, `OANDA_ENV` (the last two filled by the setup command) | Optional [v1] | Free (Practice/demo account) |
 | 4c | Claude API (AI macro summary) | AI-written headline + summary on the "Macro outlook" card (Analysis → Macro); without a key the rule-based text is shown | `ANTHROPIC_API_KEY` (`OUTLOOK_AI_MODEL`, `OUTLOOK_AI_BUDGET_USD` filled by the setup command) | Optional | ≈ 6–7 USD/month (Sonnet 5.5), default cap 10 USD |
 | 4d | CoinMarketCap API (Fear & Greed) | The Fear & Greed index (the one Binance shows) fetched with our own key instead of the keyless public API; works the same without a key | `CMC_API_KEY` | Optional | Free (Basic plan 10,000 credits/month; uses ≈ 3,000) |
+| 4e | Deploy API (DeepSeek V4.1 Flash) — AI assistant Lisa | Customer-care assistant on every page + the admin (docs/ai-assistant.md) | `DEPLOY_API_KEY` (optional `AI_CHAT_MODEL`, `AI_CHAT=off`) | Optional | ≈ 0.0005–0.001 USD per answer; budget set in Admin → Trợ Lý AI (default 20 USD, shown spend = real cost × 2) |
 | 5 | Forex broker IB portals | Commission sync/import for rebates | `EXNESS_PARTNER_API_KEY`, `EXNESS_PARTNER_API_SECRET` (others: file import) | [PLANNED] | Free |
 | 6 | Crypto affiliate APIs | Invitee UIDs + commissions sync | `OKX_AFF_*`, `BYBIT_AFF_*`, `BINANCE_AFF_*`, `BITGET_AFF_*`, `BINGX_AFF_*`, `MEXC_AFF_*`, `GATE_AFF_*`, `KUCOIN_AFF_*` | [PLANNED] | Free |
 | 7 | Payout method | Paying out withdrawals | `PAYOUT_MODE` (+ `PAYOUT_*` if automatic) | [PLANNED] | Network/exchange fees |
@@ -1311,6 +1319,12 @@ sudo /opt/node24/bin/node /var/www/backcomtrader/api/cmc-setup.mjs
 120/month) ≈ 3,000 of 10,000 credits. A rejected or exhausted key falls back to the keyless API automatically.
 **Disable / leaked key:** remove `CMC_API_KEY` from `/etc/backcomtrader/api.env` and `sudo systemctl restart
 backcomtrader-api`; if leaked, create a new key in the Dashboard and run the command again.
+
+## 4e. Deploy API — AI assistant Lisa [optional]
+
+Customer-care assistant (docs/ai-assistant.md). Key from the Deploy account (docs.deploy.com), model `deepseek-ai/deepseek-v4.1-flash-1214`.
+Put `DEPLOY_API_KEY=<key>` in `/etc/backcomtrader/api.env` (mode 600) and `sudo systemctl restart backcomtrader-api`. Without a key the
+assistant is not shown. Budget, billing multiplier (default ×2), per-page on/off: Admin → Trợ Lý AI → Cài đặt. Off for good: `AI_CHAT=off`.
 
 ## 5. Forex broker IB / partner portals [PLANNED]
 

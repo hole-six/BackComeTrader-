@@ -39,6 +39,7 @@ import { registerPartnerTrainingRoutes } from './routes/partner-training.mjs';
 import { registerEditorialRoutes } from './routes/editorial.mjs';
 import { registerIndicatorRoutes } from './routes/indicators.mjs';
 import { registerAnnouncementRoutes } from './routes/announcements.mjs';
+import { registerAiRoutes } from './routes/ai.mjs';
 import { registerPwaPushRoutes } from './routes/pwa-push.mjs';
 import { registerMarketRoutes } from './routes/market.mjs';
 import { registerHubRoutes } from './routes/hub.mjs';
@@ -247,6 +248,7 @@ export function createApp({ config, mailTransport = null, now = Date.now, fetchI
   registerEditorialRoutes(route, app);
   registerIndicatorRoutes(route, app); // indicator library (Chỉ báo): /api/public|user|admin/indicators, signed downloads
   registerAnnouncementRoutes(route, app); // admin announcement banner (GET /api/public/announcement)
+  registerAiRoutes(route, app); // AI assistant Lisa: /api/ai/*, /api/admin/ai/* (docs/ai-assistant.md)
   registerEmailRoutes(route, app); // e-mail automations, campaigns, pacing, one-click unsubscribe (/api/admin/email/*, /api/mail/*)
   registerMarketRoutes(route, app);
   registerHubRoutes(route, app); // chart hub: push alerts + settings sync (app.hubPush, app.hubSync, app.hubAlerts)

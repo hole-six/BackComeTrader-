@@ -18,6 +18,7 @@
 export const NAV = [
   { id: 'overview', title: 'Tổng Quan', items: [
     { name: 'Việc Cần Xử Lý', href: '/admin', icon: 'home' },
+    { name: 'Trợ Lý AI', href: '/admin/ai', icon: 'bot' },
   ] },
   { id: 'customers', title: 'Khách Hàng', items: [
     { name: 'Hồ Sơ Khách', href: '/admin/users', icon: 'users' },
@@ -56,6 +57,7 @@ export const ROUTES = [
   // 1. Overview
   { path: '/admin', screen: 'dashboard', mod: 'overview', title: 'Trung Tâm Điều Hành' },
   { path: '/admin/system', screen: 'system', mod: 'overview', title: 'Trạng Thái Hệ Thống' },
+  { path: '/admin/ai', screen: 'ai', mod: 'ai', title: 'Trợ Lý AI', added: true },
   // 2. Customers
   { path: '/admin/users', screen: 'users', mod: 'customers', title: 'Khách Hàng' },
   { path: '/admin/leads', screen: 'leads', mod: 'extra', title: 'Hộp Thư Lead', added: true },
@@ -217,6 +219,7 @@ export const EN = {
   'Tạo Khoá Học': 'Create Course', 'Sửa Khoá Học': 'Edit Course', 'Hồ Sơ Sàn': 'Exchange Profile', 'Bonus Mới': 'New Bonus',
   'Sửa Bonus': 'Edit Bonus', 'Hiển Thị Trên Website': 'Shown on the Website', 'Bài Viết Mới': 'New Post', 'Sửa Bài Viết': 'Edit Post', 'Hướng Dẫn Lấy Khoá': 'Key Setup Guide',
   'Bot EA (Đối Tác)': 'Bot EA (Partners)',
+  'Trợ Lý AI': 'AI Assistant',
   'Đào tạo đối tác': 'Partner training',
   'Chỉ Báo & Bot EA': 'Indicators & Bot EAs',
   'Sửa Chỉ Báo': 'Edit indicator',

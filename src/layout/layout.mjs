@@ -49,6 +49,11 @@ export function assetHref(path) {
   }
   return v ? `${path}?h=${v}` : path;
 }
+// AI assistant (docs/ai-assistant.md): one deferred script; it injects its stylesheet and imports the Markdown renderer
+// only when the assistant is enabled, so both URLs travel as data attributes (content-hashed like every asset).
+export function aiChatTag() {
+  return `<script src="${assetHref('/assets/js/ai-chat.js')}" data-css="${assetHref('/assets/css/ai-chat.css')}" data-md="${assetHref('/assets/js/app/indicator-md.js')}" defer></script>`;
+}
 function versioned(html) {
   return html.replace(/((?:src|href)=")(\/assets\/[\w./-]+\.(?:css|js|mjs))(")/g, (_m, a, p, z) => a + assetHref(p) + z);
 }
@@ -128,7 +133,8 @@ ${chrome === 'full' ? footer({ lang, url }) : ''}
 ${overlays({ lang, url, chrome })}`))}
 <script src="/assets/js/core.js" defer></script>
 ${jsDictTags(lang).script}${chrome === 'none' ? '' : '<script src="/assets/js/site-auth.js" defer></script>\n'}${js.map((s) => `<script src="${s}" defer></script>`).join('\n')}
-${chrome === 'full' ? '<script src="/assets/js/broker-live.js" defer></script>\n' : ''}${chrome === 'none' ? '' : '<script src="/assets/js/announce.js" defer></script>\n'}${guestSupport ? `<script type="module" src="${assetHref('/assets/js/guest-support.js')}"></script>` : ''}</body>
+${chrome === 'full' ? '<script src="/assets/js/broker-live.js" defer></script>\n' : ''}${chrome === 'none' ? '' : '<script src="/assets/js/announce.js" defer></script>\n'}${guestSupport ? `<script type="module" src="${assetHref('/assets/js/guest-support.js')}"></script>
+${aiChatTag()}` : ''}</body>
 </html>`);
 }
 

@@ -30,7 +30,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { brandText, PARTNER_GO, PARTNER_CODES, BRAND } from '../../config/brand.mjs';
 import { kindSupported } from '../../config/brokers.mjs';
-import { assetHref } from '../../layout/layout.mjs';
+import { assetHref, aiChatTag } from '../../layout/layout.mjs';
 import { appLangCodes, adminLangCodes, readCatalog, LANGS as REGISTRY, LANG_CODES, isRtl } from '../../config/app-langs.mjs';
 
 const CRYPTO_ON = kindSupported('crypto');
@@ -952,7 +952,8 @@ function doc(ctx, { lang, path, title, description = '', body, css = [], modules
 <script type="application/json" id="ap-boot">${JSON.stringify(boot).replace(/</g, '\\u003c')}</script>
 <script type="application/json" id="ap-i18n">${JSON.stringify(dict(lang, namespaces)).replace(/</g, '\\u003c')}</script>
 <div id="bc-ck-root" data-lang="${lang}"></div>
-${mods}`,
+${mods}
+${publicPage ? '' : aiChatTag()}`, // aiChatTag: AI assistant (docs/ai-assistant.md), next to the support chat
   });
   return { url, html };
 }

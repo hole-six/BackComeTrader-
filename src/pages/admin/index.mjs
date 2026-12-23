@@ -10,7 +10,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { logoSvg } from '../../layout/logo.mjs';
-import { assetHref } from '../../layout/layout.mjs';
+import { assetHref, aiChatTag } from '../../layout/layout.mjs';
 import { LANG_LIST, LANGS as REGISTRY, adminLangCodes, readCatalog, isRtl } from '../../config/app-langs.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
@@ -152,6 +152,7 @@ ${topbar(lang, route)}
 ${route.screen === 'keysDoc' && keysHtml ? `<template id="ad-keys-doc">${keysHtml}</template>` : ''}
 <script type="application/json" id="ad-boot">${bootJson}</script>
 <script type="module" src="/assets/js/admin/app.js?v=${V}"></script>
+${aiChatTag()}
 </body>
 </html>
 ` };
