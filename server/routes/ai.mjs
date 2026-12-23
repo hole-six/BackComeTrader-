@@ -204,7 +204,7 @@ export function registerAiRoutes(route, app) {
       if (CHANNELS.test(u)) return m;
       if (!u.startsWith('/') || u.startsWith('//')) return text;
       const p = normPath(u);
-      if (/^\/(?:[a-z]{2}\/)?(?:app|admin)(?:\/|$)/.test(p) || /^\/(?:vi|en)\/tools\/chart$/.test(p) || knownRef.get(p)) return `[${text}](${u})`;
+      if (/^\/(?:[a-z]{2}\/)?(?:app|admin)(?:\/|$)/.test(p) || /^\/(?:vi|en)\/tools\/chart$/.test(p) || knownRef.get(p) || kb.pageExists(p)) return `[${text}](${u})`;
       return text;
     });
   }
@@ -246,6 +246,11 @@ export function registerAiRoutes(route, app) {
     const searchLang = answerLang === 'en' || (lang === 'en' && answerLang !== 'vi') ? 'en' : 'vi';
     const chunks = kb.search(rw.standalone, { scope, lang: searchLang, staff, path, section: context.section || '', extra: short && !rwCost ? lastQuestion : '',
       queries: rw.standalone !== message ? [message, ...rw.queries] : rw.queries, limit: rw.deep ? 10 : 8, maxChars: rw.deep ? 15000 : 11000 });
+    // a page that is not in the index (the 26 other languages): the part being read, straight from its HTML
+    if (context.section && !kb.pageDoc(path)) {
+      const h = kb.pageHtmlSection(path, context.section);
+      if (h) chunks.unshift({ id: `html:${h.url}`, title: h.title, heading: h.heading, text: h.text, url: h.url, source: 'site', page: 'section' });
+    }
     // the team's own knowledge (written, corrected, live) first, then the part of the page being read, then the rest
     const rankOf = (c) => (c.source && c.source !== 'site' ? 0 : c.page === 'section' ? 1 : c.page === 'page' ? 2 : 3);
     chunks.sort((x, y) => rankOf(x) - rankOf(y));
@@ -377,21 +382,25 @@ export function registerAiRoutes(route, app) {
     const trs = lang === 'vi' || lang === 'en' ? {} : translator.cached(lang, base);
     const defaults = base.map((q) => trs[q] || q);
     if (!section) return done(defaults);
+    // the section of the page being read: from the index (vi / en .md twins, app pages), else straight from the built HTML
+    // (the 26 other languages); either way only a real heading of a real page
     const doc = kb.pageDoc(path);
-    const part = doc ? kb.sectionChunks(doc, section)[0] : null;
-    if (!part) return done(template(section, lang), false);
-    const key = part.heading.slice(0, 200);
-    const cached = P('SELECT questions FROM ai_suggestions WHERE path = ? AND section = ? AND lang = ?').get(doc.ref, key, lang);
+    const parts = doc ? kb.sectionChunks(doc, section) : [];
+    const html = parts.length ? null : kb.pageHtmlSection(path, section);
+    if (!parts.length && !html) return done(template(section, lang), false);
+    const ref = doc ? doc.ref : html.url;
+    const key = (parts[0]?.heading || html.heading).slice(0, 200);
+    const cached = P('SELECT questions FROM ai_suggestions WHERE path = ? AND section = ? AND lang = ?').get(ref, key, lang);
     if (cached) { try { return done(JSON.parse(cached.questions)); } catch { /* regenerate */ } }
     if (status(s) !== 'on' || !app.limiter.hit(`ai:s:${ctx.ip}`, 30, MIN).allowed || !app.limiter.hit('ai:s:all', 600, HOUR).allowed) return done(template(section, lang), false);
-    const k = `${doc.ref}\u0001${key}\u0001${lang}`;
+    const k = `${ref}\u0001${key}\u0001${lang}`;
     if (!inflight.has(k)) {
       inflight.set(k, (async () => {
-        const text = kb.sectionChunks(doc, section).map((c) => c.text).join('\n\n');
-        const res = await provider.chat({ messages: suggestPrompt({ lang, title: doc.title, section: key, text }), maxTokens: 160, reasoning: 'none', temperature: 0.5 });
+        const text = parts.length ? parts.map((c) => c.text).join('\n\n') : html.text;
+        const res = await provider.chat({ messages: suggestPrompt({ lang, title: doc ? doc.title : html.title, section: key, text }), maxTokens: 200, reasoning: 'none', temperature: 0.5 });
         record('suggest', scope, null, res, s.multiplier);
         const qs = parseQuestions(res.content);
-        if (qs.length >= 2) P('INSERT OR REPLACE INTO ai_suggestions (path, section, lang, questions, created_at) VALUES (?,?,?,?,?)').run(doc.ref, key, lang, JSON.stringify(qs), app.now());
+        if (qs.length >= 2) P('INSERT OR REPLACE INTO ai_suggestions (path, section, lang, questions, created_at) VALUES (?,?,?,?,?)').run(ref, key, lang, JSON.stringify(qs), app.now());
         return qs;
       })().finally(() => inflight.delete(k)));
     }

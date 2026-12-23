@@ -375,6 +375,36 @@ export class KnowledgeBase {
   }
 
   /**
+   * A section of ANY built page read straight from its HTML (pages in the 26 other languages have no `.md` twin in the
+   * index): { title, heading, text } when `section` is a real h1–h3 of that page, else null. Only existing files under the
+   * site folder, so a request cannot make the model read arbitrary text.
+   */
+  /** True when a built page exists at this path (any language), e.g. /ko/broker/exness. */
+  pageExists(path) {
+    const p = normPath(path);
+    if (!this.siteDir || p.includes('..') || !/^\/[a-z0-9/_-]*$/.test(p)) return false;
+    return existsSync(join(this.siteDir, p, 'index.html')) || existsSync(join(this.siteDir, p + '.html'));
+  }
+
+  pageHtmlSection(path, section) {
+    if (!this.siteDir || !section) return null;
+    const p = normPath(path);
+    if (p.includes('..') || !/^\/[a-z0-9/_-]*$/.test(p)) return null;
+    let raw = '';
+    for (const f of [join(this.siteDir, p, 'index.html'), join(this.siteDir, p + '.html')]) {
+      try { if (statSync(f).size < 3_000_000) { raw = readFileSync(f, 'utf8'); break; } } catch { /* next */ }
+    }
+    if (!raw) return null;
+    const doc = parseAppHtml(raw);
+    const s = fold(section).trim();
+    const hit = doc.sections.find((x) => x.heading && fold(x.heading).trim() === s)
+      || doc.sections.find((x) => x.heading && s.length > 3 && (fold(x.heading).includes(s) || s.includes(fold(x.heading))));
+    if (!hit) return null;
+    const title = doc.title.replace(/\s*[|·–-]\s*BackComTrader.*$/i, '');
+    return { title, heading: hit.heading, text: hit.text.slice(0, 4000), url: p };
+  }
+
+  /**
    * Best chunks for a question. opts: { scope, lang, staff, path, section, extra (older question), queries (rewrites), limit, maxChars }.
    * Returns [{ id, title, heading, text, url, source, page }].
    */

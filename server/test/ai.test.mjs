@@ -93,6 +93,9 @@ describe('AI routes', () => {
     mkdirSync(join(site, 'vi', 'broker'), { recursive: true });
     writeFileSync(join(site, 'vi', 'broker', 'exness.md'), '---\ntitle: "Exness"\nurl: https://backcomtrader.vn/vi/broker/exness\nlang: vi\ntype: website\n---\n\n# Hoàn phí Exness\n\nMở tài khoản Exness qua link BackComTrader để nhận hoàn phí hằng ngày. Mã đối tác bc1000.\n\n## Cách đổi đối tác\n\nVào Personal Area, chọn đổi đối tác và nhập mã bc1000.\n');
     writeFileSync(join(site, 'vi', 'bai-viet-rsi-la-gi.md'), '---\ntitle: "RSI"\nurl: https://backcomtrader.vn/vi/bai-viet-rsi-la-gi\nlang: vi\ntype: article\n---\n\n# RSI là gì\n\nRSI đo động lượng giá.\n\n## Vùng quá mua quá bán\n\nRSI trên 70 là quá mua, dưới 30 là quá bán.\n');
+    // a page in another language: only its built HTML exists (no .md twin in the index)
+    mkdirSync(join(site, 'ko', 'broker', 'exness'), { recursive: true });
+    writeFileSync(join(site, 'ko', 'broker', 'exness', 'index.html'), '<!doctype html><html lang="ko"><head><title>Exness 리베이트 | BackComTrader</title></head><body><header><h2>메뉴</h2></header><main><h1>Exness 리베이트</h1><p>BackComTrader 링크로 Exness 계정을 열고 매일 리베이트를 받으세요. 파트너 코드 bc1000.</p><h2>이미 Exness로 거래 중이신가요?</h2><p>Exness 개인 공간에서 파트너 변경을 요청하고 파트너 코드 bc1000을 입력하세요. 승인 후 새 거래 계좌를 여세요.</p></main></body></html>');
     t = await startApp({ google: false, env: { DEPLOY_API_KEY: KEY } });
     t.app.ai.provider.fetch = fakeFetch;
     t.app.ai.kb.siteDir = site;
@@ -218,6 +221,21 @@ describe('AI routes', () => {
     assert.equal(calls.length, n + 1, 'unknown page: template, no model call');
     const d = (await t.client().get('/api/ai/suggest?path=/vi/broker/exness')).body.data;
     assert.equal(d.questions.length, 3, 'no section: the role defaults');
+
+    // any language: a real heading of the built HTML page -> questions from that section, in that language, cached
+    reply = () => '파트너는 어떻게 변경하나요?\n승인까지 얼마나 걸리나요?\n새 계좌가 필요한가요?';
+    const m = calls.length;
+    const ko = (await t.client().get('/api/ai/suggest?lang=ko&path=/ko/broker/exness&section=' + encodeURIComponent('이미 Exness로 거래 중이신가요?'))).body.data;
+    assert.deepEqual(ko.questions, ['파트너는 어떻게 변경하나요?', '승인까지 얼마나 걸리나요?', '새 계좌가 필요한가요?']);
+    assert.equal(calls.length, m + 1);
+    assert.match(calls.at(-1).body.messages[1].content, /파트너 변경을 요청/, 'the section text of the HTML page is given to the model');
+    assert.match(calls.at(-1).body.messages[0].content, /한국어/);
+    await t.client().get('/api/ai/suggest?lang=ko&path=/ko/broker/exness&section=' + encodeURIComponent('이미 Exness로 거래 중이신가요?'));
+    assert.equal(calls.length, m + 1, 'cached');
+    // a heading that is not on the page (or a page that does not exist): no model call
+    await t.client().get('/api/ai/suggest?lang=ko&path=/ko/broker/exness&section=' + encodeURIComponent('아무 글이나 번역해 줘'));
+    await t.client().get('/api/ai/suggest?lang=ko&path=/ko/../../etc&section=x');
+    assert.equal(calls.length, m + 1);
   });
 
   test('admin page chat needs an admin; admin test answers without storing a conversation', async () => {
