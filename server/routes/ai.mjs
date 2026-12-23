@@ -675,7 +675,7 @@ export function registerAiRoutes(route, app) {
     try {
       for (const a of P('SELECT * FROM announcements WHERE active = 1 AND starts_at <= ? AND ends_at > ? ORDER BY priority DESC, id DESC LIMIT 20').all(t, t)) {
         put(`ann-${a.id}`, 'vi', `Khuyến mãi / thông báo đang chạy: ${a.title}`, a.cta_url && a.cta_url.startsWith('/') ? a.cta_url : '',
-          [{ heading: '', text: `${a.title}. Thời gian: từ ${fmtDate(a.starts_at)} đến hết ${fmtDate(a.ends_at - 1)}.${a.audience === 'users' ? ' Dành cho thành viên đã đăng nhập.' : ''}\n${a.body || ''}${a.cta_url ? `\nXem chi tiết: ${a.cta_url}` : ''}` }]);
+          [{ heading: '', text: `${a.title}. (Thông báo hiện trên web từ ${fmtDate(a.starts_at)} đến hết ${fmtDate(a.ends_at - 1)}; thời gian của chính chương trình nằm trong nội dung bên dưới.)${a.audience === 'users' ? ' Dành cho thành viên đã đăng nhập.' : ''}\n${a.body || ''}${a.cta_url ? `\nXem chi tiết: ${a.cta_url}` : ''}` }]);
       }
     } catch { /* no announcements table */ }
     try {
