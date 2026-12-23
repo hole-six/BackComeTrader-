@@ -339,7 +339,18 @@ Token và secret **không bao giờ** được in ra. Chạy lại bao nhiêu l�
 sinh), `TELEGRAM_ADMIN_CHAT_ID` (một hoặc nhiều id, phẩy ngăn cách). Tuỳ chọn khi phát triển trên máy: `TELEGRAM_MODE=polling`
 (bot tự hỏi Telegram, không cần webhook công khai). **Chi phí:** miễn phí.
 
-### 4.5 Kiểm tra
+### 4.5 Trả lời tự động cho tài khoản hỗ trợ
+
+Đặt `TELEGRAM_SUPPORT_USERNAME=SP_BackComTrader` cho dịch vụ API. Bật chế độ cho phép kết nối tài khoản của bot,
+rồi đăng nhập tài khoản hỗ trợ và cấp quyền trả lời cho bot trong **Cài đặt → Tự động hóa chat**. Chọn các chat khách
+hàng mà bot được phép xử lý. Khi kết nối mới, bot chờ lệnh kích hoạt trong chat riêng với tài khoản hỗ trợ.
+
+- `/vangmat` bật thủ công và `/online` tắt trả lời.
+- `/giohotro 08:00 18:00` trả lời ngoài khung giờ hỗ trợ hằng ngày đã chọn theo giờ Việt Nam.
+- `/chaokhach` chào khách kể cả khi nhân viên đang online.
+- `/trangthaihotro` xem chế độ đang chạy. Mỗi chat nhận tối đa một tin tự động trong 24 giờ.
+
+### 4.6 Kiểm tra
 
 1. `curl -s https://backcomtrader.vn/api/health` → `"telegram":"configured"`.
 2. /admin → **Tích Hợp & Khoá** → ô **Telegram Bot**: Token "Đã có", tên bot `@...`, Webhook "Đã đặt". Bấm **Gửi thử** →

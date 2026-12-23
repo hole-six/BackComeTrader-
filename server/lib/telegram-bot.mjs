@@ -18,13 +18,14 @@ import { fmt, num } from './money.mjs';
 import { json } from './api.mjs';
 import { tx } from './db.mjs';
 import { TelegramError } from './telegram.mjs';
+import { TelegramSupportReply, SUPPORT_REPLY_COMMANDS } from './telegram-support-reply.mjs';
 import { isLang, tplLang } from './langs.mjs';
 
 export const LINK_TTL_MS = 10 * 60 * 1000;
 const DAY = 86_400_000;
 const TOKEN_RE = /^[A-Za-z0-9_-]{16,64}$/;
 /** Updates the webhook asks for; index.mjs re-registers the webhook when this list changes. */
-export const UPDATES = ['message', 'callback_query', 'my_chat_member', 'chat_member'];
+export const UPDATES = ['message', 'callback_query', 'my_chat_member', 'chat_member', 'business_connection', 'business_message'];
 /** The only topic greetings go to (owner 2026-12-11), found by its name in the group's messages. */
 export const WELCOME_TOPIC = 'Hỏi Đáp - Buôn Chuyện';
 const fold = (v) => String(v || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -181,6 +182,7 @@ export class TelegramBot {
       metaSet: P('INSERT INTO telegram_meta (key, value, updated_at) VALUES (?,?,?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at'),
       user: P('SELECT * FROM users WHERE id = ?'),
     };
+    this.supportReply = new TelegramSupportReply(this);
   }
 
   get now() { return this.app.now(); }
@@ -429,6 +431,8 @@ export class TelegramBot {
       else if (update.callback_query) await this.onCallback(update.callback_query);
       else if (update.my_chat_member) { this.touch(update.my_chat_member.chat, update.my_chat_member.from); this.onBotMember(update.my_chat_member); }
       else if (update.chat_member) this.onChatMember(update.chat_member);
+      else if (update.business_connection) this.supportReply.connect(update.business_connection, id);
+      else if (update.business_message) await this.supportReply.reply(update.business_message);
     } catch (e) {
       this.log.error?.('[telegram] update failed:', e.message);
     }
@@ -624,6 +628,10 @@ export class TelegramBot {
     const [, cmd0, at, arg = ''] = m;
     if (at && this.tg.username && at.toLowerCase() !== this.tg.username.toLowerCase()) return; // addressed to another bot
     const cmd = cmd0.toLowerCase();
+    if (SUPPORT_REPLY_COMMANDS.has(cmd)) {
+      if (isPrivate) return this.supportReply.command(msg, cmd, arg.trim());
+      return;
+    }
     if (!isPrivate && (cmd === 'batptkt' || cmd === 'tatptkt')) {
       if (!this.ptktThread(msg) || this.limited(chat.chat_id, lang)) return;
       return this.ptktCommand(msg, cmd === 'batptkt');

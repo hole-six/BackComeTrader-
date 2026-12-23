@@ -84,6 +84,79 @@ describe('telegram: not configured', () => {
   });
 });
 
+test('connected support bot is scoped to the support account and supports all three reply modes', async (context) => {
+  const tg = await startMockTelegram();
+  context.after(() => tg.close());
+  const t = await startApp({ google: false, env: {
+    TELEGRAM_BOT_TOKEN: TOKEN, TELEGRAM_WEBHOOK_SECRET: SECRET, TELEGRAM_BOT_USERNAME: 'backcomtrader_bot',
+    TELEGRAM_API_BASE: tg.base, TELEGRAM_SUPPORT_USERNAME: '@SP_BackComTrader',
+  } });
+  context.after(() => t.close());
+  const owner = { id: 9009, username: 'SP_BackComTrader', is_bot: false };
+  const other = { id: 9010, username: 'unrelated_user', is_bot: false };
+  let updateId = 0;
+  const hook = async fields => {
+    const r = await t.client().req('POST', `/api/telegram/webhook/${PATH}`, {
+      json: { update_id: ++updateId, ...fields }, origin: false, headers: { 'X-Telegram-Bot-Api-Secret-Token': SECRET },
+    });
+    assert.equal(r.status, 200);
+  };
+  const connect = (user, id, allowed = true) => hook({
+    business_connection: { id, user, is_enabled: allowed, rights: { can_reply: allowed } },
+  });
+  const command = (text, from = owner) => hook({ message: { text, from, chat: { id: from.id, type: 'private' } } });
+  const customer = (id, connection = 'support', extra = {}) => hook({
+    business_message: {
+      business_connection_id: connection, from: { id }, chat: { id, type: 'private' },
+      date: t.clock.t / 1000, text: 'Chào anh', ...extra,
+    },
+  });
+  const sent = () => tg.sent().filter(call => call.params.business_connection_id);
+
+  await connect(other, 'unrelated');
+  await command('/vangmat', other);
+  await customer(61, 'unrelated');
+  await connect(owner, 'support');
+  await customer(61);
+  assert.equal(sent().length, 0);
+
+  await command('/vangmat');
+  await Promise.all([customer(61), customer(61)]);
+  await customer(62, 'unrelated');
+  await customer(owner.id);
+  await customer(63, 'support', { from: { id: 63, is_bot: true } });
+  assert.equal(sent().length, 1);
+  assert.equal(sent()[0].params.business_connection_id, 'support');
+  assert.equal(sent()[0].params.chat_id, '61');
+  assert.equal(sent()[0].params.parse_mode, undefined);
+  assert.match(sent()[0].params.text, /082-601-6666/);
+  await command('/online');
+  await customer(64);
+  assert.equal(sent().length, 1);
+
+  await command('/giohotro 08:00 18:00');
+  await customer(65); // 10:00 in Vietnam
+  assert.equal(sent().length, 1);
+  t.advance(9 * 3600000);
+  await customer(65, 'support', { text: undefined, sticker: {} });
+  assert.equal(sent().length, 2);
+  await command('/giohotro 18:00 08:00'); // night shift, 19:00 is open
+  await customer(66);
+  assert.equal(sent().length, 2);
+  await command('/chaokhach');
+  await customer(66);
+  await customer(67, 'support', { date: t.clock.t / 1000 - 600 });
+  assert.equal(sent().length, 3);
+  await command('/trangthaihotro');
+  assert.match(tg.last(owner.id).text, /Luôn chào/);
+
+  await connect(owner, 'support', false);
+  await customer(68);
+  await connect(owner, 'reconnected');
+  await customer(68, 'reconnected');
+  assert.equal(sent().length, 3);
+});
+
 describe('telegram bot', () => {
   let t, tg, alice, root, aliceId, exnessId, xmId;
   let upd = 1000;
