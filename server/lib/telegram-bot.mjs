@@ -45,6 +45,7 @@ export const TYPE_CATEGORY = {
   withdraw_pending: 'withdraw', transaction_approved: 'withdraw', transaction_rejected: 'withdraw', transaction_completed: 'withdraw',
   exchange_approved: 'account', exchange_rejected: 'account', forex_approved: 'account', forex_rejected: 'account', forex_detected: 'account',
   wallet_verified: 'account', wallet_rejected: 'account', bot_ea_approved: 'account', bot_ea_rejected: 'account',
+  ecosystem_reminder: 'account', ecosystem_paused: 'account', ecosystem_resumed: 'account',
   ticket_reply: 'ticket',
   reward: 'reward',
   announcement: 'announcement',

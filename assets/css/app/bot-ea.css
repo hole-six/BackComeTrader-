@@ -61,6 +61,8 @@
 .be-cond[data-state=rejected] .be-cond-d { color: #FF8A8A; }
 .be-result { margin-top: .875rem !important; font-size: .875rem; font-weight: 700; color: var(--ap-g300); }
 .be[data-state=unlocked] .be-result { color: var(--ap-pt); }
+.be-paused { margin-top: .875rem; display: grid; gap: .75rem; }
+.be-paused[hidden] { display: none; }
 .be-err { margin-top: .75rem; display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; font-size: .8125rem; color: #FF8A8A; }
 
 /* ------------------------------------------------------------------ the two ways */

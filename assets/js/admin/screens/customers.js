@@ -4,6 +4,7 @@ import { $, $$, esc, L, lang, uiLang, tr, fmt, cents, adminHref, countryName, fl
 import { api, listOf, errText, requestId } from '../api.js';
 import { navLabel } from '../routes.js';
 import { isSupportedVenue, cryptoOn } from '../venues.js';
+import { holdBadge, holdText, remindCustomer, pauseCustomer, resumeCustomer } from '../hold.js';
 import { icon, pageHeader, card, kpi, badge, tag, empty, errorBox, toast, toastErr, confirm, openDialog, formDialog, fieldsHtml, readFields, wireFields, showErrors, otpBlock, wireOtp, DataTable, tabsHtml, chipsHtml, selectHtml, searchHtml, userCell, exCell, exLogo, copyBtn, spark, hbars, money, loading } from '../ui.js';
 
 // venue pickers list only the offered brokers (Supported brokers: src/config/brokers.mjs via assets/js/admin/venues.js)
@@ -133,8 +134,9 @@ async function userDetail(u0, table, startEditing = false) {
 <dt>${L('Đào tạo đối tác', 'Partner training')}</dt><dd>${allowed(detail.training)}</dd>
 <dt>${L('Quyền đặc biệt', 'Special access')}</dt><dd>${grantText(detail.grant)}</dd>
 <dt>${L('Yêu cầu IB', 'IB request')}</dt><dd>${detail.ib_status ? badge(detail.ib_status) : L('Chưa gửi', 'None submitted')}</dd>
+<dt>${L('Không giao dịch', 'Not trading')}</dt><dd>${holdBadge(detail.hold) || (detail.qualifies ? badge('approved', L('Đang mở', 'Open'), 'success') : '—')} <span class="ad-xs ad-muted">${holdText(detail.hold)}</span></dd>
 </dl>
-<div class="ad-row" style="gap:.5rem;flex-wrap:wrap"><button type="button" class="ad-btn-2" data-grant>${icon('shieldCheck')}${detail.grant ? L('Sửa quyền đặc biệt', 'Edit special access') : L('Cấp quyền đặc biệt', 'Grant special access')}</button>${detail.grant ? `<button type="button" class="ad-btn-2" data-grant-off>${L('Thu hồi', 'Revoke')}</button>` : ''}</div>
+<div class="ad-row" style="gap:.5rem;flex-wrap:wrap"><button type="button" class="ad-btn-2" data-grant>${icon('shieldCheck')}${detail.grant ? L('Sửa quyền đặc biệt', 'Edit special access') : L('Cấp quyền đặc biệt', 'Grant special access')}</button>${detail.grant ? `<button type="button" class="ad-btn-2" data-grant-off>${L('Thu hồi', 'Revoke')}</button>` : ''}${detail.hold && detail.hold.paused ? `<button type="button" class="ad-btn-2" data-hold="resume">${icon('unlock')}${L('Mở lại quyền lợi', 'Reopen perks')}</button>` : detail.qualifies ? `<button type="button" class="ad-btn-2" data-hold="remind">${icon('mail')}${L('Nhắc không giao dịch', 'Remind: no trades')}</button><button type="button" class="ad-btn-danger" data-hold="pause">${icon('lock')}${L('Tạm khoá quyền lợi', 'Pause perks')}</button>` : ''}</div>
 ${detail.email_verified ? '' : `<p class="ad-xs ad-muted">${L('Khách chưa xác minh email: quyền chỉ có hiệu lực sau khi khách xác minh.', 'E-mail not verified yet: the access works once the customer verifies it.')}</p>`}
 <h3>${L('Tài khoản sàn', 'Broker accounts')}</h3>
 ${detail.accounts.length ? `<ul>${detail.accounts.map((account) => `<li>${esc(account.name)} · ${esc(account.account)} · ${badge(account.status)} · ${fmt.usdt(account.rebate_earned_cents)}</li>`).join('')}</ul>` : `<p class="ad-muted">${L('Khách chưa liên kết tài khoản sàn.', 'The customer has no linked broker account.')}</p>`}
@@ -179,6 +181,13 @@ ${detail.tickets.length ? `<ul>${detail.tickets.map((ticket) => `<li><a class="a
     }
     if (e.target.closest('[data-grant-off]')) {
       if (await confirm({ title: L('Thu hồi quyền đặc biệt?', 'Revoke special access?'), desc: L('Khách sẽ chỉ còn các quyền theo tài khoản sàn / IB đã duyệt.', 'The customer keeps only what their approved broker / IB accounts give.'), tone: 'danger', confirmLabel: L('Thu hồi', 'Revoke'), run: () => api.del(`/api/admin/users/${u.id}/access-grant`) })) { toast(L('Đã thu hồi', 'Revoked')); await reload(); }
+      return;
+    }
+    const hb = e.target.closest('[data-hold]');
+    if (hb) {
+      const h = detailRef.v?.hold || null; const opt = { botEaAccount: detailRef.v?.bot_ea_account || null };
+      const done = hb.dataset.hold === 'remind' ? await remindCustomer(u, h) : hb.dataset.hold === 'pause' ? await pauseCustomer(u, h, opt) : await resumeCustomer(u, h, opt);
+      if (done) await reload();
       return;
     }
     if (e.target.closest('[data-customer-nav]')) d.close();

@@ -281,4 +281,90 @@ describe('Bot EA partner gate', () => {
     assert.equal((await send(alice, { account: '55667790', ack: true })).status, 201, 'the user can send a new account after a revoke');
     assert.equal((await patch(admin, { status: 'active' })).status, 409, 'the older row is superseded or taken');
   });
+
+  test('inactive customer: listed with the last trading day, reminded by mail, paused by hand, asks back, reopened', async () => {
+    const DAY = 86_400_000;
+    const day = (ms) => new Date(ms + 7 * 3_600_000).toISOString().slice(0, 10);
+    const aliceId = t.app.db.prepare("SELECT id FROM users WHERE email = 'alice@example.com'").get().id;
+    const bobId = t.app.db.prepare("SELECT id FROM users WHERE email = 'bob@example.com'").get().id;
+    const trade = (ms, lots) => t.app.db.prepare(`INSERT INTO affiliate_data (exchange_id, user_id, uid, lots, period_from, period_to, source, created_at)
+      VALUES (?,?,?,?,?,?, 'api', ?)`).run(exnessId, aliceId, '7701234', lots, day(ms), day(ms), ms);
+    trade(t.app.now(), 1.5);
+    const list = async (q = {}) => (await admin.get('/api/admin/bot-ea/inactive?' + new URLSearchParams(q))).body.data;
+    assert.equal((await alice.get('/api/admin/bot-ea/inactive')).status, 403);
+    assert.ok(!(await list()).users.some((r) => r.user.id === aliceId), 'traded today: not idle');
+
+    t.advance(40 * DAY);
+    let d = await list({ days: 30 });
+    const row = d.users.find((r) => r.user.id === aliceId);
+    assert.ok(row, 'idle for 40 days');
+    assert.ok(row.idle_days >= 39 && row.idle_days <= 40, String(row.idle_days));
+    assert.equal(row.lots_30, 0);
+    assert.equal(row.lots_60, 1.5);
+    assert.equal(row.accounts[0].account, '7701234');
+    assert.ok(!(await list({ days: 60 })).users.some((r) => r.user.id === aliceId), '60-day filter');
+    assert.equal(d.data_until.exness, day(t.app.now() - 40 * DAY));
+
+    // reminders: by hand, at most one a day, mailed even with e-mail notifications off; no lots or amounts in it
+    const remind = (id = aliceId) => admin.post(`/api/admin/users/${id}/ecosystem/remind`, {});
+    assert.equal((await alice.post(`/api/admin/users/${aliceId}/ecosystem/remind`, {})).status, 403);
+    const n0 = (await t.mails()).length;
+    const r1 = await remind();
+    assert.equal(r1.status, 200, JSON.stringify(r1.body));
+    assert.equal(r1.body.data.reminders, 1);
+    const mail = (await t.mails()).slice(n0).find((m) => m.to === 'alice@example.com');
+    assert.ok(mail && /Nhắc nhở/.test(mail.subject), 'reminder mailed');
+    assert.match(mail.text, /40 ngày|39 ngày/);
+    assert.ok(!/lot|forex|\$/i.test(mail.text), 'no lots, amounts or "forex" in the customer mail');
+    assert.equal((await alice.get('/api/user/notifications')).body.data[0].type, 'ecosystem_reminder');
+    assert.equal((await remind()).status, 409, 'once a day');
+    t.advance(DAY + 1000);
+    assert.equal((await remind()).body.data.reminders, 2);
+    assert.equal((await alice.get('/api/user/bot-ea')).body.data.eligible, true, 'reminders alone change nothing');
+
+    // pause: every perk closes (Bot EA, resources, training), the customer is told, the eligible list drops them
+    assert.equal((await bob.post('/api/user/bot-ea/resume-request', {})).status, 409, 'not paused');
+    const n1 = (await t.mails()).length;
+    const p = await admin.post(`/api/admin/users/${aliceId}/ecosystem/pause`, { reason: 'Nhắc 2 lần không phản hồi' });
+    assert.equal(p.status, 200, JSON.stringify(p.body));
+    assert.equal((await admin.post(`/api/admin/users/${aliceId}/ecosystem/pause`, {})).status, 409);
+    assert.equal((await remind()).status, 409, 'no reminders while paused');
+    const pausedMail = (await t.mails()).slice(n1).find((m) => m.to === 'alice@example.com');
+    assert.ok(pausedMail && !pausedMail.text.includes('Nhắc 2 lần'), 'the internal note never reaches the customer');
+    const me = (await alice.get('/api/user/bot-ea')).body.data;
+    assert.equal(me.eligible, false);
+    assert.ok(me.paused && me.paused.paused_at);
+    assert.ok(!('telegram_url' in me) && !('activation' in me));
+    assert.equal((await alice.get('/api/auth/resource')).status, 403, 'resources closed');
+    assert.ok(!(await admin.get('/api/admin/bot-ea/eligible?per_page=100')).body.data.users.some((u) => u.id === aliceId));
+    const detail = (await admin.get(`/api/admin/users/${aliceId}`)).body.data.service;
+    assert.equal(detail.resources, false);
+    assert.equal(detail.hold.paused, true);
+    assert.equal(detail.qualifies, true);
+    d = await list({ view: 'paused' });
+    assert.equal(d.counts.paused, 1);
+    assert.equal(d.users[0].hold.pause_reason, 'Nhắc 2 lần không phản hồi');
+
+    // the customer trades again and asks back (once a day); the admin sees it and reopens
+    trade(t.app.now(), 0.4);
+    assert.equal((await alice.post('/api/user/bot-ea/resume-request', { account: 'x y' })).status, 422);
+    const rq = await alice.post('/api/user/bot-ea/resume-request', { account: '7701234' });
+    assert.equal(rq.status, 201, JSON.stringify(rq.body));
+    assert.equal((await alice.post('/api/user/bot-ea/resume-request', {})).status, 409, 'already asked today');
+    d = await list({ view: 'paused' });
+    assert.equal(d.counts.resume_requested, 1);
+    assert.equal(d.users[0].hold.resume_note, 'MT4/MT5 7701234');
+    assert.equal(d.users[0].traded_since_pause, true);
+    assert.ok(t.app.botEa.pendingCount() >= 1, 'counted in the admin to-do badge');
+    assert.equal((await admin.post(`/api/admin/users/${bobId}/ecosystem/resume`, {})).status, 409, 'bob was never paused');
+    const rs = await admin.post(`/api/admin/users/${aliceId}/ecosystem/resume`, {});
+    assert.equal(rs.status, 200, JSON.stringify(rs.body));
+    assert.equal(rs.body.data.paused, false);
+    assert.equal(rs.body.data.reminders, 0);
+    assert.equal((await alice.get('/api/user/bot-ea')).body.data.eligible, true);
+    assert.equal((await alice.get('/api/user/notifications')).body.data[0].type, 'ecosystem_resumed');
+    for (const a of ['ecosystem.remind', 'ecosystem.pause', 'ecosystem.resume_request', 'ecosystem.resume']) {
+      assert.ok(t.app.db.prepare('SELECT 1 FROM audit_log WHERE action = ?').get(a), a);
+    }
+  });
 });

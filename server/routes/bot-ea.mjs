@@ -116,6 +116,20 @@ export function registerBotEaRoutes(route, app) {
     created_at INTEGER NOT NULL,
     updated_at INTEGER NOT NULL
   )`);
+  // Inactive customers (owner + team 2026-12-24): an admin who sees that a customer no longer trades reminds them by
+  // e-mail (2–3 times), and only then pauses all their perks by hand. Nothing is automatic. One row per user.
+  db.exec(`CREATE TABLE IF NOT EXISTS ecosystem_holds (
+    user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    reminders INTEGER NOT NULL DEFAULT 0,
+    last_reminded_at INTEGER,
+    paused_at INTEGER,
+    paused_by INTEGER,
+    pause_reason TEXT,
+    resume_requested_at INTEGER,
+    resume_note TEXT,
+    resumed_at INTEGER,
+    updated_at INTEGER NOT NULL
+  )`);
   const log = (ctx, actor, action, targetId, payload) => audit.log(actor, action, { targetType: 'bot_ea_ib_request', targetId, payload, ip: ctx.ip });
 
   /** Brokers that count (the fixed partner list, while BackComTrader offers them). Slugs are constants: safe to inline. */
@@ -158,7 +172,15 @@ export function registerBotEaRoutes(route, app) {
   const grantShape = (g) => (g ? { customer: Boolean(g.customer), partner: Boolean(g.partner), expires_at: iso(g.expires_at), note: g.note,
     active: (g.customer || g.partner) && (!g.expires_at || g.expires_at > app.now()), granted_by: g.granted_by, updated_at: iso(g.updated_at) } : null);
 
-  /** Eligibility of one user. */
+  const holdRow = (userId) => P('SELECT * FROM ecosystem_holds WHERE user_id = ?').get(userId) || null;
+  const holdShape = (h) => (h ? {
+    paused: Boolean(h.paused_at), paused_at: iso(h.paused_at), pause_reason: h.pause_reason || null,
+    reminders: h.reminders, last_reminded_at: iso(h.last_reminded_at),
+    resume_requested_at: iso(h.resume_requested_at), resume_note: h.resume_note || null, resumed_at: iso(h.resumed_at),
+  } : null);
+  const isPaused = (userId) => Boolean(P('SELECT 1 FROM ecosystem_holds WHERE user_id = ? AND paused_at IS NOT NULL').get(userId));
+
+  /** Eligibility of one user. A paused user keeps the reasons (so the admin sees why they qualify) but is not eligible. */
   function eligibility(userId) {
     const brokers = P(`SELECT * FROM (${BROKER_LINKS()}) WHERE user_id = ?`).all(userId);
     const requests = latestIbRows(userId).sort((a, b) => b.id - a.id);
@@ -174,7 +196,9 @@ export function registerBotEaRoutes(route, app) {
       brokerApproved.push({ broker: b.slug, name: b.name, account: b.account_number || b.uid });
     }
     const granted = grantOf(userId);
-    return { eligible: brokerApproved.length > 0 || ibApproved || Boolean(granted), reasons: { broker_approved: brokerApproved, ib_approved: ibApproved, granted }, ib, requests };
+    const qualifies = brokerApproved.length > 0 || ibApproved || Boolean(granted);
+    const paused = isPaused(userId);
+    return { eligible: qualifies && !paused, qualifies, paused, reasons: { broker_approved: brokerApproved, ib_approved: ibApproved, granted }, ib, requests };
   }
   const telegramUrl = () => {
     const v = settings.get(BOT_EA_SETTING) || {};
@@ -183,10 +207,13 @@ export function registerBotEaRoutes(route, app) {
   app.botEa = {
     eligibility, telegramUrl,
     resourceAccess: (u) => Boolean(u?.email_verified_at && (app.roles.can(u, 'settings.write') || eligibility(u.id).eligible)),
-    trainingAccess: (u) => Boolean(u?.email_verified_at && (app.roles.can(u, 'settings.write') || latestIbRows(u.id).some((request) => request.status === 'approved') || Boolean(grantOf(u.id)?.partner))),
+    trainingAccess: (u) => Boolean(u?.email_verified_at && (app.roles.can(u, 'settings.write')
+      || (!isPaused(u.id) && (latestIbRows(u.id).some((request) => request.status === 'approved') || Boolean(grantOf(u.id)?.partner))))),
     grant: (userId) => grantShape(P('SELECT * FROM access_grants g WHERE g.user_id = ?').get(userId)),
+    hold: (userId) => holdShape(holdRow(userId)),
     pendingCount: () => P(`SELECT COUNT(*) AS n FROM bot_ea_ib_requests WHERE status = 'pending'`).get().n
-      + P(`SELECT COUNT(*) AS n FROM bot_ea_activations WHERE status = 'pending'`).get().n,
+      + P(`SELECT COUNT(*) AS n FROM bot_ea_activations WHERE status = 'pending'`).get().n
+      + P('SELECT COUNT(*) AS n FROM ecosystem_holds WHERE paused_at IS NOT NULL AND resume_requested_at IS NOT NULL').get().n,
   };
 
   // ============================================================================================== user
@@ -201,8 +228,35 @@ export function registerBotEaRoutes(route, app) {
     if (e.eligible) out.activation = actShape(latestAct(u.id));
     // The group link is the reward: only eligible users ever receive it.
     if (e.eligible) out.telegram_url = telegramUrl();
+    if (e.paused) { const h = holdRow(u.id); out.paused = { paused_at: iso(h.paused_at), resume_requested_at: iso(h.resume_requested_at) }; }
     ctx.res.setHeader('Cache-Control', 'no-store');
     ok(ctx.res, out);
+  });
+
+  // A paused customer who trades again asks for the perks back (an admin checks the trading and presses "Mở lại").
+  route('POST', '/api/user/bot-ea/resume-request', async (ctx) => {
+    const u = requireVerified(ctx);
+    limit(app, 'botea-resume:' + u.id, 5, HOUR);
+    const b = await body(ctx);
+    const h = holdRow(u.id);
+    if (!h || !h.paused_at) throw new HttpError(409, 'not_paused');
+    const account = str(b.account).replace(/\s+/g, '').slice(0, 64);
+    if (account && !IB_ACCOUNT_RE.test(account)) throw new HttpError(422, 'validation_failed', { errors: { account: ['invalid'] } });
+    const note = str(b.note).slice(0, 500);
+    const t = app.now();
+    if (h.resume_requested_at && t - h.resume_requested_at < 24 * HOUR) throw new HttpError(409, 'resume_requested', { data: { resume_requested_at: iso(h.resume_requested_at) } });
+    const text = [account && `MT4/MT5 ${account}`, note].filter(Boolean).join(' · ') || null;
+    P('UPDATE ecosystem_holds SET resume_requested_at = ?, resume_note = ?, updated_at = ? WHERE user_id = ?').run(t, text, t, u.id);
+    audit.log(u, 'ecosystem.resume_request', { targetType: 'user', targetId: u.id, payload: { note: text }, ip: ctx.ip });
+    const who = `${u.name || '—'} · ${u.email}`;
+    notifier.admin(`Khách xin mở lại quyền lợi (đã giao dịch lại): ${who}${text ? ` · ${text}` : ''}`);
+    notifier.ownerMail(`[BackComTrader] Khách xin mở lại quyền lợi: ${String(u.name || u.email).slice(0, 60)}`, [
+      'Một khách đang bị tạm khoá quyền lợi vì không giao dịch báo đã giao dịch lại và xin mở lại.',
+      `Khách: ${who} (ID ${u.id})`,
+      text ? `Khách ghi: ${text}` : '',
+      'Kiểm tra giao dịch mới của khách, rồi bấm "Mở lại" ở Bot EA → Không giao dịch.',
+    ].filter(Boolean).join('\n\n'), { ctaUrl: `${origin}/admin/bot-ea?view=inactive`, ctaLabel: 'Mở danh sách khách không giao dịch', replyTo: u.email });
+    ok(ctx.res, { resume_requested_at: iso(t) }, 'created', 201);
   });
 
   route('POST', '/api/user/bot-ea/ib-request', async (ctx) => {
@@ -385,9 +439,11 @@ export function registerBotEaRoutes(route, app) {
   });
 
   // A linked trading account or an approved latest IB request for any broker unlocks Bot EA.
-  const ELIGIBLE_IDS = () => `SELECT user_id FROM (${BROKER_LINKS()})
+  // A paused user (inactive customer) is not eligible.
+  const ELIGIBLE_IDS = () => `SELECT user_id FROM (SELECT user_id FROM (${BROKER_LINKS()})
     UNION SELECT r.user_id FROM bot_ea_ib_requests r WHERE r.status = 'approved' AND r.id = (SELECT MAX(id) FROM bot_ea_ib_requests WHERE user_id = r.user_id AND broker = r.broker)
-    UNION SELECT g.user_id FROM access_grants g WHERE ${ACTIVE_GRANT.replace('?', String(Math.floor(app.now())))}`;
+    UNION SELECT g.user_id FROM access_grants g WHERE ${ACTIVE_GRANT.replace('?', String(Math.floor(app.now())))})
+    WHERE user_id NOT IN (SELECT user_id FROM ecosystem_holds WHERE paused_at IS NOT NULL)`;
   const eligibleCount = () => P(`SELECT COUNT(*) AS n FROM (${ELIGIBLE_IDS()})`).get().n;
   route('GET', '/api/admin/bot-ea/eligible', (ctx) => {
     requireAdmin(app, ctx, 'links.read');
@@ -403,6 +459,149 @@ export function registerBotEaRoutes(route, app) {
       users: rows.map((x) => { const e = eligibility(x.id); return { id: x.id, name: x.name, email: x.email, created_at: iso(x.created_at), reasons: e.reasons, ib_request: ibShape(e.ib) }; }),
       pagination: pageInfo(total, page, perPage, rows.length),
     });
+  });
+
+  // ============================================================================================== inactive customers
+  // Customers whose perks come from an approved broker account, with their last trading day (affiliate_data: the
+  // Exness API writes one row per account and day; XM / Vantage rows come from report imports) and the hold state.
+  // Lots are shown to admins only (docs/DECISIONS.md: no lots or amounts to customers).
+  const DAY_MS = 24 * HOUR;
+  const VN_MS = 7 * HOUR;
+  const vnDay = (ms) => new Date(ms + VN_MS).toISOString().slice(0, 10);
+  const dayEnd = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || '')); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3] + 1) - VN_MS : null; };
+  const r2 = (n) => Math.round((Number(n) || 0) * 100) / 100;
+  function inactiveRows() {
+    const now = app.now();
+    const links = P(`SELECT * FROM (${BROKER_LINKS()})`).all();
+    const holds = new Map(P('SELECT * FROM ecosystem_holds').all().map((h) => [h.user_id, h]));
+    const ids = new Set(links.map((l) => l.user_id));
+    for (const [id, h] of holds) if (h.paused_at) ids.add(id);
+    if (!ids.size) return { rows: [], data_until: {} };
+    const stats = new Map(P(`SELECT user_id, MAX(period_to) AS last_trade,
+        SUM(CASE WHEN period_to >= ? THEN lots ELSE 0 END) AS lots_30, SUM(CASE WHEN period_to >= ? THEN lots ELSE 0 END) AS lots_60
+      FROM affiliate_data WHERE user_id IS NOT NULL AND (lots > 0 OR trading_volume > 0 OR fee_profit_cents > 0) GROUP BY user_id`)
+      .all(vnDay(now - 30 * DAY_MS), vnDay(now - 60 * DAY_MS)).map((s) => [s.user_id, s]));
+    const acts = new Map(P(`SELECT user_id, account FROM bot_ea_activations WHERE status = 'active'`).all().map((a) => [a.user_id, a.account]));
+    const people = new Map(P(`SELECT id, name, email, status FROM users WHERE id IN (${[...ids].map(Number).join(',')})`).all().map((u) => [u.id, u]));
+    const byUser = new Map();
+    for (const l of links) {
+      const x = byUser.get(l.user_id) || { accounts: [], approved_at: null, seen: new Set() };
+      const key = `${l.slug}:${l.uid}`;
+      if (!x.seen.has(key)) { x.seen.add(key); x.accounts.push({ broker: l.slug, name: l.name, account: l.account_number || l.uid }); }
+      if (l.decided_at && (!x.approved_at || l.decided_at < x.approved_at)) x.approved_at = l.decided_at;
+      byUser.set(l.user_id, x);
+    }
+    const rows = [];
+    for (const id of ids) {
+      const u = people.get(id);
+      if (!u || u.status === 'deleted') continue;
+      const x = byUser.get(id) || { accounts: [], approved_at: null };
+      const s = stats.get(id);
+      const h = holds.get(id) || null;
+      const lastEnd = s ? dayEnd(s.last_trade) : null;
+      const base = Math.max(lastEnd || 0, x.approved_at || 0) || null;
+      rows.push({
+        user: { id, name: u.name, email: u.email }, accounts: x.accounts, approved_at: iso(x.approved_at),
+        last_trade: s ? s.last_trade : null, idle_days: base ? Math.max(0, Math.floor((now - base) / DAY_MS)) : null,
+        lots_30: r2(s?.lots_30), lots_60: r2(s?.lots_60),
+        traded_since_reminder: Boolean(h?.last_reminded_at && lastEnd && lastEnd > h.last_reminded_at),
+        traded_since_pause: Boolean(h?.paused_at && lastEnd && lastEnd > h.paused_at),
+        bot_ea_account: acts.get(id) || null,
+        hold: holdShape(h),
+      });
+    }
+    const data_until = Object.fromEntries(P(`SELECT e.slug, MAX(a.period_to) AS until FROM affiliate_data a JOIN exchanges e ON e.id = a.exchange_id
+      WHERE e.slug IN ${inList()} GROUP BY e.slug`).all().map((r) => [r.slug, r.until]));
+    return { rows, data_until };
+  }
+
+  route('GET', '/api/admin/bot-ea/inactive', (ctx) => {
+    requireAdmin(app, ctx, 'links.read');
+    const q = ctx.url.searchParams;
+    const days = Math.min(365, Math.max(7, int(q.get('days')) || 30));
+    const view = ['idle', 'paused', 'all'].includes(q.get('view')) ? q.get('view') : 'idle';
+    const s = str(q.get('search')).toLowerCase();
+    const { rows, data_until } = inactiveRows();
+    const idle = (r) => !r.hold?.paused && r.idle_days != null && r.idle_days >= days;
+    const counts = { idle: rows.filter(idle).length, paused: rows.filter((r) => r.hold?.paused).length,
+      resume_requested: rows.filter((r) => r.hold?.paused && r.hold.resume_requested_at).length, all: rows.length };
+    let list = rows.filter(view === 'idle' ? idle : view === 'paused' ? (r) => r.hold?.paused : () => true);
+    if (s) list = list.filter((r) => `${r.user.name || ''} ${r.user.email} ${r.accounts.map((a) => a.account).join(' ')}`.toLowerCase().includes(s));
+    list.sort(view === 'paused'
+      ? (a, b) => Number(Boolean(b.hold.resume_requested_at)) - Number(Boolean(a.hold.resume_requested_at)) || String(b.hold.paused_at).localeCompare(String(a.hold.paused_at))
+      : (a, b) => (b.idle_days ?? -1) - (a.idle_days ?? -1) || b.user.id - a.user.id);
+    const { page, perPage, offset } = pageParams(q, { perPage: 20 });
+    const pageRows = list.slice(offset, offset + perPage);
+    ok(ctx.res, { users: pageRows, pagination: pageInfo(list.length, page, perPage, pageRows.length), counts, days, data_until, sheet_url: sheetUrl() });
+  });
+
+  const PERKS = { vi: 'Bot EA, indicator và tài nguyên', en: 'the Bot EA, indicators and resources' };
+  const holdMail = (u, type, subject, msg) => {
+    const en = tplLang(u.locale) === 'en';
+    notifier.user(u, type, msg, {
+      link: '/app/bot-ea', force: true,
+      mail: { template: 'generic', data: { subject, title: subject, body: msg, ctaUrl: `${origin}${en ? '' : '/vi'}/app/bot-ea`, ctaLabel: en ? 'Open the Bot EA page' : 'Mở trang Bot EA' } },
+    });
+  };
+  const upsertHold = (userId, t) => P('INSERT INTO ecosystem_holds (user_id, updated_at) VALUES (?, ?) ON CONFLICT(user_id) DO NOTHING').run(userId, t);
+  const holdUser = (ctx) => { const u = users.byId(idParam(ctx)); if (!u) throw new HttpError(404, 'not_found'); return u; };
+
+  route('POST', '/api/admin/users/:id/ecosystem/remind', async (ctx) => {
+    const me = requireAdmin(app, ctx, 'links.decide');
+    const u = holdUser(ctx);
+    const h = holdRow(u.id);
+    const t = app.now();
+    if (h?.paused_at) throw new HttpError(409, 'paused');
+    if (h?.last_reminded_at && t - h.last_reminded_at < DAY_MS) throw new HttpError(409, 'reminded_recently', { data: { last_reminded_at: iso(h.last_reminded_at) } });
+    const row = inactiveRows().rows.find((r) => r.user.id === u.id);
+    const n = row?.idle_days;
+    const en = tplLang(u.locale) === 'en';
+    const when = n ? (en ? `in the last ${n} days` : `trong ${n} ngày gần đây`) : (en ? 'recently' : 'trong thời gian gần đây');
+    const msg = en
+      ? `The trading account you linked to BackComTrader has had no trades ${when}. ${PERKS.en[0].toUpperCase() + PERKS.en.slice(1)} are for customers who trade through BackComTrader. If you are still trading, check in the app that the right account is linked. If the account stays inactive, these perks will be paused; you can ask to reopen them in the app as soon as you trade again.`
+      : `Tài khoản giao dịch bạn liên kết với BackComTrader chưa phát sinh giao dịch ${when}. ${PERKS.vi} dành cho khách đang giao dịch qua BackComTrader. Nếu bạn vẫn đang giao dịch, hãy kiểm tra trong App xem đã liên kết đúng tài khoản chưa. Nếu tài khoản tiếp tục không có giao dịch, các quyền lợi này sẽ được tạm khoá; khi giao dịch trở lại, bạn xin mở lại ngay trong App.`;
+    holdMail(u, 'ecosystem_reminder', en ? 'Reminder: no recent trades on your linked account' : 'Nhắc nhở: tài khoản giao dịch chưa có giao dịch mới', msg);
+    upsertHold(u.id, t);
+    P('UPDATE ecosystem_holds SET reminders = reminders + 1, last_reminded_at = ?, updated_at = ? WHERE user_id = ?').run(t, t, u.id);
+    audit.log(me, 'ecosystem.remind', { targetType: 'user', targetId: u.id, payload: { idle_days: n ?? null, reminder: (h?.reminders || 0) + 1 }, ip: ctx.ip });
+    ok(ctx.res, holdShape(holdRow(u.id)), 'sent');
+  });
+
+  route('POST', '/api/admin/users/:id/ecosystem/pause', async (ctx) => {
+    const me = requireAdmin(app, ctx, 'links.decide');
+    const u = holdUser(ctx);
+    const b = await body(ctx);
+    const reason = str(b.reason).slice(0, 500) || null; // internal note, never shown to the customer
+    const h = holdRow(u.id);
+    if (h?.paused_at) throw new HttpError(409, 'already_paused');
+    const t = app.now();
+    upsertHold(u.id, t);
+    P(`UPDATE ecosystem_holds SET paused_at = ?, paused_by = ?, pause_reason = ?, resume_requested_at = NULL, resume_note = NULL, updated_at = ? WHERE user_id = ?`)
+      .run(t, me.id, reason, t, u.id);
+    audit.log(me, 'ecosystem.pause', { targetType: 'user', targetId: u.id, payload: { reason, reminders: h?.reminders || 0 }, ip: ctx.ip });
+    const en = tplLang(u.locale) === 'en';
+    const msg = en
+      ? `Because the trading account you linked has had no trades for a long time, BackComTrader has paused ${PERKS.en} for your account. Your app account and rebates keep working as usual. When you trade again, open the Bot EA page in the app and press "I am trading again" to have them reopened.`
+      : `Vì tài khoản giao dịch bạn liên kết đã lâu không phát sinh giao dịch, BackComTrader tạm khoá ${PERKS.vi} cho tài khoản của bạn. Tài khoản App và hoàn phí vẫn hoạt động bình thường. Khi giao dịch trở lại, bạn mở trang Bot EA trong App và bấm "Tôi đã giao dịch lại" để được mở lại.`;
+    holdMail(u, 'ecosystem_paused', en ? 'The Bot EA, indicators and resources are paused' : 'Bot EA, indicator và tài nguyên đang tạm khoá', msg);
+    ok(ctx.res, holdShape(holdRow(u.id)), 'updated');
+  });
+
+  route('POST', '/api/admin/users/:id/ecosystem/resume', async (ctx) => {
+    const me = requireAdmin(app, ctx, 'links.decide');
+    const u = holdUser(ctx);
+    const h = holdRow(u.id);
+    if (!h?.paused_at) throw new HttpError(409, 'not_paused');
+    const t = app.now();
+    P(`UPDATE ecosystem_holds SET paused_at = NULL, paused_by = NULL, pause_reason = NULL, reminders = 0, last_reminded_at = NULL,
+      resume_requested_at = NULL, resume_note = NULL, resumed_at = ?, updated_at = ? WHERE user_id = ?`).run(t, t, u.id);
+    audit.log(me, 'ecosystem.resume', { targetType: 'user', targetId: u.id, payload: { paused_at: iso(h.paused_at), requested: Boolean(h.resume_requested_at) }, ip: ctx.ip });
+    const en = tplLang(u.locale) === 'en';
+    const msg = en
+      ? `BackComTrader has reopened ${PERKS.en} for your account. Thank you for trading with BackComTrader again.`
+      : `BackComTrader đã mở lại ${PERKS.vi} cho tài khoản của bạn. Cảm ơn bạn đã tiếp tục giao dịch cùng BackComTrader.`;
+    holdMail(u, 'ecosystem_resumed', en ? 'The Bot EA, indicators and resources are open again' : 'Đã mở lại Bot EA, indicator và tài nguyên', msg);
+    ok(ctx.res, holdShape(holdRow(u.id)), 'updated');
   });
 
   // ============================================================================================== hand grants

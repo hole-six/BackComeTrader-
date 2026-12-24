@@ -269,6 +269,17 @@
   only), shown to admins only. No automatic write to the sheet. Code: server/routes/bot-ea.mjs, src/pages/app/bot-ea.mjs,
   assets/js/app/bot-ea.js, assets/js/admin/screens/botea.js; test "activation" in server/test/bot-ea.test.mjs.
 
+- **Inactive customers (owner + team 2026-12-24):** a customer who opens an account under us for the perks and then stops
+  trading is handled BY HAND, never automatically. Admin → Bot EA → tab "Không giao dịch" lists customers with an approved
+  broker account and no trades for ≥ 30 / 60 / 90 days (last trading day from affiliate_data: Exness API daily, XM / Vantage
+  from imported reports; lots shown to admins only). The admin sends reminder e-mails (2–3 times agreed, at most one a
+  day, no lots or amounts in them), then presses "Tạm khoá": the Bot EA, indicators, resources and Partner Training close
+  (eligibility false, table `ecosystem_holds`); the app account and rebates keep working. The internal note is never shown
+  to the customer. The customer's Bot EA page explains the pause and has "Tôi đã giao dịch lại" (optional MT4/MT5 number,
+  once a day) which alerts the admins; the admin checks the new trades and presses "Mở lại". Remove / re-add the MT5 number
+  in the activation sheet by hand. Code: server/routes/bot-ea.mjs (/api/admin/bot-ea/inactive,
+  /api/admin/users/:id/ecosystem/remind|pause|resume, /api/user/bot-ea/resume-request), assets/js/admin/hold.js.
+
 - **Bot EA files on the web (owner 2026-12-21):** the two bots (EA Super Profit `EASP0826016666.ex5`, EA Nam Anh One Click `NamAnh_One_Click.ex5`) are partners-only items of the indicator library (tag "Bot EA", slugs `bot-ea-super-profit`, `bot-ea-one-click`): same signed download, versions and admin upload as the indicators, same partner rule as the Bot EA page. Seeds in server/lib/bot-ea-seed.mjs (binaries are not in git: copy to UPLOAD_DIR/indicators/seed/<name> on the VPS, size + SHA-256 must match). The Super Profit guide is the owner's docx (v3.62) as Markdown (tables as lists); One Click has install steps only. For a partners-only item the public API and the app answer to non-partners without guide / steps / FAQ, and the item is never prerendered. The Bot EA page shows a download section to eligible users; the Telegram group stays for questions.
 
 - **Customer referral hidden (owner 2026-12-21):** "giới thiệu khách" / referral code is gone from the app UI: menu item, /referral (now a redirect to the dashboard), dashboard shortcut, banner and "next step", the code card in Settings, and the visible code field on sign-up (a hidden field still takes ?ref= / ?referral_code=). The API, stored codes and the personal XM / Vantage links stay on the server, so it can be switched back on. Customers also see no refund amounts on the broker check, the CFD accounts page or the dashboard broker cards: they only check whether their account is under our link.

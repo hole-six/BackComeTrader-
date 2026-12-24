@@ -1,9 +1,10 @@
 /* BackComTrader admin: /admin/bot-ea — Bot EA (Nam Anh EA) for partners (docs/DECISIONS.md "Bot EA partner rule").
  * IB requests, EA activations and the eligible-customer list.
  * API: server/routes/bot-ea.mjs (/api/admin/bot-ea/*). OWNER: bot-ea. */
-import { $, esc, L, rel, dateTime, userName } from '../core.js';
+import { $, esc, L, rel, date, dateTime, userName, fmt } from '../core.js';
 import { api, listOf, errText } from '../api.js';
 import { icon, pageHeader, kpi, badge, toast, confirm, DataTable, tabsHtml, empty, copyBtn } from '../ui.js';
+import { holdBadge, holdText, remindCustomer, pauseCustomer, resumeCustomer } from '../hold.js';
 
 const ST = { pending: [L('Chờ duyệt', 'Pending'), 'warn'], approved: [L('Đã duyệt', 'Approved'), 'success'], rejected: [L('Từ chối', 'Rejected'), 'danger'] };
 const BROKER = { exness: 'Exness', xm: 'XM', vantage: 'Vantage' };
@@ -11,7 +12,7 @@ const PRESETS = [L('Không tìm thấy ID trong danh sách đối tác giới th
 
 export async function botEa(ctx) {
   const { el, query } = ctx;
-  let view = ['eligible', 'requests'].includes(query.get('view')) ? query.get('view') : 'activations';
+  let view = ['eligible', 'requests', 'inactive'].includes(query.get('view')) ? query.get('view') : 'activations';
   let sheetUrl = null;
   let broker = '';
   el.innerHTML = `${pageHeader({ title: L('Bot EA (Đối Tác)', 'Bot EA (Partners)'), desc: L('Duyệt yêu cầu kích hoạt Bot EA (số MT5), hồ sơ IB và xem khách đủ điều kiện. Khách có tài khoản giao dịch đã duyệt được dùng Bot EA.', 'Review Bot EA activation requests (MT5 numbers), IB applications and eligible customers. Customers with an approved trading account can use Bot EA.'), actions: `<a class="ad-btn-2" href="/admin/indicators" data-nav>${icon('plus')}${L('Thêm / sửa bot và hướng dẫn', 'Add / edit bots and guides')}</a>` })}
@@ -19,9 +20,12 @@ export async function botEa(ctx) {
 
   // ---------------------------------------------------------------- KPIs
   let actPending = 0;
+  let resumeAsks = 0;
   const kpis = async () => {
     const a = await api.get('/api/admin/bot-ea/activations', { per_page: 1 });
-    if (a.ok && a.data) { actPending = (a.data.counts && a.data.counts.pending) || 0; sheetUrl = a.data.sheet_url || null; if (ctx.alive() && table) draw(); }
+    const ia = await api.get('/api/admin/bot-ea/inactive', { view: 'paused', per_page: 1 });
+    if (ia.ok && ia.data && ia.data.counts) resumeAsks = ia.data.counts.resume_requested || 0;
+    if (a.ok && a.data) { actPending = (a.data.counts && a.data.counts.pending) || 0; sheetUrl = a.data.sheet_url || null; if (ctx.alive() && table) { paintTabs(); paintBar(); } }
     const r = await api.get('/api/admin/bot-ea/ib-requests', { per_page: 1 }); if (!ctx.alive()) return;
     const c = (r.ok && r.data && r.data.counts) || {};
     $('[data-k]', el).innerHTML = kpi({ label: L('IB chờ duyệt', 'IB pending'), value: c.pending ?? '—', ic: 'clock', tn: c.pending ? 'warn' : '' })
@@ -32,16 +36,22 @@ export async function botEa(ctx) {
 
   // ---------------------------------------------------------------- tables
   let table = null;
-  const draw = () => {
-    $('[data-tabs]', el).innerHTML = tabsHtml([['activations', L('Kích hoạt EA', 'EA activation') + (actPending ? ' (' + actPending + ')' : '')], ['requests', L('Yêu cầu IB', 'IB applications')], ['eligible', L('Khách đủ điều kiện', 'Eligible customers')]], view, 'data-view')
+  const paintTabs = () => {
+    $('[data-tabs]', el).innerHTML = tabsHtml([['activations', L('Kích hoạt EA', 'EA activation') + (actPending ? ' (' + actPending + ')' : '')], ['requests', L('Yêu cầu IB', 'IB applications')], ['eligible', L('Khách đủ điều kiện', 'Eligible customers')], ['inactive', L('Không giao dịch', 'Not trading') + (resumeAsks ? ' (' + resumeAsks + ')' : '')]], view, 'data-view')
       + (view === 'requests' ? `<label class="ad-row ad-sm">${L('Sàn', 'Broker')} <select class="ad-input" data-ib-broker><option value="">${L('Tất cả', 'All')}</option><option value="exness">Exness</option><option value="xm">XM</option><option value="vantage">Vantage</option></select></label>` : '');
     const filter = $('[data-ib-broker]', el);
     if (filter) { filter.value = broker; filter.onchange = () => { broker = filter.value; table.state.page = 1; table.reload(); }; }
+  };
+  const paintBar = () => {
+    if (view === 'inactive') return; // the inactive table paints its own bar (data dates)
     $('[data-bar]', el).innerHTML = view === 'activations'
       ? `<p class="ad-sm ad-muted" style="margin:.5rem 0">${L('Thêm số MT5 vào trang tính kích hoạt của bot rồi bấm ✓. Khách nhận thông báo ngay khi bạn bấm.', 'Add the MT5 number to the bot activation sheet, then press ✓. The customer is notified as soon as you do.')} ${sheetUrl ? `<a class="ad-btn-2" href="${esc(sheetUrl)}" target="_blank" rel="noopener">${icon('external')}${L('Mở trang tính', 'Open sheet')}</a>` : L('(Chưa có link trang tính kích hoạt.)', '(No activation sheet link configured.)')}</p>`
       : '';
+  };
+  const draw = () => {
+    paintTabs(); $('[data-bar]', el).innerHTML = ''; paintBar();
     $('[data-t]', el).innerHTML = '';
-    table = view === 'activations' ? activationsTable() : view === 'requests' ? requestsTable() : eligibleTable();
+    table = view === 'activations' ? activationsTable() : view === 'requests' ? requestsTable() : view === 'inactive' ? inactiveTable() : eligibleTable();
   };
   el.addEventListener('click', (e) => { const b = e.target.closest('[data-view]'); if (!b || b.dataset.view === view) return; view = b.dataset.view; draw(); });
 
@@ -115,6 +125,41 @@ export async function botEa(ctx) {
       { key: 'created_at', label: L('Đăng ký App', 'Joined'), render: (x) => `<span class="ad-xs ad-nowrap" title="${dateTime(x.created_at)}">${rel(x.created_at)}</span>` },
     ],
     rowClick: (x) => ctx.nav(`/admin/users?search=${encodeURIComponent(x.email)}`),
+  });
+
+  // Inactive customers (owner + team 2026-12-24): remind by e-mail 2–3 times, then pause by hand; reopen when they trade.
+  const inactiveTable = () => new DataTable($('[data-t]', el), {
+    id: 'botea-inactive', exportName: 'khach-khong-giao-dich', perPage: 20, search: { placeholder: L('Tìm tên, email, số tài khoản…', 'Search name, e-mail, account…') },
+    tabs: { key: 'view', items: [['idle', L('Không giao dịch', 'Not trading')], ['paused', L('Đang tạm khoá', 'Paused')], ['all', L('Tất cả', 'All')]], value: query.get('tab') === 'paused' ? 'paused' : 'idle' },
+    filters: [{ key: 'days', label: L('Không giao dịch từ', 'No trades for'), options: [['30', L('≥ 30 ngày', '≥ 30 days')], ['60', L('≥ 60 ngày', '≥ 60 days')], ['90', L('≥ 90 ngày', '≥ 90 days')]], value: '30' }],
+    empty: (t) => empty(t.state.tab === 'paused' ? L('Không có khách nào đang bị tạm khoá.', 'No paused customers.') : L('Không có khách nào ngừng giao dịch quá số ngày đã chọn.', 'No customer has stopped trading for that long.'), 'users'),
+    fetch: async (s) => {
+      const r = await api.get('/api/admin/bot-ea/inactive', { page: s.page, per_page: s.perPage, view: s.tab || 'idle', days: s.filters.days || 30, search: s.q || undefined });
+      if (!r.ok) return { error: errText(r, L) };
+      const d = r.data || {};
+      const until = Object.entries(d.data_until || {}).map(([b, v]) => `${esc(BROKER[b] || b)} ${v ? date(v) : '—'}`).join(' · ');
+      if (ctx.alive() && view === 'inactive') $('[data-bar]', el).innerHTML = `<p class="ad-sm ad-muted" style="margin:.5rem 0">${L('Khách có tài khoản sàn đã duyệt nhưng không có giao dịch trong số ngày đã chọn. Nhóm thống nhất: gửi email nhắc 2–3 lần, khách vẫn không giao dịch mới bấm tạm khoá. Không có gì tự động.', 'Customers with an approved broker account and no trades in the chosen period. Agreed rule: send 2–3 reminder e-mails, pause only if they still do not trade. Nothing happens automatically.')}<br>${L('Dữ liệu giao dịch mới nhất', 'Latest trading data')}: ${until || L('chưa có', 'none yet')}. ${L('Exness tự cập nhật mỗi ngày; XM, Vantage theo file báo cáo đã nhập.', 'Exness updates daily; XM and Vantage come from the imported reports.')}</p>`;
+      if (d.counts) { resumeAsks = d.counts.resume_requested || 0; paintTabs(); }
+      const l = listOf(r, 'users');
+      return { rows: l.rows, total: l.total, lastPage: l.lastPage };
+    },
+    rowId: (x) => x.user.id,
+    columns: [
+      { key: 'user', label: L('Khách', 'Customer'), nohide: true, csv: (x) => `${userName(x.user)} <${x.user.email}>`, render: (x) => `<div><b style="color:var(--ad-text)">${esc(userName(x.user))}</b><br><span class="ad-xs ad-muted">${esc(x.user.email)} · #${esc(x.user.id)}</span></div>` },
+      { key: 'accounts', label: L('Tài khoản sàn', 'Broker accounts'), csv: (x) => x.accounts.map((a) => `${a.broker}:${a.account}`).join(' '), render: (x) => (x.accounts.length ? x.accounts.map((a) => `<span class="ad-tag">${esc(BROKER[a.broker] || a.name || a.broker)} · ${esc(a.account || '')}</span>`).join(' ') : `<span class="ad-muted">${L('IB / cấp tay', 'IB / hand grant')}</span>`) + (x.bot_ea_account ? `<br><span class="ad-xs ad-muted">Bot EA: MT5 ${esc(x.bot_ea_account)}</span>` : '') },
+      { key: 'last', label: L('Giao dịch gần nhất', 'Last trade'), csv: (x) => x.last_trade || '', render: (x) => `${x.last_trade ? `<b>${date(x.last_trade)}</b>` : `<span class="ad-muted">${L('Chưa có giao dịch nào', 'No trades recorded')}</span>`}${x.idle_days != null ? `<br><span class="ad-xs ${x.idle_days >= 60 ? 't-err' : x.idle_days >= 30 ? 't-warn' : 'ad-muted'}">${x.last_trade ? L(`${x.idle_days} ngày không giao dịch`, `${x.idle_days} days without trades`) : L(`${x.idle_days} ngày từ khi duyệt`, `${x.idle_days} days since approval`)}</span>` : ''}${x.traded_since_reminder || x.traded_since_pause ? `<br>${badge('approved', L('Đã giao dịch lại', 'Trading again'), 'success')}` : ''}` },
+      { key: 'lots', label: L('Lot 30 / 60 ngày', 'Lots 30 / 60 d'), csv: (x) => `${x.lots_30}/${x.lots_60}`, render: (x) => `<span class="ad-num ad-nowrap">${fmt.num(x.lots_30)} / ${fmt.num(x.lots_60)}</span>` },
+      { key: 'hold', label: L('Nhắc / khoá', 'Reminded / paused'), csv: (x) => (x.hold ? (x.hold.paused ? 'paused' : `reminded ${x.hold.reminders}`) : ''), render: (x) => `${holdBadge(x.hold) || `<span class="ad-muted">${L('Chưa nhắc', 'Not reminded')}</span>`}<br><span class="ad-xs ad-muted">${holdText(x.hold)}</span>${x.hold && x.hold.pause_reason ? `<br><span class="ad-xs ad-muted">${L('Ghi chú', 'Note')}: ${esc(x.hold.pause_reason)}</span>` : ''}` },
+      { key: 'actions', label: '', cls: 'c-act', nohide: true, render: (x) => `<div class="ad-acts">${x.hold && x.hold.paused
+        ? `<button type="button" class="ad-btn-2 is-sm" data-act="resume">${icon('unlock')}${L('Mở lại', 'Reopen')}</button>`
+        : `<button type="button" class="ad-btn-2 is-sm" data-act="remind">${icon('mail')}${L('Nhắc', 'Remind')}</button><button type="button" class="ad-btn-danger is-sm" data-act="pause">${icon('lock')}${L('Tạm khoá', 'Pause')}</button>`}</div>` },
+    ],
+    onAction: {
+      remind: async (x) => { if (await remindCustomer(x.user, x.hold, { idleDays: x.idle_days })) table.reload(); },
+      pause: async (x) => { if (await pauseCustomer(x.user, x.hold, { botEaAccount: x.bot_ea_account })) { table.reload(); kpis(); } },
+      resume: async (x) => { if (await resumeCustomer(x.user, x.hold, { botEaAccount: x.bot_ea_account })) { table.reload(); kpis(); ctx.refreshCounts && ctx.refreshCounts(); } },
+    },
+    rowClick: (x) => ctx.nav(`/admin/users?search=${encodeURIComponent(x.user.email)}`),
   });
 
   kpis(); draw();

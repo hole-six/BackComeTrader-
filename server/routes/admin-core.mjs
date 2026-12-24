@@ -199,7 +199,8 @@ export function registerAdminCoreRoutes(route, app) {
     const exness = app.exness?.configured ? app.exness.userStats(u.id) : null; // live Exness API numbers (lots, reward, paid by Exness)
     ok(ctx.res, { ...adminUser(u), wallet: { id: w.id, balance: fmt(w.balance_cents), hold: fmt(w.hold_cents) }, points: app.rewards.points(u.id),
       service: { accounts, exness, tickets, ib_status: access.ib?.status ?? null,
-        resources: u.status === 'active' && app.botEa.resourceAccess(u), training: u.status === 'active' && app.botEa.trainingAccess(u), grant: app.botEa.grant(u.id), email_verified: Boolean(u.email_verified_at) },
+        resources: u.status === 'active' && app.botEa.resourceAccess(u), training: u.status === 'active' && app.botEa.trainingAccess(u), grant: app.botEa.grant(u.id), hold: app.botEa.hold(u.id), qualifies: access.qualifies,
+        bot_ea_account: P(`SELECT account FROM bot_ea_activations WHERE user_id = ? AND status = 'active' ORDER BY id DESC LIMIT 1`).get(u.id)?.account ?? null, email_verified: Boolean(u.email_verified_at) },
       referrals_count: P('SELECT COUNT(*) AS n FROM users WHERE referred_by = ?').get(u.id).n });
   });
 

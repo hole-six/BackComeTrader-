@@ -62,6 +62,9 @@ const S = {
     actRejectedT: 'Yêu cầu kích hoạt chưa được duyệt', actRejectedD: 'Lý do: {reason}. Bạn có thể gửi số tài khoản khác.',
     risk: 'Giao dịch CFD và forex có đòn bẩy, rủi ro mất vốn cao. Bot EA là công cụ hỗ trợ, không đảm bảo lợi nhuận. Hãy chạy thử trên tài khoản demo trước.',
     err: 'Không tải được trạng thái. Thử lại sau.', retry: 'Thử lại',
+    pausedT: 'Quyền lợi đang tạm khoá', pausedD: 'Từ {date}, Bot EA, indicator và tài nguyên tạm khoá vì tài khoản giao dịch bạn liên kết đã lâu không có giao dịch. Tài khoản App và hoàn phí vẫn hoạt động bình thường. Khi đã giao dịch lại, bấm nút bên dưới để được mở lại.',
+    resumeAccount: 'Số tài khoản MT4/MT5 đang giao dịch (không bắt buộc)', resumeAccountPh: 'VD: 12345678', resumeSubmit: 'Tôi đã giao dịch lại', resumeSending: 'Đang gửi…', resumeSent: 'Đã gửi. Admin sẽ kiểm tra giao dịch và mở lại sớm.',
+    resumeAskedT: 'Đã gửi yêu cầu mở lại', resumeAskedD: 'Gửi {date}. Admin kiểm tra giao dịch mới của bạn rồi mở lại; bạn sẽ nhận thông báo.', resumeErr: 'Số tài khoản không hợp lệ (3–64 ký tự, không dấu cách).',
   },
   en: {
     title: 'Bot EA',
@@ -112,11 +115,14 @@ const S = {
     actRejectedT: 'Activation request not approved', actRejectedD: 'Reason: {reason}. You can send a different account number.',
     risk: 'CFD and forex trading is leveraged and carries a high risk of losing money. The Bot EA is a tool and does not guarantee profit. Try it on a demo account first.',
     err: 'Could not load your status. Try again later.', retry: 'Retry',
+    pausedT: 'Your perks are paused', pausedD: 'Since {date}, the Bot EA, indicators and resources are paused because the trading account you linked has had no trades for a long time. Your app account and rebates keep working as usual. Once you trade again, press the button below to have them reopened.',
+    resumeAccount: 'MT4/MT5 account you trade on (optional)', resumeAccountPh: 'e.g. 12345678', resumeSubmit: 'I am trading again', resumeSending: 'Sending…', resumeSent: 'Sent. An admin will check your trading and reopen them soon.',
+    resumeAskedT: 'Reopen request sent', resumeAskedD: 'Sent {date}. An admin checks your new trades and reopens them; you will be notified.', resumeErr: 'Invalid account number (3–64 characters, no spaces).',
   },
 };
 
 /** Client strings (the runtime fills the status, the form states and the CTA). */
-const CLIENT_KEYS = ['locked', 'unlocked', 'checking', 'ctaOn', 'ctaOff', 'ctaHintOn', 'ctaHintOff', 'condBroker', 'condBrokerNone', 'condIb', 'condIbNone', 'ibPending', 'ibRejected', 'ibApproved', 'resultOn', 'resultOff', 'fSubmit', 'fSending', 'fSent', 'fErrAccount', 'fErr', 'fPendingT', 'fPendingD', 'fRejectedT', 'fRejectedD', 'fApprovedT', 'fApprovedD', 'actSubmit', 'actSending', 'actSent', 'actErrAccount', 'actErrAck', 'actErrTaken', 'dlCta', 'actPendingT', 'actPendingD', 'actActiveT', 'actActiveD', 'actRejectedT', 'actRejectedD', 'err', 'retry'];
+const CLIENT_KEYS = ['locked', 'unlocked', 'checking', 'ctaOn', 'ctaOff', 'ctaHintOn', 'ctaHintOff', 'condBroker', 'condBrokerNone', 'condIb', 'condIbNone', 'ibPending', 'ibRejected', 'ibApproved', 'resultOn', 'resultOff', 'fSubmit', 'fSending', 'fSent', 'fErrAccount', 'fErr', 'fPendingT', 'fPendingD', 'fRejectedT', 'fRejectedD', 'fApprovedT', 'fApprovedD', 'actSubmit', 'actSending', 'actSent', 'actErrAccount', 'actErrAck', 'actErrTaken', 'dlCta', 'actPendingT', 'actPendingD', 'actActiveT', 'actActiveD', 'actRejectedT', 'actRejectedD', 'err', 'retry', 'pausedT', 'pausedD', 'resumeSubmit', 'resumeSending', 'resumeSent', 'resumeAskedT', 'resumeAskedD', 'resumeErr'];
 
 function body(lang) {
   const s = S[lang];
@@ -158,6 +164,14 @@ function body(lang) {
   <header class="be-sec-h"><h2 id="be-st-h" class="be-h2">${esc(s.statusTitle)}</h2><p class="be-sub">${esc(s.statusSub)}</p></header>
   <ul class="be-conds">${cond('broker')}${cond('ib')}</ul>
   <p class="be-result" data-botea-result aria-live="polite"></p>
+  <div class="be-paused" data-botea-paused hidden>
+    <div class="be-ib-state is-rejected" data-botea-paused-state></div>
+    <form class="be-form" data-botea-resume-form novalidate>
+      <label class="be-field"><span class="be-label">${esc(s.resumeAccount)}</span><input class="be-input" name="account" autocomplete="off" maxlength="64" placeholder="${esc(s.resumeAccountPh)}"></label>
+      <p class="be-form-err" data-botea-resume-err role="alert" hidden></p>
+      <button type="submit" class="ap-btn be-submit">${icon('send')}<span>${esc(s.resumeSubmit)}</span></button>
+    </form>
+  </div>
   <div class="be-err" data-botea-err hidden><p>${esc(s.err)}</p><button type="button" class="ap-btn-ghost is-sm" data-botea-retry>${esc(s.retry)}</button></div>
   <div class="be-check">
     <h3 class="be-h3">${t('Kiểm tra tài khoản sàn đã có', 'Check an existing broker account')}</h3>

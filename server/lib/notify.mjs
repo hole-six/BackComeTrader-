@@ -7,7 +7,7 @@ import { tplLang } from './langs.mjs';
 const DEVICE_EVENTS = new Set([
   'transaction_approved', 'transaction_rejected', 'transaction_completed', 'withdraw_pending',
   'forex_approved', 'forex_rejected', 'forex_detected', 'exchange_approved', 'exchange_rejected', 'wallet_verified',
-  'ticket_reply', 'bot_ea_approved', 'bot_ea_rejected',
+  'ticket_reply', 'bot_ea_approved', 'bot_ea_rejected', 'ecosystem_reminder', 'ecosystem_paused', 'ecosystem_resumed',
 ]);
 
 const TITLES = {
@@ -31,6 +31,9 @@ const TITLES = {
   announcement: { vi: 'Thông báo', en: 'Announcement' },
   bot_ea_approved: { vi: 'Bot EA đã mở khoá', en: 'Bot EA unlocked' },
   bot_ea_rejected: { vi: 'Yêu cầu Bot EA chưa được duyệt', en: 'Bot EA request not approved' },
+  ecosystem_reminder: { vi: 'Nhắc nhở: chưa có giao dịch mới', en: 'Reminder: no recent trades' },
+  ecosystem_paused: { vi: 'Quyền lợi đang tạm khoá', en: 'Perks paused' },
+  ecosystem_resumed: { vi: 'Đã mở lại quyền lợi', en: 'Perks reopened' },
 };
 
 export class Notifier {

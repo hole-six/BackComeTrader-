@@ -118,6 +118,10 @@ export function listOf(r, key) {
 }
 /** Human message for a failed call (403 root admin, 409 duplicate, 422 validation, demo/offline). */
 const CODES = {
+  reminded_recently: ['Khách vừa được nhắc trong 24 giờ qua. Đợi sang ngày sau rồi nhắc tiếp.', 'This customer was reminded in the last 24 hours. Wait a day before the next reminder.'],
+  paused: ['Khách đang bị tạm khoá, không cần nhắc nữa.', 'This customer is already paused.'],
+  already_paused: ['Khách đã bị tạm khoá rồi.', 'This customer is already paused.'],
+  not_paused: ['Khách không bị tạm khoá.', 'This customer is not paused.'],
   xm_check_failed: ['Chưa xác minh được với XM. Kiểm tra lại API hoặc đối chiếu trong XM Partners.', 'XM verification is unavailable. Recheck the API or look up the account in XM Partners.'],
   xm_not_our_client: ['XM không thấy số tài khoản này dưới tài khoản đối tác của bạn.', 'XM does not list this account under your partner accounts.'],
   xm_client_id_required: ['Cần Client ID giao dịch XM hợp lệ để kiểm tra trước khi duyệt.', 'A valid XM trading Client ID is required before approval.'],

@@ -12,6 +12,7 @@ registerMock('GET', '/api/user/indicators', async () => ({ data: { partner: fals
 registerMock('GET', '/api/user/bot-ea', async () => ({ data: { eligible: false, reasons: { broker_approved: [], ib_approved: false }, ib_request: null, brokers: ['exness', 'xm', 'vantage'] } }));
 registerMock('POST', '/api/user/bot-ea/ib-request', async ({ body }) => ({ status: 201, data: { id: 1, broker: body.broker, ib_account: body.ib_account, note: body.note || null, status: 'pending', reject_reason: null, created_at: new Date().toISOString() } }));
 
+registerMock('POST', '/api/user/bot-ea/resume-request', async () => ({ status: 201, data: { resume_requested_at: new Date().toISOString() } }));
 registerMock('POST', '/api/user/bot-ea/activation', async ({ body }) => ({ status: 201, data: { id: 1, platform: 'mt5', account: body.account, status: 'pending', reject_reason: null, created_at: new Date().toISOString() } }));
 
 const ACCOUNT_RE = /^[A-Za-z0-9@._+-]{3,64}$/;
@@ -32,7 +33,7 @@ export function viewModel(d) {
   const ib = (d && d.ib_request) || null;
   const url = d && d.eligible ? safeUrl(d.telegram_url) : null;
   const ibRequests = Array.isArray(d?.ib_requests) ? d.ib_requests : ib ? [ib] : [];
-  return { eligible: Boolean(d && d.eligible && url), url, brokers, ib, ibRequests, ibLinks: d?.ib_links, ibApproved: Boolean(r.ib_approved), accounts: Array.isArray(d?.linked_accounts) ? d.linked_accounts : [], activation: d && d.eligible ? d.activation || null : null };
+  return { eligible: Boolean(d && d.eligible && url), url, brokers, ib, ibRequests, ibLinks: d?.ib_links, ibApproved: Boolean(r.ib_approved), accounts: Array.isArray(d?.linked_accounts) ? d.linked_accounts : [], activation: d && d.eligible ? d.activation || null : null, paused: (d && !d.eligible && d.paused) || null };
 }
 
 let active = null; // { root, abort } of the wired page
@@ -75,6 +76,10 @@ export async function init(rootArg) {
   const actState = $('[data-botea-act-state]');
   const actErr = $('[data-botea-act-err]');
   let latestView;
+  const paused = $('[data-botea-paused]');
+  const pausedState = $('[data-botea-paused-state]');
+  const resumeForm = $('[data-botea-resume-form]');
+  const resumeErr = $('[data-botea-resume-err]');
   const brokerLabel = (broker) => ({ xm: 'XM', vantage: 'Vantage' }[broker] || 'Exness');
 
   function setCond(key, state, text) {
@@ -106,7 +111,8 @@ export async function init(rootArg) {
     else if (ib && ib.status === 'pending') setCond('ib', 'pending', `${S.ibPending} · ${brokerLabel(ib.broker)}`);
     else if (ib && ib.status === 'rejected') setCond('ib', 'rejected', `${S.ibRejected} · ${brokerLabel(ib.broker)}${ib.reject_reason ? ' · ' + ib.reject_reason : ''}`);
     else setCond('ib', 'wait', S.condIbNone);
-    $('[data-botea-result]').textContent = vm.eligible ? S.resultOn : S.resultOff;
+    $('[data-botea-result]').textContent = vm.eligible ? S.resultOn : vm.paused ? '' : S.resultOff;
+    paintPaused(vm);
 
     if (vm.ibLinks) {
       for (const option of brokerSelect.options) option.disabled = !vm.ibLinks[option.value];
@@ -152,6 +158,23 @@ export async function init(rootArg) {
     else if (a && a.status === 'active') { show('is-approved', ICON.ok, S.actActiveT, fill(S.actActiveD, { account: a.account })); actForm.hidden = true; }
     else if (a && a.status === 'rejected') { show('is-rejected', ICON.x, S.actRejectedT, fill(S.actRejectedD, { reason: a.reject_reason || '—' })); actForm.hidden = false; }
     else { actState.hidden = true; actForm.hidden = false; }
+  }
+
+  // Paused for not trading (an admin decision after e-mail reminders): what happened, and the "I am trading again" request.
+  function paintPaused(vm) {
+    if (!paused) return;
+    const p = vm.paused;
+    paused.hidden = !p;
+    if (!p) return;
+    if (p.resume_requested_at) {
+      pausedState.className = 'be-ib-state is-pending';
+      pausedState.innerHTML = `${ICON.clock}<div><p class="be-ib-state-t">${esc(S.resumeAskedT)}</p><p class="be-ib-state-d">${esc(fill(S.resumeAskedD, { date: dateFmt(p.resume_requested_at) }))}</p></div>`;
+      resumeForm.hidden = true;
+    } else {
+      pausedState.className = 'be-ib-state is-rejected';
+      pausedState.innerHTML = `${ICON.x}<div><p class="be-ib-state-t">${esc(S.pausedT)}</p><p class="be-ib-state-d">${esc(fill(S.pausedD, { date: dateFmt(p.paused_at) }))}</p></div>`;
+      resumeForm.hidden = false;
+    }
   }
 
   function paintIb(vm) {
@@ -222,6 +245,22 @@ export async function init(rootArg) {
     if (!r.ok && r.status !== 409) return fail(r.errors && r.errors.account ? S.actErrAccount : r.errors && r.errors.ack ? S.actErrAck : S.fErr);
     if (!r.ok && code === 'account_taken') return fail(S.actErrTaken, actForm.account);
     if (r.ok) { actForm.reset(); if (window.BC && window.BC.toast) window.BC.toast(S.actSent); }
+    await load();
+  });
+
+  on(resumeForm, 'submit', async (e) => {
+    e.preventDefault();
+    const account = resumeForm.account.value.replace(/\s+/g, '');
+    resumeErr.hidden = true;
+    if (account && !ACCOUNT_RE.test(account)) { resumeErr.textContent = S.resumeErr; resumeErr.hidden = false; resumeForm.account.focus(); return; }
+    const btn = resumeForm.querySelector('[type=submit]'); const label = btn.querySelector('span');
+    btn.disabled = true; label.textContent = S.resumeSending;
+    let r;
+    try { r = await api.post('/api/user/bot-ea/resume-request', account ? { account } : {}); } catch (err) { r = { ok: false }; }
+    if (abort.signal.aborted) return;
+    btn.disabled = false; label.textContent = S.resumeSubmit;
+    if (!r.ok && r.status !== 409) { resumeErr.textContent = r.errors && r.errors.account ? S.resumeErr : S.fErr; resumeErr.hidden = false; return; }
+    if (r.ok) { resumeForm.reset(); if (window.BC && window.BC.toast) window.BC.toast(S.resumeSent); }
     await load();
   });
 
