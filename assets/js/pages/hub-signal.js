@@ -508,7 +508,7 @@
   }
   const hlPost = (body, opt) => getJSON('https://api.hyperliquid.xyz/info', Object.assign({ body: JSON.stringify(body) }, opt || {}));
   const FAPI = 'https://fapi.binance.com', SPOT = 'https://api.binance.com/api/v3', DERIBIT = 'https://www.deribit.com/api/v2/public';
-  const OKX_CT = { BTC: 0.01, ETH: 0.1, SOL: 1, HYPE: 0.1 };
+  const OKX_CT = { BTC: 0.01, ETH: 0.1, SOL: 1, HYPE: 0.1, XAU: 0.001, XAG: 0.01, CL: 0.1, SPY: 1, QQQ: 1 };
 
   // ---------- reconnecting socket (back-off 1 s doubling to 30 s; closed while the page is hidden) ----------
   const SOCKS = new Set();

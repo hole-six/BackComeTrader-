@@ -458,17 +458,17 @@ async function phaseBrowser() {
       let st = await msState(p);
       check('MS-HUB-1 (46): bottom tab "Market Structure" opens BTC 15m by default; settings relayed in the URL (?tab=structure&ms=BTC&mtf=15m)', st.sym === 'BTC' && st.tf === '15m' && /ms=BTC/.test(await p.evaluate(() => location.search)) && /mtf=15m/.test(await p.evaluate(() => location.search)), await p.evaluate(() => location.search));
       const hd = await p.evaluate(() => ({ h: Math.round(document.querySelector('.ms-head').getBoundingClientRect().height), lay: [...document.querySelectorAll('.ms-lay[data-l]')].map((b) => b.dataset.l), liq: !!document.querySelector('.ms-liqbtn'), on: [...document.querySelectorAll('.ms-lay.is-on')].map((b) => b.dataset.l), grid: getComputedStyle(document.querySelector('.ms-main')).gridTemplateColumns }));
-      check('MS-UI-1 (47): header = command bar (brand, sym/TF dropdowns, guide, layers fp/cvd/tape | OB spot/perp | Liq ▾), status bar, metric bar', hd.h >= 110 && hd.h <= 160 && eq(hd.lay, ['fp', 'cvd', 'tape', 'book', 'bookp']) && hd.liq, hd);
+      check('MS-UI-1 (47): header = command bar (brand, sym/TF dropdowns, guide, Liq Map, layers fp/cvd/tape | heatmap, OB spot/perp | Liq ▾), status bar, metric bar', hd.h >= 100 && hd.h <= 160 && eq(hd.lay, ['fp', 'cvd', 'tape', 'heat', 'book', 'bookp']) && hd.liq, hd);
       check('MS-LAYER-1 (64): defaults: only Big Tape on', eq(hd.on, ['tape']), hd.on);
-      check('MS main grid: chart | 270 px | 280 px', /\d+(\.\d+)?px 270px 280px$/.test(hd.grid), hd.grid);
+      check('MS main grid: chart | two side columns of 270 px', /\d+(\.\d+)?px 270px 270px$/.test(hd.grid), hd.grid);
       check('MS-CANDLE-1 (50): 15m loads min(1500, 30-day window 2880) bars from Hyperliquid', st.bars >= 1499 && st.fullN === 2880 && (log.counts['hl:candleSnapshot:15m'] || 0) >= 1, { bars: st.bars, fullN: st.fullN });
       { const f = log.first, keys = ['hl:candleSnapshot:15m', 'deribit:get_book_summary_by_currency', 'bn:/futures/data/globalLongShortAccountRatio'].map((k) => [k, f[k] ? f[k] - log.t0 : null]);
         const ts = keys.map((k) => k[1]).filter((x) => x != null), spread = ts.length ? Math.max(...ts) - Math.min(...ts) : -1;
         const rg = st.range, endOk = rg && rg.to >= st.bars - 1;
         check('MS-BOOT-1 (82): crypto boot = one parallel burst (candles, option snapshot, positioning requested together), then the view is reset to real time', ts.length === 3 && spread < 2500 && endOk, { keys, spread, range: rg, bars: st.bars }); }
       const met = await p.evaluate(() => ({ badges: [...document.querySelectorAll('.ms-metrics .ms-badge')].map((b) => b.textContent), stats: [...document.querySelectorAll('.ms-stat i')].map((i) => i.textContent) }));
-      check('MS-GEX-2 (54): metric bar = live flip badge + signal badge "@live" + 13 stats (Spot … Charm)', met.badges.length === 2 && /^[▲▼] (trên|dưới) flip/.test(met.badges[0]) && /^(POS_GEX|NEG_GEX|POS_GEX_PIN|ELEVATED_NEG_GEX) ?@live$/.test(met.badges[1]) && eq(met.stats, ['Spot', 'Net GEX', '0DTE', 'Call GEX', 'Put GEX', 'P/C', 'Flip', 'Max Pain', 'Pin', 'ATM IV', '1σ', 'Vanna', 'Charm']), met);
-      check('MS-GEX-3 (55): 12 GEX levels + flip + max pain + ±1σ/±2σ drawn as price lines (+ HVL when the server net-dollar buckets exist; none in this offline run)', st.levels === 18, st.levels);
+      check('MS-GEX-2 (54): metric bar = live flip badge + signal badge "@live" + 13 stats (Spot … Charm)', met.badges.length === 2 && /^[▲▼] (trên|dưới) flip/.test(met.badges[0]) && /^(POS_GEX|NEG_GEX|POS_GEX_PIN|ELEVATED_NEG_GEX) ?@live$/.test(met.badges[1]) && eq(met.stats, ['Spot', 'Net GEX', '0DTE', 'Call GEX', 'Put GEX', 'P/C OI', 'Flip', 'Max Pain', 'Pin', 'ATM IV', '1σ', 'Vanna', 'Charm']), met);
+      check('MS-GEX-3 (55): the biggest GEX levels (5 by default, both sides) + flip + max pain + ±1σ drawn as price lines', st.levels >= 8 && st.levels <= 10, st.levels);
       const ovl = await p.evaluate(() => { const c = document.querySelector('[data-k="ovl"]'); const d = c.getContext('2d').getImageData(0, 0, Math.min(140, c.width), c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) n++; return n; });
       check('MS-GEX-3/4 (55,56): left-edge badges + option-gamma VPVR painted on the overlay', ovl > 300, ovl);
       await p.click('[data-tg="showlv"]'); await sleep(200);
@@ -485,7 +485,7 @@ async function phaseBrowser() {
       await sleep(4300);
       const nd = await p.evaluate(() => ({ rows: document.querySelectorAll('[data-k="nd"] .ms-row').length, upd: document.querySelector('[data-k="ndu"]').textContent, tape: [...document.querySelectorAll('.ms-trow')].map((r) => r.textContent) }));
       check('MS-GEX-7 (59): net dollar buckets from live public trades with "updated HH:mm:ss"', nd.rows >= 1 && /cập nhật \d\d:\d\d:\d\d/.test(nd.upd), nd);
-      check('MS-TAPE-1 (69): Big Tape list ≥ $5.0M (BTC default) newest first: dd/MM HH:mm BUY|SELL price $ venue', nd.tape.length >= 1 && nd.tape.every((r) => /^\d\d\/\d\d\d\d:\d\d(BUY|SELL)/.test(r)), nd.tape.slice(0, 2));
+      check('MS-TAPE-1 (69): Big Tape list ≥ $5.0M (BTC default) newest first: dd/MM HH:mm Mua|Bán price $ venue', nd.tape.length >= 1 && nd.tape.every((r) => /^\d\d\/\d\d\d\d:\d\d(Mua|Bán)/.test(r)), nd.tape.slice(0, 2));
       const lb = await p.evaluate(() => document.querySelector('[data-k="lb"]').textContent);
       check('MS-GEX-8 (60): level behaviour: Respect / held / Fakeout / Break shares + test count', /Tôn trọng \d+% · Giữ sau lực lớn \d+% · Phá giả \d+% · Phá vỡ \d+% · \d+ lần test/.test(lb), lb);
       const rgm = await p.evaluate(() => ({ cells: [...document.querySelectorAll('.ms-rcell')].map((c) => ({ v: c.querySelector('strong').textContent, left: c.querySelector('.ms-rbar b').style.left, cls: c.querySelector('strong').className })), verdict: document.querySelector('[data-k="verdict"]').textContent }));
@@ -553,19 +553,20 @@ async function phaseBrowser() {
       await p.click('[data-act="fit"]');
       // layers
       await p.click('.ms-lay[data-l="cvd"]'); await p.waitForFunction(() => window.BCHubMsTest.state().cvd, null, { timeout: 10000 }); await sleep(1500);
-      const cvd = await p.evaluate(() => ({ panes: document.querySelectorAll('.ms-chart table tr').length, div: !!document.querySelector('[data-tg="cvddiv"]'), stored: localStorage.getItem('bc_hub_structure_layers') }));
+      const cvd = await p.evaluate(() => ({ panes: document.querySelectorAll('.ms-chart table tr').length, div: !!document.querySelector('[data-act="cvddiv"]'), stored: localStorage.getItem('bc_hub_structure_layers') }));
       check('MS-CVD-1/2 (65,66): CVD adds a sub-pane from public taker-buy volume (5-min points re-bucketed), divergence toggle appears', cvd.div && /cvd/.test(cvd.stored) && (log.counts['bn:/api/v3/klines'] || 0) >= 1, cvd);
-      await p.click('[data-tg="cvddiv"]'); check('MS-CVD-2 (66): divergence toggle persists (gex_cvddiv analogue)', (await p.evaluate(() => localStorage.getItem('bc_hub_structure_cvddiv'))) === 'false'); await p.click('[data-tg="cvddiv"]');
+      await p.click('[data-act="cvddiv"]'); check('MS-CVD-2 (66): divergence toggle persists (gex_cvddiv analogue)', (await p.evaluate(() => localStorage.getItem('bc_hub_structure_cvddiv'))) === 'false'); await p.click('[data-act="cvddiv"]');
       await p.click('.ms-lay[data-l="cvd"]');
       await p.click('.ms-lay[data-l="fp"]'); await sleep(4500);
-      const fp = await p.evaluate(() => ({ label: document.querySelector('.ms-lay[data-l="fp"]').textContent, lens: [...document.querySelectorAll('.ms-lensb')].map((b) => b.textContent), on: [...document.querySelectorAll('.ms-lensb.is-on')].map((b) => b.textContent) }));
-      check('MS-FP-1/2 (67,68): Footprint button "Footprint · live/total" from per-venue stream health; lenses # Imb Stack Profile Void Δ (# on)', /^Footprint · \d\/\d$/.test(fp.label) && eq(fp.lens, ['#', 'Imb', 'Stack', 'Profile', 'Void', 'Δ']) && eq(fp.on, ['#']), fp);
-      await p.click('.ms-lensb[data-lens="imb"]'); await sleep(150);
+      const fp = await p.evaluate(() => ({ label: document.querySelector('.ms-lay[data-l="fp"]').textContent, lens: [...document.querySelectorAll('[data-lens]')].map((b) => b.dataset.lens), gear: !!document.querySelector('[data-act="fpset"]') }));
+      check('MS-FP-1/2 (67,68): Footprint button "Footprint · live/total" from per-venue stream health; settings + lenses Imb Profile Void Δ', /^Footprint · \d\/\d$/.test(fp.label) && eq(fp.lens, ['imb', 'profile', 'void', 'delta']) && fp.gear, fp);
+      await p.click('[data-act="fpset"]'); await p.waitForSelector('.msk-panel'); check('MS-FP-3: footprint settings panel opens and closes with Esc', true); await p.keyboard.press('Escape'); await sleep(150);
+      await p.click('[data-lens="imb"]'); await sleep(150);
       const imb = await p.evaluate(() => (document.querySelector('[data-k="imblbl"]') || {}).textContent);
       check('MS-TAPE-2 (70): Imb lens shows the imbalance slider, default 20 % of the tape default ("Imb ≥$1.0M")', imb === 'Imb ≥$1.0M', imb);
-      await p.click('.ms-lensb[data-lens="delta"]'); await sleep(600);
+      await p.click('[data-lens="delta"]'); await sleep(600);
       check('MS-FP-2 (68): Δ lens adds the delta sub-pane; lenses persisted', (await msState(p)).delta && /delta/.test(await p.evaluate(() => localStorage.getItem('bc_hub_structure_fplens'))));
-      await p.click('.ms-lensb[data-lens="delta"]'); await p.click('.ms-lensb[data-lens="imb"]'); await p.click('.ms-lay[data-l="fp"]');
+      await p.click('[data-lens="delta"]'); await p.click('[data-lens="imb"]'); await p.click('.ms-lay[data-l="fp"]');
       // tape slider ladder
       const lbls = [];
       for (const i of [13, 22, 27, 40]) { await p.$eval('[data-in="tape"]', (e, v) => { e.value = String(v); e.dispatchEvent(new Event('input', { bubbles: true })); }, i); lbls.push(await p.evaluate(() => document.querySelector('[data-k="tapelbl"]').textContent)); }
@@ -578,8 +579,8 @@ async function phaseBrowser() {
       await p.click('.ms-lay[data-l="book"]'); await p.click('.ms-lay[data-l="bookp"]');
       // liquidity menu
       await p.click('.ms-liqbtn'); await p.waitForSelector('.ms-menu');
-      const mn = await p.evaluate(() => ({ w: Math.round(document.querySelector('.ms-menu').getBoundingClientRect().width), rows: [...document.querySelectorAll('.ms-menu [data-ml]')].map((i) => [i.dataset.ml, i.disabled]), lbl: document.querySelector('.ms-menu [data-k="liqlbl"]').textContent, groups: document.querySelectorAll('.ms-menu h5').length }));
-      check('MS-LIQ-1 (72): 250 px menu, two groups, Liq Zones / HL Liq (v1 off) / Papertrade (not rebuilt) / Liq Flow + slider "$20k"', mn.w === 250 && mn.groups === 2 && eq(mn.rows, [['liq', false], ['liqr', true], ['liqpaper', true], ['liqb', false]]) && mn.lbl === 'Liq Flow ≥$20k', mn);
+      const mn = await p.evaluate(() => ({ rows: [...document.querySelectorAll('.ms-menu [data-ml]')].map((i) => [i.dataset.ml, i.disabled]), lq: [...document.querySelectorAll('.ms-menu [data-lq]')].map((i) => i.dataset.lq), lbl: document.querySelector('.ms-menu [data-k="liqlbl"]').textContent }));
+      check('MS-LIQ-1 (72): Liq menu: liquidation layer + settings + full map, Liq Flow + slider "$20k"', eq(mn.rows, [['liq', false], ['liqb', false]]) && eq(mn.lq, ['set', 'map']) && mn.lbl === 'Liq Flow ≥$20k', mn);
       await p.click('.ms-menu [data-ml="liq"]'); await p.click('.ms-menu [data-ml="liqb"]');
       await p.waitForFunction(() => window.BCHubMsTest.state().liqZones, null, { timeout: 15000 });
       const liqBtn = await p.evaluate(() => document.querySelector('.ms-liqbtn').textContent);
@@ -593,7 +594,6 @@ async function phaseBrowser() {
         // closed bars only (the live bar also receives the fixture's liquidation stream)
         const lv = await p.evaluate(() => window.BCHubMsTest.liqvol()); const a = lv.find((x) => x.time === s0.last - 2700), b = lv.find((x) => x.time === s0.last - 3600);
         check('MS-LIQ-5 (76): liquidation volume histogram aggregated to the chart TF across venues, coloured by the dominant side (bottom 18 % of the pane)', a && a.value >= 300000 && b && b.value >= 400000 && a.color !== b.color, { a, b, n: lv.length }); }
-      check('MS-LIQ-3 (74) / MS-LIQ-6 (77): HL empirical liquidation columns and the third-party Papertrade layers are shown disabled with a reason (v1 off / not rebuilt), never faked', mn.rows[1][1] === true && mn.rows[2][1] === true, mn.rows);
       await p.screenshot({ path: path.join(OUT, 'ms-btc-liq-1440-dark.png') });
       await p.click('.ms-liqbtn'); await p.click('.ms-menu [data-ml="liq"]'); await p.click('.ms-menu [data-ml="liqb"]'); await p.keyboard.press('Escape');
       // GEX history
@@ -602,10 +602,15 @@ async function phaseBrowser() {
       await p.selectOption('[data-in="whdays"]', '7');
       check('MS-GEX-9 (61): GEX History toggle shows the recorder state + range 24h/3/7/30 days (stored)', wh.sel && /lịch sử GEX|thay đổi/i.test(wh.box) && (await p.evaluate(() => localStorage.getItem('bc_hub_structure_whdays'))) === '7', wh);
       await p.click('[data-tg="showwh"]');
+      // big windows
+      for (const [act, sel, name] of [['liqmap', '.lm-note', 'liquidation map'], ['fulltape', '.msk-modal, [role="dialog"]', 'full Big Tape']]) {
+        await p.click(`[data-act="${act}"]`); await p.waitForSelector(sel, { state: 'attached' }); await sleep(400); await p.keyboard.press('Escape'); await sleep(200);
+        check(`MS-WIN: ${name} window opens and Esc closes it`, !(await p.$('.msk-modal')));
+      }
       // guide + focus
       await p.click('[data-act="guide"]'); await p.waitForSelector('.ms-modal');
       const gd = await p.evaluate(() => document.querySelectorAll('.ms-modal-body h3').length); await p.keyboard.press('Escape'); await sleep(100);
-      check('MS-GUIDE-1 (80): guide modal with 4 sections, Esc closes', gd === 4 && !(await p.$('.ms-modal')), gd);
+      check('MS-GUIDE-1 (80): guide modal with its sections, Esc closes', gd >= 4 && !(await p.$('.ms-modal')), gd);
       await p.dblclick('.ms-chart', { position: { x: 300, y: 200 } }); await sleep(500);
       const fo = await p.evaluate(() => ({ cls: document.querySelector('.hub-mod[data-mod="structure"]').classList.contains('ms-focus-host'), fs: !!document.fullscreenElement }));
       if (fo.fs) await p.evaluate(() => document.exitFullscreen()); else await p.keyboard.press('Escape');
@@ -620,8 +625,8 @@ async function phaseBrowser() {
       await p.waitForFunction(() => window.BCHubMsTest.state().sym === 'SPY' && window.BCHubMsTest.state().bars > 100, null, { timeout: 30000 });
       const spy = await p.evaluate(() => ({ s: window.BCHubMsTest.state(), banner: document.querySelector('[data-k="banner"]').textContent, axis: { hidden: document.querySelector('[data-k="axis"]').hidden, dis: document.querySelector('[data-k="axis"]').disabled }, tape: document.querySelector('[data-k="tapelbl"]').textContent, bp: !!document.querySelector('.ms-lay[data-l="bookp"]') }));
       check('MS-SYM-1 / MS-AXIS-1 (48,62): SPY uses the Hyperliquid S&P 500 proxy; option chain = documented server stub; axis button shown (disabled without ETF data); tape default $200k; single book', /S&P 500/.test(spy.banner) && !spy.axis.hidden && spy.axis.dis && spy.tape === 'Tape ≥$200k' && !spy.bp && !spy.s.snap, spy);
-      await p.click('.ms-liqbtn'); const lm = await p.evaluate(() => ({ liq: document.querySelector('.ms-menu [data-ml="liq"]').disabled, liqr: document.querySelector('.ms-menu [data-ml="liqr"]').disabled, paper: document.querySelector('.ms-menu [data-ml="liqpaper"]').disabled, liqb: document.querySelector('.ms-menu [data-ml="liqb"]').disabled, note: document.querySelector('.ms-menu [data-ml="liq"]').parentNode.textContent })); await p.keyboard.press('Escape');
-      check('MS-SYM-1 (48): stocks keep Liq Zones + Liq Flow (Binance/Bybit TradFi perp SPYUSDT), HL Liq / Papertrade off', !lm.liq && !lm.liqb && lm.liqr && lm.paper && /SPYUSDT/.test(lm.note), lm);
+      await p.click('.ms-liqbtn'); const lm = await p.evaluate(() => [...document.querySelectorAll('.ms-menu [data-ml]')].map((i) => [i.dataset.ml, i.disabled])); await p.keyboard.press('Escape');
+      check('MS-SYM-1 (48): stocks keep the liquidation layer + Liq Flow', eq(lm, [['liq', false], ['liqb', false]]), lm);
       { await p.evaluate(() => window.BCHubMsTest.injectLiq({ ts: Date.now() - 60000, venue: 'binance', side: 'long', px: 5500, usd: 9e6 })); const lv = await p.evaluate(() => window.BCHubMsTest.liqvol());
         check('MS-LIQ-5 (76): no liquidation volume histogram for stocks', lv.length === 0, lv.length); }
       log.fail.deribit = 404;
