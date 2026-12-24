@@ -41,6 +41,11 @@ function zipOf(name, data) {
 }
 
 describe('hubdata runtime', () => {
+  test('DataStore: two jobs writing the same file at once do not take each other\'s temporary file', async () => {
+    const st = new DataStore(tmp()), r = await Promise.allSettled(Array.from({ length: 12 }, (_, i) => st.write('a/x.json', { i })));
+    assert.deepEqual(r.filter((x) => x.status === 'rejected' && x.reason.code === 'ENOENT'), []); // Windows may answer EPERM to simultaneous renames
+    assert.ok(r.some((x) => x.status === 'fulfilled'));
+  });
   test('DataStore: atomic world-readable writes, safe paths only, prune by day name', async () => {
     const root = tmp(), st = new DataStore(root);
     await st.write('hub/a/b.json', { x: 1 });

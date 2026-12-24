@@ -72,11 +72,12 @@ export class DataStore {
     }
   }
 
-  /** Atomic write: <file>.<pid>.tmp then rename (readers never see a partial file). */
+  seq = 0;
+  /** Atomic write: <file>.<pid>.<n>.tmp then rename (readers never see a partial file). */
   async write(rel, obj) {
     const p = this.path(rel);
     await this.ensureDir(dirname(p));
-    const tmp = `${p}.${process.pid}.tmp`;
+    const tmp = `${p}.${process.pid}.${++this.seq}.tmp`; // own name per write: two jobs may write the same file at once
     const body = typeof obj === 'string' ? obj : JSON.stringify(obj);
     await writeFile(tmp, body);
     await chmod(tmp, 0o644);
