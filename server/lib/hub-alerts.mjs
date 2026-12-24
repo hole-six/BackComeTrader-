@@ -8,7 +8,9 @@
 //              (missing files = nothing to do; the collector is a separate job)
 //   calendar   every 5 min: high-impact events of the live econ calendar (<HUB_DATA_DIR>/econ/econcal.<lang>.json written by
 //              server/integrations/hub-econ.mjs), about 1 h before (currency filter)
-//   gex        every 2 min: <HUB_DATA_DIR>/hub/gex/<sym>/today.json, spot crossing the gamma flip
+//   gex        every 2 min: <HUB_DATA_DIR>/hub/gex/<sym>/today.json, spot crossing the gamma flip or reaching the biggest
+//              call / put strike (each strike at most once per 12 h); US ETFs are worded at the price of their market
+//              (GLD → gold), the unit the page shows
 //   repeats    every pass: re-sends of unacknowledged alerts (prefs.repeat 1..2)
 // Semantics (src/api/chart.md §1, hub.md §1):
 //   hub price rule  "above" fires when price trades at/above the level (also when it already is); "below" mirrors it;
@@ -25,6 +27,7 @@ const require = createRequire(import.meta.url);
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 export const DEFAULT_DATA_DIR = '/var/lib/backcomtrader/data';
 const GEX_SYMS = ['BTC', 'ETH', 'SOL', 'SPY', 'QQQ', 'GLD', 'SLV', 'USO'];
+const GEX_NAME = { SPY: 'US500', QQQ: 'NAS100', GLD: 'XAUUSD', SLV: 'XAGUSD', USO: 'WTI' };
 
 let SIG = null;
 function sigCore() {
@@ -333,12 +336,14 @@ export class AlertEngine {
     let fired = 0, files = 0;
     for (const d of dirs.filter((x) => GEX_SYMS.includes(x.toUpperCase()))) {
       const j = await this.readJson(`hub/gex/${d}/today.json`);
-      const spot = Number(j?.spot), flip = Number(j?.gamma_flip);
-      if (!(spot > 0) || !(flip > 0)) continue;
+      const spot = Number(j?.spot), flip = Number(j?.gamma_flip), now = this.now();
+      if (!(spot > 0) || (Number(j.ts) > 0 && now - Number(j.ts) > 20 * 60_000)) continue;
       files++;
-      const sym = d.toUpperCase();
+      const sym = d.toUpperCase(), unit = Number(j.flow_divisor) > 0 ? Number(j.flow_divisor) : 1, tag = GEX_NAME[sym] ? `${sym} (${GEX_NAME[sym]})` : sym, ver = j.chain_v ? `:v${j.chain_v}` : '';
+      fired += await this.gexWalls(users, sym, tag, j, spot, unit, ver, now);
+      if (!(flip > 0)) continue;
       const regime = spot >= flip ? 'pos' : 'neg';
-      const k = `gex:${sym}`;
+      const k = `gex:${sym}${ver}`; // a new chain version starts a new state: a recalculated flip is not a crossing
       const prev = this.push.kv(k);
       this.push.setKv(k, regime);
       if (!prev || prev === regime) continue;
@@ -346,10 +351,33 @@ export class AlertEngine {
         fired++;
         await this.fire(u.user_id, 'gex', (lang) => {
           const vi = lang !== 'en';
-          return { title: `🧲 GEX ${sym}: ${regime === 'pos' ? (vi ? 'giá lên trên gamma flip' : 'price above the gamma flip') : (vi ? 'giá xuống dưới gamma flip' : 'price below the gamma flip')} ${fmtPrice(flip)}`, body: regime === 'pos' ? (vi ? 'Gamma dương: biến động thường bị nén.' : 'Positive gamma: moves tend to be dampened.') : (vi ? 'Gamma âm: biến động dễ bị khuếch đại.' : 'Negative gamma: moves tend to be amplified.'), url: `/${lang}/tools/chart?tab=structure&ms=${sym}`, tag: 'bc-gex-' + sym };
+          return { title: `🧲 GEX ${tag}: ${regime === 'pos' ? (vi ? 'giá lên trên gamma flip' : 'price above the gamma flip') : (vi ? 'giá xuống dưới gamma flip' : 'price below the gamma flip')} ${fmtPrice(flip * unit)}`, body: regime === 'pos' ? (vi ? 'Gamma dương: biến động thường bị nén.' : 'Positive gamma: moves tend to be dampened.') : (vi ? 'Gamma âm: biến động dễ bị khuếch đại.' : 'Negative gamma: moves tend to be amplified.'), url: `/${lang}/tools/chart?tab=structure&ms=${sym}`, tag: 'bc-gex-' + sym };
         });
       }
     }
     return { users: users.length, files, fired };
+  }
+
+  /** Spot reaching the biggest call strike (resistance) or put strike (support) since the previous pass. */
+  async gexWalls(users, sym, tag, j, spot, unit, ver, now) {
+    let prev = null; try { prev = JSON.parse(this.push.kv(`gexpx:${sym}${ver}`) || 'null'); } catch { /* start over */ }
+    this.push.setKv(`gexpx:${sym}${ver}`, JSON.stringify([now, spot]));
+    if (!prev || now - prev[0] > 10 * 60_000) return 0; // no recent price: nothing to compare with
+    const lv = Array.isArray(j.levels) ? j.levels : [], top = (sg) => lv.filter((l) => l.gex * sg > 0).sort((a, b) => Math.abs(b.gex) - Math.abs(a.gex))[0];
+    let fired = 0;
+    for (const [l, side] of [[top(1), 'call'], [top(-1), 'put']]) {
+      if (!l || !(l.strike > 0) || (prev[1] - l.strike) * (spot - l.strike) > 0) continue;
+      const k = `gexlv:${sym}:${l.strike}`; if (now - Number(this.push.kv(k) || 0) < 12 * 3_600_000) continue;
+      this.push.setKv(k, String(now));
+      for (const u of users) {
+        fired++;
+        await this.fire(u.user_id, 'gex', (lang) => {
+          const vi = lang !== 'en', px = fmtPrice(l.strike * unit);
+          return { title: side === 'call' ? (vi ? `🧲 GEX ${tag}: giá chạm mức kháng cự lớn ${px}` : `🧲 GEX ${tag}: price reached the big resistance level ${px}`) : (vi ? `🧲 GEX ${tag}: giá chạm mức hỗ trợ lớn ${px}` : `🧲 GEX ${tag}: price reached the big support level ${px}`),
+            body: vi ? 'Mức quyền chọn lớn nhất phía này. Đây là kết quả mô hình, không phải khuyến nghị mua bán.' : 'The biggest option level on this side. A model output, not a recommendation to trade.', url: `/${lang}/tools/chart?tab=structure&ms=${sym}`, tag: `bc-gexlv-${sym}` };
+        });
+      }
+    }
+    return fired;
   }
 }

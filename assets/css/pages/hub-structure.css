@@ -33,14 +33,33 @@
 .ms-lay { height: 30px; padding: 5px 7px; border-radius: 4px; border: 1px solid transparent; background: var(--color-surface-2); font-size: 10.5px; font-weight: 600; color: var(--color-ink-dim); white-space: nowrap; transition: color .15s, background .15s; }
 .ms-lay:hover { color: var(--color-ink-2); }
 .ms-lay.is-on { color: var(--color-accent); background: color-mix(in srgb, var(--color-accent) 13%, transparent); border-color: color-mix(in srgb, var(--color-accent) 28%, transparent); }
-/* desktop: three bars like the reference — command bar; [Liq ▾] + tape slider + toggles on one row; metric bar */
+/* desktop: one toolbar (wraps when it must) and one metric row */
 @media (min-width: 901px) {
-  .ms-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; padding: 8px 8px 0; }
+  .ms-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 5px; padding: 5px 8px 0; }
   .ms-head > .ms-cmd, .ms-head > .ms-status { display: contents; }
-  .ms-brk { flex-basis: 100%; height: 0; margin: 0; overflow: hidden; font-size: 0; }
-  .ms-head > .ms-status > * { margin-left: 8px; }
-  .ms-head > .ms-metrics { flex-basis: 100%; margin: 4px -8px 0; }
+  .ms-head > .ms-status > * { margin-inline-start: 4px; }
+  .ms-head > .ms-metrics { flex: 1 0 100%; min-width: 0; margin: 2px -8px 0; }
+  .ms-head .ms-sl span { min-width: 0; } .ms-head .ms-sl input { width: 80px; }
+  .ms-ddb, .ms-axis, .ms-sq { height: 28px; } .ms-sq { width: 28px; } .ms-lay { height: 28px; }
 }
+.ms-tools { display: inline-flex; align-items: center; gap: 4px; margin-inline-start: auto; }
+.ms-tools .ms-lay { display: inline-flex; align-items: center; gap: 5px; }
+.ms-help { position: relative; color: var(--color-accent); } .ms-help i { position: absolute; top: 2px; inset-inline-end: 2px; width: 7px; height: 7px; border-radius: 50%; background: var(--color-down); }
+.ms-seg { display: inline-flex; padding: 2px; gap: 2px; border-radius: 6px; background: var(--color-surface-2); border: 1px solid var(--color-hairline); }
+.ms-seg button { height: 22px; padding: 0 9px; border: 0; border-radius: 4px; background: none; font: inherit; font-size: 11px; font-weight: 600; color: var(--color-ink-dim); cursor: pointer; white-space: nowrap; }
+.ms-seg button[aria-pressed=true] { background: color-mix(in srgb, var(--color-accent) 16%, transparent); color: var(--color-accent); }
+.ms-term { cursor: help; } .ms-stat i.is-raw { text-transform: none; }
+.ms-h4b { margin-inline-start: auto; padding: 4px 0; border: 0; background: none; font-size: 10.5px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--color-accent); white-space: nowrap; } .ms-h4b:hover { text-decoration: underline; }
+.ms-box h4 .ms-term, .ms-stat.ms-term i { text-decoration: underline dotted color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: 3px; }
+.ms-asof { margin-inline-end: auto; font-size: 11px; color: var(--color-ink-dim); white-space: nowrap; } .ms-root .ms-asof.is-closed { color: var(--color-warn); }
+.ms-tip { position: fixed; z-index: 1400; max-width: min(280px, calc(100vw - 16px)); padding: 8px 10px; border-radius: 8px; background: var(--color-surface-3); color: var(--color-ink); border: 1px solid var(--color-hairline); box-shadow: 0 10px 30px var(--color-shade-glow, #0009); font-size: 12px; line-height: 1.45; pointer-events: none; }
+.ms-quick ul { list-style: none; margin: 0; padding: 7px 10px 8px; display: grid; gap: 4px; font-size: 11.5px; line-height: 1.4; color: var(--color-ink-2); }
+.ms-disc { flex: none; margin: 0; padding: 3px 10px; font-size: 10px; line-height: 1.35; color: var(--color-ink-dim); background: var(--color-surface-1); border-top: 1px solid var(--color-hairline); }
+/* basic mode: candles, four levels, the quick read and Big Tape */
+.ms-root.is-basic :is(.ms-adv, .ms-layers, .ms-status, .ms-axis) { display: none; }
+.ms-root.is-basic .ms-quick ul { font-size: 13px; gap: 8px; padding: 10px; }
+/* the header's "Ask" menu replaces both floating chat buttons on this tab (hidden, not removed: the menu presses them) */
+body.ms-on :is(.sw-launch, .ai-dock) { visibility: hidden !important; pointer-events: none !important; }
 .ms-status { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 2px 8px 6px; }
 .ms-sl { display: inline-flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 500; color: var(--color-ink-3); }
 .ms-sl span { min-width: 92px; } .ms-sl input { width: 100px; accent-color: var(--color-accent); }
@@ -51,15 +70,17 @@
 .ms-lens { display: inline-flex; align-items: center; gap: 4px; }
 .ms-lensb { height: 24px; padding: 0 7px; border-radius: 4px; border: 1px solid var(--color-hairline); background: var(--color-surface-2); font-size: 10.5px; font-weight: 600; color: var(--color-ink-dim); }
 .ms-lensb.is-on { color: var(--color-accent); border-color: color-mix(in srgb, var(--color-accent) 40%, transparent); background: color-mix(in srgb, var(--color-accent) 12%, transparent); }
-.ms-metrics { min-height: 42px; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px 14px; padding: 6px 10px; border-top: 1px solid var(--color-hairline); }
+.ms-metrics { min-height: 36px; display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; align-items: center; justify-content: flex-start; gap: 6px 12px; padding: 4px 10px; border-top: 1px solid var(--color-hairline); }
 .ms-badge { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 6px; border: 1px solid currentColor; background: color-mix(in srgb, currentColor 15%, transparent); white-space: nowrap; }
 .ms-root .ms-badge.is-flat { color: var(--color-ink-dim); }
 .ms-stat { display: inline-flex; flex-direction: column; line-height: 1.15; }
 .ms-stat i { font-style: normal; font-size: 9.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--color-ink-dim); }
 .ms-stat b { font-size: 12.5px; font-weight: 600; font-family: var(--font-mono); color: var(--color-ink-2); }
 
-/* ---------- main grid: chart | 270 | 280 with 1 px hairline gaps ---------- */
-.ms-main { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 270px 280px; gap: 1px; background: var(--color-hairline); }
+.ms-metrics::-webkit-scrollbar { display: none; } .ms-metrics > * { flex: none; }
+
+/* ---------- main grid: chart | 270 | 270 with 1 px hairline gaps (≥ 1280 px) ---------- */
+.ms-main { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 270px 270px; gap: 1px; background: var(--color-hairline); }
 .ms-chartpane { position: relative; min-width: 0; min-height: 0; background: var(--color-page); }
 .ms-chart { position: absolute; inset: 0; }
 .ms-ovl { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 2; }
@@ -70,12 +91,13 @@
 .ms-cd.cd-dn { background: color-mix(in srgb, var(--color-down) 92%, transparent); } .ms-cd.is-faded { opacity: .15; }
 .ms-banner { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); z-index: 5; max-width: min(560px, 90%); padding: 7px 12px; border-radius: 6px; font-size: 12px; text-align: center;
   color: var(--color-warn); background: color-mix(in srgb, var(--color-surface-1) 92%, transparent); border: 1px solid color-mix(in srgb, var(--color-warn) 35%, transparent); }
-.ms-col { display: flex; flex-direction: column; gap: 1px; min-height: 0; overflow: hidden; background: var(--color-hairline); }
+.ms-root.is-basic .ms-main { grid-template-columns: minmax(0, 1fr) 300px; }
+.ms-col { display: flex; flex-direction: column; gap: 1px; min-height: 0; overflow: hidden auto; scrollbar-width: thin; background: var(--color-hairline); }
 .ms-box { flex: none; background: var(--color-page); display: flex; flex-direction: column; min-height: 0; }
 .ms-grow { flex: 1 1 auto; min-height: 0; }
 .ms-box h4 { flex: 0 0 34px; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0; padding: 0 10px; background: var(--color-surface-2); font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--color-ink-dim); }
 .ms-box h4 small { font-size: 8.75px; color: var(--color-accent); letter-spacing: 0; text-transform: none; font-weight: 600; }
-.ms-list { position: relative; max-height: 230px; overflow-y: auto; scrollbar-width: thin; padding: 2px 0; }
+.ms-list { position: relative; max-height: 166px; overflow-y: auto; scrollbar-width: thin; padding: 2px 0; }
 .ms-grow .ms-list { max-height: none; flex: 1 1 auto; min-height: 120px; }
 .ms-row { display: grid; grid-template-columns: 58px 1fr; align-items: center; height: 18px; padding: 0 8px; }
 .ms-row span { font-size: 10px; font-family: var(--font-mono); color: var(--color-ink-dim); }
@@ -86,7 +108,7 @@
 .ms-track b.is-pos { background: color-mix(in srgb, var(--color-up) 75%, transparent); } .ms-track b.is-neg { background: color-mix(in srgb, var(--color-down) 75%, transparent); }
 .ms-legend { display: flex; justify-content: space-between; margin: 4px 10px 6px; font-size: 10.5px; }
 .ms-legend .is-call { color: var(--color-up); } .ms-legend .is-put { color: var(--color-down); }
-.ms-regime { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 6px; padding: 8px 10px 4px; }
+.ms-regime { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 5px; padding: 8px 10px 4px; }
 .ms-rcell { display: flex; flex-direction: column; gap: 2px; min-height: 49px; }
 .ms-rcell i { font-style: normal; font-size: 9.5px; font-weight: 600; color: var(--color-ink-dim); text-transform: uppercase; letter-spacing: .03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ms-rbar { position: relative; height: 4px; border-radius: 2px; background: linear-gradient(90deg, color-mix(in srgb, var(--color-down) 55%, transparent), var(--color-surface-3), color-mix(in srgb, var(--color-up) 55%, transparent)); }
@@ -97,11 +119,11 @@
 .ms-rcell small { font-size: 9.5px; color: var(--color-ink-dim); }
 .ms-verdict { margin: 4px 10px 2px; font-size: 11px; font-weight: 600; color: var(--color-ink-dim); }
 .ms-verdict.is-amber { color: var(--color-gauge-3); }
-.ms-tape { flex: 1 1 auto; min-height: 120px; max-height: 100%; overflow-y: auto; scrollbar-width: thin; }
+.ms-tape { flex: 1 1 auto; min-height: 98px; max-height: 100%; overflow-y: auto; scrollbar-width: thin; }
 .ms-trow { display: grid; grid-template-columns: 30px 30px 28px minmax(0, 1fr) 44px 34px; gap: 4px; align-items: center; height: 19px; padding: 0 8px; font-size: 10px; font-family: var(--font-mono); color: var(--color-ink-3); }
 .ms-trow:nth-child(even) { background: color-mix(in srgb, var(--color-ink) 3%, transparent); }
 .ms-trow i { font-style: normal; color: var(--color-ink-dim); text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ms-strikes { max-height: 280px; overflow: auto; scrollbar-width: thin; }
+.ms-strikes { max-height: 260px; overflow: auto; scrollbar-width: thin; }
 .ms-tbl { width: 100%; border-collapse: collapse; font-size: 9.5px; font-family: var(--font-mono); }
 .ms-tbl th { position: sticky; top: 0; background: var(--color-surface-2); color: var(--color-ink-dim); font-weight: 600; padding: 3px 2px; text-align: right; }
 .ms-tbl th:first-child, .ms-tbl td:first-child { text-align: left; padding-left: 8px; }
@@ -122,6 +144,11 @@
 .ms-mrow { display: flex; align-items: center; gap: 6px; height: 28px; cursor: pointer; }
 .ms-mrow input { accent-color: var(--color-accent); } .ms-mrow small { color: var(--color-ink-dim); margin-left: auto; font-size: 10px; }
 .ms-mrow.is-dis { opacity: .55; cursor: not-allowed; }
+.ms-mrow select { margin-inline-start: auto; height: 26px; border-radius: 4px; border: 1px solid var(--color-hairline); background: var(--color-surface-1); color: var(--color-ink-2); font: inherit; font-size: 12px; }
+.ms-mbtn { display: block; width: 100%; padding: 9px 8px; border: 0; border-radius: 6px; background: none; text-align: start; font-size: 13px; } .ms-mbtn:hover { background: var(--color-surface-3); }
+.ms-ftbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px 18px; font-size: 12px; }
+.ms-ft { max-height: 56vh; overflow-y: auto; padding: 0 8px; } .ms-ft .ms-trow { grid-template-columns: 48px 48px 44px minmax(0, 1fr) 70px 54px; height: 24px; font-size: 12px; }
+.ms-modal .is-up, .ms-tip .is-up { color: var(--color-up); } .ms-modal .is-down { color: var(--color-down); }
 .ms-menu .ms-sl { margin: 4px 0; } .ms-menu .ms-sl input { width: 110px; }
 .ms-mnote { margin: 8px 0 0; font-size: 11px; color: var(--color-ink-dim); line-height: 1.45; }
 .ms-modal { position: fixed; inset: 0; z-index: 1300; display: grid; place-items: center; padding: 16px; }
@@ -134,11 +161,22 @@
 .ms-modal-body h3 { margin: 16px 0 4px; padding-left: 10px; border-left: 3px solid var(--color-accent); font-size: 13.5px; color: var(--color-ink); }
 
 /* ---------- focus mode (CSS fallback + fullscreen) ---------- */
-.ms-focus-host .ms-main { grid-template-columns: minmax(0, 1fr); }
+.ms-focus-host .ms-main, .ms-focus-host .ms-root.is-basic .ms-main { grid-template-columns: minmax(0, 1fr); }
 .ms-focus-host .ms-col { display: none; }
 .ms-focus-host .ms-head { position: sticky; top: 0; z-index: 6; }
 .ms-root:fullscreen { background: var(--color-page); }
 @media (prefers-reduced-motion: reduce) { .ms-lay, .ms-cd { transition: none; } }
+
+/* ---------- under 1280 px: the chart takes the full width, the side columns follow below (page scrolls) ---------- */
+@media (min-width: 901px) and (max-width: 1279px) {
+  .ms-host { overflow-y: auto; }
+  .ms-root { flex: none; min-height: 100%; }
+  .ms-main, .ms-root.is-basic .ms-main { flex: none; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ms-root.is-basic .ms-main { grid-template-columns: minmax(0, 1fr); }
+  .ms-chartpane { grid-column: 1 / -1; height: max(360px, calc(100dvh - 250px)); }
+  .ms-col { overflow: visible; }
+  .ms-grow .ms-list, .ms-tape { max-height: 280px; flex: none; }
+}
 
 /* ---------- phone / tablet (≤ 900 px) ---------- */
 @media (max-width: 900px) {
@@ -150,8 +188,11 @@
   .ms-sep { display: none; }
   .ms-lay, .ms-ddb, .ms-sq, .ms-axis { min-height: 36px; }
   .ms-status { gap: 6px 8px; }
-  .ms-metrics { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; }
-  .ms-metrics > * { flex: none; }
+  .ms-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 8px 0; }
+  .ms-head > .ms-cmd, .ms-head > .ms-status { display: contents; }
+  .ms-brand { display: none; } .ms-tools { margin: 0; order: 1; } .ms-head .ms-layers { order: 2; } .ms-head > .ms-status > * { order: 3; }
+  .ms-head > .ms-metrics { order: 4; flex: 1 0 100%; min-width: 0; margin: 0 -8px; } .ms-seg button { height: 30px; } .ms-tools .ms-lay { min-width: 36px; justify-content: center; }
+  .ms-asof { margin-inline-end: 0; }
   .ms-main { display: flex; flex-direction: column; flex: none; }
   .ms-chartpane { height: 82dvh; min-height: 360px; flex: none; }
   .ms-col { overflow: visible; }

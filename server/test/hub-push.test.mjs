@@ -324,6 +324,21 @@ describe('hub push + sync over HTTP', () => {
     assert.equal(pushes('calendar').length, n2 + 1); // once per event
   });
 
+  test('GEX: flip crossing and the big strikes, at the price of the market, each strike once per 12 h', async () => {
+    await c.post('/api/hub/push/subscribe', { device, prefs: { repeat: 0, gex: null } });
+    const dir = join(dataDir, 'hub/gex/gld'); mkdirSync(dir, { recursive: true });
+    const put = (spot, extra = {}) => writeFileSync(join(dir, 'today.json'), JSON.stringify({ spot, gamma_flip: 330, flow_divisor: 10, chain_v: 3, ts: t.clock.t, levels: [{ strike: 340, gex: 9e7 }, { strike: 336, gex: 2e7 }, { strike: 325, gex: -8e7 }], ...extra }));
+    const n = () => pushes('gex').length, n0 = n(), pass = async (spot, extra) => { t.advance(120_000); put(spot, extra); await t.app.hubAlerts.gexPass(); };
+    await pass(335); assert.equal(n(), n0); // first look
+    await pass(338); assert.equal(n(), n0); // 336 is not the biggest strike
+    await pass(340.5); assert.equal(n(), n0 + 1); assert.match(pushes('gex').at(-1).title, /GLD \(XAUUSD\): giá chạm mức kháng cự lớn 3[,.]?400/);
+    await pass(339); await pass(341); assert.equal(n(), n0 + 1); // cooldown
+    await pass(329); assert.equal(n(), n0 + 2); assert.match(pushes('gex').at(-1).title, /xuống dưới gamma flip 3[,.]?300/);
+    await pass(324); assert.equal(n(), n0 + 3); assert.match(pushes('gex').at(-1).title, /mức hỗ trợ lớn 3[,.]?250/);
+    await pass(335, { chain_v: 4 }); assert.equal(n(), n0 + 3); // a new chain version is not a crossing
+    await pass(320, { chain_v: 4, ts: t.clock.t - 3_600_000 }); assert.equal(n(), n0 + 3); // stale file
+  });
+
   test('410 from the push service deletes the subscription; unsubscribe clears the choices', async () => {
     const k2 = uaKeys();
     await c.post('/api/hub/push/subscribe', { device: 'dev_gone_01', subscription: { endpoint: `${base}/push/gone/1`, keys: k2.keys } });

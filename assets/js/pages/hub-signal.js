@@ -1046,7 +1046,7 @@
 
   // ================================================================== mount / routing
   function mount(el, c) {
-    ctx = c; root = el; T = L[c.lang] || L.vi; root.classList.add('sig-host');
+    ctx = c; root = el; T = L[c.lang] || L.en; root.classList.add('sig-host');
     const explicit = ctx.param('sig') || ctx.params?.get('sig') || ctx.param('sym') || ctx.params?.get('sym');
     chartAtHide = currentChart();
     const initial = signalSlug(explicit) || (!explicit && signalSlug(chartAtHide));

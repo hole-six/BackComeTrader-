@@ -273,9 +273,9 @@
   var me = d.currentScript;
   if (SKIP.test(location.pathname) || (me && me.hasAttribute('data-no-auto')) || !('fetch' in w) || !w.Promise) return;
   var start = function () {
-    var chart = d.body && d.body.classList.contains('page-chart');
+    if (d.body && d.body.classList.contains('page-chart')) return; // never over a chart: the same message shows on the next normal page
     var idle = w.requestIdleCallback ? function (f) { w.requestIdleCallback(f, { timeout: 2500 }); } : function (f) { setTimeout(f, 1); };
-    setTimeout(function () { idle(run); }, chart ? 2500 : 700); // the chart first draws its candles
+    setTimeout(function () { idle(run); }, 700);
   };
   if (d.readyState === 'complete') start(); else w.addEventListener('load', start, { once: true });
 })();

@@ -11,10 +11,11 @@
 //   hub_positioning   60 s    hub/positioning/grid.json                       Binance/Bybit ratios, Binance/Bybit/OKX/Hyperliquid funding, F&G (sentiment/fear-greed.json)
 //   hub_cot           12 h    hub/positioning/cot/<SYM>.json                  CFTC legacy futures-only annual file (www.cftc.gov, needs a User-Agent)
 //   hub_macro         60 min  hub/macro/state.json                            Hyperliquid daily regimes (same 4 as the page) + F&G + FRED DGS10, VIXCLS (keyless CSV)
-// Not built (no keyless source): TradFi option chains for SPY/QQQ/GLD/SLV/USO (paid feed), OANDA retail book (key), VN30F1M
+// Not built (no keyless source): OANDA retail book (key), VN30F1M
 // and VN/US stock boards (licensed EOD). The trade/liquidation collector lives in hub-collector.mjs.
 import { inflateRawSync } from 'node:zlib';
 import { loadCore } from '../lib/hub-runtime.mjs';
+import { chainRows } from '../lib/option-iv.mjs';
 import { readFng, zoneKey } from './hub-sentiment.mjs';
 
 export const meta = {
@@ -218,6 +219,7 @@ async function runGex(ctx) {
     await ctx.write(`${dir}/today.json`, snap);
     const dk = `${dir}/${dayKey(now)}.json`, hist = await ctx.read(dk, []), last = hist[hist.length - 1];
     if (!last || snap.ts - last[0] >= 170_000) { hist.push(gexHistRow(snap)); await ctx.write(dk, hist); }
+    await ctx.write(`${dir}/exp.json`, expirySnaps(K, rows, snap, { now, spot: snap.spot }));
     out.push(`${base}:${rows.length}`);
   }
   if (ctx.now() - gexPrunedAt > 6 * 3_600_000) { gexPrunedAt = ctx.now(); for (const b of GEX_SYMS) await ctx.store.prune(`hub/gex/${b.toLowerCase()}`, 30, ctx.now()); }
@@ -488,9 +490,10 @@ async function runStocks(ctx, kind) {
 }
 
 // ================================================================== GEX for the US ETFs (SPY, QQQ, GLD, SLV, USO)
-// Free delayed chains: Yahoo Finance options (cookie + crumb, like the browser), open interest + implied volatility per
-// contract, expiries within 45 days. Contracts become Deribit-style names for the same gexSnapshot core, with the real
-// expiry (16:00 New York) passed as o.exp and the 100-share multiplier as size. CBOE's delayed-quotes CDN answers the
+// Free delayed chains: Yahoo Finance options (cookie + crumb, like the browser), open interest + prices per contract,
+// expiries within 45 days. Yahoo's impliedVolatility is NOT used: without live quotes it holds placeholders (3.125 %, 0.001 %)
+// — server/lib/option-iv.mjs solves our own from the bid/ask or the last trades. Contracts become Deribit-style names for
+// the same gexModel core, with the real expiry (16:00 New York) as exp and the 100-share multiplier in oi. CBOE's delayed-quotes CDN answers the
 // VPS with a Cloudflare 403, so it is not used.
 export const ETF_GEX = ['SPY', 'QQQ', 'GLD', 'SLV', 'USO'];
 const YQ = 'https://query2.finance.yahoo.com', Y_UA = 'Mozilla/5.0 (compatible; chart-relay/1.0)';
@@ -498,14 +501,13 @@ const MON3 = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OC
 const nyFmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', hourCycle: 'h23' });
 /** 16:00 New York on the UTC calendar day of expiryMidnightMs. */
 export function nyClose(ms) { const off = 12 - Number(nyFmt.format(new Date(ms + 12 * 3_600_000))); return ms + (16 + off) * 3_600_000; }
-/** Yahoo contracts → gexSnapshot rows. */
-export function yahooRows(sym, contracts, call) {
+/** Yahoo contracts of one side → {name, k, call, oi, volume, bid, ask, last, lastAt} (its IV field is ignored on purpose). */
+export function yahooContracts(sym, contracts, call) {
   const out = [];
   for (const c of contracts || []) {
-    const iv = +c.impliedVolatility, oi = +c.openInterest, k = +c.strike, e = +c.expiration * 1000;
-    if (!(oi > 0) || !(iv >= 0.01 && iv <= 3) || !(k > 0) || !e) continue;
+    const k = +c.strike, e = +c.expiration * 1000; if (!(k > 0) || !e) continue;
     const d = new Date(e), ks = String(k).replace('.', 'd');
-    out.push({ name: `${sym}-${d.getUTCDate()}${MON3[d.getUTCMonth()]}${String(d.getUTCFullYear()).slice(2)}-${ks}-${call ? 'C' : 'P'}`, oi, iv: iv * 100, size: 100, exp: nyClose(e) });
+    out.push({ name: `${sym}-${d.getUTCDate()}${MON3[d.getUTCMonth()]}${String(d.getUTCFullYear()).slice(2)}-${ks}-${call ? 'C' : 'P'}`, k, call: !!call, oi: +c.openInterest || 0, volume: +c.volume || 0, bid: +c.bid || 0, ask: +c.ask || 0, last: +c.lastPrice || 0, lastAt: (+c.lastTradeDate || 0) * 1000 });
   }
   return out;
 }
@@ -525,14 +527,38 @@ async function yahooChain(ctx, sym, maxDays = 45) {
   let j; try { j = await q(''); } catch (e) { if (e.status !== 401) throw e; a = await yahooAuth(ctx, true); j = await q(''); }
   const res = j.optionChain && j.optionChain.result && j.optionChain.result[0]; if (!res) throw new Error(`yahoo: no chain for ${sym}`);
   const spot = +(res.quote && (res.quote.regularMarketPrice || res.quote.postMarketPrice)) || null, time = res.quote && +res.quote.regularMarketTime ? res.quote.regularMarketTime * 1000 : null;
-  const cut = ctx.now() / 1000 + maxDays * 86400, rows = [];
-  const add = (o) => { if (o) { rows.push(...yahooRows(sym, o.calls, true), ...yahooRows(sym, o.puts, false)); } };
+  const cut = ctx.now() / 1000 + maxDays * 86400, expiries = [];
+  const add = (o) => { if (o) expiries.push({ exp: nyClose(+o.expirationDate * 1000), contracts: [...yahooContracts(sym, o.calls, true), ...yahooContracts(sym, o.puts, false)] }); };
   add(res.options && res.options[0]);
   for (const d of (res.expirationDates || []).slice(1).filter((d) => d <= cut).slice(0, 14)) {
     await sleep(300);
     try { const x = await q(`&date=${d}`); add(x.optionChain.result[0].options[0]); } catch { /* one expiry missing: keep the rest */ }
   }
-  return { rows, spot, time };
+  let bars = [];
+  try { const c = (await ctx.get(`${YQ}/v8/finance/chart/${sym}?interval=5m&range=5d`, { ua: Y_UA, headers: { cookie: a.cookie }, retries: 1, timeoutMs: 20_000 })).chart.result[0], q5 = c.indicators.quote[0].close; bars = c.timestamp.map((t, i) => [t, q5[i]]); } catch { /* live quotes still work */ }
+  return { expiries, spot, time, bars, live: !!res.quote && res.quote.marketState === 'REGULAR' };
+}
+/** The listed 30-day volatility index of the same market: an independent check of our own ATM IV (free, Yahoo). */
+export const IV_INDEX = { SPY: '^VIX', QQQ: '^VXN', GLD: '^GVZ', SLV: '^VXSLV', USO: '^OVX' };
+async function ivIndex(ctx, sym) {
+  try { const v = +(await ctx.get(`${YQ}/v8/finance/chart/${encodeURIComponent(IV_INDEX[sym])}?interval=1d&range=5d`, { ua: Y_UA, retries: 1, timeoutMs: 15_000 })).chart.result[0].meta.regularMarketPrice; return v > 0 ? v / 100 : null; } catch { return null; }
+}
+/** ATM IV of the expiry closest to 30 days (the convention of VIX/GVZ); expiries under 3 days are skipped when others exist. */
+export function atm30(atm, nowMs) {
+  const e = Object.entries(atm).map(([x, v]) => [(+x - nowMs) / 86_400_000, v]).filter(([d, v]) => d > 0 && v > 0), far = e.filter(([d]) => d >= 3), list = far.length ? far : e;
+  return list.length ? list.reduce((a, b) => (Math.abs(b[0] - 30) < Math.abs(a[0] - 30) ? b : a))[1] : null;
+}
+/**
+ * Yahoo chain → the model input kept in memory, or a thrown reason: the caller then keeps the previous good chain, so a bad
+ * answer (half a chain, open interest missing, volatility far from the listed index) never reaches the page.
+ */
+export function buildEtfChain(sym, y, { divisor = null, index = null, prev = null, nowMs }) {
+  const at = y.time || nowMs, r = chainRows(y.expiries, { S: y.spot, at, bars: y.bars, live: y.live });
+  const nCall = r.rows.filter((x) => x.name.endsWith('-C')).length, nPut = r.rows.length - nCall, oi = r.rows.reduce((s, x) => s + x.oi, 0), atm = atm30(r.atm, nowMs);
+  if (nCall < 10 || nPut < 10) throw new Error(`thin chain (${nCall} calls, ${nPut} puts)`);
+  if (!(atm > 0) || (index && (atm < index * 0.5 || atm > index * 1.5))) throw new Error(`ATM IV ${atm ? (atm * 100).toFixed(1) : '-'}% vs index ${index ? (index * 100).toFixed(1) : '-'}%`);
+  if (prev && prev.oi > 0 && oi < prev.oi * 0.4 && nowMs - prev.built < 36 * 3_600_000) throw new Error('open interest missing');
+  return { rows: r.rows, atm, atms: r.atm, oi, nCall, nPut, built: nowMs, index, live: y.live, iv_src: r.quoted > r.traded ? 'quotes' : 'trades', spot_close: y.spot, divisor, asof_ms: y.time || null, asof: y.time ? new Date(y.time).toISOString().slice(0, 16).replace('T', ' ') + 'Z' : null };
 }
 // Live re-pricing (HUB-signal-structure-62): the chain (OI, IV) refreshes every 10 min, but spot follows the Hyperliquid
 // HIP-3 perp of the same market every minute: spot = perp mid ÷ divisor, divisor = perp price at the ETF's last regular
@@ -549,31 +575,46 @@ async function hlMids(ctx) { return ctx.get(HL, { body: JSON.stringify({ type: '
 export function etfSnapshot(K, sym, chain, mid, nowMs) {
   if (!chain || !chain.rows.length) return null;
   const spot = mid > 0 && chain.divisor > 0 ? mid / chain.divisor : chain.spot_close;
-  const snap = K.gexModel(chain.rows, { now: nowMs, spot, horizonH: ETF_HORIZON_H[sym] });
+  const snap = K.gexModel(chain.rows, { now: nowMs, spot, horizonH: ETF_HORIZON_H[sym], atmIv: chain.atm, yearDays: 252 }); // 1σ of one US trading day
   if (!snap) return null;
   snap.levels.forEach((l) => { l.call_oi = Math.round(l.call_oi / 100); l.put_oi = Math.round(l.put_oi / 100); }); // table OI in contracts
-  return Object.assign(snap, { sym, source: 'Yahoo Finance options (delayed)', asof: chain.asof, spot_close: chain.spot_close, spot_src: mid > 0 && chain.divisor > 0 ? 'live-proxy' : 'close', flow_sym: ETF_PROXY[sym], flow_divisor: chain.divisor, live_ts: nowMs });
+  return Object.assign(snap, { sym, chain_v: CHAIN_V, source: 'Yahoo Finance options (delayed)', asof: chain.asof, asof_ms: chain.asof_ms ?? null, market: chain.live ? 'open' : 'closed', iv_src: chain.iv_src || null, iv_index: chain.index ? { sym: IV_INDEX[sym].slice(1), value: chain.index } : null, n_call: chain.nCall ?? null, n_put: chain.nPut ?? null, chain_at: chain.built ?? null, spot_close: chain.spot_close, spot_src: mid > 0 && chain.divisor > 0 ? 'live-proxy' : 'close', flow_sym: ETF_PROXY[sym], flow_divisor: chain.divisor, live_ts: nowMs });
+}
+// chain_v 3 = own IV (2026-12-24). History rows and alert states from older chains (junk IV) are not comparable: the 7th
+// column marks the good ones and readers skip the rest for ETFs.
+export const CHAIN_V = 3;
+/** hub/gex/<sym>/exp.json: one compact snapshot per expiry (GEX levels, profile, flip, max pain), loaded when a user picks one. */
+export function expirySnaps(K, rows, base, { now, spot, atms = {}, yearDays, scale = 1 }) {
+  const out = {};
+  for (const e of base.expiries || []) {
+    const hz = Math.min(base.horizon_h, Math.max(1, (e.exp - now) / 3_600_000)), s = K.gexModel(rows.filter((r) => K.expOf(r) === e.exp), { now, spot, horizonH: hz, atmIv: atms[e.exp], yearDays }); if (!s) continue;
+    s.levels.forEach((l) => { l.call_oi = Math.round(l.call_oi / scale); l.put_oi = Math.round(l.put_oi / scale); });
+    s.profile = s.profile.filter((p) => Math.abs(p.strike / spot - 1) <= 0.25 && p.gex).map((p) => ({ strike: p.strike, gex: Math.round(p.gex) })); delete s.expiries; out[e.label] = s;
+  }
+  return { ts: now, spot, expiries: out };
 }
 async function writeEtf(ctx, sym, snap) {
   await withFlow(ctx, snap, sym, snap.flow_divisor || 1);
   const dir = `hub/gex/${sym.toLowerCase()}`;
   await ctx.write(`${dir}/today.json`, snap);
   const dk = `${dir}/${dayKey(snap.ts)}.json`, hist = await ctx.read(dk, []), last = hist[hist.length - 1];
-  if (!last || snap.ts - last[0] >= 170_000) { hist.push(gexHistRow(snap)); await ctx.write(dk, hist); }
+  if (!last || snap.ts - last[0] >= 170_000) { hist.push([...gexHistRow(snap), CHAIN_V]); await ctx.write(dk, hist); }
+  const ch = etfChains[sym]; if (ch) await ctx.write(`${dir}/exp.json`, expirySnaps(msCore(), ch.rows, snap, { now: snap.ts, spot: snap.spot, atms: ch.atms, yearDays: 252, scale: 100 }));
 }
 async function runEtfGex(ctx) {
   const K = msCore(), out = [];
   let mids = {}; try { mids = await hlMids(ctx); } catch { /* close price */ }
   for (const sym of ETF_GEX) {
     try {
-      const { rows, spot, time } = await yahooChain(ctx, sym);
+      const y = await yahooChain(ctx, sym), { spot, time } = y;
       let divisor = null;
       if (spot > 0 && time) { const px = ctx.now() - time < 5 * 60_000 ? +mids[ETF_PROXY[sym]] : await hlPriceAt(ctx, ETF_PROXY[sym], time).catch(() => null); if (px > 0) divisor = px / spot; }
-      etfChains[sym] = { rows: rows.map((r) => ({ name: r.name, oi: r.oi * (r.size || 100), iv: r.iv, exp: r.exp })), spot_close: spot, divisor, asof: time ? new Date(time).toISOString().slice(0, 16).replace('T', ' ') + 'Z' : null };
+      if (!divisor && etfChains[sym]) divisor = etfChains[sym].divisor;
+      etfChains[sym] = buildEtfChain(sym, y, { divisor, index: await ivIndex(ctx, sym), prev: etfChains[sym], nowMs: ctx.now() });
       const snap = etfSnapshot(K, sym, etfChains[sym], +mids[ETF_PROXY[sym]], ctx.now());
       if (!snap) { out.push(`${sym}:empty`); continue; }
       await writeEtf(ctx, sym, snap);
-      out.push(`${sym}:${rows.length}`);
+      out.push(`${sym}:${etfChains[sym].rows.length}`);
     } catch (e) { out.push(`${sym}:${e.message}`); }
   }
   for (const b of ETF_GEX) await ctx.store.prune(`hub/gex/${b.toLowerCase()}`, 30, ctx.now());

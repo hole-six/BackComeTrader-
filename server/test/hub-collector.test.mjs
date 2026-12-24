@@ -190,6 +190,7 @@ describe('Collector state', () => {
     assert.deepEqual(trimTape(rows.slice(), 'BTC', NOW).map((r) => r.usd), [300_000, 260_000, 60_000, 12_000]);
     assert.deepEqual(trimTape(rows.slice(), 'ETH', NOW).map((r) => r.usd), [300_000, 200_000, 260_000, 60_000, 12_000]);
     assert.ok(TAPE.big.SOL === 50_000 && trimTape([T(NOW - 5 * h, 'buy', 55_000)], 'SOL', NOW).length === 1);
+    assert.deepEqual(trimTape([T(NOW - 13 * 24 * h, 'buy', 210_000), T(NOW - 15 * 24 * h, 'buy', 9e6), T(NOW - 3 * h, 'buy', 20_000)], 'GLD', NOW).map((r) => r.usd), [210_000]); // TradFi proxies: big rows 14 days
     const c = new Collector(['BTC']);
     c.addTrade('BTC', T(NOW, 'buy', 9_999)); // below $10k: CVD only
     assert.equal(c.tape.BTC.length, 0);

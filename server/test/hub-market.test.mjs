@@ -7,7 +7,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { deflateRawSync } from 'node:zlib';
 import { DataStore, HubData, httpGet, loadCore } from '../lib/hub-runtime.mjs';
-import { signalEntry, spotEntry, refineDaily, spotUniverse, optionRows, gexHistRow, positioningRow, oiChange, oandaRatio, unzipFirst, parseCot, cotStats, parseFredCsv, fredVotes, jobs, COT, nyClose, yahooRows, weekly, liquidity, stockQueue, inWindow, STOCKS, netDollar, etfSnapshot, ETF_HORIZON_H } from '../integrations/hub-market.mjs';
+import { signalEntry, spotEntry, refineDaily, spotUniverse, optionRows, gexHistRow, positioningRow, oiChange, oandaRatio, unzipFirst, parseCot, cotStats, parseFredCsv, fredVotes, jobs, COT, nyClose, yahooContracts, buildEtfChain, expirySnaps, atm30, CHAIN_V, weekly, liquidity, stockQueue, inWindow, STOCKS, netDollar, etfSnapshot, ETF_HORIZON_H } from '../integrations/hub-market.mjs';
+import { bsPrice, impliedVol, priceAt, parityForward, chainRows } from '../lib/option-iv.mjs';
 import { hubDataRoot } from '../integrations/hub-jobs.mjs';
 
 const FIX = new URL('./fixtures/hub-market/', import.meta.url);
@@ -251,21 +252,63 @@ describe('hub-market jobs', () => {
     assert.equal(fredVotes([], [['2026-01-01', 12]]).vix, 1);
   });
 
-  test('ETF GEX: Yahoo contracts → snapshot with the real 16:00 New York expiry and the 100-share multiplier', () => {
+  // A GLD-like chain whose true volatility is known (25 % at the money, higher for low strikes). Every contract carries the
+  // placeholder volatility Yahoo sends when the US market is closed; prices are last trades made at different ETF prices.
+  const AT = Date.parse('2026-12-23T21:00:00Z'), S0 = 331.31, YR = 365 * 86_400_000;
+  const trueIv = (k, s) => 0.25 - 0.25 * Math.log(k / s) * (k < s ? 1 : 0.2);
+  const px5 = (ms) => S0 + 3 * Math.sin((AT - ms) / 5_000_000);
+  const bars5 = Array.from({ length: 400 }, (_, i) => [AT / 1000 - (399 - i) * 300, px5(AT - (399 - i) * 300_000)]);
+  const yahoo = (day, call) => Array.from({ length: 61 }, (_, i) => 300 + i).map((k, i) => {
+    const e = Date.parse(day + 'T00:00:00Z'), last = Math.floor((AT - (i % 12) * 600_000) / 300_000) * 300_000, sp = px5(last);
+    return { strike: k, expiration: e / 1000, openInterest: 100 + i * 10, volume: 5, impliedVolatility: 0.00001, bid: 0, ask: 0, lastPrice: bsPrice(sp, k, (nyClose(e) - last) / YR, trueIv(k, sp), call), lastTradeDate: last / 1000 };
+  });
+  const chainOf = (days, mut = (x) => x) => ({ expiries: days.map((d) => ({ exp: nyClose(Date.parse(d + 'T00:00:00Z')), contracts: mut([...yahooContracts('GLD', yahoo(d, true), true), ...yahooContracts('GLD', yahoo(d, false), false)]) })), spot: S0, time: AT, bars: bars5, live: false });
+  const DAYS = ['2026-12-31', '2027-01-08', '2027-01-22'];
+
+  test('option IV: Black-Scholes inversion, price at the time of the trade, parity on live quotes', () => {
+    for (const [k, call] of [[300, false], [331, true], [331, false], [360, true]]) assert.ok(Math.abs(impliedVol(bsPrice(S0, k, 0.08, 0.27, call), S0, k, 0.08, call) - 0.27) < 1e-6);
+    assert.equal(impliedVol(0.5, 331, 300, 0.05, true), null); // below intrinsic value
+    assert.equal(priceAt([[1000, 10], [1300, 11], [1600, null]], 1_650_000), 11); assert.equal(priceAt([[1000, 10]], 9_000_000), null); assert.equal(priceAt([], 5), null);
+    const q = [-2, -1, 0, 1, 2].flatMap((d) => [true, false].map((call) => { const p = bsPrice(333, 331 + d, 0.05, 0.25, call); return { k: 331 + d, call, bid: p - 0.02, ask: p + 0.02 }; }));
+    assert.ok(Math.abs(parityForward(q, 331) - 333) < 0.01); assert.equal(parityForward(q.slice(0, 2), 331), null);
+  });
+
+  test('ETF GEX: closed US market (placeholder IV, no quotes) still gives puts, the true ATM IV and the documented GEX formula', () => {
     assert.equal(new Date(nyClose(Date.parse('2026-12-18T00:00:00Z'))).toISOString(), '2026-12-18T21:00:00.000Z'); // EST
     assert.equal(new Date(nyClose(Date.parse('2026-07-17T00:00:00Z'))).toISOString(), '2026-07-17T20:00:00.000Z'); // EDT
-    const j = JSON.parse(fix('yahoo-spy-options.json')), res = j.optionChain.result[0], o = res.options[0];
-    const rows = [...yahooRows('SPY', o.calls, true), ...yahooRows('SPY', o.puts, false)];
-    assert.ok(rows.length > 10 && rows.every((r) => /^SPY-[0-9]{1,2}[A-Z]{3}[0-9]{2}-[0-9]+(d[0-9]+)?-[CP]$/.test(r.name) && r.size === 100 && r.iv >= 1 && r.oi > 0));
-    assert.ok(rows.every((r) => S.parseInstrument(r.name) && r.exp > S.parseInstrument(r.name).expiry)); // later than Deribit 08:00 UTC
-    assert.equal(yahooRows('SPY', [{ strike: 600.5, expiration: 1797552000, openInterest: 5, impliedVolatility: 0.2 }], true)[0].name.split('-')[2], '600d5');
-    assert.equal(yahooRows('SPY', [{ strike: 600, expiration: 1797552000, openInterest: 5, impliedVolatility: 0.00001 }], true).length, 0); // junk IV dropped
-    const now = rows[0].exp - 3_600_000, chain = { rows: rows.map((r) => ({ name: r.name, oi: r.oi * r.size, iv: r.iv, exp: r.exp })), spot_close: res.quote.regularMarketPrice, divisor: 10, asof: 'x' };
-    const s = etfSnapshot(MS, 'SPY', chain, res.quote.regularMarketPrice * 10 * 1.01, now);
-    assert.ok(s && Number.isFinite(s.net_gex) && s.levels.length > 0);
-    assert.equal(s.nearest_expiry, rows[0].exp); // still live one hour before the 16:00 close (the 08:00 UTC default would drop it)
-    assert.ok(Math.abs(s.spot - res.quote.regularMarketPrice * 1.01) < 1e-9); assert.equal(s.spot_src, 'live-proxy'); assert.equal(s.horizon_h, ETF_HORIZON_H.SPY);
-    assert.equal(etfSnapshot(MS, 'SPY', chain, NaN, now).spot, res.quote.regularMarketPrice); // no proxy price: the close
+    assert.equal(yahooContracts('SPY', [{ strike: 600.5, expiration: 1797552000 }], true)[0].name.split('-')[2], '600d5');
+    const now = AT + 6 * 3_600_000, c = buildEtfChain('GLD', chainOf(DAYS), { divisor: 10.9, index: 0.27, nowMs: now });
+    assert.equal(c.nCall, 183); assert.equal(c.nPut, 183); assert.equal(c.iv_src, 'trades');
+    assert.ok(Math.abs(c.atm - 0.25) < 0.006, String(c.atm)); assert.ok(Object.values(c.atms).every((v) => Math.abs(v - 0.25) < 0.01));
+    const s = etfSnapshot(MS, 'GLD', c, 3650, now);
+    assert.ok(s.put_gex < -0.3 * s.call_gex && s.call_gex > 0); assert.ok(s.levels.every((l) => l.call_oi > 0 && l.put_oi > 0)); assert.equal(s.pc_ratio, 1);
+    assert.equal(s.market, 'closed'); assert.equal(s.asof_ms, AT); assert.equal(s.chain_v, CHAIN_V); assert.equal(s.spot_src, 'live-proxy'); assert.ok(Math.abs(s.spot - 3650 / 10.9) < 1e-9);
+    assert.ok(Math.abs(s.em1 - s.spot * c.atm * Math.sqrt(1 / 252)) < 1e-9); // 1σ of one session
+    // five strikes by hand: gamma × OI × 100 × Spot² × 0.01, calls +, puts −
+    for (const k of [320, 328, 335, 340, 350]) {
+      let hand = 0; for (const e of DAYS) for (const sg of [1, -1]) { const x = nyClose(Date.parse(e + 'T00:00:00Z')), T = (x - now) / YR, iv = c.rows.find((r) => r.exp === x && r.name.includes('-' + k + '-')).iv / 100, d1 = Math.log(s.spot / k) / (iv * Math.sqrt(T)) + iv * Math.sqrt(T) / 2; hand += sg * Math.exp(-d1 * d1 / 2) / Math.sqrt(2 * Math.PI) / (s.spot * iv * Math.sqrt(T)) * (100 + (k - 300) * 10) * 100 * s.spot ** 2 * 0.01; }
+      assert.ok(Math.abs(s.profile.find((p) => p.strike === k).gex - hand) < 1, 'strike ' + k);
+    }
+    const x = expirySnaps(MS, c.rows, s, { now, spot: s.spot, atms: c.atms, yearDays: 252, scale: 100 });
+    assert.deepEqual(Object.keys(x.expiries), ['31DEC26', '8JAN27', '22JAN27']); assert.equal(x.expiries['8JAN27'].max_pain, s.expiries[1].max_pain);
+    assert.ok(Math.abs(Object.values(x.expiries).reduce((t, e) => t + e.net_gex, 0) - s.net_gex) < 1);
+  });
+
+  test('ETF GEX: a bad chain is refused (the caller keeps the previous one)', () => {
+    const now = AT + 3_600_000, ok = buildEtfChain('GLD', chainOf(DAYS), { index: 0.27, nowMs: now });
+    assert.throws(() => buildEtfChain('GLD', chainOf(DAYS, (a) => a.filter((c) => c.call)), { nowMs: now }), /thin chain/);
+    assert.throws(() => buildEtfChain('GLD', chainOf(DAYS), { index: 0.9, nowMs: now }), /ATM IV/);
+    assert.throws(() => buildEtfChain('GLD', chainOf(DAYS, (a) => a.map((c, i) => (i % 4 ? { ...c, oi: 0 } : c))), { index: 0.27, prev: ok, nowMs: now }), /open interest/);
+    assert.throws(() => buildEtfChain('GLD', { ...chainOf(DAYS), bars: [] }, { nowMs: now }), /thin chain/); // no way to price the trades
+    assert.equal(chainRows([], { S: 1, at: 0 }).rows.length, 0); assert.equal(atm30({ [now + 2 * 86_400_000]: 0.5, [now + 28 * 86_400_000]: 0.25 }, now), 0.25);
+  });
+
+  test('page helpers: levels keep both sides, quick read, profile band', () => {
+    const rows = [[90, -5], [95, -40], [98, 3], [102, 100], [105, 90], [110, 80], [115, 70]].map(([strike, gex]) => ({ strike, gex }));
+    assert.deepEqual(MS.mainLevels(rows, 5, 2).map((l) => l.strike), [110, 105, 102, 95, 90]);
+    assert.deepEqual(MS.mainLevels(rows, 2, 1).map((l) => [l.strike, l.side]), [[102, 'call'], [95, 'put']]);
+    const r = MS.quickRead(rows, 100, 99); assert.equal(r.above, true); assert.equal(r.res.strike, 102); assert.equal(r.sup.strike, 95);
+    assert.equal(MS.quickRead([], 100, null).above, null); assert.deepEqual(MS.profileBand(100, rows, 0.05).map((x) => x.strike), [95, 98, 102, 105]);
   });
 
   test('stock boards: weekly bars start Monday 00:00 UTC; liquidity = 20-day average traded value', () => {

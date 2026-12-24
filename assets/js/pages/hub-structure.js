@@ -56,7 +56,21 @@
   function liveRegime(spot, flip) { return isNum(flip) && isNum(spot) ? (spot >= flip ? 'positive' : 'negative') : null; }
   function levelWidth(gex, max) { return 1 + Math.round(3 * Math.abs(gex) / (max || 1)); }
   function badgeDark(rgb) { return 0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2] > 150; }
-  function profileBand(spot, rows) { return rows.filter(function (r) { var k = typeof r === 'number' ? r : r.strike; return k >= 0.5 * spot && k <= 1.6 * spot; }); }
+  function profileBand(spot, rows, pct) { var lo = pct ? 1 - pct : 0.5, hi = pct ? 1 + pct : 1.6; return rows.filter(function (r) { var k = typeof r === 'number' ? r : r.strike; return k >= lo * spot && k <= hi * spot; }); }
+  // the n biggest GEX strikes, with at least minSide of each sign when they exist (so support is never crowded out by calls)
+  function mainLevels(rows, n, minSide) {
+    var s = rows.filter(function (r) { return r.gex; }).sort(function (x, y) { return Math.abs(y.gex) - Math.abs(x.gex); }), m = Math.min(minSide == null ? 2 : minSide, Math.floor(n / 2)), out = [];
+    [1, -1].forEach(function (sg) { out = out.concat(s.filter(function (r) { return r.gex * sg > 0; }).slice(0, m)); });
+    s.forEach(function (r) { if (out.length < n && out.indexOf(r) < 0) out.push(r); });
+    return out.sort(function (x, y) { return y.strike - x.strike; }).map(function (r) { return { strike: r.strike, gex: r.gex, side: r.gex >= 0 ? 'call' : 'put' }; });
+  }
+  // plain-language reading: side of the flip, nearest big resistance (call strike above) and support (put strike below).
+  // "Big" = at least 20 % of the largest strike; when a side has no strike of its own sign, the nearest big one of either sign.
+  function quickRead(rows, spot, flip) {
+    var near = rows.filter(function (r) { return r.gex && Math.abs(r.strike / spot - 1) <= 0.15; }), mx = near.reduce(function (m, r) { return Math.max(m, Math.abs(r.gex)); }, 0), big = near.filter(function (r) { return Math.abs(r.gex) >= 0.2 * mx; });
+    var pick = function (up) { var side = big.filter(function (r) { return up ? r.strike > spot : r.strike < spot; }).sort(function (x, y) { return Math.abs(x.strike - spot) - Math.abs(y.strike - spot); }); return side.filter(function (r) { return up ? r.gex > 0 : r.gex < 0; })[0] || side[0] || null; };
+    return { above: isNum(flip) ? spot >= flip : null, flip: isNum(flip) ? flip : null, res: pick(true), sup: pick(false) };
+  }
   // badges ≥ 15 px apart, pushed down in price order (y ascending)
   function layoutBadges(ys, gap) { gap = gap || 15; var out = [], last = -Infinity; ys.map(function (y, i) { return { y: y, i: i }; }).sort(function (a, b) { return a.y - b.y; }).forEach(function (o) { var y = Math.max(o.y, last + gap); out[o.i] = y; last = y; }); return out; }
 
@@ -211,17 +225,24 @@
   function touchP(S, K, sig, T) { if (!(sig > 0) || !(T > 0)) return 0; return Math.min(1, 2 * ncdf(-Math.abs(Math.log(K / S)) / (sig * Math.sqrt(T)))); }
   function gexSignal(net, call, put) { var gross = Math.abs(call) + Math.abs(put), r = gross ? net / gross : 0; return r >= 0.25 ? 'POS_GEX_PIN' : r <= -0.25 ? 'ELEVATED_NEG_GEX' : net >= 0 ? 'POS_GEX' : 'NEG_GEX'; }
   function pinRisk(spot, maxPain) { return isNum(maxPain) && spot ? Math.round(Math.max(0, 1 - Math.abs(spot - maxPain) / spot / 0.01) * 100) / 100 : 0; }
+  // expiry (ms) of a row exactly as gexModel reads it: its own exp, else the instrument day at expHourUtc
+  function expOf(r, hourUtc) { if (isNum(r.exp)) return r.exp; var p = optName(r.name); return p ? p.day + (hourUtc == null ? 1 : hourUtc) * 3600000 : null; }
+  // o: now, spot, horizonH, emCapH, expHourUtc; atmIv = a volatility measured by the caller (else the nearest strike's);
+  // yearDays = days per year of the 1σ move (365 = trades every day, 252 = US session days)
   function gexModel(src, o) {
     o = o || {}; var now = o.now || Date.now(), hourUtc = o.expHourUtc == null ? 1 : o.expHourUtc, all = [];
-    (src || []).forEach(function (r) { var p = optName(r.name); if (!p) return; var exp = isNum(r.exp) ? r.exp : p.day + hourUtc * 3600000; all.push({ K: p.strike, call: p.call, exp: exp, label: p.label, oi: +r.oi || 0, iv: (+r.iv || 0) / 100, under: +r.under || 0 }); });
+    (src || []).forEach(function (r) { var p = optName(r.name); if (!p) return; var exp = isNum(r.exp) ? r.exp : p.day + hourUtc * 3600000; all.push({ K: p.strike, call: p.call, exp: exp, label: p.label, oi: +r.oi || 0, vol: +r.vol || 0, iv: (+r.iv || 0) / 100, under: +r.under || 0 }); });
     var spot = isNum(o.spot) ? o.spot : (all.length ? all[0].under : null);
     var live = all.filter(function (r) { return r.exp > now; }); if (!live.length || !(spot > 0)) return null;
     var rows = live.filter(function (r) { return r.oi > 0 && r.iv > 0; }); if (!rows.length) return null;
     var minT = 3600000 / YEAR_MS, Tof = function (r) { return Math.max(minT, (r.exp - now) / YEAR_MS); };
-    var call = 0, put = 0, zdte = 0, vanna = 0, charm = 0, coi = 0, poi = 0, byK = {};
+    var call = 0, put = 0, zdte = 0, vanna = 0, charm = 0, coi = 0, poi = 0, cvol = 0, pvol = 0, byK = {}, byE = {};
+    live.forEach(function (r) { if (r.call) cvol += r.vol; else pvol += r.vol; });
     rows.forEach(function (r) {
+      var be = byE[r.exp] || (byE[r.exp] = { label: r.label, exp: r.exp, oi: 0, net_gex: 0, rows: [] });
       var g = greeks(spot, r.K, Tof(r), r.iv), sg = r.call ? 1 : -1, gx = sg * g.gamma * r.oi * spot * spot * 0.01;
       if (r.call) { call += gx; coi += r.oi; } else { put += gx; poi += r.oi; }
+      be.oi += r.oi; be.net_gex += gx; be.rows.push(r);
       if (r.exp - now <= 86400000) zdte += gx;
       vanna += sg * g.vanna * r.oi * spot; charm += sg * g.charm * r.oi * spot;
       var b = byK[r.K] || (byK[r.K] = { strike: r.K, gex: 0, call_oi: 0, put_oi: 0 }); b.gex += gx; if (r.call) b.call_oi += r.oi; else b.put_oi += r.oi;
@@ -234,20 +255,22 @@
       if (pG != null && (pG <= 0) !== (G <= 0)) { var a = pS, b2 = S, ga = pG; for (var it = 0; it < 30; it++) { var m = (a + b2) / 2, gm = gexAt(m); if ((ga <= 0) === (gm <= 0)) { a = m; ga = gm; } else b2 = m; } var z = (a + b2) / 2; if (Math.abs(z - spot) < best) { best = Math.abs(z - spot); flip = z; } }
       pS = S; pG = G;
     }
-    var strikes = Object.keys(byK).map(Number).sort(function (x, y) { return x - y; }), maxPain = null, low = Infinity;
-    strikes.forEach(function (k) { var pain = 0; rows.forEach(function (r) { pain += r.oi * (r.call ? Math.max(0, k - r.K) : Math.max(0, r.K - k)); }); if (pain < low) { low = pain; maxPain = k; } });
+    var strikes = Object.keys(byK).map(Number).sort(function (x, y) { return x - y; });
+    var painOf = function (rs) { var best = null, low = Infinity, ks = {}; rs.forEach(function (r) { ks[r.K] = 1; }); Object.keys(ks).map(Number).sort(function (x, y) { return x - y; }).forEach(function (k) { var pain = 0; rs.forEach(function (r) { pain += r.oi * (r.call ? Math.max(0, k - r.K) : Math.max(0, r.K - k)); }); if (pain < low) { low = pain; best = k; } }); return best; };
+    var maxPain = painOf(rows);
+    var expiries = Object.keys(byE).map(function (k) { return byE[k]; }).sort(function (x, y) { return x.exp - y.exp; }).map(function (e) { return { label: e.label, exp: e.exp, oi: e.oi, net_gex: Math.round(e.net_gex), max_pain: painOf(e.rows) }; });
     var atm = null; live.forEach(function (r) { if (r.iv > 0 && (!atm || Math.abs(r.K - spot) < Math.abs(atm.K - spot))) atm = r; });
-    var atmIv = atm ? atm.iv : null, nearR = live.reduce(function (x, r) { return !x || r.exp < x.exp ? r : x; }, null);
+    var atmIv = isNum(o.atmIv) && o.atmIv > 0 ? o.atmIv : atm ? atm.iv : null, nearR = live.reduce(function (x, r) { return !x || r.exp < x.exp ? r : x; }, null);
     var hz = isNum(o.horizonH) ? o.horizonH : Math.max(0.1, Math.round((nearR.exp - now) / 360000) / 10), emH = Math.min(hz, o.emCapH || 24);
-    var em1 = atmIv ? spot * atmIv * Math.sqrt(emH / 8760) : null;
+    var em1 = atmIv ? spot * atmIv * Math.sqrt(emH / (24 * (o.yearDays || 365))) : null;
     var levels = strikes.map(function (k) { return byK[k]; }).sort(function (x, y) { return Math.abs(y.gex) - Math.abs(x.gex); }).slice(0, 12).sort(function (x, y) { return x.strike - y.strike; }).map(function (b) {
       var d = (b.strike - spot) / spot; return { strike: b.strike, gex: b.gex, side: b.gex >= 0 ? 'call' : 'put', rel: d, call_oi: b.call_oi, put_oi: b.put_oi, dist: d, touch_prob: touchP(spot, b.strike, atmIv, hz / 8760) };
     });
     return {
-      spot: spot, net_gex: net, zero_dte_gex: zdte, call_gex: call, put_gex: put, gex_notional: call - put, notional: (coi + poi) * spot, pc_ratio: coi ? Math.round(poi / coi * 100) / 100 : null,
+      spot: spot, net_gex: net, zero_dte_gex: zdte, call_gex: call, put_gex: put, gex_notional: call - put, notional: (coi + poi) * spot, pc_ratio: coi ? Math.round(poi / coi * 100) / 100 : null, pc_vol: cvol ? Math.round(pvol / cvol * 100) / 100 : null,
       vanna: vanna, charm: charm, regime: net >= 0 ? 'positive' : 'negative', signal: gexSignal(net, call, put), gamma_flip: flip, max_pain: maxPain, pin_risk: pinRisk(spot, maxPain),
       atm_iv: atmIv, em1: em1, em2: em1 && 2 * em1, up1: em1 && spot + em1, dn1: em1 && spot - em1, up2: em1 && spot + 2 * em1, dn2: em1 && spot - 2 * em1, horizon_h: hz, nearest_expiry: nearR.exp, nearest_label: nearR.label,
-      levels: levels, profile: strikes.map(function (k) { return { strike: k, gex: byK[k].gex }; }), hvl: null, ts: now, model: 'bct-gex-v2',
+      levels: levels, profile: strikes.map(function (k) { return { strike: k, gex: byK[k].gex }; }), expiries: expiries, hvl: null, ts: now, model: 'bct-gex-v2',
     };
   }
   // net taker dollars by price bucket (HUB-signal-structure-59): HVL = the bucket with the largest buy + sell volume
@@ -267,7 +290,7 @@
     cvdBucket: cvdBucket, pivots: pivots, divergences: divergences, levelClass: levelClass, levelStats: levelStats, wallHistory: wallHistory, axisRatio: axisRatio,
     fundingPos: fundingPos, lsPos: lsPos, markerPct: markerPct, posColor: posColor, regimeVerdict: regimeVerdict, liqZoneColor: liqZoneColor, liqFlowRadius: liqFlowRadius, tapeRadius: tapeRadius, imbRadius: imbRadius,
     valueArea: valueArea, voids: voids, stacks: stacks, bookFresh: bookFresh, DEPTH_STEP: DEPTH_STEP, depthBucket: depthBucket, fpHealth: fpHealth, barAction: barAction,
-    ncdf: ncdf, optName: optName, gexModel: gexModel, gexSignal: gexSignal, pinRisk: pinRisk, hvlOf: hvlOf, cotRead: cotRead,
+    ncdf: ncdf, optName: optName, expOf: expOf, gexModel: gexModel, mainLevels: mainLevels, quickRead: quickRead, gexSignal: gexSignal, pinRisk: pinRisk, hvlOf: hvlOf, cotRead: cotRead,
   };
 });
 
@@ -289,14 +312,20 @@
       gexProfile: 'GEX profile', strikeProfile: 'Strike profile', regime: 'Định vị → chế độ', bigTape: 'Big Tape', levelB: 'Hành vi tại mức GEX', netDollar: 'Dòng tiền ròng (mua − bán)', gexHist: 'Lịch sử GEX',
       legendCall: 'call γ (kháng cự)', legendPut: 'put γ (hỗ trợ)', strike: 'Strike', oiC: 'OI call', oiP: 'OI put', dist: 'Cách', touch: 'Chạm',
       funding: 'Funding', retail: 'Retail L/S', whale: 'Whale L/S', cot: 'COT Index', fng: 'Sợ hãi/Tham lam', fngK: { xfear: 'cực kỳ sợ hãi', fear: 'sợ hãi', neutral: 'trung tính', greed: 'tham lam', xgreed: 'cực kỳ tham lam' }, longHeavy: 'nghiêng long', shortHeavy: 'nghiêng short', balanced: 'cân bằng',
-      cLong: 'ngược đám đông: LONG', cShort: 'ngược đám đông: SHORT', crowdMixed: 'đám đông trung tính/lẫn lộn', posLink: 'Định vị chéo tài sản →', cotNa: 'cần máy chủ (CFTC)',
+      cLong: 'Đám đông đang nghiêng bán', cShort: 'Đám đông đang nghiêng mua', crowdMixed: 'Đám đông chưa nghiêng rõ bên nào', posLink: 'Định vị chéo tài sản →', cotNa: 'cần máy chủ (CFTC)',
       respect: 'Tôn trọng', held: 'Giữ sau lực lớn', fakeout: 'Phá giả', brk: 'Phá vỡ', tests: 'lần test', levelNote: 'Thống kê 240 nến gần nhất — chỉ mô tả quá khứ.',
-      noGex: 'Chưa có dữ liệu GEX', noFlow: 'Chưa có dữ liệu dòng tiền', updated: 'cập nhật', since: 'từ lúc mở trang', since3d: '3 ngày gần nhất (máy chủ) + trực tiếp', cotSt: { crowded_long: 'long cực độ', crowded_short: 'short cực độ', net_long: 'net long', net_short: 'net short' }, noTape: 'Chưa có lệnh ≥ ngưỡng',
-      changes: 'thay đổi', from: 'từ', recStart: 'Bắt đầu ghi lịch sử GEX trên trình duyệt này…', range24: '24 giờ', rangeD: '{n} ngày', fullTape: 'Danh sách đầy đủ →',
+      noGex: 'Chưa có dữ liệu quyền chọn', noFlow: 'Chưa có dữ liệu dòng tiền', updated: 'cập nhật', since: 'từ lúc mở trang', sinceSrv: 'từ {d} (máy chủ lưu) + trực tiếp', tapeSrc: 'nguồn: hợp đồng {p} trên Hyperliquid', cotSt: { crowded_long: 'long cực độ', crowded_short: 'short cực độ', net_long: 'net long', net_short: 'net short' }, noTape: 'Chưa có lệnh ≥ ngưỡng',
+      changes: 'thay đổi', from: 'từ', recStart: 'Bắt đầu ghi lịch sử GEX trên trình duyệt này…', range24: '24 giờ', rangeD: '{n} ngày', fullTape: 'Xem đầy đủ →',
       potential: 'Vùng tiềm năng (mô hình)', happened: 'Đã xảy ra (thực tế)', liqZones: 'Liq Zones', hlLiq: 'HL Liq', paper: 'Papertrade', liqFlow: 'Liq Flow', liqNote: 'Vùng tiềm năng là ước tính của mô hình; Liq Flow là thanh lý đã khớp thật. Hai loại dữ liệu khác nhau.', v1off: 'chưa có ở v1', notRebuilt: 'không xây lại',
-      rl: 'Đang tải lại (giới hạn tần suất)…', reconnect: 'Đang kết nối lại…', noData: 'Không có dữ liệu cho {s}', srvErr: 'Lỗi máy chủ (HTTP {n})', tradfiNa: '{s}: chuỗi quyền chọn Mỹ cần nguồn dữ liệu có phí (máy chủ). Nến dùng hợp đồng Hyperliquid {p}.',
+      rl: 'Đang tải lại (giới hạn tần suất)…', reconnect: 'Đang kết nối lại…', noData: 'Không có dữ liệu cho {s}', srvErr: 'Lỗi máy chủ (HTTP {n})', tradfiNa: '{s}: dữ liệu quyền chọn đang gián đoạn nên chưa vẽ mức GEX. Nến {p} vẫn chạy trực tiếp.',
+      basic: 'Cơ bản', adv: 'Nâng cao', modeTip: 'Cơ bản: nến và 4 mức chính. Nâng cao: đầy đủ số liệu.', m5: 'M5', m5Tip: 'Xem nhanh khung 5 phút, các mức giữ nguyên. Bấm lần nữa để về khung cũ.', liqmap: 'Liq Map', liqmapTip: 'Vùng giá có thể bị thanh lý nhiều (ước tính từ open interest)',
+      model: 'Mô hình', mExp: 'Kỳ đáo hạn', mAll: 'Tất cả (45 ngày)', mAllC: 'Tất cả', mNlv: 'Số mức vẽ trên nến', mBand: 'GEX profile quanh giá', mHow: 'GEX mỗi strike = gamma × OI × 100 × Spot² × 0,01. Call tính dương, put tính âm. IV do BackComTrader tự tính từ giá quyền chọn (Black-Scholes). 1σ là mức dao động trong 1 phiên.', mHowC: 'GEX mỗi strike = gamma × OI × Spot² × 0,01. Call tính dương, put tính âm. IV lấy từ Deribit. 1σ là mức dao động trong 1 ngày.', alerts: 'Cảnh báo khi giá chạm mức',
+      helpBtn: 'Hỏi', askAi: 'Hỏi Lisa (trợ lý AI)', chatUs: 'Chat với hỗ trợ', readGuide: 'Đọc hướng dẫn', quick: 'Đọc nhanh', qAbove: 'Giá đang <b>trên Flip {f}</b>: thường êm hơn, hay quay về các mức lớn.', qBelow: 'Giá đang <b>dưới Flip {f}</b>: dễ chạy mạnh, dễ phá mức.', qNoFlip: 'Chưa xác định được Flip.', qRes: 'Kháng cự gần nhất: <b class="is-up">{p}</b> ({d})', qSup: 'Hỗ trợ gần nhất: <b class="is-down">{p}</b> ({d})', qNone: 'không có mức lớn trong ±15%', res: 'Kháng cự', sup: 'Hỗ trợ',
+      optAt: 'Quyền chọn: {t}', mktOpen: 'phiên Mỹ đang mở', mktClosed: 'phiên Mỹ đã đóng', closedTip: 'Thị trường Mỹ đang đóng cửa. OI và IV lấy từ phiên gần nhất, còn giá trên biểu đồ vẫn chạy trực tiếp.', openTip: 'Dữ liệu quyền chọn trễ khoảng 15 phút, máy chủ cập nhật mỗi 10 phút.', expired: 'Kỳ đáo hạn đã chọn không còn, đang hiện tất cả các kỳ.',
+      disc: 'Dữ liệu chỉ để tham khảo, không phải khuyến nghị mua bán. Giao dịch CFD có đòn bẩy có rủi ro cao.', all: 'Tất cả', buys: 'Mua', sells: 'Bán', fullT: 'Big Tape: toàn bộ lệnh lớn', nTrades: '{n} lệnh', retry: 'Chưa tải được nến, đang thử lại…',
+      tip: { spot: 'Giá hiện tại của thị trường.', netGex: 'Tổng gamma của call trừ put. Dương: giá thường êm hơn. Âm: giá dễ chạy mạnh.', zdte: 'Phần GEX của các quyền chọn đáo hạn trong 24 giờ tới.', callGex: 'Gamma từ quyền chọn mua. Mức lớn thường là kháng cự.', putGex: 'Gamma từ quyền chọn bán. Mức lớn thường là hỗ trợ.', pc: 'Tỉ lệ put/call theo OI (số hợp đồng đang mở). Trên 1 là put nhiều hơn call.', pcv: 'Tỉ lệ put/call theo khối lượng giao dịch của phiên gần nhất.', flip: 'Mức giá mà gamma đổi dấu. Trên Flip giá thường êm, dưới Flip giá dễ biến động mạnh.', maxPain: 'Mức giá mà tổng tiền chi trả cho người mua quyền chọn là thấp nhất. Chọn kỳ đáo hạn để xem riêng từng kỳ; mặc định là tính gộp mọi kỳ.', pin: 'Khả năng giá bị giữ quanh Max Pain. Càng gần Max Pain số này càng cao.', atmIv: 'Biến động kỳ vọng một năm, suy ra từ giá quyền chọn quanh giá hiện tại.', sigma: 'Mức dao động kỳ vọng trong 1 ngày. Khoảng 2/3 số ngày giá nằm trong khoảng này.', vanna: 'Mức thay đổi vị thế phòng hộ khi độ biến động thay đổi.', charm: 'Mức thay đổi vị thế phòng hộ khi thời gian trôi qua.', gex: 'GEX (gamma exposure): ước tính lượng phòng hộ của bên bán quyền chọn ở từng mức giá.', strike: 'Các mức giá quyền chọn lớn nhất, kèm số hợp đồng call và put đang mở (OI).', tape: 'Các lệnh lớn đã khớp thật. Xanh là mua chủ động, đỏ là bán chủ động.', regime: 'Các bên đang nghiêng mua hay bán.', levelB: 'Giá đã phản ứng thế nào khi chạm các mức này trong 240 nến gần nhất.', netDollar: 'Tiền mua chủ động trừ bán chủ động theo từng vùng giá.', close: 'Giá lúc phiên Mỹ gần nhất đóng cửa.' },
       focus: 'Chế độ tập trung', fit: 'Fit', stale: 'Sổ lệnh cũ — không vẽ', venues: 'Sàn', loading: 'Đang tải…',
-      guideT: 'Cách đọc Market Structure', guideBody: '<h3>Dữ liệu gộp từ đâu</h3><p>Nến lấy từ hợp đồng vĩnh cửu Hyperliquid (cổ phiếu/ETF dùng hợp đồng HIP-3 tương ứng). Lệnh khớp và thanh lý được gộp trực tiếp từ Binance (spot + perp), Bybit, OKX, Hyperliquid và Coinbase kể từ lúc bạn mở trang.</p><h3>Khối lượng đã khớp và lệnh chờ</h3><p>Footprint, CVD, Big Tape và Liq Flow là giao dịch <b>đã xảy ra</b>. OB Spot/OB Perp là lệnh <b>đang chờ</b> trên sổ lệnh — có thể bị rút bất cứ lúc nào.</p><h3>Lớp mô hình</h3><p>Mức GEX, gamma flip, max pain, xác suất chạm và pin là <b>kết quả mô hình</b> của BackComTrader trên dữ liệu quyền chọn Deribit công khai (Black-Scholes). Liq Zones là ước tính từ lịch sử open interest. Đây không phải dữ liệu vị thế thật của dealer.</p><h3>Cách đọc nhanh</h3><p>Giá trên flip: thị trường thường hồi về các mức GEX lớn. Giá dưới flip: biến động mạnh hơn, dễ phá mức. Kết hợp với dòng tiền (CVD, Big Tape) và định vị đám đông trước khi ra quyết định.</p>',
+      guideT: 'Cách đọc Market Structure', guideBody: '<h3>Dữ liệu gộp từ đâu</h3><p>Nến lấy từ hợp đồng vĩnh cửu Hyperliquid (cổ phiếu/ETF dùng hợp đồng HIP-3 tương ứng). Lệnh khớp và thanh lý được gộp trực tiếp từ Binance (spot + perp), Bybit, OKX, Hyperliquid và Coinbase. Big Tape có sẵn lịch sử do máy chủ lưu. Với GLD, SLV, USO, SPY, QQQ, lệnh lớn là của hợp đồng tương ứng trên Hyperliquid, không phải lệnh mua bán ETF.</p><h3>Khối lượng đã khớp và lệnh chờ</h3><p>Footprint, CVD, Big Tape và Liq Flow là giao dịch <b>đã xảy ra</b>. OB Spot/OB Perp là lệnh <b>đang chờ</b> trên sổ lệnh — có thể bị rút bất cứ lúc nào.</p><h3>Lớp mô hình</h3><p>Mức GEX, gamma flip, max pain, xác suất chạm và pin là <b>kết quả mô hình</b> của BackComTrader trên dữ liệu quyền chọn công khai: Deribit cho crypto, Yahoo Finance (trễ) cho các ETF Mỹ. Với ETF, OI cập nhật mỗi ngày một lần và IV do BackComTrader tự tính từ giá quyền chọn (Black-Scholes). Liq Zones là ước tính từ lịch sử open interest. Đây không phải dữ liệu vị thế thật của dealer.</p><h3>Cách đọc nhanh</h3><p>Giá trên flip: thị trường thường hồi về các mức GEX lớn. Giá dưới flip: biến động mạnh hơn, dễ phá mức. Kết hợp với dòng tiền (CVD, Big Tape) và định vị đám đông trước khi ra quyết định.</p>',
       perpSrc: 'nguồn: OI perp {p}', perpRatio: 'perp Binance', close: 'Đóng', closeW: 'đóng cửa', ndWin: 'cửa sổ {h}',
       sigTip: { POS_GEX: 'Net GEX dương: dealer long gamma, biến động thường bị nén.', NEG_GEX: 'Net GEX âm: dealer short gamma, giá dễ chạy mạnh.', POS_GEX_PIN: 'Net GEX dương mạnh (≥ 25% tổng gamma): giá dễ bị "ghim" quanh các strike lớn.', ELEVATED_NEG_GEX: 'Net GEX âm mạnh (≥ 25% tổng gamma): rủi ro biến động cao.' },
     },
@@ -309,14 +338,20 @@
       gexProfile: 'GEX profile', strikeProfile: 'Strike profile', regime: 'Positioning → regime', bigTape: 'Big Tape', levelB: 'Behaviour at GEX levels', netDollar: 'Net dollar flow (buy − sell)', gexHist: 'GEX history',
       legendCall: 'call γ (resistance)', legendPut: 'put γ (support)', strike: 'Strike', oiC: 'Call OI', oiP: 'Put OI', dist: 'Dist', touch: 'Touch',
       funding: 'Funding', retail: 'Retail L/S', whale: 'Whale L/S', cot: 'COT Index', fng: 'Fear/Greed', fngK: { xfear: 'extreme fear', fear: 'fear', neutral: 'neutral', greed: 'greed', xgreed: 'extreme greed' }, longHeavy: 'long-heavy', shortHeavy: 'short-heavy', balanced: 'balanced',
-      cLong: 'contrarian LONG', cShort: 'contrarian SHORT', crowdMixed: 'crowd neutral/mixed', posLink: 'Cross-asset positioning →', cotNa: 'needs the server (CFTC)',
+      cLong: 'The crowd is leaning short', cShort: 'The crowd is leaning long', crowdMixed: 'No clear crowd lean', posLink: 'Cross-asset positioning →', cotNa: 'needs the server (CFTC)',
       respect: 'Respect', held: 'Held after heavy flow', fakeout: 'Fakeout', brk: 'Break', tests: 'tests', levelNote: 'Last 240 candles — describes the past only.',
-      noGex: 'No GEX data', noFlow: 'No flow data yet', updated: 'updated', since: 'since page open', since3d: 'last 3 days (server) + live', cotSt: { crowded_long: 'crowded long', crowded_short: 'crowded short', net_long: 'net long', net_short: 'net short' }, noTape: 'No prints at or above the threshold yet',
+      noGex: 'No GEX data', noFlow: 'No flow data yet', updated: 'updated', since: 'since page open', sinceSrv: 'since {d} (server) + live', tapeSrc: 'source: {p} contract on Hyperliquid', cotSt: { crowded_long: 'crowded long', crowded_short: 'crowded short', net_long: 'net long', net_short: 'net short' }, noTape: 'No prints at or above the threshold yet',
       changes: 'changes', from: 'since', recStart: 'Starting to record GEX history in this browser…', range24: '24 hours', rangeD: '{n} days', fullTape: 'Full list →',
       potential: 'Potential zones (model)', happened: 'Already happened (real)', liqZones: 'Liq Zones', hlLiq: 'HL Liq', paper: 'Papertrade', liqFlow: 'Liq Flow', liqNote: 'Potential zones are a model estimate; Liq Flow is liquidations that really filled. They are different data.', v1off: 'not in v1', notRebuilt: 'not rebuilt',
-      rl: 'Reloading (rate limit)…', reconnect: 'Reconnecting…', noData: 'No data for {s}', srvErr: 'Server error (HTTP {n})', tradfiNa: '{s}: US option chains need a paid feed (server). Candles use the Hyperliquid {p} contract.',
+      rl: 'Reloading (rate limit)…', reconnect: 'Reconnecting…', noData: 'No data for {s}', srvErr: 'Server error (HTTP {n})', tradfiNa: '{s}: option data is interrupted, so no GEX levels are drawn. The {p} candles are still live.',
+      basic: 'Basic', adv: 'Advanced', modeTip: 'Basic: candles and the 4 main levels. Advanced: everything.', m5: 'M5', m5Tip: 'Quick look at the 5-minute chart with the same levels. Press again to go back.', liqmap: 'Liq Map', liqmapTip: 'Price zones where many liquidations could sit (estimated from open interest)',
+      model: 'Model', mExp: 'Expiry', mAll: 'All (45 days)', mAllC: 'All', mNlv: 'Levels drawn on the candles', mBand: 'GEX profile around price', mHow: 'GEX per strike = gamma × OI × 100 × Spot² × 0.01. Calls count positive, puts negative. BackComTrader solves IV itself from option prices (Black-Scholes). 1σ is the move of one session.', mHowC: 'GEX per strike = gamma × OI × Spot² × 0.01. Calls count positive, puts negative. IV comes from Deribit. 1σ is the move of one day.', alerts: 'Alert me when price reaches a level',
+      helpBtn: 'Ask', askAi: 'Ask Lisa (AI assistant)', chatUs: 'Chat with support', readGuide: 'Read the guide', quick: 'Quick read', qAbove: 'Price is <b>above the flip {f}</b>: usually calmer, tends to return to big levels.', qBelow: 'Price is <b>below the flip {f}</b>: moves run further and break levels more easily.', qNoFlip: 'No flip level right now.', qRes: 'Nearest resistance: <b class="is-up">{p}</b> ({d})', qSup: 'Nearest support: <b class="is-down">{p}</b> ({d})', qNone: 'no big level within ±15%', res: 'Resistance', sup: 'Support',
+      optAt: 'Options: {t}', mktOpen: 'US session open', mktClosed: 'US session closed', closedTip: 'The US market is closed. OI and IV come from the latest session; the price on the chart is still live.', openTip: 'Option data is about 15 minutes delayed and refreshed every 10 minutes.', expired: 'The chosen expiry is gone; showing all expiries.',
+      disc: 'Data is for reference only and is not a recommendation to buy or sell. Trading leveraged CFDs carries a high level of risk.', all: 'All', buys: 'Buys', sells: 'Sells', fullT: 'Big Tape: every large trade', nTrades: '{n} trades', retry: 'Candles did not load, retrying…',
+      tip: { spot: 'The current market price.', netGex: 'Total call gamma minus put gamma. Positive: price is usually calmer. Negative: price can run.', zdte: 'The part of GEX from options that expire within 24 hours.', callGex: 'Gamma from calls. Big strikes often act as resistance.', putGex: 'Gamma from puts. Big strikes often act as support.', pc: 'Put/call ratio by OI (open contracts). Above 1 means more puts than calls.', pcv: 'Put/call ratio by the traded volume of the latest session.', flip: 'The price where gamma changes sign. Above it price is usually calm, below it moves get larger.', maxPain: 'The price at which option buyers are paid the least in total. Pick an expiry to see each one on its own; the default pools all of them.', pin: 'How likely price is to be held near max pain. Higher when price is closer to it.', atmIv: 'Expected yearly volatility, read from option prices around the current price.', sigma: 'Expected move within one day. Price stays inside it on roughly two days out of three.', vanna: 'How hedging changes when volatility changes.', charm: 'How hedging changes as time passes.', gex: 'GEX (gamma exposure): an estimate of option sellers’ hedging at each price.', strike: 'The biggest option strikes with their open call and put contracts (OI).', tape: 'Large trades that really happened. Green = aggressive buy, red = aggressive sell.', regime: 'Which way each group is leaning.', levelB: 'How price reacted at these levels over the last 240 candles.', netDollar: 'Aggressive buying minus selling in dollars, by price zone.', close: 'Price at the latest US session close.' },
       focus: 'Focus mode', fit: 'Fit', stale: 'Stale book — not drawn', venues: 'Venues', loading: 'Loading…',
-      guideT: 'How to read Market Structure', guideBody: '<h3>Where the data comes from</h3><p>Candles come from Hyperliquid perpetuals (stocks/ETFs use the matching HIP-3 contracts). Trades and liquidations are merged live from Binance (spot + perp), Bybit, OKX, Hyperliquid and Coinbase from the moment you open the page.</p><h3>Executed volume vs resting orders</h3><p>Footprint, CVD, Big Tape and Liq Flow are trades that <b>happened</b>. OB Spot/OB Perp are <b>resting</b> orders on the book and can be pulled at any time.</p><h3>Model layers</h3><p>GEX levels, the gamma flip, max pain, touch and pin probabilities are <b>model outputs</b> by BackComTrader on public Deribit option data (Black-Scholes). Liq Zones are an estimate from open-interest history. None of this is real dealer positioning.</p><h3>Quick read</h3><p>Above the flip, price tends to revert to large GEX levels. Below it, moves are larger and levels break more easily. Combine with flow (CVD, Big Tape) and crowd positioning before deciding.</p>',
+      guideT: 'How to read Market Structure', guideBody: '<h3>Where the data comes from</h3><p>Candles come from Hyperliquid perpetuals (stocks/ETFs use the matching HIP-3 contracts). Trades and liquidations are merged live from Binance (spot + perp), Bybit, OKX, Hyperliquid and Coinbase. Big Tape includes the history our server keeps. For GLD, SLV, USO, SPY and QQQ the large trades are those of the matching Hyperliquid contract, not trades in the ETF.</p><h3>Executed volume vs resting orders</h3><p>Footprint, CVD, Big Tape and Liq Flow are trades that <b>happened</b>. OB Spot/OB Perp are <b>resting</b> orders on the book and can be pulled at any time.</p><h3>Model layers</h3><p>GEX levels, the gamma flip, max pain, touch and pin probabilities are <b>model outputs</b> by BackComTrader on public option data: Deribit for crypto, Yahoo Finance (delayed) for the US ETFs. For ETFs open interest updates once a day and BackComTrader solves IV itself from option prices (Black-Scholes). Liq Zones are an estimate from open-interest history. None of this is real dealer positioning.</p><h3>Quick read</h3><p>Above the flip, price tends to revert to large GEX levels. Below it, moves are larger and levels break more easily. Combine with flow (CVD, Big Tape) and crowd positioning before deciding.</p>',
       perpSrc: 'source: {p} perp OI', perpRatio: 'Binance perp', close: 'Close', closeW: 'close', ndWin: '{h} window',
       sigTip: { POS_GEX: 'Positive net GEX: dealers long gamma, moves tend to be damped.', NEG_GEX: 'Negative net GEX: dealers short gamma, moves can extend.', POS_GEX_PIN: 'Strongly positive net GEX (≥ 25% of gross gamma): price tends to pin near big strikes.', ELEVATED_NEG_GEX: 'Strongly negative net GEX (≥ 25% of gross gamma): elevated volatility risk.' },
     },
@@ -357,7 +392,8 @@
     if (!layers) layers = st.get('layers', ['tape']);
     const on = {}; LAYERS.forEach((k) => { on[k] = layers.includes(k); });
     S = { sym, tf, on, axis: st.get('axis', 'real'), showlv: st.get('showlv', true), showvpvr: st.get('showvpvr', true), showwh: st.get('showwh', false), whdays: st.get('whdays', 3),
-      cvddiv: st.get('cvddiv', true), lens: st.get('fplens', ['num']), deltavol: st.get('deltavol', false), liqmin: st.get('liqmin', K.LIQ_RANGE[0]) };
+      cvddiv: st.get('cvddiv', true), lens: st.get('fplens', ['num']), deltavol: st.get('deltavol', false), liqmin: st.get('liqmin', K.LIQ_RANGE[0]),
+      mode: st.get('mode', 'adv') === 'basic' ? 'basic' : 'adv', nlv: [3, 5, 8, 12].includes(st.get('nlv', 5)) ? st.get('nlv', 5) : 5, band: [5, 10, 20, 50].includes(st.get('band', 10)) ? st.get('band', 10) : 10, prevTf: st.get('prevtf', '1h'), exp: st.get('exp_' + sym, 'all') };
     forceStockLayers(); loadThresholds();
   }
   function forceStockLayers() { if (K.STOCKS[S.sym]) Object.keys(STOCK_OFF).forEach((k) => { S.on[k] = false; }); S.on.liqr = false; S.on.liqpaper = false; }
@@ -366,13 +402,14 @@
     const st = ctx.store; st.set('sym', S.sym); st.set('tf', S.tf); st.set('layers', LAYERS.filter((k) => S.on[k])); st.set('axis', S.axis); st.set('showlv', S.showlv); st.set('showvpvr', S.showvpvr);
     st.set('showwh', S.showwh); st.set('whdays', S.whdays); st.set('cvddiv', S.cvddiv); st.set('fplens', S.lens); st.set('deltavol', S.deltavol); st.set('liqmin', S.liqmin);
     st.set('tapemin_' + S.sym, S.tapeIdx); st.set('imbmin_' + S.sym, S.imbIdx);
+    st.set('mode', S.mode); st.set('nlv', S.nlv); st.set('band', S.band); st.set('prevtf', S.prevTf); st.set('exp_' + S.sym, S.exp);
     ctx.setParam('ms', S.sym); ctx.setParam('mtf', S.tf); ctx.setParam('mlayers', null);
   }
   const tapeMin = () => K.LADDER[S.tapeIdx], imbMin = () => K.LADDER[S.imbIdx], liqMin = () => K.LADDER[S.liqmin];
 
   // ================================================================== mount
   async function mount(el, c) {
-    ctx = c; root = el; T = L[c.lang] || L.vi; root.classList.add('ms-host');
+    ctx = c; root = el; T = L[c.lang] || L.en; root.classList.add('ms-host');
     root.innerHTML = `<div class="ms-root"><p class="ms-boot">${esc(T.loading)}</p></div>`;
     if (!window.BCHubMarket || !window.BCHubSigCore) { const hb = document.getElementById('hub-bar'); try { await ctx.loadScript('/assets/js/pages/hub-signal.js' + (hb && hb.dataset.v ? '?v=' + hb.dataset.v : '')); } catch (e) { /* noop */ } }
     if (root !== el || !root.isConnected) return;
@@ -381,7 +418,8 @@
     const vis = () => { if (!document.hidden && R) resume(); }; document.addEventListener('visibilitychange', vis); mountOffs.push(() => document.removeEventListener('visibilitychange', vis));
     if (ctx.onTheme) mountOffs.push(ctx.onTheme(() => { if (R && R.chart) { applyTheme(); draw(); } }));
   }
-  function unmount() { stopAll(); mountOffs.forEach((f) => { try { f(); } catch (e) { /* noop */ } }); mountOffs = []; document.querySelectorAll('.ms-menu, .ms-modal').forEach((n) => n.remove()); if (root) { root.innerHTML = ''; root.classList.remove('ms-host', 'ms-focus-host'); } R = null; }
+  const onBody = (v) => document.body.classList.toggle('ms-on', v); // hides the floating chat buttons: the header has one "Ask" button instead
+  function unmount() { stopAll(); onBody(false); mountOffs.forEach((f) => { try { f(); } catch (e) { /* noop */ } }); mountOffs = []; document.querySelectorAll('.ms-menu, .ms-modal, .ms-tip').forEach((n) => n.remove()); if (root) { root.innerHTML = ''; root.classList.remove('ms-host', 'ms-focus-host'); } R = null; }
   function stopAll() {
     timers.forEach((t) => { clearTimeout(t); clearInterval(t); }); timers = []; offs.forEach((f) => { try { f(); } catch (e) { /* noop */ } }); offs = [];
     if (R) { (R.streams || []).forEach((s) => { try { s.close(); } catch (e) { /* noop */ } }); if (R.ro) R.ro.disconnect(); if (R.chart) { try { R.chart.remove(); } catch (e) { /* noop */ } } }
@@ -390,17 +428,22 @@
 
   // ================================================================== layout
   function render() {
-    root.innerHTML = `<div class="ms-root">
+    onBody(true);
+    const h4 = (title, tip, small) => `<h4><span class="ms-term" tabindex="0" data-tip="${esc(T.tip[tip] || '')}">${esc(title)}</span>${small || ''}</h4>`;
+    root.innerHTML = `<div class="ms-root${S.mode === 'basic' ? ' is-basic' : ''}">
   <header class="ms-head">
     <div class="ms-cmd">
       <span class="ms-brand"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 20V9M10 20V4M16 20v-8M22 20H2" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>${esc(T.brand)}</span>
       <div class="ms-dd" data-dd="sym"><button type="button" class="ms-ddb" aria-haspopup="listbox"><span data-k="symv">${S.sym}</span> ▾</button></div>
       <div class="ms-dd" data-dd="tf"><button type="button" class="ms-ddb" aria-haspopup="listbox"><span data-k="tfv">${S.tf}</span> ▾</button></div>
+      <button type="button" class="ms-lay ms-m5${S.tf === '5m' ? ' is-on' : ''}" data-act="m5" data-k="m5" title="${esc(T.m5Tip)}">${esc(T.m5)}</button>
+      <span class="ms-seg" role="group" aria-label="${esc(T.modeTip)}" title="${esc(T.modeTip)}"><button type="button" data-mode="basic" aria-pressed="${S.mode === 'basic'}">${esc(T.basic)}</button><button type="button" data-mode="adv" aria-pressed="${S.mode !== 'basic'}">${esc(T.adv)}</button></span>
       <button type="button" class="ms-axis" data-act="axis" data-k="axis" hidden></button>
       <button type="button" class="ms-sq" data-act="guide" title="${esc(T.guide)}" aria-label="${esc(T.guide)}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2V5zM4 19a2 2 0 012-2h13" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
       <div class="ms-layers" data-k="layers"></div>
     </div>
     <div class="ms-status" data-k="status"></div>
+    <div class="ms-tools"><button type="button" class="ms-lay" data-act="model" aria-haspopup="menu">${esc(T.model)} ▾</button><button type="button" class="ms-lay" data-act="alerts" title="${esc(T.alerts)}" aria-label="${esc(T.alerts)}"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15zM10 20.5a2 2 0 004 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg></button><button type="button" class="ms-lay ms-help" data-act="help" aria-haspopup="menu"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>${esc(T.helpBtn)}<i data-k="unread" hidden></i></button></div>
     <div class="ms-metrics" data-k="metrics"></div>
   </header>
   <main class="ms-main">
@@ -412,20 +455,22 @@
       <div class="ms-banner" data-k="banner" hidden></div>
     </section>
     <div class="ms-col">
-      <section class="ms-box"><h4>${esc(T.gexProfile)} <small data-k="gpnet"></small></h4><div class="ms-list" data-k="gp"><p class="ms-empty">${esc(T.loading)}</p></div><p class="ms-legend"><span class="is-call">▮ ${esc(T.legendCall)}</span><span class="is-put">▮ ${esc(T.legendPut)}</span></p></section>
-      <section class="ms-box"><h4>${esc(T.regime)}</h4><div class="ms-regime" data-k="regime"></div><p class="ms-verdict" data-k="verdict"></p><button type="button" class="ms-link" data-act="poslink">${esc(T.posLink)}</button></section>
-      <section class="ms-box ms-grow"><h4>${esc(T.bigTape)} <small data-k="tapeh"></small></h4><div class="ms-tape" data-k="tapel"></div><p class="ms-meta" data-k="tapes">${esc(T.since)}</p></section>
+      <section class="ms-box ms-quick"><h4>${esc(T.quick)}</h4><ul data-k="quick"><li>${esc(T.loading)}</li></ul></section>
+      <section class="ms-box ms-adv">${h4(T.gexProfile, 'gex', '<small data-k="gpnet"></small>')}<div class="ms-list" data-k="gp"><p class="ms-empty">${esc(T.loading)}</p></div><p class="ms-legend"><span class="is-call">▮ ${esc(T.legendCall)}</span><span class="is-put">▮ ${esc(T.legendPut)}</span></p></section>
+      <section class="ms-box ms-adv">${h4(T.regime, 'regime')}<div class="ms-regime" data-k="regime"></div><p class="ms-verdict" data-k="verdict"></p><button type="button" class="ms-link" data-act="poslink">${esc(T.posLink)}</button></section>
+      <section class="ms-box ms-grow">${h4(T.bigTape, 'tape', `<small data-k="tapeh"></small><button type="button" class="ms-h4b" data-act="fulltape">${esc(T.fullTape)}</button>`)}<div class="ms-tape" data-k="tapel"></div><p class="ms-meta" data-k="tapes">${esc(T.since)}</p></section>
     </div>
-    <div class="ms-col">
-      <section class="ms-box"><h4>${esc(T.strikeProfile)} <small data-k="hz"></small></h4><div class="ms-strikes" data-k="strikes"><p class="ms-empty">${esc(T.loading)}</p></div><div class="ms-wh" data-k="wh" hidden></div></section>
-      <section class="ms-box"><h4>${esc(T.levelB)}</h4><p class="ms-lb" data-k="lb">—</p><p class="ms-meta">${esc(T.levelNote)}</p></section>
-      <section class="ms-box ms-grow"><h4>${esc(T.netDollar)}</h4><div class="ms-list" data-k="nd"><p class="ms-empty">${esc(T.noFlow)}</p></div><p class="ms-meta" data-k="ndu"></p></section>
+    <div class="ms-col ms-adv">
+      <section class="ms-box">${h4(T.strikeProfile, 'strike', '<small data-k="hz"></small>')}<div class="ms-strikes" data-k="strikes"><p class="ms-empty">${esc(T.loading)}</p></div><div class="ms-wh" data-k="wh" hidden></div></section>
+      <section class="ms-box">${h4(T.levelB, 'levelB')}<p class="ms-lb" data-k="lb">—</p><p class="ms-meta">${esc(T.levelNote)}</p></section>
+      <section class="ms-box ms-grow">${h4(T.netDollar, 'netDollar')}<div class="ms-list" data-k="nd"><p class="ms-empty">${esc(T.noFlow)}</p></div><p class="ms-meta" data-k="ndu"></p></section>
     </div>
   </main>
+  <p class="ms-disc">${esc(T.disc)}</p>
 </div>`;
-    root.addEventListener('click', onClick);
-    root.addEventListener('input', onInput);
-    root.addEventListener('change', onChange);
+    // the host element outlives a render: named handlers register once
+    root.addEventListener('click', onClick); root.addEventListener('input', onInput); root.addEventListener('change', onChange);
+    ['pointerover', 'focusin', 'pointerout', 'focusout'].forEach((n) => root.addEventListener(n, onTip));
     renderLayers(); renderStatus(); renderAxis();
     const pane = q('pane'); pane.addEventListener('dblclick', (e) => { if (!e.target.closest('button')) toggleFocus(); });
   }
@@ -434,8 +479,8 @@
     const stock = !!K.STOCKS[S.sym], nLiq = ['liq', 'liqr', 'liqb', 'liqpaper'].filter((k) => S.on[k]).length;
     const b = (k, label, tip) => `<button type="button" class="ms-lay${S.on[k] ? ' is-on' : ''}" data-l="${k}" aria-pressed="${!!S.on[k]}"${tip ? ` title="${esc(tip)}"` : ''}>${esc(label)}</button>`;
     const fpL = S.on.fp && R && R.tradeSock ? K.fpHealth(R.tradeSock.health().map((h) => ({ connected: h.connected, last_received_at: h.last_received_at / 1000, last_exchange_at: h.last_exchange_at / 1000 })), Date.now() / 1000) : T.fp;
-    const html = `<span class="ms-grp">${b('fp', fpL, T.of)}${b('cvd', T.cvd)}${b('tape', T.tape)}</span><span class="ms-sep">|</span><span class="ms-grp">${b('book', stock ? 'OB' : T.obs, R && R.bookTip && R.bookTip.book)}${stock ? '' : b('bookp', T.obp, R && R.bookTip && R.bookTip.bookp)}</span><span class="ms-sep ms-brk">|</span>
-      <span class="ms-grp"><button type="button" class="ms-lay ms-liqbtn${nLiq ? ' is-on' : ''}" data-act="liqmenu" aria-haspopup="menu">${esc(T.liq)}${nLiq ? ' · ' + nLiq : ''} ▾</button></span>`;
+    const html = `<span class="ms-grp">${b('fp', fpL, T.of)}${b('cvd', T.cvd)}${b('tape', T.tape, T.tip.tape)}</span><span class="ms-sep">|</span><span class="ms-grp">${b('book', stock ? 'OB' : T.obs, R && R.bookTip && R.bookTip.book)}${stock ? '' : b('bookp', T.obp, R && R.bookTip && R.bookTip.bookp)}</span><span class="ms-sep">|</span>
+      <span class="ms-grp">${b('liq', T.liqmap, T.liqmapTip)}<button type="button" class="ms-lay ms-liqbtn${nLiq ? ' is-on' : ''}" data-act="liqmenu" aria-haspopup="menu">${esc(T.liq)}${nLiq ? ' · ' + nLiq : ''} ▾</button></span>`;
     const box = q('layers'); if (box.innerHTML !== html) box.innerHTML = html;
   }
   function renderStatus() {
@@ -451,13 +496,20 @@
 
   // ================================================================== controls
   function onClick(e) {
+    const term = e.target.closest('[data-tip]'); if (term && !e.target.closest('button')) { showTip(term); return; }
     const t = e.target.closest('button,[data-dd]'); if (!t || !root.contains(t)) return;
     const dd = t.closest('[data-dd]'); if (dd && t.classList.contains('ms-ddb')) return openDD(dd);
     if (t.dataset.opt) { const dd2 = t.closest('[data-dd]'); closeDD(); if (dd2.dataset.dd === 'sym') setSym(t.dataset.opt); else setTf(t.dataset.opt); return; }
     if (t.dataset.l) return toggleLayer(t.dataset.l);
     if (t.dataset.lens) { const l = t.dataset.lens; S.lens = S.lens.includes(l) ? S.lens.filter((x) => x !== l) : S.lens.concat(l); save(); renderStatus(); if (l === 'delta') rebuildChart(); else draw(); return; }
+    if (t.dataset.mode) { if (t.dataset.mode === S.mode) return; S.mode = t.dataset.mode; save(); root.querySelector('.ms-root').classList.toggle('is-basic', S.mode === 'basic'); root.querySelectorAll('[data-mode]').forEach((n) => n.setAttribute('aria-pressed', String(n.dataset.mode === S.mode))); ['gp', 'nd'].forEach((k) => { q(k).dataset.spot = ''; }); paintAll(); return; }
     const act = t.dataset.act;
-    if (act === 'axis') { if (!R.ratio) return; S.axis = S.axis === 'etf' ? 'real' : 'etf'; save(); renderAxis(); paintAll(); resetView(); }
+    if (act === 'm5') { if (S.tf !== '5m') { S.prevTf = S.tf; setTf('5m'); } else setTf(S.prevTf && S.prevTf !== '5m' ? S.prevTf : '1h'); return; }
+    if (act === 'model') return modelMenu(t);
+    if (act === 'help') return helpMenu(t);
+    if (act === 'fulltape') return fullTape();
+    if (act === 'alerts') { if (window.BCHub && window.BCHub.open) window.BCHub.open('notify'); return; }
+    if (act === 'axis') { if (!R.ratio) return; S.axis = S.axis === 'etf' ? 'real' : 'etf'; save(); renderAxis(); paintAll(); R.chart.priceScale('right').applyOptions({ autoScale: true }); resetView(); }
     else if (act === 'guide') guide();
     else if (act === 'focus') toggleFocus();
     else if (act === 'fit') { R.chart.priceScale('right').applyOptions({ autoScale: true }); resetView(); }
@@ -485,8 +537,8 @@
     R.ddClose = () => { document.removeEventListener('pointerdown', out, true); (offKey && offKey()); };
   }
   function closeDD() { root.querySelectorAll('.ms-ddl').forEach((n) => n.remove()); if (R && R.ddClose) { R.ddClose(); R.ddClose = null; } }
-  function setSym(sym) { if (sym === S.sym) return; S.sym = sym; forceStockLayers(); loadThresholds(); save(); stopAll(); render(); boot(); }
-  function setTf(tf) { if (tf === S.tf) return; S.tf = tf; save(); q('tfv').textContent = tf; R.token = ++GEN; R.bars = []; R.fp = new Map(); R.liqBars = liqBarsOf(R.liqs); R.cvdBars = null; rebuildChart(); loadCandles(true).then(() => { if (S.on.cvd) loadCvd(); paintAll(); resetView(); }); }
+  function setSym(sym) { if (sym === S.sym) return; S.sym = sym; S.exp = ctx.store.get('exp_' + sym, 'all'); forceStockLayers(); loadThresholds(); save(); stopAll(); render(); boot(); }
+  function setTf(tf) { if (tf === S.tf) return; if (tf === '5m') S.prevTf = S.tf; S.tf = tf; save(); q('tfv').textContent = tf; q('m5').classList.toggle('is-on', tf === '5m'); R.token = ++GEN; R.bars = []; R.loadingOlder = false; R.healing = false; startBars(); R.fp = new Map(); R.liqBars = liqBarsOf(R.liqs); R.cvdBars = null; rebuildChart(); loadCandles(true).then(() => { if (S.on.cvd) loadCvd(); paintAll(); resetView(); }); }
   function toggleLayer(k) {
     if (K.STOCKS[S.sym] && STOCK_OFF[k]) return; S.on[k] = !S.on[k]; save(); renderLayers(); renderStatus();
     if (k === 'cvd') { rebuildChart(); if (S.on.cvd) loadCvd(); }
@@ -495,6 +547,45 @@
     else if (k === 'liq') { if (S.on.liq) loadLiqZones(); draw(); }
     else draw();
     if (k === 'tape') paintTape();
+  }
+  function popMenu(btn, html) { let offKey = null;
+    document.querySelectorAll('.ms-menu').forEach((n) => n.remove());
+    const m = document.createElement('div'); m.className = 'ms-menu'; m.setAttribute('role', 'menu'); m.innerHTML = html;
+    document.body.appendChild(m); const r = btn.getBoundingClientRect(); m.style.left = Math.max(8, Math.min(innerWidth - m.offsetWidth - 8, r.left)) + 'px'; m.style.top = Math.max(8, Math.min(innerHeight - m.offsetHeight - 8, r.bottom + 6)) + 'px';
+    const close = () => { m.remove(); document.removeEventListener('pointerdown', out, true); (offKey && offKey()); removeEventListener('scroll', sc, true); };
+    const out = (e) => { if (!m.contains(e.target) && !btn.contains(e.target)) close(); }; const key = (e) => { if (e.key === 'Escape') { close(); btn.focus(); } }; const sc = (e) => { if (!m.contains(e.target)) close(); };
+    document.addEventListener('pointerdown', out, true); setTimeout(() => addEventListener('scroll', sc, true)); offKey = keyOn(key); offs.push(close);
+    return { m, close };
+  }
+  const expText = (label) => { const p = /^(\d{1,2})([A-Z]{3})(\d{2})$/.exec(label || ''); return p ? `${P(+p[1])}/${P(['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'].indexOf(p[2]) + 1)}` : label; };
+  function modelMenu(btn) {
+    const stock = !!K.STOCKS[S.sym], ex = (R && R.base && R.base.expiries) || [], opt = (v, l, cur) => `<option value="${v}"${v === cur ? ' selected' : ''}>${esc(l)}</option>`;
+    const { m } = popMenu(btn, `<h5>${esc(T.model)}</h5><label class="ms-mrow">${esc(T.mExp)}<select data-m="exp">${opt('all', stock ? T.mAll : T.mAllC, S.exp)}${ex.map((e) => opt(e.label, expText(e.label), S.exp)).join('')}</select></label>
+      <label class="ms-mrow">${esc(T.mNlv)}<select data-m="nlv">${[3, 5, 8, 12].map((n) => opt(n, n, S.nlv)).join('')}</select></label><label class="ms-mrow">${esc(T.mBand)}<select data-m="band">${[5, 10, 20, 50].map((n) => opt(n, '±' + n + '%', S.band)).join('')}</select></label><p class="ms-mnote">${esc(stock ? T.mHow : T.mHowC)}</p>`);
+    m.addEventListener('change', (e) => { const k = e.target.dataset.m; if (!k || !R) return; if (k === 'exp') setExp(e.target.value); else { S[k] = +e.target.value; save(); q('gp').dataset.spot = ''; paintLevels(); paintProfile(); draw(); } });
+  }
+  function setExp(v) { S.exp = v; save(); applyExpiry().then(() => { if (R) paintSnapshot(); }); }
+  function helpMenu(btn) {
+    const ai = document.querySelector('.ai-launch'), sw = document.querySelector('.sw-launch');
+    const { m, close } = popMenu(btn, `${ai ? `<button type="button" class="ms-mbtn" data-h="ai">${esc(T.askAi)}</button>` : ''}${sw ? `<button type="button" class="ms-mbtn" data-h="sw">${esc(T.chatUs)}</button>` : ''}<button type="button" class="ms-mbtn" data-h="guide">${esc(T.readGuide)}</button>`);
+    m.addEventListener('click', (e) => { const h = e.target.dataset.h; if (!h) return; close(); if (h === 'ai') ai.click(); else if (h === 'sw') sw.click(); else guide(); });
+  }
+  // one-sentence explanations: hover, keyboard focus or a tap on the term
+  function onTip(e) { const el = e.target.closest && e.target.closest('[data-tip]'); if (!el) return; if (e.type === 'pointerout' || e.type === 'focusout') { if (!el.contains(e.relatedTarget)) hideTip(); } else if (e.pointerType !== 'touch') showTip(el); }
+  function hideTip() { document.querySelectorAll('.ms-tip').forEach((n) => n.remove()); }
+  function showTip(el) {
+    hideTip(); const txt = el.dataset.tip; if (!txt) return; const n = document.createElement('div'); n.className = 'ms-tip'; n.setAttribute('role', 'tooltip'); n.textContent = txt; document.body.appendChild(n);
+    const r = el.getBoundingClientRect(); n.style.left = Math.max(8, Math.min(innerWidth - n.offsetWidth - 8, r.left)) + 'px'; n.style.top = (r.bottom + 6 + n.offsetHeight > innerHeight ? r.top - n.offsetHeight - 6 : r.bottom + 6) + 'px';
+    later(() => n.remove(), 8000);
+  }
+  function fullTape() { let offKey = null, side = '';
+    const m = document.createElement('div'); m.className = 'ms-modal';
+    m.innerHTML = `<div class="ms-modal-bg" data-x="1"></div><div class="ms-modal-card" role="dialog" aria-modal="true" aria-labelledby="ms-t-t"><header><h3 id="ms-t-t">${esc(T.fullT)} · ${S.sym}</h3><button type="button" data-x="1" aria-label="${esc(T.close)}">×</button></header><div class="ms-ftbar"><span class="ms-seg">${[['', T.all], ['buy', T.buys], ['sell', T.sells]].map(([k, l]) => `<button type="button" data-side="${k}" aria-pressed="${k === ''}">${esc(l)}</button>`).join('')}</span><span data-k="ftsum"></span></div><div class="ms-ft"></div><p class="ms-meta">${esc(tapeNote())}</p></div>`;
+    document.body.appendChild(m);
+    const paint = () => { const all = R.trades.filter((t) => t.usd >= tapeMin()), rows = all.filter((t) => !side || t.side === side), sum = (k) => all.filter((t) => t.side === k).reduce((a, t) => a + t.usd, 0); m.querySelector('.ms-ft').innerHTML = rows.slice(-1000).reverse().map(tapeRow).join('') || `<p class="ms-empty">${esc(T.noTape)}</p>`; m.querySelector('[data-k=ftsum]').innerHTML = `≥${K.money(tapeMin())} · ${esc(T.nTrades.replace('{n}', rows.length))} · <b class="is-up">${esc(T.buys)} ${K.usd(sum('buy'))}</b> · <b class="is-down">${esc(T.sells)} ${K.usd(sum('sell'))}</b>`; };
+    paint(); const close = () => { m.remove(); (offKey && offKey()); }; const key = (e) => { if (e.key === 'Escape') close(); };
+    m.addEventListener('click', (e) => { if (e.target.closest('[data-x]')) return close(); const b = e.target.closest('[data-side]'); if (b) { side = b.dataset.side; m.querySelectorAll('[data-side]').forEach((n) => n.setAttribute('aria-pressed', String(n === b))); paint(); } });
+    offKey = keyOn(key); offs.push(close); m.querySelector('header button').focus();
   }
   function liqMenu(btn) { let offKey = null;
     document.querySelectorAll('.ms-menu').forEach((n) => n.remove()); const stock = !!K.STOCKS[S.sym];
@@ -553,7 +644,8 @@
     let raf = 0; const sched = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); }); };
     ch.timeScale().subscribeVisibleLogicalRangeChange((r) => { sched(); if (r && r.from < 30) loadOlder(); });
     ch.subscribeCrosshairMove((p) => { const cd = q('cd'); if (!cd || cd.hidden) return; const y = p && p.point ? p.point.y : null; cd.classList.toggle('is-faded', y != null && Math.abs(y - (parseFloat(cd.style.top) || 0)) < 24); });
-    R.ro = new ResizeObserver(sched); R.ro.observe(box); R.sched = sched;
+    // after a resize (or when the pane was hidden) the candles must still be in view; otherwise go back to the latest ones
+    R.ro = new ResizeObserver(() => { sched(); if (!R || !R.chart || !R.bars.length || !box.clientWidth) return; const r = R.chart.timeScale().getVisibleLogicalRange(); if (!r || r.to < 1 || r.from > R.bars.length - 1) resetView(); }); R.ro.observe(box); R.sched = sched;
     R.levelLines = [];
   }
   function rebuildChart() { if (!R) return; const range = R.chart ? R.chart.timeScale().getVisibleLogicalRange() : null; if (R.ro) R.ro.disconnect(); if (R.chart) R.chart.remove(); R.chart = null; buildChart(); paintAll(); if (range && R.bars.length && range.to <= R.bars.length + 40 && range.from > -40) R.chart.timeScale().setVisibleLogicalRange(range); else resetView(); }
@@ -585,6 +677,7 @@
     loadPositioning();
     startStreams();
     loadHistory(); loadLiqAgg();
+    every(() => { if (!R) return; if (!R.bars.length && !R.loadingBars) loadCandles(true).then((ok) => { if (ok) { startBars(); paintAll(); resetView(); } }); if (!R.tapeSeeded) loadHistory(); unread(); }, 10000);
     every(tick1s, 1000); every(loadSnapshot, 45000); every(correctLast, 15000); every(() => { if (S.on.cvd) loadCvd(); if (S.on.liq) loadLiqZones(); loadPositioning(); loadLiqAgg(); }, 60000);
     every(() => { if (S.on.fp) { renderLayers(); draw(); } paintNetDollar(); }, 4000);
     every(() => { if (S.on.book || S.on.bookp) pollBooks(); }, 3000);
@@ -592,14 +685,16 @@
   }
   function afterBoot() { if (!R) return; resetView(); paintAll(); }
   async function loadCandles(full, once) {
-    const D = window.BCChartData, my = R.token, tfSec = K.TF_SEC[S.tf], w = K.candleWindow(tfSec); R.fullN = w.full; R.done = false;
+    const D = window.BCChartData, my = R.token, tfSec = K.TF_SEC[S.tf], w = K.candleWindow(tfSec); R.fullN = w.full; R.done = false; R.loadingBars = my;
+    try {
     for (let i = 0; i < (once ? 1 : 3); i++) {
       try {
         const bars = await D.getBars(R.src.sym, S.tf, { limit: w.first }); if (!R || my !== R.token) return false;
-        R.bars = bars; if (bars.length < w.first * 0.5) R.done = true; computeRatio(); paintCandles(); if (full) resetView(); return true;
+        if (!bars.length) throw new Error('empty'); R.bars = bars; if (bars.length < w.first * 0.5) R.done = true; computeRatio(); paintCandles(); if (R.candleErr) { R.candleErr = false; banner(null); } if (full) resetView(); return true;
       } catch (e) { if (!once) await new Promise((r) => setTimeout(r, 500 * (i + 1))); }
     }
-    if (!once) banner(T.noData.replace('{s}', S.sym)); return false;
+    if (!once && R && my === R.token) { R.candleErr = true; banner(T.retry); } return false;
+    } finally { if (R && R.loadingBars === my) R.loadingBars = 0; }
   }
   async function loadOlder() {
     if (!R || R.loadingOlder || R.done || !R.bars.length || R.bars.length >= R.fullN) return;
@@ -611,9 +706,19 @@
       if (fresh.length) { const range = R.chart.timeScale().getVisibleLogicalRange(); R.bars = fresh.concat(R.bars); paintCandles(); if (range) R.chart.timeScale().setVisibleLogicalRange({ from: range.from + fresh.length, to: range.to + fresh.length }); }
     } catch (e) { /* retry on next scroll */ } finally { if (R) R.loadingOlder = false; }
   }
-  function computeRatio() { R.ratio = K.STOCKS[S.sym] && R.snap ? K.axisRatio(R.bars.map((b) => b.close), R.snap.spot) : null; renderAxis(); }
-  function startStreams() {
-    const D = window.BCChartData, src = R.src, my = R.token;
+  // ETF price → market price: the server's ratio (both prices at the same moment). The old "last 3 candles ÷ ETF price" depended
+  // on the timeframe, so the same level moved between 1h and 1d; it is only the fallback when the server has no ratio.
+  function computeRatio() { const was = R.ratio, s = R.base || R.snap; R.ratio = K.STOCKS[S.sym] && s ? (s.flow_divisor > 0 ? s.flow_divisor : R.ratio || (R.bars.length ? K.axisRatio(R.bars.map((b) => b.close), s.spot) : null)) : null; renderAxis(); if (S.axis === 'etf' && R.ratio !== was && R.bars.length) paintCandles(); }
+  // the snapshot the page may draw: for ETFs only once the ratio is known, so ETF prices never appear on the market axis
+  const snapNow = () => (R && R.snap && (!K.STOCKS[S.sym] || R.ratio) ? R.snap : null);
+  async function applyExpiry() {
+    if (!R || !R.base) return; const my = R.token, b = R.base; R.snap = b; if (S.exp === 'all') return;
+    if (!(b.expiries || []).some((e) => e.label === S.exp)) { if ((b.expiries || []).length) { S.exp = 'all'; save(); banner(T.expired); later(() => banner(null), 6000); } return; }
+    const j = M.srv ? await M.srv('gex/' + (R.src.opt || S.sym).toLowerCase() + '/exp.json', 30 * 60000, 55000) : null; if (!R || my !== R.token || R.base !== b) return;
+    const x = j && j.expiries && j.expiries[S.exp]; if (x) R.snap = Object.assign({}, b, x, { expiries: b.expiries, netdollar: b.netdollar, nd_bucket: b.nd_bucket, hvl: b.hvl, one_exp: S.exp });
+  }
+  function startBars() {
+    const D = window.BCChartData, src = R.src, my = R.token; if (R.offBars) { try { R.offBars(); } catch (e) { /* noop */ } }
     // live candle with gap guard: a bar > 1.5 periods after the last bar triggers a full refetch (heal)
     const off = D.subscribeBars(src.sym, S.tf, R.onBar = (b) => {
       if (!R || my !== R.token || !R.bars.length) return; const last = R.bars[R.bars.length - 1];
@@ -622,7 +727,10 @@
       if (act === 'replace') R.bars[R.bars.length - 1] = b; else R.bars.push(b);
       R.candle.update(barOut(b)); R.lastTick = Date.now(); if (!R.drawT) R.drawT = setTimeout(() => { if (R) { R.drawT = 0; draw(); paintMetrics(); } }, 1200);
     });
-    offs.push(off);
+    R.offBars = off;
+  }
+  function startStreams() {
+    const src = R.src; startBars(); offs.push(() => { if (R && R.offBars) R.offBars(); });
     const venues = src.crypto ? ['binance_perp', 'binance_spot', 'bybit', 'okx', 'hl', 'coinbase_spot'] : ['hl'];
     R.tradeSock = M.trades({ base: src.base || S.sym, hl: src.hl, venues }, onTrade); R.streams.push(R.tradeSock);
     if (src.crypto || src.perp) R.streams.push(M.liquidations({ base: src.base || src.perp }, onLiq));
@@ -662,7 +770,7 @@
     if (tape && tape.length) {
       const first = R.trades.length ? R.trades[0].ts : Infinity;
       R.trades = tape.filter((t) => t.ts < first).slice(-5000).concat(R.trades); R.tapeSeeded = true;
-      const m = q('tapes'); if (m) m.textContent = T.since3d; paintTape(); if (S.on.tape) draw();
+      paintTape(); if (S.on.tape) draw();
     }
     if (liq && liq.length) {
       const first = R.liqs.length ? R.liqs[0].ts : Infinity;
@@ -693,14 +801,14 @@
     if (!src.opt) {
       // US ETFs: the server computes the snapshot from free delayed option chains (Yahoo, every 10 min)
       const s = M.serverGex ? await M.serverGex(S.sym, 30 * 60000) : null; if (!R || my !== R.token) return;
-      if (s) { R.snap = s; R.snapAt = Date.now(); banner(null); recordHistory(s); computeRatio(); paintSnapshot(); return; }
-      R.snap = null; banner(T.tradfiNa.replace('{s}', S.sym).replace('{p}', src.proxy)); paintSnapshot(); return;
+      if (s) { R.base = s; R.snapAt = Date.now(); if (!R.candleErr) banner(null); await applyExpiry(); if (!R || my !== R.token) return; computeRatio(); paintSnapshot(); return; }
+      R.snap = R.base = null; banner(T.tradfiNa.replace('{s}', S.sym).replace('{p}', src.proxy)); paintSnapshot(); return;
     }
     try {
       let s = M.serverGex ? await M.serverGex(src.opt) : null; if (!R || my !== R.token) return;
       if (!s) { const o = await M.options(src.opt); if (!R || my !== R.token) return; s = K.gexModel(o.rows, { now: Date.now() }); }
       if (!s) throw Object.assign(new Error('empty'), { status: 404 });
-      R.snap = s; R.snapAt = Date.now(); banner(null); recordHistory(s); computeRatio(); paintSnapshot();
+      R.base = s; R.snapAt = Date.now(); if (!R.candleErr) banner(null); recordHistory(s); await applyExpiry(); if (!R || my !== R.token) return; computeRatio(); paintSnapshot();
     } catch (e) {
       if (!R) return; const st = e.status;
       banner(st === 403 || st === 429 ? T.rl : !st ? T.reconnect : st === 404 ? T.noData.replace('{s}', S.sym) : T.srvErr.replace('{n}', st));
@@ -769,7 +877,8 @@
   function paintGexHistory() {
     if (!R || !R.chart) return; const box = q('wh');
     if (!S.showwh) { box.hidden = true; ['cw', 'pw', 'flip'].forEach((k) => R.wh[k].setData([])); return; }
-    const since = Date.now() - S.whdays * 86400000, snaps = mergeSnaps(R.srvHist, ctx.store.get(histKey(), [])).filter((s) => s[0] >= since);
+    // ETFs: server rows of the current chain version only (older rows were computed from placeholder volatility)
+    const since = Date.now() - S.whdays * 86400000, stock = !!K.STOCKS[S.sym], snaps = (stock ? (R.srvHist || []).filter((r) => r[6] >= 3) : mergeSnaps(R.srvHist, ctx.store.get(histKey(), []))).filter((s) => s[0] >= since);
     if (M.gexHistory && (!R.srvHistAt || Date.now() - R.srvHistAt > 300000 || (R.srvHistDays || 0) < S.whdays)) { const my = R.token, days = S.whdays; R.srvHistAt = Date.now(); R.srvHistDays = days; M.gexHistory(R.src.opt || S.sym, days).then((rows) => { if (R && my === R.token && rows.length) { R.srvHist = rows; paintGexHistory(); } }).catch(() => {}); }
     box.hidden = false;
     if (snaps.length < 2) { box.innerHTML = `<p class="ms-empty">${esc(T.recStart)}</p>`; ['cw', 'pw', 'flip'].forEach((k) => R.wh[k].setData([])); return; }
@@ -791,31 +900,45 @@
   function paintAll() { paintCandles(); paintSnapshot(); paintTape(); paintRegime(); paintNetDollar(); paintLiqVol(); if (S.on.cvd) paintDivergence(); paintGexHistory(); draw(); }
   function precisionFor(p) { return p >= 10000 ? 0 : p >= 1000 ? 1 : p >= 10 ? 2 : 4; }
   function paintCandles() { if (!R || !R.candle) return; if (R.bars.length) { const dp = precisionFor(mktPx(R.bars[R.bars.length - 1].close)); R.candle.applyOptions({ priceFormat: { type: 'price', precision: dp, minMove: 1 / 10 ** dp } }); } R.candle.setData(R.bars.map(barOut)); if (R.delta) paintDelta(); paintLiqVol(); }
-  function paintSnapshot() { paintMetrics(); paintLevels(); paintProfile(); paintStrikes(); paintLevelBehaviour(); draw(); }
+  function paintSnapshot() { paintQuick(); paintMetrics(); paintLevels(); paintProfile(); paintStrikes(); paintLevelBehaviour(); draw(); }
   function paintMetrics() {
-    const box = q('metrics'); if (!box || !R) return; const s = R.snap, c = R.c || colors();
-    const spot = R.bars.length ? R.bars[R.bars.length - 1].close : s ? s.spot : null;
+    const box = q('metrics'); if (!box || !R) return; const s = snapNow();
+    const spot = R.bars.length ? R.bars[R.bars.length - 1].close : s ? s.spot * (R.ratio || 1) : null; paintQuick();
     if (!s) { box.innerHTML = `<span class="ms-badge is-flat">${esc(T.noGex)}</span>` + stat(T.spot, spot ? SC.fmtNum(mktPx(spot), 2) : '—'); return; }
     const live = K.liveRegime(spot / (K.STOCKS[S.sym] && R.ratio ? R.ratio : 1), s.gamma_flip), above = live === 'positive', diff = live && live !== s.regime;
     const sg = (v) => (v == null ? '' : v < 0 ? 'is-down' : 'is-up');
     const stock = !!K.STOCKS[S.sym], liveTag = !stock || s.spot_src === 'live-proxy' ? '@live' : '@close';
-    const drift = stock && s.spot_close && R.ratio ? Math.abs(spot / R.ratio / s.spot_close - 1) : 0, closeTxt = drift >= 0.0005 ? stat(T.closeW, SC.fmtNum(optPx(s.spot_close), 1)) : '';
-    box.innerHTML = `<span class="ms-badge ${above ? 'is-up' : 'is-down'}" title="${esc(T.flipTip + (diff ? ' ' + T.flipDiff : ''))}">${above ? T.aboveFlip : T.belowFlip}${diff ? ' ⚡' : ''}</span><span class="ms-badge ${s.regime === 'negative' ? 'is-down' : 'is-up'}" title="${esc(T.sigTip[s.signal] || '')}">${s.signal}<small>${liveTag}</small></span>`
-      + stat(T.spot, SC.fmtNum(mktPx(spot), 2)) + closeTxt + stat(T.netGex, K.usd(s.net_gex), sg(s.net_gex)) + stat(T.zdte, K.usd(s.zero_dte_gex), sg(s.zero_dte_gex)) + stat(T.callGex, K.usd(s.call_gex), 'is-up') + stat(T.putGex, K.usd(Math.abs(s.put_gex)), 'is-down')
-      + stat(T.pc, s.pc_ratio != null ? (+s.pc_ratio).toFixed(2) : '—') + stat(T.flip, s.gamma_flip ? SC.fmtNum(optPx(s.gamma_flip), 0) : '—', 'is-flip') + stat(T.maxPain, s.max_pain ? SC.fmtNum(optPx(s.max_pain), 0) : '—', 'is-pain')
-      + stat(T.pin, s.pin_risk != null ? (s.pin_risk * 100).toFixed(0) + '%' : '—') + stat(T.atmIv, s.atm_iv != null ? (s.atm_iv * 100).toFixed(1) + '%' : '—') + stat(T.sigma, '±' + SC.fmtNum(optPx(s.em1), 0)) + stat(T.vanna, K.usd(s.vanna), sg(s.vanna)) + stat(T.charm, K.usd(s.charm), sg(s.charm));
-    void c;
+    const drift = stock && s.spot_close && R.ratio ? Math.abs(spot / R.ratio / s.spot_close - 1) : 0, closeTxt = drift >= 0.0005 ? stat(T.closeW, SC.fmtNum(optPx(s.spot_close), 1), '', 'close') : '';
+    const at = stock ? s.asof_ms : s.ts, d = at ? new Date(at) : null, sameDay = d && d.toDateString() === new Date().toDateString(), when = d ? `${P(d.getHours())}:${P(d.getMinutes())}${sameDay ? '' : ` ${P(d.getDate())}/${P(d.getMonth() + 1)}`}` : '—';
+    const asof = `<span class="ms-asof ms-term${stock && s.market !== 'open' ? ' is-closed' : ''}" tabindex="0" data-tip="${esc(stock ? (s.market === 'open' ? T.openTip : T.closedTip) : 'Deribit')}">${esc(T.optAt.replace('{t}', when))}${stock ? ' · ' + esc(s.market === 'open' ? T.mktOpen : T.mktClosed) : ''}${s.one_exp ? ' · ' + esc(T.mExp) + ' ' + esc(expText(s.one_exp)) : ''}</span>`;
+    if (S.mode === 'basic') {
+      const [cw, pw] = [1, -1].map((sg) => mainRows(s).find((l) => l.gex * sg > 0));
+      box.innerHTML = asof + `<span class="ms-badge ${above ? 'is-up' : 'is-down'}">${above ? T.aboveFlip : T.belowFlip}</span>` + stat(T.spot, SC.fmtNum(mktPx(spot), 2), '', 'spot') + stat(T.flip, s.gamma_flip ? SC.fmtNum(optPx(s.gamma_flip), 0) : '—', 'is-flip', 'flip') + stat(T.res, cw ? SC.fmtNum(optPx(cw.strike), 0) : '—', 'is-up', 'callGex') + stat(T.sup, pw ? SC.fmtNum(optPx(pw.strike), 0) : '—', 'is-down', 'putGex') + stat(T.maxPain, s.max_pain ? SC.fmtNum(optPx(s.max_pain), 0) : '—', 'is-pain', 'maxPain'); return;
+    }
+    box.innerHTML = asof + `<span class="ms-badge ${above ? 'is-up' : 'is-down'}" title="${esc(T.flipTip + (diff ? ' ' + T.flipDiff : ''))}">${above ? T.aboveFlip : T.belowFlip}${diff ? ' ⚡' : ''}</span><span class="ms-badge ${s.regime === 'negative' ? 'is-down' : 'is-up'}" title="${esc(T.sigTip[s.signal] || '')}">${s.signal}<small>${liveTag}</small></span>`
+      + stat(T.spot, SC.fmtNum(mktPx(spot), 2), '', 'spot') + closeTxt + stat(T.netGex, K.usd(s.net_gex), sg(s.net_gex), 'netGex') + stat(T.zdte, K.usd(s.zero_dte_gex), sg(s.zero_dte_gex), 'zdte') + stat(T.callGex, K.usd(s.call_gex), 'is-up', 'callGex') + stat(T.putGex, K.usd(Math.abs(s.put_gex)), 'is-down', 'putGex')
+      + stat(T.pc + ' OI', s.pc_ratio != null ? (+s.pc_ratio).toFixed(2) : '—', '', 'pc') + (s.pc_vol != null ? stat(T.pc + ' Vol', (+s.pc_vol).toFixed(2), '', 'pcv') : '') + stat(T.flip, s.gamma_flip ? SC.fmtNum(optPx(s.gamma_flip), 0) : '—', 'is-flip', 'flip') + stat(T.maxPain, s.max_pain ? SC.fmtNum(optPx(s.max_pain), 0) : '—', 'is-pain', 'maxPain')
+      + stat(T.pin, s.pin_risk != null ? (s.pin_risk * 100).toFixed(0) + '%' : '—', '', 'pin') + stat(T.atmIv, s.atm_iv != null ? (s.atm_iv * 100).toFixed(1) + '%' : '—', '', 'atmIv') + stat(T.sigma, s.em1 ? '±' + SC.fmtNum(optPx(s.em1), optPx(s.em1) < 10 ? 2 : 0) : '—', '', 'sigma') + stat(T.vanna, K.usd(s.vanna), sg(s.vanna), 'vanna') + stat(T.charm, K.usd(s.charm), sg(s.charm), 'charm');
   }
-  const stat = (k, v, cls) => `<span class="ms-stat"><i>${esc(k)}</i><b class="${cls || ''}">${esc(v)}</b></span>`;
+  // strikes drawn on the candles: basic = the biggest call and put strike, advanced = S.nlv biggest with at least two per side
+  const mainRows = (s) => K.mainLevels(K.profileBand(s.spot, s.profile, 0.25), S.mode === 'basic' ? 2 : S.nlv, S.mode === 'basic' ? 1 : 2);
+  function paintQuick() {
+    const box = q('quick'); if (!box || !R) return; const s = snapNow(); if (!s) { box.innerHTML = `<li>${esc(R.snapAt || R.base === null ? T.noGex : T.loading)}</li>`; return; }
+    const spot = optSpot(s), r = K.quickRead(s.profile, spot, s.gamma_flip), px = (v) => SC.fmtNum(optPx(v), optPx(v) < 100 ? 2 : 0), lv = (t, l) => (l ? t.replace('{p}', px(l.strike)).replace('{d}', K.distPct(spot, l.strike)) : t.replace('{p}', '—').replace('{d}', T.qNone));
+    const html = `<li>${r.above == null ? esc(T.qNoFlip) : (r.above ? T.qAbove : T.qBelow).replace('{f}', px(r.flip))}</li><li>${lv(T.qRes, r.res)}</li><li>${lv(T.qSup, r.sup)}</li>`; if (box.innerHTML !== html) box.innerHTML = html;
+  }
+  function unread() { const b = document.querySelector('.sw-badge'), n = q('unread'); if (n) n.hidden = !b || b.hidden; }
+  const stat = (k, v, cls, tip) => `<span class="ms-stat${tip ? ' ms-term' : ''}"${tip ? ` tabindex="0" data-tip="${esc(T.tip[tip])}"` : ''}><i${tip === 'sigma' ? ' class="is-raw"' : ''}>${esc(k)}</i><b class="${cls || ''}">${esc(v)}</b></span>`;
   function paintLevels() {
     if (!R || !R.candle) return; (R.levelLines || []).forEach((l) => { try { R.candle.removePriceLine(l); } catch (e) { /* noop */ } }); R.levelLines = []; R.badges = [];
-    const s = R.snap, c = R.c || colors(); if (!s || !S.showlv) return; const LWC = window.LightweightCharts;
+    const s = snapNow(), c = R.c || colors(), basic = S.mode === 'basic'; if (!s || (!S.showlv && !basic)) return; const LWC = window.LightweightCharts;
     const add = (price, color, width, style, label) => { const p = optPx(price); R.levelLines.push(R.candle.createPriceLine({ price: p, color, lineWidth: width, lineStyle: style, axisLabelVisible: false, title: '' })); R.badges.push({ p, color, label }); };
-    const max = Math.max(...s.levels.map((l) => Math.abs(l.gex))) || 1;
-    s.levels.forEach((l) => add(l.strike, rgba(l.side === 'call' ? c.up : c.down, 0.7), K.levelWidth(l.gex, max), LWC.LineStyle.Solid, (l.side === 'call' ? 'C ' : 'P ') + K.usd(l.gex).replace('-', '')));
+    const rows = mainRows(s), max = Math.max(...rows.map((l) => Math.abs(l.gex))) || 1;
+    rows.forEach((l) => add(l.strike, rgba(l.side === 'call' ? c.up : c.down, 0.7), K.levelWidth(l.gex, max), LWC.LineStyle.Solid, (l.side === 'call' ? 'C ' : 'P ') + K.usd(l.gex).replace('-', '')));
     if (s.gamma_flip) add(s.gamma_flip, c.flip, 2, LWC.LineStyle.Dashed, 'FLIP');
     if (s.max_pain) add(s.max_pain, c.pain, 1, LWC.LineStyle.Dotted, 'MaxPain');
-    [[s.up1, 0.55, '+1σ'], [s.dn1, 0.55, '−1σ'], [s.up2, 0.32, '+2σ'], [s.dn2, 0.32, '−2σ']].forEach(([p, a, lb]) => add(p, rgba(c.muted, a), 1, LWC.LineStyle.Dashed, lb));
+    if (basic) return;
+    [[s.up1, 0.55, '+1σ'], [s.dn1, 0.55, '−1σ']].concat(S.nlv > 5 ? [[s.up2, 0.32, '+2σ'], [s.dn2, 0.32, '−2σ']] : []).filter((x) => x[0]).forEach(([p, a, lb]) => add(p, rgba(c.muted, a), 1, LWC.LineStyle.Dashed, lb));
     if (s.hvl) add(s.hvl, c.hvl, 1, LWC.LineStyle.Solid, 'HVL');
   }
   // live spot in option-chain units (US ETFs: the proxy candle ÷ the axis ratio, in both axis modes)
@@ -824,34 +947,37 @@
     let spotIdx = rows.findIndex((r) => r.k <= spot); if (spotIdx < 0) spotIdx = rows.length - 1;
     return { html: rows.map((r, i) => { const w = Math.abs(r.v) / (maxAbs || 1) * 50; return `<div class="ms-row${i === spotIdx ? ' is-spot' : ''}"><span>${fmt(r.k)}</span><i class="ms-track"><b class="${r.v >= 0 ? 'is-pos' : 'is-neg'}" style="width:${w.toFixed(1)}%;${r.v >= 0 ? 'left:50%' : 'right:50%'}"></b></i></div>`; }).join(''), spotIdx, key };
   }
-  function scrollSpot(box, idx, key) { const row = box.children[idx]; if (!row) return; if (box.dataset.spot !== String(key)) { box.dataset.spot = String(key); box.scrollTop = row.offsetTop - box.clientHeight / 2 + row.offsetHeight / 2; } }
+  function scrollSpot(box, idx, key) { const row = box.children[idx]; if (!row || !box.clientHeight) return; if (box.dataset.spot !== String(key)) { box.dataset.spot = String(key); box.scrollTop = row.offsetTop - box.clientHeight / 2 + row.offsetHeight / 2; } }
   function paintProfile() {
-    const box = q('gp'); if (!box) return; const s = R && R.snap; if (!s) { box.innerHTML = `<p class="ms-empty">${esc(T.noGex)}</p>`; q('gpnet').textContent = ''; return; }
+    const box = q('gp'); if (!box) return; const s = snapNow(); if (!s) { box.innerHTML = `<p class="ms-empty">${esc(T.noGex)}</p>`; q('gpnet').textContent = ''; return; }
     const spot = optSpot(s);
-    const rows = K.profileBand(spot, s.profile.filter((p) => p.gex !== 0)).sort((a, b) => b.strike - a.strike).map((p) => ({ k: p.strike, v: p.gex }));
+    const rows = K.profileBand(spot, s.profile.filter((p) => p.gex !== 0), S.band / 100).sort((a, b) => b.strike - a.strike).map((p) => ({ k: p.strike, v: p.gex }));
     const mx = Math.max(...rows.map((r) => Math.abs(r.v))) || 1, r = barList(rows, spot, mx, 'gp', (k) => SC.fmtNum(optPx(k), 0));
     q('gpnet').textContent = 'net ' + K.usd(s.net_gex); box.innerHTML = r.html; scrollSpot(box, r.spotIdx, rows[r.spotIdx] && rows[r.spotIdx].k);
   }
   const fmtOi = (v) => (!v ? '·' : v >= 1000 ? Math.floor(v / 1000) + 'k' : String(Math.round(v))); // contracts, compact like the reference table
   function paintStrikes() {
-    const box = q('strikes'); if (!box) return; const s = R && R.snap; if (!s) { box.innerHTML = `<p class="ms-empty">${esc(T.noGex)}</p>`; q('hz').textContent = ''; return; }
+    const box = q('strikes'); if (!box) return; const s = snapNow(); if (!s) { box.innerHTML = `<p class="ms-empty">${esc(T.noGex)}</p>`; q('hz').textContent = ''; return; }
     const spot = optSpot(s);
     q('hz').textContent = K.horizon(s.horizon_h);
     const lv = s.levels.slice().sort((a, b) => b.touch_prob - a.touch_prob);
     box.innerHTML = `<table class="ms-tbl"><thead><tr><th>${esc(T.strike)}</th><th>$GEX</th><th>${esc(T.oiC)}</th><th>${esc(T.oiP)}</th><th>${esc(T.dist)}</th><th>${esc(T.touch)}</th></tr></thead><tbody>${lv.map((l) => `<tr><td class="is-${l.side}">${SC.fmtNum(optPx(l.strike), 0)}</td><td>${K.usd(l.gex)}</td><td>${fmtOi(l.call_oi)}</td><td>${fmtOi(l.put_oi)}</td><td>${K.distPct(spot, l.strike)}</td><td class="is-t-${K.touchRole(l.touch_prob)}">${Math.round(l.touch_prob * 100)}%</td></tr>`).join('')}</tbody></table>`;
   }
   function paintLevelBehaviour() {
-    const box = q('lb'); if (!box || !R) return; const s = R.snap; if (!s || R.bars.length < 10) { box.textContent = '—'; return; }
+    const box = q('lb'); if (!box || !R) return; const s = snapNow(); if (!s || R.bars.length < 10) { box.textContent = '—'; return; }
     const spot = R.bars[R.bars.length - 1].close, lv = s.levels.map((l) => optPx(l.strike)).concat(s.gamma_flip ? [optPx(s.gamma_flip)] : []);
     const tr = R.trades.map((t) => ({ ts: t.ts / 1000, px: mktPx(t.px), usd: t.usd, side: t.side }));
     const st = K.levelStats(R.bars, lv, tr, spot, tapeMin(), K.TF_SEC[S.tf]);
     box.innerHTML = `<b class="is-up">${esc(T.respect)} ${st.share('respect')}%</b> · <b class="is-flip">${esc(T.held)} ${st.share('heavy_flow_held')}%</b> · <b class="is-warn">${esc(T.fakeout)} ${st.share('fakeout')}%</b> · <b class="is-down">${esc(T.brk)} ${st.share('break')}%</b> <span>· ${st.tests} ${esc(T.tests)}</span>`;
   }
   const TAPE_VENUE = { binance_perp: 'BN·P', binance_spot: 'BN·S', coinbase_spot: 'CB·S', bybit: 'BYBIT', okx: 'OKX', hl: 'HL' };
+  const tapeRow = (t) => { const d = new Date(t.ts); return `<div class="ms-trow"><span>${P(d.getDate())}/${P(d.getMonth() + 1)}</span><span>${P(d.getHours())}:${P(d.getMinutes())}</span><b class="${t.side === 'buy' ? 'is-up' : 'is-down'}">${t.side === 'buy' ? 'BUY' : 'SELL'}</b><span>${SC.fmtNum(mktPx(t.px), 2)}</span><b class="${t.side === 'buy' ? 'is-up' : 'is-down'}">${K.usd(t.usd)}</b><i title="${esc(SC.venueLabel(t.venue))}">${esc(TAPE_VENUE[t.venue] || SC.venueLabel(t.venue))}</i></div>`; };
+  function tapeNote() { const d = R.tapeSeeded && R.trades.length ? new Date(R.trades[0].ts) : null; return (d ? T.sinceSrv.replace('{d}', `${P(d.getDate())}/${P(d.getMonth() + 1)}`) : T.since) + (K.STOCKS[S.sym] ? ' · ' + T.tapeSrc.replace('{p}', R.src.proxy) : ''); }
   function paintTape() {
+    if (R && q('tapes')) q('tapes').textContent = tapeNote();
     const box = q('tapel'); if (!box || !R) return; const min = tapeMin(); q('tapeh').textContent = '≥' + K.money(min);
     const rows = R.trades.filter((t) => t.usd >= min).slice(-50).reverse();
-    box.innerHTML = rows.length ? rows.map((t) => { const d = new Date(t.ts); return `<div class="ms-trow"><span>${P(d.getDate())}/${P(d.getMonth() + 1)}</span><span>${P(d.getHours())}:${P(d.getMinutes())}</span><b class="${t.side === 'buy' ? 'is-up' : 'is-down'}">${t.side === 'buy' ? 'BUY' : 'SELL'}</b><span>${SC.fmtNum(mktPx(t.px), 2)}</span><b class="${t.side === 'buy' ? 'is-up' : 'is-down'}">${K.usd(t.usd)}</b><i title="${esc(SC.venueLabel(t.venue))}">${esc(TAPE_VENUE[t.venue] || SC.venueLabel(t.venue))}</i></div>`; }).join('') : `<p class="ms-empty">${esc(T.noTape)}</p>`;
+    box.innerHTML = rows.length ? rows.map(tapeRow).join('') : `<p class="ms-empty">${esc(T.noTape)}</p>`;
   }
   function paintRegime() {
     const box = q('regime'); if (!box || !R) return; const p = R.pos || {};
@@ -873,7 +999,7 @@
     vb.textContent = v.k === 'long' ? T.cLong : v.k === 'short' ? T.cShort : `${T.crowdMixed} (${v.text})`; vb.className = 'ms-verdict is-' + (v.k === 'mixed' ? 'grey' : 'amber');
   }
   function paintNetDollar() {
-    const box = q('nd'); if (!box || !R) return; const sn = R.snap, srv = sn && Array.isArray(sn.netdollar) && sn.netdollar.length;
+    const box = q('nd'); if (!box || !R) return; const sn = snapNow(), srv = sn && Array.isArray(sn.netdollar) && sn.netdollar.length;
     // server: every trade of the venues, by price bucket (crypto 7 days, ETFs 24 h, ETF prices) — HUB-signal-structure-59
     const rows = srv ? sn.netdollar.slice().sort((a, b) => b.price - a.price).map((r) => ({ k: r.price, v: r.buy - r.sell, opt: true }))
       : [...R.nd.values()].sort((a, b) => b.price - a.price).map((r) => ({ k: r.price, v: r.buy - r.sell }));
@@ -916,12 +1042,12 @@
     const lr = ts.getVisibleLogicalRange(), nb = R.bars.length, ix = (v) => R.bars[Math.max(0, Math.min(nb - 1, v))].time; const t0 = lr ? ix(Math.floor(lr.from)) : 0, t1 = lr ? (lr.to >= nb - 1 ? Infinity : ix(Math.ceil(lr.to))) : Infinity;
     const barW = Math.max(1, ts.options().barSpacing || 6);
     if (S.on.liq && R.liqZones) drawLiqZones(g, X, Y, W, H, c, t0, t1);
-    if (S.showvpvr && R.snap) { const mx = Math.max(...R.snap.profile.map((p) => Math.abs(p.gex))) || 1, maxW = Math.min(110, W * 0.15); R.snap.profile.forEach((p) => { if (!p.gex) return; const y = Y(optPx(p.strike)); if (y == null || y < 0 || y > H) return; g.fillStyle = rgba(p.gex >= 0 ? c.up : c.down, 0.42); g.fillRect(0, y - 1.5, maxW * Math.abs(p.gex) / mx, 3); }); }
+    const sn = snapNow(); if (S.showvpvr && sn && S.mode !== 'basic') { const pr = K.profileBand(sn.spot, sn.profile, 0.25), mx = Math.max(...pr.map((p) => Math.abs(p.gex))) || 1, maxW = Math.min(110, W * 0.15); pr.forEach((p) => { if (!p.gex) return; const y = Y(optPx(p.strike)); if (y == null || y < 0 || y > H) return; g.fillStyle = rgba(p.gex >= 0 ? c.up : c.down, 0.42); g.fillRect(0, y - 1.5, maxW * Math.abs(p.gex) / mx, 3); }); }
     if (S.on.fp) drawFootprint(g, X, Y, W, H, c, barW, t0, t1);
     if (S.on.tape) { const floor = tapeMin(); R.trades.forEach((t) => { if (t.usd < floor) return; const bt = Math.floor(t.ts / 1000 / tfSec) * tfSec; if (bt < t0 - tfSec || bt > t1 + tfSec) return; const x = X(bt), y = Y(mktPx(t.px)); if (x == null || y == null) return; const r = K.tapeRadius(t.usd, floor), col = t.side === 'buy' ? c.up : c.down; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fillStyle = rgba(col, 0.45); g.fill(); g.strokeStyle = rgba(col, 0.9); g.lineWidth = 1; g.stroke(); }); }
     if (S.on.liqb) { const min = liqMin(), m = new Map(); R.liqs.forEach((l) => { const bt = Math.floor(l.ts / 1000 / tfSec) * tfSec, k = bt + ':' + Math.round(l.px / fpStep()); const o = m.get(k) || { t: bt, px: l.px, long: 0, short: 0 }; o[l.side] += l.usd; m.set(k, o); }); m.forEach((o) => { const tot = o.long + o.short; if (tot < min) return; const bar = R.bars.find((b) => b.time === o.t); let p = lqPx(o.px); if (bar) p = Math.max(mktPx(bar.low), Math.min(mktPx(bar.high), p)); const x = X(o.t), y = Y(p); if (x == null || y == null) return; const r = K.liqFlowRadius(tot), col = o.long >= o.short ? c.liqLong : c.liqShort; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fillStyle = rgba(col, 0.4); g.fill(); g.strokeStyle = col; g.stroke(); if (o.long && o.short) { g.setLineDash([2, 2]); g.beginPath(); g.arc(x, y, r + 3, 0, Math.PI * 2); g.stroke(); g.setLineDash([]); } }); }
     if (S.on.book || S.on.bookp) drawBooks(g, Y, W, H, c);
-    if (S.showlv && R.badges && R.badges.length) drawBadges(g, Y, H);
+    if (R.badges && R.badges.length) drawBadges(g, Y, H);
   }
   function drawLiqZones(g, X, Y, W, H, c, t0, t1) {
     const z = R.liqZones, cols = z.cols; let max = 0; cols.forEach((col) => col.bins.forEach((v) => { if (v > max) max = v; }));
@@ -983,10 +1109,10 @@
   }
   function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
 
-  window.BCHubMsTest = { state: () => R && S && ({ sym: S.sym, tf: S.tf, on: Object.assign({}, S.on), lens: S.lens.slice(), tapeIdx: S.tapeIdx, tapeRange: S.tapeRange, imbIdx: S.imbIdx, liqmin: S.liqmin, showlv: S.showlv, showvpvr: S.showvpvr, showwh: S.showwh, whdays: S.whdays, axis: S.axis, ratio: R.ratio, bars: R.bars.length, fullN: R.fullN, snap: !!R.snap, levels: R.levelLines ? R.levelLines.length : 0, trades: R.trades.length, nd: R.nd.size, fp: R.fp.size, liqZones: !!R.liqZones, zcols: R.liqZones ? R.liqZones.cols.length : 0, range: R.chart ? R.chart.timeScale().getVisibleLogicalRange() : null, first: R.bars.length ? R.bars[0].time : 0, last: R.bars.length ? R.bars[R.bars.length - 1].time : 0, pos: !!R.pos, books: Object.keys(R.books), cvd: !!R.cvd, delta: !!R.delta }), inject: (t) => onTrade(t), injectLiq: (l) => onLiq(l), injectBar: (b) => R.onBar(b), heals: () => R.heals || 0, liqvol: () => (R.liqvol ? R.liqvol.data().map((d) => ({ time: d.time, value: d.value, color: d.color })) : []), draw: () => draw(), reset: () => resetView(), scrollTo: (from, to) => R.chart.timeScale().setVisibleLogicalRange({ from, to }) };
+  window.BCHubMsTest = { state: () => R && S && ({ sym: S.sym, tf: S.tf, on: Object.assign({}, S.on), lens: S.lens.slice(), tapeIdx: S.tapeIdx, tapeRange: S.tapeRange, imbIdx: S.imbIdx, liqmin: S.liqmin, showlv: S.showlv, showvpvr: S.showvpvr, showwh: S.showwh, whdays: S.whdays, axis: S.axis, mode: S.mode, exp: S.exp, nlv: S.nlv, ratio: R.ratio, seeded: !!R.tapeSeeded, flip: snapNow() && snapNow().gamma_flip ? optPx(snapNow().gamma_flip) : null, badges: (R.badges || []).map((b) => b.label), bars: R.bars.length, fullN: R.fullN, snap: !!R.snap, levels: R.levelLines ? R.levelLines.length : 0, trades: R.trades.length, nd: R.nd.size, fp: R.fp.size, liqZones: !!R.liqZones, zcols: R.liqZones ? R.liqZones.cols.length : 0, range: R.chart ? R.chart.timeScale().getVisibleLogicalRange() : null, first: R.bars.length ? R.bars[0].time : 0, last: R.bars.length ? R.bars[R.bars.length - 1].time : 0, pos: !!R.pos, books: Object.keys(R.books), cvd: !!R.cvd, delta: !!R.delta }), inject: (t) => onTrade(t), injectLiq: (l) => onLiq(l), injectBar: (b) => R.onBar(b), heals: () => R.heals || 0, liqvol: () => (R.liqvol ? R.liqvol.data().map((d) => ({ time: d.time, value: d.value, color: d.color })) : []), draw: () => draw(), reset: () => resetView(), scrollTo: (from, to) => R.chart.timeScale().setVisibleLogicalRange({ from, to }) };
 
   // keep-alive + pausable (HUB-signal-structure-81): hidden → timers, sockets, book polls stop; shown → restart and reload
-  const MOD = { id: 'structure', css: true, keepAlive: true, mount, unmount, onHide() { stopAll(); document.querySelectorAll('.ms-menu, .ms-modal').forEach((n) => n.remove()); }, onShow() { if (S && root) { render(); boot(); } } };
+  const MOD = { id: 'structure', css: true, keepAlive: true, mount, unmount, onHide() { stopAll(); onBody(false); document.querySelectorAll('.ms-menu, .ms-modal, .ms-tip').forEach((n) => n.remove()); }, onShow() { if (S && root) { render(); boot(); } } };
   if (window.BCHub && typeof window.BCHub.register === 'function') window.BCHub.register(MOD);
   else (window.BCHubQueue = window.BCHubQueue || []).push(MOD);
 })();

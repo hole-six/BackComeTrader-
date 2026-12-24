@@ -269,6 +269,7 @@
   only), shown to admins only. No automatic write to the sheet. Code: server/routes/bot-ea.mjs, src/pages/app/bot-ea.mjs,
   assets/js/app/bot-ea.js, assets/js/admin/screens/botea.js; test "activation" in server/test/bot-ea.test.mjs.
 
+- **Market Structure data and layout (owner 2026-12-24, free sources only):** ETF option chains stay on Yahoo (free, delayed) but its implied volatility is never used: without live quotes it holds placeholders. server/lib/option-iv.mjs solves IV from bid/ask or last trades; a chain far from the listed index (VIX, VXN, GVZ, VXSLV, OVX), too thin or missing open interest is refused and the last good one stays. ATM IV = expiry closest to 30 days. 1σ = one session (252 days for ETFs, 365 for crypto). ETF price → market price uses the server ratio only, never one per timeframe. Max pain pools all expiries unless one is picked. GEX history of ETFs before chain_v 3 is not shown. The page has Basic and Advanced modes (Advanced is the default), one "Ask" button instead of the floating chat buttons, and no announcement pop-ups on the chart page.
 - **Inactive customers (owner + team 2026-12-24):** a customer who opens an account under us for the perks and then stops
   trading is handled BY HAND, never automatically. Admin → Bot EA → tab "Không giao dịch" lists customers with an approved
   broker account and no trades for ≥ 30 / 60 / 90 days (last trading day from affiliate_data: Exness API daily, XM / Vantage

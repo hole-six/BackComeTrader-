@@ -2,7 +2,7 @@
 // (server/lib/hub-runtime.mjs) that keeps one WebSocket per venue open and writes public JSON under the data root:
 //
 //   hub/tape/<coin>/recent.json      {u, rows:[{ts, venue, side:'buy'|'sell', px, sz, usd}]}   taker trades ≥ $10k, newest last;
-//                                    all of them for 2 h, ≥ TAPE.big[coin] for 3 days, ≤ 8000 rows (≈ 0.7 MB)
+//                                    all of them for 2 h, ≥ TAPE.big[coin] for 3 days (TradFi proxies: 14 days), ≤ 8000 rows (≈ 0.7 MB)
 //   hub/liq/<coin>/<YYYY-MM-DD>.json {rows:[{ts, venue, side:'long'|'short', px, usd}]}       every liquidation of that UTC day
 //                                    (side = position liquidated), ≤ 20000 rows, files older than 30 days pruned
 //   hub/cvd/<coin>.json              {step: 300, points:[[t, cumUsdM]]}  t = UNIX s start of the 5-min bucket, cumUsdM =
@@ -38,7 +38,8 @@ export const VENUE_URLS = {
 export const HL_COINS = { BTC: 'BTC', ETH: 'ETH', SOL: 'SOL', SPY: 'xyz:SP500', QQQ: 'xyz:XYZ100', GLD: 'xyz:GOLD', SLV: 'xyz:SILVER', USO: 'xyz:CL' };
 const HL_REV = Object.fromEntries(Object.entries(HL_COINS).map(([k, v]) => [v, k]));
 export const OKX_CT = { BTC: 0.01, ETH: 0.1, SOL: 1 };
-export const TAPE = { min: 10_000, allMs: 2 * 3600_000, keepMs: 3 * 86_400_000, big: { BTC: 250_000, ETH: 100_000, SOL: 50_000, SPY: 50_000, QQQ: 50_000, GLD: 50_000, SLV: 50_000, USO: 50_000 }, cap: 8000 };
+const CRYPTO = new Set(['BTC', 'ETH', 'SOL']);
+export const TAPE = { min: 10_000, allMs: 2 * 3600_000, keepMs: 3 * 86_400_000, keepMsTradfi: 14 * 86_400_000, big: { BTC: 250_000, ETH: 100_000, SOL: 50_000, SPY: 50_000, QQQ: 50_000, GLD: 50_000, SLV: 50_000, USO: 50_000 }, cap: 8000 };
 export const LIQ = { cap: 20_000, keepDays: 30 };
 export const CVD = { step: 300, keepS: 30 * 86_400 };
 // Net taker dollars by price (Market Structure "net dollar" panel + HVL, HUB-signal-structure-59): every trade of every
@@ -100,7 +101,7 @@ const sortIfNeeded = (rows) => { for (let i = 1; i < rows.length; i++) if (rows[
  * (only if big rows alone exceed the cap are the oldest big ones dropped).
  */
 export function trimTape(rows, coin, nowMs) {
-  const big = TAPE.big[coin] || 100_000, all = nowMs - TAPE.allMs, keep = nowMs - TAPE.keepMs;
+  const big = TAPE.big[coin] || 100_000, all = nowMs - TAPE.allMs, keep = nowMs - (CRYPTO.has(coin) ? TAPE.keepMs : TAPE.keepMsTradfi);
   const out = sortIfNeeded(rows).filter((x) => x.ts >= keep && (x.ts >= all || x.usd >= big));
   if (out.length <= TAPE.cap) return out;
   let nBig = 0; for (const x of out) if (x.usd >= big) nBig++;
