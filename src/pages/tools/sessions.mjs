@@ -16,7 +16,7 @@ export function sessionsWidget(lang, S) {
 <div class="bcs-cards">${cards}</div></aside>
 <div class="bcs3-main"><div class="bcs-board"><div class="bcs-timeline"><div class="bcs-ruler">${ruler}</div><div class="bcs-track"><div class="bcs-grid">${grid}</div><div class="bcs-now" style="left:0;visibility:hidden"><span class="bcs-now-chip" aria-label="${esc(S.now)}">—</span></div><div class="bcs-bars">${'<div class="bcs-row"></div>'.repeat(4)}</div></div>
 <div class="bcs-ov"><div class="bcs-ov-head"><span class="bcs-ov-t">${esc(S.overlap)}</span></div><div class="bcs-ov-bars" style="visibility:hidden" role="img" aria-label="${esc(S.overlapAriaNone)}">${'<span data-n="0" style="height:8%"></span>'.repeat(96)}</div><p class="bcs-ov-note">${esc(S.overlapNote)}</p></div></div></div>
-<div class="bcs-tblwrap"><h3 class="bcs-tbl-t">${esc(S.marketTbl)}</h3><p class="bcs-note bcs-note--top">${esc(S.majorsOnly)}</p><div class="bcs-scroll"><table class="bcs-tbl"><thead><tr><th>${esc(S.colMarket)}</th><th>${esc(S.colTime)}</th><th>${esc(S.hours)}</th><th>${esc(S.colState)}</th><th>${esc(S.colLeft)}</th></tr></thead><tbody></tbody></table></div>
+<div class="bcs-tblwrap"><h2 class="bcs-tbl-t">${esc(S.marketTbl)}</h2><p class="bcs-note bcs-note--top">${esc(S.majorsOnly)}</p><div class="bcs-scroll"><table class="bcs-tbl"><thead><tr><th>${esc(S.colMarket)}</th><th>${esc(S.colTime)}</th><th>${esc(S.hours)}</th><th>${esc(S.colState)}</th><th>${esc(S.colLeft)}</th></tr></thead><tbody></tbody></table></div>
 <p class="bcs-note">${esc(S.hoursNote)}</p><p class="bcs-note">${esc(T('sessions.weekNote'))}</p><p class="bcs-foot"></p></div></div>
 </div></div>${jsonScript('bcs-config', { lang, m: S, ...jsx(lang, 'js.sessions', { market: 'js.fx.market' }) })}`;
 }

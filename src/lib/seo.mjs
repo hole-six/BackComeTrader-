@@ -14,7 +14,8 @@
 // @graph before </head>. seoHead() is the alternative for the `head:` argument; it skips the tags renderPage prints
 // today (LAYOUT_OWNS below), so keep LAYOUT_OWNS in sync if T0 changes layout.mjs.
 
-import { BRAND, CONTACT, brandText, brandTitle, SOCIAL, SAME_AS, FOUNDERS } from '../config/brand.mjs';
+import { BRAND, CONTACT, brandText, SOCIAL, SAME_AS, FOUNDERS } from '../config/brand.mjs';
+import { pageTitle } from './seo-titles.mjs';
 import { filterBrokers, kindSupported } from '../config/brokers.mjs';
 import { LANG_CODES, NEW_LANG_CODES, htmlLang, hreflangOf, ogLocale, hasHome } from './lang-pages.mjs';
 import { langView, uiDict } from './i18n.mjs';
@@ -136,7 +137,7 @@ export function metaEntries(o = {}) {
   const lang = langOf(o.url, o.lang);
   const url = abs(o.url || `/${lang}`);
   // Brand wording rule on every title/description (generic "Backcom" stays; "Backcom.io" -> BackComTrader; one site suffix).
-  const title = brandTitle(stripTags(o.title || ENTITY.name));
+  const title = pageTitle(stripTags(o.title || ENTITY.name), o.url || '');
   const desc = truncate(brandText(o.description || ENTITY.description[lang]), 160);
   const img = o.image ? abs(o.image) : ENTITY.defaultImage[lang];
   const imgW = o.image ? o.imageWidth : ENTITY.defaultImage.width;

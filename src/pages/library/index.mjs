@@ -6,6 +6,7 @@
 // search in book) are a BackComTrader extension.
 // Data: src/data/library/books/*.json (Project Gutenberg, public domain), src/data/library/vi/*.json (BackComTrader's Vietnamese
 // introductions + chapter summaries), src/data/{lang}/posts/*.json (T5a).
+import { listDescription } from '../../lib/seo-titles.mjs';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { CONTACT } from '../../config/brand.mjs';
@@ -214,13 +215,13 @@ function sidebarHtml(M, catalog) {
     <div id="lib-sres" class="lib-sres" aria-live="polite"></div>
     ${jsonScript('lib-idx', idx)}
   </div>
-  <section class="lib-w"><h4 class="lib-w__h">${ICON.star}${esc(h.wFeatured)}</h4>
+  <section class="lib-w"><h2 class="lib-w__h">${ICON.star}${esc(h.wFeatured)}</h2>
     ${M.picks.map((it) => `<div class="lib-pop"><a class="lib-pop__thumb" href="${esc(it.url)}" tabindex="-1" aria-hidden="true">${thumb(it, lang)}</a><a class="lib-pop__t" href="${esc(it.url)}">${esc(it.title)}</a></div>`).join('')}
   </section>
-  <section class="lib-w"><h4 class="lib-w__h">${ICON.tag}${esc(h.wTopics)}</h4>
+  <section class="lib-w"><h2 class="lib-w__h">${ICON.tag}${esc(h.wTopics)}</h2>
     <div class="lib-labels">${M.tags.map((g) => `<a href="${tagUrl(lang, g.slug)}">${esc(g.label)} <span>${g.items.length}</span></a>`).join('')}</div>
   </section>
-  <section class="lib-w"><h4 class="lib-w__h">${ICON.archive}${esc(h.wArchive)}</h4>
+  <section class="lib-w"><h2 class="lib-w__h">${ICON.archive}${esc(h.wArchive)}</h2>
     <div class="lib-arch">${M.archive.map((Y, i) => `<details class="lib-arch__y"${i === 0 ? ' open' : ''}><summary><a href="${archUrl(lang, Y.y)}">${Y.y}</a> <span>${Y.items.length}</span></summary><div class="lib-arch__m">${Y.months.map((Mo) => `<a href="${archUrl(lang, Y.y, Mo.m)}">${esc(monthLabel(Mo.m, lang))} <span>${Mo.items.length}</span></a>`).join('')}</div></details>`).join('')}</div>
   </section>
 </aside>`;
@@ -282,13 +283,13 @@ function homePages(ctx, M, O) {
     const list = M.stream.slice((page - 1) * PER_PAGE, page * PER_PAGE);
     const main = `<h1 class="sr-only">${esc(t.hub.h1)}${page > 1 ? ` — ${esc(t.hub.pageN(page))}` : ''}</h1>
 ${page === 1 ? featuredHtml(M.featured, lang) : ''}
-<div class="lib-cards">${list.map((it) => cardHtml(it, lang)).join('\n')}</div>
+<div class="lib-cards">${list.map((it) => cardHtml(it, lang, page > 1 ? 'h2' : 'h3')).join('\n')}</div>
 ${pagerHtml(lang, page, M.pages)}`;
     const alternates = { [lang]: url };
     if (O && O.pages >= page) alternates[other] = hubUrl(other, page);
     out.push(hubPage(ctx, M, {
       kind: 'hub', url, current: page === 1 ? 'home' : null, main, alternates,
-      title: page > 1 ? t.hubTitle.replace(' | BackComTrader', '') + ` — ${t.hub.pageN(page)} | BackComTrader` : t.hubTitle, description: t.hubDesc,
+      title: page > 1 ? t.hubTitle.replace(' | BackComTrader', '') + ` — ${t.hub.pageN(page)} | BackComTrader` : t.hubTitle, description: page > 1 ? listDescription(`${t.hub.name} · ${t.hub.pageN(page)}/${M.pages}`, list.map((it) => it.title)) : t.hubDesc,
       breadcrumbs: [{ name: t.library, url: hubUrl(lang) }, ...(page > 1 ? [{ name: t.hub.pageN(page), url }] : [])],
       schema: page === 1 ? [itemList(M.books.map((b) => ({ name: b.title, url: bookUrl(lang, b), image: b.cover ? b.cover.src : undefined })), { url, name: t.hub.booksH1 })] : [],
     }));
@@ -298,7 +299,7 @@ ${pagerHtml(lang, page, M.pages)}`;
 const listDesc = (M, h1, n) => M.t.hub.listDesc(h1, n);
 function listPage(ctx, M, o) {
   const main = `<h1 class="lib-pagetitle">${esc(o.h1)}</h1>
-${o.items.length ? `<div class="lib-cards">${o.items.map((it) => cardHtml(it, M.lang)).join('\n')}</div>` : `<p class="lib-emptyline">${esc(M.t.hub.empty)}</p>`}`;
+${o.items.length ? `<div class="lib-cards">${o.items.map((it) => cardHtml(it, M.lang, 'h2')).join('\n')}</div>` : `<p class="lib-emptyline">${esc(M.t.hub.empty)}</p>`}`;
   return hubPage(ctx, M, { kind: o.kind, url: o.url, current: null, main, alternates: o.alternates, title: o.title, description: o.description,
     breadcrumbs: [{ name: M.t.library, url: hubUrl(M.lang) }, { name: o.h1, url: o.url }],
     schema: [itemList(o.items.map((it) => ({ name: it.title, url: it.url })), { url: o.url, name: o.h1 })] });
@@ -657,6 +658,9 @@ ${o.after || ''}
 </div>`;
 }
 
+// Chapter text starts at <h3>; under the page <h1> its headings must start at <h2>. The classes keep the h3 / h4 look (library-reader.css).
+const upOne = (html, from, cls) => html.replace(new RegExp(`<h${from}(\\s[^>]*)?>`, 'g'), (m, a = '') => (/class="/.test(a) ? `<h${from - 1}${a.replace('class="', `class="${cls} `)}>` : `<h${from - 1} class="${cls}"${a}>`)).replace(new RegExp(`</h${from}>`, 'g'), `</h${from - 1}>`);
+const chapterHeadings = (html) => (/<h2[\s>]/.test(html) ? html : upOne(upOne(html, 3, 'rd-sub'), 4, 'rd-sub4'));
 function chapterPage(ctx, lang, book, ch, catalog, license) {
   const t = trLang(T, lang);
   const wpm = catalog.wpm.en;
@@ -679,7 +683,7 @@ function chapterPage(ctx, lang, book, ch, catalog, license) {
     next: next && { href: chapterUrl(lang, book, next.n), title: next.title },
     toc: book.chapters.map((c) => ({ key: String(c.n), num: String(c.n).padStart(2, '0'), title: c.title, href: chapterUrl(lang, book, c.n), current: c === ch })),
     kicker: `<a href="${bookUrl(lang, book)}">${esc(book.title)}</a><span>·</span><span>${esc(t.reader.chapterOf(ch.n, book.chapters.length))}</span>`,
-    html: ch.html, before: before + (book.source.credits ? gutenbergNotice(license, bookUrl(lang, book) + '#gutenberg-license') : ''),
+    html: chapterHeadings(ch.html), before: before + (book.source.credits ? gutenbergNotice(license, bookUrl(lang, book) + '#gutenberg-license') : ''),
     attribution: t.reader.attribBook(book, lang),
   });
   const title = `${ch.title} · ${book.title} | BackComTrader`;

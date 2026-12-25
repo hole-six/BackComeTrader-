@@ -356,8 +356,8 @@
       var focusId = document.activeElement && document.activeElement.getAttribute && root.contains(document.activeElement) ? document.activeElement.getAttribute('data-id') : null;
       box.innerHTML = days.map(function (k) {
         var hiN = by[k].filter(function (e) { return e.impact === 'high'; }).length;
-        return '<section class="ecx-day' + (k === today ? ' is-today' : k < today ? ' is-pastday' : '') + '"><h3 class="ecx-dh"><b>' + esc(S.dow[dowOf(k)]) + ', ' + dmy(k) + '</b>' + (k === today ? '<em>' + esc(S.today) + '</em>' : '') +
-          '<small>' + by[k].length + ' ' + esc(S.events) + (hiN ? ' · <span class="ecx-hn">' + hiN + ' ' + esc(S.imp.high.toLowerCase()) + '</span>' : '') + '</small></h3>' +
+        return '<section class="ecx-day' + (k === today ? ' is-today' : k < today ? ' is-pastday' : '') + '"><h2 class="ecx-dh"><b>' + esc(S.dow[dowOf(k)]) + ', ' + dmy(k) + '</b>' + (k === today ? '<em>' + esc(S.today) + '</em>' : '') +
+          '<small>' + by[k].length + ' ' + esc(S.events) + (hiN ? ' · <span class="ecx-hn">' + hiN + ' ' + esc(S.imp.high.toLowerCase()) + '</span>' : '') + '</small></h2>' +
           by[k].map(function (e) { return rowHtml(e, now); }).join('') + '</section>';
       }).join('');
       if (focusId) { var fr = box.querySelector('.ecx-r[data-id="' + focusId + '"]'); if (fr) fr.focus({ preventScroll: true }); }

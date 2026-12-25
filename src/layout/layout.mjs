@@ -19,7 +19,8 @@
 // /assets/js/core.js; shared component classes live in /assets/css/components.css (see /styleguide).
 import { header, footer, overlays } from './chrome.mjs';
 import { applyRedirects } from './redirects.mjs';
-import { BRAND, brandHtml, brandText, brandTitle } from '../config/brand.mjs';
+import { BRAND, brandHtml, brandText } from '../config/brand.mjs';
+import { pageTitle } from '../lib/seo-titles.mjs';
 import { stripHiddenLinks, supportedScript } from '../config/brokers.mjs';
 import { LANGS } from '../config/langs.mjs';
 import { jsDictTags } from '../lib/i18n.mjs';
@@ -89,7 +90,7 @@ export function renderPage(o) {
   const guestSupport = chrome === 'full' || chrome === 'app';
   // Brand wording rule (src/config/brand.mjs): "Backcom.io"/products -> BackComTrader, the generic word "Backcom" stays;
   // URLs, e-mails, codes, handles and channel names untouched. One site suffix in the title.
-  const T = brandTitle(title); const D = brandText(description);
+  const T = pageTitle(title, url); const D = brandText(description);
   return versioned(`<!doctype html>
 <html lang="${lang === 'vi' ? 'vi-VN' : (LANGS[lang]?.html || 'en')}"${LANGS[lang]?.dir === 'rtl' ? ' dir="rtl"' : ''} data-theme="dark" data-scroll-behavior="smooth">
 <head>

@@ -69,7 +69,7 @@ html[data-theme=light] .rd { --rd-hl-yellow: color-mix(in srgb, #f2d94e 55%, tra
 .rd-text > * { scroll-margin-top: calc(var(--rd-top) + var(--rd-bar-h) + 24px); }
 .rd-text p { margin: 0 0 1em; }
 .rd-text :is(h2, h3, h4) { font-family: var(--font-sans); font-weight: 600; color: var(--color-ink); line-height: 1.3; letter-spacing: -.02em; margin: 1.8em 0 .7em; }
-.rd-text h2 { font-size: 1.4em; } .rd-text h3 { font-size: 1.2em; } .rd-text h4 { font-size: 1.05em; }
+.rd-text h2 { font-size: 1.4em; } .rd-text :is(h3, h2.rd-sub) { font-size: 1.2em; } .rd-text :is(h4, h3.rd-sub4) { font-size: 1.05em; }
 .rd-text a { color: var(--color-accent); text-underline-offset: 3px; }
 .rd-text :is(ul, ol) { margin: 0 0 1em; padding-left: 1.4em; }
 .rd-text li { margin: .3em 0; }

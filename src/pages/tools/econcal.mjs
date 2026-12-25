@@ -89,7 +89,7 @@ export function listHtml(events, S, lang) {
   const days = new Map();
   for (const e of events) { const k = vnParts(Date.parse(e.time)).key; if (!days.has(k)) days.set(k, []); days.get(k).push(e); }
   return [...days.entries()].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([k, list]) =>
-    `<section class="ecx-day"><h3 class="ecx-dh"><b>${esc(S.dow[new Date(k + 'T00:00:00Z').getUTCDay()])}, ${dmy(k)}</b><small>${list.length} ${esc(S.events)}</small></h3>${list.map((e) => rowHtml(e, S, lang)).join('')}</section>`).join('');
+    `<section class="ecx-day"><h2 class="ecx-dh"><b>${esc(S.dow[new Date(k + 'T00:00:00Z').getUTCDay()])}, ${dmy(k)}</b><small>${list.length} ${esc(S.events)}</small></h2>${list.map((e) => rowHtml(e, S, lang)).join('')}</section>`).join('');
 }
 
 const chk = (attrs, label, extra = '') => `<label class="ecx-ck"><input type="checkbox" ${attrs}><span class="ecx-box" aria-hidden="true"></span>${extra}<span>${esc(label)}</span></label>`;

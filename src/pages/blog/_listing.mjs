@@ -83,7 +83,7 @@ function featCard(blog, p, pill) {
   return `<a href="/${blog.lang}/${esc(p.slug)}" class="bcb-feat bc-spot">
 <span class="bcb-feat-img"><img ${coverAttrs(p, '(max-width:639px) calc(100vw - 52px), (max-width:1023px) calc(100vw - 72px), (max-width:1439px) 54vw, 760px')} alt="${esc(p.coverAlt || p.title)}" width="1920" height="1080" loading="lazy" decoding="async"></span>
 <span class="bcb-feat-body"><span class="bcb-feat-meta"><span class="bcb-pill">${t2h(pill)}</span><span>${fmtDot(p.published)}</span><span aria-hidden="true">•</span><span>${p.listMinutes} ${esc(s.minRead)}</span></span>
-<h3 class="bcb-feat-title">${t2h(p.title)}</h3>
+<h2 class="bcb-feat-title">${t2h(p.title)}</h2>
 <p class="bcb-feat-ex">${t2h(excerptOf(p, 24))}</p>
 <span class="bcb-feat-go">${esc(K[blog.lang].read)}${I.arrowR('bcp-ic16')}</span></span></a>`;
 }
@@ -164,7 +164,7 @@ function chips(blog, ctx) {
 
 function sidebar(blog, trackId) {
   const { t } = blog;
-  return `<aside class="bcb-side"><div class="bcp-app bcb-app"><img src="${M3('bc-ic-app')}" alt="" width="72" height="72" loading="lazy" decoding="async" class="bcb-app-ic"><p class="bcp-kicker bcp-kicker--plain">${t2h(t.app.kicker)}</p><h4 class="bcp-app-t">${t2h(t.app.title)}</h4><p class="bcp-app-d">${t2h(t.app.desc)}</p>
+  return `<aside class="bcb-side"><div class="bcp-app bcb-app"><img src="${M3('bc-ic-app')}" alt="" width="72" height="72" loading="lazy" decoding="async" class="bcb-app-ic"><p class="bcp-kicker bcp-kicker--plain">${t2h(t.app.kicker)}</p><h3 class="bcp-app-t">${t2h(t.app.title)}</h3><p class="bcp-app-d">${t2h(t.app.desc)}</p>
 <a href="${esc(t.app.href)}" target="_blank" rel="noopener" data-track="cta_click" data-track-id="blog_app" class="bc-cta bcp-app-btn">${t2h(t.app.cta)}${I.arrowR('bcp-ic16')}</a></div>${adSlot(t, blog.lang, trackId)}</aside>`;
 }
 

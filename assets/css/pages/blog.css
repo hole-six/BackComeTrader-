@@ -381,7 +381,7 @@
 
 /* app card (sidebar + inline on < xl) */
 .bcp-app { border-radius: 1rem; border: 1px solid var(--color-accent-edge); background: var(--color-accent-faint); padding: 1.25rem; }
-.bcp-app p, .bcp-app h4 { margin: 0; }
+.bcp-app p, .bcp-app :is(h3, h4) { margin: 0; }
 .bcp-kicker--plain { display: block; }
 .bcp-app-t { margin-top: .5rem !important; font-size: var(--text-title); line-height: var(--text-title--line-height); letter-spacing: var(--text-title--letter-spacing); font-weight: 600; color: var(--color-ink); }
 .bcp-app-d { margin-top: .5rem !important; font-size: var(--text-small); line-height: var(--leading-relaxed); color: var(--color-ink-4); }

@@ -274,7 +274,7 @@ export const wh = (root, localUrl, fallback = [400, 400]) => { const d = dims(ro
 // ---- SEO wiring (docs/seo/INTEGRATION.md §1 + T1 table) ------------------------------------------------------------
 // breadcrumb / JSON-LD page names: src/data/<code>/ui-home.json "crumb.<key>" (a page key without an entry uses its own title)
 const PAGE_TYPE = { about: 'AboutPage', contact: 'ContactPage' };
-const NOINDEX = new Set(['signupOk', 'riskwarn']);
+const NOINDEX = new Set(['signupOk', 'riskwarn', 'copy', 'mediakit']); // copy (coming soon) and mediakit (one download button): next to no text; take 'copy' out when Copy Trading launches
 const txt = (h = '') => String(h).replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#8217;/g, '’').replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
 
 // numbered steps shown on the page (first <ol> whose <li> carry a heading + paragraph) -> howTo steps

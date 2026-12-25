@@ -1,3 +1,4 @@
+import { listDescription, listTitle } from '../../lib/seo-titles.mjs';
 import { BACKCOM_EXPLAINER } from '../../config/geo-hub.mjs';
 import { rebateReadingLinks } from '../../lib/rebate-reading.mjs';
 // T5b-blog entry: renders every T5-blog route (blog index, categories (+/page/N), authors (+/page/N),
@@ -96,6 +97,7 @@ export default async function blogPages(ctx) {
     const legacyKnowledge = editorial.knowledge.url.replace(`/${lang}/blog/`, `/${lang}/`);
     out.push({ url: legacyKnowledge, html: redirectStub(lang, legacyKnowledge, editorial.knowledge.url) });
 
+    const pageOf = (n, total) => (blog.t.pageTpl || '{n}/{t}').replace('{n}', n).replace('{t}', total);
     // ---- categories (+ /page/N)
     for (const slug of tax.order) {
       const cat = tax.cats[slug];
@@ -111,10 +113,11 @@ export default async function blogPages(ctx) {
         const r = renderCategory(blog, cat, i, { extraTopics, guideTiles });
         const alts = { [lang]: r.url };
         if (oslug && i === 1) alts[otherLang] = `/${otherLang}/blog/${oslug}`;
-        const title = (m.title || `${dec(cat.label)} | BackComTrader`) + (i > 1 ? tpl(uiTree(lang, 'blog.i').pageSuffix, { n: i }) : '');
+        const own = m.title || `${dec(cat.label)} | BackComTrader`;
+        const title = i > 1 ? listTitle(own, dec(cat.label), tpl(uiTree(lang, 'blog.i').pageSuffix, { n: i })) : own;
         const schema = listNodes(r.url, r.posts, cat.h1 || cat.label);
         if (guideTiles) schema.push(itemList(editorial.topics.map(({ url, title }) => ({ url, name: title })), { url: r.url, id: 'guides' }));
-        out.push({ url: r.url, html: page(lang, { url: r.url, title, description: m.description || '', body: r.body, alternates: alts, bodyClass: 'page-blog page-blog-cat' }, { pageType: 'CollectionPage', breadcrumbs: [{ name: blogName, url: `/${lang}/blog` }, { name: dec(cat.h1 || cat.label), url: r.url }], schema }) });
+        out.push({ url: r.url, html: page(lang, { url: r.url, title, description: i > 1 ? listDescription(`${dec(cat.h1 || cat.label)} · ${pageOf(i, pages)}`, r.posts.map((p) => dec(p.title))) : m.description || '', body: r.body, alternates: alts, bodyClass: 'page-blog page-blog-cat' }, { pageType: 'CollectionPage', breadcrumbs: [{ name: blogName, url: `/${lang}/blog` }, { name: dec(cat.h1 || cat.label), url: r.url }], schema }) });
       }
       out.push({ url: `/${lang}/blog/${slug}/page/1`, html: redirectStub(lang, `/${lang}/blog/${slug}/page/1`, `/${lang}/blog/${slug}`) });
     }
@@ -126,9 +129,10 @@ export default async function blogPages(ctx) {
       const m = meta[`/author/${a.slug}`] || {};
       for (let i = 1; i <= pages; i++) {
         const r = renderAuthor(blog, a, i);
-        const title = (m.title || `${dec(a.name)} | BackComTrader`) + (i > 1 ? tpl(uiTree(lang, 'blog.i').pageSuffix, { n: i }) : '');
+        const own = m.title || `${dec(a.name)} | BackComTrader`;
+        const title = i > 1 ? listTitle(own, dec(a.name), tpl(uiTree(lang, 'blog.i').pageSuffix, { n: i })) : own;
         const authorEntry = { slug: a.slug, name: dec(a.name), image: a.avatarLocal || a.avatar, jobTitle: a.jobTitle || undefined, bio: a.bio, sameAs: a.sameAs };
-        out.push({ url: r.url, html: page(lang, { url: r.url, title, description: m.description || a.bio || '', body: r.body, alternates: { [lang]: r.url, ...(i === 1 ? { [otherLang]: `/${otherLang}/author/${a.slug}` } : {}) }, bodyClass: 'page-blog page-blog-author' }, { type: 'profile', breadcrumbs: [{ name: blogName, url: `/${lang}/blog` }, { name: dec(a.name), url: r.url }], schema: [profilePage({ url: r.url, lang, name: title, description: m.description || a.bio || '', author: authorEntry }), ...listNodes(r.url, r.posts, a.allTitle || a.name)] }) });
+        out.push({ url: r.url, html: page(lang, { url: r.url, title, description: i > 1 ? listDescription(`${dec(a.name)} · ${pageOf(i, pages)}`, r.posts.map((p) => dec(p.title))) : m.description || a.bio || '', body: r.body, alternates: { [lang]: r.url, ...(i === 1 ? { [otherLang]: `/${otherLang}/author/${a.slug}` } : {}) }, bodyClass: 'page-blog page-blog-author' }, { type: 'profile', breadcrumbs: [{ name: blogName, url: `/${lang}/blog` }, { name: dec(a.name), url: r.url }], schema: [profilePage({ url: r.url, lang, name: title, description: m.description || a.bio || '', author: authorEntry }), ...listNodes(r.url, r.posts, a.allTitle || a.name)] }) });
       }
       if (pages > 1) out.push({ url: `/${lang}/author/${a.slug}/page/1`, html: redirectStub(lang, `/${lang}/author/${a.slug}/page/1`, `/${lang}/author/${a.slug}`) });
     }

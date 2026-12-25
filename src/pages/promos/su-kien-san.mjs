@@ -30,7 +30,7 @@ export default async (ctx) => Object.keys(data).map((lang) => {
 <div class="ev">
   <ul class="ev__grid ev3-grid" role="list">${t.items.map((it) => `<li><a class="ev-card ev3" href="${attr(it.href)}">
     <span class="ev-card__media ev3__media"><img src="${attr(it.img)}" alt="${attr(it.alt)}" width="768" height="432" loading="lazy" decoding="async"></span>
-    <span class="ev-card__body ev3__body"><h4>${esc(it.title)}</h4><p>${esc(it.excerpt)}</p></span>
+    <span class="ev-card__body ev3__body"><h2>${esc(it.title)}</h2><p>${esc(it.excerpt)}</p></span>
     <span class="ev-card__foot ev3__stub">${it.date ? `<span class="ev-date ev3__date">${cal}<span>${esc(it.date)}</span></span>` : '<span></span>'}<span class="ev-card__go ev3__go">${arrow}</span></span>
   </a></li>`).join('')}</ul>
 </div></div></main>`;
