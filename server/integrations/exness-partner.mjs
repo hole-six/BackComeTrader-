@@ -156,7 +156,10 @@ export function createExnessClient({ env = {}, fetchImpl = globalThis.fetch, now
     const detail = j?.description || j?.message || '';
     // 3001: the server wants the (empty) EXN-IDEMPOTENCY-KEY header after all
     if (code === 3001 && !idemHeader && attempt === 0) { idemHeader = true; return request(method, path, { body, attempt: 1 }); }
-    const retryable = r.status === 429 || r.status >= 500;
+    // 1001 "timestamp outside allowed window": the request reached Exness too late (or its clock was off). It was refused before
+    // being processed, so signing it again with a fresh timestamp is safe, POST included. A bad key or signature is not retried.
+    const staleTs = r.status === 401 && /timestamp/i.test(detail) && /window|expired|too old/i.test(detail);
+    const retryable = r.status === 429 || r.status >= 500 || staleTs;
     let wait = null;
     if (r.status === 429) {
       const ra = r.headers.get?.('Retry-After');
@@ -165,7 +168,7 @@ export function createExnessClient({ env = {}, fetchImpl = globalThis.fetch, now
       wait = Math.min(wait ?? 5000, 120_000);
     } else if (retryable) wait = 1000 * 2 ** attempt;
     if (retryable && attempt < 3) { await sleep(wait); return request(method, path, { body, attempt: attempt + 1 }); }
-    const hint = r.status === 401 ? ' (key id / private key / expiry / allowed IP)' : r.status === 403 ? ' (scope: Partnership read-only "partnership.all:read")' : '';
+    const hint = staleTs ? ' (late request or clock, the key itself is not refused)' : r.status === 401 ? ' (key id / private key / expiry / allowed IP)' : r.status === 403 ? ' (scope: Partnership read-only "partnership.all:read")' : '';
     throw new ExnessError(scrubSecrets(`Exness API HTTP ${r.status}${name ? ' ' + (typeof code === 'number' ? `${code} ` : '') + name : ''}${detail ? ': ' + String(detail).slice(0, 200) : ''}${hint}`, secrets),
       { status: r.status, code: name || `http_${r.status}`, retryAfterMs: wait });
   }

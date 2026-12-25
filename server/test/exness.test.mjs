@@ -125,6 +125,26 @@ describe('Exness client: signing, keys, pagination, errors', () => {
     await assert.rejects(c.ping(), (e) => e.status === 401 && /AUTH_INVALID_API_KEY/.test(e.message) && !e.message.includes(API_KEY) && !e.message.includes(KP.hex.slice(0, 32)));
   });
 
+  test('401 "timestamp outside allowed window" is signed again with a fresh timestamp; it gives up after 3 retries', async () => {
+    const m = mockExness();
+    const slept = [];
+    let clock = 1_800_000_000_000;
+    const c = createExnessClient({ env: { EXNESS_PARTNER_API_KEY: API_KEY, EXNESS_PARTNER_API_SECRET: KP.hex, EXNESS_PARTNER_API_BASE: BASE }, fetchImpl: m.fetch, now: () => clock, sleep: async (ms) => { slept.push(ms); clock += ms; } });
+    const late = { status: 401, body: { code: 1001, error_message: 'AUTH_INVALID_SIGNATURE', description: 'timestamp outside allowed window' } };
+    m.fail.push(late);
+    assert.equal((await c.affiliation('a@example.com')).affiliated, false);
+    assert.deepEqual(slept, [1000]);
+    assert.equal(Number(m.calls[1].headers['EXN-TIMESTAMP']) - Number(m.calls[0].headers['EXN-TIMESTAMP']), 1000);
+    m.fail.push(...Array(4).fill(late));
+    await assert.rejects(c.ping(), (e) => e.status === 401 && /timestamp outside allowed window \(late request or clock/.test(e.message));
+    assert.deepEqual(slept.slice(1), [1000, 2000, 4000]);
+    // any other signature problem still fails at once
+    const n = m.calls.length;
+    m.fail.push({ status: 401, body: { code: 1001, error_message: 'AUTH_INVALID_SIGNATURE', description: 'signature verification failed' } });
+    await assert.rejects(c.ping(), /key id \/ private key/);
+    assert.equal(m.calls.length, n + 1);
+  });
+
   test('no keys: not configured and never calls the network', async () => {
     let calls = 0;
     const c = createExnessClient({ env: {}, fetchImpl: async () => { calls++; throw new Error('no'); } });
