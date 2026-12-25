@@ -1445,3 +1445,22 @@ html[data-theme=light] .bc-gate-box { background: var(--color-white); }
   html:not(:lang(en)):not(:lang(vi)) .bc-hd3 .bc-feat-sum .bc-feat-star { width: 16px; height: 16px; }
 }
 .bc-header--app:has(details[open]) { z-index: 50; } /* an open menu / language grid stays above the reader / chart toolbars below the slim header */
+/* Slim app header (chart / library): the nav, the language button and the account share one row, so at the smaller desktop widths the vi labels
+   ran under the theme button ("Liên Hệ" at 1024px), more so with the "back to app" button and a signed-in name. Same recipe as the full header:
+   star-only featured trigger, tighter items and an avatar-only account button. */
+@media (min-width: 1024px) and (max-width: 1439.98px) {
+  .bc-header--app .bc-acct-btn { width: 2.25rem; padding: 0; justify-content: center; }
+  .bc-header--app .bc-acct-btn .bc-acct-name, .bc-header--app .bc-acct-chev { display: none; }
+}
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+  .bc-header--app .bc-nav { margin-left: .375rem; }
+  .bc-header--app .bc-nav-list { gap: 0; }
+  .bc-header--app .bc-bar-item { padding-inline: .5rem; }
+  .bc-header--app .bc-feat-sum .bc-feat-sum-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .bc-header--app .bc-feat-sum .bc-chev { display: none; }
+}
+@media (min-width: 1280px) and (max-width: 1365.98px) { .bc-header--app .bc-nav-list { gap: 0; } .bc-header--app .bc-bar-item { padding-inline: .5rem; } }
+/* "back to app" is icon-only (its aria-label stays) at the first desktop widths */
+@media (min-width: 1024px) and (max-width: 1099.98px) { .bc-appback.is-bar { padding: 0 .5rem; } .bc-appback.is-bar .bc-appback-t { display: none; } }
+/* Promo row above the full header: longer-label languages pushed the promo pill past the right edge below 1100px. Drop the row's caption there; the broker list stays. */
+@media (max-width: 1099.98px) { html:not(:lang(en)):not(:lang(vi)) .bc-hd3-tick { display: none; } }
